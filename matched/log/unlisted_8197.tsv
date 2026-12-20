@@ -1,0 +1,3 @@
+00559b30	100.0	400	3	default	Vec::Resize shrink: if(n<cap) arr.Resize(n); count2=n (plain, no barrier); E 0x88 ctor+op= out of line
+00692ad0	100.0	120	1	default	Array<Rec50>::Resize from sister 00697be0 (UserIdentifier-style elem)
+004d02b0	100.0	120	1	default	Array<M16>::Assign2(src,n) = Alloc(n)+copy loop, first compile

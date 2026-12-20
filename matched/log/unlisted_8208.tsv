@@ -1,0 +1,3 @@
+00adf1f0	48.1	900	5	/O2 /Gy	Havok skip-list node insert; same instrs, compiler places else-block mid-function (orig last); movzx word copy in 1st branch not reproduced
+00b343a0	30.5	1100	8	/O2 /Gy /arch:SSE2	Havok half-edge flood fill w/ hkInplaceArray stack; algorithm right, callee-saved reg order + size reg differ
+005108d0	100.0	900	3	default	Array<Elem48>::Resize(n) via 00522a80 template; float groups 3+6 | int | 2 (sink over compositions) fix IV bias

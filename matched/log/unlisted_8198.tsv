@@ -1,0 +1,3 @@
+005797c0	100.0	150	1	default	Vec<E12>::PushBack with plain 12-byte POD elem (movq+mov copy), from sister 00870a80
+009745e0	100.0	60	1	default	twin of 005797c0 (Vec<E12>::PushBack plain POD)
+00bc4bd0	100.0	600	6	default	V6::Madd = two V3 halves via forceinline V3::Madd (fixes xmm role swap at elem 3); returns this

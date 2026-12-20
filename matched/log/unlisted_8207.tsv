@@ -1,0 +1,3 @@
+00557610	96.3	700	8	default	Vec shrink-realloc; nd as volatile slot with two-branch store (nonvol_two); tail store order cap/data/count differs
+005792a0	100.0	300	4	default	Vec<N1>::SetCount; keep read inside if, early-return tail + _ReadWriteBarrier (004778d0 shape)
+00aa01a0	100.0	400	2	default	Havok hkClassMemberAccessor copy of sister 00aa02a0 (qFormat bitWidth->maxBitWidth); drop align(8) class

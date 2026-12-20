@@ -1,0 +1,3 @@
+007dcaf0	100.0	420	8	default	Array<E24>::Resize; a,b copied as *(P*)&a pair cast (fixed IV anchor)
+008d85d0	100.0	300	3	default	Array<E48>::Resize; 11 float copies as 3 sub-structs (4,4,3) with memberwise op= fixes IV anchor
+004eb6c0	100.0	150	1	default	Vec<E20>::SetCount from 004cff50 template, first compile

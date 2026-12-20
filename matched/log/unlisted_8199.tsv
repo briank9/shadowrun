@@ -1,0 +1,3 @@
+00b4c200	12.0	1500	25	default	partial: hkArray<4xhkArray+int>::reserve non-POD; frame/regs differ (flags in ebp, clamp kept, old ptr spilled)
+00498760	100.0	100	1	default	Array<E40 with ctor>::Resize, first compile
+004d0480	100.0	80	1	default	Vec<4 floats w/ memberwise op=>::SetCount from 004eb6c0
