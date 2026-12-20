@@ -1,0 +1,3 @@
+00a7b460	Havok::Mat4_MultiplyTransform	652	68.9	00a7b460_Mat4_MultiplyTransform.cpp	unchanged baseline 68.9%
+00744d20	FUN_00744d20	64	68.8	00744d20_FUN_00744d20.cpp	unchanged baseline 68.8% (13 variants tested, store order differs)
+00b3f500	Havok::Math_SlerpQuaternion	570	68.8	00b3f500_Math_SlerpQuaternion.cpp	unchanged baseline 68.8%
