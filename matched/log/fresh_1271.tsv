@@ -1,0 +1,3 @@
+00ba5d26	PARTIAL	30.0%	00ba5d26_Init_ValidateAndApplyConfig.cpp	tested /O1 /Gy /Oy- (dropped to 9.9%); kept 30.0% baseline
+00bc7e80	PARTIAL	29.9%	00bc7e80_Generic_FastHeap_vf00.cpp	unchanged at 29.9% (regalloc sz/cs/it vs main baseline)
+00b5ec80	PARTIAL	29.8%	00b5ec80_Physics_ComputeSphereInertia.cpp	inverted if/return with /O2 /Gy and Havok flags dropped to 8.3%; kept 29.8% baseline
