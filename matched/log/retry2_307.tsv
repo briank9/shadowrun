@@ -1,0 +1,3 @@
+00994430	Wwise::Pool_Alloc1C	89	PARTIAL	58.4%	00994430_Wwise_Pool_Alloc1C.cpp	baseline 58.4% kept on main (6 variants tested 5.4%-58.4%); omitted from outbox
+009bab70	Wwise::Pool_Alloc28	89	PARTIAL	58.4%	009bab70_Wwise_Pool_Alloc28.cpp	baseline 58.4% kept on main (5 variants tested 5.4%-58.4%); omitted from outbox
+0098be50	Wwise::Audio_EnsureInitState	138	PARTIAL	58.7%	0098be50_Wwise_Audio_EnsureInitState.cpp	58.0%->58.7%: return bFail ? 2 : 1;
