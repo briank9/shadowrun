@@ -1,0 +1,3 @@
+00a84400	46.8	370	3	/O2 /Gy	improved 29.7% -> 46.8% (370/370B); setAddMul4 + swapped min2f args
+00571430	9.4	382	3	/O2 /Gy /EHsc /arch:SSE2	new file from disassembly; handle list resize
+00615ee0	21.2	382	3	/O2 /Gy /EHsc /arch:SSE2	new file from disassembly; RigidBodyGlue sync
