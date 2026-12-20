@@ -1,14 +1,7 @@
-// STATUS: 90.5%
-struct Tbl { char pad_0[0xc]; char pad_1[2]; unsigned char count; char pad_2[3]; };
-void __cdecl Table_RemoveSwapLastAndCompact(char* p, int idx);
+// FLAGS: /O2 /Gy
+struct E { short a, b, c, k; };
+struct T { short p; unsigned char n; };
+struct Ow { char p[0xc]; T t; };
+void Rm(T* t, int i);
 // FUNCTION: 00af42b0
-void __cdecl Table_RemoveByShortKey(unsigned p1, char* t, short key) {
-  int n = ((Tbl*)t)->count;
-  t += 0xc;
-  for (int i = 0; i < n; ++i) {
-    if (*(short*)(t + 6 + i * 8) == key) {
-      Table_RemoveSwapLastAndCompact(t, i);
-      return;
-    }
-  }
-}
+void F(int, Ow* o, short k) { T* t = &o->t; int n = t->n; E* e = (E*)t; for (int i = 0; i < n; i++) { if (e[i].k == k) { Rm(t, i); return; } } }

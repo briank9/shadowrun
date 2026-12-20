@@ -1,19 +1,8 @@
-// STATUS: 89.8% original stores the heap tag/pointer order differently; g_other store after g_obj store in ours
-struct Obj2 { void Flush(); void Destroy(); };
-extern Obj2* g_obj;
-extern int g_heapTag;
-extern int* g_other;
-void __stdcall Mem_FreeOrRelease(void* p, int tag);
-
+// FLAGS: /O2 /Gy
+extern void* g_h;
+void __stdcall MF(void*, void*);
+struct Ob { void Flush(); ~Ob(); static void operator delete(void* p) { MF(p, g_h); } int x; };
+extern Ob* g_o;
+extern int* g_x;
 // FUNCTION: 0071c970
-void Shutdown()
-{
-    g_obj->Flush();
-    Obj2* o = g_obj;
-    if (o) {
-        o->Destroy();
-        Mem_FreeOrRelease(o, g_heapTag);
-    }
-    *(int*)&g_other = 0;
-    g_obj = 0;
-}
+void F() { g_o->Flush(); delete g_o; g_x = 0; g_o = 0; }

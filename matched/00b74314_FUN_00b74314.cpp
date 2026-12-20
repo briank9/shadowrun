@@ -1,19 +1,5 @@
-// STATUS: 85.5%
-// FLAGS: /O1 /Gy /MD
-struct Req74314 { int kind; unsigned val; };
-struct Obj74314 { char pad_0[0x84]; unsigned f84; };
-
+// FLAGS: /O1 /Gy
+struct R { int k; unsigned v; };
+struct O { char p[0x84]; unsigned f; };
 // FUNCTION: 00b74314
-int __stdcall Fn74314(int a1, Obj74314* o, Req74314* r) {
-    if (o != 0) {
-        if (r->kind == 3) {
-            if (r->val <= 3) {
-                unsigned* pf = &o->f84;
-                unsigned t = (r->val << 4) | (*pf & 0xffffffcfu);
-                *pf = t;
-                return 0;
-            }
-        }
-    }
-    return (int)0x80070057;
-}
+int __stdcall F(int, O* o, R* r) { int hr; if (o && r->k == 3 && r->v <= 3) { o->f = (o->f & ~0x30) | (r->v << 4); hr = 0; } else hr = 0x80070057; return hr; }

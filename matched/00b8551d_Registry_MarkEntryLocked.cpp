@@ -1,29 +1,9 @@
-// STATUS: 60.3% success block placed before the shared Leave epilogue (original jumps back to it)
 // FLAGS: /O1 /Gy
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
-
-struct RegEntry {
-    char pad_0[0x10];
-    unsigned flags;
-};
-
-extern int g_regCriticalSection;
-RegEntry* __stdcall Registry_FindEntry(int a, int b);
-
+extern char g_cs[];
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
+struct E { int p[4]; unsigned fl; };
+E* __stdcall Find(int, int);
+struct AL { void* c; AL(void* k) : c(k) { EnterCriticalSection(c); } ~AL() { LeaveCriticalSection(c); } };
 // FUNCTION: 00b8551d
-int __stdcall Registry_MarkEntryLocked(int a, int b)
-{
-    void* cs = &g_regCriticalSection;
-    int hr;
-    EnterCriticalSection(cs);
-    RegEntry* e = Registry_FindEntry(a, b);
-    if (e == 0) {
-        hr = 0x80070057;
-    } else {
-        e->flags |= 1;
-        hr = 0;
-    }
-    LeaveCriticalSection(cs);
-    return hr;
-}
+int __stdcall F(int a, int b) { AL l(g_cs); E* e = Find(a, b); if (!e) return 0x80070057; e->fl |= 1; return 0; }

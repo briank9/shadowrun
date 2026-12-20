@@ -1,53 +1,9 @@
-// STATUS: 60.3% (from twin 0099d600)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-
-struct Sub
-{
-    int m_0;
-    int m_4;
-    int m_8;
-
-    void Reset() { m_8 = m_4; }
-};
-
-struct Inner
-{
-    char pad[0x3c];
-    Sub m_sub;
-};
-
-struct Entry
-{
-    int key;
-    Inner* val;
-};
-
-struct Table
-{
-    int pad0;
-    int pad4;
-    Entry* begin;
-    Entry* end;
-
+struct In { int a; int b; };
+struct E { int k; In* v; };
+struct It { E* p; It& operator++() { ++p; return *this; } E& operator*() const { return *p; } bool operator!=(const It& o) const { return p != o.p; } };
+struct O { int q[2]; E* b; E* e; It Begin() const { It r; r.p = b; return r; } It End() const { It r; r.p = e; return r; }
+ It Find(int k) const { It it = Begin(); It en = End(); for (; it != en; ++it) if ((*it).k == k) break; return it; } In** Ex(int k) { It it = Find(k); return (it != End()) ? &(*it).v : 0; } int F(int k, int v); };
 // FUNCTION: 0099d5c0
-    int ResetEntry(int key)
-    {
-        Entry* cur = begin;
-        while (cur != end)
-        {
-            if (cur->key == key)
-                break;
-            cur++;
-        }
-        Inner** res = (cur != end) ? &cur->val : 0;
-        if (res != 0)
-        {
-            (*res)->m_sub.Reset();
-            return 1;
-        }
-        return 0x14;
-    }
-};
-
-int (Table::*pReset)(int) = &Table::ResetEntry;
+int O::F(int k, int v) { In** p = Ex(k); if (p) { (*p)->b = v; return 1; } return 0x14; }

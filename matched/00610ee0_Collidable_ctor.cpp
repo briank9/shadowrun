@@ -1,30 +1,6 @@
-// STATUS: 70.2%
 // FLAGS: /O2 /Gy
-
-struct Entity {
-    Entity(void* param);
-    virtual ~Entity();
-};
-
-struct Collidable : public Entity {
-    char m_pad04[0x98];
-    unsigned char m_88;
-    char m_pad89[3];
-    unsigned int m_8c;
-    unsigned int m_90;
-    unsigned int m_94;
-    char m_pad98[8];
-    unsigned int m_a0;
-
-    Collidable(void* param);
-    virtual ~Collidable();
-};
-
+struct I { int v; I() : v(0) {} void operator=(int x) { v = x; } };
+struct E { E(void*) throw(); virtual void v(); char p[0x84]; };
+struct O : E { bool f88; int a, b, c; int q[2]; I d; O(void* p); virtual void v(); };
 // FUNCTION: 00610ee0
-Collidable::Collidable(void* param) : Entity(param) {
-    m_a0 = 0;
-    m_8c = 0;
-    m_90 = 0;
-    m_88 = 0;
-    m_94 = 0;
-}
+O::O(void* p) : E(p) { a = 0; b = 0; f88 = false; c = 0; }

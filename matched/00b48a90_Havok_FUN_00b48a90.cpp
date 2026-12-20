@@ -1,16 +1,5 @@
-// STATUS: 86.2%
 // FLAGS: /O2 /Gy
-extern char g_00febf78[];
-struct Base48a90 {
-    void* vt; int m4; int m8;
-    Base48a90(int a1, int a2) : m4(a1), m8(a2) { vt = (void*)g_00febf78; }
-};
-struct Sub48a90 { Sub48a90(); int q[3]; };
-struct Obj48a90 : Base48a90 {
-    Sub48a90 s; int m18; int m1c; int m20;
-    Obj48a90(int a1, int a2, int a3, int a4, int a5);
-};
+struct Su { Su() throw(); int q[3]; };
+struct O { virtual void v(); int a, b; Su s; int c, d, e; O(int, int, int, int, int); };
 // FUNCTION: 00b48a90
-Obj48a90::Obj48a90(int a1, int a2, int a3, int a4, int a5) : Base48a90(a1, a2), m18(a3), m1c(a4), m20(a5) {
-    
-}
+O::O(int x, int y, int z, int w, int u) : a(x), b(y), c(z), d(w), e(u) {}

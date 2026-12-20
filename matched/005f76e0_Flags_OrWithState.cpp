@@ -1,25 +1,5 @@
-// STATUS: 64.9%
-struct FlagSrc {
-    char pad_0[0x16c];
-    short s16c;
-};
-struct FlagHolder {
-    char pad_0[0x10];
-    int f10;
-    short s14;
-    void OrWithState(int bits, FlagSrc* src);
-};
+// FLAGS: /O2 /Gy
+struct Sr { char p[0x16c]; unsigned short s; };
+struct O { char p[0x10]; int f; unsigned short s; void F(int b, Sr* s); };
 // FUNCTION: 005f76e0
-void FlagHolder::OrWithState(int bits, FlagSrc* src) {
-    if ((bits & f10) == 0) {
-        if (bits > f10) {
-            if (src == 0) {
-                s14 = 0;
-                f10 |= bits;
-                return;
-            }
-            s14 = src->s16c;
-        }
-        f10 |= bits;
-    }
-}
+void O::F(int bits, Sr* src) { if (!(bits & f)) { if (bits > f) { s = src == 0 ? 0 : src->s; } f |= bits; } }
