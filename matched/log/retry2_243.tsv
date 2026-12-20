@@ -1,0 +1,3 @@
+008a6560	79.1	PARTIAL	kept on main at 79.1%; tested RTM (79.1%), /O1 /Gy (13.4%), /O2 /Gy /arch:SSE2 (79.1%)
+009bf100	79.0	PARTIAL	kept on main at 79.0%; tested /Ob1 (79.0%), /O1 /Gy (79.0%), RTM (46.9%)
+006eec40	78.9	PARTIAL	kept on main at 78.9%; tested RTM (78.9%), /O1 /Gy (6.4%), /O2 /Gy /arch:SSE2 (78.9%)
