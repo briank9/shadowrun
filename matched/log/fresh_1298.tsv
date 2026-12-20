@@ -1,0 +1,3 @@
+00619fd0	24.8	5	0	/O2 /Gy /EHsc	Already 24.8% on main; kept main version
+0066a0a0	24.8	5	0	/O2 /Gy /EHsc /fp:fast	Already 24.8% on main; kept main version
+004a3ba0	100.0	10	2	/Od /Gy	AnimTransHolderState::vf0B 24.5% -> 100.0% MATCH: compiled with /Od /Gy

@@ -1,0 +1,3 @@
+008492d0	31.0	10	1	/O2 /Gy	Already 31.0% on main; tested Head{a,b} field copy (16.4%), kept main version
+00ac1a90	30.9	10	2	/O2 /Gy	Already 30.9% on main; tested direct owner and --m6 (30.9%), kept main version
+00bd06d0	30.9	5	0	/O2 /Gy	Already 30.9% on main; kept main version
