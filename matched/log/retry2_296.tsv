@@ -1,0 +1,2 @@
+addr	name	orig_bytes	best_pct	main_pct	status	notes
+006b4740	PixelStorm::HighCapacityComponent::vf1A	2847	61.1	61.1	log-only	Tested 3 compiled variants (g6_0927..g6_0929) after baseline g6_0917 (61.1%, 2872/2847B). v1 COMPILER: RTM=61.1% (2872B); v2 age=delta*s->inverse=61.1% (2872B); v3 swap p[1].color/p[1].previous=61.1% (2872B). Main's 61.1% remains best.
