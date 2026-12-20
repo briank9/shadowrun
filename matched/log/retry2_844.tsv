@@ -1,0 +1,3 @@
+00ba6083	95.4	130	yes	/O1 /Oy- /Gy	kept main; 124/130B match, barrier/direct/reordered dev variants 11.9-24.6%
+007e2a40	81.6	136	yes	/O2 /Gy /EHsc /arch:SSE2	kept main; zero-first barrier 70.6%, RTM zero-local 81.6%
+006e4580	76.6	137	yes	/O2 /Gy /EHsc /arch:SSE2	kept main; zero-first barrier 67.9%, RTM 76.6%
