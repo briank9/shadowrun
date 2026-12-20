@@ -1,0 +1,3 @@
+00a962e0	96.9%	491	14	/O2 /Gy	kept main 96.9%; tested 14 variants (Havok /GS-, RTM, dimA reorder/local/volatile, init order)
+0069dd10	93.1%	524	5	default	kept main 93.1%; tested 5 variants (no volatile, Tag(1) inline, const Tag, /O2 /Gy, Generate order)
+00783a50	99.2%	524	10	default	kept main 99.2%; tested 10 variants (implicit Team, no Locals, scoped Team, operator=, RTM, align(8))
