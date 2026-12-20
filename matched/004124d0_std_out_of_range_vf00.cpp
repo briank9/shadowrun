@@ -1,5 +1,5 @@
-// STATUS: 3.9%
-// FUNCTION: 0x004124d0
+// FUNCTION: 004124d0
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 struct __declspec(dllimport) MyStr {
     char pad[0x1c];
     ~MyStr();
@@ -8,17 +8,18 @@ struct __declspec(dllimport) MyExc {
     virtual ~MyExc();
     char pad[8];
 };
-extern "C" void* g_heap_4124d0;
-extern "C" void __cdecl Mem_FreeOrRelease(void* p, void* heap);
-struct MyLogicError : public MyExc {
+extern int g_vt_004124d0;
+extern void* g_heap;
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+struct MyOutOfRange : public MyExc {
     MyStr m_str;
-    virtual ~MyLogicError() {
-    }
-    void operator delete(void* p) {
-        Mem_FreeOrRelease(p, g_heap_4124d0);
-    }
+    void* ScalarDtor(unsigned int flags);
 };
-MyLogicError* force_emit_4124d0(MyLogicError* p) {
-    delete p;
-    return p;
+void* MyOutOfRange::ScalarDtor(unsigned int flags) {
+    *(void**)this = &g_vt_004124d0;
+    m_str.~MyStr();
+    MyExc::~MyExc();
+    if (flags & 1)
+        Mem_FreeOrRelease(this, g_heap);
+    return this;
 }
