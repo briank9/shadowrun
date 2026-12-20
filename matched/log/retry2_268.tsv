@@ -1,0 +1,3 @@
+009923f0	70.3	15	3	1310 /O2 /Gy	Wwise::Sched_RunTimedLoop tied main 70.3% (omitted duplicate)
+009a19e0	70.1	15	3	1310 /O2 /Gy	Wwise::Hash_LookupIdAndCall tied main 70.1% (omitted duplicate)
+0050e980	69.4	15	6	/O2 /Gy	Adept::Player::vf23 tied main 69.4% (omitted duplicate)
