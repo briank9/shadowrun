@@ -1,4 +1,4 @@
-// STATUS: 54.6% (Math_LerpWithFactor FRange by-value + Flag442/field_441 branch order)
+// FUNCTION: 00802990
 struct Vec3 {
   float x, y, z;
   Vec3() {}
@@ -147,7 +147,6 @@ float __cdecl Math_LerpWithFactor(FRange r);
 void* __cdecl Const_GetEpsilonVec3();
 void* __stdcall GetSingleton_01279d90(void* v);
 
-// FUNCTION: 00802990
 bool State_Aim::vf32() {
   ((State_nullLower*)this)->vf32();
   if (this->field_28 == 0) {

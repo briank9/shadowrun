@@ -1,4 +1,4 @@
-// STATUS: 45.2% vector arithmetic ordering and search argument registers differ
+// FUNCTION: 00774bb0
 #include <math.h>
 #pragma intrinsic(fabs)
 int Rand_NextWord(); // 0x487f60
@@ -57,7 +57,6 @@ struct srAI {
     bool Ai_TrySpawnProbe();
 };
 
-// FUNCTION: 00774bb0
 bool srAI::Ai_TrySpawnProbe()
 {
     if (!(radius < 0.1f)) {

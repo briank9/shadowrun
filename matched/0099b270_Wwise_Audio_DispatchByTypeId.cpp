@@ -44,7 +44,7 @@ int __cdecl Audio_DispatchByTypeId(int typeId, unsigned long id60, unsigned long
                 p->StartVoiceSynchronized(p4);
                 break;
             case 5:
-                p->StopVoiceSynchronized(p4, p5);
+                p->StopVoiceSynchronized(p4, *(volatile unsigned long*)&p5);
                 break;
             }
         }
