@@ -1,11 +1,10 @@
-// STATUS: 76.1% element copy loop pointer arithmetic differs (src base offset, lea ecx); rest matches
+// FLAGS: /O2 /Ob2 /Gy /EHsc /arch:SSE2
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc3;
 extern void* g_heap;
 void* operator new[](unsigned int bytes, AllocDesc& d);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
-
 struct E32 {
     float f[8];
     E32& operator=(const E32& o) {
@@ -20,21 +19,20 @@ struct Vec32 {
     int capacity;
     void Assign(const Src* s);
 };
-
 // FUNCTION: 007052c0
 void Vec32::Assign(const Src* s) {
     int n = s->count;
-    E32* src = s->data;
     if (n > 0) {
+        E32* src = s->data;
         if (n != capacity) {
             if (data) delete[] data;
             capacity = n;
             data = new (g_allocDesc3) E32[n];
         }
         for (int i = 0; i < capacity; ++i) data[i] = src[i];
-    } else {
-        if (data) delete[] data;
-        data = 0;
+    } else if (data) {
+        delete[] data;
         capacity = 0;
+        data = 0;
     }
 }
