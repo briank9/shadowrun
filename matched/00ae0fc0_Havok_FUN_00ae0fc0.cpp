@@ -1,14 +1,19 @@
-// STATUS: 75.2% x87 scale-by-w: spilled-t reload order not matched
+// STATUS: 94.4% (143/143B) const float& scalar broadcast in scale() helper matches second block byte-for-byte; first block differs on y/z fld st(0) vs fld [ecx+4]
 // FLAGS: /O2 /Gy /EHsc
 struct V4 { float x, y, z, w; };
 struct Xf {
     char pad_0[0x40];
-    V4 p;     // +0x40 .. +0x4c
-    V4 q;     // +0x50
+    V4 p;
+    V4 q;
     float pad_60[0x0c];
-    V4 r;     // +0x90
+    V4 r;
 };
-void FUN_00ae0fc0(const Xf* o, V4* out1, V4* out2);
+static __forceinline void scale(V4* d, const V4* s, const float& w) {
+    d->x = w * s->x;
+    d->y = w * s->y;
+    d->z = w * s->z;
+    d->w = w * s->w;
+}
 // FUNCTION: 00ae0fc0
 void FUN_00ae0fc0(const Xf* o, V4* out1, V4* out2) {
     V4* d = out1;
@@ -22,9 +27,5 @@ void FUN_00ae0fc0(const Xf* o, V4* out1, V4* out2) {
     d->z = d->z * t;
     d->w = t * d->w;
     float t2 = o->q.w;
-    volatile float t3 = t2;
-    out2->x = t3 * o->r.x;
-    out2->y = t3 * o->r.y;
-    out2->z = t3 * o->r.z;
-    out2->w = t3 * o->r.w;
+    scale(out2, &o->r, t2);
 }

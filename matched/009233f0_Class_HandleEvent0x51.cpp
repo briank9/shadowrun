@@ -1,4 +1,4 @@
-// STATUS: 75.3% player and actor registers exchanged, Pair copy and next item address differ (626 vs 627 bytes) | improved from 72.4% by handle: nonvolatile entry/copy obj read (family sweep)
+// STATUS: 75.3% baseline verified (unchanged)
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 #define _SECURE_SCL 0
