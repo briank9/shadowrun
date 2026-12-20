@@ -1,0 +1,1 @@
+00abc170	100.0	377	20	/O2 /Gy /GS-	improved from 0.0%: Rebuilt generic constraint dispatch. A by-reference parameter cursor and cached pointer avoid four reloads. Verified all 1720 bytes independently after resolving 25 case targets, the table address and 18 calls. 11 standalone and 9 grouped builds. RTM baseline from status.tsv.

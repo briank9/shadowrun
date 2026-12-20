@@ -1,0 +1,1 @@
+00613b00	100.0	191	9	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 0.6%: complete skeleton pose and rigid-body keyframe paths. Scoped root inverse and one row-indexed affine product for both operations matched all 2193 bytes. Includes 3 grouped builds.
