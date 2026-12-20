@@ -1,43 +1,43 @@
 # Matching progress
 
-_Updated 2026-12-20 07:33 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-20 07:36 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 67,653 | 71,469 | `███████████████████░` 94.66% |
-| **Code bytes** | 5,334,570 | 8,337,827 | `█████████████░░░░░░░` 63.98% |
-| Close (90-99.9%) | 579 | | |
+| **Functions** | 67,667 | 71,469 | `███████████████████░` 94.68% |
+| **Code bytes** | 5,335,517 | 8,337,827 | `█████████████░░░░░░░` 63.99% |
+| Close (90-99.9%) | 577 | | |
 
 ## Over time
 
-![history](history.svg?v=67653)
+![history](history.svg?v=67667)
 
-Recent pace: **117 functions/hour** (at this pace the remaining 3,816 would take ~1 days).
+Recent pace: **118 functions/hour** (at this pace the remaining 3,802 would take ~1 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=67653)
+![by function size](sizes.svg?v=67667)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 21,305 | 21,393 | `███████████████` 99.6% |
-| 16-63 | 27,772 | 28,155 | `███████████████` 98.6% |
-| 64-127 | 9,313 | 9,991 | `██████████████░` 93.2% |
+| 16-63 | 27,775 | 28,155 | `███████████████` 98.7% |
+| 64-127 | 9,324 | 9,991 | `██████████████░` 93.3% |
 | 128-511 | 7,690 | 9,061 | `█████████████░░` 84.9% |
 | 512-2047 | 1,501 | 2,480 | `█████████░░░░░░` 60.5% |
 | 2048+ | 72 | 389 | `███░░░░░░░░░░░░` 18.5% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=67653)
+![top contributors](top_contributors.svg?v=67667)
 
 
 ## By game area (largest 25, by name prefix)
 
 | area | done | total | |
 |---|---:|---:|---|
-| `unnamed (FUN_...)` | 26,158 | 26,741 | `███████████████` 97.8% |
-| `Havok` | 6,406 | 7,343 | `█████████████░░` 87.2% |
+| `unnamed (FUN_...)` | 26,161 | 26,741 | `███████████████` 97.8% |
+| `Havok` | 6,416 | 7,343 | `█████████████░░` 87.4% |
 | `StaticInit` | 7,286 | 7,289 | `███████████████` 100.0% |
 | `Wwise` | 3,803 | 4,262 | `█████████████░░` 89.2% |
 | `Obj` | 1,444 | 1,510 | `██████████████░` 95.6% |
@@ -64,7 +64,7 @@ Recent pace: **117 functions/hour** (at this pace the remaining 3,816 would take
 
 ## Who is working on what
 
-_As of 2026-12-20 12:34 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-20 12:37 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -80,15 +80,15 @@ _As of 2026-12-20 12:34 UTC (updated with every claim, renew and batch commit; a
 |---|---|---:|
 | [004bc9c0](../matched/004bc9c0_FUN_004bc9c0.cpp) | `FUN_004bc9c0` | 21 |
 | [00bcfcd0](../matched/00bcfcd0_FUN_00bcfcd0.cpp) | `FUN_00bcfcd0` | 26 |
-| [00aaec70](../matched/00aaec70_Havok_FUN_00aaec70.cpp) | `Havok_FUN_00aaec70` | 12 |
 | [004b5ff0](../matched/004b5ff0_IO_ClientUser_EISDInputUser_vf02.cpp) | `IO::ClientUser::EISDInputUser::vf02` | 19 |
-| [004b60d0](../matched/004b60d0_IO_ClientUser_EISDActionUser_vf02.cpp) | `IO::ClientUser::EISDActionUser::vf02` | 19 |
 | [00658790](../matched/00658790_FUN_00658790.cpp) | `FUN_00658790` | 10 |
+| [004b60d0](../matched/004b60d0_IO_ClientUser_EISDActionUser_vf02.cpp) | `IO::ClientUser::EISDActionUser::vf02` | 19 |
+| [00aaec70](../matched/00aaec70_Havok_FUN_00aaec70.cpp) | `Havok_FUN_00aaec70` | 12 |
 | [00bc40c0](../matched/00bc40c0_FUN_00bc40c0.cpp) | `FUN_00bc40c0` | 595 |
 | [0056d6b0](../matched/0056d6b0_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 518 |
 | [00564600](../matched/00564600_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 518 |
-| [00a70640](../matched/00a70640_Havok_FUN_00a70640.cpp) | `Havok_FUN_00a70640` | 528 |
 | [00a6e7e0](../matched/00a6e7e0_Havok_FUN_00a6e7e0.cpp) | `Havok_FUN_00a6e7e0` | 528 |
+| [00a70640](../matched/00a70640_Havok_FUN_00a70640.cpp) | `Havok_FUN_00a70640` | 528 |
 | [005a33b0](../matched/005a33b0_Bounds_ComputeMinMaxAABB.cpp) | `Bounds_ComputeMinMaxAABB` | 436 |
 | [0083bdd0](../matched/0083bdd0_FUN_0083bdd0.cpp) | `FUN_0083bdd0` | 105 |
 | [00578270](../matched/00578270_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 518 |

@@ -1,34 +1,8 @@
+// FLAGS: /O1 /Oy- /Gy
+struct Ob { int a; unsigned fl; int s; void Set(int off, int v) { *(int*)(off + (char*)this) = v; fl |= 2; } void Mk() { fl |= 1; } };
+struct Va { int k, v; };
+int __stdcall Get(Ob* h, Ob** o);
+int __stdcall As(int* d, int s);
+
 // FUNCTION: 00b77908
-// NAME: Prop_SetFromVariantType5
-// SIZE: 62
-// COMPILER: RTM
-// FLAGS: /O1 /Gy /Oy-
-
-struct Prop_00b77908 {
-    int f0;
-    unsigned int flags;
-    int str;
-};
-
-struct Var_00b77908 {
-    int type;
-    int val;
-};
-
-extern int __stdcall Resource_GetByHandle(Prop_00b77908* handle, Prop_00b77908** out);
-extern int __stdcall WStr_AssignAlloc(int* dst, int src);
-
-int __stdcall Prop_SetFromVariantType5(unsigned int p1, Prop_00b77908* prop, Var_00b77908* var) {
-    (void)p1;
-    int hr = Resource_GetByHandle(prop, &prop);
-    if (hr >= 0) {
-        if (!prop || var->type != 5) {
-            hr = (int)0x80070057;
-        } else {
-            int val = var->val;
-            prop->flags |= 1;
-            hr = WStr_AssignAlloc(&prop->str, val);
-        }
-    }
-    return hr;
-}
+int __stdcall F(int, Ob* h, Va* v) { int hr = Get(h, &h); if (hr >= 0) { Ob* o = h; if (o && v->k == 5) { int x = v->v; o->fl |= 1; hr = As(&o->s, x); } else hr = 0x80070057; } return hr; }

@@ -1,24 +1,10 @@
-// STATUS: 95.8% copied from near-twin 006864d0, which matches
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-#include <string.h>
-#pragma intrinsic(memcpy)
-extern char IIdent_vftable;      // 0xf0afd4
-extern char Moniker_vftable;     // 0xf0afe0
-
-struct MonX {
-  void* vptr;
-  int data[16];
-  __int64 key;                   // +0x48
-  int tail;                      // +0x50
-};
+// FLAGS: /O2 /Gy /arch:SSE2
+inline void* operator new(unsigned, void* p) throw() { return p; }
+struct Value { int v; unsigned m; };
+struct Blob { int w[16]; };
+struct Var { virtual void v0(); Blob b; int gap; Var(const Var& o) : b(o.b) {} };
+struct Cell : Value, Var { virtual void v0(); };
+struct X { Cell c; int tail; X(const X& o) : c(o.c), tail(o.tail) {} };
 
 // FUNCTION: 006841f0
-void __stdcall MonX_CopyFrom(MonX* d, const MonX* s) {
-  if (d == 0) return;
-  const __int64* k = s ? &s->key : 0;
-  d->key = *k;
-  d->vptr = &IIdent_vftable;
-  memcpy(d->data, s->data, 64);
-  d->vptr = &Moniker_vftable;
-  d->tail = s->tail;
-}
+void F(X* p, const X& o) { new(p) X(o); }
