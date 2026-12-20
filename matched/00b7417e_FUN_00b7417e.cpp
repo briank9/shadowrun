@@ -1,4 +1,5 @@
-// STATUS: 67.5% (success path returns its own ret; original jumps to a shared ret and the error block falls into it)
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
 // Stdcall HRESULT-style helper: copies an int from a tagged value (tag 6) into an object.
 struct Val { int tag; int i; };
 struct Obj { int a0; int f4; int f8; unsigned flags; };

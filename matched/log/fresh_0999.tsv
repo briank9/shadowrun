@@ -1,0 +1,3 @@
+008874a0	Connect::ParamErrorBase::ctor_dtor	PARTIAL	80.8%	773	Unchanged (kept main copy)
+00b82549	UI_SetControlState	PARTIAL	80.8%	276	Unchanged (kept main copy; block layout differs)
+00be19f0	Havok_FUN_00be19f0	MATCH	100.0%	26	MATCH 26/26B (80.8% -> 100.0%): hoisting double d = p->v + 1.1920928955078125e-07 before the byte store at +4 emits fld before mov [eax+4],dl
