@@ -1,0 +1,3 @@
+006a1200	MATCH	100.0	49.1% -> 100.0% MATCH (57/57B): /O2 /Gy /EHsc with local unsigned int a before q->AppendNodeAlloc18(&a)
+009b52c0	MATCH	100.0	49.1% -> 100.0% MATCH (107/107B): __declspec(novtable) on Base2 eliminates duplicate vptr store under cl 13.10 /O2 /Gy
+009e3830	PARTIAL	49.1	cl 13.10: tested 3 variants (start ptr, /Os, /arch:SSE2); best 47.9% vs main 49.1%

@@ -1,6 +1,6 @@
+// STATUS: MATCH (100.0% byte-identical)
 // FUNCTION: 0x006a1200
-// STATUS: 49.1% improved from 32.8% (55B vs 57B); /O1 /Gy + hoisted ListB* q matched prologue exactly
-// FLAGS: /O1 /Gy
+// FLAGS: /O2 /Gy /EHsc
 struct NetDyconetClientB { void vf03(unsigned int p); };
 void* __cdecl Factory_CreateNetworkAddress(void* base, int b28);
 struct ListB { void AppendNodeAlloc18(unsigned int* pp); };
@@ -13,6 +13,6 @@ struct PartyClientB {
 void PartyClientB::vf03(unsigned int p2) {
   ListB* q = (ListB*)p2;
   ((NetDyconetClientB*)this)->vf03(p2);
-  p2 = (unsigned int)Factory_CreateNetworkAddress((char*)this + 0x98, field_b28);
-  q->AppendNodeAlloc18(&p2);
+  unsigned int a = (unsigned int)Factory_CreateNetworkAddress((char*)this + 0x98, field_b28);
+  q->AppendNodeAlloc18(&a);
 }

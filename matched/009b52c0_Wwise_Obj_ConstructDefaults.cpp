@@ -1,4 +1,4 @@
-// STATUS: 49.1% cl 13.10 vtable store scheduling between zero blocks
+// STATUS: MATCH (100.0% byte-identical)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Base1 {
@@ -6,8 +6,8 @@ struct Base1 {
     char pad1[0x18];
     Base1(int a);
 };
-struct Base2 {
-    virtual void v2();
+struct __declspec(novtable) Base2 {
+    virtual void v2() = 0;
     char pad2[0x44];
     int f64, f68, f6c, f70, f74;
     char pad3[0xc];

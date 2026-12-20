@@ -1,0 +1,3 @@
+009e44a0	PARTIAL	49.1	cl 13.10: tested 3 variants (start ptr, /Os, /arch:SSE2); best 47.9% vs main 49.1%
+00b8d04e	PARTIAL	48.8	tested 9 variants (const-on-left, strict <, value, static const, /O2, extern const float); tied 48.8%
+009cb600	PARTIAL	48.6	cl 13.10: tested 3 variants (shift key, /Os, /O1); best 28.4% vs main 48.6%
