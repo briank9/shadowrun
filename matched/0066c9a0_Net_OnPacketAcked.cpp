@@ -1,4 +1,4 @@
-// STATUS: 77.7% log ptr ebx/ebp swap vs name ptr; dead hi-store scheduling of by-value PacketId copies (alt: scratch/big_1669_u_b.cpp)
+// STATUS: MATCH
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -12,7 +12,7 @@ struct LogObj {
 };
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 
-extern LogObj* g_packetLog;                      // 0x17b786c
+static LogObj* g_packetLog;                      // 0x17b786c
 
 __forceinline LogObj* PacketLog()
 {
@@ -30,15 +30,30 @@ __forceinline LogObj* PacketLog()
     return p;
 }
 
-struct PacketId { unsigned __int64 v; };
+struct PacketId {
+    unsigned __int64 v;
+    unsigned Id() const { return (unsigned)v; }
+};
 
 struct Counters { void AddInt64(int v); };
-struct Ring { char pad_0[0x10]; int count; unsigned char done[128]; void ClearCompleted();
-    void Ack(const PacketId& id) { done[(unsigned)id.v & 0x7f] = 1; count++; ClearCompleted(); } };
+struct Ring {
+    char pad_0[0x10];
+    int count;
+    unsigned char done[128];
+    void ClearCompleted();
+    void Ack(PacketId id) {
+        done[id.Id() & 0x7f] = 1;
+        count++;
+        ClearCompleted();
+    }
+};
 struct FragOwner { void AckIfIdle(unsigned __int64 id); };
 struct Listener { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void OnAck(unsigned __int64 id); };
 struct SlotInfo { int bits; int x; };
-struct SlotTable { SlotInfo e[128]; int Bits(PacketId id) { return e[(unsigned)id.v & 0x7f].bits; } };
+struct SlotTable {
+    SlotInfo e[128];
+    int Bits(PacketId id) { return e[id.Id() & 0x7f].bits; }
+};
 
 struct Conduit {
     char name[0x1e4];
@@ -53,8 +68,8 @@ struct Conduit {
     Listener* listener;
     virtual void BuildName();
     const char* Name() { if (name[0] == 0) BuildName(); return name; }
+    static __forceinline void MarkSlot(Ring* r, PacketId id) { r->Ack(id); }
     void Count(PacketId id) { stats.AddInt64(slots.Bits(id)); }
-    void Mark(PacketId id) { ring.Ack(id); }
     void OnPacketAcked(const PacketId& id);
 };
 
@@ -63,11 +78,11 @@ void Conduit::OnPacketAcked(const PacketId& id)
 {
     LogObj* p = PacketLog();
     if (p->level >= p->cfg->level) {
-        PacketId c = id;
-        Log_FormatMessage(p, "%s: packet #%d acknowledged, size in bits %d", Name(), (unsigned)c.v, slots.Bits(id));
+        int size = slots.Bits(id);
+        Log_FormatMessage(p, "%s: packet #%d acknowledged, size in bits %d", Name(), id.Id(), size);
     }
     Count(id);
-    Mark(id);
+    MarkSlot(&ring, id);
     frags.AckIfIdle(id.v);
     if (listener != 0)
         listener->OnAck(id.v);

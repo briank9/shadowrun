@@ -1,6 +1,4 @@
-// STATUS: 77.0% only the first handle resolve differs: original keeps e.obj in eax (test eax; mov ebp,eax; je) with an out-of-line xor ebp fail path; every plain Resolve form coalesces cur into ebp (34.8%), this two-test Resolve2 gives the eax copy but splits the null path
-#define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
-#define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
+// STATUS: MATCH
 
 struct Color {
   int value;
@@ -153,26 +151,17 @@ extern HandleEntry g_HandleTable[];
 
 __forceinline Target* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
-  Target* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o; unsigned hh = h; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
+  Target* obj = q->obj;
+  unsigned tag = q->tag;
+  // Snapshot both fields, then compare the saved tag before using the pointer.
+  HandleEntry e;
+  ((volatile HandleEntry&)e).obj = obj;
+  unsigned handle = h;
+  ((volatile HandleEntry&)e).tag = tag;
+  unsigned __int64 a = ((volatile HandleEntry&)e).tag;
+  unsigned __int64 b = handle;
   if (a == b) return e.obj;
   return 0;
-}
-
-__forceinline Target* Resolve2(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Target* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o; unsigned hh = h; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a != b) return 0;
-  Target* r = e.obj;
-  if (!r) return 0;
-  return r;
 }
 
 struct ActorRef {
@@ -233,7 +222,7 @@ struct Actor {
 
 // FUNCTION: 0077d7f0
 void Actor::SetActiveState(ActorRef* r) {
-  Target* cur = Resolve2(&g_HandleTable[h & 0xffff], h);
+  Target* cur = Resolve(&g_HandleTable[h & 0xffff], h);
   if (cur) Link(cur);
   Target* t = Resolve(&g_HandleTable[r->h & 0xffff], r->h);
   if (t) {

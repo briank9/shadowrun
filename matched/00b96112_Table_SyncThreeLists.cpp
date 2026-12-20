@@ -1,5 +1,4 @@
-// STATUS: 49.0% partial (COMPILER 1310; was 39.1% with VS2005)
-// COMPILER: 1310
+// STATUS: 97.5% All 396 bytes align. Ten register operand bytes differ in the row count maximum.
 // Table_SyncThreeLists: splits three text lists, resizes the table rows to the longest one and fills each column.
 // FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
@@ -62,8 +61,8 @@ struct Arr {
     Elem* data;
     int count;
     int cap;
-    Arr() : data(0), count(0), cap(0) {}
-    ~Arr();                                             // 0xb7ad10
+    void Init() { data = 0; count = 0; cap = 0; }
+    void Release();                                             // 0xb7ad10
 };
 
 void __stdcall Text_StripCrLf(int text, Arr* out);      // 0xb96094
@@ -90,14 +89,28 @@ struct Table {
 // FUNCTION: 00b96112
 void Table::SyncThreeLists()
 {
-    Arr l0;
+    // The three lists are initialized in display order and released in reverse.
+    struct Columns { Arr first, third, second; } cols;
+    Arr& l0 = cols.first;
+    Arr& l1 = cols.second;
+    Arr& l2 = cols.third;
+
+    l0.Init();
     Text_StripCrLf(text0, &l0);
-    Arr l1;
+    l1.Init();
     Text_StripCrLf(text1, &l1);
-    Arr l2;
+    l2.Init();
     Text_StripCrLf(text2, &l2);
+
     int cur = Obj_GetQueryValueClamped(hObj);
-    int n = MAX(MAX(l0.count, l1.count), l2.count);
+    int longest = MAX(l0.count, l1.count);
+    int n;
+    if (longest > l2.count) {
+        int rows = l0.count;
+        if (rows <= l1.count) rows = *(const volatile int*)&l1.count;
+        n = rows;
+    } else n = l2.count;
+
     if (n > cur)
         Table_InsertRows(hObj, cur, n - cur);
     else
@@ -105,43 +118,50 @@ void Table::SyncThreeLists()
     Resource_InvokeChainWithValue(Lookup_GetCachedValue(hObj), 0);
     if (Ui_QueryPairOutPtr(hObj, 0) == 0)
         Resource_InvokeChainWithMsgObj(Lookup_GetCachedValue(hObj), 0);
+
     {
-    volatile int i = 0;
-    if (0 < l0.count) {
-        Elem* p = l0.data;
-        do {
-        Table_SetCol0(hObj, i, p->text);
-        i++;
-        p++;
-        } while (i < l0.count);
+        volatile int i = 0;
+        if (0 < l0.count) {
+            Elem* p = l0.data;
+            do {
+                Table_SetCol0(hObj, i, p->text);
+                i++;
+                p++;
+            } while (i < l0.count);
+        }
+        for (int j = *(volatile int*)&l0.count; j < n; j++)
+            Table_SetCol0(hObj, j, 0);
     }
-    for (int j = *(volatile int*)&l0.count; j < n; j++)
-        Table_SetCol0(hObj, j, 0);
-    }
+
     {
-    volatile int i = 0;
-    if (0 < l1.count) {
-        Elem* p = l1.data;
-        do {
-        Table_SetCol1(hObj, i, p->text);
-        i++;
-        p++;
-        } while (i < l1.count);
+        volatile int i = 0;
+        if (0 < l1.count) {
+            Elem* p = l1.data;
+            do {
+                Table_SetCol1(hObj, i, p->text);
+                i++;
+                p++;
+            } while (i < l1.count);
+        }
+        for (int j = *(const volatile int*)&l1.count; j < n; j++)
+            Table_SetCol1(hObj, j, 0);
     }
-    for (int j = *(volatile int*)&l1.count; j < n; j++)
-        Table_SetCol1(hObj, j, 0);
-    }
+
     {
-    volatile int i = 0;
-    if (0 < l2.count) {
-        Elem* p = l2.data;
-        do {
-        Table_SetCol2(hObj, i, p->text, 0, 0, 0);
-        i++;
-        p++;
-        } while (i < l2.count);
+        volatile int i = 0;
+        if (0 < l2.count) {
+            Elem* p = l2.data;
+            do {
+                Table_SetCol2(hObj, i, p->text, 0, 0, 0);
+                i++;
+                p++;
+            } while (i < l2.count);
+        }
+        for (int j = *(volatile int*)&l2.count; j < n; j++)
+            Table_SetCol2(hObj, j, 0, 0, 0, 0);
     }
-    for (int j = *(volatile int*)&l2.count; j < n; j++)
-        Table_SetCol2(hObj, j, 0, 0, 0, 0);
-    }
+
+    l2.Release();
+    l1.Release();
+    l0.Release();
 }
