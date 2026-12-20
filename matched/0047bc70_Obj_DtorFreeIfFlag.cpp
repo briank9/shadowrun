@@ -1,27 +1,22 @@
-// STATUS: 36.0% heap/spill register choice (ecx/eax/edx) and the test reload from [esi+0x30] still differ
-extern void* g_uiHeap;                                 // DAT_011e86d8
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// FUNCTION: 0047bc70
+extern void* g_uiHeap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
-
-struct Base4 {
-  void Dtor();
-};
-
+struct Base4 { void Dtor(); };
 struct Obj {
   char p0[4];
   char pad4[0x14];
   void* f18;
   char p1[0x14];
-  unsigned f30;
+  volatile unsigned f30;
   void DtorFreeIfFlag();
 };
-
-// FUNCTION: 0047bc70
 void Obj::DtorFreeIfFlag() {
-  unsigned fl = f30;
-  if (fl & 0x10000) {
-    void* h = g_uiHeap;
+  if (f30 & 0x10000) {
     void* volatile p = f18;
-    Mem_FreeOrRelease(p, h);
+    void* p2 = p;
+    void* h = g_uiHeap;
+    Mem_FreeOrRelease(p2, h);
   }
   ((Base4*)((char*)this + 4))->Dtor();
 }
