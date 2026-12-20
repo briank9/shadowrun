@@ -1,5 +1,4 @@
-// STATUS: 79.8%
-// FUNCTION: 0x009a1160
+// FUNCTION: 009a1160
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -67,9 +66,9 @@ struct HashTable {
     HashNode* m_table[31];
 
     struct Iterator {
-        HashTable* pTable;
-        AkUInt32 uBucket;
         HashNode* pNode;
+        AkUInt32 uBucket;
+        HashTable* pTable;
 
         Iterator& operator++() {
             pNode = pNode->pNext;
