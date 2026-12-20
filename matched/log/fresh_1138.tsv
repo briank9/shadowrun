@@ -1,0 +1,3 @@
+00510a20	PARTIAL	56.6%	unchanged (RTM 56.6%)
+007a6930	MATCH	100.0%	56.6% -> 100.0% float literal 0.001f + /arch:SSE2 emits comiss (71/71B)
+007d5a60	PARTIAL	56.6%	unchanged (RTM 56.6%)
