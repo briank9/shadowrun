@@ -1,0 +1,3 @@
+008eaef0	100.0	81	5	/O2 /Gy /EHsc /arch:SSE2	improved from 38.1%: nested float selects with a local zero after the dot product matched both branches and SSE2 scheduling (72 variants in one sink run).
+009de910	36.9	1	0	-	unchanged: skipped Wwise, requires VS .NET 2003 compiler 13.10.3077.
+005d1aa0	100.0	16	3	/O2 /Gy /EHsc /arch:SSE2	improved from 36.6%: a volatile int state at +0x1a0 gives the original mov/test pair.

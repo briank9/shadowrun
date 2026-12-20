@@ -1,0 +1,1 @@
+0060f000	100.0	169	9	/O2 /Gy /EHsc /arch:SSE2	improved from 0.9%: world ray group query. Named hkWorld* before broad-phase load fixes registers. Advance ray before decrement. 5 checks + 4 sink compiles (249 variants).

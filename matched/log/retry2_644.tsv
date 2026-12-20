@@ -1,0 +1,1 @@
+006a7140	100.0	108	6	default	improved from 0.6%: Matrix::operator[] on both inputs, separate reference to Current() result and direct translation reads fixed SSE2 scheduling (one 244-variant compile).
