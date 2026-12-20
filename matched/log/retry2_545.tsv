@@ -1,0 +1,4 @@
+005da1f0	87.1	209	9	/O2 /Gy /EHsc	new partial (ClearBit inline + BitField member Clear + cached short* slot)
+007ed420	57.2	210	11	/O2 /Gy	new partial (placement new[] + __stdcall FreePool_466680 + local n)
+00500f10	52.9	210	7	/O2 /Gy /arch:SSE2	new partial (plane distance double-promoted dot product, 210/210B)
+00a6ac60	2.9	209	3	/O1 /Gy	new partial (hkConvexListShape::vf0B support loop)

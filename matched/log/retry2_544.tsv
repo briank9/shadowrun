@@ -1,0 +1,4 @@
+005610c0	100.0	198	7	/O2 /Gy	MATCH placement new[] + __stdcall FreePool_466680 + Elem operator= + while(n--)
+00ad1d20	16.2	208	3	/O1 /Gy	new partial (Havok collision dispatcher)
+004f2d00	10.1	208	4	/O2 /Gy	new partial (handle table doubly-linked list walk)
+006293f0	9.1	198	3	/O2 /Gy /arch:SSE2	new partial (4-lane double-promoted multiply)
