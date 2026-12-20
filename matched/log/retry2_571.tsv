@@ -1,0 +1,3 @@
+00acb0f0	hkSimpleConstraintContactMgr::vf06	343	11.1	PARTIAL	00acb0f0_hkSimpleConstraintContactMgr_vf06.cpp	v1=0.0%(sym mismatch) v2=11.1%(root walk+__cdecl hk_00acc820/acc2e0) v3=11.1%(double 256.0/128.0)
+00b19700	Havok::hk_00b19700	343	17.0	PARTIAL	00b19700_Havok_hk_00b19700.cpp	v1=0.0%(sym mismatch) v2=11.3%(4x unrolled fabs*scale loop) v3=17.0%(pointer-offset unroll)
+00b1ae20	Havok::hk_00b1ae20	344	100.0	MATCH	00b1ae20_Havok_hk_00b1ae20.cpp	v1=0.0%(sym mismatch) v2=40.2% v3=16.9% v4=98.5%(fixed m_base+0x28+cached inner) v5=40.2% v6=100.0%(hkBool hidden return)
