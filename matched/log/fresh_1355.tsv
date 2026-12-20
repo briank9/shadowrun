@@ -1,0 +1,3 @@
+00536560	100.0	2	1	/O2 /Gy	MATCH: replaced raw vtable cast with typed Mgr536560 virtual method call
+00603e70	13.8	0	1	/O2 /Gy /EHsc /arch:SSE2	unchanged vs main; skipped further variants this pass
+006ed820	13.8	0	1	/O2 /Gy /EHsc	unchanged vs main; skipped further variants this pass
