@@ -21042,7 +21042,7 @@ matched/00619d70_Map_LookupValueOffset18.cpp	4fb57cd22130	00619d70	Map_LookupVal
 matched/00619dd0_std_bad_alloc_ctor_dtor.cpp	f69db3cf41db	00619dd0	std::bad_alloc::ctor_dtor	100.0	359
 matched/00619f40_FUN_00619f40.cpp	a7c1d6c9829c	00619f40	FUN_00619f40	53.6	84
 matched/00619fa0_Obj_LockedStoreToSlot.cpp	865c55171984	00619fa0	Obj_LockedStoreToSlot	100.0	46
-matched/00619fd0_FUN_00619fd0.cpp	59c9289d35e0	00619fd0	FUN_00619fd0	72.6	113
+matched/00619fd0_FUN_00619fd0.cpp	a6e80240643b	00619fd0	FUN_00619fd0	100.0	113
 matched/0061a050_FUN_0061a050.cpp	d950a1b100b7	0061a050	FUN_0061a050	39.9	183
 matched/0061a110_Connect_ParamErrorBase_ctor_dtor.cpp	aa803f67fa2f	0061a110	Connect::ParamErrorBase::ctor_dtor	100.0	461
 matched/0061a2e0_FUN_0061a2e0.cpp	50d4ef57a18b	0061a2e0	FUN_0061a2e0	100.0	9
@@ -28119,7 +28119,7 @@ matched/00701640_sr_srLightManager_vf2D.cpp	3d3ebdcdbdd3	00701640	sr::srLightMan
 matched/00701750_Anim_ComputeWeightArray.cpp	35a4dc24c555	00701750	Anim_ComputeWeightArray	100.0	811
 matched/00701a80_Snapshot_FillBuffer.cpp	e4bdb72e2747	00701a80	Snapshot_FillBuffer	100.0	1215
 matched/00701f40_Class_UpdateMatrixPipeline.cpp	3b22de4351c4	00701f40	Class_UpdateMatrixPipeline	30.0	9708
-matched/00704530_FUN_00704530.cpp	3d0ca566bad1	00704530	FUN_00704530	88.9	117
+matched/00704530_FUN_00704530.cpp	20f45a34c2e8	00704530	FUN_00704530	100.0	117
 matched/007045b0_Lookup_FindMatchingByKey.cpp	8a8a1bb00481	007045b0	Lookup_FindMatchingByKey	100.0	353
 matched/00704720_sr_srLightManager_vf1B.cpp	1dff8c938b80	00704720	sr::srLightManager::vf1B	100.0	445
 matched/007048e0_Mesh_BuildGridVertices.cpp	35479ae16d35	007048e0	Mesh_BuildGridVertices	98.7	918
@@ -35082,7 +35082,7 @@ matched/00806730_sr_Bot_Grenade_vf32.cpp	3499041f95c5	00806730	sr::Bot_Grenade::
 matched/00806bd0_sr_Bot_Grenade_vf3B.cpp	5c134386d726	00806bd0	sr::Bot_Grenade::vf3B	100.0	443
 matched/00806d90_sr_Bot_Grenade_vf36.cpp	f6fc88ee86c5	00806d90	sr::Bot_Grenade::vf36	100.0	97
 matched/00806e00_sr_Bot_Grenade_vf37.cpp	bf8ddd3f45b9	00806e00	sr::Bot_Grenade::vf37	100.0	189
-matched/00806ec0_FUN_00806ec0.cpp	8df29e3998f2	00806ec0	FUN_00806ec0	60.0	120
+matched/00806ec0_FUN_00806ec0.cpp	c4e9d6e2045d	00806ec0	FUN_00806ec0	100.0	120
 matched/00806f40_std_bad_alloc_ctor_dtor.cpp	ac1acb988297	00806f40	std::bad_alloc::ctor_dtor	100.0	248
 matched/00807040_FUN_00807040.cpp	b96d4d1650f7	00807040	FUN_00807040	100.0	8
 matched/00807050_Global_ReleaseSingleton_00807050.cpp	7cec84f5344b	00807050	Global_ReleaseSingleton_00807050	100.0	29
@@ -35508,7 +35508,7 @@ matched/008182c0_sr_Bot_Ghost_vf01.cpp	2475249cb84b	008182c0	sr::Bot_Ghost::vf01
 matched/00818320_sr_Bot_Ghost_vf02.cpp	b599f6d178f1	00818320	sr::Bot_Ghost::vf02	100.0	47
 matched/00818350_sr__Bot_Ghost__vf32.cpp	dfef11820807	00818350	sr::Bot_Ghost::vf32	100.0	120
 matched/008183d0_sr_Bot_Ghost_vf3B.cpp	d02a0103d79b	008183d0	sr::Bot_Ghost::vf3B	100.0	444
-matched/00818590_FUN_00818590.cpp	64c7f458f681	00818590	FUN_00818590	60.0	120
+matched/00818590_FUN_00818590.cpp	48d2190707fc	00818590	FUN_00818590	100.0	120
 matched/00818610_std_bad_alloc_ctor_dtor.cpp	8ca749f7ae8e	00818610	std::bad_alloc::ctor_dtor	100.0	248
 matched/00818710_Global_ReleaseSingletonG.cpp	f50daece4cff	00818710	Global_ReleaseSingletonG	100.0	29
 matched/00818730_FUN_00818730.cpp	1ecda94ffbd7	00818730	FUN_00818730	100.0	32
@@ -51807,7 +51807,7 @@ matched/00a538b0_Havok_FUN_00a538b0.cpp	d9554a00c7ca	00a538b0	Havok_FUN_00a538b0
 matched/00a538d0_hkTriangleShape_vf08.cpp	46154dcb5496	00a538d0	hkTriangleShape::vf08	100.0	11
 matched/00a538e0_hkTriangleShape_vf0A.cpp	d9fb516ce3a8	00a538e0	hkTriangleShape::vf0A	100.0	30
 matched/00a53900_hkTriangleShape_vf0C.cpp	a6699babb923	00a53900	hkTriangleShape::vf0C	19.2	676
-matched/00a53bb0_hkTriangleShape_vf0E.cpp	abd74602dcbf	00a53bb0	hkTriangleShape::vf0E	96.4	112
+matched/00a53bb0_hkTriangleShape_vf0E.cpp	2ba05eb6d0fb	00a53bb0	hkTriangleShape::vf0E	100.0	112
 matched/00a53c20_hk_00a53c20.cpp	71a20b8cd974	00a53c20	Havok::hk_00a53c20	32.8	305
 matched/00a53d60_hkTriangleShape_vf06.cpp	3b8bcef138d9	00a53d60	hkTriangleShape::vf06	99.2	1031
 matched/00a54170_hkTriangleShape_vf09.cpp	48b23ae7fbc2	00a54170	hkTriangleShape::vf09	48.0	243

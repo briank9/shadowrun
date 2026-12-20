@@ -1,31 +1,15 @@
-// FLAGS: /O2 /Gy /EHsc
+// FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
-void* __stdcall Mem_FreeOrRelease(void* p, void* heap);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* DAT_011e86d8;
 struct Svc { virtual ~Svc() {} };
-struct Inner {
-    void Take(int* out, int k, void* p);
-    void* m_0;
-    void* m_4;
-    int m_8;
-    char crit[0x18];
-};
-extern Svc* g_svc_fb4;
-extern Inner* g_inner_fb0;
+struct Nd { Nd* n; };
+struct It { Nd* p; It() {} It(Nd* q) : p(q) {} };
+struct Ls { void* a; Nd* h; int n; It Er(It b, It e); ~Ls() { Er(It(h->n), It(h)); Mem_FreeOrRelease(h, DAT_011e86d8); h = 0; n = 0; } };
+struct Cr { char c[0x18]; ~Cr() { DeleteCriticalSection(c); } };
+struct Inner { Ls l; Cr crit; void operator delete(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); } };
+extern Svc* g_s;
+extern Inner* g_i;
 
 // FUNCTION: 00619fd0
-void Shutdown_619fd0() {
-    int k;
-    if (g_svc_fb4) delete g_svc_fb4;
-    Inner* b = g_inner_fb0;
-    g_svc_fb4 = 0;
-    if (b) {
-        DeleteCriticalSection(&b->crit);
-        b->Take(&k, *(int*)b->m_4, b->m_4);
-        Mem_FreeOrRelease(b->m_4, DAT_011e86d8);
-        b->m_4 = 0;
-        b->m_8 = 0;
-        Mem_FreeOrRelease(b, DAT_011e86d8);
-        g_inner_fb0 = 0;
-    }
-}
+void F() { if (g_s) delete g_s; g_s = 0; if (g_i) delete g_i; g_i = 0; }

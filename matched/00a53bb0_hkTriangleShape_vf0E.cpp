@@ -1,26 +1,5 @@
-// FLAGS: /O2 /Gy /EHsc
-struct Vec4 { float x, y, z, w; };
-struct hkTriangleShape {
-    char pad[0x20];
-    Vec4 m_v0;
-    Vec4 m_v1;
-    Vec4 m_v2;
-    void vf0E(Vec4* out);
-};
-
+// FLAGS: /O2 /Gy
+struct V4 { float x, y, z, w; void A(const V4& a, const V4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; } void Ad(const V4& a) { x += a.x; y += a.y; z += a.z; w += a.w; } void Ae(const V4& a) { x = a.x + x; y = a.y + y; z = a.z + z; w = a.w + w; } void M(double k) { x = (float)(x * k); y = (float)(y * k); z = (float)(z * k); w = (float)(w * k); } void Mf(float k) { x *= k; y *= k; z *= k; w *= k; } };
+struct O { char p[0x20]; V4 a, b, c; void F(V4* o); };
 // FUNCTION: 00a53bb0
-void hkTriangleShape::vf0E(Vec4* out) {
-    out->x = m_v0.x + m_v1.x;
-    out->y = m_v0.y + m_v1.y;
-    out->z = m_v0.z + m_v1.z;
-    out->w = m_v0.w + m_v1.w;
-    out->x = m_v1.x + out->x;
-    out->y = m_v1.y + out->y;
-    out->z = m_v1.z + out->z;
-    out->w = m_v1.w + out->w;
-    float third = (float)(1.0 / 3.0);
-    out->x = out->x * third;
-    out->y = out->y * third;
-    out->z = out->z * third;
-    out->w = out->w * third;
-}
+void O::F(V4* o) { o->A(a, b); o->Ad(b); o->M(0.3333333432674408); }

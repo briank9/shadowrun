@@ -35,22 +35,5 @@ struct Cls_704530 {
 };
 
 int Cls_704530::FUN_00704530(Lookup_704530* lookup, int idx, int* outId) {
-    SubObj_704530* obj = lookup->Find_548100(idx, -1);
-    if (obj) {
-        if (outId) {
-            *outId = obj->m_id;
-        }
-        int res = obj->Get_5391e0();
-        if (res) {
-            return res;
-        }
-        res = m_arr[idx].Get_5391e0();
-        if (res) {
-            obj->Set_47c770(res);
-            return res;
-        }
-    } else if (outId) {
-        *outId = -1;
-    }
-    return g_mgr_1279be8->m_sub.Get_53abe0();
+int res; SubObj_704530* obj = lookup->Find_548100(idx, -1); if (obj) { if (outId) *outId = obj->m_id; int r = obj->Get_5391e0(); if (r) return r; ArrElem_704530& e = m_arr[idx]; res = e.Get_5391e0(); if (res) { obj->Set_47c770(res); return res; } } else if (outId) *outId = -1; return g_mgr_1279be8->m_sub.Get_53abe0();
 }
