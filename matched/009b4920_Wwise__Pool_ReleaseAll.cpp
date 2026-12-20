@@ -1,4 +1,4 @@
-// STATUS: 46.3% (from twin 009c5360)
+// STATUS: MATCH
 // FUNCTION: 009b4920
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -11,7 +11,7 @@ namespace MemoryMgr {
 
 struct Node {
     Node* pNext;
-    int item;
+    int item[5];
 };
 
 struct AkList2 {

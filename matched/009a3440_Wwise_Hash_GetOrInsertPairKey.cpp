@@ -1,45 +1,50 @@
-// FLAGS: /O2 /Gy /G6
 // COMPILER: 1310
-// FUNCTION: 0x009a3440
-// STATUS: PARTIAL 94.8%
-extern "C" void* __cdecl AkMalloc(int poolId, unsigned int size);
+// FLAGS: /O2 /Gy
+// FUNCTION: 009a3440
+namespace AK {
+namespace MemoryMgr {
+    void* Malloc(long in_poolId, unsigned long in_uSize);
+}
+}
 
-struct HNode {
-    HNode* next;
-    unsigned int k1;
-    unsigned int k2;
+struct HashNode {
+    HashNode* pNext;
+    int k1;
+    int k2;
     int val;
 };
 
-struct HashTbl {
-    int m_pool;
-    HNode* m_buckets[31];
-    int m_count;
-    int* GetOrInsert(unsigned int k1, unsigned int k2);
+struct Key { int k1, k2; };
+struct HashTable {
+    long m_poolId;             // +0x00
+    HashNode* m_buckets[0x1f]; // +0x04 .. +0x7c
+    unsigned long m_count;     // +0x80
+
+    int* Find(int k1, int k2, unsigned int h) {
+        HashNode* p = m_buckets[h];
+        while (p != 0) {
+            if (p->k1 == k1 && p->k2 == k2)
+                return &p->val;
+            p = p->pNext;
+        }
+        return 0;
+    }
+
+    int* AK_AllocArray(Key k);
 };
 
-int* HashTbl::GetOrInsert(unsigned int k1, unsigned int k2) {
-    unsigned int idx = (k2 + k1) % 31;
-    HNode* n = m_buckets[idx];
-    int* ret = 0;
-    while (n) {
-        if (n->k1 == k1 && n->k2 == k2) {
-            ret = &n->val;
-            break;
-        }
-        n = n->next;
-    }
-    if (!ret) {
-        n = (HNode*)AkMalloc(m_pool, 0x10);
-        if (!n) {
-            return 0;
-        }
-        n->next = m_buckets[idx];
-        n->k1 = k1;
-        n->k2 = k2;
-        m_buckets[idx] = n;
-        m_count++;
-        ret = &n->val;
-    }
-    return ret;
+int* HashTable::AK_AllocArray(Key k) {
+    unsigned int h = (unsigned int)(k.k1 + k.k2) % 0x1f;
+    int* pVal = Find(k.k1, k.k2, h);
+    if (pVal != 0)
+        return pVal;
+    HashNode* pNew = (HashNode*)AK::MemoryMgr::Malloc(m_poolId, sizeof(HashNode));
+    if (pNew == 0)
+        return 0;
+    pNew->pNext = m_buckets[h];
+    pNew->k1 = k.k1;
+    pNew->k2 = k.k2;
+    m_buckets[h] = pNew;
+    m_count++;
+    return &pNew->val;
 }

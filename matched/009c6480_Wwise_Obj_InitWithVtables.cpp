@@ -1,12 +1,13 @@
-// STATUS: 88.0% cl 13.10 /O2 /Gy; exact 75/75B, Base2 vtbl/m_id store order swapped
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Base1 {
     virtual void v0();
 };
+struct Id { int v; __forceinline Id(const int& i) : v(i) {} };
 struct Base2 {
     virtual void v0();
-    int m_id;
+    Id m_id;
     Base2(int id) : m_id(id) {}
 };
 struct Obj : Base1, Base2 {
