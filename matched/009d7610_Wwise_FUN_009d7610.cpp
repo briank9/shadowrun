@@ -1,9 +1,6 @@
-// STATUS: 10.6% (cl 13.10 /O2 /Gy; StreamDecoder::GetBuffer)
-// TARGET: 0x009d7610
-// FUNCTION: 0x009d7610
+// STATUS: PARTIAL
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// NAME: Wwise_FUN_009d7610
 
 struct AkBuf {
     void* data;                 // 0x00
@@ -75,42 +72,38 @@ struct StreamDecoder {
     int GetBuffer(AkBuf* out);
 };
 
+// FUNCTION: 009d7610
 int StreamDecoder::GetBuffer(AkBuf* out) {
-    if (!codec) {
-        out->Clear();
-        return 2;
-    }
-    if (out->maxFrames == 0) {
-        return 0x11;
-    }
-    if (!pOutBuf) {
+    int res = 2;
+    if (codec != 0) {
+        if (out->maxFrames == 0) {
+            return 0x11;
+        }
+        if (pOutBuf != 0) {
+            BufDesc desc;
+            desc.frames = out->maxFrames;
+            desc.valid = 0;
+            unsigned int ch = ctx->fmt->channelMask & 0xf;
+            desc.ch0 = pOutBuf;
+            if (ch == 1) {
+                desc.ch1 = 0;
+            } else if (ch == 2) {
+                desc.ch1 = pOutBuf + out->maxFrames;
+            }
+            BufDesc* pDesc = &desc;
+            LockDecode(lockHandle);
+            res = codec->Decode(&pDesc);
+            UnlockDecode(lockHandle);
+            out->data = desc.ch0;
+            out->validFrames = (unsigned short)desc.valid;
+            out->allocFrames = (ctx->GetNumChannels() == 1) ? (unsigned short)ch : 1;
+            if (res == 0x2d || res == 0x11) {
+                return res;
+            }
+        }
         LogError(0x3ef);
         return 2;
     }
-    BufDesc desc;
-    desc.frames = out->maxFrames;
-    desc.valid = 0;
-    unsigned int ch = ctx->fmt->channelMask & 0xf;
-    desc.ch0 = pOutBuf;
-    if (ch == 1) {
-        desc.ch1 = 0;
-    } else if (ch == 2) {
-        desc.ch1 = pOutBuf + out->maxFrames;
-    }
-    BufDesc* pDesc = &desc;
-    LockDecode(lockHandle);
-    int res = codec->Decode(&pDesc);
-    UnlockDecode(lockHandle);
-    out->data = desc.ch0;
-    out->validFrames = (unsigned short)desc.valid;
-    if (ctx->GetNumChannels() == 1) {
-        out->allocFrames = (unsigned short)ch;
-    } else {
-        out->allocFrames = 1;
-    }
-    if (res == 0x2d || res == 0x11) {
-        return res;
-    }
-    LogError(0x3ef);
-    return 2;
+    out->Clear();
+    return res;
 }
