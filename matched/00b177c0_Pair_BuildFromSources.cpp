@@ -1,4 +1,4 @@
-// STATUS: 68.1% partial
+// STATUS: 98.8% (160/160B) added buf->h1.hdr copy from src->b->hdr; only [edi+0x14] vs [eax+0x4] differs
 struct Pose { float v[16]; };
 void Pose_Interp(const void* in, float t, Pose* out);
 struct Two { int a, b; };
@@ -29,6 +29,7 @@ static __declspec(noinline) void Build(Out* out, Src* src, Buf* buf)
   out->d = src->d;
   out->c = src->c;
   { Body* sa = src->a; int hb = sa->hdr.b; int ha = sa->hdr.a; buf->h0.hdr.a = ha; buf->h0.hdr.b = hb; }
+  { Body* sb = src->b; int hb = sb->hdr.b; int ha = sb->hdr.a; buf->h1.hdr.a = ha; buf->h1.hdr.b = hb; }
   buf->h0.body = src->a;
   buf->h0.pose = p0;
   if (h1) {

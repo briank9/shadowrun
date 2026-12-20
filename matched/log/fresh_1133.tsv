@@ -1,0 +1,3 @@
+00b41d70	Havok::FUN_00b41d70	PARTIAL	57.3%	00b41d70_FUN_00b41d70.cpp	baseline verified 57.3%
+00bb61c0	Table_ParsePackedRecords	PARTIAL	57.3%	00bb61c0_Table_ParsePackedRecords.cpp	baseline verified 57.3%
+00bd9850	Havok_FUN_00bd9850	MATCH	100.0%	00bd9850_Havok_FUN_00bd9850.cpp	57.3%->100.0% MATCH (83/83B); __stdcall Imp_Signal + CS* cs = g_cs; g_cs->LockWithTrace()

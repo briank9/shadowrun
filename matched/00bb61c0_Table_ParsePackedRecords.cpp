@@ -1,4 +1,4 @@
-// STATUS: 57.3% TrueType glyph decoder, header loads and repeated flag loop differ
+// STATUS: 57.3% baseline verified (unchanged)
 // FLAGS: /O1 /Oy- /Gy /Gz
 // Read simple and compound TrueType glyph outlines.
 typedef unsigned char Byte;

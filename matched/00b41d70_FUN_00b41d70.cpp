@@ -1,4 +1,4 @@
-// STATUS: 57.3% loop/frame/slots match; x87 row 0 evaluates y*t10 (load form) before x*t00 (mem form) - original x first
+// STATUS: 57.3% baseline verified (unchanged)
 // FLAGS: /O2 /Gy
 struct hkVector4 {
     float q[4];

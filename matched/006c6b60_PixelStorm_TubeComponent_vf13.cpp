@@ -1,4 +1,4 @@
-// STATUS: 78.6% real size 941 (TSV 937). Eye transform register order, local offsets and extra loop countdown differ.
+// STATUS: 78.6% baseline verified (unchanged)
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
 
 struct Vec3 {

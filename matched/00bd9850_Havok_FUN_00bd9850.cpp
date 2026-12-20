@@ -1,4 +1,4 @@
-// STATUS: 57.3%
+// STATUS: MATCH
 struct CS {
     void LockWithTrace();
     char pad0[0x28];
@@ -7,7 +7,7 @@ struct CS {
 };
 extern CS* g_cs;
 int GetCurrentThreadId();
-__declspec(dllimport) void __cdecl Imp_Signal(void* p);
+__declspec(dllimport) void __stdcall Imp_Signal(void* p);
 
 struct Owner {
     int owner;
@@ -19,7 +19,7 @@ bool Owner::Try() {
     if (owner == -0x2f)
         return true;
     CS* cs = g_cs;
-    cs->LockWithTrace();
+    g_cs->LockWithTrace();
     int id = GetCurrentThreadId();
     if (owner == id) {
         cs->a28 = -1;
