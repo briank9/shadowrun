@@ -1,0 +1,4 @@
+00a61c70	100.0	197	4	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT	NOFILE -> 100.0% (197/197B); /GS- + pad48[0x20] after f44 matches sub esp, 0x78
+00acaa20	78.2	197	5	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	NOFILE -> 78.2% (197/197B); __cdecl hk_acc820/hk_acc2e0 + float a4
+00455770	14.6	198	5	/O2 /Gy /EHsc /arch:SSE2	NOFILE -> 14.6% (188/198B); __forceinline Reserve + tagged operator new[]
+00551a70	14.1	198	5	/O2 /Gy /EHsc /arch:SSE2	NOFILE -> 14.1% (188/198B); twin of 00455770 with tag 0x1279918
