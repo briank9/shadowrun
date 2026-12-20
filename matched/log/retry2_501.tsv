@@ -1,0 +1,1 @@
+006aad60	5.6	2041	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	kept main 5.6%; tested 16-float Mtx16 SP1 (5.5%), RTM (5.5%), /GS- + extra RcBuf (4.7%)
