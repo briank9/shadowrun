@@ -1,6 +1,5 @@
-// FLAGS: /O2 /Gy /EHsc
-// STATUS: 0.0% (pending check)
-// stdcall: null out-pointer gives E_INVALIDARG; otherwise look up through a global and copy the field at +0x114 (failure code if the lookup is null).
+// v1: /O1 /Gy (COM/XLive region uses /O1 /Gy!)
+// FLAGS: /O1 /Gy
 extern "C" void* __stdcall Lookup_b80311(void* a, void* g);
 extern void* g_b871c4;
 struct Ob { char pad[0x114]; int v114; };
