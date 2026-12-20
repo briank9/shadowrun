@@ -1,0 +1,3 @@
+00ad98f0	4.3	PARTIAL	reconstructed NOFILE Havok rdtsc profiler helper from disasm (3 variants tested)
+0097d1a0	6.4	PARTIAL	reconstructed NOFILE SSE2 AABB helper from disasm (3 variants tested)
+009bfa60	0.9	PARTIAL	reconstructed NOFILE Wwise Anim_UpdateFraction from disasm (3 variants tested)

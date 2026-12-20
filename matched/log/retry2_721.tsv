@@ -1,0 +1,3 @@
+00573820	91.2	PARTIAL	kept on main at 91.2%; tested 6 item/rec/chunk/loop variants (max 91.2%)
+007f6570	94.9	PARTIAL	kept on main at 94.9%; tested 6 lit/restrict/barrier/unroll variants (max 94.9%)
+0065c380	96.7	PARTIAL	kept on main at 96.7%; tested 6 ctor-order/vol/byval/barrier variants (max 96.7%)
