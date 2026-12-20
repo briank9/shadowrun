@@ -1,0 +1,1 @@
+00ad36b0	Havok::Script_ScanOpcodeFlags	88	PARTIAL	51.1%	unchanged across 8 variants (rtm, rtm_vol, novol, hk, o1, local cost=0x50, do-while, volatile ctx->cost)
