@@ -1949,6 +1949,18 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
 - A float function that starts with `and esp,-0x10` needs 16-byte-aligned vector types (`__declspec(align(16))`) for its locals (00b117e0).
 - `matched/scratch/odd.txt` and similar candidate lists go stale; a file whose first line has no `// STATUS:` is already matched.
 - `install.py` refuses any source with `__asm`; a 100% that needs it stays at its old score (009c7950).
+- Havok normalize3 with a zero guard (`fldz; fld st(0); fld lsq; fucom st(1); fstp st(1); jnp ZERO; fstp st(1); call sqrt`):
+  `hkReal lengthInverse3() const { hkReal l2 = ...; return l2 ? hkMath::sqrtInverse(l2) : 0; }` with `normalize3() { mul4(lengthInverse3()); }`
+  and `sqrtInverse(r) { return 1.0f / hkMath::sqrt(r); }`. All helpers `__forceinline`, or lengthInverse3 becomes a call. A ternary on
+  `l != 0.0f`, if/else, a pre-set `inv`, or a `const zero` all reload `fldz` instead (00b59380, 68% -> 97.2%, found by Fable).
+- The x87 order of a later expression is decided by a function-wide ranking that EARLIER inlined helpers set: in 00b59380 the
+  lengthSquared order followed addMul4's statement order and how its scalar was passed (hkSimdReal by value), not the lsq source.
+  When a late block will not change, vary the earlier helpers. `const&` parameters never changed anything; by-value classes did.
+- Scores are position-sensitive: one extra byte (a `push esi` moved into the prologue) drops ~25 points. Compare instruction
+  diffs, not percentages, when two variants trade differences (00b59380: o1 72.8% was structurally closer than g5 97.2%).
+- Still open in 00b59380 (97.2%): the three loads before the squares come out z,y,x (original y,x,z), and mul4 element y
+  is `fld st(0); fmul [esi+4]` (original `fld [esi+4]; fmul st,st(1)`). Fable's best files are in matched/scratch/fable2/
+  (g5 = best score, o1 = addMul4 takes hkSimdReal by value: lsq and addMul4 match, only `push esi` placement and mul4 y left).
 
 ### switch
 - `info.py` used to stop at the first `$LN` label, so functions with a `switch` were shown cut off. Fixed: look again at any you gave up on.

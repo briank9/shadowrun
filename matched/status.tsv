@@ -58715,7 +58715,7 @@ matched/00b59020_Get_Field30.cpp	f2240d90f4bb	00b59020	Get_Field30	100.0	4
 matched/00b59030_Havok_FUN_00b59030.cpp	1bce5b2d6a87	00b59030	Havok_FUN_00b59030	100.0	4
 matched/00b59040_Havok_hk_00b59040.cpp	721d85399b6c	00b59040	Havok::hk_00b59040	58.0	286
 matched/00b59160_Havok_hk_00b59160.cpp	deb969a5bdca	00b59160	Havok::hk_00b59160	19.9	530
-matched/00b59380_Class_AddRayHit.cpp	34a71d333882	00b59380	Havok::Class_AddRayHit	68.0	319
+matched/00b59380_Class_AddRayHit.cpp	8ab2f48e21a9	00b59380	Havok::Class_AddRayHit	97.2	319
 matched/00b594c0_Havok_hk_00b594c0.cpp	fbdb97a6111e	00b594c0	Havok::hk_00b594c0	15.8	292
 matched/00b595f0_hkCharacterProxy_vf03.cpp	fcdb1fb5d2ee	00b595f0	hkCharacterProxy::vf03	9.6	657
 matched/00b59890_Havok_hk_00b59890.cpp	13f5454d9e88	00b59890	Havok::hk_00b59890	16.2	111

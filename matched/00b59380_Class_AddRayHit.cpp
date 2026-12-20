@@ -1,22 +1,19 @@
-// STATUS: 68.0%
+// STATUS: 97.2%
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };
 
+namespace hkMath { __forceinline hkReal sqrt(hkReal r){ return (hkReal)::sqrt(r);} __forceinline hkReal sqrtInverse(hkReal r){ return 1.0f/hkMath::sqrt(r);} }
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
     inline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
     inline void addMul4(hkReal r, const hkVector4& a) {
         x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w;
     }
-    inline hkReal lengthSquared3() const { return y * y + x * x + z * z; }
     inline void mul4(hkReal r) { x *= r; y *= r; z *= r; w *= r; }
-    __forceinline void normalize3() {
-        hkReal l = lengthSquared3();
-        hkReal inv = (l != 0.0f) ? 1.0f / (hkReal)sqrt(l) : 0.0f;
-        mul4(inv);
-    }
+    __forceinline hkReal lengthInverse3() const {  hkReal l2 = x * x + (y * y + z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
 };
 
 struct hkSurfaceConstraintInfo {
