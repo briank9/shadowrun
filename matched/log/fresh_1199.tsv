@@ -1,0 +1,3 @@
+00418f30	Input_MapMouseToView	PARTIAL	45.3%	713	Unchanged (kept main copy)
+00b750b1	FUN_00b750b1	PARTIAL	45.3%	86	Unchanged (tested HEnt* g_hchunks[], /O1 /Gy, /O1 /Gy /Oy-, /O2 /Gy -> 20.5%-45.3%; esi table-ptr regalloc remains)
+00774bb0	Ai_TrySpawnProbe	PARTIAL	45.2%	1162	Unchanged (kept main copy)
