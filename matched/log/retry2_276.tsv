@@ -1,0 +1,2 @@
+addr	name	orig_bytes	best_pct	main_pct	status	notes
+00921a50	Trigger_CheckRegionHit	2848	67.9	67.9	log-only	Tested 4 compiled variants (g6_0919..g6_0922) after baseline g6_0918 (67.9%, 2844/2848B). v1 explicit Vec2 tl(scale.x*r.pos.x+pos.x, r.pos.y*scale.y+pos.y)=14.1% (2716B, sub esp 0x1c); v2 pos=offset+pos=59.3% (2844B); v3 COMPILER: RTM=67.9% (2844B); v4 float x,y by value in Inside=67.8% (2844B). Main's 67.9% remains best.
