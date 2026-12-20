@@ -1,0 +1,1 @@
+00647e70	Netlib::DyconetConnectionIndex::ctor_dtor	88.2%	PARTIAL	3	main 88.2% kept; v1=84.9% swap endpoint/address and state/started, v2=86.9% cache lv in 3rd log + flip cmp, v3=88.2% RTM
