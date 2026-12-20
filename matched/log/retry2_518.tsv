@@ -1,0 +1,4 @@
+008c7430	100.0	0	0	/O2 /Gy /EHsc /GS /MD	already matched on main
+009d9230	100.0	10	1	1310 /O2 /Gy	MATCH 86/86B; static __declspec(noinline) SumPending under Enter/LeaveCriticalSection
+00a604d0	96.5	35	7	/O2 /Gy /EHs-c- /MT	5.6%->96.5% 86/86B; off=idx*m_stride before *(int volatile*)&m_data reload
+00a99260	100.0	15	3	/O2 /Gy /EHs-c- /MT	MATCH 86/86B; extern char g_fca2e4[] + (unsigned short)((signed char)(v&0x10))>>4

@@ -1,4 +1,5 @@
-// STATUS: 81.2% local pointer store is scheduled before the vtable fetch; original stores it after (slot 0x70 load first)
+// STATUS: MATCH (wrapped local pointer store in Target::__forceinline PutVal)
+// FUNCTION: 007645d0
 #define S8(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); \
     virtual void a##4(); virtual void a##5(); virtual void a##6(); virtual void a##7();
 #define S4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
@@ -14,6 +15,10 @@ namespace sr {
 struct Target {
     S8(a) S8(b) S8(c) S4(d)
     virtual void Put(void** pp);
+    __forceinline void PutVal(void* v) {
+        void* local = v;
+        Put(&local);
+    }
 };
 
 struct srGameTypeExtraction : Adept::GameTypeRounds {
@@ -26,11 +31,9 @@ struct srGameTypeExtraction : Adept::GameTypeRounds {
 };
 }
 
-// FUNCTION: 007645d0
 void sr::srGameTypeExtraction::vf51()
 {
     this->Adept::GameTypeRounds::vf51();
     Target* t = Get();
-    void* local = field_2c8;
-    t->Put(&local);
+    t->PutVal(field_2c8);
 }
