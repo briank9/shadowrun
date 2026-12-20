@@ -1,4 +1,4 @@
-// STATUS: 15.2% partial (cl 13.10)
+// STATUS: 97.4% partial (cl 13.10)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct NineDwords { int d[9]; };
@@ -23,25 +23,21 @@ struct Req {
     int m_f30;        // 0x30
     Sub34* m_sub34;   // 0x34
 };
-struct FreeList {
-    int Insert(int p1, Req** ppReq);
-};
+struct FreeList { int Insert(int p1, Req** ppReq); };
 struct ThreadMgr {
-    char pad00[0x58];
-    FreeList m_list;  // 0x58
-    char pad5c[0x1c];
-    int m_f78;        // 0x78
+    char pad00[0x58]; FreeList m_list; char pad5c[0x1c]; int m_f78;
     int Thread_SubmitRequest(int p1, Req* req, int p3);
 };
-
 // FUNCTION: 009908a0
 int ThreadMgr::Thread_SubmitRequest(int p1, Req* req, int p3) {
-    req->m_f14 = m_f78;
-    req->m_f30 = p3;
+    Req* r = req;
+    r->m_f14 = m_f78;
+    r->m_f30 = p3;
     int res = m_list.Insert(p1, &req);
     NineDwords n;
     n.d[0] = 0;
-    int id = req->m_sub34 ? req->m_sub34->m_fd0 : -1;
-    Event_AllocQueueAndSignal(req->m_f28, id, req->m_fd, 3, n, req->m_sub8->m_f0c, 0);
+    int s8 = r->m_sub8->m_f0c;
+    int id = r->m_sub34 ? r->m_sub34->m_fd0 : -1;
+    Event_AllocQueueAndSignal(r->m_f28, id, r->m_fd, 3, n, s8, 0);
     return res;
 }

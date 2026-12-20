@@ -1,0 +1,1 @@
+009e32f0	PARTIAL	71.7%	Wwise::Vec4_SumSevenScaled	152B	Up from 5.5% by reversing _mm_add_ps operand order and _mm_mul_ps(vScale, sum); 152/152B exact
