@@ -1,0 +1,1 @@
+0096c5f0	84.7	5	1	/O2 /Gy /arch:SSE2	Unchanged (3144 vs 3141B); 5 variants (RTM, SetRotation reorder, dot/local/Unit operand swaps) all <=84.7%
