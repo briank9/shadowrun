@@ -1,34 +1,13 @@
-// STATUS: 45.9% original is `this` in ecx and the int arg in eax; static (int,T*) and (T*,int) helpers both put self in eax; tried param order, refs, dead temps
-
+// FLAGS: /O1 /Gy /Oi
+#include <string.h>
 void __stdcall FUN_00bb3e7b(void* p);
-
-struct T {
-    int f0;
-    int f4;
-    int f8;
-    int fc;
-    int f10;
-    int d14[3];
-    int f20;
-    int f24;
-    int f28;
-};
-
-// FUNCTION: 00bb1d11
-static void FUN_00bb1d11(int a, T* self)
+struct D { int v[3]; };
+struct T { int f0, f4, f8, fc, f10; D d14; int f20, f24, f28; };
+// FUNCTION: 00bb1d11 ?F@@YAXHPAUT@@@Z
+static __declspec(noinline) void F(int a, T* self)
 {
-    self->fc = a;
-    self->f10 = 0;
-    self->f8 = 1;
-    self->f20 = 0;
-    self->f28 = 0;
-    self->d14[0] = 0;
-    self->d14[1] = 0;
-    self->d14[2] = 0;
+    self->fc = a; self->f10 = 0; self->f8 = 1; self->f20 = 0; self->f28 = 0;
+    memset(&self->d14, 0, sizeof(D));
     FUN_00bb3e7b(self);
 }
-
-void caller_00bb1d11(T* t, int a)
-{
-    FUN_00bb1d11(a, t);
-}
+void Use(T* t, int a) { F(a, t); F(a + 1, t + 1); }
