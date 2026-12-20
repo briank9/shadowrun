@@ -1,0 +1,3 @@
+0065c770	Netlib::DyconetClient::vf04	1230	PARTIAL	50.2%	unchanged (skipped large 1230B function already at 50.2%)
+004b7030	FUN_004b7030	56	PARTIAL	50.0%	unchanged across 11 variants (obj store before CS, ctor, init list, RTM, /O1, /O2 /Gy /EHsc, /Os, by-value Find); obj store order and esi placement persist
+004ea990	Obf_DecodeFieldValue	18	PARTIAL	50.0%	unchanged across 16 variants (operand order, temporaries, volatile, struct member, signed int, 1310, RTM, /O1, /Os); ecx vs edx register choice persists
