@@ -1,0 +1,4 @@
+00b90987	26.7	131	3	/O1 /Gy /EHs-c- /GS-	improved NOFILE -> 26.7% (while loop + /EHs-c- /GS-; v1 26.0%, v2 26.7%, v3 9.8%)
+0057de50	24.5	135	3	/O2 /Gy /arch:SSE2	kept main (3 versions: 8.1%-24.5%; Hoare partition register/loop layout)
+00ab9030	13.3	135	3	/O2 /Gy	kept main (3 versions: 13.3% across /EHs-c- /GS- and /fp:fast)
+00acbc60	19.3	135	3	/O2 /Gy /arch:SSE2	kept main (3 versions: 17.0%-19.3% across /O2 /O1 /EHs-c- /GS-)
