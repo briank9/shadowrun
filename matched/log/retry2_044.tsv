@@ -1,0 +1,3 @@
+00991c00	18.2	422	3	COMPILER 1310	NOFILE -> 18.2% (PR #2069 merged); 3 versions tested (15.6/18.2/18.2)
+009d7460	50.6	431	4	COMPILER 1310	NOFILE -> 50.6% (PR #2069 merged); 4 versions tested (9.8/16.5/50.6/12.1)
+009d1bb0	8.6	451	3	COMPILER 1310	NOFILE -> 8.6% (PR #2069 merged); 3 versions tested (5.5/5.5/8.6)
