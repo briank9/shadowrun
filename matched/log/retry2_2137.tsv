@@ -1,0 +1,1 @@
+008cf830	100.0	340	15	default	improved from 92.0%: Two inline rotations with axis/component references. First Y/Z products in double locals on rotation A align SSE2 operand order. Verified VTV::vf4F call (12 grouped compiles, 13713 forms).
