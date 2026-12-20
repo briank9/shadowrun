@@ -1,4 +1,4 @@
-// STATUS: 40.7% structure, calls, frame size (0xb4) and slot sharing right; register allocation differs (this in edi+spill vs ebx; u2 not in esi; ok/b1 in regs vs stack)
+// STATUS: 43.3% this now in ebx. User pointer spills and the width and storage of the readiness flag still differ.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -173,16 +173,18 @@ void CSRBaseLobby::vf12()
             Wrap_InitQuadThenInvoke(f3513c, (int)t[g_lang]);
         }
         Sub* sub = g_game.GetSub();
-        bool ok;
+        int ok;
         if (sub->fc9) {
             ok = true;
             GameUser* u1 = 0;
-            GameUser* u2 = 0;
+            GameUser* u2;
             Sub* s = g_game.GetSub();
             if (Has(s->id1))
                 u1 = g_game.CastUser(s->GetId1());
             if (Has(s->id2))
                 u2 = g_game.CastUser(s->GetId2());
+            else
+                u2 = 0;
             if (u1 && u2) {
                 if (u2->cmp.CompareField0x44(&u1->cmp)) {
                     ok = true;
@@ -205,15 +207,15 @@ void CSRBaseLobby::vf12()
             f35109 = 0;
         }
         char b1 = 0;
-        ok = true;
         if (g_localCfg->user < 4) {
             unsigned idx = g_localCfg->user;
-            if (g_localUsers[idx] != 0) {
+            if (g_localUsers[idx] != 0)
                 b1 = g_cache.GetOrCreate(&idx)->f106;
-                if (b1 && (g_game.state != 7 || g_game.GetNested()->c0 == 0))
-                    ok = false;
-            }
         }
+        if (b1 && (g_game.state != 7 || g_game.GetNested()->c0 == 0))
+            ok = false;
+        else
+            ok = true;
         if ((g_127905c == 0 || f3518e) && g_game.GetFlag() && f3518d && ok) {
             f3518d = 0;
             f3518e = 0;

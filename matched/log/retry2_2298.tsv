@@ -1,0 +1,1 @@
+0087d080	98.3	289	10	default	unchanged: inlined negate, component accessors, dot and normalization forms still swap SSE negations or the multiply destination. Best alternate has 7 differing instructions but a lower byte score. 7 grouped builds and 3 standalone checks.

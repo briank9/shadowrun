@@ -1,0 +1,1 @@
+00941320	100.0	127	5	default	improved from 25.5%: volatile shared log pointer restores stack slots and ebx/ebp. Construct the decoded WS temporary before Expand. 1 group of 96 variants, checked 41 relocations.

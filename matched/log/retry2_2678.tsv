@@ -1,0 +1,1 @@
+0042b710	43.3	475	15	default	improved from 40.7%: explicit null fallback for user 2 and integer readiness after cache lookup keep this in ebx (93.5% instructions). Pointer spills and flag width differ. 10 grouped runs.

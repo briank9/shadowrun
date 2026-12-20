@@ -1,0 +1,1 @@
+00612c70	91.9	667	28	default	improved from 87.2%: Grouping the local matrix and null fallback with _ReadWriteBarrier recovered the frame, first product and recursive tail. Lookup register order, fallback offset and second product SSE2 scheduling differ. 22 grouped compiles, 4 failed.
