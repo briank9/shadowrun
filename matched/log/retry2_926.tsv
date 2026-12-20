@@ -1,0 +1,1 @@
+00664580	85.8	784	6	/O2 /Gy /EHsc /arch:SSE2	kept main 85.8%; tried d.time/d.hi swap (84.7%), no TimeStamp d (51.3%), no Max (48.2%), non-volatile result (45.0%), non-volatile t (22.4%), RTM (85.8%); 4B x87 cw-slot packing persists
