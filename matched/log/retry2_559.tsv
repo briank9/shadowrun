@@ -1,0 +1,3 @@
+00bd9b10	97.8	278	yes	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	NOFILE -> 97.8% (5v); unrolled 20-dword zero init uses ebx; only tail byte-store order differs
+00a71e60	100.0	279	yes	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS- /arch:SSE2	MATCH 279/279B (3v); /GS- + align(16) char buf[512] + _ReadWriteBarrier + volatile __rdtsc
+0060d7e0	26.1	280	yes	/O2 /Gy /EHsc /GS /arch:SSE2	kept main 26.1% (4v: 26.1/8.3/20.7/17.3); edx vs eax base reg swap
