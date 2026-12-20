@@ -1,4 +1,4 @@
-// STATUS: 82.0% Array<E16>::operator= without self-check, out-of-line element ctor (0x401186 vec ctor) not produced
+// STATUS: MATCH
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;
@@ -9,7 +9,7 @@ struct E16 { int a, b, c, d; E16(); };
 template<class T> struct Array {
     T* data;
     int capacity;
-    Array& operator=(const Array& o) {
+    void operator=(const Array& o) {
         int n = o.capacity;
         if (n > 0) {
             const T* src = o.data;
@@ -24,9 +24,8 @@ template<class T> struct Array {
             capacity = 0;
             data = 0;
         }
-        return *this;
     }
 };
 template struct Array<E16>;
 // FUNCTION: 00517010
-Array<E16>& Use_00517010(Array<E16>& a, const Array<E16>& o) { return a = o; }
+void Use_00517010(Array<E16>& a, const Array<E16>& o) { a = o; }

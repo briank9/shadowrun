@@ -1,0 +1,3 @@
+00bb4ab2	MATCH	100.0	Table_GetPackedEntry	00bb4ab2_Table_GetPackedEntry.cpp	matched 82.1->100.0% (52/52B): unsigned short return under /O1 /Gy emits mov ax, cx instead of and/or
+00517010	MATCH	100.0	FUN_00517010	00517010_FUN_00517010.cpp	matched 82.0->100.0% (196/196B): void operator=(const Array& o) removes trailing mov eax, esi
+00541e10	PARTIAL	82.0	Elemental::Camera::ctor_dtor	00541e10_Elemental_Camera_ctor_dtor.cpp	unchanged at 82.0% (752B): kept on main
