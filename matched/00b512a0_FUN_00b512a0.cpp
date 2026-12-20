@@ -1,4 +1,4 @@
-// STATUS: 66.7%
+// STATUS: MATCH
 struct Stream {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6();
@@ -24,10 +24,8 @@ static __declspec(noinline) int writeEntry(Archive* ar, Entries* list, const cha
     int offset = ar->stream()->tell();
     if (list->size == (list->capacity & 0x3fffffff))
         Buffer_GrowDoubleCopy(list, sizeof(Entry));
-    Entry& entry = list->data[list->size];
-    entry.key = key;
-    entry.offset = offset;
-    ++list->size;
+    Entry e; e.key = key; e.offset = offset;
+    list->data[list->size++] = e;
     ar->write(name, Str_CountChars(name) + 1);
     return 0;
 }

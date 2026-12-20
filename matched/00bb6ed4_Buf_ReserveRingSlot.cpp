@@ -1,4 +1,4 @@
-// STATUS: 22.1% Original takes the buffer in ESI, standard thiscall needs an extra move from ECX
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 struct Block { int size; char* data; Block* next; };
 extern void* __stdcall Allocate(int);
@@ -7,34 +7,35 @@ struct Buffer {
     int minimum, size, available;
     Block* active;
     Block* spare;
-    char* Reserve(int);
 };
 
-// FUNCTION: 00bb6ed4
-char* Buffer::Reserve(int bytes) {
-    if (bytes > available) {
-        Block* block = spare;
+// FUNCTION: 00bb6ed4 ?Reserve@@YGPADPAUBuffer@@H@Z
+static __declspec(noinline) char* __stdcall Reserve(Buffer* t, int bytes) {
+    if (bytes > t->available) {
+        Block* block = t->spare;
         if (block) {
-            spare = block->next;
+            t->spare = block->next;
         } else {
             block = static_cast<Block*>(Allocate(sizeof(Block)));
             if (!block)
                 return 0;
-            int n = size;
+            int n = t->size;
             while (!(block->data = static_cast<char*>(Allocate(n)))) {
-                if (n == minimum) {
+                if (n == t->minimum) {
                     Free(block);
                     return 0;
                 }
                 n >>= 1;
             }
             block->size = n;
-            size = n * 2;
+            t->size = n * 2;
         }
-        block->next = active;
-        active = block;
-        available = block->size;
+        block->next = t->active;
+        t->active = block;
+        t->available = block->size;
     }
-    available -= bytes;
-    return active->data + available;
+    t->available -= bytes;
+    return t->active->data + t->available;
 }
+
+char* Use(Buffer* t, int n) { char* p = Reserve(t, n); return p ? p : Reserve(t, n + 1); }

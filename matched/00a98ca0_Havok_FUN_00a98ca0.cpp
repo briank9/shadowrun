@@ -1,28 +1,13 @@
-// STATUS: 43.7%
-// FLAGS: /O1 /Oy- /Gy
-struct Info {
-    int __thiscall getStride();
-};
-struct Arr {
-    int* data;
-    int size;
-};
-struct Src {
-    Info* __thiscall getInfo();
-    Arr* __thiscall getArr();
-};
-// FUNCTION: 00a98ca0
-void __cdecl copy_strided(Src* src, Src* dst) {
-    int sStride = src->getInfo()->getStride();
-    int dStride = dst->getInfo()->getStride();
-    Arr* sArr = src->getArr();
-    Arr* dArr = dst->getArr();
-    int n = sArr->size;
-    char* sp = (char*)sArr->data;
-    char* dp = (char*)dArr->data;
-    for (int i = 0; i < n; ++i) {
-        *(int*)dp = *(int*)sp;
-        sp += sStride;
-        dp += dStride;
-    }
+// FLAGS: /O2 /Gy
+struct Info { int getStride() const; }; struct Arr { char* data; int size; };
+struct Obj { const Info* getInfo() const; Arr* getArr(); };
+// FUNCTION: 00a98ca0 ?Copy@@YAXAAUObj@@0@Z
+static __declspec(noinline) void Copy(Obj& s, Obj& d)
+{
+    int ss = s.getInfo()->getStride();
+    int ds = d.getInfo()->getStride();
+    Arr* sa = s.getArr(); Arr* da = d.getArr();
+    const char* sp = sa->data; int n = sa->size; char* dp = da->data;
+    for (int i = 0; i < n; ++i) { *(int*)dp = *(const int*)sp; sp += ss; dp += ds; }
 }
+void Use(Obj& a, Obj& b) { Copy(a, b); Copy(b, a); }

@@ -1,6 +1,4 @@
-// STATUS: 46.4% (from twin 00c18050)
-// FLAGS: /O2 /Gy /EHsc
-// Register-ABI: output pointer arrives in eax; static helper + in-file caller give the convention.
-// FUNCTION: 00c18060
-static void Fn(float a, float b, float* o) { o[0] = a; o[1] = b; }
-void Caller_00c18060(float a, float b, float* o) { Fn(a, b, o); }
+// FLAGS: /O2 /Gy
+// FUNCTION: 00c18060 ?Set@@YAXPAMMMMM@Z
+static __declspec(noinline) void Set(float* o, float a, float b, float c, float d) { o[0] = a; o[1] = b; o[2] = c; o[3] = d; }
+void Use(float* o, float a, float b, float c, float d) { Set(o, a, b, c, d); Set(o + 4, b, a, c, d); }

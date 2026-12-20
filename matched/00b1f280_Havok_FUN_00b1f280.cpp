@@ -1,13 +1,5 @@
-// STATUS: 0.0% initial candidate
 // FLAGS: /O2 /Gy
-// FUNCTION: 00b1f280
-void __fastcall ZeroVec4(float* p, int sizeBytes) {
-    int count = sizeBytes >> 4;
-    while (--count >= 0) {
-        p[0] = 0.0f;
-        p[1] = 0.0f;
-        p[2] = 0.0f;
-        p[3] = 0.0f;
-        p += 4;
-    }
-}
+struct V { float x, y, z, w; __forceinline void z0() { x = 0; y = 0; z = 0; w = 0; } };
+// FUNCTION: 00b1f280 ?Zero@@YAXPAMH@Z
+static __declspec(noinline) void Zero(float* p, int bytes) { V* q = (V*)p; for (int i = bytes >> 4; i >= 0; --i) { (q++)->z0(); } }
+void Use(float* p, int n) { Zero(p, n); ++p; ++n; Zero(p, n); }

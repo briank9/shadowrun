@@ -1,33 +1,12 @@
-// STATUS: 9.8%
-struct Pair {
-  int* key;
-  int value;
-};
-struct Vector {
-  Pair* data;
-  int size;
-  int capacityAndFlags;
-};
-void Buffer_ReallocWithCopy(Vector* array, int capacity, int stride);
-
-// FUNCTION: 00b4f790
-// FLAGS: /O2 /Gy /EHsc
-static __declspec(noinline) void Vec_AppendFillPairs(Vector* array, int* keys, int value, int count) {
-  int oldSize = array->size;
-  int size = oldSize + count;
-  int capacity = array->capacityAndFlags & 0x3fffffff;
-  if (capacity < size) {
-    int doubled = capacity * 2;
-    Buffer_ReallocWithCopy(array, size < doubled ? doubled : size, sizeof(Pair));
-  }
-  Pair* out = array->data + oldSize;
-  array->size = size;
-  for (int i = 0; i < count; ++i) {
-    out[i].key = keys++;
-    out[i].value = value;
-  }
+// FLAGS: /O2 /Gy
+struct Pair { int* key; int value; };
+void Buffer_ReallocWithCopy(void* array, int capacity, int stride);
+struct Vec { Pair* data; int size; int cap;
+  __forceinline Pair* expandBy(int n) { int old = size; int ns = old + n; int c = cap & 0x3fffffff; if (c < ns) { int d = c * 2; Buffer_ReallocWithCopy(this, ns < d ? d : ns, 8); } size = ns; return data + old; } };
+// FUNCTION: 00b4f790 ?Fill@@YAXAAUVec@@PAHHH@Z
+static __declspec(noinline) void Fill(Vec& a, int* k, int v, int n)
+{
+    Pair* o = a.expandBy(n);
+    for (int i = 0; i < n; ++i) { o[i].key = k + i; o[i].value = v; }
 }
-
-void AppendPairs(Vector& array, int* keys, int value, int count) {
-  Vec_AppendFillPairs(&array, keys, value, count);
-}
+void Use(Vec& a, int* k, int v, int n) { Fill(a, k, v, n); Fill(a, k + 1, n, v); }

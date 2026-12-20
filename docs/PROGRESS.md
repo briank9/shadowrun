@@ -1,43 +1,43 @@
 # Matching progress
 
-_Updated 2026-12-20 08:50 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-20 08:52 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 67,826 | 71,469 | `███████████████████░` 94.90% |
-| **Code bytes** | 5,359,736 | 8,337,827 | `█████████████░░░░░░░` 64.28% |
+| **Functions** | 67,834 | 71,469 | `███████████████████░` 94.91% |
+| **Code bytes** | 5,360,340 | 8,337,827 | `█████████████░░░░░░░` 64.29% |
 | Close (90-99.9%) | 553 | | |
 
 ## Over time
 
-![history](history.svg?v=67826)
+![history](history.svg?v=67834)
 
-Recent pace: **118 functions/hour** (at this pace the remaining 3,643 would take ~1 days).
+Recent pace: **119 functions/hour** (at this pace the remaining 3,635 would take ~1 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=67826)
+![by function size](sizes.svg?v=67834)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 21,305 | 21,393 | `███████████████` 99.6% |
-| 16-63 | 27,789 | 28,155 | `███████████████` 98.7% |
-| 64-127 | 9,425 | 9,991 | `██████████████░` 94.3% |
+| 16-63 | 27,791 | 28,155 | `███████████████` 98.7% |
+| 64-127 | 9,431 | 9,991 | `██████████████░` 94.4% |
 | 128-511 | 7,727 | 9,061 | `█████████████░░` 85.3% |
 | 512-2047 | 1,508 | 2,480 | `█████████░░░░░░` 60.8% |
 | 2048+ | 72 | 389 | `███░░░░░░░░░░░░` 18.5% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=67826)
+![top contributors](top_contributors.svg?v=67834)
 
 
 ## By game area (largest 25, by name prefix)
 
 | area | done | total | |
 |---|---:|---:|---|
-| `unnamed (FUN_...)` | 26,193 | 26,741 | `███████████████` 98.0% |
-| `Havok` | 6,449 | 7,343 | `█████████████░░` 87.8% |
+| `unnamed (FUN_...)` | 26,194 | 26,741 | `███████████████` 98.0% |
+| `Havok` | 6,455 | 7,343 | `█████████████░░` 87.9% |
 | `StaticInit` | 7,286 | 7,289 | `███████████████` 100.0% |
 | `Wwise` | 3,818 | 4,262 | `█████████████░░` 89.6% |
 | `Obj` | 1,448 | 1,510 | `██████████████░` 95.9% |
@@ -64,7 +64,7 @@ Recent pace: **118 functions/hour** (at this pace the remaining 3,643 would take
 
 ## Who is working on what
 
-_As of 2026-12-20 13:51 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-20 13:53 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
@@ -78,18 +78,18 @@ _As of 2026-12-20 13:51 UTC (updated with every claim, renew and batch commit; a
 
 | address | function | bytes |
 |---|---|---:|
-| [004b5ff0](../matched/004b5ff0_IO_ClientUser_EISDInputUser_vf02.cpp) | `IO::ClientUser::EISDInputUser::vf02` | 19 |
 | [00aaec70](../matched/00aaec70_Havok_FUN_00aaec70.cpp) | `Havok_FUN_00aaec70` | 12 |
 | [00b7fbe9](../matched/00b7fbe9_FUN_00b7fbe9.cpp) | `FUN_00b7fbe9` | 55 |
 | [00bcfcd0](../matched/00bcfcd0_FUN_00bcfcd0.cpp) | `FUN_00bcfcd0` | 26 |
-| [004bc9c0](../matched/004bc9c0_FUN_004bc9c0.cpp) | `FUN_004bc9c0` | 21 |
+| [00c18060](../matched/00c18060_Havok_FUN_00c18060.cpp) | `Havok_FUN_00c18060` | 28 |
 | [004b60d0](../matched/004b60d0_IO_ClientUser_EISDActionUser_vf02.cpp) | `IO::ClientUser::EISDActionUser::vf02` | 19 |
+| [00aa07e0](../matched/00aa07e0_Havok_FUN_00aa07e0.cpp) | `Havok_FUN_00aa07e0` | 82 |
+| [004b5ff0](../matched/004b5ff0_IO_ClientUser_EISDInputUser_vf02.cpp) | `IO::ClientUser::EISDInputUser::vf02` | 19 |
 | [00658790](../matched/00658790_FUN_00658790.cpp) | `FUN_00658790` | 10 |
+| [004bc9c0](../matched/004bc9c0_FUN_004bc9c0.cpp) | `FUN_004bc9c0` | 21 |
 | [009d1bb0](../matched/009d1bb0_Audio_CreateDirectSoundBuffer.cpp) | `Wwise::Audio_CreateDirectSoundBuffer` | 451 |
 | [00bc40c0](../matched/00bc40c0_FUN_00bc40c0.cpp) | `FUN_00bc40c0` | 595 |
 | [0056d6b0](../matched/0056d6b0_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 518 |
 | [00564600](../matched/00564600_Connect_ParamErrorBase_ctor_dtor.cpp) | `Connect::ParamErrorBase::ctor_dtor` | 518 |
 | [00a6e7e0](../matched/00a6e7e0_Havok_FUN_00a6e7e0.cpp) | `Havok_FUN_00a6e7e0` | 528 |
 | [00a70640](../matched/00a70640_Havok_FUN_00a70640.cpp) | `Havok_FUN_00a70640` | 528 |
-| [005a33b0](../matched/005a33b0_Bounds_ComputeMinMaxAABB.cpp) | `Bounds_ComputeMinMaxAABB` | 436 |
-| [00a683e0](../matched/00a683e0_hkConvexVerticesShape_ctor_dtor.cpp) | `hkConvexVerticesShape::ctor_dtor` | 436 |
