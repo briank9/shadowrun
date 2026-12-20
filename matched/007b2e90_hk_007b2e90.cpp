@@ -1,6 +1,6 @@
 // STATUS: PARTIAL (2.0%)
 // FUNCTION: 0x007b2e90
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /arch:SSE2
 
 extern "C" double __cdecl fabs(double x);
 
