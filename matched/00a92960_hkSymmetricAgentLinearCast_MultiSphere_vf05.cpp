@@ -25,6 +25,8 @@ __declspec(align(16)) struct hkVector4 {
         w = a.w + m0.w * m1.w;
     }
 
+    __forceinline void addMul4(const hkVector4& v, const hkVector4& d) { x += v.x * d.x; y += v.y * d.y; z += v.z * d.z; w += v.w * d.w; }
+    __forceinline void addMulF(hkReal d, const hkVector4& v) { x += d * v.x; y = (d * v.y) + y; z += d * v.z; w += d * v.w; }
     __forceinline void setNeg3(const hkVector4& v) {
         x = -v.x;
         y = -v.y;
@@ -40,7 +42,7 @@ struct hkContactPoint {
     __forceinline void setFlipped(const hkContactPoint& point) {
         hkVector4 dist;
         dist.setBroadcast(point.m_separatingNormal, 3);
-        m_position.setAddMul4(point.m_position, point.m_separatingNormal, dist);
+        m_position.addMulF(dist.x, point.m_separatingNormal);
         m_separatingNormal.setNeg3(point.m_separatingNormal);
     }
 };
@@ -94,16 +96,16 @@ struct hkpProcessCollisionOutput {
 struct hkpCdBody;
 struct hkpProcessCollisionInput;
 
-struct hkMultiSphereAgent {
-    static void __stdcall processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& result);
+struct hkMoppAgent {
+    void processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& result);
 };
 
 template<typename AGENT>
 struct hkpSymmetricAgentLinearCast {
-    static void __stdcall processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& result) {
+    void processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& result) {
         hkpProcessCdPoint* pp = result.m_firstFreeContactPoint;
         hkReal oldToi = result.m_toi.m_time;
-        AGENT::processCollision(bodyB, bodyA, input, result);
+        ((AGENT*)this)->processCollision(bodyB, bodyA, input, result);
         for (; pp < result.m_firstFreeContactPoint; pp++) {
             pp->m_contact.setFlipped(pp->m_contact);
         }
@@ -113,4 +115,4 @@ struct hkpSymmetricAgentLinearCast {
     }
 };
 
-template struct hkpSymmetricAgentLinearCast<hkMultiSphereAgent>;
+template struct hkpSymmetricAgentLinearCast<hkMoppAgent>;

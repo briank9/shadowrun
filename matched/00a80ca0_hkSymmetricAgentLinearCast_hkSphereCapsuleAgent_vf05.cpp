@@ -1,90 +1,118 @@
-// FUNCTION: 0x00a80ca0
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c- /GS-
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
-    inline void setNeg4(const hkVec4& v) {
-        x = -v.x;
-        y = -v.y;
-        z = -v.z;
-        w = -v.w;
+// FUNCTION: 00a80ca0
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
+
+#include <intrin.h>
+
+typedef float hkReal;
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+
+__declspec(align(16)) struct hkVector4 {
+    hkReal x, y, z, w;
+
+    __forceinline void setBroadcast(const hkVector4& v, int i) {
+        hkReal r = (&v.x)[i];
+        x = r;
+        y = r;
+        z = r;
+        w = r;
     }
-    inline void setNeg3(const hkVec4& v) {
+
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) {
+        x = m0.x + a.x * m1.x;
+        y = a.y + m0.y * m1.y;
+        z = a.z + m0.z * m1.z;
+        w = a.w + m0.w * m1.w;
+    }
+
+    __forceinline void addMul4(const hkVector4& v, const hkVector4& d) { x += v.x * d.x; y += v.y * d.y; z += v.z * d.z; w += v.w * d.w; }
+    __forceinline void addMulF(hkReal d, const hkVector4& v) { x += d * v.x; y = (d * v.y) + y; z += d * v.z; w += d * v.w; }
+    __forceinline void setNeg3(const hkVector4& v) {
         x = -v.x;
         y = -v.y;
         z = -v.z;
         w = v.w;
     }
-    inline void addMul(const hkVec4& v, float s) {
-        x = x + v.x * s;
-        y = y + v.y * s;
-        z = z + v.z * s;
-        w = w + v.w * s;
-    }
 };
 
 struct hkContactPoint {
-    hkVec4 m_position;         // +0x00
-    hkVec4 m_separatingNormal; // +0x10 (w = distance)
-    int m_pad[4];              // +0x20..0x2f (total 0x30)
-};
+    hkVector4 m_position;
+    hkVector4 m_separatingNormal;
 
-struct hkRayResult {
-    hkVec4 m_normal;           // +0x3020
-    float m_hitFraction;       // +0x3030
-    int m_pad[3];              // +0x3034..0x303f
-    unsigned short m_keys[4];  // +0x3040..0x3047
-    unsigned char m_a0;        // +0x3048
-    unsigned char m_a1;        // +0x3049
-    unsigned char m_b0;        // +0x304a
-    unsigned char m_b1;        // +0x304b
-};
-
-struct hkCollisionOutput {
-    hkContactPoint* m_firstFreeContactPoint; // +0x00
-    char m_pad[0x3020 - 4];
-    hkRayResult m_result; // +0x3020
-};
-
-struct hkSymmetricAgentLinearCast {
-    void base_vf05(void* bodyA, void* bodyB, void* input, hkCollisionOutput& out); // 0xa765b0
-    void vf05(void* bodyA, void* bodyB, void* input, hkCollisionOutput& out);
-};
-
-void hkSymmetricAgentLinearCast::vf05(void* bodyA, void* bodyB, void* input, hkCollisionOutput& out) {
-    float oldFrac = out.m_result.m_hitFraction;
-    hkContactPoint* oldPtr = out.m_firstFreeContactPoint;
-    base_vf05(bodyB, bodyA, input, out);
-    for (hkContactPoint* p = oldPtr; p < out.m_firstFreeContactPoint; ++p) {
-        float dist = p->m_separatingNormal.w;
-        p->m_position.addMul(p->m_separatingNormal, dist);
-        p->m_separatingNormal.setNeg3(p->m_separatingNormal);
+    __forceinline void setFlipped(const hkContactPoint& point) {
+        hkVector4 dist;
+        dist.setBroadcast(point.m_separatingNormal, 3);
+        m_position.addMulF(dist.x, point.m_separatingNormal);
+        m_separatingNormal.setNeg3(point.m_separatingNormal);
     }
-    if (out.m_result.m_hitFraction != oldFrac) {
-        hkVec4 n;
-        n.x = out.m_result.m_normal.x;
-        n.y = out.m_result.m_normal.y;
-        n.z = out.m_result.m_normal.z;
-        out.m_result.m_normal.x = -n.x;
-        out.m_result.m_normal.y = -n.y;
-        out.m_result.m_normal.z = -n.z;
-        unsigned char b0 = out.m_result.m_b0;
-        unsigned char b1 = out.m_result.m_b1;
-        out.m_result.m_b1 = b0;
-        out.m_result.m_b0 = b1;
-        unsigned char a1 = out.m_result.m_a1;
-        unsigned char a0 = out.m_result.m_a0;
-        out.m_result.m_a0 = a1;
-        out.m_result.m_a1 = a0;
-        int idx = (int)a1 + (int)a0 - 1;
-        unsigned short tk = out.m_result.m_keys[idx];
-        unsigned short tk0 = out.m_result.m_keys[0];
-        out.m_result.m_keys[0] = tk;
-        out.m_result.m_keys[idx] = tk0;
-        if ((out.m_result.m_a0 & out.m_result.m_a1) == 2) {
-            unsigned short tk1 = out.m_result.m_keys[1];
-            out.m_result.m_keys[1] = out.m_result.m_keys[2];
-            out.m_result.m_keys[2] = tk1;
+};
+
+struct hkpProcessCdPoint {
+    hkContactPoint m_contact;
+    char pad[0x10];
+};
+
+struct hkpGskCache {
+    hkUint16 m_vertices[4];
+    hkUint8 m_dimA;
+    hkUint8 m_dimB;
+    hkUint8 m_maxDimA;
+    hkUint8 m_maxDimB;
+
+    __forceinline void flip() {
+        hkUint8 h;
+        h = m_maxDimA; m_maxDimA = m_maxDimB; m_maxDimB = h;
+        h = m_dimA; m_dimA = m_dimB; m_dimB = h;
+        int last = m_dimA + m_dimB - 1;
+        hkUint16 k;
+        k = m_vertices[0]; m_vertices[0] = m_vertices[last]; m_vertices[last] = k;
+        if ((m_dimA & m_dimB) == 2) {
+            k = m_vertices[1]; m_vertices[1] = m_vertices[2]; m_vertices[2] = k;
         }
     }
-}
+};
+
+struct ToiInfo {
+    hkContactPoint m_contactPoint;
+    hkReal m_time;
+    hkReal m_separatingVelocity;
+    hkReal m_pad[2];
+    hkpGskCache m_gskCache;
+
+    __forceinline void flip() {
+        hkVector4& norm = m_contactPoint.m_separatingNormal;
+        norm.setNeg3(norm);
+        _ReadWriteBarrier();
+        m_gskCache.flip();
+    }
+};
+
+struct hkpProcessCollisionOutput {
+    hkpProcessCdPoint* m_firstFreeContactPoint;
+    char pad[0x300c];
+    ToiInfo m_toi;
+};
+
+struct hkpCdBody;
+struct hkpProcessCollisionInput;
+
+struct hkMoppAgent {
+    void processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& result);
+};
+
+template<typename AGENT>
+struct hkpSymmetricAgentLinearCast {
+    void processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& result) {
+        hkpProcessCdPoint* pp = result.m_firstFreeContactPoint;
+        hkReal oldToi = result.m_toi.m_time;
+        ((AGENT*)this)->processCollision(bodyB, bodyA, input, result);
+        for (; pp < result.m_firstFreeContactPoint; pp++) {
+            pp->m_contact.setFlipped(pp->m_contact);
+        }
+        if (oldToi != result.m_toi.m_time) {
+            result.m_toi.flip();
+        }
+    }
+};
+
+template struct hkpSymmetricAgentLinearCast<hkMoppAgent>;

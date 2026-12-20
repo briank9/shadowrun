@@ -1,27 +1,15 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-extern int g_baseArg;
-void* __cdecl Alloc_40(unsigned size, void* heap);
-struct Base {
-  virtual void Update();
-  int pad[5];
-  Base(int) throw();
-};
-struct Ch : Base {
-  char b20;
-  int i24, i28, i2c, i30, i34, i38;
-  char b3c;
-  Ch(int g) : Base(g), i24(0), i28(0), i2c(0), i30(0), i34(0), i38(0), b3c(0) {
-    b20 = 1;
-  }
-};
-inline void* operator new(unsigned, void* p) { return p; }
-inline void operator delete(void*, void*) {}
 // FUNCTION: 006149c0
-Ch* CreateCh(void* heap) {
-  Ch* p = (Ch*)Alloc_40(0x40, heap);
-  if (p) {
-    new (p) Ch(g_baseArg);
-    return p;
-  }
-  return 0;
-}
+inline void* operator new(unsigned, void* p) throw() { return p; }
+void* Alloc(unsigned sz, int tag);
+extern int g_arg;
+struct Base { char p[32]; Base(int x) throw(); virtual ~Base(); };
+struct Z2 { int v0; int v1; Z2() : v0(0), v1(0) {} };
+struct Z3 { int v0; int v1; int v2; Z3() : v0(0), v1(0), v2(0) {} };
+struct Z4 { int v0; int v1; int v2; int v3; Z4() : v0(0), v1(0), v2(0), v3(0) {} };
+struct Z5 { int v0; int v1; int v2; int v3; int v4; Z5() : v0(0), v1(0), v2(0), v3(0), v4(0) {} };
+struct Z6 { int v0; int v1; int v2; int v3; int v4; int v5; Z6() : v0(0), v1(0), v2(0), v3(0), v4(0), v5(0) {} };
+struct Z8 { int v0; int v1; int v2; int v3; int v4; int v5; int v6; int v7; Z8() : v0(0), v1(0), v2(0), v3(0), v4(0), v5(0), v6(0), v7(0) {} };
+struct D : Base { Z6 a; bool b; D(int x) : Base(x), b(false) { p[0x1c] = 1; } virtual ~D(); };
+Base* Create(int tag) { void* p = Alloc(sizeof(D), tag); return p ? new (p) D(g_arg) : 0; }

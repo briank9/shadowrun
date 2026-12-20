@@ -1,9 +1,15 @@
-// STATUS: 72.6% (from twin 0041a3e0)
-// FUN_0041a2e0 (0041a2e0)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: MATCH
+
 typedef long HRESULT;
-extern "C" void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_uiHeap;
-struct Base {
+
+struct CreditsBase {
+  __forceinline CreditsBase() : m_hObj(0), m_8(0), m_c(0), m_10(0), m_14(0), m_18(0), m_1c(0), m_20(0), m_2c(4) {
+    m_2c.d = 0; m_2c.c = false; m_b25 = false; m_4c = 0; m_b50 = false; m_b24 = true;
+  }
+  virtual ~CreditsBase();
   void* m_hObj;
   int m_8, m_c, m_10, m_14, m_18, m_1c, m_20;
   bool m_b24, m_b25;
@@ -12,25 +18,25 @@ struct Base {
   int pad_3c[4];
   int m_4c;
   bool m_b50;
-  __forceinline Base() : m_hObj(0), m_8(0), m_c(0), m_10(0), m_14(0), m_18(0), m_1c(0), m_20(0), m_2c(4) {
-    m_2c.d = 0; m_2c.c = false; m_b25 = false; m_4c = 0; m_b50 = false;
-  }
 };
-struct Obj : Base {
+
+struct D3 { int a, b, c; D3() : c(0) { a = 0; b = 0; } };
+struct E3 { int a, b, c; E3() : a(0), b(0), c(0) {} };
+struct Obj;
+extern Obj* g_inst;
+struct Obj : CreditsBase {
   static void* operator new(unsigned int size) { return Mem_AllocWithTlsHeap(size, g_uiHeap); }
   static void operator delete(void* p);
-  __forceinline Obj() {}
+  
+  __forceinline Obj() { g_inst = this; m_b24 = false; }
   virtual ~Obj();
-  int m_54;
   static HRESULT __stdcall CreateInstance(void* hObj, void** ppvObj);
 };
-// FUNCTION: 0041a2e0 ?CreateInstance@Obj@@SGJPAXPAPAX@Z
+// FUNCTION: 0041a2e0
 HRESULT __stdcall Obj::CreateInstance(void* hObj, void** ppvObj) {
   *ppvObj = 0;
   Obj* pThis = new Obj;
   if (!pThis) return 0x8007000e;
-  pThis->m_54 = 0;
-  pThis->m_b24 = false;
   pThis->m_hObj = hObj;
   *ppvObj = pThis;
   return 0;
