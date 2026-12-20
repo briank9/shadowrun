@@ -1,0 +1,4 @@
+00767640	PARTIAL	NOFILE	87.9	matched/00767640_sr_srGameTypeCTF_vf1A.cpp	182/182B instruction-exact; virtual Player::IsDead at +0xf8; 3 versions tested (24.2/87.9/87.9)
+00a40a80	PARTIAL	NOFILE	11.5	matched/00a40a80_Havok_hk_00a40a80.cpp	loop calling 0xaa2c30/0xaa3740/0xaa33a0; 3 versions tested
+00ac3b00	PARTIAL	NOFILE	6.8	matched/00ac3b00_Havok_hk_00ac3b00.cpp	hkInplaceArray<short,0x100> + vf2c + callback + deallocateChunk; 3 versions tested
+00612970	STUCK	11.5	11.5	matched/00612970_Havok_SkeletonGlue_vf0E.cpp	3 versions tested (6.6/6.6/6.6); kept existing 11.5% file
