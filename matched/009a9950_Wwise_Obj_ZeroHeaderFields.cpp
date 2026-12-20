@@ -1,3 +1,5 @@
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 // STATUS: 55.2%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -5,7 +7,7 @@
 struct Base {
     int f0;
     int f4;
-    Base() : f0(0), f4(0) {}
+    Base() : f0(0), f4(0) { _ReadWriteBarrier(); }
 };
 struct Obj : Base {
     unsigned short f8;
