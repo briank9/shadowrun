@@ -1,0 +1,2 @@
+00867510	56.2	20	3	/O2 /Gy	kept main 56.2%; reversed Helper2 args stay 44B vs 48B (29.2%)
+009926b0	56.2	25	3	/O2 /Gy	kept main 56.2%; tested jbe/goto variants under cl 13.10 (29.6%)

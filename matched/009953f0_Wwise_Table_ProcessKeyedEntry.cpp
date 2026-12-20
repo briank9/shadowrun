@@ -1,60 +1,45 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009953f0
-struct CRITICAL_SECTION {
-    void* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned long SpinCount;
-};
-
-extern "C" {
-__declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-__declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-}
+struct CS { int pad[6]; };
+extern "C" void __stdcall EnterCriticalSection(CS* cs);
+extern "C" void __stdcall LeaveCriticalSection(CS* cs);
 
 struct Sub {
-    int Alloc(int val);
+    int Alloc(int arg);
 };
-
 struct Node {
-    Node* pNext;
-    int unk4;
+    Node* next;
+    int pad4;
     int key;
-    int unkC;
-    Sub sub; // +0x10
+    int padc;
+    Sub sub;
 };
-
 struct Table {
-    unsigned char pad00[4];
-    Node* m_pFirst;             // +0x04
-    unsigned char pad08[0x1c];
-    CRITICAL_SECTION m_cs;      // +0x24
-
-    int Table_ProcessKeyedEntry(int key, int val);
+    int pad0;
+    Node* head;
+    int pad[7];
+    CS cs;
+    int ProcessKeyedEntry(int key, int arg);
 };
 
-int Table::Table_ProcessKeyedEntry(int key, int val) {
-    EnterCriticalSection(&m_cs);
-    Node* p = m_pFirst;
+int Table::ProcessKeyedEntry(int key, int arg)
+{
+    EnterCriticalSection(&cs);
     int res = 1;
-    if (p != 0) {
-        while (p->key != key) {
-            p = p->pNext;
-            if (p == 0) {
-                LeaveCriticalSection(&m_cs);
-                return 2;
+    Node* n = head;
+    if (n != 0) {
+        do {
+            if (n->key == key) {
+                if (&n->sub == 0 || n->sub.Alloc(arg) == 0)
+                    res = 2;
+                LeaveCriticalSection(&cs);
+                return res;
             }
-        }
-        Sub* pSub = &p->sub;
-        if (pSub != 0 && pSub->Alloc(val) != 0) {
-            LeaveCriticalSection(&m_cs);
-            return res;
-        }
+            n = n->next;
+        } while (n != 0);
     }
     res = 2;
-    LeaveCriticalSection(&m_cs);
+    LeaveCriticalSection(&cs);
     return res;
 }
