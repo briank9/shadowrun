@@ -1,0 +1,3 @@
+009c7000	9.9%	1418	3	COMPILER:1310 /O2 /Gy	NOFILE->9.9%; out-of-line Dispatch::DispatchMessage switch with Lookup/IdList/vtable calls (v1 inline 0.0%, v2 9.9%, v3 /EHsc 9.8%)
+00b3b800	10.8%	1433	3	/O2 /Ob2	NOFILE->10.8%; Havok support-query refinement loop (v1 Havok flags 9.6%, v2 /GS- 8.2%, v3 /O2 /Ob2 10.8%)
+0090bbb0	6.2%	1434	3	/O2 /Gy /EHsc /arch:SSE2	NOFILE->6.2%; 8-quad corner border draw routine (v1 inline 0.0%, v2 out-of-line 6.2%, v3 loop 4.1%)
