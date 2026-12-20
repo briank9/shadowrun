@@ -1,0 +1,3 @@
+0060d280	MATCH	100.0	FUN_0060d280	0060d280_Struct_CopyAssign52.cpp	matched 79.1->100.0% (85/85B): Record layout has unsigned char at +0x20, unsigned at +0x24, 8-byte pad, unsigned at +0x30/34/38
+00ae23c0	PARTIAL	79.1	Havok::Math_Mat4MultiplyPair	00ae23c0_Math_Mat4MultiplyPair.cpp	unchanged at 79.1% (877B): kept on main
+00527db0	PARTIAL	78.8	Adept::CellBlock::vf1D	00527db0_Adept_CellBlock_vf1D.cpp	unchanged at 78.8% (832B): kept on main

@@ -1,0 +1,3 @@
+00a490b0	PARTIAL	52.3	Havok::FUN_00a490b0	00a490b0_FUN_00a490b0.cpp	unchanged at 52.3% (107B): kept on main
+00880fc0	MATCH	100.0	FUN_00880fc0	00880fc0_sr_srEmitter_ctor_dtor.cpp	matched 52.0->100.0% (86/86B): srEmitter size 0x48 with volatile fields at +0x28..0x44
+005d6260	PARTIAL	51.8	Class_UpdateTimers	005d6260_Class_UpdateTimers.cpp	unchanged at 51.8% (874B): kept on main
