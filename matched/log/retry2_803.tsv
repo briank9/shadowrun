@@ -1,0 +1,1 @@
+00523da0	std::bad_alloc::ctor_dtor	74.9%	DIFF	main 92.2%; best ours 74.9% (3 compiled: v1_rtm 74.9%, v2_inline_idx 40.3%, v3_for 3.3%); omitted non-improvement

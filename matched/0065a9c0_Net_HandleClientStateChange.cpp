@@ -24,7 +24,7 @@ extern LogObj *g_log0, *g_log1, *g_log2, *g_log3, *g_log4,
             } \
             GetCS()->Leave(); \
         } \
-        if (log->level >= log->cfg->level) Log_FormatMessage(log, __VA_ARGS__); \
+        int th = log->cfg->level; if (log->level >= th) Log_FormatMessage(log, __VA_ARGS__); \
     } while (0)
 
 struct Record {
