@@ -1,25 +1,40 @@
-// STATUS: 63.3% list erase result register and the heap-global load order differ (ecx/edx swap, original loads the heap global before the list pointer)
-// Obj::DestroyWithCritSection: DeleteCriticalSection(+0xc), list erase(first=*p, last=p) into a local, free the list head, zero +4/+8.
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
-extern void* g_heap_11e86d8;
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <list>
+#include <map>
+#include <set>
+#include <new>
 
-struct Node { Node* next; };
-struct Obj {
-  int pad_0;
-  Node* list;     // +4
-  int field_8;    // +8
-  char cs[0x18];  // +0xc critical section
-  void DestroyWithCritSection();
-  void EraseRange(int* out, Node* a, Node* b);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+extern void* DAT_011e86d8;
+
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
 };
-
-// FUNCTION: 0x004b82a0
-void Obj::DestroyWithCritSection() {
-  DeleteCriticalSection(cs);
-  int out;
-  EraseRange(&out, list->next, list);
-  Mem_FreeOrRelease(list, g_heap_11e86d8);
-  list = 0;
-  field_8 = 0;
-}
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
+typedef std::map<int, int, std::less<int>, GameAlloc<std::pair<const int, int> > > L;
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
+struct X { L l; char cs[24]; ~X(); };
+// FUNCTION: 004b82a0
+X::~X() { DeleteCriticalSection(cs); }

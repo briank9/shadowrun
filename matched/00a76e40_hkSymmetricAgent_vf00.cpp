@@ -1,4 +1,4 @@
-// STATUS: 49.0% (from twin 00a92d10)
+// STATUS: MATCH
 // FUNCTION: 00a76e40 ?ScalarDelete@hkObj@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
 
@@ -43,7 +43,7 @@ public:
         return this;
     }
     int pad_8[1];
-    hkArray<double> m_array;
+    hkArray<short> m_array;
 };
 
 void* f(hkObj* o, unsigned int fl) { return o->ScalarDelete(fl); }

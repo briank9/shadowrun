@@ -1,24 +1,41 @@
-// STATUS: 71.7% (from twin 00a92860)
-struct MemMgr {
-    void deallocateChunk(void* p, int size, int cls);
+// FLAGS: /O2 /Gy /EHsc /MD
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;
+struct hkThreadMemory {
+    void deallocateChunk(void* p, int nbytes, int cls);
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
 };
-extern unsigned long g_tlsSlot;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern char g_vt_f2011c[];
-struct Obj {
-    void* vt;
-    char pad[0x4];
-    void* m_data;
+template <typename T> struct hkArray {
+    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    T* m_data;
     int m_size;
     int m_capacityAndFlags;
-    void dtor();
+    ~hkArray() {
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
+            int n = m_capacityAndFlags & CAPACITY_MASK;
+            hkThreadMemory& mem = hkThreadMemory::getInstance();
+            mem.deallocateChunk(m_data, n * sizeof(T), 0x15);
+        }
+    }
+};
+class hkReferencedObject {
+public:
+    virtual ~hkReferencedObject() throw() {}
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+};
+class __declspec(novtable) hkObj : public hkReferencedObject {
+public:
+    void* operator new(unsigned int, void* p) { return p; }
+    void operator delete(void*, void*) {}
+    void operator delete(void* p) {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkThreadMemory::getInstance().deallocateChunk(p, b->m_memSizeAndFlags, 0x1d);
+    }
+    hkObj() {}
+    virtual ~hkObj() throw();
+    struct E0 { char c[48]; };
+    hkArray<E0> m_a0;
 };
 // FUNCTION: 00b6e0a0
-void Obj::dtor() {
-    if ((m_capacityAndFlags & 0x80000000) == 0) {
-        int cap = m_capacityAndFlags & 0x3fffffff;
-        MemMgr* mgr = (MemMgr*)TlsGetValue(g_tlsSlot);
-        mgr->deallocateChunk(m_data, cap * 8, 0x15);
-    }
-    vt = g_vt_f2011c;
-}
+hkObj::~hkObj() {}

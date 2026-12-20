@@ -1,7 +1,4 @@
-// STATUS: 22.0% (from twin 00a92d10)
-// FUNCTION: 00a85170 ?ScalarDelete@hkObj@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {
@@ -27,7 +24,7 @@ public:
     unsigned short m_memSizeAndFlags;
     short m_referenceCount;
 };
-class __declspec(novtable) hkObj : public hkReferencedObject {
+class hkObj : public hkReferencedObject {
 public:
     void* operator new(unsigned int, void* p) { return p; }
     void operator delete(void*, void*) {}
@@ -42,8 +39,9 @@ public:
         if (flags & 1) operator delete(this);
         return this;
     }
-    int pad_8[1];
-    hkArray<double> m_array;
+    char pad0[4];
+    struct E0 { char c[2]; };
+    hkArray<E0> m_a0;
 };
-
+// FUNCTION: 00a85170 ?ScalarDelete@hkObj@@QAEPAXI@Z
 void* f(hkObj* o, unsigned int fl) { return o->ScalarDelete(fl); }
