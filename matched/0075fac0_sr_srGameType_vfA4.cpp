@@ -1,4 +1,4 @@
-// STATUS: 83.5%
+// STATUS: 85.1%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -176,9 +176,9 @@ struct srGameType {
 // FUNCTION: 0075fac0
 void srGameType::vfA4(Scoreboard* out) {
     // Preserve the game pointer across the nested per-team and per-player loops.
-    srGameType* volatile game = this;
     if (!enabled && !active) return;
     float remaining = 0;
+    srGameType* volatile game = this;
     if (mode == 7 || mode == 3 || mode == 9) {
         remaining = (float)TimeLeft();
     } else if (mode == 1) {

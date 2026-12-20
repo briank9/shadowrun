@@ -1,4 +1,4 @@
-// STATUS: 88.5%
+// STATUS: 90.4%
 // FLAGS: /O2 /Gy /EHsc /GS
 __declspec(align(16)) struct hkVector4 {
     float x, y, z, w;
@@ -39,8 +39,8 @@ void hkMoppBvTreeShape::vf0A(const hkAabb& aabb, void* hits) const {
     clampAabb.m_min.w = moppAabb.m_min.w;
     clampAabb.m_min.y = moppAabb.m_min.y;
     clampAabb.m_min.z = moppAabb.m_min.z;
-    clampAabb.m_max.x = moppAabb.m_min.x + maxExt;
     clampAabb.m_max.w = (float)((double)moppAabb.m_min.w + 0.0);
+    clampAabb.m_max.x = moppAabb.m_min.x + maxExt;
     clampAabb.m_max.z = moppAabb.m_min.z + maxExt;
     clampAabb.m_max.y = moppAabb.m_min.y + maxExt;
     moppAabb = clampAabb;

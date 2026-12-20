@@ -27059,7 +27059,7 @@ matched/006db6d0_PixelStorm_Beam_vf0E.cpp	e970ab3adb9b	006db6d0	PixelStorm::Beam
 matched/006db6f0_PixelStorm_Trail_vf0F.cpp	450b13f5c32f	006db6f0	PixelStorm::Trail::vf0F	100.0	25
 matched/006db710_PixelStorm_Trail_vf10.cpp	1cf1a608020d	006db710	PixelStorm::Trail::vf10	100.0	367
 matched/006db880_PixelStorm_Beam_vf12.cpp	c78f5fe3cdab	006db880	PixelStorm::Beam::vf12	100.0	20
-matched/006db8a0_PixelStorm_Beam_vf13.cpp	82bff520e1d0	006db8a0	PixelStorm::Beam::vf13	83.6	2439
+matched/006db8a0_PixelStorm_Beam_vf13.cpp	939f26d8823d	006db8a0	PixelStorm::Beam::vf13	84.4	2439
 matched/006dc230_Global_ReleaseAndNull_D.cpp	f2d4d9076f02	006dc230	Global_ReleaseAndNull_D	100.0	29
 matched/006dc250_FUN_006dc250.cpp	467ffb393f36	006dc250	FUN_006dc250	100.0	1
 matched/006dc260_FUN_006dc260.cpp	e2f6bf697ce7	006dc260	FUN_006dc260	100.0	25
@@ -27086,7 +27086,7 @@ matched/006dca90_PixelStorm_EmitterCube_vf0E.cpp	22dcb29de17c	006dca90	PixelStor
 matched/006dcab0_PixelStorm_EmitterCube_vf0F.cpp	5ccb006f4679	006dcab0	PixelStorm::EmitterCube::vf0F	100.0	77
 matched/006dcb00_PixelStorm_EmitterCube_vf10.cpp	1b154456855e	006dcb00	PixelStorm::EmitterCube::vf10	100.0	157
 matched/006dcba0_PixelStorm_EmitterCube_vf12.cpp	851dcc5e1ca7	006dcba0	PixelStorm::EmitterCube::vf12	100.0	20
-matched/006dcbc0_PixelStorm_EmitterCube_vf13.cpp	5c0bcc2ea6a9	006dcbc0	PixelStorm::EmitterCube::vf13	90.1	2445
+matched/006dcbc0_PixelStorm_EmitterCube_vf13.cpp	dd091c8dd383	006dcbc0	PixelStorm::EmitterCube::vf13	90.7	2445
 matched/006dd550_Global_ReleasePtr_019421a0.cpp	0c94e94c580c	006dd550	Global_ReleasePtr_019421a0	100.0	29
 matched/006dd570_FUN_006dd570.cpp	54a8df445f46	006dd570	FUN_006dd570	100.0	1
 matched/006dd580_FUN_006dd580.cpp	c8dee5004c38	006dd580	FUN_006dd580	100.0	42
@@ -30535,7 +30535,7 @@ matched/0075f0f0_sr_srGameType_vf5B.cpp	1ad4e076b41e	0075f0f0	sr::srGameType::vf
 matched/0075f200_sr_srGameTypeRaceData_vf01.cpp	4f523d183c7c	0075f200	sr::srGameTypeRaceData::vf01	100.0	1456
 matched/0075f7b0_sr_srGameType_ctor_dtor.cpp	23b9e7fa43bf	0075f7b0	sr::srGameType::ctor_dtor	100.0	724
 matched/0075fa90_sr_srGameType_vf00.cpp	29715b50e33b	0075fa90	sr::srGameType::vf00	100.0	33
-matched/0075fac0_sr_srGameType_vfA4.cpp	848aba1fe3eb	0075fac0	sr::srGameType::vfA4	83.5	1850
+matched/0075fac0_sr_srGameType_vfA4.cpp	bfbbcb831b76	0075fac0	sr::srGameType::vfA4	85.1	1850
 matched/00760200_FUN_00760200.cpp	1a7ed29a2449	00760200	FUN_00760200	100.0	7
 matched/00760210_FUN_00760210.cpp	063c12e8ac57	00760210	FUN_00760210	100.0	9
 matched/00760220_FUN_00760220.cpp	ee61899cfd62	00760220	FUN_00760220	100.0	9
@@ -40258,7 +40258,7 @@ matched/008899f0_FUN_008899f0.cpp	5df9b9b06340	008899f0	FUN_008899f0	100.0	91
 matched/00889a50_Orbit_ComputeOffsetFromAngle.cpp	e2fbb284a55d	00889a50	Orbit_ComputeOffsetFromAngle	90.9	716
 matched/00889d20_Geom_ComputeEllipsePoint.cpp	f38cbfffb94d	00889d20	Geom_ComputeEllipsePoint	98.4	1128
 matched/0088a190_Handle_GetFloat0x4E0.cpp	7b30b9c5e636	0088a190	Handle_GetFloat0x4E0	100.0	83
-matched/0088a1f0_Calc_TransformAndTestCandidate.cpp	7fb97cefb625	0088a1f0	Calc_TransformAndTestCandidate	78.0	2289
+matched/0088a1f0_Calc_TransformAndTestCandidate.cpp	f346e251d8b5	0088a1f0	Calc_TransformAndTestCandidate	78.3	2289
 matched/0088aaf0_Mat_ComputeBlendedTransform.cpp	fa0970921509	0088aaf0	Mat_ComputeBlendedTransform	15.7	6499
 matched/0088c460_Obj_ComputeAimTransform.cpp	dea5b1afa0e8	0088c460	Obj_ComputeAimTransform	91.3	2119
 matched/0088ccb0_sr_Weapon_vf24.cpp	cfb664bb1d8f	0088ccb0	sr::Weapon::vf24	100.0	173
@@ -52344,7 +52344,7 @@ matched/00a61930_hkMoppBvTreeShape_vf08.cpp	7b4b75b234cd	00a61930	hkMoppBvTreeSh
 matched/00a61960_hkBaseObject__ctor_dtor.cpp	178216eea59d	00a61960	hkBaseObject::ctor_dtor	100.0	95
 matched/00a619c0_hkMoppBvTreeShape_vf06.cpp	b73f8735214e	00a619c0	hkMoppBvTreeShape::vf06	100.0	31
 matched/00a619e0_hkMoppBvTreeShape_vf09.cpp	da21a2530e3d	00a619e0	hkMoppBvTreeShape::vf09	100.0	47
-matched/00a61a10_hkMoppBvTreeShape_vf0A.cpp	25390f26a22e	00a61a10	hkMoppBvTreeShape::vf0A	88.5	356
+matched/00a61a10_hkMoppBvTreeShape_vf0A.cpp	db758045fc8f	00a61a10	hkMoppBvTreeShape::vf0A	90.4	356
 matched/00a61b80_hkMoppBvTreeShape_vf01.cpp	98881f1a40e5	00a61b80	hkMoppBvTreeShape::vf01	100.0	85
 matched/00a61be0_Havok_FUN_00a61be0.cpp	04d5377ab71c	00a61be0	Havok_FUN_00a61be0	100.0	35
 matched/00a61c10_Havok_FUN_00a61c10.cpp	d6cbaa658c95	00a61c10	Havok_FUN_00a61c10	100.0	6

@@ -1,4 +1,4 @@
-// STATUS: 83.6%
+// STATUS: 84.4%
 #include <math.h>
 extern float g_randScale;
 int Rand_NextWord(); // 0x487f60
@@ -36,13 +36,13 @@ struct Matrix {
     Vec3 right, up, forward, pos;
     __forceinline void Transform(Vec3& out, Vec3 v) const {
         out.x = right.x * v.x + up.x * v.y + forward.x * v.z + pos.x;
-        out.y = right.y * v.x + up.y * v.y + forward.y * v.z + pos.y;
+        out.y = right.y * v.x + forward.y * v.z + up.y * v.y + pos.y;
         out.z = right.z * v.x + up.z * v.y + forward.z * pos.z + v.z;
     }
     __forceinline void Rotate(Vec3& out, Vec3 v) const {
-        out.x = right.x * v.x + up.x * v.y + forward.x * v.z;
+        out.x = right.x * v.x + v.y * up.x + forward.x * v.z;
         out.y = right.y * v.x + up.y * v.y + forward.y * v.z;
-        out.z = right.z * v.x + up.z * v.y + forward.z * v.z;
+        out.z = right.z * forward.z + v.x * v.z + up.z * v.y;
     }
 };
 struct Channel {

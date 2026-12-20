@@ -1,4 +1,4 @@
-// STATUS: 78.0%
+// STATUS: 78.3%
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -53,7 +53,7 @@ struct Mat43 {
     {
       float b0 = b.r[0].x, b1 = b.r[1].x, b2 = b.r[2].x;
       r[0].x = s.r[0].x * b0 + s.r[0].y * b1 + s.r[0].z * b2;
-      r[1].x = s.r[1].x * b0 + s.r[1].y * b1 + s.r[1].z * b2;
+      r[1].x = s.r[1].x * b0 + s.r[1].z * b2 + s.r[1].y * b1;
       r[2].x = s.r[2].x * b0 + s.r[2].y * b1 + s.r[2].z * b2;
       t.x = s.t.x * b0 + s.t.y * b1 + s.t.z * b2 + b.t.x;
     }
@@ -144,14 +144,14 @@ void Calc::Calc_TransformAndTestCandidate(Arg* arg)
       {
         float b0 = b.r[0].y, b1 = b.r[1].y, b2 = b.r[2].y;
         l.r[0].y = s.r[0].y * b1 + s.r[0].x * b0 + s.r[0].z * b2;
-        l.r[1].y = s.r[1].y * b1 + s.r[1].x * b0 + s.r[1].z * b2;
+        l.r[1].y = s.r[1].y * b1 + s.r[1].z * b2 + s.r[1].x * b0;
         l.r[2].y = s.r[2].y * b1 + s.r[2].x * b0 + s.r[2].z * b2;
         l.t.y = s.t.y * b1 + s.t.x * s.t.z + b0 * b2 + b.t.y;
       }
       {
         float b0 = b.r[0].z, b1 = b.r[1].z, b2 = b.r[2].z;
         l.r[0].z = s.r[0].y * b1 + s.r[0].x * b0 + s.r[0].z * b2;
-        l.r[1].z = s.r[1].y * b1 + s.r[1].x * b0 + s.r[1].z * b2;
+        l.r[1].z = s.r[1].y * b1 + s.r[1].x * s.r[1].z + b0 * b2;
         l.t.z = s.t.y * b1 + s.t.x * b0 + s.t.z * b2 + b.t.z;
         l.r[2].z = s.r[2].y * b1 + s.r[2].x * b0 + s.r[2].z * b2;
       }

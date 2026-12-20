@@ -1,4 +1,4 @@
-// STATUS: 90.1%
+// STATUS: 90.7%
 #include <math.h>
 extern float g_randScale;
 int Rand_NextWord(); // 0x487f60
@@ -73,6 +73,7 @@ struct EmitterCube : Emitter {
 // FUNCTION: 006dcbc0
 void EmitterCube::vf13(void* p, float* data, Instance* inst, Particle* out, Context* ctx, float t)
 {
+    Vec3 source;
     Emitter::vf13(p, data, inst, out, ctx, t);
     Vec3 point(Rand01() - 0.5f, Rand01() - 0.5f, Rand01() - 0.5f);
     point.x *= width->Eval(data);
@@ -136,10 +137,10 @@ void EmitterCube::vf13(void* p, float* data, Instance* inst, Particle* out, Cont
     out->pos.y = py;
     float pz = product.right.z * point.x + product.up.z * point.y + product.forward.z * point.z + product.pos.z;
     out->pos.z = pz;
-    Vec3 source = ctx->origin->pos;
+    source = ctx->origin->pos;
     float ox = right.right.x * source.x + right.forward.x * source.z + right.up.x * source.y + right.pos.x;
     float oy = right.right.y * source.x + right.up.y * source.y + right.forward.y * source.z + right.pos.y;
-    float oz = right.right.z * source.x + right.up.z * right.forward.z + source.y * right.pos.z + source.z;
+    float oz = right.right.z * right.up.z + source.x * right.forward.z + source.y * source.z + right.pos.z;
     Vec3 delta = right.pos - ctx->offset - Vec3(ox, oy, oz);
     out->pos.x = px + delta.x * t;
     out->pos.y = py + delta.y * t;
@@ -152,7 +153,7 @@ void EmitterCube::vf13(void* p, float* data, Instance* inst, Particle* out, Cont
     out->velocity.Set(vx, vy, vz);
     float dt = ctx->dt * t;
     out->pos.x += vx * dt;
-    out->pos.y += out->velocity.y * dt;
+    out->pos.y += dt * out->velocity.y;
     out->pos.z += out->velocity.z * dt;
 }
 }
