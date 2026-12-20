@@ -1,15 +1,8 @@
-// v3: single return expression with int first compare + unsigned short second compare!
-struct hkBool {
-  unsigned char v;
-  hkBool(bool b) : v(b ? 1 : 0) {}
-};
-struct Sub { char pad_0[0x20]; unsigned short key; };
-struct Holder { char pad_0[0x90]; Sub* s; };
-struct Rec { int pad_0; Holder* h1; Holder* h2; };
+// FLAGS: /O2 /Gy
+struct hkBool { char m; inline hkBool() {} inline hkBool(bool b) : m(b) {} inline hkBool& operator=(bool b) { m = b; return *this; } };
+struct Su { char p[0x20]; unsigned short k; };
+struct Ho { char p[0x90]; Su* s; unsigned K() const { return s->k; } };
+struct Rc { int q; Ho* a; Ho* b; };
 
 // FUNCTION: 00ac8c80
-hkBool CompareRecs(Rec* x, Rec* y) {
-  int a = x->h1->s->key;
-  int b = y->h1->s->key;
-  return (a < b) || (a == b && x->h2->s->key < y->h2->s->key);
-}
+hkBool F(const Rc& x, const Rc& y) { unsigned u = x.a->s->k; unsigned v = y.a->s->k; return (u < v) || (u == v && x.b->s->k < y.b->s->k); }

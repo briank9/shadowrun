@@ -1,19 +1,5 @@
-// STATUS: 60.0% (from twin 00482830)
-struct Vector {
-    int allocator;
-    void* begin;
-    void* end;
-    void* limit;
-    Vector() : begin(0), end(0), limit(0) {}
-    ~Vector();
-    void reserve(unsigned);
-};
-struct Collection {
-    Vector entries;
-    Collection();
-};
-
+// FLAGS: /O2 /Gy /EHsc /GS
+struct V2 { void* b; void* e; V2() : b(0), e(0) {} ~V2(); };
+struct O { virtual void w(); V2 v; void* l; O(); void R(); };
 // FUNCTION: 00485b10
-Collection::Collection() {
-    entries.reserve(128);
-}
+O::O() : l(0) { R(); }

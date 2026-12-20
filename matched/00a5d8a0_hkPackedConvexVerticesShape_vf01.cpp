@@ -1,28 +1,7 @@
-// STATUS: 80.5%
-struct Collector {
-    virtual void v0();
-    virtual void Begin(const char*, int, const void*);
-    virtual void Add(const char*, int, const void*, int, int);
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void End();
-};
-struct SubPart { char data[0x34]; };
-struct MeshShape {
-    char reserved[0x14];
-    SubPart* parts;
-    int count;
-    unsigned capacity;
-    void vf01(Collector*);
-};
-
+// FLAGS: /O2 /Gy
+struct Co { virtual void a(); virtual void B(const char*, int, const void*); virtual void A(const char*, int, const void*, int, int); virtual void c(); virtual void d(); virtual void e(); virtual void E(); };
+struct E16 { int q[4]; };
+template<class T> struct Ar { T* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} };
+struct O { char p[0x14]; Ar<E16> a; void F(Co* c); };
 // FUNCTION: 00a5d8a0
-void MeshShape::vf01(Collector* collector) {
-    collector->Begin("MeshShape", 1, this);
-    if (!(capacity & 0x80000000)) {
-        collector->Add("SubParts", 1, parts, count * sizeof(SubPart),
-                       (capacity & 0x3fffffff) * sizeof(SubPart));
-    }
-    collector->End();
-}
+void O::F(Co* c) { c->B("PackedCvxVerts", 1, this); if (!(a.c & 0x80000000)) c->A("Verts", 1, a.d, a.n * 16, (a.c & 0x3fffffff) * 16); c->E(); }

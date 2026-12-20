@@ -1,32 +1,6 @@
-// STATUS: 72.9% Same size, different scan registers and reassociated subtraction of suffix length
-inline int countChars(const char* s) {
-    const char* next = s + 1;
-    while (*s++) {}
-    return s - next;
-}
-struct hkBool {
-    char value;
-    hkBool(bool v) : value(v) {}
-};
-struct String {
-    const char* data;
-    int Length() const {return ((const int*)data)[-3];}
-    hkBool Str_MatchPrefixAt(const char*) const;
-};
-
+// FLAGS: /O2 /Gy
+#include <string.h>
+struct hkBool { char m; inline hkBool(bool b) : m(b) {} };
+struct O { const char* d; int L() const { return *(int*)(d - 12); } hkBool K(const char* s, int n) const { for (; *s; ++s, ++n) if (d[n] != *s) return false; return true; } hkBool F(const char* s) const; };
 // FUNCTION: 00a4e2c0
-hkBool String::Str_MatchPrefixAt(const char* suffix) const
-{
-    int len = countChars(suffix);
-    int pos = Length() - len;
-    if (pos < 0)
-        return false;
-
-    while (*suffix) {
-        if (data[pos] != *suffix)
-            return false;
-        ++suffix;
-        ++pos;
-    }
-    return true;
-}
+hkBool O::F(const char* s) const { int n = L() - (int)strlen(s); if (n < 0) return false; for (int i = 0; s[i]; ++i) if (d[n + i] != s[i]) return false; return true; }

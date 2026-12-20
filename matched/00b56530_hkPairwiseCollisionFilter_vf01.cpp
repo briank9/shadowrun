@@ -1,42 +1,8 @@
-// STATUS: 96.6% 87/87B pure eax/ecx register swap on final store
 // FLAGS: /O2 /Gy
-struct Collidable {
-    char pad[0x10];
-    signed char m_offset;
-};
-struct Pair {
-    unsigned int a, b;
-};
-struct hkArrayPair {
-    Pair* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    int indexOf(const Pair& p) const {
-        for (int i = 0; i < m_size; ++i) {
-            if (m_data[i].a == p.a && m_data[i].b == p.b) {
-                return i;
-            }
-        }
-        return -1;
-    }
-};
-struct hkPairwiseCollisionFilter {
-    char pad[0x2c];
-    hkArrayPair m_disabledPairs;
-    void isCollisionEnabled(bool* out, const Collidable* a, const Collidable* b) const;
-};
-
+struct hkBool { char m; inline hkBool() {} inline hkBool(bool b) : m(b) {} inline hkBool& operator=(bool b) { m = b; return *this; } };
+struct Cd { char p[0x10]; signed char o; };
+struct Pa { unsigned a, b; bool operator==(const Pa& x) const { return a == x.a && b == x.b; } };
+template<class T> struct Ab { T* d; int n; int I(const T& t) const { for (int i = 0; i < n; ++i) if (d[i] == t) return i; return -1; } };
+struct O { char p[0x2c]; Ab<Pa> a; hkBool F(const Cd* a, const Cd* b) const; };
 // FUNCTION: 00b56530
-void hkPairwiseCollisionFilter::isCollisionEnabled(bool* out, const Collidable* a, const Collidable* b) const {
-    unsigned int idA = (unsigned int)((const char*)a + a->m_offset);
-    unsigned int idB = (unsigned int)((const char*)b + b->m_offset);
-    Pair p;
-    if (idA > idB) {
-        p.a = idA;
-        p.b = idB;
-    } else {
-        p.a = idB;
-        p.b = idA;
-    }
-    *out = m_disabledPairs.indexOf(p) < 0;
-}
+hkBool O::F(const Cd* x, const Cd* y) const { unsigned u = (unsigned)((char*)x + x->o), v = (unsigned)((char*)y + y->o); Pa p; if (u > v) { p.a = u; p.b = v; } else { p.a = v; p.b = u; } return a.I(p) < 0; }
