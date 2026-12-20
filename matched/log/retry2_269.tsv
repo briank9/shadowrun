@@ -1,0 +1,5 @@
+00653740	100.0	60	4	/O2 /Gy /EHsc /arch:SSE2	MATCH! 82.1%->100.0% (39/39B); bool r = false; if (f94 && !f95) r = (fc0 > 0 && fc0 <= 3); return r;
+009c5c50	71.8	150	13	/O2 /Gy	69.2%->71.8% (77/78B); SP1 vs 1310 lifts score, missing null-check before delete this
+009c5d00	71.8	60	3	/O2 /Gy	69.2%->71.8% (77/78B); twin of 009c5c50, SP1 lifts score
+009b53b0	69.1	30	1	/O2 /Gy	tied main 69.1%; omitted duplicate file
+009a16f0	69.0	30	1	/O2 /Gy	tied main 69.0%; omitted duplicate file
