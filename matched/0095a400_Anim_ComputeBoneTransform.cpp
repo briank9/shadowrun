@@ -1,4 +1,5 @@
-// STATUS: 75.6% hkaPose local from model space, SSE2 scheduling differs and compiler drops fourth quaternion intermediate (1471 vs 1507 bytes)
+// STATUS: 85.1% (1507/1507 bytes). SSE2 scheduling and register choices differ in translation and quaternion products.
+
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];
@@ -10,7 +11,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void setMul4(const hkVector4& a, const hkVector4& b) {
     for (int i = 0; i < 4; i++) v[i] = a(i) * b(i);
   }
-  __forceinline void addMul4(hkReal r, const hkVector4& a) {
+  __forceinline void addMul4(const hkReal& r, const hkVector4& a) {
     for (int i = 0; i < 4; i++) v[i] += r * a(i);
   }
   __forceinline hkReal dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
@@ -20,10 +21,14 @@ struct __declspec(align(16)) hkVector4 {
     const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
     v[0] = nx; v[1] = ny; v[2] = nz; v[3] = 0.0f;
   }
+  __forceinline void operator=(const hkVector4& other) {
+    v[0] = other(0); v[1] = other(1); v[2] = other(2); v[3] = other(3);
+  }
   __forceinline void setRotatedDir(const struct hkQuaternion& q, const hkVector4& d);
 };
 struct hkQuaternion {
   hkVector4 m_vec;
+  hkReal getReal() const { return m_vec(3); }
   const hkVector4& getImag() const { return m_vec; }
   void setMul(const hkQuaternion& a, const hkQuaternion& b);
 };
@@ -40,21 +45,25 @@ struct hkQsTransform {
   }
   hkQsTransform& operator=(const hkQsTransform& o); // 0x61c950
 };
-extern const hkVector4 hkQuadRealMinusHalf;
+extern const hkVector4 hkQuadRealMinusHalf; // 0xfeafd0
 
 __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVector4& direction)
 {
-  hkVector4 minusHalf = hkQuadRealMinusHalf;
-  const hkReal& qreal = quat.m_vec(3);
-  hkVector4 q2minus1;
-  for (int i = 0; i < 4; i++) q2minus1(i) = qreal * qreal + minusHalf(i);
+  hkVector4 q2minus1 = hkQuadRealMinusHalf;
+  const hkReal qreal = quat.m_vec(3);
+  const double square = (double)qreal * qreal;
+  q2minus1.v[0] += square;
+  q2minus1.v[1] += square;
+  q2minus1.v[2] += square;
+  q2minus1.v[3] += square;
   hkVector4 ret;
   ret.setMul4(q2minus1, direction);
   const hkReal imagDotDir = quat.getImag().dot3(direction);
   ret.addMul4(imagDotDir, quat.getImag());
   hkVector4 imagCrossDir;
   imagCrossDir.setCross(quat.getImag(), direction);
-  ret.addMul4(qreal, imagCrossDir);
+  ret.addMul4(quat.getReal(), imagCrossDir);
+  // Restore the factor of two shared by all three terms.
   setAdd4(ret, ret);
 }
 
@@ -62,13 +71,13 @@ __forceinline void hkQuaternion::setMul(const hkQuaternion& a, const hkQuaternio
 {
   hkVector4 result;
   result.setCross(a.m_vec, b.m_vec);
-  result.addMul4(a.m_vec(3), b.m_vec);
-  hkVector4 xyz;
-  for (int i = 0; i < 4; ++i) xyz(i) = result(i) + b.m_vec(3) * a.m_vec(i);
-  float real = a.m_vec(3) * b.m_vec(3) - a.m_vec.dot3(b.m_vec);
-  m_vec(0) = xyz(0);
-  m_vec(1) = xyz(1);
-  m_vec(2) = xyz(2);
+  const hkVector4& v = b.m_vec;
+  // Pass the scalar by reference here and read it by value for the real part.
+  const hkReal& scalar = b.m_vec(3);
+  result.addMul4(a.m_vec(3), v);
+  result.addMul4(scalar, a.m_vec);
+  const hkReal real = a.m_vec(3) * b.getReal() - a.m_vec.dot3(v);
+  m_vec = result;
   m_vec(3) = real;
 }
 
@@ -90,8 +99,12 @@ struct hkaPose {
   hkQsTransform* m_modelPose;       // 0x10
   int pad_14, pad_18;
   unsigned char* m_boneFlags;       // 0x1c
-  const hkQsTransform& calculateBoneModelSpace(int boneIdx) const;
+  const hkQsTransform& calculateBoneModelSpace(int boneIdx) const; // 0xa43420
   const hkQsTransform& Anim_ComputeBoneTransform(int boneIdx) const;
+  __forceinline const hkQsTransform& getBoneModelSpace(int bone) const {
+    if (!isFlagOn(bone, 2)) return m_modelPose[bone];
+    return calculateBoneModelSpace(bone);
+  }
   __forceinline bool isFlagOn(int i, int f) const { return (m_boneFlags[i] & f) != 0; }
   __forceinline void clearFlags(int i, int f) const { m_boneFlags[i] &= (unsigned char)~f; }
 };
@@ -105,8 +118,7 @@ const hkQsTransform& hkaPose::Anim_ComputeBoneTransform(int boneIdx) const
   const hkQsTransform& model = m_modelPose[boneIdx];
   const short parent = m_skeleton->m_parentIndices[boneIdx];
   if (parent != -1) {
-    const hkQsTransform& parentModel = !isFlagOn(parent, 2) ?
-      m_modelPose[parent] : calculateBoneModelSpace(parent);
+    const hkQsTransform& parentModel = getBoneModelSpace(parent);
     m_localPose[boneIdx].setMulInverseMul(parentModel, model);
   } else {
     m_localPose[boneIdx] = model;

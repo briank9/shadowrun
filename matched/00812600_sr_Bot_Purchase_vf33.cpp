@@ -1,4 +1,5 @@
-// STATUS: 38.7% different stack offsets, loop branch order and iterator reloads
+// STATUS: 95.4% option registers, iterator and market stack offsets, and instruction scheduling differ
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct Key {
     int lo, hi;
     Key(const Key& o) : lo(o.lo), hi(o.hi) {}
@@ -22,13 +23,12 @@ struct Identifier : IdPair, IdHead {
 };
 
 template<class T> struct Iter {
-    void* list;
-    T* volatile cur;
+    void* volatile list;
+    T* cur;
     T* end;
     Iter() { cur=0; end=0; list=0; }
     Iter& operator=(const Iter&);
-    bool Empty() const { return cur == end; }
-    void Next() { ++cur; }
+    __forceinline T* Current() const volatile { return cur; }
 };
 template<class T> struct Table {
     int data[6];
@@ -110,7 +110,7 @@ __forceinline Owner* Resolve(HandleEntry* p, unsigned h) {
     volatile HandleEntry* q = p;
     Owner* o = q->obj;
     unsigned t = q->tag;
-    volatile HandleEntry e;
+    __declspec(align(8)) volatile HandleEntry e;
     e.obj = o;
     unsigned hh = h;
     e.tag = t;
@@ -170,42 +170,69 @@ void Bot_Purchase::vf33()
     bool purchased = false;
     idle = true;
     delayed = false;
-    while (!purchased) {
-        if (options.Empty() && pairs.Empty()) {
+    do {
+        Option* last = Tn(options.end);
+        Option* item = Tn(options.cur);
+        PairOption* entry;
+        PairOption* other;
+        if (item == last && (entry = pairs.Current()) == pairs.end) {
             Finish(plan);
             return;
         }
-        if (!options.Empty() && (pairs.Empty() || (double)options.cur->score >= (double)pairs.cur->score)) {
-            if (options.cur->score > 0.0f && !inv->Has(options.cur->id)) {
-                int cost = market->Cost(options.cur->id);
-                if (balance >= cost && balance >= options.cur->minimum) {
-                    if (cost != -1) {
-                        int type = options.cur->id;
-                        if (type >= 10 && type < 20)
-                            player->PurchaseA(type, 1, cost, -1);
-                        else
-                            player->PurchaseB(type, 1, cost, -1);
-                        timer = g_clock->now;
-                        purchased = true;
-                        idle = false;
+        if (item != last && ((other = pairs.Current()) == pairs.end ||
+                             item->score >= other->score)) {
+            if (item->score > 0.0f) {
+                const int& optionId = item->id;
+                if (!inv->Has(optionId)) {
+                    int cost = market->Cost(optionId);
+                    if (balance >= cost && balance >= options.Current()->minimum) {
+                        if (cost != -1) {
+                            int type = optionId;
+                            if (type >= 10 && type < 20) {
+                                player->PurchaseA(type, 1, cost, -1);
+                                timer = g_clock->now;
+                                purchased = true;
+                                idle = false;
+                            } else {
+                                player->PurchaseB(type, 1, cost, -1);
+                                timer = g_clock->now;
+                                purchased = true;
+                                idle = false;
+                            }
+                        }
+                    } else if (balance > options.Current()->reserve) {
+                        done = true;
+                        break;
                     }
-                } else if (balance > options.cur->reserve) {
-                    done = true;
-                    break;
                 }
+                item = options.cur;
             }
-            options.Next();
-        } else if (!pairs.Empty() && (options.Empty() || (double)pairs.cur->score > (double)options.cur->score)) {
-            if (pairs.cur->score > 0.0f && balance >= market->PairCost(pairs.cur->id) && balance > pairs.cur->minimum) {
-                if (!inv->Contains(pairs.cur->id)) {
-                    int cost = market->PairCost(pairs.cur->id);
+            options.cur = item + 1;
+            continue;
+        }
+        if (item != last)
+            entry = pairs.Current();
+        // Keep the second score comparison for unordered values.
+        if (Tn(item) != last) {
+            if (!(item->score < entry->score))
+                continue;
+            entry = pairs.Current();
+        }
+        PairOption& pair = *entry;
+        if (pair.score > 0.0f) {
+            const Key& pairId = pair.id;
+            if (balance >= market->PairCost(pairId) && balance > pair.minimum) {
+                if (!inv->Contains(pairId)) {
+                    int cost = market->PairCost(pairId);
                     if (balance >= cost && cost != -1) {
-                        float a = owner->Score(inv->slots[0]);
-                        float b = owner->Score(inv->slots[1]);
+                        float scores[2];
+                        scores[0] = owner->Score(inv->slots[0]);
+                        scores[1] = owner->Score(inv->slots[1]);
+                        float a = scores[0], b = scores[1];
                         int slot = -1;
-                        if (a <= b && (double)pairs.cur->score > (double)a)
+                        if (a <= b && (double)a < (double)pair.score)
                             slot = 0;
-                        else if ((double)pairs.cur->score > (double)b)
+                        else if ((double)b < (double)pair.score)
                             slot = 1;
                         if (slot != -1) {
                             delayed = true;
@@ -213,21 +240,25 @@ void Bot_Purchase::vf33()
                             if (old != g_emptyKey && slot != 0) {
                                 player->selection.Get()->Select(0);
                                 owner->lastAction = timer = g_clock->now;
+                                entry = pairs.Current();
+                                purchased = true;
+                                idle = false;
                             } else {
-                                player->PurchasePair(pairs.cur->id, cost, 7);
+                                player->PurchasePair(pairId, cost, 7);
                                 timer = g_clock->now;
+                                purchased = true;
+                                idle = false;
+                                entry = pairs.Current();
                             }
-                            purchased = true;
-                            idle = false;
                         }
                     }
-                } else if (balance >= pairs.cur->reserve) {
+                } else if (balance >= pair.reserve) {
                     done = true;
                     break;
                 }
             }
-            pairs.Next();
         }
-    }
+        pairs.cur = entry + 1;
+    } while (!purchased);
 }
 }
