@@ -1,0 +1,3 @@
+009a1980	100.0	92	3	/O2 /Gy	matched on main (explicit symbol + forceinline Find + early return 2)
+009c0c20	45.6	158	3	/O2 /Gy	partial on main (136/158B, branch folding diff on res 1/2/3 check)
+009cb670	45.5	101	3	/O2 /Gy	partial on main (cl 13.10 AkKeyArray Exists block order)
