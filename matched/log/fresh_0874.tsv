@@ -1,0 +1,1 @@
+004c7090	FUN_004c7090	94.7	partial	kept on main; sp1/SSE2 94.7%, RTM 10.3%, replacing ScaledL with Scaled/ScaledD drops to 93.5%
