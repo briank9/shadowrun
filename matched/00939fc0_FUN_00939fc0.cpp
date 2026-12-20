@@ -1,21 +1,22 @@
+// STATUS: MATCH (100.0% byte-identical)
+// FUNCTION: 00939fc0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// STATUS: 92.4% /MD flag from sister 0049a6c0; add ecx,1 and byte ptr [eax+4],0 order differs
 #include <new>
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_heap;
 extern int g_objCounter;
-struct DataObj00939fc0 {
-    unsigned char f4;
-    int id;
-    DataObj00939fc0() { int c = g_objCounter; id = c; f4 = 0; g_objCounter = c + 1; }
-};
-struct Obj00939fc0 : DataObj00939fc0 {
-    virtual void vf();
-    char pad[0];
-};
-// FUNCTION: 00939fc0
-Obj00939fc0* __cdecl Obj00939fc0_Create() {
-    void* p = Mem_AllocWithTlsHeap(0x0c, g_heap);
+extern "C" char Obj_00939fc0_vt[];
+void* __cdecl Create_00939fc0() {
+    char* p = (char*)Mem_AllocWithTlsHeap(0x0c, g_heap);
     if (p == 0) throw std::bad_alloc();
-    return new (p) Obj00939fc0();
+    int c = g_objCounter;
+    *(int*)(p + 8) = c;
+    c += 1;
+    _ReadWriteBarrier();
+    *(unsigned char*)(p + 4) = 0;
+    g_objCounter = c;
+    *(void**)p = Obj_00939fc0_vt;
+    return p;
 }
