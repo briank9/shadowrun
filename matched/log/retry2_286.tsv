@@ -1,0 +1,1 @@
+00aba6c0	64.7%	795	7	/O2 /Gy	Exact 795/795B; tested Havok flags, /O2 /Ob2, temporary Vec4 cross product, local Vec4 copies, setNormalized ternary, and reversed mul order; all <= 64.7% due to ebx/edi swap and [esp+0x18] temp slot
