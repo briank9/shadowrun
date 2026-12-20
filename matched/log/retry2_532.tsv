@@ -1,0 +1,4 @@
+00b4e380	Havok::FUN_00b4e380	156	MATCH	100.0%	direct non-virtual HkMem::allocate/deallocate + dllimport TlsGetValue
+00bef440	Havok_FUN_00bef440	156	PARTIAL	16.7%	reconstructed missing file (3 tested versions: _a, _b, _c)
+00a92f20	hkBvAgent::ctor_dtor	159	PARTIAL	37.7%	unchanged after Havok flags and non-poly base variants
+00aa3740	Havok::hk_00aa3740	159	PARTIAL	25.8%	simple loop /O2 /Gy /EHsc (18.5% -> 25.8%)

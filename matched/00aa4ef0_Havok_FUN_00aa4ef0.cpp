@@ -1,5 +1,6 @@
 // FUNCTION: 00aa4ef0
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// STATUS: MATCH
 
 #include <intrin.h>
 
@@ -11,7 +12,7 @@ struct StatObj {
 };
 
 struct MonitorEntry {
-    const char* volatile name;
+    const char* name;
     unsigned int ticks;
     unsigned int pad;
 };
@@ -25,7 +26,7 @@ struct MonitorStream {
 
 extern StatObj* g_pStat;
 extern unsigned int g_tlsMonitor;
-extern MonitorStream* (__stdcall *g_TlsGetValue)(unsigned int);
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
 
 struct Sub8 {
     virtual void V0();
@@ -58,19 +59,21 @@ int hkWorldObj::Step() {
     if (res == 0) {
         Listener* l = m_p50;
         if (l && g_pStat->m_28 + g_pStat->m_14 > l->m_8) {
-            MonitorStream* s = g_TlsGetValue(g_tlsMonitor);
+            MonitorStream* s = (MonitorStream*)TlsGetValue(g_tlsMonitor);
             MonitorEntry* cur = s->m_cur;
             if (cur < s->m_end) {
                 cur->name = "Begin";
+                _ReadWriteBarrier();
                 volatile unsigned int t = (unsigned int)__rdtsc();
                 cur->ticks = t;
                 s->m_cur = cur + 1;
             }
             l->V8(this);
-            MonitorStream* s2 = g_TlsGetValue(g_tlsMonitor);
+            MonitorStream* s2 = (MonitorStream*)TlsGetValue(g_tlsMonitor);
             MonitorEntry* cur2 = s2->m_cur;
             if (cur2 < s2->m_end) {
                 cur2->name = "End";
+                _ReadWriteBarrier();
                 volatile unsigned int t = (unsigned int)__rdtsc();
                 cur2->ticks = t;
                 s2->m_cur = cur2 + 1;

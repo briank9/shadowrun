@@ -1,0 +1,3 @@
+00994780	Wwise::Factory_RegisterAndInit	159	PARTIAL	20.3%	COMPILER 1310 /O2 /Ob2 /Gy /G6 single return (19.9% -> 20.3%)
+00997b00	Wwise::Pool_ReleaseList	82	PARTIAL	19.8%	unchanged after do-while /G6 and flipped range variants
+0099bc20	Wwise::AK_FreeAllPool3	82	PARTIAL	19.8%	unchanged after do-while /G6 and flipped range variants
