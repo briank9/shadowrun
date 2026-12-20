@@ -1,0 +1,2 @@
+addr	name	orig_bytes	best_pct	main_pct	status	notes
+008be6e0	FUN_008be6e0	2208	45.9	45.9	log-only	Tested 5 compiled variants (g6_0884..g6_0888) after baseline g6_0883 (45.9%, 2199/2208B). v1 hoisted Vec4 decls w/ assign=27.9% (2262B, sub esp 0x1c4); v2 reversed Vec4 init order=19.8% (2202B); v3 moved tm before PS5=45.2% (2199B); v4 field-assign in orig order=35.6% (2199B); v5 named vsOff=42.0% (2199B). Stack slots for Vec4s at 0x30-0x70 remain shifted vs orig (vsTemp=0x34, colA=0x40, colB=0x50, fade=0x60, tm=0x70).
