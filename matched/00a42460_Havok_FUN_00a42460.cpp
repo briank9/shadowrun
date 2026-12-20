@@ -1,16 +1,25 @@
-// STATUS: 11.7% guessed destructor (IAT alloc, free of arrays, vtable store) not understood
-struct Tb8 { unsigned short w4; char pad[0x2c]; void* p34; int c38; };
-extern void* g_heap8;
-void* __stdcall Mem_Heap8(void* h, unsigned size);
-void __stdcall Mem_Free8(void* p, int size, void* h);
-
+// STATUS: 33.3% 56/60B Havok dtor calling TlsGetValue->deallocateChunk(p34, c38<<4, 0x38) with Base vtable; orig saves p34/c38 in ebx/esi before TlsGetValue call
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_tlsIdx;
+struct hkMemory {
+    void deallocateChunk(void* p, int nbytes, int tag);
+};
+struct Base {
+    virtual ~Base();
+};
+Base::~Base() {}
+struct Derived : Base {
+    unsigned short w4;
+    char pad[0x34 - 6];
+    void* p34;
+    int c38;
+    virtual ~Derived();
+};
 // FUNCTION: 00a42460
-void Tb8_Destroy(Tb8* self)
-{
-    if (self->w4 != 0) {
-        void* h = g_heap8;
-        void* a = self->p34;
-        int n = self->c38 << 4;
-        Mem_Free8(a, n, h);
+Derived::~Derived() {
+    if (w4 != 0) {
+        hkMemory* m = (hkMemory*)TlsGetValue(g_tlsIdx);
+        m->deallocateChunk(p34, c38 << 4, 0x38);
     }
 }
