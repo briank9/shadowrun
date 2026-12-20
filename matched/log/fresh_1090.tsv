@@ -1,0 +1,3 @@
+00ba8499	MATCH 100.0%	66.2% -> 100.0% MATCH (// FLAGS: /O1 /Gy + nested if-not checks putting success store before 0x80070057 tail, 70/70B)
+0066d1f0	PARTIAL 66.1%	kept on main (1438B Netlib::PortAddress ctor_dtor)
+00aaec90	PARTIAL 83.9%	66.1% -> 83.9% (real Base550/Obj550 derived ctor with /O2 /Gy /EHs-c- and Hd550 init list; vptr now right after Base550 call, 62/62B)
