@@ -1,13 +1,22 @@
-// STATUS: copy of sister 00646ce0, not yet MATCH
+// STATUS: MATCH (alloc 0x378 tag 0x38, type=0 at +0xd0, m.Set(x) at +0xd8, 75/75B)
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc { virtual void f0(); virtual void f1(); virtual void f2(); virtual void* Alloc(unsigned sz, Tag t); virtual void Free(void* p, Tag t); };
 extern IAlloc* g_alloc;
-struct Id8 { int a, b; };
-struct P48 { char pad[0x48]; };
-struct X8 : P48, Id8 { };
 struct M { void Set(int v); };
-struct D { char p0[0xd0]; int type; char p1[0x10]; bool flag; char p2[0x128 - 0xe5]; Id8 id; char p3[0x178 - 0x130]; M m; char p4[0x280 - 0x179];
+struct D {
+    char p0[0xd0];
+    int type;
+    char p1[4];
+    M m;
+    char p2[0x378 - 0xd9];
     D();
-    static void* operator new(unsigned sz) { IAlloc* al = g_alloc; return al->Alloc(sz, Tag(0x48)); } static void operator delete(void*, Tag); };
+    static void* operator new(unsigned sz) { IAlloc* al = g_alloc; return al->Alloc(sz, Tag(0x38)); }
+    static void operator delete(void*, Tag);
+};
 // FUNCTION: 00692d50
-D* Create(X8* x, int p) { D* d = new D; d->type = 1; Id8* ip = x; d->id = *ip; d->flag = false; d->m.Set(p); return d; }
+D* Create(int x) {
+    D* d = new D;
+    d->type = 0;
+    d->m.Set(x);
+    return d;
+}
