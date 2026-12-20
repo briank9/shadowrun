@@ -1,0 +1,3 @@
+004e58f0	MATCH	100.0%	004e58f0_FUN_004e58f0.cpp (double)v.x*(double)invf for x, (double)invf*(double)v.y/z for y/z
+004e59a0	MATCH	100.0%	004e59a0_FUN_004e59a0.cpp twin of 004e58f0
+004e68d0	MATCH	100.0%	004e68d0_FUN_004e68d0.cpp twin of 004e58f0

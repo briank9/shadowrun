@@ -1,0 +1,3 @@
+00708090	MATCH	100.0%	00708090_Array_Assign_0x6c.cpp Array<Elem_0x6c>::operator= cloned from sister 007a4960 with capacity=0; data=0; inside if (data)
+0072ab90	MATCH	100.0%	0072ab90_Array_Assign_0x40.cpp Array<Elem_0x40>::operator= cloned from sister 007a4960 with sizeof(Elem)==0x40 and capacity=0; data=0; inside if (data)
+007aa870	PARTIAL	9.1%	tested union int-to-float bitcast (0.0%), kept main 9.1% (LTCG/internal xmm0 float return)

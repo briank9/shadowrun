@@ -1,20 +1,18 @@
-// STATUS: 91.7% Vec3 normalize twin of 006e6310: x/y/z product roles differ
+// STATUS: MATCH (100.0%, 169/169 bytes)
+// FUNCTION: 0x004e59a0
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>
 #pragma intrinsic(sqrt)
-struct Vec3 {
+struct Vec3_004e59a0 {
     float x, y, z;
-    Vec3& SetNormalOf(const Vec3& v);
+    Vec3_004e59a0& SetNormalOf(const Vec3_004e59a0& v);
 };
-
-// FUNCTION: 004e59a0
-Vec3& Vec3::SetNormalOf(const Vec3& v) {
-    double s = (double)v.x * (double)v.x;
-    s += (double)v.y * (double)v.y;
-    s += (double)v.z * (double)v.z;
-    float lf = (float)sqrt((double)(float)s);
+Vec3_004e59a0& Vec3_004e59a0::SetNormalOf(const Vec3_004e59a0& v) {
+    float s = (float)((double)v.x * (double)v.x + (double)v.y * (double)v.y + (double)v.z * (double)v.z);
+    float lf = (float)sqrt((double)s);
     float invf = (float)(1.0 / (double)lf);
     x = (float)((double)v.x * (double)invf);
-    y = (float)((double)v.y * (double)invf);
-    z = (float)((double)v.z * (double)invf);
+    y = (float)((double)invf * (double)v.y);
+    z = (float)((double)invf * (double)v.z);
     return *this;
 }

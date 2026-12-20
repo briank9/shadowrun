@@ -1,0 +1,3 @@
+00415480	PARTIAL	47.7%	tested sister 0044f6b0 Data base and non-poly Base415 variants (27.7%-33.8%), kept main 47.7%
+008e5680	PARTIAL	47.7%	vector erase loop with hoisted memmove_s (left at main 47.7%)
+00a612c0	MATCH	100.0%	00a612c0_Havok_FUN_00a612c0.cpp m_flag = (lenSq > 0.0f) ? true : false; with elementwise Vec4 copy
