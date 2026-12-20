@@ -1,0 +1,1 @@
+008e20e0	100.0	246	11	default	improved from 98.4%: inline GetState() instead of a direct state read fixes the owner/matrix ebp-ebx swap. 7 groups (787 attempted, 56 syntax errors corrected), checked 26 relocations and unwind delete.

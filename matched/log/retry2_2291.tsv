@@ -1,0 +1,1 @@
+0093e4b0	100.0	122	7	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 87.6%: named list item before ReadCmd, Position() accessor and local prev during push_back fixed the register rotation. 2 groups (96 + 128 variants), checked 40 relocations.
