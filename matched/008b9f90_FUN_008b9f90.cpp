@@ -1,6 +1,5 @@
-// STATUS: 10.9%
-// FUNCTION: 0x008b9f90
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: PARTIAL
+// FLAGS: /O2 /Gy
 struct Clock_008b9f90 {
     char pad[0x30];
     double time;
@@ -26,10 +25,15 @@ struct Obj_008b9f90 {
     VecElem_008b9f90* end;
     void Update(int idx, const unsigned int* pSlot);
 };
+
+// FUNCTION: 008b9f90
 void Obj_008b9f90::Update(int idx, const unsigned int* pSlot) {
     if (idx == 4 || idx == 5) idx = 2;
-    if (begin != 0 && *pSlot < (unsigned int)(end - begin)) {
-        begin[*pSlot].ptr[idx].time = g_clock->time;
+    VecElem_008b9f90* b = begin;
+    unsigned int slot = *pSlot;
+    if (b != 0 && slot < (unsigned int)(end - b)) {
+        SubEntry_008b9f90* e = &b[slot].ptr[idx];
+        e->time = g_clock->time;
         begin[*pSlot].ptr[idx].flags = 0;
         times[*pSlot] = g_clock->time;
     }
