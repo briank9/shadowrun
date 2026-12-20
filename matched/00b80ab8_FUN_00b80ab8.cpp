@@ -1,7 +1,6 @@
-// STATUS: 29.6% sparse switch; /O1 compare chain comes out in a different pivot order
 // FLAGS: /O1 /Gy
 // FUNCTION: 00b80ab8
-unsigned FUN_00b80ab8(unsigned x)
+unsigned __stdcall FUN_00b80ab8(unsigned x)
 {
     switch (x) {
     case 8: return 0x5815;

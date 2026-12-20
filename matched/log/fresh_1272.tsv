@@ -1,0 +1,3 @@
+00bcc1d0	PARTIAL	29.8%	tried switch on channel letter (15.1%); kept main 29.8%
+00501420	PARTIAL	61.2%	operator new[] (&g_allocDesc) reproduces mul+seto overflow check + old_count/new_cap locals + while(m!=0) (29.6% -> 61.2%, 240/240B)
+00b80ab8	MATCH	100.0%	unsigned __stdcall direct-return switch keeps x in eax with mov ecx, eax pivot (29.6% -> 100.0%, 169/169B)
