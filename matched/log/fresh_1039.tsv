@@ -1,0 +1,3 @@
+008b6ef0	Query_FindNearestEntryInRange	PARTIAL	74.5%	008b6ef0_Query_FindNearestEntryInRange.cpp	baseline verified
+00a55af0	Havok_FUN_00a55af0	MATCH	100.0%	00a55af0_Havok_FUN_00a55af0.cpp	improved from 74.5% to 100.0% MATCH (Mid base stores f1c before derived vptr)
+00562f10	Render_SetupFPAndDispatch	PARTIAL	74.4%	00562f10_Render_SetupFPAndDispatch.cpp	baseline verified
