@@ -1,4 +1,4 @@
-// STATUS: 64.2%
+// STATUS: 100.0%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct AkArray {
@@ -10,11 +10,5 @@ struct AkArray {
 };
 // FUNCTION: 0099ef60
 int* AkArray::AddLast() {
-    unsigned int length = (unsigned int)(last - first);
-    if (length >= reserved) {
-        if (!GrowArray(8) || length >= reserved) {
-            return 0;
-        }
-    }
-    return last++;
+    unsigned int length = (unsigned int)(last - first); bool r = true; if (length >= reserved) r = GrowArray(8) && length < reserved; if (r) return last++; return 0;
 }
