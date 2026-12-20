@@ -1,29 +1,35 @@
-// STATUS: 1.8%
-// FUNCTION: 00570fc0
+// STATUS: 41.5%
 // FLAGS: /O2 /Gy /EHsc /MD
-
-struct HandleEntry {
+// FUNCTION: 00570fc0
+struct HandleEntry_57b {
     void* ptr;
     unsigned int handle;
 };
 
-extern HandleEntry g_HandleTable[];
+extern HandleEntry_57b g_HandleTable_57[];
 
-struct ElementalList {
+struct ElementalList_57b {
     unsigned char m_pad[0xc0];
     unsigned int* m_handles;
     unsigned short m_count;
 
-    void vf0F(void* target);
+    void __thiscall vf0F(void* target);
 };
 
-void ElementalList::vf0F(void* target)
-{
-    for (unsigned short i = 0; i < m_count; i++) {
-        unsigned int h = m_handles[i];
-        HandleEntry e = g_HandleTable[h & 0xffff];
-        void* obj = (e.handle == h) ? e.ptr : 0;
-        if (obj == target) {
+static __forceinline void* ResolveHandle_b(unsigned int h) {
+    HandleEntry_57b* p = &g_HandleTable_57[h & 0xffff];
+    volatile HandleEntry_57b e;
+    e.ptr = p->ptr;
+    e.handle = p->handle;
+    unsigned __int64 a = (unsigned int)e.handle;
+    unsigned __int64 b = (unsigned int)h;
+    return (a == b) ? e.ptr : 0;
+}
+
+void __thiscall ElementalList_57b::vf0F(void* target) {
+    unsigned short n = m_count;
+    for (unsigned short i = 0; i < n; i++) {
+        if (ResolveHandle_b(m_handles[i]) == target) {
             m_handles[i] = 0;
             *(unsigned int*)((char*)target + 0x10) = 0;
             return;
