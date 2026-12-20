@@ -1,0 +1,3 @@
+00b74157	FUN_00b74157	39	100.0	MATCH	50.0%->100.0% MATCH (6 variants); /O2 /Os /Gy /EHsc with early return and o->f4 = p->v before o->flags |= 1
+0060ffd0	FUN_0060ffd0	40	54.8	partial	kept main's 54.8% (5 variants tested: v1 52.4%, v2 25.0%, v3 52.4%, v4 25.0%, v5 52.4%)
+00497ec0	FUN_00497ec0	41	24.4	partial	17.1%->24.4% (5 variants: v1 19.5%, v2 22.0%, v3 19.5%, v4 24.4%, v5 19.5%); volatile int* pv on arr[i].v
