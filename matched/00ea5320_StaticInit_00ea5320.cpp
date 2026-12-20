@@ -1,7 +1,6 @@
-// STATUS: 9.6%
 // FUNCTION: 0x00ea5320
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast
-extern float g_x; // 0x01105814
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+extern float g_x;
 extern float g_a0, g_a1, g_a2, g_a3, g_a4, g_a5;
 extern float g_b0, g_b1;
 extern float g_c0, g_c1, g_c2, g_c3, g_c4, g_c5, g_c6, g_c7, g_c8, g_c9;
