@@ -1,0 +1,2 @@
+addr	name	orig_bytes	best_pct	main_pct	status	notes
+00708ad0	std::bad_alloc::ctor_dtor	2837	66.4	66.4	log-only	Tested 3 compiled variants (g6_0924..g6_0926) after baseline g6_0916 (66.4%, 2833/2837B). v1 COMPILER: RTM=51.2% (2846B); v2 >=/<= in Bounds::Extend=66.4% (2833B); v3 forward for-loop copy in Refs::Resize=60.9% (2833B). Main's 66.4% remains best.
