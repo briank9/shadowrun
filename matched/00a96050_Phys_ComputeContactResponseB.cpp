@@ -1,108 +1,106 @@
-// STATUS: 8.8% partial contact response with stack/struct layout diffs
-// FLAGS: /O2 /Gy
+// STATUS: 88.6% improved from 8.8% via twin 00a962e0, inline normal rotate, sep local, and subMul4
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+
+struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };
 
 __declspec(align(16)) struct hkVector4 {
     float x, y, z, w;
+    __forceinline void subMul4(float r, const hkVector4& a) { x = x - r * a.x; y = y - a.y * r; z = z - a.z * r; w = w - r * a.w; }
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, float r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
 };
 
 struct hkTransform {
-    float m[12];
+    hkVector4 c0, c1, c2, t;
+    void setMulInverseMul(const hkTransform& a, const hkTransform& b); // 0xb3d020
 };
 
-struct hkTransformPair {
-    char pad[0x40];
-    hkTransformPair(const hkTransform* a, const hkTransform* b);
+struct hkpConvexShape {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
+    virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
+    virtual void convertVertexIdsToVertices(const unsigned short* ids, int num, hkVector4* out) const; // 0x30
+    int pad4[3];
+    float m_radius;   // +0x10
 };
 
-struct hkCdShape {
-    void* vtbl;
-    char pad[0x0c];
-    float m_radius;
-    void __thiscall vf0c(const unsigned short* indices, int count, void* out);
+struct hkpCdBody { const hkpConvexShape* m_shape; unsigned m_shapeKey; const hkTransform* m_motion; };
+struct hkpCollisionInput { int pad; float m_tolerance; };
+
+struct Sub40 { void set(const hkTransform* t, void* out); };
+struct GskOut {
+    hkVector4 m_normal;     // +0x00
+    hkVector4 m_pos;        // +0x10
+    float m_dist;           // +0x20
+    int pad24[3];
+    hkVector4 m_posB;       // +0x30
+    Sub40 m_sub;            // +0x40
 };
 
-struct hkCdBody {
-    hkCdShape* m_shape;
-    int m_key;
-    hkTransform* m_motion;
-};
-
-struct hkContactPointOutput {
-    hkVector4 normal;
-    hkVector4 pos;
-    float distance;
-    char pad_24[0x0c];
-    hkVector4 sepNormal;
-    hkVector4 localA;
-};
-
-struct hkGsk {
-    char pad[0x18];
-    int m_flag;
-    int m_a, m_b, m_c, m_d;
-    int m_e, m_f;
-    void __thiscall compute(hkCdShape* a, hkCdShape* b, const void* t, void* out);
-    void __thiscall sort(const unsigned short* indices);
-    void __thiscall copy(const void* src, hkContactPointOutput* out);
+struct hkpGsk {
+    int m_dimA, m_dimB, m_maxDimA, m_maxDimB;
+    int m_z0, m_z1;
+    int pad18[2];
+    hkVector4 m_verticesA[12];
+    hkVector4 m_verticesB[10];
+    int getClosestFeature(const hkpConvexShape* a, const hkpConvexShape* b, const hkTransform& aTb, hkVector4& sep);
+    void checkTopology(unsigned short* ids); // 0xb079e0
+    void getClosestPoint(const hkVector4& sep, GskOut* out);
 };
 
 struct ContactAgent {
     char pad[0x0c];
-    unsigned short m_indices[4];
-    unsigned char m_counts[4];
+    unsigned short m_vertices[4];
+    unsigned char m_dimA, m_dimB, m_maxDimA, m_maxDimB;
 
-    void __thiscall Phys_ComputeContactResponseB(unsigned char* outHit, hkCdBody* bodyA, hkCdBody* bodyB, const float* input, hkContactPointOutput* out);
+    // FUNCTION: 00a96050
+    void Phys_ComputeContactResponseB(hkBool* outHit, const hkpCdBody& bodyA, const hkpCdBody& bodyB,
+                                      const hkpCollisionInput& input, GskOut* out);
 };
 
-// FUNCTION: 00a96050
-void __thiscall ContactAgent::Phys_ComputeContactResponseB(unsigned char* outHit, hkCdBody* bodyA, hkCdBody* bodyB, const float* input, hkContactPointOutput* out) {
-    hkCdShape* shapeB = bodyB->m_shape;
-    hkCdShape* shapeA = bodyA->m_shape;
-    hkTransformPair pair(bodyA->m_motion, bodyB->m_motion);
-    hkGsk gsk;
-    gsk.m_a = m_counts[0];
-    gsk.m_b = m_counts[1];
-    gsk.m_c = m_counts[2];
-    gsk.m_d = m_counts[3];
-    gsk.m_e = 0;
-    gsk.m_f = 0;
-    char bufA[0xc0];
-    char bufB[0xc0];
-    shapeA->vf0c(m_indices, gsk.m_a, bufA);
-    shapeB->vf0c(m_indices + gsk.m_a, gsk.m_b, bufB);
-    char tmp[0x50];
-    gsk.compute(shapeA, shapeB, &pair, tmp);
-    if (gsk.m_flag != 0) {
-        gsk.sort(m_indices);
+void ContactAgent::Phys_ComputeContactResponseB(hkBool* outHit, const hkpCdBody& bodyA, const hkpCdBody& bodyB,
+                                                const hkpCollisionInput& input, GskOut* out)
+{
+    const hkpConvexShape* shapeB = bodyB.m_shape;
+    const hkpConvexShape* shapeA = bodyA.m_shape;
+    hkTransform aTb;
+    aTb.setMulInverseMul(*bodyA.m_motion, *bodyB.m_motion);
+    hkpGsk gsk;
+    gsk.m_dimA = m_dimA;
+    gsk.m_z0 = 0;
+    gsk.m_dimB = m_dimB;
+    gsk.m_maxDimA = m_maxDimA;
+    gsk.m_maxDimB = m_maxDimB;
+    gsk.m_z1 = 0;
+    unsigned short* ids = m_vertices;
+    shapeA->convertVertexIdsToVertices(ids, gsk.m_dimA, gsk.m_verticesA);
+    shapeB->convertVertexIdsToVertices(ids + gsk.m_dimA, gsk.m_dimB, gsk.m_verticesB);
+    hkVector4 sep;
+    gsk.getClosestFeature(shapeA, shapeB, aTb, sep);
+    if (gsk.m_z1 != 0) {
+        gsk.checkTopology(ids);
     }
-    gsk.copy(tmp, out);
-    const float* m = (const float*)bodyA->m_motion;
-    float nx = out->normal.x;
-    float ny = out->normal.y;
-    float nz = out->normal.z;
-    out->localA.x = nx * m[0] + ny * m[4] + nz * m[8];
-    out->localA.y = nx * m[1] + ny * m[5] + nz * m[9];
-    out->localA.z = nx * m[2] + ny * m[6] + nz * m[10];
-    out->localA.w = 0.0f;
-
-    float d = (out->distance - shapeA->m_radius) - shapeB->m_radius;
-    out->distance = d;
-    if (d < input[1]) {
-        float rA = shapeA->m_radius;
-        out->pos.x -= rA * out->normal.x;
-        out->pos.y -= rA * out->normal.y;
-        out->pos.z -= rA * out->normal.z;
-        out->pos.w -= rA * out->normal.w;
-        float negD = -d;
-        float px = (out->pos.x + negD * out->normal.x) - ((const float*)&pair)[12];
-        float py = (out->pos.y + negD * out->normal.y) - ((const float*)&pair)[13];
-        float pz = (out->pos.z + negD * out->normal.z) - ((const float*)&pair)[14];
-        out->sepNormal.x = px * ((const float*)&pair)[0] + py * ((const float*)&pair)[1] + pz * ((const float*)&pair)[2];
-        out->sepNormal.y = px * ((const float*)&pair)[4] + py * ((const float*)&pair)[5] + pz * ((const float*)&pair)[6];
-        out->sepNormal.z = px * ((const float*)&pair)[8] + py * ((const float*)&pair)[9] + pz * ((const float*)&pair)[10];
-        out->sepNormal.w = 0.0f;
-        *outHit = 1;
+    gsk.getClosestPoint(sep, out);
+    const hkTransform& mA = *bodyA.m_motion;
+    float nx = out->m_normal.x, ny = out->m_normal.y, nz = out->m_normal.z;
+    ((hkVector4*)&out->m_sub)->x = mA.c0.x * nx + mA.c1.x * ny + mA.c2.x * nz;
+    ((hkVector4*)&out->m_sub)->y = mA.c0.y * nx + mA.c1.y * ny + mA.c2.y * nz;
+    ((hkVector4*)&out->m_sub)->z = mA.c0.z * nx + mA.c1.z * ny + mA.c2.z * nz;
+    ((hkVector4*)&out->m_sub)->w = 0.0f;
+    float dist = out->m_dist - shapeA->m_radius - shapeB->m_radius;
+    out->m_dist = dist;
+    if (dist < input.m_tolerance) {
+        out->m_pos.subMul4(shapeA->m_radius, out->m_normal);
+        hkVector4 p;
+        p.setAddMul4(out->m_pos, out->m_normal, -dist);
+        float tx = p.x - aTb.t.x;
+        float ty = p.y - aTb.t.y;
+        float tz = p.z - aTb.t.z;
+        out->m_posB.x = aTb.c0.x * tx + aTb.c0.y * ty + aTb.c0.z * tz;
+        out->m_posB.y = aTb.c1.x * tx + aTb.c1.y * ty + aTb.c1.z * tz;
+        out->m_posB.z = aTb.c2.x * tx + aTb.c2.y * ty + aTb.c2.z * tz;
+        out->m_posB.w = 0.0f;
+        *outHit = true;
     } else {
-        *outHit = 0;
+        *outHit = false;
     }
 }
