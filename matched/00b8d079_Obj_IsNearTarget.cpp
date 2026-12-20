@@ -1,5 +1,5 @@
-// STATUS: 17.6% x87 float compare: original loads v before t and compares with fcompp/faddp ordering; ours differs in fld order and the first check
-// FLAGS: /O2 /Gy
+// STATUS: MATCH (/O1 /Gy + direct (v > t - 0.001 && v < t + 0.001) without local float a, 59/59B)
+// FLAGS: /O1 /Gy
 struct Obj {
   char pad_0[0x9c];
   float v;
@@ -7,11 +7,9 @@ struct Obj {
   float t;
   int IsNearTarget();
 };
-
 // FUNCTION: 00b8d079
 int Obj::IsNearTarget() {
-  float a = v;
-  if (t - 0.001 < a && a < t + 0.001) {
+  if (v > t - 0.001 && v < t + 0.001) {
     return 1;
   }
   return 0;
