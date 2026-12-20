@@ -1,0 +1,3 @@
+00b28f10	PARTIAL	91.1%	00b28f10_Geom_RayTriangleIntersect.cpp	direct out.m_planes swap dropped to 48.6%; kept 91.1% baseline
+00529400	PARTIAL	90.9%	00529400_FUN_00529400.cpp	tested /O1, /GR-, Obj2, Obj&, SSE2, Havok flags; all 40.9%-90.9% (eax vs edx on jmp)
+0060b8f0	PARTIAL	90.9%	0060b8f0_FUN_0060b8f0.cpp	tested 8 ctor store orderings and Sub base; all 43.2%-90.9%

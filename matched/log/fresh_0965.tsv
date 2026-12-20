@@ -1,0 +1,3 @@
+00959a20	MATCH	100.0%	00959a20_FUN_00959a20.cpp	84.9% -> 100.0% (53/53B): real virtual Slot55(int, int) member instead of function pointer cast
+0065a260	MATCH	100.0%	0065a260_List_FindNodeByKey48.cpp	84.8% -> 100.0% (66/66B): cloned sister 00639130 Netlib::Data+Key inheritance and padded Node to 0x60
+006ff620	PARTIAL	84.8%	006ff620_AreaCache_QueryAndDispatch.cpp	unchanged at 84.8% (deferred due to session budget)

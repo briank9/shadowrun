@@ -1,32 +1,30 @@
-// STATUS: 84.8% exact instruction/prologue/epilogue match (66 bytes); only esi/edi swapped (orig end=edi, key=esi)
-struct Node {
-    char pad0[0x48];
-    int k0; int k1;
-    char pad1[4];
+// STATUS: MATCH (66/66 bytes, VS2005)
+// FUNCTION: 0x0065a260
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+namespace Netlib {
+struct Data { char pad_0[0x48]; };
+struct Key { int k0; int k1; };
+struct UserIdentifier : Data, Key {
+    int pad50;
+};
+struct Node : UserIdentifier {
     Node* next;
+    Node* prev;
+    int pad5c;
 };
-struct Key { char pad[0x48]; int k0; int k1; };
 struct List {
-    char pad[0x54];
-    Node* head;
-    char pad2[8];
-    char sentinel[1];
-    Node* End() { return (Node*)sentinel; }
-    Node** Find(Node** out, Key* key);
+    Node head;
+    Node end;
+    Node** FindByKeyPair(Node** result, const UserIdentifier* user);
 };
-// FUNCTION: 0065a260
-Node** List::Find(Node** out, Key* key) {
-    Node* n = head;
-    Node* last = (Node*)((char*)this + 0x60);
-    *out = n;
-    if (n != last) {
-        do {
-            n = *(Node* volatile*)out;
-            int* kp = key ? &key->k0 : 0;
-            if (n->k0 == kp[0] && n->k1 == kp[1]) break;
-            n = n->next;
-            *out = n;
-        } while (n != last);
+Node** List::FindByKeyPair(Node** result, const UserIdentifier* user)
+{
+    for (*result = head.next; *result != &end; *result = (*result)->next) {
+        Node* node = *result;
+        const Key* key = user;
+        if (node->k0 == key->k0 && node->k1 == key->k1)
+            break;
     }
-    return out;
+    return result;
+}
 }
