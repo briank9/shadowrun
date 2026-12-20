@@ -1,15 +1,20 @@
-// STATUS: 70.7% real size 1174 (TSV 1172), ours 1173, full length scores 70.6%, flag stores and refcount reloads differ
+// STATUS: 98.0% (1174 bytes, only stack slot offsets differ)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long* p);
 extern "C" __declspec(dllimport) int wcscpy_s(wchar_t* d, unsigned n, const wchar_t* s);
-extern void* g_heap;
-void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern void* volatile g_heap;                       // 0x11e86d8
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw(); // 0x466680
 
 inline void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
 struct WS {
   wchar_t* s;
   WS() : s(0) {}
   long* Rc() const { return (long*)((char*)s - 4); }
-  ~WS() { if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(Rc()); } }
+  ~WS() {
+    if (s != 0) {
+      long* p = Rc();
+      if (InterlockedDecrement(p) == 0) Free(p);
+    }
+  }
 };
 void FormatWideStringAlloc(WS* out, const wchar_t* fmt, ...);   // 0x412400
 
@@ -25,10 +30,11 @@ struct Labels {
 };
 struct Status {
   int value;
-  Status& operator=(int v) { value=v; return *this; }
+  Status& operator=(int v) { value = v; return *this; }
 };
 struct Player {
   const wchar_t* name;
+  const wchar_t* Name() const { return name; }
   char pad4[0x50 - 4];
   unsigned __int64 id;
   unsigned __int64 Id() const { return id; }
@@ -66,11 +72,13 @@ extern GameType* g_type;                          // 0x127905c
 extern int g_netState;                            // 0x193e588
 extern Game g_game;                               // 0x193e520
 
+inline void CopyText(wchar_t* d, const wchar_t* s) { wcscpy_s(d, 0x104, s); }
 struct Entry {
   wchar_t name[0x104], kind[0x104], label[0x104];
   char pad618[0x1a70 - 0x618];
 };
 struct Roster {
+  int NextSlot(int t) const { return count[t]; }
   int header, count[2];
   Entry entries[2][16];
   int kind[2][16];
@@ -84,42 +92,46 @@ struct Roster {
 };
 
 // FUNCTION: 0074a570
-void Session_BuildPlayerRoster(Roster* out)
+void Session_BuildPlayerRoster(Roster* dst)
 {
-  out->count[0] = 0;
-  out->count[1] = 0;
+  Roster& out = *dst;
+  out.count[0] = 0;
+  out.count[1] = 0;
   Session* s = g_session;
   if (!s->count) return;
   GameType* game = g_type;
   if (!game) return;
   Labels* labels = s->GetLabels();
   if (!labels) return;
+
   for (int i = 0; i < s->count; ++i) {
     Kind* kind = game->GetKind(s->Get(i).kind);
     int t = s->players[i].team;
     if (t == 0xff) continue;
-    out->id[t][out->count[t]] = s->players[i].Id();
+    out.id[t][out.NextSlot(t)] = s->players[i].Id();
     WS str;
-    FormatWideStringAlloc(&str, L"%s", s->players[i].name);
-    wcscpy_s(out->entries[t][out->count[t]].name, 0x104, str.s);
+    FormatWideStringAlloc(&str, L"%s", s->players[i].Name());
+    CopyText(out.entries[t][out.count[t]].name, str.s);
     if (kind) {
-      wcscpy_s(out->entries[t][out->count[t]].kind, 0x104, kind->name.Decode());
-      out->kind[t][out->count[t]] = kind->index;
+      CopyText(out.entries[t][out.count[t]].kind, kind->name.Decode());
+      out.kind[t][out.count[t]] = kind->index;
     } else {
-      out->entries[t][out->count[t]].kind[0] = 0;
-      out->kind[t][out->count[t]] = 0;
+      out.entries[t][out.count[t]].kind[0] = 0;
+      out.kind[t][out.count[t]] = 0;
     }
-    wcscpy_s(out->entries[t][out->count[t]].label, 0x104,
-             (s->players[i].flag60 ? labels->yes : labels->no).Decode());
-    out->flag60[t][out->count[t]] = s->players[i].flag60;
-    out->status[t][out->count[t]] = s->players[i].status;
-    out->bot[t][out->count[t]] = false;
-    out->enabled[t][out->count[t]] = true;
-    out->flag61[t][out->count[t]] = s->players[i].flag61;
-    out->flagA[t][out->count[t]] = false;
-    out->flagA[t][out->count[t]] = false;
-    ++out->count[t];
+    CopyText(out.entries[t][out.count[t]].label,
+             s->players[i].flag60 ? labels->yes.Decode() : labels->no.Decode());
+    out.flag60[t][out.count[t]] = s->players[i].flag60;
+    out.status[t][out.count[t]] = s->players[i].status;
+    out.bot[t][out.count[t]] = false;
+    out.enabled[t][out.count[t]] = true;
+    out.flag61[t][out.count[t]] = s->players[i].flag61;
+    // Both stores appear in the player loop at 0x74a7cc and 0x74a7da.
+    out.flagA[t][out.count[t]] = false;
+    out.flagA[t][out.count[t]] = false;
+    ++out.count[t];
   }
+
   if (g_netState) {
     Settings* settings = g_game.GetSettings();
     for (int t = 0; t < game->TeamCount(); ++t) {
@@ -128,17 +140,17 @@ void Session_BuildPlayerRoster(Roster* out)
       for (int i = 0; i < bots; ++i) {
         WS str;
         FormatWideStringAlloc(&str, L"Bot %d", i + 1);
-        wcscpy_s(out->entries[t][out->count[t]].name, 0x104, str.s);
-        wcscpy_s(out->entries[t][out->count[t]].kind, 0x104, L"");
-        wcscpy_s(out->entries[t][out->count[t]].label, 0x104, L"");
-        out->kind[t][out->count[t]] = settings->kind[t];
-        out->flag61[t][out->count[t]] = false;
-        out->flagA[t][out->count[t]] = false;
-        out->flag60[t][out->count[t]] = true;
-        out->status[t][out->count[t]] = 4;
-        out->enabled[t][out->count[t]] = true;
-        out->bot[t][out->count[t]] = true;
-        ++out->count[t];
+        CopyText(out.entries[t][out.count[t]].name, str.s);
+        CopyText(out.entries[t][out.count[t]].kind, L"");
+        CopyText(out.entries[t][out.count[t]].label, L"");
+        out.kind[t][out.count[t]] = settings->kind[t];
+        out.flag61[t][out.count[t]] = false;
+        out.flagA[t][out.count[t]] = false;
+        out.flag60[t][out.count[t]] = true;
+        out.status[t][out.count[t]] = 4;
+        out.enabled[t][out.count[t]] = true;
+        out.bot[t][out.count[t]] = true;
+        ++out.count[t];
       }
     }
   }
