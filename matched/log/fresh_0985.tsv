@@ -1,0 +1,3 @@
+0062e530	PARTIAL	82.5%	0062e530_TlsPool_AllocBlock.cpp	unchanged at 82.5% (large 406B)
+007d61e0	PARTIAL	82.4%	007d61e0_Obj_UpdateTimedEffects.cpp	unchanged at 82.4% (large 1069B RTM)
+00858bb0	PARTIAL	82.4%	00858bb0_Wrap_FindMatchingAt30.cpp	unchanged at 82.4% (tested Sub30, SSE2, RTM, /O1, this+1: 35.3%-82.4%)
