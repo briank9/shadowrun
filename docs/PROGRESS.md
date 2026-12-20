@@ -1,12 +1,12 @@
 # Matching progress
 
-_Updated 2026-12-19 22:48 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-19 22:56 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
 | **Functions** | 66,979 | 71,469 | `███████████████████░` 93.72% |
 | **Code bytes** | 5,238,546 | 8,337,827 | `█████████████░░░░░░░` 62.83% |
-| Close (90-99.9%) | 638 | | |
+| Close (90-99.9%) | 641 | | |
 
 ## Over time
 
@@ -64,13 +64,13 @@ Recent pace: **93 functions/hour** (at this pace the remaining 4,490 would take 
 
 ## Who is working on what
 
-_As of 2026-12-20 03:52 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-20 03:57 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | briank10 | 3: retry2_950, retry2_951, retry2_952 | 4,545 |
 | Steve | 31: havok_001, havok_002, havok_009, havok_010, havok_011, havok_012, havok_021, unlisted_8196, unlisted_8197, unlisted_8198, unlisted_8199, unlisted_8200 ... | 71 |
-| FiveDollarBagel | 10: retry2_1008, retry2_1010, retry2_1011, retry2_1012, retry2_1016, retry2_1018, retry2_1020, retry2_1031, retry2_1033, retry2_971 | 35 |
+| FiveDollarBagel | 5: retry2_1010, retry2_1011, retry2_1031, retry2_1033, retry2_971 | 40 |
 | BumJamas2 | 5: far_013, far_172, far_173, far_174, near2_104 | 20 |
 | briank9 | 2: far_384, far_385 | 19 |
 
@@ -79,8 +79,8 @@ _As of 2026-12-20 03:52 UTC (updated with every claim, renew and batch commit; a
 | address | function | bytes |
 |---|---|---:|
 | [00bc40c0](../matched/00bc40c0_FUN_00bc40c0.cpp) | `FUN_00bc40c0` | 595 |
-| [00a70640](../matched/00a70640_Havok_FUN_00a70640.cpp) | `Havok_FUN_00a70640` | 528 |
 | [00a6e7e0](../matched/00a6e7e0_Havok_FUN_00a6e7e0.cpp) | `Havok_FUN_00a6e7e0` | 528 |
+| [00a70640](../matched/00a70640_Havok_FUN_00a70640.cpp) | `Havok_FUN_00a70640` | 528 |
 | [005a33b0](../matched/005a33b0_Bounds_ComputeMinMaxAABB.cpp) | `Bounds_ComputeMinMaxAABB` | 436 |
 | [0083bdd0](../matched/0083bdd0_FUN_0083bdd0.cpp) | `FUN_0083bdd0` | 105 |
 | [0060ec10](../matched/0060ec10_Havok_World_ctor_dtor.cpp) | `Havok::World::ctor_dtor` | 461 |
