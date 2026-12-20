@@ -1,0 +1,4 @@
+00829df0	60.5	90	3	/O2 /Gy /EHsc /GS /MD	NOFILE -> 60.5% (v1 23.1%, v2 58.3%, v3_ebx 60.5%) via #pragma intrinsic(wcscmp) and cached WStr dtor ptr
+0082be30	60.5	60	3	/O2 /Gy /EHsc /GS /MD	NOFILE -> 60.5% (twin of 00829df0; v1 23.1%, v2 58.3%, v3_ebx 60.5%)
+008b2430	60.5	60	3	/O2 /Gy /EHsc /GS /MD	NOFILE -> 60.5% (twin of 00829df0; v1 23.1%, v2 58.3%, v3_ebx 60.5%)
+00a88360	11.5	90	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	NOFILE -> 11.5% (v1 11.5%, v2_rtm 11.5%, v3_sp1 11.5%); TlsGetValue + Alloc + LocalCtx init + dispatch table
