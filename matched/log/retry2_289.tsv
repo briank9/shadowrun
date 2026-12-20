@@ -1,0 +1,3 @@
+0099ef60	MATCH	100.0%	0099ef60_Wwise_Pool_TakeNextSlot.cpp	64.2% -> 100.0% MATCH (53/53B, cl 13.10 bool r = true; if (length >= reserved) r = GrowArray(8) && length < reserved;)
+0099feb0	MATCH	100.0%	0099feb0_Wwise_Pool_AllocIndex.cpp	64.2% -> 100.0% MATCH (53/53B, cl 13.10 twin of 0099ef60)
+00ab4100	PARTIAL	64.3%	00ab4100_Havok_FUN_00ab4100.cpp	64.3% unchanged (795/795B, 10 variants compiled; omitted from outbox)
