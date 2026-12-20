@@ -1,0 +1,3 @@
+0060a6b0	Quat_ToMatrix3x4	PARTIAL	23.5%	826	Unchanged (kept main copy)
+007bf470	World_UpdateAndDrainEntries	PARTIAL	23.5%	217	Unchanged (kept main copy; zero-in-ebx regalloc)
+00b3efd0	Havok::FUN_00b3efd0	PARTIAL	23.4%	265	Unchanged (kept main copy; hkToIntFast inline asm)
