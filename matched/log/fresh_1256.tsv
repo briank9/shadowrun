@@ -1,0 +1,3 @@
+00b3f820	UNCHANGED	32.5%	existing 32.5% Havok partial left unchanged
+00469f40	IMPROVED	94.1%	volatile int z = 0 + 2-arg __stdcall Helper (32.4% -> 94.1%, 34/34B)
+00b86a58	UNCHANGED	32.4%	existing 32.4% partial left unchanged
