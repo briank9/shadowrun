@@ -1,13 +1,8 @@
-// STATUS: 1.7% custom reg args eax/ecx/edi
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 009d8d90
-void __cdecl Array_PropagateCarry(int* arr, int* idx, int* end) {
-    while (arr + (*idx) * 2 < end) {
-        int v = arr[(*idx) * 2];
-        if (v <= 0) break;
-        arr[(*idx) * 2] = 0;
-        arr[0] += v;
-        *idx += v;
-    }
+struct E { int n; int pad; };
+// FUNCTION: 009d8d90 ?Carry@@YAXPAUE@@PAH0@Z
+static __declspec(noinline) void Carry(E* arr, int* idx, E* end) {
+    while (&arr[*idx] < end && arr[*idx].n > 0) { int v = arr[*idx].n; arr[*idx].n = 0; arr[0].n += v; *idx += v; }
 }
+int Use(E* a, int* i, E* e, int k) { Carry(a, i, e); Carry(a, i + 1 + 1, e); return a[k].n; }

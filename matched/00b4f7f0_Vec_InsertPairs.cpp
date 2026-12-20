@@ -1,15 +1,12 @@
-// STATUS: 25.0% Havok flags + do/while loop (custom eax/ebx regs)
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// FLAGS: /O2 /Gy
 struct Source { int key, value; };
 struct Pair { const Source* src; int value; };
-struct Vec;
+struct Vec { Pair* data; int size, capacity; };
 void Grow(Vec*, int, unsigned);
-struct Vec {
-    Pair* data;
-    int size, capacity;
-};
-// FUNCTION: 00b4f7f0
-void __cdecl InsertPairs(Vec* vec, int count, const Source* src) {
+struct SP { const Source* p; };
+// FUNCTION: 00b4f7f0 ?InsertPairs@@YAXPAUVec@@HUSP@@@Z
+static __declspec(noinline) void InsertPairs(Vec* vec, int count, SP sp) {
+    const Source* src = sp.p;
     int old = vec->size;
     int size = old + count;
     int capacity = vec->capacity & 0x3fffffff;
@@ -18,14 +15,6 @@ void __cdecl InsertPairs(Vec* vec, int count, const Source* src) {
         Grow(vec, size < doubled ? doubled : size, sizeof(Pair));
     }
     vec->size = size;
-    if (count > 0) {
-        Pair* dst = vec->data + old;
-        int n = count;
-        do {
-            dst->src = src;
-            dst->value = src->value;
-            ++src;
-            ++dst;
-        } while (--n != 0);
-    }
+    Pair* dst = vec->data + old; for (int i = 0; i < count; i++) { dst[i].src = &src[i]; dst[i].value = src[i].value; }
 }
+void Use(Vec* v, const Source* s, int n) { SP a = {s}; InsertPairs(v, n, a); SP b = {s + n}; InsertPairs(v, 3, b); }

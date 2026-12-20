@@ -50360,7 +50360,7 @@ matched/009d8d10_Wwise_FUN_009d8d10.cpp	dfea0391be8d	009d8d10	Wwise_FUN_009d8d10
 matched/009d8d20_AK_MemoryMgr_SetPoolName.cpp	5770dba2dc18	009d8d20	AK::MemoryMgr::SetPoolName	100.0	42
 matched/009d8d50_AK_MemoryMgr_GetPoolName.cpp	a5626596f7b3	009d8d50	AK::MemoryMgr::GetPoolName	100.0	30
 matched/009d8d70_SetMonitoring.cpp	c1f206280ae6	009d8d70	AK::MemoryMgr::SetMonitoring	100.0	30
-matched/009d8d90_Wwise_Array_PropagateCarry.cpp	f0f73d2e7fb8	009d8d90	Wwise::Array_PropagateCarry	1.7	51
+matched/009d8d90_Wwise_Array_PropagateCarry.cpp	c8b03ff6b37f	009d8d90	Wwise::Array_PropagateCarry	100.0	51
 matched/009d8dd0_Wwise_FUN_009d8dd0.cpp	424373e62ea3	009d8dd0	Wwise_FUN_009d8dd0	100.0	148
 matched/009d8e70_Wwise__Pool_FindFreeRun.cpp	b53c79aae91c	009d8e70	Wwise::Pool_FindFreeRun	100.0	152
 matched/009d8f10_Wwise_FUN_009d8f10.cpp	2468d5001d1f	009d8f10	Wwise_FUN_009d8f10	100.0	15
@@ -57614,7 +57614,7 @@ matched/00b35220_Havok_FUN_00b35220.cpp	375b6d29b297	00b35220	Havok_FUN_00b35220
 matched/00b35230_Havok_FUN_00b35230.cpp	525adf063b63	00b35230	Havok_FUN_00b35230	100.0	14
 matched/00b35240_Havok_FUN_00b35240.cpp	d8eb73a700de	00b35240	Havok_FUN_00b35240	100.0	15
 matched/00b35250_Havok_FUN_00b35250.cpp	e1fc46732083	00b35250	Havok_FUN_00b35250	100.0	20
-matched/00b35270_Havok_FUN_00b35270.cpp	b4aeb1cc14d4	00b35270	Havok_FUN_00b35270	19.4	31
+matched/00b35270_Havok_FUN_00b35270.cpp	d84fe469c8c1	00b35270	Havok_FUN_00b35270	100.0	31
 matched/00b35290_Havok_FUN_00b35290.cpp	20e66ac5da61	00b35290	Havok_FUN_00b35290	100.0	19
 matched/00b352b0_Havok_FUN_00b352b0.cpp	77f7a0924f61	00b352b0	Havok_FUN_00b352b0	100.0	21
 matched/00b352d0_Log_AppendSampleRecord.cpp	2d1002939768	00b352d0	Log_AppendSampleRecord	100.0	53
@@ -58295,7 +58295,7 @@ matched/00b4f6f0_hkVersionRegistry_vf00.cpp	3712f6854d18	00b4f6f0	hkVersionRegis
 matched/00b4f720_Havok_FUN_00b4f720.cpp	680316f6ad0e	00b4f720	Havok_FUN_00b4f720	100.0	24
 matched/00b4f740_FUN_00b4f740.cpp	997ccf8e8928	00b4f740	Havok::FUN_00b4f740	100.0	80
 matched/00b4f790_Vec_AppendFillPairs.cpp	c0e1110bddc0	00b4f790	Havok::Vec_AppendFillPairs	100.0	89
-matched/00b4f7f0_Vec_InsertPairs.cpp	0aa27aa675b2	00b4f7f0	Havok::Vec_InsertPairs	25.0	91
+matched/00b4f7f0_Vec_InsertPairs.cpp	ded713eb63c0	00b4f7f0	Havok::Vec_InsertPairs	100.0	91
 matched/00b4f850_Render_WalkCommandList.cpp	83fca3af6e2b	00b4f850	Havok::Render_WalkCommandList	49.3	566
 matched/00b4faa0_Tree_RecursiveFindLeaf.cpp	5aad1c90be20	00b4faa0	Tree_RecursiveFindLeaf	100.0	289
 matched/00b4fbd0_Havok_FUN_00b4fbd0.cpp	1ae063d8ded7	00b4fbd0	Havok_FUN_00b4fbd0	100.0	23
