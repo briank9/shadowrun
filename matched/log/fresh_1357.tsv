@@ -1,0 +1,3 @@
+006ecb50	13.6	0	0	default	kept main 13.6%; skipped after 2 exact matches in trio (640B KeyedCurve)
+007a7020	100.0	15	6	/O2 /Gy /EHsc /arch:SSE2 /MD	EXACT 40/40B (13.6% -> 100.0%): same-TU __declspec(noinline) void S::G_007a62d0() { f_90 = 0; } lets MSVC preserve ecx across call and emit mov eax, ecx; ret
+00b38ed0	13.6	0	0	default	kept main 13.6%; skipped after 2 exact matches in trio (1192B Havok EPA)

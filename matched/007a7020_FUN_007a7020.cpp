@@ -1,4 +1,4 @@
-// STATUS: 13.6% ours 44 bytes: no esi save in original; return this after call G_007a62d0 (tried noinline callee, saved r, volatile)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 struct S {
     char pad_0[0x90];
     int f_90;
@@ -8,9 +8,10 @@ struct S {
     char pad_a4[0x38];
     int f_dc;
     int f_e0;
-    void G_007a62d0();
+    __declspec(noinline) void G_007a62d0();
     S* FUN_007a7020();
 };
+void S::G_007a62d0() { f_90 = 0; }
 // FUNCTION: 007a7020
 S* S::FUN_007a7020()
 {
