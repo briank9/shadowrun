@@ -1,4 +1,4 @@
-// STATUS: 55.7% sister copy at 0063f980, not exact
+// STATUS: MATCH (ctor takes unsigned short v stored at +0x68 without DyconetConnectionIdentifier or enabled/status fields)
 namespace Netlib {
 extern int g_messageType;
 
@@ -23,26 +23,15 @@ struct Header {
   int type;
   IdPair source, destination;
   PortAddress address;
-  bool enabled;
-  char pad[15];
-  Header() : type(g_messageType), enabled(true) {}
+  Header() : type(g_messageType) {}
 };
 
-struct Moniker : Name {
-  int reserved;
-  virtual void Build();
-};
-struct DyconetConnectionIdentifier : IdPair, Moniker {
-  virtual void Build();
-};
-
-struct DyconetLeaveResponseMessage : Header {
+struct Msg7874c0 : Header {
   virtual void Send();
-  DyconetConnectionIdentifier connection;
-  unsigned status;
-  DyconetLeaveResponseMessage();
+  unsigned short field68;
+  Msg7874c0(unsigned short v);
 };
 
 // FUNCTION: 007874c0
-DyconetLeaveResponseMessage::DyconetLeaveResponseMessage() : status(0x80000000) {}
+Msg7874c0::Msg7874c0(unsigned short v) : field68(v) {}
 }

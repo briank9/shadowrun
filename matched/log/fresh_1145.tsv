@@ -1,0 +1,3 @@
+004ed9f0	55.7	0	1	default	kept existing main partial (444B sr::ObjectManager::vf05)
+007874c0	100.0	15	1	default	MATCH: Msg7874c0(unsigned short v) : field68(v) matches 67/67B
+00ab4630	55.7	0	1	default	kept existing main partial (1025B Havok::Basis_BuildFromNormal)
