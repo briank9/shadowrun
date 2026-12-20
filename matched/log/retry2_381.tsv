@@ -1,0 +1,2 @@
+009bddc0	PARTIAL	35.5%	009bddc0_List_RemoveNode.cpp	unchanged partial (tested 4 variants incl. break-out and do-while, 74/76B)
+009dc5b0	PARTIAL	36.4%	009dc5b0_Wwise_AkPool_AllocOrGrow.cpp	cached PoolParent* + simplified markIdx condition (35.4% -> 36.4%, 278/302B)
