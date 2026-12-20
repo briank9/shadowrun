@@ -1,0 +1,3 @@
+00a962e0	PARTIAL	96.9%	00a962e0_Havok_ComputeContactPairResult.cpp	unchanged at 96.9% (previously 88 J_ variants exhausted)
+00520e40	MATCH	100.0%	00520e40_Box6_MinMax.cpp	96.8% -> 100.0% (190/190B): flipped mn[i] compare to (double)a[i] < (double)b[i] ? a[i] : b[i]
+006fcc00	MATCH	100.0%	006fcc00_Box6_MinMax_twin.cpp	96.8% -> 100.0% (190/190B): flipped mn to > and mx to < (exact opposite of 00520e40)
