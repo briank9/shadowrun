@@ -1,0 +1,1 @@
+00565c60	98.0	1549	yes	/O2 /Gy /arch:SSE2	kept main 98.0%; tested 3 variants (v1/v2 col-0 swap 98.0%, v3 double row 0 83.8%)
