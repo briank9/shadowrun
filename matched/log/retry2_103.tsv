@@ -1,0 +1,1 @@
+00b36c30	13.1	2204	4	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT	new file from asm (was NOFILE); fixed hkErrStream 12B frame to exact sub esp 0x274, fixed 0x60..0x6b offset u-0x53, reordered switch cases 5.6->13.1
