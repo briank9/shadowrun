@@ -55,6 +55,7 @@ struct ErrorLog : ParamErrorBase {
   int count;
   char buf[0x6608];
   ErrorLog();                                             // 0x485b10
+  ~ErrorLog();                                            // 0x485b70
 };
 
 struct ResId { int a, b; };
