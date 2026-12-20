@@ -1,0 +1,3 @@
+005ff970	UNCHANGED	69.6%	existing 69.6% partial left unchanged
+008ff880	MATCH	100.0%	for-loop over begin..end returns matching *p in esi (69.6% -> 100.0% MATCH, 46/46B)
+00ab3ed0	IMPROVED	87.0%	MatSub member ctor puts vptr and w10 before float stores (69.6% -> 87.0%, 92/92B)
