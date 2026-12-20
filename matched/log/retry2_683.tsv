@@ -1,0 +1,1 @@
+00ac5330	Havok::hk_00ac5330	2559	5.0	partial	0.7% placeholder->5.0% (6 variants checked: inline struct members emitted 0B, out-of-line hkSelf::Process emitted SP1 x87 /GS- 5.0%, RTM 5.0%, SP1 Havok flags 5.0%)
