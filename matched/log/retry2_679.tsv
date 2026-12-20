@@ -1,0 +1,1 @@
+0062baa0	96.7	765	29	default	improved from 0.0%: full 2321 B climbing update. Copying gravity to a local hkVector4 fixed six SSE2 conversions. Jump normalization and surface basis operand order remain. 13 checks and 16 sink batches (1783 variants tried).

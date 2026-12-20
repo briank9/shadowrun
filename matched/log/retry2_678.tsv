@@ -1,0 +1,1 @@
+00612c70	87.2	766	47	default	improved from 0.0%: Full recursive bone update. Volatile ID reference keeps the lookup load in-loop. Separate Y/Z translation locals recover XMM loads. Stack layout and second product SSE scheduling still differ. Includes 24 batch compiles, 2 failed.
