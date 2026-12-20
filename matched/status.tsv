@@ -21407,7 +21407,7 @@ matched/0062c3c0_Havok_CharacterPhantomCollector_vf01.cpp	22f42d1fdf08	0062c3c0	
 matched/0062c410_CharacterPhantomGlue_dtor.cpp	1c0004d6852c	0062c410	Havok::CharacterPhantomGlue::ctor_dtor	42.5	196
 matched/0062c4e0_Havok_CharacterPhantomGlue_vf32.cpp	58da61a1fae4	0062c4e0	Havok::CharacterPhantomGlue::vf32	100.0	5
 matched/0062c4f0_CharacterPhantomGlue_vf27.cpp	41d027384b63	0062c4f0	Havok::CharacterPhantomGlue::vf27	73.3	626
-matched/0062c770_BadgerCharacterStateGrapplePulling_ctor_dtor.cpp	233614c222a7	0062c770	Havok::BadgerCharacterStateGrapplePulling::ctor_dtor	20.8	612
+matched/0062c770_BadgerCharacterStateGrapplePulling_ctor_dtor.cpp	e7acd9745893	0062c770	Havok::BadgerCharacterStateGrapplePulling::ctor_dtor	100.0	612
 matched/0062c9e0_Havok_CharacterPhantomGlue_vf14.cpp	f6a4056a5f0c	0062c9e0	Havok::CharacterPhantomGlue::vf14	100.0	112
 matched/0062ca50_CharacterPhantomGlue_vf15.cpp	7da0eb367d9c	0062ca50	Havok::CharacterPhantomGlue::vf15	100.0	266
 matched/0062cb60_Havok_CharacterPhantomGlue_vf22.cpp	c0ff703ecbdc	0062cb60	Havok::CharacterPhantomGlue::vf22	35.5	920
@@ -55043,7 +55043,7 @@ matched/00ab78c0_Havok_FUN_00ab78c0.cpp	e27826b1c107	00ab78c0	Havok_FUN_00ab78c0
 matched/00ab78e0_Havok_FUN_00ab78e0.cpp	76cab9eaced4	00ab78e0	Havok_FUN_00ab78e0	100.0	6
 matched/00ab78f0_hkPhysicsSystem_ctor_dtor.cpp	308c9c23fa1e	00ab78f0	hkPhysicsSystem::ctor_dtor	100.0	68
 matched/00ab7940_hkPhysicsSystem_dtor.cpp	c8e9dd54c013	00ab7940	hkBaseObject::ctor_dtor	100.0	370
-matched/00ab7ac0_Havok_FUN_00ab7ac0.cpp	1ebca12e0242	00ab7ac0	Havok_FUN_00ab7ac0	26.4	550
+matched/00ab7ac0_Havok_FUN_00ab7ac0.cpp	cfd88599de6d	00ab7ac0	Havok_FUN_00ab7ac0	100.0	550
 matched/00ab7cf0_hkPhysicsSystem_ctor_dtor.cpp	560885a11edb	00ab7cf0	hkPhysicsSystem::ctor_dtor	0.4	1162
 matched/00ab8180_Havok_FUN_00ab8180.cpp	8f7eb27eac38	00ab8180	Havok_FUN_00ab8180	100.0	5
 matched/00ab8190_Havok_FUN_00ab8190.cpp	1df6e3a6946b	00ab8190	Havok_FUN_00ab8190	100.0	5
