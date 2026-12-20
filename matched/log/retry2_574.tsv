@@ -1,0 +1,3 @@
+00b66420	PARTIAL	14.9%	NOFILE->14.9% (350B): Havok jump state speed/projection math (3 versions tested: a/b/c)
+00483970	PARTIAL	28.3%	NOFILE->28.3% (352B): ref-counted Str array lookup with inline strcmp (3 versions tested: a/b/c)
+00a41c00	PARTIAL	7.4%	NOFILE->7.4% (352B): sample interpolation + setAxisAngle + unit scale (3 versions tested: a/b/c)
