@@ -1,4 +1,9 @@
-// STATUS: 15.7%
+// STATUS: 95.2% esi/edi swapped on object, brain and indices. Handle and loop spill offsets differ.
+#include <intrin.h>
+
+// Keep the time in an XMM register for the comparison.
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
+
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 
@@ -33,8 +38,8 @@ struct Brain {
   El* begin;                                  // +0x2ec
   El* end;                                    // +0x2f0
   char pad_2f4[0x338 - 0x2f4];
-  int n338;
-  int n33c;
+  volatile int n338;
+  volatile int n33c;
   int Count();                                // 0x8158e0
   Node* GetEntry(int i);                      // 0x815a20
   Node* FindNearest(int i);                   // 0x953540
@@ -95,13 +100,15 @@ float Bot_Ammo::vf3B()
 {
   Obj* o = ResolveMid(&g_HandleTable[h & 0xffff], h);
   Brain* br = o->brain;
-  if (f50 + 10.0 > o->time) return 0;
+  if (Tn(o->time) < f50 + 10.0) return 0;
   b.h = 0;
   idx = -1;
   float best = 100.0f;
-  if (br->n338 < br->n33c && br->Size() > 0) {
+  int used = br->n338;
+  int maximum = br->n33c;
+  if (used < maximum && br->Size() > 0) {
     for (int i = 0; i < br->Count(); i++) {
-      if (best > br->begin[i].cost) {
+      if (br->begin[i].cost < best) {
         Node* n = br->GetEntry(i);
         if (n && n->CanActivate()) {
           b.h = n->h;
@@ -118,15 +125,14 @@ float Bot_Ammo::vf3B()
       return o->ScaleIfActive(this, f, &mp->pos);
     }
   }
-  float w[2];
-  w[0] = 0;
+  __declspec(align(16)) float w[2];
   w[1] = 0;
+  w[0] = 0;
   float l0 = o->Lookup(br->p0);
   float l1 = o->Lookup(br->p1);
-  int sel = 0;
-  if (!(l0 > l1)) sel = 1;
+  int sel = l0 > l1 ? 0 : 1;
   Node* nodes[2];
-  Slot* slots[2];
+  Slot* volatile slots[2];
   for (int i = 0; i < 2; i++) {
     Node* n = br->FindNearest(i);
     nodes[i] = n;
@@ -137,15 +143,19 @@ float Bot_Ammo::vf3B()
     float r = (float)br->cur[i] / (float)br->max[i];
     if (r < s->hi) {
       if (r < s->lo) w[i] = f2c;
-      else { float t = (r - s->lo) / (s->hi - s->lo); w[i] = t * f2c; }
+      else {
+        _ReadWriteBarrier(); // The original reloads both bounds for interpolation.
+        float t = (r - s->lo) / (s->hi - s->lo);
+        w[i] = t * f2c;
+      }
       if (i != sel) w[i] *= 0.75;
     }
   }
   if (w[0] == w[1] && w[0] == 0.0f) return 0;
-  if (w[1] > w[0]) {
+  if (w[0] < w[1]) {
     mode = 1;
     Node* n = nodes[1];
-    if (!flag) { unsigned v = 0; if (n) v = n->h; a.h = v; }
+    if (!flag) { if (n) a.h = n->h; else a.h = 0; }
     Mat m;
     Vec3 pos(n->GetXform(&m)->pos);
     float d = Dist_WeightedSquared(&pos, &o->GetInfo()->pos);

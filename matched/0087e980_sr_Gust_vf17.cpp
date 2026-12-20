@@ -1,4 +1,4 @@
-// STATUS: 99.8% only the case-5 Tick result spill slot (ours [esp+0x20], orig [esp+0x24]); fixed: Tn(key) in Rate stops the ~key CSE, case 4 Tick time as a function-scope local passed by ref
+// STATUS: MATCH
 template<class T> inline T Tn(T x){ return x ? x : x; }
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -68,43 +68,11 @@ struct Timer {
     Set(*(unsigned*)&time);
     return result;
   }
-  __forceinline void TickR(float dt, float& result) {
-    float time;
-    Ordinal_5020(a, b, &time);
-    time -= dt;
-    result = time;
-    Set(*(unsigned*)&time);
-  }
-  __forceinline float TickT(float dt, float& time) {
+  __forceinline float Tick(float dt, float& time) {
     Ordinal_5020(a, b, &time);
     time -= dt;
     float result = time;
     Set(*(unsigned*)&time);
-    return result;
-  }
-  __forceinline float TickE(float dt) {
-    float result;
-    float time;
-    Ordinal_5020(a, b, &time);
-    time -= dt;
-    result = time;
-    Set(*(unsigned*)&time);
-    return result;
-  }
-  __forceinline float TickV(float dt) {
-    float time;
-    Ordinal_5020(a, b, &time);
-    float result = time - dt;
-    time = result;
-    Set(*(unsigned*)&time);
-    return result;
-  }
-  __forceinline float TickU(float dt) {
-    union { float f; unsigned u; } time;
-    Ordinal_5020(a, b, &time.f);
-    time.f -= dt;
-    float result = time.f;
-    Set(time.u);
     return result;
   }
 };
@@ -147,62 +115,65 @@ struct Gust {
 // FUNCTION: 0087e980
 void Gust::vf17(float dt)
 {
-  float tg2;
   Target* unit = (Target*)target.Get();
   Info* model = (Info*)info.Get();
   bool ready = unit->Ready(StateId());
   bool handled = false;
   switch (state) {
-  case 0:
-    handled = true;
-    if (timer.Tick(dt) <= 0.0f) {
-      timer.Set(model->Duration());
-      if (keepPos) {
-        state = 2;
-        Start(1);
-        SetPosition(&pos);
-      } else if (CanApply()) {
-        state = 4;
-        float seconds = 0.0f;
-        if (model->Rate() > 0.0f) seconds = (float)model->Amount() / model->Rate();
-        remaining = seconds;
-        Start(1);
-      } else {
-        state = 1;
-        Start(1);
-      }
-    }
-    break;
-  case 1:
-  case 2:
-    handled = true;
-    if (timer.Tick(dt) <= 0.0f)
-      Finish();
-    break;
-  case 4:
-    if (unit->Active()) {
-      remaining -= dt;
+  case 0: {
+      // End the active timer scope before case 5 so VC8 can reuse its slot.
+      float activeTime;
       handled = true;
-      if (timer.TickT(dt, tg2) <= 0.0f) {
-        Target* obj = target.Resolve();
-        if (!obj->AboveThreshold()) {
-          Animation* first = obj->primary[obj->current].Lookup();
-          first->Transition(0);
-          Animation* other = obj->secondary[obj->current].Lookup();
-          if (other) other->Transition(0);
+      if (timer.Tick(dt) <= 0.0f) {
+        timer.Set(model->Duration());
+        if (keepPos) {
+          state = 2;
+          Start(1);
+          SetPosition(&pos);
+        } else if (CanApply()) {
+          state = 4;
+          float seconds = 0.0f;
+          if (model->Rate() > 0.0f) seconds = (float)model->Amount() / model->Rate();
+          remaining = seconds;
+          Start(1);
+        } else {
+          state = 1;
+          Start(1);
         }
       }
-      if (remaining <= 0.0f) {
-        if (!Apply(unit, model, dt)) Finish();
-        else OnApplied();
-      } else {
-        unit->Update(0.0f, 1, 1);
+      break;
+    case 1:
+    case 2:
+      handled = true;
+      if (timer.Tick(dt) <= 0.0f)
+        Finish();
+      break;
+    case 4:
+      if (unit->Active()) {
+        remaining -= dt;
+        handled = true;
+        if (timer.Tick(dt, activeTime) <= 0.0f) {
+          Target* obj = target.Resolve();
+          if (!obj->AboveThreshold()) {
+            Animation* first = obj->primary[obj->current].Lookup();
+            first->Transition(0);
+            Animation* other = obj->secondary[obj->current].Lookup();
+            if (other) other->Transition(0);
+          }
+        }
+        if (remaining <= 0.0f) {
+          if (!Apply(unit, model, dt)) Finish();
+          else OnApplied();
+        } else {
+          unit->Update(0.0f, 1, 1);
+        }
       }
-    }
-    break;
+      break;
+  }
   case 5:
     handled = true;
-    float t; if (timer.TickT(dt, t) <= 0.0f)
+    float finishTime;
+    if (timer.Tick(dt, finishTime) <= 0.0f)
       state = 6;
     break;
   }

@@ -1,0 +1,1 @@
+0087e980	100.0	855	18	default	improved from 99.8%: scope activeTime across cases 0 through 4 only. Case 5 reuses its slot for the Tick result at esp+0x24. Removed unused Tick variants. Verified switch and 24 direct calls. 13 grouped attempts including one failed build.

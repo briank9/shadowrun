@@ -1,4 +1,4 @@
-// STATUS: 87.6% structure/calls/EH match; list item temp is stored at push_back (original stores it right after new, before ReadCmd), which rotates scratch registers in the recopy block
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
@@ -19,22 +19,23 @@ struct LogSlot {
   LogObj* obj;
   int level;
   int pad_8;
-  LogSlot(int level, const char* name);
+  LogSlot(int level, const char* name);   // 0x473140
   bool Enabled() const {
     LogObj* o = obj;
     return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= o->f6c;
   }
 };
 
-void __stdcall CritSect_EnterAddRef();
-void __stdcall CritSection_ReleaseRef();
-int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
+void CritSect_EnterAddRef();       // 0x471d60
+void CritSection_ReleaseRef();     // 0x471d80
+void __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);  // 0x472900
 extern LogSlot* s_p;   // 0x195a280
 
 struct Stream {
   int x; int mode;
   int pad[3];
-  int pos;                       // +0x14
+  unsigned pos;                  // +0x14
+  unsigned Position() const { return pos; }
   void Read(char* v);            // 0x65cca0
   void Write(char* v);           // 0x65cc60
 };
@@ -49,14 +50,14 @@ struct Bitstream {
   virtual void End();            // +0x14
   int body[13];
   ~Bitstream();                  // 0x65df80
-  void Flush();                  // 0x65d1c0
-  void SetPosition(int pos);     // 0x65dfc0
-  void CopyBits(Stream* s, int start, int n);  // 0x65cec0
+  void SetFlagOne4();                 // 0x65d1c0
+  void SetPosition(unsigned pos);     // 0x65dfc0
+  void CopyBits(Stream* s, unsigned start, unsigned n);  // 0x65cec0
 };
 
 struct WeaponCmdState {
   int f0;
-  int bits;                // +0x4
+  unsigned bits;           // +0x4
   Bitstream bs;            // +0x8
   int pad_40[0xe];
   int f78;                 // +0x78
@@ -65,7 +66,7 @@ struct WeaponCmdState {
   char fe1;                // +0xe1
   char pad_e2[6];
   WeaponCmdState();        // 0x93bf70
-  ~WeaponCmdState() { bs.Flush(); }
+  ~WeaponCmdState() { bs.SetFlagOne4(); }
   static void* operator new(unsigned int size) {
     void* p = Mem_AllocWithTlsHeap(size, g_cmdHeap);
     if (p == 0) throw std::bad_alloc();
@@ -74,19 +75,20 @@ struct WeaponCmdState {
   static void operator delete(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
 };
 
-struct Node { Node* next; Node* prev; void* val; };
+struct Node { Node* next; Node* prev; WeaponCmdState* val; };
 struct CmdList {
   int alloc;
   Node* head;
   unsigned size;
-  Node* Buynode(Node* next, Node* prev, void* const& v);  // 0x93d3c0
-  void Incsize(unsigned n);                                         // 0x93c520
-  void push_back(void* const& v) {
+  Node* Buynode(Node* next, Node* prev, WeaponCmdState* const& v);  // 0x93d3c0
+  void Incsize(unsigned n);                                        // 0x93c520
+  void push_back(WeaponCmdState* const& v) {
     Node* h = head;
     Node* n = Buynode(h, h->prev, v);
     Incsize(1);
     h->prev = n;
-    n->prev->next = n;
+    Node* prev = n->prev;
+    prev->next = n;
   }
 };
 
@@ -126,26 +128,27 @@ struct WeaponUpdate {
 
 // FUNCTION: 0093e4b0
 void WeaponUpdate::vf06(Stream* s, int ctx) {
-  World* w = g_world;
+  World* world = g_world;
   Owner* owner = Resolve(&g_HandleTable[hRef_190 & 0xffff], hRef_190);
-  World* w2 = g_world;
+  World* queueWorld = g_world;
   for (;;) {
     char more;
     Ser(s, &more);
     if (!more) break;
     WeaponCmdState* c = new WeaponCmdState();
-    int start = s->pos;
+    WeaponCmdState* queued = c;
+    unsigned start = s->Position();
     ReadCmd(s, c, ctx);
-    int nbits = s->pos - start;
+    unsigned nbits = s->Position() - start;
     if (owner)
       c->f78 = owner->f4;
     else
       c->f78 = 0;
     if (!c->fe1) {
-      w2->cmds.push_back(c);
-      if (w->f10d) {
+      queueWorld->cmds.push_back(queued);
+      if (world->f10d) {
         Bitstream* bs = &c->bs;
-        bs->Flush();
+        bs->SetFlagOne4();
         bs->Reset(0);
         bs->SetPosition(0);
         bs->CopyBits(s, start, nbits);
@@ -165,7 +168,7 @@ void WeaponUpdate::vf06(Stream* s, int ctx) {
           CritSection_ReleaseRef();
         }
         if (p->Enabled())
-          Log_PrintFormatted(p, "decode-recopy %d", nbits);
+          Log_PrintFormatted(p, "decode-recopy %d", (int)nbits);
         owner->Apply(c, 0);
       }
     } else {
