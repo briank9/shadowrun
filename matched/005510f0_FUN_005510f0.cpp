@@ -1,4 +1,3 @@
-// STATUS: 60.8% baseline verified (early-return block merged into epilogue)
 // FUNCTION: 005510f0
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
@@ -10,12 +9,11 @@ struct Ctx {
     void Fn(Helper* h, int p2, int p3, int p4, int p5, unsigned short p6);
 };
 void Ctx::Fn(Helper* h, int p2, int p3, int p4, int p5, unsigned short p6) {
-    if (h->Run(p2, p3, &p6, p4, p5, p6) != 0) {
-        unsigned short c = w10;
-        if (c == 0) w8 = *(volatile unsigned short*)&p6;
-        w10 = c + 1;
+    if (h->Run(p2, p3, &p6, p4, p5, p6) == 0) {
+        _ReadWriteBarrier();
         return;
     }
-    _ReadWriteBarrier();
-    return;
+    unsigned short c = w10;
+    if (c == 0) w8 = *(volatile unsigned short*)&p6;
+    w10 = c + 1;
 }
