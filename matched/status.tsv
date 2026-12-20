@@ -54624,7 +54624,7 @@ matched/00ab0780_Havok_FUN_00ab0780.cpp	77b6eff520b1	00ab0780	Havok_FUN_00ab0780
 matched/00ab07b0_Havok_FUN_00ab07b0.cpp	5139fb5ef225	00ab07b0	Havok_FUN_00ab07b0	100.0	32
 matched/00ab07d0_hkLimitedForceConstraintMotor_vf00.cpp	cfe248dd59f8	00ab07d0	hkLimitedForceConstraintMotor::vf00	100.0	49
 matched/00ab0810_hkVelocityConstraintMotor_vf00.cpp	3399d9eca2a7	00ab0810	hkVelocityConstraintMotor::vf00	100.0	49
-matched/00ab0850_Havok_FUN_00ab0850.cpp	a05827b49eb1	00ab0850	Havok_FUN_00ab0850	66.7	69
+matched/00ab0850_Havok_FUN_00ab0850.cpp	9b72ee173475	00ab0850	Havok_FUN_00ab0850	87.0	69
 matched/00ab08a0_Havok_FUN_00ab08a0.cpp	21bd306fe521	00ab08a0	Havok_FUN_00ab08a0	100.0	13
 matched/00ab08b0_hkThinBoxMotion_ctor_dtor.cpp	63bcac30d669	00ab08b0	hkThinBoxMotion::ctor_dtor	100.0	36
 matched/00ab08e0_Havok_FUN_00ab08e0.cpp	b2b32c65dcf2	00ab08e0	Havok_FUN_00ab08e0	100.0	21
@@ -54984,7 +54984,7 @@ matched/00ab6040_hkPositionConstraintMotor_vf02.cpp	88653b031f49	00ab6040	hkPosi
 matched/00ab60b0_Havok_FUN_00ab60b0.cpp	3a8f3ba30eca	00ab60b0	Havok_FUN_00ab60b0	100.0	17
 matched/00ab60d0_Havok_FUN_00ab60d0.cpp	1a2b6adf7479	00ab60d0	Havok_FUN_00ab60d0	100.0	7
 matched/00ab60e0_hkPositionConstraintMotor_vf00.cpp	70865e818758	00ab60e0	hkPositionConstraintMotor::vf00	100.0	49
-matched/00ab6120_Havok_FUN_00ab6120.cpp	19659c74f15b	00ab6120	Havok_FUN_00ab6120	69.1	75
+matched/00ab6120_Havok_FUN_00ab6120.cpp	930a0645b7f2	00ab6120	Havok_FUN_00ab6120	80.0	75
 matched/00ab6170_Havok_FUN_00ab6170.cpp	57b4354f5b43	00ab6170	Havok_FUN_00ab6170	100.0	3
 matched/00ab6180_Havok_FUN_00ab6180.cpp	3c5c4d862876	00ab6180	Havok_FUN_00ab6180	100.0	6
 matched/00ab6190_Havok_FUN_00ab6190.cpp	ff8dded36cac	00ab6190	Havok_FUN_00ab6190	100.0	13
