@@ -1,4 +1,4 @@
-// STATUS: 27.0% HUD marker and arrow renderer. Projection and tint flow recovered, vector temporaries and SSE scheduling differ (3094 vs 3040).
+// STATUS: 30.1% removed redundant Color base copy -> exact sub esp, 0xe8 frame (3064/3040B)
 // HUD marker projection, screen-edge arrow, labels and flashing icon tint.
 #include <math.h>
 #pragma intrinsic(fabs)
@@ -213,7 +213,6 @@ void MarkerRenderer::Render(Marker* marker, int) {
         tint = hud->GetColor(icon->layers.items[0]->colorId);
     else
         tint = marker->tint;
-    Color base = tint;
     if (marker->duration > 0.0) {
         double elapsed = g_timer->now - marker->start;
         if (elapsed < marker->duration) {
@@ -254,7 +253,7 @@ void MarkerRenderer::Render(Marker* marker, int) {
         Vec2 size;
         hud->Measure(2, marker->label, size, 1.0f);
         if (marker->labelTint == DefaultColor())
-            hud->Draw(2, anchor, marker->label, base, 0, 1.0f);
+            hud->Draw(2, anchor, marker->label, tint, 0, 1.0f);
         else
             hud->Draw(2, anchor, marker->label, marker->labelTint, 0, 1.0f);
         anchor.y += size.y - 4.0;
