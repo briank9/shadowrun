@@ -1,15 +1,17 @@
-// STATUS: 41.7% not matched: this arrives in eax, pointer in ebx, helper takes eax/edi register args (needs same-file register-convention callers)
-struct Base { void SetTypeTag14(int t); };
-void* __cdecl w_memset(void* d, int c, unsigned int n);
-
-struct Obj {
-    Base base;
-    void ResetAndStoreParam(int a, int b);
-};
-
+// FLAGS: /O1 /Gy
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+#pragma intrinsic(memset)
+struct XUIMessage { unsigned cbSize, dwMessage, dwFlags, cbData; void* pvData; __declspec(noinline) void Init(unsigned id); };
+__declspec(noinline) void XUIMessage::Init(unsigned id) { memset(this, 0, sizeof(*this)); cbSize = sizeof(*this); dwMessage = id; }
+static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData, unsigned cbData)
+{ pMsg->pvData = pData; memset(pData, 0, cbData); pMsg->cbData = cbData; }
+struct XUIData { int x; };
 // FUNCTION: 00b7e0dd
-void Obj::ResetAndStoreParam(int a, int b) {
-    base.SetTypeTag14(a);
-    w_memset(this, 0, 4);
-    *(int*)this = b;
+static __declspec(noinline) void __stdcall InitMsg(XUIMessage* pMsg, XUIData* pData, int id, int v)
+{
+    pMsg->Init(id);
+    _XuiMessageExtra(pMsg, pData, sizeof(*pData));
+    pData->x = v;
 }
+int __stdcall Send(int h, XUIMessage* m);
+int __stdcall Caller(int h, int id, int v) { XUIMessage msg; XUIData d; InitMsg(&msg, &d, id, v); return Send(h, &msg); }

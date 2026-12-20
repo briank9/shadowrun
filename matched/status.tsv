@@ -59453,8 +59453,8 @@ matched/00b74a02_FUN_00b74a02.cpp	76229d6cb807	00b74a02	FUN_00b74a02	100.0	10
 matched/00b74a0c_FUN_00b74a0c.cpp	06daaa39c979	00b74a0c	FUN_00b74a0c	100.0	10
 matched/00b74a16_FUN_00b74a16.cpp	0696e9818a4c	00b74a16	FUN_00b74a16	100.0	6
 matched/00b74a1c_FUN_00b74a1c.cpp	e56b04ce208f	00b74a1c	FUN_00b74a1c	100.0	6
-matched/00b74a22_Obj_InitFourFields.cpp	6932309ba6e9	00b74a22	Obj_InitFourFields	49.1	55
-matched/00b74a59_Obj_InitFourDwords.cpp	82271c7664cf	00b74a59	Obj_InitFourDwords	44.4	54
+matched/00b74a22_Obj_InitFourFields.cpp	d9cd53c7c77a	00b74a22	Obj_InitFourFields	100.0	55
+matched/00b74a59_Obj_InitFourDwords.cpp	23d1d76ba175	00b74a59	Obj_InitFourDwords	100.0	54
 matched/00b74a8f_Alloc_ZeroTaggedStore.cpp	30c6e02e92b7	00b74a8f	Alloc_ZeroTaggedStore	100.0	34
 matched/00b74ab1_Init_Alloc0x18.cpp	f26349c139a4	00b74ab1	Init_Alloc0x18	100.0	29
 matched/00b74ace_Alloc_ZeroedBlock0x19.cpp	88663e95aad4	00b74ace	Alloc_ZeroedBlock0x19	100.0	29
@@ -60073,7 +60073,7 @@ matched/00b7e095_Init_SetTypeTag14.cpp	28ff05075f11	00b7e095	Init_SetTypeTag14	1
 matched/00b7e0b0_w_memset.cpp	cc24bbed1c26	00b7e0b0	w_memset	100.0	19
 matched/00b7e0c3_FUN_00b7e0c3.cpp	e026081403f2	00b7e0c3	FUN_00b7e0c3	100.0	13
 matched/00b7e0d0_FUN_00b7e0d0.cpp	2f3860ea0e3e	00b7e0d0	FUN_00b7e0d0	100.0	13
-matched/00b7e0dd_Obj_ResetAndStoreParam.cpp	f83583efcb45	00b7e0dd	Obj_ResetAndStoreParam	41.7	36
+matched/00b7e0dd_Obj_ResetAndStoreParam.cpp	960c6c99970a	00b7e0dd	Obj_ResetAndStoreParam	100.0	36
 matched/00b7e101_FUN_00b7e101.cpp	d57203ab45da	00b7e101	FUN_00b7e101	100.0	10
 matched/00b7e10b_FUN_00b7e10b.cpp	e281e12edc2e	00b7e10b	FUN_00b7e10b	100.0	10
 matched/00b7e115_FUN_00b7e115.cpp	e2ef5f719a62	00b7e115	FUN_00b7e115	100.0	7
@@ -60151,8 +60151,8 @@ matched/00b7fb65_FUN_00b7fb65.cpp	7207761b6dc5	00b7fb65	FUN_00b7fb65	100.0	13
 matched/00b7fb72_Alloc_TypedRecord5_Triple.cpp	edd509441fe5	00b7fb72	Alloc_TypedRecord5_Triple	100.0	48
 matched/00b7fba2_Alloc_TypedRecord3_Pair.cpp	af16e8630009	00b7fba2	Alloc_TypedRecord3_Pair	100.0	41
 matched/00b7fbcb_Alloc_TypedRecord6_Zeroed.cpp	869be469b6d2	00b7fbcb	Alloc_TypedRecord6_Zeroed	100.0	30
-matched/00b7fbe9_FUN_00b7fbe9.cpp	dab7eb3fb5f3	00b7fbe9	FUN_00b7fbe9	41.8	55
-matched/00b7fc20_FUN_00b7fc20.cpp	2e100954567c	00b7fc20	FUN_00b7fc20	44.4	54
+matched/00b7fbe9_FUN_00b7fbe9.cpp	8cd2e951a166	00b7fbe9	FUN_00b7fbe9	100.0	55
+matched/00b7fc20_FUN_00b7fc20.cpp	444ae3f790e6	00b7fc20	FUN_00b7fc20	100.0	54
 matched/00b7fc56_Alloc_TypedRecordD_Flag.cpp	7e308f4f03c3	00b7fc56	Alloc_TypedRecordD_Flag	100.0	41
 matched/00b7fc7f_Alloc_TypedRecordC_Flag.cpp	fd3357cf2129	00b7fc7f	Alloc_TypedRecordC_Flag	100.0	41
 matched/00b7fca8_Alloc_TypedRecordB_Zeroed.cpp	1e022a7c8cff	00b7fca8	Alloc_TypedRecordB_Zeroed	100.0	30
