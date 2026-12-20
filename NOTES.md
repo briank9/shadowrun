@@ -614,3 +614,23 @@ Queue rules that mattered: no function without a file, no placeholders, at least
 - About 95 functions (mostly Wwise) have agent scores from 2026-12-18 far above main (009ca8c0 97.8% vs 15.8%, 00992f70 98.9% vs 20.9%)
   that none of the surviving files reproduce. Cause unknown; inline assembly that was later removed is one possibility.
 - Every unmatched function is in the queue again: 4,164 added as retry2_1052-3093, after the batches that were already waiting.
+
+## Night run 2026-12-19/20 (one session plus one helper agent)
+
+Start 66,979 matches. The current total is in README.md. What worked, best first:
+1. **Groups**: unfinished functions with the same size and score are usually the same code. Solve one, copy it to the rest.
+2. Families by cause: ranged random values (27), Havok linear-cast agents (16), Havok array destructors (about 30, `havok_dtor.py`),
+   Wwise list RemoveAll, std::list/map wrappers, UI CreateInstance, callees that receive `this` unchanged.
+3. Wrong numbers hidden in 100% matches: `constcheck.py` now also compares switch jump tables. 338 wrong constants were found in
+   58,350 matches and most repaired with `constfix.py`; about 45 are left (for example 0042e670 005f05f0 005bf930 0076b2a0 00732670).
+
+Used up, do not repeat without a new idea: twin copying (`twinport.py`, `twins_all.py`), `numfix.py`, plain `shuffle.py`,
+the flag and idiom sweep (`idioms.py`, also with --wwise), `litconst.py`. `shuffle.py --deep` is slow: use it on ONE member of a group.
+
+Solved but not saved because contributors hold the claim: 00b10f50 (BumJamas2), 004eb6c0 (Steve).
+Probably inline assembly in the original (cannot count): 009e0e70 009e0f20 009f68c0 00a06520 00a11240.
+Open leads: 009391d0/00939280 (16 functions; the value cell is right, only the id counter store is early), 00614f80 (5) and
+005293e0/00529400 (tail jump register), 005511a0/00552d60/00552480 (esi/edi swapped), 0098e990 (4), 009a32e0 (2).
+The Windows VM crashed once at 00:21 under about 12 compiles at a time. Keep it at 6 to 10.
+Open contributor PRs #2269 to #2272 were not touched; the merge loop is off.
+

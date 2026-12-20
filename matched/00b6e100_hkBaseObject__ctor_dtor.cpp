@@ -1,47 +1,43 @@
-// STATUS: 47.2% (from twin 00aba310)
-// FLAGS: /O2 /Oy /Gy
-struct hkThreadMemory {
-    void __thiscall deallocateChunk(void* p, int nbytes, int type);
-};
-
+// FLAGS: /O2 /Gy /EHsc /MD
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_tlsIndex;
-
-static inline hkThreadMemory& getThreadMemory()
-{
-    return *(hkThreadMemory*)TlsGetValue(g_tlsIndex);
-}
-
-template <typename T>
-struct hkArray {
+extern unsigned long g_hkThreadMemoryTls;
+struct hkThreadMemory {
+    void deallocateChunk(void* p, int nbytes, int cls);
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+};
+template <typename T> struct hkArray {
+    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-
-    ~hkArray()
-    {
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            int cap = m_capacityAndFlags & 0x3fffffff;
-            getThreadMemory().deallocateChunk(m_data, cap * (int)sizeof(T), 0x15);
+    ~hkArray() {
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
+            int n = m_capacityAndFlags & CAPACITY_MASK;
+            hkThreadMemory& mem = hkThreadMemory::getInstance();
+            mem.deallocateChunk(m_data, n * sizeof(T), 0x15);
         }
     }
 };
-
-struct Vec4 {
-    float x, y, z, w;
+class hkReferencedObject {
+public:
+    virtual ~hkReferencedObject() throw() {}
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
 };
-
-struct hkBaseObject {
-    virtual ~hkBaseObject() {}
+class __declspec(novtable) hkObj : public hkReferencedObject {
+public:
+    void* operator new(unsigned int, void* p) { return p; }
+    void operator delete(void*, void*) {}
+    void operator delete(void* p) {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkThreadMemory::getInstance().deallocateChunk(p, b->m_memSizeAndFlags, 0x1d);
+    }
+    hkObj() {}
+    virtual ~hkObj() throw();
+    struct E0 { char c[48]; };
+    hkArray<E0> m_a0;
+    struct E1 { char c[12]; };
+    hkArray<E1> m_a1;
 };
-
-struct __declspec(novtable) MyObj : public hkBaseObject {
-    char pad[0x1c];
-    hkArray<Vec4> m_arr1;
-    hkArray<int> m_arr2;
-
-    ~MyObj() {}
-};
-
-// FUNCTION: 00b6e100 ??1MyObj@@UAE@XZ
-void anchor_00b6e100(MyObj* p) { p->MyObj::~MyObj(); }
+// FUNCTION: 00b6e100
+hkObj::~hkObj() {}

@@ -1,7 +1,4 @@
-// STATUS: 58.5% (from twin 00a879b0)
-// FUNCTION: 00a4c1e0 ?ScalarDelete@hkObj@@QAEPAXI@Z
 // FLAGS: /O2 /Gy /EHsc /MD
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {
@@ -33,7 +30,7 @@ public:
     void operator delete(void*, void*) {}
     void operator delete(void* p) {
         hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkThreadMemory::getInstance().deallocateChunk(p, b->m_memSizeAndFlags, 0x1d);
+        hkThreadMemory::getInstance().deallocateChunk(p, b->m_memSizeAndFlags, 0x16);
     }
     hkObj() {}
     virtual ~hkObj() throw() {}
@@ -42,8 +39,10 @@ public:
         if (flags & 1) operator delete(this);
         return this;
     }
-    int pad_8[3];
-    hkArray<int> m_array;
+    struct X0 { ~X0() throw(); int v; } m_x0;
+    char pad1[8];
+    struct E1 { char c[4]; };
+    hkArray<E1> m_a1;
 };
-
+// FUNCTION: 00a4c1e0 ?ScalarDelete@hkObj@@QAEPAXI@Z
 void* f(hkObj* o, unsigned int fl) { return o->ScalarDelete(fl); }

@@ -51421,9 +51421,9 @@ matched/00a4c040_hkDefaultError_vf05.cpp	c02bbee6ac8b	00a4c040	hkDefaultError::v
 matched/00a4c050_hkDefaultError_vf02.cpp	d3106c6d20da	00a4c050	hkDefaultError::vf02	25.5	188
 matched/00a4c110_hkDefaultError_vf07.cpp	5068d10751eb	00a4c110	hkDefaultError::vf07	100.0	5
 matched/00a4c120_hkDefaultError_vf06.cpp	8e88f4041542	00a4c120	hkDefaultError::vf06	100.0	48
-matched/00a4c150_hkBaseObject_ctor_dtor.cpp	d449f2f3b7cf	00a4c150	hkBaseObject::ctor_dtor	76.5	68
+matched/00a4c150_hkBaseObject_ctor_dtor.cpp	f1ea7f89d710	00a4c150	hkBaseObject::ctor_dtor	100.0	68
 matched/00a4c1a0_Havok_FUN_00a4c1a0.cpp	2a999c77a6ac	00a4c1a0	Havok_FUN_00a4c1a0	100.0	53
-matched/00a4c1e0_hkDefaultError__vf00.cpp	cb982a54db22	00a4c1e0	hkDefaultError::vf00	58.5	106
+matched/00a4c1e0_hkDefaultError__vf00.cpp	f1c5a911917a	00a4c1e0	hkDefaultError::vf00	100.0	106
 matched/00a4c250_Havok_FUN_00a4c250.cpp	c09e69d0fbad	00a4c250	Havok_FUN_00a4c250	100.0	3
 matched/00a4c260_Havok_FUN_00a4c260.cpp	bff73006c844	00a4c260	Havok_FUN_00a4c260	100.0	3
 matched/00a4c270_Obj_StoreNineFields.cpp	e75d9c38c895	00a4c270	Obj_StoreNineFields	100.0	67
@@ -55461,7 +55461,7 @@ matched/00ac0770_Havok_Heap_FreeTlsBlock32C.cpp	369a1cfd0592	00ac0770	Havok::Hea
 matched/00ac07a0_hkBallSocketChainData_vf02.cpp	d9bd907cc2c2	00ac07a0	hkBallSocketChainData::vf02	100.0	10
 matched/00ac07b0_Havok_FUN_00ac07b0.cpp	7f49543f1771	00ac07b0	Havok_FUN_00ac07b0	100.0	32
 matched/00ac07d0_hkBallSocketChainData_vf0B.cpp	3cc4e8bd8d91	00ac07d0	hkBallSocketChainData::vf0B	100.0	4
-matched/00ac07e0_hkBallSocketChainData_vf00.cpp	1bb8bf8d6a1e	00ac07e0	hkBallSocketChainData::vf00	52.5	101
+matched/00ac07e0_hkBallSocketChainData_vf00.cpp	02aceba8df07	00ac07e0	hkBallSocketChainData::vf00	100.0	101
 matched/00ac0850_Havok_FUN_00ac0850.cpp	2deba63d2c0f	00ac0850	Havok_FUN_00ac0850	100.0	3
 matched/00ac0860_Havok_FUN_00ac0860.cpp	aae97f0b10ec	00ac0860	Havok_FUN_00ac0860	100.0	6
 matched/00ac0870_Havok_FUN_00ac0870.cpp	4e7279e486bc	00ac0870	Havok_FUN_00ac0870	100.0	13
@@ -59094,7 +59094,7 @@ matched/00b6e060_Havok_FUN_00b6e060.cpp	65547bf56890	00b6e060	Havok_FUN_00b6e060
 matched/00b6e080_Havok_FUN_00b6e080.cpp	05b4421f5c2d	00b6e080	Havok_FUN_00b6e080	100.0	32
 matched/00b6e0a0_hkBaseObject_dtor.cpp	412afb9042eb	00b6e0a0	hkBaseObject::ctor_dtor	100.0	59
 matched/00b6e0e0_Havok_FUN_00b6e0e0.cpp	bf1cd0c4188a	00b6e0e0	Havok_FUN_00b6e0e0	100.0	17
-matched/00b6e100_hkBaseObject__ctor_dtor.cpp	18bf06c77ea2	00b6e100	hkBaseObject::ctor_dtor	47.2	106
+matched/00b6e100_hkBaseObject__ctor_dtor.cpp	b4445b2f055a	00b6e100	hkBaseObject::ctor_dtor	100.0	106
 matched/00b6e170_hkVehicleSuspension_vf00.cpp	8cb2923ac16a	00b6e170	hkVehicleSuspension::vf00	100.0	97
 matched/00b6e1e0_hkVehicleDefaultSuspension_vf00.cpp	8db7ee54ab84	00b6e1e0	hkVehicleDefaultSuspension::vf00	100.0	48
 matched/00b6e210_Havok_FUN_00b6e210.cpp	008451c82b64	00b6e210	Havok_FUN_00b6e210	100.0	5
@@ -59110,7 +59110,7 @@ matched/00b6e3b0_Havok_FUN_00b6e3b0.cpp	3fdc3ff0d8de	00b6e3b0	Havok_FUN_00b6e3b0
 matched/00b6e3d0_Havok_FUN_00b6e3d0.cpp	0e34d03904f1	00b6e3d0	Havok_FUN_00b6e3d0	100.0	17
 matched/00b6e3f0_hkBaseObject_ctor_dtor_b6e3f0.cpp	6618e60eefb6	00b6e3f0	hkBaseObject::ctor_dtor	100.0	53
 matched/00b6e430_hkVehicleSteering_vf00.cpp	3865696fe51f	00b6e430	hkVehicleSteering::vf00	100.0	49
-matched/00b6e470_hkVehicleDefaultSteering_vf00.cpp	7185a23bda75	00b6e470	hkVehicleDefaultSteering::vf00	49.5	92
+matched/00b6e470_hkVehicleDefaultSteering_vf00.cpp	89d6b81e026b	00b6e470	hkVehicleDefaultSteering::vf00	100.0	92
 matched/00b6e4d0_Havok_FUN_00b6e4d0.cpp	9b99818f05f4	00b6e4d0	Havok_FUN_00b6e4d0	100.0	5
 matched/00b6e4e0_Havok_FUN_00b6e4e0.cpp	0fbb4de8f47a	00b6e4e0	Havok_FUN_00b6e4e0	100.0	13
 matched/00b6e4f0_hkVehicleDefaultEngine_vf02.cpp	ce395c1dbe73	00b6e4f0	hkVehicleDefaultEngine::vf02	51.0	461
@@ -59142,7 +59142,7 @@ matched/00b6eb40_hkVehicleBrake_vf00.cpp	7e6dedb0bb49	00b6eb40	hkVehicleBrake::v
 matched/00b6eb80_Havok_FUN_00b6eb80.cpp	7e65f6ff7db8	00b6eb80	Havok_FUN_00b6eb80	100.0	53
 matched/00b6ebc0_Havok_FUN_00b6ebc0.cpp	52c422cc177a	00b6ebc0	Havok_FUN_00b6ebc0	100.0	17
 matched/00b6ebe0_hkBaseObject_ctor_dtor_b6ebe0.cpp	f8f34fa7ace0	00b6ebe0	hkBaseObject::ctor_dtor	100.0	60
-matched/00b6ec20_hkVehicleDefaultBrake_vf00.cpp	e88b99be8ea6	00b6ec20	hkVehicleDefaultBrake::vf00	25.0	98
+matched/00b6ec20_hkVehicleDefaultBrake_vf00.cpp	cee9442ae947	00b6ec20	hkVehicleDefaultBrake::vf00	100.0	98
 matched/00b6ec90_Havok_FUN_00b6ec90.cpp	6c31c0dfbb63	00b6ec90	Havok_FUN_00b6ec90	100.0	5
 matched/00b6eca0_Havok_FUN_00b6eca0.cpp	030cd9b0ac91	00b6eca0	Havok_FUN_00b6eca0	100.0	13
 matched/00b6ecb0_hkVehicleDefaultAerodynamics_vf04.cpp	d557a95a4abd	00b6ecb0	hkVehicleDefaultAerodynamics::vf04	100.0	36
@@ -59177,7 +59177,7 @@ matched/00b6f9e0_Havok_FUN_00b6f9e0.cpp	658e953de605	00b6f9e0	Havok_FUN_00b6f9e0
 matched/00b6fa20_Havok_FUN_00b6fa20.cpp	30bc37c468b6	00b6fa20	Havok_FUN_00b6fa20	100.0	55
 matched/00b6fa60_Havok_FUN_00b6fa60.cpp	2493a26c35de	00b6fa60	Havok_FUN_00b6fa60	100.0	32
 matched/00b6fa80_Havok_FUN_00b6fa80.cpp	d31a5077da2e	00b6fa80	Havok_FUN_00b6fa80	100.0	17
-matched/00b6faa0_hkBaseObject_ctor_dtor.cpp	195f1be75aa3	00b6faa0	hkBaseObject::ctor_dtor	40.1	115
+matched/00b6faa0_hkBaseObject_ctor_dtor.cpp	17e50588a41f	00b6faa0	hkBaseObject::ctor_dtor	100.0	115
 matched/00b6fb20_hkVehicleData_vf00.cpp	d9a59e2ace21	00b6fb20	hkVehicleData::vf00	100.0	48
 matched/00b6fb50_Havok_FUN_00b6fb50.cpp	ac6bc7c1fc41	00b6fb50	Havok_FUN_00b6fb50	100.0	5
 matched/00b6fb60_Havok_FUN_00b6fb60.cpp	1323625088e7	00b6fb60	Havok_FUN_00b6fb60	100.0	5
@@ -59225,7 +59225,7 @@ matched/00b70700_Havok_FUN_00b70700.cpp	1af4124ff391	00b70700	Havok_FUN_00b70700
 matched/00b70730_Havok_FUN_00b70730.cpp	00da6ba42eef	00b70730	Havok_FUN_00b70730	100.0	17
 matched/00b70750_Havok_FUN_00b70750.cpp	081a78cc975e	00b70750	Havok_FUN_00b70750	100.0	32
 matched/00b70770_hkBaseObject_ctor_dtor.cpp	a9a32dc7b475	00b70770	hkBaseObject::ctor_dtor	100.0	61
-matched/00b707b0_hkTyremarksWheel_vf00.cpp	4fc234e79ae8	00b707b0	hkTyremarksWheel::vf00	92.1	101
+matched/00b707b0_hkTyremarksWheel_vf00.cpp	6b512042a64e	00b707b0	hkTyremarksWheel::vf00	100.0	101
 matched/00b70820_Havok_FUN_00b70820.cpp	6dee3261bc59	00b70820	Havok_FUN_00b70820	100.0	17
 matched/00b70840_Havok_FUN_00b70840.cpp	b6041b17892c	00b70840	Havok_FUN_00b70840	100.0	32
 matched/00b70860_hkTyremarksInfo_vf00.cpp	843bbdc2c817	00b70860	hkTyremarksInfo::vf00	100.0	48

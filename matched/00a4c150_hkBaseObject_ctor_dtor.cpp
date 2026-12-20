@@ -1,24 +1,43 @@
-// FUNCTION: 00a4c150
-// STATUS: 76.5% (from twin 00a4c150)
-struct Pool {
-    void FreeBlock(void* p, int size, int tag);
+// FLAGS: /O2 /Gy /EHsc /MD
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;
+struct hkThreadMemory {
+    void deallocateChunk(void* p, int nbytes, int cls);
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
 };
-extern unsigned int g_tls;
-extern void* g_baseVtbl;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
-struct hkDerived_00a4c150 {
-    char npad2[4]; void* m_vtbl;
-    int pad4; int pad8; int padc;
-    void* m_data;
+template <typename T> struct hkArray {
+    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    T* m_data;
     int m_size;
-    unsigned int m_capacityAndFlags;
-    ~hkDerived_00a4c150();
-};
-hkDerived_00a4c150::~hkDerived_00a4c150() {
-    if ((m_capacityAndFlags & 0x80000000u) == 0) {
-        int cap = m_capacityAndFlags & 0x3fffffff;
-        Pool* pool = (Pool*)TlsGetValue(g_tls);
-        pool->FreeBlock(m_data, cap * 4, 0x15);
+    int m_capacityAndFlags;
+    ~hkArray() {
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
+            int n = m_capacityAndFlags & CAPACITY_MASK;
+            hkThreadMemory& mem = hkThreadMemory::getInstance();
+            mem.deallocateChunk(m_data, n * sizeof(T), 0x15);
+        }
     }
-    m_vtbl = &g_baseVtbl;
-}
+};
+class hkReferencedObject {
+public:
+    virtual ~hkReferencedObject() throw() {}
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+};
+class __declspec(novtable) hkObj : public hkReferencedObject {
+public:
+    void* operator new(unsigned int, void* p) { return p; }
+    void operator delete(void*, void*) {}
+    void operator delete(void* p) {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkThreadMemory::getInstance().deallocateChunk(p, b->m_memSizeAndFlags, 0x1d);
+    }
+    hkObj() {}
+    virtual ~hkObj() throw();
+    struct X0 { ~X0() throw(); int v; } m_x0;
+    char pad1[8];
+    struct E1 { char c[4]; };
+    hkArray<E1> m_a1;
+};
+// FUNCTION: 00a4c150
+hkObj::~hkObj() {}

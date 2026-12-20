@@ -1893,3 +1893,16 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
 - Extra 4 bytes of stack and shuffled registers around list inserts: use the real `std::list` with the game allocator.
 - Wwise command structs: the order of the field assignments decides registers; generate the permutations.
 - Maintainer tools for near misses: `twinport.py` (copy a solved twin), `numfix.py` (wrong numbers), `shuffle.py` (small rewrites).
+- Original leaves `ecx` alone up to the first call (our version uses it for an argument): the callee is a member function that gets our
+  `this` unchanged. Declare it as a method of the same class: 82% -> 100%, and one such fix solved 16 Havok linear-cast agents.
+- `float` loads that will not move across a store: use the literal value, not a named extern (an extern may alias). `tools/match/litconst.py`
+  does this. Literals do not always win: some functions really load a variable, so score both.
+- Class pointer stored BEFORE the zeroed fields in a ctor: the zeroed fields belong to member structs with their own ctor
+  (`struct Z4 { int a,b,c,d; Z4() : a(0), b(0), c(0), d(0) {} };`). Add `__forceinline` when the ctor is emitted separately.
+- Result written through the first argument and returned (`mov cl,1; mov [eax],cl`): `struct hkBool { char m; hkBool(bool b) : m(b) {} };` by value.
+- Wwise ranged random value: a struct {base, min, max} with an inline `Get()`; pass `r.Get()` straight into the call.
+- Pointer/`float` getter that tests for null and then still reads: an inline lookup that returns 0 at its end, used without a check.
+- `erase(begin, end)` called from a destructor, then head freed and two fields zeroed: `std::map`/`std::set`, not `std::list`.
+- Static helper with arguments in registers: put its real body in the file as `static __declspec(noinline)`; cl then picks the registers.
+- Addresses must be named externs (`extern char g_0158f2a0[];`), never plain numbers; check.py rejects numbers.
+- Before solving one function, look for unfinished functions with the same size and score: one source often fits the whole group.
