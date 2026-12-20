@@ -1,0 +1,2 @@
+00804220	PARTIAL 77.3%	kept on main (tested bool return -> 75.0%, kept 77.3%)
+007a6640	PARTIAL 76.9%	kept on main (tested f98 before f94 / volatile pp -> 15.5%-17.3%, kept 76.9%)
