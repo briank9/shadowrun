@@ -1,0 +1,1 @@
+00522e00	92.9	16	1	/O2 /Gy /EHsc /arch:SSE2 /MD	kept existing main partial (tried 16 ResizeKeep/ReadVec/sp1/RTM variants; 2nd Vec loop reassociation stuck at 92.9%)
