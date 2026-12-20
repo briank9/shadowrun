@@ -1,4 +1,4 @@
-// STATUS: 84.3% Real size 1150 (TSV 1146). Same length. AABB loop indexes entities relative to handles, reversing the register bases and changing timer slots
+// STATUS: 91.0%
 // FLAGS: /O2 /Gy
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
@@ -189,9 +189,9 @@ void Phys_BroadPhaseSetupTemps(hkpEntity** entities, int count, hkpWorld* world)
   hkpBroadPhaseHandle** handles = hkAllocateStack<hkpBroadPhaseHandle*>(count);
   float halfTolerance = world->m_collisionInput->m_tolerance * 0.5;
 
-  TimerBegin("StCalcAabbs");
   int total = count;
   hkAabb* box = bounds;
+  TimerBegin("StCalcAabbs");
   int i = 0;
   for (; --count >= 0; ++i) {
     hkpCollidable& body = entities[i]->m_collidable;

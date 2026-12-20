@@ -1,4 +1,4 @@
-// STATUS: 87.4% same size, lookup stack slots and arc vertex float scheduling differ
+// STATUS: 88.4%
 #include <math.h>
 
 struct Table;
@@ -157,11 +157,11 @@ void SmartlinkPrimitive::vf13(Table* t, Prim* p, int pass)
     Vertex* out;
     Draw_DispatchPass(t, id, p, r, pass, 4, count, &out, sizeof(Vertex));
     if (out) {
+        float start = *angle;
         const float tau = 6.2831855f;
         float u = *offset / tau;
         float step = tau / *segments;
         float du = 1.0f / *segments;
-        float start = *angle;
         float param = *attribute;
         float inner = *nearRadius;
         float outer = *farRadius;
@@ -228,9 +228,9 @@ void SmartlinkPrimitive::vf13(Table* t, Prim* p, int pass)
             v[5].u = tex[3].y; v[5].attr = tex[3].x;
             v[5].v = tex[3].z; v[5].radius = tex[3].w;
             v += 6;
-            start = next;
             u = uNext;
             c = cNext;
+            start = next;
             s = sNext;
         }
         Thunk_VCallAc_Global(p);

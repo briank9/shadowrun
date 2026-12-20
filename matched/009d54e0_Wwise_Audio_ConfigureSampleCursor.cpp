@@ -1,4 +1,4 @@
-// STATUS: 87.6%
+// STATUS: 94.4%
 // FUNCTION: 0x009d54e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -116,7 +116,7 @@ int SrcMem::Audio_ConfigureSampleCursor() {
     }
 
     int uSeek = m_pCtx->GetSeekPos();
-    unsigned int uSample = (unsigned int)((unsigned __int64)((__int64)m_pCtx->pFormat->uSampleRate * (__int64)uSeek) / 48000);
+    unsigned int const& uSample = (unsigned int)((unsigned __int64)((__int64)m_pCtx->pFormat->uSampleRate * (__int64)uSeek) / 48000);
     m_uCurPos24 = m_uDataOffset34 + uSample * m_uBlockAlign38;
     m_uLoopCnt20 = m_pCtx->uLoopCount;
     return eRes;

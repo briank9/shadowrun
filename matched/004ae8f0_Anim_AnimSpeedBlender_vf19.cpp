@@ -1,4 +1,4 @@
-// STATUS: 84.5% Same length including epilogue, ESI save point and SSE2 ordering in range clamps and weights differ
+// STATUS: 85.3%
 #include <math.h>
 
 namespace Anim {
@@ -35,7 +35,7 @@ struct AnimSpeedBlender {
 
 inline float Clamp(const float& v, float a, float b)
 {
-    if (b >= a) {
+    if (a <= b) {
         if (v < a) return a;
         if (v > b) return b;
     } else {
@@ -57,7 +57,7 @@ int AnimSpeedBlender::vf19(float dt, float* output)
             speed = value;
         } else if (speed < value) {
             speed += rate * dt;
-            speed = speed > value ? value : speed;
+            speed = value < speed ? value : speed;
         } else if (speed > value) {
             speed -= rate * dt;
             speed = speed < value ? value : speed;

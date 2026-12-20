@@ -1,4 +1,4 @@
-// STATUS: 84.0% Load initialization scheduling, index temporaries and relay-scan registers differ
+// STATUS: 85.5%
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -139,9 +139,9 @@ void DyconetConnection::UpdateVoiceRoutes()
         DyconetConnectionIndex key(i);
         if (manager->clients->Contains(key)) {
             Client* c = manager->clients->Find(key);
-            clients[numClients].client = c;
             sorted[i].index = i;
             clients[numClients++].index = i;
+            clients[numClients].client = c;
             sorted[i].mask = c->connectivity & ~(1u << i);
             sorted[i].count = PopCount(sorted[i].mask);
         }
@@ -172,7 +172,7 @@ void DyconetConnection::UpdateVoiceRoutes()
             }
         }
     }
-    for (unsigned k = 0; k < numClients; ++k) {
+    for (int k = 0; k < numClients; ++k) {
         unsigned id = clients[k].index;
         if (routes[id].value == InvalidIndex)
             routes[id] = DyconetConnectionIndex(id);
@@ -195,7 +195,7 @@ void DyconetConnection::UpdateVoiceRoutes()
                 continue;
             }
             unsigned best = 32, bestLoad = 0;
-            for (unsigned p = 0; p < 32; ++p) {
+            for (unsigned p = 0; 32 > p; ++p) {
                 unsigned r = sorted[p].index;
                 if (r != server && (sorted[p].mask & bit) && (best == 32 || load[r] < bestLoad)) {
                     bestLoad = load[r];
@@ -203,8 +203,8 @@ void DyconetConnection::UpdateVoiceRoutes()
                 }
             }
             if (best != 32) {
-                ++load[best];
                 routes[id] = DyconetConnectionIndex(best);
+                ++load[best];
                 LAZYLOG(log, g_relayLog)
                 if (log->level >= log->cfg->level) {
                     unsigned fromMask = clients[src].client->connectivity;

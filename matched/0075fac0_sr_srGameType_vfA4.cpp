@@ -1,4 +1,4 @@
-// STATUS: 82.9% stack slot and register allocation differences, 1850 bytes through ret 4 (listed 1845)
+// STATUS: 83.5%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -192,8 +192,8 @@ void srGameType::vfA4(Scoreboard* out) {
             if (remaining < 0) remaining = 0;
         }
     }
-    out->time = remaining;
     out->overtime = mode == 9;
+    out->time = remaining;
     g_playerCount = 0;
     out->leading = 0;
     int best = -1;

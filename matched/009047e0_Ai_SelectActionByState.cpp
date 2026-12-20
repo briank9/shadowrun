@@ -1,4 +1,4 @@
-// STATUS: 84.9% start/dur commutative load order in both timer tests; b924 test not hoisted; tail WS temp/out/s3 stack slots and Wrap/Fmt arg register order differ
+// STATUS: 85.2%
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                    // 0x11e86d8
@@ -24,7 +24,7 @@ struct __declspec(align(16)) Vec4 {
 };
 struct Vec2 { float x, y; };
 
-inline const Vec4& White() { static Vec4 v(1.0f, 1.0f, 1.0f, 1.0f); return v; }
+__forceinline const Vec4& White() { static Vec4 v(1.0f, 1.0f, 1.0f, 1.0f); return v; }
 inline const Vec4& Red() { static Vec4 v(1.0f, 0.0f, 0.0f, 1.0f); return v; }
 inline float Lerp(float a, float b, float t) { return (1.0 - t) * a + t * b; }
 
@@ -242,14 +242,14 @@ tail:
             v.first->Set(e->name);
             WS out = Text_ExpandTimeTokens(WS(owner->c_160.Decode()), v, 0);
             Vec2 pos;
-            owner->Wrap(&p28c, i294, i298, &pos);
             owner->Fmt(i29c, &pos, &out, &v_2a0, i288, 1.0f);
+            owner->Wrap(&p28c, i294, i298, &pos);
         }
     }
     if (owner->c_164.Decode()) {
+        WS s(owner->c_164.Decode());
         Vec2 pos;
         owner->Wrap(&p2c4, i2cc, i2d0, &pos);
-        WS s(owner->c_164.Decode());
         owner->Fmt(i2d4, &pos, &s, &v_2b0, i2c0, 1.0f);
     }
 }

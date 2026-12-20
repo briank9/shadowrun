@@ -1,4 +1,4 @@
-// STATUS: 76.0% /GS argument order, peer insert registers and timing of log index load
+// STATUS: 76.6%
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -185,10 +185,10 @@ DyconetClient::DyconetClient(Manager* manager, const ConnectionId& connection,
     flagB14 = false;
     if (mgr->Replicating() && !local)
         RequestReplication();
-    mask = flags;
-    bits = PopCount(mask);
     time1D0.lo = start;
     time1D0.hi = 0;
     field200 = 0;
+    mask = flags;
+    bits = PopCount(mask);
 }
 }

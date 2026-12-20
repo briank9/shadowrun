@@ -1,4 +1,4 @@
-// STATUS: 75.2% baseline verified (unchanged)
+// STATUS: 85.4%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
@@ -73,9 +73,9 @@ WS PathObj::ResolveRelative(const Str& base)
     }
     char* q = strstr(r.s, "{");
     if (q) {
-        LS tail(q);
         *q = 0;
         r.MakeLower();
+        LS tail(q);
         r += tail.s;
     } else {
         r.MakeLower();

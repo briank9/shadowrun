@@ -1,4 +1,4 @@
-// STATUS: 89.0%
+// STATUS: 89.9%
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -181,7 +181,7 @@ respond:
         void* session = GetSession();
         reply.InitFields(address, &msg->user, &index, local, session, dataAfc, &localUser, &localIndex, msg->id1, msg->id2);
         LAZY_LOG(p, g_joinLogA, 1, "dyconet:status")
-        if (p->level >= p->cfg->level) {
+        if (p->cfg->level <= p->level) {
             Log_FormatMessage(p, "%s: sending succesful join request to %s", name, msg->name);
         }
     } else {
@@ -191,7 +191,7 @@ respond:
         reply.cached = false;
         reply.error = status;
         LAZY_LOG(p, g_joinLogB, 1, "dyconet:status")
-        if (p->level >= p->cfg->level) {
+        if (p->cfg->level <= p->level) {
             Log_FormatMessage(p, "%s: sending failed join request (%s) to %s", name, g_results[status], msg->name);
         }
     }

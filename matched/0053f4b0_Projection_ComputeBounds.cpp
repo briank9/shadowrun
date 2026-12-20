@@ -1,4 +1,4 @@
-// STATUS: 88.6% Same length, SSE2 evaluation order differs in the center rotation and projection
+// STATUS: 89.5%
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 struct __declspec(align(16)) Mat3 { Vec3 r[3], t; };
@@ -42,17 +42,17 @@ void Camera::ComputeBounds(const Vec4& sphere, Vec3& low, Vec3& high)
     view.r[0].x = world.r[0].x;
     view.r[0].y = world.r[1].x;
     view.r[0].z = world.r[2].x;
+    view.r[1].z = world.r[2].y;
     view.r[1].x = world.r[0].y;
     view.r[1].y = world.r[1].y;
-    view.r[1].z = world.r[2].y;
     view.r[2].x = world.r[0].z;
     view.r[2].y = world.r[1].z;
     view.r[2].z = world.r[2].z;
     Vec3 center;
     double tx = sphere.x * view.r[0].x;
-    center.x = tx + view.r[1].x * sphere.y + view.r[2].x * sphere.z;
     center.z = view.r[0].z * sphere.x + view.r[1].z * sphere.y + view.r[2].z * sphere.z;
     center.y = sphere.x * view.r[0].y + view.r[1].y * sphere.y + view.r[2].y * sphere.z;
+    center.x = tx + view.r[1].x * sphere.y + view.r[2].x * sphere.z;
 
     const float limit = 3.402823466e+38F;
     low.x = limit;

@@ -1,4 +1,4 @@
-// STATUS: 89.5% Original length. Register choice and alignment differ in the history penalty loop.
+// STATUS: 89.7%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -125,7 +125,7 @@ Id Lobby::Netlib_ComputeUserScores()
         SessionInfo* info = g_game.Info();
         for (int i = 0; i < 3; ++i) {
             const Id& id = info->history[i];
-            int index = (int)id.value;
+            int const& index = (int)id.value;
             if (id.valid()) {
                 double factor;
                 switch (i) {

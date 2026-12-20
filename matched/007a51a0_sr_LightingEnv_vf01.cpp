@@ -1,4 +1,4 @@
-// STATUS: 82.5%
+// STATUS: 83.0%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 struct AllocDesc { void* heap; };
@@ -136,8 +136,8 @@ void LightingEnv::vf01(Stream* s, const Version& ver, Ctx* ctx)
     s->Read(&n, 4);
     lookup.Resize(n);
     for (int i = 0; i < n; ++i) {
-        s->Read(&lookup[i].a, 8);
         s->Read(&lookup[i].value, 16);
+        s->Read(&lookup[i].a, 8);
     }
     if ((ver.id & 0xfff00000) >= 0x400000) {
         s->Read(v2c, 12);

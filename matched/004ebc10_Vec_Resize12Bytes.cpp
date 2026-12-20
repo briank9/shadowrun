@@ -1,4 +1,4 @@
-// STATUS: 89.4%
+// STATUS: 89.5%
 // Object manager processes ready items in batches, draining the queue between batches.
 extern "C" void* __cdecl memset(void*, int, unsigned);
 extern "C" __declspec(dllimport) void __cdecl qsort(void*, unsigned, unsigned, int (__cdecl*)(const void*, const void*));
@@ -131,8 +131,8 @@ void Mgr::ProcessItems()
             unsigned index;
             const unsigned& pos = index;
             if (owner && (index = owner->id - g_base) < (unsigned)n) {
-                --last;
                 rec->dependency = &items[pos];
+                --last;
             } else {
                 rec = &g_scratch->records.data[ready++];
             }

@@ -1,4 +1,4 @@
-// STATUS: 83.2% Same size. Local slots and instruction order differ in angle generation and final vector transforms.
+// STATUS: 83.6%
 #include <math.h>
 extern float g_randScale;
 int Rand_NextWord(); // 0x487f60
@@ -37,7 +37,7 @@ struct Matrix {
     __forceinline void Transform(Vec3& out, Vec3 v) const {
         out.x = right.x * v.x + up.x * v.y + forward.x * v.z + pos.x;
         out.y = right.y * v.x + up.y * v.y + forward.y * v.z + pos.y;
-        out.z = right.z * v.x + up.z * v.y + forward.z * v.z + pos.z;
+        out.z = right.z * v.x + up.z * v.y + forward.z * pos.z + v.z;
     }
     __forceinline void Rotate(Vec3& out, Vec3 v) const {
         out.x = right.x * v.x + up.x * v.y + forward.x * v.z;

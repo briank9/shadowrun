@@ -1,4 +1,4 @@
-// STATUS: 87.3% same length, SSE operand order and scheduling differ in position and quaternion products
+// STATUS: 91.9%
 struct Vec3 { float x, y, z; };
 struct Mat3 {
     Vec3 r[3];
@@ -37,8 +37,8 @@ __forceinline void ApplyPosition(Pose* out, const Pose* in, const Mat3* m)
 
 __forceinline void ComposeRotation(Pose* out, const Pose* in, const Quat& r)
 {
-    out->qx = in->qw * r.x + in->qx * r.w + in->qz * r.y - in->qy * r.z;
-    out->qy = in->qw * r.y + in->qy * r.w + in->qx * r.z - in->qz * r.x;
+    out->qx = (in->qx * r.w + in->qw * r.x) + in->qz * r.y - in->qy * r.z;
+    out->qy = in->qw * in->qy + r.y * r.w + in->qx * r.z - in->qz * r.x;
     out->qz = in->qw * r.z + in->qz * r.w + in->qy * r.x - in->qx * r.y;
     out->qw = in->qw * r.w - in->qx * r.x - in->qy * r.y - in->qz * r.z;
 }

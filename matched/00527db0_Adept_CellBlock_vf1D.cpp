@@ -1,4 +1,4 @@
-// STATUS: 78.8% u.x/ds.y products narrowed late (orig cvtsd2ss into new reg right after mulsd); rest of the float schedule matches
+// STATUS: 97.7%
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -52,7 +52,7 @@ void CellBlock::vf1D(CellObj* o, int p, int z)
     float s = inf->f58;
     Vec3 u = o->axisU;
     Vec3 v = o->axisV;
-    float a = inf->f48 * s / inf->f54;
+    float const& a = inf->f48 * s / inf->f54;
     u *= a;
     float b = inf->f4c * s / inf->f54;
     v *= b;

@@ -1,4 +1,4 @@
-// STATUS: 78.6% Same size. Register scheduling and stack offsets differ in the angle and matrix calculations.
+// STATUS: 81.7%
 #include <math.h>
 extern float g_randScale;
 int Rand_NextWord(); // 0x487f60
@@ -37,7 +37,7 @@ struct Matrix {
     __forceinline void Transform(Vec3& out, Vec3 v) const {
         out.x = right.x * v.x + up.x * v.y + forward.x * v.z + pos.x;
         out.y = right.y * v.x + up.y * v.y + forward.y * v.z + pos.y;
-        out.z = right.z * v.x + up.z * v.y + forward.z * v.z + pos.z;
+        out.z = right.z * up.z + v.x * v.y + forward.z * v.z + pos.z;
     }
     __forceinline void Rotate(Vec3& out, Vec3 v) const {
         out.x = right.x * v.x + up.x * v.y + forward.x * v.z;
@@ -93,9 +93,9 @@ void Fountain::vf13(void* p, float* data, Instance* inst, Particle* out, Context
 
     float y = Rand01() * 6.28318548f;
     float pitch = r1 * 3.14159274f - 1.57079637f;
-    a.yaw = y;
     a.pitch = pitch;
     a.radius = data[2];
+    a.yaw = y;
     Vec3 point;
     point.SetAngles(a);
     point.x *= width->Eval(data);

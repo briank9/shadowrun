@@ -1,4 +1,4 @@
-// STATUS: 81.5% EBP vs EBX for the shared state, flag test and join argument preparation differ
+// STATUS: 82.3%
 struct LogObj {
     char pad[9];
     char f9, fa, fb;
@@ -143,14 +143,14 @@ __forceinline void Party::Update(SharedState& s)
             if (log->EnabledInline())
                 Log_PrintFormatted(log, "Joining game at %s, key %s, because party state says that we should join",
                                    s.address.Name(), s.key.Name());
-            type = 1;
             g_network->NetworkInit(client, &type, &s.game, user, &s.address, &s.key, 1, &extra, s.flags);
+            type = 1;
+            status = 4;
             joining = true;
             flag14ae = true;
             flag1548 = true;
-            flag1508 = false;
-            status = 4;
             result = 0x80000000;
+            flag1508 = false;
             flag14c4 = false;
             flag1578 = false;
         }

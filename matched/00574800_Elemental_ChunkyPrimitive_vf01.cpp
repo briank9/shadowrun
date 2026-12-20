@@ -1,4 +1,4 @@
-// STATUS: 75.3% real size 1116 (TSV 1099). Outer resize uses cmovge and swaps esi/edi, extra reload shifts code until inner loop
+// STATUS: 95.1%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);   // 0x4665d0
@@ -150,8 +150,8 @@ void ChunkyPrimitive::vf01(Stream* s, const Id& id, Ctx* c) {
         s->Read(&count, 4);
         chunk.items.Resize(count);
         for (int j = 0; j < count; j++) {
-            Item& item = chunk.items.data[j];
             unsigned __int64 resourceId = 0;
+            Item& item = chunk.items.data[j];
             s->Read(&resourceId, 8).Read(&item.a, 4);
             chunk.items.data[j].r.Release();
         }

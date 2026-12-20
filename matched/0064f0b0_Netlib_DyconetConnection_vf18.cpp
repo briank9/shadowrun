@@ -1,4 +1,4 @@
-// STATUS: 82.3% address copy registers and instruction ordering differ, index reset uses literal zero instead of bl
+// STATUS: 82.4%
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -176,9 +176,9 @@ void DyconetConnection::vf18()
     index.Set(&localIndex);
     id.Set(&localId);
     authority = localClient;
-    authority->SetFlag(true);
     address.mode = 4;
     address.text[0] = 0;
+    authority->SetFlag(true);
     if (leave) {
         LAZYLOG(g_leave, log, 1)
         int level = log->cfg->level;

@@ -1,4 +1,4 @@
-// STATUS: 78.5% Same length. Scheduling of zero and frame time changes SSE registers in the timers and motion filter.
+// STATUS: 78.9%
 #include <math.h>
 extern const float g_threshold; // 0xf4afa4, 0.1f
 extern const float g_epsilon;   // 0xf1b174, 0.0001f
@@ -112,7 +112,7 @@ void Biped::vf8D()
   // Track how long motion has been above or below the threshold.
   if (scale >= g_threshold) {
     idleTime = 0.0f;
-    activeTime += dt;
+    activeTime = activeTime + (dt);
   } else {
     scale = 0.0f;
     z = x = 0.0f;
@@ -120,8 +120,8 @@ void Biped::vf8D()
     activeTime = 0.0f;
   }
   magnitude = scale;
-  smoothed.x = smoothed.x * 0.5f + motion.x * 0.5f;
   smoothed.z = smoothed.z * 0.5f + motion.z * 0.5f;
+  smoothed.x = smoothed.x * 0.5f + motion.x * 0.5f;
   if (flat) {
     smoothed.y = 0.0f;
   } else {
@@ -157,7 +157,7 @@ void Biped::vf8D()
       index = c->defaultIndex();
     if (index == 1 || index == 8 || index == 28 || index == 39)
       flag709 = true;
-    if ((index >= 1 && index <= 14) || (index >= 28 && index <= 32))
+    if ((1 <= index && index <= 14) || (index >= 28 && index <= 32))
       flag708 = true;
     else
       flag708 = false;

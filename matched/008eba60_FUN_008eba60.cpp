@@ -1,4 +1,4 @@
-// STATUS: 87.5% Direction length uses wider intermediate, normalization and Euler SSE scheduling differ, both 2419 bytes
+// STATUS: 90.4%
 #include <math.h>
 
 extern const float g_zero, g_one, g_epsilon;
@@ -123,6 +123,7 @@ struct Damage {
 bool Damage::FUN_008eba60(int, Actor* obj, int, int, const Vec3& point, const Vec3& dir,
                           int, int key, bool configure, float weight, int)
 {
+        Vec3 d;
     Params* fallback = Resolve<Params>(defaultParams);
     Params* p = fallback;
     int n = count;
@@ -136,7 +137,7 @@ bool Damage::FUN_008eba60(int, Actor* obj, int, int, const Vec3& point, const Ve
     if (!p) return false;
     Vec3 unit;
     if (dir.Near(Zero(), Epsilon())) {
-        Vec3 d = Vec3(Resolve<Body>(obj->body)->pos) - point;
+        d = Vec3(Resolve<Body>(obj->body)->pos) - point;
         if (d.Near(Zero(), Epsilon()))
             unit = Up();
         else
@@ -151,20 +152,20 @@ bool Damage::FUN_008eba60(int, Actor* obj, int, int, const Vec3& point, const Ve
     }
 
     struct DirectionBlend { Angles a; Vec3 axis; Angles b; } tmp;
-    Angles& a = tmp.a;
     Angles& b = tmp.b;
+    Angles& a = tmp.a;
     Angles euler;
     a.FromVector(unit);
     b.FromVector(p->direction);
-    float pitch = (1.0f - p->blend) * a.pitch + p->blend * b.pitch;
+    float pitch = (1.0f - p->blend) * p->blend + a.pitch * b.pitch;
     __declspec(align(16)) Mat m;
     m.Identity();
     euler.pitch = pitch;
     euler.yaw = a.yaw;
     euler.distance = 0.0f;
     m.SetFromEulerAngles(euler);
-    tmp.axis = Vec3(m.forward);
     float amount = (1.0f - weight) * p->low + p->high * weight;
+    tmp.axis = Vec3(m.forward);
     Vec3 force = tmp.axis * amount;
     force.Scale(p->scale);
     if (!obj->type->IsAncestorOf(g_bipedType) || !obj->GetFlag(Resolve<void>(obj->state))) {

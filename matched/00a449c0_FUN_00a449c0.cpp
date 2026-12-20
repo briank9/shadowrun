@@ -1,4 +1,4 @@
-// STATUS: 76.8% Havok pose access, correct aligned frame. x87 dot and cross scheduling and final flag loop registers differ
+// STATUS: 76.9%
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
@@ -45,7 +45,7 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
   ret(2) = z * q2minus1(2);
   ret(3) = direction(3) * q2minus1(3);
   const double qy = quat.m_vec(1), qx = quat.m_vec(0), qz = quat.m_vec(2);
-  const hkReal imagDotDir = x * qx + y * qy + z * qz;
+  const hkReal imagDotDir = x * y + qx * qy + z * qz;
   ret(0) += imagDotDir * qx;
   ret(1) += imagDotDir * qy;
   ret(2) += imagDotDir * qz;

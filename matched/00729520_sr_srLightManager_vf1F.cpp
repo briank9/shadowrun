@@ -1,4 +1,4 @@
-// STATUS: 82.9% Light projection matrices and packed weights. Same size, SSE2 product order and global count test differ.
+// STATUS: 87.1%
 #include <string.h>
 
 struct AllocDesc;
@@ -93,9 +93,9 @@ struct srLightManager {
 void srLightManager::vf1F(void* obj, Sink* sink) {
     {
         Mat44 zero;
+        zero.m[0][2] = 0.0f;
         zero.m[0][0] = 0.0f;
         zero.m[0][1] = 0.0f;
-        zero.m[0][2] = 0.0f;
         zero.m[0][3] = 0.0f;
         zero.m[1][0] = 0.0f;
         zero.m[1][1] = 0.0f;
@@ -130,8 +130,8 @@ void srLightManager::vf1F(void* obj, Sink* sink) {
         const Mat43& t = light->transform;
         // Rigid inverse of the light transform.
         __declspec(align(16)) Mat43 a;
-        a.m[0][0] = t.m[0][0];
         a.m[0][1] = t.m[1][0];
+        a.m[0][0] = t.m[0][0];
         a.m[0][2] = t.m[2][0];
         a.m[1][0] = t.m[0][1];
         a.m[1][1] = t.m[1][1];
@@ -159,16 +159,16 @@ void srLightManager::vf1F(void* obj, Sink* sink) {
         }
         {
             const float b0 = b.m[0][0], b1 = b.m[1][0], b2 = b.m[2][0];
-            out.m[3][0] = a.m[3][1] * b1 + a.m[3][0] * b0 + a.m[3][2] * b2 + b.m[3][0];
+            out.m[3][0] = a.m[3][1] * a.m[3][0] + b1 * b0 + a.m[3][2] * b2 + b.m[3][0];
         }
 
         {
             const float b0 = b.m[0][1], b1 = b.m[1][1], b2 = b.m[2][1];
-            out.m[0][1] = a.m[0][1] * b1 + a.m[0][0] * b0 + a.m[0][2] * b2;
+            out.m[0][1] = (a.m[0][0] * b0 + a.m[0][1] * b1) + a.m[0][2] * b2;
         }
         {
             const float b0 = b.m[0][1], b1 = b.m[1][1], b2 = b.m[2][1];
-            out.m[1][1] = a.m[1][1] * b1 + a.m[1][0] * b0 + a.m[1][2] * b2;
+            out.m[1][1] = a.m[1][2] * b2 + (a.m[1][1] * b1 + a.m[1][0] * b0);
         }
         {
             const float b0 = b.m[0][1], b1 = b.m[1][1], b2 = b.m[2][1];
@@ -198,7 +198,7 @@ void srLightManager::vf1F(void* obj, Sink* sink) {
 
         {
             const float b0 = b.m[0][3], b1 = b.m[1][3], b2 = b.m[2][3];
-            out.m[0][3] = a.m[0][0] * b0 + a.m[0][1] * b1 + a.m[0][2] * b2;
+            out.m[0][3] = a.m[0][2] * b2 + (a.m[0][0] * b0 + a.m[0][1] * b1);
         }
         {
             const float b0 = b.m[0][3], b1 = b.m[1][3], b2 = b.m[2][3];

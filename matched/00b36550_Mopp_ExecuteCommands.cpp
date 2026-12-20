@@ -1,4 +1,4 @@
-// STATUS: 87.8% (check.py stops at the jump table; real byte diff: ecx/edx swaps in the property cases + shared tail, eax/edx in the error block, case 0x53 shift reassociation)
+// STATUS: 88.1%
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
 struct hkStreamWriter;
 struct hkOstream {
@@ -144,8 +144,8 @@ void MoppVM::execute(const MoppQuery* query, const unsigned char* PC)
     {
       unsigned key = query->m_offset + id;
       hkArrayU* a = m_hits;
-      if (a->m_size == (a->m_capacityAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(a, 4);
       a->m_data[a->m_size] = key;
+      if (a->m_size == (a->m_capacityAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(a, 4);
       a->m_size++;
     }
     return;

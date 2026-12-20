@@ -1,4 +1,4 @@
-// STATUS: 78.6% 1936 bytes, different SSE2 register use and overlay load scheduling.
+// STATUS: 79.3%
 struct Vec2 {
     float x, y;
     Vec2() {}
@@ -67,9 +67,9 @@ void HUDElement::vf10(const Color* color, bool center) {
     if (owner->alternate) {
         if (!showAlternate) return;
     } else if (!showNormal) return;
+    Vec2 base = scale;
     if (!visible) return;
     Vec2 pos;
-    Vec2 base = scale;
     owner->Layout(position, horizontal, vertical, pos, scale);
     if (center && !g_manager->fixedSize) {
         Size screen = owner->size;
@@ -81,8 +81,8 @@ void HUDElement::vf10(const Color* color, bool center) {
     else
         image->Draw(pos, g_unit, owner, horizontal, vertical, -1.0f);
 
-    Vec2 factor = base;
     bool wide = false;
+    Vec2 factor = base;
     if (!horizontal && !vertical) {
         for (unsigned i = 0; i < parts.size(); ++i)
             if (parts[i].size.x > 320.0f) wide = true;
@@ -109,7 +109,7 @@ void HUDElement::vf10(const Color* color, bool center) {
             origin.x = float(double(part.size.x) * factor.x + origin.x);
         a.x = origin.x;
         if (vertical == 0)
-            origin.y = float(origin.y - part.size.y * 0.5 * factor.y);
+            origin.y = float(origin.y - part.size.y * factor.y * 0.5);
         else if (vertical == 2)
             origin.y = float(double(part.size.y) * factor.y + origin.y);
         a.y = origin.y;

@@ -1,4 +1,4 @@
-// STATUS: 81.9% baseline verified (unchanged)
+// STATUS: 82.1%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -96,9 +96,9 @@ bool TestBitStream(int count) {
         text = L"\t---- Dst Bit Value : ";
         FormatBits(text, out);
     }
+    delete[] dst;
     delete[] buffer;
     delete[] src;
-    delete[] dst;
     delete[] lengths;
     return true;
 }

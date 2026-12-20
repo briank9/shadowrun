@@ -1,4 +1,4 @@
-// STATUS: 75.7% aspect correction branch, SSE2 register assignments and stack slots
+// STATUS: 78.7%
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 
@@ -61,9 +61,9 @@ void VideoPass::SubmitStateBatch()
     for (int i = 0; i < 4; ++i) {
         r->SetSamplerState(i, 5, 2);
         r->SetSamplerState(i, 6, 2);
-        r->SetSamplerState(i, 1, 3);
-        r->SetSamplerState(i, 2, 3);
         r->SetSamplerState(i, 3, 3);
+        r->SetSamplerState(i, 2, 3);
+        r->SetSamplerState(i, 1, 3);
     }
     r->SetTexture(0, tex0->handle);
     r->SetTexture(1, tex1->handle);
@@ -84,12 +84,12 @@ void VideoPass::SubmitStateBatch()
     float scaleY = (float)height / videoH;
     float scale = scaleX;
     if (!(scaleX < scaleY)) scale = scaleY;
-    float w = scale * videoW;
     float h = scale * videoH;
+    float w = scale * videoW;
     h = wide ? (float)((float)((float)height / width) * (16.0f / 9.0f)) * h : h;
     float x = (width - w) * 0.5f;
-    float halfWidth = width * 0.5f;
     float y = (height - h) * 0.5f;
+    float halfWidth = width * 0.5f;
     float halfHeight = height * 0.5f;
     Vertex* data;
     r->Begin(5, 4, sizeof(Vertex), &data);

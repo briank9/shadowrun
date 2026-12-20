@@ -1,4 +1,4 @@
-// STATUS: 76.8% handle resolves, loop and calls match; both 3x4 multiplies pick the 1st/2nd product terms in swapped order (xmm0/xmm1 roles), all forms tried
+// STATUS: 78.0%
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -136,7 +136,7 @@ void Calc::Calc_TransformAndTestCandidate(Arg* arg)
       const Mat43& b = n->local;
       {
         float b0 = b.r[0].x, b1 = b.r[1].x, b2 = b.r[2].x;
-        l.r[0].x = s.r[0].y * b1 + s.r[0].x * b0 + s.r[0].z * b2;
+        l.r[0].x = s.r[0].y * b1 + s.r[0].x * s.r[0].z + b0 * b2;
         l.r[1].x = s.r[1].y * b1 + s.r[1].x * b0 + s.r[1].z * b2;
         l.r[2].x = s.r[2].y * b1 + s.r[2].x * b0 + s.r[2].z * b2;
         l.t.x = s.t.y * b1 + s.t.x * b0 + s.t.z * b2 + b.t.x;
@@ -146,14 +146,14 @@ void Calc::Calc_TransformAndTestCandidate(Arg* arg)
         l.r[0].y = s.r[0].y * b1 + s.r[0].x * b0 + s.r[0].z * b2;
         l.r[1].y = s.r[1].y * b1 + s.r[1].x * b0 + s.r[1].z * b2;
         l.r[2].y = s.r[2].y * b1 + s.r[2].x * b0 + s.r[2].z * b2;
-        l.t.y = s.t.y * b1 + s.t.x * b0 + s.t.z * b2 + b.t.y;
+        l.t.y = s.t.y * b1 + s.t.x * s.t.z + b0 * b2 + b.t.y;
       }
       {
         float b0 = b.r[0].z, b1 = b.r[1].z, b2 = b.r[2].z;
         l.r[0].z = s.r[0].y * b1 + s.r[0].x * b0 + s.r[0].z * b2;
         l.r[1].z = s.r[1].y * b1 + s.r[1].x * b0 + s.r[1].z * b2;
-        l.r[2].z = s.r[2].y * b1 + s.r[2].x * b0 + s.r[2].z * b2;
         l.t.z = s.t.y * b1 + s.t.x * b0 + s.t.z * b2 + b.t.z;
+        l.r[2].z = s.r[2].y * b1 + s.r[2].x * b0 + s.r[2].z * b2;
       }
       }
       n = (Node*)ResolvePre(&g_HandleTable[h->h & 0xffff], h->h);

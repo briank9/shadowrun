@@ -1,4 +1,4 @@
-// STATUS: 78.1% 1314 of 1312 bytes, numBones reloaded instead of stack-cached and matmul xmm load order differs
+// STATUS: 86.9%
 #include <xmmintrin.h>
 struct Mat3x4 {
   float m[4][3];
@@ -24,9 +24,9 @@ void Skeleton::Skel_ComposeBoneMatrices()
   int count = numBones;
   const char* pi = (const char*)parents;
   const char* endI = (const char*)(parents + count);
-  if (pi < endI) {
-    _mm_prefetch(pi, _MM_HINT_T0);
+  if (endI > pi) {
     pi += 128;
+    _mm_prefetch(pi, _MM_HINT_T0);
   }
   _mm_prefetch(pi, _MM_HINT_T0);
 
@@ -59,14 +59,14 @@ void Skeleton::Skel_ComposeBoneMatrices()
       _mm_prefetch(pw, _MM_HINT_T0);
       _mm_prefetch(pl, _MM_HINT_T0);
       _mm_prefetch(pp, _MM_HINT_T0);
-      pl += 128;
       pw += 128;
       pp += 128;
+      pl += 128;
     }
 
+    Mat3x4& out = world[index];
     const Mat3x4& parent = world[parents[index]];
     const Mat3x4& local = pose[index];
-    Mat3x4& out = world[index];
 
     out.m[0][0] = local.m[0][0] * parent.m[0][0] + local.m[0][1] * parent.m[1][0] + local.m[0][2] * parent.m[2][0];
     out.m[1][0] = local.m[1][0] * parent.m[0][0] + local.m[1][1] * parent.m[1][0] + local.m[1][2] * parent.m[2][0];

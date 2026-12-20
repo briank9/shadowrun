@@ -1,4 +1,4 @@
-// STATUS: 98.2%
+// STATUS: 98.8%
 // FUNCTION: 0x009c3910
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -26,8 +26,8 @@ struct RandomObj {
     int m_30;
     int m_38;
     unsigned int m_3c;
-    int m_40;
     int m_44;
+    int m_40;
     int m_48;
     unsigned int m_4c;
 

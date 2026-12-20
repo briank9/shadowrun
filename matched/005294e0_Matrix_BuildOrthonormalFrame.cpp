@@ -1,4 +1,4 @@
-// STATUS: 86.1% Same 1823-byte size. XMM registers and conversion order differ in cross products and normalization.
+// STATUS: 87.8%
 #include <math.h>
 #pragma intrinsic(sqrt)
 extern const float g_zero;          // 0xf1b18c
@@ -46,7 +46,7 @@ void Matrix::BuildOrthonormalFrame(const Vec3& v, int i, int j, int k) {
     if (k == -1) {
         if (Abs(a - zero) <= 1.0e-6f) return;
         k = 3 - i - j;
-        float s = g_one / (float)sqrt(a);
+        float const& s = g_one / (float)sqrt(a);
         third.SetScaled(crossA, s);
         if ((j + 1) % 3 == i) {
             first.SetCross(third, second);
@@ -56,7 +56,7 @@ void Matrix::BuildOrthonormalFrame(const Vec3& v, int i, int j, int k) {
         }
     } else {
         first = axis[i];
-        Vec3 crossB = first.Cross(v);
+        Vec3 const& crossB = first.Cross(v);
         float b = crossB.LengthSquared();
         float one = g_one;
         float negOne = g_negOne;
@@ -64,17 +64,17 @@ void Matrix::BuildOrthonormalFrame(const Vec3& v, int i, int j, int k) {
         first.SetScaled(v, inv);
         if (a > b) {
             if ((j + 1) % 3 == i) {
-                float s = one / (float)sqrt(a);
+                float const& s = one / (float)sqrt(a);
                 third.SetScaled(crossA, s);
                 second.SetCross(first, third);
             } else {
-                float s = negOne / (float)sqrt(a);
+                float const& s = negOne / (float)sqrt(a);
                 third.SetScaled(crossA, s);
                 second.SetCross(third, first);
             }
         } else {
             if ((j + 1) % 3 == i) {
-                float s = negOne / (float)sqrt(b);
+                float const& s = negOne / (float)sqrt(b);
                 third.SetScaled(crossB, s);
                 second.SetCross(first, third);
             } else {

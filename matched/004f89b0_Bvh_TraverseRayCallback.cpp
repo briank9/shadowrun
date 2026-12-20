@@ -1,4 +1,4 @@
-// STATUS: 86.3% same size with different registers and instruction ordering for leaf callbacks and node lookups
+// STATUS: 87.1%
 extern const float g_rayEpsilon;                 // 0xf1e40c
 
 struct Vec3 {
@@ -35,9 +35,9 @@ bool Query::Bvh_TraverseRayCallback(const Node* node, Callback* callback, float 
 {
     const Tree* t = tree;
     for (;;) {
+        const Vec3& v = ray->origin;
         const Plane& p = t->planes[node->plane];
         float dot = p.normal.Dot(ray->direction);
-        const Vec3& v = ray->origin;
         const Vec3& n = p.normal;
         float distance = v.y * n.y + v.x * n.x + v.z * n.z + p.distance;
         if (dot < -g_rayEpsilon) {

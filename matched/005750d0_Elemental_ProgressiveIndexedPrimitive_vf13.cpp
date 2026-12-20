@@ -1,4 +1,4 @@
-// STATUS: 79.8% float load scheduling at the transform start, c not kept in ebx after the LOD loop, records[lod-1] -1 folded into the displacement
+// STATUS: 82.4%
 struct Vec3 { float x, y, z; float LengthSq() const { return x * x + y * y + z * z; } };
 struct Mat43 { float m[12]; };
 inline Vec3 Transform(const Vec3& p, const Mat43& m) {
@@ -52,7 +52,7 @@ void ProgressiveIndexedPrimitive::vf13(Ctx* c, Node* n, int k)
 {
     if (fe4 > 0) {
         Xform* x = n->GetA(c);
-        Mat43* m = n->GetB(c);
+        Mat43* const& m = n->GetB(c);
         __declspec(align(16)) Vec3 v = Transform(x->pos, *m);
         float l = v.LengthSq();
         float s = c->scale; float d = l * s * s;
@@ -68,7 +68,7 @@ void ProgressiveIndexedPrimitive::vf13(Ctx* c, Node* n, int k)
         lod += g_lodBias;
         if (k == g_lodPass)
             lod += count;
-        int hi = count;
+        int const& hi = count;
         if (lod < 0) lod = 0;
         else if (lod > hi) lod = hi;
         if (lod == 0) {

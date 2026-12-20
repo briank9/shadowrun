@@ -1,11 +1,11 @@
-// STATUS: 84.3%
+// STATUS: 85.0%
 // FUNCTION: 00546fa0
 // FLAGS: /O2 /Gy /arch:SSE2
 void __cdecl FUN_00546fa0(float* out, const float* a, const float* b) {
     out[0]  = (float)((double)a[0]*b[0]  + (double)a[1]*b[4]  + (double)a[2]*b[8]   + (double)a[3]*b[12]);
+    out[3]  = (float)((double)a[0]*b[3]  + (double)a[1]*b[7]  + (double)a[2]*b[11]  + (double)a[3]*b[15]);
     out[1]  = (float)((double)a[0]*b[1]  + (double)a[1]*b[5]  + (double)a[2]*b[9]   + (double)a[3]*b[13]);
     out[2]  = (float)((double)a[0]*b[2]  + (double)a[1]*b[6]  + (double)a[2]*b[10]  + (double)a[3]*b[14]);
-    out[3]  = (float)((double)a[0]*b[3]  + (double)a[1]*b[7]  + (double)a[2]*b[11]  + (double)a[3]*b[15]);
     out[4]  = (float)((double)a[4]*b[0]  + (double)a[5]*b[20]  + (double)a[6]*b[8]   + (double)a[7]*b[12]);
     out[5]  = (float)((double)a[20]*b[1]  + (double)a[5]*b[5]  + (double)a[6]*b[9]   + (double)a[7]*b[13]);
     out[6]  = (float)((double)a[4]*b[2]  + (double)a[5]*b[6]  + (double)a[6]*b[10]  + (double)a[7]*b[14]);

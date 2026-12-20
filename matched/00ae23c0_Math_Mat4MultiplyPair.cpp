@@ -1,4 +1,4 @@
-// STATUS: 79.2%
+// STATUS: 79.5%
 // FLAGS: /O2 /Gy
 #include <math.h>
 #pragma intrinsic(sqrt)
@@ -12,7 +12,7 @@ struct __declspec(align(8)) hkVector4 {
     hkVector4() {}
     hkVector4(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
-    hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+    hkReal lengthSquared3() const { return x * x + (y * y + z * z); }
     __forceinline hkReal lengthInverse3() const {
         hkReal l2 = lengthSquared3();
         return l2 ? hkMath::sqrtInverse(l2) : 0.0f;
