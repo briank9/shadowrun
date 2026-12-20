@@ -1,17 +1,21 @@
-// STATUS: 45.2% Stack slots and register allocation differ. Extra string cleanup state stores (1671 vs 1639 bytes).
-extern long (__stdcall *InterlockedDecrement)(long volatile*) throw();
+// STATUS: MATCH
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_Heap;
 inline void Free(void* p) { Mem_FreeOrRelease(p, g_Heap); }
 
+// The two conditional copies below keep VS2005 from rotating the registers in the squad path.
+template<class T> inline T Tn(T v) { return v ? v : v; }
+
 struct StrBuf {
     wchar_t* p;
+    StrBuf* Assign(const wchar_t*);
     bool Blank() const;                               // 0x466dc0
 };
 struct String : StrBuf {
     String() { p = 0; }
-    String(const wchar_t*);                           // 0x467320
+    String(const wchar_t* s) { Assign(s); }           // 0x467320
     long* Rc() const { return (long*)p - 1; }
     ~String() {
         if (p && !InterlockedDecrement(Rc())) Free(Rc());
@@ -19,18 +23,21 @@ struct String : StrBuf {
     String& operator=(const String& other) {
         if (p && !InterlockedDecrement(Rc())) Free(Rc());
         p = other.p;
-        if (p) InterlockedIncrement(Rc());
+        if (p) {
+            long* rc = Rc();
+            InterlockedIncrement(rc);
+        }
         return *this;
     }
     String& operator=(const wchar_t*);                // 0x467860
     String& operator+=(const wchar_t*);               // 0x4010fa
 };
 struct TempString : StrBuf {
-    TempString(const wchar_t*);                       // 0x467320
-    ~TempString();                                    // 0x40114f
+    TempString(const wchar_t* s) { Assign(s); }       // 0x467320
+    ~TempString() throw();                            // 0x40114f
 };
-void IntToWString(String*, int);                      // 0x488ab0
-void Format(wchar_t*, const wchar_t*, ...);           // 0x7704e0
+bool IntToWString(String*, int);                      // 0x488ab0
+int Format(wchar_t*, const wchar_t*, ...);            // 0x7704e0
 
 #define V2(n) virtual void n##0(); virtual void n##1();
 #define V4(n) V2(n##a) V2(n##b)
@@ -56,7 +63,7 @@ struct Entity {
 struct Group {
     V64(a) V8(b) V4(c) V2(d) virtual void v78();
     virtual void Add(Group*);                         // +0x13c
-    void SetName(const StrBuf&);                      // 0x5cd670
+    void SetName(const StrBuf&) throw();              // 0x5cd670
 };
 struct Agent {
     V64(a) V4(b) V2(c) virtual void v70();
@@ -65,7 +72,7 @@ struct Agent {
     V16(d) V8(e) V4(f) V2(g) virtual void v103();
     virtual void Join(Group*);                        // +0x1a0
     V16(h) V4(i) virtual void v125();
-    virtual int Create(Vec3*, Euler*, HandleObj*, int);    // +0x1f8
+    virtual const void* GetId();                      // +0x1f8
     V8(j) virtual void v135();
     virtual void Attach(Entity*);                     // +0x220
     char pad4[0x16c - 4];
@@ -93,10 +100,12 @@ struct Registry {
     Group* Find(const StrBuf&, bool);                 // 0x4b7160
 };
 extern Registry* g_Registry;
-struct Factory { Agent* Get(const Connection&); };        // 0x5d7700
+struct Factory { Agent* Get(const Connection&); };    // 0x5d7700
 struct Manager { char pad[0x80]; Factory* factory; };
 extern Manager* g_Manager;
-struct Scene { Entity* Get(int); };                   // 0x4f1db0
+struct Scene {
+    Entity* CreateEntity(const void*, Vec3*, Euler*, HandleObj*, int); // 0x4f1db0
+};
 extern Scene* g_Scene;
 extern int g_Dynamic;
 Group* Platoon_Create(int);
@@ -117,7 +126,7 @@ Entity* Connect_SendMessageOpts(const Connection& conn, Vec3* pos, Euler* ang, b
         else if (!extra) agent->Collect(alignment);
     }
     Scene* scene = g_Scene;
-    Entity* entity = scene->Get(agent->Create(pos, ang, target, 1));
+    Entity* entity = scene->CreateEntity(agent->GetId(), pos, ang, target, 1);
     agent->Bind(entity);
     String name, aiName;
     if (!entityName.Blank()) name = entityName;
@@ -126,8 +135,8 @@ Entity* Connect_SendMessageOpts(const Connection& conn, Vec3* pos, Euler* ang, b
         name = L"dynamic";
         String suffix;
         IntToWString(&suffix, g_Dynamic);
-        name += suffix.p;
         generated = true;
+        name += suffix.p;
     }
     if (aiName.Blank()) {
         aiName = L"dynamicai";
@@ -153,13 +162,13 @@ Entity* Connect_SendMessageOpts(const Connection& conn, Vec3* pos, Euler* ang, b
         } else {
             String path(L"boundencounter");
             wchar_t label[64];
-            Format(label, L"alignment_%d", alignment->id);
+            Format(label, L"alignment_%d", Tn(alignment->id));
             path += L"\\";
             path += label;
             path += L"\\";
-            path += squadName.p;
-            squad = g_Registry->Find(path, false);
-            if (!squad) {
+            path += Tn(squadName.p);
+            Group* found = g_Registry->Find(path, false);
+            if (!found) {
                 path = L"boundencounter";
                 path += L"\\";
                 path += label;
@@ -170,10 +179,12 @@ Entity* Connect_SendMessageOpts(const Connection& conn, Vec3* pos, Euler* ang, b
                     platoon->SetName(TempString(label));
                     encounter->Add(platoon);
                 }
-                squad = Squad_Create(4);
-                squad->SetName(squadName);
-                platoon->Add(squad);
+                Group* created = Squad_Create(4);
+                created->SetName(squadName);
+                platoon->Add(created);
+                found = created;
             }
+            squad = found;
         }
         agent->Join(squad);
     }

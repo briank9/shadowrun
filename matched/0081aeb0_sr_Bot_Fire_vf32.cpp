@@ -1,15 +1,10 @@
-// STATUS: 10.0% structure, calls, constants and angle block match; owner ptr gets a global ebx where the original spills it ([esp+0x14]) and keeps target in ebx, so frame is 4 bytes short and every later offset shifts
+// STATUS: MATCH
 #include <math.h>
 #pragma intrinsic(fabs)
 #define V1(n) virtual void v##n();
 #define V10(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3) V1(n##4) V1(n##5) V1(n##6) V1(n##7) V1(n##8) V1(n##9)
 
 float* Math_AngleDiffWrap(float* out, const float* a, const float* b);   // 0xbc22f0
-__forceinline float AngleDiff(float a, const float& b)
-{
-    float r;
-    return *Math_AngleDiffWrap(&r, &a, &b);
-}
 inline float Sq(float x) { return x * x; }
 __forceinline float Absf(float x) { return (float)fabs((double)x); }
 
@@ -199,87 +194,89 @@ bool Bot_Fire::vf32()
         state = 0;
         return true;
     }
+
     {
-    Polar pol;
-    pol.FromVector(&actor->ground->v118);
-    float f1 = Fn81aa60();
-    float f2 = Fn81abc0();
-    f5c = Fn81add0(f1, f2) * so[1];
-    f60 = Fn81acf0(f1, f2) * so[0];
-    char forced = 0;
-    bool near = false;
-    if ((t->b446 && t->f32c > 100.0f) || t->b4d9 || (!actor->ground->b1e7 && t->b440)
-        || (!t->Flag443() && t->f460 < f90 * so[5] && !ow->b321)
-        || ow->i270 == 0 || !actor->CanFire())
-        goto fail;
-    if (!ow->b321) {
-        f2 = actor->ground->f160;
-        float r1;
-        float a1 = pol.b;
-        const float* p = Math_AngleDiffWrap(&r1, &a1, &f2);
-        float lim = (1.0f - f1) * 0.7853982f;
-        if (Absf(*p) > lim) goto fail;
-        f1 = actor->ground->f15c;
-        float r2;
-        float a2 = pol.a;
-        if (Absf(*Math_AngleDiffWrap(&r2, &a2, &f1)) > lim) goto fail;
-    }
-ok:
-    if (ow->b31f && !ow->b323) {
-        Owner* g = actor->ground;
-        g->b325 = true;
-        g->b324 = true;
-        forced = 1;
-        goto fail;
-    }
-    if (state == 1) {
-        if (ow->weapon->flags & 8) goto fail;
-        if (ow->f25c < f60 && !actor->region->Busy() && Sq(ow->weapon->f558) < t->f32c) goto fail;
-    } else if (!ow->b29f && !ow->b2a0 && (!(ow->weapon->flags & 0x10) || !t->b4cf)) {
-        float v = t->IsBusy() ? f60 : f5c;
-        if (ow->f25c >= v || (!(ow->weapon->flags & 0x10) &&
-            (actor->time > actor->ground->f298 + 2.0f || (ow->b17c && t->i46c == 6) ||
-             actor->region->Busy() || Sq(ow->weapon->f558) >= t->f32c))) {
-            if (f64 == 0.0f) f64 = (float)actor->time;
-            state = 1;
-        } else if (ow->v100.LengthSquared() > 4.0f && !ow->b44d) {
-            near = true;
+        Polar pol;
+        pol.FromVector(&actor->ground->v118);
+        float f1 = Fn81aa60();
+        float f2 = Fn81abc0();
+        f5c = Fn81add0(f1, f2) * so[1];
+        f60 = Fn81acf0(f1, f2) * so[0];
+        char forced = 0;
+        bool near = false;
+        // Read the saved owner through a volatile reference to keep its stack slot.
+        if ((t->b446 && t->f32c > 100.0f) || t->b4d9 || (!actor->ground->b1e7 && t->b440)
+            || (!t->Flag443() && t->f460 < f90 * so[5] && !ow->b321)
+            || static_cast<Owner* volatile&>(ow)->i270 == 0 || !actor->CanFire())
+            goto fail;
+        if (!ow->b321) {
+            f2 = actor->ground->f160;
+            float r1;
+            float a1 = pol.b;
+            const float* p = Math_AngleDiffWrap(&r1, &a1, &f2);
+            float lim = (1.0f - f1) * 0.7853982f;
+            if (Absf(*p) > lim) goto fail;
+            f1 = actor->ground->f15c;
+            float r2;
+            float a2 = pol.a;
+            if (Absf(*Math_AngleDiffWrap(&r2, &a2, &f1)) > lim) goto fail;
         }
-    }
-    goto done;
-fail:
-    state = 0;
-done:
-    if (ow->i1d8 <= 2) {
-        Owner* g = actor->ground;
-        if (g->i270 == 0 || (float)g->i270 / (float)g->i278 < f94) g->Notify();
-    }
-    if (actor->CheckDist(&d)) {
-        if (0.2f < Absf(f50 - d.y) || 0.2f < Absf(f4c - d.x)) state = 0;
-        actor->Face(&d);
-    }
-    Aim();
-    if (!actor->ground->b1e7 || actor->region->Check(2.0f) || t->b4dc || !t->Flag443()) goto set1;
-    if (near && actor->GetInfo()->GetStateFlag() && Sq(ow->weapon->f564) > t->f32c) goto set0;
-    if (ow->b31f && (forced == 1 || state != 1)) goto set0;
-    if (t->b446) {
-        if (t->f32c < (ow->b321 ? 25.0f : 16.0f) && t->f32c > (ow->b321 ? 9.0f : 4.0f) &&
-            actor->ground->b1e7 && actor->b159) {
-            actor->b1cc = false;
-            f68 = (float)(actor->time + 5.0f);
-            return true;
+        if (ow->b31f && !ow->b323) {
+            Owner* g = actor->ground;
+            g->b325 = true;
+            g->b324 = true;
+            forced = 1;
+            goto fail;
         }
-    }
-    if (t->i46c == 6 && *(volatile int*)&actor->GetInfo()->state != 6) goto set0;
-    if (actor->time > f68 + 2.0f) goto set1;
-    return true;
-set0:
-    actor->b1cc = false;
-    f68 = (float)actor->time;
-    return true;
-set1:
-    actor->b1cc = true;
-    return true;
+        if (state == 1) {
+            if (ow->weapon->flags & 8) goto fail;
+            if (ow->f25c < f60 && !actor->region->Busy() && t->f32c > Sq(ow->weapon->f558))
+                state = 0;
+        } else if (!ow->b29f && !ow->b2a0 && (!(ow->weapon->flags & 0x10) || !t->b4cf)) {
+            float v = t->IsBusy() ? f60 : f5c;
+            if (ow->f25c >= v || (!(ow->weapon->flags & 0x10) &&
+                (actor->time > actor->ground->f298 + 2.0f || (ow->b17c && t->i46c == 6) ||
+                 actor->region->Busy() || t->f32c <= Sq(ow->weapon->f558)))) {
+                if (f64 == 0.0f) f64 = (float)actor->time;
+                state = 1;
+            } else if (ow->v100.LengthSquared() > 4.0f && !ow->b44d) {
+                near = true;
+            }
+        }
+        goto done;
+    fail:
+        state = 0;
+    done:
+        if (ow->i1d8 <= 2) {
+            Owner* g = actor->ground;
+            if (g->i270 == 0 || (float)g->i270 / (float)g->i278 < f94) g->Notify();
+        }
+        if (actor->CheckDist(&d)) {
+            if (!(Absf(f50 - d.y) <= 0.2f && Absf(f4c - d.x) <= 0.2f)) state = 0;
+            actor->Face(&d);
+        }
+        Aim();
+        if (!actor->ground->b1e7 || actor->region->Check(2.0f) || t->b4dc || !t->Flag443()) goto set1;
+        if (near && actor->GetInfo()->GetStateFlag() && t->f32c < Sq(ow->weapon->f564)) goto set0;
+        if (ow->b31f && (forced == 1 || state != 1)) goto set0;
+        if (t->b446) {
+            if (t->f32c < (ow->b321 ? 25.0f : 16.0f) && t->f32c > (ow->b321 ? 9.0f : 4.0f) &&
+                actor->ground->b1e7 && actor->b159) {
+                actor->b1cc = false;
+                f68 = (float)(actor->time + 5.0f);
+                return true;
+            }
+        }
+        if (t->i46c == 6 && static_cast<volatile int&>(actor->GetInfo()->state) != 6) goto set0;
+        if (actor->time > f68 + 2.0f) goto set1;
+        return true;
+    set0:
+        actor->b1cc = false;
+        f68 = (float)actor->time;
+        return true;
+    set1:
+        actor->b1cc = true;
+        return true;
     }
 }
 }

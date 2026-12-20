@@ -1,41 +1,38 @@
-// STATUS: 28.6% control flow, calls and field offsets match; SSE2 scheduling of the two inlined 3x4 matrix products differs (original stores each element immediately) | improved from 20.3% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
+// STATUS: 97.6% - control flow and frame match. SSE2 load ordering and register allocation differ in the two affine products.
 struct Vec3 { float x, y, z; };
+struct Float3 {
+  float value[3];
+  __forceinline const float& operator[](int i) const { return value[i]; }
+};
 struct Mat {
-  Vec3 r0, r1, r2, pos;
+  Float3 rows[4];
+  __forceinline float* operator[](int i) { return rows[i].value; }
+  __forceinline const float* operator[](int i) const { return rows[i].value; }
 };
 struct __declspec(align(16)) Matrix : Mat {
   Matrix() {}
   void Set(const Mat& o);               // 0x4ceb80
   void SetRotation(const void* quat);   // 0x505d70
 };
-__forceinline void Mul(Mat& r, const Mat& x, const Mat& y) {
-  r.r0.x = x.r0.x * y.r0.x + x.r0.y * y.r1.x + x.r0.z * y.r2.x;
-  r.r1.x = x.r1.x * y.r0.x + x.r1.y * y.r1.x + x.r1.z * y.r2.x;
-  r.r2.x = x.r2.x * y.r0.x + x.r2.y * y.r1.x + x.r2.z * y.r2.x;
-  r.pos.x = x.pos.x * y.r0.x + x.pos.y * y.r1.x + x.pos.z * y.r2.x + y.pos.x;
-  r.r0.y = x.r0.x * y.r0.y + x.r0.y * y.r1.y + x.r0.z * y.r2.y;
-  r.r1.y = x.r1.x * y.r0.y + x.r1.y * y.r1.y + x.r1.z * y.r2.y;
-  r.r2.y = x.r2.x * y.r0.y + x.r2.y * y.r1.y + x.r2.z * y.r2.y;
-  r.pos.y = x.pos.x * y.r0.y + x.pos.y * y.r1.y + x.pos.z * y.r2.y + y.pos.y;
-  r.r0.z = x.r0.x * y.r0.z + x.r0.y * y.r1.z + x.r0.z * y.r2.z;
-  r.r1.z = x.r1.x * y.r0.z + x.r1.y * y.r1.z + x.r1.z * y.r2.z;
-  r.r2.z = x.r2.x * y.r0.z + x.r2.y * y.r1.z + x.r2.z * y.r2.z;
-  r.pos.z = x.pos.x * y.r0.z + x.pos.y * y.r1.z + x.pos.z * y.r2.z + y.pos.z;
+
+// Compose the affine transforms column by column. The accessors affect SSE2 scheduling.
+__forceinline void Mul(Mat& product, const Mat& a, const Mat& b) {
+    product.rows[0].value[0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
+    product.rows[1].value[0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
+    product.rows[2].value[0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
+    product.rows[3].value[0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + b[3][0];
+
+    product.rows[0].value[1] = a[0][1] * b[1][1] + a[0][0] * b[0][1] + a[0][2] * b[2][1];
+    product[1][1] = a[1][1] * b[1][1] + a[1][0] * b[0][1] + a[1][2] * b[2][1];
+    product.rows[2].value[1] = a[2][1] * b[1][1] + a[2][0] * b[0][1] + a[2][2] * b[2][1];
+    product.rows[3].value[1] = a[3][1] * b[1][1] + a[3][0] * b[0][1] + a[3][2] * b[2][1] + b[3][1];
+
+    product.rows[0].value[2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
+    product.rows[1].value[2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
+    product.rows[2].value[2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
+    product.rows[3].value[2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + b.rows[3][2];
 }
-__forceinline void Mul(Mat& r, const Mat& x, const Vec3& p, const Mat& y) {
-  r.r0.x = x.r0.x * y.r0.x + x.r0.y * y.r1.x + x.r0.z * y.r2.x;
-  r.r1.x = x.r1.x * y.r0.x + x.r1.y * y.r1.x + x.r1.z * y.r2.x;
-  r.r2.x = x.r2.x * y.r0.x + x.r2.y * y.r1.x + x.r2.z * y.r2.x;
-  r.pos.x = p.x * y.r0.x + p.y * y.r1.x + p.z * y.r2.x + y.pos.x;
-  r.r0.y = x.r0.x * y.r0.y + x.r0.y * y.r1.y + x.r0.z * y.r2.y;
-  r.r1.y = x.r1.x * y.r0.y + x.r1.y * y.r1.y + x.r1.z * y.r2.y;
-  r.r2.y = x.r2.x * y.r0.y + x.r2.y * y.r1.y + x.r2.z * y.r2.y;
-  r.pos.y = p.x * y.r0.y + p.y * y.r1.y + p.z * y.r2.y + y.pos.y;
-  r.r0.z = x.r0.x * y.r0.z + x.r0.y * y.r1.z + x.r0.z * y.r2.z;
-  r.r1.z = x.r1.x * y.r0.z + x.r1.y * y.r1.z + x.r1.z * y.r2.z;
-  r.r2.z = x.r2.x * y.r0.z + x.r2.y * y.r1.z + x.r2.z * y.r2.z;
-  r.pos.z = p.x * y.r0.z + p.y * y.r1.z + p.z * y.r2.z + y.pos.z;
-}
+
 struct MatM : Mat {
   MatM& operator=(const Mat& o);        // 0x4010f0
 };
@@ -55,7 +52,7 @@ struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 struct HRef {
   volatile HandleEntry e;
-  __forceinline HRef(HandleEntry* p, const unsigned& h) {
+  __forceinline void Init(HandleEntry* p, const unsigned& h) {
     volatile HandleEntry* q = p;
     Obj* o = q->obj; unsigned t = q->tag;
     e.obj = o; unsigned hh = h; e.tag = t;
@@ -135,15 +132,16 @@ bool Biped::vf59(const Arg* arg)
     }
     if (b337) SetTarget(arg->c);
   }
-  Ctrl* ctrl = GetCtrl();
+  struct { HRef ref; Ctrl* ctrl; } ctx;
+  ctx.ctrl = GetCtrl();
   Matrix m1;
   Matrix m2;
-  HRef o(&g_HandleTable[handle & 0xffff], handle);
-  if (!o.IsValid()) return false;
+  ctx.ref.Init(&g_HandleTable[handle & 0xffff], handle);
+  if (!ctx.ref.IsValid()) return false;
   Slot1* p1 = ref1.Resolve();
   Node* p2 = ref2.Resolve();
   bool moved = false;
-  if (!o.Get()->tree->IsAncestorOf(g_root)) return false;
+  if (!ctx.ref.Get()->tree->IsAncestorOf(g_root)) return false;
   if (p1) {
     m1.Set(p1->m);
     ((Adept::Entity*)this)->vf25(&m1, 0);
@@ -155,15 +153,19 @@ bool Biped::vf59(const Arg* arg)
     base = m2;
     moved = true;
   }
-  if (state == 4 && ctrl && !ctrl->Busy() && b334 && ((!p1 && !p2) || b332)) {
+  if (state == 4 && ctx.ctrl && !ctx.ctrl->Busy() && b334 && ((!p1 && !p2) || b332)) {
     Matrix m;
     m.SetRotation(quat);
     Matrix t;
-    m.pos = offset; Mul(t, m, local);
+    const float y = offset.y;
+    const float x = offset.x;
+    m[3][1] = y;
+    m[3][0] = x;
+    m[3][2] = offset.z;
+    Mul(t, m, local);
     Mul(m, t, base);
     ((Adept::Entity*)this)->vf25(&m, 0);
-    flags |= 4;
-    return true;
+    moved = true;
   }
   if (moved) {
     flags |= 4;

@@ -1,22 +1,23 @@
-// STATUS: 45.3% partial (COMPILER 1310; was 35.9% with VS2005)
-// COMPILER: 1310
-struct SettingsObj {
+// STATUS: MATCH
+// List count callback for the same data as Menu_ResolveItemData (00439010).
+struct MenuData {
   char pad_0[0x214];
-  unsigned v214;
+  int count;
   char pad_218[0x280 - 0x218];
-  char flag280;
+  bool active;
+
+  int Count() const { return !active ? 0 : count; }
 };
-extern SettingsObj* g_settingsObj;
+extern MenuData* g_menuData;
+
+struct CountReq {
+  int kind;
+  int count;
+};
 
 // FUNCTION: 004390a0
-unsigned __stdcall Settings_ReadOptionalValue(char* p1, unsigned* p2) {
-  SettingsObj* s = g_settingsObj;
-  if (s->flag280 == 0) {
-    *(unsigned*)(p1 + 4) = 0;
-    *p2 = 1;
-    return 0;
-  }
-  *(unsigned*)(p1 + 4) = s->v214;
-  *p2 = 1;
+int __stdcall Settings_ReadOptionalValue(CountReq* req, int* handled) {
+  req->count = g_menuData->Count();
+  *handled = 1;
   return 0;
 }
