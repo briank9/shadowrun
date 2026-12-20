@@ -1,0 +1,1 @@
+00a5c320	32.8	649	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	24.3% -> 32.8%: Havok flags and cached TimerEntry* r = s->cur; s->cur = r + 1;

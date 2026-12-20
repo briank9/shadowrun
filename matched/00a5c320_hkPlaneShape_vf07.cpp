@@ -1,5 +1,5 @@
-// STATUS: 24.3% partial plane raycast with dllimport TlsGetValue + rdtsc
-// FLAGS: /O2 /Gy
+// STATUS: 32.8% (24.3% -> 32.8%) Havok flags and cached TimerEntry* r = s->cur; s->cur = r + 1;.
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 #include <cmath>
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
@@ -56,12 +56,13 @@ struct hkPlaneShape {
 // FUNCTION: 00a5c320
 hkBool __thiscall hkPlaneShape::vf07(const hkShapeRayCastInput& input, hkShapeRayCastOutput& output) const {
     TimerStream* s = (TimerStream*)TlsGetValue(g_tlsStream);
-    if (s->cur < s->end) {
-        s->cur->name = "TtrcPlane";
+    TimerEntry* r = s->cur;
+    if (r < s->end) {
+        r->name = "TtrcPlane";
         _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
-        s->cur->time = t;
-        s->cur++;
+        r->time = t;
+        s->cur = r + 1;
     }
 
     float d0 = m_plane.y * input.m_from.y + input.m_from.x * m_plane.x + m_plane.z * input.m_from.z + m_plane.w;
@@ -84,24 +85,26 @@ hkBool __thiscall hkPlaneShape::vf07(const hkShapeRayCastInput& input, hkShapeRa
             output.m_shapeKeys[idx] = -1;
             hit.m_bool = 1;
             TimerStream* s2 = (TimerStream*)TlsGetValue(g_tlsStream);
-            if (s2->cur < s2->end) {
-                s2->cur->name = "E";
+            TimerEntry* r2 = s2->cur;
+            if (r2 < s2->end) {
+                r2->name = "E";
                 _ReadWriteBarrier();
                 volatile unsigned int t = (unsigned int)__rdtsc();
-                s2->cur->time = t;
-                s2->cur++;
+                r2->time = t;
+                s2->cur = r2 + 1;
             }
             return hit;
         }
     }
     hit.m_bool = 0;
     TimerStream* s3 = (TimerStream*)TlsGetValue(g_tlsStream);
-    if (s3->cur < s3->end) {
-        s3->cur->name = "E";
+    TimerEntry* r3 = s3->cur;
+    if (r3 < s3->end) {
+        r3->name = "E";
         _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
-        s3->cur->time = t;
-        s3->cur++;
+        r3->time = t;
+        s3->cur = r3 + 1;
     }
     return hit;
 }

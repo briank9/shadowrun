@@ -1,5 +1,5 @@
-// STATUS: 4.8% partial 4-wide packed vertex unpack loop
-// FLAGS: /O2 /Gy
+// STATUS: 53.1% (4.8% -> 53.1%) Havok flags, hoisted dst, complete 3-way transpose (vy.z <-> vz.y), and do { } while (--i != 0) loop.
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 
 __declspec(align(16)) struct hkVector4 {
     float x, y, z, w;
@@ -39,6 +39,7 @@ struct hkPackedConvexVerticesShapeReal {
 // FUNCTION: 00a5c9e0
 void __thiscall hkPackedConvexVerticesShapeReal::vf09(hkVector4* outVertices) const {
     float radius = m_radius;
+    hkVector4* dst = outVertices;
     float scaleX = m_scaleX * (1.0 / 255.0);
     int numQuads = (int)(((m_size & 0xc0ffffff) + 3) >> 2);
     float scaleY = m_scaleY * (1.0 / 255.0);
@@ -49,8 +50,7 @@ void __thiscall hkPackedConvexVerticesShapeReal::vf09(hkVector4* outVertices) co
 
     if (numQuads > 0) {
         const unsigned char* src = m_data;
-        hkVector4* dst = outVertices;
-        for (int i = 0; i < numQuads; ++i) {
+        int i = numQuads; do {
             hkVector4 vx, vy, vz;
             vx.x = (float)src[0];
             vx.y = (float)src[1];
@@ -84,14 +84,15 @@ void __thiscall hkPackedConvexVerticesShapeReal::vf09(hkVector4* outVertices) co
             float t;
             t = vx.y; vx.y = vy.x; vy.x = t;
             t = vx.z; vx.z = vz.x; vz.x = t;
+            t = vy.z; vy.z = vz.y; vz.y = t;
 
             dst[0].x = vx.x; dst[0].y = vx.y; dst[0].z = vx.z; dst[0].w = radius;
-            dst[1].x = vy.x; dst[1].y = vy.y; dst[1].z = vz.y; dst[1].w = radius;
-            dst[2].x = vz.x; dst[2].y = vy.z; dst[2].z = vz.z; dst[2].w = radius;
+            dst[1].x = vy.x; dst[1].y = vy.y; dst[1].z = vy.z; dst[1].w = radius;
+            dst[2].x = vz.x; dst[2].y = vz.y; dst[2].z = vz.z; dst[2].w = radius;
             dst[3].x = vx.w; dst[3].y = vy.w; dst[3].z = vz.w; dst[3].w = radius;
 
             src += 12;
             dst += 4;
-        }
+        } while (--i != 0);
     }
 }
