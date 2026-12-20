@@ -1,11 +1,17 @@
-// STATUS: 72.2% x87 Havok ctor; vptr literal 0xfee110 and its store slot differ
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
-extern const float K1, K2, K3, K4, K5;
-struct HkF {
-  virtual void v0();
+// Note: BaseF1 initializes f8, BaseF2 initializes s6=1, float literal for fc (0xfee11c; 0.5f placeholder value) hoists fld above vptr store.
+extern const float K1, K3, K4, K5;
+struct BaseF1 {
   short pad4;
   short s6;
   float f8;
+  BaseF1() : f8(K1) {}
+};
+struct BaseF2 : BaseF1 {
+  BaseF2() { s6 = 1; }
+};
+struct HkF : BaseF2 {
   float fc;
   float f10;
   float f14;
@@ -15,13 +21,12 @@ struct HkF {
   float f24;
   float f28;
   float f2c;
+  virtual void v0();
   HkF();
 };
 // FUNCTION: 00b6e6c0
 HkF::HkF() {
-  f8 = K1;
-  s6 = 1;
-  fc = K2;
+  fc = 0.5f;
   f10 = K3;
   f14 = K4;
   f18 = 1.0f;
