@@ -1,17 +1,4 @@
-// STATUS: 67.1% cdecl x87 12-float copy: cl loads src into eax, original loads it into ecx first
-// FLAGS: /O2 /Gy /EHsc
+// FLAGS: /O2 /Gy
+
 // FUNCTION: 00500350
-void Copy12_00500350(float* dst, const float* src) {
-    dst[0] = src[0];
-    dst[1] = src[1];
-    dst[2] = src[2];
-    dst[3] = src[3];
-    dst[4] = src[4];
-    dst[5] = src[5];
-    dst[6] = src[6];
-    dst[7] = src[7];
-    dst[8] = src[8];
-    dst[9] = src[9];
-    dst[10] = src[10];
-    dst[11] = src[11];
-}
+float* F(float* d, const float* s) { d[0] = s[0]; d[1] = s[1]; d[2] = s[2]; d[3] = s[3]; d[4] = s[4]; d[5] = s[5]; d[6] = s[6]; d[7] = s[7]; d[8] = s[8]; d[9] = s[9]; d[10] = s[10]; d[11] = s[11]; return d; }

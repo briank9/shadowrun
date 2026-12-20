@@ -1,22 +1,10 @@
+// COMPILER: 1310
 // FLAGS: /O2 /Gy
-extern int g_poolId;
-namespace AK { namespace MemoryMgr { int __cdecl Free(int poolId, void* p); } }
-struct Obj {
-    unsigned int cap;
-    void* begin;
-    void* end;
-    virtual ~Obj();
-    void Destroy();
-};
+extern int g_p;
+void Fr(int, void*);
+struct Arr { int c; void* b; void* e; void Term() { if (b) { e = b; Fr(g_p, b); b = 0; e = 0; c = 0; } } };
+struct O { virtual ~O(); Arr a; void D(); };
+template<class T> void Del(T* p) { if (p) delete p; Fr(g_p, p); }
+
 // FUNCTION: 009c5d00
-void Obj::Destroy() {
-    if (begin) {
-        end = begin;
-        AK::MemoryMgr::Free(g_poolId, begin);
-        begin = 0;
-        end = 0;
-        cap = 0;
-    }
-    delete this;
-    AK::MemoryMgr::Free(g_poolId, this);
-}
+void O::D() { a.Term(); Del(this); }

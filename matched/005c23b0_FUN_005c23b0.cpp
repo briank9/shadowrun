@@ -1,15 +1,8 @@
-// STATUS: copy of sister 0050b2e0, not yet MATCH
-struct Data { int values[8]; };
-struct Message {
-    virtual void Dispatch();
-    int a, b, c;
-    Message(int a, int b, int c) : a(a), b(b), c(c) {}
-};
-struct Receiver : Message {
-    virtual void Dispatch();
-    Data data;
-    Receiver(int, int, int, const Data&);
-};
+// FLAGS: /O2 /Gy /arch:SSE2
+struct P3 { int a, b, c; };
+struct D { P3 p; int d; float e; int f, g; D(const D& o) : p(o.p), d(o.d), e(o.e), f(o.f), g(o.g) {} };
+struct B { int a, b, c; B(int x, int y, int z) : a(x), b(y), c(z) {} };
+struct V { virtual void v(); };
+struct O : V, B { D d; O(int, int, int, const D&); };
 // FUNCTION: 005c23b0
-Receiver::Receiver(int a, int b, int c, const Data& d)
-    : Message(a, b, c), data(d) {}
+O::O(int x, int y, int z, const D& o) : B(x, y, z), d(o) {}
