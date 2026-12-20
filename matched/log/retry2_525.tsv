@@ -1,0 +1,4 @@
+00610f30	MATCH	100.0%	00610f30_Havok_Collidable_vf25.cpp	extern const float g_zero_f1b18c + inline ZeroVec() helper + vtbl->call13c (118/118B)
+007aa950	MATCH	100.0%	007aa950_sr_VTV_vf25.cpp	clone of 00610f30 (118/118B)
+008d1750	MATCH	100.0%	008d1750_sr_Projectile_vf25.cpp	clone of 00610f30 (118/118B)
+00b50f10	MATCH	100.0%	00b50f10_Havok_hk_00b50f10.cpp	reconstructed GetOrCreate with HkArr::pushBack inline method (118/118B)

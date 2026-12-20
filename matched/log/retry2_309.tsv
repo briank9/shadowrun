@@ -1,0 +1,5 @@
+00818070	PARTIAL	57.8%	00818070_FUN_00818070.cpp	unchanged partial (tested 6 variants including RTM and volatile stores, 128/128B)
+00658ec0	PARTIAL	57.6%	00658ec0_List_FindAndGetValue.cpp	unchanged partial (tested 3 variants, 59/53B)
+0099ba80	PARTIAL	57.6%	0099ba80_Wwise_Pool_AllocNode.cpp	unchanged partial (tested 3 variants, 99/99B)
+0099bb90	PARTIAL	57.6%	0099bb90_Wwise_Pool_AllocNode20.cpp	unchanged partial (tested 3 variants, 99/99B)
+009ac690	PARTIAL	57.6%	009ac690_Wwise_Pool_AllocNode12.cpp	unchanged partial (tested 3 variants, 99/99B)
