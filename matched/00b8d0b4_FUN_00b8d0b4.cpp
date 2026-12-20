@@ -1,4 +1,5 @@
-// STATUS: 21.8% T::Get(bool): float select then (unsigned)(__int64) / div; original is x87 st0 passed to call 0x9899f6 (helper not matched)
+// STATUS: 57.1% improved from 21.8% using /O2 /Gy (x87 fld instead of SSE2 movss)
+// FLAGS: /O2 /Gy
 struct T {
     char pad_0[0x88];
     unsigned div;
@@ -7,8 +8,8 @@ struct T {
     float fa0;
     unsigned Get(bool flag);
 };
+
 // FUNCTION: 00b8d0b4
 unsigned T::Get(bool flag) {
-    float x = flag ? f9c : fa0;
-    return (unsigned)(__int64)x / div;
+    return (unsigned)(__int64)(flag ? f9c : fa0) / div;
 }

@@ -1,0 +1,3 @@
+00b587b0	3.4	20	1	default	unchanged vs main 3.4%
+0046df80	100.0	20	1	/O2 /Gy	int zero=0; int n=size+8; s->GetSub(n,4)->Write(&zero,4)
+004b8580	100.0	20	1	/O2 /Gy	int zero=0; int n=owner+8; s->GetSub(n,4)->Write(&zero,4)

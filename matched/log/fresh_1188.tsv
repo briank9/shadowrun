@@ -1,0 +1,4 @@
+00a978a0	47.7	20	1	default	unchanged vs main 47.7%
+00662c00	47.6	20	1	default	unchanged vs main 47.6%
+006149c0	47.5	20	1	/O2 /Gy /EHsc /arch:SSE2	unchanged vs main 47.5%
+0095a390	47.4	20	1	default	unchanged vs main 47.4% (f_1c[off]|=v variants 7.1%-20.0%)
