@@ -1,10 +1,10 @@
-// STATUS: 4.2% partial
+// STATUS: 10.4% partial
 // FUNCTION: 0x00ab92e0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 
 #include <math.h>
 
-struct hkVec4 {
+struct __declspec(align(16)) hkVec4 {
     float x, y, z, w;
 };
 
@@ -44,9 +44,8 @@ float hkLinearParametricCurve::vf03(float t, const float* pos, float* outPt) {
     int afterNext = next + 1;
     float frac;
     while (true) {
-        float dx = pts[next].x - pts[idx].x;
-        float dy = pts[next].y - pts[idx].y;
-        float dz = pts[next].z - pts[idx].z;
+        hkVec4 d; d.x = pts[next].x - pts[idx].x; d.y = pts[next].y - pts[idx].y; d.z = pts[next].z - pts[idx].z; d.w = 0.0f;
+        float dx = d.x, dy = d.y, dz = d.z;
         float px = pos[0] - pts[idx].x;
         float py = pos[1] - pts[idx].y;
         float pz = pos[2] - pts[idx].z;
