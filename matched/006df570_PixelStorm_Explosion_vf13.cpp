@@ -1,4 +1,4 @@
-// STATUS: 60.9% Particle position and velocity. Matrix register scheduling and temporary vector spills differ (2348 vs 2344 bytes).
+// STATUS: 89.8% Same 2344 bytes. Stack layout, speed curve call setup and SSE2 scheduling of the source transform differ.
 int Rand_NextWord();
 extern float g_randScale;
 
@@ -28,11 +28,6 @@ struct Vec3 {
         result.z = z - p.z;
         return result;
     }
-    void AddScaled(const Vec3& p, float factor) {
-        x += p.x * factor;
-        y += p.y * factor;
-        z += p.z * factor;
-    }
 };
 
 struct Matrix {
@@ -52,9 +47,26 @@ struct Matrix {
         m[3][2] = other.m[3][2];
         return *this;
     }
-    __forceinline float operator()(int i, int j) const { return m[i][j]; }
+    __forceinline const float* operator[](int i) const { return m[i]; }
     const Vec3& Position() const { return *(const Vec3*)m[3]; }
 };
+
+__forceinline void Compose(Matrix& product, const Matrix& left, const Matrix& right) {
+    product.m[0][0] = left[0][0] * right.m[0][0] + left[0][1] * right.m[1][0] + left[0][2] * right.m[2][0];
+    product.m[1][0] = left[1][0] * right.m[0][0] + left[1][1] * right.m[1][0] + left[1][2] * right.m[2][0];
+    product.m[2][0] = left[2][0] * right.m[0][0] + left[2][1] * right.m[1][0] + left[2][2] * right.m[2][0];
+    product.m[3][0] = left[3][0] * right.m[0][0] + left[3][1] * right.m[1][0] + left[3][2] * right.m[2][0] + right.m[3][0];
+
+    product.m[0][1] = left[0][0] * right.m[0][1] + left[0][1] * right.m[1][1] + left[0][2] * right.m[2][1];
+    product.m[1][1] = left[1][0] * right.m[0][1] + left[1][1] * right.m[1][1] + left[1][2] * right.m[2][1];
+    product.m[2][1] = left[2][0] * right.m[0][1] + left[2][1] * right.m[1][1] + left[2][2] * right.m[2][1];
+    product.m[3][1] = left[3][0] * right.m[0][1] + left[3][1] * right.m[1][1] + left[3][2] * right.m[2][1] + right.m[3][1];
+
+    product.m[0][2] = left[0][0] * right.m[0][2] + left[0][1] * right.m[1][2] + left[0][2] * right.m[2][2];
+    product.m[1][2] = left[1][0] * right.m[0][2] + left[1][1] * right.m[1][2] + left[1][2] * right.m[2][2];
+    product.m[2][2] = left[2][0] * right.m[0][2] + left[2][1] * right.m[1][2] + left[2][2] * right.m[2][2];
+    product.m[3][2] = left[3][0] * right.m[0][2] + left[3][1] * right.m[1][2] + left[3][2] * right.m[2][2] + right.m[3][2];
+}
 
 struct Node {
     char pad0[0x90];
@@ -119,45 +131,35 @@ void Explosion::vf13(void* context, Params* params, Emitter* emitter,
     angles.radius = speed->Sample(params);
     const Matrix& right = emitter->node->transform;
     if (emitter->Test(2)) dt = 0.0f;
-    const Matrix& local = emitter->transform;
     __declspec(align(16)) Matrix left;
-    left = local;
+    left = emitter->transform;
     __declspec(align(16)) Matrix product;
-    product.m[0][0] = left(0, 0) * right.m[0][0] + left(0, 1) * right.m[1][0] + left(0, 2) * right.m[2][0];
-    product.m[1][0] = left(1, 0) * right.m[0][0] + left(1, 1) * right.m[1][0] + left(1, 2) * right.m[2][0];
-    product.m[2][0] = left(2, 0) * right.m[0][0] + left(2, 1) * right.m[1][0] + left(2, 2) * right.m[2][0];
-    product.m[3][0] = left(3, 0) * right.m[0][0] + left(3, 1) * right.m[1][0] + left(3, 2) * right.m[2][0] + right.m[3][0];
+    Compose(product, left, right);
 
-    product.m[0][1] = left(0, 0) * right.m[0][1] + left(0, 1) * right.m[1][1] + left(0, 2) * right.m[2][1];
-    product.m[1][1] = left(1, 0) * right.m[0][1] + left(1, 1) * right.m[1][1] + left(1, 2) * right.m[2][1];
-    product.m[2][1] = left(2, 0) * right.m[0][1] + left(2, 1) * right.m[1][1] + left(2, 2) * right.m[2][1];
-    product.m[3][1] = left(3, 0) * right.m[0][1] + left(3, 1) * right.m[1][1] + left(3, 2) * right.m[2][1] + right.m[3][1];
+    particle->position.x = offset.x * product.m[0][0] + offset.y * product.m[1][0] + offset.z * product.m[2][0] + product.m[3][0];
+    particle->position.y = offset.x * product.m[0][1] + offset.y * product.m[1][1] + offset.z * product.m[2][1] + product.m[3][1];
+    particle->position.z = offset.x * product.m[0][2] + offset.y * product.m[1][2] + offset.z * product.m[2][2] + product.m[3][2];
 
-    product.m[0][2] = left(0, 0) * right.m[0][2] + left(0, 1) * right.m[1][2] + left(0, 2) * right.m[2][2];
-    product.m[1][2] = left(1, 0) * right.m[0][2] + left(1, 1) * right.m[1][2] + left(1, 2) * right.m[2][2];
-    product.m[2][2] = left(2, 0) * right.m[0][2] + left(2, 1) * right.m[1][2] + left(2, 2) * right.m[2][2];
-    product.m[3][2] = left(3, 0) * right.m[0][2] + left(3, 1) * right.m[1][2] + left(3, 2) * right.m[2][2] + right.m[3][2];
-
-    Vec3 p;
-    p.x = offset.x * product.m[0][0] + offset.y * product.m[1][0] + offset.z * product.m[2][0] + product.m[3][0];
-    p.y = offset.x * product.m[0][1] + offset.y * product.m[1][1] + offset.z * product.m[2][1] + product.m[3][1];
-    p.z = offset.x * product.m[0][2] + offset.y * product.m[1][2] + offset.z * product.m[2][2] + product.m[3][2];
-    particle->position = p;
     const Vec3& origin = source->transform->Position();
     Vec3 transformed;
-    transformed.x = origin.x * right.m[0][0] + origin.y * right.m[1][0] + origin.z * right.m[2][0] + right.m[3][0];
-    transformed.y = origin.x * right.m[0][1] + origin.y * right.m[1][1] + origin.z * right.m[2][1] + right.m[3][1];
-    transformed.z = origin.x * right.m[0][2] + origin.y * right.m[1][2] + origin.z * right.m[2][2] + right.m[3][2];
+    transformed.x = origin.x * right[0][0] + origin.y * right[1][0] + origin.z * right[2][0] + right[3][0];
+    transformed.y = origin.x * right[0][1] + origin.y * right[1][1] + origin.z * right[2][1] + right[3][1];
+    transformed.z = origin.x * right[0][2] + origin.y * right[1][2] + origin.z * right[2][2] + right[3][2];
+
     Vec3 delta = right.Position() - source->position;
-    delta.x -= transformed.x;
-    delta.y -= transformed.y;
-    delta.z -= transformed.z;
-    particle->position.AddScaled(delta, dt);
+    delta = delta - transformed;
+    particle->position.x += delta.x * dt;
+    particle->position.y += delta.y * dt;
+    particle->position.z += delta.z * dt;
 
     offset.Set(angles);
-    particle->velocity.x = offset.x * product.m[0][0] + offset.y * product.m[1][0] + offset.z * product.m[2][0];
-    particle->velocity.y = offset.x * product.m[0][1] + offset.y * product.m[1][1] + offset.z * product.m[2][1];
-    particle->velocity.z = offset.x * product.m[0][2] + offset.y * product.m[1][2] + offset.z * product.m[2][2];
-    particle->position.AddScaled(particle->velocity, source->scale * dt);
+    Vec3& velocity = particle->velocity;
+    velocity.x = offset.x * product.m[0][0] + offset.y * product.m[1][0] + offset.z * product.m[2][0];
+    velocity.y = offset.x * product.m[0][1] + offset.y * product.m[1][1] + offset.z * product.m[2][1];
+    velocity.z = offset.x * product.m[0][2] + offset.y * product.m[1][2] + offset.z * product.m[2][2];
+    float scale = source->scale * dt;
+    particle->position.x += velocity.x * scale;
+    particle->position.y += particle->velocity.y * scale;
+    particle->position.z += particle->velocity.z * scale;
 }
 }
