@@ -1,0 +1,1 @@
+006b2ba0	94.7	545	13	default	improved from 44.8%: by-value particle count with reload on the unwrapped path and a world accessor restore 2145 bytes. Stack packing and XMM roles still differ. Seven grouped compiles, six checks.

@@ -1,0 +1,3 @@
+00727a90	98.1	365	20	/O2 /Gy /EHsc /arch:SSE2	improved from 49.5%: 8 checks + 12 batch compiles (1 failed). Used noinline frame helper, double x in normalization, explicit position and radius reference. Call setup and registers differ.
+0073bdd0	100.0	58	5	/O2 /Gy /EHsc /arch:SSE2	improved from 49.3%: 0x50 Moniker, case 0x21 before 0x13, named LocalUser pointer. 3 checks + 2 batch compiles (38 variants).
+008e8610	100.0	256	16	/O2 /Gy /EHsc /arch:SSE2	improved from 49.3%: explicit count refresh and key reference restored null checks. Real noinline Assign + Release restored stack reuse. 6 checks + 10 batch compiles (1 failed).

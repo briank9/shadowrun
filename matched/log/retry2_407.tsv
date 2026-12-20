@@ -1,0 +1,1 @@
+00969100	97.6	592	28	/O2 /Gy /EHsc /arch:SSE2	improved from 28.6%: indexed matrix rows, separate y/x translations, grouped handle/controller locals and one moved test restored the 2126-byte layout. SSE2 ordering still differs.
