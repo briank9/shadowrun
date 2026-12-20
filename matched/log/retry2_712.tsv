@@ -1,0 +1,3 @@
+00809870	MATCH 100.0%	70.6% -> 100.0% MATCH (fixed StateObj padding offsets + literal floats 0.8f, 2000.0f, -10.0f; 119/119B)
+00939500	PARTIAL 84.5%	46.6% -> 84.5% (added vt0/vt10 stores, fixed offsets 0x58/0x5c/0x14, moved g_objCounter update after f5c; 116/116B)
+00619fd0	PARTIAL 72.6%	24.8% -> 72.6% (added missing m_4=0, m_8=0, Mem_FreeOrRelease(b, DAT_011e86d8), g_inner_fb0=0; 112/113B)

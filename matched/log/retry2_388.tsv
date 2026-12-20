@@ -1,0 +1,5 @@
+009979d0	PARTIAL 33.6%	33.6% unchanged (tested 3 variants incl. Havok flags, /O1 /Gy; kept on main)
+00998b20	PARTIAL 33.6%	33.6% unchanged (tested 3 variants, clone of 009979d0; kept on main)
+0099c270	PARTIAL 33.6%	33.6% unchanged (tested 3 variants incl. if/else g_head/g_tail, Havok flags, /O1 /Gy; kept on main)
+0099db30	PARTIAL 33.6%	33.6% unchanged (tested 3 variants, clone of 009979d0; kept on main)
+009b2330	PARTIAL 33.6%	33.6% unchanged (tested 3 variants, clone of 009979d0; kept on main)
