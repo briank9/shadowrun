@@ -1,0 +1,1 @@
+00a7c9e0	99.1	503	24	/O2 /Gy	improved from 1.6%: restored sphere/box closest point calculation, contact event, virtual collector call and timing. 1136/1136 B, only stack offsets differ. Includes 13 grouped builds and original C2733 failure.

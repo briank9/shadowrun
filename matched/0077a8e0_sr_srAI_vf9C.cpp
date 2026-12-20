@@ -1,4 +1,4 @@
-// STATUS: 57.1% structure/frame/EH/slots match; this in ebp vs edi (out param edi vs ebp) register swap and the resulting temp-register rotation (Claim arg temps, vcall vptr/slot regs, extra xor edi for the handle hi compare)
+// STATUS: MATCH
 #include <math.h>
 struct Vec3 {
   float x, y, z;
@@ -56,7 +56,12 @@ struct CacheIter {
 };
 struct Entry { char pad_0[0x60]; unsigned handle; char pad_64[0xa0 - 0x64]; unsigned short fa0; unsigned short Count() const { return fa0; }; };
 
-struct World { char pad_0[0x19c]; char cache[0x3c0 - 0x19c]; Claimer** cl; };
+struct World {
+  char pad_0[0x19c];
+  char cache[0x3c0 - 0x19c];
+  Claimer** cl;
+  Claimer*& GetClaimer() { return *cl; }
+};
 extern World* g_world;                             // 0x1279d80
 
 struct Target {
@@ -94,10 +99,12 @@ struct srAI {
   V16(v0) V16(v1) V16(v2) V16(v3) V16(v4) V16(v5) V16(v6)
   virtual void v112(); virtual void v113(); virtual void v114();
   virtual Frame* GetFrame();                       // 0x1cc
+  const Vec3& GetPosition() { return GetFrame()->position; }
 #undef V16
 #undef V4
   char pad_4[0x1d8 - 4];
   Config* cfg;
+  Config* GetConfig() const { return cfg; }
   void vf9C(PIVec* out);
 };
 
@@ -112,15 +119,15 @@ void srAI::vf9C(PIVec* out)
       Vec3 pos(o->pos);
       pos.y += 0.5;
       Loc l;
-      Claimer* c = *g_world->cl;
+      Claimer* c = g_world->GetClaimer();
       c->Claim(&pos, 0, &l, 1, 1);
-      if (Dist_WeightedSquared(&l.pos, &GetFrame()->position) < 900.0) {
+      if (Dist_WeightedSquared(&l.pos, &GetPosition()) < 900.0) {
         Color c1;
         c1.Set(0xfe);
         float r = o->radius;
         gaia::AIMap_PositionInfo p1(l.pos, r, -2);
         out->PushBack(p1);
-        Config* cf = cfg;
+        Config* cf = GetConfig();
         if (cf->b1e8) {
           Color c2;
           c2.Set(0xfe);
@@ -131,14 +138,14 @@ void srAI::vf9C(PIVec* out)
     }
     it.Release();
   }
-  if (cfg->b31f) {
+  if (GetConfig()->b31f) {
     HList* t = g_targets;
     unsigned* p = t->first;
     unsigned* end = t->last;
     while (p != end) {
       Target* o = ResolveMid(&g_HandleTable[*p & 0xffff], *p);
       Loc l;
-      Claimer* c = *g_world->cl;
+      Claimer* c = g_world->GetClaimer();
       c->Claim(&o->GetPos(), 0, &l, 1, 1);
       Color c3;
       c3.Set(0xfe);
