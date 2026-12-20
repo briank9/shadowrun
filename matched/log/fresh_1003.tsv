@@ -1,0 +1,3 @@
+007c49f0	80.1	80.1	unchanged	skipped after inspecting: 352B register allocation diffs
+0050d340	80.0	80.0	unchanged	switch without goto regressed to 14.5% vs baseline 80.0%
+006a0190	80.0	100.0	MATCH	extern char g_10f5a08[] / g_10ff900[] fixes relocation rows

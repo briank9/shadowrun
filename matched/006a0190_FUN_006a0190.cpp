@@ -1,12 +1,14 @@
-// STATUS: 80.0% (tail-call to the member on the returned block: the immediates/relocation rows differ)
+// STATUS: MATCH (extern char g_10f5a08[] / g_10ff900[] relocations)
 // Thiscall: asks a helper (five cdecl args, the first read from +0x25c) for a block, then tail-calls a member on it at +0xfb8.
 struct Sub { void Method(); };
 struct Host { char pad[0x25c]; int handle; void Go(); };
-char* __cdecl FUN_00989846(int h, int a, int b, int c, int d);
+extern char g_10f5a08[];
+extern char g_10ff900[];
+char* __cdecl FUN_00989846(int h, int a, void* b, void* c, int d);
 
 // FUNCTION: 006a0190
 void Host::Go()
 {
-    char* r = FUN_00989846(handle, 0, 0x10f5a08, 0x10ff900, 0);
+    char* r = FUN_00989846(handle, 0, g_10f5a08, g_10ff900, 0);
     ((Sub*)(r + 0xfb8))->Method();
 }

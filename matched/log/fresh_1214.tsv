@@ -1,0 +1,3 @@
+00423760	41.2	41.2	unchanged	skipped after inspecting: 347B inlined SetView tail-merge reversal
+00471d30	41.2	100.0	MATCH	return (flag && first) ? true : false; emits mov al,1 / xor al,al
+00740f40	41.2	41.2	unchanged	6 variants tested (Pair/for/while/ptr/O1) <= 39.7% vs baseline 41.2%
