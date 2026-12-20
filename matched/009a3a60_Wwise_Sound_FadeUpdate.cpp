@@ -1,6 +1,6 @@
 // STATUS: 6.5% (246/260B; exact instruction sequence, AutoLock keeps pCS in ebp instead of ebx+spill)
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O1 /Gy
 // FUNCTION: 0x009a3a60
 
 typedef void* LPCRITICAL_SECTION;
