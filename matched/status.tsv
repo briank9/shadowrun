@@ -1282,7 +1282,7 @@ matched/00415230_FUN_00415230.cpp	0d4e54185bf9	00415230	FUN_00415230	100.0	33
 matched/00415260_sr_XUIAlertCommand_ctor_dtor.cpp	7e0191d8be5d	00415260	sr::XUIAlertCommand::ctor_dtor	100.0	169
 matched/00415310_w_InterlockedIncrement.cpp	c964ef16d292	00415310	w_InterlockedIncrement	100.0	40
 matched/00415340_XUICommand_Dtor.cpp	c170869fc9c4	00415340	XUICommand_Dtor	100.0	50
-matched/00415380_FUN_00415380.cpp	9f68f8431086	00415380	FUN_00415380	73.6	53
+matched/00415380_FUN_00415380.cpp	1d75359b3ac6	00415380	FUN_00415380	100.0	53
 matched/004153c0_FUN_004153c0.cpp	27ab9a32f221	004153c0	FUN_004153c0	100.0	9
 matched/004153d0_StrRef_Release.cpp	3cb8452fd9b3	004153d0	StrRef_Release	100.0	42
 matched/00415400_Class_InitVectorMembers.cpp	8d037ac04315	00415400	Class_InitVectorMembers	100.0	125
@@ -9939,7 +9939,7 @@ matched/004ee720_FUN_004ee720.cpp	1869e940fce8	004ee720	FUN_004ee720	100.0	80
 matched/004ee770_FUN_004ee770.cpp	46df80e5221c	004ee770	FUN_004ee770	100.0	28
 matched/004ee790_Obj_DeleteWithCleanup.cpp	0a76ac144413	004ee790	Obj_DeleteWithCleanup	100.0	32
 matched/004ee7b0_FUN_004ee7b0.cpp	19e9c9840153	004ee7b0	FUN_004ee7b0	100.0	5
-matched/004ee7c0_Node_Create3Fields_004ee7c0.cpp	333f3e054e16	004ee7c0	Node_Create3Fields_004ee7c0	67.9	53
+matched/004ee7c0_Node_Create3Fields_004ee7c0.cpp	7ec3ea399446	004ee7c0	Node_Create3Fields_004ee7c0	100.0	53
 matched/004ee800_FUN_004ee800.cpp	e7455805ef0f	004ee800	FUN_004ee800	100.0	16
 matched/004ee810_Obj_InitFromFactory.cpp	001c693cda21	004ee810	Obj_InitFromFactory	100.0	22
 matched/004ee830_Class_DeletingDtorB.cpp	fda8e53f17a9	004ee830	Class_DeletingDtorB	100.0	32
@@ -31565,7 +31565,7 @@ matched/00786bc0_Lookup_FindInGlobalTable.cpp	a204ab5410e0	00786bc0	Lookup_FindI
 matched/00786c10_sr_srApplication_vf30.cpp	a123e957081e	00786c10	sr::srApplication::vf30	100.0	229
 matched/00786d00_Shell_UnloadMpState.cpp	46fe0c83ba09	00786d00	Shell_UnloadMpState	100.0	346
 matched/00786e60_FUN_00786e60.cpp	f1c690d7905d	00786e60	FUN_00786e60	100.0	27
-matched/00786e80_FUN_00786e80.cpp	5ee181c81623	00786e80	FUN_00786e80	77.2	57
+matched/00786e80_FUN_00786e80.cpp	d7506a1f3d4f	00786e80	FUN_00786e80	100.0	57
 matched/00786ec0_Netlib_DyconetConnectionIdentifier_ctor_dtor.cpp	5ff2a257a2b2	00786ec0	Netlib::DyconetConnectionIdentifier::ctor_dtor	100.0	249
 matched/00786fc0_Cfg_ComputeLimitAndApply.cpp	2cbb55471793	00786fc0	Cfg_ComputeLimitAndApply	75.0	468
 matched/007871a0_sr_srApplication_vf2B.cpp	5b19a55cae9c	007871a0	sr::srApplication::vf2B	100.0	324
@@ -42664,7 +42664,7 @@ matched/008cf630_Ctrl_SetModeAndNotify.cpp	667a32cbd81f	008cf630	Ctrl_SetModeAnd
 matched/008cf690_Class_SetCachedPose.cpp	0c0c885a55f3	008cf690	Class_SetCachedPose	100.0	76
 matched/008cf6e0_Anim_SetParamsAndFlag.cpp	985a12253c13	008cf6e0	Anim_SetParamsAndFlag	100.0	69
 matched/008cf730_Class_SetVec3Flagged.cpp	98ad47a052e8	008cf730	Class_SetVec3Flagged	100.0	40
-matched/008cf760_sr_OrderFormProjectile_vf04.cpp	a52a99b58825	008cf760	sr::OrderFormProjectile::vf04	92.6	54
+matched/008cf760_sr_OrderFormProjectile_vf04.cpp	ddcdf7226125	008cf760	sr::OrderFormProjectile::vf04	100.0	54
 matched/008cf7a0_FUN_008cf7a0.cpp	1f018a3abfc5	008cf7a0	FUN_008cf7a0	100.0	33
 matched/008cf7d0_FUN_008cf7d0.cpp	f4b507413ef6	008cf7d0	FUN_008cf7d0	100.0	77
 matched/008cf820_sr_Projectile_vf05.cpp	f75b4a790bf8	008cf820	sr::Projectile::vf05	100.0	16
@@ -49817,7 +49817,7 @@ matched/009c89c0_Wwise_FUN_009c89c0.cpp	d2f1eba40808	009c89c0	Wwise_FUN_009c89c0
 matched/009c89f0_Wwise_Obj_DtorOptionalFree.cpp	18abe91ff0ef	009c89f0	Wwise::Obj_DtorOptionalFree	100.0	41
 matched/009c8a20_Wwise_FUN_009c8a20.cpp	130e5c119e6b	009c8a20	Wwise_FUN_009c8a20	100.0	24
 matched/009c8a40_Wwise_Dtor_ResetVtblAndDeleteB.cpp	97a39bc31aaa	009c8a40	Wwise::Dtor_ResetVtblAndDeleteB	100.0	43
-matched/009c8a70_Wwise_Obj_InitDefaultsWithVtable.cpp	b8cba0872aa9	009c8a70	Wwise::Obj_InitDefaultsWithVtable	60.7	56
+matched/009c8a70_Wwise_Obj_InitDefaultsWithVtable.cpp	49a6941564ce	009c8a70	Wwise::Obj_InitDefaultsWithVtable	100.0	56
 matched/009c8ab0_Wwise_Dtor_CleanupVtableAndDelete.cpp	d7e220572fca	009c8ab0	Wwise::Dtor_CleanupVtableAndDelete	100.0	50
 matched/009c8af0_Wwise_FUN_009c8af0.cpp	da40bbe86233	009c8af0	Wwise_FUN_009c8af0	100.0	21
 matched/009c8b10_Wwise_FUN_009c8b10.cpp	bfca43ffe47d	009c8b10	Wwise_FUN_009c8b10	100.0	1
@@ -51736,7 +51736,7 @@ matched/00a51630_Havok_FUN_00a51630.cpp	e7499715210b	00a51630	Havok_FUN_00a51630
 matched/00a51660_Havok_hk_00a51660.cpp	8e4ebe61a4b6	00a51660	Havok::hk_00a51660	100.0	125
 matched/00a516e0_hkBaseObject_ctor_dtor.cpp	faea25f3b231	00a516e0	hkBaseObject::ctor_dtor	100.0	45
 matched/00a51710_Havok_FUN_00a51710.cpp	03d6cf0b81d7	00a51710	Havok_FUN_00a51710	3.4	474
-matched/00a518f0_hkBsdSocket_ctor.cpp	5339aec13d15	00a518f0	hkBsdSocket::ctor_dtor	64.8	54
+matched/00a518f0_hkBsdSocket_ctor.cpp	6a6cc0bb5be3	00a518f0	hkBsdSocket::ctor_dtor	100.0	54
 matched/00a51ad0_Havok_FUN_00a51ad0.cpp	f0a9fa5ca9d2	00a51ad0	Havok_FUN_00a51ad0	100.0	32
 matched/00a51af0_hkBsdSocket_vf00.cpp	dd3cb0de906a	00a51af0	hkBsdSocket::vf00	100.0	83
 matched/00a51b50_Pool_NextSlot.cpp	979a8e8e7782	00a51b50	Pool_NextSlot	100.0	45
@@ -52817,7 +52817,7 @@ matched/00a71850_hkConvexPieceShape_vf05.cpp	244e35daef09	00a71850	hkConvexPiece
 matched/00a71880_hkConvexPieceShape_vf0A.cpp	c845672f89b1	00a71880	hkConvexPieceShape::vf0A	100.0	32
 matched/00a718a0_hkConvexPieceShape_vf09.cpp	ecf5bb87336a	00a718a0	hkConvexPieceShape::vf09	3.1	74
 matched/00a718f0_hkConvexPieceShape_vf0C.cpp	a089a9e2b92e	00a718f0	hkConvexPieceShape::vf0C	26.9	160
-matched/00a71990_hkShapeContainer_ctor_dtor.cpp	ddcaf59ea6f0	00a71990	hkShapeContainer::ctor_dtor	65.4	52
+matched/00a71990_hkShapeContainer_ctor_dtor.cpp	7609a522a925	00a71990	hkShapeContainer::ctor_dtor	100.0	52
 matched/00a719d0_hkConvexPieceShape_vf06.cpp	18af4aa57bcf	00a719d0	hkConvexPieceShape::vf06	7.2	556
 matched/00a71c00_hkConvexPieceShape_vf0B.cpp	17bc78f3bab1	00a71c00	hkConvexPieceShape::vf0B	100.0	273
 matched/00a71d20_hkConvexPieceShape_vf07.cpp	b5c0da4ab4c6	00a71d20	hkConvexPieceShape::vf07	97.2	317
@@ -57992,7 +57992,7 @@ matched/00b49910_Havok_FUN_00b49910.cpp	68560ef6794b	00b49910	Havok_FUN_00b49910
 matched/00b49950_Havok_FUN_00b49950.cpp	ed608a77f1c6	00b49950	Havok_FUN_00b49950	100.0	4
 matched/00b49960_Havok_FUN_00b49960.cpp	19af5dfe5513	00b49960	Havok_FUN_00b49960	100.0	16
 matched/00b49970_Havok_FUN_00b49970.cpp	b1b89ce73519	00b49970	Havok_FUN_00b49970	100.0	52
-matched/00b499b0_Havok_FUN_00b499b0.cpp	31661dcc0fcb	00b499b0	Havok_FUN_00b499b0	70.9	55
+matched/00b499b0_Havok_FUN_00b499b0.cpp	0eec2c761aba	00b499b0	Havok_FUN_00b499b0	100.0	55
 matched/00b499f0_FUN_00b499f0.cpp	e9a2eb545632	00b499f0	FUN_00b499f0	100.0	140
 matched/00b49a80_FUN_00b49a80.cpp	1894ca6c89d0	00b49a80	FUN_00b49a80	79.3	111
 matched/00b49b00_Havok_FUN_00b49b00.cpp	9eb38b44bd9d	00b49b00	Havok_FUN_00b49b00	100.0	6
@@ -63392,7 +63392,7 @@ matched/00bcee10_DirectX_JoystickRepeatingSwitchBinding_vf05.cpp	83003bc11d38	00
 matched/00bcee70_DirectX_MouseAxisBinding_vf02.cpp	9461fc756685	00bcee70	DirectX::MouseAxisBinding::vf02	100.0	37
 matched/00bceea0_DirectX_MouseAxisBinding_vf01.cpp	24a9d7c49fb5	00bceea0	DirectX::MouseAxisBinding::vf01	100.0	39
 matched/00bceea0_MouseAxisBinding_vf01.cpp	b9b935a0195e	00bceea0	DirectX::MouseAxisBinding::vf01	100.0	39
-matched/00bceed0_DirectX_JoystickAxisBinding_vf02.cpp	15e2e8edc167	00bceed0	DirectX::JoystickAxisBinding::vf02	63.2	57
+matched/00bceed0_DirectX_JoystickAxisBinding_vf02.cpp	86ec087f24ed	00bceed0	DirectX::JoystickAxisBinding::vf02	100.0	57
 matched/00bcef10_DirectX_JoystickAxisBinding_vf01.cpp	45e245c8e4aa	00bcef10	DirectX::JoystickAxisBinding::vf01	100.0	61
 matched/00bcef50_DirectX_DeviceBinding_ctor_dtor.cpp	2a67ea6cb0ad	00bcef50	DirectX::DeviceBinding::ctor_dtor	100.0	94
 matched/00bcefb0_FUN_00bcefb0.cpp	9ecf7d11dd8d	00bcefb0	FUN_00bcefb0	100.0	72

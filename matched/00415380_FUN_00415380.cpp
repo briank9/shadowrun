@@ -1,33 +1,11 @@
-// STATUS: 73.6%
-// FLAGS: /O2 /Gy /EHsc /c /nologo
-extern char g_00f0afe0[];
-extern char g_00f0b568[];
-struct Ctor415380 {
-    void* vptr;             // +0x00
-    unsigned char b4;       // +0x04
-    char pad_5[0x48 - 5];
-    int i48;                // +0x48
-    int i4c;                // +0x4c
-    void* vptr50;           // +0x50
-    unsigned char b54;      // +0x54
-    char pad_55[0x98 - 0x55];
-    int i98;                // +0x98
-    int i9c;                // +0x9c
-    char pad_a0[4];
-    int ia4;                // +0xa4
-    Ctor415380();  // ctor form matches better than an Init() member (this stays in ecx)
-};
-
+// FLAGS: /O2 /Gy
+struct Ms { unsigned m; Ms() : m(0x80000000) {} };
+struct Value { int v; Ms m; Value() : v(0) {} };
+struct CB { bool ch; char pad[0x43]; Value v; CB() { ch = false; } };
+struct Cell : CB { Cell() {} virtual void v0(); };
+extern int g_next;
+struct Cell2 : CB { Cell2() {} virtual void v1(); };
+struct H { Cell2 e; int a0, a4; H() : a4(0) {} };
+struct O { virtual void v(); bool ch; char pad[0x43]; Value v48; H h; O(); };
 // FUNCTION: 00415380
-Ctor415380::Ctor415380() {
-    int z = 0;
-    vptr = (void*)g_00f0b568;
-    i98 = z;
-    i9c = (int)0x80000000;
-    b54 = (unsigned char)z;
-    vptr50 = (void*)g_00f0afe0;
-    ia4 = z;
-    i48 = z;
-    i4c = (int)0x80000000;
-    b4 = (unsigned char)z;
-}
+O::O() { v48.v = 0; v48.m.m = 0x80000000; ch = false; }
