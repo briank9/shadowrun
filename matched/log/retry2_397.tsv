@@ -1,0 +1,4 @@
+addr	variant	score	notes
+00502230	g6_0944_v1	25.8%	countdown inner loop while (remaining--) instead of upward for j loop (3803/3836B)
+00502230	g6_0945_v2	31.6%	plain float dot product in Box::Contains + declared eye before transform (3822/3836B, tied main 31.6%)
+00502230	g6_0946_v3	14.7%	v1+v2 combined plus passed eye to Distance and Contains in inner loop (3774/3836B)
