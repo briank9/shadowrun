@@ -1548,89 +1548,6 @@ retry2_329	006501c0	Netlib::TransferAuthorityResponseMessage::ctor_dtor	4053	PAR
 retry2_130	00aecba0	Havok::FUN_00aecba0	4100	Havok: see ref/havok-5.1; NOFILE; last note: large havok function skipped
 retry2_273	0066f4c0	Net_ReadTimingStateMsg	4119	PARTIAL 68.1% 0066f4c0_Net_ReadTimingStateMsg.cpp; last note: skipped large far function (4119B, CODEGEN insn 86%: run knobs.py first)
 retry2_131	00aedbb0	Havok::FUN_00aedbb0	4148	Havok: see ref/havok-5.1; NOFILE; last note: large havok function skipped
-retry2_132	00afcd60	Havok::Physics_TestObbSeparation	4151	Havok: see ref/havok-5.1; NOFILE; last note: deferred: large Havok function (4151B)
-retry2_306	005ed0f0	UI_DrawLabelBox	4161	PARTIAL 58.4% 005ed0f0_UI_DrawLabelBox.cpp; last note: skipped 58.4% 4161B (register & repeated map lookup diffs)
-retry2_463	006d1920	PixelStorm::TriTubeRenderer::vf14	4191	PARTIAL 17.6% 006d1920_PixelStorm_TriTubeRenderer_vf14.cpp; last note: large far function skipped
-retry2_351	00979dd0	Timer_AdvanceFloatFields	4240	PARTIAL 47.4% 00979dd0_Timer_AdvanceFloatFields.cpp; last note: large 4240B camera update SSE2; default/md 47.4%, o2 4.7%, fp 4.6%; no flag gain
-retry2_384	006654a0	Sprocket_ReaderWriterStart	4257	PARTIAL 35% 006654a0_Sprocket_ReaderWriterStart.cpp; last note: large 4257B Sprocket ReaderWriterStart; default/md 35.0%, o2 18.3%, fp 18.3%; no flag gain
-retry2_395	005e5ca0	Grid_ProcessAllCellsLoop	4262	PARTIAL 32.1% 005e5ca0_Grid_ProcessAllCellsLoop.cpp; last note: confirmed 32.1%; RTM/Ox 32.1, /O1 11.3, 1310 compile fail (noalias)
-retry2_133	00b12630	Havok::FUN_00b12630	4298	Havok: see ref/havok-5.1; NOFILE; last note: NOFILE 4298B Havok::FUN_00b12630; deferred large Havok
-retry2_284	0088f550	sr::Weapon::vf01	4344	PARTIAL 65.2% 0088f550_sr_Weapon_vf01.cpp; last note: RTM 65.1%, /Ox 65.2%, /fp:fast 65.2%, /Oy- 11.8%, /O1 11.4%; kept baseline
-retry2_134	00b038d0	Havok::Math_AbsValue	4459	Havok: see ref/havok-5.1; NOFILE; last note: NOFILE 4459B Havok::Math_AbsValue; deferred large Havok
-retry2_135	00af0870	Havok::FUN_00af0870	4472	Havok: see ref/havok-5.1; NOFILE; last note: NOFILE 4472B Havok::FUN_00af0870; large Havok skipped
-retry2_476	00732e60	Obj_InitDefaultTables	4474	PARTIAL 14.1% 00732e60_Obj_InitDefaultTables.cpp; last note: RTM 14.1%, /Ox 14.1%, /fp:fast 10.0%, /O1 7.9%, /Oy- 6.4%; kept baseline
-retry2_251	006d8f70	Mat_TransformBoxCorners	4500	PARTIAL 75.1% 006d8f70_Mat_TransformBoxCorners.cpp; last note: Parent matrix products differ in SSE register allocation and scheduling. Correct length and final 2691 bytes. 
-retry2_136	009e52f0	Wwise::Mix_BlendFloatArrays	4588	Wwise: COMPILER 1310; NOFILE; last note: NOFILE 4588B Wwise::Mix_BlendFloatArrays; SSE float array mixer
-retry2_137	00b2eb10	Havok::FUN_00b2eb10	4598	Havok: see ref/havok-5.1; NOFILE; last note: large Havok function (4598B); no existing cpp source
-retry2_278	007c1570	sr::FlyGhost::vf00	4617	PARTIAL 67.7% 007c1570_sr_FlyGhost_vf00.cpp; last note: FlyGhost free flight and orbit, stack slots and SSE2 matrix scheduling (4605 vs 4617 bytes)
-retry2_138	00aea4c0	Havok::FUN_00aea4c0	4636	Havok: see ref/havok-5.1; NOFILE; last note: large Havok function (4636B); no existing cpp source
-retry2_139	00b0d7c0	Havok::FUN_00b0d7c0	4638	Havok: see ref/havok-5.1; NOFILE; last note: real size >179 (TSV 60); large float switch fn, not attempted
-retry2_807	006a7550	Math_TransformVecBlock	4708	SKIPPED earlier today, main has 99.2%; try the fixes in LESSONS_NEW.md
-retry2_440	00896190	Calc_LargeFloatPipeline	4710	PARTIAL 22.5% 00896190_Calc_LargeFloatPipeline.cpp; last note: 4715 vs 4710 bytes. Stack slot assignments and SSE2 vector scheduling shift raycast and transform blocks.
-retry2_140	00b15a80	Havok::FUN_00b15a80	4776	Havok: see ref/havok-5.1; NOFILE; last note: NOFILE 4776B Havok::FUN_00b15a80; deferred large Havok
-retry2_808	00875820	sr::Grapple::vf16	4785	SKIPPED earlier today, main has 99.3%; try the fixes in LESSONS_NEW.md
-retry2_141	00afb2e0	Havok::FUN_00afb2e0	4900	Havok: see ref/havok-5.1; NOFILE; last note: NOFILE 4900B Havok::FUN_00afb2e0; skipped MISSING Havok
-retry2_402	007b97d0	sr::Biped::vf2C	4968	PARTIAL 29.8% 007b97d0_sr_Biped_vf2C.cpp; last note: large Biped vf2C (4968B); SP1 29.8%, RTM 29.8%, def 7.7%; no improvement
-retry2_235	0056e4c0	Elemental::LightShaftElement::vf1D	4993	PARTIAL 81.5% 0056e4c0_Elemental_LightShaftElement_vf1D.cpp; last note: Exact size, SSE2 operand order and register allocation in matrix products, stack offsets and cleanup differ
-retry2_258	0064b600	Session_UpdateRecoveryState	5021	PARTIAL 73.8% 0064b600_Session_UpdateRecoveryState.cpp; last note: baseline SP1 73.8%; RTM 73.8%, /Ox 73.8%, /fp:fast 73.8%, 1310 13.8%, /O1 12.3%
-retry2_693	00624010	hkClosestCdPointCollector::ctor_dtor	5062	PLACEHOLDER 0.0% handed in, never translated; start from the disassembly
-retry2_694	007c6250	Havok::hk_007c6250	5075	PLACEHOLDER 0.0% handed in, never translated; start from the disassembly
-retry2_142	009e64e0	Wwise::Filter_ProcessDelayLines	5187	Wwise: COMPILER 1310; NOFILE; last note: large Wwise Filter_ProcessDelayLines (5187B); no existing cpp source
-retry2_478	0086c630	sr::Strangle::vf2F	5293	PARTIAL 13.7% 0086c630_sr_Strangle_vf2F.cpp; last note: 0x414 frame and both loops recovered, this/slot registers and SSE2 scheduling differ throughout (5346 vs 5293)
-retry2_143	00b07ea0	Havok::FUN_00b07ea0	5297	Havok: see ref/havok-5.1; NOFILE; last note: skipped MISSING Havok 5297B
-retry2_503	00aeb6e0	Havok::FUN_00aeb6e0	5304	Havok: see ref/havok-5.1; PARTIAL 5.2% 00aeb6e0_Havok_FUN_00aeb6e0.cpp; last note: new partial: MOPP frustum-culled opcode decoder (5108/5304B); shared 0x26..0x2b bounds check tail saved 888B (
-retry2_695	00a8beb0	hkBvTreeAgent::vf05	5323	PLACEHOLDER 0.0% handed in, never translated; start from the disassembly
-retry2_323	0090f600	Collision_TestSweep	5348	PARTIAL 53.1% 0090f600_Collision_TestSweep.cpp; last note: HUDBinding sector draw, real size 5348 (TSV 5322). Stack offsets, text measurement and icon layout differ.
-retry2_432	009719f0	sr::Biped::vf8B	5425	PARTIAL 23.9% 009719f0_sr_Biped_vf8B.cpp; last note: Node handles, inverse root and attachment arrays. Matrix spills, array resizing and allocator inlining differ.
-retry2_144	00bf3cb0	Havok::Solver_ComputeRowJacobian	5482	Havok: see ref/havok-5.1; NOFILE; last note: NOFILE 5482B Havok::Solver_ComputeRowJacobian; deferred large Havok
-retry2_461	0066df20	Net_UpdateTimedStep	5532	PARTIAL 18% 0066df20_Net_UpdateTimedStep.cpp; last note: Timeout, bandwidth modes and overflow. Reductions and heartbeat casts use unsigned conversions, but stack layo
-retry2_482	00508340	FUN_00508340	5602	PARTIAL 12.6% 00508340_FUN_00508340.cpp; last note: skipped 12.6
-retry2_484	008e00d0	sr::VTV::vf59	5813	PARTIAL 12.4% 008e00d0_sr_VTV_vf59.cpp; last note: prior 12.4; deferred large func (5813B)
-retry2_696	00626b60	Havok::hk_00626b60	5829	PLACEHOLDER 0.2% handed in, never translated; start from the disassembly
-retry2_145	00b0eb80	Havok::FUN_00b0eb80	5854	Havok: see ref/havok-5.1; NOFILE; last note: deferred: large Havok function (5803B)
-retry2_403	0055aef0	Elemental::Snapshot::vf01	5885	PARTIAL 29.7% 0055aef0_Elemental_Snapshot_vf01.cpp; last note: prior 29.7; deferred large func (5816B)
-retry2_231	006cfed0	PixelStorm::SquareTubeRenderer::vf14	5900	PARTIAL 81.9% 006cfed0_PixelStorm_SquareTubeRenderer_vf14.cpp; last note: 5900 bytes. Both paths and all channel calls aligned. Projection scheduling, spill slots and register choices 
-retry2_146	00b09ac0	Havok::Havok_ComputeCollisionPair	5969	Havok: see ref/havok-5.1; NOFILE; last note: deferred: large Havok function (5899B)
-retry2_423	0096eca0	std::bad_alloc::ctor_dtor	6111	PARTIAL 25.6% 0096eca0_std_bad_alloc_ctor_dtor.cpp; last note: Real size 6111 (TSV 6013). Restored channel allocation and both state guards. Matrix spills and node loop diff
-retry2_301	00405aa0	FUN_00405aa0	6116	PARTIAL 59.3% 00405aa0_FUN_00405aa0.cpp; last note: Real size 6116 (TSV 6099). MainThread simPool +0x1c and simulation +0x38. Camera loop and stack slots differ.
-retry2_697	00a6ecb0	Havok::hk_00a6ecb0	6119	PLACEHOLDER 0.2% handed in, never translated; start from the disassembly
-retry2_367	006512c0	Netlib::DyconetConnection::vf06	6181	PARTIAL 42.4% 006512c0_Netlib_DyconetConnection_vf06.cpp; last note: Frame matches. Session timing, log guards and client iteration differ
-retry2_147	00bf06c0	Havok::Anim_EvaluateBoneTracks	6265	Havok: see ref/havok-5.1; NOFILE; last note: large Havok Anim_EvaluateBoneTracks (6265B); no existing cpp source
-retry2_237	004fb030	FUN_004fb030	6267	PARTIAL 81.1% 004fb030_FUN_004fb030.cpp; last note: 15-axis oriented-box separation, exact frame and length. SSE2 operand order and spills differ after inversion.
-retry2_433	004c4340	Mat4_MultiplyTransforms	6271	PARTIAL 23.6% 004c4340_Mat4_MultiplyTransforms.cpp; last note: Eight quaternion products and both vec4 loops, real size 6271 (TSV 6265). Spills and array registers differ.
-retry2_249	007ed500	sr::BipedModel::vf02	6388	PARTIAL 76.4% 007ed500_sr_BipedModel_vf02.cpp; last note: real size 6388 (TSV 6336), tree iterators, handle branches and loop padding differ
-retry2_409	008a7c80	FUN_008a7c80	6464	PARTIAL 28.4% 008a7c80_FUN_008a7c80.cpp; last note: eleven text arguments, two switches, register spills and temporary storage differ
-retry2_253	006d2cc0	PixelStorm::RibbonCrossRenderer::vf14	6493	PARTIAL 74.9% 006d2cc0_PixelStorm_RibbonCrossRenderer_vf14.cpp; last note: Projection register allocation, spill offsets and instruction order differ. Both vertex blocks aligned.
-retry2_148	00a07020	Wwise::Filter_ComputeBlockOffsets	6617	Wwise: COMPILER 1310; NOFILE; last note: skipped: 6.6KB+ Wwise::Filter_ComputeBlockOffsets
-retry2_149	00a08a00	Wwise::Filter_CountBlockBits	6900	Wwise: COMPILER 1310; NOFILE; last note: skipped: 6.9KB+ Wwise::Filter_CountBlockBits
-retry2_698	00c1f810	Havok::hk_00c1f810	7029	PLACEHOLDER 0.0% handed in, never translated; start from the disassembly
-retry2_150	00c18080	Havok::FUN_00c18080	7080	Havok: see ref/havok-5.1; NOFILE; last note: skipped MISSING Havok 6969B
-retry2_699	00c19c40	Havok::FUN_00c19c40	7084	PLACEHOLDER 0.0% handed in, never translated; start from the disassembly
-retry2_151	00b13700	Havok::FUN_00b13700	7170	Havok: see ref/havok-5.1; NOFILE; last note: deferred: large Havok function (7170B)
-retry2_152	00a0a500	Wwise::FUN_00a0a500	7281	Wwise: COMPILER 1310; NOFILE; last note: skipped: 7.2KB+ Wwise::FUN_00a0a500
-retry2_246	006cdf00	PixelStorm::PentaTubeRenderer::vf14	7311	PARTIAL 77.8% 006cdf00_PixelStorm_PentaTubeRenderer_vf14.cpp; last note: 7311B PixelStorm PentaTubeRenderer::vf14; SP1 77.8%, RTM 6.3%; no improvement
-retry2_336	006af7e0	PixelStorm::Component::vf1A	7401	PARTIAL 51.3% 006af7e0_PixelStorm_Component_vf1A.cpp; last note: 7416 vs 7401 bytes. Matrix spills, normalization and release-list reserve differ.
-retry2_153	00a0c180	Wwise::FUN_00a0c180	7534	Wwise: COMPILER 1310; NOFILE; last note: large Wwise FUN_00a0c180 (7534B); no existing cpp source
-retry2_700	008f7160	hkCdPointCollector::ctor_dtor	7959	PLACEHOLDER 0.0% handed in, never translated; start from the disassembly
-retry2_350	009553e0	sr::srAIEntity::vf01	8060	PARTIAL 47.5% 009553e0_sr_srAIEntity_vf01.cpp; last note: confirmed default SP1 /O2 /Gy /EHsc /arch:SSE2 /MD; RTM 47.5, /O1 9.2-9.5, /fp:fast 13.3, /Oy- 10.8, /Ox /Ob2 
-retry2_701	00b69fb0	hkVehicleInstance::vf02	8062	PLACEHOLDER 0.1% handed in, never translated; start from the disassembly
-retry2_154	009e7930	Wwise::Filter_ProcessBlocksA	8364	Wwise: COMPILER 1310; NOFILE; last note: NOFILE: 8364B Wwise::Filter_ProcessBlocksA; no existing .cpp
-retry2_155	00aff990	Havok::Havok_ProcessContactManifold	8404	Havok: see ref/havok-5.1; NOFILE; last note: NOFILE: 8404B Havok::Havok_ProcessContactManifold; no existing .cpp
-retry2_247	006cb9b0	PixelStorm::HexTubeRenderer::vf14	8660	PARTIAL 77.3% 006cb9b0_PixelStorm_HexTubeRenderer_vf14.cpp; last note: large PixelStorm HexTubeRenderer::vf14 (8660B); SP1 77.3%, RTM 77.3%, def 2.2%; no improvement
-retry2_156	009f8040	Wwise::Filter_ProcessBlocksRampA	8784	Wwise: COMPILER 1310; NOFILE; last note: large Wwise Filter_ProcessBlocksRampA (8784B); no existing cpp source
-retry2_809	004c1a00	FUN_004c1a00	9085	SKIPPED earlier today, main has 97.5%; try the fixes in LESSONS_NEW.md
-retry2_157	00a36189	FUN_00a36189	11497	NOFILE; last note: deferred large function (11497B)
-retry2_158	00a38e72	FUN_00a38e72	11497	NOFILE; last note: deferred large function (11497B)
-retry2_159	009e99e0	Wwise::Filter_ProcessBlocksB	11585	Wwise: COMPILER 1310; NOFILE; last note: NOFILE: 11585B Wwise::Filter_ProcessBlocksB; no existing .cpp
-retry2_160	009fa290	Wwise::Filter_ProcessBlocksRampB	12128	Wwise: COMPILER 1310; NOFILE; last note: NOFILE: 12128B Wwise::Filter_ProcessBlocksRampB; no existing .cpp
-retry2_161	00be6010	Havok::FUN_00be6010	16424	Havok: see ref/havok-5.1; NOFILE; last note: deferred: large Havok function (16294B)
-retry2_162	009ec730	Wwise::Math_TransformBlockFloat	16544	Wwise: COMPILER 1310; NOFILE; last note: skipped: 16544B unrolled SSE DSP mega-function
-retry2_163	009fd1f0	Wwise::FUN_009fd1f0	17112	Wwise: COMPILER 1310; NOFILE; last note: NOFILE: 17112B Wwise::FUN_009fd1f0; no existing .cpp
-retry2_164	009f07d0	Wwise::Geom_ComputeContactPoints	19419	Wwise: COMPILER 1310; NOFILE; last note: large Wwise Geom_ComputeContactPoints (19419B unrolled SSE DSP); no existing cpp source
-retry2_165	00a014d0	Wwise::FUN_00a014d0	20329	Wwise: COMPILER 1310; NOFILE; last note: large Wwise FUN_00a014d0 (20329B); no existing cpp source
-retry2_166	00c02460	Havok::Physics_BuildJacobianRow	22068	Havok: see ref/havok-5.1; NOFILE; last note: large Havok Physics_BuildJacobianRow (22068B); no existing cpp source
-retry2_167	00bfc200	Havok::Img_BlendPixelRows	25180	Havok: see ref/havok-5.1; NOFILE; last note: NOFILE: 25180B Havok::Img_BlendPixelRows; no existing .cpp
-retry2_168	00c11850	Havok_FUN_00c11850	25232	Havok: see ref/havok-5.1; NOFILE; last note: deferred large function (25232B)
 retry2_810	00bb31b6	Thunk_GlobalResetOnce	11	only 1 version(s) tried so far, main has 90.9%; rewrite the wrong parts from the disassembly, see LESSONS_NEW.md
 retry2_810	007aa870	FUN_007aa870	22	only 1 version(s) tried so far, main has 9.1%; rewrite the wrong parts from the disassembly, see LESSONS_NEW.md
 retry2_810	00bc8950	FUN_00bc8950	22	only 1 version(s) tried so far, main has 9.1%; rewrite the wrong parts from the disassembly, see LESSONS_NEW.md
@@ -2010,7 +1927,90 @@ retry2_1044	007bd890	sr::Biped::vf6F	3432	only 1 version(s) tried so far, main h
 retry2_1045	0079b530	sr::ControlsManager::vf12	3471	only 1 version(s) tried so far, main has 29.3%; rewrite the wrong parts from the disassembly, see LESSONS_NEW.md
 retry2_1046	004c0b20	FUN_004c0b20	3799	only 2 version(s) tried so far, main has 98.9%; rewrite the wrong parts from the disassembly, see LESSONS_NEW.md
 retry2_1047	00b5a910	Havok::hk_00b5a910	4124	only 1 version(s) tried so far, main has 0%; rewrite the wrong parts from the disassembly, see LESSONS_NEW.md
+retry2_132	00afcd60	Havok::Physics_TestObbSeparation	4151	Havok: see ref/havok-5.1; NOFILE; last note: deferred: large Havok function (4151B)
+retry2_306	005ed0f0	UI_DrawLabelBox	4161	PARTIAL 58.4% 005ed0f0_UI_DrawLabelBox.cpp; last note: skipped 58.4% 4161B (register & repeated map lookup diffs)
+retry2_463	006d1920	PixelStorm::TriTubeRenderer::vf14	4191	PARTIAL 17.6% 006d1920_PixelStorm_TriTubeRenderer_vf14.cpp; last note: large far function skipped
+retry2_351	00979dd0	Timer_AdvanceFloatFields	4240	PARTIAL 47.4% 00979dd0_Timer_AdvanceFloatFields.cpp; last note: large 4240B camera update SSE2; default/md 47.4%, o2 4.7%, fp 4.6%; no flag gain
+retry2_384	006654a0	Sprocket_ReaderWriterStart	4257	PARTIAL 35% 006654a0_Sprocket_ReaderWriterStart.cpp; last note: large 4257B Sprocket ReaderWriterStart; default/md 35.0%, o2 18.3%, fp 18.3%; no flag gain
+retry2_395	005e5ca0	Grid_ProcessAllCellsLoop	4262	PARTIAL 32.1% 005e5ca0_Grid_ProcessAllCellsLoop.cpp; last note: confirmed 32.1%; RTM/Ox 32.1, /O1 11.3, 1310 compile fail (noalias)
+retry2_133	00b12630	Havok::FUN_00b12630	4298	Havok: see ref/havok-5.1; NOFILE; last note: NOFILE 4298B Havok::FUN_00b12630; deferred large Havok
+retry2_284	0088f550	sr::Weapon::vf01	4344	PARTIAL 65.2% 0088f550_sr_Weapon_vf01.cpp; last note: RTM 65.1%, /Ox 65.2%, /fp:fast 65.2%, /Oy- 11.8%, /O1 11.4%; kept baseline
 retry2_1048	00969950	sr::Biped::vf37	4432	only 1 version(s) tried so far, main has 0.5%; rewrite the wrong parts from the disassembly, see LESSONS_NEW.md
+retry2_134	00b038d0	Havok::Math_AbsValue	4459	Havok: see ref/havok-5.1; NOFILE; last note: NOFILE 4459B Havok::Math_AbsValue; deferred large Havok
+retry2_135	00af0870	Havok::FUN_00af0870	4472	Havok: see ref/havok-5.1; NOFILE; last note: NOFILE 4472B Havok::FUN_00af0870; large Havok skipped
+retry2_476	00732e60	Obj_InitDefaultTables	4474	PARTIAL 14.1% 00732e60_Obj_InitDefaultTables.cpp; last note: RTM 14.1%, /Ox 14.1%, /fp:fast 10.0%, /O1 7.9%, /Oy- 6.4%; kept baseline
+retry2_251	006d8f70	Mat_TransformBoxCorners	4500	PARTIAL 75.1% 006d8f70_Mat_TransformBoxCorners.cpp; last note: Parent matrix products differ in SSE register allocation and scheduling. Correct length and final 2691 bytes. 
+retry2_136	009e52f0	Wwise::Mix_BlendFloatArrays	4588	Wwise: COMPILER 1310; NOFILE; last note: NOFILE 4588B Wwise::Mix_BlendFloatArrays; SSE float array mixer
+retry2_137	00b2eb10	Havok::FUN_00b2eb10	4598	Havok: see ref/havok-5.1; NOFILE; last note: large Havok function (4598B); no existing cpp source
+retry2_278	007c1570	sr::FlyGhost::vf00	4617	PARTIAL 67.7% 007c1570_sr_FlyGhost_vf00.cpp; last note: FlyGhost free flight and orbit, stack slots and SSE2 matrix scheduling (4605 vs 4617 bytes)
+retry2_138	00aea4c0	Havok::FUN_00aea4c0	4636	Havok: see ref/havok-5.1; NOFILE; last note: large Havok function (4636B); no existing cpp source
+retry2_139	00b0d7c0	Havok::FUN_00b0d7c0	4638	Havok: see ref/havok-5.1; NOFILE; last note: real size >179 (TSV 60); large float switch fn, not attempted
+retry2_807	006a7550	Math_TransformVecBlock	4708	SKIPPED earlier today, main has 99.2%; try the fixes in LESSONS_NEW.md
+retry2_440	00896190	Calc_LargeFloatPipeline	4710	PARTIAL 22.5% 00896190_Calc_LargeFloatPipeline.cpp; last note: 4715 vs 4710 bytes. Stack slot assignments and SSE2 vector scheduling shift raycast and transform blocks.
+retry2_140	00b15a80	Havok::FUN_00b15a80	4776	Havok: see ref/havok-5.1; NOFILE; last note: NOFILE 4776B Havok::FUN_00b15a80; deferred large Havok
+retry2_808	00875820	sr::Grapple::vf16	4785	SKIPPED earlier today, main has 99.3%; try the fixes in LESSONS_NEW.md
+retry2_141	00afb2e0	Havok::FUN_00afb2e0	4900	Havok: see ref/havok-5.1; NOFILE; last note: NOFILE 4900B Havok::FUN_00afb2e0; skipped MISSING Havok
 retry2_1049	008f55a0	Havok::hk_008f55a0	4964	only 1 version(s) tried so far, main has 0%; rewrite the wrong parts from the disassembly, see LESSONS_NEW.md
+retry2_402	007b97d0	sr::Biped::vf2C	4968	PARTIAL 29.8% 007b97d0_sr_Biped_vf2C.cpp; last note: large Biped vf2C (4968B); SP1 29.8%, RTM 29.8%, def 7.7%; no improvement
+retry2_235	0056e4c0	Elemental::LightShaftElement::vf1D	4993	PARTIAL 81.5% 0056e4c0_Elemental_LightShaftElement_vf1D.cpp; last note: Exact size, SSE2 operand order and register allocation in matrix products, stack offsets and cleanup differ
+retry2_258	0064b600	Session_UpdateRecoveryState	5021	PARTIAL 73.8% 0064b600_Session_UpdateRecoveryState.cpp; last note: baseline SP1 73.8%; RTM 73.8%, /Ox 73.8%, /fp:fast 73.8%, 1310 13.8%, /O1 12.3%
+retry2_693	00624010	hkClosestCdPointCollector::ctor_dtor	5062	PLACEHOLDER 0.0% handed in, never translated; start from the disassembly
+retry2_694	007c6250	Havok::hk_007c6250	5075	PLACEHOLDER 0.0% handed in, never translated; start from the disassembly
+retry2_142	009e64e0	Wwise::Filter_ProcessDelayLines	5187	Wwise: COMPILER 1310; NOFILE; last note: large Wwise Filter_ProcessDelayLines (5187B); no existing cpp source
+retry2_478	0086c630	sr::Strangle::vf2F	5293	PARTIAL 13.7% 0086c630_sr_Strangle_vf2F.cpp; last note: 0x414 frame and both loops recovered, this/slot registers and SSE2 scheduling differ throughout (5346 vs 5293)
+retry2_143	00b07ea0	Havok::FUN_00b07ea0	5297	Havok: see ref/havok-5.1; NOFILE; last note: skipped MISSING Havok 5297B
+retry2_503	00aeb6e0	Havok::FUN_00aeb6e0	5304	Havok: see ref/havok-5.1; PARTIAL 5.2% 00aeb6e0_Havok_FUN_00aeb6e0.cpp; last note: new partial: MOPP frustum-culled opcode decoder (5108/5304B); shared 0x26..0x2b bounds check tail saved 888B (
+retry2_695	00a8beb0	hkBvTreeAgent::vf05	5323	PLACEHOLDER 0.0% handed in, never translated; start from the disassembly
+retry2_323	0090f600	Collision_TestSweep	5348	PARTIAL 53.1% 0090f600_Collision_TestSweep.cpp; last note: HUDBinding sector draw, real size 5348 (TSV 5322). Stack offsets, text measurement and icon layout differ.
+retry2_432	009719f0	sr::Biped::vf8B	5425	PARTIAL 23.9% 009719f0_sr_Biped_vf8B.cpp; last note: Node handles, inverse root and attachment arrays. Matrix spills, array resizing and allocator inlining differ.
+retry2_144	00bf3cb0	Havok::Solver_ComputeRowJacobian	5482	Havok: see ref/havok-5.1; NOFILE; last note: NOFILE 5482B Havok::Solver_ComputeRowJacobian; deferred large Havok
+retry2_461	0066df20	Net_UpdateTimedStep	5532	PARTIAL 18% 0066df20_Net_UpdateTimedStep.cpp; last note: Timeout, bandwidth modes and overflow. Reductions and heartbeat casts use unsigned conversions, but stack layo
+retry2_482	00508340	FUN_00508340	5602	PARTIAL 12.6% 00508340_FUN_00508340.cpp; last note: skipped 12.6
+retry2_484	008e00d0	sr::VTV::vf59	5813	PARTIAL 12.4% 008e00d0_sr_VTV_vf59.cpp; last note: prior 12.4; deferred large func (5813B)
+retry2_696	00626b60	Havok::hk_00626b60	5829	PLACEHOLDER 0.2% handed in, never translated; start from the disassembly
+retry2_145	00b0eb80	Havok::FUN_00b0eb80	5854	Havok: see ref/havok-5.1; NOFILE; last note: deferred: large Havok function (5803B)
+retry2_403	0055aef0	Elemental::Snapshot::vf01	5885	PARTIAL 29.7% 0055aef0_Elemental_Snapshot_vf01.cpp; last note: prior 29.7; deferred large func (5816B)
+retry2_231	006cfed0	PixelStorm::SquareTubeRenderer::vf14	5900	PARTIAL 81.9% 006cfed0_PixelStorm_SquareTubeRenderer_vf14.cpp; last note: 5900 bytes. Both paths and all channel calls aligned. Projection scheduling, spill slots and register choices 
+retry2_146	00b09ac0	Havok::Havok_ComputeCollisionPair	5969	Havok: see ref/havok-5.1; NOFILE; last note: deferred: large Havok function (5899B)
+retry2_423	0096eca0	std::bad_alloc::ctor_dtor	6111	PARTIAL 25.6% 0096eca0_std_bad_alloc_ctor_dtor.cpp; last note: Real size 6111 (TSV 6013). Restored channel allocation and both state guards. Matrix spills and node loop diff
+retry2_301	00405aa0	FUN_00405aa0	6116	PARTIAL 59.3% 00405aa0_FUN_00405aa0.cpp; last note: Real size 6116 (TSV 6099). MainThread simPool +0x1c and simulation +0x38. Camera loop and stack slots differ.
+retry2_697	00a6ecb0	Havok::hk_00a6ecb0	6119	PLACEHOLDER 0.2% handed in, never translated; start from the disassembly
+retry2_367	006512c0	Netlib::DyconetConnection::vf06	6181	PARTIAL 42.4% 006512c0_Netlib_DyconetConnection_vf06.cpp; last note: Frame matches. Session timing, log guards and client iteration differ
+retry2_147	00bf06c0	Havok::Anim_EvaluateBoneTracks	6265	Havok: see ref/havok-5.1; NOFILE; last note: large Havok Anim_EvaluateBoneTracks (6265B); no existing cpp source
+retry2_237	004fb030	FUN_004fb030	6267	PARTIAL 81.1% 004fb030_FUN_004fb030.cpp; last note: 15-axis oriented-box separation, exact frame and length. SSE2 operand order and spills differ after inversion.
+retry2_433	004c4340	Mat4_MultiplyTransforms	6271	PARTIAL 23.6% 004c4340_Mat4_MultiplyTransforms.cpp; last note: Eight quaternion products and both vec4 loops, real size 6271 (TSV 6265). Spills and array registers differ.
+retry2_249	007ed500	sr::BipedModel::vf02	6388	PARTIAL 76.4% 007ed500_sr_BipedModel_vf02.cpp; last note: real size 6388 (TSV 6336), tree iterators, handle branches and loop padding differ
+retry2_409	008a7c80	FUN_008a7c80	6464	PARTIAL 28.4% 008a7c80_FUN_008a7c80.cpp; last note: eleven text arguments, two switches, register spills and temporary storage differ
+retry2_253	006d2cc0	PixelStorm::RibbonCrossRenderer::vf14	6493	PARTIAL 74.9% 006d2cc0_PixelStorm_RibbonCrossRenderer_vf14.cpp; last note: Projection register allocation, spill offsets and instruction order differ. Both vertex blocks aligned.
+retry2_148	00a07020	Wwise::Filter_ComputeBlockOffsets	6617	Wwise: COMPILER 1310; NOFILE; last note: skipped: 6.6KB+ Wwise::Filter_ComputeBlockOffsets
+retry2_149	00a08a00	Wwise::Filter_CountBlockBits	6900	Wwise: COMPILER 1310; NOFILE; last note: skipped: 6.9KB+ Wwise::Filter_CountBlockBits
+retry2_698	00c1f810	Havok::hk_00c1f810	7029	PLACEHOLDER 0.0% handed in, never translated; start from the disassembly
+retry2_150	00c18080	Havok::FUN_00c18080	7080	Havok: see ref/havok-5.1; NOFILE; last note: skipped MISSING Havok 6969B
+retry2_699	00c19c40	Havok::FUN_00c19c40	7084	PLACEHOLDER 0.0% handed in, never translated; start from the disassembly
+retry2_151	00b13700	Havok::FUN_00b13700	7170	Havok: see ref/havok-5.1; NOFILE; last note: deferred: large Havok function (7170B)
+retry2_152	00a0a500	Wwise::FUN_00a0a500	7281	Wwise: COMPILER 1310; NOFILE; last note: skipped: 7.2KB+ Wwise::FUN_00a0a500
+retry2_246	006cdf00	PixelStorm::PentaTubeRenderer::vf14	7311	PARTIAL 77.8% 006cdf00_PixelStorm_PentaTubeRenderer_vf14.cpp; last note: 7311B PixelStorm PentaTubeRenderer::vf14; SP1 77.8%, RTM 6.3%; no improvement
+retry2_336	006af7e0	PixelStorm::Component::vf1A	7401	PARTIAL 51.3% 006af7e0_PixelStorm_Component_vf1A.cpp; last note: 7416 vs 7401 bytes. Matrix spills, normalization and release-list reserve differ.
+retry2_153	00a0c180	Wwise::FUN_00a0c180	7534	Wwise: COMPILER 1310; NOFILE; last note: large Wwise FUN_00a0c180 (7534B); no existing cpp source
+retry2_700	008f7160	hkCdPointCollector::ctor_dtor	7959	PLACEHOLDER 0.0% handed in, never translated; start from the disassembly
+retry2_350	009553e0	sr::srAIEntity::vf01	8060	PARTIAL 47.5% 009553e0_sr_srAIEntity_vf01.cpp; last note: confirmed default SP1 /O2 /Gy /EHsc /arch:SSE2 /MD; RTM 47.5, /O1 9.2-9.5, /fp:fast 13.3, /Oy- 10.8, /Ox /Ob2 
+retry2_701	00b69fb0	hkVehicleInstance::vf02	8062	PLACEHOLDER 0.1% handed in, never translated; start from the disassembly
+retry2_154	009e7930	Wwise::Filter_ProcessBlocksA	8364	Wwise: COMPILER 1310; NOFILE; last note: NOFILE: 8364B Wwise::Filter_ProcessBlocksA; no existing .cpp
+retry2_155	00aff990	Havok::Havok_ProcessContactManifold	8404	Havok: see ref/havok-5.1; NOFILE; last note: NOFILE: 8404B Havok::Havok_ProcessContactManifold; no existing .cpp
 retry2_1050	007b6a20	Havok::CharacterPhantomCollector::ctor_dtor	8469	only 1 version(s) tried so far, main has 0%; rewrite the wrong parts from the disassembly, see LESSONS_NEW.md
+retry2_247	006cb9b0	PixelStorm::HexTubeRenderer::vf14	8660	PARTIAL 77.3% 006cb9b0_PixelStorm_HexTubeRenderer_vf14.cpp; last note: large PixelStorm HexTubeRenderer::vf14 (8660B); SP1 77.3%, RTM 77.3%, def 2.2%; no improvement
+retry2_156	009f8040	Wwise::Filter_ProcessBlocksRampA	8784	Wwise: COMPILER 1310; NOFILE; last note: large Wwise Filter_ProcessBlocksRampA (8784B); no existing cpp source
+retry2_809	004c1a00	FUN_004c1a00	9085	SKIPPED earlier today, main has 97.5%; try the fixes in LESSONS_NEW.md
+retry2_157	00a36189	FUN_00a36189	11497	NOFILE; last note: deferred large function (11497B)
+retry2_158	00a38e72	FUN_00a38e72	11497	NOFILE; last note: deferred large function (11497B)
+retry2_159	009e99e0	Wwise::Filter_ProcessBlocksB	11585	Wwise: COMPILER 1310; NOFILE; last note: NOFILE: 11585B Wwise::Filter_ProcessBlocksB; no existing .cpp
+retry2_160	009fa290	Wwise::Filter_ProcessBlocksRampB	12128	Wwise: COMPILER 1310; NOFILE; last note: NOFILE: 12128B Wwise::Filter_ProcessBlocksRampB; no existing .cpp
+retry2_161	00be6010	Havok::FUN_00be6010	16424	Havok: see ref/havok-5.1; NOFILE; last note: deferred: large Havok function (16294B)
+retry2_162	009ec730	Wwise::Math_TransformBlockFloat	16544	Wwise: COMPILER 1310; NOFILE; last note: skipped: 16544B unrolled SSE DSP mega-function
+retry2_163	009fd1f0	Wwise::FUN_009fd1f0	17112	Wwise: COMPILER 1310; NOFILE; last note: NOFILE: 17112B Wwise::FUN_009fd1f0; no existing .cpp
+retry2_164	009f07d0	Wwise::Geom_ComputeContactPoints	19419	Wwise: COMPILER 1310; NOFILE; last note: large Wwise Geom_ComputeContactPoints (19419B unrolled SSE DSP); no existing cpp source
+retry2_165	00a014d0	Wwise::FUN_00a014d0	20329	Wwise: COMPILER 1310; NOFILE; last note: large Wwise FUN_00a014d0 (20329B); no existing cpp source
+retry2_166	00c02460	Havok::Physics_BuildJacobianRow	22068	Havok: see ref/havok-5.1; NOFILE; last note: large Havok Physics_BuildJacobianRow (22068B); no existing cpp source
 retry2_1051	00bf6bb0	Havok::hk_00bf6bb0	22092	only 1 version(s) tried so far, main has 0%; rewrite the wrong parts from the disassembly, see LESSONS_NEW.md
+retry2_167	00bfc200	Havok::Img_BlendPixelRows	25180	Havok: see ref/havok-5.1; NOFILE; last note: NOFILE: 25180B Havok::Img_BlendPixelRows; no existing .cpp
+retry2_168	00c11850	Havok_FUN_00c11850	25232	Havok: see ref/havok-5.1; NOFILE; last note: deferred large function (25232B)
