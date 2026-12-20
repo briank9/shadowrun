@@ -1,0 +1,3 @@
+006e9330	FUN_006e9330	67	MATCH	100.0%	006e9330_FUN_006e9330.cpp	20.9%->100.0% MATCH; 3 variants (v1=100.0% v2=77.6% v3=100.0%); fixed sizeof(Base)=0x60 and explicit zero init
+00a78890	Havok_FUN_00a78890	67	PARTIAL	77.6%	00a78890_Havok_D2_ctor_sub.cpp	no improvement over main (77.6%); 3 variants (v1=31.3% v2=77.6% v3=31.3%)
+00504510	FUN_00504510	68	PARTIAL	47.1%	00504510_Obj_ctor_suboffset.cpp	no improvement over main (47.1%); 3 variants (v1=25.0% v2=25.0% v3=25.0%)
