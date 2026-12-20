@@ -53991,7 +53991,7 @@ matched/00aa36c0_Havok_FUN_00aa36c0.cpp	28559ede5797	00aa36c0	Havok_FUN_00aa36c0
 matched/00aa3740_Havok_hk_00aa3740.cpp	a3dafce5c5c3	00aa3740	Havok::hk_00aa3740	25.8	159
 matched/00aa37e0_Havok_FUN_00aa37e0.cpp	fe176950851f	00aa37e0	Havok_FUN_00aa37e0	100.0	11
 matched/00aa37f0_w__time64.cpp	04c7a7103649	00aa37f0	w__time64	100.0	12
-matched/00aa3800_hkMotion_vf02.cpp	9933bdc4d9c5	00aa3800	hkMotion::vf02	38.0	71
+matched/00aa3800_hkMotion_vf02.cpp	297aad7928ee	00aa3800	hkMotion::vf02	100.0	71
 matched/00aa3850_hkMotion_vf0A.cpp	588b64ca11f2	00aa3850	hkMotion::vf0A	100.0	20
 matched/00aa3870_hkMotion_vf0B.cpp	f9ad57c91e05	00aa3870	hkMotion::vf0B	100.0	20
 matched/00aa3890_hkMotion_vf0C.cpp	05abf78c5964	00aa3890	hkMotion::vf0C	100.0	20
@@ -56950,7 +56950,7 @@ matched/00afc8a0_Bitmask_PackSlotFlags.cpp	c8802543dacf	00afc8a0	Bitmask_PackSlo
 matched/00afcb50_Havok_FUN_00afcb50.cpp	b105a73078d6	00afcb50	Havok_FUN_00afcb50	100.0	11
 matched/00afcb60_Encode_SignPairBytes.cpp	f448f2d8a5cb	00afcb60	Encode_SignPairBytes	100.0	310
 matched/00afcca0_Havok_FUN_00afcca0.cpp	a9049563d9a6	00afcca0	Havok_FUN_00afcca0	73.1	108
-matched/00afcd10_Havok_FUN_00afcd10.cpp	880431f6509c	00afcd10	Havok_FUN_00afcd10	27.5	66
+matched/00afcd10_Havok_FUN_00afcd10.cpp	a13a26392d0f	00afcd10	Havok_FUN_00afcd10	100.0	66
 matched/00afcd60_Physics_TestObbSeparation.cpp	62c8cfaa0fb5	00afcd60	Havok::Physics_TestObbSeparation	4.3	4151
 matched/00afdda0_Constraint_SolveVelocity.cpp	c203593ae959	00afdda0	Havok::Constraint_SolveVelocity	71.6	1173
 matched/00afe240_Contact_ProcessPairCheck.cpp	d7e75a529be8	00afe240	Contact_ProcessPairCheck	15.4	1264

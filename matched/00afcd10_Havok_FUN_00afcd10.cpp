@@ -1,11 +1,9 @@
-// STATUS: 27.5% baseline verified (3 variants tested: 6.6-24.6%)
+// COMPILER: RTM
 // FLAGS: /O2 /Gy
-// FUNCTION: 00afcd10
-unsigned __fastcall Pick(const float* v, int* out) {
-  int idx;
-  unsigned bit;
-  if (v[0] < v[1]) { idx = 1; bit = 0x40; } else { idx = 0; bit = 0x80; }
-  if (v[2] < v[idx]) { *out = 2; return 0x20; }
-  *out = idx;
-  return bit;
+// FUNCTION: 00afcd10 ?Pick@@YAIPBMPAH@Z
+static __declspec(noinline) unsigned Pick(const float* v, int* out) {
+  int idx; unsigned bit;
+  if (v[0] > v[1]) { idx = 0; bit = 0x80; } else { idx = 1; bit = 0x40; }
+  if (v[2] > v[idx]) { idx = 2; bit = 0x20; } *out = idx; return bit;
 }
+unsigned Use(const float* v, int* o) { return Pick(v, o) | Pick(v + 3, o + 1); }
