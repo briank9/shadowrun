@@ -1,4 +1,5 @@
-// STATUS: 69.8% (xor/jmp shared-return layout of the failure path differs; 1 insn)
+// STATUS: MATCH (100.0% byte-identical with /O1 /Gy; matches shared ret epilogue)
+// FLAGS: /O1 /Gy
 // Wwise-style variant setter (stdcall, 3 args, arg1 unused): type 6 stores the payload at +0xc and sets flag bit 1 at +0x84.
 struct Variant { int type; int val; };
 struct Obj { char pad_0[0xc]; int f_c; char pad_10[0x30]; float f40; char pad_44[0x40]; unsigned flags; };

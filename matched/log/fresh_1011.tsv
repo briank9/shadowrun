@@ -1,0 +1,3 @@
+0079d730	sr::HUDElement::vf10	1936	PARTIAL	78.6%	unchanged (skipped large 1936B function already at 78.6%)
+00964f70	sr::Biped::vf8D	1239	PARTIAL	78.5%	unchanged (skipped large 1239B function already at 78.5%)
+00755460	PlayerList_CopyNames	491	PARTIAL	78.4%	unchanged (t vs import hoist register priority unresolved)

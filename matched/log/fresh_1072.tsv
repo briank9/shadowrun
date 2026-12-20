@@ -1,0 +1,3 @@
+0082d860	sr::Action_Animation::vf33	1924	PARTIAL	70.0%	unchanged (skipped large 1924B function already at 70.0%)
+00b741df	FUN_00b741df	42	MATCH	100.0%	// FLAGS: /O1 /Gy matches shared ret epilogue byte-for-byte (42/42B)
+00ab4ac0	Havok::Mat3_TransformArrayBackward	254	PARTIAL	69.7%	unchanged across 4 variants (operand swaps and RTM all 69.7%)
