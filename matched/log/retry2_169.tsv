@@ -1,0 +1,3 @@
+00682830	Net_AuthorizeGameClient	100.0% MATCH	99.9%->100.0% MATCH (5 versions: unsigned int diff = (gc->flags_b28 ^ flags) & mask; if (diff == 0))
+009cbf50	Wwise::Audio_ComputeNearestDistance	99.9%	unchanged (3 versions: SIB [edx+eax+0x20] vs [eax+edx+0x20] stays 99.9%)
+00934060	Transform_ApplyToChildren	99.7%	unchanged (3 versions: pos.y factor.y*height swap stays 99.7%)

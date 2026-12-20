@@ -1,0 +1,3 @@
+009a33f0	Wwise::Hash_FindPairEntry	13.4%	unchanged (6 versions: removing operator== drops to 0.0-1.5%)
+00975950	std::bad_alloc::ctor_dtor	13.1%	unchanged (3 versions: /arch:SSE2, volatile count128, RTM all 13.1%)
+009dd460	Wwise::Scheduler_PickNextTask	18.7%	improved 13.0%->18.7% (3 versions: cl 13.10 /O2 /Gy /G7)

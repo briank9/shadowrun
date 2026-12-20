@@ -1,7 +1,7 @@
-// STATUS: 13%
+// STATUS: 18.7% improved from 13.0%: cl 13.10 /O2 /Gy /G7
 // FUNCTION: 0x009dd460
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 
 typedef unsigned int AkUInt32;
 typedef int AkInt32;

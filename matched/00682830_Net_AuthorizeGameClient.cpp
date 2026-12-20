@@ -1,4 +1,4 @@
-// STATUS: 99.9% (995/995B; partial LogChannel::Enabled inlining + inverted if/else tail-merge)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GR
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
@@ -102,7 +102,8 @@ bool GameSession::AuthorizeGameClient(Transaction* tx) {
             if (op == 0) {
                 unsigned int mask = tx->mask_120;
                 unsigned int flags = tx->flags_11c;
-                if (((gc->flags_b28 ^ flags) & mask) == 0) {
+                unsigned int diff = (gc->flags_b28 ^ flags) & mask;
+                if (diff == 0) {
                     LOG_ERR_OOL(g_ch2, "unable to authorize game client set flags transaction, no changes detected");
                 } else {
                     result = true;
