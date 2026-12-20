@@ -1,4 +1,6 @@
-// STATUS: 26.4% Vision update. Frame size matches, but register allocation, spills and loop layout differ (2397 vs 2395 bytes).
+// STATUS: PARTIAL (28.4%)
+// COMPILER: SP1
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
 #include <math.h>
 
 struct Obj;
