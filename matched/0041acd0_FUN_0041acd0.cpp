@@ -1,7 +1,7 @@
 // STATUS: 20.8%
 // FUNCTION: 0041acd0
 // COMPILER: 1400
-// FLAGS: /O1 /Gy
+// FLAGS: /O2 /Gy
 
 inline void* operator new(unsigned int, void* p) { return p; }
 
