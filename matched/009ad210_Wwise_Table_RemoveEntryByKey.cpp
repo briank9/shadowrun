@@ -1,8 +1,7 @@
-// STATUS: 11%
+// STATUS: 21.3%
+// FUNCTION: 009ad210
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 struct Item {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -32,26 +31,12 @@ struct Table {
     Map map;
     int RemoveEntryByKey(int key);
 };
-
-// FUNCTION: 009ad210
 int Table::RemoveEntryByKey(int key) {
-    Pair* p = map.begin;
-    Pair* e = map.end;
-    if (p != e) {
-        do {
-            if (p->key == key) break;
-            ++p;
-        } while (p != e);
-        _ReadWriteBarrier();
-        if (p != e) {
-            Item** pp = &p->item;
-            _ReadWriteBarrier();
-            if (pp) {
-                (*pp)->OnRemove(0);
-                map.EraseByKey(key);
-                Release();
-            }
-        }
+    Item** pp = map.Find(key);
+    if (pp) {
+        (*pp)->OnRemove(0);
+        map.EraseByKey(key);
+        Release();
     }
     return 1;
 }

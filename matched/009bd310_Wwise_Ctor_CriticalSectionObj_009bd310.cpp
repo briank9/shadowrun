@@ -1,7 +1,7 @@
-// STATUS: 11.1%
+// STATUS: 11.2%
 // FUNCTION: 0x009bd310
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 
 #include <string.h>
 
