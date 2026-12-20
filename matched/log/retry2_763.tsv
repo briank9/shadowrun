@@ -1,0 +1,1 @@
+00499d20	std::bad_alloc::ctor_dtor	930	59.1%	59.1%	unchanged; 930/930B exact size, 6 versions tested (sym, /GS-, no SSE2, rem/base reorder, volatile, barrier)

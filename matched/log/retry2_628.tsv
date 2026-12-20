@@ -1,0 +1,1 @@
+00a59ff0	hkStorageExtendedMeshShape::vf09	925	6.4%	8.6%	improved; Havok /GS- flags + __cdecl growDouble + cached A59F_Arr* arr (5 versions tested)
