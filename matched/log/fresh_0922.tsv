@@ -1,0 +1,3 @@
+00b50d20	Havok_FUN_00b50d20	MATCH	100.0%	00b50d20_Havok_FUN_00b50d20.cpp	89.3%->100.0% MATCH (56/56B); hidden return ptr RetBool with if/else r local
+00a6ca90	Havok_FUN_00a6ca90	MATCH	100.0%	00a6ca90_Havok_FUN_00a6ca90.cpp	89.2%->100.0% MATCH (111/111B); hidden return ptr RetU
+00b92daa	Texture_QuerySize	PARTIAL	89.1%	00b92daa_Texture_QuerySize.cpp	baseline verified 89.1%

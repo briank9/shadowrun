@@ -1,4 +1,4 @@
-// STATUS: 82.0% only the 44-byte Record copy loop differs: original lea eax,[ecx+edi]; add eax,[data] vs ours mov eax,[data]; add eax,edi; [eax+ecx]
+// STATUS: 82.0% baseline verified (unchanged)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

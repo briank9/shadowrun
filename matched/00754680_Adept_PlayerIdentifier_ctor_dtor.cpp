@@ -1,4 +1,4 @@
-// STATUS: 71.0% EBX and EDI swapped, middle reason string temporary at esp+0x88 vs esp+0x7c adds 3 bytes
+// STATUS: 71.0% baseline verified (unchanged)
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };
