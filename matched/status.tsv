@@ -11748,7 +11748,7 @@ matched/0051d8e0_Adept_GameTypeRounds_vf4A.cpp	78abf6a8a941	0051d8e0	Adept::Game
 matched/0051d8f0_Adept_GameTypeRounds_vf49.cpp	4946ce409247	0051d8f0	Adept::GameTypeRounds::vf49	100.0	66
 matched/0051d940_Adept_GameTypeRounds_vf46.cpp	0b60e7160fd4	0051d940	Adept::GameTypeRounds::vf46	100.0	20
 matched/0051d960_Adept_GameTypeRounds_vf2B.cpp	daf3a2b89707	0051d960	Adept::GameTypeRounds::vf2B	100.0	64
-matched/0051d9a0_Adept_GameTypeRounds_vf6D.cpp	652d273822c0	0051d9a0	Adept::GameTypeRounds::vf6D	9.4	64
+matched/0051d9a0_Adept_GameTypeRounds_vf6D.cpp	d7501de2d984	0051d9a0	Adept::GameTypeRounds::vf6D	100.0	64
 matched/0051d9e0_Adept_GameTypeRounds_vf2A.cpp	d8cb2d1a7d16	0051d9e0	Adept::GameTypeRounds::vf2A	100.0	92
 matched/0051da40_Obj_CallVirtual1C8.cpp	fbe5b144eb14	0051da40	Obj_CallVirtual1C8	100.0	15
 matched/0051da50_Obj_GetVirtualDelta.cpp	36a4ef211408	0051da50	Obj_GetVirtualDelta	100.0	21
@@ -21229,7 +21229,7 @@ matched/0061cdc0_Havok_FUN_0061cdc0.cpp	274e7d8a27d7	0061cdc0	Havok_FUN_0061cdc0
 matched/0061ce20_Havok_FUN_0061ce20.cpp	c271e3ce1862	0061ce20	Havok_FUN_0061ce20	100.0	10
 matched/0061ce30_hkArrayStreamWriter_vf08.cpp	293bf229a262	0061ce30	hkArrayStreamWriter::vf08	100.0	76
 matched/0061ce80_hkArrayStreamWriter_vf03.cpp	3a5c527cacbb	0061ce80	hkArrayStreamWriter::vf03	100.0	135
-matched/0061cf10_hkArrayStreamWriter_vf06.cpp	4f2fa230ccd4	0061cf10	hkArrayStreamWriter::vf06	27.4	164
+matched/0061cf10_hkArrayStreamWriter_vf06.cpp	5ec00a9d96ec	0061cf10	hkArrayStreamWriter::vf06	100.0	164
 matched/0061cfc0_Vec4_TransformNormal.cpp	0b43c0975399	0061cfc0	FUN_0061cfc0	100.0	217
 matched/0061d0a0_Vec4_TransformNormal.cpp	0b090d1f0943	0061d0a0	FUN_0061d0a0	100.0	217
 matched/0061d180_Quat_MulDoubleAndStore.cpp	1eed2f7ca8d1	0061d180	Quat_MulDoubleAndStore	21.1	691
@@ -21301,7 +21301,7 @@ matched/00625fd0_hkBaseObject_ctor_dtor.cpp	4855b00c8149	00625fd0	hkBaseObject::
 matched/00626040_hkArrayStreamWriter_vf00.cpp	fa4f677ed1ea	00626040	hkArrayStreamWriter::vf00	100.0	48
 matched/00626070_RagDoll_dtor.cpp	398df039a3a7	00626070	Havok::RagDoll::ctor_dtor	30.6	621
 matched/006262e0_RagDoll_vf02.cpp	73173b1ab24e	006262e0	Havok::RagDoll::vf02	6.7	1062
-matched/00626710_hk_00626710.cpp	24a57755599a	00626710	Havok::hk_00626710	44.7	1056
+matched/00626710_hk_00626710.cpp	770f7d046278	00626710	Havok::hk_00626710	100.0	1056
 matched/00626b30_Havok_RagDoll_vf00.cpp	1c2e7a58ae37	00626b30	Havok::RagDoll::vf00	100.0	33
 matched/00626b60_Havok_hk_00626b60.cpp	fdfe771d812a	00626b60	Havok::hk_00626b60	0.2	5829
 matched/00628230_Havok_FUN_00628230.cpp	03d20dcdd3a9	00628230	Havok_FUN_00628230	100.0	14
@@ -60535,7 +60535,7 @@ matched/00b85e7a_Variant_SetTypeObj.cpp	fac7142d9f1f	00b85e7a	Variant_SetTypeObj
 matched/00b85e96_Variant_SetTypeTenValue.cpp	5fce3759e051	00b85e96	Variant_SetTypeTenValue	100.0	35
 matched/00b85eb9_Variant_SetByKind.cpp	57d4c9c3a9dd	00b85eb9	Variant_SetByKind	100.0	204
 matched/00b85f85_Xui_GetVariantSize.cpp	d1b4b7e2879f	00b85f85	Xui_GetVariantSize	100.0	156
-matched/00b86021_FUN_00b86021.cpp	80576ab4d5e6	00b86021	FUN_00b86021	4.7	360
+matched/00b86021_FUN_00b86021.cpp	c37f50b12499	00b86021	FUN_00b86021	100.0	360
 matched/00b86189_FUN_00b86189.cpp	91b204f629dc	00b86189	FUN_00b86189	100.0	13
 matched/00b86196_FUN_00b86196.cpp	6a238f4a9cd6	00b86196	FUN_00b86196	100.0	7
 matched/00b8619d_FUN_00b8619d.cpp	d6c58e8a838d	00b8619d	FUN_00b8619d	100.0	13

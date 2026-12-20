@@ -1,4 +1,4 @@
-// STATUS: 44.7%
+// STATUS: MATCH
 // FUNCTION: 0x00626710
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 
@@ -36,6 +36,7 @@ struct OwnerObj {
     NodeItem** m_items; // +0x14
     char pad18[0x08];
     ChildInfo* m_info;  // +0x20
+    __forceinline int Num() const { int n = m_info->m_count; return n; }
 };
 
 struct TempAlloc {
@@ -72,11 +73,10 @@ struct hkArrayBase {
 
     __forceinline hkArrayBase() : m_data(0), m_size(0), m_capAndFlags((int)0x80000000) {}
     __forceinline ~hkArrayBase() {
-        int cap = m_capAndFlags;
-        if (cap >= 0) {
-            cap &= 0x3fffffff;
+        if ((m_capAndFlags & 0x80000000) == 0) {
+            int n = m_capAndFlags & 0x3fffffff;
             TempAlloc* ta2 = (TempAlloc*)TlsGetValue(g_tlsSlot);
-            ta2->free2(m_data, cap * 4, 0x15);
+            ta2->free2(m_data, n * sizeof(TargetObj*), 0x15);
         }
     }
 };
@@ -127,6 +127,7 @@ struct hkLocalArr : hkArrayBase {
     }
 };
 
+static __forceinline float Lerp(float a, float b, float t) { return a * (1.0 - t) + b * t; }
 struct hk_00626710_cls {
     char pad00[0x1c];
     OwnerObj* m_owner;    // +0x1c
@@ -138,24 +139,24 @@ struct hk_00626710_cls {
     void update(float t, float dt);
 };
 
-extern const double g_d_f0b028;
+
 extern const double g_d_f1cd60;
 extern const double g_d_f311f8;
-extern const double g_d_f0b010;
+
 
 void hk_00626710_cls::update(float t, float dt) {
-    double val = (float)((g_d_f0b028 - (double)t) * g_d_f1cd60 + (double)t * g_d_f311f8);
-    if (val <= 0.0f && m_flag != 0) {
+    t = (float)((1.0 - (double)t) * g_d_f1cd60 + (double)t * g_d_f311f8);
+    if (t <= 0.0f && m_flag != 0) {
         FUN_00b44930(m_owner);
         m_flag = 0;
-    } else if (val > 0.0f && m_flag == 0) {
+    } else if (t > 0.0f && m_flag == 0) {
         Obj_DispatchChildrenByType(m_owner);
         m_flag = 1;
     }
 
     hkLocalArr arr(m_owner->m_info->m_count);
 
-    for (int i = 1; i < m_owner->m_info->m_count; ++i) {
+    for (int i = 1; i < m_owner->Num(); ++i) {
         NodeItem* item = (i == 0) ? 0 : m_owner->m_items[i - 1];
         ObjBase* obj = item->m_obj;
         int type = obj->getType();
@@ -165,22 +166,20 @@ void hk_00626710_cls::update(float t, float dt) {
             arr.addUnique(h->getTargetA());
             arr.addUnique(h->getTargetB());
             arr.addUnique(h->getTargetC());
-            double w = m_weights[i];
-            double w0 = (float)((double)w * g_d_f0b010);
-            h->setWeight((float)((double)w0 * (g_d_f0b028 - (double)dt) + (double)w * (double)dt));
+            float w = m_weights[i]; 
+            h->setWeight(Lerp(w * 0.5, w, dt));
             break;
         }
         case 2: {
             arr.addUnique(obj->m_target);
-            double w = m_weights[i];
-            double w0 = (float)((double)w * g_d_f0b010);
-            obj->m_bc = (float)((double)w0 * (g_d_f0b028 - (double)dt) + (double)w * (double)dt);
+            float w = m_weights[i]; 
+            obj->m_bc = Lerp(w * 0.5, w, dt);
             break;
         }
         }
     }
 
     for (int i = 0; i < arr.m_size; ++i) {
-        arr.m_data[i]->m_10 = val;
+        arr.m_data[i]->m_10 = t;
     }
 }

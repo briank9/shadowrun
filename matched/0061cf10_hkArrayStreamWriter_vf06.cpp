@@ -1,40 +1,28 @@
-// STATUS: 27.4%
-// FUNCTION: 0061cf10
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-struct hkArrayBase { char* m_data; int m_size; int m_capacityAndFlags; };
-extern "C" void __cdecl hkArrayBase_reserveExactly(hkArrayBase* arr, int newCap, int elemSize);
+// FLAGS: /O2 /Gy /EHsc
+struct hkArr; extern "C" void __cdecl hkArrayBase_reserveExactly(hkArr* arr, int newCap, int elemSize);
+struct hkArr { char* d; int n; int c;
+  __forceinline void setSize(int m, char f) { int old = n; if (m > old) { int cap = c & 0x3fffffff; if (cap < m) { int nc = cap * 2; nc = m < nc ? nc : m; hkArrayBase_reserveExactly(this, nc, 1); } for (int i = old; i < m; ++i) d[i] = f; } n = m; }
+};
 struct hkArrayStreamWriter {
-    hkArrayBase* m_arr;
-    int m_offset;
-    virtual int vf00(); virtual int vf01(); virtual int vf02();
-    virtual int vf03(); virtual int vf04(); virtual int vf05();
+    int rc; hkArr* m_arr; int m_offset;
+    virtual int vf00(); virtual int vf01(); virtual int vf02(); virtual int vf03(); virtual int vf04(); virtual int vf05();
     virtual int seek(int offset, int whence);
 };
+// FUNCTION: 0061cf10
 int hkArrayStreamWriter::seek(int offset, int whence) {
-    int newPos = m_offset;
+    int p = m_offset;
     switch (whence) {
-    case 0: newPos = offset; break;
-    case 1: newPos += offset; break;
-    case 2: newPos = m_arr->m_size - offset; break;
-    default: break;
+    case 0: p = offset; break;
+    case 1: p = m_offset + offset; break;
+    case 2: p = m_arr->n - offset; break;
     }
-    if (newPos < 0) return 1;
-    hkArrayBase* arr = m_arr;
-    if (arr->m_size < newPos) {
-        int oldSize = arr->m_size;
-        int targetSize = newPos + 1;
-        if (oldSize < targetSize) {
-            int cap = arr->m_capacityAndFlags & 0x3fffffff;
-            if (cap < targetSize) {
-                int newCap = cap * 2;
-                if (newCap <= targetSize) newCap = targetSize;
-                hkArrayBase_reserveExactly(arr, newCap, 1);
-            }
-            for (int i = oldSize; i < targetSize; ++i) arr->m_data[i] = 0;
+    if (p >= 0) {
+        if (p > m_arr->n) {
+            m_arr->setSize(p + 1, 0);
+            m_arr->n = p;
         }
-        arr->m_size = targetSize;
-        m_arr->m_size = newPos;
+        m_offset = p;
+        return 0;
     }
-    m_offset = newPos;
-    return 0;
+    return 1;
 }
