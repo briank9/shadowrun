@@ -1,22 +1,22 @@
-// STATUS: 62.3% partial
+// STATUS: MATCH (Havok flags + volatile int count + data[i] = data[last])
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 struct HPair { int key; int value; };
 struct HPairArr {
     char pad[0xc];
     HPair* data;
-    int count;
+    volatile int count;
     int RemoveKey(int key);
 };
-
 // FUNCTION: 00a9fe20
 int HPairArr::RemoveKey(int key)
 {
-    for (int i = 0; i < count; ++i) {
+    int n = count;
+    for (int i = 0; i < n; ++i) {
         if (data[i].key == key) {
             int v = data[i].value;
-            count--;
-            int n = count;
-            data[i].key = data[n].key;
-            data[i].value = data[n].value;
+            --count;
+            int last = count;
+            data[i] = data[last];
             return v;
         }
     }

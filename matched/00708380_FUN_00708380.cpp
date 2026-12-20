@@ -1,13 +1,14 @@
-// STATUS: 22.7% rough Vec<Record64> ensure (element copy loop and realloc order differ)
+// STATUS: 45.4% forward copy loop + else-if delete[]
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct AllocDesc { int x; };
-extern AllocDesc g_allocDesc;                         // 0x1279914
-extern void* g_heap;                                  // 0x11e86d8
-void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
+extern AllocDesc g_allocDesc;
+extern void* g_heap;
+void* operator new[](unsigned int bytes, AllocDesc& d);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 struct Record {
     int data[16];
-    Record& operator=(const Record& other);  // 0x5406c0
+    Record& operator=(const Record& other);
 };
 struct RecVec {
     Record* data;
@@ -18,18 +19,20 @@ struct RecVec {
 void RecVec::Ensure(int i) {
     if (i < size) return;
     int n = i + 1;
-    if (n == size) return;
-    if (n > 0) {
-        Record* nd = new (g_allocDesc) Record[n];
-        if (data) {
-            int k = size < n ? size : n;
-            while (k > 0) {
-                --k;
-                nd[k] = data[k];
+    if (n != size) {
+        if (n > 0) {
+            Record* nd = new (g_allocDesc) Record[n];
+            if (data) {
+                int k = size < n ? size : n;
+                for (int j = 0; j < k; ++j)
+                    nd[j] = data[j];
+                delete[] data;
             }
+            data = nd;
+        } else if (data) {
             delete[] data;
+            data = 0;
         }
-        data = nd;
+        size = n;
     }
-    size = n;
 }

@@ -1,0 +1,3 @@
+00b4f7f0	25.0	91	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	improved 22.8% -> 25.0%; do/while countdown loop
+00708380	45.4	185	3	/O2 /Gy /EHsc /arch:SSE2	improved 22.7% -> 45.4%; forward for-copy + else-if delete[]
+007b13e0	22.7	44	4	default	unchanged; 4 flag/loop variants tested (no-SSE2/O1/for)
