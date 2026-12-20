@@ -1,13 +1,9 @@
-// STATUS: 78.1% (copy of sister 0046e7f0; not yet matched)
-struct Key {
-    __int64 first;
-    __int64 second;
-};
-
+// STATUS: 100.0% MATCH
+struct Key { __int64 first; __int64 second; };
 // FUNCTION: 0046e5e0
-bool __stdcall KeyLessThan(const Key& a, const Key& b)
+int __cdecl KeyLessThan(const Key& a, const Key& b)
 {
     if (a.first == b.first)
-        return a.second < b.second ? true : false;
-    return a.first < b.first ? true : false;
+        return a.second < b.second ? 1 : 0;
+    return a.first < b.first ? 1 : 0;
 }
