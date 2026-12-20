@@ -1,46 +1,14 @@
-// STATUS: 83.5%
-extern "C" void* __cdecl FUN_008c8660_Alloc(unsigned int size, int tag);
-extern void* vt_008c8660;
-extern int g_008c8660_tag;
-struct Base008c8660 {
-    void ctor_dtor(int x);
-};
-struct Obj008c8660 {
-    Base008c8660 base;
-    char pad_1[0x7];
-    int i10;
-    int i14;
-    int i18;
-    int i1c;
-    int i20;
-    int i24;
-    int i28;
-    int i2c;
-    char pad_30[0x1c];
-    int i4c;
-    int i50;
-    int i54;
-    int i58;
-};
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+inline void* operator new(unsigned, void* p) throw() { return p; }
+void* Alloc(unsigned sz, int tag);
+extern int g_arg;
+struct Base { char p[8]; Base(int x) throw(); virtual ~Base(); };
+struct Z2 { int v0; int v1; __forceinline Z2() : v0(0), v1(0) {} };
+struct Z3 { int v0; int v1; int v2; __forceinline Z3() : v0(0), v1(0), v2(0) {} };
+struct Z4 { int v0; int v1; int v2; int v3; __forceinline Z4() : v0(0), v1(0), v2(0), v3(0) {} };
+struct Z5 { int v0; int v1; int v2; int v3; int v4; __forceinline Z5() : v0(0), v1(0), v2(0), v3(0), v4(0) {} };
+struct Z6 { int v0; int v1; int v2; int v3; int v4; int v5; __forceinline Z6() : v0(0), v1(0), v2(0), v3(0), v4(0), v5(0) {} };
+struct Z8 { int v0; int v1; int v2; int v3; int v4; int v5; int v6; int v7; __forceinline Z8() : v0(0), v1(0), v2(0), v3(0), v4(0), v5(0), v6(0), v7(0) {} };
+struct D : Base { int f; Z8 a; char g[0x1c]; Z4 b; int e; __forceinline D(int x) throw() : Base(x) {  } virtual ~D(); };
 // FUNCTION: 008c8660
-Obj008c8660* FUN_008c8660(int tag) {
-    Obj008c8660* o = (Obj008c8660*)FUN_008c8660_Alloc(0x60, tag);
-    if (o != 0) {
-        o->base.ctor_dtor(g_008c8660_tag);
-        *(void**)o = (void*)&vt_008c8660;
-        o->i10 = 0;
-        o->i14 = 0;
-        o->i18 = 0;
-        o->i1c = 0;
-        o->i20 = 0;
-        o->i24 = 0;
-        o->i28 = 0;
-        o->i2c = 0;
-        o->i4c = 0;
-        o->i50 = 0;
-        o->i54 = 0;
-        o->i58 = 0;
-        return o;
-    }
-    return 0;
-}
+Base* Create(int tag) { void* p = Alloc(sizeof(D), tag); return p ? new (p) D(g_arg) : 0; }

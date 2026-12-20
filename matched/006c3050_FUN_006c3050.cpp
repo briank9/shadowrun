@@ -1,25 +1,14 @@
-// STATUS: 86.2%
-inline void* operator new(unsigned, void* p) { return p; }
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+inline void* operator new(unsigned, void* p) throw() { return p; }
 void* Alloc(unsigned sz, int tag);
-extern int g_glob2;
-struct Base2 {
-    virtual ~Base2();
-    char pad_4[0xb8];
-    Base2(int g);
-};
-struct Obj2 : Base2 {
-    int c0;
-    int c4;
-    int c8;
-    int cc;
-    int d0;
-    unsigned char d4;
-    __forceinline Obj2(int g) : Base2(g), c0(0), c4(0), c8(0), cc(0), d0(0), d4(0) {
-    }
-};
-
+extern int g_arg;
+struct Base { char p[188]; Base(int x) throw(); virtual ~Base(); };
+struct Z2 { int v0; int v1; __forceinline Z2() : v0(0), v1(0) {} };
+struct Z3 { int v0; int v1; int v2; __forceinline Z3() : v0(0), v1(0), v2(0) {} };
+struct Z4 { int v0; int v1; int v2; int v3; __forceinline Z4() : v0(0), v1(0), v2(0), v3(0) {} };
+struct Z5 { int v0; int v1; int v2; int v3; int v4; __forceinline Z5() : v0(0), v1(0), v2(0), v3(0), v4(0) {} };
+struct Z6 { int v0; int v1; int v2; int v3; int v4; int v5; __forceinline Z6() : v0(0), v1(0), v2(0), v3(0), v4(0), v5(0) {} };
+struct Z8 { int v0; int v1; int v2; int v3; int v4; int v5; int v6; int v7; __forceinline Z8() : v0(0), v1(0), v2(0), v3(0), v4(0), v5(0), v6(0), v7(0) {} };
+struct D : Base { Z5 a; bool b; char e[8]; __forceinline D(int x) throw() : Base(x) { b = false; } virtual ~D(); };
 // FUNCTION: 006c3050
-Obj2* Create2(int tag) {
-    void* p = Alloc(0xe0, tag);
-    return p ? new (p) Obj2(g_glob2) : 0;
-}
+Base* Create(int tag) { void* p = Alloc(sizeof(D), tag); return p ? new (p) D(g_arg) : 0; }

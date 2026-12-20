@@ -1,3 +1,4 @@
+// FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 0x004dcb60
 extern void* __cdecl AllocTagged(int size, void* tag);
 extern void* g_heap;
@@ -20,9 +21,8 @@ void StrBuf::Resize(int newLen) {
             int n = m_len;
             if (newLen < n) n = newLen;
             while (n != 0) {
-                char c = m_data[n - 1];
                 --n;
-                buf[n] = c;
+                buf[n] = m_data[n];
             }
             FreeMem(m_data, g_heap);
         }
