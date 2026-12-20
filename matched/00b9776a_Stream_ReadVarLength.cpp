@@ -1,15 +1,11 @@
-// STATUS: 20.0% the compare and return-1 block layout differ (original jumps to a return-1 block at the end); 6 shapes tried
+// STATUS: MATCH (/O1 /Gy, int return, (b & 0x80) != 0)
 // FLAGS: /O1 /Gy
 // FUNCTION: 00b9776a
 struct VarLenByte {
     char b;
-    char ReadVarLength();
+    int ReadVarLength();
 };
-
-char VarLenByte::ReadVarLength()
+int VarLenByte::ReadVarLength()
 {
-    if (b >= 0) {
-        return 1;
-    }
-    return (char)((b & 0x7f) + 1);
+    if ((b & 0x80) != 0) return ((unsigned char)b & ~0x80) + 1; return 1;
 }
