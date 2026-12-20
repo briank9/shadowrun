@@ -1,0 +1,4 @@
+00a93850	100.0	60	3	/O2 /Gy /EHsc /GS /MD	MATCH 193/193B: _ReadWriteBarrier() + volatile unsigned ts = (unsigned)__rdtsc() prevents hoisting rdtsc before tag store
+0050b3d0	100.0	30	3	/O2 /Gy /EHsc /GS /MD	MATCH 194/194B: 9 sequential __stdcall Mem_FreeOrRelease calls + conditional delete g_obj
+00b3de40	75.1	90	3	/O2 /Gy /EHsc /GS /MD	NOFILE -> 75.1% (185/193B); 3 versions tested (v1 75.1%, v2_dbl 75.1%, v3_lit 75.1%)
+004cdad0	100.0	90	4	/O2 /Gy /EHsc /GS /MD	MATCH 194/194B: static Logger* s_ptr double-check lock with static Logger s_inst(1, "adeptNetwork")

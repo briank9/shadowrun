@@ -1,0 +1,34 @@
+// FLAGS: /O2 /Gy /EHsc /GS /MD
+struct LogMeta { char pad0[9]; char b9, ba, bb; char padc[0x60]; int threshold; };
+struct Logger {
+    LogMeta* meta;
+    int level;
+    Logger(int mode, const char* name);
+};
+void __cdecl CritSect_EnterAddRef();
+void __cdecl CritSection_ReleaseRef();
+void __cdecl Log_PrintFormatted(Logger* l, const char* msg);
+struct Base { void vf03(int a); };
+struct WorldResetChange : Base {
+    void vf03(int a);
+};
+// FUNCTION: 009481e0
+void WorldResetChange::vf03(int a) {
+    Base::vf03(a);
+    static Logger* s_ptr = 0;
+    Logger* p = s_ptr;
+    if (!p) {
+        CritSect_EnterAddRef();
+        p = s_ptr;
+        if (!p) {
+            static Logger s_inst(0, "stateofworlddecode");
+            s_ptr = &s_inst;
+            p = &s_inst;
+        }
+        CritSection_ReleaseRef();
+    }
+    LogMeta* m = p->meta;
+    if ((m->b9 || m->ba || m->bb) && p->level >= m->threshold) {
+        Log_PrintFormatted(p, "WorldResetChange Decode:");
+    }
+}
