@@ -1,12 +1,9 @@
-// STATUS: 58%
-// FUNCTION: 0x0098be50
+// STATUS: PARTIAL 58.7%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-
+// FUNCTION: 0x0098be50
 extern long g_defaultPool;
-
 int __cdecl Pool_InitStandardPools(void* pSettings);
-
 struct AudioMgr {
     char pad[0x90];
     static void* __cdecl operator new(unsigned int size, long poolId);
@@ -14,9 +11,7 @@ struct AudioMgr {
     int Init();
     void Start();
 };
-
 extern AudioMgr* g_pAudioMgr;
-
 namespace Wwise {
 int Audio_EnsureInitState(void* pSettings) {
     bool bFail = (Pool_InitStandardPools(pSettings) != 1);
@@ -33,6 +28,6 @@ int Audio_EnsureInitState(void* pSettings) {
             }
         }
     }
-    return (bFail == true) ? 2 : 1;
+    return bFail ? 2 : 1;
 }
 }
