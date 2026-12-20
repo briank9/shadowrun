@@ -1,0 +1,1 @@
+00bbfaa0	21.1%	2475	3	/O2 /Gy /EHsc /arch:SSE2	17.5%->21.1% (2463/2475B); early b=-h + non-forceinline Plane::Set raised 17.5%->21.1%; RTM and /GS- both 17.5%
