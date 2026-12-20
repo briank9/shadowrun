@@ -1,0 +1,3 @@
+00ac7530	PARTIAL	47.6	17.2% -> 47.6%: AC75_Grow is __cdecl (not __thiscall) under Havok flags
+00557f00	PARTIAL	31.0	21.1% -> 31.0%: unsigned int copyCount loop emits je/jne instead of jle/jg
+00568da0	MATCH	100.0	8.7% -> 100.0% MATCH (175/175B): drop va/vb locals and use (*a > *b) ? *a : *b directly under /O2 /Gy

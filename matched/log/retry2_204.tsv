@@ -1,0 +1,3 @@
+00552480	PARTIAL	89.9	tested 8 variants (RTM, /EHsc, /arch:SSE2, /MD, /Ob1, early return, ret var, c0); tied 89.9% (99/99B esi/edi swap)
+005524f0	PARTIAL	89.9	tested 3 variants (RTM, /arch:SSE2, early return); tied 89.9% (99/99B esi/edi swap)
+009994c0	PARTIAL	89.9	cl 13.10: tested 4 variants (flipped if, shared return 1, res var, ==0); tied 89.9% (178/178B block order)
