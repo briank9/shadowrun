@@ -1,28 +1,7 @@
-// STATUS: 61.8% (from twin 00ac24c0)
+// FLAGS: /O2 /Gy
+struct RO { virtual ~RO(); unsigned short sz; short rc; RO() : rc(1) {} RO(const RO&) : rc(1) {} inline void Rem() { if (sz) { if (--rc == 0) delete this; } } };
+struct Ms { unsigned char t; void* s; };
+struct Wo { char p[0x80]; int f80; void Send(Ms* m); };
+struct O : RO { Wo* w; void F(); };
 // FUNCTION: 00ac1a90
-struct hkMsgU {
-
-    unsigned char b; int y;
-};
-struct hkSinkDst {
-    char pad_0[0x80];
-    int f80;
-    void Send(hkMsgU* m);
-};
-struct hkSrc1 {
-    char pad_0[8];
-    hkSinkDst* p8;
-    void Other();
-    void Foo();
-};
-void hkSrc1::Foo() {
-    hkSinkDst* p = p8;
-    if (p && p->f80) {
-        hkMsgU m;
-        m.y = (int)this;
-        m.b = 0x1e;
-        p->Send(&m);
-    } else {
-        Other();
-    }
-}
+void O::F() { if (w && w->f80) { Ms m; m.t = 0x1e; m.s = this; w->Send(&m); } else Rem(); }
