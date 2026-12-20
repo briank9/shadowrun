@@ -1,0 +1,1 @@
+00ac7680	Havok::Sim_AdvanceTimeStep	PARTIAL	99.7%	12 compiled variants tested (v1/v2/v4/v10/v11/v12 99.7%, /fp:strict 20.9%, RAII/inlined TimerEnd 57.4%, __int64 rdtsc temp 16.3%, init=0 13.3%); kept main
