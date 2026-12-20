@@ -1,0 +1,1 @@
+00b21010	hk3AxisSweep::vf07	PARTIAL	3.7%	3 compiled variants tested (/GS- 3.7%, default 3.7%, /GS- /fp:strict 3.1%); replaced 0.0% placeholder with full 3-axis sweep-and-prune implementation
