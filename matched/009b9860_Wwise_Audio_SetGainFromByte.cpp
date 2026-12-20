@@ -38,7 +38,7 @@ void AudioNode::Audio_SetGainFromByte(TargetObj* in_pObj, bool in_bUnmute, unsig
         return;
     }
     TransParams params;
-    params.fStart = ((float)((int)in_pObj->m_bGain34 - 255) / 255.0f) * 96.3f;
+    params.fStart = ((float)((int)in_pObj->m_bGain34 - 255) / 255.0f) * 0.003921569f;
     params.fTarget = -96.3f;
     if (in_bUnmute) {
         params.fTarget = 0.0f;

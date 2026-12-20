@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 00a49d60 86.7%
+// STATUS: 87.6%
 // FLAGS: /O2 /Gy /arch:SSE2
 // BATCH: fresh_0332
 // FUNCTION: 00a49d60
@@ -24,7 +24,7 @@ struct hkThreadMemory_00a49d60 {
 };
 void* hkThreadMemory_00a49d60::vf05(int nbytes) {
     int blockSize = nbytes + 0x400;
-    if (blockSize < 0x1001) {
+    if (blockSize < 0x1000) {
         blockSize = 0x1000;
     }
     Mem_00a49d60* m = (Mem_00a49d60*)TlsGetValue(g_tls_0195b754);

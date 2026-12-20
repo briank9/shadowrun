@@ -1,36 +1,50 @@
-// STATUS: 1.4%
+// STATUS: 9.4% (from twin 00953540)
+// FUN_00953600: scans vector #i of 20-byte {handle,...,dist} entries for the smallest dist below 2500
+// and returns its resolved object (global handle table, volatile entry copy, 64-bit tag compare).
+struct Obj;
+struct HandleEntry { Obj* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+struct Entry { unsigned handle; int pad_4[3]; float dist; };
+struct EntryVec {
+  int alloc;
+  Entry* first;
+  Entry* last;
+  Entry* end_;
+  unsigned size() const { return first == 0 ? 0 : last - first; }
+  Entry* begin() { return first; }
+  Entry* end() { return last; }
+};
+struct Finder {
+  char pad_0[0x2b8];
+  EntryVec lists[1];
+  Obj* FindNearest(int i);
+};
+
 // FUNCTION: 00953600
-// FLAGS: /O2 /Gy /EHsc /MD /arch:SSE2
-
-struct Elem953 {
-    unsigned char pad[0x10];
-    float val;
-};
-
-struct Vec953 {
-    Elem953* begin;
-    Elem953* end;
-    Elem953* cap;
-    int pad;
-};
-
-struct Obj953 {
-    unsigned char pad[0x2bc];
-    Vec953 vecs[4];
-
-    float getMin(int idx);
-};
-
-float Obj953::getMin(int idx)
-{
-    if (vecs[idx].begin == 0 || (vecs[idx].end - vecs[idx].begin) == 0) {
-        return -1.0f;
+Obj* Finder::FindNearest(int i) {
+  if (lists[i].size() == 0) return 0;
+  float best = 2500.0f;
+  Obj* r = 0;
+  Entry* e = lists[i].end();
+  for (Entry* it = lists[i].begin(); it != e; ++it) {
+    if (best > it->dist) {
+      best = it->dist;
+      r = Resolve(&g_HandleTable[it->handle & 0xffff], it->handle);
     }
-    float best = 1e30f;
-    for (Elem953* it = vecs[idx].begin; it != vecs[idx].end; ++it) {
-        if ((double)best > (double)it->val) {
-            best = it->val;
-        }
-    }
-    return best;
+  }
+  return r;
 }

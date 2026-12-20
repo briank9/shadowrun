@@ -86,6 +86,29 @@ def fmt(kind, b):
     return b.hex()[:96] + ('...' if len(b) > 48 else '')
 
 
+def switch_table(s, syms, pe, va, start, off, target, exe_bytes):
+    """compare a switch's jump table (or its byte index table), which lies behind the function's code -> mismatch or None"""
+    orig = struct.unpack_from('<I', exe_bytes, off)[0]
+    rel = {v: i for (v, i, t) in s['relocs'] if t == 'DIR32'}
+    if target not in rel and exe_bytes[off - 3:off - 1] != b'\x0f\xb6': return None      # not a table (a plain label)
+    CHECKED['switch'] = CHECKED.get('switch', 0) + 1
+    if target in rel:                                    # dwords: case -> block
+        ours, theirs, p = [], [], target
+        _, raw = exe_read(pe, orig, 4096)
+        while p in rel and p - target < 4096:
+            ours.append(syms[rel[p]][2] + struct.unpack_from('<I', s['data'], p)[0] - start)
+            theirs.append(struct.unpack_from('<I', raw, p - target)[0] - va); p += 4
+        kind = 'switch'
+    else:                                                # bytes: value -> case number
+        end = min([v for v in rel if v > target] + [len(s['data'])])
+        ours = list(s['data'][target:end])
+        while ours and ours[-1] in (0xcc, 0x90): ours.pop()
+        _, raw = exe_read(pe, orig, len(ours)); theirs = list(raw or b''); kind = 'swindex'
+    if ours == theirs or not ours: return None
+    bad = [(k, x, y) for k, (x, y) in enumerate(zip(ours, theirs)) if x != y]
+    return (off, kind, f'table@{target - start:x}', ' '.join(f'[{k}]{x:x}' for k, x, _ in bad[:40]), ' '.join(f'[{k}]{y:x}' for k, _, y in bad[:40]) + f' ({len(bad)} of {len(ours)} entries)')
+
+
 def check_function(coff, syms, pe, va, fsym, exe_bytes):
     """-> list of mismatches (offset, kind, symbol, ours, original) for one 100%-matching function"""
     sec, start = coff.symbols[fsym]
@@ -100,6 +123,10 @@ def check_function(coff, syms, pe, va, fsym, exe_bytes):
         if tsec < 0 or name.startswith(SKIP_PREFIX): continue          # external / absolute
         ts = coff.sections[tsec]
         fl = ts['flags']
+        if fl & SCN_CODE and tsec == sec:
+            m = switch_table(s, syms, pe, va, start, off, tval + struct.unpack_from('<I', fbytes, off)[0], exe_bytes)
+            if m and m[2] not in seen: seen.add(m[2]); out.append(m)
+            continue
         if fl & (SCN_CODE | SCN_UDATA | SCN_LNK_INFO | SCN_LNK_REMOVE) or not fl & SCN_IDATA: continue
         if ts['name'].startswith(('.debug', '.xdata', '.drectve', '.CRT', '.rtc', '.tls', '.sxdata')): continue
         addend = struct.unpack_from('<I', fbytes, off)[0]

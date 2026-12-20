@@ -11,7 +11,7 @@ struct HitStats {
 bool HitStats::IsHitRatioBelow10() {
     bool r = false;
     if (m_c > 0) {
-        r = (ComputeHitRatio(m_4 + 16000) <= 0.1);
+        r = (ComputeHitRatio(m_4 + 16000) <= (double)0.1f);
     }
     return r;
 }

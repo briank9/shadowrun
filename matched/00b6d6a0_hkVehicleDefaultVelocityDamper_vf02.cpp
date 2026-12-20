@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 61.9% (244b; exact x87 vec ops, align(16), extern double zero; minor damping multiply scheduling)
+// STATUS: 62.3%
 // FUNCTION: 00b6d6a0
 // FLAGS: /O2 /Gy
 
@@ -55,5 +55,5 @@ void __thiscall hkVehicleDefaultVelocityDamper::vf02(float deltaTime, hkVehicleI
     outVel.w = factor * vel.w;
 
     body->activate();
-    ((void (__thiscall*)(void*, const hkVector4&))((*(void***)&body->vtbl_a0)[0x40 / 4]))(&body->vtbl_a0, outVel);
+    ((void (__thiscall*)(void*, const hkVector4&))((*(void***)&body->vtbl_a0)[0x44 / 4]))(&body->vtbl_a0, outVel);
 }

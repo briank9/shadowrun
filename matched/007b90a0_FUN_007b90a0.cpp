@@ -1,4 +1,4 @@
-// STATUS: 95.7% 277/277B exact; induction offset esi+0x08 vs esi+0x14 (twin of 007b5750)
+// STATUS: 97.8% (from twin 007b5750)
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;
@@ -20,7 +20,7 @@ struct Item_007b90a0 {
         b2 = o.b2;
         b3 = o.b3;
         return *this;
-    }
+    } char nend1[12];
 };
 
 struct Array_007b90a0 {

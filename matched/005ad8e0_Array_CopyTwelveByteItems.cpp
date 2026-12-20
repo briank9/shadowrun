@@ -1,13 +1,28 @@
-// STATUS: PARTIAL 35.8%
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /arch:SSE2
-// FUNCTION: 0x005ad8e0
-struct R16 { double a; int b; int c; };
-void Array_CopyTwelveByteItems(R16* dest, unsigned count, const R16* src) {
-    for (; count > 0; --count, ++dest) {
-        if (dest) {
-            dest->a = src->a;
-            dest->b = src->b;
-            dest->c = src->c;
-        }
-    }
-}
+// STATUS: 64.2% (from twin 00859af0)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern void* DAT_011e86d8;
+struct E { int a[3]; };
+template<> inline void std::allocator<E>::deallocate(E* p, size_t) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+typedef std::vector<E> M;
+
+
+void U1(M& v, M::iterator w, unsigned int n, const E& r) { v.insert(w, n, r); }
+typedef M::iterator (M::*PF1)(M::iterator, const E&); PF1 U2() { return &M::insert; }
+typedef void (M::*PF2)(unsigned int); PF2 U3() { return &M::reserve; }
+typedef void (M::*PF3)(unsigned int, E); PF3 U4() { return &M::resize; }
+typedef void (M::*PF4)(const E&); PF4 U5() { return &M::push_back; }
+void U6(M& v, M::iterator w, E* a, E* b) { v.insert(w, a, b); }
+typedef M::iterator (M::*PF5)(M::iterator); PF5 U7() { return &M::erase; }
+typedef M::iterator (M::*PF6)(M::iterator, M::iterator); PF6 U8() { return &M::erase; }
+void U9(M* d, const M& s) { new (d) M(s); }
+void U10(M& d, const M& s) { d = s; }
+typedef void (M::*PF7)(unsigned int, const E&); PF7 U11() { return &M::assign; }
+void U12(M* d) { d->~M(); }
+typedef void (M::*PF8)(unsigned int); PF8 U13() { return &M::resize; }
+void U14(M& v, M::const_iterator a, M::const_iterator b) { v.insert(v.end(), a, b); }
+
+// FUNCTION: 005ad8e0 ??$_Uninit_fill_n@PAUE@@IU1@V?$allocator@UE@@@std@@@std@@YAXPAUE@@IABU1@AAV?$allocator@UE@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z
+void stl_anchor_005ad8e0() {}

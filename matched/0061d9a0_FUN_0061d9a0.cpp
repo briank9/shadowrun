@@ -10,7 +10,7 @@ struct Tm61 {
 };
 // FUNCTION: 0061d9a0
 Tm61::Tm61() {
-    float c = 0.5f;
+    float c = 3.40282e+38f;
     i30 = 0;
     f2c = c;
     f4 = c;

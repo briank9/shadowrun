@@ -1,12 +1,14 @@
-// STATUS: 59.1% partial; see log
-struct A413ed0 {
-  char pad_0[0x2d0];
-  unsigned f2d0;
-  bool Fn();
+// STATUS: MATCH (from twin 00634e40)
+// FUN_00413ed0 (19 bytes), see tools/match/gen_bool.py
+struct S {
+    char pad_0[0x2d0];
+    unsigned f;                              // +0x4
+    int H() { if (f >= 4) return 1; return 0; }
+    bool FUN_00413ed0();
 };
 
 // FUNCTION: 00413ed0
-bool A413ed0::Fn() {
-  int t = (f2d0 < 4) ? -1 : 0;
-  return (t + 1) == 0;
+bool S::FUN_00413ed0()
+{
+    return !(char)H();
 }

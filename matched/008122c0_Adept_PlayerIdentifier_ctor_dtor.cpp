@@ -1,4 +1,4 @@
-// STATUS: 90.7% baseline verified (unchanged)
+// STATUS: 91.6%
 // sr::Bot_Purchase: pick the best/second-best purchasable pair entry and try to buy it.
 struct Key {
     int lo, hi;
@@ -15,7 +15,7 @@ struct IdPair {
 struct IdHead {
     virtual void v0();
     char valid;
-    char name[0x48 - 5];
+    char name[0x58 - 5];
     IdHead() : valid(0) {}
 };
 struct Identifier : IdPair, IdHead {

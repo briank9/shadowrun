@@ -1,96 +1,106 @@
-// STATUS: 17.4% EH frame and std::bad_alloc throw diff
+// STATUS: 76.4% (from twin 00bd2a40)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#include <new>
+
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);   // 0x4665d0
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();     // 0x466680
+extern void* g_heap;
+
+inline void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
+struct WS {
+    wchar_t* s;
+    long* Rc() const { return (long*)((char*)s - 4); }
+    ~WS() {
+        if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(Rc()); }
+    }
+};
+struct Utf8 {
+    char* s;
+    Utf8(const char* src);
+    long* Rc() const { return (long*)((char*)s - 4); }
+    ~Utf8() {
+        if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(Rc()); }
+    }
+};
+WS String_AssignFromUtf8(const Utf8& src);
+
+struct ImageInfo { unsigned Width, Height, Depth, MipLevels, Format, ResourceType, ImageFileFormat; };
+extern "C" long __stdcall D3DXGetImageInfoFromFileA(const char* name, ImageInfo* info);
+
+struct File {
+    int d0[3];
+    int end;
+    int pos;
+    int d14;
+    int base;
+    int d1c[5];
+    File();
+    ~File();
+    void Open(const WS& name, unsigned access, int share, int disp, int flags, int x);
+    void Read(void* buf, int size);
+    int Size() const { return end - pos + base; }
+};
+
+struct MemStream {
+    int f4;
+    char f8;
+    void* buf;
+    void* end;
+    void* cur;
+    int mode;
+    MemStream(void* b, int size, int mode);
+    virtual ~MemStream() {}
+};
+
+struct TexMgr {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5(); virtual void s6();
+    virtual long Create(MemStream* s, unsigned w, unsigned h, int mips, int usage, unsigned fmt, int pool,
+                        int filter, int mipFilter, int colorKey, void* srcInfo, void** out);
+#define FOUR(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
+    FOUR(v08_) FOUR(v12_) FOUR(v16_) FOUR(v20_) FOUR(v24_)
+    FOUR(v28_) FOUR(v32_) FOUR(v36_) FOUR(v40_) FOUR(v44_) FOUR(v48_)
+#undef FOUR
+    virtual void v52();
+    virtual void v53();
+    virtual void Release(void* texture);
+    virtual void v55();
+    virtual long CreateCube(unsigned edge, int mips, int usage, unsigned fmt, int pool, void** out);
+};
+extern TexMgr* g_texMgr;
+
+void CopyCubeFaces(void* cube, int level, void* texture, int srcLevel);
+
 // FUNCTION: 00bd2c90
-// FLAGS: /O2 /Gy /EHsc
-extern "C" {
-    int __stdcall D3DXGetImageInfoFromFileA(const char* path, void* info);
-    void* __cdecl Mem_AllocWithTlsHeap(unsigned int size, int heap);
-    void __cdecl Mem_FreeOrRelease(void* ptr, int heap);
-    long __stdcall InterlockedDecrement(long*);
-    void __cdecl func_00bd1300(unsigned int, int, unsigned int, int);
-}
-
-extern int DAT_011e86d8;
-
-struct BD2C_String {
-    char* m_data;
-    BD2C_String(const char* s);
-    ~BD2C_String();
-};
-
-struct BD2C_Stream {
-    char pad[0x24];
-    BD2C_Stream(void* buf, unsigned int size, int flag);
-    ~BD2C_Stream();
-};
-
-struct BD2C_File {
-    char pad[0x30];
-    BD2C_File();
-    ~BD2C_File();
-    void open(const char* path, unsigned int access, int share, int disp, unsigned int flags, int tmpl);
-    void read(void* buf, unsigned int size);
-    unsigned int getSize();
-};
-
-struct BD2C_Device {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void loadSurface(void* stream, unsigned int size, unsigned int w, unsigned int h, int d, unsigned int fmt, int usage, int pool, int filter, int mipFilter, unsigned int colorKey, void* outInfo);
-    // placeholders to reach +0xd8 and +0xec
-    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2C();
-    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3C();
-    virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4C();
-    virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5C();
-    virtual void vf60(); virtual void vf64(); virtual void vf68(); virtual void vf6C();
-    virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7C();
-    virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8C();
-    virtual void vf90(); virtual void vf94(); virtual void vf98(); virtual void vf9C();
-    virtual void vfA0(); virtual void vfA4(); virtual void vfA8(); virtual void vfAC();
-    virtual void vfB0(); virtual void vfB4(); virtual void vfB8(); virtual void vfBC();
-    virtual void vfC0(); virtual void vfC4(); virtual void vfC8(); virtual void vfCC();
-    virtual void vfD0(); virtual void vfD4();
-    virtual void releaseTex(void* p);
-    virtual void vfDC(); virtual void vfE0(); virtual void vfE4(); virtual void vfE8();
-    virtual void createTex(unsigned int w, unsigned int h, unsigned int d, int levels, int usage, unsigned int fmt, int pool, void** out);
-};
-
-extern BD2C_Device* DAT_0127967c;
-
-int __cdecl LoadCubemapTexture(const char* path, unsigned int* info) {
-    unsigned int localInfo[7];
-    if (!info) info = localInfo;
-    D3DXGetImageInfoFromFileA(path, info);
-    if (info[4] == 0x14) {
-        info[4] = 0x16;
+void* CubeTexture_LoadFromFile(const char* name, ImageInfo* info)
+{
+    ImageInfo local;
+    if (info == 0)
+        info = &local;
+    D3DXGetImageInfoFromFileA(name, info);
+    if (info->Format == 0x14)
+        info->Format = 0x16;
+    File f;
+    {
+        Utf8 u(name);
+        f.Open(String_AssignFromUtf8(u), 0x80000000, 1, 3, 0x8000000, 0);
     }
-    BD2C_File file;
-    BD2C_String str(path);
-    file.open(str.m_data, 0x80000000u, 1, 3, 0x08000000u, 0);
-    unsigned int sz = file.getSize();
-    void* buf = Mem_AllocWithTlsHeap(sz, DAT_011e86d8);
-    if (!buf) {
-        throw 0;
-    }
-    file.read(buf, sz);
-    BD2C_Stream stream(buf, sz, 0);
-    void* s1 = 0;
-    DAT_0127967c->loadSurface(&stream, info[0], info[1], 1, 0, info[4], 2, -1, -1, 0, 0, &s1);
-    Mem_FreeOrRelease(buf, DAT_011e86d8);
-    unsigned int w = info[1];
-    unsigned int total = info[0];
-    unsigned int d = total / w;
-    unsigned int fmt = info[4];
-    void* s2 = 0;
-    DAT_0127967c->createTex(w, w, d, 1, 0, fmt, 2, &s2);
-    info[0] = w;
-    info[1] = w;
-    info[2] = d;
-    func_00bd1300((unsigned int)s2, 0, (unsigned int)s1, 0);
-    DAT_0127967c->releaseTex(s1);
-    return 0;
+    int size = f.Size();
+    void* buf = Mem_AllocWithTlsHeap(f.Size(), g_heap);
+    if (buf == 0)
+        throw std::bad_alloc();
+    f.Read(buf, f.Size());
+    MemStream s(buf, size, 0);
+    void* res;
+    g_texMgr->Create(&s, info->Width, info->Height, 1, 0, info->Format, 2, -1, -1, 0, 0, &res);
+    Mem_FreeOrRelease(buf, g_heap);
+    unsigned edge = info->Height / 4;
+    info->Height = edge;
+    info->Width = edge;
+    void* cube;
+    g_texMgr->CreateCube(edge, 1, 0, info->Format, 2, &cube);
+    CopyCubeFaces(cube, 0, res, 0);
+    g_texMgr->Release(res);
+    return cube;
 }

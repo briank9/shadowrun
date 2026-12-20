@@ -24,7 +24,7 @@ struct VolListObj {
 
 void VolListObj::List_FindNegativeVolumeOrPost() {
     for (VolNode* p = head; p != 0; p = p->next) {
-        if (p->vol < -96.3f) {
+        if (p->vol < -0.01f) {
             return;
         }
     }

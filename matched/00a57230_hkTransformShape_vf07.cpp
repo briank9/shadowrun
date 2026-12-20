@@ -1,4 +1,4 @@
-// STATUS: 71.1%
+// STATUS: 96.6%
 // FUNCTION: 00a57230
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
 
@@ -42,9 +42,9 @@ __forceinline void hkVector4::_setTransformedInversePos(const hkTransform& t, co
     hkReal v0 = v.x - t.m_translation.x;
     hkReal v1 = v.y - t.m_translation.y;
     hkReal v2 = v.z - t.m_translation.z;
-    x = t.m_rotation(0, 0) * v0 + t.m_rotation(1, 0) * v1 + t.m_rotation(2, 0) * v2;
-    y = t.m_rotation(0, 1) * v0 + t.m_rotation(1, 1) * v1 + t.m_rotation(2, 1) * v2;
-    z = t.m_rotation(0, 2) * v0 + t.m_rotation(1, 2) * v1 + t.m_rotation(2, 2) * v2;
+    x = t.m_rotation(0, 0) * v0 + t.m_rotation(1, 0) * v1 + t.m_rotation(3, 0) * v2;
+    y = t.m_rotation(0, 1) * v0 + t.m_rotation(1, 1) * v1 + t.m_rotation(3, 1) * v2;
+    z = t.m_rotation(0, 3) * v0 + t.m_rotation(1, 3) * v1 + t.m_rotation(3, 3) * v2;
     w = 0.0f;
 }
 

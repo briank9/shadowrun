@@ -19,7 +19,7 @@ struct Evt : EvtBase {
 };
 
 Evt* Evt::Make() {
-    EvtBase::Init("evt");
+    EvtBase::Init("Watchdog");
     *(void**)this = (void*)&g_evtVtbl;
     g_evtInst = this;
     b = 0;

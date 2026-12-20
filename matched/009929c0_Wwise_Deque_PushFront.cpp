@@ -1,31 +1,32 @@
+// STATUS: 35.6% (from twin 009de5d0)
+// FUNCTION: 009929c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 009929c0
-struct Entry {
-    unsigned long a;
-    unsigned long b;
+
+struct AkArray {
+    unsigned int m_uReserved;
+    void** m_pItems;
+    void** m_pEnd;
+
+    bool GrowArray(unsigned int in_uGrowBy);
+
+    void** AddLast() {
+        unsigned int cElements = (unsigned int)(m_pEnd - m_pItems);
+        if (cElements >= m_uReserved) {
+            if (!GrowArray(8))
+                return 0;
+        }
+        if (cElements < m_uReserved)
+            return m_pEnd++;
+        return 0;
+    }
+
+    void** AddLast(void* in_rItem);
 };
 
-struct Deque {
-    unsigned long m_uReserved; // +0x00
-    Entry* m_pItems;           // +0x04
-    Entry* m_pEnd;             // +0x08
-
-    bool GrowArray(unsigned long uGrowBy);
-    Entry* Deque_PushFront(unsigned long in_uIndex);
-};
-
-Entry* Deque::Deque_PushFront(unsigned long in_uIndex) {
-    unsigned long uLength = (unsigned long)(m_pEnd - m_pItems);
-    if (uLength >= m_uReserved) {
-        if (!GrowArray(8) || uLength >= m_uReserved)
-            return 0;
-    }
-    Entry* pCur = m_pEnd;
-    m_pEnd = pCur + 1;
-    while (pCur > &m_pItems[in_uIndex]) {
-        *pCur = *(pCur - 1);
-        --pCur;
-    }
-    return &m_pItems[in_uIndex];
+void** AkArray::AddLast(void* in_rItem) {
+    void** pItem = AddLast();
+    if (pItem)
+        *pItem = in_rItem;
+    return pItem;
 }

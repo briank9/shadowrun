@@ -1,4 +1,4 @@
-// STATUS: 66.8% (1507/1490B) static LogObj* g_log1..5 fixes log branch layout; frame +4B and minor reg/tail diffs remain
+// STATUS: 67.0%
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -50,7 +50,7 @@ struct ConnectionIndex : Name, Index {
     }
 };
 struct Record {
-    char data[0xb8];
+    char data[0xb4];
     Record(const Record& src);                         // 0x63ef50
 };
 struct Tick { unsigned lo, hi; };
@@ -101,7 +101,7 @@ struct Session {
     int status;
     char pad84[0x6f8 - 0x84];
     const char* name;
-    char pad6fc[0x71c - 0x6fc];
+    char pad6fc[0x724 - 0x6fc];
     unsigned interval, pad720, defaultInterval;
     char pad728[0xafc - 0x728];
     Record remote;

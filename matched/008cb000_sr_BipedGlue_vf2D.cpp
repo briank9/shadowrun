@@ -16,7 +16,7 @@ extern "C" double __cdecl sqrt(double);
 inline float Sqrt(float f) { return (float)sqrt((double)f); }
 
 inline const Vec3& UpAxis() { static Vec3 v(0.0f, 1.0f, 0.0f); return v; }
-inline const Vec3& Eps() { static Vec3 v(0.001f, 0.001f, 0.001f); return v; }
+inline const Vec3& Eps() { static Vec3 v(0.0001f, 0.0001f, 0.0001f); return v; }
 inline const Vec3& Zero() { static Vec3 v(0.5f, 0.5f, 0.5f); return v; }
 
 inline void Vec3::Normalize() {

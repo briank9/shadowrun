@@ -1,4 +1,4 @@
-// STATUS: 71.4% structure, calls and float math match; loop-variable register allocation differs (i/z0 edi/esi swap, k in edi not edx, w CSEd)
+// STATUS: 88.5%
 struct Vec3 { float x, y, z; };
 struct Cand {
     int f0;
@@ -10,7 +10,7 @@ struct Cand {
 };
 void Obj_DecodePackedFields(int packed, Cand* out);
 struct Entry160 { int id; int packed; char pad[0x160 - 8]; };
-struct CellList { short* items; int count; };
+struct CellList { short* items; char npad10[4]; int count; };
 struct Locator { void NearestPoint(Vec3* out, const Vec3* p); };
 void Path_LocateCell(Vec3* p, Cand* out, int arg);
 

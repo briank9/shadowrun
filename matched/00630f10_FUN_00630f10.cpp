@@ -1,5 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00b88d8e)
 // FUNCTION: 00630f10
+extern wchar_t g_text_0153ef88[];
 wchar_t* FUN_00630f10() {
-  return L"XuiElement";
+  return g_text_0153ef88;
 }

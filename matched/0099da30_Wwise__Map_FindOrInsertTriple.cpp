@@ -1,38 +1,48 @@
-// FLAGS: /O2 /Gy
+// STATUS: 17.9% (from twin 009cb4f0)
 // COMPILER: 1310
-// FUNCTION: 0099da30 ?FindOrInsert@Map@@QAEPAJJJJ@Z
-struct Triple {
-    long k1;
-    long k2;
-    long val;
+// FLAGS: /O2 /Gy
+
+struct Val8 {
+    int v1;
+    int v2;
 };
 
-struct Map {
-    int pad00;
-    Triple* m_begin;
-    Triple* m_end;
-    Triple* AddLast();
-    long* FindOrInsert(long k1, long k2, long val);
+struct Pair12 {
+    int key;
+    Val8 val;
 };
 
-long* Map::FindOrInsert(long k1, long k2, long val) {
-    Triple* it = m_begin;
-    Triple* end = m_end;
-    while (it != end) {
-        if (it->k1 == k1 && it->k2 == k2) {
-            long* p = &it->val;
-            if (p) {
-                *p = val;
-                return p;
-            }
-            break;
+struct Map12 {
+    int m_uReserved;
+    Pair12* m_pItems;
+    Pair12* m_pEnd;
+
+    Pair12* AddLast();
+    Val8* Exists(int key) {
+        Pair12* it = m_pItems;
+        while (it != m_pEnd) {
+            if (it->key == key)
+                break;
+            ++it;
         }
-        ++it;
+        return (it != m_pEnd) ? &it->val : 0;
     }
-    Triple* t = AddLast();
-    if (!t) return 0;
-    t->k2 = k2;
-    t->k1 = k1;
-    t->val = val;
-    return &t->val;
+
+    Val8* Set(int key, Val8 val);
+};
+
+// FUNCTION: 0099da30
+Val8* Map12::Set(int key, Val8 val) {
+    Val8* p = Exists(key);
+    if (p) {
+        *p = val;
+    } else {
+        Pair12* pItem = AddLast();
+        if (pItem) {
+            pItem->key = key;
+            pItem->val = val;
+            p = &pItem->val;
+        }
+    }
+    return p;
 }

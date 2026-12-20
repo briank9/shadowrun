@@ -1,42 +1,27 @@
-// FUNCTION: 00815140
-// FLAGS: /O2 /Gy /EHsc /MD
-
-extern int g_19595c4;
-extern void* g_vftable;
-void* __cdecl srAlloc(unsigned int size, void* heap);
-inline void* operator new(unsigned int n, void* p) { return p; }
+// STATUS: 58.3% (from twin 0084f490)
+// Factory: allocate 0x44 bytes with the caller's tag and construct the object in place: base ctor out of line
+// (argument from a global), then the inline derived ctor (1 member store(s) around the vptr store).
+extern int g_ctorArg;
+void* __cdecl Mem_AllocTagged(unsigned size, int tag);
+inline void* operator new(unsigned, void* p) { return p; }
 
 struct Base {
-    void* vptr;
-    char pad_04[0x20];
-    Base(int a);
+    Base(int x);
+    virtual ~Base();
 };
-
-struct Derived : public Base {
-    int m_24;
-    int pad_28;
-    float m_2c;
-    int pad_30;
-    int m_34;
-    char pad_38[0x08];
-    int m_40;
-    char pad_44[0x14];
-
-    Derived() : Base(g_19595c4)
-    {
-        vptr = &g_vftable;
-        m_24 = 2;
-        m_34 = 4;
-        m_2c = 1.0f;
-        m_40 = 0;
+struct Obj : Base {
+    char pad_4[0x28];
+    float f_2c;                              // +0x2c
+    Obj(int x) : Base(x) {
+        { float& q = f_2c; q = 1000.0f; }
     }
+    virtual ~Obj();
 };
 
-Derived* __cdecl FUN_00815140(void* heap)
+// FUNCTION: 00815140
+Obj* Obj_Create_00815140(int tag)
 {
-    void* p = srAlloc(0x58, heap);
-    if (p) {
-        return new (p) Derived();
-    }
+    void* m = Mem_AllocTagged(0x58, tag);
+    if (m) return new (m) Obj(g_ctorArg);
     return 0;
 }

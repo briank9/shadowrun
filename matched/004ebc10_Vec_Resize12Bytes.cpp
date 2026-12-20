@@ -1,4 +1,4 @@
-// STATUS: 83.5% stack slots and register allocation differ during dependency sorting.
+// STATUS: 89.4%
 // Object manager processes ready items in batches, draining the queue between batches.
 extern "C" void* __cdecl memset(void*, int, unsigned);
 extern "C" __declspec(dllimport) void __cdecl qsort(void*, unsigned, unsigned, int (__cdecl*)(const void*, const void*));
@@ -49,7 +49,7 @@ __forceinline Obj* Resolve(HandleEntry* p, const unsigned& h) {
     return 0;
 }
 
-struct Item { int pad0; Obj* obj; int pad8[3]; };
+struct Item { int pad0; Obj* obj; int pad8[5]; };
 struct Record { Item* item; int priority; Item* dependency; };
 int __cdecl Cmp_RecordByKeyThenId(const void*, const void*);
 

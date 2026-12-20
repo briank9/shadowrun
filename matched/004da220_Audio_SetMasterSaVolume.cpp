@@ -11,6 +11,6 @@ struct AudioMgr {
 // FUNCTION: 004da220
 void AudioMgr::SetMasterMusicVol(float vol) {
     if (flagD != 0) {
-        AK::SoundEngine::SetRTPCValue(L"MasterMusicVol", vol, 0xffffffff);
+        AK::SoundEngine::SetRTPCValue(L"MasterSAVol", vol, 0xffffffff);
     }
 }

@@ -1,40 +1,24 @@
-// STATUS: 7.3% loop/call layout diff
-// FLAGS: /O2 /Gy
+// STATUS: 9.6% (from twin 005557e0)
+// FUNCTION: 006139e0
+struct SkeletonGlue;
 
-struct Guard {
-    void run(void* out, void* item);
-};
-
-struct World {
-    char m_pad00[0x154];
-    Guard* m_guard;
-};
-
-struct Item {
-    void release(void* out, int flag);
+struct SnapItem {
+    void Invoke(SkeletonGlue* s);
+    void Refresh(SkeletonGlue* s);
 };
 
 struct SkeletonGlue {
-    char m_pad00[0x20];
-    unsigned char m_flag;
-    char m_pad21[3];
-    int m_count;
-    char m_pad28[4];
-    Item** m_items;
-
-    void finish(World* w, void* arg);
-    void vf14(World* w, void* arg);
+    char pad_0[0x2e0];
+    SnapItem** items_2e0;
+    int count_2e4;
+    void vf14();
 };
 
-// FUNCTION: 006139e0
-void SkeletonGlue::vf14(World* w, void* arg) {
-    for (int i = 0; i < m_count; ++i) {
-        Item* item = m_items[i];
-        if (m_flag) {
-            w->m_guard->run(&w, item);
-        }
-        char tmp[8];
-        item->release(tmp, 0);
+void SkeletonGlue::vf14()
+{
+    for (int i = 0; i < count_2e4; ++i) {
+        SnapItem* it = items_2e0[i];
+        it->Invoke(this);
+        it->Refresh(this);
     }
-    finish(w, arg);
 }

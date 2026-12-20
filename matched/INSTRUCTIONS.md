@@ -1884,3 +1884,12 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
 - Float sums with swapped operand loads (`a*b + c*d`, same instructions, other order): cl ignores the order inside one plain expression,
   but parentheses and inline helpers (a method on the matrix, per-component or returning Vec3) do change it. Generate 100+ mixes
   and compile them instead of guessing: 006c8120 (4x3 transform) went 6.6% -> MATCH in one 150-version run.
+- Ref-counted string copied inline (InterlockedIncrement): write `if (s != 0) { long* r = (long*)(s - 4); InterlockedIncrement(r); }`.
+  The named local fixes the eax/ecx/edx rotation after it (map operator[]: 84.7% -> 100%, 11 functions).
+- Wwise list RemoveItem: put the range test in a bool first: `bool b = i < start || i >= start + n; if (b) {Free} else {...} --count;`.
+- XUI*Command ctors (`mov eax,4; mov [esi+8],eax`): a base struct ctor sets size = 4, the derived ctor body assigns type and size again.
+- Repeated vtable stores in a ctor: use real classes with virtual functions (plain stores are removed as dead), and
+  `__declspec(novtable)` on a base that shows no store of its own.
+- Extra 4 bytes of stack and shuffled registers around list inserts: use the real `std::list` with the game allocator.
+- Wwise command structs: the order of the field assignments decides registers; generate the permutations.
+- Maintainer tools for near misses: `twinport.py` (copy a solved twin), `numfix.py` (wrong numbers), `shuffle.py` (small rewrites).

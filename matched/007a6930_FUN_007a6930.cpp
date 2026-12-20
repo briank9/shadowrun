@@ -8,7 +8,7 @@ bool __cdecl Near(float* p, float x) {
     float v = *p;
     float d = (float)((double)v - (double)x);
     float ad = (float)fabs((double)d);
-    bool r = ad > 0.001f;
+    bool r = ad > 0.01f;
     *p = x;
     return r;
 }

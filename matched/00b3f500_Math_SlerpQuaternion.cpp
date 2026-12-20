@@ -1,4 +1,4 @@
-// STATUS: 68.8% 574 vs 570 bytes, ESI saved later, midpoint spill slots and x87 normalization schedule differ
+// STATUS: 69.2%
 // FLAGS: /O2 /Gy
 #include <math.h>
 struct __declspec(align(16)) Vec4 {
@@ -24,7 +24,7 @@ struct __declspec(align(16)) Vec4 {
     }
 };
 struct Motion {
-    Vec4 pos0, pos1;
+    char npad1[20]; Vec4 pos0, pos1;
     Vec4 rotation0, rotation1;
 };
 

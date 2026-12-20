@@ -1,34 +1,53 @@
+// STATUS: 60.3% (from twin 0099d600)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 0099d5c0
-// STATUS: 52.5%
-struct Pair {
-    int key;
-    int* val;
+
+struct Sub
+{
+    int m_0;
+    int m_4;
+    int m_8;
+
+    void Reset() { m_8 = m_4; }
 };
-struct Map {
+
+struct Inner
+{
+    char pad[0x3c];
+    Sub m_sub;
+};
+
+struct Entry
+{
+    int key;
+    Inner* val;
+};
+
+struct Table
+{
     int pad0;
     int pad4;
-    Pair* m_begin;
-    Pair* m_end;
-    int SetValueByKey(int key, int val);
-};
-int Map::SetValueByKey(int key, int val) {
-    Pair* p = m_begin;
-    Pair* end = m_end;
-    if (p != end) {
-        do {
-            if (p->key == key)
+    Entry* begin;
+    Entry* end;
+
+// FUNCTION: 0099d5c0
+    int ResetEntry(int key)
+    {
+        Entry* cur = begin;
+        while (cur != end)
+        {
+            if (cur->key == key)
                 break;
-            ++p;
-        } while (p != end);
-        if (p != end) {
-            int** pv = &p->val;
-            if (pv) {
-                (*pv)[1] = val;
-                return 1;
-            }
+            cur++;
         }
+        Inner** res = (cur != end) ? &cur->val : 0;
+        if (res != 0)
+        {
+            (*res)->m_sub.Reset();
+            return 1;
+        }
+        return 0x14;
     }
-    return 0x14;
-}
+};
+
+int (Table::*pReset)(int) = &Table::ResetEntry;

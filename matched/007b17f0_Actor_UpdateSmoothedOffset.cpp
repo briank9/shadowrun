@@ -38,7 +38,7 @@ struct Actor {
         if (remaining > 0.0f) {
             float t = 1.0f - remaining / duration;
             float value = 0.0f;
-            if (t > 0.33f) value = (t - 0.33f) / 0.67f;
+            if (t > 0.33f) value = (t - 0.33f) / 0.6699999868869781;
             return raw * powf(value, 2.0f);
         }
         return raw;

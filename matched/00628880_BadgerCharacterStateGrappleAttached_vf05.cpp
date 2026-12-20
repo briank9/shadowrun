@@ -1,62 +1,68 @@
-// STATUS: 15.2% inverted branch order + stdcall ret 0xc; prologue alignment differs
+// STATUS: 60.3% (from twin 00628790)
 // FUNCTION: 00628880
-struct Sub {
-    char pad[0x64];
-    char m_64;
-    char m_65;
+// FLAGS: /O2 /Oy /Gy /GS- /EHs-c- /arch:SSE2
+
+struct __declspec(align(16)) hkVector4 {
+    float x, y, z, w;
+};
+
+struct Output {
+    hkVector4 a; // +0x0
+    hkVector4 b; // +0x10
+};
+
+struct Info {
+    char pad_0[0x30];
+    hkVector4 vec; // +0x30
+    char pad_40[0x24];
+    bool flag64;   // +0x64
+    bool flag65;   // +0x65
 };
 
 struct Ctx {
-    char pad0[0x8];
-    char m_8;
-    char pad9[0x28];
-    char m_31;
-    char pad32[0x6e];
-    Sub* m_a0;
+    char pad_0[0x8];
+    bool flag8;    // +0x8
+    char pad_9[0x28];
+    bool flag31;   // +0x31
+    char pad_32[0x6e];
+    Info* info;    // +0xa0
 };
 
-struct __declspec(align(16)) Out {
-    float a, b, c, d;
-    float e, f, g, h;
+struct State {
+    void helper(int mode, Ctx* ctx, Output* out);
 };
 
-struct BadgerCharacterStateGrappleAttached {
-    void hk_00b65900(int mode, Ctx* ctx, Out* out);
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void __stdcall vf05(void* self, Ctx* ctx, Out* out);
-};
-
-void __stdcall BadgerCharacterStateGrappleAttached::vf05(void* self, Ctx* ctx, Out* out) {
-    if (ctx->m_a0->m_64 == 0) {
-        if (ctx->m_8 != 0) {
-            hk_00b65900(1, ctx, out);
-            return;
+void __stdcall vf05_00628880(State* self, Ctx* ctx, Output* out) {
+    Info* info = ctx->info;
+    hkVector4 zero;
+    if (!info->flag64) {
+        if (ctx->flag8) {
+            self->helper(1, ctx, out);
+        } else if (ctx->flag31) {
+            self->helper(0, ctx, out);
+        } else {
+            self->helper(2, ctx, out);
         }
-        if (ctx->m_31 != 0) {
-            hk_00b65900(0, ctx, out);
-            return;
-        }
-        hk_00b65900(2, ctx, out);
         return;
     }
-    if (ctx->m_a0->m_65 == 0) {
-        hk_00b65900(5, ctx, out);
+    if (info->flag65) {
+        self->helper(5, ctx, out);
         return;
     }
-    if (ctx->m_31 != 0) {
-        hk_00b65900(0, ctx, out);
-        return;
-    }
-    out->b = 0.0f;
-    out->c = 0.0f;
-    out->d = 0.0f;
-    out->a = 0.0f;
-    out->e = 0.0f;
-    out->f = out->b;
-    out->g = out->c;
-    out->h = out->d;
+    zero.x = 0.0f;
+    zero.y = 0.0f;
+    zero.z = 0.0f;
+    zero.w = 0.0f;
+    out->a.x = zero.x;
+    out->a.y = zero.y;
+    out->a.z = zero.z;
+    out->a.w = zero.w;
+    out->a.x = info->vec.x;
+    out->a.y = info->vec.y;
+    out->a.z = info->vec.z;
+    out->a.w = info->vec.w;
+    out->b.x = out->a.x;
+    out->b.y = out->a.y;
+    out->b.z = out->a.z;
+    out->b.w = out->a.w;
 }

@@ -53,7 +53,7 @@ void Shader_BuildFloat2Strings()
     String_FormatVarArgs(&a, "%d", g_1278);
     String_FormatVarArgs(&b, "%d", g_127c);
     String_FormatVarArgs(&c, "float2(%f, %f)", (double)g_1288, 1.0 / (double)g_1288);
-    SetConst("SCREEN_W", a);
-    SetConst("SCREEN_H", b);
-    SetConst("SCREEN_TEXEL", c);
+    SetConst("SHADOW_BUFFER_COUNT", a);
+    SetConst("SHADOW_BUFFER_SIZE", b);
+    SetConst("HDR_RANGE", c);
 }

@@ -18,7 +18,7 @@ void Shell::LoadShadowrunSkin() {
         skinState = 1;
         UnloadSkin(0);
         wchar_t* path;
-        if (g_manager->LoadXuiScenePath(L"srshell.xzp", L"_skin_shadowrun_game.xur", &path) >= 0) {
+        if (g_manager->LoadXuiScenePath(L"srshell.xzp", L"_skin_shadowrun_loading.xur", &path) >= 0) {
             LoadSkin(path, 0);
             FreeIfNonNull(&path);
         }

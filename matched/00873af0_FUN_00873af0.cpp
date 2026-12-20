@@ -1,27 +1,33 @@
-inline void* operator new(unsigned int, void* p) { return p; }
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
-void* __cdecl Alloc(unsigned int sz, void* tag);
-extern void* g_arg;
+// STATUS: 44.9% (from twin 0082f690)
+#include <new>
+extern int g_01959678;
+void* __cdecl Mem_New100(unsigned int size, int align);   // 0046dc70
 struct Base {
-  virtual void v0();
-  char pad[0x44];
-  Base(void* arg);
+  virtual void B();
+  char pad[0x40];
+  Base(int g) throw();     // 005b21e0
 };
-struct Derived : Base {
-  int f48, f4c, f50;
-  unsigned char f54; char pad55[3];
-  int f58, f5c;
-  unsigned char f60; char pad61[3];
-  int f64, f68;
-  unsigned char f6c; char pad6d[3];
-  int f70, f74;
-  float f78, f7c;
-  Derived() : Base(g_arg), f48(0), f4c(0), f50(0), f54(0), f58(0), f5c(0), f60(0),
-              f64(0), f68(0), f70(0), f74(0), f6c(0), f78(0.0f), f7c(0.0f) {}
+struct Tail {
+  int f0;
+  int f4;
+  unsigned char b8;
+  unsigned char b9;
+  Tail() throw() {
+    f0 = 0;
+    f4 = 0;
+    b8 = 0;
+    b9 = 0;
+  }
 };
+struct Obj : Base {
+  virtual void B();
+  Tail t;
+  Obj(int g) throw() : Base(g) {}
+};
+
 // FUNCTION: 00873af0
-Derived* __cdecl CreateDerived(void* tag) {
-  Derived* p = (Derived*)Alloc(0x80, tag);
-  if (p) return new (p) Derived();
+Obj* Fn(int a) {
+  Obj* p = (Obj*)Mem_New100(0x80, a);
+  if (p) return new (p) Obj(g_01959678);
   return 0;
 }

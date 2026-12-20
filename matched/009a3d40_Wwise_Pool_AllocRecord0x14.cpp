@@ -1,29 +1,37 @@
-// STATUS: 57.5%
+// STATUS: 67.8% (from twin 00995280)
+// Wwise::Pool_AllocRecord0x14
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-inline void* operator new(unsigned int, void* p) { return p; }
-struct Rec20 {
-    int f0;
-    int f4;
-    int f8;
-    int fc;
-    int f10;
-    Rec20() : f8(0), fc(0), f10(0) {}
+
+inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+
+struct Elem20 {
+    int d[5];
+    Elem20();
 };
-struct Pool {
+
+struct Vec20 {
     unsigned int cap;
-    Rec20* begin;
-    Rec20* end;
-    bool Grow(int n);
-    Rec20* Alloc();
+    Elem20* begin;
+    Elem20* end;
+
+    bool GrowArray(unsigned int n);
+    Elem20* AddLast();
 };
 
 // FUNCTION: 009a3d40
-Rec20* Pool::Alloc() {
-    unsigned int n = (unsigned int)(end - begin);
-    if (n < cap || (Grow(1) && n < cap)) {
-        new (end) Rec20();
-        return end++;
+Elem20* Vec20::AddLast() {
+    unsigned int len = (unsigned int)(end - begin);
+    if (len >= cap) {
+        if (!GrowArray(1)) {
+            return 0;
+        }
+    }
+    if (len < cap) {
+        new (end) Elem20();
+        Elem20* r = end;
+        end = r + 1;
+        return r;
     }
     return 0;
 }

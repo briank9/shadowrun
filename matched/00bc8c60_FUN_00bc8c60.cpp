@@ -1,4 +1,7 @@
-// STATUS: 76.7% x87 float copy of 4 floats; original loads the out pointer before the first fld (tried 3 variants)
+// STATUS: 96.7% (from twin 007a0820)
+// `V Get() const { V r; r.x = x; ...; return r; }` - V has a user ctor (hidden pointer), x87 float copies.
+struct V { float x, y, z, w; V() {} };
+struct X { char npad3[80]; float x, y, z, w; V Get() const; };
+
 // FUNCTION: 00bc8c60
-struct S { char pad_0[0x50]; float f_50; float f_54; float f_58; float f_5c; void Havok_FUN_00bc8c60(float* out, int a, int b, int c); };
-void S::Havok_FUN_00bc8c60(float* out, int a, int b, int c) { out[0] = f_50; out[1] = f_54; out[2] = f_58; out[3] = f_5c; }
+V X::Get() const { V r; r.x = x; r.y = y; r.z = z; r.w = w; return r; }

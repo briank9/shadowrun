@@ -1,12 +1,13 @@
-// STATUS: 15.1% improved from 13.2% (46 vs 53B). Uses while (first != last) { *--dend = *--last; } with E58::operator=.
-struct E58 {
-    int a, b, c, d;
-    E58& operator=(const E58& o) { a = o.a; b = o.b; c = o.c; return *this; }
+// STATUS: 81.1% (from twin 00846210)
+// copy_backward of 0x10-byte elements (memberwise operator=, x87 for float/double), the loop in an inline
+// template taking the pointers BY VALUE, called from the function (gives the edx = last - dest induction).
+struct T {
+    int f_0;
+    int f_4;
+    double f_8;
+    T& operator=(const T& o) { f_0 = o.f_0; f_4 = o.f_4; f_8 = o.f_8; return *this; }
 };
+template<class B1, class B2> B2 CopyBackT(B1 f, B1 l, B2 d) { while (f != l) *--d = *--l; return d; }
+
 // FUNCTION: 0058d5d0
-void __cdecl FUN_0058d5d0(E58* first, E58* last, E58* dend)
-{
-    while (first != last) {
-        *--dend = *--last;
-    }
-}
+T* CopyBack_0058d5d0(T* first, T* last, T* dest) { return CopyBackT(first, last, dest); }

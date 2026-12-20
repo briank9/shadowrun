@@ -1,4 +1,5 @@
 // STATUS: MATCH
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -7,7 +8,7 @@ struct Vec3 {
     Vec3& operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; return *this; }
     Vec3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
 };
-inline const Vec3& Zero() { static Vec3 v(2.0f, 2.0f, 2.0f); return v; }
+inline const Vec3& Zero() { static Vec3 v(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c); return v; }
 
 struct Xform { char pad[0x24]; Vec3 pos; };
 

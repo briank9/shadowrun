@@ -131,17 +131,17 @@ void Scene::UpdateFrame(Ctx* ctx, float dt)
     UpdateTimedEffects(dt);
     UpdateDecayTimers(dt);
     if (!IsBelowThreshold(a)) RenderUpdate(a);
-    else if (f984 > 0.05) Dispatch74();
+    else if (f984 > (double)0.05f) Dispatch74();
     if (bcfc) i8cc = 0;
     b8e8 = GetFlagByte2C();
     b8c4 = GetStateByte2C();
-    if (f984 > 0.05) b342 = false;
+    if (f984 > (double)0.05f) b342 = false;
     else b342 = true;
     TickTimers(a, dt);
     Glob* g = g_glob;
     if (IsActiveOrGlobalFlag() || g->b10d) b339 = false;
     float lim = v29c.Get();
-    if (CheckThresholdActive(a) && a->f6c0 != 0.0f && !(f984 > 0.05)) {
+    if (CheckThresholdActive(a) && a->f6c0 != 0.0f && !(f984 > (double)0.05f)) {
         if (a->f6c0 > 0.0f) {
             float m = a->f6d0;
             float cap = m == 0.0f ? lim : ((double)lim < (double)m ? lim : m);

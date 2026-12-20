@@ -1,4 +1,5 @@
 // STATUS: MATCH
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -11,7 +12,7 @@ struct Child {
     Vec3 pos;
 };
 
-inline const Vec3& ZeroVec() { static Vec3 v(1.0f, 1.0f, 1.0f); return v; }
+inline const Vec3& ZeroVec() { static Vec3 v(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c); return v; }
 
 struct Node {
     char pad_0[0x88];

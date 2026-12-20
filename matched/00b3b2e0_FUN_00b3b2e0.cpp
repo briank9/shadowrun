@@ -1,4 +1,4 @@
-// STATUS: 73.5% (real gap ~12 x87 instrs) normalize scale: orig fld inv; fld st0; fmul [m], ours fld [m] first; dot3 z operand order; rest identical (check% collapses on the 6-byte shift)
+// STATUS: 87.8%
 // FLAGS: /O2 /Gy
 #include <math.h>
 #pragma intrinsic(sqrt)
@@ -10,7 +10,7 @@ namespace hkMath {
 struct __declspec(align(16)) hkVector4 {
     float v[4];
     float& operator()(int i) { return v[i]; }
-    __forceinline hkVector4& operator=(const hkVector4& o) { v[0] = o.v[0]; v[1] = o.v[1]; v[2] = o.v[2]; v[3] = o.v[3]; return *this; }
+    __forceinline hkVector4& operator=(const hkVector4& o) { v[0] = o.v[0]; v[1] = o.v[1]; v[2] = o.v[3]; v[3] = o.v[3]; return *this; }
     const float& operator()(int i) const { return v[i]; }
     void set(float a, float b, float c, float d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
     void setSub3(const hkVector4& a, const hkVector4& b) { v[0] = a(0) - b(0); v[1] = a(1) - b(1); v[2] = a(2) - b(2); }

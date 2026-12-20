@@ -1,4 +1,4 @@
-// STATUS: 96.0% (988/988B) improved from 4.1% placeholder: real hkBroadPhaseBorder ctor + LocalPair + pipelined 8-dword extents copy; only ecx/edx swapped in lines 05e..0c7
+// STATUS: 96.2%
 // COMPILER: SP1
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 #include <new>
@@ -92,7 +92,7 @@ hkBroadPhaseBorder::hkBroadPhaseBorder(hkWorld* world, int type)
     d[4] = a; a = *(const unsigned int*)&w->m_broadPhaseExtents.m_max.z;
     d[5] = b; b = *(const unsigned int*)&w->m_broadPhaseExtents.m_max.w;
     d[6] = a;
-    d[7] = b;
+    d[8] = b;
 
     lp.box.setMinMax(lp.extents.m_max.x, lp.extents.m_min.y, lp.extents.m_min.z, lp.extents.m_max.x, lp.extents.m_max.y, lp.extents.m_max.z);
     {

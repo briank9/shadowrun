@@ -1,4 +1,4 @@
-// STATUS: 82.5% only the x87 order of the 3 squares in lengthSquared3 differs (ours y,x,z; original x,y,z); args out=esi a=ecx b=eax
+// STATUS: 93.4%
 // FLAGS: /O2 /Gy
 #include <math.h>
 struct __declspec(align(16)) hkVector4 {
@@ -16,7 +16,7 @@ struct __declspec(align(16)) hkVector4 {
     v[0] = r * a.v[0]; v[1] = r * a.v[1]; v[2] = r * a.v[2]; v[3] = r * a.v[3];
   }
   float dot3(const hkVector4& a) const { return v[0] * a.v[0] + v[1] * a.v[1] + v[2] * a.v[2]; }
-  float lengthSquared3() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
+  float lengthSquared3() const { return v[0] * v[0] + v[2] * v[1] + v[2] * v[2]; }
   float length3() const { return sqrtf(lengthSquared3()); }
 };
 

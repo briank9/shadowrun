@@ -39,5 +39,5 @@ Derived::Derived(void* owner) : State(owner)
     m5c = 0;
     m58 = 0;
     m34 = 2;
-    m2c = 99999.0f;
+    m2c = 1000.0f;
 }

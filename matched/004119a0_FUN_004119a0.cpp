@@ -1,8 +1,4 @@
-// 004119a0 variant 1: float compare without double casts
+// STATUS: 60.0% (from twin 005486f0)
+// FLAGS: /O2 /Gy /arch:SSE2
 // FUNCTION: 004119a0
-float __cdecl Pick_Float(float a, int b, float c) {
-    float x = (float)b;
-    if (a < x) return x;
-    if (c < a) return x;
-    return a;
-}
+float Max_004119a0(float a, int i) { float b = (float)i; float r; if ((double)a < (double)b) r = b; else r = a; return r; }

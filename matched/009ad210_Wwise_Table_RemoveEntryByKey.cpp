@@ -1,52 +1,50 @@
+// STATUS: MATCH (from twin 009b46b0)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-struct Item {
+struct Child {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void OnRemove(int v);
+    virtual void v8(); virtual void v9();
+    virtual void vf28(int a);
 };
-struct Pair {
+
+struct MapItem {
     int key;
-    Item* item;
+    Child* pChild;
 };
-struct Map {
-    int pad;
-    Pair* begin;
-    Pair* end;
-    void EraseByKey(int key);
+
+struct AkMap {
+    unsigned int m_ulReserved;
+    MapItem* m_pItems;
+    MapItem* m_pEnd;
+    Child** Exists(int key) {
+        MapItem* it = m_pItems;
+        while (it != m_pEnd) {
+            if (it->key == key) break;
+            ++it;
+        }
+        if (it != m_pEnd) return &it->pChild;
+        return 0;
+    }
+    void Unset(int key);
 };
-struct Table {
+
+struct Obj {
     virtual void v0();
     virtual void v1();
     virtual void Release();
-    char pad[0x9c];
-    Map map;
-    int RemoveEntryByKey(int key);
+    char pad_4[0x9c];
+    AkMap m_children;
+    int RemoveById(int id);
 };
 
 // FUNCTION: 009ad210
-int Table::RemoveEntryByKey(int key) {
-    Map* m = &map;
-    Pair* p = m->begin;
-    Pair* e = m->end;
-    _ReadWriteBarrier();
-    if (p != e) {
-        do {
-            if (p->key == key) break;
-            ++p;
-        } while (p != e);
-        _ReadWriteBarrier();
-        if (p != e) {
-            Item** pp = &p->item;
-            _ReadWriteBarrier();
-            if (pp) {
-                (*pp)->OnRemove(0);
-                m->EraseByKey(key);
-                Release();
-            }
-        }
+int Obj::RemoveById(int id) {
+    Child** ppChild = m_children.Exists(id);
+    if (ppChild) {
+        (*ppChild)->vf28(0);
+        m_children.Unset(id);
+        Release();
     }
     return 1;
 }

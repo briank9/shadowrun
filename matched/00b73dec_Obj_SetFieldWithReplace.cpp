@@ -1,20 +1,23 @@
-// STATUS: 18.4%
-// FLAGS: /O1 /Oy- /Gy
-struct Obj {
-  char pad_0[0x8];
-  float f8;
-  int a_c;
-  int b_10;
-  int c_14;
-  int SetFieldWithReplace(float v);
+// STATUS: 28.6% (from twin 00b9e658)
+// FLAGS: /O1 /Gy
+void __stdcall Handle_ValidateAndFinalize(int h);
+
+struct Ime {
+    char pad_0[0xf0];
+    int handle;
+    int CandidateListUpdate(int x);
+    int ClearHandleAndUpdate(int x);
 };
-int __stdcall Obj_Replace(int a, float b, int c);
+
 // FUNCTION: 00b73dec
-int Obj::SetFieldWithReplace(float v) {
-  if (b_10 != 0) {
-    int r = Obj_Replace(a_c, v, c_14);
-    if (r < 0) return r;
-  }
-  f8 = v;
-  return 0;
+int Ime::ClearHandleAndUpdate(int x) {
+    if (handle != 0) {
+        Handle_ValidateAndFinalize(handle);
+        handle = 0;
+    }
+    int r = CandidateListUpdate(x);
+    if (r >= 0) {
+        r = 0;
+    }
+    return r;
 }

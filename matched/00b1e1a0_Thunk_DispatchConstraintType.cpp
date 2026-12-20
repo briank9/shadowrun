@@ -1,4 +1,4 @@
-// STATUS: 89.0% layout/frame/x87 copy all match; only register choice around the cdecl call + vcall differs (ours ecx/edx before, eax after; original eax/ecx before, edx after, vcall slot in eax)
+// STATUS: 89.6%
 // FLAGS: /O2 /Gy
 extern float g_maxFloat;
 struct TypeEntry { char b; char pad[0x3b]; };
@@ -17,7 +17,7 @@ struct Query {
     int pad_8[2];
     int buf[(0x3038 - 0x18) / 4 - 2];   // +0x10
     float f3038;   // +0x3030
-    int pad_303c[(0x3068 - 0x303c) / 4];
+    int pad_303c[(0x3070 - 0x303c) / 4];
     int i3068;     // +0x3060
     int pad_306c[3];
 };

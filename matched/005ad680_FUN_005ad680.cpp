@@ -1,12 +1,6 @@
-// FUNCTION: 0x005ad680
-// STATUS: PARTIAL (54.3%)
-struct S16 {
-  double a;
-  int b;
-  int c;
-};
-void __stdcall Copy16IfNotNull(S16* dst, const S16* src) {
-  if (dst) {
-    *dst = *src;
-  }
-}
+// STATUS: 65.7% (from twin 00859770)
+// `if (p) *p = v;` for a 12-byte struct (implicit copy: movq + mov), stdcall.
+struct T { int a, b, c; };
+
+// FUNCTION: 005ad680
+void __stdcall F_005ad680(T* p, const T& v) { if (p) *p = v; }

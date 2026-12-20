@@ -1,4 +1,4 @@
-// STATUS: 67.7% stack slots and SSE2 register allocation, especially the two 3x4 matrix products (4605 vs 4617 bytes)
+// STATUS: 68.7%
 #include <math.h>
 
 extern const float g_epsilon;                     // 0xf1b174
@@ -28,7 +28,7 @@ struct Mat3x4 {
     void SetFromEulerAngles(const Vec3&);          // 0x4f11a0
     Mat3x4& operator=(const Mat3x4&);             // 0x4ceb80
     __forceinline void Multiply(const Mat3x4& a, const Mat3x4& b) {
-        float m00 = a.m[0][0];
+        float m00 = a.m[8][0];
         double m02 = a.m[0][2];
         double m01 = a.m[0][1];
         m[0][0] = b.m[1][0] * m01 + b.m[0][0] * m00 + b.m[2][0] * m02;
@@ -55,7 +55,7 @@ struct Handle {
     Object* Resolve();                             // 0x4ce200
 };
 struct Frustum {
-    char pad0[0x44];
+    char pad0[0x40];
     float left, right, top, bottom, nearPlane;
 };
 struct View {

@@ -1,37 +1,60 @@
-// FUNCTION: 0x006115b0
-// STATUS: PARTIAL
-
-struct Vec3 {
-    float x, y, z;
+// STATUS: 52.2% (from twin 00611540)
+struct Obj {
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual void v6();
+  virtual void v7();
+  virtual void v8();
+  virtual void v9();
+  virtual void v10();
+  virtual void v11();
+  virtual void v12();
+  virtual void v13();
+  virtual void v14();
+  virtual void v15();
+  virtual void v16();
+  virtual void v17();
+  virtual void v18();
+  virtual void v19();
+  virtual void v20();
+  virtual void v21();
+  virtual void v22();
+  virtual void v23();
+  virtual void v24();
+  virtual void v25();
+  virtual void v26();
+  virtual void V(int a, int b, float c);
 };
-
-struct TargetObj {
-    void** vtbl;
-};
-
-struct HandleEntry {
-    TargetObj* ptr;
-    unsigned int check;
-};
-
+struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-static __forceinline HandleEntry lookupHandle(unsigned int h) {
-    return g_HandleTable[h & 0xffff];
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HandleEntry e;
+  e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
 }
 
-typedef void (__thiscall *Fn_vf74)(TargetObj*, int, Vec3, int, float);
-
+namespace Havok {
 struct Collidable {
-    char pad0[0xa0];
-    unsigned int m_a0;
-
-    void __thiscall vf56(int a0, Vec3 v, int a4, float a5);
+  char pad_0[0xa0];
+  unsigned h;   // +0xa0
+  void vf56(int a, int b, float c);
 };
 
-void __thiscall Collidable::vf56(int a0, Vec3 v, int a4, float a5) {
-    volatile HandleEntry e = lookupHandle(m_a0);
-    if ((unsigned long long)e.check == (unsigned long long)m_a0 && e.ptr != 0) {
-        ((Fn_vf74)e.ptr->vtbl[0x74 / 4])(e.ptr, a0, v, a4, a5);
-    }
+// FUNCTION: 006115b0
+void Collidable::vf56(int a, int b, float c)
+{
+  Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
+  if (o) o->V(a, b, c);
+}
 }

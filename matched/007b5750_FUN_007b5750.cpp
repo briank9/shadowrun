@@ -1,4 +1,4 @@
-// STATUS: 95.3%
+// STATUS: 97.7%
 // FUNCTION: 0x007b5750
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
@@ -21,7 +21,7 @@ struct Item_007b5750 {
         b2 = o.b2;
         b3 = o.b3;
         return *this;
-    }
+    } char nend1[12];
 };
 
 struct Array_007b5750 {

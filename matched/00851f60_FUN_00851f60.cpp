@@ -1,160 +1,187 @@
-// FUNCTION: 00851f60
-// FLAGS: /O2 /Gy /arch:SSE2
-
-struct HandleEntry {
-    void* ptr;
-    unsigned int id;
-};
+// STATUS: 34.5% (from twin 008522f0)
+#define V1(n) virtual void n();
+#define V4(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3)
+#define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
+#define V64(n) V16(n##0) V16(n##1) V16(n##2) V16(n##3)
 
 struct Vec3 {
     float x, y, z;
+    Vec3(const Vec3& p) : x(p.x), y(p.y), z(p.z) {}
 };
-
-struct Formation {
-    char pad00[0x18];
-    int minCount;
-    int maxCount;
-    float countScale;
-    char pad24[0x08];
-    void** slots;
+struct Item;
+struct Entry;
+struct EntryList { int data; Entry* GetNth(int idx); };
+struct Entry {
+    V64(a) V4(b) V4(c) V4(d) V1(e) V1(f) V1(g)
+    virtual void Add(void* item);
+    char pad4[0x1f8 - 4];
+    EntryList items;
+    int CountNotMatching(int v);
+    void* PopFiltered(int v);
+    void SetState(int state);
+    void Start(Item* item);
+    void CopyFrom(EntryList* list);
+    void SetTarget(Item* target);
+    void* FindNearest(const Vec3& pos, int filter);
 };
-
-struct ExternObj {
-    void* sub_480a20(int idx);
-    int sub_845eb0(int a);
-    void* sub_845dc0(int a);
-    void sub_845060();
-    Formation* sub_858b00(void* target, int* outSlot, int flag, Vec3 pos, int a, int b);
-    int sub_843de0(int a, int b);
-    void* sub_846330(void* p, int mode);
-    void sub_847770(int mode);
-    void sub_847a20(void* p);
-    void sub_847f80(void* p);
-    bool sub_488ca0(int flag);
+struct Team {
+    V64(a) V16(b) V4(c) V1(d)
+    virtual int GetLevel();
+    char pad4[0x8c - 4];
+    EntryList groups;
+    int CountByFlags(int a, int b);
 };
+struct HandleEntry { Team* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
 
-extern HandleEntry g_handleTable_011e8cf0[];
-extern void* g_mgr_0127905c;
-extern char* g_time_0126deec;
-extern int g_flag_0195414c;
-
-static inline void* resolveHandle(unsigned int h) {
-    HandleEntry e = g_handleTable_011e8cf0[h & 0xffff];
-    return (e.id == h) ? e.ptr : 0;
+__forceinline Team* Resolve(HandleEntry* p, unsigned h)
+{
+    volatile HandleEntry* q = p;
+    Team* o = q->obj;
+    unsigned t = q->tag;
+    volatile HandleEntry e;
+    e.obj = o;
+    unsigned hh = h;
+    e.tag = t;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return e.obj;
+    return 0;
 }
 
-struct AIAction {
-    char pad00[0x40];
-    unsigned int m_actorHandle;
-    int m_state;
-    char pad48[0x20];
-    char m_anchor[0x20];
-    double m_time;
-    char pad90[0x2c];
-    Formation* m_formation;
-    char padC0[0x10];
-    unsigned char m_flagD0;
-    unsigned char m_flagD1;
-    char padD2[0x03];
-    unsigned char m_flagD5;
-    unsigned char m_flagD6;
-    char padD7;
-    int m_slotIdx;
-    char padDC[0x18];
-    int m_count;
-    unsigned char m_flagF8;
-    char padF9[0x0f];
-    Vec3 m_pos;
-    char pad114[0x0c];
-    unsigned int m_targetHandle;
+template<class T> struct Vec {
+    int allocator;
+    T* volatile first;
+    T* last;
+    T* end;
+    T& operator[](int i) { return first[i]; }
+};
+struct Plan {
+    char pad0[0x18];
+    int minimum;
+    int maximum;
+    float fraction;
+    int count;
+    Vec<Item*> items;
+};
+struct Plans {
+    Plan* Select(Entry* actor, int* selection, int mode, Vec3 pos, int flag);
+};
+struct Config { char pad0[0x1ec]; Plans* plans; };
+struct Level;
+struct Manager {
+    V64(a)
+    virtual Config* GetConfig();
+    V64(b) V16(c) V4(d) V4(e) V1(f) V1(g) V1(h) V1(i)
+    virtual bool HasPlans();
+    Level* FindLevel(int key);
+    int CountUnsettled(Level* level);
+};
+extern Manager* g_manager;
+struct Clock { char pad0[0x30]; double time; };
+extern Clock* g_clock;
 
-    void sub_853d20(void* list, int a, int b, int c);
-    void sub_851ac0();
+template<class T> inline T Clamp(const T& value, T lo, T hi)
+{
+    if (value < lo) return lo;
+    if (value > hi) return hi;
+    return value;
+}
+
+struct Ai {
+    char pad0[0x40];
+    unsigned h;
+    int mode;
+    char pad48[0x58 - 0x48];
+    EntryList targets;
+    char pad5c[0x88 - 0x5c];
+    double started;
+    char pad90[0xbc - 0x90];
+    Plan* plan;
+    char padc0[0xd0 - 0xc0];
+    bool loop, done;
+    char padd2[4];
+    bool checkBlocking;
+    char padd7;
+    int selection;
+    char paddc[0xec - 0xdc];
+    int size;
+    char padf0[8];
+    bool flagF8;
+    char padf9[0x114 - 0xf9];
+    Vec3 position;
+    void ProcessPairs(Entry* group, int a, int b, bool flag);
+    Item* DefaultTarget();
+    void Ai_SelectTargetState();
     void FUN_00851f60();
 };
 
-void AIAction::FUN_00851f60() {
-    char* actor = (char*)resolveHandle(m_actorHandle);
-    m_flagD6 = 0;
-    m_flagD1 = 0;
-    m_flagD0 = 0;
-
-    ExternObj* mgr = (ExternObj*)(actor + 0x8c);
-    ExternObj* list0 = (ExternObj*)mgr->sub_480a20(0);
-    ExternObj* list1 = (ExternObj*)mgr->sub_480a20(1);
-    ExternObj* list2 = (ExternObj*)mgr->sub_480a20(2);
-
-    typedef void* (__thiscall *GetSubMgrFn)(void*);
-    void* subMgr = (*(GetSubMgrFn**)(g_mgr_0127905c))[0x100 / 4](g_mgr_0127905c);
-
-    Vec3 pos = m_pos;
-
-    typedef void (__thiscall *PushFn)(void*, void*);
-    while (list1->sub_845eb0(1) > 0) {
-        void* item = list1->sub_845dc0(0);
-        (*(PushFn**)list2)[0x13c / 4](list2, item);
+__forceinline void MoveAll(Entry* to, Entry* from)
+{
+    while (from->CountNotMatching(1) > 0) {
+        void* item = from->PopFiltered(0);
+        to->Add(item);
     }
-    while (list0->sub_845eb0(1) > 0) {
-        void* item = list0->sub_845dc0(0);
-        (*(PushFn**)list2)[0x13c / 4](list2, item);
-    }
+}
 
-    void* target = resolveHandle(m_targetHandle);
-    if (!target) {
+// FUNCTION: 00851f60
+void Ai::FUN_00851f60()
+{
+    Team* team = Resolve(&g_HandleTable[h & 0xffff], h);
+    EntryList* groups = &team->groups;
+    Manager* initial = g_manager;
+    Level* level = initial->FindLevel(team->GetLevel());
+    if (!level) return;
+    checkBlocking = false;
+    done = false;
+    loop = false;
+    Entry* first = groups->GetNth(0);
+    Entry* active = groups->GetNth(1);
+    Entry* reserve = groups->GetNth(2);
+    Manager* manager = g_manager;
+    Config* config = manager->GetConfig();
+    MoveAll(reserve, active);
+    MoveAll(reserve, first);
+    ProcessPairs(reserve, 3, 4, flagF8);
+    if (!reserve->CountNotMatching(1)) return;
+    Entry* actor = reserve->items.GetNth(0);
+    if (reserve->CountNotMatching(1) == 0 && g_manager->CountUnsettled(level) > 0) {
+        mode = 0;
         return;
     }
-
-    typedef void* (__thiscall *GetSubFn)(void*);
-    ExternObj* tsub = (ExternObj*)(*(GetSubFn**)target)[0x280 / 4](target);
-    tsub->sub_845060();
-    (*(PushFn**)list0)[0x13c / 4](list0, target);
-
-    ExternObj* field1ec = *(ExternObj**)((char*)subMgr + 0x1ec);
-    m_formation = field1ec->sub_858b00(target, &m_slotIdx, m_flagD5 ? 1 : 0, pos, 1, 1);
-
-    ExternObj* actorObj = (ExternObj*)actor;
-    m_count = actorObj->sub_843de0(1, 1);
-    if (m_formation) {
-        int avail = actorObj->sub_843de0(1, 1);
-        float scaled = (float)((double)m_formation->countScale * (double)(float)avail);
-        float minF = (float)m_formation->minCount;
-        float maxF = (float)m_formation->maxCount;
-        if (scaled < minF) {
-            scaled = minF;
-        } else if (scaled > maxF) {
-            scaled = maxF;
-        }
-        m_count = (int)scaled;
-        int cap = actorObj->sub_843de0(1, 1);
-        if (m_count < 1) {
-            m_count = 1;
-        } else if (m_count > cap) {
-            m_count = cap;
-        }
-    }
-
-    while (list0->sub_845eb0(1) < m_count && list2->sub_845eb0(1) > 0) {
-        void* item = list2->sub_846330(&pad114[0], 4);
-        if (!item) {
-            break;
-        }
-        (*(PushFn**)list0)[0x13c / 4](list0, item);
-    }
-
-    if (m_slotIdx == -1) {
-        list0->sub_847770(2);
-        list0->sub_847a20(m_anchor);
+    selection = -1;
+    plan = 0;
+    if (manager->HasPlans())
+        plan = config->plans->Select(actor, &selection, 1, position, 1);
+    if (plan) {
+        int count = team->CountByFlags(1, 1);
+        size = (int)Clamp(plan->fraction * count, (float)plan->minimum, (float)plan->maximum);
     } else {
-        m_time = *(double*)(g_time_0126deec + 0x30);
-        list0->sub_847770(6);
-        list0->sub_847f80(m_formation->slots[m_slotIdx]);
+        size = (int)((float)team->CountByFlags(1, 1) * 0.75);
+        if (size < 3) size = 3;
     }
-
-    sub_853d20(list2, 3, 4, (int)m_flagF8);
-    m_state = 3;
-
-    ExternObj* checkObj = *(ExternObj**)((char*)g_mgr_0127905c + 0x8);
-    if (!checkObj->sub_488ca0(g_flag_0195414c)) {
-        sub_851ac0();
+    int available = reserve->CountNotMatching(1);
+    if (size < 0)
+        available = 0;
+    else if (size <= available)
+        available = size;
+    size = available;
+    while (first->CountNotMatching(1) < size) {
+        void* item = reserve->FindNearest(position, 4);
+        first->Add(item);
     }
+    if (selection == -1) {
+        first->SetState(1);
+        if (manager->HasPlans())
+            first->CopyFrom(&targets);
+        else
+            first->SetTarget(DefaultTarget());
+    } else {
+        started = g_clock->time;
+        first->SetState(6);
+        int index = selection;
+        first->Start(plan->items[index]);
+    }
+    mode = 1;
+    Ai_SelectTargetState();
 }

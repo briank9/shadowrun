@@ -6,7 +6,7 @@ extern void* g_val;
 
 void* FUN_004eb040(const wchar_t** ppStr) {
     const wchar_t* s = *ppStr;
-    if (wcscmp(s, L"string1") == 0 || wcscmp(s, L"string2") == 0) {
+    if (wcscmp(s, L"world") == 0 || wcscmp(s, L"w") == 0) {
         return g_val;
     }
     return 0;

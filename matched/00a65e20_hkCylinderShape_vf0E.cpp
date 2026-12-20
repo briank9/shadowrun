@@ -1,8 +1,8 @@
 // FUNCTION: 0x00a65e20
-// STATUS: PARTIAL (89.7%)
+// STATUS: 94.9%
 // FLAGS: /O2 /Gy /EHsc
 struct hkCylinderShape {
-    char pad[0x20];
+    char pad[0x30];
     float a[4];
     float b[4];
     void vf0E(float* out);

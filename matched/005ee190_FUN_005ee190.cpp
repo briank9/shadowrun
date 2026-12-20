@@ -1,20 +1,28 @@
-// STATUS: 12.7% sync/copy helper layout differs
-// FLAGS: /O2 /Gy
-struct Tag { unsigned char v; Tag(unsigned char x) : v(x) {} };
-extern void* __cdecl Copy_Flagged(void* dst1, void* dst2, void* src, void* a, void* b, Tag tag);
+// STATUS: 58.2% (from twin 00954aa0)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern void* DAT_011e86d8;
+struct E { int a[6]; };
+template<> inline void std::allocator<E>::deallocate(E* p, size_t) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+typedef std::vector<E> M;
 
-struct Obj {
-    int pad0;
-    void* m_begin;
-    void* m_end;
-    void helper(void* b, void* a, void* c, void* d);
-    void run(void* a, void* b);
-};
 
-// FUNCTION: 005ee190
-void Obj::run(void* a, void* b) {
-    if (m_begin != m_end) {
-        m_end = Copy_Flagged(m_end, m_end, m_begin, a, b, Tag(0));
-    }
-    helper(m_begin, a, b, a);
-}
+void U1(M& v, M::iterator w, unsigned int n, const E& r) { v.insert(w, n, r); }
+typedef M::iterator (M::*PF1)(M::iterator, const E&); PF1 U2() { return &M::insert; }
+typedef void (M::*PF2)(unsigned int); PF2 U3() { return &M::reserve; }
+typedef void (M::*PF3)(unsigned int, E); PF3 U4() { return &M::resize; }
+typedef void (M::*PF4)(const E&); PF4 U5() { return &M::push_back; }
+void U6(M& v, M::iterator w, E* a, E* b) { v.insert(w, a, b); }
+typedef M::iterator (M::*PF5)(M::iterator); PF5 U7() { return &M::erase; }
+typedef M::iterator (M::*PF6)(M::iterator, M::iterator); PF6 U8() { return &M::erase; }
+void U9(M* d, const M& s) { new (d) M(s); }
+void U10(M& d, const M& s) { d = s; }
+typedef void (M::*PF7)(unsigned int, const E&); PF7 U11() { return &M::assign; }
+void U12(M* d) { d->~M(); }
+typedef void (M::*PF8)(unsigned int); PF8 U13() { return &M::resize; }
+void U14(M& v, M::const_iterator a, M::const_iterator b) { v.insert(v.end(), a, b); }
+
+// FUNCTION: 005ee190 ?clear@?$vector@UE@@V?$allocator@UE@@@std@@@std@@QAEXXZ
+void stl_anchor_00689e00() {}

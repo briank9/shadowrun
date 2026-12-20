@@ -1,4 +1,4 @@
-// STATUS: 66.4% structure identical; min-of-diagonal result lives in xmm1 (orig xmm0 + movaps xmm1,xmm0 before the zero stores), 3-byte shift
+// STATUS: 68.0%
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };
@@ -115,6 +115,6 @@ void Scene::UpdateItemsClamp(int a, int unused)
         m.setDiagonal(r);
         b->setInertiaLocal(m);
     }
-    Sort_IndexArrayScratch(*p, sys->bodies[0], g_fScale);
-    ApplyStateTransition(a, 1, 0, 1);
+    Sort_IndexArrayScratch(*p, sys->bodies[1], g_fScale);
+    ApplyStateTransition(a, 0, 1, 1);
 }

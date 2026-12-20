@@ -65,9 +65,9 @@ void Conn::SkewAdjust(int elapsed)
         } else {
             float d = (float)diff;
             float f = gain * d;
-            if (f < -0.1)
+            if (f < -(double)0.1f)
                 f = -0.1f;
-            else if (f > 0.1)
+            else if (f > (double)0.1f)
                 f = 0.1f;
             int corr = (int)(float)((float)elapsed * f / 1000.0);
             if (corr == 0) {

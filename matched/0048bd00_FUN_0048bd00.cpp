@@ -1,23 +1,23 @@
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
-extern "C" __declspec(dllimport) int __stdcall InterlockedDecrement(long* addend);
-extern "C" __declspec(dllimport) int __stdcall SomeWinApi(void* a, int b, int c, int d, int e, int f, int g);
-extern void* g_mgr;
-void __cdecl FreeBuf(void* p, void* mgr);
-struct StrRef {
-  char* m_ptr;
-  ~StrRef() {
-    if (m_ptr) {
-      long* hdr = (long*)(m_ptr - 4);
-      if (InterlockedDecrement(hdr) == 0) {
-        FreeBuf(hdr, g_mgr);
-      }
+// STATUS: 8.3% (from twin 00987060)
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+extern int g_Mem_tag_refbuf;
+void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();
+struct WString {
+    wchar_t* p;
+    WString() : p(0) {}
+    ~WString() {
+        if (p != 0) {
+            if (InterlockedDecrement((long*)((char*)p - 4)) == 0)
+                Mem_FreeOrRelease((char*)p - 4, g_Mem_tag_refbuf);
+        }
     }
-  }
 };
-void __cdecl GetStr(StrRef* out, const char* src);
+struct String { char* p; ~String(); };
+WString Wrap_CtorCallReturnArg(int* base, const wchar_t* s);
+String String_AssignFromWide(const WString& w);
+extern int* g_logsBase;
+
 // FUNCTION: 0048bd00
-int __cdecl FUN_0048bd00(const char* src, int b, int c, int d, int e, int f, int g) {
-  StrRef s;
-  GetStr(&s, src);
-  return SomeWinApi(s.m_ptr, b, c, d, e, f, g);
+String FUN_0048bd00() {
+    return String_AssignFromWide(Wrap_CtorCallReturnArg(g_logsBase, L"LogsStorage"));
 }

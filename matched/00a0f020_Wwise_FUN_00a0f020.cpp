@@ -7,10 +7,10 @@ struct Obj {
     unsigned char pad[0x2c];
     float maxVal;
     void Clamp(float* p) {
-        if (*p < 0.5f) {
-            *p = 0.5f;
+        if (*p < 20.0f) {
+            *p = 20.0f;
         } else if (*p >= maxVal) {
-            *p = maxVal - 0.1f;
+            *p = maxVal - 1.0f;
         }
     }
 };

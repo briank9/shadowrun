@@ -1,28 +1,21 @@
-// FUNCTION: 0x00b76912
-// NAME: FUN_00b76912
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy
-typedef long HRESULT;
-struct FlagObj {
-    char pad[0x84];
-    unsigned int flags;
-};
-struct Entry { int val; int unk; };
-struct Table {
-    int m0;
-    unsigned int count;
-    Entry* entries;
-    int mc;
-    FlagObj* flagObj;
-};
-struct ValHolder { int m0; int val; };
+// STATUS: 44.3% (from twin 00b769bb)
+// FLAGS: /O1 /Gy
+void __stdcall Unl6894_Notify2(int a, int b);
 
-HRESULT __stdcall FUN_00b76912(unsigned int idx, Table* tbl, ValHolder* vh) {
-    if (!tbl) return (HRESULT)0x80070057;
-    if (idx >= tbl->count) return (HRESULT)0x8030000c;
-    if (tbl->entries[idx].val != vh->val) {
-        if (tbl->flagObj) tbl->flagObj->flags |= 1;
-        tbl->entries[idx].val = vh->val;
-    }
+struct Unl6894_Elem8 {
+    int x;
+    int y;
+};
+struct Unl6894_Arr8 {
+    char pad_0[4];
+    int count;
+    Unl6894_Elem8* data;
+};
+
+// FUNCTION: 00b76912
+int __stdcall Unl6894_Get3(int idx, Unl6894_Arr8* obj, int c) {
+    if (obj == 0) return (int)0x80070057;
+    if ((unsigned)idx >= (unsigned)obj->count) return (int)0x8030000c;
+    Unl6894_Notify2(c, obj->data[idx].x);
     return 0;
 }

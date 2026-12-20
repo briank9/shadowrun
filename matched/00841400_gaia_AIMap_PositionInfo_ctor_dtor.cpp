@@ -131,7 +131,7 @@ void State::Update()
         start.z = target->pos.z;
         Positions list;
         actor->Fill(&list);
-        float distance = 0.5f;
+        float distance = 8.0f;
         if (actor->controller->Check(0.5f)) {
             Color color;
             color.Set(0xfe);

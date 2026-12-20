@@ -1,4 +1,5 @@
 // STATUS: MATCH
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -139,7 +140,7 @@ struct Obj {
 // FUNCTION: 005c6fc0
 float Obj::DistSqTo(const Vec3& p, bool flat)
 {
-    static Vec3 s_zero(1.0f, 1.0f, 1.0f);
+    static Vec3 s_zero(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c);
     const Vec3& np = GetNode()->pos;
     Vec3 op(np.x, np.y, np.z);
     Vec3 d = p - op;

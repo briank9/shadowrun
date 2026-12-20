@@ -1,4 +1,4 @@
-// STATUS: 90.4% Slot order for local player and damage type, actor reload, and x87 distance spill differ.
+// STATUS: 90.6%
 namespace Adept {
 struct IdPair {
     unsigned lo, hi;
@@ -7,7 +7,7 @@ struct IdPair {
 };
 struct IdName {
     virtual void v0();
-    char name[68];
+    char name[64];
     IdName() { name[0] = 0; }
 };
 struct PlayerIdentifier : IdPair, IdName {

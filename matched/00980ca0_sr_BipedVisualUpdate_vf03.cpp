@@ -1,4 +1,4 @@
-// STATUS: 60.6% all code right except one extra xor esi,esi (orig reuses ebx=0 for the 2nd handle u64 compare) -> 2-byte shift
+// STATUS: 61.3%
 #include <math.h>
 #include <string.h>
 #pragma intrinsic(memset, fabs)
@@ -114,7 +114,7 @@ struct Context;
 namespace sr {
 struct BipedVisualUpdate {
   char pad0[0x70];
-  int q[8];
+  int q[16];
   char pad90[0x198 - 0x90];
   Bitstream bs;
   char pad1b0[0x1d4 - 0x1b0];

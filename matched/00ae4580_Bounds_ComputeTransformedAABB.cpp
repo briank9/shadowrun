@@ -1,4 +1,4 @@
-// STATUS: 78.4% x87 load order in the first projection and the final center and extent calculations differ.
+// STATUS: 80.2%
 // FLAGS: /O2 /Gy /EHsc
 static const volatile float HK_REAL_MIN = -1.3611281e38f;
 static const float HK_REAL_MAX = 1.3611281e38f;
@@ -56,7 +56,7 @@ __forceinline const float* advanceVertex(const float* v, int stride)
 static __declspec(noinline) void calcAabb(const void* vertices, int n, int stride,
                                          const hkRotation& r, hkVector4& center, hkVector4& ext)
 {
-    hkVector4 p;
+    char npad4[8]; hkVector4 p;
     hkVector4 mx, mn;
     Aabb b = { mx, mn };
     b.mn.setAll(HK_REAL_MAX);

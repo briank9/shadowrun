@@ -1,20 +1,9 @@
-// STATUS: 79.1% improved from 60.8% (vptr store ordering vs b/c/d zeroing)
-// FUNCTION: 008344e0
-void* operator new(unsigned, void* heap);
-void operator delete(void*, void* heap);
-extern void* g_channelDataClass;
-struct Base {
-    Base(void* type) throw();
-    virtual void f0();
-    int fields[2];
-};
-struct Mid : Base {
-    int a;
-    Mid() throw() : Base(g_channelDataClass), a(0) {}
-};
-struct ChannelData : Mid {
-    int b, c, d, pad;
-    ChannelData() throw() { b = 0; c = 0; d = 0; }
-    virtual void f0();
-};
-ChannelData* CreateChannelData(void* heap) { return new (heap) ChannelData; }
+// STATUS: 88.1% (from twin 008d8570)
+inline void* operator new(unsigned, void* p) { return p; }
+void* Alloc(unsigned sz, int tag);
+extern int g_arg;
+struct Base { char pad_4[0x8]; Base(int x); virtual ~Base(); };
+struct P { void* d; int c; P() : d(0), c(0) {} };
+struct D : Base { P a, b; D() : Base(g_arg) {} char nend2[4]; };
+// FUNCTION: 008344e0 ?Create@@YAPAUBase@@H@Z
+Base* Create(int tag) { void* p = Alloc(sizeof(D), tag); return p ? new (p) D : 0; }

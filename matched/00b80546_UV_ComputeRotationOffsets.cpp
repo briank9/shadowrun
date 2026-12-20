@@ -16,9 +16,9 @@ static __declspec(noinline) void __stdcall ComputeRotationOffsets(D3DXVECTOR2* p
   float s = c / 100.0;
   D3DXVECTOR2 v1(s, 0.0f);
   D3DXVECTOR2 v2(-s, 0.0f);
-  D3DXMatrixRotationZ(&m, (1.0 - a / 100.0) * 0.78539816339744830962);
+  D3DXMatrixRotationZ(&m, (1.0 - a / 100.0) * (double)0.7853982f);
   D3DXVec2TransformCoord(&v1, &v1, &m);
-  D3DXMatrixRotationZ(&m, (b / 100.0 - 1.0) * -0.78539816339744830962);
+  D3DXMatrixRotationZ(&m, (b / 100.0 - 1.0) * (double)-0.7853982f);
   D3DXVec2TransformCoord(&v2, &v2, &m);
   v2.x += 1.0f;
   v2.y += 1.0f;

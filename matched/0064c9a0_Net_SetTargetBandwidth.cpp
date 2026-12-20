@@ -57,7 +57,7 @@ void Net::SetTargetBandwidth(unsigned t)
             GetCS()->Enter();
             p = g_bwLogA;
             if (p == 0) {
-                static LogObj s(0, "dyconet:bandwidth-test");
+                static LogObj s(0, "dyconet:bandwidth");
                 p = &s;
                 g_bwLogA = p;
             }
@@ -65,7 +65,7 @@ void Net::SetTargetBandwidth(unsigned t)
         }
         int lv = p->cfg->level;
         if (p->level >= lv) {
-            Log_FormatMessage(p, "%s: recovery target = %d kbps", Name(), ea0 / 1000);
+            Log_FormatMessage(p, "%s: current bandwidth = %ukbps", Name(), ea0 / 1000);
         }
         SetRecoveryState(Tag(1), Tag(4));
         break;
@@ -82,13 +82,13 @@ void Net::SetTargetBandwidth(unsigned t)
         GetCS()->Enter();
         q = g_bwLogB;
         if (q == 0) {
-            static LogObj s2(1, "dyconet:bandwidth-test");
+            static LogObj s2(1, "dyconet:bandwidth");
             q = &s2;
             g_bwLogB = q;
         }
         GetCS()->Leave();
     }
     if (q->level >= q->cfg->level) {
-        Log_FormatMessage(q, "%s: target bandwidth = %d kbps", name, target / 1000);
+        Log_FormatMessage(q, "%s: target bandwidth = %ukbps", name, target / 1000);
     }
 }

@@ -1,11 +1,13 @@
-// STATUS: 10.2% (/O2 /Gy /arch:SSE2 /fp:fast; original uses xmm0 cvtpd2ps return convention)
-// FLAGS: /O2 /Gy /arch:SSE2 /fp:fast
-typedef int (__stdcall *GetSystemMetricsFn)(int index);
-extern GetSystemMetricsFn g_GetSystemMetrics;
+// STATUS: 68.4% (from twin 006f4ea0)
+extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int index);
 
 // FUNCTION: 006f4e00
-float w_GetSystemMetrics() {
-    float a = (float)g_GetSystemMetrics(0);
-    float b = (float)g_GetSystemMetrics(1);
-    return (float)((double)a / (double)b);
+int w_GetSystemMetrics()
+{
+    float width = (float)GetSystemMetrics(0);
+    float height = (float)GetSystemMetrics(1);
+    float aspect = width / height;
+    if (aspect > 1.5f)
+        return 1;
+    return 0;
 }

@@ -9,7 +9,7 @@ struct Ev_4eeac0 : Base_4eeac0 {
   Ev_4eeac0();
 };
 extern Ev_4eeac0* g_ev_4eeac0;
-Ev_4eeac0::Ev_4eeac0() : Base_4eeac0("") {
+Ev_4eeac0::Ev_4eeac0() : Base_4eeac0("NetworkWatchdog") {
   g_ev_4eeac0 = this;
   h = CreateEventW(0, 0, 0, 0);
 }

@@ -1,13 +1,11 @@
-// STATUS: 82.4% (partial; header was wrongly MATCH)
-int __stdcall FindMatching_8588d0(void* self, int key);
-
-struct Holder {
-  char pad_0[0x30];
-  int Wrap_FindMatchingAt30(int key);
+// STATUS: MATCH (from twin 00858c10)
+struct Ai_Obj {
+    void Wrap_FindMatchingAt30(unsigned int a);
+    void __thiscall Ai_FindSiblingCandidates(void* self, unsigned int a);
 };
 
 // FUNCTION: 00858bb0
-int Holder::Wrap_FindMatchingAt30(int key) {
-  void* p = (char*)this + 0x30;
-  return FindMatching_8588d0(p, key);
+void Ai_Obj::Wrap_FindMatchingAt30(unsigned int a)
+{
+    Ai_FindSiblingCandidates((char*)this + 0x30, a);
 }

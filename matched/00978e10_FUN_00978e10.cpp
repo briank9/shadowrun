@@ -39,10 +39,10 @@ void Camera::SetMode1(float target, int type) {
     flag = 1;
     int mode;
     switch (type) {
-    case 1: mode = 1; break;
-    case 2: mode = 0xd; break;
-    case 3: mode = 2; break;
-    case 4: mode = 5; break;
+    case 4: mode = 1; break;
+    case 1: mode = 0xd; break;
+    case 2: mode = 2; break;
+    case 3: mode = 5; break;
     default: mode = 0; break;
     }
     blend.Start(target, mode);

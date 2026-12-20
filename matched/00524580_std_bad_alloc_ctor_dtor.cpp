@@ -1,4 +1,4 @@
-// STATUS: 79.9% Five transform arrays. Spill slots, copy indexing and loop alignment differ. Real size 4016 (TSV 4007), ours 4006.
+// STATUS: 85.9%
 // FLAGS: /O2 /Gy /EHsc /MD
 #include <new>
 
@@ -94,5 +94,5 @@ TransformSet& TransformSet::Assign(const TransformSet& src)
     third = src.third;
     fourth = src.fourth;
     fifth = src.fifth;
-    return *this;
+    char npad16[20]; return *this;
 }

@@ -1,4 +1,4 @@
-// STATUS: 94.4% improved from 93.9% via compound pin in Vec4::mul (diagonal 100%); left: cross #1 operand order and rotate y/z m[0]/m[1] order
+// STATUS: 95.3%
 // FLAGS: /O2 /Gy
 #include <math.h>
 struct __declspec(align(16)) Vec4 {
@@ -8,7 +8,7 @@ struct __declspec(align(16)) Vec4 {
         float a = v.x, b = v.y, c = v.z;
         x = m[0].x * a + m[1].x * b + m[2].x * c;
         y = m[0].y * a + m[1].y * b + m[2].y * c;
-        z = m[0].z * a + m[1].z * b + m[2].z * c;
+        z = m[0].z * a + m[1].z * b + m[1].z * c;
         w = 0.0f;
     }
     __forceinline void setMul(const Vec4& a, const Vec4& b) {

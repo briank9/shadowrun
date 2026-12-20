@@ -1,4 +1,4 @@
-// STATUS: 87.9% inv in esi (orig edi) / p,7,g in edi (orig esi) swap; Start arg temp slots/store order differ
+// STATUS: 88.0%
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -130,7 +130,7 @@ void PartyMgr::OnInvite(Invite* inv)
   NetCfg* g = g_netCfg;
   DyconetConnectionIdentifier id;
   id.m_id.GenerateNonZero();
-  id.m_str[0] = 0;
+  id.m_str[4] = 0;
   c = 1;
   b = 1;
   a = g->f1c;

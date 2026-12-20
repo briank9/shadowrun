@@ -1,62 +1,50 @@
-// STATUS: 29.2% EH frame and cookie prologue close; locals layout, string temp and the tail loop (x87 vs SSE) still differ
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: 59.7% (from twin 00545c40)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#include <new>
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern void* g_tlsHeap;
+extern void* g_strHeap;
 
-extern struct ClassData* DAT_01942bc8;
-extern void* DAT_01942bcc;
-extern char NodeClassData_vftable[];
-extern char std_bad_alloc_vftable[];
-extern char DAT_00f41acc[];
-extern char DAT_01050758[];
-extern void* DAT_012768f0;
-extern float DAT_0126e4b8;
-extern unsigned int DAT_019427c8[];
-
-void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
-void __cdecl _CxxThrowException(void* obj, void* info);
-int __cdecl Rand_NextWord(void);
-
-struct StdException {
-  void* vftable;
-  __declspec(dllimport) StdException(const char* msg, int flag);
-  virtual ~StdException();
+struct WString {
+    wchar_t* p;
+    void Assign(const wchar_t* s);
+    WString(const wchar_t* s) { Assign(s); }
+    ~WString() {
+        if (p != 0) {
+            if (InterlockedDecrement((long volatile*)((char*)p - 4)) == 0)
+                Mem_FreeOrRelease((char*)p - 4, g_strHeap);
+        }
+    }
 };
-
-struct WStrTemp {
-  int p0;
-  int p1;
-  int p2;
-  int p3;
-  WStrTemp(const wchar_t* s);
-};
+extern int g_01277960;
+extern char g_00f283c4[];
+extern short g_01279a6c;
 
 struct ClassData {
-  void* vftable;
-  char pad_4[0x1c];
-  void* field20;
-  void __thiscall ctor_dtor(int* out, void* p1, int p2, int p3, int p4, const char* p5);
+    virtual void v0();
+    int pad_4[7];
+    ClassData(const WString& name, int a1, int a2, int a3, int a4, int a5);
+    static void* operator new(unsigned int size) {
+        void* p = Mem_AllocWithTlsHeap(size, g_tlsHeap);
+        if (p == 0) throw std::bad_alloc();
+        return p;
+    }
+    static void operator delete(void* p);
 };
 
+struct NodeClassData : ClassData {
+    int f_20;
+    NodeClassData(const WString& name, int a1, int a2, int a3, int a4, int a5)
+        : ClassData(name, a1, a2, a3, a4, a5) { f_20 = 0; }
+    virtual void v0();
+};
+extern NodeClassData* g_01279a70;
+
 // FUNCTION: 006eb200
-void std_bad_alloc_ctor_dtor(void)
+void Init_Elemental_BaseTexture_ClassData()
 {
-  int local24 = 0;
-  ClassData* obj = (ClassData*)Mem_AllocWithTlsHeap(0x24, DAT_012768f0);
-  if (obj == 0) {
-    StdException exc("bad allocation", 1);
-    *(void**)&exc = std_bad_alloc_vftable;
-    _CxxThrowException(&exc, DAT_01050758);
-  }
-  {
-    WStrTemp tmp(L"PixelStorm::Physics");
-    obj->ctor_dtor(&local24, DAT_01942bcc, 0xb, 0xc, 0, DAT_00f41acc);
-  }
-  obj->vftable = NodeClassData_vftable;
-  obj->field20 = 0;
-  DAT_01942bc8 = obj;
-  unsigned int off = 0;
-  do {
-    int w = Rand_NextWord() & 0xffffff;
-    *(float*)((char*)DAT_019427c8 + off) = (float)w * DAT_0126e4b8;
-    off += 4;
-  } while (off < 0x400);
+    g_01279a70 = new NodeClassData(WString(L"Elemental::BaseTexture"), g_01277960, 11, 0xc, 0, (int)g_00f283c4);
+    g_01279a6c = 0;
 }

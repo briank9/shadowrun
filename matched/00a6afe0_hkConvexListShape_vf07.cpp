@@ -1,4 +1,4 @@
-// STATUS: 94.4%
+// STATUS: 94.8%
 // FUNCTION: 00a6afe0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -65,7 +65,7 @@ struct hkConvexListShape {
 hkBool hkConvexListShape::castRay(const void* input, hkRayHitCollector* collector) {
     hkTimerStart("TtrcCxList");
     collector->shapeKeyIndex++;
-    __declspec(align(16)) char buf[524];
+    __declspec(align(16)) char buf[508];
     unsigned int hitKey = (unsigned int)-1;
     for (unsigned int key = m_container.getFirstKey(); key != (unsigned int)-1; key = m_container.getNextKey(key)) {
         hkShape* child = m_container.getChildShape(key, buf);

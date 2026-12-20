@@ -29,19 +29,19 @@ int __cdecl InitProcs_00b9f884() {
     if (hr < 0) return hr;
     hr = Fn_b9e7b4();
     if (hr < 0) return hr;
-    g_mod = LoadLibraryA("dllname");
+    g_mod = LoadLibraryA("i");
     if (!g_mod) {
         if ((int)GetLastError() <= 0) return (int)GetLastError();
         return ((int)GetLastError() & 0xffff) | 0x80070000;
     }
-    g_p1 = GetProcAddress(g_mod, "f1");
-    g_p2 = GetProcAddress(g_mod, "f2");
-    g_p3 = GetProcAddress(g_mod, "f3");
-    g_p4 = GetProcAddress(g_mod, "f4");
-    g_p5 = GetProcAddress(g_mod, "f5");
-    g_p6 = GetProcAddress(g_mod, "f6");
-    g_p7 = GetProcAddress(g_mod, "f7");
-    g_p8 = GetProcAddress(g_mod, "f8");
-    g_p9 = GetProcAddress(g_mod, "f9");
+    g_p1 = GetProcAddress(g_mod, "ImmGetContext");
+    g_p2 = GetProcAddress(g_mod, "ImmReleaseContext");
+    g_p3 = GetProcAddress(g_mod, "ImmGetCompositionStringW");
+    g_p4 = GetProcAddress(g_mod, "ImmGetCandidateListW");
+    g_p5 = GetProcAddress(g_mod, "ImmGetOpenStatus");
+    g_p6 = GetProcAddress(g_mod, "ImmIsIME");
+    g_p7 = GetProcAddress(g_mod, "ImmGetConversionStatus");
+    g_p8 = GetProcAddress(g_mod, "ImmNotifyIME");
+    g_p9 = GetProcAddress(g_mod, "ImmSetOpenStatus");
     return 0;
 }

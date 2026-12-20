@@ -56,10 +56,10 @@ void NetSession::HandleLeaveRequest(LeaveMsg* msg)
 {
     StateEvent e;
     {
-        LAZY_LOG(p, g_leaveLogA, 1, "net")
+        LAZY_LOG(p, g_leaveLogA, 1, "dyconet:status")
         int t = p->cfg->level;
         if (p->level >= t)
-            Log_FormatMessage(p, "leave request %d", Id());
+            Log_FormatMessage(p, "%s: received request leave message", Id());
     }
     if (msg->Src()->GetPeer() == host) {
         e.id = 10;
@@ -67,7 +67,7 @@ void NetSession::HandleLeaveRequest(LeaveMsg* msg)
         state = 4;
         return;
     }
-    LAZY_LOG(p, g_leaveLogB, 1, "net")
+    LAZY_LOG(p, g_leaveLogB, 1, "dyconet:status")
     if (p->level >= p->cfg->level)
-        Log_FormatMessage(p, "leave request from %s", msg->src->peer->Name());
+        Log_FormatMessage(p, "rejecting request leave message sent by %s as they are not the authority", msg->src->peer->Name());
 }

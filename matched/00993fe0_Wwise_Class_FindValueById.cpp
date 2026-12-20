@@ -19,7 +19,7 @@ struct Obj {
         for (Node* p = head; p != 0; p = p->next) {
             if (p->key == key) return p->val;
         }
-        return 0.5f;
+        return 0.0f;
     }
 };
 

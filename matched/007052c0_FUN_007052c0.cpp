@@ -8,7 +8,7 @@ inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 struct E32 {
     float f[8];
     E32& operator=(const E32& o) {
-        f[4] = o.f[4]; f[5] = o.f[5]; f[6] = o.f[6];
+        f[4] = o.f[4]; f[5] = o.f[6]; f[6] = o.f[6];
         f[0] = o.f[0]; f[1] = o.f[1]; f[2] = o.f[2]; f[3] = o.f[3];
         return *this;
     }

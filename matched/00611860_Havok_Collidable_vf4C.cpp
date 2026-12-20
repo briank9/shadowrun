@@ -1,113 +1,96 @@
-// STATUS: 5.4% (/O2 /Gy /EHsc /GS /arch:SSE2, volatile HEntry u64 compare, __thiscall BuildOrthonormalFrame)
+// STATUS: 17.7% (from twin 00611b00)
+namespace std {
+class exception {
+public:
+  __declspec(dllimport) exception(const char* const& msg, int unused);
+  __declspec(dllimport) virtual ~exception();
+private:
+  const char* _m_what;
+  int _m_doFree;
+};
+class Collidable : public exception {
+public:
+  Collidable() : exception(_Msg(), 1) {}
+  static const char* const& _Msg() { static const char* const m = "bad allocation"; return m; }
+  virtual ~Collidable() {}
+};
+}
+
+void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+extern void* g_heap;
+
+struct Pair { int a, b; };
+struct Kind { int v; Kind(int x) : v((x << 2) | 3) {} };
+void __cdecl Effect_Callback();                    // 0x6aad60
+struct __declspec(align(16)) Mat { float m[20]; };
+struct Vec3 { float x, y, z; Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
+
+struct Ent { char pad_0[0xa8]; Pair team; };
+struct HandleEntry { Ent* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+
+__forceinline Ent* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Ent* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+namespace PixelStorm {
+struct OrderFormEffect {
+  virtual void v0(); virtual void v1();
+  virtual void Post();
+  virtual void v3(); virtual void v4(); virtual void v5();
+  virtual void SetTarget(int t);
+  virtual void v7(); virtual void v8();
+  virtual void SetVec(const Vec3* v);
+  virtual void vA();
+  virtual void SetFloat(float f);
+  char pad_4[0xdc];
+  OrderFormEffect(const Pair& team, const Kind& kind, int n, int a, const Mat& m, int b, int c, void (__cdecl* cb)());  // 0x6a91a0
+  static void* operator new(unsigned size) {
+    void* p = Mem_AllocWithTlsHeap(size, g_heap);
+    if (p == 0) throw std::Collidable();
+    return p;
+  }
+  static void operator delete(void* p) { Mem_FreeOrRelease(p, g_heap); }
+};
+}
+
+struct Spawner {
+  virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+  virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+  virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
+  virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
+  virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+  virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+  virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
+  virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
+  virtual void v20(); virtual void v21(); virtual void v22();
+  virtual Mat GetMat();                            // +0x8c
+  virtual void v24(); virtual void v25();
+  virtual int Make(int a, int b, int c, int d, int e, int f, int g, int h);   // +0x98
+  char pad_4[0x18];
+  unsigned handle;                                 // +0x1c
+  void Spawn(int kind, float f);
+};
+
 // FUNCTION: 00611860
-// FLAGS: /O2 /Gy /EHsc /GS /arch:SSE2
-#include <math.h>
-struct HEntry {
-    int ptr;
-    int check;
-};
-extern HEntry g_HandleTable[];
-extern "C" void __cdecl Obj_ProcessAndSerialize();
-
-struct Mat34 {
-    float m[12];
-    void __thiscall BuildOrthonormalFrame(void* v, int a, int b, int c);
-};
-
-struct C611_Effect {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18(void* p);
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24(void* p);
-    virtual void vf28();
-    virtual void vf2C(float f);
-    char pad[0xdc];
-    C611_Effect(int a, void* b, int c, int d, void* e, int f, int g, void (*fn)());
-};
-
-struct C611_Hit {
-    char pad00[4];
-    float dist;
-    float f08;
-    char pad0c[4];
-    int m10;
-    char pad14[4];
-    float normal[3];
-    float pos[3];
-    unsigned char valid;
-    char pad31[3];
-};
-
-struct C611_List {
-    C611_Hit* data;
-    int count;
-};
-
-struct Collidable {
-    virtual void vf00();
-    virtual void vf04(); virtual void vf08(); virtual void vf0C(); virtual void vf10();
-    virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20();
-    virtual void vf24(); virtual void vf28(); virtual void vf2C(); virtual void vf30();
-    virtual void vf34(); virtual void vf38(); virtual void vf3C(); virtual void vf40();
-    virtual void vf44(); virtual void vf48(); virtual void vf4C_slot(); virtual void vf50();
-    virtual void vf54(); virtual void vf58(); virtual void vf5C(); virtual void vf60();
-    virtual void vf64(); virtual void vf68(); virtual void vf6C(); virtual void vf70();
-    virtual void vf74(); virtual void vf78(); virtual void vf7C(); virtual void vf80();
-    virtual void vf84(); virtual void vf88();
-    virtual void vf8C(void* out);
-    virtual void vf90(); virtual void vf94();
-    virtual void* vf98(int,int,int,int,int,int,int,int);
-    char pad04[0x18];
-    unsigned int m_handle;
-    char pad20[0x74];
-    int m_count;
-    unsigned int m_98;
-    float m_9c;
-    void __thiscall vf4C(unsigned int mask, C611_List* list);
-};
-
-void __thiscall Collidable::vf4C(unsigned int mask, C611_List* list) {
-    unsigned int idx = m_handle & 0xffff;
-    volatile HEntry e = g_HandleTable[idx];
-    int ptr = e.ptr;
-    if ((unsigned __int64)e.check != (unsigned __int64)m_handle) {
-        ptr = 0;
-    }
-    if (*(int*)(ptr + 0x70) == 0 && *(int*)(ptr + 0x74) == 0) return;
-    if (!mask) return;
-    float best = 0.0f;
-    int bestIdx = -1;
-    int i = 0;
-    do {
-        if ((mask & 1) && list->data[i].valid) {
-            float d = (float)fabs((double)list->data[i].dist);
-            if (d > best) {
-                best = d;
-                bestIdx = i;
-            }
-        }
-        ++i;
-        mask >>= 1;
-    } while (mask);
-    if (bestIdx < 0 || bestIdx >= list->count) return;
-    C611_Hit* h = &list->data[bestIdx];
-    Mat34 mat = {1,0,0, 0,1,0, 0,0,1, h->pos[0], h->pos[1], h->pos[2]};
-    mat.BuildOrthonormalFrame(h->normal, 1, 0, 2);
-    char buf[52];
-    vf8C(buf);
-    C611_Effect* fx = new C611_Effect(ptr + 0x70, &h->m10, 3, 0, &mat, 0, 0, Obj_ProcessAndSerialize);
-    void* target = vf98(0,0,0,0,0,0,0,0);
-    fx->vf18(target);
-    fx->vf24(h->normal);
-    fx->vf2C(h->f08);
-    fx->vf08();
-    m_count++;
-    m_98 = ((unsigned int)(*(void**)fx) >> 2) & 0xffff;
-    m_9c = h->f08;
+void Spawner::Spawn(int kind, float f) {
+  Ent* e = Resolve(&g_HandleTable[handle & 0xffff], handle);
+  Mat m = GetMat();
+  Kind k(kind);
+  PixelStorm::OrderFormEffect* ev = new PixelStorm::OrderFormEffect(e->team, k, 3, 0, m, 0, 0, Effect_Callback);
+  ev->SetTarget(Make(0, 0, 0, 0, 0, 0, 0, 0));
+  Vec3 v(0.0f, 1.0f, 0.0f);
+  ev->SetVec(&v);
+  ev->SetFloat(f);
+  ev->Post();
 }

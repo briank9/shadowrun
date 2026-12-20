@@ -62,7 +62,7 @@ int StreamDevice::Wwise_FUN_009dca70(DeviceSettings* in_pSettings, unsigned int 
     if (m_i74 != -1) {
         AK::MemoryMgr::SetMonitoring(m_i74, false);
         if (m_i74 != -1) {
-            AK::MemoryMgr::SetPoolName(m_i74, L"StreamMgr");
+            AK::MemoryMgr::SetPoolName(m_i74, L"Stream I/O");
         }
     } else if (in_pSettings->uPoolSize00 > 0) {
         return 2;

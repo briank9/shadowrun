@@ -1,27 +1,44 @@
-// STATUS: 62.3% loop exit: original keeps the post-loop test (cmp; jne) on the loop-exit path, ours threads it straight to the alloc block; key/k registers differ (edi/esi)
-struct Node { int key; int val; Node* next; };
-struct Map {
-  char pad_0[8];
-  Node* head;
-  int pad_1;
-  Node header;
-  int* FindOrInsert(int* k);
+// STATUS: MATCH (from twin 00658e60)
+struct Entry {
+  int field0;
+  unsigned index;
 };
-struct Dummy { int d; };
-Node** __stdcall List_AllocNodeLink16(Dummy* d, int* k, int** kr);
-// FUNCTION: 00658d70
-int* Map::FindOrInsert(int* k) {
-  Node* h = &header;
-  Node* p = head;
-  if (p != h) {
-    do {
-      if (p->key == *k) break;
+
+struct Node {
+  unsigned key;
+  Entry* entry;
+  Node* next;
+  Node* prev;
+};
+struct Iterator { Node* ptr; };
+
+struct List {
+  Node head;
+  Node end;
+  struct SlotStorage { unsigned char bytes[sizeof(Entry*)]; };
+  Iterator InsertUninitialized(const unsigned& key, SlotStorage& scratch);
+
+  // The caller overwrites the value immediately, including on insertion.
+  Entry*& operator[](const unsigned& key) {
+    SlotStorage scratch;
+    Node* p = head.next;
+    while (p != &end && p->key != key)
       p = p->next;
-    } while (p != h);
-    if (p != h) return &p->val;
+    if (p == &end)
+      p = InsertUninitialized(key, scratch).ptr;
+    return p->entry;
   }
-  Dummy dd;
-  Node** r = List_AllocNodeLink16(&dd, k, &k);
-  p = *r;
-  return &p->val;
+};
+
+struct Registry {
+  unsigned index;
+  List list;
+  void Map_FindOrInsertKey(Entry* entry);
+};
+
+// FUNCTION: 00658d70
+void Registry::Map_FindOrInsertKey(Entry* entry) {
+  entry->index = index;
+  list[index] = entry;
+  index = (index + 1) & 0xff;
 }

@@ -9,5 +9,5 @@ struct D81 : Base81 {
   virtual void Vf();
 };
 // FUNCTION: 0081f860
-D81::D81(void* p) : Base81(p) { f24 = 0; f34 = 2; f2c = 0.5f; }
+D81::D81(void* p) : Base81(p) { f24 = 0; f34 = 2; f2c = 1000.0f; }
 void D81::Vf() {}

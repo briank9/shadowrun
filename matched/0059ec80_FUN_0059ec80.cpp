@@ -1,9 +1,13 @@
-// STATUS: 41.5% original loop keeps first in esi and computes src-dst difference for the float copy; not resolved
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-struct __declspec(align(16)) E16 { int a; int b; float c;
-  E16& operator=(const E16& o) { c = o.c; a = o.a; b = o.b; return *this; } };
-E16* Move_backward16(E16* first, E16* last, E16* dest) {
-  while (last != first) { E16* t = last - 1; --dest; *dest = *t; --last; }
-  return dest;
-}
+// STATUS: 83.0% (from twin 00846210)
+// copy_backward of 0x10-byte elements (memberwise operator=, x87 for float/double), the loop in an inline
+// template taking the pointers BY VALUE, called from the function (gives the edx = last - dest induction).
+struct T {
+    int f_0;
+    int f_4;
+    double f_8;
+    T& operator=(const T& o) { f_0 = o.f_0; f_4 = o.f_4; f_8 = o.f_8; return *this; }
+};
+template<class B1, class B2> B2 CopyBackT(B1 f, B1 l, B2 d) { while (f != l) *--d = *--l; return d; }
+
 // FUNCTION: 0059ec80
+T* CopyBack_0059ec80(T* first, T* last, T* dest) { return CopyBackT(first, last, dest); }

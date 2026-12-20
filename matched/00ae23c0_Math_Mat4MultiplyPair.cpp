@@ -1,4 +1,4 @@
-// STATUS: 79.1% Extra 16 bytes in aligned frame, x87 scheduling in cross and first inverse rotation.
+// STATUS: 79.2%
 // FLAGS: /O2 /Gy
 #include <math.h>
 #pragma intrinsic(sqrt)
@@ -7,7 +7,7 @@ namespace hkMath {
     __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / (hkReal)::sqrt(r); }
 }
 
-struct __declspec(align(16)) hkVector4 {
+struct __declspec(align(8)) hkVector4 {
     hkReal x, y, z, w;
     hkVector4() {}
     hkVector4(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }

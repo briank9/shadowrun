@@ -58,13 +58,13 @@ void GameSession::DeleteSessionLogged(bool release)
         return;
     void* err = Ref().GetError();
     if (err == 0) {
-        LAZY_LOG(p, g_sessLog2, 2, "session")
+        LAZY_LOG(p, g_sessLog2, 2, "GameSession")
         if (p->level >= p->cfg->level)
-            Log_FormatMessage(p, "session deleted");
+            Log_FormatMessage(p, "deleted live session");
     } else {
-        LAZY_LOG(p, g_sessLog3, 3, "session")
+        LAZY_LOG(p, g_sessLog3, 3, "GameSession")
         if (p->level >= p->cfg->level)
-            Log_FormatMessage(p, "session delete failed %d %d", err, Ref().GetId());
+            Log_FormatMessage(p, "XSessionDelete failed with error= %08x, extended error= %08x", err, Ref().GetId());
     }
     Ref().Reset();
     busy = false;

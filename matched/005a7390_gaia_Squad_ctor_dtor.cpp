@@ -44,7 +44,7 @@ extern const float g_k2;
 struct S16 {
   float a, b, c;
   bool d;
-  S16() : a(1.0f), b(0.0f), c(2.0f), d(false) {}
+  S16() : a(1.0f), b(0.0f), c(-999999.0f), d(false) {}
 };
 
 namespace gaia {

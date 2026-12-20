@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0098c350
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
@@ -57,18 +58,7 @@ namespace SoundEngine {
             return AK_Fail;
 
         BankCookie cookie;
-        cookie.pEvent = &hEvent;
-
-        BankCmd cmd;
-        cmd.bankId = out_bankID;
-        cmd.fileBankId = in_bankID;
-        cmd.pCookie = &cookie;
-        cmd.memPoolId = in_memPoolId;
-        cmd.callback = (void*)&LoadBankCallback;
-        cmd.flags = 0;
-        cmd.reserved0 = 0;
-        cmd.reserved1 = 0;
-
+BankCmd cmd; cookie.pEvent = &hEvent; cmd.bankId = out_bankID; cmd.memPoolId = in_memPoolId; cmd.pCookie = &cookie; cmd.fileBankId = in_bankID;cmd.flags = 0; cmd.callback = (void*)&LoadBankCallback; cmd.reserved0 = 0; cmd.reserved1 = 0;
         int res = g_pBankMgr->Queue_RemoveEntriesById(cmd);
         if (res != 1) {
             CloseHandle(hEvent);

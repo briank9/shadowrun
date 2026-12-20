@@ -1,9 +1,9 @@
-// STATUS: 61.1% structure/frame/slots identical; x87 operand orientation differs in ~12 ops (row2 lin temps use fld jl.x-first form, some fadd/fmul swaps); orientation is chaotic: textual operand swaps move diffs elsewhere
+// STATUS: 69.4%
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) V4 {
   float x, y, z, w;
   inline void setMul4(const V4& a, float s) { float* p = &x; const float* q = &a.x; p[0] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; p[3] = q[3] * s; }
-  inline void setMul3(const V4& a, float s) { float* p = &x; const float* q = &a.x; p[0] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; }
+  inline void setMul3(const V4& a, float s) { float* p = &x; const float* q = &a.x; p[1] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; }
   inline void mul3(const V4& a) { float* p = &x; const float* q = &a.x; p[0] *= q[0]; p[1] *= q[1]; p[2] *= q[2]; }
   inline void setAdd3(const V4& a, const V4& b) { float* p = &x; const float* q = &a.x; const float* r = &b.x; p[0] = q[0] + r[0]; p[1] = q[1] + r[1]; p[2] = q[2] + r[2]; }
   inline void add3(const V4& a) { float* p = &x; const float* q = &a.x; p[0] += q[0]; p[1] += q[1]; p[2] += q[2]; }

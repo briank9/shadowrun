@@ -26,7 +26,7 @@ unsigned int __cdecl SwitchGroupNameToID(const unsigned short* pszName) {
             return id;
     }
     LogError(0x44c);
-    FormatLog("SwitchGroup", pszName);
+    FormatLog("U", pszName);
     return 0xFFFFFFFF;
 }
 

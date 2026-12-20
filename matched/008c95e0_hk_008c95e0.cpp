@@ -1,33 +1,33 @@
-// STATUS: 6.0%
-// FUNCTION: 008c95e0
-// FLAGS: /O2 /Gy /arch:SSE2
-struct __declspec(align(16)) hkVector4 {
+// STATUS: 92.2% (from twin 008c9480)
+struct Vec4 {
     float x, y, z, w;
 };
-struct Obj8c95 {
-    char pad0[0x100];
-    hkVector4 m_center;  // +0x100
-    char pad110[0x70];
-    hkVector4 m_linVel;  // +0x180
-    hkVector4 m_angVel;  // +0x190
-    void hk_008c95e0(const hkVector4& p, hkVector4& out) const;
+
+struct Body {
+    char pad_0[0x100];
+    Vec4 center;            // 0x60
+    char pad_70[0xe0 - 0x70];
+    Vec4 lin;               // 0xe0
+    Vec4 ang;               // 0xf0
+    void PointVelocity(const Vec4& p, Vec4& out);
 };
-void Obj8c95::hk_008c95e0(const hkVector4& p, hkVector4& out) const
+
+// FUNCTION: 008c95e0
+void Body::PointVelocity(const Vec4& p, Vec4& out)
 {
-    float rx = p.x - m_center.x;
-    float ry = p.y - m_center.y;
-    float rz = p.z - m_center.z;
-    float ax = m_angVel.x;
-    float ay = m_angVel.y;
-    float az = m_angVel.z;
-    float cy = az * rx - ax * rz;
-    float cz = ax * ry - ay * rx;
-    out.z = cz;
-    out.x = ay * rz - az * ry;
+    __declspec(align(16)) Vec4 d;
+    d.x = p.x - center.x;
+    d.y = p.y - center.y;
+    d.z = p.z - center.z;
+    float nx = ang.y * d.z - ang.z * d.y;
+    float ny = ang.z * d.x - ang.x * d.z;
+    float nz = ang.x * d.y - ang.y * d.x;
+    out.x = nx;
+    out.y = ny;
+    out.z = nz;
     out.w = 0.0f;
-    out.y = cy;
-    out.x += m_linVel.x;
-    out.y += m_linVel.y;
-    out.z += m_linVel.z;
-    out.w += m_linVel.w;
+    out.x = lin.x + out.x;
+    out.y = lin.y + out.y;
+    out.z = lin.z + out.z;
+    out.w = lin.w + out.w;
 }

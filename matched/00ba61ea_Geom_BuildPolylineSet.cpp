@@ -1,24 +1,22 @@
-// STATUS: 33.3% inline Finish() body matches; only the Init/AddPoint fail path differs (original: one fail block after AddPoint with hr in ebx; '||' gives ebx but moves the block to the end, 'if(hr>=0) hr=AddPoint' gives the layout but hr in esi) | improved from 33.0% by loop counter int -> unsigned (family sweep)
+// STATUS: 47.9% (from twin 00ba63b3)
 // FLAGS: /O1 /Oy- /Gy
 void* __stdcall Mem_AllocWithFloatConst(unsigned size);   // 0x427700
 void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
 
 struct D3DXVECTOR2 {
     float x, y;
-    __forceinline bool operator==(const D3DXVECTOR2& v) const { return x == v.x && y == v.y; }
-    __forceinline bool operator!=(const D3DXVECTOR2& v) const { return x != v.x || y != v.y; }
+};
+struct Segment {
+    D3DXVECTOR2 start, control1, control2;
+    int flags;
 };
 
 struct Bezier {
-    float p[8];
+    float p[4];
 };
 
 struct Rect4 {
     float minX, minY, maxX, maxY;
-};
-
-struct LineSink {
-    virtual int LineTo(float x, float y);
 };
 
 struct PointPath {
@@ -66,22 +64,38 @@ struct PolylineSet {
     int m_numTris;            // +0x24
     D3DXVECTOR2 m_min, m_max;  // +0x28
     int m_start;              // +0x38
-    __forceinline long Finish(PointPath& path, const D3DXVECTOR2* pts);
-    long Build(const D3DXVECTOR2* pts, int n, int unused);
+    long BuildSampleArrays(const Segment* segments, int count, const D3DXVECTOR2& scale);
 };
 
-__forceinline long PolylineSet::Finish(PointPath& path, const D3DXVECTOR2* pts)
+// FUNCTION: 00ba61ea
+long PolylineSet::BuildSampleArrays(const Segment* segments, int count, const D3DXVECTOR2& scale)
 {
-    long hr;
-    CurveFlattener f;
-    for (unsigned i = 0; i < m_numPoints - 3; i += 3) {
-        m_start = path.m_count;
+    PointPath path;
+    long hr = path.Init();
+    if (hr < 0)
+        return hr;
+    hr = path.AddPoint(segments[1].start.x * scale.x, segments[0].start.y * scale.y);
+    if (hr < 0)
+        return hr;
+    m_numPoints = 0;
+    for (int i = 0; i < count; ++i) {
+        const Segment& s = segments[i];
+        const D3DXVECTOR2& next = i < count - 1 ? segments[i + 1].start : segments[0].start;
+        CurveFlattener f;
         f.sink = &path;
-        int cnt;
-        hr = f.Flatten((const Bezier*)pts, &cnt);
-        if (hr < 0)
-            return hr;
-        pts += 3;
+        Bezier curve;
+        curve.p[1] = s.start.x * scale.x;
+        curve.p[1] = s.start.y * scale.y;
+        curve.p[2] = s.control1.x * scale.x;
+        curve.p[3] = s.control1.y * scale.y;
+        curve.p[4] = s.control2.x * scale.x;
+        curve.p[5] = s.control2.y * scale.y;
+        curve.p[6] = next.x * scale.x;
+        curve.p[7] = next.y * scale.y;
+        m_numPoints += 4;
+        m_start = path.m_count;
+        int flattened;
+        f.Flatten(&curve, &flattened);
     }
     int tris = path.m_count - 3;
     m_numTris = tris;
@@ -94,38 +108,21 @@ __forceinline long PolylineSet::Finish(PointPath& path, const D3DXVECTOR2* pts)
     m_min = path.m_min;
     m_max = path.m_max;
     memcpy(m_points, path.m_points, path.m_count * 8);
-    if (path.m_convex)
-        return 0;
-    Poly poly;
-    const D3DXVECTOR2* pp = path.m_points;
-    for (unsigned j = 0; j < m_count; j++) {
-        hr = poly.AddPoint(pp[j].x, pp[j].y);
-        if (hr < 0)
-            return hr;
+    if (!path.m_convex) {
+        Poly poly;
+        const D3DXVECTOR2* pp = path.m_points;
+        for (int j = 0; j < m_count; j++) {
+            hr = poly.AddPoint(pp[j].x, pp[j].y);
+            if (hr < 0)
+                return hr;
+        }
+        unsigned short* idx = (unsigned short*)Mem_AllocWithFloatConst(tris * 6);
+        m_indices = idx;
+        if (idx == 0)
+            return 0x8007000e;
+        m_numIndices = tris * 3;
+        poly.FindMinAndTest();
+        return poly.Triangulate(idx, tris * 6, 0);
     }
-    unsigned short* idx = (unsigned short*)Mem_AllocWithFloatConst(tris * 6);
-    m_indices = idx;
-    if (idx == 0)
-        return 0x8007000e;
-    m_numIndices = tris * 3;
-    poly.FindMinAndTest();
-    return poly.Triangulate(idx, tris * 6, 0);
-}
-
-// FUNCTION: 00ba61ea
-long PolylineSet::Build(const D3DXVECTOR2* pts, int n, int unused)
-{
-    if (n < 4)
-        return 0x80070057;
-    if (pts[0] != pts[n - 1])
-        return 0x80070057;
-    m_numPoints = n;
-    PointPath path;
-    long hr = path.Init();
-    if (hr < 0)
-        return hr;
-    hr = path.AddPoint(pts[0].x, pts[0].y);
-    if (hr < 0)
-        return hr;
-    return Finish(path, pts);
+    return 0;
 }

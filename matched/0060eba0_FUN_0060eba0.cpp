@@ -10,5 +10,5 @@ struct Rec_0060eba0 {
 // FUNCTION: 0060eba0
 void Rec_0060eba0::Reset() {
   f14 = 0;
-  f4 = 3.402823466e38f;
+  f4 = 3.40282e+38f;
 }

@@ -19,5 +19,5 @@ Derived841bc0::Derived841bc0(int a) : Base841bc0(a)
 {
     f24 = 1;
     f34 = 1;
-    f2c = 1.0f;
+    f2c = 1000.0f;
 }

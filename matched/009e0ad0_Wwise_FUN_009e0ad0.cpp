@@ -15,7 +15,7 @@ struct Wise_009e0ad0 {
 int Wise_009e0ad0::Fn(int a1, int a2, int a3) {
     if (a3 == 0) {
         this->v5();
-        f1c = 1.0f; f20 = 0.0f; f24 = 0.5f; f28 = 0.0f;
+        f1c = 0.5f; f20 = 0.0f; f24 = 50.0f; f28 = 0.0f;
         this->b2c = 0;
         this->v6();
         return 1;

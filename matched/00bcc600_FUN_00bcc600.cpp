@@ -1,75 +1,96 @@
-// STATUS: 31.2% guessed wrapper (7 args forwarded to a global vcall, then Fin); the original arg frame is not matched
-struct Mg9 {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
-    virtual void s6();
-    virtual void s7();
-    virtual void s8();
-    virtual void s9();
-    virtual void s10();
-    virtual void s11();
-    virtual void s12();
-    virtual void s13();
-    virtual void s14();
-    virtual void s15();
-    virtual void s16();
-    virtual void s17();
-    virtual void s18();
-    virtual void s19();
-    virtual void s20();
-    virtual void s21();
-    virtual void s22();
-    virtual void s23();
-    virtual void s24();
-    virtual void s25();
-    virtual void s26();
-    virtual void s27();
-    virtual void s28();
-    virtual void s29();
-    virtual void s30();
-    virtual void s31();
-    virtual void s32();
-    virtual void s33();
-    virtual void s34();
-    virtual void s35();
-    virtual void s36();
-    virtual void s37();
-    virtual void s38();
-    virtual void s39();
-    virtual void s40();
-    virtual void s41();
-    virtual void s42();
-    virtual void s43();
-    virtual void s44();
-    virtual void s45();
-    virtual void s46();
-    virtual void s47();
-    virtual void s48();
-    virtual void s49();
-    virtual void s50();
-    virtual void s51();
-    virtual void s52();
-    virtual void s53();
-    virtual void s54();
-    virtual void s55();
-    virtual void Call7(int a, int b, int c, int d, int e, int f, int g);
+// STATUS: 61.4% (from twin 00bcd300)
+struct VolumeTexture {
+    virtual void __stdcall vf00();
+    virtual void __stdcall vf01();
+    virtual void __stdcall vf02();
+    virtual void __stdcall vf03();
+    virtual void __stdcall vf04();
+    virtual void __stdcall vf05();
+    virtual void __stdcall vf06();
+    virtual void __stdcall vf07();
+    virtual void __stdcall vf08();
+    virtual void __stdcall vf09();
+    virtual void __stdcall vf0a();
+    virtual void __stdcall vf0b();
+    virtual void __stdcall vf0c();
+    virtual unsigned __stdcall GetLevelCount();
 };
-struct Ob10 {
-    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5();
-    virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void Fin();
+
+struct Device {
+    virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void vf06();
+    virtual void vf07();
+    virtual void vf08();
+    virtual void vf09();
+    virtual void vf0a();
+    virtual void vf0b();
+    virtual void vf0c();
+    virtual void vf0d();
+    virtual void vf0e();
+    virtual void vf0f();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf1a();
+    virtual void vf1b();
+    virtual void vf1c();
+    virtual void vf1d();
+    virtual void vf1e();
+    virtual void vf1f();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf2a();
+    virtual void vf2b();
+    virtual void vf2c();
+    virtual void vf2d();
+    virtual void vf2e();
+    virtual void vf2f();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf3a();
+    virtual int CreateVolumeTexture(unsigned width, unsigned height, unsigned depth,
+                                    unsigned levels, unsigned usage, int format,
+                                    int pool, VolumeTexture** result);
 };
-extern Mg9* g_mgr9;
-struct Ptr10 { Ob10* p; };
+
+extern Device* g_device;
+struct Texture {
+    int pad;
+    VolumeTexture* texture;
+    void FUN_00bcc600(unsigned, unsigned, unsigned, unsigned, unsigned, int, int);
+};
 
 // FUNCTION: 00bcc600
-void Wrap10(Ptr10* self, int a, int b, int c, int d, int e, int f, int g)
-{
-    Mg9* m = g_mgr9;
-    m->Call7(a, b, c, d, e, f, g);
-    self->p->Fin();
+void Texture::FUN_00bcc600(unsigned width, unsigned height, unsigned depth,
+                                       unsigned levels, unsigned usage, int format, int pool) {
+    g_device->CreateVolumeTexture(width, height, depth, levels, usage, format, pool, &texture);
+    texture->GetLevelCount();
 }

@@ -78,7 +78,7 @@ void Track::Advance(double now, double t, const Angle* val, float limit, bool fl
     cur.Assign(Sample(val->v, rate, d, now, count++));
     var = v;
     if (!flag) var = hist.MedianVariance(7, 0x11);
-    float m = (float)(var * 2.8);
+    float m = (float)(var * (double)2.8f);
     if (m < limit) m = limit;
     else if (m > 0.15f) m = 0.15f;
     if (m < 0.07f) m = 0.07f;

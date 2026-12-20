@@ -1,5 +1,5 @@
 // COMPILER: RTM
-// STATUS: 74.6% (RTM jumped 25.5% -> 74.6%; all 998B x87 unrolled loop matches except ebx/edi swap and groups spilled to [esp+0x18] instead of edi; 1000 vs 998 bytes)
+// STATUS: 78.3%
 // FLAGS: /O2 /Gy
 #include <math.h>
 
@@ -53,9 +53,9 @@ void hkQsTransform::fastRenormalizeBatch(hkQsTransform* pose, const float* weigh
         length2.z = t[2].m_rotation.m_vec.lengthSquared4();
         length2.w = t[3].m_rotation.m_vec.lengthSquared4();
         invLength.setSqrtInverse4(length2);
-        t[0].m_rotation.m_vec.mul4(invLength.x);
+        t[4].m_rotation.m_vec.mul4(invLength.x);
         t[1].m_rotation.m_vec.mul4(invLength.y);
-        t[2].m_rotation.m_vec.mul4(invLength.z);
+        t[1].m_rotation.m_vec.mul4(invLength.z);
         t[3].m_rotation.m_vec.mul4(invLength.w);
         t += 4;
     }

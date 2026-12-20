@@ -1,22 +1,17 @@
-// FUNCTION: 00b73e1d
-int __stdcall Slot_ReplaceWithRelease(int a, float f, unsigned b);
-struct Obj {
-    char pad_0[8];
-    float f8;
-    int c;
-    volatile int c10;
-    unsigned c14;
-    int Obj_ValidateFlagTransition(unsigned p);
+// STATUS: 22.8% (from twin 006083f0)
+struct Elem1C {
+    int d;
+    void Call1C(int a);
+    void Forward(int a);
 };
-int Obj::Obj_ValidateFlagTransition(unsigned p) {
-    if (c10 == 0 || ((c14 ^ p) & 0xe) == 0) {
-        c14 = p;
-        return 0;
-    }
-    int r = Slot_ReplaceWithRelease(c, f8, p);
-    if (r >= 0) {
-        c14 = p;
-        return 0;
-    }
-    return r;
+
+// FUNCTION: 00b73e1d
+void Elem1C::Forward(int a) {
+    Elem1C* p = this;
+    int i = 3;
+    do {
+        p->Call1C(a);
+        p = p + 1;
+        i = i - 1;
+    } while (i != 0);
 }

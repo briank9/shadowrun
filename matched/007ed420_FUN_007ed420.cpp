@@ -1,45 +1,50 @@
-// STATUS: 57.2%
-// FLAGS: /O2 /Gy
-#include <stddef.h>
-struct AllocTag { char dummy; };
-extern AllocTag g_allocTag_11e86e0;
-extern void* g_pool_11e86d8;
-void* __cdecl operator new[](size_t sz, AllocTag& tag);
-void __cdecl operator delete[](void* p, AllocTag& tag);
-void __stdcall FreePool_466680(void* p, void* pool);
-struct Elem_7ed420 {
-    float f0;
-    int f4;
-    int f8;
-    int fc;
-    Elem_7ed420();
-};
-struct Arr_7ed420 {
-    Elem_7ed420* m_data;
-    int m_count;
-    Arr_7ed420& operator=(const Arr_7ed420& other);
-};
-// FUNCTION: 007ed420
-Arr_7ed420& Arr_7ed420::operator=(const Arr_7ed420& other) {
-    if (this != &other) {
-        int n = other.m_count;
-        if (n > 0) {
-            Elem_7ed420* src = other.m_data;
-            if (n != m_count) {
-                if (m_data) FreePool_466680(m_data, g_pool_11e86d8);
-                m_count = n;
-                m_data = new (g_allocTag_11e86e0) Elem_7ed420[n];
+// STATUS: 60.0% (from twin 0057a130)
+
+struct AllocDesc { int x; };
+extern AllocDesc g_allocDesc;                         // 0x011e86e0
+extern void* g_heap;                                  // 0x011e86d8
+void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
+#ifndef MFR_THROW
+#define MFR_THROW
+#endif
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) MFR_THROW;
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
+template<class T> struct Array {
+    T* data;
+    int capacity;
+    __forceinline Array& operator=(const Array& o) {
+        if (this != &o) {
+            int n = o.capacity;
+            if (n > 0) {
+                const T* src = o.data;
+                if (n != capacity) {
+                    if (data) delete[] data;
+                    capacity = n;
+                    data = new (g_allocDesc) T[n];
+                }
+                for (int i = 0; i < capacity; i++) data[i] = src[i];
+            } else if (data) {
+                delete[] data;
+                capacity = 0;
+                data = 0;
             }
-            for (int i = 0; i < m_count; ++i) {
-                m_data[i].f0 = src[i].f0;
-                m_data[i].f8 = src[i].f8;
-                m_data[i].fc = src[i].fc;
-            }
-        } else if (m_data) {
-            FreePool_466680(m_data, g_pool_11e86d8);
-            m_count = 0;
-            m_data = 0;
         }
+        return *this;
     }
+};
+struct E16 { int a, b, c, d; E16(); };
+struct Vec16 {
+    int count;
+    int reserved;
+    Array<E16> arr;
+    Vec16& operator=(const Vec16& o);
+};
+
+// FUNCTION: 007ed420
+Vec16& Vec16::operator=(const Vec16& o)
+{
+    count = o.count;
+    reserved = o.reserved;
+    arr = o.arr;
     return *this;
 }

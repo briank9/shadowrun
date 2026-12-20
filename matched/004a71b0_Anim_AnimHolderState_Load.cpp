@@ -1,60 +1,56 @@
-// STATUS: 21.1% frame/register layout differs: original spills this to [ebp-0x10] and loads DAT and p4 in another order; the Table, vf01, HasEntries and Wrap call sequence is right
-// FLAGS: /O2 /Oy- /Gy /EHsc
-
-extern int g_dat1;
-extern int g_dat2;
-
-struct AnimState {
-  void vf01(void* a, int b);
-};
-
-struct TblIdx {
-  int FindIndexBinary(int a, int b, int c);
-};
-
+// STATUS: 24.2% (from twin 004a72c0)
+// FLAGS: /Od /arch:SSE2
+namespace Anim {
 struct Container {
-  char HasEntries();
+    bool HasEntries();
 };
-
-void* Archive_CreateClassInstance(void* a, Container* b, int c);
-void Wrap_VCall18(void* p, int* out);
-void Wrap_VCall18_Arg1A(void* p, char* out);
-void Wrap_VCall18_Arg4A(void* p, int* out);
-
+struct Obj24 {
+    void Write(void* ar, Container* c);
+};
+void Wrap_VCall1C_Arg1A(void* ar, char* v);
+void Obj_CallVirt1CArg4(void* ar, int* v);
+void Obj_CallVirt1CArg4B(void* ar, int* v);
+struct AnimState {
+    void Load(void* ar, Container* c);
+};
 struct AnimHolderState : AnimState {
-  char pad_4[0x20];
-  void* object_24;
-  int field_28;
-  char flag_2d;
-  char flag_2e;
-  int field_30;
-  int field_34;
-  int field_38;
-
-  void Load(void* p2, int p3, Container* p4);
+    char pad_0[0x24];
+    Obj24* object_24;
+    int field_28;
+    char pad_2c;
+    char flag_2d;
+    char flag_2e;
+    char pad_2f;
+    int field_30;
+    int field_34;
+    int field_38;
+    void Load(void* ar, Container* c);
 };
+}
 
 // FUNCTION: 004a71b0
-void AnimHolderState::Load(void* p2, int p3, Container* p4) {
-  TblIdx tmp;
-  int uVar2 = tmp.FindIndexBinary(p3, g_dat1, (int)p4);
-  vf01(p2, uVar2);
-  if (p4->HasEntries() == 0) {
-    char local_9 = 1;
-    Wrap_VCall18_Arg1A(p2, &local_9);
-    if (local_9 != 0) {
-      object_24 = Archive_CreateClassInstance(p2, p4, g_dat2);
-      if (p4->HasEntries() != 0) {
+void Anim::AnimHolderState::Load(void* ar, Container* c) {
+    AnimState::Load(ar, c);
+    if (c->HasEntries())
         return;
-      }
+    Obj24* obj = object_24;
+    if (obj != 0) {
+        char one = 1;
+        Wrap_VCall1C_Arg1A(ar, &one);
+        obj->Write(ar, c);
+        if (c->HasEntries())
+            return;
+    } else {
+        char zero = 0;
+        Wrap_VCall1C_Arg1A(ar, &zero);
     }
-    int local_8;
-    Wrap_VCall18(p2, &local_8);
-    field_28 = local_8;
-    Wrap_VCall18_Arg1A(p2, &flag_2d);
-    Wrap_VCall18_Arg1A(p2, &flag_2e);
-    Wrap_VCall18_Arg4A(p2, &field_30);
-    Wrap_VCall18_Arg4A(p2, &field_34);
-    Wrap_VCall18_Arg4A(p2, &field_38);
-  }
+    {
+    int val = field_28;
+    Obj_CallVirt1CArg4(ar, &val);
+    }
+    Wrap_VCall1C_Arg1A(ar, &flag_2d);
+    Wrap_VCall1C_Arg1A(ar, &flag_2e);
+    Obj_CallVirt1CArg4B(ar, &field_30);
+    Obj_CallVirt1CArg4B(ar, &field_34);
+    Obj_CallVirt1CArg4B(ar, &field_38);
 }

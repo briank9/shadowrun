@@ -1,19 +1,31 @@
-// STATUS: 63.5% fixing m_pad to 0x1c and initializer list
-// FLAGS: /O2 /Gy
-struct SkeletonBase {
-    unsigned char m_pad[0x1c];
-    virtual void vf00();
-    SkeletonBase(void* arg);
+// STATUS: 78.8% (from twin 009c0590)
+// Derived ctor: base ctor out of line with the same argument, then the vptr and 7 member store(s)
+// (ctor-body stores; the ref form keeps the original's store order).
+struct Base {
+    Base(int x);
+    virtual ~Base();
 };
-struct SkeletonGlue : SkeletonBase {
-    unsigned char m_f20;
-    unsigned char m_pad2[3];
-    int m_f24, m_f28, m_f2c, m_f30, m_f34, m_f38;
-    unsigned char m_f3c;
-    SkeletonGlue(void* arg);
+struct Obj : Base {
+    char pad_4[0x20];
+    int f_10;                              // +0x10
+    int f_14;                              // +0x14
+    int f_18;                              // +0x18
+    int f_1c;                              // +0x1c
+    int f_20;                              // +0x20
+    int f_24;                              // +0x24
+    int f_28;                              // +0x28
+    Obj(int x);
+    virtual ~Obj();
 };
+
 // FUNCTION: 00614950
-SkeletonGlue::SkeletonGlue(void* arg)
-    : SkeletonBase(arg), m_f24(0), m_f28(0), m_f2c(0), m_f30(0), m_f34(0), m_f38(0), m_f3c(0) {
-    m_f20 = 1;
+Obj::Obj(int x) : Base(x)
+{
+    { int& q = f_10; q = 0; }
+    { int& q = f_14; q = 0; }
+    { int& q = f_18; q = 0; }
+    { int& q = f_1c; q = 0; }
+    { int& q = f_20; q = 0; }
+    { int& q = f_24; q = 0; }
+    { int& q = f_28; q = 0; }
 }

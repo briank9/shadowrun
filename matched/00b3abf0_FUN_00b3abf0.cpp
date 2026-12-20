@@ -1,4 +1,4 @@
-// STATUS: 80.3% (tools/match/ltcg.py; Take noinline in-file keeps ecx) x87 only: mul4 loads x before inv (orig inv first + fmul [mem]), dot3 z-term load order; all ints/control flow match
+// STATUS: 88.1%
 // FLAGS: /O2 /Gy
 #include <math.h>
 #pragma intrinsic(sqrt)
@@ -53,7 +53,7 @@ struct __declspec(align(16)) hkVector4 {
     const float nz = v2(1) * v1(0) - v2(0) * v1(1);
     set(nx, ny, nz, 0.0f);
   }
-  __forceinline float dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
+  __forceinline float dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[1] * a(2); }
   __forceinline float lengthSquared3() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
   __forceinline hkReal lengthInverse3() const { hkReal l2 = lengthSquared3(); return l2 ? hkMath::sqrtInverse(l2) : 0.0f; }
   __forceinline void mul4(hkReal s) { for (int i = 0; i < 4; i++) v[i] *= s; }

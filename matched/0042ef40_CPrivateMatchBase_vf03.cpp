@@ -1,4 +1,4 @@
-// STATUS: 79.7% logic, calls, regs and EH match; Join() arg temps: original reads g->f1c after the Tag temp and shares its slot with the saved-esp slot (6 small slots, ours 7), so later stack offsets are +4
+// STATUS: 92.3%
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -65,7 +65,7 @@ struct NetLock {
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 
 struct H2 { unsigned a, b; H2() : a(0), b(0x80000000) {} void Fill(); };
-struct SB { bool f; char pad[0x44 - 1]; H2 h; SB() { f = false; } };
+struct SB { bool f; char pad[0x40 - 1]; H2 h; SB() { f = false; } };
 struct Mid : SB { virtual void g(); };
 struct DyconetConnectionIdentifier : Mid {
     void g();

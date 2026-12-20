@@ -1,23 +1,48 @@
-// STATUS: 31.7%
-// FLAGS: /O1 /Oy /Gy
-// FUNCTION: 0x00b74a22 ?Obj_InitFourFields_impl@@YGXPAUObj@@PAMMMMM@Z
-struct Obj { void InitTag14WithParam(int n); };
-extern void __cdecl ext_zero(void* p, int n);
-static void __declspec(noinline) w_memset_stub(void* p, int n) {
-  char* q = (char*)p;
-  for (int i = 0; i < n; ++i) q[i] = 0;
+// STATUS: 49.1% (from twin 00b98bc6)
+// FLAGS: /O1 /Gy
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+#pragma intrinsic(memset)
+
+struct XUIMessage {
+    unsigned cbSize;
+    unsigned dwMessage;
+    unsigned dwFlags;
+    unsigned cbData;
+    void* pvData;
+    __declspec(noinline) void Init(unsigned id);
+};
+
+__declspec(noinline) void XUIMessage::Init(unsigned id)
+{
+    memset(this, 0, sizeof(*this));
+    cbSize = sizeof(*this);
+    dwMessage = id;
+}
+static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData, unsigned cbData)
+{
+    pMsg->pvData = pData;
+    memset(pData, 0, cbData);
+    pMsg->cbData = cbData;
 }
 
-static void __declspec(noinline) __stdcall Obj_InitFourFields_impl(Obj* o, float* d, float a, float b, float c, float e) {
-  o->InitTag14WithParam(8);
-  w_memset_stub(d, 0x10);
-  d[0] = a;
-  d[1] = b;
-  d[2] = c;
-  d[3] = e;
-  o->InitTag14WithParam(0);
+struct XUIData {
+    char npad5[12]; float f0;
+};
+
+// FUNCTION: 00b74a22
+static __declspec(noinline) void __stdcall Obj_InitFourFields(XUIMessage* pMsg, XUIData* pData, float a0)
+{
+    pMsg->Init(0x8);
+    _XuiMessageExtra(pMsg, pData, sizeof(*pData));
+    pData->f0 = a0;
 }
 
-void Obj_InitFourFields_caller(Obj* o, float* d, float a, float b, float c, float e) {
-  Obj_InitFourFields_impl(o, d, a, b, c, e);
+int __stdcall Resource_InvokeChainForHandle(int h, XUIMessage* m);
+
+int __stdcall Caller(int hObj)
+{
+    XUIMessage msg;
+    XUIData d;
+    Obj_InitFourFields(&msg, &d, (float)hObj);
+    return Resource_InvokeChainForHandle(hObj, &msg);
 }

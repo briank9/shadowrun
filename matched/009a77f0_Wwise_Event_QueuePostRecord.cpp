@@ -1,4 +1,4 @@
-// STATUS: 87.2% sub esp 0x10 vs 0x18 local overlap diff (233B vs 234B)
+// STATUS: 89.7%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -22,7 +22,7 @@ struct Monitor {
 };
 
 struct RefOut {
-    unsigned int v[4];
+    unsigned int v[12];
 };
 
 struct RefMgr {

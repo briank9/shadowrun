@@ -53,7 +53,7 @@ Msg* MessagePipe::TakeNext()
                 GetCS()->Enter();
                 p = g_pipeLogRecv;
                 if (p == 0) {
-                    static LogObj s(0, "net:pipe");
+                    static LogObj s(0, "pipe:receive");
                     p = &s;
                     g_pipeLogRecv = p;
                 }
@@ -69,14 +69,14 @@ Msg* MessagePipe::TakeNext()
         GetCS()->Enter();
         p = g_pipeLogStop;
         if (p == 0) {
-            static LogObj s(1, "net:pipe");
+            static LogObj s(1, "pipe:status");
             p = &s;
             g_pipeLogStop = p;
         }
         GetCS()->Leave();
     }
     if (p->level >= p->cfg->level) {
-        Log_FormatMessage(p, "pipe stopped");
+        Log_FormatMessage(p, "inbound queue is stopped, stopping");
     }
     conduit->Stop(Tag(7));
     }

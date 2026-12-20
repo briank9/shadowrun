@@ -1,4 +1,4 @@
-// STATUS: 67.5% existing peer logging and new peer register lifetimes differ (2078 vs 2081 bytes)
+// STATUS: 82.7%
 void __cdecl Network_EnterLock();          // 0x631550
 void __cdecl Network_CheckLockHoldTime();  // 0x631560
 
@@ -228,7 +228,7 @@ void GameSearch::vf03()
                         GetCS()->Enter();
                         log = g_existing;
                         if (!log) {
-                            static LogObj s(1, "network:GameSearch");
+                            static LogObj s(0, "network:GameSearch");
                             log = &s;
                             g_existing = log;
                         }

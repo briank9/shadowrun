@@ -1,21 +1,6 @@
-// STATUS: 62.0% only real diff: info ptr in ebp + size in edi (original edi/ebp, size built with lea ebp,[edx+eax], 2 bytes); all else identical (rc_bad)
-// Texture load from file: D3DX image info + read whole file into memory + create through the texture manager.
-namespace std {
-class exception {
-public:
-  __declspec(dllimport) exception(const char* const& msg, int unused);
-  __declspec(dllimport) virtual ~exception();
-private:
-  const char* _m_what;
-  int _m_doFree;
-};
-class bad_alloc : public exception {
-public:
-  bad_alloc() : exception(_Msg(), 1) {}
-  static const char* const& _Msg() { static const char* const m = "bad allocation"; return m; }
-  virtual ~bad_alloc() {}
-};
-}
+// STATUS: 71.5% (from twin 00bd2a40)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#include <new>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);   // 0x4665d0
@@ -44,7 +29,7 @@ struct ImageInfo { unsigned Width, Height, Depth, MipLevels, Format, ResourceTyp
 extern "C" long __stdcall D3DXGetImageInfoFromFileA(const char* name, ImageInfo* info);
 
 struct File {
-    int d0[3];
+    int d0[2];
     int end;
     int pos;
     int d14;
@@ -73,11 +58,22 @@ struct TexMgr {
     virtual void s4(); virtual void s5(); virtual void s6();
     virtual long Create(MemStream* s, unsigned w, unsigned h, int mips, int usage, unsigned fmt, int pool,
                         int filter, int mipFilter, int colorKey, void* srcInfo, void** out);
+#define FOUR(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
+    FOUR(v08_) FOUR(v12_) FOUR(v16_) FOUR(v20_) FOUR(v24_)
+    FOUR(v28_) FOUR(v32_) FOUR(v36_) FOUR(v40_) FOUR(v44_) FOUR(v48_)
+#undef FOUR
+    virtual void v52();
+    virtual void v53();
+    virtual void Release(void* texture);
+    virtual void v55();
+    virtual long CreateCube(unsigned edge, int mips, int usage, unsigned fmt, int pool, void** out);
 };
 extern TexMgr* g_texMgr;
 
+void CopyCubeFaces(void* cube, int level, void* texture, int srcLevel);
+
 // FUNCTION: 00bd2840
-void* Texture_LoadFromFile(const char* name, ImageInfo* info)
+void* CubeTexture_LoadFromFile(const char* name, ImageInfo* info)
 {
     ImageInfo local;
     if (info == 0)
@@ -91,7 +87,7 @@ void* Texture_LoadFromFile(const char* name, ImageInfo* info)
         f.Open(String_AssignFromUtf8(u), 0x80000000, 1, 3, 0x8000000, 0);
     }
     int size = f.Size();
-    void* buf = Mem_AllocWithTlsHeap(size, g_heap);
+    void* buf = Mem_AllocWithTlsHeap(f.Size(), g_heap);
     if (buf == 0)
         throw std::bad_alloc();
     f.Read(buf, f.Size());
@@ -99,5 +95,12 @@ void* Texture_LoadFromFile(const char* name, ImageInfo* info)
     void* res;
     g_texMgr->Create(&s, info->Width, info->Height, 1, 0, info->Format, 2, -1, -1, 0, 0, &res);
     Mem_FreeOrRelease(buf, g_heap);
-    return res;
+    unsigned edge = info->Height / 4;
+    info->Height = edge;
+    info->Width = edge;
+    void* cube;
+    g_texMgr->CreateCube(edge, 1, 0, info->Format, 2, &cube);
+    CopyCubeFaces(cube, 0, res, 0);
+    g_texMgr->Release(res);
+    return cube;
 }

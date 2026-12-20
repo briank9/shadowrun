@@ -11,8 +11,8 @@ bool Skill_NameLookupMagicTech(WString& out, int id)
     case -1: out = L"noEquipment"; return true;
     case 0: out = L"minionMagic"; return true;
     case 1: out = L"teleportMagic"; return true;
-    case 2: out = L"treeOfLifeMagic"; return true;
     case 3: out = L"strangleMagic"; return true;
+    case 2: out = L"treeOfLifeMagic"; return true;
     case 4: out = L"ghostMagic"; return true;
     case 5: out = L"gustMagic"; return true;
     case 6: out = L"resurrectionMagic"; return true;

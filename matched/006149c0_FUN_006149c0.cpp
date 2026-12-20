@@ -3,7 +3,7 @@ extern int g_baseArg;
 void* __cdecl Alloc_40(unsigned size, void* heap);
 struct Base {
   virtual void Update();
-  int pad[7];
+  int pad[5];
   Base(int) throw();
 };
 struct Ch : Base {

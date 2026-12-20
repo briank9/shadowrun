@@ -1,4 +1,4 @@
-// STATUS: 82.2% 573/573 bytes. Four explicit bit checks and inline hkArray operations match loop shape. Compiler biases the cell pointer by 0x1c instead of 0x24 and reverses one packed test.
+// STATUS: 82.7%
 struct hkArrayUtil {
     static void _reserveMore(void* array, int elemSize);
 };
@@ -24,7 +24,7 @@ struct Aabb { unsigned min, max; };
 struct Cell {
     unsigned min, max;
     int pad;
-    unsigned value;
+    unsigned value; char nend4[8];
 };
 
 static __forceinline void collect(Cell* c, int key, const Aabb* box, int listOnly,

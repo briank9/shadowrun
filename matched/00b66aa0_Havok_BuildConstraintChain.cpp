@@ -1,4 +1,4 @@
-// STATUS: 88.0% Stack slots and merging of the last two error paths differ.
+// STATUS: 88.4%
 // FLAGS: /O2 /Gy /GS-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
@@ -15,7 +15,7 @@ struct hkOstream {
   hkOstream& operator<<(const char* s);            // 0xa4a3f0
 };
 struct hkErrStream : hkOstream {
-  int m_pad8[2];
+  int m_pad8[4];
   hkErrStream(void* buf, int bufSize);             // 0xa4aa60
   ~hkErrStream();                                  // 0xa4a860
 };

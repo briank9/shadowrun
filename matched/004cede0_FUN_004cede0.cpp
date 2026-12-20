@@ -1,24 +1,27 @@
-// FUNCTION: 0x004cede0
-// NAME: FUN_004cede0
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /arch:SSE2
-struct Quat { float x, y, z, w; };
-struct Obj {
-    char pad[0xc];
-    float fC;
-    Quat q;
-    float f20;
-    int f24;
-    int f28;
-    int f2c;
-    Obj* set(const Quat* pq, int a, int b, float c);
+// STATUS: 81.8% (from twin 004ced90)
+#include <intrin.h>
+struct Blk {
+    float p0, p1, p2;
+    float c;
+    float v0, v1, v2;
+    char npad3[4]; float f;
+    int a;
+    int b;
+    int z;
+    Blk* Init(const float* src, int aa, int bb, float ff);
 };
-Obj* Obj::set(const Quat* pq, int a, int b, float c) {
-    f24 = a;
-    f20 = c;
-    f28 = b;
-    f2c = 0;
-    q = *pq;
-    fC = *(const float*)0x00f1ec80;
+extern const float g_c0;
+// FUNCTION: 004cede0
+Blk* Blk::Init(const float* src, int aa, int bb, float ff) {
+    a = aa;
+    f = ff;
+    float k = g_c0;
+    b = bb;
+    z = 0;
+    v0 = src[0];
+    v1 = src[1];
+    v2 = src[2];
+    _ReadWriteBarrier();
+    c = k;
     return this;
 }

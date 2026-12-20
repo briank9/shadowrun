@@ -1,4 +1,4 @@
-// STATUS: 86.5% structure/stack layout right; this/ent esi<->edi swapped across the whole function, frame locals 4 bytes lower (original has an extra 4-byte slot above the handle entry), ev vptr slot add
+// STATUS: 86.6%
 namespace std {
 class exception {
 public:
@@ -104,7 +104,7 @@ struct Ent {
   virtual int Make(Ent* a, Ent* b, int c, int d, int e, int f, int g, int h);   // +0x98
   char pad_4[0x5c];
   Ref ref;                                         // +0x60
-  char pad_64[0x1c];
+  char pad_64[0x18];
   int color;                                       // +0x80
   unsigned h84;                                    // +0x84
   Kind GetKind();                                  // 0x611c90

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// Adept::GameTypeRounds::vf2B: returns 1 when field +0xa8 is 3, 4 or 5, else 0. Each case returns separately (jump table, dword entries).
+// Adept::GameTypeRounds::vf2B: returns 1 when field +0xa8 is 3, 4, 5 or 9, else 0. Each case returns separately (jump table, dword entries).
 struct GameTypeRounds {
   char pad_0[0xa8];
   int field_a8;
@@ -18,7 +18,7 @@ char GameTypeRounds::vf2B() {
   case 6: return 0;
   case 7: return 0;
   case 8: return 0;
-  case 9: return 0;
+  case 9: return 1;
   default: return 0;
   }
 }

@@ -1,79 +1,87 @@
-// STATUS: WIP
-// FLAGS: /O2 /Gy /arch:SSE2
+// STATUS: 43.2% (from twin 005fada0)
 #include <math.h>
 
-struct Vec3_5fb {
+struct Vec3 {
     float x, y, z;
-    void Copy_598270(const Vec3_5fb* o); // 0x598270
+    Vec3(float x, float y, float z) : x(x), y(y), z(z) {}
+    Vec3(const Vec3& other) : x(other.x), y(other.y), z(other.z) {}
+    Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
+    float Length() const { double yv=y, xv=x, zv=z; return sqrtf(float(yv*yv+xv*xv+zv*zv)); }
 };
 
-extern "C" float __cdecl Dist_5cd7d0(const Vec3_5fb* a, const Vec3_5fb* b); // 0x5cd7d0
-extern const float g_f0b094;
-extern const float g_f0df24;
-extern const double g_f0ee18;
-extern const double g_f0b510;
-extern const double g_f2dd28;
-
-struct Cell_5fb {
-    int Calc_6083a0(int a, int b, int c, int d); // 0x6083a0
+struct Polar {
+    float pitch, yaw, distance;
+    Polar& ToYawPitch(const Vec3& delta);
+    void Set(const Vec3& from, const Vec3& to) {
+        Vec3 target(to);
+        Vec3 delta = target - from;
+        ToYawPitch(delta);
+        distance = delta.Length();
+    }
 };
 
-struct World_5fb {
-    char pad[0x24];
-    char* base; // 0x24
-};
+// The compiler sees the local vector is only read by the conversion.
+__declspec(noinline) Polar& Polar::ToYawPitch(const Vec3& v) {
+    float horizontalSq = v.x*v.x + v.z*v.z;
+    distance = sqrtf(v.y*v.y + horizontalSq);
+    pitch = yaw = 0.0f;
+    if (fabsf(distance) > 0.0001f) {
+        float horizontal = sqrtf(horizontalSq);
+        if (fabsf(horizontal) > 0.0001f) {
+            if (fabsf(v.x) > 0.0001f || fabsf(v.z) > 0.0001f)
+                yaw = atan2f(v.x, v.z);
+            if (fabsf(v.y) > 0.0001f || fabsf(horizontal) > 0.0001f)
+                pitch = -atan2f(v.y, horizontal);
+        } else {
+            pitch = v.y > 0.0f ? -1.5707964f : 1.5707964f;
+        }
+    }
+    return *this;
+}
 
-struct Root_5fb {
-    char pad[0x3c0];
-    World_5fb** world; // 0x3c0
+float Vec3_DistanceAbsY(const Vec3&, const Vec3&);
+struct Octant {
+    int value;
+    Octant() : value(0) {}
+    void Set(const Polar&, Octant&);
 };
-extern Root_5fb* g_root_5fb;
-
-struct Pair_5fb {
-    int x, y;
-    void FromVec(const Vec3_5fb* a, const Vec3_5fb* b); // 0x5efdb0
-    void Step(int* out); // 0x608d20
+struct Direction {
+    int value;
+    Direction() : value(1) {}
+    void Quantize(const Polar&);
 };
-
-struct Node_5fb {
-    char pad0[8];
-    int i8;         // 0x08
-    int ic;         // 0x0c
-    int pad10;
-    Vec3_5fb pos;   // 0x14
-    char pad20[8];
-    short* p28;     // 0x28
+struct Table {
+    int data[3];
+    int Score(Octant, Direction, int, int);
 };
+struct Row { char pad[0xc]; Table table[20]; int tail; };
+struct Data { char pad[0x24]; Row* rows; };
+struct World { char pad[0x3c0]; Data** data; };
+extern World* g_world;
+struct Index { char pad[0x28]; short* ids; };
+struct Node { int pad[2], id, slot, pad10; Vec3 pos; };
 
 // FUNCTION: 005fb910
-extern "C" float __cdecl FUN_005fb910(Node_5fb* a, Node_5fb* b, Node_5fb* c) {
-    Vec3_5fb d;
-    d.x = (float)((double)b->pos.x - (double)a->pos.x);
-    d.y = (float)((double)b->pos.y - (double)a->pos.y);
-    d.z = (float)((double)b->pos.z - (double)a->pos.z);
+float FUN_005fb910(Index* map, Node* node, Node* other, Node* target) {
+    Polar angle;
+    angle.Set(node->pos, target->pos);
+    float distance = Vec3_DistanceAbsY(node->pos, other->pos);
+    if (angle.distance < 8.0f)
+        return -1.0f;
 
-    Vec3_5fb t;
-    t.Copy_598270(&d);
-    float s = t.y * t.y + t.x * t.x + t.z * t.z;
-    float len = (float)sqrt((double)s);
-    float dist = Dist_5cd7d0(&a->pos, &c->pos);
-    if (g_f0b094 > len) {
-        return 0.0f;
-    }
-    int idx = c->p28[a->i8];
-    if (idx == -1) {
-        return g_f0df24;
-    }
-    Pair_5fb p;
-    p.x = 0;
-    p.y = 0;
-    p.FromVec(&t, &a->pos);
-    int out_v = 1;
-    p.Step(&out_v);
+    int id = map->ids[node->id];
+    if (id == -1)
+        return 5000.0f - 2.0f * distance - angle.distance;
 
-    Cell_5fb* cell = (Cell_5fb*)((*g_root_5fb->world)->base + (a->ic + 1) * 12 + idx * 0xd0);
-    int v1 = cell->Calc_6083a0(p.x, p.y, 0, 0);
-    int v2 = cell->Calc_6083a0(p.x, p.y, 0, 0);
-    float r = (float)((v1 * g_f0ee18 + g_f0b510) + v2 * g_f2dd28 * dist - len);
-    return r;
+    Octant first, second;
+    first.Set(angle, second);
+    Direction dir;
+    dir.Quantize(angle);
+    Table& table = (*g_world->data)->rows[id].table[node->slot];
+    int a = table.Score(first, dir, 0, 0);
+    int b = table.Score(second, dir, 0, 0);
+    float score = a * 50.0f + 1000.0f + b * 20.0f - angle.distance * 2.0f + distance;
+    if (score > 0.0f)
+        score += (node->pos.y + 100.0f) * 2.0f;
+    return score;
 }

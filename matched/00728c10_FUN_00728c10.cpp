@@ -1,56 +1,38 @@
-// STATUS: PARTIAL (3.0%)
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-extern "C" void* __cdecl operator new[](unsigned int size, void* tag); // 0x4010e1
-extern "C" void __cdecl FreeTag_466680(void* p, void* tag); // 0x466680
-extern void* g_allocTag_11e86e0;
-extern void* g_freeTag_11e86d8;
+// STATUS: 4.0% (from twin 007a4300)
+struct AllocDesc { int x; };
+extern AllocDesc g_allocDesc;
+extern void* g_heap;
+void* operator new[](unsigned int bytes, AllocDesc& d);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
-struct Elem48 {
-    float f[11];
-    float pad;
+struct V4 { float x, y, z, w; V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
+struct Elem {
+    int a, b;
+    int pad[2];
+    V4 p;
+    Elem& operator=(const Elem& o) { a = o.a; b = o.b; p = o.p; return *this; }
 };
-
-struct DynArr48 {
-    int m_size;     // +0x00
-    int m_maxSize;  // +0x04
-    Elem48* m_data; // +0x08
-    int m_cap;      // +0x0c
-
-    int PushBack(const Elem48& val);
+struct ArrE {
+    Elem* data;
+    int capacity;
+    void Resize(int n);
 };
 
 // FUNCTION: 00728c10
-int DynArr48::PushBack(const Elem48& val) {
-    int idx = m_size;
-    int newSize = idx + 1;
-    if (newSize > m_maxSize) {
-        m_maxSize = newSize;
-    }
-    if (newSize > m_cap) {
-        int newCap = m_maxSize;
-        if (newCap != m_cap) {
-            if (newCap > 0) {
-                Elem48* next = (Elem48*)operator new[]((unsigned int)newCap * sizeof(Elem48), &g_allocTag_11e86e0);
-                if (m_data != 0) {
-                    int n = (idx < m_cap) ? idx : m_cap;
-                    for (int i = n - 1; i >= 0; --i) {
-                        for (int k = 0; k < 11; ++k) {
-                            next[i].f[k] = m_data[i].f[k];
-                        }
-                    }
-                    FreeTag_466680(m_data, g_freeTag_11e86d8);
-                }
-                m_data = next;
-            } else {
-                FreeTag_466680(m_data, g_freeTag_11e86d8);
-                m_data = 0;
-            }
-            m_cap = newCap;
+void ArrE::Resize(int n) {
+    if (n == capacity) return;
+    if (n > 0) {
+        Elem* nd = new (g_allocDesc) Elem[n];
+        if (data) {
+            int c = n < capacity ? n : capacity;
+            while (c) { --c; nd[c] = data[c]; }
+            delete[] data;
         }
+        data = nd;
+    } else {
+        delete[] data;
+        data = 0;
     }
-    m_size = idx + 1;
-    for (int k = 0; k < 11; ++k) {
-        m_data[idx].f[k] = val.f[k];
-    }
-    return idx;
+    capacity = n;
 }

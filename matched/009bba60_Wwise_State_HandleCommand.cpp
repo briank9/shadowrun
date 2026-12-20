@@ -23,22 +23,22 @@ struct StateObj {
 // FUNCTION: 009bba60
 void StateObj::State_HandleCommand(int cmd, int a2, int a3) {
     switch (cmd) {
-    case 1:
+    case 3:
         SetState(9);
         m_flags_ac |= 0x08;
         OnCmd1Post();
         break;
-    case 2:
+    case 4:
         if (a2 == 1) {
             m_flags_ac &= ~0x08;
             m_flags_ac |= 0x40;
             SetState(0x13);
         }
         break;
-    case 3:
+    case 1:
         SetState(3);
         break;
-    case 4:
+    case 2:
         SetState(4);
         break;
     case 5:

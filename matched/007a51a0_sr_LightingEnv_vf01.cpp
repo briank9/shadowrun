@@ -1,4 +1,4 @@
-// STATUS: 80.1% KeyValue copy loop uses different pointer arithmetic, shifting remaining code by 2 bytes
+// STATUS: 82.5%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 struct AllocDesc { void* heap; };
@@ -54,7 +54,7 @@ struct Stream {
     virtual void v4(); virtual void v5();
     virtual void Read(void*, int);
 };
-struct Version { unsigned id; Version(const Version&, int table); };
+struct Version { char npad7[8]; unsigned id; Version(const Version&, int table); };
 extern int g_table;
 struct Ctx { char pad[12]; int depth; };
 struct Vec4 {

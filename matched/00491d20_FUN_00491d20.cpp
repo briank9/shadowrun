@@ -1,25 +1,29 @@
-// STATUS: 1.6% sret RefPtr; extra stack local shape differs
-// FUNCTION: 00491d20
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-struct RefPtr {
-    char* p;
-    RefPtr() : p(0) {}
-    RefPtr(char* q) : p(q) {
-        if (p) InterlockedIncrement((long volatile*)(p - 4));
-    }
-};
-struct Obj {
-    char pad[0x8];
+// STATUS: MATCH (from twin 00491ce0)
+
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
+
+struct SlotTable {
+    char pad_0[0x8];
     int count;
-    char pad2[0x4];
-    char** arr;
-    char pad3[0x14];
+    int pad_1c;
+    int* slots;
+    int pad_24[5];
     int idx;
-    RefPtr get();
+// FUNCTION: 00491d20
+    int* FUN_00491d20(int* out);
 };
-RefPtr Obj::get() {
+
+int* SlotTable::FUN_00491d20(int* out)
+{
+    volatile int z = 0;
     if (idx < count) {
-        return RefPtr(arr[idx]);
+        int v = slots[idx];
+        *out = v;
+        if (v != 0) {
+            InterlockedIncrement((long volatile*)(v - 4));
+        }
+        return out;
     }
-    return RefPtr();
+    *out = 0;
+    return out;
 }

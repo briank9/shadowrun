@@ -1,5 +1,5 @@
 // STATUS: MATCH (automatch: twin of 00b88d8e)
 // FUNCTION: 00b74755
 wchar_t* FUN_00b74755() {
-  return L"XuiElement";
+  return L"XuiTextPresenter";
 }

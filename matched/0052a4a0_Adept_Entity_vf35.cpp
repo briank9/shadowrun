@@ -1,4 +1,5 @@
 // STATUS: MATCH
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
   float x, y, z;
   Vec3() {}
@@ -44,7 +45,7 @@ struct Entity {
 
 // FUNCTION: 0052a4a0
 float Entity::vf35(Entity* other, bool flat) {
-  static Vec3 s(1.0f, 1.0f, 1.0f);
+  static Vec3 s(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c);
   Vec3 d = other->Pos() - Pos();
   if (flat) d.y = 0.0f;
   return d.x * d.x + d.y * d.y + d.z * d.z;

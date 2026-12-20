@@ -9,7 +9,7 @@ struct Obj_00548b40 {
 
 float Obj_00548b40::Eval(float x) {
     float diff = (float)((double)b - (double)a);
-    if ((double)diff <= 0.0001) {
+    if ((double)diff <= (double)0.0001f) {
         diff = 0.0001f;
     }
     float t = (float)(((double)b - (double)x) / (double)diff);

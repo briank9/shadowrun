@@ -1,6 +1,8 @@
-// STATUS: 68.7% Four extra stack bytes and differing register choices in pool setup and list insertion.
+// STATUS: 99.9%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
 #include <new>
+#include <list>
 
 struct AllocDesc { void* heap; };
 extern AllocDesc g_allocDesc;
@@ -45,6 +47,7 @@ struct Count {
 struct Pool {
     char pad[0x2c];
     unsigned short slots;
+    unsigned short Count() const { return slots; }
 };
 extern Pool* g_pools[5]; // 0x11e8cd8
 extern int g_nodeType; // 0x11e8cec
@@ -53,49 +56,58 @@ int Rand_NextWord();
 inline float Rand01() { return (float)(Rand_NextWord() & 0xffffff) * g_randScale; }
 inline unsigned Bucket(unsigned h) { return (h & 0x8000) ? 4 : ((h >> 13) & 3); }
 
+struct Base;
 struct Handle {
     unsigned h;
     Handle() throw() : h(0) {}
-    Handle(unsigned v) : h(v) {}
+    Handle(Base* n);
     Handle& operator=(const Handle& o) { h = o.h; return *this; }
+    Handle& operator=(Base* n);
 };
 struct Base {
     virtual ~Base();
     virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();
     virtual void Release();
-    unsigned handle;
+    Handle handle;
+    Handle Get() const { return handle; }
     int type;
     Base(int t) throw(); // 0x46e410
     static void* operator new(unsigned n, unsigned bucket); // 0x46dc70
 };
+inline Handle::Handle(Base* n) { h = n ? n->handle.h : 0; }
+__forceinline Handle& Handle::operator=(Base* n) { h = n ? n->handle.h : 0; return *this; }
 struct TestNode : Base {
     TestNode() throw() : Base(g_nodeType) {}
 };
-struct ListNode {
-    ListNode* next;
-    ListNode* prev;
-    Handle value;
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) { void* p = Mem_AllocWithTlsHeap(n * sizeof(T), g_heap); if (!p) throw std::bad_alloc(); return (pointer)p; }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, g_heap); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
 };
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 struct List {
-    int allocator;
-    ListNode* head;
-    int size;
+    std::list<Handle, GameAlloc<Handle> > items;
     int next;
-    ListNode* Buy(); // 0x46c750
-    ListNode* Buy(ListNode*, ListNode*, const Handle&); // 0x46c7b0
-    void Inc(unsigned); // 0x46c390
-    List() { head = Buy(); size = 0; next = -1; }
-    ~List(); // 0x480fc0
-    TestNode* Get(int n); // 0x480a20
-    void Remove(TestNode* node); // 0x480b20
-    void Push(const Handle& h) {
-        ListNode*& tail = head->prev;
-        ListNode* p = Buy(head, tail, h);
-        Inc(1);
-        tail = p;
-        p->prev->next = p;
-    }
+    List() : next(-1) {}
+    ~List();
+    TestNode* Get(int n);
+    void Remove(TestNode* node);
+    void Push(const Handle& h) { items.push_back(h); }
 };
 
 // FUNCTION: 0046d010
@@ -110,7 +122,7 @@ int __stdcall TestHandlePools(void* context)
     counts.Resize(5);
     for (unsigned i = 0; i < 5; ++i) {
         Pool* pool = g_pools[i];
-        counts[i].value = pool->slots;
+        counts[i].value = pool->Count();
         total += counts[i].value;
         nodes[i].Resize(counts[i].value);
         handles[i].Resize(counts[i].value);
@@ -133,7 +145,7 @@ int __stdcall TestHandlePools(void* context)
                 unsigned slot = Rand_NextWord() % (int)(total - 1) + 1;
                 TestNode* node = new (Bucket(slot)) TestNode;
                 if (node) {
-                    unsigned h = node->handle & 0xffff;
+                    unsigned h = node->handle.h & 0xffff;
                     unsigned pool;
                     unsigned short index;
                     if (h & 0x8000) {
@@ -145,14 +157,14 @@ int __stdcall TestHandlePools(void* context)
                     }
                     ++created;
                     nodes[pool][index] = node;
-                    handles[pool][index] = node->handle;
+                    handles[pool][index] = node;
                     ++live;
                     if (Rand01() < (2000 - retainedCount) / 2000.0f) {
                         ++retainedCount;
-                        retained.Push(node->handle);
+                        retained.Push(node);
                     } else {
                         ++regularCount;
-                        regular.Push(node->handle);
+                        regular.Push(node);
                     }
                 }
             }
@@ -162,7 +174,7 @@ int __stdcall TestHandlePools(void* context)
                 bool useRegular = regularCount > 0 && (created < 100000 || !retainedCount || Rand01() < 0.7f);
                 TestNode* node = useRegular ? regular.Get(Rand_NextWord() % (int)regularCount)
                                             : retained.Get(Rand_NextWord() % (int)retainedCount);
-                unsigned h = node->handle & 0xffff;
+                unsigned h = node->handle.h & 0xffff;
                 unsigned pool;
                 unsigned short index;
                 if (h & 0x8000) {

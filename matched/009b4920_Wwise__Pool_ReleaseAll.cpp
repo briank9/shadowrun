@@ -1,43 +1,53 @@
-// FLAGS: /O2 /Gy
+// STATUS: 46.3% (from twin 009c5360)
+// FUNCTION: 009b4920
 // COMPILER: 1310
-// FUNCTION: 009b4920 ?RemoveAll@?$AkList2@UNode24@@@@QAEXXZ
-namespace AK { namespace MemoryMgr { extern long Free(long poolId, void* p); } }
+// FLAGS: /O2 /Gy
 
-struct Node24 {
-    Node24* pNext;
-    int pad[5];
+namespace AK {
+namespace MemoryMgr {
+    int __cdecl Free(long in_poolId, void* in_pMemAddress);
+}
+}
+
+struct Node {
+    Node* pNext;
+    int item;
 };
 
-template <class T>
 struct AkList2 {
-    T* m_pFirst;
-    T* m_pLast;
-    T* m_pFree;
-    unsigned long m_ulNumListItems;
-    unsigned long m_ulMaxNumListItems;
-    unsigned long m_ulNumPools;
-    T* m_pvMemStart;
-    long m_MemPoolId;
+    Node* m_pFirst;
+    Node* m_pLast;
+    Node* m_pFree;
+    unsigned int m_uNumItems;
+    unsigned int m_uMax;
+    unsigned int m_uMin;
+    Node* m_pPool;
+    long m_poolId;
+
+    __forceinline bool CanFreeToPool(Node* p) {
+        return p >= m_pPool && p < m_pPool + m_uMin;
+    }
+
+    __forceinline int RemoveFirst() {
+        if (m_pFirst == 0)
+            return 2;
+        Node* p = m_pFirst;
+        m_pFirst = p->pNext;
+        if (p == m_pLast)
+            m_pLast = 0;
+        if (!CanFreeToPool(p)) {
+            AK::MemoryMgr::Free(m_poolId, p);
+        } else {
+            p->pNext = m_pFree;
+            m_pFree = p;
+        }
+        --m_uNumItems;
+        return 1;
+    }
 
     void RemoveAll();
 };
 
-template <class T>
-void AkList2<T>::RemoveAll() {
-    T* pItem = m_pFirst;
-    while (pItem) {
-        m_pFirst = pItem->pNext;
-        if (pItem == m_pLast) m_pLast = 0;
-        if (pItem < m_pvMemStart || pItem >= m_pvMemStart + m_ulNumPools) {
-            AK::MemoryMgr::Free(m_MemPoolId, pItem);
-            --m_ulNumListItems;
-        } else {
-            pItem->pNext = m_pFree;
-            m_pFree = pItem;
-            --m_ulNumListItems;
-        }
-        pItem = m_pFirst;
-    }
+void AkList2::RemoveAll() {
+    while (RemoveFirst() == 1) {}
 }
-
-template void AkList2<Node24>::RemoveAll();

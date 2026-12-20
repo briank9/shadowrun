@@ -1,4 +1,5 @@
 // STATUS: MATCH
+extern const float g_float_00f1b190;   // 1.0f (3f800000)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;
@@ -22,7 +23,7 @@ struct Vec4 {
     Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
 
-inline const Vec2& One2() { static Vec2 v(1.00000012f, 1.00000012f); return v; }
+inline const Vec2& One2() { static Vec2 v(g_float_00f1b190, g_float_00f1b190); return v; }
 inline const Vec4& Identity4() { static Vec4 v(0.0f, 0.0f, 0.0f, 1.0f); return v; }
 
 struct Elem {

@@ -1,24 +1,29 @@
-// FUNCTION: 0x00491bf0
-// STATUS: PARTIAL (6.1%)
-extern "C" __declspec(dllimport) void __stdcall ReleaseHandle(void*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
-struct RefStr {
-    char* m_ptr;
-    RefStr(const RefStr& o) {
-        m_ptr = o.m_ptr;
-        if (m_ptr) InterlockedIncrement((volatile long*)(m_ptr - 4));
+// FLAGS: /O1 /Gy
+// STATUS: 13.6% (from twin 00491bf0)
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
+void __stdcall SafeFree_Object(void* p);
+void __stdcall Dtor_Helper(void* p);
+
+struct RefObj {
+  int pad_0;
+  long refcount;
+  __declspec(noinline) void DtorReleaseRefsCS();
+};
+
+// FUNCTION: 00491bf0
+__declspec(noinline) long __stdcall FUN_00491bf0(RefObj* p)
+{
+  long r = InterlockedDecrement(&p->refcount);
+  if (r == 0) {
+    if (p != 0) {
+      p->DtorReleaseRefsCS();
+      SafeFree_Object(p);
     }
-};
-struct Holder {
-    char pad[0x20];
-    RefStr m_str;
-    void* m_h;
-    void Reset();
-    RefStr Finish();
-};
-RefStr Holder::Finish() {
-    Reset();
-    ReleaseHandle(m_h);
-    m_h = 0;
-    return m_str;
+  }
+  return r;
+}
+
+__declspec(noinline) void RefObj::DtorReleaseRefsCS()
+{
+  Dtor_Helper(this);
 }

@@ -1,4 +1,4 @@
-// STATUS: 83.6% new IO::Resource + "resource" log (id 0x68); log-arg load order (t, mgr, v, owner) and scratch regs rotated one step (eax/ecx/edx vs edx/eax/ecx) from there on
+// STATUS: 83.8%
 namespace std {
 class exception {
 public:
@@ -88,7 +88,7 @@ struct ResMgr {
 };
 
 namespace IO {
-struct Owner { char pad_0[0x1c]; int id; };
+struct Owner { char pad_0[0x18]; int id; };
 struct Resource {
     static void* operator new(unsigned size) {
         void* p = Mem_AllocWithTlsHeap(size, DAT_01268e30);

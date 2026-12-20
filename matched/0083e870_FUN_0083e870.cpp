@@ -22,12 +22,12 @@ struct DerivC : ObjC {
 
 // FUNCTION: 0083e870
 DerivC::DerivC(int a) throw() : ObjC(a) {
-    f2c = 1.0f;
-    f44 = 0.5f;
-    f40 = 2.0f;
+    f2c = 1000.0f;
+    f44 = 4.0f;
+    f40 = 0.8f;
     f48 = 0.0f;
     i24 = 1;
     i34 = 1;
     b4c = 0;
-    f50 = 3.0f;
+    f50 = -5.0f;
 }

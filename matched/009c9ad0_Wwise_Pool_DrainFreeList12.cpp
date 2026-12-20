@@ -1,39 +1,53 @@
-// STATUS: 19.8%
+// STATUS: 46.3% (from twin 009c5360)
+// FUNCTION: 009c9ad0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-namespace AK { namespace MemoryMgr { int __cdecl Free(int poolId, void* p); } }
-struct Node12 {
-    Node12* next;
-    int a;
-    int b;
+
+namespace AK {
+namespace MemoryMgr {
+    int __cdecl Free(long in_poolId, void* in_pMemAddress);
+}
+}
+
+struct Node {
+    Node* pNext;
+    int item;
 };
-struct PoolList12 {
-    Node12* head;
-    Node12* tail;
-    Node12* freeHead;
-    int count;
-    int pad10;
-    int maxItems;
-    Node12* poolStart;
-    int poolId;
+
+struct AkList2 {
+    Node* m_pFirst;
+    Node* m_pLast;
+    Node* m_pFree;
+    unsigned int m_uNumItems;
+    unsigned int m_uMax;
+    unsigned int m_uMin;
+    Node* m_pPool;
+    long m_poolId;
+
+    __forceinline bool CanFreeToPool(Node* p) {
+        return p >= m_pPool && p < m_pPool + m_uMin;
+    }
+
+    __forceinline int RemoveFirst() {
+        if (m_pFirst == 0)
+            return 2;
+        Node* p = m_pFirst;
+        m_pFirst = p->pNext;
+        if (p == m_pLast)
+            m_pLast = 0;
+        if (!CanFreeToPool(p)) {
+            AK::MemoryMgr::Free(m_poolId, p);
+        } else {
+            p->pNext = m_pFree;
+            m_pFree = p;
+        }
+        --m_uNumItems;
+        return 1;
+    }
+
     void RemoveAll();
 };
 
-// FUNCTION: 009c9ad0
-void PoolList12::RemoveAll() {
-    Node12* p;
-    while ((p = head) != 0) {
-        head = p->next;
-        if (p == tail) {
-            tail = 0;
-        }
-        if (p < poolStart || p >= poolStart + maxItems) {
-            AK::MemoryMgr::Free(poolId, p);
-            --count;
-        } else {
-            p->next = freeHead;
-            freeHead = p;
-            --count;
-        }
-    }
+void AkList2::RemoveAll() {
+    while (RemoveFirst() == 1) {}
 }

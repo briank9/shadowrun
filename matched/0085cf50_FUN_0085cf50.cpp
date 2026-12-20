@@ -10,6 +10,6 @@ int FUN_0085cf50(unsigned char k) {
         case 1: return 0x48;
         case 2: return 0x50;
     }
-    if (Assert4811c0("") != 0) __debugbreak();
+    if (Assert4811c0("I") != 0) __debugbreak();
     return 0;
 }

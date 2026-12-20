@@ -1,6 +1,6 @@
-// STATUS: 86.3% thiscall init after base call; original stores f_bc, f_b8, f_c0 in that order (best found here stores f_c0 first); param reloaded via volatile
+// STATUS: 90.2%
 struct Unl6894_W {
-    char pad_0[0xb8];
+    char pad_0[0xbc];
     int f_b8;
     int f_bc;
     int f_c0;

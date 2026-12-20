@@ -1,12 +1,19 @@
-// STATUS: 14.6% SSE/double promotion diff
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-struct Vec2 {
-    float x, y;
-    void __thiscall lerp(const Vec2* a, const Vec2* b, float t);
-};
+// STATUS: 41.7% (from twin 0056a920)
 // FUNCTION: 00569620
-void __thiscall Vec2::lerp(const Vec2* a, const Vec2* b, float t) {
-    float inv = (float)(1.0 - t);
-    x = (float)(a->x * inv + b->x * t);
-    y = (float)(a->y * inv + b->y * t);
+// FLAGS: /O2 /Gy /EHsc /MD /arch:SSE2
+
+struct Vec4 {
+    float x, y, z, w;
+
+    Vec4& lerp(const Vec4& a, const Vec4& b, float t);
+};
+
+Vec4& Vec4::lerp(const Vec4& a, const Vec4& b, float t)
+{
+    float inv = (float)(1.0 - (double)t);
+    x = (float)((double)a.x * (double)inv + (double)b.x * (double)t);
+    y = (float)((double)a.y * (double)inv + (double)b.y * (double)t);
+    z = (float)((double)a.z * (double)inv + (double)b.z * (double)t);
+    w = (float)((double)a.w * (double)inv + (double)b.w * (double)t);
+    return *this;
 }

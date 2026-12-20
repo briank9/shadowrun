@@ -80,7 +80,7 @@ void Display::UpdateAspectFlags(unsigned w, unsigned h, bool p)
     g_193da74 = f3c;
     if (r > 1.5f) {
         g_10fcebf = true;
-        g_193da71 = (fabsf(r - 1.7777777777777777) <= 0.1) && wide169;
+        g_193da71 = (fabsf(r - (double)1.7777778f) <= (double)0.1f) && wide169;
         _ReadWriteBarrier();
     } else {
         g_10fcebf = false;

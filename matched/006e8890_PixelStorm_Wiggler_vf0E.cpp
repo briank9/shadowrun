@@ -23,8 +23,8 @@ void Wiggler::vf0E(int a1, int a2, Part* p, float* out, const float* amp, bool i
     }
     float r = Rand01();
     Sph s;
-    s.a = Rand01() * 6.283185307179586 - 3.141592653589793;
-    s.b = Rand01() * 3.141592653589793;
+    s.a = Rand01() * (double)3.1415927f - (double)1.5707964f;
+    s.b = Rand01() * (double)6.2831855f;
     s.r = r;
     Dir d;
     d.FromSph(&s);

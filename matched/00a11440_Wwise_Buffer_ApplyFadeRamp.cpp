@@ -1,59 +1,44 @@
-// STATUS: 4.4% (new file from disassembly, cl 13.10 /arch:SSE) unrolled-by-4 fade ramp
-// FUNCTION: 00a11440
+// STATUS: 13.0% (from twin 009f5b70)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
-struct AkAudioBuffer {
-    float** ppData;
-    unsigned int uMaxFrames;
-    unsigned int uValidFrames;
+// FUNCTION: 00a11440
+
+struct AudioBuf009f5b70 {
+    float** ppChannels;
+    unsigned long pad04;
+    unsigned long uValidFrames;
 };
-struct AkFadeRamp {
-    char pad[0x10];
-    float fIncrement;   // +0x10
-    float fCurGain;     // +0x14
-    int iCurFrame;      // +0x18
-    int iNumFrames;     // +0x1c
-    unsigned int uNumChannels; // +0x20
-    int pad_24;
-    unsigned int* pChanMap; // +0x28
-    void ApplyFadeRamp(AkAudioBuffer* pBuf);
+
+struct Ramp00a11440 {
+    unsigned char pad00[0x20];
+    unsigned long m_uNumChannels;
+    unsigned char pad0C[0x38];
+    unsigned long m_aChanIdx[8];
+    float m_fGainInc;
+    float m_fCurGain;
+    long m_iRampCount;
+    long m_iRampTarget;
+
+    void Buffer_ApplyFadeRamp(AudioBuf009f5b70* in_pBuf);
 };
-void AkFadeRamp::ApplyFadeRamp(AkAudioBuffer* pBuf) {
-    float fInc = fIncrement;
-    float fGain = fCurGain;
-    int iEnd = iNumFrames;
-    unsigned int uCh = 0;
-    while (uCh < uNumChannels) {
-        unsigned int chIdx = pChanMap[uCh];
-        float* pSample = pBuf->ppData[chIdx];
-        float* pEnd = pSample + pBuf->uValidFrames;
-        int iFrame = iCurFrame;
-        fGain = fCurGain;
-        while (pSample + 3 < pEnd) {
-            int step = (iFrame != iEnd) ? 1 : 0;
-            iFrame += step;
-            fGain += step * fInc;
-            *pSample++ *= fGain;
-            step = (iFrame != iEnd) ? 1 : 0;
-            iFrame += step;
-            fGain += step * fInc;
-            *pSample++ *= fGain;
-            step = (iFrame != iEnd) ? 1 : 0;
-            iFrame += step;
-            fGain += step * fInc;
-            *pSample++ *= fGain;
-            step = (iFrame != iEnd) ? 1 : 0;
-            iFrame += step;
-            fGain += step * fInc;
-            *pSample++ *= fGain;
+
+void Ramp00a11440::Buffer_ApplyFadeRamp(AudioBuf009f5b70* in_pBuf)
+{
+    float fGainInc = m_fGainInc;
+    long iTarget = m_iRampTarget;
+    float fCurGain;
+    for (unsigned long uChan = 0; uChan < m_uNumChannels; ++uChan) {
+        float* pBuf = in_pBuf->ppChannels[m_aChanIdx[uChan]];
+        float* pEnd = pBuf + in_pBuf->uValidFrames;
+        long iRamp = m_iRampCount;
+        fCurGain = m_fCurGain;
+        while (pBuf < pEnd) {
+            long iStep = (iRamp - iTarget) ? 1 : 0;
+            fCurGain += (float)iStep * fGainInc;
+            *pBuf *= fCurGain;
+            ++pBuf;
+            iRamp += iStep;
         }
-        while (pSample < pEnd) {
-            int step = (iFrame != iEnd) ? 1 : 0;
-            fGain += step * fInc;
-            *pSample++ *= fGain;
-            iFrame += step;
-        }
-        ++uCh;
     }
-    fCurGain = fGain;
+    m_fCurGain = fCurGain;
 }

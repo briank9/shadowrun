@@ -3,10 +3,10 @@
 int __stdcall SwitchCase4(int x)
 {
     switch (x) {
-    case 1: return 1;
-    case 2: return 0xd;
-    case 3: return 2;
-    case 4: return 5;
+    case 4: return 1;
+    case 1: return 0xd;
+    case 2: return 2;
+    case 3: return 5;
     }
     return 0;
 }

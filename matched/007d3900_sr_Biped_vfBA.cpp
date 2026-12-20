@@ -1,37 +1,33 @@
-// STATUS: 85.7% partial (COMPILER 1310; was 57.1% with VS2005)
-// COMPILER: 1310
-void __stdcall Ordinal_5021(unsigned, unsigned, unsigned);
+// STATUS: MATCH (from twin 008dc5d0)
+union FU { float f; unsigned u; };
+void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);
 
-struct EncodedFloat {
-    unsigned key;
-    bool secure;
-    char pad_5[7];
-    unsigned a;
-    unsigned b;
-    unsigned masked;
+__forceinline unsigned Enc(unsigned v, unsigned k) { return (~k & v) | (~v & k); }
+__forceinline unsigned Bits(float f) { FU c; c.f = f; return c.u; }
 
-    void Set(float value)
-    {
-        union { float f; unsigned u; } bits;
-        bits.f = value;
-        unsigned v = *(volatile unsigned*)&bits.u;
-        if (secure)
-            Ordinal_5021(a, b, v);
-        else
-            masked = (~key & v) | (~v & key);
+struct SecureFloat {
+  unsigned int key;        // +0x00
+  bool secure;             // +0x04
+  char pad_5[0x7];
+  unsigned int blobA;      // +0x0c
+  unsigned int blobB;      // +0x10
+  unsigned int masked;     // +0x14
+  __forceinline void Set(float f) {
+    if (secure) {
+      Ordinal_5021(blobA, blobB, Bits(f));
+      return;
     }
+    masked = Enc(Bits(f), key);
+  }
 };
 
-namespace sr {
-struct Biped {
+struct Prop {
     char pad_0[0x928];
-    EncodedFloat field;
-    void vfBA(float value);
+    SecureFloat a;        // +0x284
+    void WriteFloat(float v);
 };
 
 // FUNCTION: 007d3900
-void Biped::vfBA(float value)
-{
-    field.Set(value);
-}
+void Prop::WriteFloat(float v) {
+  a.Set(v);
 }

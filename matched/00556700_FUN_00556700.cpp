@@ -1,51 +1,32 @@
-// STATUS: PARTIAL 12.5% (Best 12.5%; operator new[] resize + backwards copy loop)
-// FUNCTION: 0x00556700
-// FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// STATUS: 84.5% (from twin 005567d0)
+struct AllocDesc { int x; };
+extern AllocDesc g_allocDesc2;  // desc 0x01279918
+extern void* g_heap;
+void* operator new[](unsigned int bytes, AllocDesc& d);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
-struct Elem {
-    unsigned short a;
-    unsigned short b;
-    unsigned short c;
-    unsigned short d;
+struct E8 { short a, b, c, d; E8& operator=(const E8& o) { c = o.c; a = o.a; d = o.d; b = o.b; return *this; } };
+struct Vec8 {
+    E8* data;
+    int capacity;
+    void ResizeKeep(int n, int keep);
 };
 
-extern void* g_allocTag;
-extern void* g_freeTag;
-extern "C" void* __cdecl game_new(unsigned int size, void* tag);
-extern "C" void __cdecl game_delete(void* p, void* tag);
-
-inline void* __cdecl operator new[](unsigned int size) {
-    return game_new(size, &g_allocTag);
-}
-
-inline void __cdecl operator delete[](void* p) {
-    game_delete(p, g_freeTag);
-}
-
-struct Array {
-    Elem* data; // +0x0
-    int count;  // +0x4
-    void resize(int n);
-};
-
-void Array::resize(int n) {
-    if (n == count) {
-        return;
-    }
+// FUNCTION: 00556700
+void Vec8::ResizeKeep(int n, int keep) {
+    if (n == capacity) return;
     if (n > 0) {
-        Elem* p = new Elem[n];
-        if (data != 0) {
-            int copyCount = (n < count) ? n : count;
-            for (int i = copyCount - 1; i >= 0; --i) {
-                p[i] = data[i];
-            }
+        E8* nd = new (g_allocDesc2) E8[n];
+        if (data) {
+            int c = keep < capacity ? keep : capacity;
+            while (c) { --c; nd[c] = data[c]; }
             delete[] data;
         }
-        data = p;
-        count = n;
+        data = nd;
     } else {
         delete[] data;
         data = 0;
-        count = n;
     }
+    capacity = n;
 }

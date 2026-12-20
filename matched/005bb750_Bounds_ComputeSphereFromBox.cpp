@@ -1,6 +1,7 @@
 // STATUS: MATCH
 #include <math.h>
 
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
   float x, y, z;
   void SetAddScale(const Vec3& a, const Vec3& b, float s) { x = (a.x + b.x) * s; y = (a.y + b.y) * s; z = (a.z + b.z) * s; }
@@ -16,7 +17,7 @@ struct Quat {
 extern const float g_half;
 struct Box { Vec3 mn; Vec3 mx; };
 
-inline const Quat& Identity() { static Quat q(2.0f, 2.0f, 2.0f, 1.0f); return q; }
+inline const Quat& Identity() { static Quat q(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c, 1.0f); return q; }
 
 struct Bounds {
   Vec3 c;       // +0

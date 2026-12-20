@@ -90,16 +90,16 @@ void Server::SendHiveTransaction(Txn* t)
                 STATUS_LOG(p, g_hiveLogA, 1)
                 int lv = p->cfg->level;
                 if (p->level >= lv)
-                    Log_FormatMessage(p, "sent hive transaction %d", t->Id());
+                    Log_FormatMessage(p, "sent '%s' transaction request to server", t->Id());
             } else {
                 STATUS_LOG(p, g_hiveLogB, 2)
                 if (p->level >= p->cfg->level)
-                    Log_FormatMessage(p, "hive pipe too young, dropping transaction %d", t->Id());
+                    Log_FormatMessage(p, "unable to send '%s' transaction request to server: capacity is less then half", t->Id());
             }
         } else {
             STATUS_LOG(p, g_hiveLogC, 2)
             if (p->level >= p->cfg->level)
-                Log_FormatMessage(p, "hive pipe broken, dropping transaction %d", t->Id());
+                Log_FormatMessage(p, "unable to send '%s' transaction request to server: pipe is stopped", t->Id());
         }
     }
 }

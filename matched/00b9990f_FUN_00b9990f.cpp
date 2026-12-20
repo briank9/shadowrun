@@ -1,14 +1,16 @@
-// STATUS: 30.8% partial: byte-swap word getter
-union SwU_00b9990f { unsigned short w; struct { unsigned char lo; unsigned char hi; } b; };
-struct SwapWord_00b9990f {
+// STATUS: MATCH (from twin 00b9fc52)
+// 00b9990f variant 3: _byteswap_ushort intrinsic
+// FLAGS: /O1 /Gy
+extern "C" unsigned short __cdecl _byteswap_ushort(unsigned short);
+#pragma intrinsic(_byteswap_ushort)
+struct WordHolder {
     char pad_0[0xa];
-    unsigned short f_a;
-    unsigned short Get();
+    unsigned short w_14;
+    unsigned short FUN_00b9990f() const;
 };
 
 // FUNCTION: 00b9990f
-unsigned short SwapWord_00b9990f::Get()
+unsigned short WordHolder::FUN_00b9990f() const
 {
-    SwU_00b9990f v; v.w = f_a;
-    return (unsigned short)((v.b.lo << 8) | v.b.hi);
+    return _byteswap_ushort(w_14);
 }

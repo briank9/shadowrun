@@ -1,53 +1,50 @@
-// FLAGS: /O2 /Gy
+// STATUS: MATCH (from twin 009b46b0)
 // COMPILER: 1310
-// FUNCTION: 009b22d0 ?RemoveById@Entry@@QAEJJ@Z
-struct Obj {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28(int flag);
+// FLAGS: /O2 /Gy
+struct Child {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9();
+    virtual void vf28(int a);
 };
 
-struct Pair {
-    long key;
-    Obj* val;
+struct MapItem {
+    int key;
+    Child* pChild;
 };
 
-struct Map {
-    void* vtbl;
-    Pair* m_begin;
-    Pair* m_end;
-    void Unset(long key);
-    Obj** Exists(long key) {
-        for (Pair* it = m_begin; it != m_end; ++it) {
-            if (it->key == key) return &it->val;
+struct AkMap {
+    unsigned int m_ulReserved;
+    MapItem* m_pItems;
+    MapItem* m_pEnd;
+    Child** Exists(int key) {
+        MapItem* it = m_pItems;
+        while (it != m_pEnd) {
+            if (it->key == key) break;
+            ++it;
         }
+        if (it != m_pEnd) return &it->pChild;
         return 0;
     }
+    void Unset(int key);
 };
 
-struct Entry {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    unsigned char pad04[0xa0 - 0x04];
-    Map m_map;
-    long RemoveById(long id);
+struct Obj {
+    virtual void v0();
+    virtual void v1();
+    virtual void Release();
+    char pad_4[0x9c];
+    AkMap m_children;
+    int RemoveById(int id);
 };
 
-long Entry::RemoveById(long id) {
-    Obj** p = m_map.Exists(id);
-    if (p) {
-        (*p)->vf28(0);
-        m_map.Unset(id);
-        vf08();
+// FUNCTION: 009b22d0
+int Obj::RemoveById(int id) {
+    Child** ppChild = m_children.Exists(id);
+    if (ppChild) {
+        (*ppChild)->vf28(0);
+        m_children.Unset(id);
+        Release();
     }
     return 1;
 }

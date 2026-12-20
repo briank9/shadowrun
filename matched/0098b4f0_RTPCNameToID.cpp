@@ -25,6 +25,6 @@ unsigned int RTPCNameToID(const unsigned short* name) {
         }
     }
     LogCode(0x44c);
-    LogMsg("RTPC", name);
+    LogMsg("U", name);
     return 0xffffffff;
 }

@@ -1,68 +1,52 @@
-// FUNCTION: 0x006173d0
-
-extern "C" unsigned int g_1279f54; // 0x1279f54
-extern "C" void* __cdecl hk_00616ea0(int a, void* s, void* ctx); // 0x616ea0
-
-struct Archive {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void Read(void* dst, int size);
+// STATUS: 50.9% (from twin 0080ef40)
+struct Stream {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void s4(); virtual void s5();
+    virtual Stream& Read(void* p, int n);   // slot 6 (+0x18)
+};
+struct Ver { int a, b, c; int ver; };
+struct Finder { int d; int Table_FindIndexBinary(unsigned* key, void* table); };
+extern void* DAT_019595ac;
+namespace gaia {
+struct State {
+    void vf01(Stream* s, int idx, Ver* v);     // 0x5b8050
+    char pad_0[0x20];
+};
+}
+namespace sr {
+struct RigidBodyGlue : gaia::State {
+    int f40, f44, f48;
+    int f4c[4];
+    int f5c[4];
+    int f6c[4];
+    int f7c[4];
+    int f8c, f90, f94;
+    void vf01(Stream* s, unsigned* id, Ver* v);
 };
 
-struct Version {
-    unsigned int v;
-    int __thiscall FindIndex(unsigned int g, void* ctx); // 0x48dec0
-};
-
-struct Ctx {
-    int pad[3];
-    int m_c;
-};
-
-struct RigidBodyGlue {
-    int pad0[0x18 / 4];
-    void* m_18;
-    int m_1c;
-    unsigned char m_20;
-    unsigned char pad21[3];
-    int pad24[0x10 / 4];
-    int m_34;
-    int m_38;
-    int m_3c;
-    int m_40;
-    unsigned char m_44;
-    unsigned char pad45[3];
-    float m_48;
-    float m_4c;
-
-    void __thiscall hk_00618a00(Archive* ar, int idx, Ctx* ctx); // 0x618a00
-
-    void vf01(Archive* ar, Version* ver, Ctx* ctx) {
-        int idx = ver->FindIndex(g_1279f54, ctx);
-        hk_00618a00(ar, idx, ctx);
-        if (ctx->m_c <= 0) {
-            ar->Read(&m_20, 1);
-            ar->Read(&m_34, 4);
-            ar->Read(&m_3c, 4);
-            if ((ver->v & 0xfff00000u) >= 0x300000u) {
-                ar->Read(&m_38, 4);
-            }
-            if ((ver->v & 0xfff00000u) >= 0x400000u) {
-                ar->Read(&m_48, 4);
-                ar->Read(&m_4c, 4);
-            }
-            if (m_48 != 1.0f || m_4c != 0.0f) {
-                m_44 = 1;
-            }
-            m_18 = hk_00616ea0(0, ar, ctx);
-        }
+// FUNCTION: 006173d0
+void RigidBodyGlue::vf01(Stream* s, unsigned* id, Ver* v) {
+    {
+        Finder f;
+        gaia::State::vf01(s, f.Table_FindIndexBinary(id, DAT_019595ac), v);
     }
-};
-
-void anchor(RigidBodyGlue* r, Archive* ar, Version* ver, Ctx* ctx) {
-    r->vf01(ar, ver, ctx);
+    if (v->ver <= 0) {
+        s->Read(&f40, 1);
+        s->Read(&f44, 4);
+        s->Read(&f48, 4);
+        if ((*id & 0xfff00000) >= 0x300000) {
+            s->Read(f4c, 0x4);
+            s->Read(&f8c, 4);
+            if ((*id & 0xfff00000) >= 0x500000)
+                s->Read(&f90, 4);
+            s->Read(&f94, 4);
+        }
+        if ((*id & 0xfff00000) >= 0x400000) {
+            s->Read(f5c, 0x4);
+            s->Read(f6c, 0x4);
+        }
+        if ((*id & 0xfff00000) >= 0x600000)
+            s->Read(f7c, 0x4);
+    }
+}
 }

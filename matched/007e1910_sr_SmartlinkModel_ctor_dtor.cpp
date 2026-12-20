@@ -1,4 +1,5 @@
 // STATUS: MATCH
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -11,7 +12,7 @@ struct Vec2 {
     Vec2() {}
     Vec2(float a, float b) : x(a), y(b) {}
 
-    static const Vec2& One() { static Vec2 v(2.0f, 2.0f); return v; }
+    static const Vec2& One() { static Vec2 v(g_float_00f1b18c, g_float_00f1b18c); return v; }
 };
 struct Pair {
     int a, b;

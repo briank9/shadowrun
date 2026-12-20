@@ -1,4 +1,4 @@
-// STATUS: 68.4% vftable store placed after member zeros instead of after xor eax,eax
+// STATUS: 70.2%
 // FLAGS: /O2 /Gy
 
 struct Entity {
@@ -7,7 +7,7 @@ struct Entity {
 };
 
 struct Collidable : public Entity {
-    char m_pad04[0x84];
+    char m_pad04[0x98];
     unsigned char m_88;
     char m_pad89[3];
     unsigned int m_8c;

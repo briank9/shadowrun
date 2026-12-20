@@ -1,4 +1,4 @@
-// STATUS: 63.7% Include pointer calculation and trim loop layout differ, real size 531 vs 525 listed
+// STATUS: 63.8%
 extern "C" {
     __declspec(dllimport) int __cdecl _wcsnicmp(const wchar_t*, const wchar_t*, unsigned);
     __declspec(dllimport) wchar_t* __cdecl wcschr(const wchar_t*, wchar_t);
@@ -57,7 +57,7 @@ void Config::ParseLine(wchar_t* line, void* context, int option) {
         wchar_t* end = wcsrchr(fileName, L'"');
         if (end) *end = 0;
         if (!g_disableIncludes) {
-            BufferedFile file(FileName(fileName), 0x80000000, 1, 3, 0x08000000, 0, 0);
+            BufferedFile file(FileName(fileName), 0x80000000, 3, 3, 0x08000000, 0, 0);
             ReadStream(file, context, option, 0, Stream_CheckBomMarker(file));
         }
         return;

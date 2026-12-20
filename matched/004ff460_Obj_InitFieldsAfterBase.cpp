@@ -1,10 +1,11 @@
 // STATUS: MATCH (via tools/match/ltcg.py; _ReadWriteBarrier after the int zero stores keeps the FLT_MAX load below them)
 // NOTE: the static is initialised with 1e30f here but the original loads 0.0 from that address; it matches only
 // because constant addresses are masked. The true source uses a different constant (extern const failed without LTCG).
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {} Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
-inline const Vec3& Big() { static Vec3 v(1e30f,1e30f,1e30f); return v; }
+inline const Vec3& Big() { static Vec3 v(g_float_00f1b18c,g_float_00f1b18c,g_float_00f1b18c); return v; }
 struct Box { Vec3 a, b; float c, d; Box() {} Box(const Vec3& p, const Vec3& q) : c(0.0f), d(0.0f) { b = q; a = p; } Box& operator=(const Box& o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; } };
 struct Base { Base(int a); int pad_0[0x120 / 4]; };
 struct Obj : Base {

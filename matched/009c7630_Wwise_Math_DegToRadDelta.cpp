@@ -4,5 +4,5 @@
 // STATUS: MATCH
 
 float __cdecl Wwise_Math_DegToRadDelta(float x) {
-    return (x - (float)(int)(x * 0.5f)) * 3.1415927f;
+    return (x - (float)(int)(x * 0.0027777778f)) * 0.017453292f;
 }

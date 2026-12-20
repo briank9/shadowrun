@@ -1,57 +1,65 @@
+// STATUS: 40.6% (from twin 0099de30)
+// FUNCTION: 0099ddb0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
-struct SubTable {
-    int Set(unsigned long x, unsigned long y, unsigned long z);
+struct AkStateTransition {
+    unsigned int from;
+    unsigned int to;
+};
+
+struct Sub3c {
+    void Remove(AkStateTransition t);
 };
 
 struct Entry {
     char pad[0x3c];
-    SubTable m_sub;
+    Sub3c m_sub3c;
 };
 
-struct MapStruct {
-    unsigned long key;
+struct Pair {
+    unsigned int key;
     Entry* item;
 };
 
 struct KeyArray {
-    unsigned long m_uReserved;
-    MapStruct* m_pItems;
-    MapStruct* m_pEnd;
+    Pair* m_pItems;
+    Pair* m_pEnd;
 
-    Entry** Exists(unsigned long key) {
-        MapStruct* p = m_pItems;
-        MapStruct* pEnd = m_pEnd;
-        while (p != pEnd) {
-            if (p->key == key)
+    __forceinline Pair* FindEx(unsigned int key) {
+        Pair* it = m_pItems;
+        while (it != m_pEnd) {
+            if (it->key == key)
                 break;
-            ++p;
+            ++it;
         }
-        if (p != pEnd)
-            return &p->item;
-        return 0;
+        return it;
+    }
+
+    __forceinline Entry** Exists(unsigned int key) {
+        Pair* it = FindEx(key);
+        return (it != m_pEnd) ? &it->item : 0;
     }
 };
 
-struct Table {
-    unsigned long pad0;
+struct Manager {
+    int pad[2];
     KeyArray m_map;
 
-    int CheckPair(unsigned long key, unsigned long a, unsigned long b, unsigned long c, bool bBi);
+    int FUN_0099ddb0(unsigned int key, unsigned int a, unsigned int b, bool bFlag);
 };
 
-// FUNCTION: 0099ddb0
-int Table::CheckPair(unsigned long key, unsigned long a, unsigned long b, unsigned long c, bool bBi) {
+int Manager::FUN_0099ddb0(unsigned int key, unsigned int a, unsigned int b, bool bFlag) {
     Entry** pp = m_map.Exists(key);
     if (pp) {
-        if (!(*pp)->m_sub.Set(b, a, c)) {
-            return 2;
-        }
-        if (bBi) {
-            if (!(*pp)->m_sub.Set(a, b, c)) {
-                return 2;
-            }
+        AkStateTransition t;
+        t.from = a;
+        t.to = b;
+        (*pp)->m_sub3c.Remove(t);
+        if (bFlag) {
+            t.from = b;
+            t.to = a;
+            (*pp)->m_sub3c.Remove(t);
         }
         return 1;
     }

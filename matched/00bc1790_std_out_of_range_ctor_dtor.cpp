@@ -1,170 +1,74 @@
-// FLAGS: /O2 /Gy /EHsc /MD
-#include <stdexcept>
-#include <string>
-struct Node {
-  Node* left;
-  Node* parent;
-  Node* right;
-  char pad_c[0x10];
-  void* f1c;
-  int f20;
-  int f24;
-  char color;
-  char isnil;
-};
+// STATUS: 93.7% (from twin 004256f0)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <map>
+#include <set>
+#include <list>
+#include <deque>
+#include <vector>
+#include <algorithm>
+#include <new>
+#include <new>
 
-struct Iter {
-  Node* ptr;
-  void Increment();
-};
-
-Node* __cdecl Tree_FindMinNode(Node* n);
-Node* __cdecl List_FindNextFlagged(Node* n);
-void __cdecl List_MoveNode2(Node* n);
-void __cdecl RbTree_RotateNodeC(Node* n);
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
 extern void* DAT_011e86d8;
 
-
-
-struct Tree {
-  char pad_0[4];
-  Node* head;
-  unsigned int size;
-  void Erase(Node** result, Iter it);
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
 };
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
-// FUNCTION: 00bc1790
-void Tree::Erase(Node** result, Iter it) {
-  if (it.ptr->isnil) {
-    throw std::out_of_range("invalid map/set<T> iterator");
-  }
-  Node* _Erasednode = it.ptr;
-  it.Increment();
-  Node* _Pnode = _Erasednode;
-  Node* _Fixnode;
-  Node* _Fixnodeparent;
-  if (_Pnode->left->isnil) {
-    _Fixnode = _Pnode->right;
-  } else if (_Pnode->right->isnil) {
-    _Fixnode = _Pnode->left;
-  } else {
-    _Pnode = it.ptr;
-    _Fixnode = _Pnode->right;
-  }
-  if (_Pnode == _Erasednode) {
-    _Fixnodeparent = _Erasednode->parent;
-    if (!_Fixnode->isnil) {
-      _Fixnode->parent = _Fixnodeparent;
-    }
-    if (head->parent == _Erasednode) {
-      head->parent = _Fixnode;
-    } else if (_Fixnodeparent->left == _Erasednode) {
-      _Fixnodeparent->left = _Fixnode;
-    } else {
-      _Fixnodeparent->right = _Fixnode;
-    }
-    if (head->left == _Erasednode) {
-      if (_Fixnode->isnil) head->left = _Fixnodeparent;
-      else head->left = Tree_FindMinNode(_Fixnode);
-    }
-    if (head->right == _Erasednode) {
-      if (_Fixnode->isnil) head->right = _Fixnodeparent;
-      else head->right = List_FindNextFlagged(_Fixnode);
-    }
-  } else {
-    _Erasednode->left->parent = _Pnode;
-    _Pnode->left = _Erasednode->left;
-    if (_Pnode == _Erasednode->right) {
-      _Fixnodeparent = _Pnode;
-    } else {
-      _Fixnodeparent = _Pnode->parent;
-      if (!_Fixnode->isnil) {
-        _Fixnode->parent = _Fixnodeparent;
-      }
-      _Fixnodeparent->left = _Fixnode;
-      _Pnode->right = _Erasednode->right;
-      _Erasednode->right->parent = _Pnode;
-    }
-    if (head->parent == _Erasednode) {
-      head->parent = _Pnode;
-    } else if (_Erasednode->parent->left == _Erasednode) {
-      _Erasednode->parent->left = _Pnode;
-    } else {
-      _Erasednode->parent->right = _Pnode;
-    }
-    _Pnode->parent = _Erasednode->parent;
-    char tmp = _Pnode->color;
-    _Pnode->color = _Erasednode->color;
-    _Erasednode->color = tmp;
-  }
-  if (_Erasednode->color == 1) {
-    for (; _Fixnode != head->parent && _Fixnode->color == 1; _Fixnodeparent = _Fixnode->parent) {
-      if (_Fixnode == _Fixnodeparent->left) {
-        _Pnode = _Fixnodeparent->right;
-        if (_Pnode->color == 0) {
-          _Pnode->color = 1;
-          _Fixnodeparent->color = 0;
-          List_MoveNode2(_Fixnodeparent);
-          _Pnode = _Fixnodeparent->right;
-        }
-        if (_Pnode->isnil) {
-          _Fixnode = _Fixnodeparent;
-        } else if (_Pnode->left->color == 1 && _Pnode->right->color == 1) {
-          _Pnode->color = 0;
-          _Fixnode = _Fixnodeparent;
-        } else {
-          if (_Pnode->right->color == 1) {
-            _Pnode->left->color = 1;
-            _Pnode->color = 0;
-            RbTree_RotateNodeC(_Pnode);
-            _Pnode = _Fixnodeparent->right;
-          }
-          _Pnode->color = _Fixnodeparent->color;
-          _Fixnodeparent->color = 1;
-          _Pnode->right->color = 1;
-          List_MoveNode2(_Fixnodeparent);
-          break;
-        }
-      } else {
-        _Pnode = _Fixnodeparent->left;
-        if (_Pnode->color == 0) {
-          _Pnode->color = 1;
-          _Fixnodeparent->color = 0;
-          RbTree_RotateNodeC(_Fixnodeparent);
-          _Pnode = _Fixnodeparent->left;
-        }
-        if (_Pnode->isnil) {
-          _Fixnode = _Fixnodeparent;
-        } else if (_Pnode->right->color == 1 && _Pnode->left->color == 1) {
-          _Pnode->color = 0;
-          _Fixnode = _Fixnodeparent;
-        } else {
-          if (_Pnode->left->color == 1) {
-            _Pnode->right->color = 1;
-            _Pnode->color = 0;
-            List_MoveNode2(_Pnode);
-            _Pnode = _Fixnodeparent->left;
-          }
-          _Pnode->color = _Fixnodeparent->color;
-          _Fixnodeparent->color = 1;
-          _Pnode->left->color = 1;
-          RbTree_RotateNodeC(_Fixnodeparent);
-          break;
-        }
-      }
-    }
-    _Fixnode->color = 1;
-  }
-  if (_Erasednode->f1c != 0) {
-    Mem_FreeOrRelease(_Erasednode->f1c, DAT_011e86d8);
-  }
-  _Erasednode->f1c = 0;
-  _Erasednode->f20 = 0;
-  _Erasednode->f24 = 0;
-  Mem_FreeOrRelease(_Erasednode, DAT_011e86d8);
-  if (size > 0) {
-    --size;
-  }
-  *result = it.ptr;
-}
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+struct WS { char* s;
+  long* Rc() const { return (long*)(s - 4); }
+  WS() : s(0) {}
+  WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
+  WS& operator=(const WS& o);
+  ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, DAT_011e86d8); } };
+#include <string.h>
+#pragma intrinsic(wcscmp)
+typedef std::vector<int, GameAlloc<int> > T;
+typedef std::less<int> KL;
+typedef std::map<int, T, KL, GameAlloc<std::pair<const int, T> > > M;
+typedef int KT;
+
+void U1(M& m, const M::value_type& v) { m.insert(v); }
+void U2(M& m, M::iterator h, const M::value_type& v) { m.insert(h, v); }
+typedef M::iterator (M::*PF1)(const KT&); PF1 U3() { return &M::find; }
+PF1 U4() { return &M::lower_bound; }
+PF1 U5() { return &M::upper_bound; }
+T& U6(M& m, const KT& k) { return m[k]; }
+void U7(M& m, M::iterator a, M::iterator b) { m.erase(a, b); }
+void U8(M& m, M::iterator a) { m.erase(a); }
+typedef void (M::*PF2)(); PF2 U9() { return &M::clear; }
+typedef M::size_type (M::*PF3)(const KT&); PF3 U10() { return &M::erase; }
+void U11(M* d) { d->~M(); }
+void U12(M* d, const M& s) { new (d) M(s); }
+void U13(M& d, const M& s) { d = s; }
+typedef std::pair<M::iterator,M::iterator> (M::*PF4)(const KT&); PF4 U14() { return &M::equal_range; }
+typedef M::size_type (M::*PF5)(const KT&) const; PF5 U15() { return &M::count; }
+
+// FUNCTION: 00bc1790 ?erase@?$_Tree@V?$_Tmap_traits@HV?$vector@HV?$GameAlloc@H@@@std@@U?$less@H@2@V?$GameAlloc@U?$pair@$$CBHV?$vector@HV?$GameAlloc@H@@@std@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z
+void stl_anchor_00bc1790() {}

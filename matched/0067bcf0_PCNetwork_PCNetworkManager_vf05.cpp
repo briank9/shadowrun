@@ -67,6 +67,6 @@ void PCNetworkManager::vf05(const char* reason)
         LogUnlock();
     }
     if (ch->Enabled())
-        Log_FormatMessage(ch, "%s", reason);
+        Log_FormatMessage(ch, "'%s'", reason);
 }
 }

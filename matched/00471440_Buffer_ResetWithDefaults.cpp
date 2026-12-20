@@ -1,5 +1,6 @@
 // STATUS: MATCH
 #include <string.h>
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec4 {
   float x, y, z, w;
   Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
@@ -22,7 +23,7 @@ struct Buffer {
 // FUNCTION: 00471440
 void Buffer::Reset() {
   memset(data, 0, size);
-  static const Vec4 def(2.0f, 2.0f, 2.0f, 1.0f);
+  static const Vec4 def(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c, 1.0f);
   Vec4* v = (Vec4*)(vecOff + data);
   Vec4 d(def.x, def.y, def.z, def.w);
   for (int i = 0; i < count; i++) {

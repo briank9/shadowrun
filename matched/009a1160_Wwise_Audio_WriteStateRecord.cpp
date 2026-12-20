@@ -85,7 +85,7 @@ struct HashTable {
 
     Iterator Begin() {
         Iterator it;
-        it.pNode = m_table[0];
+        it.pNode = m_table[10];
         it.pTable = this;
         it.uBucket = 0;
         while (!it.pNode && ++it.uBucket < 31) {

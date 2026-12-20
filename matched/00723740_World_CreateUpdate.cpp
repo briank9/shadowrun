@@ -119,28 +119,28 @@ void World::CreateUpdate(unsigned char a, unsigned char b, int arg, int crc, int
             LogLock();
             ch = g_chHost;
             if (!ch) {
-                static LogChannel s_host(1, "world");
+                static LogChannel s_host(1, "worldupdatecreate");
                 ch = &s_host;
                 g_chHost = ch;
             }
             LogUnlock();
         }
         if (ch->Enabled())
-            Log_FormatMessage(ch, "host update %d %d %d %d", la, lb, p->arg, p->frame);
+            Log_FormatMessage(ch, "ObjectManager::CreateWorldUpdate: Server has created server world update with debug=%d, bandwidth=%d, magic_number=%d, version=%d", la, lb, p->arg, p->frame);
     } else {
         LogChannel* ch = g_chClient;
         if (!ch) {
             LogLock();
             ch = g_chClient;
             if (!ch) {
-                static LogChannel s_client(1, "world");
+                static LogChannel s_client(1, "worldupdatecreate");
                 ch = &s_client;
                 g_chClient = ch;
             }
             LogUnlock();
         }
         if (ch->Enabled())
-            Log_FormatMessage(ch, "client update %d %d %d %d", la, lb, p->arg, p->frame);
+            Log_FormatMessage(ch, "ObjectManager::CreateWorldUpdate: Client has created server world update with debug=%d, bandwidth=%d, magic_number=%d, version=%d", la, lb, p->arg, p->frame);
         if (p->crc != crc) g_updateMismatch = 1;
     }
 }

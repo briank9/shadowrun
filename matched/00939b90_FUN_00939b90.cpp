@@ -19,7 +19,7 @@ struct __declspec(novtable) Base {
 struct __declspec(novtable) SubBase {
     virtual void vf00();
     unsigned char m_4;
-    char pad4[3];
+    char pad4[27];
     SubBase() : m_4(0) {}
 };
 struct Sub : SubBase {

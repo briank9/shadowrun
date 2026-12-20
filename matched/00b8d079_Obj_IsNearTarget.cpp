@@ -9,7 +9,7 @@ struct Obj {
 };
 // FUNCTION: 00b8d079
 int Obj::IsNearTarget() {
-  if (v > t - 0.001 && v < t + 0.001) {
+  if (v > t - (double)0.001f && v < t + (double)0.001f) {
     return 1;
   }
   return 0;

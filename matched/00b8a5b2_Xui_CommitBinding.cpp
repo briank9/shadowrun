@@ -1,4 +1,4 @@
-// STATUS: 75.9% hr is spilled to the stack while the 0x80300025 constant gets ebx; original keeps hr itself in ebx (frame 4 bytes smaller)
+// STATUS: 76.5%
 // FLAGS: /O1 /Oy- /Gy
 int __stdcall Class_GetItemByType(unsigned h);                                   // 0xb88d94
 int __stdcall Xui_IsFlag2000Set(unsigned h);                                     // 0xb81786
@@ -16,7 +16,7 @@ int __stdcall Tree_RecurseAndRefreshByName(int target, int a);                  
 struct Blob32 {
   int f0;
   const short* path;
-  int rest[6];
+  int rest[5];
 };
 
 struct XuiBinding {

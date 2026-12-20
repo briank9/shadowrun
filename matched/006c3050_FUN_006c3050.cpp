@@ -1,10 +1,10 @@
-// STATUS: 80.9% factory; vptr store placed after the field stores (original stores vptr right after the base ctor call)
+// STATUS: 86.2%
 inline void* operator new(unsigned, void* p) { return p; }
 void* Alloc(unsigned sz, int tag);
 extern int g_glob2;
 struct Base2 {
     virtual ~Base2();
-    char pad_4[0xbc];
+    char pad_4[0xb8];
     Base2(int g);
 };
 struct Obj2 : Base2 {

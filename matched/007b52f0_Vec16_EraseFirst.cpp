@@ -1,27 +1,31 @@
-// STATUS: 92.0% loop exit branch and the store order of the end/out pointers still differ
-// thiscall(out, pos): shifts the 16-byte elements after pos down by one (double at +0, float at +8), end (+8) -= 16; *out = pos; returns out.
-struct E16 {
-  double d_0;
-  float f_8;
-  float pad_c;
+// STATUS: MATCH (from twin 007b69a0)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
+struct Clock { char pad[0x30]; double now; };
+extern Clock* g_clock;
+struct Timer {
+    double start;
+    float value;
+    Timer& operator=(const Timer& other) {
+        start = other.start;
+        value = other.value;
+        return *this;
+    }
 };
-
-struct Vec16 {
-  char pad_0[8];
-  E16* end_8;
-  E16** EraseFirstAt(E16** out, E16* pos);
+struct Timers {
+    char data[0xba8];
+    std::vector<Timer> timers;
+    void pruneExpired(const float&);
 };
 
 // FUNCTION: 007b52f0
-E16** Vec16::EraseFirstAt(E16** out, E16* pos) {
-  E16* e = end_8;
-  E16* s = pos + 1;
-  while (s != e) {
-    (s - 1)->d_0 = s->d_0;
-    (s - 1)->f_8 = s->f_8;
-    ++s;
-  }
-  end_8 = e - 1;
-  *out = pos;
-  return out;
+void Timers::pruneExpired(const float& duration) {
+    std::vector<Timer>::iterator it = timers.begin();
+    while (it != timers.end()) {
+        if (g_clock->now > duration + it->start)
+            it = timers.erase(it);
+        else
+            ++it;
+    }
 }

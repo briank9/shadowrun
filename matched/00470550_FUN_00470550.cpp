@@ -1,72 +1,62 @@
-// STATUS: PARTIAL 8.0% (Best 8.0%; std::set find/walk/erase)
-// FUNCTION: 0x00470550
-// FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// STATUS: 14.3% (from twin 008b14a0)
+struct Archive {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+  virtual void v4(); virtual void v5(); virtual void v6();
+  virtual void Write(void* p, int n);
+};
+struct WS { char npad0[36]; char* s; };
+struct Node { Node* left; Node* parent; Node* right; WS key; int val; char color; char isnil; };
+struct Tree;
+struct Range { Tree* owner; Node* cur; Node* end; };
+struct Tree { int alloc; Node* head; int size; Range* InitRange(Range* r); };
+struct Info { char pad[0xc]; int ver; };
+void Archive_WriteWString(Archive* ar, WS* s);
 
-struct TreeNode {
-    TreeNode* left;   // +0x0
-    TreeNode* parent; // +0x4
-    TreeNode* right;  // +0x8
-    char pad_c[0x28];
-    int val;          // +0x34
-    char pad_38;
-    bool isNil;       // +0x39
+namespace gaia {
+struct gaiaCinema {
+  virtual void vf00();
+  void vf02(Archive* ar, Info* info);
+};
+}
+
+namespace sr {
+struct srCinema : gaia::gaiaCinema {
+  char pad_4[0x6c];
+  Tree tree;      // +0x70
+  char pad_7c[0x34];
+  __int64 a;      // +0xb0
+  __int64 b;      // +0xb8
+  void vf02(Archive* ar, Info* info);
 };
 
-struct Iter {
-    void* cont;
-    TreeNode* ptr;
-    void inc() {
-        if (!ptr->isNil) {
-            if (!ptr->right->isNil) {
-                TreeNode* r = ptr->right;
-                while (!r->left->isNil) {
-                    r = r->left;
-                }
-                ptr = r;
-            } else {
-                TreeNode* p = ptr->parent;
-                while (!p->isNil && ptr == p->right) {
-                    ptr = p;
-                    p = p->parent;
-                }
-                ptr = p;
-            }
+// FUNCTION: 00470550
+void srCinema::vf02(Archive* ar, Info* info)
+{
+  gaia::gaiaCinema::vf02(ar, info);
+  if (info->ver <= 0) {
+    int n = tree.size;
+    ar->Write(&n, 4);
+    Range tmp;
+    Range* r = tree.InitRange(&tmp);
+    if (r->owner) {
+      Node* p = r->cur;
+      Node* e = r->owner->head;
+      while (p != e) {
+        Archive_WriteWString(ar, &p->key);
+        if (!p->isnil) {
+          if (!p->right->isnil) {
+            p = p->right;
+            while (!p->left->isnil) p = p->left;
+          } else {
+            Node* q;
+            while (!(q = p->parent)->isnil && p == q->right) p = q;
+            p = q;
+          }
         }
+      }
     }
-};
-
-struct Tree {
-    void* pad_0;
-    TreeNode* head; // +0x4
-    Iter* find(Iter* out, int key);
-    Iter* begin(Iter* out);
-    Iter* erase(Iter* out, Iter it);
-};
-
-struct Container {
-    char pad_0[0xc];
-    Tree tree;
-    bool remove(int key);
-};
-
-bool Container::remove(int key) {
-    Iter it;
-    tree.find(&it, key);
-    if (it.ptr == tree.head) {
-        return false;
-    }
-    int v = it.ptr->val;
-    Iter cur;
-    tree.begin(&cur);
-    TreeNode* end = cur.cont ? ((Tree*)cur.cont)->head : tree.head;
-    while (cur.ptr != end) {
-        if (cur.ptr->val > v) {
-            cur.ptr->val -= 1;
-        }
-        cur.inc();
-    }
-    Iter tmp;
-    tree.find(&tmp, key);
-    tree.erase(&tmp, tmp);
-    return true;
+    ar->Write(&a, 8);
+    ar->Write(&b, 8);
+  }
+}
 }

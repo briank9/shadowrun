@@ -1,15 +1,20 @@
-// STATUS: 12.8%
+// STATUS: 53.2% (from twin 00993700)
+// ADDRESS: 0x00993730
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-void __stdcall StrHash_Lookup(unsigned int hash, const unsigned short* str);
-static __forceinline unsigned int CalcHash(const unsigned short* p) {
-    unsigned int h = 0x1505;
-    for (unsigned int c = *p; c != 0; c = *++p) {
-        h = h * 0x21 + c;
-    }
-    return h;
-}
+
+struct S_00993730 {
+    void* lookup(unsigned int hash, const char* s);
+    void* Wwise_FUN_00993730(const char* s);
+};
+
 // FUNCTION: 00993730
-void __stdcall Wrap_StrHashLookup(const unsigned short* s) {
-    StrHash_Lookup(CalcHash(s), s);
+void* S_00993730::Wwise_FUN_00993730(const char* s) {
+    const char* p = s;
+    unsigned int h = 5381;
+    int c;
+    while ((c = *p++) != 0) {
+        h = h * 33 + c;
+    }
+    return lookup(h, s);
 }

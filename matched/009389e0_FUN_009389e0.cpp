@@ -1,12 +1,13 @@
-// STATUS: 25.0% thiscall member call with a zeroed local out-param; original reserves two dword slots (push ecx x2), stores the pointer into the second, 28 bytes vs ours 27
-struct Obj {
-    void Callee(int a, unsigned* out);
-    void FUN_009389e0(int a);
+// STATUS: 32.1% (from twin 005a7ee0)
+struct Tag {
+    int v;
+    Tag(int x) : v(x) {}
+    Tag(const Tag& o) : v(o.v) {}
 };
+void __stdcall FUN_005a7320(int a, Tag t);
 
 // FUNCTION: 009389e0
-void Obj::FUN_009389e0(int a)
+void __stdcall FUN_009389e0(int x)
 {
-    unsigned t = 0;
-    Callee(a, &t);
+    FUN_005a7320(x, Tag(0));
 }

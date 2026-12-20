@@ -85,28 +85,28 @@ void __stdcall Profile_SaveAndReport(unsigned user, Profile* p) {
         CritSect_EnterAddRef();
         s = g_profLog1;
         if (s == 0) {
-          static LogSlot s_slot1(3, "profile");
+          static LogSlot s_slot1(3, "playerProfile");
           s = &s_slot1;
           g_profLog1 = s;
         }
         CritSection_ReleaseRef();
       }
       if (s->Enabled())
-        Log_PrintFormatted(s, "profile write failed: out of space");
+        Log_PrintFormatted(s, "Saving out player profile failed");
     } else {
       LogSlot* s = g_profLog2;
       if (s == 0) {
         CritSect_EnterAddRef();
         s = g_profLog2;
         if (s == 0) {
-          static LogSlot s_slot2(3, "profile");
+          static LogSlot s_slot2(3, "playerProfile");
           s = &s_slot2;
           g_profLog2 = s;
         }
         CritSection_ReleaseRef();
       }
       if (s->Enabled())
-        Log_PrintFormatted(s, "profile write failed: %x", r);
+        Log_PrintFormatted(s, "error %08x saving out player profile", r);
     }
   }
   p->pending = false;

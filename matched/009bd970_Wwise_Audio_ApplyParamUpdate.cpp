@@ -42,11 +42,11 @@ void AudioParam::Audio_ApplyParamUpdate(ParamMsg* in_pMsg) {
     case 1:
         m_f78 += in_pMsg->m_iVal;
         break;
-    case 2:
+    case 3:
         m_f70 += in_pMsg->m_fVal;
         Update();
         break;
-    case 3:
+    case 2:
         m_f7c += in_pMsg->m_fVal;
         break;
     }

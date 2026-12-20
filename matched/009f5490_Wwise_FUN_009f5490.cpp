@@ -90,7 +90,7 @@ int FXPlugin::Init(Allocator* in_pAlloc, void* in_pCtx, FXParams* in_pParams, Ak
     m_pParams->SetDirty5d(true);
     m_pParams->SetDirty5e(true);
 
-    m_f7c = 1.0f / ((float)m_uSampleRate * 0.001f);
+    m_f7c = 1.0f / ((float)m_uSampleRate * 0.01f);
 
     float fGain = m_pParams->GetGain();
     m_f84 = (float)pow(10.0f, fGain * 0.05f);

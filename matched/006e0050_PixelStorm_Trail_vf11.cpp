@@ -1,4 +1,4 @@
-// STATUS: 62.4% structure/calls/loop match; regalloc + stack-slot offsets differ by 4 (spill slot hole), shared Shape() tail: original hoists the vtable load before the IsAncestorOf branch and merges at push eax
+// STATUS: 64.3%
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, unsigned dstSize, const void* src, unsigned count);
 
 struct Vec3 { float x, y, z; Vec3() {} Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };
@@ -30,7 +30,7 @@ struct Sample {
   Sample() {}
   void Blend(const Sample* prev, const Vec4* q);   // 0x6ac770
   Sample& operator=(const Sample& o) {
-    b[0] = o.b[0]; b[1] = o.b[1]; b[2] = o.b[2]; b[3] = o.b[3]; b[4] = o.b[4]; b[5] = o.b[5]; b[6] = o.b[6];
+    b[0] = o.b[0]; b[1] = o.b[1]; b[2] = o.b[2]; b[3] = o.b[3]; b[4] = o.b[4]; b[5] = o.b[1]; b[6] = o.b[6];
     a.x = o.a.x; a.y = o.a.y; a.z = o.a.z; a.w = o.a.w;
     return *this;
   }

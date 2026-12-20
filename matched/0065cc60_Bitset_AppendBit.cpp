@@ -1,27 +1,23 @@
-// STATUS: 39.7% (returns this; cur>>3 computed inside the full-test branch before the flag test; original keeps the flag pointer in esi and tests it after the shift)
-struct Bitset {
+// STATUS: 44.8% (from twin 0065d4c0)
+struct BitStreamW {
     char pad_0[8];
-    unsigned char* data;
-    char pad_c[8];
-    unsigned cursor;
-    unsigned limit;
-    char pad_1c[0x15];
-    unsigned char full;
-    Bitset* AppendBit(char* flag);
+    unsigned int* buf;
+    char pad_1[8];
+    unsigned int cursor;
+    unsigned int end;
+    char pad_2[0x15];
+    unsigned char flag;
+    void Bitset_AppendBit(unsigned char* param_1);
 };
 
 // FUNCTION: 0065cc60
-Bitset* Bitset::AppendBit(char* flag)
+void BitStreamW::Bitset_AppendBit(unsigned char* param_1)
 {
-    unsigned cur = cursor;
-    unsigned char* pf = &full;
-    *pf = *pf | (limit - cur < 1);
-    if (*pf == 0) {
-        unsigned char* p = data + (cur >> 3);
-        if (*flag != 0) {
-            *p = *p | ('\x01' << ((unsigned char)cur & 7));
-        }
-        cursor = cursor + 1;
+    unsigned int cur = cursor;
+    flag |= (unsigned char)((end - cur) < 1);
+    if (flag == 0) {
+        unsigned int* w = (unsigned int*)((cur >> 3) + (unsigned int)buf);
+        *w |= (unsigned int)*param_1 << (cur & 7);
+        cursor = cursor + 8;
     }
-    return this;
 }

@@ -17,6 +17,11 @@ WString __stdcall ScoreReason_Log(int reason)
 {
     switch (reason) {
     case 0: return WString(L"No Reason");
+    case 31: return WString(L"Starting");
+    case 32: return WString(L"Equalization");
+    case 33: return WString(L"Skunk Boost");
+    case 34: return WString(L"JIP");
+    case 28: return WString(L"Last Defender");
     case 1: return WString(L"Resurrect Cascade");
     case 2: return WString(L"Purchase");
     case 3: return WString(L"Gift");
@@ -44,11 +49,6 @@ WString __stdcall ScoreReason_Log(int reason)
     case 25: return WString(L"Friendly Fire");
     case 26: return WString(L"Friendly Fire Threshold");
     case 27: return WString(L"Friendly Fire Kill");
-    case 28: return WString(L"Last Defender");
-    case 31: return WString(L"Starting");
-    case 32: return WString(L"Equalization");
-    case 33: return WString(L"Skunk Boost");
-    case 34: return WString(L"JIP");
     case 35: return WString(L"Maintainence");
     }
     return WString(L"unknown reason");

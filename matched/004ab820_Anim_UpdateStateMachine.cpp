@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy /arch:SSE2
+extern const float g_float_00f0b114;   // 0.0f (00000000)
 bool __cdecl Math_IsWithinTolerance(float a, float b);
 
 struct Clip {
@@ -66,7 +67,7 @@ void Anim::UpdateStateMachine(float t) {
     if (!Math_IsWithinTolerance(len, 0.0001f))
       r2 = t / len;
     else
-      r2 = 1.0f;
+      r2 = g_float_00f0b114;
     r2 = NormalizeToUnit(r2);
     c2->SetTime(NormalizeToUnit(r2) + f6c, 0);
     d2 = f78 - r2;
@@ -84,7 +85,7 @@ void Anim::UpdateStateMachine(float t) {
     break;
   case 5:
     c = c2->GetLength();
-    e = 1.0f;
+    e = g_float_00f0b114;
     e = t / c;
     e = NormalizeToUnit(e);
     { Entry*& b = entries[idx]; r = b; }
@@ -94,7 +95,7 @@ void Anim::UpdateStateMachine(float t) {
     if (len2 <= 0.0001) {
       cur = idx;
       state = 0;
-      r->f18 = 1.0f;
+      r->f18 = g_float_00f0b114;
     } else {
       f84 = f74;
       f84 = NormalizeToUnit(f84);

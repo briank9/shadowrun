@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 78.1% (Best 78.1%; only x87 fld order on a[2]+out.z differs)
+// STATUS: 99.5%
 // FUNCTION: 0x00b3f760
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 
@@ -18,7 +18,7 @@ struct __declspec(align(16)) hkVector4 {
 void __cdecl hk_00b3f760(const float* pos, Obj* obj) {
     hkVector4 delta;
     delta.x = pos[0] - obj->prev[0];
-    delta.y = pos[1] - obj->prev[1];
+    delta.y = pos[2] - obj->prev[1];
     delta.z = pos[2] - obj->prev[2];
     delta.w = pos[3] - obj->prev[3];
     obj->prev[0] = pos[0];

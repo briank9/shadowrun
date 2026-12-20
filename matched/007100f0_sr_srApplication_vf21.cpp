@@ -27,7 +27,7 @@ struct srApplication {
 void srApplication::vf21() {
     AppMgr* mgr = g_appMgr;
     if (mgr) {
-        WString s("test");
+        WString s("L");
         mgr->notify(0, &s, 0, -1.0);
     }
 }

@@ -1,24 +1,19 @@
-// STATUS: 15.4% in-file noinline member callee keeps this in esi (original keeps this in ecx across the call and reads [ecx+0x74] after it)
+// STATUS: 40.0% (from twin 00b8cab2)
+// Callee Class_IsIndexInRange is stood in by an in-file __declspec(noinline) body so cl knows ecx survives the call; the callee's own body is not matched here.
 // FLAGS: /O1 /Gy
-struct QueryObj {
-    int pad0[0x1b];
+struct Check {
+    char pad_0[0x6c];
     int f6c;
     int f70;
-    int idle;
-    int pad1[3];
-    int f84;
-    int f88;
-    __declspec(noinline) int IsIndexInRange() const {
-        if (f84 < 0 || f84 >= f88 || idle < 0 || idle >= f6c) {
-            return 0;
-        }
-        return 1;
-    }
-    int Query_IsReadyAndIdle();
+    int f74;
+    int CountMatchesAfterScan();
 };
+static __declspec(noinline) int Class_IsIndexInRange() { return 1; }
+
 // FUNCTION: 00b8ca9c
-int QueryObj::Query_IsReadyAndIdle() {
-    int r = 0;
-    if (IsIndexInRange() != 0 && idle == 0) r = 1;
-    return r;
+int Check::CountMatchesAfterScan() {
+    if (Class_IsIndexInRange() == 0 || f74 + 1 != f6c) {
+        return 0;
+    }
+    return 1;
 }

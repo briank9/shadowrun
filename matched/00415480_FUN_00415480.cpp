@@ -1,46 +1,28 @@
-// STATUS: 47.7% vtable as literal vs extern and the constant 4 stores are placed differently
-extern char g_vt_f0ce64[];
-struct Ctor {
-  void* vt;
-  unsigned int d4;
-  unsigned int d8;
-  unsigned int dc;
-  unsigned int d10;
-  unsigned int d14;
-  unsigned int d18;
-  unsigned int d1c;
-  unsigned int d20;
-  unsigned char b24;
-  unsigned char b25;
-  char pad_26[6];
-  unsigned int d2c;
-  unsigned int d30;
-  unsigned char b34;
-  char pad_35[3];
-  unsigned int d38;
-  char pad_3c[0x10];
-  unsigned int d4c;
-  unsigned char b50;
-  // FUNCTION: 00415480
-  Ctor* __thiscall Init();
+// STATUS: 66.2% (from twin 00417d00)
+struct CXuiBase {
+    void* xuiScene; void* pcGuideButton; void* xboxBackButton; void* xboxSelectButton;
+    void* xboxPartyButton; void* xboxXButton; void* txtHelp; void* txtHelp1;
+    CXuiBase() { xuiScene = 0; pcGuideButton = 0; xboxBackButton = 0; xboxSelectButton = 0;
+                 xboxPartyButton = 0; xboxXButton = 0; txtHelp = 0; txtHelp1 = 0; }
 };
-Ctor* Ctor::Init() {
-  d4 = 0;
-  vt = g_vt_f0ce64;
-  d8 = 0;
-  dc = 0;
-  d10 = 0;
-  d14 = 0;
-  d18 = 0;
-  d1c = 0;
-  d20 = 0;
-  d2c = 4;
-  d30 = 4;
-  d38 = 0;
-  b24 = 1;
-  b34 = 0;
-  b25 = 0;
-  d4c = 0;
-  b50 = 0;
-  return this;
+struct CXUIBaseScene : CXuiBase {
+    char field_24; char field_25; int field_28;
+    struct P { int a, b; P() { a = 4; b = 4; } } field_2c;
+    char field_34; int field_38; int pad_3c[4]; int field_4c; bool field_50;
+    virtual ~CXUIBaseScene();
+    CXUIBaseScene() {
+                field_38 = 0; field_24 = 1; field_34 = 0; field_25 = 0; field_4c = 0; field_50 = false;
+    }
+};
+
+struct CSRLogo3 : CXUIBaseScene {
+    int field_54, field_58, field_5c;
+    CSRLogo3();
+};
+
+// FUNCTION: 00415480
+CSRLogo3::CSRLogo3() {
+    field_5c = 0;
+    field_54 = 0;
+    field_58 = 0;
 }

@@ -1,4 +1,4 @@
-// STATUS: 65.9% all code matches except loop-variable stack slots (i/k*4/offset slot rotation) and latch RMW form
+// STATUS: 99.4%
 namespace std {
 class exception {
 public:
@@ -98,7 +98,7 @@ struct Entry {
 
 namespace Elemental {
 struct ShaderBall {
-  char pad_0[0x40];
+  char pad_0[0x6c];
   Entry* entries;   // 0x40
   int count;        // 0x44
   int vf0F(Array<H>* out);

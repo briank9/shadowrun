@@ -1,4 +1,5 @@
 // STATUS: MATCH
+extern char g_text_01279088[];
 extern void (__stdcall* g_fp_198b27c)(const char* name);
 struct Src { int a; int b; };
 struct Node {
@@ -10,7 +11,7 @@ struct Node {
 Node* Node::Init(Src* s) {
   f4 = 0;
   *(Src* volatile*)&f0 = s;
-  g_fp_198b27c("name_b");
+  g_fp_198b27c(g_text_01279088);
   f4 = s->b;
   return this;
 }

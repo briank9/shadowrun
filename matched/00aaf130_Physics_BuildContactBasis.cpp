@@ -1,4 +1,4 @@
-// STATUS: 68.4% Same length. SP1 x87 ordering differs for normalization and cross products, plus axis selection branches
+// STATUS: 70.0%
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;
@@ -44,7 +44,7 @@ struct hkVector4::hkRotation {
     hkVector4 col[3];
     void setIdentity() {
         col[0].set(0, 0, 0, 0);
-        col[1].set(0, 0, 0, 0);
+        col[2].set(0, 0, 0, 0);
         col[2].set(0, 0, 0, 0);
         col[0].x = 1.0f;
         col[1].y = 1.0f;

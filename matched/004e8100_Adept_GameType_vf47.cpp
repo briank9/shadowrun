@@ -60,8 +60,8 @@ bool GameType::vf47(int i)
     return false;
   if (StrList_ContainsKey(name))
     return false;
-  if (!File_ExistsIgnoreSuffix(g_pathResolver->Resolve(name + L".xml")) ||
-      !File_ExistsIgnoreSuffix(g_pathResolver->Resolve(name + L".data")))
+  if (!File_ExistsIgnoreSuffix(g_pathResolver->Resolve(name + (const wchar_t*)".toc")) ||
+      !File_ExistsIgnoreSuffix(g_pathResolver->Resolve(name + (const wchar_t*)".data")))
     return false;
   return true;
 }

@@ -1,115 +1,145 @@
-// STATUS: 6.5% partial; the count read, the first loop and the tail allocation are shaped; frame size (sub esp 0xc vs 0x38), register use and the per-slot array rebuild differ
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// std::bad_alloc::ctor_dtor (Ghidra name): a big serialized-load routine. Reads a count, rebuilds the arrays, then loops.
+// STATUS: 10.8% (from twin 00597870)
+// Reads the versioned text form of the data loaded from a binary stream at 0x5970e0.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#include <new>
+#pragma warning(disable: 4291) // This allocator has no placement delete.
+extern void* g_allocHeap;                             // 0x01279c10
+extern void* g_heap;                                  // 0x011e86d8
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+struct HeapTag { int x; };
+extern HeapTag g_tag;
+inline void* operator new[](unsigned int n, HeapTag&) {
+    void* p = Mem_AllocWithTlsHeap(n, g_allocHeap);
+    if (!p) throw std::bad_alloc();
+    return p;
+}
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
-struct Archive {
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void Read(void* dst, int size);
+template<class T> struct Array {
+    T* data;
+    int capacity;
+    __forceinline void Resize(int n) {
+        if (n == capacity) return;
+        if (n > 0) {
+            T* nd = new (g_tag) T[n];
+            if (data) {
+                int c = n < capacity ? n : capacity;
+                while (c) {
+                    --c;
+                    const int& k = c;
+                    nd[k] = data[k];
+                }
+                delete[] data;
+            }
+            data = nd;
+        } else {
+            delete[] data;
+            data = 0;
+        }
+        capacity = n;
+    }
 };
-
-struct Pair {
-  void* ptr;
-  int count;
+extern "C" __declspec(dllimport) int __cdecl swscanf_s(const wchar_t*, const wchar_t*, ...);
+extern int g_version;                                   // 0x010f3764
+struct Lines {
+    int pad[2];
+    const wchar_t** lines;
+    void ReadInt(int& cursor, int& value) const {
+        int index = cursor++;
+        swscanf_s(lines[index], L"%d", &value);
+    }
 };
-
-struct BadAllocEx {
-  BadAllocEx(const char* what, int flag);
-  virtual ~BadAllocEx();
+struct Header {
+    char data[0x5c];
+    void Parse(Lines*, int*);                           // 0x58b2b0
 };
-
+struct Entry {
+    char data[0x40];
+    Entry();                                            // 0x596e90
+    ~Entry();                                           // 0x5dfe10
+    Entry& operator=(const Entry&);                      // 0x5e1b50
+    void Parse(Lines*, int*);                           // 0x5e05f0
+};
+struct Slot {
+    char data[0x384];
+    Slot() throw();                                     // 0x594460
+    Slot& operator=(const Slot&);                        // 0x5e7690
+    void Parse(Lines*, int*);                           // 0x5e7ff0
+};
+struct Word { int value; Word() throw(); };             // 0x5943b0
+struct Triple { int value[3]; Triple() throw(); };      // 0x5943c0
+struct Group {
+    Word keys[3];
+    Triple items[16];
+    int count;
+    __forceinline Group() throw() : count(0) {}
+    Group& operator=(const Group&);                      // 0x5e86f0
+    void Parse(Lines*, int*);                           // 0x5e8a10
+};
+struct Tile {
+    char data[0x74];
+    Tile();                                             // 0x522b70
+    ~Tile();                                            // 0x5229b0
+    Tile& operator=(const Tile&);                        // 0x524580
+    void Parse(Lines*, int*, int);                      // 0x523da0
+};
+inline int Index(int type) {
+    return type == 1 || type == 4 || type == 3 ? 1 : 0;
+}
+__declspec(noinline) int IndexForType(int type) { return Index(type); }  // 0x594220
 struct Loader {
-  char pad_0[0x18];
-  void* field_18;
-  int field_1c;
-  int field_20;
-  void* field_24;
-  int field_28;
-  int field_2c;
-  Pair pairs[2];          // 0x30 / 0x38
-  char pad_40[0xb8];
-  int field_f8_count;     // 0xf8 / 0xfc
-  void* field_f8;
-  int field_fc;
-  int field_100;
-  void Load(Archive* ar);
+    char pad[0x18];
+    Array<Slot> slots;
+    int slotCount;
+    Array<Group> groups;
+    int groupCount;
+    Array<Entry> entries[2];
+    Header headers[2];
+    Array<Tile> tiles;
+    bool Parse(Lines* input);
 };
 
-extern int g_count;        // DAT_010f3764
-extern void* g_alloc_tag;  // DAT_01279c10
-extern void* g_free_tag;   // DAT_011e86d8
+// FUNCTION: 005970e0 ?Parse@Loader@@QAE_NPAULines@@@Z
+bool Loader::Parse(Lines* input)
+{
+    int cursor = 1;
+    swscanf_s(input->lines[0], L"%d", &g_version);
+    if (g_version < 0x1d4e2)
+        return false;
 
-void* __cdecl Mem_AllocWithTlsHeap(unsigned int size, void* tag);
-void __cdecl Mem_FreeOrRelease(void* p, void* tag);
-int __cdecl Init_ReadBlocksReturnSize(Archive* ar);
-int __cdecl Map_LoadSerializedTiles(Archive* ar);
-void __cdecl Obj_SerializeFields(Archive* ar);
-void __cdecl Obj_DestroyArraysAndBuffers();
-void __cdecl Struct_CopyAssignArrays(int p);
-int __cdecl ctor_dtor(int p);
+    for (int type = 0; type < (g_version < 0x1d4dc ? 5 : 2); ++type) {
+        headers[Index(type)].Parse(input, &cursor);
+        int n;
+        input->ReadInt(cursor, n);
+        entries[Index(type)].Resize(0);
+        entries[Index(type)].Resize(n);
+        for (int i = 0; i < n; ++i)
+            entries[IndexForType(type)].data[i].Parse(input, &cursor);
+    }
 
-// FUNCTION: 005970e0
-void Loader::Load(Archive* ar) {
-  unsigned int n;
-  unsigned int m;
-  int i;
+    {
+        int count;
+        input->ReadInt(cursor, count);
+        slots.Resize(count);
+        slotCount = count;
+        for (int i = 0; i < count; ++i)
+            slots.data[i].Parse(input, &cursor);
+    }
 
-  ar->Read(&g_count, 4);
-  field_100 = 0x104;
-  if (g_count > 0x1d4e1) {
-    int limit = ((g_count > 0x1d4db) - 1 & 3) + 2;
-    for (i = 0; i < limit; i++) {
-      Obj_SerializeFields(ar);
-      ar->Read(&n, 4);
-      if (i < 2) {
-        int idx = (i == 1) ? 1 : 0;
-        if (n != pairs[idx].count) {
-          if ((int)n < 1) {
-            if (pairs[idx].ptr != 0) {
-              Mem_FreeOrRelease(pairs[idx].ptr, g_free_tag);
-            }
-            pairs[idx].ptr = 0;
-          } else {
-            void* p = Mem_AllocWithTlsHeap(n * 0x40, g_alloc_tag);
-            if (p == 0) {
-              { BadAllocEx ex("bad allocation", 1); throw ex; }
-            }
-            pairs[idx].ptr = p;
-          }
-          pairs[idx].count = n;
-        }
-        field_100 += ctor_dtor(0);
-      } else {
-        BadAllocEx* tmp = 0;
-        if (n != 0) {
-          tmp = (BadAllocEx*)Mem_AllocWithTlsHeap(n * 0x40, g_alloc_tag);
-        }
-        field_100 += Init_ReadBlocksReturnSize(ar);
-        (void)tmp;
-      }
+    {
+        int count;
+        input->ReadInt(cursor, count);
+        groups.Resize(count);
+        groupCount = count;
+        for (int i = 0; i < count; ++i)
+            groups.data[i].Parse(input, &cursor);
     }
-    ar->Read(&n, 4);
-    if (n != (unsigned)field_fc) {
-      if ((int)n < 1) {
-        Mem_FreeOrRelease(field_f8, g_free_tag);
-        field_f8 = 0;
-      } else {
-        void* p = Mem_AllocWithTlsHeap(n * 0x74, g_alloc_tag);
-        if (p == 0) {
-          { BadAllocEx ex("bad allocation", 1); throw ex; }
-        }
-        field_f8 = p;
-      }
-      field_fc = n;
-    }
-    for (i = 0; i < (int)n; i++) {
-      field_100 += Map_LoadSerializedTiles(ar);
-    }
-  }
-  m = 0;
-  (void)m;
+
+    int tileCount;
+    input->ReadInt(cursor, tileCount);
+    tiles.Resize(tileCount);
+    for (int i = 0; i < tileCount; ++i)
+        tiles.data[i].Parse(input, &cursor, g_version);
+    return true;
 }

@@ -8,7 +8,7 @@ struct JointElement {
 // FUNCTION: 00bcc590
 void Adept::JointElement::vf17(int unused)
 {
-    if (Stub_ReturnZero_004811c0(L"[bhouse] Not Implemented") != 0) {
+    if (Stub_ReturnZero_004811c0(L"Cube CreateNormalizationCubeMap not implemented") != 0) {
         __debugbreak();
     }
 }

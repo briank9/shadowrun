@@ -1,69 +1,58 @@
-// STATUS: 18.9% map lookup/insert layout and EH frame differ
-// FLAGS: /O2 /Gy /EHsc
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long* addend);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long* addend);
-extern void* g_heap;
-extern "C" void __stdcall Mem_Free(void* p, void* heap);
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <map>
+#include <set>
+#include <list>
+#include <deque>
+#include <vector>
+#include <algorithm>
+#include <new>
+#include <new>
 
-struct WString {
-    wchar_t* s;
-    WString(const WString& o) {
-        s = o.s;
-        if (s != 0) {
-            InterlockedIncrement((long*)(s - 2));
-        }
-    }
-    ~WString() {
-        if (s != 0 && InterlockedDecrement((long*)(s - 2)) == 0) {
-            Mem_Free((long*)(s - 2), g_heap);
-        }
-    }
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+extern void* DAT_011e86d8;
+
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
 };
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
-struct Pair {
-    WString key;
-    int val;
-    Pair(const WString& k, int v) : key(k), val(v) {}
-};
-
-struct Node {
-    int pad00[3];
-    wchar_t* key;
-    int val;
-};
-
-struct WStringMap {
-    int f00;
-    Node* head;
-    Node* lowerBound(const WString* k);
-    Node** insertHint(Node** out, Node* hint, const Pair* p);
-    int& getOrInsert(const WString& k);
-};
-
-// FUNCTION: 004b7dd0
-int& WStringMap::getOrInsert(const WString& k) {
-    Node* n = lowerBound(&k);
-    if (n != head) {
-        const wchar_t* a = k.s;
-        const wchar_t* b = n->key;
-        int cmp = 0;
-        while (true) {
-            unsigned short ca = *a;
-            unsigned short cb = *b;
-            if (ca != cb) {
-                cmp = (ca < cb) ? -1 : 1;
-                break;
-            }
-            if (ca == 0) break;
-            ++a;
-            ++b;
-        }
-        if (cmp >= 0) {
-            return n->val;
-        }
-    }
-    Pair p(k, 0);
-    Node* out;
-    insertHint(&out, n, &p);
-    return out->val;
-}
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+struct WS { char* s;
+  long* Rc() const { return (long*)(s - 4); }
+  WS() : s(0) {}
+  WS(const WS& o) : s(o.s) { if (s != 0) { long* r = (long*)(s - 4); InterlockedIncrement(r); } }
+  WS& operator=(const WS& o);
+  ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, DAT_011e86d8); } };
+#include <string.h>
+#pragma intrinsic(wcscmp)
+typedef WS T;
+struct KL { bool operator()(const WS& a, const WS& b) const { return wcscmp((wchar_t*)a.s, (wchar_t*)b.s) < 0; } };
+typedef std::map<WS, int, KL, GameAlloc<std::pair<const WS, int> > > M;
+typedef int& (M::*PF)(const WS&);
+PF U() { return &M::operator[]; }
+// FUNCTION: 004b7dd0 ??A?$map@UWS@@HUKL@@V?$GameAlloc@U?$pair@$$CBUWS@@H@std@@@@@std@@QAEAAHABUWS@@@Z
+void anchor_004b7dd0() {}

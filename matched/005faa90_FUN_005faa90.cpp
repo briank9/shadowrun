@@ -1,10 +1,10 @@
-// STATUS: 62.0% frame is 0x390 not 0x38c (cookie slot), esi/ecx arg offsets shift; GetTickCount signed div
+// STATUS: 65.2%
 struct RuleSet { char p[0x380]; RuleSet(const RuleSet& o); int ResolveDamageCode(unsigned id, const unsigned& flags) const; };
 extern void* g_guard;
 extern const float g_k_fallback;   // 0xf0df24
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 struct Obj { char pad[0x20]; unsigned short* tbl; };
-struct Frame { int a; int b; char raw[0x380]; };
+struct Frame { int a; int b; char raw[0x37c]; };
 inline void* operator new(unsigned int, void* p) throw() { return p; }
 
 // FUNCTION: 005faa90

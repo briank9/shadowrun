@@ -154,7 +154,7 @@ void Party::BeginJoin(int* kind, KeyPair* k, Address* at, char flag)
   if (state != 7) {
     GETLOG(p2, 3)
     if (p2->Enabled())
-      Log_PrintFormatted(p2, "Not in party state");
+      Log_PrintFormatted(p2, "PartyConnection::JoinParty was called when not connected.  This is bad!");
     return;
   }
   if (sub.Check(k)) {
@@ -203,13 +203,13 @@ void Party::BeginJoin(int* kind, KeyPair* k, Address* at, char flag)
   if (flags & 4) {
     GETLOG(p8, 1)
     if (p8->Enabled())
-      Log_PrintFormatted(p8, "busy");
+      Log_PrintFormatted(p8, "Already processing an invitation; ignoring this new join request");
     return;
   }
   if (g_registry.Check(k)) {
     GETLOG(p9, 1)
     if (p9->EnabledOOL())
-      Log_PrintFormatted(p9, "joining");
+      Log_PrintFormatted(p9, "Individual beginning to contact new party");
     f15f0 = flag;
     f15e8 = 0;
     key.Copy(k);
@@ -220,7 +220,7 @@ void Party::BeginJoin(int* kind, KeyPair* k, Address* at, char flag)
   } else {
     GETLOG(p10, 2)
     if (p10->EnabledOOL())
-      Log_PrintFormatted(p10, "failed");
+      Log_PrintFormatted(p10, "Individual failed to register new party's key pair");
     joinState = 3;
   }
 }

@@ -25,6 +25,6 @@ unsigned int __stdcall Env_FindByNameOrError(const unsigned short* name) {
         }
     }
     LogCode(0x44c);
-    LogMsg("Env", name);
+    LogMsg("U", name);
     return 0xffffffff;
 }

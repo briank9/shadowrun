@@ -1,39 +1,15 @@
-// STATUS: 64.4%
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-namespace AK { namespace MemoryMgr { int __cdecl Free(int poolId, void* p); } }
-struct Node {
-    Node* next;
-    int val;
-};
-struct PoolList {
-    Node* head;
-    Node* tail;
-    Node* freeHead;
-    int count;
-    int pad10;
-    int maxItems;
-    Node* poolStart;
-    int poolId;
-    void RemoveItem(Node* node, Node* prev);
-};
-
 // FUNCTION: 00994c00
-void PoolList::RemoveItem(Node* node, Node* prev) {
-    if (node == head) {
-        head = node->next;
-    } else {
-        prev->next = node->next;
-    }
-    if (node == tail) {
-        tail = prev;
-    }
-    if (node < poolStart || node >= poolStart + maxItems) {
-        AK::MemoryMgr::Free(poolId, node);
-        --count;
-        return;
-    }
-    node->next = freeHead;
-    freeHead = node;
-    --count;
+namespace AK { namespace MemoryMgr { int Free(int p, void* m); } }
+struct Item { Item* pNext; int data; };
+struct L {
+    Item* m_pFirst; Item* m_pLast; Item* m_pFree; unsigned long m_n; unsigned long m_max; unsigned long m_min; Item* m_start; int m_pool;
+    void RemoveItem(Item* i, Item* p);
+};
+void L::RemoveItem(Item* i, Item* p) {
+    if (i == m_pFirst) m_pFirst = i->pNext; else p->pNext = i->pNext;
+    if (i == m_pLast) m_pLast = p;
+bool b = i < m_start || i >= m_start + m_min; if (b) { AK::MemoryMgr::Free(m_pool, i); } else { i->pNext = m_pFree; m_pFree = i; } --m_n;
 }

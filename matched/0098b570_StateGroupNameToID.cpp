@@ -26,7 +26,7 @@ unsigned int __cdecl StateGroupNameToID(const unsigned short* pszName) {
             return id;
     }
     LogError(0x44c);
-    FormatLog("StateGroup", pszName);
+    FormatLog("U", pszName);
     return 0xFFFFFFFF;
 }
 

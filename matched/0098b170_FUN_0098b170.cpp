@@ -1,14 +1,14 @@
-// STATUS: 18.5% partial
-struct Z6 { int a0, a4, a8, ac, a10, a14, a18; Z6* Clear(); };
+// STATUS: 23.1% (from twin 009aa450)
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+#include <string.h>
+#pragma intrinsic(memset)
+struct S {
+    int arr[8];
+    int f_20, f_24, f_28;
+    S();
+};
 // FUNCTION: 0098b170
-Z6* Z6::Clear() {
-  Z6* d = this;
-  d->a0 = 0;
-  d->a4 = 0;
-  d->a8 = 0;
-  d->ac = 0;
-  d->a10 = 0;
-  d->a14 = 0;
-  a18 = 0;
-  return this;
+S::S() : f_20(0), f_24(0), f_28(0) {
+    memset(arr, 0, sizeof(arr));
 }

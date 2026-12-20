@@ -1,25 +1,30 @@
-// STATUS: 27.2% (26.3->27.2%); checking r.begin->value > 0.0f before first/second comparisons
+// STATUS: 46.5% (from twin 00778540)
 struct Entry {
     float value;
-    char pad[0xc];
-    int first, second;
-    char pad2[8];
+    char pad[12];
+    volatile int keyA, keyB;
+    int tail[2];
 };
-struct Range { void* owner; Entry* begin; Entry* end; };
-struct Table { Range GetRange(); };
-struct Source { char pad[0x18]; Table table; };
-struct Lookup {
+struct Range { int pad; Entry* volatile first; Entry* volatile last; };
+struct Table { void GetRange(Range*); };
+struct Data { char pad[0x18]; Table table; };
+struct Owner {
     char pad[0x340];
-    Source* source;
-    bool HasFloatPair(int, int);
+    Data* data;
+    float Lookup_FloatPairEntry(int, int);
 };
 
 // FUNCTION: 007785e0
-bool Lookup::HasFloatPair(int a, int b) {
-    if (!source) return false;
-    Range r = source->table.GetRange();
-    for (; r.begin != r.end; ++r.begin)
-        if (r.begin->value > 0.0f && r.begin->first == a && r.begin->second == b)
-            return true;
-    return false;
+float Owner::Lookup_FloatPairEntry(int a, int b)
+{
+    Data* p = data;
+    if (!p)
+        return 0.0f;
+    Range range;
+    p->table.GetRange(&range);
+    for (Entry* it = range.first, *last = range.last; it != last; ++it) {
+        if (it->keyA == a && it->keyB == b)
+            return it->value;
+    }
+    return 0.0f;
 }

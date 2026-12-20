@@ -1,4 +1,4 @@
-// STATUS: 98.5% Send loads network before its pushes; client log level compare loads level into ecx (cmp form vs reg rotation trade-off)
+// STATUS: 98.6%
 // ObjectManager::CreateWorldUpdate, including the server notification.
 namespace std {
 class exception {
@@ -257,7 +257,7 @@ __forceinline void CWU(ObjectManager* ps, Client* client, unsigned char debug, u
             Notifier* notifier = new Notifier;
             server->pending[client->key.id] = notifier;
             InterlockedIncrement(&notifier->refs);
-            network->Send(client, &msg, 1, 0, 0, notifier);
+            network->Send(client, &msg, 1, 0, 1, notifier);
         }
     } else {
         LogChannel* ch = g_chClient;

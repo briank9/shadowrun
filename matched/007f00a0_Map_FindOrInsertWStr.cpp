@@ -1,4 +1,4 @@
-// STATUS: 84.8% real VS2005 map<WS,float>::operator[]; only eax/ecx/edx rotation for insert args and heap load (edx vs eax) differ, same as 00478fa0 (likely LTCG)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
@@ -44,7 +44,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 struct WS { char* s;
   long* Rc() const { return (long*)(s - 4); }
   WS() : s(0) {}
-  WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
+  WS(const WS& o) : s(o.s) { if (s != 0) { long* r = (long*)(s - 4); InterlockedIncrement(r); } }
   WS& operator=(const WS& o);
   ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, DAT_011e86d8); } };
 #include <string.h>

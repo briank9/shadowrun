@@ -1,26 +1,30 @@
-// FUNCTION: 0x00ba8cb6
-// STATUS: PARTIAL (16.7%)
-struct Node {
-    char pad[0x18];
-    Node* next;
-    int Process();
-};
-extern char g_cs[24];
-extern Node* g_head;
+// STATUS: 27.3% (from twin 00b878d9)
+// FLAGS: /O1 /Gy
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
-int __stdcall FUN_00ba8cb6(Node* p) {
-    int hr = 0;
-    EnterCriticalSection(g_cs);
-    if (p) {
-        hr = p->Process();
-    } else {
-        for (Node* cur = g_head; cur; cur = cur->next) {
-            hr = cur->Process();
-            if (hr < 0) break;
-        }
+struct Entry {
+    virtual void __stdcall AddRef();
+    virtual void __stdcall Release();
+};
+struct Map {
+    int count;
+    Entry** data;
+    int Find(void* key);
+    void Remove(int index);
+};
+extern Map* g_map;
+extern char g_lock[];
+
+// FUNCTION: 00ba8cb6
+void __stdcall FUN_00ba8cb6(void* key)
+{
+    EnterCriticalSection(g_lock);
+    Map* map = g_map;
+    int index = map->Find(key);
+    if (index >= 0) {
+        map->data[index]->Release();
+        g_map->Remove(index);
     }
-    LeaveCriticalSection(g_cs);
-    return hr;
+    LeaveCriticalSection(g_lock);
 }

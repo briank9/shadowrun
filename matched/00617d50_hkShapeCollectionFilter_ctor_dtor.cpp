@@ -1,31 +1,11 @@
-// FUNCTION: 0x00617d50
-// NAME: hkShapeCollectionFilter::ctor_dtor
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
-struct Filter {
-    void* v0;
-    unsigned short m4;
-    unsigned short m6;
-    void* v2;
-    void* v3;
-    void* v4;
-    void* v5;
-    int m18;
-    int m1c;
-    int m20;
-    Filter* init(int p1);
-};
-Filter* Filter::init(int p1) {
-    m6 = 1;
-    v2 = (void*)0x00f30afc;
-    v3 = (void*)0x00f30af0;
-    v4 = (void*)0x00f30b14;
-    v5 = (void*)0x00f30b08;
-    m20 = 2;
-    v0 = (void*)0x00f30bcc;
-    v2 = (void*)0x00f30bc0;
-    v3 = (void*)0x00f30bb4;
-    v4 = (void*)0x00f30ba8;
-    v5 = (void*)0x00f30b9c;
-    return this;
-}
+// STATUS: MATCH
+// FUNCTION: 00617d50
+struct hkBaseObject { virtual ~hkBaseObject(); };
+struct __declspec(novtable) hkRef : hkBaseObject { unsigned short m_memSize; short m_ref; hkRef() : m_ref(1) {} };
+struct I1 { virtual void a(); I1() {} };
+struct I2 { virtual void b(); I2() {} };
+struct I3 { virtual void c(); I3() {} };
+struct I4 { virtual void d(); I4() {} };
+struct Base : hkRef, I1, I2, I3, I4 { int m_18; int m_1c; int m_20; __forceinline Base(int t) : m_20(t) {} };
+struct Filter : Base {  virtual ~Filter(); virtual void a(); virtual void b(); virtual void c(); virtual void d(); Filter(int p); };
+Filter::Filter(int p) : Base(2) {}

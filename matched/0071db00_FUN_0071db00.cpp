@@ -8,7 +8,7 @@ struct CellBlock {
 // FUNCTION: 0071db00
 void Adept::CellBlock::vf29(int a, int b)
 {
-    if (Stub_ReturnZero_004811e0(L"Not Implemented") != 0) {
+    if (Stub_ReturnZero_004811e0(L"ClientObserveChangeMessageHandler - Depricated") != 0) {
         __debugbreak();
     }
 }

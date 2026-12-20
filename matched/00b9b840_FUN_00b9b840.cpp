@@ -1,13 +1,11 @@
-// STATUS: 2.6% register ABI (edx in, eax out)
-// FLAGS: /O2 /Gy
+// STATUS: 3.4% (from twin 00b763a7)
+// FLAGS: /O1 /Gy
 // FUNCTION: 00b9b840
-int __fastcall CountNewlines(int, const unsigned short* s) {
-    int count = 0;
-    while (*s != 0) {
-        if (*s == 10) {
-            ++count;
-        }
-        ++s;
+unsigned int __stdcall FUN_00b9b840(const unsigned short* s) {
+    unsigned int h = 0;
+    while (*s) {
+        h = h * 33 + *s;
+        s++;
     }
-    return count;
+    return h;
 }

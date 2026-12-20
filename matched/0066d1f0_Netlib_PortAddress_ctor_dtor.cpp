@@ -1,4 +1,4 @@
-// STATUS: 66.4% stack layout, timer registers and packet loss loop differ
+// STATUS: 66.8%
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -28,7 +28,7 @@ extern LogObj *g_connectionLog, *g_sendLog;
     }
 
 struct NameBuf {
-    int name[0x10];
+    int name[0x11];
     NameBuf() { *(char*)name = 0; }
 };
 struct PortAddress : NameBuf {

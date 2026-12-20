@@ -1,4 +1,4 @@
-// STATUS: 87.4% Join request handler, same length with EBX and EBP swapped, extra stack slot and address copy scheduling differences
+// STATUS: 89.0%
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -64,7 +64,7 @@ struct JoinMsg {
 };
 struct StringBuffer { int data[2]; ~StringBuffer(); };   // 0x65eb00
 struct JoinResponse {
-    char pad[0x68];
+    char pad[0x64];
     Addr10 address;
     char pad72[0x7c - 0x72];
     bool cached;

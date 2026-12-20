@@ -1,94 +1,62 @@
+// STATUS: 13.9% (from twin 00ba40b7)
+// FLAGS: /O1 /Oy- /Gy
+struct Mat { char npad0[80]; float _11, _12, _13, _14, _21, _22, _23, _24, _31, _32, _33, _34, _41, _42, _43, _44; };
+struct Vec4 { float x, y, z, w; };
+
+struct IObj {
+    virtual void __stdcall s0(); virtual void __stdcall s1(); virtual void __stdcall s2();
+    virtual void __stdcall s3(); virtual void __stdcall s4(); virtual void __stdcall s5();
+    virtual void __stdcall s6(); virtual void __stdcall s7();
+    virtual int __stdcall Set20(int v);
+};
+
+struct IDev {
+    virtual void __stdcall s0(); virtual void __stdcall s1(); virtual void __stdcall s2();
+    virtual IObj* __stdcall Get0c();
+    virtual void __stdcall s4(); virtual void __stdcall s5(); virtual void __stdcall s6();
+    virtual void __stdcall s7(); virtual void __stdcall s8();
+    virtual int __stdcall SetConstF(int reg, const float* data, int count);
+    virtual void __stdcall s10(); virtual void __stdcall s11(); virtual void __stdcall s12();
+    virtual int __stdcall SetState34(int a, int b, int c);
+};
+
+struct Ctx {
+    IDev* dev;
+    void SetFields(int a, int b);
+    int SetIndexAndBind(int a);
+    int SetModeState(int a);
+    void SetIndexIfChanged(int v);
+};
+
+struct BufParams {
+    char pad0[0xc];
+    int objArg;     // +0xc
+    int index;      // +0x10
+    void Setup(Ctx* ctx, int unused, const Mat* m);
+};
+
 // FUNCTION: 00ba41a2
-// FLAGS: /O1 /Gy /EHsc
-struct IDevice2 {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual void f3();
-    virtual void f4();
-    virtual void f5();
-    virtual void f6();
-    virtual void f7();
-    virtual long __stdcall SetTex(void* tex); // 0x20
-};
-
-struct IDevice {
-    virtual void f0();
-    virtual void f1();
-    virtual void f2();
-    virtual IDevice2* __stdcall GetDev2(); // 0xc
-    virtual void f4();
-    virtual void f5();
-    virtual void f6();
-    virtual void f7();
-    virtual void f8();
-    virtual long __stdcall SetConst(unsigned int reg, const float* data, unsigned int count); // 0x24
-    virtual void f10();
-    virtual void f11();
-    virtual void f12();
-    virtual long __stdcall SetSampler(unsigned int stage, unsigned int type, unsigned int val); // 0x34
-};
-
-struct Renderer {
-    IDevice* dev;
-    void SetMode(int a, int b);   // 0x00ba3e2b
-    int BeginPass(int a);         // 0x00ba38bf
-    int SetShader(int a);         // 0x00ba393d
-    int Draw(void* buf);          // 0x00ba2a2e
-};
-
-struct Mat4 {
-    float m[16];
-};
-
-struct SpriteObj {
-    int pad[3];
-    void* tex;       // 0xc
-    void* buf;       // 0x10
-    Mat4 mat;        // 0x14
-    unsigned int flags; // 0x54
-
-    int Render(Renderer* r, int unused, const Mat4* matArg);
-};
-
-int SpriteObj::Render(Renderer* r, int unused, const Mat4* matArg)
+void BufParams::Setup(Ctx* ctx, int unused, const Mat* pm)
 {
-    r->dev->GetDev2()->SetTex(tex);
-    r->dev->SetSampler(0, 1, 3);
-    r->dev->SetSampler(0, 2, 3);
-    r->SetMode(2, 2);
-    int hr = r->BeginPass(1);
-    if (hr < 0) return hr;
-    if (flags & 1) {
-        hr = r->SetShader(1);
-        if (hr < 0) return hr;
-        Mat4 tmp = mat;
-        float c[4];
-        c[0] = tmp.m[3];
-        c[1] = tmp.m[7];
-        c[2] = tmp.m[11];
-        c[3] = 0.0f;
-        tmp.m[3] = 0.0f;
-        tmp.m[7] = 0.0f;
-        tmp.m[11] = 0.0f;
-        tmp.m[15] = 1.0f;
-        r->dev->SetConst(9, c, 1);
-        r->dev->SetConst(10, tmp.m, 2);
-    } else {
-        hr = r->SetShader(2);
-        if (hr < 0) return hr;
-        Mat4 tmp = *matArg;
-        float c[4];
-        c[0] = (float)(tmp.m[3] - 0.5);
-        c[1] = (float)(tmp.m[7] - 0.5);
-        c[2] = tmp.m[11];
-        c[3] = 0.0f;
-        tmp.m[3] = 0.0f;
-        tmp.m[7] = 0.0f;
-        tmp.m[11] = 0.0f;
-        tmp.m[15] = 1.0f;
-        r->dev->SetConst(9, c, 1);
-        r->dev->SetConst(10, tmp.m, 2);
-    }
-    return r->Draw(buf);
+    ctx->dev->Get0c()->Set20(objArg);
+    ctx->dev->SetState34(0, 1, 3);
+    ctx->dev->SetState34(0, 2, 3);
+    ctx->SetFields(2, 2);
+    if (ctx->SetIndexAndBind(1) < 0)
+        return;
+    Mat m = *pm;
+    Vec4 v;
+    v.x = m._14;
+    v.y = m._24;
+    v.z = m._34;
+    v.w = 0.0f;
+    m._14 = 0.0f;
+    m._24 = 0.0f;
+    m._34 = 0.0f;
+    m._44 = 1.0f;
+    if (ctx->SetModeState(1) < 0)
+        return;
+    ctx->dev->SetConstF(9, &v.x, 1);
+    ctx->dev->SetConstF(10, &m._11, 2);
+    ctx->SetIndexIfChanged(index);
 }

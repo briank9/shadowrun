@@ -1,10 +1,9 @@
-// FLAGS: /O2 /Gy
-bool __stdcall Callee951970(int a, unsigned b, unsigned* pb);
-
+// STATUS: 44.8% (from twin 00951a80)
+struct C951 {
+  bool __thiscall Probe(int a, int b, int* pb);
+  void __thiscall Caller951af0(int a, int b, int* c);
+};
 // FUNCTION: 00951af0
-void __stdcall FUN_00951af0(int a, unsigned b, unsigned* out) {
-    if (Callee951970(a, b, &b)) {
-        if (b == 0x80000000u) *out = 0x80000000u;
-        else *out = b;
-    }
+void C951::Caller951af0(int a, int b, int* c) {
+    if (Probe(a, b, &b)) *c = b;
 }

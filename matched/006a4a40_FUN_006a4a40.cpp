@@ -1,16 +1,30 @@
-// STATUS: PARTIAL
-// FUN_006a4a40 (006a4a40)
-struct Vec {
-  float a[4];
-  float b[4];
-  void mad(float s, float* out) {
-    float x = (float)((double)a[0] * (double)s);
-    float y = (float)((double)a[1] * (double)s);
-    float z = (float)((double)a[2] * (double)s);
-    out[0] = (float)((double)b[0] + (double)x);
-    out[1] = (float)((double)b[1] + (double)y);
-    out[2] = (float)((double)b[2] + (double)z);
-  }
+// FLAGS: /O2 /Gy /arch:SSE2
+// STATUS: 85.3% (from twin 006a4a40)
+struct Vec3 {
+    float x, y, z;
+    __forceinline Vec3 operator*(float k) const {
+        Vec3 r;
+        r.x = (float)((double)x * (double)k);
+        r.y = (float)((double)y * (double)k);
+        r.z = (float)((double)z * (double)k);
+        return r;
+    }
+    __forceinline Vec3 operator+(const Vec3& o) const {
+        Vec3 r;
+        r.x = (float)((double)x + (double)o.x);
+        r.y = (float)((double)y + (double)o.y);
+        r.z = (float)((double)z + (double)o.z);
+        return r;
+    }
 };
-// FUNCTION: 006a4a40 ?mad@Vec@@QAEXMPAM@Z
-void fn(Vec* v, float s, float* out) { v->mad(s, out); }
+struct Obj {
+    char npad5[4]; Vec3 a;
+    float s;
+    Vec3 b;
+    Vec3 compute();
+};
+
+// FUNCTION: 006a4a40
+Vec3 Obj::compute() {
+    return b + (a * s);
+}

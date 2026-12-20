@@ -1,23 +1,26 @@
-// STATUS: PARTIAL
-// FLAGS: /O1 /Gy
-// FUN_0041c2a0 (0041c2a0)
-extern "C" void __stdcall Release(void* p, void* pool);
-extern void* g_011e86d8;
-struct Obj;
-void __stdcall Cleanup(Obj* p);
-
-struct Obj {
-  static void operator delete(void* p) { Release(p, g_011e86d8); }
-  static void operator delete[](void* p) { Release(p, g_011e86d8); }
-  static void* operator new(unsigned int, void* p) { return p; }
-  static void* operator new[](unsigned int n);
-  static void operator delete(void*, void*) {}
-  Obj() {}
-  virtual ~Obj() { Cleanup(this); }
-  char data[0x144];
+// STATUS: MATCH (from twin 008df5d0)
+extern "C" void __stdcall FUN_0041c2a0_Free(void* p, void* heap);
+extern "C" void __stdcall FUN_0041c2a0_VecDel(void* p, unsigned int size, unsigned int count, void* dtor);
+extern "C" void FUN_0041c2a0_ElemDtor();
+extern void* g_heap_0041c2a0;
+struct Obj8d8220 {
+    void Dtor();
+    Obj8d8220* DelFn(unsigned char flags);
 };
-
-// FUNCTION: 0041c2a0 ??_EObj@@UAEPAXI@Z
-Obj* Construct(void* p) { return new (p) Obj; }
-void DestroyArray(Obj* p) { delete[] p; }
-Obj* ConstructArray(int n) { return new Obj[n]; }
+// FUNCTION: 0041c2a0
+Obj8d8220* Obj8d8220::DelFn(unsigned char flags) {
+    if (flags & 2) {
+        Obj8d8220* base = (Obj8d8220*)((char*)this - 4);
+        unsigned int count = *(unsigned int*)((char*)this - 4);
+        FUN_0041c2a0_VecDel(this, 328, count, (void*)&FUN_0041c2a0_ElemDtor);
+        if (flags & 1) {
+            FUN_0041c2a0_Free(base, g_heap_0041c2a0);
+        }
+        return base;
+    }
+    this->Dtor();
+    if (flags & 1) {
+        FUN_0041c2a0_Free(this, g_heap_0041c2a0);
+    }
+    return this;
+}
