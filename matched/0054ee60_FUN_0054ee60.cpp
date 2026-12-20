@@ -1,4 +1,4 @@
-// STATUS: 58.4%
+// STATUS: 61.8% (453/466 bytes). Improved from 58.4% using volatile Slot s = g_slots[raw & 0xffff] and 64-bit zero-extended compare.
 // FUNCTION: 0054ee60
 // FLAGS: /O2 /Gy /EHsc
 struct AllocDesc { int x; };
@@ -22,7 +22,9 @@ struct Handle {
     Handle& operator=(const Handle& o);
     void Assign(Obj* o);
     __forceinline Obj* Resolve() const {
-        Slot s = g_slots[raw & 0xffff]; return (s.gen == raw && s.ptr != 0) ? s.ptr : 0;
+        volatile Slot s = g_slots[raw & 0xffff];
+        if ((unsigned __int64)s.gen != (unsigned __int64)raw) return 0;
+        return s.ptr;
     }
 };
 

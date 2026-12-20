@@ -1,0 +1,3 @@
+0099e330	Wwise::Audio_SetStateGroup	255	MATCH	100.0%	cl 13.10 /O2 /Gy; improved 45.1% -> 100.0% MATCH (v1=78.4%, v2=36.1%, v3=100.0% MATCH) using break-based Exists() loops and flipped if (pNew) return 1; Release() return 2
+004d7310	VoiceMgr_RegisterRemoteTalker	1733	PARTIAL	44.9%	main baseline 44.9% best; tested v1=31.8% (no volatile xuid), v2=31.6% (split count + string local), v3=31.6% (default flags)
+0049fc30	Pose_InterpolateAngles	1853	PARTIAL	44.8%	main baseline 44.8% best; tested v1=19.6% (no volatile p_angles), v2=8.7% (member indexing), v3=6.9% (accelMax before accelMin)
