@@ -1,0 +1,3 @@
+009dc810	17.9	223	3	/O2 /Gy	COMPILER 1310; 3 variants tested (v1 10.3%, v2 13.0%, v3 17.9%); esi/edi swap on m_pItems
+009d3230	58.5	241	5	/O2 /Gy	COMPILER 1310; dropped Tn(id) + early returns + if(m_pCtx) block (17.8->58.5%, 239/241B)
+00505fe0	17.6	51	3	/O2 /Gy	3 variants tested (v1 9.8%, v2 2.0%, v3 13.7%); edx=last-result loop shape differs

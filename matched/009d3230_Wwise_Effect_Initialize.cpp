@@ -1,64 +1,38 @@
-// STATUS: 17.8% (253/241B; ebp/edi regalloc swap between id and &m_pEffect)
+// STATUS: 58.5% (239/241B; mov eax,2 vs mov ebp,2 before AkMalloc)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009d3230
-
-extern int g_pool;  // 0x1106f94
-extern void* g_tbl; // 0x110c810
-
-void* AkMalloc(unsigned int size, int pool); // 0x9c7590
-void Map_FindOrAlloc(int id);                // 0x9ced80
-void Log_PostMonitorWideMsg(const unsigned short* a, const unsigned short* b); // 0x98df10
-
+extern int g_pool;
+extern void* g_tbl;
+void* AkMalloc(unsigned int size, int pool);
+void Map_FindOrAlloc(int id);
+void Log_PostMonitorWideMsg(const unsigned short* a, const unsigned short* b);
 struct IEffect {
     virtual void vf0();
-    virtual int InitDone(); // +0x4
+    virtual int InitDone();
     virtual void vf8();
-    virtual int Init(void* tbl, void* ctx, void* p3, void* p4); // +0xc
+    virtual int Init(void* tbl, void* ctx, void* p3, void* p4);
 };
-
-int Table_DispatchById(void* tbl, int id, IEffect** out); // 0x9cb6e0
-
-struct EffectCtx {
-    void* vtbl;
-    EffectCtx(int param); // 0x9d5360
-};
-
+int Table_DispatchById(void* tbl, int id, IEffect** out);
+struct EffectCtx { void* vtbl; EffectCtx(int param); };
 inline void* operator new(unsigned int, void* p) { return p; }
-
-struct Desc {
-    int f0;
-    unsigned int flags; // +4
-};
-
+struct Desc { int f0; unsigned int flags; };
 struct EffectSlot {
-    int f0, f4, f8;
-    int fc;              // +0xc
-    IEffect* m_pEffect;  // +0x10
-    EffectCtx* m_pCtx;   // +0x14
-    unsigned char f18;   // +0x18
-    unsigned char f19;   // +0x19
+    int f0, f4, f8, fc;
+    IEffect* m_pEffect;
+    EffectCtx* m_pCtx;
+    unsigned char f18, f19;
     unsigned short pad1a;
-    int f1c;             // +0x1c
-    short pad20;
-    short f22;           // +0x22
-    short f24;           // +0x24
-    short f26;           // +0x26
-    int f28;             // +0x28
-    int f2c;             // +0x2c
-    float f30;           // +0x30
-    int f34;             // +0x34
-    int f38;             // +0x38
-    unsigned int f3c;    // +0x3c
-    int f40;             // +0x40
-
+    int f1c;
+    short pad20, f22, f24, f26;
+    int f28, f2c;
+    float f30;
+    int f34, f38;
+    unsigned int f3c;
+    int f40;
     int Initialize(int id, int param2, void* param3, Desc* desc);
 };
-
-template<class T> inline T Tn(T x) { return x ? x : x; }
-
 int EffectSlot::Initialize(int id, int param2, void* param3, Desc* desc) {
-    int effId = Tn(id);
     fc = param2;
     m_pEffect = 0;
     f18 = 0;
@@ -73,21 +47,17 @@ int EffectSlot::Initialize(int id, int param2, void* param3, Desc* desc) {
     f38 = 1;
     f19 = 0;
     f3c = desc->flags & 0xf;
-    f40 = effId;
-    int res = Table_DispatchById(&g_tbl, effId, &m_pEffect);
-    if (res == 1) {
-        Map_FindOrAlloc(effId);
-        void* mem = AkMalloc(0xc, g_pool);
-        EffectCtx* ctx = mem ? new (mem) EffectCtx(param2) : 0;
-        m_pCtx = ctx;
-        if (!ctx) {
-            return 2;
-        }
-        res = m_pEffect->Init(&g_tbl, ctx, param3, desc);
-        if (res == 1) {
-            return m_pEffect->InitDone();
-        }
+    f40 = id;
+    int res = Table_DispatchById(&g_tbl, id, &m_pEffect);
+    if (res != 1) return res;
+    Map_FindOrAlloc(id);
+    void* mem = AkMalloc(0xc, g_pool);
+    m_pCtx = mem ? new (mem) EffectCtx(param2) : 0;
+    if (m_pCtx) {
+        res = m_pEffect->Init(&g_tbl, m_pCtx, param3, desc);
+        if (res == 1) return m_pEffect->InitDone();
         Log_PostMonitorWideMsg(L"Effect initialization : ", L"Initialization Failed");
+        return res;
     }
-    return res;
+    return 2;
 }
