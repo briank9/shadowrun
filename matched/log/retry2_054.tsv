@@ -1,0 +1,3 @@
+009f5dd0	Wwise::Mesh_TransformVertexBlock	PARTIAL	5.7	611	new from disassembly; COMPILER 1310 /arch:SSE, 4x unrolled biquad filter (3 versions)
+007bbb90	FUN_007bbb90	PARTIAL	9.3	614	new from disassembly; Owner::Finalize with placement new[]/FreeMem/bitfields (3 versions)
+005e83f0	FUN_005e83f0	PARTIAL	12.0	619	new from disassembly; single if/else + 6 OutWriter::Write calls + SSE2 math (3 versions)
