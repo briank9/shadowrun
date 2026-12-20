@@ -1,32 +1,21 @@
-// STATUS: 51.0% vptr/zero store order: original stores the zeros after the vtable store with xor/edx constants; plain forms differ
-extern char Vtbl_00feca98[];
-struct Hb5579 {
-  void* vt;
-  unsigned short w4;
-  unsigned short w6;
-  unsigned int m8;
-  unsigned int mc;
-  unsigned int m10;
-  unsigned int m14;
-  unsigned int m18;
-  unsigned int m1c;
-  unsigned int m20;
-  unsigned int m24;
-  unsigned int m28;
-  Hb5579* Init();
+// v3: remove pad_vt so MSVC places derived vptr at +0 and NonPolyRef at +4!
+struct NonPolyRef {
+    unsigned short m_memSizeAndFlags;
+    unsigned short m_referenceCount;
+    NonPolyRef() : m_referenceCount(1) {}
+};
+struct hkArr {
+    void* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    hkArr() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+};
+struct Hb5579b : NonPolyRef {
+    virtual ~Hb5579b();
+    hkArr a;
+    hkArr b;
+    hkArr c;
+    Hb5579b();
 };
 // FUNCTION: 00b55790
-Hb5579* Hb5579::Init() {
-  w6 = 1;
-  vt = Vtbl_00feca98;
-  m8 = 0;
-  mc = 0;
-  m10 = 0x80000000;
-  m14 = 0;
-  m18 = 0;
-  m1c = 0x80000000;
-  m20 = 0;
-  m24 = 0;
-  m28 = 0x80000000;
-  return this;
-}
+Hb5579b::Hb5579b() {}

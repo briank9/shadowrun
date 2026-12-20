@@ -1,38 +1,36 @@
-// STATUS: 80.9% factory; base ctor call then vtable store is reordered by the compiler (store order differs)
+// v2: ObjBase : Base + Obj2 with explicit body stores + /EHs-c-
+// FLAGS: /O2 /Gy /EHs-c-
+inline void* operator new(unsigned, void* p) { return p; }
 void* Alloc(unsigned sz, int tag);
 extern int g_glob;
 extern int g_a;
 extern int g_b;
-extern void* vt_Obj;
 struct Base {
-    void Ctor(int g);
-};
-struct Obj {
-    void* vt;
+    virtual ~Base();
     char pad_4[0x44];
-    int f48;
-    int f4c;
+    Base(int g);
+};
+struct Pair {
+    int a;
+    int b;
+    __forceinline Pair() : a(0), b(0) {}
+};
+struct Obj : Base {
+    Pair p;
     int f50;
     int f54;
     int f58;
     int f5c;
+    __forceinline Obj(int g) : Base(g), f5c(0) {
+        p.a = g_a;
+        p.b = g_b;
+        f50 = 0;
+        f58 = 0;
+        f54 = 0x9000040;
+    }
 };
-
 // FUNCTION: 0050c720
 Obj* Create(int tag) {
-    Obj* o = (Obj*)Alloc(0x60, tag);
-    if (o) {
-        ((Base*)o)->Ctor(g_glob);
-        o->vt = (void*)&vt_Obj;
-        o->f48 = 0;
-        o->f4c = 0;
-        o->f5c = 0;
-        o->f48 = g_a;
-        o->f4c = g_b;
-        o->f50 = 0;
-        o->f58 = 0;
-        o->f54 = 0x9000040;
-        return o;
-    }
-    return 0;
+    void* p = Alloc(0x60, tag);
+    return p ? new (p) Obj(g_glob) : 0;
 }

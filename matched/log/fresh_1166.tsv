@@ -1,0 +1,3 @@
+0082c230	51.0	445	yes	/O2 /Gy /EHsc /arch:SSE2	kept main partial (51.0%)
+00976d30	77.1	240	yes	/O2 /Gy /EHsc /arch:SSE2	kept main partial (77.1%, ahead of fresh.tsv 51%)
+00b55790	100.0	49	yes	/O2 /Gy /EHsc /arch:SSE2	MATCH 51.0%->100.0% (49/49B); NonPolyRef base without pad_vt places derived vptr at +0 and refcount at +6
