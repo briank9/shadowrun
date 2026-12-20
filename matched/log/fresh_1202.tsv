@@ -1,0 +1,3 @@
+007f41f0	PARTIAL	44.6%	437B StringPool_Intern; kept main 44.6%
+00b2c3e0	PARTIAL	44.6%	956B Havok Calc_ContactFrameBasis; kept main 44.6%
+00b89e90	MATCH	100.0%	// FLAGS: /O1 /Gy with int return (f_c8 & 2) == 2 emits exact 16B and al/sub/neg/sbb tail (44.4% -> 100.0% MATCH)
