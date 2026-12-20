@@ -1,0 +1,3 @@
+009b4980	PARTIAL	95.8%	kept main 95.8% (tested 8 variants: cache end, flip if, /Ob1, /G7, volatile m_pEnd, ternary, local it)
+00557d40	PARTIAL	95.6%	kept main 95.6% (tested 5 variants: duplicated epilogue, early return, /Ob2, RTM, else branch)
+00be3070	PARTIAL	95.4%	kept main 95.4% (tested 4 variants: /Ob2, /GS-, Havok flags, d sum paren order)
