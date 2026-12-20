@@ -1,0 +1,1 @@
+0062b3e0	97.7	411	21	default	improved from 2.8%: Restored SSE2 movement and grapple transitions. An inline movement-input builder hoists the x87 scale load. A compiler barrier preserves normalized float stores. SSE conversions in projection still differ. 9 standalone and 12 grouped builds. RTM baseline from status.tsv.

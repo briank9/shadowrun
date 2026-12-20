@@ -1,0 +1,1 @@
+0095a9f0	95.1	824	28	default	improved from 61.6%: A by-value getReal with a const reference to its result restores the quaternion reload. Unrolled real-square adds and double cross intermediates improve SSE2 scheduling. Model address operands and the final flag loop differ. 20 grouped and 8 standalone builds.
