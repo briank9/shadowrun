@@ -1,0 +1,1 @@
+00968600	FUN_00968600	PARTIAL	68.0%	10 compiled variants tested (SP1/RTM /GS-, /Ob2, /Oi /Ot all 68.0%; result.Identity() 24.2%, unaligned Mat43 31.9%, inline start 62.8%); kept main
