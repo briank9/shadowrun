@@ -1,0 +1,4 @@
+009c9fe0	Wwise::Mem_FreeAkPoolB	PARTIAL	71.9%	matched/009c9fe0_Wwise_Mem_FreeAkPoolB.cpp	NOFILE -> 71.9% (121/121B exact); AkList::Remove, only AK_Free vs freeList branch order inverted
+009afb50	Wwise::Wrap_CallVf148	MATCH	100.0%	matched/009afb50_Wwise_Wrap_CallVf148.cpp	NOFILE -> 100.0% MATCH (123/123B); COMPILER: 1310 /O2 /Gy virtual v82 + RefObj* ref before a18
+009d3a10	Wwise::Audio_SetClampedPowScale	PARTIAL	22.8%	matched/009d3a10_Wwise_Audio_SetClampedPowScale.cpp	NOFILE -> 22.8% (123B); COMPILER: 1310 /O2 /Gy /arch:SSE2 clamp + pow(2.0, v/1200)
+009a0c40	Wwise::Hash_ForEachCall	PARTIAL	5.6%	matched/009a0c40_Wwise_Hash_ForEachCall.cpp	NOFILE -> 5.6% (124B); COMPILER: 1310 /O2 /Gy 0x1f-bucket walk calling List_AllocNodeForEach
