@@ -1,39 +1,40 @@
-// STATUS: 2.3%
+// STATUS: PARTIAL (25.8%)
 // FUNCTION: 006143b0 ?resize@DualArr@@QAEXH@Z
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /Gy /EHs-c- /MT
 // 006143b0  Havok::hk_006143b0
 // SIZE: 343
 
 extern void* operator new[](unsigned int size, void* tag);
-extern void Mem_FreeOrRelease(void* p, void* tag);
-extern void* g_freeTag;
-extern char g_newTag;
+extern void __stdcall FreePool_466680(void* p, void* tag);
+extern void* g_freeTag_11e86d8;
+extern char g_allocTag_11e86e0[];
 
 struct SubArr {
     int* m_data;
     int m_cap;
 
-    void setCap(int want, int cur) {
+    __forceinline void setCap(int want, int cur) {
         if (want == m_cap) {
             return;
         }
-        if (want < 1) {
-            Mem_FreeOrRelease(m_data, g_freeTag);
-            m_data = 0;
-        } else {
-            int* p = new (&g_newTag) int[want];
+        if (want > 0) {
+            int* p = new (g_allocTag_11e86e0) int[want];
             if (m_data != 0) {
                 int cnt = m_cap;
                 if (cur < m_cap) {
                     cnt = cur;
                 }
                 while (cnt != 0) {
-                    p[cnt - 1] = m_data[cnt - 1];
+                    int v = m_data[cnt - 1];
                     cnt--;
+                    p[cnt] = v;
                 }
-                Mem_FreeOrRelease(m_data, g_freeTag);
+                FreePool_466680(m_data, g_freeTag_11e86d8);
             }
             m_data = p;
+        } else {
+            FreePool_466680(m_data, g_freeTag_11e86d8);
+            m_data = 0;
         }
         m_cap = want;
     }

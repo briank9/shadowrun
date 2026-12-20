@@ -1,0 +1,3 @@
+006143b0	Havok::hk_006143b0	343	25.8	PARTIAL	006143b0_Havok_hk_006143b0.cpp	v1=19.2%(inlined setCap+__stdcall FreePool_466680) v2=25.8%(flipped want>0 branch) v3=20.4%(ternary cnt)
+00a7dcd0	hkSphereTriangleAgent::vf02	341	10.6	PARTIAL	00a7dcd0_hkSphereTriangleAgent_vf02.cpp	v1=0.0%(sym mismatch) v2=10.3%(TlsGetValue+ReadWriteBarrier+rdtsc) v3=10.6%(reordered dot product)
+00a93640	hkFlagCdBodyPairCollector::ctor_dtor	341	21.7	PARTIAL	00a93640_hkFlagCdBodyPairCollector_ctor_dtor.cpp	v1=0.0%(sym mismatch) v2=9.4%(TlsGetValue+ReadWriteBarrier+rdtsc) v3=21.7%(0x14 stride dispatch)
