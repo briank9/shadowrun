@@ -1,4 +1,4 @@
-// STATUS: 70.5% partial
+// STATUS: MATCH (replaced DyconetConnectionIdentifier + status with IdPair a, b; 78/78B)
 namespace Netlib {
 
 struct IdPair {
@@ -27,21 +27,13 @@ struct Header {
   Header(int id) : type(id), enabled(true) {}
 };
 
-struct Moniker : Name {
-  int reserved;
-  virtual void Build();
-};
-struct DyconetConnectionIdentifier : IdPair, Moniker {
-  virtual void Build();
-};
-
 struct DyconetLeaveResponseMessage : Header {
   virtual void Send();
-  DyconetConnectionIdentifier connection;
-  unsigned status;
+  IdPair a;
+  IdPair b;
   DyconetLeaveResponseMessage(int id);
 };
 
 // FUNCTION: 006449f0
-DyconetLeaveResponseMessage::DyconetLeaveResponseMessage(int id) : Header(id), status(0x80000000) {}
+DyconetLeaveResponseMessage::DyconetLeaveResponseMessage(int id) : Header(id) {}
 }

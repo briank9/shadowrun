@@ -1,5 +1,5 @@
-// STATUS: 23.4% spin loop register choice differs (original loads lv into ecx with edi as pointer, edx temp; ours eax) and original has a mov edi,edi loop label
-// FLAGS: /O1 /Gy
+// STATUS: 92.2% /O2 /Gy + volatile RecursionCount + & 0xff mask fixes spin loop and matches 64/64B (only eax/ecx vs ecx/edx swap)
+// FLAGS: /O2 /Gy
 
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* h);
 extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(long* addend, long value);
@@ -9,7 +9,7 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 struct SyncCS {
     void* DebugInfo;
     long LockCount;
-    long RecursionCount;
+    volatile long RecursionCount;
     void* OwningThread;
     void* LockSemaphore;
     unsigned long SpinCount;
@@ -26,12 +26,12 @@ struct SyncObj {
 void SyncObj::Sync_AcquireWithEvent()
 {
     ResetEvent((void*)cs2.LockCount);
-    InterlockedExchangeAdd(&cs2.RecursionCount, 0xffff);
+    InterlockedExchangeAdd((long*)&cs2.RecursionCount, 0xffff);
     EnterCriticalSection(&cs);
     InterlockedIncrement((long*)&cs2);
-    long* rc = &cs2.RecursionCount;
+    volatile long* rc = &cs2.RecursionCount;
     long lv;
     do {
         lv = *rc;
-    } while ((char)((lv >> 8) ^ lv) != 0);
+    } while (((lv >> 8) ^ lv) & 0xff);
 }
