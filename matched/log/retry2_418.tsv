@@ -1,0 +1,1 @@
+00695a60	26.2	2050	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	kept main 26.2%; tested /O2 /Gy /EHsc /arch:SSE2 /MD (26.2%), COMPILER: RTM (26.2%), Enabled()+volatile locals (26.2%)
