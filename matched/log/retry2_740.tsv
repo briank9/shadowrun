@@ -1,0 +1,1 @@
+00a8e0f0	97.4	648	9	/O2 /Gy	9 versions tested (RTM, Havok flags, CreateFunc local, AgentFuncs&, int/uint idx, ternary flip); only ecx/eax on createFunc call differ
