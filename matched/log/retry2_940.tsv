@@ -1,0 +1,4 @@
+addr	variant	score	notes
+00713150	g6_1110_v1	49.9%	reordered g_states/g_infos/g_entries (877/868B)
+00713150	g6_1111_v2	99.3%	COMPILER: RTM on main (868/868B, ties main 99.3%)
+00713150	g6_1112_v3	68.8%	swapped wcscpy_s calls (867/868B)
