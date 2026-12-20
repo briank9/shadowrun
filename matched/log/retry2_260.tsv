@@ -1,0 +1,2 @@
+00a4e2c0	72.9	72.9	skip	tested 3 variants (intrinsic strlen, /O2 /Gy, p - (suffix+1)); stayed at 72.9%
+0066a3f0	72.7	69.7	skip	tested 8 variants; unsigned __int64 arg gave 69.7% (33/33B, below 72.7% in retry2.tsv)
