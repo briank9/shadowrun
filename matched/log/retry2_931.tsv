@@ -1,0 +1,1 @@
+0074c620	App_StartupInit	44.0%	SKIP	3	Main 44.0% tied/kept after 3 variants (v1 39.5% cached rl, v2 22.8% cached now + init t3/t2, v3 44.0% RTM); omitted from outbox.
