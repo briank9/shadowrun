@@ -1,4 +1,5 @@
-// STATUS: 11.6% code identical except the missing /GS frame cookie (orig has shadow copies AND cookie; our char[8] union gives shadows only, frame 4 bytes short, all esp offsets shift)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS
+// STATUS: 22.0% (lifted from 11.6%; volatile int on team 0 branch shifts frame)
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };
@@ -59,10 +60,10 @@ bool Balance::CollectUserStats(int* nA, int* nB, float* sA, float* sB)
             if (team == (int)0x80000000) {
                 r = true;
             } else if (team == 0) {
-                SizeV v; v.i = u->size;
+                volatile int v = u->size;
                 countA++;
-                if (v.i == (int)0x80000000) v.i = 8;
-                sumA += (float)(unsigned)v.i;
+                if (v == (int)0x80000000) v = 8;
+                sumA += (float)(unsigned)v;
             } else if (team == 1) {
                 countB++;
                 SizeV v; v.i = u->size;
