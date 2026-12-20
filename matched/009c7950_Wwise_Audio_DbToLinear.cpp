@@ -1,4 +1,4 @@
-// STATUS: 47.1%
+// STATUS: 47.1% out of reach: original rounds with inline asm (fld x; fsub 0.5; fistp), only matches with __asm
 // FUNCTION: 0x009c7950
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /G7

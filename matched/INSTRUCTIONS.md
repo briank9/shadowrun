@@ -1925,8 +1925,8 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
 - Two stack args (pointer + int) can share ONE wrapper or use one wrapper each; try both (00b4f790). The swap helper 00b35270
   writes the wrapped pointer FIRST: whichever output the original stores to via the stack pointer is the wrapped one.
 - Other fixes found the same day: 00afcd10 only matches with `// COMPILER: RTM` (SP1 turns `mov edx,0x40` into `lea edx,[ecx+0x3f]`);
-  Wwise 009c7950 rounds with inline asm (`__asm { fld x } __asm { fsub kHalf } __asm { fistp i }`; the stores of the parameter
-  back to its stack slot are the giveaway); `stosd` x3 in /O1 code is `memset(&s->arr, 0, 12)` with `/O1 /Oi` (00bb1d11);
+  Wwise 009c7950 is OUT OF REACH: its 100% source needs inline asm (`fld x; fsub 0.5; fistp i`), which we do not use; the
+  giveaway is `fistp` with no `fldcw` plus the parameter stored back to its stack slot; `stosd` x3 in /O1 code is `memset(&s->arr, 0, 12)` with `/O1 /Oi` (00bb1d11);
   a branchy float range test (`test ah,5` / `jp`) wants strict `>` / `<` (00b8d04e). Check the constants with fl.py first:
   00b8d04e used 0.001, the old source said 0.0001.
 - Still open: 00ab4d20 (right body and stack argument, but `this`-like `out` lands in eax instead of ecx).
