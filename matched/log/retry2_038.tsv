@@ -1,0 +1,3 @@
+005e87a0	PARTIAL	53.1%	NOFILE->53.1% (326/326B exact): /O2 /Gy /arch:SSE2 + 8-byte SlotEntry stride (3 versions tested)
+009d7740	PARTIAL	51.1%	NOFILE->51.1% (327B): COMPILER 1310 /O2 /Gy /G6 /arch:SSE + MMX/SSE intrinsics + do-while tail (3 versions tested)
+009d7890	PARTIAL	24.4%	NOFILE->24.4% (328B): COMPILER 1310 /O2 /Ob2 /Gy /G6 /arch:SSE + MMX/SSE intrinsics (3 versions tested)
