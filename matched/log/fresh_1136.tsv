@@ -1,0 +1,3 @@
+00586700	UNCHANGED	56.9%	existing 56.9% partial left unchanged
+00b026b0	UNCHANGED	56.9%	existing 56.9% Havok partial left unchanged
+00b78a5f	IMPROVED	87.8%	/O1 /Gy + direct return matches 49/49B and shared ret 0xc tail (56.9% -> 87.8%, only eax/ecx vs ecx/edx differs)
