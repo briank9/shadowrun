@@ -1,0 +1,3 @@
+00a123b0	17.6	262	yes	/O2 /Gy	NOFILE->17.6% Wwise MXCSR+pow+RoundToInt64 (cl 13.10, 3 compiled variants)
+007b90a0	95.7	277	yes	/O2 /Gy /EHsc /MD	NOFILE->95.7% 277/277B twin of 007b5750 (induction offset differs)
+00a98590	28.6	280	yes	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	NOFILE->28.6% Havok array copy (3 variants tested)
