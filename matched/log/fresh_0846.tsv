@@ -1,0 +1,3 @@
+007ad000	97.2	0	1	/O2 /Gy /EHsc /arch:SSE2	unchanged vs main; skipped further variants this pass
+0048e550	97.1	3	1	default	unchanged vs main; local val copy (97.1%), direct e.obj->f4 (79.4%), if/else order (58.3%)
+007c02b0	100.0	1	1	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH: changed T::pre from int to int[13] to place vector member x at +0x38/+0x3c
