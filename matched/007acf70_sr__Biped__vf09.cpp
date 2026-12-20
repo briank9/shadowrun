@@ -1,33 +1,10 @@
-// STATUS: 64.7% Null check loads the object pointer into edx and tests it instead of comparing the stack slot directly with ebx
-struct S { int d; };
-struct X { char pad_0[0x224]; S s; };
-struct Obj;
-struct HandleEntry { Obj* obj; unsigned tag; };
-extern HandleEntry g_HandleTable[];
-struct Handle { unsigned h; X* Fetch(); };
-namespace sr {
-struct Biped {
-    char pad_0[0x9a8];
-    S s9a8;
-    char pad_9ac[0xf90 - 0x9ac];
-    Handle hnd;
-    S* vf09();
-};
-// FUNCTION: 007acf70
-S* Biped::vf09()
-{
-    Handle* handle = &hnd;
-    volatile HandleEntry* p = &g_HandleTable[handle->h & 0xffff];
-    Obj* obj = p->obj;
-    unsigned tag = p->tag;
-    volatile HandleEntry entry;
-    entry.obj = obj;
-    unsigned h = handle->h;
-    entry.tag = tag;
-    unsigned __int64 a = entry.tag;
-    unsigned __int64 b = h;
-    if (a == b && entry.obj)
-        return &handle->Fetch()->s;
-    return &s9a8;
-}
-}
+// FLAGS: /O2 /Gy /arch:SSE2
+struct HE { void* obj; unsigned tag; };
+extern HE g_HT[];
+template<class T> __forceinline T* Rsv(const unsigned& h0) { volatile HE* q = &g_HT[h0 & 0xffff]; void* o = q->obj; unsigned t = q->tag; volatile HE e; e.obj = o; unsigned hh = h0; e.tag = t; unsigned __int64 a = e.tag; unsigned __int64 b = hh; if (a == b) return (T*)e.obj; return 0; }
+struct Sx { int a; };
+struct Ob { char p[0x224]; Sx s; };
+struct Hn { unsigned h; Ob* G(); };
+struct O { char p[0x9a8]; Sx s; char q[0x5e4]; Hn h; Sx* F(); };
+// FUNCTION: 007acf70 ?F@O@@QAEPAUSx@@XZ
+Sx* O::F() { return Rsv<Ob>(h.h) != 0 ? &h.G()->s : &s; }

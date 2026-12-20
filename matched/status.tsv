@@ -20669,9 +20669,9 @@ matched/00610f30_Havok_Collidable_vf25.cpp	c091adb75773	00610f30	Havok::Collidab
 matched/00610fb0_Havok_Collidable_vf50.cpp	5aff6123836d	00610fb0	Havok::Collidable::vf50	100.0	5
 matched/00610fc0_Collidable_vf01.cpp	46a67a2c069a	00610fc0	Havok::Collidable::vf01	19.3	271
 matched/006110d0_Havok_hk_006110d0.cpp	73f9c88dcaa6	006110d0	Havok::hk_006110d0	28.1	255
-matched/006111d0_Havok_Collidable_vf07.cpp	0947f8564675	006111d0	Havok::Collidable::vf07	29.6	206
+matched/006111d0_Havok_Collidable_vf07.cpp	1426827d2fc5	006111d0	Havok::Collidable::vf07	100.0	206
 matched/006112a0_Havok_Collidable_vf57.cpp	5c7653e7ec09	006112a0	Havok::Collidable::vf57	100.0	150
-matched/00611340_Havok_Collidable_vf4F.cpp	de1105b955a6	00611340	Havok::Collidable::vf4F	54.2	212
+matched/00611340_Havok_Collidable_vf4F.cpp	5519bf968e69	00611340	Havok::Collidable::vf4F	100.0	212
 matched/00611420_Havok__Collidable__vf51.cpp	0c378f5c2635	00611420	Havok::Collidable::vf51	100.0	87
 matched/00611480_Havok__Collidable__vf52.cpp	72bb846ef050	00611480	Havok::Collidable::vf52	100.0	96
 matched/006114e0_Havok_Collidable_vf53.cpp	382041c877e9	006114e0	Havok::Collidable::vf53	100.0	96
@@ -32948,7 +32948,7 @@ matched/007acbc0_FUN_007acbc0.cpp	00f67605269b	007acbc0	FUN_007acbc0	100.0	26
 matched/007acbe0_sr_Biped_vf57.cpp	f6db69ca66bf	007acbe0	sr::Biped::vf57	100.0	710
 matched/007aceb0_Dtor_FreeMember8.cpp	7af209bc2507	007aceb0	Dtor_FreeMember8	100.0	21
 matched/007aced0_Archive_ReportWStringAndRelease.cpp	2d7188003db1	007aced0	Archive_ReportWStringAndRelease	100.0	147
-matched/007acf70_sr__Biped__vf09.cpp	f04fc73d2a0c	007acf70	sr::Biped::vf09	64.7	100
+matched/007acf70_sr__Biped__vf09.cpp	72110d37f90a	007acf70	sr::Biped::vf09	100.0	100
 matched/007acfe0_Wrap_CreateOrderFormIfSet.cpp	9154dd29e203	007acfe0	Wrap_CreateOrderFormIfSet	100.0	20
 matched/007ad000_Ai_ProcessAlertState.cpp	a49a981fd14f	007ad000	Ai_ProcessAlertState	97.2	650
 matched/007ad290_Ai_BeginAction.cpp	9fc2881698a9	007ad290	Ai_BeginAction	100.0	177
@@ -33287,7 +33287,7 @@ matched/007c1330_Obj_ResetPoseAndEuler.cpp	44833c665c5d	007c1330	Obj_ResetPoseAn
 matched/007c1570_sr_FlyGhost_vf00.cpp	4f05efdb3dd8	007c1570	sr::FlyGhost::vf00	69.9	4617
 matched/007c2780_sr_FlyGhost_vf03.cpp	673c554a8995	007c2780	sr::FlyGhost::vf03	100.0	33
 matched/007c27b0_FUN_007c27b0.cpp	ebe7702ea202	007c27b0	FUN_007c27b0	100.0	43
-matched/007c27e0_Obj_SetOwnerFromHandleAndReset.cpp	853dac367a2f	007c27e0	Obj_SetOwnerFromHandleAndReset	61.5	109
+matched/007c27e0_Obj_SetOwnerFromHandleAndReset.cpp	9eb060353b7d	007c27e0	Obj_SetOwnerFromHandleAndReset	100.0	109
 matched/007c2850_FUN_007c2850.cpp	34eca3b6d0f5	007c2850	FUN_007c2850	100.0	22
 matched/007c2870_Gamma_BuildLookupTable.cpp	5774da9626eb	007c2870	Gamma_BuildLookupTable	100.0	260
 matched/007c2980_FUN_007c2980.cpp	7c943d3a03a9	007c2980	FUN_007c2980	100.0	111

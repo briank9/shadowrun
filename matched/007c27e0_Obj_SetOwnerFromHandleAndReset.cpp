@@ -1,36 +1,10 @@
-// STATUS: 61.5% handle-resolve hand attempt, see hr log
-struct Obj {
-  int pad_0;
-  int id;
-};
-struct P { char pad_0[0x60]; unsigned h; };
-struct HandleEntry { Obj* obj; unsigned tag; };
-extern HandleEntry g_HandleTable[];
-
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  unsigned hh = h;
-  volatile HandleEntry e;
-  e.obj = o; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
-}
-
-struct Self {
-  char pad_0[0x80];
-  unsigned h;   // +0x80
-  void Update();
-  void Obj_SetOwnerFromHandleAndReset(P* p);
-};
-
-// FUNCTION: 007c27e0
-void Self::Obj_SetOwnerFromHandleAndReset(P* p)
-{
-  Obj* o = Resolve(&g_HandleTable[p->h & 0xffff], p->h);
-  if (o) h = o->id;
-  else h = 0;
-  Update();
-}
+// FLAGS: /O2 /Gy /arch:SSE2
+struct HE { void* obj; unsigned tag; };
+extern HE g_HT[];
+template<class T> __forceinline T* Rsv(const unsigned& h0) { volatile unsigned& h = (volatile unsigned&)h0; volatile HE* q0 = g_HT; volatile HE* q = q0 + (h & 0xffff); void* o = q->obj; unsigned t = q->tag; unsigned hh = h; volatile HE e; e.obj = o; e.tag = t; unsigned __int64 a = e.tag; unsigned __int64 b = hh; if (a == b) return (T*)e.obj; return 0; }
+struct Ob { int v; unsigned id; };
+struct P { char p[0x60]; unsigned h; };
+struct Hn { unsigned h; __forceinline void S(Ob* const& p) { if (p) h = p->id; else h = 0; } };
+struct O { char p[0x80]; Hn h; void Up(); void F(P* p); };
+// FUNCTION: 007c27e0 ?F@O@@QAEXPAUP@@@Z
+void O::F(P* p) { h.S(Rsv<Ob>(p->h)); Up(); }
