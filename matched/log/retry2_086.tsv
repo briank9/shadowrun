@@ -1,0 +1,3 @@
+00c21f20	2.0	3 versions tested; reconstructed 6x6 block Gauss-Jordan inverse (0 calls, x87 leaf) under Havok /GS-
+00b63610	4.7	3 versions tested; reconstructed recursive Havok handler under /GS-
+00aefae0	2.2	3 versions tested; reconstructed MOPP opcode-byte processor with 1-time init under Havok /GS-

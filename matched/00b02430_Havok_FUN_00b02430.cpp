@@ -1,4 +1,4 @@
-// STATUS: 2.7%
+// STATUS: 4.6% switched to __cdecl free function (3 versions tested)
 // FUNCTION: 00b02430
 // FLAGS: /O2 /Gy
 
@@ -36,7 +36,7 @@ struct Container {
     const Mat4* mA;
     const Mat4* mB;
 
-    void __thiscall Compute(OutStruct* out, const InIdx* idx, const TransformInfo* t);
+    
 };
 
 static inline void TransformPoint(Vec4& out, const Mat4& m, const Vec4& v) {
@@ -62,23 +62,23 @@ static inline void ScaleVec(Vec4& out, const Vec4& v, float s) {
     out.w = v.w * s;
 }
 
-void __thiscall Container::Compute(OutStruct* out, const InIdx* idx, const TransformInfo* t) {
+void __cdecl Compute_00b02430(Container* self, OutStruct* out, const InIdx* idx, const TransformInfo* t) {
     if (t->kind <= 2) {
         int b = idx->b;
         out->id = idx->w;
-        TransformPoint(out->pos, *mB, t->r1);
-        ScaleVec(out->vec, ((const Vec4*)mA)[b], -t->scale);
+        TransformPoint(out->pos, *self->mB, t->r1);
+        ScaleVec(out->vec, ((const Vec4*)self->mA)[b], -t->scale);
         out->vec.w = t->w;
     } else if (t->kind <= 6) {
         int b = idx->b - 4;
         out->id = idx->w;
-        TransformPoint(out->pos, *mA, t->r0);
-        ScaleVec(out->vec, ((const Vec4*)mB)[b], -t->scale);
+        TransformPoint(out->pos, *self->mA, t->r0);
+        ScaleVec(out->vec, ((const Vec4*)self->mB)[b], -t->scale);
         out->vec.w = t->w;
     } else {
         out->id = idx->w;
-        TransformPoint(out->pos, *mA, t->r0);
-        TransformDir(out->vec, *mA, t->r2);
+        TransformPoint(out->pos, *self->mA, t->r0);
+        TransformDir(out->vec, *self->mA, t->r2);
         out->vec.w = t->w;
     }
 }
