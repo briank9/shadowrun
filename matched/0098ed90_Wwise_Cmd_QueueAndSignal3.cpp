@@ -1,7 +1,7 @@
+// STATUS: PARTIAL 67.0%
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
-// FUNCTION: 0098ed90
-// STATUS: 31.2%
+// FLAGS: /O2 /Ob2 /Gy
+// FUNCTION: 0x0098ed90
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 struct Cmd {
     int type;
@@ -12,8 +12,8 @@ struct Cmd {
     int d;
 };
 struct AllocInfo {
-    Cmd* cmd;
-    int size;
+    Cmd* volatile cmd;
+    int volatile size;
     void PollAlloc(int sz);
 };
 struct Queue {
@@ -26,17 +26,18 @@ struct Mgr {
     Queue m_queue;
 };
 extern Mgr* g_mgr;
-void QueueAndSignal3(int a, int b, int c, int d) {
+void __cdecl QueueAndSignal3(int a, int b, int c, int d) {
     AllocInfo ai;
     ai.PollAlloc(0xf8);
-    if (ai.cmd) {
-        ai.cmd->type = 0x1000;
-        ai.cmd->a = a;
-        ai.cmd->b = b;
-        ai.cmd->c = c;
-        ai.cmd->d = d;
+    Cmd* p = ai.cmd;
+    if (p) {
+        p->type = 0x1000;
+        p->a = a;
+        p->b = b;
+        p->c = c;
+        p->d = d;
         Mgr* m = g_mgr;
-        m->m_queue.AdvanceAlloc(ai.cmd, ai.size);
+        m->m_queue.AdvanceAlloc(p, ai.size);
         SetEvent(m->hEvent);
     }
 }

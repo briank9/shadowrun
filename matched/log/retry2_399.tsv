@@ -1,0 +1,3 @@
+0099b100	Wwise::Pool_InitStandardPools	216	PARTIAL	32.4%	0099b100_Wwise_Pool_InitStandardPools.cpp	baseline 32.4% kept on main (3 variants tested 31.9%-32.4%); omitted from outbox
+00bdb0b0	Havok::Table_GetIndexedValue	51	MATCH	100.0%	00bdb0b0_Table_GetIndexedValue.cpp	31.4%->100.0%: Havok flags + _ReadWriteBarrier() after if (idx <= count)
+0098ed90	Wwise::Cmd_QueueAndSignal3	94	PARTIAL	67.0%	0098ed90_Wwise_Cmd_QueueAndSignal3.cpp	31.2%->67.0%: volatile AllocInfo + cached Cmd* p under COMPILER 1310 /O2 /Ob2 /Gy
