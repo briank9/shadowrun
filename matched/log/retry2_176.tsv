@@ -1,0 +1,5 @@
+009c3500	PARTIAL	98.1	cl 13.10: tested 27 variants (add order, sub-struct, inline helpers, flags, unsigned); tied 98.1% (2B edi/ebx swap)
+009c3a20	PARTIAL	98.1	cl 13.10: tested 3 variants (m_base+m_min, m_min+offset+m_base, /Os); tied 98.1% (2B edi/ebx swap)
+009c3ee0	PARTIAL	98.1	cl 13.10: tested 3 variants (m_base+m_min, m_min+offset+m_base, /Os); tied 98.1% (2B edi/ebx swap)
+009c4260	PARTIAL	98.0	cl 13.10: tested 4 variants (add order, local base); tied 98.0% (2B edi/ebx swap)
+009c4340	PARTIAL	98.0	cl 13.10: tested 3 variants (m_base+m_min, m_min+r+m_base, /Os); tied 98.0% (2B edi/ebx swap)

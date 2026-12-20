@@ -1,0 +1,3 @@
+00995a10	PARTIAL	19.3	cl 13.10: tested 12 variants (do-while, /O1, /G5/G6/G7/GB, /Os, /Ox, /Og); tied 19.3% (7B loop-align pad)
+0099c1b0	PARTIAL	27.6	19.2% -> 27.6% (103 vs 116B): /O2 /Gy /Os under cl 13.10 eliminates loop-align pad (uses ebp frame)
+009dae40	MATCH	100.0	19.2% -> 100.0% MATCH (26/26B): swap Target* t = g_target; int f = field_70; before t->Call(f, a) under cl 13.10 /O2 /Gy
