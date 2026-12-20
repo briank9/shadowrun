@@ -1,0 +1,3 @@
+00c08960	PARTIAL	96.8	00c08960_Physics_ApplyConstraintStep.cpp	kept on main at 96.8% (6 operand-swap/flag variants tested)
+00a48e90	PARTIAL	96.7	00a48e90_Skel_ApplyWeightedTransforms.cpp	kept on main at 96.7% (5 operand-swap variants tested)
+00acd760	PARTIAL	96.7	00acd760_Anim_MoveEntryToActive.cpp	kept on main at 96.7% (3 variants tested)
