@@ -1,0 +1,1 @@
+00a52740	Havok::hk_00a52740	PARTIAL	25.5	671	671	4 variants tested (hkVector4 setSub3/setAddMul4/dot3/lengthSquared3, double/float eps); 7.0% -> 25.5%

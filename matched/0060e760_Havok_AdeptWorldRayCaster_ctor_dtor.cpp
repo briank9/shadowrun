@@ -1,18 +1,15 @@
-// STATUS: 3.7% partial
+// STATUS: 5.2% (/O2 /Gy /EHsc /GS /arch:SSE2, aligned A60E_Vec4, virtual A60E_Scope dtor)
 // FUNCTION: 0060e760
-// FLAGS: /O2 /Gy /EHs-c- /arch:SSE2
-struct A60E_Vec4 {
+// FLAGS: /O2 /Gy /EHsc /GS /arch:SSE2
+struct __declspec(align(16)) A60E_Vec4 {
     float x, y, z, w;
 };
-
 struct A60E_Box {
     char pad00[0x70];
     A60E_Vec4 min;
     A60E_Vec4 max;
-
     void __thiscall hk_00ac0bc0(void* p, void* q);
 };
-
 struct A60E_Obj {
     virtual void vf00();
     virtual void vf04();
@@ -23,14 +20,13 @@ struct A60E_Obj {
     A60E_Vec4 v0;
     A60E_Vec4 v1;
 };
-
 struct A60E_Scope {
-    void* vftable;
     char pad04[0x40];
     int a;
     int b;
+    virtual void vf00() {}
     A60E_Scope() : a(0), b(0) {}
-    ~A60E_Scope() {}
+    virtual ~A60E_Scope() {}
 };
 
 bool __stdcall AdeptWorldRayCaster_check(A60E_Obj* obj, A60E_Box* box) {
