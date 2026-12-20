@@ -1,0 +1,3 @@
+005530a0	Track_ComputeKeyframePose	PARTIAL	91.4%	matched/005530a0_Track_ComputeKeyframePose.cpp	Large 1297B function left unmodified on main
+008cd770	FUN_008cd770	PARTIAL	91.4%	matched/008cd770_FUN_008cd770.cpp	Tested /arch:SSE2, /MD, /EHs-c- member-init list; stayed 91.4% or dropped to 14.4%, kept main unmodified
+00911a70	sr::HUDBinding::vf0F	PARTIAL	91.4%	matched/00911a70_sr_HUDBinding_vf0F.cpp	Large 1970B function left unmodified on main

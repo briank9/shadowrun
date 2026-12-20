@@ -1,0 +1,3 @@
+00b7fc20	FUN_00b7fc20	PARTIAL	10.0%	matched/00b7fc20_FUN_00b7fc20.cpp	Custom LTCG register ABI (eax=this, ebx=out); kept main 10.0% unmodified
+00b4f790	Havok::Vec_AppendFillPairs	PARTIAL	9.8%	matched/00b4f790_Vec_AppendFillPairs.cpp	Custom Havok static helper ABI (eax=array, ebx=count); kept main 9.8% unmodified
+00b064b0	Havok::Math_ComputeBlendByMode	PARTIAL	9.5%	matched/00b064b0_Math_ComputeBlendByMode.cpp	Large 1953B Havok blend switch left unmodified on main
