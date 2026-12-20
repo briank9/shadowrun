@@ -1,0 +1,1 @@
+006048d0	gaia::AIMap_NodePath::vf02	24.4%	SKIP	6	Main 24.4% tied/best after 6 rewritten variants testing y*y+x*x+z*z length order and sqrt/double forms (v1 24.4%, v2 18.7%, v3 11.7%, v4 22.8%, v5 16.4%, v6 16.0%); omitted from outbox.
