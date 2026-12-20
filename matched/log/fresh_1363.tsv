@@ -1,0 +1,3 @@
+00405770	PARTIAL	12.3%	unchanged; alloc/bad_alloc/Quad dtor shape too large (253 vs 185B)
+0042f980	PARTIAL	12.3%	unchanged; whole-function ebx/edi swap (r vs id)
+00455450	MATCH	100.0%	12.3% -> 100.0% unsigned __int64 key parameter matches 65/65B

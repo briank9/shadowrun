@@ -1,0 +1,3 @@
+00640490	PARTIAL	48.0%	unchanged after 5 variants (pex, pex2, extra_base, mi, mi2); add ecx,0x264/je/lea form differs
+00820e90	PARTIAL	48.0%	unchanged; sr::State_Panic::vf3B
+00636b90	PARTIAL	47.9%	unchanged after 3 variants (gt, o1, for); regalloc n esi vs eax
