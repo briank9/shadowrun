@@ -1,4 +1,4 @@
-// STATUS: 5.4% partial
+// STATUS: 12.7%
 // FUNCTION: 0x007b59c0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 
@@ -12,37 +12,70 @@ struct Vec4 {
     float x, y, z, w;
 };
 
-struct Mat3 {
-    float m[9];
-    void transformVec(const Vec3* v);
-};
-
 struct Mat34 {
     float m[12];
-};
-
-struct hkMat34 {
-    float m[16];
+    void initFromEuler(const float* euler);
+    Vec3 transform(const Vec3* v) const;
 };
 
 struct SyncLock {
-    char pad[0x130];
+    void enter();
+    void leave();
+};
+
+struct ReadLock {
     void enter();
     void leave();
 };
 
 struct hkWorldProxy {
     char pad00[0x130];
-    SyncLock lock;
-    void readLock();
-    void readUnlock();
-    int rayCast(void* rc, int id);
+    int lockObj;             // 0x130
+    char pad134[0x14];
+    int lockCount;           // 0x148
+    bool rayCast(void* rc, int id);
 };
 
-struct EntityBase {
-    char pad00[0xB4];
-    float pos[3];
-    float getPos(int i) const { return pos[i]; }
+extern hkWorldProxy* g_worldProxy;
+
+struct LockScope {
+    LockScope() { ((SyncLock*)&g_worldProxy->lockObj)->enter(); }
+    ~LockScope() {
+        volatile int c = g_worldProxy->lockCount;
+        (void)(c == 1);
+        ((SyncLock*)&g_worldProxy->lockObj)->leave();
+    }
+};
+
+struct ReadLockScope {
+    ReadLockScope() { ((ReadLock*)&g_worldProxy->lockObj)->enter(); }
+    ~ReadLockScope() { ((ReadLock*)&g_worldProxy->lockObj)->leave(); }
+};
+
+struct EntityInfo {
+    char pad00[0x90];
+    float mat[12];
+};
+
+struct EntityRef {
+    int val;
+    EntityInfo* getInfo();
+};
+
+struct HandleRef {
+    int val;
+    int getId();
+};
+
+struct AnimObj {
+    char pad00[0x1C];
+    float vel[3];
+    void evalVec3(Vec3* out, double t);
+    void evalFloat(float* out, double t);
+};
+
+struct AnimCtrl {
+    void update(void* anim, double t, float dt);
 };
 
 struct HandleEntry {
@@ -56,17 +89,24 @@ struct GlobalTime {
 };
 
 struct hkPhantom {
+    Vec4* getPos();
     void setPos(const Vec4* p);
     void setVel(const Vec4* v);
-    Vec4* getPos();
-    void query(const Vec4* dir, int* outHit, void* collector);
+    void query(const Vec4* dir, void* outHit, void* collector);
+};
+
+struct HitInfo {
+    char pad00[0x08];
+    int state;
+    char pad0C[0x10];
+    Vec4 vec;
 };
 
 struct CharacterController {
-    char pad00[0x48];
+    char pad04[0x44];
     hkPhantom* phantom;      // 0x48
     char pad4C[0x40];
-    void* animCtrl;          // 0x8C
+    AnimCtrl* animCtrl;      // 0x8C
     char pad90[0x1D];
     unsigned char onGround;  // 0xAD
     char padAE[0x02];
@@ -93,18 +133,29 @@ struct Collector {
     int size;
     int cap;
     char storage[0x180];
+    Collector();
     ~Collector();
 };
 
+extern "C" void __cdecl fn_609fd0(Vec4* dst, const Vec3* src);
+extern "C" void __cdecl fn_609fb0(float* dst, const Vec4* src);
+extern HandleEntry g_HandleTable[];
+extern GlobalTime* g_globalTime;
+extern float g_negOne;
+extern float g_one;
+extern double g_minClamp;
+extern double g_maxClamp;
+extern float g_minVal;
+extern float g_maxVal;
+
 struct CharacterActor {
-    char pad00[0x04];
     unsigned short flags;    // 0x04
     char pad06[0x16];
-    int handle1C;            // 0x1C
+    HandleRef handle1C;      // 0x1C
     char pad20[0x40];
-    int obj60;               // 0x60
+    EntityRef obj60;         // 0x60
     char pad64[0x28];
-    void* anim8C;            // 0x8C
+    AnimObj* anim8C;         // 0x8C
     char pad90[0x10];
     unsigned int ownerHandle;// 0xA0
     char padA4[0x314];
@@ -131,8 +182,8 @@ struct CharacterActor {
     char padCFD[0x33];
     float airTime;           // 0xD30
     char padD34[0x278];
-    void* animFAC;           // 0xFAC
-    void* animFB0;           // 0xFB0
+    AnimObj* animFAC;        // 0xFAC
+    AnimObj* animFB0;        // 0xFB0
     int moveModeX;           // 0xFB4
     int moveModeZ;           // 0xFB8
 
@@ -141,152 +192,250 @@ struct CharacterActor {
     virtual float getMaxSpeedFC();
     virtual void vf234();
     virtual void vf240(float dt);
+
+    void fn_959a60(int id, const Vec3* dir);
+    void fn_7b17f0(double t, const float* move);
+    void step_007b59c0(float dt, const float* mat);
 };
 
-extern HandleEntry g_HandleTable[];
-extern GlobalTime* g_globalTime;
-extern hkWorldProxy* g_worldProxy;
-
-namespace Havok {
-    void __cdecl hk_00b59000(void* p, const Vec4* v);
-    void __cdecl Struct_CopyWithZeroTail(void* dst, const float* src);
-    void __cdecl Vec3_Copy(void* dst, const void* src);
-    namespace CharacterPhantomCollector {
-        void __cdecl step_007b59c0(CharacterActor* self, float dt, const float* mat);
-    }
-}
-
-static inline float clampf(float v, float lo, float hi) {
-    if (v < lo) return lo;
-    if (v > hi) return hi;
-    return v;
-}
-
-void Havok::CharacterPhantomCollector::step_007b59c0(CharacterActor* self, float dt, const float* mat) {
-    unsigned int idx = self->ownerHandle & 0xFFFFu;
+void CharacterActor::step_007b59c0(float dt, const float* mat) {
+    unsigned int idx = this->ownerHandle & 0xFFFFu;
+    HandleEntry entry = g_HandleTable[idx];
     CharacterController* ctrl = 0;
-    if (g_HandleTable[idx].handle == self->ownerHandle) {
-        ctrl = (CharacterController*)g_HandleTable[idx].ptr;
+    if ((unsigned __int64)entry.handle == (unsigned __int64)this->ownerHandle) {
+        ctrl = (CharacterController*)entry.ptr;
     }
 
     double t = (double)g_globalTime->ms / 1000.0;
     if (ctrl->isFlagSet()) {
-        g_worldProxy->lock.enter();
-        g_worldProxy->lock.leave();
-        Vec4 pos, vel;
-        pos.x = pos.y = pos.z = pos.w = 0.0f;
-        vel.x = vel.y = vel.z = vel.w = 0.0f;
-        g_worldProxy->lock.enter();
-        ctrl->phantom->setPos(&pos);
-        ctrl->phantom->setVel(&vel);
-        g_worldProxy->lock.leave();
+        {
+            LockScope lock;
+            ctrl->animCtrl->update(this->anim8C, t, dt);
+        }
+
+        EntityInfo* info = this->obj60.getInfo();
         Mat34 m;
-        for (int i = 0; i < 12; ++i) m.m[i] = 0.0f;
-        self->setTransform90(&m);
-        self->vf234();
+        m.m[0] = info->mat[0]; m.m[1] = info->mat[1]; m.m[2] = info->mat[2];
+        m.m[3] = info->mat[3]; m.m[4] = info->mat[4]; m.m[5] = info->mat[5];
+        m.m[6] = info->mat[6]; m.m[7] = info->mat[7]; m.m[8] = info->mat[8];
+        m.m[9] = info->mat[9]; m.m[10] = info->mat[10]; m.m[11] = info->mat[11];
+
+        EntityInfo* info2 = this->obj60.getInfo();
+        Vec3 pos;
+        pos.x = info2->mat[9];
+        pos.y = info2->mat[10];
+        pos.z = info2->mat[11];
+
+        float dx = (float)((double)pos.x - (double)pos.x);
+        float dy = (float)((double)pos.y - (double)pos.y);
+        float dz = (float)((double)pos.z - (double)pos.z);
+        float invDt = (float)(1.0 / (double)dt);
+        Vec3 vel;
+        vel.x = (float)((double)dx * (double)invDt);
+        vel.y = (float)((double)dy * (double)invDt);
+        vel.z = (float)((double)dz * (double)invDt);
+
+        Vec4 vPos, vVel;
+        fn_609fd0(&vPos, &pos);
+        fn_609fd0(&vVel, &vel);
+
+        {
+            LockScope lock;
+            hkPhantom* ph = ctrl->phantom;
+            ph->setPos(&vPos);
+            ph->setVel(&vVel);
+        }
+
+        this->setTransform90(&m);
+        this->vf234();
         return;
     }
 
     ctrl->vfD4();
-    self->vf240(dt);
+
+    Vec3 animPos;
+    this->anim8C->evalVec3(&animPos, t);
+
+    float animX = 0.0f;
+    float animZ = 0.0f;
+    this->animFB0->evalFloat(&animX, t);
+    this->animFAC->evalFloat(&animZ, t);
+
+    int id = this->handle1C.getId();
+    Vec3 dir;
+    dir.x = animX;
+    dir.y = animZ;
+    dir.z = 0.0f;
+    this->fn_959a60(id, &dir);
+
+    Mat34 rot;
+    rot.initFromEuler(this->euler);
+    this->rotOut[0] = rot.m[5];
+    this->rotOut[1] = rot.m[6];
+    this->rotOut[2] = rot.m[7];
+
+    this->vf240(dt);
 
     Mat34 m;
-    for (int i = 0; i < 9; ++i) m.m[i] = mat[i];
-    m.m[9] = m.m[10] = m.m[11] = 0.0f;
-    self->setTransform90(&m);
+    m.m[0] = mat[0]; m.m[1] = mat[1]; m.m[2] = mat[2];
+    m.m[3] = mat[3]; m.m[4] = mat[4]; m.m[5] = mat[5];
+    m.m[6] = mat[6]; m.m[7] = mat[7]; m.m[8] = mat[8];
+    Vec3 off;
+    off.x = 0.0f;
+    off.y = this->heightOff;
+    off.z = 0.0f;
+    Vec3 worldPos = m.transform(&off);
+    m.m[9] = worldPos.x;
+    m.m[10] = worldPos.y;
+    m.m[11] = worldPos.z;
+    this->setTransform90(&m);
 
-    float invDt = 1.0f / dt;
-    self->worldVel[0] = (0.0f - self->worldVel[0]) * invDt;
-    self->worldVel[1] = (0.0f - self->worldVel[1]) * invDt;
-    self->worldVel[2] = (0.0f - self->worldVel[2]) * invDt;
+    EntityInfo* info = this->obj60.getInfo();
+    float dx = (float)((double)worldPos.x - (double)info->mat[9]);
+    float dy = (float)((double)worldPos.y - (double)info->mat[10]);
+    float dz = (float)((double)worldPos.z - (double)info->mat[11]);
+    float invDt = (float)(1.0 / (double)dt);
 
-    self->localVel[0] = self->worldVel[0] * mat[0] + self->worldVel[1] * mat[1] + self->worldVel[2] * mat[2];
-    self->localVel[1] = self->worldVel[0] * mat[3] + self->worldVel[1] * mat[4] + self->worldVel[2] * mat[5];
-    self->localVel[2] = self->worldVel[0] * mat[6] + self->worldVel[1] * mat[7] + self->worldVel[2] * mat[8];
+    Vec3 wv;
+    wv.x = (float)((double)dx * (double)invDt);
+    wv.y = (float)((double)dy * (double)invDt);
+    wv.z = (float)((double)dz * (double)invDt);
+    this->worldVel[0] = wv.x;
+    this->worldVel[1] = wv.y;
+    this->worldVel[2] = wv.z;
 
-    float spd = (float)sqrt(self->localVel[0] * self->localVel[0] + self->localVel[2] * self->localVel[2]);
-    self->speedC5C = spd;
-    self->speed41C = spd;
-    float maxSpd = self->getMaxSpeedFC();
+    float lv0 = (float)((double)wv.x * (double)mat[0] + (double)wv.y * (double)mat[1] + (double)wv.z * (double)mat[2]);
+    float lv1 = (float)((double)wv.x * (double)mat[3] + (double)wv.y * (double)mat[4] + (double)wv.z * (double)mat[5]);
+    float lv2 = (float)((double)wv.x * (double)mat[6] + (double)wv.y * (double)mat[7] + (double)wv.z * (double)mat[8]);
+    this->localVel[0] = lv0;
+    this->localVel[1] = lv1;
+    this->localVel[2] = lv2;
 
-    float move[3] = { 0.0f, 0.0f, 0.0f };
-    switch (self->moveModeX) {
+    float spd = (float)sqrt((double)(float)((double)lv0 * (double)lv0 + (double)lv2 * (double)lv2));
+    this->speedC5C = spd;
+    this->speed41C = spd;
+    float maxSpd = this->getMaxSpeedFC();
+
+    float av0 = this->anim8C->vel[0];
+    float av1 = this->anim8C->vel[1];
+    float av2 = this->anim8C->vel[2];
+    float projX = (float)((double)av0 * (double)mat[0] + (double)av1 * (double)mat[1] + (double)av2 * (double)mat[2]);
+    float projZ = (float)((double)av0 * (double)mat[6] + (double)av1 * (double)mat[7] + (double)av2 * (double)mat[8]);
+
+    float move[3];
+    switch (this->moveModeX) {
         case 0: move[0] = 0.0f; break;
-        case 1: move[0] = 1.0f; break;
-        case 2: move[0] = -1.0f; break;
-        case 3: move[0] = 0.1f / maxSpd; break;
+        case 1: move[0] = g_one; break;
+        case 2: move[0] = g_negOne; break;
+        case 3:
+            if (projX < 0.0f) {
+                if ((double)projX > g_minClamp) projX = g_minVal;
+            } else {
+                if ((double)projX < g_maxClamp) projX = g_maxVal;
+            }
+            move[0] = (float)((double)projX / (double)maxSpd);
+            break;
         default: break;
     }
-    switch (self->moveModeZ) {
+
+    switch (this->moveModeZ) {
         case 0: move[2] = 0.0f; break;
-        case 1: move[2] = 1.0f; break;
-        case 2: move[2] = -1.0f; break;
-        case 3: move[2] = 0.1f / maxSpd; break;
+        case 1: move[2] = g_one; break;
+        case 2: move[2] = g_negOne; break;
+        case 3:
+            if (projZ < 0.0f) {
+                if ((double)projZ > g_minClamp) projZ = g_minVal;
+            } else {
+                if ((double)projZ < g_maxClamp) projZ = g_maxVal;
+            }
+            move[2] = (float)((double)projZ / (double)maxSpd);
+            break;
         default: break;
     }
-    move[0] = clampf(move[0], -1.0f, 1.0f);
-    move[2] = clampf(move[2], -1.0f, 1.0f);
 
-    Vec4 curPos;
-    g_worldProxy->lock.enter();
-    curPos = *ctrl->phantom->getPos();
-    g_worldProxy->lock.leave();
+    move[1] = 0.0f;
+    if (move[0] < g_negOne) move[0] = g_negOne;
+    else if (move[0] > g_one) move[0] = g_one;
+    if (move[2] < g_negOne) move[2] = g_negOne;
+    else if (move[2] > g_one) move[2] = g_one;
 
-    Vec4 down = { 0.0f, -1.0f, 0.0f, 0.0f };
+    this->fn_7b17f0(t, move);
+
+    Vec4 vPos, vVel, curPos;
+    fn_609fd0(&vPos, &worldPos);
+    fn_609fd0(&vVel, &wv);
+    {
+        LockScope lock;
+        hkPhantom* ph = ctrl->phantom;
+        curPos = *ph->getPos();
+        ph->setPos(&vPos);
+        ph->setVel(&vVel);
+    }
+
+    static Vec3 s_down = { 0.0f, -1.0f, 0.0f };
+    Vec4 vDown;
+    fn_609fd0(&vDown, &s_down);
+
     Collector col;
-    int hitState = 0;
-    g_worldProxy->readLock();
-    ctrl->phantom->query(&down, &hitState, &col);
-    g_worldProxy->readUnlock();
+    HitInfo hitInfo;
+    {
+        ReadLockScope rlock;
+        ctrl->phantom->query(&vDown, &hitInfo, &col);
+    }
+    fn_609fb0(ctrl->lastPos, &hitInfo.vec);
 
-    if (!self->grounded) {
-        if (hitState == 2) {
-            self->grounded = 1;
+    if (!this->grounded) {
+        if (hitInfo.state == 2) {
+            this->grounded = 1;
             ctrl->onGround = 1;
         } else {
-            Vec4 a = curPos, b = curPos;
-            a.y -= 0.5f;
-            b.y += 0.7f;
-            ClosestHitCollector chc(5, (short)self->flags, &a, &b);
-            g_worldProxy->readLock();
-            if (g_worldProxy->rayCast(&chc, ctrl->worldId)) {
-                ctrl->onGround = 1;
-                self->grounded = 1;
-            } else {
-                self->airTime += dt;
-                self->grounded = 0;
-                ctrl->onGround = 0;
+            Vec4 a = curPos;
+            Vec4 b = curPos;
+            a.y = (float)((double)curPos.y - 0.5);
+            b.y = (float)((double)curPos.y + 0.7);
+            ClosestHitCollector chc(5, (short)this->flags, &a, &b);
+            {
+                ReadLockScope rlock;
+                if (g_worldProxy->rayCast(&chc, ctrl->worldId)) {
+                    ctrl->onGround = 1;
+                    this->grounded = 1;
+                } else {
+                    this->airTime = (float)((double)this->airTime + (double)dt);
+                    this->grounded = 0;
+                    ctrl->onGround = 0;
+                }
             }
-            g_worldProxy->readUnlock();
         }
     } else {
-        Vec4 a = curPos, b = curPos;
-        a.y -= 0.5f;
-        b.y += 0.7f;
-        ClosestHitCollector chc(5, (short)self->flags, &a, &b);
-        g_worldProxy->readLock();
-        if (hitState == 2 || g_worldProxy->rayCast(&chc, ctrl->worldId)) {
-            ctrl->onGround = 1;
-            self->grounded = 1;
-        } else {
-            self->airTime = 0.0f;
-            self->grounded = 0;
-            ctrl->onGround = 0;
+        Vec4 a = curPos;
+        Vec4 b = curPos;
+        a.y = (float)((double)curPos.y - 0.5);
+        b.y = (float)((double)curPos.y + 0.7);
+        ClosestHitCollector chc(5, (short)this->flags, &a, &b);
+        {
+            ReadLockScope rlock;
+            if (hitInfo.state == 2 || g_worldProxy->rayCast(&chc, ctrl->worldId)) {
+                ctrl->onGround = 1;
+                this->grounded = 1;
+            } else {
+                this->airTime = 0.0f;
+                this->grounded = 0;
+                ctrl->onGround = 0;
+            }
         }
-        g_worldProxy->readUnlock();
     }
 
     if (ctrl->isFlagSet()) {
-        self->grounded = 1;
+        this->grounded = 1;
     }
-    if (self->flag8E8 && self->flag8E9) {
+    if (this->flag8E8 && this->flag8E9) {
         ctrl->onGround = 1;
-        self->grounded = 1;
+        this->grounded = 1;
     }
-    if (self->flagCF0) {
-        self->grounded = 1;
+    if (this->flagCF0) {
+        this->grounded = 1;
         ctrl->onGround = 1;
     }
-    (void)t;
-    self->vf234();
+
+    this->vf234();
 }
