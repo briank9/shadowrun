@@ -1,0 +1,2 @@
+00be5c00	NOCHANGE	98.0%	3 compiled versions: axis*offset order (53.2%), drop J_ (67.4%), RTM (98.0%); main 98.0% still best
+00746200	NOCHANGE	99.3%	3 compiled versions: String dtor local p (31.1%), Str2 char* p=s-4 (99.3%), RTM (99.3%); main 99.3% still best

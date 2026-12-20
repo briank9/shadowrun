@@ -1,0 +1,3 @@
+008b2900	NOCHANGE	98.0%	3 compiled versions: volatile tmp (98.0%), /Ob2 (98.0%), RTM (98.0%); main 98.0% still best
+00a7df90	NOCHANGE	98.8%	3 compiled versions: swap y*b.y+x*a.y (98.6%), const double by (98.6%), float x*a.y+y*b.y (98.6%); main 98.8% still best
+00b7e991	NOCHANGE	81.4%	3 compiled versions: &props[j] (78.7%), count<=0 + val==0 (24.4%), RTM (81.4%); main 81.4% still best

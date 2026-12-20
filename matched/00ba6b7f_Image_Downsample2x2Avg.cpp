@@ -1,4 +1,5 @@
-// STATUS: 42.3% structure/consts right; ours CSEs (x>>2) per sample and picks other dead-param slots (volatile a..d fixes slots, 39.6%); dv not kept on FP stack
+// STATUS: 50.6% COMPILER: RTM lifts 42.3% -> 50.6% under /O1 /Oy- /Gy; remaining diffs are CSE of (x>>2) and FP stack dv placement
+// COMPILER: RTM
 // FLAGS: /O1 /Oy- /Gy
 // Image_Downsample2x2Avg: fills a w x h 32-bit image by averaging four bilinear-free point samples
 // (u,v), (u+du,v), (u+du,v+dv), (u,v+dv) of a source grid, per 8-bit channel.

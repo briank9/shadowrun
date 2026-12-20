@@ -1,0 +1,3 @@
+006ff620	NOCHANGE	84.8%	3 compiled versions: manual lock/unlock (8.5%), init-list ctor (84.8%), RTM (84.8%); main 84.8% still best
+00ba6b7f	PARTIAL	50.6%	5 compiled versions: 42.3% -> 50.6% with COMPILER: RTM (/O1 /Oy- /Gy); per-channel/abcd order also 50.6% under RTM
+0048ae10	NOCHANGE	95.8%	3 compiled versions: drop c local (73.1%), drop J_ (95.2%), RTM (95.8%); main 95.8% still best
