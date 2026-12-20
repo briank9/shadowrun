@@ -1,0 +1,1 @@
+009506d0	93.1	706	5	/O2 /Gy /EHsc /arch:SSE2 /MD	706/706B; tested 5 variants (RTM, QueueOne, local ptr, named bad_alloc, derived operator new); frame 8B short from shared bad_alloc slot
