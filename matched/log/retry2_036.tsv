@@ -1,0 +1,3 @@
+00970af0	PARTIAL	14.9%	NOFILE->14.9% (302B): alloc float[count], map lookup by Str, clamp [0,1]; /EHs-c- removes EH prolog (6 versions tested: a/b/c/d/e/f)
+00b344a0	PARTIAL	35.5%	NOFILE->35.5% (302B): half-edge mesh validator storing hkBool ret between loops (3 versions tested: a/b/c)
+00aa16d0	PARTIAL	64.6%	NOFILE->64.6% (304B): hkBool ctor hidden out-param + Finder size 8 + hkArray<short> inverse map (5 versions tested: a/b/c/d/e)
