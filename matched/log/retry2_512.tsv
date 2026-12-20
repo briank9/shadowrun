@@ -1,0 +1,4 @@
+00a99a10	25.7	20	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	new partial (NOFILE); orig uses LTCG eax arg
+00ac3dc0	76.6	15	1	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	new partial (NOFILE); all 64B instructions match, only LTCG eax arg vs [esp+4] differs
+00acc470	76.6	15	1	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	new partial (NOFILE); identical twin of 00ac3dc0
+00a96cd0	24.2	25	6	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	new partial (NOFILE); 6 variants tested; orig uses LTCG esi/edi for 0xa96c10
