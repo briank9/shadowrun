@@ -1,4 +1,5 @@
-// STATUS: 82.2% only the early load of b.x (movss xmm4,[ecx+0x20] hoisted before the index math) differs; all expression/helper/loop/array shapes give the same code
+// STATUS: 82.2% baseline verified (b.x load scheduling)
+// FUNCTION: 0060bed0
 struct Vec4 { float x, y, z, w; };
 void Vec3_Copy(float* a, const float* b);
 struct Entry { char pad_0[0x10]; float t; char pad_14[0x60 - 0x14]; };

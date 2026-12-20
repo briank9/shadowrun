@@ -1,4 +1,5 @@
-// STATUS: 35.5% register roles: original keeps 3c in esi (push esi), ours in edx; volatile/join/order variants tried, no change
+// STATUS: 35.5% baseline verified (2 variants tested: 35.5%)
+// FUNCTION: 00ad30e0
 struct Acc {
   char pad[4];
   unsigned char c;

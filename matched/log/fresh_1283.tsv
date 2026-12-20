@@ -1,0 +1,3 @@
+008ced00	sr_Device_vf37	PARTIAL	27.7%	008ced00_sr_Device_vf37.cpp	baseline verified; /O1 /Gy variant scored 8.1%
+00a8d990	Havok_FUN_00a8d990	PARTIAL	28.7%	00a8d990_Havok_FUN_00a8d990.cpp	improved from 27.5% to 28.7%; 3 variants tested
+00afcd10	Havok_FUN_00afcd10	PARTIAL	27.5%	00afcd10_Havok_FUN_00afcd10.cpp	baseline verified; 3 variants (6.6-24.6%) did not beat 27.5%

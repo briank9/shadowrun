@@ -1,4 +1,5 @@
-// STATUS: 006b1500 35.4% partial: base ctor call ok, zero-fill of +0xc..+0x1b and out-of-line base ctor order still differ
+// STATUS: 35.4% baseline verified (7 variants tested: 8.8-32.6%)
+// FUNCTION: 006b1500
 #pragma intrinsic(memset)
 void* memset(void*, int, unsigned int);
 inline void* operator new(unsigned int, void* p) throw() { return p; }
