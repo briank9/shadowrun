@@ -1,0 +1,3 @@
+00991ed0	92.5	PARTIAL	kept on main at 92.5%; tested /O2 /Ob1 /Gy (92.5%), /O1 /Gy (14.9%), RTM (92.5%)
+009e0ad0	100.0	MATCH	009e0ad0_Wwise_FUN_009e0ad0.cpp; 90/90B MATCH (92.2%->100.0% replacing extern float globals with literals 1.0f/0.5f)
+009b7d40	91.9	PARTIAL	kept on main at 91.9%; tested do-while/for/swap_cb/Ob1 (all 91.9%)
