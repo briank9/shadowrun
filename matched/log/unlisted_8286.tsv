@@ -1,0 +1,3 @@
+00ad55a0	97.1	900	6	/O2 /Gy	hkSweptTransformUtil::_clipVelocities; x87 fld st0/fmul [mem] form in mul4 differs, 160 variants canonicalised
+00b78af9	100.0	300	1	/O1 /Gy /Gz	XUI gradient prop table (Radial/NumStops/StopColor/StopPos), sister 00b78615
+00bd0fc0	100.0	480	2	default	D3D cube texture from vertical-cross texture (GetCubeMapSurface/GetSurfaceLevel, flip -Z, D3DXLoadSurfaceFromSurface x6); one surface ptr reused
