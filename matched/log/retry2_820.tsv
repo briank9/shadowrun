@@ -1,0 +1,3 @@
+004cadd0	MATCH	100.0%	/O2 /Gy /EHsc /arch:SSE2 int idx=2 if/else-if matched 50B
+005059f0	UNCHANGED	24.5%	6 variants scored 12.0%-22.0%; main uses different copy loop
+0068f7c0	MATCH	100.0%	/O2 /Gy /EHsc /arch:SSE2 __declspec(novtable) B40 matched 52B
