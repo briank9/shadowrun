@@ -1,0 +1,3 @@
+005dc230	Layout_TryPlaceItem	PARTIAL	71.5%	3 compiled variants tested (/GS- 71.5%, /Ob2 71.5%, /Oi /Ot 71.5%); kept main
+004d1ef0	Vec_ResizeElements34	PARTIAL	36.4%	3 compiled variants tested (/GS- 36.4%, /Ob2 36.4%, /Oi /Ot 36.4%); kept main
+00912640	sr::HUDBinding::vf0E	MATCH	100.0%	9 compiled variants tested; if (!flag_0c && on) ... else if (flag_0c && !on) ... hit exact 322/322B MATCH
