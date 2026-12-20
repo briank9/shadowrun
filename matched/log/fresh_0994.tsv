@@ -1,0 +1,3 @@
+008ce490	sr::Device::vf2C	PARTIAL	81.4%	matched/008ce490_sr_Device_vf2C.cpp	Large 1658B function left unmodified on main
+00b7e991	Anim_SelectKeyframeByTime	PARTIAL	81.4%	matched/00b7e991_Anim_SelectKeyframeByTime.cpp	541B function left unmodified on main
+00800240	FUN_00800240	PARTIAL	81.3%	matched/00800240_FUN_00800240.cpp	Tested derived Obj54:Base, member-init list, Mid hierarchy with /arch:SSE2; dropped to 15.9%-18.7%, kept main 81.3% unmodified
