@@ -1,0 +1,5 @@
+009b5000	Wwise::Pool_FreeListReset	PARTIAL	62.2%	matched/009b5000_Wwise_Pool_FreeListReset.cpp	COMPILER 1310; tested fresh AkList2::RemoveAll (<=13.4%); left unmodified on main at 62.2%
+00614f80	Wrap_CallVirt44AfterInit	PARTIAL	61.5%	matched/00614f80_Wrap_CallVirt44AfterInit.cpp	Tested sub.v17() variants (<=57.7%); left unmodified on main at 61.5%
+00614fa0	Wrap_FlushVtbl48	PARTIAL	61.5%	matched/00614fa0_Wrap_FlushVtbl48.cpp	Same family as 00614f80; left unmodified on main at 61.5%
+00614fc0	Class_ForwardVCall4c	PARTIAL	61.5%	matched/00614fc0_Class_ForwardVCall4c.cpp	Same family as 00614f80; left unmodified on main at 61.5%
+00614fe0	Obj_UpdateViaHelper	PARTIAL	61.5%	matched/00614fe0_Obj_UpdateViaHelper.cpp	Same family as 00614f80; left unmodified on main at 61.5%
