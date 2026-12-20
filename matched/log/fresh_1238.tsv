@@ -1,0 +1,3 @@
+00641860	36.9	30	20	default	kept main 36.9%; tested 20 variants (nested if, Port&, IsReady, GetPort, volatile, __fastcall, /O1, /Oy-, /Ob2, /GS-, cl 13.10 16.4%) - compiler still emits mov eax, ecx
+0072cde0	36.9	25	10	default	kept main 36.9%; tested typed virtual IsRunning, gs load placement, Svc* local, combined if, /EHsc /arch:SSE2 /MD - edx/eax swap persists
+00b2b8c0	36.7	10	1	/O2 /Gy /EHs-c-	kept main 36.7%; tested /O2 /Gy /EHs-c- (36.7%)

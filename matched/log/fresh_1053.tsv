@@ -1,0 +1,2 @@
+00654690	72.6	15	2	/O2 /Gy /EHsc /arch:SSE2 /MD	kept main 72.6%; tested 65_v1 (72.6%), early return false 65_v2 (34.0%)
+0078a5d0	72.6	15	4	default	kept main 72.6%; tested Vec2 op+ flip (72.6%), default Color copy (21.3%), no temp[4] (27.9%), delta=offset (24.8%)

@@ -1,0 +1,3 @@
+006320c0	83.5	10	1	/O2 /Gy /EHsc /arch:SSE2 /MD	kept main 83.5%; tested 63_v1 (83.5%)
+00bf5220	83.5	25	8	/O2 /Gy	kept main 83.5%; tested add4 operand flips/alternations, setZero4, x/y/z/w fields, /EHs-c-, explicit copy, copy ctor (max 83.5%)
+008f1410	83.4	10	1	/O2 /Gy /arch:SSE2 /fp:fast	kept main 83.4%; tested 8f_v1 (7.2%)
