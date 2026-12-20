@@ -1,48 +1,48 @@
-// STATUS: 13.9% partial
+// FLAGS: /O2 /Gy /G6
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
-struct Node {
-    Node* next;
+// FUNCTION: 0x009b0b00
+// STATUS: MATCH
+struct PNode {
+    PNode* next;
     int key;
-    int val[3];
-};
-struct List {
-    Node* m_head;
-    Node* m_tail;
-    Node* m_free;
-    int m_count;
-    char AllocNode();
-    int* Find(int key) {
-        for (Node* p = m_head; p; p = p->next) {
-            if (p->key == key) return p->val;
-        }
-        return 0;
-    }
-    int* AddLast() {
-        if (!AllocNode()) return 0;
-        if (!m_tail) {
-            m_head = m_free;
-        } else {
-            m_tail->next = m_free;
-        }
-        Node* n = m_free;
-        m_tail = n;
-        m_free = n->next;
-        n->next = 0;
-        ++m_count;
-        return &m_tail->key;
-    }
-    int* Pool_FindOrAllocByKey(int key);
+    int val;
 };
 
-// FUNCTION: 009b0b00
-int* List::Pool_FindOrAllocByKey(int key) {
-    int* v = Find(key);
-    if (!v) {
-        int* k = AddLast();
-        if (!k) return 0;
-        *k = key;
-        return k + 1;
+struct PoolList {
+    PNode* m_head;
+    PNode* m_tail;
+    PNode* m_free;
+    int m_count;
+    bool EnsureFree();
+    int* FindOrAlloc(int key);
+};
+
+int* PoolList::FindOrAlloc(int key) {
+    PNode* n = m_head;
+    while (n) {
+        if (n->key == key) {
+            break;
+        }
+        n = n->next;
     }
-    return v;
+    int* found = n ? &n->val : 0;
+    if (!found) {
+        if (EnsureFree()) {
+            if (!m_tail) {
+                m_head = m_free;
+            } else {
+                m_tail->next = m_free;
+            }
+            m_tail = m_free;
+            m_free = m_free->next;
+            m_tail->next = 0;
+            m_count++;
+            int* p = &m_tail->key;
+            if (p) {
+                *p = key;
+                return p + 1;
+            }
+        }
+    }
+    return found;
 }
