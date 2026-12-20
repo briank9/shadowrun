@@ -1,14 +1,14 @@
-// STATUS: 62.7% (51/51 bytes) agent=g7 - exact size; eax/ecx swapped on first/dst
-// FUNCTION: 0x005b1100
-struct Elem_5b1100 {
-    float a, b, c;
-    int d;
+// STATUS: MATCH twin of 005add60
+// FLAGS: /O2 /Gy
+// ported from the copy-loop sisters (008a5c20 / 0079df20): forward copy, memberwise operator=, returns _Dest
+struct Rec {
+  float a, b, c; int d;
+  Rec& operator=(const Rec& o) { a = o.a; b = o.b; c = o.c; d = o.d; return *this; }
 };
-void Copy_Stride16Range(Elem_5b1100* first, Elem_5b1100* last, Elem_5b1100* dst) {
-    for (; first != last; ++first, ++dst) {
-        dst->a = first->a;
-        dst->b = first->b;
-        dst->c = first->c;
-        dst->d = first->d;
-    }
+
+// FUNCTION: 005b1100
+Rec* Copy_Stride16Range(Rec* _First, Rec* _Last, Rec* _Dest) {
+  for (; _First != _Last; ++_Dest, ++_First)
+    *_Dest = *_First;
+  return _Dest;
 }

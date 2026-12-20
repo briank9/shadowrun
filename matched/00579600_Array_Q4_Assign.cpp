@@ -1,40 +1,28 @@
-// FUNCTION: 0x00579600
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-extern void* g_heap; // 0x011e86d8
-extern void* g_allocCtx; // 0x011e86e0
-extern void __stdcall FreeMem(void* p, void* heap); // 0x466680
-extern void* __cdecl operator new[](unsigned int size, void* ctx); // 0x4010e1
-extern void __cdecl operator delete[](void* p, void* ctx);
-
-struct Q4 {
-    double a;
-    double b;
-    Q4(); // 0x578890
+// STATUS: MATCH twin of 00514d60
+struct AllocDesc { int x; };
+extern AllocDesc g_allocDesc;
+extern void* g_heap;
+void* operator new[](unsigned int bytes, AllocDesc& d);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+struct E16 { __int64 a, b; E16(); };
+struct Arr16 {
+    E16* data;
+    int capacity;
+    void SetN(const E16* src, int n);
 };
-
-struct ArrayQ4 {
-    Q4* m_data;
-    int m_count;
-    void Assign(const Q4* src, int count);
-};
-
-void ArrayQ4::Assign(const Q4* src, int count) {
-    if (count != m_count) {
-        if (count > 0) {
-            if (m_data) {
-                FreeMem(m_data, g_heap);
-            }
-            m_count = count;
-            Q4* p = new (g_allocCtx) Q4[count];
-            m_data = p;
+// FUNCTION: 00579600
+void Arr16::SetN(const E16* src, int n) {
+    if (n != capacity) {
+        if (n > 0) {
+            if (data) Mem_FreeOrRelease(data, g_heap);
+            capacity = n;
+            data = new (g_allocDesc) E16[n];
         } else {
-            FreeMem(m_data, g_heap);
-            m_data = 0;
+            Mem_FreeOrRelease(data, g_heap);
+            data = 0;
         }
     }
-    for (int i = 0; i < m_count; ++i) {
-        m_data[i].a = src[i].a;
-        m_data[i].b = src[i].b;
+    for (int i = 0; i < capacity; ++i) {
+        data[i] = src[i];
     }
 }

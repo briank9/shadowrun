@@ -1,27 +1,22 @@
-// FUNCTION: 0x00499970
-// STATUS: PARTIAL (6.8%)
-extern void* g_alloc;
-extern void* __stdcall AllocMem(unsigned int size, void* alloc);
-extern void* g_badAllocVtbl;
-struct BadAlloc {
-    void* vtbl;
-    char pad[8];
-    BadAlloc(const char** msg, int flag);
-};
-struct Node {
-    void Init(void* a, void* b, void* c, void* d);
-};
-extern const char* g_badAllocMsg;
-extern "C" void __stdcall RaiseBadAlloc(void* p, void* info);
-extern void* g_badAllocTI;
+// STATUS: MATCH (from twin 0085c4d0)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#include <new>
+extern void* g_heap2;
+extern void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);
 
-void* FUN_00499970(void* a, void* b, void* c, void* d) {
-    Node* mem = (Node*)AllocMem(0x30, g_alloc);
-    if (!mem) {
-        BadAlloc e(&g_badAllocMsg, 1);
-        e.vtbl = &g_badAllocVtbl;
-        RaiseBadAlloc(&e, &g_badAllocTI);
+struct BigObj {
+    char data[0x30];
+    BigObj(int, int, int, int) throw();
+    static void* operator new(unsigned size) {
+        void* p = Mem_AllocWithTlsHeap(size, g_heap2);
+        if (!p)
+            throw std::bad_alloc();
+        return p;
     }
-    mem->Init(a, b, c, d);
-    return mem;
+    static void operator delete(void*);
+};
+
+// FUNCTION: 00499970
+BigObj* createBig(int a, int b, int c, int d) {
+    return new BigObj(a, b, c, d);
 }

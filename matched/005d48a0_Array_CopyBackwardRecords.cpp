@@ -1,12 +1,23 @@
-// STATUS: 0.0% initial candidate
-// FLAGS: /O2 /Gy
-struct Rec16 {
-    float a, b, c;
-    int d;
+// STATUS: MATCH twin of 005ad940
+// FLAGS: /O2 /Gy /EHsc
+struct Ent16 {
+  float a;
+  float b;
+  float c;
+  unsigned int d;
 };
+
 // FUNCTION: 005d48a0
-extern "C" void __cdecl Array_CopyBackwardRecords(const Rec16* first, const Rec16* last, Rec16* dst) {
-    while (first != last) {
-        *--dst = *--last;
-    }
+Ent16* Array_CopyBackwardRecords(Ent16* first, Ent16* last, Ent16* out) {
+  if (first != last) {
+    do {
+      last = last - 1;
+      out = out - 1;
+      out->a = last->a;
+      out->b = last->b;
+      out->c = last->c;
+      out->d = last->d;
+    } while (last != first);
+  }
+    return out;
 }

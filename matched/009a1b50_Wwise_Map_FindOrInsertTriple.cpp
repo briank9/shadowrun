@@ -1,40 +1,48 @@
-// STATUS: 30.4%
+// STATUS: MATCH twin of 009cb4f0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-struct Triple { int key; int a; int b; };
-struct Map {
-    int f0;
-    Triple* begin;
-    Triple* end;
-    Triple* Alloc();
-    // FUNCTION: 009a1b50
-    int* FindOrInsert(int key, int a, int b);
+
+struct Val8 {
+    int v1;
+    int v2;
 };
-int* Map::FindOrInsert(int key, int a, int b) {
-    Triple* p = begin;
-    Triple* e = end;
-    int* val = 0;
-    if (p != e) {
-        do {
-            if (p->key == key) break;
-            ++p;
-        } while (p != e);
-        _ReadWriteBarrier();
-        if (p != e) {
-            val = &p->a;
+
+struct Pair12 {
+    int key;
+    Val8 val;
+};
+
+struct Map12 {
+    int m_uReserved;
+    Pair12* m_pItems;
+    Pair12* m_pEnd;
+
+    Pair12* AddLast();
+    Val8* Exists(int key) {
+        Pair12* it = m_pItems;
+        while (it != m_pEnd) {
+            if (it->key == key)
+                break;
+            ++it;
+        }
+        return (it != m_pEnd) ? &it->val : 0;
+    }
+
+    Val8* Set(int key, Val8 val);
+};
+
+// FUNCTION: 009a1b50
+Val8* Map12::Set(int key, Val8 val) {
+    Val8* p = Exists(key);
+    if (p) {
+        *p = val;
+    } else {
+        Pair12* pItem = AddLast();
+        if (pItem) {
+            pItem->key = key;
+            pItem->val = val;
+            p = &pItem->val;
         }
     }
-    if (val != 0) {
-        val[0] = a;
-        val[1] = b;
-        return val;
-    }
-    Triple* n = Alloc();
-    if (n == 0) return 0;
-    n->key = key;
-    n->a = a;
-    n->b = b;
-    return &n->a;
+    return p;
 }

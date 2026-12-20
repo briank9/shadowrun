@@ -1,20 +1,28 @@
-// STATUS: 005d4f50 attempt 1
-struct Tri5d4f50 { unsigned char b; int x; int y; };
-int __stdcall Fn5d4320(int a, int b, int c, int d, int e, int f);
-struct O5d4f50 {
-  int f0;
-  int f4;
-  int f8;
-  int fc;
-  float f10;
-  void Fn();
-};
-// FUNCTION: 005d4f50
-void O5d4f50::Fn() {
-  if (f4 != f8) {
-    Tri5d4f50 t;
-    t.b = 0;
-    f8 = Fn5d4320(f8, f8, f4, t.b, t.x, t.y);
-  }
-  f10 = 0.0f;
-}
+// STATUS: 81.4% copied from near-twin 00954aa0, which matches
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern void* DAT_011e86d8;
+struct E { int a[6]; };
+template<> inline void std::allocator<E>::deallocate(E* p, size_t) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+typedef std::vector<E> M;
+
+
+void U1(M& v, M::iterator w, unsigned int n, const E& r) { v.insert(w, n, r); }
+typedef M::iterator (M::*PF1)(M::iterator, const E&); PF1 U2() { return &M::insert; }
+typedef void (M::*PF2)(unsigned int); PF2 U3() { return &M::reserve; }
+typedef void (M::*PF3)(unsigned int, E); PF3 U4() { return &M::resize; }
+typedef void (M::*PF4)(const E&); PF4 U5() { return &M::push_back; }
+void U6(M& v, M::iterator w, E* a, E* b) { v.insert(w, a, b); }
+typedef M::iterator (M::*PF5)(M::iterator); PF5 U7() { return &M::erase; }
+typedef M::iterator (M::*PF6)(M::iterator, M::iterator); PF6 U8() { return &M::erase; }
+void U9(M* d, const M& s) { new (d) M(s); }
+void U10(M& d, const M& s) { d = s; }
+typedef void (M::*PF7)(unsigned int, const E&); PF7 U11() { return &M::assign; }
+void U12(M* d) { d->~M(); }
+typedef void (M::*PF8)(unsigned int); PF8 U13() { return &M::resize; }
+void U14(M& v, M::const_iterator a, M::const_iterator b) { v.insert(v.end(), a, b); }
+
+// FUNCTION: 005d4f50 ?clear@?$vector@UE@@V?$allocator@UE@@@std@@@std@@QAEXXZ
+void stl_anchor_00689e00() {}

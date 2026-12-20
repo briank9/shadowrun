@@ -1,13 +1,12 @@
-// STATUS: 88.7%
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: MATCH twin of 004be870
+struct __declspec(align(16)) Quaternion { float x, y, z, w; };
+
 // FUNCTION: 004be8e0
-struct __declspec(align(16)) V4_d {
-    float x, y, z, w;
-};
-void Convert_Int16x4ToNormalizedFloat(float* out, const short* in) {
-    __declspec(align(16)) double d = 32767.0;
-    out[0] = (float)(in[0] / d);
-    out[1] = (float)(in[1] / d);
-    out[2] = (float)(in[2] / d);
-    out[3] = (float)(in[3] / d);
+Quaternion* Convert_Int16x4ToNormalizedFloat(Quaternion* output, const short* values) {
+    __declspec(align(16)) Quaternion* q = output;
+    q->x = (float)(values[0] / 32767.0);
+    q->y = (float)(values[1] / 32767.0);
+    q->z = (float)(values[2] / 32767.0);
+    q->w = (float)(values[3] / 32767.0);
+    return q;
 }

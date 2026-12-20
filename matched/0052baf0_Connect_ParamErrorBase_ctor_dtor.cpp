@@ -1,35 +1,39 @@
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc
-// Connect::ParamErrorBase::ctor_dtor (0052baf0)
-extern "C" int __cdecl f_52adf0(int a, int b, int c, int d, void* err, int e, int f, int g);
-extern "C" int __cdecl f_4811c0(const wchar_t* msg);
+// STATUS: MATCH twin of 0052b9d0
+// Connect::ParamErrorBase::ctor_dtor (0x52baf0): builds a packet with an error-log local (0x6618-byte ErrorLog,
+// see 0053a000) and breaks into the debugger when errors were logged.
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
+extern void* DAT_011e86d8;
+
 struct StrBuf {
-  void* p;
-  ~StrBuf();
+  char* s;
+  ~StrBuf();                                              // 0x40114f
+  static void operator delete[](void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
 };
-struct ParamErrorBase {
-  char pad0[0x4];
-  StrBuf* m_arr;
-  char pad1[0x4];
-  int m_count;
-  char pad2[0x6604];
-  ParamErrorBase();
-  virtual ~ParamErrorBase() {
-    if (m_arr) delete[] m_arr;
-  }
-  void spew();
+
+struct MsgArray {
+  StrBuf* p;
+  int cap;
+  ~MsgArray() { if (p != 0) delete[] p; }
 };
-// FUNCTION: 0052baf0 ?load@Connect@@YAHHHHHHHH@Z
-namespace Connect {
-int load(int a, int b, int c, int d, int e, int f, int g) {
-  ParamErrorBase err;
-  int r = f_52adf0(a, b, c, d, &err, e, f, g);
-  if (err.m_count > 0) {
-    err.spew();
-    if (f_4811c0(L"failed load, check spew log")) {
-      __debugbreak();
-    }
+struct ErrorLog {
+  MsgArray msgs;
+  int count;
+  char buf[0x6608];
+  ErrorLog();                                             // 0x485b10
+  virtual ~ErrorLog() {}
+  void Spew();                                            // 0x48e5a0
+};
+
+int __cdecl Debug_Assert(const wchar_t* msg);             // 0x4811c0
+int __cdecl Packet_BuildAndSend(void* a, void* b, int c, int d, ErrorLog* log, int e, int f, void* g);  // 0x52adf0
+
+// FUNCTION: 0052baf0
+int __cdecl Packet_BuildChecked(void* a, void* b, int c, int d, int e, int f, void* g) {
+  ErrorLog log;
+  int r = Packet_BuildAndSend(a, b, c, d, &log, e, f, g);
+  if (log.count > 0) {
+    log.Spew();
+    if (Debug_Assert(L"failed load, check spew log")) __debugbreak();
   }
   return r;
-}
 }

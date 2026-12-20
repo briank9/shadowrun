@@ -1,27 +1,33 @@
-// FUNCTION: 0078e1e0
-// NAME: Handle_CopyRangeRetain
-// SIZE: 127
-// COMPILER: RTM
-// FLAGS: /O2 /Gy
+// STATUS: MATCH twin of 0078e160
+#include <new>
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+struct Obj { int pad[3]; long refs; };
+struct HandleEntry { Obj* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
 
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* lpAddend);
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o; unsigned hh = h; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
 
-struct HandleEntry {
-    char* m_obj;
-    unsigned int m_check;
+
+struct Handle {
+    unsigned id;
+    Handle(const Handle& src) : id(src.id) {
+        Obj* p = Resolve(&g_HandleTable[id & 0xffff], id);
+        if (p) InterlockedIncrement(&p->refs);
+    }
 };
 
-static HandleEntry g_HandleTable_011e8cf0[65536];
-
-unsigned int* __cdecl Handle_CopyRangeRetain(unsigned int* first, unsigned int* last, unsigned int* dest) {
-    for (; first != last; ++first, ++dest) {
-        if (dest != 0) {
-            *dest = *first;
-            HandleEntry e = g_HandleTable_011e8cf0[*first & 0xffff];
-            if ((unsigned __int64)e.m_check == (unsigned __int64)*dest && e.m_obj != 0) {
-                InterlockedIncrement((volatile long*)(e.m_obj + 0xc));
-            }
-        }
-    }
-    return dest;
+// FUNCTION: 0078e1e0
+Handle* Handle_CopyRangeRetain(Handle* first, Handle* end, Handle* dst) {
+    for (; first != end; ++first, ++dst)
+        new (dst) Handle(*first);
+    return dst;
 }

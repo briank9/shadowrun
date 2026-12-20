@@ -1,16 +1,12 @@
-// STATUS: 18.0% improved from 7.2% (COM Release pair around 8-arg helper; 3 variants tested)
+// STATUS: 45.0% copied from near-twin 00bd0d60, which matches
+extern "C" int __stdcall D3DXLoadSurfaceFromSurface(void* dst, const void* dpal, const void* drect, void* src, const void* spal, const void* srect, unsigned int filter, unsigned int colorkey);
+
 // FUNCTION: 00bd0cf0
-struct IUnk {
-    virtual void v0(); virtual void v1(); virtual unsigned long __stdcall Release();
-};
-typedef void (__stdcall *F18)(void* self, int a, int b, IUnk** out);
-extern void __stdcall Havok_Imp_bd8280(IUnk* u1, int z1, int e, IUnk* u2, int z2, int d, int m1, int z3);
-void Fn_00bd0cf0(void* o1, int a, int b, int c, void* o2, int d, int e) {
-    IUnk* u1;
-    IUnk* u2;
-    ((F18)((void**)*(void**)o1)[18])(o1, a, b, &u1);
-    ((F18)((void**)*(void**)o2)[18])(o2, a, b, &u2);
-    Havok_Imp_bd8280(u1, 0, c, u2, 0, d, -1, 0);
-    u1->Release();
-    u2->Release();
+int FUN_00bd0cf0(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7) {
+  void* tmp;
+  ((int (__stdcall *)(void*, void*, void*, void**))(*(void***)a1)[18])(a1, a2, a3, &a1);
+  ((int (__stdcall *)(void*, void*, void**))(*(void***)a5)[18])(a5, a6, &tmp);
+  D3DXLoadSurfaceFromSurface(a1, 0, a4, tmp, 0, a7, 0xffffffff, 0);
+  ((int (__stdcall *)(void*))(*(void***)a1)[2])(a1);
+  return ((int (__stdcall *)(void*))(*(void***)tmp)[2])(tmp);
 }

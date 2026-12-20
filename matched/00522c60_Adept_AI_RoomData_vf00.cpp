@@ -1,23 +1,26 @@
+// STATUS: 35.3% copied from near-twin 004124d0, which matches
 // FUNCTION: 00522c60
-extern void* g_heap_522c60;
-extern void Mem_Free_522c60(void* p, void* heap);
-struct Inner_522c60 {
-    void ReleaseBuffers();
+struct __declspec(dllimport) MyStr {
+    char pad[0x1c];
+    ~MyStr();
 };
-struct Base_522c60 {
-    virtual ~Base_522c60();
-    void ReleaseSlot();
+struct __declspec(dllimport) MyExc {
+    virtual ~MyExc();
+    char pad[8];
 };
-struct AI_RoomData : Base_522c60 {
-    int pad[2];
-    Inner_522c60 m_c;
-    virtual ~AI_RoomData();
+extern "C" void* g_heap_522c60;
+extern "C" void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+extern void* vft_logic_error;
+struct MyLogicError : public MyExc {
+    MyStr m_str;
+    void* __thiscall scalar_dtor(unsigned int flags);
 };
-void* operator new(unsigned int s);
-void operator delete(void* p) {
-    Mem_Free_522c60(p, g_heap_522c60);
-}
-AI_RoomData::~AI_RoomData() {
-    m_c.ReleaseBuffers();
-    ReleaseSlot();
+void* __thiscall MyLogicError::scalar_dtor(unsigned int flags) {
+    *(void***)this = &vft_logic_error;
+    m_str.~MyStr();
+    this->MyExc::~MyExc();
+    if (flags & 1) {
+        Mem_FreeOrRelease(this, g_heap_522c60);
+    }
+    return this;
 }

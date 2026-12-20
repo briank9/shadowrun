@@ -1,21 +1,15 @@
-// STATUS: 17.5%
-// FUNCTION: 0x00607220
-struct Vec3_607220 {
-    float x, y, z;
-};
-struct Bounds_607220 {
-    char pad[0x1c];
-    Vec3_607220 m_max;
-    Bounds_607220();
-};
-struct Decoder_607220 {
-    void Decode(int a, Bounds_607220* out);
-};
+// STATUS: MATCH twin of 006063c0
+struct Bounds { int pad[5]; float x, y, z; Bounds(); };   // ctor 0x5e6e40
+void Obj_DecodePackedFields(void* src, Bounds* b);            // 0x5e8da0 cdecl
+namespace gaia {
 struct AIMap_GridPath {
-    void vf04(Vec3_607220* out, int a);
+  virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
+  virtual void vf04(float* out, void* src);
 };
-void AIMap_GridPath::vf04(Vec3_607220* out, int a) {
-    Bounds_607220 b;
-    ((Decoder_607220*)0)->Decode(a, &b);
-    *out = b.m_max;
+// FUNCTION: 00607220
+void AIMap_GridPath::vf04(float* out, void* src) {
+  Bounds b;
+  Obj_DecodePackedFields(src, &b);
+  out[0] = b.x; out[1] = b.y; out[2] = b.z;
+}
 }

@@ -1,47 +1,42 @@
-// STATUS: 20.8%
+// STATUS: 36.7% copied from near-twin 0041f8b0, which matches
 // FUNCTION: 0041acd0
-// COMPILER: 1400
-// FLAGS: /O2 /Gy
+typedef long HRESULT;
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
+extern void* g_uiHeap;
 
-inline void* operator new(unsigned int, void* p) { return p; }
-
-extern void* g_heap;
-extern void* __stdcall AllocMem(unsigned int sz, void* heap);
-
-class Base {
-public:
-    int f4, f8, fc, f10, f14, f18, f1c, f20;
-    unsigned char f24, f25, pad26[2];
-    int f28, f2c, f30;
-    unsigned char f34, pad35[3];
-    int f38, f3c, f40, f44, f48, f4c;
-    unsigned char f50, pad51[3];
-
-    virtual void vf0();
-    __forceinline Base() {
-        f4 = 0; f8 = 0; fc = 0; f10 = 0; f14 = 0; f18 = 0; f1c = 0; f20 = 0;
-        f2c = 4; f30 = 4; f38 = 0; f34 = 0; f4c = 0; f50 = 0; f24 = 1;
-    }
+struct CreditsBase {
+  __forceinline CreditsBase() : m_hObj(0), m_8(0), m_c(0), m_10(0), m_14(0), m_18(0), m_1c(0), m_20(0), m_2c(4) {
+    m_2c.d = 0; m_2c.c = false; m_b25 = false; m_4c = 0; m_b50 = false; m_b24 = true;
+  }
+  void* m_hObj;
+  int m_8, m_c, m_10, m_14, m_18, m_1c, m_20;
+  bool m_b24, m_b25;
+  int m_28;
+  struct S2c { int a, b; bool c; int d; S2c(int g) : a(g), b(g) {} } m_2c;
+  int pad_3c[4];
+  int m_4c;
+  bool m_b50;
 };
 
-class Obj : public Base {
-public:
-    int f54, f58, f5c, f60, f64, f68, f6c, f70;
-
-    virtual void vf0();
-    __forceinline Obj(int arg) : Base() {
-        f54 = 0; f58 = 0; f5c = 0; f60 = 0; f25 = 0;
-        f4 = arg;
-    }
+struct Derived_0041acd0 : CreditsBase {
+  static void* operator new(unsigned int size) { return Mem_AllocWithTlsHeap(size, g_uiHeap); }
+  static void operator delete(void* p);
+  struct Z { int v; Z() : v(0) {} };
+  __forceinline Derived_0041acd0() {}
+  virtual ~Derived_0041acd0();
+  int m_54;
+  Z m_58, m_5c, m_60;
+  int pad_64[5];
+  Z m_78;
+  char pad_7c[0x8c - 0x7c];
+  static HRESULT __stdcall CreateInstance(void* hObj, void** ppvObj);
 };
 
-int __stdcall CreateObj(int arg, Obj** ppOut) {
-    *ppOut = 0;
-    Obj* p = (Obj*)AllocMem(0x74, g_heap);
-    if (p) {
-        new (p) Obj(arg);
-        *ppOut = p;
-        return 0;
-    }
-    return (int)0x8007000e;
+HRESULT __stdcall Derived_0041acd0::CreateInstance(void* hObj, void** ppvObj) {
+  *ppvObj = 0;
+  Derived_0041acd0* pThis = new Derived_0041acd0;
+  if (!pThis) return 0x8007000e;
+  pThis->m_hObj = hObj;
+  *ppvObj = pThis;
+  return 0;
 }

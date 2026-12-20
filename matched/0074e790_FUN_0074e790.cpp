@@ -1,13 +1,11 @@
-// STATUS: PARTIAL
-// FUN_0074e790 (0074e790)
-struct Elem {
-  __int64 a, b;
-};
-extern "C" void __cdecl f_74dc90(Elem* dst, int n, int flag, Elem val, int extra);
-// FUNCTION: 0074e790 _FUN_0074e790
-extern "C" void __cdecl FUN_0074e790(Elem* first, Elem* last, int extra) {
-  Elem tmp = *first;
-  last[-1] = tmp;
-  int n = (int)(last - 1 - first);
-  f_74dc90(first, n, 0, tmp, extra);
+// STATUS: 39.5% copied from near-twin 008a1c80, which matches
+// FLAGS: /O2 /Gy /arch:SSE2
+struct Elem16 { __int64 a, b; };
+extern void __cdecl AdjustHeap(Elem16* first, int hole, int bottom, Elem16 val);
+// FUNCTION: 0074e790
+void __cdecl FUN_0074e790(Elem16* first, Elem16* last) {
+    Elem16 val = last[-1];
+    last -= 1;
+    *last = *first;
+    AdjustHeap(first, 0, (int)(last - first), val);
 }

@@ -1,115 +1,74 @@
-// FUNCTION: 0x006abdb0
-// STATUS: PARTIAL 33.3%
-// FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
-
-struct ClassDesc {
-    void* vftable;       // +0x00
-    const wchar_t* name; // +0x04
-    unsigned int id;     // +0x08
-    char pad_0c[0x14];
-    void* (*factory)();  // +0x20
-
-    ClassDesc* lookup(unsigned int* pId); // 0x00488d50
-    bool isDerivedFrom(ClassDesc* base);  // 0x00488ca0
-};
-
-struct ErrorLog {
-    char pad[0x0c];
-    int m_errCount; // +0x0c
-};
-
-extern "C" void __cdecl Debug_SetByteFormatted(ErrorLog* log, const wchar_t* fmt, ...); // 0x0048f100
+// STATUS: MATCH twin of 004b85c0
+struct Ctx { char pad_0[0xc]; int errors; };       // +0xc
+void __cdecl Debug_SetByteFormatted(Ctx* ctx, const wchar_t* fmt, ...);   // 0x48f100
 
 struct Stream {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void read(void* buf, unsigned int bytes); // +0x18
-
-    char pad_04[0x0c];
-    unsigned int m_pos;  // +0x10
-    unsigned int m_max;  // +0x14
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+  virtual void v4(); virtual void v5();
+  virtual void Read(void* p, int n);               // +0x18
+  char pad_4[0xc];
+  unsigned pos;                                    // +0x10
+  unsigned end;                                    // +0x14
 };
 
-struct PixyObj {
-    virtual void vf0();
-    virtual void load(Stream* s, unsigned int* pSize, ErrorLog* log); // +0x04
-    virtual void vf2();
-    virtual void postLoad(ErrorLog* log); // +0x0c
-
-    ClassDesc* m_class; // +0x04
+struct Obj;
+struct ClassInfo {
+  int d0;
+  const wchar_t* name;                             // +0x4
+  unsigned id;                                     // +0x8
+  char pad_c[0x14];
+  Obj* (__cdecl* factory)();                       // +0x20
+  ClassInfo* Find(unsigned* id);                   // 0x488d50
+  bool IsA(ClassInfo* other);                      // 0x488ca0
 };
 
-PixyObj* __cdecl ClassFactory_CreateObject(Stream* s, ErrorLog* log, ClassDesc* expectedBase) {
-    unsigned int id;
-    s->read(&id, 4);
-    ClassDesc* cls = expectedBase->lookup(&id);
-    if (!cls && id != 0) {
-        Debug_SetByteFormatted(
-            log,
-            L"Cannot find class %d:%d (version=%d), should be derived from %s",
-            (id >> 12) & 0xff,
-            id & 0xfff,
-            id >> 20,
-            expectedBase->name
-        );
-    } else if (cls) {
-        if ((id >> 20) > (cls->id >> 20)) {
-            Debug_SetByteFormatted(
-                log,
-                L"Class %s cannot read version %d, must be <= %d)!",
-                cls->name,
-                id >> 20,
-                cls->id >> 20
-            );
-        } else if (!cls->factory) {
-            Debug_SetByteFormatted(
-                log,
-                L"Class %s need to set its pixy factory",
-                cls->name
-            );
-        } else {
-            PixyObj* obj = (PixyObj*)cls->factory();
-            if (!obj) {
-                Debug_SetByteFormatted(
-                    log,
-                    L"%s: Couldn't allocate a pixy!",
-                    cls->name
-                );
-                return 0;
-            }
-            unsigned int size;
-            s->read(&size, 4);
-            obj->load(s, &size, log);
-            obj->postLoad(log);
-            if (log->m_errCount > 0) {
-                Debug_SetByteFormatted(
-                    log,
-                    L"Class %s couldn't create a pixy!",
-                    cls->name
-                );
-                return obj;
-            }
-            if (!obj->m_class->isDerivedFrom(cls)) {
-                Debug_SetByteFormatted(
-                    log,
-                    L"Class %s shouldn't build a %s type object",
-                    cls->name,
-                    obj->m_class->name
-                );
-            }
-            return obj;
-        }
-    }
+struct Obj {
+  virtual void v0();
+  virtual void Load(Stream* s, unsigned* id, Ctx* ctx);   // +0x4
+  virtual void v2();
+  virtual void Finish(Ctx* ctx);                   // +0xc
+  ClassInfo* cls;                                  // +0x4
+};
 
-    unsigned int skip;
-    s->read(&skip, 4);
-    s->m_pos += skip;
-    if (s->m_pos > s->m_max) {
-        s->m_max = s->m_pos;
+// FUNCTION: 006abdb0
+Obj* ClassFactory_CreateObject(Stream* s, Ctx* ctx, ClassInfo* base) {
+  unsigned id;
+  s->Read(&id, 4);
+  ClassInfo* info = base->Find(&id);
+  unsigned key = id;
+  if (!info) {
+    if (key)
+      Debug_SetByteFormatted(ctx, L"Cannot find class %d:%d (version=%d), should be derived from %s",
+                             (key >> 12) & 0xff, key & 0xfff, key >> 20, base->name);
+  } else {
+    unsigned ver = key >> 20;
+    unsigned maxv = info->id >> 20;
+    if (ver > maxv) {
+      Debug_SetByteFormatted(ctx, L"Class %s cannot read version %d, must be <= %d)!", info->name, ver, maxv);
+    } else if (!info->factory) {
+      Debug_SetByteFormatted(ctx, L"Class %s need to set its pixy factory", info->name);
+    } else {
+      Obj* o = info->factory();
+      if (!o) {
+        Debug_SetByteFormatted(ctx, L"%s: Couldn't allocate a pixy!", info->name);
+        return 0;
+      }
+      int size;
+      s->Read(&size, 4);
+      o->Load(s, &id, ctx);
+      o->Finish(ctx);
+      if (ctx->errors > 0) {
+        Debug_SetByteFormatted(ctx, L"Class %s couldn't create a pixy!", info->name);
+        return o;
+      }
+      if (!o->cls->IsA(info))
+        Debug_SetByteFormatted(ctx, L"Class %s shouldn't build a %s type object", info->name, o->cls->name);
+      return o;
     }
-    return 0;
+  }
+  int skip;
+  s->Read(&skip, 4);
+  s->pos += skip;
+  if (s->pos > s->end) s->end = s->pos;
+  return 0;
 }

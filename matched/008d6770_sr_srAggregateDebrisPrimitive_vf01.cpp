@@ -1,29 +1,25 @@
-// STATUS: 32.2% Table::find param order / stack-address thiscall
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-extern "C" int g_key;
-extern "C" void __cdecl cb_8d6520();
-extern "C" void __cdecl push_49ce70(void* a, int b, void* c, void* d, void (__cdecl* fn)(), void* e);
-struct Res {
-    char pad0[0xc];
-    int err;
-};
-struct Table {
-    int __thiscall find(int key, Res* r);
-};
+// STATUS: MATCH twin of 00871e50
+extern int g_table;
+struct Finder { int Find(int, int); };
+struct Info { int reserved[3]; int version; };
+extern void Callback();
+extern void Register(void*, int, void*, void*, void (*)(), void*);
+
+namespace sr {
 struct srAggregateDebrisPrimitive {
-    char pad0[0x2c];
-    int m_2c;
-    char pad30[0xa4];
-    int m_d4;
-    int m_d8;
-    void __thiscall baseVf01(int p2, int k);
-    void __thiscall vf01(int p2, Table tbl, Res* r);
+    char reserved[0x2c];
+    int field2c;
+    char padding[0xa4];
+    int fieldD4, fieldD8;
+    void SerializeBase(void*, int, Info*);
+    void vf01(void*, int, Info*);
 };
+
 // FUNCTION: 008d6770
-void __thiscall srAggregateDebrisPrimitive::vf01(int p2, Table tbl, Res* r) {
-    int k = tbl.find(g_key, r);
-    baseVf01(p2, k);
-    if (r->err < 1) {
-        push_49ce70(&m_d8, 0, this, &m_d4, cb_8d6520, &m_2c);
-    }
+void srAggregateDebrisPrimitive::vf01(void* stream, int key, Info* info) {
+    Finder finder;
+    SerializeBase(stream, finder.Find(key, g_table), info);
+    if (info->version <= 0)
+        Register(&fieldD8, 0, this, &fieldD4, Callback, &field2c);
+}
 }

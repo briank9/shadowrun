@@ -1,22 +1,22 @@
-// FUNCTION: 0x0059a990
-// STATUS: PARTIAL (4.8%)
-extern void* g_vtbl;
+// STATUS: MATCH twin of 008c7430
+// FUNCTION: 0059a990 ??0BipedFacialExpression@@QAE@H@Z
+// FLAGS: /O2 /Gy /EHsc /GS /MD
+#define _SECURE_SCL 0
+#include <vector>
+
 struct Base {
-    void* m_vtbl;
-    char pad[0xc];
-    Base(void* p);
-    ~Base();
+    virtual ~Base();
+    int m_04;
+    int m_08;
+    Base(int a);
 };
-struct Vec {
-    void* begin;
-    void* end;
-    void* cap;
-    Vec() : begin(0), end(0), cap(0) {}
+
+struct BipedFacialExpression : public Base {
+    std::vector<int> m_vec;
+    BipedFacialExpression(int a);
 };
-struct EncounterList : public Base {
-    Vec m_vec;
-    EncounterList(void* p);
-};
-EncounterList::EncounterList(void* p) : Base(p) {
-    m_vtbl = &g_vtbl;
+
+BipedFacialExpression::BipedFacialExpression(int a)
+    : Base(a)
+{
 }

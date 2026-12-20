@@ -1,59 +1,58 @@
-// TARGET: 0x00493ce0
-// FUNCTION: 0x00493ce0
-// FLAGS: /O2 /Gy /EHsc
-// NAME: StrVec_Resize
-
-struct StrBuf {
-    void* p;
-    StrBuf() : p(0) {}
-    ~StrBuf();
-};
-
-void* operator new[](unsigned int bytes, void* tag);
-void Mem_FreeOrRelease(void* p, void* tag);
-extern void* g_tagFree;
-extern void* g_tagAlloc;
-
-struct StrVec {
-    int size;     // 0x00
-    int maxUsed;  // 0x04
-    int pad08;    // 0x08
-    int cap;      // 0x0c
-    StrBuf* data; // 0x10
-    int allocCap; // 0x14
-
-    void Resize(int newSize);
-};
-
-void StrVec::Resize(int newSize) {
-    if (maxUsed < newSize) {
-        maxUsed = newSize;
+// STATUS: MATCH twin of 004778d0
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+struct AllocDesc { int x; };
+extern AllocDesc g_allocDesc;                         // 0x011e86e0
+extern void* g_heap;                                  // 0x011e86d8
+void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+struct WS { char* s;
+  long* Rc() const { return (long*)(s - 4); }
+  WS() : s(0) {}
+  WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
+  WS& operator=(const WS& o) { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); s = o.s; if (s) InterlockedIncrement(Rc()); return *this; }
+  ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); } };
+template<class T> struct Array {
+    T* data;
+    int capacity;
+    __forceinline void ResizeKeep(int n, int keep) {
+        if (n == capacity) return;
+        if (n > 0) {
+            T* nd = new (g_allocDesc) T[n];
+            if (data) {
+                int c = keep < capacity ? keep : capacity;
+                while (c) { --c; nd[c] = data[c]; }
+                delete[] data;
+            }
+            data = nd;
+        } else {
+            delete[] data;
+            data = 0;
+        }
+        capacity = n;
     }
-    if (newSize <= cap) {
-        size = newSize;
+};
+
+struct SA {
+    int count, count2;
+    Array<int> a;
+    Array<WS> b;
+    void SetCount(int n);
+};
+
+// FUNCTION: 00493ce0
+void SA::SetCount(int n)
+{
+    if (n > count2) count2 = n;
+    if (n > a.capacity) {
+        b.ResizeKeep(count2, count);
+        a.ResizeKeep(count2, count);
+        count = n;
         return;
     }
-    int need = maxUsed;
-    int oldSize = size;
-    if (need != allocCap) {
-        if (need < 1) {
-            if (data) {
-                delete[] data;
-            }
-            data = 0;
-        } else {
-            StrBuf* np = new (g_tagAlloc) StrBuf[need];
-            if (data) {
-                int ncopy = (allocCap <= oldSize) ? allocCap : oldSize;
-                for (int i = 0; i < ncopy; ++i) {
-                    np[i].p = data[i].p;
-                }
-                delete[] data;
-            }
-            data = np;
-        }
-        allocCap = need;
-    }
-    cap = need;
-    size = newSize;
+    count = n;
+    _ReadWriteBarrier();
 }

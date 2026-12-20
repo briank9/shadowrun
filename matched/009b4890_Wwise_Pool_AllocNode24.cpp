@@ -1,52 +1,60 @@
+// STATUS: MATCH twin of 009943c0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 009b4890
 namespace AK {
 namespace MemoryMgr {
-    void* Malloc(long in_poolId, unsigned long in_uSize);
+void* Malloc(long in_poolId, unsigned long in_uSize);
 }
 }
 
+namespace Wwise {
+
 struct Node {
-    Node* pNextItem;
-    unsigned char data[0x14]; // total 0x18
+    Node* m_next;
+    char m_data[20];
 };
 
 struct Pool {
     Node* m_pFirst;
     Node* m_pLast;
     Node* m_pFree;
-    unsigned long m_ulLength;
-    unsigned long m_ulMax;
-    unsigned long m_pad14;
-    unsigned long m_pad18;
+    unsigned int m_ulNumItems;
+    unsigned int m_ulMaxItems;
+    int pad14;
+    int pad18;
     long m_poolId;
 
-    bool AllocNode() {
-        if (m_ulLength < m_ulMax) {
-            Node* pNew = (Node*)AK::MemoryMgr::Malloc(m_poolId, sizeof(Node));
-            if (pNew) {
-                pNew->pNextItem = m_pFree;
-                m_pFree = pNew;
-                return true;
-            }
-        }
-        return false;
+    bool CanAlloc() {
+        if (m_ulNumItems >= m_ulMaxItems)
+            return false;
+        Node* n = (Node*)AK::MemoryMgr::Malloc(m_poolId, sizeof(Node));
+        if (!n)
+            return false;
+        n->m_next = m_pFree;
+        m_pFree = n;
+        return true;
     }
 
     void* Pool_AllocNode24();
 };
 
+// FUNCTION: 009b4890
 void* Pool::Pool_AllocNode24() {
-    if (!m_pFree && !AllocNode())
-        return 0;
-    if (!m_pLast)
-        m_pFirst = m_pFree;
-    else
-        m_pLast->pNextItem = m_pFree;
-    m_pLast = m_pFree;
-    m_pFree = m_pFree->pNextItem;
-    m_pLast->pNextItem = 0;
-    m_ulLength++;
-    return &m_pLast->data;
+    bool ok = true;
+    if (!m_pFree)
+        ok = CanAlloc();
+    if (ok) {
+        if (!m_pLast)
+            m_pFirst = m_pFree;
+        else
+            m_pLast->m_next = m_pFree;
+        m_pLast = m_pFree;
+        m_pFree = m_pLast->m_next;
+        m_pLast->m_next = 0;
+        m_ulNumItems++;
+        return m_pLast->m_data;
+    }
+    return 0;
 }
+
+} // namespace Wwise

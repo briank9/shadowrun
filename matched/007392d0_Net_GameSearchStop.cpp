@@ -1,66 +1,61 @@
-// STATUS: 20.5% logging/EH frame layout differs
-// FLAGS: /O2 /Gy /EHsc
-struct LogHeader {
-    char pad00[0x9];
-    char f09;
-    char f0a;
-    char f0b;
-    char pad0c[0x60];
-    int f6c;
+// STATUS: MATCH twin of 007391b0
+struct LogObj {
+  char pad_0[9];
+  char f9;
+  char fa;
+  char fb;
+  char pad_c[0x60];
+  int f6c;
 };
 
-struct LogChannel {
-    LogHeader* hdr;
-    int level;
-    LogChannel(int id, const char* name);
+struct LogSlot {
+  LogObj* obj;
+  int level;
+  int pad_8;
+  LogSlot(int level, const char* name);
+  bool Enabled() const {
+    LogObj* o = obj;
+    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= o->f6c;
+  }
 };
 
-extern "C" void __cdecl CritSect_Enter();
-extern "C" void __cdecl CritSect_Leave();
-extern "C" void __cdecl Log_PrintFormatted(LogChannel* ch, const char* msg);
+void __stdcall CritSect_EnterAddRef();
+void __stdcall CritSection_ReleaseRef();
+int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
 
-struct SearchImpl {
-    virtual void destroy(int flags) = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void stop() = 0;
-    char pad04[0x90];
-    char running;
+extern LogSlot* g_searchLog;
+
+struct Search {
+  virtual ~Search();
+  virtual void s1();
+  virtual void s2();
+  virtual void s3();
+  virtual void Stop();
+  char pad_4[0x90];
+  bool active;
 };
 
 struct GameSearch {
-    char active;
-    char pad01[3];
-    SearchImpl* impl;
-    void stopQuickMatch();
+  bool running;
+  Search* search;
+  void StopSearch();
 };
 
-static LogChannel* getChannel() {
-    static LogChannel* s_ch = 0;
-    if (s_ch == 0) {
-        CritSect_Enter();
-        if (s_ch == 0) {
-            static LogChannel ch(1, "network:GameSearch");
-            s_ch = &ch;
-        }
-        CritSect_Leave();
-    }
-    return s_ch;
-}
-
 // FUNCTION: 007392d0
-void GameSearch::stopQuickMatch() {
-    LogChannel* ch = getChannel();
-    LogHeader* h = ch->hdr;
-    if ((h->f09 != 0 || h->f0a != 0 || h->f0b != 0) && ch->level >= h->f6c) {
-        Log_PrintFormatted(ch, "quick match stopped");
+void GameSearch::StopSearch() {
+  LogSlot* p = g_searchLog;
+  if (p == 0) {
+    CritSect_EnterAddRef();
+    p = g_searchLog;
+    if (p == 0) {
+      static LogSlot s_slot(1, "network:GameSearch");
+      p = &s_slot;
+      g_searchLog = p;
     }
-    if (impl->running != 0) {
-        impl->stop();
-    }
-    if (impl != 0) {
-        impl->destroy(1);
-    }
-    active = 0;
+    CritSection_ReleaseRef();
+  }
+  if (p->Enabled()) Log_PrintFormatted(p, "quick match stopped");
+  if (search->active) search->Stop();
+  delete search;
+  running = false;
 }

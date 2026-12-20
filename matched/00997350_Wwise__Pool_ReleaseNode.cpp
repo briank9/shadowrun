@@ -1,45 +1,47 @@
-// FLAGS: /O2 /Gy
+// STATUS: MATCH (from twin 009c9740)
+// FUNCTION: 00997350
 // COMPILER: 1310
-// FUNCTION: 00997350 ?RemoveItem@?$AkList2@UNode36@@@@QAEXPAUNode36@@0@Z
-namespace AK { namespace MemoryMgr { extern long Free(long poolId, void* p); } }
+// FLAGS: /O2 /G6
 
-struct Node36 {
-    Node36* pNext;
-    int pad[8];
-};
-
-template <class T>
-struct AkList2 {
-    T* m_pFirst;
-    T* m_pLast;
-    T* m_pFree;
-    unsigned long m_ulNumListItems;
-    unsigned long m_ulMaxNumListItems;
-    unsigned long m_ulNumPools;
-    T* m_pvMemStart;
-    long m_MemPoolId;
-
-    void RemoveItem(T* pItem, T* pPrev);
-};
-
-template <class T>
-void AkList2<T>::RemoveItem(T* pItem, T* pPrev) {
-    if (pItem == m_pFirst)
-        m_pFirst = pItem->pNext;
-    else
-        pPrev->pNext = pItem->pNext;
-
-    if (pItem == m_pLast)
-        m_pLast = pPrev;
-
-    if (pItem < m_pvMemStart || pItem >= m_pvMemStart + m_ulNumPools) {
-        AK::MemoryMgr::Free(m_MemPoolId, pItem);
-        --m_ulNumListItems;
-    } else {
-        pItem->pNext = m_pFree;
-        m_pFree = pItem;
-        --m_ulNumListItems;
-    }
+namespace AK {
+namespace MemoryMgr {
+int Free(int in_poolId, void* in_pMemAddress);
+}
 }
 
-template void AkList2<Node36>::RemoveItem(Node36*, Node36*);
+struct ListItem_12 {
+    ListItem_12* pNextListItem;
+    int data[8];
+};
+
+struct CAkList2_12 {
+    ListItem_12* m_pFirst;
+    ListItem_12* m_pLast;
+    ListItem_12* m_pFree;
+    unsigned long m_ulNumListItems;
+    unsigned long m_ulMaxNumListItems;
+    unsigned long m_ulMinNumListItems;
+    ListItem_12* m_pvMemStart;
+    int m_MemPoolId;
+
+    void RemoveItem(ListItem_12* in_pItem, ListItem_12* in_pPrevItem);
+};
+
+void CAkList2_12::RemoveItem(ListItem_12* in_pItem, ListItem_12* in_pPrevItem) {
+    if (in_pItem == m_pFirst) {
+        m_pFirst = in_pItem->pNextListItem;
+    } else {
+        in_pPrevItem->pNextListItem = in_pItem->pNextListItem;
+    }
+    if (in_pItem == m_pLast) {
+        m_pLast = in_pPrevItem;
+    }
+    bool bFree = (in_pItem < m_pvMemStart) || (in_pItem >= m_pvMemStart + m_ulMinNumListItems);
+    if (bFree) {
+        AK::MemoryMgr::Free(m_MemPoolId, in_pItem);
+    } else {
+        in_pItem->pNextListItem = m_pFree;
+        m_pFree = in_pItem;
+    }
+    --m_ulNumListItems;
+}

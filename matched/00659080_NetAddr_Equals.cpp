@@ -1,20 +1,17 @@
-// STATUS: 74.4% (43B, nullable offset 0x48 key compare)
+// STATUS: MATCH twin of 0062fd10
+// ported from sister 004eaf00: the sister equality test inlined as a helper, caller negates it (if (!Eq(p)) return 1;)
+// NetAddr_Equals
+struct Pos {
+  char pad_0[0x48];
+  int f48;
+  int f4c;
+  int IsDifferent(Pos* p);
+  int Eq(Pos* o) { int* p = o ? &o->f48 : (int*)0; if (f48 == p[0] && f4c == p[1]) { return 1; } return 0; }
+  bool Eqb(Pos* o) { int* p = o ? &o->f48 : (int*)0; return f48 == p[0] && f4c == p[1]; }
+};
+
 // FUNCTION: 00659080
-struct Base_00659080 {
-    char pad[0x48];
-};
-struct Key_00659080 {
-    int a;
-    int b;
-};
-struct NetAddr_00659080 : Base_00659080 {
-    Key_00659080 k;
-    int NotEquals(NetAddr_00659080* o);
-};
-int NetAddr_00659080::NotEquals(NetAddr_00659080* o) {
-    Key_00659080* ok = o ? &o->k : 0;
-    if (k.a == ok->a && k.b == ok->b) {
-        return 0;
-    }
-    return 1;
+int Pos::IsDifferent(Pos* p) {
+  if (!Eq(p)) return 1;
+  return 0;
 }

@@ -1,24 +1,25 @@
-// STATUS: 41.8% 71/79B Tag(0) passed as 3 distinct temps vs 1 local
-// FLAGS: /O2 /Gy /arch:SSE2
-struct Tag { unsigned char v; Tag(unsigned char x) : v(x) {} };
-extern void* __cdecl Copy_FlaggedRecords(void* a, void* b, void* c, Tag t1, Tag t2, Tag t3);
-
-struct Queue {
-    char pad0[0xe4];
-    void* m_begin;
-    void* m_end;
-    int padec;
-    float m_f0;
-    void ResetLists();
-    void ResetAndFlush();
+// STATUS: MATCH twin of 006058e0
+union Marker { char byte; volatile int word; };
+struct Item;
+Item* Shift(Item* first, Item* last, Item* dest, int, int, int);
+struct Collection {
+    char pad[0xe4];
+    Item* begin;
+    Item* end;
+    Item* limit;
+    float time;
+    void Update();
+    void Reset();
 };
-
 // FUNCTION: 00606860
-void Queue::ResetAndFlush() {
-    if (m_begin != m_end) {
-        Tag t(0);
-        m_end = Copy_FlaggedRecords(m_end, m_end, m_begin, t, t, t);
+void Collection::Reset() {
+    Item* last = end;
+    Item* first = begin;
+    if (first != last) {
+        Marker m;
+        m.byte = 0;
+        end = Shift(last, last, first, m.word, m.word, m.word);
     }
-    m_f0 = 0.0f;
-    ResetLists();
+    time = 0;
+    Update();
 }

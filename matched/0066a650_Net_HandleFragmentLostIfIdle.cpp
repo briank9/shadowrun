@@ -1,18 +1,18 @@
-// STATUS: 40.0% tail-call jmp vs non-tail-call in original
-struct Sub_66a650 {
-    void handle(int a, int b);
+// STATUS: MATCH twin of 0066a630
+struct AckSub {
+  void Net_AckFragmentsByKey(unsigned __int64 key);
 };
-struct NetObj_66a650 {
-    char pad0[0x48];
-    Sub_66a650 m_sub;
-    char pad1[0x4018 - 1];
-    int m_idle;
-    void Net_HandleFragmentLostIfIdle(int a, int b);
+struct FragOwner {
+  char pad_0[0x48];
+  AckSub sub;                                      // +0x48
+  char pad_49[0x4060 - 0x49];
+  int counter4060;                                 // +0x4060
+  void Net_HandleFragmentLostIfIdle(unsigned __int64 key);
 };
 
 // FUNCTION: 0066a650
-void NetObj_66a650::Net_HandleFragmentLostIfIdle(int a, int b)
-{
-    if (m_idle == 0)
-        m_sub.handle(a, b);
+void FragOwner::Net_HandleFragmentLostIfIdle(unsigned __int64 key) {
+  if (counter4060 == 0) {
+    sub.Net_AckFragmentsByKey(key);
+  }
 }

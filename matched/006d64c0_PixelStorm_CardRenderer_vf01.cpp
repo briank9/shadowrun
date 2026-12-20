@@ -1,27 +1,34 @@
-// FUNCTION: 0x006d64c0
-// STATUS: PARTIAL (25.6%)
-extern void* g_typeA;
-extern void* g_typeB;
-struct Obj {
-    char pad[0xc];
-    int m_c;
+// STATUS: MATCH twin of 006c7080
+namespace PixelStorm {
+struct Context {
+    int pad[3];
+    int count;
 };
-struct Table {
-    int FindIndexBinary(void* key, void* type);
+
+struct Finder {
+    unsigned FindIndexBinary(void*, unsigned);
 };
-extern void* __cdecl ClassFactory_CreateObject(void* p2, Obj* p4, void* type);
+
+extern unsigned g_key;
+extern void* g_factory;
+void* ClassFactory_CreateObject(void*, Context*, void*);
+
 struct BillboardRenderer {
-    void vf01(void* p2, int idx, Obj* p4);
-};
-struct CardRenderer : public BillboardRenderer {
     char pad[0xa8];
-    void* m_a8;
-    void vf01(void* p2, Table p3, Obj* p4);
+    void vf01(void*, unsigned, Context*);
 };
-void CardRenderer::vf01(void* p2, Table p3, Obj* p4) {
-    int idx = p3.FindIndexBinary(g_typeA, p4);
-    BillboardRenderer::vf01(p2, idx, p4);
-    if (p4->m_c < 1) {
-        m_a8 = ClassFactory_CreateObject(p2, p4, g_typeB);
-    }
+
+struct CardRenderer : BillboardRenderer {
+    void* object;
+    void vf01(void* owner, void* table, Context* context);
+};
+
+// FUNCTION: 006d64c0
+void CardRenderer::vf01(void* owner, void* table, Context* context)
+{
+    Finder finder;
+    BillboardRenderer::vf01(owner, finder.FindIndexBinary(table, g_key), context);
+    if (context->count <= 0)
+        object = ClassFactory_CreateObject(owner, context, g_factory);
+}
 }

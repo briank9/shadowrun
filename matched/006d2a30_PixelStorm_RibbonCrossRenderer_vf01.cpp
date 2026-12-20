@@ -1,34 +1,38 @@
-// FUNCTION: 0x006d2a30
-// NAME: PixelStorm::RibbonCrossRenderer::vf01
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy
-typedef unsigned char u8;
-typedef unsigned int u32;
-struct PassInfo { u32 f0; u32 f4; u32 f8; int fC; };
-struct SubObj {
-    int __thiscall find(u32 a, u32 b);
+// STATUS: MATCH twin of 006cfc40
+// PixelStorm::RibbonCrossRenderer::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
+// with (stream, index, info), then (old data version) reset three byte fields to their defaults.
+extern int g_table;                                    // DAT_01942164
+struct Finder { int Find(int key, int table); };
+struct Stream {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+  virtual void v4(); virtual void v5();
+  virtual void Serialize(void* p, int size);
 };
-static u32& g_table = *(u32*)0x01942164;
-typedef int (__thiscall *FindFn)(void*, u32, u32);
-typedef void (__thiscall *ReadPassFn)(void*, u32, int);
-
-struct RibbonCrossRenderer {
-    u8 pad0[0x51];
-    u8 f51;
-    u8 f52;
-    u8 pad53[0x37];
-    u8 f8a;
-    void __thiscall vf01(u32 p2, u32 p3, PassInfo* p4);
+struct Info {
+  char pad_0[0xc];
+  int version;                                         // +0x0c
 };
 
-void __thiscall RibbonCrossRenderer::vf01(u32 p2, u32 p3, PassInfo* p4) {
-    FindFn find = (FindFn)0x0048dec0;
-    ReadPassFn readPass = (ReadPassFn)0x006d5450;
-    int idx = find(&p4, p3, g_table);
-    readPass(this, p2, idx);
-    if (p4->fC <= 0) {
-        f8a = 0;
-        f51 = 3;
-        f52 = 8;
-    }
+struct Base {
+  void vf01(Stream* s, int idx, Info* info);
+};
+struct RibbonCrossRenderer : Base {
+  char pad_0[0x51];
+  char f51;                                            // +0x51
+  char f52;                                            // +0x52
+  char pad_53[0x37];
+  char f8a;                                            // +0x8a
+  void vf01(Stream* s, int key, Info* info);
+};
+
+// FUNCTION: 006d2a30
+void RibbonCrossRenderer::vf01(Stream* s, int key, Info* info) {
+  Finder f;
+  Base::vf01(s, f.Find(key, g_table), info);
+  if (info->version <= 0)
+  {
+    f8a = 0;
+    f51 = 3;
+    f52 = 0x8;
+  }
 }

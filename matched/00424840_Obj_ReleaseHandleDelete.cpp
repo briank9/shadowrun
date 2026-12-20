@@ -1,28 +1,29 @@
-// FUNCTION: 0x00424840
-extern void* g_alloc;
-extern void __stdcall FreeMem(void* p, void* alloc);
-extern void __cdecl ReleaseRange(void* begin, void* end, void* self, unsigned int flags);
-struct Sub {
-    int pad0;
-    void* m_begin;
-    void* m_end;
-    void* m_cap;
+// STATUS: MATCH twin of 004247b0
+extern void* heap;
+extern void __stdcall Free(void*, void*);
+struct Tag { Tag() {} };
+struct Vec;
+extern void ReleaseRange(void*, void*, Vec*, Tag);
+struct Vec {
+    void* allocator;
+    void* first;
+    void* last;
+    void* limit;
+    ~Vec() {
+        if (first) {
+            ReleaseRange(first, last, this, Tag());
+            Free(first, heap);
+        }
+        first = 0;
+        last = 0;
+        limit = 0;
+    }
 };
 struct Container {
-    int pad0[2];
-    Sub m_sub;
-    void* scalar_dtor(unsigned int flags);
+    int reserved[2];
+    Vec entries;
+    void operator delete(void* p) { Free(p, heap); }
 };
-void* Container::scalar_dtor(unsigned int flags) {
-    if (m_sub.m_begin) {
-        ReleaseRange(m_sub.m_begin, m_sub.m_end, &m_sub, flags);
-        FreeMem(m_sub.m_begin, g_alloc);
-    }
-    m_sub.m_begin = 0;
-    m_sub.m_end = 0;
-    m_sub.m_cap = 0;
-    if (flags & 1) {
-        FreeMem(this, g_alloc);
-    }
-    return this;
-}
+
+// FUNCTION: 00424840 ??_GContainer@@QAEPAXI@Z
+void Destroy(Container* p) { delete p; }

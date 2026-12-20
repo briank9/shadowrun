@@ -1,52 +1,75 @@
-// STATUS: 5.5% partial
-// FLAGS: /O2 /Gy
-extern void* g_heap;
-extern "C" void __stdcall Mem_Free(void* p, void* heap);
+// STATUS: MATCH twin of 004ec980
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <list>
+#include <new>
 
-struct HandleEntry {
-    void* ptr;
-    unsigned int gen;
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+extern void* DAT_011e86d8;
+
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
 };
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
+struct Obj;
+struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-struct ListNode {
-    ListNode* next;
-    ListNode* prev;
-    unsigned int handle;
-};
-
-struct Registry {
-    int f00;
-    ListNode* head;
-    int count;
-    int pruneInvalidList();
-};
-
-static inline bool isValid(unsigned int h) {
-    HandleEntry e = g_HandleTable[h & 0xffff];
-    return (unsigned __int64)e.gen == (unsigned __int64)h && e.ptr != 0;
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
 }
 
+struct Handle {
+  unsigned h;
+  __forceinline Obj* Get() const { return Resolve(&g_HandleTable[h & 0xffff], h); }
+};
+
+typedef std::list<Handle, GameAlloc<Handle> > L;
+
+struct HandleList {
+  L list;
+  int CountValid();
+};
+
 // FUNCTION: 0072ad10
-int Registry::pruneInvalidList() {
-    ListNode* sentinel = head;
-    ListNode* cur = sentinel->next;
-    int valid = 0;
-    while (cur != sentinel) {
-        if (isValid(cur->handle)) {
-            ++valid;
-            cur = cur->next;
-        } else {
-            ListNode* next = cur->next;
-            if (cur != head) {
-                cur->prev->next = next;
-                cur->next->prev = cur->prev;
-                Mem_Free(cur, g_heap);
-                --count;
-            }
-            cur = next;
-        }
-    }
-    return valid;
+int HandleList::CountValid() {
+  L::iterator end = list.end();
+  L::iterator it = list.begin();
+  int n = 0;
+  while (it != end) {
+    if (it->Get() != 0) { ++n; ++it; }
+    else it = list.erase(it);
+  }
+  return n;
 }

@@ -1,40 +1,43 @@
-// STATUS: 38.7% partial
-// FLAGS: /O1 /Gy
-extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size);
-extern "C" void* __stdcall Wrap_Realloc(void* p, unsigned int size);
+// STATUS: MATCH twin of 00b835f9
+// FUNCTION: 00b86de8
+// FLAGS: /O1 /Gy /EHsc /MD
+
+extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int n);
+extern "C" void* __stdcall ReallocB83(void* ptr, unsigned int size);
 
 struct Elem12 {
     int a, b, c;
     void release();
 };
 
-struct ParallelVec {
-    Elem12* items;
-    void** ptrs;
-    int count;
-    int cap;
-    int eraseAt(int idx);
+struct VecB83 {
+    Elem12* m_elems;
+    int* m_ids;
+    int m_count;
+    int m_cap;
+
+    int removeAtIndex(int idx);
 };
 
-// FUNCTION: 00b86de8
-int ParallelVec::eraseAt(int idx) {
-    if (idx < 0 || idx >= count) {
+int VecB83::removeAtIndex(int idx)
+{
+    if (idx < 0 || idx >= m_count) {
         return 0;
     }
-    items[idx].release();
-    if (idx != count - 1) {
-        memmove(&items[idx], &items[idx + 1], (count - idx - 1) * 12);
-        memmove(&ptrs[idx], &ptrs[idx + 1], (count - idx - 1) * 4);
+    m_elems[idx].release();
+    if (idx != m_count - 1) {
+        memmove(&m_elems[idx], &m_elems[idx + 1], (m_count - idx) * sizeof(Elem12) - sizeof(Elem12));
+        memmove(&m_ids[idx], &m_ids[idx + 1], (m_count - idx) * sizeof(int) - sizeof(int));
     }
-    Elem12* ni = (Elem12*)Wrap_Realloc(items, (count - 1) * 12);
-    if (ni != 0 || count == 1) {
-        items = ni;
+    Elem12* newElems = (Elem12*)ReallocB83(m_elems, (m_count - 1) * sizeof(Elem12));
+    if (newElems != 0 || m_count == 1) {
+        m_elems = newElems;
     }
-    void** np = (void**)Wrap_Realloc(ptrs, (count - 1) * 4);
-    if (np != 0 || count == 1) {
-        ptrs = np;
+    int* newIds = (int*)ReallocB83(m_ids, (m_count - 1) * sizeof(int));
+    if (newIds != 0 || m_count == 1) {
+        m_ids = newIds;
     }
-    --count;
-    cap = count;
+    m_count--;
+    m_cap = m_count;
     return 1;
 }

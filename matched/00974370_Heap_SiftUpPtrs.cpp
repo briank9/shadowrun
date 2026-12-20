@@ -1,12 +1,18 @@
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
-typedef bool (__cdecl *CmpFn)(int a, int b);
+// STATUS: MATCH twin of 005b3840
+struct Iterator {
+    int* ptr;
+    Iterator operator+(int i) { Iterator it = {ptr + i}; return it; }
+    int& operator*() const { return *ptr; }
+};
+typedef bool (__cdecl *Compare)(int, int);
+
 // FUNCTION: 00974370
-void __cdecl Heap_SiftUp(int* first, int hole, int top, int val, CmpFn cmp) {
-  int idx = (hole - 1) / 2;
-  while (top < hole && cmp(first[idx], val)) {
-    first[hole] = first[idx];
-    hole = idx;
-    idx = (hole - 1) / 2;
-  }
-  first[hole] = val;
+void Heap_SiftUpPtrs(Iterator data, int index, int top, volatile int value, Compare less) {
+    int parent = (index - 1) / 2;
+    while (top < index && less(*(data + parent), value)) {
+        *(data + index) = *(data + parent);
+        index = parent;
+        parent = (index - 1) / 2;
+    }
+    *(data + index) = value;
 }

@@ -1,8 +1,12 @@
-// STATUS: 29.3% 41B exact; mov edx,[esp+4] hoisted before movq xmm0,[esp-0xc]
+// STATUS: MATCH twin of 00507480
 // FUNCTION: 0085ae00
-struct S12 { int a, b, c; };
-extern "C" void __stdcall fn_0085acd0(int x, S12 s);
-void __stdcall FUN_0085ae00(int x) {
-    S12 s;
-    fn_0085acd0(x, s);
+// FLAGS: /O2 /Gy /arch:SSE2
+struct Vec3 { float x, y, z; };
+struct Obj {
+    void Helper(void* a, Vec3 v); // 0x85acd0
+    void Wrap(void* a);
+};
+void Obj::Wrap(void* a) {
+    Vec3 v;
+    Helper(a, v);
 }

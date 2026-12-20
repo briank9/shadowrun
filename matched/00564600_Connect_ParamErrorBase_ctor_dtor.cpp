@@ -1,148 +1,129 @@
-// STATUS: 34.2% (new from disassembly; /EHsc + MapNode::entry.Get() at +0x18, 0x6630 frame)
-// FUNCTION: 00564600
-// FLAGS: /O2 /Gy /EHsc
-extern "C" {
-__declspec(dllimport) void __stdcall EnterCriticalSection(void*);
-__declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
-__declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
-__declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-}
-void __stdcall Mem_FreeOrRelease(void* p, void* heap); // 0x466680
+// STATUS: MATCH twin of 0055fca0
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
-extern int DAT_01279b10;
 
 struct StrBuf {
-    char* s;
-    ~StrBuf(); // 0x40114f
-    static void operator delete[](void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  char* s;
+  ~StrBuf();                                              // 0x40114f
+  static void operator delete[](void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
 };
 
 struct MsgArray {
-    StrBuf* p;
-    int cap;
-    MsgArray() : p(0), cap(0) {}
-    ~MsgArray() { if (p != 0) delete[] p; }
+  StrBuf* p;
+  int cap;
+  ~MsgArray() { if (p != 0) delete[] p; }
 };
-
 struct ErrorLog {
-    MsgArray msgs;
-    int count;
-    char buf[0x6608];
-    ErrorLog(); // 0x485b10
-    virtual ~ErrorLog() {}
-    void Dump(); // 0x48e5a0
+  MsgArray msgs;
+  int count;
+  char buf[0x6608];
+  ErrorLog();                                             // 0x485b10
+  virtual ~ErrorLog() {}
+  void Report();
 };
 
-int __cdecl Debug_Assert(const wchar_t* msg, int extra); // 0x4811c0
-void __cdecl NotifyLoaded(void* obj); // 0x47c770
+struct CriticalSection { char data[24]; };
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);
 
-struct LoadedObj {
-    int vtbl;
-    void* ptr4;
-    int pad8;
-    volatile long refCount;
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+
+struct Lock {
+    CriticalSection cs;
+    volatile long count;
+    void Enter() { EnterCriticalSection(&cs); InterlockedIncrement(&count); }
+    void Leave() { InterlockedDecrement(&count); LeaveCriticalSection(&cs); }
 };
 
-struct RefPtr {
-    void* ptr;
-    RefPtr(LoadedObj* o) {
-        if (o) {
-            ptr = o->ptr4;
-            InterlockedIncrement(&o->refCount);
-        } else {
-            ptr = 0;
-        }
-    }
-    ~RefPtr(); // 0x40155f
-};
-
-struct MapSlot {
-    void Assign(RefPtr* r); // 0x49b540
-};
-
-struct MapEntry {
-    LoadedObj* Get(); // 0x49b1b0
-};
-
-struct MapNode {
-    char pad[0x18];
-    MapEntry entry;
-};
-
-struct MapBase {
-    int pad0;
-    MapNode* head;
-    int pad8;
-    char cs[0x18];
-    volatile long lockRef;
-    MapSlot* GetOrCreate(unsigned id); // 0x49cf00
-};
-
-extern MapBase* g_map; // 0x127795c
-
-struct MapIter {
-    MapBase* m;
-    MapNode* node;
-    MapIter(MapBase* map, unsigned id); // 0x49bc20
-    ~MapIter() {
-        InterlockedDecrement(&m->lockRef);
-        LeaveCriticalSection(m->cs);
-    }
-};
-
-struct Reader {
-    virtual void v0();
-    virtual unsigned GetId();
-    char pad[0x24];
-    int dbgInfo; // +0x28
-};
-
-LoadedObj* __cdecl Archive_ReadObj(Reader* r, ErrorLog* log, int a, int b); // 0x46dfc0
-
+typedef unsigned __int64 Key;
 struct Stream {
-    char pad0[8];
-    Reader* reader;
-    char padc[0x10];
-    int* flag1c;
+    virtual void v0();
+    virtual const Key& Id();
+    char pad[0x24];
+    const char* name;
+    const char* Name() const { return name; }
 };
-
-struct Param {
-    Stream* s;
-    void Release(); // 0x489100
+struct Object {
+    unsigned field;
+    unsigned handle;
+    unsigned field8;
+    volatile long refs;
 };
-
-namespace Connect {
-struct ParamErrorBase {
-    static int __cdecl ctor_dtor(Param* p);
+struct Ref {
+    unsigned handle;
+    Object* Get();
+    void Assign(Object*);
+    Ref(Object* obj) {
+        handle = obj ? obj->handle : 0;
+        if (obj) InterlockedIncrement(&obj->refs);
+    }
+    ~Ref();
+    Ref& operator=(const Ref&);
 };
+struct Entry {
+    char pad[0x18];
+    Ref value;
+};
+struct Cache {
+    int field;
+    Entry* head;
+    unsigned size;
+    Lock lock;
+    Ref& operator[](const Key&);
+    void Store(const Key& key, const Ref& ref) {
+        lock.Enter();
+        Ref& value = (*this)[key];
+        value = ref;
+        lock.Leave();
+    }
+};
+extern Cache* g_cache;
+extern void* g_type;
+struct Lookup {
+    Cache* cache;
+    Entry* entry;
+    Lookup(Cache*, const Key&);
+    ~Lookup() { cache->lock.Leave(); }
+};
+struct Request {
+    char pad[8];
+    Stream* stream;
+    char padC[0x10];
+    Ref* result;
+};
+struct Job {
+    Request* request;
+    void Complete();
+};
+Object* Serial_CreateObjectFromClass(Stream*, ErrorLog*, int, void*);
+int Debug_Report(const wchar_t*, ...);
 
-int __cdecl ParamErrorBase::ctor_dtor(Param* p) {
-    Reader* rd = p->s->reader;
-    MapIter it(g_map, rd->GetId());
-    LoadedObj* obj;
-    if (it.node != it.m->head) {
-        obj = it.node->entry.Get();
-    } else {
+// FUNCTION: 00564600
+int LoadResource(Job* job)
+{
+    Request* request = job->request;
+    Stream* stream = request->stream;
+    const Key& id = stream->Id();
+    Lookup lookup(g_cache, id);
+    Object* object;
+    Entry* end = lookup.cache->head;
+    if (lookup.entry != end)
+        object = lookup.entry->value.Get();
+    else {
         ErrorLog log;
-        obj = Archive_ReadObj(rd, &log, 4, DAT_01279b10);
+        object = Serial_CreateObjectFromClass(stream, &log, 4, g_type);
         if (log.count > 0) {
-            log.Dump();
-            if (Debug_Assert(L"failed load, check spew log", rd->dbgInfo)) __debugbreak();
+            log.Report();
+            if (Debug_Report(L"%S : failed load, check spew log", stream->Name()))
+                __debugbreak();
         }
-        RefPtr ref(obj);
-        unsigned id = rd->GetId();
-        MapBase* m = g_map;
-        EnterCriticalSection(m->cs);
-        InterlockedIncrement(&m->lockRef);
-        m->GetOrCreate(id)->Assign(&ref);
-        InterlockedDecrement(&m->lockRef);
-        LeaveCriticalSection(m->cs);
+        Ref ref(object);
+        g_cache->Store(stream->Id(), ref);
     }
-    int* f = p->s->flag1c;
-    if (f && *f == 0) {
-        NotifyLoaded(obj);
-    }
-    p->Release();
+    request = job->request;
+    if (request->result && !request->result->handle)
+        request->result->Assign(object);
+    job->Complete();
     return 0;
-}
 }

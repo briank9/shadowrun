@@ -1,49 +1,40 @@
-// STATUS: PARTIAL
-// Map_FindOrInsertIntKey (007efdc0)
-struct Pair {
-  int k;
-  int pad;
-  int v1;
-  int v2;
-};
-struct Node {
-  Node* left;
-  Node* parent;
-  Node* right;
-  int pad;
-  int key;
-  int pad2;
-  int val1;
-  int val2;
-  unsigned char color;
-  unsigned char isNil;
-};
-struct Map {
-  int pad;
-  Node* head;
-  Node** f_7ef8a0(Node** out, Node* where, Pair* val);
-  int* findOrInsert(int* key) {
-    Node* where = head;
-    Node* p = where->parent;
-    while (!p->isNil) {
-      if (p->key < *key) {
-        p = p->right;
-      } else {
-        where = p;
-        p = p->left;
-      }
-    }
-    if (where == head || *key < where->key) {
-      Pair val;
-      val.k = *key;
-      val.v1 = 0;
-      val.v2 = 0;
-      Node* out;
-      f_7ef8a0(&out, where, &val);
-      return &out->val1;
-    }
-    return &where->val1;
+// STATUS: MATCH twin of 007efd10
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <map>
+#include <new>
+
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+extern void* DAT_011e86d8;
+
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
   }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
 };
-// FUNCTION: 007efdc0 ?findOrInsert@Map@@QAEPAHPAH@Z
-int* fn(Map* m, int* k) { return m->findOrInsert(k); }
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
+
+typedef unsigned __int64 T;
+typedef std::map<int, T, std::less<int>, GameAlloc<std::pair<const int, T> > > M;
+
+// FUNCTION: 007efdc0
+T& Use(M& m, const int& k) { return m[k]; }

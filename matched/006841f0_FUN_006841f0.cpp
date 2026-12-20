@@ -1,29 +1,24 @@
-// FUNCTION: 006841f0
-inline void* operator new(unsigned int, void* p) { return p; }
-struct Base_6841f0 {
-  virtual void vf0();
+// STATUS: 95.8% copied from near-twin 006864d0, which matches
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#include <string.h>
+#pragma intrinsic(memcpy)
+extern char IIdent_vftable;      // 0xf0afd4
+extern char Moniker_vftable;     // 0xf0afe0
+
+struct MonX {
+  void* vptr;
   int data[16];
+  __int64 key;                   // +0x48
+  int tail;                      // +0x50
 };
-struct Src_6841f0 : Base_6841f0 {
-  int pad;
-  int m_48;
-  int m_4c;
-  int m_50;
-};
-struct Obj_6841f0 : Base_6841f0 {
-  int pad;
-  int m_48;
-  int m_4c;
-  int m_50;
-  Obj_6841f0(const Src_6841f0* src);
-};
-Obj_6841f0::Obj_6841f0(const Src_6841f0* src) {
-  const int* p = src ? &src->m_48 : 0;
-  m_48 = p[0];
-  m_4c = p[1];
-  for (int i = 0; i < 16; ++i) data[i] = src->data[i];
-  m_50 = src->m_50;
-}
-void copy_6841f0(Obj_6841f0* dst, const Src_6841f0* src) {
-  if (dst) new (dst) Obj_6841f0(src);
+
+// FUNCTION: 006841f0
+void __stdcall MonX_CopyFrom(MonX* d, const MonX* s) {
+  if (d == 0) return;
+  const __int64* k = s ? &s->key : 0;
+  d->key = *k;
+  d->vptr = &IIdent_vftable;
+  memcpy(d->data, s->data, 64);
+  d->vptr = &Moniker_vftable;
+  d->tail = s->tail;
 }

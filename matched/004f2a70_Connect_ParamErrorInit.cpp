@@ -1,18 +1,14 @@
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /GS-
-struct __declspec(align(16)) Quat_4f2a70 {
-    char d[0x10];
-    void fromEuler(const void* e);
-};
-struct ParamError_4f2a70 {
-    ParamError_4f2a70* init(int a, int b, const Quat_4f2a70* q);
-    ParamError_4f2a70* build(int a, int b, const void* e);
-};
-
+// STATUS: MATCH twin of 008fa090
 // FUNCTION: 004f2a70
-ParamError_4f2a70* ParamError_4f2a70::build(int a, int b, const void* e)
-{
-    Quat_4f2a70 q;
-    q.fromEuler(e);
-    return init(a, b, &q);
+__declspec(align(16)) struct Quat {
+    float x, y, z, w;
+    Quat(const float* euler);
+};
+struct ParamError {
+    void init(int a, int b, const Quat* q, int d);
+    void create(int a, int b, const float* euler, int d);
+};
+void ParamError::create(int a, int b, const float* euler, int d) {
+    Quat q(euler);
+    init(a, b, &q, d);
 }

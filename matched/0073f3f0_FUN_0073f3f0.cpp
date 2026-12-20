@@ -1,5 +1,6 @@
-// STATUS: 93.2% sr XUI value-command post; last diff is esi push placement vs first store
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: MATCH (from twin 0073f510)
+// Allocates a 0x10-byte sr::XUISingleIntCommand(value) (throws bad_alloc on failure) and pushes it onto the
+// global command queue under its critical section.
 namespace std {
 class exception {
 public:
@@ -16,26 +17,39 @@ public:
   virtual ~bad_alloc() {}
 };
 }
+
 inline void* operator new(unsigned, void* p) { return p; }
 struct CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
-void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
+
+void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);   // 0x4665d0
 extern void* DAT_011e86d8;
+
 namespace sr {
-struct XUICommandData { int type; int size; XUICommandData() { *(volatile int*)&size = 4; } };
-struct XUIValBase : XUICommandData { XUIValBase(int v) { type = 0x25; size = v; } };
-struct XUIValCommand : XUIValBase { virtual void vf0(); int value; XUIValCommand(int v) : XUIValBase(v) { value = v; } };
+struct XUICommandData { int type; int size; XUICommandData() { size = 4; } };
+struct XUIIntCommand : XUICommandData { virtual void vf0(); XUIIntCommand(int v) { type = 0x25; size = v; } };
+struct XUISingleIntCommand : XUIIntCommand {
+  virtual void vf0();
+  int value;
+  XUISingleIntCommand(int v) : XUIIntCommand(v) { value = v; }
+};
 }
-struct ChunkArray { void Push4(void* const& item); };
-struct CommandQueue { CRITICAL_SECTION cs; ChunkArray arr; };
-extern CommandQueue* g_commandQueue;
+
+struct ChunkArray { void Push4(void* const& item); };   // 0x73e9a0
+
+struct CommandQueue {
+  CRITICAL_SECTION cs;   // +0
+  ChunkArray arr;        // +0x18
+};
+extern CommandQueue* g_commandQueue;   // 0x1953f58
+
 // FUNCTION: 0073f3f0
-void PostValCommand(int value)
+void PostSingleIntCommand(int value)
 {
   void* mem = Mem_AllocWithTlsHeap(0x10, DAT_011e86d8);
   if (mem == 0) throw std::bad_alloc();
-  sr::XUIValCommand* cmd = new (mem) sr::XUIValCommand(value);
+  sr::XUISingleIntCommand* cmd = new (mem) sr::XUISingleIntCommand(value);
   CommandQueue* q = g_commandQueue;
   EnterCriticalSection(&q->cs);
   q->arr.Push4((void*&)cmd);

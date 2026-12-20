@@ -1,10 +1,15 @@
-// STATUS: 73.3% ecx vs edx and store order for lo/hi before tail jmp
-struct Range { int lo; int hi; };
-void Target(int a, int b, int lo, int hi);
+// STATUS: MATCH twin of 00554000
+// Forwarder (thiscall member): passes two leading arguments through; takes a pair pointer and an index; a negative
+// index is replaced by the pair's second entry, then the pair's first entry and the index are tail-jumped to the worker.
+struct Fw_00553fc0 {
+    void __thiscall FUN_00552e60(int x, int y, int a, int b);
+    void __thiscall FUN_00553fc0(int x, int y, const int* p, int i);
+};
+
 // FUNCTION: 00553fc0
-void Wrap(int a, int b, Range* r, int n) {
-    int hi = n;
-    int lo = r->lo;
-    if (hi < 0) hi = r->hi;
-    Target(a, b, lo, hi);
+void Fw_00553fc0::FUN_00553fc0(int x, int y, const int* p, int i)
+{
+    if (i < 0) i = p[1];
+    int a = p[0]; a = a ? a : a;
+    FUN_00552e60(x, y, a, i);
 }

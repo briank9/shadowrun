@@ -1,34 +1,34 @@
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// FUNCTION: 00424320 ?Create@Vignette5@@SGJPAXPAPAU1@@Z
-extern "C" void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
-extern void* g_xuiHeap;
+// STATUS: MATCH twin of 004240a0
+// Vignette5 XUI class factory: *ppvObj = 0; new Vignette5 (0xb8 bytes, UI heap); the base scene ctor is out of
+// line (may throw -> EH frame), Vignette5's own ctor is inline (vptr + m_b24 = true).
+typedef long HRESULT;
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
+extern void* g_uiHeap;                                 // DAT_011e18b8
 
-struct BaseVignette {
-    void* vtbl;
-    void* xuiScene;
-    unsigned char pad08[0x1c];
-    unsigned char f24;
-    unsigned char pad25[0xb8 - 0x25];
-    BaseVignette();
+struct VignetteBase {
+  VignetteBase();
+  virtual ~VignetteBase();
+  void* m_hObj;                                        // +0x04
+  int pad_8[7];
+  bool m_b24;                                          // +0x24
+  char pad_25[0xb8 - 0x25];
 };
 
-struct Vignette5 : BaseVignette {
-    static void* operator new(unsigned int size) {
-        return Mem_AllocWithTlsHeap(size, g_xuiHeap);
-    }
-    static void operator delete(void*) {}
-    Vignette5() : BaseVignette() {
-        vtbl = (void*)0xf0c894;
-        f24 = 1;
-    }
-    static long __stdcall Create(void* scene, Vignette5** out);
+struct Vignette5 : VignetteBase {
+  static void* operator new(unsigned int size) { return Mem_AllocWithTlsHeap(size, g_uiHeap); }
+  static void operator delete(void* p);
+  Vignette5() { m_b24 = true; }
+  virtual ~Vignette5();
+  static HRESULT __stdcall CreateInstance(void* hObj, void** ppvObj);
 };
 
-long __stdcall Vignette5::Create(void* scene, Vignette5** out) {
-    *out = 0;
-    Vignette5* p = new Vignette5();
-    if (!p) return (long)0x8007000e;
-    p->xuiScene = scene;
-    *out = p;
-    return 0;
+// FUNCTION: 00424320
+HRESULT __stdcall Vignette5::CreateInstance(void* hObj, void** ppvObj) {
+  *ppvObj = 0;
+  Vignette5* pThis = new Vignette5;
+  if (!pThis)
+    return 0x8007000e;
+  pThis->m_hObj = hObj;
+  *ppvObj = pThis;
+  return 0;
 }

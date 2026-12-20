@@ -1,16 +1,21 @@
-// FUNCTION: 0x00ba0cde
-// STATUS: PARTIAL (46.7%)
-typedef void (__stdcall *CSFunc)(void*);
-struct Table {
-    int GetChildAndRelease(int a);
+// FLAGS: /O1 /Gy
+// STATUS: MATCH twin of 00ba0cde
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
+
+extern int g_cs;
+
+struct Arr {
+    int Lookup(int x);
 };
-extern char g_cs[];
-extern Table* g_table;
-extern "C" void __stdcall EnterCriticalSection(void*);
-extern "C" void __stdcall LeaveCriticalSection(void*);
-int __stdcall Table_GetChildLocked(int a) {
-    EnterCriticalSection(g_cs);
-    int r = g_table->GetChildAndRelease(a);
-    LeaveCriticalSection(g_cs);
+extern Arr g_arr;
+
+// FUNCTION: 00ba0cde
+int __stdcall Table_GetChildLocked(int idx)
+{
+    void* cs = &g_cs;
+    EnterCriticalSection(cs);
+    int r = g_arr.Lookup(idx);
+    LeaveCriticalSection(cs);
     return r;
 }

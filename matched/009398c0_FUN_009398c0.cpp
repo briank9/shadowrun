@@ -1,21 +1,22 @@
-// STATUS: 92.4% /MD + alloc 0x14; add ecx,1 vs mov byte[eax+4],0 order differs
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: MATCH (from twin 0093a470)
 // FUNCTION: 009398c0
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_heap;
 extern int g_objCounter;
-struct DataObj {
-    unsigned char f4;
-    int id;
-    DataObj() { int c = g_objCounter; id = c; f4 = 0; g_objCounter = c + 1; }
-};
-struct Obj : DataObj {
-    virtual void vf();
-    char pad[8];
-};
-Obj* __cdecl Obj_Create() {
-    void* p = Mem_AllocWithTlsHeap(0x14, g_heap);
+extern "C" char Obj_009398c0_vt[];
+void* __cdecl Create_009398c0() {
+    char* p = (char*)Mem_AllocWithTlsHeap(0x14, g_heap);
     if (p == 0) throw std::bad_alloc();
-    return new (p) Obj();
+    int c = g_objCounter;
+    *(int*)(p + 8) = c;
+    c += 1;
+    _ReadWriteBarrier();
+    *(unsigned char*)(p + 4) = 0;
+    g_objCounter = c;
+    *(void**)p = Obj_009398c0_vt;
+    return p;
 }

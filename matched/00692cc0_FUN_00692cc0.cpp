@@ -1,38 +1,25 @@
-// FLAGS: /O2 /Gy /arch:SSE2
-// FUNCTION: 00692cc0 ?Resize@Arr@@QAEXH@Z
-extern "C" void* __stdcall HeapAllocWrap(unsigned int size, void* heap);
-extern "C" void __stdcall HeapFreeWrap(void* p, void* heap);
-extern void* g_freeHeap;
-extern int g_allocHeap;
-
-struct Elem {
-    unsigned char data[0x44];
-    Elem();
-};
-
-inline void* __cdecl operator new[](unsigned int size, void* heap) {
-    return HeapAllocWrap(size, heap);
-}
-inline void __cdecl operator delete[](void* p, void* heap) {
-    HeapFreeWrap(p, heap);
-}
-
-struct Arr {
-    Elem* m_data;
-    int m_count;
-    void Resize(int n);
-};
-
-void Arr::Resize(int n) {
-    if (n == m_count) return;
-    if (n > 0) {
-        if (m_data) {
-            HeapFreeWrap(m_data, g_freeHeap);
+// STATUS: MATCH (from twin 007eb7d0)
+struct AllocDesc { int x; };
+extern AllocDesc g_allocDesc;
+extern void* g_heap;
+void* operator new[](unsigned int bytes, AllocDesc& d) throw();
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
+struct E16d { char npad3[52]; int p0, p1; int a, b; E16d() throw() { a = 0; b = 0; } };
+template<class T> struct Arr {
+    T* data;
+    int capacity;
+    void SetSize(int n) {
+        if (n == capacity) return;
+        if (n > 0) {
+            if (data) delete[] data;
+            capacity = n;
+            data = new (g_allocDesc) T[n];
+        } else {
+            delete[] data;
+            data = 0;
         }
-        m_count = n;
-        m_data = new (&g_allocHeap) Elem[n];
-    } else {
-        HeapFreeWrap(m_data, g_freeHeap);
-        m_data = 0;
     }
-}
+};
+template struct Arr<E16d>;
+// FUNCTION: 00692cc0

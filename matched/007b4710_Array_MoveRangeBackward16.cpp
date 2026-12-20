@@ -1,12 +1,13 @@
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-struct Elem16 {
-  double d;
-  float f;
+// STATUS: MATCH twin of 007b1520
+// copy_backward of 0x10-byte elements (memberwise operator=, x87 for float/double), the loop in an inline
+// template taking the pointers BY VALUE, called from the function (gives the edx = last - dest induction).
+struct T {
+    double f_0;
+    float f_8;
+    char pad_c[0x4];
+    T& operator=(const T& o) { f_0 = o.f_0; f_8 = o.f_8; return *this; }
 };
+template<class B1, class B2> B2 CopyBackT(B1 f, B1 l, B2 d) { while (f != l) *--d = *--l; return d; }
 
 // FUNCTION: 007b4710
-void Array_MoveRangeBackward16(Elem16* first, Elem16* last, Elem16* dest) {
-  while (first != last) {
-    *--dest = *--last;
-  }
-}
+T* CopyBack_007b4710(T* first, T* last, T* dest) { return CopyBackT(first, last, dest); }

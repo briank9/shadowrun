@@ -1,44 +1,50 @@
-// FUNCTION: 0x00679ce0
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc
-struct LogCat {
-    char pad[9];
-    char f9, f10, f11;
-    char pad2[0x60];
-    int level; // 0x6c
+// STATUS: MATCH twin of 00679c10
+struct LogObj {
+  char pad_0[9];
+  char f9;
+  char fa;
+  char fb;
+  char pad_c[0x60];
+  int f6c;
 };
 
-struct Logger {
-    LogCat* cat;
-    int threshold;
-    Logger(int one, const char* name); // 0x473140
+struct LogSlot {
+  LogObj* obj;
+  int level;
+  int pad_8;
+  LogSlot(int level, const char* name);
+  bool Enabled() const {
+    LogObj* o = obj;
+    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= o->f6c;
+  }
 };
 
-extern Logger* g_netLogger; // 0x193e0ec
-extern unsigned int g_netLoggerInit; // 0x193e0e8
-extern Logger g_netLoggerObj; // 0x193e0dc
-extern void __cdecl CritSect_Enter(); // 0x471d60
-extern void __cdecl CritSect_Leave();
-extern void __cdecl Log_Print(Logger* l, const char* msg);
-extern void __cdecl Counter_Dec(void* self);
+void __stdcall CritSect_EnterAddRef();
+void __stdcall CritSection_ReleaseRef();
+int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
 
-void __fastcall Network_StopSessionEnum(void* self) {
-    Logger* l = g_netLogger;
-    if (!l) {
-        CritSect_Enter();
-        if (!g_netLogger) {
-            if ((g_netLoggerInit & 1) == 0) {
-                g_netLoggerInit |= 1;
-                g_netLoggerObj.Logger::Logger(1, "network");
-            }
-            g_netLogger = &g_netLoggerObj;
-        }
-        l = g_netLogger;
-        CritSect_Leave();
+extern LogSlot* g_sessLog;                // 0x193e0ec
+
+struct SessEnum { void Stop(); };          // 0x69d230
+struct NetSess {
+  char pad_0[0x18];
+  SessEnum en;                             // +0x18
+  void StopEnum();
+};
+
+// FUNCTION: 00679ce0
+void NetSess::StopEnum() {
+  LogSlot* p = g_sessLog;
+  if (p == 0) {
+    CritSect_EnterAddRef();
+    p = g_sessLog;
+    if (p == 0) {
+      static LogSlot s_slot(1, "network");
+      p = &s_slot;
+      g_sessLog = p;
     }
-    LogCat* c = l->cat;
-    if ((c->f9 || c->f10 || c->f11) && c->level <= l->threshold) {
-        Log_Print(l, "stoping session enumeration");
-    }
-    Counter_Dec(self);
+    CritSection_ReleaseRef();
+  }
+  if (p->Enabled()) Log_PrintFormatted(p, "stoping session enumeration");
+  en.Stop();
 }

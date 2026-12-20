@@ -1,69 +1,95 @@
-// STATUS: 9.4% (new file from disassembly) handle list resize
-// FUNCTION: 00571430
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: MATCH twin of 00543ec0
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
-struct HandleObj {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6();
-    virtual void destroy(); // +0x1c
-};
-struct HandleEntry {
-    HandleObj* ptr;
-    unsigned int tag;
-};
-extern HandleEntry g_handleTable[1]; // 0x11e8cf0
-struct AllocTag;
-extern AllocTag* g_allocTag; // 0x11e86e0
-extern AllocTag* g_freeTag;  // 0x11e86d8
-extern "C" void* __stdcall Mem_Alloc(unsigned int size, AllocTag* tag);
-extern "C" void __stdcall Mem_Free(void* ptr, AllocTag* tag);
+struct AllocDesc { void* h; };
+extern AllocDesc g_allocDesc;                         // 0x011e86e0
+extern void* g_heap;                                  // 0x011e86d8
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+__forceinline void* operator new[](unsigned int bytes, AllocDesc& d) {
+    void* p = Mem_AllocWithTlsHeap(bytes, d.h);
+    if (!p) throw std::bad_alloc();
+    return p;
+}
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
-struct HandleRef {
-    unsigned int h;
-    HandleRef() : h(0) {}
-    HandleObj* get() const {
-        HandleEntry e = g_handleTable[h & 0xffff];
-        if (e.tag == h && e.ptr) return e.ptr;
-        return 0;
+struct Obj {
+  virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+  virtual void s04(); virtual void s05(); virtual void s06();
+  virtual void Release();   // +0x1c
+};
+struct HandleEntry { Obj* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HandleEntry e;
+  e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+struct Hnd { unsigned v; Hnd(); };                    // ctor 0x005191a0
+
+template<class T> struct Array {
+    T* data;
+    int capacity;
+    __forceinline void Resize(int n) {
+        if (n == capacity) return;
+        if (n > 0) {
+            T* nd = new (g_allocDesc) T[n];
+            if (data) {
+                int c = n < capacity ? n : capacity;
+                while (c) { --c; nd[c] = data[c]; }
+                delete[] data;
+            }
+            data = nd;
+        } else {
+            delete[] data;
+            data = 0;
+        }
+        capacity = n;
     }
 };
-void* operator new[](size_t sz, AllocTag* tag) {
-    return Mem_Alloc((unsigned int)sz, tag);
-}
+
 namespace Elemental {
 struct List {
-    char pad[0xc0];
-    HandleRef* m_data;
-    int m_size;
-    virtual void vf23(unsigned short newSize);
+  char pad_0[0xc0];
+  Array<Hnd> items;   // +0xc0
+  void vf23(unsigned short n);
+  __forceinline void RelA(int from, int to) {
+    for (int i = from; i < to; i++) {
+      unsigned* ph = &items.data[i].v;
+      Obj* o = Resolve(&g_HandleTable[*ph & 0xffff], *ph);
+      if (o) o->Release();
+    }
+  }
+  __forceinline void RelB(int i) {
+      unsigned* ph = &items.data[i].v;
+      Obj* o = Resolve(&g_HandleTable[*ph & 0xffff], *ph);
+      if (o) o->Release();
+  }
+  __forceinline void ReleaseRange(int from, const int& to) {
+    for (int i = from; i < to; i++) {
+      unsigned* ph = &items.data[i].v;
+      Obj* o = Resolve(&g_HandleTable[*ph & 0xffff], *ph);
+      if (o) o->Release();
+    }
+  }
 };
-void List::vf23(unsigned short newSize) {
-    int oldSize = m_size;
-    int n = (int)newSize;
-    for (int i = n; i < oldSize; ++i) {
-        HandleObj* o = m_data[i].get();
-        if (o) o->destroy();
-    }
-    if (n != m_size) {
-        if (n > 0) {
-            HandleRef* buf = new (g_allocTag) HandleRef[n];
-            if (m_data) {
-                int copy = (n < m_size) ? n : m_size;
-                while (copy > 0) {
-                    --copy;
-                    buf[copy].h = m_data[copy].h;
-                }
-                Mem_Free(m_data, g_freeTag);
-            }
-            m_data = buf;
-        } else {
-            Mem_Free(m_data, g_freeTag);
-            m_data = 0;
-        }
-        m_size = n;
-    }
-    for (int i = oldSize; i < n; ++i) {
-        m_data[i].h = 0;
-    }
+
+// FUNCTION: 00571430
+void List::vf23(unsigned short count)
+{
+  int old = items.capacity;
+  if (old > count) {
+    for (int i = count; i < old; i++) RelB(i);
+  }
+  items.Resize(count);
+  for (int i = old; i < count; i++) items.data[i].v = 0;
 }
 }

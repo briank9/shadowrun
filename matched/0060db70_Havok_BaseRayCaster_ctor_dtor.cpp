@@ -1,20 +1,20 @@
-// FUNCTION: 0x0060db70
-// STATUS: PARTIAL (5.5%)
-extern void* g_rayAllVtbl;
-extern void* g_collectorVtbl;
-extern void* g_baseRayVtbl;
-struct Collector {
-    void* vtbl;
-    ~Collector();
+// STATUS: 67.0% (from twin 0067cef0)
+namespace Havok {
+struct BaseRayCaster {
+  char pad[0x4c];
+  virtual ~BaseRayCaster() {}
 };
-struct RayCasterAllHits {
-    void* vtbl;
-    char pad4[0x4c];
-    Collector m_col;
-    ~RayCasterAllHits();
+}
+
+namespace PCNetwork {
+struct PartyState {
+  ~PartyState();
 };
-RayCasterAllHits::~RayCasterAllHits() {
-    vtbl = &g_rayAllVtbl;
-    m_col.vtbl = &g_collectorVtbl;
-    vtbl = &g_baseRayVtbl;
+struct PartyStateTransaction : Havok::BaseRayCaster {
+  PartyState state;
+  virtual ~PartyStateTransaction();
+};
+
+// FUNCTION: 0060db70
+PartyStateTransaction::~PartyStateTransaction() {}
 }

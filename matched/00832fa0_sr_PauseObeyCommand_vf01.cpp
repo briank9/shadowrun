@@ -1,36 +1,36 @@
-// STATUS: 28.7% Table::find param order / stack-address thiscall
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-extern "C" int g_key1;
-extern "C" int g_key2;
+// STATUS: MATCH twin of 00832ae0
+extern int g_table1, g_table2;
+struct Finder { int Find(int key, int table); };
+inline int Lookup(int key, int table) {
+    Finder finder;
+    return finder.Find(key, table);
+}
 struct Stream {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void write(void* p, int n);
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual void Serialize(void*, int);
 };
-struct Res {
-    char pad0[0xc];
-    int err;
+struct Info {
+    char reserved[0xc];
+    int version;
 };
-struct Table {
-    int __thiscall find(int key, Res* r);
-    int __thiscall find(int k1, int k2, Res* r);
+
+namespace sr {
+struct Command {
+    char reserved[0x10];
+    void vf01(Stream*, int, Info*);
 };
-struct PauseObeyCommand {
-    char pad0[0x10];
-    int m_10;
-    void __thiscall baseVf01(Stream* s, int key);
-    void __thiscall vf01(Stream* s, Table tbl, Res* r);
+struct PauseObeyCommand : Command {
+    int activity;
+    void vf01(Stream*, int, Info*);
 };
+
 // FUNCTION: 00832fa0
-void __thiscall PauseObeyCommand::vf01(Stream* s, Table tbl, Res* r) {
-    int k1 = tbl.find(g_key1, r);
-    int k2 = tbl.find(k1, g_key2, r);
-    baseVf01(s, k2);
-    if (r->err < 1) {
-        s->write(&m_10, 4);
-    }
+void PauseObeyCommand::vf01(Stream* stream, int key, Info* info) {
+    Finder finder;
+    int index = finder.Find(key, g_table1);
+    Command::vf01(stream, Lookup(index, g_table2), info);
+    if (info->version <= 0)
+        stream->Serialize(&activity, sizeof(activity));
+}
 }

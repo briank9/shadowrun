@@ -1,23 +1,27 @@
-// STATUS: PARTIAL
-struct Stream_618a50 {
-    virtual void pad0(); virtual void pad1(); virtual void pad2();
-    virtual void pad3(); virtual void pad4(); virtual void pad5();
-    virtual void pad6();
-    virtual void vf1C(void* ptr, int size);
+// STATUS: 97.9% copied from near-twin 0089aba0, which matches
+// Anim::AnimTransHolderState::vf02: base serialize, then (old data version) stream the 1-byte field at +0x3c.
+struct Stream {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+  virtual void v4(); virtual void v5(); virtual void v6();
+  virtual void Serialize(void* p, int size);
 };
-struct Param_618a50 { char pad[0x0c]; int m_0c; };
-void __stdcall Serialize_WriteSizeWord(Stream_618a50* s, Param_618a50* p);
+struct Info {
+  char pad_0[0xc];
+  int version;                                         // +0x0c
+};
 
-struct Obj_618a50 {
-    char pad[0x1e];
-    unsigned char m_1e;
-    void fn(Stream_618a50* s, Param_618a50* p);
+struct Base {
+  void vf02(Stream* s, Info* info);
+};
+struct AnimTransHolderState : Base {
+  char pad_0[0x68];
+  int field_3c;                                        // +0x68
+  void vf02(Stream* s, Info* info);
 };
 
 // FUNCTION: 00618a50
-void Obj_618a50::fn(Stream_618a50* s, Param_618a50* p)
-{
-    Serialize_WriteSizeWord(s, p);
-    if (p->m_0c <= 0)
-        s->vf1C(&m_1e, 1);
+void AnimTransHolderState::vf02(Stream* s, Info* info) {
+  Base::vf02(s, info);
+  if (info->version <= 0)
+    s->Serialize(&field_3c, 1);
 }

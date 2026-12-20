@@ -1,19 +1,23 @@
-// STATUS: 20.4% original returns through one shared join (test eax after the alloc, and [eax+4],0 /O1 style); ours branches out early. Partial.
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-void* __stdcall Alloc427700(unsigned n);
-struct Obj7b0 { int f0; int f4; int f8; };
+// FLAGS: /O1 /Gy
+// STATUS: MATCH twin of 00b7b0b3
+struct Obj12 {
+    void* f0;
+    int f4;
+    int f8;
+};
+void* __stdcall Alloc12(unsigned size);
 
 // FUNCTION: 00b7b0b3
-int __stdcall FUN_00b7b0b3(int v, Obj7b0** out) {
-  Obj7b0* p = (Obj7b0*)Alloc427700(12);
-  if (p) {
-    p->f4 = 0;
-    p->f8 = 0x5840;
-  }
-  if (p) {
-    p->f0 = v;
-    *out = p;
+int __stdcall FUN_00b7b0b3(void* a, Obj12** out) {
+    Obj12* o = (Obj12*)Alloc12(12);
+    if (o) {
+        o->f4 = 0;
+        o->f8 = 0x5840;
+    } else {
+        o = 0;
+    }
+    if (o == 0) return (int)0x8007000e;
+    o->f0 = a;
+    *out = o;
     return 0;
-  }
-  return 0x8007000e;
 }

@@ -1,5 +1,12 @@
-// STATUS: 12.5% improved from 6.2% (/O1 /Gy)
-// FLAGS: /O1 /Gy
-struct Acc { int value; void SubShl4(int a); };
+// STATUS: MATCH twin of 0074c390
+struct Counter16 {
+    int v;
+    Counter16* SubScaled(int n);
+};
+
 // FUNCTION: 0089fd50
-void Acc::SubShl4(int a) { value -= (a << 4); }
+Counter16* Counter16::SubScaled(int n)
+{
+    v -= n * 16;
+    return this;
+}

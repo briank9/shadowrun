@@ -1,120 +1,129 @@
-// STATUS: 28.4%
-// FUNCTION: 0x0057cf70
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc
+// STATUS: MATCH twin of 0055fca0
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
+extern void* DAT_011e86d8;
 
-#include <windows.h>
-#include <intrin.h>
-
-extern void* g_cachePtr;
-extern void* g_classTag_01279be0;
-extern void* g_memHeap_011e86d8;
-
-struct Desc {
-    void* vtbl;
-    void* f04;
-    void* f08;
-    char pad0c[0x10];
-    int** f1c;
+struct StrBuf {
+  char* s;
+  ~StrBuf();                                              // 0x40114f
+  static void operator delete[](void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
 };
 
-struct ParamObj {
-    Desc* desc;
+struct MsgArray {
+  StrBuf* p;
+  int cap;
+  ~MsgArray() { if (p != 0) delete[] p; }
+};
+struct ErrorLog {
+  MsgArray msgs;
+  int count;
+  char buf[0x6608];
+  ErrorLog();                                             // 0x485b10
+  virtual ~ErrorLog() {}
+  void Report();
 };
 
-struct SubObj {
+struct CriticalSection { char data[24]; };
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);
+
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+
+struct Lock {
+    CriticalSection cs;
+    volatile long count;
+    void Enter() { EnterCriticalSection(&cs); InterlockedIncrement(&count); }
+    void Leave() { InterlockedDecrement(&count); LeaveCriticalSection(&cs); }
+};
+
+typedef unsigned __int64 Key;
+struct Stream {
     virtual void v0();
-    virtual int getKey();
-    char pad08[0x20];
+    virtual const Key& Id();
+    char pad[0x24];
     const char* name;
+    const char* Name() const { return name; }
 };
-
-struct CacheLock {
-    char pad00[4];
-    void* endNode;
-    char pad08[4];
-    CRITICAL_SECTION cs;
-    long refCount;
+struct Object {
+    unsigned field;
+    unsigned handle;
+    unsigned field8;
+    volatile long refs;
 };
-
-struct CacheLookup {
-    CacheLock* cache;
-    char* node;
-    CacheLookup(void* cache, int key);
-};
-
-struct ParamErrorBase {
-    void* vftable;
-    void* field_04;
-    int field_08;
-    int field_0c;
-    char pad10[0x6600];
-
-    ParamErrorBase();
-    ~ParamErrorBase();
-    void logErrors();
-};
-
-struct HandleRef {
-    void* ptr;
-    HandleRef() : ptr(0) {}
-    HandleRef(void* obj) {
-        if (obj) {
-            ptr = *(void**)((char*)obj + 4);
-            InterlockedIncrement((LONG*)((char*)obj + 0xc));
-        } else {
-            ptr = 0;
-        }
+struct Ref {
+    unsigned handle;
+    Object* Get();
+    void Assign(Object*);
+    Ref(Object* obj) {
+        handle = obj ? obj->handle : 0;
+        if (obj) InterlockedIncrement(&obj->refs);
     }
-    ~HandleRef();
+    ~Ref();
+    Ref& operator=(const Ref&);
 };
-
-struct MapBase {
-    void* findOrInsert(int key);
-    void assignNodeRef(HandleRef* ref);
+struct Entry {
+    char pad[0x18];
+    Ref value;
 };
-
-struct NodeHandle {
-    void* resolve();
+struct Cache {
+    int field;
+    Entry* head;
+    unsigned size;
+    Lock lock;
+    Ref& operator[](const Key&);
+    void Store(const Key& key, const Ref& ref) {
+        lock.Enter();
+        Ref& value = (*this)[key];
+        value = ref;
+        lock.Leave();
+    }
 };
+extern Cache* g_cache;
+extern void* g_type;
+struct Lookup {
+    Cache* cache;
+    Entry* entry;
+    Lookup(Cache*, const Key&);
+    ~Lookup() { cache->lock.Leave(); }
+};
+struct Request {
+    char pad[8];
+    Stream* stream;
+    char padC[0x10];
+    Ref* result;
+};
+struct Job {
+    Request* request;
+    void Complete();
+};
+Object* Serial_CreateObjectFromClass(Stream*, ErrorLog*, int, void*);
+int Debug_Report(const wchar_t*, ...);
 
-extern void* __cdecl Serial_CreateObjectFromClass(SubObj* sub, ParamErrorBase* err, int flags, void* tag);
-extern int __cdecl Assert_Fail(const wchar_t* fmt, const char* name);
-extern void __cdecl Handle_AssignNodeRef(void* obj);
-extern void __cdecl FreeList_ReleaseSlot(ParamObj* p);
-
-void __cdecl Connect_Load_0057cf70(ParamObj* param) {
-    SubObj* sub = (SubObj*)param->desc->f08;
-    int key = sub->getKey();
-    CacheLookup lookup(g_cachePtr, key);
-
-    void* resultObj = 0;
-    if (lookup.node == (char*)lookup.cache->endNode) {
-        ParamErrorBase err;
-        resultObj = Serial_CreateObjectFromClass(sub, &err, 4, g_classTag_01279be0);
-        if (err.field_0c > 0) {
-            err.logErrors();
-            if (Assert_Fail(L"%S : failed load, check spew log", sub->name)) {
+// FUNCTION: 0057cf70
+int LoadResource(Job* job)
+{
+    Request* request = job->request;
+    Stream* stream = request->stream;
+    const Key& id = stream->Id();
+    Lookup lookup(g_cache, id);
+    Object* object;
+    Entry* end = lookup.cache->head;
+    if (lookup.entry != end)
+        object = lookup.entry->value.Get();
+    else {
+        ErrorLog log;
+        object = Serial_CreateObjectFromClass(stream, &log, 4, g_type);
+        if (log.count > 0) {
+            log.Report();
+            if (Debug_Report(L"%S : failed load, check spew log", stream->Name()))
                 __debugbreak();
-            }
         }
-
-        HandleRef h(resultObj);
-        int key2 = sub->getKey();
-        CacheLock* cache = (CacheLock*)g_cachePtr;
-        EnterCriticalSection(&cache->cs);
-        InterlockedIncrement(&cache->refCount);
-        MapBase* m = (MapBase*)((MapBase*)cache)->findOrInsert(key2);
-        m->assignNodeRef(&h);
-        InterlockedDecrement(&cache->refCount);
-        LeaveCriticalSection(&cache->cs);
-    } else {
-        resultObj = ((NodeHandle*)(lookup.node + 0x18))->resolve();
+        Ref ref(object);
+        g_cache->Store(stream->Id(), ref);
     }
-
-    if (param->desc->f1c != 0 && *param->desc->f1c == 0) {
-        Handle_AssignNodeRef(resultObj);
-    }
-    FreeList_ReleaseSlot(param);
-    InterlockedDecrement(&lookup.cache->refCount);
-    LeaveCriticalSection(&lookup.cache->cs);
+    request = job->request;
+    if (request->result && !request->result->handle)
+        request->result->Assign(object);
+    job->Complete();
+    return 0;
 }

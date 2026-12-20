@@ -1,16 +1,13 @@
-// STATUS: 17.6%
-// FUNCTION: 00505fe0
-// FLAGS: /O2 /Gy
-struct Vec3 {
-    float x, y, z;
+// STATUS: MATCH twin of 00859a80
+// copy_backward of 0xc-byte elements (memberwise operator=, x87 for float/double), the loop in an inline
+// template taking the pointers BY VALUE, called from the function (gives the edx = last - dest induction).
+struct T {
+    float f_0;
+    float f_4;
+    float f_8;
+    T& operator=(const T& o) { f_0 = o.f_0; f_4 = o.f_4; f_8 = o.f_8; return *this; }
 };
-Vec3* Mem_CopyRange12Backward(Vec3* first, Vec3* last, Vec3* result) {
-    while (last != first) {
-        --last;
-        --result;
-        result->x = last->x;
-        result->y = last->y;
-        result->z = last->z;
-    }
-    return result;
-}
+template<class B1, class B2> B2 CopyBackT(B1 f, B1 l, B2 d) { while (f != l) *--d = *--l; return d; }
+
+// FUNCTION: 00505fe0
+T* CopyBack_00505fe0(T* first, T* last, T* dest) { return CopyBackT(first, last, dest); }

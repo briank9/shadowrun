@@ -1,40 +1,59 @@
-// FUNCTION: 0x004b51e0
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc
-struct Ref {
-    void* p;
-    Ref();
-    ~Ref(); // 0x489250
-    void acquire(void* x); // 0x489080
+// STATUS: MATCH twin of 0049a2c0
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <deque>
+#include <new>
+#include <new>
+
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+extern void* DAT_011e86d8;
+
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
+};
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
+
+struct Obj;
+struct RefPtr {
+  Obj* p;
+  RefPtr(Obj* o);
+  ~RefPtr();
+  bool operator==(const RefPtr& o) const { return p == o.p; }
 };
 
-struct Queue {
-    char pad[8];
-    int m_cap;    // 0x08
-    unsigned int m_head; // 0x0c
-    int m_count;  // 0x10
-    void** front(); // 0x492c70
-    bool ProcessPending();
+typedef std::deque<Obj*, GameAlloc<Obj*> > D;
+
+struct Holder : D {
+  bool Drain();
 };
 
-bool Queue::ProcessPending() {
-    while (m_count != 0) {
-        void** slot = front();
-        Ref r;
-        r.acquire(*slot);
-        if (r.p != 0) {
-            return false;
-        }
-        if (m_count != 0) {
-            m_head += 1;
-            if (m_head >= (unsigned int)(m_cap * 4)) {
-                m_head = 0;
-            }
-            m_count -= 1;
-            if (m_count == 0) {
-                m_head = 0;
-            }
-        }
-    }
-    return true;
+// FUNCTION: 004b51e0
+bool Holder::Drain() {
+  while (!empty()) {
+    RefPtr t(front());
+    if (t.p) return false;
+    pop_front();
+  }
+  return true;
 }

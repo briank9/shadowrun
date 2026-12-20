@@ -1,73 +1,79 @@
-// STATUS: 12.9%
-// FUNCTION: 005712a0
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: MATCH twin of 00543d30
+struct Table;
+extern Table* DAT_01279b88;
+extern void* DAT_012799bc;
+
 struct AllocDesc { int x; };
-extern AllocDesc g_allocDesc;
-extern void* g_heap;
-extern void* g_typeTag1;
-extern void* g_typeTag2;
-void* operator new[](unsigned int bytes, AllocDesc& d);
-void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern AllocDesc g_allocDesc;                         // 0x011e86e0
+extern void* g_heap;                                  // 0x011e86d8
+void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
-struct Handle {
-    unsigned int h;
-    Handle();
-    ~Handle();
-    Handle& operator=(const Handle& o) { h = o.h; return *this; }
-};
-struct Stream {
-    char pad0[0xc];
-    int err;
-    virtual void vf00(); virtual void vf04(); virtual void vf08();
-    virtual void vf0C(); virtual void vf10(); virtual void vf14();
-    virtual void readBytes(void* dst, int size);
-};
-struct Obj {
-    char pad0[4];
-    unsigned int id;
-    char pad8[8];
-    unsigned int owner;
-};
-extern "C" int __cdecl Table_FindIndexBinary(int key, void* tag);
-struct Ctx { void __thiscall Obj_ResetTransformDefaults(Stream* s, int idx, int* err); };
-extern "C" Obj* __cdecl Serial_CreateObjectFromClass(Stream* s, Stream* s2, int type, void* tag);
+struct Finder { int v; int Table_FindIndexBinary(int key, Table* t); };   // 0x48dec0
 
-struct ElementalList {
-    void* vtbl;
-    unsigned int owner;
-    Handle* handles;
-    int count;
-    void vf01(Stream* s, int key, int* err);
+struct Stream {
+  virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+  virtual void s04(); virtual void s05();
+  virtual void Read(void* dst, int size);   // +0x18
 };
-void ElementalList::vf01(Stream* s, int key, int* err)
-{
-    int idx = Table_FindIndexBinary(key, g_typeTag1);
-    ((Ctx*)err)->Obj_ResetTransformDefaults(s, idx, err);
-    if (err[3] < 1) {
-        unsigned short newCount = 0;
-        s->readBytes(&newCount, 2);
-        int n = (int)newCount;
-        if (n != count) {
-            if (n == 0) {
-                delete[] handles;
-                handles = 0;
-            } else {
-                Handle* nh = new (g_allocDesc) Handle[n];
-                if (handles) {
-                    int c = n < count ? n : count;
-                    while (c) { --c; nh[c] = handles[c]; }
-                    delete[] handles;
-                }
-                handles = nh;
+
+struct Header { char pad_0[0xc]; int version; };
+
+struct Obj { char pad_0[4]; unsigned h; char pad_8[8]; int f10; };
+Obj* Serial_CreateObjectFromClass(Stream* s, Header* h, int n, void* cls);   // 0x46dfc0
+
+struct Hnd { unsigned v; Hnd(); };   // 0x5191a0
+
+template<class T> struct Array {
+    T* data;
+    int capacity;
+    __forceinline void Resize(int n) {
+        if (n == capacity) return;
+        if (n > 0) {
+            T* nd = new (g_allocDesc) T[n];
+            if (data) {
+                int c = n < capacity ? n : capacity;
+                while (c) { --c; nd[c] = data[c]; }
+                delete[] data;
             }
-            count = n;
+            data = nd;
+        } else {
+            delete[] data;
+            data = 0;
         }
-        for (unsigned short i = 0; i < newCount; i++) {
-            Obj* o = Serial_CreateObjectFromClass(s, s, 4, g_typeTag2);
-            if (s->err > 0) return;
-            handles[i].h = o ? o->id : 0;
-            o->owner = owner;
-        }
+        capacity = n;
     }
+};
+
+namespace Elemental {
+struct RootBase {
+  void vf01(Stream* s, int id, Header* h);   // 0x545280
+  char pad_0[4];
+  int f4;
+  char pad_8[0xc0 - 8];
+};
+
+struct List : RootBase {
+  Array<Hnd> items;   // +0xc0
+  void vf01(Stream* s, int id, Header* h);
+};
+
+// FUNCTION: 005712a0
+void List::vf01(Stream* s, int id, Header* h)
+{
+  Finder f;
+  RootBase::vf01(s, f.Table_FindIndexBinary(id, DAT_01279b88), h);
+  if (h->version > 0) return;
+  unsigned short n;
+  s->Read(&n, 2);
+  items.Resize(n);
+  for (unsigned short i = 0; i < n; ++i) {
+    Obj* o = Serial_CreateObjectFromClass(s, h, 4, DAT_012799bc);
+    if (h->version > 0) return;
+    Hnd& r = items.data[i];
+    if (o) r.v = o->h; else r.v = 0;
+    o->f10 = f4;
+  }
+}
 }

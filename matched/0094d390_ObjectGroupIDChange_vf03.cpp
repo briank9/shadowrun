@@ -1,75 +1,69 @@
-// STATUS: PARTIAL 50.0% (243/244b; exact SEH + log channel init + printf; esi/edi register swap)
-// FUNCTION: 0094d390 ?vf03@ObjectGroupIDChange@sr@@QAEXPAUStream@@@Z
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-
-struct LogSystem {
-    char pad[0x09];
-    char f09;
-    char f0a;
-    char f0b;
-    char pad2[0x60];
-    int level;
+// STATUS: MATCH twin of 0094d190
+struct LogObj {
+  char pad_0[9];
+  char f9;
+  char fa;
+  char fb;
+  char pad_c[0x60];
+  int f6c;
 };
 
-struct LogChannel {
-    LogSystem* sys;
-    int level;
-
-    __thiscall LogChannel(int a, const char* name);
+struct LogSlot {
+  LogObj* obj;
+  int level;
+  int pad_8;
+  LogSlot(int level, const char* name);
+  bool Enabled() const {
+    LogObj* o = obj;
+    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= o->f6c;
+  }
 };
 
-extern "C" void __cdecl CritSect_EnterAddRef();
-extern "C" void __cdecl CritSection_ReleaseRef();
-extern "C" void __cdecl Log_PrintFormatted(LogChannel* ch, const char* fmt, ...);
-
-static __forceinline LogChannel* getDecodeLog() {
-    static LogChannel* s_ptr = 0;
-    if (!s_ptr) {
-        CritSect_EnterAddRef();
-        if (!s_ptr) {
-            static LogChannel s_ch(0, "stateofworlddecode");
-            s_ptr = &s_ch;
-        }
-        CritSection_ReleaseRef();
-    }
-    return s_ptr;
-}
+void __stdcall CritSect_EnterAddRef();
+void __stdcall CritSection_ReleaseRef();
+int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
 
 struct Stream {
-    int f00;
-    int mode;
-    void __thiscall read16Mode2(unsigned short* out);
-    void __thiscall read16Other(unsigned short* out);
-    void __thiscall readInt(int* out, int bits);
-};
-
-struct StateOfTheWorldChange {
-    char pad[0x0c];
-    void __thiscall vf03(Stream* s);
+  int pad_0;
+  int mode;
+  void Read16(unsigned short* p);
+  void Write16(unsigned short* p);
+  void Ser16(unsigned short* p) { if (mode == 2) Read16(p); else Write16(p); }
+  void SerStr(char** p, int max);   // 0x65da30
 };
 
 namespace sr {
-struct ObjectGroupIDChange {
-    StateOfTheWorldChange base;
-    unsigned short field_c;
-    unsigned short pad_e;
-    int field_10;
-
-    void __thiscall vf03(Stream* s);
+struct StateOfTheWorldChange {
+  virtual void vf00();
+  virtual void vf01();
+  virtual void vf02();
+  virtual void vf03(Stream* s);
+  char f4;
+  int f8;
+};
+struct ObjectGroupIDChange : StateOfTheWorldChange {
+  unsigned short id;
+  char* name;
+  virtual void vf03(Stream* s);
 };
 
-void __thiscall ObjectGroupIDChange::vf03(Stream* s) {
-    base.vf03(s);
-    if (s->mode == 2) {
-        s->read16Mode2(&field_c);
-    } else {
-        s->read16Other(&field_c);
+// FUNCTION: 0094d390
+void ObjectGroupIDChange::vf03(Stream* s) {
+  StateOfTheWorldChange::vf03(s);
+  s->Ser16(&id);
+  s->SerStr(&name, 0x20);
+  static LogSlot* s_p;
+  LogSlot* p = s_p;
+  if (p == 0) {
+    CritSect_EnterAddRef();
+    p = s_p;
+    if (p == 0) {
+      static LogSlot s_slot(0, "stateofworlddecode");
+      p = &s_slot;
+      s_p = p;
     }
-    s->readInt(&field_10, 0x20);
-    LogChannel* ch = getDecodeLog();
-    LogSystem* sys = ch->sys;
-    if ((sys->f09 || sys->f0a || sys->f0b) && ch->level >= sys->level) {
-        Log_PrintFormatted(ch, "ObjectGroupIDChange Decode: %d:%d", (unsigned int)field_c, field_10);
-    }
+    CritSection_ReleaseRef();
+  }
+  if (p->Enabled()) Log_PrintFormatted(p, "ObjectGroupIDChange Decode: %d:%d", id, name);
 }
 }

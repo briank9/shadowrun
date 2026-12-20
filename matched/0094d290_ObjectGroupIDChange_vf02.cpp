@@ -1,70 +1,70 @@
-// FUNCTION: 0x0094d290
-
-struct LogCfg {
-    char pad[9];
-    char flag9;
-    char flagA;
-    char flagB;
-    char padC[0x6c - 0xc];
-    int level;
+// STATUS: MATCH twin of 0094d090
+struct LogObj {
+  char pad_0[9];
+  char f9;
+  char fa;
+  char fb;
+  char pad_c[0x60];
+  int f6c;
 };
 
-struct Logger {
-    LogCfg* cfg;
-    int level;
-    Logger(int a, const char* name); // 0x473140
+struct LogSlot {
+  LogObj* obj;
+  int level;
+  int pad_8;
+  LogSlot(int level, const char* name);
+  bool Enabled() const {
+    LogObj* o = obj;
+    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= o->f6c;
+  }
 };
 
-extern "C" void __cdecl CritSect_EnterAddRef(); // 0x471d60
-extern "C" void __cdecl CritSect_ReleaseRef();  // 0x471d80
-extern "C" void __cdecl Log_PrintFormatted(Logger* l, const char* fmt, ...); // 0x472900
+void __stdcall CritSect_EnterAddRef();
+void __stdcall CritSection_ReleaseRef();
+int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
 
-inline Logger* getStateOfWorldEncodeLog() {
-    static Logger* s_log = 0;
-    if (!s_log) {
-        CritSect_EnterAddRef();
-        if (!s_log) {
-            static Logger log(0, "stateofworldencode");
-            s_log = &log;
-        }
-        CritSect_ReleaseRef();
-    }
-    return s_log;
-}
-
-struct BitStream {
-    int pad;
-    int mode;
-    void __thiscall Read16(unsigned short* p);  // 0x65d480
-    void __thiscall Write16(unsigned short* p); // 0x65d440
-    void __thiscall Bits(unsigned int* p, int n); // 0x65da80
+struct Stream {
+  int pad_0;
+  int mode;
+  void Read16(unsigned short* p);
+  void Write16(unsigned short* p);
+  void Ser16(unsigned short* p) { if (mode == 2) Read16(p); else Write16(p); }
+  void WriteStr(char** p, int max);   // 0x65da80
 };
 
+namespace sr {
 struct StateOfTheWorldChange {
-    int pad[3];
-    void __thiscall vf02(BitStream* bs); // 0x938e30
+  virtual void vf00();
+  virtual void vf01();
+  virtual void vf02(Stream* s);
+  virtual void vf03(Stream* s);
+  char f4;
+  int f8;
+};
+struct ObjectGroupIDChange : StateOfTheWorldChange {
+  unsigned short id;
+  char* name;
+  virtual void vf02(Stream* s);
 };
 
-struct ObjectGroupIDChange : public StateOfTheWorldChange {
-    unsigned short m_c;
-    unsigned short padE;
-    unsigned int m_10;
-
-    void vf02(BitStream* bs) {
-        StateOfTheWorldChange::vf02(bs);
-        Logger* log = getStateOfWorldEncodeLog();
-        LogCfg* cfg = log->cfg;
-        if ((cfg->flag9 || cfg->flagA || cfg->flagB) && log->level >= cfg->level) {
-            Log_PrintFormatted(log, "ObjectGroupIDChange Encode: %d:%d", (int)m_c, m_10);
-        }
-        if (bs->mode == 2) {
-            bs->Read16(&m_c);
-        } else {
-            bs->Write16(&m_c);
-        }
-        unsigned int tmp = m_10;
-        bs->Bits(&tmp, 0x20);
+// FUNCTION: 0094d290
+void ObjectGroupIDChange::vf02(Stream* s) {
+  StateOfTheWorldChange::vf02(s);
+  static LogSlot* s_p;
+  LogSlot* p = s_p;
+  if (p == 0) {
+    CritSect_EnterAddRef();
+    p = s_p;
+    if (p == 0) {
+      static LogSlot s_slot(0, "stateofworldencode");
+      p = &s_slot;
+      s_p = p;
     }
-};
-
-void anchor(ObjectGroupIDChange* o, BitStream* bs) { o->vf02(bs); }
+    CritSection_ReleaseRef();
+  }
+  if (p->Enabled()) Log_PrintFormatted(p, "ObjectGroupIDChange Encode: %d:%d", id, name);
+  s->Ser16(&id);
+  char* n = name;
+  s->WriteStr(&n, 0x20);
+}
+}

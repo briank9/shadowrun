@@ -1,61 +1,65 @@
-// STATUS: 9.1% partial
-// FLAGS: /O2 /Gy
-extern int g_table_1279b4c;
+// STATUS: MATCH twin of 005690a0
+// Elemental::CubeTexture::vf01 (Load): base load with the class index looked up in the global table, then
+// (record count <= 0) reads the level count and, if > 0, creates the device texture and fills it.
+extern int DAT_01279b4c;
 
 struct Stream {
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void read(void* buf, int n);
+  virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+  virtual void s4(); virtual void s5();
+  virtual void Read(void* dst, int n);               // slot 6 (0x18)
 };
 
-struct TexObj {
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void create(int a, int w, int h, int d, int b, int c, int fourcc, int e);
-    virtual void vf06();
-    virtual void upload(void* owner);
+struct Rec {
+  char pad_0[0xc];
+  int count;                                         // +0xc
 };
 
-struct Param4 {
-    int pad00[3];
-    int ver;
+struct BinTable {
+  int v;
+  BinTable() {}
+  int FindIndexBinary(unsigned* key, int table);     // 0x48dec0
 };
 
-struct CubeTexture {
-    virtual ~CubeTexture();
-    virtual void vf01(Stream* s, void* a, Param4* p4);
-    int pad[15];
-    TexObj* m_tex;
-    int pad44[6];
-    int m_width;
-    int m_height;
-    int m_fourcc;
-    unsigned char m_mips;
+namespace Elemental { struct CubeTexture; }
+struct DevTex {
+  virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
+  virtual void Create(Stream* s, unsigned w, unsigned h, int a, int levels, int b, unsigned fmt, int c); // 0x14
+  virtual void s6();
+  virtual void Fill(Elemental::CubeTexture* t);                     // 0x1c
+};
 
-    void serializeState(Stream* s, int idx, Param4* p4);
-    TexObj* allocTex();
+struct TexBase {
+  virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+  virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+  virtual void v0a(); virtual void v0b(); virtual void v0c(); virtual void v0d(); virtual void v0e();
+  virtual void v0f(); virtual void v10(); virtual void v11();
+  virtual DevTex* GetDevTex();                       // 0x48
+  void vf01(Stream* s, int idx, Rec* r);             // 0x545d40
+};
+
+namespace Elemental {
+struct CubeTexture : TexBase {
+  int pad_4[0xf];
+  DevTex* devTex;                                    // +0x40
+  int pad_44[5];
+  unsigned fourcc;                                   // +0x58
+  unsigned short width;                              // +0x5c
+  unsigned short height;                             // +0x5e
+  int pad_60;
+  unsigned short levels;                             // +0x64
+  void vf01(Stream* s, unsigned* ver, Rec* r);
 };
 
 // FUNCTION: 00569400
-void CubeTexture::vf01(Stream* s, void* a, Param4* p4) {
-    int idx = 0;
-    serializeState(s, idx, p4);
-    if (p4->ver <= 0) {
-        int val = 0;
-        s->read(&val, 4);
-        if (val > 0) {
-            TexObj* t = allocTex();
-            m_tex = t;
-            int sh = m_mips - val;
-            t->create(val, m_width >> sh, m_height >> sh, 1, val, 0, m_fourcc, 1);
-            m_tex->upload(this);
-        }
-    }
+void CubeTexture::vf01(Stream* s, unsigned* ver, Rec* r) {
+  TexBase::vf01(s, BinTable().FindIndexBinary(ver, DAT_01279b4c), r);
+  if (r->count > 0) return;
+  int n;
+  s->Read(&n, 4);
+  if (n > 0) {
+    devTex = GetDevTex();
+    devTex->Create(s, width >> (unsigned short)(levels - n), height >> (unsigned short)(levels - n), 1, n, 0, fourcc, 1);
+    devTex->Fill(this);
+  }
+}
 }

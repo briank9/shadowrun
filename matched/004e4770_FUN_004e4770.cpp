@@ -1,25 +1,31 @@
-// FUNCTION: 0x004e4770
-// STATUS: PARTIAL (67.6%)
-extern void* g_alloc;
-extern void __stdcall FreeNode(void* node, void* alloc);
+// STATUS: MATCH twin of 00bc1e80
+// Tree scalar deleting dtor: erase(begin(), end()), free head, reset, free this if flags & 1, return this.
+extern void* g_heap;                                   // DAT_011e86d8
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 struct Node {
-    Node* left;
+  Node* _Left;
+  Node* _Parent;
+  Node* _Right;
+};
+struct iterator {
+  Node* _Ptr;
+  iterator(Node* p) : _Ptr(p) {}
 };
 struct Tree {
-    int pad0;
-    Node* m_head;
-    int m_size;
-    void* erase(void* out, Node* first, Node* last);
-    void* scalar_dtor(unsigned char flags);
+  int comp;
+  Node* _Myhead;
+  unsigned _Mysize;
+  iterator begin() { return iterator(_Myhead->_Left); }
+  iterator end() { return iterator(_Myhead); }
+  iterator erase(iterator _First, iterator _Last);
+  Tree* DeleteFlags(unsigned flags);
 };
-void* Tree::scalar_dtor(unsigned char flags) {
-    char tmp[4];
-    erase(tmp, m_head->left, m_head);
-    FreeNode(m_head, g_alloc);
-    m_head = 0;
-    m_size = 0;
-    if (flags & 1) {
-        FreeNode(this, g_alloc);
-    }
-    return this;
+
+// FUNCTION: 004e4770
+Tree* Tree::DeleteFlags(unsigned flags) {
+  erase(begin(), end());
+  Mem_FreeOrRelease(_Myhead, g_heap);
+  _Myhead = 0, _Mysize = 0;
+  if (flags & 1) Mem_FreeOrRelease(this, g_heap);
+  return this;
 }

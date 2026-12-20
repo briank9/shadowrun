@@ -1,12 +1,16 @@
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /Oy-
-// FUNCTION: 0x004a87c0
-// STATUS: PARTIAL (37.1%)
-struct Transition {
-  void Apply(int a, int b);
+// FLAGS: /Od /Ob1 /EHsc
+// STATUS: MATCH twin of 004a87c0
+struct AnimTransition;
+AnimTransition* Anim_CreateAnimTransition();
+
+struct AnimTransition {
+    void Dispatch(int a, int b);
 };
-extern Transition* __cdecl CreateTransition();
-Transition* __cdecl Anim_CreateTransitionApply_87c0(int a, int b) {
-  Transition* t = CreateTransition();
-  t->Apply(a, b);
-  return t;
+
+// FUNCTION: 004a87c0
+AnimTransition* Anim_CreateTransitionApply_87c0(int a, int b)
+{
+    AnimTransition* volatile t = Anim_CreateAnimTransition();
+    t->Dispatch(a, b);
+    return t;
 }

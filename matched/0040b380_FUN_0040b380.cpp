@@ -1,8 +1,13 @@
-// FLAGS: /O2 /Gy /EHs-c-
-// FUNCTION: 0040b380
+// STATUS: MATCH twin of 0040cd90
+// FLAGS: /O2 /Gy
 extern int DAT_011e3380;
-struct Base { virtual ~Base(); };
-struct Derived : Base { virtual ~Derived(); };
-Derived::~Derived() {
-  DAT_011e3380 = 0;
+struct Derived2 {
+    virtual ~Derived2();
+    void Cleanup();
+};
+
+// FUNCTION: 0040b380 ??1Derived2@@UAE@XZ
+Derived2::~Derived2() {
+    Cleanup();
+    DAT_011e3380 = 0;
 }

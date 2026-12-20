@@ -1,15 +1,5 @@
-// STATUS: 1.5%
-// FLAGS: /O2 /Gy
-struct Struct64 {
-    unsigned int f0, f1, f2, f3, f4, f5, f6, f7;
-    unsigned int f8, f9, f10, f11, f12, f13, f14, f15;
-    void copyFrom(const Struct64& o);
-};
-
+// STATUS: MATCH twin of 0053db40
+struct Mat4 { int m[16]; Mat4& Copy(const Mat4& o); };
 // FUNCTION: 005406c0
-void Struct64::copyFrom(const Struct64& o) {
-    f0 = o.f0; f1 = o.f1; f2 = o.f2; f3 = o.f3;
-    f4 = o.f4; f5 = o.f5; f6 = o.f6; f7 = o.f7;
-    f8 = o.f8; f9 = o.f9; f10 = o.f10; f11 = o.f11;
-    f12 = o.f12; f13 = o.f13; f14 = o.f14; f15 = o.f15;
-}
+Mat4& Mat4::Copy(const Mat4& o) { int a0=o.m[0],a1=o.m[1],a2=o.m[2],a3=o.m[3]; int t[12]; for (int i = 0; i < 12; i++) t[i] = o.m[i+4];
+ m[0]=a0;m[1]=a1;m[2]=a2;m[3]=a3; for (int i = 0; i < 8; i++) m[i+4] = t[i]; m[12]=t[8]; m[14]=t[10]; m[13]=t[9]; m[15]=t[11]; return *this; }

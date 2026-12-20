@@ -1,20 +1,14 @@
-// FUNCTION: 0x005f4da0
-// STATUS: PARTIAL (4.1%)
-// FLAGS: /O2 /Gy /EHsc
-struct Record44 {
-    float f[11];
-    void CopyFrom(const Record44* other);
+// STATUS: 88.6% copied from near-twin 0061c950, which matches
+// Mat3x4_CopyFrom: member-wise copy assignment of a 3x4 float matrix; returns this.
+struct Mat3x4 {
+  float m[12];
+  Mat3x4& operator=(const Mat3x4& o);
 };
-void Record44::CopyFrom(const Record44* other) {
-    f[0] = other->f[0];
-    f[1] = other->f[1];
-    f[2] = other->f[2];
-    f[3] = other->f[3];
-    f[4] = other->f[4];
-    f[5] = other->f[5];
-    f[6] = other->f[6];
-    f[7] = other->f[7];
-    f[8] = other->f[8];
-    f[9] = other->f[9];
-    f[10] = other->f[10];
+
+// FUNCTION: 005f4da0
+Mat3x4& Mat3x4::operator=(const Mat3x4& o) {
+  m[0] = o.m[0]; m[1] = o.m[1]; m[2] = o.m[2]; m[3] = o.m[3];
+  m[4] = o.m[4]; m[5] = o.m[5]; m[6] = o.m[6]; m[7] = o.m[7];
+  m[8] = o.m[8]; m[9] = o.m[9]; m[10] = o.m[10]; m[11] = o.m[11];
+  return *this;
 }

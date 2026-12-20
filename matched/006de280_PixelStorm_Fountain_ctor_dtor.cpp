@@ -1,41 +1,39 @@
+// STATUS: MATCH twin of 006dc6e0
+namespace PixelStorm {
+
+struct IRes {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void Release();
+};
+
+struct EmitterBase {
+    virtual ~EmitterBase();       // 0x6dfef0
+    char pad_4[0x44];
+};
+
+struct Fountain : EmitterBase {
+    IRes* field_48;
+    IRes* field_4c;
+    IRes* field_50;
+    IRes* field_54;
+    IRes* field_58;
+    IRes* field_5c;
+    IRes* field_60;
+    IRes* field_64;
+    virtual ~Fountain();
+};
+
 // FUNCTION: 006de280
-// STATUS: PARTIAL
+Fountain::~Fountain()
+{
+    field_48->Release();
+    field_4c->Release();
+    field_50->Release();
+    field_54->Release();
+    field_58->Release();
+    field_5c->Release();
+    field_60->Release();
+    field_64->Release();
+}
 
-struct Sub {
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-};
-
-struct Base {
-    void** vftable;
-    ~Base(); // 0x6ddfb0? wait check tail
-};
-
-struct Fountain : Base {
-    char pad4[0x44];
-    Sub* m_48;
-    Sub* m_4c;
-    Sub* m_50;
-    Sub* m_54;
-    Sub* m_58;
-    Sub* m_5c;
-    Sub* m_60;
-    Sub* m_64;
-
-    ~Fountain();
-};
-
-Fountain::~Fountain() {
-    vftable = (void**)0x00f4101c;
-    m_48->vf04();
-    m_4c->vf04();
-    m_50->vf04();
-    m_54->vf04();
-    m_58->vf04();
-    m_5c->vf04();
-    m_60->vf04();
-    m_64->vf04();
 }

@@ -1,41 +1,36 @@
-// FLAGS: /O2 /Gy /EHsc /GS
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* p);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* p);
-extern void* g_heap;
-void Mem_Free(void* p, void* heap);
-struct RefStr {
-    void* m_ptr;
-    RefStr() : m_ptr(0) {}
-    ~RefStr() {
-        if (m_ptr) {
-            volatile long* rc = (volatile long*)((char*)m_ptr - 4);
-            if (InterlockedDecrement(rc) == 0) Mem_Free((void*)rc, g_heap);
-        }
-    }
-    RefStr& operator=(const RefStr& o) {
-        if (m_ptr) {
-            volatile long* rc = (volatile long*)((char*)m_ptr - 4);
-            if (InterlockedDecrement(rc) == 0) Mem_Free((void*)rc, g_heap);
-        }
-        m_ptr = o.m_ptr;
-        if (m_ptr) {
-            volatile long* rc = (volatile long*)((char*)m_ptr - 4);
-            InterlockedIncrement(rc);
-        }
+// STATUS: MATCH twin of 00494f10
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern void* g_strHeap;
+
+struct WS {
+    wchar_t* s;
+    WS() : s(0) {}
+    long* Rc() const { return (long*)s - 1; }
+    ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease((long*)s - 1, g_strHeap); }
+    WS& operator=(const WS& o) {
+        if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease((long*)s - 1, g_strHeap);
+        s = o.s;
+        if (s) InterlockedIncrement(Rc());
         return *this;
     }
 };
-RefStr FormatByteToWide(unsigned char val);
-struct Obj {
-    unsigned char** m_dirty;
-    int m_4;
-    RefStr m_str;
-    void assign(unsigned char val);
+
+bool IntToWString(WS* b, int v);
+
+struct IntField {
+    bool** dirty;
+    int pad;
+    WS text;
+    void Set(int v);
 };
 
 // FUNCTION: 004954d0
-void Obj::assign(unsigned char val) {
-    RefStr tmp = FormatByteToWide(val);
-    m_str = tmp;
-    **m_dirty = 1;
+void IntField::Set(int v)
+{
+    WS t;
+    IntToWString(&t, v);
+    text = t;
+    **dirty = true;
 }

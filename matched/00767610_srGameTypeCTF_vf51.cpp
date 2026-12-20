@@ -1,43 +1,39 @@
-// STATUS: pending
+// STATUS: MATCH twin of 007645d0
 // FUNCTION: 00767610
-struct Sub2 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(int* p);
-};
-struct Base {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
-    virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
-    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
-    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
-    virtual Sub2* v64();
-    void base_vf51();
-};
-struct srGameTypeCTF : Base {
-    char pad04[0x2c4];
-    int m_2c8;
+#define S8(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); \
+    virtual void a##4(); virtual void a##5(); virtual void a##6(); virtual void a##7();
+#define S4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
+
+namespace Adept {
+struct GameTypeRounds {
+    virtual void r0();
     void vf51();
 };
-void srGameTypeCTF::vf51() {
-    Base::base_vf51();
-    Sub2* s = v64();
-    int x = m_2c8;
-    s->v28(&x);
+}
+
+namespace sr {
+struct Target {
+    S8(a) S8(b) S8(c) S4(d)
+    virtual void Put(void** pp);
+    __forceinline void PutVal(void* v) {
+        void* local = v;
+        Put(&local);
+    }
+};
+
+struct srGameTypeCTF : Adept::GameTypeRounds {
+    S8(s) S8(t) S8(u) S8(w) S8(x) S8(y) S8(z)
+    S4(p) virtual void p4(); virtual void p5(); virtual void p6();
+    virtual Target* Get();
+    char pad_0[0x2c4];
+    void* field_2c8;
+    void vf51();
+};
+}
+
+void sr::srGameTypeCTF::vf51()
+{
+    this->Adept::GameTypeRounds::vf51();
+    Target* t = Get();
+    t->PutVal(field_2c8);
 }

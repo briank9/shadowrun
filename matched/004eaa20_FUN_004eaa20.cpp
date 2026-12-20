@@ -1,12 +1,15 @@
-// FUNCTION: 0x004eaa20
-// STATUS: PARTIAL (68.6%)
-struct Stream {
-  virtual void v0(); virtual void v1(); virtual void v2();
-  virtual void v3(); virtual void v4(); virtual void v5();
-  virtual void Read(void* buf, int n); // +0x18
+// STATUS: MATCH twin of 004e9230
+// FLAGS: /O2 /Gy
+struct Obj {
+  virtual void s0(); virtual void s1(); virtual void s2();
+  virtual void s3(); virtual void s4(); virtual void s5();
+  virtual void Vf6(void* buf, int size);
 };
-Stream* __cdecl FUN_004eaa20(Stream* s, int* out) {
-  s->Read(&out, 4);
-  *out = (int)out;
+// FUNCTION: 004eaa20
+Obj& FUN_004eaa20(Obj& s, int& out)
+{
+  Obj* tmp;
+  s.Vf6(&tmp, 4);
+  out = (int)tmp;
   return s;
 }

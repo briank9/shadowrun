@@ -1,40 +1,49 @@
-// FUNCTION: 0x008cae20
-// STATUS: PARTIAL
-
-struct ObjA;
-struct ObjB;
-
-struct HandleEntry {
-    void* ptr;
-    unsigned int check;
-};
-
+// STATUS: MATCH twin of 008cad80
+struct Obj;
+struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-static __forceinline void* lookupHandle(unsigned int h) {
-    volatile HandleEntry e = g_HandleTable[h & 0xffff];
-    if ((unsigned long long)e.check == (unsigned long long)h) {
-        return e.ptr;
-    }
-    return 0;
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HandleEntry e;
+  e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
 }
 
-struct ObjA {
-    char pad0[0x1c];
-    unsigned int m_1c;
+__forceinline Obj* ResolveMid(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+// The object behind the glue's handle: a Biped (handle of its projectile target at +0x1c).
+struct Biped {
+  char pad_0[0x1c];
+  unsigned h;   // +0x1c
+  void TryCreateProjectileChange(Obj* o, int a);   // 0x943850
 };
 
-extern "C" void __cdecl fn_943850(void* obj, void* param);
-
+namespace sr {
 struct BipedGlue {
-    char pad0[0x14];
-    unsigned int m_14;
-
-    void __thiscall vf34(void* param);
+    char pad_0[0x14];
+    unsigned h;   // +0x14
+    void vf34(int a);
 };
-
-void __thiscall BipedGlue::vf34(void* param) {
-    ObjA* a = (ObjA*)lookupHandle(m_14);
-    void* b = lookupHandle(a->m_1c);
-    fn_943850(b, param);
+// FUNCTION: 008cae20
+void BipedGlue::vf34(int a) {
+    Biped* b = (Biped*)Resolve(&g_HandleTable[h & 0xffff], h);
+    b->TryCreateProjectileChange(ResolveMid(&g_HandleTable[b->h & 0xffff], b->h), a);
+}
 }

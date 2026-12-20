@@ -1,73 +1,31 @@
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-struct AllocDesc { int x; };
-extern AllocDesc g_allocDesc;                         // 0x011e86e0
-extern void* g_heap;                                  // 0x011e86d8
-void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
-inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
-struct WS { char* s;
-  long* Rc() const { return (long*)(s - 4); }
-  WS() : s(0) {}
-  WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
-  WS& operator=(const WS& o) { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); s = o.s; if (s) InterlockedIncrement(Rc()); return *this; }
-  ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); } };
-struct Archive { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-                 virtual void Read(void* p, int n); };
-template<class T> struct Array {
-    T* data;
-    int capacity;
-    __forceinline void Resize(int n) {
-        if (n == capacity) return;
-        if (n > 0) {
-            T* nd = new (g_allocDesc) T[n];
-            if (data) {
-                int c = n < capacity ? n : capacity;
-                while (c) { --c; nd[c] = data[c]; }
-                delete[] data;
-            }
-            data = nd;
-        } else {
-            delete[] data;
-            data = 0;
-        }
-        capacity = n;
-    }
-    __forceinline void Alloc(int n) {
-        if (n == capacity) return;
-        if (n > 0) {
-            if (data) delete[] data;
-            capacity = n;
-            data = new (g_allocDesc) T[n];
-        } else {
-            delete[] data;
-            data = 0;
-        }
-    }
-    Array(const Array& o) : data(0), capacity(0) {
-        int n = o.capacity;
-        if (n > 0) {
-            const T* src = o.data;
-            capacity = n;
-            data = new (g_allocDesc) T[n];
-            for (int i = 0; i < capacity; i++) data[i] = src[i];
-        }
-    }
-    Array(const T& v, int n) : data(0), capacity(0) { Alloc(n); for (int i = 0; i < capacity; i++) data[i] = v; }
-    void Assign(int n, const T* src) { Alloc(n); for (int i = 0; i < capacity; i++) data[i] = src[i]; }
-    void Assign2(const T* src, int n) { Alloc(n); for (int i = 0; i < capacity; i++) data[i] = src[i]; }
-    void Fill2(const T& v, int n) { Alloc(n); for (int i = 0; i < capacity; i++) data[i] = v; }
-    void Fill(int n, const T& v) { Alloc(n); for (int i = 0; i < capacity; i++) data[i] = v; }
-    Array& operator=(const Array& o) { Alloc(o.capacity); for (int i = 0; i < capacity; i++) data[i] = o.data[i]; return *this; }
-    void Grow(int i) { if (i >= capacity) Resize(i + 1); }
-    void SetSize(int n) { Resize(n); }
-};
-
-struct F3x { float a[3]; };
+// STATUS: 86.9% copied from near-twin 0072a8b0, which matches
+// FLAGS: /O2 /Gy
 // FUNCTION: 009533f0
-struct ArrF3x : Array<F3x> {
-    void SetN(int n) { Alloc(n); }
+struct AllocDesc { int x; };
+extern AllocDesc k_desc_11e86e0;
+void* operator new[](unsigned int bytes, AllocDesc& d);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+extern void* g_heap;
+struct Vec4 {
+    float x, y, z, w;
+    Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
-typedef void (ArrF3x::*PSetN)(int);
-PSetN G_setn() { return &ArrF3x::SetN; }
+struct Arr4 {
+    Vec4* data;
+    int count;
+    void Assign(const Vec4* src, int n);
+};
+void Arr4::Assign(const Vec4* src, int n) {
+    if (n != count) {
+        if (n > 0) {
+            if (data) Mem_FreeOrRelease(data, g_heap);
+            count = n;
+            data = new (k_desc_11e86e0) Vec4[n];
+        } else {
+            Mem_FreeOrRelease(data, g_heap);
+            data = 0;
+        }
+    }
+    for (int i = 0; i < count; ++i)
+        data[i] = src[i];
+}

@@ -1,55 +1,59 @@
-// FUNCTION: 0x0051e280
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc
-struct LogCat {
-    char pad[9];
-    char f9, f10, f11;
-    char pad2[0x60];
-    int level;
+// STATUS: MATCH twin of 0051e1a0
+struct LogObj {
+  char pad_0[9];
+  char f9;
+  char fa;
+  char fb;
+  char pad_c[0x60];
+  int f6c;
 };
-struct Logger {
-    LogCat* cat;
-    int threshold;
-    Logger(int one, const char* name); // 0x473140
-};
-extern Logger* g_gsLogger; // 0x12793a0
-extern unsigned int g_gsLoggerInit; // 0x127939c
-extern Logger g_gsLoggerObj; // 0x1279390
-extern void __cdecl CritSect_Enter();
-extern void __cdecl CritSect_Leave();
-extern void __cdecl Log_Print(Logger* l, const char* fmt, ...);
 
-struct GameId { int a, b, c; };
+struct LogSlot {
+  LogObj* obj;
+  int level;
+  int pad_8;
+  LogSlot(int level, const char* name);
+  bool Enabled() const {
+    LogObj* o = obj;
+    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= o->f6c;
+  }
+};
+
+void __stdcall CritSect_EnterAddRef();
+void __stdcall CritSection_ReleaseRef();
+int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
+
+struct GameId {
+  unsigned __int64 a;
+  unsigned __int64 b;
+};
+
 struct GameTypeRounds {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24();
-    virtual void getId(GameId* out); // 0x64
-    void vf5A();
+  virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+  virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+  virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
+  virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
+  virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+  virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+  virtual void v18();
+  virtual GameId GetGameId();
+  void vf5A();
 };
 
+// FUNCTION: 0051e280
 void GameTypeRounds::vf5A() {
-    GameId id;
-    getId(&id);
-    Logger* l = g_gsLogger;
-    if (!l) {
-        CritSect_Enter();
-        if (!g_gsLogger) {
-            if ((g_gsLoggerInit & 1) == 0) {
-                g_gsLoggerInit |= 1;
-                g_gsLoggerObj.Logger::Logger(1, "game:status");
-            }
-            g_gsLogger = &g_gsLoggerObj;
-        }
-        l = g_gsLogger;
-        CritSect_Leave();
+  GameId id = GetGameId();
+  static LogSlot* s_p;
+  LogSlot* p = s_p;
+  if (p == 0) {
+    CritSect_EnterAddRef();
+    p = s_p;
+    if (p == 0) {
+      static LogSlot s_slot(1, "game:status");
+      p = &s_slot;
+      s_p = p;
     }
-    LogCat* c = l->cat;
-    if ((c->f9 || c->f10 || c->f11) && c->level <= l->threshold) {
-        Log_Print(l, "GAMEID#%0I64x%0I64x round end", id.a, id.b, id.c);
-    }
+    CritSection_ReleaseRef();
+  }
+  if (p->Enabled()) Log_PrintFormatted(p, "GAMEID#%0I64x%0I64x round end", id.a, id.b);
 }

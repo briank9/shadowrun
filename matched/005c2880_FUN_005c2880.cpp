@@ -1,8 +1,11 @@
-// STATUS: 50.0% trying pred by value
-// FLAGS: /O2 /Gy
-extern "C" void __cdecl AdjustHeap_005c27e0(int* first, int hole, int bottom, int val, int pred);
+// STATUS: MATCH twin of 00974a60
+// FLAGS: /O2 /Gy /EHsc
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+void __cdecl F9749c0_5c2880(int* first, int zero, int count, int a, int b);
 // FUNCTION: 005c2880
-extern "C" void __cdecl PopHeap_005c2880(int* first, int* last, int* dst, int val, int pred) {
+void Fn5c2880(int* first, int* last, int* dst, int a4, int a5) {
     *dst = *first;
-    AdjustHeap_005c27e0(first, 0, (int)(last - first), val, pred);
+    F9749c0_5c2880(first, 0, last - first, a4, a5);
+    _ReadWriteBarrier();
 }

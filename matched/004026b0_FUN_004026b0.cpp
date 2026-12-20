@@ -1,18 +1,30 @@
-// FUNCTION: 004026b0
-// NAME: FUN_004026b0
-// SIZE: 98
-// COMPILER: RTM
-// FLAGS: /O2 /Gy /arch:SSE2
+// STATUS: 97.0% copied from near-twin 00402730, which matches
+extern float g_mat4_zero;
 
-struct Mat4_004026b0 {
-    float m[4][4];
-    Mat4_004026b0& SetIdentity();
+struct Mat4I {
+    float m[16];
+    Mat4I* Ident(int unused);
 };
 
-Mat4_004026b0& Mat4_004026b0::SetIdentity() {
-    m[0][0] = 1.0f; m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;
-    m[1][0] = 0.0f; m[1][1] = 1.0f; m[1][2] = 0.0f; m[1][3] = 0.0f;
-    m[2][0] = 0.0f; m[2][1] = 0.0f; m[2][2] = 1.0f; m[2][3] = 0.0f;
-    m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = 1.0f;
-    return *this;
+// FUNCTION: 004026b0
+Mat4I* Mat4I::Ident(int unused) {
+    float z = g_mat4_zero;
+    float o = 1.0f;
+    m[0] = o;
+    m[4] = z;
+    m[8] = z;
+    m[12] = z;
+    m[1] = z;
+    m[5] = o;
+    m[9] = z;
+    m[13] = z;
+    m[2] = z;
+    m[6] = z;
+    m[10] = o;
+    m[14] = z;
+    m[3] = z;
+    m[7] = z;
+    m[11] = z;
+    m[15] = o;
+    return this;
 }

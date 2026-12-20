@@ -1,13 +1,15 @@
-// STATUS: pending
+// STATUS: MATCH twin of 00b76ecb
+// FLAGS: /O1 /Gy
+struct Tagged { int tag; int val; };
+int __stdcall Query_Lookup(int h, void** out);
+struct QObj { int Query_Forward(int v); };
 // FUNCTION: 00b76f12
-// FLAGS: /O1 /Gy /EHsc /Oy- /MD
-extern void __stdcall lookupByHandle(int h, int* out);
-extern int __stdcall setIndex(int val);
-int __stdcall Query_ForwardIfTag3B(int, int h, int* p) {
-    int obj = 0;
-    lookupByHandle(h, &obj);
-    if (!obj || p[0] != 3) {
-        return (int)0x80070057;
+int __stdcall Query_ForwardIfTag3B(int unused, int h, Tagged* t) {
+    void* obj = 0;
+    Query_Lookup(h, &obj);
+    void* o = obj;
+    if (o && t->tag == 3) {
+        return ((QObj*)o)->Query_Forward(t->val);
     }
-    return setIndex(p[1]);
+    return 0x80070057;
 }

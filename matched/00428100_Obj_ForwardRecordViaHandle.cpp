@@ -1,30 +1,21 @@
-// FUNCTION: 0x00428100
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /arch:SSE2
-struct Rec20 {
-    double a;
-    double b;
-    int c;
+// STATUS: MATCH twin of 00428040
+struct Record { int fields[5]; };
+extern int __stdcall FindItem(void*, void**);
+extern int __stdcall Apply(void*, Record*);
+struct Control {
+    int reserved;
+    void* handle;
+    int ForwardRecordToItem(const Record&);
 };
 
-extern "C" int __stdcall Obj_QueryStringProperty(void* prop, void** outHandle);
-extern "C" int __stdcall Resource_InvokeChainForHandle(void* handle, const Rec20* rec);
-
-struct Obj_00428100 {
-    int m_pad0;
-    void* m_prop;
-    int forwardRecordViaHandle(const Rec20* rec);
-};
-
-int Obj_00428100::forwardRecordViaHandle(const Rec20* rec) {
-    void* handle = 0;
-    int hr = Obj_QueryStringProperty(m_prop, &handle);
-    if (hr >= 0 && handle != 0) {
-        Rec20 local = *rec;
-        hr = Resource_InvokeChainForHandle(handle, &local);
-        if (hr < 0) {
-            return hr;
-        }
+// FUNCTION: 00428100
+int Control::ForwardRecordToItem(const Record& source) {
+    void* item = 0;
+    if (FindItem(handle, &item) >= 0 && item) {
+        Record record = source;
+        int result = Apply(item, &record);
+        if (result < 0)
+            return result;
     }
     return 0;
 }

@@ -1,20 +1,21 @@
-// FUNCTION: 0x00ba2407
-// STATUS: PARTIAL (39.0%)
-extern "C" void __stdcall SafeFree(void* p);
-extern "C" void __stdcall Loop_CallNTimes(void* p, int stride, int count, void (__thiscall *fn)(void*));
-extern "C" void __stdcall ScalarRelease(void* p);
-struct Elem {
-    char pad[0x10];
-    void* vec_dtor(unsigned char flags);
+// STATUS: MATCH twin of 00b7e55e
+// FLAGS: /O1 /Gy
+void __stdcall Release(void* p);
+struct Obj;
+void __stdcall Cleanup(Obj* p);
+
+struct __declspec(novtable) Obj {
+    static void operator delete(void* p) { Release(p); }
+    static void operator delete[](void* p) { Release(p); }
+    static void* operator new(unsigned int, void* p) { return p; }
+    static void* operator new[](unsigned int n);
+    static void operator delete(void*, void*) {}
+    Obj() {}
+    virtual ~Obj() { Cleanup(this); }
+    int data[3];
 };
-void* Elem::vec_dtor(unsigned char flags) {
-    if (flags & 2) {
-        int* count = (int*)((char*)this - 4);
-        Loop_CallNTimes(this, 0x10, *count, (void (__thiscall *)(void*))0xba23e6);
-        if (flags & 1) SafeFree(count);
-        return count;
-    }
-    ScalarRelease(this);
-    if (flags & 1) SafeFree(this);
-    return this;
-}
+
+// FUNCTION: 00ba2407 ??_EObj@@UAEPAXI@Z
+Obj* Construct(void* p) { return new (p) Obj; }
+void DestroyArray(Obj* p) { delete[] p; }
+Obj* ConstructArray(int n) { return new Obj[n]; }

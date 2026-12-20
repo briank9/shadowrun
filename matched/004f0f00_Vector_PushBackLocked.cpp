@@ -1,28 +1,45 @@
-// FUNCTION: 0x004f0f00
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
-extern char g_cs01279088[];
+// STATUS: MATCH twin of 004f0e90
+struct CriticalSection { int data[6]; };
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection *);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection *);
+extern CriticalSection g_lock;
 
-struct VecDword {
-    int m_pad0;
-    unsigned int* m_first;
-    unsigned int* m_last;
-    unsigned int* m_end;
-
-    void insert(unsigned int* where, unsigned int count, const unsigned int* val);
-    void pushBackLocked(const unsigned int* val);
+typedef int Ty;
+struct iterator {
+  Ty* _Myptr;
+  iterator(Ty* p) : _Myptr(p) {}
 };
 
-void VecDword::pushBackLocked(const unsigned int* val) {
-    EnterCriticalSection(g_cs01279088);
-    unsigned int sz = (m_first == 0) ? 0 : (unsigned int)(m_last - m_first);
-    if (m_first != 0 && sz < (unsigned int)(m_end - m_first)) {
-        *m_last = *val;
-        ++m_last;
-    } else {
-        insert(m_last, 1, val);
-    }
-    LeaveCriticalSection(g_cs01279088);
+struct SyncVec {
+  int alval;                                           // +0x00
+  Ty* _Myfirst;                                        // +0x04
+  Ty* _Mylast;                                         // +0x08
+  Ty* _Myend;                                          // +0x0c
+  unsigned size() const { return _Myfirst == 0 ? 0 : _Mylast - _Myfirst; }
+  unsigned capacity() const { return _Myfirst == 0 ? 0 : _Myend - _Myfirst; }
+  iterator begin() { return iterator(_Myfirst); }
+  iterator end() { return iterator(_Mylast); }
+  Ty* _Ufill(Ty* _Ptr, unsigned _Count, const Ty& _Val) {
+    Ty* p = _Ptr;
+    for (unsigned n = _Count; 0 < n; --n, ++p)
+      *p = _Val;
+    return _Ptr + _Count;
+  }
+  void _Insert_n(iterator _Where, unsigned _Count, const Ty& _Val);
+  iterator insert(iterator _Where, const Ty& _Val) {
+    unsigned _Off = size() == 0 ? 0 : _Where._Myptr - begin()._Myptr;
+    _Insert_n(_Where, 1, _Val);
+    return iterator(begin()._Myptr + _Off);
+  }
+  void push_back(const Ty& _Val);
+};
+
+// FUNCTION: 004f0f00
+void SyncVec::push_back(const Ty& _Val) {
+  EnterCriticalSection(&g_lock);
+  if (size() < capacity())
+    _Mylast = _Ufill(_Mylast, 1, _Val);
+  else
+    insert(end(), _Val);
+  LeaveCriticalSection(&g_lock);
 }

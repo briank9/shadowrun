@@ -1,78 +1,56 @@
-// STATUS: 5.0% operator new[] / delete[] heap param and loop scheduling
-// FUNCTION: 007b8ec0
-// NAME: Vector_ResizeNested8Byte
-
-extern "C" void __stdcall Mem_Free(void* p, void* heap);
-extern void* g_heap;      // 0x011e86d8
-extern char g_heapObj;    // 0x011e86e0
-
-void* operator new[](unsigned int size, void* heap);
-void operator delete[](void* p, void* heap);
-
-struct Elem {
-    int m_val;
-    Elem();
-};
-
-struct Inner {
-    Elem* m_data;
-    int m_size;
-
-    Inner();
-    ~Inner();
-
-    void operator=(const Inner& other) {
-        if (this != &other) {
-            if (other.m_size <= 0) {
-                if (m_data) {
-                    Mem_Free(m_data, g_heap);
-                    m_size = 0;
-                    m_data = 0;
+// STATUS: MATCH twin of 0046cd90
+struct AllocDesc { int x; };
+extern AllocDesc g_allocDesc;                         // 0x011e86e0
+extern void* g_heap;                                  // 0x011e86d8
+void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
+struct E { int v; E(); };
+struct IntArr {
+    E* data;
+    int capacity;
+    IntArr();
+    ~IntArr();
+    __forceinline IntArr& operator=(const IntArr& o) {
+        if (this != &o) {
+            int n = o.capacity;
+            if (n > 0) {
+                const E* src = o.data;
+                if (n != capacity) {
+                    if (data) delete[] data;
+                    capacity = n;
+                    data = new (g_allocDesc) E[n];
                 }
-            } else {
-                if (other.m_size != m_size) {
-                    if (m_data) {
-                        Mem_Free(m_data, g_heap);
-                    }
-                    m_size = other.m_size;
-                    m_data = new (&g_heapObj) Elem[other.m_size];
-                }
-                for (int i = 0; i < m_size; ++i) {
-                    m_data[i].m_val = other.m_data[i].m_val;
-                }
+                for (int i = 0; i < capacity; i++) data[i] = src[i];
+            } else if (data) {
+                delete[] data;
+                capacity = 0;
+                data = 0;
             }
         }
+        return *this;
     }
 };
-
-struct Outer {
-    Inner* m_data;
-    int m_size;
-
-    void Resize(int newSize);
+template<class T> struct Array {
+    T* data;
+    int capacity;
+    void Resize(int n);
 };
-
-void Outer::Resize(int newSize) {
-    if (newSize == m_size) {
-        return;
-    }
-    if (newSize <= 0) {
-        if (m_data) {
-            delete[] m_data;
+// FUNCTION: 007b8ec0
+template<class T> void Array<T>::Resize(int n) {
+    if (n == capacity) return;
+    if (n > 0) {
+        T* nd = new (g_allocDesc) T[n];
+        if (data) {
+            int c = n < capacity ? n : capacity;
+            while (c) { --c; nd[c] = data[c]; }
+            delete[] data;
         }
-        m_data = 0;
-        m_size = newSize;
-        return;
+        data = nd;
+    } else {
+        delete[] data;
+        data = 0;
     }
-    Inner* newData = new (&g_heapObj) Inner[newSize];
-    if (m_data) {
-        int n = (newSize < m_size) ? newSize : m_size;
-        while (n != 0) {
-            n--;
-            newData[n] = m_data[n];
-        }
-        delete[] m_data;
-    }
-    m_size = newSize;
-    m_data = newData;
+    capacity = n;
 }
+template struct Array<IntArr>;

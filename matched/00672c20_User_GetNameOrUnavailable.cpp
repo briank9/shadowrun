@@ -1,59 +1,39 @@
-// STATUS: 21.3% WStr/Str EH frame and cookie layout differ
-// FLAGS: /O2 /Gy /EHsc
-extern "C" __declspec(dllimport) int __stdcall GetUserNameA(char* buf, unsigned long* size);
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long* addend);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long* addend);
-extern void* g_freeTag;
-extern "C" void Mem_FreeOrRelease(void* p, void* tag) throw();
+// STATUS: MATCH twin of 00672ad0
+extern void* g_heap;                                  // 0x011e86d8
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+extern "C" __declspec(dllimport) int __stdcall GetComputerNameA(char* buf, unsigned long* n);
 
-struct WStr {
-    char* m_data;
-
-    WStr(const char* s);
-    void assign(const wchar_t* s);
-    ~WStr() {
-        if (m_data) {
-            if (InterlockedDecrement((long*)(m_data - 4)) == 0) {
-                Mem_FreeOrRelease(m_data - 4, g_freeTag);
-            }
-        }
-    }
-    WStr& operator=(const WStr& o) {
-        if (m_data) {
-            if (InterlockedDecrement((long*)(m_data - 4)) == 0) {
-                Mem_FreeOrRelease(m_data - 4, g_freeTag);
-            }
-        }
-        m_data = o.m_data;
-        if (m_data) {
-            InterlockedIncrement((long*)(m_data - 4));
-        }
-        return *this;
-    }
+struct NS {
+  char* s;
+  NS(const char* p);                                  // 0x467360
+  long* Rc() const { return (long*)(s - 4); }
+  ~NS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); }
 };
-
-struct Str {
-    char* m_data;
-    Str(const char* s);
-    WStr toWide(WStr* out);
-    ~Str() {
-        if (m_data) {
-            if (InterlockedDecrement((long*)(m_data - 4)) == 0) {
-                Mem_FreeOrRelease(m_data - 4, g_freeTag);
-            }
-        }
-    }
+struct WS {
+  wchar_t* s;
+  long* Rc() const { return (long*)((char*)s - 4); }
+  ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease((char*)s - 4, g_heap); }
+  WS& operator=(const WS& o) {
+    if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease((char*)s - 4, g_heap);
+    s = o.s;
+    if (s) InterlockedIncrement(Rc());
+    return *this;
+  }
+  WS& operator=(const wchar_t* p);                    // 0x467860
 };
+WS __cdecl String_AssignFromUtf8(const NS& src);      // 0x469880
 
 // FUNCTION: 00672c20
-extern "C" void User_GetNameOrUnavailable(WStr* out) {
-    char buf[260];
-    unsigned long len = 0x101;
-    if (GetUserNameA(buf, &len)) {
-        Str s(buf);
-        WStr tmp(0);
-        *out = s.toWide(&tmp);
-    } else {
-        out->assign(L"unavailable");
-    }
+void User_GetNameOrUnavailable(WS& out)
+{
+  char buf[260];
+  unsigned long n = 0x101;
+  if (GetComputerNameA(buf, &n)) {
+    NS a(buf);
+    out = String_AssignFromUtf8(a);
+  } else {
+    out = L"unavailable";
+  }
 }

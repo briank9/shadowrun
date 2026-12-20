@@ -1,25 +1,34 @@
-// FUNCTION: 0x0041b5f0
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: MATCH twin of 0041b540
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
-extern void* g_heap;                                         // 0x011e86d8
-void* __stdcall Mem_AllocWithTlsHeap(unsigned bytes, void*); // 0x004665d0
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
+extern void* DAT_011e86d8;
 
-struct BaseObj {
-    virtual ~BaseObj();
-    BaseObj(); // 0x44ed00
+struct XBase {
+    XBase();
+    virtual ~XBase();
+    void* m_hObj;       // +0x04
+    int m_08;
+    int m_0c;
 };
 
-struct ScoreBoardList : BaseObj {
-    int m_param;
-    int m_pad[2];
-    ScoreBoardList(int p) : m_param(p) {}
+struct XObj : XBase {
+    XObj() {}
+    virtual ~XObj();
+    static void* operator new(unsigned int size) {
+        void* p = Mem_AllocWithTlsHeap(size, DAT_011e86d8);
+        if (p == 0) throw std::bad_alloc();
+        return p;
+    }
+    static void operator delete(void* p);
+    static long __stdcall CreateInstance(void* hObj, void** ppvObj);
 };
 
-int __stdcall CreateScoreBoardList(int param, ScoreBoardList** out) {
-    *out = 0;
-    void* mem = Mem_AllocWithTlsHeap(0x10, g_heap);
-    if (!mem) throw std::bad_alloc();
-    *out = new (mem) ScoreBoardList(param);
+// FUNCTION: 0041b5f0
+long __stdcall XObj::CreateInstance(void* hObj, void** ppvObj) {
+    *ppvObj = 0;
+    XObj* p = new XObj;
+    p->m_hObj = hObj;
+    *ppvObj = p;
     return 0;
 }

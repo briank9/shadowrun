@@ -1,4 +1,17 @@
-// STATUS: 73.3% ctor-free swap of 3 dwords (b,c,d); ours loads/stores in a different order than the original
-struct Q4 { int a, b, c, d; void Swap(Q4* o); };
+// STATUS: MATCH twin of 008bbdd0
+// Field swap of 3 dwords between this and the arg; the helper swaps this-field first.
 // FUNCTION: 00791250
-void Q4::Swap(Q4* o) { int t = b; b = o->b; o->b = t; t = c; c = o->c; o->c = t; t = d; d = o->d; o->d = t; }
+struct Sw_791250 {
+  int a, b, c, d;
+  void Swap3(Sw_791250* o);
+};
+static __forceinline void Swap1_791250(int& x, int& y) {
+  int t = x;
+  x = y;
+  y = t;
+}
+void Sw_791250::Swap3(Sw_791250* o) {
+  Swap1_791250(b, o->b);
+  Swap1_791250(c, o->c);
+  Swap1_791250(d, o->d);
+}

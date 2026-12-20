@@ -1,28 +1,17 @@
-// FUNCTION: 0x0087e870
-// STATUS: PARTIAL (66.7%)
-struct Elem {
-    void Call(void* owner);
-};
-struct Iter {
-    int pad;
-    Elem** cur;
-    Elem** end;
-};
-struct Container {
-    void InitRange(Iter* it);
-};
-struct Owner {
-    char pad[0xc0];
-    Container m_c;
-    void ForEach();
-};
-void Owner::ForEach() {
-    Iter it;
-    m_c.InitRange(&it);
-    Elem** p = it.cur;
-    Elem** end = it.end;
-    while (p != end) {
-        Elem* e = *p++;
-        e->Call(this);
-    }
+// STATUS: MATCH twin of 0087e830
+struct Range { int pad; int* begin; int* end; };
+struct Owner;
+struct RangeBase { void InitRange(Range* r); };
+struct Item { void SetBit(Owner* o); };
+struct Owner { char pad_0[0xc0]; RangeBase range; void ForEachCallItems(); };
+inline Item* Deref(int* p) { return (Item*)*p; }
+// FUNCTION: 0087e870
+void Owner::ForEachCallItems() {
+  Range r;
+  range.InitRange(&r);
+  int* cur = r.begin;
+  int* end = r.end;
+  for (; cur != end; ) {
+    Item* it = Deref(cur++); it->SetBit(this);
+  }
 }

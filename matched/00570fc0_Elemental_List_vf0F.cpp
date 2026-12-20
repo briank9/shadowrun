@@ -1,39 +1,46 @@
-// STATUS: 41.5%
-// FLAGS: /O2 /Gy /EHsc /MD
-// FUNCTION: 00570fc0
-struct HandleEntry_57b {
-    void* ptr;
-    unsigned int handle;
+// STATUS: MATCH twin of 00543a00
+struct Item {
+  int pad_0;
+  unsigned handle;   // +0x04
+  char pad_8[8];
+  int owner;         // +0x10
 };
-
-extern HandleEntry_57b g_HandleTable_57[];
-
-struct ElementalList_57b {
-    unsigned char m_pad[0xc0];
-    unsigned int* m_handles;
-    unsigned short m_count;
-
-    void __thiscall vf0F(void* target);
-};
-
-static __forceinline void* ResolveHandle_b(unsigned int h) {
-    HandleEntry_57b* p = &g_HandleTable_57[h & 0xffff];
-    volatile HandleEntry_57b e;
-    e.ptr = p->ptr;
-    e.handle = p->handle;
-    unsigned __int64 a = (unsigned int)e.handle;
-    unsigned __int64 b = (unsigned int)h;
-    return (a == b) ? e.ptr : 0;
+struct HandleEntry { Item* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+__forceinline Item* Resolve(HandleEntry* p, const unsigned& h) {
+  volatile HandleEntry* q = p;
+  Item* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HandleEntry e;
+  e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
 }
-
-void __thiscall ElementalList_57b::vf0F(void* target) {
-    unsigned short n = m_count;
-    for (unsigned short i = 0; i < n; i++) {
-        if (ResolveHandle_b(m_handles[i]) == target) {
-            m_handles[i] = 0;
-            *(unsigned int*)((char*)target + 0x10) = 0;
-            return;
-        }
+struct HRef {
+  unsigned h;
+  __forceinline Item* Get() const { return Resolve(&g_HandleTable[h & 0xffff], h); }
+};
+namespace Elemental {
+struct List {
+  virtual void vf00();
+  int id;                 // +0x04
+  char pad_8[0xb8];
+  HRef* slots;            // +0xc0
+  unsigned short count;   // +0xc4
+  void vf0F(Item* p);
+};
+// FUNCTION: 00570fc0 ?vf0F@List@Elemental@@QAEXPAUItem@@@Z
+void List::vf0F(Item* p)
+{
+  unsigned short n = count;
+  for (unsigned short i = 0; i < n; i++) {
+    if (slots[i].Get() == p) {
+      slots[i].h = 0;
+      break;
     }
-    *(unsigned int*)((char*)target + 0x10) = 0;
+  }
+  p->owner = 0;
+}
 }

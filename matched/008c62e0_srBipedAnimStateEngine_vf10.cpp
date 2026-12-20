@@ -1,38 +1,48 @@
-// STATUS: 13.7% handle table lookup diff
-// FLAGS: /O2 /Gy
-struct HandleEntry {
-    int ptr;
-    unsigned int handle;
+// STATUS: MATCH twin of 008c6240
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+#include <intrin.h>
+struct Obj {
+    void* vptr;
+    int id;
 };
-
+struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-
-struct AnimResult {
-    char pad00[0x20];
-    int f20;
-    char pad24[0x88];
-    int fac;
-    void apply(int a, int b);
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+    volatile HandleEntry* q = p;
+    Obj* o = q->obj; unsigned t = q->tag;
+    volatile HandleEntry e;
+    e.obj = o; unsigned hh = h; e.tag = t;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return e.obj;
+    return 0;
+}
+struct AnimState {
+    char pad_0[0x20];
+    int ownerId;
+    char pad_24[0xac - 0x24];
+    int targetId;
+    void Init(int a, int b);
+    void SetTarget(Obj* p) { if (p) targetId = p->id; else targetId = 0; }
+    void SetOwner(Obj* p) { if (p) ownerId = p->id; else ownerId = 0; }
 };
-
-struct srBipedAnimStateEngine {
-    int pad00;
-    int f04;
-    char pad08[0x70];
-    unsigned int m_handle;
-
-    AnimResult* createAnim();
-    AnimResult* vf10(int a, int b);
+namespace sr {
+struct srBipedAnimStateEngine : Obj {
+    char pad_8[0x78 - 8];
+    unsigned hTarget;
+    AnimState* CreateState();
+    AnimState* vf10(int a, int b);
 };
-
 // FUNCTION: 008c62e0
-AnimResult* srBipedAnimStateEngine::vf10(int a, int b) {
-    AnimResult* r = createAnim();
-    r->apply(a, b);
-    unsigned int h = m_handle;
-    HandleEntry e = g_HandleTable[h & 0xffff];
-    int obj = (e.handle == h) ? e.ptr : 0;
-    r->fac = obj ? *(int*)(obj + 4) : 0;
-    r->f20 = this ? f04 : 0;
-    return r;
+AnimState* srBipedAnimStateEngine::vf10(int a, int b)
+{
+    AnimState* s = CreateState();
+    s->Init(a, b);
+    const unsigned& h = hTarget;
+    Obj* target = Resolve(&g_HandleTable[h & 0xffff], h);
+    _ReadWriteBarrier();
+    s->SetTarget(target);
+    s->SetOwner(this);
+    return s;
+}
 }

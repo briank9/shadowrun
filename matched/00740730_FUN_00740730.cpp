@@ -1,30 +1,20 @@
-// STATUS: 17.0% vector deleting dtor refcount diff
-// FLAGS: /O2 /Gy
-extern void* DAT_011e86d8;
-void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
-extern "C" long __stdcall InterlockedDecrement(long* lpAddend);
-
-struct RefBuf {
-    int* p;
-    ~RefBuf() {
-        if (p) {
-            if (InterlockedDecrement((long*)(p - 1)) == 0) {
-                Mem_FreeOrRelease(p - 1, DAT_011e86d8);
-            }
+// STATUS: MATCH (from twin 00710b20)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+extern "C" void* g_alloc;
+extern "C" void __stdcall free_node(void* p, void* alloc);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* addend);
+struct Obj {
+    char npad0[8]; int* p;
+    char pad4[0x4];
+    ~Obj() {
+        if (p && InterlockedDecrement((long*)(p - 1)) == 0) {
+            free_node(p - 1, g_alloc);
         }
     }
+    void operator delete(void* ptr) { free_node(ptr, g_alloc); }
+    void operator delete[](void* ptr) { free_node(ptr, g_alloc); }
 };
-
-struct Obj10 {
-    int f0;
-    int f4;
-    RefBuf b;
-    int fc;
-    static void operator delete(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
-    static void operator delete[](void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
-};
-
 // FUNCTION: 00740730
-void DeleteArray_740730(Obj10* p) {
-    delete[] p;
+void __cdecl del_740730(Obj* arr) {
+    delete[] arr;
 }

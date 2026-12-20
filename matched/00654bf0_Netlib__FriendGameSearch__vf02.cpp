@@ -1,65 +1,68 @@
-// FUNCTION: 0x00654bf0
-// FLAGS: /O2 /Ob1 /Gy /EHsc /GS /MT
-// STATUS: PARTIAL
+// STATUS: MATCH twin of 006545b0
+struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
+CS* __cdecl GetCS(void);                         // 0x633280
 
-struct LogCfg {
-    char pad0[0x20c];
-    int m_level;
+struct LogCfg { char pad_0[0x20c]; int level; };
+struct LogObj {
+    int pad_0;
+    LogCfg* cfg;                                 // +4
+    int level;                                   // +8
+    void Assign(int, const char*);               // 0x633920
+    LogObj(int a, const char* n) { Assign(a, n); }
 };
+void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 
-struct Logger {
-    void* vtbl;
-    LogCfg* m_cfg;
-    int m_curLevel;
-    Logger(int mode, const char* name);
-};
+extern LogObj* g_gsLog2;                         // 0x153db58
 
-extern "C" void __cdecl LockEnter();
-extern "C" void __cdecl LockExit();
-extern "C" void __cdecl LogMsg(Logger* log, const char* msg);
-
-struct Guard {
-    Guard() { LockEnter(); }
-    ~Guard() { LockExit(); }
-};
-
-struct LockMgr {
-    void Lock();
-    void Unlock();
-};
-extern "C" LockMgr* __cdecl GetLockMgr();
-
-static Logger* g_pLogger;
-
-struct FriendGameSearch {
-    char pad0[0x38];
-    int m_38;
-    unsigned int m_3c;
-    char pad40[0x54];
-    unsigned char m_94;
-    unsigned char m_95;
-
-    void vf02();
-};
-
-void FriendGameSearch::vf02() {
-    Guard guard;
-    m_38 = 0;
-    m_3c = 0x80000000u;
-    m_94 = 1;
-    m_95 = 0;
-    Logger* log = g_pLogger;
-    if (!log) {
-        GetLockMgr()->Lock();
-        log = g_pLogger;
-        if (!log) {
-            static Logger s_log(1, "FriendGameSearch");
-            g_pLogger = &s_log;
-            log = &s_log;
+__forceinline LogObj* GsLog()
+{
+    LogObj* p = g_gsLog2;
+    if (p == 0) {
+        GetCS()->Enter();
+        p = g_gsLog2;
+        if (p == 0) {
+            static LogObj s(1, "network:GameSearch");
+            p = &s;
+            g_gsLog2 = p;
         }
-        GetLockMgr()->Unlock();
+        GetCS()->Leave();
     }
-    if (log->m_cfg->m_level <= log->m_curLevel) {
-        LogMsg(log, "FriendGameSearch::vf02");
+    return p;
+}
+
+void __cdecl Network_Lock(void);                 // 0x631550
+void __cdecl Network_CheckLockHoldTime(void);    // 0x631560
+
+struct NetLockGuard {
+    NetLockGuard() { Network_Lock(); }
+    ~NetLockGuard() { Network_CheckLockHoldTime(); }
+};
+
+namespace Netlib {
+struct FriendGameSearch {
+    virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    char pad_4[0x34];
+    int f38;                                     // +0x38
+    unsigned f3c;                                // +0x3c
+    char pad_40[0x54];
+    bool f94;                                    // +0x94
+    bool f95;                                    // +0x95
+};
+
+// FUNCTION: 00654bf0
+void FriendGameSearch::vf02()
+{
+    NetLockGuard lock;
+    f38 = 0;
+    f3c = 0x80000000;
+    f94 = true;
+    f95 = false;
+    LogObj* p = GsLog();
+    int lv = p->cfg->level;
+    if (p->level >= lv) {
+        Log_FormatMessage(p, "FriendGameSearch started");
     }
+}
 }

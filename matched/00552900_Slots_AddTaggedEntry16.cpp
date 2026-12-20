@@ -1,29 +1,36 @@
-// FLAGS: /O2 /Gy /GS-
-struct Vec4 { float x, y, z, w; };
-struct Table {
-  char pad[0x264];
-  Vec4* m_entries;
-  unsigned short* addSlot(unsigned short* outIdx, Vec4* outVal, int type, int flag);
+// STATUS: MATCH twin of 00552560
+struct Vec4 {
+    float x, y, z, w;
+    Vec4& operator=(const Vec4& rhs) {
+        x = rhs.x;
+        y = rhs.y;
+        z = rhs.z;
+        w = rhs.w;
+        return *this;
+    }
 };
-struct Owner {
-  char pad[8];
-  unsigned short m_first;
-  unsigned short m_count;
-  unsigned short* addTagged(Table* tbl, Vec4* val, int key);
+struct Entry { unsigned short index; };
+struct Pool {
+    char pad[0x264];
+    Vec4* data;
+    Entry* allocate(unsigned short*, int, int, int);
 };
+struct Range {
+    int pad[2];
+    unsigned short first, count;
+    Entry* add(Pool*, int, const Vec4&);
+};
+
 // FUNCTION: 00552900
-unsigned short* Owner::addTagged(Table* tbl, Vec4* val, int key) {
-  unsigned short idx;
-  unsigned short* slot = tbl->addSlot(&idx, val, 6, 1);
-  if (!slot) return 0;
-  if (m_count == 0) {
-    m_first = idx;
-  }
-  m_count++;
-  Vec4* dst = &tbl->m_entries[*slot];
-  dst->x = val->x;
-  dst->y = val->y;
-  dst->z = val->z;
-  dst->w = val->w;
-  return slot;
+Entry* Range::add(Pool* pool, int key, const Vec4& value) {
+    unsigned short id;
+    Entry* entry = pool->allocate(&id, key, 6, 1);
+    if (entry) {
+        if (!count)
+            first = id;
+        ++count;
+        pool->data[entry->index] = value;
+        return entry;
+    }
+    return 0;
 }

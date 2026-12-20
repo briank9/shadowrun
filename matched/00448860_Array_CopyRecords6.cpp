@@ -1,19 +1,15 @@
-// STATUS: PARTIAL 55.2% (67/67b, eax/ecx swapped on first/dst)
-// FUNCTION: 0x00448860
-struct Rec6_448860 {
-    int a, b, c, d, e;
-    unsigned char f;
-    char pad[3];
+// STATUS: MATCH twin of 00448810
+struct Rec {
+  int a, b, c, d, e;
+  char f;
+  Rec(const Rec& o) : a(o.a), b(o.b), c(o.c), d(o.d), e(o.e), f(o.f) {}
 };
-void Array_CopyRecords6(const Rec6_448860* first, const Rec6_448860* last, Rec6_448860* dst) {
-    for (; first != last; ++first, ++dst) {
-        if (dst) {
-            dst->a = first->a;
-            dst->b = first->b;
-            dst->c = first->c;
-            dst->d = first->d;
-            dst->e = first->e;
-            dst->f = first->f;
-        }
-    }
+inline void* operator new(unsigned int, void* p) { return p; }
+inline void operator delete(void*, void*) {}
+
+// FUNCTION: 00448860
+Rec* Array_CopyRecords6(Rec* first, Rec* last, Rec* dest) {
+  for (; first != last; ++first, ++dest)
+    new (dest) Rec(*first);
+  return dest;
 }

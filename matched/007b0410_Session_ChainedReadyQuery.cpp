@@ -1,24 +1,22 @@
-// FUNCTION: 0x007b0410
-// STATUS: PARTIAL (37.8%)
-struct Handle {
-    int GetSlot0x438();
-    int QueryOrdinal();
+// STATUS: MATCH twin of 007b0380
+struct Object {
+    int Ready();
+    int Query();
 };
-struct Slot {
-    Handle* LookupHandle();
+struct Link { Object* Resolve(); };
+struct Chain {
+    Link* Get();
+    Object* Current() { return Get() ? Get()->Resolve() : 0; }
+    bool Ready() { Object* curr = Current(); return curr && curr->Ready(); }
+    int CheckReadyThenQuery();
 };
-struct Session {
-    Slot* GetSlot();
-    int ChainedReadyQuery();
-};
-int Session::ChainedReadyQuery() {
-    if (!GetSlot()) return 0;
-    Handle* h = GetSlot()->LookupHandle();
-    if (GetSlot()) {
-        Handle* h2 = GetSlot()->LookupHandle();
-        if (h2 && h2->GetSlot0x438()) {
-            return h->QueryOrdinal();
-        }
+
+// FUNCTION: 007b0410
+int Chain::CheckReadyThenQuery() {
+    int result = 0;
+    if (Get()) {
+        Object* obj = Get()->Resolve();
+        result = Ready() ? obj->Query() : 0;
     }
-    return 0;
+    return result;
 }

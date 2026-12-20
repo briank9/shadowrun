@@ -1,24 +1,26 @@
-// STATUS: PARTIAL 47.4%
-// FUNCTION: 0x0058b500
-extern "C" void* g_table_1279c2c;
-struct IdxRes { int v; };
-struct Helper_58b500 {
-    void Serialize(void* a, void* b);
+// STATUS: MATCH twin of 00525630
+struct Table;
+extern Table* DAT_01279c2c;
+struct Id { unsigned v; Id(const Id& src, Table* t); };   // 0x0048dec0
+struct Stream;
+struct Ctx { char pad_0[0xc]; int count; };
+struct Sub { void Load(Stream* s, const Id& id); };   // 0x58b040
+namespace gaia {
+struct Base {
+  virtual void vf00();
+  virtual void vf01(Stream* s, const Id& id, Ctx* c);
+  int field_4;
 };
-struct MapProps {
-    char pad[0xc];
-    Helper_58b500 m_sub;
-    void BaseVf01(void* a, int b);
-    virtual void Vf01(void* a, void* b, int* c);
+struct gaiaMapProperties : Base {
+  int pad8;
+  Sub sub;   // +0xc
+  virtual void vf01(Stream* s, const Id& id, Ctx* c);
 };
-struct Table {
-    IdxRes Find(void* b, void* t, int* c);
-};
-void MapProps::Vf01(void* a, void* b, int* c) {
-    Table* tbl;
-    IdxRes r = tbl->Find(b, g_table_1279c2c, c);
-    BaseVf01(a, r.v);
-    if (c[3] <= 0) {
-        m_sub.Serialize(a, b);
-    }
+// FUNCTION: 0058b500
+void gaiaMapProperties::vf01(Stream* s, const Id& id, Ctx* c)
+{
+  Base::vf01(s, Id(id, DAT_01279c2c), c);
+  if (c->count <= 0)
+    sub.Load(s, id);
+}
 }

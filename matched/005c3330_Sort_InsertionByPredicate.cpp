@@ -1,27 +1,15 @@
-// FUNCTION: 0x005c3330
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc
-typedef bool (__cdecl *Pred)(void*, void*);
-void __cdecl RotateRange(void** first, void** mid, void** last, int a, int b); // 0x5c15b0
+// STATUS: MATCH twin of 005b4040
+// Sort_InsertionByPredicate: VS2005 std::_Insertion_sort over a raw pointer range of 4-byte elements with a
+// by-value function-pointer predicate (std::_Rotate 0x5c15b0 out of line).
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <algorithm>
+#include <vector>
 
-void __cdecl Sort_InsertionByPredicate(void** first, void** last, Pred pred) {
-    if (first == last) return;
-    for (void** next = first + 1; next != last; ++next) {
-        if (pred(*next, *first)) {
-            void** after = next + 1;
-            if (first != next && next != after) {
-                RotateRange(first, next, after, 0, 0);
-            }
-        } else if (pred(*next, next[-1])) {
-            void** pos = next - 1;
-            void** prev = pos;
-            while (pred(*next, prev[-1])) {
-                pos = prev - 1;
-                prev = pos;
-            }
-            if (pos != next && next != next + 1) {
-                RotateRange(pos, next, next + 1, 0, 0);
-            }
-        }
-    }
-}
+struct X;
+typedef X* E;
+bool Pred(E, E);
+typedef std::vector<E> VE; void A1(VE& v) { std::sort(v.begin(), v.end(), Pred); }
+
+// FUNCTION: 005c3330 ??$_Insertion_sort@V?$_Vector_iterator@PAUX@@V?$allocator@PAUX@@@std@@@std@@P6A_NPAUX@@0@Z@std@@YAXV?$_Vector_iterator@PAUX@@V?$allocator@PAUX@@@std@@@0@0P6A_NPAUX@@1@Z@Z
+void stl_anchor_005c3330() {}

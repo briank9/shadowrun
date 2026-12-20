@@ -1,21 +1,22 @@
-// FUNCTION: 0x00431750
-// STATUS: PARTIAL (18.1%)
-struct Variant {
-    char pad[20];
-};
-extern "C" void __stdcall Variant_Zero(Variant* v);
-extern "C" int __stdcall LookupIdx(void* p1, void* p2, int* out);
-extern "C" void __stdcall Variant_SetVal(Variant* v, int val);
-extern "C" void __stdcall Handle_Write(void* p1, int idx, int zero, Variant* v);
-extern "C" void __stdcall Variant_Reset(Variant* v);
+// STATUS: MATCH twin of 004311e0
+struct Value { int data[5]; };
+extern void __stdcall Init(Value*);
+extern int __stdcall Find(void*, int, int*);
+extern void __stdcall Set(Value*, int);
+extern void __stdcall Apply(void*, int, int, Value*);
+extern void __stdcall Clear(Value*);
 
-void __stdcall Unk_SetVariantProp(void* p1, void* p2, int* p3) {
-    int idx;
-    Variant v;
-    Variant_Zero(&v);
-    if (LookupIdx(p1, p2, &idx) >= 0) {
-        Variant_SetVal(&v, *p3);
-        Handle_Write(p1, idx, 0, &v);
+// FUNCTION: 00431750
+void __stdcall SetIndexedValue(void* object, int key, const int* input) {
+    Value value;
+    Init(&value);
+    int index;
+    if (Find(object, key, &index) < 0) {
+        Clear(&value);
+        return;
+    } else {
+        Set(&value, *input);
+        Apply(object, index, 0, &value);
+        Clear(&value);
     }
-    Variant_Reset(&v);
 }

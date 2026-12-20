@@ -1,35 +1,33 @@
-// STATUS: 66.0% original loads the ctor arg (ecx) before the -1 stores and keeps -1 in edx; ours loads the arg late and uses ecx for -1. Partial.
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-extern const float g_0076e6b0_k;
-struct Base76 {
-  float f4;
-  char p8[0x18];
-  float f20;
-  int f24;
-  char p28[8];
-  int f30;
-  char p34[0x1c];
-  int f50;
-  char p54[0xc];
-  int f60;
-  char p64[0xc];
-  Base76();
+// STATUS: MATCH twin of 0060b870
+// FUNCTION: 0076e6b0 ?Init@Obj@@QAEPAU1@H@Z
+extern const float g_c;
+inline void* operator new(unsigned int, void* p) { return p; }
+struct Obj {
+    virtual ~Obj() throw() {}
+    float f4;
+    char p8[0x20 - 8];
+    float f20;
+    int m24;
+    char p28[0x30 - 0x28];
+    int m30;
+    char p34[0x50 - 0x34];
+    int m50;
+    char p54[0x60 - 0x54];
+    int m60;
+    char p64[0x70 - 0x64];
+    int m70;
+    Obj* Init(int arg);
 };
-struct C76 : Base76 {
-  int f70;
-  C76(int a);
-  virtual void Vf();
-};
-
-Base76::Base76() {
-  float k = g_0076e6b0_k;
-  f60 = 0;
-  f50 = 0;
-  f20 = k;
-  f24 = -1;
-  f30 = -1;
-  f4 = k;
+Obj* Obj::Init(int arg) {
+    float v = g_c;
+    m60 = 0;
+    m50 = 0;
+    int av = *(volatile int*)&arg;
+    f20 = v;
+    m24 = -1;
+    m30 = -1;
+    f4 = v;
+    Obj* r = new (this) Obj();
+    r->m70 = av;
+    return r;
 }
-// FUNCTION: 0076e6b0
-C76::C76(int a) : Base76() { f70 = a; }
-void C76::Vf() {}

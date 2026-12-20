@@ -1,10 +1,12 @@
-// STATUS: PARTIAL
-struct Base_dc { virtual ~Base_dc(); };
-struct Derived_dc : Base_dc {};
-int __cdecl use_dc_Net_CastToGameClient(Derived_dc*);
-
+// STATUS: MATCH twin of 00680d50
 // FUNCTION: 00680d90
-int __stdcall Net_CastToGameClient(Base_dc* obj)
-{
-    return use_dc_Net_CastToGameClient(dynamic_cast<Derived_dc*>(obj));
+// FLAGS: /O2 /Gy /GR
+struct Base { virtual ~Base(); };
+struct GameClient : Base { int x; };
+struct Holder {
+    Base* Helper_641a70(void* p); // 0x641a70
+    GameClient* Cast(void* p);
+};
+GameClient* Holder::Cast(void* p) {
+    return dynamic_cast<GameClient*>(Helper_641a70(p));
 }

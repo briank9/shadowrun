@@ -1,28 +1,26 @@
-// FUNCTION: 0x0041f610
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: MATCH twin of 0041f5a0
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
-#include <exception>
 
-extern "C" void* __stdcall Mem_AllocWithTlsHeap(unsigned int sz, void* heap);
-extern void* g_defaultHeap;
-
-struct CSRNavButton {
-    void* m_p1;
-    int m_p2;
-    virtual ~CSRNavButton();
-    CSRNavButton(void* p1) : m_p1(0), m_p2(0) {
-        m_p1 = p1;
-    }
+extern void* __stdcall Allocate(unsigned, void*);
+extern void* g_heap;
+struct Base {
+    void* handle;
+    unsigned state;
+    Base() : handle(0), state(0) {}
+};
+struct CSRButton : Base {
+    virtual void Refresh();
 };
 
-int __stdcall CreateSRNavButton(void* p1, CSRNavButton** out) {
+// FUNCTION: 0041f610
+int __stdcall CreateButton(void* handle, CSRButton** out) {
     *out = 0;
-    void* mem = Mem_AllocWithTlsHeap(sizeof(CSRNavButton), g_defaultHeap);
-    if (!mem) {
-        throw std::bad_alloc("bad allocation");
-    }
-    CSRNavButton* b = new (mem) CSRNavButton(p1);
-    *out = b;
+    void* data = Allocate(sizeof(CSRButton), g_heap);
+    if (!data)
+        throw std::bad_alloc();
+    CSRButton* button = new (data) CSRButton;
+    button->handle = handle;
+    *out = button;
     return 0;
 }

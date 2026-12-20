@@ -1,45 +1,61 @@
-// FLAGS: /O1 /Gy /EHs-c- /GS-
+// STATUS: 99.2% copied from near-twin 00b90904, which matches
+// FLAGS: /O1 /Oy- /Gy
+struct Variant {
+  int type;
+  int value;
+  int x8;
+  int xc;
+  int x10;
+};
+void __stdcall Variant_ZeroTypeAndValue(Variant* p);
+void __stdcall Variant_ResetHandle(Variant* p);
+
+struct IObj {
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual int Get(int id, int a, Variant* out);
+};
+struct RootObj : IObj {
+  int ctx;
+  RootObj(int c) : ctx(c) {}
+  virtual int Get(int id, int a, Variant* out);
+};
+struct Item {
+  int pad_0;
+  int id;
+};
+struct Chain {
+  int pad_0;
+  int count;
+  Item** items;
+};
+
 // FUNCTION: 00b90987
-struct Elem_b90987 {
-    int pad0;
-    void* obj;
-};
-
-struct Chain_b90987 {
-    int pad0;
-    int count;
-    Elem_b90987** items;
-    int ForEachCall(int a1, int a2);
-};
-
-struct Variant_b90987 {
-    int type;
-    struct Handler* handler;
-    int pad[3];
-    Variant_b90987();
-    ~Variant_b90987();
-};
-
-struct Handler {
-    virtual void v0() {}
-    virtual void v1() {}
-    virtual void v2() {}
-    virtual void v3() {}
-    virtual int v4(void* obj, int a1, Variant_b90987* v) { return 0; }
-    virtual int v5(void* obj, int a1, int a2) { return 0; }
-};
-
-int Chain_b90987::ForEachCall(int a1, int a2) {
-    Handler localHandler;
-    Handler* h = &localHandler;
-    int i = 0;
-    while (i < count - 1) {
-        Variant_b90987 v;
-        int hr = h->v4(items[i]->obj, a1, &v);
-        if (hr < 0)
-            return hr;
-        h = v.handler;
-        i++;
+static int __stdcall XuiChain_ForEachCall(int ctx, Chain* chain, int a, Variant* out) {
+  RootObj root(ctx);
+  IObj* cur = &root;
+  for (int i = 0; i < chain->count - 1; i++) {
+    Variant v;
+    Variant_ZeroTypeAndValue(&v);
+    int hr = cur->Get(chain->items[i]->id, a, &v);
+    if (hr < 0) {
+      Variant_ResetHandle(&v);
+      return hr;
     }
-    return h->v5(items[count - 1]->obj, a1, a2);
+    cur = (IObj*)v.value;
+    Variant_ResetHandle(&v);
+  }
+  return cur->Get(chain->items[chain->count - 1]->id, a, out);
+}
+
+struct Outer {
+  char pad_0[0x10];
+  Chain* chains;
+  int* vals;
+  Variant* outs;
+};
+int Caller(Outer* o, int ctx, int i) {
+  return XuiChain_ForEachCall(ctx, (Chain*)((char*)o->chains + i), o->vals[i], o->outs + i);
 }

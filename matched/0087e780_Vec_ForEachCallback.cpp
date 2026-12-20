@@ -1,19 +1,31 @@
-// STATUS: PARTIAL
-// Vec_ForEachCallback (0087e780)
-struct Vec {
-  void f_87e4d0(int** out);
+// STATUS: MATCH twin of 0087e730
+struct Owner;
+struct Listener {
+    void Forward(Owner* src, int arg);
 };
-extern "C" void __stdcall f_982450(int elem, void* self, int arg);
-struct Obj {
-  char pad[0xc0];
-  Vec m_c0;
-  void forEach(int arg) {
-    int* range[2];
-    m_c0.f_87e4d0((int**)&range);
-    for (int* p = range[0]; p != range[1]; ++p) {
-      f_982450(*p, this, arg);
+struct Range {
+    void* container;
+    Listener** first;
+    Listener** last;
+};
+struct List {
+    void InitRange(Range& range);
+};
+
+struct Owner {
+    char pad[0xc0];
+    List listeners;
+    void Vec_ForEachCallback(int arg);
+};
+
+// FUNCTION: 0087e780
+void Owner::Vec_ForEachCallback(int arg) {
+    Range range;
+    listeners.InitRange(range);
+    Listener** it = range.first;
+    Listener** end = range.last;
+    while (it != end) {
+        Listener** entry = it++;
+        (*entry)->Forward(this, arg);
     }
-  }
-};
-// FUNCTION: 0087e780 ?forEach@Obj@@QAEXH@Z
-void fn(Obj* o, int a) { o->forEach(a); }
+}

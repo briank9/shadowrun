@@ -1,53 +1,60 @@
-// FLAGS: /O2 /Gy
+// STATUS: 99.2% copied from near-twin 0098f410, which matches
 // COMPILER: 1310
-// FUNCTION: 009b4f80 ?RemoveByKey@?$AkList2@UNode24@@@@QAEXJ@Z
-namespace AK { namespace MemoryMgr { extern long Free(long poolId, void* p); } }
+// FLAGS: /O2 /Gy
+namespace AK {
+namespace MemoryMgr {
+int Free(long in_poolId, void* in_pMemAddress);
+}
+}
 
-struct Node24 {
-    Node24* pNext;
-    long key;
-    int pad[4];
+namespace Wwise {
+
+struct Node {
+    Node* m_next;
+    int m_val;
+    int pad8;
 };
 
-template <class T>
-struct AkList2 {
-    T* m_pFirst;
-    T* m_pLast;
-    T* m_pFree;
-    unsigned long m_ulNumListItems;
-    unsigned long m_ulMaxNumListItems;
-    unsigned long m_ulNumPools;
-    T* m_pvMemStart;
-    long m_MemPoolId;
+struct Pool {
+    Node* m_pFirst;
+    Node* m_pLast;
+    Node* m_pFree;
+    unsigned int m_ulLength;
+    unsigned int pad10;
+    unsigned int m_ulBlockCount;
+    Node* m_pBlock;
+    long m_poolId;
 
-    void RemoveByKey(long key);
+    void Pool_RemoveNodeByKey(int val);
 };
 
-template <class T>
-void AkList2<T>::RemoveByKey(long key) {
-    T* pItem = m_pFirst;
-    T* pPrev = 0;
-    while (pItem) {
-        if (pItem->key == key) {
-            if (pItem == m_pFirst)
-                m_pFirst = pItem->pNext;
+// FUNCTION: 009b4f80
+void Pool::Pool_RemoveNodeByKey(int val) {
+    Node* p = m_pFirst;
+    Node* prev = 0;
+    while (p) {
+        if (p->m_val == val) {
+            if (p == m_pFirst)
+                m_pFirst = p->m_next;
             else
-                pPrev->pNext = pItem->pNext;
-            if (pItem == m_pLast)
-                m_pLast = pPrev;
-            if (pItem < m_pvMemStart || pItem >= m_pvMemStart + m_ulNumPools) {
-                AK::MemoryMgr::Free(m_MemPoolId, pItem);
-                --m_ulNumListItems;
+                prev->m_next = p->m_next;
+            if (p == m_pLast)
+                m_pLast = prev;
+            bool bLocal = false;
+            if (p >= m_pBlock && p < m_pBlock + m_ulBlockCount)
+                bLocal = true;
+            if (!bLocal) {
+                AK::MemoryMgr::Free(m_poolId, p);
             } else {
-                pItem->pNext = m_pFree;
-                m_pFree = pItem;
-                --m_ulNumListItems;
+                p->m_next = m_pFree;
+                m_pFree = p;
             }
+            --m_ulLength;
             return;
         }
-        pPrev = pItem;
-        pItem = pItem->pNext;
+        prev = p;
+        p = p->m_next;
     }
 }
 
-template void AkList2<Node24>::RemoveByKey(long);
+} // namespace Wwise

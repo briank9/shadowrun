@@ -1,84 +1,103 @@
-// FUNCTION: 0x0084e9e0
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc
-struct HandleSlot {
-    void* ptr;
-    unsigned int gen;
-};
-extern HandleSlot g_handles[]; // 0x11e8cf0
-extern void* g_heap;           // 0x11e86d8
-void __cdecl Mem_FreeOrRelease(void* p, void* heap) throw(); // 0x466680
+// STATUS: MATCH twin of 0084d0d0
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
+#include <new>
 
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+extern void* DAT_011e86d8;
+
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
+};
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
+
+
+
+struct Item {
+#define V8(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7();
+  V8(a) V8(b) V8(c) V8(d) V8(e) V8(f) V8(g) V8(h) V8(i) V8(j) V8(k) V8(l) V8(m)
+  virtual void Apply(void* t);   // +0x1a0
+};
+typedef std::vector<Item*, GameAlloc<Item*> > V;
+struct Member { void SetMode(int m); };     // 0x84ad40
+struct Cache {
+  int x;
+  void* GetNth(int i);    // 0x480a20
+};
+struct CacheIter {
+    Cache* cache;
+    int pos;
+    CacheIter(Cache* c) : cache(c), pos(0) {}
+    void Reset();          // 0x480c70
+    Member* Next();        // 0x480de0
+    void Release();        // 0x480d20
+};
 struct Obj {
-    virtual void v0();
-    // ...
+    char pad_0[0x8c];
+    Cache cache;           // 0x8c
+    void Collect(V* out);  // 0x8478a0
 };
 
-struct ListIter {
-    void* list;
-    void* cur;
-    ListIter(void* l) : list(l), cur(0) { init(); }
-    void init();        // 0x480c70
-    void* next();       // 0x480de0
-    void release();     // 0x480d20
+struct HandleEntry { Obj* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o; unsigned hh = h; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+namespace gaia { struct State_nullLower { char pad_0[0x40]; unsigned h; void vf36(); }; }
+
+namespace sr {
+struct teamp_capture : gaia::State_nullLower {
+  void vf36();
 };
 
-struct List {
-    void* getNth(int idx); // 0x480a20
-};
-
-struct PendingEntry {
-    void flush(int mode); // 0x84ad40
-};
-
-struct PtrVec {
-    void* alloc;
-    void** first;
-    void** last;
-    void** end;
-    PtrVec() : first(0), last(0), end(0) {}
-    ~PtrVec() {
-        if (first) {
-            Mem_FreeOrRelease(first, g_heap);
-        }
-    }
-};
-
-struct Target {
-    char m_pad[0x8c];
-    List m_list; // +0x8c
-    void collect(PtrVec* out); // 0x8478a0
-};
-
-struct VObj {
-    void vf1a0(void* arg);
-};
-
-struct BaseState {
-    char m_pad[0x40];
-    unsigned int m_handle;
-    void base_vf36(); // 0x5b7de0
-};
-
-struct teamp_feint : BaseState {
-    void vf36();
-};
-
-void teamp_feint::vf36() {
-    HandleSlot s = g_handles[m_handle & 0xffff];
-    Target* t = (s.gen == m_handle) ? (Target*)s.ptr : 0;
-    base_vf36();
-    List* list = &t->m_list;
-    ListIter it(list);
-    while (PendingEntry* e = (PendingEntry*)it.next()) {
-        it.release();
-        e->flush(2);
-    }
-    PtrVec vec;
-    t->collect(&vec);
-    for (void** p = vec.first; p != vec.last; ++p) {
-        void* arg = list->getNth(0);
-        VObj* o = (VObj*)(*p);
-        o->vf1a0(arg);
-    }
+// FUNCTION: 0084e9e0
+void teamp_capture::vf36()
+{
+  Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
+  gaia::State_nullLower::vf36();
+  Cache* c = &o->cache;
+  CacheIter it(c);
+  it.Reset();
+  for (Member* e = it.Next(); e != 0; e = it.Next()) {
+    it.Release();
+    e->SetMode(2);
+  }
+  V v;
+  o->Collect(&v);
+  for (V::iterator e = v.end(), i = v.begin(); i != e; ++i) {
+    void* t = c->GetNth(0);
+    (*i)->Apply(t);
+  }
+}
 }

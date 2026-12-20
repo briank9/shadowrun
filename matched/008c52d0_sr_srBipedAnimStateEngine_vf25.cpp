@@ -1,28 +1,35 @@
-// FUNCTION: 0x008c52d0
-// NAME: sr::srBipedAnimStateEngine::vf25
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /arch:SSE2
-struct Anim {
-    void** vtbl;
-    char pad[0x29];
-    char m_flag;
-    char pad2[0xa];
-    float m_maxTime;
-    float getTime() {
-        return ((float (__thiscall*)(Anim*))vtbl[0x2c / 4])(this);
-    }
+// STATUS: MATCH twin of 008c12f0
+struct Animation {
+    virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
+    virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();
+    virtual void f8(); virtual void f9(); virtual void f10();
+    virtual float Progress();
+    char pad[0x2d - 4];
+    bool paused;
+    char pad2e[0x38 - 0x2e];
+    float limit;
 };
-struct Engine {
+
+namespace sr {
+struct srBipedAnimStateEngine {
     char pad[0x60];
-    Anim* m_anim;
+    Animation* current;
     bool vf25();
 };
-bool Engine::vf25() {
-    if (!m_anim) return true;
-    if (m_anim->m_flag) return false;
-    float t = m_anim->getTime();
-    if (m_anim->m_maxTime > 0.0f && (double)t >= (double)m_anim->m_maxTime) return true;
-    if (t >= 1.0f) return true;
-    if (t < 0.0f) return true;
-    return false;
+
+// FUNCTION: 008c52d0
+bool srBipedAnimStateEngine::vf25() {
+    Animation* anim = current;
+    if (anim) {
+        if (anim->paused)
+            return false;
+        float progress = anim->Progress();
+        if (anim->limit > 0.0f && progress >= anim->limit)
+            return true;
+        if (progress >= 1.0f || progress < 0.0f)
+            return true;
+        return false;
+    }
+    return true;
+}
 }

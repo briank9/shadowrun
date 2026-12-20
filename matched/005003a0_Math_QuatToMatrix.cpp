@@ -1,39 +1,36 @@
-// FUNCTION: 005003a0 ?QuatToMatrix@Matrix3x4@@QAEXPBM@Z
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-
-struct Matrix3x4 {
-    float m[12];
-    void QuatToMatrix(const float* q);
+// STATUS: MATCH twin of 004fd580
+struct Quat { float x, y, z, w; };
+extern const float g_two;
+extern const float g_zero;
+struct Matrix4x3 {
+    float m[4][3];
+    Matrix4x3(const Quat&);
 };
 
-void Matrix3x4::QuatToMatrix(const float* q) {
-    float qy = q[1];
-    float qx = q[0];
-    float xy = (float)((double)qx * (double)qy);
-    float qz = q[2];
-    float yz = (float)((double)qz * (double)qy);
-    float xz = (float)((double)qz * (double)qx);
-    float qw = q[3];
-    float wx = (float)((double)qw * (double)qx);
-    float wy = (float)((double)qw * (double)qy);
-    float wz = (float)((double)qw * (double)qz);
-    float ww = (float)((double)qw * (double)qw);
-    float xx = (float)((double)qx * (double)qx);
-    float yy = (float)((double)qy * (double)qy);
-    float zz = (float)((double)qz * (double)qz);
-
-    m[0] = (float)((double)xx + (double)ww - (double)yy - (double)zz);
-    m[3] = (float)(((double)xy - (double)wz) * 2.0);
-    m[6] = (float)(((double)wy + (double)xz) * 2.0);
-    m[1] = (float)(((double)wz + (double)xy) * 2.0);
-    float w2_x2 = (float)((double)ww - (double)xx);
-    m[4] = (float)((double)yy + (double)w2_x2 - (double)zz);
-    m[7] = (float)(((double)yz - (double)wx) * 2.0);
-    m[2] = (float)(((double)xz - (double)wy) * 2.0);
-    m[5] = (float)(((double)wx + (double)yz) * 2.0);
-    m[8] = (float)(((double)w2_x2 - (double)yy) + (double)zz);
-    m[9] = 0.0f;
-    m[10] = 0.0f;
-    m[11] = 0.0f;
+// FUNCTION: 005003a0
+Matrix4x3::Matrix4x3(const Quat& q) {
+    float two = g_two;
+    float zero = g_zero;
+    const float xy = q.x * q.y;
+    const float yz = q.z * q.y;
+    const float zx = q.z * q.x;
+    const float wx = q.w * q.x;
+    const float wy = q.w * q.y;
+    const float wz = q.w * q.z;
+    const float ww = q.w * q.w;
+    const float xx = q.x * q.x;
+    const float yy = q.y * q.y;
+    const float zz = q.z * q.z;
+    m[0][0] = xx + ww - yy - zz;
+    m[1][0] = (xy - wz) * two;
+    m[2][0] = (wy + zx) * two;
+    m[0][1] = (wz + xy) * two;
+    m[1][1] = ww - xx + yy - zz;
+    m[2][1] = (yz - wx) * two;
+    m[0][2] = (zx - wy) * two;
+    m[1][2] = (wx + yz) * two;
+    m[2][2] = ww - xx - yy + zz;
+    m[3][0] = zero;
+    m[3][1] = zero;
+    m[3][2] = zero;
 }

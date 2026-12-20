@@ -1,48 +1,36 @@
-// FUNCTION: 004966e0
-// STATUS: PARTIAL
-
+// STATUS: MATCH twin of 00494f10
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
-extern "C" void __stdcall Mem_Free(void* p, void* heap); // 0x466680
-extern void* g_heap; // 0x11e86d8
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern void* g_strHeap;
 
-struct RefStr {
-    char* m_ptr;
-    RefStr() : m_ptr(0) {}
-    ~RefStr() {
-        if (m_ptr) {
-            if (InterlockedDecrement((long*)(m_ptr - 4)) == 0) {
-                Mem_Free(m_ptr - 4, g_heap);
-            }
-        }
-    }
-    RefStr& operator=(const RefStr& o) {
-        if (m_ptr) {
-            if (InterlockedDecrement((long*)(m_ptr - 4)) == 0) {
-                Mem_Free(m_ptr - 4, g_heap);
-            }
-        }
-        m_ptr = o.m_ptr;
-        if (m_ptr) {
-            InterlockedIncrement((long*)(m_ptr - 4));
-        }
+struct WS {
+    wchar_t* s;
+    WS() : s(0) {}
+    long* Rc() const { return (long*)s - 1; }
+    ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease((long*)s - 1, g_strHeap); }
+    WS& operator=(const WS& o) {
+        if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease((long*)s - 1, g_strHeap);
+        s = o.s;
+        if (s) InterlockedIncrement(Rc());
         return *this;
     }
 };
 
-extern void __cdecl Matrix4_FormatToString(RefStr* out, int val);
+bool IntToWString(WS* b, int v);
 
-struct Obj {
-    unsigned char** m_dirty;
-    int pad4;
-    RefStr m_str;
-
-    void assign(int val);
+struct IntField {
+    bool** dirty;
+    int pad;
+    WS text;
+    void Set(int v);
 };
 
-void Obj::assign(int val) {
-    RefStr tmp;
-    Matrix4_FormatToString(&tmp, val);
-    m_str = tmp;
-    **m_dirty = 1;
+// FUNCTION: 004966e0
+void IntField::Set(int v)
+{
+    WS t;
+    IntToWString(&t, v);
+    text = t;
+    **dirty = true;
 }

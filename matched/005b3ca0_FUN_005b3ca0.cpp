@@ -1,5 +1,11 @@
-// STATUS: 50.0% cdecl wrapper; cl reuses the param slots for the pushed args (original pushes a5, a4, count, 0, first in order); /O1 and temp variants tried, no change
-// FLAGS: /O2 /Gy
-void G5b3c00(const int* a, int b, int c, int d, int e);
+// STATUS: MATCH twin of 00974a60
+// FLAGS: /O2 /Gy /EHsc
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+void __cdecl F9749c0_5b3ca0(int* first, int zero, int count, int a, int b);
 // FUNCTION: 005b3ca0
-void Wrap5b3ca0(const int* first, const int* last, int* out, int a4, int a5) { *out = *first; G5b3c00(first, 0, last - first, a4, a5); }
+void Fn5b3ca0(int* first, int* last, int* dst, int a4, int a5) {
+    *dst = *first;
+    F9749c0_5b3ca0(first, 0, last - first, a4, a5);
+    _ReadWriteBarrier();
+}

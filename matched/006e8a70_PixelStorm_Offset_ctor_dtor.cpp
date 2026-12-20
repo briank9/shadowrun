@@ -1,26 +1,20 @@
-// FUNCTION: 0x006e8a70
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc /GS
-struct SubObj {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-};
-
+// STATUS: MATCH twin of 006e8640
 namespace PixelStorm {
 struct Base {
-    ~Base();
+  char pad[0x5c];
+  virtual ~Base();
+};
+struct Resource {
+  virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+  virtual void Release();
+};
+struct Offset : Base {
+  Resource* resource;
+  virtual ~Offset();
 };
 
-struct Offset : public Base {
-    char m_pad[0x5c];
-    SubObj* m_sub;
-    virtual ~Offset();
-};
-
+// FUNCTION: 006e8a70
 Offset::~Offset() {
-    m_sub->v4();
+  resource->Release();
 }
 }

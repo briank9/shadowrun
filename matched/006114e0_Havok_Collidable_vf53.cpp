@@ -1,27 +1,58 @@
-// FUNCTION: 0x006114e0
-struct Target {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25();
-    virtual void vf26(int a, float b);
+// STATUS: 99.0% copied from near-twin 00611480, which matches
+struct Obj {
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual void v6();
+  virtual void v7();
+  virtual void v8();
+  virtual void v9();
+  virtual void v10();
+  virtual void v11();
+  virtual void v12();
+  virtual void v13();
+  virtual void v14();
+  virtual void v15();
+  virtual void v16();
+  virtual void v17();
+  virtual void v18();
+  virtual void v19();
+  virtual void v20();
+  virtual void v21();
+  virtual void v22();
+  virtual void v23();
+  virtual void v24();
+  virtual void V(int a, float b);
 };
-struct HandleSlot {
-    Target* ptr;
-    unsigned int gen;
-};
-extern HandleSlot g_HandleTable[];
+struct HandleEntry { Obj* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HandleEntry e;
+  e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+namespace Havok {
 struct Collidable {
-    char pad[0xa0];
-    unsigned int m_handle;
-    void vf53(int a, float b);
+  char pad_0[0xa0];
+  unsigned h;   // +0xa0
+  void vf53(int a, float b);
 };
-void Collidable::vf53(int a, float b) {
-    HandleSlot s = g_HandleTable[m_handle & 0xffff];
-    if (s.gen == m_handle && s.ptr) {
-        s.ptr->vf26(a, b);
-    }
+
+// FUNCTION: 006114e0
+void Collidable::vf53(int a, float b)
+{
+  Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
+  if (o) o->V(a, b);
+}
 }

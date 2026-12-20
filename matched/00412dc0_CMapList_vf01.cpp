@@ -1,63 +1,54 @@
-// STATUS: 13.2% twin of 0040d050; message body/call order differs
-// FLAGS: /O2 /Gy
-struct MsgBody {
-    int a;
-    int b;
+// STATUS: MATCH twin of 0040c8f0
+typedef long HRESULT;
+typedef int BOOL;
+struct XUIMessage {
+  unsigned cbSize;
+  unsigned dwMessage;
+  BOOL bHandled;
+  unsigned cbData;
+  void* pvData;
+};
+struct XUINotify {
+  unsigned dwNotify;
+  void* hObjSource;
+  void* hObjDest;
+  void* pvData;
 };
 
-struct Msg {
-    int f00;
-    int type;
-    MsgBody body;
-    void* data;
-};
-
-extern "C" int __stdcall fn_42ffd0(void* d, MsgBody* b);
-extern "C" int __stdcall fn_430030(void* d, MsgBody* b);
-extern "C" int __stdcall fn_430090(void* d, MsgBody* b);
-extern "C" int __stdcall fn_430860(int a, int b, MsgBody* c);
-extern "C" int __stdcall fn_430110(int a, unsigned char b, MsgBody* c);
+struct XUISelData { void* p; bool b; };
 
 struct CMapList {
-    virtual void v0() = 0;
-    virtual int vf01(Msg* msg);
-    virtual int v2(void* a, MsgBody* b) = 0;
-    virtual int v3(int a, int b, MsgBody* c) = 0;
+  virtual void v0();
+  virtual HRESULT DispatchMessage(XUIMessage* pMessage);
+  virtual HRESULT V2(void* p, BOOL& bHandled);
+  virtual HRESULT V3(void* src, void* data, BOOL& bHandled);
+  HRESULT H2(void* p, BOOL& bHandled);
+  HRESULT H3(void* src, void* data, BOOL& bHandled);
+  HRESULT H4(void* p, BOOL& bHandled);
+  HRESULT H5(void* p, BOOL& bHandled);
+  HRESULT H6(int* p, BOOL& bHandled);
+  HRESULT H7(void* p, bool b, BOOL& bHandled);
 };
 
+#define ON_MSG(id, F) if (pMessage->dwMessage == id) { void* pData = pMessage->pvData; return F(pData, pMessage->bHandled); }
+#define ON_NOTIFY(code, F) if (pMessage->dwMessage == 0xe && ((XUINotify*)pMessage->pvData)->dwNotify == code) { XUINotify* pNotify = (XUINotify*)pMessage->pvData; void* pData = pNotify->pvData; return F(pNotify->hObjSource, pData, pMessage->bHandled); }
+#define ON_NOTIFY2(code, F) if (pMessage->dwMessage == 0xe && ((XUINotify*)pMessage->pvData)->dwNotify == code) { \
+    XUINotify* pNotify = (XUINotify*)pMessage->pvData; return F(pNotify->hObjSource, pNotify->pvData, pMessage->bHandled); }
+
 // FUNCTION: 00412dc0
-int CMapList::vf01(Msg* msg) {
-    int type = msg->type;
-    if (type == 0x13) {
-        return fn_42ffd0(msg->data, &msg->body);
-    }
-    if (type == 0x7df) {
-        return fn_430030(msg->data, &msg->body);
-    }
-    if (type == 0x7dc) {
-        int* p = (int*)msg->data;
-        if (*p == 0) {
-            return fn_430090(p, &msg->body);
-        }
-    }
-    if (type == 0xe) {
-        int* p = (int*)msg->data;
-        if (*p == 1) {
-            return fn_430860(p[1], p[3], &msg->body);
-        }
-    }
-    if (type == 0xe) {
-        int* p = (int*)msg->data;
-        if (*p == 4) {
-            return v3(p[1], p[3], &msg->body);
-        }
-    }
-    if (type == 0xb) {
-        return v2(msg->data, &msg->body);
-    }
-    if (type == 0x8000000) {
-        int* p = (int*)msg->data;
-        return fn_430110(p[0], ((unsigned char*)p)[4], &msg->body);
-    }
-    return 0;
+HRESULT CMapList::DispatchMessage(XUIMessage* pMessage) {
+  ON_MSG(0x13, H2)
+  ON_MSG(0x7df, H4)
+  if (pMessage->dwMessage == 0x7dc && *(int*)pMessage->pvData == 0) {
+    int* pData = (int*)pMessage->pvData;
+    return H6(pData, pMessage->bHandled);
+  }
+  ON_NOTIFY2(1, H3)
+  ON_NOTIFY(4, V3)
+  ON_MSG(0xb, V2)
+  if (pMessage->dwMessage == 0x8000000) {
+    XUISelData* pData = (XUISelData*)pMessage->pvData;
+    return H7(pData->p, pData->b, pMessage->bHandled);
+  }
+  return 0;
 }
