@@ -78,7 +78,7 @@ void Resurrection::vf1D()
 {
   Ent* self = Resolve(&g_HandleTable[handle & 0xffff], handle);
   Ent* t = target.Res();
-  if (!(t->f984 > 0.05)) {
+  if (!(t->f984 > 0.05f)) {
     Anim* a0 = t->First().Get();
     a0->Transition(0);
     Anim* a = t->Second().Get();
