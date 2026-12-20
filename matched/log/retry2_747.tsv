@@ -1,0 +1,1 @@
+00bc3110	95.7	701	6	/O2 /Gy /EHsc /arch:SSE2	701/701B; tested 6 variants (SwapRanks order, Ranks tmp swap, id local, direct mOffset, udword k, RTM); stuck at 95.7% reg swap
