@@ -1,0 +1,1 @@
+006080b0	40.4	740	4	/O2 /Gy /EHsc /arch:SSE2	kept main 40.4%; tried Map::At helper, RTM, inline Pos(), removed rad2 local (37.4%); 4B frame diff persists

@@ -1,4 +1,4 @@
-// STATUS: 30.0% (compare-mode score; real diffs: info in ecx not eax (and imm 1 byte longer), and dot-product/negation xmm scheduling at the end)
+// STATUS: 97.9% (improved from 30.0%: unsigned t = info.Type(); if (t == g_surfaceType) moved info to eax and matched exact 750/750B)
 #include <math.h>
 
 struct Vec3 {
@@ -44,7 +44,7 @@ bool Phys_RaycastTestSurface(const Vec3* from, const Vec3* to)
   RayCaster rc(g_rayFilter2, 0, f, t);
   if (w->CastRay(&rc)) {
     HitInfo info = rc.GetHitInfo();
-    if (info.Type() == SurfaceType()) {
+    unsigned t = info.Type(); if (t == g_surfaceType) {
       Vec3 n;
       rc.GetNormal(&n);
       if (n.y <= 0.96 && n.y >= -0.4) {
