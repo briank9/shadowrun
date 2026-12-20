@@ -1,5 +1,5 @@
+// FUNCTION: 0057a210
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// STATUS: 54.0% Array<12-byte> operator= shape (sister 0053b620 family); copy/loop layout differs
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;
@@ -12,21 +12,22 @@ struct Arr12 {
     int capacity;
     Arr12& Assign(const Arr12& o);
 };
-// FUNCTION: 0057a210
 Arr12& Arr12::Assign(const Arr12& o) {
-    int n = o.capacity;
-    if (n > 0) {
-        const E12* src = o.data;
-        if (n != capacity) {
-            if (data) delete[] data;
-            capacity = n;
-            data = new (g_allocDesc) E12[n];
+    if (this != &o) {
+        int n = o.capacity;
+        if (n > 0) {
+            const E12* src = o.data;
+            if (n != capacity) {
+                if (data) delete[] data;
+                capacity = n;
+                data = new (g_allocDesc) E12[n];
+            }
+            for (int i = 0; i < capacity; i++) data[i] = src[i];
+        } else if (data) {
+            delete[] data;
+            capacity = 0;
+            data = 0;
         }
-        for (int i = 0; i < capacity; i++) data[i] = src[i];
-    } else if (data) {
-        delete[] data;
-        capacity = 0;
-        data = 0;
     }
     return *this;
 }

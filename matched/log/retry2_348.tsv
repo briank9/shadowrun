@@ -1,0 +1,3 @@
+009dad30	PARTIAL	58.7%	009dad30_Wwise_Thread_WaitForEventsLoop.cpp	__stdcall + pad_4 + combined case 1/2/0x102 (48.6% -> 58.7%, 102/104B)
+004ecbd0	PARTIAL	48.2%	004ecbd0_List_EraseHead.cpp	unchanged partial (tested 4 variants, 54/56B)
+009d9f00	PARTIAL	49.4%	009d9f00_Wwise_Sound_CreateCodecObject.cpp	unchanged partial (tested 6 variants incl. __stdcall and flipped Append check, 167/172B)
