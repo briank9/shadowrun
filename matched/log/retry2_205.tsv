@@ -1,0 +1,3 @@
+007646c0	100.0	88	6	/O2 /Gy /EHsc /arch:SSE2	MATCH 88/88B; int t = team; Update(count - 1, t); matches push order
+00991aa0	89.8	344	3	/O2 /Gy	COMPILER 1310; 3 variants tested (v1 89.8%, v2 30.7%, v3 26.2%); reg swap on Ctx_ProcessPendingCallbacks args
+00670c00	100.0	48	4	/O2 /Gy /EHsc /arch:SSE2	MATCH 48/48B; volatile int field_08; interleaves field_04=0 before push eax

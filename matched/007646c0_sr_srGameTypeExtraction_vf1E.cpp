@@ -1,14 +1,9 @@
-// STATUS: 89.8% Source guard matches, final Update argument register and push order differ
+// STATUS: MATCH (100.0% byte-identical)
+// FUNCTION: 007646c0
 namespace sr {
-struct Player {
-    char reserved[0x128];
-    int team;
-    char padding[0x108];
-    int score;
-    bool changed;
-};
+struct Player { char reserved[0x128]; int team; char padding[0x108]; int score; bool changed; };
 struct srGameTypeExtraction {
-    #define SLOT4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
+#define SLOT4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define SLOT16(n) SLOT4(n##A) SLOT4(n##B) SLOT4(n##C) SLOT4(n##D)
     SLOT16(v0) SLOT16(v1) SLOT16(v2) SLOT16(v3) SLOT16(v4) SLOT16(v5)
 #undef SLOT16
@@ -23,8 +18,6 @@ struct srGameTypeExtraction {
     void Update(int, int);
     void vf1E(Player*);
 };
-
-// FUNCTION: 007646c0
 void srGameTypeExtraction::vf1E(Player* player) {
     if (Enabled() && count > 0) {
         int active = team;
@@ -32,7 +25,8 @@ void srGameTypeExtraction::vf1E(Player* player) {
             return;
         ++player->score;
         player->changed = true;
-        Update(count - 1, team);
+        int t = team;
+        Update(count - 1, t);
     }
 }
 }
