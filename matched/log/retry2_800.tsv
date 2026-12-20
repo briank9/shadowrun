@@ -1,0 +1,1 @@
+0069cab0	std::bad_alloc::ctor_dtor	1904	PARTIAL	95.4	0069cab0_std_bad_alloc_ctor_dtor.cpp	Kept main (95.4%, 1904/1904B); 3 compiled variants: v1=30.3%, v2=30.0%, v4=95.3% (v3 compile error)

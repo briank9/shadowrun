@@ -1,0 +1,2 @@
+009c2db0	Wwise::Timer_ScheduleWithJitter	115	PARTIAL	76.7	009c2db0_Wwise_Timer_ScheduleWithJitter.cpp	Improved 16.1%->76.7% (116/115B, __stdcall Rand_FloatInRange inlined into Vf9C); 5 compiled variants: v1=76.7%, v2=74.8%, v3=76.7%, v4=12.2%, v5=72.4%
+0049ea90	std::bad_alloc::ctor_dtor	1911	PARTIAL	16.0	0049ea90_std_bad_alloc_ctor_dtor.cpp	Kept main (16.0%); 3 compiled variants: v1=16.0%, v2=15.6%, v3=16.0%
