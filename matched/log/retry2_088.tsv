@@ -1,0 +1,1 @@
+00be3ff0	Havok::Constraint_BuildContactBatch	2001	PARTIAL	8.2	00be3ff0_Constraint_BuildContactBatch.cpp	NOFILE->8.2% (3 variants: v1=6.5% v2=8.2% v3=8.2%; Havok /GS- flags, stack-local axes, double eps)
