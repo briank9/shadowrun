@@ -1,4 +1,4 @@
-// STATUS: 82.8% (from twin 00b64c20)
+// STATUS: MATCH
 // hkLocalArray<int>::~hkLocalArray(): give the stack block back, then the inlined ~hkArray (0x622340).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
@@ -54,4 +54,4 @@ template <typename T> struct hkLocalArray : hkArray<T> {
 };
 
 // FUNCTION: 00a3f3f0
-template struct hkLocalArray<int>;
+template struct hkLocalArray<short>;
