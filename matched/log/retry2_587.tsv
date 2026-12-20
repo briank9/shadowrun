@@ -1,0 +1,3 @@
+00a3c3b0	7.2	15	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	Havok::hk_00a3c3b0 NOFILE -> 7.2% TlsGetValue temp alloc loop draft
+008f0f80	22.4	15	3	/O2 /Ob2 /Oi /Ot /Oy /arch:SSE2	Havok::hk_008f0f80 tied main 22.4% (omitted duplicate)
+00b1f490	4.4	15	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	Havok::hk_00b1f490 NOFILE -> 4.4% BVH bitset draft
