@@ -1,0 +1,4 @@
+addr	variant	score	notes
+00be2600	g6_1104_v1	7.0%	Havok x87 flags + /GS- + aligned locals (732/856B, beats main 0.7%)
+00be2600	g6_1105_v2	7.7%	/O2 /Ob2 /GS- + aligned locals (762/856B, beats main 0.7%)
+00be2600	g6_1106_v3	7.7%	COMPILER: RTM + Havok x87 flags + /GS- (762/856B)
