@@ -1,20 +1,18 @@
-// STATUS: 40.4% stack-cached cb and base lea order still differ (57 vs 56 bytes)
-void __stdcall SafeFree_Object(void* p);
-
+// STATUS: MATCH (/O1 /Gy with base = (char*)(arr + 1))
+// FLAGS: /O1 /Gy
 struct Array_Hdr {
     int count;
-    int stride;
+    int elemSize;
 };
-
+void __stdcall FreeArr(void* p);
 // FUNCTION: 00ba277b
-void __stdcall Array_ForEachThenFree(Array_Hdr* p, void (__stdcall *cb)(void*))
-{
-    int i = 0;
-    if (p != 0) {
-        if (cb != 0) { if (p->count > 0) {
-            do { (*(void (__stdcall* volatile*)(void*))&cb)((void*)(((char*)p + 8) + p->stride * i)); i++; } while (i < p->count);
+void __stdcall Array_ForEachThenFree(Array_Hdr* arr, void (__stdcall *cb)(void*)) {
+    if (!arr) return;
+    if (cb) {
+        char* base = (char*)(arr + 1);
+        for (int i = 0; i < arr->count; ++i) {
+            cb(base + i * arr->elemSize);
         }
-        }
-        SafeFree_Object(p);
     }
+    FreeArr(arr);
 }

@@ -1,12 +1,12 @@
-// STATUS: 82.8% partial; see log
+// STATUS: MATCH (char* p = src; long off = dst - p; *(off + p) = c;)
 // FUNCTION: 00a4dfc0
 void CopyStr_a4dfc0(char* dst, char* src) {
-  long off = dst - src;
-  char* p = src;
-  char c;
-  do {
-    c = *p;
-    *(p + off) = c;
-    ++p;
-  } while (c != 0);
+    char* p = src;
+    long off = dst - p;
+    char c;
+    do {
+        c = *p;
+        *(off + p) = c;
+        ++p;
+    } while (c != 0);
 }
