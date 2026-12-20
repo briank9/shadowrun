@@ -1,10 +1,9 @@
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// STATUS: 36.6% original loads the field into eax and tests it (we cmp mem,0); the tail call via global Mgr matches
+// STATUS: MATCH
 struct Obj {
   char pad0[0x1a0];
-  void* a1a0;
+  volatile int state;
   char pad1[0x559 - 0x1a4];
-  char f559;
+  bool deferred;
   void RequestDeferredUpdate();
 };
 struct Mgr { void RemoveFromList(Obj* o); };
@@ -12,10 +11,10 @@ extern Mgr* g_mgr;
 
 // FUNCTION: 005d1aa0
 void Obj::RequestDeferredUpdate() {
-  if (a1a0 == 0) {
+  if (state == 0) {
     g_mgr->RemoveFromList(this);
     return;
   }
-  f559 = 1;
-  a1a0 = (void*)2;
+  deferred = true;
+  state = 2;
 }

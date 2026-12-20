@@ -1,0 +1,1 @@
+00919c50	99.3	316	9	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: 11 stack displacements remain. Tried key, iterator return, lifetime and local alignment changes in 6 sink compiles plus 3 checks.
