@@ -1,0 +1,3 @@
+0054d410	11.3	5	yes	/O2 /Gy	kept existing main partial (11.3%)
+006fd2c0	11.2	5	yes	/O2 /Gy /EHsc	kept existing main partial (11.2%)
+00acbd90	11.1	20	yes	/O2 /Gy /EHsc /QIfist	kept existing main partial (11.1%); 6 variants (no volatile, signed char, /fp:fast, 1310, unsigned short, Havok flags) <= 11.1%
