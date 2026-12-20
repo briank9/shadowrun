@@ -1,0 +1,3 @@
+00a91730	PARTIAL	3.5%	NOFILE->3.5% (458B): hkMultiSphereAgent::vf05 sphere transform countdown loop (3 versions tested: a/b/c)
+0060ec10	MATCH	100.0%	NOFILE->100.0% MATCH (461/461B): m_a8.Clear() instead of ~SubA8() drops EH state 6->5 and push ebx (3 versions tested: a/b/c)
+00b6e4f0	PARTIAL	51.0%	unchanged vs main 51.0% (3 versions tested: a/b/c)
