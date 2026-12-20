@@ -1,0 +1,3 @@
+00b610f0	PARTIAL	94.7%	00b610f0_Buffer_CopyStridedVec4.cpp	unchanged at 94.7% (large 918B Havok RTM)
+00af4450	PARTIAL	94.6%	00af4450_Physics_ComputeBoneTransform.cpp	unchanged at 94.6% (large 280B Havok, 73 J_ variants tried)
+0060c3d0	MATCH	100.0%	0060c3d0_FUN_0060c3d0.cpp	94.5% -> 100.0% (183/183B): swapped Fn609fb0 args to (v, base + idx * 128 + 0x10)
