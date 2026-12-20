@@ -1,0 +1,3 @@
+007cc240	96.1	15	1	default	kept existing main partial (tried 8 PixelOffset float/order variants and sp1; stuck at 96.1%)
+00554300	96.0	15	1	default	kept existing main partial (tried /Ox /O1 /O2 1310 sp1 return-early and temp local; stuck at 96.0%)
+00609050	95.9	5	1	default	kept existing main partial (tried sp1; stuck at 95.9%)

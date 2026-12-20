@@ -1,0 +1,3 @@
+005156a0	87.3	0	1	default	kept existing main partial (1148B Xform_UpdateWorldMatrix)
+00641d70	87.3	10	1	default	kept existing main partial (tried Mgr* local and key reference hoisting; stuck at 87.3%)
+00ab1bc0	87.3	25	1	/O2 /Gy /EHsc	kept existing main partial (tried 17 copy-ctor/vptr/flag/sp1 variants; stuck at 87.3%)

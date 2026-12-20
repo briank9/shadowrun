@@ -1,0 +1,3 @@
+00aaf130	68.4	0	1	default	kept existing main partial (1147B Havok::Physics_BuildContactBasis)
+00b63d90	68.4	0	1	default	kept existing main partial (770B Havok::Calc_SubtreeBoundsRecursive)
+00b41e60	68.3	15	1	/O2 /Gy	kept existing main partial (tried 9 mul operand order/scalar/fp:fast/sp1 variants; stuck at 68.3%)
