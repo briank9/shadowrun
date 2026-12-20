@@ -1,20 +1,18 @@
-// STATUS: 91.7% Vec3 normalize twin of 006e6310: x/y/z product roles differ
+// STATUS: MATCH (169/169B); plain float math without explicit double casts matches exact SSE2 cvt/mul/div scheduling
+// FLAGS: /O2 /Gy /arch:SSE2
 #include <math.h>
 #pragma intrinsic(sqrt)
 struct Vec3 {
     float x, y, z;
     Vec3& SetNormalOf(const Vec3& v);
 };
-
 // FUNCTION: 007aa480
 Vec3& Vec3::SetNormalOf(const Vec3& v) {
-    double s = (double)v.x * (double)v.x;
-    s += (double)v.y * (double)v.y;
-    s += (double)v.z * (double)v.z;
-    float lf = (float)sqrt((double)(float)s);
-    float invf = (float)(1.0 / (double)lf);
-    x = (float)((double)v.x * (double)invf);
-    y = (float)((double)v.y * (double)invf);
-    z = (float)((double)v.z * (double)invf);
+    float s = v.x * v.x + v.y * v.y + v.z * v.z;
+    float lf = (float)sqrt(s);
+    float invf = 1.0f / lf;
+    x = v.x * invf;
+    y = v.y * invf;
+    z = v.z * invf;
     return *this;
 }

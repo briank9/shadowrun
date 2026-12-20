@@ -1,4 +1,4 @@
-// STATUS: 69.0% 171/169B, res=2 single-exit branch, arg scheduling diff
+// STATUS: MATCH (169/169B); caching `unsigned short idx = p6->idx;` and declaring static __declspec(noinline) PickIndex_() matches all 169 bytes
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009bf700
@@ -31,7 +31,7 @@ struct Buf {
     unsigned char m_p5;
 
     void ZeroFill();
-    void PickIndex();
+    static __declspec(noinline) void PickIndex_();
     int Buffer_InitFromPool(int p1, unsigned int p2, unsigned int p3, unsigned char p4, unsigned char p5, PoolDesc* p6);
 };
 
@@ -45,8 +45,9 @@ int Buf::Buffer_InitFromPool(int p1, unsigned int p2, unsigned int p3, unsigned 
         m_p5 = p5;
         if (p6->ptr != 0) {
             m_data = p6->ptr;
-            m_idx = p6->idx;
-            m_cur = p1 + (unsigned int)p6->idx * 8;
+            unsigned short idx = p6->idx;
+            m_idx = idx;
+            m_cur = p1 + (unsigned int)idx * 8;
             return 1;
         }
         m_idx = 0;
@@ -56,7 +57,7 @@ int Buf::Buffer_InitFromPool(int p1, unsigned int p2, unsigned int p3, unsigned 
             return 2;
         ZeroFill();
         if (p3 & 1) {
-            PickIndex();
+            PickIndex_();
         }
         res = 1;
     }
