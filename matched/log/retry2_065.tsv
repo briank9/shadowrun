@@ -1,0 +1,3 @@
+009adfd0	25.6	898	yes	/O2 /Gy	NOFILE Wwise cl 13.10; 3 compiled variants (v2 best 25.6%)
+009d0190	8.9	903	yes	/O2 /Gy /arch:SSE	NOFILE Wwise cl 13.10; 3 compiled variants (v3/v4 best 8.9%)
+00a06770	7.1	872	yes	/O2 /Gy /arch:SSE2	NOFILE Wwise cl 13.10; 3 compiled variants (v2 best 7.1%)
