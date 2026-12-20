@@ -1,0 +1,3 @@
+0077a8e0	sr::srAI::vf9C	1230	PARTIAL	57.1%	unchanged (skipped large 1230B function already at 57.1%)
+008454d0	FUN_008454d0	42	PARTIAL	57.1%	unchanged across 14 variants (ternary, ctor, init list, RTM, /O1, /O2 /Gy /EHsc, /fp:fast, /Os); zero-reg eax/ecx/edx permutation persists
+00b8fd59	FUN_00b8fd59	25	MATCH	100.0%	// FLAGS: /O1 /Gy emits push eax; add ecx, 4; call Remove; ret 4 instead of tail-call jmp

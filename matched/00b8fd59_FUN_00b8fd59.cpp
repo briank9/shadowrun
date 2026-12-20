@@ -1,4 +1,5 @@
-// STATUS: 57.1% (thiscall range check; the original jumps to a shared return, ours stores the index to its arg slot)
+// STATUS: MATCH (100.0% byte-identical with /O1 /Gy; avoids tail-call jump)
+// FLAGS: /O1 /Gy
 // Thiscall: if 0 <= i < count (+8), calls the inner member (at +4) with i.
 struct Inner4 {
     void Remove(int i);
