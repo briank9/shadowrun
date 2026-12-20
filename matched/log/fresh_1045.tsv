@@ -1,0 +1,3 @@
+007bb910	73.6	0	1	/O2 /Gy /EHsc /arch:SSE2	unchanged vs main; skipped further variants this pass
+006300b0	73.5	1	1	default	unchanged vs main; volatile unsigned cur dropped to 65.7%
+00b3b2e0	73.5	0	1	/O2 /Gy	unchanged vs main; skipped further variants this pass

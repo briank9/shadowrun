@@ -1,4 +1,3 @@
-// STATUS: 97.1% std::pair/map node: T subobject offsets are +0x38/+0x3c here, not +8/+0xc (not solved)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
@@ -7,7 +6,6 @@
 #include <deque>
 #include <vector>
 #include <algorithm>
-#include <new>
 #include <new>
 
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -49,7 +47,7 @@ struct WS { char* s;
   ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, DAT_011e86d8); } };
 #include <string.h>
 #pragma intrinsic(wcscmp)
-struct T { int pre; std::vector<WS, GameAlloc<WS> > x; int post[1]; };
+struct T { int pre[13]; std::vector<WS, GameAlloc<WS> > x; int post[1]; };
 typedef std::less<int> KL;
 typedef std::map<int, T, KL, GameAlloc<std::pair<const int, T> > > M;
 typedef int KT;
