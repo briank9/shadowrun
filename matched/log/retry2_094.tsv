@@ -1,0 +1,1 @@
+00b2e2f0	Havok::FUN_00b2e2f0	PARTIAL	7.1%	4 variants tested; reconstructed collinear edge-vertex and coplanar vertex pruning with hkArray memType 0x15 and half-edge fan traversal; /fp:strict boosted 5.4%->7.1%
