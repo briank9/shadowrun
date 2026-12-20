@@ -1,4 +1,4 @@
-// STATUS: 96.9% stack slots and array copy loops differ. All property reads and bindings align.
+// STATUS: 96.9% baseline verified; tested 3 flag variants (/arch:SSE2, /MD, /Ob2 /Oi /Ot /Oy /GF) all tied 96.9%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Load window elements, grouped controls, and versioned HUD properties.
 #define _SECURE_SCL 0
