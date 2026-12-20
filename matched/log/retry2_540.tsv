@@ -1,0 +1,4 @@
+00bdb120	10.8	185	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	7.0% -> 10.8%; (i + m_hashMod) & m_hashMod + do/while loop
+005e8eb0	16.1	186	3	/O2 /Gy /EHsc /arch:SSE2 /MD	NOFILE -> 16.1%; uninitialized_copy with 4 1-bit bitfields + try/catch(...)
+00b17940	33.3	186	4	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	6.5% -> 33.3% (184/186B); Havok flags drop /EHsc /MD
+00b1e0e0	40.7	186	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	NOFILE -> 40.7%; 6-arg signature with unused int arg3 matches stack offsets
