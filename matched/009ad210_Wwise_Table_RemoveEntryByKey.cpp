@@ -1,4 +1,3 @@
-// STATUS: 11%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier(void);
@@ -17,12 +16,6 @@ struct Map {
     Pair* begin;
     Pair* end;
     void EraseByKey(int key);
-    Item** Find(int key) {
-        for (Pair* p = begin; p != end; ++p) {
-            if (p->key == key) return &p->item;
-        }
-        return 0;
-    }
 };
 struct Table {
     virtual void v0();
@@ -35,8 +28,10 @@ struct Table {
 
 // FUNCTION: 009ad210
 int Table::RemoveEntryByKey(int key) {
-    Pair* p = map.begin;
-    Pair* e = map.end;
+    Map* m = &map;
+    Pair* p = m->begin;
+    Pair* e = m->end;
+    _ReadWriteBarrier();
     if (p != e) {
         do {
             if (p->key == key) break;
@@ -48,7 +43,7 @@ int Table::RemoveEntryByKey(int key) {
             _ReadWriteBarrier();
             if (pp) {
                 (*pp)->OnRemove(0);
-                map.EraseByKey(key);
+                m->EraseByKey(key);
                 Release();
             }
         }
