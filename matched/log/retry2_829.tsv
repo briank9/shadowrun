@@ -1,0 +1,3 @@
+00849150	27.9%->27.9%	FUN_00849150	9 versions (9.5%-9.8%); removing pack(4) aligns d18/d20/i28 identically but q0 emits fld/fstp instead of movq; main best
+0065eba0	87.1%->87.1%	FUN_0065eba0	3 versions (87.1%/87.1%/87.1%); ww local, volatile h, RTM all identical; main best
+00448610	6.0%->100.0%	FUN_00448610	MATCH; 6 versions (54.0%/9.5%/54.0%/100.0%/0.0%/100.0%); dropping placement new null check + returning dest matches byte-for-byte
