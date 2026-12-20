@@ -1,11 +1,16 @@
-// STATUS: 79.1% copy of sister 004be7a0 (not yet a MATCH)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct Record {
     float values[8];
-    unsigned fields[6];
+    unsigned char b20;
+    char pad21[3];
+    unsigned f24;
+    char pad28[8];
+    unsigned f30;
+    unsigned f34;
+    unsigned f38;
     Record& operator=(const Record&);
 };
-
 // FUNCTION: 0060d280
 Record& Record::operator=(const Record& r) {
     values[0] = r.values[0];
@@ -16,11 +21,10 @@ Record& Record::operator=(const Record& r) {
     values[5] = r.values[5];
     values[6] = r.values[6];
     values[7] = r.values[7];
-    fields[0] = r.fields[0];
-    fields[1] = r.fields[1];
-    fields[2] = r.fields[2];
-    fields[3] = r.fields[3];
-    fields[4] = r.fields[4];
-    fields[5] = r.fields[5];
+    b20 = r.b20;
+    f24 = r.f24;
+    f30 = r.f30;
+    f34 = r.f34;
+    f38 = r.f38;
     return *this;
 }

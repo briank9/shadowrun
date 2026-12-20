@@ -1,42 +1,36 @@
-// STATUS: 52.0% copy of sister 007f73d0 (not yet a MATCH)
+// STATUS: MATCH
 namespace sr {
 extern int g_emitterType;
 struct Object {
     virtual void Update();
-    int pad[2];
+    char pad[0x24];
     Object(int) throw();
 };
 struct srEmitter : Object {
     static void* operator new(unsigned, void*);
     static void operator delete(void*, void*);
     virtual void Update();
-    volatile bool active;
-    volatile int a, b;
-    double time;
-    char pad20;
-    bool flag1, flag2;
-    volatile int count;
-    char pad28[0x18];
-    volatile float x, y;
-    int c, d;
+    volatile int f28;
+    volatile unsigned char f2c;
+    char pad2d[3];
+    volatile unsigned char f30;
+    char pad31[3];
+    volatile int f34;
+    volatile int f38;
+    volatile float f3c;
+    volatile float f40;
+    volatile int f44;
     srEmitter() throw() : Object(g_emitterType) {
-        active = false;
-        a = 0;
-        b = 0;
-        count = 0;
-        x = 0;
-        y = 0;
-        c = 0;
-        d = 0;
-        flag1 = false;
-        flag2 = false;
-        time = 0;
+        f28 = 0;
+        f30 = 0;
+        f34 = 0;
+        f38 = 0;
+        f44 = 0;
+        f2c = 0;
+        f3c = 0.0f;
+        f40 = 0.0f;
     }
 };
-
 // FUNCTION: 00880fc0
-srEmitter* CreateEmitter(void* heap)
-{
-    return new(heap) srEmitter;
-}
+srEmitter* CreateEmitter(void* heap) { return new(heap) srEmitter; }
 }
