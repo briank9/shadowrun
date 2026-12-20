@@ -1,0 +1,3 @@
+00ba4a00	PARTIAL	94.1%	// FLAGS: /O1 /Gy with `long hr; if (*(void* volatile*)&p != 0 && q != 0) hr = Qcall(q); else hr = 0x80070057; return hr;` (41.2% -> 94.1%, 32/34B; only eax vs ecx on p)
+00bca9d0	PARTIAL	40.9%	812B Anim_AdvanceKeyframes; kept main 40.9%
+00537c20	PARTIAL	40.8%	581B DirectX::Rasterizer::vf50; kept main 40.8%
