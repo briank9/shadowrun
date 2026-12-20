@@ -1,6 +1,6 @@
-// STATUS: 6.5%
+// STATUS: 33.3% 184/186B; Havok flags match exact codegen, only arg load order differs
 // FUNCTION: 00b17940
-// FLAGS: /O2 /Gy /EHsc /MD
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 
 struct BodyB17 {
     int pad[3];
@@ -13,17 +13,18 @@ struct PairB17 {
     unsigned char m_flag;
 };
 
-void Havok_hk_00b17940(BodyB17** a, BodyB17** b, PairB17* p, unsigned int* outMat, unsigned int* outFlag)
+// FUNCTION: 00b17940
+void __cdecl Havok_hk_00b17940(BodyB17** a, BodyB17** b, PairB17* p, unsigned int* outMat, unsigned int* outFlag)
 {
     char* tbl = p->m_table;
     int ia = (*a)->m_idx;
     int ib = (*b)->m_idx;
     int row = p->m_flag ? (ia + 0x95) : (ia + 0x75);
     unsigned int val = (unsigned char)tbl[row * 0x20 + ib];
-    bool flag = *(int*)(tbl + val * 0x40 + 0x16d0) == 2;
+    unsigned int flag = (*(int*)(tbl + val * 0x40 + 0x16d0) == 2);
     if (val == 1) {
         unsigned int sub = (unsigned char)tbl[ia * 0x20 + ib + 0x194];
-        flag = tbl[0x9a4 + sub * 0x14] != 0;
+        flag = (tbl[0x9a4 + sub * 0x14] != 0);
     }
     *outFlag = flag;
     if (!flag) {
