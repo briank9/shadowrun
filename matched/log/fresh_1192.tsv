@@ -1,0 +1,3 @@
+0087aad0	46.6	5	0	/O2 /Gy /EHsc /arch:SSE2 /MD	Already 46.6% on main; kept main version
+00939500	46.6	5	0	/O2 /Gy	Already 46.6% on main; kept main version
+00b74314	46.6	15	4	/O2 /Gy	Already 46.6% on main; tested /O1 /Gy and single-exit hr (7.3%-46.6%), kept main version

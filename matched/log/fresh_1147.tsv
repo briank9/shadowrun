@@ -1,0 +1,3 @@
+0066c430	37.9	10	1	/O2 /Gy	Already 37.9% on main; tested oldHi via __int64 shift (13.8%), kept main version
+007ebd70	55.2	10	1	/O2 /Gy	Already 55.2% on main; tested old local + initializer list (26.0%), kept main version
+00bcf610	55.2	10	3	/O2 /Gy /EHsc /arch:SSE2	Already 55.2% on main; tested /O1 and typed vtable (7.4%-20.4%), kept main version
