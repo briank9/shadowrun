@@ -1,0 +1,3 @@
+00516020	Skel_ComposeBoneMatrices	1312	PARTIAL	78.1	00516020_Skel_ComposeBoneMatrices.cpp	kept main 78.1% (3 compiled variants: v1=8.0% count loop, v2=6.8% /Ob2, v3=6.8% parent*local)
+009c3910	Wwise::Obj_RandomOffsetCall	168	PARTIAL	78.0	009c3910_Wwise_Obj_RandomOffsetCall.cpp	kept main 78.0% (8 compiled variants: v1/v4-v8=78.0% 166/168B, v2=6.2% /G7, v3=25.9%)
+006744c0	w_RegEnumKeyA	54	PARTIAL	77.8	006744c0_w_RegEnumKeyA.cpp	kept main 77.8% (3 compiled variants: v1=22.0%, v2=77.8% /Ob2, v3=46.3% /O1)
