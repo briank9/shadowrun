@@ -1,4 +1,4 @@
-// STATUS: 48.2% case 5 loop: original shifts len in 16 bits (shr cx; je) then movzx, ours shifts 32-bit; loop body load is movzx
+// 00b75dca variant 2: if (len >> 1) do-while loop
 // FLAGS: /O1 /Oy- /Gy
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 extern "C" unsigned short __cdecl _byteswap_ushort(unsigned short);
@@ -54,7 +54,12 @@ int __stdcall Variant_DeserializeTyped(void* p, unsigned* size, int type, Varian
         unsigned short len = _byteswap_ushort(*s);
         if (len >= *size)
             return 0x8030000f;
-        for (unsigned i = 0; i < (unsigned)(len >> 1); i++) { *s = _byteswap_ushort(s[1]); s++; }
+        unsigned short cnt = len;
+        cnt >>= 1;
+        while (cnt--) {
+            *s = _byteswap_ushort(s[1]);
+            s++;
+        }
         *s = 0;
         int hr = Variant_SetTypeStringCopy(v, (unsigned short*)p);
         if (hr < 0)
@@ -97,5 +102,3 @@ int __stdcall Variant_DeserializeTyped(void* p, unsigned* size, int type, Varian
     *size = n;
     return 0;
 }
-
-

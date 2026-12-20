@@ -1,0 +1,3 @@
+00912640	PARTIAL	81.7%	control-flow block threading unchanged; kept main 81.7%
+006b6290	PARTIAL	81.6%	tried reordering f15d=true/unsigned char f15d=1 (still 634/635B, 81.6%); kept main 81.6%
+007e2a40	PARTIAL	81.6%	tried direct constant stores without k0/k1 locals (50.0%); kept main 81.6%
