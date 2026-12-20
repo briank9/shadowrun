@@ -1,4 +1,4 @@
-// STATUS: 27.4% - joint setup matches, SSE register allocation and local slots differ in quaternion math
+// STATUS: 28.5% - removed redundant cross copy in setShortestRotation; joint setup matches
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 struct __declspec(align(16)) hkVector4 {
@@ -60,11 +60,9 @@ struct hkQuaternion {
         } else {
             float c = (dot + 1.0f) * 0.5f;
             float cosHalf = (float)sqrt(c);
-            hkVector4 cross;
-            cross.setCross(from, to);
-            cross.mul4(0.5f / cosHalf);
-            cross.w = cosHalf;
-            v = cross;
+            v.setCross(from, to);
+            v.mul4(0.5f / cosHalf);
+            v.w = cosHalf;
         }
     }
     __forceinline void setMul(const hkQuaternion& a, const hkQuaternion& b) {
