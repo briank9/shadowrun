@@ -1,0 +1,3 @@
+00744940	Wrap_Fwd_00744790	PARTIAL	37.5%	matched/00744940_Wrap_Fwd_00744790.cpp	Tested 6 variants (O1/RTM/volatile/Sub member/MD, <=37.5%); left unmodified on main at 37.5%
+007449a0	Class_ForwardToSubobject	PARTIAL	37.5%	matched/007449a0_Class_ForwardToSubobject.cpp	Tested 3 variants (O1/volatile/Sub member, <=37.5%); left unmodified on main at 37.5%
+00bb58a8	Table_LookupEntryAndApply	PARTIAL	35.7%	matched/00bb58a8_Table_LookupEntryAndApply.cpp	Tested 3 variants (pi=p, !r, ternary, <=24.1%); left unmodified on main at 35.7%
