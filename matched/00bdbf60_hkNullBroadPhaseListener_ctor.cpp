@@ -1,7 +1,9 @@
-// STATUS: PARTIAL 94.6%
+// STATUS: MATCH
 // FUNCTION: 0x00bdbf60
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 
+extern char g_00ff6b58[];
+extern char g_0195b754[];
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
 
@@ -22,11 +24,11 @@ struct hkNullBroadPhaseListener {
 };
 
 hkNullBroadPhaseListener::hkNullBroadPhaseListener() {
-    hkThreadMemory* tm = (hkThreadMemory*)TlsGetValue(*(DWORD*)0x195b754);
+    hkThreadMemory* tm = (hkThreadMemory*)TlsGetValue(*(DWORD*)g_0195b754);
     hkReferencedObject* p = (hkReferencedObject*)tm->allocateChunk(8, 0x1f);
     p->m_memSizeAndFlags = 8;
     p->m_refCount = 1;
-    p->vf = (void*)0xff6b58;
+    p->vf = (void*)g_00ff6b58;
     m_default = p;
     for (int i = 0; i < 64; i += 8) {
         m_entries[i + 0] = m_default;

@@ -1,4 +1,5 @@
-// STATUS: 33.8%
+// STATUS: 33.9%
+extern char g_00ffffff[];
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -50,7 +51,7 @@ __forceinline void* Resolve(Entry* p, const unsigned& handle) {
 extern "C" __declspec(dllimport) int __cdecl _finite(double);
 extern float g_randomScale;
 int Rand_NextWord();                       // 0x487f60
-inline float RandomUnit() { return (float)(Rand_NextWord() & 0xffffff) * g_randomScale; }
+inline float RandomUnit() { return (float)(Rand_NextWord() & ((int)g_00ffffff)) * g_randomScale; }
 struct Vec3 {
     float x, y, z;
     Vec3() {}

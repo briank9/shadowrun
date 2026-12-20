@@ -1,7 +1,10 @@
 // FUNCTION: 00a64e80
-// STATUS: PARTIAL
+// STATUS: 87.1%
 // FLAGS: /O2 /Gy
 
+extern char g_00fcd014[];
+extern char g_00fcd7c4[];
+extern char g_00fcd7e4[];
 struct Sub1 {
     char pad0;
     unsigned char m_flag;
@@ -17,7 +20,7 @@ struct Sub2 {
 struct hkShapeContainer {
     void** vftable;
     hkShapeContainer() {
-        vftable = (void**)0x00fcd014;
+        vftable = (void**)g_00fcd014;
     }
 };
 
@@ -41,8 +44,8 @@ struct hkExtendedMeshShape {
 hkExtendedMeshShape::hkExtendedMeshShape(int initFlags) {
     m_referenceCount = 1;
     m_type = 2;
-    vftable = (void**)0x00fcd7e4;
-    m_container.vftable = (void**)0x00fcd7c4;
+    vftable = (void**)g_00fcd7e4;
+    m_container.vftable = (void**)g_00fcd7c4;
     if (initFlags != 0) {
         for (int i = 0; i < m_sub1Size; ++i) {
             if (m_sub1Data[i].m_flag == 0) {

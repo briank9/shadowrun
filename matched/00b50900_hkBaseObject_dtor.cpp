@@ -1,7 +1,8 @@
-// STATUS: PARTIAL 63.0%
+// STATUS: 65.1%
 // FUNCTION: 0x00b50900
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 
+extern char g_0195b754[];
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
 
@@ -33,7 +34,7 @@ hkStringPool::~hkStringPool() {
     m_map.isValid(&valid, it);
     while (valid) {
         void* val = m_map.getValue(it);
-        DWORD idx = *(DWORD*)0x195b754;
+        DWORD idx = *(DWORD*)g_0195b754;
         hkThreadMemory* tm = (hkThreadMemory*)TlsGetValue(idx);
         tm->freeChunk(val);
         it = m_map.getNext(it);

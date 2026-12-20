@@ -1,5 +1,7 @@
-// STATUS: 67.9% ctor form; remaining diff: 0x80000000 constant is materialized before the vptr store
+// STATUS: 73.6%
 // FLAGS: /O2 /Gy /EHsc /c /nologo
+extern char g_00f0afe0[];
+extern char g_00f0b568[];
 struct Ctor415380 {
     void* vptr;             // +0x00
     unsigned char b4;       // +0x04
@@ -19,11 +21,11 @@ struct Ctor415380 {
 // FUNCTION: 00415380
 Ctor415380::Ctor415380() {
     int z = 0;
-    vptr = (void*)0xf0b568;
+    vptr = (void*)g_00f0b568;
     i98 = z;
     i9c = (int)0x80000000;
     b54 = (unsigned char)z;
-    vptr50 = (void*)0xf0afe0;
+    vptr50 = (void*)g_00f0afe0;
     ia4 = z;
     i48 = z;
     i4c = (int)0x80000000;

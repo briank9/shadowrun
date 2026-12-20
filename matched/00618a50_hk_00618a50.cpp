@@ -1,4 +1,4 @@
-// STATUS: 97.9% copied from near-twin 0089aba0, which matches
+// STATUS: MATCH (from twin 0089aba0)
 // Anim::AnimTransHolderState::vf02: base serialize, then (old data version) stream the 1-byte field at +0x3c.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -14,8 +14,8 @@ struct Base {
   void vf02(Stream* s, Info* info);
 };
 struct AnimTransHolderState : Base {
-  char pad_0[0x68];
-  int field_3c;                                        // +0x68
+  char pad_0[0x1e];
+  char field_3c;                                        // +0x68
   void vf02(Stream* s, Info* info);
 };
 

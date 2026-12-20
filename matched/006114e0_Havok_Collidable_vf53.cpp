@@ -1,6 +1,6 @@
-// STATUS: 99.0% copied from near-twin 00611480, which matches
+// STATUS: MATCH (from twin 00611480)
 struct Obj {
-  virtual void v0();
+  virtual void nv00(); virtual void v0();
   virtual void v1();
   virtual void v2();
   virtual void v3();

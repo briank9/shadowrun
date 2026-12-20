@@ -1,7 +1,10 @@
-// STATUS: PARTIAL 85.1%
+// STATUS: 92.5%
 // FUNCTION: 0x00a6be50
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 
+extern char g_00f2f250[];
+extern char g_00fcdb50[];
+extern char g_0195b8f8[];
 typedef unsigned long DWORD;
 typedef unsigned __int64 uint64;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
@@ -41,10 +44,10 @@ struct hkBvShape {
 };
 
 void hkBvShape::vf03(void* a, ShapeKey* b, void* c) {
-    MonitorStream* ms = (MonitorStream*)TlsGetValue(*(DWORD*)0x195b8f8);
+    MonitorStream* ms = (MonitorStream*)TlsGetValue(*(DWORD*)g_0195b8f8);
     char* end = ms->m_end;
     if (end < ms->m_capacityMinusOne) {
-        *(const char**)end = (const char*)0xfcdb50;
+        *(const char**)end = (const char*)g_00fcdb50;
         volatile unsigned long t = (unsigned long)__rdtsc();
         *(unsigned long*)(end + 4) = t;
         end += 0xc;
@@ -56,10 +59,10 @@ void hkBvShape::vf03(void* a, ShapeKey* b, void* c) {
     info.shape = m_child;
     info.zero = 0;
     m_child->vf0c(a, &info, c);
-    ms = (MonitorStream*)TlsGetValue(*(DWORD*)0x195b8f8);
+    ms = (MonitorStream*)TlsGetValue(*(DWORD*)g_0195b8f8);
     end = ms->m_end;
     if (end < ms->m_capacityMinusOne) {
-        *(const char**)end = (const char*)0xf2f250;
+        *(const char**)end = (const char*)g_00f2f250;
         volatile unsigned long t = (unsigned long)__rdtsc();
         *(unsigned long*)(end + 4) = t;
         end += 0xc;

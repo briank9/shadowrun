@@ -1,7 +1,11 @@
-// STATUS: PARTIAL 29.7%
+// STATUS: 40.5%
 // FUNCTION: 0x00aa4fa0
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 
+extern char g_00f2f250[];
+extern char g_00fe6e64[];
+extern char g_0195b8e4[];
+extern char g_0195b8f8[];
 typedef unsigned long DWORD;
 typedef unsigned __int64 uint64;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
@@ -46,19 +50,19 @@ void HavokAA4FA0::run() {
     m_a->fn();
     ObjB* b = m_b;
     if (b) {
-        GlobalMgr* g = *(GlobalMgr**)0x195b8e4;
+        GlobalMgr* g = *(GlobalMgr**)g_0195b8e4;
         if (g->f28 + g->f14 > b->f8) {
-            MonitorStream* ms = (MonitorStream*)TlsGetValue(*(DWORD*)0x195b8f8);
+            MonitorStream* ms = (MonitorStream*)TlsGetValue(*(DWORD*)g_0195b8f8);
             if (ms->m_end < ms->m_capacityMinusOne) {
-                *(const char**)ms->m_end = (const char*)0xfe6e64;
+                *(const char**)ms->m_end = (const char*)g_00fe6e64;
                 volatile unsigned long t = (unsigned long)__rdtsc();
                 *(unsigned long*)(ms->m_end + 4) = t;
                 ms->m_end += 0xc;
             }
             b->vf08(this);
-            ms = (MonitorStream*)TlsGetValue(*(DWORD*)0x195b8f8);
+            ms = (MonitorStream*)TlsGetValue(*(DWORD*)g_0195b8f8);
             if (ms->m_end < ms->m_capacityMinusOne) {
-                *(const char**)ms->m_end = (const char*)0xf2f250;
+                *(const char**)ms->m_end = (const char*)g_00f2f250;
                 volatile unsigned long t = (unsigned long)__rdtsc();
                 *(unsigned long*)(ms->m_end + 4) = t;
                 ms->m_end += 0xc;

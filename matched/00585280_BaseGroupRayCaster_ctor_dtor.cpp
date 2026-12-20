@@ -1,6 +1,7 @@
 // FUNCTION: 00585280
-// STATUS: 96.9% (131/131 bytes; all instructions identical, reloc-only diffs)
+// STATUS: MATCH
 
+extern char g_00f29d64[];
 extern "C" void __stdcall Mem_Free(void* p, void* heap);
 extern void* g_heap; // 0x11e86d8
 
@@ -13,7 +14,7 @@ struct Base {
     int unk4;
     void* buf;
     ~Base() {
-        vftable = (void**)0x00f29d64;
+        vftable = (void**)g_00f29d64;
         if (buf) {
             Mem_Free(buf, g_heap);
         }

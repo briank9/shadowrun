@@ -1,7 +1,9 @@
-// STATUS: PARTIAL 25.7%
+// STATUS: 44.6%
 // FUNCTION: 0x0048bd70
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 
+extern char g_010f10f8[];
+extern char g_01276540[];
 typedef void* HANDLE;
 typedef unsigned long DWORD;
 typedef int BOOL;
@@ -25,17 +27,17 @@ struct RefStr {
 };
 
 RefStr __cdecl FUN_0048bd70(const char* pat) {
-    HANDLE h = FindFirstFileA(pat, (WIN32_FIND_DATAA*)0x1276540);
-    *(HANDLE*)0x10f10f8 = h;
+    HANDLE h = FindFirstFileA(pat, (WIN32_FIND_DATAA*)g_01276540);
+    *(HANDLE*)g_010f10f8 = h;
     if (h == INVALID_HANDLE_VALUE) {
         return RefStr();
     }
-    while (((WIN32_FIND_DATAA*)0x1276540)->dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
-        if (!FindNextFileA(*(HANDLE*)0x10f10f8, (WIN32_FIND_DATAA*)0x1276540)) {
-            FindClose(*(HANDLE*)0x10f10f8);
-            *(HANDLE*)0x10f10f8 = INVALID_HANDLE_VALUE;
+    while (((WIN32_FIND_DATAA*)g_01276540)->dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) {
+        if (!FindNextFileA(*(HANDLE*)g_010f10f8, (WIN32_FIND_DATAA*)g_01276540)) {
+            FindClose(*(HANDLE*)g_010f10f8);
+            *(HANDLE*)g_010f10f8 = INVALID_HANDLE_VALUE;
             return RefStr();
         }
     }
-    return RefStr(((WIN32_FIND_DATAA*)0x1276540)->cFileName);
+    return RefStr(((WIN32_FIND_DATAA*)g_01276540)->cFileName);
 }

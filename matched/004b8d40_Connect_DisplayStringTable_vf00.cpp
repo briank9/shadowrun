@@ -1,7 +1,8 @@
 // FUNCTION: 0x004b8d40
 // NAME: Connect::DisplayStringTable::vf00
-// STATUS: PARTIAL
+// STATUS: 88.0%
 // FLAGS: /O2 /Gy /EHs-c-
+extern char g_00f1e6c0[];
 extern void* g_heap;
 extern "C" void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 
@@ -23,7 +24,7 @@ struct Base {
     void* vf00(unsigned char flags);
 };
 void* Base::vf00(unsigned char flags) {
-    vtbl = (void*)0x00f1e6c0;
+    vtbl = (void*)g_00f1e6c0;
     f14.~Arr();
     if (fc) Mem_FreeOrRelease(fc, g_heap);
     releaseLocked();

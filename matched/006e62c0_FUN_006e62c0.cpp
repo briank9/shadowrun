@@ -1,4 +1,5 @@
-// STATUS: 93.8% (64/64B; literal 1.0f for f6c hoists movss above vptr store; only relocs/vptr order match)
+// STATUS: MATCH
+extern char g_00f41614[];
 extern float g_c68;
 struct Derived {
   void* vt;
@@ -16,7 +17,7 @@ Derived* Derived::Init(int a) {
   f60 = 0.0f;
   f64 = 0.0f;
   f68 = g_c68;
-  vt = (void*)0xf41614;
+  vt = (void*)g_00f41614;
   f6c = 1.0f;
   return this;
 }

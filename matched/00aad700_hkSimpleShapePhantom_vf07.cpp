@@ -1,4 +1,4 @@
-// STATUS: 98.3% (from twin 0060c780)
+// STATUS: MATCH
 // List_ContainsIntValue: writes 1 to *out if any 16-byte record's first dword equals v, else 0.
 struct ListI {
   int pad_0[0x130 / 4];
@@ -21,7 +21,7 @@ void ListI::ContainsIntValue(unsigned char* out, int v) {
         return;
       }
       i = i + 1;
-      p = p + 4;
+      p = p + 1;
     } while (i < count_50);
   }
   *out = 0;

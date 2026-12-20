@@ -1,7 +1,16 @@
 // FUNCTION: 00a635f0
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 
+extern char g_00f30af0[];
+extern char g_00f30afc[];
+extern char g_00f30b08[];
+extern char g_00f30b14[];
+extern char g_00f30b5c[];
+extern char g_00f30b68[];
+extern char g_00f30b74[];
+extern char g_00f30b80[];
+extern char g_00f30b8c[];
 struct hkReferencedObject {
     void** vftable;
     unsigned short m_memSizeAndFlags;
@@ -12,22 +21,22 @@ struct hkReferencedObject {
 
 struct hkCollidableCollidableFilter {
     void** vftable;
-    hkCollidableCollidableFilter() { vftable = (void**)0x00f30afc; }
+    hkCollidableCollidableFilter() { vftable = (void**)g_00f30afc; }
 };
 
 struct hkShapeCollectionFilter {
     void** vftable;
-    hkShapeCollectionFilter() { vftable = (void**)0x00f30af0; }
+    hkShapeCollectionFilter() { vftable = (void**)g_00f30af0; }
 };
 
 struct hkRayShapeCollectionFilter {
     void** vftable;
-    hkRayShapeCollectionFilter() { vftable = (void**)0x00f30b14; }
+    hkRayShapeCollectionFilter() { vftable = (void**)g_00f30b14; }
 };
 
 struct hkRayCollidableFilter {
     void** vftable;
-    hkRayCollidableFilter() { vftable = (void**)0x00f30b08; }
+    hkRayCollidableFilter() { vftable = (void**)g_00f30b08; }
 };
 
 struct hkGroupFilter : hkReferencedObject,
@@ -45,11 +54,11 @@ struct hkGroupFilter : hkReferencedObject,
 };
 
 hkGroupFilter::hkGroupFilter() {
-    hkReferencedObject::vftable = (void**)0x00f30b8c;
-    hkCollidableCollidableFilter::vftable = (void**)0x00f30b80;
-    hkShapeCollectionFilter::vftable = (void**)0x00f30b74;
-    hkRayShapeCollectionFilter::vftable = (void**)0x00f30b68;
-    hkRayCollidableFilter::vftable = (void**)0x00f30b5c;
+    hkReferencedObject::vftable = (void**)g_00f30b8c;
+    hkCollidableCollidableFilter::vftable = (void**)g_00f30b80;
+    hkShapeCollectionFilter::vftable = (void**)g_00f30b74;
+    hkRayShapeCollectionFilter::vftable = (void**)g_00f30b68;
+    hkRayCollidableFilter::vftable = (void**)g_00f30b5c;
     m_20 = 2;
     for (int i = 0; i < 32; ++i) {
         m_lookupTable[i] = 0xffffffff;

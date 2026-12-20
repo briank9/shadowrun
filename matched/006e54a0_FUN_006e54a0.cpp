@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
 // FUNCTION: 006e54a0 ?Create@Factory6e@@YAPAUObj@@PAX@Z
+extern char g_00f4151c[];
 extern "C" void* __cdecl Alloc(unsigned int size, void* pool);
 extern int g_type6e;
 
@@ -18,7 +19,7 @@ Obj* Create(void* pool) {
     Obj* p = (Obj*)Alloc(0x80, pool);
     if (p) {
         p->BaseInit(g_type6e);
-        p->vtbl = (void*)0xf4151c;
+        p->vtbl = (void*)g_00f4151c;
         p->f4c = 1.0f;
         p->f50 = 1.0f;
         p->f54 = 1.0f;

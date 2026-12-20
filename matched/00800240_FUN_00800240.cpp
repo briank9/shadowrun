@@ -1,4 +1,5 @@
-// STATUS: 81.3% store order/constant-1 placement differs (mov eax,1 hoisted before the first float store in the original)
+// STATUS: 85.0%
+extern char g_00f4e78c[];
 extern "C" char FOO_vftable[];
 extern "C" void* __cdecl DM_Mem_Alloc(unsigned int size, int tag);
 extern int g_arg_00800240;
@@ -31,7 +32,7 @@ Obj54* Obj54::Make(int tag) {
     p->f24 = 1;
     p->f34 = 1;
     p->b40 = 1;
-    *(void**)p = (void*)0xf4e78c;
+    *(void**)p = (void*)g_00f4e78c;
     p->f48 = 0.0f;
     p->f4c = 0.0f;
     p->b50 = 0;

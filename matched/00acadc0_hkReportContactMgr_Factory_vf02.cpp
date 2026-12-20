@@ -1,6 +1,7 @@
 // FUNCTION: 00acadc0
-// STATUS: 97.0% (132/132 bytes; all instructions identical, reloc-only diffs)
+// STATUS: MATCH
 
+extern char g_00fe9bcc[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsThreadMemory; // 0x195b754
 
@@ -53,7 +54,7 @@ hkReportContactMgr* Factory::create(const Collidable* cA, const Collidable* cB, 
     void* w = m_world;
     mgr->m_referenceCount = 1;
     mgr->m_type = 1;
-    mgr->vftable = (void**)0x00fe9bcc;
+    mgr->vftable = (void**)g_00fe9bcc;
     unsigned short vb = b->m_val;
     unsigned short va = a->m_val;
     unsigned short m = (va < vb) ? va : vb;

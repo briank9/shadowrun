@@ -1,7 +1,12 @@
-// STATUS: PARTIAL 40.1%
+// STATUS: 50.3%
 // FUNCTION: 0x00939030
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 
+extern char g_00f0afe0[];
+extern char g_00f0b568[];
+extern char g_00f0f36c[];
+extern char g_00f5f524[];
+extern char g_0195a208[];
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -40,23 +45,23 @@ struct Obj939030 {
 };
 
 Obj939030::Obj939030() {
-    int n = *(int*)0x195a208;
+    int n = *(int*)g_0195a208;
     id = n;
-    vf0 = (void*)0xf5f524;
+    vf0 = (void*)g_00f5f524;
     f04 = 0;
     s1.data = 0;
-    *(int*)0x195a208 = n + 1;
+    *(int*)g_0195a208 = n + 1;
     s1.cap = 0x80000000;
     s1.flag = 0;
-    s1.vf = (void*)0xf0b568;
+    s1.vf = (void*)g_00f0b568;
     s2.cap = 0x80000000;
     s2.data = 0;
     s2.flag = 0;
-    s2.vf = (void*)0xf0afe0;
+    s2.vf = (void*)g_00f0afe0;
     s3.cap = 0x80000000;
     s3.data = 0;
     s3.flag = 0;
-    s3.vf = (void*)0xf0f36c;
+    s3.vf = (void*)g_00f0f36c;
     s3.extra = 4;
     memset(buf, 0, 0x40);
     f160 = 0;

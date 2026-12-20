@@ -1,6 +1,6 @@
-// STATUS: 98.6% (from twin 00acc870)
+// STATUS: MATCH
 struct Listener {
-    virtual void vf00();
+    virtual void nv00(); virtual void nv01(); virtual void vf00();
     virtual void Notify(void*);
 };
 struct List {

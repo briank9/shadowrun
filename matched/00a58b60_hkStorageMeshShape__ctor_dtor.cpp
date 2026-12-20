@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /GS-
 // FUNCTION: 00a58b60 ??0hkStorageMeshShape@@QAE@H@Z
+extern char g_00fcd264[];
+extern char g_00fcd284[];
 struct hkShapeContainer {
     void* vtbl;
     hkShapeContainer(int flag);
@@ -46,8 +48,8 @@ struct hkStorageMeshShape : hkShapeContainer {
 };
 
 hkStorageMeshShape::hkStorageMeshShape(int flag) : hkShapeContainer(flag) {
-    vtbl = (void*)0xfcd284;
-    vtbl2 = (void*)0xfcd264;
+    vtbl = (void*)g_00fcd284;
+    vtbl2 = (void*)g_00fcd264;
     if (flag != 0) {
         for (int i = 0; i < m_numEntries; ++i) {
             Entry* e = &m_entries[i];

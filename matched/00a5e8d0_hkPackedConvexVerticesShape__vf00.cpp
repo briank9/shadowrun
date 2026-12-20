@@ -1,5 +1,5 @@
 // FUNCTION: 00a5e8d0
-// STATUS: 98.9% (from twin 00a5e8d0)
+// STATUS: MATCH
 struct Pool {
     void FreeBlock(void* p, int size, int tag);
 };
@@ -14,7 +14,7 @@ struct hkArray {
         if ((m_capAndFlags & 0x80000000u) == 0) {
             int cap = m_capAndFlags & 0x3fffffff;
             Pool* pool = (Pool*)TlsGetValue(g_tls);
-            pool->FreeBlock(m_data, cap * 0x20, 0x15);
+            pool->FreeBlock(m_data, cap * 0x10, 0x15);
         }
     }
 };

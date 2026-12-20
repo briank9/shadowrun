@@ -1,5 +1,6 @@
 // FLAGS: /O2 /Gy /arch:SSE2
 // FUNCTION: 00819540 ?Create@Factory@@YAPAUDerived@@PAX@Z
+extern char g_00f50e74[];
 extern "C" void* __cdecl Alloc(unsigned int size, void* pool);
 extern int g_type3;
 
@@ -28,7 +29,7 @@ Derived* Create(void* pool) {
     Derived* p = (Derived*)Alloc(0x50, pool);
     if (p) {
         p->BaseInit(g_type3);
-        p->vtbl = (void*)0xf50e74;
+        p->vtbl = (void*)g_00f50e74;
         p->m_48 = -999999.0f;
         p->m_4c = 0;
         p->m_2c = 1000.0f;

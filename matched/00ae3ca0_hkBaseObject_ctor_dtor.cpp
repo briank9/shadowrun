@@ -1,7 +1,8 @@
 // FUNCTION: 00ae3ca0
-// STATUS: 97.3% (150/150 bytes; all instructions identical, reloc-only diffs)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 
+extern char g_00f2011c[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsThreadMemory; // 0x195b754
 
@@ -40,5 +41,5 @@ Foo::~Foo() {
     c.clearAndDeallocate();
     b.clearAndDeallocate();
     a.clearAndDeallocate();
-    vftable = (void**)0x00f2011c;
+    vftable = (void**)g_00f2011c;
 }

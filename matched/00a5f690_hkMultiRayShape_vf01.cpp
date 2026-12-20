@@ -1,4 +1,4 @@
-// STATUS: 97.6% (from twin 00a625e0)
+// STATUS: MATCH
 struct Collector {
     virtual void v0();
     virtual void Begin(const char*, int, const void*);
@@ -8,7 +8,7 @@ struct Collector {
     virtual void v5();
     virtual void End();
 };
-struct SubPart { char data[0x10]; };
+struct SubPart { char data[0x20]; };
 struct MeshShape {
     char reserved[0x10];
     SubPart* parts;
@@ -19,9 +19,9 @@ struct MeshShape {
 
 // FUNCTION: 00a5f690
 void MeshShape::vf01(Collector* collector) {
-    collector->Begin("MeshShape", 1, this);
+    collector->Begin("MultiRay", 1, this);
     if (!(capacity & 0x80000000)) {
-        collector->Add("SubParts", 1, parts, count * sizeof(SubPart),
+        collector->Add("Rays", 1, parts, count * sizeof(SubPart),
                        (capacity & 0x3fffffff) * sizeof(SubPart));
     }
     collector->End();

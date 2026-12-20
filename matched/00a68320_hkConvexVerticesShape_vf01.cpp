@@ -1,6 +1,8 @@
 // FUNCTION: 00a68320
-// STATUS: 90.8% (131/131 bytes; all instructions identical, js lines starred by checker)
+// STATUS: MATCH
 
+extern char g_00fcd438[];
+extern char g_00fcd8c8[];
 struct Collector {
     void** vftable;
     void beginObject(const char* name, int type, const void* obj) {
@@ -37,14 +39,14 @@ struct hkConvexVerticesShape {
 };
 
 void hkConvexVerticesShape::calcStatistics(Collector* collector) {
-    collector->beginObject((const char*)0x00fcd8c8, 1, this);
+    collector->beginObject((const char*)g_00fcd8c8, 1, this);
     if ((m_verts.m_capacityAndFlags & 0x80000000) == 0) {
-        collector->addArray((const char*)0x00fcd438, 1, m_verts.m_data,
+        collector->addArray((const char*)g_00fcd438, 1, m_verts.m_data,
                             m_verts.m_size * 0x30,
                             (m_verts.m_capacityAndFlags & 0x3fffffff) * 0x30);
     }
     if ((m_planes.m_capacityAndFlags & 0x80000000) == 0) {
-        collector->addArray((const char*)0x00fcd438, 1, m_planes.m_data,
+        collector->addArray((const char*)g_00fcd438, 1, m_planes.m_data,
                             m_planes.m_size * 0x10,
                             (m_planes.m_capacityAndFlags & 0x3fffffff) * 0x10);
     }

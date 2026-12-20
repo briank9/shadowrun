@@ -1,4 +1,4 @@
-// STATUS: 97.6% partial, see log
+// STATUS: MATCH
 struct Q {
     char pad[8];
     unsigned cap;   // +0x8
@@ -12,8 +12,6 @@ void Q::Step() {
     if (n != 0) {
         ++idx;
         if (cap <= idx) idx = 0;
-        n = n - (unsigned)(-1);
-        count = n;
-        if (n == 0) idx = 0;
+        if (--count == 0) idx = 0;
     }
 }

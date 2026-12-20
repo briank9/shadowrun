@@ -1,6 +1,7 @@
-// STATUS: 94.0%
+// STATUS: 95.6%
 // FUNCTION: 00a85600
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+extern char g_00fc9640[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
@@ -59,7 +60,7 @@ void __cdecl hk_00a85600(void* a, void* b, void* c, void* d) {
     tb = (TimerBuf*)TlsGetValue(g_tlsIdx);
     p = tb->cur;
     if (p < tb->end) {
-        p[0] = 0x00fc9640;
+        p[0] = ((int)g_00fc9640);
         _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         p[1] = t;

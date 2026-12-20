@@ -1,7 +1,9 @@
 // FUNCTION: 00b43be0
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 
+extern char g_00f2011c[];
+extern char g_00feb080[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsThreadMemory; // 0x195b754
 
@@ -38,7 +40,7 @@ struct hkReferencedObject {
 struct hkBaseObject {
     void** vftable;
     ~hkBaseObject() {
-        vftable = (void**)0x00f2011c;
+        vftable = (void**)g_00f2011c;
     }
 };
 
@@ -51,7 +53,7 @@ struct hkRagdollInstance : hkBaseObject {
 };
 
 hkRagdollInstance::~hkRagdollInstance() {
-    vftable = (void**)0x00feb080;
+    vftable = (void**)g_00feb080;
     for (int i = 0; i < m_rigidBodies.m_size; ++i) {
         m_rigidBodies.m_data[i]->removeReference();
     }

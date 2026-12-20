@@ -1,5 +1,6 @@
-// STATUS: 45.5% ctor storing a global counter; zero/counter register assignment differs
+// STATUS: 47.7%
 // FLAGS: /O2 /Gy /EHsc /c /nologo
+extern char g_00f5f6bc[];
 extern int g_93a050_counter;     // [0x195a208]
 struct Obj93a050 {
     void* vptr;           // +0x00
@@ -20,7 +21,7 @@ Obj93a050::Obj93a050() {
     int z = 0;
     f8 = c;
     b4 = (unsigned char)z;
-    vptr = (void*)0xf5f6bc;
+    vptr = (void*)g_00f5f6bc;
     c = c + 1;
     f10 = z;
     f14 = z;

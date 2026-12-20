@@ -1,7 +1,9 @@
 // FUNCTION: 00a5b6e0
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 
+extern char g_00f2011c[];
+extern char g_00fcd014[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsThreadMemory; // 0x195b754
 
@@ -34,14 +36,14 @@ struct Elem16 {
 struct hkShapeContainer {
     void** vftable;
     ~hkShapeContainer() {
-        vftable = (void**)0x00fcd014;
+        vftable = (void**)g_00fcd014;
     }
 };
 
 struct hkBaseObject {
     void** vftable;
     ~hkBaseObject() {
-        vftable = (void**)0x00f2011c;
+        vftable = (void**)g_00f2011c;
     }
 };
 

@@ -1,4 +1,5 @@
-// STATUS: 73.1% constant register roles (xmm1 zero / xmm2 global) differ from the original
+// STATUS: 76.9%
+extern char g_00f4cefc[];
 extern float g_f2dd30_007e29d0;
 extern float g_f1e368_007e29d0;
 extern float g_f109cc_007e29d0;
@@ -21,7 +22,7 @@ Obj7e* Obj7e::Ctor(int a) {
   float v1 = g_f2dd30_007e29d0;
   float v0 = 0.0f;
   float v2 = g_f1e368_007e29d0;
-  *(void**)this = (void*)0xf4cefc;
+  *(void**)this = (void*)g_00f4cefc;
   fb8 = v1;
   fbc = v0;
   fc0 = v2;

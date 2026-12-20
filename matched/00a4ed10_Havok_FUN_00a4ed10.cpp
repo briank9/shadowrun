@@ -1,4 +1,5 @@
-// STATUS: 75.0% counter add (literal global 0x195b90c) is scheduled after mov eax,ecx; vptr literal 0x195b910 matches; return this
+// STATUS: MATCH
+extern char g_0195b910[];
 extern int g_unlisted3842_count;
 
 struct Havok_Tracked {
@@ -10,6 +11,6 @@ struct Havok_Tracked {
 Havok_Tracked* Havok_Tracked::Init()
 {
     g_unlisted3842_count++;
-    vptr = (void*)0x195b910;
+    vptr = (void*)g_0195b910;
     return this;
 }

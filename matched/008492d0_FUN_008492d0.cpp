@@ -1,4 +1,4 @@
-// STATUS: 95.5% copied from near-twin 008497f0, which matches
+// STATUS: MATCH (from twin 008497f0)
 struct Vector { float x, y, z; };
 struct Record {
   Vector position;
@@ -19,6 +19,6 @@ struct Record {
 };
 
 // FUNCTION: 008492d0
-void __stdcall CopyRecordIfNotNull(Record* out, const Record* in) {
+void CopyRecordIfNotNull(Record* out, const Record* in) {
   if (out) *out = *in;
 }

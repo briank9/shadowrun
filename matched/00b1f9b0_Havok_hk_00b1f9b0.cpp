@@ -1,7 +1,8 @@
-// STATUS: PARTIAL 97.3%
+// STATUS: MATCH
 // FUNCTION: 0x00b1f9b0
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 
+extern char g_01164164[];
 struct Elem4 {
     unsigned char b0;
     unsigned char b1;
@@ -29,7 +30,7 @@ void hkArrayElem4::hk_00b1f9b0(int offset, int mode, int** remap) {
         if (idx >= 0) {
             *dst = *p;
             dst->u16 = (unsigned short)idx;
-            char* base = ((char**)0x1164164)[(dst->b0 & 1) + mode * 2];
+            char* base = ((char**)g_01164164)[(dst->b0 & 1) + mode * 2];
             *(short*)(base + idx * 16 + offset) = (short)newCount;
             ++dst;
             ++newCount;

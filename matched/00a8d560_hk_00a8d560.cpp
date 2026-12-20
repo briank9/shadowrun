@@ -1,9 +1,10 @@
-// STATUS: 37.9%
+// STATUS: 38.2%
 // FUNCTION: 0x00a8d560
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 
 #include <intrin.h>
 
+extern char g_00fc9640[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkMonitorTlsIndex;
 extern unsigned long g_hkMemoryTlsIndex;
@@ -152,7 +153,7 @@ extern "C" void __cdecl hk_00a8d560(const hkCdBody* bodyA, const hkCdBody* bodyB
     hkMonitorStream* mon3 = (hkMonitorStream*)TlsGetValue(g_hkMonitorTlsIndex);
     if (mon3->m_current < mon3->m_end) {
         unsigned int* cur = mon3->m_current;
-        cur[0] = 0xfc9640;
+        cur[0] = ((int)g_00fc9640);
         _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         cur[1] = t;

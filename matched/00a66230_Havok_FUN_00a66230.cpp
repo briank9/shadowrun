@@ -1,7 +1,10 @@
-// STATUS: PARTIAL 41.6%
+// STATUS: 49.7%
 // FUNCTION: 0x00a66230
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 
+extern char g_00f1e37c[];
+extern char g_00fcd864[];
+extern char g_0110fc20[];
 struct Vec4 {
     float x, y, z, w;
 };
@@ -30,9 +33,9 @@ HavokA66230::HavokA66230(const Vec4& a, const Vec4& b, float r1, float r2) {
     m_refCount = 1;
     f08 = 0;
     f0c = 4;
-    vf = (void*)0xfcd864;
-    if (*(float*)0x110fc20 < 0.0f) {
-        *(float*)0x110fc20 = 1.0f - helper_00a65610();
+    vf = (void*)g_00fcd864;
+    if (*(float*)g_0110fc20 < 0.0f) {
+        *(float*)g_0110fc20 = 1.0f - helper_00a65610();
     }
     m_a = a;
     m_b = b;
@@ -40,5 +43,5 @@ HavokA66230::HavokA66230(const Vec4& a, const Vec4& b, float r1, float r2) {
     m_a.w = r1 + m_r1;
     m_b.w = r1 + m_r1;
     helper_00a65660();
-    m_f18 = *(float*)0xf1e37c;
+    m_f18 = *(float*)g_00f1e37c;
 }

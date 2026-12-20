@@ -1,8 +1,9 @@
-// STATUS: 84.5% exact 58/58B; Base48a90 ctor + member Sub48a90 (no placement new) + init list
+// STATUS: 86.2%
 // FLAGS: /O2 /Gy
+extern char g_00febf78[];
 struct Base48a90 {
     void* vt; int m4; int m8;
-    Base48a90(int a1, int a2) : m4(a1), m8(a2) { vt = (void*)0xfebf78; }
+    Base48a90(int a1, int a2) : m4(a1), m8(a2) { vt = (void*)g_00febf78; }
 };
 struct Sub48a90 { Sub48a90(); int q[3]; };
 struct Obj48a90 : Base48a90 {

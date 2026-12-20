@@ -1,4 +1,4 @@
-// STATUS: 98.8% (from twin 00b5e030)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 extern void* g_arg_195b754;
 typedef void* (__stdcall *FnT)(void*);
@@ -36,6 +36,6 @@ void Pool::Do() {
     if ((cap & 0x80000000u) == 0) {
         unsigned int n = cap & 0x3fffffffu;
         Heap* h = (Heap*)fn(g_arg_195b754);
-        h->Free(ptr, n * 16, 0x15);
+        h->Free(ptr, n * 64, 0x15);
     }
 }

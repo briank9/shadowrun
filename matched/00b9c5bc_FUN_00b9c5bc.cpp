@@ -1,4 +1,8 @@
-// STATUS: 82.4% call-site relocations match; remaining diff not located (IAT and absolute stores)
+// STATUS: MATCH
+extern char g_00ff283c[];
+extern char g_00ff286c[];
+extern char g_00ff2890[];
+extern char g_00ff28bc[];
 extern "C" void __stdcall FUN_00b9c5bc_Reg(int id);
 extern "C" __declspec(dllimport) void __stdcall FUN_00b9c5bc_IatFree(void* p);
 extern void* g_00b9c5bc_a;
@@ -8,9 +12,9 @@ extern int g_00b9c5bc_d;
 extern int g_00b9c5bc_e;
 // FUNCTION: 00b9c5bc
 void FUN_00b9c5bc() {
-    FUN_00b9c5bc_Reg(0xff28bc);
-    FUN_00b9c5bc_Reg(0xff2890);
-    FUN_00b9c5bc_Reg(0xff286c);
+    FUN_00b9c5bc_Reg(((int)g_00ff28bc));
+    FUN_00b9c5bc_Reg(((int)g_00ff2890));
+    FUN_00b9c5bc_Reg(((int)g_00ff286c));
     int z = 0;
     if (g_00b9c5bc_a != 0) {
         FUN_00b9c5bc_IatFree(g_00b9c5bc_a);
@@ -20,5 +24,5 @@ void FUN_00b9c5bc() {
     g_00b9c5bc_c = z;
     g_00b9c5bc_d = z;
     g_00b9c5bc_e = z;
-    FUN_00b9c5bc_Reg(0xff283c);
+    FUN_00b9c5bc_Reg(((int)g_00ff283c));
 }

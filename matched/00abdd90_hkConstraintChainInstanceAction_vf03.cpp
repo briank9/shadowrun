@@ -1,7 +1,8 @@
-// STATUS: PARTIAL 86.4%
+// STATUS: 91.8%
 // FUNCTION: 0x00abdd90
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 
+extern char g_0195b754[];
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
 
@@ -32,10 +33,10 @@ void hkConstraintChainInstanceAction::vf03(hkArrayInt* out) {
     int cap = out->m_capacityAndFlags & 0x3fffffff;
     if (cap < src.m_size) {
         if ((out->m_capacityAndFlags & 0x80000000) == 0) {
-            hkThreadMemory* tm = (hkThreadMemory*)TlsGetValue(*(DWORD*)0x195b754);
+            hkThreadMemory* tm = (hkThreadMemory*)TlsGetValue(*(DWORD*)g_0195b754);
             tm->deallocateChunk(out->m_data, cap * 4, 0x15);
         }
-        hkThreadMemory* tm = (hkThreadMemory*)TlsGetValue(*(DWORD*)0x195b754);
+        hkThreadMemory* tm = (hkThreadMemory*)TlsGetValue(*(DWORD*)g_0195b754);
         out->m_data = (int*)tm->allocateChunk(src.m_size * 4, 0x15);
         out->m_capacityAndFlags = (out->m_capacityAndFlags & 0x40000000) | src.m_size;
     }

@@ -1,7 +1,8 @@
-// STATUS: PARTIAL 97.5%
+// STATUS: MATCH
 // FUNCTION: 0x00bd2fe0
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 
+extern char g_0127967c[];
 struct Guid8 {
     unsigned int lo;
     unsigned int hi;
@@ -71,6 +72,6 @@ extern "C" void __cdecl FUN_00bd2fe0(ParentObj* p, void* ctx) {
         }
     }
     typedef void (__thiscall *FreeFn)(void*, void*);
-    void* mgr = *(void**)0x127967c;
+    void* mgr = *(void**)g_0127967c;
     ((FreeFn)(*(void***)mgr)[0xe4/4])(mgr, found);
 }

@@ -1,6 +1,7 @@
-// STATUS: 94.8%
+// STATUS: 96.4%
 // FUNCTION: 00a6afe0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+extern char g_00f2f250[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
@@ -81,6 +82,6 @@ hkBool hkConvexListShape::castRay(const void* input, hkRayHitCollector* collecto
     }
     hkBool ret;
     ret.m_bool = (hitKey != (unsigned int)-1);
-    hkTimerStart((const char*)0x00f2f250);
+    hkTimerStart((const char*)g_00f2f250);
     return ret;
 }

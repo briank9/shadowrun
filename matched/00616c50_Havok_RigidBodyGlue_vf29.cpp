@@ -1,19 +1,6 @@
-// STATUS: 90.9%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-struct RigidBodyInner {
-    unsigned char m_pad[0xa8];
-    char m_type;
-};
-struct RigidBodyGlue {
-    unsigned char m_pad[0x18];
-    RigidBodyInner* m_body;
-    char vf29();
-};
 // FUNCTION: 00616c50
-char RigidBodyGlue::vf29() {
-    char t = m_body->m_type;
-    if (t == 6) {
-        return true;
-    }
-    return t == 7;
-}
+struct In { unsigned char p[0xa8]; signed char t; };
+struct G { unsigned char p[0x18]; In* b; bool f(); };
+bool G::f() { In* i = b; if (i->t == 6) return true; if (i->t == 7) return true; return false; }

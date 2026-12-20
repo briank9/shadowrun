@@ -1,5 +1,5 @@
 // FUNCTION: 00a5ff90
-// STATUS: 98.9% (from twin 00a5ff90)
+// STATUS: MATCH
 struct Pool {
     void FreeBlock(void* p, int size, int tag);
 };
@@ -31,7 +31,7 @@ void* hkMultiRayShape::scalar_dtor(unsigned char flags) {
     m_vtbl = &g_baseVtbl;
     if (flags & 1) {
         Pool* pool = (Pool*)TlsGetValue(g_tls);
-        pool->FreeBlock(this, m_memSizeAndFlags, 0x16);
+        pool->FreeBlock(this, m_memSizeAndFlags, 0x25);
     }
     return this;
 }

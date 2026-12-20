@@ -1,7 +1,9 @@
 // FUNCTION: 00a4bc70
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 
+extern char g_00fca7b0[];
+extern char g_00fca7b8[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsThreadMemory; // 0x195b754
 extern "C" __declspec(dllimport) void* __cdecl fopen(const char* name, const char* mode); // 0x198b420
@@ -46,10 +48,10 @@ hkBufferedStreamWriter* hkDefaultStreambufFactory::createWriter(const char* file
     hkStdioStreamWriter* w = (hkStdioStreamWriter*)getMem().allocateChunk(0x10, 0x18);
     w->m_memSizeAndFlags = 0x10;
     w->m_referenceCount = 1;
-    w->vftable = (void**)0x00fca7b8;
+    w->vftable = (void**)g_00fca7b8;
     w->m_own = true;
     if (filename) {
-        w->m_handle = fopen(filename, (const char*)0x00fca7b0);
+        w->m_handle = fopen(filename, (const char*)g_00fca7b0);
     }
     hkBufferedStreamWriter* bw = (hkBufferedStreamWriter*)getMem().allocateChunk(0x1c, 0x18);
     *(unsigned short*)((char*)bw + 4) = 0x1c;

@@ -1,7 +1,9 @@
 // FUNCTION: 0x00a51af0
 // NAME: hkBsdSocket::vf00
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+extern char g_00f2011c[];
+extern char g_00fcb020[];
 typedef unsigned long DWORD;
 typedef void* LPVOID;
 extern DWORD g_tlsSlot;
@@ -25,12 +27,12 @@ struct hkBsdSocket {
     void* vf00(unsigned char flags);
 };
 void* hkBsdSocket::vf00(unsigned char flags) {
-    v0 = (void*)0x00fcb020;
+    v0 = (void*)g_00fcb020;
     if (m_sock != -1) {
         CloseSocket(m_sock);
         m_sock = -1;
     }
-    void* base = (void*)0x00f2011c;
+    void* base = (void*)g_00f2011c;
     v5 = base;
     v2 = base;
     v0 = base;

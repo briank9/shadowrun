@@ -1,8 +1,9 @@
-// STATUS: 85.7% /O1 /Gy gives 28/28B with shared ret; jne/jmp target labels differ
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 // FUNCTION: 00ba84df
+extern char g_01165f08[];
 long __stdcall FUN_00ba84df(int* p) {
     if (!p) return 0x80070057;
-    *p = *(volatile int*)0x1165f08;
+    *p = *(volatile int*)g_01165f08;
     return 0;
 }
