@@ -1,0 +1,3 @@
+0073f3f0	FUN_0073f3f0	PARTIAL	93.2%	matched/0073f3f0_FUN_0073f3f0.cpp	Tested /MD and default flags; stayed 93.2% (kept main unmodified)
+008cd860	FUN_008cd860	PARTIAL	93.2%	matched/008cd860_FUN_008cd860.cpp	Tested /arch:SSE2, /MD, /EHs-c-, RTM, member-init list, loop; stayed 93.2% (kept main unmodified)
+00a97c00	Havok::Anim_ParseDeltaCompressedHeader	PARTIAL	93.2%	matched/00a97c00_Anim_ParseDeltaCompressedHeader.cpp	Large 1276B Havok anim header left unmodified on main

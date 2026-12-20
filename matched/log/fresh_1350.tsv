@@ -1,0 +1,3 @@
+004fe150	FUN_004fe150	PARTIAL	15.4%	matched/004fe150_FUN_004fe150.cpp	Tested /arch:SSE2, Vec3 structs, RTM, loops, /fp:fast; best 16.9% (kept main 15.4% unmodified)
+00745090	Wrap_Fwd_00744c60	PARTIAL	92.3%	matched/00745090_Wrap_Fwd_00744c60.cpp	Improved 15.4% -> 92.3% (39/39B) via RefPtr return-by-value + volatile int flag = 0; only add ecx,0x90; push ecx vs lea edx,[ecx+0x90]; push edx
+00afe240	Havok::Contact_ProcessPairCheck	PARTIAL	15.4%	matched/00afe240_Contact_ProcessPairCheck.cpp	Large 1264B Havok contact check left unmodified on main

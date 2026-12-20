@@ -1,0 +1,3 @@
+00a6d960	Havok_FUN_00a6d960	MATCH	100.0%	matched/00a6d960_Havok_FUN_00a6d960.cpp	Matched 53.7% -> 100.0% (37/37B) via BoolWrap return-by-value struct and bool r = (v < o->v); return BoolWrap(r); under /O2 /Gy /EHs-c-
+00bef750	Havok::Math_AccumulateMatrixRows	PARTIAL	53.7%	matched/00bef750_Math_AccumulateMatrixRows.cpp	Large 1274B Havok 6x6 math left unmodified on main
+008e6e80	FUN_008e6e80	PARTIAL	53.5%	matched/008e6e80_FUN_008e6e80.cpp	Tested int* f4 single-deref, /arch:SSE2, /EHs-c-, RTM, loop; single-deref dropped to 46.5%, kept main 53.5% unmodified
