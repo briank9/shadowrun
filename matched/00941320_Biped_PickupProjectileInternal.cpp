@@ -1,7 +1,6 @@
-// STATUS: 25.5% code structure matches; frame is 4 bytes not 0x10 (orig keeps slot/slot*4 spills, ret WS and Kind temps in fresh locals, ours reuses dead param homes) and this/group*8 use ebp/ebx swapped, so most esp offsets shift
-void* __cdecl Game_New(unsigned size);                // 0x71e280
-void __stdcall CritSect_EnterAddRef();
-void __stdcall CritSection_ReleaseRef();
+// STATUS: MATCH
+void CritSect_EnterAddRef();                          // 0x471d60
+void CritSection_ReleaseRef();                        // 0x471d80
 
 struct LogObj {
   char pad_0[9];
@@ -16,14 +15,14 @@ struct LogSlot {
   LogObj* obj;
   int level;
   int pad_8;
-  LogSlot(int level, const char* name);
+  LogSlot(int level, const char* name);              // 0x473140
   bool Enabled() const {
     LogObj* o = obj;
     return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= o->Min();
   }
 };
-int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
-extern LogSlot* g_peterLog;                           // 0x195a2b4
+void __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);  // 0x472900
+extern LogSlot* volatile g_peterLog;                  // 0x195a2b4
 __forceinline LogSlot* PeterLog() {
   LogSlot* p = g_peterLog;
   if (p == 0) {
@@ -42,10 +41,10 @@ __forceinline LogSlot* PeterLog() {
 struct WS {
   wchar_t* s;
   WS() : s(0) {}
-  WS(int) {}
-  ~WS() throw();                                         // 0x40114f
-  WS& operator=(const wchar_t* p);                    // 0x467320
-  WS& operator=(const WS& o) throw();                       // 0x4012a8
+  WS(const wchar_t* p) { Assign(p); }
+  ~WS() throw();                                      // 0x40114f
+  WS* Assign(const wchar_t* p);                       // 0x467320
+  WS& operator=(const WS& o) throw();                 // 0x4012a8
 };
 
 struct Pair {
@@ -54,17 +53,21 @@ struct Pair {
 };
 extern Pair g_NoTeam;                                 // 0x1277b08
 struct Kind { int v; Kind(); Kind(const Kind& o); };
-void __cdecl Order_Callback();                        // 0x7fc340
+struct Template;
+struct Entity;
+bool __cdecl Entity_CloneFromTemplate(Template*, Entity*, int);  // 0x7fc340
+typedef bool (__cdecl* OrderCallback)(Template*, Entity*, int);
 
 struct OrderFormsrEvent {
   virtual void v0(); virtual void v1();
   virtual void Post();
   virtual void v3(); virtual void v4(); virtual void v5();
   virtual void Init(int a, void* b, void* c, int d, int e, int f, int g, int h, int i);
-  OrderFormsrEvent(const Pair& team, const Kind& kind, int n, int a, int m, int b, int c, void (__cdecl* cb)());  // 0x7f9f50
+  OrderFormsrEvent(const Pair& team, const Kind& kind, int n, int a,
+                   const void* placement, int b, int c, OrderCallback cb); // 0x7f9f50
   char pad_4[0xfc];
-  static void* operator new(unsigned size) { return Game_New(size); }
-  static void operator delete(void* p);
+  static void* operator new(unsigned size);           // 0x71e280
+  static void operator delete(void* p);               // 0x401217
 };
 
 #define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
@@ -90,12 +93,12 @@ struct Cfg { char pad_0[0x10d]; char f10d; };
 extern Cfg* g_cfg;                                    // 0x1279074
 
 struct Expander {
-  WS Expand(WS& w);                                   // 0x792280
+  WS Expand(const WS& w);                             // 0x792280
   void Notify(int a, const WS& s, int b, double d);   // 0x78e900
 };
-struct ExpHolder { Expander* Get(); };                // 0x441f30
-struct TreeNode { bool IsAncestorOf(int g); };        // 0x488ca0
-extern int g_treeRoot;                                // 0x1957a30
+struct ExpHolder { unsigned h; Expander* Get(); };    // 0x441f30
+struct TreeNode { bool IsAncestorOf(TreeNode* g); };  // 0x488ca0
+extern TreeNode* g_treeRoot;                          // 0x1957a30
 
 struct XObj {
   V16(a) V16(b) V16(c) V16(d) V4(f) V4(g) V4(h)
@@ -105,11 +108,11 @@ struct XObj {
   char pad_c[0x690 - 0xc];
   ExpHolder exp;                                      // +0x690
 };
-struct XRef { XObj* Get(); };                         // 0x71eac0
+struct XRef { unsigned h; XObj* Get(); };             // 0x71eac0
 
-struct Field { const wchar_t* Decode(); };            // 0x4ea990
+struct Field { unsigned value; const wchar_t* Decode() const; };  // 0x4ea990
 struct PObj { char pad_0[0x368]; Field f368; };
-struct PRef { PObj* Get(); };                         // 0x71ebf0
+struct PRef { unsigned h; PObj* Get(); };             // 0x71ebf0
 
 struct Actor { char pad_0[0x818]; Pair team; };
 
@@ -143,7 +146,8 @@ void Biped::PickupProjectileInternal(Actor* a, int group, unsigned char slot, Pr
   if (o) {
     LogSlot* p = PeterLog();
     if (p->Enabled())
-      Log_PrintFormatted(p, "Biped::PickupProjectileInternal; slot %d already used by %S [0x%08x]", slot, o->Name(), o);
+      Log_PrintFormatted(p, "Biped::PickupProjectileInternal; slot %d already used by %S [0x%08x]",
+                         slot, o->Name(), (unsigned)o);
     if (g_cfg->f10d)
       o->vf15();
   }
@@ -163,15 +167,12 @@ void Biped::PickupProjectileInternal(Actor* a, int group, unsigned char slot, Pr
       WS name;
       PObj* po = proj->pref.Get();
       Expander* e = x->exp.Get();
-      name = po->f368.Decode();
-      {
-        WS tmp(0);
-        name = e->Expand(tmp);
-      }
+      name = e->Expand(WS(po->f368.Decode()));
       x->exp.Get()->Notify(0, name, 0, -1.0);
       Pair* team = &a->team;
       if (*team != g_NoTeam) {
-        OrderFormsrEvent* ev = new OrderFormsrEvent(*team, GetKind(), 3, 0, 0, 0, 0, Order_Callback);
+        OrderFormsrEvent* ev = new OrderFormsrEvent(
+            *team, GetKind(), 3, 0, 0, 0, 0, Entity_CloneFromTemplate);
         ev->Init(0, this, this, 0, 0, 0, 0, 1, 0);
         ev->Post();
       }

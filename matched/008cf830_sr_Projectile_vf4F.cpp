@@ -1,4 +1,4 @@
-// STATUS: 92.0% different operand load order in the two vector rotations
+// STATUS: MATCH
 struct Vec3 {
     float x, y, z;
     Vec3& operator=(const Vec3& v) {
@@ -10,10 +10,26 @@ struct Vec3 {
 };
 struct Mat3x4 {
     Vec3 a, b, c, translation;
-    __forceinline void Rotate(const Vec3& v, Vec3& out) const {
-        out.x = a.x * v.x + b.x * v.y + c.x * v.z;
-        out.y = a.y * v.x + b.y * v.y + c.y * v.z;
-        out.z = a.z * v.x + b.z * v.y + c.z * v.z;
+    // The same rotation is inlined twice. Separate expressions preserve the
+    // VS2005 SSE2 operand order at each call site.
+    __forceinline void RotateA(const Vec3& v, Vec3& out) const {
+        const Vec3& axisX = a;
+        const float& vx = v.x;
+        const Vec3& axisY = b;
+        const float& vz = v.z;
+        out.x = axisX.x * vx + axisY.x * v.y + c.x * vz;
+        double firstY = axisX.y * vx;
+        out.y = (float)(firstY + axisY.y * v.y + c.y * vz);
+        double firstZ = axisX.z * vx;
+        out.z = (float)(firstZ + axisY.z * v.y + c.z * vz);
+    }
+    __forceinline void RotateB(const Vec3& v, Vec3& out) const {
+        const Vec3& axisX = a;
+        const float& vx = v.x;
+        const Vec3& axisY = b;
+        out.x = axisX.x * vx + axisY.x * v.y + c.x * v.z;
+        out.y = axisX.y * vx + axisY.y * v.y + c.y * v.z;
+        out.z = axisX.z * vx + axisY.z * v.y + c.z * v.z;
     }
 };
 namespace sr {
@@ -34,9 +50,8 @@ void Projectile::vf4F(const Mat3x4& m, const Vec3& a, const Vec3& b, int flags)
 {
     localA = a;
     localB = b;
-    const Vec3& localARef = localA;
-    m.Rotate(localARef, worldA);
-    m.Rotate(localB, worldB);
-    VTV::vf4F(m, a, b, flags);
+    m.RotateA(localA, worldA);
+    m.RotateB(localB, worldB);
+    VTV::vf4F(m, a, b, flags);   // 0x8db080
 }
 }

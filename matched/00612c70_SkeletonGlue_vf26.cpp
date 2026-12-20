@@ -1,8 +1,11 @@
-// STATUS: 87.2% Stack offsets, body lookup register and SSE2 scheduling in the second matrix product differ.
+// STATUS: 91.9% Body lookup registers, fallback slot and SSE2 scheduling in the child transform differ.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 
 // Row-vector affine transform with translation in row three.
 struct __declspec(align(16)) Mat3x4 {
     float m[4][3];
+    float* operator[](int r) { return m[r]; }
     const float* operator[](int r) const { return m[r]; }
     float operator()(int r, int c) const { return m[r][c]; }
 };
@@ -27,38 +30,38 @@ __forceinline void Multiply(Mat3x4& out, const Mat3x4& local, const Mat3x4& pare
 
 __forceinline void Mat34_InvertRigid(Mat3x4& d, const Mat3x4& s)
 {
-    d.m[0][0] = s.m[0][0];
-    d.m[0][1] = s.m[1][0];
-    d.m[0][2] = s.m[2][0];
-    d.m[1][0] = s.m[0][1];
-    d.m[1][1] = s.m[1][1];
-    d.m[1][2] = s.m[2][1];
-    d.m[2][0] = s.m[0][2];
-    d.m[2][1] = s.m[1][2];
-    d.m[2][2] = s.m[2][2];
-    d.m[3][0] = -s.m[3][0] * s.m[0][0] - s.m[3][1] * s.m[0][1] - s.m[3][2] * s.m[0][2];
-    d.m[3][1] = -s.m[3][0] * s.m[1][0] - s.m[3][1] * s.m[1][1] - s.m[3][2] * s.m[1][2];
-    d.m[3][2] = -s.m[3][0] * s.m[2][0] - s.m[2][1] * s.m[3][1] - s.m[2][2] * s.m[3][2];
+    d[0][0] = s.m[0][0];
+    d[0][1] = s.m[1][0];
+    d[0][2] = s.m[2][0];
+    d[1][0] = s.m[0][1];
+    d[1][1] = s.m[1][1];
+    d[1][2] = s.m[2][1];
+    d[2][0] = s.m[0][2];
+    d[2][1] = s.m[1][2];
+    d[2][2] = s.m[2][2];
+    d[3][0] = -s.m[3][0] * s.m[0][0] - s.m[3][1] * s.m[0][1] - s.m[3][2] * s.m[0][2];
+    d[3][1] = -s.m[3][0] * s.m[1][0] - s.m[3][1] * s.m[1][1] - s.m[3][2] * s.m[1][2];
+    d[3][2] = -s.m[3][0] * s.m[2][0] - s.m[2][1] * s.m[3][1] - s.m[2][2] * s.m[3][2];
 }
 
 __forceinline void MultiplyLocal(Mat3x4& out, const Mat3x4& local, const Mat3x4& parent, float ty, float tz)
 {
-    out.m[0][0] = local.m[0][0] * parent[0][0] + local.m[0][1] * parent[1][0] + local.m[0][2] * parent[2][0];
-    out.m[1][0] = local.m[1][0] * parent[0][0] + local.m[1][1] * parent[1][0] + local.m[1][2] * parent[2][0];
-    out.m[2][0] = local.m[2][0] * parent[0][0] + local.m[2][1] * parent[1][0] + local.m[2][2] * parent[2][0];
-    out.m[3][0] = local.m[3][0] * parent[0][0] + ty * parent[1][0] + tz * parent[2][0] + parent[3][0];
+    out.m[0][0] = local[0][0] * parent.m[0][0] + local[0][1] * parent.m[1][0] + local[0][2] * parent.m[2][0];
+    out.m[1][0] = local[1][0] * parent.m[0][0] + local[1][1] * parent.m[1][0] + local[1][2] * parent.m[2][0];
+    out.m[2][0] = local[2][0] * parent.m[0][0] + local[2][1] * parent.m[1][0] + local[2][2] * parent.m[2][0];
+    out.m[3][0] = local[3][0] * parent.m[0][0] + ty * parent.m[1][0] + tz * parent.m[2][0] + parent.m[3][0];
 
-    const float p01 = parent[0][1];
-    out.m[0][1] = local.m[0][0] * p01 + local.m[0][1] * parent[1][1] + local.m[0][2] * parent[2][1];
-    out.m[1][1] = local.m[1][0] * p01 + local.m[1][1] * parent[1][1] + local.m[1][2] * parent[2][1];
-    out.m[2][1] = local.m[2][0] * p01 + local.m[2][1] * parent[1][1] + local.m[2][2] * parent[2][1];
-    out.m[3][1] = local.m[3][0] * p01 + ty * parent[1][1] + tz * parent[2][1] + parent[3][1];
+    const float p01 = parent.m[0][1];
+    out.m[0][1] = local[0][0] * p01 + local[0][1] * parent.m[1][1] + local[0][2] * parent.m[2][1];
+    out.m[1][1] = local[1][0] * p01 + local[1][1] * parent.m[1][1] + local[1][2] * parent.m[2][1];
+    out.m[2][1] = local[2][0] * p01 + local[2][1] * parent.m[1][1] + local[2][2] * parent.m[2][1];
+    out.m[3][1] = local[3][0] * p01 + ty * parent.m[1][1] + tz * parent.m[2][1] + parent.m[3][1];
 
-    const float p02 = parent[0][2];
-    out.m[0][2] = local.m[0][0] * p02 + local.m[0][1] * parent[1][2] + local.m[0][2] * parent[2][2];
-    out.m[1][2] = local.m[1][0] * p02 + local.m[1][1] * parent[1][2] + local.m[1][2] * parent[2][2];
-    out.m[2][2] = local.m[2][0] * p02 + local.m[2][1] * parent[1][2] + local.m[2][2] * parent[2][2];
-    out.m[3][2] = local.m[3][0] * p02 + ty * parent[1][2] + tz * parent[2][2] + parent[3][2];
+    const float p02 = parent.m[0][2];
+    out.m[0][2] = local[0][0] * p02 + local[0][1] * parent.m[1][2] + local[0][2] * parent.m[2][2];
+    out.m[1][2] = local[1][0] * p02 + local[1][1] * parent.m[1][2] + local[1][2] * parent.m[2][2];
+    out.m[2][2] = local[2][0] * p02 + local[2][1] * parent.m[1][2] + local[2][2] * parent.m[2][2];
+    out.m[3][2] = local[3][0] * p02 + ty * parent.m[1][2] + tz * parent.m[2][2] + parent.m[3][2];
 }
 
 struct __declspec(align(16)) hkTransform { float cols[4][4]; };
@@ -72,7 +75,7 @@ struct RigidBody {
 struct Clock { char pad0[0x10]; float time; };
 struct Physics { char pad0[8]; Clock* clock; };
 struct World { char pad0[0x154]; Physics* physics; };
-extern World* g_World;
+extern World* g_World;                                // 012790c4
 void ToMatrix(Mat3x4& out, const hkTransform& transform); // 00609ef0
 
 struct Skeleton {
@@ -132,26 +135,33 @@ struct SkeletonGlue {
 // FUNCTION: 00612c70
 void SkeletonGlue::vf26(const Mat3x4& parent, Skeleton* skeleton, Bone* bone)
 {
-    RigidBody* body = 0;
+    struct BonePose {
+        Mat3x4 matrix;
+        RigidBody* fallback;
+    };
+    BonePose pose;
+    pose.fallback = 0;
+    _ReadWriteBarrier();  // Keep the null fallback in the frame across the search.
     int slot = Find(bone->id);
+    RigidBody* body;
     if (slot != -1) body = bodies[slot];
+    else body = pose.fallback;
 
     int index = bone->index;
-    Mat3x4 local;
     const Mat3x4& src = index ? skeleton->bones[index] : skeleton->root;
     // These two translation components stay in registers on the no-body path.
     float ty = src.m[3][1];
     float tz = src.m[3][2];
-    local.m[0][0] = src.m[0][0];
-    local.m[0][1] = src.m[0][1];
-    local.m[0][2] = src.m[0][2];
-    local.m[1][0] = src.m[1][0];
-    local.m[1][1] = src.m[1][1];
-    local.m[1][2] = src.m[1][2];
-    local.m[2][0] = src.m[2][0];
-    local.m[2][1] = src.m[2][1];
-    local.m[2][2] = src.m[2][2];
-    local.m[3][0] = src.m[3][0];
+    pose.matrix[0][0] = src.m[0][0];
+    pose.matrix[0][1] = src.m[0][1];
+    pose.matrix[0][2] = src.m[0][2];
+    pose.matrix[1][0] = src.m[1][0];
+    pose.matrix[1][1] = src.m[1][1];
+    pose.matrix[1][2] = src.m[1][2];
+    pose.matrix[2][0] = src.m[2][0];
+    pose.matrix[2][1] = src.m[2][1];
+    pose.matrix[2][2] = src.m[2][2];
+    pose.matrix[3][0] = src.m[3][0];
 
     if (body) {
         // Convert the interpolated rigid-body transform to parent space.
@@ -161,16 +171,16 @@ void SkeletonGlue::vf26(const Mat3x4& parent, Skeleton* skeleton, Bone* bone)
         ToMatrix(world, transform);
         Mat3x4 inverse;
         Mat34_InvertRigid(inverse, parent);
-        Multiply(local, world, inverse);
-        if (index) skeleton->SetBone(index, local);
-        else skeleton->SetRoot(local);
-        tz = local.m[3][2];
-        ty = local.m[3][1];
+        Multiply(pose.matrix, world, inverse);
+        if (index) skeleton->SetBone(index, pose.matrix);
+        else skeleton->SetRoot(pose.matrix);
+        tz = pose.matrix[3][2];
+        ty = pose.matrix[3][1];
     }
 
     // Children need the updated transform in world space.
     Mat3x4 combined;
-    MultiplyLocal(combined, local, parent, ty, tz);
+    MultiplyLocal(combined, pose.matrix, parent, ty, tz);
     for (unsigned short i = 0; i < bone->NumChildren(); ++i)
         vf26(combined, skeleton, bone->children[i]);
 }
