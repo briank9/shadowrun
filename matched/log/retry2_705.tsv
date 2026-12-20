@@ -1,0 +1,3 @@
+00592280	FUN_00592280	MATCH	100.0%	matched/00592280_FUN_00592280.cpp	24.0% -> 100.0% MATCH (50/50B); explicit P2(const P2&) copy ctor + inline P2(a1,a2), P2(a3,a4) emits sub esp,8
+00b77f5f	FUN_00b77f5f	MATCH	100.0%	matched/00b77f5f_FUN_00b77f5f.cpp	54.9% -> 100.0% MATCH (51/51B); new Unl6894_N12() with operator new calling Unl6894_Alloc12 and : b(0), c(0) {} under /O1 /Gy
+00b7fc20	FUN_00b7fc20	PARTIAL	24.1%	matched/00b7fc20_FUN_00b7fc20.cpp	10.0% -> 24.1% (54B); added Init(16)+noinline Helper(out) before float stores under /O2 /Gy
