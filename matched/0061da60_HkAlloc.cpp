@@ -32,7 +32,7 @@ static __forceinline int SizeToBucket(int sz) {
     if (sz <= 2048) return 14;
     if (sz <= 4096) return 15;
     if (sz <= 8192) return 16;
-    __asm { int 3 }
+    __debugbreak();
     return -1;
 }
 
