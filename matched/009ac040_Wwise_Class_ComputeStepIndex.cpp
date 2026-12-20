@@ -1,7 +1,7 @@
-// STATUS: 24.7%
+// STATUS: 30.6%
 // FUNCTION: 0x009ac040
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 
 struct SubList {
     virtual void Vf00();

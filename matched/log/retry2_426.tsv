@@ -1,0 +1,3 @@
+009e2c10	PARTIAL	24.8%	kept main (9 variants tested: /arch:SSE, 1.0f-p, _mm_store_ss div_ss; cl 13.10 lacks _mm_cvtss_f32)
+0077f3f0	PARTIAL	24.7%	kept main (4 variants tested: /arch:SSE2, /Ob2, unaligned, non-volatile self)
+009ac040	PARTIAL	30.6%	adding /G7 under cl 13.10 lifted 24.7%->30.6% (10 variants tested)
