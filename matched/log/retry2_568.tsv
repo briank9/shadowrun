@@ -1,0 +1,3 @@
+00abffc0	hkThinBoxMotion::vf13	316	PARTIAL	14.8%	00abffc0_hkThinBoxMotion_vf13.cpp	5 variants compiled (v1..v5); local copy of imp + rot mul/scale + double 0.0 reached 14.8% from NOFILE
+00a71d20	hkConvexPieceShape::vf07	317	PARTIAL	97.2%	00a71d20_hkConvexPieceShape_vf07.cpp	13 variants compiled (v1..v13); 317/317B with ShapeBuffer align(16) + dllimport TlsGetValue + hkBool return (only esp+0x14/0x18 swapped)
+00a89d60	Havok::hk_00a89d60	317	MATCH	100.0%	00a89d60_hk_00a89d60.cpp	5 variants compiled; byte-identical 100.0% MATCH with ShapeBuffer align(16) + dllimport TlsGetValue + _ReadWriteBarrier + volatile __rdtsc + m_type at +0x0c
