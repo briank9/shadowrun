@@ -1,0 +1,3 @@
+007696b0	Scan_FindUniqueActiveObj	296	PARTIAL	66.9%	unchanged across 4 variants (early return 0 instead of found=0;break drops to 23.6%–24.6% due to register/loop shift)
+00c1c750	Havok::Physics_ContactImpulseSolve	988	PARTIAL	66.9%	unchanged (skipped large 988B function already at 66.9%)
+0064e270	Session_ConfigureNetState	1490	PARTIAL	66.8%	unchanged (skipped large 1490B function already at 66.8%)
