@@ -1,0 +1,4 @@
+008b73b0	FUN_008b73b0	210	PARTIAL	9.0%	008b73b0_FUN_008b73b0.cpp	NOFILE->9.0%: ArrVec3f::PushBack (3 variants tested 4.6%-9.0%)
+00619b90	Havok::hk_00619b90	211	PARTIAL	12.8%	00619b90_Havok_hk_00619b90.cpp	NOFILE->12.8%: Item_619b90::Attach under Havok flags (3 variants tested 10.9%-12.8%)
+008d73e0	Connect_InitParamError	211	PARTIAL	12.3%	008d73e0_Connect_InitParamError.cpp	NOFILE->12.3%: handle table lookup + member call (3 variants tested 12.3%)
+00b02080	Havok_FUN_00b02080	211	PARTIAL	7.6%	00b02080_Havok_FUN_00b02080.cpp	baseline 7.6% kept on main (3 variants tested 7.6%); omitted from outbox
