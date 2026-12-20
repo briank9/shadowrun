@@ -1,13 +1,16 @@
-// STATUS: 53.8% call-vs-tail: original calls helper (push ecx; call; ret), ours tail-jumps; no source shape found yet
+// STATUS: MATCH
 struct AIInterface {
-    void Helper();
+    void Helper(void* self);
 };
 
 extern AIInterface* g_aiInterface;
 
+struct Owner {
+    void vf35();
+};
+
 // FUNCTION: 0050ad80
-void Adept_AIInterface_vf35()
+void Owner::vf35()
 {
-    int tmp;
-    g_aiInterface->Helper();
+    g_aiInterface->Helper(this);
 }
