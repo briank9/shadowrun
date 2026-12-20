@@ -1,0 +1,4 @@
+00aef560	94.1	237	7	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	new file from disasm; hkVec4 diff + __stdcall hk_00aedbb0 + volatile ptr20 -> 94.1% (237/237B)
+00a80ec0	5.9	238	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	new file from disasm; TlsGetValue+rdtsc timer + sphere-sphere test (3 versions: 5.9/5.0/5.5%)
+00abf720	8.5	238	3	/O2 /Gy /EHs-c- /MT	new file from disasm; runtime xform copy + virtual GetInfo (v2 7.6%, v3 8.5%)
+00a607b0	11.1	239	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	new file from disasm; TlsGetValue+rdtsc timer + MoppRunner::Run (v2 11.1%, v3 8.8%)
