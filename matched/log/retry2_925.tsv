@@ -1,0 +1,1 @@
+00ba05e6	Archive_OpenAndValidateHeader	52.1%	PARTIAL	9	Splitting the m_table==0 failure to goto oom; kept E_OUTOFMEMORY at first site and jumped 18.8% -> 52.1% (778/780B; v1/v2/v4 18.8%, v3 52.1%, v5 4.5% /Os, v6 16.5%, v7 8.5% /O2, v8 51.9%, v9 52.1%, v10 18.8%).
