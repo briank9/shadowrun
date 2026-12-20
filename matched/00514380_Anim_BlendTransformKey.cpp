@@ -1,64 +1,91 @@
-// STATUS: 12.0% (not matched: the float/double expression grouping and stack frame differ)
-// Anim_BlendTransformKey: copies a 12-float transform into block[index], then writes a blended 12-float result
-// (double-precision products) into out[index].
+// STATUS: 79.9% Frame and length match. SSE2 register choices, operand order and epilogue scheduling differ.
+// The incoming transform is stored in world space. The second array holds
+// the same transform relative to the indexed parent.
+struct __declspec(align(16)) Matrix {
+    float m[4][3];
+    __forceinline const float* operator[](int row) const { return m[row]; }
+
+    __forceinline Matrix& operator=(const Matrix& other)
+    {
+        m[0][0] = other.m[0][0];
+        m[0][1] = other.m[0][1];
+        m[0][2] = other.m[0][2];
+        m[1][0] = other.m[1][0];
+        m[1][1] = other.m[1][1];
+        m[1][2] = other.m[1][2];
+        m[2][0] = other.m[2][0];
+        m[2][1] = other.m[2][1];
+        m[2][2] = other.m[2][2];
+        m[3][0] = other.m[3][0];
+        m[3][1] = other.m[3][1];
+        m[3][2] = other.m[3][2];
+        return *this;
+    }
+};
+
+// Transpose the basis and rotate the negated translation. The translation
+// argument points at a saved copy of the last row of s.
+__forceinline void InvertRigid(Matrix& d, const Matrix& s, const float* translation)
+{
+    d.m[0][0] = s.m[0][0];
+    d.m[1][0] = s.m[0][1];
+    d.m[2][0] = s.m[0][2];
+    d.m[0][1] = s.m[1][0];
+    d.m[1][1] = s[1][1];
+    d.m[2][1] = s[1][2];
+    d.m[0][2] = s[2][0];
+    d.m[1][2] = s[2][1];
+    d.m[2][2] = s[2][2];
+    d.m[3][0] = -translation[0] * d.m[0][0] - s.m[3][1] * d.m[1][0] - s.m[3][2] * d.m[2][0];
+    d.m[3][1] = -translation[0] * d.m[0][1] - s.m[3][1] * d.m[1][1] - s.m[3][2] * d.m[2][1];
+    d.m[3][2] = -translation[0] * d.m[0][2] - translation[1] * d.m[1][2] - s.m[3][2] * d.m[2][2];
+}
+
+// Compose in column order. The parent YZ element is also b.m[2][1]
+// after transposition. Reading it directly preserves the load from the parent.
+__forceinline void ComposeRelative(Matrix& product, const Matrix& a, const Matrix& b, const float& yz)
+{
+    product.m[0][0] = a[0][0] * b.m[0][0] + a[0][1] * b.m[1][0] + a[0][2] * b.m[2][0];
+    product.m[1][0] = a[1][0] * b.m[0][0] + a[1][1] * b.m[1][0] + a[1][2] * b.m[2][0];
+    product.m[2][0] = a[2][0] * b.m[0][0] + a[2][1] * b.m[1][0] + a[2][2] * b.m[2][0];
+    product.m[3][0] = a[3][0] * b.m[0][0] + a[3][1] * b.m[1][0] + a[3][2] * b.m[2][0] + b.m[3][0];
+
+    product.m[0][1] = a[0][0] * b.m[0][1] + a[0][1] * b.m[1][1] + a[0][2] * yz;
+    product.m[1][1] = a[1][0] * b.m[0][1] + a[1][1] * b.m[1][1] + a[1][2] * yz;
+    product.m[2][1] = a[2][0] * b.m[0][1] + a[2][1] * b.m[1][1] + a[2][2] * yz;
+    product.m[3][1] = a[3][0] * b.m[0][1] + a[3][1] * b.m[1][1] + a[3][2] * yz + b.m[3][1];
+
+    product.m[0][2] = a[0][0] * b.m[0][2] + a[0][1] * b.m[1][2] + a[0][2] * b.m[2][2];
+    double dotX = a[1][0] * b.m[0][2];
+    double dotY = a[1][1] * b.m[1][2];
+    double dotZ = a[1][2] * b.m[2][2];
+    product.m[1][2] = dotX + dotY + dotZ;
+    product.m[2][2] = a[2][0] * b.m[0][2] + a[2][1] * b.m[1][2] + a[2][2] * b.m[2][2];
+    product.m[3][2] = a[3][0] * b.m[0][2] + a[3][1] * b.m[1][2] + a[3][2] * b.m[2][2] + b.m[3][2];
+}
+
 struct AnimBlendCtx {
-  char pad_0[0x250];
-  float* blocks;      // 0x250
-  char pad_254[0xc];
-  float* out;         // 0x260
-  char pad_264[4];
-  int* index;         // 0x268
-  void Anim_BlendTransformKey(int param_1, float* param_2);
+    char pad0[0x250];
+    Matrix* transforms;    // +0x250
+    char pad254[0xc];
+    Matrix* local;         // +0x260
+    char pad264[4];
+    int* parent;           // +0x268
+    void Anim_BlendTransformKey(int, const Matrix&);
 };
 
 // FUNCTION: 00514380
-void AnimBlendCtx::Anim_BlendTransformKey(int param_1, float* param_2) {
-  float* dst = blocks + param_1 * 12;
-  dst[0] = param_2[0];
-  dst[1] = param_2[1];
-  dst[2] = param_2[2];
-  dst[3] = param_2[3];
-  dst[4] = param_2[4];
-  dst[5] = param_2[5];
-  dst[6] = param_2[6];
-  dst[7] = param_2[7];
-  dst[8] = param_2[8];
-  dst[9] = param_2[9];
-  dst[10] = param_2[10];
-  dst[11] = param_2[11];
+void AnimBlendCtx::Anim_BlendTransformKey(int index, const Matrix& key)
+{
+    Matrix* base = transforms;
+    base[index] = key;
 
-  float* B = blocks + index[param_1] * 12;
-  float* o = out + param_1 * 12;
-  float zc = -0.0f;
-  float fVar54 = zc - B[9];
-#define s0 param_2[0]
-#define s1 param_2[1]
-#define s2 param_2[2]
-#define s3 param_2[3]
-#define s4 param_2[4]
-#define s5 param_2[5]
-#define s6 param_2[6]
-#define s7 param_2[7]
-#define s8 param_2[8]
-#define s9 param_2[9]
-#define s10 param_2[10]
-#define s11 param_2[11]
-
-  float r0 = (float)((double)s1 * (double)B[1] + (double)s0 * (double)B[0] + (double)s2 * (double)B[2]);
-  float r1 = (float)((double)s0 * (double)B[3] + (double)s1 * (double)B[4] + (double)B[5] * (double)s2);
-  float r2 = (float)((double)B[6] * (double)s0 + (double)B[7] * (double)s1 + (double)B[8] * (double)s2);
-  float r3 = (float)((double)s4 * (double)B[1] + (double)s3 * (double)B[0] + (double)s5 * (double)B[2]);
-  float r4 = (float)((double)s3 * (double)B[3] + (double)s4 * (double)B[4] + (double)B[5] * (double)s5);
-  float r5 = (float)((double)B[6] * (double)s3 + (double)B[7] * (double)s4 + (double)B[8] * (double)s5);
-  float r6 = (float)((double)s7 * (double)B[1] + (double)s6 * (double)B[0] + (double)s8 * (double)B[2]);
-  float r7 = (float)((double)s6 * (double)B[3] + (double)s7 * (double)B[4] + (double)B[5] * (double)s8);
-  float r8 = (float)((double)B[7] * (double)s7 + (double)B[6] * (double)s6 + (double)s8 * (double)B[8]);
-  float r9 = (float)((double)s10 * (double)B[1] + (double)s9 * (double)B[0] + (double)s11 * (double)B[2] +
-                 (((double)fVar54 * (double)B[0] - (double)B[10] * (double)B[1]) - (double)B[11] * (double)B[2]));
-  float r10 = (float)((double)s9 * (double)B[3] + (double)s10 * (double)B[4] + (double)B[5] * (double)s11 +
-                  (((double)fVar54 * (double)B[3] - (double)B[10] * (double)B[4]) - (double)B[11] * (double)B[5]));
-  float r11 = (float)((double)B[6] * (double)s9 + (double)s10 * (double)B[7] + (double)B[8] * (double)s11 +
-                  (((double)B[6] * (double)fVar54 - (double)B[10] * (double)B[7]) - (double)B[11] * (double)B[8]));
-  o[0] = r0; o[1] = r1; o[2] = r2; o[3] = r3; o[4] = r4; o[5] = r5;
-  o[6] = r6; o[7] = r7; o[8] = r8; o[9] = r9; o[10] = r10; o[11] = r11;
+    Matrix result;
+    Matrix inverse;
+    const Matrix& parentTransform = base[parent[index]];
+    // Reuse the parent copy for the product after computing the inverse.
+    result = parentTransform;
+    InvertRigid(inverse, parentTransform, result.m[3]);
+    ComposeRelative(result, key, inverse, parentTransform.m[1][2]);
+    local[index] = result;
 }
