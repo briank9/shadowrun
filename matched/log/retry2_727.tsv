@@ -1,0 +1,3 @@
+00ab6400	Havok::Math_BuildBasisFromVector	UNCHANGED	98.5	534	534	4 variants tested (setCross operand swap, normalize3 forms, Havok flags); stayed at 98.5%
+008d0e70	Class_TryStartOrderForm	UNCHANGED	95.6	546	546	4 variants tested (dropping volatile, caching id/g/g2/e2); all lower (40.6-67.0%), kept main 95.6%
+004fd1e0	Plane_FromThreePoints	UNCHANGED	95.6	564	564	4 variants tested (const Vec3& Cross, operand swaps, inline ctor); 92.9-95.6%, kept main 95.6%

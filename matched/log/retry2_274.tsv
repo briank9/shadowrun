@@ -1,0 +1,1 @@
+00b64d80	Havok_FUN_00b64d80	PARTIAL	71.7	558	562	5 variants tested; caching Allocator* al = TlsGetValue(g_tlsIdx) in cases 7 and 2 improved 68.1% -> 71.7%

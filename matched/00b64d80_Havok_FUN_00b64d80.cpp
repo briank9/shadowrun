@@ -2,7 +2,7 @@
 // FUNCTION: 0x00b64d80
 // FLAGS: /O2 /Gy
 // NAME: Havok_FUN_00b64d80
-// STATUS: 68.1% VS2005 draft (558/562B, dllimport TlsGetValue + __thiscall ctors)
+// STATUS: 71.7% VS2005 draft (558/562B, cached Allocator* al = TlsGetValue(g_tlsIdx) in cases 7 and 2)
 
 struct Mat3 {
     unsigned int m[12]; // 0x30 bytes
@@ -89,7 +89,8 @@ WrapShape* Havok_FUN_00b64d80(WrapShape* shape) {
     RefObj* child = 0;
     switch (src->GetType()) {
     case 7: {
-        void* mem = TlsGetValue(g_tlsIdx)->Alloc(0xc0, 0x2a);
+        Allocator* al = TlsGetValue(g_tlsIdx);
+        void* mem = al->Alloc(0xc0, 0x2a);
         ((RefObj*)mem)->memSizeAndFlags = 0xc0;
         DstShape7* d = ((DstShape7*)mem)->Ctor7();
         child = d;
@@ -101,7 +102,8 @@ WrapShape* Havok_FUN_00b64d80(WrapShape* shape) {
         break;
     }
     case 2: {
-        void* mem = TlsGetValue(g_tlsIdx)->Alloc(0xa0, 0x2a);
+        Allocator* al = TlsGetValue(g_tlsIdx);
+        void* mem = al->Alloc(0xa0, 0x2a);
         ((RefObj*)mem)->memSizeAndFlags = 0xa0;
         DstShape2* d = ((DstShape2*)mem)->Ctor2();
         child = d;
