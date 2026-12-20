@@ -1,4 +1,5 @@
-// STATUS: 95.5% x87 only: 2nd cross product loads e1.z before e0.y (orig reverse), mul4 y operand orientation, and d gets the e[0] stack slot (orig 0x30) so the final dot loads differ
+// STATUS: MATCH
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 #include <math.h>
 #pragma intrinsic(sqrt)
@@ -11,7 +12,7 @@ struct __declspec(align(16)) hkVector4 {
     float& operator()(int i) { return v[i]; }
     const float& operator()(int i) const { return v[i]; }
     void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
-    void setSub4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) - b(0); v[1] = a(1) - b(1); v[2] = a(2) - b(2); v[3] = a(3) - b(3); }
+    void setSub4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) - b(0); J_(v)[1] = a(1) - b(1); v[2] = a(2) - b(2); v[3] = a(3) - b(3); }
     void setCross(const hkVector4& v1, const hkVector4& v2) {
         const float nx = v1(1) * v2(2) - v1(2) * v2(1);
         const float ny = v1(2) * v2(0) - v1(0) * v2(2);
@@ -28,15 +29,15 @@ struct __declspec(align(16)) hkVector4 {
 // FUNCTION: 00b05fa0
 static __declspec(noinline) hkReal Geom_PlaneDistanceFromTriangle(const hkVector4* tri, hkVector4& plane, const hkVector4& point, const hkVector4& hint)
 {
-    hkVector4 e[2]; e[1].setSub4(tri[2], tri[1]);
-    e[0].setSub4(tri[0], tri[2]);
-    plane.setCross(e[1], e[0]);
+    hkVector4 e1; e1.setSub4(tri[2], tri[1]);
+    hkVector4 e0; e0.setSub4(tri[0], tri[2]);
+    plane.setCross(e1, e0);
     hkReal inv = plane.lengthInverse3();
     if (plane.dot3(hint) < 0.0f)
         plane.setNeg4(plane);
     plane.mul4(inv);
     hkVector4 d; d.setSub4(point, tri[0]);
-    return d.dot3(plane);
+    const hkVector4* pd = &d; const hkVector4* pp = &plane; return pd->x * pp->x + pd->y * pp->y + pd->z * pp->z;
 }
 
 float Caller(const hkVector4* tri, hkVector4& plane, const hkVector4& p, const hkVector4& h)

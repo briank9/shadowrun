@@ -1,4 +1,5 @@
-// STATUS: 40.0% structure/calls/branches/loop match; Vec3 field reloads come out as movss+cvtps2pd where the original uses cvtss2sd [mem] (3 bytes each, shifts everything), plus some float load scheduling
+// STATUS: 89.7% structure/length exact (1221 B); left: load scheduling/xmm naming in the pos/dir setup and SSE2 add roles (pos.x vs dir.x dest) in the pos += dir copies
+#include <math.h>
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -6,11 +7,9 @@ struct Vec3 {
     Vec3(const Vec3& o) { y = o.y; x = o.x; z = o.z; }
     Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
     Vec3& operator=(const Vec3& o) { y = o.y; x = o.x; z = o.z; return *this; }
-    void operator+=(const Vec3& o) { x += o.x; y += o.y; z += o.z; }
-    float Length() const;   // 0x4a9050
+    void operator+=(const Vec3& o) { x = x + o.x; y = y + o.y; z = o.z + z; }
+    __declspec(noinline) float Length() const { return sqrtf(x * x + y * y + z * z); } // 0x4a9050
 };
-
-struct Ray { Vec3 pos; Vec3 dir; Ray() {} };
 
 struct Bounds {
     int type;
@@ -30,7 +29,7 @@ struct Table {
     bool CheckFlags(int slot, unsigned id, unsigned* f); // 0x5fd010
 };
 extern unsigned g_aiFlags;
-extern const float g_epsilon;      // 0xf1b174         // 0x1279e9c
+extern const float g_epsilon;      // 0xf1b174
 
 struct Rec { char pad[0x40]; float maxStep; char pad44[0x18]; };
 struct Level { Rec recs[1]; };
@@ -63,15 +62,9 @@ bool AIMap::SearchNeighborHits(Bounds* from, Bounds* to, float maxDist, int a4)
     float maxStep = ((Level*)*g_world->level)->recs[t].maxStep;
     if (!(dy > maxStep && dy < maxDist))
         return false;
-    float r[6];
-    r[1] = from->pos.y;
-    r[0] = from->pos.x;
-    r[2] = from->pos.z;
-    r[3] = to->pos.x - r[0];
-    r[5] = to->pos.z - r[2];
-    r[4] = 0.0f;
-    Vec3& pos = *(Vec3*)&r[0];
-    Vec3& dir = *(Vec3*)&r[3];
+    Vec3 pos(from->pos);
+    Vec3 dir(to->pos.x - pos.x, 0.0f, to->pos.z - pos.z);
+    dir.x = dir.x;
     float dist = dir.Length();
     if (dist > radius * 4.0 * 4.0 * 3.0)
         return false;
@@ -80,12 +73,10 @@ bool AIMap::SearchNeighborHits(Bounds* from, Bounds* to, float maxDist, int a4)
     float step = radius * 0.6;
     float acc = step;
     float k = step / dist;
-    r[3] = k * r[3];
-    r[4] = k * 0.0;
-    r[5] = r[5] * k;
-    r[0] = r[0] + r[3];
-    r[1] = r[1] + r[4];
-    r[2] = r[2] + r[5];
+    dir.x = k * dir.x;
+    dir.y = k * 0.0;
+    dir.z = dir.z * k;
+    pos += dir;
     Bounds cell;
     QueryPointTile(&pos, &cell, true);
     if (cell.Equals(&g_invalidCell))
@@ -100,15 +91,11 @@ bool AIMap::SearchNeighborHits(Bounds* from, Bounds* to, float maxDist, int a4)
         if (!tb->CheckSlotValid(slot))
             return false;
         if ((tb->words[slot + 4] & 0xfff) != 0xff0 && (tb->words[slot + 4] & 0xfff) != 0xfef && !tb->CheckFlags(slot, 0xff3, &g_aiFlags) && tb->CheckSlotValid(cell.pad)) {
-            r[0] = r[0] + r[3];
-            r[1] = r[1] + r[4];
-            r[2] = r[2] + r[5];
+            pos += dir;
             QueryPointTile(&pos, &cell, false);
             return UpdateSteering(from, &cell, to, maxDist, a4);
         }
-        r[0] = r[0] + r[3];
-        r[1] = r[1] + r[4];
-        r[2] = r[2] + r[5];
+        pos += dir;
         acc += step;
         QueryPointTile(&pos, &cell, true);
         if (cell.Equals(&g_invalidCell))

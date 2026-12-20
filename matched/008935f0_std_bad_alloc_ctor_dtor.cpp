@@ -1,4 +1,4 @@
-// STATUS: 16.8% FireShell event dispatch, smaller stack frame and different register allocation.
+// STATUS: 25.5% FireShell event dispatch; frame now 0x6854 like the original. Still differs: vtable slot `add esi,0x7c` hoist before the first Select (ours folds [esi+0x7c], -3 bytes), stack slot numbering, Kind temp slot order, register choices in the target/Ellipse blocks.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // The bad_alloc in the symbol database comes from an inlined allocation failure path.
 #include <math.h>
@@ -119,7 +119,7 @@ template<class T> struct Handle {
         e.tag=tag;
         unsigned __int64 a=e.tag;
         unsigned __int64 b=hh;
-        if (a == b) return (T*)e.ptr;
+        if (a == b) return (T*)((Entry&)e).ptr;
         return 0;
     }
     // Resolve specializations are emitted separately in the original executable.
@@ -140,6 +140,7 @@ struct Owner { char pad0[0x338]; int id; };
 struct Site { Mat* GetMatrix(Mat*); };
 struct Kind {
     int id;
+    int extra[3];
     Kind(const Kind&);
 };
 
@@ -276,7 +277,7 @@ struct Order {
     Order(const Pair&, int, int, Mat*, bool, int, int, void(*)()) throw();
     static void* operator new(unsigned size, void** heap);  // 00401401
     static void operator delete(void*, void**);
-    static void* operator new(unsigned size) {
+    static __forceinline void* operator new(unsigned size) {
         void* p = Mem_AllocWithTlsHeap(size, g_orderHeap);
         if (!p) throw std::bad_alloc();
         return p;
@@ -292,7 +293,7 @@ struct Order {
         }
     }
 };
-unsigned RandomWord();
+int RandomWord();
 void __stdcall ReadValue(unsigned, unsigned, float*);
 void EnterLock();
 void LeaveLock();
@@ -366,6 +367,9 @@ struct Controller {
 #undef V4
 #undef V16
 
+template<class T> inline T Tn(T x){ return x ? x : x; }
+__forceinline Action* ActionOf(Actor* a){ return a->action.Resolve(); }
+__forceinline Action* ActionOfR(Actor* const& a){ return a->action.Resolve(); }
 // FUNCTION: 008935f0
 void Controller::FireShell(Request* request)
 {
@@ -374,7 +378,7 @@ void Controller::FireShell(Request* request)
     if (!source) return;
 
     Listener* listener = g_listener;
-    listener->Select(source->action.Resolve(), 1);
+    { Actor& sr = *source; listener->Select(sr.action.Resolve(), 1); }
     Transform* placement = source->transform.Resolve();
     Vec3 base(placement->world.pos.x, placement->world.pos.y, placement->world.pos.z);
     Site* mainSite = mode == 2 ? alternate.Resolve() : standard.Resolve();
@@ -383,10 +387,15 @@ void Controller::FireShell(Request* request)
     Site* site = action && action->Active() && g_gameMode->mode == 1 ? secondSite : mainSite;
     Vec3 origin;
     if (request->relative) {
-        origin = request->offset + base;
+        origin.x = request->offset.x + base.x;
+        origin.y = request->offset.y + base.y;
+        origin.z = request->offset.z + base.z;
     } else {
         __declspec(align(16)) Mat a, b;
-        origin = (site ? site->GetMatrix(&a) : source->GetMatrix(&b))->pos;
+        Mat* m = site ? site->GetMatrix(&a) : source->GetMatrix(&b);
+        origin.x = m->pos.x;
+        origin.y = m->pos.y;
+        origin.z = m->pos.z;
     }
     if (action) {
         int id = source->owner.Resolve()->id;
@@ -414,7 +423,10 @@ void Controller::FireShell(Request* request)
         } else if (target->type->IsAncestorOf(g_objectType)) {
             local = request->point;
             object = target;
-            target->transform.Resolve()->world.Apply(local, request->point);
+            Transform* t = target->transform.Resolve();
+            request->point.x = t->world.a.x*local.x + t->world.b.x*local.y + t->world.c.x*local.z + t->world.pos.x;
+            request->point.y = t->world.a.y*local.x + t->world.b.y*local.y + t->world.c.y*local.z + t->world.pos.y;
+            request->point.z = t->world.a.z*local.x + t->world.b.z*local.y + t->world.c.z*local.z + t->world.pos.z;
         }
     } else if (config->local) {
         initial = false;
@@ -523,7 +535,31 @@ void Controller::FireShell(Request* request)
                 Pair now = g_currentTime;
                 if (request->time.Valid() && now.Valid()) {
                     unsigned latency = now.lo - request->time.lo;
-                    Log* log = latency < 300 ? GetLog<1>(g_recent) : GetLog<2>(g_late);
+                    unsigned __int64 lat64 = latency;
+                    Log* log;
+                    if (lat64 < 300) {
+                        log = g_recent;
+                        if (!log) {
+                            EnterLock();
+                            log = g_recent;
+                            if (!log) {
+                                static Log channel1(1, "weapon:debug");
+                                log = g_recent = &channel1;
+                            }
+                            LeaveLock();
+                        }
+                    } else {
+                        log = g_late;
+                        if (!log) {
+                            EnterLock();
+                            log = g_late;
+                            if (!log) {
+                                static Log channel2(2, "weapon:debug");
+                                log = g_late = &channel2;
+                            }
+                            LeaveLock();
+                        }
+                    }
                     if (log->Enabled())
                         Print(log, "FireShell(): genesis time = %08x, current time = %08x, latency = %08x",
                               request->time.lo, now.lo, latency);
@@ -588,7 +624,9 @@ void Controller::FireShell(Request* request)
         float change = 0.0f;
         float amount;
         if (external) {
-            ReadValue(key1, key2, &amount);
+            float v;
+            ReadValue(key1, key2, &v);
+            amount = v;
         } else {
             union { unsigned bits; float number; } u;
             u.bits = (~mask & encoded) | (~encoded & mask);
