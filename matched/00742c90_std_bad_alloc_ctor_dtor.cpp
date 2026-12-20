@@ -1,5 +1,5 @@
 // STATUS: 51.5% 3179 vs 3176 bytes (3173 listed). Stack slots for the option fields and assignment scheduling differ.
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
