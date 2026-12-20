@@ -1,0 +1,2 @@
+addr	name	orig_bytes	best_pct	main_pct	status	notes
+008eba60	FUN_008eba60	2419	87.5	87.5	log-only	Tested 9 compiled variants (g6_0894..g6_0902) after baseline g6_0892 (87.5%, 2419/2419B). Switching SetNormalizedDirection to sqrtf matches the exact cvtsd2ss+cvtss2sd+sqrtsd+cvtpd2ps rounding sequence, but prevents tail-merging z=inv*v.z with SetNormalized and grows size to 2427B (+8B, 57.6%). Tested v.x*v.x+v.y*v.y+v.z*v.z, commuted blend/amount/scale operands, inv*v.* vs v.**inv, unifying both branches on SetNormalized, and COMPILER: RTM — all scored 57.6% (2427B).
