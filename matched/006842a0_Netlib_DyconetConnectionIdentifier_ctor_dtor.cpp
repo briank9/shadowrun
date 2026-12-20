@@ -1,4 +1,4 @@
-// STATUS: 58.5% partial
+// STATUS: MATCH
 extern char vt_PortAddress[];
 extern char vt_ConnectionMessage[];
 extern char vt_DyconetConnectionIdentifier[];
@@ -25,8 +25,6 @@ struct ConnectionMessage {
   PortAddress port;
   unsigned field_5c;
   Pair third;
-  bool enabled;
-  char pad_69[0x78 - 0x69];
   DyconetConnectionIdentifier identifier;
   ConnectionMessage(int value);
 };
@@ -40,7 +38,6 @@ ConnectionMessage::ConnectionMessage(int value) {
   port.vtable = vt_PortAddress;
   field_5c = 0x80000000u;
   third.Reset();
-  enabled = true;
   vtable = vt_ConnectionMessage;
   identifier.key.Reset();
   identifier.name[0] = 0;
