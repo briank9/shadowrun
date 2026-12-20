@@ -1,3 +1,4 @@
+// COMPILER: RTM
 // STATUS: 54.8% structure/frame right; x87 operand order differs in the t<0.5 interpolate (t*b first), setAdd4 z, normalize keeps the 0 on the stack (fldz; fld st0), _setRotatedDir row order
 // Havok swept-transform lerp (calcTransAtT-style): slerp-ish lerp of rotation0/1 via a normalized half quaternion,
 // setRotation, interpolated center of mass minus the rotated local center (tail = calcTransAtT1 in 00b40da0).
@@ -8,13 +9,13 @@ struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
   __forceinline hkReal& operator()(int i) { return (&x)[i]; }
   __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = b.z + a.z; w = a.w + b.w; }
   __forceinline void sub4(const hkVector4& a) { x = x - a.x; y = y - a.y; z = z - a.z; w = w - a.w; }
   __forceinline void mul4(hkReal s) { x = x * s; y = y * s; z = z * s; w = w * s; }
   __forceinline hkReal lengthSquared4() const { return x * x + y * y + z * z + w * w; }
   __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) {
     hkReal s = 1.0f - t;
-    x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a.z + t * b.z; w = s * a.w + t * b.w;
+    x = t * b.x + s * a.x; y = t * b.y + s * a.y; z = t * b.z + s * a.z; w = t * b.w + s * a.w;
   }
   __forceinline void _setRotatedDir(const hkMatrix3& r, const hkVector4& v);
 };

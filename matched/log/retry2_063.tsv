@@ -1,0 +1,3 @@
+00af3030	1.1	0	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	NOFILE -> 1.1% (v1_hk 1.1%, v2_gs 1.1%, v3_rtm 1.1%)
+00ae5120	11.3	0	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	NOFILE -> 11.3% (v1_hk 11.3%, v2_gs 8.8%, v3_rtm 11.3%)
+006ecdd0	9.0	0	3	/O2 /Gy /arch:SSE2	NOFILE -> 9.0% (v1_sse2 9.0%, v2_ob2 9.0%, v3_rtm 8.0%)

@@ -1,0 +1,3 @@
+008d0630	55.6	0	3	/O2 /Gy /EHsc /arch:SSE2	tied main (v1 55.6%, v2 23.3%, v3 20.9%); omitted
+009a9950	100.0	1	4	1310 /O2 /Gy	MATCH (v1 55.2%, v2_bar 31.0%, v3_sp1 31.0%, v4_bar2 100.0%)
+00b40f60	55.1	0	3	RTM /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	improved 54.8% -> 55.1% (v1_rtm 54.8%, v2_rtm 55.1%, v3_ob2 55.1%)
