@@ -1,34 +1,21 @@
-// STATUS: 18.0% body structure guessed from Ghidra; EH throw block and the 0x48 frame and the successor-swap path still differ
-// std::out_of_range::ctor_dtor (Ghidra label). Tree node erase with red-black rebalance, after an
-// end-iterator check that throws out_of_range("invalid map/set<T> iterator").
-// FLAGS: /O2 /Gy /EHsc
-
-struct StrObj {
-  char pad_0[0x1c];
-  StrObj(const char*);
-  ~StrObj();
-};
-
+// FLAGS: /O2 /Gy /EHsc /MD
+#include <stdexcept>
+#include <string>
 struct Node {
-  Node* left;      // +0x00
-  Node* parent;    // +0x04
-  Node* right;     // +0x08
+  Node* left;
+  Node* parent;
+  Node* right;
   char pad_c[0x10];
-  void* f1c;       // +0x1c
-  int f20;         // +0x20
-  int f24;         // +0x24
-  char color;      // +0x28
-  char isnil;      // +0x29
-};
-
-struct OutOfRange {
-  OutOfRange(const char*);
-  virtual ~OutOfRange();
+  void* f1c;
+  int f20;
+  int f24;
+  char color;
+  char isnil;
 };
 
 struct Iter {
   Node* ptr;
-  Node* Deref();
+  void Increment();
 };
 
 Node* __cdecl Tree_FindMinNode(Node* n);
@@ -37,6 +24,8 @@ void __cdecl List_MoveNode2(Node* n);
 void __cdecl RbTree_RotateNodeC(Node* n);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* DAT_011e86d8;
+
+
 
 struct Tree {
   char pad_0[4];
@@ -47,120 +36,135 @@ struct Tree {
 
 // FUNCTION: 00bc1790
 void Tree::Erase(Node** result, Iter it) {
-  Node* z;
-  Node* piVar6;
-  Node* piVar5;
-  Node* piVar3;
-  Node* piVar5b;
-  Node* headn;
-  if (it.ptr->isnil != 0) {
-    OutOfRange e("invalid map/set<T> iterator");
-    throw e;
+  if (it.ptr->isnil) {
+    throw std::out_of_range("invalid map/set<T> iterator");
   }
-  z = it.Deref();
-  piVar6 = z->left;
-  if (piVar6->isnil == 0) {
-    if (z->right->isnil == 0) {
-      piVar6 = z->right;
+  Node* _Erasednode = it.ptr;
+  it.Increment();
+  Node* _Pnode = _Erasednode;
+  Node* _Fixnode;
+  Node* _Fixnodeparent;
+  if (_Pnode->left->isnil) {
+    _Fixnode = _Pnode->right;
+  } else if (_Pnode->right->isnil) {
+    _Fixnode = _Pnode->left;
+  } else {
+    _Pnode = it.ptr;
+    _Fixnode = _Pnode->right;
+  }
+  if (_Pnode == _Erasednode) {
+    _Fixnodeparent = _Erasednode->parent;
+    if (!_Fixnode->isnil) {
+      _Fixnode->parent = _Fixnodeparent;
+    }
+    if (head->parent == _Erasednode) {
+      head->parent = _Fixnode;
+    } else if (_Fixnodeparent->left == _Erasednode) {
+      _Fixnodeparent->left = _Fixnode;
+    } else {
+      _Fixnodeparent->right = _Fixnode;
+    }
+    if (head->left == _Erasednode) {
+      if (_Fixnode->isnil) head->left = _Fixnodeparent;
+      else head->left = Tree_FindMinNode(_Fixnode);
+    }
+    if (head->right == _Erasednode) {
+      if (_Fixnode->isnil) head->right = _Fixnodeparent;
+      else head->right = List_FindNextFlagged(_Fixnode);
     }
   } else {
-    piVar6 = z->right;
-  }
-  piVar5 = z->parent;
-  if (piVar6->isnil == 0) {
-    piVar6->parent = piVar5;
-  }
-  headn = head;
-  if (headn->parent == z) {
-    headn->parent = piVar6;
-  } else if (piVar5->left == z) {
-    piVar5->left = piVar6;
-  } else {
-    piVar5->right = piVar6;
-  }
-  if (headn->left == z) {
-    if (piVar6->isnil == 0) {
-      piVar3 = Tree_FindMinNode(piVar6);
+    _Erasednode->left->parent = _Pnode;
+    _Pnode->left = _Erasednode->left;
+    if (_Pnode == _Erasednode->right) {
+      _Fixnodeparent = _Pnode;
     } else {
-      piVar3 = piVar5;
+      _Fixnodeparent = _Pnode->parent;
+      if (!_Fixnode->isnil) {
+        _Fixnode->parent = _Fixnodeparent;
+      }
+      _Fixnodeparent->left = _Fixnode;
+      _Pnode->right = _Erasednode->right;
+      _Erasednode->right->parent = _Pnode;
     }
-    headn->left = piVar3;
-  }
-  if (headn->right == z) {
-    if (piVar6->isnil == 0) {
-      headn->right = (Node*)List_FindNextFlagged(piVar6);
+    if (head->parent == _Erasednode) {
+      head->parent = _Pnode;
+    } else if (_Erasednode->parent->left == _Erasednode) {
+      _Erasednode->parent->left = _Pnode;
     } else {
-      headn->right = piVar5;
+      _Erasednode->parent->right = _Pnode;
     }
+    _Pnode->parent = _Erasednode->parent;
+    char tmp = _Pnode->color;
+    _Pnode->color = _Erasednode->color;
+    _Erasednode->color = tmp;
   }
-  if (z->color == 1) {
-    if (piVar6 != headn->parent) {
-      do {
-        piVar3 = piVar5;
-        if (piVar6->color != 1) break;
-        piVar5 = piVar3->left;
-        if (piVar6 == piVar5) {
-          piVar5 = piVar3->right;
-          if (piVar5->color == 0) {
-            piVar5->color = 1;
-            piVar3->color = 0;
-            List_MoveNode2(piVar3);
-            piVar5 = piVar3->right;
-          }
-          if (piVar5->isnil == 0) {
-            if (piVar5->left->color == 1 && piVar5->right->color == 1) goto LAB_nil;
-            if (piVar5->right->color == 1) {
-              piVar5->left->color = 1;
-              piVar5->color = 0;
-              RbTree_RotateNodeC(piVar5);
-              piVar5 = piVar3->right;
-            }
-            piVar5->color = piVar3->color;
-            piVar3->color = 1;
-            piVar5->right->color = 1;
-            List_MoveNode2(piVar3);
-            break;
-          }
-        } else {
-          if (piVar5->color == 0) {
-            piVar5->color = 1;
-            piVar3->color = 0;
-            RbTree_RotateNodeC(piVar3);
-            piVar5 = piVar3->left;
-          }
-          if (piVar5->isnil == 0) {
-            if (piVar5->right->color != 1 || piVar5->left->color != 1) {
-              if (piVar5->left->color == 1) {
-                piVar5->right->color = 1;
-                piVar5->color = 0;
-                List_MoveNode2(piVar5);
-                piVar5 = piVar3->left;
-              }
-              piVar5->color = piVar3->color;
-              piVar3->color = 1;
-              piVar5->left->color = 1;
-              RbTree_RotateNodeC(piVar3);
-              break;
-            }
-LAB_nil:
-            piVar5->color = 0;
-          }
+  if (_Erasednode->color == 1) {
+    for (; _Fixnode != head->parent && _Fixnode->color == 1; _Fixnodeparent = _Fixnode->parent) {
+      if (_Fixnode == _Fixnodeparent->left) {
+        _Pnode = _Fixnodeparent->right;
+        if (_Pnode->color == 0) {
+          _Pnode->color = 1;
+          _Fixnodeparent->color = 0;
+          List_MoveNode2(_Fixnodeparent);
+          _Pnode = _Fixnodeparent->right;
         }
-        piVar5 = piVar3->parent;
-        piVar6 = piVar3;
-      } while (piVar3 != head->parent);
+        if (_Pnode->isnil) {
+          _Fixnode = _Fixnodeparent;
+        } else if (_Pnode->left->color == 1 && _Pnode->right->color == 1) {
+          _Pnode->color = 0;
+          _Fixnode = _Fixnodeparent;
+        } else {
+          if (_Pnode->right->color == 1) {
+            _Pnode->left->color = 1;
+            _Pnode->color = 0;
+            RbTree_RotateNodeC(_Pnode);
+            _Pnode = _Fixnodeparent->right;
+          }
+          _Pnode->color = _Fixnodeparent->color;
+          _Fixnodeparent->color = 1;
+          _Pnode->right->color = 1;
+          List_MoveNode2(_Fixnodeparent);
+          break;
+        }
+      } else {
+        _Pnode = _Fixnodeparent->left;
+        if (_Pnode->color == 0) {
+          _Pnode->color = 1;
+          _Fixnodeparent->color = 0;
+          RbTree_RotateNodeC(_Fixnodeparent);
+          _Pnode = _Fixnodeparent->left;
+        }
+        if (_Pnode->isnil) {
+          _Fixnode = _Fixnodeparent;
+        } else if (_Pnode->right->color == 1 && _Pnode->left->color == 1) {
+          _Pnode->color = 0;
+          _Fixnode = _Fixnodeparent;
+        } else {
+          if (_Pnode->left->color == 1) {
+            _Pnode->right->color = 1;
+            _Pnode->color = 0;
+            List_MoveNode2(_Pnode);
+            _Pnode = _Fixnodeparent->left;
+          }
+          _Pnode->color = _Fixnodeparent->color;
+          _Fixnodeparent->color = 1;
+          _Pnode->left->color = 1;
+          RbTree_RotateNodeC(_Fixnodeparent);
+          break;
+        }
+      }
     }
-    piVar6->color = 1;
+    _Fixnode->color = 1;
   }
-  if (z->f1c != 0) {
-    Mem_FreeOrRelease(z->f1c, DAT_011e86d8);
+  if (_Erasednode->f1c != 0) {
+    Mem_FreeOrRelease(_Erasednode->f1c, DAT_011e86d8);
   }
-  z->f1c = 0;
-  z->f20 = 0;
-  z->f24 = 0;
-  Mem_FreeOrRelease(z, DAT_011e86d8);
-  if (size != 0) {
-    size = size - 1;
+  _Erasednode->f1c = 0;
+  _Erasednode->f20 = 0;
+  _Erasednode->f24 = 0;
+  Mem_FreeOrRelease(_Erasednode, DAT_011e86d8);
+  if (size > 0) {
+    --size;
   }
   *result = it.ptr;
 }
