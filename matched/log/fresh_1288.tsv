@@ -1,0 +1,3 @@
+00ac3a30	MATCH	100.0%	26.7% -> 100.0% CRT x87 ST(0) math intrinsic sinf(a * b) emits exact 30/30B
+00acaff0	MATCH	100.0%	26.7% -> 100.0% twin of 00ac3a30, sinf(a * b) emits exact 30/30B
+0058e6b0	PARTIAL	26.5%	unchanged (RTM 26.5%)

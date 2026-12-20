@@ -1,0 +1,3 @@
+00923100	PARTIAL	78.1%	unchanged after 2 variants (not, no_e); esi/edi swap of this vs resolved obj
+00951b30	PARTIAL	78.1%	unchanged after 4 variants (plain, rev, tmp, int); register rotation of edx/ecx/eax
+008d5740	PARTIAL	77.9%	unchanged; prior notes already tried ~55 variants
