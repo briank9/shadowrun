@@ -1,0 +1,3 @@
+00a4df30	100.0	2	1	/O2 /Gy	MATCH: swapped (y, x, n) params and moved return 0 outside loop body
+0046a800	80.4	0	1	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged vs main; already at single heap-reg diff
+00638000	80.3	2	1	/O2 /Gy /EHsc /arch:SSE2	unchanged vs main; Cell ctor (19.5%) and Cell::Init helper (67.1%) lower

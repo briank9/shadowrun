@@ -1,0 +1,3 @@
+007dfec0	75.9	1	1	/O2 /Gy /EHsc /arch:SSE2	unchanged vs main; removing dead f114(0.0f) init dropped to 25.9%
+00a50140	75.9	2	1	/O2 /Gy	unchanged vs main; if-type (10.0%) and switch (17.1%) lower
+00b8a5b2	75.9	1	1	/O1 /Oy- /Gy	unchanged vs main; inline hr assignment dropped to 39.9%
