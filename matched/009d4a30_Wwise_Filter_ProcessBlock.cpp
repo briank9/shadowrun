@@ -1,7 +1,7 @@
-// STATUS: 41.9%
+// STATUS: 44.1%
 // FUNCTION: 0x009d4a30
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE
+// FLAGS: /O2 /Gy /G7 /arch:SSE
 
 struct AkAudioBuffer {
     float* pData;

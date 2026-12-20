@@ -1,0 +1,3 @@
+00b65430	PARTIAL	23.5%	NOFILE->23.5% (531B): Havok factory switch(type) 2/7 + ErrStream fallback (3 versions tested: a/b/c)
+00a10960	PARTIAL	50.1%	NOFILE->50.1% (539B): Wwise cl 13.10 pink noise Execute (3 versions tested: a/b/c)
+005446d0	PARTIAL	23.6%	NOFILE->23.6% (552B): SSE2 sphere-vs-frustum 5-plane + matrix length test (3 versions tested: a/b/c)
