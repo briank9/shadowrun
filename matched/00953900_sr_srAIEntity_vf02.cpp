@@ -42,7 +42,7 @@ __forceinline void* Resolve(Entry* p, const unsigned& handle) {
     unsigned __int64 check = e.tag;
     unsigned __int64 value = key;
     if (check == value)
-        return e.obj;
+        return ((Entry&)e).obj;
     return 0;
 }
 
