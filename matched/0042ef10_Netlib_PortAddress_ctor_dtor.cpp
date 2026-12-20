@@ -1,4 +1,5 @@
-// STATUS: 10.8% name now zeroed before vptr (non-polymorphic Name base); original zeroes the byte via xor edx,edx / mov dl and loads arg a first
+// FLAGS: /O1 /Gy
+// FUNCTION: 0042ef10 ??0PortAddress@Netlib@@QAE@III@Z
 struct Name {
     char s[0x40];
     Name() { s[0] = 0; }
@@ -14,7 +15,4 @@ struct PortAddress : Name {
     PortAddress(unsigned a, unsigned b, unsigned c);
 };
 }
-// FUNCTION: 0042ef10 ??0PortAddress@Netlib@@QAE@III@Z
-Netlib::PortAddress::PortAddress(unsigned a, unsigned b, unsigned c) : addr(a, b, c)
-{
-}
+Netlib::PortAddress::PortAddress(unsigned a, unsigned b, unsigned c) : addr(a, b, c) {}

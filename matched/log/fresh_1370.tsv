@@ -1,0 +1,3 @@
+00af2980	PARTIAL 10.9%	kept on main (1207B Havok hkCapsuleTriangleAgent3::process)
+0042ef10	PARTIAL 16.2%	10.8% -> 16.2% with // FLAGS: /O1 /Gy; tested 8 variants (Addr/Name/Dummy order, RTM)
+004b17a0	PARTIAL 10.7%	kept on main (723B AnimStateEngine::vf21)

@@ -1,0 +1,3 @@
+00c1d790	PARTIAL 55.9%	kept on main (1220B Havok Collide_TestSegmentSphere)
+00494190	PARTIAL 55.7%	kept on main (439B std::bad_alloc ctor_dtor)
+004d12f0	PARTIAL 55.7%	kept on main; tested 6 loop/Quad operator= variants (max 55.7%)
