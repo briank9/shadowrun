@@ -1,22 +1,22 @@
 # Matching progress
 
-_Updated 2026-12-19 22:40 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-19 22:48 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 66,977 | 71,469 | `███████████████████░` 93.71% |
-| **Code bytes** | 5,236,169 | 8,337,827 | `█████████████░░░░░░░` 62.80% |
-| Close (90-99.9%) | 636 | | |
+| **Functions** | 66,979 | 71,469 | `███████████████████░` 93.72% |
+| **Code bytes** | 5,238,546 | 8,337,827 | `█████████████░░░░░░░` 62.83% |
+| Close (90-99.9%) | 638 | | |
 
 ## Over time
 
-![history](history.svg?v=66977)
+![history](history.svg?v=66979)
 
-Recent pace: **94 functions/hour** (at this pace the remaining 4,492 would take ~2 days).
+Recent pace: **93 functions/hour** (at this pace the remaining 4,490 would take ~2 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=66977)
+![by function size](sizes.svg?v=66979)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
@@ -24,12 +24,12 @@ Recent pace: **94 functions/hour** (at this pace the remaining 4,492 would take 
 | 16-63 | 27,584 | 28,155 | `███████████████` 98.0% |
 | 64-127 | 9,033 | 9,991 | `██████████████░` 90.4% |
 | 128-511 | 7,514 | 9,061 | `████████████░░░` 82.9% |
-| 512-2047 | 1,476 | 2,480 | `█████████░░░░░░` 59.5% |
+| 512-2047 | 1,478 | 2,480 | `█████████░░░░░░` 59.6% |
 | 2048+ | 71 | 389 | `███░░░░░░░░░░░░` 18.3% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=66977)
+![top contributors](top_contributors.svg?v=66979)
 
 
 ## By game area (largest 25, by name prefix)
@@ -64,13 +64,13 @@ Recent pace: **94 functions/hour** (at this pace the remaining 4,492 would take 
 
 ## Who is working on what
 
-_As of 2026-12-20 03:41 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
+_As of 2026-12-20 03:49 UTC (updated with every claim, renew and batch commit; a claim expires 48 h after its last renew)._
 
 | who | working on now | batches finished |
 |---|---|---:|
 | briank10 | 28: fresh_0694, fresh_0695, fresh_0696, fresh_0863, fresh_0873, fresh_0888, fresh_0905, fresh_0928, fresh_0964, fresh_0984, fresh_1070, fresh_1259 ... | 4,545 |
 | Steve | 31: havok_001, havok_002, havok_009, havok_010, havok_011, havok_012, havok_021, unlisted_8196, unlisted_8197, unlisted_8198, unlisted_8199, unlisted_8200 ... | 71 |
-| FiveDollarBagel | 15: retry2_1008, retry2_1010, retry2_1011, retry2_1012, retry2_1016, retry2_1018, retry2_1020, retry2_1031, retry2_1033, retry2_968, retry2_971, retry2_973 ... | 30 |
+| FiveDollarBagel | 10: retry2_1008, retry2_1010, retry2_1011, retry2_1012, retry2_1016, retry2_1018, retry2_1020, retry2_1031, retry2_1033, retry2_971 | 35 |
 | BumJamas2 | 5: far_013, far_172, far_173, far_174, near2_104 | 20 |
 | briank9 | 2: far_384, far_385 | 19 |
 

@@ -31188,7 +31188,7 @@ matched/007794a0_Scene_SetActiveNodeList.cpp	2eb168898c3f	007794a0	Scene_SetActi
 matched/00779620_std_bad_alloc_ctor_dtor.cpp	0770d2057dcb	00779620	std::bad_alloc::ctor_dtor	100.0	334
 matched/00779770_sr_srAI_vf01.cpp	e8f173e12a11	00779770	sr::srAI::vf01	100.0	1407
 matched/00779cf0_sr_srAI_vf9B.cpp	c3b1b04bc9c3	00779cf0	sr::srAI::vf9B	29.4	3050
-matched/0077a8e0_sr_srAI_vf9C.cpp	37a612a4a05e	0077a8e0	sr::srAI::vf9C	57.1	1230
+matched/0077a8e0_sr_srAI_vf9C.cpp	a9ae9e9429dd	0077a8e0	sr::srAI::vf9C	100.0	1230
 matched/0077adb0_Class_CollectMatchingLinks.cpp	6fc20f0577fe	0077adb0	Class_CollectMatchingLinks	100.0	702
 matched/0077b070_Connect_SendMessageOpts.cpp	2848d7f093eb	0077b070	Connect_SendMessageOpts	100.0	1639
 matched/0077b6e0_FUN_0077b6e0.cpp	5e22c746025b	0077b6e0	FUN_0077b6e0	100.0	236
@@ -33169,7 +33169,7 @@ matched/007b90a0_FUN_007b90a0.cpp	07361590c966	007b90a0	FUN_007b90a0	95.7	277
 matched/007b91c0_sr_Biped_vf01.cpp	9e8461f361e4	007b91c0	sr::Biped::vf01	100.0	1544
 matched/007b97d0_sr_Biped_vf2C.cpp	90a04c8bf0b7	007b97d0	sr::Biped::vf2C	29.8	4968
 matched/007bab40_sr_Biped_vf15.cpp	256a1f57b504	007bab40	sr::Biped::vf15	100.0	359
-matched/007bacb0_sr_Biped_vf75.cpp	de7cc14b95e7	007bacb0	sr::Biped::vf75	62.0	1325
+matched/007bacb0_sr_Biped_vf75.cpp	52061d320fc3	007bacb0	sr::Biped::vf75	90.0	1325
 matched/007bb1e0_sr_Biped_vfBF.cpp	89e8a9291a9b	007bb1e0	sr::Biped::vfBF	98.1	1333
 matched/007bb720_FUN_007bb720.cpp	a30396b70d3c	007bb720	FUN_007bb720	100.0	286
 matched/007bb840_FUN_007bb840.cpp	fb0337701fa3	007bb840	FUN_007bb840	100.0	50
@@ -51119,7 +51119,7 @@ matched/00a41ba0_Havok_FUN_00a41ba0.cpp	c12a4c56d4d8	00a41ba0	Havok_FUN_00a41ba0
 matched/00a41bb0_Havok_FUN_00a41bb0.cpp	b5f19700624d	00a41bb0	Havok_FUN_00a41bb0	87.7	65
 matched/00a41c00_hkDefaultAnimatedReferenceFrame__vf02.cpp	7cd781c7e2df	00a41c00	hkDefaultAnimatedReferenceFrame::vf02	7.4	352
 matched/00a41d60_Havok_hk_00a41d60.cpp	6a6126b368d3	00a41d60	Havok::hk_00a41d60	23.9	627
-matched/00a41fe0_hkDefaultAnimatedReferenceFrame_ctor.cpp	db3e2544b222	00a41fe0	hkDefaultAnimatedReferenceFrame::ctor_dtor	0.9	1147
+matched/00a41fe0_hkDefaultAnimatedReferenceFrame_ctor.cpp	9abced302c04	00a41fe0	hkDefaultAnimatedReferenceFrame::ctor_dtor	100.0	1147
 matched/00a42460_Havok_FUN_00a42460.cpp	4fbb0fae07f5	00a42460	Havok_FUN_00a42460	33.3	60
 matched/00a424a0_hkDefaultAnimatedReferenceFrame_vf03.cpp	4c025f8d77ab	00a424a0	hkDefaultAnimatedReferenceFrame::vf03	12.8	2397
 matched/00a42e00_Havok_FUN_00a42e00.cpp	c81fe4480092	00a42e00	Havok_FUN_00a42e00	100.0	6
@@ -52997,7 +52997,7 @@ matched/00a78160_hkSymmetricAgentLinearCast_hkMultiSphereTriangleAgent__vf02.cpp
 matched/00a781a0_hkSymmetricAgentFlipBodyCollector_ctor_dtor.cpp	a97119c79cc4	00a781a0	hkSymmetricAgentFlipBodyCollector::ctor_dtor	100.0	52
 matched/00a781e0_hkSymmetricAgentLinearCast_hkMultiSphereTriangleAgent__vf00.cpp	454aab362254	00a781e0	hkSymmetricAgentLinearCast<hkMultiSphereTriangleAgent>::vf00	100.0	49
 matched/00a78220_Havok_FUN_00a78220.cpp	77e4257ea8f2	00a78220	Havok_FUN_00a78220	100.0	4
-matched/00a78230_hkMultiSphereTriangleAgent_vf05.cpp	a4c27e405985	00a78230	hkMultiSphereTriangleAgent::vf05	0.3	1122
+matched/00a78230_hkMultiSphereTriangleAgent_vf05.cpp	b36db241fa2f	00a78230	hkMultiSphereTriangleAgent::vf05	46.6	1122
 matched/00a786a0_hkSymmetricAgentLinearCast_hkMultiSphereTriangleAgent__vf03.cpp	3bbbbdc863aa	00a786a0	hkSymmetricAgentLinearCast<hkMultiSphereTriangleAgent>::vf03	100.0	59
 matched/00a786e0_hkSymmetricAgentFlipCollector_ctor_dtor.cpp	ac780312689a	00a786e0	hkSymmetricAgentFlipCollector::ctor_dtor	100.0	57
 matched/00a78720_hkSymmetricAgentLinearCast_hkMultiSphereTriangleAgent_vf05.cpp	adfebd3348f3	00a78720	hkSymmetricAgentLinearCast<hkMultiSphereTriangleAgent>::vf05	48.4	356
@@ -53053,7 +53053,7 @@ matched/00a7c2c0_Havok_FUN_00a7c2c0.cpp	d5ab5f30690c	00a7c2c0	Havok_FUN_00a7c2c0
 matched/00a7c300_Havok_hk_00a7c300.cpp	4784ef150a33	00a7c300	Havok::hk_00a7c300	21.1	529
 matched/00a7c520_hkSphereBoxAgent_vf02.cpp	279b466282a9	00a7c520	hkSphereBoxAgent::vf02	100.0	31
 matched/00a7c540_hkSphereBoxAgent_vf05.cpp	e7e8f125c713	00a7c540	hkSphereBoxAgent::vf05	0.6	1180
-matched/00a7c9e0_hkSphereBoxAgent_vf03.cpp	6b8affde2ecb	00a7c9e0	hkSphereBoxAgent::vf03	1.6	1136
+matched/00a7c9e0_hkSphereBoxAgent_vf03.cpp	12b6e6392b08	00a7c9e0	hkSphereBoxAgent::vf03	99.1	1136
 matched/00a7ce50_Havok_hk_00a7ce50.cpp	f9881b66d296	00a7ce50	Havok::hk_00a7ce50	1.7	1128
 matched/00a7d2c0_Havok_RegisterAgentCollectors.cpp	6db063e16379	00a7d2c0	Havok_RegisterAgentCollectors	100.0	129
 matched/00a7d350_Havok_FUN_00a7d350.cpp	e979c90ddbd4	00a7d350	Havok_FUN_00a7d350	100.0	30
