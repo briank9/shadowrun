@@ -1,0 +1,1 @@
+00765180	95.9	1816	yes	/O2 /Gy /EHsc /arch:SSE2	kept main 95.9%; tested 3 variants (v1 Count() before list 95.9%, v2 non-forceinline AttachItem 11.3%, v3 volatile it 21.3%)
