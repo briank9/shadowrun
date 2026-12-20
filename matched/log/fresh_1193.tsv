@@ -1,0 +1,3 @@
+00bbba80	UNCHANGED	46.6%	existing 46.6% partial left unchanged
+00b742a9	MATCH	100.0%	/O1 /Gy + f40 store before flags |= 2 (46.5% -> 100.0% MATCH)
+00a87570	IMPROVED	87.0%	non-polymorphic Base87 puts f8 and w6 before derived vptr (46.4% -> 87.0%, 69/69B)
