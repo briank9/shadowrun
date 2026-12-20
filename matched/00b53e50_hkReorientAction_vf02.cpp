@@ -1,27 +1,163 @@
-// FUNCTION: 00b53e50
-// NAME: hkReorientAction::vf02
-// SIZE: 1758
-// COMPILER: RTM
+// STATUS: 99.1% 1758 bytes. Two x87 products load operands in reverse order in the second rotation.
 // FLAGS: /O2 /Gy
+#include <math.h>
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 {
+  hkReal v[4];
+  hkReal& operator()(int i) { return v[i]; }
+  const hkReal& operator()(int i) const { return v[i]; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) {
+    v[0] = a(0) + b(0);
+    v[1] = a(1) + b(1);
+    v[2] = a(2) + b(2);
+    v[3] = a(3) + b(3);
+  }
+  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) {
+    v[0] = a.v[0] * b.v[0];
+    v[1] = a.v[1] * b.v[1];
+    v[2] = a(2) * b(2);
+    v[3] = a(3) * b(3);
+  }
+  __forceinline void addMul4(hkReal r, const hkVector4& a) {
+    v[0] += r * a(0);
+    v[1] += r * a(1);
+    v[2] += r * a(2);
+    v[3] += r * a(3);
+  }
+  __forceinline hkReal dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
+  __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+    const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
+    const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
+    const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
+    v[0] = nx; v[1] = ny; v[2] = nz; v[3] = 0.0f;
+  }
+  __forceinline void setRotatedDir(const struct hkQuaternion& q, const hkVector4& d);
+  __forceinline void sub4(const hkVector4& a) {
+    for (int i = 0; i < 4; ++i) v[i] -= a(i);
+  }
+  __forceinline void setMul4(hkReal s, const hkVector4& a) {
+    for (int i = 0; i < 4; ++i) v[i] = s * a(i);
+  }
+  __forceinline hkReal lengthInverse3() const {
+    hkReal r = dot3(*this);
+    hkReal inv;
+    if (r != 0.0f) inv = 1.0f / (hkReal)::sqrt(r);
+    else inv = 0.0f;
+    return inv;
+  }
+  __forceinline void normalize3() {
+    hkReal s = lengthInverse3();
+    for (int i = 0; i < 4; ++i) v[i] *= s;
+  }
+  __forceinline void projectOntoPlane(const hkVector4& axis) {
+    addMul4(-dot3(axis), axis);
+  }
+  __forceinline int getMajorAxis() const {
+    hkVector4 tmp;
+    for (int i = 0; i < 4; ++i) tmp(i) = fabsf(v[i]);
+    return tmp(0) < tmp(1) ? (tmp(1) < tmp(2) ? 2 : 1) : (tmp(0) < tmp(2) ? 2 : 0);
+  }
+};
+struct hkQuaternion { hkVector4 m_vec; const hkVector4& getImag() const { return m_vec; } };
+extern const hkVector4 hkQuadRealMinusHalf;
 
-struct hkReorientAction {
-    char pad_00[0x18];
-    float* m_body;
-    char pad_1c[0x14];
-    float m_rotationAxis[4];
-    virtual void vf02(int param_1);
+__forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVector4& direction)
+{
+  hkVector4 minusHalf = hkQuadRealMinusHalf;  // 00feafd0
+  const hkReal qreal = quat.m_vec(3);
+  hkVector4 q2minus1;
+  q2minus1(0) = qreal * qreal + minusHalf(0);
+  q2minus1(1) = qreal * qreal + minusHalf(1);
+  q2minus1(2) = qreal * qreal + minusHalf(2);
+  q2minus1(3) = qreal * qreal + minusHalf(3);
+  hkVector4 ret;
+  ret.setMul4(q2minus1, direction);
+  const hkVector4& imag = quat.getImag();
+  const hkReal imagDotDir = imag.dot3(direction);
+  ret(0) = imagDotDir * imag(0) + ret(0);
+  ret(1) = imagDotDir * imag(1) + ret(1);
+  ret(2) = imagDotDir * imag(2) + ret(2);
+  ret(3) = imagDotDir * imag(3) + ret(3);
+  hkVector4 imagCrossDir;
+  imagCrossDir.setCross(imag, direction);
+  ret.addMul4(qreal, imagCrossDir);
+  setAdd4(ret, ret);
+}
+
+namespace hkMath {
+  __forceinline hkReal acos(hkReal r) {
+    if (fabsf(r) >= 1.0f) { r = r > 0.0f ? 0.0f : 3.1415927f; return r; }
+    return (hkReal)::acos(r);
+  }
+  __forceinline int signBit(hkReal r) { return r < 0.0f ? 8 : 0; }
+}
+
+struct hkStepInfo {
+  hkReal m_startTime, m_endTime, m_deltaTime, m_invDeltaTime;
 };
 
-void hkReorientAction::vf02(int param_1) {
-    (void)param_1;
-    float* b = m_body;
-    float w = b[0x12c / 4];
-    float ww = w * w;
-    float qx = b[0x120 / 4], qy = b[0x124 / 4], qz = b[0x128 / 4];
-    float ax = m_rotationAxis[0], ay = m_rotationAxis[1], az = m_rotationAxis[2];
-    float dot = qz * az + qy * ay + ax * qx;
-    float rx = ((qy * az - qz * ay) * w + dot * qx + ax * (ww - 0.5f)) * 2.0f;
-    float ry = ((ax * qz - az * qx) * w + qy * dot + (ww - 0.5f) * ay) * 2.0f;
-    float rz = (w * (ay * qx - ax * qy) + dot * qz + (ww - 0.5f) * az) * 2.0f;
-    (void)rx; (void)ry; (void)rz;
+struct hkMotion {
+  virtual void vf00(); virtual void vf01(); virtual void vf02();
+  virtual void vf03(); virtual void vf04(); virtual void vf05();
+  virtual void vf06(); virtual void vf07(); virtual void vf08();
+  virtual void vf09(); virtual void vf0A(); virtual void vf0B();
+  virtual void vf0C(); virtual void vf0D(); virtual void vf0E();
+  virtual void vf0F(); virtual void vf10(); virtual void vf11();
+  virtual void vf12();
+  virtual void applyAngularImpulse(const hkVector4& impulse);  // +0x4c
+  char pad10[0x80 - 0x10];
+  hkQuaternion m_rotation;     // body +0x120
+  char pad90[0xf0 - 0x90];
+  hkVector4 m_angularVelocity; // body +0x190
+};
+
+struct hkRigidBody {
+  char pad0[0xa0];
+  hkMotion m_motion;
+  void activate();  // 00ac27d0
+  __forceinline void applyAngularImpulse(const hkVector4& impulse) {
+    activate();
+    m_motion.applyAngularImpulse(impulse);
+  }
+};
+
+struct hkReorientAction {
+  char pad0[0x18];
+  hkRigidBody* m_entity;
+  hkVector4 m_rotationAxis;
+  hkVector4 m_upAxis;
+  hkReal m_strength;
+  hkReal m_damping;
+  void vf02(const hkStepInfo& step);
+};
+
+// FUNCTION: 00b53e50
+void hkReorientAction::vf02(const hkStepInfo& step)
+{
+  hkRigidBody* body = m_entity;
+
+  hkVector4 up, axis;
+  up.setRotatedDir(body->m_motion.m_rotation, m_upAxis);
+  axis.setRotatedDir(body->m_motion.m_rotation, m_rotationAxis);
+
+  // Project the desired up direction onto the plane normal to the rotation axis.
+  hkVector4 projected;
+  for (int i = 0; i < 4; ++i) projected(i) = m_upAxis(i);
+  projected.projectOntoPlane(axis);
+  projected.normalize3();
+
+  hkReal angle = hkMath::acos(up.dot3(projected));
+  hkVector4 cross;
+  cross.setCross(up, projected);
+  // Compare each vector's dominant component to orient the correction.
+  hkReal crossComponent = cross(cross.getMajorAxis());
+  hkReal axisComponent = axis(axis.getMajorAxis());
+  if (hkMath::signBit(crossComponent) != hkMath::signBit(axisComponent))
+    angle = -angle;
+
+  hkVector4 damping, impulse;
+  damping.setMul4(m_damping * step.m_invDeltaTime, body->m_motion.m_angularVelocity);
+  impulse.setMul4(m_strength * angle * step.m_invDeltaTime, axis);
+  impulse.sub4(damping);
+  body->applyAngularImpulse(impulse);
 }
