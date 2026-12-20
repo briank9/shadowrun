@@ -1,0 +1,1 @@
+007cef10	72.9	5	1	/O2 /Gy /EHsc /arch:SSE2	Unchanged (3057 vs 3059B); 5 variants (RTM, netState int, PackJobTag hi temp, __forceinline Release/Count, local p in operator=) all <=72.9%
