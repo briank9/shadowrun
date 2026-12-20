@@ -1,0 +1,3 @@
+008e34c0	70.5	0	1	default	kept existing main partial (799B sr::VTV::vf75)
+00b9cbc9	70.5	0	1	default	kept existing main partial (481B XUI GetSourceText)
+00814550	70.4	20	1	default	kept existing main partial (tried polymorphic base, Mid814, volatile vptr)

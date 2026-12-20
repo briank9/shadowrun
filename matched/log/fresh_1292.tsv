@@ -1,0 +1,3 @@
+00a7ba20	25.9	0	1	default	kept existing main partial (800B Skin_ComputeBoneMatrices)
+00bebcd0	25.9	20	1	default	kept existing main partial (tried /O2 /Gy, Havok flags, /fp:fast, structs)
+00566d40	100.0	25	1	/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH: do-while loop without volatile avoids hoisting *text into ax
