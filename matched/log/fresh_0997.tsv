@@ -1,0 +1,3 @@
+0044f3b0	81.0	42	yes	/O2 /Gy /EHsc /arch:SSE2	kept main partial (81.0%)
+00489100	81.0	79	yes	/O2 /Gy /EHsc /arch:SSE2	kept main partial (81.0%); tested tag at +0 (17.1%) and hardcoded table addr (77.2%)
+00a904b0	81.0	617	yes	/O2 /Gy	kept main partial (81.0%)
