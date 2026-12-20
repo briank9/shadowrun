@@ -24036,7 +24036,7 @@ matched/00673490_Vec20_InsertRange.cpp	4eb23125dacd	00673490	Vec20_InsertRange	1
 matched/00673790_Vec20_GetIterAtPos.cpp	7262297ff703	00673790	Vec20_GetIterAtPos	100.0	101
 matched/00673800_Vec20_PushOrReserve.cpp	9642ee909bfe	00673800	Vec20_PushOrReserve	100.0	142
 matched/00673890_Vec20_PushPairCopy.cpp	02d16786e396	00673890	Vec20_PushPairCopy	100.0	61
-matched/006738d0_std_bad_alloc_ctor_dtor.cpp	1368d9ee860b	006738d0	std::bad_alloc::ctor_dtor	75.9	743
+matched/006738d0_std_bad_alloc_ctor_dtor.cpp	1b0a2013c58f	006738d0	std::bad_alloc::ctor_dtor	76.9	743
 matched/00673bc0_FUN_00673bc0.cpp	c91a5f9d9f6d	00673bc0	FUN_00673bc0	100.0	56
 matched/00673c00_FUN_00673c00.cpp	453e277461f5	00673c00	FUN_00673c00	100.0	3
 matched/00673c10_Shell_LaunchEhShell.cpp	a8ec492ade88	00673c10	Shell_LaunchEhShell	100.0	150
@@ -40258,7 +40258,7 @@ matched/008899f0_FUN_008899f0.cpp	5df9b9b06340	008899f0	FUN_008899f0	100.0	91
 matched/00889a50_Orbit_ComputeOffsetFromAngle.cpp	e2fbb284a55d	00889a50	Orbit_ComputeOffsetFromAngle	90.9	716
 matched/00889d20_Geom_ComputeEllipsePoint.cpp	f38cbfffb94d	00889d20	Geom_ComputeEllipsePoint	98.4	1128
 matched/0088a190_Handle_GetFloat0x4E0.cpp	7b30b9c5e636	0088a190	Handle_GetFloat0x4E0	100.0	83
-matched/0088a1f0_Calc_TransformAndTestCandidate.cpp	f346e251d8b5	0088a1f0	Calc_TransformAndTestCandidate	78.3	2289
+matched/0088a1f0_Calc_TransformAndTestCandidate.cpp	7851f0f4af19	0088a1f0	Calc_TransformAndTestCandidate	78.4	2289
 matched/0088aaf0_Mat_ComputeBlendedTransform.cpp	fa0970921509	0088aaf0	Mat_ComputeBlendedTransform	15.7	6499
 matched/0088c460_Obj_ComputeAimTransform.cpp	dea5b1afa0e8	0088c460	Obj_ComputeAimTransform	91.3	2119
 matched/0088ccb0_sr_Weapon_vf24.cpp	cfb664bb1d8f	0088ccb0	sr::Weapon::vf24	100.0	173

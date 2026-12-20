@@ -1,4 +1,4 @@
-// STATUS: 75.9%
+// STATUS: 76.9%
 // FLAGS: /O2 /Gy /EHsc /MD
 // Window_FitToMonitor (0x6738d0, mislabelled std::bad_alloc::ctor_dtor): lazily enumerates the monitors, restores /
 // shows the window as asked, then moves it fully onto the monitor it overlaps most.
@@ -51,7 +51,7 @@ __forceinline RECT Isect(const RECT& a, const RECT& b) {
   o.left = a.left < b.left ? b.left : a.left;
   o.top = a.top < b.top ? b.top : a.top;
   o.bottom = a.bottom > b.bottom ? b.bottom : a.bottom;
-  o.right = a.right > b.right ? b.right : a.right;
+  o.right = b.right < a.right ? b.right : a.right;
   if (o.left > o.right) o.left = o.right;
   if (o.top > o.bottom) o.top = o.bottom;
   return o;
@@ -91,9 +91,9 @@ void Window_FitToMonitor(HWND h, bool minimize, bool noMove, bool noShow, bool r
     }
   }
   MonVec* v = g_monitors;
-  int bestArea = 0;
   Mon* end = &*v->end();
   Mon* exact = end;
+  int bestArea = 0;
   Mon* best = end;
   Mon* begin = &*v->begin();
   Mon* it = begin;

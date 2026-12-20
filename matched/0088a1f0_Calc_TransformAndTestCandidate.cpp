@@ -1,4 +1,4 @@
-// STATUS: 78.3%
+// STATUS: 78.4%
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -173,7 +173,7 @@ void Calc::Calc_TransformAndTestCandidate(Arg* arg)
     r.r[0].z = l.r[0].x * m.r[0].z + l.r[0].y * m.r[1].z + l.r[0].z * m.r[2].z;
     r.r[1].z = l.r[1].x * m.r[0].z + l.r[1].y * m.r[1].z + l.r[1].z * m.r[2].z;
     r.r[2].z = l.r[2].x * m.r[0].z + l.r[2].y * m.r[1].z + l.r[2].z * m.r[2].z;
-    r.t.z = l.t.x * m.r[0].z + l.t.y * m.r[1].z + l.t.z * m.r[2].z + m.t.z;
+    r.t.z = l.t.x * m.r[0].z + (l.t.y * m.r[1].z + l.t.z * m.r[2].z) + m.t.z;
     t->SetMatrix(&r);
   }
 }
