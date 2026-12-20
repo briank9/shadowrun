@@ -1,9 +1,8 @@
-// STATUS: 6.7% partial
 // FUNCTION: 00a58030
-// FLAGS: /O2 /Gy /EHs-c-
+// FLAGS: /O2 /Ob2
 #include <math.h>
 
-struct A580_Vec4 {
+struct __declspec(align(16)) A580_Vec4 {
     float x, y, z, w;
 };
 
@@ -35,23 +34,49 @@ struct hkStorageSampledHeightFieldShape {
     void __thiscall vf08(A580_Input* in, A580_Vec4* out);
 };
 
+static inline int fastFloor(float x) {
+    float f = x + (float)196608.0;
+    return ((*(const int*)&f) >> 6) & 0xffff;
+}
+
 void __thiscall hkStorageSampledHeightFieldShape::vf08(A580_Input* in, A580_Vec4* out) {
     A580_Vec4* sp = in->spheres;
-    for (int i = in->count - 1; i >= 0; --i, ++sp, ++out) {
+    int n = in->count - 1;
+    if (n < 0) return;
+
+    do {
         out->x = 0.0f;
         out->y = 1.0f;
         out->z = 0.0f;
-        out->w = 3.402823e+38f;
-        float sy = m_invScaleY;
-        float py = sp->y;
-        int ix = ((int)((sp->x + m_offsetX) * m_invScaleX + 196608.0f) >> 6) & 0xffff;
-        int iz = ((int)((sp->z + m_offsetZ) * m_invScaleZ + 196608.0f) >> 6) & 0xffff;
+        out->w = 3.402823466e+38f;
+
+        A580_Vec4 scaled;
+        scaled.x = sp->x * m_invScaleX;
+        scaled.y = m_invScaleY * sp->y;
+        scaled.z = m_invScaleZ * sp->z;
+
+        int ix = fastFloor((sp->x + m_offsetX) * m_invScaleX);
+        int iz = fastFloor((m_offsetZ + sp->z) * m_invScaleZ);
+
         if (ix < m_xRes - 1 && iz < m_zRes - 1) {
-            float fx = sp->x * m_invScaleX - (float)ix;
-            float fz = sp->z * m_invScaleZ - (float)iz;
+            float fx = scaled.x - (float)ix;
+            float fz = scaled.z - (float)iz;
             int idx = iz * m_xRes + ix;
             float h, dx, dz;
-            if (!m_useFlip) {
+            if (m_useFlip) {
+                float h00 = m_data[idx];
+                float h11 = m_data[(iz + 1) * m_xRes + ix + 1];
+                if (fx <= fz) {
+                    float h01 = m_data[(iz + 1) * m_xRes + ix];
+                    dx = h11 - h01;
+                    dz = h01 - h00;
+                } else {
+                    float h10 = m_data[idx + 1];
+                    dx = h10 - h00;
+                    dz = h11 - h10;
+                }
+                h = dz * fz + h00 + dx * fx;
+            } else {
                 float h10 = m_data[idx + 1];
                 float h01 = m_data[(iz + 1) * m_xRes + ix];
                 if (fx + fz <= 1.0f) {
@@ -65,30 +90,24 @@ void __thiscall hkStorageSampledHeightFieldShape::vf08(A580_Input* in, A580_Vec4
                     dz = h11 - h10;
                     h = dz * fz + h10 + dx * (fx - 1.0f);
                 }
-            } else {
-                float h00 = m_data[idx];
-                float h11 = m_data[(iz + 1) * m_xRes + ix + 1];
-                if (fx <= fz) {
-                    float h01 = m_data[(iz + 1) * m_xRes + ix];
-                    dx = h11 - h01;
-                    dz = h01 - h00;
-                } else {
-                    float h10 = m_data[idx + 1];
-                    dx = h10 - h00;
-                    dz = h11 - h10;
-                }
-                h = dz * fz + h00 + dx * fx;
             }
-            out->x = -dx * m_invScaleX;
-            out->y = out->y * m_invScaleY;
-            out->z = -dz * m_invScaleZ;
-            out->w = out->w * m_invScaleW;
+            out->x = -dx;
+            out->z = -dz;
+            out->x = m_invScaleX * out->x;
+            out->y = m_invScaleY * out->y;
+            out->z = m_invScaleZ * out->z;
+            out->w = m_invScaleW * out->w;
             float lenSq = out->x * out->x + out->y * out->y + out->z * out->z;
-            float invLen = (lenSq == 0.0f) ? 0.0f : (1.0f / sqrtf(lenSq));
+            float invLen = (lenSq > 0.0f) ? (1.0f / sqrtf(lenSq)) : 0.0f;
             out->x *= invLen;
             out->y *= invLen;
             out->z *= invLen;
-            out->w = (sy * py - h) * m_scaleY - sp->w;
+            out->w *= invLen;
+            out->w = (scaled.y - h) * m_scaleY - sp->w;
         }
-    }
+
+        sp++;
+        out++;
+        n--;
+    } while (n >= 0);
 }

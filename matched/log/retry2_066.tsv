@@ -1,0 +1,3 @@
+00ae2a90	Havok_FUN_00ae2a90	911	PARTIAL	51.6%	matched/00ae2a90_Havok_FUN_00ae2a90.cpp	NOFILE->51.6% (8 compiled variants; /O2 /Ob2 + __forceinline norm4/copy4/cross4 + if(lenSq==0.0f); exact 911B)
+00851f60	FUN_00851f60	904	PARTIAL	14.3%	matched/00851f60_FUN_00851f60.cpp	NOFILE->14.3% (3 compiled variants; full handle/list/formation translation)
+00b275e0	Havok_FUN_00b275e0	914	PARTIAL	5.3%	matched/00b275e0_Havok_FUN_00b275e0.cpp	NOFILE->5.3% (5 compiled variants; full 4-loop sweep-and-prune endpoint swapper)
