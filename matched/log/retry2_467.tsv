@@ -1,0 +1,1 @@
+008ecb40	Anim_ComputeMatrixPose	16.7%	SKIP	3	Main 16.7% still best after 3 structural rewrites targeting frame size 0x218->0x1d8 and scalar Vec3 copies (v1 non-aligned 8.7%, v2 aligned Transform scalar copies 15.8%, v3 shared ends/starts 14.4%); omitted from outbox.

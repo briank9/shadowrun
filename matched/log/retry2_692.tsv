@@ -1,0 +1,1 @@
+00aa85d0	hkShapeCollectionFilter::ctor_dtor	12.7%	PARTIAL	3	Full hkWorld::hkWorld rewrite from Ghidra C (main 2.7% placeholder -> 12.7%; v1 /GS- 12.3%, v2 default 12.7%, v3 /GS- /arch:SSE2 11.8%).
