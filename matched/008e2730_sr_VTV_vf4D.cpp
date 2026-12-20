@@ -1,79 +1,96 @@
-// sr::VTV::vf4D: thiscall(char). Looks up a handle entry, bails out (byte_347 = 1) if stale, otherwise takes a
-// lock (SyncGuard with EH frame), and runs one of three branches on param_2 / the object flags.
-// STATUS: 20.1% no EH frame at entry (original has frame before the early return; the try-wrap variant scored 15.3%)
-// FLAGS: /O2 /Gy /EHsc
-struct Tree { char IsAncestorOf(int h); };
+// STATUS: MATCH
+struct Tree { bool IsAncestorOf(int h); };
 struct SyncObj {
-  void ResetEventAndEnter();
-  void ReleaseSignal();
+    void ResetEventAndEnter();
+    void ReleaseSignal();
 };
+struct Manager { char pad_0[0x130]; SyncObj sync; };
+extern Manager* g_mgr;
 struct SyncGuard {
-  SyncObj* lock;
-  SyncGuard(SyncObj* l) : lock(l) { lock->ResetEventAndEnter(); }
-  ~SyncGuard() { lock->ReleaseSignal(); }
+    SyncGuard() { g_mgr->sync.ResetEventAndEnter(); }
+    ~SyncGuard() {
+        Manager* mgr = *(Manager* volatile*)&g_mgr;
+        mgr->sync.ReleaseSignal();
+    }
 };
 
+struct Handled;
+typedef void (__thiscall *VFi)(Handled* self, int a);
 struct Handled {
-  char pad_0[8];
-  Tree* field_8;
-  char pad_c[0x1c - 0xc];
-  char byte_1c;
-  char byte_1d;
-  char pad_1e[0x3c - 0x1e];
-  char byte_3c;
-  void ClearSubHandleFlag();
-  void InitOnceFlag();
-  void ReleaseOptionalHandle();
-  void MarkDirtyOnce();
+    VFi* vtable;
+    int pad_4;
+    Tree* tree;
+    char pad_c[0x1c - 0xc];
+    bool byte_1c;
+    bool byte_1d;
+    char pad_1e[0x3c - 0x1e];
+    bool byte_3c;
+    void ClearSubHandleFlag();
+    void InitOnceFlag();
+    void ReleaseOptionalHandle();
+    void MarkDirtyOnce();
 };
 
-struct Owner60 { void* Resolve(); };
-struct Block190 { void CopyBlock(void* p); };
+struct HandleEntry { Handled* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+__forceinline Handled* Resolve(HandleEntry* p, unsigned h) {
+    volatile HandleEntry* q = p;
+    Handled* o = q->obj;
+    unsigned t = q->tag;
+    volatile HandleEntry e;
+    e.obj = o;
+    unsigned hh = h;
+    e.tag = t;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return e.obj;
+    return 0;
+}
 
-extern unsigned g_HandleTable[];
-extern unsigned g_HandleTable_check[];
-extern int DAT_01279f48;
-extern char* g_syncbase;
+struct Owner60 { unsigned handle; char* Resolve(); };
+struct Block190 { float m[4][3]; void CopyBlock(const void* p); };
+extern int g_classId;
 
-typedef void (__thiscall *VFi)(void* self, int a);
-
+namespace sr {
 struct VTV {
-  char pad_0[0x60];
-  Owner60 field_60;
-  char pad_64[0xa0 - 0x64];
-  unsigned field_a0;
-  char pad_a4[0x190 - 0xa4];
-  Block190 field_190;
-  char pad_194[0x347 - 0x194];
-  char byte_347;
-  void vf4D(char param_2);
+    char pad_0[0x60];
+    Owner60 owner;
+    char pad_64[0xa0 - 0x64];
+    unsigned handle;
+    char pad_a4[0x190 - 0xa4];
+    Block190 transform;
+    char pad_1c0[0x347 - 0x1c0];
+    bool byte_347;
+    void vf4D(bool active);
 };
 
 // FUNCTION: 008e2730
-void VTV::vf4D(char param_2) {
-  unsigned h = field_a0 & 0xffff;
-  Handled* obj = (Handled*)g_HandleTable[h * 2];
-  if (g_HandleTable_check[h * 2] != field_a0 || obj == 0) {
-    byte_347 = 1;
-    return;
-  }
-  SyncGuard guard((SyncObj*)(g_syncbase + 0x130));
-  char cVar2 = obj->field_8->IsAncestorOf(DAT_01279f48);
-  if (cVar2 == 0) {
-    VFi* vt = *(VFi**)obj;
-    vt[33](obj, 1);
-  } else if (param_2 == 0) {
-    if (obj->byte_3c != 0 && (obj->byte_3c = 0, obj->byte_1d != 0)) {
-      obj->ClearSubHandleFlag();
-      if (obj->byte_1c == 0) obj->InitOnceFlag();
+void VTV::vf4D(bool active) {
+    Handled* obj = Resolve(&g_HandleTable[handle & 0xffff], handle);
+    if (obj) {
+        SyncGuard guard;
+        if (obj->tree->IsAncestorOf(g_classId)) {
+            if (active) {
+                if (!obj->byte_3c) {
+                    transform.CopyBlock(owner.Resolve() + 0x90);
+                    obj->byte_3c = true;
+                    if (obj->byte_1c) {
+                        obj->ReleaseOptionalHandle();
+                        if (!obj->byte_1d) obj->MarkDirtyOnce();
+                    }
+                }
+            } else if (obj->byte_3c) {
+                obj->byte_3c = false;
+                if (obj->byte_1d) {
+                    obj->ClearSubHandleFlag();
+                    if (!obj->byte_1c) obj->InitOnceFlag();
+                }
+            }
+        } else {
+            obj->vtable[33](obj, 1);
+        }
+    } else {
+        byte_347 = true;
     }
-  } else if (obj->byte_3c == 0) {
-    void* p = field_60.Resolve();
-    field_190.CopyBlock((char*)p + 0x90);
-    obj->byte_3c = 1;
-    if (obj->byte_1c != 0) {
-      obj->ReleaseOptionalHandle();
-      if (obj->byte_1d == 0) obj->MarkDirtyOnce();
-    }
-  }
+}
 }

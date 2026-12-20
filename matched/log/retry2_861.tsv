@@ -1,0 +1,3 @@
+0084e440	100.0	177	12	default	improved from 25.4%: Removed explicit CacheIter alignment, separated fallback calls and varied local handle copy accesses per lookup to recover the ebp save. 7 checks and 5 grouped runs.
+0087d360	100.0	122	10	default	improved from 85.8%: Sec arguments by const reference restored the first virtual call. A plain comparison local and only the handle copy tag stores and reads plus object read volatile restored packing and push order. 7 checks and 3 grouped runs.
+004e0f40	63.6	265	15	default	unchanged: ebx is still saved locally (296/297). 004a8ec0 returns the zero vector, 004dcde0 takes six arguments. Corrected calls tied the baseline. 8 checks and 7 grouped runs.

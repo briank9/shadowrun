@@ -1,18 +1,34 @@
-// STATUS: 25.4% structure/calls/layout right; l (Lists*) spilled to the stack instead of living in ebp (frame 0x14 vs 0x10), shifting all offsets | improved from 23.6% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
-struct Obj;
-struct HandleEntry { Obj* obj; unsigned tag; };
+// STATUS: MATCH
+struct Owner;
+struct Lists;
+struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+// Both lookups snapshot the same handle table. The compiler schedules their
+// object stores differently, so each accessor qualifies its own local accesses.
+__forceinline Owner* ResolveOwner(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
+  void* o = q->obj; unsigned t = q->tag;
+  HandleEntry e;
   e.obj = o;
   unsigned hh = h;
-  e.tag = t;
-  unsigned __int64 a = e.tag;
+  ((volatile HandleEntry&)e).tag = t;
+  unsigned __int64 a = ((volatile HandleEntry&)e).tag;
   unsigned __int64 b = hh;
-  if (a == b) return ((HandleEntry&)e).obj;
+  if (a == b) return (Owner*)((volatile HandleEntry&)e).obj;
+  return 0;
+}
+
+__forceinline Lists* ResolveLists(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  void* o = q->obj; unsigned t = q->tag;
+  HandleEntry e;
+  ((volatile HandleEntry&)e).obj = o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = ((volatile HandleEntry&)e).tag;
+  unsigned __int64 b = hh;
+  if (a == b) return (Lists*)e.obj;
   return 0;
 }
 
@@ -41,10 +57,6 @@ struct Lists {
   Item* aEnd;     // +0x40
 };
 
-inline bool HasItems(Lists* l) {
-  return l != 0 && (l->aBegin != l->aEnd || l->bBegin != l->bEnd);
-}
-
 struct Owner {
   char pad_0[0x8c];
   char cache[0x24c - 0x8c];
@@ -60,13 +72,17 @@ struct Scene {
 
 // FUNCTION: 0084e440
 void Scene::ClearEntryLists() {
-  Owner* o = (Owner*)Resolve(&g_HandleTable[ownerHandle & 0xffff], ownerHandle);
-  Lists* l = (Lists*)Resolve(&g_HandleTable[o->listsHandle & 0xffff], o->listsHandle);
-  if (!HasItems(l)) {
+  Owner* o = ResolveOwner(&g_HandleTable[ownerHandle & 0xffff], ownerHandle);
+  Lists* l = ResolveLists(&g_HandleTable[o->listsHandle & 0xffff], o->listsHandle);
+  if (!l) {
     Level_ProcessEntityList();
     return;
   }
-  __declspec(align(8)) CacheIter it((Cache*)o->cache);
+  if (l->aBegin == l->aEnd && l->bBegin == l->bEnd) {
+    Level_ProcessEntityList();
+    return;
+  }
+  CacheIter it((Cache*)o->cache);
   it.Reset();
   Entry* e = it.Next();
   while (e) {

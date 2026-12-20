@@ -1,5 +1,5 @@
-// STATUS: 85.8% frame 4 bytes too big (x const int& gets own slot); scratch/big_1451_y1.cpp has frame+2nd compare exact (scores 16.6% from 1-byte prologue shift: push ebx scheduled after first entry store; 1st Sec+vptr load hoisted into edi)
-static __forceinline int Sec(int k, int v) { return (~k & v) | (~v & k); }
+// STATUS: MATCH
+static __forceinline int Sec(const int& k, const int& v) { return (~k & v) | (~v & k); }
 struct Obj {
   char pad_0[0x10];
   int v;
@@ -13,13 +13,13 @@ extern HandleEntry g_HandleTable[];
 __forceinline void* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   void* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
+  HandleEntry e;
   e.obj = o;
   unsigned hh = h;
-  e.tag = t;
-  unsigned __int64 a = e.tag;
+  ((volatile HandleEntry&)e).tag = t;
+  unsigned __int64 a = ((volatile HandleEntry&)e).tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((volatile HandleEntry&)e).obj;
   return 0;
 }
 
@@ -229,7 +229,7 @@ int Self::Actor_GetInteractionState()
   if (s == 5) return 3;
   if (s == 0 || s == 1 || s == 2) return 4;
   if (!t->CanUse((float)Sec(o->k, o->v))) return 2;
-  const int& x = Sec(o->k, o->v);
+  int x = Sec(o->k, o->v);
   if (t->GetValue() < x) return 1;
   return 0;
 }

@@ -1,81 +1,62 @@
-// STATUS: draft, 11.5% - the original has an EH frame and a /GS cookie; the sub-object helpers return values that get stored into fields (not a ctor pattern); not matched
-// FLAGS: /O2 /Gy /EHsc
-// sr::ObjectManager::ctor_dtor: __thiscall, one stack arg (ret 4). Has an SEH frame (member dtors),
-// calls the base ctor, sets the vtable, builds five sub-objects via thiscall helpers that return a value
-// stored into the sub-object, then InitializeCriticalSection on the member at +0x1ac.
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
 
-struct Base {
-    void ctor(int a);
+extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
+
+namespace sr {
+template<class T> struct List {
+    struct Node { Node *next, *prev; T item; };
+    Node* BuyNode();
+    int allocator;
+    Node* head;
+    int size;
+    List() : head(BuyNode()), size(0) {}
+    ~List();
 };
 
-struct Slot {
-    int pad_0;
-    int val;      // +4
-    int zero;     // +8
-    int idx;      // +0xc
-    int Make();
-    ~Slot();
+struct Entry {
+    List<void*> list;
+    int index;
+    Entry() : index(-1) {}
+    ~Entry();
+};
+struct Object;
+struct Pending;
+struct LockedList {
+    List<Pending*> list;
+    int cs[6];
+    LockedList() { InitializeCriticalSection(cs); }
+    ~LockedList();
 };
 
-struct Slot3 {           // 0xc bytes, no idx
-    int pad_0;
-    int val;
-    int zero;
-    int Make();
-    ~Slot3();
-};
-
-struct ObjectManager : Base {
-    void* base_vf;        // +0x00 (vtable of the base part)
+struct ObjectManagerBase {
+    virtual ~ObjectManagerBase();
     char pad_4[0x134];
-    Slot s138;            // +0x138
-    Slot s148;            // +0x148
-    int field_158;
-    int field_15c;
-    void* vec_begin;      // +0x160
-    void* vec_end;        // +0x164
-    void* vec_capacity;   // +0x168
-    int field_16c;
-    char byte_170;
-    char pad_171[7];
-    int field_178[2];
-    Slot3 s180;           // +0x180
-    Slot s18c;            // +0x18c
-    Slot3 s1a0;           // +0x1a0
-    int field_19c;
-    int cs_1ac;
-    ObjectManager* ctor_dtor(int a);
+    ObjectManagerBase(bool);
 };
-
-extern void* ObjectManager_vftable;                      // 0x00f4690c
-__declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
+struct ObjectManager : ObjectManagerBase {
+    Entry e138;
+    Entry e148;
+    int field_158;
+    std::vector<Entry*> vec;
+    int index;
+    bool flag;
+    double field_178;
+    List<Object*> objects;
+    Entry e18c;
+    void* p19c;
+    LockedList pending;
+    ObjectManager(bool);
+    virtual ~ObjectManager();
+};
 
 // FUNCTION: 007248b0
-ObjectManager* ObjectManager::ctor_dtor(int a) {
-    Base::ctor(a);
-    base_vf = &ObjectManager_vftable;
-    s138.val = s138.Make();
-    s138.zero = 0;
-    s138.idx = -1;
-    s148.val = s148.Make();
-    s148.zero = 0;
-    s148.idx = -1;
-    field_158 = 0;
-    vec_begin = 0;
-    vec_end = 0;
-    vec_capacity = 0;
-    s180.val = s180.Make();
-    s180.zero = 0;
-    s18c.val = s18c.Make();
-    s18c.zero = 0;
-    s18c.idx = -1;
-    s1a0.val = s1a0.Make();
-    s1a0.zero = 0;
-    InitializeCriticalSection(&cs_1ac);
-    byte_170 = 0;
-    field_178[0] = 0;
-    field_178[1] = 0;
-    field_16c = -1;
-    field_19c = 0;
-    return this;
+ObjectManager::ObjectManager(bool enabled) : ObjectManagerBase(enabled), field_158(0) {
+    flag = false;
+    field_178 = 0.0;
+    index = -1;
+    p19c = 0;
+}
 }

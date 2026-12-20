@@ -1,4 +1,4 @@
-// STATUS: 43.8% instruction shape matches; register rotation only (orig this=edi node=esi p=ebp, ours this=ebx node=edi p=esi)
+// STATUS: 44.3% Register choices for this, the node and the item shift both loops (391 vs 397 bytes).
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 
@@ -18,10 +18,11 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
 }
 
 struct Item { unsigned h; int v; };
-__forceinline Obj* ResolveK(HandleEntry* p, Item* volatile& k, Item*& out) {
+struct Other { unsigned h; };
+template<typename T> __forceinline Obj* ResolveK(HandleEntry* p, T* volatile& k, T*& out) {
   volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
-  Item* pp = k;
+  T* pp = k;
   volatile HandleEntry e;
   e.obj = o; unsigned hh = pp->h; e.tag = t;
   out = pp;
@@ -58,12 +59,12 @@ struct Obj {
   virtual void vb5(int a);   // +0x2d4
 };
 
-struct Node { Node* next; Node* prev; Item* val; };
-struct List {
+template<typename T> struct Node { Node* next; Node* prev; T* val; };
+template<typename T> struct List {
   int al;
-  Node* head;
+  Node<T>* head;
   int size;
-  void remove(Item* const& v);
+  void remove(T* const& v);
 };
 
 namespace sr {
@@ -75,9 +76,23 @@ struct Gust {
 };
 
 struct Minion : Gust {
+  static __forceinline void RemoveItem(List<Item>& items, Obj* a, Obj* self) {
+    for (Node<Item>* n = items.head->next; n != items.head; n = n->next) {
+      Item* v = n->val;
+      Item* volatile k = v;
+      Item* p;
+      if (ResolveK(&g_HandleTable[v->h & 0xffff], k, p) == a) {
+        self->vb5(p->v);
+        items.remove(const_cast<Item*&>(k));
+        Mem_FreeOrRelease(p, DAT_011e86d8);
+        return;
+      }
+    }
+  }
+
   char pad_3c[0xd8 - 0x3c];
-  List l1;   // +0xd8
-  List l2;   // +0xe4
+  List<Item> l1;   // +0xd8, remove at 0087b540
+  List<Other> l2;  // +0xe4, remove at 0087a880
   void vf2C(Obj* a);
 };
 
@@ -87,23 +102,13 @@ void Minion::vf2C(Obj* a)
   Gust::vf2C(a);
   Gust::vf2B(a);
   Obj* self = Resolve(&g_HandleTable[h38 & 0xffff], h38);
-  for (Node* n = l1.head->next; n != l1.head; n = n->next) {
-    Item* v = n->val;
-    Item* volatile k = v;
-    Item* p;
+  RemoveItem(l1, a, self);
+  for (Node<Other>* n = l2.head->next; n != l2.head; n = n->next) {
+    Other* v = n->val;
+    Other* volatile k = v;
+    Other* p;
     if (ResolveK(&g_HandleTable[v->h & 0xffff], k, p) == a) {
-      self->vb5(p->v);
-      l1.remove(const_cast<Item*&>(k));
-      Mem_FreeOrRelease(p, DAT_011e86d8);
-      break;
-    }
-  }
-  for (Node* n = l2.head->next; n != l2.head; n = n->next) {
-    Item* v = n->val;
-    Item* volatile k = v;
-    Item* p;
-    if (ResolveK(&g_HandleTable[v->h & 0xffff], k, p) == a) {
-      l2.remove(const_cast<Item*&>(k));
+      l2.remove(const_cast<Other*&>(k));
       Mem_FreeOrRelease(p, DAT_011e86d8);
       return;
     }

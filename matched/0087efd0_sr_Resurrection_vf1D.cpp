@@ -1,4 +1,4 @@
-// STATUS: 44.1% only an edi/ebp swap differs (&target in ebp, resolved ptrs in edi in the original; 1 byte from [ebp] disp8); tried ph/ref/TRef* locals, void*, block scope, early returns, helper shapes
+// STATUS: MATCH
 #define V1(p) virtual void p();
 #define V4(p) V1(p##0) V1(p##1) V1(p##2) V1(p##3)
 #define V16(p) V4(p##0) V4(p##1) V4(p##2) V4(p##3)
@@ -19,6 +19,8 @@ struct Ent {
   ARef* arr7fc;
   char pad_800[0x984 - 0x800];
   float f984;
+  ARef& First() { return arr35c[idx]; }
+  ARef& Second() { return arr7fc[idx]; }
 };
 struct HandleEntry { Ent* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -77,9 +79,9 @@ void Resurrection::vf1D()
   Ent* self = Resolve(&g_HandleTable[handle & 0xffff], handle);
   Ent* t = target.Res();
   if (!(t->f984 > 0.05)) {
-    Anim* a0 = t->arr35c[t->idx].Get();
+    Anim* a0 = t->First().Get();
     a0->Transition(0);
-    Anim* a = t->arr7fc[t->idx].Get();
+    Anim* a = t->Second().Get();
     if (a)
       a->Transition(0);
   }

@@ -1,0 +1,3 @@
+0077d7f0	100.0	84	6	default	improved from 77.0%: one Resolve for both lookups. Volatile snapshot writes and tag read, ordinary pointer read restored the eax to ebp copy and null branch. Includes two grouped builds.
+00429190	100.0	112	6	default	improved from 61.1%: shared handled store after first switch, separate case 5 and default calling the same helper in second switch restored the unused sub and zero in edi. Includes two grouped builds.
+00455530	100.0	59	3	default	improved from 89.0%: Length calling Data and an index loop over cached text and needle pointers restored the wcsnlen load order and start index copy. Includes one grouped build.

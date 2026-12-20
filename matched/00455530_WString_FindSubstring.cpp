@@ -1,4 +1,4 @@
-// STATUS: 89.0% setup block only: n->esi copy order, s/sub.s load order, start copied via eax->edi
+// STATUS: MATCH
 extern "C" __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t* s, unsigned int maxlen);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -6,11 +6,16 @@ extern void* g_heap;                 // 0x011e86d8
 
 struct WString {
     wchar_t* s;
+    int Length() const { return wcsnlen(Data(), 0x7fffffff); }
+    const wchar_t* Data() const { return s; }
     bool IsBlankWide() const;                         // 0x466dc0
     WString* Assign(const wchar_t* p);                // 0x467320
     bool w_wcsncmp(const wchar_t* p, unsigned int n); // 0x466d60
     WString(const wchar_t* p) { Assign(p); }
-    ~WString() { if (s != 0 && InterlockedDecrement((long*)((char*)s - 4)) == 0) Mem_FreeOrRelease((char*)s - 4, g_heap); }
+    ~WString() {
+        if (s && InterlockedDecrement((long*)s - 1) == 0)
+            Mem_FreeOrRelease((long*)s - 1, g_heap);
+    }
     int FindSubstring(const WString& sub, int start) const;
 };
 
@@ -18,14 +23,14 @@ struct WString {
 int WString::FindSubstring(const WString& sub, int start) const
 {
     if (!IsBlankWide() && !sub.IsBlankWide()) {
-        int n = wcsnlen(s, 0x7fffffff);
-        int m = wcsnlen(sub.s, 0x7fffffff);
-        const wchar_t* ss = sub.s;
-        const wchar_t* p = s + start;
+        int n = Length();
+        int m = sub.Length();
+        const wchar_t* text = Data();
+        const wchar_t* needle = sub.Data();
         int last = n - m;
-        for (; start <= last; start++, p++) {
-            WString tmp(p);
-            if (tmp.w_wcsncmp(ss, m)) return start;
+        for (int i = start; i <= last; ++i) {
+            WString tmp(text + i);
+            if (tmp.w_wcsncmp(needle, m)) return i;
         }
     }
     return -1;
