@@ -1,6 +1,5 @@
-// STATUS: 33.3%
+// STATUS: 100.0% MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
-// BATCH: fresh_0434
 // FUNCTION: 00b47e70
 int __cdecl strCmp_00b47e70(const char* a, const char* b);
 struct Header_00b47e70 {
@@ -20,7 +19,7 @@ struct hkBinaryPackfileReader_00b47e70 {
     virtual void v3(); virtual void v4(); virtual void v5();
     virtual void v6(); virtual void v7(); virtual void v8();
     virtual void v9(); virtual void v10();
-    virtual int getSectionIndex(const char* name, int a);
+    virtual int getSectionIndex(const char* name);
     virtual void* getObjectAt(int secIdx, int off);
     void prepare(void* arg);
     unsigned char pad4[0x14];
@@ -41,17 +40,17 @@ void* hkBinaryPackfileReader_00b47e70::findObjectByType(const char* expectedClas
     } else {
         int s = m_header->m_contentsSecIdx;
         int o = m_header->m_contentsOff;
-        if (s < 0 || o < 0) {
-            s = getSectionIndex("__data__", 0);
-            o = 0;
+        if (s >= 0 && o >= 0) {
+            obj = getObjectAt(s, o);
+        } else {
+            obj = getObjectAt(getSectionIndex("__data__"), 0);
         }
-        obj = getObjectAt(s, o);
         int cs = m_header->m_contentsClassNameSecIdx;
         int co = m_header->m_contentsClassNameOff;
-        if (cs < 0 || co < 0) {
-            cls = 0;
-        } else {
+        if (cs >= 0 && co >= 0) {
             cls = (const char*)getObjectAt(cs, co);
+        } else {
+            cls = 0;
         }
     }
     if (expectedClass && cls && strCmp_00b47e70(expectedClass, cls) != 0) {
