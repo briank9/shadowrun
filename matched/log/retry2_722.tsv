@@ -1,0 +1,3 @@
+00b3d020	92.2	371	yes	/O2 /Gy	kept main 92.2% (tested 5 variants: Havok flags, /GS-, h before loop; 44.6%-92.2%)
+00648e40	93.2	385	yes	/O2 /Gy	kept main 93.2% (tested 5 variants: flags, addr cache, LogBoot(this), volatile; 26.7%-93.2%)
+007fccc0	69.5	387	yes	/O2 /Gy	kept main 69.5% (tested 4 variants: SetTarget, flags, if-branch Pick, volatile; 55.8%-69.5%)
