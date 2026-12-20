@@ -1,0 +1,1 @@
+005fe550	97.9	750	26	/O2 /Gy /EHsc /arch:SSE2	improved 30.0% -> 97.9% (750/750B exact); unsigned t = info.Type(); if (t == g_surfaceType) moved info to eax; only xmm1/2/6/7 swap in Dot/negation remains

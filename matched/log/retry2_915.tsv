@@ -1,0 +1,1 @@
+00691400	37.6	745	4	/O2 /Gy /EHsc /arch:SSE2	kept main 37.6%; tried removing self-check (21.3%), volatile lo/hi (21.0%), RTM (21.3%), _ReadWriteBarrier (21.5%); dead UserId temp persists
