@@ -1,4 +1,5 @@
-// STATUS: 56.6% (check.py stops at the jump table) everything identical except: our compiler tail-merges the identical switch case 1/3 Lerp bodies, the original keeps two copies with slightly different register choices. real size 1304 (TSV 827)
+// FUNCTION: 00907a10
+#include <intrin.h>
 struct CritSec { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CritSec* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CritSec* cs);
@@ -6,11 +7,11 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CritSec* cs
 struct Vec2 { float x, y; };
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 struct Clock { char pad_0[0x30]; double now; };
-extern Clock* g_clock;                  // 0x126deec
+extern Clock* g_clock;
 
 struct WStr {
     wchar_t* s;
-    bool IsBlank() const;   // 0x466dc0
+    bool IsBlank() const;
 };
 
 struct __declspec(align(16)) Rec {
@@ -20,12 +21,12 @@ struct __declspec(align(16)) Rec {
     Vec4 a;
     double period;
     Vec4 b;
-    Rec& operator=(const Rec& o);   // 0x907670
+    Rec& operator=(const Rec& o);
 };
 
 struct Motion {
-    void GetScaledVelocity(unsigned idx, WStr* str, Vec2* out, float scale);   // 0x78ce90
-    void Add(unsigned idx, Vec2* p, WStr* str, Vec4* color, int mode, float f); // 0x78d000
+    void GetScaledVelocity(unsigned idx, WStr* str, Vec2* out, float scale);
+    void Add(unsigned idx, Vec2* p, WStr* str, Vec4* color, int mode, float f);
 };
 
 namespace sr {
@@ -33,26 +34,25 @@ struct HUDElement {
     char pad_0[0xc];
     bool flag_0c;
     char pad_d[0xb];
-    Motion* owner;          // +0x18
-    void ComputeLayoutX(Vec2* p);                   // 0x79d120
+    Motion* owner;
+    void ComputeLayoutX(Vec2* p);
 };
 struct HUDTextContainer : HUDElement {
     char pad_1c[0xb0 - 0x1c];
-    int mode;               // +0xb0
-    unsigned idx;           // +0xb4
+    int mode;
+    unsigned idx;
     int pad_b8;
-    int count;              // +0xbc
+    int count;
     int pad_c0;
-    float fade;             // +0xc4
-    double last;            // +0xc8
-    Rec** entries;          // +0xd0
-    Rec* elems;             // +0xd4
-    CritSec cs;             // +0xd8
-    float f0;               // +0xf0
+    float fade;
+    double last;
+    Rec** entries;
+    Rec* elems;
+    CritSec cs;
+    float f0;
     void vf0F();
 };
 
-// FUNCTION: 00907a10
 void HUDTextContainer::vf0F()
 {
     last = g_clock->now;
@@ -108,6 +108,7 @@ void HUDTextContainer::vf0F()
                 color.y = s * a.y + b.y * t;
                 color.z = s * a.z + b.z * t;
                 color.w = s * a.w + t * b.w;
+                _ReadWriteBarrier();
                 break;
             }
         } else {
