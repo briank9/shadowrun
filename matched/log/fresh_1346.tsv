@@ -1,0 +1,1 @@
+009316c0	16.0	45	13	/O2 /Gy /EHsc /arch:SSE2 /MD	kept main 16.0%; tested 13 flag/compiler variants (RTM/Ob2/Oy tied 16.0%, GS- 12.2%, fp:fast 11.1%, O1/Os 9.7%)

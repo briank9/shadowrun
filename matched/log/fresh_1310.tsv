@@ -1,0 +1,1 @@
+00775e80	19.0	45	14	/O2 /Gy /EHsc /arch:SSE2 /MD	kept main 19.0% (fresh.tsv 22.5%); tested 14 flag/compiler variants (RTM/Ob2/Oy tied 19.0%, GS- 12.5%, O1 11.3%, fp:fast 10.4%, Os 10.3%, 1310 9.1%)
