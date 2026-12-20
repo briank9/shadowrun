@@ -1,17 +1,35 @@
-// STATUS: 5.0% guessed list find; the original loop keeps a mask in eax with cmove; not matched
-struct Nd3 { char pad0[0x50]; int key; char pad1[0x4]; Nd3* nxt; };
-struct Lst3 { char pad0[0x5c]; Nd3* head; Nd3* sentinel; Nd3* Find(int v);  };
+// STATUS: MATCH
+struct Key { unsigned id; };
+struct Name { char name[0x44]; };
+struct Identifier : Name, Key {};
+struct Item {
+    char pad[0x50];
+    unsigned id;
+};
+struct Node {
+    char pad[0x50];
+    Item* item;
+    Node* next;
+};
+struct List {
+    char pad[0x5c];
+    Node* first;
+    Node* last;
+    int pad_64;
+    Node sentinel;
+    Item* FindItemByKey(const Identifier* key);
+};
 
 // FUNCTION: 0065a940
-Nd3* Lst3::Find(int v)
-{
-    Nd3* r = 0;
-    Nd3* n = head;
-    if (n != sentinel) {
-        do {
-            if (n->key == v) r = n;
-            n = n->nxt;
-        } while (n != sentinel);
+Item* List::FindItemByKey(const Identifier* key) {
+    Item* found = 0;
+    Node* node = first;
+    while (node != &sentinel && !found) {
+        Item* item = node->item;
+        node = node->next;
+        const Key* id = key;
+        if (item->id == id->id)
+            found = item;
     }
-    return r;
+    return found;
 }
