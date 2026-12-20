@@ -1,39 +1,15 @@
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: partial 70.8% (Fill2(const F3x// STATUS: v4 v, int n) + explicit field-by-field copy; improved from 48.1%)
+// FLAGS: /O2 /Gy /EHsc
 struct AllocDesc { int x; };
-extern AllocDesc g_allocDesc;                         // 0x011e86e0
-extern void* g_heap;                                  // 0x011e86d8
-void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
+extern AllocDesc g_allocDesc;
+extern void* g_heap;
+void* operator new[](unsigned int bytes, AllocDesc& d);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
-struct WS { char* s;
-  long* Rc() const { return (long*)(s - 4); }
-  WS() : s(0) {}
-  WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
-  WS& operator=(const WS& o) { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); s = o.s; if (s) InterlockedIncrement(Rc()); return *this; }
-  ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); } };
-struct Archive { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-                 virtual void Read(void* p, int n); };
+struct F3x { float a[3]; };
 template<class T> struct Array {
     T* data;
     int capacity;
-    __forceinline void Resize(int n) {
-        if (n == capacity) return;
-        if (n > 0) {
-            T* nd = new (g_allocDesc) T[n];
-            if (data) {
-                int c = n < capacity ? n : capacity;
-                while (c) { --c; nd[c] = data[c]; }
-                delete[] data;
-            }
-            data = nd;
-        } else {
-            delete[] data;
-            data = 0;
-        }
-        capacity = n;
-    }
     __forceinline void Alloc(int n) {
         if (n == capacity) return;
         if (n > 0) {
@@ -45,29 +21,18 @@ template<class T> struct Array {
             data = 0;
         }
     }
-    Array(const Array& o) : data(0), capacity(0) {
-        int n = o.capacity;
-        if (n > 0) {
-            const T* src = o.data;
-            capacity = n;
-            data = new (g_allocDesc) T[n];
-            for (int i = 0; i < capacity; i++) data[i] = src[i];
+    void Fill2(const T& v, int n) {
+        Alloc(n);
+        for (int i = 0; i < capacity; i++) {
+            data[i].a[0] = v.a[0];
+            data[i].a[1] = v.a[1];
+            data[i].a[2] = v.a[2];
         }
     }
-    Array(const T& v, int n) : data(0), capacity(0) { Alloc(n); for (int i = 0; i < capacity; i++) data[i] = v; }
-    void Assign(int n, const T* src) { Alloc(n); for (int i = 0; i < capacity; i++) data[i] = src[i]; }
-    void Assign2(const T* src, int n) { Alloc(n); for (int i = 0; i < capacity; i++) data[i] = src[i]; }
-    void Fill2(const T& v, int n) { Alloc(n); for (int i = 0; i < capacity; i++) data[i] = v; }
-    void Fill(int n, const T& v) { Alloc(n); for (int i = 0; i < capacity; i++) data[i] = v; }
-    Array& operator=(const Array& o) { Alloc(o.capacity); for (int i = 0; i < capacity; i++) data[i] = o.data[i]; return *this; }
-    void Grow(int i) { if (i >= capacity) Resize(i + 1); }
-    void SetSize(int n) { Resize(n); }
 };
-
-struct F3x { float a[3]; };
-// FUNCTION: 00700fa0
 struct ArrF3x : Array<F3x> {
-    void SetN(int n) { Alloc(n); }
+    void SetFill(const F3x& v, int n) { Fill2(v, n); }
 };
-typedef void (ArrF3x::*PSetN)(int);
-PSetN G_setn() { return &ArrF3x::SetN; }
+typedef void (ArrF3x::*PFill)(const F3x&, int);
+PFill G_fill() { return &ArrF3x::SetFill; }
+// FUNCTION: 00700fa0
