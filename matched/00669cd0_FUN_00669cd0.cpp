@@ -1,4 +1,4 @@
-// STATUS: 37.6% pool Build: element loop and pointer-table loop shapes differ (register roles of this/zero/base)
+// STATUS: MATCH
 struct Ent40 {
     char pad_0[0x2c];
     unsigned char flag2c;
@@ -13,14 +13,13 @@ struct Pool40 {
     Ent40* ptrs[0x9470];
     int gap;
     Ent40 ents[0x9470];
-    void Build();
+    Pool40();
 };
-
 // FUNCTION: 00669cd0
-void Pool40::Build() {
+Pool40::Pool40() {
     head = 0;
-    int k = 0x946f;
     Ent40* e = ents;
+    int k = 0x946f;
     do {
         e->Init(0, 0);
         e->flag2c = 1;
@@ -29,12 +28,7 @@ void Pool40::Build() {
         e->f38 = 0;
         e++;
     } while (--k >= 0);
-    Ent40** pp = ptrs;
-    Ent40* q = ents;
-    int m = 0x9470;
-    do {
-        *pp = q;
-        q = q + 1;
-        pp++;
-    } while (--m != 0);
+    for (int i = 0; i < 0x9470; ++i) {
+        ptrs[i] = &ents[i];
+    }
 }

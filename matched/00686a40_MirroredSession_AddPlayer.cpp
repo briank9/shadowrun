@@ -1,4 +1,4 @@
-// STATUS: 49.1%
+// STATUS: MATCH
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void s0(); virtual void s1(); virtual void s2();
@@ -31,7 +31,23 @@ void __stdcall CritSect_EnterAddRef();
 void __stdcall CritSection_ReleaseRef();
 int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
 
-extern LogSlot* g_mirLogA;                // 0x193e3d0
+extern LogSlot* g_mirLog;                // 0x193e3d0
+
+__forceinline LogSlot* MirLog()
+{
+  LogSlot* s = g_mirLog;
+  if (s == 0) {
+    CritSect_EnterAddRef();
+    s = g_mirLog;
+    if (s == 0) {
+      static LogSlot s_slot(3, "MirroredSession");
+      s = &s_slot;
+      g_mirLog = s;
+    }
+    CritSection_ReleaseRef();
+  }
+  return s;
+}
 
 struct Player {
   char name[1];
@@ -42,8 +58,8 @@ struct Player {
 struct Node {
   int d[0x58/4];
   Node(Player* p, bool mode) throw();
+  static void operator delete(void* p, MemTag) {}
   static void* operator new(unsigned int size) { Allocator* a = g_allocator; return a->Alloc(size, MemTag(0x67)); }
-  static void operator delete(void* p) { g_allocator->Free(p, MemTag(0x67)); }
 };
 
 struct Pool {
@@ -53,7 +69,8 @@ struct Pool {
   int mode;           // +0x54
   void PushImpl(Node* const& n);
   void Push(Node* n) { PushImpl(n); }
-  bool Used() const { return count != 0 || mode > 0; }
+  __forceinline void Add(Player* p) { Node* n = new Node(p, false); Node* t = n; PushImpl(t); }
+  bool Used() const { return count != 0 || mode == 1; }
 };
 
 struct MirroredSession {
@@ -62,28 +79,11 @@ struct MirroredSession {
   void AddPlayer(Player* p);
 };
 
-__forceinline LogSlot* MirLog()
-{
-  LogSlot* s = g_mirLogA;
-  if (s == 0) {
-    CritSect_EnterAddRef();
-    s = g_mirLogA;
-    if (s == 0) {
-      static LogSlot s_slot(3, "MirroredSession");
-      s = &s_slot;
-      g_mirLogA = s;
-    }
-    CritSection_ReleaseRef();
-  }
-  return s;
-}
-
 // FUNCTION: 00686a40
 void MirroredSession::AddPlayer(Player* p)
 {
   if (pool.Used()) {
-    Node* n = new Node(p, false);
-    pool.PushImpl(n);
+    pool.Add(p);
     return;
   }
   LogSlot* s = MirLog();
