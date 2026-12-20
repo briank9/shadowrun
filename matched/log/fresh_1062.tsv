@@ -1,0 +1,3 @@
+00bc2840	71.6	4	1	/O2 /Gy /EHsc /arch:SSE2	3 variants (mq-first, b*p, float ops) <= 71.6%; compare operand order differs
+005dc230	71.5	1	1	/O2 /Gy /EHsc	Baseline 71.5% (309B); unchanged
+00afdda0	71.5	1	1	/O2 /Gy	Baseline 71.5% (1173B, Havok); unchanged
