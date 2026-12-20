@@ -1,4 +1,4 @@
-// STATUS: 18.8% structure/calls/stack slots right; ar/&m_stream ebx/esi swapped, merged E_OUTOFMEMORY block placed after the loop (original keeps it at the first site, shifting all rows), rec null-test stores per branch in original, dead `name = 0` added only to win the param-slot tie for name over read
+// STATUS: 52.1% goto oom kept E_OUTOFMEMORY block at first site (778 vs 780B, jumped 18.8% -> 52.1%); remaining diff is ebx/esi swap (ar vs &m_stream)
 // FLAGS: /O1 /Oy- /Gy
 // Archive_OpenAndValidateHeader: open the archive stream, read and check the 0x16-byte big-endian "XUIZ" v1 header,
 // read the name table and build one 16-byte record per entry; on failure release everything.
@@ -89,7 +89,7 @@ HRESULT __stdcall Archive::OpenAndValidateHeader(Source* src) {
   unsigned char* buf = 0;
   if (ar->m_stream != 0) return 0x8000ffff;
   ar->m_table = new Table;
-  if (ar->m_table == 0) { hr = 0x8007000e; goto fail; }
+  if (ar->m_table == 0) { hr = 0x8007000e; goto oom; }
   hr = src->Open(&ar->m_stream);
   if (hr < 0) goto fail;
   hr = ar->m_stream->Seek(1, 0);
@@ -155,6 +155,7 @@ ok:
   ar->m_18 = 0;
   ar->m_1c = 1;
   return 0;
+oom:
 fail:
   SafeFree_Object(buf);
   for (int j = 0; j < ar->m_table->count; j++)
