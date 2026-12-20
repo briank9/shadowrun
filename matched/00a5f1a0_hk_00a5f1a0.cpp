@@ -1,5 +1,6 @@
-// STATUS: 4.9% partial LTCG multi-sphere raycast (in_EAX convention)
-// FLAGS: /O2 /Gy
+// STATUS: 9.4%
+// FUNCTION: 00a5f1a0
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 #include <cmath>
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
@@ -26,30 +27,35 @@ __declspec(align(16)) struct hkVector4 {
     float x, y, z, w;
 };
 
-// FUNCTION: 00a5f1a0
 int __cdecl hk_00a5f1a0(const hkVector4* ray, const hkVector4* spheres, int numSpheres, int* outKeys, float* outFracs) {
     TimerStream* s = (TimerStream*)TlsGetValue(g_tlsStream);
-    if (s->cur < s->end) {
-        s->cur->name = "TtrcMultiSpher";
+    TimerEntry* cur = s->cur;
+    if (cur < s->end) {
+        cur->name = "TtrcMultiSpher";
         _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
-        s->cur->time = t;
-        s->cur++;
+        cur->time = t;
+        cur++;
+        s->cur = cur;
     }
 
     int count = 0;
     for (int i = 0; i < numSpheres; ++i) {
-        float dx = ray[0].x - spheres[i].x;
-        float dy = ray[0].y - spheres[i].y;
-        float dz = ray[0].z - spheres[i].z;
-        float vx = (ray[1].x - spheres[i].x) - dx;
-        float vy = (ray[1].y - spheres[i].y) - dy;
-        float vz = (ray[1].z - spheres[i].z) - dz;
-        float b = (vz * dz + vx * dx + vy * dy);
+        hkVector4 d;
+        d.x = ray[0].x - spheres[i].x;
+        d.y = ray[0].y - spheres[i].y;
+        d.z = ray[0].z - spheres[i].z;
+        d.w = ray[0].w - spheres[i].w;
+        hkVector4 v;
+        v.x = (ray[1].x - spheres[i].x) - d.x;
+        v.y = (ray[1].y - spheres[i].y) - d.y;
+        v.z = (ray[1].z - spheres[i].z) - d.z;
+        v.w = (ray[1].w - spheres[i].w) - d.w;
+        float b = (v.z * d.z + v.x * d.x + v.y * d.y);
         b = b + b;
         if (b < 0.0f) {
-            float a = vx * vx + vy * vy + vz * vz;
-            float c = (dy * dy + dx * dx + dz * dz) - spheres[i].w * spheres[i].w;
+            float a = v.x * v.x + v.y * v.y + v.z * v.z;
+            float c = (d.y * d.y + d.x * d.x + d.z * d.z) - spheres[i].w * spheres[i].w;
             float disc = b * b - a * 4.0f * c;
             if (disc >= 0.0f) {
                 float tHit = (-b - sqrtf(disc)) * 0.5f;
@@ -63,12 +69,14 @@ int __cdecl hk_00a5f1a0(const hkVector4* ray, const hkVector4* spheres, int numS
     }
 
     TimerStream* s2 = (TimerStream*)TlsGetValue(g_tlsStream);
-    if (s2->cur < s2->end) {
-        s2->cur->name = "E";
+    TimerEntry* cur2 = s2->cur;
+    if (cur2 < s2->end) {
+        cur2->name = "E";
         _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
-        s2->cur->time = t;
-        s2->cur++;
+        cur2->time = t;
+        cur2++;
+        s2->cur = cur2;
     }
     return count;
 }
