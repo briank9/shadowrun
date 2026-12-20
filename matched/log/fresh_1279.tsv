@@ -1,0 +1,1 @@
+008b1190	PARTIAL	28.6	sr::srCinema::vf0F	008b1190_sr_srCinema_vf0F.cpp	unchanged: tested 14 variants (cached Cache*, two CacheIter, while, /MD, /Oy, /O1 /Gy, /EHs-c-, RTM, unaligned CacheIter); sub esp,0x10 and xor ebx,ebx remain

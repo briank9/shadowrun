@@ -1,0 +1,1 @@
+0064e0d0	PARTIAL	70.0	Netlib::PortAddress::ctor_dtor	0064e0d0_Netlib_PortAddress_ctor_dtor.cpp	unchanged: tested 8 variants (direct LogBoot, const int* rp, PortAddress order, /MD, /Oy, hoisted Addr10*, inline StatusLog); ebx/ebp swap remains
