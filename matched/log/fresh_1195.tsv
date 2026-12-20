@@ -1,0 +1,3 @@
+007073a0	PARTIAL	46.2%	tried direct table[idx] indexing (38.6%); kept main 46.2%
+0080ba00	PARTIAL	46.2%	tried derived class ctor with placement new (10.8% / 46.2%); vptr store still sinks past field stores
+0052e010	PARTIAL	74.1%	sr::CreateEmitter 0x34-byte derived srEmitter ctor (46.0% -> 74.1%, 85/85B; only vptr store sinks past i10..i30)
