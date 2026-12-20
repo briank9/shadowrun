@@ -1,15 +1,46 @@
-// STATUS: 11.8% (from twin 00a7d590)
+// STATUS: 99.3% First timestamp stack slot and two x87 instruction sequences differ.
 // FLAGS: /O2 /Gy
 #include <math.h>
+#include <intrin.h>
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsMonitorStream;
+
+struct TimerCommand {
+    const char* name;
+    unsigned time;
+    int pad;
+    __forceinline void setTime() {
+        _ReadWriteBarrier();
+        volatile unsigned lo = (unsigned)__rdtsc();
+        time = lo;
+    }
+};
+struct MonitorStream {
+    int pad0;
+    char* cur;
+    int pad8;
+    char* end;
+    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+};
+__forceinline void timerMark(const char* n) {
+    MonitorStream& s = MonitorStream::getInstance();
+    TimerCommand* h = (TimerCommand*)s.cur;
+    if (h < (TimerCommand*)s.end) {
+        h->name = n;
+        h->setTime();
+        s.cur = (char*)(h + 1);
+    }
+}
 
 struct Transform;
 struct __declspec(align(16)) Vec4 {
     union {
         struct { float x, y, z, w; };
-        float v[12];
+        float v[4];
     };
     float& operator[](int i) { return v[i]; }
-    void setTransformedInversePos(const Transform&, const Vec4&);
+    void setTransformedInversePos(const Transform&, const Vec4&); // 00b3c030
     __forceinline void setAbs(const Vec4& p) {
         x = fabsf(p.x); y = fabsf(p.y); z = fabsf(p.z); w = fabsf(p.w);
     }
@@ -19,16 +50,14 @@ struct __declspec(align(16)) Vec4 {
         z = p.z < q.z ? p.z : q.z;
         w = p.w < q.w ? p.w : q.w;
     }
-    __forceinline void setSub(const Vec4& p, const Vec4& q) {
-        x = p.x - q.x; y = p.y - q.y; z = p.z - q.z; w = p.w - q.w;
-    }
     __forceinline int lessZero() const {
         return (x < 0.0f ? 8 : 0) | (y < 0.0f ? 4 : 0) | (z < 0.0f ? 2 : 0) | (w < 0.0f ? 1 : 0);
     }
+    __forceinline void mul3(float s) { x *= s; y *= s; z *= s; }
     __forceinline float normalize3() {
         float len = sqrtf(x*x + y*y + z*z);
-        const float& inv = 1.0f / len;
-        x *= inv; y *= inv; z *= inv;
+        float inv = 1.0f / len;
+        mul3(inv);
         return len;
     }
     static __forceinline void flipSign(float& f, const float& sign) {
@@ -59,67 +88,131 @@ struct Transform {
 };
 struct Shape { int header[4]; float radius; };
 struct Box : Shape { Vec4 halfExtents; };
-struct Body { const Shape* shape; int key; const Transform* transform; };
-struct Input { int filter; float tolerance; };
+struct Body {
+    const Shape* shape;
+    int key;
+    const Transform* transform;
+    const Transform& getTransform() const { return *transform; }
+};
+struct Input {
+    int filter;
+    float tolerance;
+    float getTolerance() const { return tolerance; }
+};
 struct Contact { Vec4 position, normal; };
 
-struct hkBool {
-    unsigned char value;
-    hkBool(bool b) : value(b) {}
+struct ConstraintOwner;
+struct ContactRecord {
+    Contact point;
+    unsigned id;
+};
+struct Output {
+    ContactRecord* firstFree;
+    ConstraintOwner* owner;
+};
+typedef unsigned short ContactId;
+const ContactId INVALID_ID = 0xffff;
+struct ContactMgr {
+    virtual ~ContactMgr();
+    virtual void v1();
+    virtual ContactId addContactPoint(const Body&, const Body&, const Input&, Output&, const void*, Contact&);
+    virtual void reserveContactPoints(int);
+    virtual void removeContactPoint(ContactId, ConstraintOwner&);
+};
+struct hkSphereBoxAgent {
+    virtual ~hkSphereBoxAgent();
+    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void vf05(const Body&, const Body&, const Input&, Output&);
+    unsigned short memSizeAndFlags;
+    short referenceCount;
+    ContactMgr* mgr;
+    ContactId contactId;
 };
 
-// Sphere against an oriented box. The normal stores the signed distance in w.
-// FUNCTION: 00a7c540
-hkBool Collision_ContactNormal(const Body& a, const Body& b, const Input& input, Contact& out) {
-    const Vec4& center = a.transform->translation;
-    Vec4 local, absPos, nearest, delta;
-    local.setTransformedInversePos(*b.transform, center);
+// Inlined sphere/box contact calculation, also present at 00a7d590.
+static __forceinline bool getClosestPoint(const Body& a, const Body& b, const Input& input, Contact& out) {
+    const Vec4& center = a.getTransform().translation;
+    Vec4 local, nearest, delta;
+    local.setTransformedInversePos(b.getTransform(), center);
     const Box* box = static_cast<const Box*>(b.shape);
     const Shape* sphere = a.shape;
     const Vec4& extent = box->halfExtents;
-    absPos.setAbs(local);
-    nearest.setMin(absPos, extent);
-    delta.setSub(nearest, absPos);
+    // Reflect into the positive octant and clamp the center to the box.
+    delta.setAbs(local);
+    nearest.setMin(delta, extent);
+    // Keep the absolute coordinates in x87 registers for the inside test
+    // while reusing their stack vector for the displacement.
+    double az = delta.z;
+    double ay = delta.y;
+    double ax = delta.x;
+    delta.x = nearest.x - ax;
+    delta.y = nearest.y - ay;
+    delta.z = nearest.z - az;
+    delta.w = nearest.w - delta.w;
     float distance;
-    if (delta.lessZero() & 14) {
+    int mask = delta.lessZero();
+    if (mask & 14) {
         float length = delta.normalize3();
         distance = length - (box->radius + sphere->radius);
-        if (distance > input.tolerance) {
+        if (distance > input.getTolerance()) {
             return false;
         }
         delta.flipSign3(local);
         delta.negate3();
-        b.transform->rotate(delta, out.normal);
+        b.getTransform().rotate(delta, out.normal);
     } else {
-        float dx = absPos.x - extent.x;
-        float dy = absPos.y - extent.y;
-        float dz = absPos.z - extent.z;
+        // Inside the box, choose the closest face. Equal distances favor the later axis.
+        float dx = ax - extent.x;
+        float dy = ay - extent.y;
+        float dz = az - extent.z;
         int axis;
         if (dx > dy) {
             if (dx > dz) {
                 axis = 0;
-                out.normal.setXYZ(b.transform->axis[48]);
+                out.normal.setXYZ(b.getTransform().axis[0]);
                 distance = dx;
             } else {
                 axis = 2;
-                out.normal.setXYZ(b.transform->axis[2]);
+                out.normal.setXYZ(b.getTransform().axis[2]);
                 distance = dz;
             }
         } else {
             if (dy > dz) {
                 axis = 1;
-                out.normal.setXYZ(b.transform->axis[1]);
+                out.normal.setXYZ(b.getTransform().axis[1]);
                 distance = dy;
             } else {
                 axis = 2;
-                out.normal.setXYZ(b.transform->axis[2]);
+                out.normal.setXYZ(b.getTransform().axis[2]);
                 distance = dz;
             }
         }
         if (local[axis] < 0.0f) out.normal.negate4();
         distance = distance - box->radius - sphere->radius;
     }
-    out.position.setAddMul(center, -distance - sphere->radius, out.normal);
+    const float& scale = -distance - sphere->radius;
+    out.position.setAddMul(center, scale, out.normal);
     out.normal.w = distance;
     return true;
+}
+
+// processCollision. Keep a single contact ID while the sphere is within
+// tolerance and commit a record only when the manager accepts the contact.
+// FUNCTION: 00a7c540
+void hkSphereBoxAgent::vf05(const Body& a, const Body& b, const Input& input, Output& output) {
+    timerMark("TtSphereBox");
+    ContactRecord* record = output.firstFree;
+    if (getClosestPoint(a, b, input, record->point)) {
+        if (contactId == INVALID_ID) {
+            contactId = mgr->addContactPoint(a, b, input, output, 0, record->point);
+        }
+        if (contactId != INVALID_ID) {
+            record->id = contactId;
+            ++output.firstFree;
+        }
+    } else if (contactId != INVALID_ID) {
+        mgr->removeContactPoint(contactId, *output.owner);
+        contactId = INVALID_ID;
+    }
+    timerMark("Et");
 }

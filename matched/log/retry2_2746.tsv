@@ -1,0 +1,1 @@
+00879d80	97.4	436	15	default	improved from 50.6%: Caching NavSys before the repeated nav test restores dl reuse and register order. Explicit Vec3 copies into subtraction align SSE loads. XMM operands and final angle loads differ (12 grouped attempts).

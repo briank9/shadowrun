@@ -1,0 +1,1 @@
+00a7c540	99.3	588	23	/O2 /Gy	improved from 11.8%: updated upstream baseline verified. Restored processCollision timers and contact lifetime. Saving absolute z/y/x as doubles permits three vector slots. Eight bytes differ in the first timer spill and x87 scheduling. All eight relocations verified. 12 grouped compiles.

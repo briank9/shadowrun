@@ -1,0 +1,1 @@
+00812600	95.4	546	23	default	improved from 38.7%: Cache iterators, use Tn(item) on the second comparison and volatile Current() for reloads, and score slots into float[2]. 1316 B, all 44 branches and 37 relocations verified. Option registers, market/iterator stack offsets and scheduling differ. 12 grouped compiles (1357 builds).

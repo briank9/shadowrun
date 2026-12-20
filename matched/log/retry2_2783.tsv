@@ -1,0 +1,1 @@
+0095a400	85.1	891	42	default	improved from 75.6%: Memberwise vector assignment and scalar reference before both quaternion adds restore the fourth lane. Unrolled real-square adds eliminate a spill. 1507 bytes, translation and quaternion SSE2 scheduling still differ. 29 grouped, 13 standalone. Direct translation lane reads from 0095b0e0 did not help.

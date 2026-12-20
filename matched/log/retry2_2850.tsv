@@ -1,0 +1,1 @@
+0095b0e0	98.6	480	23	default	improved from 58.9%: Adapted 0095a9f0 with getReal() in the cross term and direct translation lane reads. Tn on the flag store restores 1860 bytes. Parentless load order and flag loop differ. Verified 11 branches, both calls, zero and minus-half. 15 grouped compiles.

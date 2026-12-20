@@ -1,4 +1,4 @@
-// STATUS: 50.6% structure/calls/frame right; scratch-register rotation (eax/ecx/edx) and xmm role choices in the dir/len math and nav-chain loads differ, loop head gets alignment padding
+// STATUS: 97.4% XMM operand choices in vector scaling and loop, load order in final angle calculation
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
@@ -9,7 +9,13 @@ struct Vec3 {
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-inline Vec3 operator-(const Vec3& a, Vec3 b) { Vec3 r; r.x = a.x - b.x; r.y = a.y - b.y; r.z = a.z - b.z; return r; }
+inline Vec3 operator-(const Vec3& a, const Vec3& b) {
+    Vec3 r;
+    r.x = a.x - b.x;
+    r.y = a.y - b.y;
+    r.z = a.z - b.z;
+    return r;
+}
 extern const float g_zero;                                      // 0xf1b18c
 inline const Vec3& ZeroVec() { static Vec3 v(g_zero, g_zero, g_zero); return v; }
 
@@ -21,19 +27,19 @@ struct SearchResult {
     int idx;            // +0x04
     int pad[3];
     Vec3 pos;           // +0x14
-    void Reset();                                               // 0x5e6e40
+    SearchResult();                                             // 0x5e6e40
 };
 struct YawPitch {
-    float yaw, pitch, r;
-    void Set(const Vec3* v);                                    // 0x598270
+    float pitch, yaw, distance;
+    YawPitch& FromVector(const Vec3& v);                        // 0x598270
 };
 
 struct Nav {
     char pad_0[0x15];
     bool active;        // +0x15
     bool Check(SearchResult* r, int kind, void* filter);        // 0x594be0
-    int SearchRank(const Vec3* p, int n, SearchResult* r, int a, int b);   // 0x594c20
-    bool SlotClaim(const Vec3* p, int n, SearchResult* r, int a, int b);   // 0x595d60
+    bool SearchRank(const Vec3* p, int n, SearchResult* r, int a, int b);// 0x594c20
+    bool SlotClaim(const Vec3* p, int n, SearchResult* r, int a, int b);// 0x595d60
     int GetIndex(SearchResult* r);                              // 0x596180
 };
 struct NavSys { Nav* nav; };
@@ -47,7 +53,7 @@ struct Target {
     Vec3 pos;           // +0xb4
 };
 struct Frame { char pad_0[0x24]; Vec3 pos; };
-struct HRef { Target* Get(); };                                 // 0x4ce200
+struct HRef { unsigned handle; Target* Get(); };                // 0x4ce200
 
 struct Unit {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
@@ -74,7 +80,7 @@ struct Entry;
 struct Game {
     char pad_0[0x10d];
     bool online;        // +0x10d
-    void SendMagic(Unit* src, int magic, const Vec3* pos, const Vec3* ang, Unit* target, unsigned v);  // 0x722800
+    void SendMagic(Unit* src, int magic, const Vec3* pos, const Vec3* ang, Unit* target, unsigned v);// 0x722800
 };
 extern Game* g_game;                                            // 0x1279074
 
@@ -93,7 +99,7 @@ __forceinline Unit* Resolve(HandleEntry* p, unsigned h) {
     return 0;
 }
 
-struct TableRef { Entry* Get(); };                              // 0x8799e0
+struct TableRef { unsigned handle; Entry* Get(); };             // 0x8799e0
 
 namespace sr {
 struct Resurrection {
@@ -128,10 +134,9 @@ void Minion::vf2F(const Vec3* pos, int b)
     if (g->online) {
         Vec3 ang = ZeroVec();
         Vec3 target;
-        Nav* nav = GetNav();
-        if (nav != 0 && nav->active) {
-            Target* t = u->h60.Get();
-            Vec3 d = t->pos - *pos;
+        NavSys* sys = g_world->sys;
+        if (sys->nav && sys->nav->active) {
+            Vec3 d = Vec3(u->h60.Get()->pos) - *pos;
             float sq = d.x * d.x + d.y * d.y + d.z * d.z;
             float len = (float)sqrt(sq);
             float dist = len;
@@ -139,7 +144,6 @@ void Minion::vf2F(const Vec3* pos, int b)
             d.x *= inv; d.y *= inv; d.z *= inv;
             Vec3 p = *pos;
             SearchResult res;
-            res.Reset();
             GetNav()->SearchRank(&p, 4, &res, 1, 0);
             int n;
             for (n = 10; (res.idx == -1 || !GetNav()->Check(&res, 0xff3, &g_navFilter) || GetNav()->GetIndex(&res) == 0xff1)
@@ -150,7 +154,6 @@ void Minion::vf2F(const Vec3* pos, int b)
                 p.y = d.y * f + pos->y;
                 p.z = d.z * f + pos->z;
                 SearchResult res2;
-                res2.Reset();
                 if (!GetNav()->SlotClaim(&p, 4, &res2, 0, 1)) {
                     if (res2.idx == -1) continue;
                     GetNav()->SlotClaim(&res2.pos, 4, &res2, 0, 1);
@@ -172,11 +175,11 @@ void Minion::vf2F(const Vec3* pos, int b)
             target = *pos;
         }
         Frame* fr = u->GetFrame(u->h60.Get());
-        Vec3 dd = *pos - fr->pos;
+        Vec3 dd = Vec3(*pos) - Vec3(fr->pos);
         YawPitch yp;
-        yp.Set(&dd);
-        ang.y = yp.pitch;
-        ang.x = yp.yaw;
+        yp.FromVector(dd);
+        ang.y = yp.yaw;
+        ang.x = yp.pitch;
         g->SendMagic(u, MagicId(), &target, &ang, 0, (unsigned)-1);
     }
 }
