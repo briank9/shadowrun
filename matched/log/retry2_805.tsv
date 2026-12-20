@@ -1,0 +1,5 @@
+addr	variant	score	notes
+00758370	g6_0936_v1	89.7%	replaced union { unsigned flags; unsigned short bits; } with unsigned flags = 0 (3816/3816B)
+00758370	g6_0937_v2	89.8%	declared damageType, minion, flags before attackerId/victimId (3816/3816B)
+00758370	g6_0938_v3	89.7%	unsigned flags = 0 and swapped source/target lookup order (3816/3816B)
+00758370	g6_0939_v4	90.4%	declared attacker/victim before int type = 0 (3816/3816B, tied main 90.4%)
