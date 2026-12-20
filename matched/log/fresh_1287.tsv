@@ -1,0 +1,3 @@
+004e6750	MATCH	100.0%	004e6750_Vec_Resize8Byte.cpp replaced manual mul+seto Heap_Alloc with real new (g_allocDesc) Pair8[n] and delete[]
+00b9f645	PARTIAL	26.9%	Xui_HandleMessage (left at main 26.9%)
+00786e80	PARTIAL	77.2%	00786e80_FUN_00786e80.cpp improved 26.7%->77.2% (57/57B) using volatile unsigned short* vk = &p->u[4]

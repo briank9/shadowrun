@@ -1,0 +1,3 @@
+0093c200	PARTIAL	58.1%	tested IdBits bitfield, unsigned short local, and cast variants (28.9%-32.0%), kept main 58.1%
+0046db40	PARTIAL	58.0%	Pool_LinkNodeLocked (left at main 58.0%)
+00448d10	PARTIAL	57.9%	Vignette1::vf03 (left at main 57.9%)
