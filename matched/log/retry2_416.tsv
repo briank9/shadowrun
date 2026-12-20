@@ -1,0 +1,1 @@
+00871160	sr::Vision::vf16	PARTIAL	28.4%	4 compiled variants tested; adding /GS- under SP1 /O2 /Gy /EHsc /arch:SSE2 boosted 26.4%->28.4%
