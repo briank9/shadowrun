@@ -1,0 +1,3 @@
+00aa3560	Havok_FUN_00aa3560	338	PARTIAL	3.8%	00aa3560_Havok_FUN_00aa3560.cpp	3 variants compiled (v1..v3); Havok float packer written from disassembly (NOFILE -> 3.8%)
+00bc8b00	FUN_00bc8b00	339	PARTIAL	18.9%	00bc8b00_FUN_00bc8b00.cpp	7 variants compiled (v1..v7); SSE2 quaternion multiply written from disassembly (NOFILE -> 18.9%)
+00bc5d20	FUN_00bc5d20	347	PARTIAL	18.4%	00bc5d20_FUN_00bc5d20.cpp	3 variants compiled (v1..v3); SSE2 vec3 force+torque cross product written from disassembly (NOFILE -> 18.4%)
