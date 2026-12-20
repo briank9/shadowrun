@@ -1,0 +1,3 @@
+009e14f0	90.6	60	3	/O2 /Gy /arch:SSE	tied main 90.6% (v1 90.6%, v2_ox 90.6%, v3_nosse 21.5%); omitted duplicate
+009f6c50	90.6	60	3	/O2 /Gy /arch:SSE	tied main 90.6% (v1 90.6%, v2_ox 90.6%, v3_nosse 20.7%); omitted duplicate
+00af42b0	90.5	60	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	tied main 90.5% (v1 90.5%, v2_rtm 90.5%, v3_hav 90.5%); omitted duplicate
