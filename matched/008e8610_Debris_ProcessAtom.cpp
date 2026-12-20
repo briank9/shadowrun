@@ -1,4 +1,4 @@
-// STATUS: 49.3% 64-bit Key::operator== improved from 45.8% (+3.5%); frame four bytes larger, reference null checks and resize loop registers still differ
+// STATUS: MATCH
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
 struct AllocDesc { int value; };
@@ -10,7 +10,8 @@ inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
 struct Tree { bool IsAncestorOf(Tree*); };
 extern Tree *g_atomListType, *g_primitiveType;
-struct Atom { int vptr; unsigned handle; Tree* type; long refs; };
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+struct Atom { int vptr; unsigned handle; Tree* type; long refs; void Destroy(); };
 struct HandleEntry { Atom* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __forceinline Atom* Resolve(HandleEntry* p, const unsigned& h) {
@@ -28,13 +29,20 @@ __forceinline Atom* Resolve(HandleEntry* p, const unsigned& h) {
 }
 template<class T> struct Ref {
     unsigned h;
-    Ref();
+    Ref() : h(0) {}
     Ref(T* o) {
         h = o ? o->handle : 0;
         if (o) InterlockedIncrement(&o->refs);
     }
-    ~Ref();
-    void Assign(const Ref&);
+    __declspec(noinline) void Release() { // 0x402cf0
+        T* obj = Get();
+        if (obj && !InterlockedDecrement(&obj->refs)) obj->Destroy();
+    }
+    ~Ref() { Release(); }
+    void AssignAtom(Atom*);
+    __declspec(noinline) void Assign(const Ref& other) { // 0x49b540
+        AssignAtom(other.Get());
+    }
     Ref& operator=(const Ref& o) { Assign(o); return *this; }
     T* Get() const { return static_cast<T*>(Resolve(&g_HandleTable[h & 0xffff], h)); }
 };
@@ -77,7 +85,12 @@ struct Transform {
     Transform& operator=(const Transform&);
 };
 struct Material { unsigned h; void* Lookup(); };
-struct Key { int a, b; bool operator==(const Key& o) const { return *(const unsigned __int64*)this == *(const unsigned __int64*)&o; } };
+struct Key {
+    int a, b;
+    bool operator==(const Key& o) const {
+        return *(const unsigned __int64*)this == *(const unsigned __int64*)&o;
+    }
+};
 extern Key g_none;
 
 struct AtomList : Atom {
@@ -113,7 +126,8 @@ void Debris_ProcessAtom(int index, AtomList* output, Atom* atom, const Mat3x4& m
         IndexedPrimitive* src = static_cast<IndexedPrimitive*>(atom);
         if (src->key == g_none) return;
         DebrisPrimitive* group = 0;
-        for (int i = 0; i < output->atoms.count; ++i) {
+        int count = output->atoms.count;
+        for (int i = 0; i < count; ++i, count = output->atoms.count) {
             DebrisPrimitive* item = static_cast<DebrisPrimitive*>(output->atoms[i].Get());
             if (item->key == src->key) {
                 group = item;
@@ -122,8 +136,10 @@ void Debris_ProcessAtom(int index, AtomList* output, Atom* atom, const Mat3x4& m
         }
         if (!group) {
             group = CreateDebris(4);
-            group->key.b = src->key.b;
-            group->key.a = src->key.a;
+            Key& dest = group->key;
+            int a = src->key.a, b = src->key.b;
+            dest.b = b;
+            dest.a = a;
             group->SetMaterial(src->material.Lookup());
             output->atoms.Append(Ref<Atom>(group));
         }

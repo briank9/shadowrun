@@ -1,5 +1,6 @@
-// STATUS: 49.5% stack slots, SSE2 conversion order and registers differ (+29 bytes)
+// STATUS: 98.1% same size, call setup and register allocation differ
 #include <math.h>
+
 extern const float g_zero, g_one, g_pi, g_piOver6;
 
 struct Vec3 {
@@ -13,25 +14,104 @@ struct Vec3 {
         v.x *= k; v.y *= k; v.z *= k;
         return v;
     }
-    Vec3 operator+(const Vec3& v) const { return Vec3(x+v.x, y+v.y, z+v.z); }
     Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
     void Blend(const Vec3& v, float t) {
         float s = (float)((double)g_one - t);
-        *this = Vec3(x*s + v.x*t, y*s + v.y*t, z*s + v.z*t);
+        x = x*s + v.x*t; y = y*s + v.y*t; z = z*s + v.z*t;
     }
+    float LengthSquared() const { return x * x + y * y + z * z; }
+    __forceinline void SetCross(const Vec3& a, const Vec3& b) {
+        x = a.y * b.z - a.z * b.y;
+        y = a.z * b.x - a.x * b.z;
+        z = a.x * b.y - a.y * b.x;
+    }
+    __forceinline void SetScaled(const Vec3& v, float s) {
+        x = v.x * s; y = v.y * s; z = v.z * s;
+    }
+    Vec3 Cross(const Vec3& o) const {
+        return Vec3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x);
+    }
+    float GetX() const { return x; }
+    float GetY() const { return y; }
     void Normalize() {
-        float inv = 1.0f / (float)sqrt((double)(float)(x*x + y*y + z*z));
+        double xf = GetX();
+        float inv = 1.0f / (float)sqrt((double)(float)(xf*xf + GetY()*GetY() + z*z));
         x = inv*x; y = inv*y; z = inv*z;
     }
 };
 const Vec3& DefaultDirection(); // 0x7278e0
 struct Sphere { Vec3 center; float radius; };
 struct Matrix {
-    Vec3 u,v,w,position;
-    __forceinline Matrix() : u(g_one, g_zero, g_zero), v(g_zero, g_one, g_zero),
-               w(g_zero, g_zero, g_one), position(g_zero, g_zero, g_zero) {}
-    __declspec(noalias) void BuildOrthonormalFrame(const Vec3&, int, int, int); // 0x5294e0
+    Vec3 axis[3],position;
+    __forceinline Matrix() {
+        axis[0] = Vec3(g_one, g_zero, g_zero);
+        axis[1] = Vec3(g_zero, g_one, g_zero);
+        axis[2] = Vec3(g_zero, g_zero, g_one);
+        position = Vec3(g_zero, g_zero, g_zero);
+    }
+    __declspec(noinline) void BuildOrthonormalFrame(const Vec3&, int, int, int); // 0x5294e0
 };
+extern const float g_negOne;        // 0xf1b1b8
+
+inline float Abs(float f) {
+    int bits = *(int*)&f & 0x7fffffff;
+    return *(float*)&bits;
+}
+
+void Matrix::BuildOrthonormalFrame(const Vec3& v, int i, int j, int k) {
+    float zero = g_zero;
+    float lengthSq = v.LengthSquared();
+    if (Abs(lengthSq - zero) <= 1.0e-6f) return;
+    Vec3 first, second = axis[j];
+    Vec3 third;
+    Vec3 crossA = second.Cross(v);
+    float a = crossA.LengthSquared();
+    if (k == -1) {
+        if (Abs(a - zero) <= 1.0e-6f) return;
+        k = 3 - i - j;
+        float s = g_one / (float)sqrt(a);
+        third.SetScaled(crossA, s);
+        if ((j + 1) % 3 == i) {
+            first.SetCross(third, second);
+        } else {
+            third.x = -third.x; third.y = -third.y; third.z = -third.z;
+            first.SetCross(second, third);
+        }
+    } else {
+        first = axis[i];
+        Vec3 crossB = first.Cross(v);
+        float b = crossB.LengthSquared();
+        float one = g_one;
+        float negOne = g_negOne;
+        float inv = one / (float)sqrt(lengthSq);
+        first.SetScaled(v, inv);
+        if (a > b) {
+            if ((j + 1) % 3 == i) {
+                float s = one / (float)sqrt(a);
+                third.SetScaled(crossA, s);
+                second.SetCross(first, third);
+            } else {
+                float s = negOne / (float)sqrt(a);
+                third.SetScaled(crossA, s);
+                second.SetCross(third, first);
+            }
+        } else {
+            if ((j + 1) % 3 == i) {
+                float s = negOne / (float)sqrt(b);
+                third.SetScaled(crossB, s);
+                second.SetCross(first, third);
+            } else {
+                float s = one / (float)sqrt(b);
+                third.SetScaled(crossB, s);
+                second.SetCross(third, first);
+            }
+        }
+    }
+    axis[i] = first;
+    axis[j] = second;
+    axis[k] = third;
+}
+
 struct __declspec(align(16)) Xform {
     Vec3 pos;
     float length;
@@ -113,7 +193,8 @@ bool Cam_ComputeFollowPosition(Camera* camera, Follow* follow, int mode)
     if (!obj) return false;
     Target* target = obj->target;
     if (!target || !target->type->IsA(g_targetClass)) return false;
-    if (!target->Check(1, camera->owner->config->mode)) return false;
+    Config* config = camera->owner->config;
+    if (!target->Check(1, config->mode)) return false;
     follow->factor = 1.0f - target->ratio * 0.75f;
 
     Sphere& bounds = follow->bounds;
@@ -127,18 +208,25 @@ bool Cam_ComputeFollowPosition(Camera* camera, Follow* follow, int mode)
     float angle = g_pi - g_piOver6;
     float limit = (float)cos((double)angle);
     if (dir.y > limit) {
-        volatile float inv = g_one / (float)sqrt((double)(float)(dir.x*dir.x + dir.z*dir.z));
-        double scale = (double)(float)sin(angle) * inv;
+        float inv;
+        *(volatile float*)&inv = g_one / (float)sqrt((double)(float)(dir.x*dir.x + dir.z*dir.z));
+        double scale = (double)(float)sin((double)angle) * inv;
+        double y = limit;
         dir.x *= scale;
+        dir.y = y;
         dir.z *= scale;
-        dir.y = limit;
         dir.Normalize();
     }
     pos -= dir * follow->distance;
     __declspec(align(16)) Matrix matrix;
     matrix.BuildOrthonormalFrame(dir, 2, 1, 0);
-    matrix.position = bounds.center + dir * bounds.radius;
-    float r = bounds.radius;
+    Vec3 offset = dir * bounds.radius;
+    Vec3 posOut;
+    posOut.x = bounds.center.x + offset.x;
+    posOut.y = bounds.center.y + offset.y;
+    posOut.z = bounds.center.z + offset.z;
+    matrix.position = posOut;
+    const float& r = bounds.radius;
     Vec3 scale(r, r, 2.0f*r);
     Xform transform;
     transform.Set(matrix, scale);
@@ -159,7 +247,8 @@ bool Cam_ComputeFollowPosition(Camera* camera, Follow* follow, int mode)
         }
     }
     if (target->HasItem(11)) {
-        Attachment* a = target->GetItem(11)->attachment.Get();
+        Item* item = target->GetItem(11);
+        Attachment* a = item->attachment.Get();
         if (a) camera->AddObject(a->model.Get());
     }
     camera->mode = mode;

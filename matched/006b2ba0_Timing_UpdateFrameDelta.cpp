@@ -1,4 +1,4 @@
-// STATUS: 44.8% structure/calls/stack frame match; local slot assignment (count n kept in memory, root shares its slot), xmm0/xmm1 roles in frame-scale math and a few eax/ecx rotations differ
+// STATUS: 94.7% Stack packing, frame-scale XMM roles and draw dispatch register choices differ.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x01941a14
 extern void* g_heap;                                  // 0x011e86d8
@@ -132,7 +132,8 @@ struct Lookup {
     Curve* CheckVersion(int);                 // 0x55fbf0
 };
 struct LookupHandle { Lookup* Get(); };       // 0x504b30
-struct FxData { char pad[0x18]; Effect* effect; char pad1c[0x24 - 0x1c]; int* root; };
+struct Opts;
+struct FxData { char pad[0x18]; Effect* effect; char pad1c[0x24 - 0x1c]; Opts** root; };
 struct Pool {
     char pad[0x40];
     FxData* fx;
@@ -145,13 +146,14 @@ struct Script {
     Camera cam;
     char pad61[0x220 - 0x61];
     Matrix4* world;
+    Matrix4* World() const { return world ? world : 0; } // Conditional load keeps the multiply argument order.
     char pad224[0x228 - 0x224];
     float fov;
     Pool* AllocNextSlot(int);                 // 0x5583f0
     Pool* BuildParamList(Pool* pool, int, Lookup* l, int r);   // 0x55c7c0
 };
 unsigned Table_GetIdAndFlag(Pool* pl, unsigned idx, unsigned char* out);    // 0x562db0
-void Draw_DispatchPass(Script* s, unsigned char flag, Pool* pl, int root, int, int mode, unsigned count, void** dst, int stride);
+void Draw_DispatchPass(Script* s, unsigned char flag, Pool* pl, Opts* root, int, int mode, unsigned count, void** dst, int stride);
 void Thunk_VCallAc_Global(Pool* pl);          // 0x562860
 
 struct Packed { void* p; };
@@ -195,11 +197,12 @@ struct System {
     Particle* wrapEnd;
     char pad284[0x28c - 0x284];
     EmitterHandle emitter;
-    __forceinline unsigned Total(const int& n) {
+    __forceinline unsigned Total(int n) {
         int k;
         if (end < wrap && (k = wrapEnd - wrap) >= 0)
             return k + n;
-        return n;
+        // The unwrapped path reloads the saved count from the stack.
+        return static_cast<const volatile int&>(n);
     }
 };
 struct Node { Node* next; Node* prev; System* sys; };
@@ -257,9 +260,8 @@ bool ParticleManager::Render(Script* s, int pass)
     for (int i = 0; i < systems.count; i++) {
         System* sys = systems.arr.data[i];
         unsigned cnt;
-        int v;
         if (sys->def->type == 3) {
-            v = sys->end - sys->begin;
+            int v = sys->end - sys->begin;
             cnt = v;
             if (sys->Total(v) < 4)
                 cnt = 0;
@@ -280,8 +282,8 @@ bool ParticleManager::Render(Script* s, int pass)
         if (!pl)
             continue;
         pl->InitOnce(s);
-        v = *pl->fx->root;
-        if (!v)
+        Opts* root = *pl->fx->root;
+        if (!root)
             continue;
         Material* mat = l->material.Get();
         unsigned char flag;
@@ -309,7 +311,7 @@ bool ParticleManager::Render(Script* s, int pass)
         fx->SetVector(hCamPos, &cam);
         fx->SetFloat(hNow, (float)g_clock->now);
         Matrix4 world;
-        world.CopyFrom(*s->world);
+        world.CopyFrom(*s->World());
         Matrix4 wv;
         wv.CopyFrom(Mat44_Multiply(s->cam.GetView(), world));
         fx->SetMatrix(hWV, &wv);
@@ -337,7 +339,7 @@ bool ParticleManager::Render(Script* s, int pass)
                     total += k;
             }
             void* dst = 0;
-            Draw_DispatchPass(s, flag, pl, v, 0, sys->def->mode, total, &dst, 0x30);
+            Draw_DispatchPass(s, flag, pl, root, 0, sys->def->mode, total, &dst, 0x30);
             flag = 0;
             if (dst) {
                 if (k)
@@ -347,7 +349,7 @@ bool ParticleManager::Render(Script* s, int pass)
             }
         } else {
             void* dst = 0;
-            Draw_DispatchPass(s, flag, pl, v, 0, sys->def->mode, cnt, &dst, 0x30);
+            Draw_DispatchPass(s, flag, pl, root, 0, sys->def->mode, cnt, &dst, 0x30);
             flag = 0;
             if (dst) {
                 memcpy(dst, sys->begin, cnt * 0x30);

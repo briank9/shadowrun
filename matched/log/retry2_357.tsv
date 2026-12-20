@@ -1,0 +1,3 @@
+00b49cb0	100.0	52	4	/O2 /Gy /EHsc /GS-	improved from 45.4%: return hkFormat by value and repeat int(end - p) in clamp to swap edi/ebp. Corrected XML marker to <hksection. Includes 1 sink compile (61 variants).
+004390a0	100.0	32	3	default	improved from 45.3%: reused 00439010 MenuData::Count() inline getter with one shared handled store. Removed 1310 override.
+0077b070	100.0	225	14	default	improved from 45.2%: five args to CreateEntity after GetId, imported InterlockedDecrement, nothrow SetName, Tn on alignment ID and squad text. Includes 5 sink compiles (383 variants, 3 failed).
