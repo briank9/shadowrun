@@ -1,4 +1,4 @@
-// STATUS: 65.1% structure complete; only ebx/ebp swapped for leader+e1 vs e2 (2-byte shift drags the score) and the special=false store scheduled 3 insns early
+// STATUS: 65.9% (1283/1282 bytes). Leader uses ebx instead of ebp. The entry comparison and special flag initialization run early.
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 
@@ -155,17 +155,17 @@ float Bot_Resurrection::vf3B() {
         }
     }
     if (dist >= 0.0f && weight * 60.0 > dist) {
-        Entry* e2;
-        Entry* e1 = g_entryFinder->Find(&target, 0.0f, 0);
-        e2 = g_entryFinder->Find(&pos, 0.0f, 0);
-        if (e1) {
-            int c = e1->Classify(o->GetId());
-            if (c == 0) {
+        Entry* targetEntry = g_entryFinder->Find(&target, 0.0f, 0);
+        Entry* currentEntry = g_entryFinder->Find(&pos, 0.0f, 0);
+        const bool differentEntries = targetEntry != currentEntry;
+        if (targetEntry) {
+            int classification = targetEntry->Classify(o->GetId());
+            if (classification == 0) {
                 if (!special) {
-                    if (e1 != e2 && dist > 10.0f) return 0;
+                    if (differentEntries && dist > 10.0f) return 0;
                     dist = dist * 10.0;
                 }
-            } else if (c == 3) {
+            } else if (classification == 3) {
                 dist = dist / 10.0;
             }
         }

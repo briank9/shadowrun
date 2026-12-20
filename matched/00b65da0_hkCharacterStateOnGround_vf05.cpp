@@ -1,76 +1,146 @@
-// FUNCTION: 0x00b65da0
-// STATUS: 1.8% (draft partial; hkCharacterStateOnGround vf05)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 99.3% x87 load order differs for the lateral speed and first cross product.
+// FLAGS: /O2 /Gy /EHsc
 #include <math.h>
-struct hkVec4 { float x, y, z, w; };
-void Havok_hk_00b65900(int nextState, float* input, float* output);
-void Havok_hk_00b68180(void* info, float* output);
+
+struct __declspec(align(16)) hkVector4 {
+    float x, y, z, w;
+
+    __forceinline void set(float a, float b, float c, float d) {
+        x = a; y = b; z = c; w = d;
+    }
+    __forceinline void operator=(const hkVector4& a) {
+        x = a.x; y = a.y; z = a.z; w = a.w;
+    }
+    __forceinline float dot3(const hkVector4& a) const {
+        return x * a.x + y * a.y + z * a.z;
+    }
+    __forceinline void add4(const hkVector4& a) {
+        x += a.x; y += a.y; z += a.z; w += a.w;
+    }
+    __forceinline void sub4(const hkVector4& a) {
+        x -= a.x; y -= a.y; z -= a.z; w -= a.w;
+    }
+    __forceinline void subMul4(float s, const hkVector4& a) {
+        x -= s * a.x; y -= s * a.y; z -= s * a.z; w -= s * a.w;
+    }
+    __forceinline void addMul4(float s, const hkVector4& a) {
+        x += s * a.x; y += s * a.y; z += s * a.z; w += s * a.w;
+    }
+    __forceinline void mul4(float s) {
+        x *= s; y *= s; z *= s; w *= s;
+    }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
+        float cx = a.y * b.z - a.z * b.y;
+        float cy = a.z * b.x - a.x * b.z;
+        float cz = a.x * b.y - a.y * b.x;
+        set(cx, cy, cz, 0.0f);
+    }
+    __forceinline float normalizeWithLength3() {
+        float length = sqrtf(dot3(*this));
+        float inv = 1.0f / length;
+        // Round all four components to memory before projecting the velocity.
+        volatile hkVector4& a = *this;
+        a.x *= inv; a.y *= inv; a.z *= inv; a.w *= inv;
+        return length;
+    }
+};
+
+struct hkStepInfo {
+    float m_startTime, m_endTime, m_deltaTime, m_invDeltaTime;
+};
+
+struct hkCharacterInput {
+    float m_inputLR, m_inputUD;
+    bool m_wantJump;
+    hkVector4 m_up, m_forward;
+    bool m_atLadder, m_isSupported;
+    hkVector4 m_surfaceNormal, m_surfaceVelocity;
+    hkStepInfo m_stepInfo;
+    hkVector4 m_position, m_velocity, m_characterGravity;
+};
+
+struct hkCharacterOutput {
+    hkVector4 m_velocity;
+};
+
+enum hkCharacterStateType {
+    HK_CHARACTER_ON_GROUND, HK_CHARACTER_JUMPING, HK_CHARACTER_IN_AIR, HK_CHARACTER_CLIMBING
+};
+
+struct hkCharacterContext {
+    void setState(hkCharacterStateType, const hkCharacterInput&, hkCharacterOutput&); // 00b65900
+};
+
+struct hkCharacterMovementUtil {
+    struct hkMovementUtilInput {
+        float m_gain;
+        hkVector4 m_forward, m_up, m_surfaceNormal, m_currentVelocity, m_desiredVelocity;
+        float m_maxVelocityDelta;
+        hkVector4 m_surfaceVelocity;
+    };
+    static void calculateMovement(const hkMovementUtilInput&, hkVector4&); // 00b68180
+};
 
 struct hkCharacterStateOnGround {
     void* vtbl;
-    int pad0;
-    unsigned int m_gain;
-    float m_speed;
-    char m_disablePushing;
-    char m_limitVelocity;
-    char m_allowStepping;
-    void vf05(void* ctx, float* in, float* out);
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+    float m_gain, m_walkSpeed;
+    bool m_killVelocityOnLaunch, m_limitVerticalVelocity, m_disableHorizontalProjection;
+    void vf05(hkCharacterContext&, const hkCharacterInput&, hkCharacterOutput&);
 };
 
-void hkCharacterStateOnGround::vf05(void* ctx, float* in, float* out) {
-    if (((char*)in)[8] != 0) {
-        Havok_hk_00b65900(1, in, out);
+// FUNCTION: 00b65da0
+void hkCharacterStateOnGround::vf05(hkCharacterContext& context, const hkCharacterInput& input, hkCharacterOutput& output) {
+    if (input.m_wantJump) {
+        context.setState(HK_CHARACTER_JUMPING, input, output);
         return;
     }
-    if (((char*)in)[0x30] != 0) {
-        Havok_hk_00b65900(3, in, out);
+    if (input.m_atLadder) {
+        context.setState(HK_CHARACTER_CLIMBING, input, output);
         return;
     }
-    if (((char*)in)[0x31] == 0) {
-        if (!m_disablePushing) {
-            float d = in[6] * in[0x22] + in[4] * in[0x20] + in[5] * in[0x21];
-            out[0] -= d * in[4];
-            out[1] -= d * in[5];
-            out[2] -= d * in[6];
-            out[3] -= d * in[7];
+    if (!input.m_isSupported) {
+        if (m_killVelocityOnLaunch) {
+            float speed = input.m_velocity.dot3(input.m_up);
+            output.m_velocity.subMul4(speed, input.m_up);
         }
-        Havok_hk_00b65900(2, in, out);
+        context.setState(HK_CHARACTER_IN_AIR, input, output);
         return;
     }
-    unsigned int buf[36];
-    float* fb = (float*)buf;
-    buf[0] = m_gain;
-    for (int i = 0; i < 4; ++i) fb[4 + i] = in[8 + i];
-    for (int i = 0; i < 4; ++i) fb[8 + i] = in[4 + i];
-    for (int i = 0; i < 4; ++i) fb[12 + i] = in[0x10 + i];
-    for (int i = 0; i < 4; ++i) fb[16 + i] = in[0x20 + i];
-    fb[20] = in[1] * m_speed;
-    fb[21] = in[0] * m_speed;
-    buf[22] = 0; buf[23] = 0; fb[24] = 100.0f;
-    for (int i = 0; i < 4; ++i) fb[28 + i] = in[0x14 + i];
-    Havok_hk_00b68180(buf, out);
-    if (m_limitVelocity) {
-        float lim = (in[6] * in[0x26] + in[4] * in[0x24] + in[5] * in[0x25]) * in[0x1a];
-        float cur = (in[6] * out[2] + out[0] * in[4] + in[5] * out[1])
-                  - (in[6] * in[0x22] + in[4] * in[0x20] + in[5] * in[0x21]);
-        if ((in[6] * out[2] + in[4] * out[0] + in[5] * out[1] < 0.0f) && cur < lim) {
-            float d = lim - cur;
-            out[0] += d * in[4];
-            out[1] += d * in[5];
-            out[2] += d * in[6];
-            out[3] += d * in[7];
-        }
+
+    hkCharacterMovementUtil::hkMovementUtilInput mi;
+    mi.m_gain = m_gain;
+    mi.m_forward = input.m_forward;
+    mi.m_up = input.m_up;
+    mi.m_surfaceNormal = input.m_surfaceNormal;
+    mi.m_currentVelocity = input.m_velocity;
+    // The x87 code reads walk speed separately for each component.
+    mi.m_desiredVelocity.set(input.m_inputUD * static_cast<const volatile float&>(m_walkSpeed),
+                             input.m_inputLR * m_walkSpeed, 0.0f, 0.0f);
+    mi.m_maxVelocityDelta = 100.0f;
+    mi.m_surfaceVelocity = input.m_surfaceVelocity;
+    hkCharacterMovementUtil::calculateMovement(mi, output.m_velocity);
+
+    if (m_limitVerticalVelocity) {
+        float limit = input.m_characterGravity.dot3(input.m_up) * input.m_stepInfo.m_deltaTime;
+        float change = output.m_velocity.dot3(input.m_up) - input.m_velocity.dot3(input.m_up);
+        if (input.m_up.dot3(output.m_velocity) < 0.0f && change < limit)
+            output.m_velocity.addMul4(limit - change, input.m_up);
     }
-    if (!m_allowStepping) {
-        out[0] -= in[0x14];
-        out[1] -= in[0x15];
-        out[2] -= in[0x16];
-        out[3] -= in[0x17];
-        float up = in[6] * out[2] + out[0] * in[4] + in[5] * out[1];
-        if (up > 0.001f) {
-            float len = sqrtf(out[0]*out[0] + out[1]*out[1] + out[2]*out[2]);
-            float inv = 1.0f / len;
-            out[0] *= inv; out[1] *= inv; out[2] *= inv; out[3] *= inv;
+
+    if (!m_disableHorizontalProjection) {
+        output.m_velocity.sub4(input.m_surfaceVelocity);
+        if (output.m_velocity.dot3(input.m_up) > 0.001f) {
+            // Project relative motion along up onto the surface plane.
+            hkVector4& v = output.m_velocity;
+            float length = v.normalizeWithLength3();
+            float scale = length / input.m_surfaceNormal.dot3(input.m_up);
+            hkVector4 side;
+            side.setCross(input.m_surfaceNormal, v);
+            v.setCross(side, input.m_up);
+            v.mul4(scale);
         }
+        output.m_velocity.add4(input.m_surfaceVelocity);
     }
 }

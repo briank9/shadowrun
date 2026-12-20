@@ -1,4 +1,4 @@
-// STATUS: 48.7% 1302 of 1311 bytes, matrix copied via GetMat, vector spills and event virtual calls differ
+// STATUS: 93.4% 1311 of 1311 bytes, SSE register allocation and event dispatch scheduling differ
 #include <math.h>
 struct Pair {
   int a, b;
@@ -11,12 +11,14 @@ void __cdecl Order_Callback();                     // 0x7fc340
 struct Vec3 {
   float x, y, z;
   Vec3() {}
-  Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-  Vec3 operator-(const Vec3& o) const { return Vec3(x-o.x, y-o.y, z-o.z); }
   float Length() const { float sq = x*x + y*y + z*z; return (float)sqrt((double)sq); }
   Vec3 Normalized() const {
     float scale = 1.0f / Length();
-    return Vec3(x*scale, y*scale, z*scale);
+    Vec3 result;
+    result.x = x * scale;
+    result.y = y * scale;
+    result.z = z * scale;
+    return result;
   }
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
@@ -24,8 +26,10 @@ struct Vec3 {
 struct Mat {
   Vec3 a, b, c, pos;
   Mat() {}
-  Mat& operator=(const Mat& o);                        // 0x4ceb80
-  Vec3& Position() { return pos; }
+  __declspec(noinline) Mat& operator=(const Mat& o) { // 0x4ceb80
+    a = o.a; b = o.b; c = o.c; pos = o.pos;
+    return *this;
+  }
   __forceinline Mat(const Mat& o) {
     a = o.a; b = o.b; c = o.c; pos = o.pos;
   }
@@ -34,13 +38,17 @@ struct Mat {
 
 struct Info { char pad_0[0x90]; Mat mat; __forceinline Mat GetMat() const { return mat; } };
 struct Ref { Info* Get(); int d; };                // 0x4ce200
-inline const Mat& MatOf(Ref& r) { return r.Get()->mat; }
 
+struct Actor;
+struct OrderFormsrEvent;
+struct EventTable {
+  void* v0; void* v1;
+  void (__thiscall *Post)(OrderFormsrEvent*);
+  void* v3; void* v4; void* v5;
+  void (__thiscall *SetTarget)(OrderFormsrEvent*, int, Actor*, Actor*, int, int, int, int, int, int);
+};
 struct OrderFormsrEvent {
-  virtual void v0(); virtual void v1();
-  virtual void Post();
-  virtual void v3(); virtual void v4(); virtual void v5();
-  virtual void SetTarget(int t);
+  EventTable* vt;
   char pad_4[0x80];
   int color;                                       // +0x84
   char pad_88[0x78];
@@ -60,10 +68,13 @@ struct Action {
 };
 struct ActionRef { Action* Get(); };            // 0x71eac0
 struct OwnerRef { int Get(); };                 // 0x6fd750
+typedef int (__thiscall* MakeFn)(Actor*);
+struct ActorTable {
+    void* pad[38];
+    MakeFn Make;                              // +0x98
+};
 struct Actor {
-    V16(v0) V16(v1) V4(v2)
-    virtual void v24(); virtual void v25();
-    virtual int Make(Actor*, Actor*, int, int, int, int, int, int); // +0x98
+    ActorTable* vt;
     char pad4[0x18];
     OwnerRef owner;
     char pad1d[0x60-0x1d];
@@ -76,6 +87,17 @@ struct Actor {
     bool Active();                              // 0x7afa30
     Kind GetKind();                             // 0x611c90
 };
+__forceinline void SendEvent(OrderFormsrEvent*& ev, Actor* o) {
+    MakeFn make = o->vt->Make;
+    EventTable& table = *ev->vt;
+    // VC8 keeps the new event pointer on the stack across the actor query.
+    OrderFormsrEvent* volatile& event = ev;
+    OrderFormsrEvent* msg = event;
+    // Slot 6 takes nine arguments. The actor query at +0x98 takes none.
+    table.SetTarget(msg, make(o), o, o, 0, 0, 0, 0, 0, 0);
+    msg->color = o->color;
+    msg->vt->Post(msg);
+}
 struct Data {
     char pad0[0xb0];
     Pair first;
@@ -120,7 +142,10 @@ void Teleport::vf18()
         if (o->Sweep(o->owner.Get(), &start, &target, d->type, 0.0f, 0)) {
             Action* action = o->action.Get();
             if (action && action->Active()) action->Notify(0x11);
-            Vec3 delta = target - old.Position();
+            Vec3 delta;
+            delta.x = target.x - old.pos.x;
+            delta.y = target.y - old.pos.y;
+            delta.z = target.z - old.pos.z;
             if (!(delta.Length() < 0.1f)) {
                 Vec3 dir = delta.Normalized();
                 __declspec(align(16)) Mat m;
@@ -128,23 +153,23 @@ void Teleport::vf18()
                 m.BuildFrame(&dir, 2, 1, 0);
                 if (o->Active()) index = (index + 1) & 7;
 
+                OrderFormsrEvent* ev;
                 Pair* first = &d->first;
                 if (!(*first == g_NoTeam) && !linked) {
                     handle = 0;
-                    OrderFormsrEvent* ev = new OrderFormsrEvent(*first, o->GetKind(), 3, 0, m, &linked, 0, Order_Callback);
-                    ev->SetTarget(o->Make(o, o, 0, 0, 0, 0, 0, 0));
-                    ev->color = o->color;
-                    ev->Post();
+                    ev = new OrderFormsrEvent(*first, o->GetKind(), 3, 0, m, &linked, 0, Order_Callback);
+                    SendEvent(ev, o);
                 }
-                Update(d, o, &delta, &o->ref.Get()->mat.Position());
+                Update(d, o, &delta, &o->ref.Get()->mat.pos);
                 SpawnAlongPath(d, o, &delta);
                 Pair* last = &d->last;
                 if (!(*last == g_NoTeam)) {
-                    m.Position() = o->ref.Get()->mat.Position();
-                    OrderFormsrEvent* ev = new OrderFormsrEvent(*last, Kind(0x3b), 3, 0, m, 0, 0, Order_Callback);
-                    ev->SetTarget(o->Make(o, o, 0, 0, 0, 0, 0, 0));
-                    ev->color = o->color;
-                    ev->Post();
+                    Info* current = o->ref.Get();
+                    m.pos.x = current->mat.pos.x;
+                    m.pos.y = current->mat.pos.y;
+                    m.pos.z = current->mat.pos.z;
+                    ev = new OrderFormsrEvent(*last, Kind(0x3b), 3, 0, m, 0, 0, Order_Callback);
+                    SendEvent(ev, o);
                 }
                 pending = false;
                 return;
