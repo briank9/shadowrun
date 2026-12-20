@@ -1,0 +1,3 @@
+00a85720	hkSimpleClosestContactCollector::ctor_dtor	251	13.2	PARTIAL	00a85720_hkSimpleClosestContactCollector_ctor_dtor.cpp	v1=13.2%(TlsGetValue+ReadWriteBarrier+rdtsc) v2=13.2%(m_frac+0x2c) v3=13.2%(aligned local)
+00ae9230	Havok::Phys_SetupBoundsQuery	252	20.2	UNCHANGED	00ae9230_Havok_Phys_SetupBoundsQuery.cpp	v1=12.3%(Havok flags+__stdcall hk_00aedbb0) v2=20.2%(lane-by-lane ctx.m_30) v3=3.2%(/arch:SSE2); main=27.8%
+0060cc00	Havok::hk_0060cc00	272	12.5	PARTIAL	0060cc00_Havok_hk_0060cc00.cpp	v1=0.0%(C2182 pad[]) v2=12.1%(vf00..vf15+ReadWriteBarrier+rdtsc) v3=12.5%(ternary m_p4_10)
