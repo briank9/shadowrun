@@ -1,0 +1,1 @@
+0042d2e0	100.0	175	12	default	improved from 53.8%: define Session::Check (0040f8e0) noinline in-file, forceinline HasLevel, const player reference, GetTeam and virtual Limit/Notify via session getters. 217 variants in 3 groups.
