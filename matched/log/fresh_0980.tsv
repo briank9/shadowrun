@@ -1,0 +1,3 @@
+00473750	PARTIAL	83.1	284	00473750_Str_SanitizePathChars.cpp	Baseline unchanged (83.1%)
+007759d0	PARTIAL	83.1	503	007759d0_Cleanup_CallsAndFree.cpp	Baseline unchanged (83.1%)
+00ae0ba0	MATCH	100.0	53	00ae0ba0_Havok_FUN_00ae0ba0.cpp	Sister 00af78c0 hkArray::pushBack template matches byte-for-byte (53/53B)
