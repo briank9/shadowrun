@@ -1,22 +1,22 @@
 # Matching progress
 
-_Updated 2026-12-19 22:15 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-19 22:24 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 66,966 | 71,469 | `███████████████████░` 93.70% |
-| **Code bytes** | 5,232,342 | 8,337,827 | `█████████████░░░░░░░` 62.75% |
+| **Functions** | 66,967 | 71,469 | `███████████████████░` 93.70% |
+| **Code bytes** | 5,233,035 | 8,337,827 | `█████████████░░░░░░░` 62.76% |
 | Close (90-99.9%) | 629 | | |
 
 ## Over time
 
-![history](history.svg?v=66966)
+![history](history.svg?v=66967)
 
-Recent pace: **94 functions/hour** (at this pace the remaining 4,503 would take ~2 days).
+Recent pace: **94 functions/hour** (at this pace the remaining 4,502 would take ~2 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=66966)
+![by function size](sizes.svg?v=66967)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
@@ -24,12 +24,12 @@ Recent pace: **94 functions/hour** (at this pace the remaining 4,503 would take 
 | 16-63 | 27,584 | 28,155 | `███████████████` 98.0% |
 | 64-127 | 9,033 | 9,991 | `██████████████░` 90.4% |
 | 128-511 | 7,504 | 9,061 | `████████████░░░` 82.8% |
-| 512-2047 | 1,475 | 2,480 | `█████████░░░░░░` 59.5% |
+| 512-2047 | 1,476 | 2,480 | `█████████░░░░░░` 59.5% |
 | 2048+ | 71 | 389 | `███░░░░░░░░░░░░` 18.3% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=66966)
+![top contributors](top_contributors.svg?v=66967)
 
 
 ## By game area (largest 25, by name prefix)
@@ -68,7 +68,7 @@ _As of 2026-12-20 03:25 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank10 | 39: fresh_0694, fresh_0695, fresh_0696, fresh_0863, fresh_0873, fresh_0888, fresh_0905, fresh_0928, fresh_0964, fresh_0984, fresh_1070, fresh_1259 ... | 4,528 |
+| briank10 | 36: fresh_0694, fresh_0695, fresh_0696, fresh_0863, fresh_0873, fresh_0888, fresh_0905, fresh_0928, fresh_0964, fresh_0984, fresh_1070, fresh_1259 ... | 4,528 |
 | Steve | 31: havok_001, havok_002, havok_009, havok_010, havok_011, havok_012, havok_021, unlisted_8196, unlisted_8197, unlisted_8198, unlisted_8199, unlisted_8200 ... | 71 |
 | FiveDollarBagel | 15: retry2_859, retry2_860, retry2_861, retry2_867, retry2_870, retry2_968, retry2_970, retry2_973, retry2_974, retry2_977, retry2_980, retry2_984 ... | 20 |
 | BumJamas2 | 5: far_013, far_172, far_173, far_174, near2_104 | 20 |
