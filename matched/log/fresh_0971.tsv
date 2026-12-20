@@ -1,0 +1,3 @@
+0086f3d0	UNCHANGED	84.5%	existing 84.5% partial left unchanged
+00a44ef0	UNCHANGED	84.5%	existing 84.5% Havok partial left unchanged
+006e62c0	IMPROVED	93.8%	literal 1.0f for f6c hoists movss above vptr store (84.4% -> 93.8%, 64/64B)

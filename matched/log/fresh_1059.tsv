@@ -1,0 +1,3 @@
+00786fc0	UNCHANGED	72.2%	existing 72.2% partial left unchanged
+00911680	UNCHANGED	72.2%	existing 72.2% partial left unchanged
+00b6e6c0	MATCH	100.0%	two-level BaseF1/BaseF2 + float literal for fc hoists fld above vptr (72.2% -> 100.0% MATCH, 79/79B)
