@@ -1,0 +1,1 @@
+00799b50	sr::ControlsManager::vf0E	94.4%	unchanged (7 versions: removing int c=fac drops to 79.9%; volatile fac/bool b stay 94.4%, int a=fa4 94.1%)
