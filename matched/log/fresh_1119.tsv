@@ -1,0 +1,1 @@
+00560770	PARTIAL	59.3	Curve_ComputeSegmentParam	00560770_Curve_ComputeSegmentParam.cpp	unchanged: tested 6 variants (cached Key*, early return, sqrt arg order, cast, /MD, /fp:fast); ebx/edi this/target swap remains

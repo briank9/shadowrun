@@ -1,0 +1,1 @@
+00ba32ce	PARTIAL	26.4	Xui_InitBoundsDefaults	00ba32ce_Xui_InitBoundsDefaults.cpp	unchanged: tested 15 variants (init list, non-poly base, Bounds member, /O1 /Gy /Os, /O2 /Gy, /O1 /Oy- /Gy, operator=, temp Points); esi vs ecx and vptr ordering remain
