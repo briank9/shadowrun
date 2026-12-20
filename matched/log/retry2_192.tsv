@@ -1,0 +1,3 @@
+00c1b8c0	94.7	375	yes	/O2 /Gy	kept main 94.7%; tested 4 variants (Havok /GS-, operand swaps, RTM)
+00b0b220	94.6	643	yes	/O2 /Gy	kept main 94.6%; tested 4 variants (Havok /GS-, non-volatile dims, init reorder, RTM)
+009c5e00	94.4	179	yes	/O2 /Gy	kept main 94.4%; tested 6 cl 13.10 variants (early return, ternary, /G7, check order)
