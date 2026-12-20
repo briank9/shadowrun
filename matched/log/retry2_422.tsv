@@ -1,0 +1,1 @@
+00bd4340	Light_ComputeCoefficients	3125	25.7	partial	kept main's 25.7% (exact 3125/3125B); 3 variants tested (v1 8.0%, v2 13.3%, v3 20.9%); algebraic setRotatedDir rewrite regressed from baseline's addMul4 form
