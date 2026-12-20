@@ -1,0 +1,4 @@
+00612af0	47.0	183	10	/O2 /Gy /EHsc /arch:SSE2	9.3% -> 47.0% (182/183B); HandleEntry* ep + volatile HandleEntry + U64 compare matches, only shr edx,8/test dl,1 differs
+0061a050	25.7	183	3	/O2 /Gy /EHsc /arch:SSE2 /MD	kept main (3 versions tested: operator new, inline alloc, pinned symbol)
+00abfb30	38.0	183	7	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	8.7% -> 38.0% (187/183B); const float& hkSetMul matches c1/c2, c0 fld order differs
+00ada990	41.6	185	4	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	NOFILE -> 41.6% (184/185B); _ReadWriteBarrier places rdtsc after name stores, extra push ebx
