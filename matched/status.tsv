@@ -20670,7 +20670,7 @@ matched/00610fb0_Havok_Collidable_vf50.cpp	5aff6123836d	00610fb0	Havok::Collidab
 matched/00610fc0_Collidable_vf01.cpp	46a67a2c069a	00610fc0	Havok::Collidable::vf01	19.3	271
 matched/006110d0_Havok_hk_006110d0.cpp	73f9c88dcaa6	006110d0	Havok::hk_006110d0	28.1	255
 matched/006111d0_Havok_Collidable_vf07.cpp	0947f8564675	006111d0	Havok::Collidable::vf07	29.6	206
-matched/006112a0_Havok_Collidable_vf57.cpp	1c056b801616	006112a0	Havok::Collidable::vf57	52.0	150
+matched/006112a0_Havok_Collidable_vf57.cpp	5c7653e7ec09	006112a0	Havok::Collidable::vf57	100.0	150
 matched/00611340_Havok_Collidable_vf4F.cpp	de1105b955a6	00611340	Havok::Collidable::vf4F	54.2	212
 matched/00611420_Havok__Collidable__vf51.cpp	0c378f5c2635	00611420	Havok::Collidable::vf51	100.0	87
 matched/00611480_Havok__Collidable__vf52.cpp	72bb846ef050	00611480	Havok::Collidable::vf52	100.0	96
@@ -20736,8 +20736,8 @@ matched/00612830_FUN_00612830.cpp	7b06b193d020	00612830	FUN_00612830	100.0	33
 matched/00612860_Tls_DispatchStatus.cpp	c7258790d87e	00612860	Tls_DispatchStatus	100.0	32
 matched/00612880_FUN_00612880.cpp	cafefc40c5df	00612880	FUN_00612880	100.0	21
 matched/006128a0_Havok_SkeletonGlue_vf02.cpp	8d54097f6549	006128a0	Havok::SkeletonGlue::vf02	3.1	193
-matched/00612970_Havok_SkeletonGlue_vf0E.cpp	356c8570f4ff	00612970	Havok::SkeletonGlue::vf0E	13.7	183
-matched/00612a30_Havok_SkeletonGlue_vf0F.cpp	f80b1eef05c8	00612a30	Havok::SkeletonGlue::vf0F	58.9	180
+matched/00612970_Havok_SkeletonGlue_vf0E.cpp	4d0ed24f480a	00612970	Havok::SkeletonGlue::vf0E	100.0	183
+matched/00612a30_Havok_SkeletonGlue_vf0F.cpp	1a6f17c112b9	00612a30	Havok::SkeletonGlue::vf0F	100.0	180
 matched/00612af0_Havok_SkeletonGlue_vf10.cpp	0df1992d0838	00612af0	Havok::SkeletonGlue::vf10	47.0	183
 matched/00612af0_Havok_SkeletonGlue_vf10.cpp	0df1992d0838	00612af0	Havok::SkeletonGlue::vf10	47.0	183
 matched/00612bb0_Havok_SkeletonGlue_vf12.cpp	1ca8f2eac9e1	00612bb0	Havok::SkeletonGlue::vf12	28.2	177
@@ -35171,7 +35171,7 @@ matched/0080a710_sr_Bot_Search_vf01.cpp	a586ae093fb3	0080a710	sr::Bot_Search::vf
 matched/0080a750_FUN_0080a750.cpp	f1efc5167660	0080a750	FUN_0080a750	100.0	11
 matched/0080a760_FUN_0080a760.cpp	0c58eb5a0350	0080a760	FUN_0080a760	100.0	37
 matched/0080a790_sr_Bot_Search_vf3B.cpp	bb16f66d3022	0080a790	sr::Bot_Search::vf3B	100.0	320
-matched/0080a8d0_sr_Bot_Search_vf17.cpp	10be4e5737d1	0080a8d0	sr::Bot_Search::vf17	87.1	170
+matched/0080a8d0_sr_Bot_Search_vf17.cpp	5ea73e0c677d	0080a8d0	sr::Bot_Search::vf17	100.0	170
 matched/0080a980_sr__Bot_Search__vf18.cpp	9b28128bea56	0080a980	sr::Bot_Search::vf18	100.0	143
 matched/0080aa10_std_bad_alloc_ctor_dtor.cpp	968d2795e20d	0080aa10	std::bad_alloc::ctor_dtor	100.0	251
 matched/0080ab10_Actor_UpdateTargetTick.cpp	6dbd65b6e7c5	0080ab10	Actor_UpdateTargetTick	100.0	1237
@@ -36776,7 +36776,7 @@ matched/008370b0_sr_State_Combat_vf00.cpp	3655f8b5820a	008370b0	sr::State_Combat
 matched/008370e0_std_bad_alloc_ctor_dtor.cpp	e93d042e78ef	008370e0	std::bad_alloc::ctor_dtor	100.0	248
 matched/008371e0_sr_State_Combat_vf01.cpp	af1e2b789691	008371e0	sr::State_Combat::vf01	100.0	119
 matched/00837260_sr_State_Combat_vf02.cpp	fb61449c55e7	00837260	sr::State_Combat::vf02	100.0	62
-matched/008372a0_sr_State_Combat_vf36.cpp	2550ca6d4e67	008372a0	sr::State_Combat::vf36	40.5	205
+matched/008372a0_sr_State_Combat_vf36.cpp	40f6b7f8edfd	008372a0	sr::State_Combat::vf36	100.0	205
 matched/00837370_sr_State_Combat_vf3B.cpp	2f623c8328a4	00837370	sr::State_Combat::vf3B	100.0	412
 matched/00837510_Global_ReleaseObj19596cc.cpp	f5cee710927f	00837510	Global_ReleaseObj19596cc	100.0	29
 matched/00837530_sr_State_MoveToUncover_ctor_dtor.cpp	542bd87599cc	00837530	sr::State_MoveToUncover::ctor_dtor	100.0	98
@@ -40265,7 +40265,7 @@ matched/0088ccb0_sr_Weapon_vf24.cpp	cfb664bb1d8f	0088ccb0	sr::Weapon::vf24	100.0
 matched/0088cd60_sr_Weapon_vf2E.cpp	3f06b6fa0d77	0088cd60	sr::Weapon::vf2E	100.0	149
 matched/0088ce00_Obj_UpdateFlagFromTimer.cpp	429020756c4c	0088ce00	Obj_UpdateFlagFromTimer	100.0	153
 matched/0088cea0_Lookup_GetFlagByHandle.cpp	f68a30f97e53	0088cea0	Lookup_GetFlagByHandle	100.0	95
-matched/0088cf00_Effect_ResetAndApplyDuration.cpp	6225c06f8616	0088cf00	Effect_ResetAndApplyDuration	9.5	232
+matched/0088cf00_Effect_ResetAndApplyDuration.cpp	d104af5a7d37	0088cf00	Effect_ResetAndApplyDuration	100.0	232
 matched/0088cff0_Actor_SetActiveFlag.cpp	9dab749a347d	0088cff0	Actor_SetActiveFlag	100.0	148
 matched/0088d090_Value_AdjustClamp150.cpp	2f01926ab474	0088d090	Value_AdjustClamp150	87.9	223
 matched/0088d170_Wrap_AdjustClamp410.cpp	badd57c89c71	0088d170	Wrap_AdjustClamp410	100.0	85

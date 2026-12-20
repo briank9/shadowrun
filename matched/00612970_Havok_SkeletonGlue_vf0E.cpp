@@ -1,30 +1,14 @@
-// STATUS: 13.7% (from twin 006f8b10)
-struct Obj { void Ext(int a); };
-struct HandleEntry { Obj* obj; unsigned tag; };
-extern HandleEntry g_HandleTable[];
-
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o; unsigned hh = h; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
-}
-
-struct Self {
-  unsigned h;   // +0x0
-  void Obj_ForEachHandleSlot4(int a);
-};
-
+// FLAGS: /O2 /Gy /arch:SSE2
+struct HE { void* obj; unsigned tag; };
+extern HE g_HT[];
+template<class T> __forceinline T* Rsv(const unsigned& h0) { volatile HE* q = &g_HT[h0 & 0xffff]; void* o = q->obj; unsigned t = q->tag; volatile HE e; e.obj = o; unsigned hh = h0; e.tag = t; unsigned __int64 a = e.tag; unsigned __int64 b = hh; if (a == b) return (T*)e.obj; return 0; }
+struct Cd { int q[4]; signed char o; char r[11]; unsigned fi; };
+struct Bd { char p[0x10]; Cd c; };
+struct Ph { void U(void*, int, int); };
+struct Wr { char p[0x154]; Ph* ph; };
+struct Ob { char p[0x28]; unsigned fl; bool A() const { return (fl >> 8) & 1; } };
+struct Ar { int n; int c; Bd** d; };
+struct B { void X(Wr*, int); void Y(Wr*, int); void Z(Wr*, int, int); };
+struct O : B { char p[0xc]; unsigned fc; unsigned short f10; short z; unsigned h; int q[2]; bool b20; Ar a; void X(Wr*, unsigned); void Z(Wr*, int, int); };
 // FUNCTION: 00612970
-void Self::Obj_ForEachHandleSlot4(int a)
-{
-  for (int i = 0; i < 4; i++) {
-    unsigned* p = (unsigned*)this;
-    Obj* o = Resolve(&g_HandleTable[p[i] & 0xffff], p[i]);
-    if (o) o->Ext(a);
-  }
-}
+void O::X(Wr* w, unsigned g) { B::X(w, g); Ob* o = Rsv<Ob>(h); if (o->A() && b20 && a.n > 0) { unsigned f = (a.d[0]->c.fi & 0x1f) | ((unsigned)(unsigned short)g << 16); for (int i = 0; i < a.n; ++i) { Cd& c = a.d[i]->c; c.fi = f; w->ph->U((char*)&c + c.o, 0, 1); } } }
