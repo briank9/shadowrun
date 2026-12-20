@@ -1,0 +1,3 @@
+008c95e0	Havok::hk_008c95e0	348	PARTIAL	6.0%	008c95e0_hk_008c95e0.cpp	3 variants compiled (v1..v3); SSE2 aligned cross product + linVel written from disassembly (NOFILE -> 6.0%)
+00a4be70	Havok::hk_00a4be70	348	PARTIAL	24.5%	00a4be70_hk_00a4be70.cpp	3 variants compiled (v1..v3); /GS- + Havok flags hkErrReport formatter reached 24.5% from NOFILE
+00a699f0	hkConvexTransformShape::vf0C	349	PARTIAL	5.4%	00a699f0_hkConvexTransformShape_vf0C.cpp	3 variants compiled (v1..v3); transform loop written from disassembly (NOFILE -> 5.4%)

@@ -1,0 +1,3 @@
+00a7de30	Havok::hk_00a7de30	349	PARTIAL	28.4%	00a7de30_hk_00a7de30.cpp	4 variants compiled (v1..v4); TLS rdtsc timer + sphere/tri test reached 28.4% from NOFILE
+00a90180	Havok::hk_00a90180	349	MATCH	100.0%	00a90180_hk_00a90180.cpp	6 variants compiled (v1..v6); byte-identical 100.0% MATCH with __cdecl hk_00a96790(this) + _ReadWriteBarrier() before m_fn16a0 and before if (m_dbg2)
+005712a0	Elemental::List::vf01	350	PARTIAL	12.9%	005712a0_Elemental_List_vf01.cpp	3 variants compiled (v1..v3); Elemental::List deserializer reached 12.9% from NOFILE with /EHsc
