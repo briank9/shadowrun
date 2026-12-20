@@ -1,0 +1,3 @@
+00b7f4bf	Table_CopyEntriesSnapshot	PARTIAL	34.8%	3 compiled variants tested (/GS- 14.7%, /Ob2 14.7%, /Oi /Ot 14.7%); kept main
+006ef5a0	PCNetwork::RaceIdentifier::ctor_dtor	PARTIAL	97.9%	20 compiled variants tested (/GS- 16.3%, /Ob2 97.9%, /Oi /Ot 97.9%, scope/pair/literal swaps); kept main
+008b8c10	sr::srGameTypeSP::vf13	PARTIAL	28.8%	3 compiled variants tested (/GS- 20.1%, /Ob2 28.8%, /Oi /Ot 28.8%); kept main

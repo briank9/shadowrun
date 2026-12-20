@@ -1,0 +1,3 @@
+008a96c0	Cache_EnsureEntryCapacity	PARTIAL	39.7%	3 compiled variants tested (/GS- 39.7%, /Ob2 39.7%, /Oi /Ot 39.7%); kept main
+00423760	Class_SetCurrentScreen	PARTIAL	41.2%	3 compiled variants tested (/GS- 41.2%, /Ob2 41.2%, /Oi /Ot 41.2%); kept main
+00489c90	IO::Resource::ctor_dtor	PARTIAL	37.2%	3 compiled variants tested (/GS- 9.8%, /Ob2 37.2%, /Oi /Ot 37.2%); kept main

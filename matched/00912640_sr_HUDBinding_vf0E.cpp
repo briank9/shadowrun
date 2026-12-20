@@ -1,4 +1,4 @@
-// STATUS: 81.7% control-flow: original keeps f in al, tests f then cmp on,al, and threads B (f&&!on) to the -1 cursor branch; every !on spelling drops the al compare
+// STATUS: MATCH (100.0%)
 struct ObfField {
     int Decode();                        // 0x4ea990
 };
@@ -59,28 +59,24 @@ void HUDBinding::vf0E(bool on)
 {
     Audio* a = g_audio;
     owner->Dispatch(!on);
-bool f = flag_0c;
-if (!f) { if (on != f) {
-            if (!fc0)
-                Reset();
-            fb4 = -1;
-            fb0 = 0;
-            fb8 = 0.0;
-            fc1 = false;
-            fc2 = false;
-            g_str1105ca4 = (const wchar_t*)owner->fd0.Decode();
-            g_str1105cd4 = (const wchar_t*)owner->fcc.Decode();
-            g_val11062a0 = owner->fc8.Decode();
-            g_val11062d0 = owner->fd0.Decode();
-            g_val1106300 = owner->fcc.Decode();
-            if (a)
-                a->PostPlayEventName(ev270, 0);
-} } else if (on != f) { {
-            if (a)
-                a->PostPlayEventName(ev274, 0);
-} goto L; }
- if (on) { if (owner->b58) Cursor_SetVisibleState(1); } else { L: if (owner->b58) Cursor_SetVisibleState(-1); }
- HUDElement::vf0E(on); return;
+    if (!flag_0c && on) {
+        if (!fc0)
+            Reset();
+        fb4 = -1;
+        fb0 = 0;
+        fb8 = 0.0;
+        fc1 = false;
+        fc2 = false;
+        g_str1105ca4 = (const wchar_t*)owner->fd0.Decode();
+        g_str1105cd4 = (const wchar_t*)owner->fcc.Decode();
+        g_val11062a0 = owner->fc8.Decode();
+        g_val11062d0 = owner->fd0.Decode();
+        g_val1106300 = owner->fcc.Decode();
+        if (a)
+            a->PostPlayEventName(ev270, 0);
+    } else if (flag_0c && !on) {
+        if (a) a->PostPlayEventName(ev274, 0);
+    }
     if (on) {
         if (owner->b58)
             Cursor_SetVisibleState(1);
