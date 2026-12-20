@@ -68,7 +68,7 @@ _As of 2026-12-20 03:52 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| briank10 | 6: retry2_872, retry2_873, retry2_874, retry2_950, retry2_951, retry2_952 | 4,545 |
+| briank10 | 3: retry2_950, retry2_951, retry2_952 | 4,545 |
 | Steve | 31: havok_001, havok_002, havok_009, havok_010, havok_011, havok_012, havok_021, unlisted_8196, unlisted_8197, unlisted_8198, unlisted_8199, unlisted_8200 ... | 71 |
 | FiveDollarBagel | 10: retry2_1008, retry2_1010, retry2_1011, retry2_1012, retry2_1016, retry2_1018, retry2_1020, retry2_1031, retry2_1033, retry2_971 | 35 |
 | BumJamas2 | 5: far_013, far_172, far_173, far_174, near2_104 | 20 |
