@@ -1,0 +1,1 @@
+00b53e50	99.1	691	31	/O2 /Gy	improved from 0.0%: Rebuilt both axis rotations, projection, angle sign and angular impulse. Projection helper and vector component access restored 1758 bytes. Two commutative x87 products still swap loads. 21 grouped compiles, RTM unavailable.

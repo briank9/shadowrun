@@ -1,0 +1,1 @@
+00b6f190	69.5	702	34	/O2 /Gy	improved from 0.0%: Recovered axle counting, chassis inertia and friction setup. A loop-local wheel count restores stack slots and unrolling. Axle registers, x87 order and wheel addressing still differ. 16 checks and 18 grouped runs.

@@ -1,4 +1,4 @@
-// STATUS: 61.6% vector arithmetic and quaternion spills differ, plus the final flag loop.
+// STATUS: 95.1% (1766/1770 bytes). Model address operands, translation scheduling and final flag loop differ.
 
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
@@ -12,14 +12,14 @@ struct __declspec(align(16)) hkVector4 {
     v[0] = a(0) * b(0); v[1] = a(1) * b(1); v[2] = a(2) * b(2); v[3] = a(3) * b(3);
   }
   __forceinline void addMul4(const hkReal& r, const hkVector4& a) {
-    for (int i = 0; i < 4; i++) v[i] += r * a(i);
+    for (int i = 0; i < 4; i++) (*this)(i) += r * a(i);
   }
-  __forceinline hkReal dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
+  __forceinline hkReal dot3(const hkVector4& a) const { return (*this)(0) * a(0) + (*this)(1) * a(1) + (*this)(2) * a(2); }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
-    const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
-    const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
-    const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
-    v[0] = nx; v[1] = ny; v[2] = nz; v[3] = 0.0f;
+    const double nx = v1(1) * v2(2) - v1(2) * v2(1);
+    const double ny = v1(2) * v2(0) - v1(0) * v2(2);
+    const double nz = v1(0) * v2(1) - v1(1) * v2(0);
+    (*this)(0) = (hkReal)nx; (*this)(1) = (hkReal)ny; (*this)(2) = (hkReal)nz; (*this)(3) = 0.0f;
   }
   __forceinline void operator=(const hkVector4& other) {
     v[0] = other(0); v[1] = other(1); v[2] = other(2); v[3] = other(3);
@@ -29,13 +29,15 @@ struct __declspec(align(16)) hkVector4 {
 
 struct hkQuaternion {
   hkVector4 m_vec;
+  __forceinline float getReal() const { return m_vec(3); }
   __forceinline void setMul(const hkQuaternion& a, const hkQuaternion& b) {
     hkVector4 result;
     result.setCross(a.m_vec, b.m_vec);
     const hkVector4& v = b.m_vec;
-    result.addMul4(a.m_vec(3), v);
-    result.addMul4(v(3), a.m_vec);
-    const float real = a.m_vec(3) * v(3) - a.m_vec.dot3(v);
+    result.addMul4(a.getReal(), v);
+    const float& scalar = b.getReal();
+    result.addMul4(b.getReal(), a.m_vec);
+    const float real = a.m_vec(3) * scalar - a.m_vec.dot3(v);
     m_vec = result;
     m_vec(3) = real;
   }
@@ -65,8 +67,12 @@ extern const hkVector4 hkQuadRealMinusHalf; // 0xfeafd0
 __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVector4& direction)
 {
   hkVector4 q2minus1 = hkQuadRealMinusHalf;
-  const hkReal qreal = quat.m_vec(3);
-  for (int i = 0; i < 4; i++) q2minus1(i) += qreal * qreal;
+  const hkReal qreal = quat.getReal();
+  const double qr2 = (double)qreal * qreal;
+  q2minus1(0) += qr2;
+  q2minus1(1) += qr2;
+  q2minus1(2) += qr2;
+  q2minus1(3) += qr2;
   hkVector4 ret;
   ret.setMul4(direction, q2minus1);
   const hkReal imagDotDir = direction.dot3(quat.getImag());

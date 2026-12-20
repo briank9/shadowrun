@@ -1,0 +1,1 @@
+00b20630	51.5	672	31	/O2 /Gy /GS-	improved from 0.1%: recovered the stack bitset, AABB quantization, marker sweep, Y/Z searches and pair collection. Same 1710 bytes, x87 clamp sequence and stack offsets differ. Includes 12 grouped runs.
