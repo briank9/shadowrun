@@ -1,17 +1,9 @@
-// STATUS: 36.5% backward copy loop: original indexes dst with one pointer and src by offset (ecx = src-dst); not reproduced
+// STATUS: MATCH (100.0%, 63/63B)
+// FUNCTION: 0x00a8dd10
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 struct E12 { int a, b, c; };
-// FUNCTION: 00a8dd10
 void __cdecl Havok_CopyBackward(E12* dst, const E12* src, int n) {
-  int k = n - 1;
-  if (k < 0) return;
-  E12* d = &dst[k];
-  const E12* s = &src[k];
-  do {
-    d->a = s->a;
-    d->b = s->b;
-    d->c = s->c;
-    k--;
-    d--;
-    s--;
-  } while (k >= 0);
+  for (int i = n - 1; i >= 0; --i) {
+    dst[i] = src[i];
+  }
 }
