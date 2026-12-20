@@ -1,6 +1,6 @@
-// STATUS: PARTIAL (4.8%)
+// STATUS: PARTIAL (5.6%)
 // FUNCTION: 0x00b4a1d0
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 
 struct hkArrayBase {
     int* m_data;
@@ -37,7 +37,7 @@ struct ArchiveData {
 };
 
 struct hkOArchive {
-    char pad[0x40];
+    char pad[0x50];
     hkOArchive(void* writer, unsigned char flag);
 };
 
@@ -50,6 +50,7 @@ struct hk_00b4a1d0_cls {
 
 void hk_00b4a1d0_cls::save(ArchiveData* data, int arg2) {
     hkOArchive ar(data->m_writer, data->m_flag48);
+    int dummy = 0;
     for (int s = 0; s < data->m_numSections; ++s) {
         SectionInfo* sec = &data->m_sections[s];
         SectionImports* imp = (SectionImports*)(data->m_importBase + s * 0x10 + 0x0c);
