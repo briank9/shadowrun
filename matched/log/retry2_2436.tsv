@@ -1,0 +1,1 @@
+00808e80	100.0	111	7	default	improved from 71.2%: Final if/else shares one return 0.0f so the f2c branches converge after FindFlag. Corrected 0.8 to 0.8f from .rdata. Checked all 30 relocations. 3 grouped compiles (323 builds including base and repeats).

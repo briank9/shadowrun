@@ -1,0 +1,1 @@
+0042d010	88.1	393	15	default	improved from 87.2%: ~WString() throw() removes an EH state store, named end frame fixes Show order. Correct class RTTI and wide name. Inactive block still before cleanup and two register choices differ (11 grouped runs, 1219 builds).

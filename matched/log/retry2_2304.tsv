@@ -1,0 +1,1 @@
+0080b000	100.0	118	8	default	improved from 91.9%: 005f0140 ret 0x24 means nine arguments, fourth from a by-value Request via virtual 0x210. GetSettings()->pos twice in mode 2. 86 variants in one group.
