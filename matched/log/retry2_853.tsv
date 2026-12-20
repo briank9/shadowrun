@@ -1,0 +1,12 @@
+addr	variant	score	notes
+00561990	g6_1024_v1	31.1%	Guard(&g_list_owner->lock) before local ListOwner* g (212/206B)
+00561990	g6_1025_v2	21.4%	direct g_list_owner in loop, holder=0 (224/206B)
+00561990	g6_1026_v3	46.6%	COMPILER: RTM on main source (206/206B, tied main 46.6%)
+0055ebe0	g6_1027_v1	40.3%	elems[i].Write(ar) instead of operator<< (208/211B, tied main 40.3%)
+0055ebe0	g6_1028_v2	24.2%	Elem* e = &elems[i] + ar.Serialize(&count, 4) (198/211B)
+0055ebe0	g6_1029_v3	24.2%	COMPILER: RTM on v2 (198/211B)
+0098ef90	g6_1030_v1	51.1%	intrinsic strlen + strcpy (221/213B)
+0098ef90	g6_1031_v2	9.4%	/O2 /Ob1 /Gy intrinsic strlen + memcpy (224/213B)
+0098ef90	g6_1032_v3	9.4%	/O2 /Gy intrinsic strlen + memcpy (224/213B)
+0098ef90	g6_1033_v4	46.5%	cached MonitorCtx* m = g_pMonitor + reordered stores (215/213B)
+0098ef90	g6_1034_v5	51.6%	Msg struct + intrinsic strlen/strcpy (221/213B, beats main 13.8%)
