@@ -1,13 +1,10 @@
-// STATUS: 17.1% imul by 0xfffb0000 gets folded into a sub (the original keeps imul esi); no sister found
-struct Ent { int v; char pad_4[36]; };     // 40 bytes
-struct Tab {
-    char pad_0[0x10];
-    Ent* arr;                              // +0x10
-    int Calc(int a, int i);
-};
-
+// STATUS: partial 24.4% (improved from 17.1% via volatile int* pv on arr[i].v)
+// FLAGS: /O2 /Gy /EHsc
+struct Ent { int v; char pad_4[36]; };
+struct Tab { char pad_0[0x10]; Ent* arr; int Calc(int a, int i); };
 // FUNCTION: 00497ec0
 int Tab::Calc(int a, int i) {
     int k = i * (int)0xfffb0000;
-    return (arr[i].v & (int)0xffff0000) + (a + k);
+    volatile int* pv = &arr[i].v;
+    return (*pv & (int)0xffff0000) + (a + k);
 }
