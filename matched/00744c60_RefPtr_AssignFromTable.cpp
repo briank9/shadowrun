@@ -1,4 +1,4 @@
-// STATUS: 85.2% ESI and EDI swapped, reference increment uses add instead of lea
+// STATUS: MATCH (128/128B); caching `long* c = count(); InterlockedIncrement(c);` fixes both esi/edi swap and lea eax,[edi-4]
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
@@ -14,8 +14,10 @@ struct String {
         if (data && !InterlockedDecrement(count()))
             Free(count());
         data = other.data;
-        if (data)
-            InterlockedIncrement(count());
+        if (data) {
+            long* c = count();
+            InterlockedIncrement(c);
+        }
         return *this;
     }
 };
