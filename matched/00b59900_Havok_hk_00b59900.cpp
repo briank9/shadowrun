@@ -1,6 +1,6 @@
-// STATUS: 9.6% partial
+// STATUS: 12.0% improved from 9.6%: Havok /GS- flags + align(16) hkVector4 locals
 // FUNCTION: 00b59900
-// FLAGS: /O2 /Gy /EHs-c-
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 extern "C" {
     void __cdecl Table_FindPairByKey(void* out, int key);
     void __cdecl hk_008c95e0(void* body, float* p, float* out);
@@ -65,9 +65,9 @@ void __thiscall B599_Ctx::hk_00b59900(float* info, float* grav) {
             }
         }
         if (body[0x18] == 1 && ent != 0 && ent[0xa8] != 7 && ent[0xa8] != 6) {
-            float p[4] = { c->pos[0], c->pos[1], c->pos[2], c->normal[3] };
-            float n[4] = { c->normal[0], c->normal[1], c->normal[2], c->normal[3] };
-            float pv[4];
+            __declspec(align(16)) float p[4] = { c->pos[0], c->pos[1], c->pos[2], c->normal[3] };
+            __declspec(align(16)) float n[4] = { c->normal[0], c->normal[1], c->normal[2], c->normal[3] };
+            __declspec(align(16)) float pv[4];
             hk_008c95e0(ent, p, pv);
             pv[0] -= m_vel[0]; pv[1] -= m_vel[1]; pv[2] -= m_vel[2]; pv[3] -= m_vel[3];
             float vn = n[1] * pv[1] + n[0] * pv[0] + n[2] * pv[2];
@@ -75,7 +75,7 @@ void __thiscall B599_Ctx::hk_00b59900(float* info, float* grav) {
             if (p[3] < 0.0f) {
                 target = info[3] * p[3] * 0.4f + target;
             }
-            float imp[4] = { 0, 0, 0, 0 };
+            __declspec(align(16)) float imp[4] = { 0, 0, 0, 0 };
             if (target < 0.0f) {
                 B599_Motion* mot = *(B599_Motion**)(ent + 0xa0);
                 char mat[60];
@@ -83,13 +83,13 @@ void __thiscall B599_Ctx::hk_00b59900(float* info, float* grav) {
                 float rx = p[0] - *(float*)(ent + 0x100);
                 float ry = p[1] - *(float*)(ent + 0x104);
                 float rz = p[2] - *(float*)(ent + 0x108);
-                float rcn[4] = {
+                __declspec(align(16)) float rcn[4] = {
                     n[2] * ry - n[1] * rz,
                     n[0] * rz - rx * n[2],
                     rx * n[1] - n[0] * ry,
                     0.0f
                 };
-                float ircn[4];
+                __declspec(align(16)) float ircn[4];
                 hk_00b3c1c0(mat, rcn, ircn);
                 float denom = *(float*)(ent + 0x17c) + ircn[2] * rcn[2] + ircn[1] * rcn[1] + ircn[0] * rcn[0];
                 float mag = target / denom;

@@ -1,6 +1,6 @@
-// STATUS: 6.1% partial
+// STATUS: 6.9% improved from 6.1%: Havok /GS- flags + align(16) rel[16] + 16-byte MonEntry
 // FUNCTION: 00a838b0
-// FLAGS: /O2 /Gy /EHs-c-
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 
@@ -12,13 +12,13 @@ extern unsigned long DAT_0195b8f8;
 extern unsigned long DAT_0195b754;
 extern char DAT_00f2f250;
 
-struct A838_MonEntry { const char* name; unsigned int tsc; unsigned int pad; };
+struct A838_MonEntry { const char* name; unsigned int tsc; unsigned int pad; const char* tag; };
 struct A838_Mon { unsigned int pad0; A838_MonEntry* cur; unsigned int pad8; A838_MonEntry* end; };
 static inline void monPush(const char* name) {
     A838_Mon* m = (A838_Mon*)TlsGetValue(DAT_0195b8f8);
     A838_MonEntry* e = m->cur;
     if (e < m->end) {
-        e->name = name;
+        e->name = name; e->tag = 0;
         _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         e->tsc = t;
@@ -67,7 +67,7 @@ void __cdecl hk_00a838b0(A838_CdBody* a, A838_CdBody* b, A838_Input* input, void
     monPush("StbTA");
     A838_Shape* sA = a->shape;
     A838_Shape* sB = b->shape;
-    float rel[16];
+    __declspec(align(16)) float rel[16];
     FUN_00b3d020(rel, b->transform, a->transform);
     int n = sA->vf20(0, 0);
     int bytes = (n + 1) * 16;
