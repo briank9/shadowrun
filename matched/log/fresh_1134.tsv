@@ -1,0 +1,3 @@
+006738d0	57.1	57.1	SKIP	743B std::bad_alloc::ctor_dtor deferred
+006cb0a0	57.1	100.0	MATCH	plain literal w = 1.0f without extern const or tz temp (38/38B)
+006cb6f0	57.1	100.0	MATCH	twin of 006cb0a0 plain literal w = 1.0f (38/38B)

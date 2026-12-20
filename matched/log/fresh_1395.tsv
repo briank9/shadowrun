@@ -1,0 +1,3 @@
+00af8be0	3.8	3.8	SKIP	large 736B Math_ClosestPointsSegments deferred
+00a61410	3.6	31.1	PARTIAL	Havok flags + volatile union byte swap matches 1:1 except push ecx/[esp] vs [esp+4] (45 vs 43B)
+00abe7b0	3.4	3.4	SKIP	large 710B CustomCachingShapePhantom::vf0C deferred

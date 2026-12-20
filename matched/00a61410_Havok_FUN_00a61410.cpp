@@ -1,13 +1,16 @@
-// STATUS: 3.6% float endian swap: the original copies the arg to a stack slot and shuffles bytes via al/cl/dl; not reproduced
-// FLAGS: /O2 /Gy /EHsc /c /nologo
+// STATUS: 31.1% Havok x87 byte swap: all instructions match 1:1; only push ecx / [esp] vs reusing [esp+4] differs (45 vs 43B)
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 // FUNCTION: 00a61410
 float Fn_a61410(float x) {
-    union { float f; unsigned char b[4]; } u;
+    struct B { char a, b, c, d; };
+    union U { float f; B b; };
+    volatile U u;
     u.f = x;
-    unsigned char t0 = u.b[0], t1 = u.b[1], t2 = u.b[2], t3 = u.b[3];
-    u.b[0] = t3;
-    u.b[1] = t2;
-    u.b[2] = t1;
-    u.b[3] = t0;
+    char t1 = u.b.b; char t2 = u.b.c; char t3 = u.b.d;
+    u.b.c = t1;
+    char t0 = u.b.a;
+    u.b.b = t2;
+    u.b.a = t3;
+    u.b.d = t0;
     return u.f;
 }
