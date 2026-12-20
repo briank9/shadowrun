@@ -1,0 +1,3 @@
+009c3420	Wwise::Rand_CallVf94WithJitter	118	98.3%	98.3%	unchanged; 2B ecx/edx swap persists across 7 versions
+009c3e00	Wwise::Rand_CallVf8cWithJitterB	118	98.3%	98.3%	unchanged; 2B ecx/edx swap persists across 5 versions
+00c22800	Havok_FUN_00c22800	580	98.3%	98.3%	unchanged; fld eax/ecx swap at 0x10/0x30/0x50/0x80/0xb0 persists across 5 versions
