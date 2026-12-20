@@ -1,8 +1,8 @@
-// STATUS: 69.5% Pool::Do; still differs in the and-before-call scheduling (orig: and esi before the second fn call)
+// STATUS: 89.0% (82/82B; if (esi == t->f28) + unsigned int cap/n preserves and esi, 0x3fffffff)
+// FLAGS: /O2 /Gy
 extern void* g_arg_195b754;
 typedef void* (__stdcall *FnT)(void*);
 extern FnT g_fp_198b184;
-
 struct Table {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(int x);
@@ -11,30 +11,31 @@ struct Table {
     int f24;
     int f28;
 };
-
 struct Heap {
     void Free(void* p, unsigned int size, int tag);
 };
-
-// FUNCTION: 00b5e030
 struct Pool {
     void* ptr;
     int pad4;
-    int f8;
+    unsigned int f8;
     int fc;
     void Do();
 };
-
+// FUNCTION: 00b5e030
 void Pool::Do() {
     int esi = fc;
     FnT fn = g_fp_198b184;
     Table* t = (Table*)fn(g_arg_195b754);
-    bool eq = esi == t->f28;
-    t->f20 = esi;
-    if (eq) t->v6(esi);
-    esi = f8;
-    if (esi & 0x80000000) return;
-    esi &= 0x3fffffff;
-    Heap* h = (Heap*)fn(g_arg_195b754);
-    h->Free(ptr, esi << 4, 0x15);
+    if (esi == t->f28) {
+        t->f20 = esi;
+        t->v6(esi);
+    } else {
+        t->f20 = esi;
+    }
+    unsigned int cap = f8;
+    if ((cap & 0x80000000u) == 0) {
+        unsigned int n = cap & 0x3fffffffu;
+        Heap* h = (Heap*)fn(g_arg_195b754);
+        h->Free(ptr, n * 16, 0x15);
+    }
 }

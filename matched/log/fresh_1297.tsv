@@ -1,0 +1,3 @@
+00bd9950	100.0	10	yes	/O2 /Gy	MATCH 28/28B: __thiscall g_obj->Release(1) on global pointer
+0084b010	24.9	5	yes	/O2 /Gy	kept existing main partial (24.9%)
+00519860	25.0	5	yes	/O1 /Gy /EHsc /arch:SSE2 /MD	kept existing main partial (25.0%)
