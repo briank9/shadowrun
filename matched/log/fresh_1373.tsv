@@ -1,0 +1,3 @@
+0088f100	100.0	6	1	/O2 /Gy /EHsc	MATCH 29/29B: returning this (Obj88f100*) + if/else stores pins this in eax and matches byte-for-byte
+00a585e0	10.3	4	1	/O2 /Gy	305-line Havok file; 3 flag variants (/arch:SSE2, /EHs-c-, /O1) all stayed 10.3%
+004a3d40	100.0	3	1	/Od /Gy	MATCH 49/49B: /Od /Gy + non-volatile Obj* o = obj matches exact unoptimized frame and jmp epilogue
