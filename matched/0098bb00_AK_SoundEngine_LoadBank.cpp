@@ -1,4 +1,4 @@
-// STATUS: 68.8% exact 109B size, field assignment scheduling diff
+// STATUS: 75.2% exact 109B size; moving zero1=0 and zero2=0 together after memPoolId=memPoolId lifts 68.8% -> 75.2%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 enum AKRESULT { AK_Success = 1 };
@@ -28,9 +28,9 @@ AKRESULT __cdecl LoadBank(void* pInMem, unsigned long size, AkBankCallbackFunc c
     outBankId = cmd.id;
     cmd.memPoolId = memPoolId;
     cmd.zero1 = 0;
+    cmd.zero2 = 0;
     cmd.cb = cb;
     cmd.cookie = cookie;
-    cmd.zero2 = 0;
     cmd.pInMem = pInMem;
     cmd.size = size;
     return g_mgr->Enqueue(cmd);

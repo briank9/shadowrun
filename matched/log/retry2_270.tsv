@@ -1,0 +1,3 @@
+009bf700	Wwise::Buffer_InitFromPool	100.0	MATCH	69.0% -> 100.0% MATCH (169/169B); caching unsigned short idx = p6->idx; + static __declspec(noinline) PickIndex_()
+0098bb00	AK::SoundEngine::LoadBank	75.2	partial	68.8% -> 75.2% (109/109B); grouping zero1=0; zero2=0; after memPoolId=memPoolId
+009c4df0	Wwise::Getter_RandomizedSum	68.7	partial	kept on main; 1310 /O2 /Gy 68.7%, RTM /O2 /Gy 19.2%, sp1 /O1 /Gy 12.1%
