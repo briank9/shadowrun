@@ -1,4 +1,3 @@
-// STATUS: 54.6% cl 13.10 inline Exists matched, Insert return neg/sbb/add diff
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Val { int a, b, c, d; };
@@ -29,6 +28,5 @@ int Obj::Upsert(int id, const Val& val) {
         *p = val;
         return 1;
     }
-    if (list.Add(id, val)) return 1;
-    return 2;
+    return list.Add(id, val) ? 1 : 2;
 }
