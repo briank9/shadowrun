@@ -1,9 +1,7 @@
-// STATUS: 30.8% byte-swap of a 16-bit field; original keeps the word in ax/cx (mov ch,al; mov cl,ah)
+// 00b9fc52 variant 3: _byteswap_ushort intrinsic
 // FLAGS: /O1 /Gy
-union WordBytes {
-    unsigned short w;
-    struct { unsigned char lo; unsigned char hi; } b;
-};
+extern "C" unsigned short __cdecl _byteswap_ushort(unsigned short);
+#pragma intrinsic(_byteswap_ushort)
 struct WordHolder {
     char pad_0[0x14];
     unsigned short w_14;
@@ -13,7 +11,5 @@ struct WordHolder {
 // FUNCTION: 00b9fc52
 unsigned short WordHolder::FUN_00b9fc52() const
 {
-    WordBytes d;
-    d.w = w_14;
-    return (unsigned short)((d.b.lo << 8) | d.b.hi);
+    return _byteswap_ushort(w_14);
 }
