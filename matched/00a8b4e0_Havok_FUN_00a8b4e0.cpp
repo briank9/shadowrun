@@ -1,30 +1,18 @@
-// STATUS: 33.0%
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-extern "C" __declspec(dllimport) void* __stdcall GetTlsPool(void* key);
-extern void* g_poolKey;
-extern float g_k8;
-struct Mgr8 { void* Alloc(unsigned int sz, int tag); };
-struct Obj8Base {
-    unsigned short w4;
-    unsigned short w6;
-    Obj8Base() : w4(0x40), w6(1) {}
-};
-struct Obj8 : Obj8Base {
-    int f8;
-    int fc, f10, f14;
-    char pad_18[8];
-    float f20, f24, f28, f2c, f30, f34, f38, f3c;
-    virtual void vf();
-    Obj8(int v) : f8(v), f14(0x80000000), fc(0), f10(0) {
-        float k = g_k8;
-        f30 = k; f34 = k; f38 = k; f3c = k;
-        f20 = k; f24 = k; f28 = k; f2c = k;
-    }
-};
-__declspec(noinline) void* operator new(unsigned int, void* p) { return p; }
+// FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls;
+struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); void Fs(void* p); char p0[0x34]; int m34; struct { void* h; int n; } fl[17];
+  template<int K> void Fk(void* p) { if (fl[K].n >= m34) Gr(K, 0); ++fl[K].n; *(void**)p = fl[K].h; fl[K].h = p; } };
+inline Tm* GT() { return (Tm*)TlsGetValue(g_tls); }
+inline void FreR(void* p, int n, int t) { GT()->Fr(p, n, t); }
+inline void FreS(void* p) { GT()->Fs(p); }
+struct RO { virtual ~RO() {} unsigned short sz; short rc; RO() : rc(1) {} RO(const RO&) : rc(1) {} void Ad() { if (sz != 0) ++rc; } void Re() { if (sz != 0) { --rc; if (rc == 0) delete this; } } void operator delete(void*); };
+#define OPS(T) void* operator new(unsigned n) { Tm* t = GT(); void* p = t->A(n, T); ((RO*)p)->sz = (unsigned short)n; return p; } void operator delete(void* p) { Tm* t = GT(); t->Fr(p, ((RO*)p)->sz, T); }
+template<class T> struct Ar { T* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} ~Ar() { if ((c & 0x80000000) == 0) { int n = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, n * sizeof(T), 0x15); } } };
+template<int N> struct By { char a[N]; };
+struct V4 { float x, y, z, w; void sA(float f) { x = f; y = f; z = f; w = f; } };
+struct __declspec(novtable) Cz : RO { void* m; Cz(void* x) : m(x) {} };
+struct Co : Cz { Ar<int> r; int q[2]; V4 a, b; Co(void* x) : Cz(x) { b.sA(3.40282e+38f); a.sA(3.40282e+38f); } virtual ~Co(); OPS(0x1d) };
+
 // FUNCTION: 00a8b4e0
-Obj8* Make8(int a1, int a2, int a3, int v) {
-    Mgr8* mgr = (Mgr8*)GetTlsPool(g_poolKey);
-    void* mem = mgr->Alloc(0x40, 0x1d);
-    return new (mem) Obj8(v);
-}
+Co* F(int, int, int, void* m) { return new Co(m); }

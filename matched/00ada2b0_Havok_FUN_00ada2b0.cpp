@@ -1,42 +1,17 @@
-// FUNCTION: 0x00ada2b0
-extern unsigned int g_tls;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
+// FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls;
+struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); void Fs(void* p); char p0[0x34]; int m34; struct { void* h; int n; } fl[17];
+  template<int K> void Fk(void* p) { if (fl[K].n >= m34) Gr(K, 0); ++fl[K].n; *(void**)p = fl[K].h; fl[K].h = p; } };
+inline Tm* GT() { return (Tm*)TlsGetValue(g_tls); }
+inline void FreR(void* p, int n, int t) { GT()->Fr(p, n, t); }
+inline void FreS(void* p) { GT()->Fs(p); }
+struct RO { virtual ~RO() {} unsigned short sz; short rc; RO() : rc(1) {} RO(const RO&) : rc(1) {} void Ad() { if (sz != 0) ++rc; } void Re() { if (sz != 0) { --rc; if (rc == 0) delete this; } } void operator delete(void*); };
+#define OPS(T) void* operator new(unsigned n) { Tm* t = GT(); void* p = t->A(n, T); ((RO*)p)->sz = (unsigned short)n; return p; } void operator delete(void* p) { Tm* t = GT(); t->Fr(p, ((RO*)p)->sz, T); }
+template<class T> struct Ar { T* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} ~Ar() { if ((c & 0x80000000) == 0) { int n = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, n * sizeof(T), 0x15); } } };
+template<int N> struct By { char a[N]; };
+struct V4 { float x, y, z, w; void sA(float f) { x = f; y = f; z = f; w = f; } };
+struct Co { char p[80]; Ar<By<4> > a; ~Co() {} void operator delete(void* p) { GT()->Fk<7>(p); } };
+void g_v(Co* p) { delete p; }
+// FUNCTION: 00ada2b0 ??_GCo@@QAEPAXI@Z
 
-struct Pool {
-    void FreeBlock(void* p, int size, int tag);
-    void Grow(int cls, int zero);
-    char pad[0x34];
-    int m_cap;
-    char pad38[0x38];
-    void* m_head;
-    int m_count;
-};
-
-struct Obj {
-    void* m_next;
-    char pad4[0x4c];
-    void* m_data;
-    int m_size;
-    int m_cap;
-
-    Obj* vf00(unsigned int flags);
-};
-
-Obj* Obj::vf00(unsigned int flags) {
-    int cap = m_cap;
-    if ((cap & 0x80000000) == 0) {
-        int n = cap & 0x3fffffff;
-        Pool* p = (Pool*)TlsGetValue(g_tls);
-        p->FreeBlock(m_data, n * 4, 0x15);
-    }
-    if (flags & 1) {
-        Pool* p = (Pool*)TlsGetValue(g_tls);
-        if (p->m_count >= p->m_cap) {
-            p->Grow(7, 0);
-        }
-        m_next = p->m_head;
-        p->m_count++;
-        p->m_head = this;
-    }
-    return this;
-}

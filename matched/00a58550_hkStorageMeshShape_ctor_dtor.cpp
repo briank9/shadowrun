@@ -1,60 +1,19 @@
-// STATUS: 87.8% (from twin 00a6b260)
-// FUNCTION: 00a58550
-// FLAGS: /O2 /Gy /EHsc /MD
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_hkThreadMemoryTls;
-struct hkThreadMemory {
-    void deallocateChunk(void* p, int nbytes, int cls);
-    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
-};
-
-struct hkReferencedObject {
-    virtual ~hkReferencedObject() throw() {}
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-    void removeReference() const {
-        if (m_memSizeAndFlags != 0) {
-            if (--const_cast<short&>(m_referenceCount) == 0) {
-                delete const_cast<hkReferencedObject*>(this);
-            }
-        }
-    } char nend1[28];
-};
-
-struct hkShape : public hkReferencedObject {
-    unsigned char pad_shape[12];
-};
-
-struct hkShapeContainer {
-    virtual ~hkShapeContainer() throw() {}
-};
-
-
-
-template <typename T> struct hkArray {
-    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    ~hkArray() {
-        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
-            int n = m_capacityAndFlags & CAPACITY_MASK;
-            hkThreadMemory& mem = hkThreadMemory::getInstance();
-            mem.deallocateChunk(m_data, n * sizeof(T), 0x15);
-        }
-    }
-};
-
-struct hkConvexListShape : public hkShape, public hkShapeContainer {
-    unsigned char pad_mid[0x2c];
-    hkArray<hkReferencedObject*> m_children;
-    ~hkConvexListShape() throw();
-};
-
-hkConvexListShape::~hkConvexListShape() throw()
-{
-    for (int i = 0; i < m_children.m_size; i++) {
-        m_children.m_data[i]->removeReference();
-    }
-}
+// FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls;
+struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); void Fs(void* p); char p0[0x34]; int m34; struct { void* h; int n; } fl[17];
+  template<int K> void Fk(void* p) { if (fl[K].n >= m34) Gr(K, 0); ++fl[K].n; *(void**)p = fl[K].h; fl[K].h = p; } };
+inline Tm* GT() { return (Tm*)TlsGetValue(g_tls); }
+inline void FreR(void* p, int n, int t) { GT()->Fr(p, n, t); }
+inline void FreS(void* p) { GT()->Fs(p); }
+struct RO { virtual ~RO() {} unsigned short sz; short rc; RO() : rc(1) {} RO(const RO&) : rc(1) {} void Ad() { if (sz != 0) ++rc; } void Re() { if (sz != 0) { --rc; if (rc == 0) delete this; } } void operator delete(void*); };
+#define OPS(T) void* operator new(unsigned n) { Tm* t = GT(); void* p = t->A(n, T); ((RO*)p)->sz = (unsigned short)n; return p; } void operator delete(void* p) { Tm* t = GT(); t->Fr(p, ((RO*)p)->sz, T); }
+template<class T> struct Ar { T* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} ~Ar() { if ((c & 0x80000000) == 0) { int n = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, n * sizeof(T), 0x15); } } };
+template<int N> struct By { char a[N]; };
+struct V4 { float x, y, z, w; void sA(float f) { x = f; y = f; z = f; w = f; } };
+struct B2 { virtual void z(); };
+struct Bs : RO { int q[2]; virtual ~Bs(); };
+struct Bt : Bs, B2 { char p[0x4c]; virtual ~Bt(); };
+struct Co : Bt { Ar<RO*> a; virtual ~Co(); virtual void z(); };
+// FUNCTION: 00a58550 ??1Co@@UAE@XZ
+Co::~Co() { for (int i = 0; i < a.n; ++i) a.d[i]->Re(); }

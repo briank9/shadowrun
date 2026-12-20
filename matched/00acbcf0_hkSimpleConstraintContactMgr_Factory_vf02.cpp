@@ -1,26 +1,18 @@
-// FUNCTION: 0x00acbcf0
-// NAME: hkSimpleConstraintContactMgr::Factory::vf02
-// STATUS: 41.2%
-// FLAGS: /O1 /Gy /MD
-typedef unsigned long DWORD;
-typedef void* LPVOID;
-static DWORD& g_tlsSlot = *(DWORD*)0x0195b754;
-extern "C" __declspec(dllimport) LPVOID __stdcall TlsGetValue(DWORD slot);
-struct Pool;
-typedef void* (__thiscall *AllocFn)(Pool*, int, int);
-typedef void (__thiscall *CtorFn)(void*, void*, void*, void*);
-
-struct Factory {
-    int m0;
-    int m4;
-    void* m8;
-    void vf02(char* a, char* b, int c);
-};
-void Factory::vf02(char* a, char* b, int c) {
-    char* pa = a + a[0x10];
-    char* pb = b + b[0x10];
-    Pool* pool = (Pool*)TlsGetValue(g_tlsSlot);
-    char* obj = (char*)((AllocFn)0x00a49c70)(pool, 0x80, 0x20);
-    *(unsigned short*)(obj + 4) = 0x80;
-    ((CtorFn)0x00acbbd0)(obj, m8, pa, pb);
-}
+// FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls;
+struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); void Fs(void* p); char p0[0x34]; int m34; struct { void* h; int n; } fl[17];
+  template<int K> void Fk(void* p) { if (fl[K].n >= m34) Gr(K, 0); ++fl[K].n; *(void**)p = fl[K].h; fl[K].h = p; } };
+inline Tm* GT() { return (Tm*)TlsGetValue(g_tls); }
+inline void FreR(void* p, int n, int t) { GT()->Fr(p, n, t); }
+inline void FreS(void* p) { GT()->Fs(p); }
+struct RO { virtual ~RO() {} unsigned short sz; short rc; RO() : rc(1) {} RO(const RO&) : rc(1) {} void Ad() { if (sz != 0) ++rc; } void Re() { if (sz != 0) { --rc; if (rc == 0) delete this; } } void operator delete(void*); };
+#define OPS(T) void* operator new(unsigned n) { Tm* t = GT(); void* p = t->A(n, T); ((RO*)p)->sz = (unsigned short)n; return p; } void operator delete(void* p) { Tm* t = GT(); t->Fr(p, ((RO*)p)->sz, T); }
+template<class T> struct Ar { T* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} ~Ar() { if ((c & 0x80000000) == 0) { int n = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, n * sizeof(T), 0x15); } } };
+template<int N> struct By { char a[N]; };
+struct V4 { float x, y, z, w; void sA(float f) { x = f; y = f; z = f; w = f; } };
+struct X { int v; unsigned short sz; short rc; int q[0x1e]; X(int a, void* b, void* c); OPS(0x20) };
+struct S { char p[0x10]; signed char o; };
+struct O { int v[2]; int c; X* F(S* a, S* b, int); };
+// FUNCTION: 00acbcf0
+X* O::F(S* a, S* b, int) { void* x = (char*)a + a->o; void* y = (char*)b + b->o; return new X(c, x, y); }

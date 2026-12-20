@@ -1,33 +1,18 @@
-// FUNCTION: 0x00b28bb0
-// NAME: hkBroadPhase::vf00
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
-typedef unsigned long DWORD;
-typedef void* LPVOID;
-static DWORD& g_tlsSlot = *(DWORD*)0x0195b754;
-extern "C" __declspec(dllimport) LPVOID __stdcall TlsGetValue(DWORD slot);
-struct Pool;
-typedef void (__thiscall *FreeFn)(Pool*, void*, int, int);
-typedef void (__thiscall *DelFn)(void*, int);
+// FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls;
+struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); void Fs(void* p); char p0[0x34]; int m34; struct { void* h; int n; } fl[17];
+  template<int K> void Fk(void* p) { if (fl[K].n >= m34) Gr(K, 0); ++fl[K].n; *(void**)p = fl[K].h; fl[K].h = p; } };
+inline Tm* GT() { return (Tm*)TlsGetValue(g_tls); }
+inline void FreR(void* p, int n, int t) { GT()->Fr(p, n, t); }
+inline void FreS(void* p) { GT()->Fs(p); }
+struct RO { virtual ~RO() {} unsigned short sz; short rc; RO() : rc(1) {} RO(const RO&) : rc(1) {} void Ad() { if (sz != 0) ++rc; } void Re() { if (sz != 0) { --rc; if (rc == 0) delete this; } } void operator delete(void*); };
+#define OPS(T) void* operator new(unsigned n) { Tm* t = GT(); void* p = t->A(n, T); ((RO*)p)->sz = (unsigned short)n; return p; } void operator delete(void* p) { Tm* t = GT(); t->Fr(p, ((RO*)p)->sz, T); }
+template<class T> struct Ar { T* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} ~Ar() { if ((c & 0x80000000) == 0) { int n = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, n * sizeof(T), 0x15); } } };
+template<int N> struct By { char a[N]; };
+struct V4 { float x, y, z, w; void sA(float f) { x = f; y = f; z = f; w = f; } };
+struct Bp { void G(int); };
+struct Co : RO { int q[2]; Bp* b; virtual ~Co() { if (b) { b->G(1); b = 0; } } OPS(0x1f) };
+void* g_v() { return new Co; }
+// FUNCTION: 00b28bb0 ??_GCo@@UAEPAXI@Z
 
-struct hkBroadPhase {
-    void* vtbl;
-    unsigned short m_memSize;
-    unsigned short m_refCount;
-    int m8;
-    int mc;
-    void* m_sub;
-    void vf00(unsigned char flags);
-};
-void hkBroadPhase::vf00(unsigned char flags) {
-    vtbl = (void*)0x00feaa3c;
-    if (m_sub) {
-        ((DelFn)0x00aabd30)(m_sub, 1);
-        m_sub = 0;
-    }
-    vtbl = (void*)0x00f2011c;
-    if (flags & 1) {
-        Pool* pool = (Pool*)TlsGetValue(g_tlsSlot);
-        ((FreeFn)0x00a49ce0)(pool, this, m_memSize, 0x1f);
-    }
-}

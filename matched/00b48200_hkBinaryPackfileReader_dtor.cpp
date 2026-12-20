@@ -1,58 +1,19 @@
-// STATUS: PARTIAL 00b48200 47.4%
-// FLAGS: /O2 /Gy /arch:SSE2
-// BATCH: fresh_0387
-// FUNCTION: 00b48200 ??1hkBinaryPackfileReader_00b48200@@UAE@XZ
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_tls_0195b754;
-struct Mem_00b48200 {
-    void freeBlock(void* p, int size, int align);
-};
-struct hkRefObj_00b48200 {
-    virtual void dtor(int flags);
-    unsigned short m_memSizeAndFlags;
-    unsigned short m_referenceCount;
-};
-struct Base_00b48200 {
-    virtual ~Base_00b48200() {}
-};
-struct SubA_00b48200 {
-    ~SubA_00b48200();
-};
-struct SubB_00b48200 {
-    void destroy(int flags);
-};
-struct SubC_00b48200 {
-    virtual void dtor(int flags);
-};
-struct hkBinaryPackfileReader_00b48200 : Base_00b48200 {
-    int f4;
-    SubA_00b48200 m_subA;
-    int f0c, f10;
-    hkRefObj_00b48200* m_ref;
-    int f18, f1c;
-    void* m_buf;
-    int m_size;
-    int m_cap;
-    unsigned char pad2c[0x70 - 0x2c];
-    SubB_00b48200* m_subB;
-    SubC_00b48200* m_subC;
-    ~hkBinaryPackfileReader_00b48200();
-};
-hkBinaryPackfileReader_00b48200::~hkBinaryPackfileReader_00b48200() {
-    if (m_subC) {
-        m_subC->dtor(1);
-    }
-    if (m_subB) {
-        m_subB->destroy(1);
-    }
-    if (m_ref->m_memSizeAndFlags != 0) {
-        --m_ref->m_referenceCount;
-        if (m_ref->m_referenceCount == 0) {
-            m_ref->dtor(1);
-        }
-    }
-    if (m_cap >= 0) {
-        Mem_00b48200* m = (Mem_00b48200*)TlsGetValue(g_tls_0195b754);
-        m->freeBlock(m_buf, (m_cap & 0x3fffffff) * 4, 0x15);
-    }
-}
+// FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls;
+struct Tm { void* A(int n, int t); void Fr(void* p, int n, int t); void Gr(int a, int b); void Fs(void* p); char p0[0x34]; int m34; struct { void* h; int n; } fl[17];
+  template<int K> void Fk(void* p) { if (fl[K].n >= m34) Gr(K, 0); ++fl[K].n; *(void**)p = fl[K].h; fl[K].h = p; } };
+inline Tm* GT() { return (Tm*)TlsGetValue(g_tls); }
+inline void FreR(void* p, int n, int t) { GT()->Fr(p, n, t); }
+inline void FreS(void* p) { GT()->Fs(p); }
+struct RO { virtual ~RO() {} unsigned short sz; short rc; RO() : rc(1) {} RO(const RO&) : rc(1) {} void Ad() { if (sz != 0) ++rc; } void Re() { if (sz != 0) { --rc; if (rc == 0) delete this; } } void operator delete(void*); };
+#define OPS(T) void* operator new(unsigned n) { Tm* t = GT(); void* p = t->A(n, T); ((RO*)p)->sz = (unsigned short)n; return p; } void operator delete(void* p) { Tm* t = GT(); t->Fr(p, ((RO*)p)->sz, T); }
+template<class T> struct Ar { T* d; int n; int c; Ar() : d(0), n(0), c(0x80000000) {} ~Ar() { if ((c & 0x80000000) == 0) { int n = c & 0x3fffffff; Tm* t = GT(); t->Fr(d, n * sizeof(T), 0x15); } } };
+template<int N> struct By { char a[N]; };
+struct V4 { float x, y, z, w; void sA(float f) { x = f; y = f; z = f; w = f; } };
+struct Dl { virtual ~Dl(); };
+struct Dm { void G(int); };
+struct Mb { int q[3]; ~Mb(); };
+struct Co : RO { Mb m; RO* f14; int z[2]; Ar<int> a; char y[0x44]; Dm* f70; Dl* f74; virtual ~Co(); };
+// FUNCTION: 00b48200 ??1Co@@UAE@XZ
+Co::~Co() { if (f74) delete f74; if (f70) f70->G(1); f14->Re(); }
