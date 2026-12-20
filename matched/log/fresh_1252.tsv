@@ -1,0 +1,3 @@
+008f94e0	MATCH	100.0	CollisionFilter::ctor_dtor	008f94e0_CollisionFilter_ctor_dtor.cpp	matched 33.8->100.0% (46/46B): __declspec(novtable) on pure virtual CfIface1..4 eliminates duplicate sub-object vptr stores
+00ba28f1	MATCH	100.0	Obj_ReleaseItemArray	00ba28f1_Obj_ReleaseItemArray.cpp	matched 33.8->100.0% (64/64B): calling __thiscall Sub::Dtor(3) on p->items emits exact mov ecx,[esi+0xc]; test ecx,ecx
+00c1c2c0	PARTIAL	33.7	Havok::Physics_ApplyTransformAccumulate	00c1c2c0_Physics_ApplyTransformAccumulate.cpp	unchanged at 33.7% (638/644B) across 4 variants (RTM, Havok flags, flipped add4, flipped addMul4)

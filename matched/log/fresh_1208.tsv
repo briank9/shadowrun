@@ -1,0 +1,3 @@
+0063c700	MATCH	100.0	FUN_0063c700	0063c700_FUN_0063c700.cpp	matched 43.2->100.0% (37/37B): const int b = (fadc != 0 || fae6 != 0); return ((unsigned char)b) ? false : true;
+00528af0	MATCH	100.0	FUN_00528af0	00528af0_FUN_00528af0.cpp	matched 43.0->100.0% (70/70B): srEmitter size 0x60 with fields at +0x50..0x5d and _ReadWriteBarrier() in ctor keeps vptr store before field zeroing
+00bd7c50	PARTIAL	43.0	Render_CollectDrawItems	00bd7c50_Render_CollectDrawItems.cpp	unchanged at 43.0% (633/644B): dead ids arg slot / esp+0x14 key / zero reg esi vs ebx remain
