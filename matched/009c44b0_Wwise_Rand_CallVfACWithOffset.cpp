@@ -1,7 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009c44b0
-// STATUS: 97.9%
+// STATUS: 98.9%
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 struct Target {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
@@ -19,8 +19,8 @@ struct Target {
 };
 struct Obj {
     char pad[0x30];
-    int m_base;
     int m_min;
+    int m_base;
     int m_max;
     int m_id;
     void SetRandomized(Target* t);

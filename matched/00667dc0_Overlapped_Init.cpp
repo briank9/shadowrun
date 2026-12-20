@@ -1,4 +1,4 @@
-// STATUS: 86.9% f1e4/f1e8 zero pair is pxor+movq in the original (ours two stores); the rest matches (ref-form stores on f1e0/f1ec)
+// STATUS: 88.5%
 struct Overlapped {
   char flag;
   char pad_0[0x27];
@@ -17,8 +17,8 @@ extern "C" void* memset(void*, int, unsigned int);
 void Overlapped::Overlapped_Init(unsigned v) {
   f28 = v;
   { unsigned& q = f1e0; q = 0; }
-  f1e4 = 0;
   f1e8 = 0;
+  f1e4 = 0;
   { unsigned& q = f1ec; q = 0; }
   memset(pad_2, 0, 8);
   flag = 1;

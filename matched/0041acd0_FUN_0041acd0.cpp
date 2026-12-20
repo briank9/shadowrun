@@ -1,4 +1,4 @@
-// STATUS: 82.4% (from twin 0041e970)
+// STATUS: 83.2%
 // FUNCTION: 0041acd0
 typedef long HRESULT;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
@@ -15,8 +15,8 @@ struct CreditsBase {
   int m_28;
   struct S2c { int a, b; bool c; int d; S2c(int g) : a(g), b(g) {} } m_2c;
   int pad_3c[4];
-  int m_4c;
   bool m_b50;
+  int m_4c;
 };
 
 struct MidBase_0041acd0 : CreditsBase {

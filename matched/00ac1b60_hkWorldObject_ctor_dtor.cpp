@@ -1,4 +1,4 @@
-// STATUS: 75.9% exact 87B, esi load+test hoisted before refCount/vt
+// STATUS: 92.0%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <intrin.h>
 extern "C" void* vt_worldObj[];
@@ -37,9 +37,9 @@ struct hkWorldObject {
 };
 // FUNCTION: 00ac1b60
 hkWorldObject::hkWorldObject(int flag) {
+    _ReadWriteBarrier();
     m_refCount = 1;
     vt = vt_worldObj;
-    _ReadWriteBarrier();
     Sub* s = &m_sub;
     if (flag) {
         s->m_14.setOff(s);

@@ -1,7 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009a9e70
-// STATUS: 79.7%
+// STATUS: MATCH
 struct Base {
     virtual ~Base() {}
 };
@@ -28,9 +28,9 @@ struct Obj : public Base {
 Obj::Obj() {
     f10 = 0;
     f14 = 0;
+    fC = -1;
     f4 = 0;
     f8 = 0;
-    fC = -1;
     b0 = 0;
     b1 = 0;
     b6 = 0;

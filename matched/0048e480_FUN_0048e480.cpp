@@ -1,4 +1,4 @@
-// STATUS: 78.8% partial: tmp_obj/tmp_tag copy + if (a != b) return 0 matches prologue and branch layout; entry load order and return reload differ
+// STATUS: 84.7%
 extern void* g_handleChunks[];                                  // 0x011e8cd8
 struct HandleEntry { int obj; unsigned tag; };
 struct HandleChunk { char pad[0x1c]; HandleEntry* entries; };
@@ -25,11 +25,11 @@ int HandleRef::Resolve() {
     volatile HandleEntry e;
     int tmp_obj = ep->obj;
     unsigned tmp_tag = ep->tag;
-    e.obj = tmp_obj;
     e.tag = tmp_tag;
-    unsigned __int64 a = e.tag;
+    e.obj = tmp_obj;
     unsigned __int64 b = handle;
-    if (a != b) return 0;
+    unsigned __int64 a = e.tag;
+    if (b != a) return 0;
     HandleEntry out = *(HandleEntry*)&e;
     return out.obj;
 }

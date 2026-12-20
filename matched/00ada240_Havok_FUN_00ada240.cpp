@@ -31,9 +31,9 @@ Obj::Obj(const Src* s, const Vec4* v, int c, int d, int e) {
     m4 = s->m4;
     m8 = s->m8;
     m2 = s->m2;
+    m10 = 0;
     m1c = c;
     m18 = d;
-    m10 = 0;
     m14 = 0;
     m30 = *v;
     m28 = 0;

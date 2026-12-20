@@ -1,4 +1,4 @@
-// STATUS: 85.9% (final 4 store order)
+// STATUS: 87.0%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -28,9 +28,9 @@ struct BankObj {
 
 // FUNCTION: 009c37c0
 int BankObj::Wwise_FUN_009c37c0(unsigned char*& rpData, unsigned int& rulSize) {
-    unsigned int d = ReadBankU32(rpData, rulSize);
     unsigned int a = ReadBankU32(rpData, rulSize);
     unsigned int b = ReadBankU32(rpData, rulSize);
+    unsigned int d = ReadBankU32(rpData, rulSize);
     unsigned int c = ReadBankU32(rpData, rulSize);
     Set4(a, b, c, d);
     return 1;

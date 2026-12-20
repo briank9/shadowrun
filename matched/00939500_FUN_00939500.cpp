@@ -21,8 +21,8 @@ Obj80* Obj80_New_X() {
     Obj80* p = (Obj80*)Alloc80_X(0x80, g_heap80);
     if (p == 0) throw std::bad_alloc();
     p->id8 = g_objCounter;
-    p->b4 = 0;
     p->vt0 = g_vt0_939500;
+    p->b4 = 0;
     p->f58 = 0;
     p->f5c = 0x80000000;
     g_objCounter = p->id8 + 1;

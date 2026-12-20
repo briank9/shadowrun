@@ -1,4 +1,4 @@
-// STATUS: 84.8% 79/79B only final m_active/m_time store order swapped
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
 struct Target {
     char pad0[0xad];
@@ -32,7 +32,7 @@ void Obj::update() {
         }
     }
     if (!t->m_val) {
-        m_active = 0;
         m_time = 0.2f;
+        m_active = 0;
     }
 }

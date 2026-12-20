@@ -1,10 +1,10 @@
-// STATUS: 98.2% (from twin 00ac3eb0)
+// STATUS: MATCH
 // FUNCTION: 00ac3e30
 struct ItemBase {
   virtual void vf0();
   virtual void vf1(void* o);
-  virtual void vf2(void* o);
   virtual void vf3(void* o);
+  virtual void vf2(void* o);
 };
 template <typename T>
 struct hkArray {

@@ -50,8 +50,8 @@ hkStorageMeshShape::hkStorageMeshShape(int flag) : hkShapeContainer(flag) {
     vtbl2 = (void*)0xfcd264;
     if (flag != 0) {
         for (int i = 0; i < m_numEntries; ++i) {
-            Src* s = m_srcs[i];
             Entry* e = &m_entries[i];
+            Src* s = m_srcs[i];
             e->f00 = s->f08;
             if (e->b10 == 1) e->f0c = s->f14; else e->f0c = s->f20;
             if (e->b11 == 1) e->f1c = s->f2c; else e->f1c = s->f44;

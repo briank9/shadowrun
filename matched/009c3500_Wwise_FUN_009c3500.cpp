@@ -1,4 +1,4 @@
-// STATUS: 98.1%
+// STATUS: 99.0%
 // FUNCTION: 009c3500
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -12,8 +12,8 @@ struct Target {
 
 struct Action {
     unsigned char pad[0x30];
-    int m_base;
     int m_min;
+    int m_base;
     int m_max;
     int m_f3c;
 

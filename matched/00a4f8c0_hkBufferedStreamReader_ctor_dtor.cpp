@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 85.6% (97/97b, store ordering diff on tail fields)
+// STATUS: 87.6%
 // FUNCTION: 0x00a4f8c0
 // FLAGS: /O2 /Gy
 extern "C" {
@@ -26,10 +26,10 @@ struct hkBufferedStreamReader : public hkRef_a4f8c0 {
     Ref_a4f8c0* m_stream;
     void* m_buf;
     int m_cur;
-    int m_end;
-    int m_cap;
     int m_1c;
+    int m_cap;
     int m_20;
+    int m_end;
     hkBufferedStreamReader(Ref_a4f8c0* s, int bufSize);
 };
 hkBufferedStreamReader::hkBufferedStreamReader(Ref_a4f8c0* s, int bufSize)
@@ -39,7 +39,7 @@ hkBufferedStreamReader::hkBufferedStreamReader(Ref_a4f8c0* s, int bufSize)
     m_cur = 0;
     m_end = 0;
     m_cap = bufSize;
-    m_1c = -1;
     m_20 = -1;
+    m_1c = -1;
     m_stream->addReference();
 }

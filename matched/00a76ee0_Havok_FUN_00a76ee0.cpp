@@ -1,4 +1,4 @@
-// STATUS: 81.7% (from twin 00a77fb0)
+// STATUS: 98.5%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern char HkThing_vtA[];
 extern char HkThing_vtB[];
@@ -19,8 +19,8 @@ HkThing* HkThing::Init(void** a1, int a2, int a3, int a4) {
     f8 = a4;
     s6 = 1;
     vptr = HkThing_vtA;
+    vptr = HkThing_vtB;
     { int& q = f1c; q = -1; } f20 = -1; f24 = -1; f28 = -1;
     Hk_InitSub((char*)*a1 + 0x20, sub);
-    vptr = HkThing_vtB;
     return this;
 }

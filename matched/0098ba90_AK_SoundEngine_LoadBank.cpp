@@ -1,4 +1,4 @@
-// STATUS: 81.9% cl 13.10 eax/ecx swap between zero and cb
+// STATUS: 82.9%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct BankCmd {
@@ -24,9 +24,9 @@ int __cdecl LoadBank(unsigned long bankId, void (__cdecl *cb)(unsigned long, int
     cmd.f10 = 0;
     cmd.memPoolId = memPoolId;
     cmd.cb = cb;
-    cmd.f14 = 0;
     cmd.f18 = 0;
     cmd.cookie = cookie;
+    cmd.f14 = 0;
     cmd.bankId = bankId;
     return g_pBankMgr->QueueCmd(cmd);
 }

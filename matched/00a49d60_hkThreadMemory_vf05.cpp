@@ -1,4 +1,4 @@
-// STATUS: 87.6%
+// STATUS: 99.0%
 // FLAGS: /O2 /Gy /arch:SSE2
 // BATCH: fresh_0332
 // FUNCTION: 00a49d60
@@ -35,8 +35,8 @@ void* hkThreadMemory_00a49d60::vf05(int nbytes) {
     b->prevEnd = end;
     char* p = (char*)(b + 1);
     cur = p + nbytes;
-    block = b;
     start = p;
     end = p + blockSize;
+    block = b;
     return p;
 }

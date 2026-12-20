@@ -1,5 +1,5 @@
 // FLAGS: /O2 /Gy /EHsc
-// STATUS: 87.3% first vptr store and the register roles still differ; extern vtables kept
+// STATUS: MATCH
 extern char g_vt_fe8ef4[];
 extern char g_vt_fe8f04[];
 extern char g_vt_fe91c0[];
@@ -24,8 +24,8 @@ Dst* Dst::Copy(const Src* s) {
   vt = g_vt_fe8f04;
   b8 = t;
   f0c = s->f0c;
-  vt = g_vt_fe91c0;
   f10 = s->f10;
+  vt = g_vt_fe91c0;
   f14 = s->f14;
   f18 = s->f18;
   return this;
