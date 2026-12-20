@@ -26,11 +26,19 @@ struct Target {
     virtual void Vf9c(unsigned long a, unsigned long b, float c, unsigned long d, int e);
 };
 
+struct Rg { int base; int mn; int mx;
+    inline int Get() {
+        int jitter = 0;
+        int diff = mx - mn;
+        if (diff != 0) {
+        jitter = (int)(((double)rand() / 32767.0) * diff + 0.5);
+        }
+        return base + mn + jitter;
+    }
+};
 struct Action {
     char pad[0x30];
-    int m_base;
-    int m_min;
-    int m_max;
+    Rg r;
     unsigned long m_3c;
     Range m_range;
     unsigned long m_4c;
@@ -40,10 +48,5 @@ struct Action {
 
 // FUNCTION: 009c2e30
 void Action::Exec(Target* pTarget, unsigned long arg) {
-    int jitter = 0;
-    int diff = m_max - m_min;
-    if (diff) {
-        jitter = (int)(((double)rand() / 32767.0) * diff + 0.5);
-    }
-    pTarget->Vf9c(arg, m_4c, EvalRange(&m_range), m_3c, m_min + m_base + jitter);
+    pTarget->Vf9c(arg, m_4c, EvalRange(&m_range), m_3c, r.Get());
 }

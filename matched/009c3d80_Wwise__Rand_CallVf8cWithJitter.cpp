@@ -1,71 +1,21 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
-// FUNCTION: 009c3d80 ?SetRandVal@Obj@@QAEXPAUTarget@@@Z
+// FUNCTION: 009c3d80
 extern "C" __declspec(dllimport) int __cdecl rand();
-
-struct Target {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58();
-    virtual void vf5c();
-    virtual void vf60();
-    virtual void vf64();
-    virtual void vf68();
-    virtual void vf6c();
-    virtual void vf70();
-    virtual void vf74();
-    virtual void vf78();
-    virtual void vf7c();
-    virtual void vf80();
-    virtual void vf84();
-    virtual void vf88();
-    virtual void vf8c(int zero, long id, float val);
-    virtual void vf90();
-    
-};
-
-struct Curve {
-    float Eval(long a, long b);
-};
-
-struct Obj {
-    unsigned char pad00[0x30];
-    long m_base;
-    long m_min;
-    long m_max;
-    long m_a;
-    Curve m_curve;
-    unsigned char pad44[0x4c - 0x44];
-    long m_id;
-    void SetRandVal(Target* t);
-};
-
-void Obj::SetRandVal(Target* t) {
-    long offset = 0;
-    long range = m_max - m_min;
-    if (range != 0) {
-        offset = (long)(rand() * (1.0 / 32767.0) * range + 0.5);
+struct Rg { int base; int mn; int mx;
+    inline int Get() {
+        int delta = 0;
+        int range = mx - mn;
+        if (range != 0) {
+            double d = (double)rand() * (1.0 / 32767.0);
+            delta = (int)(d * range + 0.5);
+        }
+        return base + mn + delta;
     }
-    float v = m_curve.Eval(m_a, m_min + m_base + offset);
-    t->vf8c(0, m_id, v);
-}
+};
+struct Range { float base, mn, mx; };
+float __cdecl RandF(Range* p);
+struct Target { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void vf(int, int, float, int, int); };
+struct Obj { char pad[0x30]; Rg r; int a; Range f; int id; void Set(Target* t); };
+void Obj::Set(Target* t) { t->vf(0, id, RandF(&f), a, r.Get()); }

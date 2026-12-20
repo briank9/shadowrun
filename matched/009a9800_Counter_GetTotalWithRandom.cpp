@@ -1,25 +1,18 @@
-// STATUS: 97.2% (0x18/0x1c add operand order)
-// Wwise::Counter_GetTotalWithRandom
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-
-extern "C" __declspec(dllimport) int __cdecl rand();
-
-struct Counter {
-    int pad[6];
-    int base;
-    int minVal;
-    int maxVal;
-
-    int GetTotal();
-};
-
 // FUNCTION: 009a9800
-int Counter::GetTotal() {
-    int off = 0;
-    int diff = maxVal - minVal;
-    if (diff != 0) {
-        off = (int)((rand() / 32767.0) * diff + 0.5);
+extern "C" __declspec(dllimport) int __cdecl rand();
+struct Rg { int base; int mn; int mx;
+    inline int Get() {
+        int delta = 0;
+        int range = mx - mn;
+        if (range != 0) {
+            double d = (double)rand() * (1.0 / 32767.0);
+            delta = (int)(d * range + 0.5);
+        }
+        return base + mn + delta;
     }
-    return base + minVal + off;
-}
+};
+struct Counter { int pad[6]; Rg r; int GetTotal(); };
+int Counter::GetTotal() { return r.Get(); }

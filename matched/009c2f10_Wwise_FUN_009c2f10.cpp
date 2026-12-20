@@ -16,11 +16,20 @@ struct Target {
     virtual void SetParam(void* a, int b, int c, int d, int e);
 };
 
+struct Rg { int base; int mn; int mx;
+    inline int Get() {
+        int delta = 0;
+        int range = mx - mn;
+        if (range != 0) {
+            double d = (double)rand() * (1.0 / 32767.0);
+            delta = (int)(d * range + 0.5);
+        }
+        return base + mn + delta;
+    }
+};
 struct Action {
     unsigned char pad[0x30];
-    int m_base;
-    int m_min;
-    int m_max;
+    Rg r;
     int m_f3c;
 
     void Exec(Target* pTarget, void* pArg);
@@ -28,11 +37,5 @@ struct Action {
 
 // FUNCTION: 009c2f10
 void Action::Exec(Target* pTarget, void* pArg) {
-    int r = 0;
-    int mn = m_min;
-    int delta = m_max - mn;
-    if (delta != 0) {
-        r = (int)(((double)rand() * (1.0 / 32767.0)) * delta + 0.5);
-    }
-    pTarget->SetParam(pArg, 0, 0, m_f3c, m_min + m_base + r);
+    pTarget->SetParam(pArg, 0, 0, m_f3c, r.Get());
 }

@@ -1,7 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009c44b0
-// STATUS: 98.9%
+// STATUS: MATCH
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 struct Target {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
@@ -17,20 +17,23 @@ struct Target {
     virtual void va0(); virtual void va4(); virtual void va8();
     virtual void SetVal(int id, int val);
 };
+struct Rg { int base; int mn; int mx;
+    inline int Get() {
+        int offset = 0;
+        int diff = mx - mn;
+        if (diff != 0) {
+        double f = (double)rand() * (1.0 / 32767.0);
+        offset = (int)(f * (double)diff + 0.5);
+        }
+        return base + mn + offset;
+    }
+};
 struct Obj {
     char pad[0x30];
-    int m_min;
-    int m_base;
-    int m_max;
+    Rg r;
     int m_id;
     void SetRandomized(Target* t);
 };
 void Obj::SetRandomized(Target* t) {
-    int offset = 0;
-    int diff = m_max - m_min;
-    if (diff != 0) {
-        double f = (double)rand() * (1.0 / 32767.0);
-        offset = (int)(f * (double)diff + 0.5);
-    }
-    t->SetVal(m_id, m_min + m_base + offset);
+    t->SetVal(m_id, r.Get());
 }

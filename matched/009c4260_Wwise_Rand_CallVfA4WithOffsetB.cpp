@@ -1,4 +1,4 @@
-// STATUS: 98.0% cl 13.10 /O2 /Gy; exact size, 2B m_min/m_base load swap (edi/ebx)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) int __cdecl rand(void);
@@ -46,22 +46,25 @@ struct Target {
     virtual void v40();
     virtual void VfTarget(int p2, int a, int b);
 };
+struct Rg { int base; int mn; int mx;
+    inline int Get() {
+        int delta = 0;
+        int range = mx - mn;
+        if (range != 0) {
+            double d = (double)rand() * (1.0 / 32767.0);
+            delta = (int)(d * range + 0.5);
+        }
+        return base + mn + delta;
+    }
+};
 struct Obj {
     char pad[0x30];
-    int m_base;
-    int m_min;
-    int m_max;
+    Rg r;
     int m_arg;
     void CallVf(Target* t, int p2);
 };
 
 // FUNCTION: 009c4260
 void Obj::CallVf(Target* t, int p2) {
-    int r = 0;
-    int mn = m_min;
-    int delta = m_max - mn;
-    if (delta != 0) {
-        r = (int)(((double)rand() * (1.0 / 32767.0)) * delta + 0.5);
-    }
-    t->VfTarget(p2, m_arg, m_min + m_base + r);
+    t->VfTarget(p2, m_arg, r.Get());
 }

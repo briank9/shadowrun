@@ -1,22 +1,18 @@
-// STATUS: PARTIAL 71.0%
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-extern "C" int __cdecl rand(void);
-extern const double g_inv_rand_max;
-struct S9ac {
-    char pad[0xd8];
-    int f_d8;
-    int f_dc;
-    int f_e0;
-    int GetRand();
-};
 // FUNCTION: 009ac350
-int S9ac::GetRand() {
-    int diff = f_e0 - f_dc;
-    int r = 0;
-    if (diff != 0) {
-        r = (int)((double)rand() * g_inv_rand_max * diff + 0.5);
+extern "C" __declspec(dllimport) int __cdecl rand();
+struct Rg { int base; int mn; int mx;
+    inline int Get() {
+        int delta = 0;
+        int range = mx - mn;
+        if (range != 0) {
+            double d = (double)rand() * (1.0 / 32767.0);
+            delta = (int)(d * range + 0.5);
+        }
+        return base + mn + delta;
     }
-    int v = f_d8 + f_dc + r;
-    return (v < 0) ? 0 : v;
-}
+};
+struct S9ac { char pad[0xd8]; Rg r; int GetRand(); };
+int S9ac::GetRand() { int v = r.Get(); return (v < 0) ? 0 : v; }
