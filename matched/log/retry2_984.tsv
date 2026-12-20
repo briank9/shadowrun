@@ -1,0 +1,1 @@
+0077a8e0	100.0	139	7	default	improved from 57.1%: GetPosition returning const Vec3& fixed this/out allocation and handle compare. GetClaimer returning Claimer*& plus GetConfig restored Claim and all later registers. Includes three grouped compiles.

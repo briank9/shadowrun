@@ -1,0 +1,1 @@
+00a78230	46.6	610	25	/O2 /Gy	improved from 0.3%: aligned x87 transforms, forward sphere traversal with reversed integer contact IDs and virtual manager calls. Matrix load order and timer spills differ. Includes 12 grouped runs.

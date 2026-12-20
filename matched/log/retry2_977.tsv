@@ -1,0 +1,1 @@
+00a41fe0	100.0	194	10	/O2 /Gy /GS-	improved from 0.9%: Restored the base constructor, warning streams and full relative motion sampling loop. A ternary sample count restored the spill, noalias on projectMotion kept the four x87 values for both destinations. 7 standalone and 3 grouped builds.
