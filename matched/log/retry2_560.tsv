@@ -1,0 +1,3 @@
+00ab2270	10.1	280	yes	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	NOFILE -> 10.1% (4v: 4.6/7.7/10.1/9.4); local align(16) hkVec4 diff + float copies
+00ab2390	10.1	280	yes	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	NOFILE -> 10.1% (4v: 4.6/7.7/10.1/9.4); local align(16) hkVec4 diff + float copies
+00b6bf30	100.0	281	yes	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	MATCH 281/281B (2v); sizeof(hkVehicleInstance)=0xd4 fixed 99.3% -> 100.0%
