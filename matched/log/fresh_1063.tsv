@@ -1,0 +1,3 @@
+005dfee0	PARTIAL	71.4%	005dfee0_Path_FindNearestCell.cpp	unchanged at 71.4% (RTM)
+005eac60	PARTIAL	71.4%	005eac60_FUN_005eac60.cpp	tested return-this, volatile b, temp old-b, /O1 /Gy, /O2 /Gy /EHsc (40.0%-71.4%); kept 71.4% baseline
+0070cae0	PARTIAL	71.4%	0070cae0_sr_srApplication_vf34.cpp	tested extern symbols (67.9%) and switch (26.8%); kept 71.4% baseline
