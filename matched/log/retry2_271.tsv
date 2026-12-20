@@ -1,0 +1,2 @@
+009a0b00	100.0	MATCH	_ReadWriteBarrier() pins vptr store before xor/or (68.6% -> 100.0%, 35/35B, cl 13.10)
+00993a10	89.2	PARTIAL	*(volatile int*)&k->interp aligns all 247 prologue/loop/EvalEasing bytes (68.5% -> 89.2%)

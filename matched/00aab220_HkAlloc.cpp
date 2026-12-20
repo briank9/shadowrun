@@ -1,20 +1,13 @@
+// STATUS: MATCH
 // FUNCTION: 00aab220
 // FLAGS: /O2 /Gy
-
+extern "C" void __debugbreak(void);
+#pragma intrinsic(__debugbreak)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tlsIndex;
-
 struct FreeNode { FreeNode* next; };
-struct Pool {
-    FreeNode* head;
-    int count;
-};
-struct ThreadMem {
-    unsigned char pad[0x38];
-    Pool pools[17];
-    void* AllocSlow(int bucket);
-};
-
+struct Pool { FreeNode* head; int count; };
+struct ThreadMem { unsigned char pad[0x38]; Pool pools[17]; void* AllocSlow(int bucket); };
 static __forceinline int SizeToBucket(int sz) {
     if (sz <= 8) return 1;
     if (sz <= 16) return 2;
@@ -32,10 +25,9 @@ static __forceinline int SizeToBucket(int sz) {
     if (sz <= 2048) return 14;
     if (sz <= 4096) return 15;
     if (sz <= 8192) return 16;
-    __asm { int 3 }
+    __debugbreak();
     return -1;
 }
-
 void* __cdecl HkAlloc(int sz) {
     ThreadMem* tm = (ThreadMem*)TlsGetValue(g_tlsIndex);
     int b = SizeToBucket(sz);
