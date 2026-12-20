@@ -1,0 +1,3 @@
+00528510	81.2	0	0	default	kept main 81.2%; skipped after 2 exact matches in trio (1120B SSE2 matmul)
+00afc780	100.0	10	3	/O2 /Gy	EXACT 16/16B (81.2% -> 100.0%): hidden return struct BoolRes { bool v; } fixes al/ecx vs cl/eax swap
+00b39790	100.0	10	3	/O2 /Gy	EXACT 16/16B (81.2% -> 100.0%): hidden return struct BoolRes { bool v; } fixes al/ecx vs cl/eax swap
