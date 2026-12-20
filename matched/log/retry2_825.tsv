@@ -1,0 +1,3 @@
+00b73e1d	PARTIAL	21.1%	matched/00b73e1d_Obj_ValidateFlagTransition.cpp	17.5%->21.1% (v1=17.5% v2=21.1% v3=14.0%); volatile c10
+0066c430	PARTIAL	55.2%	matched/0066c430_Ring_AdvanceClearSlots.cpp	main 55.2% retained (v1=13.8% v2=13.8% v3=37.9%); log-only
+00676130	PARTIAL	89.7%	matched/00676130_PC_KeyboardMouseInputController_vf0C.cpp	main 89.7% retained (v1=31.0% v2=81.0% v3=89.7%); log-only
