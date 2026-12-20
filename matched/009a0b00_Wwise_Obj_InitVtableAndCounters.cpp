@@ -1,6 +1,8 @@
-// STATUS: 68.6%
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Obj {
   virtual void v0();
   char pad[0xc];
@@ -12,4 +14,7 @@ struct Obj {
   Obj();
 };
 // FUNCTION: 009a0b00
-Obj::Obj() : f10(0), f14(0), f18(0), f20(-1), f24(-1), fa4(0) {}
+Obj::Obj() {
+  _ReadWriteBarrier();
+  f10 = 0; f14 = 0; f18 = 0; f20 = -1; f24 = -1; fa4 = 0;
+}

@@ -1,4 +1,4 @@
-// STATUS: 68.5% EvalEasing reg order ecx/edx swap and tail-call switch layout (276B vs 295B)
+// STATUS: 89.2% switch tail jmp reload differs (279B vs 295B)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -44,7 +44,7 @@ float Curve::Curve_EvaluateKeyedFloat(float x) {
                     } else if (k->interp == 9) {
                         x = k->y;
                     } else {
-                        x = g_math.EvalEasing((x - k->x) / (k[1].x - k->x), k->y, k[1].y, k->interp);
+                        x = g_math.EvalEasing((x - k->x) / (k[1].x - k->x), k->y, k[1].y, *(volatile int*)&k->interp);
                     }
                     break;
                 }
@@ -56,11 +56,9 @@ float Curve::Curve_EvaluateKeyedFloat(float x) {
         }
     }
     switch (m_scaleMode) {
-    case 1:
-        return g_math.EvalInterp1(x);
-    case 2:
-        return g_math.EvalInterp2(x);
-    default:
-        return x;
+    case 1: return g_math.EvalInterp1(x);
+    case 2: return g_math.EvalInterp2(x);
+    case 0:
+    default: return x;
     }
 }
