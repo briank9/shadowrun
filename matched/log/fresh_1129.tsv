@@ -1,0 +1,1 @@
+00ab5ff0	PARTIAL	71.8	Havok_FUN_00ab5ff0	00ab5ff0_FUN_00ab5ff0.cpp	improved 57.7->71.8%: moving f10 = HkX_c1 before vptr = HkX_vt matches bottom 44/44B; tested 26 variants incl RTM, Havok flags, base ctor, float literal
