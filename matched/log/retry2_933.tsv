@@ -1,0 +1,4 @@
+addr	variant	score	notes
+005f9470	g6_1088_v1	61.8%	r.x, r.y, r.z subtraction order (814/814B)
+005f9470	g6_1089_v2	9.5%	ry/rz before rx (780/814B)
+005f9470	g6_1090_v3	10.2%	rx/ry/rz before dir stores (769/814B)
