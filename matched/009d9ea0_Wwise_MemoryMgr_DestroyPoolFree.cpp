@@ -1,29 +1,28 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 009d9ea0
-// STATUS: 53.0%
-extern long g_poolId;
+extern long g_poolId; // 0x0110c818
 namespace AK { namespace MemoryMgr {
-    bool IsInitialized();
-    int Free(long pool, void* p);
-    int DestroyPool(long pool);
+    bool __cdecl IsInitialized();      // 0x009d8d00
+    void __cdecl Free(long, void*);    // 0x009d9150
+    void __cdecl DestroyPool(long);    // 0x009d9660
 } }
-struct Sub {
-    virtual ~Sub();
+struct Sub8_9d9ea0 {
+    virtual void dtor(int);
 };
-struct Base {
-    int pad0;
-    int pad4;
+struct Mgr_9d9ea0 {
+    int pad_0;
+    int pad_4;
+    Sub8_9d9ea0 sub; // +0x8
+    void ClearArray(); // 0x009d9da0
+    void Destroy();
 };
-struct Obj : public Base, public Sub {
-    void ClearArray();
-    void DestroyPoolFree();
-};
-void Obj::DestroyPoolFree() {
+// FUNCTION: 009d9ea0
+void Mgr_9d9ea0::Destroy()
+{
     ClearArray();
     if (AK::MemoryMgr::IsInitialized() && g_poolId != -1) {
-        if (this) {
-            delete static_cast<Sub*>(this);
+        if (this != 0) {
+            sub.dtor(1);
         }
         AK::MemoryMgr::Free(g_poolId, this);
     }
