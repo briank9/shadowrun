@@ -1,0 +1,3 @@
+009389e0	25.0	28	yes	/O2 /Gy /EHsc /arch:SSE2	kept main; Wrap-by-value 8.6-17.1%, unsigned*/RTM/Havok flags 25.0%
+0085da90	100.0	29	yes	/O2 /Gy /EHsc /arch:SSE2	MATCH 29/29B; added _ReadWriteBarrier() between a and flag stores in SubBase ctor
+00aa1400	72.4	29	yes	/O2 /Gy /EHsc /arch:SSE2	kept main; 29/29B except call reloc, RTM 72.4%, /O1 void* 13.8%

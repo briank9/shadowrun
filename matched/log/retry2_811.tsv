@@ -1,0 +1,3 @@
+0048f120	83.3	24	yes	/O2 /Gy /EHsc /arch:SSE2	kept main; 24/24B except call reloc, RTM 83.3%, /O1 const ptr 33.3%
+00bc34b0	38.5	26	yes	/O2 /Gy /EHsc /arch:SSE2	kept main; Havok/RTM//O1 38.5%, ref/volatile 30.8%, none emit push esi
+00bc3f20	38.5	26	yes	/O2 /Gy /EHsc /arch:SSE2	kept main; identical pattern to 00bc34b0, Havok/RTM//O1 38.5%, ref/volatile 30.8%

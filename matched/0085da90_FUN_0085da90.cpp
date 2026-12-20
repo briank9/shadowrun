@@ -1,11 +1,11 @@
-// STATUS: 72.4% improved from 20.7% (29/29 bytes; xor cl, cl vs mov a order)
-// FUNCTION: 0x0085da90
+// STATUS: MATCH (_ReadWriteBarrier between a and flag stores)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+#include <intrin.h>
 struct SubBase {
     char flag;
     char pad[0x5c - 0x1d];
     unsigned a;
-    SubBase() { a = 0x80000000u; flag = 0; }
+    SubBase() { a = 0x80000000u; _ReadWriteBarrier(); flag = 0; }
 };
 struct Sub85 : SubBase {
     virtual void SV();
