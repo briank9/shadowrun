@@ -1,0 +1,1 @@
+006e26f0	99.0	1827	yes	/O2 /Gy /EHsc /arch:SSE2	kept main 99.0%; tested 5 variants (v1 xMin+inh 99.0%, v2 temp rvx 99.0%, v3 add swap 99.0%, v4 RTM 99.0%, v5 v.x*inherit 99.0%)
