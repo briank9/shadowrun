@@ -1,0 +1,3 @@
+00a4e220	100.0	20	1	default	MATCH: bool* PrefixMatch(bool* out, const char* s) with for loop and return out
+00ace0d0	6.4	0	1	default	kept existing main partial (760B Havok::Skin_BuildWeightTable)
+0089fd40	100.0	15	1	default	MATCH: Acc* SubShl5(int a) returning this keeps this in eax and arg in ecx
