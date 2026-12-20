@@ -1,0 +1,3 @@
+005de8f0	62.8	1110	0		kept main; large 1110B function deferred
+005f0700	62.6	91	1	/O2 /Gy /arch:SSE2	kept main; SSE2 61.5%, manual bitmask 20.9%
+004bdc80	62.5	232	1	/O2 /Gy /EHsc /arch:SSE2	kept main; /EHsc /arch:SSE2 and /EHsc /GS stay 62.5%
