@@ -1,0 +1,1 @@
+00616410	43.7	615	31	default	improved from 0.0%: complete manifold and TOI contact callback, 1528/1533 bytes. Aligned hkVector4 copy ctor and ContactArray::operator[] recovered both paths. Event register and spills differ. Includes batch compiles.

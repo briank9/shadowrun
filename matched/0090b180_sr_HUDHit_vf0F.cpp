@@ -1,4 +1,4 @@
-// STATUS: 59.1% 1787 compiled bytes vs 1793 original, differing corner rotation and stack layout
+// STATUS: 63.4% 1792 compiled bytes vs 1793 original, stack offsets and rotation/fade instruction scheduling differ
 #include <math.h>
 extern const float g_zero, g_epsilon;
 float RandomRange(float, float);                         // 0x4b2450
@@ -8,16 +8,16 @@ struct Vec2 {
     Vec2() {}
     Vec2(const Vec2& v) : x(v.x), y(v.y) {}
     Vec2(float a, float b) : x(a), y(b) {}
-    void Rotate(float c, float s) {
-        float newX = float(double(c) * x - double(s) * y);
-        y = float(double(c) * y + double(s) * x);
-        x = newX;
-    }
     void Translate(const Vec2& v) {
         x = float(double(x) + v.x);
         y = float(double(y) + v.y);
     }
 };
+__forceinline void Rotate(Vec2& r, const Vec2& v, float c, float s) {
+    float x = v.x, y = v.y;
+    r.x = c * x - s * y;
+    r.y = c * y + s * x;
+}
 struct __declspec(align(16)) Color {
     float r, g, b, a;
     Color(const Color& other) : r(other.r), g(other.g), b(other.b), a(other.a) {}
@@ -106,7 +106,7 @@ void HUDHit::vf0F() {
     Queue* queue = g_queue;
     Quad* quad = queue->Acquire();
     Vec2 sz = owner->size;
-    float scaleX = scale.x, scaleY = scale.y;
+    Vec2 factor = scale;
     Vec2 screen[4] = { Vec2(0, 0), Vec2(sz.x, 0), Vec2(sz.x, sz.y), Vec2(0, sz.y) };
     quad->Init(screen, &resource, owner);
     queue->Submit(quad);
@@ -149,25 +149,32 @@ void HUDHit::vf0F() {
             pos.x = dx + hud->center.x;
             pos.y = hud->center.y + pos.y;
 
+            double scaleX = factor.x;
             Sprite* sprite = alt ? secondary : primary;
             float x = float(sprite->height * 0.5 * scaleX);
-            float y = float(sprite->width * 0.5 * scaleY);
-            Vec2 a(-x, -y), b(-x, y), c(x, y), d(x, -y);
+            float y = float(sprite->width * 0.5 * factor.y);
+            Vec2 localA(-x, -y), localB(-x, y), localC(x, y), localD(x, -y);
             float rotation = float(angle + double(3.14159265f));
             float s = sinf(rotation), co = cosf(rotation);
-            a.Rotate(co, s);
-            b.Rotate(co, s);
-            c.Rotate(co, s);
-            d.Rotate(co, s);
+            Vec2 a;
+            Rotate(a, localA, co, s);
+            Vec2 b;
+            Rotate(b, localB, co, s);
+            Vec2 c;
+            Rotate(c, localC, co, s);
+            Vec2 d;
+            Rotate(d, localD, co, s);
             a.Translate(pos);
             b.Translate(pos);
             c.Translate(pos);
             d.Translate(pos);
 
-            float fade = 0.0f;
+            float fade;
             if (!(double(fabsf(hit->duration)) <= g_epsilon)) {
                 fade = float((double(now) - hit->start) / hit->duration);
                 if (fade > 1.0f) fade = 1.0f;
+            } else {
+                fade = 0.0f;
             }
             Color color = hit->color;
             color.a = float((1.0 - fade) * color.a + double(fade) * 0.0);

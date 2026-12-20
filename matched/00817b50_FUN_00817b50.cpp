@@ -1,33 +1,38 @@
-// STATUS: 35.0% derived ctor; constant/vptr order differs
-struct ObjB {
-    virtual void Update();
-    int pad[2];
-    ObjB(int) throw();
+// STATUS: MATCH
+struct Range {
+    float a, b, time;
+    bool active;
+    Range() : a(1.0f), b(0.0f), time(-999999.0f), active(false) {}
 };
-struct DerivB : ObjB {
-    char pad_c[0x18];
-    int i24;
-    int pad28;
-    float f2c;
-    int pad30;
-    int i34;
-    char pad38[0x8];
-    float f40;
-    float f44;
-    float f48;
-    unsigned char b4c;
-    float f50;
-    DerivB(int a) throw();
+
+namespace gaia {
+struct State {
+    State(int a);   // 0x5b7f20
+    virtual ~State();
+    char pad_4[0x24 - 4];
+    int field_24;
+    int field_28;
+    float field_2c;
+    int field_30;
+    int field_34;
+    char pad_38[0x40 - 0x38];
+};
+}
+
+namespace sr {
+struct Bot_Gust : gaia::State {
+    Range field_40;
+    float field_50;
+    Bot_Gust(int a);
 };
 
 // FUNCTION: 00817b50
-DerivB::DerivB(int a) throw() : ObjB(a) {
-    f48 = 1.0f;
-    b4c = 0;
-    f2c = 0.5f;
-    f44 = 2.0f;
-    i24 = 0;
-    i34 = 2;
-    f40 = 3.0f;
-    f50 = 0.0f;
+Bot_Gust::Bot_Gust(int a) : gaia::State(a) {
+    field_24 = 0;
+    field_34 = 2;
+    field_2c = 2000.0f;
+    field_40.b = 3.0f;
+    field_40.a = 0.5f;
+    field_50 = 0.0f;
+}
 }

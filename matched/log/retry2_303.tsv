@@ -1,0 +1,1 @@
+0090b180	63.4	701	29	default	improved from 59.1%: Vec2 scale, early double scaleX, separate rotated corners and explicit fade fallback. Frame +16 and SSE2 rotation/fade scheduling differ (1792/1793 B). 12 checks + 17 sink runs (2424 sources).

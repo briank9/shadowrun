@@ -1,0 +1,1 @@
+00514380	79.9	679	32	default	improved from 12.0%: aligned parent inverse and column-wise product, cached transform array for x87 copy. All 12 output expressions agree, SSE2 register and instruction order differ (24 grouped compiles, 6620 variants).

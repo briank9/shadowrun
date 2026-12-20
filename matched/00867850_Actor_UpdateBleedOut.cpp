@@ -1,6 +1,6 @@
-// FUNCTION: 0x00867850
-// STATUS: 35.0% improved from 34.7% (1771B vs 1762B) by direct Vec3(x-o.x, y-o.y, z-o.z) return in operator-
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: 96.5% initial handle lookups use ecx for this and test the config pointer before saving it.
+#include <math.h>
+
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -44,7 +44,13 @@ struct Vec3 {
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
-    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
+    Vec3 operator-(const Vec3& o) const {
+        Vec3 r;
+        r.x = x - o.x;
+        r.y = y - o.y;
+        r.z = z - o.z;
+        return r;
+    }
     Vec3* FromDir(const Vec3& dir);                   // 0x4e6980
 };
 struct Pair {
@@ -69,6 +75,10 @@ __forceinline void* Resolve(HandleEntry* p, unsigned h) {
 template<class T> struct Ref {
     unsigned h;
     __forceinline T* Peek() const { return (T*)Resolve(&g_HandleTable[h & 0xffff], h); }
+    T* GetOr(T* fallback) const {
+        T* result = Peek();
+        return result ? result : fallback;
+    }
     T* Get();
 };
 
@@ -80,8 +90,10 @@ struct Info {
     int key;
     char pad14[0x84 - 0x14];
     int mask;
-    char pad88[0x13c - 0x88];
+    char pad88[0x138 - 0x88];
+    float maxDist;
     float amount;
+    float maxAngle;
 };
 struct Transform { char pad0[0xb4]; Vec3 pos; };
 struct Team { int id; bool Matches(Team&); };
@@ -168,10 +180,33 @@ struct Actor {
     void UpdateBleedOut();
 };
 
+// 0x00866120 only reads the vectors. Keeping its body visible lets the caller
+// reuse its position components across the call.
+__declspec(noinline) bool Actor::WithinRange(const Vec3& a, const Vec3& dir, const Vec3& b, Info* cfg)
+{
+    Vec3 d = a - b;
+    float lenSq = d.y * d.y + d.x * d.x + d.z * d.z;
+    float len = (float)sqrt((double)lenSq);
+    if (len < cfg->maxDist) {
+        float inv = (float)(1.0 / len);
+        Vec3 n(inv * d.x, inv * d.y, inv * d.z);
+        float c = dir.y * n.y + dir.x * n.x + dir.z * n.z;
+        if (c < -1.0f) c = -1.0f;
+        else if (c > 1.0f) c = 1.0f;
+        float angle = fabsf(acosf(c));
+        if (angle <= cfg->maxAngle) return true;
+    }
+    return false;
+}
+
+// FUNCTION: 00867850
 void Actor::UpdateBleedOut()
 {
-    Actor* volatile self = this;
-    Info* cfg = info.Peek();
+    // Keep the saved actor on the stack, with a plain read for WithinRange.
+    struct Self { Actor* p; } saved;
+    Actor* volatile& currentActor = saved.p;
+    currentActor = this;
+    Info* cfg = info.GetOr(0);
     Biped* source = biped.Peek();
     void* data = source->data.Peek();
     Game* game = g_game;
@@ -180,7 +215,8 @@ void Actor::UpdateBleedOut()
 
     Array<unsigned short> affected;
     Game* rules = g_game;
-    Player* owner = biped.Get()->owner.Get();
+    Biped* active = biped.Get();
+    Player* owner = active->owner.Get();
     CacheIter it(&world->players);
     it.Reset();
     for (Player* player = it.Next(); player; player = it.Next()) {
@@ -190,7 +226,7 @@ void Actor::UpdateBleedOut()
         if (!target || target->Flag3() || !source->team.Matches(target->team)) continue;
         bool respawn = target->NeedsRespawn(target->data.Get());
         bool down = target->down;
-        if ((!respawn && !down) || target->processed || self->Exclude(target, source, 0)) continue;
+        if ((!respawn && !down) || target->processed || currentActor->Exclude(target, source, 0)) continue;
 
         Transform* basis = source->transform.Get();
         Vec3 pos;
@@ -201,7 +237,7 @@ void Actor::UpdateBleedOut()
         source->GetDirection(&dir);
         Transform* t = target->transform.Get();
         Vec3 dest = t->pos;
-        if (!self->WithinRange(pos, dir, dest, cfg)) continue;
+        if (!saved.p->WithinRange(pos, dir, dest, cfg)) continue;
         target->processed = true;
         if (respawn) {
             Vec3 location = t->pos;
@@ -211,7 +247,7 @@ void Actor::UpdateBleedOut()
             if (!body) continue;
             float amt = cfg->amount;
             body->amount = amt;
-            body->Apply(source, self);
+            body->Apply(source, currentActor);
             body->SetTime();
             target->Notify(body);
             Game* current = g_game;
@@ -223,7 +259,7 @@ void Actor::UpdateBleedOut()
             World* current = g_world;
             if (current->active)
                 current->QueueApply(new BipedBleedOutChange(target, 0, false, g_noTeam, g_noTeam, 0));
-            target->Apply(source, self);
+            target->Apply(source, currentActor);
             affected.Append(target->id);
             game->Notify(source, target);
         }
@@ -235,7 +271,7 @@ void Actor::UpdateBleedOut()
             amount += g_game->Adjustment(owner);
             if (amount < 0) amount = 0;
         }
-        Actor* action = self;
+        Actor* action = currentActor;
         if (action->value == -1) action->value = source->GetValue(amount);
         world->QueueApply(new BipedResurrectionChange(source, affected, action->value, amount));
     }
