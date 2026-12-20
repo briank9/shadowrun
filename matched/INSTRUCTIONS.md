@@ -1881,3 +1881,6 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
 - `__debugbreak()` instead of `__asm { int 3 }` (HkAlloc family): same bytes, no inline assembly.
 - std::map::find instead of a hand-written lower_bound; `new (tag) T[n]` gives the mul/seto/neg/or overflow check.
 - A score can come from the wrong symbol: check that `sym` is the function itself and not an inline helper (00922570 "44.3%").
+- Float sums with swapped operand loads (`a*b + c*d`, same instructions, other order): cl ignores the order inside one plain expression,
+  but parentheses and inline helpers (a method on the matrix, per-component or returning Vec3) do change it. Generate 100+ mixes
+  and compile them instead of guessing: 006c8120 (4x3 transform) went 6.6% -> MATCH in one 150-version run.
