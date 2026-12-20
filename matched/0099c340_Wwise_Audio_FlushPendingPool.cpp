@@ -1,6 +1,6 @@
 // STATUS: 21.4%
 // FUNCTION: 0x0099c340
-// COMPILER: 1310
+// COMPILER: SP1
 // FLAGS: /O2 /Gy
 
 namespace AK {
