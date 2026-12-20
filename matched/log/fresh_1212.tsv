@@ -1,0 +1,3 @@
+00ba6b7f	PARTIAL	42.3%	492B Image_Downsample2x2Avg; kept main 42.3%
+0066a800	PARTIAL	41.8%	1046B Net_SerializeAndSendBitstream; kept main 41.8%
+004119a0	PARTIAL	49.2%	float a < x / c < a without (double) casts (41.5% -> 49.2%)
