@@ -1,29 +1,13 @@
+// FLAGS: /O2 /Gy
+struct Po { void* A(int, int); };
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
+extern unsigned g_tls;
+void Cx(const void* a, void* b);
+struct Sh { void* q; };
+struct Bd { char* t; };
+struct RO { virtual void v(); unsigned short sz; short rc; RO() : rc(1) {} void* operator new(unsigned n) { Po* q = (Po*)TlsGetValue(g_tls); RO* p = (RO*)q->A(n, 0x1d); p->sz = (unsigned short)n; return p; } void operator delete(void*); };
+struct Ag : RO { void* mgr; Ag(void* m) : mgr(m) {} virtual void v(); };
+struct A0 : Ag { short k; short z; char box[0x10]; A0(const Bd& b, void* m) : Ag(m), k(-1) { Cx(b.t + 0x20, box); } virtual void v(); };
+struct A1 : A0 { A1(const Bd& b, void* m) : A0(b, m) {} virtual void v(); };
 // FUNCTION: 00a7dc70
-// STATUS: 87.6% (from twin 00a7dc70)
-struct Pool {
-    void* AllocBlock(int size, int tag);
-};
-extern unsigned int g_tls;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
-extern void __cdecl hk_00af9020(void* src, void* dst);
-extern void* g_vtbl;
-struct Agent {
-    void* m_vtbl;
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-    void* m_mgr;
-    short m_c;
-    short pad_e;
-    char m_box[0x10];
-};
-Agent* hk_00a7dc70(void* p0, void** p1, void* p2, void* mgr) {
-    Pool* pool = (Pool*)TlsGetValue(g_tls);
-    Agent* a = (Agent*)pool->AllocBlock(0x20, 0x1d);
-    a->m_mgr = mgr;
-    a->m_memSizeAndFlags = 0x20;
-    a->m_referenceCount = 1;
-    a->m_vtbl = &g_vtbl;
-    a->m_c = -1;
-    hk_00af9020((char*)(*p1) + 0x20, a->m_box);
-    return a;
-}
+void* F(const Bd& a, const Bd& b, int, void* m) { return new A1(a, m); }

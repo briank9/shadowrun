@@ -1,36 +1,11 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+inline void* operator new(unsigned, void* p) throw() { return p; }
+void* Am(unsigned, int);
+extern int g_p;
+struct B { B(int, int) throw(); virtual void v(); int q[8]; void In(); };
+struct I { int v; I() : v(0) {} };
+struct A3 { int a, b, c; A3() : a(0), b(0), c(0) {} };
+struct O : B { A3 a; unsigned f0 : 2, f2 : 1, f3 : 2, r : 27; O(int a, int b) : B(a, b) { f0 = 0; f2 = 1; f3 = 0; } virtual void v(); };
 // FUNCTION: 009c1e90
-// STATUS: 60.6%
-extern long g_poolId;
-void* AkMalloc(unsigned int sz, long pool);
-inline void* operator new(unsigned int, void* p) { return p; }
-inline void operator delete(void*, void*) {}
-struct Base {
-    Base(int a, int b);
-    virtual ~Base();
-    char pad[0x20];
-    void InsertBucket();
-};
-struct Derived : public Base {
-    int m_a;
-    int m_b;
-    int m_c;
-    unsigned int m_flags;
-    Derived(int a, int b) : Base(a, b) {
-        m_a = 0;
-        m_b = 0;
-        m_c = 0;
-        m_flags = (m_flags & ~0x1b) | 4;
-    }
-    virtual ~Derived();
-};
-Derived* Factory_CreateObj34(int a, int b) {
-    Derived* obj = (Derived*)AkMalloc(0x34, g_poolId);
-    if (obj) {
-        new (obj) Derived(a, b);
-        obj->InsertBucket();
-        return obj;
-    }
-    return 0;
-}
+O* F(int a, int b) { O* p = (O*)Am(0x34, g_p); if (p) { new(p) O(a, b); p->In(); return p; } return 0; }

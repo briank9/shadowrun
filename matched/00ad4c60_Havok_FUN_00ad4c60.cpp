@@ -1,42 +1,5 @@
-// STATUS: 92.6% zero-fill block; the byte store to +1 is placed before the first float store in the original
-// FLAGS: /O2 /Gy /EHsc
-struct Blk {
-    unsigned char a;
-    unsigned char b;
-    void Reset();
-};
-
+// FLAGS: /O2 /Gy
+struct V4 { float x, y, z, w; V4() {} void Z() { w = 0; z = 0; y = 0; x = 0; } void Z2() { x = y = z = w = 0.0f; } };
+struct O { bool a, b; char p[14]; V4 m, n, o, q; float f[12]; void F(); };
 // FUNCTION: 00ad4c60
-void Blk::Reset() {
-    float z = 0.0f;
-    a = 1;
-    b = 1;
-    *(float*)((char*)this + 0x3c) = z;
-    *(float*)((char*)this + 0x38) = z;
-    *(float*)((char*)this + 0x34) = z;
-    *(float*)((char*)this + 0x30) = z;
-    *(float*)((char*)this + 0x1c) = z;
-    *(float*)((char*)this + 0x18) = z;
-    *(float*)((char*)this + 0x14) = z;
-    *(float*)((char*)this + 0x10) = z;
-    *(float*)((char*)this + 0x2c) = z;
-    *(float*)((char*)this + 0x28) = z;
-    *(float*)((char*)this + 0x24) = z;
-    *(float*)((char*)this + 0x20) = z;
-    *(float*)((char*)this + 0x4c) = z;
-    *(float*)((char*)this + 0x48) = z;
-    *(float*)((char*)this + 0x44) = z;
-    *(float*)((char*)this + 0x40) = z;
-    *(float*)((char*)this + 0x50) = z;
-    *(float*)((char*)this + 0x54) = z;
-    *(float*)((char*)this + 0x58) = z;
-    *(float*)((char*)this + 0x5c) = z;
-    *(float*)((char*)this + 0x60) = z;
-    *(float*)((char*)this + 0x64) = z;
-    *(float*)((char*)this + 0x68) = z;
-    *(float*)((char*)this + 0x6c) = z;
-    *(float*)((char*)this + 0x70) = z;
-    *(float*)((char*)this + 0x74) = z;
-    *(float*)((char*)this + 0x78) = z;
-    *(float*)((char*)this + 0x7c) = z;
-}
+void O::F() { b = a = true; o.Z(); m.Z(); n.Z(); q.Z(); f[0] = 0.0f; f[1] = 0.0f; f[2] = 0.0f; f[3] = 0.0f; f[4] = 0.0f; f[5] = 0.0f; f[6] = 0.0f; f[7] = 0.0f; f[8] = 0.0f; f[9] = 0.0f; f[10] = 0.0f; f[11] = 0.0f; }

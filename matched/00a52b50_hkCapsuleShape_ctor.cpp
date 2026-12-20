@@ -1,47 +1,8 @@
+// FLAGS: /O2 /Gy
+struct RO { virtual void v0(); unsigned short sz; short rc; RO() : rc(1) {} };
+struct V4 { float x, y, z, w; V4(const V4& o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
+struct Sh : RO { int ud; int ty; Sh(int t) : ud(0), ty(t) {} };
+struct Cs : Sh { float r; int pad[3]; Cs(int t, float x) : Sh(t), r(x) {} };
+struct O : Cs { V4 a, b; O(const V4& x, const V4& y, float r); virtual void v0(); };
 // FUNCTION: 00a52b50
-// FLAGS: /O2 /Gy /EHsc /MD
-
-struct hkVector4 {
-    float x, y, z, w;
-};
-
-struct hkReferencedObject {
-    virtual void vf00();
-    unsigned short m_memSizeAndFlags;
-    short m_referenceCount;
-    hkReferencedObject() : m_referenceCount(1) {}
-};
-
-struct hkShape : public hkReferencedObject {
-    int m_type;
-    int m_userData;
-    hkShape(int t) : m_type(t), m_userData(7) {}
-};
-
-struct hkConvexShape : public hkShape {
-    float m_radius;
-    int pad_14[3];
-    hkConvexShape(int t, float r) : hkShape(t), m_radius(r) {}
-};
-
-struct hkCapsuleShape : public hkConvexShape {
-    hkVector4 m_vertexA;
-    hkVector4 m_vertexB;
-
-    hkCapsuleShape(const hkVector4& a, const hkVector4& b, float radius);
-};
-
-hkCapsuleShape::hkCapsuleShape(const hkVector4& a, const hkVector4& b, float radius)
-    : hkConvexShape(0, radius)
-{
-    m_vertexA.x = a.x;
-    m_vertexA.y = a.y;
-    m_vertexA.z = a.z;
-    m_vertexA.w = a.w;
-    m_vertexB.x = b.x;
-    m_vertexB.y = b.y;
-    m_vertexB.z = b.z;
-    m_vertexA.w = radius;
-    m_vertexB.w = radius;
-    m_vertexB.w = b.w;
-}
+O::O(const V4& x, const V4& y, float r) : Cs(7, r), a(x), b(y) { a.w = r; b.w = r; }

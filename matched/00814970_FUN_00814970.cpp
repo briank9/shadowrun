@@ -1,41 +1,9 @@
-// STATUS: 64.6% ctor field-store order: vptr/const-load order differs (orig loads const before vtable store)
-namespace sr {
-extern int g_emitterType;
-extern float g_emitK;
-struct Object {
-    virtual void Update();
-    int pad[2];
-    Object(int) throw();
-};
-struct srEmitter2 : Object {
-    static void* operator new(unsigned, void*);
-    static void operator delete(void*, void*);
-    virtual void Update();
-    char pad0[0x18];
-    int i24;
-    int pad24;
-    float f2c;
-    int pad30;
-    int i34;
-    char pad38[8];
-    float f40;
-    bool b44, b45;
-    int i48, i4c;
-    srEmitter2() throw() : Object(g_emitterType) {
-        b44 = false;
-        b45 = false;
-        f2c = 1.0f;
-        i48 = 0;
-        i24 = 1;
-        f40 = 0;
-        i34 = 1;
-        i4c = 0;
-    }
-};
-
+// FLAGS: /O2 /Gy /arch:SSE2
+inline void* operator new(unsigned, void* p) throw() { return p; }
+struct B { B(int) throw(); virtual void v(); char p[0x20]; int f24; int q; float f2c; int r; int f34; int s[2]; };
+struct Z2 { int e, f; Z2() : e(0), f(0) {} };
+void* Al(unsigned, int);
+extern int g_t;
+struct O : B { float f40; bool b44, b45; Z2 z; __forceinline O(int p) : B(p) { f2c = 1000.0f; b44 = false; b45 = false; f24 = 1; f34 = 1; f40 = 0.0f; } virtual void v(); };
 // FUNCTION: 00814970
-srEmitter2* CreateEmitter2(void* heap)
-{
-    return new(heap) srEmitter2;
-}
-}
+O* F(int t) { void* p = Al(0x50, t); return p ? new(p) O(g_t) : 0; }
