@@ -1,0 +1,3 @@
+0093a8b0	MATCH	100.0%	/O2 /Gy /EHsc /arch:SSE2 /MD _ReadWriteBarrier() before vt store matched 99B
+006fa680	MATCH	100.0%	COMPILER: RTM /O2 /Gy /EHsc /arch:SSE2 remove-all loop matched 101B (5.9%->100.0%)
+0080b400	MATCH	100.0%	/O2 /Gy /EHsc /arch:SSE2 _ReadWriteBarrier() after f48 and f2c matched 105B (33.3%->100.0%)

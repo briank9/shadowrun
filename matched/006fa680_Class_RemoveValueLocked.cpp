@@ -1,32 +1,35 @@
-// STATUS: 5.9% lock retained in register instead of stack, erase loop rotation and register allocation differ
+// STATUS: MATCH (100.0% byte-identical)
+// FUNCTION: 006fa680
+// COMPILER: RTM
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct CriticalSection { char data[24]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);
-struct Guard {
-    CriticalSection* section;
-    Guard(CriticalSection* p) : section(p) { EnterCriticalSection(section); }
-    ~Guard() { LeaveCriticalSection(section); }
-};
 struct Table {
     char pad[0x2c];
     int* first;
-    int* volatile last;
+    int* last;
     char pad2[0x24];
     CriticalSection lock;
-    void RemoveValueLocked(volatile int);
+    void RemoveValueLocked(int value);
 };
-
-// FUNCTION: 006fa680
-void Table::RemoveValueLocked(volatile int value) {
-    Guard guard(&lock);
-    for (int* it = first; it != last; ++it) {
+void Table::RemoveValueLocked(int value) {
+    EnterCriticalSection(&lock);
+    int* it = first;
+    while (it != last) {
         if (*it == value) {
             int* dst = it;
+            int* src = it + 1;
             int* end = last;
-            for (int* src = it + 1; src != end; ++src, ++dst)
+            while (src != end) {
                 *dst = *src;
+                ++dst;
+                ++src;
+            }
             --last;
-            break;
+        } else {
+            ++it;
         }
     }
+    LeaveCriticalSection(&lock);
 }
