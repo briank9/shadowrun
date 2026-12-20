@@ -1,8 +1,8 @@
-// STATUS: 9.4%
+// STATUS: 28.2%
 // FUNCTION: 00a67c80
-// FLAGS: /O2 /Gy /EHsc
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 
-extern "C" void __cdecl hkArrayBase_reserveExactly(void* arr, int cap, int elemSize); // 0xa4dbe0
+extern "C" void __cdecl hkArrayBase_reserveExactly(void* arr, int cap, int elemSize);
 
 struct Vec4 {
     float x, y, z, w;
@@ -28,19 +28,20 @@ void Shape::getVerts(hkArrayVec4& out) {
     int cap = out.m_capacityAndFlags & 0x3fffffff;
     if (cap < count) {
         int newCap = cap * 2;
-        if (count >= newCap) {
+        if (count > newCap) {
             newCap = count;
         }
         hkArrayBase_reserveExactly(&out, newCap, 0x10);
     }
     out.m_size = count;
-    for (int i = 0; i < m_count; ++i) {
-        int row = (i / 4) * 12;
-        int col = i & 3;
-        float* src = m_data + row + col;
-        out.m_data[i].x = src[0];
-        out.m_data[i].y = src[4];
-        out.m_data[i].z = src[8];
-        out.m_data[i].w = 0.0f;
+    Vec4* dst = out.m_data;
+    for (int i = 0; i < count; ++i) {
+        const float* src = m_data + (i >> 2) * 12 + (i & 3);
+        float y = src[4];
+        float z = src[8];
+        dst[i].x = src[0];
+        dst[i].y = y;
+        dst[i].z = z;
+        dst[i].w = 0.0f;
     }
 }

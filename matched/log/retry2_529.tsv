@@ -1,0 +1,4 @@
+00b94b38	FUN_00b94b38	148	MATCH	100.0%	intrinsic wcslen + if (!s) branch flip + return helper2()
+00a67c80	Havok_FUN_00a67c80	149	PARTIAL	28.2%	Havok flags + hoisted dst/y/z locals (9.4% -> 28.2%)
+00a8de10	Havok_FUN_00a8de10	149	PARTIAL	7.4%	unchanged after Havok flags and pointer-loop variants
+00b01f00	Havok_FUN_00b01f00	149	PARTIAL	22.8%	reconstructed x87 Havok fn (3 tested variants: _a, _b, _c)
