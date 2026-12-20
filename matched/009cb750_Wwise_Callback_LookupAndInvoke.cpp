@@ -1,36 +1,27 @@
-// STATUS: 74.8% exact 111B size, branch layout diff
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-void __cdecl Ipc_PostIntMessage(int code, int id);
-struct Val {
+struct Entry {
+    int id;
     int pad;
     int (__cdecl *cb)(int);
 };
-struct Entry {
-    int id;
-    Val val;
-};
-struct Map {
-    int pad;
-    Entry* begin;
-    Entry* end;
-};
-extern Map g_map;
-
+extern Entry* g_begin;
+extern Entry* g_end;
+void __cdecl Ipc_PostIntMessage(int code, int id);
 // FUNCTION: 009cb750
-int __cdecl Callback_LookupAndInvoke(int p1, int id, int* outRes) {
+int __cdecl Callback_LookupAndInvoke(int arg, int id, int* outRes) {
     *outRes = 0;
-    Entry* p = g_map.begin;
-    Entry* e = g_map.end;
-    while (p != e && p->id != id) {
+    Entry* p = g_begin;
+    Entry* e = g_end;
+    while (p != e) {
+        if (p->id == id) break;
         ++p;
     }
-    Val* v = (p == e) ? 0 : &p->val;
-    if (v) {
-        if (!v->cb) {
-            return 1;
-        }
-        int r = v->cb(p1);
+    int* v = (p == e) ? 0 : &p->pad;
+    if (v != 0) {
+        int (__cdecl *cb)(int) = (int (__cdecl *)(int))v[1];
+        if (!cb) return 1;
+        int r = cb(arg);
         *outRes = r;
         return (r == 0) + 1;
     }
