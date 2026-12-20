@@ -1,0 +1,1 @@
+008d93b0	51.6	2219	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	kept main 51.6%; tested volatile p in Ref ctor SP1 (25.4%), RTM (25.4%), explicit if(o) branch (51.6%)
