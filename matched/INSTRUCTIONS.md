@@ -1906,3 +1906,33 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
 - Static helper with arguments in registers: put its real body in the file as `static __declspec(noinline)`; cl then picks the registers.
 - Addresses must be named externs (`extern char g_0158f2a0[];`), never plain numbers; check.py rejects numbers.
 - Before solving one function, look for unfinished functions with the same size and score: one source often fits the whole group.
+
+## LESSONS FROM THE NIGHT RUN (Dec 19-20; each with an address that showed it)
+
+### File-local helpers: arguments in odd registers (often takes a 5% file to 100% in one step)
+- Sign: the original reads `eax`, `edx`, `esi`, `edi` or `ebx` before anything wrote it. This is NOT link-time code generation and NOT
+  hand-written: it is a `static` function in the same .cpp as its callers. cl picks its own registers for those.
+- Write the real body as `static __declspec(noinline)`, add a small caller that calls it twice with different arguments (so nothing is folded
+  into a constant), and give the mangled name on the `// FUNCTION: <addr> <symbol>` line (otherwise the caller may get scored).
+  009d1a60 (18%), 009d8e70 (5%), 00b4f790 (10%), 00b1f280 (0%), 00bb7dd7 (11%), 00aa07e0 (11%), 00ac3b00 (7%).
+- Helpers that call each other belong in one file with both bodies: 009d1bb0 calls 009d1a60 (8% -> 100%).
+- Add `/GS-` when an inline buffer makes our version start with a security cookie (00ac3b00, 00b4a5e0).
+- Still open: three-argument leaf helpers where the original leaves one argument on the stack (00b2a8e0, 00b2a8b0, 00ab4d20, 00c1cb30).
+
+### switch
+- `info.py` used to stop at the first `$LN` label, so functions with a `switch` were shown cut off. Fixed: look again at any you gave up on.
+- Many cases, few results: a separate `return` per case gives the direct jump table, shared cases give a byte index table (0051d9a0).
+- Block order in the exe is source case order; the jump table says which case each block is. 100% with the wrong case numbers is possible:
+  run constcheck.py (00978bb0, 00978c80).
+- Cases that share one "true" ending: `if (a == b) return 1; break;` in each case and one `return 0` at the end (00b86021).
+
+### Other
+- Nested `if (ok) { ... return 1; }` with the failure code last, instead of `goto`/early returns, when the success path sits first (009d1bb0).
+- `sar n; js` without a compare: the loop is `for (int i = n >> 4; i >= 0; --i)` (00b1f280).
+- Zeroed locals before the first call: declare them before the call, after the pointer they belong to (009d9290).
+- Append to an array: `data[size].a = x; data[size].b = y; size++;` avoids the extra `lea` that a reference gives (00b512a0).
+- Constructor arguments are read right to left: swap the parameter order if two loads are swapped (00ac3b00).
+- Havok array destructor: `if ((c & 0x80000000) == 0) { int n = c & 0x3fffffff; Mem* m = (Mem*)TlsGetValue(i); m->Free(d, n * sizeof(T), 0x15); }`.
+- Wwise minimum: `if (!(v < 1.0f)) v = 1.0f;` (009cf080); `float q = expr; r = q * 0.5f + 0.5f;` stops folding (009a65f0).
+- Blend with exact SSE order: `static __forceinline float Lerp(float a, float b, float t) { return a * (1.0 - t) + b * t; }` (00626710).
+- Interfaces with stack cleanup in the callee: declare the methods `virtual ... __stdcall` (00b99328, 009d1bb0).

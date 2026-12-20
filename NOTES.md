@@ -634,3 +634,15 @@ Open leads: 009391d0/00939280 (16 functions; the value cell is right, only the i
 The Windows VM crashed once at 00:21 under about 12 compiles at a time. Keep it at 6 to 10.
 Open contributor PRs #2269 to #2272 were not touched; the merge loop is off.
 
+
+### Added in the morning of 2026-12-20
+- Found the file-local helper pattern (see INSTRUCTIONS.md, "File-local helpers"). Candidates not solved yet, found by looking for registers
+  read before they are written (a few are false hits):
+  004276e0 0042fb20 004442f0 005dc7f0 005dccb0 0060d7e0 00610072 00701f40 0077bcb0 0079ffe0 009bfa60 009c7950
+  009d8d90 00a11a50 00a1284f 00a129d9 00a3ca30 00a40a80 00a42e70 00a53c20 00a5eb70 00a5f1a0 00a62000 00a62e30
+  00a63b40 00a642c0 00a66230 00a7b1d0 00a7b460 00a869f0 00aa3800 00ab4d20 00ab9210 00ab92e0 00ae4e60 00ae5a50
+  00ae6150 00af3550 00afcca0 00afcd10 00b06c60 00b0c430 00b0e9e0 00b117e0 00b19a70 00b2a8b0 00b2a8e0 00b32220
+  00b35270 00b4a0d0 00b4a5e0 00b4f7f0 00b59380 00b60e60 00b62210 00b7478e 00b77a9a 00b8d04e 00bb1d11 00bb2518
+  00be3960 00bed4d0 00c1cb30 00c1d790 00c1e230 00c1f260
+- Worth requeueing: every unfinished function with a `switch`, also those below 80%; contributors only saw the part before the first case.
+- Solved but not installed because a contributor has them claimed: 00b10f50, 004eb6c0, 0052e010.
