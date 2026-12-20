@@ -1,16 +1,16 @@
-// STATUS: 48.2%
+// STATUS: MATCH
 // FLAGS: /O1 /Gy /MD
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
-extern void __cdecl FreeCmd(void* p);
+extern void __stdcall FreeCmd(void* p);
 
 struct Target {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
+    virtual void __stdcall vf00();
+    virtual void __stdcall vf04();
+    virtual void __stdcall vf08();
+    virtual void __stdcall vf0c();
+    virtual void __stdcall vf10();
 };
 
 struct Cmd {

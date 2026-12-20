@@ -46082,7 +46082,7 @@ matched/0097aea0_FUN_0097aea0.cpp	ae4018020f8e	0097aea0	FUN_0097aea0	100.0	54
 matched/0097aee0_Anim_UpdateStateTimer.cpp	ea9819aaaced	0097aee0	Anim_UpdateStateTimer	100.0	90
 matched/0097af40_FUN_0097af40.cpp	ec552d4f749a	0097af40	FUN_0097af40	100.0	34
 matched/0097af70_FUN_0097af70.cpp	5d2291098d27	0097af70	FUN_0097af70	100.0	54
-matched/0097afb0_FUN_0097afb0.cpp	f89467744540	0097afb0	FUN_0097afb0	47.4	154
+matched/0097afb0_FUN_0097afb0.cpp	371349585108	0097afb0	FUN_0097afb0	100.0	154
 matched/0097b050_Obj_GetStatePointer.cpp	f92ab9bc0886	0097b050	Obj_GetStatePointer	100.0	71
 matched/0097b0a0_Mat_GetEntityTransform.cpp	8efff5f74367	0097b0a0	Mat_GetEntityTransform	100.0	1051
 matched/0097b4c0_Event_ForwardByType.cpp	3164622e163f	0097b4c0	Event_ForwardByType	100.0	85
@@ -61232,7 +61232,7 @@ matched/00b991da_Obj_ReleaseArraysAndFree.cpp	79d63d3514cc	00b991da	Obj_ReleaseA
 matched/00b99225_Vec_RemoveAtIndexParallel.cpp	8f501dc610c6	00b99225	Vec_RemoveAtIndexParallel	100.0	186
 matched/00b992df_Class_CopyTriple.cpp	dd1b81d2160a	00b992df	Class_CopyTriple	100.0	18
 matched/00b992f1_Cache_LookupAddRef.cpp	ddc0dc55d9f5	00b992f1	Cache_LookupAddRef	100.0	55
-matched/00b99328_FUN_00b99328.cpp	4196bd7e72f3	00b99328	FUN_00b99328	48.2	114
+matched/00b99328_FUN_00b99328.cpp	da905603c062	00b99328	FUN_00b99328	100.0	114
 matched/00b9939a_Xui_LookupIndexValue.cpp	cbdc405c6c06	00b9939a	Xui_LookupIndexValue	100.0	33
 matched/00b993c0_Vec_SetEntryAt.cpp	7a9ea4c2e415	00b993c0	Vec_SetEntryAt	100.0	45
 matched/00b993ed_FUN_00b993ed.cpp	0f0903af00cd	00b993ed	FUN_00b993ed	100.0	16
