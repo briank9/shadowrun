@@ -1,6 +1,6 @@
-// STATUS: 6.7% partial
+// STATUS: 9.1% improved from 6.7%: Havok /GS- flags + align(16) J/T/Q
 // FUNCTION: 00b5f930
-// FLAGS: /O2 /Gy /EHs-c-
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 #include <math.h>
 extern "C" void __cdecl FUN_00b41d70(float* out, float* a, float* b);
 
@@ -21,14 +21,14 @@ void __cdecl FUN_00b5f930(float* m, float* q) {
         float t = sgn / (sqrtf(tau * tau + 1.0f) + fabsf(tau));
         float c = 1.0f / sqrtf(t * t + 1.0f);
         float s = t * c;
-        float J[12] = { 1,0,0,0, 0,1,0,0, 0,0,1,0 };
+        __declspec(align(16)) float J[12] = { 1,0,0,0, 0,1,0,0, 0,0,1,0 };
         J[p * 5] = c; J[r * 5] = c;
         J[r * 4 + p] = -s; J[p * 4 + r] = s;
-        float T[12];
+        __declspec(align(16)) float T[12];
         FUN_00b41d70(T, J, m);
         J[r * 4 + p] = s; J[p * 4 + r] = -s;
         FUN_00b41d70(m, T, J);
-        float Q[12];
+        __declspec(align(16)) float Q[12];
         FUN_00b41d70(Q, q, J);
         for (int i = 0; i < 12; ++i) q[i] = Q[i];
     }
