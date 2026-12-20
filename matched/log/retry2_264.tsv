@@ -1,0 +1,1 @@
+005e1de0	gaia::AIMap_PositionInfo::ctor_dtor	PARTIAL	72.2%	9 compiled variants tested (SP1/RTM /Ob2, /Oi /Ot 72.2%; /GS- 16.2%; moving Vec3 offset 72.2%, removing struct Segment 19.9%); kept main
