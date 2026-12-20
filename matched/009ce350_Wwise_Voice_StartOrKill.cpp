@@ -3,7 +3,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // NAME: Wwise::Voice_StartOrKill
-// STATUS: 17.0% (initial cl 13.10 Wwise draft)
+// STATUS: 31.0% (int bArg + slot.item = item before null check; remaining constant-0 hoisting regalloc diff)
 
 struct VoiceItem {
     virtual void v0();
@@ -46,10 +46,10 @@ struct VoiceMgr {
     int RangeCheckFloatBounds(ParamObj* param);         // 0x9cce50
     void ReleaseFourSlots(VoiceSlot* slot, int one);    // 0x9ccd10
     int CreatePlaybackNodes(VoiceSlot* slot);           // 0x9cd150
-    int StartOrKill(ParamObj* param, bool bArg);
+    int StartOrKill(ParamObj* param, int bArg);
 };
 
-int VoiceMgr::StartOrKill(ParamObj* param, bool bArg) {
+int VoiceMgr::StartOrKill(ParamObj* param, int bArg) {
     VoiceSlot slot;
     slot.flags &= ~1;
     slot.a = 0;
@@ -57,10 +57,10 @@ int VoiceMgr::StartOrKill(ParamObj* param, bool bArg) {
     slot.c = 0;
     slot.d = 0;
     VoiceItem* item = Sound_CreateByType(param, bArg);
+    slot.item = item;
     if (item == 0) {
         return 2;
     }
-    slot.item = item;
     if (bArg) {
         killState = param->GetRootVal(&rootOut);
     }
