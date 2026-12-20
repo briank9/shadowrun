@@ -1,0 +1,1 @@
+008afa90	90.1	709	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	kept main 90.1%; tested 4 variants (const ptr, hoisted v, RTM, scoped push_back)
