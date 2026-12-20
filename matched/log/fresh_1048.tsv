@@ -1,0 +1,1 @@
+00638400	73.2	2495	16	/O2 /Gy /EHsc	kept main; 16 variants (volatile/int/enum/switch/flipped/inline/RTM/SSE2/Os) all <=73.2% on natType CSE wall

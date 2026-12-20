@@ -1,0 +1,1 @@
+00569740	74.0	2498	12	/O2 /Gy /EHsc /arch:SSE2	kept main; 12 variants (RTM/operand orders/unrolled/Vec3 ops/double cast/EHs-c-) all <=74.0% on SSE2 scheduling wall
