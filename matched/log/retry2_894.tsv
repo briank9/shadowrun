@@ -1,0 +1,1 @@
+006fd460	99.6	670	yes	/O2 /Gy /EHsc /arch:SSE2	kept main; n2*p[0], all n2-left, and RTM all 99.6% (one xmm5/xmm6 swap in 2nd store)
