@@ -1,7 +1,7 @@
+// STATUS: MATCH 100.0% (cl 13.10 /O2 /Gy) single while(n) loop with prev outside if
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009938a0
-// STATUS: 21.9%
 namespace AK { namespace MemoryMgr {
     int Free(long pool, void* p);
 } }
@@ -18,21 +18,19 @@ struct HashTable {
 void HashTable::EraseKey(unsigned int key) {
     unsigned int idx = key % 31;
     Node* n = m_buckets[idx];
-    if (n) {
-        Node* prev = 0;
-        while (n->key != key) {
-            prev = n;
-            n = n->next;
-            if (!n) {
-                return;
+    Node* prev = 0;
+    while (n) {
+        if (n->key == key) {
+            if (prev) {
+                prev->next = n->next;
+            } else {
+                m_buckets[idx] = n->next;
             }
+            AK::MemoryMgr::Free(m_poolId, n);
+            m_count--;
+            return;
         }
-        if (prev) {
-            prev->next = n->next;
-        } else {
-            m_buckets[idx] = n->next;
-        }
-        AK::MemoryMgr::Free(m_poolId, n);
-        m_count--;
+        prev = n;
+        n = n->next;
     }
 }

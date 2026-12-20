@@ -1,7 +1,7 @@
-// STATUS: 21.5% 162/172B, placement new loop diff
+// STATUS: MATCH 100.0% (cl 13.10 /O2 /Gy) bool g_inited, direct g_entries placement-new loop
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 0x009d8fb0
+// FUNCTION: 009d8fb0
 
 struct CRITICAL_SECTION {
     void* pad[6];
@@ -50,24 +50,20 @@ struct PoolEntry {
 extern PoolEntry* g_entries;
 extern int g_maxPools;
 extern int g_numPools;
-extern int g_inited;
+extern bool g_inited;
 
 extern void* AllocRaw(unsigned int sz);
 inline void* operator new(unsigned int, void* p) { return p; }
 
 int Pool_InitCriticalEntries(int count) {
-    PoolEntry* base = (PoolEntry*)AllocRaw(count * sizeof(PoolEntry));
-    g_entries = base;
-    if (!base)
+    g_entries = (PoolEntry*)AllocRaw(count * sizeof(PoolEntry));
+    if (!g_entries)
         return 2;
     for (int i = 0; i < count; ++i) {
-        PoolEntry* p = &g_entries[i];
-        if (p) {
-            new (p) PoolEntry();
-        }
+        new (&g_entries[i]) PoolEntry();
     }
     g_maxPools = count;
     g_numPools = 0;
-    g_inited = 1;
+    g_inited = true;
     return 1;
 }
