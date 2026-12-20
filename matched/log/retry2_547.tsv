@@ -1,0 +1,4 @@
+00611340	54.2	PARTIAL	00611340_Havok_Collidable_vf4F.cpp; NOFILE->54.2% (212/212B); 19 variants tested
+0061ad40	39.6	PARTIAL	0061ad40_Havok_HKFootIKData_ctor_dtor.cpp; lifted 25.0%->39.6% via virtual dtor + FootIKMid + sin(double)
+00671dc0	16.8	PARTIAL	00671dc0_Timer_AccumulateAndTick.cpp; NOFILE->16.8% via Ghidra + _control87(_PC_64, _MCW_PC); 3 variants tested
+004e3c90	49.3	PARTIAL	kept on main at 49.3%; tested 8 variants (RTM//MD//arch:SSE2//O1/end/pair_local//MT/inline_cmp)
