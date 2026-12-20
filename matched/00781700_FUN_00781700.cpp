@@ -1,4 +1,4 @@
-// STATUS: 81.1% partial; nested pointer null-check codegen differs; vt_ externs used for vptrs
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memcpy)
 extern void* vt_0xf0afd4;
@@ -11,12 +11,10 @@ void __stdcall CopyX(Dst* d, const Src* s) {
   if (d) {
     d->d0 = s->d0;
     const T* t = &s->t;
-    const unsigned* k = t ? &t->klo : 0;
-    unsigned lo = k[0];
-    d->klo = lo;
+    const unsigned* k = t ? (const unsigned*)((const char*)t + 0x48) : 0;
+    d->klo = k[0];
+    d->khi = k[1];
     d->vptr = (void*)&vt_0xf0afd4;
-    unsigned hi = k[1];
-    d->khi = hi;
     memcpy(d->data, t->data, 64);
     d->vptr = (void*)&vt_0xf0b568;
   }
