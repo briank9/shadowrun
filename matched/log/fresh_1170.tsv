@@ -1,0 +1,3 @@
+0053adb0	50.0	60	8	default	kept main 50.0%; tested /O2 /Gy, /O1 /Gy, /O2 /Gy /EHsc /arch:SSE2 /MD, separate NodeA/NodeB Get() (33.3%)
+005b3ca0	50.0	60	8	/O2 /Gy	kept main 50.0%; tested /Ob1, varargs, explicit return, count local — MSVC tail-calls 0x5b3c00
+005f19a0	50.0	15	1	default	kept main 50.0%; partial from main already well-analyzed (needs constant 1 kept in ebx)

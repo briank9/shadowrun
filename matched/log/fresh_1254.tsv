@@ -1,0 +1,3 @@
+00ba61ea	33.3	45	2	/O1 /Oy- /Gy	kept main 33.3%; tested nested if(hr>=0) (19.7%) and || form (19.1%)
+00b8774a	33.0	45	2	/O1 /Oy- /Gy	kept main 33.0%; tested frag reusing &name + slot reorder and /Ob1 (27.1%)
+00951ab0	32.8	60	9	/O2 /Gy	kept main 32.8%; tested /O1, /O2 /EHsc /arch:SSE2 /MD, int args, cl 13.10 — all match body, arg load order differs
