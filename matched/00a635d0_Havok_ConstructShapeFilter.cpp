@@ -1,4 +1,4 @@
-// STATUS: MATCH (4-byte Flag struct arg + 16-aligned 0x100 local)
+// STATUS: MATCH (same template as 00a5a3b0: aligned local, 4-byte Flag by value, return field_0)
 // FLAGS: /O2 /Gy /EHsc /GS-
 struct Flag { int v; };
 struct hkShapeCollectionFilter {
@@ -6,7 +6,6 @@ struct hkShapeCollectionFilter {
   char pad_4[0x100 - 4];
   void ctor_dtor(struct Flag f);
 };
-
 // FUNCTION: 00a635d0
 int Havok_ConstructShapeFilter() {
   __declspec(align(16)) hkShapeCollectionFilter local;
