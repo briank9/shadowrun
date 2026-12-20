@@ -1,0 +1,2 @@
+00833570	FUN_00833570	PARTIAL	84.9%	00833570_FUN_00833570.cpp	baseline verified; 5 float-literal variants hoisted movss above vptr store but swapped c0c/f10 (62.3%)
+008647d0	std::bad_alloc::ctor_dtor	PARTIAL	84.9%	008647d0_std_bad_alloc_ctor_dtor.cpp	baseline verified

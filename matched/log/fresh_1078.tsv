@@ -1,0 +1,3 @@
+008fbd40	Connect::ParamErrorBase::ctor_dtor	PARTIAL	68.7%	008fbd40_Connect_ParamErrorBase_ctor_dtor.cpp	main has 68.7%; verified copy scored 45.0%; removed from outbox
+00bba73a	FUN_00bba73a	MATCH	100.0%	00bba73a_FUN_00bba73a.cpp	improved from 68.6% to 100.0% MATCH (acc |= x & 1; x >>= 1; acc += acc;)
+00819170	FUN_00819170	PARTIAL	68.5%	00819170_FUN_00819170.cpp	baseline verified; 3 float-literal variants scored 37.0%-38.0%

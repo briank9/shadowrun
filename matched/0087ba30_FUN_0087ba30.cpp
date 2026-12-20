@@ -1,13 +1,6 @@
-// STATUS: 21.0% sister copy at 0086a0a0, not exact
-struct Vec3 { float x, y, z; };
-struct Node {
-    char pad_0[0x24];
-    Vec3 position;
-};
-struct Handle {
-    unsigned id;
-    void* Resolve();
-};
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// FUNCTION: 0087ba30
 struct Object {
     virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
     virtual void vf04(); virtual void vf05(); virtual void vf06(); virtual void vf07();
@@ -27,7 +20,7 @@ struct Object {
     virtual void vf3C(); virtual void vf3D(); virtual void vf3E(); virtual void vf3F();
     virtual void vf40(); virtual void vf41(); virtual void vf42(); virtual void vf43();
     virtual void vf44(); virtual void vf45(); virtual void vf46(); virtual void vf47();
-    virtual void vf48(); virtual Node* GetNode(void*); virtual void vf4A(); virtual void vf4B();
+    virtual void vf48(); virtual void vf49(); virtual void vf4A(); virtual void vf4B();
     virtual void vf4C(); virtual void vf4D(); virtual void vf4E(); virtual void vf4F();
     virtual void vf50(); virtual void vf51(); virtual void vf52(); virtual void vf53();
     virtual void vf54(); virtual void vf55(); virtual void vf56(); virtual void vf57();
@@ -39,19 +32,20 @@ struct Object {
     virtual void vf6C(); virtual void vf6D(); virtual void vf6E(); virtual void vf6F();
     virtual void vf70(); virtual void vf71(); virtual void vf72(); virtual void vf73();
     virtual void vf74(); virtual void SetActive(int);
-    char pad_4[0x60 - 4];
-    Handle handle;
     bool CheckThresholdActive(int value);
 };
-struct Vec3Array { void ClearNearPoint(const Vec3& point); };
-extern Vec3Array* g_points;
-
-// FUNCTION: 0087ba30
-void __stdcall Obj_RegisterWithHelpers(Object* obj, int value)
-{
-    if (obj && obj->CheckThresholdActive(value)) {
+struct Sub {
+    void* Check();
+};
+struct Manager {
+    char pad[0x1c];
+    Sub m_sub;
+    void Remove(Object* obj);
+    void Update(Object* obj, int value);
+};
+void Manager::Update(Object* obj, int value) {
+    if (obj && obj->CheckThresholdActive(value) && m_sub.Check()) {
         obj->SetActive(0);
-        Node* node = obj->GetNode(obj->handle.Resolve());
-        g_points->ClearNearPoint(node->position);
     }
+    Remove(obj);
 }
