@@ -1,4 +1,5 @@
 // FLAGS: /O2 /Gy
+struct hkSimdReal { float r; hkSimdReal(float v) : r(v) {} operator float() const { return r; } };
 struct hkVector4 {
   float v[4];
   float& operator()(int i) { return v[i]; }
@@ -10,10 +11,10 @@ struct hkVector4 {
     const float nz = v1(0) * v2(1) - v1(1) * v2(0);
     set(nx, ny, nz, 0.0f);
   }
-  void addMul4(float r, const hkVector4& a) {
+  void addMul4(hkSimdReal r, const hkVector4& a) {
     v[0] += r * a(0); v[1] += r * a(1); v[2] += r * a(2); v[3] += r * a(3);
   }
-  void subMul4(float r, const hkVector4& a) {
+  void subMul4(hkSimdReal r, const hkVector4& a) {
     v[0] -= r * a(0); v[1] -= r * a(1); v[2] -= r * a(2); v[3] -= r * a(3);
   }
   void mul4(float r) { v[0] *= r; v[1] *= r; v[2] *= r; v[3] *= r; }
@@ -27,7 +28,7 @@ struct hkVector4 {
 struct hkQuaternion {
   hkVector4 m_vec;
   const hkVector4& getImag() const { return m_vec; }
-  float getReal() const { return m_vec(3); }
+  hkSimdReal getReal() const { return m_vec(3); }
 };
 struct QP { const hkQuaternion* p; };
 // FUNCTION: 00ab4d20

@@ -1929,7 +1929,10 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   giveaway is `fistp` with no `fldcw` plus the parameter stored back to its stack slot; `stosd` x3 in /O1 code is `memset(&s->arr, 0, 12)` with `/O1 /Oi` (00bb1d11);
   a branchy float range test (`test ah,5` / `jp`) wants strict `>` / `<` (00b8d04e). Check the constants with fl.py first:
   00b8d04e used 0.001, the old source said 0.0001.
-- Still open: 00ab4d20 (right body and stack argument, but `this`-like `out` lands in eax instead of ecx).
+- Havok x87 operand order that no source reordering flips: use Havok's scalar class. `hkQuaternion::getReal()` returning
+  `hkSimdReal` (a float wrapper, no copy constructor) and `addMul4(hkSimdReal r, ...)` by value took 00ab4d20 from 99.4% to 100%.
+  The scalar's extra temporary changes the compiler's internal tie-break between two equally cheap fmul operands.
+  (00ab4d20 is estimateAngleTo-shaped, not setMul: cross, addMul4, subMul4, double, negate if dot4 < 0.)
 
 ### switch
 - `info.py` used to stop at the first `$LN` label, so functions with a `switch` were shown cut off. Fixed: look again at any you gave up on.
