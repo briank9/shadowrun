@@ -1,3 +1,4 @@
+// STATUS: PARTIAL (25.4%)
 // STATUS: 25.1% logic complete; register allocation differs (orig: best in ebx, `this` spilled, end in ebp; ours enregisters this). Variants with best declared after the first loop get this spilled but swap ebx/ebp (19%).
 // Owner holds a vector<Entry*> at +0x3ac; each Entry has a std::list of handles at +0xc (sister: 00846d60).
 struct Target { int pad_0; unsigned handle; };
@@ -42,18 +43,17 @@ Entry* Owner::Select(Target* t, double* lastTime) {
     for (Entry** it = first; it != last; ++it)
       if ((*it)->list.Contains(t)) return *it;
   }
-  Entry** e = last;
   int cnt = 0;
-  for (Entry** it = first; it != e; ++it) {
+  for (Entry** it = first; it != last; ++it) {
     if ((*it)->list.Contains(t)) (*it)->list.Remove(t);
     int n = (*it)->list.Count();
     if (n < best) best = n;
   }
-  for (Entry** it = first; it != e; ++it)
+  for (Entry** it = first; it != last; ++it)
     if ((*it)->list.Count() == best) cnt++;
   int r = Rand_NextWord() % cnt;
   Entry** it = first;
-  for (; it != e; ++it) {
+  for (; it != last; ++it) {
     if ((*it)->list.Count() == best) r--;
     if (r < 0) break;
   }
