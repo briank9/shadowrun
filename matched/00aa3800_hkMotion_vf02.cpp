@@ -1,20 +1,12 @@
-// STATUS: 4.2%
-// FUNCTION: 0x00aa3800
-// 00aa3800  hkMotion::vf02
-// FLAGS: /O2 /Gy /EHsc /MD
-
+// STATUS: 32.4% extra fld st(0)/fstp st(1) on ternary float branch
+// FLAGS: /O2 /Gy
 struct hkMotion {
     virtual void vf00();
     virtual void vf01();
-    virtual void setMass(float m);
-    virtual void setMassInv(float mInv);
+    virtual void vf02(float v);
+    virtual void vf03(float inv);
 };
-
-void hkMotion::setMass(float m)
-{
-    if (m == 0.0f) {
-        setMassInv(0.0f);
-    } else {
-        setMassInv(1.0f / m);
-    }
+// FUNCTION: 00aa3800
+void hkMotion::vf02(float v) {
+    vf03(v == 0.0f ? 0.0f : 1.0f / v);
 }

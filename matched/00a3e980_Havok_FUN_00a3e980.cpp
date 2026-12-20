@@ -1,32 +1,36 @@
-// STATUS: 24.1%
-// FUNCTION: 0x00a3e980
-// FLAGS: /O2 /Gy
-struct Arr_a3e980 {
-    int m_data;
-    int m_size;
-    int m_capAndFlags;
-    Arr_a3e980() : m_data(0), m_size(0), m_capAndFlags(0x80000000) {}
+// STATUS: MATCH
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+struct HkBase {
+    unsigned short s4;
+    unsigned short s6;
+    HkBase() : s6(1) {}
+    virtual ~HkBase();
 };
-struct Inner_a3e980 {
-    int m_0;
-    int m_4;
-    Arr_a3e980 m_a;
-    Arr_a3e980 m_b;
-    Arr_a3e980 m_c;
-    unsigned char m_flag;
-    void init(int x);
+struct hkArr {
+    void* data;
+    int size;
+    unsigned int cap;
+    hkArr() : data(0), size(0), cap(0x80000000u) {}
 };
-struct Havok_a3e980 {
-    virtual ~Havok_a3e980();
-    unsigned short m_memSize;
-    unsigned short m_refCount;
-    Inner_a3e980 m_inner;
-    Havok_a3e980(int x);
+struct Sub8 {
+    int a0;
+    int a4;
+    hkArr arr1;
+    hkArr arr2;
+    hkArr arr3;
+    unsigned char b2c;
+    void Init(int arg);
+    Sub8() {
+        a0 = 0;
+        a4 = 0;
+        b2c = 1;
+    }
 };
-Havok_a3e980::Havok_a3e980(int x) {
-    m_refCount = 1;
-    m_inner.m_0 = 0;
-    m_inner.m_4 = 0;
-    m_inner.m_flag = 1;
-    m_inner.init(x);
+struct ObjA3 : HkBase {
+    Sub8 sub;
+    ObjA3(int arg);
+};
+// FUNCTION: 00a3e980
+ObjA3::ObjA3(int arg) {
+    sub.Init(arg);
 }
