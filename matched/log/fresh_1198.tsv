@@ -1,0 +1,3 @@
+00890dd0	57.7	46	yes	/O2 /Gy /EHsc /arch:SSE2	improved 45.5% -> 57.7% (/arch:SSE2)
+0093a050	45.5	44	yes	/O2 /Gy /EHsc	kept main partial (45.5%)
+00b866d2	45.5	299	yes	/O2 /Gy	kept main partial (45.5%)
