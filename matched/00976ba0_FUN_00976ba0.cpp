@@ -1,3 +1,5 @@
+// STATUS: 100.0%
+#include <intrin.h>
 // FUNCTION: 00976ba0
 
 #include <string.h>
@@ -108,6 +110,7 @@ void StatsObj::FlushStats() {
     XSubmit(count, pairs, &ov);
     XWait(&ov, 0, 1);
     state = 4;
+    _ReadWriteBarrier();
     XClear(keyA, keyB, 0);
     g_flagMgr->flag2e0 = 0;
     CloseHandle(h);

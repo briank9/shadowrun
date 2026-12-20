@@ -1,7 +1,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009b3580
-// STATUS: 95.1%
+// STATUS: 100.0%
 extern int g_poolId;
 extern void* AkMalloc(unsigned int size, int poolId);
 struct Mgr {
@@ -9,13 +9,13 @@ struct Mgr {
 };
 extern Mgr* g_mgr;
 struct Cached {
-    Cached(void* owner, int state);
+    Cached(void* owner, unsigned char state);
 };
 inline void* operator new(unsigned int, void* p) { return p; }
 struct Obj {
     char pad[0x44];
     Cached* m_cached;
-    int GetMergedStateByte();
+    unsigned char GetMergedStateByte();
     Cached* LazyCreateCached(int unused);
 };
 Cached* Obj::LazyCreateCached(int unused) {
