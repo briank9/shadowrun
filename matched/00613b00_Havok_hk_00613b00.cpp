@@ -1,50 +1,123 @@
-// FUNCTION: 0x00613b00
-// STATUS: 0.6% (draft partial; Havok hk_00613b00 (2193B))
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-void Table_LookupByKeyWord3();
-int Handle_ResolveObject();
-void Mat34_InvertRigid(float* out, int src);
 
-struct hk_00613b00_obj {
-    char pad0[0x20];
-    char m_active;
-    char pad1[3];
-    int m_count;
-    int pad2;
-    int* m_ids;
-    int pad3;
-    int* m_indices;
-    void fn(float* m, char useDt, float dt);
+// Row-vector affine transform with translation in row three.
+struct __declspec(align(16)) Mat3x4 {
+    float m[4][3];
+    const float* operator[](int r) const { return m[r]; }
+    float* operator[](int r) { return m[r]; }
 };
 
-void hk_00613b00_obj::fn(float* m, char useDt, float dt) {
-    if (m_count == 0 || !m_active) return;
-    Table_LookupByKeyWord3();
-    int obj = Handle_ResolveObject();
-    float inv[12];
-    Mat34_InvertRigid(inv, obj + 0x90);
-    float combined[12];
-    combined[0] = inv[0]*m[0] + inv[1]*m[3] + inv[2]*m[6];
-    combined[3] = inv[3]*m[0] + inv[4]*m[3] + inv[5]*m[6];
-    combined[6] = inv[6]*m[0] + inv[7]*m[3] + inv[8]*m[6];
-    combined[9] = inv[9]*m[0] + inv[10]*m[3] + inv[11]*m[6] + m[9];
-    combined[1] = inv[0]*m[1] + inv[1]*m[4] + inv[2]*m[7];
-    combined[4] = inv[3]*m[1] + inv[4]*m[4] + inv[5]*m[7];
-    combined[7] = inv[6]*m[1] + inv[7]*m[4] + inv[8]*m[7];
-    combined[10] = inv[9]*m[1] + inv[10]*m[4] + inv[11]*m[7] + m[10];
-    combined[2] = inv[0]*m[2] + inv[1]*m[5] + inv[2]*m[8];
-    combined[5] = inv[3]*m[2] + inv[4]*m[5] + inv[5]*m[8];
-    combined[8] = inv[6]*m[2] + inv[7]*m[5] + inv[8]*m[8];
-    combined[11] = inv[9]*m[2] + inv[10]*m[5] + inv[11]*m[8] + m[11];
-    float invDt = useDt ? (1.0f / dt) : 0.0f;
-    (void)invDt;
-    for (int i = 0; i < m_count; ++i) {
-        int id = m_ids[i];
-        float* src = (float*)(m_indices[i] * 0x30 + *(int*)(obj + 0x250));
-        (void)id;
-        float r0 = combined[0]*src[0] + combined[3]*src[1] + combined[6]*src[2];
-        float r1 = combined[0]*src[3] + combined[3]*src[4] + combined[6]*src[5];
-        float r2 = combined[0]*src[6] + combined[3]*src[7] + combined[6]*src[8];
-        (void)(r0 + r1 + r2);
+__forceinline void Multiply(Mat3x4& out, const Mat3x4& local, const Mat3x4& parent)
+{
+    out[0][0] = local[0][0] * parent[0][0] + local[0][1] * parent[1][0] + local[0][2] * parent[2][0];
+    out[1][0] = local[1][0] * parent[0][0] + local[1][1] * parent[1][0] + local[1][2] * parent[2][0];
+    out[2][0] = local[2][0] * parent[0][0] + local[2][1] * parent[1][0] + local[2][2] * parent[2][0];
+    out[3][0] = local[3][0] * parent[0][0] + local[3][1] * parent[1][0] + local[3][2] * parent[2][0] + parent[3][0];
+
+    out[0][1] = local[0][0] * parent[0][1] + local[0][1] * parent[1][1] + local[0][2] * parent[2][1];
+    out[1][1] = local[1][0] * parent[0][1] + local[1][1] * parent[1][1] + local[1][2] * parent[2][1];
+    out[2][1] = local[2][0] * parent[0][1] + local[2][1] * parent[1][1] + local[2][2] * parent[2][1];
+    out[3][1] = local[3][0] * parent[0][1] + local[3][1] * parent[1][1] + local[3][2] * parent[2][1] + parent[3][1];
+
+    out[0][2] = local[0][0] * parent[0][2] + local[0][1] * parent[1][2] + local[0][2] * parent[2][2];
+    out[1][2] = local[1][0] * parent[0][2] + local[1][1] * parent[1][2] + local[1][2] * parent[2][2];
+    out[2][2] = local[2][0] * parent[0][2] + local[2][1] * parent[1][2] + local[2][2] * parent[2][2];
+    out[3][2] = local[3][0] * parent[0][2] + local[3][1] * parent[1][2] + local[3][2] * parent[2][2] + parent[3][2];
+}
+
+Mat3x4* __cdecl Mat34_InvertRigid(Mat3x4* out, const Mat3x4& src); // 0x4cdf60
+
+struct __declspec(align(16)) Vec4 {
+    float x, y, z, w;
+    Vec4& operator=(const Vec4& v) {
+        x = v.x;
+        y = v.y;
+        z = v.z;
+        w = v.w;
+        return *this;
+    }
+};
+
+struct Rotation { Vec4 a, b, c; };
+struct Transform { Rotation rotation; Vec4 position; };
+struct Quaternion {
+    Vec4 value;
+    void Set(const Rotation& matrix);               // 0xb3d6e0
+};
+
+void __cdecl Matrix_CopyTransform(Transform* out, const Mat3x4& src); // 0x609f40
+struct RigidBody {
+    void SetTransform(const Transform& transform);   // 0xab35c0
+};
+void __cdecl ApplyHardKeyFrame(const Vec4& position, const Quaternion& rotation,
+                               float invDt, RigidBody* body); // 0xb5e910
+
+struct Skeleton {
+    char pad0[0x90];
+    Mat3x4 root;
+    char padC0[0x250 - 0xc0];
+    Mat3x4* bones;
+};
+struct SkeletonRef {
+    unsigned handle;
+    Skeleton* Get();                                // 0x4ce200
+};
+struct Owner {
+    char pad0[0x60];
+    SkeletonRef skeleton;
+};
+struct OwnerRef {
+    unsigned handle;
+    Owner* Get();                                   // 0x5bf270
+};
+struct SkeletonGlue {
+    char pad0[0x14];
+    OwnerRef owner;
+    char pad18[8];
+    bool active;
+    int count;
+    int pad28;
+    RigidBody** bodies;
+    int pad30;
+    int* boneIndices;
+    void ApplyPose(const Mat3x4& target, bool keyFrame, float dt);
+};
+
+// FUNCTION: 00613b00
+void SkeletonGlue::ApplyPose(const Mat3x4& target, bool keyFrame, float dt)
+{
+    if (!count || !active) return;
+    Owner* actor = owner.Get();
+    Skeleton* skeleton = actor->skeleton.Get();
+    // Build the transform from the current root to the requested pose.
+    Mat3x4 relative;
+    {
+        Mat3x4 inverse;
+        Mat34_InvertRigid(&inverse, skeleton->root);
+        Multiply(relative, inverse, target);
+    }
+
+    float invDt = 0.0f;
+    if (keyFrame) invDt = 1.0f / dt;
+    for (int i = 0; i < count; ++i) {
+        RigidBody* body = bodies[i];
+        const Mat3x4& bone = skeleton->bones[boneIndices[i]];
+        Mat3x4 result;
+        Multiply(result, bone, relative);
+        Transform transform;
+        Matrix_CopyTransform(&transform, result);
+        // Keyframing sets velocities for this step. A direct pose sets each transform immediately.
+        if (keyFrame) {
+            Vec4 position;
+            position = transform.position;
+            Rotation rotation;
+            rotation = transform.rotation;
+            Quaternion orientation;
+            orientation.Set(rotation);
+            ApplyHardKeyFrame(position, orientation, invDt, body);
+        } else {
+            body->SetTransform(transform);
+        }
     }
 }
