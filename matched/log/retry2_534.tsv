@@ -1,0 +1,2 @@
+00aa14d0	MATCH	NOFILE	100.0	matched/00aa14d0_Havok_FUN_00aa14d0.cpp	3-arg (oldObj,newObj,reg) + separate hkMemory* mem=TlsGetValue(...)
+00b49fa0	PARTIAL	NOFILE	40.2	matched/00b49fa0_Havok_hk_00b49fa0.cpp	__stdcall (hkWriter*,hkCtx*,int baseOff) m_byteSwap+0x48; 162/164B; 6 versions tested

@@ -1,0 +1,3 @@
+00a62c30	PARTIAL	NOFILE	86.7	matched/00a62c30_Havok_FUN_00a62c30.cpp	165/165B exact; cyclic eax/edx/ecx rotation in loop; 6 versions tested
+00b1b060	PARTIAL	NOFILE	90.3	matched/00b1b060_hkMultiThreadedSimulation_vf05.cpp	165/165B instruction-exact; hkMonitorStream + volatile __rdtsc; 2 versions tested (SP1/RTM)
+00adaa50	PARTIAL	NOFILE	88.1	matched/00adaa50_Havok_FUN_00adaa50.cpp	168/168B instruction-exact; 4-arg (a1,a1_b,a2,a3) + hkMonitorStream 16B/12B; 8 versions tested
