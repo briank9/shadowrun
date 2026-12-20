@@ -1,4 +1,4 @@
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 // COMPILER: 1310
 // FUNCTION: 009a4c40 ?RemoveMatching@List@@QAEJPAUKey@@@Z
 struct Key {

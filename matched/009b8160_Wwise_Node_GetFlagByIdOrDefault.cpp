@@ -48,12 +48,12 @@ struct Node {
     char pad2[0x0c];
     KeyArray m_map;
 
-    bool GetFlag(unsigned long id);
+    char GetFlag(unsigned long id);
 };
 
 // FUNCTION: 009b8160
-bool Node::GetFlag(unsigned long id) {
-    bool res = m_bFlag5 != 0;
+char Node::GetFlag(unsigned long id) {
+    char res = m_bFlag5 != 0;
     if (m_48 != 0xffffffff && (m_60 & 0x100)) {
         return g_pRtpcMgr->GetFloat(this, 8, id) != 1.0f;
     }

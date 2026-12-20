@@ -1,4 +1,4 @@
-// STATUS: 25.2% (cl 13.10) unsigned loop and pointer loops for ptr/diff
+// STATUS: 42.5%
 // TARGET: 0x009e1850
 // FUNCTION: 009e1850
 // COMPILER: 1310
@@ -52,10 +52,10 @@ int PrimeTable::BuildPrimeIndexes(Allocator* alloc, unsigned int count) {
     bufEnd = buf + total;
     memset(buf, 0, total << 2);
     base0 = buf;
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i != 4; ++i) {
         (&ptr1)[i] = bufEnd - p[i + 1];
     }
-    for (int i = 0; i < 5; ++i) {
+    for (int i = 0; i != 5; ++i) {
         (&diff0)[i] = p[i + 1] - p[i];
     }
     ready = 1;

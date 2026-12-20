@@ -1,6 +1,6 @@
-// STATUS: 24%
+// STATUS: 32.0%
 // COMPILER: 1310
-// FLAGS: /O1 /Gy
+// FLAGS: /O2 /Oy- /Gy
 struct Sub {
   int a, b, c;
   float Get(int x);

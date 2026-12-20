@@ -1,5 +1,5 @@
 // FUNCTION: 009b8650
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 // COMPILER: 1310
 
 struct Fixed16 {

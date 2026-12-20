@@ -1,9 +1,9 @@
 // TARGET: 0x009cde30
 // FUNCTION: 0x009cde30
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 // NAME: Wwise::Diag_ReportWarningCode
-// STATUS: 20.8% cl 13.10 draft (&remaining, SlotOwner pad04)
+// STATUS: 23.2%
 
 struct SlotSubObj {
     virtual void v00();

@@ -1,6 +1,6 @@
-// STATUS: 65.7% partial (cl 13.10)
+// STATUS: 73.1%
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 struct RefObj { void AddRef(); void Release(); };
 struct SmartRef {
     RefObj* p;

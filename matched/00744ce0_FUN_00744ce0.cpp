@@ -1,4 +1,5 @@
-// STATUS: 46.0% partial (COMPILER 1310; was 33.3% with VS2005)
+// STATUS: 47.6%
+// FLAGS: /O1 /Gy
 // COMPILER: 1310
 struct Ent_00744ce0 { char pad_0[0x18]; int val; };
 struct Pool_00744ce0 { int pad_0; Ent_00744ce0** first; Ent_00744ce0** last; };

@@ -1,4 +1,4 @@
-// STATUS: 58.4%
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier(void);
@@ -17,7 +17,7 @@ struct Pool1C {
 };
 Elem1C* Pool1C::Alloc() {
     unsigned len = (unsigned)(end - begin);
-    if (len < capacity || (Grow(2) && len < capacity)) {
+    bool b_ = len < capacity || (Grow(2) && len < capacity); if (b_) {
         Elem1C* p = end;
         if (p != 0) {
             p->f10 = 0;

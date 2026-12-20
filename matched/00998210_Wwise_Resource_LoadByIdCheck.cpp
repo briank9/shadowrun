@@ -3,7 +3,7 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // NAME: Wwise::Resource_LoadByIdCheck
-// STATUS: 26.6% (initial cl 13.10 Wwise draft)
+// STATUS: 27.8%
 
 struct CRITICAL_SECTION {
     void* DebugInfo;
@@ -82,7 +82,7 @@ int BankMgr::LoadByIdCheck(ResStream* resStream, void* pList, void* pCtx) {
     ResObj* obj = g_hashTable->FindAndRef(entry->id);
     int res;
     if (obj != 0) {
-        if ((obj->flagsC8 & 0x1f) == 0 || ((obj->vecEnd - obj->vecStart) & ~7u) == 0) {
+        bool b_ = (obj->flagsC8 & 0x1f) == 0 || ((obj->vecEnd - obj->vecStart) & ~7u) == 0; if (b_) {
             EnterCriticalSection(&g_cs);
             res = obj->Load(entry, resStream->size, pList, 1);
             LeaveCriticalSection(&g_cs);

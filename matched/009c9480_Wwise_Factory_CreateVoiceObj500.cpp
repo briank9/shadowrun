@@ -1,6 +1,6 @@
-// STATUS: 27.6% (224/228B; push edi placement and vptr init diff)
+// STATUS: 31.6%
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 // FUNCTION: 0x009c9480
 
 extern int g_pool;      // 0x1106f94

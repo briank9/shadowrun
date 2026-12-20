@@ -1,6 +1,6 @@
-// STATUS: 69.1% cl 13.10 /O2 /Gy; final return-0/g_head block ordering differs
+// STATUS: 70.1%
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 extern int g_pool;
 void* AkMalloc(int size, int pool);
 struct SoundInst;

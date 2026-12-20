@@ -1,7 +1,7 @@
-// STATUS: 40.5%
+// STATUS: 40.9%
 // FUNCTION: 0x009dd780
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);

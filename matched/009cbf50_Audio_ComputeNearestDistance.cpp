@@ -142,7 +142,7 @@ void __cdecl Audio_ComputeNearestDistance(
                 float fAtten;
                 EnterCriticalSection(&g_csAtten);
                 CurveObj* pCurve = pAtten->pCurve;
-                if (fDist > 0.0f && pCurve != 0) {
+                bool b_ = fDist > 0.0f && pCurve != 0; if (b_) {
                     float fDistAtten = pCurve->Evaluate(fDist);
                     float fInvDist = 1.0f / fDist;
                     v.x *= fInvDist;

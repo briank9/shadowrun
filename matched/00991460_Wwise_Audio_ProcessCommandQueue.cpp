@@ -1,6 +1,6 @@
 // FUNCTION: 00991460
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Oy- /Gy
 
 struct CritSec_991460 { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CritSec_991460* cs);

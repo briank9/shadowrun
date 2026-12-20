@@ -1,5 +1,5 @@
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Oy- /Gy
 
 struct CRITICAL_SECTION {
     void* DebugInfo;

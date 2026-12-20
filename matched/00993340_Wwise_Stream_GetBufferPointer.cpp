@@ -1,7 +1,7 @@
-// STATUS: 27.9%
+// STATUS: 28.6%
 // FUNCTION: 0x00993340
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /arch:SSE
 
 extern long g_streamPool;
 

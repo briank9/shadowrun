@@ -1,7 +1,7 @@
-// STATUS: 20.6%
+// STATUS: 47.1%
 // FUNCTION: 0x009c7950
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /QIfist
+// FLAGS: /O2 /Gy /G7
 
 extern float g_fDbTable[];
 

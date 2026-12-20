@@ -1,6 +1,6 @@
-// STATUS: 25.3% Iterator::Next/Erase by-value stack layout diff (304B vs 285B)
+// STATUS: 26.9%
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 
 typedef void* LPCRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(LPCRITICAL_SECTION lpCriticalSection);

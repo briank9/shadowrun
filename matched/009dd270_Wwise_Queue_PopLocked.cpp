@@ -1,6 +1,6 @@
-// STATUS: 24.4% m_pBeg CSE + LeaveCriticalSection tail-merge diff (185B vs 221B)
+// STATUS: 28.1%
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Oy- /Gy
 
 struct CRITICAL_SECTION { char pad[24]; };
 extern "C" void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);

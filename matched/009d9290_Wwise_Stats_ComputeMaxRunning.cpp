@@ -1,7 +1,7 @@
-// STATUS: 41.3% (103/104B, cl 13.10; eax custom reg convention for poolId)
+// STATUS: 43.3%
 // FUNCTION: 0x009d9290
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 
 struct PoolEntry {
     int delta;

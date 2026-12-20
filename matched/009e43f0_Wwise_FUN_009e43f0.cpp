@@ -1,6 +1,6 @@
 // FUNCTION: 009e43f0
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE
+// FLAGS: /O2 /Gy
 
 #include <xmmintrin.h>
 

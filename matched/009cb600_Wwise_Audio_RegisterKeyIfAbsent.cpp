@@ -1,4 +1,4 @@
-// STATUS: 48.6% partial
+// STATUS: 51.4%
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct Triple {
@@ -28,7 +28,7 @@ int __cdecl Audio_RegisterKeyIfAbsent(unsigned int p1, int p2, int p3, int p4, i
             return 2;
         }
     }
-    if (p4 == 0 || p5 == 0) {
+    bool b_ = p4 == 0 || p5 == 0; if (b_) {
         return 0x1f;
     }
     return g_map.Insert(key, p4, p5) ? 1 : 2;

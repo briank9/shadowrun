@@ -1,8 +1,8 @@
-// STATUS: 71.2%
+// STATUS: 72.2%
 // TARGET: 0x009923f0
 // FUNCTION: 0x009923f0
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /QIfist
 // NAME: Wwise::Sched_RunTimedLoop
 
 struct CRITICAL_SECTION {

@@ -1,6 +1,6 @@
-// STATUS: 29.3% custom call convention 0x9d1fc0
+// STATUS: 31.4%
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 // FUNCTION: 009d2070
 // NAME: Wwise::Audio_ProcessSampleBlocks
 

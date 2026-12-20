@@ -1,6 +1,6 @@
-// STATUS: 23.6%
+// STATUS: 27.6%
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 #include <xmmintrin.h>
 struct BufInfo {
     float* data;

@@ -1,5 +1,5 @@
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE2
+// FLAGS: /O2 /Gy /arch:SSE
 // FUNCTION: 009e31e0
 // NAME: Wwise::Vec_AddScaledArray
 

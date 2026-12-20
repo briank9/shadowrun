@@ -1,4 +1,4 @@
-// STATUS: 28.7% (260/268B; switch 0..5 jump table + unlink + pool-or-free)
+// STATUS: 29.1%
 // TARGET: 0x0099bdb0
 // FUNCTION: 0x0099bdb0
 // COMPILER: 1310
@@ -68,7 +68,7 @@ void Sound_ProcessCommandQueue(void) {
         if (cur == g_cmdTail) {
             g_cmdTail = prev;
         }
-        if (cur < g_cmdPoolBase || cur >= g_cmdPoolBase + g_cmdPoolCap) {
+        bool b_ = cur < g_cmdPoolBase || cur >= g_cmdPoolBase + g_cmdPoolCap; if (b_) {
             AK::MemoryMgr::Free(g_cmdPoolId, cur);
         } else {
             cur->next = g_cmdFreeList;

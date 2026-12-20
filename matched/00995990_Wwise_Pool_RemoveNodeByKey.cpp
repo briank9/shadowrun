@@ -41,7 +41,7 @@ void Pool::Remove(int key) {
             if (pCurr == m_pLast) {
                 m_pLast = pPrev;
             }
-            if (pCurr < m_pPrealloc || pCurr >= m_pPrealloc + m_uPrealloc) {
+            bool b_ = pCurr < m_pPrealloc || pCurr >= m_pPrealloc + m_uPrealloc; if (b_) {
                 AK::MemoryMgr::Free(m_poolId, pCurr);
             } else {
                 pCurr->pNext = m_pFree;

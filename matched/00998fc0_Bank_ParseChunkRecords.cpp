@@ -1,5 +1,5 @@
 // FUNCTION: 00998fc0
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 // COMPILER: 1310
 
 namespace AK {

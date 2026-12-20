@@ -1,6 +1,6 @@
-// STATUS: 33.6% 113B vs 111B (2B mov edi,edi loop pad)
+// STATUS: 34.2%
 // COMPILER: 1310
-// FLAGS: /O2 /Gy
+// FLAGS: /O2 /Gy /G7
 namespace AK { namespace MemoryMgr { void __cdecl Free(int poolId, void* p); } }
 extern int g_pool;
 struct Sub {

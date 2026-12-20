@@ -11,6 +11,6 @@ float __cdecl dBToLin(float dB) {
     if (dB >= 0.0f) return 1.0f;
     dB += g_dbOffset;
     unsigned int idx = (unsigned int)(dB - g_dbHalf);
-    float frac = dB - (float)idx;
+    double frac = dB - (float)idx;
     return (1.0f - frac) * g_table[idx] + frac * g_table[idx + 1];
 }
