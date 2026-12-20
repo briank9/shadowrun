@@ -1,29 +1,32 @@
-// STATUS: 71.1% exact 97/97B insns under COMPILER 1310; 2 basic blocks swapped
-// FUNCTION: 0x009cb6e0
-// FLAGS: /O2 /Gy /Ob1
+// STATUS: 71.1% new partial from NOFILE (COMPILER: 1310, do-while + (r==0)+1)
 // COMPILER: 1310
-struct Entry9cb {
+// FLAGS: /O2 /Gy
+// FUNCTION: 009cb6e0
+typedef int (__cdecl *HandlerFn_9cb6e0)(int);
+struct Entry_9cb6e0 {
     int id;
-    int (*fn)(int);
-    int extra;
+    HandlerFn_9cb6e0 fn;
+    int pad8;
 };
-extern Entry9cb* g_tbl_begin;
-extern Entry9cb* g_tbl_end;
-void __cdecl PostIntMsg(int code, int id);
-int __cdecl Table_DispatchById(int arg, int id, int* outRes) {
-    *outRes = 0;
-    Entry9cb* it = g_tbl_begin;
-    if (it != g_tbl_end) {
+extern Entry_9cb6e0* g_begin_9cb6e0; // 0x195b034
+extern Entry_9cb6e0* g_end_9cb6e0;   // 0x195b038
+extern void __cdecl Ipc_PostIntMessage_98e7f0(int code, int id);
+
+int __cdecl Table_DispatchById(int a1, int id, int* out) {
+    *out = 0;
+    Entry_9cb6e0* p = g_begin_9cb6e0;
+    if (p != g_end_9cb6e0) {
         do {
-            if (it->id == id) break;
-            it++;
-        } while (it != g_tbl_end);
-        if (it != g_tbl_end && &it->fn != 0) {
-            int r = it->fn(arg);
-            *outRes = r;
+            if (p->id == id)
+                break;
+            ++p;
+        } while (p != g_end_9cb6e0);
+        if (p != g_end_9cb6e0 && &p->fn != 0) {
+            int r = p->fn(a1);
+            *out = r;
             return (r == 0) + 1;
         }
     }
-    PostIntMsg(0x3fa, id);
+    Ipc_PostIntMessage_98e7f0(0x3fa, id);
     return 2;
 }

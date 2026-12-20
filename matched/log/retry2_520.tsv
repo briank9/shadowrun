@@ -1,0 +1,4 @@
+0053d610	36.1	97	3	/O2 /Gy /EHs-c- /GS-	improved NOFILE -> 36.1% (perspective helper; v1 28.0%, v2 36.1%, v3 15.5%)
+00625fd0	100.0	97	4	/O2 /Gy /EHsc	MATCH from NOFILE (inline ~hkBaseObject() {}; v1-v3 73.6%, v4 100.0%)
+006b8570	100.0	97	3	/O2 /Gy /EHsc	MATCH from NOFILE (pad[0x11c]; v1 0.0%, v2 99.0%, v3 100.0%)
+008209d0	100.0	97	3	/O2 /Gy /EHsc	MATCH from NOFILE (pad[0xbc]; v1 0.0%, v2 99.0%, v3 100.0%)
