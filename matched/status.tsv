@@ -50322,7 +50322,7 @@ matched/009d8d50_AK_MemoryMgr_GetPoolName.cpp	a5626596f7b3	009d8d50	AK::MemoryMg
 matched/009d8d70_SetMonitoring.cpp	c1f206280ae6	009d8d70	AK::MemoryMgr::SetMonitoring	100.0	30
 matched/009d8d90_Wwise_Array_PropagateCarry.cpp	f0f73d2e7fb8	009d8d90	Wwise::Array_PropagateCarry	1.7	51
 matched/009d8dd0_Wwise_FUN_009d8dd0.cpp	424373e62ea3	009d8dd0	Wwise_FUN_009d8dd0	100.0	148
-matched/009d8e70_Wwise__Pool_FindFreeRun.cpp	28a8ac97db88	009d8e70	Wwise::Pool_FindFreeRun	5.4	152
+matched/009d8e70_Wwise__Pool_FindFreeRun.cpp	b53c79aae91c	009d8e70	Wwise::Pool_FindFreeRun	100.0	152
 matched/009d8f10_Wwise_FUN_009d8f10.cpp	2468d5001d1f	009d8f10	Wwise_FUN_009d8f10	100.0	15
 matched/009d8f20_AK_MemoryMgr_GetNumPools.cpp	1345b284d792	009d8f20	AK::MemoryMgr::GetNumPools	100.0	6
 matched/009d8f30_AK_MemoryMgr_GetMaxPools.cpp	76d65fb534fc	009d8f30	AK::MemoryMgr::GetMaxPools	100.0	6
@@ -50334,7 +50334,7 @@ matched/009d9090_AK_MemoryMgr_Malloc.cpp	992bf1240982	009d9090	AK::MemoryMgr::Ma
 matched/009d9150_AK_MemoryMgr_Free.cpp	a6f6ecfa290b	009d9150	AK::MemoryMgr::Free	100.0	118
 matched/009d91d0_Wwise_FUN_009d91d0.cpp	afa080d58f87	009d91d0	Wwise_FUN_009d91d0	100.0	94
 matched/009d9230_Wwise_Audio_SumPendingBytes.cpp	32f3640e2786	009d9230	Wwise::Audio_SumPendingBytes	100.0	86
-matched/009d9290_Wwise_Stats_ComputeMaxRunning.cpp	75808509ddf3	009d9290	Wwise::Stats_ComputeMaxRunning	43.3	104
+matched/009d9290_Wwise_Stats_ComputeMaxRunning.cpp	685616fd6af3	009d9290	Wwise::Stats_ComputeMaxRunning	100.0	104
 matched/009d9300_Wwise_FUN_009d9300.cpp	6f4d4cdb8ce5	009d9300	Wwise_FUN_009d9300	100.0	118
 matched/009d9380_AK_MemoryMgr_Term.cpp	c86314e8bab8	009d9380	AK::MemoryMgr::Term	100.0	120
 matched/009d9400_AK__MemoryMgr__GetPoolStats.cpp	5e28c341d130	009d9400	AK::MemoryMgr::GetPoolStats	13.6	191
@@ -57383,7 +57383,7 @@ matched/00b2a590_Havok_Q_Eq.cpp	6f2bcadf6364	00b2a590	Havok_FUN_00b2a590	100.0	6
 matched/00b2a5d0_Havok_FUN_00b2a5d0.cpp	c4be23a7e183	00b2a5d0	Havok_FUN_00b2a5d0	100.0	64
 matched/00b2a610_Havok_FUN_00b2a610.cpp	0adb8f21cba7	00b2a610	Havok_FUN_00b2a610	100.0	1
 matched/00b2a620_Topo_CompareEdgePairs.cpp	907c2c095b83	00b2a620	Topo_CompareEdgePairs	40.5	560
-matched/00b2a840_Havok_FUN_00b2a840.cpp	375ca9c0409e	00b2a840	Havok_FUN_00b2a840	49.1	108
+matched/00b2a840_Havok_FUN_00b2a840.cpp	8e2131ec3509	00b2a840	Havok_FUN_00b2a840	100.0	108
 matched/00b2a8b0_Havok_FUN_00b2a8b0.cpp	69c1345a4509	00b2a8b0	Havok_FUN_00b2a8b0	15.8	38
 matched/00b2a8e0_Vec4_Subtract.cpp	50cd63732c1a	00b2a8e0	Vec4_Subtract	10.9	38
 matched/00b2a910_Havok_FUN_00b2a910.cpp	d04ddcfc29e6	00b2a910	Havok_FUN_00b2a910	100.0	37
