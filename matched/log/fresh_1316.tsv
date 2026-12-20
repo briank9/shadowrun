@@ -1,0 +1,1 @@
+0095bc00	17.1	35	8	/O2 /Gy /EHsc /arch:SSE2 /MD	kept main 17.1% (fresh.tsv 21.3%); tested 8 flag/compiler variants (Ob2/Oy/GS-/EHs-c- tied 17.1%, RTM 8.1%, fp:fast 5.2%, no SSE2 3.2%)
