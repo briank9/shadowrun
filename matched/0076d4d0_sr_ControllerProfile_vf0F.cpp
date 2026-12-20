@@ -1,4 +1,4 @@
-// STATUS: 48.9% action loop spills the index and places the mouse path after joystick handling
+// STATUS: 49.2% joystick branch moved before mouse branch; action loop still spills the index
 // FLAGS: /O2 /Gy /EHsc /MD
 #include <new>
 
@@ -130,9 +130,7 @@ void ControllerProfile::vf0F(Table* table, int dev)
         int input = e.input;
         float x, y;
         table->GetPairByIndex(action, &x, &y);
-        if (input == 0x49 || input == 0x4a) {
-            bindings.data[i] = new DirectX::MouseAxisBinding("", dev, action);
-        } else if (input >= 7 && input <= 18) {
+        if (input >= 7 && input <= 18) {
             Binding* binding = 0;
             if (i + 1 < n) {
                 int second = entries.data[i + 1].action;
@@ -145,6 +143,8 @@ void ControllerProfile::vf0F(Table* table, int dev)
             if (!binding)
                 binding = new DirectX::JoystickAxisBinding("", dev, action, x, y, 1.0f, -1);
             bindings.data[i] = binding;
+        } else if (input == 0x49 || input == 0x4a) {
+            bindings.data[i] = new DirectX::MouseAxisBinding("", dev, action);
         } else {
             int k;
             float a, b, value;
