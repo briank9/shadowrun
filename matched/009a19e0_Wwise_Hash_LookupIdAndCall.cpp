@@ -1,7 +1,7 @@
-// STATUS: 70.1% cl 13.10 /O2 /Gy; redundant test eax,eax after lea [edx+8] missing
+// STATUS: MATCH (forceinline_find_flipped_guard)
+// FUNCTION: 009a19e0 ?LookupIdAndCall@Table@@QAEHIH@Z
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-template<class T> inline T Tn(T x) { return x ? x : x; }
 struct Target {
     int SetField8c(int v);
 };
@@ -13,21 +13,22 @@ struct Node {
 struct Table {
     char pad[0x28];
     Node* buckets[31];
+    __forceinline Target** Find(unsigned int id) {
+        Node* p = buckets[id % 31];
+        while (p) {
+            if (p->id == id) {
+                return &p->target;
+            }
+            p = p->next;
+        }
+        return 0;
+    }
     int LookupIdAndCall(unsigned int id, int v);
 };
-
-// FUNCTION: 009a19e0
 int Table::LookupIdAndCall(unsigned int id, int v) {
-    Node* p = buckets[id % 31];
-    while (p) {
-        if (p->id == id) {
-            Target** pp = Tn(&p->target);
-            if (pp) {
-                return (*pp)->SetField8c(v);
-            }
-            return 2;
-        }
-        p = p->next;
+    Target** pp = Find(id);
+    if (!pp) {
+        return 2;
     }
-    return 2;
+    return (*pp)->SetField8c(v);
 }
