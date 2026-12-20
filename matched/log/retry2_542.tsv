@@ -1,0 +1,4 @@
+009481e0	100.0	60	3	/O2 /Gy /EHsc /GS /MD	MATCH 194/194B: Base::vf03(a) + static Logger* s_ptr double-check lock with static Logger s_inst(0, "stateofworlddecode")
+006285a0	48.7	120	5	/O2 /Gy /EHsc /GS /MD /arch:SSE2	NOFILE -> 48.7% (195/195B exact size); 5 versions tested (v1 44.6%, v2 44.6%, v3 11.3%, v4_rtm 44.6%, v5_sub 48.7%)
+00aa1c90	7.3	90	3	/O2 /Gy /EHsc /GS /MD	NOFILE -> 7.3%; 3 versions tested (v1 7.3%, v2 6.1%, v3 4.5%); unrolled x87 loop by 4 starting at i=1
+005406c0	1.5	60	3	/O2 /Gy /EHsc /GS /MD	tied main 1.5%; 3 versions tested (v1 0.0%, v2 0.0%, v3 1.5%); omitted duplicate

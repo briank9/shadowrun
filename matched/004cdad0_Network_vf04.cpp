@@ -1,0 +1,34 @@
+// FLAGS: /O2 /Gy /EHsc /GS /MD
+struct LogMeta { char pad0[9]; char b9, ba, bb; char padc[0x60]; int threshold; };
+struct Logger {
+    LogMeta* meta;
+    int level;
+    Logger(int mode, const char* name);
+};
+void __cdecl CritSect_EnterAddRef();
+void __cdecl CritSection_ReleaseRef();
+void __cdecl Log_PrintFormatted(Logger* l, const char* msg);
+struct Network {
+    virtual void vf00(); virtual void vf01(); virtual void vf02();
+    virtual void vf03(); virtual void vf04(); virtual void vf05(); virtual void vf06();
+};
+// FUNCTION: 004cdad0
+void Network::vf04() {
+    static Logger* s_ptr = 0;
+    Logger* p = s_ptr;
+    if (!p) {
+        CritSect_EnterAddRef();
+        p = s_ptr;
+        if (!p) {
+            static Logger s_inst(1, "adeptNetwork");
+            s_ptr = &s_inst;
+            p = &s_inst;
+        }
+        CritSection_ReleaseRef();
+    }
+    LogMeta* m = p->meta;
+    if ((m->b9 || m->ba || m->bb) && p->level >= m->threshold) {
+        Log_PrintFormatted(p, "client started");
+    }
+    vf06();
+}
