@@ -1,5 +1,4 @@
-// STATUS: 57.1% twin of 006cb0a0: z copy x87 load must straddle the w store
-extern const float g_one_006cb0a0;
+// STATUS: MATCH (plain literal w = 1.0f; without extern const or tz temp)
 struct V3Copy {
   float x, y, z, w;
   V3Copy* CopyXYZ_W1(const V3Copy* s);
@@ -7,11 +6,9 @@ struct V3Copy {
 
 // FUNCTION: 006cb0a0
 V3Copy* V3Copy::CopyXYZ_W1(const V3Copy* s) {
-  float one = g_one_006cb0a0;
   x = s->x;
   y = s->y;
-  float tz = s->z;
-  w = one;
-  z = tz;
+  z = s->z;
+  w = 1.0f;
   return this;
 }
