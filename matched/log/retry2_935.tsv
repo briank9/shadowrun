@@ -1,0 +1,1 @@
+008f4950	Ai_FindMatchingTarget	48.4%	PARTIAL	5	Removing __declspec(align(8)) on CacheIter it and adding Entry* volatile ve in SetH jumped 21.5% -> 48.4% (v1 21.5% RTM, v2 48.4%, v3 21.5% /Ob2, v4 47.9% align removed only, v5 14.5% volatile only).

@@ -1,5 +1,6 @@
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 // FUNCTION: 00ad3b60 _hk_00ad3b60
-// STATUS: PARTIAL
+// STATUS: 32.4% Havok x87 flags (/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT) + __declspec(align(16)) float z = 0.0f; (jumped 3.9% -> 32.4%)
 
 typedef unsigned int uint;
 typedef unsigned char uchar;
@@ -39,10 +40,11 @@ extern "C" void __cdecl hk_00ad3b60(Context* ctx, JointNode** nodes, uint count)
 
     uchar* p = ctx->m_14;
     if (p == ctx->m_0c) {
+        __declspec(align(16)) float z = 0.0f;
         Block80* b = (Block80*)p;
         b->m_00 = 1;
         b->m_01 = 1;
-        b->m_30[3] = 0.0f; b->m_30[2] = 0.0f; b->m_30[1] = 0.0f; b->m_30[0] = 0.0f;
+        b->m_30[3] = z; b->m_30[2] = 0.0f; b->m_30[1] = 0.0f; b->m_30[0] = 0.0f;
         b->m_10[3] = 0.0f; b->m_10[2] = 0.0f; b->m_10[1] = 0.0f; b->m_10[0] = 0.0f;
         b->m_20[3] = 0.0f; b->m_20[2] = 0.0f; b->m_20[1] = 0.0f; b->m_20[0] = 0.0f;
         b->m_40[3] = 0.0f; b->m_40[2] = 0.0f; b->m_40[1] = 0.0f; b->m_40[0] = 0.0f;
