@@ -1,0 +1,4 @@
+00b3ab80	PARTIAL 89.6%	89.6% unchanged (tested 4 variants incl. Havok flags, volatile*last, reorder low, RTM; kept on main)
+005511a0	PARTIAL 89.2%	89.2% unchanged (tested 3 variants incl. /EHsc/SSE2/MD, /EHs-c-, RTM; esi/edi swap persists; kept on main)
+00551260	PARTIAL 89.2%	89.2% unchanged (clone of 005511a0, esi/edi swap; kept on main)
+005512c0	PARTIAL 89.2%	89.2% unchanged (clone of 005511a0, esi/edi swap; kept on main)

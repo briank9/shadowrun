@@ -1,41 +1,34 @@
-// STATUS: 91.5% (instruction scheduling around g_mgr)
-// Wwise::Cmd_QueueAndSignal
+// FUNCTION: 0098e790
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
-
-struct AllocRes {
+extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
+struct Slot {
     int* ptr;
-    int size;
-    void Alloc(int n);
+    unsigned int size;
+    void WaitAlloc(unsigned int sz);
 };
-
-struct Queue {
-    void Advance(void* p, int sz);
+struct SubQ {
+    void Advance(int* p, unsigned int sz);
 };
-
 struct Mgr {
-    int pad0[3];
-    void* hEvent;
-    int pad1[21];
-    Queue queue;
+    char pad0[0xc];
+    void* evt;
+    char pad10[0x54];
+    SubQ m_queue;
 };
-
 extern int g_seq;
 extern Mgr* g_mgr;
-
-// FUNCTION: 0098e790
-void __cdecl Cmd_QueueAndSignal(int a1) {
-    AllocRes r;
-    r.Alloc(0xf8);
-    int* p = r.ptr;
-    if (p) {
+void Cmd_QueueAndSignal(int arg) {
+    Slot s;
+    s.WaitAlloc(0xf8);
+    int* p = s.ptr;
+    if (p != 0) {
         p[0] = 0x80000000;
         p[1] = g_seq;
-        p[2] = a1;
+        unsigned int sz = s.size;
+        p[2] = arg;
         Mgr* m = g_mgr;
-        m->queue.Advance(p, r.size);
-        SetEvent(m->hEvent);
+        m->m_queue.Advance(p, sz);
+        SetEvent(m->evt);
     }
 }
