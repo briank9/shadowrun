@@ -1,7 +1,7 @@
-// STATUS: 5.8% partial
+// STATUS: 6.7% partial
 // FUNCTION: 00a65e90
-// FLAGS: /O2 /Gy /EHs-c-
-struct A65E_Vec4 {
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
+__declspec(align(16)) struct A65E_Vec4 {
     float x, y, z, w;
 };
 
@@ -22,10 +22,11 @@ struct hkCylinderShape {
 void __thiscall hkCylinderShape::vf09(A65E_Vec4* verts) {
     float r = m_cylRadius;
     float off = 0.0f;
-    float dx = m_vertexB.x - m_vertexA.x;
-    float dy = m_vertexB.y - m_vertexA.y;
-    float dz = m_vertexB.z - m_vertexA.z;
-    float lenSq = dx * dx + dy * dy + dz * dz;
+    A65E_Vec4 diff;
+    diff.x = m_vertexB.x - m_vertexA.x;
+    diff.y = m_vertexB.y - m_vertexA.y;
+    diff.z = m_vertexB.z - m_vertexA.z;
+    float lenSq = diff.x * diff.x + diff.y * diff.y + diff.z * diff.z;
     float thresh = (m_cylRadius * 4.0f) * m_cylRadius;
     if (lenSq > thresh) {
         r = m_cylBaseRadiusFactor * m_cylRadius;

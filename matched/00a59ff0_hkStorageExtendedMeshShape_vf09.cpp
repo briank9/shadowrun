@@ -1,6 +1,6 @@
-// STATUS: 6.4% partial
+// STATUS: 8.6% partial
 // FUNCTION: 00a59ff0
-// FLAGS: /O2 /Gy /EHs-c-
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 #include <new>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0195b754;
@@ -13,7 +13,7 @@ struct A59F_Arr {
     char* data;
     int size;
     int cap;
-    void __thiscall growDouble(int elemSize);
+    void __cdecl growDouble(int elemSize);
     void __thiscall reallocCopy(int newCap, int elemSize);
 };
 
@@ -60,11 +60,12 @@ struct hkStorageExtendedMeshShape {
 };
 
 void __thiscall hkStorageExtendedMeshShape::vf09(A59F_Subpart* sp) {
-    if (m_subparts.size == (m_subparts.cap & 0x3fffffff)) {
-        m_subparts.growDouble(0x70);
+    A59F_Arr* arr = &m_subparts;
+    if (arr->size == (arr->cap & 0x3fffffff)) {
+        arr->growDouble(0x70);
     }
-    A59F_Subpart* dst = (A59F_Subpart*)(m_subparts.data + m_subparts.size * 0x70);
-    m_subparts.size++;
+    A59F_Subpart* dst = (A59F_Subpart*)(arr->data + arr->size * 0x70);
+    arr->size++;
 
     A59F_Mem* mem = (A59F_Mem*)TlsGetValue(DAT_0195b754);
     void* raw = mem->alloc(0x38, 0x23);
