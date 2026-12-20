@@ -1,0 +1,3 @@
+006005d0	66.4	0	1	default	kept existing main partial (1014B AI_UpdateFlyPaths)
+00623570	66.4	0	1	default	kept existing main partial (488B Scene_UpdateItemsClamp)
+00b0c260	66.2	15	1	default	kept existing main partial (tried Havok flags, sp1, volatile src/dst, temp; stuck at 66.2%)
