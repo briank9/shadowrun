@@ -599,3 +599,18 @@ Queue rules that mattered: no function without a file, no placeholders, at least
 - The oldest SDK found so far is 2016.1: use it for names and logic only, take sizes and offsets from the exe.
 - The maintainer asked Audiokinetic for a 2006/2007 SDK on 2026-12-19; waiting for an answer. Keep any SDK files out of the repo
   until the terms are clear.
+
+### Checker blind spot: wrong constants inside 100% matches (found 2026-12-19)
+- check.py masks addresses, so a function can be a byte-identical MATCH and still refer to a different constant than the exe.
+  Example: 0087efd0 `sr::Resurrection::vf1D` used `0.05`; the exe's constant at 00f2e0b8 is 3fa99999a0000000 = `0.05f` promoted to
+  double. Found and fixed by FiveDollarBagel in PR #2267, confirmed against the exe.
+- TODO (part of the reference checker, research backlog item 6, planned for the week of 2026-12-21): for every matched function,
+  compare the data its masked references point to (float/double literals, strings, tables) with the bytes at that address in the
+  exe, and list the differences. Local script, hardly any tokens. Needed before a relinked exe can behave like the original.
+- Until then, when a float is compared with or multiplied by a double constant, read the constant from the exe: a value that
+  ends in 0000000 (like 3fa99999a0000000) usually means an `f` literal.
+
+### Loose ends from the 2026-12-19 run
+- About 95 functions (mostly Wwise) have agent scores from 2026-12-18 far above main (009ca8c0 97.8% vs 15.8%, 00992f70 98.9% vs 20.9%)
+  that none of the surviving files reproduce. Cause unknown; inline assembly that was later removed is one possibility.
+- Every unmatched function is in the queue again: 4,164 added as retry2_1052-3093, after the batches that were already waiting.
