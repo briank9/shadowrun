@@ -1,0 +1,3 @@
+00bdfd20	60.0	872	yes	/O2 /Gy (RTM)	kept main partial (60.0% RTM)
+0089b630	59.9	359	yes	/O2 /Gy /EHsc /arch:SSE2 /MD	kept main partial (59.9%)
+00bb4cf2	59.8	512	yes	/O1 /Oy- /Gy /Gz	kept main partial (59.8%)

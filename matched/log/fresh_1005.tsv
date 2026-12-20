@@ -1,0 +1,3 @@
+006e46b0	79.9	169	yes	/O2 /Gy /EHsc /arch:SSE2	kept main partial (79.9%); Base88 inheritance + /EHs-c- dropped to 34.9%
+0053b620	100.0	174	yes	/O2 /Gy /EHsc /arch:SSE2	MATCH 79.8%->100.0% (174/174B); double a,b inside E16 emits movq + void Assign
+005750d0	79.8	872	yes	/O2 /Gy /EHsc /arch:SSE2	kept main partial (79.8%)

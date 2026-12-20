@@ -1,46 +1,31 @@
-// STATUS: 21.4% init-order of the x87 float stores and the vptr store still differ
-// FLAGS: /O2 /Gy
-extern void* vt_ac0230;
-extern const float g_ac0230_a;
-extern const float g_ac0230_b;
-extern const float g_ac0230_c;
-
+// v7: NonPolyRef holds d8 + all float literals + /O2 /Gy /EHs-c-
+// FLAGS: /O2 /Gy /EHs-c-
+struct NonPolyRef {
+    unsigned short m_memSizeAndFlags;
+    unsigned short m_referenceCount;
+    unsigned int d8;
+    NonPolyRef() : m_referenceCount(1), d8(0) {}
+};
 struct Sub2 {
     unsigned short w;
     char pad_2[10];
     void Init(void* owner);
+    Sub2() : w(1) {}
 };
-
-struct Obj {
-    void* vt;
-    char pad_4[2];
-    unsigned short w6;
-    unsigned int d8;
+struct hkArr {
+    void* d;
+    int s;
+    unsigned int c;
+    hkArr() : d(0), s(0), c(0x80000000) {}
+};
+struct Obj : NonPolyRef {
+    virtual ~Obj();
     Sub2 sub;
-    unsigned int d18;
-    unsigned int d1c;
-    unsigned int d20;
-    float f24;
-    float f28;
-    float f2c;
-    float f30;
-    Obj* Init();
+    hkArr arr;
+    float f24, f28, f2c, f30;
+    Obj();
 };
-
 // FUNCTION: 00ac0230
-Obj* Obj::Init() {
-    float& t = f24; t = g_ac0230_a;
-    w6 = 1;
-    d8 = 0;
-    vt = (void*)&vt_ac0230;
-    sub.w = 1;
-    d18 = 0;
-    d1c = 0;
-    d20 = 0x80000000;
-
-    f28 = 1.0f;
-    f2c = g_ac0230_b;
-    f30 = g_ac0230_c;
+Obj::Obj() : f24(0.1f), f28(1.0f), f2c(0.2f), f30(0.3f) {
     sub.Init(this);
-    return this;
 }
