@@ -1,0 +1,1 @@
+00b9c64e	PARTIAL	59.5	Query_MinMaxInRange	00b9c64e_Query_MinMaxInRange.cpp	improved 59.1->59.5%: int ToChar(int& i) const emits add eax,[esi+0x68] but adds mov [ebp+0x8],eax (269 vs 266B); tested 29 variants incl RTM/1310/flags

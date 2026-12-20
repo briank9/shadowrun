@@ -1,4 +1,4 @@
-// STATUS: 59.1% structure/frame right; start = lineStart(+baseChar) reloads [ebp+8] on the add path (+3 bytes shift) where the original keeps eax
+// STATUS: 59.5% partial: ToChar(int&) matches add eax, [esi+0x68] but adds mov [ebp+0x8], eax (+3B shift)
 // FLAGS: /O1 /Oy- /Gy
 // Text edit control: pixel x/y of a character position (x87, (int) casts go through _ftol2)
 
@@ -28,7 +28,7 @@ struct TextEdit {
     int visibleLines;       // 8c
 
     int FindLine(int pos, int* lineStart);
-    __forceinline int ToChar(int i) const { if (!(flags & 2)) i += baseChar; return i; }             // 0xb9b416
+    __forceinline int ToChar(int& i) const { if (!(flags & 2)) i += baseChar; return i; }             // 0xb9b416
     int GetCharPos(int pos, int* outX, int* outY);
 };
 

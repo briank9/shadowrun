@@ -1,6 +1,25 @@
-// STATUS: 85.2% partial (COMPILER 1310; was 57.4% with VS2005)
-// COMPILER: 1310
+// STATUS: MATCH
 // FUNCTION: 007d1770
-void __stdcall DestroyPool7(unsigned, unsigned, unsigned);
-struct P7 { unsigned a; unsigned char flag; char p5[7]; unsigned c; unsigned d; unsigned out; void Set(float f); };
-void P7::Set(float f) { float t = f; unsigned v = *(volatile unsigned*)&t; if (flag != 0) { DestroyPool7(c, d, v); return; } out = (~a & v) | (~v & a); }
+union FU { float f; unsigned u; };
+void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);
+
+__forceinline unsigned Enc(unsigned v, unsigned k) { return (~k & v) | (~v & k); }
+__forceinline unsigned Bits(float f) { FU c; c.f = f; return c.u; }
+
+struct SecureFloat {
+    unsigned int key;        // +0x00
+    bool secure;             // +0x04
+    char pad_5[0x7];
+    unsigned int blobA;      // +0x0c
+    unsigned int blobB;      // +0x10
+    unsigned int masked;     // +0x14
+    void Set(float f);
+};
+
+void SecureFloat::Set(float f) {
+    if (secure) {
+        Ordinal_5021(blobA, blobB, Bits(f));
+        return;
+    }
+    masked = Enc(Bits(f), key);
+}

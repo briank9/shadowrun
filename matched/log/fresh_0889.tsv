@@ -1,0 +1,1 @@
+00477350	PARTIAL	92.7	StrList_FindIndex	00477350_StrList_FindIndex.cpp	unchanged: tested 12 variants (hoisted/local ptr, reversed ==, while, inline wcscmp, /O1 /Gy, /EHs-c-, operator!= swap); ebx/edi still swapped
