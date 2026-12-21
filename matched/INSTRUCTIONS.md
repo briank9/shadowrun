@@ -2456,3 +2456,14 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   source but check the element size (00700fa0: 12-byte Vec3 not Vec4). Unsigned trick, new use: ours folds two copy pointers into base+delta
   while the original keeps two pointers -> hold the DST pointer as `unsigned d; d -= 4` (00b0c260 66 -> 80%; src unsigned 76.9%, both 64.6%;
   not for a stack-array dst, 0042b570). Not this cause: 004d12f0 family resize-copy source address (14 spellings identical), 00584e10 naming.
+- SHIFT/MASK NOT FOLDED = VALUE HAD A SECOND USE (008cf5c0 + twin 008cf580, 43.3% -> MATCH): `shr eax,13; and eax,3; cmp eax,1` kept on the full
+  register (cl folds `((x>>13)&3)==1` into `and eax,0x6000; cmp eax,0x2000` when the value has ONE use) = the field went through an `int` local
+  with TWO uses, the second redundant and removed after the fold decision: `bool IsState(int x) const { int s = State(); return s == x && s != 0; }`
+  (also `s != 1 || s == 2`, bitfield + `int s = st;` + double test). The local must live in the inner block / inline predicate AFTER the earlier
+  tests (at function top: 0%). One-use locals, accessors, bitfields without a local, __int64 compares all fold (41%). `unsigned char` temp gives
+  `and al,3`; `short` local gives `cmp ax`. `sub eax,1; je` = a switch with one case. `jl; jle` = `s < 1 || s > 1`. General: an un-folded or
+  un-narrowed sequence in a tiny function suggests a second use that died late.
+- 00502230 srSector (31.6% -> 96.7%, 3.8 KB): see LESSONS HARVESTED above; also: SIB `[edi+edx+0x70]` vs ours `[edx+edi+0x70]` = `srSector& self
+  = *this;` first and `self.boxes[i]` in the outer loop only; scratch registers of a load group follow the DECLARATION order of the locals
+  (`Clip& clip = ...` before `box = &boxes[i]` fixed 6 rows); `xor reg,reg` for `int used = 0;` one instruction late = move that statement before
+  the float expression. Remaining load order inside float products moved by nothing (operand order, params, knobs 270 singles, ltcg).

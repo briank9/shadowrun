@@ -1,5 +1,5 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// STATUS: 96.3% left: SIB order of boxes[i].portal, a few register choices in the inlined Contains/portal loop
+// STATUS: 96.7% left: load order of camera position vs matrix/plane element in the float products (28 instructions)
 #include <new>
 struct AllocDesc { void* h; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -228,6 +228,7 @@ struct srSector {
 void srSector::vf32(Camera* camera, int flags, Vec<Frustum*>& visible, Vec<Frustum>& frustums,
                     Vec<Connection*>& active, Vec<Connection>& links)
 {
+    srSector& self = *this;
     Frustum* current = &frustums.arr.data[id];
     current->sector = this;
     visible.SetCount(1, (const AllocDesc&)g_allocDesc);
@@ -239,10 +240,11 @@ void srSector::vf32(Camera* camera, int flags, Vec<Frustum*>& visible, Vec<Frust
     Scene* scene = (Scene*)Resolve(&g_HandleTable[*h & 0xffff], *h);
     int n = boxCount;
     Matrix4x3 transform(camera->transform);
+    const Vec3& pos = transform.m[3];
     Vec3 eye;
     eye = transform.m[3];
     for (int i = 0; i < n; ++i) {
-        unsigned index = boxes[i].portal;
+        unsigned index = self.boxes[i].portal;
         unsigned* handle = &scene->portals[index];
         Portal* portal = (Portal*)Resolve(&g_HandleTable[*handle & 0xffff], *handle);
         int other = portal->sectorPair ^ id;
@@ -254,11 +256,11 @@ void srSector::vf32(Camera* camera, int flags, Vec<Frustum*>& visible, Vec<Frust
             link->second = &frustums.arr.data[other];
         }
         Vec<Clip> clips;
-        unsigned remaining = boxes[i].children;
+        unsigned remaining = self.boxes[i].children;
         clips.SetCount(remaining + 1, g_allocDesc);
-        Box* box = &boxes[i];
-        float distance = box->plane.Distance(transform.m[3]);
+        Box* box = &self.boxes[i];
         int used = 0;
+        float distance = box->plane.Distance(pos);
         bool ok;
         if (distance <= tolerance.x) {
             ok = distance >= -tolerance.x && box->Overlap(eye);
@@ -279,11 +281,11 @@ void srSector::vf32(Camera* camera, int flags, Vec<Frustum*>& visible, Vec<Frust
                 link->first = current;
                 link->second = &frustums.arr.data[other];
             }
-            box = &boxes[i];
             Clip& clip = clips.arr.data[used];
-            distance = box->plane.Distance(transform.m[3]);
+            box = &boxes[i];
+            distance = box->plane.Distance(pos);
             if (distance <= tolerance.x) {
-                if (distance >= -tolerance.x) { if (!box->Contains(transform.m[3])) continue; }
+                if (distance >= -tolerance.x) { if (!box->Contains(pos)) continue; }
             } else {
                 if (current->Classify(*box, tolerance) && box->Compute(clip, eye)) ++used;
             }
