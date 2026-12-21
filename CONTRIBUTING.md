@@ -146,6 +146,7 @@ Work is split into **batches** (`matched/batches/<queue>.tsv`; columns: batch, a
 | `retry` | about 1,380 functions whose first batch is finished but that are still below 100% (many skipped, deferred or tried with the wrong compiler); skipped/no-file ones first, smallest first, then partials by score; `hint` = NOFILE / PARTIAL N% <file>, SISTER, and the last attempt's note (a lead, not a verdict) | Sonnet/Opus |
 | `fresh` | 4,741 functions below 100% that are in no other open batch and were never retried (2,200 never tried at all, mostly Havok): no-file ones first, smallest first, then near misses, then partials; `hint` = NOFILE / PARTIAL N% <file>, SISTER, last note or `never tried` | Sonnet/Opus |
 | `retry2` | 1,033 functions that stayed below 100% after the `retry` queue; hard, do these last | Opus |
+| `fable` | the BIG and complex ones: 518 functions of 2 KB+ (or 1 KB+ below 60%), ONE per batch, most unmatched bytes first (1.15 MB = ~40% of everything left; many are giant Havok solver switches at the top). `hint` = PARTIAL N% <file> / NOFILE, unmatched bytes, earlier tries, the last STATUS note. See "Fable queue" below | Fable (or your strongest model) |
 | `unlisted` | 40,864 functions that were in NO row of the old function table (found by walking the gaps; needs `src/Shadowrun_exe_functions.new.tsv` swapped in first): smallest first, 5 per batch up to 128 bytes, 3 above; names `FUN_` / `StaticInit_` (dynamic initializers of globals) / `Havok_FUN_` / `Wwise_FUN_`; `hint` = Havok / Wwise / StaticInit and the best MATCHED `SISTER` (>= 60%) | Haiku for the tiny ones (<= 16 bytes), Sonnet/Opus after |
 
 Check a batch with `claim.py check <batch>` (by batch NAME: checking an address says DONE for any partial that has a file).
@@ -171,6 +172,21 @@ stop working on (do not just walk away: an abandoned claim shows as yours for 48
 pull request soon, since they only count as finished once merged.
 
 ---
+
+### Fable queue (big functions)
+
+For helpers who run Fable (or another top model). One function per batch: `claim.py next fable 1`. These functions are big, so
+the byte score is a poor guide at first. Use the method that took 00502230 from 31.6% to 96.7% and 00878e90 from 9.6% to 97.9%:
+
+1. Read matched/INSTRUCTIONS.md, especially the newest sections at the end ("LESSONS HARVESTED MID-RUN" and later).
+2. `check.py` the existing file, then `python3 -I tools/match/insndiff.py <check output>`. It aligns the instructions and lists only
+   the real divergences (a 30% byte score can be an 88% instruction match).
+3. Fix structural causes one at a time: wrong `// COMPILER:` tag (re-test it after each fix), inlining shape, loop form, `continue` vs
+   one dtor site, helpers returning by value bound to a const ref, `struct __declspec(align(8))` handle-table entries (slots off by 4),
+   volatile static log caches, nested calls. REMOVE old hacks (volatile, forcing arrays) when the natural source works.
+4. Try `knobs.py` on the cleanest version early; it found fixes in seconds twice.
+5. Only overwrite the matched file when the score goes UP. Write every verified lesson (asm pattern -> source, address) into your PR's
+   "Compiler lessons" section: these are the most valuable output of this queue, even when the function does not reach 100%.
 
 ## 4. Doing a batch
 
