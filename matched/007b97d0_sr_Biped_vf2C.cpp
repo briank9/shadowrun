@@ -1,5 +1,7 @@
-// STATUS: 29.9%
+// STATUS: 82.7% landing main/other regs+slots, rotate SSE2 roles, dt/cfg spill slots differ
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
+#include <intrin.h>
 
 namespace std {
 class exception {
@@ -61,6 +63,9 @@ struct Matrix {
     __forceinline Vec3 unrotate(const Vec3& v) const {
         return Vec3(a.dot(v),b.dot(v),c.dot(v));
     }
+    __forceinline void unrotate(Vec3& r, const Vec3& v) const {
+        r.x = a.dot(v); r.y = b.dot(v); r.z = c.dot(v);
+    }
 };
 struct Six { float data[6]; void Copy(const Six&); };
 extern Six g_defaultMotion;
@@ -118,6 +123,7 @@ struct Controller {
     void Override(int state,int mode);
     int CurrentState();
 };
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct HandleEntry { Controller* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __forceinline Controller* Resolve(const unsigned& id) {
@@ -158,19 +164,21 @@ struct Order {
     int color;
     char tail[0x78];
     Order(const Pair&,const Kind&,int,int,const Matrix*,int,int,void (*)());
-    static void* operator new(unsigned size) {
-        void* p = Mem_AllocWithTlsHeap(size,g_heap);
+    static void* operator new(unsigned size);
+    static __forceinline void* operator new(unsigned size, void* heap) {
+        void* p = Mem_AllocWithTlsHeap(size,heap);
         if (!p) throw std::bad_alloc();
         return p;
     }
+    static void operator delete(void* p, void* heap) { Mem_FreeOrRelease(p,heap); }
     static void operator delete(void* p) { Mem_FreeOrRelease(p,g_heap); }
 };
 
 __forceinline void Expire(volatile unsigned& mask, double* times, int count) {
     for (int i=0; i<count; ++i, ++times) {
-        unsigned bits = mask;
         unsigned bit = 1u << i;
-        if ((bit & bits) && g_clock->time - *times > 0.25)
+        unsigned bits = mask;
+        if ((bits & bit) && g_clock->time - *times > 0.25)
             mask = bits & ~bit;
     }
 }
@@ -180,8 +188,8 @@ __forceinline int LandingVariant(int mode) {
     case 1: value=28; break;
     case 4: value=36; break;
     case 5: value=34; break;
-    case 6: value=8; break;
     case 7: value=39; break;
+    case 6: value=8; break;
     }
     return value;
 }
@@ -314,7 +322,7 @@ struct Biped {
     void BaseUpdate(Frame*);
     void HandleState(Config*);
     void TickState(float);
-    bool Airborne();
+    __declspec(noinline) bool Airborne() { return grounded == 0; }
     void Alternate(float,const Matrix&);
     void CorrectMotion(Config*,float);
     void Move(float);
@@ -347,20 +355,21 @@ void Biped::vf2C(Frame* frame) {
     }
     BaseUpdate(frame);
     if (!TestFlag(8)) return;
-    float dt = (float)g_clock->dt;
+    float dt = J_((float)g_clock->dt);
     if (fabsf(dt) <= g_epsilon) return;
     HandleState(cfg);
     TickState(dt);
     bool b_ = durationA != 0.0f && (elapsedA += dt) >= durationA; if (b_) durationA = 0.0f;
     if (durationB != 0.0f && (elapsedB += dt) >= durationB) durationB = 0.0f;
-    if (meter.time < meter.duration) {
-        Meter* m = &meter;
+    Meter* m = &meter;
+    if (!(meter.time >= meter.duration)) {
         if (m->time < m->duration) {
             m->time += dt;
             m->active = true;
         }
+        _ReadWriteBarrier();
         if (m->active) m->Interpolate();
-        weight = m->value;
+        float v = m->value; weight = v;
     }
     if (softTime > 0) {
         softTime -= dt;
@@ -381,7 +390,7 @@ void Biped::vf2C(Frame* frame) {
     // Both tests read the same flag at 0xcfc. SetEuler only changes the local matrix.
     if (Airborne()) transform.rotate(world,velocity);
     transform.SetEuler(Vec3(0,yaw,0));
-    if (Airborne()) velocity = transform.unrotate(world);
+    if (Airborne()) transform.unrotate(velocity, world);
     motion.Copy(g_defaultMotion);
     wasGrounded = grounded;
     if (UseAlternateMotion()) {
@@ -400,7 +409,9 @@ void Biped::vf2C(Frame* frame) {
         GetSpeed(&base,&b,&c,&d,&e,0);
         float speed = velocity.length();
         base = Clamp(base,6.0f,8.0f);
-        float amount = Clamp((speed/base)*0.25f,0.0f,1.0f);
+        float q = speed/base;
+        float amount = q*0.25;
+        if (amount < 0.0f) amount = 0.0f; else if (amount > 1.0f) amount = 1.0f;
         if (grounded) {
             audio->Set(L"groundSpeed",amount,this);
             audio->Set(L"airSpeed",0,this);
@@ -410,7 +421,8 @@ void Biped::vf2C(Frame* frame) {
                 unsigned id = g_local->id;
                 User* user = g_users->Find(id);
                 if (user) {
-                    audio->Set(L"alignment",user->team.Compare(team)==1 ? 1.0f : 0.0f,this);
+                    if (user->team.Compare(team)==1) audio->Set(L"alignment",1,this);
+                    else audio->Set(L"alignment",0,this);
                     alignmentSet = true;
                 }
             }
@@ -430,17 +442,20 @@ void Biped::vf2C(Frame* frame) {
     if (grounded && GroundActive(cfg)) {
         airTime = 0;
         Controller* ctrl = Resolve(owner);
-        if (g_session->mode == 1 && ctrl && ctrl->type->IsA(g_playerType) &&
+        int smode = g_session->mode;
+        if (smode == 1 && ctrl && ctrl->type->IsA(g_playerType) &&
             (ctrl->Moving() || climbing)) {
             Vec3 v = velocity;
             if (!climbing) v.y = 0;
-            if (!Near(v.x,g_epsilon) || !Near(v.y,0.0f) || !Near(v.z,g_epsilon)) {
+            bool moving = !Near(v.x,g_epsilon) || !Near(v.y,0.0f) || !Near(v.z,g_epsilon);
+            if (moving) {
+                float len = v.length();
                 float scale = fast ? cfg->fastSpeed : climbing ? cfg->climbSpeed : cfg->walkSpeed;
-                float t = Clamp(v.length()/scale,0.0f,g_one);
-                if (stepTime < cfg->stepInterval->Evaluate(t)) {
-                    stepTime += dt;
-                } else {
-                    if (!(cfg->stepEvent == g_NoTeam) && ratio < g_one) {
+                float t = len/scale;
+                if (t < 0.0f) t = 0.0f; else if (t > 1.0f) t = 1.0f;
+                float e = cfg->stepInterval->Evaluate(t);
+                if (stepTime >= e) {
+                    if (!(cfg->stepEvent == g_NoTeam) && !(ratio >= 1.0f)) {
                         Order* event;
                         if (climbing)
                             event = new Order(cfg->stepEvent,climbKind,3,0,0,0,0,Entity_CloneFromTemplate);
@@ -451,36 +466,37 @@ void Biped::vf2C(Frame* frame) {
                         event->Post();
                     }
                     stepTime = 0;
-                }
+                    _ReadWriteBarrier();
+                } else stepTime += dt;
             } else stepTime = 0;
         }
 
         if (IsActive()) {
-            if (impact.y < g_landingThreshold) {
+            if (impact.y < -5.0f) {
                 lastImpact = impact;
-                Controller* main = Resolve(primary[index]);
+                Controller* main = Tn(Resolve(primary[index]));
                 Controller* other = Resolve(secondary[index]);
                 int variant = LandingVariant(style);
-                bool full = ratio >= g_one;
-                bool play = true;
+                bool full = ratio >= 1.0f;
+                bool blended = false;
                 if (-impact.y > cfg->hard && !full) {
                     if (main) main->Transition(52,variant);
                     if (other) other->Override(20,1);
-                    landingTime = initialLandingTime = cfg->hardTime;
-                    play = !BlendImpact(impact,cfg);
+                    initialLandingTime = landingTime = cfg->hardTime;
+                    blended = BlendImpact(impact,cfg);
                 } else if (-impact.y > cfg->medium && !full) {
                     if (main) main->Transition(52,variant);
                     if (other) other->Override(20,1);
                     float t = (-impact.y - cfg->medium)/cfg->hard;
-                    landingTime = initialLandingTime = (1.0f-t)*cfg->mediumTime + t*cfg->hardTime;
-                    play = !BlendImpact(impact,cfg);
+                    initialLandingTime = landingTime = (1.0f-t)*cfg->mediumTime + t*cfg->hardTime;
+                    blended = BlendImpact(impact,cfg);
                 } else {
                     if (main) main->Transition(53,variant);
                     if (other) other->Override(21,1);
-                    softTime = g_half;
+                    softTime = 0.5f;
                 }
-                if (play && !(cfg->landingEvent == g_NoTeam)) {
-                    Order* event = new Order(cfg->landingEvent,groundKind,3,0,&ref.Get()->mat,0,0,Entity_CloneFromTemplate);
+                if (!blended && !(cfg->landingEvent == g_NoTeam)) {
+                    Order* event = new (g_heap) Order(cfg->landingEvent,groundKind,3,0,J_(&ref.Get()->mat),0,0,Entity_CloneFromTemplate);
                     event->Init(Target(),this,this,0,0,0,0,1,0);
                     event->color = team.key;
                     event->SetUp(Vec3::Up());

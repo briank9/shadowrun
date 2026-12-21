@@ -1,0 +1,1 @@
+008f55a0	32.6	5400	54	default	improved from 0.0%: full rewrite from asm (Aimer::Update, 4964B); align(16) Mat3/Xform gives the and esp,-16 frame, hybrid plain-scalar + one struct for 0x58+ locals; spill-slot order and hit reload forms still differ
