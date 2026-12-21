@@ -1,14 +1,18 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
-// STATUS: 35.0% bool result: cl builds setne/xor form; original branches (je) to xor eax and mov eax,1 - if/return forms tried, none reproduced it
+// __fastcall free function returning a 4-byte POD struct in eax: the struct return stops the setne if-conversion
+struct hkResult { int m_enum; };
 struct Mask {
     char pad0[0x28];
     int a28;
     int a2c;
-    bool Any();
 };
 
 // FUNCTION: 00aa3db0
-bool Mask::Any() {
-    if ((a28 & a2c) != -1) return true;
-    return false;
+hkResult __fastcall Any(const Mask* m) {
+    hkResult r;
+    if ((*(volatile int*)&m->a28 & m->a2c) != -1) { r.m_enum = 1; return r; }
+    r.m_enum = 0;
+    return r;
 }
+int Caller(const Mask* m) { return Any(m).m_enum + Any(m + 1).m_enum; }

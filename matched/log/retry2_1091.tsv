@@ -1,0 +1,2 @@
+00ae0d60	100.0	43	1	default	MATCH: static noinline helper (args eax/esi/stack) with caller in same file
+00b20610	100.0	83	5	default	improved from 76.2%: callee 00b1f670 is ret 8, so vf0A takes 2 args and passes the second through

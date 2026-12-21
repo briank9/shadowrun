@@ -1,0 +1,3 @@
+009898b6	0.0	20	0	default	unchanged: hand-written CRT __alloca_probe_8 asm (not source code), no file
+00b9b840	100.0	10	2	/O1 /Gy	improved from 2.6%: MATCH as static noinline callee (plain cl edx-in/eax-out convention) with a same-file caller
+00bc8950	100.0	60	9	/O2 /Gy /arch:SSE2	improved from 9.1%: MATCH as static noinline callee (xmm0 float return); const int& r = x keeps the arg on the stack

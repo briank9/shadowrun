@@ -1,13 +1,20 @@
-// STATUS: 90.0% (edx vs eax)
-// FUNCTION: 00b501d0
-struct Map {
-    int insert(const char* k, void* v);
+// STATUS: MATCH
+#define HK_NULL 0
+typedef unsigned long hkUlong;
+struct hkMapU {
+    hkUlong getWithDefault(hkUlong k, hkUlong d) const;
 };
+template<class K, class V> struct hkPointerMap {
+    hkMapU m_map;
+    inline V getWithDefault(K key, V def) const { return (V)m_map.getWithDefault(hkUlong(key), hkUlong(def)); }
+};
+struct hkClass;
 struct hkVtableClassRegistry {
     int pad0[2];
-    Map m_08;
-    int vf03(const char** p);
+    hkPointerMap<const void*, const hkClass*> m_08;
+    const hkClass* vf03(const void* obj) const;
 };
-int hkVtableClassRegistry::vf03(const char** p) {
-    return m_08.insert(*p, 0);
+// FUNCTION: 00b501d0
+const hkClass* hkVtableClassRegistry::vf03(const void* obj) const {
+    return m_08.getWithDefault(*(const void* const*)obj, 0);
 }

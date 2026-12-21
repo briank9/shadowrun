@@ -1,11 +1,11 @@
-// STATUS: 3.4% (from twin 00b763a7)
+// STATUS: MATCH
+// static noinline callee: plain cl gives it the edx-in/eax-out register convention
 // FLAGS: /O1 /Gy
 // FUNCTION: 00b9b840
-unsigned int __stdcall FUN_00b9b840(const unsigned short* s) {
-    unsigned int h = 0;
-    while (*s) {
-        h = h * 33 + *s;
-        s++;
-    }
-    return h;
+static __declspec(noinline) int CountLines(const unsigned short* s) {
+    int n = 0;
+    for (; *s; s++)
+        if (*s == 10) n++;
+    return n;
 }
+int Caller(const unsigned short* s) { return CountLines(s) + 1; }
