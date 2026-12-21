@@ -1,4 +1,4 @@
-// STATUS: 65.3% structure/calls right; case 0 keeps s spilled+t in ebx (orig s in ebx, t in edi), so its tail merges with case 8 instead of case 0x10
+// STATUS: MATCH
 struct __declspec(align(16)) Sphere {
     float x, y, z, r;
     Sphere() {}
@@ -49,8 +49,16 @@ struct Interactor {
 bool __stdcall Interact_TryApplyByFlags(Interactor* o, Target* t, int a, Frustum* f, int mask)
 {
     switch (o->flags & 0x18) {
+    case 0x10: {
+        Interaction* i = o->Create(t, a, 1);
+        if (!i) break;
+        i->Init(t);
+        o->Apply(t, i, 0);
+        return true;
+    }
     case 8: {
-        Shape* s = o->GetShape(t->shapeId);
+        int id = t->shapeId;
+        Shape* s = o->GetShape(id);
         OBB b;
         s->GetOBB(&b);
         if (!f->TestOBB(&b, mask)) break;
@@ -62,7 +70,8 @@ bool __stdcall Interact_TryApplyByFlags(Interactor* o, Target* t, int a, Frustum
         return true;
     }
     case 0: {
-        Shape* s = o->GetShape(t->shapeId);
+        int id = t->shapeId;
+        Shape* s = o->GetShape(id);
         Sphere sp(*(Sphere*)s);
         if (f->TestSphere(&sp, mask)) {
             Interaction* i = o->Create(t, a, 1);
@@ -74,13 +83,6 @@ bool __stdcall Interact_TryApplyByFlags(Interactor* o, Target* t, int a, Frustum
             }
         }
         break;
-    }
-    case 0x10: {
-        Interaction* i = o->Create(t, a, 1);
-        if (!i) break;
-        i->Init(t);
-        o->Apply(t, i, 0);
-        return true;
     }
     }
     return false;

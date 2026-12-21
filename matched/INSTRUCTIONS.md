@@ -2571,3 +2571,13 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
     (matched/scratch/fable3_big2/reg.sh) - localised the cause to 16 compares in 8 compiles. Declaration order/scope, const, getters, forceinline
     member, RTM, 3x400 knobs did NOT flip edi/ebp between two long-lived values ("registers follow declaration order" is for short-lived scratch).
   * Rank knobs/sink results by INSN ratio on big functions: a 10% byte gain can be pure re-alignment.
+- TAIL MERGE refinements (Opus tails, 3 MATCH):
+  * SWITCH: with identical tails in two cases the late merge keeps the copy of the case written FIRST in source; the later case jumps back.
+    Reorder the cases (`case 0x10:` before `case 8:` before `case 0:`, 007a0950 65.3% -> MATCH) - and make the tails register-identical first
+    (`int id = t->shapeId; GetShape(id)` in both cases), else they never merge.
+  * One shared not-found call + epilogue across cases = ONE result variable: `int r = id; ... if (!p) Warn(..); else r = X; break; ... return r;`
+    (`return` inside the case keeps a separate epilogue per path; `unsigned r` reorders the shift/or) (0050d340 80% -> MATCH).
+  * Bool returns, "success/failure epilogues reversed": the last copy's spelling decides - `if (fail) return false; return true;` puts the shared
+    `mov al,1` right after the first copy (`if (ok) return true;` / goto / `bool r` put it last) (00632520 88.3% -> MATCH).
+  * OPEN: the original keeps two byte-identical tails APART where cl always merges (008efe30, 004cfd20, 008dc3e0) - nothing tried stopped it
+    (split, inverted, result var, goto, case order, flags, RTM/1310).
