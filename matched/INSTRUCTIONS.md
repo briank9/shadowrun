@@ -2387,10 +2387,14 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   nested ifs with `return vcall(...)` + final `return 0;` (not `int r=0;...return r`), and the args loaded before the vptr are NAMED LOCALS while
   the last one stays inline: `int b = p->b; return vf4(p->a, b, e->data);`. Matrix: no locals 2%, b-then-a 90%, only b 100%. An inline wrapper
   taking `const int& a` is also 100% (by-value wrapper 90%).
-- PER-FIELD INDEXING (0055ebe0 40.3% -> 99.5%): `lea edi,[eax+ecx]` from base + spilled offset in two scratch regs (instead of `mov r,[m]; add
-  r,[slot]`) and swapped esi/edi param roles = read the base into a local once per iteration and index it per FIELD:
-  `Elem* p = elems; ar.Serialize(p[i].b,8).Serialize(&p[i].a,4)...`. `Elem& e = elems[i]` gives the add-folded form in 100+ spellings. Which param
-  gets esi vs edi follows the later code (use counts), not prologue-adjacent spellings, compiler, /Ox, /Ob1, LTCG.
+- DUPLICATED ELEMENT EXPRESSION = CSE TEMP (0055ebe0 40.3% -> MATCH): `mov eax,[this+N]; mov ecx,[slot]; ... lea edi,[eax+ecx]` (3-operand lea
+  where `mov r,[m]; add r,[slot]` would do) + two params swapped between esi/edi = the element pointer is a compiler CSE temp: the source evaluates
+  the same member element expression TWO+ times before the first call: `Elem& e1 = elems[i]; Elem& e2 = elems[i]; ar.Serialize(e1.b,8)
+  .Serialize(&e2.a,4).Serialize(&e2.c,4);`. A single binding (`Elem& e`, `ar << elems[i]`) gives the add-folded form (40.3%, ~100 identical
+  spellings). SIB order of the CSE'd lea: `[base+off]` = base read straight from the member in each duplicate; `[off+base]` = it went through a
+  named local (`Elem* p = elems;`, stuck at 99.5% over ~110 spellings) - remove the local. Method: when many spellings compile byte-identical,
+  change HOW MANY TIMES an expression occurs, not how it is spelled. Esi/edi param roles follow the later code, not the prologue spellings.
+  Candidates: open SIB BASE/INDEX ORDER entries (0079c340, 007001f0, 007a1420, 004ffa60, 004d21c0).
 - ctor counter details (00939a20): plain field assignments in the novtable base ctor BODY put `add ecx,1` right after the vptr store; a Handle
   member with its own ctor sinks it (75%). `id = g++` gives an `add dword [g],1` RMW (25%): a deferred `mov [g],reg` = value passed along.
   The same recipe matched the `new Obj` factories of the class family (009391d0 ... 0093a380, 00939500: inlined ctor, size via tail pad in SubBase).
