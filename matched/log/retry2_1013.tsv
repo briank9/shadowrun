@@ -1,0 +1,1 @@
+0074f540	89.7	1096	74	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: only diff is the history loop: original loads the whole __int64 id (lo ecx, hi edx, i esi); plain __int64 local regresses global regalloc (1742 B); (int)Tn(v & 0xffffffff) index gives exact regs but adds a dead hi store (1733 B, insn 99.2%, 5 differ) - scratch retry2_1013_0074f540_closest_mask.cpp

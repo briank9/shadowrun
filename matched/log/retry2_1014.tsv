@@ -1,0 +1,1 @@
+00715b30	79.1	1500	37	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 78.5%: inline wcscmp for alert 27, Names First()/Second() and App::Launch() accessors fixed the 2 early regs, /arch:SSE2 for ucomisd/fcomi, barrier after the 24 zero; left: alert-27 block placed inline, the original puts it after the ret (40+ shape variants all lay out the same)

@@ -1,5 +1,5 @@
-// STATUS: 78.5%
-// FLAGS: /O2 /Gy /EHsc /MD
+// STATUS: 79.1% 27-name check block is laid out inline (original puts it after the ret); downstream ecx/edx rotation
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Per-frame state update with queued sign-in alerts and the idle intro timer.
 #include <string.h>
 #include <wchar.h>
@@ -34,7 +34,7 @@ void CheckLockHoldTime();                               // 0x631560
 struct Guard { Guard() { NetworkLock(); } ~Guard() { CheckLockHoldTime(); } };
 struct Id { unsigned lo, hi; };
 struct User { char pad0[0x20]; Id id; };
-struct Names { char pad0[0x18]; wchar_t* first; wchar_t* second; };
+struct Names { char pad0[0x18]; wchar_t* first; wchar_t* second; wchar_t* First() { return first; } wchar_t* Second() { return second; } };
 struct Directory {
   Names* ById(const Id&);                              // 0x744f60
   Names* ByKey(const Id&);                             // 0x744ed0
@@ -55,6 +55,7 @@ struct App {
   bool skipIntro;
   char pad1d9[0x1ec - 0x1d9];
   int launch;
+  int Launch() { return launch; }
 };
 #undef V4
 struct Connection {
@@ -137,8 +138,8 @@ void Audio_RenderAndUpdateState()
           names = g_byId ? dir->ById(g_id) : dir->ByKey(g_id);
         else
           names = dir->Entry(g_id);
-        g_first.Assign(names->first);
-        g_second.Assign(names->second);
+        g_first.Assign(names->First());
+        g_second.Assign(names->Second());
       }
     }
   }
@@ -171,7 +172,7 @@ void Audio_RenderAndUpdateState()
     else if (mode->Is(g_m3)) index = 3;
     g_next = index;
   }
-  g_launch = mode->Is(g_m6) ? ValidateIndex(app->launch) : -1;
+  g_launch = mode->Is(g_m6) ? ValidateIndex(app->Launch()) : -1;
   if (g_launch != g_oldLaunch) {
     app->dirty = true;
     app->refresh = true;
@@ -214,11 +215,8 @@ void Audio_RenderAndUpdateState()
         if (g_players && g_players->active < 4)
           name.Assign(g_profiles[g_players->Index()]->name);
         if (alert == 24) {
-          if ((name.p && !wcscmp(name.p, message.p)) || g_screen->current == g_warning)
-            alert = 0;
-        } else if (alert == 27 && name.Equals(message.p)) {
-          alert = 0;
-        }
+          if ((name.p && !wcscmp(name.p, message.p)) || g_screen->current == g_warning) { alert = 0; _ReadWriteBarrier(); }
+        } else if (alert == 27 && (name.p && !wcscmp(name.p, message.p))) alert = 0;
       }
       if (alert) PostAlert(0, alert, 0, &message);
     }
