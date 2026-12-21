@@ -1,10 +1,34 @@
-// STATUS: 93.3% (original keeps the (result == 0) byte in cl; ours uses dl)
-// Thiscall: calls a cdecl helper with this's first word and k, stores (result == 0) through out.
-int __cdecl FUN_00a4de70(int a, int b);
-struct Obj { int first; void Check(bool* out, int k); };
+// STATUS: MATCH
+// hkString::operator==(const char*): compareTo(other) == 0, hkBool returned by value (sret).
+class hkBool {
+  public:
+    inline hkBool() {}
+    inline hkBool(bool b) { m_bool = static_cast<char>(b); }
+    inline operator bool() const { return m_bool != 0; }
+    inline hkBool& operator=(bool e) { m_bool = static_cast<char>(e); return *this; }
+  private:
+    char m_bool;
+};
+template<class T> class hkArray {
+  public:
+    T* begin() { return m_data; }
+    const T* begin() const { return m_data; }
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+class hkString {
+  public:
+    const char* cString() const { return m_string.begin(); }
+    int compareTo(const char* other) const;
+    hkBool operator==(const char* s) const;
+    static int __cdecl strCmp(const char* s1, const char* s2);
+    hkArray<char> m_string;
+};
+inline int hkString::compareTo(const char* other) const { return strCmp(cString(), other); }
 
 // FUNCTION: 00a50a60
-void Obj::Check(bool* out, int k)
+hkBool hkString::operator==(const char* other) const
 {
-    *out = FUN_00a4de70(first, k) == 0;
+    return compareTo(other) == 0;
 }

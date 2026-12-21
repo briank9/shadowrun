@@ -1,0 +1,2 @@
+00989860	12.9	120	3	default	unchanged: CRT register ABI (edx:eax in, cl count); __fastcall+uninit v+__ll_lshift gives right branches and shld/shl but VS2005 keeps uninit locals in stack slots (loads from [esp])
+00989960	12.9	10	0	default	unchanged: same CRT register-ABI shape as __allshl (sister 00989860 tried 3 forms); no C way to take a value in edx:eax

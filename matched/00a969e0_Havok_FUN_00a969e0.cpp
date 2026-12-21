@@ -1,4 +1,5 @@
-// STATUS: 71.0% baseline verified; tested 3 variants (22.6%-54.8%)
+// STATUS: MATCH
+template<class T> inline T J_(T x) { return x ? x : x; }
 struct BitSet {
   unsigned* words;
   void SetBit(int i);
@@ -6,7 +7,6 @@ struct BitSet {
 
 // FUNCTION: 00a969e0 ?SetBit@BitSet@@QAEXH@Z
 void BitSet::SetBit(int i) {
-  int v = *(volatile int*)&i;
-  unsigned* w = words;
-  w[v >> 5] |= 1u << (v & 31);
+  int k = J_(i >> 5);
+  words[k] |= 1u << (i & 31);
 }

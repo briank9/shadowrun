@@ -1,0 +1,1 @@
+005063e0	100.0	473	20	/O2 /Gy	improved from 60.0%: hkArray base ctor zeroes m_size (early xor), body re-stores a.m_size=0 after data/cap stores
