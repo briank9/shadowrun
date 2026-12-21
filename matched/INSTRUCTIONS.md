@@ -2353,3 +2353,11 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
 - `fldz; fcom [mem]; test ah,0x41; jne` x4 + final `fcomp` = `(v->x < 0) ? 8 : 0 | ...` (hkVector4::compareLessThanZero4, X=8 Y=4 Z=2 W=1) (00afcca0).
 - Plain `ret` with the pointer in ecx and a second arg read from [esp+N] = `static __declspec(noinline)` free function with the stack arg wrapped
   in a one-field struct by value (`struct W{unsigned u;}`) - the NIGHT RUN rule holds for NON-pointer args too; plain `unsigned` param: 10.2% (00afcca0).
+- STORES BEFORE EACH VPTR STORE = `__declspec(novtable)` BASE CTOR BODIES (00939a20 + 6 identical sibling ctors 00939170..00939b30, 63.5% -> MATCH):
+  field stores that the original emits BEFORE an object's vptr store come from a novtable base class's ctor body (novtable bases store no
+  vptr, so their body runs ahead of the derived vptr store). A global counter read once and its increment stored later = the counter read in
+  the outer base ctor and `id + 1` passed as a CTOR ARGUMENT to the member object (`Outer::Outer() : sub(id + 1) {}`), whose novtable base
+  ctor assigns its plain fields, stores the counter, then its flag. Model "Outer vptr store order differs" ctors as novtable base + member-ctor
+  argument, not as statement order in one ctor (Fable regs1).
+- Havok near-misses: try the VERBATIM Havok 5.1 bodies first (e.g. setRotatedDir + hkQsTransform::setMul, forceinline): 00a487d0 went 99.3% ->
+  MATCH with no knobs at all; the hand-written y-first dot3 was the 99.3% dead end (Opus knobsib).

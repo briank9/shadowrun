@@ -1,29 +1,26 @@
-// STATUS: 99.3% only x87 dot3 z operand order differs (direction loaded before quaternion).
+// STATUS: MATCH (real Havok 5.1 FPU setRotatedDir/QsTransform::setMul bodies: setMul4(direction,q2minus1), addMul4(vec,vec), setAddMul4 + setBroadcast)
 // FLAGS: /O2 /Gy
 typedef float hkReal;
+typedef float hkSimdReal;
+struct hkQuadReal { hkReal x, y, z, w; };
 struct __declspec(align(16)) hkVector4 {
-  hkReal v[4];
-  hkReal& operator()(int i) { return v[i]; }
-  const hkReal& operator()(int i) const { return v[i]; }
-  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) {
-    v[0] = a(0) + b(0);
-    v[1] = a(1) + b(1);
-    v[2] = a(2) + b(2);
-    v[3] = a(3) + b(3);
-  }
-  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) {
-    v[0] = a(0) * b(0);
-    v[1] = a(1) * b(1);
-    v[2] = a(2) * b(2);
-    v[3] = a(3) * b(3);
-  }
-  __forceinline void addMul4(hkReal r, const hkVector4& a) { for (int i = 0; i < 4; i++) v[i] += r * a(i); }
-  __forceinline hkReal dot3(const hkVector4& a) const { return v[1] * a(1) + v[0] * a(0) + v[2] * a(2); }
-  __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
-    const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
-    const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
-    const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
-    v[0] = nx; v[1] = ny; v[2] = nz; v[3] = 0.0f;
+  hkReal x, y, z, w;
+  inline hkQuadReal& getQuad() { return reinterpret_cast<hkQuadReal&>(x); }
+  inline hkReal& operator()(int i) { return (&x)[i]; }
+  inline const hkReal& operator()(int i) const { return (&x)[i]; }
+  inline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  inline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+  inline void addMul4(hkSimdReal rs, const hkVector4& a) { hkReal r = hkReal(rs); x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+  inline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
+  inline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
+  inline void setBroadcast(const hkVector4& v, int i) { hkReal r = (&v.x)[i]; x = r; y = r; z = r; w = r; }
+  inline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+  inline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  inline void setCross(const hkVector4& v1, const hkVector4& v2) {
+    const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1);
+    const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2);
+    const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0);
+    this->set(nx, ny, nz, 0.0f);
   }
   __forceinline void setRotatedDir(const struct hkQuaternion& q, const hkVector4& d);
 };
@@ -31,7 +28,7 @@ struct __declspec(align(16)) hkVector4 {
 struct hkQuaternion {
   hkVector4 m_vec;
   void setMul(const hkQuaternion& a, const hkQuaternion& b);
-  const hkVector4& getImag() const { return m_vec; }
+  inline const hkVector4& getImag() const { return m_vec; }
 };
 
 struct hkQsTransform {
@@ -40,31 +37,37 @@ struct hkQsTransform {
   hkVector4 m_scale;
   __forceinline void setMul(const hkQsTransform& a, const hkQsTransform& b);
 };
-extern const hkVector4 hkQuadRealMinusHalf;
+extern const hkQuadReal hkQuadRealMinusHalf;
 
 __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVector4& direction)
 {
-  hkVector4 minusHalf = hkQuadRealMinusHalf;
-  const hkReal qreal = quat.m_vec(3);
+  hkVector4 minusHalf; minusHalf.getQuad() = hkQuadRealMinusHalf;
+  hkVector4 qreal;
+  qreal.setBroadcast(quat.m_vec, 3);
   hkVector4 q2minus1;
-  for (int i = 0; i < 4; i++) q2minus1(i) = qreal * qreal + minusHalf(i);
+  q2minus1.setAddMul4(minusHalf, qreal, qreal);
+
   hkVector4 ret;
-  ret.setMul4(q2minus1, direction);
-  const hkReal imagDotDir = quat.getImag().dot3(direction);
+  ret.setMul4(direction, q2minus1);
+
+  hkReal imagDotDir = quat.getImag().dot3(direction);
+
   ret.addMul4(imagDotDir, quat.getImag());
+
   hkVector4 imagCrossDir;
   imagCrossDir.setCross(quat.getImag(), direction);
-  ret.addMul4(qreal, imagCrossDir);
-  setAdd4(ret, ret);
+  ret.addMul4(imagCrossDir, qreal);
+
+  this->setAdd4(ret, ret);
 }
 
-__forceinline void hkQsTransform::setMul(const hkQsTransform& a, const hkQsTransform& b)
+__forceinline void hkQsTransform::setMul(const hkQsTransform& aTb, const hkQsTransform& bTc)
 {
-  hkVector4 rotated;
-  rotated.setRotatedDir(a.m_rotation, b.m_translation);
-  m_translation.setAdd4(rotated, a.m_translation);
-  m_rotation.setMul(a.m_rotation, b.m_rotation);
-  m_scale.setMul4(a.m_scale, b.m_scale);
+  hkVector4 extraTrans;
+  extraTrans.setRotatedDir(aTb.m_rotation, bTc.m_translation);
+  m_translation.setAdd4(aTb.m_translation, extraTrans);
+  m_rotation.setMul(aTb.m_rotation, bTc.m_rotation);
+  m_scale.setMul4(aTb.m_scale, bTc.m_scale);
 }
 
 // FUNCTION: 00a487d0

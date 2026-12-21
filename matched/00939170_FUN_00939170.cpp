@@ -1,29 +1,33 @@
-// STATUS: 69.2% 52/52B flat ctor with cached int g = g_195a208 and sub_flag/sub_vt after g_195a208 = g + 1; only 3 early instructions reordered (xor edx,edx vs mov [eax+8],ecx and add ecx,1 vs flag/vt stores)
+// STATUS: MATCH
+// Stores before each vptr = __declspec(novtable) base ctor bodies; the counter is read once in the base ctor and
+// the increment is passed as a ctor ARGUMENT to the member at +0x10 (sub(id + 1)), whose novtable base body
+// assigns the plain handle fields, stores the counter, then its flag. (Fable run 3, regs1)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern int g_195a208;
-extern void* g_vt;
-extern void* g_subvt;
-struct Obj {
-    void* vt;
-    char flag;
-    int id;
-    int padc;
-    void* sub_vt;
-    char sub_flag;
-    char pad15[0x58 - 0x15];
-    int a;
-    int b;
-    Obj();
+struct __declspec(novtable) ChangeBase {
+  virtual void OV();
+  char flag;
+  int id;
+  ChangeBase() { id = g_195a208; flag = 0; }
+};
+struct Handle { int a; int b; };
+struct __declspec(novtable) SubBase {
+  virtual void SV();
+  char flag;
+  char pad[0x48 - 5];
+  Handle h;
+  SubBase(int n) { h.a = 0; h.b = 0x80000000; g_195a208 = n; flag = 0; }
+};
+struct Sub : SubBase {
+  virtual void SV();
+  Sub(int n) : SubBase(n) {}
+};
+struct Outer280 : ChangeBase {
+  virtual void OV();
+  char pad4[4];
+  Sub sub;
+  Outer280();
 };
 // FUNCTION: 00939170
-Obj::Obj() {
-    int g = g_195a208;
-    id = g;
-    flag = 0;
-    vt = &g_vt;
-    a = 0;
-    b = 0x80000000;
-    g_195a208 = g + 1;
-    sub_flag = 0;
-    sub_vt = &g_subvt;
+Outer280::Outer280() : sub(id + 1) {
 }
