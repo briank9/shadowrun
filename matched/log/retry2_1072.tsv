@@ -1,0 +1,3 @@
+00b58030	100.0	240	2	default	MATCH: deleting-dtor this-adjust thunk of +0xc base (??_EhkCollisionFilter@@WM@AEPAXI@Z)
+00b58040	100.0	240	2	default	MATCH: deleting-dtor this-adjust thunk of +0x10 base (??_EhkCollisionFilter@@WBA@AEPAXI@Z)
+00b58050	100.0	240	2	default	MATCH: deleting-dtor this-adjust thunk of +0x30 hkEntityListener base (??_EhkDisableEntityCollisionFilter@@WDA@AEPAXI@Z)
