@@ -1,0 +1,1 @@
+00c02460	0.1	600	1	/O2 /Gy	new skeleton from NOFILE: keycode check + 27-way schema dispatch loop + 1D bilateral case 5; other 22 x87 schema cases (~20KB) not written
