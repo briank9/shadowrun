@@ -1,0 +1,1 @@
+009e7930	30.2	10666	49	1310 /O2 /Gy /arch:SSE	improved from 0.0%: NOFILE -> new source; inlined mono reverb (sister 009e52f0 combs/allpasses), ramps, tail, DC filter, ring swaps, 5-tap ER, LPFs, SSE mix; this esi vs ebx
