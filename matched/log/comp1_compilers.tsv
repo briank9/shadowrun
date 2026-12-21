@@ -1,0 +1,3 @@
+009da6b0	75.4	241	11	/O2 /Gy, COMPILER 1310	was 69.2; if/else storing *out in each branch + single return r, *out stores via *(T** volatile*)&out to force param reload; left: this/r ebx<->ebp swap, block order, r=0x34 not hoisted
+009dc240	100.0	95	3	/O2 /Gy, COMPILER 1310	MATCH; AkArray erase loop (rep movsd), last=m_end-1 before p=m_begin+i, index m_begin[i] directly instead of Item* local
+00b69940	92.9	44	1	/O2 /Gy /GS-, tried COMPILER RTM	RTM gives identical 92.9 diff (x87 middle-product operand form); file restored exactly

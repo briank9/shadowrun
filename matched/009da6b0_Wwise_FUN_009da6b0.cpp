@@ -1,4 +1,4 @@
-// STATUS: 69.2%
+// STATUS: 75.4% this/r swap ebx<->ebp, null block before ok block, r=0x34 not hoisted before Error call; out reload needs volatile param access
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern int g_DefaultPoolId;
@@ -48,7 +48,7 @@ int Owner_dc::Create(int a, int b, int c, T_dc** out)
         Ak_Report(0x3f2);
         return 2;
     }
-    int r = 1;
+    int r;
     T_dc* p = new (g_DefaultPoolId) T_dc();
     if (p) {
         r = p->Init(this, a, b, c, f64);
@@ -59,16 +59,14 @@ int Owner_dc::Create(int a, int b, int c, T_dc** out)
             p->Term();
             ((I1_dc*)p)->Release(1);
             AK::MemoryMgr::Free(g_DefaultPoolId, p);
+            *(*(T_dc** volatile*)&out) = 0;
         } else {
-            goto ok;
+            *(*(T_dc** volatile*)&out) = p;
         }
     } else {
         g_monitor->Error(a);
         r = 0x34;
+        *(*(T_dc** volatile*)&out) = 0;
     }
-    *out = 0;
-    return r;
-ok:
-    *out = p;
     return r;
 }

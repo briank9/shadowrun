@@ -1,108 +1,89 @@
-// FUNCTION: 009dc240
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-
-typedef void* LPCRITICAL_SECTION;
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(LPCRITICAL_SECTION lpCriticalSection);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(LPCRITICAL_SECTION lpCriticalSection);
-
-namespace AK {
-namespace MemoryMgr {
-    int Free(long in_poolId, void* in_pMemAddress);
-}
-}
-
-struct CRITICAL_SECTION_DATA {
-    unsigned char data[0x18];
+struct CRITICAL_SECTION_ { int d[6]; };
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_* cs);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_* cs);
+namespace AK { namespace MemoryMgr { int Free(long pool, void* p); } }
+extern const float g_minRate_dc2;
+struct Params_dc2 {
+    float f0;
+    int f4;
+    int f8;
+    int fC;
+    signed char f10;
 };
-
-struct AkAutoStmHeuristics {
-    float fThroughput;
-    unsigned long uLoopStart;
-    unsigned long uLoopEnd;
-    float fMinNumBuffers;
-    char priority;
+struct Item_dc2 {
+    void* ptr;
+    int size;
 };
-
-struct AkStmBuf {
-    void* pData;
-    unsigned long uSize;
+struct Mgr_dc2 {
+    char pad_0[0x28];
+    CRITICAL_SECTION_ cs;
+    char pad_40[0x34];
+    int pool;
+    void Flush();
 };
-
-struct CAkDevice {
-    unsigned char pad0[0x28];
-    CRITICAL_SECTION_DATA m_cs;       // +0x28
-    unsigned char pad1[0x34];
-    long m_poolId;                    // +0x74
-
-    void Signal();
+struct Obj_dc2 {
+    char pad_0[0x38];
+    int f38;
+    int f3c;
+    int f40;
+    CRITICAL_SECTION_ cs;
+    char pad_5c[0x14];
+    Mgr_dc2* mgr;
+    char pad_74[0x18];
+    signed char f8c;
+    char pad_8d[0x1b];
+    float fa8;
+    int fac;
+    int fb0;
+    int fb4;
+    int fb8;
+    int fbc;
+    char pad_c0[4];
+    Item_dc2* m_begin;
+    Item_dc2* m_end;
+    unsigned short fcc;
+    char pad_ce[2];
+    unsigned int fd0;
+    int SetParams(Params_dc2* s);
 };
-
-struct CAkAutoStmBase {
-    unsigned char pad0[0x38];
-    unsigned long m_uFilePosLow;      // +0x38
-    unsigned long m_uFilePosHigh;     // +0x3c
-    unsigned long m_u40;              // +0x40
-    CRITICAL_SECTION_DATA m_cs;       // +0x44
-    unsigned char pad1[0x14];
-    CAkDevice* m_pDevice;             // +0x70
-    unsigned char pad2[0x18];
-    char m_priority;                  // +0x8c
-    unsigned char pad3[0x1b];
-    float m_fThroughput;              // +0xa8
-    unsigned long m_uLoopStart;       // +0xac
-    unsigned long m_uLoopEnd;         // +0xb0
-    float m_fMinNumBuffers;           // +0xb4
-    unsigned long m_uBufferedSize;    // +0xb8
-    unsigned long m_uActualPos;       // +0xbc
-    unsigned long m_uC0;              // +0xc0
-    AkStmBuf* m_pBufFirst;            // +0xc4
-    AkStmBuf* m_pBufLast;             // +0xc8
-    unsigned short m_uLoopBufIdx;     // +0xcc
-    unsigned short pad4;
-    unsigned long m_uFlags;           // +0xd0
-
-    int SetHeuristics(const AkAutoStmHeuristics& in_heuristics);
-};
-
-int CAkAutoStmBase::SetHeuristics(const AkAutoStmHeuristics& in_heuristics) {
-    if (in_heuristics.fThroughput < 0.0f || in_heuristics.priority < 0 || in_heuristics.priority > 100) {
+// FUNCTION: 009dc240
+int Obj_dc2::SetParams(Params_dc2* s)
+{
+    if (s->f0 < g_minRate_dc2 || s->f10 < 0 || s->f10 > 100)
         return 0x1f;
-    }
-
-    m_fThroughput = in_heuristics.fThroughput;
-    m_fMinNumBuffers = in_heuristics.fMinNumBuffers;
-    m_priority = in_heuristics.priority;
-
-    if (m_uLoopEnd != in_heuristics.uLoopEnd || m_uLoopStart != in_heuristics.uLoopStart) {
-        EnterCriticalSection(&m_cs);
-        if (m_uLoopBufIdx != 0xffff) {
-            int i = (int)(m_pBufLast - m_pBufFirst) - 1;
-            EnterCriticalSection(&m_pDevice->m_cs);
-            while (i >= (int)m_uLoopBufIdx) {
-                m_uBufferedSize -= m_pBufFirst[i].uSize;
-                AK::MemoryMgr::Free(m_pDevice->m_poolId, m_pBufFirst[i].pData);
-                AkStmBuf* pEnd = m_pBufLast - 1;
-                AkStmBuf* pDst = &m_pBufFirst[i];
-                while (pDst < pEnd) {
-                    *pDst = *(pDst + 1);
-                    pDst++;
+    fa8 = s->f0;
+    fb4 = s->fC;
+    f8c = s->f10;
+    if (fb0 != s->f8 || fac != s->f4) {
+        CRITICAL_SECTION_* cs = &this->cs;
+        EnterCriticalSection(cs);
+        if (fcc != 0xffff) {
+            int i = (int)(m_end - m_begin) - 1;
+            EnterCriticalSection(&mgr->cs);
+            for (; i >= (int)fcc; --i) {
+                fb8 -= m_begin[i].size;
+                AK::MemoryMgr::Free(mgr->pool, m_begin[i].ptr);
+                Item_dc2* last = m_end - 1;
+                Item_dc2* p = m_begin + i;
+                while (p < last) {
+                    *p = p[1];
+                    ++p;
                 }
-                m_pBufLast--;
-                i--;
+                --m_end;
             }
-            m_pDevice->Signal();
-            LeaveCriticalSection(&m_pDevice->m_cs);
-
-            m_uLoopBufIdx = 0xffff;
-            m_uFlags |= 8;
-            m_uFilePosLow = m_uActualPos;
-            m_uFilePosHigh = 0;
+            mgr->Flush();
+            LeaveCriticalSection(&mgr->cs);
+            fcc = 0xffff;
+            fd0 |= 8;
+            f38 = fbc;
+            f3c = 0;
         }
-        m_uLoopStart = in_heuristics.uLoopStart;
-        m_uLoopEnd = in_heuristics.uLoopEnd;
-        LeaveCriticalSection(&m_cs);
+        fac = s->f4;
+        fb0 = s->f8;
+        LeaveCriticalSection(cs);
     }
-
     return 1;
 }
