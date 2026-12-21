@@ -1,34 +1,46 @@
-// FUNCTION: 0098e790
+// STATUS: MATCH (cl 13.10; MsgReserve ctor body defined in the TU so res does not escape -> sz read after the last store is hoisted like the original)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
-struct Slot {
-    int* ptr;
-    unsigned int size;
-    void WaitAlloc(unsigned int sz);
-};
-struct SubQ {
-    void Advance(int* p, unsigned int sz);
-};
-struct Mgr {
-    char pad0[0xc];
-    void* evt;
-    char pad10[0x54];
-    SubQ m_queue;
-};
-extern int g_seq;
-extern Mgr* g_mgr;
-void Cmd_QueueAndSignal(int arg) {
-    Slot s;
-    s.WaitAlloc(0xf8);
-    int* p = s.ptr;
-    if (p != 0) {
-        p[0] = 0x80000000;
-        p[1] = g_seq;
-        unsigned int sz = s.size;
-        p[2] = arg;
-        Mgr* m = g_mgr;
-        m->m_queue.Advance(p, sz);
-        SetEvent(m->evt);
+extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
+struct Msg { unsigned int type, ts, a; };
+struct RingBuf { void AdvanceAllocPointer(Msg* ptr, unsigned int size); };
+struct MonitorCtx { unsigned char pad00[0x0c]; void* m_hEvent; unsigned char pad10[0x54]; RingBuf m_ringBuf; };
+struct MsgReserve { Msg* m_ptr; unsigned int m_size; MsgReserve(unsigned int size); };
+extern MonitorCtx* g_pMonitor;
+extern unsigned int g_timestamp;
+// FUNCTION: 0098e790
+void Cmd_QueueAndSignal(unsigned int arg)
+{
+    MsgReserve res(0xf8);
+    Msg* m = res.m_ptr;
+    if (m) {
+        m->type = 0x80000000;
+        m->ts = g_timestamp;
+        m->a = arg;
+        unsigned int sz = res.m_size;
+        MonitorCtx* pMon = g_pMonitor;
+        pMon->m_ringBuf.AdvanceAllocPointer(m, sz);
+        SetEvent(pMon->m_hEvent);
+    }
+}
+
+// MsgReserve ctor = 0098c110 (Wait_PollUntilNonZero), defined here on purpose: with its body in the TU cl 13.10
+// sees that `this` does not escape, so stores through m do not alias res.m_size and the sz load is hoisted
+// above the last field store (as in the original). Without it: wrong register on the post-call hEvent load.
+struct PollInner { Msg* TryReserve(unsigned int size); };
+struct PollMgr { char pad00[0x20]; int m_flag; char pad24[0x40]; PollInner m_inner; };
+extern PollMgr* g_pPollMgr;
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+MsgReserve::MsgReserve(unsigned int size) {
+    m_ptr = 0;
+    m_size = size;
+    PollMgr* mgr = g_pPollMgr;
+    if (mgr->m_flag) {
+        PollInner* inner = &mgr->m_inner;
+        m_ptr = inner->TryReserve(size);
+        while (!m_ptr) {
+            Sleep(0);
+            m_ptr = inner->TryReserve(m_size);
+        }
     }
 }

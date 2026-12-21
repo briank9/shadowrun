@@ -2551,3 +2551,13 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   Also: call result stored back into an element field with the address kept in a callee-saved reg across the call (`Entry& e1 = m_data[i];
   Entry& e2 = m_data[i]; e1.m_res = e2.m_shape->vf5(0x100);`, 00a62bc0 34.5% -> MATCH). The SIB-order rule is not universal (0055f3c0 [off+base]
   with a direct member base). Fixing one loop can change alignment and undo an old workaround in another (0055f3c0: revert `while (--c >= 0)`).
+- ESCAPED LOCAL -> PUT THE CALLEE'S BODY IN THE .cpp (Wwise monitor family, 10 functions 93-98.7% -> MATCH: 0098e990 0098e9f0 0098ed30 0098eb20
+  0098e790 0098ed90 0098e7f0 0098e850 0098edf0 0098ee70): a load from a LOCAL whose address went to a callee (here `res`, the MsgReserve local,
+  passed as `this` to its ctor 0098c110) cannot move above stores through other pointers - cl assumes the address escaped and might alias.
+  Symptom: you can get the right register OR the right position for that load, never both (~400 variants failed). The original's build could
+  see the callee body (same TU) and knew `this` does not escape. FIX: define the callee's real body in the same .cpp (before or after, no
+  noinline needed - cl does not inline it; snippet matched/scratch/fable3_wwiseedx/ctor.inc). Proof: reading the value from a by-value param
+  hoists it exactly. GENERAL RULE: a load from an address-taken local that will not move above a pointer store (or is reloaded after one) ->
+  put the body of the function that received the address into the file. /Oa removes the barrier but reorders everything (44-52%).
+  NOTE for linking: these files also emit `MsgReserve::MsgReserve(unsigned)`, a duplicate of 0098c110 under another name - refcheck/relink must
+  ignore functions without a `// FUNCTION:` line.

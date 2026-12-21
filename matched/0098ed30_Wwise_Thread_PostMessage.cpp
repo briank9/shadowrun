@@ -1,44 +1,48 @@
+// STATUS: MATCH (cl 13.10; MsgReserve ctor body defined in the TU so res does not escape -> sz read after the last store is hoisted like the original)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
+struct Msg { unsigned int type, ts, a, b, c; };
+struct RingBuf { void AdvanceAllocPointer(Msg* ptr, unsigned int size); };
+struct MonitorCtx { unsigned char pad00[0x0c]; void* m_hEvent; unsigned char pad10[0x54]; RingBuf m_ringBuf; };
+struct MsgReserve { Msg* m_ptr; unsigned int m_size; MsgReserve(unsigned int size); };
+extern MonitorCtx* g_pMonitor;
+extern unsigned int g_timestamp;
 // FUNCTION: 0098ed30
-// STATUS: 97.9% improved from 91.7%: load int sz = ai.size; before cmd->c = c; (cl 13.10 /O2 /Gy)
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
-struct Cmd {
-    int type;
-    int seq;
-    int a;
-    int b;
-    int c;
-};
-struct AllocInfo {
-    Cmd* cmd;
-    int size;
-    void PollAlloc(int sz);
-};
-struct Queue {
-    void AdvanceAlloc(Cmd* cmd, int size);
-};
-struct Mgr {
-    char pad0[0xc];
-    void* hEvent;
-    char pad10[0x54];
-    Queue m_queue;
-};
-extern Mgr* g_mgr;
-extern int g_seq;
-void Thread_PostMessage(int a, int b, int c) {
-    AllocInfo ai;
-    ai.PollAlloc(0xf8);
-    Cmd* cmd = ai.cmd;
-    if (cmd) {
-        cmd->type = 0x80;
-        cmd->seq = g_seq;
-        cmd->a = a;
-        cmd->b = b;
-        int sz = ai.size;
-        cmd->c = c;
-        Mgr* m = g_mgr;
-        m->m_queue.AdvanceAlloc(cmd, sz);
-        SetEvent(m->hEvent);
+void Thread_PostMessage(unsigned int a, unsigned int b, unsigned int c)
+{
+    MsgReserve res(0xf8);
+    Msg* m = res.m_ptr;
+    if (m) {
+        m->type = 0x80;
+        m->ts = g_timestamp;
+        m->a = a;
+        m->b = b;
+        m->c = c;
+        unsigned int sz = res.m_size;
+        MonitorCtx* pMon = g_pMonitor;
+        pMon->m_ringBuf.AdvanceAllocPointer(m, sz);
+        SetEvent(pMon->m_hEvent);
+    }
+}
+
+// MsgReserve ctor = 0098c110 (Wait_PollUntilNonZero), defined here on purpose: with its body in the TU cl 13.10
+// sees that `this` does not escape, so stores through m do not alias res.m_size and the sz load is hoisted
+// above the last field store (as in the original). Without it: wrong register on the post-call hEvent load.
+struct PollInner { Msg* TryReserve(unsigned int size); };
+struct PollMgr { char pad00[0x20]; int m_flag; char pad24[0x40]; PollInner m_inner; };
+extern PollMgr* g_pPollMgr;
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+MsgReserve::MsgReserve(unsigned int size) {
+    m_ptr = 0;
+    m_size = size;
+    PollMgr* mgr = g_pPollMgr;
+    if (mgr->m_flag) {
+        PollInner* inner = &mgr->m_inner;
+        m_ptr = inner->TryReserve(size);
+        while (!m_ptr) {
+            Sleep(0);
+            m_ptr = inner->TryReserve(m_size);
+        }
     }
 }
