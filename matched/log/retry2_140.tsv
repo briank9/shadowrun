@@ -1,0 +1,1 @@
+00b15a80	96.6	3900	85	/O2 /Gy /GS-	improved from 0.0%: new file, hkpMoppLongRayVirtualMachine::queryRayOnTree-shaped; knobs (dead Pad, J_ in mul4, pin off.x) 42->96.6; left x87 fld st/fmul forms in interps, 0x23 add edi placement, byte-read regs

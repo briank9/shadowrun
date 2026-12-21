@@ -1,0 +1,1 @@
+00896190	91.8	1461	68	default	improved from 22.5%: one function-scope Frame struct in original slot order (unions for shared slots) fixed the whole frame; ResolveTo helper, Tn/volatile copies for hit/target, split else-if fail path (length 4710), in-place Normalize, knobs J_ on Project + dead Pad

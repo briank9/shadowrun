@@ -1,4 +1,6 @@
-// STATUS: 22.5% 4715 vs 4710 bytes. Stack slot assignments and SSE2 vector scheduling shift raycast and transform blocks.
+// STATUS: 91.8% frame matched via one Frame struct in original slot order; left: SSE2 xmm roles/scheduling in from+dir block, fallback copy, aim normalize, world ToLocal y/z.
+__forceinline float Pad(float a) { float q = a; return q; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 
 struct Vec3 {
@@ -8,10 +10,12 @@ struct Vec3 {
     Vec3(const Vec3& v): x(v.x),y(v.y),z(v.z) {}
     Vec3& operator=(const Vec3& v) { x=v.x; y=v.y; z=v.z; return *this; }
     void Subtract(const Vec3& a,const Vec3& b) { x=a.x-b.x; y=a.y-b.y; z=a.z-b.z; }
-    Vec3 operator-(const Vec3& v) const { Vec3 r; r.Subtract(*this,v); return r; }
-    Vec3 operator+(const Vec3& v) const { Vec3 r; r.x=x+v.x; r.y=y+v.y; r.z=z+v.z; return r; }
+    Vec3 operator-(const Vec3& v) const { return Vec3(x-v.x,y-v.y,z-v.z); }
+    Vec3 operator+(Vec3 v) const { Vec3 r; r.x=x+v.x; r.y=y+v.y; r.z=z+v.z; return r; }
     Vec3 operator*(float s) const { Vec3 r; r.x=x*s; r.y=y*s; r.z=z*s; return r; }
     __forceinline float Length() const { return sqrtf(x*x+y*y+z*z); }
+    const Vec3& Set(float a,float b,float c) { x=a; y=b; z=c; return *this; }
+    __forceinline void Normalize() { float inv = 1.0f / Length(); x = x*inv; y = y*inv; z = z*inv; }
     __forceinline Vec3 Normalized() const { return *this * (1.0f / Length()); }
     float LengthSquared() const; // 0x4a9020
     bool Near(const Vec3&, const Vec3&) const; // 0x4a8f40
@@ -28,7 +32,7 @@ struct Matrix {
         return v.x*a.x+v.y*a.y+v.z*a.z-pos.x*a.x-pos.y*a.y-pos.z*a.z;
     }
     __forceinline void ToLocal(Vec3& out, const Vec3& v) const {
-        out.x=Project(v,x); out.y=Project(v,y); out.z=Project(v,z);
+        out.x=J_(Project(v,x)); out.y=Project(v,y); out.z=Project(v,z);
     }
 };
 struct __declspec(align(16)) Float4 { float values[4]; };
@@ -125,6 +129,18 @@ template<class T> __forceinline T* Resolve(const unsigned& h) {
     if (a == b) return (T*)((HandleEntry&)entry).obj;
     return 0;
 }
+template<class T> __forceinline void ResolveTo(const unsigned& h, T*& dst) {
+    volatile HandleEntry* p = &g_HandleTable[h & 0xffff];
+    void* obj = p->obj;
+    unsigned tag = p->tag;
+    volatile HandleEntry entry;
+    entry.obj = obj;
+    unsigned value = h;
+    entry.tag = tag;
+    unsigned __int64 a = entry.tag, b = value;
+    if (a == b) { dst = (T*)((HandleEntry&)entry).obj; return; }
+    dst = 0;
+}
 extern const float g_maxDist, g_epsilon;
 void ClosestPointOnRay(const Vec3&,const Vec3&,const Vec3&,const Vec3&,const Vec3&,float,Vec3&,Vec3&); // 0x8f23a0
 
@@ -150,9 +166,30 @@ struct Query {
     bool Calc_LargeFloatPipeline(Result*);
 };
 
+template<class T> inline T Tn(T x){ return x ? x : x; }
+struct Frame {
+    int unk268;
+    union { Site* site; Entity* target; int kind; };
+    union { Entity* primary; float scale; };
+    int id;
+    Entity* secondary;
+    union { Entity* candidate; void* data; };
+    Vec3 from, dir, pos;
+    Vec2 smin, smax;
+    Settings* settingsPtr;
+    Vec3 eye;
+    Instance* model;
+    Vec3 spread, aim;
+    Query::RangeData r1, r2;
+    Vec3 point, delta, origin;
+    float d1, radius, d2;
+    Vec2 a, b;
+    Vec3 p1, center, p2, onRay, eps, to, lo, hi;
+};
 // FUNCTION: 00896190
 bool Query::Calc_LargeFloatPipeline(Result* out) {
-    Settings* settingsPtr = Resolve<Settings>(settings);
+    Frame L; { float q = Pad(Pad(Pad(Pad(out->point.x * factor)))); }
+    ResolveTo<Settings>(settings, L.settingsPtr);
     Entity* actor = Resolve<Entity>(owner);
     if (!actor) return false;
     out->valid=true;
@@ -161,101 +198,96 @@ bool Query::Calc_LargeFloatPipeline(Result* out) {
     out->flag4=false;
     out->adjusted=false;
 
-    Site* site=actor->FindLink(this)->Get();
-    Instance* model=actor->model.Get();
-    Vec3 origin;
-    if (site) {
+    L.site=actor->FindLink(this)->Get();
+    Instance* model=actor->model.Get(); L.model=model;
+    if (L.site) {
         __declspec(align(16)) Matrix buffer;
-        const Matrix& m=*site->Transform(&buffer);
-        origin.x=m.pos.x; origin.y=m.pos.y; origin.z=m.pos.z;
-        out->offset.Subtract(origin,model->world.pos);
+        const Matrix& m=*L.site->Transform(&buffer);
+        L.origin.x=m.pos.x; L.origin.y=m.pos.y; L.origin.z=m.pos.z;
+        out->offset.Subtract(L.origin,model->world.pos);
     } else {
-        actor->Position(origin);
-        out->offset.Subtract(origin,model->world.pos);
+        actor->Position(L.origin);
+        out->offset.Subtract(L.origin,model->world.pos);
     }
 
-    int id=(unsigned short)actor->id;
-    Vec3 eye,from,dir; actor->Position(eye);
-    Vec3 aim=actor->direction;
+    L.id=(unsigned short)actor->id;
+    actor->Position(L.eye);
+    L.aim=actor->direction;
     bool retry=false;
     do {
-        // Compare the two origin points before applying the direction offsets.
-        Entity* primary=0;
-        Entity* secondary=0;
-        Vec3 point,p1,p2;
-        float d1,d2;
+        L.primary=0;
+        L.secondary=0;
         {
             Guard guard;
-            Raycast(eye,aim,id,&point,&primary,2,g_maxDist,0,0);
-            p1=point;
-            d1=(p1-eye).Length();
-            from=model->world.pos+out->offset;
-            dir=(p1-from).Normalized();
-            Raycast(from,dir,id,&point,&secondary,2,g_maxDist,0,0);
-            p2=point;
-            d2=(p2-from).Length();
+            Raycast(L.eye,L.aim,L.id,&L.point,&L.primary,2,g_maxDist,0,0);
+            L.p1=L.point;
+            L.d1=(L.p1-L.eye).Length();
+            L.from=model->world.pos+out->offset;
+            L.dir=L.p1-L.from; L.dir.Normalize();
+            Raycast(L.from,L.dir,L.id,&L.point,&L.secondary,2,g_maxDist,0,0);
+            L.p2=L.point;
+            L.d2=(L.p2-L.from).Length();
         }
-        if (actor->Active() && (secondary!=primary ||
-            (!secondary && !primary && !p1.Near(p2,Vec3(.05f,.05f,.05f))) || d2<1.0f)) {
-            dir=aim;
-            from=eye;
-            out->offset.Subtract(from,model->world.pos);
-            secondary=primary;
+        if (actor->Active() && (L.secondary!=L.primary ||
+            (!L.secondary && !L.primary && !L.p1.Near(L.p2,L.eps.Set(.05f,.05f,.05f))) || L.d2<1.0f)) {
+            L.dir.x=L.aim.x; L.dir.y=L.aim.y; L.dir.z=L.aim.z;
+            { Vec3& f=L.from; f=L.eye; }
+            out->offset.Subtract(L.from,model->world.pos);
+            L.secondary=L.primary;
             out->fallback=true;
-            if (d1<1.0f) out->close=true; else out->close=false;
+            if (L.d1<1.0f) out->close=true; else out->close=false;
         } else out->close=false;
 
-        Vec3 spread=dir;
-        float scale=actor->Scalar(key);
-        struct Span { Vec2 min,max; Span() : min(0,0),max(0,0) {} } span;
-        Vec2& min=span.min; Vec2& max=span.max;
+        L.spread=L.dir;
+        L.scale=actor->Scalar(key);
+        L.smin.x=0; L.smin.y=0; L.smax.x=0; L.smax.y=0;
+        Vec2& min=L.smin; Vec2& max=L.smax;
         GetSpread(min,max);
-        min.Scale(scale); max.Scale(scale);
-        ApplySpread(min,max,spread);
+        min.Scale(L.scale); max.Scale(L.scale);
+        ApplySpread(min,max,L.spread);
         out->part=0xff;
-        Settings* cfg=settingsPtr;
+        Settings* cfg=L.settingsPtr;
         if (cfg->detailed) {
-            if (secondary) out->id = secondary->id; else out->id=0;
+            if (L.secondary) out->id = L.secondary->id; else out->id=0;
             if (!cfg->assisted) {
                 float f=factor;
-                Vec2 a,b;
-                a.x=cfg->x0*f*scale; a.y=cfg->y0*f*scale;
-                b.x=cfg->x1*f*scale; b.y=cfg->y1*f*scale;
-                ApplySpread(a,b,spread);
-                dir=spread;
+                L.a.x=cfg->x0*f*L.scale; L.a.y=cfg->y0*f*L.scale;
+                L.b.x=cfg->x1*f*L.scale; L.b.y=cfg->y1*f*L.scale;
+                ApplySpread(L.a,L.b,L.spread);
+                L.dir=L.spread;
             }
-            Entity* candidate=0;
-            int kind=3;
+            L.candidate=0;
+            L.kind=3;
             unsigned char part;
-            Vec3 pos;
             {
                 Guard guard;
-                Raycast(from,dir,id,&pos,&candidate,2,Range().Max(),&kind,&part);
+                Init(); L.r1 = range;
+                Raycast(L.from,L.dir,L.id,&L.pos,&L.candidate,2,L.r1.Max(),&L.kind,&part);
             }
-            out->point=pos;
-            Entity* hit=candidate;
-            out->id=hit ? hit->id : 0;
-            out->kind=kind;
-            out->part=part;
-            cfg=settingsPtr;
+            Entity* hit=Tn(L.candidate);
+            out->point=L.pos;
+            if (hit) out->id=hit->id; else out->id=0;
+            out->kind=Tn(L.kind);
+            { unsigned char& q2=out->part; q2=part; }
+            cfg=L.settingsPtr;
             if (cfg->assisted && cfg->tolerance!=0.0f && actor->Active()) {
-                Entity* target=actor->target.Get();
-                // Only one retry is possible. The next pass either uses the hit or exits.
+                L.target=actor->target.Get();
                 if (!retry) {
                     if (hit) goto attach;
-                    if (!target || !target->type->IsA(g_bipedClass) || !actor->assist) break;
+                    if (!L.target || !L.target->type->IsA(g_bipedClass) || !actor->assist) break;
                     {
-                        void* data=target->data.Get();
-                        Instance* object=target->model.Get();
+                        Entity* tg=*(Entity* volatile*)&L.target;
+                        L.data=tg->data.Get();
+                        Instance* object=tg->model.Get();
                         object->flags |= 2;
                         object->Update(-1);
-                        Vec3 center=object->world.pos, lo,hi;
-                        float radius;
-                        target->Bounds(data,lo,hi,radius);
-                        Vec3 onTarget,onRay;
-                        ClosestPointOnRay(eye,aim,center,hi,lo,radius,onTarget,onRay);
-                        Vec3 delta=onRay-eye;
-                        if (delta.LengthSquared()>g_epsilon) aim=delta.Normalized();
+                        L.center=object->world.pos;
+                        L.target->Bounds(L.data,L.lo,L.hi,L.radius);
+                        Vec3 onTarget;
+                        ClosestPointOnRay(L.eye,L.aim,L.center,L.hi,L.lo,L.radius,onTarget,L.onRay);
+                        L.delta.Subtract(L.onRay,L.eye);
+                        if (L.delta.LengthSquared()>g_epsilon) { L.aim=L.delta; L.aim.Normalize(); }
+                        model=L.model;
                         retry=true;
                         continue;
                     }
@@ -267,29 +299,32 @@ bool Query::Calc_LargeFloatPipeline(Result* out) {
             }
             if (hit) {
             attach:
-                // Store the point in the local frame of the part or the whole model.
                 if (hit->type->IsA(g_bipedClass) && out->part!=0xff) {
-                    Instance* inst=hit->model.Get();
+                    L.model=hit->model.Get();
                     int index=hit->parts.Lookup()->indices[out->part];
-                    inst->bones[index].ToLocal(out->point,pos);
-                } else if (!hit->type->IsA(g_entityClass) || !hit->CanAttach()) {
+                    L.model->bones[index].ToLocal(out->point,L.pos);
+                } else if (!hit->type->IsA(g_entityClass)) {
+                    out->id=0;
+                    out->part=0xff;
+                } else if (!hit->CanAttach()) {
                     out->id=0;
                     out->part=0xff;
                 } else {
-                    hit->model.Get()->world.ToLocal(out->point,pos);
+                    hit->model.Get()->world.ToLocal(out->point,L.pos);
                 }
             }
         } else {
             out->id=0;
             Guard guard;
-            float r=Range().Max();
-            Vec3 to(from.x+spread.x*r,from.y+spread.y*r,from.z+spread.z*r);
+            Init(); L.r2 = range;
+            float r=L.r2.Max();
+            L.to.x=L.from.x+L.spread.x*r; L.to.y=L.from.y+L.spread.y*r; L.to.z=L.from.z+L.spread.z*r;
             Float4 start,end;
-            Struct_CopyWithZeroTail(&start,&from);
-            Struct_CopyWithZeroTail(&end,&to);
-            RayCaster rc(2,id,start,end);
-            g_world->CastRay(&rc);
             Vec3* p=&out->point;
+            Struct_CopyWithZeroTail(&start,&L.from);
+            Struct_CopyWithZeroTail(&end,&L.to);
+            RayCaster rc(2,L.id,start,end);
+            g_world->CastRay(&rc);
             if (p) rc.GetPoint(p);
         }
         break;
