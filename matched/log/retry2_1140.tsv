@@ -1,0 +1,3 @@
+00b9212c	100.0	120	3	/O1 /Gy /Oi	improved from 44.4%: thiscall member passing ecx through to Append(s, wcslen(s)) under /Oi; MATCH
+00ba3204	100.0	90	2	/O1 /Gy	improved from 61.1%: n = J_(nx) at loop tail (sink); MATCH
+00bb1d11	100.0	30	1	/O1 /Gy /Oi	unchanged: already MATCH (static noinline register-arg helper); added STATUS line

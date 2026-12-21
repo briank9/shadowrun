@@ -1,15 +1,12 @@
-// STATUS: 45.9%
-// FLAGS: /O2 /Gy /MD
-void __stdcall Str_AppendWide(short* s, int len);
+// STATUS: MATCH
+// FLAGS: /O1 /Gy /Oi
+#include <string.h>
+struct XuiString {
+    void Append(const wchar_t* s, size_t len);
+    void AppendWide(const wchar_t* s);
+};
 
 // FUNCTION: 00b9212c
-void __stdcall Xui_AppendWideString(short* s) {
-    short* e = s + 1;
-    short* p = s;
-    short c;
-    do {
-        c = *p;
-        p = p + 1;
-    } while (c != 0);
-    Str_AppendWide(*(short* volatile*)&s, (int)(p - e) >> 1);
+void XuiString::AppendWide(const wchar_t* s) {
+    Append(s, wcslen(s));
 }

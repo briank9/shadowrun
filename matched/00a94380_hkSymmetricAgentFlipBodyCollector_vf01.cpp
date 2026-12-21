@@ -1,20 +1,39 @@
-// STATUS: PARTIAL
-struct Collector_a94380 {
-    unsigned char m_flag;
-    virtual void pad0();
-    virtual void vf01(int a, int b);
+// STATUS: MATCH
+class hkBool
+{
+public:
+    inline hkBool() {}
+    inline hkBool(bool b) { m_bool = static_cast<char>(b); }
+    inline operator bool() const { return m_bool != 0; }
+    inline hkBool& operator=(bool e) { m_bool = static_cast<char>(e); return *this; }
+private:
+    char m_bool;
 };
-struct hkSymmetricAgentFlipBodyCollector {
-    char pad[4];
-    unsigned char m_flag;
-    char pad2[3];
-    Collector_a94380* m_child;
-    void vf01(int a, int b);
+
+class hkCdBody;
+
+class hkCdBodyPairCollector
+{
+public:
+    inline hkCdBodyPairCollector() { m_earlyOut = false; }
+    inline virtual ~hkCdBodyPairCollector() {}
+    virtual void addCdBodyPair(const hkCdBody& bodyA, const hkCdBody& bodyB) = 0;
+    inline hkBool getEarlyOut() const { return m_earlyOut; }
+protected:
+    hkBool m_earlyOut;
+};
+
+class hkSymmetricAgentFlipBodyCollector : public hkCdBodyPairCollector
+{
+public:
+    hkCdBodyPairCollector& m_collector;
+    hkSymmetricAgentFlipBodyCollector(hkCdBodyPairCollector& c) : m_collector(c) {}
+    virtual void addCdBodyPair(const hkCdBody& bodyA, const hkCdBody& bodyB);
 };
 
 // FUNCTION: 00a94380
-void hkSymmetricAgentFlipBodyCollector::vf01(int a, int b)
+void hkSymmetricAgentFlipBodyCollector::addCdBodyPair(const hkCdBody& bodyA, const hkCdBody& bodyB)
 {
-    m_child->vf01(b, a);
-    m_flag = m_child->m_flag;
+    m_collector.addCdBodyPair(bodyB, bodyA);
+    m_earlyOut = m_collector.getEarlyOut();
 }

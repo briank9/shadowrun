@@ -1,5 +1,6 @@
-// STATUS: 61.1% original keeps this in edi and next in ebx (3 pushes); ours swaps them
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
+template<class T> inline T J_(T x){ return x ? x : x; }
 struct Node {
     char pad_0[0xc];
     unsigned char flag;
@@ -21,6 +22,6 @@ void List::RefreshMutualFlags() {
     do {
         Node* nx = n->next;
         n->flag = IsMutualSegmentMatch(n->seg, nx);
-        n = nx;
+        n = J_(nx);
     } while (n != head);
 }

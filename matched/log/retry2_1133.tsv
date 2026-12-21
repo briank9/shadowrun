@@ -1,0 +1,2 @@
+005fbfa0	100.0	300	2	default	improved from 22.9%: MATCH as std::vector<AIMap_PositionInfo>::resize(n) { resize(n, T()); }
+00667d20	100.0	400	8	default	improved from 51.4%: MATCH; {0,0x80000000} as inline by-value struct copy + _ReadWriteBarrier after pointer store

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O1 /Gy /Oi
 #include <string.h>
 void __stdcall FUN_00bb3e7b(void* p);

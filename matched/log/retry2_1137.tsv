@@ -1,0 +1,2 @@
+005910c0	100.0	300	4	default	improved from 16.7%: returns *this (vector<bool> _Vb_reference::operator= shape, inline Getptr/Mask helpers)
+00670d90	100.0	200	2	default	improved from 37.5%: load tail first, if (h >= t) arm first with explicit return 1/0
