@@ -1,0 +1,2 @@
+0066a3f0	100.0	240	2	default	improved from 72.7%: callee 0x66a300 declared as a __thiscall member on this (ecx stays live), like sister 0066a3d0
+00bdb4c0	100.0	420	8	/O2 /Gy /MD	improved from 28.1%: vf03 is write(buf, n) returning n (eax live puts m_eofOffset in esi); /O2 not /O1; max2 by value

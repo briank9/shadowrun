@@ -1,4 +1,4 @@
-// STATUS: 77.8% (return i inside loop, return -1 after; Havok flags)
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 struct ByteArr {
     unsigned char* data;
@@ -7,7 +7,8 @@ struct ByteArr {
 };
 // FUNCTION: 00acbdd0
 int ByteArr::FindLast(int c) {
-    for (int i = count - 1; i >= 0; --i)
+    int i = count;
+    while (--i >= 0)
         if (data[i] == c) return i;
-    return -1;
+    return i;
 }

@@ -1,0 +1,2 @@
+00ad30e0	100.0	80	7	default	improved from 35.5%: MATCH; b = Tn(v*2) declared before a = v*48, store order f4,f8,fc
+00b1d720	100.0	60	3	/O2 /Gy	improved from 44.1%: MATCH; Sub* s = &obj->s (+0xb0) local, call f(&s->x (+0x40), v, s)

@@ -1,0 +1,3 @@
+008e7010	100.0	240	2	default	improved from 87.9%: MATCH with inline template Sw(T& a, T& b) for both field swaps
+00989b50	6.9	60	0	/O1 /Gy	unchanged: CRT llshr.asm hand-written helper (shrd, edx:eax/cl register ABI), not compiler output
+0099a1f0	100.0	300	2	/O2 /Gy	improved from 60.6%: MATCH with FLAGS /O2 /Gy and _ReadWriteBarrier() at the top of the derived dtor body (keeps vtable store first)
