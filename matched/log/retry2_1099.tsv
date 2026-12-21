@@ -1,0 +1,2 @@
+00bcf710	100.0	240	3	default	improved from 0.0%: MATCH, static noinline register-ABI callee (ecx data, eax channel, xmm0 value) with same-file caller
+00bcf730	100.0	60	1	default	improved from 0.0%: MATCH, static noinline register-ABI getter (ecx data, eax channel, xmm0 return) with same-file caller

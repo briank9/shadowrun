@@ -1,18 +1,21 @@
-// STATUS: 39.1% the this-pointer copy (mov eax,ecx; add ecx,[eax]) and the lea form for idx*12 differ; original loads idx first and imul eax,eax,12
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
-struct Elem {
-    int a;
-    int b;
-    int c;
-    void Destroy(int x);
+// XUI array of WideString (12 bytes): SetAt(idx, s) -> m_data[idx].assign(s).
+// Binding the element to a reference first makes cl load idx before the push (direct base[idx].assign scored 39%).
+struct WideString {
+    wchar_t* data;
+    unsigned capacity;
+    unsigned length;
+    int assign(const wchar_t* source);
 };
-struct Pool {
-    Elem* base;
-    void FUN_00b8fd42(int idx, int arg);
+struct WideStringArray {
+    WideString* data;
+    int SetAt(int idx, const wchar_t* s);
 };
 
 // FUNCTION: 00b8fd42
-void Pool::FUN_00b8fd42(int idx, int arg)
+int WideStringArray::SetAt(int idx, const wchar_t* s)
 {
-    base[idx].Destroy(arg);
+    WideString& w = data[idx];
+    return w.assign(s);
 }

@@ -1,4 +1,4 @@
-// STATUS: 90.9% virtual tail call: original loads the second vtable slot into edx, ours into eax
+// STATUS: MATCH (forwarding tail call: int return + one stack arg gives the edx jmp)
 struct Obj;
 struct Obj {
     virtual void d0();
@@ -47,12 +47,12 @@ struct Obj {
     virtual void d43();
     virtual void d44();
     virtual void d45();
-    virtual int Tail();
-    int FUN_00529400();
+    virtual int Tail(int);
+    int FUN_00529400(int a);
 };
 
 // FUNCTION: 00529400
-int Obj::FUN_00529400()
+int Obj::FUN_00529400(int a)
 {
-    return Get()->Tail();
+    return Get()->Tail(a);
 }
