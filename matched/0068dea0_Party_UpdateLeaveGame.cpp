@@ -1,4 +1,5 @@
-// STATUS: 82.3%
+// STATUS: 98.9% user arg (+0x1340) loaded one slot early into eax (orig ecx after the flags push)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct LogObj {
     char pad[9];
     char f9, fa, fb;
@@ -100,14 +101,16 @@ struct Party {
 // FUNCTION: 0068dea0
 void Party::UpdateLeaveGame()
 {
-    last = current;
+    bool c = current;
+    last = c;
     Update(state);
 }
 
 __forceinline void Party::Update(SharedState& s)
 {
     int firstMessage, secondMessage, type;
-    if (!s.inGame) {
+    bool ig = s.inGame;
+    if (!ig) {
         if (g_netState == 7) {
             if (g_netBusy) return;
             GET_PARTY_LOG();
@@ -143,14 +146,14 @@ __forceinline void Party::Update(SharedState& s)
             if (log->EnabledInline())
                 Log_PrintFormatted(log, "Joining game at %s, key %s, because party state says that we should join",
                                    s.address.Name(), s.key.Name());
-            g_network->NetworkInit(client, &type, &s.game, user, &s.address, &s.key, 1, &extra, s.flags);
             type = 1;
-            status = 4;
+            g_network->NetworkInit(client, &type, &s.game, J_(user), &s.address, &s.key, 1, &extra, s.flags);
             joining = true;
             flag14ae = true;
             flag1548 = true;
-            result = 0x80000000;
             flag1508 = false;
+            status = 4;
+            result = 0x80000000;
             flag14c4 = false;
             flag1578 = false;
         }
