@@ -2483,3 +2483,25 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   OPEN (7 functions at 97.6-98.7%: 0098e990 0098e9f0 0098eb20 0098ed30 0098e790 0098ed90 0098e850, also 0098e7f0 0098edf0): the `mov [esi+0xc]`
   load after Advance gets eax in ours, edx in the original; ~400 variants failed (ref subsets, sz position, volatile, Advance return types,
   inline helpers, dtor tail, by-value reserve). `__declspec(noalias)`/`__restrict` do not compile under cl 13.10.
+- TAIL PLACEMENT (00423760 41.2% -> MATCH): with `if (c) a(); else b(); x = 0;` (a statement after the if/else) cl merges the source tails EARLY
+  into one block placed after the LAST predecessor; single tail, duplicated tail with return, goto tail: all byte-identical. For an original that
+  puts the shared tail right after copy A (copy B jumps back into it, and B's small vcall block is duplicated per path) write the tail TEXTUALLY
+  in each arm of the outer if/else AND split the trailing store into the inner arms (`if (c) {a(); x=0;} else {b(); x=0;}`) - both are required.
+  "Duplicated vcall in the wrong copy" is a symptom of tail position (jump-to-jump removal), do not fight it directly. No effect: /GS-, /Ob2,
+  /Oi /Ot, LTCG, swapping if/else (15%), goto.
+- UNROTATED LOOPS AGAIN: `cmp eax,0x80; jae exit; body; jmp top` that every for/while rotates = the hkBool done-flag loop from "UNROTATED TOP-TEST
+  LOOPS" (0067b740 15.7% and 00660bd0 21.4% -> MATCH first try; 00660bd0 also needed /O2 /Gy, `add r,1` not `inc` = /O2). Grep INSTRUCTIONS for
+  "UNROTATED" whenever a loop test sits at the top.
+- Inline variable-size memset `mov bl,al; mov bh,bl; shl eax,16; mov ax,bx; rep stosd; and ecx,3; rep stosb` = cl 13.10 (`// COMPILER: 1310`)
+  with the memset intrinsic (/O2 /Oi); VS2005 never inlines a variable-size memset. `mov al,[arg]` without movzx = fill value is int (0098af20 MATCH).
+- 00878e90 (9.6% -> 97.9%, 1.4 KB): also `mov reg,[s]; add reg,0x18` (slot address computed before a nested arg call) where the original keeps the
+  vptr = the receiver is NOT a named local: `(new Sub(..))->Launch(t, a, b)` with a `__forceinline` member doing the steps. align(8) handle entry
+  fixed slots here too.
+- CSE DUP works outside serializers: element bound twice when one dup is read and the other's address is passed (00781d90 96.7 -> 97.9%); inline
+  helper taking the element twice (00573820 91.2% -> MATCH).
+- Havok: both scalar args loaded+stored before first use = by-value hkSimdReal STRUCT args of a forceinline helper (00c1ee80 -> 99.0%); hand-
+  expanded applyPointImpulse -> real `m_linearVelocity.addMul4(getMassInv(), imp)` + one vector*vector addMul4 (00ab1e70 -> MATCH).
+- Byte-op BOOL predicate with `mov eax,1`/`xor eax,eax` = int return of one expression copied from the matched twin (00453b60 -> MATCH); twin copies
+  can be right except a field offset (00453a70/00453cd0: +0x8 not +0x128 -> MATCH). Second sign mask in byte regs needs its OWN 16-bit local for
+  the masked value (00afe730 -> MATCH). Volatile log cache also fixed 007c95c0 (-> MATCH), 00695a60 (frame), but overshoots when only some
+  expansions are unmerged (008d1820).
