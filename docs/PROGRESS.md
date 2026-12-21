@@ -70,7 +70,7 @@ _As of 2026-12-21 23:16 UTC (updated with every claim, renew and batch commit; a
 |---|---|---:|
 | briank10 | 3: retry2_950, retry2_951, retry2_952 | 4,545 |
 | Bryman360 | 5: retry2_2953, retry2_2954, retry2_2972, retry2_2998, retry2_3004 | 230 |
-| Steve | 21: hard_001, hard_002, hard_003, hard_008, retry2_1045, retry2_1052, retry2_1053, retry2_1054, retry2_1055, retry2_143, retry2_144, retry2_145 ... | 136 |
+| Steve | 29: hard_001, hard_002, hard_003, hard_008, retry2_1045, retry2_1052, retry2_1053, retry2_1054, retry2_1055, retry2_143, retry2_144, retry2_145 ... | 136 |
 | FiveDollarBagel | - | 65 |
 | BumJamas2 | - | 25 |
 | briank9 | 8: hard_055, hard_068, hard_078, hard_081, hard_482, hard_514, hard_516, retry2_3085 | 0 |
