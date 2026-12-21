@@ -1,420 +1,399 @@
-// FUNCTION: 0x00aeb6e0
+// STATUS: 99.8% MOPP frustum decoder (twin 00aea4c0 body); left: movzx ecx/edx swap in two 0x29 24-bit decodes, one x87 fld/fmul operand order in test 2; J_/pin knobs
 // FLAGS: /O2 /Gy /GS-
-// STATUS: 5.2% MOPP frustum-culled opcode decoder (5108/5304 bytes; shared 0x26..0x2b bounds check tail)
-
-typedef unsigned char uint8;
-typedef unsigned int uint32;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+typedef unsigned char hkUint8;
+typedef unsigned int hkUint32;
 
 struct hkErrStream {
-    char pad[16];
-    hkErrStream(void* buf, int size);
+    int fields[3];
+    hkErrStream(char* buffer, int capacity);
     ~hkErrStream();
-    void printf(const char* fmt, ...);
+    hkErrStream& operator<<(const char* text);
 };
-
 struct hkError {
-    void* vtbl;
-    virtual void dtor();
-    virtual void dummy();
-    virtual int message(int level, uint32 id, const char* msg, const char* file, int line);
+    virtual void v0();
+    virtual void v1();
+    virtual int message(int level, unsigned id, const char* text, const char* file, int line);
 };
-
 extern hkError* g_hkError;
-extern "C" void Buffer_GrowDoubleCopy(void* arr, int elemSize);
-
-static const char* kUnknownOpMsg = "Unknown MOPP opcode";
-static const char* kFileName = "e.cpp";
-
-struct __declspec(align(16)) Vec4 {
-    float x, y, z, w;
-};
-
-struct __declspec(align(16)) Aabb {
-    Vec4 min;
-    Vec4 max;
-};
-
-struct __declspec(align(16)) Mat4 {
-    Vec4 col0;
-    Vec4 col1;
-    Vec4 col2;
-    Vec4 col3;
-};
+extern const char g_moppUnknownOpcode[];
+extern const char g_moppFile[];
 
 struct KeyArray {
-    int* data;
-    int size;
-    int capacityAndFlags;
+    int* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+extern "C" void Buffer_GrowDoubleCopy(void* arr, int elemSize);
+
+struct __declspec(align(16)) hkVector4 {
+    float m_quad[4];
+    __forceinline float& operator()(int i) { return m_quad[i]; }
+    __forceinline const float& operator()(int i) const { return m_quad[i]; }
+    __forceinline void operator=(const hkVector4& v) { { float& q = m_quad[0]; q = v.m_quad[0]; } m_quad[1] = v.m_quad[1]; m_quad[2] = v.m_quad[2]; m_quad[3] = v.m_quad[3]; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { m_quad[0] = a.m_quad[0] + b.m_quad[0]; m_quad[1] = a.m_quad[1] + b.m_quad[1]; m_quad[2] = a.m_quad[2] + b.m_quad[2]; m_quad[3] = a.m_quad[3] + b.m_quad[3]; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { m_quad[0] = a.m_quad[0] - b.m_quad[0]; J_(m_quad)[1] = a.m_quad[1] - b.m_quad[1]; m_quad[2] = a.m_quad[2] - b.m_quad[2]; m_quad[3] = a.m_quad[3] - b.m_quad[3]; }
+    void setMul3(const struct hkMatrix3& r, const hkVector4& v);
+};
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
 };
 
-struct MoppState {
-    uint32 base;
-    uint32 data;
-    int x;
-    int y;
-    int z;
-    int shift;
+struct hkMatrix4 {
+    hkVector4 m_col0, m_col1, m_col2, m_col3;
+    __forceinline const float& operator()(int r, int c) const { return (&m_col0)[c](r); }
+    __forceinline void transformPosition(const hkVector4& v, hkVector4& out) const
+    {
+        float v0 = v(0);
+        float v1 = v(1);
+        float v2 = v(2);
+        out(0) = (*this)(0,0)*v0 + (*this)(0,1)*v1 + (*this)(0,2)*v2 + (*this)(0,3);
+        out(1) = (*this)(1,0)*v0 + (*this)(1,1)*v1 + (*this)(1,2)*v2 + (*this)(1,3);
+        out(2) = (*this)(2,0)*v0 + (*this)(2,1)*v1 + (*this)(2,2)*v2 + (*this)(2,3);
+        out(3) = (*this)(3,0)*v0 + (*this)(3,1)*v1 + (*this)(3,2)*v2 + (*this)(3,3);
+    }
 };
 
-struct MoppQuery {
-    char pad00[0x10];
-    int m_numBlocks;          // 0x10 (this + 0x30)
-    char pad14[0x0c];
-    Mat4 m_centerMats[8];     // 0x20 (this + 0x40), stride 0x40
-    char pad220[0x20];
-    Mat4 m_extentMats[8];     // 0x240 (this + 0x260), stride 0x40
-
-    void interpretCommands(const MoppState* state, const uint8* code);
-    void executeCommands(const MoppState* state, const uint8* code);
+struct hkAabb {
+    hkVector4 m_min;
+    hkVector4 m_max;
+    __forceinline void operator=(const hkAabb& o) { m_min = o.m_min; m_max = o.m_max; }
 };
 
-struct MoppFrustumDecoder {
-    KeyArray* m_keys;         // 0x00
-    char pad04[0x0c];
-    float m_scale;            // 0x10
-    char pad14[0x0c];
-    MoppQuery m_query;        // 0x20
+struct hkVector4Comparison {
+    unsigned int m_mask;
+    __forceinline void setAnd(const hkVector4Comparison& a, const hkVector4Comparison& b) { m_mask = a.m_mask & b.m_mask; }
+    __forceinline bool allAreSet() const { return m_mask == 0xf; }
+};
+__forceinline hkVector4Comparison LessZeroMask(const hkVector4& v)
+{
+    hkVector4Comparison c;
+    float x = v(0); float y = v(1); float z = v(2); float w = v(3);
+    { unsigned int& q = c.m_mask; q = J_((x < 0) ? 8 : 0) | ((y < 0) ? 4 : 0) | ((z < 0) ? 2 : 0) | J_((w < 0) ? 1 : 0); }
+    return c;
+}
+__forceinline hkVector4Comparison LessZeroMaskR(const hkVector4& v)
+{
+    hkVector4Comparison c;
+    float x = v(0); float y = v(1); float z = v(2); float w = v(3);
+    c.m_mask = J_(J_(((x < 0) ? 8 : 0))) | ((y < 0) ? 4 : 0) | ((z < 0) ? 2 : 0) | ((w < 0) ? 1 : 0);
+    return c;
+}
 
-    int testAabb(const Aabb& aabb, const MoppState* state, const uint8* code);
-    void decode(const MoppState* state, const uint8* code, Aabb* aabb);
+struct Offsets {
+    hkUint32 m_primitiveOffset;
+    hkUint32 m_properties[1];
+    int m_offset[3];
+    int m_shift;
 };
 
-__forceinline int testPlanes(const MoppQuery* q, const Aabb& aabb) {
-    float sumX = aabb.max.x + aabb.min.x;
-    float sumY = aabb.max.y + aabb.min.y;
-    float sumZ = aabb.max.z + aabb.min.z;
-    float extX = aabb.max.x - aabb.min.x;
-    float extY = aabb.max.y - aabb.min.y;
-    float extZ = aabb.max.z - aabb.min.z;
+struct Culler {
+    char pad_0[0x10];
+    int m_count;
+    char pad_14[0xc];
+    hkMatrix4 m_a[8];
+    hkMatrix4 m_b[8];
 
-    int allInside = 0xf;
-    int count = q->m_numBlocks;
-    const Mat4* cm = q->m_centerMats;
-    const Mat4* em = q->m_extentMats;
+    void query(const Offsets* s, const hkUint8* code);
+    void query2(const Offsets* s, const hkUint8* code);
 
-    for (int i = count - 1; i >= 0; --i, ++cm, ++em) {
-        Vec4 e;
-        e.x = em->col2.x * extZ + em->col1.x * extY + em->col0.x * extX + em->col3.x;
-        e.y = em->col2.y * extZ + em->col1.y * extY + em->col0.y * extX + em->col3.y;
-        e.z = em->col2.z * extZ + em->col1.z * extY + em->col0.z * extX + em->col3.z;
-        e.w = em->col2.w * extZ + em->col1.w * extY + em->col0.w * extX + em->col3.w;
+    __forceinline int test(const hkAabb& aabb, const Offsets* s, const hkUint8* code)
+    {
+        hkVector4Comparison mask;
+        mask.m_mask = 0xf;
+        const hkMatrix4* pa = m_a;
+        int i = m_count - 1;
+        hkVector4 c;
+        c.setAdd4(aabb.m_min, aabb.m_max);
+        hkVector4 e;
+        e.setSub4(aabb.m_max, aabb.m_min);
+        if (i >= 0) {
+            do {
+                hkVector4 r;
+                (pa + 8)->transformPosition(e, r);
+                hkVector4 sv;
+                pa->transformPosition(c, sv);
+                hkVector4 d;
+                d.setSub4(sv, r);
+                hkVector4 t;
+                t.setAdd4(r, sv);
+                if (LessZeroMask(d).allAreSet())
+                    mask.setAnd(mask, LessZeroMask(t));
+                else
+                    return 0;
+                pa++;
+            } while (--i >= 0);
+        }
+        if (mask.allAreSet()) {
+            query(s, code);
+            query2(s, code);
+            return 1;
+        }
+        return 2;
+    }
+    __forceinline int testR(const hkAabb& aabb, const Offsets* s, const hkUint8* code)
+    {
+        hkVector4Comparison mask;
+        mask.m_mask = 0xf;
+        const hkMatrix4* pa = m_a;
+        int i = m_count - 1;
+        hkVector4 c;
+        c.setAdd4(aabb.m_min, aabb.m_max);
+        hkVector4 e;
+        e.setSub4(aabb.m_max, aabb.m_min);
+        if (i >= 0) {
+            do {
+                hkVector4 r;
+                (pa + 8)->transformPosition(e, r);
+                hkVector4 sv;
+                pa->transformPosition(c, sv);
+                hkVector4 d;
+                d.setSub4(sv, r);
+                hkVector4 t;
+                t.setAdd4(r, sv);
+                if (LessZeroMaskR(d).allAreSet())
+                    mask.setAnd(mask, LessZeroMaskR(t));
+                else
+                    return 0;
+                pa++;
+            } while (--i >= 0);
+        }
+        if (mask.allAreSet()) {
+            query(s, code);
+            query2(s, code);
+            return 1;
+        }
+        return 2;
+    }
+};
 
-        Vec4 c;
-        c.x = cm->col2.x * sumZ + cm->col1.x * sumY + cm->col0.x * sumX + cm->col3.x;
-        c.y = cm->col2.y * sumZ + cm->col1.y * sumY + cm->col0.y * sumX + cm->col3.y;
-        c.z = cm->col2.z * sumZ + cm->col1.z * sumY + cm->col0.z * sumX + cm->col3.z;
-        c.w = cm->col2.w * sumZ + cm->col1.w * sumY + cm->col0.w * sumX + cm->col3.w;
+struct MoppVm {
+    KeyArray* m_keys;
+    char pad_04[0xc];
+    float m_scale;
+    char pad_14[0xc];
+    Culler m_culler;
 
-        Vec4 dmin;
-        dmin.x = c.x - e.x;
-        dmin.y = c.y - e.y;
-        dmin.z = c.z - e.z;
-        dmin.w = c.w - e.w;
+    void queryRecurse(const Offsets* offsets, const hkUint8* code, hkAabb* aabb);
+};
 
-        Vec4 dmax;
-        dmax.x = c.x + e.x;
-        dmax.y = c.y + e.y;
-        dmax.z = c.z + e.z;
-        dmax.w = c.w + e.w;
-
-        int maskMin =
-            ((0.0f <= dmin.x) ? 0 : 8) |
-            ((0.0f <= dmin.y) ? 0 : 4) |
-            ((0.0f <= dmin.z) ? 0 : 2) |
-            ((0.0f <= dmin.w) ? 0 : 1);
-        if (maskMin != 0xf) {
-            return 0;
+// FUNCTION: 00aeb6e0
+void MoppVm::queryRecurse(const Offsets* offsets, const hkUint8* code, hkAabb* aabb0)
+{
+    hkAabb* aabb = aabb0;
+    Offsets local;
+    hkAabb right;
+    for (;;) {
+        unsigned int op = *code;
+        unsigned int key;
+        unsigned int propNum;
+        unsigned int prop;
+        unsigned int leftOff;
+        unsigned int rightOff;
+        switch (op) {
+        case 0x13: case 0x14: case 0x15: case 0x16: case 0x17:
+        case 0x18: case 0x19: case 0x1a: case 0x1b: case 0x1c: {
+            unsigned int skip = code[3];
+            right = *aabb;
+            code += 4;
+            queryRecurse(offsets, code, &right);
+            code += skip;
+            continue;
+        }
+        case 0x10: case 0x11: case 0x12: {
+            right = *aabb;
+            int ax = op - 0x10;
+            unsigned int hi = code[2];
+            aabb->m_max(ax) = (float)(int)((code[1] << offsets->m_shift) + offsets->m_offset[ax]) * m_scale;
+            right.m_min(ax) = (float)(int)((hi << offsets->m_shift) + offsets->m_offset[ax]) * m_scale;
+            rightOff = code[3];
+            leftOff = 0;
+            code += 4;
+            goto split;
+        }
+        case 0x20: case 0x21: case 0x22: {
+            right = *aabb;
+            int ax = op - 0x20;
+            unsigned int v1 = code[1] + 1;
+            right.m_min(ax) = (float)(int)((code[1] << offsets->m_shift) + offsets->m_offset[ax]) * m_scale;
+            aabb->m_max(ax) = (float)(int)((v1 << offsets->m_shift) + offsets->m_offset[ax]) * m_scale;
+            rightOff = code[2];
+            leftOff = 0;
+            code += 3;
+            goto split;
+        }
+        case 0x23: case 0x24: case 0x25: {
+            right = *aabb;
+            int ax = op - 0x23;
+            unsigned int hi = code[2];
+            aabb->m_max(ax) = (float)(int)((code[1] << offsets->m_shift) + offsets->m_offset[ax]) * m_scale;
+            right.m_min(ax) = (float)(int)((hi << offsets->m_shift) + offsets->m_offset[ax]) * m_scale;
+            leftOff = (code[3] << 8) + code[4];
+            rightOff = (code[5] << 8) + code[6];
+            code += 7;
+        }
+        split:
+        {
+        // split node: apply following bound commands to both children
+        for (;;) {
+            int c = code[leftOff];
+            if (c < 0x26 || c > 0x2b) break;
+            if (c >= 0x29) {
+                aabb->m_min(c - 0x29) = (float)(int)((((code[leftOff + 1] << 8) + code[leftOff + 2]) << 8) + code[leftOff + 3]) * m_scale;
+                aabb->m_max(c - 0x29) = (float)(int)((((code[leftOff + 4] << 8) + code[leftOff + 5]) << 8) + code[leftOff + 6]) * m_scale;
+                leftOff += 7;
+            } else {
+                aabb->m_min(c - 0x26) = (float)(int)((code[leftOff + 1] << offsets->m_shift) + offsets->m_offset[c - 0x26]) * m_scale;
+                aabb->m_max(c - 0x26) = (float)(int)((code[leftOff + 2] << offsets->m_shift) + offsets->m_offset[c - 0x26]) * m_scale;
+                leftOff += 3;
+            }
+        }
+        for (;;) {
+            int c = code[rightOff];
+            if (c < 0x26 || c > 0x2b) break;
+            if (c >= 0x29) {
+                right.m_min(c - 0x29) = (float)(int)((((code[rightOff + 1] << 8) + code[rightOff + 2]) << 8) + code[rightOff + 3]) * m_scale;
+                right.m_max(c - 0x29) = (float)(int)((((code[rightOff + 4] << 8) + code[rightOff + 5]) << 8) + code[rightOff + 6]) * m_scale;
+                rightOff += 7;
+            } else {
+                right.m_min(c - 0x26) = (float)(int)((code[rightOff + 1] << offsets->m_shift) + offsets->m_offset[c - 0x26]) * m_scale;
+                right.m_max(c - 0x26) = (float)(int)((code[rightOff + 2] << offsets->m_shift) + offsets->m_offset[c - 0x26]) * m_scale;
+                rightOff += 3;
+            }
         }
 
-        int maskMax =
-            ((0.0f <= dmax.x) ? 0 : 8) |
-            ((0.0f <= dmax.y) ? 0 : 4) |
-            ((0.0f <= dmax.z) ? 0 : 2) |
-            ((0.0f <= dmax.w) ? 0 : 1);
-        allInside &= maskMax;
-    }
-
-    return (allInside == 0xf) ? 1 : 2;
-}
-
-__forceinline int MoppFrustumDecoder::testAabb(const Aabb& aabb, const MoppState* state, const uint8* code) {
-    int res = testPlanes(&m_query, aabb);
-    if (res == 1) {
-        m_query.interpretCommands(state, code);
-        m_query.executeCommands(state, code);
-    }
-    return res;
-}
-
-void MoppFrustumDecoder::decode(const MoppState* state, const uint8* code, Aabb* aabb) {
-    MoppState local;
-
-    while (true) {
-        uint8 op = *code;
-        uint32 key;
-        Aabb rightBox;
-        const uint8* next;
-        uint32 leftOff;
-        uint32 rightOff;
-
-        switch (op) {
-        case 0:
-            return;
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-            local.x = state->x + (static_cast<int>(code[1]) << state->shift);
-            local.y = state->y + (static_cast<int>(code[2]) << state->shift);
-            local.z = state->z + (static_cast<int>(code[3]) << state->shift);
-            local.shift = state->shift - op;
-            local.data = state->data;
-            local.base = state->base;
-            state = &local;
-            code += 4;
+        int resRight = m_culler.testR(right, offsets, code + rightOff);
+        int resLeft = m_culler.test(*aabb, offsets, code + leftOff);
+        if (resRight != 2) {
+            if (resLeft != 2)
+                return;
+            code += leftOff;
+        } else if (resLeft != 2) {
+            code += rightOff;
+            *aabb = right;
+        } else {
+            queryRecurse(offsets, code + rightOff, &right);
+            code += leftOff;
+        }
+        continue;
+        }
+        case 0x29: case 0x2a: case 0x2b: {
+            int ax = op - 0x29;
+            aabb->m_min(ax) = (float)(int)((((code[1] << 8) + code[2]) << 8) + code[3]) * m_scale;
+            aabb->m_max(ax) = (float)(int)((((code[4] << 8) + code[5]) << 8) + code[6]) * m_scale;
+            code += 7;
+            goto checkBounds;
+        }
+        case 0x26: case 0x27: case 0x28: {
+            int ax = op - 0x26;
+            aabb->m_min(ax) = (float)(int)((code[1] << offsets->m_shift) + offsets->m_offset[ax]) * m_scale;
+            aabb->m_max(ax) = (float)(int)((code[2] << offsets->m_shift) + offsets->m_offset[ax]) * m_scale;
+            code += 3;
+        }
+        checkBounds:
+            if (*code >= 0x26 && *code <= 0x2b)
+                continue;
+            if (m_culler.test(*aabb, offsets, code) != 2)
+                return;
             continue;
         case 5:
             code += code[1] + 2;
             continue;
         case 6:
-            code += (static_cast<uint32>(code[1]) << 8) + code[2] + 3;
+            code += (code[1] << 8) + code[2] + 3;
             continue;
         case 7:
-            code += (((static_cast<uint32>(code[1]) << 8) + code[2]) << 8) + code[3] + 4;
+            code += (((code[1] << 8) + code[2]) << 8) + code[3] + 4;
             continue;
-        case 9:
-            if (state != &local) {
-                local = *state;
-                state = &local;
-            }
-            local.base += code[1];
+        case 1: case 2: case 3: case 4:
+            local.m_offset[0] = (code[1] << offsets->m_shift) + offsets->m_offset[0];
+            J_(local.m_offset)[1] = (code[2] << offsets->m_shift) + offsets->m_offset[1];
+            local.m_offset[2] = (code[3] << offsets->m_shift) + offsets->m_offset[2];
+            local.m_shift = offsets->m_shift - op;
+            local.m_properties[0] = offsets->m_properties[0];
+            local.m_primitiveOffset = offsets->m_primitiveOffset;
+            offsets = &local;
+            code += 4;
+            continue;
+        case 9: {
+            unsigned int v = code[1];
+            if (offsets != &local) { local = *offsets; offsets = &local; }
+            local.m_primitiveOffset += v;
             code += 2;
             continue;
-        case 10:
-            if (state != &local) {
-                local = *state;
-                state = &local;
-            }
-            local.base += (static_cast<uint32>(code[1]) << 8) + code[2];
+        }
+        case 10: {
+            unsigned int v = (code[1] << 8) + code[2];
+            if (offsets != &local) { local = *offsets; offsets = &local; }
+            local.m_primitiveOffset += v;
             code += 3;
             continue;
-        case 11:
-            if (state != &local) {
-                local = *state;
-                state = &local;
-            }
-            local.base = (((((static_cast<uint32>(code[1]) << 8) + code[2]) << 8) + code[3]) << 8) + code[4];
+        }
+        case 11: {
+            unsigned int v = (((((code[1] << 8) + code[2]) << 8) + code[3]) << 8) + code[4];
+            if (offsets != &local) { local = *offsets; offsets = &local; }
+            local.m_primitiveOffset = v;
             code += 5;
             continue;
-        case 0x10:
-        case 0x11:
-        case 0x12: {
-            int axis = op - 0x10;
-            rightBox = *aabb;
-            (&aabb->max.x)[axis] = static_cast<float>((static_cast<int>(code[1]) << state->shift) + (&state->x)[axis]) * m_scale;
-            (&rightBox.min.x)[axis] = static_cast<float>((static_cast<int>(code[2]) << state->shift) + (&state->x)[axis]) * m_scale;
-            leftOff = 0;
-            rightOff = code[3];
-            next = code + 4;
-            break;
         }
-        case 0x13:
-        case 0x14:
-        case 0x15:
-        case 0x16:
-        case 0x17:
-        case 0x18:
-        case 0x19:
-        case 0x1a:
-        case 0x1b:
-        case 0x1c: {
-            uint32 skip = code[3];
-            rightBox = *aabb;
-            decode(state, code + 4, &rightBox);
-            code += 4 + skip;
-            continue;
-        }
-        case 0x20:
-        case 0x21:
-        case 0x22: {
-            int axis = op - 0x20;
-            rightBox = *aabb;
-            int sh = state->shift;
-            int base = (&state->x)[axis];
-            int v = code[1];
-            (&rightBox.min.x)[axis] = static_cast<float>((v << sh) + base) * m_scale;
-            (&aabb->max.x)[axis] = static_cast<float>(((v + 1) << sh) + base) * m_scale;
-            leftOff = 0;
-            rightOff = code[2];
-            next = code + 3;
-            break;
-        }
-        case 0x23:
-        case 0x24:
-        case 0x25: {
-            int axis = op - 0x23;
-            rightBox = *aabb;
-            (&aabb->max.x)[axis] = static_cast<float>((static_cast<int>(code[1]) << state->shift) + (&state->x)[axis]) * m_scale;
-            (&rightBox.min.x)[axis] = static_cast<float>((static_cast<int>(code[2]) << state->shift) + (&state->x)[axis]) * m_scale;
-            leftOff = (static_cast<uint32>(code[3]) << 8) + code[4];
-            rightOff = (static_cast<uint32>(code[5]) << 8) + code[6];
-            next = code + 7;
-            break;
-        }
-        case 0x26:
-        case 0x27:
-        case 0x28: {
-            int axis = op - 0x26;
-            (&aabb->min.x)[axis] = static_cast<float>((static_cast<int>(code[1]) << state->shift) + (&state->x)[axis]) * m_scale;
-            (&aabb->max.x)[axis] = static_cast<float>((static_cast<int>(code[2]) << state->shift) + (&state->x)[axis]) * m_scale;
-            code += 3;
-            goto check_bounds;
-        }
-        case 0x29:
-        case 0x2a:
-        case 0x2b: {
-            int axis = op - 0x29;
-            int v0 = (((static_cast<int>(code[1]) << 8) + code[2]) << 8) + code[3];
-            int v1 = (((static_cast<int>(code[4]) << 8) + code[5]) << 8) + code[6];
-            (&aabb->min.x)[axis] = static_cast<float>(v0) * m_scale;
-            (&aabb->max.x)[axis] = static_cast<float>(v1) * m_scale;
-            code += 7;
-        check_bounds:
-            if (*code >= 0x26 && *code <= 0x2b) {
-                continue;
-            }
-            if (testAabb(*aabb, state, code) != 2) {
-                return;
-            }
-            continue;
-        }
-        case 0x30: case 0x31: case 0x32: case 0x33:
-        case 0x34: case 0x35: case 0x36: case 0x37:
-        case 0x38: case 0x39: case 0x3a: case 0x3b:
-        case 0x3c: case 0x3d: case 0x3e: case 0x3f:
-        case 0x40: case 0x41: case 0x42: case 0x43:
-        case 0x44: case 0x45: case 0x46: case 0x47:
-        case 0x48: case 0x49: case 0x4a: case 0x4b:
-        case 0x4c: case 0x4d: case 0x4e: case 0x4f:
-            key = op - 0x30;
-            goto emit_key;
-        case 0x50:
-            key = code[1];
-            goto emit_key;
-        case 0x51:
-            key = (static_cast<uint32>(code[1]) << 8) + code[2];
-            goto emit_key;
-        case 0x52:
-            key = (((static_cast<uint32>(code[1]) << 8) + code[2]) << 8) + code[3];
-            goto emit_key;
-        case 0x53:
-            key = (((((static_cast<uint32>(code[1]) << 8) + code[2]) << 8) + code[3]) << 8) + code[4];
-            goto emit_key;
-        case 0x60:
-        case 0x61:
-        case 0x62:
-        case 0x63:
-            if (state != &local) {
-                local = *state;
-                state = &local;
-            }
-            local.data = code[1];
+        case 0x60: case 0x61: case 0x62: case 0x63:
+            prop = code[1];
             code += 2;
-            continue;
-        case 0x64:
-        case 0x65:
-        case 0x66:
-        case 0x67:
-            if (state != &local) {
-                local = *state;
-                state = &local;
-            }
-            local.data = (static_cast<uint32>(code[1]) << 8) + code[2];
+            local.m_properties[op - 0x60] = prop;
+            goto setProperty;
+        case 0x64: case 0x65: case 0x66: case 0x67:
+            prop = (code[1] << 8) + code[2];
+            local.m_properties[op - 0x64] = prop;
             code += 3;
-            continue;
-        case 0x68:
-        case 0x69:
-        case 0x6a:
-        case 0x6b:
-            if (state != &local) {
-                local = *state;
-                state = &local;
-            }
-            local.data = (((((static_cast<uint32>(code[1]) << 8) + code[2]) << 8) + code[3]) << 8) + code[4];
+            goto setProperty;
+        case 0x68: case 0x69: case 0x6a: case 0x6b:
+            prop = (((((code[1] << 8) + code[2]) << 8) + code[3]) << 8) + code[4];
+            local.m_properties[op - 0x68] = prop;
             code += 5;
+        setProperty:
+            {
+                hkUint32 p0 = local.m_properties[0];
+                if (offsets != &local) { local = *offsets; offsets = &local; }
+                local.m_properties[0] = p0;
+            }
             continue;
         default: {
-            char errBuf[512];
-            hkErrStream err(errBuf, 0x200);
-            err.printf(kUnknownOpMsg);
-            g_hkError->message(3, 0x1298fedd, errBuf, kFileName, 0x12d);
+            char buf[512];
+            hkErrStream os(buf, 0x200);
+            os << g_moppUnknownOpcode;
+            g_hkError->message(3, 0x1298fedd, buf, g_moppFile, 0x12d);
             continue;
         }
-        }
 
-        // Split node: refine chained 0x26..0x2b bounds for both children
-        while (next[leftOff] >= 0x26 && next[leftOff] <= 0x2b) {
-            uint8 rop = next[leftOff];
-            if (rop < 0x29) {
-                int ax = rop - 0x26;
-                (&aabb->min.x)[ax] = static_cast<float>((static_cast<int>(next[leftOff + 1]) << state->shift) + (&state->x)[ax]) * m_scale;
-                (&aabb->max.x)[ax] = static_cast<float>((static_cast<int>(next[leftOff + 2]) << state->shift) + (&state->x)[ax]) * m_scale;
-                leftOff += 3;
-            } else {
-                int ax = rop - 0x29;
-                int v0 = (((static_cast<int>(next[leftOff + 1]) << 8) + next[leftOff + 2]) << 8) + next[leftOff + 3];
-                int v1 = (((static_cast<int>(next[leftOff + 4]) << 8) + next[leftOff + 5]) << 8) + next[leftOff + 6];
-                (&aabb->min.x)[ax] = static_cast<float>(v0) * m_scale;
-                (&aabb->max.x)[ax] = static_cast<float>(v1) * m_scale;
-                leftOff += 7;
-            }
-        }
-        while (next[rightOff] >= 0x26 && next[rightOff] <= 0x2b) {
-            uint8 rop = next[rightOff];
-            if (rop < 0x29) {
-                int ax = rop - 0x26;
-                (&rightBox.min.x)[ax] = static_cast<float>((static_cast<int>(next[rightOff + 1]) << state->shift) + (&state->x)[ax]) * m_scale;
-                (&rightBox.max.x)[ax] = static_cast<float>((static_cast<int>(next[rightOff + 2]) << state->shift) + (&state->x)[ax]) * m_scale;
-                rightOff += 3;
-            } else {
-                int ax = rop - 0x29;
-                int v0 = (((static_cast<int>(next[rightOff + 1]) << 8) + next[rightOff + 2]) << 8) + next[rightOff + 3];
-                int v1 = (((static_cast<int>(next[rightOff + 4]) << 8) + next[rightOff + 5]) << 8) + next[rightOff + 6];
-                (&rightBox.min.x)[ax] = static_cast<float>(v0) * m_scale;
-                (&rightBox.max.x)[ax] = static_cast<float>(v1) * m_scale;
-                rightOff += 7;
-            }
-        }
-
-        const uint8* rightCode = next + rightOff;
-        int resRight = testAabb(rightBox, state, rightCode);
-        const uint8* leftCode = next + leftOff;
-        int resLeft = testAabb(*aabb, state, leftCode);
-
-        if (resRight == 2) {
-            if (resLeft == 2) {
-                decode(state, rightCode, &rightBox);
-                code = leftCode;
-                continue;
-            }
-            *aabb = rightBox;
-            code = rightCode;
-            continue;
-        }
-        if (resLeft != 2) {
+        case 0x50:
+            key = code[1];
+            goto addTerminal;
+        case 0x51:
+            key = (code[1] << 8) + code[2];
+            goto addTerminal;
+        case 0x52:
+            key = (((code[1] << 8) + code[2]) << 8) + code[3];
+            goto addTerminal;
+        case 0x53:
+            key = (((((code[1] << 8) + code[2]) << 8) + code[3]) << 8) + code[4];
+            goto addTerminal;
+        case 0x30: case 0x31: case 0x32: case 0x33: case 0x34: case 0x35: case 0x36: case 0x37:
+        case 0x38: case 0x39: case 0x3a: case 0x3b: case 0x3c: case 0x3d: case 0x3e: case 0x3f:
+        case 0x40: case 0x41: case 0x42: case 0x43: case 0x44: case 0x45: case 0x46: case 0x47:
+        case 0x48: case 0x49: case 0x4a: case 0x4b: case 0x4c: case 0x4d: case 0x4e: case 0x4f:
+            key = op - 0x30;
+        addTerminal:
+        {
+            hkUint32 k = offsets->m_primitiveOffset + key;
+            KeyArray* arr = m_keys;
+            if (arr->m_size == (arr->m_capacityAndFlags & 0x3fffffff))
+                Buffer_GrowDoubleCopy(arr, 4);
+            arr->m_data[arr->m_size] = k;
+            arr->m_size++;
             return;
         }
-        code = leftCode;
-        continue;
-
-    emit_key:
-        uint32 outKey = state->base + key;
-        KeyArray* arr = m_keys;
-        if (arr->size == (arr->capacityAndFlags & 0x3fffffff)) {
-            Buffer_GrowDoubleCopy(arr, 4);
+        case 0:
+            return;
         }
-        arr->data[arr->size] = outKey;
-        arr->size++;
-        return;
     }
 }
