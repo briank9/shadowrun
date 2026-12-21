@@ -1,4 +1,4 @@
-// STATUS: 87.8%
+// STATUS: 92.6% xmm role swaps in the SetCross products (-1 branch and last components) and crossA.z scheduling
 #include <math.h>
 #pragma intrinsic(sqrt)
 extern const float g_zero;          // 0xf1b18c
@@ -18,15 +18,15 @@ struct Vec3 {
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
     float LengthSquared() const { return x * x + y * y + z * z; }
     __forceinline void SetCross(const Vec3& a, const Vec3& b) {
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
+        x = (float)((double)a.y * b.z - (double)a.z * b.y);
+        y = (float)((double)a.z * b.x - (double)a.x * b.z);
+        z = (float)((double)a.x * b.y - (double)a.y * b.x);
     }
     __forceinline void SetScaled(const Vec3& v, float s) {
-        x = v.x * s; y = v.y * s; z = v.z * s;
+        x = (float)((double)v.x * s); y = (float)((double)v.y * s); z = (float)((double)v.z * s);
     }
     Vec3 Cross(const Vec3& o) const {
-        return Vec3(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x);
+        return Vec3((float)((double)y * o.z - (double)z * o.y), (float)((double)z * o.x - (double)x * o.z), (float)((double)x * o.y - (double)y * o.x));
     }
 };
 struct Matrix {
@@ -39,7 +39,8 @@ void Matrix::BuildOrthonormalFrame(const Vec3& v, int i, int j, int k) {
     float zero = g_zero;
     float lengthSq = v.LengthSquared();
     if (Abs(lengthSq - zero) <= 1.0e-6f) return;
-    Vec3 first, second = axis[j];
+    Vec3 first;
+    Vec3 second = axis[j];
     Vec3 third;
     Vec3 crossA = second.Cross(v);
     float a = crossA.LengthSquared();

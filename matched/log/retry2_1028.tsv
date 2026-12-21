@@ -1,0 +1,1 @@
+00523600	99.8	457	40	default	unchanged: ~900 sink variants (per-array derived types + Buffer<T>::Resize specializations with 12 copy-loop forms, operator= forms, min forms, ReadArr ptr/ref helpers on all 31 array subsets, read-loop and prologue forms); second copy loop never reaches (data+ecx)+ebx; same reassociation reachable on arrays 1 and 4 only

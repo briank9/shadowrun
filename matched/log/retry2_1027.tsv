@@ -1,0 +1,1 @@
+0082d860	70.0	502	32	default	unchanged: matrix-multiply SSE2 role/CSE choice (orig caches left row3 x/y across all 3 columns, ours row0) and WS/Id-arg-temp slot shift survive ~475 sink variants + knobs (operand/term orders, accessors, member/ret forms, explicit double, Pad, VOL, knobs); best byte variant 72.0% is structurally worse (insn 63.7 vs 72.8), not applied
