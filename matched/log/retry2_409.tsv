@@ -1,0 +1,1 @@
+008a7c80	28.4	1030	27	default	unchanged: no variant beat 28.4 byte score; closest structure matched/scratch/retry2_409_h.cpp (22.5%: volatile this/lookup slot struct + Tn(local) gives orig block regs and vptr+0x124 local block) - left: this not a natural spill (frame +8, 2 temps cannot share its/game slot, me+0xc CSE in switch1), fresh xor esi for u64 hi

@@ -1,4 +1,7 @@
-// STATUS: 81.8%
+// STATUS: MATCH
+#define _SECURE_SCL 0
+#include <map>
+#include <intrin.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
@@ -80,6 +83,10 @@ template<class T> struct TreeNode {
     }
 };
 template<class T> struct Tree { TreeNode<T>* head; int count; };
+struct __declspec(align(8)) Q { unsigned lo, hi; };
+typedef std::map<int, unsigned __int64> IdMap;
+struct KV { int k; unsigned __int64 v; };
+__forceinline Pair GetP(const unsigned __int64& q) { Pair p; p.lo = ((const Pair&)q).lo; p.hi = ((const Pair&)q).hi; return p; }
 extern const Pair g_emptyKey;
 void WritePairs(Stream&, const Array<Pair>&);
 void WriteNumbers(Stream&, const Array<int>&);
@@ -182,17 +189,15 @@ struct BipedModel : ObjectModel {
     Pair f5f0;
     Pair f5f8;
     Pair f600;
-    char pad608[0xc];
-    Tree<TreeEntry> f614;
-    char pad61c[0x4];
-    Tree<TreeEntry> f620;
+    char pad608[0x8];
+    IdMap f610;
+    IdMap f61c;
     Pair f628;
     Pair f630;
     Triple f638;
     char pad644[0x4];
     Pair f648;
-    char pad650[0x4];
-    Tree<TreeEntry> f654;
+    IdMap f650;
     unsigned f65c;
     unsigned f660;
     unsigned f664;
@@ -280,10 +285,8 @@ struct BipedModel : ObjectModel {
     Pair f818;
     Array<Pair> f820;
     Array<Record> f828;
-    char pad830[0x4];
-    Tree<TreeEntry> f834;
-    char pad83c[0x4];
-    Tree<TreeEntry> f840;
+    IdMap f830;
+    IdMap f83c;
     unsigned f848;
     Array<Pair> f84c;
     Array<Pair> f854;
@@ -412,35 +415,55 @@ void BipedModel::vf02(Stream& stream, const Version& version)
     stream.Write(&hasf5d8, 1);
     if (hasf5d8) f5d8->WriteLengthPrefixed(stream, version);
 
-    int countf614 = f614.count;
+    int countf614 = (int)f610.size();
     stream.Write(&countf614, 4);
-    for (TreeNode<TreeEntry>* it = f614.head->left; it != f614.head; TreeNode<TreeEntry>::Next(it)) {
-        int key = (volatile int&)it->data.key;
-        Pair value = it->data.value;
+    for (IdMap::iterator it = f610.begin(); it != f610.end(); ++it) {
+        std::pair<int, unsigned __int64> e = *it;
+        _ReadWriteBarrier();
+        unsigned __int64 value;
+        ((Pair&)value).lo = ((const Pair&)it->second).lo;
+        _ReadWriteBarrier();
+        ((Pair&)value).hi = ((const Pair&)it->second).hi;
+        int key = e.first;
         stream.Write(&key, 4).Write(&value, 8);
     }
 
-    int countf620 = f620.count;
+    int countf620 = (int)f61c.size();
     stream.Write(&countf620, 4);
-    for (TreeNode<TreeEntry>* it = f620.head->left; it != f620.head; TreeNode<TreeEntry>::Next(it)) {
-        int key = (volatile int&)it->data.key;
-        Pair value = it->data.value;
+    for (IdMap::iterator it = f61c.begin(); it != f61c.end(); ++it) {
+        std::pair<int, unsigned __int64> e = *it;
+        _ReadWriteBarrier();
+        unsigned __int64 value;
+        ((Pair&)value).lo = ((const Pair&)it->second).lo;
+        _ReadWriteBarrier();
+        ((Pair&)value).hi = ((const Pair&)it->second).hi;
+        int key = e.first;
         stream.Write(&key, 4).Write(&value, 8);
     }
 
-    int countf834 = f834.count;
+    int countf834 = (int)f830.size();
     stream.Write(&countf834, 4);
-    for (TreeNode<TreeEntry>* it = f834.head->left; it != f834.head; TreeNode<TreeEntry>::Next(it)) {
-        int key = (volatile int&)it->data.key;
-        Pair value = it->data.value;
+    for (IdMap::iterator it = f830.begin(); it != f830.end(); ++it) {
+        std::pair<int, unsigned __int64> e = *it;
+        _ReadWriteBarrier();
+        unsigned __int64 value;
+        ((Pair&)value).lo = ((const Pair&)it->second).lo;
+        _ReadWriteBarrier();
+        ((Pair&)value).hi = ((const Pair&)it->second).hi;
+        int key = e.first;
         stream.Write(&key, 4).Write(&value, 8);
     }
 
-    int countf840 = f840.count;
+    int countf840 = (int)f83c.size();
     stream.Write(&countf840, 4);
-    for (TreeNode<TreeEntry>* it = f840.head->left; it != f840.head; TreeNode<TreeEntry>::Next(it)) {
-        int key = (volatile int&)it->data.key;
-        Pair value = it->data.value;
+    for (IdMap::iterator it = f83c.begin(); it != f83c.end(); ++it) {
+        std::pair<int, unsigned __int64> e = *it;
+        _ReadWriteBarrier();
+        unsigned __int64 value;
+        ((Pair&)value).lo = ((const Pair&)it->second).lo;
+        _ReadWriteBarrier();
+        ((Pair&)value).hi = ((const Pair&)it->second).hi;
+        int key = e.first;
         stream.Write(&key, 4).Write(&value, 8);
     }
 
@@ -455,11 +478,16 @@ void BipedModel::vf02(Stream& stream, const Version& version)
     stream.Write(&f66c, 4);
     stream.Write(&f648, 8);
 
-    int countf654 = f654.count;
+    int countf654 = (int)f650.size();
     stream.Write(&countf654, 4);
-    for (TreeNode<TreeEntry>* it = ((TreeNode<TreeEntry>* volatile&)f654.head)->left; it != f654.head; TreeNode<TreeEntry>::Next(it)) {
-        int key = (volatile int&)it->data.key;
-        Pair value = it->data.value;
+    for (IdMap::iterator it = f650.begin(); it != f650.end(); ++it) {
+        std::pair<int, unsigned __int64> e = *it;
+        _ReadWriteBarrier();
+        unsigned __int64 value;
+        ((Pair&)value).lo = ((const Pair&)it->second).lo;
+        _ReadWriteBarrier();
+        ((Pair&)value).hi = ((const Pair&)it->second).hi;
+        int key = e.first;
         stream.Write(&key, 4).Write(&value, 8);
     }
     stream.Write(&f59c, 4);
@@ -510,7 +538,7 @@ void BipedModel::vf02(Stream& stream, const Version& version)
 
     int countf864 = f864.count;
     stream.Write(&countf864, 4);
-    for (int i = 0; i < countf864; ++i) stream.Write(&f864.data[i], 4);
+    for (int i = 0; i < countf864; ++i) { int* p = &f864.data[i]; stream.Write(p, 4); }
     stream.Write(&f5f0, 8);
     stream.Write(&f5f8, 8);
     stream.Write(&f600, 8);
@@ -550,7 +578,7 @@ void BipedModel::vf02(Stream& stream, const Version& version)
         if (Valid(entry.handle)) {
             bool present = true;
             stream.Write(&present, 1);
-            Resolve(entry.handle)->Write(stream, version);
+            ResolveMember(entry.handle)->Write(stream, version);
             if (version.revision > 0) return;
         } else {
             bool absent = false;
@@ -571,8 +599,7 @@ void BipedModel::vf02(Stream& stream, const Version& version)
     if (Valid(f768)) {
         bool present = true;
         stream.Write(&present, 1);
-        Item* volatile item = ResolveMember(f768);
-        item->Write(stream, version);
+        ResolveMember(f768)->Write(stream, version);
     } else {
         bool absent = false;
         stream.Write(&absent, 1);
