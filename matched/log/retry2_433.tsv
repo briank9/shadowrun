@@ -1,0 +1,1 @@
+004c4340	23.6	1330	48	default	unchanged: structurally closer rewrite in matched/scratch/retry2_433_base4.cpp (insn 64.3% vs 30.6%: scalar locals for both quat operands, 004c0360 Normalize/AbsF) but 16 B short (t kept in esi, quat counter spilled; q[1].z hoist+spill missing), byte 11.1%; knobs best 21.9%

@@ -1,0 +1,1 @@
+00bf06c0	26.0	9000	26	/O2 /Gy	improved from 0.0%: new file, x87 /O2 /Gy, whole-frame slot struct puts locals at esp+0x10; knobs.py joins (2 runs, ~800 extra compiles) took 9.9 to 26.0; frame still 0x134 vs 0x124
