@@ -1,5 +1,6 @@
-// STATUS: 83.0%
+// STATUS: 99.9% one SIB base/index order in the lookup read loop ([ecx+edi+0x10] vs [edi+ecx+0x10])
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <new>
 struct AllocDesc { void* heap; };
 void* __stdcall Mem_AllocWithTlsHeap(unsigned bytes, void* heap); // 004665d0
@@ -36,6 +37,22 @@ template<class T> struct Array {
             T* nd = new (g_allocDesc) T[n];
             if (data) {
                 int c = n < capacity ? n : capacity;
+                while (c) { --c; J_(nd)[c] = data[c]; }
+                delete[] data;
+            }
+            data = nd;
+        } else {
+            delete[] data;
+            data = 0;
+        }
+        capacity = n;
+    }
+    __forceinline void Resize2(int n) {
+        if (n == capacity) return;
+        if (n > 0) {
+            T* nd = new (g_allocDesc) T[n];
+            if (data) {
+                int c = n < capacity ? n : capacity;
                 while (c) { --c; nd[c] = data[c]; }
                 delete[] data;
             }
@@ -54,11 +71,12 @@ struct Stream {
     virtual void v4(); virtual void v5();
     virtual void Read(void*, int);
 };
-struct Version { char npad7[8]; unsigned id; Version(const Version&, int table); };
+struct Version { unsigned v; Version(const Version&, int table); };
 extern int g_table;
 struct Ctx { char pad[12]; int depth; };
 struct Vec4 {
     float x, y, z, w;
+    Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
 struct __declspec(align(16)) Entry {
     int first[2], second[2];
@@ -75,12 +93,7 @@ struct KeyValue {
     int a, b;
     int pad[2];
     Vec4 value;
-    KeyValue& operator=(const KeyValue& o) {
-        a = o.a; b = o.b;
-        value.x = o.value.x; value.y = o.value.y;
-        value.z = o.value.z; value.w = o.value.w;
-        return *this;
-    }
+    KeyValue& operator=(const KeyValue& o) { a = o.a; b = o.b; value = o.value; return *this; }
 };
 struct Buffer { void* data; int count; };
 struct Groups { Buffer a, b, c, d; };
@@ -134,17 +147,17 @@ void LightingEnv::vf01(Stream* s, const Version& ver, Ctx* ctx)
     }
 
     s->Read(&n, 4);
-    lookup.Resize(n);
+    lookup.Resize2(n);
     for (int i = 0; i < n; ++i) {
-        s->Read(&lookup[i].value, 16);
         s->Read(&lookup[i].a, 8);
+        s->Read(&lookup[i].value, 16);
     }
-    if ((ver.id & 0xfff00000) >= 0x400000) {
+    if ((ver.v & 0xfff00000) >= 0x400000) {
         s->Read(v2c, 12);
         s->Read(v38, 12);
         ReadGroups(s, groups);
     }
-    if ((ver.id & 0xfff00000) >= 0x500000)
+    if ((ver.v & 0xfff00000) >= 0x500000)
         s->Read(v44, 12);
 }
 }

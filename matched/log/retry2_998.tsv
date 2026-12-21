@@ -1,0 +1,1 @@
+008ab530	99.0	1500	18	default	unchanged: 2nd-lookup handle reload stays after tag store; 64 Acc volatile x read-pos combos (only late read keeps 3rd-lookup index reuse), out-param id to 3rd (reuse works but whole function recolours, 24.9-87.5), __restrict handle pointer (18-27) all worse

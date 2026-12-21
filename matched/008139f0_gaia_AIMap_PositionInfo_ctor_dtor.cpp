@@ -1,5 +1,7 @@
-// STATUS: 88.7% Same size. Zone return slots, motion lookup registers and loose flag vector scheduling differ
+// STATUS: MATCH
 // Flag AI movement. AIMap_PositionInfo is a temporary used when approaching a loose flag.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+inline void* operator new(unsigned int, void* p) throw() { return p; }
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -140,7 +142,7 @@ struct Bot_Flag {
 // FUNCTION: 008139f0
 void Bot_Flag::UpdateMovement()
 {
-    Actor* actor = (Actor*)ResolveH(&g_HandleTable[handle & 0xffff], handle);
+    Actor* __restrict actor = (Actor*)ResolveH(&g_HandleTable[handle & 0xffff], handle);
     Positions list;
     actor->Fill(&list);
     actor->Fill2(&list);
@@ -157,28 +159,30 @@ void Bot_Flag::UpdateMovement()
     unsigned __int64 b = h;
     Flag* f = a == b ? (Flag*)flag.obj : 0;
     if (!f) return;
-    struct Movement { union { Player* carrier; Color fallback; }; Vec3 pos; float range; Vec3 target; Color color; } move;
+    struct Tmps { Vec3 f, e1, e2; };
+    struct Movement { union { Player* carrier; Color fallback; float ex; }; Vec3 pos; float range; Vec3 target; Color color; } move;
     if (f->HasCarrier()) {
         move.range = 25.0f;
-        move.color = actor->GetColor();
+        move.color.v = *(volatile int*)&actor->GetColor().v;
         Biped* body = ((Flag*)flag.obj)->carrier.Get();
         move.carrier = body->player.Get();
         if (move.carrier) move.color = move.carrier->color;
         Zone* zone = game->GetZone(move.color);
-        move.target = zone->Front();
+        Tmps t;
+        move.target = *new (&t.f) Vec3(zone->Front());
         Bounds hit;
-        int kind = actor->controller->kind;
-        Motion* motion = *g_world->motions;
-        motion->Claim(&move.target, kind, &hit, 1, 1);
+        Controller* ctl = actor->controller;
+        Motion** mp = g_world->motions;
+        (*mp)->Claim(&move.target, ctl->kind, &hit, 1, 1);
         Transform* current = actor->Current();
         move.pos.x = current->pos.x;
         move.pos.y = current->pos.y;
         move.pos.z = current->pos.z;
-        move.pos.y -= actor->controller->height;
+        move.pos.y -= J_(actor->controller)->height;
         if (move.carrier == actor->target.Get()) {
-            float x = zone->Extent().x;
-            float z = zone->Extent().z;
-            move.range = x < z ? x : z;
+            move.ex = (new (&t.e1) Vec3(zone->Extent()))->x;
+            float z = (new (&t.e2) Vec3(zone->Extent()))->z;
+            move.range = move.ex < z ? move.ex : z;
             Vec3 delta = move.target - move.pos;
             if (hit.index != -1 && delta.lengthSquared() < 25.0) {
                 Controller* control = actor->controller;
@@ -191,9 +195,10 @@ void Bot_Flag::UpdateMovement()
         ((Flag*)flag.obj)->GetTransform().Position(move.target);
         move.target.y += 0.5f;
         Transform* current = actor->Current();
-        move.pos.x = current->pos.x;
-        move.pos.z = current->pos.z;
-        move.pos.y = current->pos.y - actor->controller->height;
+        float x = current->pos.x; float z = current->pos.z;
+        move.pos.x = x; float y = current->pos.y;
+        Controller* ct = actor->controller;
+        move.pos.z = z; move.pos.y = y - ct->height;
         move.fallback.Set(0xfe);
         list.Add(gaia::AIMap_PositionInfo(move.pos));
         Transform* start = actor->Current();

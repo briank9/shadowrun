@@ -1,0 +1,1 @@
+008be180	99.4	420	6	default	unchanged: known dead end; 178 sink variants (fmod float overload, y-first/direct floor forms, floor/fmod forceinline wrappers, self-assigns, RWB, Vec2 local, blend local) all <=99.4%, fld width still before cvtss2sd at +0x29a
