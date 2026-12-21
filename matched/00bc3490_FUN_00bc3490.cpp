@@ -1,9 +1,6 @@
-// STATUS: 38.5% (forwarder; original keeps x in esi across the call, push/pop esi)
+// STATUS: MATCH
+// thiscall forwarder: the callee is a member on the same this (ecx untouched); fields read b then a
 struct P2 { void* a; int b; };
-void __stdcall Cb_00bc3490(void* a, int b, int c);
+struct S { void Cb(void* a, int b, int c); void F(P2* p, int x); };
 // FUNCTION: 00bc3490
-void __stdcall FUN_00bc3490(P2* p, int x)
-{
-    P2 c = *p;
-    Cb_00bc3490(c.a, c.b, x);
-}
+void S::F(P2* p, int x) { P2 c; c.b = p->b; c.a = p->a; Cb(c.a, c.b, x); }

@@ -1,13 +1,19 @@
-// STATUS: 32.1% (from twin 005a7ee0)
-struct Tag {
-    int v;
-    Tag(int x) : v(x) {}
-    Tag(const Tag& o) : v(o.v) {}
+// STATUS: MATCH
+// vector<RefPtr>::resize(n) -> resize(n, T()) with by-value T that has a dtor (thiscall, ecx passed through)
+struct RefPtr {
+    int* p;
+    RefPtr() : p(0) {}
+    RefPtr(const RefPtr& o);
+    ~RefPtr();
 };
-void __stdcall FUN_005a7320(int a, Tag t);
+struct Vec {
+    int a, b, c, d;
+    void ResizeV(unsigned n, RefPtr v);
+    void Resize(unsigned n);
+};
 
 // FUNCTION: 009389e0
-void __stdcall FUN_009389e0(int x)
+void Vec::Resize(unsigned n)
 {
-    FUN_005a7320(x, Tag(0));
+    ResizeV(n, RefPtr());
 }

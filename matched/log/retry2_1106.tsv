@@ -1,0 +1,1 @@
+00a4f810	100.0	124	6	default	improved from 92.6%: MATCH as hkBufferedStreamReader::seek(offset, whence); stack args forwarded unchanged give jmp eax, a no-arg tail vcall gives jmp edx

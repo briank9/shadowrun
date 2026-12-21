@@ -1,13 +1,21 @@
-// STATUS: 10.8% original uses custom register calling convention (eax, ecx, esi + stack arg)
-// FLAGS: /O1 /Gy
-struct Obj_af3450 {
-    int f0;
+// STATUS: MATCH
+// register-arg static: cl gives a same-file static noinline helper the esi/ecx/eax + stack convention
+struct Slots {
+    unsigned char f0, f1, n, f3;
 };
-void __cdecl Helper_b0d1b0(Obj_af3450* a, void* b, void* c);
+struct Iface;
+void __cdecl Slots_ReleaseAllEntries(Slots* s, Iface* b, void* c);
 
-// FUNCTION: 00af3450
-void __cdecl Havok_FUN_00af3450(Obj_af3450* s, void* b, void* c, char* out) {
-    Helper_b0d1b0(s, b, c);
-    out[2] = ((char*)s)[2];
-    s->f0 = 0;
+// FUNCTION: 00af3450 ?Reset@@YAXPAUSlots@@PAUIface@@PAX0@Z
+__declspec(noinline) static void Reset(Slots* s, Iface* b, void* c, Slots* out)
+{
+    Slots_ReleaseAllEntries(s, b, c);
+    out->n = s->n;
+    *(int*)s = 0;
+}
+
+void dummy_caller(Slots* s, Iface* b, void* c, Slots* o, Slots* s2, Iface* b2, void* c2, Slots* o2)
+{
+    Reset(s, b, c, o);
+    Reset(s2, b2, c2, o2);
 }

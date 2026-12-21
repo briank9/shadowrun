@@ -1,4 +1,8 @@
-// STATUS: 20.8% zero 6 dwords: orig zeroes via xor ecx and returns this; ours uses imm stores
-struct Z6 { int d[6]; Z6* Clear(); };
+// STATUS: MATCH
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
+// Wwise (cl 13.10): ctor that memsets its 24-byte body (intrinsic memset -> xor ecx + 6 dword stores via edx).
+#include <string.h>
+struct Z6 { int d[6]; Z6(); };
 // FUNCTION: 0098b150
-Z6* Z6::Clear() { for (int i = 0; i < 6; i++) d[i] = 0; return this; }
+Z6::Z6() { memset(this, 0, sizeof(*this)); }

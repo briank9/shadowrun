@@ -1,10 +1,7 @@
-// STATUS: 96.2% (two 1-byte locals passed to Init(&a, &b); 26/26B, arg2 [esp+0x6] vs [esp+0x7])
-// FUNCTION: 0x00603b30
-struct Obj {
-  void Init(char* a, char* b);
-  Obj();
-};
-Obj::Obj() {
-  char a, b;
-  Init(&a, &b);
-}
+// STATUS: MATCH
+// stdext::hash_map default ctor: _Mybase(key_compare(), allocator_type()) -> both empty temps share one byte slot
+#define _SECURE_SCL 0
+#include <hash_map>
+typedef stdext::hash_map<int, int> HM;
+// FUNCTION: 0x00603b30 ??0?$hash_map@HHV?$hash_compare@HU?$less@H@std@@@stdext@@V?$allocator@U?$pair@$$CBHH@std@@@std@@@stdext@@QAE@XZ
+HM* Make(void* p) { return new (p) HM(); }

@@ -1,9 +1,16 @@
-// STATUS: 38.5% (forwarder; original keeps x in esi across the call, push/pop esi)
-struct P2 { void* a; int b; };
-void __stdcall Cb_00bc34b0(void* a, int b, int c);
+// STATUS: MATCH
+// thiscall forwarder: ecx passes through to the callee (Radix_UpdateHistogramTable-like member at 0xbc2f10);
+// filling a local copy field-by-field (b first) gives the edx=[p+4], eax=[p] load order and x in esi.
+struct P2 { void* a; unsigned b; };
+struct Radix {
+    void Update(void* a, unsigned b, char c);
+    void f_00bc34b0(P2* p, char x);
+};
 // FUNCTION: 00bc34b0
-void __stdcall FUN_00bc34b0(P2* p, int x)
+void Radix::f_00bc34b0(P2* p, char x)
 {
-    P2 c = *p;
-    Cb_00bc34b0(c.a, c.b, x);
+    P2 c;
+    c.b = p->b;
+    c.a = p->a;
+    Update(c.a, c.b, x);
 }
