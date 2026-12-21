@@ -2440,3 +2440,14 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   one-instruction out-of-line twins (00b74211 `or [ecx+0x84],2; ret`) whose instruction appears inside the target are the inline method.
   /O1 vs /O2 tells: `mov eax,imm` + two `or [m],eax` = /O2 constant sharing; `lea eax,[ecx+N]` + `or [eax],imm` = /O1 address sharing.
   `_ReadWriteBarrier()` pins store order with no code (diagnostic only).
+- IMPLICIT CHAR->BOOL (005f0440 52% -> MATCH): ours `xor eax,eax ... cmp byte [m],al; setne al`, original `cmp byte [m],0; setne al` with no xor
+  = no `!= 0` in the source: `return p->charField;` (char field, bool return) or `(bool)p->c`. `!= 0`, `?true:false`, if/return, bool field
+  `!= false` all keep the xor. Both arms `mov ecx,[ecx+N]; cmp byte [ecx+K],0; setne al; ret` in the same register = one return through a
+  selected pointer (`B* b; if (kind == 6) b = f78; else b = f74; return b->flag;`); two returns put arm 2 in edx (96%). `mov edx,[ecx]; cmp edx,6`
+  with the value unused after (where cl would do `cmp dword [ecx],6`) = the field is `volatile` - its effect only shows once the bool form is right.
+- `mov edi,edi` HOTPATCH LIBRARY CODE (00a1284f, 00a1288c strsafe StringCopyWorker A/W): cl 14 gives `cmp [ebp+0xc],eax` / `movzx ecx,word [esi]`
+  where the original has `cmp dword [ebp+0xc],0` / `mov cx,word [esi]` = built by a cl 13.10 that honours /hotpatch. Literal strsafe.h source with
+  `// COMPILER: 1310` and `/O1 /Oy- /Gy` reproduces the whole body; only the 2-byte `mov edi,edi` is missing (our 13.10.3077 ignores /hotpatch;
+  the Rich header lists build-4035 objects). OUT OF REACH until a 13.10 build with /hotpatch is installed - helpers should not spend compiles
+  on `mov edi,edi` partials in 0xa12xxx-0xa38xxx (00a1288c, 00a24687, 00a36189, 00a38e72). Quick test: COMPILER 1310 without /hotpatch and
+  compare the body shifted by 2 bytes. Under 1310 use `unsigned short` for wchar_t.
