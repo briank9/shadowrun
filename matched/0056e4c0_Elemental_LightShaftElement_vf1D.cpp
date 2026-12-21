@@ -1,4 +1,5 @@
-// STATUS: 81.5% VOL_ on f.width/f.height fixes bounds load order; remaining diffs are Frustum stack offset (0x134 vs 0xa4) and SSE2 operand order.
+// STATUS: 82.5% Mat4 vp + Frustum in one slot struct fixes the frame; rec/loop-ptr spill slots swapped (0x2c/0x30), SSE2 schedule/roles differ. Byte score falls but insn 80% (vs 66%) with refs va/pm in the vp block + `const Mat4& m = ft.vp` for Multiply: matched/scratch/retry2_235_h.cpp
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
 #include <math.h>
 
@@ -168,9 +169,9 @@ void LightShaftElement::vf1D(Context* context, void* src, int flags) {
     __declspec(align(16)) Affine inv;
     inv.InverseOf(context->view);
     Projection* projection = context->projection;
-    __declspec(align(16)) Frustum f;
-    VOL_(f.width) = projection->width; VOL_(f.height) = projection->height;
-    f.nearZ = projection->nearZ; f.farZ = projection->farZ;
+    __declspec(align(16)) struct FT { Mat4 vp; Frustum f; } ft;
+    VOL_(ft.f.width) = projection->width; VOL_(ft.f.height) = projection->height;
+    ft.f.nearZ = projection->nearZ; ft.f.farZ = projection->farZ;
     float r = l->distance / l->scale;
     float center = (float)((float)(l->extent / l->scale) * 0.5 + r) / l->scale;
     float dz = center - l->distance;
@@ -184,29 +185,29 @@ void LightShaftElement::vf1D(Context* context, void* src, int flags) {
     float y = dy + l->world.m[3][1];
     float z = dzPos + l->world.m[3][2];
     float depth = x * context->view.m[0][2] + y * context->view.m[1][2] + z * context->view.m[2][2] + context->view.m[3][2];
+    __declspec(align(16)) Mat4 transform;
     float lo = depth - radius > 3.402823466e+38F ? 3.402823466e+38F : depth - radius;
     float hi = depth + radius < -3.402823466e+38F ? -3.402823466e+38F : depth + radius;
 
-    __declspec(align(16)) Mat4 vp, transform;
     {
-        vp.m[0][0] = context->view.m[0][0] * projection->matrix.m[0][0] + context->view.m[0][1] * projection->matrix.m[1][0] + context->view.m[0][2] * projection->matrix.m[2][0];
-        vp.m[1][0] = context->view.m[1][0] * projection->matrix.m[0][0] + context->view.m[1][1] * projection->matrix.m[1][0] + context->view.m[1][2] * projection->matrix.m[2][0];
-        vp.m[2][0] = context->view.m[2][0] * projection->matrix.m[0][0] + context->view.m[2][1] * projection->matrix.m[1][0] + context->view.m[2][2] * projection->matrix.m[2][0];
-        vp.m[3][0] = context->view.m[3][0] * projection->matrix.m[0][0] + context->view.m[3][1] * projection->matrix.m[1][0] + context->view.m[3][2] * projection->matrix.m[2][0] + projection->matrix.m[3][0];
-        vp.m[0][1] = context->view.m[0][0] * projection->matrix.m[0][1] + context->view.m[0][1] * projection->matrix.m[1][1] + context->view.m[0][2] * projection->matrix.m[2][1];
-        vp.m[1][1] = context->view.m[1][0] * projection->matrix.m[0][1] + context->view.m[1][1] * projection->matrix.m[1][1] + context->view.m[1][2] * projection->matrix.m[2][1];
-        vp.m[2][1] = context->view.m[2][0] * projection->matrix.m[0][1] + context->view.m[2][1] * projection->matrix.m[1][1] + context->view.m[2][2] * projection->matrix.m[2][1];
-        vp.m[3][1] = context->view.m[3][0] * projection->matrix.m[0][1] + context->view.m[3][1] * projection->matrix.m[1][1] + context->view.m[3][2] * projection->matrix.m[2][1] + projection->matrix.m[3][1];
-        vp.m[0][2] = context->view.m[0][0] * projection->matrix.m[0][2] + context->view.m[0][1] * projection->matrix.m[1][2] + context->view.m[0][2] * projection->matrix.m[2][2];
-        vp.m[1][2] = context->view.m[1][0] * projection->matrix.m[0][2] + context->view.m[1][1] * projection->matrix.m[1][2] + context->view.m[1][2] * projection->matrix.m[2][2];
-        vp.m[2][2] = context->view.m[2][0] * projection->matrix.m[0][2] + context->view.m[2][1] * projection->matrix.m[1][2] + context->view.m[2][2] * projection->matrix.m[2][2];
-        vp.m[3][2] = context->view.m[3][0] * projection->matrix.m[0][2] + context->view.m[3][1] * projection->matrix.m[1][2] + context->view.m[3][2] * projection->matrix.m[2][2] + projection->matrix.m[3][2];
-        vp.m[0][3] = context->view.m[0][0] * projection->matrix.m[0][3] + context->view.m[0][1] * projection->matrix.m[1][3] + context->view.m[0][2] * projection->matrix.m[2][3];
-        vp.m[1][3] = context->view.m[1][0] * projection->matrix.m[0][3] + context->view.m[1][1] * projection->matrix.m[1][3] + context->view.m[1][2] * projection->matrix.m[2][3];
-        vp.m[2][3] = context->view.m[2][0] * projection->matrix.m[0][3] + context->view.m[2][1] * projection->matrix.m[1][3] + context->view.m[2][2] * projection->matrix.m[2][3];
-        vp.m[3][3] = context->view.m[3][0] * projection->matrix.m[0][3] + context->view.m[3][1] * projection->matrix.m[1][3] + context->view.m[3][2] * projection->matrix.m[2][3] + projection->matrix.m[3][3];
+        ft.vp.m[0][0] = context->view.m[0][0] * projection->matrix.m[0][0] + context->view.m[0][1] * projection->matrix.m[1][0] + context->view.m[0][2] * projection->matrix.m[2][0];
+        ft.vp.m[1][0] = context->view.m[1][0] * projection->matrix.m[0][0] + context->view.m[1][1] * projection->matrix.m[1][0] + context->view.m[1][2] * projection->matrix.m[2][0];
+        ft.vp.m[2][0] = context->view.m[2][0] * projection->matrix.m[0][0] + context->view.m[2][1] * projection->matrix.m[1][0] + context->view.m[2][2] * projection->matrix.m[2][0];
+        ft.vp.m[3][0] = context->view.m[3][0] * projection->matrix.m[0][0] + context->view.m[3][1] * projection->matrix.m[1][0] + context->view.m[3][2] * projection->matrix.m[2][0] + projection->matrix.m[3][0];
+        ft.vp.m[0][1] = context->view.m[0][0] * projection->matrix.m[0][1] + context->view.m[0][1] * projection->matrix.m[1][1] + context->view.m[0][2] * projection->matrix.m[2][1];
+        ft.vp.m[1][1] = context->view.m[1][0] * projection->matrix.m[0][1] + context->view.m[1][1] * projection->matrix.m[1][1] + context->view.m[1][2] * projection->matrix.m[2][1];
+        ft.vp.m[2][1] = context->view.m[2][0] * projection->matrix.m[0][1] + context->view.m[2][1] * projection->matrix.m[1][1] + context->view.m[2][2] * projection->matrix.m[2][1];
+        ft.vp.m[3][1] = context->view.m[3][0] * projection->matrix.m[0][1] + context->view.m[3][1] * projection->matrix.m[1][1] + context->view.m[3][2] * projection->matrix.m[2][1] + projection->matrix.m[3][1];
+        ft.vp.m[0][2] = context->view.m[0][0] * projection->matrix.m[0][2] + context->view.m[0][1] * projection->matrix.m[1][2] + context->view.m[0][2] * projection->matrix.m[2][2];
+        ft.vp.m[1][2] = context->view.m[1][0] * projection->matrix.m[0][2] + context->view.m[1][1] * projection->matrix.m[1][2] + context->view.m[1][2] * projection->matrix.m[2][2];
+        ft.vp.m[2][2] = context->view.m[2][0] * projection->matrix.m[0][2] + context->view.m[2][1] * projection->matrix.m[1][2] + context->view.m[2][2] * projection->matrix.m[2][2];
+        ft.vp.m[3][2] = context->view.m[3][0] * projection->matrix.m[0][2] + context->view.m[3][1] * projection->matrix.m[1][2] + context->view.m[3][2] * projection->matrix.m[2][2] + projection->matrix.m[3][2];
+        ft.vp.m[0][3] = context->view.m[0][0] * projection->matrix.m[0][3] + context->view.m[0][1] * projection->matrix.m[1][3] + context->view.m[0][2] * projection->matrix.m[2][3];
+        ft.vp.m[1][3] = context->view.m[1][0] * projection->matrix.m[0][3] + context->view.m[1][1] * projection->matrix.m[1][3] + context->view.m[1][2] * projection->matrix.m[2][3];
+        ft.vp.m[2][3] = context->view.m[2][0] * projection->matrix.m[0][3] + context->view.m[2][1] * projection->matrix.m[1][3] + context->view.m[2][2] * projection->matrix.m[2][3];
+        ft.vp.m[3][3] = context->view.m[3][0] * projection->matrix.m[0][3] + context->view.m[3][1] * projection->matrix.m[1][3] + context->view.m[3][2] * projection->matrix.m[2][3] + projection->matrix.m[3][3];
     }
-    transform.Multiply(l->world, vp);
+    transform.Multiply(l->world, ft.vp);
     D3DXMatrixInverse(&transform, 0, &transform);
     D3DXMatrixTranspose(&transform, &transform);
     __declspec(align(16)) Vec4 planes[6];
@@ -219,18 +220,18 @@ void LightShaftElement::vf1D(Context* context, void* src, int flags) {
     if (!rec->AddPlanes(context, 0x43, planes, 6)) return;
     if (!mat->Bind(context, rec)) return;
 
-    float ratio = f.farZ / f.nearZ;
-    float nearScale = (lo - f.nearZ) / (f.farZ - f.nearZ) + 1.0;
-    float farScale = (hi - f.nearZ) / (f.farZ - f.nearZ) + 1.0;
+    float ratio = ft.f.farZ / ft.f.nearZ;
+    float nearScale = (lo - ft.f.nearZ) / (ft.f.farZ - ft.f.nearZ) + 1.0;
+    float farScale = (hi - ft.f.nearZ) / (ft.f.farZ - ft.f.nearZ) + 1.0;
     Array<Vec4> bounds;
     bounds.Resize(2);
-    bounds.data[0] = Vec4(f.width * nearScale * ratio, f.height * nearScale * ratio, lo, 1.0f);
-    bounds.data[1] = Vec4(f.width * farScale * ratio, f.height * farScale * ratio, hi, 1.0f);
+    bounds.data[0] = Vec4(ft.f.width * nearScale * ratio, ft.f.height * nearScale * ratio, lo, 1.0f);
+    bounds.data[1] = Vec4(ft.f.width * farScale * ratio, ft.f.height * farScale * ratio, hi, 1.0f);
     if (!rec->AddArray(context, 10, &bounds, -1)) return;
     if (!rec->SetInverseView(context, &inv)) return;
     if (!rec->SetProjection(context, &projection->matrix)) return;
 
-    __declspec(align(16)) Vec4 pos(l->world.m[3][0], l->world.m[3][1], l->world.m[3][2], 0);
+    __declspec(align(16)) Vec4 pos(J_(l->world.m[3][0]), l->world.m[3][1], l->world.m[3][2], 0);
     __declspec(align(16)) Mat4 lightMatrix;
     l->BuildMatrix(&lightMatrix);
     if (!rec->AddVector(context, 0x1e, &pos)) return;

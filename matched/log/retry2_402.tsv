@@ -1,0 +1,1 @@
+007b97d0	82.7	1400	68	default	improved from 29.9%: in-file noinline Airborne, 1.0f/0.5f/-5.0f literals, out-param unrotate, barrier vs meter jump threading, if/else Set for fld1/fldz, placement new(g_heap) for inline alloc, step if-else order, switch case order, knobs J_ joins; left: landing main/other regs+slots, rotate SSE2 roles, dt/cfg slots
