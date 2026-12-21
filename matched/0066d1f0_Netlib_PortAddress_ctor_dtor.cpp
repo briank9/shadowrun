@@ -1,4 +1,5 @@
-// STATUS: 66.9%
+// STATUS: 99.4% now.lo/now.hi stack stores swapped; PortAddress addrB/addrC load registers (edx/eax) swapped
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -28,13 +29,13 @@ extern LogObj *g_connectionLog, *g_sendLog;
     }
 
 struct NameBuf {
-    int name[0x11];
+    int name[0x10];
     NameBuf() { *(char*)name = 0; }
 };
 struct PortAddress : NameBuf {
     virtual void v0();
     int a, b, c;
-    PortAddress(int z, int y, int x) { a = x; b = y; c = z; }
+    PortAddress(int x, int y, int z) { a = x; b = y; c = z; }
 };
 
 struct Pair {
@@ -51,7 +52,7 @@ struct Occupancy {
 struct Ring {
     Pair head, start;
     const Pair& Front() const { return head; }
-    unsigned Size() const { return head.lo - start.lo; }
+    unsigned Size() const { return J_(head.lo - start.lo); }
     void BuildOccupancyBits(Occupancy*);
     void PushRecord(const Pair*, unsigned);
 };
@@ -59,7 +60,7 @@ struct Stats { void AddBits(unsigned); };
 struct Writer {
     char pad0[0x14];
     unsigned position, f18, padding;
-    char pad20[0x48 - 0x24];
+    char pad20[0x48 - 0x20];
     Pair sequence;
     void* context;
     void AppendBit(bool*);
@@ -72,13 +73,13 @@ struct Writer {
     void WriteOccupancy(Occupancy*);
     void SetPosition(unsigned);
     unsigned GetAlignedBytes();
-    void OptionalID(Pair* id) {
-        bool empty = id->Empty();
+    void OptionalID(Pair* id, bool& empty) {
+        empty = id->Empty();
         AppendBit(&empty);
         if (!empty) WriteID(id);
     }
-    void OptionalSeq(Pair* seq) {
-        bool empty = seq->Empty();
+    void OptionalSeq(Pair* seq, bool& empty) {
+        empty = seq->Empty();
         AppendBit(&empty);
         if (!empty) WriteSeq(seq);
     }
@@ -132,24 +133,43 @@ struct Conduit {
     void WritePacket(Writer*);
 };
 
+struct Bools {
+    short pad;
+    bool seqA;
+    bool peer;
+    bool seqB;
+    bool flag;
+    bool start0;
+    bool start1;
+};
+struct Slots {
+    Pair ack;
+    Pair lost;
+    Pair span;
+};
+
 // FUNCTION: 0066d1f0
 void Conduit::WritePacket(Writer* w)
 {
     Pair time;
     Pair* current = w_timeGetTime(&time);
     unsigned stamp = current->lo;
-    Pair now = { stamp, current->hi };
+    Pair now;
+    now.hi = current->hi;
+    now.lo = stamp;
+    Bools b;
+    Slots L;
     if (opening) {
-        bool start = true;
-        w->AppendBit(&start);
+        b.start1 = true;
+        w->AppendBit(&b.start1);
         w->WriteID(&selfID);
-        w->OptionalID(&peerID);
+        w->OptionalID(&peerID, b.peer);
         w->Write32(&count);
-        w->OptionalSeq(&seqA);
-        w->OptionalSeq(&seqB);
-        bool flag = mode != 2;
-        w->AppendBit(&flag);
-        PortAddress addr(addrC, addrB, addrA);
+        w->OptionalSeq(&seqA, b.seqA);
+        w->OptionalSeq(&seqB, b.seqB);
+        b.flag = mode != 2;
+        w->AppendBit(&b.flag);
+        PortAddress addr(J_(addrA), addrB, J_(addrC));
         w->WriteAddress(&addr);
         lastOpen.lo = stamp;
         lastOpen.hi = now.hi;
@@ -157,35 +177,45 @@ void Conduit::WritePacket(Writer* w)
             firstOpen.lo = stamp;
             firstOpen.hi = now.hi;
         }
+        LogObj* p = g_connectionLog;
         opening = false;
-        LAZYLOG(p, g_connectionLog)
+        if (p == 0) {
+            GetCS()->Enter();
+            p = g_connectionLog;
+            if (p == 0) {
+                static LogObj s(0, "conduit:status");
+                p = &s;
+                g_connectionLog = p;
+            }
+            GetCS()->Leave();
+        }
         if (p->level >= p->cfg->level)
             Log_FormatMessage(p, "%s : connection packet sent", Name());
     } else {
-        if (outbound.Size() >= 63) {
+        Pair c; c.lo = outbound.Size(); *(volatile unsigned*)&c.hi = 0;
+        if (c.lo >= 63) {
             const unsigned reason = 2;
             do {
-                Pair lost = outbound.start;
-                HandlePacketLoss(&now, &lost, &reason);
-            } while (outbound.Size() >= 63);
+                L.lost = outbound.start;
+                HandlePacketLoss(&now, &L.lost, &reason);
+                c.lo = outbound.Size(); *(volatile unsigned*)&c.hi = 0;
+            } while (c.lo >= 63);
         }
-        bool start = false;
-        w->AppendBit(&start);
+        b.start0 = false;
+        w->AppendBit(&b.start0);
         Pair seq;
-        seq.lo = outbound.Front().lo;
-        seq.hi = outbound.Front().hi;
-        w->sequence = seq;
-        Pair span;
-        span.hi = 0;
-        span.lo = outbound.Size() + 1;
+        seq = outbound.Front();
+        { Pair& q = w->sequence; q.hi = seq.hi; q.lo = seq.lo; }
+        L.span.hi = 0;
+        L.span.lo = J_(outbound.Size() + 1);
         unsigned low = seq.lo;
         w->WriteBits(w->context, &low, 32);
-        w->WriteCount(&span);
-        Pair ack = inbound.head;
+        w->WriteCount(&L.span);
+        L.ack = inbound.head;
         Occupancy occ;
         occ.count = 0;
         inbound.BuildOccupancyBits(&occ);
-        w->WriteSeq(&ack);
+        w->WriteSeq(&L.ack);
         w->WriteOccupancy(&occ);
         w->WriteSeq(&seqA);
         w->WriteSeq(&seqB);
@@ -198,21 +228,27 @@ void Conduit::WritePacket(Writer* w)
         }
         if (ib) ib->Write(seq, w);
         if (ia) ia->Write(seq, w);
-        if (padPacket && w->position < padTo) {
-            w->padding = padTo - w->position;
-            w->position = padTo;
+        if (padPacket) {
+            unsigned to = padTo;
+            unsigned pos = w->position;
+            if (pos < to) {
+                w->padding = to - pos;
+                w->position = to;
+            }
         }
         if (ia) {
             if (padPacket) w->SetPosition(w->position - marker);
-            w->position = (w->position + 7) & ~7;
+            w->position = J_((w->position + 7) & ~7);
             ia->Finish(seq, w);
         }
         unsigned bits = w->GetAlignedBytes() * 8;
         outbound.PushRecord(&now, bits);
         stats.AddBits(bits);
         LAZYLOG(p, g_sendLog)
-        if (p->level >= p->cfg->level)
-            Log_FormatMessage(p, "%s : packet #%d sent, outbound leading edge=%d", Name(), seq.lo, outbound.head);
+        if (p->level >= p->cfg->level) {
+            Pair edge = outbound.Front();
+            Log_FormatMessage(p, "%s : packet #%d sent, outbound leading edge=%d", Name(), seq.lo, edge);
+        }
         lastSent = now;
         pending = false;
     }

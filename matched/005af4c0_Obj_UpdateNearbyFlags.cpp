@@ -1,4 +1,5 @@
-// STATUS: 98.6% improved from 96.9%: frame now right (LD struct local/d + align(8) handle copy + FT from/to struct); left: d x/y load roles in the first loop, RayCaster ctor arg registers (filter in edx vs eax)
+// STATUS: 99.6% improved from 98.6%: ray args fixed (int fl = o->filter named local + J_ on the Append arg); left: d x/y load roles in the first loop (Sub/LengthSquared orders, vol, Pad, memberwise operator= sinks no gain)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define _SECURE_SCL 0
 #include <vector>
 #include <math.h>
@@ -145,13 +146,13 @@ bool Condition_OnScreen::UpdateNearbyFlags() {
       Entry* e = *it;
       Struct_CopyWithZeroTail(&from, &e->matrix.pos);
       Struct_CopyWithZeroTail(&to, &point);
-      RayCaster ray(g_rayFilter, o->filter, from, to);
+      int fl = o->filter; RayCaster ray(g_rayFilter, fl, from, to);
       if (world->CastRay(&ray)) visible = false;
     }
     if (inY && inX && visible) {
       if ((*it)->start < 0.0) (*it)->start = g_clock->now;
       if (g_clock->now - (*it)->start >= delay) {
-        owner->Append((*it)->handle.Get());
+        owner->Append(J_((*it)->handle.Get()));
         ++count;
       }
     } else {

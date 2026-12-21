@@ -1,0 +1,1 @@
+005af4c0	99.6	308	42	default	improved from 98.6%: RayCaster arg registers fixed by a named local int fl = o->filter before the ctor plus knobs J_ on the Append arg (fixes the this/point ebx-edi swap); left: d x/y load roles in the first loop (Sub/LengthSquared orders, vol, Pad, barrier, memberwise operator= sinks no gain)

@@ -1,0 +1,1 @@
+00959e00	76.0	925	80	default	improved from 66.5%: hkVector4 with x,y,z,w fields (q2minus1/vec scalarizable) put minusHalf/cross/rotated/vec in the 0x20 slot like the original; sister 006226b0 helper shapes; quat w addMul and quat cross roles still differ

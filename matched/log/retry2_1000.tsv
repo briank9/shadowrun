@@ -1,0 +1,1 @@
+0066d1f0	99.4	901	70	default	improved from 66.9%: name[0x10], Writer pad fix, bools in one slot struct, ack/lost/span slot struct, volatile c.hi=0 loop temp, reason hoisted, seq copied for log, knobs J_ joins; left: now lo/hi store order, PortAddress addrB/addrC load order
