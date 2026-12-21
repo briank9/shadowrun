@@ -1,4 +1,5 @@
-// STATUS: 82.4%
+// STATUS: 97.8% old/low callee-saved ebx/ebp swap; next.value store scheduled after the zero temp stores
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -32,7 +33,7 @@ struct Endpoint {
 };
 struct TextValue {
     union { volatile char text[64]; int aligned[16]; };
-    TextValue() { text[0] = 0; }
+
 };
 struct Id {
     unsigned lo, hi;
@@ -53,7 +54,7 @@ struct DyconetConnectionIdentifier : IdString, PadId, Id {
 };
 struct DyconetConnectionIndex : TextValue, Index {
     virtual void Format();
-    DyconetConnectionIndex(int n = 0) : Index(n) {}
+    DyconetConnectionIndex(int n = 0) : Index(n) { text[0] = 0; }
     void Set(const DyconetConnectionIndex* other) {
         const Index* src = other;
         value = src->value;
@@ -152,6 +153,7 @@ struct DyconetConnection {
     void RemoveClient(Client*);                            // 0x648fd0
     void BootClient(Client*, const int*);                  // 0x64e0d0
     void vf18();
+    const char* Name() { return name; }
 };
 
 // FUNCTION: 0064f0b0
@@ -162,7 +164,7 @@ void DyconetConnection::vf18()
     LAZYLOG(g_assume, log, 1)
     int level = log->cfg->level;
     if (log->level >= level)
-        Log_FormatMessage(log, "%s: assuming authority", name);
+        Log_FormatMessage(log, "%s: assuming authority", Name());
 
     Client* old = authority;
     old->SetFlag(false);
@@ -176,14 +178,14 @@ void DyconetConnection::vf18()
     index.Set(&localIndex);
     id.Set(&localId);
     authority = localClient;
-    address.mode = 4;
-    address.text[0] = 0;
     authority->SetFlag(true);
+    address.mode = 4;
+    { char& q = address.text[0]; q = 0; }
     if (leave) {
         LAZYLOG(g_leave, log, 1)
         int level = log->cfg->level;
         if (log->level >= level)
-            Log_FormatMessage(log, "%s: removing old authority, migration with leave requested", name);
+            Log_FormatMessage(log, "%s: removing old authority, migration with leave requested", Name());
         Message message;
         message.endpoint = endpoint;
         message.id.Set(&old->id);
@@ -206,7 +208,7 @@ void DyconetConnection::vf18()
             LAZYLOG(g_boot, log, 1)
             int level = log->cfg->level;
             if (log->level >= level)
-                Log_FormatMessage(log, "%s: booting %s due to failure to migrate", name, client->name);
+                Log_FormatMessage(log, "%s: booting %s due to failure to migrate", J_(name), J_(client->name));
             int reason = 3;
             BootClient(client, &reason);
         }

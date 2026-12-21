@@ -1,4 +1,4 @@
-// STATUS: 98.8% identity joins J_ on: jac.velScale * step.vel + out[2], t, f, ib.w; left: 0d1 fld dword ptr [esp + 0x40] | de1 fld dword ptr [ecx + 0x10]
+// STATUS: 99.3% J_ joins + no-code self-assigns dAa.x (after s1) and a.ang.x (after a.ang.addR3); left: ia.mul3 x fld order (479), b.ang.addR3 y fld order (4e3)
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -61,6 +61,7 @@ void Physics_SolveContactPair(const Info& info, const Step& step, const Jac& jac
     d.setMul4(jac.lin, d);
     x.setAdd4(y, x);
     hkVector4 s1; s1.setAdd4(x, d);
+    dAa.x = dAa.x;
 
     hkVector4 sAl = a.sumLin;
     hkVector4 sAa = a.sumAng;
@@ -100,6 +101,7 @@ void Physics_SolveContactPair(const Info& info, const Step& step, const Jac& jac
     ia.mul3(jac.ang0);
     ib.mul3(jac.ang1);
     a.ang.addR3(ia);
+    a.ang.x = a.ang.x;
     b.ang.addR3(ib);
     *out += imp;
 }

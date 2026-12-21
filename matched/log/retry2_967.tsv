@@ -1,0 +1,1 @@
+00528510	85.0	3285	28	default	improved from 81.2%: column j-loop (cl unrolls) + sink-picked leaf forms per row; col0 cvtsd2ss vs cvtpd2ps and mulsd roles remain
