@@ -1,0 +1,1 @@
+00a56380	35.3	707	74	/O2 /Gy /EHsc /GS-	improved from 2.0%: rewritten as Havok queryAabb (inlined convertToUint16 unrolled, hkArray pushBack/setSize, rejection test); x87 top fixed by knobs dead Pad block; left: loop-head alignment padding, minX/maxZ register rotation

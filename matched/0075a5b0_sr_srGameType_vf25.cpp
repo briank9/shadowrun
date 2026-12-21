@@ -1,4 +1,4 @@
-// STATUS: 99.1% only spill slots of session/this/list/world differ (orig asc: session,value,this,list,world)
+// STATUS: 99.5% only spill slots of list/world and the Handle struct differ (orig asc: gap4c,session,value,this,list,world)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_heap;                                     // 0x11e86d8
@@ -162,7 +162,7 @@ struct srGameType : gaia::gaiaGameType {
     virtual void vf25();
 };
 
-struct L2 { Handle value; L2() {} };
+struct L2 { int d0; Handle value; L2() {} };
 struct L0 { int i; int team; L0() {} };
 struct Locals {
     Key resource;                 // 0x24

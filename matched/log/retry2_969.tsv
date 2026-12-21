@@ -1,0 +1,1 @@
+00a63c90	100.0	1500	14	/O2 /Gy	improved from 2.0%: x87 /O2 /Gy, file-local static noinline helper F (00a63b40) with param order (v, scale, aabb, TP), vertex ptrs computed in both index-type branches

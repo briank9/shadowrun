@@ -1,76 +1,102 @@
-// FUNCTION: 0x00a63c90
-// STATUS: 2.0% (draft partial; hkStorageExtendedMeshShape vf06)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-struct hkVec4 { float x, y, z, w; };
-struct hkAabb { hkVec4 min, max; };
-struct hkShapeSub;
-struct hkSubpart {
-    char pad[0x18];
-    int m_numShapes;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+struct hkTransform;
+struct __declspec(align(16)) hkVector4 {
+  float x, y, z, w;
+  void setTransformedPos(const hkTransform& t, const hkVector4& v);
+  __forceinline void setAll(float r) { x = r; y = r; z = r; w = r; }
+  __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
+  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = 0.0f; }
+  __forceinline void setMin4(const hkVector4& a, const hkVector4& b) { x = a.x < b.x ? a.x : b.x; y = a.y < b.y ? a.y : b.y; z = a.z < b.z ? a.z : b.z; w = a.w < b.w ? a.w : b.w; }
+  __forceinline void setMax4(const hkVector4& a, const hkVector4& b) { x = a.x > b.x ? a.x : b.x; y = a.y > b.y ? a.y : b.y; z = a.z > b.z ? a.z : b.z; w = a.w > b.w ? a.w : b.w; }
 };
-struct hkShapeContainer {
-    char pad[0x18];
-    hkShapeSub** m_shapes;
-    int m_numShapes;
-};
-struct hkShapeSubVtbl {
-    void* f[6];
-    void (__stdcall *getAabb)(const void* t, float tol, hkAabb* out);
-};
-struct hkShapeSub { hkShapeSubVtbl** vtbl; };
+struct hkAabb { hkVector4 m_min, m_max; __forceinline void includePoint(const hkVector4& p) { m_min.setMin4(m_min, p); m_max.setMax4(m_max, p); } };
+struct TP { const hkTransform* p; };
+static __declspec(noinline) void F(const hkVector4& b, hkAabb& aabb, const hkVector4& a, TP t)
+{
+  hkVector4 v; v.setMul4(b, a);
+  hkVector4 w; w.setTransformedPos(*t.p, v);
+  aabb.includePoint(w);
+}
 
-void Havok_hk_00a63b40(const void* t);
-
+struct hkShape {
+  virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05();
+  virtual void getAabb(const hkTransform& localToWorld, float tolerance, hkAabb& out) const;
+};
+struct TrianglesSubpart {
+  char pad0[0x18];
+  int m_numTriangleShapes;
+  const float* m_vertexBase;
+  int m_vertexStriding;
+  int m_numVertices;
+  const void* m_indexBase;
+  signed char m_stridingType;
+  char pad2d[3];
+  int m_indexStriding;
+  int m_triangleOffset;
+};
+struct ShapesSubpart {
+  char pad0[0x18];
+  const hkShape* const* m_childShapes;
+  int m_numChildShapes;
+  char pad20[0x50];
+};
 struct hkStorageExtendedMeshShape {
-    char pad0[0x34];
-    hkSubpart* m_triSubparts;
-    int m_numTriSubparts;
-    char pad1[0x04];
-    hkShapeContainer* m_shapeSubparts;
-    int m_numShapeSubparts;
-    char pad2[0x14];
-    float m_radius;
-    void vf06(const void* t, float tol, hkAabb* out);
+  void* vtbl;
+  char pad4[0x1c];
+  hkVector4 m_scaling;
+  int m_pad30;
+  TrianglesSubpart* m_trianglesSubparts;
+  int m_numTrianglesSubparts;
+  int m_pad3c;
+  ShapesSubpart* m_shapesSubparts;
+  int m_numShapesSubparts;
+  char pad48[0x14];
+  float m_triangleRadius;
+  void getAabb(const hkTransform& localToWorld, float tolerance, hkAabb& out) const;
 };
 
-void hkStorageExtendedMeshShape::vf06(const void* t, float tol, hkAabb* out) {
-    out->min.x = out->min.y = out->min.z = out->min.w = 3.40282e+38f;
-    out->max.x = out->max.y = out->max.z = out->max.w = -3.40282e+38f;
-    float extra = m_radius + tol;
-    for (int i = 0; i < m_numTriSubparts; ++i) {
-        hkSubpart* sp = (hkSubpart*)((char*)m_triSubparts + i * 0x38);
-        hkAabb sub;
-        sub.min.x = sub.min.y = sub.min.z = sub.min.w = 3.40282e+38f;
-        sub.max.x = sub.max.y = sub.max.z = sub.max.w = -3.40282e+38f;
-        for (int j = 0; j < sp->m_numShapes; ++j) {
-            Havok_hk_00a63b40(t);
-            Havok_hk_00a63b40(t);
-            Havok_hk_00a63b40(t);
-        }
-        sub.min.x -= extra; sub.min.y -= extra; sub.min.z -= extra; sub.min.w -= extra;
-        sub.max.x += extra; sub.max.y += extra; sub.max.z += extra; sub.max.w += extra;
-        if (sub.min.x < out->min.x) out->min.x = sub.min.x;
-        if (sub.min.y < out->min.y) out->min.y = sub.min.y;
-        if (sub.min.z < out->min.z) out->min.z = sub.min.z;
-        if (sub.min.w < out->min.w) out->min.w = sub.min.w;
-        if (sub.max.x > out->max.x) out->max.x = sub.max.x;
-        if (sub.max.y > out->max.y) out->max.y = sub.max.y;
-        if (sub.max.z > out->max.z) out->max.z = sub.max.z;
-        if (sub.max.w > out->max.w) out->max.w = sub.max.w;
+// FUNCTION: 00a63c90
+void hkStorageExtendedMeshShape::getAabb(const hkTransform& localToWorld, float tolerance, hkAabb& out) const
+{
+  out.m_min.setAll(3.40282e+38f);
+  out.m_max.setNeg4(out.m_min);
+  float tol = m_triangleRadius + tolerance;
+  for (int s = 0; s < m_numTrianglesSubparts; s++) {
+    const TrianglesSubpart& part = m_trianglesSubparts[s];
+    hkAabb sub;
+    sub.m_min.setAll(3.40282e+38f);
+    sub.m_max.setNeg4(out.m_min);
+    for (int i = 0; i < part.m_numTriangleShapes; i++) {
+      const hkVector4* v0; const hkVector4* v1; const hkVector4* v2;
+      if (part.m_stridingType == 1) {
+        const unsigned short* tri = (const unsigned short*)((const char*)part.m_indexBase + part.m_indexStriding * i);
+        v0 = (const hkVector4*)((const char*)part.m_vertexBase + part.m_vertexStriding * tri[0]);
+        v1 = (const hkVector4*)((const char*)part.m_vertexBase + part.m_vertexStriding * tri[1]);
+        v2 = (const hkVector4*)((const char*)part.m_vertexBase + part.m_vertexStriding * tri[2]);
+      } else {
+        const int* tri = (const int*)((const char*)part.m_indexBase + part.m_indexStriding * i);
+        v0 = (const hkVector4*)((const char*)part.m_vertexBase + part.m_vertexStriding * tri[0]);
+        v1 = (const hkVector4*)((const char*)part.m_vertexBase + part.m_vertexStriding * tri[1]);
+        v2 = (const hkVector4*)((const char*)part.m_vertexBase + part.m_vertexStriding * tri[2]);
+      }
+      TP q = { &localToWorld };
+      F(*v0, sub, m_scaling, q);
+      F(*v1, sub, m_scaling, q);
+      F(*v2, sub, m_scaling, q);
     }
-    for (int i = 0; i < m_numShapeSubparts; ++i) {
-        hkShapeContainer* sc = &m_shapeSubparts[i];
-        for (int j = 0; j < sc->m_numShapes; ++j) {
-            hkAabb sub;
-            (*sc->m_shapes[j]->vtbl)->getAabb(t, tol, &sub);
-            if (sub.min.x < out->min.x) out->min.x = sub.min.x;
-            if (sub.min.y < out->min.y) out->min.y = sub.min.y;
-            if (sub.min.z < out->min.z) out->min.z = sub.min.z;
-            if (sub.min.w < out->min.w) out->min.w = sub.min.w;
-            if (sub.max.x > out->max.x) out->max.x = sub.max.x;
-            if (sub.max.y > out->max.y) out->max.y = sub.max.y;
-            if (sub.max.z > out->max.z) out->max.z = sub.max.z;
-            if (sub.max.w > out->max.w) out->max.w = sub.max.w;
-        }
+    sub.m_min.x -= tol; sub.m_min.y -= tol; sub.m_min.z -= tol; sub.m_min.w -= tol;
+    sub.m_max.x += tol; sub.m_max.y += tol; sub.m_max.z += tol; sub.m_max.w += tol;
+    out.m_min.setMin4(out.m_min, sub.m_min);
+    out.m_max.setMax4(out.m_max, sub.m_max);
+  }
+  for (int s = 0; s < m_numShapesSubparts; s++) {
+    const ShapesSubpart& part = m_shapesSubparts[s];
+    for (int i = 0; i < part.m_numChildShapes; i++) {
+      hkAabb sub;
+      part.m_childShapes[i]->getAabb(localToWorld, tolerance, sub);
+      out.m_min.setMin4(out.m_min, sub.m_min);
+      out.m_max.setMax4(out.m_max, sub.m_max);
     }
+  }
 }
