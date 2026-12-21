@@ -1,0 +1,3 @@
+00610100	0.0	60	0		NOT ATTEMPTED: 845-byte EH function with 3 inline hkAllCdPointCollector arrays, lock guards, cache iteration, vcalls; no file written
+00c1f4c0	32.9	900	4	/O2 /Gy /EHsc	vehicle-style x87 init with pow loops; body from Ghidra; frame 0x30 short (3 vec locals) and f2/f3 term order differ
+008cc0f0	5.9	500	1	/O2 /Gy /EHsc /arch:SSE2	rough draft only; EH frame and collector layouts not reconstructed

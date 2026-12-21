@@ -1,0 +1,3 @@
+00ac0370	8.6	900	6	/O2 /Gy /GS- /EHs-c-	hkBallSocketChainData::vf07 structure right, insn 33.7%; regalloc/spills differ
+00b3daf0	59.2	900	8	/O2 /Gy	hkQuaternion shortest rotation; insn 92%; needs RTM (unavailable) + cross operand order
+00a5c650	68.4	600	5	/O2 /Gy	hkAabbUtil::calcAabb x87; align(16) vec4; temp slot order differs

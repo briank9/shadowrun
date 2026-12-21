@@ -1,36 +1,50 @@
-// STATUS: 16.4% (from twin 00473630)
+// STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* lpAddend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* lpAddend);
 extern "C" void __stdcall Mem_Free(void* p, void* heap);
 extern "C" void* g_11e86d8;
 
-struct RefStr {
-    char* m_ptr;
-
-    RefStr* __thiscall run(char* a, char* b);
-    void addRef()
-    {
-        if (m_ptr) {
-            InterlockedIncrement((long volatile*)(m_ptr - 4));
+struct WS {
+    char* s;
+    WS& operator=(const wchar_t* w);
+    __forceinline long* Rc() { return (long*)(s - 4); }
+    __forceinline void Release() {
+        if (s != 0) {
+            if (InterlockedDecrement(Rc()) == 0) {
+                Mem_Free(s - 4, g_11e86d8);
+            }
         }
     }
-    void release()
-    {
-        if (m_ptr && InterlockedDecrement((long volatile*)(m_ptr - 4)) == 0) {
-            Mem_Free(m_ptr - 4, g_11e86d8);
-        }
+    __forceinline void AddRef() {
+        if (s != 0) InterlockedIncrement(Rc());
     }
-    ~RefStr() { release(); }
-    RefStr& operator=(RefStr rhs);
+};
+struct Node { char pad[0x30]; char* val; };
+struct Iter { Node* n; };
+struct Map {
+    int pad;
+    Node* head;
+    Iter* find(Iter* out, unsigned key);
+};
+struct Holder {
+    char pad[0xc];
+    Map map;
+    bool Get(unsigned key, WS* out);
 };
 
 // FUNCTION: 0046f930
-RefStr& RefStr::operator=(RefStr rhs)
+bool Holder::Get(unsigned key, WS* out)
 {
-    RefStr* r = rhs.run(m_ptr, rhs.m_ptr);
-    release();
-    m_ptr = r->m_ptr;
-    addRef();
-    return *this;
+    Map* m = &map;
+    Iter it;
+    Node* n = m->find(&it, key)->n;
+    if (n != m->head) {
+        out->Release();
+        out->s = n->val;
+        out->AddRef();
+        return true;
+    }
+    *out = L"";
+    return false;
 }

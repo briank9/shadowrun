@@ -1,14 +1,14 @@
-// STATUS: 4.5% partial; see log
-struct A73710 {
-  int vt;
-  unsigned char b4;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc
+struct Data { char b4; Data() : b4(0) {} };
+struct Poly { virtual void f0(); };
+struct A73710 : Data, Poly {
   void* p8;
-  void Ctor(void* a);
+  A73710(void* a);
+  virtual void f0();
 };
 
 // FUNCTION: 00a73710
-void A73710::Ctor(void* a) {
-  b4 = 0;
-  vt = 0xfcde54;
-  p8 = a;
-}
+A73710::A73710(void* a) : p8(a) {}
+void A73710::f0() {}
+void Poly::f0() {}

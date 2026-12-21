@@ -1,0 +1,1 @@
+0088c460	91.3	420	10	default	unchanged: sink of all 216 decl orders of the ax/bx/cx locals gave max 91.2 byte (94.5 insn); multiply load/roles in the parent-chain loop still differ (orig loads t.r0.x into xmm3 before l.r0.x)

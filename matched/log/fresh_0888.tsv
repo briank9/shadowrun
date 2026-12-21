@@ -1,0 +1,3 @@
+0053d150	100.0	150	3	default	MATCH: lo/min side written as float compare a<lo (roles swap), hi side as (double)a>(double)hi
+0060bfd0	92.9	300	25	default	unchanged: only push esi/mov esi,[v] placement differs (orig computes elem ptr first); accessors, locals, Tn, volatile, forceinline Nrm all give same 92.9
+006a6d30	100.0	0	0	default	already STATUS: MATCH (untouched)

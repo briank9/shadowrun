@@ -1,0 +1,3 @@
+008bb5b0	100.0	150	4		MATCH: QW* p = dst ? dst : dst; (Tn join) before the first!=last test loads dst early; diff computed inside the if from p
+0090b940	100.0	60	3	/O2 /Gy /EHsc	MATCH: declare ClearPtrArray() throw() so no EH state store between the 0xcc and 0xb8 member dtors
+00554760	83.8	300	5		improved from 82.5%: greedy per-element leaf-form search (operator()(i,j) on elems 1,5); remaining diff is SSE2 xmm role/scheduling
