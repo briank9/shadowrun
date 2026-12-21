@@ -1,4 +1,5 @@
-// STATUS: 32.2% TSV 4193, return at 4262 bytes (32.1 true), emitted 4252. Same frame and calls, cell index reloads, path query slots and cleanup differ
+// STATUS: 33.8% (4252 of 4262 bytes) same frame and calls; small-local stack slots differ throughout (orig packs them into 0x4b-0x84), cell index reloads differ
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // The batch table ends inside the last call. The routine returns at 005e6d45
 // after the node loop and stack cookie check (4262 bytes total).
 extern void* g_heap;
@@ -185,7 +186,9 @@ bool Grid::ProcessAllCellsLoop()
         int dir;
         int tile = Area(static_cast<volatile int&>(index)).Dispatch(0xff3,&dir);
         int first = TestBlockedAt(index,tile,dir,false);
-        int second = 0xfff, third = 0xfff, fourth = 0xfff;
+        int second = 0xfff;
+        int third = 0xfff;
+        int fourth = 0xfff;
         for (int t=0; t<16; ++t) {
             if (SearchNeighbourRayHit(index,t,&dir)) TestBlockedAt(index,t,dir,true);
             for (int d=0; d<16; ++d) {
@@ -193,7 +196,7 @@ bool Grid::ProcessAllCellsLoop()
                 if (zone == first || zone == second || zone == third || zone == fourth)
                     continue;
                 if ((*static_cast<Tables* volatile*>(g_world->tables))->regions[
-                        static_cast<volatile short*>(areaMap)[index]].tiles[t].Check(d,0xff3,&g_context)) {
+                        static_cast<volatile short*>(areaMap)[index]].tiles[t].Check(J_(d),0xff3,&g_context)) {
                     int id = TestBlockedAt(index,t,d,false);
                     if (id != 0xfff) {
                         if (second == 0xfff) second = id;
@@ -218,7 +221,7 @@ bool Grid::ProcessAllCellsLoop()
         int tile = Area(index).Dispatch(0,&dir);
         if (tile != -1) {
             ref.Init();
-            ApplyCommand(index,tile,dir,&ref);
+            ApplyCommand(index,tile,J_(dir),&ref);
             bool found;
             Resolve(&ref,0,0,&found,0);
             if (!found) TestBlockedAt(index,tile,dir,true);
@@ -274,9 +277,9 @@ bool Grid::ProcessAllCellsLoop()
             msg.Format(L"Node for map size %d at %f, %f, %f is not connected from grid.\n",
                        type,pos.pos.x,pos.pos.y,pos.pos.z);
             GetTables()->error.Assign(msg.text);
-            nodes[i].disconnected = true;
+            { bool& q = nodes[i].disconnected; q = true; }
         } else if (type != 4) {
-            int id = GetZone(pos).id;
+            int id = J_(GetZone(pos).id);
             Flags flags;
             flags.a = flags.b = 1;
             flags.c = flags.d = 0;

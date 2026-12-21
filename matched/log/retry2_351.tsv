@@ -1,0 +1,1 @@
+00979dd0	47.4	1056	46	default	unchanged: struct-slot frame now exact (0xb4) and insn 71->90.3% in scratch retry2_351_p.cpp, but byte score only 39.8% (orbit block and Lerp lack cvtss2sd mem folds, +24B shift)

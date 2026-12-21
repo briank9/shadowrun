@@ -1,0 +1,1 @@
+00b5a910	70.7	1460	60	/O2 /Gy /GS- /EHs-c-	improved from 0.0%: rewritten as hkCharacterProxy::integrateWithCollectors (sister 00b5ba00 types); frame mapped with 2 slot structs; castRay hkBool via explicit result ptr; left x87 add4/mul4 order, loop preheader, reserve regs
