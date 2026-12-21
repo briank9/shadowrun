@@ -1,20 +1,16 @@
-// STATUS: 2.6% (from twin 00654540)
-namespace Netlib {
-struct LiveAdvertisedGame {
-    char pad_0[0xec];
-    int field_ec;
-    int field_f0;
-    int vf00();
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
+struct Obj {
+    char pad_0[0x30];
+    bool flag;
+    char pad_31[0x78 - 0x31];
+    std::vector<int*> v;
+    int F();
 };
-}
-
 // FUNCTION: 0058b880
-namespace Netlib {
-int LiveAdvertisedGame::vf00()
+int Obj::F()
 {
-    if (field_ec == 1 && (field_f0 == 0 || field_f0 == 1)) {
-        return 0;
-    }
-    return 1;
-}
+    return flag || !v.empty();
 }

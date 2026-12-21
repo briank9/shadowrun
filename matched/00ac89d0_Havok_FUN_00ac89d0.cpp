@@ -1,7 +1,8 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} };
+struct HkF { char pad_0[0x3030]; float v; hkBool Eq() const; };
 // FUNCTION: 00ac89d0
-struct HkF { char pad_0[0x3030]; float v; void Eq(bool* out); };
-void HkF::Eq(bool* out) {
-    bool r = (v != 3.402820018375656e+38);
-    *out = r;
+hkBool HkF::Eq() const {
+    return v != 3.402820018375656e+38;
 }

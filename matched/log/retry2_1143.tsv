@@ -1,0 +1,2 @@
+00988cd2	100.0	900	22	/O1 /Gy /hotpatch	improved from 28.9%: MATCH, static noinline __stdcall dst=eax src=stack; src copied to local before the if, loop writes s[diff]
+009c5ae0	36.8	1500	40	/O2 /Gy	improved from 16.2%: FindIt inline + bool b=false; if (it != m_end) b = true; still lacks esi copy of m_end and bare setne al (unsigned char return gives setne al)

@@ -1,0 +1,2 @@
+00988c1f	100.0	35	4	/O1 /Gy	improved from 1.9%: MATCH, static noinline __stdcall helper + same-file caller gives a=eax b=ecx n=stack ret 4
+0099d560	100.0	36	3	/O2 /Gy	improved from 83.3%: MATCH, _ReadWriteBarrier() after the vptr store keeps xor ecx,ecx after it

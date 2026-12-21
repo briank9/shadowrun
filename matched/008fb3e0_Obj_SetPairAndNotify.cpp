@@ -1,6 +1,8 @@
+// STATUS: MATCH
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 extern char g_notifyData;
+template<class T> inline T Tn(T x){ return x ? x : x; }
 struct Obj {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
@@ -22,8 +24,9 @@ struct Obj {
 };
 // FUNCTION: 008fb3e0
 void Obj::SetPairAndNotify(int a, int b) {
-    first = a;
+    int xa = Tn(a);
     second = b;
+    first = xa;
     _ReadWriteBarrier();
     Notify(&g_notifyData);
 }

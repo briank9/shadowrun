@@ -1,0 +1,3 @@
+00bb7250	100.0	300	4	/O1 /Gy /MD	improved from 38.9%: MATCH; returns old next (eax kept live), list head via FreeList sub-struct, /O1 gives add edx,0xa4
+00408940	100.0	300	4	/O2 /Gy	improved from 27.0%: MATCH; dead nonce_lo = 0 in data-base ctor makes xor zero reg, ref-form nonce_hi store
+0042ef10	75.7	900	14	/O2 /Gy	improved from 16.2%: data base with dead a = 0 gives xor zero reg; x param load order still differs

@@ -1,12 +1,15 @@
-// STATUS: 38.9%
-// FLAGS: /O2 /Gy /MD
+// STATUS: MATCH
+// FLAGS: /O1 /Gy /MD
+struct FreeNode;
+struct FreeList { FreeNode* head; void Push(FreeNode* n); };
+struct Owner { char pad_0[0xa4]; FreeList freeList; };
+struct FreeNode { FreeNode* next; FreeNode* prev; FreeNode* PushFreeNode(Owner* owner); };
+inline void FreeList::Push(FreeNode* n) { n->next = head; head = n; }
 // FUNCTION: 00bb7250
-struct Owner { char pad_0[0xa4]; int head; };
-struct FreeNode { volatile int link0; volatile int link1; void PushFreeNode(int owner); };
-void FreeNode::PushFreeNode(int owner) {
-    *(int*)link1 = link0;
-    ((int*)link0)[1] = link1;
-    Owner* o = (Owner*)owner;
-    link0 = o->head;
-    o->head = (int)this;
+FreeNode* FreeNode::PushFreeNode(Owner* owner) {
+    FreeNode* n = next;
+    prev->next = n;
+    next->prev = prev;
+    owner->freeList.Push(this);
+    return n;
 }

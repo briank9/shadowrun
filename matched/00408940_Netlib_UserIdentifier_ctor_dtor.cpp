@@ -1,10 +1,10 @@
-// STATUS: 27.0% dead store kept via a non-polymorphic data base ctor; remaining: param load placement and zero reg for name[0]
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct UserIdentifierData {
     char name[0x44];
     unsigned nonce_lo;
     unsigned nonce_hi;
-    UserIdentifierData() { nonce_hi = 0x80000000; name[0] = 0; }
+    UserIdentifierData() { nonce_lo = 0; { unsigned& q = nonce_hi; q = 0x80000000; } name[0] = 0; }
 };
 struct UserIdentifier : UserIdentifierData {
     virtual void Dummy();

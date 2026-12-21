@@ -1,18 +1,15 @@
-// FLAGS: /O1 /Gy
-// FUNCTION: 0042ef10 ??0PortAddress@Netlib@@QAE@III@Z
-struct Name {
+// STATUS: 75.7% byte zero + vptr order ok; x param still loaded after the xor (orig: x->ecx first, zero in edx)
+// FLAGS: /O2 /Gy
+struct PortAddressData {
     char s[0x40];
-    Name() { s[0] = 0; }
-};
-struct Addr {
     unsigned a, b, c;
-    Addr(unsigned x, unsigned y, unsigned z) : a(x), b(y), c(z) {}
+    PortAddressData() { a = 0; s[0] = 0; }
 };
 namespace Netlib {
-struct PortAddress : Name {
+struct PortAddress : PortAddressData {
     virtual void Dummy();
-    Addr addr;
     PortAddress(unsigned a, unsigned b, unsigned c);
 };
 }
-Netlib::PortAddress::PortAddress(unsigned a, unsigned b, unsigned c) : addr(a, b, c) {}
+// FUNCTION: 0042ef10 ??0PortAddress@Netlib@@QAE@III@Z
+Netlib::PortAddress::PortAddress(unsigned x, unsigned y, unsigned z) { { unsigned& q = a; q = x; } b = y; c = z; }
