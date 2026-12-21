@@ -1,0 +1,2 @@
+00b35270	100.0	0	1	/O2 /Gy	unchanged: already MATCH
+00744980	100.0	1500	22	default	improved from 50.0%: callee is a thiscall member of the same object (ecx passed through) + if/return two calls that cl tail-merges

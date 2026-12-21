@@ -1,13 +1,23 @@
-// STATUS: 50.0% original loads the param before the lea of the pointer; register choice differs (eax/edx vs ecx)
+// STATUS: MATCH
+// The callee 0x744440 is a thiscall member of the same object (ecx = this passed through, never read),
+// and the source is two calls that cl tail-merges (push of out hoisted above the branch).
 extern char g_1953f7c;
-void __stdcall Str_FormatWide(void* p, int v);
+struct Output;
+struct EntryVec { int alloc; void** first; void** last; void** end; };
 struct DispObj {
-    void Dispatch(int a);
+    char pad_0[0x78];
+    EntryVec a78;
+    char pad_88[0xa8 - 0x88];
+    EntryVec aa8;
+    void Str_FormatWide(EntryVec& entries, Output* out);
+    void Dispatch(Output* out);
 };
 
 // FUNCTION: 00744980
-void DispObj::Dispatch(int a) {
-    char* p = (char*)this + 0x78;
-    if (g_1953f7c == 0) p = (char*)this + 0xa8;
-    Str_FormatWide(p, a);
+void DispObj::Dispatch(Output* out) {
+    if (g_1953f7c != 0) {
+        Str_FormatWide(a78, out);
+        return;
+    }
+    Str_FormatWide(aa8, out);
 }

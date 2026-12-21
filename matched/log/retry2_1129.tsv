@@ -1,0 +1,3 @@
+00aa06a0	100.0	120	1	default	improved from 38.2%: forwarder to same-file static noinline helper (eax/ecx/esi + 2 stack args via 5-param body rebuilt from aa0630)
+00aa06d0	100.0	60	1	default	improved from 38.2%: twin of 00aa06a0 with fe0a04/fcc408 class globals
+00aa2b10	100.0	120	2	default	improved from 64.7%: static noinline + dummy caller, char param as int (char param went to a register)

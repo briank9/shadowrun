@@ -1,0 +1,2 @@
+00bb7116	100.0	300	2	/O1 /Gy	improved from 65.7%: MATCH; callee is static regcall helper (arg in esi) written in-file; global read in if-test then copied to local inside the if
+009e3610	100.0	150	2	COMPILER:1310 /O2 /Gy /arch:SSE	improved from 0.0%: MATCH; static noinline regcall helper (state in eax, input ptr in ecx) with a dummy caller in the same file
