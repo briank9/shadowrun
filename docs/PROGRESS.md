@@ -73,7 +73,7 @@ _As of 2026-12-21 04:00 UTC (updated with every claim, renew and batch commit; a
 | FiveDollarBagel | - | 65 |
 | BumJamas2 | - | 25 |
 | briank9 | 2: far_384, far_385 | 8 |
-| Bryman360 | 9: retry2_960, retry2_962, retry2_963, retry2_964, retry2_965, retry2_966, retry2_967, retry2_969, retry2_972 | 0 |
+| Bryman360 | 10: retry2_960, retry2_962, retry2_963, retry2_964, retry2_965, retry2_966, retry2_967, retry2_969, retry2_972, retry2_975 | 0 |
 
 ## Latest matches
 
