@@ -1,0 +1,1 @@
+00a0c180	24.0	1194	66	1310 /O2 /Gy /arch:SSE	new file from 5.1 sister 00a0a500 (7-ch downmix/mix, ChPtrs slot struct); AK_MIN prefetch clamps, knobs vol(valid)+J_(m_pOut), interleaved mix-pointer increments; allpass n/this register choice and slot order differ

@@ -1,10 +1,11 @@
-// STATUS: 47.5% Stack frame matches (0x1d8). Cursor and handle slots, branches and register choices differ.
+// STATUS: 51.2% Frame 0x1d8 matches; first Cursor slot lands at esp+0x88 (orig 0x70, disp8) so 0x459-0x15ab is shifted; Next() climb stores cur in-loop, handle-copy slots and eax/ecx/edx rotation differ. A volatile flags read in FlagBit matches the tail exactly but scores 51.15.
 #define _SECURE_SCL 0
 #include <vector>
 #include <math.h>
 #pragma intrinsic(fabs)
 
 typedef unsigned char Byte;
+template<class T> inline T J_(T x){ return x ? x : x; }
 struct Obj;
 struct __declspec(align(8)) HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -111,9 +112,7 @@ struct Entry {
     Handle item, other;
     int value, count;
     float distance;
-    Entry(Handle id, int v, int n, float d) : item(id), value(v), count(n), distance(d) {
-        other.value = 0;
-    }
+    Entry(Handle id, int v, int n, float d) { item = id; other.value = 0; value = v; count = n; distance = d; }
     Entry(Handle id, float d) : other(id), distance(d) { item.value = 0; }
     Entry& operator=(const Entry& r) {
         item = r.item; other = r.other; value = r.value; count = r.count; distance = r.distance;
@@ -218,6 +217,132 @@ struct Obj {
         return bits.f;
     }
 };
+struct SettingsI {
+    virtual void d0();
+    virtual void d1();
+    virtual void d2();
+    virtual void d3();
+    virtual void d4();
+    virtual void d5();
+    virtual void d6();
+    virtual void d7();
+    virtual void d8();
+    virtual void d9();
+    virtual void d10();
+    virtual void d11();
+    virtual void d12();
+    virtual void d13();
+    virtual void d14();
+    virtual void d15();
+    virtual void d16();
+    virtual void d17();
+    virtual void d18();
+    virtual void d19();
+    virtual void d20();
+    virtual void d21();
+    virtual void d22();
+    virtual void d23();
+    virtual void d24();
+    virtual void d25();
+    virtual void d26();
+    virtual void d27();
+    virtual void d28();
+    virtual void d29();
+    virtual void d30();
+    virtual void d31();
+    virtual void d32();
+    virtual void d33();
+    virtual void d34();
+    virtual float Threshold(int, int);
+};
+struct OwnerI {
+    virtual void d0();
+    virtual void d1();
+    virtual void d2();
+    virtual void d3();
+    virtual void d4();
+    virtual void d5();
+    virtual void d6();
+    virtual void d7();
+    virtual void d8();
+    virtual void d9();
+    virtual void d10();
+    virtual void d11();
+    virtual void d12();
+    virtual void d13();
+    virtual void d14();
+    virtual void d15();
+    virtual void d16();
+    virtual void d17();
+    virtual void d18();
+    virtual void d19();
+    virtual void d20();
+    virtual void d21();
+    virtual void d22();
+    virtual void d23();
+    virtual void d24();
+    virtual void d25();
+    virtual void d26();
+    virtual void d27();
+    virtual void d28();
+    virtual void d29();
+    virtual void d30();
+    virtual void d31();
+    virtual void d32();
+    virtual void d33();
+    virtual void d34();
+    virtual void d35();
+    virtual void d36();
+    virtual void d37();
+    virtual void d38();
+    virtual void d39();
+    virtual void d40();
+    virtual void d41();
+    virtual void d42();
+    virtual void d43();
+    virtual void d44();
+    virtual void d45();
+    virtual void d46();
+    virtual void d47();
+    virtual void d48();
+    virtual void d49();
+    virtual void d50();
+    virtual void d51();
+    virtual void d52();
+    virtual void d53();
+    virtual void d54();
+    virtual void d55();
+    virtual void d56();
+    virtual void d57();
+    virtual void d58();
+    virtual void d59();
+    virtual void d60();
+    virtual void d61();
+    virtual void d62();
+    virtual void d63();
+    virtual void d64();
+    virtual void d65();
+    virtual void d66();
+    virtual void d67();
+    virtual void d68();
+    virtual void d69();
+    virtual void d70();
+    virtual void d71();
+    virtual void d72();
+    virtual void d73();
+    virtual void d74();
+    virtual void d75();
+    virtual void d76();
+    virtual void d77();
+    virtual void d78();
+    virtual void d79();
+    virtual void d80();
+    virtual void d81();
+    virtual void d82();
+    virtual void d83();
+    virtual void d84();
+    virtual int Id154();
+};
 namespace gaia {
 struct AIEntity {
     void vf01();
@@ -290,10 +415,11 @@ struct srAIEntity : gaia::AIEntity {
     Vec3 reference, target;
     void vf01();
     bool Find(const int&);
+    __forceinline bool FlagBit(int n) { return (flags >> n) & 1; }
     __forceinline bool CheckBlend() {
         double now = owner->At<double>(0x30);
         Obj* settings = g_settings;
-        float threshold = settings->Call<float>(0x8c, 13, owner->Call<int>(0x154));
+        float threshold = ((SettingsI*)settings)->Threshold(13, ((OwnerI*)owner)->Id154());
         return blend.Check((float)now, threshold);
     }
 };
@@ -360,7 +486,8 @@ void srAIEntity::vf01()
         amount[i] = 0.0f;
         status[i] = 5;
     }
-    b16c = actor->At<bool>(0x9c9);
+    bool c9 = actor->At<bool>(0x9c9);
+    b16c = c9;
     b3fd = false;
     b3ff = false;
     b1e5 = false;
@@ -394,7 +521,7 @@ void srAIEntity::vf01()
             b3ff = entry->At<int>(0x28) == 1;
         } else if (entry->Kind() == 3) {
             int* begin = entry->At<int*>(0xe8);
-            i208 = begin ? entry->At<int*>(0xec) - begin : 0;
+            i208 = !begin ? 0 : entry->At<int*>(0xec) - begin;
         } else if (entry->Kind() == 4) {
             if (entry->At<float>(0xdc) > 0.0f) {
                 b1e7 = false;
@@ -527,10 +654,10 @@ void srAIEntity::vf01()
     if (!owner->Call<bool>(0x230) || g_settings->At<bool>(0x11c)) {
         if (--delay <= 0) {
             delay = 15;
-            bySlot[0].erase(bySlot[0].begin(), bySlot[0].end());
-            bySlot[1].erase(bySlot[1].begin(), bySlot[1].end());
-            entries.erase(entries.begin(), entries.end());
-            pending.erase(pending.begin(), pending.end());
+            bySlot[0].clear();
+            bySlot[1].clear();
+            entries.clear();
+            pending.clear();
             Enumeration items(&g_world->At<Obj>(0x138));
             Matrix source = transform;
             while (Obj* candidate = items.Current()) {
@@ -638,7 +765,7 @@ void srAIEntity::vf01()
         if (Find(1) && owner->CanUse(1) &&
                 CheckBlend() && !b1e3)
             flags |= 4;
-        else if ((flags >> 2) & 1)
+        else if (FlagBit(2))
             flags &= ~4;
     } else {
         flags &= ~6;
