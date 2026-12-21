@@ -1,0 +1,3 @@
+004390e0	100.0	300	3	default	improved from 16.7%: returns BitRef& (this kept live in eax), shifts written inline per branch, bool arg
+0048cf90	100.0	120	1	default	improved from 91.7%: thiscall member whose unused this (ecx) is passed on to member callees F48cf20/G48ca40
+0048fde0	100.0	200	7	default	improved from 33.3%: t7 is thiscall (not stdcall); o->f10 cached in a local before t->t7(v, o->s2())

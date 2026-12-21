@@ -1,0 +1,1 @@
+0050e980	100.0	240	3	default	improved from 69.4%: MATCH by reading the global into a local before *p (sink over local order/joins)
