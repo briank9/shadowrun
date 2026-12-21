@@ -1,6 +1,7 @@
-// STATUS: 65.2% stack slots and register allocation differ in array resizing, especially the second model. Real size 4344, listed 4337.
+// STATUS: 67.6% stack slot layout (frame 4 short, byte locals packed differently) and model-2 ebx/ebp choice for child vs zero; real size 4344, listed 4337.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
+template<class T> inline T J_(T x) { return x ? x : x; }
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -102,6 +103,17 @@ struct Ref {
 };
 struct Entry { Node* obj; unsigned tag; };
 extern Entry g_HandleTable[];
+__forceinline void ResolveTo(const unsigned& h, Node*& r) {
+    volatile Entry* q = &g_HandleTable[h & 0xffff];
+    Node* obj = q->obj;
+    unsigned tag = q->tag;
+    volatile Entry e;
+    e.obj = obj;
+    unsigned key = h;
+    e.tag = tag;
+    unsigned __int64 a = e.tag, b = key;
+    if (a == b) r = e.obj;
+}
 __forceinline Node* Resolve(const unsigned& h) {
     volatile Entry* q = &g_HandleTable[h & 0xffff];
     Node* obj = q->obj;
@@ -111,7 +123,9 @@ __forceinline Node* Resolve(const unsigned& h) {
     unsigned key = h;
     e.tag = tag;
     unsigned __int64 a = e.tag, b = key;
-    return a == b ? e.obj : 0;
+    Node* r = 0;
+    if (a == b) r = e.obj;
+    return r;
 }
 Node* Serial_CreateObjectFromClass(Stream*, Context*, int, ClassInfo*); // 0x46dfc0
 Node* Resource_LoadAndPublish(const ResourceId&, Context*); // 0x49d0f0
@@ -262,7 +276,7 @@ void Weapon::vf01(Stream* stream, const Key& key, Context* ctx) {
             child = static_cast<Node* volatile&>(child);
             child->CopyRef(&ni, &mi, &namesA, &nodesA, &itemsA);
             child->ResizeDualArrays();
-            countA = child->count;
+            countA = J_(child->count);
             transformsA.Resize(count);
             transformsA[0] = child->transform;
             for (int i = 1; i < count; ++i)
@@ -275,6 +289,7 @@ void Weapon::vf01(Stream* stream, const Key& key, Context* ctx) {
         }
         if (config->second.Valid()) {
             Resource res(config->second, 1, 1);
+            Node* linked = 0;
             Open(&res);
             res.version = -20;
             Node* child = Serial_CreateObjectFromClass(&res, ctx, 4, g_nodeType);
@@ -282,9 +297,10 @@ void Weapon::vf01(Stream* stream, const Key& key, Context* ctx) {
             parent->AddSecond(child);
             ResourceId id = child->asset;
             assetB.Set(Resource_LoadAndPublish(id, ctx));
-            Node* linked = Resolve(assetB.value);
+            ResolveTo(assetB.value, linked);
             Link* pair = links[linkCount - 1].links;
-            pair++->Assign(linked);
+            pair->Assign(linked);
+            ++pair;
             pair->Assign(linked);
 
             unsigned char n = 0, m = 0, other = 0;
@@ -293,9 +309,9 @@ void Weapon::vf01(Stream* stream, const Key& key, Context* ctx) {
             nodesB.Resize(n);
             itemsB.Resize(m);
             unsigned char ni = 0, mi = 0;
-            child->CopyRef(&ni, &mi, &namesB, &nodesB, &itemsB);
+            static_cast<Node* volatile&>(child)->CopyRef(&ni, &mi, &namesB, &nodesB, &itemsB);
             child->ResizeDualArrays();
-            countB = child->count;
+            countB = J_(child->count);
             transformsB.Resize(count);
             transformsB[0] = child->transform;
             for (int i = 1; i < count; ++i)
