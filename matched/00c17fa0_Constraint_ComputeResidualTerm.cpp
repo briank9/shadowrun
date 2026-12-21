@@ -1,4 +1,4 @@
-// STATUS: 98.7% only the horizontal add order differs (ours fld v.x; fadd v.y, orig fld v.y; fadd v.x); operand order of x+y+z did not change it
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
@@ -15,6 +15,7 @@ float Constraint_ComputeResidualTerm(const Body* ba, const Body* bb, const Jac* 
   hkVector4 v1; v1.setMul4(va, j->a);
   hkVector4 v2; v2.setMul4(j->b, vb);
   v1.add4(v2);
+  v1.x = v1.x;
   float d = v1.horizontalAdd3();
   return j->b.w * x - d * y;
 }

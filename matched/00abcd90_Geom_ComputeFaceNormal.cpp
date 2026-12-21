@@ -1,4 +1,4 @@
-// STATUS: 98.9% only mul4 z differs: original fld z; fmul st(1), ours fld st(0); fmul [z] (x87 operand choice)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <math.h>
 struct hkSimdReal { float r; hkSimdReal(float f) : r(f) {} operator float() const { return r; } };
@@ -9,7 +9,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
         const float &ay = a.y, &bz = b.z, &by = b.y, &az = a.z, &bx = b.x, &ax = a.x;
         x = bz * ay - az * by;
-        y = bx * az - bz * ax;
+        { float& q = y; q = bx * az - bz * ax; }
         z = by * ax - ay * bx;
         w = 0.0f;
     }

@@ -1,3 +1,3 @@
 00b04e30	98.9	5	1	/O2 /Gy	unchanged: x87 inverse-rotate row-0 x term operand order; tried RTM
-00b417e0	98.9	5	1	/O2 /Gy	unchanged: x87 col1.x setMul4 operand rank; tried RTM
-00abcd90	98.9	5	1	/O2 /Gy	unchanged: x87 mul4 z operand choice; tried RTM
+00b417e0	100.0	20	5	/O2 /Gy	improved from 98.9%: knobs pin on the first store of inline set() (`{ float& q = m_quad.x; q = a; }`, hit via the setCross calls) fixes setMul4 col1.x x87 operand order
+00abcd90	100.0	26	5	/O2 /Gy	improved from 98.9%: knobs pin on the 2nd store of inline setCross (`{ float& q = y; q = bx * az - bz * ax; }`) fixes mul4 z x87 operand order
