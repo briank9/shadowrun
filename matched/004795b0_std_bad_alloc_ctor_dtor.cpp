@@ -1,4 +1,4 @@
-// STATUS: 73.0% ReadLine and comment scanning register allocation differ, 1693 vs 1661 actual bytes.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern "C" {
@@ -13,6 +13,7 @@ void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);
 inline void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
 
+template<class T> inline T Tn(T x) { return x ? x : x; }
 struct WString {
   wchar_t* s;
   WString(unsigned n) : s(0) { Reserve(n); }
@@ -86,7 +87,7 @@ struct Stream {
   virtual void f00(); virtual void f01(); virtual void f02(); virtual void f03();
   virtual void f04(); virtual void f05(); virtual void f06(); virtual void f07();
   virtual void f08(); virtual void f09(); virtual void f10(); virtual void f11();
-  virtual bool ReadLine(WString&, unsigned, int);
+  virtual bool ReadLine(WString&, unsigned, bool);
 };
 struct Section;
 struct String { char* s; };
@@ -113,10 +114,9 @@ void Reader::Init(Stream* input, Defines* defs, Section** section, bool nested, 
   if (!defs) defs = new Defines;
 
   WString line(512);
-  bool convert = (encoding != 1);
   bool inComment = false;
   wchar_t expanded[512];
-  while (input->ReadLine(line, 512, convert)) {
+  while (input->ReadLine(line, 512, encoding != 1)) {
     wchar_t* begin = 0;
     wchar_t* slash = wcschr(line.s, L'/');
     while (slash) {
@@ -125,28 +125,28 @@ void Reader::Init(Stream* input, Defines* defs, Section** section, bool nested, 
       if (slash[-1] == L'*') {
         if (!inComment) {
           wcscpy_s(slash - 1, 512, next);
-          next = slash - 1;
+          slash = slash - 1;
         } else if (!begin) {
           wcscpy_s(line.s, 512, next);
-          next = line.s;
-          inComment = false;
+          slash = line.s;
         } else {
           wcscpy_s(begin, 512, next);
-          next = begin;
-          begin = 0;
-          inComment = false;
+          slash = begin;
         }
-      } else if (*next == L'*') {
-        inComment = true;
-        begin = slash;
+        begin = 0;
+        inComment = false;
+      } else {
+        if (*next == L'*') {
+          inComment = true;
+          begin = slash;
+        }
+        slash = next;
       }
-      slash = wcschr(next, L'/');
+      slash = wcschr(slash, L'/');
     }
-    if (!begin) {
-      if (inComment) continue;
-    } else {
+    if (begin) {
       slash = begin;
-    }
+    } else if (inComment) continue;
     if (slash) *slash = 0;
     wchar_t* p = line.s + wcsnlen(line.s, 0x7fffffff) - 1;
     for (; p >= line.s && (*p == L' ' || *p == L'\t'); --p)
@@ -187,7 +187,7 @@ void Reader::Init(Stream* input, Defines* defs, Section** section, bool nested, 
   if (inComment)
     if (Report(L"There is a missing */ in %s", FromUtf8(name).s)) __debugbreak();
   if (nested)
-    if (Report(L"There is a missing } in %s", FromUtf8(name).s)) __debugbreak();
+    if (Report(L"There is a missing } in %s", Tn(FromUtf8(name).s))) __debugbreak();
   if (!original) defs->Release();
   state = false;
 }

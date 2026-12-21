@@ -1,0 +1,1 @@
+004795b0	100.0	1200	11	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 72.8%: MATCH - ReadLine 3rd param bool passed as inline `encoding != 1`, comment loop rejoins on slash (slash = slash-1/line.s/begin/next) with shared begin=0;inComment=false, Tn on 2nd FromUtf8(name).s

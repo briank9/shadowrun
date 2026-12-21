@@ -1,0 +1,1 @@
+004d7ce0	99.7	1500	15	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: loop-head back-edge reload order (this before i) resists ~90 variants (knobs 103, loop forms, decl order, self/map refs, pin/join on inc, helper split); non-volatile store has the same swap
