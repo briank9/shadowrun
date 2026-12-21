@@ -1,4 +1,5 @@
-// STATUS: 73.7% Real size 642 (TSV 635), exact length and EH layout, team scan and wide string copy register allocation differs
+// STATUS: 98.0% only the team-scan block: entries[i] value/address in ecx/edx swapped (orig value edx, address ecx); fixed so far by J_ on 3 args + named p in both dtors
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t*, unsigned, const wchar_t*);
@@ -11,8 +12,10 @@ struct String {
         if (data) InterlockedIncrement((long*)data - 1);
     }
     ~String() {
-        if (data && !InterlockedDecrement((long*)data - 1))
-            Mem_FreeOrRelease((long*)data - 1, g_heap);
+        if (data && !InterlockedDecrement((long*)data - 1)) {
+            long* p = (long*)data - 1;
+            Mem_FreeOrRelease(p, g_heap);
+        }
     }
 };
 struct WString {
@@ -21,8 +24,10 @@ struct WString {
     void Assign(const wchar_t* s);
     WString(const wchar_t* s) { Assign(s); }
     ~WString() {
-        if (data && !InterlockedDecrement((long*)data - 1))
-            Mem_FreeOrRelease((long*)data - 1, g_heap);
+        if (data && !InterlockedDecrement((long*)data - 1)) {
+            long* p = (long*)data - 1;
+            Mem_FreeOrRelease(p, g_heap);
+        }
     }
 };
 WString String_AssignFromUtf8(const String&);
@@ -89,9 +94,9 @@ void __stdcall Str_FormatWide(EntryVec& entries, Output* out)
 
             WString name(entries[i]->info->name.Decode());
             String label(entries[i]->info->label);
-            wcscpy_s(out->names[out->count], 260, name);
-            w_vswprintf_s(out->values[out->count], L"%d", entries[i]->info->value);
-            wcscpy_s(out->labels[out->count], 60, String_AssignFromUtf8(label));
+            wcscpy_s(J_(out->names[out->count]), 260, name);
+            w_vswprintf_s(out->values[out->count], L"%d", J_(entries[i]->info->value));
+            wcscpy_s(J_(out->labels[out->count]), 60, String_AssignFromUtf8(label));
             out->indices[out->count] = i;
             int current = entries[i]->info->team;
             out->teams[out->count] = current;

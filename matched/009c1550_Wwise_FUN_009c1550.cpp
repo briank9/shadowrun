@@ -1,8 +1,9 @@
-// STATUS: 12.5% pow(x,3) loop shape
+// STATUS: MATCH (_Pow_int(x,3) loop written out; result read once through a volatile -> stored to the dead param slot and reloaded)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-#include <math.h>
 // FUNCTION: 009c1550
 double __cdecl Pow3(double x) {
-    return pow(x, 3);
+    double b = x; unsigned int n = 3; double z = 1.0;
+    for (;; b *= b) { if ((n & 1) != 0) z *= b; if ((n >>= 1) == 0) break; }
+    double r = *(volatile double*)&z; return r;
 }

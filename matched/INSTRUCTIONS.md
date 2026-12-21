@@ -2525,3 +2525,14 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   * Open: one load pair in the negate branch (-0.0 constant before ent->dir.x); ~60 shapes + 278 knobs + RTM//MD//Ox//GF did not move it;
     `-0.0f - x` goes through double.
   Siblings: 00878010 (23.1%, same class, frame off by 0x10), partials calling 007f9f50 / 0071e280 then `call [vt+0x98]`/`[vt+0x18]`.
+- OPUSSMALL (Dec 22, 7 MATCH):
+  * A loop after the last call that leaves eax alone and no `mov eax` before ret = the function RETURNS that call's result
+    (`long r = InterlockedIncrement(..); ...spin...; return r;`) (00bbb6e0, 00bbb660 92.2% -> MATCH). Check whenever eax is avoided after a call.
+  * cl 13.10 x87: `fst [esp+4]` of the start value, loop in registers, `fstp [esp+4]; fstp st0; fld [esp+4]` at the exit = accumulator read once
+    through a volatile at the end (`double r = *(volatile double*)&z; return r;`); cl 13.10 never inlines std `_Pow_int`, write the loop out (009c1550 -> MATCH).
+  * cl 13.10 SSE: `lea eax,[esp+N]; fstp [esp+N]; movss xmm,[eax]; shufps xmm,xmm,0` = ONE float local reused: `float t=a+a; m0=_mm_load_ps1(&t);
+    t=b+b; m1=_mm_load_ps1(&t);` (not _mm_set1_ps). `dec esi` counter + `test eax,eax; jbe` guard = plain /O2 /Gy (/G7 gives `sub esi,1`):
+    earlier /G7 tags on 0x9cxxxx Wwise SIMD are suspect (009cf780 60.5% -> MATCH).
+  * Refcounted-string dtor loading `data` before `g_heap` = name the pointer first (`long* p = (long*)data - 1; Mem_FreeOrRelease(p, g_heap);`),
+    needed in BOTH String and WString dtors (00744440 73.7 -> 98.0%).
+  * NEGATIVE: 0048ae10 (`p-5`/`hdr-4` CSE'd into one temp, 70 knobs), 008d7080 (whole-function ebx/ebp swap, ~130 variants).

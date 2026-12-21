@@ -1,4 +1,4 @@
-// STATUS: 92.2% /O2 /Gy + volatile RecursionCount + & 0xff mask fixes spin loop and matches 64/64B (only eax/ecx vs ecx/edx swap)
+// STATUS: MATCH (returns the InterlockedIncrement result: eax stays live, so the spin loop uses ecx/edx)
 // FLAGS: /O2 /Gy
 
 extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* h);
@@ -19,19 +19,20 @@ struct SyncObj {
     SyncCS cs;
     SyncCS cs2;
 
-    void Sync_AcquireWithEvent();
+    long Sync_AcquireWithEvent();
 };
 
 // FUNCTION: 00bbb6e0
-void SyncObj::Sync_AcquireWithEvent()
+long SyncObj::Sync_AcquireWithEvent()
 {
     ResetEvent((void*)cs2.LockCount);
     InterlockedExchangeAdd((long*)&cs2.RecursionCount, 0xffff);
     EnterCriticalSection(&cs);
-    InterlockedIncrement((long*)&cs2);
+    long r = InterlockedIncrement((long*)&cs2);
     volatile long* rc = &cs2.RecursionCount;
     long lv;
     do {
         lv = *rc;
     } while (((lv >> 8) ^ lv) & 0xff);
+    return r;
 }
