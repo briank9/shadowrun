@@ -1,0 +1,1 @@
+00626b60	17.5	0	45	/O2 /Gy /EHsc /arch:SSE2	from 0.2%: full rewrite (thiscall ret 0xc, SSE2, EH states 0-3: hkLocalBuffer x2, hkArray x2); insn 58%; float-block regalloc open

@@ -1,0 +1,1 @@
+00b0eb80	8.5	3000	13	/O2 /Gy /GS-	hkGskManifold_verifyAndGetPoints written in full from asm (6 cases + remove/compact tail, __fastcall cleanup callee as in 00b0eb20); ~78% insn structure with esp masked, byte score held down by stack-slot layout (frame +0x10) and x87 order; sink of mul4/normalize3/lengthSq/decl-order (108 variants) gave no gain

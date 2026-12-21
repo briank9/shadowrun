@@ -1,0 +1,1 @@
+008e00d0	77.0	0	40	default	improved from 12.4%: insn-aligned 38.4->80.4%; sister 00969100 Mul shape, RotateTo out-param (fixed v/w slots+length), split ctx struct (frame 0x2b4), shared moved flag across both ancestor branches (block layout); left: SSE2 xmm roles in inlined 3x4 products

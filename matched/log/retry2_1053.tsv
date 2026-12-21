@@ -1,0 +1,3 @@
+0046b820	83.3	90	5	default	unchanged: returns high half in ecx; static/struct-return/ltcg all use edx
+00671a80	0.0	10	0	-	skipped: fldcw [global]; ret needs inline asm
+0051b5a0	100.0	40	1	default	MATCH: sub.Unregister() tail call, member at +0x18

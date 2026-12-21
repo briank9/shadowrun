@@ -1,0 +1,1 @@
+004c1a00	97.6	1500	8	default	improved from 97.5%: _ReadWriteBarrier() between df and de (dr prefetch now [edx+eax] like original); r prefetch still late [ecx]; 376 barrier/prefetch-position sink variants + 154 r-form variants + knobs pin,vol 83 no further gain; quat-mul/normalize xmm roles unchanged. real size 9085 (TSV 9056)

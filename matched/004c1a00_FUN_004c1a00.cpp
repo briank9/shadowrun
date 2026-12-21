@@ -1,7 +1,9 @@
-// STATUS: 97.5% improved from 97.1% by knobs: J_(channel) L92; J_(this) L31. Was: Initial prefetch, vector load scheduling and some register choices differ. Real size 9085 (TSV 9056).
+// STATUS: 97.6% improved from 97.5%: _ReadWriteBarrier() before de puts prefetcht0 [edx+eax] (dr) in the base+offset form; left: prefetch r scheduled late as [ecx], quat-mul/normalize xmm roles. Real size 9085 (TSV 9056).
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <xmmintrin.h>
 #include <math.h>
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
 extern const float g_zero, g_one, g_eps;
 
 inline float AbsF(float f) {
@@ -113,6 +115,7 @@ void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
     Vec4* dp = (Vec4*)(wbase + dst->pos);
     Vec4* ds = (Vec4*)(wbase + dst->scale);
     float* df = (float*)(wbase + dst->floats);
+    _ReadWriteBarrier();
     Event* de = (Event*)(wbase + dst->events);
 
     // Each of the first four channels is padded to a multiple of 128 bytes.
