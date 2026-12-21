@@ -1,0 +1,1 @@
+009047e0	100.0	289	18	default	improved from 84.9%: WS ctor as inline wrapper over void Assign (no eax reuse), tail Wrap before Fmt/WS, timer locals declared stamp,dur,start, Expire stores duplicated into both b924 branches

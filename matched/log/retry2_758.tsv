@@ -1,0 +1,1 @@
+00ace3d0	95.9	1200	15	default	unchanged: ~250 new variants (idx decl x select-ref position x type x helper param order, ptr/if-else selects, open-coded bodies) + knobs on the hoisted form (62.5->84) + 7 flag sets; hoisting the storageIndex load above the select always spills it to the stack instead of reusing ebp for world
