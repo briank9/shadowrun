@@ -1,4 +1,5 @@
-// STATUS: 77.3% Same 8660 bytes. Transform scheduling, SSE registers and projection spills differ. Preserves UV writes to vertex 22, skipping 28.
+// STATUS: 80.3% improved from 77.3%: knobs pins m[0][1]/m[0][2] in Build + colors before points + w-row order x,z,y; Build SSE2 register roles, cvtsd2ss/cvtpd2ps choice and spill slots still differ.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec3 {
     float x, y, z;
 
@@ -58,11 +59,11 @@ struct __declspec(align(16)) Mat44 {
         m[1][0] = r(0,0) * zero + r(1,0) * scale + r(2,0) * zero + r(3,0) * zero;
         m[2][0] = r(0,0) * zero + r(1,0) * zero + r(2,0) * scale + r(3,0) * zero;
         m[3][0] = r(0,0) * zero + r(1,0) * zero + r(2,0) * zero + r(3,0) * one;
-        m[0][1] = r(0,1) * scale + r(1,1) * zero + r(2,1) * zero + r(3,1) * zero;
+        { float& q = m[0][1]; q = r(0,1) * scale + r(1,1) * zero + r(2,1) * zero + r(3,1) * zero; }
         m[1][1] = r(0,1) * zero + r(1,1) * scale + r(2,1) * zero + r(3,1) * zero;
         m[2][1] = r(0,1) * zero + r(1,1) * zero + r(2,1) * scale + r(3,1) * zero;
         m[3][1] = r(0,1) * zero + r(1,1) * zero + r(2,1) * zero + r(3,1) * one;
-        m[0][2] = r(0,2) * scale + r(1,2) * zero + r(2,2) * zero + r(3,2) * zero;
+        { float& q = m[0][2]; q = r(0,2) * scale + r(1,2) * zero + r(2,2) * zero + r(3,2) * zero; }
         m[1][2] = r(0,2) * zero + r(1,2) * scale + r(2,2) * zero + r(3,2) * zero;
         m[2][2] = r(0,2) * zero + r(1,2) * zero + r(2,2) * scale + r(3,2) * zero;
         m[3][2] = r(0,2) * zero + r(1,2) * zero + r(2,2) * zero + r(3,2) * one;
@@ -93,7 +94,7 @@ struct __declspec(align(16)) Mat44 {
         q.z = zx + zy + zz + tz;
 
         if (first) tw = (*this)(3, 3);
-        q.w = px*(*this)(0, 3) + py*(*this)(1, 3) + pz*(*this)(2, 3) + tw;
+        q.w = px*(*this)(0, 3) + pz*(*this)(2, 3) + py*(*this)(1, 3) + tw;
         float inv = g_one / q.w;
         return q * inv;
     }
@@ -121,6 +122,7 @@ void HexTubeRenderer::vf14(const float* uv, float radius, unsigned short ring,
 
     Mat44 t;
     t.Build(radius, mat);
+    ColorSource* colors = source;
     const Vec3* points = *g_tubePoints;
     // Declaring corner 4 early puts the projected corners closer to the original stack layout.
     Vec4 c0 = points[0];
@@ -131,7 +133,6 @@ void HexTubeRenderer::vf14(const float* uv, float radius, unsigned short ring,
     Vec4 c5 = points[5];
     double tx, ty, tz, tw;
 
-    ColorSource* colors = source;
 
     if (ring > 0u) {
         c0 = t.Project<true>(c0, tx, ty, tz, tw);

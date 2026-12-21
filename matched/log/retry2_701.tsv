@@ -1,0 +1,1 @@
+00b69fb0	11.5	2700	12	/O2 /Gy /GS-	improved from 0.1%: full Havok 4.5 applyAction translation (insn 47%); frame 0x604 vs 0x564, slot offsets and x87 normalize register reuse differ
