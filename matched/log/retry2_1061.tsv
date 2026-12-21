@@ -1,0 +1,3 @@
+00a5ea70	100.0	60	1	/O2 /Gy	MATCH: deleting-dtor adjustor thunk W7 (sub ecx,8)
+00a5ea80	100.0	30	1	/O2 /Gy	MATCH: deleting-dtor adjustor thunk WM@ (sub ecx,0xc)
+00a5ea90	100.0	30	1	/O2 /Gy	MATCH: deleting-dtor adjustor thunk WBA@ (sub ecx,0x10)
