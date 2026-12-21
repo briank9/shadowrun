@@ -1,0 +1,1 @@
+00a36189	98.2	2400	30	/O1 /Oy- /hotpatch /Gy	new file: DXGetErrorDescriptionA (dxerr), 656 cases decoded by emulating the original tree; all code and jump tables equal, only 11 jump-table alignment pad bytes differ (dxerr known dead end, 00a24687); sister W twin 00a38e72 (same tools, cases2.json)

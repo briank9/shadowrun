@@ -1,0 +1,1 @@
+007b6a20	16.3	5400	46	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 0.0%: full CharCtl::Update rewritten from asm; length now 8469=8469; frame slots and SSE2 scheduling differ

@@ -1,0 +1,1 @@
+00a38e72	98.2	900	4	/O1 /Oy- /Gy /hotpatch	new file (was NOFILE): DXGetErrorDescription9W switch generated from the original tables; code equal, only jump-table padding differs (dxerr = VS2003; 1310 without /hotpatch 27.1%)
