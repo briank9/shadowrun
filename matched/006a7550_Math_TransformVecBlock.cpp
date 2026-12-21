@@ -1,4 +1,4 @@
-// STATUS: 99.2% first inlined Compose fixed by 8 dead Pad() copies ({ float q = Pad(..(transform.m[0][0] * base.m[0][0])); } after the 1st and before the 2nd Compose; only the total count matters). Still: 2nd Compose out.m[0][0] product order, spill slots p1/n2 +8.
+// STATUS: 99.7% relative-branch otherPrevious __declspec(align(16)) (no p1 align hack) fixes all stack slots; 1st Compose order fixed by 8 dead Pad() copies (count-based). Still: 2nd Compose out.m[0][0] product order (a00*b00 vs a01*b10 loaded first).
 namespace PixelStorm { struct Event; }
 __forceinline float Pad(float a) { float q = a; return q; }
 struct Vec3 {
@@ -185,7 +185,7 @@ void Event::Math_TransformVecBlock()
             void* type = source->GetType();
             if (type != g_registry->type.Type()) {
                 void* n1 = node1.Node();
-                __declspec(align(8)) void* p1 = provider1.Provider();
+                void* p1 = provider1.Provider();
                 void* n2 = node2.Node();
                 void* p2 = provider2.Provider();
                 if (n1) PlaceAtNode(n1, first, source);
@@ -221,7 +221,7 @@ void Event::Math_TransformVecBlock()
         ComposeRelative(result, local, previous);
         first->SetTransform(result);
         if (second) {
-            Matrix otherPrevious(second->transform);
+            __declspec(align(16)) Matrix otherPrevious(second->transform);
             __declspec(align(16)) Matrix otherLocal(transform);
             ComposeRelative(result, otherLocal, otherPrevious);
             second->SetTransform(result);

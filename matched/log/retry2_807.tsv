@@ -1,0 +1,1 @@
+006a7550	99.7	1500	22	default	improved from 99.2%: __declspec(align(16)) on the relative-branch otherPrevious Matrix (and p1 align(8) hack removed) fixes all stack slots (p1/n2 + relative matrices); 2nd Compose out.m[0][0] SSE2 role swap left (knobs 428, pad counts/leaves 165, term perms 120, self-assigns/refs/barriers 34 no gain)

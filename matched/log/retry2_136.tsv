@@ -1,0 +1,1 @@
+009e52f0	42.2	1500	104	/O2 /Gy /arch:SSE	improved from 0.0%: NOFILE -> COMPILER 1310 reverb Process (inlined 8 comb + 4 allpass loops, compiler-unrolled plain loops); knobs joins/pins 26.0->42.2, size now equal; remaining SSE operand roles, allpass store order, spill slots
