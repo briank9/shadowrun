@@ -1,0 +1,1 @@
+009e99e0	11.4	1000	24	1310 /O2 /Gy /arch:SSE	new file: stereo twin of 009e7930 (sister shape), size 11576/11585, insn 48.7%; this in ebx via rem-before-clamp prefetch helper; regalloc/block layout differ
