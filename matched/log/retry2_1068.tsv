@@ -1,0 +1,3 @@
+00b4c6d0	100.0	60	1	default	improved from 0.0%: member tail call m_map.Insert(k,v) at +0x2c
+00b501c0	100.0	40	1	default	improved from 0.0%: member tail call m_map.Insert(k,v) at +0x8
+00b56ad0	100.0	60	1	default	improved from 0.0%: MI deleting-dtor thunk ??_EhkCollisionFilter@@W7AEPAXI@Z (base at +8)
