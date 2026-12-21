@@ -1,4 +1,4 @@
-// STATUS: 87.7% improved from 81.9%: pins on m[0][0]/m[1][2] in Build + w-row term order; Projection SSE2 scheduling, spill slots and register roles still differ.
+// STATUS: 95.4% improved from 87.7%: out-param Project into a per-arm Vec4 h, h.Hom() by value into one shared Vec3 r, reference stores for matrix rows 0-2 and the w column. Left: 1.0f term order in Build row 3, w-row add order of the 4th point, first inv*x.
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -39,6 +39,7 @@ struct __declspec(align(16)) Vec4 : Vec3 {
     float w;
     Vec4() {}
     Vec4(const Vec3& xyz) : Vec3(xyz), w(g_one) {}
+    __forceinline Vec3 Hom() const { float inv = g_one / w; Vec3 o; o.x = x*inv; o.y = y*inv; o.z = z*inv; return o; }
 };
 struct Mat43 { float m[4][3]; };
 struct __declspec(align(16)) Mat44 {
@@ -49,34 +50,31 @@ struct __declspec(align(16)) Mat44 {
         float zero = g_zero;
         float one = g_one;
         { float& q = m[0][0]; q = r.m[0][0] * scale + r.m[1][0] * zero + r.m[2][0] * zero + r.m[3][0] * zero; }
-        m[1][0] = r.m[0][0] * zero + r.m[1][0] * scale + r.m[2][0] * zero + r.m[3][0] * zero;
-        m[2][0] = r.m[0][0] * zero + r.m[1][0] * zero + r.m[2][0] * scale + r.m[3][0] * zero;
+        { float& q = m[1][0]; q = r.m[0][0] * zero + r.m[1][0] * scale + r.m[2][0] * zero + r.m[3][0] * zero; }
+        { float& q = m[2][0]; q = r.m[0][0] * zero + r.m[1][0] * zero + r.m[2][0] * scale + r.m[3][0] * zero; }
         m[3][0] = r.m[0][0] * zero + r.m[1][0] * zero + r.m[2][0] * zero + r.m[3][0] * one;
-        m[0][1] = r.m[0][1] * scale + r.m[1][1] * zero + r.m[2][1] * zero + r.m[3][1] * zero;
-        m[1][1] = r.m[0][1] * zero + r.m[1][1] * scale + r.m[2][1] * zero + r.m[3][1] * zero;
-        m[2][1] = r.m[0][1] * zero + r.m[1][1] * zero + r.m[2][1] * scale + r.m[3][1] * zero;
+        { float& q = m[0][1]; q = r.m[0][1] * scale + r.m[1][1] * zero + r.m[2][1] * zero + r.m[3][1] * zero; }
+        { float& q = m[1][1]; q = r.m[0][1] * zero + r.m[1][1] * scale + r.m[2][1] * zero + r.m[3][1] * zero; }
+        { float& q = m[2][1]; q = r.m[0][1] * zero + r.m[1][1] * zero + r.m[2][1] * scale + r.m[3][1] * zero; }
         m[3][1] = r.m[0][1] * zero + r.m[1][1] * zero + r.m[2][1] * zero + r.m[3][1] * one;
-        m[0][2] = r.m[0][2] * scale + r.m[1][2] * zero + r.m[2][2] * zero + r.m[3][2] * zero;
+        { float& q = m[0][2]; q = r.m[0][2] * scale + r.m[1][2] * zero + r.m[2][2] * zero + r.m[3][2] * zero; }
         { float& q = m[1][2]; q = r.m[0][2] * zero + r.m[1][2] * scale + r.m[2][2] * zero + r.m[3][2] * zero; }
-        m[2][2] = r.m[0][2] * zero + r.m[1][2] * zero + r.m[2][2] * scale + r.m[3][2] * zero;
+        { float& q = m[2][2]; q = r.m[0][2] * zero + r.m[1][2] * zero + r.m[2][2] * scale + r.m[3][2] * zero; }
         m[3][2] = r.m[0][2] * zero + r.m[1][2] * zero + r.m[2][2] * zero + r.m[3][2] * one;
-        m[0][3] = zero; m[1][3] = zero; m[2][3] = zero; m[3][3] = one;
+        { float& q = m[0][3]; q = zero; } { float& q = m[1][3]; q = zero; } { float& q = m[2][3]; q = zero; } m[3][3] = one;
     }
 
     // Widen the rounded translation row once, as each component is used by the first point.
     template<bool first>
-    __forceinline Vec3 Project(const Vec3& p, double& tx, double& ty, double& tz, double& tw) const {
-        Vec4 q;
+    __forceinline void Project(Vec4& q, const Vec3& p, double& tx, double& ty, double& tz, double& tw) const {
         if (first) tx = m[3][0];
         q.x = m[0][0]*p.x + m[1][0]*p.y + m[2][0]*p.z + tx;
         if (first) ty = m[3][1];
         q.y = m[0][1]*p.x + m[1][1]*p.y + m[2][1]*p.z + ty;
         if (first) tz = m[3][2];
-        q.z = m[0][2]*p.x + m[1][2]*p.y + m[2][2]*p.z + tz;
+        q.z = m[1][2]*p.y + m[0][2]*p.x + m[2][2]*p.z + tz;
         if (first) tw = m[3][3];
-        q.w = m[1][3]*p.y + m[2][3]*p.z + m[0][3]*p.x + tw;
-        float inv = g_one / q.w;
-        return Vec3(q.x * inv, q.y * inv, q.z * inv);
+        q.w = m[0][3]*p.x + m[1][3]*p.y + m[2][3]*p.z + tw;
     }
 };
 
@@ -108,16 +106,14 @@ void SquareTubeRenderer::vf14(const float* uv,float radius,unsigned short ring,
     Vec4 c2 = points[2];
     Vec4 c3 = points[3];
     double tx, ty, tz, tw;
+    Vec3 r;
 
     if (ring > 0u) {
-        c0 = t.Project<true>(c0, tx, ty, tz, tw);
-        p[0].position = c0;
-        c1 = t.Project<false>(c1, tx, ty, tz, tw);
-        p[4].position = c1;
-        c2 = t.Project<false>(c2, tx, ty, tz, tw);
-        p[10].position = c2;
-        c3 = t.Project<false>(c3, tx, ty, tz, tw);
-        p[16].position = c3;
+        Vec4 h;
+        t.Project<true>(h, c0, tx, ty, tz, tw); r = h.Hom(); p[0].position = r;
+        t.Project<false>(h, c1, tx, ty, tz, tw); r = h.Hom(); p[4].position = r;
+        t.Project<false>(h, c2, tx, ty, tz, tw); r = h.Hom(); p[10].position = r;
+        t.Project<false>(h, c3, tx, ty, tz, tw); r = h.Hom(); p[16].position = r;
         p[0].color = colors->Sample(uv);
         p[4].color = p[0].color;
         p[10].color = p[0].color;
@@ -146,14 +142,11 @@ void SquareTubeRenderer::vf14(const float* uv,float radius,unsigned short ring,
             q[19] = q[15] = q[14] = p[16];
         }
     } else {
-        c0 = t.Project<true>(c0, tx, ty, tz, tw);
-        q[1].position = c0;
-        c1 = t.Project<false>(c1, tx, ty, tz, tw);
-        q[2].position = c1;
-        c2 = t.Project<false>(c2, tx, ty, tz, tw);
-        q[8].position = c2;
-        c3 = t.Project<false>(c3, tx, ty, tz, tw);
-        q[14].position = c3;
+        Vec4 h;
+        t.Project<true>(h, c0, tx, ty, tz, tw); r = h.Hom(); q[1].position = r;
+        t.Project<false>(h, c1, tx, ty, tz, tw); r = h.Hom(); q[2].position = r;
+        t.Project<false>(h, c2, tx, ty, tz, tw); r = h.Hom(); q[8].position = r;
+        t.Project<false>(h, c3, tx, ty, tz, tw); r = h.Hom(); q[14].position = r;
         q[1].color = colors->Sample(uv);
         if (clearAlpha) q[1].alpha = 0;
         else if (clearRGB) q[1].color &= 0xff000000;

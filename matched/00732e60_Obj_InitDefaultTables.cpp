@@ -1,5 +1,4 @@
-// STATUS: 99.0% frame, size, registers right. Open: store order in the atlas/first blocks, xorps position in the main block, cvtps2pd order. HACKS kept: dead align(16) Vec4 temp for `and esp,-16`, ref-bound stores (background copies, Clear), volatile handle entry. Notes: matched/scratch/fable3_big4/
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// STATUS: MATCH
 #include <math.h>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -149,17 +148,17 @@ struct __declspec(align(16)) Target {
     }
     __forceinline void Clear(bool c, bool d, bool s, const Vec4& v) {
         clearColor = c;
-        background.r = v.x; background.g = v.y;
-        background.b = v.z; { float& q = background.a; q = v.w; }
+        Color& bg = background;
+        bg.r = v.x; bg.g = v.y; bg.b = v.z; bg.a = v.w;
         clearDepth = d;
         clearStencil = s;
     }
     __forceinline void Clear2(bool c, bool d, bool s, const Vec4& v) {
         clearColor = c;
         clearDepth = d;
-        { bool& q = clearStencil; q = s; }
-        background.r = v.x; background.g = v.y;
-        background.b = v.z; { float& q = background.a; q = v.w; }
+        clearStencil = s;
+        Color& bg = background;
+        bg.r = v.x; bg.g = v.y; bg.b = v.z; bg.a = v.w;
     }
     __forceinline void SetBackground(unsigned argb) {
         Color c;
@@ -352,11 +351,8 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
     atlas = *tile;
     atlas.Retain();
     Table_SetEntryIfValid(atlas.ref.Get(), 65);
-    atlas.x = 0;
-    atlas.y = 0;
     atlas.slot = 65;
-    atlas.h = size;
-    { int& q = atlas.w; q = size * 8; }
+    atlas.Rect(size * 8, size);
     atlas.Clear(true, false, false, Vec4(1.0f));
     targets[58] = atlas;
     Target& copy = targets[58];

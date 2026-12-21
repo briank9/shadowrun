@@ -2628,3 +2628,25 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   * SSE2 operand order inside products is canonicalised (only association is visible). The mulsd DESTINATION flips per matrix element when that
     element's store in the inline builder goes through a reference (`float& at(i,j)` on rows 1,2) - that is what knobs "pins" on Build stores were doing.
   * Method: a symbolic SSE trace (fable3_big3/sym.py) showed the maths was already identical at 17.6% - the whole gap was hoisting, the temp and roles.
+
+## LESSONS: SHARED INLINE CODE, SUB-OBJECT REFERENCES (Dec 21, Opus 5.6; 00732e60 MATCH, 006cfed0 87.7 -> 95.4%)
+- STUCK ON A BIG FUNCTION? FIND A SMALLER ONE THAT INLINES THE SAME HELPERS, BEFORE RUNNING MORE VARIANTS. The original used shared headers, so the
+  source form that matches in a small function carries over to the big one. How: take a constant or global address from the stuck code (here 1.0f at
+  00f1b190), list every function that references it, and read the MATCH / 98%+ ones, same class family first (`similar.py` finds whole-function
+  sisters, not shared fragments). Also look for an OUT-OF-LINE copy of the helper near the function: it shows the helper's real signature.
+  Example: about 2,000 variants of 006cfed0 never fixed the last matrix row; the header of 006d4940 (98.7%) fixed that spot on the first try.
+- SHARED MATRIX CODE of the PixelStorm renderers (vf14: 006d4940 006cfed0 006cdf00 006cb9b0 006d2cc0 006d1920). Best known form is in 006d4940:
+  `Row& operator[](int)` on the Mat44, elements read through by-value getters (`r(3, 2)`, `p.X()`), products written `zero * r(i, j)`, and
+  `Vec3 To3() const { return *this * (g_one / w); }`. 006cb030 is the out-of-line homogenize: `V4& V4::SetHomogenized(const V4* in)`, returns *this.
+  * `mulsd` operands swapped or 1.0f loaded after the matrix element = by-value getters instead of direct `r.m[i][j]` (fixes row [3][2] of 006cfed0).
+  * A transform that writes an out-param (`Project(Vec4& q, const Vec3& p, ...)`) into one named Vec4, then a separate divide, gives the
+    `inv*x, y*inv, z*inv` operand roles; a function-local result vector gives `inv*` for all three (006cfed0).
+  * Size +66 bytes with that form = the Vec4 is at function scope and the two if/else arms no longer hoist: declare it once per arm (006cfed0).
+  * Storing matrix rows 0-2 and the w column through references flips the product operands to matrix-element-first (006cfed0, 80 -> 95.4%).
+- `xorps`, `add esp,N` or `push` a few slots off around a run of float member stores, everything else equal = the inline helper writes a sub-object
+  through ONE named reference (`Color& bg = background; bg.r = v.x; bg.g = v.y; ...`). Fixed three separate blocks of 00732e60 (99.0% -> MATCH).
+  If knobs.py pins only the LAST component (`.a`), suspect a missing reference to the whole sub-object; try it before pinning single members.
+- insndiff.py masks stack offsets: "2 rows differ" with a low byte score = swapped stack slots; run it with `-s` (00732e60).
+- Several independent blocks left: score each block by its own instruction range, not by the total. A variant that fixes one block often lowers
+  the total because it disturbs another (00732e60, 006cfed0).
+- Never run two knobs.py on the SAME address at once: they share one work folder and corrupt each other's results.
