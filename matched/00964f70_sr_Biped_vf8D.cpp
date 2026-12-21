@@ -1,4 +1,5 @@
-// STATUS: 78.9%
+// STATUS: 79.4% SSE2 scheduling: original hoists zero (xorps xmm3) first and (double)dt late before jb; ours the reverse, shifting xmm roles
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 extern const float g_threshold; // 0xf4afa4, 0.1f
 extern const float g_epsilon;   // 0xf1b174, 0.0001f
@@ -106,7 +107,11 @@ void Biped::vf8D()
 {
   float dt = (float)g_clock->delta;
   Owner* owner = (Owner*)ResolveMid(&g_HandleTable[ownerHandle & 0xffff], ownerHandle);
-  float speed, a, b, x, z;
+  float speed;
+  float a;
+  float b;
+  float x;
+  float z;
   ComputeAimParams(&speed, &a, &b, &x, &z, 0);
   float scale = sqrtf(z * z + x * x) * speed;
   // Track how long motion has been above or below the threshold.
@@ -121,7 +126,7 @@ void Biped::vf8D()
   }
   magnitude = scale;
   smoothed.z = smoothed.z * 0.5f + motion.z * 0.5f;
-  smoothed.x = smoothed.x * 0.5f + motion.x * 0.5f;
+  smoothed.x = J_(smoothed.x * 0.5f + motion.x * 0.5f);
   if (flat) {
     smoothed.y = 0.0f;
   } else {

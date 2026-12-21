@@ -1,4 +1,4 @@
-// STATUS: 99.5% only this/&sync register swap (ours this=ebx, &sync=edi; original this=edi, &sync=ebx)
+// STATUS: MATCH
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tlsIndex;                       // 0x195b754
 
@@ -175,9 +175,10 @@ void srWorld::vf01(Stream* s, const Id& id, Ctx* c)
     f->enableCollisionsBetween(19, 17);
     f->enableCollisionsBetween(19, 12);
     f->enableCollisionsBetween(19, 14);
-    sync.Enter();
+    Sync* sp = world ? &sync : &sync;   // join (no code) moves this to edi, &sync to ebx
+    sp->Enter();
     world->setCollisionFilter(f, true, 0, 1);
-    sync.Leave();
+    sp->Leave();
     f->removeReference();
   }
 }

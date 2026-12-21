@@ -1,4 +1,5 @@
-// STATUS: 76.6% Compiler reassociates the last inventory subtraction, shifting later calls by two bytes.
+// STATUS: 97.6% loaded -= taken - reserve with a volatile read: right length, but loaded lands at slot 0x18 (world/ids shift +4) and the sum is still reassociated (reserve - taken, add [loaded]); original computes taken - reserve then loaded - it
+#include <intrin.h>
 struct Bitstream {
     int pad0, mode;
     void ReadId(unsigned*, unsigned);       // 0x65d610
@@ -85,7 +86,8 @@ void LogSlot(const char*, Biped*, Item*, unsigned char);          // 0x88e430
 void __cdecl Biped_AdjustInventoryWeapon(int, int, Bitstream* s)
 {
     StateOfWorld* world = g_stateOfWorld;
-    unsigned bipedId = 0, itemId = 0;
+    unsigned bipedId = 0;
+    unsigned itemId = 0;
     unsigned char slot;
     bool pickup;
     s->ReadId(&bipedId, 16);
@@ -135,8 +137,8 @@ void __cdecl Biped_AdjustInventoryWeapon(int, int, Bitstream* s)
                 InventoryData* data = old->data.Resolve();
                 if (reserve < taken) {
                     old->SetReserve(0, data);
-                    old->SetLoaded(static_cast<volatile int&>(loaded) -
-                                   (static_cast<volatile int&>(taken) - reserve), data);
+                    loaded -= taken - reserve;
+                    old->SetLoaded(static_cast<volatile int&>(loaded), data);
                 } else {
                     old->SetReserve(reserve - taken, data);
                 }
@@ -147,7 +149,8 @@ void __cdecl Biped_AdjustInventoryWeapon(int, int, Bitstream* s)
         world->QueueApply(new sr::BipedWeaponChange(actor, item, slot));
     } else {
         if (!item || item->Removed()) return;
-        int reserve, loaded;
+        int reserve;
+        int loaded;
         s->ReadSigned(&reserve, 32);
         s->ReadSigned(&loaded, 32);
         InventoryData* data = item->data.Resolve();
