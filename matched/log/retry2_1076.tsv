@@ -1,0 +1,2 @@
+00ba72a7	100.0	120	2	/O1 /Oy- /Gy /Gz	improved from 70.0%: same-signature stdcall forwarder of 5-arg Codec_InitVersioned; /Oy- keeps empty frame then tail jmp
+0098873e	0.0	30	0	default	unchanged: linker delay-load thunk (mov eax,__imp_slot; jmp __tailMerge), made by link.exe /DELAYLOAD, not source; no file written
