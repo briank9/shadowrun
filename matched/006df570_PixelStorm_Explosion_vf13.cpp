@@ -1,4 +1,5 @@
-// STATUS: 89.8% Same 2344 bytes. Stack layout, speed curve call setup and SSE2 scheduling of the source transform differ.
+// STATUS: 92.2% Same 2344 bytes. Frame 16 bytes too big (transformed gets its own slot), source-transform SSE2 scheduling and velocity load order differ.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 int Rand_NextWord();
 extern float g_randScale;
 
@@ -16,7 +17,7 @@ struct Vec3 {
     float x, y, z;
 
     Vec3() {}
-    void Set(const Angles&);
+    __declspec(noalias) void Set(const Angles&);
     Vec3& operator=(const Vec3& p) {
         x = p.x; y = p.y; z = p.z;
         return *this;
@@ -65,7 +66,7 @@ __forceinline void Compose(Matrix& product, const Matrix& left, const Matrix& ri
     product.m[0][2] = left[0][0] * right.m[0][2] + left[0][1] * right.m[1][2] + left[0][2] * right.m[2][2];
     product.m[1][2] = left[1][0] * right.m[0][2] + left[1][1] * right.m[1][2] + left[1][2] * right.m[2][2];
     product.m[2][2] = left[2][0] * right.m[0][2] + left[2][1] * right.m[1][2] + left[2][2] * right.m[2][2];
-    product.m[3][2] = left[3][0] * right.m[0][2] + left[3][1] * right.m[1][2] + left[3][2] * right.m[2][2] + right.m[3][2];
+    product.m[3][2] = J_(left[3][0] * right.m[0][2] + left[3][1] * right.m[1][2] + left[3][2] * right.m[2][2] + right.m[3][2]);
 }
 
 struct Node {

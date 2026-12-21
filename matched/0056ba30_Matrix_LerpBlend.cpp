@@ -1,4 +1,4 @@
-// STATUS: 90.3% Frame and 3981-byte code length match. Floating-point operand order and scheduling differ.
+// STATUS: 96.4% improved from 90.3%: accumulator forms (double d = b*t; d += a*s) set the product load order in v110/v118/v128/v148. Left: mulsd roles/load hoists in v04.x, v84.x, v94.x, vb4.x, vd8.x, vf0.x, ve0.x, v118.x.
 #include <string.h>
 
 struct HandleEntry { void* obj; unsigned tag; };
@@ -30,6 +30,8 @@ extern const float g_one; // f1b190
 
 struct Vec2 {
     float x, y;
+    static __forceinline Vec2 B0_3(float t, const Vec2& a, const Vec2& b) { float s = 1.0f - t; Vec2 v; v.x = a.x*s + b.x*t; { double d = b.y*t; d += a.y*s; v.y = (float)d; } return v; }
+    static __forceinline Vec2 B2_0(float t, const Vec2& a, const Vec2& b) { float s = 1.0f - t; Vec2 v; { double d = a.x*s; d += b.x*t; v.x = (float)d; } v.y = a.y*s + b.y*t; return v; }
     static __forceinline Vec2 Blend(float t, const Vec2& a, const Vec2& b) {
         float s = 1.0f - t;
         Vec2 v;
@@ -40,6 +42,8 @@ struct Vec2 {
 };
 struct Vec3 {
     float x, y, z;
+    static __forceinline Vec3 B4_3_3(const Vec3& a, const Vec3& b, float t) { float s = g_one - t; Vec3 v; { double p = a.x*s; double q = b.x*t; v.x = (float)(p + q); } { double d = b.y*t; d += a.y*s; v.y = (float)d; } { double d = b.z*t; d += a.z*s; v.z = (float)d; } return v; }
+    static __forceinline Vec3 B0_3_3(const Vec3& a, const Vec3& b, float t) { float s = g_one - t; Vec3 v; v.x = a.x*s + b.x*t; { double d = b.y*t; d += a.y*s; v.y = (float)d; } { double d = b.z*t; d += a.z*s; v.z = (float)d; } return v; }
     Vec3& operator=(const Vec3& v) {
         x = v.x; y = v.y; z = v.z;
         return *this;
@@ -123,12 +127,12 @@ void Mtx::LerpBlend(const Mtx* a, const Mtx* b, float t)
     vf0 = Vec4::Blend(t, a->vf0, b->vf0);
     ve0 = Vec2::Blend(t, a->ve0, b->ve0);
     v100 = Vec4::Blend(t, a->v100, b->v100);
-    v128 = Vec3::Blend(a->v128, b->v128, t);
+    v128 = Vec3::B0_3_3(a->v128, b->v128, t);
     f134 = a->f134*(1.0f - t) + b->f134*t;
     ref = t < 0.5f ? a->ref : b->ref;
-    v110 = Vec2::Blend(t, a->v110, b->v110);
+    v110 = Vec2::B2_0(t, a->v110, b->v110);
     f120 = a->f120*(1.0f - t) + b->f120*t;
-    v118 = Vec2::Blend(t, a->v118, b->v118);
+    v118 = Vec2::B0_3(t, a->v118, b->v118);
     f124 = a->f124*(1.0f - t) + b->f124*t;
     EvalContext ctx;
     memset(&ctx, 0, sizeof(ctx));
@@ -138,5 +142,5 @@ void Mtx::LerpBlend(const Mtx* a, const Mtx* b, float t)
     f13c = a->f13c*(1.0f - t) + b->f13c*t;
     f140 = av*(1.0f - t) + bv*t;
     f144 = a->f144*(1.0f - t) + b->f144*t;
-    v148 = Vec3::Blend(a->v148, b->v148, t);
+    v148 = Vec3::B4_3_3(a->v148, b->v148, t);
 }

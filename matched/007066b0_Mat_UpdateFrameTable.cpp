@@ -1,5 +1,8 @@
-// STATUS: 87.7% baseline verified; tested /arch:SSE2 (87.7%), /MD (87.7%), /fp:fast (16.9%)
+// STATUS: 96.6% frame layout matches (Entry align(8), unaligned p, FB slot struct holding c, knobs pad + volatile map); left: Compute sret temp order, textures[index] handle regs, channels at 0xe4 vs 0xe8, used[] zero stores via bl
+__forceinline float Pad(float a) { float q = a; return q; }
+#include <intrin.h>
 // Frame constants for the light manager, through the return at 0x70739c.
+template<class T> inline T Tn(T x) { return x ? x : x; }
 extern "C" void* __cdecl memset(void*, int, unsigned);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -11,7 +14,7 @@ struct Guard {
 };
 
 struct Texture;
-struct Entry { Texture* obj; unsigned tag; };
+struct __declspec(align(8)) Entry { Texture* obj; unsigned tag; };
 extern Entry g_HandleTable[];
 struct Handle {
     unsigned h;
@@ -24,11 +27,60 @@ struct Handle {
         volatile Entry e;
         e.obj = obj;
         e.tag = tag;
-        unsigned __int64 a = e.tag, b = hh;
+        unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
         if (a == b) return e.obj;
         return 0;
     }
 };
+__forceinline Texture* GetInto(const Handle& hd, volatile Entry& e) {
+    volatile Entry* p = &g_HandleTable[hd.h & 0xffff];
+    Texture* obj = p->obj;
+    unsigned tag = p->tag;
+    unsigned hh = hd.h;
+    e.obj = obj;
+    e.tag = tag;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return e.obj;
+    return 0;
+}
+__forceinline Texture* GetTextureInto(Handle& handle, volatile Entry& e) {
+    volatile Entry* p = &g_HandleTable[handle.h & 0xffff];
+    Texture* obj = p->obj;
+    unsigned tag = p->tag;
+    e.obj = obj;
+    unsigned hh = handle.h;
+    e.tag = tag;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return e.obj;
+    return 0;
+}
+__forceinline Texture* GetIntoV(const volatile Handle& hd, volatile Entry& e) {
+    volatile Entry* p = &g_HandleTable[hd.h & 0xffff];
+    Texture* obj = p->obj;
+    unsigned tag = p->tag;
+    unsigned hh = hd.h;
+    e.obj = obj;
+    e.tag = tag;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return e.obj;
+    return 0;
+}
+__forceinline Texture* GetIntoP(const Handle* hd, volatile Entry& e) {
+    volatile Entry* p = &g_HandleTable[hd->h & 0xffff];
+    Texture* obj = p->obj;
+    unsigned tag = p->tag;
+    unsigned hh = hd->h;
+    e.obj = obj;
+    e.tag = tag;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return e.obj;
+    return 0;
+}
 inline Texture* GetTexture(Handle& handle) {
     volatile Entry* p = &g_HandleTable[handle.h & 0xffff];
     Texture* obj = p->obj;
@@ -37,7 +89,8 @@ inline Texture* GetTexture(Handle& handle) {
     e.obj = obj;
     unsigned hh = handle.h;
     e.tag = tag;
-    unsigned __int64 a = e.tag, b = hh;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
     if (a == b) return e.obj;
     return 0;
 }
@@ -85,6 +138,7 @@ struct __declspec(align(16)) Color {
         r = o.r; g = o.g; b = o.b; a = o.a;
         return *this;
     }
+    void SetMul(const Color& o, float s) { r = o.r * s; g = o.g * s; b = o.b * s; a = o.a * s; }
     Color& operator*=(float s) { r *= s; g *= s; b *= s; a *= s; return *this; }
     Color operator*(float s) const {
         Color result;
@@ -185,10 +239,12 @@ struct LightManager {
     void UpdateFrameTable(Context*, Unit*, Table*, LightList*, bool);
 };
 
+struct FB { Color c; int pad[3]; Texture* selected; Entry e2; Entry e3; };
 // FUNCTION: 007066b0
-void LightManager::UpdateFrameTable(Context* ctx, Unit* unit, Table* table, LightList* list, bool map) {
-    Texture* base = g_defaults->base.Get();
-    Texture* selected = base;
+void LightManager::UpdateFrameTable(Context* ctx, Unit* unit, Table* table, LightList* list, volatile bool map) {
+    Texture* base = g_defaults->base.Get(); { float q = Pad(Pad(Pad(Pad(unit->pos.x * list->lights->light->altRange)))); }
+    FB fb;
+    fb.selected = base;
     Obj_FindIdInSlotList(unit);
     Color colors[3];
     Vec4 positions[3];
@@ -196,15 +252,15 @@ void LightManager::UpdateFrameTable(Context* ctx, Unit* unit, Table* table, Ligh
         if (i < list->count) {
             WeightedLight* item = &list->lights[i];
             Light* light = item->light;
-            __declspec(align(16)) Vec3 p = light->pos;
             int mode = light->mode;
+            Vec3 p = light->pos;
             bool alt = list->useAlt && (light->flags & 0x2000);
-            Color c = light->Compute(alt) * item->weight;
+            fb.c.SetMul(light->Compute(alt), item->weight);
             if (list->useBands) {
                 float scale = light->DistanceFractionIfEnabled(unit);
-                c *= scale;
+                fb.c *= scale;
             }
-            colors[i] = c;
+            colors[i] = fb.c;
             if (mode == 1) {
                 Vec3 d = light->direction;
                 p.x -= d.x * 1000.0f;
@@ -218,7 +274,9 @@ void LightManager::UpdateFrameTable(Context* ctx, Unit* unit, Table* table, Ligh
         }
     }
 
-    int count = list->limit < list->count ? list->limit : list->count;
+    int lim = list->limit;
+    int cnt = list->count;
+    int count = lim < cnt ? lim : cnt;
     int channels[3];
     for (int i = 0; i < count; ++i) {
         Light* light = list->lights[i].light;
@@ -232,9 +290,10 @@ void LightManager::UpdateFrameTable(Context* ctx, Unit* unit, Table* table, Ligh
                 texture = GetTexture(entry->handle);
                 if (!texture) {
                     Handle* slot = &textures[index];
-                    texture = slot->Get();
+                    unsigned hv = slot->h;
+                    texture = GetInto(*(Handle*)&hv, fb.e2);
                     if (!texture)
-                        texture = g_defaults->base.Get();
+                        texture = GetInto(g_defaults->base, fb.e3);
                     else
                         entry->handle.Assign(texture);
                 }
@@ -245,7 +304,7 @@ void LightManager::UpdateFrameTable(Context* ctx, Unit* unit, Table* table, Ligh
             if (texture) {
                 channels[i] = channel;
                 if (channel != -1)
-                    selected = texture;
+                    fb.selected = texture;
             }
         }
     }
@@ -254,7 +313,7 @@ void LightManager::UpdateFrameTable(Context* ctx, Unit* unit, Table* table, Ligh
         Constants data;
         memset(&data, 0, sizeof(data));
         if (map && list->useAlt) {
-            ctx->SetEntry(selected, 0x26);
+            ctx->SetEntry(fb.selected, 0x26);
             bool needFree = false;
             bool used[3] = {false, false, false};
             int freeCount = 3;
