@@ -1,4 +1,4 @@
-// STATUS: 99.0% exact size (1338 bytes), all instructions match; entry slot read via *(volatile int*)&slot.v and 64-bit Id::operator==/!=; remaining 1% is 14 stack-slot displacement bytes across 0x18/0x1c/0x20
+// STATUS: MATCH log macros use a function-local `static LogChannel* volatile cache` (was 99.0% with extern global caches: slot displacements 0x18/0x1c/0x20); entry slot still read via *(volatile int*)&slot.v
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // sr::humanPlayer factory: create the player, copy identifiers, log "created player", load it.
 #include <new>
@@ -216,14 +216,15 @@ humanPlayer* CreateHumanPlayer(const PlayerIdentifier* player, PlayerIdentifier 
     p->PlayerAdded(owner);
     p->SetLocal(local);
     p->SetHost(host);
-    LogChannel* ch = g_createLog;
+    static LogChannel* volatile cache;
+    LogChannel* ch = cache;
     if (!ch) {
       LogLock();
-      ch = g_createLog;
+      ch = cache;
       if (!ch) {
         static LogChannel created(1, "humanPlayer:create");
         ch = &created;
-        g_createLog = ch;
+        cache = ch;
       }
       LogUnlock();
     }
@@ -232,14 +233,15 @@ humanPlayer* CreateHumanPlayer(const PlayerIdentifier* player, PlayerIdentifier 
                p->TeamName(), p->machine.Str());
   } else {
     p->Abandon();
-    LogChannel* ch = g_abandonLog;
+    static LogChannel* volatile cache;
+    LogChannel* ch = cache;
     if (!ch) {
       LogLock();
-      ch = g_abandonLog;
+      ch = cache;
       if (!ch) {
         static LogChannel abandonedLog(1, "humanPlayer:create");
         ch = &abandonedLog;
-        g_abandonLog = ch;
+        cache = ch;
       }
       LogUnlock();
     }

@@ -1,5 +1,6 @@
 // COMPILER: RTM
-// STATUS: 38.7% (RTM jumped 21.8% -> 38.7%)
+// STATUS: MATCH
+// 16-bit mask locals (mb, nb = ~mb & 0xe as unsigned short) give the byte-op chain `or al,dl; ... not al; and al,0xe; shl al,4` (00afcca0 lesson)
 // Havok box-box feature code helper (x87, no SSE2).
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
@@ -39,7 +40,9 @@ void Collider::EncodePair(int ctx, int i, int j, int ea, int eb, const hkVector4
   int bz = b.z < 0.0f ? 2 : 0;
   int bw = b.w < 0.0f ? 1 : 0;
   code.a = (unsigned char)(((ma0 | 1) << 4) | i);
-  code.b = (unsigned char)(((~(bw | bz | by | bx) & 0xe) << 4) + j);
+  unsigned short mb = (unsigned short)(bw | bz | by | bx);
+  unsigned short nb = (unsigned short)(~mb & 0xe);
+  code.b = (unsigned char)((nb << 4) + j);
   AddPoint(ctx, &code, tol);
   int ka = EdgeBit(ea);
   int ma = 1 << (ka + 4);

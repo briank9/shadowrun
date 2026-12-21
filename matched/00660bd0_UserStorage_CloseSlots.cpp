@@ -1,5 +1,6 @@
-// STATUS: 21.4% the 4-slot loop: original keeps the counter from 0 up with the test at the top (jae) and no call on the flagged path; ours rotates or counts down
-// FLAGS: /O1 /Gy
+// STATUS: MATCH (hkBool top-test loop, /O2 not /O1: add edi,1)
+// FLAGS: /O2 /Gy
+struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };
 struct UserSlot {
     char pad_0[0xd60];
     char flag;
@@ -13,11 +14,14 @@ struct UserStorage {
 };
 // FUNCTION: 00660bd0
 void UserStorage::UserStorage_CloseSlots(void) {
-    int i = 0;
-    char* p = (char*)this + 8;
+    unsigned i = 0;
+    UserSlot* p = slots;
+    hkBool done = false;
     do {
-        if (*(p + 0xd60) != 0) ((UserSlot*)p)->UserStorage_Close();
-        i = i + 1;
-        p = p + 0xd68;
-    } while (i < 4);
+        if (done) break;
+        if (!(i < 4)) { done = true; continue; }
+        if (p->flag != 0) p->UserStorage_Close();
+        i++;
+        p++;
+    } while (true);
 }

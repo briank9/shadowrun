@@ -1,69 +1,43 @@
-// STATUS: 50.3%
-// FUNCTION: 0x00939030
+// STATUS: 58.5% 00939a20 recipe (novtable ChangeBase/SubBase bodies, s1(id + 1) member-ctor arg, 3 Sub kinds) fixes the sub-object store order; left: xor ebx placed before the outer vptr (orig after), 0x80000000 kept in ecx (orig eax after the counter store)
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
-
-extern char g_00f0afe0[];
-extern char g_00f0b568[];
-extern char g_00f0f36c[];
-extern char g_00f5f524[];
-extern char g_0195a208[];
+// novtable base ctor bodies run before each vptr store; counter increment passed as member-ctor arg s1(id + 1) (00939a20 recipe)
+extern int g_195a208;
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
-
-struct SubArr {
-    void* vf;
-    unsigned char flag;
-    char pad[0x43];
-    void* data;
-    int cap;
+struct Handle { int a; int b; };
+struct __declspec(novtable) ChangeBase {
+  virtual void OV();
+  char flag;
+  int id;
+  ChangeBase() { id = g_195a208; flag = 0; }
 };
-
-struct SubArr2 {
-    void* vf;
-    unsigned char flag;
-    char pad[0x43];
-    void* data;
-    int cap;
-    int extra;
+struct __declspec(novtable) SubBase {
+  virtual void SV();
+  char flag;
+  char pad[0x48 - 5];
+  Handle h;
+  SubBase(int n) { h.a = 0; h.b = 0x80000000; g_195a208 = n; flag = 0; }
+  SubBase() { h.a = 0; h.b = 0x80000000; flag = 0; }
 };
-
-struct Obj939030 {
-    void* vf0;         // 0x00
-    unsigned char f04; // 0x04
-    int id;            // 0x08
-    char pad0c[4];     // 0x0c
-    SubArr s1;         // 0x10..0x5f
-    SubArr s2;         // 0x60..0xaf
-    SubArr2 s3;        // 0xb0..0x103
-    char pad104[0x1a]; // 0x104..0x11d
-    char buf[0x40];    // 0x11e..0x15d
-    char pad15e[2];    // 0x15e..0x15f
-    int f160;          // 0x160
-    int f164;          // 0x164
-
-    Obj939030();
+struct Sub1 : SubBase { virtual void SV(); Sub1(int n) : SubBase(n) {} };
+struct Sub2 : SubBase { virtual void SV(); Sub2() {} };
+struct Sub3 : SubBase { virtual void SV(); int extra; Sub3() { extra = 4; } };
+struct Obj939030 : ChangeBase {
+  virtual void OV();
+  char pad4[4];
+  Sub1 s1;           // 0x10
+  Sub2 s2;           // 0x60
+  Sub3 s3;           // 0xb0
+  char pad104[0x1a]; // 0x104
+  char buf[0x40];    // 0x11e
+  char pad15e[2];
+  int f160;
+  int f164;
+  Obj939030();
 };
-
-Obj939030::Obj939030() {
-    int n = *(int*)g_0195a208;
-    id = n;
-    vf0 = (void*)g_00f5f524;
-    f04 = 0;
-    s1.data = 0;
-    *(int*)g_0195a208 = n + 1;
-    s1.cap = 0x80000000;
-    s1.flag = 0;
-    s1.vf = (void*)g_00f0b568;
-    s2.cap = 0x80000000;
-    s2.data = 0;
-    s2.flag = 0;
-    s2.vf = (void*)g_00f0afe0;
-    s3.cap = 0x80000000;
-    s3.data = 0;
-    s3.flag = 0;
-    s3.vf = (void*)g_00f0f36c;
-    s3.extra = 4;
-    memset(buf, 0, 0x40);
-    f160 = 0;
-    f164 = 0;
+// FUNCTION: 00939030
+Obj939030::Obj939030() : s1(id + 1) {
+  memset(buf, 0, 0x40);
+  f160 = 0;
+  f164 = 0;
 }

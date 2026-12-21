@@ -1,4 +1,4 @@
-// STATUS: 88.0%
+// STATUS: 88.2% log caches are `static LogSlot* volatile` (88.0 -> 88.2); left: inv in esi vs edi and log ptr edi vs esi (hoisted p, x?x:x, param order tried)
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -86,7 +86,7 @@ struct PartyMgr {
 static __forceinline void LogInvite(bool presence, Invite* inv)
 {
   if (presence) {
-    static LogSlot* s_pA;
+    static LogSlot* volatile s_pA;
     LogSlot* p = s_pA;
     if (p == 0) {
       CritSect_EnterAddRef();
@@ -101,7 +101,7 @@ static __forceinline void LogInvite(bool presence, Invite* inv)
     if (p->Enabled1())
       Log_PrintFormatted(p, "Received invitation to party at %s, key %s", inv->key.Name(), inv->from.Name());
   } else {
-    static LogSlot* s_pB;
+    static LogSlot* volatile s_pB;
     LogSlot* p = s_pB;
     if (p == 0) {
       CritSect_EnterAddRef();

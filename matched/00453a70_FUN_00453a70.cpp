@@ -1,11 +1,11 @@
-// STATUS: 38.5% copied from near-twin 00453c00, which matches
+// STATUS: MATCH (twin of 00453c00 with the string at +0x8 instead of +0x128)
 // FLAGS: /O2 /Gy
 #include <wchar.h>
 #pragma intrinsic(wcscmp)
 struct SObj {
-    char pad_0[0x128];
+    char pad_0[0x8];
     const wchar_t* s;
-    char pad_12c[0x144 - 0x12c];
+    char pad_c[0x144 - 0xc];
     unsigned char flags;
 };
 // FUNCTION: 00453a70

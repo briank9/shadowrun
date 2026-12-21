@@ -1,4 +1,4 @@
-// STATUS: 91.2% esi/edi swapped (Rec*/chunk vs this/item) and item ptr folded [esi+ebp+4]; real size 328 (TSV 325)
+// STATUS: MATCH (item bound twice: SerItem(s, c->items[j], c->items[j]) -> CSE temp lea edi,[eax+ebp] + esi/edi roles fixed)
 struct Stream {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
   virtual void s4(); virtual void s5(); virtual void s6();
@@ -41,7 +41,7 @@ struct Chunk {         // 0x20
   int pad_18[2];
 };
 
-__forceinline void SerItem(Stream* s, Item& it) { s->Write(it.hnd.Get()->data, 8)->Write(&it, 4); }
+__forceinline void SerItem(Stream* s, Item& it, Item& it2) { s->Write(it.hnd.Get()->data, 8)->Write(&it2, 4); }
 namespace Elemental {
 struct IndexedPrimitive {
   void vf02(Stream* s, Rec* r);                      // 0x576790
@@ -66,7 +66,7 @@ void ChunkyPrimitive::vf02(Stream* s, Rec* r)
     int cnt = c->count;
     s->Write(&cnt, 4);
     for (int j = 0; j < c->count; j++) {
-      SerItem(s, c->items[j]);
+      SerItem(s, c->items[j], c->items[j]);
     }
     s->Write(c->d10, 8);
   }

@@ -1,4 +1,4 @@
-// STATUS: 26.2% structure/block order/calls/log channels right; frame 8 short (orig never packs temp slots), register roles (0 in ebx, 8 CSE) differ
+// STATUS: 26.5% (insn 80.4->87.7%) PARTY_LOG uses a function-local `static LogSlot* volatile s_slot` (frame now 0x3c like orig, packing off); function-scope temp hacks removed (neutral). Left: 26B short, `mov ebx,8` flag constant/register roles, log arg loads
 struct LogObj {
     char pad_0[9];
     char f9;
@@ -29,7 +29,8 @@ void __stdcall CritSect_EnterAddRef();     // 0x471d60
 void __stdcall CritSection_ReleaseRef();   // 0x471d80
 int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);   // 0x472900
 
-#define PARTY_LOG(lvl, s_slot) \
+#define PARTY_LOG(lvl, s_unused) \
+    static LogSlot* volatile s_slot; \
     LogSlot* p = s_slot; \
     if (!p) { \
         CritSect_EnterAddRef(); \
@@ -143,16 +144,13 @@ struct Party {
 // FUNCTION: 00695a60 ?ProcessStateUpdate@Party@@QAEXPAUGameJoinResponseMessage@@@Z
 void Party::ProcessStateUpdate(GameJoinResponseMessage* m)
 {
-    const char* kind;
-    const char* resp;
-    int vis1, vis2, r0, r2, j1, j2, post, r4, r3;
     {
         PARTY_LOG(1, g_slot1);
         if (p->Enabled1()) {
-            kind = m->dedicated ? "dedicated server" : "standard server";
+            const char* kind = m->dedicated ? "dedicated server" : "standard server";
             int r = m->response;
             unsigned sq = m->sequence;
-            resp = g_joinResponses[r];
+            const char* resp = g_joinResponses[r];
             Log_PrintFormatted(p, "Received GameJoinResponse message from %s, response is %s, %s, sequence number %u",
                                m->sender.Name(), resp, kind, sq);
         }
@@ -177,8 +175,7 @@ void Party::ProcessStateUpdate(GameJoinResponseMessage* m)
                             contacted = 0;
                             deadlineLo = w_timeGetTime().lo + 6000;
                             deadlineHi = 0;
-                            vis1 = 3;
-                            SetPhase(PhaseChange_CreateAndLog(1, &key, &address, vis1, false));
+                            SetPhase(PhaseChange_CreateAndLog(1, &key, &address, 3, false));
                         } else {
                             {
                                 PARTY_LOG(1, g_slot3);
@@ -190,11 +187,9 @@ void Party::ProcessStateUpdate(GameJoinResponseMessage* m)
                             contacted = 0;
                             deadlineLo = w_timeGetTime().lo + 6000;
                             deadlineHi = 0;
-                            vis2 = 3;
-                            SetPhase(PhaseChange_CreateAndLog(2, &gameKey, &gameAddress, vis2, dedicated));
+                            SetPhase(PhaseChange_CreateAndLog(2, &gameKey, &gameAddress, 3, dedicated));
                         }
-                        r0 = 0;
-                        SendDestinationResponse(r0);
+                        SendDestinationResponse(0);
                         flags = 0;
                     } else {
                         {
@@ -202,8 +197,7 @@ void Party::ProcessStateUpdate(GameJoinResponseMessage* m)
                             if (p->EnabledOOL())
                                 Log_PrintFormatted(p, "Member informing authority that we have game connectivity");
                         }
-                        r2 = 2;
-                        SendAuthorityResponse(r2);
+                        SendAuthorityResponse(2);
                         flags = 0;
                     }
                 } else {
@@ -216,8 +210,7 @@ void Party::ProcessStateUpdate(GameJoinResponseMessage* m)
                                 Log_PrintFormatted(p, "Joining party at %s, key %s; setting last authority to %s and using it as reserve key",
                                                    address.GetName(), key.GetName(), rv->GetName());
                         }
-                        j1 = 1; j2 = 1;
-                        Join(client, j2, j1, user, Tag(1), &address, &key, 1, rv);
+                        Join(client, 1, 1, user, Tag(1), &address, &key, 1, rv);
                         flags = 0;
                     } else {
                         {
@@ -227,7 +220,7 @@ void Party::ProcessStateUpdate(GameJoinResponseMessage* m)
                                                    gameAddress.GetName(), gameKey.GetName(), rv->GetName());
                         }
                         if (g_netState == 7)
-                            { post = 0x14; ((NetMgr*)&g_netMgr)->Post(post); }
+                            ((NetMgr*)&g_netMgr)->Post(0x14);
                         dedicated = m->dedicated;
                         flags = 0x20;
                     }
@@ -240,12 +233,10 @@ void Party::ProcessStateUpdate(GameJoinResponseMessage* m)
                 }
                 if (flags & 8) {
                     if (IsLeader()) {
-                        r4 = 4;
-                        SendDestinationResponse(r4);
+                        SendDestinationResponse(4);
                         flags = 0;
                     } else {
-                        r3 = 3;
-                        SendAuthorityResponse(r3);
+                        SendAuthorityResponse(3);
                         flags = 0;
                     }
                 } else {

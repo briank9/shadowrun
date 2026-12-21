@@ -1,4 +1,4 @@
-// STATUS: 41.2% inlined SetView: original tail-merges f64 path, duplicates else path (reverse of ours)
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -54,14 +54,16 @@ struct SceneMgr { char pad[0x40]; float f40; float f44; char pad48[0x64 - 0x48];
 // FUNCTION: 00423760
 void SceneMgr::Class_SetCurrentScreen(Scene* s) {
     if (f64) {
-        if (!s->f25) {
+    if (!s->f25) {
             if (f68 != s) f64->f427780(0xff);
             f64 = 0;
             fb4 = 0;
             return;
         }
-        SetView(s, true, false);
-    } else SetView(s, true, false);
-    if (fb4) s->f427ba0(); else s->f427b70();
-    fb4 = 0;
+    SetView(s, true, false);
+    if (fb4) { s->f427ba0(); fb4 = 0; } else { s->f427b70(); fb4 = 0; }
+    return;
+    }
+    SetView(s, true, false);
+    if (fb4) { s->f427ba0(); fb4 = 0; } else { s->f427b70(); fb4 = 0; }
 }

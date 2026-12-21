@@ -1,46 +1,159 @@
-// STATUS: 9.6% handle lookups now match (volatile Resolve helper); the 4x3 matrix init layout, the two new-expressions and the call order at the tail still differ (ours 1262 of 1427 bytes)
-// std::bad_alloc::ctor_dtor (Ghidra name): __thiscall with six float args (ret 0x18). Builds a unit direction
-// (or a fallback normal from the Ent) and a 4x3 frame, then two `new` expressions (the first nothrow-style with
-// a null check, the second with the throwing operator new that gives the bad_alloc throw), then spawns along the path.
-// Vtable slots are called through raw function pointers: slot 0x98 of an Ent takes this + 8 stack args.
+// STATUS: 97.9% all integer code, both new-expressions, EH states, stack slots and the matrix init match; left: x87-free SSE2 details in the inlined normalise (y*y squared before x*x, mulsd destination of y/z scale) and the -0.0 constant load order in the negate branch
+// (Ghidra name std::bad_alloc::ctor_dtor is wrong.) __thiscall (Vec3 a, Vec3 b): d = b - a; n = d is ~zero ? -ent->dir : normalise(d);
+// Mat43 m(identity, a); m.BuildFrame(&n,2,1,0); then two `(new Effect(...))->Launch(...)`: the first with the class operator new
+// (null-checked), the second placement `new (heap)` with the inline throwing operator new. See matched/scratch/fable3_newexpr1/notes.md.
+namespace std {
+class exception {
+public:
+  __declspec(dllimport) exception(const char* const& msg, int unused);
+  __declspec(dllimport) virtual ~exception();
+private:
+  const char* _m_what;
+  int _m_doFree;
+};
+class bad_alloc : public exception {
+public:
+  bad_alloc() : exception(_Msg(), 1) {}
+  static const char* const& _Msg() { static const char* const m = "bad allocation"; return m; }
+  virtual ~bad_alloc() {}
+};
+}
 #include <math.h>
 
-struct Ent {                       // handle target (piVar6)
-  void* vt;
+void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);   // 0x4665d0
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+extern void* DAT_01942e4c;
+
+extern const float kEps;    // 00f1b174 0.0001f
+extern const float kZero;   // 00f1b18c
+extern const float kOne;    // 00f1b190
+inline float Abs(float v) { int i = *(int*)&v; i &= 0x7fffffff; *(int*)&v = i; return v; }
+
+struct Vec3 {
+  float x, y, z;
+  Vec3() {}
+  Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+  Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+  Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+  Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
+  void Negate() { x = -x; y = -y; z = -z; }
+  Vec3 operator-() const { return Vec3(-x, -y, -z); }
+  Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
+  float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
+  float Length() const { return (float)sqrt((double)Dot(*this)); }
+  void Normalize() { float inv = 1.0f / Length(); x *= inv; y *= inv; z *= inv; }
+  Vec3 Normalized() const { float inv = 1.0f / Length(); return *this * inv; }
+  static const Vec3& Epsilon() { static Vec3 e(kEps, kEps, kEps); return e; }
+  static const Vec3& Zero() { static Vec3 z(kZero, kZero, kZero); return z; }
+  bool Equals(const Vec3& o, const Vec3& eps) const {
+    return Abs(x - o.x) <= eps.x && Abs(y - o.y) <= eps.y && Abs(z - o.z) <= eps.z;
+  }
+};
+
+__declspec(align(16)) struct Mat43 {
+  float r[9];
+  Vec3 pos;
+  Mat43() {
+    float z = kZero;
+    r[0] = kOne; r[1] = z; r[2] = z;
+    r[3] = z; r[4] = kOne; r[5] = z;
+    r[6] = z; r[7] = z; r[8] = kOne;
+  }
+  void BuildFrame(const Vec3* n, int a, int b, int c);   // 0x5294e0
+};
+
+struct Pair {
+  int a, b;
+  bool operator!=(const Pair& o) const { return a != o.a || b != o.b; }
+};
+extern Pair g_invalidHandle;   // 01277b08
+
+struct Thing {
+  int v;
+  Thing(int x) : v(x) {}
+};
+
+struct Ent {                       // handle target
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual void v6();
+  virtual void v7();
+  virtual void v8();
+  virtual void v9();
+  virtual void v10();
+  virtual void v11();
+  virtual void v12();
+  virtual void v13();
+  virtual void v14();
+  virtual void v15();
+  virtual void v16();
+  virtual void v17();
+  virtual void v18();
+  virtual void v19();
+  virtual void v20();
+  virtual void v21();
+  virtual void v22();
+  virtual void v23();
+  virtual void v24();
+  virtual void v25();
+  virtual void v26();
+  virtual void v27();
+  virtual void v28();
+  virtual void v29();
+  virtual void v30();
+  virtual void v31();
+  virtual void v32();
+  virtual void v33();
+  virtual void v34();
+  virtual void v35();
+  virtual void v36();
+  virtual void v37();
+  virtual int v38();
   char pad_4[0x7c];
   int f80;
   char pad_84[0xbd0 - 0x84];
-  float fbd0;
-  float fbd4;
-  float fbd8;
-  int query(float* a, int b, int c, float* d, char* e, int f, void* g);   // thiscall (611c90)
+  Vec3 dir;
+  Thing query();
+  Vec3 GetDir() const { return dir; }                   // 0x611c90
 };
+typedef int (__thiscall *VM0)(void*);
 
-struct Sub {                       // object built by sr::OrderFormsrEvent (piVar5)
-  void* vt;
-  char pad_4[0x80 - 4];
+struct Sub {                       // sr::OrderFormsrEvent, 0x100 bytes
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual void v6(int r, Ent* a, Ent* b, int c, int d, int e, int f, int g, int h);
+  char pad_4[0x80];
   int f84;
-  Sub(int* a, int b);
-  Sub(int* a, int* b, int c, int d, float* e, int f, int g, void* h);
-  static void* operator new(unsigned int) throw();
-  static void* operator new(unsigned int, int);
+  char pad_88[0x100 - 0x88];
+  __forceinline void Launch(Ent* t, Ent* a, Ent* b);
+  Sub(const Pair& id, const Thing& th, int a, int b, Mat43* m, char* c, int d, void* fn);   // 0x7f9f50
+  static void* operator new(unsigned int);     // 0x71e280
   static void operator delete(void*);
+  static void* operator new(unsigned int n, void* heap) {
+    void* p = Mem_AllocWithTlsHeap(n, heap);
+    if (p == 0) throw std::bad_alloc();
+    return p;
+  }
+  static void operator delete(void* p, void* heap) { Mem_FreeOrRelease(p, heap); }
 };
 
-struct Emit {                      // local_90 (handle table entry)
+__forceinline void Sub::Launch(Ent* t, Ent* a, Ent* b) { Ent* aa = a; v6(t->v38(), aa, b, 0, 0, 0, 0, 0, 0); f84 = t->f80; v2(); }
+struct Emit {                      // handle table entry
   char pad_0[0xb0];
-  int b0;
-  int b4;
+  Pair h0;
   char pad_b8[0x138 - 0xb8];
-  int b138;
-  int b13c;
+  Pair h1;
 };
 
-struct Frame43 {
-  void build(float* n, int a, int b, int c);   // thiscall 0x5294e0
-};
-
-struct HEnt { int obj; int chk; };
+struct __declspec(align(8)) HEnt { int obj; int chk; };
 extern HEnt g_HandleTable[];
 __forceinline int ResolveH(HEnt* p, unsigned h) {
   volatile HEnt* q = p;
@@ -54,23 +167,7 @@ __forceinline int ResolveH(HEnt* p, unsigned h) {
   if (a == b) return e.obj;
   return 0;
 }
-extern int DAT_01277b08;
-extern int DAT_01277b0c;
-extern int DAT_01277a14;
-extern int DAT_01277a04;
-extern float _DAT_01277a08;
-extern float _DAT_01277a0c;
-extern float _DAT_01277a10;
-extern float DAT_012779f8;
-extern float DAT_012779fc;
-extern float DAT_01277a00;
-extern int DAT_01942e4c;
 extern int Entity_CloneFromTemplate[];
-
-void __stdcall Matrix_BuildOrthonormalFrame(float* v, int a, int b, int c);
-typedef int (__thiscall *VM8)(void*, void*, void*, int, int, int, int, int, int);
-typedef void (__thiscall *VM1)(void*, int);
-typedef void (__thiscall *VM0)(void*);
 
 struct Sys {
   char pad_0[0x1c];
@@ -81,73 +178,39 @@ struct Sys {
   char pad_3d[0x44 - 0x3d];
   int f44;
 
-  void Frame1(Emit* e, Ent* t, float* dir, float* pos);
-  void Frame2(Emit* e, Ent* t, float* dir);
-  void ctor_dtor(float p1, float p2, float p3, float p4, float p5, float p6);
+  void Frame1(Emit* e, Ent* t, Vec3* dir, Vec3* pos);
+  void Frame2(Emit* e, Ent* t, Vec3* dir);
+  void ctor_dtor(Vec3 a, Vec3 b);
 };
 
 // FUNCTION: 00878e90
-void Sys::ctor_dtor(float p1, float p2, float p3, float p4, float p5, float p6) {
+void Sys::ctor_dtor(Vec3 a, Vec3 b) {
   Ent* t = (Ent*)ResolveH(&g_HandleTable[(unsigned)h38 & 0xffff], h38);
   Emit* e = (Emit*)ResolveH(&g_HandleTable[(unsigned)h1c & 0xffff], h1c);
 
-  float d0 = p4 - p1;
-  float d1 = p5 - p2;
-  float d2 = p6 - p3;
+  Vec3 d = b - a;
+  Vec3 n;
+  if (d.Equals(Vec3::Zero(), Vec3::Epsilon()))
+    { n = t->GetDir(); n.Negate(); }
+  else
+    { n = d; n.Normalize(); }
 
-  if (!(DAT_01277a14 & 1)) {
-    DAT_01277a14 = DAT_01277a14 | 1;
-    _DAT_01277a08 = 0.0001f;
-    _DAT_01277a0c = 0.0001f;
-    _DAT_01277a10 = 0.0001f;
-  }
-  if (!(DAT_01277a04 & 1)) {
-    DAT_01277a04 = DAT_01277a04 | 1;
-    DAT_012779f8 = 0.0f;
-    DAT_012779fc = 0.0f;
-    DAT_01277a00 = 0.0f;
-  }
+  Mat43 m;
+  m.pos = a;
+  m.BuildFrame(&n, 2, 1, 0);
 
-  float n[3];
-  if (_DAT_01277a08 < fabs(d0 - DAT_012779f8) ||
-      _DAT_01277a0c < fabs(d1 - DAT_012779fc) ||
-      _DAT_01277a10 < fabs(d2 - DAT_01277a00)) {
-    float inv = (float)(1.0 / sqrt((double)(d0 * d0 + d1 * d1 + d2 * d2)));
-    n[0] = inv * d0;
-    n[1] = d1 * inv;
-    n[2] = inv * d2;
-  } else {
-    n[0] = -0.0f - t->fbd0;
-    n[1] = -0.0f - t->fbd4;
-    n[2] = -0.0f - t->fbd8;
-  }
-
-  __declspec(align(16)) float m[12];
-  m[0] = 1.0f; m[1] = 0.0f; m[2] = 0.0f; m[3] = 0.0f;
-  m[4] = 1.0f; m[5] = 0.0f; m[6] = 0.0f; m[7] = 0.0f;
-  m[8] = 1.0f; m[9] = p1; m[10] = p2; m[11] = p3;
-  ((Frame43*)m)->build(n, 2, 1, 0);
-
-  if (e->b0 != DAT_01277b08 || e->b4 != DAT_01277b0c) {
+  if (e->h0 != g_invalidHandle) {
     if (b3c == 0) {
       f44 = 0;
-      Sub* s = new Sub(&e->b0, t->query(&d0, 3, 0, m, &b3c, 0, Entity_CloneFromTemplate));
-      int r = ((VM8)(((void**)*(void***)t)[38]))(t, t, t, 0, 0, 0, 0, 0, 0);
-      ((VM1)(((void**)*(void***)s)[6]))(s, r);
-      s->f84 = t->f80;
-      ((VM0)(((void**)*(void***)s)[2]))(s);
+      (new Sub(e->h0, t->query(), 3, 0, &m, &b3c, 0, Entity_CloneFromTemplate))->Launch(t, t, t);
     }
   }
 
-  Frame1(e, t, &d0, &p4);
-  Frame2(e, t, &d0);
+  Frame1(e, t, &d, &b);
+  Frame2(e, t, &d);
 
-  if (e->b138 != DAT_01277b08 || e->b13c != DAT_01277b0c) {
-    int x = 0x3b;
-    Sub* s = new (DAT_01942e4c) Sub(&e->b138, &x, 3, 0, m, 0, 0, Entity_CloneFromTemplate);
-    int r = ((VM8)(((void**)*(void***)t)[38]))(t, 0, 0, 0, 0, 0, 0, 0, 0);
-    ((VM1)(((void**)*(void***)s)[6]))(s, r);
-    s->f84 = t->f80;
-    ((VM0)(((void**)*(void***)s)[2]))(s);
+  if (e->h1 != g_invalidHandle) {
+    m.pos = b;
+    (new (DAT_01942e4c) Sub(e->h1, Thing(0x3b), 3, 0, &m, 0, 0, Entity_CloneFromTemplate))->Launch(t, 0, 0);
   }
 }

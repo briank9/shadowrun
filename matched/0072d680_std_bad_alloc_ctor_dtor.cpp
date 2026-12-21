@@ -1,4 +1,4 @@
-// STATUS: 21.1%
+// STATUS: 22.1% log cache `static LogSlot* volatile s_p` (21.1 -> 22.1, 2042 -> 2075 of 2098 bytes: packing off)
 // FLAGS: /O2 /Gy /EHsc /MD
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 namespace std {
@@ -274,7 +274,7 @@ Player* __stdcall Net_JoinPlayer(User* user)
     if (cfg->f140 != 0 && s != 0) {
       __int64 ids[2];
       s->GetIds(ids);
-      static LogSlot* s_p;
+      static LogSlot* volatile s_p;
       LogSlot* lp = s_p;
       if (lp == 0) {
         CritSect_EnterAddRef();

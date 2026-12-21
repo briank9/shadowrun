@@ -1,8 +1,10 @@
-// STATUS: 9.3% the original inlines a rep stosd (pattern built in ebx/eax from the byte) + rep stosb tail; ours tail-jumps to memset
+// STATUS: MATCH (cl 13.10 /O2 /Oi inlines a variable-size memset as rep stosd + rep stosb; int fill param)
+// COMPILER: 1310
+// FLAGS: /O2 /Oi
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 // FUNCTION: 0098af20
-void Mem_FillBytesPattern(void* p, unsigned char c, unsigned int n) {
+void Mem_FillBytesPattern(void* p, int c, unsigned int n) {
   memset(p, c, n);
 }

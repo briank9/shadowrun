@@ -1,29 +1,13 @@
-// STATUS: 39.2% baseline verified (load order / al vs dl roles differ)
-// FUNCTION: 00453b60
-struct Rec144 {
+// STATUS: MATCH
+// sibling sort predicate of 00453c00: bool locals for bit 6, int return, single || / && expression
+// FLAGS: /O2 /Gy
+struct SObj {
     char pad_0[0x144];
     unsigned char flags;
 };
-
 // FUNCTION: 00453b60
-bool FUN_00453b60(Rec144* a, Rec144* b) {
-    unsigned char bl = a->flags;
-    unsigned char cl = b->flags;
-    unsigned char al = bl;
-    unsigned char dl = cl;
-    al >>= 6;
-    dl >>= 6;
-    al &= 1;
-    dl &= 1;
-    if (al != dl) goto check;
-    bl >>= 4;
-    cl >>= 4;
-    bl &= 1;
-    cl &= 1;
-    if (bl == cl) goto check;
-    if (bl == 0) return true;
-check:
-    if (al == 0) return false;
-    if (dl != 0) return false;
-    return true;
+int FUN_00453b60(const SObj* a, const SObj* b) {
+    bool fa = (a->flags >> 6) & 1;
+    bool fb = (b->flags >> 6) & 1;
+    return (fa == fb && ((a->flags >> 4) & 1) != ((b->flags >> 4) & 1) && !((a->flags >> 4) & 1)) || (fa && !fb);
 }
