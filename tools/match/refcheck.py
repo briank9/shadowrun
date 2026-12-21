@@ -1,0 +1,280 @@
+#!/usr/bin/env python3
+"""refcheck.py - catch matched functions that call / read / store the WRONG target (check.py cannot see this).
+
+check.py masks relocations, so `call Foo` where the original calls Bar, or a store to the wrong global, still scores
+100%. constcheck.py already compares the DATA behind literal constants, strings and switch tables. This tool checks the
+rest: every relocation in a 100%-matching function that names a symbol defined OUTSIDE the function (other functions,
+globals, vftables, imports) is paired with the address the original exe has at the same offset, and those
+(symbol -> address) pairs are checked against each other and against what we know:
+
+  import   the target is an IAT slot: the slot's DLL!name must agree with the symbol (`__imp__Sleep@4` -> Sleep)
+  addr     the symbol spells an address (FUN_00412345, g_00f2e0b8, DAT_..., Foo_00412345): it must be that address
+  def      the symbol is a function claimed by another matched file (its `// FUNCTION:` address): must be equal
+  vote     the same symbol seen with different targets in different functions: all but the majority are listed
+  midfunc  a call/jmp (REL32) lands inside a function of the table, not at its start (usually a wrong callee)
+Calls through incremental-link thunks (5-byte `jmp`) are followed to their target first.
+
+Phase 1 compiles (like constcheck --all, cached by file content in matched/scratch/refcheck_cache/, so a rerun only
+compiles changed files); phase 2 is pure Python and writes matched/scratch/refcheck_report.tsv.
+
+Usage:
+  python3 -I tools/match/refcheck.py matched/<file>.cpp [...]     # compile + check these (others from the cache)
+  python3 -I tools/match/refcheck.py --all [--per 30] [--jobs 2] [--limit N]
+  python3 -I tools/match/refcheck.py --report                     # phase 2 only, from the cache
+"""
+import argparse, collections, hashlib, os, re, shutil, struct, sys, uuid
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+from check import parse, wants_rtm, EXE                                 # noqa: E402
+from compare import load_funcs                                          # noqa: E402
+from pecoff import PE, COFF                                             # noqa: E402
+from sink import score_obj, compile_many                                # noqa: E402
+from constcheck import compile_one, exe_read                            # noqa: E402
+import cl2005                                                           # noqa: E402
+
+SCRATCH = os.path.join(ROOT, 'matched', 'scratch')
+CACHE = os.path.join(SCRATCH, 'refcheck_cache')
+REPORT = os.path.join(SCRATCH, 'refcheck_report.tsv')
+# EH/RTTI plumbing: generated per object, names are not comparable across files
+SKIP_PREFIX = ('__ehfuncinfo$', '__unwindtable$', '__tryblocktable$', '__catchsym$', '__ehhandler$', '$L', '$LN', '$SG',
+               '__real@', '__xmm@', '__mask@', '??_C@', '__TI', '__CT', '__CTA', '__unwindfunclet$', '__catch$')
+
+
+def all_match_files():
+    out = []
+    for n in sorted(os.listdir(os.path.join(ROOT, 'matched'))):
+        if not n.endswith(('.cpp', '.c')): continue
+        p = os.path.join(ROOT, 'matched', n)
+        with open(p, errors='replace') as f:
+            head = f.read(4096)
+        if re.search(r'^\s*//\s*STATUS:\s*MATCH\b', head, re.M): out.append(p)
+    return out
+
+
+def fhash(p):
+    return hashlib.sha1(open(p, 'rb').read()).hexdigest()[:16]
+
+
+def extract(src, obj, pe, table):
+    """-> lines 'D\tva\tsym' (functions this file defines) and 'R\tva\toff\ttype\tsym\ttarget' (its references)"""
+    funcs, _ = parse(src)
+    coff = COFF(obj)
+    out = []
+    for va, sc, fsym, olen, elen in score_obj(obj, [v for v, _ in funcs], pe, table):
+        want = dict(funcs).get(va)
+        if want and want in coff.symbols: fsym = want
+        if sc != 100.0 or not fsym:
+            out.append(f'U\t{va:08x}\t{sc:.1f}'); continue
+        out.append(f'D\t{va:08x}\t{fsym}')
+        sec, start = coff.symbols[fsym]
+        fb, rels = coff.func_bytes(fsym)
+        eb, _ = pe.func_bytes(va, max(olen, elen))
+        for off, (typ, name) in sorted(rels.items()):
+            if off + 4 > len(eb) or name.startswith(SKIP_PREFIX) or name == fsym: continue
+            if name in coff.symbols and coff.symbols[name][0] == sec: continue      # label inside this function
+            if name.startswith('.'): continue                                     # section symbol (local data/code)
+            if typ == 'DIR32':
+                tgt = struct.unpack_from('<I', eb, off)[0]
+                tgt -= struct.unpack_from('<I', fb, off)[0]                         # addend: obj holds sym+k
+            elif typ == 'REL32':
+                tgt = (va + off + 4 + struct.unpack_from('<i', eb, off)[0]) & 0xffffffff
+            else:
+                continue
+            out.append(f'R\t{va:08x}\t{off}\t{typ}\t{name}\t{tgt & 0xffffffff:08x}')
+    return out
+
+
+def cache_path(p):
+    return os.path.join(CACHE, f'{os.path.basename(p)}.{fhash(p)}.tsv')
+
+
+def run_compile(files, per, jobs):
+    os.makedirs(CACHE, exist_ok=True)
+    todo = [p for p in files if not os.path.exists(cache_path(p))]
+    print(f'{len(files)} files, {len(files) - len(todo)} cached, {len(todo)} to compile', file=sys.stderr)
+    if not todo: return
+    pe, table = PE(EXE), load_funcs()
+    work = os.path.join(SCRATCH, 'refcheck_work_' + uuid.uuid4().hex[:6]); os.makedirs(work)
+    groups, rtm = {}, []
+    for p in todo:
+        if wants_rtm(p) or re.search(r'^//\s*COMPILER:', open(p, errors='replace').read(4096), re.M): rtm.append(p); continue
+        groups.setdefault(parse(p)[1], []).append(p)
+    chunks = [(fl, g[i:i + per]) for fl, g in groups.items() for i in range(0, len(g), per)]
+    done = [0]
+
+    def save(p, lines):
+        with open(cache_path(p), 'w') as f: f.write('\n'.join(lines) + '\n')
+
+    def safe(src, obj):
+        try: return extract(src, obj, pe, table)
+        except (Exception, SystemExit) as e: return [f'E\t{e}']
+
+    def do_chunk(arg):
+        fl, chunk = arg
+        d = os.path.join(work, uuid.uuid4().hex[:8]); os.makedirs(d)
+        copies = []
+        for p in chunk:
+            c = os.path.join(d, os.path.basename(p)); shutil.copy(p, c); copies.append(c)
+        objs = compile_many(copies, fl.split(), max(cl2005.TIMEOUT, 20 * len(copies) + 60))
+        res = [(p, safe(c, objs[c]) if objs.get(c) else ['E\tCOMPILE FAILED']) for p, c in zip(chunk, copies)]
+        shutil.rmtree(d, ignore_errors=True)
+        return res
+
+    try:
+        with ThreadPoolExecutor(jobs) as ex:
+            for res in ex.map(do_chunk, chunks):
+                for p, lines in res: save(p, lines)
+                done[0] += len(res)
+                print(f'\r{done[0]}/{len(todo)} compiled', end='', file=sys.stderr, flush=True)
+        for p in rtm:            # RTM / 1310 files: one at a time through check.py's own path
+            obj = os.path.join(work, os.path.basename(p) + '.obj')
+            made = compile_one(p, obj) if wants_rtm(p) else None
+            if not made:
+                from check import compile_for
+                made = compile_for(p, obj) if 'compile_for' in dir() else None
+            save(p, safe(p, made) if made else ['E\tCOMPILE FAILED (or COMPILER not supported here)'])
+            done[0] += 1
+            print(f'\r{done[0]}/{len(todo)} compiled', end='', file=sys.stderr, flush=True)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    print(file=sys.stderr)
+
+
+# ---------------------------------------------------------------- phase 2
+
+def imports(pe):
+    """{IAT slot va: 'dll!name' or 'dll!#ordinal'}"""
+    d = pe.data
+    peo = struct.unpack_from('<I', d, 0x3c)[0]
+    opt = peo + 24
+    imp_rva = struct.unpack_from('<I', d, opt + 96 + 8)[0]
+    out = {}
+    def rd(rva, n): return d[pe.rva_to_off(rva):pe.rva_to_off(rva) + n]
+    def cstr(rva):
+        o = pe.rva_to_off(rva); return d[o:d.index(b'\0', o)].decode('latin1')
+    k = 0
+    while True:
+        oft, _, _, name, ft = struct.unpack('<IIIII', rd(imp_rva + 20 * k, 20))
+        if not ft: break
+        dll = cstr(name).lower()
+        j = 0
+        while True:
+            e = struct.unpack('<I', rd((oft or ft) + 4 * j, 4))[0]
+            if not e: break
+            out[pe.image_base + ft + 4 * j] = f'{dll}!#{e & 0xffff}' if e & 0x80000000 else f'{dll}!{cstr(e + 2)}'
+            j += 1
+        k += 1
+    return out
+
+
+def imp_name(sym):
+    """__imp__Sleep@4 -> Sleep ; __imp_?foo@@... -> ?foo@@... ; __imp__strlen -> strlen"""
+    s = sym[len('__imp_'):]
+    if s.startswith('_'): s = s[1:]
+    return re.sub(r'@\d+$', '', s)
+
+
+def addr_in_name(sym):
+    m = re.search(r'(?:^|[_@?$])(?:0x)?(00[4-9a-f][0-9a-f]{5}|01[0-9a-f]{6}|[4-9a-f][0-9a-f]{5}|1[0-9a-f]{6})(?=$|[_@?$])', sym)
+    return int(m.group(1), 16) if m else None
+
+
+def report(only=None):
+    pe, table = PE(EXE), load_funcs()
+    starts = sorted((int(a, 16), s) for a, (n, s) in table.items() if len(a) == 8 and isinstance(s, int) and re.fullmatch(r'[0-9a-f]{8}', a))
+    import bisect
+    keys = [a for a, _ in starts]
+    def func_at(va):
+        i = bisect.bisect_right(keys, va) - 1
+        return starts[i] if i >= 0 and va < starts[i][0] + max(starts[i][1], 1) else None
+    def follow(va):                       # incremental-link / jmp thunk
+        for _ in range(3):
+            _, b = exe_read(pe, va, 5)
+            if not b or b[0] != 0xE9: break
+            f = func_at(va)
+            if f and f[0] == va and f[1] > 5: break
+            va = (va + 5 + struct.unpack_from('<i', b, 1)[0]) & 0xffffffff
+        return va
+    iat = imports(pe)
+    defs, refs, unchecked, errors = collections.defaultdict(set), [], 0, []
+    files = sorted(f for f in os.listdir(CACHE) if f.endswith('.tsv'))
+    live = {os.path.basename(cache_path(p)) for p in all_match_files()}      # ignore stale cache entries
+    for f in files:
+        if f not in live: continue
+        src = f.rsplit('.', 2)[0]
+        for l in open(os.path.join(CACHE, f)):
+            c = l.rstrip('\n').split('\t')
+            if c[0] == 'D': defs[c[2]].add(int(c[1], 16))
+            elif c[0] == 'R': refs.append((src, int(c[1], 16), int(c[2]), c[3], c[4], int(c[5], 16)))
+            elif c[0] == 'U': unchecked += 1
+            elif c[0] == 'E': errors.append((src, c[1] if len(c) > 1 else ''))
+    rows, stats = [], collections.Counter()
+    seen_sym = collections.defaultdict(collections.Counter)
+    for src, va, off, typ, sym, tgt in refs:
+        if typ == 'REL32': tgt = follow(tgt)
+        seen_sym[sym][tgt] += 1
+    for src, va, off, typ, sym, tgt in refs:
+        if typ == 'REL32': tgt = follow(tgt)
+        why = None
+        if sym.startswith('__imp_'):
+            stats['import'] += 1
+            got = iat.get(tgt)
+            want = imp_name(sym)
+            if got is None: why = ('import', f'{tgt:08x} is not an IAT slot')
+            elif got.split('!')[1] != want and not got.split('!')[1].startswith('#'):
+                why = ('import', f'exe imports {got} there')
+        elif addr_in_name(sym) is not None and addr_in_name(sym) != tgt:
+            stats['addr'] += 1; why = ('addr', f'name says {addr_in_name(sym):08x}')
+        elif sym in defs:
+            stats['def'] += 1
+            if tgt not in defs[sym] and not any(follow(d) == tgt for d in defs[sym]):
+                why = ('def', 'defined at ' + ' '.join(f'{d:08x}' for d in sorted(defs[sym])))
+        else:
+            if addr_in_name(sym) is not None: stats['addr'] += 1
+            votes = seen_sym[sym]
+            if len(votes) > 1:
+                stats['vote'] += 1
+                top, n = votes.most_common(1)[0]
+                if tgt != top and n > votes[tgt]:
+                    why = ('vote', f'{n} other refs go to {top:08x} ({len(votes)} targets)')
+            else:
+                stats['single'] += 1
+        if why is None and typ == 'REL32':
+            f = func_at(tgt)
+            if f and f[0] != tgt: why = ('midfunc', f'inside function {f[0]:08x}+{tgt - f[0]:x}')
+        if why: rows.append((src, va, off, typ, sym, tgt) + why)
+    with open(REPORT, 'w') as f:
+        f.write('file\taddr\toffset\ttype\tsymbol\texe_target\tcheck\tdetail\n')
+        for r in sorted(rows):
+            f.write(f'{r[0]}\t{r[1]:08x}\t{r[2]:#x}\t{r[3]}\t{r[4]}\t{r[5]:08x}\t{r[6]}\t{r[7]}\n')
+        for src, e in errors: f.write(f'{src}\t\t\t\t\t\tERROR\t{e}\n')
+    kinds = collections.Counter(r[6] for r in rows)
+    print(f'{len(refs)} references in {len(set(r[0] for r in refs))} files; checked by: {dict(stats)}; '
+          f'{unchecked} functions not 100% now (skipped), {len(errors)} files with errors')
+    print(f'suspects: {len(rows)} {dict(kinds)} -> {REPORT}')
+    return 1 if rows else 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('files', nargs='*')
+    ap.add_argument('--all', action='store_true')
+    ap.add_argument('--report', action='store_true')
+    ap.add_argument('--per', type=int, default=30)
+    ap.add_argument('--jobs', type=int, default=2)
+    ap.add_argument('--limit', type=int)
+    a = ap.parse_args()
+    if a.all or a.files:
+        files = all_match_files() if a.all else [os.path.abspath(f) for f in a.files]
+        if a.limit: files = files[:a.limit]
+        run_compile(files, min(a.per, 30), max(a.jobs, 1))
+    elif not a.report:
+        ap.error('give files, --all or --report')
+    return report()
+
+
+if __name__ == '__main__':
+    sys.exit(main())

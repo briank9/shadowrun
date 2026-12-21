@@ -2451,3 +2451,8 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   the Rich header lists build-4035 objects). OUT OF REACH until a 13.10 build with /hotpatch is installed - helpers should not spend compiles
   on `mov edi,edi` partials in 0xa12xxx-0xa38xxx (00a1288c, 00a24687, 00a36189, 00a38e72). Quick test: COMPILER 1310 without /hotpatch and
   compare the body shifted by 2 bytes. Under 1310 use `unsigned short` for wchar_t.
+- COPY LOOP refinements (Opus loopbase, 11 MATCH): always call the by-value template even without an offset register (00838d70: a hand loop
+  gave the wrong cmp order); 12-byte float records with the 2nd float read as `[edx+eax-8]` = plain scalar members (00859dc0); copy a twin's
+  source but check the element size (00700fa0: 12-byte Vec3 not Vec4). Unsigned trick, new use: ours folds two copy pointers into base+delta
+  while the original keeps two pointers -> hold the DST pointer as `unsigned d; d -= 4` (00b0c260 66 -> 80%; src unsigned 76.9%, both 64.6%;
+  not for a stack-array dst, 0042b570). Not this cause: 004d12f0 family resize-copy source address (14 spellings identical), 00584e10 naming.

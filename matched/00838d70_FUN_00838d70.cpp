@@ -1,4 +1,4 @@
-// STATUS: 98.0% orig loads last first (eax) and compares cmp edx,eax; loop-compare join tricks did not move it
+// STATUS: MATCH copy_backward 12B via the inline by-value template `CopyBackT(f,l,d){while(f!=l)*--d=*--l;return d;}` (cmp edx,eax order comes from the template, not a hand loop)
 // FUNCTION: 00838d70
 struct E12 { unsigned a, b, c; };
 struct It12 {
@@ -6,11 +6,8 @@ struct It12 {
     It12(E12* x) : p(x) {}
     It12(const It12& o) : p(o.p) {}
 };
+template<class B1, class B2> B2 CopyBackT(B1 f, B1 l, B2 d) { while (f != l) *--d = *--l; return d; }
 It12 hkCopyBack12b(E12* first, E12* last, E12* dest) {
-    while (last != first) {
-        --last;
-        --dest;
-        *dest = *last;
-    }
+    dest = CopyBackT(first, last, dest);
     return It12(dest);
 }
