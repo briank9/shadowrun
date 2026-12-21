@@ -1,0 +1,1 @@
+006654a0	45.4	2400	95	default	improved from 35.0%: shared Destroy tail for send immediate/error paths, non-volatile wait flag (jump-threaded like orig), IOIncomplete tested before ConnectionReset in read check, knobs joins; packet still spilled where orig spills this

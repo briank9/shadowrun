@@ -1,4 +1,5 @@
-// STATUS: 96.7% (2321/2321 bytes) SSE2 operand order in jump normalization and surface basis calculations.
+// STATUS: 96.8% (2321/2321 bytes) SSE2 operand order in jump-direction normalize (y,x load order) and forward/side setCross + forward normalize roles; dead Pad after forward setCross gave +0.1.
+__forceinline float Pad(float a) { float q = a; return q; }
 #include <math.h>
 #include <float.h>
 
@@ -121,11 +122,12 @@ void BadgerCharacterStateClimbing::vf05(hkCharacterContext& context, const hkCha
         if (input.isSupported) {
             hkRotation basis;
             {
-                hkVector4 side, forward;
+                hkVector4 side;
+                hkVector4 forward;
                 side.setCross(input.forward, input.up);
                 if (side.lengthSquared3() < FLT_EPSILON) return;
                 side.normalize3();
-                forward.setCross(side, input.surfaceNormal);
+                forward.setCross(side, input.surfaceNormal); { float q = Pad(jumpHeight * forward.x); }
                 side.setCross(forward, input.surfaceNormal);
                 forward.normalize3();
                 side.normalize3();

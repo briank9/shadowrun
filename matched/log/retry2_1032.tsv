@@ -1,0 +1,1 @@
+00b5ba00	98.9	8290	78	/O2 /Gy /GS- /EHs-c-	improved from 0.9%: full rewrite as hkCharacterProxy::checkSupportWithCollector (x87, no SSE2); left: lea load order, add4/mul4 normal y operand order, fstp st(0) vs cmp order

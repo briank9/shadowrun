@@ -1,0 +1,1 @@
+0062baa0	96.8	496	40	default	improved from 96.7%: knobs dead Pad after forward.setCross (+0.1); split multi-var decl for knobs; 2 knobs runs (856 variants) + 12 hand dot/normalize forms for the jump-direction y-first product order, none better. Left: direction normalize load/product order, setCross cvtps2pd scheduling and mulsd roles, forward normalize y-first.
