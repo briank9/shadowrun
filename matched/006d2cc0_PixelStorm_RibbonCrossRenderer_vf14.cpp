@@ -1,5 +1,6 @@
-// STATUS: 74.9% Projection register allocation, spill offsets and instruction order differ.
-extern const float g_zero, g_one; // 00f1b18c, 00f1b190
+// STATUS: 87.5% improved from 74.9%: knobs pins on Build m[0][0]/m[1][0]/m[2][0]/m[1][1]/m[2][1]/m[1][2] + w-row order y,z,x (sister 006cfed0); Projection SSE2 scheduling, spill slots and register roles still differ.
+extern const float g_zero;
+extern const float g_one; // 00f1b18c, 00f1b190
 
 struct Vec3 {
     float x, y, z;
@@ -37,16 +38,16 @@ struct __declspec(align(16)) Mat44 {
     __forceinline void Build(float scale, const Mat43& r) {
         float zero = g_zero;
         float one = g_one;
-        m[0][0] = r.m[0][0] * scale + r.m[1][0] * zero + r.m[2][0] * zero + r.m[3][0] * zero;
-        m[1][0] = r.m[0][0] * zero + r.m[1][0] * scale + r.m[2][0] * zero + r.m[3][0] * zero;
-        m[2][0] = r.m[0][0] * zero + r.m[1][0] * zero + r.m[2][0] * scale + r.m[3][0] * zero;
+        { float& q = m[0][0]; q = r.m[0][0] * scale + r.m[1][0] * zero + r.m[2][0] * zero + r.m[3][0] * zero; }
+        { float& q = m[1][0]; q = r.m[0][0] * zero + r.m[1][0] * scale + r.m[2][0] * zero + r.m[3][0] * zero; }
+        { float& q = m[2][0]; q = r.m[0][0] * zero + r.m[1][0] * zero + r.m[2][0] * scale + r.m[3][0] * zero; }
         m[3][0] = r.m[0][0] * zero + r.m[1][0] * zero + r.m[2][0] * zero + r.m[3][0] * one;
         m[0][1] = r.m[0][1] * scale + r.m[1][1] * zero + r.m[2][1] * zero + r.m[3][1] * zero;
-        m[1][1] = r.m[0][1] * zero + r.m[1][1] * scale + r.m[2][1] * zero + r.m[3][1] * zero;
-        m[2][1] = r.m[0][1] * zero + r.m[1][1] * zero + r.m[2][1] * scale + r.m[3][1] * zero;
+        { float& q = m[1][1]; q = r.m[0][1] * zero + r.m[1][1] * scale + r.m[2][1] * zero + r.m[3][1] * zero; }
+        { float& q = m[2][1]; q = r.m[0][1] * zero + r.m[1][1] * zero + r.m[2][1] * scale + r.m[3][1] * zero; }
         m[3][1] = r.m[0][1] * zero + r.m[1][1] * zero + r.m[2][1] * zero + r.m[3][1] * one;
         m[0][2] = r.m[0][2] * scale + r.m[1][2] * zero + r.m[2][2] * zero + r.m[3][2] * zero;
-        m[1][2] = r.m[0][2] * zero + r.m[1][2] * scale + r.m[2][2] * zero + r.m[3][2] * zero;
+        { float& q = m[1][2]; q = r.m[0][2] * zero + r.m[1][2] * scale + r.m[2][2] * zero + r.m[3][2] * zero; }
         m[2][2] = r.m[0][2] * zero + r.m[1][2] * zero + r.m[2][2] * scale + r.m[3][2] * zero;
         m[3][2] = r.m[0][2] * zero + r.m[1][2] * zero + r.m[2][2] * zero + r.m[3][2] * one;
         m[0][3] = zero; m[1][3] = zero; m[2][3] = zero; m[3][3] = one;
@@ -66,7 +67,7 @@ struct __declspec(align(16)) Mat44 {
         if (first) tz = (*this)(3, 2);
         q.z = (*this)(0, 2) * p.X() + (*this)(1, 2) * p.Y() + (*this)(2, 2) * p.Z() + tz;
         if (first) tw = (*this)(3, 3);
-        q.w = p.X() * (*this)(0, 3) + p.Y() * (*this)(1, 3) + p.Z() * (*this)(2, 3) + tw;
+        q.w = p.Y() * (*this)(1, 3) + p.Z() * (*this)(2, 3) + p.X() * (*this)(0, 3) + tw;
         float inv = g_one / q.w;
         return Vec3(q.x * inv, q.y * inv, q.z * inv);
     }
@@ -86,7 +87,10 @@ struct RibbonCrossRenderer {
     char pad0[0x68];
     ColorSource* color;
     char pad6C[0x90 - 0x6c];
-    Channel *u, *v, *du, *dv;
+    Channel* u;
+    Channel* v;
+    Channel* du;
+    Channel* dv;
     char padA0;
     bool clearAlpha, clearRGB;
     void vf14(const float* sample, float scale, unsigned short index, int last, Vtx** dst, const Mat43& matrix);
@@ -105,7 +109,10 @@ void RibbonCrossRenderer::vf14(const float* sample, float scale, unsigned short 
     __declspec(align(16)) Vec3 p3 = points[3];
     __declspec(align(16)) Vec3 p4 = points[4];
 
-    double tx, ty, tz, tw;
+    double tx;
+    double ty;
+    double tz;
+    double tw;
     ColorSource* colors = color;
     if (index > 0) {
         out[0].pos = transform.Project<true>(p0, tx, ty, tz, tw);

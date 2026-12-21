@@ -1,0 +1,1 @@
+00c1f810	11.7	3600	17	/O2 /Gy	improved from 0.0%: full translation of hkVehicleFrictionApplyVehicleFriction (Havok 4.5 vehicle friction solver); structure/branches/calls match, x87 load CSE and constant hoisting diverge in the first loop (SP1 reloads pos/dir, original keeps them in st(i); likely RTM)

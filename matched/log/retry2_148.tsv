@@ -1,0 +1,1 @@
+00a07020	20.9	1344	47	1310 /O2 /Gy /arch:SSE	improved from 0.0%: NOFILE translated (reverb Execute, 8 comb + 4 allpass); sizes within 50 B; knobs J_(uValid), J_(m_combCur); regalloc and IV base differ
