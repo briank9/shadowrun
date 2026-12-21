@@ -1,18 +1,17 @@
-// STATUS: 61.1% (from twin 0098fcc0)
+// STATUS: MATCH
 // FUNCTION: 0053adb0
-// COMPILER: 1310
-// FLAGS: /O2 /Gy
 
 struct Sub {
-    char pad[0x4];
+    int f0;
     int id;
 };
 struct Obj {
-    char pad[0x44];
-    Sub* sub;
-    int Query_GetSubobjectIdOrNeg1() {
-        if (sub) return sub->id;
-        return -1;
-    }
+    char pad[0x40];
+    Sub* a;
+    Sub* b;
+    int Get();
 };
-int (Obj::*p_keep)() = &Obj::Query_GetSubobjectIdOrNeg1;
+int Obj::Get() {
+    Sub* p = b ? b : a;
+    return p->id;
+}

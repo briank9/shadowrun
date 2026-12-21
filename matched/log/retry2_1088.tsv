@@ -1,0 +1,2 @@
+0095a390	100.0	240	3	default	improved from 47.4%: MATCH with int o = off; p[o] |= v; return p + J_(o);
+00a0f050	10.5	300	3	1310:/O2 /Gy /arch:SSE	unchanged: needs inline asm fistp dword (AkFloor); /QIfist always fistp qword + sub esp,8 (8.7%) across 1310/2005, /O1, /G7, /Op, /fp:fast, int/long/short/double forms
