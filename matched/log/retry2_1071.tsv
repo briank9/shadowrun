@@ -1,0 +1,3 @@
+00b57bf0	100.0	120	1	default	improved from 0.0%: MI deleting-dtor thunk via ??_EhkCollisionFilter@@WBA (base +0x10)
+00b57c00	100.0	60	1	default	improved from 0.0%: MI deleting-dtor thunk via ??_EhkCollisionFilter@@WBE (base +0x14)
+00b58020	100.0	60	2	default	improved from 0.0%: MI deleting-dtor thunk via ??_EhkCollisionFilter@@W7 (base +8)
