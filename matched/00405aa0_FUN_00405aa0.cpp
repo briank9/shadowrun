@@ -1,4 +1,4 @@
-// STATUS: 59.3% Startup, frame loop and shutdown. Camera loop, stack slots and unwind states differ
+// STATUS: 72.4% Startup, frame loop and shutdown. Stack slots differ (fov/views, big objects +8/+16), camera loop keeps i in memory not esi
 #include <math.h>
 typedef void* Handle;
 typedef void (*Proc)();
@@ -265,10 +265,22 @@ __forceinline void Matrix::Identity() {
     m[6] = z; m[7] = z; m[8] = o;
     m[9] = z; m[10] = z; m[11] = z;
 }
+template<class T> inline T Tn(T x){ return x ? x : x; }
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Entry { void* obj; unsigned tag; };
 extern Entry g_HandleTable[];
 struct Link {
     unsigned value;
+    __forceinline void* Resolve3() const {
+        volatile Entry* p = &g_HandleTable[value & 0xffff];
+        void* o = p->obj; unsigned t = p->tag;
+        __declspec(align(8)) volatile Entry e;
+        e.obj = o; e.tag = t;
+        unsigned __int64 a = e.tag; unsigned __int64 b = value;
+        if (a == b) return e.obj;
+        return 0;
+    }
     __forceinline void* Resolve() const {
         volatile Entry* p = &g_HandleTable[value & 0xffff];
         void* o = p->obj; unsigned t = p->tag;
@@ -282,8 +294,8 @@ struct Link {
 struct State { int pad; unsigned id; int unused; long refs; };
 struct StateRef : Link {
     __forceinline StateRef(State* p) {
-        if (!p) { value = 0; return; }
-        value = p->id; InterlockedIncrement(&p->refs);
+        value = p ? p->id : 0;
+        if (p) InterlockedIncrement(&p->refs);
     }
     ~StateRef();
 };
@@ -378,6 +390,10 @@ struct PendingList {
     PendingList() : data(0), count(0) {}
     ~PendingList() { if (data) Mem_FreeOrRelease(data, g_heap); }
 };
+struct FloatBox {
+    float value;
+    ~FloatBox() { value = 0; }
+};
 extern Manager* manager;
 extern Game* currentGame;
 extern Display* display;
@@ -464,16 +480,13 @@ void FUN_00405aa0(Handle instance, const char* cmd) {
                 render.width = display->width;
                 render.height = display->height;
                 float ratio = float(display->width) / float(display->height);
-                if (ratio > 1.5f) {
-                    render.wide = true;
+                render.wide = ratio > 1.5f;
+                if (render.wide) {
                     if (fabsf(ratio - 1.7777778f) <= 0.1) {
                         aspect = true;
                         if (!display->aspect) aspect = false;
                     } else aspect = false;
-                } else {
-                    render.wide = false;
-                    aspect = false;
-                }
+                } else aspect = false;
                 render.widescreen = render.wide;
                 render.fullscreen = cmd && FindSubstring(cmd, mediaArg) ? true : display->fullscreen;
                 if (cmd && FindSubstring(cmd, safeArg)) {
@@ -574,10 +587,11 @@ void FUN_00405aa0(Handle instance, const char* cmd) {
                     pending.callback = LogCallback;
                     currentGame->flag = false;
                     PCNetwork::PCNetworkManager networkManager;
+                    FloatBox box;
                     game->Parse(cmd);
                     InitParams();
-                    float value = GetParams()->value;
-                    game->value = value;
+                    box.value = GetParams()->value;
+                    game->value = box.value;
                     game->changed = true;
                     Screen* s = screen;
                     Graphics graphics = device->config;
@@ -589,7 +603,7 @@ void FUN_00405aa0(Handle instance, const char* cmd) {
                     Camera* views[4];
                     for (int i = 0; i < 4; ++i) {
                         views[i] = CreateCamera(4);
-                        views[i]->LinkTo(game->players[i].Resolve());
+                        views[i]->LinkTo(game->players[i].Resolve3());
                         views[i]->layer->mode = 1;
                         views[i]->SetViewport(s->views[1].width, s->views[1].height);
                         StateRef state(CreateState(4));
@@ -680,7 +694,7 @@ void FUN_00405aa0(Handle instance, const char* cmd) {
                                 do { now = Now(); } while (now < deadline);
                                 deadline = now;
                             }
-                            ResetEvent(signal);
+                            ResetEvent(*(Handle volatile*)&signal);
                             if (frameTime - lastFlush >= 1.0) {
                                 FlushPending();
                                 lastFlush = frameTime;

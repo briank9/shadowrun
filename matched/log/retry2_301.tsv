@@ -1,0 +1,1 @@
+00405aa0	72.4	1503	56	default	improved from 59.3%: EH state from FloatBox dead-store dtor, aspect flag form, StateRef ternary, volatile ResetEvent arg; stack slots and camera loop esi still differ
