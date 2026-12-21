@@ -1,0 +1,1 @@
+008e4880	98.6	2400	34	default	unchanged: Multiply per-element k-order coordinate descent (6 orders x 12 elements, with/without named Name addref r) never puts right[1][j] in xmm0 (compiler always loads right[0][j] first; best ties 98.6); Name addref named long* r fixes lea but flips Multiply roles; 12 tail forms for res esi vs ebx no gain

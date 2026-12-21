@@ -1,4 +1,5 @@
-// STATUS: 35.0% packet and this spill differently across the loop, shifting logger and overlapped calls
+// STATUS: 45.4% structure fixed (shared Destroy tail, plain wait flag, IOIncomplete test first); packet still spilled instead of this (orig keeps packet in edi, this homed at [esp+0x18]), so regs/slots differ; J_ joins from knobs
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 
@@ -108,7 +109,7 @@ struct Ring {
         Packet* p = entries[tail];
         tail = (tail + 1) & 127;
         LeaveCriticalSection(lock);
-        return p;
+        return J_(p);
     }
 };
 struct Simulation {
@@ -161,7 +162,7 @@ void Sprocket::ReaderWriterStart()
             } else if (!sendRing.Empty()) {
                 packet = sendRing.Pop();
                 packet->sent = w_timeGetTime();
-                stats.Add(packet->Bytes());
+                stats.Add(J_(packet->Bytes()));
             }
             if (packet) {
                 SockAddr dest;
@@ -185,24 +186,23 @@ void Sprocket::ReaderWriterStart()
                 if (WSASendTo(sock, &out, 1, &bytes, 0, &dest, sizeof(dest), &writeOp, 0) == 0) {
                     LOG(g_immediate, 0, "sprocket:outbound",
                         "packet #%d send completed immediately", packet->Number());
-                    packet->Destroy(1);
-                    packet = 0;
                 } else {
                     int error = WSAGetLastError();
-                    if (error != IOPending) {
-                        if (error == HostUnreachable) {
-                            LOG(g_unreachable, 1, "sprocket:outbound",
-                                "packet #%d send to %s failed, host unreachable", packet->Number(), packet->Address());
-                        } else {
-                            LOG(g_sendError, 3, "sprocket:outbound", "error %d when attempting to send", error);
-                            lastError = error;
-                            stopped = true;
-                            LOG(g_sendDebug, 1, "sprocket:debug", "%s: error attempting to send (%d)", Name(), IsStopped());
-                        }
-                        packet->Destroy(1);
-                        packet = 0;
+                    if (error == IOPending)
+                        goto pending;
+                    if (error == HostUnreachable) {
+                        LOG(g_unreachable, 1, "sprocket:outbound",
+                            "packet #%d send to %s failed, host unreachable", packet->Number(), J_(packet->Address()));
+                    } else {
+                        LOG(g_sendError, 3, "sprocket:outbound", "error %d when attempting to send", error);
+                        lastError = error;
+                        stopped = true;
+                        LOG(g_sendDebug, 1, "sprocket:debug", "%s: error attempting to send (%d)", Name(), IsStopped());
                     }
                 }
+                packet->Destroy(1);
+                packet = 0;
+            pending:;
             }
         }
 
@@ -232,7 +232,7 @@ void Sprocket::ReaderWriterStart()
         // Check the outstanding operations without blocking either direction.
         if (packet) {
             unsigned bytes, flags;
-            if (WSAGetOverlappedResult(sock, &writeOp, &bytes, 0, &flags)) {
+            if (WSAGetOverlappedResult(J_(sock), &writeOp, &bytes, 0, &flags)) {
                 LOG(g_sent, 0, "sprocket:outbound", "packet #%d overlapped send completed", packet->Number());
                 packet->Destroy(1);
                 packet = 0;
@@ -250,7 +250,7 @@ void Sprocket::ReaderWriterStart()
                         LOG(g_writeError, 3, "sprocket:outbound", "error %d on overlapped write", error);
                         lastError = error;
                         stopped = true;
-                        LOG(g_writeDebug, 1, "sprocket:debug", "%s: error overlapped write (%d)", Name(), IsStopped());
+                        LOG(g_writeDebug, 1, "sprocket:debug", "%s: error overlapped write (%d)", J_(Name()), IsStopped());
                     }
                 }
             }
@@ -258,24 +258,26 @@ void Sprocket::ReaderWriterStart()
 
         if (reading) {
             unsigned bytes, flags;
-            if (WSAGetOverlappedResult(sock, &readOp, &bytes, 0, &flags)) {
+            if (WSAGetOverlappedResult(J_(sock), &readOp, &bytes, 0, &flags)) {
                 Receive(bytes);
                 reading = false;
             } else {
                 int error = WSAGetLastError();
-                if (error == ConnectionReset) {
-                    reading = false;
-                } else if (error != IOIncomplete) {
-                    LOG(g_readError, 3, "sprocket:inbound", "error %d on overlapped read", error);
-                    lastError = error;
-                    stopped = true;
-                    LOG(g_readDebug, 1, "sprocket:debug", "%s: error overlapped read (%d)", Name(), IsStopped());
+                if (error != IOIncomplete) {
+                    if (error == ConnectionReset) {
+                        reading = false;
+                    } else {
+                        LOG(g_readError, 3, "sprocket:inbound", "error %d on overlapped read", error);
+                        lastError = error;
+                        stopped = true;
+                        LOG(g_readDebug, 1, "sprocket:debug", "%s: error overlapped read (%d)", Name(), IsStopped());
+                    }
                 }
             }
         }
 
         // The original keeps a separate stack flag for the wait decision.
-        volatile bool wait = true;
+        bool wait = true;
         if (!reading)
             wait = false;
         if (!packet) {
@@ -291,7 +293,7 @@ void Sprocket::ReaderWriterStart()
             if (simulate) {
                 unsigned txDelay = sendQueue.ComputeBandwidthDelay();
                 timeout = Min(timeout, txDelay);
-                unsigned rxDelay = receiveQueue.ComputeBandwidthDelay();
+                unsigned rxDelay = J_(receiveQueue.ComputeBandwidthDelay());
                 timeout = Min(timeout, rxDelay);
             }
             if (WSAWaitForMultipleEvents(1, &event, 0, timeout, 0) == ~0u) {

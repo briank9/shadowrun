@@ -1,0 +1,1 @@
+00bee170	17.6	7016	25	/O2 /Gy	improved from 0.0%: rewritten as caller inlining sisters 00bef750 (Accumulate) + 00bef4e0 (MultiplyBlockStore) + setZero + 00bebd30 loop; left: original hoists invariant row loads into x87 regs (qword spills), frame 0x30 short
