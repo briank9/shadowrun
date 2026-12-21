@@ -27,7 +27,7 @@ import argparse, difflib, json, os, re, shutil, subprocess, sys, uuid
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from check import parse, next_start, DEFAULT_FLAGS, EXE      # noqa: E402
+from check import parse, next_start, DEFAULT_FLAGS, EXE, compiler_of, RTM_VCVARS, VC71_VCVARS   # noqa: E402
 from compare import load_funcs, find_orig, trim, score        # noqa: E402
 from pecoff import PE, COFF                                  # noqa: E402
 from info import disasm_exe, disasm_obj                       # noqa: E402
@@ -44,15 +44,28 @@ def apply_edits(base, edits):
 
 
 def compile_many(srcs, flags, timeout):
-    """compile several .cpp files with one cl call; -> {src path: obj path or None}. Uses cl2005.py's settings
-    (VM, exchange folder, vcvars; and its SYSTEM/UNC mode when a local cl2005.py defines XCHG_UNC)."""
+    """compile several .cpp files with one cl call per compiler; -> {src path: obj path or None}. Uses cl2005.py's
+    settings (VM, exchange folder; and its SYSTEM/UNC mode when a local cl2005.py defines XCHG_UNC). Each source's
+    `// COMPILER: RTM` / `// COMPILER: 1310` header picks the vcvars, like check.py (before 2026-12-22 every file
+    here was compiled with VS2005 SP1, so 1310/RTM variants were scored with the wrong compiler)."""
+    groups = {}
+    for s in srcs:
+        groups.setdefault(compiler_of(s), []).append(s)
+    out = {}
+    for comp, g in groups.items():
+        vcv = VC71_VCVARS if comp == '1310' else RTM_VCVARS if comp == 'RTM' else cl2005.VCVARS
+        out.update(_compile_many(g, flags, timeout, vcv))
+    return out
+
+
+def _compile_many(srcs, flags, timeout, vcvars):
     out = {}
     names = [os.path.basename(s) for s in srcs]
     if cl2005.NATIVE:
         d = os.path.join(ROOT, 'matched', 'scratch', 'srsink_' + uuid.uuid4().hex[:8])
         os.makedirs(d)
         for s in srcs: shutil.copy(s, d)
-        cmd = f'call "{cl2005.VCVARS}" >nul && cd /d "{d}" && cl /c /nologo {" ".join(flags)} {" ".join(names)}'
+        cmd = f'call "{vcvars}" >nul && cd /d "{d}" && cl /c /nologo {" ".join(flags)} {" ".join(names)}'
         run = lambda: subprocess.run(cmd, shell=True, capture_output=True, text=True, errors='replace', timeout=timeout)
     else:
         job = uuid.uuid4().hex[:8]
@@ -63,10 +76,10 @@ def compile_many(srcs, flags, timeout):
         if unc:      # SYSTEM session (no console windows), full UNC paths, no cd
             w = f'{unc}\\{job}'
             files = ' '.join(f'"{w}\\{n}"' for n in names)
-            cmd = f'call "{cl2005.VCVARS}" >nul && cl /c /nologo {" ".join(flags)} {files} "/Fo{w}\\\\"'
+            cmd = f'call "{vcvars}" >nul && cl /c /nologo {" ".join(flags)} {files} "/Fo{w}\\\\"'
             argv = ['prlctl', 'exec', cl2005.VM, 'cmd', '/c', cmd]
         else:        # the standard setup: logged-in user, Z: drive
-            cmd = (f'call "{cl2005.VCVARS}" >nul && cd /d {cl2005.XCHG_WIN}\\{job} && '
+            cmd = (f'call "{vcvars}" >nul && cd /d {cl2005.XCHG_WIN}\\{job} && '
                    f'cl /c /nologo {" ".join(flags)} {" ".join(names)}')
             argv = ['prlctl', 'exec', cl2005.VM, '--current-user', 'cmd', '/c', cmd]
         run = lambda: subprocess.run(argv, capture_output=True, text=True, errors='replace', timeout=timeout)

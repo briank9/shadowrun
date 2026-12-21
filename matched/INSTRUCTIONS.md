@@ -2372,5 +2372,6 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   * Tail `mov esi,[g_pMonitor]; ... lea ecx,[esi+0x64]; call; mov edx,[esi+0xc]; push edx; call SetEvent` = copy into locals first
     (`MonitorCtx* pMon = g_pMonitor; pMon->m_ringBuf.Advance(m, sz); SetEvent(pMon->m_hEvent);`); `g_pMonitor->` twice reloads (+8 bytes). Same as 0098eef0.
   * No effect: field/param types (125 combos), /G5 /G6 /Ox, inline setters, memcpy vs struct assign, local copies of args, unions/volatile casts.
-  * TOOL GAP: sink.py ignored `// COMPILER: 1310` (scores were wrong for Wwise/1310 Havok). Until fixed: put N renamed copies of the function in one
-    .cpp with `// FUNCTION:` only before the first; check.py reports the best symbol (1920 copies compiled fine in one VM call).
+  * TOOL FIX (Dec 22): sink.compile_many (sink.py, knobs.py, check_many, sweep) ignored `// COMPILER: 1310`/`RTM` and scored with VS2005 SP1;
+    it now picks the compiler per file. Re-run any 1310/RTM sink or knobs result from before. Alternative that always worked: N renamed copies
+    of the function in one .cpp with `// FUNCTION:` only before the first; check.py reports the best symbol (1920 copies fit in one VM call).
