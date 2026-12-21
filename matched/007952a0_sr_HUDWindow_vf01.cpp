@@ -1,25 +1,24 @@
-// STATUS: 96.9% baseline verified; tested 3 flag variants (/arch:SSE2, /MD, /Ob2 /Oi /Ot /Oy /GF) all tied 96.9%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Load window elements, grouped controls, and versioned HUD properties.
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>
 #include <new>
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 
 extern void* g_heap;                                              // 011e86d8
-extern void* g_allocHeap;                                         // 011e86e0
 void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);             // 004665d0
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();           // 00466680
 
-struct Alloc {};
-inline void* operator new[](unsigned size, Alloc) {
-    void* p = Mem_AllocWithTlsHeap(size, g_allocHeap);
-    if (!p) throw std::bad_alloc();
+struct AllocDesc { int x; };
+extern AllocDesc* g_allocHeap;                                    // 011e86e0
+__forceinline void* operator new[](unsigned size, AllocDesc*& d) {
+    void* p = Mem_AllocWithTlsHeap(size, d);
+    if (p == 0) throw std::bad_alloc();
     return p;
 }
-inline void operator delete[](void* p, Alloc) { Mem_FreeOrRelease(p, g_heap); }
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
+#pragma warning(disable: 4291)
 
 template<class T> class GameAlloc {
 public:
@@ -82,80 +81,47 @@ struct Context {
     __forceinline virtual ~Context() {}
 };
 int Report(const wchar_t*);                                       // 004811c0
-struct ArrayItem {
-    static void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
-};
 struct Pair {
-    static void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
-    int x, y;
-
+    union { __int64 key; struct { int x, y; }; };
+    Pair() : key(0) {}
+    Pair(int a, int b) : x(a), y(b) {}
     Pair& operator=(const Pair& p) { x = p.x; y = p.y; return *this; }
     bool operator!=(const Pair& v) const { return x != v.x || y != v.y; }
 };
 extern Pair g_default;
-struct Quad : ArrayItem {
+struct __declspec(align(16)) Quad {
     float x, y, z, w;
-    Quad() {}
     Quad& operator=(const Quad& src) {
         x = src.x; y = src.y; z = src.z; w = src.w;
         return *this;
     }
 };
-template<class T> inline void Initialize(T*, int) {}
-__forceinline void Initialize(Pair* p, int n) {
-    if (n != 11) {
-        for (int i = 0; i < n; ++i) p[i].x = p[i].y = 0;
-        return;
-    }
-    p[0].x = 0; p[0].y = 0;
-    // The old format expands one zero pair to eleven entries. Preserve
-    // the original separate reads of the previous pair during the fill.
-#define COPY_PREVIOUS(i) _ReadWriteBarrier(); p[i] = p[(i) - 1]
-    COPY_PREVIOUS(1);
-    COPY_PREVIOUS(2);
-    COPY_PREVIOUS(3);
-    COPY_PREVIOUS(4);
-    COPY_PREVIOUS(5);
-    COPY_PREVIOUS(6);
-    COPY_PREVIOUS(7);
-    COPY_PREVIOUS(8);
-    COPY_PREVIOUS(9);
-    COPY_PREVIOUS(10);
-#undef COPY_PREVIOUS
-}
 template<class T> struct Array {
     T* data;
-    int count;
-    __forceinline void Copy(T* p, int i) { while (i) { --i; p[i] = data[i]; } }
+    int capacity;
     __forceinline void Resize(int n) {
-        if (n == count) return;
+        if (n == capacity) return;
         if (n > 0) {
-            Alloc a;
-            T* p = ::new (a) T[n];
-            Initialize(p, n);
+            T* nd = new (g_allocHeap) T[n];
             if (data) {
-                int i = n < count ? n : count;
-                Copy(p, i);
+                int c = n < capacity ? n : capacity;
+                while (c) { --c; nd[c] = data[c]; }
                 delete[] data;
             }
-            data = p;
+            data = nd;
         } else {
             delete[] data;
             data = 0;
         }
-        count = n;
+        capacity = n;
     }
 };
-template<> __forceinline void Array<Quad>::Copy(Quad* p, int i) {
-    Quad* end = p + i;
-    while (i) { --i; *--end = data[i]; }
-}
 struct Index {
     unsigned handle;
-    void Bind(const Array<Pair>&);                                // 004ea9b0
+    void Bind(const Array<Pair>&);                               // 004ea9b0
 };
 void ReadIndex(Stream*, Index*);                                   // 004eaa20
-void ReadPairs(Stream&, Array<Pair>&);                             // 004e6750
+void ReadPairs(Stream&, Array<Pair>&);                            // 004e6750
 void LoadResource(const Pair&, Context*);                          // 0049d0f0
 
 typedef std::vector<Pair, GameAlloc<Pair> > PairList;
@@ -204,9 +170,8 @@ struct HUDWindow : WindowBase {
     Pair resource;                                          // +0x378
     PanelMap<int> primary[3], secondary[3];                 // +0x380, +0x3bc
     PanelMap<unsigned> widgets[3];                          // +0x3f8
-    Pair field434, field43c;
+    float field434[2], field43c[2];
     Array<Quad> rects;                                      // +0x444
-    int pad44c;
     Quad bounds;                                            // +0x450
     void vf01(Stream*, const Id&, Context*);
 };
@@ -218,6 +183,7 @@ void HUDWindow::vf01(Stream* s, const Id& id, Context* ctx) {
     if ((id.value & 0xfff00000) >= 0x700000)
         s->Read(&layout.enabled, 1);
 
+    int i;
     unsigned short count = 0;
     s->Read(&count, 2);
     for (int i = 0; i < count; ++i) {
@@ -245,15 +211,15 @@ void HUDWindow::vf01(Stream* s, const Id& id, Context* ctx) {
 
     // Before version 16 every control group used the same list.
     groups.reserve(11);
-    Pair pair = {0, 0};
-    int n;
+    Pair pair(0, 0);
+    int n, k;
     if (id.Version() < 5) {
         s->Read(&pair, 8);
         n = 13;
         for (int i = 0; i < 11; ++i) {
             PairList list;
             list.reserve(n);
-            for (int k = 0; k < n; ++k)
+            for (k = 0; k < n; ++k)
                 list.push_back(pair);
             groups.push_back(list);
         }
@@ -261,7 +227,7 @@ void HUDWindow::vf01(Stream* s, const Id& id, Context* ctx) {
         s->Read(&n, 4);
         PairList list;
         list.reserve(n);
-        for (int k = 0; k < n; ++k) {
+        for (k = 0; k < n; ++k) {
             s->Read(&pair, 8);
             list.push_back(pair);
         }
@@ -272,42 +238,43 @@ void HUDWindow::vf01(Stream* s, const Id& id, Context* ctx) {
             s->Read(&n, 4);
             PairList list;
             list.reserve(n);
-            for (int k = 0; k < n; ++k) {
+            for (k = 0; k < n; ++k) {
                 s->Read(&pair, 8);
                 list.push_back(pair);
             }
             groups.push_back(list);
         }
     }
+    Element* item;
     s->Read(&bounds, 16);
     s->Read(&count, 2);
     rects.Resize(count);
-    for (int i = 0; i < count; ++i) {
-        __declspec(align(16)) Quad rect;
+    for (i = 0; i < count; ++i) {
+        Quad rect;
         s->Read(&rect, 16);
         rects.data[i] = rect;
     }
 
-    s->Read(&field434, 8);
+    s->Read(field434, 8);
 
     // The additional sets of control maps arrived in versions 7 and 13.
     int size;
     s->Read(&size, 4);
-    for (int i = 0; i < size; ++i) {
+    for (i = 0; i < size; ++i) {
         int key;
         s->Read(&key, 4);
-        Element* item = CreateElement(s, ctx, 4, g_control);
+        item = CreateElement(s, ctx, 4, g_control);
         primary[0][key] = item;
     }
     s->Read(&size, 4);
-    for (int i = 0; i < size; ++i) {
+    for (i = 0; i < size; ++i) {
         int key;
         s->Read(&key, 4);
-        Element* item = CreateElement(s, ctx, 4, g_control);
+        item = CreateElement(s, ctx, 4, g_control);
         secondary[0][key] = item;
     }
     s->Read(&size, 4);
-    for (int i = 0; i < size; ++i) {
+    for (i = 0; i < size; ++i) {
         if ((id.value & 0xfff00000) < 0x600000) {
             int oldKey;
             unsigned key;
@@ -315,61 +282,64 @@ void HUDWindow::vf01(Stream* s, const Id& id, Context* ctx) {
             if (oldKey == 1) key = 0;
             else if (oldKey == 2) key = 1;
             else continue;
-            Element* item = CreateElement(s, ctx, 4, g_control);
+            item = CreateElement(s, ctx, 4, g_control);
             widgets[0][key] = item;
         } else {
             unsigned key;
             s->Read(&key, 4);
-            Element* item = CreateElement(s, ctx, 4, g_control);
+            item = CreateElement(s, ctx, 4, g_control);
             widgets[0][key] = item;
         }
     }
     if ((id.value & 0xfff00000) >= 0x700000) {
-        s->Read(&field43c, 8);
+        s->Read(field43c, 8);
         int size;
+        Element* item;
         s->Read(&size, 4);
-        for (int i = 0; i < size; ++i) {
+        for (i = 0; i < size; ++i) {
             int key;
             s->Read(&key, 4);
-            Element* item = CreateElement(s, ctx, 4, g_control);
+            item = CreateElement(s, ctx, 4, g_control);
             primary[1][key] = item;
         }
         s->Read(&size, 4);
-        for (int i = 0; i < size; ++i) {
+        for (i = 0; i < size; ++i) {
             int key;
             s->Read(&key, 4);
-            Element* item = CreateElement(s, ctx, 4, g_control);
+            item = CreateElement(s, ctx, 4, g_control);
             secondary[1][key] = item;
         }
         s->Read(&size, 4);
-        for (int i = 0; i < size; ++i) {
+        for (i = 0; i < size; ++i) {
             unsigned key;
             s->Read(&key, 4);
-            Element* item = CreateElement(s, ctx, 4, g_control);
+            item = CreateElement(s, ctx, 4, g_control);
             widgets[1][key] = item;
         }
     }
     if ((id.value & 0xfff00000) >= 0xd00000) {
         int size;
+        int i;
+        Element* item;
         s->Read(&size, 4);
-        for (int i = 0; i < size; ++i) {
+        for (i = 0; i < size; ++i) {
             int key;
             s->Read(&key, 4);
-            Element* item = CreateElement(s, ctx, 4, g_control);
+            item = CreateElement(s, ctx, 4, g_control);
             primary[2][key] = item;
         }
         s->Read(&size, 4);
-        for (int i = 0; i < size; ++i) {
+        for (i = 0; i < size; ++i) {
             int key;
             s->Read(&key, 4);
-            Element* item = CreateElement(s, ctx, 4, g_control);
+            item = CreateElement(s, ctx, 4, g_control);
             secondary[2][key] = item;
         }
         s->Read(&size, 4);
-        for (int i = 0; i < size; ++i) {
+        for (i = 0; i < size; ++i) {
             unsigned key;
             s->Read(&key, 4);
-            Element* item = CreateElement(s, ctx, 4, g_control);
+            item = CreateElement(s, ctx, 4, g_control);
             widgets[2][key] = item;
         }
     }

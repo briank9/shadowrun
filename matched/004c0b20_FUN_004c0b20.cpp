@@ -1,8 +1,6 @@
-// STATUS: 99.3% _ReadWriteBarrier() before the loops puts the weight stores in place; left: prefetcht0 r scheduled 3 insns early, cmp nRot after the dr/df spills
+// STATUS: MATCH - __restrict on r and dr lets both prefetches move above the weight stores (weight declared first, no barrier)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <xmmintrin.h>
-#include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
 
 extern const float g_one;
 
@@ -46,21 +44,19 @@ inline void Prefetch(const void *p) {
 
 // FUNCTION: 004c0b20
 void FUN_004c0b20(float t, Pose* dst, const Pose* src) {
-    const Quat* r = (const Quat*)(src->base + src->rot);
+    Vec4 weight(t);
+    const Quat* __restrict r = (const Quat*)(src->base + src->rot);
     const Vec4* p = (const Vec4*)(src->base + src->pos);
     const Vec4* s = (const Vec4*)(src->base + src->scale);
     const float* f = (const float*)(src->base + src->floats);
     const Event* e = (const Event*)(src->base + src->events);
     Prefetch(r);
-    Quat* dr = (Quat*)(dst->base + dst->rot);
+    Quat* __restrict dr = (Quat*)(dst->base + dst->rot);
     Vec4* dp = (Vec4*)(dst->base + dst->pos);
     Vec4* ds = (Vec4*)(dst->base + dst->scale);
     float* df = (float*)(dst->base + dst->floats);
     _mm_prefetch((const char*)dr, _MM_HINT_NTA);
-    Vec4 weight(t);
     Event* de = (Event*)(dst->base + dst->events);
-
-    _ReadWriteBarrier();
     // Process each channel in full 128-byte groups.
     for (int i = 0; i < src->nRot; i += 8) {
         Prefetch(dr + i + 8);

@@ -2650,3 +2650,12 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
 - Several independent blocks left: score each block by its own instruction range, not by the total. A variant that fixes one block often lowers
   the total because it disturbs another (00732e60, 006cfed0).
 - Never run two knobs.py on the SAME address at once: they share one work folder and corrupt each other's results.
+
+### More lessons from the same day (007952a0 and 004c0b20, both now MATCH)
+
+- **Search the exe for the raw bytes of the stuck block first.** Map each hit to its function and open the ones that already match: they show the source form of the shared inline helper. This solved both blocks of 007952a0 on the first try (sisters 0078c810, 007a3cc0, 0050a1d0, 006fdde0, 007f01c0).
+- `prefetcht0/nta [reg+reg]` sits among the pointer loads, above stores that come earlier in the source -> declare the prefetched pointers `T* __restrict p` (004c0b20 needed it on both pointers; one alone was not enough). VS2005 does not move a prefetch above a store that might alias it. It is not universal: the sister 004c1a00 got much worse with it.
+- `_ReadWriteBarrier()` fixes one spot but leaves a `cmp` or a spill a few instructions off -> remove it and look for the natural form (`__restrict`, earlier declaration). (004c0b20)
+- `mov [p],0; mov [p+4],0; mov r,[p]; mov [p+8],r; mov r,[p+4]; mov [p+0xc],r ...` (each element copied from the one before) -> `new T[constant]` where T holds an `__int64` (`union { __int64 key; struct { int x, y; }; }`) with a constructor `key(0)`. No hand-written fill. (007952a0, 007f01c0)
+- Frame size right, but address-taken locals are 4 bytes off -> a local has the wrong alignment; a two-int id may really be an `__int64` union (8-aligned). (007952a0)
+- All instructions equal, only `[esp+N]` slots swapped -> change the SCOPE of locals: one shared loop counter or temporary per function or block instead of a new one per loop. Score by the number of wrong slots (`insndiff.py -s`), not by percent. (007952a0)
