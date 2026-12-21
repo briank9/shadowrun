@@ -1,15 +1,16 @@
-// STATUS: 37.5%
-// FLAGS: /O1 /Gy /MD
-// FUNCTION: 00bdb4c0
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /MD
+// vf03 = write(buf, nbytes): returns nbytes (eax stays live, so m_eofOffset goes to esi).
+template<class T> inline T max2v(T x, T y){ return x > y ? x : y; }
 struct hkOffsetOnlyStreamWriter {
     int pad0[2];
     int m_08;
     int m_0c;
-    void vf03(int a, int n);
+    int vf03(const void* a, int n);
 };
-void hkOffsetOnlyStreamWriter::vf03(int, int n) {
+// FUNCTION: 00bdb4c0
+int hkOffsetOnlyStreamWriter::vf03(const void*, int n) {
     m_08 += n;
-    int a = m_08;
-    int b = m_0c;
-    m_0c = (a > b) ? a : b;
+    m_0c = max2v(m_08, m_0c);
+    return n;
 }

@@ -1,4 +1,6 @@
-// STATUS: 87.9% second field pair stores are reordered by the compiler (loads of +8 hoisted above the +4 store)
+// STATUS: MATCH
+// two std::swap-style member swaps through an inline reference template
+template<class T> inline void Sw(T& a, T& b) { T t = a; a = b; b = t; }
 struct Pr {
     int f0;
     int f4;
@@ -8,10 +10,6 @@ struct Pr {
 
 // FUNCTION: 008e7010
 void Pr::Swap(Pr* o) {
-    int t = f4;
-    f4 = o->f4;
-    o->f4 = t;
-    int t2 = o->f8;
-    o->f8 = f8;
-    f8 = t2;
+    Sw(f4, o->f4);
+    Sw(f8, o->f8);
 }

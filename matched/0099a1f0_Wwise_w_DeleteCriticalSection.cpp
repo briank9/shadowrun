@@ -1,7 +1,10 @@
+// STATUS: MATCH
 // COMPILER: 1310
-// FUNCTION: 0x0099a1f0
-// STATUS: PARTIAL 60.6%
+// FLAGS: /O2 /Gy
+// FUNCTION: 0099a1f0
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void*);
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 struct Base99a {
     virtual ~Base99a() {}
@@ -16,6 +19,7 @@ struct Sub99a : Base99a {
 };
 
 Sub99a::~Sub99a() {
+    _ReadWriteBarrier();
     m_0c = m_08;
     DeleteCriticalSection(m_cs);
 }
