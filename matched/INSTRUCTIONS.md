@@ -2361,3 +2361,16 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   argument, not as statement order in one ctor (Fable regs1).
 - Havok near-misses: try the VERBATIM Havok 5.1 bodies first (e.g. setRotatedDir + hkQsTransform::setMul, forceinline): 00a487d0 went 99.3% ->
   MATCH with no knobs at all; the hand-written y-first dot3 was the 99.3% dead end (Opus knobsib).
+- WWISE (cl 13.10) STORE SINKING (0098ef90 Wwise::Audio_QueueEventMessage, 51.6% -> MATCH):
+  * A store of an enregistered value sits right after the next load in the original but sinks far down in ours (past neighbouring field stores,
+    down to the rep movsd) -> write it through a REFERENCE LOCAL declared at the top of the block: `unsigned int& r7 = m->p7; ... r7 = p7;`.
+    Plain `m->p7 = p7` sinks. Statement order alone cannot fix it (all 5040 orders of 7 stores peak at 86.4%). Candidates: any 1310 function whose
+    only diff is "store emitted later than the original".
+  * Consecutive stack args copied as `lea edx,[eax+0x38]; mov ecx,[arg]; mov [edx],ecx; mov ecx,[arg+4]; mov [edx+4],ecx ...` (one temp reg,
+    destination pointer materialised) = ONE by-value struct parameter copied by struct assignment (`m->q = q`); scalar params give direct
+    `[eax+0x38+N]` stores with alternating ecx/edx (45% -> 85%). `Quad* pq = &m->q; *pq = q;` additionally groups the lazy push esi/push edi.
+  * Tail `mov esi,[g_pMonitor]; ... lea ecx,[esi+0x64]; call; mov edx,[esi+0xc]; push edx; call SetEvent` = copy into locals first
+    (`MonitorCtx* pMon = g_pMonitor; pMon->m_ringBuf.Advance(m, sz); SetEvent(pMon->m_hEvent);`); `g_pMonitor->` twice reloads (+8 bytes). Same as 0098eef0.
+  * No effect: field/param types (125 combos), /G5 /G6 /Ox, inline setters, memcpy vs struct assign, local copies of args, unions/volatile casts.
+  * TOOL GAP: sink.py ignored `// COMPILER: 1310` (scores were wrong for Wwise/1310 Havok). Until fixed: put N renamed copies of the function in one
+    .cpp with `// FUNCTION:` only before the first; check.py reports the best symbol (1920 copies compiled fine in one VM call).

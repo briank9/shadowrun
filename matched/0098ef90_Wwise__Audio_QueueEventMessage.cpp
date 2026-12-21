@@ -1,5 +1,4 @@
-// STATUS: 51.6% improved from 13.8% (221/213B). intrinsic strlen/strcpy + Msg struct layout.
-// FUNCTION: 0098ef90
+// STATUS: MATCH (cl 13.10; Quad by-value struct assign through a Quad* local; p7/p1 stored through unsigned int& locals so the stores are not sunk)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" {
@@ -8,45 +7,49 @@ extern "C" {
     char* __cdecl strcpy(char*, const char*);
 }
 #pragma intrinsic(strlen, strcpy)
-struct RingBuf { void AdvanceAllocPointer(void* ptr, int size); };
-struct MonitorCtx { unsigned char pad00[0x0c]; void* m_hEvent; unsigned char pad10[0x54]; RingBuf m_ringBuf; };
-struct MsgReserve { void* m_ptr; unsigned int m_size; void PollUntilNonZero(unsigned int size); };
 struct NineWords { unsigned int w[9]; };
+struct Quad { unsigned int a, b, c, d; };
 struct Msg {
     unsigned int type, ts, p1, p2, p7;
     NineWords p8;
-    unsigned int p3, p4, p5, p6;
+    Quad q;
     unsigned int zero;
     unsigned short len;
     char str[1];
 };
+struct RingBuf { void AdvanceAllocPointer(Msg* ptr, unsigned int size); };
+struct MonitorCtx { unsigned char pad00[0x0c]; void* m_hEvent; unsigned char pad10[0x54]; RingBuf m_ringBuf; };
+struct MsgReserve { Msg* m_ptr; unsigned int m_size; MsgReserve(unsigned int size); };
 extern MonitorCtx* g_pMonitor;
 extern unsigned int g_timestamp;
+// FUNCTION: 0098ef90
 void Audio_QueueEventMessage(
-    unsigned int p1, unsigned int p2,
-    unsigned int p3, unsigned int p4, unsigned int p5, unsigned int p6,
+    unsigned int p1, unsigned int p2, Quad q,
     unsigned int p7, NineWords p8, const char* pStr)
 {
     unsigned short len = 0;
     if (pStr) len = (unsigned short)(strlen(pStr) + 1);
-    MsgReserve res;
-    res.PollUntilNonZero((unsigned int)len + 0x4e);
-    if (res.m_ptr) {
-        Msg* m = (Msg*)res.m_ptr;
+    MsgReserve res(len + 0x4e);
+    Msg* m = res.m_ptr;
+    if (m) {
+        // references to the two fields: the compiler can no longer prove the stores do not alias
+        // the neighbouring ones, so it keeps them in source position (plain m->p7 / m->p1 sink them)
+        unsigned int& r7 = m->p7;
+        unsigned int& r1 = m->p1;
         m->type = 0x2000000;
         m->ts = g_timestamp;
-        m->p7 = p7;
+        r7 = p7;
         m->p2 = p2;
-        m->p3 = p3;
-        m->p4 = p4;
-        m->p5 = p5;
-        m->p6 = p6;
-        m->p1 = p1;
+        Quad* pq = &m->q;
+        *pq = q;
+        r1 = p1;
         m->p8 = p8;
         m->zero = 0;
         m->len = len;
         if (len) strcpy(m->str, pStr);
-        g_pMonitor->m_ringBuf.AdvanceAllocPointer(res.m_ptr, res.m_size);
-        SetEvent(g_pMonitor->m_hEvent);
+        unsigned int sz = res.m_size;
+        MonitorCtx* pMon = g_pMonitor;
+        pMon->m_ringBuf.AdvanceAllocPointer(m, sz);
+        SetEvent(pMon->m_hEvent);
     }
 }
