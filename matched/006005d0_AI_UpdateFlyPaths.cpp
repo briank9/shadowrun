@@ -1,4 +1,4 @@
-// STATUS: 66.6% Frame, loop structure and cleanup match. Register allocation and manager reloads in node loops shift the tail
+// STATUS: 71.9% 3 bytes short (loop-entry jmp/padding); scratch reg naming in node loops, manager this via mov ecx,eax in orig
 struct Target {
     int type, map, area, cell, bit;
     float x, y, z;
@@ -15,7 +15,7 @@ struct TileEntry {
     WordArray words;
     int rest[4];
     void Clear(int bit); // 0x5d95e0
-    void AI_UpdateFlyPaths(const Target* from, void* dest, TileEntry* volatile entries);
+    void AI_UpdateFlyPaths(const Target* from, void* dest, TileEntry* entries);
 };
 struct Tile {
     TileEntry entries[16];
@@ -39,6 +39,7 @@ struct TileManager {
 struct World { char pad[0x3c0]; TileManager** manager; };
 extern World* g_world;
 inline TileManager* Manager() { return *g_world->manager; }
+template<class T> inline T Tn(T x) { return x ? x : x; }
 
 struct Handle { int id; Handle(int); }; // 0x4e8df0
 extern int g_defaults;
@@ -64,12 +65,18 @@ struct FlyPath {
     int Init(Path*, int, int); // 0x6067c0
 };
 
+inline TileManager& Mgr() { return **g_world->manager; }
+__forceinline void MgrClear(TileManager* m, Target* t) { m->Clear(t); }
+__forceinline void MgrSet(TileManager* m, Target* t, int v) { m->Set(t, v); }
+#define VE (*(TileEntry* volatile*)&entries)
+#define VM (*static_cast<TileManager* volatile*>(g_world->manager))
+
 // FUNCTION: 006005d0
-void TileEntry::AI_UpdateFlyPaths(const Target* from, void* dest, TileEntry* volatile entries)
+void TileEntry::AI_UpdateFlyPaths(const Target* from, void* dest, TileEntry* entries)
 {
-    int index = from->map;
+    int index = Tn(from)->map;
     TileManager* manager = Manager();
-    Map* map = &manager->maps[(from->type == 1 || from->type == 4 || from->type == 3) ? 1 : 0].maps[index];
+    /*MAP*/Map* map = &manager->maps[(from->type == 1 || from->type == 4 || from->type == 3) ? 1 : 0].maps[index];
     for (int i = 0; i < 16; ++i) {
         Target target;
         map->GetTarget(from->area, from->cell, i, &target);
@@ -83,18 +90,17 @@ void TileEntry::AI_UpdateFlyPaths(const Target* from, void* dest, TileEntry* vol
         path.BeginTransition(&target, dest, &g_defaults, &g_params, &h, 0, 1, 1, 0, g_transitionTime);
         FlyPath fly;
         if (!path.valid) {
-            TileEntry* local = entries;
-            local[target.cell].Clear(target.bit);
+            entries[target.cell].Clear(target.bit);
         } else if (fly.Init(&path, 1, 0xff2) >= 1) {
             if ((words.states[i] & 0xfff) == 0xffe) words.Set(i, 0xff2);
             for (Node* n = fly.head->next; n != fly.head; n = n->next) {
-                unsigned packed = *n->packed;
+                unsigned* pp = n->packed; unsigned packed = *pp;
                 Target t;
                 Decode(packed, &t);
-                if (t.area != static_cast<const volatile Target*>(from)->area) {
-                    int tile = map->ids[t.area];
-                    if ((Manager()->tiles[tile].entries[t.cell].words.states[t.bit] & 0xfff) == 0xffe)
-                        (*static_cast<TileManager* volatile*>(g_world->manager))->Set(&t, 0xff2);
+                if (t.area != /*F1*/static_cast<const volatile Target*>(from)->area) {
+                    /*T*/int tile = map->ids[t.area];
+                    if ((/*M1*/Manager()->tiles[tile].entries[t.cell].words.states[t.bit] & 0xfff) == 0xffe)
+                        /*M2*/VM->Set(&t, 0xff2);
                 } else {
                     TileEntry* local = entries;
                     if ((local[t.cell].words.states[t.bit] & 0xfff) == 0xffe)
@@ -105,15 +111,15 @@ void TileEntry::AI_UpdateFlyPaths(const Target* from, void* dest, TileEntry* vol
             Clear(i);
             words.Set(i, 0xffb);
             for (Node* n = fly.head->next; n != fly.head; n = n->next) {
-                unsigned packed = *n->packed;
+                unsigned* pp = n->packed; unsigned packed = *pp;
                 Target t;
                 Decode(packed, &t);
-                if (t.area != static_cast<const volatile Target*>(from)->area) {
-                    Manager()->Clear(&t);
-                    (*static_cast<TileManager* volatile*>(g_world->manager))->Set(&t, 0xffb);
+                if (t.area != /*F2*/static_cast<const volatile Target*>(from)->area) {
+                    { TileManager* m = Manager(); m->Clear(&t); }
+                    { TileManager* m = Manager(); m->Set(&t, 0xffb); }
                 } else {
-                    TileEntry* local = entries;
-                    local[t.cell].Clear(t.bit);
+                    /*C*/TileEntry* local = VE;
+                    TileEntry* e = &local[t.cell]; e->Clear(t.bit);
                     local[t.cell].words.Set(t.bit, 0xffb);
                 }
             }

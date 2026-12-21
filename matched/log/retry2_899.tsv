@@ -1,0 +1,1 @@
+005bcce0	100.0	600	2	default	improved from 70.5%: MATCH - name.Append(Tn(o->Name().p)) shifted the round-robin scratch regs (name deref, Load arg lea, both dtors) and the loop-align nop appeared by itself
