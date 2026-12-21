@@ -1,0 +1,1 @@
+00c19c40	26.8	5400	80	/O2 /Gy	improved from 0.0%: full translation of the x87 schema interpreter (27-case switch, goto-shared size variants, shared 1DS/AngS tail); 7100 vs 7084 B; remaining diffs in temp slot order, fmul operand order, cases 19-26 layout
