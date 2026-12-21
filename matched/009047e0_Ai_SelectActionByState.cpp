@@ -1,11 +1,12 @@
-// STATUS: 85.2%
+// STATUS: MATCH
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                    // 0x11e86d8
 
 struct WS {
     wchar_t* s;
-    WS(const wchar_t* p);               // 0x467320
+    void Assign(const wchar_t* p);      // 0x467320
+    WS(const wchar_t* p) { Assign(p); }
     ~WS() throw();                      // 0x40114f
 };
 struct WSI {
@@ -157,7 +158,7 @@ struct HUDGameType {
     void vf0F(A1* a1, A2* a2, A3* a3);
 };
 
-// FUNCTION: 009047e0
+// FUNCTION: 009047e0 ?vf0F@HUDGameType@sr@@QAEXPAUA1@@PAUA2@@PAUA3@@@Z
 void HUDGameType::vf0F(A1* a1, A2* a2, A3* a3)
 {
     if (a3->node->IsAncestorOf(g_root)) return;
@@ -180,18 +181,20 @@ void HUDGameType::vf0F(A1* a1, A2* a2, A3* a3)
                 if (p) q = p->z.Get();
             }
             if (a2->b2d8) {
-                d0 = -(c8 + c0);
-                s138 = -(s130 + s128);
                 if (a2->b924) {
+                    d0 = -(c8 + c0);
+                    s138 = -(s130 + s128);
                     WS s(owner->c_16c.Decode());
                     owner->Dispatch(1, &s, &v_250, 1, g_negOne);
                 } else {
+                    d0 = -(c8 + c0);
+                    s138 = -(s130 + s128);
                     WS s(owner->c_170.Decode());
                     owner->Dispatch(1, &s, &v_250, 1, g_negOne);
                 }
             } else {
                 double now = g_clock->now;
-                double start = s128; double stamp = s138; double dur = s130; double tn = now - stamp;
+                double stamp = s138; double dur = s130; double start = s128; double tn = now - stamp;
                 if (tn < start + dur) {
                     d0 = -(c8 + c0);
                     double e = g_clock->now - stamp;
@@ -204,7 +207,7 @@ void HUDGameType::vf0F(A1* a1, A2* a2, A3* a3)
                     owner->Dispatch(1, &s, &v, 1, g_negOne);
                     goto tail;
                 }
-                start = c0; stamp = d0; dur = c8; tn = now - stamp;
+                stamp = d0; dur = c8; start = c0; tn = now - stamp;
                 if (tn < start + dur) {
                     double e = g_clock->now - stamp;
                     Vec4 v = v_b0;
@@ -242,14 +245,14 @@ tail:
             v.first->Set(e->name);
             WS out = Text_ExpandTimeTokens(WS(owner->c_160.Decode()), v, 0);
             Vec2 pos;
-            owner->Fmt(i29c, &pos, &out, &v_2a0, i288, 1.0f);
             owner->Wrap(&p28c, i294, i298, &pos);
+            owner->Fmt(i29c, &pos, &out, &v_2a0, i288, 1.0f);
         }
     }
     if (owner->c_164.Decode()) {
-        WS s(owner->c_164.Decode());
         Vec2 pos;
         owner->Wrap(&p2c4, i2cc, i2d0, &pos);
+        WS s(owner->c_164.Decode());
         owner->Fmt(i2d4, &pos, &s, &v_2b0, i2c0, 1.0f);
     }
 }

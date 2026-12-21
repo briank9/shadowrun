@@ -1,0 +1,1 @@
+008fb780	95.5	198	9	default	unchanged: 45 new variants (hidden-ptr Vec3 GetPose return, member-fn-ptr vcalls for GetPose/Set, refs, ret/param types, const method, float[3] locals, Reg&/Ent& refs, decl orders, /fp:fast /Ox /Oy-) none beat it; GetPose vptr load still before arg pushes
