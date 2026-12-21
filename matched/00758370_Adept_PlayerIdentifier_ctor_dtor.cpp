@@ -1,4 +1,4 @@
-// STATUS: 90.6%
+// STATUS: MATCH
 namespace Adept {
 struct IdPair {
     unsigned lo, hi;
@@ -8,6 +8,7 @@ struct IdPair {
 struct IdName {
     virtual void v0();
     char name[64];
+    int pad44;                                           // the id pair sits at +0x48
     IdName() { name[0] = 0; }
 };
 struct PlayerIdentifier : IdPair, IdName {
@@ -43,7 +44,7 @@ struct Vec3 {
         return out;
     }
 };
-struct Transform { char pad[0x24]; Vec3 position; };
+struct Transform { char pad[0x24]; Vec3 position; __forceinline float distance(const Vec3& p) const { return (p - position).length(); } };
 struct Config { char pad[0x338]; int type; };
 struct ConfigRef { Config* get(); };
 struct Handle { void* resolve(); };
@@ -123,12 +124,16 @@ extern Players* g_players;
 extern Rules* g_rules;
 extern bool g_dedicated;
 extern int g_channel;
+extern const double g_awardRange;                       // 10.0 at 0xf0ee18 (qword load)
 extern void Spew_WriteRecord(int, int, void*, const char*, ...);
 
 #define FLAG(n) ((unsigned char)(bits >> n) & 1)
 #define NOTICE(code, who, by) events()->notify(code, who, by, -1, type, -1, 0, damageType, 0, WString(L""), target)
 #define STREAK() events()->notify(2, target, source, -1, type, -1, 0, 0, 0, WString(L""), 0)
 
+// The caller's own float code is fp:fast (float spill, fsubr dword) while the inlined
+// Vec3 operator- keeps its fp:precise double round trip.
+#pragma float_control(precise, off, push)
 // FUNCTION: 00758370
 void __cdecl OnPlayerDeath(void*, void* sender, Bitstream* stream)
 {
@@ -294,7 +299,7 @@ void __cdecl OnPlayerDeath(void*, void* sender, Bitstream* stream)
                 case 25: local->award(23); break;
                 case 19: local->award(22); break;
                 case 22: local->award(25); break;
-                case 4:
+                case 4: local->award(18); break;
                 case 23: local->award(18); break;
                 case 2: local->award(19); break;
                 }
@@ -323,7 +328,7 @@ void __cdecl OnPlayerDeath(void*, void* sender, Bitstream* stream)
                     Bounds* area = g_game->bounds(&victim->area);
                     if (area) {
                         Transform* pose = victim->transform(victim->handle.resolve());
-                        if ((area->center() - pose->position).length() - area->extent().length() < 10.0)
+                        if (pose->distance(area->center()) - area->extent().length() < g_awardRange)
                             local->award(32);
                     }
                 }
@@ -335,6 +340,7 @@ void __cdecl OnPlayerDeath(void*, void* sender, Bitstream* stream)
             local->award(10);
     }
 }
+#pragma float_control(pop)
 #undef STREAK
 #undef NOTICE
 #undef FLAG

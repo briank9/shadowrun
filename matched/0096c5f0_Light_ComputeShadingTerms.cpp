@@ -1,9 +1,11 @@
-// STATUS: 84.7% 3144 vs 3141 bytes, normalized vectors and final bone matrix SSE registers differ
+// STATUS: 85.6% 3144 vs 3141 bytes; b.Unit normalize, SetRotation ww/wz slots and result block register-cached local column (x vs y) differ
 // Align a skeleton transform to two bone axes, then blend the resulting rotation.
 #include <math.h>
 
 struct Vec3 {
-    float x,y,z;
+    float x;
+    float y;
+    float z;
     Vec3() {}
     Vec3(float a,float b,float c) : x(a),y(b),z(c) {}
     Vec3(const Vec3& v) : x(v.x),y(v.y),z(v.z) {}
@@ -75,13 +77,16 @@ void Light_ComputeShadingTerms(Skeleton* skel,int first,int second,int third,int
     if (!g_enabled) return;
     Vec3 direction = skel->model[second].Rotate(skel->model[first].m[1]);
     // The two direction vectors reuse the vector parts of the later Slerp inputs.
-    Quat a,b,rotation;
+    Quat a;
+    Quat b;
+    Quat rotation;
     a.v.Unit(input.m[1]);
     b.v.Unit(direction);
     rotation.FromUnitVectors(b.v,a.v);
-    Matrix4x3 axes,local;
+    Matrix4x3 axes;
+    Matrix4x3 local;
     axes.SetRotation(rotation);
-    local.m[0].x = input.m[0].x * axes.m[0].x + input.m[0].y * axes.m[1].x + input.m[0].z * axes.m[2].x;
+    { float& q = local.m[0].x; q = input.m[0].x * axes.m[0].x + input.m[0].y * axes.m[1].x + input.m[0].z * axes.m[2].x; }
     local.m[1].x = input.m[1].x * axes.m[0].x + input.m[1].y * axes.m[1].x + input.m[1].z * axes.m[2].x;
     local.m[2].x = input.m[2].x * axes.m[0].x + input.m[2].y * axes.m[1].x + input.m[2].z * axes.m[2].x;
     local.m[0].y = input.m[0].x * axes.m[0].y + input.m[0].y * axes.m[1].y + input.m[0].z * axes.m[2].y;
@@ -101,15 +106,15 @@ void Light_ComputeShadingTerms(Skeleton* skel,int first,int second,int third,int
     rotation.Slerp(a,b,0.5f);
     axes.SetRotation(rotation);
     Matrix4x3 result;
-    result.m[0].x = axes.m[0].dot(local.m[0]);
-    result.m[1].x = axes.m[1].dot(local.m[0]);
-    result.m[2].x = axes.m[2].dot(local.m[0]);
-    result.m[0].y = axes.m[0].dot(local.m[1]);
+    result.m[0].x = local.m[0].dot(axes.m[0]);
+    result.m[1].x = local.m[0].dot(axes.m[1]);
+    result.m[2].x = axes.m[2].x * local.m[0].x + axes.m[2].y * local.m[0].y + axes.m[2].z * local.m[0].z;
+    result.m[0].y = local.m[1].x * axes.m[0].x + local.m[1].y * axes.m[0].y + local.m[1].z * axes.m[0].z;
     result.m[1].y = axes.m[1].dot(local.m[1]);
     result.m[2].y = axes.m[2].dot(local.m[1]);
-    result.m[0].z = axes.m[0].dot(local.m[2]);
-    result.m[1].z = axes.m[1].dot(local.m[2]);
-    result.m[2].z = axes.m[2].dot(local.m[2]);
+    result.m[0].z = local.m[2].x * axes.m[0].x + local.m[2].y * axes.m[0].y + local.m[2].z * axes.m[0].z;
+    result.m[1].z = axes.m[1].x * local.m[2].x + axes.m[1].y * local.m[2].y + axes.m[1].z * local.m[2].z;
+    result.m[2].z = local.m[2].dot(axes.m[2]);
     result.m[3] = skel->local[fourth].m[3];
     skel->Set(fourth,result);
 }

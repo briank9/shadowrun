@@ -1,0 +1,1 @@
+008d4590	91.4	800	32	default	improved from 91.1%: dt/t + start in one local struct (no address taken) puts start after dt and the Vec3 temps at 0x28; settings slot and Normalized load order still differ
