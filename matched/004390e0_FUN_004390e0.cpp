@@ -1,12 +1,12 @@
-// STATUS: 16.7% partial: our mask lives in eax, original keeps 1<<bit in esi (push esi) and this in eax; register choice unsolved
+// STATUS: MATCH
 struct BitRef {
   unsigned* word;
   int bit;
-  void SetOrClear(char on);
+  BitRef& SetOrClear(bool on);
 };
 // FUNCTION: 004390e0
-void BitRef::SetOrClear(char on) {
-  unsigned m = 1u << bit;
-  if (on) *word |= m;
-  else *word &= ~m;
+BitRef& BitRef::SetOrClear(bool on) {
+  if (on) *word |= 1u << bit;
+  else *word &= ~(1u << bit);
+  return *this;
 }

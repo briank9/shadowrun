@@ -1,4 +1,4 @@
-// STATUS: 69.4% this copy (mov eax,ecx) and vtable fn-pointer register differ from original; global load and call args are right
+// STATUS: MATCH
 struct Obj {
     virtual void s0();
     virtual void s1();
@@ -13,8 +13,8 @@ struct Player {
 };
 // FUNCTION: 0050e980
 void Player::vf23(unsigned int* p) {
-    unsigned int v = *p;
     Obj* o = g_adeptObj;
+    unsigned int v = *p;
     if (v != field_128) {
         o->Notify(this, v);
     }

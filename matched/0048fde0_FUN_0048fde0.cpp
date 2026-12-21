@@ -1,4 +1,4 @@
-// STATUS: 0048fde0 attempt 1
+// STATUS: MATCH
 struct VA48 {
   virtual void s0();
   virtual void s1();
@@ -14,11 +14,10 @@ struct VT48 {
   virtual void t4();
   virtual void t5();
   virtual void t6();
-  virtual void __stdcall t7(int a, int b);
+  virtual void t7(int a, int b);
 };
 // FUNCTION: 0048fde0
 void FUN_0048fde0(VT48* t, VA48* o) {
-  int esi = o->f10;
-  int r = o->s2();
-  t->t7(esi, r);
+  int v = o->f10;
+  t->t7(v, o->s2());
 }
