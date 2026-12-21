@@ -1,0 +1,1 @@
+006c87f0	99.7	172	18	default	unchanged: knobs pin/vol/pad 266 variants, 39 Pack shapes (separate stages, volatile/struct temp for green stage, inline in body, ToByte helpers, double/__int64 casts, int types, red-first) and 8 flag sets (/fp:precise, /Ox same; others worse) all 99.7% or worse - green spill vs fldcw restore order

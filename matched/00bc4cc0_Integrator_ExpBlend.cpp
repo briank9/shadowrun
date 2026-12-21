@@ -1,4 +1,5 @@
-// STATUS: 96.4% m[0] fixed via axis0/Get leaf forms; left: r1 dest role in m[0]/m[1] (xmm4 vs xmm1), m[4]/m[7] load order, angular-loop spill slots 0x28/0x2c swapped
+// STATUS: 96.6% improved from 96.4% by knobs (dead Pad x8 fixed loop spill slots); left: matrix SSE2 dest roles in m[0], m[4]/m[7]
+__forceinline float Pad(float a) { float q = a; return q; }
 #include <math.h>
 #pragma intrinsic(exp, fabs)
 
@@ -47,7 +48,7 @@ static __forceinline void Integrate(float dt, Vec3& delta, Vec3& output,
 void Integrator_ExpBlend(float dt, Matrix& result, Motion& velocity, const Matrix& base,
                          const Motion& start, const Motion& accel, const Motion& drag)
 {
-  const Vec3& angularStart = start.angular;
+  const Vec3& angularStart = start.angular; { float q = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(dt)))))))); }
   const Vec3& angularAccel = accel.angular;
   const Vec3& angularDrag = drag.angular;
   Vec3& angularVelocity = velocity.angular;
