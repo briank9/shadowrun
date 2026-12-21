@@ -1,0 +1,1 @@
+009e64e0	34.4	10456	62	/O2 /Gy /arch:SSE	improved from 0.0%: new file; 16 combs+8 allpasses as inlined member helpers (sisters 009e43f0/009e44a0/009e4800/009e4550), plain loops (cl 13.10 unrolls x4), knobs joins; register alloc differs

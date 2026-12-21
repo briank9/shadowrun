@@ -1,0 +1,1 @@
+0064b600	91.8	3600	78	default	improved from 73.8%: mode-6 64-bit invalid test + float(u) casts (fadd dword 2^32), knobs J_(g_rapid) gives the mode-0 zero in ebx, std-style MinR(P*240, rate+extra), VOL_(selected[i]), PIN_(total); slots of spilled locals still differ

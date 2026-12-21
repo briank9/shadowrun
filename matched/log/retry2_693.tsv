@@ -1,0 +1,1 @@
+00624010	43.9	5400	32	default	improved from 0.0%: full translation (RagdollCtrl::Update, inline hkQsTransform::setMul); Frame1/Frame2 whole-scope slot structs fixed frame layout (part 1 exact); knobs joins +1.5

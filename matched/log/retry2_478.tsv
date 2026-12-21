@@ -1,0 +1,1 @@
+0086c630	14.0	10134	118	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 13.7%: signed slot loop + copy order + knobs pins/joins; this/zero/slots regs permuted (edi/ebx/esi), frame slot order of 0x18-0x170 differs; FrameA/B/C slot structs scored 11.7 (layout not followed)
