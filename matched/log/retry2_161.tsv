@@ -1,0 +1,1 @@
+00be6010	8.1	5400	14	/O2 /Gy /GS-	improved from 0%: NOFILE -> full skeleton of hkSolverBuildJacobianFromAtoms (27-case atom switch, recursion for modifiers); heavy x87 atoms approximated; frame size and x87 scheduling far off
