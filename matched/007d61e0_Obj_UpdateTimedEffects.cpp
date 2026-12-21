@@ -1,4 +1,4 @@
-// STATUS: 82.4% real size 1069 (TSV 1062). Timer load order, clamp comparison and map iteration registers differ
+// STATUS: MATCH
 void __stdcall Ordinal_5020(unsigned int, unsigned int, unsigned int*);
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);
 
@@ -19,6 +19,8 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 union FU { float f; unsigned u; };
 __forceinline unsigned Enc(unsigned v, unsigned k) { return (~k & v) | (~v & k); }
 __forceinline unsigned Bits(float f) { FU c; c.f = f; return c.u; }
@@ -39,7 +41,7 @@ struct SecureUInt {
       Ordinal_5020(blobA, blobB, &v);
       return v;
     }
-    return (~key & masked) | (~masked & key);
+    unsigned m = masked; unsigned k = key; return (~k & m) | (~m & k);
   }
 };
 
@@ -57,7 +59,7 @@ struct SecureFloat {
       return v;
     }
     union { unsigned int u; float f; } r;
-    r.u = (~key & masked) | (~masked & key);
+    unsigned m = masked; unsigned k = key; r.u = (~k & m) | (~m & k);
     return r.f;
   }
   void Set(float v) {
@@ -115,26 +117,33 @@ struct Node {
 
 struct Iter {
   Node* p;
-  Node* Inc() {
-    Node* q = p;
-    if (!q->isnil) {
-      if (!q->right->isnil) {
-        q = q->right;
-        while (!q->left->isnil) q = q->left;
-      } else {
-        Node* n;
-        while (!(n = q->parent)->isnil && q == n->right) q = n;
-        q = n;
-      }
-      p = q;
+  static Node* Min(Node* q) { while (!q->left->isnil) q = q->left; return q; }
+  void Inc() {
+    if (p->isnil)
+      ;
+    else if (!p->right->isnil)
+      p = Min(p->right);
+    else {
+      Node* n;
+      while (!(n = p->parent)->isnil && p == n->right) p = n;
+      p = n;
     }
-    return q;
   }
 };
-
+__forceinline Effect* ResolveR(const unsigned& h) {
+  volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
+  void* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
+  volatile HandleEntry e;
+  e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return static_cast<Effect*>(e.obj);
+  return 0;
+}
 struct Range { void* m; Iter first; Iter last; };
-struct Map1 { void InitRange(Range* r); };    // 0x7b5230
-struct Map2 { void InitRange(Range* r); };    // 0x7b5250
+struct Map1 { int pad; Node** head; __declspec(noinline) void InitRange(Range* r) { r->first.p = 0; r->last.p = 0; r->m = this; r->first.p = *head; r->last.p = (Node*)head; } };    // 0x7b5230
+struct Map2 { int pad; Node** head; __declspec(noinline) void InitRange(Range* r) { r->first.p = 0; r->last.p = 0; r->m = this; r->first.p = *head; r->last.p = (Node*)head; } };    // 0x7b5250
 
 struct Entry {
   int key;
@@ -151,7 +160,7 @@ struct EntryList {
   int alloc;
   Link* head;
   int size;
-  void Remove(Entry* const& entry);        // 0x7d5050
+  __declspec(noalias) void Remove(Entry* const& entry);        // 0x7d5050
 };
 
 struct Biped {
@@ -159,9 +168,9 @@ struct Biped {
   unsigned handle;
   char pad_20[0x8b0 - 0x20];
   Map1 m1;
-  char pad_8b1[0x8ec - 0x8b1];
+  char pad_8b8[0x8ec - 0x8b8];
   Map2 m2;
-  char pad_8ed[0x928 - 0x8ed];
+  char pad_8f4[0x928 - 0x8f4];
   SecureFloat current;
   SecureUInt used, reserved;
   float delay;
@@ -199,9 +208,8 @@ void Biped::UpdateTimedEffects(float dt) {
   if (CheckThreshold(settings)) {
     if (delay <= 0.0f) {
       value += settings->rate * dt;
-      float limit = (float)(settings->limit - amount - total);
-      if (value > limit) {
-        value = limit;
+      if (value > (float)(settings->limit - amount - total)) {
+        value = (float)(settings->limit - amount - total);
         if (value < 0.0f) value = 0.0f;
       }
     } else {
@@ -212,21 +220,19 @@ void Biped::UpdateTimedEffects(float dt) {
   }
   current.Set(value);
 
-  Range r;
-  m2.InitRange(&r);
-  Node* n = r.first.p;
-  if (n != r.last.p) {
-    do {
-      Effect* o = n->key.Get();
-      n = r.first.Inc();
-      o->Update2(dt);
-    } while (n != r.last.p);
+  struct { Range r; Range r2; } rr;
+  m2.InitRange(&rr.r);
+  while (rr.r.first.p != rr.r.last.p) {
+    Node* n2 = rr.r.first.p;
+    Effect* o = ResolveR(n2->key.h);
+    rr.r.first.Inc();
+    o->Update2(dt);
   }
-  Range r2;
-  m1.InitRange(&r2);
-  while (r2.first.p != r2.last.p) {
-    Effect* o = r2.first.p->key.Get();
-    r2.first.Inc();
+  m1.InitRange(&rr.r2);
+  while (rr.r2.first.p != rr.r2.last.p) {
+    Node* n1 = rr.r2.first.p;
+    Effect* o = ResolveR(n1->key.h);
+    rr.r2.first.Inc();
     o->Update1(dt);
   }
 }

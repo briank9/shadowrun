@@ -1,0 +1,1 @@
+0080fd50	100.0	1500	20	default	improved from 54.7%: store order nearest/best/bestSq fixed loop regs, Config* local for Convert/Query type, MapRef* local for Convert, inline NavIndex(m2->nav, info) gave mov ecx,eax, then knobs join Tn(actor->GetTeam()) put dest back in eax

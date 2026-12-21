@@ -1,0 +1,1 @@
+00b0c840	99.1	460	30	/O2 /Gy	improved from 98.6%: knobs pin dots.w (direction dot fld order) + PIN_ setSub3 x; mul4 y/z fld st(0)/fmul [mem] left (operand order, pins, Pad, self-assigns, decl orders, stock Havok forms all no effect)
