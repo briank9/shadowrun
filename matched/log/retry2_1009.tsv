@@ -1,0 +1,1 @@
+006e5730	98.9	900	5	default	unchanged: known dead end; ~470 sink variants (barrier+leaf-local reads, VOL_ on copies/row stores, Pad/Tn leaf singles+pairs, row-0 term/operand orders, by-value/return/self/temp RotateTo forms, slot-struct layouts) never move the early vel.x load after m[0]; VOL_(vel.x) row store gives insn 96.5 but same bytes

@@ -1,4 +1,5 @@
-// STATUS: 88.4%
+// STATUS: 99.2% out/uNext slot swap, out/count esi/ebp swap, du+u xmm0/xmm1 roles differ
+template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
 #include <math.h>
 
 struct Table;
@@ -15,11 +16,10 @@ struct Prim { int pad0; Lookup* lookup; char pad8[0x3c - 8]; X* x; };
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline void* Resolve(HandleEntry* p, unsigned h) {
+__forceinline void* Resolve(HandleEntry* p, const unsigned& h, volatile HandleEntry& e) {
   volatile HandleEntry* q = p;
   void* o = q->obj; unsigned t = q->tag;
   unsigned hh = h;
-  volatile HandleEntry e;
   e.obj = o; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
@@ -112,10 +112,10 @@ struct Vertex;
 void Draw_DispatchPass(Table*, int id, Prim* p, int r, int a3, int mode, int count, Vertex** out, int stride);
 void Thunk_VCallAc_Global(Prim* p);
 
-struct Vec3 { float x, y, z; };
-struct Vec4 { float x, y, z, w; };
+struct Vec3 { float x, y, z; Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
+struct Vec4 { float x, y, z, w; Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 struct Vertex {
-    float x, y, z, attr, u, v, radius;
+    Vec3 pos; Vec4 tex;
 };
 
 namespace sr {
@@ -126,53 +126,59 @@ struct SmartlinkPrimitive {
 // FUNCTION: 008720a0
 void SmartlinkPrimitive::vf13(Table* t, Prim* p, int pass)
 {
+    struct PS { float* farRadius; float* nearRadius; float* height; float* angle; float* offset; float* attribute; int id; } P;
+    float*& farRadius = P.farRadius; float*& nearRadius = P.nearRadius; float*& height = P.height;
+    float*& angle = P.angle; float*& offset = P.offset; float*& attribute = P.attribute; int& id = P.id;
+    struct T0 { union { volatile HandleEntry e; struct { float sn; float cn; }; }; union { int cnt; float outer; }; union { int r; float inner; }; float start; } S0;
     int* segments = 0;
     if (TableIndex* entry = p->lookup->Find(t, 0x123))
         entry->GetCount(t, &segments);
-    float* nearRadius = 0;
+    nearRadius = 0;
     if (TableIndex* entry = p->lookup->Find(t, 0x120))
         entry->GetFloat(t, &nearRadius);
-    float* farRadius = 0;
+    farRadius = 0;
     if (TableIndex* entry = p->lookup->Find(t, 0x121))
         entry->GetFloat(t, &farRadius);
-    float* height = 0;
+    height = 0;
     if (TableIndex* entry = p->lookup->Find(t, 0x122))
         entry->GetFloat(t, &height);
-    float* angle = 0;
+    angle = 0;
     if (TableIndex* entry = p->lookup->Find(t, 0x12d))
         entry->GetFloat(t, &angle);
-    float* attribute = 0;
+    attribute = 0;
     if (TableIndex* entry = p->lookup->Find(t, 0x12e))
         entry->GetFloat(t, &attribute);
-    float* offset = 0;
+    offset = 0;
     if (TableIndex* entry = p->lookup->Find(t, 0x12f))
         entry->GetFloat(t, &offset);
-    unsigned short count = (unsigned short)(*segments * 6);
+    S0.cnt = (unsigned short)(*segments * 6);
     unsigned* ph = &p->x->h;
-    A* a = (A*)Resolve(&g_HandleTable[*ph & 0xffff], *ph);
-    int id;
-    int r = Table_GetIdAndFlag(p, pass, &id);
-    B* b = (B*)Resolve(&g_HandleTable[a->h & 0xffff], a->h);
+    A* a = (A*)Resolve(&g_HandleTable[*ph & 0xffff], *ph, S0.e);
+    S0.r = Table_GetIdAndFlag(p, pass, &id);
+    B* b = (B*)Resolve(&g_HandleTable[a->h & 0xffff], a->h, S0.e);
     g_dev->Set(b->v);
     Vertex* out;
-    Draw_DispatchPass(t, id, p, r, pass, 4, count, &out, sizeof(Vertex));
+    Draw_DispatchPass(t, id, p, S0.r, pass, 4, (unsigned short)S0.cnt, &out, sizeof(Vertex));
+    Vertex* v = out;
     if (out) {
-        float start = *angle;
+        S0.start = *angle; float& start = S0.start;
+        struct TG0 { float uNext; float du; float param; } G0;
         const float tau = 6.2831855f;
-        float u = *offset / tau;
+        struct T2 { float u; float s; float c; } S2;
+        PIN_(S2.u) = *attribute / tau; float& u = S2.u;
         float step = tau / *segments;
-        float du = 1.0f / *segments;
-        float param = *attribute;
-        float inner = *nearRadius;
-        float outer = *farRadius;
-        float c = cosf(start);
-        float s = sinf(start);
-        volatile Vertex* v = out;
-        for (int i = 0; i < *segments; ++i) {
+        G0.du = 1.0f / *segments; float& du = G0.du;
+        G0.param = *offset; float& param = G0.param;
+        S0.inner = *nearRadius;
+        S0.outer = *farRadius; float& inner = S0.inner; float& outer = S0.outer;
+        S2.c = cosf(start); float& c = S2.c;
+        S2.s = sinf(start); float& s = S2.s;
+        for (int i = 0; i < *segments; ++i, v += 6) {
+            G0.uNext = du + u; float& uNext = G0.uNext;
             float next = step + start;
-            float uNext = du + u;
-            float cNext = cosf(next);
-            float sNext = sinf(next);
+            S0.cn = cosf(next);
+            S0.sn = sinf(next);
+            float& cNext = S0.cn; float& sNext = S0.sn;
             Vec3 pos[4];
             Vec4 tex[4];
             pos[0].x = c * inner;
@@ -204,34 +210,16 @@ void SmartlinkPrimitive::vf13(Table* t, Prim* p, int pass)
             tex[3].z = 0.0f;
             tex[3].w = outer;
 
-            v[0].x = pos[0].x; v[0].y = pos[0].y; v[0].v = tex[0].z;
-            v[0].z = pos[0].z; v[0].attr = tex[0].x;
-            v[0].u = tex[0].y; v[0].radius = tex[0].w;
-
-            v[1].x = pos[1].x; v[1].y = pos[1].y; v[1].z = pos[1].z;
-            v[1].radius = tex[1].w; v[1].u = tex[1].y;
-            v[1].v = tex[1].z; v[1].attr = tex[1].x;
-
-            v[2].x = pos[2].x; v[2].y = pos[2].y; v[2].z = pos[2].z;
-            v[2].attr = tex[2].x; v[2].u = tex[2].y;
-            v[2].v = tex[2].z; v[2].radius = tex[2].w;
-
-            v[3].x = pos[0].x; v[3].y = pos[0].y; v[3].z = pos[0].z;
-            v[3].attr = tex[0].x; v[3].u = tex[0].y;
-            v[3].v = tex[0].z; v[3].radius = tex[0].w;
-
-            v[4].x = pos[2].x; v[4].y = pos[2].y; v[4].z = pos[2].z;
-            v[4].attr = tex[2].x; v[4].u = tex[2].y;
-            v[4].v = tex[2].z; v[4].radius = tex[2].w;
-
-            v[5].x = pos[3].x; v[5].y = pos[3].y; v[5].z = pos[3].z;
-            v[5].u = tex[3].y; v[5].attr = tex[3].x;
-            v[5].v = tex[3].z; v[5].radius = tex[3].w;
-            v += 6;
-            u = uNext;
-            c = cNext;
+            v[0].pos = pos[0]; v[0].tex = tex[0];
+            v[1].pos = pos[1]; v[1].tex = tex[1];
+            v[2].pos = pos[2]; v[2].tex = tex[2];
+            v[3].pos = pos[0]; v[3].tex = tex[0];
+            v[4].pos = pos[2]; v[4].tex = tex[2];
+            v[5].pos = pos[3]; v[5].tex = tex[3];
             start = next;
+            u = uNext;
             s = sNext;
+            c = cNext;
         }
         Thunk_VCallAc_Global(p);
     }

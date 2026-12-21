@@ -1,4 +1,4 @@
-// STATUS: 85.5% Real size 1647 (TSV 1640). Point flags and iterator updates differ, shifting nearby calls. Register differences in path cost loop.
+// STATUS: 96.5% midpoint end*0.5 x-lane uses xmm3/cvtpd2ps (orig xmm6/cvtsd2ss); erase lea ebx,[esi+edx] SIB order
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -34,7 +34,9 @@ template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<
 template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
 #include <math.h>
+#include <intrin.h>
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec3 {
   float x, y, z;
   Vec3() {}
@@ -49,11 +51,9 @@ struct Vec3 {
     return r;
   }
   Vec3 operator*(float f) const {
-    Vec3 r(*this);
-    r.x *= f; r.y *= f; r.z *= f;
-    return r;
+    return Vec3(x * f, y * f, z * f);
   }
-  float Length() const { return sqrtf(x*x + y*y + z*z); }
+  float Length() const { return J_(sqrtf(x*x + y*y + z*z)); }
 };
 struct Bounds {
   int type, group, page, row, column;
@@ -65,7 +65,7 @@ struct Bounds {
 struct Point : Bounds {
   unsigned flags : 4;
   unsigned reserved : 28;
-  Point() { flags = 0; }
+  Point() { unsigned v = *((unsigned*)&type + 8); _ReadWriteBarrier(); *((unsigned*)&type + 8) = v & ~0xfu; }
   void Set(const Bounds&, const unsigned&);
 };
 struct Tile {
@@ -118,7 +118,9 @@ void Path::AIMap_EvaluateCandidates(AIMap* map, unsigned key, const Points& inpu
   unsigned n = input.size();
   Points path;
   path.insert(path.end(), input.begin(), input.end());
-  while (n <= 6 && !(path[n - 1].flags & 1)) {
+  while (n <= 6) {
+    _ReadWriteBarrier();
+    if (path[n - 1].flags & 1) break;
     float longest = 0.0f;
     unsigned split = 6;
     for (unsigned i = 0; i < n - 1; ++i) {
@@ -151,7 +153,7 @@ void Path::AIMap_EvaluateCandidates(AIMap* map, unsigned key, const Points& inpu
     }
     if (!map->CheckPath(a, mid, 0) || !map->CheckPath(mid, *(&a + 1), 0)) break;
     Points::iterator where = path.begin();
-    if (split) where = Points::iterator(&a);
+    if (split > 0) where = Points::iterator(&a);
     ++where;
     Point point;
     point.Set(mid, g_flags);
@@ -159,6 +161,7 @@ void Path::AIMap_EvaluateCandidates(AIMap* map, unsigned key, const Points& inpu
     n = path.size();
   }
 
+  _ReadWriteBarrier();
   nodes.clear();
   Point* points = &path[0];
   for (unsigned i = 1; i < n; ++i) {

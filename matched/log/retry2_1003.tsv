@@ -1,0 +1,1 @@
+008720a0	99.2	1426	72	default	improved from 88.4%: fixed swapped attribute/offset use, Vertex={Vec3 pos;Vec4 tex} with explicit operator= copies, by-ref volatile HandleEntry in a slot union struct, slot structs, uNext before next, v+=6 in for-increment, knobs pin S2.u; left: out/uNext slot swap, out/count esi/ebp swap
