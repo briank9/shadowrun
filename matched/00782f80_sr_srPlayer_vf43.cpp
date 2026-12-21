@@ -1,5 +1,4 @@
-// STATUS: 86.4% real size 2639 (TSV 2629). Diffs: Enqueue arg block (orig loads o->handle first and sinks the pts[4].z store after push 1; ours 3 bytes short), tail q spill.
-// Tail fix (exact tail, but scores 81% because of the 3-byte shortfall): see matched/scratch/big_2676_v43e_tailfix.cpp (volatile e2 + non-volatile ((HandleEntry&)e2).obj compare).
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #define protected public
@@ -99,7 +98,8 @@ struct Obj {
   virtual void j0();
   virtual Xform* GetXform(Obj* id);   // 0x124
   unsigned handle;
-  int pad_8[(0x60 - 8) / 4];
+  Tree* tree8;
+  int pad_c[(0x60 - 0xc) / 4];
   Sub60 f60;
   int pad_64[(0x80 - 0x64) / 4];
   Flags f80;
@@ -141,7 +141,7 @@ struct LockInfo { int a; int b; int c; int d; };
 struct Mgr {
   void ClearIfMatchId(int id);                                           // 0x584e10
   int Lookup(int id, LockInfo* info);                                    // 0x585340
-  int Enqueue(int k, unsigned short id, Vec3* a, Vec3* b, int h, int z);  // 0x584d00
+  __declspec(noalias) int Enqueue(int k, unsigned short id, Vec3* a, Vec3* b, int h, int z);  // 0x584d00
 };
 extern Mgr* g_mgr;
 struct Clock { int pad_0[0x30 / 4]; double now; };
@@ -293,7 +293,7 @@ void srPlayer::vf43()
       ok = t.CheckClearance(rad, hgt);
     else
       ok = t.CheckSlope(Get110(), Get110());
-    if (!ok) {
+    if (ok) {
       Xform* x2 = owner->GetXform(owner->f60.Get());
       Transform t2;
       t2.Init(*(Matrix*)x2, pos);
@@ -351,12 +351,20 @@ done:
   {
     Obj* p = ResolveMid(&g_HandleTable[ref.h & 0xffff], ref.h);
     if (p) {
-      Obj* q = ResolveMid(&g_HandleTable[p->h100 & 0xffff], p->h100);
-      if (q && q->Tr()->IsAncestorOf(g_root2)) {
+      volatile HandleEntry* qe = &g_HandleTable[p->h100 & 0xffff];
+      Obj* qo = qe->obj; unsigned qt = qe->tag;
+      volatile HandleEntry e2;
+      e2.obj = qo;
+      unsigned qh = p->h100;
+      e2.tag = qt;
+      unsigned __int64 qa = e2.tag;
+      unsigned __int64 qb = qh;
+      Obj* q;
+      if (qa == qb && (q = e2.obj) != 0 && q->tree8->IsAncestorOf(g_root2)) {
         Entry** end = entries._Mylast;
         for (Entry** it2 = entries._Myfirst; it2 != end; ++it2) {
           const unsigned& h = (*it2)->handle;
-          if (ResolvePre(&g_HandleTable[h & 0xffff], h) == q)
+          if (ResolvePre(&g_HandleTable[h & 0xffff], h) == ((HandleEntry&)e2).obj)
             MarkEntry(it2, now);
         }
       }

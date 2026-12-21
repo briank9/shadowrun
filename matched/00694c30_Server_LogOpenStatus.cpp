@@ -1,4 +1,5 @@
-// STATUS: 99.9% One byte differs in Join, where ESP is saved at +0x6c instead of +0x70.
+// STATUS: MATCH
+// NOTE: the dead `const int& z = 0;` temp at the end (highest $T number) makes the EH esp-save $T for the Join call share the SendAuthorityResponse(1) temp slot, as in the original.
 struct LogObj {
     char pad[9];
     char f9, fa, fb;
@@ -285,6 +286,7 @@ void Party::OnJoinResponse(PartyJoinResponseMessage* msg)
         if (log->CheckLevel())
             Log_PrintFormatted(log, "Expected sequence number %u; ignoring message", sequence);
     }
+    { const int& z = 0; (void)z; }
 }
 }
 #undef GET_PARTY_LOG

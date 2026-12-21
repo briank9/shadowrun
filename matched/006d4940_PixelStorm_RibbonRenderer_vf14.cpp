@@ -1,4 +1,4 @@
-// STATUS: 98.4% Same length (2286 bytes). Matrix instruction order, XMM operand selection and UV spill slots differ.
+// STATUS: 98.7% Same length (2286 bytes). Build: g_one vs r(3,0) load order and one SSE2 role swap in row [3][2].
 extern const float g_zero, g_one; // 00f1b18c, 00f1b190
 
 struct Vec3 {
@@ -121,7 +121,10 @@ void RibbonRenderer::vf14(const float* uv, float scale, unsigned short idx, unsi
     Vec4 p0 = points[0];
     Vec4 p1 = points[1];
 
-    double tx, ty, tz, tw;
+    double tx;
+    double ty;
+    double tz;
+    double tw;
     Vec4 temp;
     if (idx > 0) {
         v[0].pos = transform.Project<true>(temp, p0, tx, ty, tz, tw);
@@ -133,9 +136,9 @@ void RibbonRenderer::vf14(const float* uv, float scale, unsigned short idx, unsi
         float v0 = vOffset->Eval(uv);
         float us = uScale->Eval(uv);
         float w = width->Eval(uv);
+        float u = idx * us + u0;
         v[0].v = v0;
         v[4].v = v0 + w;
-        float u = idx * us + u0;
         v[0].u = u;
         v[4].u = u;
         v[5] = v[0];
