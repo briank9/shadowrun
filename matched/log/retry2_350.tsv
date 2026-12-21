@@ -1,0 +1,1 @@
+009553e0	51.2	967	42	default	improved from 47.5%: bool local for b16c (reuses the known-zero ecx), vector clear() for the four list resets, `!begin ? 0 : end-begin`, Entry ctor body stores in item/other order, FlagBit accessor, real virtual-call interfaces for the Threshold call; first Cursor slot (esp+0x88 vs 0x70) still shifts 0x459-0x15ab

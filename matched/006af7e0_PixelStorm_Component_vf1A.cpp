@@ -1,4 +1,4 @@
-// STATUS: 51.3% 7416 vs 7401 bytes. Matrix spills, normalization and release-list reserve differ.
+// STATUS: 56.9% 7410 vs 7401 bytes. SSE2 operand roles in the matrix multiplies (Inverse, relative, frame), slot order (world/initial, expanded/old, Step pos/vel) differ.
 #include <math.h>
 #pragma intrinsic(sqrt)
 struct AllocDesc {};
@@ -75,7 +75,7 @@ struct HandleList {
     }
     __forceinline void Reserve(int n,const int& keep) {
         if (n > reserved) reserved = n;
-        if (n > capacity) Resize(reserved,keep);
+        if (n > capacity) Resize(*(volatile int*)&reserved,keep);
     }
     __forceinline int PushBack(const Handle& h) {
         int i = count;
@@ -88,6 +88,8 @@ struct HandleList {
 extern HandleList* g_releaseList;                // 0x1941a34
 
 extern const float g_zero, g_one;
+__forceinline float Mul_(float a,float b){ return a*b; }
+__forceinline float Add_(float a,float b){ return a+b; }
 struct Vec {
     float x,y,z;
     __forceinline Vec() {}
@@ -119,14 +121,42 @@ struct Mat {
         b.x = l.a.x*r.b.x + l.b.x*r.b.y + l.c.x*r.b.z;
         c.x = l.a.x*r.c.x + l.b.x*r.c.y + l.c.x*r.c.z;
         t.x = l.a.x*r.t.x + l.b.x*r.t.y + l.c.x*r.t.z + l.t.x;
-        a.y = l.b.y*r.a.y + l.a.y*r.a.x + l.c.y*r.a.z;
-        b.y = l.b.y*r.b.y + l.a.y*r.b.x + l.c.y*r.b.z;
-        c.y = l.b.y*r.c.y + l.a.y*r.c.x + l.c.y*r.c.z;
-        t.y = l.b.y*r.t.y + l.a.y*r.t.x + l.c.y*r.t.z + l.t.y;
-        a.z = l.a.z*r.a.x + l.b.z*r.a.y + l.c.z*r.a.z;
-        b.z = l.a.z*r.b.x + l.b.z*r.b.y + l.c.z*r.b.z;
-        c.z = l.a.z*r.c.x + l.b.z*r.c.y + l.c.z*r.c.z;
-        t.z = l.a.z*r.t.x + l.b.z*r.t.y + l.c.z*r.t.z + l.t.z;
+        { float& q = a.y; q = (l.b.y*r.a.y + l.a.y*r.a.x) + l.c.y*r.a.z; }
+        b.y = (l.b.y*r.b.y + l.a.y*r.b.x) + l.c.y*r.b.z;
+        c.y = (l.b.y*r.c.y + l.a.y*r.c.x) + l.c.y*r.c.z;
+        { float& q = t.y; q = (l.b.y*r.t.y + l.a.y*r.t.x) + l.c.y*r.t.z + l.t.y; }
+        a.z = (l.a.z*r.a.x + l.b.z*r.a.y) + l.c.z*r.a.z;
+        b.z = (l.a.z*r.b.x + l.b.z*r.b.y) + l.c.z*r.b.z;
+        c.z = (l.a.z*r.c.x + l.b.z*r.c.y) + l.c.z*r.c.z;
+        t.z = (l.a.z*r.t.x + l.b.z*r.t.y) + l.c.z*r.t.z + l.t.z;
+    }
+    __forceinline void mulR(const Mat& l, const Mat& r) {
+        a.x = l.a.x*r.a.x + l.b.x*r.a.y + l.c.x*r.a.z;
+        b.x = l.a.x*r.b.x + l.b.x*r.b.y + l.c.x*r.b.z;
+        c.x = l.a.x*r.c.x + l.b.x*r.c.y + l.c.x*r.c.z;
+        t.x = l.a.x*r.t.x + l.b.x*r.t.y + l.c.x*r.t.z + l.t.x;
+        { float& q = a.y; q = (l.b.y*r.a.y + l.a.y*r.a.x) + l.c.y*r.a.z; }
+        b.y = (l.b.y*r.b.y + l.a.y*r.b.x) + l.c.y*r.b.z;
+        c.y = (l.b.y*r.c.y + l.a.y*r.c.x) + l.c.y*r.c.z;
+        { float& q = t.y; q = (l.b.y*r.t.y + l.a.y*r.t.x) + l.c.y*r.t.z + l.t.y; }
+        a.z = l.a.z*r.a.x + l.c.z*r.a.z + l.b.z*r.a.y;
+        b.z = l.a.z*r.b.x + l.c.z*r.b.z + l.b.z*r.b.y;
+        c.z = l.a.z*r.c.x + l.c.z*r.c.z + l.b.z*r.c.y;
+        t.z = l.a.z*r.t.x + l.c.z*r.t.z + l.b.z*r.t.y + l.t.z;
+    }
+    __forceinline void mulF(const Mat& l, const Mat& r) {
+        a.x = l.a.x*r.a.x + l.b.x*r.a.y + l.c.x*r.a.z;
+        b.x = l.a.x*r.b.x + l.b.x*r.b.y + l.c.x*r.b.z;
+        c.x = l.a.x*r.c.x + l.b.x*r.c.y + l.c.x*r.c.z;
+        t.x = l.a.x*r.t.x + l.b.x*r.t.y + l.c.x*r.t.z + l.t.x;
+        { float& q = a.y; q = (l.b.y*r.a.y + l.a.y*r.a.x) + l.c.y*r.a.z; }
+        b.y = (l.b.y*r.b.y + l.a.y*r.b.x) + l.c.y*r.b.z;
+        c.y = (l.b.y*r.c.y + l.a.y*r.c.x) + l.c.y*r.c.z;
+        { float& q = t.y; q = (l.b.y*r.t.y + l.a.y*r.t.x) + l.c.y*r.t.z + l.t.y; }
+        a.z = l.a.z*r.a.x + l.c.z*r.a.z + l.b.z*r.a.y;
+        b.z = l.a.z*r.b.x + l.c.z*r.b.z + l.b.z*r.b.y;
+        c.z = l.a.z*r.c.x + l.c.z*r.c.z + l.b.z*r.c.y;
+        t.z = l.a.z*r.t.x + l.c.z*r.t.z + l.b.z*r.t.y + l.t.z;
     }
 };
 struct Quat {
@@ -231,7 +261,7 @@ __forceinline void Inverse(Mat& inv,const Mat& m) {
 __forceinline void Rotate(Vec& v,const Mat& m,const Vec& p) {
     v.x=m.b.x*p.y + m.a.x*p.x + m.c.x*p.z;
     v.y=m.b.y*p.y + m.a.y*p.x + m.c.y*p.z;
-    v.z=m.b.z*p.y + m.a.z*p.x + m.c.z*p.z;
+    { float& q = v.z; q = m.b.z*p.y + m.a.z*p.x + m.c.z*p.z; }
 }
 __forceinline void Normalize(Vec& v) {
     float f = 1.0 / (float)sqrt(v.x*v.x + v.y*v.y + v.z*v.z);
@@ -329,7 +359,7 @@ bool Component::vf1A(Params* params) {
                 if (Has(2)) {
                     __declspec(align(16)) Mat inverse, relative;
                     Inverse(inverse,*params->object);
-                    relative.multiply(inverse,particle->frame);
+                    relative.mulR(inverse,particle->frame);
                     // Step receives its own position, separate from the relative transform.
                     Vec pos(relative.t);
                     Vec velocity;
@@ -337,7 +367,7 @@ bool Component::vf1A(Params* params) {
                     sim->Step(values,this,particle,pos,velocity,0,params->dt,params->rest[0]);
                     Rotate(speed,parent,velocity);
                     relative.t.Set(pos);
-                    particle->frame.multiply(parent,relative);
+                    particle->frame.mulF(parent,relative);
                     Vec& a=particle->frame.a;
                     Vec& b=particle->frame.b;
                     Vec& c=particle->frame.c;

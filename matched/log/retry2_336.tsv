@@ -1,0 +1,1 @@
+006af7e0	56.9	920	68	default	improved from 51.3%: Reserve reads reserved through volatile (release-list block now exact); y-row parentheses + pins in Mat multiply, separate multiply copies per call site with own term order; knobs pin
