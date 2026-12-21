@@ -1,0 +1,281 @@
+// STATUS: 8.5% full structure written (switch on dimA*4+dimB, all 6 cases, removal, compaction tail; ~78% of instructions align with stack offsets masked) but stack-slot layout differs (frame 0x334 vs 0x324, pointA/diff/normal and the 46 hkVector4 temps in other slots), plus x87 operand order and register naming. Diff tool: matched/scratch/retry2_145_view.py (MASKSP=1 masks esp offsets).
+// hkGskManifold_verifyAndGetPoints (Havok 4.5): re-checks every cached GSK manifold point against the current
+// vertex work buffer, outputs the surviving ones and removes the stale ones (contactMgr->removeContactPoint).
+// FLAGS: /O2 /Gy /GS-
+#include <math.h>
+
+typedef float hkReal;
+typedef unsigned short hkContactPointId;
+
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline hkVector4(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
+    __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
+        const hkReal nx = a.y * b.z - a.z * b.y;
+        const hkReal ny = a.z * b.x - a.x * b.z;
+        const hkReal nz = a.x * b.y - a.y * b.x;
+        set(nx, ny, nz, 0.0f);
+    }
+    __forceinline hkReal dot3(const hkVector4& o) const { return x * o.x + y * o.y + z * o.z; }
+    __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline void mul4(hkReal r) { const hkReal s = r; x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void normalize3() {
+        hkReal len2 = lengthSquared3();
+        hkReal inv;
+        if (len2 != 0.0f) { hkReal l = sqrtf(len2); inv = 1.0f / l; } else inv = 0.0f;
+        mul4(inv);
+    }
+    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) {
+        const hkReal s = 1.0f - t;
+        x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a.z + t * b.z; w = s * a.w + t * b.w;
+    }
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) {
+        const hkReal s = r;
+        x = a.x + b.x * s; y = a.y + b.y * s; z = a.z + b.z * s; w = a.w + b.w * s;
+    }
+    __forceinline int compareLessThanZero4() const {
+        return ((x < 0.0f) ? 8 : 0) | ((y < 0.0f) ? 4 : 0) | ((z < 0.0f) ? 2 : 0) | ((w < 0.0f) ? 1 : 0);
+    }
+};
+
+struct hkpGskManifold {
+    struct ContactPoint {
+        unsigned char m_dimA;
+        unsigned char m_dimB;
+        hkContactPointId m_id;
+        unsigned char m_vert[4];
+    };
+    unsigned char m_numVertsA;
+    unsigned char m_numVertsB;
+    unsigned char m_numContactPoints;
+    ContactPoint m_contactPoints[4];
+};
+
+struct hkpGskManifoldWork {
+    hkVector4 m_vertices[16];
+    hkVector4 m_masterNormal;
+    hkReal m_radiusA;
+    hkReal m_radiusB;
+    hkReal m_keepContact;
+    hkReal m_radiusSumSqrd;
+};
+
+struct hkContactPoint { hkVector4 m_position; hkVector4 m_separatingNormal; };
+struct hkpProcessCdPoint { hkContactPoint m_contact; unsigned m_contactPointId; int pad[3]; };
+struct hkCollisionConstraintOwner;
+struct hkpProcessCollisionOutput {
+    hkpProcessCdPoint* m_firstFreeContactPoint;
+    hkCollisionConstraintOwner* m_constraintOwner;
+};
+struct hkpContactMgr {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void removeContactPoint(hkContactPointId id, hkCollisionConstraintOwner& owner);
+};
+
+extern void __fastcall hkGskManifold_cleanup(int* dest, hkpGskManifold* m);
+
+static __forceinline const hkVector4& V(const hkpGskManifoldWork& w, unsigned char off)
+{
+    return *(const hkVector4*)((const char*)&w + off);
+}
+
+// FUNCTION: 00b0eb80
+void hkGskManifold_verifyAndGetPoints(hkpGskManifold& manifold, const hkpGskManifoldWork& work, unsigned firstPointIndex,
+                                      hkpProcessCollisionOutput& output, hkpContactMgr* contactMgr)
+{
+    unsigned numPoints = manifold.m_numContactPoints;
+    for (unsigned i = firstPointIndex; i < manifold.m_numContactPoints; i++)
+    {
+        hkpGskManifold::ContactPoint& cp = manifold.m_contactPoints[i];
+        hkpProcessCdPoint* resultPoint = output.m_firstFreeContactPoint;
+        hkVector4 pointA;
+        hkVector4 diff;
+        hkVector4 normal;
+        int fail;
+
+        switch (cp.m_dimA * 4 + cp.m_dimB)
+        {
+        case 0:
+            goto removePoint;
+        case 5:
+        {
+            const hkVector4& a = V(work, cp.m_vert[0]);
+            const hkVector4& b = V(work, cp.m_vert[1]);
+            hkVector4 d; d.setSub4(a, b);
+            hkReal dist2 = d.lengthSquared3();
+            if (!(dist2 > work.m_radiusSumSqrd))
+            {
+                diff = d;
+                normal = work.m_masterNormal;
+                pointA = a;
+                fail = 0;
+            }
+            else
+            {
+                fail = 1;
+            }
+            break;
+        }
+        case 6:
+        {
+            const hkVector4& a = V(work, cp.m_vert[0]);
+            const hkVector4& b = V(work, cp.m_vert[1]);
+            const hkVector4& c = V(work, cp.m_vert[2]);
+            pointA = a;
+            normal = work.m_masterNormal;
+            hkVector4 edge; edge.setSub4(c, b);
+            hkVector4 ca; ca.setSub4(c, a);
+            hkVector4 ab; ab.setSub4(a, b);
+            hkVector4 cross; cross.setCross(edge, ca);
+            hkVector4 dots; dots.set(ca.dot3(edge), ab.dot3(edge), cross.lengthSquared3(), 0.0f);
+            hkReal len2 = edge.lengthSquared3();
+            int mask = dots.compareLessThanZero4();
+            if (work.m_radiusSumSqrd * len2 < 0.0f) { fail = 1; break; }
+            if (mask & 0xc) { fail = 1; break; }
+            hkReal t = dots.x / (dots.x + dots.y);
+            hkVector4 p; p.setInterpolate4(b, c, t);
+            diff.setSub4(a, p);
+            fail = 0;
+            break;
+        }
+        case 7:
+        {
+            const hkVector4& a = V(work, cp.m_vert[0]);
+            const hkVector4& b = V(work, cp.m_vert[1]);
+            const hkVector4& c = V(work, cp.m_vert[2]);
+            const hkVector4& d = V(work, cp.m_vert[3]);
+            pointA = a;
+            diff.setSub4(a, b);
+            hkVector4 e0; e0.setSub4(d, c);
+            hkVector4 e1; e1.setSub4(b, d);
+            hkVector4 e2; e2.setSub4(c, b);
+            hkVector4 n; n.setCross(e0, e1);
+            n.normalize3();
+            hkVector4 ac; ac.setSub4(a, c);
+            hkVector4 ad; ad.setSub4(a, d);
+            hkVector4 ab; ab.setSub4(a, b);
+            hkVector4 c0; c0.setCross(ac, e0);
+            hkVector4 c1; c1.setCross(ad, e1);
+            hkVector4 c2; c2.setCross(ab, e2);
+            hkVector4 dots; dots.set(c0.dot3(n), c1.dot3(n), c2.dot3(n), n.dot3(work.m_masterNormal));
+            normal = n;
+            int mask = dots.compareLessThanZero4();
+            if (mask & 1) normal.setNeg4(normal);
+            fail = ~mask & 0xe;
+            break;
+        }
+        case 9:
+        {
+            const hkVector4& a = V(work, cp.m_vert[0]);
+            const hkVector4& b = V(work, cp.m_vert[1]);
+            const hkVector4& c = V(work, cp.m_vert[2]);
+            normal = work.m_masterNormal;
+            hkVector4 edge; edge.setSub4(b, a);
+            hkVector4 bc; bc.setSub4(b, c);
+            hkVector4 ca; ca.setSub4(c, a);
+            hkVector4 cross; cross.setCross(edge, bc);
+            hkVector4 dots; dots.set(bc.dot3(edge), ca.dot3(edge), cross.lengthSquared3(), 0.0f);
+            hkReal len2 = edge.lengthSquared3();
+            int mask = dots.compareLessThanZero4();
+            if (work.m_radiusSumSqrd * len2 < 0.0f) { fail = 1; break; }
+            if (mask & 0xc) { fail = 1; break; }
+            hkReal t = dots.x / (dots.x + dots.y);
+            pointA.setInterpolate4(b, a, t);
+            diff.setSub4(pointA, c);
+            fail = 0;
+            break;
+        }
+        case 10:
+        {
+            const hkVector4& a = V(work, cp.m_vert[0]);
+            const hkVector4& b = V(work, cp.m_vert[1]);
+            const hkVector4& c = V(work, cp.m_vert[2]);
+            const hkVector4& d = V(work, cp.m_vert[3]);
+            hkVector4 eA; eA.setSub4(b, a);
+            hkVector4 eB; eB.setSub4(d, c);
+            hkVector4 ac; ac.setSub4(a, c);
+            hkVector4 bd; bd.setSub4(b, d);
+            hkVector4 n; n.setCross(eA, eB);
+            hkVector4 nA; nA.setCross(eA, n);
+            hkVector4 nB; nB.setCross(eB, n);
+            normal = work.m_masterNormal;
+            hkVector4 dots; dots.set(ac.dot3(nB), ac.dot3(nA), bd.dot3(nB), bd.dot3(nA));
+            int mask = dots.compareLessThanZero4();
+            if (mask != 0xc && mask != 3) { fail = 1; break; }
+            hkReal t = dots.x / (dots.x - dots.z);
+            pointA.setInterpolate4(a, b, t);
+            hkReal t2 = dots.y / (dots.y - dots.w);
+            hkVector4 q; q.setInterpolate4(c, d, t2);
+            diff.setSub4(pointA, q);
+            fail = 0;
+            break;
+        }
+        case 13:
+        {
+            const hkVector4& a = V(work, cp.m_vert[0]);
+            const hkVector4& b = V(work, cp.m_vert[1]);
+            const hkVector4& c = V(work, cp.m_vert[2]);
+            const hkVector4& d = V(work, cp.m_vert[3]);
+            diff.setSub4(a, d);
+            hkVector4 e0; e0.setSub4(c, b);
+            hkVector4 e1; e1.setSub4(a, c);
+            hkVector4 e2; e2.setSub4(b, a);
+            hkVector4 n; n.setCross(e0, e1);
+            n.normalize3();
+            hkVector4 db; db.setSub4(d, b);
+            hkVector4 dc; dc.setSub4(d, c);
+            hkVector4 da; da.setSub4(d, a);
+            hkVector4 c0; c0.setCross(db, e0);
+            hkVector4 c1; c1.setCross(dc, e1);
+            hkVector4 c2; c2.setCross(da, e2);
+            hkVector4 dots; dots.set(c0.dot3(n), c1.dot3(n), c2.dot3(n), n.dot3(work.m_masterNormal));
+            hkReal dist = n.dot3(diff);
+            pointA.setAddMul4(d, n, dist);
+            normal = n;
+            int mask = dots.compareLessThanZero4();
+            if (mask & 1) normal.setNeg4(normal);
+            fail = ~mask & 0xe;
+            break;
+        }
+        default:
+            goto removePoint;
+        }
+
+        if (fail == 0)
+        {
+            hkReal dist = normal.dot3(diff) - work.m_radiusB;
+            hkReal negDist = -dist;
+            dist = dist - work.m_radiusA;
+            if (dist < work.m_keepContact)
+            {
+                resultPoint->m_contact.m_position.setAddMul4(pointA, normal, negDist);
+                resultPoint->m_contact.m_separatingNormal = normal;
+                resultPoint->m_contact.m_separatingNormal.w = dist;
+                resultPoint->m_contactPointId = cp.m_id;
+                output.m_firstFreeContactPoint++;
+                continue;
+            }
+        }
+removePoint:
+        if (cp.m_id != 0xffff)
+            contactMgr->removeContactPoint(cp.m_id, *output.m_constraintOwner);
+        manifold.m_numContactPoints--;
+        cp = manifold.m_contactPoints[manifold.m_numContactPoints];
+        i--;
+    }
+
+    if (manifold.m_numContactPoints < numPoints)
+    {
+        int* dest = (int*)&manifold.m_contactPoints[manifold.m_numContactPoints];
+        int* src = (int*)&manifold.m_contactPoints[numPoints];
+        for (int n = (manifold.m_numVertsA + manifold.m_numVertsB - 1) >> 1; n >= 0; --n)
+            *dest++ = *src++;
+        hkGskManifold_cleanup(dest, &manifold);
+    }
+}

@@ -1,0 +1,1 @@
+0079b530	68.9	3600	34	/O2 /Gy /EHsc /MD /arch:SSE2	improved from 36.9% (main 29.3%): added /arch:SSE2 (was x87), blocked = !vf20(f) with f100 local, g_hud->vfa8 via global, Tn(h) on ResolveLate index (and eax), mixed goto/dup Notify(3) tail; still off: shared tail laid out after a later case instead of in case 0x1b (our 0x1b caches ph in esi when dup form used), kind/ph slot swap
