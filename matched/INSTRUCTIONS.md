@@ -2561,3 +2561,13 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   put the body of the function that received the address into the file. /Oa removes the barrier but reorders everything (44-52%).
   NOTE for linking: these files also emit `MsgReserve::MsgReserve(unsigned)`, a duplicate of 0098c110 under another name - refcheck/relink must
   ignore functions without a `// FUNCTION:` line.
+- BIG FUNCTION 00969950 (sr::Biped::vf37, 4.4 KB, 27.0 -> 62.3%):
+  * Folded 64-bit handle compare (one cmp/jne where the original has `xor edx,edx; xor edi,edi; cmp; jne; cmp; jne`) = a leftover `J_()` on
+    e.tag in the Resolve template - check old handle-resolve templates for stray joins/volatile hacks that only made the LENGTH match by accident.
+  * `if (A || B) {T} else {E}` with float compares: original `jae T; ...; jb E; T; E`, ours `jae T; jae T; E; T` = condition goes through a
+    bool (`bool steep = p >= K || p <= -K; if (steep)`, or a forceinline predicate). Inverting, break, De Morgan, `|` do not change it. (26 -> 52%)
+  * Receiver fetched before the arg pushes = named local receiver (`Ovr* ov = arr[i].Get(); ov->SetState(0x18, 1);`); chained form pushes args first.
+  * METHOD for a callee-saved register swap in a big function: stub one case/block at a time and print the swapped value's register
+    (matched/scratch/fable3_big2/reg.sh) - localised the cause to 16 compares in 8 compiles. Declaration order/scope, const, getters, forceinline
+    member, RTM, 3x400 knobs did NOT flip edi/ebp between two long-lived values ("registers follow declaration order" is for short-lived scratch).
+  * Rank knobs/sink results by INSN ratio on big functions: a 10% byte gain can be pure re-alignment.

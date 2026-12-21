@@ -1,4 +1,4 @@
-// STATUS: 27.0% (insn 78%) full rewrite, size matches; anim/a callee-saved regs swapped (edi<->ebp), case 8/9 stack slots, case-5 pitch if/else block layout differ
+// STATUS: 62.3% (insn 86.4%) layout matches; left: anim/a callee-saved regs swapped (edi<->ebp; flips when 6 'a ==' compares after the Classify call are removed, see matched/scratch/fable3_big2/notes.md), case 8/9 float operand order + 2 stack slots, Dispatch(0x53) tail position
 // NAME: sr::Biped::vf37
 // SIZE: 4432
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
@@ -42,7 +42,7 @@ __forceinline void* Resolve(HandleEntry* p, unsigned h) {
     e.obj = o;
     unsigned hh = h;
     e.tag = t;
-    unsigned __int64 a = J_(e.tag);
+    unsigned __int64 a = e.tag;
     unsigned __int64 b = hh;
     if (a == b) return e.obj;
     return 0;
@@ -241,6 +241,7 @@ __forceinline void Biped::PickTurn(Anim* anim) {
     }
 }
 
+__forceinline bool IsSteep(float p) { return (double)p >= 0.9599310755729675 || (double)p <= -0.9599310755729675; }
 // FUNCTION: 00969950
 int Biped::vf37(int state, int arg) {
     void* obj = Resolve(&g_HandleTable[m_1c.h & 0xffff], m_1c.h);
@@ -267,7 +268,7 @@ int Biped::vf37(int state, int arg) {
                 PickTurn(anim);
             } else {
                 float pitch = m_438;
-                if ((double)pitch >= 0.9599310755729675 || (double)pitch <= -0.9599310755729675) {
+                if (IsSteep(pitch)) {
                     if (a != 7 && b != 7 && a != 0x20 && b != 0x20 && a != 0xe && b != 0xe && a != 0x29 && b != 0x29 && pitch > 0.0f) {
                         if (m_498 == 1) anim->Update(0x20);
                         else if (m_498 == 4) anim->Update(0x29);
@@ -393,7 +394,7 @@ int Biped::vf37(int state, int arg) {
                 }
                 if (m_cfc) {
                     Vec3 h;
-                    h.x = J_(m_c6c);
+                    { float& q = h.x; q = J_(m_c6c); }
                     h.z = m_c74;
                     h.y = 0.0f;
                     bool run = true;
@@ -411,7 +412,7 @@ int Biped::vf37(int state, int arg) {
                             if (dir.LengthSq() > g_eps) {
                                 SetNorm(m_dd4, dir);
                             }
-                            m_dd4.x = -m_dd4.x;
+                            { float& q = m_dd4.x; q = -m_dd4.x; }
                             { float& q = m_dd4.z; q = -m_dd4.z; }
                             if (m_2d4 == 0x13) anim->Dispatch(0x51, 0x2e);
                             else if (m_2d4 == 0xc) anim->Dispatch(0x55, 0x2e);
@@ -442,7 +443,10 @@ int Biped::vf37(int state, int arg) {
             m_610 = (m_610 < 0.0f) ? 0.0f : m_610;
             if (done) {
                 if (m_cfc)
-                    m_35c[m_364].Get()->SetState(0x18, 1);
+{
+                    Ovr* ov = m_35c[m_364].Get();
+                    ov->SetState(0x18, 1);
+                }
                 Sub8c* s = p->f8c;
                 s->f11c = 1;
                 s->f120 = 4;
