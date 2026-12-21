@@ -2510,3 +2510,7 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   LOWER than the hand-tuned file is the wrong source, not a knob problem (00b0c840 needs the if/else `inv = 0.0f` zero branch, not Havok's
   ternary). Angular update with no temp vector = vector*vector `addMul4(m_inertiaAndMassInv, crossWs)` (setMul4+add4 is 32 bytes longer,
   00ab1e70). Knob kinds pad and vol gave 0 gains on 4 Havok functions; join/pin only partial.
+- TAIL PLACEMENT refinements (00423760): only the LAST copy's spelling matters (A normal + B split = MATCH; A split + B normal = 41.2%). The rule
+  works only when the duplicated tails get IDENTICAL registers (the late cross-jump runs after register allocation): on 004b17a0 writing the tail
+  2-3 times gave each copy different registers and nothing merged (9.1%, +26..43 bytes). Block order cannot be forced with goto labels (cl re-lays
+  them out). One tail spelled inverted (`if (!c) b(); else a();`) makes each copy keep one arm (77.8%) - a tool for "each copy keeps one arm" layouts.
