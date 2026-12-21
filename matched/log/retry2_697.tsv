@@ -1,0 +1,1 @@
+00a6ecb0	9.0	3600	10	/O2 /Gy /GS- /QIfist	improved from 0.2%: full castRayInternal translation from disasm (DDA heightfield raycast, timer, vertical path, grid clip, hit report) + knobs J_ join; x87 allocation/frame 0x1b4 vs 0x184 and fistp qword vs dword differ

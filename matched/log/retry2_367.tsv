@@ -1,0 +1,1 @@
+006512c0	47.6	996	66	default	improved from 42.4%: Tn(name) in log args, slot read volatile only in Join arg, Tn(&token), SharedEndpoint ref for Lookup, Tick copies for lastJoin/recovery, Due() helper, oldest.lo as a separate local, +0xd0 list base on last loop; insn diff 253 -> ~135; ebx zero-reg allocation after state 6 still differs

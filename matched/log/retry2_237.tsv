@@ -1,0 +1,1 @@
+004fb030	85.2	1500	76	default	improved from 81.1%: knobs joins (Compose m[0].z, b.extent.x/y, two edge minors); product operand swaps and Compose reshapes (column locals, parens, swapped) no gain
