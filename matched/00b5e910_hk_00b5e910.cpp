@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 7.8%
+// STATUS: 8.3% (was 7.8%) x+x doublings written as 2.0f*x (x87 doubling sweep); earlier: PARTIAL 7.8%
 // FUNCTION: 00b5e910
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
@@ -37,10 +37,10 @@ void __cdecl hk_00b5e910(const float* targetPos, const float* targetQuat, float 
     float rz = cz * qw + b->comLocal.z * qw2 + dot * targetQuat[2];
     float rw = dot * qw + b->comLocal.w * qw2;
     Vec4 comWs;
-    comWs.x = targetPos[0] + rx + rx;
-    comWs.y = targetPos[1] + ry + ry;
-    comWs.z = targetPos[2] + rz + rz;
-    comWs.w = targetPos[3] + rw + rw;
+    comWs.x = targetPos[0] + (2.0f * rx);
+    comWs.y = targetPos[1] + (2.0f * ry);
+    comWs.z = targetPos[2] + (2.0f * rz);
+    comWs.w = targetPos[3] + (2.0f * rw);
     Vec4 lv;
     lv.x = (comWs.x - b->pos.x) * invDt;
     lv.y = (comWs.y - b->pos.y) * invDt;

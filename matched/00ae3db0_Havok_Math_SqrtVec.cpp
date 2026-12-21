@@ -1,4 +1,4 @@
-// STATUS: 8.7% (insn 45.7%) structure right (scale, Householder, QL tqli with 4x unrolled eps search); x87 spills, frame size (0x54 vs 0x64) and branch layout differ
+// STATUS: 11.3% (was 8.7%) x+x doublings written as 2.0f*x (x87 doubling sweep); earlier: 8.7% (insn 45.7%) structure right (scale, Householder, QL tqli with 4x unrolled eps search); x87 spills, frame size (0x54 vs 0x64) and branch layout differ
 // FLAGS: /O2 /Gy
 // Symmetric 3x3 eigen-decomposition (Householder + QL implicit), Havok hkMatrix3 helper
 #include <math.h>
@@ -80,7 +80,7 @@ hkBool diagonalizeSymmetric(hkMatrix3& m, int maxIter)
                 if (fabsf(e[mm]) < 1e-6f) break;
             }
             if (mm == l) break;
-            float g = (d[l + 1] - d[l]) / (e[l] + e[l]);
+            float g = (d[l + 1] - d[l]) / ((2.0f * e[l]));
             float r = hkSqrt(g * g + 1.0);
             if (g >= 0.0f) g = r + g;
             else g = g - r;
@@ -103,7 +103,7 @@ hkBool diagonalizeSymmetric(hkMatrix3& m, int maxIter)
                     e[i + 1] = g / c;
                 }
                 g = d[i + 1] - p;
-                float q = (d[i] - g) * s + (b + b) * c;
+                float q = (d[i] - g) * s + ((2.0f * b)) * c;
                 p = s * q;
                 d[i + 1] = p + g;
                 g = c * q - b;

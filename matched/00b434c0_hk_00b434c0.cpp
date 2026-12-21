@@ -1,4 +1,4 @@
-// STATUS: 8.4% partial hkQsTransform bone pose transform loop
+// STATUS: 9.2% (was 8.4%) x+x doublings written as 2.0f*x (x87 doubling sweep); earlier: 8.4% partial hkQsTransform bone pose transform loop
 // FLAGS: /O2 /Gy
 
 __declspec(align(16)) struct hkVector4 {
@@ -70,10 +70,10 @@ void __thiscall Pose::hk_00b434c0(hkQsTransform* pose, const hkQsTransform& worl
             t.z += qreal * cz;
             t.w += (float)dZero;
 
-            p->translation.x = inv.translation.x + (t.x + t.x);
-            p->translation.y = inv.translation.y + (t.y + t.y);
-            p->translation.z = inv.translation.z + (t.z + t.z);
-            p->translation.w = inv.translation.w + (t.w + t.w);
+            p->translation.x = inv.translation.x + ((2.0f * t.x));
+            p->translation.y = inv.translation.y + ((2.0f * t.y));
+            p->translation.z = inv.translation.z + ((2.0f * t.z));
+            p->translation.w = inv.translation.w + ((2.0f * t.w));
 
             inv.rotation.mul(p->rotation);
 

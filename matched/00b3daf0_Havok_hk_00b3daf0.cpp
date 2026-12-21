@@ -1,5 +1,6 @@
-// STATUS: 59.2% (insn 92%) hkQuaternion shortest-rotation-to-rotated-dir; only needs RTM (mov reg,imm vs lea) + cross operand order in setRotatedDir; scratch/fresh_0695_b.cpp = setCross variant insn 95%
+// STATUS: 76.3% (was 59.2%, now COMPILER: RTM as the old note said; sink/check honour it) (insn 92%) hkQuaternion shortest-rotation-to-rotated-dir; only needs RTM (mov reg,imm vs lea) + cross operand order in setRotatedDir; scratch/fresh_0695_b.cpp = setCross variant insn 95%
 // FLAGS: /O2 /Gy
+// COMPILER: RTM
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 typedef float hkReal;

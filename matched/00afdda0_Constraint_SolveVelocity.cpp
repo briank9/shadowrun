@@ -1,4 +1,5 @@
-// STATUS: 71.6%
+// STATUS: 77.7% (was 71.6) edgeB scale written 2.0f*halfB(j) (orig fadd st0,st; frame 0x54 now right), corner mask 0x70 (was 0x60, wrong), unrolled setMul4 + knobs Pad/pin; left: x87 operand order in dot3(signA)/setNeg4/final dot3
+__forceinline float Pad(float a) { float q = a; return q; }
 // FLAGS: /O2 /Gy
 // Edge contact between two boxes. Positions and directions are in box A space.
 #include <math.h>
@@ -16,7 +17,7 @@ struct __declspec(align(16)) hkVector4 {
         x = a; y = b; z = c; w = d;
     }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) {
-        for (int n = 0; n < 4; ++n) (*this)(n) = a(n) * b(n);
+        x = a.x * b.x; { float& q = y; q = a.y * b.y; } z = a.z * b.z; w = a.w * b.w;
     }
     __forceinline void setMul4(float s, const hkVector4& a) {
         x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w;
@@ -59,7 +60,7 @@ struct hkTransform {
 };
 extern const hkVector4 g_cornerSigns[8]; // 0xfea630
 __forceinline const hkVector4& corner(unsigned char feature) {
-    return *(const hkVector4*)((const char*)g_cornerSigns + ((feature >> 1) & 0x60));
+    return *(const hkVector4*)((const char*)g_cornerSigns + ((feature >> 1) & 0x70));
 }
 struct Contact {
     hkVector4 pointA, pointB, normal;
@@ -85,7 +86,7 @@ hkBool BoxCollider::EdgeContact(Contact& result) const
     hkVector4 a, b, delta, edgeB;
     a.setMul4(halfA, signA);
     b.setMul4(halfB, signB);
-    edgeB.setMul4(halfB(j) + halfB(j), bToA.col[j]);
+    edgeB.setMul4(2.0f * halfB(j), bToA.col[j]);
     bToA.transform(b);
     delta.setSub4(b, a);
 
@@ -93,7 +94,7 @@ hkBool BoxCollider::EdgeContact(Contact& result) const
     float ab = edgeA * edgeB(i);
     float bb = 4.0f * (halfB(j) * halfB(j));
     float bd = edgeB.dot3(delta);
-    float aa = edgeA * edgeA;
+    float aa = Pad(edgeA) * edgeA;
     float det = fabsf(aa * bb - (float)(ab * ab));
     float ad = delta(i) * edgeA;
     float u = ad * bb - bd * ab;

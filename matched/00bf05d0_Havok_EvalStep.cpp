@@ -1,3 +1,4 @@
+// STATUS: 11.5% (was 7.5%) x+x doublings written as 2.0f*x (x87 doubling sweep)
 // FUNCTION: 00bf05d0
 // FLAGS: /O2 /Gy
 
@@ -23,7 +24,7 @@ float __cdecl S::Eval(float a, float b) {
     float step = (m1 <= m2) ? m1 : m2;
     float nv = v + step;
     float rem = d - step;
-    if (rem + rem + lim < step) {
+    if ((2.0f * rem) + lim < step) {
         nv -= rem;
         rem += rem;
     }

@@ -2471,3 +2471,7 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   loads it late reusing eax = a J_ join (`x ? x : x`) on the argument of an EARLIER call in the function (`Check(J_(base.field_2c))`); knobs.py
   found it in one 2-second round after 63 hand variants (named locals, wrappers, volatile, struct by value, /Ox, RTM) all gave identical code.
   The named-local vcall rule (00409fb0) does NOT carry over when the args are addresses of locals or constants: cl still hoists vptr+slot (008fb780).
+- 2*x REFINEMENT (Opus x87dbl, 45 candidates): only `fld st(0); fadd st,st(1)` with x still live afterwards means `2*x`; a single-load
+  `fld [m]; fadd st(0),st` really is `x + x` (Havok add4(self), 00b44ad0, 00b3f500). Judge a `2*x` fix by `sink --rank insn`: it often lowers the
+  byte score at first (00afdda0: byte 23% while insn 81 -> 96%, frame 0x64 -> 0x54). `-a*a` appears nowhere else. For small Havok quaternion/
+  vector functions rewrite from ref/havok-5.1 first: 00b44ad0 (hkQuaternion::estimateAngleTo) 33.5% -> MATCH on the first compile.

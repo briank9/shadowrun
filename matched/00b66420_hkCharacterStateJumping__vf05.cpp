@@ -1,6 +1,6 @@
 // FUNCTION: 0x00b66420
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
-// STATUS: PARTIAL
+// STATUS: 20.3% (was 14.9%) x+x doublings written as 2.0f*x (x87 doubling sweep); earlier: PARTIAL
 
 #include <math.h>
 
@@ -37,7 +37,7 @@ void hkCharacterStateJumping::vf05(Ctx& ctx, const Info& info, Vec4& out) {
         float vz = info.m_vel.z;
         float len = (float)sqrt((float)(vx * vx + vy * vy + vz * vz));
         float h = (float)fabs(m_jumpHeight);
-        float target = (float)sqrt((float)((len + len) * h));
+        float target = (float)sqrt((float)(((2.0f * len)) * h));
         float dx = info.m_pos.x - info.m_prevPos.x;
         float dy = info.m_pos.y - info.m_prevPos.y;
         float dz = info.m_pos.z - info.m_prevPos.z;

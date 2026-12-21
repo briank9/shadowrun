@@ -1,51 +1,42 @@
-// STATUS: 33.5%
+// STATUS: MATCH hkQuaternion::estimateAngleTo, real Havok 5.1 FPU source (angleOut.add4(angleOut) = the fadd st0,st doubling)
 // FUNCTION: 00b44ad0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy
 // 00b44ad0  Havok::hk_00b44ad0
 // SIZE: 337
-
+typedef float hkReal;
+typedef float hkSimdReal;
 struct hkVector4 {
-    float x, y, z, w;
+    hkReal x, y, z, w;
+    hkReal& operator()(int i) { return (&x)[i]; }
+    const hkReal& operator()(int i) const { return (&x)[i]; }
+    hkSimdReal getSimdAt(int i) const { return (&x)[i]; }
+    void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    void setCross(const hkVector4& v1, const hkVector4& v2) {
+        const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1);
+        const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2);
+        const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0);
+        set(nx, ny, nz, 0);
+    }
+    void subMul4(hkSimdReal r, const hkVector4& a) { x -= r*a.x; y -= r*a.y; z -= r*a.z; w -= r*a.w; }
+    void addMul4(hkSimdReal r, const hkVector4& a) { x += r*a.x; y += r*a.y; z += r*a.z; w += r*a.w; }
+    void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
+    hkSimdReal dot4(const hkVector4& a) const { return x*a.x + y*a.y + z*a.z + w*a.w; }
 };
-
+namespace hkMath { inline int isNegative(hkReal r) { return r < 0 ? 1 : 0; } }
 struct hkQuaternion {
     hkVector4 m_vec;
-    void fn(const hkQuaternion& q, hkVector4& out) const;
+    const hkVector4& getImag() const { return m_vec; }
+    void estimateAngleTo(const hkQuaternion& to, hkVector4& angleOut) const;
 };
 
-void hkQuaternion::fn(const hkQuaternion& q, hkVector4& out) const {
-    float y = m_vec.z * q.m_vec.x - m_vec.x * q.m_vec.z;
-    float z = m_vec.x * q.m_vec.y - q.m_vec.x * m_vec.y;
-    out.x = m_vec.y * q.m_vec.z - m_vec.z * q.m_vec.y;
-    out.y = y;
-    out.z = z;
-    out.w = 0.0f;
-
-    float qw = q.m_vec.w;
-    out.x -= m_vec.x * qw;
-    out.y -= m_vec.y * qw;
-    out.z -= m_vec.z * qw;
-    out.w -= m_vec.w * qw;
-
-    float w = m_vec.w;
-    out.x += q.m_vec.x * w;
-    out.y += q.m_vec.y * w;
-    out.z += q.m_vec.z * w;
-    out.w += q.m_vec.w * w;
-
-    float ox = out.x + out.x;
-    out.x = ox;
-    float oy = out.y + out.y;
-    out.y = oy;
-    float oz = out.z + out.z;
-    out.z = oz;
-    float ow = out.w + out.w;
-    out.w = ow;
-
-    if (m_vec.w * q.m_vec.w + m_vec.z * q.m_vec.z + q.m_vec.y * m_vec.y + q.m_vec.x * m_vec.x < 0.0f) {
-        out.x = -ox;
-        out.y = -oy;
-        out.z = -oz;
-        out.w = -ow;
+void hkQuaternion::estimateAngleTo(const hkQuaternion& to, hkVector4& angleOut) const {
+    const hkQuaternion& from = *this;
+    angleOut.setCross(from.getImag(), to.getImag());
+    angleOut.subMul4(to.m_vec.getSimdAt(3), from.getImag());
+    angleOut.addMul4(from.m_vec.getSimdAt(3), to.getImag());
+    angleOut.add4(angleOut);
+    if (hkMath::isNegative(to.getImag().dot4(from.getImag()))) {
+        angleOut.setNeg4(angleOut);
     }
 }

@@ -1,4 +1,4 @@
-// STATUS: 9.1% improved from 6.7%: Havok /GS- flags + align(16) J/T/Q
+// STATUS: 9.8% (was 9.1%) x+x doublings written as 2.0f*x (x87 doubling sweep); earlier: 9.1% improved from 6.7%: Havok /GS- flags + align(16) J/T/Q
 // FUNCTION: 00b5f930
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 #include <math.h>
@@ -16,7 +16,7 @@ void __cdecl FUN_00b5f930(float* m, float* q) {
         if (best < c12) { p = 1; r = 2; best = c12; }
         if (best < 1.4210855e-14f) break;
         float a = m[r * 4 + p];
-        float tau = (m[r * 5] - m[p * 5]) / (a + a);
+        float tau = (m[r * 5] - m[p * 5]) / ((2.0f * a));
         float sgn = (tau > 0.0f) ? 1.0f : -1.0f;
         float t = sgn / (sqrtf(tau * tau + 1.0f) + fabsf(tau));
         float c = 1.0f / sqrtf(t * t + 1.0f);
