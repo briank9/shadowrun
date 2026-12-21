@@ -1,0 +1,2 @@
+00a67200	0.0	240	6	default	unchanged: /QIfist (int,long,short; cl14 and cl13.10) always gives fistp qword + sub esp,8; dword fistp without fldcw is hkToIntFast inline asm, out of reach like 009c7950
+00a86500	100.0	420	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	improved from 35.7%: MATCH - zero stored twice (Base ctor b4(false) + derived body b4 = false) gives xor cl,cl shared constant
