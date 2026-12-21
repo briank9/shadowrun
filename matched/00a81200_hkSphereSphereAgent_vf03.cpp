@@ -1,4 +1,4 @@
-// STATUS: 99.4% (from twin 00a81400)
+// STATUS: MATCH (twin 00a81400 body as a thiscall member: ret 0x10, this unused)
 // FLAGS: /O2 /Gy
 // hkpSphereSphereAgent static getClosestPoints-style query: timer "SphereSphere" begin/end around a sphere-sphere
 // distance test that reports one hkpCdPoint to the collector (vf 0x4).
@@ -103,8 +103,11 @@ __forceinline bool getClosestPointInl(const hkCdBody& bodyA, const hkCdBody& bod
     return false;
 }
 
+struct hkpSphereSphereAgent {
+  void getClosestPoints(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkpCollisionInput& input, hkpCdPointCollector& collector);
+};
 // FUNCTION: 00a81200
-void vf03(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkpCollisionInput& input, hkpCdPointCollector& collector)
+void hkpSphereSphereAgent::getClosestPoints(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkpCollisionInput& input, hkpCdPointCollector& collector)
 {
     // one slot shared by both timer rdtsc temps and distSquared/dist (original slot packing)
     union { unsigned lo; hkReal ds; hkReal d; } u;

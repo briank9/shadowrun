@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (99.2%)
+// STATUS: 99.6% Havok add4/sub4 for the tolerance (out.m_max.add4(r), out.m_min.sub4(r)); only the x lane of extMax add loads m_extrusion first
 // FUNCTION: 0x00a53d60
 // FLAGS: /O2 /Gy
 
@@ -25,6 +25,8 @@ __declspec(align(16)) struct hkVector4 {
         z = a.z + b.z;
         w = a.w + b.w;
     }
+    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {
         x = a.x - b.x;
         y = a.y - b.y;
@@ -74,6 +76,6 @@ void hkTriangleShape::getAabb(const hkTransform& localToWorld, float tolerance, 
     extMax.setAdd4(out.m_max, m_extrusion);
     out.m_max.setMax4(out.m_max, extMax);
 
-    out.m_min.setSub4(out.m_min, r);
-    out.m_max.setAdd4(r, out.m_max);
+    out.m_min.sub4(r);
+    out.m_max.add4(r);
 }

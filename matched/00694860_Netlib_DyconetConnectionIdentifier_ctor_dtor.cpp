@@ -1,4 +1,5 @@
-// STATUS: 88.2% log caches are `static LogSlot* volatile` (88.0 -> 88.2); left: inv in esi vs edi and log ptr edi vs esi (hoisted p, x?x:x, param order tried)
+// STATUS: 93.1% if/else instead of early return (fixes temp/a/b/c slots), m_str[0] cleared again after GenerateNonZero, LogInvite(inv) reads the flag itself (volatile read for mov al/test al) fixes esi/edi; J_(g->f1c); left: vcall/arg scratch regs eax/edx/ecx rotated, a-store scheduling
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -83,9 +84,9 @@ struct PartyMgr {
   void OnInvite(Invite* inv);
 };
 
-static __forceinline void LogInvite(bool presence, Invite* inv)
+static __forceinline void LogInvite(Invite* inv)
 {
-  if (presence) {
+  if (*(volatile bool*)&inv->viaPresence) {
     static LogSlot* volatile s_pA;
     LogSlot* p = s_pA;
     if (p == 0) {
@@ -121,18 +122,18 @@ static __forceinline void LogInvite(bool presence, Invite* inv)
 // FUNCTION: 00694860
 void PartyMgr::OnInvite(Invite* inv)
 {
-  int b, a, c;
-  LogInvite(inv->viaPresence, inv);
+  int a, b, c;
+  LogInvite(inv);
   if (state == 7 && (GetCount() > 1 || g_netMode == 7)) {
     BeginJoin(1, &inv->from, &inv->key, inv->viaPresence);
-    return;
-  }
+  } else {
   NetCfg* g = g_netCfg;
   DyconetConnectionIdentifier id;
   id.m_id.GenerateNonZero();
-  id.m_str[4] = 0;
+  id.m_str[0] = 0;
   c = 1;
   b = 1;
-  a = g->f1c;
+  a = J_(g->f1c);
   Start(&a, &b, &c, f718, Tag(1), &inv->key, &inv->from, 1, &id);
+  }
 }

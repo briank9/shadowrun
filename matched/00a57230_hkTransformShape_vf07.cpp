@@ -1,4 +1,4 @@
-// STATUS: 97.5%
+// STATUS: 99.6% verbatim Havok FPU _setTransformedInversePos (t(r,c) via hkTransform::operator()); only the 2nd timer rdtsc volatile slot differs ([esp+0x1c] vs [esp+0x14])
 // FUNCTION: 00a57230
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
 
@@ -17,6 +17,8 @@ struct hkBool {
 
 __declspec(align(16)) struct hkVector4 {
     hkReal x, y, z, w;
+    inline hkReal& operator()(int i) { return (&x)[i]; }
+    inline const hkReal& operator()(int i) const { return (&x)[i]; }
 
     void setRotatedDir(const struct hkRotation& r, const hkVector4& v);
 
@@ -36,16 +38,18 @@ struct hkRotation {
 struct hkTransform {
     hkRotation m_rotation;
     hkVector4 m_translation;
+    inline const hkReal& operator()(int r, int c) const { return (&(&m_rotation.m_col0)[c].x)[r]; }
 };
 
 __forceinline void hkVector4::_setTransformedInversePos(const hkTransform& t, const hkVector4& v) {
-    hkReal v0 = v.x - t.m_translation.x;
-    hkReal v1 = v.y - t.m_translation.y;
-    hkReal v2 = v.z - t.m_translation.z;
-    x = t.m_rotation(0, 0) * v0 + t.m_rotation(1, 0) * v1 + t.m_rotation(2, 0) * v2;
-    y = t.m_rotation(0, 1) * v0 + t.m_rotation(1, 1) * v1 + t.m_rotation(2, 1) * v2;
-    z = t.m_rotation(0, 3) * v0 + t.m_rotation(1, 3) * v1 + t.m_rotation(3, 3) * v2;
-    w = 0.0f;
+    hkReal v0 = v(0) - t(0,3);
+    hkReal v1 = v(1) - t(1,3);
+    hkReal v2 = v(2) - t(2,3);
+    hkVector4& d = *this;
+    d(0) = t(0,0)*v0 + t(1,0)*v1 + t(2,0)*v2;
+    d(1) = t(0,1)*v0 + t(1,1)*v1 + t(2,1)*v2;
+    d(2) = t(0,2)*v0 + t(1,2)*v1 + t(2,2)*v2;
+    d(3) = 0.0f;
 }
 
 struct hkpShapeRayCastInput {

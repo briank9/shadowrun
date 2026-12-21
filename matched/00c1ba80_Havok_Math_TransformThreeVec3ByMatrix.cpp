@@ -1,35 +1,98 @@
-// STATUS: 22.0% (from twin 00b3d2e0)
-// Havok hkVector4Util::rotatePoints-style (x87 build): local hkMatrix3 copy + forceinline _setRotatedDir.
+// STATUS: MATCH (hkVector4Util::setMul = inlined rotatePoints(aTb, &bTc.col0, 3, &out.col0) with vu_hdr2 shapes: hkMatrix3 copy ctor via operator=)
 // FLAGS: /O2 /Gy
+// hkVector4Util::setMul(aTb, bTc, aTcOut) = rotatePoints(aTb, &bTc.col0, 3, &out.col0) (Havok 5.1 FPU)
 typedef float hkReal;
-struct __declspec(align(16)) hkVector4 {
-  char npad0[4]; hkReal v[4];
-  hkReal& operator()(int i) { return v[i]; }
-  const hkReal& operator()(int i) const { return v[i]; }
-  inline void _setRotatedDir(const struct hkMatrix3& a, const hkVector4& b);
+struct hkMatrix3;
+struct hkTransform;
+__declspec(align(16)) struct hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  inline hkReal& operator()(int i) { return (&x)[i]; }
+  inline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void _setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v);
+  __forceinline void _setMul3(const hkMatrix3& r, const hkVector4& v);
+  __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
+  __forceinline void _setMul4xyz1(const hkTransform& t, const hkVector4& v);
 };
 struct hkMatrix3 {
   hkVector4 m_col0, m_col1, m_col2;
-  hkReal& operator()(int r, int c) { return (&m_col0)[c].v[r]; }
-  const hkReal& operator()(int r, int c) const { return (&m_col0)[c].v[r]; }
+  __forceinline hkMatrix3() {}
+  __forceinline hkMatrix3(const hkMatrix3& other) { m_col0 = other.m_col0; m_col1 = other.m_col1; m_col2 = other.m_col2; }
+  inline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
-__forceinline void hkVector4::_setRotatedDir(const hkMatrix3& a, const hkVector4& b) {
-  const hkReal b0 = b(0);
-  const hkReal b1 = b(1);
-  const hkReal b2 = b(2);
-  v[0] = a(0,0)*b0 + a(0,1)*b1 + a(0,2)*b2;
-  v[3] = a(1,3)*b0 + a(1,1)*b1 + a(1,2)*b2;
-  v[2] = a(2,0)*b0 + a(2,1)*b1 + a(2,2)*b2;
-  v[3] = 0;
+struct hkRotation : public hkMatrix3 { __forceinline hkRotation() {} };
+struct hkTransform {
+  hkRotation m_rotation;
+  hkVector4 m_translation;
+  __forceinline hkTransform() {}
+  __forceinline hkTransform(const hkTransform& t) {
+    const hkVector4 r0 = t.m_rotation.getColumn(0);
+    const hkVector4 r1 = t.m_rotation.getColumn(1);
+    const hkVector4 r2 = t.m_rotation.getColumn(2);
+    const hkVector4 r3 = t.m_rotation.getColumn(3);
+    m_rotation.getColumn(0) = r0;
+    m_rotation.getColumn(1) = r1;
+    m_rotation.getColumn(2) = r2;
+    m_translation = r3;
+  }
+  inline hkVector4& getColumn(int i) { return (&m_rotation.m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_rotation.m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+};
+__forceinline void hkVector4::_setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& t = *this;
+  t(0) = r(0,0)*v0 + r(1,0)*v1 + r(2,0)*v2;
+  t(1) = r(0,1)*v0 + r(1,1)*v1 + r(2,1)*v2;
+  t(2) = r(0,2)*v0 + r(1,2)*v1 + r(2,2)*v2;
+  t(3) = 0;
 }
-
-// FUNCTION: 00c1ba80
-void Xform_ApplyMatrixToVec4Array(const hkMatrix3& mp, const hkVector4* in, int n, hkVector4* out) {
-  hkMatrix3 m;
-  m(0,0) = mp(0,0); m(1,0) = mp(1,0); m(2,0) = mp(2,0);
-  m(0,1) = mp(0,1); m(1,1) = mp(1,1); m(2,1) = mp(2,1);
-  m(0,2) = mp(0,2); m(1,2) = mp(1,2); m(2,2) = mp(2,2);
-  int i = n - 1; do {
-    const hkVector4& s = in[i]; hkVector4& o = out[i]; o._setRotatedDir(m, s);
+__forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& t = *this;
+  t(0) = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
+  t(1) = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
+  t(2) = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
+  t(3) = 0;
+}
+__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+  d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
+  d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+  d(3) = 0;
+}
+__forceinline void hkVector4::_setMul4xyz1(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+  d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
+  d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+  d(3) = t(3,0)*v0 + t(3,1)*v1 + t(3,2)*v2 + t(3,3);
+}
+__forceinline void rotatePoints(const hkMatrix3& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut)
+{
+  hkMatrix3 unaliased = t;
+  int i = numVectors - 1;
+  do
+  {
+    vectorsOut[i]._setMul3(unaliased, vectorsIn[i]);
   } while (--i >= 0);
+}
+struct hkVector4Util {
+  static void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
+  static void mul4xyz1Points(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
+  static void rotatePoints(const hkMatrix3& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
+  static void rotateInversePoints(const hkRotation& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
+};
+// FUNCTION: 00c1ba80
+void hkVector4Util_setMul(const hkMatrix3& aTb, const hkMatrix3& bTc, hkMatrix3& aTcOut)
+{
+  rotatePoints(aTb, &bTc.getColumn(0), 3, &aTcOut.getColumn(0));
 }

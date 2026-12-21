@@ -1,4 +1,4 @@
-// STATUS: 98.5% x87 operand order differs on the normalized z component and one cross product term (both 534 bytes)
+// STATUS: 98.9% lengthSquared3 as (x*x)+(y*y)+(z*z) fixed the normalize z operand; one setCross product (last term) still loads v1 first
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;
@@ -12,7 +12,8 @@ struct __declspec(align(16)) hkVector4 {
     const hkReal& operator()(int i) const { return (&x)[i]; }
     void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
     void setZero4() { x = y = z = w = 0.0f; }
-    hkReal lengthSquared3() const { return (*this)(0) * (*this)(0) + (*this)(1) * (*this)(1) + (*this)(2) * (*this)(2); }
+    __forceinline void mul4(hkReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
+    hkReal lengthSquared3() const { return (x*x) + (y*y) + (z*z); }
     __forceinline void normalize3() {
         hkReal l2 = lengthSquared3();
         hkReal inv;

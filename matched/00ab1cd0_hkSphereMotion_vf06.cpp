@@ -1,3 +1,4 @@
+// STATUS: MATCH (plain max a>b?a:b locals; zero guard as if/else 'inv = 1/r2; else inv = 0', not a ternary)
 // FUNCTION: 0x00ab1cd0
 // FLAGS: /O2 /Gy /EHsc
 struct hkSphereMotion {
@@ -14,7 +15,7 @@ void hkSphereMotion::vf06(const float* m) {
     float r = a > b ? a : b;
     float c = m[10];
     float r2 = r > c ? r : c;
-    float inv = r2 > 0.0f ? (1.0f / r2) : 0.0f;
+    float inv; if (r2 > 0.0f) inv = 1.0f / r2; else inv = 0.0f;
     m_x = inv;
     m_y = inv;
     m_z = inv;

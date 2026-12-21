@@ -1,16 +1,17 @@
-// STATUS: 28.3% improved from 14.1% by knobs (joins in Color::Set and on required[i], ref-form stores) + unsigned format loops. Frame 0x98 vs 0x88 (slot coloring: extra slots; hole at 0x10 when Color is unaligned), callee-saved roles rotated (this edi, raster ebx in the original). Screen/main clears store c,d,s before the floats (Clear2 scored lower in bytes, higher insn).
+// STATUS: 99.0% frame, size, registers right. Open: store order in the atlas/first blocks, xorps position in the main block, cvtps2pd order. HACKS kept: dead align(16) Vec4 temp for `and esp,-16`, ref-bound stores (background copies, Clear), volatile handle entry. Notes: matched/scratch/fable3_big4/
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_heap;
+__forceinline void Heap_Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
 struct String {
     char* s;
     String(const char*); // 00467360
     ~String() {
         if (s && InterlockedDecrement((long*)(s - 4)) == 0)
-            Mem_FreeOrRelease(s - 4, g_heap);
+            Heap_Free(s - 4);
     }
 };
 
@@ -95,16 +96,20 @@ struct NodeRef {
         return 0;
     }
 };
-struct __declspec(align(16)) Color {
+struct Color {
     float r, g, b, a;
+    __forceinline Color() {}
     __forceinline void Set(unsigned argb) {
-        const float inv = 1.0f / 255.0f;
-        r = int(J_((argb >> 16) & 255)) * inv;
-        g = int((argb >> 8) & 255) * inv;
-        b = int(J_(argb & 255)) * inv;
-        a = int(J_(argb >> 24)) * inv;
+        const double inv = 1.0 / 255.0;
+        r = float(inv * (unsigned char)(argb >> 16));
+        g = float(inv * (unsigned char)(argb >> 8));
+        b = float(inv * (unsigned char)argb);
+        a = float(inv * int(argb >> 24));
     }
+    __forceinline Color(unsigned argb) { Set(argb); }
 };
+// HACK: nothing 16-aligned lives in the original frame, yet it has `and esp,-16`: a dead aligned temp
+struct __declspec(align(16)) Vec4 { float x, y, z, w; __forceinline Vec4(float f) { x = f; y = f; z = f; w = f; } };
 struct __declspec(align(16)) Target {
     int pad0;
     Surface* color;
@@ -123,8 +128,18 @@ struct __declspec(align(16)) Target {
 
     Target& operator=(const Target&);                      // 0053b840
     __forceinline void Retain() {
-        if (color) color->AddRef();
-        if (depth) depth->AddRef();
+        Surface* c = color;
+        if (c) c->AddRef();
+        Surface* d = depth;
+        if (d) d->AddRef();
+    }
+    __forceinline void Cell(int i, int size) {
+        x = (i % 8) * size;
+        y = (i / 8) * size;
+    }
+    __forceinline void CopyFrom(const Target& src) {
+        *this = src;
+        Retain();
     }
     __forceinline void Rect(int width, int height) {
         x = 0;
@@ -132,12 +147,24 @@ struct __declspec(align(16)) Target {
         w = width;
         h = height;
     }
-    __forceinline void Clear(bool c, bool d, bool s, float value) {
+    __forceinline void Clear(bool c, bool d, bool s, const Vec4& v) {
         clearColor = c;
-        { float& q = background.r; q = value; } background.g = value;
-        background.b = value; background.a = value;
+        background.r = v.x; background.g = v.y;
+        background.b = v.z; { float& q = background.a; q = v.w; }
         clearDepth = d;
         clearStencil = s;
+    }
+    __forceinline void Clear2(bool c, bool d, bool s, const Vec4& v) {
+        clearColor = c;
+        clearDepth = d;
+        { bool& q = clearStencil; q = s; }
+        background.r = v.x; background.g = v.y;
+        background.b = v.z; { float& q = background.a; q = v.w; }
+    }
+    __forceinline void SetBackground(unsigned argb) {
+        Color c;
+        c.Set(argb);
+        background = c;
     }
 };
 struct Layout {
@@ -170,13 +197,14 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
         height = g_height;
         width = g_width;
     }
-    if (raster->device->TestCooperativeLevel() != 0) return;
+    long hr = raster->device->TestCooperativeLevel();
+    if (hr != 0) return;
 
     Target& screen = targets[0];
     screen.h = height;
-    { int& q = screen.w; q = width; }
+    screen.w = width;
     screen.flag30 = true;
-    screen.Clear(true, false, false, 0.0f);
+    screen.Clear2(true, false, false, Vec4(0.0f));
 
     int color = 0, colorMS = 0, normal = 0, normalMS = 0;
     int shadow = 0, depth = 0, luminance = 0, samples = 0;
@@ -191,7 +219,7 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
     for (int n = g_samples; n > 1; --n) {
         bool ok = true;
         for (unsigned i = 0; i < 2; ++i) {
-            if (g_d3d->CheckSamples(0, 1, J_(required[i]), !fullscreen, n, 0) < 0)
+            if (g_d3d->CheckSamples(0, 1, required[i], !fullscreen, n, 0) < 0)
                 ok = false;
         }
         if (ok) {
@@ -266,14 +294,15 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
     if (g_centered) {
         float aspect = g_displayEnabled && g_is16x10 ? 1.6f : 16.0f / 9.0f;
         float ratio = float(width) / float(height);
-        if (fabsf(aspect - ratio) > 0.01f && ratio < aspect)
-            { int& q = viewH; q = int(float(width) / aspect + 0.5); }
+
+        if (!(fabsf(aspect - ratio) <= 0.01f) && aspect > ratio)
+            viewH = int(float(width) / aspect + 0.5);
     }
     SetViewportGrid(width, height, width, viewH, g_centered, g_split);
 
     Target& main = targets[1];
     TextureNode* image = CreateTexture(width, viewH, colorMS, 0);
-    main.ref = image;
+    { NodeRef& q = main.ref; q = image; }
     raster->vt->CreateColor(raster, width, viewH, colorMS, samples, &main.color, 0);
     raster->vt->CreateDepth(raster, width, viewH, depth, samples, &main.depth, 0);
     Table_SetEntryIfValid(image, 69);
@@ -281,55 +310,58 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
     main.slot = 69;
     main.h = viewH;
     main.w = width;
-    main.Clear(true, true, true, 0.0f);
+    main.Clear2(true, true, true, Vec4(0.0f));
     main.flag30 = true;
 
     bool advanced = g_rasterizer->vt->Supports(g_rasterizer, "ps_2_b") ||
                     g_rasterizer->vt->Supports(g_rasterizer, "ps_3_0");
-    Color bg;
     if ((!Connect_EnsureInitAndGet() || Connect_EnsureInitAndGet()->psOverride > 1) && advanced) {
-        Target& dst = targets[48];
-        dst.mode = 1;
+        Target* t = targets;
+        t[48].mode = 1;
         TextureNode* node = CreateTexture(width, viewH, normalMS, 0);
-        dst.ref = node;
-        raster->vt->CreateColor(raster, width, viewH, normalMS, samples, &dst.color, 0);
-        dst.depth = targets[1].depth;
-        dst.depth->AddRef();
+        { NodeRef& q = t[48].ref; q = node; }
+        raster->vt->CreateColor(raster, width, viewH, normalMS, samples, &t[48].color, 0);
+        t[48].depth = t[1].depth;
+        t[48].depth->AddRef();
         Table_SetEntryIfValid(node, 66);
-        dst.slot = 66;
-        dst.w = width;
-        dst.h = viewH;
-        { bool& q = dst.clearColor; q = true; }
-        bg.Set(0xff7f7f00);
-        dst.background = bg;
-        dst.clearDepth = false;
-        dst.clearStencil = false;
+        Color c(0xff7f7f00);
+        t[48].slot = 66;
+        t[48].w = width;
+        t[48].h = viewH;
+        t[48].clearColor = true;
+        { Color& q = t[48].background; q = c; }
+        t[48].clearDepth = false;
+        t[48].clearStencil = false;
     }
 
     int size = g_tileSize;
-    Target& tile = targets[39];
-    Attach(tile, size * 8, size, shadow);
-    raster->vt->CreateDepth(raster, size * 8, size, depth, 0, &tile.depth, 0);
-    tile.Rect(size, size);
-    tile.Clear(true, true, true, 1.0f);
-    for (int i = 1; i < 8; ++i) {
-        Target& dst = targets[39 + i];
-        dst = tile;
-        dst.Retain();
-        { int& q = dst.x; q = (i % 8) * size; }
-        { int& q = dst.y; q = (i / 8) * size; }
+    Target* t = &targets[39];
+    Attach(*t, size * 8, size, shadow);
+    raster->vt->CreateDepth(raster, size * 8, size, depth, 0, &t->depth, 0);
+    t->Rect(size, size);
+    t->Clear(true, true, true, Vec4(1.0f));
+    Target* tile = t;
+    for (unsigned i = 1; int(i) < 8; ++i) {
+        t = &targets[39 + i];
+        *t = *tile;
+        t->Retain();
+        t->x = (int(i) % 8) * size;
+        t->y = (int(i) / 8) * size;
     }
     Target& atlas = targets[47];
-    atlas = tile;
+    atlas = *tile;
     atlas.Retain();
     Table_SetEntryIfValid(atlas.ref.Get(), 65);
+    atlas.x = 0;
+    atlas.y = 0;
     atlas.slot = 65;
-    atlas.Rect(size * 8, size);
-    atlas.Clear(true, false, false, 1.0f);
+    atlas.h = size;
+    { int& q = atlas.w; q = size * 8; }
+    atlas.Clear(true, false, false, Vec4(1.0f));
     targets[58] = atlas;
     Target& copy = targets[58];
     copy.Retain();
-    { bool& q = copy.clearColor; q = false; }
+    copy.clearColor = false;
     Target& extra = targets[57];
     TextureNode* extraNode = Attach(extra, size * 8, size, shadow);
     Table_SetEntryIfValid(extraNode, 83);
@@ -343,10 +375,10 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
     for (int i = 33; i < 36; ++i) {
         Target& dst = targets[i];
         Attach(dst, size, size, color);
+        Color c(0);
         dst.flag30 = true;
         dst.clearColor = true;
-        bg.Set(0);
-        { Color& q = dst.background; q = bg; }
+        { Color& q = dst.background; q = c; }
         dst.Rect(size, size);
     }
     for (int i = 0; i < 2; ++i) {
@@ -354,11 +386,11 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
         Attach(dst, 4, 1, luminance);
         unsigned value = i ? 0xffffffff : 0xffff8000;
         g_rasterizer->vt->Fill(g_rasterizer, dst.color, value);
+        Color c(value);
         dst.flag30 = false;
         dst.clearColor = false;
         dst.flag2f = false;
-        bg.Set(value);
-        { Color& q = dst.background; q = bg; }
+        { Color& q = dst.background; q = c; }
         dst.Rect(4, 1);
     }
     for (int i = 0; i < 2; ++i) {
@@ -366,15 +398,16 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
         TextureNode* node = Attach(dst, 256, 256, colorMS);
         Table_SetEntryIfValid(node, 44 + i);
         dst.slot = 44 + i;
+        Color c(0);
         dst.clearColor = true;
-        bg.Set(0);
-        { Color& q = dst.background; q = bg; }
-        dst.h = dst.w = 256;
+        { Color& q = dst.background; q = c; }
+        dst.h = 256;
+        dst.w = 256;
     }
     if (g_rasterizer->vt->Supports(g_rasterizer, "ps_2_b") ||
         g_rasterizer->vt->Supports(g_rasterizer, "ps_3_0")) {
-        int w = width / 4;
         int h = viewH / 4;
+        int w = width / 4;
         Scale_SetInverseFactors(h, w);
         g_quarterEnabled = true;
         for (int i = 0; i < 2; ++i) {
@@ -383,25 +416,25 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
             TextureNode* node = Attach(dst, w, h, colorMS);
             Table_SetEntryIfValid(node, 42 + i);
             dst.slot = 42 + i;
+            Color c(0);
             dst.clearColor = true;
-            bg.Set(0);
-            { Color& q = dst.background; q = bg; }
+            { Color& q = dst.background; q = c; }
             dst.h = h;
             dst.w = w;
         }
     }
-    size = g_mapSize * 4;
+    size = g_mapSize;
     Target& first = targets[59];
-    Attach(first, size, size, 21);
+    Attach(first, size * 4, size * 4, 21);
     Table_SetEntryIfValid(first.ref.Get(), 88);
     first.slot = 88;
-    first.Rect(size, size);
-    first.Clear(true, false, false, 0.0f);
+    first.Rect(size * 4, size * 4);
+    first.Clear(true, false, false, Vec4(0.0f));
     Target& last = targets[60];
-    TextureNode* lastNode = Attach(last, size, size, 21);
+    TextureNode* lastNode = Attach(last, size * 4, size * 4, 21);
     Table_SetEntryIfValid(lastNode, 89);
     last.slot = 89;
-    last.Rect(size, size);
+    last.Rect(size * 4, size * 4);
     last.clearColor = false;
     last.clearDepth = false;
     last.clearStencil = false;

@@ -1,43 +1,65 @@
-// STATUS: 80.0% hkSweptTransformUtil::backStepMotionState, ported from sister 00b40600 + hkMath::max2(t, eps) inline (was 6.9%); left: x87 temp slot assignment, _setRotatedDir/lerp operand forms
+// STATUS: MATCH
 // NAME: Havok::hk_00b40240
 // SIZE: 956
 // FLAGS: /O2 /Gy
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef float hkReal;
+typedef hkReal hkSimdReal;
+typedef hkReal hkSimdRealParameter;
+typedef float hkTime;
 struct hkMatrix3;
+struct hkRotation;
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(sqrt)
+namespace hkMath {
+  __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt((double)r); }
+  __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
+  template<class T> inline T max2(T x, T y) { return x > y ? x : y; }
+}
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
   __forceinline hkReal& operator()(int i) { return (&x)[i]; }
   __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
   __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
   __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-  __forceinline void mul4(hkReal s) { x = x * s; y = y * s; z = z * s; w = w * s; }
-  __forceinline hkReal lengthSquared4() const { return x * x + y * y + z * z + w * w; }
-  template <class A, class B> __forceinline void setInterpolate4(const A& a, const B& b, hkReal t) {
+  __forceinline void mul4(hkSimdRealParameter rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
+  __forceinline hkSimdReal dot4(const hkVector4& a) const { return (x * a.x) + ( y * a.y ) + ( z * a.z ) + ( w * a.w ); }
+  __forceinline hkSimdReal lengthSquared4() const { return this->dot4(*this); }
+  __forceinline hkSimdReal lengthInverse4() const { hkReal l2 = (x*x) + (y*y) + (z*z) + (w*w); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+  __forceinline void normalize4() { this->mul4( this->lengthInverse4() ); }
+  __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkSimdRealParameter rt) {
+    hkReal t = hkReal(rt);
     hkReal s = 1.0f - t;
-    x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a.z + t * b.z; w = s * a.w + t * b.w;
+    hkVector4& d = *this;
+    d(0) = s * v0(0) + t * v1(0);
+    d(1) = s * v0(1) + t * v1(1);
+    d(2) = s * v0(2) + t * v1(2);
+    d(3) = s * v0(3) + t * v1(3);
   }
-  __forceinline void _setRotatedDir(const hkMatrix3& r, const hkVector4& v);
+  __forceinline void _setMul3(const hkMatrix3& r, const hkVector4& v);
+  __forceinline void _setRotatedDir(const hkRotation& r, const hkVector4& v);
 };
 struct hkMatrix3 {
   hkVector4 m_col0, m_col1, m_col2;
+  __forceinline hkReal& operator()(int r, int c) { return (&m_col0)[c](r); }
   __forceinline const hkReal& operator()(int r, int c) const { return (&m_col0)[c](r); }
 };
-struct hkQuaternion {
-  hkVector4 m_vec;
-};
+struct hkQuaternion { hkVector4 m_vec; };
 struct hkRotation : hkMatrix3 {
   void set(const hkQuaternion& q);                 // 0xb42520
 };
-__forceinline void hkVector4::_setRotatedDir(const hkMatrix3& r, const hkVector4& v)
+__forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v)
 {
-  const hkReal& v0 = v(0);
+  hkReal v0 = v(0);
   hkReal v1 = v(1);
   hkReal v2 = v(2);
-  x = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
-  y = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
-  z = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
-  w = 0;
+  hkVector4& t = *this;
+  t(0) = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
+  t(1) = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
+  t(2) = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
+  t(3) = 0;
 }
+__forceinline void hkVector4::_setRotatedDir(const hkRotation& r, const hkVector4& v) { _setMul3(r, v); }
 struct hkTransform {
   hkRotation m_rotation;
   hkVector4 m_translation;
@@ -46,70 +68,56 @@ struct hkTransform {
   __forceinline void setRotation(const hkQuaternion& q) { m_rotation.set(q); }
 };
 struct hkSweptTransform {
-  hkVector4 m_centerOfMass0;     // +0x00
-  hkVector4 m_centerOfMass1;     // +0x10
-  hkQuaternion m_rotation0;      // +0x20
-  hkQuaternion m_rotation1;      // +0x30
-  hkVector4 m_centerOfMassLocal; // +0x40
+  hkVector4 m_centerOfMass0;
+  hkVector4 m_centerOfMass1;
+  hkQuaternion m_rotation0;
+  hkQuaternion m_rotation1;
+  hkVector4 m_centerOfMassLocal;
 };
-extern "C" double __cdecl sqrt(double);
-#pragma intrinsic(sqrt)
-
-__forceinline void lerpRot(const hkQuaternion& q0, const hkQuaternion& q1, hkReal t, hkQuaternion& qOut)
-{
-  hkVector4 r0 = q0.m_vec;
-  hkVector4 r1 = q1.m_vec;
-  {
-    hkReal x = r0.x + r1.x;
-    hkReal y = r1.y + r0.y;
-    hkReal z = r0.z + r1.z;
-    hkReal w = r1.w + r0.w;
-    hkReal len2 = x*x + y*y + z*z + w*w;
-    hkReal inv = 0.75 - 0.125 * len2;
-    inv = inv * (1.5 - 0.5 * len2 * inv * inv);
-    volatile hkVector4& mid = qOut.m_vec;
-    mid.x = x * inv;
-    mid.y = y * inv;
-    mid.z = z * inv;
-    mid.w = w * inv;
-  }
-  if (t < 0.5f) {
-    qOut.m_vec.setInterpolate4(r0, (volatile hkVector4&)qOut.m_vec, t * 2.0f);
-  } else {
-    qOut.m_vec.setInterpolate4((volatile hkVector4&)qOut.m_vec, r1, t * 2.0f - 1.0f);
-  }
-  const hkVector4& q = qOut.m_vec;
-  hkReal l = q.x*q.x + q.y*q.y + q.z*q.z + q.w*q.w;
-  hkReal n;
-  if (l) n = 1.0f / (hkReal)sqrt(l);
-  else n = 0.0f;
-  volatile hkVector4& dst = qOut.m_vec;
-  dst.x *= n; dst.y *= n; dst.z *= n; dst.w *= n;
-}
-
 struct hkMotionState {
   hkTransform m_transform;
   hkSweptTransform m_sweptTransform;
   hkVector4 m_deltaAngle;
+  __forceinline hkTransform& getTransform() { return m_transform; }
+  __forceinline hkSweptTransform& getSweptTransform() { return m_sweptTransform; }
 };
-
-__forceinline void copyVector(hkVector4& dst, const hkVector4& src) {
-  volatile hkVector4& v = dst;
-  v.x = src.x; v.y = src.y; v.z = src.z; v.w = src.w;
+namespace hkSweptTransformUtil {
+  __forceinline void _lerp2( const hkSweptTransform& sweptTrans, hkReal t, hkQuaternion& quatOut )
+  {
+    hkVector4 rot0 = sweptTrans.m_rotation0.m_vec;
+    hkVector4 rot1 = sweptTrans.m_rotation1.m_vec;
+    {
+      quatOut.m_vec.setAdd4( rot0, rot1 );
+      hkReal len2 = quatOut.m_vec.lengthSquared4();
+      hkReal r = 0.75f - 0.125f * len2;
+      r = r * (1.5f - 0.5f * len2 * r * r);
+      quatOut.m_vec.mul4(r);
+    }
+    if ( t < 0.5f )
+      quatOut.m_vec.setInterpolate4( rot0, quatOut.m_vec, 2.0f * t);
+    else
+      quatOut.m_vec.setInterpolate4( quatOut.m_vec, rot1, 2.0f * t - 1.0f);
+    quatOut.m_vec.normalize4();
+  }
+  __forceinline void calcTransAtT1( const hkSweptTransform& sweptTrans, hkTransform& transformOut )
+  {
+    const hkQuaternion& qt = sweptTrans.m_rotation1;
+    transformOut.setRotation( qt );
+    hkVector4 centerShift;
+    centerShift._setRotatedDir( transformOut.getRotation(), sweptTrans.m_centerOfMassLocal);
+    transformOut.getTranslation().setSub4( sweptTrans.m_centerOfMass1, centerShift );
+  }
+  void backStepMotionState( hkTime time, hkMotionState& motionState );
 }
-
-template<class T> __forceinline T max2(T x, T y){ return x > y ? x : y; }
 // FUNCTION: 00b40240
-void backStepMotionState(hkReal time, hkMotionState& state) {
-  hkSweptTransform& st = state.m_sweptTransform;
-  hkReal t = max2((time - st.m_centerOfMass0.w) * st.m_centerOfMass1.w, 1.1920929e-07f);
-  lerpRot(st.m_rotation0, st.m_rotation1, t, st.m_rotation1);
-  hkReal invDt = st.m_centerOfMass1.w;
-  st.m_centerOfMass1.setInterpolate4(st.m_centerOfMass0, st.m_centerOfMass1, t);
-  st.m_centerOfMass1.w = invDt / t;
-  state.m_deltaAngle.mul4(t);
-  state.m_transform.setRotation(st.m_rotation1);
-  hkVector4 shift;
-  shift._setRotatedDir(state.m_transform.m_rotation, st.m_centerOfMassLocal);
-  state.m_transform.m_translation.setSub4(st.m_centerOfMass1, shift);
+void hkSweptTransformUtil::backStepMotionState( hkTime time, hkMotionState& motionState )
+{
+  hkSweptTransform& st = motionState.getSweptTransform();
+  hkReal t = hkMath::max2( (time - st.m_centerOfMass0(3)) * st.m_centerOfMass1(3), J_(1.1920928955078125e-7f) );
+  _lerp2( st, t, st.m_rotation1 );
+  hkReal invDt = st.m_centerOfMass1(3);
+  st.m_centerOfMass1.setInterpolate4( st.m_centerOfMass0, st.m_centerOfMass1, t );
+  st.m_centerOfMass1(3) = invDt / t;
+  motionState.m_deltaAngle.mul4( t );
+  calcTransAtT1( st, motionState.getTransform() );
 }

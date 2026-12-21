@@ -1,4 +1,4 @@
-// STATUS: 99.5%
+// STATUS: MATCH (polarity test reads b.m_rotation.m_vec.dot4(a.m_rotation.m_vec) directly, not through the hoisted const refs)
 // hkQsTransform::setInterpolate4 (Havok FPU build, x87)
 // FLAGS: /O2 /Gy
 struct hkSimdReal {
@@ -45,7 +45,7 @@ void hkQsTransform::setInterpolate4(const hkQsTransform& a, const hkQsTransform&
     m_translation.setInterpolate4(a.m_translation, b.m_translation, J_(t));
     {
         const float oneMinusT = 1.0f - t;
-        const hkSimdReal signedT = (rB.dot4(rA) < 0.0f) ? -t : t;
+        const hkSimdReal signedT = (b.m_rotation.m_vec.dot4(a.m_rotation.m_vec) < 0.0f) ? -t : t;
         hkQuaternion rot;
         rot.m_vec.setMul4(signedT, rB);
         rot.m_vec.addMul4(oneMinusT, rA);

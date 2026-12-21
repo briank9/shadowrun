@@ -2581,3 +2581,26 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
     `mov al,1` right after the first copy (`if (ok) return true;` / goto / `bool r` put it last) (00632520 88.3% -> MATCH).
   * OPEN: the original keeps two byte-identical tails APART where cl always merges (008efe30, 004cfd20, 008dc3e0) - nothing tried stopped it
     (split, inverted, result var, goto, case order, flags, RTM/1310).
+- HAVOK CLASS SHAPES (Opus havokimp, 24 MATCH incl. motion classes 00ab1c10-00ab1e20 / 00abf990-00abffc0 and hkVector4Util 00a53710 00ab4ac0
+  00afc610 00c1ba80 00be1e80 00a7a100 00a82800 00af2690): hkVector4 = x,y,z,w with a `__forceinline` memberwise operator= and NO user copy
+  ctor (implicit copy = integer moves); hkMatrix3 HAS a user copy ctor (fld/fstp copies); hkTransform copy ctor = Havok's
+  `const hkVector4 r0..r3 = getColumn(i); assign`; loops verbatim `unaliased = t; do{...}while(--i>=0)`. Several "source-form invariant"
+  STATUS notes were really wrong class shapes. Headers: matched/scratch/sib_havokimp/vu_hdr2..4.txt. FPU helpers (_setMul3,
+  _setRotatedInverseDir) must be __forceinline (plain inline gets outlined, 9%). Read w inside `set(..., m(3))`, not via a local. Hoisted
+  const refs can swap mem*mem fmul order either way (00a405e0, 00a48e90). Does NOT fit functions with hkMonitorStream timer blocks (+300 bytes).
+- HAVOK near-misses (Opus near1): hand-tuned partial -> verbatim Havok 5.1 bodies, `max2` on the raw product in ONE statement
+  (`t = max2((time - c0(3)) * c1(3), eps)`), then knobs `J_(eps)` (00b40240 80% -> MATCH; sister 00b40600). x87 cross block in the wrong
+  order next to perfect Havok code = swapped setCross args (`axis.setCross(from, rotated)`, 00b3daf0 -> MATCH). Remove forcing hacks BEFORE knobs
+  (00afdda0 77.7 -> 99.7). Zero stores z,y,x = Havok `x = y = z = w = 0` chain.
+- BIG FUNCTION 00732e60 (4.5 KB, 28.3 -> 99.0%, Fable big4):
+  * Frame too big + callee-saved roles rotated = ONE variable lives too long (a named `Target& tile` used in set-up AND the loop stole ebx; ending
+    its range: frame 0x98 -> 0x88, 9.5 -> 46.2% in one edit).
+  * 16-byte temp shared with other temps' slots = a BLOCK-scoped temp per use (`{ Color c(argb); ...; dst.background = c; }`); a function-scope
+    aggregate never shares a slot.
+  * Inlined String/refcount dtor loading the pointer base before g_heap although g_heap is pushed first = one-arg wrapper
+    `__forceinline void Heap_Free(void* p){ Mem_FreeOrRelease(p, g_heap); }` (removed a 1-byte drift that shifted 600 insns).
+  * Signed pow2 %// on a loop counter paired into one `div` = the counter is UNSIGNED, cast at use: `for (unsigned i=1; int(i)<8; ++i) (int(i)%8)...`
+    (65 -> 91%). `lea ebx,[4*eax]` vs `add ebx,ebx` twice = the local holds the UNSCALED value, each use writes `size * 4`.
+  * Pointer stored right before a loop and reloaded inside = two variables (a reused cursor + a copy taken before the loop).
+  * If knobs pins the same member at 2 sites, pin it at EVERY site (5 `{ Color& q = dst.background; q = c; }`, 91 -> 96.1%). Re-test every knob after
+    each structural fix (a stale J_ cost 3%). Tool: matched/scratch/fable3_big4/delta.py lists where the byte drift changes; fix the first one.

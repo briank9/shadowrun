@@ -1,6 +1,7 @@
-// STATUS: 77.7% (was 71.6) edgeB scale written 2.0f*halfB(j) (orig fadd st0,st; frame 0x54 now right), corner mask 0x70 (was 0x60, wrong), unrolled setMul4 + knobs Pad/pin; left: x87 operand order in dot3(signA)/setNeg4/final dot3
-__forceinline float Pad(float a) { float q = a; return q; }
+// STATUS: 99.7% casts on ab*ab and Pad(edgeA) removed + knobs J_(result.featureB.packed); left: axis zero stores z,y,x order (orig) vs x,y,z, one fld order
 // FLAGS: /O2 /Gy
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__forceinline float Pad(float a) { float q = a; return q; }
 // Edge contact between two boxes. Positions and directions are in box A space.
 #include <math.h>
 #include <float.h>
@@ -80,7 +81,7 @@ struct BoxCollider {
 hkBool BoxCollider::EdgeContact(Contact& result) const
 {
     const hkVector4& signA = corner(result.featureA.packed);
-    const hkVector4& signB = corner(result.featureB.packed);
+    const hkVector4& signB = corner(J_(result.featureB.packed));
     int i = result.featureA.bits & 15;
     int j = result.featureB.bits & 15;
     hkVector4 a, b, delta, edgeB;
@@ -94,8 +95,8 @@ hkBool BoxCollider::EdgeContact(Contact& result) const
     float ab = edgeA * edgeB(i);
     float bb = 4.0f * (halfB(j) * halfB(j));
     float bd = edgeB.dot3(delta);
-    float aa = Pad(edgeA) * edgeA;
-    float det = fabsf(aa * bb - (float)(ab * ab));
+    float aa = edgeA * edgeA;
+    float det = fabsf(aa * bb - ab * ab);
     float ad = delta(i) * edgeA;
     float u = ad * bb - bd * ab;
     if (u <= (float)(det * FLT_EPSILON) || u >= det * (1.0f - FLT_EPSILON))

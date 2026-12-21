@@ -1,4 +1,4 @@
-// STATUS: 95.6% x87 operand order only: mul4 z (fld st0;fmul [z] vs fld [z];fmul st,st1) and 5 of 6 setCross products load v2 before v1 (canonicalised)
+// STATUS: 97.2% Havok mul4 local copy (hkReal s = hkReal(rs)) + l2=(x*x)+(y*y)+(z*z) fixed mul4 z; 3 setCross products still load v2 first (all 64 operand orders identical)
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
 // hkpPointToPlaneConstraintData::setInWorldSpace(bodyA, bodyB, pivot, planeNormal)
@@ -16,13 +16,10 @@ struct __declspec(align(16)) hkVector4 {
     void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
     void setZero4() { x = y = z = w = 0.0f; }
     hkReal lengthSquared3() const { return x * x + y * y + z * z; }
-    void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    void mul4(hkReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
+    __forceinline hkReal lengthInverse3() const { hkReal l2 = (x*x) + (y*y) + (z*z); hkReal inv; if (l2 != 0.0f) inv = 1.0f / (hkReal)sqrt(l2); else inv = 0.0f; return inv; }
     __forceinline void normalize3() {
-        hkReal l2 = lengthSquared3();
-        hkReal inv;
-        if (l2 != 0.0f) inv = 1.0f / (hkReal)sqrt(l2);
-        else inv = 0.0f;
-        mul4(inv);
+        mul4(lengthInverse3());
     }
     void setCross(const hkVector4& v1, const hkVector4& v2) {
         const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);

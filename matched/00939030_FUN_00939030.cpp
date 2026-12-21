@@ -1,5 +1,6 @@
-// STATUS: 58.5% 00939a20 recipe (novtable ChangeBase/SubBase bodies, s1(id + 1) member-ctor arg, 3 Sub kinds) fixes the sub-object store order; left: xor ebx placed before the outer vptr (orig after), 0x80000000 kept in ecx (orig eax after the counter store)
+// STATUS: 82.3% Sub1 SubBase(n) body is h.a=0; g=n; h.b=0x80000000; flag=0 (counter store BETWEEN the handle words: 0x80000000 now reuses eax) + knobs pins/J_; left: xor ebx hoisted above the outer vptr/flag, [0xf8] store vs lea order
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // novtable base ctor bodies run before each vptr store; counter increment passed as member-ctor arg s1(id + 1) (00939a20 recipe)
 extern int g_195a208;
 extern "C" void* __cdecl memset(void*, int, unsigned int);
@@ -9,19 +10,19 @@ struct __declspec(novtable) ChangeBase {
   virtual void OV();
   char flag;
   int id;
-  ChangeBase() { id = g_195a208; flag = 0; }
+  ChangeBase() { id = J_(g_195a208); flag = 0; }
 };
 struct __declspec(novtable) SubBase {
   virtual void SV();
   char flag;
   char pad[0x48 - 5];
   Handle h;
-  SubBase(int n) { h.a = 0; h.b = 0x80000000; g_195a208 = n; flag = 0; }
+  SubBase(int n) { h.a = 0; g_195a208 = n; { int& q = h.b; q = 0x80000000; } flag = 0; }
   SubBase() { h.a = 0; h.b = 0x80000000; flag = 0; }
 };
 struct Sub1 : SubBase { virtual void SV(); Sub1(int n) : SubBase(n) {} };
 struct Sub2 : SubBase { virtual void SV(); Sub2() {} };
-struct Sub3 : SubBase { virtual void SV(); int extra; Sub3() { extra = 4; } };
+struct Sub3 : SubBase { virtual void SV(); int extra; Sub3() { { int& q = extra; q = 4; } } };
 struct Obj939030 : ChangeBase {
   virtual void OV();
   char pad4[4];
