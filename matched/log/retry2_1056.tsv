@@ -1,0 +1,3 @@
+00617d00	100.0	60	1	default	deleting-dtor adjustor thunk ??_EhkCollisionFilter@@WBA@ (hkCollisionFilter 5-base MI, placement new emits vtables; copied 00618050)
+00617d10	100.0	60	1	default	deleting-dtor adjustor thunk ??_EhkCollisionFilter@@WBE@ (hkCollisionFilter 5-base MI, placement new emits vtables; copied 00618050)
+00617db0	100.0	60	1	default	deleting-dtor adjustor thunk ??_EhkCollisionFilter@@WM@ (hkCollisionFilter 5-base MI, placement new emits vtables; copied 00618050)
