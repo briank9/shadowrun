@@ -1,11 +1,12 @@
-// STATUS: 72.4% improved from 48.3% (29/29 bytes; xor cl, cl vs mov a order)
-// FUNCTION: 0x0085da70
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct SubBase {
     char flag;
     char pad[0x50 - 0x11];
     unsigned a;
-    SubBase() { a = 0x80000000u; flag = 0; }
+    SubBase() { a = 0x80000000u; _ReadWriteBarrier(); flag = 0; }
 };
 struct Sub85 : SubBase {
     virtual void SV();

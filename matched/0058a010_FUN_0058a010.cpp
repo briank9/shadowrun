@@ -1,10 +1,6 @@
-// STATUS: 34.4%
-// FUNCTION: 0x0058a010
-// FLAGS: /Od /Gy
-struct L { unsigned a; unsigned b; };
-void __stdcall Havok_FUN_00589ef0(int x, L* p);
-void __stdcall FUN_0058a010(int x) {
-    L l;
-    l.a = 0;
-    Havok_FUN_00589ef0(x, &l);
-}
+// STATUS: MATCH
+// vector<T>::resize(n) { resize(n, T()); } - T has a user copy ctor and dtor, so the arg is built in place
+struct T { int a; int b; T() : a(0) {} T(const T&); ~T(); };
+struct V { void resize(unsigned n, T v); void resize(unsigned n); };
+// FUNCTION: 0058a010 ?resize@V@@QAEXI@Z
+void V::resize(unsigned n) { resize(n, T()); }

@@ -1,15 +1,22 @@
-// STATUS: 63.3% cmp [eax+4*ecx], 0 before lea vs lea before load (30/30B)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+template<class T> struct hkArray {
+    T* m_data; int m_size; int m_cap;
+    T& operator[](int i) { return m_data[i]; }
+};
 struct hkBinaryPackfileReader {
-    char pad[0x20];
-    int* m_arr;
-    int vf0C(int idx, int off);
+    void* vtbl;
+    char pad[0x1c];
+    hkArray<void*> m_sectionData;
+    void* getSectionDataByIndex(int sectionIndex, int offset);
 };
 
 // FUNCTION: 00b47500
-int hkBinaryPackfileReader::vf0C(int idx, int off)
+void* hkBinaryPackfileReader::getSectionDataByIndex(int sectionIndex, int offset)
 {
-    int* p = &m_arr[idx];
-    if (*p)
-        return *p + off;
+    if (m_sectionData[sectionIndex])
+    {
+        return static_cast<char*>(m_sectionData[sectionIndex]) + offset;
+    }
     return 0;
 }

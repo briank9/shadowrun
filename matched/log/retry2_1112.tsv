@@ -1,0 +1,2 @@
+008a3bd0	100.0	600	9	default	improved from 18.8%: MATCH; zero half of an 8-byte P temp initialised first (P p={0,0}; ... p.x=c; m=p;) gives xor ecx + in-order edx loads
+0058a010	100.0	300	6	default	improved from 34.4%: MATCH; thiscall vector::resize(n){ resize(n, T()); } with T having declared copy ctor + dtor (arg built in place, mov [esp+8],esp)
