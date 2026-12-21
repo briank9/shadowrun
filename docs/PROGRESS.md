@@ -69,7 +69,7 @@ _As of 2026-12-21 18:08 UTC (updated with every claim, renew and batch commit; a
 | who | working on now | batches finished |
 |---|---|---:|
 | briank10 | 3: retry2_950, retry2_951, retry2_952 | 4,545 |
-| Steve | 43: retry2_078, retry2_1043, retry2_1044, retry2_1045, retry2_1046, retry2_1051, retry2_143, retry2_144, retry2_145, retry2_156, retry2_157, retry2_158 ... | 119 |
+| Steve | 44: retry2_078, retry2_1043, retry2_1044, retry2_1045, retry2_1046, retry2_1051, retry2_143, retry2_144, retry2_145, retry2_156, retry2_157, retry2_158 ... | 119 |
 | Bryman360 | 97: retry2_1000, retry2_1001, retry2_1002, retry2_1003, retry2_1004, retry2_1005, retry2_1006, retry2_1007, retry2_1009, retry2_1013, retry2_1014, retry2_1015 ... | 21 |
 | FiveDollarBagel | - | 65 |
 | BumJamas2 | - | 25 |
