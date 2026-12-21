@@ -1,0 +1,1 @@
+006226b0	100.0	410	37	default	improved from 99.9%: named `const Matrix* r = &pose->root` (lea eax) + pin on inline allocateStack m_current store + named `Lock* l = &g_physics->lock; l->enter();` in the Guard ctor (stops TlsGetValue import caching in esi, MapPose args untouched)

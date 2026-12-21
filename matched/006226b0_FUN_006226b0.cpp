@@ -1,4 +1,4 @@
-// STATUS: 99.9% only diff: Pose root pointer add esi vs lea eax before the Matrix copy ctor (J_ on the 4th quaternion normalize component fixed its mulsd role)
+// STATUS: MATCH
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 
@@ -99,7 +99,7 @@ struct hkThreadMemory {
     int size = (nbytes + 16) & ~15;
     char* current = m_current;
     char* next = current + size;
-    if (next <= m_end) { m_current = next; return current; }
+    if (next <= m_end) { { char*& q = m_current; q = next; } return current; }
     return onStackOverflow(size);
   }
   void deallocateStack(void* p) {
@@ -213,7 +213,7 @@ struct Physics {
 };
 extern Physics* g_physics;
 struct Guard {
-  Guard() { g_physics->lock.enter(); }
+  Guard() { Lock* l = &g_physics->lock; l->enter(); }
   ~Guard() { (g_physics ? g_physics : g_physics)->lock.leave(); }
 };
 void MapPose(void* mapper, const hkQsTransform*, const hkQsTransform*, hkQsTransform*, int); // 00a3d7a0
@@ -248,7 +248,8 @@ void Ragdoll::update(const Matrix* source, const Vec3* velocity, const Vec3* spi
   hkVector4 linear, angular;
   ConvertVector(&linear, velocity);
   ConvertVector(&angular, spin);
-  Matrix inverse(pose->root);
+  const Matrix* r = &pose->root;
+  Matrix inverse(*r);
   inverse.invert();
   hkQsTransform rootTransform;
   ConvertTransform(&rootTransform, source);

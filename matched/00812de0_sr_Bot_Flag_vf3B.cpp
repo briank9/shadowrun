@@ -1,4 +1,4 @@
-// STATUS: 97.0% Same size. First Length() spilled as qword (orig dword at [esp+0xc]) which shifts Vec3/double stack slots; else-branch vptr load scheduling; this reg eax vs ecx.
+// STATUS: 97.8% Same size, frame slots match. Left: else-branch actor vptr load (mov edx,[esi]) not hoisted above the target stores; this reloaded into ecx instead of eax before the carrier ScaleIfActive calls.
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 struct Vec3 {
@@ -113,7 +113,7 @@ struct Actor {
     EntryRef entry;
     float ScaleIfActive(void*, float, const Vec3&);    // 0x774780
 };
-struct HandleEntry { Actor* obj; unsigned tag; };
+struct __declspec(align(8)) HandleEntry { Actor* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline Actor* Resolve(HandleEntry* p, unsigned h)
@@ -131,6 +131,12 @@ __forceinline Actor* Resolve(HandleEntry* p, unsigned h)
     return 0;
 }
 
+extern const double g_thirty;                         // 30.0 at 0xf11708
+#pragma float_control(precise, off, push)
+__forceinline bool TooFar(const Vec3& dv, Area* area) {
+    return dv.Length() - area->Extent().Length() > g_thirty;
+}
+#pragma float_control(pop)
 namespace sr {
 struct Bot_Flag {
     char pad[0x20];
@@ -184,7 +190,7 @@ float Bot_Flag::vf3B() {
         Status* status = actor->status;
         if (status->FindContaining(target, 6, blocked)) {
             if (blocked || !area) return 0;
-            if ((area->Front() - target).Length() - area->Extent().Length() > 30.0) return 0;
+            if (TooFar(area->Front() - target, area)) return 0;
         }
     }
 
