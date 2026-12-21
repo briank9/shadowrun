@@ -1,0 +1,3 @@
+00988c43	80.0	150	8	/O1 /Gy /hotpatch	improved from 26.7%: /hotpatch + --*(volatile int*)&n keeps n in memory; dec/store order still swapped
+009cd010	73.3	74	7	/O2 /Gy (1310)	unchanged: lea edi / mov ecx order before rep movsd (helpers, field types, sub-structs, 2005, flags all 73.3)
+00a50a60	100.0	136	9	default	improved from 93.3%: hkString::operator==(const char*) { return compareTo(other) == 0; } with inline compareTo + Havok hkBool (ctor body assign) gives sete cl
