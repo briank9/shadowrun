@@ -1,4 +1,4 @@
-// STATUS: 23.9% Array copy registers, inverse transform spills and manager allocation inlining differ.
+// STATUS: 24.1% slots Resize copy/n register split, inverse-root matrix swap dance through memory, frame 16 bytes too big, extraManager op new out of line in original
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 struct AllocDesc { int x; };
@@ -25,7 +25,7 @@ struct WS {
 template<typename T> struct Array {
     T* data;
     int size;
-    __forceinline void Resize(int n,int keep) {
+    __forceinline void Resize(const int& n,int keep) {
         if (n == size) return;
         if (n > 0) {
             T* copy = new (g_allocDesc) T[n];
@@ -44,7 +44,8 @@ template<typename T> struct Array {
         }
         size = n;
     }
-    __forceinline void Resize(int n) { Resize(n,n); }
+    __forceinline void Resize(const int& n) { Resize(n,n); }
+    int Count() const { return size; }
     __forceinline void Reset(int n) {
         if (n == size) return;
         if (n > 0) {
@@ -289,7 +290,7 @@ void Biped::vf8B(Context* ctx) {
     attach = At(c->attach);
     if (c->optional >= 0) optional = At(c->optional);
 
-    slots.Resize(c->slots.size);
+    slots.Resize(c->slots.Count());
     for (int i=0;i<c->slots.size;++i) {
         int k = c->slots.data[i];
         if (k >= 0) slots.data[i] = At(k);

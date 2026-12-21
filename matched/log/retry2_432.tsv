@@ -1,0 +1,1 @@
+009719f0	24.1	2700	13	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 23.9%: NodeID user operator= + const int& slot index + Resize(const int& n, int keep) + Count() temp fix slots Resize shape (copy in edi, n spilled); left: inverse-root swap dance via memory, frame +16, extraManager op new out of line (0x4014fb) vs inline second

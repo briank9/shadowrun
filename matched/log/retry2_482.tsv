@@ -1,0 +1,1 @@
+00508340	12.6	192	11	default	unchanged: column-loop Multiply raises insn 37.9->39.2% but byte 12.3%; align/plane/slot/double-literal knobs no effect; frame 0x164 vs 0x174, SSE2 operand roles and slot layout differ throughout
