@@ -1,0 +1,1 @@
+0055aef0	100.0	900	6	default	improved from 29.7%: MATCH via sister 006ee5c0 shape (Free/SetCount), if-block ResizeKeep, copy loop int k = --c; T& d = nd[k]; d = data[k];

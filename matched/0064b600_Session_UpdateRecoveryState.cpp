@@ -1,4 +1,7 @@
-// STATUS: 74.0% stack slots and register allocation differ, especially the zero kept in EBX for mode 0 and final bandwidth distribution
+// STATUS: 91.8% stack slots of the spilled locals (fast/slow/bad/count/total, clients, it/end) and two Stamp copy load orders differ
+template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
+template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // Real size 5021 bytes through the return at 0064c99c. The function table lists 4994.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
@@ -31,6 +34,7 @@ unsigned PacketSize();                                 // 0x6632f0
 unsigned DefaultPacketSize();                          // 0x663970
 void w_memset(void*, int, unsigned);
 inline const unsigned& Min(const unsigned& a, const unsigned& b) { return a < b ? a : b; }
+inline const unsigned& MinR(const unsigned& a, const unsigned& b) { return b < a ? b : a; }
 inline const unsigned& Max(const unsigned& a, const unsigned& b) { return a > b ? a : b; }
 
 struct State {
@@ -173,9 +177,9 @@ void DyconetConnection::Session_UpdateRecoveryState()
     }
     if (mode == 6) {
         unsigned source = 64000;
-        if (authority->target || authority->targetHigh != 0x80000000u)
+        if (*(unsigned __int64*)&authority->target != 0x8000000000000000ull)
             source = authority->target;
-        unsigned rate = unsigned(source * 0.85);
+        unsigned rate = unsigned(float(source) * 0.85);
         if (clients->count > 1) rate /= clients->count - 1;
         if (rate > PacketSize() * 240) rate = PacketSize() * 240;
         for (Node* it = clients->first; it != &clients->end; it = it->next) {
@@ -207,7 +211,7 @@ void DyconetConnection::Session_UpdateRecoveryState()
         if (channel->state != 2) continue;
         if (channel->mode != 0) {
             if (channel->bad) {
-                total += channel->desired;
+                PIN_(total) += channel->desired;
                 ++bad;
             } else {
                 total += channel->throughput;
@@ -240,7 +244,7 @@ void DyconetConnection::Session_UpdateRecoveryState()
             if (c->state != 2 || c->bad || c->mode == 0) continue;
             unsigned actual = c->bandwidth;
             unsigned expected = c->desired;
-            if (actual < expected * 0.8 || c->mode == 1) {
+            if (float(actual) < float(expected) * 0.8 || c->mode == 1) {
                 LogObj* p = g_mark;
                 ++c->strikes;
                 ENSURE_LOG(p, g_mark, 1, "conduit:status")
@@ -282,24 +286,24 @@ void DyconetConnection::Session_UpdateRecoveryState()
             }
             unsigned limit = target;
             if (adaptive && knownBad > 0) {
-                unsigned cap = unsigned(knownBad * 0.8);
+                unsigned cap = unsigned(float(knownBad) * 0.8);
                 if (limit > cap) limit = cap;
             }
             if (current >= limit) {
                 if (current >= target) SetRecoveryState(2, 3);
             } else {
-                unsigned step = unsigned(target * 0.2);
+                unsigned step = unsigned(float(target) * 0.2);
                 unsigned next = current + step;
                 goodSince = now;
                 if (next > limit) next = limit;
                 if (next != current) {
-                    LogObj* p = g_rapid;
+                    LogObj* p = J_(g_rapid);
                     current = next;
                     ENSURE_LOG(p, g_rapid, 0, "dyconet:bandwidth")
                     int lv = p->cfg->level;
                     if (p->level >= lv)
                         Log_FormatMessage(p, "%s: rapid growth - new current bandwidth %fkbps (grow step = %d, growth limt=%d)",
-                                          Name(), current / 1000.0, step, limit);
+                                          Name(), float(current) / 1000.0, step, limit);
                 }
             }
         }
@@ -326,7 +330,7 @@ void DyconetConnection::Session_UpdateRecoveryState()
             }
             unsigned limit = target;
             if (adaptive && knownBad > 0) {
-                unsigned cap = unsigned(knownBad * 0.85);
+                unsigned cap = unsigned(float(knownBad) * 0.85);
                 if (limit > cap) limit = cap;
             }
             unsigned maxRate = PacketSize() * 240 * regular + bad * 50000;
@@ -334,7 +338,7 @@ void DyconetConnection::Session_UpdateRecoveryState()
             if (current >= target) {
                 SetRecoveryState(3, 1);
             } else if (current < limit) {
-                unsigned next = unsigned(current * 1.05);
+                unsigned next = unsigned(float(current) * 1.05);
                 goodSince = now;
                 if (next > limit) next = limit;
                 if (next != current) {
@@ -344,14 +348,14 @@ void DyconetConnection::Session_UpdateRecoveryState()
                     int lv = p->cfg->level;
                     if (p->level >= lv)
                         Log_FormatMessage(p, "%s: slow adjustement - new current bandwidth %fkbps (growth limit = %d)",
-                                          Name(), current / 1000.0, limit);
+                                          Name(), float(current) / 1000.0, limit);
                 }
             }
         }
     }
     if (mode == 0) {
         if (congested && (lastReduction.IsDefault() || now.Elapsed(lastReduction) >= 5000)) {
-            unsigned next = unsigned(current * 0.9);
+            unsigned next = unsigned(float(current) * 0.9);
             if (next < 64000) next = 64000;
             lastReduction = now;
             if (next != current) {
@@ -360,7 +364,7 @@ void DyconetConnection::Session_UpdateRecoveryState()
                 ENSURE_LOG(p, g_backoff, 0, "dyconet:bandwidth")
                 int lv = p->cfg->level;
                 if (p->level >= lv)
-                    Log_FormatMessage(p, "%s: recovery - new current bandwidth %fkbps", Name(), current / 1000.0);
+                    Log_FormatMessage(p, "%s: recovery - new current bandwidth %fkbps", Name(), float(current) / 1000.0);
             }
         }
         if (good && now.Elapsed(goodSince) >= 3000) SetRecoveryState(2, 0);
@@ -369,9 +373,9 @@ void DyconetConnection::Session_UpdateRecoveryState()
     // Distribute the updated bandwidth, reserving extra capacity once per selected client.
     unsigned rate = current;
     unsigned step;
-    if (mode == 4) step = unsigned(current * 0.2);
-    else if (mode == 1) step = unsigned(target * 0.2);
-    else step = unsigned(target * 0.05);
+    if (mode == 4) step = unsigned(float(current) * 0.2);
+    else if (mode == 1) step = unsigned(float(target) * 0.2);
+    else step = unsigned(float(target) * 0.05);
     unsigned reserve = 0;
     unsigned extra = 0;
     bool selected[32];
@@ -386,7 +390,7 @@ void DyconetConnection::Session_UpdateRecoveryState()
                 if (!client || client->local) continue;
                 int index = slot->value;
                 if (client->conduit->state == 2 && !selected[index]) {
-                    selected[index] = true;
+                    VOL_(selected[index]) = true;
                     reserve += extra;
                 }
             }
@@ -400,7 +404,7 @@ void DyconetConnection::Session_UpdateRecoveryState()
     unsigned limited = rate;
     if (rate > 50000 && regular != 0) {
         limited = 50000;
-        rate += unsigned(double((rate - limited) * bad) / regular);
+        rate += unsigned(double(float((rate - limited) * bad)) / float(regular));
     }
     for (Node* it = clients->first; it != &clients->end; it = it->next) {
         Client* client = it->client;
@@ -409,7 +413,7 @@ void DyconetConnection::Session_UpdateRecoveryState()
         if (client->conduit->state != 2) continue;
         unsigned bandwidth = rate;
         if (selected[client->index])
-            bandwidth = Min(rate + extra, PacketSize() * 240);
+            bandwidth = MinR(PacketSize() * 240, rate + extra);
         if (c->bad) {
             if (c->mode != 4 || c->desired != bandwidth) c->InitDefaultBounds(limited, true);
         } else {

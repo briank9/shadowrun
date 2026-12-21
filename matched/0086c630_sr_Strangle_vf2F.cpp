@@ -1,4 +1,6 @@
-// STATUS: 13.7% Same 0x414 frame size. Register and slot assignments diverge before handle resolution, then the SSE2 transforms shift. | improved from 11.3% by loop counter int -> unsigned (family sweep)
+// STATUS: 14.0% this/zero/slots registers permuted (orig edi/ebx/esi), frame slot order of scalars and 0x88-0x170 locals differs, SSE2 scheduling | improved from 13.7% by signed slot loop, normals/positions copy order, knobs pins/joins
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -90,9 +92,9 @@ struct Vec3 {
 struct __declspec(align(16)) Matrix {
     float m[4][3];
     void Identity() {
-        m[0][0] = g_one;  m[0][1] = g_zero; m[0][2] = g_zero;
-        m[1][0] = g_zero; m[1][1] = g_one;  m[1][2] = g_zero;
-        m[2][0] = g_zero; m[2][1] = g_zero; m[2][2] = g_one;
+        J_(m)[0][0] = g_one;  { float& q = m[0][1]; q = g_zero; } m[0][2] = g_zero;
+        m[1][0] = g_zero; m[1][1] = g_one;  { float& q = m[1][2]; q = g_zero; }
+        { float& q = m[2][0]; q = g_zero; } m[2][1] = g_zero; m[2][2] = g_one;
         m[3][0] = g_zero; m[3][1] = g_zero; m[3][2] = g_zero;
     }
     void SetPosition(const Vec3& v) {
@@ -102,7 +104,7 @@ struct __declspec(align(16)) Matrix {
     void BuildOrthonormalFrame(const Vec3& n, int y, int x, int z);
     __forceinline Vec3 Transform(const Vec3& v) const {
         Vec3 out;
-        out.x = v.x*m[0][0] + v.y*m[1][0] + v.z*m[2][0] + m[3][0];
+        { float& q = out.x; q = v.x*m[0][0] + v.y*m[1][0] + v.z*m[2][0] + m[3][0]; }
         out.y = v.x*m[0][1] + v.y*m[1][1] + v.z*m[2][1] + m[3][1];
         out.z = v.x*m[0][2] + v.y*m[1][2] + v.z*m[2][2] + m[3][2];
         return out;
@@ -199,7 +201,7 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
     int slotIndex;
     Slot* slot = 0;
     int n = slots.size();
-    for (unsigned i = 0; i < n; ++i) {
+    for (int i = 0; i < n; ++i) {
         Slot* s = slots[i];
         if (!s) {
             slotIndex = i;
@@ -243,14 +245,14 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
     float half = r * .5f;
     const float nearZ = -.4f, farZ = -3.0f, step = .3f;
     starts[0] = Vec3(0, 0, nearZ);
-    ends[0] = Vec3(0, r, nearZ + step);
+    ends[0] = Vec3(0, J_(r), nearZ + step);
     chain[0] = false;
     starts[1] = Vec3(0, 0, nearZ);
     ends[1] = Vec3(nearX, nearX, nearZ + step);
     chain[1] = true;
     starts[2] = ends[1];
     ends[2] = Vec3(nearX, nearX - r, nearZ + 2*step);
-    chain[2] = false;
+    VOL_(chain[2]) = false;
     starts[3] = Vec3(0, 0, nearZ);
     ends[3] = Vec3(-nearX, nearX, nearZ + step);
     chain[3] = true;
@@ -309,8 +311,8 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
         offset.z = RandomRange(-spread, spread);
         offset.y = RandomRange(data->minHeight, data->maxHeight);
         if (sent < limit) {
-            Vec3 axis = normals[i];
             Vec3 pos = positions[i];
+            Vec3 axis = normals[i];
             Matrix basis;
             basis.Identity();
             basis.BuildOrthonormalFrame(axis, 1, 0, 2);
