@@ -1,0 +1,3 @@
+00618050	100.0	40	3	default	MI adjustor thunk: hkCollisionFilter 5 bases, ??_E thunk for base at +0x10
+0061a740	100.0	30	1	default	forward to table member at +8 (non-virtual Clear), sister of vf04
+0098f180	100.0	60	4	/O2 /Gy (1310)	improved from 75%: MI adjustor thunk, virtual f declared in both bases A and B, D overrides
