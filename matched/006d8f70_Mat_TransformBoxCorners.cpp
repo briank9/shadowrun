@@ -1,4 +1,5 @@
-// STATUS: 75.1% Register allocation and SSE scheduling differ in the two parent matrix products. Last 2691 bytes match.
+// STATUS: 75.5% Register allocation and SSE scheduling differ in the two parent matrix products (f56 product keeps tmp m10/m31 in regs in the original; else-branch rotation has mul dest roles swapped). Term order inside the sums has no effect; accessor form/statement order/this-vs-arg roles tried.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern const float g_zero; // 00f1b18c
 struct Vec3 {
   float x, y, z;
@@ -77,7 +78,7 @@ struct __declspec(align(16)) Matrix {
   }
   // Reading the basis by value preserves the final product instruction order.
   __forceinline void oriented(const Matrix& a, const Matrix& b, float t) {
-    m[0][0] = a.m[0][0] * b.at(0,0) + a.m[0][1] * b.at(1,0) + a.m[0][2] * b.at(2,0);
+    J_(m)[0][0] = a.m[0][0] * b.at(0,0) + a.m[0][1] * b.at(1,0) + a.m[0][2] * b.at(2,0);
     m[1][0] = a.m[1][0] * b.at(0,0) + a.m[1][1] * b.at(1,0) + a.m[1][2] * b.at(2,0);
     m[2][0] = a.m[2][0] * b.at(0,0) + a.m[2][1] * b.at(1,0) + a.m[2][2] * b.at(2,0);
     m[3][0] = t * b.at(0,0) + t * b.at(1,0) + t * b.at(2,0) + b.at(3,0);

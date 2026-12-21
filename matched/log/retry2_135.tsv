@@ -1,0 +1,1 @@
+00af0870	59.3	709	68	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	improved from 0.0%: new file, hkpMoppLongRayVirtualMachine::queryRayOnTree written from asm; structure/frame/switch/calls match, left: x87 fld-operand choices in setInterpolate4/mul4 sites, hkBool filter cmp [eax], 4476 vs 4472 B; knobs (pad/pin/join/vol), op-order, hkSimdReal, loop forms, ref decls tried

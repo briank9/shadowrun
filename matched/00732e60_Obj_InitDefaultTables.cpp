@@ -1,4 +1,5 @@
-// STATUS: 14.1% Render-target setup and D3D format checks. Frame 0x98 vs 0x88, table offsets and register allocation differ. Ours 4472 vs 4474 bytes. | improved from 13.9% by loop counter unsigned -> int (family sweep)
+// STATUS: 28.3% improved from 14.1% by knobs (joins in Color::Set and on required[i], ref-form stores) + unsigned format loops. Frame 0x98 vs 0x88 (slot coloring: extra slots; hole at 0x10 when Color is unaligned), callee-saved roles rotated (this edi, raster ebx in the original). Screen/main clears store c,d,s before the floats (Clear2 scored lower in bytes, higher insn).
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -98,10 +99,10 @@ struct __declspec(align(16)) Color {
     float r, g, b, a;
     __forceinline void Set(unsigned argb) {
         const float inv = 1.0f / 255.0f;
-        r = int((argb >> 16) & 255) * inv;
+        r = int(J_((argb >> 16) & 255)) * inv;
         g = int((argb >> 8) & 255) * inv;
-        b = int(argb & 255) * inv;
-        a = int(argb >> 24) * inv;
+        b = int(J_(argb & 255)) * inv;
+        a = int(J_(argb >> 24)) * inv;
     }
 };
 struct __declspec(align(16)) Target {
@@ -133,7 +134,7 @@ struct __declspec(align(16)) Target {
     }
     __forceinline void Clear(bool c, bool d, bool s, float value) {
         clearColor = c;
-        background.r = value; background.g = value;
+        { float& q = background.r; q = value; } background.g = value;
         background.b = value; background.a = value;
         clearDepth = d;
         clearStencil = s;
@@ -152,7 +153,7 @@ struct Layout {
     void SetViewportGrid(int, int, int, int, bool, bool);   // 007329c0
     __forceinline TextureNode* Attach(Target& dst, int width, int height, int fmt) {
         TextureNode* tex = CreateTexture(width, height, fmt, 0);
-        dst.ref = tex;
+        { NodeRef& q = dst.ref; q = tex; }
         tex->GetSurface(&dst.color);
         return tex;
     }
@@ -173,7 +174,7 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
 
     Target& screen = targets[0];
     screen.h = height;
-    screen.w = width;
+    { int& q = screen.w; q = width; }
     screen.flag30 = true;
     screen.Clear(true, false, false, 0.0f);
 
@@ -189,8 +190,8 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
     int required[] = {21, 75};
     for (int n = g_samples; n > 1; --n) {
         bool ok = true;
-        for (int i = 0; i < 2; ++i) {
-            if (g_d3d->CheckSamples(0, 1, required[i], !fullscreen, n, 0) < 0)
+        for (unsigned i = 0; i < 2; ++i) {
+            if (g_d3d->CheckSamples(0, 1, J_(required[i]), !fullscreen, n, 0) < 0)
                 ok = false;
         }
         if (ok) {
@@ -199,7 +200,7 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
         }
     }
     int type = g_referenceDevice ? 2 : 1;
-    for (int i = hdr ? 0 : 1; i < 2; ++i) {
+    for (unsigned i = hdr ? 0 : 1; i < 2; ++i) {
         if (!colorMS) {
             int fmt = colors[i];
             if (g_d3d->CheckFormat(0, type, 22, 0x80001, 3, fmt) >= 0 &&
@@ -207,14 +208,14 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
                 colorMS = fmt;
         }
     }
-    for (int i = hdr ? 0 : 1; i < 2; ++i) {
+    for (unsigned i = hdr ? 0 : 1; i < 2; ++i) {
         if (!color) {
             int fmt = colors[i];
             if (g_d3d->CheckFormat(0, type, 22, 1, 3, fmt) >= 0)
                 color = fmt;
         }
     }
-    for (int i = 0; i < 2; ++i) {
+    for (unsigned i = 0; i < 2; ++i) {
         if (!normalMS) {
             int fmt = normals[i];
             if (g_d3d->CheckFormat(0, type, 22, 0x80001, 3, fmt) >= 0 &&
@@ -222,21 +223,21 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
                 normalMS = fmt;
         }
     }
-    for (int i = 0; i < 2; ++i) {
+    for (unsigned i = 0; i < 2; ++i) {
         if (!normal) {
             int fmt = normals[i];
             if (g_d3d->CheckFormat(0, type, 22, 1, 3, fmt) >= 0)
                 normal = fmt;
         }
     }
-    for (int i = 0; i < 3; ++i) {
+    for (unsigned i = 0; i < 3; ++i) {
         if (!shadow) {
             int fmt = shadows[i];
             if (g_d3d->CheckFormat(0, type, 22, 1, 3, fmt) >= 0)
                 shadow = fmt;
         }
     }
-    for (int i = 0; i < 4; ++i) {
+    for (unsigned i = 0; i < 4; ++i) {
         if (!depth) {
             int fmt = depths[i];
             if (g_d3d->CheckFormat(0, type, 22, 2, 1, fmt) >= 0 &&
@@ -244,7 +245,7 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
                 depth = fmt;
         }
     }
-    for (int i = 0; i < 3; ++i) {
+    for (unsigned i = 0; i < 3; ++i) {
         if (!luminance) {
             int fmt = lights[i];
             if (g_d3d->CheckFormat(0, type, 22, 1, 3, fmt) >= 0)
@@ -266,7 +267,7 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
         float aspect = g_displayEnabled && g_is16x10 ? 1.6f : 16.0f / 9.0f;
         float ratio = float(width) / float(height);
         if (fabsf(aspect - ratio) > 0.01f && ratio < aspect)
-            viewH = int(float(width) / aspect + 0.5);
+            { int& q = viewH; q = int(float(width) / aspect + 0.5); }
     }
     SetViewportGrid(width, height, width, viewH, g_centered, g_split);
 
@@ -298,7 +299,7 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
         dst.slot = 66;
         dst.w = width;
         dst.h = viewH;
-        dst.clearColor = true;
+        { bool& q = dst.clearColor; q = true; }
         bg.Set(0xff7f7f00);
         dst.background = bg;
         dst.clearDepth = false;
@@ -315,8 +316,8 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
         Target& dst = targets[39 + i];
         dst = tile;
         dst.Retain();
-        dst.x = (i % 8) * size;
-        dst.y = (i / 8) * size;
+        { int& q = dst.x; q = (i % 8) * size; }
+        { int& q = dst.y; q = (i / 8) * size; }
     }
     Target& atlas = targets[47];
     atlas = tile;
@@ -328,7 +329,7 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
     targets[58] = atlas;
     Target& copy = targets[58];
     copy.Retain();
-    copy.clearColor = false;
+    { bool& q = copy.clearColor; q = false; }
     Target& extra = targets[57];
     TextureNode* extraNode = Attach(extra, size * 8, size, shadow);
     Table_SetEntryIfValid(extraNode, 83);
@@ -345,7 +346,7 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
         dst.flag30 = true;
         dst.clearColor = true;
         bg.Set(0);
-        dst.background = bg;
+        { Color& q = dst.background; q = bg; }
         dst.Rect(size, size);
     }
     for (int i = 0; i < 2; ++i) {
@@ -357,7 +358,7 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
         dst.clearColor = false;
         dst.flag2f = false;
         bg.Set(value);
-        dst.background = bg;
+        { Color& q = dst.background; q = bg; }
         dst.Rect(4, 1);
     }
     for (int i = 0; i < 2; ++i) {
@@ -367,7 +368,7 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
         dst.slot = 44 + i;
         dst.clearColor = true;
         bg.Set(0);
-        dst.background = bg;
+        { Color& q = dst.background; q = bg; }
         dst.h = dst.w = 256;
     }
     if (g_rasterizer->vt->Supports(g_rasterizer, "ps_2_b") ||
@@ -384,7 +385,7 @@ void Layout::InitDefaultTables(bool reset, int width, int height, bool fullscree
             dst.slot = 42 + i;
             dst.clearColor = true;
             bg.Set(0);
-            dst.background = bg;
+            { Color& q = dst.background; q = bg; }
             dst.h = h;
             dst.w = w;
         }
