@@ -1,23 +1,18 @@
-// STATUS: 18.9% first 30 bytes; the else branch is a jne into the next function (Table_FindEntryIndex at 0x46189e), not reproduced
+// STATUS: 18.9% scoring ceiling: Ghidra bounds this at 30 bytes (next fn 0046189e is its loop tail); first 30 bytes identical, full 159B body not comparable
 struct Table {
   char pad_0[0x1c4];
   int first;
   int end;
-  void FindEntryIndex(int* out, int value);
   void FindSlotIndex(int* out, int value);
 };
 
 // FUNCTION: 00461880
 void Table::FindSlotIndex(int* out, int value) {
-  if (value != 0) {
-    FindEntryIndex(out, value);
+  if (value == 0) {
+    out[0] = -1;
+    out[1] = -1;
     return;
   }
-  out[0] = -1;
-  out[1] = -1;
-}
-
-void Table::FindEntryIndex(int* out, int value) {
   int base = first;
   int i = 0;
   int off = 0;

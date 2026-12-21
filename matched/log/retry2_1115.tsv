@@ -1,0 +1,2 @@
+00b47500	100.0	240	3	/O2 /Gy	improved from 63.3%: MATCH; Havok source getSectionDataByIndex with inline hkArray<void*>::operator[] read twice (if (a[i]) return (char*)a[i] + off; return 0;)
+005a4030	100.0	300	3	/O2 /Gy /EHsc	improved from 80.6%: MATCH; {lo,hi} passed by value as one struct makes the int temp for fild spill into the lo slot
