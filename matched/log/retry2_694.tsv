@@ -1,0 +1,1 @@
+007c6250	89.6	5400	75	default	improved from 0.0%: full translation (shake offsets: sinf x87, Euler matrix, 3 inlined 4x3 products, static zero resets); knobs J_(c->GetTransform()) removed ebx spill; leaf-form sink on product 1

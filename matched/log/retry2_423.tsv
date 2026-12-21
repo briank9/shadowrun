@@ -1,0 +1,1 @@
+0096eca0	32.6	1500	80	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 25.6%: removed __declspec(align(8)) from the inline handle Entry (entry slot now esp+0x1c as original), then knobs.py joins/pins/volstore; spill slots, loop-2 register use and section lengths still differ

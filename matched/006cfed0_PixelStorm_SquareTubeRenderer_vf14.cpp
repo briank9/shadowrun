@@ -1,4 +1,4 @@
-// STATUS: 81.9% Both draw paths aligned. Projection scheduling and register choices differ.
+// STATUS: 87.7% improved from 81.9%: pins on m[0][0]/m[1][2] in Build + w-row term order; Projection SSE2 scheduling, spill slots and register roles still differ.
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -48,7 +48,7 @@ struct __declspec(align(16)) Mat44 {
     __forceinline void Build(float scale, const Mat43& r) {
         float zero = g_zero;
         float one = g_one;
-        m[0][0] = r.m[0][0] * scale + r.m[1][0] * zero + r.m[2][0] * zero + r.m[3][0] * zero;
+        { float& q = m[0][0]; q = r.m[0][0] * scale + r.m[1][0] * zero + r.m[2][0] * zero + r.m[3][0] * zero; }
         m[1][0] = r.m[0][0] * zero + r.m[1][0] * scale + r.m[2][0] * zero + r.m[3][0] * zero;
         m[2][0] = r.m[0][0] * zero + r.m[1][0] * zero + r.m[2][0] * scale + r.m[3][0] * zero;
         m[3][0] = r.m[0][0] * zero + r.m[1][0] * zero + r.m[2][0] * zero + r.m[3][0] * one;
@@ -57,7 +57,7 @@ struct __declspec(align(16)) Mat44 {
         m[2][1] = r.m[0][1] * zero + r.m[1][1] * zero + r.m[2][1] * scale + r.m[3][1] * zero;
         m[3][1] = r.m[0][1] * zero + r.m[1][1] * zero + r.m[2][1] * zero + r.m[3][1] * one;
         m[0][2] = r.m[0][2] * scale + r.m[1][2] * zero + r.m[2][2] * zero + r.m[3][2] * zero;
-        m[1][2] = r.m[0][2] * zero + r.m[1][2] * scale + r.m[2][2] * zero + r.m[3][2] * zero;
+        { float& q = m[1][2]; q = r.m[0][2] * zero + r.m[1][2] * scale + r.m[2][2] * zero + r.m[3][2] * zero; }
         m[2][2] = r.m[0][2] * zero + r.m[1][2] * zero + r.m[2][2] * scale + r.m[3][2] * zero;
         m[3][2] = r.m[0][2] * zero + r.m[1][2] * zero + r.m[2][2] * zero + r.m[3][2] * one;
         m[0][3] = zero; m[1][3] = zero; m[2][3] = zero; m[3][3] = one;
@@ -74,7 +74,7 @@ struct __declspec(align(16)) Mat44 {
         if (first) tz = m[3][2];
         q.z = m[0][2]*p.x + m[1][2]*p.y + m[2][2]*p.z + tz;
         if (first) tw = m[3][3];
-        q.w = p.x*m[0][3] + p.y*m[1][3] + p.z*m[2][3] + tw;
+        q.w = m[1][3]*p.y + m[2][3]*p.z + m[0][3]*p.x + tw;
         float inv = g_one / q.w;
         return Vec3(q.x * inv, q.y * inv, q.z * inv);
     }
