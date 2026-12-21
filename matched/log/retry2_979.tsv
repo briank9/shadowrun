@@ -1,0 +1,1 @@
+0042da00	99.3	420	4	default	unchanged: known dead end; 33 sink variants (RefStr dtor forms, Release helper, forceinline dtor, return local/Tn/unsigned/barrier, Tn this, noalias base call, f427b20 store pins, const IAT fn ptr) - result esi vs IAT edi swap unmoved

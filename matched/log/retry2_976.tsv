@@ -1,0 +1,1 @@
+0075a5b0	99.5	1500	18	default	improved from 99.1%: Handle slot struct widened to 8 bytes (L2{int d0; Handle value;}) fixes session/this spill slots; left: list/world spills and M slot (orig asc gap,session,value,this,list,world); ~300 sink variants (world/session in struct, decl order, inline helper, scopes, align(64) target, dummy sizes) and knobs found nothing more
