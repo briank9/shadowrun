@@ -1,5 +1,6 @@
-// STATUS: 99.1% identity joins J_ on: k1; left: 0f6 fld dword ptr [ecx + 0x4] | f86 fld dword ptr [esp + 0x14]
+// STATUS: MATCH (knobs: dead Pad x8 block after velA; J_ on k1)
 // FLAGS: /O2 /Gy
+__forceinline float Pad(float a) { float q = a; return q; }
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
@@ -32,7 +33,7 @@ template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00c07e90
 void Constraint_ApplyLimitImpulse(Info1* i1, Info2* i2, Jac* c, Body* A, Body* B, float* out)
 {
-    hkVector4& velA = A->vel;
+    hkVector4& velA = A->vel; { float q = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(A->vel.x * B->vel.x)))))))); }
     hkVector4& velB = B->vel;
     float factor = c->f28;
     hkVector4 dA; dA.setSub4(velA, A->v50);

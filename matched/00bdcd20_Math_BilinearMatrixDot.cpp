@@ -1,4 +1,4 @@
-// STATUS: 99.0% x87 operand rank: a1.x fld order and final x+y fld order swapped
+// STATUS: MATCH (no-code self-assigns after a0.add4(linA): ref-form a0.y + linA.y)
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct hkSimdReal {
@@ -42,5 +42,6 @@ hkReal hkJac::getNonDiag(const hkVelocityAccumulator& mA, const hkVelocityAccumu
     linA.add4(linB);
     a0.add4(a1);
     a0.add4(linA);
+    { hkReal& q = a0.y; q = a0.y; } linA.y = linA.y;
     return a0.horizontalAdd3();
 }

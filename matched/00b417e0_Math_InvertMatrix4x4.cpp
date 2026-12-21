@@ -1,4 +1,4 @@
-// STATUS: 98.9% only col1.x of setMul4 differs: fld st(1)/fmul [r1.x] vs fld [r1.x]/fmul st,st(2) (x87 operand rank)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;
@@ -9,7 +9,7 @@ struct __declspec(align(16)) hkVector4 {
     hkQuadReal m_quad;
     __forceinline hkReal& operator()(int i) { return reinterpret_cast<hkReal*>(&m_quad)[i]; }
     __forceinline const hkReal& operator()(int i) const { return reinterpret_cast<const hkReal*>(&m_quad)[i]; }
-    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { m_quad.x = a; m_quad.y = b; m_quad.z = c; m_quad.w = d; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { { float& q = m_quad.x; q = a; } m_quad.y = b; m_quad.z = c; m_quad.w = d; }
     __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
         const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
         const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);

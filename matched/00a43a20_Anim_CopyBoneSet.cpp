@@ -1,4 +1,4 @@
-// STATUS: 99.0% x87 operand order of the x component in translation add and scale mul (fld [edi] first in original)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
@@ -53,9 +53,9 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
 __forceinline void hkQsTransform::setMul(const hkQsTransform& a, const hkQsTransform& b)
 {
   hkVector4 rotated; rotated.setRotatedDir(a.m_rotation, b.m_translation);
-  m_translation.setAdd4x(a.m_translation, rotated);
+  { const float* pa = a.m_translation.v; const float* pr = rotated.v; m_translation.v[0] = pa[0] + rotated.v[0]; m_translation.v[1] = rotated.v[1] + a.m_translation(1); m_translation.v[2] = a.m_translation(2) + rotated.v[2]; m_translation.v[3] = a.m_translation(3) + rotated.v[3]; }
   m_rotation.setMul(a.m_rotation, b.m_rotation);
-  m_scale.setMul4x(a.m_scale, b.m_scale);
+  m_scale.setMul4p(b.m_scale, a.m_scale);
 }
 
 struct hkaSkeleton { int pad_0; short* m_parentIndices; int pad_8; int pad_c; int m_numBones; };
@@ -82,7 +82,7 @@ void hkaPose::syncModelSpace()
         const short parent = m_skeleton->m_parentIndices[i];
         const hkQsTransform& local = m_localPose[i];
         if (parent != -1) {
-          m_modelPose[i].setMul(m_modelPose[parent], local);
+          const hkQsTransform& par = m_modelPose[parent]; hkQsTransform& out = m_modelPose[i]; out.setMul(par, local);
         } else {
           hkQsTransform& d = m_modelPose[i];
           d.m_translation = local.m_translation;

@@ -1,136 +1,138 @@
+// STATUS: 19.6% (simplex solver shape right, loop/codegen differs)
+// FLAGS: /O2 /Gy
+// hkSimplexSolverSolve (Havok character proxy simplex solver)
+typedef float hkReal;
+#define HK_REAL_EPSILON 1.192092896e-07f
+struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} };
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return a.x * x + a.y * y + a.z * z; }
+    __forceinline hkReal dot4xyz1(const hkVector4& a) const { return a.x * x + a.y * y + a.z * z + w; }
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + b.x * r; y = a.y + b.y * r; z = a.z + b.z * r; w = a.w + b.w * r; }
+    __forceinline void addMul4(hkReal r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+};
+
+struct hkSurfaceConstraintInfo {
+    hkVector4 m_plane;
+    hkVector4 m_velocity;
+    char pad_20[0x20];
+};
+struct hkSurfaceConstraintInteraction {
+    hkBool m_touched;
+    hkBool m_stopped;
+    hkReal m_surfaceTime;
+    hkReal m_penaltyDistance;
+    int m_status;
+};
+struct hkSimplexSolverInput {
+    hkVector4 m_position;
+    hkVector4 m_velocity;
+    hkVector4 m_maxSurfaceVelocity;
+    hkVector4 m_upVector;
+    hkReal m_deltaTime;
+    hkReal m_minDeltaTime;
+    hkSurfaceConstraintInfo* m_constraints;
+    int m_numConstraints;
+};
+struct hkSimplexSolverOutput {
+    hkVector4 m_position;
+    hkVector4 m_velocity;
+    hkReal m_deltaTime;
+    hkSurfaceConstraintInteraction* m_planeInteractions;
+};
+struct hkSimplexSolverInfo {
+    struct SupportPlane {
+        int m_index;
+        hkSurfaceConstraintInfo* m_constraint;
+        hkSurfaceConstraintInteraction* m_interaction;
+    };
+    SupportPlane m_supportPlanes[4];
+    int m_numSupportPlanes;
+    hkReal m_currentTime;
+    const hkSimplexSolverInput* m_input;
+    hkSimplexSolverOutput* m_output;
+};
+
+void examineActiveConstraints(hkSimplexSolverInfo& info);   // 0xc1e5e0
+
 // FUNCTION: 00c1ea40
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+void Solver_ResolveConstraintRows(const hkSimplexSolverInput& input, hkSimplexSolverOutput& output)
+{
+    hkSimplexSolverInfo info;
+    info.m_currentTime = 0.0f;
+    hkReal remainingTime = input.m_deltaTime;
+    info.m_numSupportPlanes = 0;
+    info.m_input = &input;
+    info.m_output = &output;
 
-extern const float g_eps_f30dc4;
-extern const double g_d_f1d258;
-extern const double g_d_fc9b90;
+    output.m_velocity = input.m_velocity;
+    output.m_position = input.m_position;
 
-struct HkPlane {
-    float nx, ny, nz, dist;
-    float vx, vy, vz, vw;
-    float pad[8]; // total 0x40 bytes
-};
-
-struct HkRowState {
-    unsigned char active;
-    unsigned char b1;
-    unsigned char pad[2];
-    float f4;
-    float f8;
-    int fc;
-};
-
-struct HkSolverIn {
-    float p[4];         // +0x00
-    float v[4];         // +0x10
-    float pad20[8];     // +0x20
-    float m_maxT;       // +0x40
-    float m_limitT;     // +0x44
-    HkPlane* m_planes;  // +0x48
-    int m_numPlanes;    // +0x4c
-};
-
-struct HkSolverOut {
-    float p[4];         // +0x00
-    float v[4];         // +0x10
-    float m_t;          // +0x20
-    HkRowState* m_rows; // +0x24
-};
-
-struct HkActive {
-    int idx;
-    HkPlane* plane;
-    HkRowState* state;
-};
-
-extern "C" void __cdecl hk_00c1e5e0(HkActive* active);
-
-extern "C" void __cdecl Solver_ResolveConstraintRows(HkSolverIn* in, HkSolverOut* out) {
-    float t = 0.0f;
-    float rem = in->m_maxT;
-    int numActive = 0;
-
-    out->v[0] = in->v[0];
-    out->v[1] = in->v[1];
-    out->v[2] = in->v[2];
-    out->v[3] = in->v[3];
-    out->p[0] = in->p[0];
-    out->p[1] = in->p[1];
-    out->p[2] = in->p[2];
-    out->p[3] = in->p[3];
-
-    for (int i = 0; i < in->m_numPlanes; ++i) {
-        HkRowState* r = &out->m_rows[i];
-        r->f4 = 0.0f;
-        r->f8 = 0.0f;
-        r->b1 = 0;
-        r->active = 0;
-        r->fc = 0;
+    {
+        for (int i = 0; i < input.m_numConstraints; i++) {
+            hkSurfaceConstraintInteraction& pi = output.m_planeInteractions[i];
+            pi.m_surfaceTime = 0.0f;
+            pi.m_penaltyDistance = 0.0f;
+            pi.m_stopped = false;
+            pi.m_touched = false;
+            pi.m_status = 0;
+        }
     }
 
-    HkActive active[3];
+    while (remainingTime >= 0.0f) {
+        int hitIndex = -1;
+        hkReal minDeltaTime = remainingTime;
+        {
+            for (int i = 0; i < input.m_numConstraints; i++) {
+                if (info.m_numSupportPlanes >= 1 && info.m_supportPlanes[0].m_index == i) continue;
+                if (info.m_numSupportPlanes >= 2 && info.m_supportPlanes[1].m_index == i) continue;
+                if (info.m_numSupportPlanes >= 3 && info.m_supportPlanes[2].m_index == i) continue;
+                if (output.m_planeInteractions[i].m_status != 0) continue;
 
-    while (rem >= 0.0f) {
-        int bestIdx = -1;
-        float bestDt = rem;
+                const hkSurfaceConstraintInfo& constraint = input.m_constraints[i];
 
-        for (int i = 0; i < in->m_numPlanes; ++i) {
-            if (numActive >= 1 && active[0].idx == i) continue;
-            if (numActive >= 2 && active[1].idx == i) continue;
-            if (numActive >= 3 && active[2].idx == i) continue;
-            if (out->m_rows[i].fc != 0) continue;
+                hkVector4 relativeVel; relativeVel.setSub4(output.m_velocity, constraint.m_velocity);
+                hkReal relVel = -constraint.m_plane.dot3(relativeVel);
+                if (relVel <= 0.0f) continue;
 
-            HkPlane* pl = &in->m_planes[i];
-            float dx = out->v[0] - pl->vx;
-            float dy = out->v[1] - pl->vy;
-            float dz = out->v[2] - pl->vz;
-            float denom = -(pl->ny * dy + pl->nx * dx + pl->nz * dz);
-            if (denom >= 0.0f) continue;
+                hkVector4 newPos; newPos.setAddMul4(output.m_position, constraint.m_velocity, -info.m_currentTime);
+                hkReal dist = constraint.m_plane.dot4xyz1(newPos);
+                if (dist <= HK_REAL_EPSILON) dist = 0.0f;
+                dist += info.m_output->m_planeInteractions[i].m_penaltyDistance;
 
-            float negT = -t;
-            float px = out->p[0] + negT * pl->vx;
-            float py = out->p[1] + negT * pl->vy;
-            float pz = out->p[2] + negT * pl->vz;
-            float dist = pl->nx * px + pl->ny * py + pl->nz * pz + pl->dist;
-            if (dist <= g_eps_f30dc4) {
-                dist = 0.0f;
-            }
-            dist = out->m_rows[i].f8 + dist;
-            if (dist < denom * bestDt) {
-                bestDt = dist / denom;
-                bestIdx = i;
+                if (dist < relVel * minDeltaTime) {
+                    minDeltaTime = dist / relVel;
+                    hitIndex = i;
+                }
             }
         }
 
-        if (bestDt > (float)g_d_f1d258) {
-            t += bestDt;
-            rem -= bestDt;
-            out->p[0] += out->v[0] * bestDt;
-            out->p[1] += out->v[1] * bestDt;
-            out->p[2] += out->v[2] * bestDt;
-            out->p[3] += out->v[3] * bestDt;
-            for (int i = 0; i < numActive; ++i) {
-                active[i].state->f4 += bestDt;
-                active[i].state->active = 1;
+        if (minDeltaTime > 0.0001f) {
+            info.m_currentTime += minDeltaTime;
+            remainingTime -= minDeltaTime;
+            output.m_position.addMul4(minDeltaTime, output.m_velocity);
+            for (int i = 0; i < info.m_numSupportPlanes; i++) {
+                info.m_supportPlanes[i].m_interaction->m_surfaceTime += minDeltaTime;
+                info.m_supportPlanes[i].m_interaction->m_touched = true;
             }
-            out->m_t = t;
-            if (in->m_limitT < t) {
-                return;
-            }
+            output.m_deltaTime = info.m_currentTime;
+            if (info.m_currentTime > info.m_input->m_minDeltaTime) return;
         }
 
-        if (bestIdx < 0) {
-            out->m_t = in->m_maxT;
+        if (hitIndex < 0) {
+            output.m_deltaTime = input.m_deltaTime;
             return;
         }
 
-        HkActive* a = &active[numActive++];
-        a->plane = &in->m_planes[bestIdx];
-        HkRowState* s = &out->m_rows[bestIdx];
-        a->state = s;
-        float eps = s->f8 + (float)g_d_fc9b90;
-        s->f8 = eps + eps;
-        a->idx = bestIdx;
-        hk_00c1e5e0(active);
+        hkSimplexSolverInfo::SupportPlane& supportPlane = info.m_supportPlanes[info.m_numSupportPlanes++];
+        supportPlane.m_constraint = &input.m_constraints[hitIndex];
+        hkSurfaceConstraintInteraction& interaction = output.m_planeInteractions[hitIndex];
+        supportPlane.m_interaction = &interaction;
+        interaction.m_penaltyDistance = (interaction.m_penaltyDistance + HK_REAL_EPSILON) * 2.0f;
+        supportPlane.m_index = hitIndex;
+
+        examineActiveConstraints(info);
     }
 }

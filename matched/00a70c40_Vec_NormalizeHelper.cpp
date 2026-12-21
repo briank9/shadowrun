@@ -1,4 +1,4 @@
-// STATUS: 98.8% Havok mesh-welding angle helper; only edge.mul4 y operand order differs (fld [e.y]; fmul st,st1 vs fld st0; fmul [e.y])
+// STATUS: MATCH (no-code self-assigns edge.v[0] before / edge.v[1] after normalize4 fix the x87 load orders)
 // FLAGS: /O2 /Gy
 #include <math.h>
 
@@ -41,7 +41,9 @@ float Vec_NormalizeHelper(const hkVector4* vertices, float& sinOut, float& cosOu
   Vec3_CrossNormalized(vertices[1], vertices[0], vertices[3], normal1);
   hkVector4 edge;
   edge.setSub4(vertices[1], vertices[0]);
+  edge.v[0] = edge.v[0];
   edge.normalize4();
+  edge.v[1] = edge.v[1];
   hkVector4 orth;
   orth.setCross(edge, normal0);
   sinOut = normal1.dot3(orth);

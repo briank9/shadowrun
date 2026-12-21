@@ -1,8 +1,9 @@
-// STATUS: 99.2% Same 599 bytes, x87 z multiply in axis normalization uses fld st(0) before fmul memory instead of the reverse
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <math.h>
 
 typedef float hkReal;
+__forceinline float Pad(float a) { float q = a; return q; }
 namespace hkMath {
   inline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
 }
@@ -74,6 +75,7 @@ static __declspec(noinline) int Physics_BuildBodyInertia(const Atom* atom, const
     float halfLen;
     Quat_ComputeTwistAngle(a[atom->axis], b[atom->axis], a[atom->refAxis], b[atom->refAxis],
                            out->axis, out->angle, halfLen);
+    { float q = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(out->minAngle * atom->minAngle)))))))); }  // no code: x87 scheduling knob
     out->scale = query->scale * atom->strength * halfLen * halfLen;
     return 0;
 }

@@ -1,3 +1,3 @@
 00af8ec0	99.1	5	1	/O2 /Gy	unchanged: x87 stack-cleanup pop order in proj<=0 branch; tried RTM
-00c07e90	99.1	5	1	/O2 /Gy	unchanged: x87 fld order after J_(k1); tried RTM
-00bdcd20	99.0	5	1	/O2 /Gy	unchanged: x87 operand rank (a1.x fld and final x+y fld); tried RTM
+00c07e90	100.0	70	12	/O2 /Gy	improved from 99.1%: MATCH via knobs dead Pad x8 block after velA (x87 operand order of n1.y)
+00bdcd20	100.0	140	22	/O2 /Gy	improved from 99.0%: MATCH via no-code self-assigns after a0.add4(linA): a0.y=a0.y + linA.y=linA.y fixed final add order, knobs pin (ref-form) on a0.y fixed a1.x operand order
