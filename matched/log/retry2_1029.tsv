@@ -1,0 +1,1 @@
+00648620	95.2	2700	66	default	improved from 85.5%: operator=(unsigned) returning a by-value copy fixes the 4 temp store orders; Candidate& s + List* locals + conn read into a local + PIN_ on s.count fix the scan loop; no bit local fixes best-loop regs; left: lea esi/lea edx placed after stores

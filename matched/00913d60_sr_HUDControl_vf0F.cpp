@@ -1,4 +1,4 @@
-// STATUS: 99.9% 3084 bytes including both jump tables. Origin X add and conversion use different SSE registers.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -177,10 +177,10 @@ void HUDControl::vf0F()
         case 3:
             return;
         }
-        offset.x *= factor.x;
+        { float& ox = offset.x; ox *= factor.x; }
         offset.y *= factor.y;
         Vec2 pos;
-        pos.x = offset.x + origin.x;
+        pos.x = origin.x + offset.x;
         pos.y = origin.y + offset.y;
         for (unsigned i = 0; i < e.sprites.size(); ++i)
             e.sprites[i]->Draw(pos, factor, game, 1, 1, g_negOne);

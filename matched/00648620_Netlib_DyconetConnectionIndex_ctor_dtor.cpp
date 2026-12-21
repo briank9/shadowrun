@@ -1,4 +1,5 @@
-// STATUS: 85.5%
+// STATUS: 95.2% only two lea placements left: lea esi (loop IV) and lea edx (&key) come after the zero/key stores instead of before
+template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -58,6 +59,7 @@ struct DyconetConnectionIndex : Id, Name {
     virtual void Format();
     DyconetConnectionIndex();                            // 0x4d4030
     DyconetConnectionIndex(unsigned i) : Id(i) {}
+    DyconetConnectionIndex operator=(unsigned v) { value = v; DyconetConnectionIndex r(v); text[0] = 0; return r; }
     void operator=(const DyconetConnectionIndex& other) {
         const Id* src = &other;
         value = src->value;
@@ -137,13 +139,18 @@ void DyconetConnection::UpdateVoiceRoutes()
     unsigned i;
     for (i = 0; i < 32; ++i) {
         DyconetConnectionIndex key(i);
-        if (manager->clients->Contains(key)) {
-            Client* c = manager->clients->Find(key);
-            sorted[i].index = i;
-            clients[numClients++].index = i;
+        List* l = manager->clients;
+        if (l->Contains(key)) {
+            List* l2 = manager->clients;
+            Client* c = l2->Find(key);
+            Candidate& s = sorted[i];
             clients[numClients].client = c;
-            sorted[i].mask = c->connectivity & ~(1u << i);
-            sorted[i].count = PopCount(sorted[i].mask);
+            s.index = i;
+            clients[numClients].index = i;
+            unsigned cv = c->connectivity;
+            numClients++;
+            s.mask = cv & ~(1u << i);
+            PIN_(s.count) = PopCount(s.mask);
         }
     }
     qsort(sorted, 32, sizeof(Candidate), CompareCount);
@@ -167,7 +174,7 @@ void DyconetConnection::UpdateVoiceRoutes()
             for (i = 0; mask && i < 32; mask >>= 1, ++i) {
                 if ((mask & 1) && routes[i].value == InvalidIndex) {
                     ++load[relay];
-                    routes[i] = DyconetConnectionIndex(relay);
+                    routes[i] = relay;
                 }
             }
         }
@@ -175,7 +182,7 @@ void DyconetConnection::UpdateVoiceRoutes()
     for (int k = 0; k < numClients; ++k) {
         unsigned id = clients[k].index;
         if (routes[id].value == InvalidIndex)
-            routes[id] = DyconetConnectionIndex(id);
+            routes[id] = id;
     }
     authority->SetDestinations(routes);
     for (unsigned src = 0; src < numClients; ++src) {
@@ -189,21 +196,20 @@ void DyconetConnection::UpdateVoiceRoutes()
             if (dst == src)
                 continue;
             unsigned id = clients[dst].index;
-            unsigned bit = 1u << id;
-            if (mask & bit) {
-                routes[id] = DyconetConnectionIndex(id);
+            if (mask & (1u << id)) {
+                routes[id] = id;
                 continue;
             }
             unsigned best = 32, bestLoad = 0;
             for (unsigned p = 0; 32 > p; ++p) {
                 unsigned r = sorted[p].index;
-                if (r != server && (sorted[p].mask & bit) && (best == 32 || load[r] < bestLoad)) {
+                if (r != server && (sorted[p].mask & (1u << id)) && (best == 32 || load[r] < bestLoad)) {
                     bestLoad = load[r];
                     best = r;
                 }
             }
             if (best != 32) {
-                routes[id] = DyconetConnectionIndex(best);
+                routes[id] = best;
                 ++load[best];
                 LAZYLOG(log, g_relayLog)
                 if (log->level >= log->cfg->level) {

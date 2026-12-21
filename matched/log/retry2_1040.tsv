@@ -1,0 +1,1 @@
+00913d60	100.0	900	5	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.9%: ref-form x scale { float& ox = offset.x; ox *= factor.x; } + pos.x = origin.x + offset.x (sink 96 leaf/order combos)
