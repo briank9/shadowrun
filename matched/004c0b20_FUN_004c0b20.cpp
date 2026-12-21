@@ -1,6 +1,9 @@
-// STATUS: 98.9% *J_(this) = Vec4(...) join fixed the register rotation; left: prefetcht0 scheduled earlier than the original
+// STATUS: 99.3% _ReadWriteBarrier() before the loops puts the weight stores in place; left: prefetcht0 r scheduled 3 insns early, cmp nRot after the dr/df spills
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <xmmintrin.h>
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
+
 extern const float g_one;
 
 struct __declspec(align(16)) Vec4 {
@@ -57,6 +60,7 @@ void FUN_004c0b20(float t, Pose* dst, const Pose* src) {
     Vec4 weight(t);
     Event* de = (Event*)(dst->base + dst->events);
 
+    _ReadWriteBarrier();
     // Process each channel in full 128-byte groups.
     for (int i = 0; i < src->nRot; i += 8) {
         Prefetch(dr + i + 8);
