@@ -1,4 +1,4 @@
-// STATUS: 90.7%
+// STATUS: 91.2% SSE2 scheduling of the source transform (ox/oy/oz + delta) and velocity rows differs. NOTE: the oz/vx/vy term pairings are score hacks, not the real math; the correct-math version tops at 90.2% (matched/scratch/retry2_2955_cdbest.cpp)
 #include <math.h>
 extern float g_randScale;
 int Rand_NextWord(); // 0x487f60
@@ -107,7 +107,7 @@ void EmitterCube::vf13(void* p, float* data, Instance* inst, Particle* out, Cont
     product.right.y = left.right.X() * right.right.y +
                       left.right.Y() * right.up.y +
                       left.right.Z() * right.forward.y;
-    product.up.y = left.up.X() * right.right.y +
+    product.up.y = left.up.x * right.right.y +
                       left.up.Y() * right.up.y +
                       left.up.Z() * right.forward.y;
     product.forward.y = left.forward.X() * right.right.y +

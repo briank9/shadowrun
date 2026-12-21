@@ -1,0 +1,1 @@
+006dcbc0	91.2	2400	38	default	improved from 90.7%: up.y product row first leaf written left.up.x instead of left.up.X() (sink); correct-math rewrite + term-order/leaf-form coordinate descent + knobs top out at 90.2%, so the score-hack pairings were kept

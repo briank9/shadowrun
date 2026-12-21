@@ -1,0 +1,1 @@
+0056ba30	96.4	540	38	default	improved from 90.3%: accumulator forms (double d = b*t; d += a*s) fix product load order in v110/v118/v128/v148; left mulsd role/load-hoist diffs in v04.x v84.x v94.x vb4.x vd8.x vf0.x ve0.x v118.x; knobs pad/vol singles and helper-shape variants gave no gain

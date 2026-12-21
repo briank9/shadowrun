@@ -1,0 +1,1 @@
+007066b0	96.6	1136	62	default	improved from 87.7%: Entry __declspec(align(8)) + unaligned Vec3 p fixed the low frame; FB slot struct {Color c; pad[3]; selected; e2; e3} + SetMul into it fixed frame size; one-read handle copy for textures[index]; knobs dead Pad + volatile map param; left: Compute sret temp order, textures handle regs, channels 0xe4 vs 0xe8
