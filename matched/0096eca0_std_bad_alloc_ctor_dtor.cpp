@@ -1,4 +1,6 @@
-// STATUS: 25.6% Pose update with channel allocation and state events. Matrix spills, node loop and stack slots differ
+// STATUS: 32.6% Entry without align(8) puts the handle entry at esp+0x1c like the original; knobs joins/pins/vol. Spill slots A/B (orig 0x14/0x18), node loop 2 (+0x10 bytes: orig keeps i in ecx, n in edi) and later section lengths differ
+template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 #include <math.h>
@@ -45,7 +47,7 @@ template<class T> struct Handle {
         volatile Entry* p = &g_HandleTable[value & 0xffff];
         void* obj = p->obj;
         unsigned t = p->tag;
-        __declspec(align(8)) volatile Entry e;
+        volatile Entry e;
         e.obj = obj;
         unsigned id = value;
         e.tag = t;
@@ -100,7 +102,7 @@ Quat& Quat::NormalizeInline(float tol)
     float zero = g_zero, one = g_one;
     if (AbsF(len - zero) <= tol) {
         w = one;
-        x = zero;
+        x = J_(zero);
         z = zero;
         y = zero;
         return *this;
@@ -131,7 +133,7 @@ struct Matrix {
         m[3] = (xy - wz) * two;
         m[6] = (wy + zx) * two;
         m[1] = (wz + xy) * two;
-        m[4] = ww - xx + yy - zz;
+        m[4] = J_(ww - xx + yy - zz);
         m[7] = (yz - wx) * two;
         m[2] = (zx - wy) * two;
         m[5] = (wx + yz) * two;
@@ -141,7 +143,7 @@ struct Matrix {
     Matrix(const Matrix&);
     void SetRotation(const Quat&);
     __forceinline Matrix& operator=(const Matrix& src) {
-        m[0] = src.m[0]; m[1] = src.m[1]; m[2] = src.m[2]; m[3] = src.m[3]; m[4] = src.m[4]; m[5] = src.m[5]; m[6] = src.m[6]; m[7] = src.m[7]; m[8] = src.m[8];
+        m[0] = src.m[0]; m[1] = src.m[1]; m[2] = src.m[2]; { float& q = m[3]; q = src.m[3]; } m[4] = src.m[4]; m[5] = src.m[5]; { float& q = m[6]; q = src.m[6]; } m[7] = src.m[7]; m[8] = src.m[8];
         position = src.position;
         return *this;
     }
@@ -289,13 +291,13 @@ void Actor::ApplyPose(Frame* frame) {
     Quat* rotationsIn = (Quat*)(frame->data + frame->rotation);
     Vec4* offsets = (Vec4*)(frame->data + frame->delta);
     float* weights = (float*)(frame->data + frame->weights);
-    Pose* output = pose.Resolve();
+    Pose* output = J_(pose.Resolve());
     for (int i = r->first; i < boneCount; ++i) {
         if (i == r->skip1 || i == r->skip2 || i == r->skip3 || i == r->skip4 ||
             i == r->skip5 || i == r->skip6 || i == r->skip7 || i == r->skip8) continue;
         __declspec(align(16)) Vec3 pos(positions[i].xyz);
         if (i == r->first) {
-            float k = r->scale;
+            float k = J_(r->scale);
             pos.x = k * pos.x; pos.y = k * pos.y; pos.z = k * pos.z;
         }
         __declspec(align(16)) Quat q(rotationsIn[i]);
@@ -358,9 +360,9 @@ void Actor::ApplyPose(Frame* frame) {
         if (translate && !blocked && r->move != -1 && r->root != -1) {
             moving = true;
             move = Vec3(offsets[r->move].xyz);
-            float height = Vec3(positions[r->root].xyz).y;
+            float height = J_(Vec3(positions[r->root].xyz).y);
             if (r->vertical != -1 && r->extra != -1) {
-                move.y = Vec3(offsets[r->vertical].xyz).y;
+                VOL_(move.y) = Vec3(offsets[r->vertical].xyz).y;
                 Matrix m(output->entries[pivot]);
                 m.position = Vec3(0.f, height, 0.f);
                 output->Set(pivot, m);
