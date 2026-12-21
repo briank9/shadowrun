@@ -2505,3 +2505,8 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   can be right except a field offset (00453a70/00453cd0: +0x8 not +0x128 -> MATCH). Second sign mask in byte regs needs its OWN 16-bit local for
   the masked value (00afe730 -> MATCH). Volatile log cache also fixed 007c95c0 (-> MATCH), 00695a60 (frame), but overshoots when only some
   expansions are unmerged (008d1820).
+- Havok knobsib refinements: permuting params changes mem*mem fmul order ONLY for an outlined (static/noinline) function - never for a
+  forceinline helper (144 orders identical, 00c1ee80) or stack-local operands (00b0c840). A clean real-source rewrite that starts >10 points
+  LOWER than the hand-tuned file is the wrong source, not a knob problem (00b0c840 needs the if/else `inv = 0.0f` zero branch, not Havok's
+  ternary). Angular update with no temp vector = vector*vector `addMul4(m_inertiaAndMassInv, crossWs)` (setMul4+add4 is 32 bytes longer,
+  00ab1e70). Knob kinds pad and vol gave 0 gains on 4 Havok functions; join/pin only partial.
