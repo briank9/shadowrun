@@ -1,0 +1,1 @@
+00b2eb10	36.8	1500	36	/O2 /Gy	improved from 0.0%: NOFILE written from asm (sret hkBool, 3 phases: edge-triangle planes + coplanar pair Topo/Plane_BuildFromTriangle checks + 6-plane degenerate fallback); x87 scheduling/reg alloc/IV slots differ, insn-aligned 76%

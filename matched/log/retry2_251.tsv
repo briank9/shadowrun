@@ -1,0 +1,1 @@
+006d8f70	75.5	2700	30	default	improved from 75.1%: knobs J_(m) on compose first store; hill-climb over accessor/statement order/paren/Pad/this-vs-arg roles reached insn 176 differ but changed length; term order inside sums is ignored by cl
