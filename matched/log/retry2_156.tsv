@@ -1,0 +1,1 @@
+009f8040	32.6	1742	68	1310 /O2 /Gy /arch:SSE	improved from 0.0%: new file; inlined RoomVerb Execute (8 combs + 4 allpasses + multitap ER + ramps), length matches (8783/8784), register/slot allocation and wrap-loop block placement differ

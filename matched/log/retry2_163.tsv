@@ -1,0 +1,1 @@
+009fd1f0	5.8	2700	11	/O2 /Gy /arch:SSE (1310)	improved from 0.0%: new file, full structural rewrite from sister 009f8040 (6-ch: 5 predelay rings+ER taps, mono sum, 16 comb/8 allpass stereo reverb, width mix to L/R/C/SL/SR); insn-aligned 33%, byte score low since this is in esi not ebx and lengths drift from 0x32

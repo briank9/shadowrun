@@ -1,0 +1,1 @@
+009fa290	14.9	2240	56	1310 /O2 /Gy /arch:SSE	improved from 0.0%: new file from sisters 009f8040 (RampA Execute) + 009e64e0 (stereo reverb), stereo taps/rings/mix mapped from asm; this in esi vs orig ebx shifts all registers; knobs joins J_(c), J_(a+4), J_(outL) + 2 pins
