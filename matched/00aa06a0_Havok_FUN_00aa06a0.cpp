@@ -1,37 +1,28 @@
-// STATUS: 38.2%
-// FLAGS: /O1 /Gy /MD
-#include <string.h>
-#pragma intrinsic(memset)
-struct TaggedRec {
-    int kind; int tag; int z8; int count; void* ptr;
+// STATUS: MATCH
+// register-arg static callee (eax/ecx/esi + 2 stack) is a same-file static noinline helper
+struct hkClass;
+extern hkClass g_cls_fcb228;
+struct V {
+    void* a; void* b;
+    V(void* o, const hkClass* c);
+    void** Get(int i);
+    char* Fn();
 };
-extern void __cdecl Rec_Fill(void* p, int zero, int n);
-static __declspec(noinline) void Rec_Init(TaggedRec* r, int t) { memset(r, 0, 0x14); r->kind = 0x14; r->tag = t; }
-static __declspec(noinline) void SetPtr(TaggedRec* r, void* p, int n) {
-    r->ptr = p;
-    Rec_Fill(p, 0, n);
-    r->count = n;
-}
-struct Data1 {
-    int f0;
+struct Obj {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(void* a, void* b);
 };
-static __declspec(noinline) void Helper1(TaggedRec* self, Data1* p, int a0) {
-    Rec_Init(self, 0x7d8);
-    SetPtr(self, p, 0x4);
-    p->f0 = a0;
+__declspec(noinline) static void Helper_aa0630(void* p0, const hkClass* c0, void* p1, const hkClass* c1, Obj* o)
+{
+    V A(p0, c0);
+    V B(p1, c1);
+    *B.Get(1) = *A.Get(0);
+    char* r = B.Fn();
+    o->v4(*B.Get(1), r + 4);
 }
-int __stdcall Send(int h, TaggedRec* m);
-static __declspec(noinline) int Wrap_ObjResetInvoke(int h, int v) {
-    TaggedRec m; Data1 d;
-    Helper1(&m, &d, v);
-    return Send(h, &m);
-}
-struct Cleanup {
-    char pad[0x35148]; int a; int b;
-    void Havok_FUN_00aa06a0();
-};
-// FUNCTION: 00aa06a0 ?Havok_FUN_00aa06a0@Cleanup@@QAEXXZ
-void Cleanup::Havok_FUN_00aa06a0() {
-    Wrap_ObjResetInvoke(b, -1);
-    Wrap_ObjResetInvoke(a, -1);
+
+// FUNCTION: 00aa06a0
+void __cdecl Havok_FUN_00aa06a0(void* a, void* b, Obj* c)
+{
+    Helper_aa0630(a, &g_cls_fcb228, b, &g_cls_fcb228, c);
 }

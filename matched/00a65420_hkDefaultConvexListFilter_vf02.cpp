@@ -1,26 +1,16 @@
-// STATUS: 82.4% (34/34B, bitfield shl/sar vs shr/movsx)
+// STATUS: MATCH
 // FUNCTION: 00a65420
-struct Obj1_00a65420 {
-    unsigned char m_pad[0x0c];
-    int m_idx;
+struct hkpShape { void* vt; int ref; int ud; int m_type; };
+struct hkpCdBody { hkpShape* m_shape; };
+struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } operator bool() const { return m_bool != 0; } };
+struct hkpCollisionDispatcher { unsigned char m_pad[0x110]; unsigned int m_hasAlternateType[32];
+  inline hkBool hasAlternateType(int t, int a) { return hkBool(m_hasAlternateType[t] & (1 << a)); }
 };
-struct Wrap1_00a65420 {
-    Obj1_00a65420* m_obj;
+struct hkpCollisionInput { hkpCollisionDispatcher* m_dispatcher; };
+struct hkpDefaultConvexListFilter {
+    virtual int getConvexListCollisionType(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& in) const;
 };
-struct Bitfield_00a65420 {
-    unsigned int pad : 19;
-    signed int bit : 1;
-};
-struct Obj2_00a65420 {
-    unsigned char m_pad[0x110];
-    Bitfield_00a65420 m_bits[1];
-};
-struct Wrap2_00a65420 {
-    Obj2_00a65420* m_obj;
-};
-struct hkDefaultConvexListFilter {
-    virtual int vf02(void* a, Wrap1_00a65420* p1, Wrap2_00a65420* p2) const;
-};
-int hkDefaultConvexListFilter::vf02(void* a, Wrap1_00a65420* p1, Wrap2_00a65420* p2) const {
-    return p2->m_obj->m_bits[p1->m_obj->m_idx].bit & 1;
+int hkpDefaultConvexListFilter::getConvexListCollisionType(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& in) const {
+    if (in.m_dispatcher->hasAlternateType(b.m_shape->m_type, 19)) return 1;
+    return 0;
 }

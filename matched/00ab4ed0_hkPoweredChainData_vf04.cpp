@@ -1,12 +1,17 @@
-// STATUS: 43.8% (calc order)
-// FUNCTION: 00ab4ed0
+// STATUS: MATCH
+// hkpPoweredChainData::getRuntimeInfo: 6 solver results per constraint; runtime = bools (rounded to 4) + solver results.
+struct hkBool { char m_bool; };
+struct RuntimeInfo { int m_sizeOfExternalRuntime; int m_numSolverResults; };
+struct hkpSolverResults { float a, b; };
 struct hkPoweredChainData {
     int pad0[7];
-    int m_1c;
-    void vf04(int a, int* out);
+    int m_1c;                                          // +0x1c number of constraint infos
+    void vf04(hkBool wantRuntime, RuntimeInfo& out);
 };
-void hkPoweredChainData::vf04(int, int* out) {
+// FUNCTION: 00ab4ed0
+void hkPoweredChainData::vf04(hkBool, RuntimeInfo& out) {
     int n = m_1c;
-    out[1] = n * 6;
-    out[0] = ((n + 3) & ~3) + (n * 6 + n * 2) * 8;
+    int c = n * 6;
+    out.m_numSolverResults = c;
+    out.m_sizeOfExternalRuntime = ((n + 3) & ~3) + sizeof(hkpSolverResults) * c + 2 * sizeof(hkpSolverResults) * n;
 }

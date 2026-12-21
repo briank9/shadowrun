@@ -1,0 +1,3 @@
+009f8000	100.0	60	1	COMPILER:1310 /O2 /Gy /arch:SSE	MATCH: static noinline register-ABI one-pole filter helper + caller
+00a06ff0	100.0	10	1	COMPILER:1310 /O2 /Gy /arch:SSE	MATCH: same source as twin 009f8000
+00a65420	100.0	84	4	default	improved from 82.4%: real Havok shape, inline hkBool hasAlternateType(t,19) + if/return 1/return 0
