@@ -1,4 +1,6 @@
-// STATUS: 81.7% scene pointer load is hoisted before the pushes (original loads it after the constant args)
+// STATUS: MATCH
+// J_() join on the EARLIER Check_IsServiceAvailable argument stops cl hoisting the later xuiScene load above the pushes (knobs.py).
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // CSRSmartlinkHUD::vf12: if state 1 or 2 and the service is not available, set state 3 and propagate.
 char __cdecl Check_IsServiceAvailable(int id);
 void __stdcall Xui_PropagateToChildrenChecked(void* obj, int a, int b, int c, int d, int e);
@@ -16,7 +18,7 @@ struct CSRSmartlinkHUD {
 void CSRSmartlinkHUD::vf12() {
   int st = base.field_54;
   if (st == 2 || st == 1) {
-    char ok = Check_IsServiceAvailable(base.base.field_2c);
+    char ok = Check_IsServiceAvailable(J_(base.base.field_2c));
     if (ok == 0) {
       int v = field_64;
       base.field_54 = 3;

@@ -2467,3 +2467,7 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   = *this;` first and `self.boxes[i]` in the outer loop only; scratch registers of a load group follow the DECLARATION order of the locals
   (`Clip& clip = ...` before `box = &boxes[i]` fixed 6 rows); `xor reg,reg` for `int used = 0;` one instruction late = move that statement before
   the float expression. Remaining load order inside float products moved by nothing (operand order, params, knobs 270 singles, ltcg).
+- LOAD HOISTED ABOVE THE PUSHES -> RUN knobs.py FIRST (0044fb80 81.7% -> MATCH): ours hoists a member load above the arg pushes, the original
+  loads it late reusing eax = a J_ join (`x ? x : x`) on the argument of an EARLIER call in the function (`Check(J_(base.field_2c))`); knobs.py
+  found it in one 2-second round after 63 hand variants (named locals, wrappers, volatile, struct by value, /Ox, RTM) all gave identical code.
+  The named-local vcall rule (00409fb0) does NOT carry over when the args are addresses of locals or constants: cl still hoists vptr+slot (008fb780).
