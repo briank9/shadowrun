@@ -1,0 +1,1 @@
+005ee1e0	96.5	599	80	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 85.5%: Point ctor flag clear as load+_ReadWriteBarrier+store, _ReadWriteBarrier before nodes.clear() and at while-body top, split>0 (cmova), operator* returns Vec3(x*f,...), J_(sqrtf) in Length; left: midpoint x-lane xmm6/cvtsd2ss, erase lea SIB order
