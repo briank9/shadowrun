@@ -1,0 +1,1 @@
+00a014d0	11.1	6300	35	1310 /O2 /Gy /arch:SSE	improved from 0.0%: new file, 7.1 RoomVerb Execute ported from sister 009fd1f0 (7 rings+ER taps, 7-way SSE sum, 16 comb/8 allpass, 7-ch width mix); sister 009f8040 PrefetchBuffer + fast-path-first Swap 8.4->10.2, knobs join/pin 11.0; this in esi vs edi (callee-saved rotation) from the top

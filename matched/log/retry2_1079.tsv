@@ -1,0 +1,3 @@
+00acb060	100.0	300	5	default	improved from 81.8%: callee takes a stack arg (vf0D(void* a) forwards to m_14.vb(a)); no-arg form used edx for the jmp
+00bb31b6	90.9	60	1	default	unchanged: code is byte-identical (call + tail jmp); score capped by table size, real size 10 (TSV 11), byte 11 is the next function push ebp
+00a51550	100.0	200	3	default	new file: static noinline hkBool isDigit(int c) { return c >= 0x30 && c <= 0x39; } (hidden ptr eax, c ecx); the unsigned-subtract form used dl
