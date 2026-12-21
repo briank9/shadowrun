@@ -1,71 +1,45 @@
-// STATUS: 21.7% _ReadWriteBarrier before r->p1 = p1 lifts from 18.5% (151/157B)
+// STATUS: 98.7% (157/157B; 0098ef90 recipe; only eax vs edx on the post-call hEvent load, family issue of 0098e990)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 0x0098e850
-
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void* h);
-
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-struct Arr9 {
-    int v[9];
+extern "C" {
+    __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
+}
+struct NineWords { unsigned int w[9]; };
+struct Quad { unsigned int a, b, c, d; };
+struct Msg {
+    unsigned int type, ts, p1, p2, p7;
+    NineWords p8;
+    Quad q;
+    unsigned int s44, s48;
 };
-
-struct Arr4 {
-    int a, b, c, d;
-};
-
-struct AllocBuf {
-    void* ptr;
-    int size;
-    void WaitAlloc(int sz);
-};
-
-struct QueueMgr {
-    char pad[0xc];
-    void* hEvent;
-    char pad1[0x54];
-    int m_queue;
-};
-struct QueueObj {
-    void Advance(void* p, int sz);
-};
-extern QueueMgr* g_queueMgr;
-extern int g_seq;
-
-struct EvtRec {
-    int type;      // 0x00
-    int seq;       // 0x04
-    int p1;        // 0x08
-    int p2;        // 0x0c
-    int p7;        // 0x10
-    Arr9 arr;      // 0x14
-    Arr4 sub;      // 0x38
-    int s44;       // 0x48
-    int s48;       // 0x4c
-};
-
-void Event_AllocQueueAndSignal(int p1, int p2, int p3, int p4, int p5, int p6, int p7, Arr9 a, int s44, int s48) {
-    AllocBuf ab;
-    ab.WaitAlloc(0x50);
-    EvtRec* r = (EvtRec*)ab.ptr;
-    if (r) {
-        r->type = 1;
-        r->seq = g_seq;
-        r->p7 = p7;
-        r->p2 = p2;
-        Arr4* s = &r->sub;
-        s->a = p3;
-        s->b = p4;
-        s->c = p5;
-        s->d = p6;
-        _ReadWriteBarrier();
-        r->p1 = p1;
-        r->arr = a;
-        r->s44 = s44;
-        r->s48 = s48;
-        QueueMgr* mgr = g_queueMgr;
-        ((QueueObj*)&mgr->m_queue)->Advance(r, ab.size);
-        SetEvent(mgr->hEvent);
+struct RingBuf { void AdvanceAllocPointer(Msg* ptr, unsigned int size); };
+struct MonitorCtx { unsigned char pad00[0x0c]; void* m_hEvent; unsigned char pad10[0x54]; RingBuf m_ringBuf; };
+struct MsgReserve { Msg* m_ptr; unsigned int m_size; MsgReserve(unsigned int size); };
+extern MonitorCtx* g_pMonitor;
+extern unsigned int g_timestamp;
+// FUNCTION: 0098e850
+void Event_AllocQueueAndSignal(
+    unsigned int p1, unsigned int p2, Quad q,
+    unsigned int p7, NineWords p8, unsigned int s44, unsigned int s48)
+{
+    MsgReserve res(0x50);
+    Msg* m = res.m_ptr;
+    if (m) {
+        unsigned int& r7 = m->p7;
+        unsigned int& r1 = m->p1;
+        m->type = 1;
+        m->ts = g_timestamp;
+        r7 = p7;
+        m->p2 = p2;
+        Quad* pq = &m->q;
+        *pq = q;
+        r1 = p1;
+        m->p8 = p8;
+        m->s44 = s44;
+        unsigned int sz = res.m_size;
+        m->s48 = s48;
+        MonitorCtx* pMon = g_pMonitor;
+        pMon->m_ringBuf.AdvanceAllocPointer(m, sz);
+        SetEvent(pMon->m_hEvent);
     }
 }

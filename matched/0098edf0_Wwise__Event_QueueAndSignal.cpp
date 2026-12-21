@@ -1,55 +1,32 @@
-// FLAGS: /O2 /Gy
+// STATUS: 93.2% (117/117B; MsgReserve+locals template, store order a,b,c,e,d,f, ref on f; left: size load lands after the f store/push esi - sz declared before f gives the right order but swaps ecx/edx)
 // COMPILER: 1310
-// FUNCTION: 0098edf0 ?QueueAndSignal@@YAXJJJJJJ@Z
-extern "C" __declspec(dllimport) int __stdcall SetEvent(void* h);
+// FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
+struct Msg { unsigned int type, ts, a, c, b, d, e, f; };
+struct RingBuf { void AdvanceAllocPointer(Msg* ptr, unsigned int size); };
+struct MonitorCtx { unsigned char pad00[0x0c]; void* m_hEvent; unsigned char pad10[0x54]; RingBuf m_ringBuf; };
+struct MsgReserve { Msg* m_ptr; unsigned int m_size; MsgReserve(unsigned int size); };
+extern MonitorCtx* g_pMonitor;
+extern unsigned int g_timestamp;
 
-struct EventData {
-    long type;
-    long seq;
-    long a;
-    long c;
-    long b;
-    long d;
-    long e;
-    long f;
-};
-
-struct Alloc {
-    void* ptr;
-    unsigned long size;
-    Alloc(unsigned long sz);
-};
-
-struct Queue {
-    void Advance(void* p, unsigned long sz);
-};
-
-struct Mgr {
-    unsigned char pad00[0x0c];
-    void* m_hEvent;
-    unsigned char pad10[0x64 - 0x10];
-    Queue m_queue;
-    void Post(void* p, unsigned long sz) {
-        m_queue.Advance(p, sz);
-        SetEvent(m_hEvent);
-    }
-};
-
-extern long g_seq;
-extern Mgr* g_mgr;
-
-void __cdecl QueueAndSignal(long a, long b, long c, long d, long e, long f) {
-    Alloc al(0xf8);
-    EventData* ev = (EventData*)al.ptr;
-    if (ev) {
-        ev->type = 0x100;
-        ev->seq = g_seq;
-        ev->a = a;
-        ev->b = b;
-        ev->c = c;
-        ev->d = d;
-        ev->e = e;
-        ev->f = f;
-        g_mgr->Post(ev, al.size);
+// FUNCTION: 0098edf0
+void __cdecl QueueAndSignal(long a, long b, long c, long d, long e, long f)
+{
+    MsgReserve res(0xf8);
+    Msg* m = res.m_ptr;
+    if (m) {
+        m->type = 0x100;
+        m->ts = g_timestamp;
+        unsigned int& rf = m->f;
+        m->a = a;
+        m->b = b;
+        m->c = c;
+        m->e = e;
+        m->d = d;
+        rf = f;
+        unsigned int sz = res.m_size;
+        MonitorCtx* pMon = g_pMonitor;
+        pMon->m_ringBuf.AdvanceAllocPointer(m, sz);
+        SetEvent(pMon->m_hEvent);
     }
 }

@@ -1,4 +1,4 @@
-// STATUS: 29.5%
+// STATUS: MATCH (cl 13.10; indexed p->stats[i] in the loop; numPools stored through an unsigned long& local so the lazy push esi lands after the type store)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 typedef void* HANDLE;
@@ -51,13 +51,12 @@ void MemStats_CaptureAndSignal(int a, int b) {
         if (g_pMonitor->enabled != 0) {
             Packet* p = (Packet*)g_pMonitor->ringBuf.TryReserve(size);
             if (p != 0) {
+                unsigned long& r_numPools = p->numPools;
                 p->type = 0x8000;
                 p->seq = g_seq;
-                p->numPools = numPools;
-                PoolStats* dst = p->stats;
+                r_numPools = numPools;
                 for (unsigned long i = 0; i < numPools; ++i) {
-                    AK::MemoryMgr::GetPoolStats(i, *dst);
-                    ++dst;
+                    AK::MemoryMgr::GetPoolStats(i, p->stats[i]);
                 }
                 Monitor* m = g_pMonitor;
                 g_lastA = a;

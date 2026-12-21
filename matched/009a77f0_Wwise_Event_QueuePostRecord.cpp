@@ -1,9 +1,9 @@
-// STATUS: 94.4%
+// STATUS: MATCH (cl 13.10; dllimport SetEvent was the only diff)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
 typedef void* HANDLE;
-extern "C" int __stdcall SetEvent(HANDLE hEvent);
+extern "C" __declspec(dllimport) int __stdcall SetEvent(HANDLE hEvent);
 
 struct RingBuf {
     void* TryReserve(int size);                   // 0x9926b0

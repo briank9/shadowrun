@@ -1,59 +1,35 @@
+// STATUS: MATCH (cl 13.10; p5..p8 = by-value Quad via Quad* local; p1 and p3 stored through unsigned int& locals)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-
-extern "C" {
-    __declspec(dllimport) int __stdcall SetEvent(void*);
-}
-
-struct Block16 {
-    unsigned long a, b, c, d;
-};
-
-struct MonitorData {
-    unsigned long type;
-    unsigned long time;
-    unsigned long p1;
-    unsigned long p2;
-    unsigned long p3;
-    unsigned long pad14;
-    Block16 blk16;
-    unsigned long p4;
-};
-
-struct MonitorItem {
-    MonitorData* pData;
-    unsigned long uSize;
-
-    MonitorItem(unsigned long size);
-};
-
-struct MonitorMgr {
-    char pad0[0xc];
-    void* m_hEvent;
-    char pad10[0x54];
-    struct Ring {
-        void Advance(void* p, unsigned long size);
-    } m_ring;
-};
-
-extern unsigned long g_uTime;
-extern MonitorMgr* g_pMonitorMgr;
+extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
+struct Quad { unsigned int a, b, c, d; };
+struct Msg { unsigned int type, ts, p1, p2, p3, pad14; Quad q; unsigned int p4; };
+struct RingBuf { void AdvanceAllocPointer(Msg* ptr, unsigned int size); };
+struct MonitorCtx { unsigned char pad00[0x0c]; void* m_hEvent; unsigned char pad10[0x54]; RingBuf m_ringBuf; };
+struct MsgReserve { Msg* m_ptr; unsigned int m_size; MsgReserve(unsigned int size); };
+extern MonitorCtx* g_pMonitor;
+extern unsigned int g_timestamp;
 
 // FUNCTION: 0098ec10
-void __cdecl Msg_PostWithEvent(unsigned long p1, unsigned long p2, unsigned long p3, unsigned long p4, Block16 blk16) {
-    if ((p2 & 0x40000000) == 0) {
-        MonitorItem item(0xf8);
-        if (item.pData) {
-            item.pData->type = 0x20;
-            item.pData->time = g_uTime;
-            item.pData->p1 = p1;
-            item.pData->p2 = p2;
-            item.pData->p3 = p3;
-            item.pData->p4 = p4;
-            item.pData->blk16 = blk16;
-            MonitorMgr* pMgr = g_pMonitorMgr;
-            pMgr->m_ring.Advance(item.pData, item.uSize);
-            SetEvent(pMgr->m_hEvent);
+void __cdecl Msg_PostWithEvent(unsigned int p1, unsigned int p2, unsigned int p3, unsigned int p4, Quad q) {
+    if ((p2 & 0x40000000u) == 0) {
+        MsgReserve res(0xf8);
+        Msg* m = res.m_ptr;
+        if (m) {
+            unsigned int& rp1 = m->p1;
+            unsigned int& rp3 = m->p3;
+            m->type = 0x20;
+            m->ts = g_timestamp;
+            rp1 = p1;
+            m->p2 = p2;
+            rp3 = p3;
+            m->p4 = p4;
+            Quad* pq = &m->q;
+            *pq = q;
+            unsigned int sz = res.m_size;
+            MonitorCtx* pMon = g_pMonitor;
+            pMon->m_ringBuf.AdvanceAllocPointer(m, sz);
+            SetEvent(pMon->m_hEvent);
         }
     }
 }

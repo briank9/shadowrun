@@ -2475,3 +2475,11 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   `fld [m]; fadd st(0),st` really is `x + x` (Havok add4(self), 00b44ad0, 00b3f500). Judge a `2*x` fix by `sink --rank insn`: it often lowers the
   byte score at first (00afdda0: byte 23% while insn 81 -> 96%, frame 0x64 -> 0x54). `-a*a` appears nowhere else. For small Havok quaternion/
   vector functions rewrite from ref/havok-5.1 first: 00b44ad0 (hkQuaternion::estimateAngleTo) 33.5% -> MATCH on the first compile.
+- WWISE MONITOR FAMILY (Opus wwisemon, 6 MATCH + 5 raised to 93-98.7%): shared shape = `MsgReserve res(size); Msg* m = res.m_ptr; unsigned int
+  sz = res.m_size; MonitorCtx* pMon = g_pMonitor;` + runs of `lea`+stores = one by-value Quad copied through `Quad* pq`. Reference locals: try
+  EVERY subset with sink (16-64 variants) instead of guessing - 0098ed90 needed it on the FIRST param store, 0098ec10 on two fields. Ref locals
+  also move lazy register saves (009a7430: ref on the last header store moved `push esi`; its loop needs `GetPoolStats(i, p->stats[i])` with an
+  index, a walking dst pointer gives another loop). 009a77f0 94.4% -> MATCH: only `__declspec(dllimport)` on SetEvent was missing.
+  OPEN (7 functions at 97.6-98.7%: 0098e990 0098e9f0 0098eb20 0098ed30 0098e790 0098ed90 0098e850, also 0098e7f0 0098edf0): the `mov [esi+0xc]`
+  load after Advance gets eax in ours, edx in the original; ~400 variants failed (ref subsets, sz position, volatile, Advance return types,
+  inline helpers, dtor tail, by-value reserve). `__declspec(noalias)`/`__restrict` do not compile under cl 13.10.
