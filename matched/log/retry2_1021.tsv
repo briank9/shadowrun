@@ -1,0 +1,1 @@
+00b24d00	71.0	989	66	/O2 /Gy /GS-	improved from 0.0%: full rewrite from asm (sister vf0C shape); hkLocalArray + noalias convertNodes callee, frame struct for slot order, static const clip vector; x87 min-clamp stack shape still differs

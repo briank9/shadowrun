@@ -1,4 +1,4 @@
-// STATUS: 89.6% 1762 bytes (TSV 1754), floating-point register allocation and instruction scheduling differ in the two traversal loops
+// STATUS: 93.1% loop 1 keeps delta.x in xmm4 (original xmm0, all other loop-1 xmm regs shift by one); loop-2 failure-path reload order x/z swapped. Local noinline Angles::FromVector (0x598270, as in 005e2d30) gives the cvtss2sd [mem] y loads
 #include <math.h>
 #pragma intrinsic(fabs)
 
@@ -19,9 +19,42 @@ struct Position {
 extern Position g_invalidPosition;
 
 struct Angles {
-    float pitch, yaw, roll;
-    Angles(const Vec3& dir); // 0x598270
+    float pitch, yaw, distance;
+    Angles& FromVector(const Vec3&);                 // 0x598270
 };
+extern const float g_zero, g_epsilon, g_halfPi;
+
+inline bool Near(float a, float b)
+{
+    float delta = a - b;
+    unsigned bits = *(unsigned*)&delta & 0x7fffffff;
+    return *(float*)&bits <= g_epsilon;
+}
+
+__declspec(noinline) Angles& Angles::FromVector(const Vec3& v)
+{
+    float zero = g_zero;
+    float horizontalSq = v.x * v.x + v.z * v.z;
+    distance = sqrtf(v.y * v.y + horizontalSq);
+    if (Near(distance, zero)) {
+        yaw = zero;
+        pitch = zero;
+        return *this;
+    }
+    float horizontal = sqrtf(horizontalSq);
+    if (Near(horizontal, zero)) {
+        yaw = zero;
+        pitch = v.y > zero ? -g_halfPi : g_halfPi;
+        return *this;
+    }
+    yaw = zero;
+    pitch = zero;
+    if (!Near(v.x, zero) || !Near(v.z, zero))
+        yaw = atan2f(v.x, v.z);
+    if (!Near(v.y, zero) || !Near(horizontal, zero))
+        pitch = -atan2f(v.y, horizontal);
+    return *this;
+}
 struct Octant {
     int value;
     Octant() : value(0) {}
@@ -66,13 +99,14 @@ bool AIMap::AI_StepAlongPath(const Position& a, const Position& b, const Range& 
         if (SphereSweepTest(a, b, r, height)) return true;
         if (!(r.min * r.min > dist) && dist > Square(r.max)) {
 
-            Vec3 delta = b.pos - a.pos;
+            Vec3 delta(b.pos.x - a.pos.x, b.pos.y - a.pos.y, b.pos.z - a.pos.z);
             Position current;
             current = a;
             while (delta.LengthSq() > Square(r.max) &&
                    (fabsf(delta.x) > r.min * 0.5f || fabsf(delta.z) > r.min * 0.5f) && current.index != -1) {
                 Octant dir;
-                Angles angles(delta);
+                Angles angles;
+                angles.FromVector(delta);
                 dir.Set(angles, 0);
                 if (Probe(current, current, dir.value))
                     delta = b.pos - current.pos;
@@ -84,11 +118,12 @@ bool AIMap::AI_StepAlongPath(const Position& a, const Position& b, const Range& 
                 return true;
             }
 
-            delta = a.pos - b.pos;
+            delta = Vec3(a.pos.x - b.pos.x, a.pos.y - b.pos.y, a.pos.z - b.pos.z);
             while (delta.LengthSq() > Square(r.max) &&
                    (fabsf(delta.x) > r.min * 0.5f || fabsf(delta.z) > r.min * 0.5f) && current.index != -1) {
                 Octant dir;
-                Angles angles(delta);
+                Angles angles;
+                angles.FromVector(delta);
                 dir.Set(angles, 0);
                 if (Probe(current, current, dir.value))
                     delta = a.pos - current.pos;
