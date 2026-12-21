@@ -1,19 +1,13 @@
-// STATUS: 92.5% copies 16-byte records backward with a float tail; last 2 instructions differ (add vs sub encoding of the -0x10 steps, jump displacement)
-// FLAGS: /O2 /Gy
+// STATUS: MATCH copy_backward of 16-byte records: first 8 bytes = POD sub-struct K copied by its IMPLICIT assignment
+// ([ecx-0x10],[ecx+4]), then a float read via the offset register [edx+eax+8] (0058d5d0 recipe).
+struct K { int a, b; };
+struct T {
+    K first;
+    float second;
+    int pad;
+    T& operator=(const T& o) { first = o.first; second = o.second; return *this; }
+};
+template<class B1, class B2> B2 CopyBackT(B1 f, B1 l, B2 d) { while (f != l) *--d = *--l; return d; }
+
 // FUNCTION: 0059fab0
-void Vec_MoveBackward16(int first, int last, int dest) {
-  int d = dest;
-  if (first != last) {
-    int diff = last - dest;
-    int s = last;
-    do {
-      int sn = s - 0x10;
-      int dn = d - 0x10;
-      d = dn;
-      s = sn;
-      *(int*)dn = *(int*)sn;
-      *(int*)(dn + 4) = *(int*)(sn + 4);
-      *(float*)(dn + 8) = *(float*)(diff + 8 + dn);
-    } while (s != first);
-  }
-}
+T* Vec_MoveBackward16(T* first, T* last, T* dest) { return CopyBackT(first, last, dest); }

@@ -1,5 +1,6 @@
-// STATUS: 98.9% (Object* volatile object param fixed one slot) spill-slot rotation: m->name/w and selfName want 0x10, session/tick want 0x14 (log arg is team.value,
-// session/tick declared at function top fixed object/names/temp/otherName slots)
+// STATUS: MATCH
+// Log macro as written: block-local Session*/Vec3/tick per expansion and a `static LogChannel* volatile cache`
+// (double-checked lock). The volatile static keeps the three expansions apart and turns stack packing off.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;
@@ -104,13 +105,13 @@ struct PlayerIdentifier {
     void ctor_dtor(const PlayerId*, Object*, bool, int, int);
 };
 
-// Each branch owns a channel and a pair of position slots.
+// Each branch owns a channel.
 // Retain the original format at 0xf5d874, including its extra %d.
-#define LOG_EVENT(i,j) do { \
-    session = g_session; \
-    Vec3& otherPos = positions[i]; other->Position(&otherPos); \
-    Vec3& selfPos = positions[j]; self->Position(&selfPos); \
-    static LogChannel* cache; \
+#define LOG_EVENT() do { \
+    Session* session = g_session; \
+    Vec3 otherPos; other->Position(&otherPos); \
+    Vec3 selfPos; self->Position(&selfPos); \
+    static LogChannel* volatile cache; \
     LogChannel* log = cache; \
     if (!log) { \
         LogLock(); \
@@ -123,7 +124,7 @@ struct PlayerIdentifier {
         LogUnlock(); \
     } \
     if (log->Enabled()) { \
-        tick = session->tick; \
+        int tick = session->tick; \
         const wchar_t* otherName = other->GetName()->data; \
         const wchar_t* selfName = self->GetName()->data; \
         Log_PrintFormatted(log, "%S,%f,%f,%f,%d,%S,%f,%f,%f,%d%d,%d,%d,%d,%d", \
@@ -134,12 +135,9 @@ struct PlayerIdentifier {
 } while (0)
 
 // FUNCTION: 008debe0
-void PlayerIdentifier::ctor_dtor(const PlayerId* id, Object* volatile object, bool skip, int unused, int event)
+void PlayerIdentifier::ctor_dtor(const PlayerId* id, Object* object, bool skip, int unused, int event)
 {
-    Vec3 positions[6];
-    __declspec(align(64)) PlayerIdentifier* self = 0;
-    Session* session;
-    int tick;
+    PlayerIdentifier* self = 0;
     PlayerId current;
     Category team;
     team.Set(0xff);
@@ -169,12 +167,12 @@ void PlayerIdentifier::ctor_dtor(const PlayerId* id, Object* volatile object, bo
     }
     Key key = id->key;
     if (key.lo == current.key.lo && key.hi == current.key.hi && !key.Invalid() && !skip && !self->hidden) {
-        LOG_EVENT(0,5);
+        LOG_EVENT();
     } else if (!key.Invalid()) {
         if (team.IsTypeTwo(&self->category) && !current.IsDefault() && !skip) {
-            LOG_EVENT(3,1);
+            LOG_EVENT();
         } else if (team.CheckFlag(&self->category)) {
-            LOG_EVENT(2,4);
+            LOG_EVENT();
         }
     }
 }

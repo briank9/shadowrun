@@ -1,3 +1,5 @@
+// STATUS: MATCH
+// novtable Base/SubBase ctor bodies + counter increment passed as member-ctor arg m_sub(m_8 + 1) (sibling of 00939a20)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern void* g_heap;
@@ -9,28 +11,24 @@ struct __declspec(novtable) Base {
     char pad4[3];
     int m_8;
     int m_c;
-    Base() {
-        int id = g_nextId;
-        m_8 = id;
-        m_4 = 0;
-        g_nextId = id + 1;
-    }
+    Base() { m_8 = g_nextId; m_4 = 0; }
 };
 struct __declspec(novtable) SubBase {
     virtual void vf00();
     unsigned char m_4;
     char pad4[27];
-    SubBase() : m_4(0) {}
+    char padh[0x48 - 4 - sizeof(unsigned char) - 27];
+    int m_58;
+    int m_5c;
+    char tail[0x18];
+    SubBase(int n) { m_58 = 0; m_5c = 0x80000000; g_nextId = n; m_4 = 0; }
 };
 struct Sub : SubBase {
-    Sub() {}
+    Sub(int n) : SubBase(n) {}
 };
 struct Obj : Base {
     Sub m_sub;
-    char pad[0x40];
-    int m_58;
-    int m_5c;
-    Obj() : m_58(0), m_5c(0x80000000) {}
+    Obj() : m_sub(m_8 + 1) {}
     static __forceinline void* operator new(unsigned size) {
         void* p = Mem_AllocWithTlsHeap(size, g_heap);
         if (p == 0) throw std::bad_alloc();

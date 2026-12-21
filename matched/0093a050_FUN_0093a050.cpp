@@ -1,31 +1,23 @@
-// STATUS: 47.7%
-// FLAGS: /O2 /Gy /EHsc /c /nologo
-extern char g_00f5f6bc[];
-extern int g_93a050_counter;     // [0x195a208]
-struct Obj93a050 {
-    void* vptr;           // +0x00
-    unsigned char b4;     // +0x04
-    char pad_5[3];
-    int f8;               // +0x08
-    char pad_c[4];
-    int f10;              // +0x10
-    int f14;              // +0x14
-    int f18;              // +0x18
-    int f1c;              // +0x1c
-    Obj93a050();
+// STATUS: 61.4% novtable IdBase + m(id + 1) member-ctor arg (00939a20 recipe) fixes all store order; left: counter/zero register swap (orig loads counter into edx before mov eax,ecx, zero in ecx)
+// FLAGS: /O2 /Gy /EHsc
+extern int g_195a208;
+struct __declspec(novtable) IdBase {
+  virtual void V();
+  char flag;
+  int id;
+  IdBase() { id = g_195a208; flag = 0; }
 };
-
+struct Pair { int a; int b; };
+struct Mem {
+  Pair p, q;
+  Mem(int n) { p.a = 0; p.b = 0; g_195a208 = n; q.a = 0; q.b = 0; }
+};
+struct Obj93a050 : IdBase {
+  virtual void V();
+  int pad;
+  Mem m;
+  Obj93a050();
+};
 // FUNCTION: 0093a050
-Obj93a050::Obj93a050() {
-    int c = g_93a050_counter;
-    int z = 0;
-    f8 = c;
-    b4 = (unsigned char)z;
-    vptr = (void*)g_00f5f6bc;
-    c = c + 1;
-    f10 = z;
-    f14 = z;
-    g_93a050_counter = c;
-    f18 = z;
-    f1c = z;
+Obj93a050::Obj93a050() : m(id + 1) {
 }

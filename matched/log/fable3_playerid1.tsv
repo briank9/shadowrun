@@ -1,0 +1,3 @@
+008debe0	100.0	1500	4	default	MATCH from 98.9%: natural log macro (block-local Session*/Vec3 x2/tick per expansion, no positions[6] array, no volatile param, no align hack) + `static LogChannel* volatile cache`; without the volatile the 3 expansions tail-merge (1519B, 49.9%)
+00758370	100.0	60	1	default	already MATCH (retry2_3058) before this run; verified
+00754680	91.0	600	235	default	NOT INSTALLED (not a target): 71.0 -> 91.0 with `static LogChannel* volatile cache` in LOG_MONEY; scratch fable3_playerid1/00754680_volcache_91.0.cpp; left ebx/edi swap of this/amount, knobs 217 + 12 sink variants no gain

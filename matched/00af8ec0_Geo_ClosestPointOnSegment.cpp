@@ -1,13 +1,14 @@
-// STATUS: 99.1% only the x87 stack-cleanup pops in the proj<=0 branch differ (fstp st3,st0.. vs st0,st2,st1,st0)
+// STATUS: MATCH (real Havok FPU addMul4 body: `hkReal r = hkReal(rs);` local copy of the scalar fixes the x87 dead-value pop order in the early-return branch)
 // FLAGS: /O2 /Gy
 typedef float hkReal;
+typedef float hkSimdReal;
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
     __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
-    __forceinline void addMul4(hkReal t, const hkVector4& a) { x += t * a.x; y += t * a.y; z += t * a.z; w += t * a.w; }
-    __forceinline hkReal dot3(const hkVector4& o) const { return x * o.x + y * o.y + z * o.z; }
+    __forceinline void addMul4(hkSimdReal rs, const hkVector4& a) { hkReal t = hkReal(rs); x += t * a.x; y += t * a.y; z += t * a.z; w += t * a.w; }
+    __forceinline hkSimdReal dot3(const hkVector4& o) const { return x * o.x + y * o.y + z * o.z; }
 };
 
 // FUNCTION: 00af8ec0

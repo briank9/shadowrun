@@ -1,11 +1,11 @@
-// STATUS: 83.0% (from twin 00846210)
-// copy_backward of 0x10-byte elements (memberwise operator=, x87 for float/double), the loop in an inline
-// template taking the pointers BY VALUE, called from the function (gives the edx = last - dest induction).
+// STATUS: MATCH copy_backward of 0x10-byte elements; first 8 bytes = POD sub-struct K copied by its IMPLICIT assignment
+// (2nd dword read as [ecx+4]), then a float read via the offset register [edx+eax+8] (lesson from 0058d5d0).
+struct K { int a, b; };
 struct T {
-    int f_0;
-    int f_4;
-    double f_8;
-    T& operator=(const T& o) { f_0 = o.f_0; f_4 = o.f_4; f_8 = o.f_8; return *this; }
+    K first;
+    float second;
+    int pad;
+    T& operator=(const T& o) { first = o.first; second = o.second; return *this; }
 };
 template<class B1, class B2> B2 CopyBackT(B1 f, B1 l, B2 d) { while (f != l) *--d = *--l; return d; }
 

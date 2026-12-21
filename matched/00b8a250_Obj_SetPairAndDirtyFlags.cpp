@@ -1,23 +1,34 @@
-// STATUS: 27.3% the two float stores are kept in order but the first flag OR is hoisted and loaded via mov eax,2 (original: immediate OR after the stores, and the second OR kept) | improved from 21.3% by flags /O1 /Gy (units.py: compilation-unit flags)
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
+// The flags dword at +0x98 belongs to a member SUB-OBJECT at +0x14 (its own methods use [ecx+0x84]: 00b74211 is
+// the out-of-line Mark, 00b882c3 reads bits 2..7). Marking it through the sub-object's inline method gives the
+// inlinee its own `this` (= this+0x14), which cl does not prove equal/disjoint to the outer members: the two ORs are
+// neither merged, nor hoisted over the float stores, nor address-CSE'd into `lea eax,[ecx+0x98]`.
+struct Sub {
+    char pad_0[0x84];
+    unsigned flags;
+    inline void Mark();          // 00b74211
+};
 struct Obj {
-    char pad_0[0x98];
-    unsigned f98;
+    char pad_0[0x14];
+    Sub sub;
     char pad_9c[0xb4 - 0x9c];
-    volatile float fb4;
-    volatile float fb8;
+    float fb4;
+    float fb8;
     char pad_bc[0xc8 - 0xbc];
-    volatile unsigned fc8;
+    unsigned fc8;
 
     void SetPairAndDirtyFlags(float a, float b);
+    inline void Dirty();         // 00b882d3
 };
+inline void Sub::Mark() { flags |= 2; }
+inline void Obj::Dirty() { fc8 |= 1; }
 
 // FUNCTION: 00b8a250
 void Obj::SetPairAndDirtyFlags(float a, float b) {
     fb4 = a;
     fb8 = b;
-    unsigned* p = &f98;
-    *p = *p | 2;
-    fc8 |= 1;
-    *p = *p | 2;
+    sub.Mark();
+    Dirty();
+    sub.Mark();
 }

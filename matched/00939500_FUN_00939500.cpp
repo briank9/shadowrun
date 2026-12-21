@@ -1,32 +1,40 @@
+// STATUS: MATCH
+// novtable Base/SubBase ctor bodies + counter increment passed as member-ctor arg m_sub(m_8 + 1) (sibling of 00939a20)
 // FLAGS: /O2 /Gy /EHsc /MD
 #include <new>
-void* __stdcall Alloc80_X(unsigned size, void* heap);
-extern void* g_heap80;
-extern int g_objCounter;
-extern char g_vt0_939500[];
-extern char g_vt10_939500[];
-struct Obj80 {
-    void* vt0;          // +0x00
-    unsigned char b4;   // +0x04
-    int id8;            // +0x08
-    int pad_c;          // +0x0c
-    void* vt10;         // +0x10
-    unsigned char b14;  // +0x14
-    char pad_15[0x43];
-    int f58;            // +0x58
-    unsigned f5c;       // +0x5c
+extern void* g_heap;
+extern int g_nextId;
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
+struct __declspec(novtable) Base {
+    virtual void vf00();
+    unsigned char m_4;
+    char pad4[3];
+    int m_8;
+    int m_c;
+    Base() { m_8 = g_nextId; m_4 = 0; }
 };
+struct __declspec(novtable) SubBase {
+    virtual void vf00();
+    unsigned char m_4;
+    char pad4[11];
+    char padh[0x48 - 4 - sizeof(unsigned char) - 11];
+    int m_58;
+    int m_5c;
+    char tail[0x20];
+    SubBase(int n) { m_58 = 0; m_5c = 0x80000000; g_nextId = n; m_4 = 0; }
+};
+struct Sub : SubBase {
+    Sub(int n) : SubBase(n) {}
+};
+struct Obj : Base {
+    Sub m_sub;
+    Obj() : m_sub(m_8 + 1) {}
+    static __forceinline void* operator new(unsigned size) {
+        void* p = Mem_AllocWithTlsHeap(size, g_heap);
+        if (p == 0) throw std::bad_alloc();
+        return p;
+    }
+};
+
 // FUNCTION: 00939500
-Obj80* Obj80_New_X() {
-    Obj80* p = (Obj80*)Alloc80_X(0x80, g_heap80);
-    if (p == 0) throw std::bad_alloc();
-    p->id8 = g_objCounter;
-    p->vt0 = g_vt0_939500;
-    p->b4 = 0;
-    p->f58 = 0;
-    p->f5c = 0x80000000;
-    g_objCounter = p->id8 + 1;
-    p->b14 = 0;
-    p->vt10 = g_vt10_939500;
-    return p;
-}
+Obj* Create() { return new Obj; }

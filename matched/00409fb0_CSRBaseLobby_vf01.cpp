@@ -1,9 +1,12 @@
-// STATUS: 20.0% original loads the vptr into edi before the arg pushes and keeps p in eax (vf4(p[1],p[3],e+8)); ours reloads p into edx
+// STATUS: MATCH
+// Only the MIDDLE vcall argument is a named local (`int b = p->b;`); p->a stays inline in the call. That makes cl
+// load both args into edx/eax first, then the vptr into edi, and load the slot between the pushes.
+struct Inner { int kind; int a; int pad; int b; };
 struct XEvent {
   int f0;
   int type;     // +0x04
-  char p0[8];
-  int* inner;   // +0x10
+  char data[8];
+  Inner* inner;   // +0x10
 };
 
 struct CSRBaseLobby {
@@ -17,13 +20,12 @@ struct CSRBaseLobby {
 
 // FUNCTION: 00409fb0
 int CSRBaseLobby::vf01(XEvent* e) {
-  int r = 0;
   if (e->type == 0xe) {
-    int* p = e->inner;
-    if (p[0] == 2) {
-      char* c = (char*)e + 8;
-      r = vf4(p[1], p[3], c);
+    Inner* p = e->inner;
+    if (p->kind == 2) {
+      int b = p->b;
+      return vf4(p->a, b, e->data);
     }
   }
-  return r;
+  return 0;
 }

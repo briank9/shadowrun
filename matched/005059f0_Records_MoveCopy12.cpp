@@ -1,20 +1,10 @@
-// STATUS: 24.5% x87 copy loop; original uses a delta pointer (first-out) and one index; ours does three direct copies
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: MATCH std::copy (forward) of 12-byte float records (same body as 00859dc0): memberwise operator= in an
+// inline template taking the pointers BY VALUE gives the edx = first - dest offset register ([edx+eax-8] = 2nd float).
+struct Rec12 {
+    float x, y, z;
+    Rec12& operator=(const Rec12& o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+template<class B1, class B2> B2 CopyT(B1 f, B1 l, B2 d) { for (; f != l; ++d, ++f) *d = *f; return d; }
 
 // FUNCTION: 005059f0
-void Records_MoveCopy12(float* first, float* last, float* out)
-{
-    float* d = out;
-    if (first != last) {
-        int delta = (int)first - (int)out;
-        float* s = first;
-        do {
-            d[-2] = *(float*)((char*)d + delta - 8);
-            float a = s[0];
-            d[0] = a;
-            s += 3;
-            d[-1] = s[-1];
-            d += 3;
-        } while (s != last);
-    }
-}
+Rec12* Records_MoveCopy12(Rec12* first, Rec12* last, Rec12* out) { return CopyT(first, last, out); }

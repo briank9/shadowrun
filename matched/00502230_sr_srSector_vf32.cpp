@@ -1,5 +1,5 @@
-// COMPILER: RTM
-// STATUS: 31.6% 3824 vs 3836 bytes (3830 listed). Stack slots and inner portal loop registers differ.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 96.3% left: SIB order of boxes[i].portal, a few register choices in the inlined Contains/portal loop
 #include <new>
 struct AllocDesc { void* h; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -15,6 +15,7 @@ __forceinline void* operator new[](unsigned int bytes, AllocDesc& d) {
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
+inline float fabsf_(float x) { return (float)fabs((double)x); }
 
 struct Vec3 { float x, y, z;
     Vec3& operator=(const Vec3& b) { x = b.x; y = b.y; z = b.z; return *this; }
@@ -52,7 +53,7 @@ __forceinline Matrix4x3::Matrix4x3(const Quat& q) {
     m[2].z = ww - xx - yy + zz;
 }
 
-struct Entry { void* obj; unsigned tag; };
+struct __declspec(align(8)) Entry { void* obj; unsigned tag; };
 extern Entry g_HandleTable[];
 __forceinline void* Resolve(Entry* p, const unsigned& handle) {
     volatile Entry* table = p;
@@ -121,7 +122,7 @@ template<> struct Array<Clip> {
             Clip* nd = new (desc) Clip[n];
             if (data) {
                 int c = keep < capacity ? keep : capacity;
-                while (c) { --c; Assign(nd[c], (*(Clip* volatile*)&data)[c], desc); }
+                while (c) { --c; Assign(nd[c], data[c], desc); }
                 delete[] data;
             }
             data = nd;
@@ -168,21 +169,22 @@ struct Box {
     bool Contains(const Vec3& p) const;
 };
 
+__forceinline Vec3 ToLocal(const Matrix4x3& r, const Vec3& p, const Vec3& c) {
+    const Vec3* m = r.m;
+    Vec3 local;
+    local.x = p.x * m[0].x + p.y * m[0].y + p.z * m[0].z
+            - c.x * m[0].x - c.y * m[0].y - c.z * m[0].z;
+    local.y = p.x * m[1].x + p.y * m[1].y + p.z * m[1].z
+            - c.x * m[1].x - c.y * m[1].y - c.z * m[1].z;
+    local.z = p.y * m[2].y + p.x * m[2].x + p.z * m[2].z
+            - c.x * m[2].x - c.y * m[2].y - c.z * m[2].z;
+    return local;
+}
 __forceinline bool Box::Contains(const Vec3& p) const {
     Matrix4x3 rotation(orientation);
     rotation.m[3] = center;
-    const Vec3* m = rotation.m;
-    Vec3 local;
-    local.x = p.x * m[0].x + p.y * m[0].y + p.z * m[0].z
-            - m[3].x * m[0].x - m[3].y * m[0].y - m[3].z * m[0].z;
-    local.y = p.x * m[1].x + p.y * m[1].y + p.z * m[1].z
-            - m[3].x * m[1].x - m[3].y * m[1].y - m[3].z * m[1].z;
-    double projectedY = (double)p.y * m[2].y;
-    local.z = projectedY + p.x * m[2].x + p.z * m[2].z
-            - m[3].x * m[2].x - m[3].y * m[2].y - m[3].z * m[2].z;
-    if ((float)fabs(local.x) <= extent.x && (float)fabs(local.y) <= extent.y && (float)fabs(local.z) <= extent.z)
-        return 1;
-    return 0;
+    const Vec3& local = ToLocal(rotation, p, center);
+    return fabsf_(local.x) <= extent.x && fabsf_(local.y) <= extent.y && fabsf_(local.z) <= extent.z;
 }
 
 struct Camera { char pad00[0x30]; Matrix4x3 transform; };
@@ -237,7 +239,7 @@ void srSector::vf32(Camera* camera, int flags, Vec<Frustum*>& visible, Vec<Frust
     Scene* scene = (Scene*)Resolve(&g_HandleTable[*h & 0xffff], *h);
     int n = boxCount;
     Matrix4x3 transform(camera->transform);
-    __declspec(align(16)) Vec3 eye;
+    Vec3 eye;
     eye = transform.m[3];
     for (int i = 0; i < n; ++i) {
         unsigned index = boxes[i].portal;
@@ -257,14 +259,15 @@ void srSector::vf32(Camera* camera, int flags, Vec<Frustum*>& visible, Vec<Frust
         Box* box = &boxes[i];
         float distance = box->plane.Distance(transform.m[3]);
         int used = 0;
+        bool ok;
         if (distance <= tolerance.x) {
-            if (!(distance >= -tolerance.x && box->Overlap(eye))) continue;
+            ok = distance >= -tolerance.x && box->Overlap(eye);
         } else {
-            if (!current->Classify(*box, tolerance) || !box->Compute(clips.arr.data[0], eye))
-                continue;
-            ++used;
+            ok = current->Classify(*box, tolerance) && box->Compute(clips.arr.data[0], eye);
+            if (ok) ++used;
         }
-        for (unsigned j = 0; j < remaining; ++j) {
+        if (ok) {
+        for (; remaining > 0; --remaining) {
             ++i;
             index = boxes[i].portal;
             handle = &scene->portals[index];
@@ -280,7 +283,7 @@ void srSector::vf32(Camera* camera, int flags, Vec<Frustum*>& visible, Vec<Frust
             Clip& clip = clips.arr.data[used];
             distance = box->plane.Distance(transform.m[3]);
             if (distance <= tolerance.x) {
-                if (distance >= -tolerance.x && box->Contains(transform.m[3])) continue;
+                if (distance >= -tolerance.x) { if (!box->Contains(transform.m[3])) continue; }
             } else {
                 if (current->Classify(*box, tolerance) && box->Compute(clip, eye)) ++used;
             }
@@ -289,6 +292,7 @@ void srSector::vf32(Camera* camera, int flags, Vec<Frustum*>& visible, Vec<Frust
         unsigned* to = &scene->sectors[other];
         srSector* next = (srSector*)Resolve(&g_HandleTable[*to & 0xffff], *to);
         next->Visit(camera, flags, visible, frustums, active, links, this, clips, tolerance);
+        }
     }
     current->state = -1;
 }

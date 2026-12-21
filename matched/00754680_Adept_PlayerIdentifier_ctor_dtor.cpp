@@ -1,4 +1,4 @@
-// STATUS: 71.0% baseline verified (unchanged)
+// STATUS: 91.0% volatile static cache in LOG_MONEY fixed the string-temp slots and size; left: this in ebx vs edi (amount swapped), 3 slot offsets
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };
@@ -60,7 +60,7 @@ struct PlayerList { Player* Find(const Identifier* id); };  // 0x4ec640
 extern PlayerList* g_players;                               // 0x1279074
 
 #define LOG_MONEY(value) do { \
-    static LogChannel* cache; \
+    static LogChannel* volatile cache; \
     LogChannel* ch = cache; \
     if (!ch) { \
         LogLock(); \

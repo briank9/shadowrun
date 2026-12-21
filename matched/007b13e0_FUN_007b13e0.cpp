@@ -1,13 +1,12 @@
-// STATUS: 43.5% (from twin 007b1520)
-// copy_backward of 0x10-byte elements (memberwise operator=, x87 for float/double), the loop in an inline
-// template taking the pointers BY VALUE, called from the function (gives the edx = last - dest induction).
+// STATUS: MATCH std::copy (forward) of 0x10-byte elements {double, float, pad}: memberwise operator= in an inline
+// template taking the pointers BY VALUE; the float (2nd member) is read via the offset register [edx+eax-8].
 struct T {
-    char npad0[4]; double f_0;
+    double f_0;
     float f_8;
     char pad_c[0x4];
     T& operator=(const T& o) { f_0 = o.f_0; f_8 = o.f_8; return *this; }
 };
-template<class B1, class B2> B2 CopyBackT(B1 f, B1 l, B2 d) { while (f != l) *--d = *--l; return d; }
+template<class B1, class B2> B2 CopyT(B1 f, B1 l, B2 d) { for (; f != l; ++d, ++f) *d = *f; return d; }
 
 // FUNCTION: 007b13e0
-T* CopyBack_007b13e0(T* first, T* last, T* dest) { return CopyBackT(first, last, dest); }
+T* Copy_007b13e0(T* first, T* last, T* dest) { return CopyT(first, last, dest); }

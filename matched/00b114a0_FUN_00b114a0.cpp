@@ -1,4 +1,4 @@
-// STATUS: 99.3% only the x-term fmul operand order of the final dot product differs (x87 commutative operand choice; follows param declaration order)
+// STATUS: MATCH (x87 commutative operand order was decided by the PARAMETER DECLARATION ORDER of this static helper: b0, b1, a, c, r)
 // Static Havok helper with register args (esi=a, eax=r, edi=c), never called directly in the exe; Caller() below exists only to get the register convention.
 // FLAGS: /O2 /Gy
 #include <math.h>
@@ -21,8 +21,7 @@ struct hkRotation { hkVector4 c0, c1, c2; };
 struct Body { char pad[0xa0]; float invInertia; };
 
 // FUNCTION: 00b114a0
-static __declspec(noinline) void FUN_00b114a0(const hkVector4& c, const hkVector4& a, const hkRotation& r,
-                                             const Body* b0, const Body* b1, float* outDot, float* outLen)
+static __declspec(noinline) void FUN_00b114a0(const Body* b0, const Body* b1, const hkVector4& a, const hkVector4& c, const hkRotation& r, float* outDot, float* outLen)
 {
     hkVector4 x0; x0.setCross(r.c0, a);
     hkVector4 x1; x1.setCross(r.c1, a);
@@ -34,6 +33,6 @@ static __declspec(noinline) void FUN_00b114a0(const hkVector4& c, const hkVector
 
 void Caller(const hkVector4& a, const hkRotation& r, const hkVector4& c, const Body* b0, const Body* b1, float* o1, float* o2)
 {
-    FUN_00b114a0(c, a, r, b0, b1, o1, o2);
-    FUN_00b114a0(a, c, r, b1, b0, o2, o1);
+    FUN_00b114a0(b0, b1, a, c, r, o1, o2);
+    FUN_00b114a0(b1, b0, c, a, r, o2, o1);
 }
