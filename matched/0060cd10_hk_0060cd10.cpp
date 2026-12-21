@@ -1,55 +1,174 @@
-// STATUS: 1.8% partial raycast group with dllimport TlsGetValue + rdtsc
-// FLAGS: /O2 /Gy
+// STATUS: 99.8% only the 2nd rdtsc temp slot differs ([esp+0x14] vs [esp+0x18]); the original timer temp likely came from inline-asm rdtsc. One shared volatile t fixed the 1st.
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /arch:SSE2 /MT
 #include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+#pragma intrinsic(__rdtsc)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls_195b8f8;
+extern unsigned long g_tls_195b754;
+extern char g_f30464[];   // "TtRayCastGroup"
+extern char g_f2f250[];   // "Et" (HK_TIMER_END)
 
-extern "C" {
-    __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+struct HkMonStream {
+    char* m_start;
+    char* m_current;
+    char* m_capacity;
+    char* m_end;
+};
+
+struct HkTimerCmd {
+    const char* m_name;
+    unsigned int m_time;
+    unsigned int m_pad;
+};
+
+class __declspec(align(16)) hkVector4 {
+public:
+    float x, y, z, w;
+    __forceinline void setMin4(const hkVector4& a, const hkVector4& b) {
+        x = a.x < b.x ? a.x : b.x;
+        y = a.y < b.y ? a.y : b.y;
+        z = a.z < b.z ? a.z : b.z;
+        w = a.w < b.w ? a.w : b.w;
+    }
+    __forceinline void setMax4(const hkVector4& a, const hkVector4& b) {
+        x = a.x > b.x ? a.x : b.x;
+        y = a.y > b.y ? a.y : b.y;
+        z = a.z > b.z ? a.z : b.z;
+        w = a.w > b.w ? a.w : b.w;
+    }
+};
+
+struct hkAabb {
+    hkVector4 m_min;
+    hkVector4 m_max;
+};
+
+struct hkpWorldRayCastInput {
+    hkVector4 m_from;
+    hkVector4 m_to;
+    int m_rest[8];
+};
+
+typedef char hkpBroadPhaseAabbCache;
+class hkpCollisionFilter;
+class hkpRayHitCollector;
+
+class hkpBroadPhase {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16();
+    virtual int getAabbCacheSize() const;
+    virtual void v18();
+    virtual void calcAabbCache(const hkAabb& aabb, hkpBroadPhaseAabbCache* cache) const;
+};
+
+class hkThreadMemory {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04();
+    virtual void* onStackOverflow(int nbytes);
+    virtual void onStackUnderflow(void* p);
+
+    struct Stack {
+        char* m_current;
+        Stack* m_prev;
+        char* m_base;
+        char* m_end;
+    };
+    int m_pad[7];
+    Stack m_stack;
+
+    static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_tls_195b754); }
+
+    __forceinline void* allocateStack(int nbytesin) {
+        int actualBytes = (nbytesin + 16) & (~((16) - 1));
+        char* p = m_stack.m_current;
+        char* end = p + actualBytes;
+        if (end <= m_stack.m_end) {
+            m_stack.m_current = end;
+            return p;
+        } else {
+            return onStackOverflow(actualBytes);
+        }
+    }
+    __forceinline void deallocateStack(void* p) {
+        m_stack.m_current = static_cast<char*>(p);
+        if (p == m_stack.m_base) {
+            onStackUnderflow(p);
+        }
+    }
+};
+
+template <typename TYPE>
+__forceinline TYPE* hkAllocateStack(int n) {
+    hkThreadMemory& mem = hkThreadMemory::getInstance();
+    return static_cast<TYPE*>(mem.allocateStack(n * sizeof(TYPE)));
 }
-extern unsigned long g_tlsStream;
+template <typename TYPE>
+__forceinline void hkDeallocateStack(TYPE* ptr) {
+    hkThreadMemory::getInstance().deallocateStack(static_cast<void*>(ptr));
+}
 
-struct TimerEntry { const char* name; unsigned int time; unsigned int pad; };
-struct TimerStream { int pad0; TimerEntry* cur; int pad8; TimerEntry* end; };
-
-__declspec(align(16)) struct hkVector4 { float x, y, z, w; };
+class hkpWorldRayCaster {
+public:
+    void castRay(const hkpBroadPhase& broadphase, const hkpWorldRayCastInput& input, const hkpCollisionFilter* filter, const hkpBroadPhaseAabbCache* cache, hkpRayHitCollector& collector);
+    void castRayGroup(const hkpBroadPhase& broadphase, const hkpWorldRayCastInput* inputArray, int numRays, const hkpCollisionFilter* filter, hkpRayHitCollector* collectorBase, int collectorStriding);
+};
 
 // FUNCTION: 0060cd10
-void __cdecl hk_0060cd10(const int* world, const hkVector4* rays, int numRays, const void* input, int outHits, int outCollector) {
-    TimerStream* s = (TimerStream*)TlsGetValue(g_tlsStream);
-    if (s->cur < s->end) {
-        s->cur->name = "TtRayCastGroup";
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        s->cur->time = t;
-        s->cur++;
+void hkpWorldRayCaster::castRayGroup(const hkpBroadPhase& broadphase, const hkpWorldRayCastInput* inputArray, int numRays, const hkpCollisionFilter* filter, hkpRayHitCollector* collectorBase, int collectorStriding)
+{
+    volatile unsigned int t;
+    {
+        HkMonStream* m = (HkMonStream*)TlsGetValue(g_tls_195b8f8);
+        if (m->m_current < m->m_end) {
+            HkTimerCmd* h = (HkTimerCmd*)m->m_current;
+            h->m_name = g_f30464;
+            _ReadWriteBarrier();
+            t = (unsigned int)__rdtsc();
+            h->m_time = t;
+            m->m_current = (char*)(h + 1);
+        }
     }
 
-    hkVector4 lo, hi;
-    lo.x = (rays[0].x < rays[1].x) ? rays[0].x : rays[1].x;
-    lo.y = (rays[0].y < rays[1].y) ? rays[0].y : rays[1].y;
-    lo.z = (rays[0].z < rays[1].z) ? rays[0].z : rays[1].z;
-    lo.w = (rays[0].w < rays[1].w) ? rays[0].w : rays[1].w;
-    hi.x = (rays[1].x < rays[0].x) ? rays[0].x : rays[1].x;
-    hi.y = (rays[1].y < rays[0].y) ? rays[0].y : rays[1].y;
-    hi.z = (rays[1].z < rays[0].z) ? rays[0].z : rays[1].z;
-    hi.w = (rays[1].w < rays[0].w) ? rays[0].w : rays[1].w;
-
-    for (int i = 0; i < numRays; ++i) {
-        const hkVector4& p = rays[i];
-        if (p.x <= lo.x) lo.x = p.x;
-        if (p.y <= lo.y) lo.y = p.y;
-        if (p.z <= lo.z) lo.z = p.z;
-        if (p.x >= hi.x) hi.x = p.x;
-        if (p.y >= hi.y) hi.y = p.y;
-        if (p.z >= hi.z) hi.z = p.z;
+    hkAabb aabb;
+    aabb.m_min.setMin4(inputArray->m_from, inputArray->m_to);
+    aabb.m_max.setMax4(inputArray->m_from, inputArray->m_to);
+    {
+        for (int i = 0; i < numRays; i++) {
+            aabb.m_min.setMin4(aabb.m_min, inputArray[i].m_to);
+            aabb.m_min.setMin4(aabb.m_min, inputArray[i].m_from);
+            aabb.m_max.setMax4(aabb.m_max, inputArray[i].m_to);
+            aabb.m_max.setMax4(aabb.m_max, inputArray[i].m_from);
+        }
     }
 
-    TimerStream* s2 = (TimerStream*)TlsGetValue(g_tlsStream);
-    if (s2->cur < s2->end) {
-        s2->cur->name = "E";
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        s2->cur->time = t;
-        s2->cur++;
+    int cacheSize = broadphase.getAabbCacheSize();
+    hkpBroadPhaseAabbCache* cache = hkAllocateStack<hkpBroadPhaseAabbCache>(cacheSize);
+    broadphase.calcAabbCache(aabb, cache);
+
+    {
+        hkpRayHitCollector* collector = collectorBase;
+        for (int i = 0; i < numRays; i++) {
+            castRay(broadphase, inputArray[i], filter, cache, *collector);
+            collector = (hkpRayHitCollector*)((char*)collector + collectorStriding);
+        }
+    }
+
+    hkDeallocateStack(cache);
+
+    {
+        HkMonStream* m = (HkMonStream*)TlsGetValue(g_tls_195b8f8);
+        if (m->m_current < m->m_end) {
+            HkTimerCmd* h = (HkTimerCmd*)m->m_current;
+            h->m_name = g_f2f250;
+            _ReadWriteBarrier();
+            t = (unsigned int)__rdtsc();
+            h->m_time = t;
+            m->m_current = (char*)(h + 1);
+        }
     }
 }

@@ -1,4 +1,4 @@
-// STATUS: 74.8% structure/calls/statics match; ebx pushed late (orig pushes ebx+esi before self.Get) and the Face slot address hoisted (add edi,0x1e8) in the goal branch
+// STATUS: 84.1% only diff: goal-branch Face vcall slot address folded early (add edi,0x1e8 before the Vec3 ctor call; orig uses [edi+0x1e8] after)
 struct Vec3 { float x, y, z;
   Vec3() {}
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -189,34 +189,39 @@ struct State_Berserk : gaia::State_nullLower {
   char f47;
   char f48;
   bool vf32();
+  __forceinline void Run();
 };
 // FUNCTION: 00822a00
 bool State_Berserk::vf32()
 {
   gaia::State_nullLower::vf32();
   if (!active) return true;
+  Run();
+  return true;
+}
+__forceinline void State_Berserk::Run()
+{
   Bot* bot = self.Get();
   if (!f47 && f45) bot->sub->SetScale(1.0f);
   Tgt* tgt = bot->GetTarget(1);
   if (bot->sense->Check(2.0f)) {
     char* p = bot->sense->Found();
-    if (!p) return true;
+    if (!p) return;
     Ang a; a.From(p + 0x38c);
     Vec3 v(a.x, a.y, a.z);
     bot->Face(&v);
-    return true;
+    return;
   }
   const Vec3& m = MaxV();
   const Vec3& g = bot->goal;
   if ((g.x != m.x || g.y != m.y || g.z != m.z) && f48) {
     bot->Face(&Vec3(bot->sub->pos, g));
-    return true;
+    return;
   }
   if (!f47 && tgt) {
     Vec3 buf;
     Vec3* q = tgt->Pos(&buf)->Get();
     bot->Face(q);
   }
-  return true;
 }
 }

@@ -1,4 +1,4 @@
-// STATUS: 45.0% structure+layout right; ps major compares come out as mov eax,ebx;shr eax,8;cmp al (orig cmp bh,N), vs minor re-read from memory in 2 cases (orig al)
+// STATUS: 56.0% vs part matches (unsigned + byte-pointer reads); ps major compares still mov eax,ebx;shr eax,8;cmp al where orig has cmp bh,N (only the first byte-accessed value per function seems to get the high-byte form)
 // Shader_CheckModelSupport: walk every pass of an effect technique and check that its shader versions fit the
 // configured vertex/pixel shader models and the device's profiles.
 struct Connect {
@@ -108,38 +108,38 @@ bool Shader_CheckModelSupport(Effect* effect, void* tech)
     TechDesc td(effect, tech);
     for (unsigned i = 0; i < td.passes; i++) {
         PassDesc pd(effect, effect->GetPass(tech, i));
-        Ver vs; vs.d = (unsigned short)D3DXGetShaderVersion(pd.vs);
-        Ver ps; ps.d = (unsigned short)D3DXGetShaderVersion(pd.ps);
+        unsigned vs = (unsigned short)D3DXGetShaderVersion(pd.vs);
+        unsigned ps = (unsigned short)D3DXGetShaderVersion(pd.ps);
         switch (vsModel) {
         case 0:
-            if (HI(vs) > 1) return false; if (HI(vs) == 1) { if (LO(vs) > 1) return false; }
+            if (((unsigned char*)&vs)[1] > 1) return false; if (((unsigned char*)&vs)[1] == 1) { if (((unsigned char*)&vs)[0] > 1) return false; }
             break;
         case 1:
-            if (HI(vs) > 2) return false; if (HI(vs) == 2) { if (LO(vs) > 0) return false; }
+            if (((unsigned char*)&vs)[1] > 2) return false; if (((unsigned char*)&vs)[1] == 2) { if (((unsigned char*)&vs)[0] > 0) return false; }
             break;
         case 2:
-            if (HI(vs) > 3) return false; if (HI(vs) == 3) { if (LO(vs) > 0) return false; }
+            if (((unsigned char*)&vs)[1] > 3) return false; if (((unsigned char*)&vs)[1] == 3) { if (((unsigned char*)&vs)[0] > 0) return false; }
             break;
         }
         switch (psModel) {
         case 4:
-            if (HI(ps) > 3) return false; if (HI(ps) == 3) { if (LO(ps) > 0) return false; }
+            if (((unsigned char*)&ps)[1] > 3) return false; if (((unsigned char*)&ps)[1] == 3) { if (((unsigned char*)&ps)[0] > 0) return false; }
             break;
         case 2:
         case 3:
-            if (HI(ps) > 2) return false; if (HI(ps) == 2) { if (LO(ps) > 1) return false; }
+            if (((unsigned char*)&ps)[1] > 2) return false; if (((unsigned char*)&ps)[1] == 2) { if (((unsigned char*)&ps)[0] > 1) return false; }
             break;
         case 1:
-            if (HI(ps) > 2) return false; if (HI(ps) == 2) { if (LO(ps) > 0) return false; }
+            if (((unsigned char*)&ps)[1] > 2) return false; if (((unsigned char*)&ps)[1] == 2) { if (((unsigned char*)&ps)[0] > 0) return false; }
             break;
         case 0:
-            if (HI(ps) > 1) return false; if (HI(ps) == 1) { if (LO(ps) > 1) return false; }
+            if (((unsigned char*)&ps)[1] > 1) return false; if (((unsigned char*)&ps)[1] == 1) { if (((unsigned char*)&ps)[0] > 1) return false; }
             break;
         }
         const char* vp = g_device->GetVSProfile(0);
         const char* pp = g_device->GetPSProfile(0);
-        if (vp && (int)HI(vs) > vp[3] - '0') return false;
-        if (pp && (int)HI(ps) > pp[3] - '0') return false;
+        if (vp && (int)((unsigned char*)&vs)[1] > vp[3] - '0') return false;
+        if (pp && (int)((unsigned char*)&ps)[1] > pp[3] - '0') return false;
     }
     return true;
 }

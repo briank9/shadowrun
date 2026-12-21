@@ -1,4 +1,4 @@
-// STATUS: 13.8% structure/frame/node+hash_set+list right; this/src esi<->edi swapped and id hoisted to ebp at entry (orig loads id per call path, merges vcall paths B+C instead of A+C), 3 bytes short
+// STATUS: 73.4% GetCost takes (const unsigned& id, const Src* const& src) -> right length; still this/src esi<->edi swapped, id hoisted to ebp at entry (orig reloads it per call path), vcall paths merged A+B instead of B+C
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // gaia::AIUtil_AStar open-list insert: cost = vf2(id, from, ref, &w, k); if id not yet in maps[k], build a node,
 // insert it into the cost-sorted open list (dropping it if the id is already queued) and record id in maps[k].
@@ -78,7 +78,7 @@ struct AIUtil_AStar {
   char pad_24[0x30 - 0x24];
   Map maps[1];       // 0x30, stride 0x28
   void Push(unsigned id, const Src* src, int k);
-  __forceinline float GetCost(unsigned id, const Src* src, float* w, int k) {
+  __forceinline float GetCost(const unsigned& id, const Src* const& src, float* w, int k) {
     float r;
     if (src) {
       *w = src->w;
