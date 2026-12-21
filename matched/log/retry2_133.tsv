@@ -1,0 +1,1 @@
+00b12630	50.2	1503	37	/O2 /Gy /GS-	improved from 0.0%: first full source (secant TOI loop, weld, velocity, refinement, addToi); remaining diffs are x87 operand order, stack slots and register choice

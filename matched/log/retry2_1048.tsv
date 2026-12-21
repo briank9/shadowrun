@@ -1,0 +1,1 @@
+00969950	27.0	784	70	/O2 /Gy /EHsc /arch:SSE2	improved from 0.5%: full rewrite from asm (3 switches, handle resolve, double-promoted Vec3 math), size now equal; left: anim/a edi<->ebp swap, case 8/9 slot layout, case-5 pitch block order
