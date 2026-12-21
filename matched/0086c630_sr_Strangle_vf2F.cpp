@@ -1,4 +1,4 @@
-// STATUS: 14.0% this/zero/slots registers permuted (orig edi/ebx/esi), frame slot order of scalars and 0x88-0x170 locals differs, SSE2 scheduling | improved from 13.7% by signed slot loop, normals/positions copy order, knobs pins/joins
+// STATUS: 24.0% structure recovered (aligned insns 0.90 regs+offsets masked, 0.83 regs kept); left: SSE2 scheduling of the ray-table block, y-first term order in two inlined transforms, frame order of 12-byte locals (offset packed with end/euler temp), positions/normals arrays swapped in the frame | notes: matched/scratch/fable3_big1/
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -92,9 +92,9 @@ struct Vec3 {
 struct __declspec(align(16)) Matrix {
     float m[4][3];
     void Identity() {
-        J_(m)[0][0] = g_one;  { float& q = m[0][1]; q = g_zero; } m[0][2] = g_zero;
-        m[1][0] = g_zero; m[1][1] = g_one;  { float& q = m[1][2]; q = g_zero; }
-        { float& q = m[2][0]; q = g_zero; } m[2][1] = g_zero; m[2][2] = g_one;
+        m[0][0] = g_one;  m[0][1] = g_zero; m[0][2] = g_zero;
+        m[1][0] = g_zero; m[1][1] = g_one;  m[1][2] = g_zero;
+        m[2][0] = g_zero; m[2][1] = g_zero; m[2][2] = g_one;
         m[3][0] = g_zero; m[3][1] = g_zero; m[3][2] = g_zero;
     }
     void SetPosition(const Vec3& v) {
@@ -102,9 +102,14 @@ struct __declspec(align(16)) Matrix {
     }
     void SetFromEulerAngles(const Vec3& rot);
     void BuildOrthonormalFrame(const Vec3& n, int y, int x, int z);
+    __forceinline void Transform(const Vec3& v, Vec3& out) const {
+        out.x = v.x*m[0][0] + v.y*m[1][0] + v.z*m[2][0] + m[3][0];
+        out.y = v.x*m[0][1] + v.y*m[1][1] + v.z*m[2][1] + m[3][1];
+        out.z = v.x*m[0][2] + v.y*m[1][2] + v.z*m[2][2] + m[3][2];
+    }
     __forceinline Vec3 Transform(const Vec3& v) const {
         Vec3 out;
-        { float& q = out.x; q = v.x*m[0][0] + v.y*m[1][0] + v.z*m[2][0] + m[3][0]; }
+        out.x = v.x*m[0][0] + v.y*m[1][0] + v.z*m[2][0] + m[3][0];
         out.y = v.x*m[0][1] + v.y*m[1][1] + v.z*m[2][1] + m[3][1];
         out.z = v.x*m[0][2] + v.y*m[1][2] + v.z*m[2][2] + m[3][2];
         return out;
@@ -201,15 +206,14 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
     int slotIndex;
     Slot* slot = 0;
     int n = slots.size();
-    for (int i = 0; i < n; ++i) {
-        Slot* s = slots[i];
+    for (slotIndex = 0; slotIndex < n; ++slotIndex) {
+        Slot* s = slots[slotIndex];
         if (!s) {
-            slotIndex = i;
-            slot = slots[i] = new Slot;
+            slot = new Slot;
+            slots[slotIndex] = slot;
             break;
         }
         if (s->count == -1) {
-            slotIndex = i;
             slot = s;
             break;
         }
@@ -227,37 +231,37 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
     look.ToYawPitch(direction);
     Matrix world;
     world.Identity();
-    Vec3 origin = position;
-    world.SetPosition(origin);
+    Vec3 origin;
+    world.m[3][0] = origin.x = position.x; world.m[3][1] = origin.y = position.y; world.m[3][2] = origin.z = position.z;
+    float ny = normal.y;
     float roll = 0.0f;
-    if (normal.y < 0.7f)
+    if (ny < 0.7f)
         roll = 3.1415927f;
     world.SetFromEulerAngles(Vec3(look.x, look.y, roll));
 
     Vec3 positions[12], normals[12];
     positions[0] = origin;
-    normals[0] = normal;
+    normals[0].x = normal.x;
+    normals[0].y = ny;
+    normals[0].z = normal.z;
     int count = 1;
     Vec3 starts[11], ends[11];
     bool chain[11];
-    float nearX = r * .7f;
-    float farX = r * .8f;
-    float half = r * .5f;
     const float nearZ = -.4f, farZ = -3.0f, step = .3f;
     starts[0] = Vec3(0, 0, nearZ);
-    ends[0] = Vec3(0, J_(r), nearZ + step);
+    ends[0] = Vec3(0, r, nearZ + step);
     chain[0] = false;
     starts[1] = Vec3(0, 0, nearZ);
-    ends[1] = Vec3(nearX, nearX, nearZ + step);
+    ends[1] = Vec3(r * .7f, r * .7f, nearZ + step);
     chain[1] = true;
     starts[2] = ends[1];
-    ends[2] = Vec3(nearX, nearX - r, nearZ + 2*step);
-    VOL_(chain[2]) = false;
+    ends[2] = Vec3(ends[1].x, ends[1].y - r, ends[1].z + step);
+    chain[2] = false;
     starts[3] = Vec3(0, 0, nearZ);
-    ends[3] = Vec3(-nearX, nearX, nearZ + step);
+    ends[3] = Vec3(-r * .7f, r * .7f, nearZ + step);
     chain[3] = true;
     starts[4] = ends[3];
-    ends[4] = Vec3(-nearX, nearX - r, nearZ + 2*step);
+    ends[4] = Vec3(ends[3].x, ends[3].y - r, ends[3].z + step);
     chain[4] = false;
     starts[5] = Vec3(0, 0, farZ);
     ends[5] = Vec3(0, r, farZ + step);
@@ -266,24 +270,24 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
     ends[6] = Vec3(0, -r, farZ + step);
     chain[6] = false;
     starts[7] = Vec3(0, 0, farZ);
-    ends[7] = Vec3(farX, half, farZ + step);
+    ends[7] = Vec3(r * .8f, r * .5f, farZ + step);
     chain[7] = true;
     starts[8] = ends[7];
-    ends[8] = Vec3(farX, half - r, farZ + 2*step);
+    ends[8] = Vec3(ends[7].x, ends[7].y - r, ends[7].z + step);
     chain[8] = false;
     starts[9] = Vec3(0, 0, farZ);
-    ends[9] = Vec3(-farX, half, farZ + step);
+    ends[9] = Vec3(-r * .8f, r * .5f, farZ + step);
     chain[9] = true;
     starts[10] = ends[9];
-    ends[10] = Vec3(-farX, half - r, farZ + 2*step);
+    ends[10] = Vec3(ends[9].x, ends[9].y - r, ends[9].z + step);
     chain[10] = false;
 
     // A chained ray starts at the previous world-space hit.
     bool local = true;
-    for (unsigned i = 0; count < data->maxCount && i < 11 && count < 12; ++i) {
-        Vec3 start;
+    Vec3 start;
+    for (int i = 0; count < data->maxCount && i < 11 && count < 12; ++i) {
         if (local)
-            start = world.Transform(starts[i]);
+            world.Transform(starts[i], start);
         else
             start = starts[i];
         Vec3 end = world.Transform(ends[i]);
@@ -292,8 +296,8 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
         bool blocked;
         if (Raycast(start, end, 2, player, hit, hitNormal, blocked) && !blocked) {
             if ((start - hit).LengthSquared() > .0625f) {
-                positions[count] = hit;
                 normals[count] = hitNormal;
+                positions[count] = hit;
                 ++count;
             }
             if (chain[i]) {
@@ -305,19 +309,20 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
 
     // Each point consumes its random offset even when the send limit has been reached.
     int sent = 0;
-    for (unsigned i = 0; i < count; ++i) {
-        Vec3 offset;
+    Vec3 offset;
+    for (int i = 0; i < count; ++i) {
         offset.x = RandomRange(-spread, spread);
         offset.z = RandomRange(-spread, spread);
         offset.y = RandomRange(data->minHeight, data->maxHeight);
         if (sent < limit) {
-            Vec3 pos = positions[i];
             Vec3 axis = normals[i];
+            Vec3 pos = positions[i];
             Matrix basis;
             basis.Identity();
             basis.BuildOrthonormalFrame(axis, 1, 0, 2);
             pos += basis.Transform(offset);
-            Vec3 rotation = Vec3::Zero();
+            Vec3 rotation;
+            rotation.z = Vec3::Zero().z;
             rotation.y = RandomRange(-3.1415927f, 3.1415927f);
             rotation.x = RandomRange(0, data->tilt);
             Matrix adjust;
@@ -327,7 +332,8 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
             result.Multiply(adjust, basis);
             Angles angles;
             angles.FromMatrix(result);
-            g_game->SendMagic(owner, GetMagic(), pos, angles, 0, slotIndex);
+            Game* game = g_game;
+            game->SendMagic(owner, GetMagic(), pos, angles, 0, slotIndex);
             ++sent;
         }
     }

@@ -2604,3 +2604,17 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   * Pointer stored right before a loop and reloaded inside = two variables (a reused cursor + a copy taken before the loop).
   * If knobs pins the same member at 2 sites, pin it at EVERY site (5 `{ Color& q = dst.background; q = c; }`, 91 -> 96.1%). Re-test every knob after
     each structural fix (a stale J_ cost 3%). Tool: matched/scratch/fable3_big4/delta.py lists where the byte drift changes; fix the first one.
+- BIG FUNCTION 0086c630 (sr::Strangle::vf2F, 5.3 KB, 14 -> 24% bytes, aligned insns 0.64 -> 0.90; Fable big1):
+  * At 5 KB the byte score is useless (went 14 -> 9.6 -> 14 -> 10.9 -> 21 -> 24 while the aligned ratio rose steadily): rank by matched instructions
+    in an address range (matched/scratch/fable3_big1/ms.py --range; fm.py = frame offset map).
+  * FRAME LAYOUT FOLLOWS REFERENCE DENSITY, not declaration order: address-taken locals sorted by reference count (refs/size), most-referenced
+    lowest, ties to the earlier first use; char arrays on top. "Slot order differs" = a reference-count difference (extra reloads / a packed temp).
+    `sub esp` too small by one object = a block-scope declaration the original has at function scope.
+  * Sub-expression computed twice where ours CSEs = the source reads the operand back from a just-written array element
+    (`ends[2] = Vec3(ends[1].x, ends[1].y - r, ...)`).
+  * Three zero registers after a handle resolve, index spilled at each break = the loop variable IS the result variable (`for (slotIndex = 0; ...)`).
+  * Receiver global loaded into a callee-saved reg before a nested arg call = a named local right before the call (`Game* game = g_game;
+    game->SendMagic(owner, GetMagic(), ...)`) - flipped the register allocation of the whole function (10.9 -> 21.2%).
+  * Each transform component converted and stored right after it is computed = an OUT-PARAMETER transform (`world.Transform(in, out)`), not return-by-value.
+  * One xmm load stored twice = chained assignment `world.m[3][0] = origin.x = position.x;`. Only z stored from a static zero = `v.z = Vec3::Zero().z;`.
+    A ctor temp `Vec3(a, b, c)` evaluates right-to-left (loads z first); memberwise statements load x, y, z.
