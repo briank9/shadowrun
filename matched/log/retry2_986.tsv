@@ -1,0 +1,1 @@
+0064f0b0	97.8	633	52	default	improved from 82.4%: SetFlag(true) before address stores + ref-form text store; Name()/J_ log args fix reg rotation; text zeroed in derived ctor body (no TextValue ctor) fixes +1 byte; left: old/low ebx/ebp swap, next.value store order

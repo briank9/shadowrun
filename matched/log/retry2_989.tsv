@@ -1,0 +1,1 @@
+00c0bd10	99.3	1800	30	/O2 /Gy	improved from 98.8%: no-code self-assigns dAa.x after s1 and a.ang.x after a.ang.addR3 (sink); left ia.mul3 x and b.ang.addR3 y x87 operand order

@@ -1,8 +1,10 @@
-// STATUS: 44.0% Same column-wise product, SSE2 load order and register allocation differ.
-struct Mat43 { float m[4][3]; };
+// STATUS: 52.4% Same column-wise double-precision product; SSE2 scheduling/operand roles differ from r10 on (a11 product first, col1+ a vs b mulsd dest).
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct Mat43 { float m[4][3]; __forceinline float operator()(int i, int j) const { return m[i][j]; } __forceinline const float* operator[](int i) const { return m[i]; } };
 struct __declspec(align(16)) Mat44 {
     float m[4][4];
     __forceinline float operator()(int i, int j) const { return m[i][j]; }
+    __forceinline const float* operator[](int i) const { return m[i]; }
 };
 struct Transform {
     Mat44 matrix;
@@ -28,17 +30,17 @@ __forceinline void Multiply(Mat44& r, const Mat43& a, const Mat44& b)
     const float b10 = b(1,0);
     const float a01 = a.m[0][1];
     const float b00 = b(0,0);
-    const float a00 = a.m[0][0];
+    const float a00 = J_(a.m[0][0]);
     const float b20 = b(2,0);
     r.m[0][0] = a00 * b00 + a01 * b10 + a.m[0][2] * b20;
     r.m[1][0] = a.m[1][0] * b00 + a.m[1][1] * b10 + a.m[1][2] * b20;
     r.m[2][0] = a.m[2][0] * b00 + a.m[2][1] * b10 + a.m[2][2] * b20;
-    r.m[3][0] = a.m[3][0] * b00 + a.m[3][1] * b10 + a.m[3][2] * b20 + b(3,0);
+    { float& q = r.m[3][0]; q = (double)(a.m[3][0] * b00) + a.m[3][1] * b10 + a.m[3][2] * b20 + b[3][0]; }
 
     const float b01 = b(0,1);
     const float b11 = b(1,1);
     r.m[0][1] = b01 * a00 + b11 * a01 + b(2,1) * a.m[0][2];
-    r.m[1][1] = b01 * a.m[1][0] + b11 * a.m[1][1] + b(2,1) * a.m[1][2];
+    r.m[1][1] = (double)(b01 * a.m[1][0]) + b11 * a.m[1][1] + (double)(b(2,1) * a.m[1][2]);
     r.m[2][1] = b(0,1) * a.m[2][0] + b(1,1) * a.m[2][1] + b(2,1) * a.m[2][2];
     r.m[3][1] = b(0,1) * a.m[3][0] + b(1,1) * a.m[3][1] + b(2,1) * a.m[3][2] + b(3,1);
 
