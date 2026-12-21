@@ -5,11 +5,11 @@ struct Application {
   void __cdecl vf33();
 };
 
-extern char g_f1e960;
-int __cdecl Stub_ReturnZero_004811e0(void*);
+extern char g_f1bc50;
+int __cdecl Stub_ReturnZero_004811c0(void*);
 
 void Application::vf33() {
-  if (Stub_ReturnZero_004811e0(&g_f1e960) != 0) {
+  if (Stub_ReturnZero_004811c0(&g_f1bc50) != 0) {
     __debugbreak();
   }
 }

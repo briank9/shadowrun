@@ -1,5 +1,5 @@
 // STATUS: MATCH
-extern "C" __declspec(dllimport) void __cdecl free(void*);
+extern "C" __declspec(dllimport) void __cdecl _aligned_free(void*);
 struct Heap {
     virtual void* Alloc(unsigned) = 0;
     virtual void Release(void*) = 0;
@@ -22,6 +22,6 @@ void __stdcall Mem_FreeOrRelease(unsigned char* p, Heap* allocator) {
             g_manager->Release(p, &heap);
         }
     } else {
-        free(p);
+        _aligned_free(p);
     }
 }

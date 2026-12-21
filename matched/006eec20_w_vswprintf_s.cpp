@@ -1,7 +1,7 @@
 // STATUS: MATCH
-extern "C" __declspec(dllimport) int vsprintf_s(char* buf, unsigned int n, const char* fmt, char* ap);
+extern "C" __declspec(dllimport) int vswprintf_s(wchar_t* buf, unsigned int n, const wchar_t* fmt, wchar_t* ap);
 
-// FUNCTION: 006eec20 ?w_vsprintf_s@@YAXPADPBDD@Z
-void w_vsprintf_s(char* buf, const char* fmt, char a) {
-  vsprintf_s(buf, 0x100, fmt, &a);
+// FUNCTION: 006eec20 ?w_vswprintf_s@@YAXPADPBDD@Z
+void w_vswprintf_s(wchar_t* buf, const wchar_t* fmt, wchar_t a) {
+  vswprintf_s(buf, 0x100, fmt, &a);
 }

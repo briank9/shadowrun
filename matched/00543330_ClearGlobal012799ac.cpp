@@ -1,7 +1,7 @@
 // STATUS: MATCH
-extern int DAT_01268e5c;
+extern int DAT_012799ac;
 
 // FUNCTION: 00543330
 void Global_ClearFlag5c(void) {
-    DAT_01268e5c = 0;
+    DAT_012799ac = 0;
 }

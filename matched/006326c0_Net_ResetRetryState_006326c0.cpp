@@ -1,5 +1,5 @@
 // STATUS: MATCH
-extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
+extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 struct Peer {
     char pad[0x68];
     int state;
@@ -22,7 +22,7 @@ void Network::resetRetryState(int value) {
         primary->reset(value);
     if (secondary && secondary->state == 7)
         secondary->reset(value);
-    last = GetTickCount();
+    last = timeGetTime();
     count = 0;
     delay = value;
 }

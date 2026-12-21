@@ -1,6 +1,6 @@
 // STATUS: MATCH
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
-extern "C" __declspec(dllimport) void __stdcall CloseHandle(void* h);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
+extern "C" __declspec(dllimport) void __stdcall InterlockedDecrement(void* h);
 struct Locks2 {
   char pad_0[0x18];
   char csA[0x18];
@@ -10,6 +10,6 @@ struct Locks2 {
 // FUNCTION: 00453920
 void Locks2::Close() {
   char* a = csA;
-  CloseHandle(a + 0x18);
-  DeleteCriticalSection(a);
+  InterlockedDecrement(a + 0x18);
+  LeaveCriticalSection(a);
 }

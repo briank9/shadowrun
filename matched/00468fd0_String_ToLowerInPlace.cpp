@@ -1,6 +1,6 @@
 // STATUS: MATCH
 extern "C" __declspec(dllimport) unsigned int __cdecl _mbstrnlen(const unsigned char* s, unsigned int maxlen);
-extern "C" __declspec(dllimport) int __cdecl _mbsupr_s(unsigned char* s, unsigned int size);
+extern "C" __declspec(dllimport) int __cdecl _mbslwr_s(unsigned char* s, unsigned int size);
 void __stdcall Str_CowReserve(unsigned char* p);
 
 struct MbsHolder {
@@ -16,5 +16,5 @@ __declspec(noinline) void MbsHolder::ToUpperMbcs()
   }
   unsigned char* p = s;
   unsigned int n = _mbstrnlen(s, 0x7fffffff);
-  _mbsupr_s(p, n + 1);
+  _mbslwr_s(p, n + 1);
 }

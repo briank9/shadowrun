@@ -2,7 +2,7 @@
 // FUNCTION: 00b85ba6
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
 extern void* g_01988680;
-extern "C" void __stdcall sub_00b75ba0(void*);
+extern "C" void __stdcall sub_00b75ba6(void*);
 void Wrap_ReleaseGlobalRef() {
-    sub_00b75ba0(g_01988680);
+    sub_00b75ba6(g_01988680);
 }

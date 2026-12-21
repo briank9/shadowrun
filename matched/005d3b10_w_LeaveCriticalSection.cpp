@@ -3,9 +3,9 @@
 struct W_Holder {
     char pad_0[0xa98];
     CRITICAL_SECTION cs;
-    void w_EnterCriticalSection();
+    void w_LeaveCriticalSection();
 };
 // FUNCTION: 005d3b10
-void W_Holder::w_EnterCriticalSection() {
-    EnterCriticalSection(&cs);
+void W_Holder::w_LeaveCriticalSection() {
+    LeaveCriticalSection(&cs);
 }

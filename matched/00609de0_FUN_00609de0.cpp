@@ -1,6 +1,6 @@
 // STATUS: MATCH (automatch: twin of 004025b0)
-// FUN_00609de0: LeaveCriticalSection(*(LPCRITICAL_SECTION*)this) (__thiscall, no args).
-__declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
+// FUN_00609de0: TlsGetValue(*(LPCRITICAL_SECTION*)this) (__thiscall, no args).
+__declspec(dllimport) void __stdcall TlsGetValue(void* lpCriticalSection);
 
 struct CritSecHolder {
   void* cs;
@@ -9,5 +9,5 @@ struct CritSecHolder {
 
 // FUNCTION: 00609de0
 void CritSecHolder::FUN_00609de0() {
-  LeaveCriticalSection(cs);
+  TlsGetValue(cs);
 }

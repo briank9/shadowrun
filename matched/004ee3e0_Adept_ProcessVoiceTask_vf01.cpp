@@ -3,15 +3,15 @@
 struct AudioTaskWork {
   void Run();
 };
-extern AudioTaskWork* g_ProcessAudioTask_1279030;
+extern AudioTaskWork* g_ProcessAudioTask_1278d08;
 
 struct ProcessAudioTask {
   bool vf01();
 };
 
 bool ProcessAudioTask::vf01() {
-  if (g_ProcessAudioTask_1279030) {
-    g_ProcessAudioTask_1279030->Run();
+  if (g_ProcessAudioTask_1278d08) {
+    g_ProcessAudioTask_1278d08->Run();
   }
   return false;
 }

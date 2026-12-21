@@ -1,7 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b80e1d)
-extern int DAT_01988578;
+extern int DAT_01279074;
 
 // FUNCTION: 0044fd60
 int FUN_0044fd60() {
-  return DAT_01988578;
+  return DAT_01279074;
 }

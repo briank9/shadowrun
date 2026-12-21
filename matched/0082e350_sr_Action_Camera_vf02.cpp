@@ -23,7 +23,7 @@ struct Action {
 };
 
 void __cdecl Archive_WriteWString(Archive* ar, void* s);
-void __cdecl Wrap_Call_00585c50(Archive* ar, void* p);
+void __cdecl Wrap_Call_005f59e0(Archive* ar, void* p);
 
 struct Action_Camera : Action {
   char field_58[4];
@@ -46,7 +46,7 @@ void Action_Camera::vf02(Archive* ar, Action_Params* p) {
   if (p->field_c <= 0) {
     ar->Write(field_58, 4);
     Archive_WriteWString(ar, buffer_5c);
-    Wrap_Call_00585c50(ar, field_0x60);
+    Wrap_Call_005f59e0(ar, field_0x60);
     ar->Write(field_8c, 4);
     ar->Write(field_90, 8);
     ar->Write(&field_9c, 1);

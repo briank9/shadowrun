@@ -2,7 +2,7 @@
 // FLAGS: /O2 /Gy
 // FUNCTION: 00700fa0
 struct AllocDesc { int x; };
-extern AllocDesc k_desc_11e86e0;
+extern AllocDesc k_desc_1942e50;
 void* operator new[](unsigned int bytes, AllocDesc& d);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;
@@ -20,7 +20,7 @@ void Arr4::Assign(const Vec4* src, int n) {
         if (n > 0) {
             if (data) Mem_FreeOrRelease(data, g_heap);
             count = n;
-            data = new (k_desc_11e86e0) Vec4[n];
+            data = new (k_desc_1942e50) Vec4[n];
         } else {
             Mem_FreeOrRelease(data, g_heap);
             data = 0;

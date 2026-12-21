@@ -1,10 +1,10 @@
 // STATUS: MATCH
-int* __cdecl Callee_004ee4f0(int a, int b);
+int* __cdecl Callee_00bc67c0(int a, int b);
 
 // FUNCTION: 00bc6f00
 void __cdecl FUN_004ee770(void)
 {
-    int* p = Callee_004ee4f0(1, 0);
+    int* p = Callee_00bc67c0(1, 0);
     if (p != 0) {
         *p = (int)p;
     }

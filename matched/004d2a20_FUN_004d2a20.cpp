@@ -3,12 +3,12 @@
 struct GlobalObj {
     virtual void Release(int flags);
 };
-extern GlobalObj* g_obj_0126e4c4;
+extern GlobalObj* g_obj_01278ccc;
 
 void FUN_004d2a20(void)
 {
-    if (g_obj_0126e4c4 != 0) {
-        g_obj_0126e4c4->Release(1);
+    if (g_obj_01278ccc != 0) {
+        g_obj_01278ccc->Release(1);
     }
-    g_obj_0126e4c4 = 0;
+    g_obj_01278ccc = 0;
 }

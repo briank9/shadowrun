@@ -1,7 +1,7 @@
 // STATUS: MATCH
-// cdecl wrapper: strcpy_s(p1, 0x208, p2) through the import (sister 00985de0 uses 0x100)
-extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned int size, const char* src);
+// cdecl wrapper: wcscat_s(p1, 0x208, p2) through the import (sister 00985de0 uses 0x100)
+extern "C" __declspec(dllimport) int wcscat_s(wchar_t* dst, unsigned int size, const wchar_t* src);
 // FUNCTION: 004119f0
-void w_strcpy_s208(char* p1, char* p2) {
-    strcpy_s(p1, 0x208, p2);
+void w_strcpy_s208(wchar_t* p1, wchar_t* p2) {
+    wcscat_s(p1, 0x208, p2);
 }

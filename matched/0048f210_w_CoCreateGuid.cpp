@@ -1,6 +1,6 @@
 // STATUS: MATCH
-// w_DeleteCriticalSection: pushes ecx (the critical section) and tail-calls DeleteCriticalSection through the IAT
-__declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
+// w_CoCreateGuid: pushes ecx (the critical section) and tail-calls CoCreateGuid through the IAT
+__declspec(dllimport) void __stdcall CoCreateGuid(void* cs);
 
 // FUNCTION: 0048f210
-void __fastcall w_DeleteCriticalSection(void* cs) { DeleteCriticalSection(cs); }
+void __fastcall w_CoCreateGuid(void* cs) { CoCreateGuid(cs); }

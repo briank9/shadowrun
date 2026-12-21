@@ -1,5 +1,5 @@
 // STATUS: MATCH
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
+extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* h);
 extern "C" __declspec(dllimport) int __stdcall DeleteObject(void*);
 
 namespace TnT {
@@ -24,7 +24,7 @@ void TnT::LspUploadManager::vf0B() {
     f_af = true;
     f_b5 = false;
     if (!s3()) {
-        CloseHandle(h1);
+        ResetEvent(h1);
         DeleteObject(h2);
     }
 }

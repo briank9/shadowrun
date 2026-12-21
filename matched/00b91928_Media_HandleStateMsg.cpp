@@ -15,7 +15,7 @@ int __stdcall Wrap_ForwardIfNonZero(int p, int a, unsigned b, void* c);
 int __stdcall Wrap_NullCheckCall3db8(int p, void* a);
 int __stdcall Class_GetPairOrFail(int h, float* w, float* hh);
 int __stdcall Com_CreateObjectWithRef(unsigned color, int* brush);
-int __stdcall Wrap_Unk_00ba4875(int dc, int brush);
+int __stdcall Wrap_Unk_00ba5f16(int dc, int brush);
 int __stdcall Ref_AddIfNonNull(int brush);
 
 struct Sub {
@@ -76,7 +76,7 @@ int Self::HandleStateMsg(Msg* m)
             Class_GetPairOrFail(h, &w, &hh);
             int brush;
             Com_CreateObjectWithRef(0xff888888, &brush);
-            Wrap_Unk_00ba4875(dc, brush);
+            Wrap_Unk_00ba5f16(dc, brush);
             XRect rc;
             rc.x0 = 0.0f;
             rc.y0 = 0.0f;

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-extern "C" __declspec(dllimport) long __cdecl _time32(long* t);
+extern "C" __declspec(dllimport) long __cdecl _time64(long* t);
 extern "C" __declspec(dllimport) void __cdecl srand(unsigned int seed);
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 
@@ -15,7 +15,7 @@ struct Dice {
 void Dice::vf01(int seed)
 {
     if (seed == 1)
-        seed = _time32(0);
+        seed = _time64(0);
     m_seed = seed;
     srand(seed);
     m_index = 0;

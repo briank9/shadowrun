@@ -1,6 +1,6 @@
 // STATUS: MATCH (capacity stored through a reference: int& cr = capacity; cr = n;)
 struct AllocDesc { int x; };
-extern AllocDesc k_desc_1279918;
+extern AllocDesc k_desc_11e86e0;
 void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
 
 #ifndef MFR_THROW
@@ -27,7 +27,7 @@ void Arr::SetN(int n)
         return;
     }
     if (n > 0) {
-        unsigned* nd = new (k_desc_1279918) unsigned[n];
+        unsigned* nd = new (k_desc_11e86e0) unsigned[n];
         if (data) {
             int c = n < capacity ? n : capacity;
             while (c) {

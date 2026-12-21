@@ -4,15 +4,15 @@ struct LogObj {
     void FlushBuffers();
 };
 
-extern LogObj* DAT_01268d40;
+extern LogObj* DAT_01268e50;
 
 // FUNCTION: 0047f2f0
 void Log_ShutdownGlobal() {
-    if (DAT_01268d40 != 0) {
-        DAT_01268d40->FlushBuffers();
-        if (DAT_01268d40 != 0) {
-            DAT_01268d40->Release(1);
+    if (DAT_01268e50 != 0) {
+        DAT_01268e50->FlushBuffers();
+        if (DAT_01268e50 != 0) {
+            DAT_01268e50->Release(1);
         }
-        DAT_01268d40 = 0;
+        DAT_01268e50 = 0;
     }
 }

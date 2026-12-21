@@ -1,6 +1,6 @@
 // STATUS: MATCH (automatch: twin of 004025b0)
-// Havok_FUN_00a4a2b0: LeaveCriticalSection(*(LPCRITICAL_SECTION*)this) (__thiscall, no args).
-__declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
+// Havok_FUN_00a4a2b0: TlsFree(*(LPCRITICAL_SECTION*)this) (__thiscall, no args).
+__declspec(dllimport) void __stdcall TlsFree(void* lpCriticalSection);
 
 struct CritSecHolder {
   void* cs;
@@ -9,5 +9,5 @@ struct CritSecHolder {
 
 // FUNCTION: 00a4a2b0
 void CritSecHolder::Havok_FUN_00a4a2b0() {
-  LeaveCriticalSection(cs);
+  TlsFree(cs);
 }

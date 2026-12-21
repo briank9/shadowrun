@@ -1,5 +1,5 @@
 // STATUS: MATCH
-extern void* g_011e316c;
+extern void* g_011e482c;
 
 struct GlobalSetter {
     int SetFromThis(int a, int b);
@@ -8,6 +8,6 @@ struct GlobalSetter {
 // FUNCTION: 00438380
 int GlobalSetter::SetFromThis(int a, int b)
 {
-    g_011e316c = this;
+    g_011e482c = this;
     return 0;
 }

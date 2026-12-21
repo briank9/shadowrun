@@ -1,8 +1,8 @@
 // STATUS: MATCH (automatch: twin of 004ef2d0)
 struct CRITICAL_SECTION_X;
-extern CRITICAL_SECTION_X DAT_012790a4;
-__declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
+extern CRITICAL_SECTION_X DAT_01941a38;
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
 // FUNCTION: 00f010e0
 void StaticInit_00f010e0() {
-    LeaveCriticalSection(&DAT_012790a4);
+    DeleteCriticalSection(&DAT_01941a38);
 }

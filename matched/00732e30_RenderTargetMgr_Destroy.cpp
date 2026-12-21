@@ -4,7 +4,7 @@ extern void* g_011e86d8;
 struct RelObj {
     void Dtor();
 };
-extern RelObj* g_01942c18;
+extern RelObj* g_01279898;
 
 // FUNCTION: 00732e30
 inline void RelObj_Delete(RelObj* p) {
@@ -14,6 +14,6 @@ inline void RelObj_Delete(RelObj* p) {
     }
 }
 void Global_ReleaseObject_1942c18() {
-    RelObj_Delete(g_01942c18);
-    g_01942c18 = 0;
+    RelObj_Delete(g_01279898);
+    g_01279898 = 0;
 }

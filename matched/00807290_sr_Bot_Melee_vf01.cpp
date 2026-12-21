@@ -8,7 +8,7 @@ struct Stream {
 };
 struct Header { char pad_0[0xc]; int version; };
 struct Finder { int v; int Table_FindIndexBinary(unsigned* key, int table); };
-extern int DAT_01959578;
+extern int DAT_01959588;
 
 namespace gaia {
 struct State {
@@ -27,7 +27,7 @@ struct State_Melee : gaia::State {
 // FUNCTION: 00807290
 void State_Melee::vf01(Stream* s, unsigned* ver, Header* h) {
   Finder f;
-  gaia::State::vf01(s, f.Table_FindIndexBinary(ver, DAT_01959578), h);
+  gaia::State::vf01(s, f.Table_FindIndexBinary(ver, DAT_01959588), h);
   if (h->version <= 0) {
     if ((*ver & 0xfff00000) < 0x100000) {
       s->Read(&f, 4);

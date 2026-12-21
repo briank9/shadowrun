@@ -1357,6 +1357,13 @@ def run_stage(ctx, stage, limit, retry, methods):
         written[a] = p
     print(f'  wrote {len(written)} files; running check.py on each', file=sys.stderr, flush=True)
     ok = check_files(list(written.values())) if written else {}
+    # a twin copy keeps its sister's callee / global / import names: rename them to what the exe uses here
+    twins = [p for a, p in written.items() if ok.get(p) and accepted[a][0] == 'twin']
+    if twins:
+        import refcheck, reffix
+        refcheck.run_compile(twins, 30, 1)
+        c = Counter(s for s, _ in reffix.fix_files(twins, apply=True).values())
+        print(f'  twin names: {dict(c)} of {len(twins)}', file=sys.stderr, flush=True)
     vm_alive = vm_ok()
     results, logrows = [], []
     for a, t in todo.items():

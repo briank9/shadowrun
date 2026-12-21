@@ -1,6 +1,6 @@
 // STATUS: MATCH
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
+extern "C" __declspec(dllimport) void __stdcall InterlockedIncrement(void* cs);
 struct Wrap {
     char* p;
     Wrap* Init(char* a);
@@ -9,7 +9,7 @@ struct Wrap {
 Wrap* Wrap::Init(char* a)
 {
     p = a;
-    InitializeCriticalSection(a);
-    DeleteCriticalSection(a + 0x18);
+    EnterCriticalSection(a);
+    InterlockedIncrement(a + 0x18);
     return this;
 }

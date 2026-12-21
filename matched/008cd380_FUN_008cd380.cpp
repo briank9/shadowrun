@@ -1,6 +1,6 @@
 // STATUS: MATCH (100.0%, 92/92B)
 // FUNCTION: 0x008cd380
-extern int g_0127964c;
+extern int g_01959e9c;
 void* __cdecl Mem_AllocTagged(unsigned size, int tag);
 inline void* operator new(unsigned int, void* p) throw() { return p; }
 struct Base {
@@ -23,6 +23,6 @@ struct Obj008cd380 : Base {
 };
 Obj008cd380* __cdecl Obj008cd380_Create(int tag) {
     Obj008cd380* p = (Obj008cd380*)Mem_AllocTagged(0x2c, tag);
-    if (p != 0) return new (p) Obj008cd380(g_0127964c);
+    if (p != 0) return new (p) Obj008cd380(g_01959e9c);
     return 0;
 }

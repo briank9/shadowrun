@@ -3,7 +3,7 @@ extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
-extern "C" __declspec(dllimport) int __stdcall GetComputerNameA(char* buf, unsigned long* n);
+extern "C" __declspec(dllimport) int __stdcall GetUserNameA(char* buf, unsigned long* n);
 
 struct NS {
   char* s;
@@ -30,7 +30,7 @@ void User_GetNameOrUnavailable(WS& out)
 {
   char buf[260];
   unsigned long n = 0x101;
-  if (GetComputerNameA(buf, &n)) {
+  if (GetUserNameA(buf, &n)) {
     NS a(buf);
     out = String_AssignFromUtf8(a);
   } else {

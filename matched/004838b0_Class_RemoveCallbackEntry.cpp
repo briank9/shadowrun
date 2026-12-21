@@ -1,5 +1,5 @@
 // STATUS: MATCH
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern "C" __declspec(dllimport) void* __stdcall DecodePointer(unsigned long dwTlsIndex);
 extern unsigned long g_cbTls;
 extern int g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();
@@ -36,7 +36,7 @@ struct Class {
 void Class::RemoveCallbackEntry(Entry* e) {
     int i = arr.Find(e);
     if (e) {
-        EntryCb cb = (EntryCb)TlsGetValue(g_cbTls);
+        EntryCb cb = (EntryCb)DecodePointer(g_cbTls);
         if (cb) cb(e);
         arr.RemoveAt(i);
         e->Destroy();

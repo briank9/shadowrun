@@ -1,7 +1,7 @@
 // STATUS: MATCH
-extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned int size, const char* src);
+extern "C" __declspec(dllimport) int wcscpy_s(wchar_t* dst, unsigned int size, const wchar_t* src);
 
 // FUNCTION: 00653c10
-void FUN_00653c10(char* p1, char* p2) {
-    strcpy_s(p1, 0x20, p2);
+void FUN_00653c10(wchar_t* p1, wchar_t* p2) {
+    wcscpy_s(p1, 0x20, p2);
 }

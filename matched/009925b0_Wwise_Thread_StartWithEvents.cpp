@@ -4,7 +4,7 @@
 // FLAGS: /O2 /Gy
 
 extern "C" {
-    __declspec(dllimport) void* __stdcall CreateEventA(void* lpAttr, int bManualReset, int bInitialState, const char* lpName);
+    __declspec(dllimport) void* __stdcall CreateEventW(void* lpAttr, int bManualReset, int bInitialState, const char* lpName);
     __declspec(dllimport) void* __stdcall CreateThread(void* lpAttr, unsigned int dwStackSize, unsigned long (__stdcall* lpStartAddress)(void*), void* lpParam, unsigned long dwCreationFlags, unsigned long* lpThreadId);
     __declspec(dllimport) int __stdcall SetThreadPriority(void* hThread, int nPriority);
     __declspec(dllimport) unsigned long __stdcall SetThreadAffinityMask(void* hThread, unsigned long dwThreadAffinityMask);
@@ -25,8 +25,8 @@ struct AudioMgr {
 };
 
 void AudioMgr::Thread_StartWithEvents() {
-    m_hEvent84 = CreateEventA(0, 0, 0, 0);
-    m_hEvent88 = CreateEventA(0, 0, 0, 0);
+    m_hEvent84 = CreateEventW(0, 0, 0, 0);
+    m_hEvent88 = CreateEventW(0, 0, 0, 0);
     g_hThread = CreateThread(0, 0, AudioThreadProc, this, 4, 0);
     SetThreadPriority(g_hThread, g_nThreadPriority);
     if (g_dwAffinityMask) {

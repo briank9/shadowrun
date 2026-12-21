@@ -3,7 +3,7 @@
 
 void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();
 extern int g_tag_11e18b8;
-extern int g_11e3380;
+extern int g_11e4614;
 
 struct CPrivateMatch_Setup_Advanced {
     virtual void v0();
@@ -43,5 +43,5 @@ void CPrivateMatch_Setup_Advanced::v13() {}
 CPrivateMatch_Setup_Advanced::~CPrivateMatch_Setup_Advanced() throw()
 {
     ReleaseHandle0x78();
-    g_11e3380 = 0;
+    g_11e4614 = 0;
 }

@@ -6,8 +6,8 @@ public:
     virtual ~Logger();
 };
 }
-extern Netlib::Logger* g_DAT_0153b588;
+extern Netlib::Logger* g_DAT_01989784;
 // FUNCTION: 00bd7ee0
 Netlib::Logger::Logger() {
-    g_DAT_0153b588 = this;
+    g_DAT_01989784 = this;
 }

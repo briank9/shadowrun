@@ -11,7 +11,7 @@ struct Stream {
 };
 struct Info { int pad[3]; int ver; };
 void Stream_WriteString(Stream* s, void* p);     // 0x4903a0
-void Wrap_Call_00585c50(Stream* s, void* p);     // 0x5f59e0
+void Wrap_Call_005f59e0(Stream* s, void* p);     // 0x5f59e0
 void Archive_WriteWString(Stream* s, void* p);   // 0x4904b0
 namespace gaia { struct Action { void vf02(Stream* s, Info* i); }; }
 namespace sr {
@@ -29,7 +29,7 @@ void Action_Effect::vf02(Stream* s, Info* i) {
     s->Serialize(&f_a4, 4);
     s->Serialize(f_58, 8);
     Stream_WriteString(s, &f_60);
-    Wrap_Call_00585c50(s, f_64);
+    Wrap_Call_005f59e0(s, f_64);
     s->Serialize(&f_90, 1);
     Archive_WriteWString(s, &f_94);
     s->Serialize(&f_98, 1);

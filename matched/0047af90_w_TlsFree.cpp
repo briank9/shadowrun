@@ -1,9 +1,9 @@
 // STATUS: MATCH
 extern unsigned long g_tlsIndex;
-__declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+__declspec(dllimport) void* __stdcall TlsFree(unsigned long index);
 
 // FUNCTION: 0047af90
-void* w_TlsGetValue(void)
+void* w_TlsFree(void)
 {
-    return TlsGetValue(g_tlsIndex);
+    return TlsFree(g_tlsIndex);
 }

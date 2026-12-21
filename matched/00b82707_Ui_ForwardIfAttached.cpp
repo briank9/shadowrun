@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
-int __stdcall Thunk_Call751cb_00b75993(void* obj, unsigned a, unsigned b, unsigned c);
+int __stdcall Thunk_Call751cb_00b77cf1(void* obj, unsigned a, unsigned b, unsigned c);
 
 struct Forwarder {
     char pad_0[4];
@@ -14,7 +14,7 @@ int Forwarder::Forward(unsigned a, unsigned b, unsigned c) {
     if (target == 0) {
         r = 0x8000ffff;
     } else {
-        r = Thunk_Call751cb_00b75993(target, a, b, c);
+        r = Thunk_Call751cb_00b77cf1(target, a, b, c);
     }
     return r;
 }

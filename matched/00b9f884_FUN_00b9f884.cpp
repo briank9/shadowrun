@@ -5,7 +5,7 @@ int __cdecl Fn_b9f7cc();
 int __cdecl Fn_b9f833();
 int __cdecl Fn_b9edd4();
 int __cdecl Fn_b9e7b4();
-extern "C" __declspec(dllimport) void* __stdcall LoadLibraryA(const char*);
+extern "C" __declspec(dllimport) void* __stdcall LoadLibraryW(const char*);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
 extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void*, const char*);
 
@@ -29,7 +29,7 @@ int __cdecl InitProcs_00b9f884() {
     if (hr < 0) return hr;
     hr = Fn_b9e7b4();
     if (hr < 0) return hr;
-    g_mod = LoadLibraryA("i");
+    g_mod = LoadLibraryW("i");
     if (!g_mod) {
         if ((int)GetLastError() <= 0) return (int)GetLastError();
         return ((int)GetLastError() & 0xffff) | 0x80070000;

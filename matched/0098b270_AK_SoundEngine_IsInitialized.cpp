@@ -1,7 +1,7 @@
 // STATUS: MATCH
-extern unsigned char g_DAT_0109ac39;
+extern unsigned char g_DAT_0195ae7c;
 
 // FUNCTION: 0098b270
 unsigned char Global_GetFlagByte() {
-  return g_DAT_0109ac39;
+  return g_DAT_0195ae7c;
 }

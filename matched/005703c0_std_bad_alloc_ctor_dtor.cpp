@@ -18,8 +18,8 @@ struct WString {
         }
     }
 };
-extern int g_01268cf0;
-extern char g_00f1b22c[];
+extern int g_01279b34;
+extern char g_00f28f88[];
 extern char g_0046bbc0[];
 
 struct ClassData {
@@ -47,7 +47,7 @@ extern bool g_01279b78, g_01279b79, g_01279b7a;
 // FUNCTION: 005703c0
 void Init_Elemental_Instance_ClassData()
 {
-    g_01279b7c = new NodeClassData(WString(L"Elemental::Instance"), g_01268cf0, 7, 5, 2, (int)g_00f1b22c);
+    g_01279b7c = new NodeClassData(WString(L"Elemental::Instance"), g_01279b34, 7, 5, 2, (int)g_00f28f88);
     g_010f30e4 = 8;
     g_01279b78 = false;
     g_01279b79 = false;

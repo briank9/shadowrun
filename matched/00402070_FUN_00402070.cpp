@@ -1,8 +1,8 @@
 // STATUS: MATCH (automatch: twin of 00411960)
-// FUN_00402070: wcscpy_s(dst, 0x104 wide chars, src) through the import table (cdecl)
-extern "C" __declspec(dllimport) int wcscpy_s(wchar_t* dst, unsigned int n, const wchar_t* src);
+// FUN_00402070: strcpy_s(dst, 0x104 wide chars, src) through the import table (cdecl)
+extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned int n, const char* src);
 
 // FUNCTION: 00402070
-void FUN_00402070(wchar_t* dst, wchar_t* src) {
-    wcscpy_s(dst, 0x104, src);
+void FUN_00402070(char* dst, char* src) {
+    strcpy_s(dst, 0x104, src);
 }

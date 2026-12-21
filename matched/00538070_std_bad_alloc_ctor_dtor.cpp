@@ -12,7 +12,7 @@
 
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
-extern void* DAT_011e86d8;
+extern void* DAT_0127968c;
 
 template<class T> class GameAlloc {
 public:
@@ -26,12 +26,12 @@ public:
   pointer address(reference x) const { return &x; }
   const_pointer address(const_reference x) const { return &x; }
   pointer allocate(size_type n) {
-    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_0127968c);
     if (!p) throw std::bad_alloc();
     return (pointer)p;
   }
   pointer allocate(size_type n, const void*) { return allocate(n); }
-  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_0127968c); }
   void construct(pointer p, const T& v) { new ((void*)p) T(v); }
   void destroy(pointer p) { p->~T(); }
   size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
@@ -46,7 +46,7 @@ struct WS { char* s;
   WS() : s(0) {}
   WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
   WS& operator=(const WS& o);
-  ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, DAT_011e86d8); } };
+  ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, DAT_0127968c); } };
 #include <string.h>
 #pragma intrinsic(wcscmp)
 typedef WS T;

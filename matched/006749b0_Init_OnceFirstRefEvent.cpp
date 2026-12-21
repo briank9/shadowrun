@@ -6,7 +6,7 @@ extern void initB();
 extern void initC();
 extern void initD();
 extern void configure(float, float);
-__declspec(dllimport) void* __stdcall CreateEventW(void*, int, int, const wchar_t*);
+__declspec(dllimport) void* __stdcall CreateEventA(void*, int, int, const wchar_t*);
 
 // FUNCTION: 006749b0
 unsigned Init_OnceFirstRefEvent(float x, float y) {
@@ -16,7 +16,7 @@ unsigned Init_OnceFirstRefEvent(float x, float y) {
         initC();
         initD();
         configure(x, y);
-        g_event = CreateEventW(0, 0, 1, 0);
+        g_event = CreateEventA(0, 0, 1, 0);
     }
     return g_count;
 }

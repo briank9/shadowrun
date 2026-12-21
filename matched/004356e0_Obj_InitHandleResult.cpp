@@ -1,12 +1,12 @@
 // STATUS: MATCH
 // FUNCTION: 004356e0
-extern int g_11dcdcc;
+extern int g_10ba6dc;
 struct FloatSlot {
     int pad_0;
     int value;
 };
 int __stdcall FUN_0042ea70(FloatSlot* p, int* flag) {
-    p->value = g_11dcdcc;
+    p->value = g_10ba6dc;
     *flag = 1;
     return 0;
 }

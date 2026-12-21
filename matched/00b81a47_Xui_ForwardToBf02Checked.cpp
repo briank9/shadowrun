@@ -1,13 +1,13 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
-extern unsigned g_19871c4;                             // DAT_019871c4
+extern unsigned g_19871bc;                             // DAT_019871c4
 unsigned __stdcall Lookup_ResolveHandleToValue(unsigned h, unsigned table);
 
 struct Rec { unsigned Dispatch(unsigned v); };
 
 // FUNCTION: 00b81a47
 unsigned __stdcall Check_ValidateAndDispatch(unsigned h, unsigned v) {
-  Rec* r = (Rec*)Lookup_ResolveHandleToValue(h, g_19871c4);
+  Rec* r = (Rec*)Lookup_ResolveHandleToValue(h, g_19871bc);
   unsigned res;
   if (r == 0) res = 0x80300016;
   else res = r->Dispatch(v);

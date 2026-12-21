@@ -7,15 +7,17 @@ rest: every relocation in a 100%-matching function that names a symbol defined O
 globals, vftables, imports) is paired with the address the original exe has at the same offset, and those
 (symbol -> address) pairs are checked against each other and against what we know:
 
-  import   the target is an IAT slot: the slot's DLL!name must agree with the symbol (`__imp__Sleep@4` -> Sleep)
-  addr     the symbol spells an address (FUN_00412345, g_00f2e0b8, DAT_..., Foo_00412345): it must be that address
-  def      the symbol is a function claimed by another matched file (its `// FUNCTION:` address): must be equal
-  vote     the same symbol seen with different targets in different functions: all but the majority are listed
+  import   the source names one real import, the exe calls another (DeleteCriticalSection / EnterCriticalSection)
+  import-slot  an imported symbol whose target is not an IAT slot
+  addr     the symbol spells an address (FUN_00412345, g_00f2e0b8, DAT_...) and the exe uses another one
+  def      the symbol is a function that exactly one matched file defines, at another address
   midfunc  a call/jmp (REL32) lands inside a function of the table, not at its start (usually a wrong callee)
 Calls through incremental-link thunks (5-byte `jmp`) are followed to their target first.
 
 Phase 1 compiles (like constcheck --all, cached by file content in matched/scratch/refcheck_cache/, so a rerun only
-compiles changed files); phase 2 is pure Python and writes matched/scratch/refcheck_report.tsv.
+compiles changed files); phase 2 is pure Python and writes matched/scratch/refcheck_report.tsv. Names that prove nothing
+(placeholders, address tags, one generic name with many targets) go to matched/scratch/refcheck_names.tsv instead.
+reffix.py repairs the `import` and `addr` rows.
 
 Usage:
   python3 -I tools/match/refcheck.py matched/<file>.cpp [...]     # compile + check these (others from the cache)
@@ -28,16 +30,18 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from check import parse, wants_rtm, EXE                                 # noqa: E402
+from check import parse, EXE                                            # noqa: E402
 from compare import load_funcs                                          # noqa: E402
 from pecoff import PE, COFF                                             # noqa: E402
 from sink import score_obj, compile_many                                # noqa: E402
-from constcheck import compile_one, exe_read                            # noqa: E402
+from constcheck import exe_read                                         # noqa: E402
 import cl2005                                                           # noqa: E402
 
 SCRATCH = os.path.join(ROOT, 'matched', 'scratch')
 CACHE = os.path.join(SCRATCH, 'refcheck_cache')
 REPORT = os.path.join(SCRATCH, 'refcheck_report.tsv')
+NAMES = os.path.join(SCRATCH, 'refcheck_names.tsv')
+WEAK = ('name', 'vote')      # placeholder names, listed in NAMES instead of REPORT
 # EH/RTTI plumbing: generated per object, names are not comparable across files
 SKIP_PREFIX = ('__ehfuncinfo$', '__unwindtable$', '__tryblocktable$', '__catchsym$', '__ehhandler$', '$L', '$LN', '$SG',
                '__real@', '__xmm@', '__mask@', '??_C@', '__TI', '__CT', '__CTA', '__unwindfunclet$', '__catch$')
@@ -98,10 +102,8 @@ def run_compile(files, per, jobs):
     if not todo: return
     pe, table = PE(EXE), load_funcs()
     work = os.path.join(SCRATCH, 'refcheck_work_' + uuid.uuid4().hex[:6]); os.makedirs(work)
-    groups, rtm = {}, []
-    for p in todo:
-        if wants_rtm(p) or re.search(r'^//\s*COMPILER:', open(p, errors='replace').read(4096), re.M): rtm.append(p); continue
-        groups.setdefault(parse(p)[1], []).append(p)
+    groups = {}
+    for p in todo: groups.setdefault(parse(p)[1], []).append(p)      # compile_many picks the compiler per file
     chunks = [(fl, g[i:i + per]) for fl, g in groups.items() for i in range(0, len(g), per)]
     done = [0]
 
@@ -129,15 +131,6 @@ def run_compile(files, per, jobs):
                 for p, lines in res: save(p, lines)
                 done[0] += len(res)
                 print(f'\r{done[0]}/{len(todo)} compiled', end='', file=sys.stderr, flush=True)
-        for p in rtm:            # RTM / 1310 files: one at a time through check.py's own path
-            obj = os.path.join(work, os.path.basename(p) + '.obj')
-            made = compile_one(p, obj) if wants_rtm(p) else None
-            if not made:
-                from check import compile_for
-                made = compile_for(p, obj) if 'compile_for' in dir() else None
-            save(p, safe(p, made) if made else ['E\tCOMPILE FAILED (or COMPILER not supported here)'])
-            done[0] += 1
-            print(f'\r{done[0]}/{len(todo)} compiled', end='', file=sys.stderr, flush=True)
     finally:
         shutil.rmtree(work, ignore_errors=True)
     print(file=sys.stderr)
@@ -177,29 +170,73 @@ def imp_name(sym):
     return re.sub(r'@\d+$', '', s)
 
 
-def addr_in_name(sym):
-    m = re.search(r'(?:^|[_@?$])(?:0x)?(00[4-9a-f][0-9a-f]{5}|01[0-9a-f]{6}|[4-9a-f][0-9a-f]{5}|1[0-9a-f]{6})(?=$|[_@?$])', sym)
-    return int(m.group(1), 16) if m else None
+ADDR = re.compile(r'(?:^|[_@?$])(?:0x)?(00[4-9a-f][0-9a-f]{5}|01[0-9a-f]{6}|[4-9a-f][0-9a-f]{5}|1[0-9a-f]{6})(?=$|[_@?$])')
 
 
-def report(only=None):
-    pe, table = PE(EXE), load_funcs()
-    starts = sorted((int(a, 16), s) for a, (n, s) in table.items() if len(a) == 8 and isinstance(s, int) and re.fullmatch(r'[0-9a-f]{8}', a))
-    import bisect
-    keys = [a for a, _ in starts]
-    def func_at(va):
-        i = bisect.bisect_right(keys, va) - 1
-        return starts[i] if i >= 0 and va < starts[i][0] + max(starts[i][1], 1) else None
-    def follow(va):                       # incremental-link / jmp thunk
+# checks whose wrong name reffix.py can repair
+FIXABLE = ('import', 'addr')
+OTHER_CRT = {'_vsnwprintf_s'}          # real CRT names that this exe does not import
+
+
+def ident(sym):
+    """the source identifier of a symbol: __imp_?Foo@@YGXPAX@Z / __imp__Foo@4 / ?Foo@Obj@@QAEXXZ -> Foo"""
+    if sym.startswith('__imp_'): sym = sym[len('__imp_'):]
+    if sym.startswith('?') and not sym.startswith('??'): return sym[1:].split('@')[0]
+    if sym.startswith('_'): sym = sym[1:]
+    return re.sub(r'@\d+$', '', sym)
+
+
+class Exe:
+    """the original exe: functions, imports, and the verdict on one reference"""
+    def __init__(self):
+        import bisect
+        self.pe, self.table = PE(EXE), load_funcs()
+        self.starts = sorted((int(a, 16), s) for a, (n, s) in self.table.items()
+                             if len(a) == 8 and isinstance(s, int) and re.fullmatch(r'[0-9a-f]{8}', a))
+        self.keys, self.bisect = [a for a, _ in self.starts], bisect.bisect_right
+        self.code_end = self.starts[-1][0] + max(self.starts[-1][1], 1)
+        self.iat = imports(self.pe)
+        self.import_names = {v.split('!', 1)[1] for v in self.iat.values()} | OTHER_CRT
+
+    def func_at(self, va):
+        i = self.bisect(self.keys, va) - 1
+        return self.starts[i] if i >= 0 and va < self.starts[i][0] + max(self.starts[i][1], 1) else None
+
+    def follow(self, va):                 # incremental-link / jmp thunk
         for _ in range(3):
-            _, b = exe_read(pe, va, 5)
+            _, b = exe_read(self.pe, va, 5)
             if not b or b[0] != 0xE9: break
-            f = func_at(va)
+            f = self.func_at(va)
             if f and f[0] == va and f[1] > 5: break
             va = (va + 5 + struct.unpack_from('<i', b, 1)[0]) & 0xffffffff
         return va
-    iat = imports(pe)
-    defs, refs, unchecked, errors = collections.defaultdict(set), [], 0, []
+
+    def judge(self, sym, typ, raw, own):
+        """-> (check, detail, right identifier). check: 'import' / 'addr' = names the wrong thing, 'name' = a
+        placeholder that proves nothing, 'ok' = verified, None = the name alone does not tell.
+        own = addresses of the functions in the file: they are often used as a tag (g_vec_00412345)."""
+        name = ident(sym)
+        if sym.startswith('__imp_'):
+            got = self.iat.get(raw)
+            if got is None: return 'import-slot', f'{raw:08x} is not an IAT slot', None
+            e = got.split('!', 1)[1]
+            if e == imp_name(sym) or e == name: return 'ok', '', None
+            if e.startswith(('#', '?')) or name not in self.import_names: return 'name', f'placeholder for {got}', None
+            return 'import', f'exe imports {got} there', e
+        m = ADDR.search(name)
+        if not m: return None, '', None
+        n, tgt = int(m.group(1), 16), self.follow(raw) if typ == 'REL32' else raw
+        if n in (raw, tgt): return 'ok', '', None
+        is_func = typ == 'REL32' or re.search(r'@@[YQSIUAE][A-Z]', sym) is not None
+        if n in own or is_func != (n < self.code_end): return 'name', f'{n:08x} in the name is only a tag', None
+        h = f'{tgt:08x}' if len(m.group(1)) == 8 else f'{tgt:x}'
+        return 'addr', f'name says {n:08x}', name[:m.start(1)] + h + name[m.end(1):]
+
+
+def report():
+    exe = Exe()
+    func_at, follow = exe.func_at, exe.follow
+    defs, refs, unchecked, errors = collections.defaultdict(set), set(), 0, []
     files = sorted(f for f in os.listdir(CACHE) if f.endswith('.tsv'))
     live = {os.path.basename(cache_path(p)) for p in all_match_files()}      # ignore stale cache entries
     for f in files:
@@ -208,44 +245,39 @@ def report(only=None):
         for l in open(os.path.join(CACHE, f)):
             c = l.rstrip('\n').split('\t')
             if c[0] == 'D': defs[c[2]].add(int(c[1], 16))
-            elif c[0] == 'R': refs.append((src, int(c[1], 16), int(c[2]), c[3], c[4], int(c[5], 16)))
+            elif c[0] == 'R': refs.add((src, int(c[1], 16), int(c[2]), c[3], c[4], int(c[5], 16)))
             elif c[0] == 'U': unchecked += 1
             elif c[0] == 'E': errors.append((src, c[1] if len(c) > 1 else ''))
+    refs = sorted((r + (follow(r[5]) if r[3] == 'REL32' else r[5],)) for r in refs)
     rows, stats = [], collections.Counter()
     seen_sym = collections.defaultdict(collections.Counter)
-    for src, va, off, typ, sym, tgt in refs:
-        if typ == 'REL32': tgt = follow(tgt)
-        seen_sym[sym][tgt] += 1
-    for src, va, off, typ, sym, tgt in refs:
-        if typ == 'REL32': tgt = follow(tgt)
+    for src, va, off, typ, sym, raw, tgt in refs: seen_sym[sym][tgt] += 1
+    for src, va, off, typ, sym, raw, tgt in refs:
+        file_va = int(src[:8], 16) if re.match(r'[0-9a-f]{8}', src) else va
+        kind, detail, _ = exe.judge(sym, typ, raw, {va, file_va})
         why = None
-        if sym.startswith('__imp_'):
-            stats['import'] += 1
-            got = iat.get(tgt)
-            want = imp_name(sym)
-            if got is None: why = ('import', f'{tgt:08x} is not an IAT slot')
-            elif got.split('!')[1] != want and not got.split('!')[1].startswith('#'):
-                why = ('import', f'exe imports {got} there')
-        elif addr_in_name(sym) is not None and addr_in_name(sym) != tgt:
-            stats['addr'] += 1; why = ('addr', f'name says {addr_in_name(sym):08x}')
+        if kind == 'ok': stats['verified by name'] += 1
+        elif kind: stats[kind] += 1; why = (kind, detail)
         elif sym in defs:
             stats['def'] += 1
             if tgt not in defs[sym] and not any(follow(d) == tgt for d in defs[sym]):
-                why = ('def', 'defined at ' + ' '.join(f'{d:08x}' for d in sorted(defs[sym])))
-        else:
-            if addr_in_name(sym) is not None: stats['addr'] += 1
-            votes = seen_sym[sym]
-            if len(votes) > 1:
-                stats['vote'] += 1
-                top, n = votes.most_common(1)[0]
-                if tgt != top and n > votes[tgt]:
-                    why = ('vote', f'{n} other refs go to {top:08x} ({len(votes)} targets)')
-            else:
-                stats['single'] += 1
-        if why is None and typ == 'REL32':
+                # one definition: the name claims that function. Several: a generic name (??1Obj), proves nothing
+                why = ('def' if len(defs[sym]) == 1 else 'name', 'defined at ' + ' '.join(f'{d:08x}' for d in sorted(defs[sym])[:8]))
+        elif len(seen_sym[sym]) > 1:
+            stats['vote'] += 1
+            top, n = seen_sym[sym].most_common(1)[0]
+            if tgt != top and n > seen_sym[sym][tgt]:
+                why = ('vote', f'{n} other refs go to {top:08x} ({len(seen_sym[sym])} targets)')
+        else: stats['single'] += 1
+        if (why is None or why[0] in WEAK) and typ == 'REL32':
             f = func_at(tgt)
             if f and f[0] != tgt: why = ('midfunc', f'inside function {f[0]:08x}+{tgt - f[0]:x}')
         if why: rows.append((src, va, off, typ, sym, tgt) + why)
+    weak = [r for r in rows if r[6] in WEAK]
+    rows = [r for r in rows if r[6] not in WEAK]
+    with open(NAMES, 'w') as f:
+        f.write('file\taddr\toffset\ttype\tsymbol\texe_target\tcheck\tdetail\n')
+        for r in sorted(weak): f.write(f'{r[0]}\t{r[1]:08x}\t{r[2]:#x}\t{r[3]}\t{r[4]}\t{r[5]:08x}\t{r[6]}\t{r[7]}\n')
     with open(REPORT, 'w') as f:
         f.write('file\taddr\toffset\ttype\tsymbol\texe_target\tcheck\tdetail\n')
         for r in sorted(rows):
@@ -255,6 +287,7 @@ def report(only=None):
     print(f'{len(refs)} references in {len(set(r[0] for r in refs))} files; checked by: {dict(stats)}; '
           f'{unchecked} functions not 100% now (skipped), {len(errors)} files with errors')
     print(f'suspects: {len(rows)} {dict(kinds)} -> {REPORT}')
+    print(f'placeholder names (no error, a linker needs an address for each): {len(weak)} -> {NAMES}')
     return 1 if rows else 0
 
 

@@ -1,6 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00576af0)
 struct IndexedPrimitive;
-extern int g_01279bac;
+extern int g_01957c64;
 void* __cdecl Mem_AllocTagged(unsigned size, int tag);
 struct IndexedPrimitive {
     IndexedPrimitive* ctor_dtor(int x);
@@ -8,6 +8,6 @@ struct IndexedPrimitive {
 // FUNCTION: 007dca20
 IndexedPrimitive* FUN_007dca20(int tag) {
     IndexedPrimitive* p = (IndexedPrimitive*)Mem_AllocTagged(0x120, tag);
-    if (p) return p->ctor_dtor(g_01279bac);
+    if (p) return p->ctor_dtor(g_01957c64);
     return 0;
 }

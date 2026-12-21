@@ -6,8 +6,8 @@ struct Wrapper {
   void FUN_005820b0();
 };
 
-__declspec(dllimport) int __stdcall CloseHandle(void* h);
+extern "C" __declspec(dllimport) int __stdcall SetEvent(void* h);
 
 void Wrapper::FUN_005820b0() {
-  CloseHandle(field_20);
+  SetEvent(field_20);
 }

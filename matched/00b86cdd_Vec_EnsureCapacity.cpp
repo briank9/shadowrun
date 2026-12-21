@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O1 /Gy
-int __stdcall Wrap_Unk_00427680(int old, int bytes);
+int __stdcall Wrap_Unk_00427740(int old, int bytes);
 
 struct VecBuf {
     int buf;
@@ -17,7 +17,7 @@ int VecBuf::EnsureCapacity(int n)
         if (grow > n) {
             n = grow;
         }
-        int nb = Wrap_Unk_00427680(buf, n * 2);
+        int nb = Wrap_Unk_00427740(buf, n * 2);
         if (nb == 0) {
             Obj_ReleaseAndClear3();
             return 0x8007000e;

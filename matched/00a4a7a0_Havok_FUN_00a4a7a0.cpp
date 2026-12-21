@@ -1,6 +1,6 @@
 // STATUS: MATCH
 // virtual slot 3 is loaded through a cast fn-ptr table from a cached vptr (ebx); the getter call happens in between
-extern int g_1f1ba24;
+extern int g_f1ba24;
 int __cdecl Getter_a4e000(void* p);
 struct O {
     virtual void s0();
@@ -18,9 +18,9 @@ typedef void (__thiscall *F3)(void* self, void* p, int x);
 Wrap* Wrap_F_a4a7a0(Wrap* w) {
     O* o = w->o;
     void** vt = *(void***)o;
-    int r = Getter_a4e000(&g_1f1ba24);
+    int r = Getter_a4e000(&g_f1ba24);
     F3 f = (F3)vt[3];
-    f(o, &g_1f1ba24, r);
+    f(o, &g_f1ba24, r);
     w->o->s4();
     return w;
 }

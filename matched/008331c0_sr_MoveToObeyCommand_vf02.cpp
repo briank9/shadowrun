@@ -8,7 +8,7 @@ struct Info {
   char pad_0[0xc];
   int version;                                         // +0x0c
 };
-void __cdecl Wrap_Call_00585c50(Stream* s, void* p);
+void __cdecl Wrap_Call_005f59e0(Stream* s, void* p);
 
 struct BaseState {
   void vf02(Stream* s, Info* info);
@@ -24,7 +24,7 @@ struct MoveToObeyCommand : BaseState {
 void MoveToObeyCommand::vf02(Stream* s, Info* info) {
   BaseState::vf02(s, info);
   if (info->version <= 0) {
-    Wrap_Call_00585c50(s, field_10);
+    Wrap_Call_005f59e0(s, field_10);
     s->Serialize(&field_3c, 1);
   }
 }
