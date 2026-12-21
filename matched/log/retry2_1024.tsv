@@ -1,0 +1,1 @@
+005294e0	92.6	712	75	default	improved from 87.8%: explicit (float)(...) wrap on every SetCross/SetScaled component and >=2 Cross components; product order, (double) casts, decl order, helper forms and knobs change nothing

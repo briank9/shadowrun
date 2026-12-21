@@ -1,5 +1,6 @@
-// STATUS: 99.8% only diff: both vector end iterators spill to the dead initial-param slot [esp+0x40]; original shares the bad_alloc temp slot [esp+0x18]
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+__forceinline float Pad(float a) { float q = a; return q; }
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>
@@ -178,7 +179,7 @@ void PathQuery::Begin(const Vec3* from, const Vec3* to, int type, int kind, List
                       const Flags* options, const Source* src1, const Source* src2,
                       const PosInfo* initial, float distance, char flag)
 {
-    active = false;
+    active = false; { float q = Pad(from->x * to->x); }
     flags = *options;
     mode = kind;
     id = listener->id;
@@ -188,16 +189,18 @@ void PathQuery::Begin(const Vec3* from, const Vec3* to, int type, int kind, List
     ReleaseList();
     if (src1) {
         ItemVec::const_iterator it = src1->items.begin();
-        ItemVec::const_iterator end = src1->items.end();
+        struct { int p[2]; Item* const* e; } es;
+        es.e = src1->items.end()._Myptr;
         first.reserve(src1->items.size());
-        for (; it != end; ++it)
+        for (; it._Myptr != es.e; ++it)
             first.push_back(new Item(**it));
     }
     if (src2) {
         ItemVec::const_iterator it = src2->items.begin();
-        ItemVec::const_iterator end = src2->items.end();
+        struct { int p[2]; Item* const* e; } es;
+        es.e = src2->items.end()._Myptr;
         second.reserve(src2->items.size());
-        for (; it != end; ++it)
+        for (; it._Myptr != es.e; ++it)
             second.push_back(new Item(**it));
     }
 

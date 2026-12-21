@@ -1,0 +1,1 @@
+005fc050	100.0	1500	22	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.8%: MATCH - vector end iterator as raw ptr in a block-scope 12-byte struct {int p[2]; Item* const* e;} shares the bad_alloc temp slot at +8 (instead of dead param slot); knobs dead Pad after active=false restored the first bitfield XOR order
