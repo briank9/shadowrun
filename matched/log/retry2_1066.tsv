@@ -1,0 +1,3 @@
+00a71f80	100.0	120	2	default	improved from 0.0%: MI deleting-dtor thunk, secondary base at +0x14, MATCH
+00acb890	100.0	60	2	default	improved from 0.0%: member tail call inner.target() at +0x20, MATCH
+00ad29e0	100.0	60	2	default	improved from 0.0%: MI deleting-dtor thunk, secondary base at +8, MATCH
