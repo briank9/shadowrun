@@ -1,0 +1,1 @@
+00878e90	99.3	7200	~420	/O2 /Gy /EHsc /arch:SSE2 (default)	fable3 newexpr1: nested-call arg order, unnamed new receiver + forceinline Launch with named param copy, Sqr(double), d -= a; one load pair swapped in negate branch

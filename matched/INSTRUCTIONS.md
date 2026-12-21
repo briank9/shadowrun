@@ -2514,3 +2514,14 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   works only when the duplicated tails get IDENTICAL registers (the late cross-jump runs after register allocation): on 004b17a0 writing the tail
   2-3 times gave each copy different registers and nothing merged (9.1%, +26..43 bytes). Block order cannot be forced with goto labels (cl re-lays
   them out). One tail spelled inverted (`if (!c) b(); else a();`) makes each copy keep one arm (77.8%) - a tool for "each copy keeps one arm" layouts.
+- 00878e90 FINAL (9.6% -> 99.3%, 1.4 KB; the old file was structurally wrong - real shape `void Sys::f(Vec3 a, Vec3 b)`, normalise-or-negate,
+  `Mat43 m(identity, a); m.BuildFrame(...)`, two `(new Effect(...))->Launch(...)` blocks):
+  * BIGGEST JUMP (72.2 -> 97.9%): null-checked new result left in eax on both arms, stored to a stack slot, vptr spilled too, reloaded into ebx
+    only after the inner call = a NAMED COPY of one param inside the inline helper (`void Sub::Launch(Ent* t, Ent* a, Ent* b){ Ent* aa = a;
+    v6(t->v38(), aa, b, 0,...); ... }`). That one spill also fixed every other "off by 4" slot: those were symptoms.
+  * Mixed `mulsd` destination per component in a Vec3 scale follows how the vector was COMPUTED earlier: `Vec3 d(b); d -= a;` not `b - a` (+0.3%).
+  * `cvtss2sd t,x; movapd acc,t; mulsd acc,t` per component, sum rounded to float after = `static double Sqr(double v){return v*v;}` and
+    `(float)(Sqr(y) + Sqr(x) + Sqr(z))` (source y,x,z emits x,y,z) (98.2 -> 99.3%).
+  * Open: one load pair in the negate branch (-0.0 constant before ent->dir.x); ~60 shapes + 278 knobs + RTM//MD//Ox//GF did not move it;
+    `-0.0f - x` goes through double.
+  Siblings: 00878010 (23.1%, same class, frame off by 0x10), partials calling 007f9f50 / 0071e280 then `call [vt+0x98]`/`[vt+0x18]`.

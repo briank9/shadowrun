@@ -1,4 +1,4 @@
-// STATUS: 97.9% all integer code, both new-expressions, EH states, stack slots and the matrix init match; left: x87-free SSE2 details in the inlined normalise (y*y squared before x*x, mulsd destination of y/z scale) and the -0.0 constant load order in the negate branch
+// STATUS: 99.3% one instruction pair swapped: in the negate branch the original loads the -0.0 constant BEFORE ent->dir.x (ours after); everything else is identical
 // (Ghidra name std::bad_alloc::ctor_dtor is wrong.) __thiscall (Vec3 a, Vec3 b): d = b - a; n = d is ~zero ? -ent->dir : normalise(d);
 // Mat43 m(identity, a); m.BuildFrame(&n,2,1,0); then two `(new Effect(...))->Launch(...)`: the first with the class operator new
 // (null-checked), the second placement `new (heap)` with the inline throwing operator new. See matched/scratch/fable3_newexpr1/notes.md.
@@ -35,12 +35,15 @@ struct Vec3 {
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+  Vec3& operator-=(const Vec3& o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
   Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
   void Negate() { x = -x; y = -y; z = -z; }
   Vec3 operator-() const { return Vec3(-x, -y, -z); }
   Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
   float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
-  float Length() const { return (float)sqrt((double)Dot(*this)); }
+  static double Sqr(double v) { return v * v; }
+  float LenSq() const { return (float)(Sqr(y) + Sqr(x) + Sqr(z)); }
+  float Length() const { return (float)sqrt((double)LenSq()); }
   void Normalize() { float inv = 1.0f / Length(); x *= inv; y *= inv; z *= inv; }
   Vec3 Normalized() const { float inv = 1.0f / Length(); return *this * inv; }
   static const Vec3& Epsilon() { static Vec3 e(kEps, kEps, kEps); return e; }
@@ -188,7 +191,7 @@ void Sys::ctor_dtor(Vec3 a, Vec3 b) {
   Ent* t = (Ent*)ResolveH(&g_HandleTable[(unsigned)h38 & 0xffff], h38);
   Emit* e = (Emit*)ResolveH(&g_HandleTable[(unsigned)h1c & 0xffff], h1c);
 
-  Vec3 d = b - a;
+  Vec3 d(b); d -= a;
   Vec3 n;
   if (d.Equals(Vec3::Zero(), Vec3::Epsilon()))
     { n = t->GetDir(); n.Negate(); }
