@@ -1,0 +1,4 @@
+00517ec0	100.0	600	5	default	improved from 25.7%: inline SetFlag(i, next==0xFFFF) then if(next!=0xFFFF) value=next
+00ac1f70	100.0	300	1	default	improved from 44.2%: added trailing hkArray reset stores at +0x24 (data=0,size=0,cap=0x80000000)
+00a56840	100.0	0	1	/O2 /Gy /MD	unchanged: already MATCH on disk (verified)
+0041a2e0	100.0	0	1	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH on disk (verified)
