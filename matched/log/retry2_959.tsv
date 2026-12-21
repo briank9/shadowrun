@@ -1,0 +1,1 @@
+0068dea0	98.9	1500	18	default	improved from 81.5% (file said 82.3%): bool ig=s.inGame local (al reused as 0), bool c=current copy, type=1 before NetworkInit, store order from asm, J_(user) arg fixed ebx/ebp swap; user load 1 slot early remains
