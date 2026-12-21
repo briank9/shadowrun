@@ -1,4 +1,4 @@
-// STATUS: 21.3% improved from 13.6% (644/640B). int i0/i1 + (float)(t - keys[i].t) rounding matches every FP instruction.
+// STATUS: MATCH (loop keeps the key array base in `unsigned k = (unsigned)keys`, assigned AFTER reading keys[i].t / keys[i+1].t: the integer-typed copy is not CSEd with &keys[i], giving mov edi,edx + late lea ecx,[edi+ebp])
 struct KeyEntry {
     float t;
     float slope;
@@ -18,19 +18,25 @@ struct KeyedCurve {
 void KeyedCurve::vf0C(float scale, float offset)
 {
     int i;
+    float t0;
+    unsigned k;
+    KeyEntry* e0;
+    KeyEntry* e1;
     for (i = 0; i < count - 1; ++i) {
-        float t0 = keys[i].t;
+        t0 = keys[i].t;
         float t1 = keys[i + 1].t;
-        int i0 = FindIndexFloat(t0);
-        int i1 = FindIndexFloat(t1);
-        float v1 = (float)(t1 - keys[i1].t) * keys[i1].slope + keys[i1].value;
-        float v0 = (float)(t0 - keys[i0].t) * keys[i0].slope + keys[i0].value;
-        keys[i].InitLinearStep(t0, v0 * scale + offset, v1 * scale + offset, t1 - t0);
+        k = (unsigned)keys;
+        e0 = &((KeyEntry*)k)[FindIndexFloat(t0)];
+        e1 = &((KeyEntry*)k)[FindIndexFloat(t1)];
+        ((KeyEntry*)k)[i]
+            .InitLinearStep(t0, (float)((float)(t0 - e0->t) * e0->slope + e0->value) * scale + offset,
+                             (float)((float)(t1 - e1->t) * e1->slope + e1->value) * scale + offset, t1 - t0);
     }
-    float t0 = keys[i].t;
-    int i0 = FindIndexFloat(t0);
-    int i1 = FindIndexFloat(1.0f);
-    float v1 = (float)(1.0f - keys[i1].t) * keys[i1].slope + keys[i1].value;
-    float v0 = (float)(t0 - keys[i0].t) * keys[i0].slope + keys[i0].value;
-    keys[i].InitLinearStep(t0, v0 * scale + offset, v1 * scale + offset, 1.0f - t0);
+    KeyEntry* kp = keys;
+    KeyEntry* c = &kp[i];
+    t0 = c->t;
+    e0 = &kp[FindIndexFloat(t0)];
+    e1 = &kp[FindIndexFloat(1.0f)];
+    c->InitLinearStep(t0, (float)((float)(t0 - e0->t) * e0->slope + e0->value) * scale + offset,
+                      (float)((float)(1.0f - e1->t) * e1->slope + e1->value) * scale + offset, 1.0f - t0);
 }

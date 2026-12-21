@@ -2330,3 +2330,15 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   inlined helper (`{ hkReal& q = z; q += r * a.z; }` in addMul4), not in mul4 itself (00b59380; answers the 00b0c840 dead end).
 - Does NOT help: `c *= s` / `c = c*s` / `c = s*c` spellings in mul4 (54-variant sink, identical code); hkSimdReal as a one-float struct by value
   here (fixes the squares but adds push esi, 72.8%) - the 00ab4d20 by-value lesson does not generalise to every Havok function (00b59380).
+- ARRAY BASE AS `unsigned` LOCAL (006ecb50 PixelStorm::KeyedCurve::vf0C, 21.3% -> MATCH after 18 failed attempts): asm `mov edx,[this+N]; ...
+  lea eax,[edx+off]; ... mov edi,edx; call ...` with the element pointer recomputed after the calls (`lea ecx,[edi+ebp]`) = the base is cached in an
+  `unsigned k = (unsigned)keys;` local assigned AFTER the first reads through the member, used as `((T*)k)[i]`. cl then neither CSEs `&k[i]` with
+  the earlier `&keys[i]` nor coalesces k with the member load (hence the reg-to-reg copy before the call). Only the declared type of k matters:
+  T*, float*, char* or signed int all give the same wrong code; assigned BEFORE the reads = 94.1%. Likely the source held a DWORD/uintptr address.
+  Siblings to try: stuck loops whose original shows `mov reg2,reg1` base copy before a call; "&k[i] kept in a register vs recomputed / frame 4 too big"
+  entries in matched/scratch/regswap_partials.txt.
+- One spill slot shared between a loop and the code after it = ONE function-scope local assigned in both places (two block-scope locals: 99.4%, 006ecb50).
+- First index result turned into a pointer between two calls (`lea ebx,[edi+4*eax]`) while argument math runs right-to-left after = pointer locals
+  `e0 = &k[Find(t0)]; e1 = &k[Find(t1)];` with the arithmetic inline in the call args; `int i0/i1` locals keep the index instead (006ecb50).
+- Method: the byte score can mislead badly on register-allocation diffs (11.9%..37% for near-identical structure); compile a small matrix
+  {base type} x {statement order} x {final expression} one by one instead of following the score (006ecb50).
