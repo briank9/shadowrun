@@ -2661,3 +2661,38 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
 - All instructions equal, only `[esp+N]` slots swapped -> change the SCOPE of locals: one shared loop counter or temporary per function or block instead of a new one per loop. Score by the number of wrong slots (`insndiff.py -s`), not by percent. (007952a0)
 - `movss`/`cvtss2sd` of a position vs a matrix or plane element swapped in float products, and reordering the source has no effect -> pass the `Vec3` BY VALUE to the inline helper (00502230 MATCH, `Contains(Vec3 p)`). If only one of two identical inlined calls is swapped, that call goes through an extra by-value wrapper on the owning object (`float Box::Distance(Vec3 p) const { return plane.Distance(p); }`). Not universal: in the sister 00503620 it makes an extra copy of the position and scores lower.
 - `[a+b+N]` vs `[b+a+N]` on a member array -> mix `self.arr[i]` and `arr[i]` per access (00502230).
+- Late, grouped stores: `cvtsd2ss/cvtpd2ps` x4 with no store between them, then `movss` x4 to a local and x4 to `[eax]`, while ours interleaves convert and store -> block-local `T* __restrict d = &arr[idx]; local = tmp; *d = tmp;`. The restrict goes on the per-element pointer, not on the array base (004c5c20 MATCH, 90.5 -> 99.5% from this alone).
+- Same instructions, but a loop pointer's constant offset is one element off and two pointer `add`s are swapped -> shift the inner counter's start value (-1, 0, 1, 2, 3, or counting down) and keep the accesses the same: `for (int j=-1; j<15; j+=4)` with `[j+1]..[j+4]` (004c5c20).
+
+## LESSONS FROM CONTRIBUTOR PRs #2337-#2340 (Dec 21, 2026)
+
+**Flags and frames**
+- `movss`/`cvttss2si` in the asm but a low score -> try `/arch:SSE2` before anything else (0079b530 37 -> 69%).
+- `and esp,-0x40` while ebp is still a general register -> that code has NO explicit alignment. Any `__declspec(align(N))`, even on a union member, keeps ebp reserved: remove every align first (0066df20 18 -> 30%; 0063ba60 and 0064b600 show the same symptom).
+- Thiscall + EH: check the original's `ret N` and EH state count first, then lay out the locals that have destructors in that state order (00626b60).
+- Local declaration order alone did not change the VC8 frame in 720 permutations of 0066df20 (SCOPE can, see 007952a0). Watch for locals crossing esp+0x7f: disp8 -> disp32 shifts every later byte.
+- When byte and insn scores disagree, steer by the insn score, keep files by the byte score.
+
+**Big switch / VM functions (Havok MOPP: 00aeb6e0 5.2 -> 99.8%)**
+- Start from the matched twin (00aea4c0; 00b368b0 gives case shapes too). Take the source case order from the decoded jump table: block order = source order.
+- The byte score stays collapsed until every case block has its exact length; work block by block. Here: a `hi = code[2]` local after the box copy (16.9 -> 84.4%) and a store per case instead of a shared goto tail (84.6 -> 94.0%).
+- Knobs copied from a twin do not always carry over; an extra `J_` gave the wrong frame size. If only one of several inlined copies needs a knob, give that call site its own forceinline copy.
+- Reordering commutative OR/add terms is canonicalised and changes nothing.
+
+**Source forms**
+- Out-param instead of return-by-value for vector helpers (`RotateTo(Vec3& out, ...)`) fixed slots and frame length (008e00d0 12 -> 77%, shape copied from sister 00969100).
+- `prefetcht0 [base+off]` before the add: a `_ReadWriteBarrier()` right before the LAST pointer computation helped 004c1a00 (97.5 -> 97.6%); compare `__restrict` (004c0b20) first.
+- `fild; jge; fadd [2^32]` before a double divide = `(float)u / 1000.0` with unsigned u.
+- `sub [esp+N],1; jns` (counter in memory) = `for (int i = n; --i >= 0; )`; `i = n-1; i >= 0` gives a register counter.
+- A volatile field read blocks CSE of nearby plain loads: move the volatile into temp-only types.
+- Array<T>::Resize copy loop `sub ecx,1; lea edx,[4*ecx]; add eax,edx` needs a user `T& operator=` on the element; read the element as `const int& k = ...` to undo the ebx/edi swap this causes (009719f0). The knobs.py `vol` knob does not compile on structs with a user `operator=`.
+- Havok x87 timers: `_ReadWriteBarrier()` before the volatile rdtsc read keeps rdtsc after the name stores. In x87 min/max ternaries the operand written first is loaded first.
+- Tail call through a function pointer with one stack argument loads it through edx (00555610).
+
+**cl 13.10 (Wwise)**
+- Epilogues duplicated with `mov eax,<reg>` on every path = one `return r;` with per-branch stores in if/else; early returns give constants.
+- The original reloads a param from the stack on every path, ours keeps it in a register -> `*(*(T** volatile*)&out) = x` (009da6b0).
+- AkArray::Erase in a loop: compute `last = m_end - 1` BEFORE `p = m_begin + i`, then `while (p < last) { *p = p[1]; ++p; } --m_end;`, and index `m_begin[i].field` directly (009dc240 57.5 -> 100%).
+- `if (f < K)` = `fcomp; fnstsw; test ah,5; jnp`; signed-char range checks = `test al,al; jl` / `cmp al,0x64; jg`.
+
+**Skip these (compiler-made or need asm):** MI adjustor thunks (`sub ecx,N; jmp`), a bare `int3`, `fldcw [global]; ret`. `// COMPILER: RTM` does not change the x87 `fld st0; fmul [m]` operand form.

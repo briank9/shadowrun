@@ -1,4 +1,4 @@
-// STATUS: 90.5% Real size 4994 (TSV 4829). 60 variants. SSE2 scheduling and store order for scaled vectors differ.
+// STATUS: MATCH - __restrict destination pointers in the two vector-scale loops; the fixed rotation loop counts from -1
 #include <xmmintrin.h>
 
 struct Short4 { short x,y,z,w; };
@@ -153,20 +153,24 @@ Pose* Animator::Mesh_ProcessTriangleBatch(Pose* out,Pose* tmp,unsigned frame,int
             for (int j=2; j<18; j+=4) {
                 Vec4 item0=Half_ConvertVec4(values+j-2);
                 Vec4 tmp0=item0.Scaled(factor);
+                Vec4* __restrict d0=&v[indices[j-2]];
                 item0=tmp0;
-                v[indices[j-2]]=tmp0;
+                *d0=tmp0;
                 Vec4 item1=Half_ConvertVec4(values+j-1);
                 Vec4 tmp1=item1.Scaled(factor);
-                v[indices[j-1]]=tmp1;
+                Vec4* __restrict d1=&v[indices[j-1]];
                 item1=tmp1;
+                *d1=tmp1;
                 Vec4 item2=Half_ConvertVec4(values+j);
                 Vec4 tmp2=item2.Scaled(factor);
+                Vec4* __restrict d2=&v[indices[j]];
                 item2=tmp2;
-                v[indices[j]]=tmp2;
+                *d2=tmp2;
                 Vec4 item3=Half_ConvertVec4(values+j+1);
                 Vec4 tmp3=item3.Scaled(factor);
+                Vec4* __restrict d3=&v[indices[j+1]];
                 item3=tmp3;
-                v[indices[j+1]]=tmp3;
+                *d3=tmp3;
             }
             values+=16; indices+=16;
         }
@@ -193,15 +197,15 @@ Pose* Animator::Mesh_ProcessTriangleBatch(Pose* out,Pose* tmp,unsigned frame,int
         for (int i=0; i<clip->fixedQ; i+=16) {
             _mm_prefetch((const char*)(indices+16),_MM_HINT_NTA);
             _mm_prefetch((const char*)(values+16),_MM_HINT_NTA);
-            for (int j=2; j<18; j+=4) {
-                unsigned k0=indices[j-2];
-                unsigned k1=indices[j-1];
-                unsigned k2=indices[j];
-                unsigned k3=indices[j+1];
-                q[k0]=Unpack(values[j-2]);
-                q[k1]=Unpack(values[j-1]);
-                q[k2]=Unpack(values[j]);
-                q[k3]=Unpack(values[j+1]);
+            for (int j=-1; j<15; j+=4) {
+                unsigned k0=indices[j+1];
+                unsigned k1=indices[j+2];
+                unsigned k2=indices[j+3];
+                unsigned k3=indices[j+4];
+                q[k0]=Unpack(values[j+1]);
+                q[k1]=Unpack(values[j+2]);
+                q[k2]=Unpack(values[j+3]);
+                q[k3]=Unpack(values[j+4]);
             }
             values+=16; indices+=16;
         }
@@ -234,20 +238,24 @@ Pose* Animator::Mesh_ProcessTriangleBatch(Pose* out,Pose* tmp,unsigned frame,int
             for (int j=2; j<18; j+=4) {
                 Vec4 item0=Half_ConvertVec4(values+j-2);
                 Vec4 tmp0=item0.Scaled(factor);
+                Vec4* __restrict d0=&v[indices[j-2]];
                 item0=tmp0;
-                v[indices[j-2]]=tmp0;
+                *d0=tmp0;
                 Vec4 item1=Half_ConvertVec4(values+j-1);
                 Vec4 tmp1=item1.Scaled(factor);
-                v[indices[j-1]]=tmp1;
+                Vec4* __restrict d1=&v[indices[j-1]];
                 item1=tmp1;
+                *d1=tmp1;
                 Vec4 item2=Half_ConvertVec4(values+j);
                 Vec4 tmp2=item2.Scaled(factor);
+                Vec4* __restrict d2=&v[indices[j]];
                 item2=tmp2;
-                v[indices[j]]=tmp2;
+                *d2=tmp2;
                 Vec4 item3=Half_ConvertVec4(values+j+1);
                 Vec4 tmp3=item3.Scaled(factor);
+                Vec4* __restrict d3=&v[indices[j+1]];
                 item3=tmp3;
-                v[indices[j+1]]=tmp3;
+                *d3=tmp3;
             }
             values+=16; indices+=16;
         }
