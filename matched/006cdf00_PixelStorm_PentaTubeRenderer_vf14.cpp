@@ -1,4 +1,5 @@
-// STATUS: 77.8% Same 7311 bytes. SSE2 matrix and projection scheduling and stack offsets still differ.
+// STATUS: 86.3% improved from 77.8%: pins m[1][0]/m[1][1]/m[2][1]/m[1][2] in Build + w-row order x,y,z as m*p + colors before points (sister 006cfed0) + J_(outer); SSE2 matrix/projection scheduling and stack slots still differ.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern const float g_zero, g_one; // 00f1b18c, 00f1b190
 
 struct Vec3 {
@@ -49,15 +50,15 @@ struct __declspec(align(16)) Mat44 {
         float zero = g_zero;
         float one = g_one;
         m[0][0] = r.m[0][0] * scale + r.m[1][0] * zero + r.m[2][0] * zero + r.m[3][0] * zero;
-        m[1][0] = r.m[0][0] * zero + r.m[1][0] * scale + r.m[2][0] * zero + r.m[3][0] * zero;
+        { float& q = m[1][0]; q = r.m[0][0] * zero + r.m[1][0] * scale + r.m[2][0] * zero + r.m[3][0] * zero; }
         m[2][0] = r.m[0][0] * zero + r.m[1][0] * zero + r.m[2][0] * scale + r.m[3][0] * zero;
         m[3][0] = r.m[0][0] * zero + r.m[1][0] * zero + r.m[2][0] * zero + r.m[3][0] * one;
         m[0][1] = r.m[0][1] * scale + r.m[1][1] * zero + r.m[2][1] * zero + r.m[3][1] * zero;
-        m[1][1] = r.m[0][1] * zero + r.m[1][1] * scale + r.m[2][1] * zero + r.m[3][1] * zero;
-        m[2][1] = r.m[0][1] * zero + r.m[1][1] * zero + r.m[2][1] * scale + r.m[3][1] * zero;
+        { float& q = m[1][1]; q = r.m[0][1] * zero + r.m[1][1] * scale + r.m[2][1] * zero + r.m[3][1] * zero; }
+        { float& q = m[2][1]; q = r.m[0][1] * zero + r.m[1][1] * zero + r.m[2][1] * scale + r.m[3][1] * zero; }
         m[3][1] = r.m[0][1] * zero + r.m[1][1] * zero + r.m[2][1] * zero + r.m[3][1] * one;
         m[0][2] = r.m[0][2] * scale + r.m[1][2] * zero + r.m[2][2] * zero + r.m[3][2] * zero;
-        m[1][2] = r.m[0][2] * zero + r.m[1][2] * scale + r.m[2][2] * zero + r.m[3][2] * zero;
+        { float& q = m[1][2]; q = r.m[0][2] * zero + r.m[1][2] * scale + r.m[2][2] * zero + r.m[3][2] * zero; }
         m[2][2] = r.m[0][2] * zero + r.m[1][2] * zero + r.m[2][2] * scale + r.m[3][2] * zero;
         m[3][2] = r.m[0][2] * zero + r.m[1][2] * zero + r.m[2][2] * zero + r.m[3][2] * one;
         m[0][3] = zero; m[1][3] = zero; m[2][3] = zero; m[3][3] = one;
@@ -74,7 +75,7 @@ struct __declspec(align(16)) Mat44 {
         if (first) tz = m[3][2];
         q.z = m[0][2]*p.x + m[1][2]*p.y + m[2][2]*p.z + tz;
         if (first) tw = m[3][3];
-        q.w = p.x*m[0][3] + p.y*m[1][3] + p.z*m[2][3] + tw;
+        q.w = m[0][3]*p.x + m[1][3]*p.y + m[2][3]*p.z + tw;
         float inv = g_one / q.w;
         return Vec3(q.x * inv, q.y * inv, q.z * inv);
     }
@@ -102,17 +103,17 @@ void PentaTubeRenderer::vf14(const float* uv,float radius,unsigned short ring,
     Vertex* q = p - 30;
     Mat44 t;
     t.Build(radius, mat);
+    ColorSource* colors = source;
     const Vec3* points = *g_tubePoints;
     Vec4 c0 = points[0];
     Vec4 outer[3];
-    outer[0] = points[1];
+    J_(outer)[0] = points[1];
     outer[1] = points[2];
     outer[2] = points[3];
     Vec4 c4 = points[4];
     double tx, ty, tz, tw;
 
     // The V steps use single-precision fifths before multiplication.
-    ColorSource* colors = source;
     if (ring > 0u) {
         c0 = t.Project<true>(c0, tx, ty, tz, tw);
         p[0].position = c0;

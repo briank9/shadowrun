@@ -1,0 +1,1 @@
+006cdf00	86.3	380	74	default	improved from 77.8%: sister 006cfed0 pin m[1][2] + w-row m*p order + colors before points (81.1), knobs pins m[1][0]/m[1][1]/m[2][1] + J_(outer) (86.3); pin-subset and row-term-order sinks found nothing more; projection SSE2 scheduling/xmm roles remain

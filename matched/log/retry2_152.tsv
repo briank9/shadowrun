@@ -1,0 +1,1 @@
+00a0a500	22.4	1133	70	1310 /O2 /Gy /arch:SSE	new file from mono sister 00a08a00 (5-ch SSE downmix/mix, 6-buffer tail); ternary chunk min + 2 knobs runs (dead Pads, J_ joins); slot order/regalloc/allpass tail-merge differ
