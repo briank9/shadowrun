@@ -1,0 +1,1 @@
+007d61e0	100.0	815	42	default	improved from 82.4%: sister 007d6110 map loops with in-file noinline InitRange bodies, both Ranges in one slot struct, Get reads masked/key into locals, clamp recomputes limit, __declspec(noalias) on EntryList::Remove

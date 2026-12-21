@@ -1,14 +1,15 @@
-// STATUS: 98.6% J_ on the three vertex(t->iN) indices; left: x87 fld st(0)/fmul [mem] operand forms
+// STATUS: 99.1% improved from 98.6% by knobs pin dots.w + setSub3 x; left: mul4 y/z x87 fld st(0)/fmul [mem] operand forms
 // FLAGS: /O2 /Gy
 #include <math.h>
 
+template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
 struct __declspec(align(16)) Vec4 {
     union { struct { float x, y, z, w; }; float v[4]; };
     void operator=(const Vec4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
     void setSub4(const Vec4& a, const Vec4& b) {
         for (int i = 0; i < 4; ++i) v[i] = a.v[i] - b.v[i];
     }
-    __forceinline void setSub3(const Vec4& a, const Vec4& b) { x = a.x-b.x; y = a.y-b.y; z = a.z-b.z; }
+    __forceinline void setSub3(const Vec4& a, const Vec4& b) { PIN_(x) = a.x-b.x; y = a.y-b.y; z = a.z-b.z; }
     __forceinline void setCross(const Vec4& a, const Vec4& b) {
         float i = a.y * b.z - a.z * b.y;
         float j = a.z * b.x - a.x * b.z;
@@ -49,18 +50,25 @@ static __declspec(noinline) int Tri_ProjectPoint(const Shape* s, const Triangle*
     out->position = p;
     out->difference.setSub4(a, p);
 
-    Vec4 cb, ac, ba, n;
+    Vec4 cb;
+    Vec4 ac;
+    Vec4 ba;
+    Vec4 n;
     cb.setSub3(c, b);
     ac.setSub3(a, c);
     ba.setSub3(b, a);
     n.setCross(cb, ac);
     n.normalize3();
 
-    Vec4 pb, pc, pa;
+    Vec4 pb;
+    Vec4 pc;
+    Vec4 pa;
     pb.setSub3(p, b);
     pc.setSub3(p, c);
     pa.setSub3(p, a);
-    Vec4 sideB, sideC, sideA;
+    Vec4 sideB;
+    Vec4 sideC;
+    Vec4 sideA;
     sideB.setCross(pb, cb);
     sideC.setCross(pc, ac);
     sideA.setCross(pa, ba);
@@ -68,7 +76,7 @@ static __declspec(noinline) int Tri_ProjectPoint(const Shape* s, const Triangle*
     dots.x = n.dot(sideB);
     dots.y = n.dot(sideC);
     dots.z = n.dot(sideA);
-    dots.w = n.dot(s->direction);
+    PIN_(dots.w) = n.dot(s->direction);
     float dist = n.dot(out->difference);
     out->position.setAddMul4(p, dist, n);
     out->normal = n;

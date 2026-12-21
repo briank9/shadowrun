@@ -1,0 +1,1 @@
+005017f0	99.5	900	27	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: real shape is dead Plane (gives and esp,-16) + plain V3 pos sharing the bad_alloc throw temp slot; no tried form (block scopes, forceinline helper locals/by-value params/temps, dtor types, LTCG, flag sweep) packs pos with the throw temp

@@ -1,0 +1,1 @@
+00698540	99.4	151	6	default	unchanged: known dead end; 30 new sink variants (one-struct slot trick for this/name, extra __assume(this) uses, int pads so this is not a /GS-vulnerable pointer, forceinline loop helper with ptr->ref in both param orders) never move the swapped this/name slots 0x18/0x1c

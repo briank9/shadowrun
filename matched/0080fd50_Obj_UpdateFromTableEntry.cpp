@@ -1,4 +1,5 @@
-// STATUS: 54.7% Target position selection, path iterator registers and distance scoring instruction order differ.
+// STATUS: MATCH
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -65,11 +66,15 @@ struct Nav {
     Vec3 Convert(Path*, const Vec3&, int);              // 0x595db0
     int GetIndexValue(const PositionInfo&);             // 0x596180
 };
-struct MapRef { Nav* nav; };
-struct World { char pad0[0x3c0]; MapRef* map; };
+struct MapRef { Nav* nav;
+    int Index(const PositionInfo& i) { return nav->GetIndexValue(i); }
+    Vec3 Conv(Path* p, const Vec3& v, int t) { return nav->Convert(p, v, t); }
+};
+struct World { char pad0[0x3c0]; MapRef* map; int Index(const PositionInfo& i) { return map->nav->GetIndexValue(i); } };
 extern World* g_world;                                 // 0x1279d80
 void Query(const Vec3&, PositionInfo*, int);            // 0x5dc540
 struct State;
+inline int NavIndex(Nav* n, const PositionInfo& i) { return n->GetIndexValue(i); }
 
 
 struct Actor {
@@ -117,6 +122,7 @@ struct Actor {
     Sense* sense;
     char pad184[0x1d8 - 0x184];
     Config* cfg;
+    int GetType() { return cfg->type; }
     Move* GetMove();
     void Forward(State*, Positions*);                  // 0x774860
 };
@@ -179,33 +185,34 @@ void State::Obj_UpdateFromTableEntry()
         Path* path = Resolve<Path>(&g_HandleTable[*it & 0xffff], *it);
         ++it;
         if (path == current) continue;
-        Nav* nav = g_world->map->nav;
-        Vec3 point = nav->Convert(path, pos, actor->cfg->type);
-        int status = path->Classify(actor->GetTeam());
+        Config* cf = actor->cfg;
+        MapRef* m = g_world->map;
+        Vec3 point = m->nav->Convert(path, pos, cf->type);
+        int status = path->Classify(Tn(actor->GetTeam()));
         PositionInfo info;
-        int type = actor->cfg->type;
-        Query(point, &info, type);
+        Config* cq = actor->cfg;
+        Query(point, &info, cq->type);
         if (info.group == -1) continue;
-        Nav* map = g_world->map->nav;
-        if (map->GetIndexValue(info)) continue;
+        MapRef* m2 = g_world->map;
+        if (NavIndex(m2->nav, info)) continue;
         float score;
         if (status == 2) {
             score = Dist_WeightedSquared(pos, point);
             if (Dist_WeightedSquared(point, goal) > score)
                 score *= 0.8f;
             if (score < bestSq) {
+                nearest = path;
                 best = point;
                 bestSq = score;
-                nearest = path;
             }
         } else if (status == 3) {
             score = Dist_WeightedSquared(pos, point) * 0.6f;
             if (Dist_WeightedSquared(point, goal) > score)
                 score *= 0.8f;
             if (score < bestSq) {
+                nearest = path;
                 best = point;
                 bestSq = score;
-                nearest = path;
             }
         }
     }

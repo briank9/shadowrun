@@ -1,4 +1,5 @@
-// STATUS: 76.6%
+// STATUS: MATCH
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -166,18 +167,23 @@ DyconetClient::DyconetClient(Manager* manager, const ConnectionId& connection,
     g_addresses.CopyLookupFields(addr, manager->lookup, port);
     conduit = mgr->ports->FindFree(this, name, addr, port, manager->First(), manager->Second());
     conduit->Start();
-    data = conduit->data;
+    data = J_(conduit->data);
     fieldB0C = conduit->field97f4;
-    fieldB10 = conduit->field97f0;
+    fieldB10 = J_(conduit->field97f0);
     if (authority) mgr->authority = this;
     if (local) mgr->local = this;
     Owner* owner = mgr->GetOwner();
-    owner->peers.Append(address, this);
+    PeerList& pl = owner->peers;
+    pl.Append(address, this);
 
     LogObj* log = DycLog();
     if (log->level >= log->cfg->level) {
+        int ix = index.value;
+        const char* ta = address.Text();
+        const char* ti = id.Text();
+        const char* tm = Text();
         Log_FormatMessage(log, "dyconet client added %s %s %s index=%d local=%d, authority=%d",
-                          Text(), id.Text(), address.Text(), index.value, local, authority);
+                          tm, ti, ta, ix, local, authority);
     }
     mgr->AddClient(this);
     flagB16 = false;
@@ -185,10 +191,10 @@ DyconetClient::DyconetClient(Manager* manager, const ConnectionId& connection,
     flagB14 = false;
     if (mgr->Replicating() && !local)
         RequestReplication();
-    time1D0.lo = start;
-    time1D0.hi = 0;
-    field200 = 0;
     mask = flags;
     bits = PopCount(mask);
+    time1D0.lo = start;
+    { unsigned& q = time1D0.hi; q = 0; }
+    field200 = 0;
 }
 }
