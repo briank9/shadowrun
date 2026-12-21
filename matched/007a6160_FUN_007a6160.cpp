@@ -1,3 +1,5 @@
+// STATUS: MATCH
+// FUNCTION-NOTE: P::P(const int&, const R&) with pack(4) R
 // FLAGS: /O2 /Gy /arch:SSE2
 struct Q { double a, b; int c; };
 #pragma pack(push,4)

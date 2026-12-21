@@ -1,0 +1,5 @@
+00b8ca9c	100.0	240	3	/O1 /Gy	MATCH nested if, in-file noinline callee (was wrong body from twin)
+0046f930	100.0	300	3	/O2 /Oy /Gy	MATCH map find + WS assign/release; Map* m=&map keeps lea esi,[ecx+0xc]
+005930c0	89.8	600	6		by-value P8 temp with user copy ctor + inline Prep(); only edx/ecx/eax rotation differs
+00af2f00	100.0	400	5	/O2 /Gy	MATCH remove callee is thiscall member of t; scan loop in __forceinline helper gives late push edi
+00473870	100.0	120	1		MATCH WS getter, volatile int z=0 slot like 00714430

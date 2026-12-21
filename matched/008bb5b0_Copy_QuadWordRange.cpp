@@ -1,4 +1,4 @@
-// STATUS: 82.6% lockstep copy (diff = first - dst, dst read from diff+dst+8); last diff: original tests first!=last before computing diff
+// STATUS: MATCH
 // FUNCTION: 008bb5b0
 struct QW {
     double d;
@@ -6,9 +6,9 @@ struct QW {
     int pad_c;
 };
 void Copy_QuadWordRange(QW* first, QW* last, QW* dst) {
-    QW* d0 = dst;
-    int diff = (int)first - (int)dst;
+    QW* p = dst ? dst : dst;
     if (first != last) {
+        int diff = (int)first - (int)p;
         do {
             dst->d = first->d;
             first++;

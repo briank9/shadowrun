@@ -1,0 +1,3 @@
+0093db00	88.5	900	24	default	unchanged: only the Erase tail differs (original lea ecx,[ebx+4] CSE before sub/sar; ours strength-reduces w+1 into ebp or folds sub 4); dllimport memmove_s gives the right call [iat] but scores 87.5 on bytes (488 vs 485), kept old file; ~25 helper/named-local/Tn variants all <= 87.5
+00ad3060	100.0	5	1	default	already MATCH (untouched)
+00b40600	88.4	300	2	/O2 /Gy	unchanged: 46 decl/store-order permutations of lerpRot x/y/z/w none beat base; x87 stack slot rotation (x,w,start/t among esp+0xc/0x10/0x14) remains

@@ -1,0 +1,1 @@
+00941ac0	94.9	420	32	default	unchanged: 5 insns differ (store of clamped angles.x scheduled after subss; addsd dest role on x); 5 clamp forms x 27 offset-add forms (+= / a+b / b+a) all <= base, += order is canonicalised by cl

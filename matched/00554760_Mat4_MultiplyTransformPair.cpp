@@ -1,4 +1,4 @@
-// STATUS: 82.5% 1031 bytes and matching frame using two componentwise matrix copies. SSE2 arithmetic scheduling differs
+// STATUS: 83.8% 1031 bytes, frame matches; SSE2 xmm register roles/scheduling differ (leaf form per product element searched greedily: elems 1,5 use operator()(i,j))
 struct Matrix {
     float m[4][3];
     Matrix() {}
@@ -17,6 +17,7 @@ struct Matrix {
         m[3][2] = src.m[3][2];
     }
     __forceinline float operator()(int i, int j) const { return m[i][j]; }
+    __forceinline const float* operator[](int i) const { return m[i]; }
 };
 
 struct Context;
@@ -36,9 +37,9 @@ Matrix& Lookup::Mat4_MultiplyTransformPair(Matrix& out, Context* ctx)
     product.m[0][0] = right.m[0][0] * left.m[0][0] +
                       left.m[0][1] * right.m[1][0] +
                       left.m[0][2] * right.m[2][0];
-    product.m[1][0] = right.m[0][0] * left.m[1][0] +
-                      left.m[1][1] * right.m[1][0] +
-                      left.m[1][2] * right.m[2][0];
+    product.m[1][0] = right(0, 0) * left(1, 0) +
+                      left(1, 1) * right(1, 0) +
+                      left(1, 2) * right(2, 0);
     product.m[2][0] = left.m[2][1] * right.m[1][0] +
                       right.m[0][0] * left.m[2][0] +
                       left.m[2][2] * right.m[2][0];
@@ -49,9 +50,9 @@ Matrix& Lookup::Mat4_MultiplyTransformPair(Matrix& out, Context* ctx)
     product.m[0][1] = right.m[0][1] * left.m[0][0] +
                       left.m[0][1] * right.m[1][1] +
                       left.m[0][2] * right.m[2][1];
-    product.m[1][1] = right.m[0][1] * left.m[1][0] +
-                      left.m[1][1] * right.m[1][1] +
-                      left.m[1][2] * right.m[2][1];
+    product.m[1][1] = right(0, 1) * left(1, 0) +
+                      left(1, 1) * right(1, 1) +
+                      left(1, 2) * right(2, 1);
     product.m[2][1] = left.m[2][1] * right.m[1][1] +
                       right.m[0][1] * left.m[2][0] +
                       left.m[2][2] * right.m[2][1];
@@ -72,7 +73,6 @@ Matrix& Lookup::Mat4_MultiplyTransformPair(Matrix& out, Context* ctx)
                       right.m[0][2] * left.m[3][0] +
                       left.m[3][2] * right.m[2][2] +
                       right.m[3][2];
-
     out.m[0][0] = product.m[0][0];
     out.m[0][1] = product.m[0][1];
     out.m[0][2] = product.m[0][2];

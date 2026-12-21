@@ -1,0 +1,4 @@
+006adb73	0.0	20	0	-	skipped: shared tail block of 006adb50 vf1D (add esp,8 with no sub, frame borrowed); not standalone
+007a6160	100.0	10	1	/O2 /Gy /arch:SSE2	existing file already matched (stale header); added STATUS: MATCH
+00a73710	100.0	18	2	/O2 /Gy /EHsc	byte before vptr = non-virtual Data base declared first (Data:b4(0)) then Poly base with virtual; derived
+00a579b0	100.0	10	1	/O2 /Gy /EHsc (no SSE2)	plain for-loop dst[i]=src[i] void; compiler makes the 4x unroll

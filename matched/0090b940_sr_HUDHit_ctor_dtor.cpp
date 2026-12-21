@@ -1,4 +1,4 @@
-// STATUS: 82.7% EH state bytes differ (original sets state 1 before the 0xcc member dtor, no reset); vtable and handler addresses masked
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
 namespace sr {
 struct HUDElement {
@@ -8,7 +8,7 @@ struct HUDElement {
 struct QueueB8 {
     char pad_0[0x14];
     void DrainItems();
-    void ClearPtrArray();
+    void ClearPtrArray() throw();
     ~QueueB8() { ClearPtrArray(); }
 };
 
