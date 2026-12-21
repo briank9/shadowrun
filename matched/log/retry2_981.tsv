@@ -1,0 +1,1 @@
+007111e0	100.0	275	10	default	improved from 99.5%: dead ref-form store `{ int& q = f_214; q = -1; }` before b_224 = 0, then plain f_214 = -1 (or edi,-1 materialized at the dead store; sink 14 dead-store variants)

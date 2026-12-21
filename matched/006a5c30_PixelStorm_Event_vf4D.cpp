@@ -1,4 +1,4 @@
-// STATUS: 98.6% per-leaf forms (b ptr / a.E() accessor) fix most product orders; col1 row0 a00 xmm role and col2 row0 product order still differ (greedy + pair sinks stuck)
+// STATUS: 99.8% per-product leaf forms + split double temps (d24/d25/d29/d33) fix col2; only col1 row0 a00*b01 xmm5/xmm6 role differs
 struct Mat43 { float m[4][3]; __forceinline const float& E(int i,int j) const { return m[i][j]; } };
 struct __declspec(align(16)) AMat43 { float m[4][3]; };
 
@@ -83,20 +83,20 @@ void Event::vf4D(Sink* s, Owner* o)
   double d22 = a.m[3][1] * b.m[1][1];
   double d23 = a.m[3][2] * b.m[2][1];
   r.m[3][1] = (float)(d21 + d22 + d23 + b.m[3][1]);
-  double d24 = a.m[0][1] * b.m[1][2];
-  double d25 = a.m[0][0] * b.m[0][2];
+  double d24_b = b.m[1][2]; double d24 = a.m[0][1] * d24_b;
+  double d25_a = a.m[0][0]; double d25_b = b.m[0][2]; double d25 = d25_a * d25_b;
   double d26 = a.m[0][2] * b.m[2][2];
   r.m[0][2] = (float)(d24 + d25 + d26);
-  double d27 = a.m[1][1] * pb->m[1][2];
+  double d27 = a.m[1][1] * b.m[1][2];
   double d28 = a.m[1][0] * b.m[0][2];
-  double d29 = a.m[1][2] * b.m[2][2];
+  double d29_b = b.m[2][2]; double d29_a = a.m[1][2]; double d29 = d29_a * d29_b;
   r.m[1][2] = (float)(d27 + d28 + d29);
-  double d30 = pa->m[2][1] * b.m[1][2];
+  double d30 = b.m[1][2] * a.m[2][1];
   double d31 = a.m[2][0] * b.m[0][2];
   double d32 = a.m[2][2] * b.m[2][2];
   r.m[2][2] = (float)(d30 + d31 + d32);
-  double d33 = a.m[3][1] * b.m[1][2];
-  double d34 = a.m[3][0] * b.m[0][2];
+  double d33_b = pb->m[1][2]; double d33_a = pa->m[3][1]; double d33 = d33_a * d33_b;
+  double d34 = pa->m[3][0] * b.m[0][2];
   double d35 = a.m[3][2] * b.m[2][2];
   r.m[3][2] = (float)(d33 + d34 + d35 + b.m[3][2]);
   s->SetMatrix(&r);

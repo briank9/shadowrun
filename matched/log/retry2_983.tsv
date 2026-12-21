@@ -1,0 +1,1 @@
+008f9630	100.0	329	16	default	improved from 99.5%: MATCH via no-code select join on the lock pointer `Sync* sp = world ? &sync : &sync;` (this edi, &sync ebx)

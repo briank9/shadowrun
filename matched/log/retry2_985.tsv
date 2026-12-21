@@ -1,0 +1,1 @@
+00964f70	79.4	1800	65	default	improved from 78.9%: knobs join on smoothed.x; stuck on SSE2 hoist order of zero vs (double)dt (operand flips, statement perms, explicit doubles, ternary forms tried)

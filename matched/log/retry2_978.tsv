@@ -1,0 +1,1 @@
+007254e0	97.6	2400	46	default	improved from 76.6%: loaded -= taken - reserve + volatile read in SetLoaded arg gives the right length; sum still reassociated (named temp keeps order but flips ebp to taken), loaded slot shifted
