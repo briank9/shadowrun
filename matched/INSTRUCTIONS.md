@@ -2304,3 +2304,19 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   UTF-16 strings in the W version; shared bodies are `case A: case B:`. cl 14 puts 4-byte alignment padding before each jump table, cl 13.10.3077 does not but ignores /hotpatch, so these need VS2003 SP1 (see 00a24687).
 - Old files with `// COMPILER: RTM` scoring 2.3% were replaced by an SP1 rewrite from the asm at 99.8% (00c1cf20); a function that keeps x87 param loads in registers across vector-temp stores where SP1 reloads may be RTM-built (00c1f810).
 - The retry2 hint text points to LESSONS_NEW.md, which is not in the repo (cosmetic, 0068dea0 batch).
+
+## LESSONS FROM FABLE HARD-FUNCTION RUN 3 (Dec 22; each with the address that showed it)
+- x87 `fld x; fld st(0); fadd st,st(1); fmulp` is cl's strength reduction of `2*x*x`: write the multiply by 2 (any spelling: `2.0f*b*b`,
+  `b*(2.0f*b)`, `2*b*b` all match). Writing `b + b` makes cl load b first and CSE it (`fld st(1); faddp st(2); fxch`, 4 bytes longer).
+  This was the root cause of 8 failed attempts on 00bcff50 (31% -> MATCH). Rule: `fld st(0); fadd st,st(1)` in the asm = `2*x` in the source.
+- `fld a; fld st0; fchs; fmulp` = `-a * a`; `-(a*a)` or `b*b + b*b` give the wrong order (00bcff50, 74%).
+- A float-bodied function (float args, `fstp/fld dword` roundings) that ends `fmul qword [const]; fdiv dword [arg]; ret` with NO final
+  `fstp/fld dword` returns `double` (float locals). A `float` return adds the trailing round trip (00bcff50).
+- `fstp dword [esp+4]; fld dword [esp+4]; call __CIexp; fstp dword; fld dword` = a float local passed to float exp:
+  `inline float expf_(float x){return (float)exp((double)x);}` with `#pragma intrinsic(exp)` (00bcff50). COMPILER RTM/1310 do not change it.
+- copy_backward loops with the `edx = last - dest` offset register: which member is read as `[edx+eax+N]` reveals the element layout.
+  2nd dword as `[ecx+4]` and 3rd as `[edx+eax+8]` = the first 8 bytes are a POD sub-struct copied by its IMPLICIT assignment, then a scalar:
+  `struct K{int a,b;}; struct T{K first; int second; int pad; T& operator=(const T& o){first=o.first; second=o.second; return *this;}};`
+  (0058d5d0, 81.1% -> MATCH). 2nd dword as `[edx+eax+4]` = plain scalar members (twin 00846210). Does NOT help (stay 84.9%): a user-written
+  operator= on the sub-struct, a base class holding the first ints, pointer/short third member; sub-struct placed last collapses to 19%.
+  Siblings to retry: 16-byte-record copy/copy_backward/uninitialized_copy partials near 0058d5d0, 00846210, 00845b30.
