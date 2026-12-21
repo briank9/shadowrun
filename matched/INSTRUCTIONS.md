@@ -2320,3 +2320,13 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   (0058d5d0, 81.1% -> MATCH). 2nd dword as `[edx+eax+4]` = plain scalar members (twin 00846210). Does NOT help (stay 84.9%): a user-written
   operator= on the sub-struct, a base class holding the first ints, pointer/short third member; sub-struct placed last collapses to 19%.
   Siblings to retry: 16-byte-record copy/copy_backward/uninitialized_copy partials near 0058d5d0, 00846210, 00845b30.
+- HAVOK x87 NEAR-MISSES: run `knobs.py` on the CLEANEST real-source version (real Havok 5.1 FPU bodies, `typedef float hkSimdReal`), not on the
+  hand-tuned best score. 00b59380 (hkCharacterProxy addMaxSlopePlane): the hacked 97.2% file was a dead end after ~180 hand variants; the natural
+  68.3% file went to MATCH in 2 knob rounds. The mixed x87 operand forms (load-first vs `fld st(0); fmul [mem]` per component) are optimizer
+  state, not source spelling: joins and pins flip them function-wide, so sweep them instead of reasoning about operand order.
+- Loads y,x,z then squares y,x,z in an inlined lengthInverse3/normalize3 = natural `x*x + y*y + z*z` plus `J_()` on the return of the EARLIER
+  inlined dot3 in the same function (or `J_(v.dot3(up))` at the call site). A named local `hkReal d = ...; return d;` does NOT do it (00b59380).
+- Inlined mul4 y component `fld [esi+4]; fmul st,st(1)` where ours gives `fld st(0); fmul [esi+4]`: ref-form pin on a store in the PREVIOUS
+  inlined helper (`{ hkReal& q = z; q += r * a.z; }` in addMul4), not in mul4 itself (00b59380; answers the 00b0c840 dead end).
+- Does NOT help: `c *= s` / `c = c*s` / `c = s*c` spellings in mul4 (54-variant sink, identical code); hkSimdReal as a one-float struct by value
+  here (fixes the squares but adds push esi, 72.8%) - the 00ab4d20 by-value lesson does not generalise to every Havok function (00b59380).

@@ -1,18 +1,18 @@
-// STATUS: 97.2%
+// STATUS: MATCH
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };
 
+typedef float hkSimdReal;
 namespace hkMath { __forceinline hkReal sqrt(hkReal r){ return (hkReal)::sqrt(r);} __forceinline hkReal sqrtInverse(hkReal r){ return 1.0f/hkMath::sqrt(r);} }
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
-    inline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
-    inline void addMul4(hkReal r, const hkVector4& a) {
-        x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w;
-    }
-    inline void mul4(hkReal r) { x *= r; y *= r; z *= r; w *= r; }
-    __forceinline hkReal lengthInverse3() const {  hkReal l2 = x * x + (y * y + z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+    inline hkReal dot3(const hkVector4& a) const { return J_(x * a.x + y * a.y + z * a.z); }
+    inline void addMul4(hkSimdReal rs, const hkVector4& a) { hkReal r = rs; x += r * a.x; y += r * a.y; { hkReal& q = z; q += r * a.z; } w += r * a.w; }
+    inline void mul4(hkSimdReal rs) { hkReal s = rs; x *= s; y *= s; z *= s; w *= s; }
+    __forceinline hkReal lengthInverse3() const {  hkReal l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
 };
 
