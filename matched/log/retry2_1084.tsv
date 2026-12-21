@@ -1,0 +1,2 @@
+00aef670	37.5	120	2	/O2 /Gy /EHsc /Oy-	unchanged: original is Havok hkToIntFast inline asm (fistp dword, no fldcw); /QIfist under cl14 and cl13.10 gives fistp qword + sub esp,8 (0.0%)
+00aef680	50.0	30	0	/O2 /Gy /EHsc /Oy-	unchanged: same hkToIntFast inline-asm fistp dword as 00aef670; out of reach without inline asm

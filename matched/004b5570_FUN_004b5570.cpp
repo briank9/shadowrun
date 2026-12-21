@@ -1,10 +1,9 @@
-// STATUS: 25.0% (bool return: our sete form; original branches with jne/mov al,1/xor al,al, operand load order differs)
-struct S { int f_0; int f_4; bool FUN_004b5570(); };
+// STATUS: MATCH
+// The two fields are one __int64; VS2005 compares a 64-bit value with -1 as (lo & hi) == -1 and branches.
+struct S { __int64 v; bool FUN_004b5570(); };
 
 // FUNCTION: 004b5570
 bool S::FUN_004b5570()
 {
-    int a = f_0;
-    if ((a & f_4) == -1) return true;
-    return false;
+    return v == -1 ? true : false;
 }

@@ -1,0 +1,2 @@
+0098921c	66.7	120	1	default	unchanged: CRT secchk is a naked inline-asm routine (rep ret); 30 shape/flag variants all 66.7
+004b5570	100.0	300	5	default	improved from 25.0%: fields are one __int64, return v == -1 ? true : false (cl compares 64-bit with -1 as lo&hi)
