@@ -1,0 +1,1 @@
+007bd890	98.4	2400	22	default	improved from 98.0%: knobs pin (ref form) on the rx and rz stores fixes e/aux/value slot packing; writing rotation into dir.x/dir.z (p3 form) gets every slot right but sinks the x store after the z dot (31 insn diffs); ox copy + _ReadWriteBarrier keeps the store but shifts xmm regs (97.9); normalize role forms (27) no effect

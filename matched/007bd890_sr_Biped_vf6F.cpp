@@ -1,4 +1,4 @@
-// STATUS: 98.0% rotation results in separate rx/rz floats (x store now scheduled before the z dot like the original); left: rz/dir slots (original reuses dir.x/dir.z slots, ours packs differently -> many [esp+N] offsets), y/z normalize mulsd dest, threshold cvtps2pd order
+// STATUS: 98.4% rotation results rx/rz written through ref-form pins ({ float& q = rx; q = ...; }) - fixes the e/value/aux slot packing; left: dir/rx/rz slots (original keeps rx in dir.x and rz in dir.z slots, writing into dir gives right slots but the x store sinks after the z dot), y/z normalize mulsd dest, threshold cvtps2pd order
 #include <math.h>
 extern const float g_minLengthSq;                         // 0x00f1b174, 0.0001f
 
@@ -265,8 +265,8 @@ bool Biped::vf6F(Params* p, Event* e)
             dir.y = -dir.y;
             dir.z = -dir.z;
             const float* m = Rotation(reference.ResolveObject()).m;
-            rx = m[0] * dir.x + m[1] * dir.y + m[2] * dir.z;
-            rz = m[6] * dir.x + m[7] * dir.y + m[8] * dir.z;
+            { float& q = rx; q = m[0] * dir.x + m[1] * dir.y + m[2] * dir.z; }
+            { float& q = rz; q = m[6] * dir.x + m[7] * dir.y + m[8] * dir.z; }
         }
 
         AnimState* a = primary[index].Get();

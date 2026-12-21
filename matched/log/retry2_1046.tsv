@@ -1,0 +1,1 @@
+004c0b20	99.3	241	6	default	improved from 98.9%: _ReadWriteBarrier() just before the first loop puts the 4 weight stores and the dr spill in the original order; left: prefetcht0 r 3 insns early, cmp nRot after 2 spills (knobs 188 + sink ~260 variants: Prefetch position x form x weight ctor, barrier positions, nRot local). real size 3799
