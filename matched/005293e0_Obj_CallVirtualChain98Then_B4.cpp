@@ -1,4 +1,4 @@
-// STATUS: 90.9% final call uses eax instead of edx for the slot 0xb4 pointer (compiler picked a different register)
+// STATUS: MATCH (forwarding tail call: int return + one stack arg gives the edx jmp)
 struct Inner;
 struct Outer {
   virtual void vf00();
@@ -40,7 +40,7 @@ struct Outer {
   virtual void vf36();
   virtual void vf37();
   virtual Inner* vf38();
-  void Obj_CallVirtualChain98Then_B4();
+  int Obj_CallVirtualChain98Then_B4(int a);
 };
 struct Inner {
   virtual void vf00();
@@ -88,11 +88,11 @@ struct Inner {
   virtual void vf42();
   virtual void vf43();
   virtual void vf44();
-  virtual void vf45();
+  virtual int vf45(int);
 };
 
 // FUNCTION: 005293e0
-void Outer::Obj_CallVirtualChain98Then_B4() {
+int Outer::Obj_CallVirtualChain98Then_B4(int a) {
   Inner* p = vf38();
-  p->vf45();
+  return p->vf45(a);
 }

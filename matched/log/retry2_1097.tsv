@@ -1,0 +1,2 @@
+00b8fd42	100.0	300	21	/O1 /Gy	improved from 39.1%: MATCH, bind element to a reference (WideString& w = data[idx]; return w.assign(s);) - callee 0xb7f3dc is WideString::assign
+00663c50	100.0	400	19	default	improved from 70.8%: MATCH, out->m0 = *(volatile int*)&c + *b (args out, int* b, int c; original adds, not subtracts)

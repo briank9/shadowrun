@@ -1,0 +1,2 @@
+00be1a20	100.0	120	2	/O2 /Gy	static noinline register-ABI helper (eax=ptr, ecx=struct); /O1 gave push [mem] forms
+00a613f0	100.0	900	10	/O2 /Gy	improved from 8.3%: U16 r; *(volatile U16*)&r = x; then d[0]=s[1], d[1]=s[0] via char* to r and &x (volatile copy store stops merge into param slot)

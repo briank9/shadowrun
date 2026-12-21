@@ -1,0 +1,2 @@
+005293e0	100.0	600	33	default	improved from 90.9%: int return + forwarded int stack arg (tail jmp via edx)
+00529400	100.0	60	4	default	improved from 90.9%: int return + forwarded int stack arg (tail jmp via edx)

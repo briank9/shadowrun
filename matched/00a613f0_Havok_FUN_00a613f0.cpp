@@ -1,14 +1,13 @@
-// STATUS: 8.3% word byte-swap via stack union (compiler optimizes to ror/shift)
+// STATUS: MATCH (volatile store of the copy keeps its own slot; byte reads go through the param's address)
 // FLAGS: /O2 /Gy
+typedef unsigned short U16;
 // FUNCTION: 00a613f0
-unsigned short Swap16(unsigned short x) {
-    union {
-        unsigned short s;
-        unsigned char b[2];
-    } u;
-    u.s = x;
-    unsigned char t = u.b[0];
-    u.b[0] = u.b[1];
-    u.b[1] = t;
-    return u.s;
+U16 Swap16(U16 x) {
+    U16 r;
+    *(volatile U16*)&r = x;
+    char* d = (char*)&r;
+    const char* s = (const char*)&x;
+    d[0] = s[1];
+    d[1] = s[0];
+    return r;
 }

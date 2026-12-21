@@ -1,0 +1,3 @@
+007aa870	100.0	960	21	/O2 /Gy /arch:SSE2	improved from 9.1%: MATCH with 00bc8950 source (static noinline float callee + same-file caller, const int& r = x keeps arg on stack)
+00888450	100.0	60	2	/O2 /Gy /arch:SSE2	improved from 9.1%: MATCH with 00bc8950 source (static noinline float callee + same-file caller, const int& r = x keeps arg on stack)
+009898a0	0.0	60	0	default	unchanged: no file; CRT hand-written asm __alloca_probe_16 (eax in, push/pop ecx to preserve scratch reg, jmp __alloca_probe); compiler never saves ecx, no C form
