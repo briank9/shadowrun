@@ -1,0 +1,1 @@
+0060cd10	99.8	1500	17	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /arch:SSE2 /MT	improved from 1.8%: hkpWorldRayCaster::castRayGroup-style thiscall (timer, setMin4/setMax4 AABB, hkAllocateStack cache, castRay loop); only 2nd rdtsc temp slot differs

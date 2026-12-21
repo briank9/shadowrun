@@ -1,4 +1,4 @@
-// STATUS: 60.3% orig keeps 0 in ebx to the end and spills both server/local bytes; ours gives bl to server + temp regs rotated after base ctor
+// STATUS: MATCH
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad[9]; char b9, ba, bb; char pad2[0x6c - 0xc]; int level;
@@ -41,12 +41,13 @@ void __cdecl GameClient_Register(void* p);                         // 0x72d630
 
 struct Session { char pad[0x6fc]; unsigned id; char pad2[0x1138 - 0x700]; void* server; void* local; };
 
+template<class T> __forceinline T Tn(T x){ return x ? x : x; }
 struct Ring {
     int count;
     int cap;
     int grow;
     char buf[0x78];
-    Ring() : cap(7), grow(10) { w_memset(buf, 0, sizeof(buf)); count = 0; cap = 0; grow = 0; }
+    Ring() { { int& q = cap; q = 7; } grow = 10; w_memset(Tn((char*)buf), 0, sizeof(buf)); count = 0; cap = 0; grow = 0; }
 };
 
 namespace Netlib {
@@ -76,14 +77,14 @@ GameClient::GameClient(Session* a1, int a2, int a3, NameBuf* trunk, int a5, int 
 {
     f_bb4 = 0;
     session = a1;
-    sessionId = a1->id;
+    sessionId = Tn(a1->id);
     if (local) a1->server = this;
     if (server) session->local = this;
     GameClient_Register(this);
     LogChannel* ch = GetGameClientChannel();
     if (ch->Enabled()) {
-        unsigned char s = server;
         unsigned char l = local;
+        unsigned char s = server;
         Log_FormatMessage(ch, "game client added: trunk %s server %d local %d", trunk->Str(), s, l);
     }
 }

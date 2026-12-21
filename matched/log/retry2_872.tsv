@@ -1,0 +1,3 @@
+005786f0	56.0	2400	30	default	improved from 45.0%: vs as unsigned read through ((unsigned char*)&vs)[1]/[0] matches its block (cmp ah/test al); ps still shr instead of cmp bh (second byte-accessed value per function gets shr, reproduced in a small test)
+00603e70	73.4	900	10	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 13.8%: inline GetCost taking const Src* const& src fixed the 3-byte length gap; this/src esi/edi swap + id hoisted to ebp remain (Tn, helper forms, 12 body shapes no effect)
+0069e2a0	100.0	1100	11	default	MATCH from 60.3%: Tn() on memset buf + Tn(a1->id) (register rotation and zero kept in ebx), l before s locals, Ring ctor cap via ref-form store and grow in body
