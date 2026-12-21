@@ -1,3 +1,4 @@
+// STATUS: MATCH key sub-object assigned from the global default key through a user-written Pair::operator= (stores stay in order)
 // v2: ObjBase : Base + Obj2 with explicit body stores + /EHs-c-
 // FLAGS: /O2 /Gy /EHs-c-
 inline void* operator new(unsigned, void* p) { return p; }
@@ -5,6 +6,8 @@ void* Alloc(unsigned sz, int tag);
 extern int g_glob;
 extern int g_a;
 extern int g_b;
+struct Pair;
+extern Pair g_defaultKey;   // 0x1277b08
 struct Base {
     virtual ~Base();
     char pad_4[0x44];
@@ -14,6 +17,7 @@ struct Pair {
     int a;
     int b;
     __forceinline Pair() : a(0), b(0) {}
+    Pair& operator=(const Pair& o) { a = o.a; b = o.b; return *this; }
 };
 struct Obj : Base {
     Pair p;
@@ -22,8 +26,7 @@ struct Obj : Base {
     int f58;
     int f5c;
     __forceinline Obj(int g) : Base(g), f5c(0) {
-        p.a = g_a;
-        p.b = g_b;
+        p = g_defaultKey;
         f50 = 0;
         f58 = 0;
         f54 = 0x9000040;

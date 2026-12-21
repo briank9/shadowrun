@@ -2382,7 +2382,8 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   the macro's function-local static cache pointer is `volatile`, plus plain block locals. The volatile turns stack packing off, so slots land
   by themselves. Without it the expansions tail-merge (1519 vs 1697 bytes): "original much longer because identical log tails are not merged"
   = volatile static cache. STRIP forcing hacks (`Vec3 positions[6]` arrays, volatile params, align(64) on locals) - they caused the ~900-variant
-  "spill-slot rotation" dead end. Does NOT apply to an `extern` global cache (no change in 15 files, broke 0071fa10).
+  "spill-slot rotation" dead end. CORRECTION (Opus natural): `extern LogChannel* volatile g_x` works the same as the local static (007c95c0 100% both ways); the 15
+  no-change files already had another volatile hack (packing already off) - and those hacks also pin load/store order, so swapping them loses points.
 - VCALL ARG ORDER (00409fb0 20% -> MATCH): vptr loaded into a callee-saved reg AFTER the args are in eax/edx, slot load between the pushes =
   nested ifs with `return vcall(...)` + final `return 0;` (not `int r=0;...return r`), and the args loaded before the vptr are NAMED LOCALS while
   the last one stays inline: `int b = p->b; return vf4(p->a, b, e->data);`. Matrix: no locals 2%, b-then-a 90%, only b 100%. An inline wrapper
@@ -2536,3 +2537,10 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   * Refcounted-string dtor loading `data` before `g_heap` = name the pointer first (`long* p = (long*)data - 1; Mem_FreeOrRelease(p, g_heap);`),
     needed in BOTH String and WString dtors (00744440 73.7 -> 98.0%).
   * NEGATIVE: 0048ae10 (`p-5`/`hdr-4` CSE'd into one temp, 70 knobs), 008d7080 (whole-function ebx/ebp swap, ~130 variants).
+- KEPT DEAD STORES / CONSTANT IN A REGISTER (Opus natural): a dead store that survives (`mov [eax+0x54],0x80000000` then overwritten) or a constant
+  held in a register (`mov ecx,4` / `xor ecx,ecx`) feeding one store = that constant was first stored by a member sub-object's or base class's
+  inline ctor and then overwritten: base `Data(4, 4)` + `m4 = 0x10` in the derived body (0073c8d0, 0073c850 30 -> 91.8%); Key sub-object with
+  inline ctor `lo(0), hi(0x80000000)` then `key = b.key` (0077d5d0 33 -> 58%). Key-pair stores out of order = assign the whole sub-object through
+  an inline `operator=` (`p = g_defaultKey;`, 0050c720 94.7% -> MATCH). `out->hi` stored before `out->lo` with a hidden first pointer arg = the
+  struct is RETURNED BY VALUE (`Key f(Holder*, int, int)`, 00744d20 68.8% -> MATCH). Candidates: 61 unfinished functions reading g_defaultKey
+  (0x1277b08/0c), e.g. 006f88f0, 0060b960, 00831570, 007a1040, 00489fb0, 007dfa10.

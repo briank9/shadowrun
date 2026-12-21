@@ -1,4 +1,4 @@
-// STATUS: 30.6% Unl6894_Data(0x10, 4) (48B vs 49B); m8=4 imm store instead of mov ecx, 4
+// STATUS: 91.8% base Unl6894_Data(4, 4) + `m4 = 0x10` in the derived body gives the original `mov ecx,4` constant sharing (dead m4=4 store removed after the constant was shared); left: m4=0x10 store lands after the vptr/m10=0 stores (orig before)
 struct Unl6894_Data {
     int m4;
     int m8;
@@ -12,8 +12,9 @@ struct Unl6894_Ct : Unl6894_Data {
 };
 
 // FUNCTION: 0073c8d0
-Unl6894_Ct::Unl6894_Ct(int a, const int* p) : Unl6894_Data(0x10, 4) {
-    *(volatile int*)&m10 = 0;
+Unl6894_Ct::Unl6894_Ct(int a, const int* p) : Unl6894_Data(4, 4) {
+    m4 = 0x10;
+    m10 = 0;
     mc = a;
     m10 = *p;
 }
