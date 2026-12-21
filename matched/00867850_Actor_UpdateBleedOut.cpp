@@ -1,5 +1,7 @@
-// STATUS: 96.5% initial handle lookups use ecx for this and test the config pointer before saving it.
+// STATUS: MATCH
 #include <math.h>
+#include <intrin.h>
+template<class T> inline T J_(T x){ return x ? x : x; }
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -205,9 +207,13 @@ void Actor::UpdateBleedOut()
     // Keep the saved actor on the stack, with a plain read for WithinRange.
     struct Self { Actor* p; } saved;
     Actor* volatile& currentActor = saved.p;
-    currentActor = this;
-    Info* cfg = info.GetOr(0);
-    Biped* source = biped.Peek();
+    Actor* p = J_(this);
+    currentActor = p;
+    _ReadWriteBarrier();
+    Info* cfg = p->info.Peek();
+    p = (Actor*)((char*)p + 0x38);
+    Ref<Biped>* br = J_((Ref<Biped>*)p);
+    Biped* source = br->Peek();
     void* data = source->data.Peek();
     Game* game = g_game;
     World* world = g_world;
@@ -215,7 +221,7 @@ void Actor::UpdateBleedOut()
 
     Array<unsigned short> affected;
     Game* rules = g_game;
-    Biped* active = biped.Get();
+    Biped* active = br->Get();
     Player* owner = active->owner.Get();
     CacheIter it(&world->players);
     it.Reset();

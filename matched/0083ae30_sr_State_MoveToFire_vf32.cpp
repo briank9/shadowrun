@@ -1,4 +1,5 @@
-// STATUS: 82.3%
+// STATUS: 84.3% Ground offsets fixed; left: path takes ebx in the if-body where the original keeps a zero register (union{Path*,yaw} / volatile path read gives the zero reg + right slots, insn 88%, but 16 bytes short: see matched/scratch/retry2_2972_w5.cpp)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define V1(n) virtual void v##n();
 #define V10(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3) V1(n##4) V1(n##5) V1(n##6) V1(n##7) V1(n##8) V1(n##9)
 
@@ -30,7 +31,7 @@ struct Actor;
 struct Range { float lo, hi; };
 struct ActorType { int pad[2]; int kind; };
 struct Ground {
-    char pad_0[0x140];
+    char pad_0[0x144];
     float height0, height1;
     char pad_14c[0x173 - 0x14c];
     bool raised;
@@ -204,11 +205,11 @@ bool State_MoveToFire::vf32()
                 int index = slot;
                 Slot* item = currentPath->slots[index];
                 Ground* g = actor->ground;
+                bool raised = g->raised;
                 Vec3 point;
                 point.x = item->pos.x;
                 point.y = item->pos.y;
                 point.z = item->pos.z;
-                const bool& raised = g->raised;
                 point.y = (raised ? g->height1 : g->height0) + point.y;
                 Vec3 dest(pos);
                 bool valid;
@@ -246,7 +247,7 @@ bool State_MoveToFire::vf32()
                 if (c->distance < lo || c->distance > hi)
                     { float& d = c->distance; d = d * -1.0f; }
             }
-            Sort(candidates.begin, candidates.end);
+            Sort(candidates.begin, J_(candidates.end));
             if (!candidates.Size()) {
                 mode = 4;
                 break;
@@ -257,7 +258,7 @@ bool State_MoveToFire::vf32()
         }
         case 1: {
             int i = FindTarget();
-            if (i >= 0) {
+            if (J_(i) >= 0) {
                 SelectSlot(i);
             } else if (i == -1) {
                 for (Candidate* c = candidates.begin; c != candidates.end; ++c)

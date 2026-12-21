@@ -1,0 +1,1 @@
+006db8a0	87.3	3600	62	default	improved from 84.4%: Vec3(const Angles&) ctor + Angles(p,y,r) ctor arg, union Angles fields for span/c/s, sink term order per transform row
