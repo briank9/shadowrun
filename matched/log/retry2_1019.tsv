@@ -1,0 +1,1 @@
+005e3f10	93.1	840	45	default	improved from 89.6%: local noinline Angles::FromVector (sister 005e2d30) + Vec3(fields) init; loop-1 delta.x xmm4 vs xmm0 left (xmm0 only appears when no reload after current=a)

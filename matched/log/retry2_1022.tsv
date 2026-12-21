@@ -1,0 +1,1 @@
+00c1cf20	99.8	600	49	/O2 /Gy	improved from 2.3%: rewritten as hk1Lin2AngJacobian getVelocity forceinline helper + min2(0.0f,v) clamp; left: case 0x0f x87 fadd operand order

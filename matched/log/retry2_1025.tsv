@@ -1,0 +1,1 @@
+00bd3b10	98.9	1500	38	default	unchanged: distance n2.Dot(top) mulsd dest roles (orig converts plane before top.y load); ~800 new variants no gain: knobs (404), self-assigns everywhere, _ReadWriteBarrier, VOL stores/reads, Dot2/Offset2 helper forms, top reuse/top2, plane/distance/slope reshapes, Pad block leaf/count + second Pad blocks
