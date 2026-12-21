@@ -1,0 +1,2 @@
+007a5fa0	100.0	240	2	default	improved from 40.0%: two separate OR-ed bit tests in an if keep test+jne; one combined mask folds to sete
+00989e71	0.0	30	0	default	unchanged: hand-written CRT asm __SEH_epilog4 (sehprolg4.asm, pops caller frame regs, push ecx; ret), not C++; no file

@@ -1,9 +1,8 @@
-// STATUS: 40.0% compiler folds the test into sete; original uses test + jne with separate return 1 and 0 blocks
+// STATUS: MATCH
 // FUNCTION: 0x007a5fa0
-unsigned char __stdcall Flags_TopTwoBitsClear(unsigned int param_1)
+bool __stdcall Flags_TopTwoBitsClear(unsigned int param_1)
 {
-    if ((param_1 & 0xc0000000) == 0) {
-        return 1;
-    }
-    return 0;
+    // two separate bit tests (OR'd) keep the branch; one combined mask folds into sete
+    if ((param_1 & 0x80000000) || (param_1 & 0x40000000)) return false;
+    return true;
 }
