@@ -1,0 +1,3 @@
+00b63050	98.7	1500	9	/O2 /Gy	hkInertiaTensorComputer::computeGeometrySurfaceMassProperties; n.x/n.y load order + 2 sched slots
+00ae3db0	8.7	2400	11	/O2 /Gy	symmetric 3x3 eigen-decomposition (Householder + QL implicit, hkBool return); insn 45.7%, x87 spills/frame/branch layout differ
+00c1dc60	18.4	1500	8	/O2 /Gy	hkSimplexSolver solve2d (two-plane), static reg-ABI (eax=out) with in-file Single 00c1d790; insn 63.8%, frame slots/x87 order differ
