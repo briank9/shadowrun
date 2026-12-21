@@ -2342,3 +2342,14 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   `e0 = &k[Find(t0)]; e1 = &k[Find(t1)];` with the arithmetic inline in the call args; `int i0/i1` locals keep the index instead (006ecb50).
 - Method: the byte score can mislead badly on register-allocation diffs (11.9%..37% for near-identical structure); compile a small matrix
   {base type} x {statement order} x {final expression} one by one instead of following the score (006ecb50).
+- 16-BIT RETURN EXPLAINS MIXED BYTE/WORD OPS (00afcca0 Havok mopp helper, 73.1% -> MATCH): an OR chain of 0/const ternaries that is half 32-bit,
+  half byte (`mov eax,edi; or eax,esi; or al,dl; or al,cl`) followed by full-width `and eax,0xe; shl eax,4; or eax,ecx` = the function returns
+  `unsigned short`/`short` and the shifted mask is cast: `return (unsigned short)((m & 0xe) << 4) | ((f.u >> 28) & 8);`. cl pushes the
+  truncation down only through the outer ORs. The same return type also fixed the tail order and the helper's register choice: a register-ABI
+  static helper's registers follow the BODY's types, not just its parameters. Does NOT work: unsigned int return (77.5%), 16-bit return without
+  the cast (13.9%), `int m = (unsigned short)(...)` (83.3%), 8-bit/bool return (`movzx`, 70.6%), per-term casts (162 combos, max 83.3%),
+  `(x<0)<<1 | ...` bool arithmetic (73.4%). General: Havok code that mixes `or al,dl`/`not al`/`shl al,4` with 32-bit ops on one value ->
+  try hkUint8/hkUint16 return or destination types before blaming register allocation.
+- `fldz; fcom [mem]; test ah,0x41; jne` x4 + final `fcomp` = `(v->x < 0) ? 8 : 0 | ...` (hkVector4::compareLessThanZero4, X=8 Y=4 Z=2 W=1) (00afcca0).
+- Plain `ret` with the pointer in ecx and a second arg read from [esp+N] = `static __declspec(noinline)` free function with the stack arg wrapped
+  in a one-field struct by value (`struct W{unsigned u;}`) - the NIGHT RUN rule holds for NON-pointer args too; plain `unsigned` param: 10.2% (00afcca0).
