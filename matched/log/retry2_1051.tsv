@@ -1,0 +1,1 @@
+00bf6bb0	2.4	1800	22	/O2 /Gy	improved from 0.0%: real skeleton (27-entry jump table, esi/edi/ebx regs right) + pair/single contact cases; 14 cases still stubs, 22KB x87 frame 0xcc4 out of budget
