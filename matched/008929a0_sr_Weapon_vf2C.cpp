@@ -1,5 +1,7 @@
-// STATUS: 95.6% improved from 95.4% by knobs J_ on the Resolve entry pointer; open: owner copy before the null test (p/owner coalesce), charge ?: coalesced into xmm3 zero, carry+dt roles (Tn(dt) fixes it but breaks others), t store at join
+// STATUS: 96.4% improved from 95.6% (barrier + in-place clamp of t); open: owner copy before the null test (p/owner coalesce), duration clamp and charge ?: (coalesced into xmm3 zero) - their sizes cancel
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 // Update event timers, charge, model rotation and curve-driven status.
 struct Pair {
   int a, b;
@@ -212,6 +214,16 @@ static inline float Clamp(const float& src, float low, float high) {
     return v;
 }
 
+static inline void ClampIn(float& v, float low, float high) {
+    if (low < high) {
+        if (v < low) v = low;
+        else if (v > high) v = high;
+    } else {
+        if (v < high) v = high;
+        else if (v > low) v = low;
+    }
+}
+
 // FUNCTION: 008929a0
 void Weapon::vf2C(Tick* tick)
 {
@@ -325,7 +337,8 @@ void Weapon::vf2C(Tick* tick)
         target = owner->Speed();
         if (def->walkSpeed != 0.0f) t = target / def->walkSpeed;
     }
-    t = Clamp(t, 0.0f, 1.0f);
+    _ReadWriteBarrier();
+    ClampIn(t, 0.0f, 1.0f);
     target = 100.0f;
     if (cfg->bySpeed) target = cfg->bySpeed->Evaluate(t);
     t = angle / twoPi;

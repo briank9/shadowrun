@@ -1,0 +1,1 @@
+0096c5f0	85.6	2400	72	default	improved from 84.7%: pin first local.m[0].x store + mixed dot forms in result block; b.Unit, SetRotation ww/wz slots, result register-cached column still differ

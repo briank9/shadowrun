@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 92.9%
+// STATUS: MATCH
 // FUNCTION: 00bebd30
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 
@@ -38,7 +38,7 @@ static __forceinline float hk_max_f(float a, float b) {
     return (a > b) ? a : b;
 }
 
-void __cdecl FUN_00bebd30(void* param_1, BEBD_Obj* param_2, void* param_3, float* param_4, float** param_5) {
+void __cdecl FUN_00bebd30(void* param_1, BEBD_Obj* param_2, void* param_3, float* param_4, float** __restrict param_5) {
     __declspec(align(16)) float local_310[96];
     float local_190[48];
     float local_d0[48];

@@ -1,4 +1,4 @@
-// STATUS: 91.1% 3856 vs 3840 bytes. Stack slots, normalization loads and write-lock cleanup differ.
+// STATUS: 91.4% 3856 vs 3840 bytes. settings slot (0x4c vs 0x34; Iterator shares it instead of dt), Normalized xmm3/xmm4 load order, write-lock cleanup (mov ebx,1) differ.
 #include <math.h>
 
 extern const float g_zero, g_one;
@@ -189,12 +189,20 @@ struct Projectile : Object {
     void vf2C(Update*);
 };
 
+// dt/t and start grouped in one local struct: moves start next to dt and the Vec3 temps to 0x28
+struct Frame {
+    union { float dt; float t; };
+    Vec3 start;
+    Frame() {}
+};
+
 // FUNCTION: 008d4590
 void Projectile::vf2C(Update* u) {
     Settings* settings = u->settings;
-    float dt = (float)g_clock->delta;
+    Frame F;
+    F.dt = (float)g_clock->delta;
     if (ending) {
-        remaining -= dt;
+        remaining -= F.dt;
         if (remaining <= 0.0f)
             Remove();
         else
@@ -204,9 +212,9 @@ void Projectile::vf2C(Update* u) {
 
     Transform src = u->node->world;
     Transform dst;
-    Vec3 start = src.pos;
-    Vec3 end = start;
-    previous = start;
+    F.start = src.pos;
+    Vec3 end = F.start;
+    previous = F.start;
     void* source = owner.Get();
     void* target = actor.Get();
     Session* session = g_session;
@@ -229,14 +237,14 @@ void Projectile::vf2C(Update* u) {
         if (settings->useFrame) {
             if (frame == 0) {
                 Vec3 dir = Direction(src);
-                dir = start.Offset(dir, settings->distance);
+                dir = F.start.Offset(dir, settings->distance);
                 end = dir;
                 if (active) {
                     bool found;
                     {
                         ReadLock lock;
                         Vec3 result;
-                        found = Query(start, end, result, 0);
+                        found = Query(F.start, end, result, 0);
                         end = result;
                     }
                     if (found)
@@ -253,7 +261,7 @@ void Projectile::vf2C(Update* u) {
                 Remove();
             }
         } else {
-            Integrate(dt, state, input, settings->frame, src, motion, dst);
+            Integrate(F.dt, state, input, settings->frame, src, motion, dst);
             end = dst.pos;
             SetWorld(dst);
         }
@@ -263,7 +271,7 @@ void Projectile::vf2C(Update* u) {
 
     if (session->enabled || !GetTypeCode()) {
         if (active) {
-            cooldown -= dt;
+            cooldown -= F.dt;
             if (!pending) {
                 if (contact) {
                     ++count;
@@ -279,9 +287,9 @@ void Projectile::vf2C(Update* u) {
                     SetDelay(settings->delay);
             }
             if (pending) {
-                timer -= dt;
+                timer -= F.dt;
                 if (timer <= 0.0f && cooldown <= 0.0f) {
-                    Vec3 delta = end - start;
+                    Vec3 delta = end - F.start;
                     Vec3 dir = delta.Normalized();
                     Forward(end, dir, true, g_world);
                     SendOrders(dst, attached);
@@ -292,16 +300,16 @@ void Projectile::vf2C(Update* u) {
                 }
             }
             if (pendingContact) {
-                contactTimer -= dt;
+                contactTimer -= F.dt;
                 if (contactTimer <= 0.0f) {
-                    Vec3 delta = end - start;
+                    Vec3 delta = end - F.start;
                     Vec3 dir = delta.Normalized();
                     Forward(end, dir, false, 0);
                     SendOrders(dst, attached);
                 }
             }
             if (!HasActor() && (end-origin).DotSelf() >= (float)(settings->distance * settings->distance)) {
-                Vec3 delta = end - start;
+                Vec3 delta = end - F.start;
                 Vec3 dir = delta.Normalized();
                 Forward(end, dir, false, 0);
                 SendOrders(dst, attached);
@@ -317,7 +325,7 @@ void Projectile::vf2C(Update* u) {
     }
     contact = false;
     if (active) {
-        age = dt + age;
+        age = F.dt + age;
         if (age > 0.6f && !settings->retain) {
             Body* current = body.Get();
             if (current && current->GetId() != GetFlags()) {
@@ -328,10 +336,10 @@ void Projectile::vf2C(Update* u) {
         if (settings->curve) {
             Vec3 displacement = end - origin;
             if (displacement.DotSelf() != 0.0f) {
-                float t = displacement.Length() / settings->distance;
-                if (t > 1.0f)
-                    t = 1.0f;
-                float value = settings->curve->Evaluate(t);
+                F.t = displacement.Length() / settings->distance;
+                if (F.t > 1.0f)
+                    F.t = 1.0f;
+                float value = settings->curve->Evaluate(F.t);
                 Iterator it(effects);
                 while (Effect* effect = it.Current()) {
                     it.Next();

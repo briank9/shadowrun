@@ -1,0 +1,1 @@
+008929a0	96.4	2700	35	default	improved from 95.6%: _ReadWriteBarrier() before an in-place clamp of t (ClampIn(t,0,1)) keeps the t store in the if arm; owner p/ebx copy and charge ?: coalescing still open (duration ternary fixes its block but needs charge fixed too)
