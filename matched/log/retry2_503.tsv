@@ -1,0 +1,1 @@
+00aeb6e0	19.2	2700	14	/O2 /Gy /GS-	improved from 5.2%: rewrote as hkMoppUsingFloatAabbVirtualMachine (sister 00b368b0 shapes), source case order from jump table, 12-byte hkOstream, memberwise float Aabb copy, Query{offset,property[1],x,y,z,shift}, countdown --i>=0 plane loop; insn ~79%, 0x20-case spills + x87 plane-test order differ

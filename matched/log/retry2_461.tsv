@@ -1,0 +1,1 @@
+0066df20	30.2	17933	42	default	improved from 18.0%: removed explicit align locals (natural -0x40 frame frees ebp, frame 0xe4 exact), Span temp types, U64 stamp compare, heartbeat arg locals, float conversions; zero const not in ebp, temp slots off by 8 (seconds include usage-limit pause)

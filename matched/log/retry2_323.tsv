@@ -1,0 +1,1 @@
+0090f600	53.1	1500	16	/O2 /Gy	unchanged: local decl order has no effect; per-field points stores and per-branch GetColor locals push frame past disp8 (9-10%); original reuses the layers spill slot (0x3c) for center, ours keeps 0x10 more frame
