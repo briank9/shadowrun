@@ -1,4 +1,4 @@
-// STATUS: 96.7% first-block handle compare loads .b eagerly into eax (orig lazy edx after jne); 3rd loop folds [items+edi] load before add (orig lea first)
+// STATUS: 97.9% first-block handle compare loads .b eagerly into eax (orig lazy edx after jne); 3rd loop fixed by binding the element twice (Hd& h1 = bundles[j].items[k]; Hd& h2 = ...) = CSE lea
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -72,9 +72,9 @@ void srPlayer::vf53()
     for (int j = 0; j < n; j++) {
         unsigned char c = bundles[j].count;
         for (unsigned char k = 0; k < c; k++) {
-            Hd* h = &bundles[j].items[k];
-            if (Valid(*h))
-                net->SendPurchaseWeapon(this, h, k, 0);
+            Hd& h1 = bundles[j].items[k]; Hd& h2 = bundles[j].items[k];
+            if (Valid(h1))
+                net->SendPurchaseWeapon(this, &h2, k, 0);
         }
     }
 }

@@ -1,3 +1,4 @@
+// STATUS: MATCH (call result stored through a CSE temp: Entry& e1 = m_data[i]; Entry& e2 = m_data[i]; e1.m_res = e2.m_shape->vf5(0x100) -> lea ebx,[eax+edi] kept across the call)
 // FUNCTION: 0x00a62bc0
 struct Child {
     virtual void v0(); virtual void v1(); virtual void v2();
@@ -22,7 +23,7 @@ int hkListShape::vf05(int) {
         return -1;
     }
     for (int i = 0; i < m_size; ++i) {
-        m_data[i].m_res = m_data[i].m_shape->vf5(0x100);
+        Entry& e1 = m_data[i]; Entry& e2 = m_data[i]; e1.m_res = e2.m_shape->vf5(0x100);
         m_data[i].m_count = m_size;
         if (m_data[i].m_res == -1) {
             return -1;

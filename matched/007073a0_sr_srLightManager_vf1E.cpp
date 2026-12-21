@@ -1,4 +1,4 @@
-// STATUS: 46.2% only the entry address differs: original "mov ecx,[table]; ...; mov eax,[esi+ecx]; add esi,ecx", ours "add esi,eax; mov eax,[esi]" (1 byte shorter, shifts the rest)
+// STATUS: 94.8% entry fields indexed straight from the member each time (table[h & 0xffff].Bit(9) ... no Entry* local) gives the orig mov eax,[esi+ecx]; add esi,ecx; left: this/a ebx<->edi swap only
 struct CRITICAL_SECTION_ { int d[6]; long cnt; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_* cs);
@@ -70,9 +70,7 @@ void srLightManager::vf1E(Actor* a, Info* b, Sink* c) {
   int h = b->h;
   if (!(h & 0x80000000) && !Busy() && !IsBusy(h)) {
     ReadLock lock(&cs);
-    Entry* t = table;
-    Entry* e = &t[h & 0xffff];
-    if (e->Bit(9) && e->f94 != -1 && a->f2d0 != -1 && a->f2d8 != 0 && e->Bit(2) && e->Bit(5)) {
+    if (table[h & 0xffff].Bit(9) && table[h & 0xffff].f94 != -1 && a->f2d0 != -1 && a->f2d8 != 0 && table[h & 0xffff].Bit(2) && table[h & 0xffff].Bit(5)) {
       Vec4 v;
       Query(a->f2c4, a->f2cc, a->f2d0, a->f2d8, &v);
       c->Send(a, 0x11f, &v);

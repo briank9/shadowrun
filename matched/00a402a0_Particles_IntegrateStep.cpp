@@ -1,4 +1,4 @@
-// STATUS: 40.8% copy/rotation: cl hoists lea ecx,[esi+0x10] (CSE of &t.m_rotation with the copy reads), shifting minusHalf scheduling; FPU body matches
+// STATUS: 93.5% element indexed straight from the member twice (old = m_transforms[k]; m_transforms[k].setMul(xf, old)) = CSE lea esi,[eax+ecx] fixes the copy/minusHalf schedule; left: x87 operand order in setRotatedDir/translation/scale (orig loads the stack temp first, then the xf memory operand)
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct hkQuadReal { hkReal x, y, z, w; };
@@ -66,9 +66,8 @@ struct Particles {
 void Particles::IntegrateStep(int track, const hkQsTransform& xf)
 {
   for (int f = 0; f < m_numTransforms / m_numTracks; f++) {
-    hkQsTransform* tr = m_transforms;
-    hkQsTransform& t = tr[f * *(volatile int*)&m_numTracks + track];
-    hkQsTransform old = t;
-    t.setMul(xf, old);
+    int k = f * *(volatile int*)&m_numTracks + track;
+    hkQsTransform old = m_transforms[k];
+    m_transforms[k].setMul(xf, old);
   }
 }

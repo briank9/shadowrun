@@ -1,4 +1,4 @@
-// STATUS: 53.7% 1356 of 1356 bytes, while (--c >= 0) re-aligns second half; ebx/ebp swap in read loop remains
+// STATUS: 93.8% read loop fixed by binding the element twice (ReadKey2(s, a40.data[i], a40.data[i]) = CSE lea ebp,[ebx+eax]); Vec4 Resize uses while (c) { --c; ... }; left: Elem Resize copy loop add order (ours lea ebx,[ecx+ebp]; add ebx,[data], orig data+ebp then +ecx)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 struct Table;
@@ -101,7 +101,7 @@ template<class T> struct Array2 {
             T* nd = new (g_tls) T[n];
             if (data) {
                 int c = n < capacity ? n : capacity;
-                while (--c >= 0) nd[c] = data[c];
+                while (c) { --c; nd[c] = data[c]; }
                 delete[] data;
             }
             data = nd;
@@ -117,6 +117,7 @@ void __cdecl ReadArrayInt(Stream* s, Array2<int>* a);   // 0x55e470
 void __cdecl ReadArrayV4(Stream* s, Array2<V4>* a);     // 0x50fd10
 
 inline void ReadKey(Stream* s, Elem& e) { s->Read(&e.key, 8)->Read(&e.a, 4); }
+inline void ReadKey2(Stream* s, Elem& e1, Elem& e2) { s->Read(&e1.key, 8)->Read(&e2.a, 4); }
 
 namespace Elemental {
 struct Base49 {
@@ -150,7 +151,7 @@ void ShaderBall::vf01(Stream* s, const Id& id, Ctx* c)
   s->Read(&n, 4);
   a40.Resize(n);
   for (int i = 0; i < n; i++) {
-    ReadKey(s, a40.data[i]);
+    ReadKey2(s, a40.data[i], a40.data[i]);
     s->Read(&a40.data[i].f10, 4);
     a40.data[i].h.Release();
     if (a40.data[i].key != 0)

@@ -1,3 +1,4 @@
+// STATUS: MATCH (no Tri* local: each field indexed straight from the member m_triangles[i].c/.b/.a, reverse order -> cl CSEs the element address = lea edx,[eax+ebx])
 // FUNCTION: 00a5b220
 // NAME: hkSimpleMeshShape::vf03
 // SIZE: 126
@@ -30,10 +31,9 @@ struct hkSimpleMeshShape {
 
 int hkSimpleMeshShape::getNextKey(int key) {
     for (int i = key + 1; i < m_numTriangles; i++) {
-        hkTriangle* t = &m_triangles[i];
-        hkVector4* v1 = &m_vertices[t->b];
-        hkVector4* v0 = &m_vertices[t->a];
-        hkVector4* v2 = &m_vertices[t->c];
+        hkVector4* v2 = &m_vertices[m_triangles[i].c];
+        hkVector4* v1 = &m_vertices[m_triangles[i].b];
+        hkVector4* v0 = &m_vertices[m_triangles[i].a];
         if (Geom_SegmentTriangleTest(&key, v0, v1, v2, g_tol_0110fe50)->m_bool == 0) {
             return i;
         }

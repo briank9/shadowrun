@@ -2544,3 +2544,10 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   an inline `operator=` (`p = g_defaultKey;`, 0050c720 94.7% -> MATCH). `out->hi` stored before `out->lo` with a hidden first pointer arg = the
   struct is RETURNED BY VALUE (`Key f(Holder*, int, int)`, 00744d20 68.8% -> MATCH). Candidates: 61 unfinished functions reading g_defaultKey
   (0x1277b08/0c), e.g. 006f88f0, 0060b960, 00831570, 007a1040, 00489fb0, 007dfa10.
+- CSE DUP refinements (Opus csedup, 3 MATCH + 4 raised): HOW to duplicate depends on use - single fields used (serializers, handles): two ref
+  bindings (inline twice was worse, 00781d90); WHOLE element used (copied then a method called): write `arr[k]` inline twice (`old = m_transforms[k];
+  m_transforms[k].setMul(xf, old);`, 00a402a0 39.6 -> 93.5%; two refs 52%); original reads one field directly THEN builds the pointer: drop the named
+  element pointer and index the member at every use, statement order matters (00a5b220 90.5% -> MATCH only in reverse order; 007073a0 46 -> 94.8%).
+  Also: call result stored back into an element field with the address kept in a callee-saved reg across the call (`Entry& e1 = m_data[i];
+  Entry& e2 = m_data[i]; e1.m_res = e2.m_shape->vf5(0x100);`, 00a62bc0 34.5% -> MATCH). The SIB-order rule is not universal (0055f3c0 [off+base]
+  with a direct member base). Fixing one loop can change alignment and undo an old workaround in another (0055f3c0: revert `while (--c >= 0)`).
