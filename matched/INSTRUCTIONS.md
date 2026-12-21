@@ -2375,3 +2375,64 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   * TOOL FIX (Dec 22): sink.compile_many (sink.py, knobs.py, check_many, sweep) ignored `// COMPILER: 1310`/`RTM` and scored with VS2005 SP1;
     it now picks the compiler per file. Re-run any 1310/RTM sink or knobs result from before. Alternative that always worked: N renamed copies
     of the function in one .cpp with `// FUNCTION:` only before the first; check.py reports the best symbol (1920 copies fit in one VM call).
+
+## LESSONS HARVESTED MID-RUN (Dec 22, Fable run 3 + Opus sibling helpers; each with the address that showed it)
+- LOG MACRO WITH `static LogChannel* volatile cache` (008debe0 98.9% -> MATCH; 00754680 71% -> 91%): a log macro expanded N times, each with its
+  own cache/channel statics (one guard dword, bits 1/2/4), cache re-read after LogLock(), each expansion's Vec3 temps in SEPARATE frame slots =
+  the macro's function-local static cache pointer is `volatile`, plus plain block locals. The volatile turns stack packing off, so slots land
+  by themselves. Without it the expansions tail-merge (1519 vs 1697 bytes): "original much longer because identical log tails are not merged"
+  = volatile static cache. STRIP forcing hacks (`Vec3 positions[6]` arrays, volatile params, align(64) on locals) - they caused the ~900-variant
+  "spill-slot rotation" dead end. Does NOT apply to an `extern` global cache (no change in 15 files, broke 0071fa10).
+- VCALL ARG ORDER (00409fb0 20% -> MATCH): vptr loaded into a callee-saved reg AFTER the args are in eax/edx, slot load between the pushes =
+  nested ifs with `return vcall(...)` + final `return 0;` (not `int r=0;...return r`), and the args loaded before the vptr are NAMED LOCALS while
+  the last one stays inline: `int b = p->b; return vf4(p->a, b, e->data);`. Matrix: no locals 2%, b-then-a 90%, only b 100%. An inline wrapper
+  taking `const int& a` is also 100% (by-value wrapper 90%).
+- PER-FIELD INDEXING (0055ebe0 40.3% -> 99.5%): `lea edi,[eax+ecx]` from base + spilled offset in two scratch regs (instead of `mov r,[m]; add
+  r,[slot]`) and swapped esi/edi param roles = read the base into a local once per iteration and index it per FIELD:
+  `Elem* p = elems; ar.Serialize(p[i].b,8).Serialize(&p[i].a,4)...`. `Elem& e = elems[i]` gives the add-folded form in 100+ spellings. Which param
+  gets esi vs edi follows the later code (use counts), not prologue-adjacent spellings, compiler, /Ox, /Ob1, LTCG.
+- ctor counter details (00939a20): plain field assignments in the novtable base ctor BODY put `add ecx,1` right after the vptr store; a Handle
+  member with its own ctor sinks it (75%). `id = g++` gives an `add dword [g],1` RMW (25%): a deferred `mov [g],reg` = value passed along.
+  The same recipe matched the `new Obj` factories of the class family (009391d0 ... 0093a380, 00939500: inlined ctor, size via tail pad in SubBase).
+- COPY LOOPS (Opus loopbase, 10 MATCH): several "(from twin ...)" copy partials were seeded with copy_backward but the original is FORWARD
+  (`add ecx,N`, first element at [ecx]): use `template<class T> inline T* Copy(T* f, T* l, T* d){ for(;f!=l;++d,++f)*d=*f; return d; }` by
+  value (0058dde0, 00846170, 00859dc0, 005059f0, 00859e80, 007b13e0). `add ecx,-0x10` (vs `sub ecx,0x10`) = a hand-written int-pointer loop
+  -> 0058d5d0 recipe (0058dee0, 0059fab0). Third member may be float/double (0059ec80).
+- HAVOK x87 (Opus knobsib): commutative mem*mem `fld [m1]; fmul [m2]` operand choice follows the PARAMETER DECLARATION ORDER of the function:
+  permute a static helper's params with sink (00b114a0 99.3% -> MATCH; 36 dot3 spellings and all knobs identical). Dead-value pop order at an
+  early return comes from addMul4 copying its scalar into a local first (`hkReal r = hkReal(rs); x += r*a.x;`), Havok's real FPU body
+  (00af8ec0 -> MATCH; the change shows in a DIFFERENT branch). hkMath::max2 as a template inline on the RAW product (`max2((a-b)*c, eps)`) gives
+  the fstp/fcom/test 0x41 + separate result slot (00b40240 6.9% -> 80%).
+- WWISE refinement (0098eca0, 0098eb80 51.5% -> MATCH): the reference local goes on the LAST scalar store before the struct copy, not on the
+  stores that sank.
+- BIG-FUNCTION METHOD (00502230 31.6% -> 96%+): the byte score hid an 88% instruction-aligned match - diff normalized instruction listings
+  first (matched/scratch/fable3_sector1/dd.py). A `// COMPILER: RTM` tag kept for a 0.1% gain was WRONG (RTM 30.2%, SP1 77.3%): re-test the
+  compiler tag after each structural fix.
+- One dtor/cleanup site for a loop-body local with every early-out jumping to it = no `continue`: compute `bool ok` and wrap the rest in
+  `if (ok) {...}`; cl emits one dtor copy per continue (00502230).
+- `cmp [n],0; jbe end` + `sub [n],1; jne top` = `for (; n > 0; --n)` on the unsigned count itself (00502230).
+- Inlined bool helper whose result is ignored, third compare deleted but `andpd; cvtsd2ss; movss [tmp]` kept = `fabsf_(x){return (float)fabs((double)x);}`
+  helper and `if (!box->Contains(p)) continue;` as the LAST statement (00502230).
+- HANDLE-TABLE ENTRY IS 8-ALIGNED: all int spill slots off by 4 + 8-byte entry temps 4 off = `struct __declspec(align(8)) Entry { void* obj;
+  unsigned tag; };` (one edit fixed ~130 stack-offset rows, 00502230). Siblings: handle-resolve partials whose note says "stack slots differ".
+  Drop align(16) from a Vec3 local that sits at a non-16-aligned offset (00502230).
+- Inlined helper where the original stores all three result components (z too) = `__forceinline Vec3 ToLocal(...)` returning BY VALUE bound to a
+  const reference: `const Vec3& local = ToLocal(...);` (79.7 -> 93.2%, 00502230). Read the translation from the original object, not from the
+  matrix copy (-> 95.4%). A twin's hack (`double projectedY = ...`) can be wrong once inlined (-> 96.3%).
+- `call [IAT]` for std::exception/bad_alloc ctor in an inlined throwing operator new = add `/MD` (00502230).
+- NESTED CALLS (00878e90): pushes then `mov ecx,X; call [vt+0x98]` then `push eax; ... call [vt2+0x18]` with no cleanup between = nested call
+  `s->v6(t->v38(), a, b, ...)` (inner evaluated last, result pushed as arg 1). `lea tmp; push; call query; push eax` = query() returns a small class
+  BY VALUE (hidden out pointer) used as a ctor arg. Giving that class a destructor (even empty) adds a zeroed "constructed" flag slot: remove it.
+- `movss xmm,[addr]` of 0.0/1.0/0.0001 from adjacent .rdata (where a literal would give xorps) = `extern const float kZero, kOne, kEps;` globals.
+  Two static guards both using bit 1 on different guard dwords = statics in two different inline accessors (`static const Vec3& Zero()`).
+  Memberwise movss copies of a Vec3 = user-written copy ctor/operator=. Identity-matrix store order follows xmm allocation: `float z = kZero;`
+  local in the inline matrix ctor puts zero in xmm0 (60 -> 70%). Store x then y as computed = in-place `n = d; n.Normalize();` (00878e90).
+- A 2nd `new` without null check + inline exception/_CxxThrowException = placement `new (heap) T(...)` with an inline throwing operator new (00878e90).
+- SUB-OBJECT INLINE METHOD (00b8a250 27.3% -> MATCH, /O1): repeated `or dword [ecx+N],imm` on one address that is NOT merged, NOT hoisted
+  above the preceding stores and NOT shared through `lea eax,[ecx+N]` = the field belongs to a MEMBER SUB-OBJECT and is modified through that
+  sub-object's inline method (`sub.Mark();` with `inline void Sub::Mark(){ flags |= 2; }`), outer offset = sub-object offset + inner offset.
+  `sub.f84 |= 2` written directly or helpers on the outer object merge/hoist (22.7%). A "volatile" in a partial whose only job is to keep
+  stores in order/un-merged is a SMELL: look for a sub-object + method instead. How to find it: the caller passes `lea ecx,[ebx+0x14]`, and
+  one-instruction out-of-line twins (00b74211 `or [ecx+0x84],2; ret`) whose instruction appears inside the target are the inline method.
+  /O1 vs /O2 tells: `mov eax,imm` + two `or [m],eax` = /O2 constant sharing; `lea eax,[ecx+N]` + `or [eax],imm` = /O1 address sharing.
+  `_ReadWriteBarrier()` pins store order with no code (diagnostic only).
