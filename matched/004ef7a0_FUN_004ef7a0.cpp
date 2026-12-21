@@ -1,5 +1,6 @@
-// STATUS: 21.6%
-// FLAGS: /O1 /Gy /MD
+// STATUS: MATCH
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Rec { int pad; int f; };
 struct S {
     virtual void Vf();
@@ -11,7 +12,5 @@ struct S {
 // FUNCTION: 004ef7a0
 S::S(void* a, Rec* r)
 {
-    p8 = 0;
-    p4 = a;
-    if (r) p8 = r->f;
+    p8 = 0; p4 = a; _ReadWriteBarrier(); if (r) p8 = r->f; else p8 = 0;
 }

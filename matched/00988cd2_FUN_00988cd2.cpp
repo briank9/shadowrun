@@ -1,16 +1,22 @@
-// FUNCTION: 00988cd2
-// FLAGS: /O1 /Oy- /hotpatch /Gy
-extern "C" int __stdcall helper_988c6f(const void* src);
-static void __stdcall FUN_00988cd2(unsigned int dst_eax, const char* src) {
-    int n = helper_988c6f((const void*)dst_eax) * 4;
-    if (n != 0) {
-        char* d = (char*)dst_eax;
+// STATUS: MATCH
+// register-arg static __stdcall: dst in eax, src on stack (ret 4); same-file noinline + caller
+// FUNCTION: 00988cd2 ?CopyImports@@YGXPAHPAD@Z
+// FLAGS: /O1 /Gy /hotpatch
+extern "C" int __stdcall CountOfImports(int* p);  // 00988c6f
+static __declspec(noinline) void __stdcall CopyImports(int* dst, char* src) {
+    int n = CountOfImports(dst) * 4;
+    char* s = src;
+    if (n) {
+        int diff = (char*)dst - s;
         do {
-            *d++ = *src++;
-            --n;
-        } while (n != 0);
+            char c = *s;
+            n--;
+            s[diff] = c;
+            s++;
+        } while (n);
     }
 }
-void force_ref_988cd2(unsigned int a, const char* b) {
-    FUN_00988cd2(a, b);
+void caller1(int* a, char* b, int* c, char* d) {
+    CopyImports(a, b);
+    CopyImports(c, d);
 }
