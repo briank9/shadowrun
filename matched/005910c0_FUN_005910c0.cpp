@@ -1,5 +1,10 @@
-// STATUS: 16.7% BitRef::Set: original keeps the mask in esi (push esi) and this in eax; no variant reproduced the register choice
-// FLAGS: /O2 /Gy
-struct BitRef { unsigned* p; int shift; void Set(bool on); };
-void BitRef::Set(bool on) { unsigned m = 1u << shift; if (on) *p |= m; else *p &= ~m; }
+// STATUS: MATCH
+// vector<bool>-style bit reference: _Vb_reference::operator=(bool) shape (inline _Getptr/_Mask helpers, returns *this)
+struct BitRef {
+    unsigned* p; int shift;
+    unsigned* G() const { return p; }
+    unsigned M() const { return (unsigned)(1 << shift); }
+    BitRef& Set(bool on);
+};
 // FUNCTION: 005910c0
+BitRef& BitRef::Set(bool on) { if (on) *G() |= M(); else *G() &= ~M(); return *this; }

@@ -1,18 +1,27 @@
-// STATUS: 42.9%
-// FLAGS: /O1 /Gy /MD
-int Wrap_VCall74NullGuard();
-namespace Anim {
-struct AnimStateEngine {
-    void Obj_GetActiveIndex();
-    void vf1A(int a);
-    void FUN_005fbfa0(int a);
+// STATUS: MATCH
+// std::vector<gaia::AIMap_PositionInfo>::resize(n) { resize(n, T()); } - by-value temp built in the arg area
+namespace gaia {
+struct AIMap_PositionInfo {
+    AIMap_PositionInfo();
+    AIMap_PositionInfo(const AIMap_PositionInfo&);
+    virtual ~AIMap_PositionInfo();
+    char pad[0x20];
 };
 }
-// FUNCTION: 005fbfa0
-void Anim::AnimStateEngine::FUN_005fbfa0(int a) {
-    int r = Wrap_VCall74NullGuard();
-    if (r == -1) {
-        Obj_GetActiveIndex();
-    }
-    vf1A(a);
+template<class T> struct Alloc {};
+namespace std {
+template<class T, class A> class vector {
+public:
+    void resize(unsigned n);
+    void resize(unsigned n, T v);
+    A al;
+    T* first;
+    T* last;
+    T* end;
+};
+// FUNCTION: 005fbfa0 ?resize@?$vector@UAIMap_PositionInfo@gaia@@U?$Alloc@UAIMap_PositionInfo@gaia@@@@@std@@QAEXI@Z
+template<class T, class A> void vector<T, A>::resize(unsigned n) {
+    resize(n, T());
+}
+template class vector<gaia::AIMap_PositionInfo, Alloc<gaia::AIMap_PositionInfo> >;
 }

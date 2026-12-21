@@ -1,18 +1,20 @@
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy
+// STATUS: MATCH
 struct Ring_670d90 {
     int pad;
     unsigned int m_head;
     unsigned int m_tail;
-    unsigned char contains(unsigned int x);
+    bool contains(unsigned int x);
 };
 
 // FUNCTION: 00670d90
-unsigned char Ring_670d90::contains(unsigned int x)
+bool Ring_670d90::contains(unsigned int x)
 {
-    unsigned int h = m_head;
     unsigned int t = m_tail;
-    if (h < t)
-        return (x >= t || x < h);
-    return (x >= t && x < h);
+    unsigned int h = m_head;
+    if (h >= t) {
+        if (x >= t && x < h) return 1;
+        return 0;
+    }
+    if (x >= t || x < h) return 1;
+    return 0;
 }
