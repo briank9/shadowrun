@@ -1,0 +1,1 @@
+0088a1f0	82.7	2700	67	default	improved from 78.5%: clean l *= n->local + l * m helpers; J_ on loop handle-table pointer fixed the whole final l*m block (knobs); column decl orders + sf[] leaves in x column; loop b0/b1 xmm0/xmm1 role swap remains

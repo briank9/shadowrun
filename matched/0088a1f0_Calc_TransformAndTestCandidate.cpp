@@ -1,4 +1,5 @@
-// STATUS: 78.5%
+// STATUS: 82.7% loop l *= n->local: b0/b1 column values get xmm0/xmm1 swapped (orig b0->xmm1, b1 loaded late into xmm0), so x-term/y-term product order swaps in every loop row; final l*m block matches
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -50,22 +51,23 @@ struct Mat43 {
   Mat43& InvertOrtho();                                // 0x4cebd0
   __forceinline Mat43& operator*=(const Mat43& b) {
     Mat43 s(*this);
+    const float* sf = &s.r[0].x;
     {
-      float b0 = b.r[0].x, b1 = b.r[1].x, b2 = b.r[2].x;
-      r[0].x = s.r[0].x * b0 + s.r[0].y * b1 + s.r[0].z * b2;
-      r[1].x = s.r[1].x * b0 + s.r[1].z * b2 + s.r[1].y * b1;
-      r[2].x = s.r[2].x * b0 + s.r[2].y * b1 + s.r[2].z * b2;
-      t.x = s.t.x * b0 + s.t.y * b1 + s.t.z * b2 + b.t.x;
+      float b0 = b.r[0].x; float b1 = b.r[1].x; float b2 = b.r[2].x;
+      r[0].x = sf[0] * b0 + sf[1] * b1 + sf[2] * b2;
+      r[1].x = sf[3] * b0 + sf[4] * b1 + sf[5] * b2;
+      r[2].x = sf[6] * b0 + sf[7] * b1 + sf[8] * b2;
+      t.x = sf[9] * b0 + sf[10] * b1 + sf[11] * b2 + b.t.x;
     }
     {
-      float b0 = b.r[0].y, b1 = b.r[1].y, b2 = b.r[2].y;
-      r[0].y = s.r[0].x * b0 + s.r[0].y * b1 + s.r[0].z * b2;
+      float b2 = b.r[2].y; float b0 = b.r[0].y; float b1 = b.r[1].y;
+      { float& q = r[0].y; q = s.r[0].x * b0 + s.r[0].y * b1 + s.r[0].z * b2; }
       r[1].y = s.r[1].x * b0 + s.r[1].y * b1 + s.r[1].z * b2;
       r[2].y = s.r[2].x * b0 + s.r[2].y * b1 + s.r[2].z * b2;
       t.y = s.t.x * b0 + s.t.y * b1 + s.t.z * b2 + b.t.y;
     }
     {
-      float b0 = b.r[0].z, b1 = b.r[1].z, b2 = b.r[2].z;
+      float b1 = b.r[1].z; float b0 = b.r[0].z; float b2 = b.r[2].z;
       r[0].z = s.r[0].x * b0 + s.r[0].y * b1 + s.r[0].z * b2;
       r[1].z = s.r[1].x * b0 + s.r[1].y * b1 + s.r[1].z * b2;
       r[2].z = s.r[2].x * b0 + s.r[2].y * b1 + s.r[2].z * b2;
@@ -74,6 +76,23 @@ struct Mat43 {
     return *this;
   }
 };
+
+__forceinline Mat43 operator*(const Mat43& a, const Mat43& b) {
+  Mat43 r;
+  r.r[0].x = a.r[0].x * b.r[0].x + a.r[0].y * b.r[1].x + a.r[0].z * b.r[2].x;
+  r.r[1].x = a.r[1].x * b.r[0].x + a.r[1].y * b.r[1].x + a.r[1].z * b.r[2].x;
+  r.r[2].x = a.r[2].x * b.r[0].x + a.r[2].y * b.r[1].x + a.r[2].z * b.r[2].x;
+  r.t.x = a.t.x * b.r[0].x + a.t.y * b.r[1].x + a.t.z * b.r[2].x + b.t.x;
+  r.r[0].y = a.r[0].x * b.r[0].y + a.r[0].y * b.r[1].y + a.r[0].z * b.r[2].y;
+  r.r[1].y = a.r[1].x * b.r[0].y + a.r[1].y * b.r[1].y + a.r[1].z * b.r[2].y;
+  r.r[2].y = a.r[2].x * b.r[0].y + a.r[2].y * b.r[1].y + a.r[2].z * b.r[2].y;
+  r.t.y = a.t.x * b.r[0].y + a.t.y * b.r[1].y + a.t.z * b.r[2].y + b.t.y;
+  r.r[0].z = a.r[0].x * b.r[0].z + a.r[0].y * b.r[1].z + a.r[0].z * b.r[2].z;
+  r.r[1].z = a.r[1].x * b.r[0].z + a.r[1].y * b.r[1].z + a.r[1].z * b.r[2].z;
+  r.r[2].z = a.r[2].x * b.r[0].z + a.r[2].y * b.r[1].z + a.r[2].z * b.r[2].z;
+  r.t.z = a.t.x * b.r[0].z + a.t.y * b.r[1].z + a.t.z * b.r[2].z + b.t.z;
+  return r;
+}
 
 struct TreeNode { bool IsAncestorOf(void* n); };       // 0x488ca0
 extern void* g_01279334;
@@ -131,49 +150,13 @@ void Calc::Calc_TransformAndTestCandidate(Arg* arg)
     while (p) {
       if (!p->tree->IsAncestorOf(g_01279334)) break;
       if (p->tree->IsAncestorOf(g_01279328)) break;
-      {
-      Mat43 s(l);
-      const Mat43& b = n->local;
-      {
-        float b0 = b.r[0].x, b1 = b.r[1].x, b2 = b.r[2].x;
-        l.r[0].x = s.r[0].y * b1 + s.r[0].x * s.r[0].z + b0 * b2;
-        l.r[1].x = s.r[1].y * b1 + s.r[1].x * b0 + s.r[1].z * b2;
-        l.r[2].x = s.r[2].y * b1 + s.r[2].x * b0 + s.r[2].z * b2;
-        l.t.x = s.t.y * b1 + s.t.x * b0 + s.t.z * b2 + b.t.x;
-      }
-      {
-        float b0 = b.r[0].y, b1 = b.r[1].y, b2 = b.r[2].y;
-        l.r[0].y = s.r[0].y * b1 + s.r[0].x * b0 + s.r[0].z * b2;
-        l.r[1].y = s.r[1].y * b1 + s.r[1].z * b2 + s.r[1].x * b0;
-        l.r[2].y = s.r[2].y * b1 + s.r[2].z * b2 + s.r[2].x * b0;
-        l.t.y = s.t.y * b1 + s.t.x * s.t.z + b0 * b2 + b.t.y;
-      }
-      {
-        float b0 = b.r[0].z, b1 = b.r[1].z, b2 = b.r[2].z;
-        l.r[0].z = s.r[0].y * b1 + s.r[0].x * b0 + s.r[0].z * b2;
-        l.r[1].z = s.r[1].y * b1 + s.r[1].x * s.r[1].z + b0 * b2;
-        l.t.z = s.t.y * b1 + s.t.x * b0 + s.t.z * b2 + b.t.z;
-        l.r[2].z = s.r[2].y * b1 + s.r[2].x * b0 + s.r[2].z * b2;
-      }
-      }
-      n = (Node*)ResolvePre(&g_HandleTable[h->h & 0xffff], h->h);
+      l *= n->local;
+      n = (Node*)ResolvePre(J_(&g_HandleTable[h->h & 0xffff]), h->h);
       h = &n->parent;
       p = (Node*)ResolveMid(&g_HandleTable[h->h & 0xffff], h->h);
     }
     l.InvertOrtho();
-    __declspec(align(16)) Mat43 r;
-    r.r[0].x = l.r[0].x * m.r[0].x + l.r[0].y * m.r[1].x + l.r[0].z * m.r[2].x;
-    r.r[1].x = l.r[1].x * m.r[0].x + l.r[1].y * m.r[1].x + l.r[1].z * m.r[2].x;
-    r.r[2].x = l.r[2].x * m.r[0].x + l.r[2].y * m.r[1].x + l.r[2].z * m.r[2].x;
-    r.t.x = l.t.x * m.r[0].x + l.t.y * m.r[1].x + l.t.z * m.r[2].x + m.t.x;
-    r.r[0].y = l.r[0].x * m.r[0].y + l.r[0].y * m.r[1].y + l.r[0].z * m.r[2].y;
-    r.r[1].y = l.r[1].x * m.r[0].y + l.r[1].y * m.r[1].y + l.r[1].z * m.r[2].y;
-    r.r[2].y = l.r[2].x * m.r[0].y + l.r[2].y * m.r[1].y + l.r[2].z * m.r[2].y;
-    r.t.y = l.t.x * m.r[0].y + l.t.y * m.r[1].y + l.t.z * m.r[2].y + m.t.y;
-    r.r[0].z = l.r[0].z * m.r[2].z + (l.r[0].x * m.r[0].z + l.r[0].y * m.r[1].z);
-    r.r[1].z = l.r[1].x * m.r[0].z + l.r[1].y * m.r[1].z + l.r[1].z * m.r[2].z;
-    r.r[2].z = l.r[2].x * m.r[0].z + l.r[2].y * m.r[1].z + l.r[2].z * m.r[2].z;
-    r.t.z = l.t.x * m.r[0].z + (l.t.y * m.r[1].z + l.t.z * m.r[2].z) + m.t.z;
+    __declspec(align(16)) Mat43 r = l * m;
     t->SetMatrix(&r);
   }
 }

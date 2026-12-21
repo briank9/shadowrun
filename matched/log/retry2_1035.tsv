@@ -1,0 +1,1 @@
+0091c5b0	98.3	1800	34	default	unchanged: ~1100 variants in 9 sinks (per-site operand swaps/barriers/VOL/float-vs-Vec2 temps/operator forms/by-value params/copies, noalias on all callees, 720 local decl orders, Draw(Mk()) by-value temp, g_negOne, flags /MD /Ox /Oy- /fp:fast) - later Offsets keep cvtps2pd/addsd xmm roles swapped; source operand order has zero effect (canonicalized)

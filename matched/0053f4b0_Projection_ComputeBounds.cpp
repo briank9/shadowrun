@@ -1,9 +1,10 @@
-// STATUS: 89.5%
+// STATUS: 96.6% center.x evaluates its y product first (original x first; set by view-store order/pins, random+hill search plateau); one commutative mulsd role in Transform(high) row x
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 struct __declspec(align(16)) Mat3 { Vec3 r[3], t; };
 struct Mat4 { Vec4 r[4]; };
 struct Projection { Mat4 matrix; char pad[0x14]; float nearZ; };
+
 
 __forceinline Vec4 Transform(const Vec3& local, const Mat4& proj) {
     Vec4 clip;
@@ -39,20 +40,20 @@ void Camera::ComputeBounds(const Vec4& sphere, Vec3& low, Vec3& high)
 {
     // Rotate the sphere center into camera axes.
     Mat3 view;
-    view.r[0].x = world.r[0].x;
-    view.r[0].y = world.r[1].x;
-    view.r[0].z = world.r[2].x;
+    { float& q = view.r[1].x; q = world.r[0].y; }
+    { float& q = view.r[1].y; q = world.r[1].y; }
+    { float& q = view.r[0].z; q = world.r[2].x; }
+    { float& q = view.r[2].y; q = world.r[1].z; }
+    { float& q = view.r[2].z; q = world.r[2].z; }
+    { float& q = view.r[2].x; q = world.r[0].z; }
+    { float& q = view.r[0].x; q = world.r[0].x; }
     view.r[1].z = world.r[2].y;
-    view.r[1].x = world.r[0].y;
-    view.r[1].y = world.r[1].y;
-    view.r[2].x = world.r[0].z;
-    view.r[2].y = world.r[1].z;
-    view.r[2].z = world.r[2].z;
+    { float& q = view.r[0].y; q = world.r[1].x; }
     Vec3 center;
-    double tx = sphere.x * view.r[0].x;
-    center.z = view.r[0].z * sphere.x + view.r[1].z * sphere.y + view.r[2].z * sphere.z;
-    center.y = sphere.x * view.r[0].y + view.r[1].y * sphere.y + view.r[2].y * sphere.z;
-    center.x = tx + view.r[1].x * sphere.y + view.r[2].x * sphere.z;
+    const Vec4* sp = &sphere; // unused, but it changes the SSE2 product order
+    center.x = sphere.x * view.r[0].x + sphere.y * view.r[1].x + sphere.z * view.r[2].x;
+    center.y = sphere.x * view.r[0].y + sphere.y * view.r[1].y + sphere.z * view.r[2].y;
+    center.z = sphere.x * view.r[0].z + sphere.y * view.r[1].z + sphere.z * view.r[2].z;
 
     const float limit = 3.402823466e+38F;
     low.x = limit;
