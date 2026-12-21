@@ -2618,3 +2618,13 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   * Each transform component converted and stored right after it is computed = an OUT-PARAMETER transform (`world.Transform(in, out)`), not return-by-value.
   * One xmm load stored twice = chained assignment `world.m[3][0] = origin.x = position.x;`. Only z stored from a static zero = `v.z = Vec3::Zero().z;`.
     A ctor temp `Vec3(a, b, c)` evaluates right-to-left (loads z first); memberwise statements load x, y, z.
+- BIG FUNCTION 006d1920 (TriTubeRenderer::vf14, 4.2 KB, 17.6 -> 67.2%, aligned 0.56 -> 0.88; Fable big3; restart from fable3_big3/v13.cpp):
+  * SHORTER than the original with the same maths in both if/else arms = HEAD-MERGING (cl hoists identical leading code above the branch). Keep
+    the arms different the way the original did: one function-scope `Vec4 h`, if-arm `h = t.Mul(c); pos = h.Project();` (returns
+    Vec3(inv*x,..)), else-arm `h = t.Mul(c); h.Homogenize(); pos = h;` (in-place `x *= inv`). A single helper in both arms is hoisted whole.
+  * Translation converted ONCE to a double stack temp (`cvtss2sd; movsd [esp+N]` then `addsd xmm,[esp+N]` per point) = the point is a Vec4 whose
+    w is the literal 1.0f (`Vec4(const Vec3& v) : Vec3(v), w(1.0f)`) and the row is plain `... + m[3][j]*p.w`. Replaces the `template<bool first>`
+    / `double& tx` hack in the sisters 006cfed0 006cdf00 006cb9b0 006d2cc0 (80-88%).
+  * SSE2 operand order inside products is canonicalised (only association is visible). The mulsd DESTINATION flips per matrix element when that
+    element's store in the inline builder goes through a reference (`float& at(i,j)` on rows 1,2) - that is what knobs "pins" on Build stores were doing.
+  * Method: a symbolic SSE trace (fable3_big3/sym.py) showed the maths was already identical at 17.6% - the whole gap was hoisting, the temp and roles.
