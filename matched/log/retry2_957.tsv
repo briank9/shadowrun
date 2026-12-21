@@ -1,0 +1,1 @@
+008b3970	96.4	1100	4	default	unchanged: ~250 sink variants (Tn on h1/h2/this/data/nc, explicit Entry18 operator=, copy loop forms, h2 decl scope, volatile reads/stores, self ptr); this/h2 spill slot swap, Entry18 copy loop regs and Entry8 new[] or-operand order never move (time excludes a ~4h usage-limit pause)

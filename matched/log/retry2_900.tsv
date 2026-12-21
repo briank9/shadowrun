@@ -1,0 +1,1 @@
+005dfee0	94.3	1500	7		improved from 88.5%: CellList is 8 bytes {items,count}; volatile w in idx stops CSE; left: dx/x eax/ecx swap, w load into esi

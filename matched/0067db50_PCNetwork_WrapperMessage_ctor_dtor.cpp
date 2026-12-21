@@ -1,4 +1,4 @@
-// STATUS: 74.4% scratch regs one step off (movzx ecx vs eax, byte temp dl vs cl, g in eax vs edx); a named int k folds the movzx but fixes every later register (matched/scratch/big_1878_b.cpp, 55.7% only from the 2-byte shift)
+// STATUS: 74.8% scratch regs one step off at the type byte (movzx ecx vs eax, push 1 order) and the msg ctor arg setup; volatile g read at the ctor call helps a little
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;   // 0x11e86d8
 
@@ -9,6 +9,7 @@ struct Hd { int v; };
 struct Pad44 { int pad[0x44 / 4]; };
 struct Src : Pad44, Hd { };
 
+template<class T> inline T Tn(T x){ return x ? x : x; }
 struct MsgType { unsigned char v; };
 __forceinline MsgType TypeOf(const unsigned char* d) { MsgType t; t.v = *d; return t; }
 
@@ -86,7 +87,7 @@ void Sender::SendPacket(Owner* o, Packet* p, bool force, int a4, int a5, int a6)
     p->Accumulate(&o->GetPeer()->deltas, 0, 0, 0);
     if (!busy) {
         if (force || c->timer.Elapsed() > 0.5) {
-            MsgHolder h(TypeOf(d), g, d, sz, a6);
+            MsgHolder h(TypeOf(d), (NetObj*)*(NetObj* volatile*)&g, d, sz, a6);
             c->Send(&h.m);
         }
     }

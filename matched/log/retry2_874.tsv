@@ -1,0 +1,3 @@
+0067db50	74.8	1500	6	default	improved from 74.4%: volatile g read at the msg ctor; type byte movzx ecx/eax + push 1 order still off (Tn/TypeOf shapes no effect)
+00497030	100.0	1200	6	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 27.1%: MATCH - wcsncpy_s(s, e - b, b, e - Tn(b)) stops CSE of the two counts, Set(Tn(obj)) in the no-colon branch, wchar_t* nm = name before wcschr
+008ef0b0	54.2	1500	8	default	improved from 49.3%: a13/a14 two floats not V2; volatile b54 read gives the hoisted shared arg tail; r in ecx + late cmp still differ

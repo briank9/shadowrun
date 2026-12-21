@@ -1,0 +1,1 @@
+004ebc10	89.5	1500	7	default	unchanged (file scores 89.5, hint said 83.5): BUT its Item struct is 28 bytes, original stride is 20 (add [esp+0x20],0x14; lea esi,[esi+4*esi]); correct-size version matched/scratch/retry2_955_a.cpp scores 83.5 (index spill + slot layout differ); Tn/Resolve-order/branch-shape sinks (~70 variants) no change

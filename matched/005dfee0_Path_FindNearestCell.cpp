@@ -1,4 +1,4 @@
-// STATUS: 88.5%
+// STATUS: 94.3% x-loop: dx/x in ecx/eax (orig eax/ecx); w for idx loaded via volatile into esi (orig imul esi,[w] with w not CSEd)
 struct Vec3 { float x, y, z; };
 struct Cand {
     int f0;
@@ -10,10 +10,11 @@ struct Cand {
 };
 void Obj_DecodePackedFields(int packed, Cand* out);
 struct Entry160 { int id; int packed; char pad[0x160 - 8]; };
-struct CellList { short* items; char npad10[4]; int count; };
+struct CellList { short* items; int count; };
 struct Locator { void NearestPoint(Vec3* out, const Vec3* p); };
 void Path_LocateCell(Vec3* p, Cand* out, int arg);
 
+template<class T> inline T Tn(T x) { return x ? x : x; }
 static inline int Offs(int i) { return i == 0 ? 0 : (i != 1 ? 1 : -1); }
 
 struct Grid {
@@ -26,6 +27,8 @@ struct Grid {
     int pad_34;
     CellList* cells;   // +0x38
     int ready;         // +0x3c
+    int Wd() const { return w; }
+    int Index(int x, int y, int z) const { return (h * z + y) * w + x; }
     void Build();
     int FindNearestCell(Locator* loc, const Vec3* pos, int arg);
 };
@@ -56,15 +59,15 @@ int Grid::FindNearestCell(Locator* loc, const Vec3* pos, int arg)
         do {
             int dy = Offs(j); j++;
             int y = dy + y0;
-            if (y < 0 || y >= h)
+            if (y < 0 || y >= /*H*/h)
                 continue;
             int k = 0;
             do {
                 int dx = Offs(k); k++;
                 int x = dx + x0;
-                if (x < 0 || x >= w)
+                if (x < 0 || x >= /*W*/w)
                     continue;
-                int idx = (h * z + dy + y0) * w + dx + x0;
+                int idx = (h * z + dy + y0) * *(volatile int*)&w + dx + x0;
                 int n = cells[idx].count;
                 for (int m = 0; m < n; m++) {
                     if (!(best > 9.0f))

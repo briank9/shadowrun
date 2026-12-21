@@ -1,4 +1,4 @@
-// STATUS: 27.1% structure right (byte-shifted score); original does not CSE the two (c-name) wcsncpy_s args (+6 bytes), keeps a separate `push obj` in the no-colon branch (+4), and rotates temps eax/ecx/edx. Byte-aligned 34.8% variant: matched/scratch/big_1881_a.cpp
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) wchar_t* __cdecl wcschr(const wchar_t* s, wchar_t c);
@@ -6,12 +6,13 @@ extern "C" __declspec(dllimport) int __cdecl _wtoi(const wchar_t* s);
 extern "C" __declspec(dllimport) int __cdecl wcsncpy_s(wchar_t* dst, unsigned int n, const wchar_t* src, unsigned int count);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
+template<class X> inline X Tn(X x){ return x ? x : x; }
 
 struct WWS {
     wchar_t* s;
     WWS(const wchar_t* b, const wchar_t* e) : s(0) { Alloc(e - b); }
     void Alloc(int n);
-    void Copy(const wchar_t* b, const wchar_t* e) { wcsncpy_s(s, e - b, b, e - b); }                                  // 0x411810
+    void Copy(const wchar_t* b, const wchar_t* e) { wcsncpy_s(s, e - b, b, e - Tn(b)); }                                  // 0x411810
     long* Rc() const { return (long*)((char*)s - 4); }
     ~WWS() {
         if (s != 0 && InterlockedDecrement(Rc()) == 0)
@@ -49,7 +50,7 @@ struct C {
 
 // FUNCTION: 00497030
 bool C::Parse(Target* tgt, __int64* out) {
-    wchar_t* c = wcschr(name, L':');
+    wchar_t* nm = name; wchar_t* c = wcschr(nm, L':');
     if (c == 0) {
         T* t;
         Get(&t);

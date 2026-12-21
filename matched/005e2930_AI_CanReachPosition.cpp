@@ -1,4 +1,4 @@
-// STATUS: 99.5% dword noinline Position copy -> cvtss2sd[mem]; time out-param slot and continue xmm4/xmm5 order remain
+// STATUS: 99.6% time out-param in own {} block fixes its slot; only xmm4/xmm5 reload order after g_invalidPosition assign remains
 #include <math.h>
 #pragma intrinsic(fabs)
 
@@ -61,7 +61,7 @@ bool AIMap::CanReachPosition(const Position& from, const Position& to, const Lim
     struct Probe {
         int result;
         Vec3 delta;
-        union { Angles angles; float time; };
+        Angles angles;
     } probe;
     Position start(from);
     Position candidate(from);
@@ -88,5 +88,5 @@ bool AIMap::CanReachPosition(const Position& from, const Position& to, const Lim
     } else {
         Find(start, start, true, false);
     }
-    return Test(start, to, limits, mode, &probe.result, &probe.time, 0);
+    { float time; return Test(start, to, limits, mode, &probe.result, &time, 0); }
 }

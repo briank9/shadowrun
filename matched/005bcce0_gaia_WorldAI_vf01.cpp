@@ -1,7 +1,8 @@
-// STATUS: 71.3% structure/frame/EH exact; left: name deref eax vs ecx, Load arg lea before g load, ecx/edx swaps in two dtors
+// STATUS: MATCH
 // gaia::WorldAI::vf01: base load, then reads a count of child AIs; each one is created with its own local load
 // context, its id pushed into the id list and registered with the resource manager under a built name.
 extern void* DAT_011e86d8;
+template<class X> inline X Tn(X x){ return x ? x : x; }
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 inline void Free(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
@@ -102,7 +103,7 @@ void WorldAI::vf01(Stream* s, unsigned int* key, Ctx2* c) {
     ids.PushBack(o ? o->id : 0);
     NameStr name;
     name = L"ai_";
-    name += o->Name();
+    name.Append(Tn(o->Name().p));
     g_01277b18->Load(o, name);
   }
   if (DAT_0126de9c->flag) {

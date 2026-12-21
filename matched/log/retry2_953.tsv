@@ -1,0 +1,1 @@
+006005d0	71.9	2400	12		improved from 66.4%: plain entries param + volatile copy in loop2, Tn(*n->packed) in both node loops, Tn(from)->map head, pointer to entry for Clear, sink-greedy; insn 83-88%, 3 bytes short at loop entry
