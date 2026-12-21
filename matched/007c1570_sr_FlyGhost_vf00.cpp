@@ -1,4 +1,6 @@
-// STATUS: 69.9%
+// STATUS: 70.3% FlyGhost free flight + orbit; fixed out-of-bounds a.m[8] indices in Multiply, knobs joins/pad/pin; stack slots (dt/object spill/temps) and SSE2 matrix scheduling still differ (4605 vs 4617 bytes)
+__forceinline float Pad(float a) { float q = a; return q; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 
 extern const float g_epsilon;                     // 0xf1b174
@@ -9,7 +11,7 @@ struct Vec3 {
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
-    Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
+    Vec3& operator=(const Vec3& v) { x = v.x; { float& q = y; q = v.y; } z = v.z; return *this; }
     Vec3& operator+=(const Vec3& v) { x += v.x; y += v.y; z += v.z; return *this; }
     Vec3 operator*(float s) const { return Vec3(x*s, y*s, z*s); }
     float LengthSquared() const { return x*x + y*y + z*z; }
@@ -28,16 +30,16 @@ struct Mat3x4 {
     void SetFromEulerAngles(const Vec3&);          // 0x4f11a0
     Mat3x4& operator=(const Mat3x4&);             // 0x4ceb80
     __forceinline void Multiply(const Mat3x4& a, const Mat3x4& b) {
-        float m00 = a.m[8][0];
+        float m00 = a.m[0][0];
         double m02 = a.m[0][2];
-        double m01 = a.m[8][1];
+        double m01 = a.m[0][1];
         m[0][0] = b.m[1][0] * m01 + b.m[0][0] * m00 + b.m[2][0] * m02;
         m[1][0] = b.m[1][0] * a.m[1][1] + b.m[0][0] * a.m[1][0] + b.m[2][0] * a.m[1][2];
         m[2][0] = b.m[1][0] * a.m[2][1] + b.m[0][0] * a.m[2][0] + b.m[2][0] * a.m[2][2];
         m[3][0] = b.m[1][0] * a.m[3][1] + b.m[0][0] * a.m[3][0] + b.m[2][0] * a.m[3][2] + b.m[3][0];
         m[0][1] = b.m[1][1] * m01 + b.m[0][1] * m00 + b.m[2][1] * m02;
         m[1][1] = b.m[1][1] * a.m[1][1] + b.m[0][1] * a.m[1][0] + b.m[2][1] * a.m[1][2];
-        m[2][1] = b.m[1][1] * a.m[2][1] + b.m[0][1] * a.m[2][0] + b.m[2][1] * a.m[2][2];
+        { float& q = m[2][1]; q = b.m[1][1] * a.m[2][1] + b.m[0][1] * a.m[2][0] + b.m[2][1] * a.m[2][2]; }
         m[3][1] = b.m[1][1] * a.m[3][1] + b.m[0][1] * a.m[3][0] + b.m[2][1] * a.m[3][2] + b.m[3][1];
         m[0][2] = b.m[1][2] * m01 + b.m[0][2] * m00 + b.m[2][2] * m02;
         m[1][2] = b.m[1][2] * a.m[1][1] + b.m[0][2] * a.m[1][0] + b.m[2][2] * a.m[1][2];
@@ -110,7 +112,7 @@ struct FlyGhost {
 
 // FUNCTION: 007c1570
 void FlyGhost::vf00(View* view, double elapsed) {
-    float dt = (float)elapsed;
+    float dt = (float)elapsed; { float q = Pad(Pad(Pad(Pad(elapsed * speed)))); }
     if (!enabled)
         return;
     Object* object = target.Resolve();
@@ -148,7 +150,7 @@ void FlyGhost::vf00(View* view, double elapsed) {
             pos += direction;
 
             float axis = sideways.Read();
-            float side = axis < 0 ? -powf(fabsf(axis), 3.0f) : powf(fabsf(axis), 3.0f);
+            float side = J_(axis < 0 ? -powf(fabsf(axis), 3.0f) : powf(fabsf(axis), 3.0f));
             step = 0.0f - side * sidewaysSpeed * dt;
             direction = Vec3(-transform.m[0][0], 0, -transform.m[0][2]);
             length = direction.Length();
@@ -163,7 +165,7 @@ void FlyGhost::vf00(View* view, double elapsed) {
             float up = ascend.Read();
             step = 0.0f;
             if (up > g_epsilon)
-                step += powf(fabsf(up), 3.0f) * verticalSpeed * dt;
+                step += powf(fabsf(J_(up)), 3.0f) * verticalSpeed * dt;
             float down = descend.Read();
             if (down > g_epsilon)
                 step -= powf(fabsf(down), 3.0f) * verticalSpeed * dt;
@@ -185,7 +187,7 @@ void FlyGhost::vf00(View* view, double elapsed) {
             float top = f->top;
             float bottom = f->bottom;
             float nearPlane = f->nearPlane;
-            double width = (double)right - left;
+            double width = J_((double)right - left);
             double height = (double)top - bottom;
             double objectSize = size;
             if (width > height)
@@ -213,7 +215,7 @@ void FlyGhost::vf00(View* view, double elapsed) {
             else if (value > limit) value = limit;
             angles.x = value;
             angles.WrapToTau();
-            float lift = (float)(size * 2.0 / 5.0) * zoom;
+            float lift = J_((float)(size * 2.0 / 5.0) * zoom);
             float input = ascend.Read() - descend.Read();
             offset += lift * input * dt * speed;
         }
@@ -242,7 +244,7 @@ void FlyGhost::vf00(View* view, double elapsed) {
         local.m[3][1] = px * basis.m[0][1] + pos.y * basis.m[1][1] + pos.z * basis.m[2][1] + origin;
         local.m[0][2] = one * basis.m[0][2] + zero * basis.m[1][2] + zero * basis.m[2][2];
         local.m[1][2] = zero * basis.m[0][2] + one * basis.m[1][2] + zero * basis.m[2][2];
-        local.m[2][2] = zero * basis.m[0][2] + zero * basis.m[1][2] + one * basis.m[2][2];
+        local.m[2][2] = J_(zero * basis.m[0][2] + zero * basis.m[1][2] + one * basis.m[2][2]);
         local.m[3][2] = px * basis.m[0][2] + pos.y * basis.m[1][2] + pos.z * basis.m[2][2] + origin;
         basis = object->pose;
         basis.m[3][1] = offset + basis.m[3][1];

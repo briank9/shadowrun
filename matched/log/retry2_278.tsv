@@ -1,0 +1,1 @@
+007c1570	70.3	1500	119	default	improved from 69.9%: old file read out-of-bounds a.m[8][0]/[8][1] in Multiply (fixed to m[0][x], 67.7%), then knobs joins/pad/pin -> 70.3%; stack slots (dt/object spill/x87 temps) and SSE2 matrix scheduling still differ (4605 vs 4617 B)
