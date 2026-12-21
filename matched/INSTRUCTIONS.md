@@ -1979,3 +1979,79 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
 - Wwise minimum: `if (!(v < 1.0f)) v = 1.0f;` (009cf080); `float q = expr; r = q * 0.5f + 0.5f;` stops folding (009a65f0).
 - Blend with exact SSE order: `static __forceinline float Lerp(float a, float b, float t) { return a * (1.0 - t) + b * t; }` (00626710).
 - Interfaces with stack cleanup in the callee: declare the methods `virtual ... __stdcall` (00b99328, 009d1bb0).
+
+## LESSONS FROM CONTRIBUTOR PRs #2279-#2286 (Dec 21; BumJamas2 + bryman360, each with an address that showed it)
+
+### Moving one instruction (x87/SSE operand order, a load or store in the wrong spot)
+- No-code self-assigns (`v.x = v.x;`) flip fadd/fmul operand order. Sweep positions and subsets: most do nothing, one works (00bdcd20, 00a70c40, 00c17fa0).
+  It can sit AFTER the variable's last use, at a later statement (00c0bd10).
+- A dead knobs `Pad` block after a call fixed x87 operand order (00be3700, 00c07e90, and the AABB block of 00a56380).
+- Pin one store inside an inlined `set()`/`setCross()` in ref form (`{ float& q = y; q = ...; }`) (00b417e0, 00abcd90).
+- The declaration order of `const V4&` reference locals changes fmul operand order (00bf2950).
+  Binding refs before an inline call (`const hkQsTransform& par = ...; hkQsTransform& out = ...; out.setMul(par, local)`) fixed a dot3 term (00a43a20).
+- A constant load (`or edi,-1`, `xor reg,reg`, movss const) one store too early: put a DEAD ref-form store of the same constant there,
+  `{ int& q = f_214; q = -1; } b_224 = 0; f_214 = -1;`. The store is dropped, the register load stays (007111e0).
+- A load from another object scheduled above stores to `this`: write the same stores at the top of both if/else branches (009047e0).
+  The same trick hoists the SSE2 xorps zero and `(double)dt` above an if/else (00964f70).
+- A no-code select join, `Sync* sp = world ? &sync : &sync;` (condition on a member loaded later), fixed an ebx/edi swap after ~120 compiles (008f9630).
+  It may help the other g_mgr/g_world lock users: 0079feb0, 008e2f20, 008e30f0, 008e31b0, 008d0830.
+- `T* p = x ? x : x;` before a test hoists the load above the compare (008bb5b0 71.7 -> 100, 00782f40).
+- knobs only worked after splitting `Vec4 a, b;` into one declaration per line (00b0c840).
+  Dead end there: the inlined mul4 `fld st(0); fmul [mem]` form never moved.
+
+### Registers and stack slots
+- Helper with register arguments: copy it from a matched sister (00a62000), then sink every permutation of its PARAMETER order.
+  Push and register-load order follow it; it fixed a whole-function esi/edi swap (00a63c90 90.7 -> 100).
+- Store order in a best-candidate update (`nearest = path; best = point; bestSq = score;`) picks the loop's callee-saved registers (0080fd50).
+  Keep a structurally right fix even if the score drops (72.7 -> 39.8), then let knobs finish it (MATCH).
+- To keep a node in esi across a vcall: define the callee IN the file as `__declspec(noinline)` with its real body, so cl sees the address doesn't escape (007d61e0 82 -> 98).
+  `__declspec(noalias)` on a callee that later takes `&ref` fixed the last cmp.
+- An out-of-line string ctor that returns `this` passes eax straight on as the temporary's address. The missing `lea` shifts registers for the rest of the function.
+  Write the ctor inline as `{ Assign(p); }` with `void Assign` (009047e0 84.9 -> 97).
+- The one-struct slot trick does nothing when the struct is never address-taken: VS2005 scalar-replaces it (00698540, 00ad9c60, 0075a5b0).
+- Widening a 4-byte slot struct to 8 bytes (dummy int or `align(8)`) moves it above all spills and reverses spill-slot order; 12+ bytes grows the frame (0075a5b0).
+- A spilled field of a scalarised local aggregate goes to that field's own slot; a temp stored into it spills to the generic area (0053fc80).
+- `and esp,-16` frame: can come from a dead, scalar-replaced `align(16)` local (005017f0). `align(16)` hkVector4 locals in x87 Havok code (00a5c650 10 -> 68).
+  `align(16)` on a 4-byte local pads the frame by 16; `align(8)` keeps the size but emits `and esp,-8` (fresh_0694).
+- A `PeerList&` ref local computes a thiscall object early; a pointer local gives a late add (0065bca0).
+  Varargs log arguments: named locals in evaluation order.
+
+### Code shape
+- A ctor store scheduled late: raw `__declspec(align(16)) int store[]` plus `new (store) T;` at the right point (00ad9c60 84.3 -> 91.5).
+  `cmp; jle; sub; jne` is `soft <= used || soft - used == 0`.
+- `mov byte [x],0` where the original uses the zero register: the store was in a base-class ctor. Moving it into the derived ctor body let the zero CSE (0064f0b0 85.8 -> 97.8).
+- Missing EH state store between two member dtors: declare the second cleanup `throw()` (0090b940).
+- A byte stored before the vptr in a ctor is a non-virtual `Data` base declared first (`struct A : Data, Poly`) (00a73710).
+- A hkVector4 member in a class with a vptr shifts fields by 0x10: put the virtuals in a separate base (00a56380).
+- A `ret N` thiscall callee with ecx untouched is a member of the same object.
+  A late `push edi` after `jle` was fixed by moving the guarded loop into a `__forceinline` static helper (00af2f00).
+- Computing a pointer inside BOTH branches of an `if` lets cl tail-merge like the original (00a63c90 44 -> 90.7).
+- An inline free wrapper `NavIndex(n, i) { return n->GetIndexValue(i); }` gave the late `mov ecx,eax` (0080fd50).
+- A call through a member-function-pointer cast compiles the same as a plain virtual call; `/Oy-` wrecks it (008fb780).
+- `cl` folds `loaded - (taken - reserve)` into one sum however it is spelled; only a separate statement keeps the order (007254e0).
+
+### SSE2 and doubles
+- SSE2 min/max with swapped xmm roles: `if (a->x < lo->x) lo->x = a->x;` on the lo side, `(double)a->x > (double)hi->x` on the hi side (0053d150).
+- float*float->double product order changes when one product is split into named double temps (`double t = b.m[1][2]; double d = a.m[0][1] * t;`) (006a5c30).
+  Random sinks that change ~25% of products at once beat greedy single-product sinks. `_ReadWriteBarrier()` between products forces reloads.
+- A 3x4 multiply written as 12 statements is canonicalised. Write it as `for (j<3)` with the 4 row statements inside; cl unrolls it and leaf forms then move order (00528510 66 -> 85).
+  Nested loops are not unrolled.
+- Double matrix product: only `(double)(x*y)` casts on single products and leaf form (`b[3][0]` vs `b(3,0)`) moved it (005535c0).
+- addsd destination operands followed the declaration order of the copied locals (009047e0).
+- /arch:SSE2 can matter with no float code at all: 00ace3d0 grows to 1619 bytes without it.
+
+### Havok x87
+- hkVector4 field access (`.x`, `m_quad[i]`) instead of `operator()(i)` changes operand forms and slot sharing a lot (fresh_0694: 9 -> 29%, 31 -> 47%).
+- A local hkMatrix3 as 3 separate hkVector4 locals gets scalar-replaced columns and the right frame (00b69940 88.7 -> 92.9).
+- hkTransform copied as const column temps gives scattered integer movs; a whole-struct copy gives `rep movsd`.
+- `setAll(0.0f)` gives a fldz/fst chain; a `= 0.0f` loop gives integer stores. A `memClear16(ptr, n)` `__forceinline` helper matched stack zeroing.
+- Unrolled statements instead of `for (i<4)` fixed the x87 operand choice in convertToUint16 (00a56380).
+- `hkpRelativePointer::val()` as an inline member fixed registers (00ad9c60).
+
+### Workflow
+- Headers can be stale or hold a twin's body (007a6160 already 100%, 00b8ca9c): re-run check.py and re-read the asm before tuning.
+- Call targets are masked in the score: check the real call order matches the arguments (009047e0).
+- Fix the length first with `sink.py --rank insn`, then run knobs, which ranks by byte score (0065bca0).
+- `knobs.py` writes its best variant to `matched/scratch/knobs_<addr>_best.cpp`, without the batch prefix.
+- PowerShell `ConvertTo-Json` unwraps one-element lists and breaks sink.py variant files; generate them from Python.
+- Looks RTM-only (`mov reg,imm` vs SP1 `lea`): 00a9cd90, 00b3daf0.
