@@ -1,16 +1,22 @@
-// STATUS: 61.5% cast-fn-pointer vcall (slot in eax) is right; the slot load is still hoisted before the lea/pop, original loads it after pop esi
-// FUNCTION: 00614f80
+// STATUS: MATCH
+// hkpRigidBody::applyPointImpulse(imp, p) { activate(); getRigidMotion()->applyPointImpulse(imp, p); }
+// the stack args are forwarded by the tail jmp: without parameters the slot load is hoisted (61.5%)
+struct V4 { float x, y, z, w; };
+struct Motion {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+  virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+  virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
+  virtual void applyPointImpulse(const V4& imp, const V4& p);
+};
 struct Wrap {
   char pad_0[0xa0];
-  char field_a0[4];
+  Motion m_motion;
   void Helper();
-  void CallVirt44AfterInit();
+  Motion* getRigidMotion() const { return const_cast<Motion*>(&m_motion); }
+  void CallVirt44AfterInit(const V4& imp, const V4& p);
 };
-typedef void (__thiscall *VF)(void*);
-void Wrap::CallVirt44AfterInit() {
+// FUNCTION: 00614f80
+void Wrap::CallVirt44AfterInit(const V4& imp, const V4& p) {
   Helper();
-  void* o = (char*)this + 0xa0;
-  VF f = (VF)(*(void***)o)[17];
-  f = f ? f : f;
-  f(o);
+  getRigidMotion()->applyPointImpulse(imp, p);
 }

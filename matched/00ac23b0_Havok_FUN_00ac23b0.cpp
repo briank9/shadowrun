@@ -1,4 +1,5 @@
-// STATUS: 80.0% register-ABI helper (in: ecx = object, eax = out pointer); the compiler picks eax/ecx the other way round for the two params
+// STATUS: MATCH
+// static register-ABI helper: 1-byte non-POD struct returned by value -> hidden sret pointer in eax, object in ecx
 struct Sub {
   char pad_0[0x28];
   unsigned char bits_28;
@@ -7,17 +8,17 @@ struct Obj {
   char pad_0[0x90];
   Sub* sub_90;
 };
+struct Bits { unsigned char v; Bits(unsigned char x) : v(x) {} };
 
 // FUNCTION: 00ac23b0
-static void Obj_GetBits(unsigned char* out, Obj* self) {
+static __declspec(noinline) Bits Obj_GetBits(Obj* self) {
   Sub* p = self->sub_90;
-  if (!p) {
-    *out = (unsigned char)(unsigned)(unsigned long)p;
-  } else {
-    *out = (p->bits_28 >> 2) & 3;
-  }
+  if (!p) return Bits((unsigned char)(unsigned)(unsigned long)p);
+  return Bits((p->bits_28 >> 2) & 3);
 }
 
-void Caller_use_bits(Obj* s, unsigned char* o) {
-  Obj_GetBits(o, s);
+unsigned char Caller_use_bits(Obj* s, Obj* t) {
+  Bits a = Obj_GetBits(s);
+  Bits b = Obj_GetBits(t);
+  return a.v + b.v;
 }

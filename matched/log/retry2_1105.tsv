@@ -1,0 +1,3 @@
+0042fb20	100.0	600	5	default	improved from 48.1%: inline int helper (if/return 1/return 0) cast to unsigned char then negated gives sbb/add/test/sete
+0098b170	100.0	120	3	/O2 /Gy (cl 13.10)	improved from 18.5%: memset(this,0,24) + f_18 = 0 in the ctor (sister 0098b150)
+0065ee60	100.0	90	5	default	improved from 7.4%: plain cmp in if, volatile re-read of count inside, Tn((n>>1)+1) keeps add 1/shl 4 unfolded

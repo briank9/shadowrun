@@ -1,0 +1,3 @@
+009389e0	100.0	300	1	default	improved from 32.1%: MATCH as thiscall vector::resize(n) forwarding resize(n, T()) with by-value T having a dtor
+009899c0	42.9	60	0	default	unchanged: CRT _ftol2_sse hand-written asm, double arrives in x87 st0
+00af3450	100.0	300	1	default	improved from 10.8%: MATCH as static __declspec(noinline) helper + 2-call dummy caller (cl picks esi/ecx/eax + stack arg)

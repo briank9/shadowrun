@@ -1,6 +1,7 @@
-// STATUS: 48.1% the bool from (x < 4) is set with sbb/add/test/sete in the original (materialised as int), ours uses setb; tail call matches
+// STATUS: MATCH
 // CPrivateMatch_ConnectionType::vf12: stores (global->field_1c < 4) into this+0x60 as a bool, then tail-jumps to the
 // base CSRLogo::vf12 (non-virtual call). The global pointer is at 0x01279fd8.
+// The sbb/add/test al/sete shape = an inline int helper with if/return 1/return 0, narrowed to unsigned char, then negated.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct SomeConfig {
   char pad_0[0x1c];
@@ -19,8 +20,10 @@ struct CPrivateMatch_ConnectionType : CSRLogo {
   virtual void vf12();
 };
 
+inline int IsConfigHigh() { if (g_config->field_1c >= 4) return 1; return 0; }
+
 // FUNCTION: 0042fb20
 void CPrivateMatch_ConnectionType::vf12() {
-  field_60 = g_config->field_1c < 4;
+  field_60 = !(unsigned char)IsConfigHigh();
   CSRLogo::vf12();
 }

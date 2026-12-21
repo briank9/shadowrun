@@ -1,0 +1,3 @@
+00989313	60.7	300	3	/O1 /Gy	unchanged: __finally funclet of eh_vector_destructor_iterator; parent compiles it byte-exact as label $LN8 but check.py only scores function-typed symbols; C++ unwind funclets never inline the dtor (lea ecx; jmp)
+00989771	29.0	120	1	/O1 /Gy	unchanged: __finally funclet of eh_vector_constructor_iterator (same as 00989313); not a function symbol in the obj
+0098b150	100.0	400	3	COMPILER 1310 /O2 /Gy	improved from 20.8%: ctor memset(this,0,24) built with cl 13.10

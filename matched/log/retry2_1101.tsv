@@ -1,0 +1,2 @@
+00603b30	100.0	83	6	default	improved from 96.2%: real stdext::hash_map<int,int> default ctor (empty key_compare/allocator temps share one byte)
+00614f80	100.0	120	7	default	improved from 61.5%: hkpRigidBody inline forwarder WITH params (activate(); getRigidMotion()->vf(imp, p)); tail jmp forwards stack args

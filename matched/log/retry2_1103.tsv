@@ -1,0 +1,3 @@
+00615000	100.0	60	1	default	improved from 61.5%: hkpRigidBody::applyLinearImpulse(const V4&) forwarder WITH its param (sister 00614f80); no params hoists the slot load
+00aa4670	100.0	120	2	default	improved from 50.0%: __int64 field != -1 (lo & hi compare), int return via return expr
+00bc3490	100.0	180	4	default	improved from 38.5%: __thiscall forwarder to a member on the same this; local P2 filled b then a
