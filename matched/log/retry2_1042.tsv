@@ -1,0 +1,1 @@
+0062a1a0	94.9	1310	77	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 0.6%: full rewrite from asm with double-promoted inline hkVector4 helpers (setCross/normalize3/mul4), plain locals, ez in address-taken slot via volatile branch stores, knobs join J_(J_(a.y)) in setCross; left: sv normalize schedule, angle diff cvtss2sd-mem form + store-back, e-scale mulsd dest choice
