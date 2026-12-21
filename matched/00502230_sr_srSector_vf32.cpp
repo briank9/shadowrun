@@ -1,5 +1,5 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// STATUS: 96.7% left: load order of camera position vs matrix/plane element in the float products (28 instructions)
+// STATUS: MATCH
 #include <new>
 struct AllocDesc { void* h; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -166,7 +166,8 @@ struct Box {
     char pad74[12];
     bool Compute(Clip&, const Vec3&) const;              // 0x4feb40
     bool Overlap(const Vec3& p) const;                   // 0x4fd7a0
-    bool Contains(const Vec3& p) const;
+    float Distance(Vec3 p) const { return plane.Distance(p); }
+    bool Contains(Vec3 p) const;
 };
 
 __forceinline Vec3 ToLocal(const Matrix4x3& r, const Vec3& p, const Vec3& c) {
@@ -180,7 +181,7 @@ __forceinline Vec3 ToLocal(const Matrix4x3& r, const Vec3& p, const Vec3& c) {
             - c.x * m[2].x - c.y * m[2].y - c.z * m[2].z;
     return local;
 }
-__forceinline bool Box::Contains(const Vec3& p) const {
+__forceinline bool Box::Contains(Vec3 p) const {
     Matrix4x3 rotation(orientation);
     rotation.m[3] = center;
     const Vec3& local = ToLocal(rotation, p, center);
@@ -256,11 +257,11 @@ void srSector::vf32(Camera* camera, int flags, Vec<Frustum*>& visible, Vec<Frust
             link->second = &frustums.arr.data[other];
         }
         Vec<Clip> clips;
-        unsigned remaining = self.boxes[i].children;
+        unsigned remaining = boxes[i].children;
         clips.SetCount(remaining + 1, g_allocDesc);
-        Box* box = &self.boxes[i];
+        Box* box = &boxes[i];
         int used = 0;
-        float distance = box->plane.Distance(pos);
+        float distance = box->Distance(pos);
         bool ok;
         if (distance <= tolerance.x) {
             ok = distance >= -tolerance.x && box->Overlap(eye);
