@@ -1,0 +1,2 @@
+00b501d0	100.0	300	5	default	improved from 90.0%: inline hkPointerMap::getWithDefault wrapper casting key/default through hkUlong to out-of-line hkMap call
+00aa3db0	100.0	900	12	/O2 /Gy /EHsc	improved from 35.0%: __fastcall free function returning 4-byte POD struct (branchy mov eax,1/xor eax,eax, no setne) + volatile read of first field for load order

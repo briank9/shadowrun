@@ -1,7 +1,12 @@
-// STATUS: 9.1% float returned in xmm0 (movss xmm0,[esp]), cl 14 returns float in st0; same bytes as 007aa870
-// FUNCTION: 00bc8950
-float __cdecl Half_00bc8950(int x) {
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /arch:SSE2
+// static noinline callee returns its float in xmm0 (custom convention); a reference to the
+// parameter keeps it on the stack instead of in eax.
+// FUNCTION: 00bc8950 ?Half@@YAMH@Z
+static __declspec(noinline) float Half(int x) {
   union { int i; float f; } u;
-  u.i = (x >> 1) + 0x1fc00000;
+  const int& r = x;
+  u.i = (r >> 1) + 0x1fc00000;
   return u.f;
 }
+float Caller(int x) { return Half(x) * 2.0f; }
