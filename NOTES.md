@@ -646,3 +646,23 @@ Open contributor PRs #2269 to #2272 were not touched; the merge loop is off.
   00be3960 00bed4d0 00c1cb30 00c1d790 00c1e230 00c1f260
 - Worth requeueing: every unfinished function with a `switch`, also those below 80%; contributors only saw the part before the first case.
 - Solved but not installed because a contributor has them claimed: 00b10f50, 004eb6c0, 0052e010.
+
+## State 2026-12-21, end of day (maintainer shutting down)
+67,928 / 71,469 functions (95.05%), 64.73% of bytes, 562 at 90-99.9%. No open PRs; merge loop off; no agents, saves or caffeinate running.
+Merged today: #2275-#2286 (BumJamas2, bryman360), all passed the audit. Their lessons are in INSTRUCTIONS.md
+("LESSONS FROM CONTRIBUTOR PRs #2279-#2286"); every lesson from now on goes into INSTRUCTIONS.md with the address that showed it.
+
+Solved from the "file-local helper" list above (2026-12-20): 00b2a8e0 00b2a8b0 00a53c20 00a63b40 00a62000 00b4f7f0 00b4f790 00b35270
+009d8d90 00afcd10 (needs RTM) 00aa3800 00b8d04e 00bb1d11 00ab4d20. Key new rule: an argument left on the stack while eax/ecx/edx are free
+is a pointer wrapped in a one-field struct passed by value, in a `static __declspec(noinline)` helper (see INSTRUCTIONS "NIGHT RUN").
+Tried without success: 004276e0 (41% under every compiler), 00afcca0 (73%), 00b7478e (probably CRT asm), 00ae5a50 (x87 order only),
+00b117e0 (7.5%). 009c7950 matches only with `__asm`: marked out of reach (project rule: no inline asm).
+
+Fable (model) on the hardest functions works: 00ab4d20 6% -> 99.4% (finished to 100% with `hkSimdReal` by value), 00b59380 68% -> 97.2%.
+00b59380 still differs in the load order before the squares (z,y,x vs y,x,z) and one mul4 operand; restart from
+matched/scratch/fable2/o1.cpp (structurally closer than the 97.2% g5.cpp).
+
+### Next steps
+1. Sibling scan + requeue: find unfinished functions with the struct-wrapper / hkSimdReal patterns and requeue them in retry2 with hints.
+2. More Fable runs on single hard functions (brief fully, re-check its result, write its lessons into INSTRUCTIONS.md).
+3. This week: link plan / reference checker (item 6 of the research backlog).
