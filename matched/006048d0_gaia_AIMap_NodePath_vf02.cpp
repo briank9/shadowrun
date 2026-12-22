@@ -1,4 +1,4 @@
-// STATUS: 24.5% Angle vector loads, step costs and subsequent instruction offsets differ.
+// STATUS: MATCH
 #include <math.h>
 
 struct Vec3 {
@@ -7,11 +7,28 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3 operator-(const Vec3& v) const {
-        return Vec3(x - v.x, y - v.y, z - v.z);
+        Vec3 r = *this;
+        r.x -= v.x;
+        r.y -= v.y;
+        r.z -= v.z;
+        return r;
     }
-    float length() const {
-        const double height = y;
-        return sqrtf(x*x + height*height + z*z);
+    Vec3& operator-=(const Vec3& v) {
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
+    }
+    // Works on a copy of the vector.
+    __forceinline float Length() const {
+        const Vec3 v(*this);
+        return sqrtf(v.x*v.x + v.y*v.y + v.z*v.z);
+    }
+    __forceinline float LengthInPlace() const { return sqrtf(x*x + y*y + z*z); }
+    // Same length with y first; only the type 3 distance check uses this order.
+    __forceinline float LengthYFirst() const {
+        const Vec3 v(*this);
+        return sqrtf(v.y*v.y + v.x*v.x + v.z*v.z);
     }
 };
 
@@ -23,8 +40,41 @@ struct Bounds {
 
 struct Angles {
     float pitch, yaw, distance;
+    float Yaw() const { return yaw; }
+    float Pitch() const { return pitch; }
     Angles& FromVector(const Vec3&);
 };
+extern const float g_zero, g_epsilon, g_halfPi;
+inline bool Near(float a, float b)
+{
+    float delta = a - b;
+    unsigned bits = *(unsigned*)&delta & 0x7fffffff;
+    return *(float*)&bits <= g_epsilon;
+}
+inline Angles& Angles::FromVector(const Vec3& v)
+{
+    float zero = g_zero;
+    float horizontalSq = v.x * v.x + v.z * v.z;
+    distance = sqrtf(v.y * v.y + horizontalSq);
+    if (Near(distance, zero)) {
+        yaw = zero;
+        pitch = zero;
+        return *this;
+    }
+    float horizontal = sqrtf(horizontalSq);
+    if (Near(horizontal, zero)) {
+        yaw = zero;
+        pitch = v.y > zero ? -g_halfPi : g_halfPi;
+        return *this;
+    }
+    yaw = zero;
+    pitch = zero;
+    if (!Near(v.x, zero) || !Near(v.z, zero))
+        yaw = atan2f(v.x, v.z);
+    if (!Near(v.y, zero) || !Near(horizontal, zero))
+        pitch = -atan2f(v.y, horizontal);
+    return *this;
+}
 struct Sector {
     int value;
     int MapToSectorIndex(const float&);
@@ -90,17 +140,15 @@ struct AIMap_NodePath {
         const float penalty = (float)value;
         result += type == -1 ? penalty : penalty * penalty;
         if (key != g_defaultKey) {
-            Vec3 start = heading;
-            const Vec3 offset = start - delta;
+            Vec3 offset(heading);
+            offset -= delta;
             Angles angles;
             angles.FromVector(offset);
-            if (type == -1 || offset.length() < 30.0f) {
+            if (type == -1 || (type == 3 ? offset.LengthYFirst() : offset.Length()) < 30.0f) {
                 Sector sector = { 0 };
-                float angle = angles.yaw;
-                sector.MapToSectorIndex(angle);
+                sector.MapToSectorIndex(angles.Yaw());
                 Direction dir = { 1 };
-                angle = angles.pitch;
-                dir.quantize(angle);
+                dir.quantize(angles.Pitch());
                 if (type == 0) result += prev->LinkBonus(sector, dir, i);
                 else if (type == -1) result += prev->FallbackBonus(sector, dir, i);
                 else if (type == 1) result += prev->Type1Bonus(sector, dir, i);
@@ -112,23 +160,22 @@ struct AIMap_NodePath {
     float vf02(unsigned, unsigned, unsigned, float*, int);
 };
 
+// Cost of stepping from `previous` to `node` in the path search: adds the step to *cost and returns
+// half that cost plus the distance to the destination, a scan penalty and a direction bonus.
 // FUNCTION: 006048d0
 float AIMap_NodePath::vf02(unsigned node, unsigned previous, unsigned before, float* cost, int kind) {
     float result = 0.0f;
     Entry* cur = Lookup_EntryAddrFromHandle(node);
     Bounds src;
     Obj_DecodePackedFields(cur->packed, src);
-    Vec3 delta;
-    delta.x = src.pos.x - destination.pos.x;
-    delta.y = src.pos.y - destination.pos.y;
-    delta.z = src.pos.z - destination.pos.z;
+    Vec3 delta = src.pos - destination.pos;
     if (previous != -1) {
         Entry* prev = Lookup_EntryAddrFromHandle(previous);
         if (kind == 0) {
             for (int i = 0; i < 10; ++i) {
                 if (prev->links[i].node == node) {
                     *cost += prev->links[i].cost;
-                    result = *cost * 0.5f + delta.length();
+                    result = *cost * 0.5f + delta.Length();
                     Score<0>(prev, i, delta, result);
                     goto done;  // A direct link takes priority over fallback handles.
                 }
@@ -137,8 +184,8 @@ float AIMap_NodePath::vf02(unsigned node, unsigned previous, unsigned before, fl
                 if (prev->fallback[i] == node) {
                     Bounds from;
                     Obj_DecodePackedFields(prev->packed, from);
-                    *cost += (from.pos - src.pos).length();
-                    result = *cost * 0.5f + delta.length();
+                    *cost += (from.pos - src.pos).Length();
+                    result = *cost * 0.5f + delta.Length();
                     Score<-1>(prev, i, delta, result);
                     break;
                 }
@@ -148,10 +195,14 @@ float AIMap_NodePath::vf02(unsigned node, unsigned previous, unsigned before, fl
                 if (prev->type1[i] == node) {
                     Bounds from;
                     Obj_DecodePackedFields(prev->packed, from);
-                    Vec3 step = from.pos - src.pos;
-                    float distance = step.length();
-                    if (step.y > maxRise)
-                        *cost += step.y * step.y;
+                    Vec3 step;
+                    step.x = from.pos.x - src.pos.x;
+                    step.y = from.pos.y - src.pos.y;
+                    step.z = from.pos.z - src.pos.z;
+                    float distance = step.LengthInPlace();
+                    const float rise = step.y;
+                    if (rise > maxRise)
+                        *cost += rise * rise;
                     *cost += distance * 3.0f;
                     if (before != -1) {
                         Entry* old = Lookup_EntryAddrFromHandle(before);
@@ -160,10 +211,10 @@ float AIMap_NodePath::vf02(unsigned node, unsigned previous, unsigned before, fl
                         Angles a, b;
                         a.FromVector(from.pos - earlier.pos);
                         b.FromVector(src.pos - from.pos);
-                        if (!Math_AnglesWithinTolerance(a.yaw, b.yaw, 1.57079637f))
+                        if (!Math_AnglesWithinTolerance(a.Yaw(), b.Yaw(), 1.57079637f))
                             *cost += distance;
                     }
-                    result = *cost * 0.5f + delta.length();
+                    result = *cost * 0.5f + delta.Length();
                     Score<1>(prev, i, delta, result);
                     break;
                 }
@@ -173,8 +224,8 @@ float AIMap_NodePath::vf02(unsigned node, unsigned previous, unsigned before, fl
                 if (prev->type2[i] == node) {
                     Bounds from;
                     Obj_DecodePackedFields(prev->packed, from);
-                    *cost += (from.pos - src.pos).length() * 4.0f;
-                    result = *cost * 0.5f + delta.length();
+                    *cost += (from.pos - src.pos).Length() * 4.0f;
+                    result = *cost * 0.5f + delta.Length();
                     Score<2>(prev, i, delta, result);
                     break;
                 }
@@ -184,8 +235,8 @@ float AIMap_NodePath::vf02(unsigned node, unsigned previous, unsigned before, fl
                 if (prev->type3[i] == node) {
                     Bounds from;
                     Obj_DecodePackedFields(prev->packed, from);
-                    *cost += (from.pos - src.pos).length() * 2.0f;
-                    result = *cost * 0.5f + delta.length();
+                    *cost += (from.pos - src.pos).Length() * 2.0f;
+                    result = *cost * 0.5f + delta.Length();
                     Score<3>(prev, i, delta, result);
                     break;
                 }

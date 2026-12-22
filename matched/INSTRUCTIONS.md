@@ -3194,3 +3194,10 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - One or two product roles left -> cross the helper forms of two distant blocks (by-value `SetCross` through `Set(x, y, z)` with each eye helper signature).
 - A large search gives the same error count for every variant -> stop varying expressions, vary WHICH VARIABLE holds the result.
 - `0.95` against `0.95f` gives the same code but different data: only constcheck.py shows it.
+
+## LESSONS: PATH STEP COST (Dec 22; 006048d0 24.5 -> 100%, 3,957 bytes)
+- `cvtss2sd xmm,[local]` right after a call that fills the local, ours `movss; cvtps2pd` -> visible `inline` body of that callee, even when noalias_sweep reports nothing (callee 00598270, `Angles::FromVector`: 24.4 -> 45.4%). Check every unfinished function that calls 00598270.
+- x*x and y*y in swapped xmm registers in an inlined length, term order does nothing -> compute it on a copy (`const Vec3 v(*this);`) and choose the form per call site; once on a copy, term order does matter.
+- `movss xmm0,[a.yaw]; movss [tmp],xmm0` before a call taking `const float&` -> by-value getter at the call, `F(a.Yaw(), b.Yaw())`; named float locals make the frame 4 bytes too large.
+- 4-byte slots permuted in one block -> look at how OTHER blocks pass their temporaries (a shared `angle` local moved a slot elsewhere).
+- Same length inlined many times -> about 150 random combinations of forms, errors per block averaged per parameter (`blk()` and `run()` in matched/scratch/hard_006048d0/): 98.7 -> 99.6% in two batches.
