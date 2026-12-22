@@ -1,5 +1,8 @@
-// STATUS: 90.1% push_back temp gets its own slot and a late store (original: shares the new-temp slot, stored right after the ctor); frame 4 bytes larger
+// STATUS: MATCH
+// real VS2005 std::vector<Vocalization*,GameAlloc> (_SECURE_SCL 0, /MD): push_back(const T&) temp now shares the new-temp slot
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
 #include <new>
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -8,6 +11,29 @@ void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), g_heap);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, g_heap); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
+};
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
 extern int g_vocTable;                                // 0x01959e00
 
 struct Stream {
@@ -80,23 +106,7 @@ struct Vocalization {
   void Load(Stream* s, unsigned* key, Rec* r);         // 0x8aedf0
 };
 
-struct VPtrVec {
-  int alval;
-  Vocalization** _Myfirst;
-  Vocalization** _Mylast;
-  Vocalization** _Myend;
-  unsigned size() const { return _Myfirst == 0 ? 0 : _Mylast - _Myfirst; }
-  unsigned capacity() const { return _Myfirst == 0 ? 0 : _Myend - _Myfirst; }
-  void reserve(unsigned n);                            // 0x8af800
-  void _Insert_n(Vocalization** where, unsigned n, Vocalization* const& v); // 0x8af5e0
-  void push_back(Vocalization* v) {
-    if (size() < capacity()) {
-      Vocalization** p = _Mylast; *p = v; _Mylast = p + 1;
-    } else
-      _Insert_n(_Mylast, 1, v);
-  }
-  Vocalization*& operator[](unsigned i) { return _Myfirst[i]; }
-};
+typedef std::vector<Vocalization*, GameAlloc<Vocalization*> > VPtrVec;
 
 
 struct ResBase {

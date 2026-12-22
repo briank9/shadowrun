@@ -1,0 +1,1 @@
+00525c50	100.0	300	4	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 72.9%: real VS2005 std::list<Id> (_SECURE_SCL 0, /MD) + inline IdList::Add(Obj*) wrapper (list ptr named before Id ctor)

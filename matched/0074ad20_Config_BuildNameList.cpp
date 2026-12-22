@@ -1,4 +1,4 @@
-// STATUS: 90.4% ID indexing uses add instead of lea/test, activity flag uses eax instead of al
+// STATUS: MATCH
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t*, unsigned int, const wchar_t*);
 extern "C" __declspec(dllimport) int __cdecl wcsncpy_s(wchar_t*, unsigned int, const wchar_t*, unsigned int);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const wchar_t*, const wchar_t*);
@@ -59,6 +59,7 @@ extern Party g_party;                                      // 01940160
 extern Timer* g_timer;                                     // 0126dee8
 extern void* g_playerSource;                               // 01278c34
 
+template<class T> inline T J_(T x){ return x ? x : x; }
 struct NameSlot {
     wchar_t name[260];
     char pad208[0x414 - 0x208];
@@ -86,12 +87,12 @@ void Config_BuildNameList(NameList* list)
         g_party.GetUsers(names, ids);
         list->count = names.count;
         for (int i = 0; i < list->count; ++i) {
-            wcscpy_s(list->slots[i].name, 260, names[i].text);
+            wcscpy_s(list->slots[i].name, 260, J_(names[i].text));
             list->slots[i].active = 1;
-            list->local[i] = g_party.MatchesName(GamerTag(names[i].text));
+            list->local[i] = g_party.MatchesName(GamerTag(J_(names[i].text)));
             list->ids[i] = ids[i];
             PartyUser* user = g_party.FindUser(ids[i]);
-            list->recent[i] = g_timer->Seconds() - user->lastActivity < 1.0;
+            list->recent[i] = (g_timer->Seconds() - user->lastActivity < 1.0) ? true : false;
         }
         if (g_party.IsLoggedInUser())
             list->loggedIn = true;

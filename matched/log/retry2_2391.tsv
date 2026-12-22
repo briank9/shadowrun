@@ -1,0 +1,1 @@
+008b4800	100.0	900	9	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 90.5%: MATCH; plain throw std::bad_alloc() temp (EH state 0, 800 B) + __declspec(align(8)) on HandleEntry (4-byte hole above the volatile stack copies restores frame 0x78)
