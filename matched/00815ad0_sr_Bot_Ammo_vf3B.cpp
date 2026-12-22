@@ -1,4 +1,4 @@
-// STATUS: 95.2% - unneeded volatile removed; esi/edi swapped on object, brain and indices. Handle and loop spill offsets differ.
+// STATUS: 97.0% registers match (w-scale tail duplicated into both arms + barriers, pin on best). Frame slots differ: loop IV spills, sel/best, o and the slots array are packed differently.
 #include <intrin.h>
 
 // Keep the time in an XMM register for the comparison.
@@ -38,7 +38,7 @@ struct Brain {
   El* begin;                                  // +0x2ec
   El* end;                                    // +0x2f0
   char pad_2f4[0x338 - 0x2f4];
-  int n338;
+  volatile int n338;
   volatile int n33c;
   int Count();                                // 0x8158e0
   Node* GetEntry(int i);                      // 0x815a20
@@ -112,7 +112,7 @@ float Bot_Ammo::vf3B()
         Node* n = br->GetEntry(i);
         if (n && n->CanActivate()) {
           b.h = n->h;
-          best = br->begin[i].cost;
+          { float& q = best; q = br->begin[i].cost; }
           idx = i;
         }
       }
@@ -121,7 +121,7 @@ float Bot_Ammo::vf3B()
       Node* n = b.GetValueIfValid();
       Mat m;
       Mat* mp = n->GetXform(&m);
-      float f = f2c;
+      volatile float f = f2c;
       return o->ScaleIfActive(this, f, &mp->pos);
     }
   }
@@ -142,13 +142,14 @@ float Bot_Ammo::vf3B()
     if (s == 0) continue;
     float r = (float)br->cur[i] / (float)br->max[i];
     if (r < s->hi) {
-      if (r < s->lo) w[i] = f2c;
+      if (r < s->lo) { w[i] = f2c; _ReadWriteBarrier(); if (i != sel) w[i] *= 0.75; }
       else {
         _ReadWriteBarrier(); // The original reloads both bounds for interpolation.
         float t = (r - s->lo) / (s->hi - s->lo);
         w[i] = t * f2c;
+        _ReadWriteBarrier();
+        if (i != sel) w[i] *= 0.75;
       }
-      if (i != sel) w[i] *= 0.75;
     }
   }
   if (w[0] == w[1] && w[0] == 0.0f) return 0;

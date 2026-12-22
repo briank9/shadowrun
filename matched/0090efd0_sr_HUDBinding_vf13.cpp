@@ -1,4 +1,5 @@
-// STATUS: 95.4% player in ebx and flags in edi (original: reversed); slot store order fixed with ref form
+// STATUS: MATCH
+// player/flags edi/ebx swap was a use-count tie: the Send tail duplicated into both if/else arms (cl cross-jumps it back) adds player uses
 struct EventSink {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -109,10 +110,8 @@ bool HUDBinding::vf13(int action, float, float, int) {
     default:
       return true;
     }
-    if (slot == -1) player->Select(index, -1, -1, -1);
-    else player->RouteSlotCommand(index);
-    player->sink.Resolve()->Send(0x50, 0.0f, 0.0f, 2, 0, 0);
-    return true;
+    if (slot == -1) { player->Select(index, -1, -1, -1); player->sink.Resolve()->Send(0x50, 0.0f, 0.0f, 2, 0, 0); return true; }
+    else { player->RouteSlotCommand(index); player->sink.Resolve()->Send(0x50, 0.0f, 0.0f, 2, 0, 0); return true; }
   }
   case 0x50:
     player->SetAllowed(false);

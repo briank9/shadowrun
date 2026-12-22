@@ -1,4 +1,5 @@
-// STATUS: 95.0% esi and ebx swapped for player and audio, real size 480 (TSV 77)
+// STATUS: MATCH
+// player/audio esi-ebx swap was a use-count tie: the PostPlayEventName call duplicated into both arms of the name if/else (cl cross-jumps it back) gives audio one more use per case
 struct WString {
     const wchar_t* s;
     bool IsBlank() const;
@@ -70,8 +71,15 @@ void Action_Sound::vf33()
             Audio* audio = g_audio;
             if (!audio)
                 break;
-            Sound* sound = audio->PostPlayEventName(
-                player->useAlternate && !alternate.IsBlank() ? alternate.s : normal.s, 0);
+            Sound* sound;
+            const wchar_t* name;
+            if (player->useAlternate && !alternate.IsBlank()) {
+                name = alternate.s;
+                sound = audio->PostPlayEventName(name, 0);
+            } else {
+                name = normal.s;
+                sound = audio->PostPlayEventName(name, 0);
+            }
             if (sound && !key.IsBlank())
                 g_map->Add(key, SoundRef(sound));
         }
@@ -81,8 +89,15 @@ void Action_Sound::vf33()
             Audio* audio = g_audio;
             if (!audio)
                 break;
-            Sound* sound = audio->PostPlayEventName(
-                player->useAlternate && !alternate.IsBlank() ? alternate.s : normal.s, 0);
+            Sound* sound;
+            const wchar_t* name;
+            if (player->useAlternate && !alternate.IsBlank()) {
+                name = alternate.s;
+                sound = audio->PostPlayEventName(name, 0);
+            } else {
+                name = normal.s;
+                sound = audio->PostPlayEventName(name, 0);
+            }
             if (sound) {
                 if (!key.IsBlank())
                     g_map->Add(key, SoundRef(sound));

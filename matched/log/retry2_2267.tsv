@@ -1,0 +1,1 @@
+00bc3110	96.0	2400	19	default	improved from 95.7%: Ranks::Swap via temp (sister form) + J_(Radix) and two no-code joins fix tail and offsets-loop order; signed radix loop eax/ecx swap unchanged after ~1100 sink variants (loop/radix/body forms, helpers, types, shared i, restrict, joins, knobs 89)

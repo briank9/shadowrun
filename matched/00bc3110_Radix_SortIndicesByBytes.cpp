@@ -1,8 +1,9 @@
-// STATUS: 95.7% radix pass loop has i in ecx (orig eax) with eax/ecx swapped; swap tail loads mIndices.p into ecx (orig edx)
+// STATUS: 96.0% signed radix loop k in ecx (orig eax), radix/mOffset regs edx/ecx swapped + mOffset load after cmp; tail fixed by Swap via Ranks temp
 // Opcode-style RadixSort::Sort(const float* input, udword nb, ...) (float version), sister of 00bc2f10.
 typedef unsigned int udword;
 typedef unsigned char ubyte;
-struct Ranks { udword* p; udword n; void Swap(Ranks& o) { udword* a = o.p; udword* b = p; p = a; udword c = o.n; udword d = n; n = c; o.p = b; o.n = d; } };
+template<class T> inline T J_(T x){ return x ? x : x; }
+struct Ranks { udword* p; udword n; void Swap(Ranks& o) { Ranks t = *this; *this = o; o = t; } };
 struct RadixSort {
   udword* mHistogram;   // +0x00
   int pad_4;
@@ -32,7 +33,7 @@ RadixSort& RadixSort::Sort(const float* input2, udword nb, bool unused)
   for (udword i = 128; i < 256; i++) NbNegativeValues += h3[i];
 
   for (udword j = 0; j < 4; j++) {
-    udword* CurCount = &mHistogram[j << 8];
+    udword* CurCount = J_(&mHistogram[j << 8]);
     if (j != 3) {
       ubyte* InputBytes = (ubyte*)input + j;
       if (mHistogram[(j << 8) + *InputBytes] != nb) {
@@ -48,7 +49,7 @@ RadixSort& RadixSort::Sort(const float* input2, udword nb, bool unused)
         SwapRanks();
       }
     } else {
-      ubyte UniqueVal = *((ubyte*)input + 3);
+      ubyte UniqueVal = J_(*((ubyte*)input + 3));
       if (mHistogram[(j << 8) + UniqueVal] != nb) {
         mOffset[0] = NbNegativeValues;
         udword k, i;
@@ -58,7 +59,7 @@ RadixSort& RadixSort::Sort(const float* input2, udword nb, bool unused)
         for (i = 128; i < 256; i++) mOffset[i] += CurCount[i];
         for (k = 0; k < nb; k++) {
           udword Radix = ((ubyte*)input)[mIndices.p[k] * 4 + 3];
-          udword* o = &mOffset[Radix];
+          udword* o = &mOffset[J_(Radix)];
           if (Radix < 128) { udword v = *o; *o = v + 1; mIndices2.p[v] = mIndices.p[k]; }
           else { --*o; mIndices2.p[*o] = mIndices.p[k]; }
         }

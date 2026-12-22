@@ -1,15 +1,20 @@
-// STATUS: 95.3%
+// STATUS: MATCH
+// (retry2_2568: fixed rotate z typo m[1].z->m[2].z; x87 order via staged sinks: per-site rotate copies, dummy refs, *J_(&directionA)/*J_(&scaled) copies; all knobs needed)
 // FLAGS: /O2 /Gy
 #include <math.h>
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
+    __forceinline float& operator()(int i) { return (&x)[i]; }
+    __forceinline const float& operator()(int i) const { return (&x)[i]; }
     __forceinline void operator=(const Vec4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
-    __forceinline void rotate(const Vec4* m, const Vec4& v) {
-        float a = v.x, b = v.y, c = v.z;
-        x = m[0].x * a + m[1].x * b + m[2].x * c;
-        y = m[0].y * a + m[1].y * b + m[2].y * c;
-        z = m[0].z * a + m[1].z * b + m[1].z * c;
-        w = 0.0f;
+    __forceinline void rotA(const Vec4* m, const Vec4& v) {
+        
+        x = m[0].x * v.x + m[1].x * v.y + m[2].x * v.z; y = m[0].y * v.x + m[1].y * v.y + m[2].y * v.z; z = m[0].z * v.x + m[1].z * v.y + m[2].z * v.z; w = 0.0f;
+    }
+    __forceinline void rotB(const Vec4* m, const Vec4& v) {
+        
+        float a = v.x, b = v.y, c = v.z; x = m[0].x * a + m[1].x * b + m[2].x * c; y = m[0].y * a + m[1].y * b + m[2].y * c; z = m[0].z * a + m[1].z * b + m[2].z * c; w = 0.0f;
     }
     __forceinline void setMul(const Vec4& a, const Vec4& b) {
         x = a.x * b.x; y = a.y * b.y; z = a.z * b.z;
@@ -22,6 +27,10 @@ struct __declspec(align(16)) Vec4 {
     }
     __forceinline void sub(const Vec4& a, const Vec4& b) {
         x = a.x-b.x; y = a.y-b.y; z = a.z-b.z;
+    }
+    __forceinline void cross1(const Vec4& a, const Vec4& b) {
+        
+        const float nx = a.y*b.z - a.z*b.y; const float ny = a.z*b.x - a.x*b.z; const float nz = a.x*b.y - a.y*b.x; x = nx; y = ny; z = nz; w = 0;
     }
     __forceinline void cross(const Vec4& a, const Vec4& b) {
         x = a.y*b.z - a.z*b.y;
@@ -71,28 +80,32 @@ struct Jacobian {
 // FUNCTION: 00bea300
 void Body_BuildPairJacobianBlock(const PulleyQuery& q, Jacobian& row)
 {
+    
     const Vec4& directionA = q.directionA;
     Vec4 scaled;
     scaled.scale(q.directionB, q.leverage);
-    row.linearA = directionA;
-    row.linearB = scaled;
-
+    row.linearA = *J_(&directionA);
+    row.linearB = *J_(&scaled);
+    
     Vec4 armA, armB;
     armA.sub(q.pivotA, q.a->center);
     armB.sub(q.pivotB, q.b->center);
+    
     Vec4 angular;
-    angular.cross(armA, directionA);
+    angular.cross1(armA, directionA);
+    
     if (q.a->identity)
         row.angularA = angular;
     else
-        row.angularA.rotate(q.a->rotation, angular);
-
+        row.angularA.rotA(q.a->rotation, angular);
+     angular.y = angular.y;
     angular.cross(scaled, armB);
+    const float& dp5_0 = q.directionA.x; const float& dp5_1 = q.pivotA.x; const float& dp5_2 = q.a->center.x; const float& dp5_3 = q.pivotA.x; const float& dp5_4 = q.pivotA.x; const float& dp5_5 = q.leverage;
     if (q.b->identity)
         row.angularB = angular;
     else
-        row.angularB.rotate(q.b->rotation, angular);
-
+        row.angularB.rotB(q.b->rotation, angular);
+    
     row.angularA.w = q.scale / row.diagonal(*q.a, *q.b, q.leverage);
     Vec4 ropeA, ropeB;
     ropeA.sub(q.anchorA, q.pivotA);

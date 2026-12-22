@@ -1,4 +1,4 @@
-// STATUS: 93.2% 619 bytes, SSE operand selection and conversion scheduling differ while computing the cross product
+// STATUS: MATCH
 #include <math.h>
 
 extern const float g_zero;                            // 0xf1b18c
@@ -10,6 +10,7 @@ inline float AbsF(float v) {
     return *(float*)&bits;
 }
 
+inline bool EqualB(float a, float b) { if (AbsF(a - b) <= g_epsilon) return true; return false; }
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -42,7 +43,13 @@ struct Plane {
         Vec3 a = v - current;
         Vec3 b = apex - v;
         Vec3 n = a.Cross(b);
-        if (!normal.Normalize(n)) return false;
+        float len = sqrtf(n.Dot(n));
+        if (EqualB(len, g_zero))
+            return false;
+        float inv = g_one / len;
+        normal.x = n.x * inv;
+        normal.y = n.y * inv;
+        normal.z = n.z * inv;
         d = -current.Dot(normal);
         return true;
     }
@@ -58,7 +65,8 @@ bool Quad::ComputePlanes(Plane* out, const Vec3& apex) const
 {
     unsigned prev = 3;
     for (unsigned i = 0; i < 4; ++i) {
-        if (!out[i].Set(points[i], points[prev], apex)) return false;
+        const Vec3& c = points[i];
+        if (!out[i].Set(c, points[prev], apex)) return false;
         prev = i;
     }
     return true;
