@@ -3051,3 +3051,9 @@ For the siblings (untested there) start from matched/006d1920_PixelStorm_TriTube
 - Pointer used straight from the handle copy's stack slot, ours makes an extra `mov [slot2],eax` -> entry volatile, object read back non-volatile: `return (T*)*(void**)&e.obj;`. Useless alone (51%), right together with removing a forced `const int& idx = i`.
 - Counter in memory sharing an earlier loop's slot -> one nested `if (A && (B || C)) {...}` instead of `if (!A || ...) continue;`.
 - `DIFF ... 100.0%` with identical instructions -> one jump byte differs. Jump lands on or past `setne al; test al,al`, or loop padding is missing -> an inlined bool operator inside the loop: spell out the string `operator!=` (`if (a == 0) { if (b == 0) return false; return true; } if (b == 0) return true; return wcscmp(a, b) != 0;`), both pointers in locals first.
+
+## LESSONS: LONG FUNCTIONS AND ZERO REGISTERS (Dec 22; 006501c0 DyconetConnection::UpdateMigration, still 52.6%; a draft has 10 differing instructions instead of 94)
+- For long functions compare instructions with registers and stack offsets masked: the byte score hides progress until the length is right.
+- Extra `xor reg,reg` inside a loop that uses `1 << n` -> name mask and bit: `unsigned mask = ..., bit = 1u << n; if ((mask & bit) == 0)`. Whether a zero register appears depends on the number of zero uses in the WHOLE function: to diagnose, replace zeros by 77 one group at a time.
+- `mov [slot],reg; mov [slot+4],0` kept although the high half is never read -> an 8-byte union or __int64 time struct bound to a const reference. Time read back from its slot in later stages -> `value = ms` into an unsigned __int64.
+- Log blocks: `log->level >= log->cfg->Level()` with a by-value getter. Response messages derive from a plain base {type, sender, receipt} whose constructor takes `Sender* const&`.
