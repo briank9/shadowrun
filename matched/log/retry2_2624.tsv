@@ -1,0 +1,1 @@
+00adc150	98.1	2400	34	/O2 /Gy /EHsc	unchanged: whole-frame/slot structs, per-site stamps, count/stamp unions, bytes+list+MonitorStream* union (gets orig slot count, split/step slots right) all <=96.1%; orig stamp weights look like inline-asm ticks (not counted as uses)

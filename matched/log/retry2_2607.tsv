@@ -1,0 +1,1 @@
+007cc240	100.0	420	3	default	improved from 96.1%: __restrict on the scheduler and target pointer locals (loads move above the vectors[0] stores) + x/y stored directly as (float)(-1.0 / (float)target->w/h)

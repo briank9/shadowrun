@@ -1,5 +1,6 @@
-// STATUS: 98.7% SSE operand load order differs in out.a.x and out.b.x (sum-of-products order is hash-like; an unused
-// reference declaration in Rotate2 fixed the cross product)
+// STATUS: MATCH
+// SSE2 mulsd operand roles are hash-like: fixed by unused `const float&` dummy declarations (count sweep per position;
+// counts act roughly mod 8) plus m[0]/m[1] pointer leaves for a.x/a.y in Rotate2.
 #include <math.h>
 struct Vec3 {
     float x, y, z;
@@ -33,19 +34,24 @@ struct State { Vec3 a, b; };
 struct Basis {
     Vec3 a, b, c;
     void Rotate(Vec3& out, const Vec3& v) const {
+        const float& d2_0 = v.x; const float& d2_1 = v.x; const float& d2_2 = v.x;
         const Vec3 &t = v, &u = a, &w = b;
         out.x = u.x * t.x + w.x * t.y + c.x * t.z;
         out.y = u.y * t.x + w.y * t.y + c.y * t.z;
         out.z = u.z * t.x + w.z * t.y + c.z * t.z;
     }
     void Rotate2(Vec3& out, const Vec3& v) const {
-        { const Vec3 &t = v, &u = a, &w = b; double x0 = a.x * v.x; double x1 = b.x * v.y; double x2 = c.x * v.z; out.x = (float)(x0 + x1 + x2); }
-        { double y0 = a.y * v.x; double y1 = b.y * v.y; double y2 = c.y * v.z; out.y = (float)(y0 + y1 + y2); }
-        { double z0 = a.z * v.x; double z1 = b.z * v.y; double z2 = c.z * v.z; out.z = (float)(z0 + z1 + z2); }
+        const float* m = &a.x; const float (*mm)[3] = (const float (*)[3])&a.x; const float* p = &v.x; const Vec3* pa = &a; const Vec3* pv = &v; 
+        out.x = m[0] * p[0] + mm[1][0] * p[1] + mm[2][0] * p[2];
+        out.y = m[1] * v.x + b.y * v.y + c.y * v.z;
+        const float& d8_0 = v.x; const float& d8_1 = v.x; const float& d8_2 = v.x; const float& d8_3 = v.x; const float& d8_4 = v.x; const float& d8_5 = v.x;
+        out.z = a.z * v.x + b.z * v.y + c.z * v.z;
     }
     void Orthonormalize() {
+        const float& d4_0 = a.x; const float& d4_1 = a.x; const float& d4_2 = a.x;
         a.Normalize();
         b.SetNormalized(b);
+        const float& d6_0 = b.x;
         c.SetCross(a, b);
     }
 };
@@ -59,6 +65,7 @@ void Physics_IntegrateFrameState(float dt, State& state, void* p, void* q,
     previous.b = state.b;
     previous.a = state.a;
     Integrator_ExpBlend(dt, frame, state, rotation, previous, p, q);
+    const float& d1_0 = state.a.x; const float& d1_1 = state.a.x;
     rotation.Rotate(out.a, state.a);
     rotation.Rotate2(out.b, state.b);
     frame.Orthonormalize();

@@ -1,0 +1,1 @@
+00889d20	98.4	2700	34	default	unchanged: e reused as sqrt result (e = ApproxSqrt(..)) gives the original slot groups {e,sqout} {sqin,sin tmp} but e lands below xmin/ymin instead of between ymin and a; slot order not movable by decl/name/refs/knobs

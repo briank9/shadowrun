@@ -1,4 +1,4 @@
-// STATUS: 96.1% Same size. x87 PixelOffset division stores and texture-coordinate address calculation scheduled differently
+// STATUS: MATCH
 #include <math.h>
 #pragma intrinsic(fabs)
 struct __declspec(align(16)) Vec4 {
@@ -157,9 +157,9 @@ void Layer::BlendSegmentUpdate(Pass* p) {
   if (!s) return;
   Seg* g = s->Check(0);
   if (!g) return;
-  Scheduler* scheduler = g_scheduler;
+  Scheduler* __restrict scheduler = g_scheduler;
   scheduler->Dispatch(this, p->index, 2);
-  Target* target = &scheduler->targets[p->index];
+  Target* __restrict target = &scheduler->targets[p->index];
   Item* it = Alloc(0);
   if (!it) return;
 
@@ -197,10 +197,8 @@ void Layer::BlendSegmentUpdate(Pass* p) {
     g_device->SetView(view);
   }
   Vec4 vectors[2];
-  double dx = -1.0 / (float)target->width;
-  double dy = -1.0 / (float)target->height;
-  vectors[0].x = (float)dx;
-  vectors[0].y = (float)dy;
+  vectors[0].x = (float)(-1.0 / (float)target->width);
+  vectors[0].y = (float)(-1.0 / (float)target->height);
   vectors[1] = scheduler->views[scheduler->current].coordinates;
   const char* offset = fx->GetParameterByName(0, "PixelOffset");
   const char* coordinates = fx->GetParameterByName(0, "TexCoordinates");

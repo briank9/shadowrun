@@ -1,4 +1,5 @@
-// STATUS: 99.0% only the vel.x row (first block after the local/else join) differs: cvtps2pd order + addsd dest (commutative-xmm family; leaf Pads, operand orders, pin/named/volatile/barrier forms, inherited store order all tried). Pinned `i` store `{ int& q = i; q = ...; }` (knobs) fixed the handle-load rows. Second handle uses Resolve2 with a volatile handle re-read (mid order).
+// STATUS: MATCH
+// vel.x SSE2 roles were hash-like: fixed by unused `const float&` dummy declarations (toolkit 28 count sweep: 1 before pos.y, 1 before inherited = ZeroVec, 7 before Transform, 7 before Velocity, 2 before Rand01 r). Pinned `i` store (knobs) fixed the handle-load rows; second handle uses Resolve2 with a volatile handle re-read.
 int Rand_LaggedFibonacci();                 // 0x6e6090
 extern const float g_randScale;             // 0x1942798
 inline float Rand01() { return (float)(Rand_LaggedFibonacci() & 0xffffff) * g_randScale; }
@@ -136,15 +137,19 @@ void HighCapacityEmitterPointList::vf0E(const Frame* f, float t, const Params* p
   Vec3 vel;
   Vec3 pos;
   pos.x = ((pxMax - pxMin) * Rand01() + (center.x + pxMin) + points[i].x) * scale.x;
+  const float& d2_0 = pyMin;
   pos.y = ((pyMax - pyMin) * Rand01() + (center.y + pyMin) + points[i].y) * scale.y;
   pos.z = ((pzMax - pzMin) * Rand01() + (center.z + pzMin) + points[i].z) * scale.z;
 
   Vec3 inherited;
   Vec3& rotated = vel;
+  const float& d5_0 = xMin;
   inherited = ZeroVec();
   if (prm->local) p->pos = pos;
   else {
+    const float& d7_0 = xMin; const float& d7_1 = xMin; const float& d7_2 = xMin; const float& d7_3 = xMin; const float& d7_4 = xMin; const float& d7_5 = xMin; const float& d7_6 = xMin;
     f->Transform(&p->pos, pos, rotated);
+    const float& d8_0 = xMin; const float& d8_1 = xMin; const float& d8_2 = xMin; const float& d8_3 = xMin; const float& d8_4 = xMin; const float& d8_5 = xMin; const float& d8_6 = xMin;
     Vec3 v = parent->Velocity();
     inherited.x = prm->inherit * v.x;
     inherited.y = prm->inherit * v.y;
@@ -155,6 +160,7 @@ void HighCapacityEmitterPointList::vf0E(const Frame* f, float t, const Params* p
   vel.z = (zMax - zMin) * Rand01() + (inherited.z + zMin);
   p->time = t;
   p->age = 0;
+  const float& d14_0 = xMin; const float& d14_1 = xMin;
   float r = Rand01();
   float life = (prm->lifeMax - prm->lifeMin) * r + prm->lifeMin;
   out[1] = 1.0f / life;
