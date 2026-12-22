@@ -1,4 +1,4 @@
-// STATUS: 99.3% only t1.x = t1.x*invMassB.x loads operands in the other order (fld [esi+30] first); immune to source operand order
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 
@@ -52,6 +52,9 @@ struct Jac {
 
 __forceinline hkReal Jac::getInvMass(const Body& b, const Body& a) const
 {
+    // no-code knob: 5 unused refs flip the t1.x fmul operand order (lesson 39)
+    const hkReal& d0 = m_angular[1].x; const hkReal& d1 = b.m_invMasses.x; const hkReal& d2 = m_angular[1].y;
+    const hkReal& d3 = a.m_invMasses.x; const hkReal& d4 = a.m_invMasses.x;
     hkVector4 t0; t0.setMul4(m_angular[0], m_angular[0]);
     hkVector4 t1; t1.setMul4(m_angular[1], m_angular[1]);
     t0.mul4(a.m_invMasses);

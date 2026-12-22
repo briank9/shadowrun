@@ -1,0 +1,1 @@
+004e3620	100.0	1500	13	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.1%: MATCH with `nb += size; ReadFile(file, J_(nb), ...)` (the dst add written back into the new-buffer variable; J_ on that variable sets the len/nb colors); ~1900 sink variants of joins, decl order, stmt order, noalias, no-code uses and volatile file did nothing

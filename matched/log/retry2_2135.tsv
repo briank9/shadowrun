@@ -1,0 +1,1 @@
+00af4c80	99.7	900	22	/O2 /Gy	unchanged: end-timer lo packs with the shape spill (0x1c) instead of the dt/ta x87 temps (0x18); union {lo1,lo2} by ref gets its own slot 0x14 (99.3), dt/ta union members put dt in memory and change x87 code (37-92%), dummy const float& refs (0 effect), shape/dt statement positions and forms (216), function-scope lo2 forms (60) no gain

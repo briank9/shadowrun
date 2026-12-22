@@ -1,0 +1,1 @@
+00ac7680	100.0	600	12	/O2 /Gy	improved from 99.7%: function-scope union { hkReal st; unsigned lo1; unsigned lo2; } passed by ref to both timer marks (st = hkStepInfo start temp) puts end-timer lo in 0x18; then 6 unused const float& refs before setMul4r + s.m_real form fix setMul4 x87 order (8 of 147 random variants matched)

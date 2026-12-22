@@ -1,0 +1,1 @@
+00be0360	100.0	90	5	/O2 /Gy	improved from 38.7%: MATCH with one no-code self-assign `c.y = c.y;` after body A setCross (random sink of dummy refs/self-assigns/leaf joins, 4 of 160 matched; minimised by hand)
