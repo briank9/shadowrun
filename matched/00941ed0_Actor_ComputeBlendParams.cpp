@@ -1,4 +1,4 @@
-// STATUS: 99.6% slots fixed: struct L {hit,origin} (origin by placement new), struct MS {mode,scale}; else branch through inline DotTo helper. Still: Normalize loads x->xmm4,y->xmm3 (orig x->xmm3,y->xmm4). Locals operator- gives right regs but loads y first. Tried: ~40 Normalize forms, operator- forms, volatile/barrier, knobs x3, flags.
+// STATUS: 99.6% slots fixed: struct L {hit,origin} (origin by placement new), struct MS {mode,scale}; else branch through inline DotTo helper. Normalize via Len() with m[0] leaf + dead vy: all xmm roles now right (4 insns differ, was 6). Still: Normalize loads y ([esp+28]->xmm4) before x ([esp+24]->xmm3); orig loads x first. Tried: ~40 Normalize forms, operator- forms, volatile/barrier, knobs x3, flags; dummy const float& count sweeps (point 28) at 16+ positions x leaf forms (~17k variants), barriers/named locals, Normalize call forms: wall at this load order.
 #include <math.h>
 struct PTag {};
 inline void* operator new(size_t, PTag, void* p) { return p; }
@@ -11,9 +11,12 @@ struct Vec3 {
   Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
   Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
   __forceinline float Dot(const Vec3& v) const { return y * v.y + x * v.x + z * v.z; }
+  float Len() { float* m = &x; Vec3& r = *this; return sqrtf(m[0] * m[0] + y * y + z * z); }
   void Normalize() {
-    float inv = 1.0f / sqrtf(x * x + y * y + z * z);
-    x *= inv; y *= inv; z *= inv;
+    float* m = &x; Vec3& r = *this;
+    float inv = 1.0f / Len();
+    float vy = y;
+    m[0] = inv * m[0]; y *= inv; z *= inv;
   }
   static const Vec3& Zero();                          // 0x4a8ec0
   static const Vec3& Epsilon();                       // 0x4a8f00

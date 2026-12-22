@@ -1,0 +1,1 @@
+00647900	100.0	420	4	default	improved from 98.9%: mode (0x78) and c (0x10) as one-int member structs with ctor init lists fix the preheader store order (sink 132 variants)

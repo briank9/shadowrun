@@ -1,4 +1,4 @@
-// STATUS: 99.6% Havok add4/sub4 for the tolerance (out.m_max.add4(r), out.m_min.sub4(r)); only the x lane of extMax add loads m_extrusion first
+// STATUS: MATCH
 // FUNCTION: 0x00a53d60
 // FLAGS: /O2 /Gy
 
@@ -25,8 +25,9 @@ __declspec(align(16)) struct hkVector4 {
         z = a.z + b.z;
         w = a.w + b.w;
     }
-    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
-    __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
+    __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
+    __forceinline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }
+    __forceinline void setAll(float a) { x = a; y = a; z = a; w = a; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {
         x = a.x - b.x;
         y = a.y - b.y;
@@ -58,7 +59,7 @@ struct hkTriangleShape {
 
 void hkTriangleShape::getAabb(const hkTransform& localToWorld, float tolerance, hkAabb& out) {
     float rad = m_radius + tolerance;
-    hkVector4 r = { rad, rad, rad, rad };
+    hkVector4 r; r.setAll(rad);
 
     hkVector4 vA, vB, vC;
     vA.setTransformedPos(localToWorld, m_vertexA);
@@ -73,6 +74,7 @@ void hkTriangleShape::getAabb(const hkTransform& localToWorld, float tolerance, 
     hkVector4 extMin, extMax;
     extMin.setAdd4(m_extrusion, out.m_min);
     out.m_min.setMin4(out.m_min, extMin);
+    extMin.w = extMin.w; // no-code self-assign: fixes x87 fadd operand order of extMax.x
     extMax.setAdd4(out.m_max, m_extrusion);
     out.m_max.setMax4(out.m_max, extMax);
 
