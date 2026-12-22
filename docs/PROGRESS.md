@@ -72,8 +72,8 @@ _As of 2026-12-22 03:30 UTC (updated with every claim, renew and batch commit; a
 | Steve | 12: hard_001, hard_002, hard_003, hard_008, retry2_1926, retry2_1944, retry2_1950, retry2_1976, retry2_1979, retry2_1980, retry2_1981, retry2_1983 | 153 |
 | BumJamas2 | - | 25 |
 | FiveDollarBagel | - | 25 |
+| briank9 | 12: hard_020, hard_022, hard_076, hard_078, hard_090, hard_182, hard_374, hard_498, retry2_3063, retry2_3075, retry2_3083, retry2_3084 | 1 |
 | briank10 | 3: retry2_950, retry2_951, retry2_952 | 0 |
-| briank9 | 2: hard_078, hard_498 | 1 |
 
 ## Latest matches
 
