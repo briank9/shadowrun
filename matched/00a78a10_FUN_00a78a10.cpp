@@ -1,4 +1,4 @@
-// STATUS: 98.4% verbatim Havok transformPoints (twin 00a7a100 MATCHES with identical body); 2 x87 operand roles in the 2nd point row (fld st(2); fmul [m] vs fld [m]; fmul st,st(3)); join/pin knobs no gain
+// STATUS: MATCH (stock Havok transformPoints; the body sits in a __forceinline helper called by the exported function: the extra inline level gives the x87 operand roles of the first loop)
 // FLAGS: /O2 /Gy
 // Havok (x87 build): capsule-triangle closest points: transform the capsule end points and the triangle
 // vertices into world space (hkVector4Util::transformPoints, inlined), then hkCollideCapsuleUtils::capsuleTriangle.
@@ -92,11 +92,11 @@ struct hkVector4Util {
   static void rotatePoints(const hkMatrix3& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
   static void rotateInversePoints(const hkRotation& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
 };
-struct hkShape { char pad_0[0x10]; float m_radius; char pad_14[0xc]; };
-struct hkCapsuleShape : hkShape { hkVector4 m_vertices[2]; };
-struct hkTriangleShape : hkShape { hkVector4 m_vertices[3]; };
-struct hkCdBody { const hkShape* m_shape; int m_shapeKey; const hkTransform* m_motion; };
-struct hkCollisionInput { int pad_0; float m_tolerance; };
+struct hkShape { char pad_0[0x10]; float m_radius; char pad_14[0xc]; hkReal getRadius() const { return m_radius; } };
+struct hkCapsuleShape : hkShape { hkVector4 m_vertices[2]; const hkVector4* getVertices() const { return m_vertices; } const hkVector4& getVertex(int i) const { return m_vertices[i]; } };
+struct hkTriangleShape : hkShape { hkVector4 m_vertices[3]; const hkVector4* getVertices() const { return m_vertices; } const hkVector4& getVertex(int i) const { return m_vertices[i]; } };
+struct hkCdBody { const hkShape* m_shape; int m_shapeKey; const hkTransform* m_motion; const hkShape* getShape() const { return m_shape; } const hkTransform& getTransform() const { return *m_motion; } };
+struct hkCollisionInput { int pad_0; float m_tolerance; hkReal getTolerance() const { return m_tolerance; } };
 struct Cache;
 struct hkContactPoint;
 struct Features;
@@ -104,9 +104,8 @@ struct Features;
 void capsuleTriangle(const hkVector4* capsPts, float capsRad, const hkVector4* triVerts, float triRad,
                      const Cache& cache, float tolerance, hkContactPoint* points, Features* out);
 
-// FUNCTION: 00a78a10 ?CapsuleTriangle_GetClosestPoints@@YAXABUhkCdBody@@0ABUhkCollisionInput@@ABUCache@@PAUhkContactPoint@@PAUFeatures@@@Z
-void CapsuleTriangle_GetClosestPoints(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input,
-                                      const Cache& cache, hkContactPoint* points, Features* out)
+static __forceinline void capsTriManifold(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input,
+                                          const Cache& cache, hkContactPoint* points, Features* out)
 {
   const hkCapsuleShape* capsA = static_cast<const hkCapsuleShape*>(bodyA.m_shape);
   const hkTriangleShape* triB = static_cast<const hkTriangleShape*>(bodyB.m_shape);
@@ -117,4 +116,11 @@ void CapsuleTriangle_GetClosestPoints(const hkCdBody& bodyA, const hkCdBody& bod
   transformPoints(*bodyB.m_motion, triB->m_vertices, 3, triVertices);
 
   capsuleTriangle(endPoints, capsA->m_radius, triVertices, triB->m_radius, cache, input.m_tolerance, points, out);
+}
+
+// FUNCTION: 00a78a10 ?CapsuleTriangle_GetClosestPoints@@YAXABUhkCdBody@@0ABUhkCollisionInput@@ABUCache@@PAUhkContactPoint@@PAUFeatures@@@Z
+void CapsuleTriangle_GetClosestPoints(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input,
+                                      const Cache& cache, hkContactPoint* points, Features* out)
+{
+  capsTriManifold(bodyA, bodyB, input, cache, points, out);
 }

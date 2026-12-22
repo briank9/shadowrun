@@ -1,8 +1,9 @@
-// STATUS: 53.3% Navigation state machine and obstacle detour, stack slots and iterator register allocation differ, 3225 vs 3221 bytes
+// STATUS: MATCH
 // Advance a navigation request. A clear path is followed until an obstacle
 // calls for a second search or progress has stopped.
 struct Angles {
     float pitch,yaw,radius;
+    Angles() {}
     void FromPair(const struct Vec3&, const Vec3&);       // 005ea290
     Angles& operator=(const Angles& b) {
         pitch=b.pitch; yaw=b.yaw; radius=b.radius; return *this;
@@ -41,7 +42,7 @@ struct Nodes {
     int alloc;
     Node* first;
     unsigned Count() const;                               // 005d3e90
-    Node& operator[](unsigned i) { return first[i]; }
+    Node& operator[](unsigned i) { Node* p = first; p += i; return *p; }
 };
 struct Row {
     char pad[0x20];
@@ -62,11 +63,11 @@ struct Grid {
         return blocks[row->pages[p.page]].rows[p.row].tiles[p.column].value != 0;
     }
 };
-struct World { char pad[0x3c0]; Grid** grids; };
+struct GridHolder { Grid* grid; Grid* Get() const { return grid; } };
+struct World { char pad[0x3c0]; GridHolder* grids; };
 extern World* g_world;
-__forceinline Grid* GetGrid() { return *g_world->grids; }
 
-struct Color { unsigned id; void Set(int); };
+struct Color { unsigned id; Color(int); };                // 004e8df0
 struct PositionInfo {
     virtual ~PositionInfo();                              // 005e6e10
     void* data;
@@ -79,6 +80,13 @@ struct PositionInfo {
     PositionInfo& operator=(const PositionInfo&);         // 005e7470
     bool Overlaps(const PositionInfo&) const;             // 005e7230
 };
+inline PositionInfo::PositionInfo(const Vec3& p,float r,int k,const Color&) : color(0xff) {
+    pos = p;
+    kind = k;
+    data = 0;
+    flags = 0;
+    radius = r;
+}
 struct Positions {
     int alloc;
     PositionInfo* first;
@@ -126,6 +134,9 @@ struct Path {
     void Prepare();
     void Submit(const Request&);
     __forceinline Nodes& GetNodes() { Prepare(); return nodes; }
+    __forceinline unsigned NodeCount() { Prepare(); return nodes.Count(); }
+    __forceinline Node& NodeAt(unsigned i) { Prepare(); return nodes.first[i]; }
+    __forceinline Node& LastNode() { Prepare(); return nodes[NodeCount()-1]; }
 };
 struct Body {
     char pad[0x14c];
@@ -157,8 +168,9 @@ struct Actor {
     char pad1cd[0x1d8-0x1cd];
     Body* body;
     float Elapsed();
+    __forceinline Body* GetBody() { return body; }
     Navigator* GetNavigator();
-    __forceinline bool ShouldTime() { return busy <= 0 && !body->paused && CanMove(); }
+    __forceinline bool ShouldTime() { return busy <= 0 && !GetBody()->paused && CanMove(); }
 };
 #undef V16
 #undef V4
@@ -186,9 +198,8 @@ bool Navigator::FUN_005f1b70(const Vec3& point,int,Positions* obstacles,bool& re
 {
     Position here;
     Vec3 pos(point);
-    pos.y -= actor->body->height;
-    Body* body = actor->body;
-    GetGrid()->Claim(pos,body->type,here,1,1);
+    pos.y -= actor->GetBody()->height;
+    g_world->grids->Get()->Claim(pos,actor->GetBody()->type,here,1,1);
     if (here == g_invalid) {
         normal->result = 4;
         return false;
@@ -213,7 +224,7 @@ bool Navigator::FUN_005f1b70(const Vec3& point,int,Positions* obstacles,bool& re
             }
         } else if (planner->state == 2) {
             state = 0;
-            if (GetGrid()->Occupied(here)) retry = true;
+            if (g_world->grids->Get()->Occupied(here)) retry = true;
             normal->result = 5;
             return false;
         }
@@ -238,7 +249,7 @@ bool Navigator::FUN_005f1b70(const Vec3& point,int,Positions* obstacles,bool& re
             state = 5;
         } else if (normal->state == 3) {
             state = 0;
-            if (GetGrid()->Occupied(here)) retry = true;
+            if (g_world->grids->Get()->Occupied(here)) retry = true;
             return false;
         }
         return true;
@@ -258,8 +269,8 @@ bool Navigator::FUN_005f1b70(const Vec3& point,int,Positions* obstacles,bool& re
     Path* path = state == 6 ? special : normal;
     if (!path->TryLock()) return true;
     if (actor->ShouldTime()) elapsed += actor->Elapsed();
-    locked = actor->body->locked;
-    unsigned count = path->GetNodes().Count();
+    locked = actor->GetBody()->locked;
+    unsigned count = path->NodeCount();
     if (current < count) {
         float dist = 0.0f;
         current = Calc_PairDeltaVector(here,obstacles,dist);
@@ -268,16 +279,21 @@ bool Navigator::FUN_005f1b70(const Vec3& point,int,Positions* obstacles,bool& re
         } else {
             Position node(path->GetNodes()[current]);
             if (node.group != -1) {
-                Vec3 dest(node.pos), from(pos);
+                Vec3 dest,from;
+                dest.x = node.pos.x;
+                dest.z = node.pos.z;
+                from.x = pos.x;
+                from.z = pos.z;
                 allowVertical = locked;
-                dest.y /= 5.0f;
-                from.y /= 5.0f;
-                if (GetGrid()->Index(node)==0xff1) allowVertical = true;
+                Grid* grid = g_world->grids->Get();
+                dest.y = node.pos.y/5.0f;
+                from.y = pos.y/5.0f;
+                if (grid->Index(node)==0xff1) allowVertical = true;
                 if (!locked) { dest.y = 0.0f; from.y = 0.0f; }
                 Angles angles;
                 angles.FromPair(from,dest);
                 direction = angles;
-                if (!detour && state == 5 && current > 1 && !actor->body->blocked) {
+                if (!detour && state == 5 && current > 1 && !actor->GetBody()->blocked) {
                     Angles look;
                     look = angles;
                     look.radius = 1.5f;
@@ -286,62 +302,61 @@ bool Navigator::FUN_005f1b70(const Vec3& point,int,Positions* obstacles,bool& re
                     ahead.x = pos.x + delta.x;
                     ahead.y = pos.y + delta.y;
                     ahead.z = pos.z + delta.z;
-                    Color c;
-                    c.Set(0xfe);
+                    Color c(0xfe);
                     PositionInfo probe(ahead,0.4f,0,c);
-                    Position last((path->GetNodes().first + path->GetNodes().Count())[-1]);
-                    Vec3 finish(last.pos.x,last.pos.y + actor->body->height,last.pos.z);
-                    Color c2;
-                    c2.Set(0xfe);
+                    Position last(path->LastNode());
+                    Vec3 finish(last.pos);
+                    finish.y += actor->GetBody()->height;
+                    Color c2(0xfe);
                     PositionInfo goal(finish,0.4f,0,c2);
-                    Color c3;
-                    c3.Set(0xfe);
+                    Color c3(0xfe);
                     float x = MaxPoint().x;
                     float y = MaxPoint().y + 1.0f;
                     Vec3 invalid(x,y,MaxPoint().z);
                     PositionInfo obstruction(invalid,0.4f,100,c3);
                     if (obstacles && obstacles->Count() > 0) {
-                        // Spill the three iterator fields but walk with a separate cursor.
+                        // The iterator fields are stored, the walk uses a separate cursor.
                         Iterator it;
                         PositionInfo* stop = obstacles->last;
                         PositionInfo* cursor = obstacles->first;
                         it.container = obstacles;
                         it.p = cursor;
                         it.end = stop;
-                        for (; cursor != stop; ++cursor) {
-                            if (!cursor->Overlaps(probe) || cursor->kind < 6) continue;
-                            it.p = cursor;
-                            obstruction = *cursor;
-                            if (actor->GetNavigator()->ReadFlags().Blocked()) break;
-                            if (actor->GetFlags().Blocked() && FindNearest(false)) {
-                                normal->Unlock();
+                        while (cursor != stop) {
+                            if (cursor->Overlaps(probe) && cursor->kind >= 6) {
+                                it.p = cursor;
+                                obstruction = *cursor;
+                                if (actor->GetNavigator()->ReadFlags().Blocked()) break;
+                                if (actor->GetFlags().Blocked() && FindNearest(false)) {
+                                    normal->Unlock();
+                                    return true;
+                                }
+                                Position target(last);
+                                for (unsigned i = current+1; i < path->GetNodes().Count(); ++i) {
+                                    if (path->GetNodes().first[i].flags.Differs(g_clear)) break;
+                                    if (!goal.Overlaps(obstruction)) {
+                                        target = path->NodeAt(i);
+                                        break;
+                                    }
+                                }
+                                path->Unlock();
+                                Request request;
+                                if (NextRandom() % 2 == 0)
+                                    request.Begin(here,target,end,flags,actor->GetListener(),obstacles,false,true,1000,9999.0f);
+                                else
+                                    request.Begin(here,target,end,flags,actor->GetListener(),obstacles,false,false,250,9999.0f);
+                                request.detour = true;
+                                request.origin = here;
+                                special->Submit(request);
+                                detour = true;
+                                state = 4;
                                 return true;
                             }
-                            Position target(last);
-                            for (unsigned i = current+1; i < path->GetNodes().Count(); ++i) {
-                                if (path->GetNodes().first[i].flags.Differs(g_clear)) break;
-                                if (!goal.Overlaps(obstruction)) {
-                                    target = path->GetNodes()[i];
-                                    break;
-                                }
-                            }
-                            path->Unlock();
-                            Request request;
-                            if (NextRandom() % 2 == 0)
-                                request.Begin(here,target,end,flags,actor->GetListener(),obstacles,false,true,1000,9999.0f);
-                            else
-                                request.Begin(here,target,end,flags,actor->GetListener(),obstacles,false,false,250,9999.0f);
-                            request.detour = true;
-                            request.origin = here;
-                            special->Submit(request);
-                            detour = true;
-                            state = 4;
-                            return true;
+                            if (++cursor == stop) it.p = cursor;
                         }
-                        it.p = cursor;
                     }
                 }
-                if (dist + 0.3 < best) {
+                if (dist + 0.3f < best) {
                     if (best < 9999.0f) retry = false;
                     best = dist;
                     elapsed = 0.0f;
@@ -355,9 +370,9 @@ bool Navigator::FUN_005f1b70(const Vec3& point,int,Positions* obstacles,bool& re
                         normal->result = 6;
                         return false;
                     }
-                    if (ReadFlags().Match(g_clear) && !actor->body->airborne &&
+                    if (ReadFlags().Match(g_clear) && !actor->GetBody()->airborne &&
                         path->GetNodes()[current].group == here.group) {
-                        Row* row = GetGrid()->Lookup(here.group,here.type);
+                        Row* row = g_world->grids->grid->Lookup(here.group,here.type);
                         if (!row->CanReach(here,path->GetNodes()[current],0))
                             elapsed += actor->Elapsed();
                     }

@@ -8,7 +8,7 @@ struct Vec3 {
 };
 
 inline Vec3 operator/(const Vec3& v, float d) { float f = 1.0 / d; return Vec3(f * v.x, f * v.y, f * v.z); }
-struct Entry {
+struct ActiveNodeEntry {
     Vec3 GetPos();         // 0x5a3200
 };
 
@@ -20,11 +20,12 @@ struct CacheIter {
     int pos;
     CacheIter(Cache* c) : cache(c), pos(0) {}
     void Reset();          // 0x480c70
-    Entry* Next();         // 0x480de0
+    ActiveNodeEntry* Next();         // 0x480de0
     void Release();        // 0x480d20
 };
 
-inline const Vec3& Zero() { static Vec3 v(1.0f, 1.0f, 1.0f); return v; }
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
+inline const Vec3& Zero() { static Vec3 v(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c); return v; }
 
 struct Pool {
     char pad_0[0x8c];
@@ -39,7 +40,7 @@ Vec3 Pool::Average() {
     if (n == 0) return sum;
     __declspec(align(8)) CacheIter it(&cache);
     it.Reset();
-    for (Entry* e = it.Next(); e != 0; e = it.Next()) {
+    for (ActiveNodeEntry* e = it.Next(); e != 0; e = it.Next()) {
         it.Release();
         sum += e->GetPos();
     }

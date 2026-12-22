@@ -1,20 +1,32 @@
-// STATUS: 38.1% advance calls reuse zero or push immediate instead of separately clearing EAX and ECX
-typedef unsigned __int64 Sequence;
+// STATUS: MATCH
+typedef unsigned __int64 u64;
+// 32-bit sequence number stored in 64 bits (bit 63 = "not set").
+struct Number {
+    u64 value;
+    Number() {}
+    Number(u64 v) : value(v) {}
+    unsigned Low() const { return (unsigned)value; }
+    Number operator+(__int64 n) const { Number r; r.value = (value + n) & 0xffffffff; return r; }
+    Number operator-(__int64 n) const { return *this + -n; }
+    bool operator>(const Number& o) const { return Low() > o.Low(); }
+    bool operator<=(const Number& o) const { return Low() <= o.Low(); }
+};
 struct Buffer {
-    Sequence end, begin;
-    void Advance(Sequence);
-    void SetRangeResize(Sequence, unsigned);
+    Number end, begin;
+    void Advance(Number limit);
+    void SetRangeResize(Number value, unsigned count);
 };
 
 // FUNCTION: 0066d110
-void Buffer::SetRangeResize(Sequence value, volatile unsigned count) {
-    Sequence next = unsigned(value) - count;
-    if (unsigned(next) > unsigned(begin)) {
-        if (unsigned(next) <= unsigned(end)) {
-            Advance(unsigned(next) - 1);
+void Buffer::SetRangeResize(Number value, unsigned count)
+{
+    Number next = value - (__int64)count;
+    if (next > begin) {
+        if (next <= end) {
+            Advance(next - (__int64)1);
         } else {
-            if (unsigned(end) > unsigned(begin))
-                Advance(unsigned(end) - 1);
+            if (end > begin)
+                Advance(end - (__int64)1);
             begin = next;
         }
     }

@@ -1,4 +1,4 @@
-// STATUS: 99.4% verbatim Havok transformPoints (vu_hdr2 shapes); one x87 operand role in a transform row (fld st(1); fmul [m] vs ours fld [m]; fmul st,st(2))
+// STATUS: MATCH (verbatim Havok transformPoints; distance read as m_separatingNormal(3), no getDistance() accessor: its extra inline level flips an x87 operand role in the first transform loop)
 // FLAGS: /O2 /Gy
 // Havok (x87 build): capsule-triangle getClosestPoint: transform the capsule end points and the triangle vertices
 // into world space (hkVector4Util::transformPoints, inlined), hkCollideCapsuleUtilCapsVsTri (0xafb2e0), then pick
@@ -101,7 +101,6 @@ struct hkCollisionInput { int pad_0; float m_tolerance; };
 struct hkContactPoint {
   hkVector4 m_position;
   hkVector4 m_separatingNormal;
-  float getDistance() const { return m_separatingNormal(3); }
 };
 struct Cache;
 
@@ -125,13 +124,13 @@ int CapsuleTriangle_GetClosestPoint(const hkCdBody& bodyA, const hkCdBody& bodyB
   hkCollideCapsuleUtilCapsVsTri(endPoints, capsA->m_radius, triVertices, triB->m_radius, cache, input.m_tolerance, 0,
                                 points);
 
-  if (points[0].getDistance() < points[1].getDistance()) {
-    if (points[0].getDistance() < input.m_tolerance) {
+  if (points[0].m_separatingNormal(3) < points[1].m_separatingNormal(3)) {
+    if (points[0].m_separatingNormal(3) < input.m_tolerance) {
       cpoint = points[0];
       return 1;
     }
   } else {
-    if (points[1].getDistance() < input.m_tolerance) {
+    if (points[1].m_separatingNormal(3) < input.m_tolerance) {
       cpoint = points[1];
       return 1;
     }

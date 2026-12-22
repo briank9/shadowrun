@@ -1,61 +1,119 @@
-// STATUS: 21.4% twin of 00a7a390 (capsule-triangle getClosestPoint); prologue fldz not hoisted, loop not entered via jmp/fxch; x87 loop loads each column entry first (fld c; fld v; fld st0; fmulp) where the original does fld v; fld st0; fmul [c]
-// FLAGS: /O2 /Gy
-// Havok (x87 build): capsule-triangle getClosestPoint: transform the capsule end points and the triangle vertices
-// into world space (hkVector4Util::transformPoints, inlined), hkCollideCapsuleUtilCapsVsTri (0xafb2e0), then pick
-// the closer of the two contact points if it is inside the tolerance.
-struct hkQuadReal { float v[4]; };
-struct __declspec(align(16)) hkVector4 {
-  hkQuadReal q;
-  hkVector4() {}
-  hkVector4(const hkVector4& o) { q = o.q; }
-  void operator=(const hkVector4& o) { q.v[0] = o.q.v[0]; q.v[1] = o.q.v[1]; q.v[2] = o.q.v[2]; q.v[3] = o.q.v[3]; }
-  float& operator()(int i) { return q.v[i]; }
-  const float& operator()(int i) const { return q.v[i]; }
+// STATUS: MATCH (body in nested __forceinline helpers: transforms + capsVsTri call shared by the agent functions, closest point choice, exported wrapper; the inline depth sets the x87 operand roles and hoists fldz)
+// FLAGS: /O2 /Gy /GS-
+typedef float hkReal;
+struct hkMatrix3;
+struct hkTransform;
+__declspec(align(16)) struct hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  inline hkReal& operator()(int i) { return (&x)[i]; }
+  inline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void _setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v);
+  __forceinline void _setMul3(const hkMatrix3& r, const hkVector4& v);
+  __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
+  __forceinline void _setMul4xyz1(const hkTransform& t, const hkVector4& v);
 };
-struct hkRotation { hkVector4 c[3]; float operator()(int r, int col) const { return c[col](r); } };
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline hkMatrix3() {}
+  __forceinline hkMatrix3(const hkMatrix3& other) { m_col0 = other.m_col0; m_col1 = other.m_col1; m_col2 = other.m_col2; }
+  inline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+};
+struct hkRotation : public hkMatrix3 { __forceinline hkRotation() {} };
 struct hkTransform {
   hkRotation m_rotation;
   hkVector4 m_translation;
+  __forceinline hkTransform() {}
+  __forceinline hkTransform(const hkTransform& t) {
+    const hkVector4 r0 = t.m_rotation.getColumn(0);
+    const hkVector4 r1 = t.m_rotation.getColumn(1);
+    const hkVector4 r2 = t.m_rotation.getColumn(2);
+    const hkVector4 r3 = t.m_rotation.getColumn(3);
+    m_rotation.getColumn(0) = r0;
+    m_rotation.getColumn(1) = r1;
+    m_rotation.getColumn(2) = r2;
+    m_translation = r3;
+  }
+  inline hkVector4& getColumn(int i) { return (&m_rotation.m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_rotation.m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
-struct hkShape { char pad_0[0x10]; float m_radius; char pad_14[0xc]; };
-struct hkCapsuleShape : hkShape { hkVector4 m_vertices[2]; };
-struct hkTriangleShape : hkShape { hkVector4 m_vertices[3]; };
-struct hkCdBody { const hkShape* m_shape; unsigned m_key; const hkTransform* m_motion; };
-struct hkCollisionInput { int pad_0; float m_tolerance; };
+__forceinline void hkVector4::_setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& t = *this;
+  t(0) = r(0,0)*v0 + r(1,0)*v1 + r(2,0)*v2;
+  t(1) = r(0,1)*v0 + r(1,1)*v1 + r(2,1)*v2;
+  t(2) = r(0,2)*v0 + r(1,2)*v1 + r(2,2)*v2;
+  t(3) = 0;
+}
+__forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& t = *this;
+  t(0) = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
+  t(1) = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
+  t(2) = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
+  t(3) = 0;
+}
+__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+  d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
+  d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+  d(3) = 0;
+}
+__forceinline void hkVector4::_setMul4xyz1(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+  d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
+  d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+  d(3) = t(3,0)*v0 + t(3,1)*v1 + t(3,2)*v2 + t(3,3);
+}
+__forceinline void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut)
+{
+  hkTransform unaliased = t;
+  int i = numVectors - 1;
+  do
+  {
+    vectorsOut[i]._setTransformedPos(unaliased, vectorsIn[i]);
+  } while (--i >= 0);
+}
+struct hkVector4Util {
+  static void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
+  static void mul4xyz1Points(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
+  static void rotatePoints(const hkMatrix3& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
+  static void rotateInversePoints(const hkRotation& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
+};
+struct hkShape { char pad_0[0x10]; float m_radius; char pad_14[0xc]; hkReal getRadius() const { return m_radius; } };
+struct hkCapsuleShape : hkShape { hkVector4 m_vertices[2]; const hkVector4* getVertices() const { return m_vertices; } const hkVector4& getVertex(int i) const { return m_vertices[i]; } };
+struct hkTriangleShape : hkShape { hkVector4 m_vertices[3]; const hkVector4* getVertices() const { return m_vertices; } const hkVector4& getVertex(int i) const { return m_vertices[i]; } };
+struct hkCdBody { const hkShape* m_shape; int m_shapeKey; const hkTransform* m_motion; const hkShape* getShape() const { return m_shape; } const hkTransform& getTransform() const { return *m_motion; } };
 struct hkContactPoint {
   hkVector4 m_position;
   hkVector4 m_separatingNormal;
-  float getDistance() const { return m_separatingNormal(3); }
+  __forceinline hkReal getDistance() const { return m_separatingNormal(3); }
 };
-struct Cache;
-
-void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, float capsARadius, const hkVector4* triVertices,
-                                   float triBRadius, const Cache& cache, float tolerance, int searchManifold,
-                                   hkContactPoint* points);
-
-static __forceinline void transformPoints(const hkTransform& t, const hkVector4* vIn, int numVec, hkVector4* vOut)
-{
-  hkVector4 c0 = t.m_rotation.c[0];
-  hkVector4 c1 = t.m_rotation.c[1];
-  hkVector4 c2 = t.m_rotation.c[2];
-  hkVector4 tr = t.m_translation;
-  int i = numVec - 1;
-  do {
-    const hkVector4& b = vIn[i];
-    const float v0 = b(0);
-    const float v1 = b(1);
-    const float v2 = b(2);
-    hkVector4& out = vOut[i];
-    out(0) = (v2 * c2(0) + (v0 * c0(0) + v1 * c1(0))) + tr(0);
-    out(1) = (v2 * c2(1) + (v0 * c0(1) + v1 * c1(1))) + tr(1);
-    out(2) = (v2 * c2(2) + (v0 * c0(2) + v1 * c1(2))) + tr(2);
-    out(3) = 0.0f;
-  } while (--i >= 0);
-}
-
-// FUNCTION: 00a78ca0
-int CapsuleTriangle_GetClosestPoint(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input,
-                                    const Cache& cache, hkContactPoint& cpoint)
+struct hkCollisionInput { int pad_0; float m_tolerance; hkReal getTolerance() const { return m_tolerance; } };
+struct PointTriangleCache { float d[5]; };
+struct hkCdPoint {
+  hkContactPoint m_contact;
+  const hkCdBody& m_bodyA;
+  const hkCdBody& m_bodyB;
+  __forceinline hkCdPoint(const hkCdBody& a, const hkCdBody& b) : m_bodyA(a), m_bodyB(b) {}
+};
+struct hkCdPointCollector { virtual ~hkCdPointCollector(); virtual void addCdPoint(const hkCdPoint& point); };
+struct hkCdBodyPairCollector { virtual ~hkCdBodyPairCollector(); virtual void addCdBodyPair(const hkCdBody& a, const hkCdBody& b); };
+void setupClosestPointTriangleCache(const hkVector4* tri, PointTriangleCache& cache);
+void hkCollideCapsuleUtilCapsVsTri(const hkVector4* capsAPoints, hkReal capsARadius, const hkVector4* triVertices, hkReal triBRadius,
+                                   const PointTriangleCache& cache, hkReal tolerance, int searchManifold, hkContactPoint* points);
+static __forceinline void capsTriPoints(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input,
+                                        const PointTriangleCache& cache, hkContactPoint* points)
 {
   const hkCapsuleShape* capsA = static_cast<const hkCapsuleShape*>(bodyA.m_shape);
   const hkTriangleShape* triB = static_cast<const hkTriangleShape*>(bodyB.m_shape);
@@ -65,9 +123,13 @@ int CapsuleTriangle_GetClosestPoint(const hkCdBody& bodyA, const hkCdBody& bodyB
   hkVector4 triVertices[3];
   transformPoints(*bodyB.m_motion, triB->m_vertices, 3, triVertices);
 
+  hkCollideCapsuleUtilCapsVsTri(endPoints, capsA->m_radius, triVertices, triB->m_radius, cache, input.m_tolerance, 0, points);
+}
+static __forceinline int capsTriClosestPoint(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input,
+                                             const PointTriangleCache& cache, hkContactPoint& cpoint)
+{
   hkContactPoint points[3];
-  hkCollideCapsuleUtilCapsVsTri(endPoints, capsA->m_radius, triVertices, triB->m_radius, cache, input.m_tolerance, 0,
-                                points);
+  capsTriPoints(bodyA, bodyB, input, cache, points);
 
   if (points[0].getDistance() < points[1].getDistance()) {
     if (points[0].getDistance() < input.m_tolerance) {
@@ -83,3 +145,9 @@ int CapsuleTriangle_GetClosestPoint(const hkCdBody& bodyA, const hkCdBody& bodyB
   return 0;
 }
 
+// FUNCTION: 00a78ca0
+int CapsuleTriangle_GetClosestPointB(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input,
+                                     const PointTriangleCache& cache, hkContactPoint& cpoint)
+{
+  return capsTriClosestPoint(bodyA, bodyB, input, cache, cpoint);
+}

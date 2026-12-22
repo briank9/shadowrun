@@ -1,4 +1,4 @@
-// STATUS: 77.4%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -67,13 +67,16 @@ struct TexMgr {
     virtual void Release(void* texture);
     virtual void v55();
     virtual long CreateCube(unsigned edge, int mips, int usage, unsigned fmt, int pool, void** out);
+    virtual void v57();
+    virtual void v58();
+    virtual long CreateVolume(unsigned width, unsigned height, unsigned depth, int mips, int usage, unsigned fmt, int pool, void** out);
 };
 extern TexMgr* g_texMgr;
 
-void CopyCubeFaces(void* cube, int level, void* texture, int srcLevel);
+void CopyVolumeSlices(void* volume, int level, void* texture, int srcLevel);
 
 // FUNCTION: 00bd2c90
-void* CubeTexture_LoadFromFile(const char* name, ImageInfo* info)
+void* VolumeTexture_LoadFromFile(const char* name, ImageInfo* info)
 {
     ImageInfo local;
     if (info == 0)
@@ -95,12 +98,14 @@ void* CubeTexture_LoadFromFile(const char* name, ImageInfo* info)
     void* res;
     g_texMgr->Create(&s, info->Width, info->Height, 1, 0, info->Format, 2, -1, -1, 0, 0, &res);
     Mem_FreeOrRelease(buf, g_heap);
-    unsigned edge = info->Height / 4;
-    info->Height = edge;
+    unsigned edge = info->Height;
+    unsigned depth = info->Width / edge;
+    void* volume;
+    g_texMgr->CreateVolume(edge, edge, depth, 1, 0, info->Format, 2, &volume);
     info->Width = edge;
-    void* cube;
+    info->Height = edge;
+    info->Depth = depth;
+    CopyVolumeSlices(volume, 0, res, 0);
     g_texMgr->Release(res);
-    g_texMgr->CreateCube(edge, 1, 0, info->Format, 2, &cube);
-    CopyCubeFaces(cube, 0, res, 0);
-    return cube;
+    return volume;
 }

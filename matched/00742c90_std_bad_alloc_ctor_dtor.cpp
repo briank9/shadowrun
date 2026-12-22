@@ -1,19 +1,17 @@
-// STATUS: 51.5% 3179 vs 3176 bytes (3173 listed). Stack slots for the option fields and assignment scheduling differ.
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// STATUS: 99.8% (3176 of 3176 bytes). Left: 6 loads in the two inlined ProfileRecord copy loops use [ofs + data] where the original has [data + ofs].
+// sr::PlayerProfile::ReadProfile(Bitstream*): counterpart of Config::Serialize (0073ffa0), versions 18 to 20.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 
-struct AllocDesc { int x; };
-extern AllocDesc g_allocDesc;
-void* operator new[](unsigned int, AllocDesc&);
-struct HeapVal { void* h; };
-extern HeapVal g_heapVal;                             // 0x011e86e0 (by value)
+struct Heap { void* handle; };
+extern Heap g_heapVal;                                // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
-void* __stdcall Mem_AllocWithTlsHeap(unsigned size, HeapVal heap);   // 0x4665d0
+void* __stdcall Mem_AllocWithTlsHeap(unsigned size, Heap heap);   // 0x4665d0
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
-inline void* operator new[](unsigned int bytes, HeapVal h) {
+inline void* operator new[](unsigned int bytes, Heap& h) {
   void* p = Mem_AllocWithTlsHeap(bytes, h);
   if (!p) throw std::bad_alloc();
   return p;
@@ -39,18 +37,16 @@ template<class T> struct Array {
     Array() : data(0), capacity(0) {}
     ~Array() { if (data) delete[] data; }
     __forceinline void Resize(int n);
-    __forceinline void ResizeInline(int n);
     __forceinline Array& operator=(const Array& o) {
         if (this != &o) {
             int n = o.capacity;
             if (n > 0) {
-                const T* src = o.data;
                 if (n != capacity) {
                     if (data) delete[] data;
                     capacity = n;
                     data = new (g_heapVal) T[n];
                 }
-                for (int i = 0; i < capacity; i++) data[i] = src[i];
+                for (int i = 0; i < capacity; i++) data[i] = o.data[i];
             } else if (data) {
                 delete[] data;
                 capacity = 0;
@@ -67,24 +63,6 @@ template<class T>
 __forceinline void Array<T>::Resize(int n) {
     if (n == capacity) return;
     if (n > 0) {
-        T* nd = new (g_allocDesc) T[n];
-        if (data) {
-            int c = n < capacity ? n : capacity;
-            while (c) { --c; nd[c] = data[c]; }
-            delete[] data;
-        }
-        data = nd;
-    } else {
-        delete[] data;
-        data = 0;
-    }
-    capacity = n;
-}
-
-template<class T>
-__forceinline void Array<T>::ResizeInline(int n) {
-    if (n == capacity) return;
-    if (n > 0) {
         T* nd = new (g_heapVal) T[n];
         if (data) {
             int c = n < capacity ? n : capacity;
@@ -99,12 +77,12 @@ __forceinline void Array<T>::ResizeInline(int n) {
     capacity = n;
 }
 
-struct Record {
+struct ProfileRecord {
     unsigned __int64 id;
     WS slot;
-    Record();
-    ~Record();
-    Record& operator=(const Record& o) {
+    ProfileRecord();
+    ~ProfileRecord();
+    ProfileRecord& operator=(const ProfileRecord& o) {
         id = o.id;
         slot = o.slot;
         return *this;
@@ -118,12 +96,14 @@ struct Bitstream {
     void Read(bool*);                 // 0x65cca0
     void Read(int*);                  // 0x65d2a0
     void Read(unsigned short*);       // 0x65d480
+    int ReadInt() {  // used for c8 only: gives it the slot of the copy-loop counter
+         int t; Read(&t); return t; }
     void ReadU64(unsigned __int64*);  // 0x65d3a0
     void ReadSlot(WS*);               // 0x67bf10
     void End();                       // 0x65d1c0
 };
 
-static __declspec(noinline) void ReadArray(Bitstream* s, Array<Record>& a) {
+static __declspec(noinline) void ReadArray(Bitstream* s, Array<ProfileRecord>& a) {
     Byte n;
     s->Read(&n);
     a.Resize(n);
@@ -150,12 +130,13 @@ struct PlayerProfile {
     int fB4, fB8;
     bool fBC;
     int fC0, fC4, fC8, fCC;
-    int values[5];
-    int fE4, fE8, fEC, fF0;
+    int values[7];
+    int fEC, fF0;
     bool fF4, fF5, fF6, fF7;
-    int fF8, fFC, f100;
+    Param fF8;
+    int f100;
     bool f104, f105, f106;
-    Array<Record> left, right;
+    Array<ProfileRecord> left, right;
     void ReadProfile(Bitstream* s);
     void Config_InitDefaults(bool resetName);
 };
@@ -204,7 +185,7 @@ void PlayerProfile::ReadProfile(Bitstream* s)
             paramsA.data[i].b = b;
         }
         s->Read(&n);
-        paramsB.ResizeInline(n);
+        paramsB.Resize(n);
         for (int i = 0; i < n; ++i) {
             Byte a, b;
             s->Read(&a);
@@ -227,14 +208,12 @@ void PlayerProfile::ReadProfile(Bitstream* s)
     s->Read(&newY);
     s->Read(&b4);
     s->Read(&b8);
+    Byte old0 = 0, old1 = 0, old2 = 2;
     Byte v0 = 8, v1 = 8, v2 = 8, v3 = 8, v4 = 8;
     Byte e4 = 0, e8 = 1;
-    {
-        Byte old0 = 0, old1 = 0, old2 = 2;
-        s->Read(&old0);
-        s->Read(&old1);
-        s->Read(&old2);
-    }
+    s->Read(&old0);
+    s->Read(&old1);
+    s->Read(&old2);
     s->Read(&v0);
     s->Read(&v1);
     s->Read(&v2);
@@ -250,23 +229,24 @@ void PlayerProfile::ReadProfile(Bitstream* s)
     s->Read(&flagD);
     s->Read(&old3);
     s->Read(&c4);
-    int c8;
-    s->Read(&c8);
+    int c8 = s->ReadInt();
     int cc = 0;
     s->Read(&cc);
-    int f8 = 2, fc = 2;
+    Param audio;                      // a pair local: its slot is shared with the bad_alloc temporaries
+    audio.a = 2;
+    audio.b = 2;
     if (version == 18) {
         Byte val;
         s->Read(&val);
-        fc = f8 = val;
+        audio.b = audio.a = val;
     } else if (version >= 19) {
         Byte val;
         s->Read(&val);
-        f8 = val;
+        audio.a = val;
         s->Read(&val);
-        fc = val;
+        audio.b = val;
     }
-    Array<Record> recordsA, recordsB;
+    Array<ProfileRecord> recordsA, recordsB;
     ReadArray(s, recordsA);
     ReadArray(s, recordsB);
     s->Read(&fF4);
@@ -283,7 +263,7 @@ void PlayerProfile::ReadProfile(Bitstream* s)
         s->Read(&n106);
     }
     s->End();
-    fFC = fc;
+    fF8 = audio;
     fCC = cc;
     fC8 = c8;
     options[0].a = a0; options[0].b = b0;
@@ -292,10 +272,9 @@ void PlayerProfile::ReadProfile(Bitstream* s)
     options[3].a = a3; options[3].b = b3;
     f38 = flag38 == 1;
     x = newX;
-    volumeA = volA;
     y = newY;
+    volumeA = volA;
     volumeB = volB;
-    fF8 = f8;
     fA3 = flagA3 == 1;
     first = paramsA;
     second = paramsB;
@@ -305,13 +284,14 @@ void PlayerProfile::ReadProfile(Bitstream* s)
     fC0 = c0;
     fEC = ec;
     fF0 = f0;
-    values[0] = v0;
-    values[1] = v1;
-    values[2] = v2;
-    values[3] = v3;
-    values[4] = v4;
-    fE4 = e4;
-    fE8 = e8;
+    int* p = values;
+    p[0] = v0;
+    p[1] = v1;
+    p[2] = v2;
+    p[3] = v3;
+    p[4] = v4;
+    p[5] = e4;
+    p[6] = e8;
     mask = newMask;
     fC = flagC;
     fD = flagD;

@@ -2970,3 +2970,30 @@ For the siblings (untested there) start from matched/006d1920_PixelStorm_TriTube
 3. Else arm: `h = t.Mul(c); float inv = g_one / h.W(); h = h * inv; r = h.XYZ(); pos = r;`, no in-place `Homogenize()`; the multiply is the Vec3 `operator*` converted back to Vec4.
 4. `Vec4 c[N]` declared before the matrix. In `Build()`: plain `m[i][j]` stores for rows 0 and 3 and the w column, `float& at(i,j)` stores for rows 1 and 2, and a literal `w(1.0f)` in the Vec4 constructor (`g_one` there broke the whole block; 006cfed0 has `g_one`).
 5. About 97% with only scheduling left -> scan 0..25 dummy floats; if one count gives 100% (here 9), replace the dummies with natural names (`const Vec3& pointN = points[N]`, `unsigned color = Sample(uv)`, a function-scope `Vec3 r`, named constants). Search 2-4 of these at once: single changes look useless.
+
+## LESSONS: AI NAVIGATION AND VISIBLE CONSTRUCTORS (Dec 22; 005f1b70 53.3 -> 100%)
+- A pointer load scheduled ABOVE the stores to a local, ours below, statement order does nothing -> the local does not escape: put the body of the CONSTRUCTOR that takes it by reference in the file (`noalias_sweep.py` does not point to constructors). Quick test: build the value in a local whose address is never taken, then copy it.
+- `mov eax,[eax]; lea ecx,[local]; push ecx; mov ecx,eax; call 00596180` -> by-value `Get() const` on the map holder, stored in a local before the math. Same bytes in 005ee850, 005d2be0, 005ea3d0, 00607850.
+- Two `Prepare` calls and `Count`, then `lea eax,[ecx+4*eax-0x24]` -> one member helper `Node& LastNode() { Prepare(); return nodes[NodeCount()-1]; }`.
+- Registers rotated from one point on -> try `GetBody()` against `->body` separately at each site (one site fixed 25 instructions).
+- All instructions equal but 99.9% -> compare jump displacements; a `je` that lands past a write-back means `if (++cursor == stop) it.p = cursor;` inside the loop.
+
+## LESSONS: 64-BIT SEQUENCE NUMBERS (Dec 22; 0066c430, 0066d110, 0066d180 -> 100%, 0066f4c0 68.4 -> 84.5%)
+- Stuck on a big function -> solve its 60-110 byte neighbours with the same class first: they gave the exact class in three batches.
+- Dead `mov [slot],hi` or `mov [slot],0` beside 32-bit math on a 64-bit id -> a class holding a 64-bit value, results masked with `& 0xffffffff`, passed by value to small inline helpers. `add reg,-1` instead of `sub reg,1` -> `operator-(n)` written as `*this + -n`.
+- `xor eax,eax; push eax; push reg` for a by-value 64-bit class -> no user-written copy constructor. `add [m],1; adc [m+4],0; mov [m+4],0` -> `++value; value &= 0xffffffff;`.
+- `mov reg,[g_log]` above a store through a pointer -> the global is `static`. Two callee-saved registers swapped through a whole function -> try the signedness of a 64-bit member.
+- WRONG NUMBERS: `numfix.py` once changed numbers only to raise the score (`i >> 3` became `i >> 96`). In an unfinished file, distrust numbers that make no sense.
+
+## LESSONS: HAVOK CAPSULE AND SPHERE AGENTS (Dec 22; ten of thirteen twins -> 100%: 005a3200 00a7a390 00a7b460 00a7df90 00a78a10 00a78ca0 00a79010 00a7ba20 00a7b6f0 00bd2c90)
+- `fld st(n); fmul [m]` against `fld [m]; fmul st,st(n)` in an inlined transform loop -> add one `__forceinline` level, swap accessor for direct member (`m_separatingNormal(3)` for `getDistance()`), or name a float local elsewhere; the spelling of the transform does not matter.
+- `fldz` at function start, `jmp; fxch st(1)` at loop entry -> one more inline level or reference locals. bodyA/bodyB stored after the contact buffer -> `hkCdPoint event(bodyA, bodyB)`.
+- `rdtsc; mov [slot],eax; mov edx,[slot]` with tightly packed slots -> plain store to one shared `unsigned& lo`, volatile only on the read back.
+- OPEN: 00a79410 (95.2%), 00a79810 (80.4%), 00a7bde0 (29.7%): code right, only the slots around the rdtsc timer differ. Start 00a7a6f0, 00a7ebe0, 00a80780 from 00a7bde0.
+- `movss xmm0,[g_zero]` in a static init -> extern const float global (005a3200, 0059be80).
+
+## LESSONS: LOCAL PAIRS (Dec 22; 00742c90 56.1 -> 99.8%, 00742a30 20 -> 100%)
+- A spilled int inside another temporary's slot, ours in a loop counter's slot -> the int belongs to a small local struct or `int[2]` (32.8 -> 96.6%). `mov [m+4],mem` first and `mov [m],ebx` much later -> one struct copy.
+- An uninitialised out-param sharing its slot with a later loop counter -> read it through an inline helper returning by value.
+- Big function with an inlined template method -> match the standalone copy nearby first; it proves the source form in seconds.
+- OPEN in 00742c90: 6 loads `[ofs + data]` against `[data + ofs]` in two inlined copy loops.

@@ -1,4 +1,4 @@
-// STATUS: 99.2% verbatim Havok transformPoints (vu_hdr2 shapes) + getRadius()/getTolerance() accessors; one x87 operand role (fld st(1); fmul [m]) left - _setTransformedPos spellings are canonicalised
+// STATUS: MATCH (verbatim Havok transformPoints + getRadius()/getTolerance() accessors; tolerance in a named local, which fixes the last x87 operand role in the first transform loop)
 // FLAGS: /O2 /Gy
 // Havok (x87): hkCapsuleCapsuleAgent getClosestPoint helper: transform both capsules' vertices, then
 // hkCollideCapsuleUtilClostestPointCapsVsCaps (0xafaf50). Register ABI: eax=bodyA, esi=bodyB.
@@ -111,7 +111,8 @@ static __declspec(noinline) hkResult getClosestPointInternal(const hkCdBody& bod
   transformPoints(*bodyA.m_motion, capsA->m_vertices, 2, pA);
   __declspec(align(16)) hkVector4 pB[2];
   transformPoints(*bodyB.m_motion, capsB->m_vertices, 2, pB);
-  return hkCollideCapsuleUtilClostestPointCapsVsCaps(pA, capsA->getRadius(), pB, capsB->getRadius(), input.getTolerance(), cpoint);
+  float tolerance = input.getTolerance();
+  return hkCollideCapsuleUtilClostestPointCapsVsCaps(pA, capsA->getRadius(), pB, capsB->getRadius(), tolerance, cpoint);
 }
 
 int Caller(const hkCdBody& a, const hkCdBody& b, const hkCollisionInput& in, hkContactPoint& p)

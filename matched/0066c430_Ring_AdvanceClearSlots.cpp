@@ -1,24 +1,27 @@
-// STATUS: 55.2% partial (COMPILER 1310; was 37.9% with VS2005)
-// COMPILER: 1310
+// STATUS: MATCH
+typedef unsigned __int64 u64;
+// 32-bit sequence number stored in 64 bits (bit 63 = "not set").
+struct Number {
+    u64 value;
+    unsigned Low() const { return (unsigned)value; }
+    Number& operator++() { ++value; value &= 0xffffffff; return *this; }
+    bool operator<=(const Number& o) const { return Low() <= o.Low(); }
+};
 struct Ring {
-    char pad_0[8];
-    unsigned lo;
-    unsigned hi;
-    char pad_10[4];
-    char slots[0x80];
+    Number head, start;
+    int count;
+    bool done[128];
     void ClearCompletedBits();
-    void AdvanceClearSlots(unsigned limit, unsigned unused);
+    void Clear(Number n) { done[n.Low() & 127] = false; }
+    void AdvanceClearSlots(Number limit);
 };
 
 // FUNCTION: 0066c430
-void Ring::AdvanceClearSlots(unsigned limit, unsigned unused)
+void Ring::AdvanceClearSlots(Number limit)
 {
-    while (lo <= limit) {
-        slots[lo & 0x7f] = 0;
-        unsigned oldHi = hi;
-        ++*(unsigned __int64*)&lo;
-        { volatile unsigned t = oldHi; }
-        hi = 0;
+    while (start <= limit) {
+        Clear(start);
+        ++start;
     }
     ClearCompletedBits();
 }

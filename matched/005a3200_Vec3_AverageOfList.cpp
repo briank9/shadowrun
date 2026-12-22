@@ -1,80 +1,49 @@
-// STATUS: 16.4%
-// FUNCTION: 005a3200
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /arch:SSE2
-
+// STATUS: MATCH
 struct Vec3 {
-    float x;
-    float y;
-    float z;
-
+    float x, y, z;
     Vec3() {}
-    Vec3(float _x, float _y, float _z) : x(_x), y(_y), z(_z) {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+    Vec3& operator+=(const Vec3& o) { x = o.x + x; y = o.y + y; z = o.z + z; return *this; }
 };
 
-struct ListItem {
-    Vec3* getPos(Vec3* out);
+inline Vec3 operator/(const Vec3& v, float d) { float f = 1.0 / d; return Vec3(f * v.x, f * v.y, f * v.z); }
+struct PosNode {
+    Vec3 GetPos();         // 0x5a43c0
 };
 
-struct ListObj {
-    int getCount() const;
+struct Cache {
+    int Count();           // 0x4808c0
+};
+struct CacheIter {
+    Cache* cache;
+    int pos;
+    CacheIter(Cache* c) : cache(c), pos(0) {}
+    void Reset();          // 0x480c70
+    PosNode* Next();       // 0x480de0
+    void Release();        // 0x480d20
 };
 
-struct ListIter {
-    ListObj* list;
-    int idx;
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
+inline const Vec3& Zero() { static Vec3 v(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c); return v; }
 
-    ListIter(ListObj* l) : list(l), idx(0) { init(); }
-    void init();
-    void step();
-    ListItem* next();
+struct ActiveNodeEntry {
+    char pad_0[0x8c];
+    Cache cache;
+    Vec3 GetPos();
 };
 
-class MyObj {
-public:
-    char pad_00[0x8c];
-    ListObj m_list;
-
-    Vec3* averageOfList(Vec3* out);
-};
-
-static Vec3 makeZero() {
-    Vec3 v;
-    v.x = 0.0f;
-    v.y = 0.0f;
-    v.z = 0.0f;
-    return v;
-}
-
-Vec3* MyObj::averageOfList(Vec3* out) {
-    static Vec3 s_zero(0.0f, 0.0f, 0.0f);
-    Vec3 sum(s_zero);
-
-    int count = m_list.getCount();
-    if (count == 0) {
-        out->x = sum.x;
-        out->y = sum.y;
-        out->z = sum.z;
-        return out;
+// FUNCTION: 005a3200
+Vec3 ActiveNodeEntry::GetPos() {
+    Vec3 sum = Zero();
+    int n = cache.Count();
+    if (n == 0) return sum;
+    __declspec(align(8)) CacheIter it(&cache);
+    it.Reset();
+    for (PosNode* e = it.Next(); e != 0; e = it.Next()) {
+        it.Release();
+        sum += e->GetPos();
     }
-
-    ListIter it(&m_list);
-    ListItem* item = it.next();
-    while (item != 0) {
-        it.step();
-        Vec3 tmp;
-        Vec3* p = item->getPos(&tmp);
-        sum.x = (float)((double)p->x + (double)sum.x);
-        sum.y = (float)((double)p->y + (double)sum.y);
-        sum.z = (float)((double)p->z + (double)sum.z);
-        item = it.next();
-    }
-
-    float inv = (float)(1.0 / (double)(float)count);
-    Vec3 res;
-    res.x = (float)((double)inv * (double)sum.x);
-    res.y = (float)((double)inv * (double)sum.y);
-    res.z = (float)((double)inv * (double)sum.z);
-    *out = res;
-    return out;
+    Vec3 r = sum / (float)n;
+    return r;
 }
