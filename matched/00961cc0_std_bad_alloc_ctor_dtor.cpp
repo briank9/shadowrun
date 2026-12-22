@@ -1,4 +1,4 @@
-// STATUS: 99.7% ecx/edx swapped in the scalar tail of the sample-weight loop and in the event loop, nothing else
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -228,7 +228,7 @@ void Biped::ApplyFrame(const Frame* frame)
         int n = config->sampleIndices.Count();
         pose->samples.Resize(n);
         for (int i = 0; i < n; ++i)
-            pose->samples.data[i] = weights[config->sampleIndices.Get(i)];
+            pose->samples.data[i] = weights[config->sampleIndices[i]];
     }
     const SampleEvent* event = (const SampleEvent*)(frame->data + frame->eventOffset);
     for (int i = 0; i < frame->Count(); ++i)
@@ -239,8 +239,9 @@ void Biped::ApplyFrame(const Frame* frame)
     Model* model = slot->Get();
     if (!model) return;
     for (int i = 0; i < config->indices.capacity; ++i) {
-        int index = config->channels[i];
-        Attachment* a = attachments[config->indices.Get(i) - poses.Count()];
+        int node = config->indices.Get(i);
+        int index = config->channels.Get(i);
+        Attachment* a = attachments[node - poses.Count()];
         if (weights[index] == 1.0f) {
             MeleeEvent* message = new MeleeEvent(model, a, 1, source, this);
             message->Post();

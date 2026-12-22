@@ -2885,7 +2885,7 @@ For functions where ONLY operand roles or load order of SSE2 products are left:
 - OPEN: `this`/`center` are swapped (edi/ebx); `this` needs more weight in the second loop. Try the real visible body of 008edaa0.
 
 ## LESSONS: ARRAY GETTERS (Dec 22; 00961cc0 72.4 -> 99.7%, Biped::ApplyFrame)
-Same transform and weight loops in 00962950, 009634c0, 00964030: redo their headers from this file first.
+All four are MATCH now: 00961cc0, 00962950, 009634c0, 00964030 (the last three went from about 20% to 100% in five minutes by rebuilding from the first).
 - Config/settings pointer spilled in ours but held in a register in the original, `mov ebx,[this+N]; lea eax,[ebx+ecx]` twice -> BY-VALUE getters on the array classes (`int Count() const`, `T Get(int) const`). An `operator[]` returning a reference compiles like a plain field. This was the jump to 95.8%.
 - Find such getters by toggling them per access site in all combinations up to three: single toggles look useless or worse.
 - All low slots off by 4 with the right frame size, unused dword right after the handle entry -> 8-aligned HandleEntry (fourth function; a union with `unsigned __int64` also works).
@@ -2911,3 +2911,9 @@ Putting `__declspec(align(8))` on the struct of the volatile handle copy was tes
 - Loop counter in a stack slot, reloaded at the loop end, ours in a register -> read the arrays through `operator[]`, not `.data[i]`.
 - Loop counter takes the register a call result should have, and our source has a `goto next` or a multi-level continue -> move the inner search into a `__forceinline bool` helper (98.4 -> 100%). Check every `goto` in unfinished files for this.
 - Give local helper classes with a constructor or destructor a specific name (`TransitionEntry`, not `Entry`): refcheck.py flags generic ones that another file already defines.
+
+## LESSONS: TWINS (Dec 22; 00962950, 009634c0, 00964030, 00961cc0 all matched together)
+- Before working on a function, look for unfinished or matched functions of the SAME SIZE or with the same callees, and diff the originals: solve one, then carry the source over.
+- `arr[idx[i] - base]` interleaved with a second index load -> name only the raw index (`int node = idx[i];`), read the second index, then `arr[node - base]`. Naming the difference rotates registers far away (this was the last 0.3% of 00961cc0).
+- A loop placed after the function's `ret`, entered by `jg` with `mov ecx,eax` at its top -> not a layout matter: fix the order of the first loads in the loop.
+- Event pointer kept in a stack slot (`add [esp+N],0x40`), counter in a register -> `&event[i]`, not `event++`.
