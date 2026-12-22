@@ -2750,3 +2750,10 @@ Check this first on any big function whose instructions align but whose loads, s
 - x and y in swapped xmm registers in an inlined normalize -> take the Vec3 by value, also in the inner `Length(Vec3 v)` (00969950).
 - Same inline helper called twice, second site exact, first not -> own copy for the first site, then vary one element at a time (004c4340).
 - Before tuning a repeated block, compare the copies in the ORIGINAL with each other; they may differ (004c7090: element 0 vs 1-3).
+More from 009656a0 (24.8 -> 100%, same method):
+- A visible callee body can LOWER the byte score (24.8 -> 10.7%) and still be right: judge it by the slot map (locals passed to it now share slots like the original), not by the score.
+- Frame 0x10 too small, two Vec3 locals sharing a slot -> out-param `d.SetCross(a, b)` instead of `d = Cross(a, b)`.
+- Member loads of `a - b` hoisted and interleaved, a neighbouring component stored to memory where ours keeps a register -> `operator-(Vec3 a, Vec3 b)`, both by value (36.6 -> 97.4%).
+- The same inlined length at several sites with different xmm roles -> score each site alone; the form can differ per site: by-ref member, by-value inner helper, or copy then `-=`.
+- Scalar loaded before the vector element only in the `.x` product of `p + v*s` -> `r = p; r.AddScaled(v, s);`; if that does nothing, look for a redundant Vec3 copy elsewhere.
+- Every slot off by 4 with the right frame size -> change the nesting of an inlined helper (a member that calls a by-value static).
