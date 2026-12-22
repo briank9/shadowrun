@@ -3125,3 +3125,10 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Inner-block locals share slots with outer floats in ours only, frame too short -> declare them before the loop and reset them inside (005e1de0, slot differences 220 -> 3).
 - Wrong registers from a length through to a scaled vector -> getter on the member (`Radius()`) plus a named scale factor (42 -> 8 wrong instructions). Operands swapped in `a < member + b` -> by-value getter on the member.
 - OPEN: 005e1de0, xmm0/xmm1 swapped in the first component of `point += advance`; untried: visible bodies of 005db8f0 and 005efdb0.
+
+## LESSONS: TWO MATRIX PRODUCTS, SOLVED (Dec 22; 006bcc00 21.9 -> 100%, per-frame animation shake)
+- `noalias` or a visible body on ONE callee does nothing -> make ALL callees that receive the same locals visible together (singles 19%, all five 79%). `noalias_sweep.py --singles` cannot show this.
+- Loads from `*this` spilled to the stack where the original reloads them from the object -> a matrix local still escapes through a callee whose body is not visible.
+- Matrix copied back with `movss [eax]; [edi]; [ebx]; [ecx]; [ecx+4]` -> `r[i] = t.r[i]` per row, Vec3 with a user-written copy constructor and `operator=`.
+- Second of two products wrong throughout -> name the global matrix just before the call (`Matrix& m = *g_pose;`) and store the translation in the matrix, not as an extra argument.
+- One column of an inlined 3x4 product wrong -> choose the accessor PER COLUMN of the right matrix (direct, `const float&` getter, named `const float`, float local). Search all column combinations for product 1 and ignore the damage to product 2, then do the same for product 2 with product 1 fixed (about 500 variants each; c11.py and c12.py in matched/scratch/hard_006bcc00/).
