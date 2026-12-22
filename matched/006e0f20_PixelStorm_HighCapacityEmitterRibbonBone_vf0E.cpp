@@ -1,4 +1,4 @@
-// STATUS: 52.2% stack layout differs (2nd handle temp, basis frames swapped, InverseTransform x spill slot) and y/z dot-product term order; 2638 vs 2632 bytes
+// STATUS: MATCH
 // Spawn a ribbon particle at the start bone of the emitter, then init its trail at the end bone.
 // The bone handles are cached on the component the first time.
 struct AllocDesc { int x; };
@@ -12,6 +12,7 @@ inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 template<class T> struct Array {
     T* data;
     int capacity;
+    T& operator[](int i) { T* p = data; p += i; return *p; }
     int Capacity() const { return capacity; }
     __forceinline void ResizeKeep(int n, int keep) {
         if (n == capacity) return;
@@ -57,6 +58,9 @@ extern const float g_trailInit;                        // 0xf0df24
 struct Vec3 {
   float x, y, z;
   Vec3() {}
+  float X() const { return x; }
+  float Y() const { return y; }
+  float Z() const { return z; }
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
@@ -67,21 +71,17 @@ struct __declspec(align(16)) Frame {
     Vec3 x,y,z,t;
     Frame& operator=(const Frame&);                   // 004ceb80
     Frame& Copy(const Frame&);                        // 00402910
-    __forceinline Vec3 Rotate(const Vec3& v) const {
-        return Vec3(y.x*v.y + x.x*v.x + z.x*v.z,
-                    x.y*v.x + y.y*v.y + z.y*v.z,
-                    x.z*v.x + y.z*v.y + z.z*v.z);
-    }
     __forceinline void RotateTo(Vec3* o, const Vec3& v) const {
-        o->x = y.x*v.y + x.x*v.x + z.x*v.z;
+        o->x = x.x*v.x + y.x*v.y + z.x*v.z;
         o->y = x.y*v.x + y.y*v.y + z.y*v.z;
-        o->z = x.z*v.x + y.z*v.y + z.z*v.z;
+        o->z = y.z*v.y + x.z*v.x + z.z*v.z;
     }
-    __forceinline Vec3 InverseTransform(const Vec3& v) const {
+    // The by-value point and the getters on the axes (not on t) decide the operand order of the products.
+    __forceinline Vec3 InverseTransform(Vec3 v) const {
         Vec3 o;
-        o.x = x.y*v.y + x.x*v.x + x.z*v.z - t.x*x.x - t.y*x.y - t.z*x.z;
-        o.y = y.y*v.y + y.x*v.x + y.z*v.z - y.x*t.x - y.y*t.y - y.z*t.z;
-        o.z = z.y*v.y + z.x*v.x + z.z*v.z - z.x*t.x - z.y*t.y - z.z*t.z;
+        o.x = x.Y()*v.y + x.X()*v.x + x.Z()*v.z - x.X()*t.x - x.Y()*t.y - x.Z()*t.z;
+        o.y = y.Y()*v.y + y.X()*v.x + y.Z()*v.z - y.X()*t.x - y.Y()*t.y - y.Z()*t.z;
+        o.z = z.Y()*v.y + z.X()*v.x + z.Z()*v.z - z.X()*t.x - z.Y()*t.y - z.Z()*t.z;
         return o;
     }
 };
@@ -94,9 +94,10 @@ template<class T> __forceinline T* Resolve(const unsigned& id) {
     unsigned tag = slot->tag;
     volatile Entry local;
     local.ptr = ptr;
-    unsigned __int64 b = id;
+    unsigned handle = *(const volatile unsigned*)&id;
     local.tag = tag;
     unsigned __int64 a = local.tag;
+    unsigned __int64 b = handle;
     if (a == b) return (T*)local.ptr;
     return 0;
 }
@@ -175,23 +176,22 @@ struct HighCapacityEmitterRibbonBone {
 void HighCapacityEmitterRibbonBone::vf0E(const Frame*, float t, const Params* prm, Particle* p, State* out, Handle h, Ref ref)
 {
     Vec3 r;
-    unsigned hid = h.id;
-    volatile Entry* slot = &g_HandleTable[hid & 0xffff];
+    Entry* slot = &g_HandleTable[h.id & 0xffff];
     void* ptr = slot->ptr;
     unsigned tag = slot->tag;
     EntryA entry;
     ((volatile EntryA&)entry).ptr = ptr;
     ((volatile EntryA&)entry).tag = tag;
     unsigned __int64 a0 = ((volatile EntryA&)entry).tag;
-    unsigned __int64 a1 = hid;
+    unsigned __int64 a1 = h.id;
     if (a0 != a1) return;
-    Owner* owner = (Owner*)((volatile EntryA&)entry).ptr;
+    Owner* owner = (Owner*)entry.ptr;
     if (!owner) return;
     HighCapacityComponent* c = Resolve<HighCapacityComponent>(ref.id);
     if (!c) return;
     if (!c->starts.count) {
-        Bone* start = owner->FindBone(startName.data[0]);
-        Bone* end = owner->FindBone(endName.data[0]);
+        Bone* start = owner->FindBone(startName[0]);
+        Bone* end = owner->FindBone(endName[0]);
         if (start && end) {
             c->starts.Push(HandleOf(start));
             c->ends.Push(HandleOf(end));
@@ -204,14 +204,11 @@ void HighCapacityEmitterRibbonBone::vf0E(const Frame*, float t, const Params* pr
     Frame f;
     Frame basis2;
     Frame basis1;
-    Vec3 q1;
-    Vec3 q2;
     f = b0->Transform();
     f.RotateTo(&r, Vec3(0.0f, 0.0f, 0.0f));
     if (prm->local) {
         ((Owner*)entry.ptr)->GetFrame(basis1);
-        q1 = basis1.InverseTransform(f.t + r);
-        p->pos = q1;
+        p->pos = basis1.InverseTransform(f.t + r);
     } else {
         p->pos.x = f.t.x + r.x;
         p->pos.y = f.t.y + r.y;
@@ -225,17 +222,19 @@ void HighCapacityEmitterRibbonBone::vf0E(const Frame*, float t, const Params* pr
     float a = RandRange(prm->aMin, prm->aMax);
     p->a = a;
     float b = RandRange(prm->bMin, prm->bMax);
-    p->vel = Vec3(0.0f, 0.0f, 0.0f);
+    p->vel.x = 0.0f;
+    p->vel.y = 0.0f;
+    p->vel.z = 0.0f;
     p->b = b - a;
-    Trail* tr = &p->trail;
+    Trail& trail = p->trail;
+    Trail* tr = &trail;
     tr->Init(p);
     tr->f20 = g_trailInit;
     f.Copy(b1->Transform());
     f.RotateTo(&r, Vec3(0.0f, 0.0f, 0.0f));
     if (prm->local) {
         ((Owner*)entry.ptr)->GetFrame(basis2);
-        q2 = basis2.InverseTransform(f.t + r);
-        tr->pos = q2;
+        tr->pos = basis2.InverseTransform(f.t + r);
     } else {
         tr->pos.x = f.t.x + r.x;
         tr->pos.y = f.t.y + r.y;

@@ -1,4 +1,4 @@
-// STATUS: 57.8% Aligned bone frames and handle cache, local-space projection spills and temporary layout differ, 3203 vs 3224 bytes
+// STATUS: MATCH
 // Spawn a particle on a randomly chosen bone segment. Cache the valid bones
 // and their lengths on the component, then sample in the chosen bone frame.
 struct AllocDesc { int x; };
@@ -12,6 +12,7 @@ inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 template<class T> struct Array {
     T* data;
     int capacity;
+    T& operator[](int i) { T* p = data; p += i; return *p; }
     int Capacity() const { return capacity; }
     ~Array() { if (data) delete[] data; }
 
@@ -40,14 +41,16 @@ template<class T> struct Vec {
     int count;
     int reserved;
     Array<T> arr;
+    int Count() const { return count; }
     __forceinline void Reserve(int n, const int& keep) {
         if (n > reserved) reserved = n;
         if (n > arr.Capacity()) arr.ResizeKeep(reserved, keep);
     }
     __forceinline void Push(const T& value) {
         int n = count;
-        Reserve(n + 1, n);
-        count = n + 1;
+        const int size = n + 1;
+        Reserve(size, n);
+        count = size;
         arr.data[n] = value;
     }
 };
@@ -62,6 +65,12 @@ __forceinline float RandRange(const float& lo, const float& hi) { return (hi - l
 struct Vec3 {
   float x, y, z;
   Vec3() {}
+  Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+  float& operator[](int i) { return (&x)[i]; }
+  const float& operator[](int i) const { return (&x)[i]; }
+  float X() const { return x; }
+  float Y() const { return y; }
+  float Z() const { return z; }
   float Length() const;          // 004a9050
   static __forceinline const Vec3& Zero() {
     static const Vec3 zero(g_zero,g_zero,g_zero);
@@ -72,31 +81,38 @@ struct Vec3 {
 };
 inline Vec3 operator+(const Vec3& a, const Vec3& b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
 
+struct XYZ { float x, y, z; };                         // plain copies of a vector and a frame
+struct RawFrame { float m[12]; };
 struct __declspec(align(16)) Frame {
     Vec3 x,y,z,t;
     Frame& operator=(const Frame&);                   // 004ceb80
-    __forceinline Vec3 Rotate(const Vec3& v) const {
-        return Vec3(y.x*v.y + x.x*v.x + z.x*v.z,
-                    y.y*v.y + x.y*v.x + z.y*v.z,
-                    y.z*v.y + x.z*v.x + z.z*v.z);
+    __forceinline void RotateTo(Vec3* o, const Vec3& v) const {
+        o->x = y.x*v.y + x.x*v.x + z.x*v.z;
+        o->y = y.y*v.y + x.y*v.x + z.y*v.z;
+        o->z = y.z*v.y + x.z*v.x + z.z*v.z;
     }
-    __forceinline Vec3 InverseTransform(const Vec3& v) const {
-        return Vec3(x.y*v.y + x.x*v.x + x.z*v.z - t.x*x.x - t.y*x.y - t.z*x.z,
-                    y.y*v.y + y.x*v.x + y.z*v.z - y.x*t.x - y.y*t.y - y.z*t.z,
-                    z.y*v.y + z.x*v.x + z.z*v.z - z.x*t.x - z.y*t.y - z.z*t.z);
+    // The by-value point and the getters on the axes (not on t) decide the operand order of the products.
+    __forceinline Vec3 InverseTransform(Vec3 v) const {
+        Vec3 o;
+        o.x = x.Y()*v.y + x.X()*v.x + x.Z()*v.z - x.X()*t.x - x.Y()*t.y - x.Z()*t.z;
+        o.y = y.Y()*v.y + y.X()*v.x + y.Z()*v.z - y.X()*t.x - y.Y()*t.y - y.Z()*t.z;
+        o.z = z.Y()*v.y + z.X()*v.x + z.Z()*v.z - z.X()*t.x - z.Y()*t.y - z.Z()*t.z;
+        return o;
     }
 };
 struct Entry { void* ptr; unsigned tag; };
+struct __declspec(align(8)) EntryA { void* ptr; unsigned tag; };
 extern Entry g_HandleTable[];
-template<class T> __forceinline T* Resolve(unsigned id) {
+template<class T> __forceinline T* Resolve(const unsigned& id) {
     volatile Entry* slot = &g_HandleTable[id & 0xffff];
     void* ptr = slot->ptr;
     unsigned tag = slot->tag;
-    volatile Entry local;
+    volatile EntryA local;
     local.ptr = ptr;
+    unsigned handle = *(const volatile unsigned*)&id;
     local.tag = tag;
     unsigned __int64 a = local.tag;
-    unsigned __int64 b = id;
+    unsigned __int64 b = handle;
     if (a == b) return (T*)local.ptr;
     return 0;
 }
@@ -123,7 +139,7 @@ struct Owner {
     virtual void GetFrame(Frame& out);                 // +8c
     V16(v2) V4(v3) V4(v4) V4(v5)
     virtual void f64(); virtual void f65();
-    virtual const Vec3& Velocity();                     // +108
+    virtual const XYZ& Velocity();                     // +108
     V16(v6) V16(v7) V4(v8) V4(v9)
     virtual Bone* FindBone(const Name& name);          // +1ac
 };
@@ -164,39 +180,42 @@ struct HighCapacityEmitterBone {
 };
 
 // FUNCTION: 006e3750
-void HighCapacityEmitterBone::vf0E(const Frame*, float t, const Params* prm, Particle* p, State* out, Handle h, Ref ref)
+void HighCapacityEmitterBone::vf0E(const Frame*, float t, const Params* prm, Particle* __restrict p, State* out, Handle h, Ref ref)
 {
-    volatile Entry* slot = &g_HandleTable[h.id & 0xffff];
+    Entry* slot = &g_HandleTable[h.id & 0xffff];
     void* ptr = slot->ptr;
     unsigned tag = slot->tag;
-    Entry entry;
-    ((volatile Entry&)entry).ptr = ptr;
-    ((volatile Entry&)entry).tag = tag;
-    unsigned __int64 a0 = ((volatile Entry&)entry).tag;
+    EntryA entry;
+    ((volatile EntryA&)entry).ptr = ptr;
+    ((volatile EntryA&)entry).tag = tag;
+    unsigned __int64 a0 = ((volatile EntryA&)entry).tag;
     unsigned __int64 a1 = h.id;
     if (a0 != a1 || !entry.ptr) return;
     HighCapacityComponent* c = Resolve<HighCapacityComponent>(ref.id);
     if (!c) return;
     // Populate parallel arrays once for this component.
-    if (!*(volatile int*)&c->handles.count) {
+    if (!c->handles.Count()) {
         for (int i = 0; i < starts.capacity; ++i) {
-            Bone* start = ((Owner*)entry.ptr)->FindBone(starts.data[i]);
-            Bone* end = ((Owner*)entry.ptr)->FindBone(ends.data[i]);
+            Owner* owner = (Owner*)entry.ptr;
+            Bone* start = owner->FindBone(starts[i]);
+            Bone* end = ((Owner*)entry.ptr)->FindBone(ends[i]);
             if (start && end) {
                 Handle handle = start->handle;
                 c->handles.Push(handle);
-                Frame a = start->Transform();
-                Frame b = end->Transform();
+                __declspec(align(16)) RawFrame a = (const RawFrame&)start->Transform();
+                __declspec(align(16)) RawFrame b = (const RawFrame&)end->Transform();
                 Vec3 delta;
-                delta.x = b.t.x - a.t.x;
-                delta.y = b.t.y - a.t.y;
-                delta.z = b.t.z - a.t.z;
+                delta.x = b.m[9] - a.m[9];
+                delta.y = b.m[10] - a.m[10];
+                delta.z = b.m[11] - a.m[11];
                 c->lengths.Push(delta.Length());
             }
         }
     }
-    if (!c->handles.count) return;
-    int index = Rand_NextWord() % *(volatile int*)&c->handles.count;
+    if (!c->handles.Count()) return;
+    int word = Rand_NextWord();
+    int n = c->handles.count;
+    int index = word % n;
     Bone* bone = c->handles.arr.data[index].Get();
     if (!bone) return;
     float along = c->lengths.arr.data[index] * Rand01();
@@ -207,28 +226,28 @@ void HighCapacityEmitterBone::vf0E(const Frame*, float t, const Params* prm, Par
     Frame selected;
     selected = bone->Transform();
     // Rotate the sample before applying the owner-space correction.
-    struct { Vec3 r, inherit; } locals;
-    Vec3& r = locals.r;
-    r = selected.Rotate(offsetPos);
-    Vec3& inherit = locals.inherit;
+    Vec3 r;
+    selected.RotateTo(&r, offsetPos);
+    Vec3 inherit;
     inherit = Vec3::Zero();
     if (prm->local) {
         Frame basis;
         ((Owner*)entry.ptr)->GetFrame(basis);
         p->pos = basis.InverseTransform(r + selected.t);
     } else {
-        p->pos.x = r.x + selected.t.x;
-        p->pos.y = r.y + selected.t.y;
-        p->pos.z = r.z + selected.t.z;
-        Vec3 v = ((Owner*)entry.ptr)->Velocity();
+        p->pos.x = selected.t.x + r.x;
+        p->pos.y = selected.t.y + r.y;
+        p->pos.z = selected.t.z + r.z;
+        XYZ& v = (XYZ&)r;                            // the rotated offset is no longer needed
+        v = ((Owner*)entry.ptr)->Velocity();
         inherit.x = prm->inherit * v.x;
         inherit.y = prm->inherit * v.y;
         inherit.z = prm->inherit * v.z;
     }
     Vec3 velocity;
-    velocity.x = (vx.hi-vx.lo) * Rand01() + (vx.lo + inherit.x);
-    velocity.y = (vy.hi-vy.lo) * Rand01() + (vy.lo + inherit.y);
-    velocity.z = (vz.hi-vz.lo) * Rand01() + (vz.lo + inherit.z);
+    velocity[0] = (vx.hi-vx.lo) * Rand01() + (vx.lo + inherit.x);
+    velocity[1] = (vy.hi-vy.lo) * Rand01() + (vy.lo + inherit.y);
+    velocity[2] = (vz.hi-vz.lo) * Rand01() + (vz.lo + inherit.z);
     p->time = t;
     p->age = 0;
     float life = RandRange(prm->lifeMin,prm->lifeMax);

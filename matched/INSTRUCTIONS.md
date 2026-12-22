@@ -3074,3 +3074,13 @@ For the siblings (untested there) start from matched/006d1920_PixelStorm_TriTube
 - eax reused for two `lea eax; push eax` pairs -> a reference declared outside the inner loop, or an earlier inlined method such as `!include.empty()`. `jbe` after a count -> unsigned `Count() > 0`.
 - Pointer loaded after the compare in a function-pointer call -> declare `const Cell& to = cond ? a : b;` first.
 - OPEN: the obstacle iterator `{list, p, end}`. `volatile` fields and a write at each loop exit reproduce most of it (005d2be0, 005f1b70), but the real type is unknown: a matched function that uses it without volatile would solve the rest.
+
+## LESSONS: PARTICLE EMITTERS (Dec 22; 006e0f20 52.2 -> 100%, 006e3750 57.8 -> 100%)
+Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 006e77a0.
+- y and z rows of an inlined inverse transform take v.x first, the original v.y first -> by-value `Vec3 v`, by-value getters on the matrix AXES only (`x.Y()*v.y`), translation read directly (`t.x`), named result `Vec3 o; ... return o;` plus a user-written `Vec3` copy constructor (52 -> 96.7%).
+- `Vec3` locals share slots where the original keeps them apart -> write one through `operator[]` or pass its address to an inlined function (`RotateTo(&r, ...)` instead of a returned value).
+- `movq` copies of a 12- or 48-byte struct although `Vec3` has a copy constructor -> copy through a plain struct.
+- `mov ecx,[this]; mov eax,[ecx+N]; mov edx,[obj]; push eax; mov eax,[edx+vf]` -> array `operator[]` as the argument, not `.data[i]`. `call rand; mov ecx,[count]; cdq; idiv ecx` -> `int r = Rand(); int n = count; r % n`.
+- Second handle temporary -> reread the id as volatile between the two stores of the local entry; entry type `__declspec(align(8))`.
+- A fix gives the right local instructions but collapses the score -> cross it with rewrites of the neighbouring block before rejecting it (`operator[]` fell to 10.6% first, then 99.2%).
+- Only a swapped base and index register left -> scan 0..12 dummy references, then replace them with natural names.
