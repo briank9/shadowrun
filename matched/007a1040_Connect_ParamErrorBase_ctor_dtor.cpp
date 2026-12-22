@@ -1,4 +1,5 @@
-// STATUS: 98.3%
+// STATUS: MATCH (refs += 1 before res store; J_(entry) identity join on the res store pointer picks eax/ecx for the reload)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 void* __cdecl Game_New(unsigned int size);               // 0x447b60
@@ -53,8 +54,8 @@ bool Holder::Load() {
   if (first == 0 && (DAT_01277b08 != h0 || DAT_01277b0c != h4)) {
     Resource* r = new Resource(this, 1, 1);
     entry = Res_Register(r, &log);
-    entry->res = r;
     entry->refs += 1;
+    J_(entry)->res = r;
     first = entry->first;
     if (log.count > 0) {
       log.Dump();

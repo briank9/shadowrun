@@ -1,0 +1,3 @@
+00b0d030	88.9	384	~300	/O2 /Gy /arch:SSE2	improved from 38.6%: unsigned int n + J_(t->n) on the init (knobs) puts t in ecx; only n/entry-ptr esi/edx swap left (RTM/1310 identical)
+00a6dda0	98.9	280	~45	/O2 /Gy	unchanged: hit/timer slots; tried consecutive-if/goto scopes, function-scope hit, temp-only ifs, bestKey copies, shared/split volatile ticks (00a6e240 form) - none share slot 0x13
+00a93340	90.3	564	~260	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT	improved from 24.0%: rewritten as hkBvAgent::staticLinearCast (Havok shape: checker declared right before the call, reset() chain, J_ on 2nd timer tick only)

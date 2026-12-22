@@ -1,30 +1,79 @@
-// STATUS: 8.5% packfile header + fixup loop; memset/regalloc differ
-// FUNCTION: 00b47520
-// FLAGS: /O2 /Gy
-#include <cstring>
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+typedef int hkInt32;
+typedef unsigned char hkUint8;
+enum hkResult { HK_SUCCESS = 0, HK_FAILURE = 1 };
 
-struct SectionHdr {
-    int pad[5];
-    int m_absStart;
-    int m_localFixup;
-    int m_globalFixup;
-    int pad20[4];
+struct hkString {
+    static void memSet(void* dst, int c, int n);
 };
 
-struct PackfileHdr {
-    int m_magic0;
-    int m_magic1;
-    int m_pad8;
-    int m_version;
-    int m_pad10;
-    int m_numSections;
-    int m_pad18;
-    int m_pad1c;
-    int m_contentsSectionIndex;
-    int m_contentsSectionOffset;
+struct hkArrayUtil {
+    static void _reserve(void* array, int numElem, int sizeElem);
 };
 
-struct hkBinaryPackfileReader {
+template <typename T> struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+    __forceinline void setSize(int n) {
+        if (getCapacity() < n) {
+            int cap2 = 2 * getCapacity();
+            int newSize = (n < cap2) ? cap2 : n;
+            hkArrayUtil::_reserve(this, newSize, sizeof(T));
+        }
+        m_size = n;
+    }
+    __forceinline T& operator[](int i) { return m_data[i]; }
+};
+
+class hkPackfileHeader {
+public:
+    hkPackfileHeader() {
+        hkString::memSet(this, -1, sizeof(*this));
+        m_magic[0] = 0x57e0e057;
+        m_magic[1] = 0x10c0c010;
+        m_contentsVersion[0] = 0;
+    }
+    hkInt32 m_magic[2];
+    hkInt32 m_userTag;
+    hkInt32 m_fileVersion;
+    hkUint8 m_layoutRules[4];
+    hkInt32 m_numSections;
+    hkInt32 m_contentsClassNameSectionIndex;
+    hkInt32 m_contentsClassNameSectionOffset;
+    hkInt32 m_contentsSectionIndex;
+    hkInt32 m_contentsSectionOffset;
+    char m_contentsVersion[16];
+    hkInt32 m_pad[2];
+};
+
+class hkPackfileSectionHeader {
+public:
+    int getLocalSize() const { return m_globalFixupsOffset - m_localFixupsOffset; }
+    char m_sectionTag[19];
+    char m_nullByte;
+    hkInt32 m_absoluteDataStart;
+    hkInt32 m_localFixupsOffset;
+    hkInt32 m_globalFixupsOffset;
+    hkInt32 m_virtualFixupsOffset;
+    hkInt32 m_exportsOffset;
+    hkInt32 m_importsOffset;
+    hkInt32 m_endOffset;
+};
+
+#define hkSizeOf(A) int(sizeof(A))
+inline void* hkAddByteOffset(void* base, int offset) { return (char*)base + offset; }
+
+struct OldContents {
+    int getOffset();
+};
+
+void updateSectionHeaders(hkPackfileSectionHeader* sections, int numSections);
+
+class hkBinaryPackfileReader {
+public:
     virtual void vf00();
     virtual void vf01();
     virtual void vf02();
@@ -35,62 +84,49 @@ struct hkBinaryPackfileReader {
     virtual void vf07();
     virtual void vf08();
     virtual void vf09();
-    virtual int vf0A(PackfileHdr* hdr);
+    virtual hkResult loadEntireFileInplace(void* data, int dataSize);
     virtual void vf0b();
-    virtual void vf0c(int sec, int off);
+    virtual OldContents* getSectionDataByIndex(int sectionIndex, int offset);
 
     char pad4[0x14];
-    PackfileHdr* m_header;
-    SectionHdr* m_sections;
-    char** m_sectionData;
-    int m_numSectionData;
-    int m_capSectionData;
+    hkPackfileHeader* m_header;
+    hkPackfileSectionHeader* m_sections;
+    hkArray<void*> m_sectionData;
 
-    void fixupSections(SectionHdr* secs, int n);
-    void reallocData(int cap, int elemSize);
-    int readFirstDword();
-    int finishLoad();
+    hkResult fixupGlobalReferences();
 };
 
-int hkBinaryPackfileReader::vf0A(PackfileHdr* hdr) {
-    char buf[0x40];
-    std::memset(buf, -1, sizeof(buf));
-    *(int*)(buf + 0) = 0x57e0e057;
-    *(int*)(buf + 4) = 0x10c0c010;
-    buf[0x28] = 0;
-    if (hdr->m_magic0 != 0x57e0e057 || hdr->m_magic1 != 0x10c0c010) {
-        return 1;
-    }
-    m_header = hdr;
-    m_sections = hdr->m_numSections < 1 ? 0 : (SectionHdr*)(hdr + 1);
-    if (hdr->m_version < 4) {
-        fixupSections(m_sections, hdr->m_numSections);
-    }
-    int n = m_header->m_numSections;
-    if ((m_capSectionData & 0x3fffffff) < n) {
-        int newCap = (m_capSectionData & 0x3fffffff) * 2;
-        if (newCap <= n) newCap = n;
-        reallocData(newCap, 4);
-    }
-    m_numSectionData = n;
-    for (int i = 0; i < m_header->m_numSections; ++i) {
-        SectionHdr* s = &m_sections[i];
-        char* base = (char*)hdr + s->m_absStart;
-        int* fix = (int*)(base + s->m_localFixup);
-        int cnt = (s->m_globalFixup - s->m_localFixup) / 4;
-        for (int j = 0; j < cnt; j += 2) {
-            int src = fix[j];
-            if (src != -1) {
-                *(int*)(base + src) = (int)(base + fix[j + 1]);
-            }
+// FUNCTION: 00b47520
+hkResult hkBinaryPackfileReader::loadEntireFileInplace(void* data, int dataSize) {
+    hkPackfileHeader magic;
+    hkPackfileHeader* header = (hkPackfileHeader*)data;
+    if (header->m_magic[0] == magic.m_magic[0] && header->m_magic[1] == magic.m_magic[1]) {
+        m_header = header;
+        m_sections = header->m_numSections > 0 ? (hkPackfileSectionHeader*)(header + 1) : 0;
+        if (header->m_fileVersion < 4) {
+            updateSectionHeaders(m_sections, header->m_numSections);
         }
-        m_sectionData[i] = base;
+        m_sectionData.setSize(m_header->m_numSections);
+        for (int sectionIndex = 0; sectionIndex < m_header->m_numSections; ++sectionIndex) {
+            hkPackfileSectionHeader& section = m_sections[sectionIndex];
+            void* dataBegin = hkAddByteOffset(data, section.m_absoluteDataStart);
+            int* localFixups = (int*)hkAddByteOffset(dataBegin, section.m_localFixupsOffset);
+            for (int i = 0; i < section.getLocalSize() / hkSizeOf(hkInt32); i += 2) {
+                int srcOff = localFixups[i];
+                if (srcOff != -1) {
+                    int dstOff = localFixups[i + 1];
+                    *(void**)hkAddByteOffset(dataBegin, srcOff) = hkAddByteOffset(dataBegin, dstOff);
+                }
+            }
+            m_sectionData[sectionIndex] = dataBegin;
+        }
+        int csi = m_header->m_contentsSectionIndex;
+        int cso = m_header->m_contentsSectionOffset;
+        if (csi >= 0 && cso >= 0 && m_header->m_fileVersion < 3) {
+            int off = getSectionDataByIndex(csi, cso)->getOffset();
+            m_header->m_contentsSectionOffset = off - (int)m_sectionData[csi];
+        }
+        return fixupGlobalReferences();
     }
-    int sec = m_header->m_contentsSectionIndex;
-    if (sec >= 0 && m_header->m_contentsSectionOffset >= 0 && m_header->m_version < 3) {
-        vf0c(sec, m_header->m_contentsSectionOffset);
-        int ptr = readFirstDword();
-        m_header->m_contentsSectionOffset = ptr - (int)m_sectionData[sec];
-    }
-    return finishLoad();
+    return HK_FAILURE;
 }

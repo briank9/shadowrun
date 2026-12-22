@@ -1,0 +1,3 @@
+00669dd0	98.4	420	3	/O2 /Gy /EHsc /arch:SSE	improved from 93.6%: g_ofqLog made file-static lets cl schedule the g_log load between fill fld/fstp; volatile min store above the double conversion; left: that store lands before fild (want between fild and jge)
+00836a70	100.0	150	1	default	improved from 99.5%: MATCH, last null test written as !*(volatile unsigned*)&a->Get1D0()->f0 (volatile read in the if loads into ecx; barrier+local reused eax)
+00a62150	24.1	290	10	/O2 /Gy	improved from 5.1% (done in retry2_1979 run): hkMeshShape::getAabb with static noinline F helper from 00a62000, vertex ptrs computed inside int16/int32 branches; left: register allocation of part/t/out

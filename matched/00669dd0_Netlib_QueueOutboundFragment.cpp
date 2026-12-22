@@ -1,4 +1,4 @@
-// STATUS: 93.6% improved from 91.0%: _WriteBarrier before volatile min-result store moves it before fmul (still after fadd, want after fild); g_log still not interleaved with fill fstp
+// STATUS: 98.4% improved from 93.6%: g_ofqLog static (fixes g_log load interleave with fill fstp); volatile min store above the double conv; left: that store still lands before fild (want between fild and jge)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE
 #include <algorithm>
 #include <intrin.h>
@@ -15,7 +15,7 @@ struct LogObj {
 };
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 
-extern LogObj* g_ofqLog;                         // 0x1540988
+static LogObj* g_ofqLog;                         // 0x1540988
 
 __forceinline LogObj* OfqLog()
 {
@@ -61,10 +61,8 @@ struct OutboundFragmentQueue {
     static __forceinline double FreeRatio(unsigned used) {
         unsigned k = 0x800;
         unsigned m = std::min(k, used);
-        double d = (double)(0x800 - m);
-        _WriteBarrier();
         *(volatile unsigned*)&used = m;
-        _ReadBarrier();
+        double d = (double)(0x800 - m);
         return d * (1.0 / 2048.0);
     }
     void Add(Fragment* f);

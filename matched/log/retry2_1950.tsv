@@ -1,0 +1,2 @@
+00c08960	97.4	375	1300	/O2 /Gy	unchanged: x87 commutative order (b.x fmul, va.y fadd) - knobs 188 on old + 99 on clean Havok 5.1 rewrite (96.3), 238 self-assign sweep, 215 ref-order x helper-form, 32 param ref/type, 512 helper-form cross product, RTM/EHsc/GS-/Ob2 all <=97.4
+00af8ec0	100.0	0	1	/O2 /Gy	already MATCH in matched/ (addMul4 scalar-copy fix from the Dec 22 knobsib run); re-checked with check.py, nothing to do

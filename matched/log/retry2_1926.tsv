@@ -1,0 +1,3 @@
+00ad98f0	100.0	480	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	improved from 4.3%: full rewrite as cdecl(job, target, island): HK_TIMER_BEGIN_LIST/ADD_VALUE/END_LIST macros over hkMonitorStream (TlsGetValue dllimport, _ReadWriteBarrier before rdtsc), lock/loop over command queues with hkInt16 index (movsx bp), max2, relative-pointer val(), int numCommands = size>>4 local before the monitor macro
+00af05b0	76.5	60	1	/O2 /Gy /QIfist	unchanged: hkToIntFast inline asm (fistp dword) is out of reach per lessons; RTM same 76.5
+005da6c0	98.8	300	3	default	unchanged: row/oy load order; sink 40 variants (volatile row, direct/local sums, self-assigns, struct col/row and ox/oy, ref row) + RTM all identical or worse

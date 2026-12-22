@@ -1,4 +1,5 @@
-// STATUS: 38.6% structure/instructions match; n is held as char in cl (orig: movzx into esi, t in ecx), so t/e/n registers rotate. int n gives lea instead of in-place add x3 and swaps ka/kb regs
+// STATUS: 88.9% only n (orig esi) / entry pointer (orig edx) register swap left; unsigned int n + J_(t->n) join (knobs) fixed t in ecx
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy /arch:SSE2
 struct Entry {
   unsigned char a;
@@ -27,7 +28,7 @@ struct Key {
 bool Table_FindAndMoveToFront(Table* t, const Key* key)
 {
   unsigned int i = 0;
-  unsigned char n = t->n;
+  unsigned int n = J_(t->n);
   if (n > 0) do {
     Entry* e = &t->e[i];
     if (key->ka == e->a && key->kb == e->b) {

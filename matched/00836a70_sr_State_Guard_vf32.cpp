@@ -1,4 +1,4 @@
-// STATUS: 99.5% last null test: barrier gives `mov eax,[eax]; test eax,eax`, original uses ecx (ours reuses s's register)
+// STATUS: MATCH
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 struct Unit;
@@ -138,10 +138,7 @@ bool State_Guard::vf32() {
       a->SetSpeed(f5c * t);
     }
     if (f64 > 0.0f && a->time > f84) {
-      Sub1D0* s = a->Get1D0();
-      unsigned v = s->f0;
-      _ReadWriteBarrier();
-      if (!v)
+      if (!*(volatile unsigned*)&a->Get1D0()->f0)
         UpdateBounds();
     }
   }
