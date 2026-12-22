@@ -1,4 +1,4 @@
-// STATUS: 85.1% only eax/ecx/edx temp naming rotated one step (first divergence: entry spills this before the table load) + entry load order
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -60,13 +60,17 @@ struct RowTable {
   Grid* GetGrid(int layer, int idx) { return &lists[layer].grids[idx]; }
   Tile* GetTile(int a, int t) { return &areas[a].tiles[t]; }
 };
-struct World { char pad[0x3c0]; RowTable** tables; };
+struct RowTableHolder { RowTable* map; RowTable* Get() const { return map; } };
+struct World { char pad[0x3c0]; RowTableHolder* tables; };
 extern World* g_world;                                   // 0x1279d80
 extern int g_kindTable;                                  // 0x1279e9c
 
-inline RowTable* Tables() { return *g_world->tables; }
+inline RowTable* Tables() { return g_world->tables->Get(); }
 struct Cell { int type, idx, x, y; int Layer() const { return (type == 1 || type == 4 || type == 3) ? 1 : 0; } };
 
+inline Layer& Config(int type) { RowTable* map = Tables(); return map->layers[(type == 1 || type == 4 || type == 3) ? 1 : 0]; }
+inline int LayerOf(int type) { return (type == 1 || type == 4 || type == 3) ? 1 : 0; }
+inline Grid* FindGrid(int type, int idx) { RowTable* map = Tables(); return &map->lists[LayerOf(type)].grids[idx]; }
 struct UintPairHolder {
   unsigned bits;
   unsigned Get(int p, unsigned* a, unsigned* b);         // 0x608d60
@@ -80,18 +84,19 @@ struct Highlight {
 // FUNCTION: 00608700
 void Highlight::Draw_HighlightQuad(Cell* cell, VertexVec* out) {
   int idx = cell->idx;
-  Grid* grid = &Tables()->lists[cell->Layer()].grids[idx];
+  int type = cell->type;
+  Grid* grid = FindGrid(type, idx);
   Tile* tile = &Tables()->areas[grid->areaMap[cell->x]].tiles[cell->y];
   if (tile->used == 0) return;
   int kind = tile->MatchFirstKind(0xff3, &g_kindTable);
-  float h = Tables()->layers[cell->Layer()].height;
   float w = grid->cellW;
+  float h = Config(cell->type).height;
   CellRef c;
   grid->Scene_ApplyCommand(cell->x, cell->y, kind, &c);
   Vec3 pos;
   pos.x = c.pos.x + w * 0.5;
   pos.z = c.pos.z + w * 0.5;
-  pos.y = Tables()->layers[cell->Layer()].yoff * 0.5 + c.pos.y;
+  pos.y = Config(cell->type).yoff * 0.5 + c.pos.y;
   Vertex v;
   v.color = 0xffc8c8c8;
   v.pos.x = pos.x;
@@ -114,9 +119,9 @@ void Highlight::Draw_HighlightQuad(Cell* cell, VertexVec* out) {
         DirVec dir(ang);
         dir *= w * 4.0 * 0.5 * 0.5;
         if (a == 0) {
-          dir.x = dir.x * 0.3;
-          dir.y = dir.y * 0.3;
-          dir.z = dir.z * 0.3;
+          dir.x = dir.x * 0.3f;
+          dir.y = dir.y * 0.3f;
+          dir.z = dir.z * 0.3f;
         }
         unsigned color = 0xff32dc00;
         switch (r) {
@@ -130,7 +135,7 @@ void Highlight::Draw_HighlightQuad(Cell* cell, VertexVec* out) {
           v.pos.y = dir.y + pos.y;
           v.pos.z = dir.z + pos.z;
           ((VertexOut*)out)->PushBack(v);
-          v.pos.y = v.pos.y - 0.05;
+          v.pos.y = v.pos.y - 0.05f;
           ((VertexOut*)out)->PushBack(v);
         }
         v.color = color;

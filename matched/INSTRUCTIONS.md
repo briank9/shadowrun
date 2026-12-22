@@ -3094,3 +3094,16 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - `fst [tmp]; mov edx,[tmp]; mov [obj],edx` in pairs -> temporary 2-float struct assigned by value (00b9a68b), aligned Vec4 for xyzw (00a51d50). Byte flag stored before a local's vtable -> `__declspec(novtable)` base constructor (00a85600).
 - Handle copy with a few swapped instructions -> `volatile` per access, not on the whole entry (007c47a0, 0058dfc0). Volatile reload of the global in a guard destructor: `mov eax,[g]; lea ecx,[eax+130]` (008d5740).
 - OPEN, nearly done: 0084ddd0 99.7, 0058dfc0 99.2, 00a904b0 96.3 (RTM), 008a96c0 93.9, 00497ec0 92.7. Try `// COMPILER: RTM` in 00af6b00, 00b2bcf0, 00a72310, 00a7ae00, 00b226e0, 00ae6150, 00aaf5b0. `cmp [m],0; je; mov r,[m]` without reusing the load is unsolved in 006300b0, 0062ffe0, 0053a530, 00744e10, 00744e70, 005d9170.
+
+## LESSONS: AI MAP PROBES (Dec 22; eight of nine -> 100%: 005d6260 006059c0 005dc230 00608700 005ded50 005df1b0 005de8f0 006084b0; 005e4600 35.8 -> 69.9%)
+- eax/ecx/edx rotated through a whole function -> helper taking `int type` by value, not `const Cell&` (00608700). Int arguments loaded before float pushes -> by-value `Id()` getters (005dc230).
+- xmm roles swapped through a large float block -> reuse the existing local (`dy = h2 + dy`) instead of a second one; copy the old value first if it is still needed (005de8f0).
+- The last few wrong xmm loads -> try `Vec3 a(p.x, 0.0f, p.z)` against a copy plus `a.y = 0`, separately for each endpoint (005ded50, 005df1b0). x and z sums interleaved, `y + 0.0` computed late -> build with y = 0, `+=` a local copy of the position, then add the height (006084b0).
+- g converted before the `je` -> `down ? g*t1 : g*t2`, not `g * (down ? t1 : t2)`. `comisd a,b; ja` with a kept -> `if (a > b) return a; return b;`.
+- `mov al,[obj+N]; test al,al` instead of `cmp byte [obj+N],0` -> `volatile bool` member (005d6260). Shared tail duplicated after a call -> one result variable assigned in if/else (006059c0). Map pointer reloaded between two lookups -> call the getter each time.
+- Single and pair changes stall -> a random sample over ALL combinations, ranked by wrong instructions (solved 005df1b0 and 006084b0).
+
+## LESSONS: REPEATED ARRAY COPIES (Dec 22; 00524580 85.9 -> 100%, copies a record with five transform arrays)
+- Count in the dead parameter's home slot and the loop counter elsewhere, ours swapped, in several inlined array copies -> ONE function-level `int n` shared by all copies.
+- `fld [eax+ebx]` against `add eax,ecx; fld [eax]` in only some of N identical loops -> symbol count, not the loop's form: score errors per copy, find a count with dummies, then replace them site by site: `X()/Y()/Z()` getters on a Vec3 copy (+3), by-value instead of `const int&` parameters.
+- Same family, untested: 00523da0, 00522e00.

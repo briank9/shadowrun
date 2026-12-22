@@ -1,133 +1,140 @@
-// STATUS: 35.8% structure/EH/loop/cell math right; prologue float load+cvt order differs (p0/p1/d/q temps in different regs/slots), frame 0x118 vs 0x120, stack slot offsets shifted
+// STATUS: 69.9% rewritten; left: frame 0x11c vs 0x120 and xmm order in the delta/length and advance math
 #include <math.h>
-struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
-struct Color { int v; Color* Set(int c); };     // 0x4e8df0
-struct CTag { int v; CTag(int c) { Set(c); } CTag* Set(int c); };
-extern const float g_sphereR;                  // 0xf2e05c
+struct Vec3 {
+    float x, y, z;
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3(const Vec3& p) : x(p.x), y(p.y), z(p.z) {}
+    Vec3& operator=(const Vec3& p) { x = p.x; y = p.y; z = p.z; return *this; }
+    Vec3 operator-(const Vec3& p) const { return Vec3(x - p.x, y - p.y, z - p.z); }
+    Vec3 operator+(const Vec3& p) const { return Vec3(x + p.x, y + p.y, z + p.z); }
+    Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
+    Vec3& operator-=(const Vec3& p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
+    Vec3 operator/(float s) const { return *this * (1.0f / s); }
+    Vec3& operator+=(const Vec3& p) { x += p.x; y += p.y; z += p.z; return *this; }
+    Vec3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
+    float LengthSq() const { return x * x + y * y + z * z; }
+    float Length() const { return sqrtf(LengthSq()); }
+};
+inline Vec3 Lerp(const Vec3& p, const Vec3& d, float t) { return Vec3(d.x * t + p.x, d.y * t + p.y, d.z * t + p.z); }
+inline void Along(Vec3& o, const Vec3& p, const Vec3& d, float t) { o.x = d.x * t + p.x; o.y = d.y * t + p.y; o.z = d.z * t + p.z; }
+struct Id {
+    int value;
+    Id(int);                                       // 0x4e8df0
+};
+struct Bounds {
+    int type, unit, page, row, bit;
+    Vec3 pos;
+    Bounds();                                      // 0x5e6e40
+    bool operator!=(const Bounds&) const;          // 0x5e6d90
+};
+extern const Bounds g_invalidBounds;               // 0x10f4004
+extern const float g_positionRadius;               // 0xf2e05c
 
 namespace gaia {
 struct AIMap_PositionInfo {
-  void* field_04;
-  struct { float x, y, z; } pos;
-  float f14;
-  int f18;
-  short f1c;
-  Color color;
-  AIMap_PositionInfo(const Vec3& p, const float& r, const CTag& c) {
-    color.Set(0xff);
-    pos.x = p.x; pos.y = p.y; pos.z = p.z;
-    f14 = r;
-    f18 = 100;
-    field_04 = 0;
-    f1c = 0;
-  }
-  virtual ~AIMap_PositionInfo();               // 0x5e6e10
-  bool Overlaps(const AIMap_PositionInfo* s);  // 0x5e7230
+    virtual ~AIMap_PositionInfo();                 // 0x5e6e10
+    void* owner;
+    Vec3 pos;
+    float radius;
+    int score;
+    short flags;
+    Id id;
+    AIMap_PositionInfo(const Vec3& p, float r, const Id&) : id(0xff) {
+        pos = p;
+        radius = r;
+        score = 100;
+        owner = 0;
+        flags = 0;
+    }
+    bool Overlaps(const AIMap_PositionInfo&) const; // 0x5e7230
 };
 }
-typedef gaia::AIMap_PositionInfo PI;
-
-struct PIVec {
-    int al;
-    PI* first;
-    PI* last;
-    PI* end;
+typedef gaia::AIMap_PositionInfo Position;
+struct PositionList {
+    int allocator;
+    Position *first, *last, *limit;
+    int count, reserved;
+    PositionList() : first(0), last(0), limit(0), count(0), reserved(0) {}
+    ~PositionList();                               // 0x599460
     unsigned Size() const { return first == 0 ? 0 : last - first; }
+    void Reserve(unsigned);                        // 0x5e0a40
+    void PushBack(const Position&);                // 0x599960
 };
-struct Hits {
-    int al;
-    PI* first;
-    PI* last;
-    PI* end;
-    int a;
-    int b;
-    Hits() : first(0), last(0), end(0), a(0), b(0) {}
-    ~Hits();                                   // 0x599460
-    void reserve(unsigned n);                  // 0x5e0a40
-    void push_back(const PI& p);               // 0x599960
-};
+int Scan_MaxFieldWithFilter(const PositionList*, const Position&, const Position&); // 0x5e7620
 
-struct Bounds {
-    int type;
-    int f4;
-    int row;
-    int col;
-    int bit;
-    float x, y, z;
-    Bounds();                                  // 0x5e6e40
-    bool Same(const void* k);                  // 0x5e6d90
+struct Tile {
+    unsigned short mask, pad[3];
+    unsigned short ids[16];
+    unsigned char flags[16];
+    bool Has(int bit) const { return (mask & (1 << bit)) != 0; }
+    unsigned short GetId(int bit) const { return ids[bit] & 0xfff; }
 };
-extern char g_key_10f4004[];                   // 0x10f4004
-int Scan_MaxFieldWithFilter(void* a, PI* p, PI* q);   // 0x5e7620
-struct Grid { char pad[0x18]; char* cells; };
-struct World { char pad[0x3c0]; Grid** grid; };
-extern World* g_world;                         // 0x1279d80
-
-struct Src { char pad[0x14]; float x, y, z; };
+struct Page { Tile tiles[16]; int tail; };
+struct Map { char pad[0x18]; Page* pages; };
+struct MapHolder { Map* map; Map* Get() const { return map; } };
+struct World { char pad[0x3c0]; MapHolder* maps; };
+extern World* g_world;                             // 0x1279d80
 
 struct PathCheck {
-    int pad_0[2];
-    float height;     // +0x08
-    float margin;     // +0x0c
-    int pad_10[4];
-    short* rowMap;    // +0x20
-    void Query(Vec3* p, Bounds* b, int f);     // 0x5db8f0
-    bool Check(Src* a, Src* b, PIVec* items);
+    int unit, type;
+    float height, width;
+    int pad10[4];
+    short* pageMap;
+    void Query(const Vec3& p, Bounds& out, int flag); // 0x5db8f0
+    float Width() const { return width; }
+    bool Check(const Bounds& from, const Bounds& to, const PositionList* list);
 };
 
 // FUNCTION: 005e4600
-bool PathCheck::Check(Src* a, Src* b, PIVec* items)
+bool PathCheck::Check(const Bounds& from, const Bounds& to, const PositionList* list)
 {
-    Hits hits;
-    Vec3 p0(a->x, height + a->y, a->z);
-    Vec3 p1(b->x, height + b->y, b->z);
-    float dx = p1.x - p0.x;
-    float dy = p1.y - p0.y;
-    float dz = p1.z - p0.z;
-    float len = (float)sqrt(dx * dx + dy * dy + dz * dz);
-    Vec3 q1(dx * 0.25 + p0.x, dy * 0.25 + p0.y, dz * 0.25 + p0.z);
-    Vec3 q3(dx * 0.75 + p0.x, dy * 0.75 + p0.y, dz * 0.75 + p0.z);
-    if (len < margin) return true;
-    float inv = 1.0 / len;
-    float nx = inv * dx;
-    float ny = inv * dy;
-    float nz = dz * inv;
-    float step = margin * 0.6;
-    float t = step;
-    float sx = nx * step;
-    float sy = step * ny;
-    float sz = nz * step;
-    p0.x = sx + p0.x;
-    p0.y = sy + p0.y;
-    p0.z = p0.z + sz;
-    float r = len / 3.0;
-    PI s1(q1, r, CTag(0xfe));
-    PI s2(q3, r, CTag(0xfe));
-    if (items) {
-        PI* it = items->first;
-        PI* last = items->last;
-        hits.reserve(items->Size());
-        for (; it != last; ++it) {
-            if ((it->Overlaps(&s1) || it->Overlaps(&s2)) && it->f18 >= 6)
-                hits.push_back(*it);
+    PositionList nearby;
+    Vec3 point(from.pos);
+    point.y += height;
+    Vec3 target(to.pos);
+    target.y += height;
+    float dx = target.x - point.x;
+    float dy = target.y - point.y;
+    float dz = target.z - point.z;
+    Vec3 delta(dx, dy, dz);
+    float length = sqrtf(delta.LengthSq());
+    Vec3 quarter;
+    Along(quarter, point, delta, 0.25f);
+    Vec3 threeQuarters;
+    Along(threeQuarters, point, delta, 0.75f);
+    if (length < Width()) return true;
+    delta = delta / length;
+    float step = Width() * 0.6f;
+    float travelled = step;
+    Vec3 advance(delta.x * step, delta.y * step, delta.z * step);
+    point += advance;
+
+    Position first(quarter, length / 3.0f, Id(0xfe));
+    Position second(threeQuarters, length / 3.0f, Id(0xfe));
+    if (list) {
+        Position* it = list->first;
+        Position* end = list->last;
+        nearby.Reserve(list->Size());
+        for (; it != end; ++it) {
+            if ((it->Overlaps(first) || it->Overlaps(second)) && it->score >= 6)
+                nearby.PushBack(*it);
         }
     }
-    Bounds bd;
-    Query(&p0, &bd, 0);
-    PI s3(Vec3(b->x, b->y + 1.0, b->z), g_sphereR, CTag(0xfe));
-    while (len - margin > t) {
-        if (!bd.Same(b) || !bd.Same(g_key_10f4004)) break;
-        Grid* g = *g_world->grid;
-        unsigned short* cell = (unsigned short*)(rowMap[bd.row] * 900 + bd.col * 0x38 + g->cells);
-        if ((cell[0] & (1 << bd.bit)) == 0) return false;
-        if ((cell[bd.bit + 4] & 0xfff) == 0xfff) return false;
-        PI s4(Vec3(bd.x, bd.y + 1.0, bd.z), g_sphereR, CTag(0xfe));
-        if (Scan_MaxFieldWithFilter(&hits, &s4, &s3) >= 6) return false;
-        p0.x = sx + p0.x;
-        p0.y = sy + p0.y;
-        p0.z = p0.z + sz;
-        t = t + step;
-        Query(&p0, &bd, 0);
+    Bounds current;
+    Query(point, current, 0);
+    Id goalId(0xfe);
+    Position goal(Vec3(to.pos.x, to.pos.y + 1.0f, to.pos.z), 0.4f, goalId);
+    while (travelled < length - Width() && current != to && current != g_invalidBounds) {
+        Map* map = g_world->maps->Get();
+        const Tile& tile = map->pages[pageMap[current.page]].tiles[current.row];
+        if (!tile.Has(current.bit) || tile.GetId(current.bit) == 0xfff) return false;
+        Id hereId(0xfe);
+        Position here(Vec3(current.pos.x, current.pos.y + 1.0f, current.pos.z), 0.4f, hereId);
+        if (Scan_MaxFieldWithFilter(&nearby, here, goal) >= 6) return false;
+        point += advance;
+        travelled += step;
+        Query(point, current, 0);
     }
     return true;
 }

@@ -1,4 +1,4 @@
-// STATUS: 59.5% 576/572 bytes, shifted tile lookup loads, handle spills and final search argument registers
+// STATUS: MATCH
 struct Elem {
   int d[8];
   unsigned bits;
@@ -53,10 +53,10 @@ struct Map {
     char pad0[0x20];
     short* areaMap;
     char pad24[0x1c];
-    int GetTile(int area, int cell, int id) const;
+    unsigned short GetTile(int area, int cell, int id) const;
     int Resolve(const Bounds& b, int tile, const PosInfo& pos, int, int); // 0x5e4e70
 };
-struct Layer { Map* maps; int size; };
+struct Layer { Map* maps; int size; Map& operator[](int i) { return maps[i]; } };
 struct TileBlock { int a, b; unsigned short t[1]; };
 struct Grid {
     char pad0[0x16];
@@ -64,21 +64,16 @@ struct Grid {
     TileBlock* tiles;
     char pad1c[0x14];
     Layer layers[2];
-    Map* GetMap(int type, int row) {
-        int k;
-        if (type == 1 || type == 4 || type == 3)
-            k = 1;
-        else
-            k = 0;
-        return &layers[k].maps[row];
-    }
+    Map* GetMap(int type, int row) { return &layers[(type == 1 || type == 4 || type == 3) ? 1 : 0][row]; }
 };
-struct World { char pad0[0x3c0]; Grid** grid; };
+struct GridHolder { Grid* map; Grid* Get() const { return map; } };
+struct World { char pad[0x3c0]; GridHolder* grid; };
 extern World* g_world;
-inline int Map::GetTile(int area, int cell, int id) const
+inline Grid* Cur() { return g_world->grid->Get(); }
+inline unsigned short Map::GetTile(int area, int cell, int id) const
 {
     int k = areaMap[area] * 0x1c2 + cell * 0x1c + id;
-    return (*g_world->grid)->tiles->t[k] & 0xfff;
+    return Cur()->tiles->t[k] & 0xfff;
 }
 
 struct Entry { int pad0; int packed; };
@@ -104,24 +99,23 @@ int Pathfind::FindRouteToPos(const State& params)
     ResetLists();
     state = params;
 
-    Grid* g = *g_world->grid;
-    Map* source = g->GetMap(params.start.type, params.start.Row());
-    Map* target = g->GetMap(params.goal.type, params.goal.Row());
+    Map* source = Cur()->GetMap(params.start.type, params.start.Row());
+    Map* target = Cur()->GetMap(params.goal.type, params.goal.Row());
     int a = source->GetTile(params.start.area, params.start.cell, params.start.id);
     int b = target->GetTile(params.goal.area, params.goal.cell, params.goal.id);
     int from = source->Resolve(params.start, a, params.pos, 0, 1);
     int to = target->Resolve(params.goal, b, params.pos, 0, 0);
     if (from == -1 || to == -1)
         return -1;
-    if (!(*g_world->grid)->special && a != b && !a && b < 0xfef &&
+    if (!Cur()->special && a != b && !a && b < 0xfef &&
         !params.Allowed() && !params.Allowed2())
         return -1;
 
-    Entry* first = Lookup_EntryAddrFromHandle(from);
-    Entry* last = Lookup_EntryAddrFromHandle(to);
-    Obj_DecodePackedFields(first->packed, start);
-    Obj_DecodePackedFields(last->packed, goal);
-    if (!(*g_world->grid)->special)
-        return Init(from, to, 2000);
-    return Init(from, to, params.limit);
+    Entry& first = *Lookup_EntryAddrFromHandle(from);
+    Entry& last = *Lookup_EntryAddrFromHandle(to);
+    Obj_DecodePackedFields(first.packed, start);
+    Obj_DecodePackedFields(last.packed, goal);
+    int r;
+    if (!Cur()->special) r = Init(from, to, 2000); else { int limit = params.limit; r = Init(from, to, limit); }
+    return r;
 }

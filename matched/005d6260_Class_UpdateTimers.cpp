@@ -1,4 +1,4 @@
-// STATUS: 51.8% structure/frame/EH match; q=*g->q for Find lands in ecx (orig eax + mov ecx,eax, +2 bytes shifts the rest); color/Add arg regs rotated one step. volatile flags needed to stop slot sharing/tail merge
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -18,7 +18,8 @@ struct Marker {
 struct Planner { int pad; void Add(const Marker& m); };
 struct Query { bool Find(Path* p, void* a, Planner* b); };
 inline bool CallFind(Query* q, Path* p, void* a, Planner* b) { return q->Find(p, a, b); }
-struct QHolder { char pad[0x3c0]; Query** q; };
+struct QueryHolder { Query* map; Query* Get() const { return map; } };
+struct QHolder { char pad[0x3c0]; QueryHolder* q; };
 extern QHolder* g_queryHolder;
 
 struct Vec36 { int pad; E* first; E* last; E* end; int Count() const; };
@@ -43,7 +44,7 @@ struct L3 {
 };
 struct L2 {
     int pad0;
-    char busy;
+    volatile bool busy;
     char padc[3];
     int pad1[(0xe0 - 8) / 4];
     V v;
@@ -104,7 +105,7 @@ void World::UpdateTimers() {
     else if ((unsigned char)(flags >> 3) & 1)
         r = e.Start(&path, 0, 0);
     else {
-        if (CallFind(*g_queryHolder->q, &path, (char*)this + 0xd4, &planner))
+        if (CallFind(g_queryHolder->q->Get(), &path, (char*)this + 0xd4, &planner))
             r = d.Start(&path, 0, 0);
         else
             r = CheckQueueState();
@@ -134,7 +135,7 @@ retry:
             }
         }
         res = 3;
-    } else if (r == 1 && c.busy == 0) {
+    } else if (r == 1 && !c.busy) {
         UpdateLists();
         res = 2;
     } else
