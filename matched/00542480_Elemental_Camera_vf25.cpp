@@ -1,4 +1,5 @@
 // STATUS: 92.6% Only SSE operand order and scheduling inside the six inlined plane transforms differ, plus one swapped add in the projection copy loop.
+// DOES: [Rendering] Saves the camera: keeps the previous matrices, copies the current ones and moves the six view planes into the world.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

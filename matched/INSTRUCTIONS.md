@@ -3430,3 +3430,9 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - `jne L; mov r,[arg]; jmp X+n`, with the same load before a later `jne` -> the shared code is written in both branches and cl merged the tails.
 - Quaternion rotation in SSE2 Havok code -> take the helpers from the matched 00b3c240 (looped `addMul4` there, unrolled `addMul` elsewhere). UNTRIED: 00bd4f80 (28.5%) still has the old helper.
 - OPEN: 00bd4340, 35 of its instructions wrong with offsets masked; duplicate the miss code in both branches and find what keeps `surface.w` in memory (matched/scratch/hard_ik/notes.md).
+
+## LESSONS: MATRIX PRODUCTS, THIRD TRY (Dec 22; 0096ba50 83.1 -> 94.9%, 00968600 95.9 -> 97.4%, 00542480 92.6% unchanged)
+- Roles or registers wrong in the LAST of two matrix products -> vary the accessors of the EARLIER product, even if it is already exact. Its own rows get worse at first, so score the blocks separately (0096ba50: 32 wrong rows to 0 or 1 in one column from by-value `Get()` in the first product).
+- x and y terms swapped in all rows of a product -> name the first product of every element, `const double f = (double)a[i][0] * b[0].x;`, then search the earlier product again (00968600, 24 -> 11 rows).
+- Three quaternion slots rotated and one should reuse a dead vector's slot -> an inner scope for that one (00968600). Always retest a search winner without its unused locals (00542480: 93.2% falls to 19.9%).
+- OPEN, matched/scratch/hard_retry3/notes.md: 00968600, continue from cand_68_1.cpp (96.7% but only 19 wrong rows); 0096ba50, 60 rows; 00542480, a natural replacement for two dead pointers in `Invert`.
