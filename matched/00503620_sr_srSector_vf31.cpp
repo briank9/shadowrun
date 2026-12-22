@@ -1,4 +1,4 @@
-// STATUS: 96.1% Stack locals use different offsets. Inner portal loop loads the plane X term in a different order.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 struct AllocDesc { void* h; };
@@ -6,8 +6,7 @@ extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
-void* operator new[](unsigned bytes, const AllocDesc& d); // 0x4010e1
-__forceinline void* operator new[](unsigned int bytes, AllocDesc& d) {
+inline void* operator new[](unsigned int bytes, AllocDesc& d) {
     void* p = Mem_AllocWithTlsHeap(bytes, d.h);
     if (!p) throw std::bad_alloc();
     return p;
@@ -16,10 +15,10 @@ inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 template<class T> struct Array {
     T* data;
     int capacity;
-    template<class D> __forceinline void ResizeKeep(int n, int keep, D& desc) {
+    __forceinline void ResizeKeep(int n, int keep) {
         if (n == capacity) return;
         if (n > 0) {
-            T* nd = new (desc) T[n];
+            T* nd = new (g_allocDesc) T[n];
             if (data) {
                 int c = keep < capacity ? keep : capacity;
                 while (c) { --c; nd[c] = data[c]; }
@@ -40,18 +39,17 @@ template<class T> struct Vec {
     Vec() : count(0), reserved(0) { arr.data = 0; arr.capacity = 0; }
     ~Vec() { if (arr.data) delete[] arr.data; }
     T& operator[](int i) const { return arr.data[i]; }
-    template<class D> __forceinline void PushBack(T item, D& desc) {
+    __forceinline void PushBack(T item) {
         int n = count;
-        Reserve(n+1, n, desc);
-        count = n+1;
+        SetCount(n+1);
         arr.data[n] = item;
     }
-    template<class D> __forceinline void Reserve(int n, const int& keep, D& desc) {
+    __forceinline void Reserve(int n, const int& keep) {
         if (n > reserved) reserved = n;
-        if (n > arr.capacity) arr.ResizeKeep(reserved, keep, desc);
+        if (n > arr.capacity) arr.ResizeKeep(reserved, keep);
     }
-    template<class D> __forceinline void SetCount(int n, D& desc) {
-        Reserve(n, count, desc);
+    __forceinline void SetCount(int n) {
+        Reserve(n, count);
         count = n;
     }
 };
@@ -73,11 +71,12 @@ struct Record {
 };
 struct Portal {
     char pad[0x30];
-    float x, y, z, w;
+    Vec3 normal;
+    float w;
     char pad40[0x70 - 0x40];
     unsigned short index, extra;
     char pad74[0xc];
-    float Distance(const Vec3& p) const { return y*p.y + x*p.x + z*p.z + w; }
+    float Distance(const Vec3& p) const { const Vec3& n = normal; return n.x*p.x + n.y*p.y + n.z*p.z + w; }
     bool Overlap(const Vec3&);                             // 0x4fd7a0
     bool ComputePlanes(Record&, const Vec3&);              // 0x4feb40
 };
@@ -148,7 +147,7 @@ void srSector::vf31(Camera* camera, void* context, Vec<Frustum*>* active, Vec<Fr
     if (f->start >= 0) return;
     if (!f->sector) {
         f->sector = this;
-        active->PushBack(f, (const AllocDesc&)g_allocDesc);
+        active->PushBack(f);
     }
     f->start = f->count;
     f->ReserveAndFill(camera, this, parent, frusta, extra, threshold);
@@ -162,14 +161,14 @@ void srSector::vf31(Camera* camera, void* context, Vec<Frustum*>* active, Vec<Fr
         int other = link->sectors ^ index;
         LinkRecord* entry = &(*records)[id];
         if (!entry->link) {
-            visited->PushBack(entry, (const AllocDesc&)g_allocDesc);
+            visited->PushBack(entry);
             entry->link = link;
             entry->from = f;
             entry->to = &(*frusta)[other];
         }
         Vec<Record> planes;
         unsigned remaining = portals[i].extra;
-        planes.SetCount(remaining + 1, (const AllocDesc&)g_allocDesc);
+        planes.SetCount(remaining + 1);
         int used = 0;
         Portal* p = &portals[i];
         float d = p->Distance(transform.pos);
@@ -183,7 +182,7 @@ void srSector::vf31(Camera* camera, void* context, Vec<Frustum*>* active, Vec<Fr
                     link = (Link*)Resolve(scene->links[id]);
                     entry = &(*records)[id];
                     if (!entry->link) {
-                        visited->PushBack(entry, g_allocDesc);
+                        visited->PushBack(entry);
                         entry->link = link;
                         entry->from = f;
                         entry->to = &(*frusta)[other];
@@ -198,7 +197,7 @@ void srSector::vf31(Camera* camera, void* context, Vec<Frustum*>* active, Vec<Fr
                     }
                 } while (--remaining);
             }
-            planes.SetCount(used, (const AllocDesc&)g_allocDesc);
+            planes.SetCount(used);
             srSector* next = (srSector*)Resolve(scene->sectors[other]);
             next->vf31(camera, context, active, frusta, visited, records, this, &planes, threshold);
         }
