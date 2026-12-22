@@ -1,0 +1,2 @@
+004fd040	100.0	600	8	default	improved from 92.0%: unrolled 3-row loop with named refs t=m->t, v=*p outside and r=m->r[i] inside fixed mulsd roles
+009cbe50	100.0	700	6	/O2 /Gy	new file (COMPILER 1310): emitter/listener copies, Normalize + 2 Dot calls; second Dot result overwritten by b = 1 - a*k (in-place a = 1 - a*k gives the fstp/fmul [arg slot] reload)

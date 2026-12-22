@@ -1,5 +1,8 @@
-// STATUS: 92.3%
+// STATUS: 93.1%
 // FLAGS: /O1 /Oy- /Gy /Oi
+// NOTE retry2_2635: case 4/5 via CalcRows/CalcCols (store in if/else -> cols reload before imul; fixed ebx/edi),
+//   fraction = Modf(n, &fraction) (fixes pop/fstp order), cols = rows = count = 1 order. Left: frame slot order
+//   (orig -4 {name,ht,n} -8 item -0xc {hr,itemName,w,fabs tv} -0x10 {fraction,floor tv}) and fsub offsetX before rows store.
 #include <math.h>
 #include <float.h>
 
@@ -14,7 +17,10 @@ void __stdcall Xui_Attach(HXUIOBJ, HXUIOBJ);                   // b81017
 void* __stdcall Xui_Alloc(unsigned);                           // 427700
 float __stdcall Xui_Ceil(float);                               // b88132
 float __stdcall Xui_Modf(float, float*);                       // b88173
-__forceinline float Xui_Floor(float n) { return (float)floor((double)n); }
+
+union TmpB { const wchar_t* itemName; float w; HRESULT hr; };
+union TmpA { const wchar_t* name; float ht; float n; };
+__forceinline float Xui_Floor(float n) { float r = floorf(n); return r; }
 
 struct XuiList {
     HXUIOBJ h;
@@ -35,17 +41,29 @@ struct XuiList {
     HXUIOBJ* items;
     int focusIdx, rows, cols, first, focusItem;
 
-    __forceinline int NumRows(float h) const {
-        float n = (h - offsetY) / (gapY + itemH);
-        float integer;
-        float fraction = Xui_Modf(n, &integer);
+    __forceinline int NumRows(float h, float& n) const {
+        n = (h - offsetY) / (gapY + itemH);
+        float fraction;
+        fraction = Xui_Modf(n, &fraction);
         return (gapY + itemH) * fraction >= itemH ? (int)Xui_Ceil(n) : (int)Xui_Floor(n);
     }
-    __forceinline int NumCols(float w) const {
-        float n = (w - offsetX) / (gapX + itemW);
-        float integer;
-        float fraction = Xui_Modf(n, &integer);
+    __forceinline int NumCols(float w, float& n) const {
+        n = (w - offsetX) / (gapX + itemW);
+        float fraction;
+        fraction = Xui_Modf(n, &fraction);
         return (gapX + itemW) * fraction >= itemW ? (int)Xui_Ceil(n) : (int)Xui_Floor(n);
+    }
+    __forceinline void CalcRows(float h, int& out, float& n) const {
+        n = (h - offsetY) / (gapY + itemH);
+        float fraction;
+        fraction = Xui_Modf(n, &fraction);
+        if ((gapY + itemH) * fraction >= itemH) out = (int)Xui_Ceil(n); else out = (int)Xui_Floor(n);
+    }
+    __forceinline void CalcCols(float w, int& out, float& n) const {
+        n = (w - offsetX) / (gapX + itemW);
+        float fraction;
+        fraction = Xui_Modf(n, &fraction);
+        if ((gapX + itemW) * fraction >= itemW) out = (int)Xui_Ceil(n); else out = (int)Xui_Floor(n);
     }
     HRESULT AddItem(int);                                      // b8c87a
     void UpdateSequence();                                     // b925b9
@@ -54,53 +72,52 @@ struct XuiList {
 
 // FUNCTION: 00b92daa
 HRESULT XuiList::QuerySize() {
-    union { const wchar_t* name; float ht; };
-    union { const wchar_t* itemName; float w; };
-    HXUIOBJ item = 0;
-    HRESULT hr = Xui_Create(itemTemplate, &item, 1, 1, 0);
+    struct { TmpB b; HXUIOBJ item; TmpA a; } s;
+    s.item = 0;
+    HRESULT hr = Xui_Create(itemTemplate, &s.item, 1, 1, 0);
     if (hr < 0) return hr;
-    hr = Xui_GetFloatPair(item, &itemW, &itemH);
-    if (hr < 0) {
-        Xui_Finalize(item);
-        return hr;
+    s.b.hr = Xui_GetFloatPair(s.item, &itemW, &itemH);
+    if (s.b.hr < 0) {
+        Xui_Finalize(s.item);
+        return s.b.hr;
     }
     if (itemW < 1.0f || itemH < 1.0f) {
-        name = 0;
-        Xui_GetName(h, &name);
-        if (!name) name = L"(unnamed)";
-        itemName = 0;
-        Xui_GetName(item, &itemName);
+        s.a.name = 0;
+        Xui_GetName(h, &s.a.name);
+        if (!s.a.name) s.a.name = L"(unnamed)";
+        s.b.itemName = 0;
+        Xui_GetName(s.item, &s.b.itemName);
         if (itemW < 1.0f) itemW = 1.0f;
         if (itemH < 1.0f) itemH = 1.0f;
     }
-    Xui_Finalize(item);
+    Xui_Finalize(s.item);
     if (maxH < itemH) maxH = itemH;
     if (maxW < itemW) maxW = itemW;
     scaleY = (mode == 0 || mode == 1) && fabsf(maxH - itemH) >= FLT_EPSILON;
     scaleX = (mode == 0 || mode == 1) && fabsf(maxW - itemW) >= FLT_EPSILON;
     if (!scaleY) maxH = itemH;
     if (!scaleX) maxW = itemW;
-    hr = Xui_GetFloatPair(h, &w, &ht);
+    hr = Xui_GetFloatPair(h, &s.b.w, &s.a.ht);
     if (hr < 0) return hr;
     if (autoSize) {
         switch (mode) {
         case 0:
-            rows = count = NumRows(ht);
+            rows = count = NumRows(s.a.ht, s.a.n);
             cols = 1;
             scaledH = maxH;
-            { volatile float tmp = Xui_Floor(width * maxW / itemW + 0.5); scaledW = tmp; }
+            scaledW = Xui_Floor(width * maxW / itemW + 0.5);
             break;
         case 1:
-            cols = count = NumCols(w);
+            cols = count = NumCols(s.b.w, s.a.n);
             rows = 1;
-            { volatile float tmp = Xui_Floor(height * maxH / itemH + 0.5); scaledH = tmp; }
+            scaledH = Xui_Floor(height * maxH / itemH + 0.5);
             scaledW = maxW;
             break;
         case 4:
         case 5:
-            cols = NumCols(w);
-            rows = NumRows(ht);
-            count = rows * *(volatile int*)&cols;
+            CalcRows(s.a.ht, rows, s.a.n);
+            CalcCols(s.b.w, cols, s.a.n);
+            count = rows * cols;
             break;
         default:
             return 0x8000ffff;
@@ -113,7 +130,7 @@ HRESULT XuiList::QuerySize() {
             else count = 1;
         }
     } else {
-        rows = cols = count = 1;
+        cols = rows = count = 1;
     }
     if (focusIdx >= count)
         focusItem += focusIdx - count - 1;

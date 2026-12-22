@@ -1,0 +1,1 @@
+009589c0	100.0	1500	13	default	improved from 92.4%: MATCH; stats block as three flat ifs (b446&&state<2 / b446 / b446&&f[5]) instead of nested, plain t tail
