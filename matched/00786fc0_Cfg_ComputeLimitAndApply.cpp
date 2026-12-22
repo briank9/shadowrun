@@ -1,4 +1,4 @@
-// STATUS: 75.0%
+// STATUS: MATCH
 void __cdecl Net_LockEnter();             // 0x631550
 void __cdecl Network_CheckLockHoldTime(); // 0x631560
 
@@ -8,7 +8,7 @@ struct LockGuard {
     ~LockGuard() { Network_CheckLockHoldTime(); }
 };
 
-__declspec(noinline) unsigned Min(unsigned a, unsigned b) { return a < b ? a : b; }
+#include <intrin.h>
 struct Key { int a, b; };
 struct Entry { char pad_0[0x44]; unsigned limit; };
 struct Table {
@@ -91,13 +91,13 @@ void Obj::ComputeLimitAndApply()
             limit = m;
         if (g_193e588 == 7) {
             if (g_193e520.Offline()) {
-                unsigned char c = g_193e520.GetSubobject()->Cap();
-                if (limit > c)
-                    limit = c;
+                Sub* s = g_193e520.GetSubobject();
+                if (limit > s->Cap())
+                    limit = s->Cap();
             } else if (g_193e588 == 7 && g_193e520.StateEqualsOne() && g_1279fd8->slot < 4) {
                 int idx = g_1279fd8->slot;
                 if (g_153cdc0[idx] != 0)
-                    limit = Min(limit, g_1953dcc.GetOrCreate(&idx)->limit);
+                { unsigned v = g_1953dcc.GetOrCreate(&idx)->limit; if (limit < v) { v = limit; _ReadWriteBarrier(); } limit = v; }
             }
         }
         g_193e520.SetLimit(limit);

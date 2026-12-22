@@ -1,4 +1,5 @@
-// STATUS: 99.0% exact 1340/1340 bytes; IdList::push_id(o) + reusing n for m loop; only 4 local stack slot offsets (n/cnt/o/i) differ
+// STATUS: MATCH
+// was 99.0% (4 slots reversed): second count m shares the cnt-loop i slot -> union { int i; int m; }; cnt/n in one struct { unsigned cnt; int n; } in slot order
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <new>
@@ -321,9 +322,10 @@ void AI::vf01(Stream* s, unsigned int* key, Ctx2* c) {
   Stream_ReadWString(s, &f110);
   Stream_ReadWString(s, &f118);
   Stream_ReadWString(s, &f11c);
-  int n;
-  s->Read(&n, 4);
-  for (int i = 0; i < n; i++)
+  struct { unsigned cnt; int n; } L;
+  union { int i; int m; } u;
+  s->Read(&L.n, 4);
+  for (int i = 0; i < L.n; i++)
   {
     Named* st = Serial_CreateObjectFromClass(s, c, 4, DAT_01279d74);
     AddState(st);
@@ -340,9 +342,9 @@ void AI::vf01(Stream* s, unsigned int* key, Ctx2* c) {
     f118 = L"default118";
   if (f11c.IsBlank())
     f11c = L"default11c";
-  unsigned cnt = 0;
-  s->Read(&cnt, 2);
-  for (int i = 0; i < (unsigned short)cnt; i++) {
+  L.cnt = 0;
+  s->Read(&L.cnt, 2);
+  for (u.i = 0; u.i < (unsigned short)L.cnt; u.i++) {
     Ctx ctx;
     Named* o = Serial_CreateObjectFromClass(s, &ctx, 4, DAT_01279d6c);
     if (ctx.errors > 0) {
@@ -366,8 +368,8 @@ void AI::vf01(Stream* s, unsigned int* key, Ctx2* c) {
   s->Read(&fb0, 4);
   s->Read(&fc8, 1);
   Stream_ReadWString(s, &fb8);
-  s->Read(&n, 4);
-  for (int k = 0; k < n; k++) {
+  s->Read(&u.m, 4);
+  for (int k = 0; k < u.m; k++) {
     WS w;
     Stream_ReadWString(s, &w);
     names.push_back(w);

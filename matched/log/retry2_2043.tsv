@@ -1,0 +1,3 @@
+00abcd90	100.0	1500	12	/O2 /Gy	improved from 98.9%: setCross z store in ref form { float& q = z; q = ...; } fixes mul4 z operand order (found via w-before-z store order probe)
+00786fc0	100.0	900	8	default	improved from 75.0%: cap via Sub* s + s->Cap() twice; branchy min = if (limit < v) { v = limit; _ReadWriteBarrier(); } limit = v;
+00997e10	18.6	1500	12	/O2 /Gy	improved from 17.9%: COMPILER 1310; res=1 + pcs spill frame and dllimport CS now match; ebp pushed late (shrink-wrap) and begin/end reloads after find loop still differ

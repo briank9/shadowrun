@@ -1,6 +1,7 @@
-// STATUS: 20.9% esi/edi regalloc swap + sub esp 0xc vs 0x8 (550/541B)
+// STATUS: 99.6% only the big-read unsigned->float temp: ours [res slot], original reuses the size param slot
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
 
 #include <string.h>
 
@@ -43,69 +44,80 @@ struct Reader {
     int Stream_ReadBytes(void* pOut, u32 size, u32* outRead);
 };
 
+template<class T> inline T Tn(T x) { return x ? x : x; }
+static inline u32 SubI(u32& s, u32 n) { s -= n; return s; }
+static __forceinline u32 SubF(u32& s, u32 n) { s -= n; return s; }
+static inline u32 Id(u32 s) { return s; }
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 // FUNCTION: 00992f70
 int Reader::Stream_ReadBytes(void* pOut, u32 size, u32* outRead)
 {
     *outRead = 0;
     int res = 1;
+    u8* pDst = (u8*)pOut;
     if (m_pStream)
     {
-        u8* pDst = (u8*)pOut;
         u32 left = size;
         while (left > 0)
         {
             if (m_28->m_dc)
-                return 0x35;
-
+            {
+                res = 0x35;
+                break;
+            }
             if (m_avail != 0)
             {
-                u32 n = left <= m_avail ? left : m_avail;
+                u32 n = m_avail < left ? m_avail : left;
                 memcpy(pDst, m_pCur, n);
-                m_pCur += n;
+                VOL_(m_pCur) += n;
                 *outRead += n;
                 pDst += n;
-                left = size - n;
-                m_avail -= n;
-                size = left;
-            }
-            else if (left < m_bufSize)
-            {
-                u32 toRead = (m_bufSize / m_blockSize) * m_blockSize;
-                res = toRead;
-                int r = m_pStream->Read(m_pBuf, toRead, 1, m_prio, (float)toRead / m_rate, &m_avail);
-                if (r != 1)
-                    return r;
-                if (m_pStream->GetStatus() != 1)
-                    return 1;
-                m_pCur = (u8*)m_pBuf;
-                if (m_avail == 0)
-                    return toRead;
+                VOL_(m_avail) -= n;
+                u32 s2 = size - n;
+                size = s2;
+                left = s2;
             }
             else
             {
-                u32 toRead = (left / m_blockSize) * m_blockSize;
-                u32 got;
-                int r = m_pStream->Read(pDst, toRead, 1, m_prio, (float)toRead / m_rate, &got);
-                if (r != 1 || m_pStream->GetStatus() != 1)
-                    return r;
-                pDst += got;
-                left -= got;
-                *outRead += got;
-                size = left;
+                Stream* s = m_pStream;
                 if (left >= m_bufSize)
                 {
-                    m_pStream->GetInfo(&size);
-                    return 2;
+                    u32 toRead = left / m_blockSize * m_blockSize;
+                    u32 got;
+                    res = s->Read(pDst, toRead, 1, m_prio, (float)toRead / m_rate, &got);
+                    if (res != 1 || m_pStream->GetStatus() != 1)
+                        return res;
+                    pDst += got;
+                    *outRead += got;
+                    left -= got;
+                    size = left;
+                    if (left >= m_bufSize)
+                    {
+                        m_pStream->GetInfo(&size);
+                        return 2;
+                    }
+                }
+                else
+                {
+                    u32 toRead = m_bufSize / m_blockSize * m_blockSize;
+                    res = s->Read(m_pBuf, toRead, 1, m_prio, (float)toRead / m_rate, &m_avail);
+                    if (res != 1 || m_pStream->GetStatus() != 1)
+                        return res;
+                    m_pCur = (u8*)m_pBuf;
+                    if (m_avail == 0)
+                        break;
                 }
             }
         }
-        return res;
     }
-
-    u32 n = size < m_avail ? size : m_avail;
-    *outRead = n;
-    m_avail -= n;
-    memcpy(pOut, m_pMem, *outRead);
-    m_pMem += *outRead;
-    return 1;
+    else
+    {
+        u32 n = size < m_avail ? size : m_avail;
+        *outRead = n;
+        m_avail -= n;
+        memcpy(pDst, m_pMem, *outRead);
+        m_pMem += *outRead;
+    }
+    return res;
 }

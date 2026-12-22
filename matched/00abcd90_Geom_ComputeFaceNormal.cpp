@@ -9,8 +9,8 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
         const float &ay = a.y, &bz = b.z, &by = b.y, &az = a.z, &bx = b.x, &ax = a.x;
         x = bz * ay - az * by;
-        { float& q = y; q = bx * az - bz * ax; }
-        z = by * ax - ay * bx;
+        y = bx * az - bz * ax;
+        { float& q = z; q = by * ax - ay * bx; }
         w = 0.0f;
     }
     __forceinline float lengthSquared3() const { return x * x + y * y + z * z; }

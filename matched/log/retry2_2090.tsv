@@ -1,0 +1,3 @@
+00992f70	99.6	3600	38	1310 /O2 /Gy	improved from 20.9%: rewrite with u32 left copy + Stream* local in the avail==0 arm, statement order sink, knobs VOL_ stores on m_pCur/m_avail; left: unsigned->float temp slot (res vs size param slot)
+00a48e90	100.0	900	9	/O2 /Gy	improved from 96.7%: stock Havok setRotatedDir (00a487d0 template) + const ref to parent; last flip fixed by setCross nz leaf form (&v2.x)[1]
+00ad12d0	99.6	1500	17	/O2 /Gy	improved from 3.0%: full reporter rewrite with hkArray/hkSmallArray, (cap & 0x80000000) == 0 for js; left: inner loop SIB [data+off] vs [off+data]; 0046d010 named-difference forms (pa/pb/d inside the body, int and pointer offsets, Tn) all fold back (no second array)

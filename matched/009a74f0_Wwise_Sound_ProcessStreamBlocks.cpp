@@ -1,5 +1,4 @@
-// STATUS: 98.9%
-// FUNCTION: 0x009a74f0
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -96,6 +95,37 @@ extern AkUInt32 g_uTimeStamp;
 extern float g_fPerfFreq;
 extern AkInt64 g_iLastTime;
 
+struct MonitorItem {
+    AkUInt32 uType;
+    AkUInt32 uTime;
+};
+
+class AkMonitorDataCreator {
+public:
+    AkMonitorDataCreator(AkUInt32 in_type, AkUInt32 in_size)
+        : m_pData(0), m_lSize(in_size)
+    {
+        if (!g_pMonitor->bConnected)
+            return;
+        m_pData = (MonitorItem*)g_pMonitor->ringBuf.TryReserve(m_lSize);
+        if (m_pData) {
+            m_pData->uType = in_type;
+            m_pData->uTime = g_uTimeStamp;
+        }
+    }
+    ~AkMonitorDataCreator()
+    {
+        if (m_pData) {
+            MonitorData* pMon = g_pMonitor;
+            pMon->ringBuf.AdvanceAlloc(m_pData, m_lSize);
+            SetEvent(pMon->hEvent);
+        }
+    }
+    MonitorItem* m_pData;
+    AkUInt32 m_lSize;
+};
+
+// FUNCTION: 0x009a74f0
 void __cdecl Sound_ProcessStreamBlocks(AkInt64 iTime) {
     if ((g_pMonitor->uFlags & 0x1c0000) == 0) {
         return;
@@ -115,21 +145,12 @@ void __cdecl Sound_ProcessStreamBlocks(AkInt64 iTime) {
         pDevices[i].pDev = pDev;
 
         if (pDev->IsNew()) {
-            if (!g_pMonitor->bConnected) {
+            AkMonitorDataCreator creator(0x100000, 0x34);
+            if (!creator.m_pData) {
                 return;
             }
-            DevicePacket* pPkt = (DevicePacket*)g_pMonitor->ringBuf.TryReserve(0x34);
-            if (!pPkt) {
-                return;
-            }
-            pPkt->uType = 0x100000;
-            pPkt->uTime = g_uTimeStamp;
-            pDev->GetDesc(pPkt->data);
+            pDev->GetDesc(((DevicePacket*)creator.m_pData)->data);
             pDev->ClearNew();
-
-            MonitorData* pMon = g_pMonitor;
-            pMon->ringBuf.AdvanceAlloc(pPkt, 0x34);
-            SetEvent(pMon->hEvent);
         }
 
         AkUInt32 uNumStreams = pDev->GetNumStreams();
@@ -144,16 +165,11 @@ void __cdecl Sound_ProcessStreamBlocks(AkInt64 iTime) {
         }
 
         if (uNewStreams > 0) {
-            AkUInt32 uSize = uNewStreams * 0xa0 + 0x10;
-            if (!g_pMonitor->bConnected) {
+            AkMonitorDataCreator creator(0x80000, uNewStreams * 0xa0 + 0x10);
+            if (!creator.m_pData) {
                 return;
             }
-            StreamRecordPacket* pPkt = (StreamRecordPacket*)g_pMonitor->ringBuf.TryReserve(uSize);
-            if (!pPkt) {
-                return;
-            }
-            pPkt->uType = 0x80000;
-            pPkt->uTime = g_uTimeStamp;
+            StreamRecordPacket* pPkt = (StreamRecordPacket*)creator.m_pData;
             pPkt->uNumRecords = uNewStreams;
 
             AkUInt32 k = 0;
@@ -165,35 +181,23 @@ void __cdecl Sound_ProcessStreamBlocks(AkInt64 iTime) {
                     k++;
                 }
             }
-
-            MonitorData* pMon = g_pMonitor;
-            pMon->ringBuf.AdvanceAlloc(pPkt, uSize);
-            SetEvent(pMon->hEvent);
         }
     }
 
-    AkUInt32 uDataSize = uTotalStreams * 0x20 + 0x10;
-    if (!g_pMonitor->bConnected) {
-        return;
-    }
-    StreamDataPacket* pDataPkt = (StreamDataPacket*)g_pMonitor->ringBuf.TryReserve(uDataSize);
-    if (!pDataPkt) {
-        return;
-    }
+    {
+        AkMonitorDataCreator creator(0x40000, uTotalStreams * 0x20 + 0x10);
+        if (!creator.m_pData) {
+            return;
+        }
+        StreamDataPacket* pDataPkt = (StreamDataPacket*)creator.m_pData;
+        pDataPkt->uNumStreams = uTotalStreams;
+        pDataPkt->fInterval = (float)(iTime - g_iLastTime) / g_fPerfFreq;
 
-    pDataPkt->uType = 0x40000;
-    pDataPkt->uTime = g_uTimeStamp;
-    pDataPkt->uNumStreams = uTotalStreams;
-    pDataPkt->fInterval = (float)(iTime - g_iLastTime) / g_fPerfFreq;
-
-    for (AkUInt32 i = 0; i < uNumDevices; ++i) {
-        for (AkUInt32 j = 0; j < pDevices[i].uNumStreams; ++j) {
-            pDevices[i].pDev->GetStreamProfile(j)->GetStreamData(&pDataPkt->streams[j]);
+        for (AkUInt32 i = 0; i < uNumDevices; ++i) {
+            for (AkUInt32 j = 0; j < pDevices[i].uNumStreams; ++j) {
+                pDevices[i].pDev->GetStreamProfile(j)->GetStreamData(&pDataPkt->streams[j]);
+            }
         }
     }
-
-    MonitorData* pMon = g_pMonitor;
-    pMon->ringBuf.AdvanceAlloc(pDataPkt, uDataSize);
-    SetEvent(pMon->hEvent);
     g_iLastTime = iTime;
 }

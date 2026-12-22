@@ -1,4 +1,4 @@
-// STATUS: 99.9%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <new>
@@ -114,6 +114,7 @@ struct List {
 int __stdcall TestHandlePools(void* context)
 {
     unsigned total = 0;
+    unsigned batch; // function-scope and reused as the pool-offset temp below: keeps the spill reload order at the remove-loop exit
     Array<Array<TestNode*> > nodes;
     Array<Array<Handle> > handles;
     Array<Count> counts;
@@ -121,7 +122,9 @@ int __stdcall TestHandlePools(void* context)
     handles.Resize(5);
     counts.Resize(5);
     for (unsigned i = 0; i < 5; ++i) {
-        Pool* pool = g_pools[i];
+        // named difference variable: gives SIB [counts IV + diff] (cl own strength reduction always emits [diff + IV])
+        Pool** pp = &g_pools[i]; Count* c = &counts[i]; batch = (char*)pp - (char*)c;
+        Pool* pool = *(Pool**)((char*)c + batch);
         counts[i].value = pool->Count();
         total += counts[i].value;
         nodes[i].Resize(counts[i].value);
@@ -138,7 +141,7 @@ int __stdcall TestHandlePools(void* context)
     List retained;
     unsigned retainedCount = 0;
     while (created < 100000 || removed < created) {
-        unsigned batch = Rand_NextWord() % 49 + 1;
+        batch = Rand_NextWord() % 49 + 1;
         float r = Rand01();
         if (created < 100000 && batch + live <= total && (!(r < live / 8000.0f) || batch > live)) {
             for (unsigned i = 0; i < batch; ++i) {

@@ -1,4 +1,4 @@
-// STATUS: 99.2% length and absolute difference swap stack slots (7 offsets)
+// STATUS: MATCH
 #include <math.h>
 
 inline float Abs(float v) {
@@ -56,7 +56,10 @@ struct Slot {
 // FUNCTION: 005de1d0
 bool Slot::SphereSweepTest(const CellRef* a, const CellRef* b, const Range* r, const float* height)
 {
-    float dist = (b->pos - a->pos).LengthSq();
+    // Named refs to both positions change the use counts and fix the dead-arg-slot choice of len vs the Abs temp.
+    const Vec3& bp = b->pos;
+    const Vec3& ap = a->pos;
+    float dist = (bp - ap).LengthSq();
     // The first comparison rejects short distances. The last also rejects NaNs.
     if (!(dist < (double)r->min * r->min) &&
         ((double)r->max * r->max >= dist ||
