@@ -1,11 +1,33 @@
-// STATUS: 24.3% Smartlink update. Same frame with different handle spill, virtual call loads and vector scheduling (2944 vs 2965 bytes).
+// STATUS: MATCH
+// sr::Smartlink::vf17: per-frame update. Creates the link object on first use, aims from the source or owner node, raycasts
+// 60 units, reports a biped hit or resets the tracker, and orients the link along the ray (up/right basis from world axes).
 #include <math.h>
 #pragma intrinsic(fabs)
 
 struct Vec3 {
     float x, y, z;
     Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
+    const float& operator[](int i) const { return (&x)[i]; }
+    float& operator[](int i) { return (&x)[i]; }
+    // same result as Cross, through three locals (also safe when an input is *this)
+    __forceinline void SetCross(const Vec3& a, const Vec3& b) {
+        float cx = a.y*b.z - a.z*b.y;
+        float cy = a.z*b.x - a.x*b.z;
+        float cz = a.x*b.y - a.y*b.x;
+        x = cx; y = cy; z = cz;
+    }
+    __forceinline void AddScaled(const Vec3& v, float k) { x += v.X()*k; y += v.Y()*k; z += v.Z()*k; }
+    float X() const { return x; }
+    float Y() const { return y; }
+    float Z() const { return z; }
+    void Scale(float k) { x *= k; y *= k; z *= k; }
+    __forceinline void NormalizeCopy() {
+        float a = x, b = y, c = z;
+        float s = 1.0f / sqrtf(a*a + b*b + c*c);
+        x = a*s; y = b*s; z = c*s;
+    }
     Vec3& operator=(const Vec3& v) { x=v.x; y=v.y; z=v.z; return *this; }
     Vec3 operator-(const Vec3& v) const {
         Vec3 r;
@@ -13,20 +35,29 @@ struct Vec3 {
         return r;
     }
     float Dot(const Vec3& v) const { return x*v.x + y*v.y + z*v.z; }
-    float Length() const { return sqrtf(Dot(*this)); }
+    __forceinline float Length() const { return sqrtf(Dot(*this)); }
     __forceinline void Normalize() {
-        float s = 1.0f / Length();
-        x *= s; y *= s; z *= s;
+        float l = Length(); Scale(1.0f / l);
     }
     __forceinline void Cross(const Vec3& a, const Vec3& b) {
-        Vec3 cross;
-        cross.x = a.y*b.z - a.z*b.y;
-        cross.y = a.z*b.x - a.x*b.z;
-        cross.z = a.x*b.y - a.y*b.x;
-        *this = cross;
+        x = a.y*b.z - a.z*b.y;
+        y = a.z*b.x - a.x*b.z;
+        z = a.x*b.y - a.y*b.x;
     }
-    bool NearEqual(const Vec3&, const Vec3&) const;                // 004a8f40
+    bool NearEqual(const Vec3& o, const Vec3& tol) const;           // 004a8f40
 };
+inline float FAbs(float f)
+{
+    int i = *(int*)&f & 0x7fffffff;
+    return *(float*)&i;
+}
+// 004a8f40: body visible to the original compiler, called out of line
+inline bool Vec3::NearEqual(const Vec3& o, const Vec3& tol) const
+{
+    if (FAbs(x - o.x) <= tol.x && FAbs(y - o.y) <= tol.y && FAbs(z - o.z) <= tol.z)
+        return true;
+    return false;
+}
 const Vec3& Zero();                                               // 004a8ec0
 const Vec3& Epsilon();                                            // 004a8f00
 const Vec3& Up();                                                 // 0053d440
@@ -35,18 +66,29 @@ const Vec3& Forward();                                            // 0053d3b0
 struct __declspec(align(16)) Rotation {
     Vec3 a, b, c;
     void SetFromEuler(const Vec3&);                               // 004f11a0
+    Vec3 Column(int i) const { Vec3 r; for (int j = 0; j < 3; ++j) r[j] = (&a)[j][i]; return r; }
     void Transform(Vec3& out, const Vec3& v) const {
-        out.x = a.x*v.x + b.x*v.y + c.x*v.z;
-        out.y = a.y*v.x + b.y*v.y + c.y*v.z;
-        out.z = a.z*v.x + b.z*v.y + c.z*v.z;
+        out.x = Column(0).Dot(v);
+        out.y = Column(1).Dot(v);
+        out.z = Column(2).Dot(v);
     }
 };
 struct __declspec(align(16)) Matrix {
     Vec3 a, b, c, pos;
-    void Set(const Vec3&, const Vec3&, const Vec3&, const Vec3&); // 00872ec0
+    const Vec3& Pos() const { return pos; }
+    Matrix* Set(const Vec3& r, const Vec3& u, const Vec3& f, const Vec3& p); // 00872ec0
 };
 
-struct HandleEntry { void* obj; unsigned tag; };
+// 00872ec0: body visible to the original compiler, called out of line
+inline Matrix* Matrix::Set(const Vec3& r, const Vec3& u, const Vec3& f, const Vec3& p) {
+    a.x = r.x; a.y = r.y; a.z = r.z;
+    b.x = u.x; b.y = u.y; b.z = u.z;
+    c.x = f.x; c.y = f.y; c.z = f.z;
+    pos.x = p.x; pos.y = p.y; pos.z = p.z;
+    return this;
+}
+
+struct __declspec(align(8)) HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 template<class T> struct Handle {
     unsigned id;
@@ -128,7 +170,7 @@ struct Type { bool IsAncestorOf(Type*); };                         // 00488ca0
 extern Type* g_bipedType;
 struct Actor;
 struct Query {
-    bool Cast(const Vec3&, const Vec3&, unsigned, Vec3&, Actor**, int, float, int*, unsigned char*); // 00890e90
+    bool Cast(const Vec3&, const Vec3&, unsigned short, Vec3&, Actor**, int, float, int*, unsigned char*); // 00890e90
 };
 struct Slot { Query* Get(); };                                    // 0071eb40
 struct StateRef { unsigned id; void* Get(); };                     // 006fd750
@@ -143,6 +185,9 @@ struct Actor {
     NodeRef node;
     char pad4e8[0xf90-0x4e8];
     Handle<Controller> controller;
+    unsigned short Filter() const { return id; }
+    const Vec3& Angles() const { const Vec3& r = angles; return r; }
+    __forceinline const Matrix& GetWorld(Matrix& m) { Node* n = node.Get(); return n->GetWorld(m); }
     Slot* Current();                                              // 0093f060
     bool GetFlag(void*);                                          // 007ab1a0
     bool IsActive();                                              // 007d8130
@@ -184,8 +229,7 @@ void Smartlink::vf17()
         Link* obj = CreateLink(4);
         Guard guard;
         List* list = g_game->list.Get();
-        int size = list->Size();
-        list->Reserve(size + 1);
+        list->Reserve(list->Size() + 1);
         list->Add(obj);
         obj->SetMask(-1);
         obj->Init(config.Get());
@@ -200,31 +244,31 @@ void Smartlink::vf17()
         Query* query = slot->Get();
         if (!query) return;
         Rotation rotation;
-        rotation.SetFromEuler(owner->angles);
+        rotation.SetFromEuler(owner->Angles());
         Vec3 direction;
         rotation.Transform(direction, Forward());
         if (!synced) Sync();
         Source* s = source.Get();
         Matrix world;
-        Vec3 pos = s ? s->GetMatrix().pos : owner->node.Get()->GetWorld(world).pos;
-        float offset = config.Get()->offset;
-        pos.x += direction.x * offset;
-        pos.y += direction.y * offset;
-        pos.z += direction.z * offset;
+        Vec3 pos;
+        if (s) pos = s->GetMatrix().Pos(); else pos = owner->GetWorld(world).Pos();
+        pos.AddScaled(direction, config.Get()->offset);
+        Vec3 p;
         Actor* t = target.Get();
         if (t) {
-            Vec3 p;
             t->GetPosition(p);
-            direction = p - pos;
-            direction.Normalize();
+            Vec3 d = p - pos;
+            d.Normalize();
+            direction = d;
         }
         Vec3 point;
         Actor* hit = 0;
         {
             ReadLock lock;
-            query->Cast(pos, direction, (unsigned short)owner->id, point, &hit, 2, 60.0f, 0, 0);
+            query->Cast(pos, direction, owner->Filter(), point, &hit, 2, 60.0f, 0, 0);
             if (hit && hit->type->IsAncestorOf(g_bipedType)) {
-                if (!hit->GetFlag(hit->state.Get()) && !hit->IsActive()) OnHit(hit);
+                Actor* h = hit;
+                if (!h->GetFlag(h->state.Get()) && !h->IsActive()) OnHit(h);
             } else {
                 tracker.Reset(true);
                 targetId = 0;
@@ -236,10 +280,10 @@ void Smartlink::vf17()
         forward.Normalize();
         Vec3 right, up;
         float dot = Up().Dot(forward);
-        if (fabsf(fabsf(dot) - 1.0f) > 0.05f) {
-            right.Cross(Up(), forward);
-            right.Normalize();
-            up.Cross(forward, right);
+        if (!(fabsf(fabsf(dot) - 1.0f) <= 0.05f)) {
+            right.SetCross(Up(), forward);
+            right.NormalizeCopy();
+            up.SetCross(forward, right);
         } else {
             up.Cross(forward, Right());
             up.Normalize();

@@ -2847,3 +2847,13 @@ More for the HUD family, from 0092a1b0 (35.7 -> 99.2%):
 - One row of an inlined 3x4 transform with a load above an `addsd` -> read that row through a by-value getter.
 - `mov byte [flag],0; mov [slot],reg` before the stores of a computed Vec3 -> declare those scalars before the Vec3.
 - Static-vector guards: match each to its source constant and push order before naming; the byte score does not see swapped symbols.
+
+## LESSONS: SMARTLINK (Dec 21; 00873cf0 24.3 -> 100%)
+- `noalias_sweep.py --singles` now also tests "all but one" and prints only what moves: a line `all but X` that differs from `all` means X matters together with others. A callee after which the original RELOADS the local was not visible: leave it declared.
+- Volatile handle copy 4 bytes too high with an unused dword beside it -> `__declspec(align(8))` HandleEntry.
+- eax/ecx/edx shifted by one from some point on -> bind a member to a named `const T&`, directly or in an accessor. Wrong registers in simple code early on can come from a LATER inlined matrix transform (try a `for j` loop in `Column(i)`).
+- vtable kept in ebx across two virtual calls -> nest them: `list->Reserve(list->Size() + 1)`.
+- `movzx eax,word [obj+4]` before all the pushes -> inline getter returning `unsigned short` and an `unsigned short` parameter.
+- Two Vec3 slots swapped -> assign the one that belongs lower in both if/else branches.
+- 12 extra frame bytes near a cross product -> compute into three floats and write the target; no returned Vec3.
+- `pos.x += dir.x * k` loads the scalar first only for x -> `pos.AddScaled(dir, config.Get()->offset)` with no named local.
