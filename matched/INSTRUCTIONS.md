@@ -3413,3 +3413,12 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Tail-merged identical switch cases still count for register choice -> write them separately; a `goto` back into the dispatch is the invalid-type case (00ad2d20).
 - `or [ecx+eax],1` -> `unsigned char* const flags`, then `flags[i] |= 1` (00a44010). Load moved above a store -> `__restrict` on the destination; `cmp ebp,edx` against zero -> declare the mask before the counter (00aa2c30). Members zeroed before the derived vtable store -> a base-class constructor does it (00ab37e0).
 - OPEN: 00b20630, 3 small spots (first x addition, load of `lo.y`, bit-field pointer reload); 00abf400, one swapped product pair. Ideas in matched/scratch/hard_havok7/notes.md.
+
+## LESSONS: BOX TEST AND BOX AGAINST BOX (Dec 22; 00ae6be0 6.5 -> 100%, 00afcd60 4.3 -> 99.4%; both RTM)
+- `[eax+edx]` against `[edx+eax]` in an inlined scale -> `(*this)(i) *= rs` instead of `x *= rs` (00ae6be0).
+- Rotation copied with fld/fstp but translation with mov -> per-column `hkMatrix3` copy constructor plus the implicit `hkVector4` copy. Test loop with one exit -> one combined `if (...) continue; return false;`.
+- `fld [a]; fadd [b]` swapped only on `.x` -> write the x line as `x = a.x + b.x`, the others as `(*this)(i) = a(i) + b(i)` (00afcd60).
+- Compare mask: `(a.x < x) ? 8 : 0 | ...`. Squared columns: copy first, then square in place. Declare vectors inside each block.
+- Only x87 operand or term order left -> for DIAGNOSIS add 0 to 16 dummy vectors; a count with 0 wrong rows means the logic is right and an inlined helper or local is missing.
+- A few bytes of size difference can drop check.py from 99% to 25%: compare instruction rows as well.
+- OPEN: 00afcd60, 18 of 1190 instructions (four swapped `fld [esi+60]; fmul`, one `len.x` sum); next idea: a matched Havok function with the same edge code, or a real helper that declares an hkVector4.
