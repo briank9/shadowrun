@@ -1,4 +1,4 @@
-// STATUS: 91.6%
+// STATUS: 98.6% balance/market spill slots swapped (0x28/0x2c, needs 2 more balance uses); first-resolve handle reload in eax after the tag store (orig ecx before it)
 // sr::Bot_Purchase: pick the best/second-best purchasable pair entry and try to buy it.
 struct Key {
     int lo, hi;
@@ -15,7 +15,7 @@ struct IdPair {
 struct IdHead {
     virtual void v0();
     char valid;
-    char name[0x58 - 5];
+    char name[0x48 - 5];
     IdHead() : valid(0) {}
 };
 struct Identifier : IdPair, IdHead {
@@ -34,8 +34,10 @@ struct EntryList {
 struct EntryIter {
     EntryList* list;
     Entry* cur;
+    Entry* end;
 };
 struct Iter {
+    void* list;
     Entry* cur;
     Entry* end;
     Iter() : cur(0), end(0) {}
@@ -43,7 +45,7 @@ struct Iter {
 };
 struct EntryTable {
     int data[6];
-    EntryIter Begin();   // 0x7782c0
+    __declspec(noalias) EntryIter* Begin(EntryIter* ret);   // 0x7782c0
 };
 struct Plan {
     char pad[0x18];
@@ -52,6 +54,15 @@ struct Plan {
 struct SlotKey { volatile int lo; volatile int hi; };
 inline bool operator==(const Key& a, const SlotKey& b) { return b.lo == a.lo && b.hi == a.hi; }
 inline bool operator!=(const Key& a, const SlotKey& b) { return !(a == b); }
+struct KeyP {
+    int lo, hi;
+    KeyP& operator=(const Key& o) { lo = o.lo; hi = o.hi; return *this; }
+};
+inline bool operator==(const KeyP& a, const Key& b) { return a.lo == b.lo && a.hi == b.hi; }
+inline bool operator!=(const KeyP& a, const Key& b) { return !(a == b); }
+inline bool operator==(const KeyP& a, const SlotKey& b) { return b.lo == a.lo && b.hi == a.hi; }
+inline bool operator!=(const KeyP& a, const SlotKey& b) { return !(a == b); }
+struct Second { int pad0[2]; KeyP key; int pad; int extra; };
 struct Inventory {
     char pad[0x29f];
     bool busy;
@@ -59,6 +70,7 @@ struct Inventory {
     SlotKey slots[2];
     bool Contains(Key);   // 0x952ef0
 };
+void* operator new(unsigned int, void* p);
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##A) V4(n##B) V4(n##C) V4(n##D)
 #define V64(n) V16(n##A) V16(n##B) V16(n##C) V16(n##D)
@@ -88,11 +100,11 @@ __forceinline void* ResolveMid(HandleEntry* p, const unsigned& h) {
     unsigned t = q->tag;
     volatile HandleEntry e;
     e.obj = o;
-    unsigned hh = h;
     e.tag = t;
-    unsigned __int64 a = e.tag;
+    unsigned hh = h;
     unsigned __int64 b = hh;
-    if (a == b) return e.obj;
+    unsigned __int64 a = e.tag;
+    if (b == a) return e.obj;
     return 0;
 }
 __forceinline void* ResolvePre(HandleEntry* p, const unsigned& h) {
@@ -121,6 +133,7 @@ struct Bot_Purchase {
 // FUNCTION: 008122c0
 bool Bot_Purchase::TryPairs(Plan* plan)
 {
+    union { Second second; struct { int pad[4]; EntryIter sret; } r; } u;
     Owner* owner = (Owner*)ResolveMid(&g_HandleTable[handle & 0xffff], handle);
     Inventory* inv = owner->inventory;
     Market* market = g_market;
@@ -133,12 +146,13 @@ bool Bot_Purchase::TryPairs(Plan* plan)
     id.valid = 0;
     int balance = market->Balance(id);
     Iter it;
-    it = plan->pairs.Begin();
+    it = *plan->pairs.Begin(&u.r.sret);
     float bestScore = 0.0f;
-    Key best = g_emptyKey;
-    Key second = g_emptyKey;
+    KeyP best;
+    best = g_emptyKey;
+    u.second.key = g_emptyKey;
     int bestExtra = 0;
-    int secondExtra = 0;
+    u.second.extra = 0;
     for (; it.cur != it.end; ++it.cur) {
         Entry* cur = it.cur;
         if (g_clock->now - timer > 0.5 && !inv->busy && inv->Contains(cur->key) && cur->score > 0.0f) {
@@ -149,14 +163,14 @@ bool Bot_Purchase::TryPairs(Plan* plan)
                     best = cur->key;
                     bestExtra = cur->extra;
                 } else if (bestScore < cur->score) {
-                    second = best;
-                    secondExtra = bestExtra;
+                    u.second.key.lo = best.lo; u.second.key.hi = best.hi;
+                    { int& q = u.second.extra; q = bestExtra; }
                     best = cur->key;
                     bestExtra = cur->extra;
                     bestScore = cur->score;
                 } else {
-                    second = cur->key;
-                    secondExtra = cur->extra;
+                    u.second.key = cur->key;
+                    u.second.extra = cur->extra;
                 }
             }
         }
@@ -169,9 +183,9 @@ bool Bot_Purchase::TryPairs(Plan* plan)
     bool r = Buy(slot, bestExtra, player);
     if (!r) {
         int slot2 = -1;
-        if (second != g_emptyKey && best != inv->slots[0])
+        if (u.second.key != g_emptyKey && best != inv->slots[0])
             slot2 = 1;
-        r = Buy(slot2, secondExtra, player);
+        r = Buy(slot2, u.second.extra, player);
     }
     return r;
 }

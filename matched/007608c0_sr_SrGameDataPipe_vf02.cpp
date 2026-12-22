@@ -1,6 +1,8 @@
-// STATUS: 90.9% only the player pointer after GetFlag is in edx (original eax, hoisted from both branches); rest matches
+// STATUS: MATCH
+// named App* local for g_app, flags bit 4 via p->Bit4() (no fl local), per-branch player reads (cl head-merges them), J_ on GPlayer() in the else arm
 // sr::SrGameDataPipe::vf02: writes the game-data header (flag + 14-bit length), lets the holder fill the payload,
 // patches the length or logs an overrun, and rewinds when nothing was written.
+template<class T> inline T J_(T x){ return x ? x : x; }
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };
@@ -70,7 +72,6 @@ extern Mode g_modeB;             // 0x1942ca0
 struct App { char pad_0[0xd4]; Mode* mode; };
 extern App* g_app;               // 0x1277b7c
 
-static inline bool FlagBit4(unsigned f) { return ((f >> 4) & 1) != 0; }
 
 namespace sr {
 struct SrGameDataPipe {
@@ -94,15 +95,13 @@ void sr::SrGameDataPipe::vf02(int a, int b, BitStream* s)
     unsigned n = 0;
     s->Write14(&n);
     int start = s->pos;
-    Mode* m = g_app->mode;
-    if (m == &g_modeA || m == &g_modeB) {
+    App* app = g_app;
+    if (app->mode == &g_modeA || app->mode == &g_modeB) {
         if (*g_game.GetSub() == 3) {
-            bool f = g_game.GetFlag();
-            Player* p = player;
-            if (f) {
-                unsigned fl = p->flags;
+            if (g_game.GetFlag()) {
+                Player* p = player;
                 Holder* h0 = p->holder;
-                if (FlagBit4(fl) && p->b1b0 == 0 && p->Bit3() && h0->ReadFirst() != 0) {
+                if (p->Bit4() && p->b1b0 == 0 && p->Bit3() && h0->ReadFirst() != 0) {
                     Holder* h = g_mgr1->holder;
                     Table* t = h->ReadFirst();
                     Player* p2 = player;
@@ -126,8 +125,8 @@ void sr::SrGameDataPipe::vf02(int a, int b, BitStream* s)
                     }
                 }
             } else {
-                if (p->b1b1 != 0) {
-                    Holder* h = GPlayer()->holder;
+                if (player->b1b1 != 0) {
+                    Holder* h = J_(GPlayer())->holder;
                     if (h->ReadFirst() != 0)
                         flag = h->Send(s, 1, 0);
                 }

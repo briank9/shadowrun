@@ -1,4 +1,7 @@
-// STATUS: 91.9%
+// STATUS: 95.9%
+// NOTE: position rows as double accumulators fixed case 0 rows y/z; quat is r*q (old qy row was WRONG code); quat leaf forms (J_/Pad/(&x)[i]) are no-code identity knobs. Left: case 8 pos.x 2nd product dest (in.x vs m), quat qy/qz load order: leaf-identity driven, ~2000 leaf/dummy/restrict/shape variants failed.
+__forceinline float Pad(float a) { float q = a; return q; }
+template<class T> inline T J_(T x) { return x ? x : x; }
 struct Vec3 { float x, y, z; };
 struct Mat3 {
     Vec3 r[3];
@@ -27,20 +30,28 @@ struct Xform {
     void UpdateWorldMatrix(bool update);
 };
 
-__forceinline void ApplyPosition(Pose* out, const Pose* in, const Mat3* m)
+__forceinline void ApplyPositionA(Pose* out, const Pose* in, const Mat3* m)
 {
-    out->pos.x = in->pos.x * m->r[0].x + in->pos.y * m->r[1].x + in->pos.z * m->r[2].x + m->t.x;
-    out->pos.y = in->pos.x * m->r[0].y + in->pos.y * m->r[1].y + in->pos.z * m->r[2].y + m->t.y;
-    out->pos.z = in->pos.x * m->r[0].z + in->pos.y * m->r[1].z + in->pos.z * m->r[2].z + m->t.z;
+    { double d = in->pos.x * m->r[0].x; d += in->pos.y * m->r[1].x; d += in->pos.z * m->r[2].x; d += m->t.x; out->pos.x = (float)d; }
+    { double d = in->pos.x * m->r[0].y; d += in->pos.y * m->r[1].y; d += in->pos.z * m->r[2].y; d += m->t.y; out->pos.y = (float)d; }
+    { double d = in->pos.x * m->r[0].z; d += in->pos.y * m->r[1].z; d += in->pos.z * m->r[2].z; d += m->t.z; out->pos.z = (float)d; }
+    out->radius = in->radius;
+}
+
+__forceinline void ApplyPositionB(Pose* out, const Pose* in, const Mat3* m)
+{
+    { double d = in->pos.x * m->r[0].x; d += in->pos.y * m->r[1].x; d += in->pos.z * m->r[2].x; d += m->t.x; out->pos.x = (float)d; }
+    { double d = in->pos.x * m->r[0].y; d += in->pos.y * m->r[1].y; d += in->pos.z * m->r[2].y; d += m->t.y; out->pos.y = (float)d; }
+    { double d = in->pos.x * m->r[0].z; d += in->pos.y * m->r[1].z; d += in->pos.z * m->r[2].z; d += m->t.z; out->pos.z = (float)d; }
     out->radius = in->radius;
 }
 
 __forceinline void ComposeRotation(Pose* out, const Pose* in, const Quat& r)
 {
-    out->qx = (in->qx * r.w + in->qw * r.x) + in->qz * r.y - in->qy * r.z;
-    out->qy = in->qw * in->qy + r.y * r.w + in->qx * r.z - in->qz * r.x;
-    out->qz = in->qw * r.z + in->qz * r.w + in->qy * r.x - in->qx * r.y;
-    out->qw = in->qw * r.w - in->qx * r.x - in->qy * r.y - in->qz * r.z;
+    out->qx = r.x * J_(&in->qw)[0] + r.w * in->qx + r.y * in->qz - in->qy * r.z;
+    out->qy = in->qy * r.w + r.y * in->qw + J_(&r.z)[0] * in->qx - r.x * in->qz;
+    out->qz = r.z * in->qw + r.w * in->qz + (&in->qx)[1] * r.x - r.y * in->qx;
+    out->qw = Pad(r.w) * J_(&in->qw)[0] - r.x * Pad(in->qx) - in->qy * r.y - r.z * in->qz;
 }
 
 __forceinline void CopyScale(Pose* out, const Pose* in)
@@ -60,14 +71,14 @@ __forceinline void CopyRotation(Pose* out, const Pose* in)
 
 __forceinline void TransformPosition(Pose* out, const Pose* in, const Mat3* m)
 {
-    ApplyPosition(out, in, m);
+    ApplyPositionA(out, in, m);
     CopyRotation(out, in);
     CopyScale(out, in);
 }
 
 __forceinline void Transform(Pose* out, const Pose* in, const Mat3* m)
 {
-    ApplyPosition(out, in, m);
+    ApplyPositionB(out, in, m);
     Quat r;
     r.FromMatrix(m);
     ComposeRotation(out, in, r);

@@ -1,4 +1,4 @@
-// STATUS: 91.9%
+// STATUS: 92.7% x87 cross operand order in r1.z/r2.y/r2.z and sort() tail (forwarded mov edx,edi) differ; 7 unused const float& refs before idx fix r0.z
 // FLAGS: /O2 /Gy
 // Really: intersection point of three planes (Havok convex-hull helper), returns 1 if the planes are degenerate.
 #include <math.h>
@@ -6,6 +6,7 @@ namespace hkMath {
     inline float fabs(float r) { return fabsf(r); }
 }
 extern const float g_planeEps;                        // 0x00f30dc4
+
 class __declspec(align(16)) hkVector4 {
 public:
     float x, y, z, w;
@@ -36,6 +37,7 @@ struct PlaneVertex { hkVector4 m_pos; int m_planes[3]; };
 // FUNCTION: 00b28f10
 int Geom_RayTriangleIntersect(const VertArray* planes, int ia, int ib, int ic, PlaneVertex& out)
 {
+    const float& d1_0 = planes->m_data[ia].x; const float& d1_1 = planes->m_data[ia].x; const float& d1_2 = planes->m_data[ia].x; const float& d1_3 = planes->m_data[ia].x; const float& d1_4 = planes->m_data[ia].x; const float& d1_5 = planes->m_data[ia].x; const float& d1_6 = planes->m_data[ia].x;
     const int idx[3] = { ia, ib, ic };
     hkMatrix3 r;
     for (int i = 0; i < 3; i++) r.m_col[i].setCross(planes->m_data[idx[(i+1)%3]], planes->m_data[idx[(i+2)%3]]);
