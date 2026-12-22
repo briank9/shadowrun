@@ -1,4 +1,4 @@
-// STATUS: 73.5% casting cur to volatile on second compare emits separate memory load (70.1% -> 73.5%)
+// STATUS: MATCH - second read goes through a __restrict local, so cl does not reuse the first load
 void Sound_Lock();
 void Sound_Unlock();
 
@@ -45,6 +45,7 @@ SlotIdx SoundMgr::FindSlotForSource(Source* src)
       break;
     }
   }
-  if (Valid() && *(volatile unsigned*)&cur != found) return SlotIdx(4);
+  const unsigned* __restrict c = &cur;
+  if (Valid() && *c != found) return SlotIdx(4);
   return SlotIdx(found);
 }

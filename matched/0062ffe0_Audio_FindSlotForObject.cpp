@@ -1,4 +1,4 @@
-// STATUS: 71.1% - unneeded volatile removed
+// STATUS: MATCH - second read goes through a __restrict local, so cl does not reuse the first load
 // FUNCTION: 0062ffe0
 void Audio_Lock();
 void Audio_Unlock();
@@ -28,7 +28,8 @@ SlotIndex AudioMgr::FindSlotForObject(GameObj* o) {
       }
     }
   }
-  if (cur_2d0 < 4 && cur_2d0 != idx)
+  const unsigned* __restrict c = &cur_2d0;
+  if (cur_2d0 < 4 && *c != idx)
     return SlotIndex(4);
   return SlotIndex(idx);
 }

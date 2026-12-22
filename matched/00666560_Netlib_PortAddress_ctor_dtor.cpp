@@ -1,5 +1,4 @@
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-// STATUS: 89.2% exact size (2555 bytes); SetHost uses host=h with non-volatile text[0]=0, SetPort clears text[0] before port=p, J_(sock) in Ordinal_11; remaining diffs are reuse stack slot (+0x24 vs +0x1c), eax/edx swap on port/defaultPort, and Name() volatile check
+// STATUS: 99.9% 2 instructions: original drops the result of Format() and keeps the text pointer in ebp across the call (lea ebp / push ebp), here Format() returns it in eax; with a void Format() cl swaps -1 and 1 between ebx and ebp (notes: scratch/hard_net2)
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -57,16 +56,16 @@ extern unsigned defaultPort;
 struct Text {
     char text[64];
     Text() { text[0] = 0; }
+    Text& operator=(const Text&) { text[0] = 0; return *this; }
 };
 struct PortAddress : Text {
-    virtual void Format();
+    virtual const char* Format();
     unsigned port;
     Host host;
     PortAddress() : port(0x80000000) { host.low = 0; host.high = 0x80000000; }
-    void SetHost(const Host& h) { host = h; text[0] = 0; }
-    void SetPort(unsigned p) { text[0] = 0; port = p; }
-    void Assign(const PortAddress& p) { text[0] = 0; port = p.port; host = p.host; }
-    const char* Name() { if (!*(volatile char*)text) Format(); return text; }
+    void SetHost(Host h) { host = h; text[0] = 0; }
+    void SetPort(unsigned p) { port = p; text[0] = 0; }
+    const char* Name() { return text[0] ? text : Format(); }
     void FillSockAddr(SockAddr*);
 };
 
@@ -120,9 +119,8 @@ bool Sprocket::Open(const Host& host, const unsigned& requestedPort)
                 failed = true;
             }
         }
-        struct BindData { PortAddress address; SockAddr socket; } bind;
-        PortAddress& local = bind.address;
-        SockAddr& bindAddr = bind.socket;
+        PortAddress local;
+        SockAddr bindAddr;
         if (!failed) {
             local.SetHost(host);
             if (broadcast) local.SetPort(port);
@@ -130,12 +128,12 @@ bool Sprocket::Open(const Host& host, const unsigned& requestedPort)
             int tries = 0;
             while (!failed) {
                 local.FillSockAddr(&bindAddr);
-                if (Ordinal_11(J_(sock), &bindAddr, sizeof(bindAddr)) != -1) break;
-                if (broadcast || Ordinal_27() != 0x2740 || ++tries >= 10) {
+                if (Ordinal_11(sock, &bindAddr, sizeof(bindAddr)) != -1) break;
+                if (!broadcast && Ordinal_27() == 0x2740 && ++tries < 10) {
+                    local.SetPort((local.port + 1) & 0xffff);
+                } else {
                     ERROR_LOG("failed to bind socket")
                     failed = true;
-                } else {
-                    local.SetPort((local.port + 1) & 0xffff);
                 }
             }
         }
@@ -146,7 +144,7 @@ bool Sprocket::Open(const Host& host, const unsigned& requestedPort)
                 ERROR_LOG("failed to get socket name")
                 failed = true;
             } else {
-                address.Assign(local);
+                address = local;
             }
         }
         if (!failed) {

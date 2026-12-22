@@ -1,4 +1,4 @@
-// STATUS: 73.2% only diff: natType (+0xc) loaded once into eax where original does cmp ebx,[edi+0xc] then cmp [edi+0xc],3 (no CSE); shifts the rest by 1 byte
+// STATUS: MATCH (natType read once through a const __restrict pointer: keeps cl from reusing the load; byte-proven, wording may differ)
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -41,6 +41,7 @@ extern LogObj* g_logQos1;
 extern LogObj* g_logQos3;
 
 extern const char* g_natNames[];
+inline const char* NatName(unsigned type) { return g_natNames[type]; }
 
 struct XNQOS { int a; int pending; unsigned char flags; char pad_9[0xf]; int up; int down; };
 
@@ -192,17 +193,18 @@ void LiveConn::Update()
     case 2: nat = 1; break;
     default: nat = 2; break;
     }
-    if (nat != natType) {
+    const unsigned* __restrict current = &natType;
+    if (nat != *current) {
         if (natType >= 3) {
             LAZY_LOG(p, g_logNat0, 1, "network:nat")
             int lv = p->cfg->level;
             if (p->level >= lv)
-                Log_FormatMessage(p, "nat type = %s", g_natNames[nat]);
+                Log_FormatMessage(p, "nat type = %s", NatName(nat));
         } else {
             LAZY_LOG(p, g_logNat1, 1, "network:nat")
             int lv = p->cfg->level;
             if (p->level >= lv)
-                Log_FormatMessage(p, "nat type changed from %s to %s", g_natNames[natType], g_natNames[nat]);
+                Log_FormatMessage(p, "nat type changed from %s to %s", NatName(natType), NatName(nat));
         }
         natType = nat;
     }
