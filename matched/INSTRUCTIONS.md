@@ -2766,6 +2766,12 @@ More from 006e9f10 (59.3 -> 95.8%):
 - A Vec3 loaded and stored at the same slot -> update in place, `v.AddMul(d, s)`.
 - Right instructions, slots in another order -> try by-value Vec3 copies and in-place normalize; names and most declaration orders do nothing. OPEN for 006e9f10: `diff` and `dir` must stay separate with `dir` in the first slot, and `g_one + bounce` loads bounce first.
 
+More from 008e8bd0 (68.3 -> 100%):
+- Visible bodies must be complete: everything the callee passes the pointer on to must be visible too (here the struct assignment inside `Transform::Merge`, 006ac4f0), or the local still escapes and the score does not move.
+- `mov eax,[edx+slot]` BEFORE a member `and`/store -> a real virtual call, not `obj->vt->Fn(obj)`. If every member then shifts by 0x10 in an align(16) class, put the vptr and early members in a non-aligned base class.
+- Inlined quaternion product loads `w` and `x` in the wrong order -> copy one operand inside the multiply helper (`Vector4 q; q = a;`), not at the call site.
+- A copy loop with `mov; add; add` instead of `lea; add`, loop forms do nothing -> the cause can be far away: open-coded math elsewhere belongs in an inline member helper.
+
 ## LESSONS: HUD DRAWING FAMILY (Dec 21; 0092cf20 19.5 -> 100%, 8,472 bytes)
 Same helpers (Begin, sprite draw, vector resize) in 0092aa20, 0092f040, 009316c0, 0092a1b0, all unfinished: start from the helper forms in matched/0092cf20_FUN_0092cf20.cpp.
 - Many `v * scale` temps in ONE stack slot -> one function-scope offset variable, `ofs = v; ofs.Scale(s.x, s.y);` (`Scale(float, float)` by value), not a temp from operator*. Also only one sprite cursor for the whole function.

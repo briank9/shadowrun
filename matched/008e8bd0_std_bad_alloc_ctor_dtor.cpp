@@ -1,7 +1,9 @@
-// STATUS: 68.3% Debris aggregate builder. Frame and resize loops match. Transform and quaternion SSE scheduling differ. Real size 3434 (TSV 3427).
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 #include <string.h>
+#include <math.h>
+#pragma intrinsic(sqrt)
 
 struct AllocDesc { void* heap; };
 extern AllocDesc g_allocDesc;                          // 0x11e86e0
@@ -58,23 +60,52 @@ struct __declspec(align(16)) Vector4 {
         return *this;
     }
     __forceinline void Multiply(const Vector4& a, const Vector4& b) {
-        x = a.w*b.x + b.w*a.x + a.y*b.z - a.z*b.y;
-        y = a.y*b.w + a.w*b.y + a.z*b.x - b.z*a.x;
-        z = a.z*b.w + a.w*b.z + b.y*a.x - a.y*b.x;
-        w = a.w*b.w - a.x*b.x - a.y*b.y - a.z*b.z;
+        Vector4 q; q = a;
+        x = q.w*b.x + b.w*q.x + q.y*b.z - q.z*b.y;
+        y = q.y*b.w + q.w*b.y + q.z*b.x - b.z*q.x;
+        z = q.z*b.w + q.w*b.z + b.y*q.x - q.y*b.x;
+        w = q.w*b.w - q.x*b.x - q.y*b.y - q.z*b.z;
     }
     Vector4& FromMatrix(const Matrix&); // 00468cc0
 };
-extern const float g_zero, g_one, g_two;
+extern const float g_zero, g_half, g_one, g_two;
 inline const Vector4& Zero4() { static Vector4 v(g_zero, g_zero, g_zero, g_zero); return v; }
 inline const Vector4& Identity() { static Vector4 v(g_zero, g_zero, g_zero, g_one); return v; }
 inline const Vector3& Zero3() { static Vector3 v(g_zero, g_zero, g_zero); return v; }
 
+const Vector4& Quat_Identity();                        // 0x471310
+const Vector3& Vec3_Default();                         // 0x4a8ec0
 struct __declspec(align(16)) Transform {
     Vector4 center, rotation;
     Vector3 velocity;
-    void Merge(const Transform&, const Transform&); // 006ac4f0
+    Transform() {}
+    Transform& operator=(const Transform& o) {
+        center = o.center; rotation = o.rotation; velocity = o.velocity;
+        return *this;
+    }
+    void Merge(const Transform& a, const Transform& b);
+    __forceinline void SetTransformed(const Transform& in, const Matrix& mat);
 };
+// 006ac4f0. The visible body lets cl keep `bounds` out of the escaped set.
+inline void Transform::Merge(const Transform& a, const Transform& b) {
+    float dx = b.center.x - a.center.x, dy = b.center.y - a.center.y, dz = b.center.z - a.center.z;
+    float dist = (float)sqrt(dx * dx + dy * dy + dz * dz);
+    if (a.center.w + dist <= b.center.w || a.center.w == 0.0f) {
+        if (this != &b) *this = b;
+    } else if (b.center.w + dist <= a.center.w || b.center.w == 0.0f) {
+        if (this != &a) *this = a;
+    } else {
+        rotation = Quat_Identity();
+        velocity = Vec3_Default();
+        float half = g_half;
+        float t = ((b.center.w + dist) - a.center.w) * half / dist;
+        float s = g_one - t;
+        center.x = a.center.x * s + b.center.x * t;
+        center.y = a.center.y * s + b.center.y * t;
+        center.z = a.center.z * s + b.center.z * t;
+        center.w = (a.center.w + dist + b.center.w) * half;
+    }
+}
 struct __declspec(align(16)) Matrix {
   float m[12];
   __forceinline void Inverse(const Matrix& v) {
@@ -196,18 +227,39 @@ struct AtomList {
     char pad0[0x70];
     Array<unsigned> refs;
 };
-struct AggregateVtable {
-    void* pad0[0x1c / 4];
-    void (__thiscall* Release)(Aggregate*);
-    void* pad20[(0x5c - 0x20) / 4];
-    void (__thiscall* Update)(Aggregate*, int);
-    void* pad60[3];
-    void (__thiscall* Finish)(Aggregate*);
-};
-struct Aggregate {
-    AggregateVtable* vt;
+struct AggregateBase {
+    virtual void v00();
+    virtual void v04();
+    virtual void v08();
+    virtual void v0c();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void Release();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2c();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3c();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4c();
+    virtual void v50();
+    virtual void v54();
+    virtual void v58();
+    virtual void Update(int);
+    virtual void v60();
+    virtual void v64();
+    virtual void v68();
+    virtual void Finish();
     char pad4[0x84 - 4];
     unsigned flags;
+};
+struct Aggregate : AggregateBase {
     char pad88[0xf0 - 0x88];
     Matrix world;
     Transform local;
@@ -224,6 +276,20 @@ AtomList* CreateAtomList(int);                         // 0x572620
 
 void SH_BuildBandCoefficients(float*, const float*, const float*); // 006fd460
 void ProcessAtom(int, AtomList*, Obj*, Vector4*, Bands*, Snapshot*); // 008e8610
+
+inline void Transform::SetTransformed(const Transform& in, const Matrix& mat) {
+    const float* m = mat.m;
+    const Vector4& p = in.center;
+    float px = p.x, py = p.y, pz = p.z;
+    center.x = m[0]*px + m[3]*py + m[6]*pz + m[9];
+    center.y = m[1]*px + m[4]*py + m[7]*pz + m[10];
+    center.z = m[2]*px + m[5]*py + m[8]*pz + m[11];
+    center.w = p.w;
+    Vector4 r;
+    r.FromMatrix(mat);
+    rotation.Multiply(r, in.rotation);
+    velocity = in.velocity;
+}
 
 // FUNCTION: 008e8bd0
 void BuildDebrisAggregate(int key, Cache* old, Cache* shapes, List* out)
@@ -266,32 +332,19 @@ void BuildDebrisAggregate(int key, Cache* old, Cache* shapes, List* out)
     }
     while (!old->Empty()) {
         Aggregate* prev = old->Pop();
-        prev->vt->Release(prev);
+        prev->Release();
     }
     if (!empty) {
         agg->flags &= ~0x18u;
-        agg->vt->Finish(agg);
+        agg->Finish();
         Matrix world;
         world.Set(bounds.rotation, bounds.center);
         agg->SetMatrix(world);
-        agg->vt->Update(agg, -1);
+        agg->Update(-1);
         Matrix& inverse = world;
         inverse.Inverse(agg->world);
-        const float* m = inverse.m;
-        const Vector4& p = bounds.center;
-        float px = p.x, py = p.y, pz = p.z;
-        Vector4& local = agg->local.center;
-        local.x = m[0]*px + m[3]*py + m[6]*pz + m[9];
-        local.y = m[1]*px + m[4]*py + m[7]*pz + m[10];
-        local.z = m[2]*px + m[5]*py + m[8]*pz + m[11];
-        local.w = p.w;
-        Vector4 inverseRotation;
-        inverseRotation.FromMatrix(inverse);
-        Vector4 left;
-        left = inverseRotation;
-        agg->local.rotation.Multiply(left, bounds.rotation);
-        agg->local.velocity = bounds.velocity;
-        agg->vt->Update(agg, -1);
+        agg->local.SetTransformed(bounds, inverse);
+        agg->Update(-1);
         out->Add(agg);
         for (int i = 0; i < atoms->refs.capacity; ++i) {
             unsigned* handle = &atoms->refs.data[i];
@@ -300,6 +353,6 @@ void BuildDebrisAggregate(int key, Cache* old, Cache* shapes, List* out)
             obj->aggregate = agg;
         }
     } else {
-        agg->vt->Release(agg);
+        agg->Release();
     }
 }
