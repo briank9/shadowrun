@@ -1,43 +1,46 @@
-// FUNCTION: 0x00b5d360
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
-
+// STATUS: 68.2% - stdcall, 2 parameters; constants 0 and 0x80000008 sit in swapped registers
+// FLAGS: /O2 /Gy /GS-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern "C" unsigned long g_tlsIdx; // 0x195b754
-extern "C" void __cdecl hk_00b5a910(void* a, void* b, void* c1, void* c2); // 0xb5a910
-
-struct hkTempMem {
-    void freeBlock(void* p, int size, int tag); // 0xa49ce0
+extern unsigned long g_hkThreadMemoryTls;              // 0x0195b754
+struct hkThreadMemory {
+  static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+  void deallocateChunk(void* p, int nbytes, int cls);  // 0xa49ce0
 };
-
-struct hkRootCdPoint {
-    char data[0x30];
+template <typename T> __forceinline void hkDeallocateChunk(T* const& p, int n, int cls) {
+  hkThreadMemory& mem = hkThreadMemory::getInstance();
+  mem.deallocateChunk(p, n * sizeof(T), cls);
+}
+template <typename T> struct hkArray {
+  T* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+  int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+  hkArray(T* p, int size, int cap) : m_data(p), m_size(size), m_capacityAndFlags(cap) {}
+  __forceinline ~hkArray() {
+    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+      hkDeallocateChunk<T>(m_data, getCapacity(), 0x15);
+  }
 };
-
+template <typename T, int N> struct hkInplaceArray : public hkArray<T> {
+  T m_storage[N];
+  hkInplaceArray() : hkArray<T>(m_storage, 0, N | hkArray<T>::DONT_DEALLOCATE_FLAG) {}
+};
+struct __declspec(align(16)) hkRootCdPoint { char data[0x30]; };
 struct hkCdPointCollector {
-    float m_earlyOutDistance;
-    int pad8[2];
-    hkCdPointCollector() : m_earlyOutDistance(3.40282e38f) {}
-    virtual ~hkCdPointCollector() {}
+  float m_earlyOutDistance;
+  hkCdPointCollector() { reset(); } __forceinline void reset() { m_earlyOutDistance = 3.40282e38f; }
+  virtual ~hkCdPointCollector() {}
 };
-
-struct __declspec(align(16)) hkAllCdPointCollector : public hkCdPointCollector {
-    hkRootCdPoint* m_data;
-    int m_size;
-    unsigned int m_capAndFlags;
-    int pad1c;
-    hkRootCdPoint m_local[8];
-
-    hkAllCdPointCollector() : m_data(m_local), m_size(0), m_capAndFlags(0x80000008u) {}
-    virtual ~hkAllCdPointCollector() {
-        if ((int)m_capAndFlags >= 0) {
-            hkTempMem* mem = (hkTempMem*)TlsGetValue(g_tlsIdx);
-            mem->freeBlock(m_data, (m_capAndFlags & 0x3fffffffu) * 0x30, 0x15);
-        }
-    }
+struct hkAllCdPointCollector : public hkCdPointCollector {
+  hkInplaceArray<hkRootCdPoint, 8> m_hits;
+  hkAllCdPointCollector() {}
+  virtual ~hkAllCdPointCollector() {}
 };
-
-void hk_00b5d360(void* a, void* b) {
-    hkAllCdPointCollector c1;
-    hkAllCdPointCollector c2;
-    hk_00b5a910(a, b, &c1, &c2);
+void __stdcall hk_00b5a910(void* a, void* b, hkCdPointCollector& c1, hkCdPointCollector& c2); // 0xb5a910
+// FUNCTION: 00b5d360
+void __stdcall hk_00b5d360(void* a, void* b) {
+  hkAllCdPointCollector c1;
+  hkAllCdPointCollector c2;
+  hk_00b5a910(a, b, c1, c2);
 }

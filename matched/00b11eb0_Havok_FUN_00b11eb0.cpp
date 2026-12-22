@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 10.9%
+// STATUS: MATCH - wrong parameter count (ret N of the original), file-static function (in, out), real hkVector4 copy and allocateStack helper
 // FLAGS: /O2 /Gy
 // FUNCTION: 00b11eb0
 // NAME: Havok_FUN_00b11eb0
@@ -61,44 +61,34 @@ struct OutCtx {
     unsigned char pad70[0x0c];
     float m_7c;           // +0x7c
 
-    void Init(PairIn* in);
 };
 
-static inline void* StackAlloc(unsigned int sz) {
-    StackMem* sm = (StackMem*)TlsGetValue(g_tlsIdx);
+struct PairVec4 { float x, y, z, w; __forceinline void operator=(const PairVec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; } };
+__forceinline StackMem* GetThreadMemory() { return (StackMem*)TlsGetValue(g_tlsIdx); }
+__forceinline void* StackMemAlloc(StackMem* sm, int size) {
+    int sz = ((size + 1) * 16) & ~15;
     unsigned char* cur = sm->m_cur;
     unsigned char* next = cur + sz;
-    if (next <= sm->m_end) {
-        sm->m_cur = next;
-        return cur;
-    }
+    if (next <= sm->m_end) { sm->m_cur = next; return cur; }
     return sm->AllocLarge(sz);
 }
-
-void OutCtx::Init(PairIn* in) {
-    Collidable* cA = in->m_cA;
-    Collidable* cB = in->m_cB;
-    Shape* sB = cB->m_shape;
-    Body* bB = cB->m_body;
-    Body* bA = cA->m_body;
-    Shape* sA = cA->m_shape;
-    m_bodyA = bA;
-    m_bodyB = bB;
-    m_sumRadius = sB->m_radius + sA->m_radius;
-    m_50[0] = in->m_60[0];
-    m_50[1] = in->m_60[1];
-    m_50[2] = in->m_60[2];
-    m_50[3] = in->m_60[3];
-    m_40 = in->m_p8 + 0x20;
+static __declspec(noinline) void SetupPairContext(PairIn* in, OutCtx* out) {
+    Collidable* cA = in->m_cA; Collidable* cB = in->m_cB; Shape* sA = cA->m_shape; Shape* sB = cB->m_shape; Body* bA = cA->m_body; Body* bB = cB->m_body;
+    out->m_bodyA = bA;
+    out->m_bodyB = bB;
+    out->m_sumRadius = sB->m_radius + sA->m_radius;
+    (*(PairVec4*)out->m_50) = *(PairVec4*)in->m_60;
+    out->m_40 = in->m_p8 + 0x20;
     int n = sA->GetCount();
-    m_countB = n;
-    m_countA = n;
-    void* mem = StackAlloc(((unsigned int)(n + 1) << 4) & ~0xfu);
-    m_buf = mem;
-    sA->Fill(mem);
-    float tb = bB->m_invMass * m_7c * m_7c;
-    float ta = bA->m_invMass * m_6c * m_6c;
+    out->m_countB = n;
+    out->m_countA = n;
+    out->m_buf = StackMemAlloc(GetThreadMemory(), n);
+    sA->Fill(out->m_buf);
+    float tb = bB->m_invMass * out->m_7c * out->m_7c;
+    float ta = bA->m_invMass * out->m_6c * out->m_6c;
     float eff = tb + ta;
-    m_effMass = eff;
-    m_invEffMass = (float)(1.0 / (eff + 1e-12));
+    out->m_effMass = eff;
+    out->m_invEffMass = (float)(1.0 / (eff + 1.1920928955078125e-07));
 }
+PairIn* NextPair(OutCtx** o);
+void SetupPairContextUser() { OutCtx* o; PairIn* p = NextPair(&o); SetupPairContext(p, o); }

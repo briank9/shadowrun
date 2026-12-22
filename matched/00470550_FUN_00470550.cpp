@@ -1,62 +1,22 @@
-// STATUS: 14.3% (from twin 008b14a0)
-struct Archive {
-  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-  virtual void v4(); virtual void v5(); virtual void v6();
-  virtual void Write(void* p, int n);
+// STATUS: MATCH - wrong parameter count (ret N of the original), removes a key from an index map and renumbers the rest
+struct IndexNode { IndexNode* left; IndexNode* parent; IndexNode* right; char key[0x28]; int val; __forceinline int& Value() { return val; } char color; char isnil; };
+struct IndexTree;
+struct IndexTreeIter { IndexNode* node; __forceinline IndexTreeIter() {} __forceinline IndexTreeIter(IndexNode* n) : node(n) {} };
+struct IndexTreeRange { IndexTree* owner; IndexNode* cur; IndexNode* end; };
+struct IndexTree { int alloc; IndexNode* head; int size;
+  IndexTreeIter find(const int& key);          // 0x46f400
+  IndexTreeRange* InitRange(IndexTreeRange* r);     // 0x46f6d0
+  IndexTreeIter erase(IndexTreeIter it);       // 0x46fa60
 };
-struct WS { char npad0[36]; char* s; };
-struct Node { Node* left; Node* parent; Node* right; WS key; int val; char color; char isnil; };
-struct Tree;
-struct Range { Tree* owner; Node* cur; Node* end; };
-struct Tree { int alloc; Node* head; int size; Range* InitRange(Range* r); };
-struct Info { char pad[0xc]; int ver; };
-void Archive_WriteWString(Archive* ar, WS* s);
-
-namespace gaia {
-struct gaiaCinema {
-  virtual void vf00();
-  void vf02(Archive* ar, Info* info);
-};
-}
-
-namespace sr {
-struct srCinema : gaia::gaiaCinema {
-  char pad_4[0x6c];
-  Tree tree;      // +0x70
-  char pad_7c[0x34];
-  __int64 a;      // +0xb0
-  __int64 b;      // +0xb8
-  void vf02(Archive* ar, Info* info);
-};
-
+struct IndexedNameMap { char pad[0xc]; IndexTree tree; bool Remove(const int& key); };
 // FUNCTION: 00470550
-void srCinema::vf02(Archive* ar, Info* info)
+bool IndexedNameMap::Remove(const int& key)
 {
-  gaia::gaiaCinema::vf02(ar, info);
-  if (info->ver <= 0) {
-    int n = tree.size;
-    ar->Write(&n, 4);
-    Range tmp;
-    Range* r = tree.InitRange(&tmp);
-    if (r->owner) {
-      Node* p = r->cur;
-      Node* e = r->owner->head;
-      while (p != e) {
-        Archive_WriteWString(ar, &p->key);
-        if (!p->isnil) {
-          if (!p->right->isnil) {
-            p = p->right;
-            while (!p->left->isnil) p = p->left;
-          } else {
-            Node* q;
-            while (!(q = p->parent)->isnil && p == q->right) p = q;
-            p = q;
-          }
-        }
-      }
-    }
-    ar->Write(&a, 8);
-    ar->Write(&b, 8);
-  }
-}
+  IndexTree* t = &tree;
+  IndexNode* n = t->find(key).node;
+  IndexNode* e = t->head; if (n == e) return false;
+  int index = n->val;
+  IndexTreeRange tmp; IndexTreeRange* r = t->InitRange(&tmp); if (r->owner) { n = r->cur; e = r->owner->head; }while (n != e) { if (n->Value() > index) n->Value() -= 1; if (!n->isnil) { if (!n->right->isnil) { n = n->right; while (!n->left->isnil) n = n->left; } else { IndexNode* q; while (!(q = n->parent)->isnil && n == q->right) n = q; n = q; } } }
+  IndexTreeIter i2(t->find(key).node); t->erase(i2);
+  return true;
 }

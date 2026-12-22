@@ -1,40 +1,37 @@
-// STATUS: 16.1% uninitialized_copy with 4 1-bit bitfields and try/catch(...)
-// FUNCTION: 005e8eb0
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: MATCH - same source form as its identical twin 005d48e0
+// std::_Uninit_copy-style copy-construct range of a 36-byte element {Bounds, 4 flag bits}; catch destroys and rethrows
+inline void* operator new(unsigned int, void* p) { return p; }
+inline void operator delete(void*, void*) {}
 
-#include <new>
+struct FlagRangeBounds {
+    int d[8];
+    FlagRangeBounds();                               // 0x5e6e40
+    FlagRangeBounds& operator=(const FlagRangeBounds& o);     // 0x5e6eb0
+};
 
-struct Elem36 {
-    int data[8];
-    unsigned int b0 : 1;
-    unsigned int b1 : 1;
-    unsigned int b2 : 1;
-    unsigned int b3 : 1;
-
-    void __thiscall ResetMinMax();
-    void __thiscall CopyFrom8(const Elem36& o);
-
-    Elem36(const Elem36& o) {
-        ResetMinMax();
-        b0 = 0; b1 = 0; b2 = 0; b3 = 0;
-        CopyFrom8(o);
-        b0 = o.b0;
-        b1 = o.b1;
-        b2 = o.b2;
-        b3 = o.b3;
+struct FlaggedBounds36 {
+    FlagRangeBounds b;
+    unsigned f0 : 1;
+    unsigned f1 : 1;
+    unsigned f2 : 1;
+    unsigned f3 : 1;
+    ~FlaggedBounds36() {}
+    FlaggedBounds36(const FlaggedBounds36& o) {
+        f0 = 0; f1 = 0; f2 = 0; f3 = 0;
+        b = o.b;
+        f0 = o.f0; f1 = o.f1; f2 = o.f2; f3 = o.f3;
     }
 };
 
 // FUNCTION: 005e8eb0
-Elem36* __cdecl Flags_CopyRangeStride36(Elem36* first, Elem36* last, Elem36* dest) {
-    Elem36* save = dest;
+FlaggedBounds36* Flags_CopyRangeStride36(FlaggedBounds36* first, FlaggedBounds36* last, FlaggedBounds36* dest)
+{
+    FlaggedBounds36* next = dest;
     try {
-        for (; first != last; ++first, ++dest) {
-            if (dest) {
-                new (dest) Elem36(*first);
-            }
-        }
+        for (; first != last; ++dest, ++first)
+            new (dest) FlaggedBounds36(*first);
     } catch (...) {
+        for (; next != dest; ++next) next->~FlaggedBounds36();
         throw;
     }
     return dest;

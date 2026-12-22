@@ -1,30 +1,33 @@
-// STATUS: PARTIAL 8.2%
-// FUNCTION: 0x00b44dd0
-// FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
-
-extern "C" double __cdecl sqrt(double);
-
-struct Vec4 {
+// STATUS: MATCH - file-static function, vector in esi; by-value getters in lengthSquared3, the square root goes through a double, each branch has its own mul4
+// FUNCTION: 00b44dd0
+// FLAGS: /O2 /Gy
+extern "C" double sqrt(double);
+#pragma intrinsic(sqrt)
+static __forceinline float hkSqrt(float r) { return (float)sqrt(r); }
+struct Vec4b4 {
     float x, y, z, w;
-    float clampLen(float minLen, float maxLen);
+    __forceinline float X() const { return x; }
+    __forceinline float Y() const { return y; }
+    __forceinline float Z() const { return z; }
+    __forceinline float lengthSquared3() const { return X() * X() + Y() * Y() + Z() * Z(); }
+    __forceinline void mul4(const float& s) { x *= s; y *= s; z *= s; w *= s; }
 };
-
-float Vec4::clampLen(float minLen, float maxLen) {
-    float len2 = x * x + y * y + z * z;
-    float min2 = minLen * minLen;
-    float ratio = len2 / min2;
-    if (len2 > min2) {
-        float scale;
-        float max2 = maxLen * maxLen;
-        if (max2 <= len2) {
-            scale = (maxLen * minLen) / len2;
+// Keeps the vector's length between minLen and maxLen; returns lengthSquared / minLen^2.
+static __declspec(noinline) float clampLengthRatio(Vec4b4* v, float minLen, float maxLen)
+{
+    float lenSq = v->lengthSquared3();
+    float minSq = minLen * minLen;
+    float ratio = lenSq / minSq;
+    if (lenSq > minSq) {
+        float maxSq = maxLen * maxLen;
+        if (maxSq > lenSq) {
+            double scale = hkSqrt(minSq / lenSq);
+            v->mul4((float)scale);
         } else {
-            scale = (float)sqrt(min2 / len2);
+            v->mul4(minLen * maxLen / lenSq);
         }
-        x *= scale;
-        y *= scale;
-        z *= scale;
-        w *= scale;
     }
     return ratio;
 }
+Vec4b4* NextVector();
+float clampLengthRatioUser(float a, float b) { return clampLengthRatio(NextVector(), a, b); }

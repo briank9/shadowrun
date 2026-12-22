@@ -1,69 +1,25 @@
-// FUNCTION: 0x00ac1bc0 ??0hkWorldObject@@QAE@PAUhkReferencedObject@@E@Z
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
-struct hkReferencedObject {
-    virtual ~hkReferencedObject();
-    unsigned short m_memSize;
-    unsigned short m_refCount;
-    hkReferencedObject() : m_refCount(1) {}
-    void addReference() {
-        if (m_memSize != 0) m_refCount++;
-    }
+// STATUS: 16.4% - 2 parameters, inline base constructors; zero register and store order differ
+// FLAGS: /O2 /Oy /Gy /EHs-c-
+struct hkRefShape { virtual ~hkRefShape(); unsigned short m_memSize; short m_refCount; __forceinline void addReference() const { if (m_memSize != 0) ++const_cast<hkRefShape*>(this)->m_refCount; } };
+struct hkRefObjectBase { virtual ~hkRefObjectBase(); unsigned short m_memSize; short m_refCount; __forceinline hkRefObjectBase() : m_refCount(1) {} };
+struct hkTypedHandle { int m_id; signed char m_type; signed char m_ownerOffset; short pad6; int m_filterInfo;
+  __forceinline hkTypedHandle(int type) { m_id = 0; m_type = (signed char)type; m_filterInfo = 0; m_ownerOffset = 127; }
+  __forceinline void setOwner(void* o) { m_ownerOffset = (signed char)((char*)o - (char*)this); } };
+struct hkCdBodyBase { const hkRefShape* m_shape; int m_shapeKey; const void* m_motion; const void* m_parent;
+  __forceinline hkCdBodyBase(const hkRefShape* s, const void* m) { m_motion = 0; m_parent = 0; m_shapeKey = -1; m_shape = s; } };
+struct hkPtrArray { void* m_data; int m_size; int m_cap; __forceinline hkPtrArray() : m_data(0), m_size(0), m_cap(0x80000000) {} };
+struct hkCollidableBase : hkCdBodyBase { signed char m_ownerOffset; signed char m_forceCollide; short m_quality; hkTypedHandle m_handle; int pad30;
+  __forceinline hkCollidableBase(const hkRefShape* s, const void* m, int type) : hkCdBodyBase(s, m), m_handle(type) { m_handle.setOwner(this); m_forceCollide = 0; m_quality = 0; }
+  __forceinline void setOwner(void* o) { m_ownerOffset = (signed char)((char*)o - (char*)this); } };
+struct hkLinkedCollidableBase : hkCollidableBase { hkPtrArray m_entries; __forceinline hkLinkedCollidableBase(const hkRefShape* s, const void* m, int type) : hkCollidableBase(s, m, type) {} };
+struct hkMultiThreadLock { int m_threadId; short m_lockCount; __forceinline hkMultiThreadLock() { m_threadId = -47; m_lockCount = 0; } };
+struct hkWorldObjectBase : hkRefObjectBase {
+  void* m_world; int m_userData; hkLinkedCollidableBase m_collidable; hkMultiThreadLock m_lock; char* m_name; hkPtrArray m_properties;
+  hkWorldObjectBase(const hkRefShape* shape, int type);
+  virtual ~hkWorldObjectBase();
 };
-
-struct hkArrayBase {
-    void* m_data;
-    int m_size;
-    unsigned int m_cap;
-    hkArrayBase() : m_data(0), m_size(0), m_cap(0x80000000) {}
-};
-
-struct hkLinkedCollidable {
-    hkReferencedObject* m_shape;   // +0x10
-    int m_broadPhaseHandle;        // +0x14
-    int m_zero1;                   // +0x18
-    int m_zero2;                   // +0x1c
-    char m_ownerOffset;            // +0x20
-    char m_type;                   // +0x21
-    short m_pad22;                 // +0x22
-    int m_f24;                     // +0x24
-    char m_f28;                    // +0x28
-    char m_shapeKeyOffset;         // +0x29
-    short m_pad2a;                 // +0x2a
-    int m_f2c;                     // +0x2c
-    int m_pad30;                   // +0x30
-    hkArrayBase m_arr1;            // +0x34
-};
-
-struct hkWorldObject : hkReferencedObject {
-    int m_f8;                      // +0x08
-    int m_fc;                      // +0x0c
-    hkLinkedCollidable m_coll;     // +0x10
-    int m_f40;                     // +0x40
-    short m_f44;                   // +0x44
-    short m_pad46;                 // +0x46
-    int m_f48;                     // +0x48
-    hkArrayBase m_arr2;            // +0x4c
-    hkWorldObject(hkReferencedObject* shape, unsigned char type);
-};
-
-hkWorldObject::hkWorldObject(hkReferencedObject* shape, unsigned char type)
-    : m_f8(0), m_fc(0)
-{
-    m_coll.m_zero1 = 0;
-    m_coll.m_zero2 = 0;
-    m_coll.m_broadPhaseHandle = -1;
-    m_coll.m_shape = shape;
-    m_coll.m_f24 = 0;
-    m_coll.m_f28 = type;
-    m_coll.m_f2c = 0;
-    m_coll.m_shapeKeyOffset = 0x7f;
-    m_coll.m_shapeKeyOffset = (char)((char*)&m_coll - (char*)&m_coll.m_f24);
-    m_coll.m_type = 0;
-    m_coll.m_pad22 = 0;
-    m_f40 = -0x2f;
-    m_f44 = 0;
-    m_f48 = 0;
-    m_coll.m_ownerOffset = (char)((char*)this - (char*)&m_coll);
-    if (shape) shape->addReference();
+// FUNCTION: 00ac1bc0
+hkWorldObjectBase::hkWorldObjectBase(const hkRefShape* shape, int type) : m_world(0), m_userData(0), m_collidable(shape, 0, type), m_name(0) {
+  m_collidable.setOwner(this);
+  if (shape != 0) shape->addReference();
 }

@@ -1,6 +1,5 @@
-// STATUS: 10.4% - timer read placed after a barrier as in the matched monitor-stream siblings
-// FUNCTION: 0x00a40ba0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
+// STATUS: MATCH - wrong parameter count (ret N of the original), file-static function, block size read through a const reference
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 
 #include <intrin.h>
 
@@ -21,25 +20,26 @@ struct TimerBuf {
     TimerEntry* end;
 };
 
+struct TrackQuant { unsigned char type; unsigned char packing; float scale; float offset; };
+extern "C" void __cdecl fn_00aa2c30(const unsigned char* data, const TrackQuant* q, float* out, int count);
+extern "C" void __cdecl fn_00aa3740(float* out, int count);
+extern "C" int __cdecl fn_00aa33a0(int count, const TrackQuant* q);
 struct BlockParams {
-    unsigned int out;
+    unsigned int numTracks;
     int blockSize;
     int count;
-    unsigned char b29;
-    unsigned char b28;
-    unsigned char pad[2];
-    int p30;
-    int p34;
-    int p38;
-    int p3c;
+    unsigned char packing;
+    unsigned char defaultType;
+    const float* offsets;
+    const float* scales;
+    const unsigned char* types;
+    const unsigned char* data;
 };
-
-extern "C" void __cdecl hk_00a40a80(BlockParams bp);
-
 struct CacheObj {
     int pad[0x20 / 4];
     int m_20;
     int m_24;
+    __forceinline int BlockSize() const { return m_24; }
     unsigned char m_28;
     unsigned char m_29;
     unsigned char pad2a[2];
@@ -53,53 +53,51 @@ struct CacheObj {
     int m_58;
     int m_5c;
 
-    void hk_00a40ba0(unsigned int frame, void* a2, unsigned int out) {
+};
+static __declspec(noinline) void DecompressBlock(float* out, BlockParams bp) {
+    TrackQuant q; q.packing = bp.packing; int ofs = 0;
+    for (unsigned int i = 0; i < bp.numTracks; ++i) {
+        q.offset = bp.offsets[i]; q.scale = bp.scales[i]; q.type = bp.types ? bp.types[i] : bp.defaultType;
+        fn_00aa2c30(bp.data + ofs, &q, out, bp.count);
+        fn_00aa3740(out, bp.count);
+        out += bp.blockSize;
+        ofs += fn_00aa33a0(bp.count, &q);
+    }
+}
+// FUNCTION: 00a40ba0
+static __declspec(noinline) void DecompressBlockCache(CacheObj* o, unsigned int frame, float* out, unsigned int numTracks) {
         TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx);
         TimerEntry* e = tb->cur;
         if (e < tb->end) {
             e->name = "TtdecompressBlockCacheD";
             _ReadWriteBarrier();
-            unsigned int tsc = (unsigned int)__rdtsc();
+            volatile unsigned int tsc = (unsigned int)__rdtsc();
             e->tsc = tsc;
             tb->cur = e + 1;
         }
-        int blockSize = m_24;
-        int total = m_20;
-        unsigned int blockIdx = frame / (unsigned int)blockSize;
-        int count = blockSize;
-        if (count > total) {
-            count = total;
-            blockIdx = 0;
-        }
-        int start = blockSize * (int)blockIdx;
-        if (start + count > total) {
-            count = total - start;
-        }
-        int base = m_5c;
+unsigned int blockIdx = frame / (unsigned int)o->m_24; int count = o->m_24; if (count > o->m_20) { count = o->m_20; blockIdx = 0; } if ((int)(o->m_24 * blockIdx) + count > o->m_20) count = o->m_20 - o->m_24 * blockIdx; int blockSize = o->m_24;
+        int base = o->m_5c;
         BlockParams bp;
-        bp.out = out;
+        bp.numTracks = numTracks;
         bp.blockSize = blockSize;
         bp.count = count;
-        bp.b29 = m_29;
-        bp.b28 = m_28;
-        bp.p30 = m_30 + base;
-        bp.p34 = m_34 + base;
-        bp.p38 = m_38 + base;
-        bp.p3c = m_54 * (int)blockIdx + m_3c + base;
-        hk_00a40a80(bp);
+        bp.packing = o->m_29;
+        bp.defaultType = o->m_28;
+        bp.offsets = (const float*)( o->m_30 + base);
+        bp.scales = (const float*)( o->m_34 + base);
+        bp.types = (const unsigned char*)( o->m_38 + base);
+        bp.data = (const unsigned char*)( o->m_54 * (int)blockIdx + o->m_3c + base);
+        DecompressBlock(out, bp);
 
         TimerBuf* tb2 = (TimerBuf*)TlsGetValue(g_tlsIdx);
         TimerEntry* e2 = tb2->cur;
         if (e2 < tb2->end) {
             e2->name = g_endMarker;
             _ReadWriteBarrier();
-            unsigned int tsc = (unsigned int)__rdtsc();
+            volatile unsigned int tsc = (unsigned int)__rdtsc();
             e2->tsc = tsc;
             tb2->cur = e2 + 1;
         }
     }
-};
-
-void anchor(CacheObj* o, unsigned int frame, void* a2, unsigned int out) {
-    o->hk_00a40ba0(frame, a2, out);
-}
+CacheObj* NextCacheObj();
+void DecompressBlockCacheUser(unsigned int f, float* out, unsigned int n) { DecompressBlockCache(NextCacheObj(), f, out, n); }

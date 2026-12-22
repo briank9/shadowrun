@@ -1,53 +1,30 @@
-// STATUS: 7.1% linked-list min search; EH frame/node offsets differ
+// STATUS: MATCH - wrong parameter count (ret 0x10), result object is the 4th parameter, std::list with the game allocator
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+extern "C" double __cdecl fabs(double);
+#pragma intrinsic(fabs)
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw(); // 0x466680
+extern void* DAT_011e86d8;
+extern const float g_eps;
+struct TargetCandidate { char pad0[0x3c]; float distance; char pad40[0x18]; float angle; };
+struct TargetNode { TargetNode* next; TargetNode* prev; TargetCandidate item; };
+struct TargetCandidateList {
+  int alloc; TargetNode* head; int size;
+  TargetNode* Buynode();   // 0x8f2f90
+  void clear() throw();            // 0x8f2c50
+  __forceinline TargetCandidateList() : head(Buynode()), size(0) {}
+  __forceinline ~TargetCandidateList() { clear(); Mem_FreeOrRelease(head, DAT_011e86d8); }
+};
+struct TargetSelection { void Set(const TargetCandidate* c); }; // 0x8f1140
+struct TargetFinder {
+  void Collect(void* a, void* b, float range, int mode, TargetCandidateList* out); // 0x8f4c90
+  bool FindBest(void* a, void* b, float range, TargetSelection* sel);
+};
 // FUNCTION: 008f5450
-// FLAGS: /O2 /Gy /EHsc
-#include <cmath>
-
-struct Item {
-    char pad0[0x34];
-    float m_34;
-    char pad38[0x18];
-    float m_50;
-};
-
-struct Node {
-    Node* m_next;
-    Node* m_prev;
-    Item m_item;
-};
-
-struct List {
-    Node* m_head;
-    int m_size;
-    List();
-    ~List();
-};
-
-struct Owner {
-    void hk_008f4c90(void* p1, void* p2, float p3, int mode, List* list);
-    void hk_008f1140(Item* it);
-    bool run(void* p1, void* p2, float p3);
-};
-
-bool Owner::run(void* p1, void* p2, float p3) {
-    bool found = false;
-    List list;
-    hk_008f4c90(p1, p2, p3, 1, &list);
-    if (list.m_size == 0) {
-        hk_008f4c90(p1, p2, p3, 2, &list);
-    }
-    Item* best = 0;
-    if (list.m_size != 0) {
-        for (Node* n = list.m_head; n != (Node*)&list.m_head; n = n->m_next) {
-            if (!best || n->m_item.m_50 < best->m_50 ||
-                (std::fabs(n->m_item.m_50) <= 0.0001f && n->m_item.m_34 < best->m_34)) {
-                best = &n->m_item;
-            }
-        }
-        if (best) {
-            hk_008f1140(best);
-            found = true;
-        }
-    }
-    return found;
+bool TargetFinder::FindBest(void* a, void* b, float range, TargetSelection* sel) {
+  bool found = false;
+  TargetCandidateList list;
+  Collect(a, b, range, 1, &list);
+  if (list.size == 0) Collect(a, b, range, 2, &list);
+  const TargetCandidate* best = 0; if (list.size != 0) { for (TargetNode* n = list.head->next; n != list.head; n = n->next) { const TargetCandidate* c = &n->item; if (!best || c->angle < best->angle || ((float)fabs((double)c->angle) <= g_eps && c->distance < best->distance)) best = c; } if (best) { sel->Set(best); found = true; } }
+  return found;
 }

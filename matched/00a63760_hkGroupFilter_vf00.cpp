@@ -1,3 +1,4 @@
+// STATUS: 97.2% - one parameter fewer, 1-bit bitfields; last branch loads the shape key in other registers
 // FUNCTION: 0x00a63760
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
 
@@ -38,61 +39,37 @@ struct CdBody {
     int m_filterInfo;      // 0x1c
 };
 
-struct ShapeInfo {
-    int pad[0x110 / 4];
-    unsigned int m_flags[64];
+struct ShapeTypeFlags {
+    unsigned f0 : 2; unsigned f2 : 1; unsigned f3 : 13; unsigned f16 : 1; unsigned f17 : 1; unsigned f18 : 1; unsigned f19 : 1; unsigned rest : 12;
+    __forceinline bool Is2() const { return f2; } __forceinline bool Is16() const { return f16; } __forceinline bool Is17() const { return f17; } __forceinline bool Is19() const { return f19; }
 };
-
-struct ShapeDisp {
-    ShapeInfo* m_info;
-};
-
+struct ShapeInfo { int pad[0x110 / 4]; ShapeTypeFlags m_flags[64]; };
+struct ShapeDisp { ShapeInfo* m_info; };
 struct hkGroupFilter {
     int pad[3]; // 0x00..0x0b (this - 0x0c adjustment)
-
     hkBool isCollisionEnabledImpl(int infoA, int infoB); // 0xa63420
-
-    hkBool vf00(ShapeDisp* disp, CdBody* bodyA, void* a3, void* a4, ShapeCont* shapeB, unsigned int keyB) {
-        int infoB = shapeB->getCollisionFilterInfo(keyB);
-        int infoA = 0;
-        if (bodyA->m_key == 0xffffffffu) {
-            CdBody* root = bodyA;
-            while (root->m_parent != 0) {
-                root = root->m_parent;
-            }
-            infoA = root->m_filterInfo;
-        } else {
-            CdBody* cur = bodyA->m_parent;
-            while (cur != 0) {
-                unsigned int f = disp->m_info->m_flags[cur->m_shape->m_type];
-                if ((f >> 2) & 1) {
-                    infoA = cur->m_shape->m_cont.getCollisionFilterInfo(bodyA->m_key);
-                    goto done;
-                }
-                if ((f >> 19) & 1) {
-                    ShapeCont* c = cur->m_shape->getContainer();
-                    infoA = c->getCollisionFilterInfo(bodyA->m_key);
-                    goto done;
-                }
-                if ((f >> 16) & 1) {
-                    CdBody* root = bodyA;
-                    while (root->m_parent != 0) {
-                        root = root->m_parent;
-                    }
-                    infoA = root->m_filterInfo;
-                    goto done;
-                }
-                if ((f >> 17) & 1) {
-                    return hkBool(true);
-                }
-                cur = cur->m_parent;
-            }
-        }
-    done:
-        return isCollisionEnabledImpl(infoA, infoB);
-    }
+    hkBool isShapeCollisionEnabled(ShapeDisp* disp, CdBody* bodyA, void* bodyB, ShapeCont* shapeB, unsigned int keyB);
 };
-
-hkBool anchor(hkGroupFilter* f, ShapeDisp* d, CdBody* a, void* a3, void* a4, ShapeCont* b, unsigned int kb) {
-    return f->vf00(d, a, a3, a4, b, kb);
+static __forceinline int KeyFilterInfo(ShapeCont* c, const unsigned int& k) { return c->getCollisionFilterInfo(k); }
+static __forceinline int GetRootFilterInfo(CdBody* b) { while (b->m_parent != 0) b = b->m_parent; return b->m_filterInfo; }
+// FUNCTION: 00a63760
+hkBool hkGroupFilter::isShapeCollisionEnabled(ShapeDisp* disp, CdBody* bodyA, void* bodyB, ShapeCont* shapeB, unsigned int keyB) {
+    int infoB = shapeB->getCollisionFilterInfo(keyB);
+    int infoA;
+    if (bodyA->m_key == 0xffffffffu) {
+        infoA = GetRootFilterInfo(bodyA);
+    } else {
+        CdBody* cur = bodyA->m_parent;
+        do {
+            ShapeTypeFlags fl = disp->m_info->m_flags[cur->m_shape->m_type];
+            if (fl.Is2()) { infoA = cur->m_shape->m_cont.getCollisionFilterInfo(bodyA->m_key); goto done; }
+            if (fl.Is19()) { infoA = KeyFilterInfo(cur->m_shape->getContainer(), bodyA->m_key); goto done; }
+            if (fl.Is16()) { infoA = GetRootFilterInfo(bodyA); goto done; }
+            if (fl.Is17()) return hkBool(true);
+            cur = cur->m_parent;
+        } while (cur != 0);
+        infoA = 0;
+    }
+done:
+    return (this - 1)->isCollisionEnabledImpl(infoA, infoB);
 }

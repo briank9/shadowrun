@@ -1,14 +1,14 @@
+// STATUS: 33.1% - file-static, register arguments; original has pIn in esi and counts the loop
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE
+// FLAGS: /O2 /Gy
 // FUNCTION: 009d1fc0
 
 #include <xmmintrin.h>
 #include <mmintrin.h>
 
-void __fastcall Audio_ConvertFloatToInt16(short* pOut, const float* pIn, unsigned long uCount) {
-    const float* pEnd = pIn + uCount;
-    __m128 vScale = _mm_set1_ps(32767.0f);
-    while (pIn < pEnd) {
+static __declspec(noinline) void Audio_ConvertFloatToInt16(short* pOut, const float* pIn, unsigned long uCount) {
+    float fScale = 32767.0f; __m128 vScale = _mm_load_ps1(&fScale); const float* pEnd = pIn + uCount;
+    for (; pIn < pEnd; pIn += 16, pOut += 16) {
         __m128 v0 = _mm_load_ps(pIn);
         __m128 v1 = _mm_load_ps(pIn + 4);
         __m128 v2 = _mm_load_ps(pIn + 8);
@@ -34,8 +34,9 @@ void __fastcall Audio_ConvertFloatToInt16(short* pOut, const float* pIn, unsigne
         __m64 m3l = _mm_cvtps_pi32(v3);
         _mm_stream_pi((__m64*)(pOut + 12), _mm_packs_pi32(m3l, m3h));
 
-        pIn += 16;
-        pOut += 16;
     }
     _mm_empty();
 }
+
+extern short* g_pcmOut; extern const float* g_pcmIn; extern unsigned long g_pcmCount;
+void ConvertPcmUser() { short* pOut = g_pcmOut; const float* pIn = g_pcmIn; unsigned long uCount = g_pcmCount; Audio_ConvertFloatToInt16(pOut, pIn, uCount); }

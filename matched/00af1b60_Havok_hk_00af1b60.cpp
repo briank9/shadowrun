@@ -1,4 +1,4 @@
-// STATUS: 26.1% (from twin 00af1cd0)
+// STATUS: MATCH - wrong parameter count (ret 0x14), thiscall twin of 00af1cd0 with body, shape and collector
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -40,21 +40,28 @@ struct __declspec(align(16)) FixedQuery {
     __forceinline FixedQuery() { zero.setZero4(); }
 };
 
-struct GridQuery {
+struct ProfiledCollector { int pad0; float earlyOut; };
+struct GridBodyQuery {
     int pad_0[4];
     Grid* grid;        // +0x10
     float invScale;    // +0x14
     int pad_18[2];
     Bounds bounds;     // +0x20
-    int pad_48[42];
+    int pad_48[2];
     char done;         // +0x50
-    void Run(FixedQuery* q, int d, hkVector4* v, int z);
-    void Setup(Grid* g, const Bounds* p);
+    float earlyOut;    // +0x54
+    int hits;          // +0x58
+    ProfiledCollector* collector; // +0x5c
+    const void* body;  // +0x60
+    const void* shape; // +0x64
+    void Setup(const void* shape_, Grid* g, const Bounds* p, const void* body_, ProfiledCollector* c);
+    void Run(FixedQuery* q, int d, hkVector4* v, int flag);
 };
-
 // FUNCTION: 00af1b60
-void GridQuery::Setup(Grid* g, const Bounds* p)
+void GridBodyQuery::Setup(const void* shape_, Grid* g, const Bounds* p, const void* body_, ProfiledCollector* c)
 {
+    shape = shape_; body = body_; collector = c; hits = 0; earlyOut = c->earlyOut;
+
     grid = g;
     int d = grid->f20;
     FixedQuery q;

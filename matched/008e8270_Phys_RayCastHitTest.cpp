@@ -1,40 +1,26 @@
-// STATUS: 38.4%
-// FLAGS: /O1 /Gy /EHsc /arch:SSE2 /MD
-// Phys_RayCastHitTest: Havok closest-hit ray cast; returns whether the cast ran, *hit = collector has a hit.
-struct __declspec(align(16)) Vec16 { float v[4]; };
-
-struct ClosestHitCollector {
-  int pad_0[0xe0/4];
-  ClosestHitCollector(int a, int b, Vec16* from, Vec16* to);
-  ~ClosestHitCollector();
-  void SetFilter(int f);
-  void Vec3_TransformAndNormalize(void* v);
-  int Wrap_ReleaseMember0xB0();
+// STATUS: MATCH - wrong parameter count (ret N of the original), cdecl (unit, target), any-hit collector
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+struct __declspec(align(16)) RayCastVec4 { float v[4]; };
+struct RayCastPoint { float x, y, z; };
+struct AnyHitCollector {
+  __declspec(align(16)) int pad_0[0xd0/4];
+  AnyHitCollector(int filter, const RayCastVec4& from, const RayCastVec4& to); // 0x76e790
+  ~AnyHitCollector(); // 0x76e840
 };
-
-struct AdeptWorld {
-  bool AdeptRayCast(ClosestHitCollector* c);
-};
-extern AdeptWorld* g_world;
-
-void __cdecl Struct_CopyWithZeroTail(Vec16* dst, const void* src);
-
+struct AdeptWorld { bool AdeptRayCast(AnyHitCollector* c); }; // 0x60e6d0
+extern AdeptWorld* g_world;   // 0x12790c4
+struct UnitPositionSource { void GetEyePosition(int unit, RayCastPoint* out); }; // 0x7a6cb0
+extern UnitPositionSource* g_unitPositions; // 0x1942c1c
+void __cdecl Struct_CopyWithZeroTail(RayCastVec4* dst, const RayCastPoint* src); // 0x609fd0
+struct RayCastUnit { char pad_0[0x74]; int id; __forceinline int Id() const { return id; } };
 // FUNCTION: 008e8270
-bool __stdcall Phys_RayCastHitTest(const void* from, const void* to, int a, int b, int filter, void* dir, bool* hit) {
-  Vec16 f;
+bool __cdecl Phys_RayCastHitTest(RayCastUnit* unit, const RayCastPoint* from) {
+  RayCastPoint eye;
+  g_unitPositions->GetEyePosition(unit->Id(), &eye);
+  RayCastVec4 f; 
   Struct_CopyWithZeroTail(&f, from);
-  Vec16 t;
-  Struct_CopyWithZeroTail(&t, to);
-  ClosestHitCollector c(a, b, &f, &t);
-  bool r;
-  if (g_world->AdeptRayCast(&c)) {
-    c.SetFilter(filter);
-    c.Vec3_TransformAndNormalize(dir);
-    *hit = c.Wrap_ReleaseMember0xB0() != 0;
-    r = true;
-  } else {
-    *hit = false;
-    r = false;
-  }
-  return r;
+  RayCastVec4 t;
+  Struct_CopyWithZeroTail(&t, &eye);
+  AnyHitCollector c(0xffff, f, t);
+  int hit = g_world->AdeptRayCast(&c) ? 1 : 0; return hit != 0;
 }

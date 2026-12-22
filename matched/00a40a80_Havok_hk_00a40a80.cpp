@@ -1,26 +1,35 @@
-// FUNCTION: 00a40a80
-// STATUS: 11.5% partial
+// STATUS: 96.7% - file-static, BlockParams by value; only the load order of bp.data + ofs differs
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-struct Params {
-    float a;
-    float b;
-    unsigned char c;
+struct TrackQuant { unsigned char type; unsigned char packing; float scale; float offset; };
+extern "C" void __cdecl fn_00aa2c30(const unsigned char* data, const TrackQuant* q, float* out, int count);
+extern "C" void __cdecl fn_00aa3740(float* out, int count);
+extern "C" int __cdecl fn_00aa33a0(int count, const TrackQuant* q);
+struct BlockParams {
+    unsigned int numTracks;
+    int blockSize;
+    int count;
+    unsigned char packing;
+    unsigned char defaultType;
+    const float* offsets;
+    const float* scales;
+    const unsigned char* types;
+    const unsigned char* data;
 };
-extern "C" void __cdecl fn_00aa2c30(void* dst, Params* p, void* buf, void* ctx);
-extern "C" void __cdecl fn_00aa3740(void* buf, void* ctx);
-extern "C" int __cdecl fn_00aa33a0(void* ctx, int* out);
-
-void __cdecl Havok_hk_00a40a80(unsigned int count, int stride, void* ctx, unsigned char defFlag, float* arrA, float* arrB, unsigned char* arrC, char* outBase) {
-    char* cur = outBase;
-    for (unsigned int i = 0; i < count; ++i) {
-        Params p;
-        p.b = arrA[i];
-        p.a = arrB[i];
-        p.c = arrC ? arrC[i] : defFlag;
-        fn_00aa2c30(cur, &p, cur, ctx);
-        fn_00aa3740(cur, ctx);
-        int delta = 0;
-        fn_00aa33a0(ctx, &delta);
-        cur += delta + stride * 4;
+// FUNCTION: 00a40a80
+static __declspec(noinline) void DecompressBlock(float* out, BlockParams bp) {
+    TrackQuant q;
+    q.packing = bp.packing;
+    int ofs = 0;
+    for (unsigned int i = 0; i < bp.numTracks; ++i) {
+        q.offset = bp.offsets[i];
+        q.scale = bp.scales[i];
+        q.type = bp.types ? bp.types[i] : bp.defaultType;
+        const unsigned char* src = bp.data + ofs;
+        fn_00aa2c30(src, &q, out, bp.count);
+        fn_00aa3740(out, bp.count);
+        out += bp.blockSize;
+        ofs += fn_00aa33a0(bp.count, &q);
     }
 }
+float* NextBlockBuffer();
+void DecompressBlockUser(const BlockParams& bp) { DecompressBlock(NextBlockBuffer(), bp); }

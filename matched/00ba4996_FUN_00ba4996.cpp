@@ -1,19 +1,12 @@
-// STATUS: 11.8% (from twin 00ba6060)
+// STATUS: MATCH - wrong parameter count (ret N of the original), (object, out args), COM calls
 // FLAGS: /O1 /Gy
-struct Obj {
-    void ReleaseMemberPointers();
-};
-void __stdcall SafeFree_Object(Obj* p);
-
+extern "C" void* __cdecl memset(void*, int, unsigned int);
+#pragma intrinsic(memset)
+struct ComCreateArgs { int a, b; };
+struct ComDevice { virtual int __stdcall v0() = 0; virtual int __stdcall v1() = 0; virtual int __stdcall v2() = 0; virtual int __stdcall v3() = 0; virtual int __stdcall v4() = 0; virtual int __stdcall v5() = 0; virtual int __stdcall v6() = 0; virtual int __stdcall GetArgs(ComCreateArgs* out) = 0; };
+struct ComDeviceOwner { virtual int __stdcall v0() = 0; virtual int __stdcall v1() = 0; virtual int __stdcall v2() = 0; virtual ComDevice* __stdcall GetDevice() = 0; };
+struct ComDeviceUser { ComDeviceOwner* owner; char pad4[0xdc]; int e0, e4; };
 // FUNCTION: 00ba4996
-int __stdcall Obj_ReleaseMembersAndFree(Obj* p) {
-    int r;
-    if (p == 0) {
-        r = 0x80070057;
-    } else {
-        p->ReleaseMemberPointers();
-        SafeFree_Object(p);
-        r = 0;
-    }
-    return r;
+int __stdcall ComDeviceUser_GetArgs(ComDeviceUser* p, ComCreateArgs* out) {
+    if (p == 0) return 0x80070057; if (out == 0) return 0x80070057; memset(out, 0, 4); *out = *(ComCreateArgs*)&p->e0; p->owner->GetDevice()->GetArgs(out); return 0;
 }

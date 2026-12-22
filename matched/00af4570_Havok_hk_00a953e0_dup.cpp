@@ -1,4 +1,4 @@
-// STATUS: 22.2% (from twin 00a708f0)
+// STATUS: MATCH - wrong parameter count (ret N of the original), cdecl separating plane query, not a hit collector
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
@@ -13,44 +13,30 @@ struct hkMatrix3 {
 };
 __forceinline void hkVector4::setRotatedDir(const hkMatrix3& a, const hkVector4& b)
 {
-  const hkReal b0 = b(0);
-  const hkReal b1 = b(1);
-  const hkReal b2 = b(2);
+  const hkReal b1 = b(1); const hkReal b0 = b(0); const hkReal b2 = b(2);
   v[0] = a(0,0)*b0 + a(0,1)*b1 + a(0,2)*b2;
   v[1] = a(1,0)*b0 + a(1,1)*b1 + a(1,2)*b2;
   v[2] = a(2,0)*b0 + a(2,1)*b1 + a(2,2)*b2;
   v[3] = 0.0f;
 }
-struct hkTransform { hkMatrix3 m_rotation; hkVector4 m_translation; };
-struct hkCdBody {
-  const void* m_shape;
+struct hkTransform { hkMatrix3 m_rotation; hkVector4 m_translation; void setMulInverseMul(const hkTransform& bTa, const hkTransform& bTc); };
+struct hkConvexShapeRadius { void* vftable; int pad4[3]; hkReal m_radius; };
+struct hkCdBodyConvex {
+  const hkConvexShapeRadius* m_shape;
   unsigned m_shapeKey;
-  const void* m_motion;
-  const hkTransform& getTransform() const { return *(const hkTransform*)m_motion; }
+  const hkTransform* m_motion;
+  const hkTransform& getTransform() const { return *m_motion; }
 };
-struct hkShapeRayCastCollectorOutput {
-  hkVector4 m_normal;
-  hkReal m_hitFraction;
-  unsigned m_extraInfo;
-  int pad[2];
-};
-struct hkRayHitCollector {
-  virtual void addRayHit(const hkCdBody& body, const hkShapeRayCastCollectorOutput& out) = 0;
-};
-
-namespace {
-struct RotateNormalHitCollector {
-  virtual void addRayHit(const hkCdBody& body, const hkShapeRayCastCollectorOutput& out);
-  int f4;
-  hkRayHitCollector* m_collector;
-};
-
+struct hkGskSeparator { void getSeparatingNormal(const hkConvexShapeRadius* a, const hkConvexShapeRadius* b, const hkTransform& aTb, hkVector4& out); };
 // FUNCTION: 00af4570
-void RotateNormalHitCollector::addRayHit(const hkCdBody& body, const hkShapeRayCastCollectorOutput& hit)
+void __cdecl hkGskGetSeparatingPlaneB(const hkCdBodyConvex& bodyA, const hkCdBodyConvex& bodyB, const void* input, hkGskSeparator* gsk, hkVector4& normalOut)
 {
-  hkShapeRayCastCollectorOutput out = hit;
-  out.m_normal.setRotatedDir(body.getTransform().m_rotation, hit.m_normal);
-  m_collector->addRayHit(body, out);
+  const hkConvexShapeRadius* shapeA = bodyA.m_shape;
+  const hkConvexShapeRadius* shapeB = bodyB.m_shape;
+  hkTransform aTb;
+  aTb.setMulInverseMul(bodyA.getTransform(), bodyB.getTransform());
+  hkVector4 normal;
+  gsk->getSeparatingNormal(shapeA, shapeB, aTb, normal);
+  normalOut.setRotatedDir(bodyA.getTransform().m_rotation, normal);
+  normalOut(3) = normal(3) - shapeA->m_radius - shapeB->m_radius;
 }
-}
-void* g_use_rnhc() { return new RotateNormalHitCollector; }

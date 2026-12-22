@@ -1,40 +1,29 @@
-// COMPILER: RTM
+// STATUS: 94.2% - thiscall, 5 parameters; only the xmm register numbering differs
+// COMPILER: 1310
 // FLAGS: /O2 /Gy
-// STATUS: 17.0% RTM /O2 /Gy lift from 12.1%
-// FUNCTION: 009cf6b0
-// NAME: Wwise::Mix_AccumulateWeightedVectors
-
 #include <xmmintrin.h>
-
-extern float g_ramp[4]; // 0x0195b410
-
-struct Mixer {
-    int m_pad00;
+extern float g_tmpVec[4]; // 0x0195b410
+struct Vec4WeightedMixer {
+    unsigned int pad00;
     unsigned short m_numFrames; // +0x04
-
-    void __stdcall Mix_AccumulateWeightedVectors(float* p1, float* p2, float* p3, float start, float step);
+    void AccumulateWeightedVectors(float* pIn1, float* pIn2, float* pOut, float v0, float d0);
 };
-
-void __stdcall Mixer::Mix_AccumulateWeightedVectors(float* p1, float* p2, float* p3, float start, float step) {
-    float s1 = start + step;
-    g_ramp[0] = start;
-    g_ramp[1] = start;
-    g_ramp[2] = s1;
-    g_ramp[3] = s1;
-    float inc = step + step;
-    unsigned int n = (unsigned int)(m_numFrames >> 2);
-    __m128 vRamp = _mm_load_ps(g_ramp);
-    __m128 vInc = _mm_set_ps1(inc);
-    while (n != 0) {
-        __m128 a = _mm_load_ps(p1);
-        __m128 b = _mm_load_ps(p2);
-        __m128 c = _mm_load_ps(p3);
-        c = _mm_add_ps(c, _mm_mul_ps(_mm_add_ps(a, b), vRamp));
-        _mm_store_ps(p3, c);
-        p1 += 4;
-        p2 += 4;
-        p3 += 4;
-        vRamp = _mm_add_ps(vRamp, vInc);
-        n--;
-    }
+// FUNCTION: 009cf6b0
+void Vec4WeightedMixer::AccumulateWeightedVectors(float* pIn1, float* pIn2, float* pOut, float v0, float d0) {
+    float v0_1 = v0 + d0;
+    g_tmpVec[0] = v0;
+    g_tmpVec[1] = v0;
+    g_tmpVec[2] = v0_1;
+    g_tmpVec[3] = v0_1;
+    __m128 mGain = _mm_load_ps(g_tmpVec);
+    float t = d0 + d0;
+    __m128 mInc = _mm_load_ps1(&t);
+    unsigned int iters = m_numFrames >> 2;
+    for (unsigned int i = 0; i < iters; ++i) {
+        _mm_store_ps(pOut, _mm_add_ps(_mm_load_ps(pOut), _mm_mul_ps(_mm_add_ps(_mm_load_ps(pIn1), _mm_load_ps(pIn2)), mGain)));
+        pIn1 += 4;
+        pIn2 += 4;
+        pOut += 4;
+        mGain = _mm_add_ps(mGain, mInc);
+ }
 }

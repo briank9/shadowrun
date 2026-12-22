@@ -1,110 +1,39 @@
-// STATUS: 26.5%
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
-// FUNCTION: 00a608a0
+// STATUS: 44.8% - 3 parameters; code matches apart from the stack order of machine and code buffer
+// FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
-#pragma intrinsic(__rdtsc)
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tls_195b8f8;
-extern char g_f30454[];
-extern char g_f2f250[];
-
-struct HkMonStream_60 {
-    char* start;
-    char* cur;
-    char* cap;
-    char* end;
-};
-
-struct MonRec0c_60 {
-    const char* s0;
-    unsigned int ts;
-    unsigned int pad8;
-};
-
-struct Vec4_60 {
-    float x, y, z, w;
-};
-
-struct Arg1_60 {
-    Vec4_60 v;
-    char data10[0x10];
-    unsigned char flag20;
-};
-
-struct Arg3_60 {
-    char pad0[0x10];
-    char sub10[4];
-    char sub14[4];
-};
-
-struct __declspec(align(16)) LocalQ_60 {
-    Vec4_60 v;
-    void* p10;
-    char npad19[160]; void* p14;
-    int i1c;
-    void* p18;
-};
-
-struct Target0_60 {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void vf40(LocalQ_60* q, void* self, int zero);
-};
-
-struct Obj_60 {
-    void* vt;
-    Arg1_60* m_4;
-    void* m_8;
-    void* m_c;
-    void* m_10;
-    char pad14[0x30];
-    void* m_44;
-
-    void __thiscall Run(Target0_60* t, Arg1_60* a1, void* a2, Arg3_60* a3, void* a4, void* a5, void* a6);
-};
-
-void __thiscall Obj_60::Run(Target0_60* t, Arg1_60* a1, void* a2, Arg3_60* a3, void* a4, void* a5, void* a6) {
-    HkMonStream_60* m = (HkMonStream_60*)TlsGetValue(g_tls_195b8f8);
-    if (m->cur < m->end) {
-        MonRec0c_60* r = (MonRec0c_60*)m->cur;
-        r->s0 = g_f30454;
-        _ReadWriteBarrier();
-        volatile unsigned int ts = (unsigned int)__rdtsc();
-        r->ts = ts;
-        m->cur = (char*)(r + 1);
+struct ProfEntry { const char* name; unsigned int time; int pad8; };
+struct ProfStream {
+    int pad0; ProfEntry* cur; int pad8; ProfEntry* end;
+    __forceinline void log(const char* s) {
+        ProfEntry* p = cur;
+        if (p < end) {
+            p->name = s;
+            _ReadWriteBarrier();
+            volatile unsigned int t = (unsigned int)__rdtsc();
+            p->time = t;
+            cur = p + 1;
+        }
     }
-
-    m_4 = a1;
-    m_8 = a3 ? (void*)a3->sub14 : 0;
-    m_c = a5;
-    m_10 = a6;
-    if (a1->flag20 != 0) {
-        m_44 = a3 ? (void*)a3->sub10 : 0;
-    } else {
-        m_44 = 0;
-    }
-
-    LocalQ_60 q;
-    q.v.x = a1->v.x;
-    q.v.y = a1->v.y;
-    q.v.z = a1->v.z;
-    q.v.w = a1->v.w;
-    q.p14 = a1->data10;
-    q.p18 = a4;
-    q.p10 = a2;
-    q.i1c = 0x40;
-
-    t->vf40(&q, this, 0);
-
-    HkMonStream_60* m2 = (HkMonStream_60*)TlsGetValue(g_tls_195b8f8);
-    if (m2->cur < m2->end) {
-        MonRec0c_60* r2 = (MonRec0c_60*)m2->cur;
-        r2->s0 = g_f2f250;
-        _ReadWriteBarrier();
-        volatile unsigned int ts2 = (unsigned int)__rdtsc();
-        r2->ts = ts2;
-        m2->cur = (char*)(r2 + 1);
-    }
+};
+struct MoppInfoVec4 { float x, y, z, w; __forceinline void operator=(const MoppInfoVec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; } };
+struct MoppCodeInfo { int pad0[4]; MoppInfoVec4 offset; const void* data; int size; int capacity; __forceinline void SetData(const void* p, int n) { data = p; size = n; capacity = n; } };
+struct MoppCdBody { const void* m_shape; unsigned m_shapeKey; const void* m_motion; const MoppCdBody* m_parent; };
+struct MoppCodeStorage { char buf[0x40]; __forceinline MoppCodeInfo* Get() { return (MoppCodeInfo*)(((unsigned)buf + 15) & ~15); } };
+struct __declspec(align(16)) MoppQueryMachine {
+    int pad0[16]; int m_hits; int m_checks; int pad48[10];
+    __forceinline MoppQueryMachine() { m_hits = 0; m_checks = 0; }
+    void query(const void* aabb, const MoppCodeInfo* code, const void* input, const MoppCdBody* body, void* collector); // 0xaf1b60
+};
+struct MoppEmbeddedShape {
+    int pad0[4]; int m_bvInfo[2]; const void* m_code; int m_codeSize; int pad20[8]; MoppInfoVec4 m_offset;
+    void castQuery(const void* input, const MoppCdBody* body, void* collector);
+};
+// FUNCTION: 00a608a0
+void MoppEmbeddedShape::castQuery(const void* input, const MoppCdBody* body, void* collector) {
+    ((ProfStream*)TlsGetValue(g_tls_195b8f8))->log("TtrcMopp");
+    MoppQueryMachine machine; MoppCdBody self; self.m_parent = body; self.m_motion = body->m_motion; self.m_shapeKey = 0; self.m_shape = this; char buf[0x40]; MoppCodeInfo* code = (MoppCodeInfo*)(((unsigned)buf + 15) & ~15); code->offset = m_offset; code->SetData(m_code, m_codeSize); machine.query(m_bvInfo, code, input, &self, collector);
+    ((ProfStream*)TlsGetValue(g_tls_195b8f8))->log("Et");
 }

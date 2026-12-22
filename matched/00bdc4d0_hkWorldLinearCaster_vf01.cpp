@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (5.5%)
+// STATUS: MATCH - wrong parameter count (ret N of the original), unused broad phase index; collidable address computed twice
 // FLAGS: /O2 /Oy /Gy
 struct hkShape {
     char pad[0xc];
@@ -27,13 +27,14 @@ struct Result {
 };
 
 struct AgentEntry {
-    char pad[0x18];
+    char pad[8];
     void (__cdecl* m_fn)(const hkCollidable*, const hkCollidable*, void*, Result*, void*);
+    int m_f0c, m_f10;
 };
 
 struct Input {
     char pad[0x194];
-    unsigned char m_matrix[0x804];
+    union { unsigned char m_matrix[0x804]; unsigned char m_matrix2[32][32]; };
     AgentEntry m_entries[1];
 };
 
@@ -47,21 +48,17 @@ struct hkWorldLinearCaster {
     char pad2[4];
     Input* m_input;
 
-    float vf01(const hkBroadPhaseHandle* handle);
+    float vf01(const hkBroadPhaseHandle* handle, int broadPhaseIndex);
 };
 
 // FUNCTION: 00bdc4d0
-float hkWorldLinearCaster::vf01(const hkBroadPhaseHandle* handle)
+float hkWorldLinearCaster::vf01(const hkBroadPhaseHandle* handle, int broadPhaseIndex)
 {
-    const hkCollidable* bodyB = (const hkCollidable*)((const char*)handle + handle->m_objectOffset);
-    hkShape* shapeB = bodyB->m_shape;
-    if (shapeB != 0 && m_bodyA != bodyB) {
+int ofs = handle->m_objectOffset; hkShape* shapeB = *(hkShape**)((const char*)handle + ofs); const hkCollidable* bodyB = (const hkCollidable*)((const char*)handle + ofs); if (shapeB == 0 || m_bodyA == bodyB) return m_result->m_hitFraction;
         bool ok;
         if (*m_filter->vf04(&ok, m_bodyA, bodyB)) {
-            Input* in = m_input;
-            unsigned char idx = in->m_matrix[m_typeA * 0x20 + shapeB->m_type];
-            in->m_entries[idx].m_fn(m_bodyA, bodyB, &m_input, m_result, m_collector);
+            unsigned char idx = m_input->m_matrix[m_typeA * 0x20 + shapeB->m_type];
+            m_input->m_entries[idx].m_fn(m_bodyA, bodyB, &m_input, m_result, m_collector);
         }
-    }
     return m_result->m_hitFraction;
 }

@@ -3201,3 +3201,9 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - `movss xmm0,[a.yaw]; movss [tmp],xmm0` before a call taking `const float&` -> by-value getter at the call, `F(a.Yaw(), b.Yaw())`; named float locals make the frame 4 bytes too large.
 - 4-byte slots permuted in one block -> look at how OTHER blocks pass their temporaries (a shared `angle` local moved a slot elsewhere).
 - Same length inlined many times -> about 150 random combinations of forms, errors per block averaged per parameter (`blk()` and `run()` in matched/scratch/hard_006048d0/): 98.7 -> 99.6% in two batches.
+- Second run on the same list (28 more matches, 8 better): many of these files were copies of unrelated functions, so rewrite from the asm once the signature is known. Patterns:
+  - `fld st(0); fmul [z]` against `fld [z]; fmul st,st(1)` -> `lengthSquared3` with by-value `X()*X()+Y()*Y()+Z()*Z()` (00b44d50, 00a67220). Rotated vector starting `fld [col1.x]; fld b1` -> load `b1` first, terms `a(r,c)*b` (00a953e0).
+  - `shr eax,2; test al,1` around calls -> bitfield read into a bool local first (009da950); chains of `shr ebx,N; test bl,1` -> 1-bit bitfield struct copied by value (00a63760).
+  - Cookie code in Havok buffer functions -> add `/GS-` (00b47970, 00b511d0). Two jump-table entries for one address -> case labels with an empty statement before `default:` (00b511d0).
+  - `neg al; sbb eax,eax; neg eax; setne bl` -> `int hit = f() ? 1 : 0; return hit != 0;` (008e8270). `test; jne; xor eax,eax; jmp` -> `!d ? 0 : d->count` (00b971db). `div edi; mov edx,edi; cmp edx,ecx` -> block size through `const int&` (00a40ba0).
+  - Uninitialized stack dwords copied around a loop compare -> real iterator whose `End()` sets only the item pointer (0098e540). Missing EH state before a list destructor's `clear` -> `clear() throw()` (008f5450).
