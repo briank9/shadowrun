@@ -1,4 +1,4 @@
-// STATUS: 98.1% flag/upper/owner moved into the f/bits union (fixes all stack slots); masks read into locals a_(298) then b_(284). Still: id/src ebx/ebp swap (whole function), first subsd/addsd xmm roles (threshold-f, amount+total).
+// STATUS: 98.3% amount+total addsd role fixed: threshold-f as accumulator `double d = p->threshold; d = d - Pad(Pad(f));` + plain `total = amount + total;`. Still: id/src ebx/ebp swap (whole function), first subsd xmm0/xmm1 naming (threshold-f).
 #define V4(s) virtual void s##a(); virtual void s##b(); virtual void s##c(); virtual void s##d();
 #define V16(s) V4(s##a) V4(s##b) V4(s##c) V4(s##d)
 
@@ -150,13 +150,13 @@ void Biped::vfBF(float amount, const Identifier& id, Biped* src, int kind)
             Ordinal_5020(v290, v294, &f);
         else
             { unsigned a_ = mask298; unsigned b_ = mask284; bits = (~a_ & b_) | (~b_ & a_); }
-        total = Pad(Pad(p->threshold - Pad(Pad(f))));
+        { double d = p->threshold; d = d - Pad(Pad(f)); total = (float)d; }
     } else {
         upper = ReadFloat29c();
         total = (float)(upper - ReadFloat284());
     }
     if (amount == 0.0f) return;
-    total = Pad(Pad(amount)) + total;
+    total = amount + total;
     Game* game = g_game;
     flag = game->Check(this);
     if (amount > 0.0f) {

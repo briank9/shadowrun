@@ -1,4 +1,4 @@
-// STATUS: 99.0% one dead Pad copy before flags &= ~2 (count lever) fixes column-0 rows 1-3 and (0,1); (0,2) term order + Pad(r.m[0][2])/Pad(l.m[0][2]) leaves gets the middle product right. Still: (0,2) first and third products swapped.
+// STATUS: MATCH
 __forceinline float Pad(float a) { float q = a; return q; }
 struct Mat3x4 {
   float m[4][3];
@@ -33,7 +33,7 @@ __forceinline void Mul(Mat3x4& out, const Mat3x4& l, const Mat3x4& r)
   out.m[1][1] = r.m[1][1] * l.m[1][1] + r(0, 1) * l.m[1][0] + l(1, 2) * r.m[2][1];
   out.m[2][1] = r(1, 1) * l.m[2][1] + r(0, 1) * l.m[2][0] + l.m[2][2] * r.m[2][1];
   out.m[3][1] = r(1, 1) * l.m[3][1] + r(0, 1) * l.m[3][0] + l.m[3][2] * r.m[2][1] + r.m[3][1];
-  out.m[0][2] = Pad(r.m[0][2]) * l.m[0][0] + r.m[2][2] * Pad(l.m[0][2]) + l.m[0][1] * r(1, 2);
+  out.m[0][2] = Pad(l.m[0][1]) * r.m[1][2] + r.m[0][2] * l.m[0][0] + r.m[2][2] * l.m[0][2];
   out.m[1][2] = r(1, 2) * l.m[1][1] + r(0, 2) * l.m[1][0] + l.m[1][2] * r.m[2][2];
   out.m[2][2] = r(1, 2) * l.m[2][1] + r(0, 2) * l.m[2][0] + l.m[2][2] * r.m[2][2];
   out.m[3][2] = r(1, 2) * l.m[3][1] + r(0, 2) * l.m[3][0] + l.m[3][2] * r.m[2][2] + r.m[3][2];

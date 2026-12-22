@@ -1,5 +1,7 @@
-// STATUS: 97.1% 1248 bytes, point-first TransformPoint, matrix conversion order and XMM3/XMM4 in normalization differ
+// STATUS: 97.5% 1248 bytes, site 2 point-first loads fixed by _ReadWriteBarrier + double accumulator in TransformPoint2; still differ: site-2 r0.x xmm4/xmm5 + v.x/r0.x product roles, site-1 cvtpd2ps xmm3 placement, XMM3/XMM4 x/y swap in normalization
 #include <math.h>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 extern const float g_eps;      // 0xf1b174
 extern const float g_zero;     // 0xf1b18c
 
@@ -37,6 +39,13 @@ __forceinline Vec3 TransformPoint(const Vec3& v, const Mat3x4& a)
     return Vec3(a.r1.x * v.y + v.x * a.r0.x + a.r2.x * v.z + a.pos.x,
                 a.r0.y * v.x + a.r1.y * v.y + a.r2.y * v.z + a.pos.y,
                 a.r0.z * v.x + a.r1.z * v.y + a.r2.z * v.z + a.pos.z);
+}
+__forceinline Vec3 TransformPoint2(const Vec3& v, const Mat3x4& a)
+{
+    float vy = v.y; float vx = v.x; float m1 = a.r1.x; float m0 = a.r0.x; float vz = v.z; _ReadWriteBarrier();
+    double dx = m1 * vy; dx += vx * m0; dx += a.r2.x * vz; dx += a.pos.x; float fx = (float)dx;
+    return Vec3(fx, a.r0.y * vx + a.r1.y * vy + a.r2.y * vz + a.pos.y,
+                a.r0.z * vx + a.r1.z * vy + a.r2.z * vz + a.pos.z);
 }
 
 struct Skel {
@@ -94,7 +103,7 @@ Vec3 Attach::Vec_ComputeNormalize(const Mat3x4& frame)
     } else if (onThing) {
         Thing2* t = thing.Table_LookupByKeyWord3();
         if (t) {
-            Vec3 delta = TransformPoint(local, t->node.Get()->world) - origin;
+            Vec3 delta = TransformPoint2(local, t->node.Get()->world) - origin;
             if (!delta.Close(Vec3::Zero(), Vec3::Epsilon()))
                 return delta.Normalize();
         }
