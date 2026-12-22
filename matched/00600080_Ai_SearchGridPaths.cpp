@@ -1,4 +1,6 @@
-// STATUS: 88.0% register allocation and tile manager loads in the three node loops
+// STATUS: MATCH
+template<class T> __forceinline T KJ_(T x) { return x ? x : x; }
+template<class T> inline T J_(T x){ return x ? x : x; }
 struct Target {
     int type, map, area, cell, bit;
     float x, y, z;
@@ -73,21 +75,57 @@ struct GridPath {
     int Init(Path*, int, int); // 0x6080b0
 };
 
-__forceinline void MarkCells(GridPath& grid, const Target* from, Map* map, TileEntry* entries, Target& t, const int& area)
+__forceinline void MarkCells1(GridPath& grid, const Target* from, Map* map, TileEntry* entries, Target& t, const int& area)
 {
     for (Node* n = grid.head->next; n != grid.head; n = n->next) {
-        unsigned packed = *n->packed;
+        unsigned* pp = n->packed;
+        unsigned packed = *pp;
         t.Reset();
-        Decode(packed, &t);
-        if (t.area != static_cast<const volatile Target*>(from)->area) {
-            int tile = map->ids[t.area];
-            if ((Manager()->tiles[tile].entries[t.cell].words.states[t.bit] & 0xfff) == 0xffe) {
-                TileManager* mgr = *static_cast<TileManager* volatile*>(g_world->manager);
-                mgr->Set(&t, area);
+        Decode(packed, KJ_(&t));
+        int fa = static_cast<const volatile Target*>(from)->area;
+        if (t.area != fa) {
+            if ((Manager()->tiles[map->ids[t.area]].entries[t.cell].words.states[t.bit] & 0xfff) == 0xffe) {
+                (*static_cast<TileManager* volatile*>(g_world->manager))->Set(&t, area);
             }
         } else {
             if ((entries[t.cell].words.states[t.bit] & 0xfff) == 0xffe)
-                entries[t.cell].words.Set(t.bit, area);
+                entries[t.cell].words.Set(t.bit, KJ_(area));
+        }
+    }
+}
+__forceinline void MarkCells2(GridPath& grid, const Target* from, Map* map, TileEntry* entries, Target& t, const int& area)
+{
+    for (Node* n = grid.head->next; n != grid.head; n = n->next) {
+        unsigned* pp = n->packed;
+        unsigned packed = *pp;
+        t.Reset();
+        Decode(packed, &t);
+        int fa = static_cast<const volatile Target*>(from)->area;
+        if (t.area != fa) {
+            if ((Manager()->tiles[map->ids[t.area]].entries[t.cell].words.states[t.bit] & 0xfff) == 0xffe) {
+                (*static_cast<TileManager* volatile*>(g_world->manager))->Set(&t, area);
+            }
+        } else {
+            if ((entries[t.cell].words.states[t.bit] & 0xfff) == 0xffe)
+                entries[t.cell].words.Set(t.bit, KJ_(area));
+        }
+    }
+}
+__forceinline void MarkCells3(GridPath& grid, const Target* from, Map* map, TileEntry* entries, Target& t, const int& area)
+{
+    for (Node* n = grid.head->next; n != grid.head; n = n->next) {
+        unsigned* pp = n->packed;
+        unsigned packed = *pp;
+        t.Reset();
+        Decode(packed, &t);
+        int fa = static_cast<const volatile Target*>(from)->area;
+        if (t.area != fa) {
+            if ((Manager()->tiles[map->ids[t.area]].entries[t.cell].words.states[t.bit] & 0xfff) == 0xffe) {
+                (*static_cast<TileManager* volatile*>(g_world->manager))->Set(&t, area);
+            }
+        } else {
+            if ((entries[t.cell].words.states[t.bit] & 0xfff) == 0xffe)
+                entries[t.cell].words.Set(t.bit, KJ_(area));
         }
     }
 }
@@ -102,7 +140,7 @@ void TileEntry::Ai_SearchGridPaths(const Target* from, void* dest, int* nextArea
     for (int i = 0; i < 16; ++i) {
         Target target;
         target.Reset();
-        map->GetTarget(from->area, from->cell, i, &target);
+        map->GetTarget(KJ_(from->area), KJ_(from->cell), i, &target);
         if ((words.states[i] & 0xfff) != 0xffe || !(f4 & (1 << i)) || !(f2 & (1 << i))) continue;
         Path path;
         Handle h(0xfe);
@@ -113,22 +151,23 @@ void TileEntry::Ai_SearchGridPaths(const Target* from, void* dest, int* nextArea
             entries[target.cell].Clear(target.bit);
         } else if (grid.Init(&path, 1, 0) >= 1) {
             words.Set(i, 0);
-            MarkCells(grid, from, map, entries, t, 0);
+            MarkCells1(grid, from, map, entries, t, 0);
         } else {
             if (grid.count > 3) {
                 if (*nextArea < 0xfee) {
                     ++*nextArea;
                     words.Set(i, *nextArea);
-                    MarkCells(grid, from, map, entries, t, *nextArea);
+                    MarkCells2(grid, from, map, entries, t, *nextArea);
                     goto nextCell;
                 }
                 WString warning;
-                FormatWideStringAlloc(&warning, L"Too many disconnected areas in map to track.  Area is being removed.\n");
-                (*g_world->manager)->warning.Assign(warning.s);
+                FormatWideStringAlloc(KJ_(&warning), L"Too many disconnected areas in map to track.  Area is being removed.\n");
+                TileManager* wm = *KJ_(g_world->manager);
+                wm->warning.Assign(warning.s);
             }
             words.Set(i, 0xff3);
             Target removed;
-            MarkCells(grid, from, map, entries, removed, 0xff3);
+            MarkCells3(grid, from, map, entries, removed, 0xff3);
         }
     nextCell: ;
     }

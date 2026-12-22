@@ -1,0 +1,1 @@
+00b3abf0	100.0	900	24	/O2 /Gy	improved from 88.1%: MATCH; dot3 z term was wrong (v[1]*a(2)); nrm self-assigns x pre/y,z post normalize3 + J_(&a) dot3 y leaf + int res = 0 init fixed tail reload order

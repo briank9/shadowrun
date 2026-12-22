@@ -1,7 +1,8 @@
-// STATUS: 9.3%
+// STATUS: MATCH
+// /Op (no reassociation, no /G7: inc/dec); biquad sum split as s1 then (A2*ym2 + s1) + A1*ym1 after the history update
 // FUNCTION: 0x009d4ba0
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /G7 /arch:SSE
+// FLAGS: /O2 /Gy /arch:SSE /Op
 
 struct AudioBuf {
     float* pData;
@@ -51,28 +52,26 @@ unsigned int FilterObj::Filter_ProcessSampleBlocks(AudioBuf* in_pBuf) {
         }
 
         if (!m_pState->m_bBypass) {
-            float fA1 = pState->m_fA1;
             float xm1 = pState->m_fMem[0];
             float xm2 = pState->m_fMem[1];
             float ym1 = pState->m_fMem[2];
             float ym2 = pState->m_fMem[3];
             float fB0 = pState->m_fB0;
             float fB1 = pState->m_fB1;
-
+            float fA1 = pState->m_fA1;
             if (uBlock > 0) {
                 unsigned int uCount = uBlock;
                 do {
-                    float fIn = *pL;
-                    float fOut = (fIn + xm2) * fB0 + fB1 * xm1 + pState->m_fA2 * ym2 + fA1 * ym1;
+                    float s1 = (*pL + xm2) * fB0 + fB1 * xm1;
                     xm2 = xm1;
-                    xm1 = fIn;
+                    xm1 = *pL;
+                    float fOut = (pState->m_fA2 * ym2 + s1) + fA1 * ym1;
                     *pL = fOut;
                     pL++;
                     ym2 = ym1;
                     ym1 = fOut;
                 } while (--uCount);
             }
-
             pState->m_fMem[0] = xm1;
             xm1 = pState->m_fMem[4];
             pState->m_fMem[1] = xm2;
@@ -81,21 +80,19 @@ unsigned int FilterObj::Filter_ProcessSampleBlocks(AudioBuf* in_pBuf) {
             ym1 = pState->m_fMem[6];
             pState->m_fMem[3] = ym2;
             ym2 = pState->m_fMem[7];
-
             if (uBlock > 0) {
                 unsigned int uCount = uBlock;
                 do {
-                    float fIn = *pR;
-                    float fOut = (fIn + xm2) * fB0 + fB1 * xm1 + pState->m_fA2 * ym2 + fA1 * ym1;
+                    float s1 = (*pR + xm2) * fB0 + fB1 * xm1;
                     xm2 = xm1;
-                    xm1 = fIn;
+                    xm1 = *pR;
+                    float fOut = (pState->m_fA2 * ym2 + s1) + fA1 * ym1;
                     *pR = fOut;
                     pR++;
                     ym2 = ym1;
                     ym1 = fOut;
                 } while (--uCount);
             }
-
             pState->m_fMem[4] = xm1;
             pState->m_fMem[5] = xm2;
             pState->m_fMem[6] = ym1;

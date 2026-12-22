@@ -1,0 +1,3 @@
+00a88440	94.3	2400	25	/O2 /Gy	improved from 0.0%: stock hkpTransformAgent::processCollision (motion state x transform shape, hkpCdBody child); block-local timer stamps share the tShape spill slot; one slot struct {newA,v2,self,v0,v1}; left: shapeKey load order in tail
+00a6df20	100.0	420	2	/O2 /Gy /GS-	improved from 4.2%: MATCH as stock hkpShapeCollection::getAabb (setZero4 out, getFirstKey/getChildShape/getNextKey on the container base, twin includeAabb), block-local timer stamps
+009d4ba0	100.0	1500	18	/O2 /Gy /arch:SSE /Op (COMPILER 1310)	improved from 9.3%: MATCH; /G7 was wrong (add/sub for inc/dec), /Op stops cl 13.10 reassociating the biquad sum; *p re-read, decl order mem/B0/B1/A1, s1 named, history update between s1 and the final sum
