@@ -2930,3 +2930,9 @@ More on control flow and visible bodies, from 0085f1e0 (72.6 -> 100%):
 - Swaps that ignore operand order in the source -> member against free `operator+`, then open-coded against operator `+=`.
 - Swapped only in SOME copies of a block -> an inline helper with the added vector as `const Vec2&`; one leftover product at one site -> bind that operand to a named `const Vec2&` at that site only.
 - The same helper inlined at N sites -> give each site its own choice from a menu of equivalent forms, hill-climb on wrong instructions with a varied pool, then try every form on the last site (10 wrong to 0; tools: g3.py, g8.py, g14.py, g16.py of the 00921a50 folder, maintainer's tree).
+
+More on visible bodies and symbol counts, from 00968600 (68.0 -> 93.4%, uses the two-bone IK 009656a0):
+- `--singles` flat but "all noalias" moves the score -> several callees receive the SAME local: make them all visible at once, including neighbours from the same .cpp.
+- `mulsd`/`cvtps2pd` roles swapped across a whole 3x4 product, slots and length right -> wrong number of symbols (inlined `this` and parameters count too). Add 0..25 dummy floats to find the counts that work, then replace the dummies with natural one-line accessors (GetWeight(), IsActive()...): 91 -> 10 wrong rows.
+- Column-by-column 3x4 product -> `Vec3 rows[4]` with nested `operator[]` responds best to that count.
+- OPEN: second product needs const-ref columns, which breaks the first; search both together.
