@@ -1,365 +1,318 @@
-// STATUS: 13.1% exact sub esp 0x274 and switch case order; regalloc edx vs ecx and jump table differ
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
-
-struct hkErrStream {
-    void* data[3];                       // 12 bytes on stack (0x74..0x7f)
-    hkErrStream(void* bufPtr, int size); // 0xa4aa60
-    ~hkErrStream();                      // 0xa4a860
-    void write(const char* msg);         // 0xa4a3f0
+// STATUS: 29.1%
+// FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// Notes: rewritten as hkpMoppModifyVirtualMachine::queryRec in the sister style (00b361b0/00b368b0/00b36550): hkBool sret,
+// real assert strings + line 0x11b, split cases load sLo/sHi before qLo/qHi, shared offL=0/offR=commands[3]/commands+=4 tail
+// (0x20 enters it with commands -= 1), 0x26/0x29 goto the split return-false. Left: this kept in edi (orig spills it;
+// removing the two this-uses in case 0x29 flips it), split roles qHi/sHi/offR = ecx/edx/edi vs orig edx/edi/ecx, frame 0x264 vs 0x274.
+template<class T> inline T J_(T x) { return x ? x : x; }
+struct hkOstream {
+    void* vptr;
+    void* writer;
+    hkOstream& operator<<(const char* text);
 };
-
+struct hkErrStream : hkOstream {
+    int pad8;
+    hkErrStream(void* data, int size);
+    ~hkErrStream();
+};
 struct hkError {
     virtual void v0();
     virtual void v1();
-    virtual void message(int type, unsigned int id, const char* what, const char* file, int line);
+    virtual int message(int type, int id, const char* text, const char* path, int line);
 };
-extern hkError* g_hkError; // 0x195b8f4
+extern hkError* g_error;
 
-struct MoppCode {
-    char pad0[0x20];
-    unsigned char* data; // +0x20
+struct hkBool {
+    char m_bool;
+    hkBool() {}
+    hkBool(bool b) { m_bool = (char)b; }
+    operator bool() const { return m_bool != 0; }
 };
 
-struct MoppCallback {
+struct __declspec(align(16)) QueryInt {
+    int m_hi[4];              // 0x00
+    int m_lo[4];              // 0x10
+    int m_offset[3];          // 0x20
+    unsigned m_primitiveOffset; // 0x2c
+    int m_shift;              // 0x30
+    unsigned m_properties[3]; // 0x34
+};
+
+struct hkpMoppCode {
+    char pad[0x20];
+    const unsigned char* m_data; // 0x20
+};
+
+struct hkpMoppModifier {
     virtual void v0();
-    virtual unsigned char* onLeaf(unsigned char* out, unsigned int key, const int* p);
-    virtual void onNode(const unsigned char* nodePtr);
+    virtual hkBool shouldTerminalBeRemoved(unsigned key, const unsigned* properties);
+    virtual void addTerminalRemoveInfo(int relativeMoppAddress);
 };
 
-struct __declspec(align(16)) MoppState {
-    int m[16]; // 0..2: dim, 4..6: offset, 8..10: origin, 11: key, 12: shift, 13..15: properties
-};
-
-struct MoppQuery {
+struct hkpMoppModifyVirtualMachine {
     char pad0[0x10];
-    int maxP[3];          // +0x10
-    int pad1c;
-    int minP[3];          // +0x20
-    int pad2c;
-    MoppCode* code;       // +0x30
-    char pad34[0x0c];
-    unsigned char result; // +0x40
-    char pad41[3];
-    MoppCallback* cb;     // +0x44
-
-    unsigned char* processStream(unsigned char* out, MoppState* s, const unsigned char* pc, unsigned int chunk);
+    int m_aabbHi[4];          // 0x10
+    int m_aabbLo[4];          // 0x20
+    const hkpMoppCode* m_code; // 0x30
+    char pad34[0xc];
+    hkBool m_result;          // 0x40
+    hkpMoppModifier* m_modifier; // 0x44
+    hkBool queryRec(const QueryInt* query, const unsigned char* commands, int chunkId);
 };
 
 // FUNCTION: 00b36c30
-unsigned char* MoppQuery::processStream(unsigned char* out, MoppState* s, const unsigned char* pc, unsigned int chunk)
+hkBool hkpMoppModifyVirtualMachine::queryRec(const QueryInt* query, const unsigned char* commands, int chunkId)
 {
-    MoppState localState;
-    int lo, hi, a, b;
-    unsigned int childA, childB;
-    const unsigned char* nextPc;
-
+    QueryInt tmp;
+    hkBool leftRemoved;
+    hkBool rightRemoved;
+    unsigned key;
+    int qLo, qHi, sLo, sHi;
+    unsigned off[2];
     for (;;) {
-        unsigned int u = *pc;
-        switch (u) {
-        case 0x26:
-        case 0x27:
-        case 0x28:
-            if (s->m[u - 0x26] < (int)pc[1] || (int)pc[2] <= s->m[u - 0x22]) {
-                *out = 0;
-                return out;
-            }
-            pc += 3;
+        int command = commands[0];
+        switch (command) {
+        case 0x26: case 0x27: case 0x28:
+            if (query->m_hi[command - 0x26] < commands[1] || query->m_lo[command - 0x26] >= commands[2])
+                goto returnFalse;
+            commands += 3;
             continue;
-
-        case 0x29:
-        case 0x2a:
-        case 0x2b: {
-            int minv = (int)((((unsigned int)pc[1] << 8) + pc[2]) << 8) + pc[3];
-            int maxv = (int)((((unsigned int)pc[4] << 8) + pc[5]) << 8) + pc[6];
-            if (maxP[u - 0x29] < minv || minP[u - 0x29] > maxv) {
-                *out = 0;
-                return out;
-            }
-            pc += 7;
+        case 0x29: case 0x2a: case 0x2b:
+        {
+            int lo = (((commands[1] << 8) + commands[2]) << 8) + commands[3];
+            if (m_aabbHi[command - 0x29] < lo)
+                goto returnFalse;
+            int hi = (((commands[4] << 8) + commands[5]) << 8) + commands[6];
+            if (m_aabbLo[command - 0x29] > hi)
+                goto returnFalse;
+            commands += 7;
             continue;
         }
-
-        case 0x05:
-            pc += pc[1] + 2;
+        case 5:
+            commands += commands[1] + 2;
             continue;
-        case 0x06:
-            pc += ((unsigned int)pc[1] << 8) + pc[2] + 3;
+        case 6:
+            commands += (commands[1] << 8) + commands[2] + 3;
             continue;
-        case 0x07:
-            pc += ((((unsigned int)pc[1] << 8) + pc[2]) << 8) + pc[3] + 4;
+        case 7:
+            commands += (((commands[1] << 8) + commands[2]) << 8) + commands[3] + 4;
             continue;
-
-        case 0x0c:
-            chunk = ((unsigned int)pc[1] << 8) | pc[2];
-            pc = code->data + (chunk << 9);
+        case 0xc:
+            chunkId = (commands[1] << 8) | commands[2];
+            commands = m_code->m_data + (chunkId << 9);
             continue;
-
-        case 0x01:
-        case 0x02:
-        case 0x03:
-        case 0x04: {
-            int x = ((int)pc[1] + s->m[8]) << (u & 0x1f);
-            int y = ((int)pc[2] + s->m[9]) << (u & 0x1f);
-            int z = ((int)pc[3] + s->m[10]) << (u & 0x1f);
-            int sh = s->m[12] + (int)u;
-            unsigned int inv = 16 - sh;
-            localState.m[8] = x;
-            localState.m[9] = y;
-            localState.m[10] = z;
-            localState.m[12] = sh;
-            localState.m[4] = (minP[0] >> inv) - x;
-            localState.m[5] = (minP[1] >> inv) - y;
-            localState.m[6] = (minP[2] >> inv) - z;
-            localState.m[0] = ((maxP[0] >> inv) - x) + 1;
-            localState.m[1] = ((maxP[1] >> inv) - y) + 1;
-            localState.m[2] = ((maxP[2] >> inv) - z) + 1;
-            localState.m[13] = s->m[13];
-            localState.m[11] = s->m[11];
-            s = &localState;
-            pc += 4;
+        case 1: case 2: case 3: case 4:
+        {
+            int x = (commands[1] + query->m_offset[0]) << command;
+            tmp.m_offset[0] = x;
+            int y = (commands[2] + query->m_offset[1]) << command;
+            tmp.m_offset[1] = y;
+            int z = (commands[3] + query->m_offset[2]) << command;
+            tmp.m_offset[2] = z;
+            int shift = query->m_shift + command;
+            tmp.m_shift = shift;
+            int s = 16 - shift;
+            tmp.m_lo[0] = (m_aabbLo[0] >> s) - x;
+            tmp.m_lo[1] = (m_aabbLo[1] >> s) - y;
+            tmp.m_lo[2] = (m_aabbLo[2] >> s) - z;
+            tmp.m_hi[0] = (m_aabbHi[0] >> s) - x + 1;
+            tmp.m_hi[1] = (m_aabbHi[1] >> s) - y + 1;
+            tmp.m_hi[2] = (m_aabbHi[2] >> s) - z + 1;
+            tmp.m_properties[0] = query->m_properties[0];
+            tmp.m_primitiveOffset = query->m_primitiveOffset;
+            query = &tmp;
+            commands += 4;
             continue;
         }
-
-        case 0x09: {
-            unsigned int v = pc[1];
-            if (s != &localState) { localState = *s; s = &localState; }
-            localState.m[11] += v;
-            pc += 2;
+        case 9:
+        {
+            unsigned n = commands[1];
+            if (query != &tmp) { tmp = *query; query = &tmp; }
+            tmp.m_primitiveOffset += n;
+            commands += 2;
             continue;
         }
-        case 0x0a: {
-            unsigned int v = ((unsigned int)pc[1] << 8) + pc[2];
-            if (s != &localState) { localState = *s; s = &localState; }
-            localState.m[11] += v;
-            pc += 3;
+        case 10:
+        {
+            unsigned n = (commands[1] << 8) + commands[2];
+            if (query != &tmp) { tmp = *query; query = &tmp; }
+            tmp.m_primitiveOffset += n;
+            commands += 3;
             continue;
         }
-        case 0x0b: {
-            unsigned int v = (((((unsigned int)pc[1] << 8) + pc[2]) << 8) + pc[3]) << 8 | pc[4];
-            if (s != &localState) { localState = *s; s = &localState; }
-            localState.m[11] = v;
-            pc += 5;
+        case 11:
+        {
+            unsigned n = (((((commands[1] << 8) + commands[2]) << 8) + commands[3]) << 8) + commands[4];
+            if (query != &tmp) { tmp = *query; query = &tmp; }
+            tmp.m_primitiveOffset = n;
+            commands += 5;
             continue;
         }
-        case 0x0d:
-            pc += 5;
+        case 0xd:
+            commands += 5;
             continue;
-
         case 0x60: case 0x61: case 0x62: case 0x63:
-            localState.m[u - 0x53] = pc[1];
-            pc += 2;
-            goto copy_state;
+            commands += 2;
+            tmp.m_properties[command - 0x60] = J_((unsigned)commands[-1]);
+            goto setProperty;
         case 0x64: case 0x65: case 0x66: case 0x67:
-            localState.m[u - 0x57] = ((unsigned int)pc[1] << 8) + pc[2];
-            pc += 3;
-            goto copy_state;
+            tmp.m_properties[command - 0x64] = (commands[1] << 8) + commands[2];
+            commands += 3;
+            goto setProperty;
         case 0x68: case 0x69: case 0x6a: case 0x6b:
-            localState.m[u - 0x5b] = ((((unsigned int)pc[1] << 8) + pc[2]) << 8 | pc[3]) << 8 | pc[4];
-            pc += 5;
-        copy_state: {
-            int saved = localState.m[13];
-            if (s != &localState) { localState = *s; s = &localState; }
-            localState.m[13] = saved;
+            tmp.m_properties[command - 0x68] = (((((commands[1] << 8) + commands[2]) << 8) + commands[3]) << 8) + commands[4];
+            commands += 5;
+        setProperty:
+        {
+            unsigned p = tmp.m_properties[0];
+            if (query != &tmp) { tmp = *query; query = &tmp; }
+            tmp.m_properties[0] = p;
             continue;
         }
-
-        default: {
-            char errBuf[512];
-            hkErrStream es(errBuf, 0x200);
-            es.write("Unsupported MOPP opcode");
-            g_hkError->message(3, 0x1298fedd, errBuf, "e.cpp", 0x11b);
+        default:
+        {
+            char buf[512];
+            hkErrStream ostr(buf, sizeof(buf));
+            ostr << "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkMoppBvTreeShape has been pointed at invalid mopp data.\n";
+            g_error->message(3, 0x1298fedd, buf, ".\\collide\\mopp\\machine\\hkMoppModifyVirtualMachine.cpp", 0x11b);
             continue;
         }
-
         case 0x13:
-            lo = s->m[2] + s->m[1];
-            hi = s->m[6] + s->m[5];
-            a = (int)pc[1] * 2;
-            b = (int)pc[2] * 2;
-            childA = 0;
-            childB = pc[3];
-            nextPc = pc + 4;
-            break;
+            sLo = commands[1] * 2;
+            sHi = commands[2] * 2;
+            qLo = query->m_hi[2] + query->m_hi[1];
+            qHi = query->m_lo[2] + query->m_lo[1];
+            goto split4;
         case 0x14:
-            lo = s->m[1] - s->m[6];
-            hi = s->m[5] - s->m[2];
-            a = (int)pc[1] * 2 - 0xff;
-            b = (int)pc[2] * 2 - 0xff;
-            childA = 0;
-            childB = pc[3];
-            nextPc = pc + 4;
-            break;
+            sLo = commands[1] * 2 - 0xff;
+            sHi = commands[2] * 2 - 0xff;
+            qLo = query->m_hi[1] - query->m_lo[2];
+            qHi = query->m_lo[1] - query->m_hi[2];
+            goto split4;
         case 0x15:
-            lo = s->m[2] + s->m[0];
-            hi = s->m[6] + s->m[4];
-            a = (int)pc[1] * 2;
-            b = (int)pc[2] * 2;
-            childA = 0;
-            childB = pc[3];
-            nextPc = pc + 4;
-            break;
+            sLo = commands[1] * 2;
+            sHi = commands[2] * 2;
+            qLo = query->m_hi[2] + query->m_hi[0];
+            qHi = query->m_lo[2] + query->m_lo[0];
+            goto split4;
         case 0x16:
-            lo = s->m[0] - s->m[6];
-            hi = s->m[4] - s->m[2];
-            a = (int)pc[1] * 2 - 0xff;
-            b = (int)pc[2] * 2 - 0xff;
-            childA = 0;
-            childB = pc[3];
-            nextPc = pc + 4;
-            break;
+            sLo = commands[1] * 2 - 0xff;
+            sHi = commands[2] * 2 - 0xff;
+            qLo = query->m_hi[0] - query->m_lo[2];
+            qHi = query->m_lo[0] - query->m_hi[2];
+            goto split4;
         case 0x17:
-            lo = s->m[1] + s->m[0];
-            hi = s->m[5] + s->m[4];
-            a = (int)pc[1] * 2;
-            b = (int)pc[2] * 2;
-            childA = 0;
-            childB = pc[3];
-            nextPc = pc + 4;
-            break;
+            sLo = commands[1] * 2;
+            sHi = commands[2] * 2;
+            qLo = query->m_hi[1] + query->m_hi[0];
+            qHi = query->m_lo[1] + query->m_lo[0];
+            goto split4;
         case 0x18:
-            lo = s->m[0] - s->m[5];
-            hi = s->m[4] - s->m[1];
-            a = (int)pc[1] * 2 - 0xff;
-            b = (int)pc[2] * 2 - 0xff;
-            childA = 0;
-            childB = pc[3];
-            nextPc = pc + 4;
-            break;
+            sLo = commands[1] * 2 - 0xff;
+            sHi = commands[2] * 2 - 0xff;
+            qLo = query->m_hi[0] - query->m_lo[1];
+            qHi = query->m_lo[0] - query->m_hi[1];
+            goto split4;
         case 0x19:
-            lo = s->m[2] + s->m[1] + s->m[0];
-            hi = s->m[6] + s->m[5] + s->m[4];
-            a = (int)pc[1] * 3;
-            b = (int)pc[2] * 3;
-            childA = 0;
-            childB = pc[3];
-            nextPc = pc + 4;
-            break;
+            sLo = commands[1] * 3;
+            sHi = commands[2] * 3;
+            qLo = query->m_hi[2] + query->m_hi[1] + query->m_hi[0];
+            qHi = query->m_lo[2] + query->m_lo[1] + query->m_lo[0];
+            goto split4;
         case 0x1a:
-            lo = (s->m[1] - s->m[6]) + s->m[0];
-            hi = (s->m[5] - s->m[2]) + s->m[4];
-            a = ((int)pc[1] - 0x55) * 3;
-            b = ((int)pc[2] - 0x55) * 3;
-            childA = 0;
-            childB = pc[3];
-            nextPc = pc + 4;
-            break;
+            sLo = (commands[1] - 0x55) * 3;
+            sHi = (commands[2] - 0x55) * 3;
+            qLo = query->m_hi[1] - query->m_lo[2] + query->m_hi[0];
+            qHi = query->m_lo[1] - query->m_hi[2] + query->m_lo[0];
+            goto split4;
         case 0x1b:
-            lo = (s->m[2] - s->m[5]) + s->m[0];
-            hi = (s->m[6] - s->m[1]) + s->m[4];
-            a = ((int)pc[1] - 0x55) * 3;
-            b = ((int)pc[2] - 0x55) * 3;
-            childA = 0;
-            childB = pc[3];
-            nextPc = pc + 4;
-            break;
+            sLo = (commands[1] - 0x55) * 3;
+            sHi = (commands[2] - 0x55) * 3;
+            qLo = query->m_hi[2] - query->m_lo[1] + query->m_hi[0];
+            qHi = query->m_lo[2] - query->m_hi[1] + query->m_lo[0];
+            goto split4;
         case 0x1c:
-            lo = (s->m[0] - s->m[6]) - s->m[5];
-            hi = (s->m[4] - s->m[2]) - s->m[1];
-            a = ((int)pc[1] - 0xaa) * 3;
-            b = ((int)pc[2] - 0xaa) * 3;
-            childA = 0;
-            childB = pc[3];
-            nextPc = pc + 4;
+            sLo = (commands[1] - 0xaa) * 3;
+            sHi = (commands[2] - 0xaa) * 3;
+            qLo = query->m_hi[0] - query->m_lo[2] - query->m_lo[1];
+            qHi = query->m_lo[0] - query->m_hi[2] - query->m_hi[1];
+            goto split4;
+        case 0x10: case 0x11: case 0x12:
+            sLo = commands[1];
+            sHi = commands[2];
+            qLo = query->m_hi[command - 0x10];
+            qHi = query->m_lo[command - 0x10];
+            goto split4;
+        case 0x20: case 0x21: case 0x22:
+            sHi = commands[1];
+            sLo = sHi + 1;
+            qLo = query->m_hi[command - 0x20];
+            qHi = query->m_lo[command - 0x20];
+            commands -= 1;
+        split4:
+            off[0] = 0;
+            off[1] = commands[3];
+            commands += 4;
             break;
-
-        case 0x10:
-        case 0x11:
-        case 0x12:
-            lo = s->m[u - 0x10];
-            hi = s->m[u - 0x0c];
-            a = pc[1];
-            b = pc[2];
-            childA = 0;
-            childB = pc[3];
-            nextPc = pc + 4;
+        case 0x23: case 0x24: case 0x25:
+            sLo = commands[1];
+            sHi = commands[2];
+            qLo = query->m_hi[command - 0x23];
+            qHi = query->m_lo[command - 0x23];
+            off[0] = (commands[3] << 8) + commands[4];
+            off[1] = (commands[5] << 8) + commands[6];
+            commands += 7;
             break;
-        case 0x20:
-        case 0x21:
-        case 0x22:
-            lo = s->m[u - 0x20];
-            hi = s->m[u - 0x1c];
-            b = pc[1];
-            a = b + 1;
-            childA = 0;
-            childB = pc[2];
-            nextPc = pc + 3;
-            break;
-        case 0x23:
-        case 0x24:
-        case 0x25:
-            lo = s->m[u - 0x23];
-            hi = s->m[u - 0x1f];
-            a = pc[1];
-            b = pc[2];
-            childA = ((unsigned int)pc[3] << 8) + pc[4];
-            childB = ((unsigned int)pc[5] << 8) + pc[6];
-            nextPc = pc + 7;
-            break;
-
         case 0x50:
-            u = pc[1];
-            goto leaf;
+            key = commands[1];
+            goto addHit;
         case 0x51:
-            u = ((unsigned int)pc[1] << 8) + pc[2];
-            goto leaf;
+            key = (commands[1] << 8) + commands[2];
+            goto addHit;
         case 0x52:
-            u = ((((unsigned int)pc[1] << 8) + pc[2]) << 8) + pc[3];
-            goto leaf;
+            key = (((commands[1] << 8) + commands[2]) << 8) + commands[3];
+            goto addHit;
         case 0x53:
-            u = (((((unsigned int)pc[1] << 8) + pc[2]) << 8) + pc[3]) << 8 | pc[4];
-            goto leaf;
-        case 0x30: case 0x31: case 0x32: case 0x33:
-        case 0x34: case 0x35: case 0x36: case 0x37:
-        case 0x38: case 0x39: case 0x3a: case 0x3b:
-        case 0x3c: case 0x3d: case 0x3e: case 0x3f:
-        case 0x40: case 0x41: case 0x42: case 0x43:
-        case 0x44: case 0x45: case 0x46: case 0x47:
-        case 0x48: case 0x49: case 0x4a: case 0x4b:
-        case 0x4c: case 0x4d: case 0x4e: case 0x4f:
-            u -= 0x30;
-            goto leaf;
-
-        case 0x00:
-            *out = result;
-            return out;
+            key = (((((commands[1] << 8) + commands[2]) << 8) + commands[3]) << 8) + commands[4];
+            goto addHit;
+        case 0x30: case 0x31: case 0x32: case 0x33: case 0x34: case 0x35: case 0x36: case 0x37:
+        case 0x38: case 0x39: case 0x3a: case 0x3b: case 0x3c: case 0x3d: case 0x3e: case 0x3f:
+        case 0x40: case 0x41: case 0x42: case 0x43: case 0x44: case 0x45: case 0x46: case 0x47:
+        case 0x48: case 0x49: case 0x4a: case 0x4b: case 0x4c: case 0x4d: case 0x4e: case 0x4f:
+            key = command - 0x30;
+            goto addHit;
+        case 0:
+            return m_result;
         }
-
-        // Split node dispatch
-        unsigned char rA = 0, rB = 0;
-        if (lo > b) {
-            if (hi < a) {
-                unsigned char tA, tB;
-                rA = *processStream(&tA, s, nextPc + childA, chunk);
-                rB = *processStream(&tB, s, nextPc + childB, chunk);
+        // split node
+        leftRemoved = false;
+        rightRemoved = false;
+        if (qLo <= sHi) {
+            if (qHi < sLo) {
+                leftRemoved = queryRec(query, commands + off[0], chunkId);
             } else {
-                unsigned char tB;
-                rB = *processStream(&tB, s, nextPc + childB, chunk);
+            returnFalse:
+                return false;
             }
         } else {
-            if (a <= hi) {
-                *out = 0;
-                return out;
+            if (qHi >= sLo) {
+                rightRemoved = queryRec(query, commands + off[1], chunkId);
+            } else {
+                leftRemoved = queryRec(query, commands + off[0], chunkId);
+                rightRemoved = queryRec(query, commands + off[1], chunkId);
             }
-            unsigned char tA;
-            rA = *processStream(&tA, s, nextPc + childA, chunk);
         }
-
-        if (rA != 0 && rB == 0) {
-            cb->onNode(nextPc + (childA - (unsigned int)code->data));
-        }
-        if (rA == 0 && rB != 0) {
-            cb->onNode(nextPc + (childB - (unsigned int)code->data));
-        }
-        *out = (rB != 0 && rA != 0);
-        return out;
-
-    leaf: {
-        unsigned char tmp;
-        unsigned char* rp = cb->onLeaf(&tmp, ((unsigned int)s->m[11] + u) | (chunk << 8), &s->m[13]);
-        unsigned char val = *rp;
-        result = val;
-        *out = val;
-        return out;
+        if (leftRemoved & !rightRemoved)
+            m_modifier->addTerminalRemoveInfo(int(commands + off[0] - m_code->m_data));
+        if (!leftRemoved & rightRemoved)
+            m_modifier->addTerminalRemoveInfo(int(commands + off[1] - m_code->m_data));
+        return rightRemoved & leftRemoved;
     }
+addHit:
+    {
+        unsigned k = (query->m_primitiveOffset + key) | (chunkId << 8);
+        hkBool r = m_modifier->shouldTerminalBeRemoved(k, query->m_properties);
+        m_result = r;
+        return r;
     }
 }

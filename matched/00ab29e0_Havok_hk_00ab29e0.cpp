@@ -1,86 +1,114 @@
-// FUNCTION: 00ab29e0 _hk_00ab29e0
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// hkRigidBody_createMotion (stock Havok hkRigidBody.cpp): placement new per motion type.
+typedef float hkReal;
 
-struct hkMotion {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void setMass(float m) = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void v5() = 0;
-    virtual void setInertia(const float* i) = 0;
-    virtual void v7() = 0;
-    virtual void v8() = 0;
-    virtual void v9() = 0;
-    virtual void setCenterOfMass(const float* c) = 0;
-    char pad04[0xb0];
-    float m_b4;
-    float m_b8;
-    char padbc[0x0a];
-    unsigned short m_c6;
+inline void* operator new(unsigned int, void* p) throw() { return p; }
+inline void operator delete(void*, void*) throw() {}
+
+struct hkVector4 { hkReal x, y, z, w; };
+struct hkQuaternion { hkVector4 m_vec; };
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
+    const hkReal& operator()(int r, int c) const { return (&(&m_col0)[c].x)[r]; }
 };
 
-extern "C" {
-    float __cdecl Math_MinFloat(float a, float b);
-    float __cdecl Max_Float(float a, float b);
-    hkMotion* __cdecl hkSphereMotion_new(const float* pos, const float* rot);
-    hkMotion* __cdecl hkStabilizedSphereMotion_new(const float* pos, const float* rot);
-    hkMotion* __cdecl hkBoxMotion_new(const float* pos, const float* rot);
-    hkMotion* __cdecl hkStabilizedBoxMotion_new(const float* pos, const float* rot);
-    hkMotion* __cdecl hkKeyframedRigidMotion_new(const float* pos, const float* rot);
-    hkMotion* __cdecl hkFixedRigidMotion_new(const float* pos, const float* rot);
-    hkMotion* __cdecl hkThinBoxMotion_new(const float* pos, const float* rot);
+namespace hkMath {
+    hkReal min2(hkReal a, hkReal b);
+    hkReal max2(hkReal a, hkReal b);
 }
 
-extern "C" void __cdecl hk_00ab29e0(int type, const float* pos, const float* rot, float mass,
-                 const float* inertia, const float* com,
-                 float maxLin, float maxAng, int allocFlag) {
-    hkMotion* m = 0;
-    switch (type) {
-    case 1: {
-        float x = inertia[0];
-        float y = inertia[5];
-        float z = inertia[10];
-        float mn = Math_MinFloat(x, Math_MinFloat(y, z));
-        float mx = Max_Float(x, Max_Float(y, z));
-        if ((double)mn <= (double)mx * 0.8) {
-            if (allocFlag) m = hkBoxMotion_new(pos, rot);
-        } else {
-            if (allocFlag) m = hkSphereMotion_new(pos, rot);
+struct hkMotionState {
+    char pad[0xb0];
+    hkReal m_maxLinearVelocity;   // 0xb4
+    hkReal m_maxAngularVelocity;  // 0xb8
+    char padbc[0x0a];
+    unsigned short m_deactivationClass; // 0xc6
+};
+
+struct hkMotion {
+    enum MotionType {
+        MOTION_INVALID, MOTION_DYNAMIC, MOTION_SPHERE_INERTIA, MOTION_STABILIZED_SPHERE_INERTIA,
+        MOTION_BOX_INERTIA, MOTION_STABILIZED_BOX_INERTIA, MOTION_KEYFRAMED, MOTION_FIXED,
+        MOTION_THIN_BOX_INERTIA
+    };
+    virtual void v0();
+    virtual void v1();
+    virtual void setMass(hkReal m);
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void setInertiaLocal(const hkMatrix3& inertia);
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void setCenterOfMassInLocal(const hkVector4& c);
+    hkMotionState m_motionState_pad;
+};
+
+struct hkSphereMotion : hkMotion { hkSphereMotion(const hkVector4& p, const hkQuaternion& r); };
+struct hkStabilizedSphereMotion : hkMotion { hkStabilizedSphereMotion(const hkVector4& p, const hkQuaternion& r); };
+struct hkBoxMotion : hkMotion { hkBoxMotion(const hkVector4& p, const hkQuaternion& r); };
+struct hkStabilizedBoxMotion : hkMotion { hkStabilizedBoxMotion(const hkVector4& p, const hkQuaternion& r); };
+struct hkThinBoxMotion : hkMotion { hkThinBoxMotion(const hkVector4& p, const hkQuaternion& r); };
+struct hkKeyframedRigidMotion : hkMotion { hkKeyframedRigidMotion(const hkVector4& p, const hkQuaternion& r); };
+struct hkFixedRigidMotion : hkMotion { hkFixedRigidMotion(const hkVector4& p, const hkQuaternion& r); };
+
+// FUNCTION: 00ab29e0
+void hkRigidBody_createMotion(hkMotion::MotionType motionType, const hkVector4& position,
+    const hkQuaternion& rotation, hkReal mass, const hkMatrix3& inertiaLocal,
+    const hkVector4& centreOfMassLocal, hkReal maxLinearVelocity, hkReal maxAngularVelocity, void* memory)
+{
+    hkMotion* motion;
+    switch (motionType)
+    {
+        case hkMotion::MOTION_SPHERE_INERTIA:
+            motion = new (memory) hkSphereMotion(position, rotation);
+            break;
+        case hkMotion::MOTION_BOX_INERTIA:
+            motion = new (memory) hkBoxMotion(position, rotation);
+            break;
+        case hkMotion::MOTION_THIN_BOX_INERTIA:
+            motion = new (memory) hkThinBoxMotion(position, rotation);
+            break;
+        case hkMotion::MOTION_STABILIZED_SPHERE_INERTIA:
+            motion = new (memory) hkStabilizedSphereMotion(position, rotation);
+            break;
+        case hkMotion::MOTION_STABILIZED_BOX_INERTIA:
+            motion = new (memory) hkStabilizedBoxMotion(position, rotation);
+            break;
+        case hkMotion::MOTION_DYNAMIC:
+        {
+            hkReal i0 = inertiaLocal(0,0);
+            hkReal i1 = inertiaLocal(1,1);
+            hkReal i2 = inertiaLocal(2,2);
+            hkReal minInertia = hkMath::min2(i0, hkMath::min2(i1, i2));
+            hkReal maxInertia = hkMath::max2(i0, hkMath::max2(i1, i2));
+            if (maxInertia * 0.8f < minInertia)
+                motion = new (memory) hkSphereMotion(position, rotation);
+            else
+                motion = new (memory) hkBoxMotion(position, rotation);
+            break;
         }
-        break;
+        case hkMotion::MOTION_KEYFRAMED:
+            maxLinearVelocity = 1000000.0f;
+            maxAngularVelocity = 1000000.0f;
+            motion = new (memory) hkKeyframedRigidMotion(position, rotation);
+            break;
+        case hkMotion::MOTION_FIXED:
+        default:
+            motion = new (memory) hkFixedRigidMotion(position, rotation);
+            break;
     }
-    case 2:
-        if (allocFlag) m = hkSphereMotion_new(pos, rot);
-        break;
-    case 3:
-        if (allocFlag) m = hkStabilizedSphereMotion_new(pos, rot);
-        break;
-    case 4:
-        if (allocFlag) m = hkBoxMotion_new(pos, rot);
-        break;
-    case 5:
-        if (allocFlag) m = hkStabilizedBoxMotion_new(pos, rot);
-        break;
-    case 6:
-        maxLin = 1000000.0f;
-        maxAng = 1000000.0f;
-        if (allocFlag) m = hkKeyframedRigidMotion_new(pos, rot);
-        break;
-    case 8:
-        if (allocFlag) m = hkThinBoxMotion_new(pos, rot);
-        break;
-    default:
-        if (allocFlag) m = hkFixedRigidMotion_new(pos, rot);
-        break;
+    if (motionType != hkMotion::MOTION_KEYFRAMED)
+    {
+        motion->setInertiaLocal(inertiaLocal);
+        motion->setCenterOfMassInLocal(centreOfMassLocal);
+        motion->setMass(mass);
     }
-    if (type != 6) {
-        m->setInertia(inertia);
-        m->setCenterOfMass(com);
-        m->setMass(mass);
-    }
-    m->m_b4 = maxLin;
-    m->m_c6 = 0x14;
-    m->m_b8 = maxLin;
+    motion->m_motionState_pad.m_maxLinearVelocity = maxLinearVelocity;
+    motion->m_motionState_pad.m_deactivationClass = 0x14;
+    motion->m_motionState_pad.m_maxAngularVelocity = maxAngularVelocity;
+
 }
+

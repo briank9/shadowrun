@@ -1,0 +1,3 @@
+00bc94a0	100.0	1500	14	default	improved from 45.5%: MATCH; !(fabs<=eps) polarity, bool b1 = IsSmall()?true:false; b1 ^ ..., math.h fabsf on 2nd abs, float* pf store, 0.01f const
+00ab29e0	100.0	318	7	/O2 /Gy	improved from 31.5%: MATCH; stock hkRigidBody_createMotion, placement new into memory param (null check), case order sphere/box/thinbox/stabS/stabB/dynamic/keyframed/fixed+default, `if (max*0.8f < min) sphere else box`, void return
+009d87c0	7.6	255	12	/O2 /Gy (cl 13.10)	improved from 4.4%: insn 63->79%; IMA ADPCM with per-nibble index temps (idx1) and forceinline DecodeBlock returning dst; left: stack slot choice (dst copy in dead numBlocks slot vs inner counter), frame 0xc vs 8
