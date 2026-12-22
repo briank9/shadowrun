@@ -1,5 +1,6 @@
-// STATUS: 98.0% identity joins J_ on: axis.x * offset.x + offset.y * axis.y + axis.z * offset.z; left: 0f8 mov edx, dword ptr [esi + 0x4c] | cf8 mov dword ptr [esp + 0x48], ecx
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 
@@ -45,10 +46,9 @@ struct Link {
 };
 struct Flag { bool value; };
 
-void Stream_WriteRecordType16(hkVector4* v, int flip, QueryOut* out);
+__declspec(noalias) void Stream_WriteRecordType16(hkVector4* v, int flip, QueryOut* out);
 void Anim_EvaluateBoneTracks(Atom* atom, const QueryIn* in, Flag flag, QueryOut* out);
 
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00be5c00
 static __declspec(noinline) void Constraint_BuildLinkRecord(const Link* link, QueryIn* in, QueryOut* out)
 {
@@ -80,6 +80,7 @@ static __declspec(noinline) void Constraint_BuildLinkRecord(const Link* link, Qu
         offset.negate3();
     }
 
+    copy.velocity.x = copy.velocity.x;
     hkVector4 axis = atom->axis;
     hkVector4 delta;
     float projection = J_(axis.x * offset.x + offset.y * axis.y + axis.z * offset.z);

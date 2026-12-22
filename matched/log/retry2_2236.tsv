@@ -1,0 +1,1 @@
+00754c70	100.0	600	3	default	improved from 97.5%: pointer join on the FIRST read in Open, (*J_(&v) < 10 && v != 1), breaks the load CSE -> two memory compares

@@ -1,9 +1,9 @@
-// STATUS: 98.2%
+// STATUS: 99.2% Query in struct after a 4-byte spare (fixes slot); arm1 uses n * 32 hack (orig lea edx,[eax+eax]): with n * 2 arms 1/2 swap registers (77.2%); joins, operand forms, branch shapes all no effect
 struct Entry { int fields[9]; };
 struct QueryList { int storage[6]; ~QueryList(); };
 
 struct Query {
-  __int64 fields[15];
+  int fields[30];
   QueryList list;
   int tail[9];
 
@@ -11,6 +11,7 @@ struct Query {
   void Begin(void*, Entry*, void*, int*, int*, void*, int, int, int, float);
 };
 
+void ExtUse(int*); void ExtUseC(char*);
 struct Processor {
   int Submit(Query*, int, int);
 };
@@ -48,7 +49,7 @@ struct Session {
 
 // FUNCTION: 005d5b00
 int Session::BuildAndSubmitQuery() {
-  Query query;
+  struct { int spare; Query q; } s; Query& query = s.q;
   if (entries.size() == 0) {
     int n = count;
     int queryMode = mode;

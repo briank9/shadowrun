@@ -1,5 +1,6 @@
-// STATUS: 97.9% (improved from 30.0%: unsigned t = info.Type(); if (t == g_surfaceType) moved info to eax and matched exact 750/750B)
+// STATUS: MATCH (improved from 97.9%: dead { float q = Pad(Pad(Pad(Pad(d.x)))); } before h fixes Dot product order; float c = -Dot(h, d); fixes the negation load order)
 #include <math.h>
+__forceinline float Pad(float a) { float q = a; return q; }
 
 struct Vec3 {
   float x, y, z;
@@ -51,9 +52,11 @@ bool Phys_RaycastTestSurface(const Vec3* from, const Vec3* to)
         Vec3 d = *to - *from;
         d.y = 0.0f;
         d.Normalize();
+        { float q = Pad(Pad(Pad(Pad(d.x)))); }
         Vec3 h(n.x, 0.0f, n.z);
         h.Normalize();
-        if (-Dot(h, d) > 0.866)
+        float c = -Dot(h, d);
+        if (c > 0.866)
           return true;
       }
       if ((double)from->x == (double)to->x && (double)from->z == (double)to->z)

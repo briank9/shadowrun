@@ -1,0 +1,3 @@
+00aa94f0	99.6	1500	18	/O2 /Gy	improved from 97.0%: point-51 non-volatile stamps (if(0) ExtUse) in union with explicit loop pointer bp, bp set after i init; only the "lt" stamp slot differs (0x18 vs i/tolerance spill slot 0x1c)
+005beee0	98.3	271	9	default	unchanged: base/h xmm1<->xmm2 naming insensitive to decl order, statement order, ternary/if forms, helpers, dummy refs, leaf pointer joins, early-code joins (~900 variants)
+0061c1d0	100.0	128	3	default	improved from 33.8%: MATCH with unrolled addMul4/subMul4 taking float r by value and a.v[i] leaves (separate w reloads)

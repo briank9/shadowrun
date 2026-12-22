@@ -1,21 +1,29 @@
-// FUNCTION: 0x0062d0b0
-
-inline void* operator new(unsigned int, void* p) { return p; }
-inline void operator delete(void*, void*) {}
-
+// STATUS: MATCH
+// Havok::hk_0062d0b0: loads an hkpCharacterProxyCinfo from an archive and creates an hkpCharacterProxy.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long g_tlsIdx; // 0x195b754
 
-struct hkTempMem {
-    void* allocSized(int size, int tag); // 0xa49c70
+typedef float hkReal;
+
+struct hkThreadMemory {
+    void* allocateChunk(int nbytes, int cl); // 0xa49c70
+    void deallocateChunk(void* p, int nbytes, int cl);
+    static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_tlsIdx); }
 };
 
-struct hkRef {
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d = 0) { x = a; y = b; z = c; w = d; }
+};
+
+struct hkReferencedObject {
     void* vtbl;
     unsigned short m_memSizeAndFlags;
-    unsigned short m_referenceCount;
-    void __thiscall removeRef(); // 0xac1820
+    short m_referenceCount;
+    void removeReference(); // 0xac1820
 };
+
+struct hkpShapePhantom : hkReferencedObject {};
 
 struct Archive {
     virtual void vf00();
@@ -24,71 +32,83 @@ struct Archive {
     virtual void vf0c();
     virtual void vf10();
     virtual void vf14();
-    virtual void Read(void* dst, int size); // 0x18
+    virtual void read(void* dst, int size); // 0x18
 };
 
-struct CharProxyCinfo {
-    float f00, f04, f08, f0c;
-    float f10, f14, f18, f1c;
-    float f20; // 0x20 (1.0f)
-    float f24; // 0x24 (0.1f)
-    float f28; // 0x28
-    float f2c; // 0x2c
-    float f30; // 0x30
-    float f34; // 0x34 (1.0f)
-    float f38; // 0x38
-    float f3c; // 0x3c
-    float f40; // 0x40
-    int i44;   // 0x44
-    float f48; // 0x48 (10.0f)
-    int i4c;   // 0x4c
-    float f50; // 0x50 (10.0f)
-    int i54;   // 0x54 (4)
-    float f58; // 0x58
-    float f5c; // 0x5c (3.40282e38f)
-    float f60; // 0x60
-    float f64; // 0x64 (1.570796f)
-    float f68; // 0x68 (1.0f)
-    int i6c;   // 0x6c (10)
-    unsigned char b70; // 0x70
-    unsigned char pad71[3];
-
-    CharProxyCinfo()
-        : f00(0), f04(0), f08(0), f0c(0),
-          f10(0), f14(0), f18(0), f1c(0),
-          f20(1.0f), f24(0.1f), f28(0),
-          f34(1.0f), f38(0), f3c(0), f40(0), i44(0),
-          f48(10.0f), i4c(0), f50(10.0f), i54(4),
-          f58(0), f5c(3.40282e38f), f60(0), f64(1.5707964f),
-          f68(1.0f), i6c(10), b70(0) {}
+struct hkpCharacterProxyCinfo {
+    hkpCharacterProxyCinfo() {
+        m_position.set(0.0f, 0.0f, 0.0f);
+        m_velocity.set(0.0f, 0.0f, 0.0f);
+        m_dynamicFriction = 1.0f;
+        m_staticFriction = 0.0f;
+        m_keepContactTolerance = 0.1f;
+        m_up.set(0.0f, 1.0f, 0.0f);
+        m_extraUpStaticFriction = 0.0f;
+        m_extraDownStaticFriction = 0.0f;
+        m_shapePhantom = 0;
+        m_keepDistance = 0.05f;
+        m_contactAngleSensitivity = 10.0f;
+        m_userPlanes = 4;
+        m_maxCharacterSpeedForSolver = 10;
+        m_characterStrength = 3.40282e38f;
+        m_characterMass = 0;
+        m_maxSlope = 3.14159265358979f * .5f;
+        m_penetrationRecoverySpeed = 1.0f;
+        m_maxCastIterations = 10;
+        m_refreshManifoldInCheckSupport = false;
+    }
+    hkVector4 m_position;
+    hkVector4 m_velocity;
+    hkReal m_dynamicFriction;
+    hkReal m_staticFriction;
+    hkReal m_keepContactTolerance;
+    hkVector4 m_up;
+    hkReal m_extraUpStaticFriction;
+    hkReal m_extraDownStaticFriction;
+    hkpShapePhantom* m_shapePhantom;
+    hkReal m_keepDistance;
+    hkReal m_contactAngleSensitivity;
+    unsigned int m_userPlanes;
+    hkReal m_maxCharacterSpeedForSolver;
+    hkReal m_characterStrength;
+    hkReal m_characterMass;
+    hkReal m_maxSlope;
+    hkReal m_penetrationRecoverySpeed;
+    int m_maxCastIterations;
+    bool m_refreshManifoldInCheckSupport;
 };
 
-struct hkCharacterProxy {
-    void* vtbl;
-    unsigned short m_memSizeAndFlags;
-    hkCharacterProxy(const CharProxyCinfo* ci); // 0xb5a700
+struct hkpCharacterProxy : hkReferencedObject {
+    __forceinline void* operator new(unsigned int nbytes) {
+        hkReferencedObject* b = (hkReferencedObject*)hkThreadMemory::getInstance().allocateChunk((int)nbytes, 0x32);
+        b->m_memSizeAndFlags = (unsigned short)nbytes;
+        return b;
+    }
+    __forceinline void operator delete(void* p) {
+        hkReferencedObject* b = (hkReferencedObject*)p;
+        hkThreadMemory::getInstance().deallocateChunk(p, b->m_memSizeAndFlags, 0x32);
+    }
+    hkpCharacterProxy(const hkpCharacterProxyCinfo& info); // 0xb5a700
+    char pad[0xc0 - 8];
 };
 
-void* hk_0062d0b0(hkRef* refObj, Archive* ar, void* a3, float* outVal) {
-    float dummy;
-    ar->Read(&dummy, 4);
-    CharProxyCinfo ci;
-    ci.f24 = 0.1f;
-    ci.f48 = 0.05f;
-    ar->Read(&ci.f20, 4);
-    ar->Read(&ci.f24, 4);
-    ar->Read(&ci.f48, 4);
-    ar->Read(&ci.i4c, 4);
-    ar->Read(&ci.f00, 4);
-    ar->Read(&ci.f34, 4);
-    ar->Read(&ci.f38, 4);
-    ar->Read(&ci.f3c, 4);
-    ar->Read(&ci.f40, 4);
-    *outVal = ci.f48;
-    hkTempMem* mem = (hkTempMem*)TlsGetValue(g_tlsIdx);
-    hkCharacterProxy* p = (hkCharacterProxy*)mem->allocSized(0xc0, 0x32);
-    p->m_memSizeAndFlags = 0xc0;
-    hkCharacterProxy* res = new (p) hkCharacterProxy(&ci);
-    refObj->removeRef();
-    return res;
+// FUNCTION: 0062d0b0
+hkpCharacterProxy* hk_0062d0b0(hkpShapePhantom* phantom, Archive* ar, void* unused, hkReal* keepDistanceOut) {
+    int version;
+    ar->read(&version, 4);
+    hkpCharacterProxyCinfo info;
+    ar->read(&info.m_dynamicFriction, 4);
+    ar->read(&info.m_staticFriction, 4);
+    ar->read(&info.m_keepDistance, 4);
+    ar->read(&info.m_contactAngleSensitivity, 4);
+    ar->read(&info.m_keepContactTolerance, 4);
+    ar->read(&info.m_characterStrength, 4);
+    ar->read(&info.m_characterMass, 4);
+    ar->read(&info.m_maxSlope, 4);
+    ar->read(&info.m_penetrationRecoverySpeed, 4);
+    *keepDistanceOut = info.m_keepDistance;
+    info.m_shapePhantom = phantom;
+    hkpCharacterProxy* proxy = new hkpCharacterProxy(info);
+    phantom->removeReference();
+    return proxy;
 }

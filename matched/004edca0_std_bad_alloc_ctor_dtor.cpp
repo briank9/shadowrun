@@ -1,8 +1,13 @@
-// STATUS: 98.4% only the new Vec<E12> init: original schedules mov eax,0x400 between the zero stores and the global store after the cmp
+// STATUS: MATCH
+// new GBuf init: g_1279078 is a TU-static (address never taken, so the scheduler sinks its store below the
+// reserved cmp) and a _ReadWriteBarrier between the count/reserved and arr zero stores blocks the store->load
+// forward of reserved (cmp stays a memory compare) and places mov eax,0x400 after the reserved store.
 // sr::ObjectManager-family constructor (dtor = 004eccc0): critical sections, std::lists, game Vecs reserved to 0x400.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <new>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
@@ -70,6 +75,7 @@ template<class T> struct Vec {
     int reserved;
     Array<T> arr;
     Vec() { count = 0; reserved = 0; arr.data = 0; arr.capacity = 0; }
+    explicit Vec(int) { count = 0; reserved = 0; _ReadWriteBarrier(); arr.data = 0; arr.capacity = 0; }
     __forceinline void Reserve(int n, const int& keep) {
         if (n > reserved) reserved = n;
         if (n > arr.GetCapacity()) arr.ResizeKeep(reserved, keep);
@@ -87,11 +93,13 @@ struct GBuf : Vec<E12> {
     return p;
   }
   static void operator delete(void* q) { Mem_FreeOrRelease(q, DAT_011e86d8); }
+  GBuf() : Vec<E12>(0) {}
 };
 
 struct Mgr;
 extern Mgr* g_1279074;
-extern GBuf* g_1279078;
+static GBuf* g_1279078;
+GBuf* GetG1279078() { return g_1279078; }
 
 struct CS {
   int c[6];

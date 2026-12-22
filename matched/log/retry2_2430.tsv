@@ -1,0 +1,1 @@
+00527db0	100.0	60	2	default	improved from 97.7%: one unused const float& ref in inline operator*(Vec3,float) flipped the c[0].x addsd destination (singles dummy-ref sink, 13 of 168 matched)

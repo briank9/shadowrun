@@ -1,66 +1,76 @@
+// STATUS: MATCH
 // FUNCTION: 0x00a719d0
-// STATUS: PARTIAL
 // FLAGS: /O2 /GS-
+typedef float hkReal;
 
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+    __forceinline void setMin4(const hkVector4& a, const hkVector4& b) {
+        x = a.x < b.x ? a.x : b.x;
+        y = a.y < b.y ? a.y : b.y;
+        z = a.z < b.z ? a.z : b.z;
+        w = a.w < b.w ? a.w : b.w;
+    }
+    __forceinline void setMax4(const hkVector4& a, const hkVector4& b) {
+        x = a.x > b.x ? a.x : b.x;
+        y = a.y > b.y ? a.y : b.y;
+        z = a.z > b.z ? a.z : b.z;
+        w = a.w > b.w ? a.w : b.w;
+    }
+    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
+    __forceinline void _setTransformedPos(const struct hkTransform& t, const hkVector4& v);
 };
 
 struct hkTransform {
-    hkVec4 c0, c1, c2, t;
+    hkVector4 m_col[4];
+    __forceinline const hkReal& operator()(int r, int c) const { return m_col[c](r); }
 };
 
+__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
+    hkReal v0 = v(0);
+    hkReal v1 = v(1);
+    hkReal v2 = v(2);
+    hkVector4& d = *this;
+    d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+    d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
+    d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+    d(3) = 0;
+}
+
 struct hkAabb {
-    hkVec4 m_min;
-    hkVec4 m_max;
+    hkVector4 m_min;
+    hkVector4 m_max;
 };
+
+#define HK_REAL_MAX 3.40282e+38f
 
 class hkConvexPieceShape {
 public:
-    char pad0[0x10];
-    float m_radius;
-    char pad1[0x04];
-    const hkVec4* m_vertices;
+    virtual ~hkConvexPieceShape();
+    char pad4[0xc];
+    hkReal m_radius;
+    int pad14;
+    const hkVector4* m_vertices;
     int m_numVertices;
 
-    void getAabb(const hkTransform& t, float tolerance, hkAabb& out) const;
+    void getAabb(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const;
 };
 
-void hkConvexPieceShape::getAabb(const hkTransform& t, float tolerance, hkAabb& out) const {
-    const float maxVal = 3.402820018375656e+38f;
-    out.m_min.x = maxVal;
-    out.m_min.y = maxVal;
-    out.m_min.z = maxVal;
-    out.m_min.w = maxVal;
-    out.m_max.x = -maxVal;
-    out.m_max.y = -maxVal;
-    out.m_max.z = -maxVal;
-    out.m_max.w = -maxVal;
-
-    for (int i = 0; i < m_numVertices; ++i) {
-        const hkVec4& v = m_vertices[i];
-        float x = t.t.x + v.z * t.c2.x + v.y * t.c1.x + v.x * t.c0.x;
-        float y = t.c2.y * v.z + t.c1.y * v.y + t.c0.y * v.x + t.t.y;
-        float z = v.y * t.c1.z + t.c0.z * v.x + t.c2.z * v.z + t.t.z;
-
-        out.m_min.x = (x <= out.m_min.x) ? x : out.m_min.x;
-        out.m_min.y = (y <= out.m_min.y) ? y : out.m_min.y;
-        out.m_min.z = (z <= out.m_min.z) ? z : out.m_min.z;
-        out.m_min.w = (0.0f <= out.m_min.w) ? 0.0f : out.m_min.w;
-
-        out.m_max.x = (x >= out.m_max.x) ? x : out.m_max.x;
-        out.m_max.y = (y >= out.m_max.y) ? y : out.m_max.y;
-        out.m_max.z = (z >= out.m_max.z) ? z : out.m_max.z;
-        out.m_max.w = (out.m_max.w <= 0.0f) ? 0.0f : out.m_max.w;
+void hkConvexPieceShape::getAabb(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const {
+    out.m_min.setAll(HK_REAL_MAX);
+    out.m_max.setAll(-HK_REAL_MAX);
+    for (int i = 0; i < m_numVertices; i++) {
+        hkVector4 v;
+        v._setTransformedPos(localToWorld, m_vertices[i]);
+        out.m_min.setMin4(out.m_min, v);
+        out.m_max.setMax4(out.m_max, v);
     }
-
-    float r = m_radius + tolerance;
-    out.m_min.x -= r;
-    out.m_min.y -= r;
-    out.m_min.z -= r;
-    out.m_min.w -= r;
-    out.m_max.x += r;
-    out.m_max.y += r;
-    out.m_max.z += r;
-    out.m_max.w += r;
+    hkVector4 tol4;
+    tol4.setAll(m_radius + tolerance);
+    out.m_min.sub4(tol4);
+    out.m_max.add4(tol4);
 }

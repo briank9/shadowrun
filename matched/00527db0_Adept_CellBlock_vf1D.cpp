@@ -1,4 +1,4 @@
-// STATUS: 97.7%
+// STATUS: MATCH
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -11,7 +11,7 @@ inline Vec3 operator+(const Vec3& a, const Vec3& b) { return Vec3(a.x + b.x, a.y
 inline Vec3 operator-(const Vec3& a, const Vec3& b) { return Vec3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline Vec3& operator+=(Vec3& a, const Vec3& b) { a.x += b.x; a.y += b.y; a.z += b.z; return a; }
 inline Vec3& operator-=(Vec3& a, const Vec3& b) { a.x -= b.x; a.y -= b.y; a.z -= b.z; return a; }
-inline Vec3 operator*(const Vec3& a, float s) { Vec3 r(a); r *= s; return r; }
+inline Vec3 operator*(const Vec3& a, float s) { const float& e5_0 = s; /* no-code dummy ref: sets addsd roles of c[0].x */ Vec3 r(a); r *= s; return r; }
 
 struct CellInfo {
     char pad_0[0x48];

@@ -1,0 +1,3 @@
+005d5b00	99.2	900	9	default	improved from 98.2%: Query (int fields, 0xb4) in a local struct after a 4-byte spare int fixes the query slot (esp+0x10); arm1 keeps the n * 32 hack (orig lea edx,[eax+eax]); with n * 2 arms 1/2 swap registers (77.2%), joins/operand forms/branch shapes no effect
+008b2900	98.0	700	7	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: end local forms (struct, scope, CSE temp + noalias), use-count tweaks, inline keywords, copy as scalars/array/int64 union/ResolveMid never move copy vs end/erase-temp slots
+00656750	49.3	900	11	default	unchanged: trunk 4 forms (types, params, refs, late-defined ctor, opaque zero, duplicate stores) never give lea edi,[ebx+4]; static const kDef load fixes the bD8 store order (insn 1 differ) but is 3 bytes longer (40.4%)

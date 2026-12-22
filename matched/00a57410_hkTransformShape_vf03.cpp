@@ -1,114 +1,150 @@
-// FUNCTION: 0x00a57410
-// STATUS: 97.4%
-// FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// STATUS: MATCH
+// FUNCTION: 00a57410
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
+
+#include <intrin.h>
 
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-    extern unsigned long g_tlsMonIndex; // 0x0195b8f8
-    unsigned __int64 __rdtsc(void);
-    void _ReadWriteBarrier(void);
+    unsigned long g_tlsIndex;
 }
-#pragma intrinsic(__rdtsc)
-#pragma intrinsic(_ReadWriteBarrier)
 
-struct MonitorStream {
-    int pad;
-    char* m_ptr;  // +0x04
-    int pad2;
-    char* m_end;  // +0x0c
+typedef float hkReal;
+
+struct hkRotation;
+struct hkTransform;
+
+__declspec(align(16)) struct hkVector4 {
+    hkReal x, y, z, w;
+
+    hkReal& operator()(int i) { return (&x)[i]; }
+    const hkReal& operator()(int i) const { return (&x)[i]; }
 };
 
-static inline void monPush(const char* name) {
-    MonitorStream* ms = (MonitorStream*)TlsGetValue(g_tlsMonIndex);
-    char* p = ms->m_ptr;
-    if (p < ms->m_end) {
-        *(const char**)p = name;
-        _ReadWriteBarrier();
-        volatile unsigned int tsc = (unsigned int)__rdtsc();
-        *(unsigned int*)(p + 4) = tsc;
-        ms->m_ptr = p + 0x0c;
-    }
-}
+struct hkRotation {
+    hkVector4 m_col0;
+    hkVector4 m_col1;
+    hkVector4 m_col2;
 
-struct __declspec(align(16)) hkVector4 {
-    float x, y, z, w;
+    const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+    const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
 
 struct hkTransform {
-    float m[3][4];       // +0x00..+0x2c
-    float tx, ty, tz, tw;// +0x30..+0x3c
-    void setMul(const hkTransform* a, const hkTransform* b); // 0x00b3cf00
+    hkRotation m_rotation;
+    hkVector4 m_translation;
+
+    const hkReal& operator()(int r, int c) const { return m_rotation(r, c); }
+    void setMul(const hkTransform& a, const hkTransform& b); // 0x00b3cf00
 };
 
-struct hkRayInput {
+__forceinline void setTIP(hkVector4& d, const hkTransform& t, const hkVector4& v, hkReal& v0, hkReal& v1, hkReal& v2) {
+    v0 = v(0) - t(0,3);
+    v1 = v(1) - t(1,3);
+    v2 = v(2) - t(2,3);
+    d(0) = t(0,0)*v0 + t(1,0)*v1 + t(2,0)*v2;
+    d(1) = t(0,1)*v0 + t(1,1)*v1 + t(2,1)*v2;
+    d(2) = t(0,2)*v0 + t(1,2)*v1 + t(2,2)*v2;
+    d(3) = 0.0f;
+}
+
+struct hkpShapeRayCastInput {
     hkVector4 m_from;
     hkVector4 m_to;
     int m_pad[4];
 };
 
-class hkShape {
-public:
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void castRay(const hkRayInput* input, const void* collector, void* output); // +0x0c
+struct hkpShape;
+struct hkMotionState;
+
+struct hkpCdBody {
+    const hkpShape* m_shape;
+    unsigned int m_shapeKey;
+    const void* m_motion;
+    const hkpCdBody* m_parent;
+
+    hkpCdBody(const hkpCdBody* parent, const void* ms) : m_motion(ms), m_parent(parent) {}
+    void setShape(const hkpShape* s, unsigned int key) { m_shape = s; m_shapeKey = key; }
+    const hkTransform& getTransform() const { return *(const hkTransform*)m_motion; }
 };
 
-struct hkCdBody {
-    hkShape* m_shape;            // +0x00
-    unsigned int m_shapeKey;     // +0x04
-    const hkTransform* m_motion; // +0x08
-    const hkCdBody* m_parent;    // +0x0c
+struct hkpRayHitCollector;
+
+struct hkpShape {
+    virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void castRayWithCollector(const hkpShapeRayCastInput& input, const hkpCdBody& cdBody, hkpRayHitCollector& collector) const;
 };
 
-class hkTransformShape {
-public:
-    char pad_00[0x10];
-    hkShape* m_childShape;    // +0x14
-    char pad_18[0x18];
-    hkTransform m_transform;  // +0x30
-
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf03(const hkRayInput* input, const hkCdBody* body, void* output);
+struct TimerEntry {
+    const char* name;
+    unsigned int time;
+    unsigned int pad;
 };
 
-static __forceinline void transformInversePos1(hkVector4& out, const hkTransform& t, const hkVector4& v) {
-    float dx = v.x - t.tx;
-    float dy = v.y - t.ty;
-    float dz = v.z - t.tz;
-    out.x = dy * t.m[0][1] + dx * t.m[0][0] + dz * t.m[0][2];
-    out.y = dy * t.m[1][1] + dx * t.m[1][0] + dz * t.m[1][2];
-    out.z = dy * t.m[2][1] + dx * t.m[2][0] + dz * t.m[2][2];
-    out.w = 0.0f;
-}
+struct hkMonitorStream {
+    char* m_start;
+    char* m_end;
+    char* m_pad;
+    char* m_capacity;
 
-static __forceinline void transformInversePos2(hkVector4& out, const hkTransform& t, const hkVector4& v) {
-    float dx = v.x - t.tx;
-    float dy = v.y - t.ty;
-    float dz = v.z - t.tz;
-    out.x = dy * t.m[0][1] + dx * t.m[0][0] + dz * t.m[0][2];
-    out.y = dx * t.m[1][0] + dy * t.m[1][1] + dz * t.m[1][1];
-    out.z = dx * t.m[2][0] + dy * t.m[3][1] + t.m[2][2] * dz;
-    out.w = 0.0f;
-}
+    static __forceinline hkMonitorStream& getInstance() {
+        return *(hkMonitorStream*)TlsGetValue(g_tlsIndex);
+    }
 
-void hkTransformShape::vf03(const hkRayInput* input, const hkCdBody* body, void* output) {
-    monPush("TtrcTransform");
-    hkRayInput localInput = *input;
-    transformInversePos1(localInput.m_from, m_transform, input->m_from);
-    transformInversePos2(localInput.m_to, m_transform, input->m_to);
+    __forceinline void timerBegin(const char* name, unsigned& lo) {
+        if (m_end < m_capacity) {
+            TimerEntry* e = (TimerEntry*)m_end;
+            e->name = name;
+            _ReadWriteBarrier();
+            *(volatile unsigned*)&lo = (unsigned)__rdtsc();
+            e->time = *(volatile unsigned*)&lo;
+            m_end = (char*)(e + 1);
+        }
+    }
 
-    hkTransform worldT;
-    worldT.setMul(body->m_motion, &m_transform);
+    __forceinline void timerEnd(unsigned& lo) {
+        if (m_end < m_capacity) {
+            TimerEntry* e = (TimerEntry*)m_end;
+            e->name = "Et";
+            _ReadWriteBarrier();
+            *(volatile unsigned*)&lo = (unsigned)__rdtsc();
+            e->time = *(volatile unsigned*)&lo;
+            m_end = (char*)(e + 1);
+        }
+    }
+};
 
-    hkCdBody childBody;
-    childBody.m_motion = &worldT;
-    childBody.m_parent = body;
-    childBody.m_shape = m_childShape;
-    childBody.m_shapeKey = 0;
+struct hkpTransformShape {
+    virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void castRayWithCollector(const hkpShapeRayCastInput& input, const hkpCdBody& cdBody, hkpRayHitCollector& collector) const;
 
-    m_childShape->castRay(&localInput, &childBody, output);
-    monPush("Et");
+    char pad10[0x4];
+    const hkpShape* m_childShape;   // +0x14
+    char pad18[0x18];
+    hkTransform m_transform;        // +0x30
+
+    const hkTransform& getTransform() const { return m_transform; }
+    const hkpShape* getChildShape() const { return m_childShape; }
+};
+
+void hkpTransformShape::castRayWithCollector(const hkpShapeRayCastInput& input, const hkpCdBody& cdBody, hkpRayHitCollector& collector) const {
+    struct Frame {
+        union { unsigned lo1; unsigned lo2; hkReal a1; hkReal b2; } s14;
+    } f;
+    hkMonitorStream::getInstance().timerBegin("TtrcTransform", f.s14.lo1);
+    hkpShapeRayCastInput subInput = input;
+    { hkReal a0, a1, a2; setTIP(subInput.m_from, getTransform(), input.m_from, a0, f.s14.a1, a2); }
+    { hkReal b0, b1, b2; setTIP(subInput.m_to, getTransform(), input.m_to, b0, b1, f.s14.b2); }
+
+    hkTransform t;
+    t.setMul(cdBody.getTransform(), m_transform);
+    hkpCdBody body(&cdBody, &t);
+    body.setShape(getChildShape(), 0);
+    getChildShape()->castRayWithCollector(subInput, body, collector);
+
+    hkMonitorStream::getInstance().timerEnd(f.s14.lo2);
 }

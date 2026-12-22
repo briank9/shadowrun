@@ -1,4 +1,7 @@
-// STATUS: 45.5% LTCG artifact: original keeps the Handle temp value (o->h) in esi across push_back (LTCG knew push_back does not write it); plain cl reloads it, so registers rotate and n spills differently (volatile n approximates). ltcg.py reproduces the esi forwarding but adds an and esp,-8 frame.
+// STATUS: MATCH
+// push_back 0x792380 defined in-file as __declspec(noinline) with a body that only reads the Handle: cl mod/ref keeps h in esi across the call (no LTCG needed)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
@@ -34,13 +37,14 @@ struct Obj {
 };
 void* __cdecl Resource_LoadAndPublish(ResId* id, ErrorLog* log);   // 0x49d0f0
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
-  e.obj = o; unsigned hh = h; e.tag = t;
+  e.obj = o; unsigned hh = J_(h); e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
   if (a == b) return e.obj;
@@ -52,16 +56,18 @@ struct Handle {
   Handle(Obj* o) : h(o ? o->h : 0) {
     if (o) InterlockedIncrement(&o->rc);
   }
-  ~Handle() { Obj* o = Resolve(&g_HandleTable[h & 0xffff], h); if (o && InterlockedDecrement(&o->rc) == 0) o->Destroy(); }
+  ~Handle() { Obj* o = Resolve(&g_HandleTable[h & 0xffff], h); if (o) { long r = InterlockedDecrement(&o->rc); if (r == 0) o->Destroy(); } }
 };
 
+struct HandleVec;
+void PushRaw(HandleVec* v, unsigned h);
 struct HandleVec {
   int al;
   Handle* first;
   Handle* last;
   Handle* end;
   void reserve(unsigned n);              // 0x791740
-  void push_back(const Handle& v);       // 0x792380
+  __declspec(noinline) void push_back(const Handle& v) { PushRaw(this, v.h); }  // 0x792380
 };
 
 struct ResVec {
@@ -89,7 +95,7 @@ struct ParamErrorBase {
 // FUNCTION: 00792500
 void Connect::ParamErrorBase::LoadAll()
 {
-  volatile int n = Cur().size();
+  int n = Cur().size();
   ErrorLog log;
   handles.reserve(n);
   for (int i = 0; i < n; i++) {

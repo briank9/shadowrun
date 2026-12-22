@@ -1,0 +1,3 @@
+00be5c00	100.0	900	6	/O2 /Gy	improved from 98.0%: MATCH - self-assign copy.velocity.x = copy.velocity.x before axis copy (add4 x fadd order) + __declspec(noalias) on Stream_WriteRecordType16 (axis copy store/load order)
+005446d0	100.0	1500	9	/O2 /Ob2 /Gy /arch:SSE2	improved from 23.6%: MATCH - plane loop via Plane* p++; -r (subss from -0.0 in loop) with two x locals (t2x loop, tx matrix) and members for y/z/r; final compare written r < scaled; vx row reads arg->m_60[0] directly (leaf identity fixes load order)
+00a719d0	100.0	300	1	/O2 /GS-	improved from 7.2%: MATCH - stock Havok FPU form: setAll(HK_REAL_MAX), loop _setTransformedPos (v0/v1/v2 locals, d(3)=0) + setMin4/setMax4(out, v), tol4.setAll(r) sub4/add4
