@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Prepares the solver rows of a chain of stiff springs.
+// NAME: hkStiffSpringChainData::buildJacobian
 #include <math.h>
 typedef float hkReal;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

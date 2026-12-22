@@ -2,6 +2,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // sr::HUDBinding::vf0F: draws the radial binding menu - backgrounds, the tab title, the selection frames and one
 // slot per entry of the current tab (tab 0 has two fixed slots), then lays out the binding element when needed.
+// DOES: [HUD] Draws the radial binding menu: background, tab title, selection frame and one slot per entry of the current tab.
 #define _SECURE_SCL 0
 #include <vector>
 

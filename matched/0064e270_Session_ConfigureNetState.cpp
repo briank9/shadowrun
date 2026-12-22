@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Handles the reply to a join request: stores ids and addresses and corrects the clock, or fails with a reason.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

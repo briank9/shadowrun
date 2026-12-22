@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Handles connection events: clients added or removed, and the state and candidates of the bandwidth test.
 struct CS { void Enter(); void Leave(); };
 CS* __cdecl GetCS(void);
 struct LogCfg { char pad_0[0x20c]; int level; };

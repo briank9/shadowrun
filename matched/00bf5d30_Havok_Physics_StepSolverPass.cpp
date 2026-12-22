@@ -3,6 +3,7 @@
 // FLAGS: /O2 /Gy /GS-
 // Havok 4.5 powered chain solver step (hkPoweredChainData): solves the block tridiagonal system of a chain of
 // constraints, switches motors between their limits, then applies the impulses to the velocity accumulators.
+// DOES: [Physics] One solver step for a chain of joints with motors (powered chain): solves forward, limits the motors and applies the impulses.
 typedef float hkReal;
 struct hkMatrix3;
 struct __declspec(align(16)) hkVector4 {

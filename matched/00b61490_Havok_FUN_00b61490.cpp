@@ -3,6 +3,8 @@
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // hkInertiaTensorComputer::computeTriangleSurfaceMassProperties (Havok 4.5)
+// DOES: [Physics] Mass, centre and inertia of a single triangle with a thickness.
+// NAME: hkInertiaTensorComputer::computeTriangleSurfaceMassProperties
 #include <math.h>
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

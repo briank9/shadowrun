@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Area-weighted centre and covariance of a triangle list.
+// NAME: computeCentreAndCovariance
 #include <math.h>
 typedef float hkReal;
 namespace hkMath {

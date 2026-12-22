@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Cost of one step in the AI path search: link length and kind, climbs, sharp turns, plus the estimate to the destination.
 #include <math.h>
 
 struct Vec3 {

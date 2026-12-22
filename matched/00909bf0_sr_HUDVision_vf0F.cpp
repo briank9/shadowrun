@@ -1,4 +1,6 @@
 // STATUS: 96.8% three instructions left: location.y reloaded with movss+cvtps2pd before the last Draw (ours cvtss2sd from memory)
+// DOES: [HUD] Draws the vision ability: a fading screen overlay, then an icon and the distance for every target in range.
+// NAME: sr::HUDVision::vf0F
 struct Clock { char pad[0x30]; double time; };
 extern Clock* g_clock;
 struct Text {

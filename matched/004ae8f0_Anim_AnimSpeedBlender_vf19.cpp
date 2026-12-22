@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // Moves the blend speed toward *target, weights the animation slots for that speed (cross-fade where two
 // slots overlap) and returns the index of the strongest slot.
+// DOES: [Animation] Moves the blend speed toward a target, weights the animation slots for it and returns the strongest slot.
 #include <math.h>
 
 namespace Anim {

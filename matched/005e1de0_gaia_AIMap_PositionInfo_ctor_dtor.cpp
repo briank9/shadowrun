@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Tests whether a unit can walk in a straight line from one AI map cell to another, step by step past obstacles.
 #include <math.h>
 extern const float g_epsilon;
 struct Vec3 {

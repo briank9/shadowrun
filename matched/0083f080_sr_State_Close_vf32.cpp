@@ -1,4 +1,6 @@
 // STATUS: 94.6% one instruction: the load of a->ctl before the collision test comes 20 instructions too early
+// DOES: [AI] Bot closing in on its target.
+// NAME: sr::State_Close::vf32
 #include <math.h>
 
 struct Vec3 {

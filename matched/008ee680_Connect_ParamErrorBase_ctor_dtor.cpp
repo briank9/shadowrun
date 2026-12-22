@@ -1,4 +1,5 @@
 // STATUS: 76.9% - unneeded volatile removed; frame, slots and all float code exact; left: this/center in swapped registers (ebx/edi), clamp of count (about 14 instructions)
+// DOES: [Combat] Collects the objects in a box around a point and visits each one inside a radius.
 #include <math.h>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;

@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // sr::HUDHit::vf0F: draws the hit overlay, then for the four latest hits a rotated direction marker placed on a
 // circle around the screen center (random angle offset per hit) that fades out over the hit's duration.
+// DOES: [HUD] Draws the hit overlay and fading direction markers around the screen centre for the last four hits.
 #include <math.h>
 extern const float g_zero, g_epsilon;
 float RandomRange(float, float);                         // 0x4b2450

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Turns an actor toward its target and picks a front, back or side cue.
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 

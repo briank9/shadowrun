@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Game search tick: starts a search, collects the results and creates, updates or drops sessions.
+// NAME: Netlib::GameSearch::vf03
 void __cdecl Network_EnterLock();          // 0x631550
 void __cdecl Network_CheckLockHoldTime();  // 0x631560
 

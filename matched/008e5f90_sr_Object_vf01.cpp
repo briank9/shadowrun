@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Objects] Loads an object from a stream: base data, child objects, its asset array and its animation channels.
 #define _SECURE_SCL 0
 #include <new>
 #include <list>

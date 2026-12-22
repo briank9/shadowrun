@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Removes points that lie closer than a tolerance to an earlier point.
 typedef float hkReal;
 struct __declspec(align(16)) hkQuadReal { float x, y, z, w; };
 class hkVector4 {

@@ -4,6 +4,7 @@
 // version 0x1d4db on. Same record as 00522e00 (binary reader) and 00524580 (copy assignment).
 // The number of inlined parameters and locals decides operand order in the array growth loops.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Reads a record with a position and up to five lists of transforms from a text file.
 #include <new>
 struct AllocDesc { void* heap; };
 extern AllocDesc g_allocDesc; // 011e86e0

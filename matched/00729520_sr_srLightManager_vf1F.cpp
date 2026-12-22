@@ -2,6 +2,7 @@
 // srLightManager: uploads the light projection constants. Sends a default matrix and vector first; if the feature is
 // enabled, builds matrix = inverse light transform * light projection for the scene's lights (arrays hold eight),
 // packs the light weights four per vector, and sends both arrays.
+// DOES: [Lights] Sends the light matrices (inverse light transform times light projection) and their weights to the renderer.
 #include <string.h>
 
 struct AllocDesc;

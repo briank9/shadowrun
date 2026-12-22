@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [AI] Scores an AI map tile by facing direction and distance.
 #include <math.h>
 
 struct Vec3 {

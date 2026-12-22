@@ -1,4 +1,5 @@
 // STATUS: 50.6% calls, branch layout, statics and frame size right; stack slots differ (orig shares vel=q1, dir=a2=q2, q=rq, r=e)
+// DOES: [Math] Up vector of a surface, with the pitch clamped.
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 inline float FAbs(float x) { return (float)fabs((double)x); }

@@ -1,4 +1,5 @@
 // STATUS: 93.6% y-lerp has xmm2/xmm3 swapped (13 instructions); everything else is identical
+// DOES: [AI] Bot sweeping its aim between two angles while firing.
 #include <math.h>
 struct Vec3 {
   float x, y, z;

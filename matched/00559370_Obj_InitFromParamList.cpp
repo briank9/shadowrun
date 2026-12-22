@@ -2,6 +2,7 @@
 // Fills one render item: object id, a value pair and a colour from GetParameters, time and frame time, white, then the
 // matrices: identity, local-to-world * view-projection, local-to-world, and the position. Submits it if a callback is given.
 // The mixed accessors in Project only steer cl's operand order; the math is one plain 4x3 * 4x4 product.
+// DOES: [Rendering] Fills one render item: object id, parameters, time, colour, matrices and position, and submits it.
 struct Vec2 { float x, y; };
 struct Vec3 { float x, y, z; };
 struct Vec4 {

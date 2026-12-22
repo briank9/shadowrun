@@ -1,6 +1,8 @@
 // STATUS: 99.7% hkpWheelConstraintData::setInWorldSpace; left: operand order of one z multiply in normalize3 (0xaaf436)
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets up a vehicle wheel joint from positions and axes given in world space.
+// NAME: hkpWheelConstraintData::setInWorldSpace
 #include <math.h>
 typedef float hkReal;
 namespace hkMath {

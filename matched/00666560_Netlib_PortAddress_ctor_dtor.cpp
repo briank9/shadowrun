@@ -1,4 +1,6 @@
 // STATUS: 99.9% 2 instructions: original drops the result of Format() and keeps the text pointer in ebp across the call (lea ebp / push ebp), here Format() returns it in eax; with a void Format() cl swaps -1 and 1 between ebx and ebp (notes: scratch/hard_net2)
+// DOES: [Network] Opens a network socket: binds it (tries the next port when one is in use), sets its options and starts the read/write thread.
+// NAME: Sprocket::Open
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

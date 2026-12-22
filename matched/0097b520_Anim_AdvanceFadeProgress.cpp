@@ -2,6 +2,7 @@
 // Aim-at constraint: fades in/out, turns the target point into the owner's space, steps the yaw/pitch angles
 // toward it (speed and min/max limits), then blends the owner's rotation toward those angles.
 // The bodies of WrapAngle, FromVector, FromMatrix and Slerp are visible in the original: called, not inlined.
+// DOES: [Animation] Aim-at constraint: turns the owner step by step toward a target point, within speed and angle limits, and blends the result in.
 #include <math.h>
 extern const float g_zero, g_half, g_one, g_two, g_halfPi, g_epsilon;
 inline float WrapAngle(float angle) {                      // 0x49f770

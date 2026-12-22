@@ -3,6 +3,7 @@
 // Really "choose a spawn point": samples candidate positions in the team's spawn boxes (any team's when none qualify),
 // scores them against living actors and recently used points, returns the best position plus angles towards the
 // spawn's look-at target, and remembers the point for five seconds unless `skip` is set.
+// DOES: [Spawning] Chooses a spawn point: samples the team's spawn boxes, avoids living actors and points used in the last 5 seconds, and picks the best score.
 #define _SECURE_SCL 0
 #include <vector>
 #include <map>

@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // Walks the skeleton: a bone with a rigid body takes its transform from physics, then the children follow.
 // Row-vector affine transform with translation in row three.
+// DOES: [Physics] Walks a skeleton: bones with a rigid body take their transform from the physics, their children follow.
 struct Vector3 {
     float x, y, z;
     Vector3& operator=(const Vector3& v) { x = v.x; y = v.y; z = v.z; return *this; }

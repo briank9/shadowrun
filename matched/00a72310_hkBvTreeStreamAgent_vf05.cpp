@@ -1,6 +1,8 @@
 // STATUS: 19.2% hkBvTreeStreamAgent::processCollision; 1086 of 1081 insns, about 20 rows differ apart from stack slots; bytes low because the 16-byte slots are permuted
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Collides a shape with a bounding-volume tree and updates the list of child agents.
+// NAME: hkBvTreeStreamAgent::processCollision
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 typedef float hkReal;

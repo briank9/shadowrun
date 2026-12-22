@@ -4,6 +4,7 @@
 // lights, names sectors after "sn_" lights, hides excluded sectors from marker lights, and with rebuild == true
 // refills the scene's light group references and the bounds of all spot/point lights from the sectors they touch.
 // (The bad_alloc label comes from the inlined operator new[] failure path.)
+// DOES: [Lights] Rebuilds which lights and map sectors are visible to each other, including the exclude lists of marker lights.
 #include <new>
 extern "C" __declspec(dllimport) unsigned __cdecl wcsnlen(const wchar_t*, unsigned);
 extern "C" int __cdecl wcscmp(const wchar_t*, const wchar_t*);

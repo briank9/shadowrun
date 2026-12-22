@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Yaw, pitch and length of the line between two points.
 struct Vec3 {
   float x, y, z;
   Vec3() {}

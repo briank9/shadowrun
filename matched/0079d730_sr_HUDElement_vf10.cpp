@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // sr::HUDElement::vf10: draws the element's image, its parts (scaled up when a part is wider than 320 units) and, while
 // flashing, an overlay whose alpha fades in, holds, fades out and waits.
+// DOES: [HUD] Draws a HUD element's image and parts, plus an overlay that fades in and out while it flashes.
 struct Vec2 {
     float x, y;
     Vec2() {}

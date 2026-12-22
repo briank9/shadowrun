@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] True if a point is inside at least one include box and in none of the exclude boxes.
 #include <math.h>
 extern const float g_two;
 struct Vec3 { float x, y, z; };

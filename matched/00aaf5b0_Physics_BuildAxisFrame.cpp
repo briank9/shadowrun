@@ -1,6 +1,8 @@
 // STATUS: 99.1% hkpWheelConstraintData::setInBodySpace; same size, 3 x87 multiplies still have their two operands swapped
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Sets up a vehicle wheel joint from positions and axes given in body space.
+// NAME: hkpWheelConstraintData::setInBodySpace
 #include <math.h>
 typedef float hkReal;
 namespace hkMath {

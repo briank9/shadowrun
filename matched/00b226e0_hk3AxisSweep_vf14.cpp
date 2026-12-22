@@ -1,6 +1,8 @@
 // STATUS: 74.7% hk3AxisSweep::castAabb; left: slot pairs qMin/qMax and minOffset/maxOffset swapped, endpoint-loop spills, tail merging of the two sweep branches
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Sweeps a box through the broad phase to find what it could hit.
+// NAME: hk3AxisSweep::castAabb
 #include <math.h>
 typedef float hkReal;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

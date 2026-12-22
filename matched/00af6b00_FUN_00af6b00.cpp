@@ -1,6 +1,7 @@
 // STATUS: 95.4% Havok contact manager, process potential contacts; same size, left: stack slot order (ids/buf0 swapped), push order of the addContactPoint call
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Processes new contact points: drops duplicates, welds conflicting pairs, then commits or discards each contact.
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 typedef float hkReal;

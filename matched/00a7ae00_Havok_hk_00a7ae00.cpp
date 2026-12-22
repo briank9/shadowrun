@@ -1,5 +1,7 @@
 // STATUS: 79.7% hkCapsuleCapsuleAgent::staticGetPenetrations; same size, every instruction right, only the 16-byte stack slots are permuted (rdtsc timer family, see HAVOK TIMERS)
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Tests whether two capsules overlap.
+// NAME: hkCapsuleCapsuleAgent::staticGetPenetrations
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

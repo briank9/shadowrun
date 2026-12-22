@@ -3,6 +3,7 @@
 // key arrays; if any key changed by more than 0.01 the record is marked with the current mode, and its reference
 // position is refreshed (from its object, or from the centre of the bounds at 20% of the height).
 // GetBounds, FromOrientedBox and LengthSquared are called, not inlined, but their bodies must be visible here.
+// DOES: [Lights] Updates a light after it moved: its bounds in the sorted lists and its reference position.
 #include <math.h>
 #include <float.h>
 #pragma intrinsic(fabs)

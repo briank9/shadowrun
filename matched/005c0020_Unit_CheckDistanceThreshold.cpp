@@ -1,4 +1,5 @@
 // STATUS: MATCH (223 bytes 5c0020-5c00fe; the TSV splits it at 005c0073 / Range_CheckOutside, a bogus entry)
+// DOES: [AI] If the unit's destination is more than 1 unit away, returns the facing toward it.
 #include <math.h>
 struct Vec3 {
   float x, y, z;

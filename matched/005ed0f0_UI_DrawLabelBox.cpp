@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Debug drawing of one AI navigation map node: its square, path segments and neighbour, sweep, contact and step links.
+// NAME: AIMap_DrawNodeDebug
 #define _SECURE_SCL 0
 #include <vector>
 

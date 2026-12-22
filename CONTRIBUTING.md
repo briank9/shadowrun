@@ -202,6 +202,9 @@ Repeat until `MATCH` or the compile budget runs out (BULK RULES / PILOT RULES in
 `// STATUS: MATCH` (or `// STATUS: 87.5% <what differs>`) at the top, and append the log line to
 `matched/log/<batch>.tsv`. Partial results are welcome; they are a head start for the next attempt.
 
+If you found out what the function does in the game, add one `// DOES: [Area] plain sentence` line below the status line
+(format in INSTRUCTIONS.md, "Say what the function does"). They are collected in [docs/FUNCTIONS.md](docs/FUNCTIONS.md).
+
 **Parallel agents**: the orchestrating agent spawns one sub-agent per claimed batch (Haiku for `small3_*`, Opus for
 `big_*`), in the background, with this prompt (fill in `<REPO>` = absolute repo path and `<BATCH>`, e.g. big_101):
 

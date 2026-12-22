@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // Applies the push of a hit to `obj`: picks the parameter set that contains `key` (or the default one), blends the
 // pitch of the hit direction with the set's own direction, scales by `weight` and calls the actor under the world lock.
+// DOES: [Combat] Pushes an actor when it is hit: turns the hit direction into angles, blends in the preset pitch and scales by weight.
 #include <math.h>
 
 extern const float g_zero, g_one, g_epsilon, g_halfPi;

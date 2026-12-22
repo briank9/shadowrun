@@ -1,6 +1,7 @@
 // STATUS: MATCH
 // Draws one mesh component: camera position and up vector in object space, resolves renderer and material,
 // binds the resource, reserves vertices, builds a frame from the view direction and renders every instance.
+// DOES: [Effects] Draws one PixelStorm mesh effect component: camera in object space, facing frame, then every instance.
 #include <math.h>
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
 struct Vec3 {

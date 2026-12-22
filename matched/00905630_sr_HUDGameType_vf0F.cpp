@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [HUD] Updates the HUD icons of the current game mode: slot colours for own team, enemy and neutral, flashing, and the carrier's name.
 struct WString {
     wchar_t* p;
     WString() : p(0) {}

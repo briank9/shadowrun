@@ -1,6 +1,7 @@
 // STATUS: 11.3% hkGskManifold: index of the contact to drop when a fifth point is added; code complete, 96 of 1011 instructions differ (register of the constant 1, one fxch per block of the first loop)
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Picks which of five contact points to drop when a contact manifold is full.
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;

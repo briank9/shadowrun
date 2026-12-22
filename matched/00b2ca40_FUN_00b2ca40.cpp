@@ -1,6 +1,8 @@
 // STATUS: 97.9% createPlanarHull (gift wrapping): writes the hull vertices and one plane per edge; same size, left: esi/edi swapped in the first part, two x87 load orders
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Wraps a hull around points lying in a plane and writes its corner points and planes.
+// NAME: createPlanarHull
 #include <math.h>
 typedef float hkReal;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

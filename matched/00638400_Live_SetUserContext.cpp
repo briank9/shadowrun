@@ -1,4 +1,6 @@
 // STATUS: MATCH (natType read once through a const __restrict pointer: keeps cl from reusing the load; byte-proven, wording may differ)
+// DOES: [Network] Per-tick update of the Live connection: user context and property writes, NAT type changes and the connection quality lookup.
+// NAME: LiveConn::Update
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

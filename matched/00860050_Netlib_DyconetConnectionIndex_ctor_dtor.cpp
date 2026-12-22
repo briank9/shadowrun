@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes one network update of the world: picks a quality level from the bandwidth, sorts by priority and packs what fits.
+// NAME: World::Encode
 struct LogObj {
   char pad_0[9];
   char f9;

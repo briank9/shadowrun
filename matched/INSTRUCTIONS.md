@@ -8,6 +8,18 @@
 Goal: write C++ that the original compiler (Visual Studio 2005, cl 14.00.50727) turns into **exactly the same bytes**
 as the function in the game's Shadowrun.exe. Work from the repo root `<repo root>`.
 
+## Say what the function does
+
+When you know what a function does in the game, write it down in the source file, below the STATUS / FLAGS lines, also when it is not a MATCH yet:
+
+    // DOES: [HUD] Draws the hit overlay and fading direction markers for the last four hits.
+    // NAME: sr::HUDHit::Draw             (optional: a better name when the one in the file name is wrong)
+    // SEEN: 2026-12-23 marker appears when a bot hits the player    (only if it was watched in the running game)
+
+One line, plain words, what it means for the game and not how the code works. Only what the code, strings, callers or class
+names support: leave the line out rather than guess. Areas in use: AI, Animation, Combat, Data, Effects, HUD, Lights, Math,
+Network, Objects, Physics, Rendering, Spawning. `python3 tools/match/funcdocs.py` builds docs/FUNCTIONS.md from these lines (the maintainer runs it).
+
 ## Tools (always run them exactly like this)
 
     python3 -I tools/match/info.py <address>            # Ghidra's C guess + the ORIGINAL assembly (the truth)

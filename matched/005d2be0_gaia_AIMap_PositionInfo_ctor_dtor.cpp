@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] AI map position search: ranks grid areas, tests tiles against excluded boxes, range and obstacles, and returns the best 20 positions.
+// NAME: gaia::Search::Find
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

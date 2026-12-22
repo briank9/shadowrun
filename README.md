@@ -46,6 +46,10 @@
 - **Always re-verified.** Every commit runs `tools/match/progress.py`, which recompiles the changed files and
   regenerates the numbers and the charts on this page. Nothing here is typed by hand.
 
+## What the functions do
+
+[docs/FUNCTIONS.md](docs/FUNCTIONS.md) lists what individual functions do in the game, by area. It grows as functions are worked out.
+
 ## Progress over time
 
 <p align="center"><img src="docs/history.svg?v=68613" width="880" alt="Functions matched over time"></p>

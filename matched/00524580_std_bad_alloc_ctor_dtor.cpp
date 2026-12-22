@@ -4,6 +4,7 @@
 // The number of inlined parameters and locals decides operand order in all ten copy
 // loops, so the by-value and by-reference SetCount forms and the X/Y/Z getters matter.
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Data] Copy assignment of a record with a position and five arrays of transforms (the record that 00523da0 reads).
 #include <new>
 
 struct AllocDesc { void* heap; };

@@ -2,6 +2,8 @@
 // ToneParams is the struct that 0056ba30 blends (same fields, same order, same g_one / 1.0f split between Vec3 and Vec2/float).
 // Vec3 values are blended in place (component stores before the next source load), not through a returned Vec3.
 // Which product comes first depends on the number of symbols (repeats every 8 to 16); the helper copies were found by search.
+// DOES: [Rendering] Blends a tonemap event's settings into the current tone parameters.
+// NAME: TonemapEvent::Blend
 #include <string.h>
 #pragma intrinsic(memset)
 

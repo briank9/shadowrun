@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // sr::Gust::vf2E: when the flag is set and danger-zone messages are enabled, broadcasts a DangerZone message around
 // the target position (yaw/pitch and distance from the owner), then chains to sr::Resurrection::vf2E.
+// DOES: [AI] Broadcasts a danger-zone message for a Gust spell.
+// NAME: sr::Gust::vf2E
 #include <math.h>
 
 struct Vec3 {
