@@ -1,0 +1,1 @@
+0069cab0	100.0	2400	36	default	improved from 95.4%: spect set inside the fever B1 inline helper (char& out), explicit ConnId(...) and CI(...) temps for cid/map/size, one volatile read in case 6 turns off stack packing

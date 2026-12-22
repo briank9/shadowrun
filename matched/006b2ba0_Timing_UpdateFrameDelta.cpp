@@ -1,4 +1,5 @@
-// STATUS: 94.7% Stack packing, frame-scale XMM roles and draw dispatch register choices differ.
+// STATUS: 98.4% Small-local stack slot order (dev/pool/effect handles vs QPC temp), PushBack tail reload order and the movzx count register differ.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x01941a14
 extern void* g_heap;                                  // 0x011e86d8
@@ -48,6 +49,9 @@ extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
 
 struct Vec4 { float x, y, z, w; };
 struct Mat43 { float m[4][3]; };
+inline void* operator new(unsigned int, void* p) { return p; }
+union MU { Mat43 view; Mat43 p; };
+struct MS { Mat43 view; };
 struct __declspec(align(16)) Matrix4 {
     float m[4][4];
     Matrix4() {}
@@ -237,7 +241,10 @@ bool ParticleManager::Render(Script* s, int pass)
         if (dt < 0.0344828)
             f = 1.0f;
         else if (dt < 0.0416667)
-            f = (float)((1.0 / dt - 24.0) / 5.0);
+        {
+            double r = 1.0 / dt;
+            f = (float)((r - 24.0) / 5.0);
+        }
         else
             f = 0.0f;
         scale = f;
@@ -311,16 +318,16 @@ bool ParticleManager::Render(Script* s, int pass)
         fx->SetVector(hCamPos, &cam);
         fx->SetFloat(hNow, (float)g_clock->now);
         Matrix4 world;
+        MU u;
         world.CopyFrom(*s->World());
         Matrix4 wv;
-        wv.CopyFrom(Mat44_Multiply(s->cam.GetView(), world));
+        wv.CopyFrom(Mat44_Multiply(*new (&u.view) Mat43(s->cam.GetView()), world));
         fx->SetMatrix(hWV, &wv);
         if (hP2W) {
             Emitter* e = sys->emitter.Get();
             if (e) {
-                Mat43 p;
-                e->GetTransform(&p);
-                world.FromPacked(&p);
+                e->GetTransform(&u.p);
+                world.FromPacked(&u.p);
                 fx->SetMatrix(hP2W, &world);
             }
         }
@@ -343,7 +350,7 @@ bool ParticleManager::Render(Script* s, int pass)
             flag = 0;
             if (dst) {
                 if (k)
-                    memcpy(dst, sys->wrap, k * 0x30);
+                    memcpy(dst, J_(sys->wrap), J_(k * 0x30));
                 memcpy((char*)dst + k * 0x30, sys->begin + 2, cnt * 0x30);
                 Thunk_VCallAc_Global(pl);
             }

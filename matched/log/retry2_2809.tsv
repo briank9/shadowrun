@@ -1,0 +1,1 @@
+00727a90	100.0	150	8	default	improved from 98.1%: config mode read into a named int before the vcall, targetId store in ref form, opaque extern call inside the in-file noinline BuildOrthonormalFrame so ecx is not assumed preserved

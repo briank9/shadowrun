@@ -1,7 +1,8 @@
-// STATUS: PARTIAL 99.9%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <math.h>
 #include <string.h>
+#include <new>
 
 namespace PixelStorm {
 extern const float g_eps, g_zero, g_one;
@@ -137,7 +138,7 @@ bool TracerInstance::vf1C(Input* input) {
         back.x = d.x*tail + origin.x;
         back.y = d.y*tail + origin.y;
         back.z = d.z*tail + origin.z;
-        Vec3 center = (back + head) * 0.5f;
+        Vec3& center = *new (&line.back) Vec3((back + head) * 0.5f);
         Bounds box;
         box.center = center;
         box.radius = length*0.5f > width*0.5f ? length*0.5f : width*0.5f;

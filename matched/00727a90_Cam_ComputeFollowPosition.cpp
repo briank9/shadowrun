@@ -1,4 +1,4 @@
-// STATUS: 98.1% same size, call setup and register allocation differ
+// STATUS: MATCH
 #include <math.h>
 
 extern const float g_zero, g_one, g_pi, g_piOver6;
@@ -58,7 +58,9 @@ inline float Abs(float f) {
     return *(float*)&bits;
 }
 
+void ExtNop(); // opaque call: the real frame helper (separate function) clobbers ecx
 void Matrix::BuildOrthonormalFrame(const Vec3& v, int i, int j, int k) {
+    ExtNop();
     float zero = g_zero;
     float lengthSq = v.LengthSquared();
     if (Abs(lengthSq - zero) <= 1.0e-6f) return;
@@ -193,8 +195,8 @@ bool Cam_ComputeFollowPosition(Camera* camera, Follow* follow, int mode)
     if (!obj) return false;
     Target* target = obj->target;
     if (!target || !target->type->IsA(g_targetClass)) return false;
-    Config* config = camera->owner->config;
-    if (!target->Check(1, config->mode)) return false;
+    int cm = camera->owner->config->mode;
+    if (!target->Check(1, cm)) return false;
     follow->factor = 1.0f - target->ratio * 0.75f;
 
     Sphere& bounds = follow->bounds;
@@ -233,7 +235,7 @@ bool Cam_ComputeFollowPosition(Camera* camera, Follow* follow, int mode)
     matrix.position = pos;
     camera->SetMatrix(matrix);
     camera->TryComputeArcSpan(&bounds, follow->distance, 0);
-    camera->targetId = target->id;
+    { unsigned& q = camera->targetId; q = target->id; }
     camera->ResetObjects();
     camera->AddObject(e.object);
     camera->SetTransform(transform);
