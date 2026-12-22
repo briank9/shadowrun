@@ -1,5 +1,9 @@
-// STATUS: 51.0% same family as 0089b630: original keeps the dead flag reset `mov [esp+0x10],edi` after the WString temp, and gives each of the 3 bad_alloc throw temps its own slot (frame 0x30; ours shares ClassData+Registry -> 0x24)
+// STATUS: MATCH
+// Init_sr_Action_Sound_ClassData: ClassData + Registry (std::map) + Pool (std::list). The volatile store of the last pointer turns stack packing off (orig gives each bad_alloc temp its own slot and keeps the dead flag reset).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <map>
+#include <list>
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
@@ -40,25 +44,8 @@ struct ClassData {
 };
 extern ClassData* g_01959644;
 
-struct Node {
-    Node* left;
-    Node* parent;
-    Node* right;
-    int val[2];
-    char color;
-    char isnil;
-};
-
-struct Tree {
-    int alloc;
-    Node* head;
-    unsigned size;
-    Node* Buynode();
-    Tree() { head = Buynode(); head->isnil = 1; head->parent = head; head->left = head; head->right = head; size = 0; }
-};
-
 struct Registry {
-    Tree t;
+    std::map<int, int> t;
     int a, b;
     Registry() : a(0), b(0) {}
     static void* operator new(unsigned int size) {
@@ -68,16 +55,8 @@ struct Registry {
 };
 extern Registry* g_01959648;
 
-struct LNode;
-struct List {
-    int alloc;
-    LNode* head;
-    unsigned size;
-    LNode* Buynode();
-    List() { head = Buynode(); size = 0; }
-};
 struct Pool {
-    List l;
+    std::list<int> l;
     int last;
     Pool() : last(-1) {}
     static void* operator new(unsigned int size) {
@@ -92,5 +71,5 @@ void Init_sr_Action_Sound_ClassData()
 {
     g_01959644 = new ClassData(WString(L"sr::Action_Sound"), g_01279d60, 0x11, 0x171, 3, (int)g_01103990, Factory_0082af10, 0, 0);
     g_01959648 = new Registry;
-    g_0195964c = new Pool;
+    *(Pool* volatile*)&g_0195964c = new Pool;
 }

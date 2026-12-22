@@ -1,24 +1,26 @@
-// STATUS: 59.9% only temp-register rotation (eax/ecx/edx one step off) from the Path_Combine arg pushes on, plus 1-byte shift; 20+ variants and LTCG stuck
+// STATUS: MATCH
+// WS copied from sister 00474380 (named r_ in the inlined AddRef) and Path_Combine written as WS operator+ (0x46a2d0).
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* addend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                                   // 0x11e86d8
 
-struct WS {
-    char* s;
-    long* Rc() const { return (long*)(s - 4); }
-    WS() : s(0) {}
-    WS(const WS& o) : s(o.s) { AddRef(); }
-    void AddRef() const { if (s) InterlockedIncrement(Rc()); }
-    void Release() { if (s != 0) { long r = InterlockedDecrement((long volatile*)(s - 4)); if (r == 0) Mem_FreeOrRelease(s - 4, g_heap); } }
-    ~WS() { Release(); }
-    WS& operator=(const WS& o) { Release(); s = o.s; AddRef(); return *this; }
-    void StripDirectoryPrefix();                       // 0x469300
+struct WS { char* s;
+  long* Rc() const { return (long*)(s - 4); }
+  WS() : s(0) {}
+  WS(const WS& o) : s(o.s) { if (s) { long* r_ = (long*)(Rc()); InterlockedIncrement(r_); } }
+  ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); }
+  WS& operator=(const WS& o) {
+    if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap);
+    s = o.s;
+    if (s) { long* r_ = (long*)(Rc()); InterlockedIncrement(r_); }
+    return *this;
+  }
+  void StripDirectoryPrefix();                        // 0x469300
 };
-
 int Str_SanitizePathChars(WS& s);                      // 0x473750
-WS Path_Combine(const WS& a, const WS& b);             // 0x46a2d0
+WS operator+(const WS& a, const WS& b);              // 0x46a2d0
 
 struct ISessionObj {
     virtual void v00();
@@ -53,7 +55,7 @@ bool Session_StartWithDelay(WS name)
     path.StripDirectoryPrefix();
     WS tmp;
     Str_SanitizePathChars(tmp);
-    path = Path_Combine(tmp, path);
+    path = tmp + path;
     return s->Create("Shadowrun", name.s, path.s, 0, 0)->Start(s);
     }
     return false;

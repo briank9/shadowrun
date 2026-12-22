@@ -1,0 +1,3 @@
+0089c0a0	57.8	1500	14	default	unchanged: expression form result = (A==v || B==v) / !(..) plus `e != 0 && e != 0` gives the exact code except the hoisted zero register (insn 87.1%, bytes 26.0%, scratch retry2_2069_b.cpp); fold-away zero uses, knobs and the continue-form sister shape do not hoist it
+00473960	100.0	400	4	default	improved from 59.9%: WS class copied from sister 00474380 (named r_ in inlined AddRef) + Path_Combine as WS operator+
+00490fe0	86.5	900	9	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: only the inner pop-loop rotation is left (insn 98.6%); goto/do-while/barriers/flag/comma/ternary forms and the real std::list (worse: hand PopFront is right) do not stop it; the unrotated forms hoist 0 into ebx

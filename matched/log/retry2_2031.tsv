@@ -1,0 +1,3 @@
+0082c230	100.0	600	5	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 51.0%: real std::map/std::list members + one volatile global store (*(Pool* volatile*)&g = new Pool) turns stack packing off: 3 separate bad_alloc slots + flag reset
+009bd310	20.9	900	10	/O2 /Gy	improved from 11.2%: FLAGS /O2 /Gy (was /G7), VarBlob ctor uSize(0) + 2-bit bitfield clear in init order, size read once for memcpy; left: orig mixes /G6 forms (inc, and [mem]) with /G7-like or reg,-1 and hoisted param loads (insn 79.8%)
+00b6e850	3.6	900	11	/O2 /Gy /EHsc	improved from 1.9%: full rewrite (insn 59.5%): x87 Havok flags, numWheels reread per iteration, hkBool-style setne/and handbrake, timer reset/accumulate/block-loop tail; left: vehicle kept in edi + flag in dead param slot, -radius spill
