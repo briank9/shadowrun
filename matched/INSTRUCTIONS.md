@@ -3018,3 +3018,11 @@ For the siblings (untested there) start from matched/006d1920_PixelStorm_TriTube
 - Float compared through a widened double -> constant on the left, variable cast: `0.33f > (double)s`. Double constant one float step off -> one rounding more or less: `(float)(1.0 / 0.85)` against `1.0f / 0.85f`, `1.0f / 13.0f`, `(float)(hi - lo)`.
 - constcheck.py prints a repeated wrong constant once: fix every use and rerun. A `\x` escape swallows following hex letters: split the literal (`L"schlie\x00df" L"en"`).
 - constcheck.py skips extern constants; refcheck.py catches a name with the wrong address (`g_float_<address>`): run both.
+
+## LESSONS: OLD HACKS AND LOCAL ARRAYS (Dec 22; 007a2b50 98.2 -> 100%, 00503620 96.1 -> 100%)
+- A returned-struct temporary has its own 16 bytes, the original shares them with spills -> an old `volatile` on a parameter or local somewhere in the function: remove it (007a2b50, 92.7 -> 99.9%).
+- A few spilled floats at the end of an unused stack area whose size fits N floats -> a local array `float w[N]`; cl keeps the other elements in registers. The score may fall first.
+- All instructions right, slots of `n`, the new pointer and the counters permuted around an inlined vector push -> `PushBack` built on `SetCount(n + 1)`, not `Reserve` plus a count set by hand (00503620, 96.1 -> 99.0%): try it in every file with these Vec/Array helpers.
+- Plane element loaded first in only one of two inlined copies -> `const Vec3& n = normal;` inside `Distance` (00502230 needed a by-value `Vec3`).
+- A swap that toggles with each added name -> name the operand of the first k repeated statements and scan k.
+- An overload or template parameter that only steers which `operator new[]` is inlined -> remove it, use one plain `inline`.
