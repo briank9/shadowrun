@@ -2706,3 +2706,11 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
 - `add eax,-1` instead of `sub eax,1` -> write `count-1` out at each use, no local for it (004c7090).
 - Only operand roles left, in distant blocks: switch shared helpers between a 4-step loop and written-out components, score per block (004c7090). Fix the structure first.
 - `mulsd` roles that flip at scattered sites with exact size can depend on the NUMBER of named locals in the function and its inlined helpers (0056ba30, repeats every 8). Use this to look for a natural helper with another local count; do not add dummy locals.
+
+## OPEN LEADS: BIG FUNCTIONS BACK IN THE QUEUE (Dec 21) - read before taking one of these
+- 004c4340 (99.3%): only the first group of four quaternions differs (mulsd operands, xmm roles, two `[edi+eax]` SIBs). Term order, `J_` on single terms, index/pointer forms and `__restrict` on the quaternion pointers are ruled out.
+- 004c1a00 (97.6%): same quaternion problem; untested: the inline `MultiplyFour` helper and copy-then-Normalize form from 004c4340.
+- 004c7090 (98.0%): V loop `factor*x` role in 3 of 4 elements, `interval*f` load order, one SIB. Try a different multiply form per V element, then knobs.py. Flags and `__restrict` on array bases are ruled out.
+- 0056ba30 (96.5%): operand roles in the .x components. Dummy locals reach 98.1% but are NOT accepted; look for natural helpers with a different number of named locals.
+- 00503620 (96.1%): one position/plane load swap in the inner Distance call plus swapped stack slots. By-value wrappers (the 00502230 fix), declaration scopes and nine Distance spellings did not help.
+- 006d4940 (98.7%): in Build row 3 the original loads 1.0f before r(3,0); plus one operand role in row [3][2]. The same spot blocks 006cfed0 (95.4%), 006d2cc0 and 006cdf00; no matched function contains this pattern, so solving it here helps all of them.
