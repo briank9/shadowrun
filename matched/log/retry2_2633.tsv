@@ -1,0 +1,1 @@
+00b65da0	100.0	936	40	/O2 /Gy /EHsc	improved from 99.3%: MATCH. Dropped the volatile walk-speed read (the plain source already reloads it); J_(speed) in the kill-velocity branch fixed both cross products; then the triple J_(this)->m_walkSpeed + J_(&input)->m_up in the limit dot3 + *J_(&v) in side.setCross, found by a random sink over pointer joins
