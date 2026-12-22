@@ -1,0 +1,1 @@
+0071fa10	98.6	1500	40	default	unchanged: main has wrong Send args (1,0,1; original pushes 1,0,0); lead scratch/retry2_2794_d.cpp 98.5% (Send args fixed, 9 insns differ: Send this-load before pushes + level cmp form); retry2_2794_f.cpp cfg->On(level) gives exact cmp but swaps ecx/edx in client log block (98.2%); ~800 sink variants on log args/crc/Send forms no gain

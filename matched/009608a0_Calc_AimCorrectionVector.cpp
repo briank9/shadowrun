@@ -1,4 +1,4 @@
-// STATUS: 99.9% Same size. Slots match (16-byte unaligned HE16 e, vx/vy scalars, dp clamped by ref in a 3-float struct); yaw Diff/Rate load order fixed by `float yd = yawDiff; _ReadWriteBarrier();`. Left: pitchDiff/pitchRate load order (the same barrier fixes it but schedules the t.a store 2 insns early, 99.4%).
+// STATUS: MATCH
 #include <math.h>
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
@@ -131,25 +131,23 @@ void Anim::Calc_AimCorrectionVector(Settings* settings, float dt)
     Vec3::Zero();
     float vx;
     float vy;
-    float yawDiff;
-    float pitchDiff;
+    struct { float v; } yawDiff;
+    struct { float v; } pitchDiff;
     { float yawEnd = desired.yaw; float yawStart = current.yaw;
-    Math_AngleDiffWrap(&yawDiff, &yawStart, &yawEnd); }
+    Math_AngleDiffWrap(&yawDiff.v, &yawStart, &yawEnd); }
     { float pitchEnd = desired.pitch; float pitchStart = current.pitch;
-    Math_AngleDiffWrap(&pitchDiff, &pitchStart, &pitchEnd); }
+    Math_AngleDiffWrap(&pitchDiff.v, &pitchStart, &pitchEnd); }
     float pitch;
     float yaw;
     ComputeScaleFactors(&pitch, &yaw);
     float yawRate = g_rates->Get(4, &id) * 4.0f;
     float pitchRate = g_rates->Get(4, &id) * 2.0f;
-    float p = sm->Step(pitchDiff, &pitchTime, &pitchDir, sm->pitchMax, sm->pitchScale, 0.99f, dt);
+    float p = sm->Step(pitchDiff.v, &pitchTime, &pitchDir, sm->pitchMax, sm->pitchScale, 0.99f, dt);
     struct { float a, b, c; } t;
-    float pd = pitchDiff;
-    t.a = pd * pitchRate * p;
+    t.a = pitchDiff.v * pitchRate * p;
     ClampRef(t.a, pitch);
-    float y = sm->Step(yawDiff, &yawTime, &yawDir, sm->yawMax, sm->yawScale, 0.99f, dt);
-    float yd = yawDiff; _ReadWriteBarrier();
-    float yy = yd * yawRate * y;
+    float y = sm->Step(yawDiff.v, &yawTime, &yawDir, sm->yawMax, sm->yawScale, 0.99f, dt);
+    float yy = yawDiff.v * yawRate * y;
     float dy = ClampDelta(yy, yaw);
     vx = dy;
     vy = t.a;

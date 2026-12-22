@@ -1,0 +1,1 @@
+00b71380	98.4	1500	40	/O2 /Gy	unchanged: knobs Pad on float copy (107) + split tangent helpers knobs (288); named normal ref, tangent forceinline helper, x/y/z/w fields, set() cross, hkSimdReal const&, 255 _ReadWriteBarrier subsets in tangent cross/normalize, 1023 loop-vs-unrolled subsets of 10 helpers, fp:fast/Oy-/Ox; all <=98.4%
