@@ -3067,3 +3067,10 @@ For the siblings (untested there) start from matched/006d1920_PixelStorm_TriTube
 - `movss [m],x` before `mov [slot],n` for `n = int(m); m -= n` -> inline member returning the count. `mov [slot],esp` before `mov ecx,esp; push` for a by-value argument -> inline copy constructor that calls the external copy method.
 - Loop pointer base one float off (`p+0x44` against `p+0x40`) -> named reference `Particle& tail = p[1]` together with a pointer-walking Vec3 copy for that one copy.
 - OPEN: 006e0f20 and other emitters call 006b3c50 and 006b3bb0 too: carry over the `Particle` layout and the random-index form.
+
+## LESSONS: AI POSITION SEARCH (Dec 22; 005d2be0 13.8 -> 99.1%, ranks map areas and tiles and keeps the best 20 cells)
+- Register rotation hides everything -> first climb on a metric with registers masked, then fix registers, then stack slots.
+- Several induction variables with a compare against the array's byte size -> repeat `data.tiles[i].`, no `Tile&`. Lookup arguments loaded before the last map dereference -> inline `Lookup(unit, type)` with by-value ints.
+- eax reused for two `lea eax; push eax` pairs -> a reference declared outside the inner loop, or an earlier inlined method such as `!include.empty()`. `jbe` after a count -> unsigned `Count() > 0`.
+- Pointer loaded after the compare in a function-pointer call -> declare `const Cell& to = cond ? a : b;` first.
+- OPEN: the obstacle iterator `{list, p, end}`. `volatile` fields and a write at each loop exit reproduce most of it (005d2be0, 005f1b70), but the real type is unknown: a matched function that uses it without volatile would solve the rest.
