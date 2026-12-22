@@ -1,182 +1,162 @@
-// STATUS: 9.1% full x87 centroid/covariance calc; k loop unrolling and global vs edi cov differ
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
+// STATUS: MATCH
+// COMPILER: RTM
+// FLAGS: /O2 /Gy
 #include <math.h>
-#pragma intrinsic(sqrt)
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_hkMemoryTlsIndex; // 0x195b754
-
-struct hkMemory {
-    void* allocateChunk(int nbytes, int type); // 0xa49ed0
-    void deallocateChunk(void* p);             // 0xa49f00
-};
-
-extern "C" float __cdecl Rand_NextFloat();     // 0xb3f180
-
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
-    hkVec4() {}
-    hkVec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
-    void setZero4() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
-    void setCross(const hkVec4& a, const hkVec4& b) {
-        x = a.y * b.z - a.z * b.y;
-        y = b.x * a.z - a.x * b.z;
-        z = a.x * b.y - b.x * a.y;
-    }
-    float& operator[](int i) { return (&x)[i]; }
-    const float& operator[](int i) const { return (&x)[i]; }
-};
-
-struct hkMat3 {
-    hkVec4 c0, c1, c2;
-    void setZero() { c0.setZero4(); c1.setZero4(); c2.setZero4(); }
-    void setIdentity() {
-        setZero();
-        c0.x = 1.0f;
-        c1.y = 1.0f;
-        c2.z = 1.0f;
-    }
-};
-
-static inline void* operator new[](unsigned int n, hkMemory* m) {
-    return m->allocateChunk((int)n, 9);
+typedef float hkReal;
+namespace hkMath {
+    __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
 }
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;   // 0x195b754
+struct hkThreadMemory {
+    void* allocateChunk(int nbytes, int cls);   // 0xa49ed0
+    void deallocateChunk(void* p);              // 0xa49f00
+    static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+};
+struct hkBool { char m_bool; operator bool() const { return m_bool != 0; } };
+template<class T> __forceinline void hkDeallocate(T* const& p) { hkThreadMemory::getInstance().deallocateChunk(p); }
+float Rand_NextFloat();   // 0xb3f180
 
-static hkMat3* g_outCov;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    static __forceinline void* operator new[](unsigned int n) { return hkThreadMemory::getInstance().allocateChunk((int)n, 9); }
+    static __forceinline void operator delete[](void* p) { hkThreadMemory::getInstance().deallocateChunk(p); }
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d = 0.0f) { x = a; y = b; z = c; w = d; }
+    __forceinline void setZero4() { x = y = z = w = 0.0f; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
+    __forceinline void mul4(hkReal rs) { hkReal s = rs; x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void setMul4(hkReal rs, const hkVector4& a) { hkReal r = rs; x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+    __forceinline void addMul4(hkReal rs, const hkVector4& a) { hkReal r = rs; x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+    __forceinline hkReal lengthSquared3() const { return dot3(*this); }
+    __forceinline hkReal length3() const { return hkMath::sqrt(lengthSquared3()); }
+    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+        const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
+        const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
+        const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
+        set(nx, ny, nz, 0.0f);
+    }
+};
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+    __forceinline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+    __forceinline void setZero() {
+        hkVector4 zero; zero.setZero4();
+        getColumn(0) = zero; getColumn(1) = zero; getColumn(2) = zero;
+    }
+    __forceinline void setIdentity() {
+        setZero();
+        const hkReal one = 1.0f;
+        (*this)(0,0) = one; (*this)(1,1) = one; (*this)(2,2) = one;
+    }
+};
 
+// Area-weighted centre and covariance of a triangle list; `jitter` moves one edge a little so flat triangles still count.
 // FUNCTION: 00ae6150
-void Anim_SampleTransforms(const float* verts, int numVerts, int stride, hkVec4* outCom, char jitter)
+static __declspec(noinline) void computeCentreAndCovariance(const hkReal* verts, int numVerts, int stride, hkMatrix3& cov, hkVector4& centre, hkBool jitter)
 {
-    hkMat3* cov = g_outCov;
-    int numTris = numVerts / 3;
-    float totalArea = 0.0f;
-    hkVec4 com;
+    hkReal totalArea = 0.0f;
+    hkVector4 com;
     com.setZero4();
+    int numTris = numVerts / 3;
+    hkVector4* centroids = new hkVector4[numTris];
+    cov.setZero();
 
-    hkMemory* mem = (hkMemory*)TlsGetValue(g_hkMemoryTlsIndex);
-    hkVec4* centroids = new (mem) hkVec4[numTris];
+    const hkReal* p = verts;
+    for (int t = 0; t < numTris; t++)
+    {
+        
+        hkVector4 v0, v1, v2;
+        v0.set(p[0], p[1], p[2]);
+        p = (const hkReal*)((const char*)p + stride);
+        v1.set(p[0], p[1], p[2]);
+        p = (const hkReal*)((const char*)p + stride);
+        v2.set(p[0], p[1], p[2]);
+        p = (const hkReal*)((const char*)p + stride);
 
-    cov->setZero();
+        hkReal area;
+        if (jitter)
+        {
+            hkVector4 r;
+            r(0) = Rand_NextFloat();
+            r(1) = Rand_NextFloat();
+            r(2) = Rand_NextFloat();
+            r(3) = 0.0f;
+            hkVector4 e1;
+            e1.setMul4(0.01f, r);
+            e1.add4(v0);
+            e1.sub4(v1);
+            hkVector4 e2;
+            e2.setSub4(v0, v2);
+            hkVector4 n;
+            n.setCross(e1, e2);
+            area = n.length3() * 0.5f;
+        }
+        else
+        {
+            hkVector4 e1;
+            e1.setSub4(v0, v1);
+            hkVector4 e2;
+            e2.setSub4(v0, v2);
+            hkVector4 n;
+            n.setCross(e1, e2);
+            area = n.length3() * 0.5f;
+        }
 
-    if (numTris > 0) {
-        const char* p = (const char*)verts;
-        hkVec4* cptr = centroids;
-        int rem = numTris;
-        do {
-            hkVec4 v[3];
-            v[0].x = ((const float*)p)[0];
-            v[0].y = ((const float*)p)[1];
-            v[0].z = ((const float*)p)[2];
-            v[0].w = 0.0f;
-            p += stride;
-
-            v[1].x = ((const float*)p)[0];
-            v[1].y = ((const float*)p)[1];
-            v[1].z = ((const float*)p)[2];
-            v[1].w = 0.0f;
-            p += stride;
-
-            v[2].x = ((const float*)p)[0];
-            v[2].y = ((const float*)p)[1];
-            v[2].z = ((const float*)p)[2];
-            v[2].w = 0.0f;
-            p += stride;
-
-            double v0x = v[0].x, v0y = v[0].y, v0z = v[0].z;
-            double v1x = v[1].x, v1y = v[1].y, v1z = v[1].z;
-            double v2x = v[2].x, v2y = v[2].y, v2z = v[2].z;
-            float area;
-            if (jitter != 0) {
-                float rx = Rand_NextFloat();
-                float ry = Rand_NextFloat();
-                float rz = Rand_NextFloat();
-                hkVec4 e1, e2, cross;
-                e1.x = (float)((rx * 0.01 + v0x) - v1x);
-                e1.y = (float)((ry * 0.01 + v0y) - v1y);
-                e1.z = (float)((rz * 0.01 + v0z) - v1z);
-                e2.x = (float)(v0x - v2x);
-                e2.y = (float)(v0y - v2y);
-                e2.z = (float)(v0z - v2z);
-                cross.setCross(e1, e2);
-                area = (float)((float)sqrt(cross.x * cross.x + cross.y * cross.y + cross.z * cross.z) * 0.5);
-            } else {
-                hkVec4 e1, e2, cross;
-                e1.x = (float)(v0x - v1x);
-                e1.y = (float)(v0y - v1y);
-                e1.z = (float)(v0z - v1z);
-                e2.x = (float)(v0x - v2x);
-                e2.y = (float)(v0y - v2y);
-                e2.z = (float)(v0z - v2z);
-                cross.setCross(e1, e2);
-                area = (float)((float)sqrt(cross.x * cross.x + cross.y * cross.y + cross.z * cross.z) * 0.5);
-            }
-
-            if (area > 0.0f) {
-                totalArea += area;
-                hkVec4 c;
-                c.x = (float)((float)(v1x + v0x) + v2x) * (float)(1.0 / 3.0);
-                c.y = (float)((float)(v1y + v0y) + v2y) * (float)(1.0 / 3.0);
-                c.z = (float)((float)(v1z + v0z) + v2z) * (float)(1.0 / 3.0);
-                c.w = 0.0f;
-                *cptr = c;
-                com.x += c.x * area;
-                com.y += c.y * area;
-                com.z += c.z * area;
-                com.w += c.w * area;
-                float* pc = &cptr->x;
-                float* pr = &cov->c2.x;
-                for (int i = 0; i < 12; i += 4) {
-                    float f0 = *(const float*)((const char*)v + i);
-                    float f1 = *(const float*)((const char*)v + i + 0x10);
-                    float f2 = *(const float*)((const char*)v + i + 0x20);
-                    pr[-8] += (float)((f2 * v2x + f1 * v1x + f0 * v0x + *pc * 9.0 * c.x) * area);
-                    pr[-4] += (float)((f2 * v2y + f1 * v1y + f0 * v0y + *pc * 9.0 * c.y) * area);
-                    pr[0]  += (float)((f2 * v2z + f1 * v1z + f0 * v0z + *pc * 9.0 * c.z) * area);
-                    ++pr;
-                    ++pc;
-                }
-            } else {
-                cptr->x = (float)((float)(v1x + v0x) + v2x) * (float)(1.0 / 3.0);
-                cptr->y = (float)((float)(v1y + v0y) + v2y) * (float)(1.0 / 3.0);
-                cptr->z = (float)((float)(v1z + v0z) + v2z) * (float)(1.0 / 3.0);
-                cptr->w = 0.0f;
-                float* pr = &cov->c2.x;
-                for (int i = 0; i < 12; i += 4) {
-                    float f0 = *(const float*)((const char*)v + i);
-                    float f1 = *(const float*)((const char*)v + i + 0x10);
-                    float f2 = *(const float*)((const char*)v + i + 0x20);
-                    pr[-8] += (float)(f2 * v2x + f1 * v1x + f0 * v0x);
-                    pr[-4] += (float)(f2 * v2y + f1 * v1y + f0 * v0y);
-                    pr[0]  += (float)(f2 * v2z + f1 * v1z + f0 * v0z);
-                    ++pr;
-                }
-            }
-            ++cptr;
-        } while (--rem != 0);
-
-        if (totalArea > 0.0f) {
-            float invArea = 1.0f / totalArea;
-            com.x *= invArea;
-            com.y *= invArea;
-            com.z *= invArea;
-            com.w *= invArea;
-            float* pr = &cov->c2.x;
-            for (int k = 0; k < 3; ++k) {
-                float ck = com[k];
-                pr[-8] = (float)(pr[-8] / 12.0 - com.x * ck * totalArea);
-                pr[-4] = (float)(pr[-4] / 12.0 - com.y * ck * totalArea);
-                pr[0]  = (float)(pr[0] / 12.0 - com.z * ck * totalArea);
-                ++pr;
-            }
-            *outCom = com;
-            goto cleanup;
+        if (area > 0.0f)
+        {
+            totalArea += area;
+            hkVector4 c;
+            c.setAdd4(v0, v1);
+            c.add4(v2);
+            c.mul4(1.0f / 3.0f);
+            centroids[t] = c;
+            hkVector4 wc;
+            wc.setMul4(area, centroids[t]);
+            com.add4(wc);
+            for (int i = 0; i < 3; i++)
+                for (int j = 0; j < 3; j++)
+                    cov(i, j) += area * (9.0f * centroids[t](i) * centroids[t](j) + v0(i) * v0(j) + v1(i) * v1(j) + v2(i) * v2(j));
+        }
+        else
+        {
+            centroids[t].setAdd4(v0, v1);
+            centroids[t].add4(v2);
+            centroids[t].mul4(1.0f / 3.0f);
+            for (int i = 0; i < 3; i++)
+                for (int j = 0; j < 3; j++)
+                    cov(i, j) += v0(i) * v0(j) + v1(i) * v1(j) + v2(i) * v2(j);
         }
     }
 
-    outCom->setZero4();
-    cov->setIdentity();
+    if (totalArea <= 0.0f)
+    {
+        centre.setZero4();
+        cov.setIdentity();
+    }
+    else
+    {
+        com.mul4(1.0f / totalArea);
+        for (int i = 0; i < 3; i++)
+            for (int j = 0; j < 3; j++)
+                cov(i, j) = cov(i, j) / 12.0f - com(i) * com(j) * totalArea;
+        centre = com;
+    }
+    hkDeallocate<hkVector4>(centroids);
+}
 
-cleanup:
-    mem = (hkMemory*)TlsGetValue(g_hkMemoryTlsIndex);
-    mem->deallocateChunk(centroids);
+struct Dummy { hkMatrix3 cov; hkVector4 c; };
+void Caller(const hkReal* v, int n, Dummy& d)
+{
+    hkMatrix3 m; hkVector4 c;
+    hkBool j; j.m_bool = 0;
+    computeCentreAndCovariance(v, n, 16, m, c, j);
+    d.cov = m; d.c = c;
 }

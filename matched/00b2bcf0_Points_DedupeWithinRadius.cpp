@@ -1,4 +1,5 @@
-// STATUS: 9.4% x87 shape close; original CSEs p.x/in.x and hoists p.xyz in the skip loop without the rounding stores our named locals add
+// STATUS: MATCH
+// COMPILER: RTM
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct __declspec(align(16)) hkQuadReal { float x, y, z, w; };
@@ -15,8 +16,9 @@ public:
         m_quad.x = a.m_quad.x - b.m_quad.x; m_quad.y = a.m_quad.y - b.m_quad.y;
         m_quad.z = a.m_quad.z - b.m_quad.z; m_quad.w = a.m_quad.w - b.m_quad.w;
     }
+    __forceinline hkReal dot3(const hkVector4& a) const { return m_quad.x * a.m_quad.x + m_quad.y * a.m_quad.y + m_quad.z * a.m_quad.z; }
     __forceinline hkReal lengthSquared3() const {
-        return m_quad.x * m_quad.x + m_quad.y * m_quad.y + m_quad.z * m_quad.z;
+        return dot3(*this);
     }
 };
 
@@ -42,43 +44,30 @@ template <typename T> struct hkArray {
 // FUNCTION: 00b2bcf0
 void Points_DedupeWithinRadius(hkReal tolSq, hkArray<hkVector4>& verts, int& numOut)
 {
-    hkVector4* out = verts.begin();
     hkVector4* in = verts.begin();
-    hkVector4* last = out - 1;
-    for (int i = verts.getSize() - 1; i >= 0; i--, in++)
+    hkVector4* out = verts.begin();
+    for (int i = verts.getSize() - 1; i >= 0; in++, i--)
     {
         hkVector4* p;
-        for (p = last; p >= verts.begin(); p--)
+        for (p = out - 1; p >= verts.begin(); p--)
         {
-            const hkReal px = p->m_quad.x;
-            const hkReal ix = in->m_quad.x;
-            if (px < ix - 0.01f) break;
+            if (p->m_quad.x < in->m_quad.x - 0.01f) break;
             hkVector4 d;
-            d.m_quad.x = px - ix;
-            d.m_quad.y = p->m_quad.y - in->m_quad.y;
-            d.m_quad.z = p->m_quad.z - in->m_quad.z;
+            d.setSub4(*p, *in);
             if (d.lengthSquared3() < tolSq) goto found;
         }
-        *out = *in;
-        out++;
-        last++;
+        *out++ = *in;
         continue;
 found:
+        for (int j = i - 1; j >= 0; j--)
         {
-            const hkReal px = p->m_quad.x, py = p->m_quad.y, pz = p->m_quad.z;
-            for (int j = i - 1; j >= 0; j--)
-            {
-                hkVector4 d;
-                d.m_quad.x = px - in[1].m_quad.x;
-                d.m_quad.y = py - in[1].m_quad.y;
-                d.m_quad.z = pz - in[1].m_quad.z;
-                if (!(d.lengthSquared3() < tolSq)) break;
-                in++;
-                i--;
-            }
+            hkVector4 d;
+            d.setSub4(*p, in[1]);
+            if (!(d.lengthSquared3() < tolSq)) break;
+            in++;
+            i--;
         }
     }
-    int n = int(out - verts.begin());
-    numOut = n;
-    verts.setSize(n);
+    numOut = int(out - verts.begin());
+    verts.setSize(numOut);
 }

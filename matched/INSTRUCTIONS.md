@@ -3155,3 +3155,12 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - `mov eax,[g]; test eax,eax; jle` with eax unused, ours `cmp [g],0` -> `int limit = g; int n = Max(limit, 0); if (n <= 0 ...) return;`, Max a `const T&` template.
 - Score a product as 16 short signatures (term order and roles), not by bytes: sig.py and evo2.py in matched/scratch/hard_00729520/. A leftover wrong term from an automatic search (`a31*a30`) was still in the old source: check the math of any file with J_ or knob pins.
 - Same kind of product, untested: 005530a0 (94.4), 005535c0 (52.4), 00559370 (83.8), 0056e4c0 (82.5, same inverse). Matched model: 00548c50.
+
+## LESSONS: HAVOK WITH THE RTM COMPILER (Dec 22; 00b2bcf0 9.4 -> 100%, 00ae6150 9.1 -> 100%, 00aaf5b0 15.5 -> 98.9%, 00af6b00 5.6 -> 94.3%)
+- x87 Havok code below 20%: first `// COMPILER: RTM` with `/O2 /Gy` (sometimes `/GS-`), then write the hkVector4/hkMatrix3 operations as `__forceinline` members. That alone gave most of the shape in all four. Then search the forms per block for the x87 operand order.
+- File names are guesses: 00ae6150 is computeCentreAndCovariance (triangle list), 00aaf5b0 is setInBodySpace of the wheel constraint, 00af6b00 processes potential contacts.
+- `and esp,-16` with only dead vectors -> `setZero` goes through a local `hkVector4 zero`. `mov esi,edx; sar esi,4`, then a reload -> write the result to the out reference first, then pass the reference (`numOut = ...; setSize(numOut);`).
+- One swapped `fld` pair in a squared length -> `lengthSquared3` returns `dot3(*this)` or a named result. `fld; fchs; fadd` instead of `fsubr` -> `const double m = -x;` first.
+- `jp` after `test ah,0x41` -> write the test as `<=` and swap the two arms. Shift then `test 1` for a flag -> helper returning `(x & 2) != 0`.
+- Parameter arriving in edi -> `static __declspec(noinline)` plus a caller in the same file. `TlsGetValue` before the pointer to free is loaded -> deallocate helper taking `T* const&`.
+- OPEN: 00aaf5b0 (four x87 multiplies with swapped operands), 00af6b00 (`ids` and the first shape buffer swap stack slots).

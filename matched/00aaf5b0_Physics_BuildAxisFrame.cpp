@@ -1,136 +1,122 @@
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-// 00aaf5b0  Havok::Physics_BuildAxisFrame (1742B)
-// v3: full Havok flags, inline unrolled identity, __declspec(align(16))
-
+// STATUS: 98.9% hkpWheelConstraintData::setInBodySpace; same size, 4 x87 multiplies still have their two operands swapped
+// COMPILER: RTM
+// FLAGS: /O2 /Gy
 #include <math.h>
-
+typedef float hkReal;
+namespace hkMath {
+    inline hkReal fabs(hkReal r) { return fabsf(r); }
+    __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
+    __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
+}
 struct __declspec(align(16)) hkVector4 {
-    float x, y, z, w;
+    hkReal x, y, z, w;
+    hkReal& operator()(int i) { return (&x)[i]; }
+    const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v(1); z = v(2); w = v(3); }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void setZero4() { x = y = z = w = 0.0f; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+    __forceinline hkReal lengthSquared3() const { return dot3(*this); }
+    __forceinline hkReal lengthInverse3() const {
+        hkReal l2 = lengthSquared3(); hkReal q; if (l2 != 0.0f) q = hkMath::sqrtInverse(l2); else q = 0.0f; return q;
+    }
+    __forceinline void mul4(hkReal rs) { const hkReal& RS = rs; x *= RS; { hkReal n = y * RS; y = n; } { hkReal n = z * RS; z = n; } { hkReal n = w * RS; w = n; } }
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
+    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+        const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
+        const hkReal ny = v2.x * v1.z - v2.z * v1.x;
+        const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
+        set(nx, ny, nz, 0.0f);
+    }
+};
+struct hkRotation {
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+    __forceinline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+    __forceinline void setZero() {
+        hkVector4 zero; zero.setZero4();
+        getColumn(0) = zero; getColumn(1) = zero; getColumn(2) = zero;
+    }
+    __forceinline void setIdentity() {
+        setZero();
+        const hkReal one = 1.0f;
+        (*this)(0,0) = one; (*this)(1,1) = one; (*this)(2,2) = one;
+    }
+};
+struct hkTransform {
+    hkRotation rot; hkVector4 trans;
+    __forceinline hkRotation& getRotation() { return rot; }
+    __forceinline hkVector4& getTranslation() { return trans; }
 };
 
-struct hkAxisFrame {
-    unsigned char pad00[0x20];
-    volatile float m[12];
-    hkVector4 v50;
-    hkVector4 v60;
-    hkVector4 v70;
-    hkVector4 v80;
-    hkVector4 v90;
-    unsigned char padA0[0x30];
-    hkVector4 vD0;
-    hkVector4 vE0;
-    hkVector4 vF0;
-    hkVector4 v100;
-    hkVector4 v110;
-    hkVector4 v120;
-    unsigned char pad130[0x10];
-    hkVector4 v140;
-    hkVector4 v150;
+__forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVector4& biVectorOut)
+{
+    int min = 0;
+    int ok1 = 1;
+    int ok2 = 2;
 
-    void __thiscall BuildAxisFrame(
-        const hkVector4* p1,
-        const hkVector4* p2,
-        const hkVector4* p3,
-        const hkVector4* p4,
-        const hkVector4* p5,
-        const hkVector4* p6);
+    hkReal a0 = hkMath::fabs(vectorIn(0));
+    hkReal a1 = hkMath::fabs(vectorIn.y);
+    hkReal a2 = hkMath::fabs(vectorIn(2));
+
+    if (a1 < a0) {
+        ok1 = 0;
+        min = 1;
+        a0 = a1;
+    }
+    if (a2 < a0) {
+        ok2 = min;
+        min = 2;
+    }
+    biVectorOut.setZero4();
+    biVectorOut(ok1) = vectorIn(ok2);
+    biVectorOut(ok2) = -vectorIn(ok1);
+}
+
+struct hkWheelConstraintData {
+    char pad00[0x20];
+    hkTransform m_transformA;        // 0x20
+    hkTransform m_transformB;        // 0x60
+    char padA0[0x30];
+    hkRotation m_steeringA;          // 0xd0
+    hkRotation m_steeringB;          // 0x100
+    char pad130[0x10];
+    hkVector4 m_initialAxleInB;          // 0x140
+    hkVector4 m_initialSteeringAxisInB;  // 0x150
+
+    void setInBodySpace(const hkVector4& pivotA, const hkVector4& pivotB,
+                        const hkVector4& axleA, const hkVector4& axleB,
+                        const hkVector4& suspensionAxisB, const hkVector4& steeringAxisB);
 };
-
-static __forceinline void NormalizeVec(hkVector4& v) {
-    float lenSq = v.x * v.x + v.y * v.y + v.z * v.z;
-    float inv;
-    if (lenSq != 0.0f) {
-        inv = 1.0f / (float)sqrt(lenSq);
-    } else {
-        inv = 0.0f;
-    }
-    v.x = v.x * inv;
-    v.y = v.y * inv;
-    v.z = v.z * inv;
-    v.w = v.w * inv;
-}
-
-static __forceinline void PerpVec(const hkVector4& src, hkVector4& out) {
-    float ax = (float)fabs(src.x);
-    float ay = (float)fabs(src.y);
-    float az = (float)fabs(src.z);
-    int i0 = 1, i1 = 0, i2 = 2;
-    float minV = ay;
-    if (ax <= ay) {
-        minV = ax;
-        i0 = 0;
-        i1 = 1;
-    }
-    if (az < minV) {
-        i2 = i1;
-    }
-    float* o = &out.x;
-    const float* s = &src.x;
-    o[3] = 0.0f;
-    o[2] = 0.0f;
-    o[1] = 0.0f;
-    o[0] = 0.0f;
-    o[i0] = s[i2];
-    o[i2] = -s[i0];
-}
 
 // FUNCTION: 00aaf5b0
-void __thiscall hkAxisFrame::BuildAxisFrame(
-    const hkVector4* p1,
-    const hkVector4* p2,
-    const hkVector4* p3,
-    const hkVector4* p4,
-    const hkVector4* p5,
-    const hkVector4* p6)
+void hkWheelConstraintData::setInBodySpace(const hkVector4& pivotA, const hkVector4& pivotB,
+                                           const hkVector4& axleA, const hkVector4& axleB,
+                                           const hkVector4& suspensionAxisB, const hkVector4& steeringAxisB)
 {
-    v50.x = p1->x; v50.y = p1->y; v50.z = p1->z; v50.w = p1->w;
-    v90.x = p2->x; v90.y = p2->y; v90.z = p2->z; v90.w = p2->w;
+    m_transformA.getTranslation() = pivotA;
+    m_transformB.getTranslation() = pivotB;
+    m_transformA.getRotation().setIdentity();
 
-    m[0] = 0.0f; m[1] = 0.0f; m[2] = 0.0f; m[3] = 0.0f;
-    m[4] = 0.0f; m[5] = 0.0f; m[6] = 0.0f; m[7] = 0.0f;
-    m[8] = 0.0f; m[9] = 0.0f; m[10] = 0.0f; m[11] = 0.0f;
-    m[0] = 1.0f; m[5] = 1.0f; m[10] = 1.0f;
+    
+    m_transformB.rot.getColumn(0) = suspensionAxisB;
+    calculatePerpendicularVector(m_transformB.rot.getColumn(0), m_transformB.rot.getColumn(1));
+    m_transformB.rot.getColumn(1).normalize3();
+m_transformB.rot.getColumn(2).setCross(m_transformB.rot.getColumn(0), m_transformB.rot.getColumn(1));
 
-    v60.x = p5->x; v60.y = p5->y; v60.z = p5->z; v60.w = p5->w;
-    PerpVec(v60, v70);
-    NormalizeVec(v70);
-    {
-        float y = v70.x * v60.z - v70.z * v60.x;
-        float z = v70.y * v60.x - v70.x * v60.y;
-        v80.x = v70.z * v60.y - v60.z * v70.y;
-        v80.y = y;
-        v80.z = z;
-        v80.w = 0.0f;
-    }
+    hkRotation& steerA = m_steeringA; hkRotation& steerB = m_steeringB;
+    steerA.getColumn(0) = axleA;
+    steerA.m_col0.normalize3();
+    steerB.getColumn(0) = axleB;
+    steerB.m_col0.normalize3();
+    m_initialAxleInB = steerB.m_col0;
 
-    vD0.x = p3->x; vD0.y = p3->y; vD0.z = p3->z; vD0.w = p3->w;
-    NormalizeVec(vD0);
+    calculatePerpendicularVector(steerA.getColumn(0), steerA.getColumn(1));
+    steerA.getColumn(1).normalize3();
+    steerB.getColumn(1) = steeringAxisB;
+    steerB.getColumn(1).normalize3();
+    m_initialSteeringAxisInB = steerB.getColumn(1);
 
-    v100.x = p4->x; v100.y = p4->y; v100.z = p4->z; v100.w = p4->w;
-    NormalizeVec(v100);
-    v140.x = v100.x; v140.y = v100.y; v140.z = v100.z; v140.w = v100.w;
-
-    PerpVec(vD0, vE0);
-    NormalizeVec(vE0);
-
-    v110.x = p6->x; v110.y = p6->y; v110.z = p6->z; v110.w = p6->w;
-    NormalizeVec(v110);
-    v150.x = v110.x; v150.y = v110.y; v150.z = v110.z; v150.w = v110.w;
-
-    {
-        float y = vE0.x * vD0.z - vE0.z * vD0.x;
-        float z = vE0.y * vD0.x - vE0.x * vD0.y;
-        vF0.x = vE0.z * vD0.y - vE0.y * vD0.z;
-        vF0.y = y;
-        vF0.z = z;
-        vF0.w = 0.0f;
-    }
-    {
-        float y = v100.z * v110.x - v110.z * v100.x;
-        float z = v110.y * v100.x - v100.y * v110.x;
-        v120.x = v110.z * v100.y - v100.z * v110.y;
-        v120.y = y;
-        v120.z = z;
-        v120.w = 0.0f;
-    }
+steerA.m_col2.setCross(steerA.m_col0, steerA.getColumn(1));
+{ const hkVector4& q = steerB.getColumn(1); steerB.getColumn(2).setCross(steerB.m_col0, q); }
 }
