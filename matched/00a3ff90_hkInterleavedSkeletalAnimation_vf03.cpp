@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00a3ff90
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 
@@ -37,9 +38,9 @@ struct hkQsTransform {
 
 struct hkSampledOut {
     int a;
-    unsigned char c1;
-    unsigned char pad1[7];
     int b;
+    unsigned char c1;
+    unsigned char pad1[11];
     unsigned char c2;
     unsigned char pad2[3];
 };
@@ -65,6 +66,18 @@ struct hkInterleavedSkeletalAnimation {
     virtual void vf06(float time, hkSampledOut* out, int mode);
 };
 
+static __forceinline void hkTimerBeginLo(const char* name, unsigned int& t) {
+    HkTimerMgr* mgr = (HkTimerMgr*)TlsGetValue(g_tls_195b8f8);
+    HkTimerEntry* e = mgr->cur;
+    if (e < mgr->end) {
+        e->name = name;
+        _ReadWriteBarrier();
+        *(volatile unsigned int*)&t = (unsigned int)__rdtsc();
+        e->time = *(volatile unsigned int*)&t;
+        mgr->cur = e + 1;
+    }
+}
+
 static __forceinline void hkTimerBegin(const char* name) {
     HkTimerMgr* mgr = (HkTimerMgr*)TlsGetValue(g_tls_195b8f8);
     HkTimerEntry* e = mgr->cur;
@@ -78,18 +91,18 @@ static __forceinline void hkTimerBegin(const char* name) {
 }
 
 void hkInterleavedSkeletalAnimation::vf03(float time, unsigned int numTracks, hkQsTransform* out, int extra) {
-    hkTimerBegin(g_str_fc9844);
+    union { unsigned int lo; float delta; } u;
+    hkTimerBeginLo(g_str_fc9844, u.lo);
 
     if (time >= m_duration) {
         for (unsigned int i = 0; i < numTracks; ++i) {
-            out[i] = m_data[(m_numTransforms - m_numTracks) + i];
+            hkQsTransform& d = out[i]; d = m_data[(m_numTransforms - m_numTracks) + i];
         }
         return;
     }
 
     int frame;
-    float delta;
-    hk_00a40570(time, m_duration, m_numTransforms / m_numTracks, &frame, &delta);
+    hk_00a40570(time, m_duration, m_numTransforms / m_numTracks, &frame, &u.delta);
     hkSampledOut local;
     local.c1 = 0;
     local.c2 = 0;

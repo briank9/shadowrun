@@ -1,6 +1,7 @@
-// STATUS: 99.7% only the end-timer rdtsc temp gets stack slot [esp+0x1c] instead of [esp+0x18]
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // hkpMultiThreadedSimulation::stepBeginSt(hkReal physicsDeltaTime) (Havok)
+// Timer stamps + hkStepInfo start temp share one union (slot 0x18); six unused const float& refs before setMul4r fix the first setMul4 x87 order.
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -10,7 +11,7 @@ struct TimerCommand {
     const char* name;
     unsigned time;
     int pad;
-    __forceinline void setTime() { unsigned lo; _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); time = *(volatile unsigned*)&lo; }
+    __forceinline void setTime(unsigned& lo) { _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); time = *(volatile unsigned*)&lo; }
 };
 struct MonitorStream {
     int pad0;
@@ -19,12 +20,12 @@ struct MonitorStream {
     char* end;
     static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-__forceinline void TimerBegin(const char* n) {
+__forceinline void TimerBegin(const char* n, unsigned& lo) {
     MonitorStream& s = MonitorStream::getInstance();
     TimerCommand* h = (TimerCommand*)s.cur;
     if (h < (TimerCommand*)s.end) {
         h->name = n;
-        h->setTime();
+        h->setTime(lo);
         s.cur = (char*)(h + 1);
     }
 }
@@ -36,7 +37,7 @@ struct hkSimdReal { hkReal m_real; __forceinline hkSimdReal(hkReal r) : m_real(r
 
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
-    __forceinline void setMul4(const hkSimdReal& s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
+    __forceinline void setMul4(const hkSimdReal& s, const hkVector4& a) { x = s.m_real * a.x; y = s.m_real * a.y; z = s.m_real * a.z; w = s.m_real * a.w; }
     __forceinline void setMul4r(hkReal s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
 };
 
@@ -160,12 +161,14 @@ struct hkpMultiThreadedSimulation {
 
 // FUNCTION: 00ac7680
 void hkpMultiThreadedSimulation::stepBeginSt(hkReal physicsDeltaTime) {
-    TimerBegin("TtSimulate");
+    union { hkReal st; unsigned lo1; unsigned lo2; } u;
+    TimerBegin("TtSimulate", u.lo1);
     m_flag74 = true;
     m_world->m_criticalOperationsLockCount++;
     m_world->m_sub78->m_flag = true;
     m_physicsDeltaTime = physicsDeltaTime;
-    hkStepInfo physicsStepInfo(m_currentPsiTime, m_currentPsiTime + m_physicsDeltaTime);
+    u.st = m_currentPsiTime;
+    hkStepInfo physicsStepInfo(u.st, m_currentPsiTime + m_physicsDeltaTime);
     m_world->m_dynamicsStepInfo.m_stepInfo = physicsStepInfo;
     m_world->m_collisionInput->m_stepInfo = physicsStepInfo;
     m_world->m_maintenanceMgr->performMaintenance(m_world, physicsStepInfo);
@@ -178,6 +181,12 @@ void hkpMultiThreadedSimulation::stepBeginSt(hkReal physicsDeltaTime) {
     si.m_invDeltaTime = si.m_numSteps * physicsStepInfo.m_invDeltaTime;
     si.m_globalAccelerationPerSubStep.setMul4(si.m_deltaTime, m_world->m_gravity);
     si.m_globalAccelerationPerStep.setMul4r(physicsStepInfo.m_deltaTime, m_world->m_gravity);
+    const float& dd3_0 = si.m_deltaTime;
+    const float& dd3_1 = si.m_deltaTime;
+    const float& dd3_2 = si.m_deltaTime;
+    const float& dd3_3 = si.m_deltaTime;
+    const float& dd3_4 = si.m_deltaTime;
+    const float& dd3_5 = si.m_deltaTime;
     int numIslands = m_world->m_numActiveIslands;
     if (numIslands > 0) {
         if (m_world->m_flag9c) {
@@ -198,5 +207,5 @@ void hkpMultiThreadedSimulation::stepBeginSt(hkReal physicsDeltaTime) {
     m_numIslands104 = m_world->m_numActiveIslands;
     m_val108 = m_world->m_val38;
     m_world->checkDeterminism();
-    TimerBegin("Et");
+    TimerBegin("Et", u.lo2);
 }

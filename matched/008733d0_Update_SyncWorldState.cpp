@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 99.9%
+// STATUS: MATCH
 struct Vec3 { float x, y, z; };
 struct Mat {
     float m[12];
@@ -53,7 +53,7 @@ struct Target {
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
     virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37();
-    virtual int Make(Target* a, Target* b, int c, void* d, int e, int f, int g, Mat* m);
+    virtual int Make();
     char pad_4[0x7c];
     int m80;
     char pad_84[0xf0c];
@@ -77,7 +77,7 @@ struct Event {
     static void operator delete(void* p);
     Event(const Id& a, const Kind& b, int c, int d, const Mat& e, Flags* f, int g, void (*h)());
     virtual void v0(); virtual void v1(); virtual void Dispatch(); virtual void v3(); virtual void v4(); virtual void v5();
-    virtual void Set(int r);
+    virtual void Set(int r, Target* a, Target* b, int c, void* d, int e, int f, int g, Mat* m);
     virtual void v7(); virtual void v8();
     virtual void SetPos(const Vec3* v);
     char pad_4[0x80];
@@ -137,7 +137,7 @@ void Sync::Update_SyncWorldState()
                 Event* ev = new Event(*id, t->Query(), 3, 0, m, f, 0, Entity_CloneFromTemplate);
                 {
                     void* pfo = fo;
-                    ev->Set(t->Make(t, t, 0, pfo, 0, 0, 1, &ma));
+                    ev->Set(t->Make(), t, t, 0, pfo, 0, 0, 1, &ma);
                 }
                 After(ev, t, &pos);
                 ev->Dispatch();

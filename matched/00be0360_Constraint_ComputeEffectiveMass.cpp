@@ -1,4 +1,4 @@
-// STATUS: 38.7% only body A's rotated-dir y/z rows differ in x87 term order (cx-term vs cy-term first, 2 bytes); everything else identical
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 
@@ -90,6 +90,7 @@ void Constraint_ComputeEffectiveMass(const Bilateral* info, const QueryIn* in, Q
 
     {
         hkVector4 c; c.setCross(rA, axis);
+        c.y = c.y;   // no-code self-assign: fixes body A rotated-dir y/z x87 term order
         if (bA->m_fixed) {
             jac->m_angular[0].x = c.x; jac->m_angular[0].y = c.y; jac->m_angular[0].z = c.z;
         } else {

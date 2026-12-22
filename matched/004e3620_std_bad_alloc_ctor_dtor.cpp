@@ -1,4 +1,4 @@
-// STATUS: 99.1% ResetEvent(ov.hEvent) (right slots) + J_(p + size) on the 2nd ReadFile dst (fixes ebp/edi); left: orig adds into nb reg (add edi,ebx) where ours adds into size reg (add ebx,edi)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <new>
@@ -87,7 +87,8 @@ void __stdcall LoadArchiveIndex(void* file, EntryMap* map)
                     p = nb;
                     ov.Offset = read;
                     ResetEvent(ov.hEvent);
-                    if (ReadFile(file, J_(p + size), extra, &read, &ov) == 0) {
+                    nb += size;
+                    if (ReadFile(file, J_(nb), extra, &read, &ov) == 0) {
                         if (GetLastError() != 0x3e5 || GetOverlappedResult(file, &ov, &read, 1) == 0)
                             goto done;
                     }
