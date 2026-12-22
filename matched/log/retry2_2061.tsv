@@ -1,0 +1,2 @@
+00b28f10	92.7	2400	18	/O2 /Gy	improved from 91.9%: 7 unused const float& refs before idx fix r0.z cross flip; r1.z/r2.y/r2.z flips + sort tail forwarding (needs no volatile det, but volatile det is needed for fdiv placement) remain
+00a8a840	82.5	1500	14	/O2 /Gy /GS-	improved from 0.6%: rewritten as hkpMoppAgent::staticLinearCast (setMulInverseMul, getAabb vcall, setRotatedInverseDir, interpolate/extents, MOPP aabbCast); slot struct {path,aabb,machine,bTa}; stamp+tolerance union; only first tolerance fadd operand order left

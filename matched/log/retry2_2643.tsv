@@ -1,0 +1,1 @@
+005156a0	95.9	1170	47	default	improved from 91.9%: old qy quat row was wrong code (fixed to r*q); position rows as double accumulators fixed case-0 rows y/z; quat leaf-form knobs; follow-up structural forms (loop rows, by-value Apply/QMul + ref, Quat ctor, xmm-order locals, switch/if shapes, dummy refs) did not beat it; left case-8 pos.x product roles and quat qy/qz load order
