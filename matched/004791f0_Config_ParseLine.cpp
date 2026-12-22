@@ -1,4 +1,4 @@
-// STATUS: 65.7%
+// STATUS: MATCH
 extern "C" {
     __declspec(dllimport) int __cdecl _wcsnicmp(const wchar_t*, const wchar_t*, unsigned);
     __declspec(dllimport) wchar_t* __cdecl wcschr(const wchar_t*, wchar_t);
@@ -54,10 +54,10 @@ void Config::ParseLine(wchar_t* line, void* context, int option) {
         }
         ++path;
         wchar_t* fileName = path;
-        wchar_t* end = wcsrchr(fileName, L'"');
-        if (end) *end = 0;
+        path = wcsrchr(path, L'"');
+        if (path) *path = 0;
         if (!g_disableIncludes) {
-            BufferedFile file(FileName(fileName), 0x80000000, 3, 3, 0x08000000, 0, 0);
+            BufferedFile file(FileName(fileName), 0x80000000, 1, 3, 0x08000000, 0, 0);
             ReadStream(file, context, option, 0, Stream_CheckBomMarker(file));
         }
         return;
@@ -65,7 +65,7 @@ void Config::ParseLine(wchar_t* line, void* context, int option) {
     wchar_t* value = 0;
     wchar_t* split = wcschr(line, L'=');
     if (split) {
-        *split = 23;
+        *split = 0;
         value = split + 1;
         // A key precedes the delimiter.
         --split;

@@ -1,0 +1,1 @@
+00542480	93.5	1500	36	default	improved from 92.6% (main): per-row double forms (ny expr, nz acc) + unused const float& refs (Rotate start, TransformPlane, top-level) via staged random sinks; left nx first product planes 0-2, d-row planes 2-5, copy-loop add ebx order

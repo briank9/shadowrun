@@ -1,26 +1,55 @@
+// STATUS: MATCH
 // FUNCTION: 00a3fd70 _hk_00a3fd70
-// STATUS: PARTIAL
 // FLAGS: /O2 /Gy
 
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
+typedef float hkReal;
+template<class T> inline T J_(T x){ return x ? x : x; }
+__forceinline float Pad(float a) { float q = a; return q; }
+
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
+    __forceinline void setInterp(const hkVector4& v0, const hkVector4& v1, hkReal t, hkReal) {
+        hkReal s = 1.0f - t;
+        hkVector4& d = *this;
+        d(0) = s * v0(0) + t * v1(0);
+        d(1) = s * v0(1) + t * v1(1);
+        d(2) = s * v0(2) + t * v1(2);
+        d(3) = s * v0(3) + t * v1(3);
+    }
+    __forceinline hkReal dot4(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z + w * a.w; }
+    __forceinline void setMul4(hkReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * J_(&a)->z; w = Pad(r) * a.w; }
+    __forceinline void addMul4(hkReal r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * J_(&a)->z; (*this)(3) += r * a(3); }
 };
 
-struct __declspec(align(16)) hkQuat {
-    float x, y, z, w;
+struct __declspec(align(16)) hkQuaternion {
+    hkVector4 m_vec;
     void normalize();
 };
 
 struct __declspec(align(16)) hkQsTransform {
-    hkVec4 translation;
-    hkQuat rotation;
-    hkVec4 scale;
+    hkVector4 m_translation;
+    hkQuaternion m_rotation;
+    hkVector4 m_scale;
+    __forceinline void setInterp(const hkQsTransform& a, const hkQsTransform& b, hkReal t, hkReal) {
+        m_translation.setInterp(a.m_translation, b.m_translation, t, 0);
+        const hkReal s = 1.0f - t;
+        const hkReal signedT = (a.m_rotation.m_vec.dot4(b.m_rotation.m_vec) < 0.0f) ? -t : t;
+        hkQuaternion q;
+        q.m_vec.setMul4(signedT, b.m_rotation.m_vec);
+        q.m_vec.addMul4(s, a.m_rotation.m_vec);
+        q.normalize();
+        m_rotation.m_vec = q.m_vec;
+        m_scale.setInterp(a.m_scale, b.m_scale, t, 0);
+    }
 };
 
 struct hkAnim {
     void* vftable;
-    unsigned short pad04;
     unsigned short m_memSizeAndFlags;
+    unsigned short m_referenceCount;
     int pad08;
     float m_duration;
     int m_numTracks;
@@ -34,13 +63,13 @@ struct AnimCtx {
     hkQsTransform* m_transforms;
 };
 
-extern "C" void* g_vftable;
-extern "C" void __cdecl hk_00a40570(float t, float duration, int numFrames, int* outFrame, float* outDelta);
+extern "C" char g_vftable[];
+extern "C" __declspec(noalias) void __cdecl hk_00a40570(float t, float duration, int numFrames, int* outFrame, float* outDelta);
 
 extern "C" void __cdecl hk_00a3fd70(float time, unsigned int numTracks, hkQsTransform* out, AnimCtx* ctx) {
     hkAnim* anim = ctx->m_anim;
     if (anim != 0) {
-        anim->m_memSizeAndFlags = 1;
+        anim->m_referenceCount = 1;
         anim->vftable = g_vftable;
     } else {
         anim = 0;
@@ -51,29 +80,9 @@ extern "C" void __cdecl hk_00a3fd70(float time, unsigned int numTracks, hkQsTran
     hk_00a40570(time, anim->m_duration, anim->m_numTransforms / stride, &frame, &delta);
     const hkQsTransform* src0 = ctx->m_transforms;
     const hkQsTransform* src1 = src0 + stride;
-    float oneMinus = 1.0f - delta;
+    hkReal om = 1.0f - delta;  // dead, but removing it flips one x87 operand (99.6%)
     for (unsigned int i = 0; i < numTracks; i++) {
-        out[i].translation.x = src0[i].translation.x * oneMinus + src1[i].translation.x * delta;
-        out[i].translation.y = src0[i].translation.y * oneMinus + src1[i].translation.y * delta;
-        out[i].translation.z = src0[i].translation.z * oneMinus + src1[i].translation.z * delta;
-        out[i].translation.w = src0[i].translation.w * oneMinus + src1[i].translation.w * delta;
-
-        float dot = src0[i].rotation.x * src1[i].rotation.x +
-                    src0[i].rotation.y * src1[i].rotation.y +
-                    src0[i].rotation.z * src1[i].rotation.z +
-                    src0[i].rotation.w * src1[i].rotation.w;
-        float d = (dot < 0.0f) ? -delta : delta;
-        hkQuat q;
-        q.x = src0[i].rotation.x * oneMinus + src1[i].rotation.x * d;
-        q.y = src0[i].rotation.y * oneMinus + src1[i].rotation.y * d;
-        q.z = src0[i].rotation.z * oneMinus + src1[i].rotation.z * d;
-        q.w = src0[i].rotation.w * oneMinus + src1[i].rotation.w * d;
-        q.normalize();
-        out[i].rotation = q;
-
-        out[i].scale.x = src0[i].scale.x * oneMinus + src1[i].scale.x * delta;
-        out[i].scale.y = src0[i].scale.y * oneMinus + src1[i].scale.y * delta;
-        out[i].scale.z = src0[i].scale.z * oneMinus + src1[i].scale.z * delta;
-        out[i].scale.w = src0[i].scale.w * oneMinus + src1[i].scale.w * delta;
+        out[i].setInterp(*src0, *src1, delta, om);
+        src0++; src1++;
     }
 }
