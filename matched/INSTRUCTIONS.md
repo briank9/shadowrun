@@ -3148,3 +3148,10 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - `vel = vel*k + ...` a few instructions out of order -> build the result in a new Vec3, then assign it.
 - Stride and index `movzx` swapped before `imul` -> read through a second `const` pointer to the same object, declared in the loop.
 - OPEN: 006e77a0, one load two instructions late (one shared AddScaled after both branches is exact there but moves the -1.0f constant out of the loop). 006e9f10 95.8%: operand order of `g_one + bounce` and slot order; 2,565 combinations tried.
+
+## LESSONS: INVERSE TIMES PROJECTION (Dec 22; 00729520 87.1 -> 100%, light matrices)
+- Inlined 4x3 * 4x4 product with only term order or `mulsd` roles wrong, in this order: (1) vary the accessors of the inverse BEFORE the product, read and write side (`m[][]`, `()`, by value); (2) the accessors of the product (`const float* operator[]` on a, `const float& b(k,c)`); (3) a named result per element, `float& e = out.m[r][c]; e = ...;` (95 -> 97.2%); (4) one element through a by-value getter (97.2 -> 99.8%).
+- Change ONE early statement (here the limit test) and the roles in all later products flip -> search its form and the accessors together.
+- `mov eax,[g]; test eax,eax; jle` with eax unused, ours `cmp [g],0` -> `int limit = g; int n = Max(limit, 0); if (n <= 0 ...) return;`, Max a `const T&` template.
+- Score a product as 16 short signatures (term order and roles), not by bytes: sig.py and evo2.py in matched/scratch/hard_00729520/. A leftover wrong term from an automatic search (`a31*a30`) was still in the old source: check the math of any file with J_ or knob pins.
+- Same kind of product, untested: 005530a0 (94.4), 005535c0 (52.4), 00559370 (83.8), 0056e4c0 (82.5, same inverse). Matched model: 00548c50.
