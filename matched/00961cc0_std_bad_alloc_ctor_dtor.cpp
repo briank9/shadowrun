@@ -1,4 +1,4 @@
-// STATUS: 72.4% 3208 bytes including trailing bad_alloc path (3183 listed). Register and stack allocations differ across transform loops.
+// STATUS: 99.7% ecx/edx swapped in the scalar tail of the sample-weight loop and in the event loop, nothing else
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -19,6 +19,9 @@ inline void* operator new[](unsigned int bytes, HeapVal h) {
 template<class T> struct Array {
   T* data;
   int capacity;
+  __forceinline int Count() const { return capacity; }
+  __forceinline T Get(int i) const { return data[i]; }
+  __forceinline T& operator[](int i) { return data[i]; }
   __forceinline void Resize(int n) { ResizeKeep(n, n); }
   __forceinline void ResizeKeep(int n, int keep) {
     if (n == capacity) return;
@@ -47,7 +50,9 @@ static __forceinline float AbsDiff(float a, float b)
     return r.f;
 }
 
+struct Vec4;
 struct Vec3 {
+    explicit __forceinline Vec3(const Vec4& v);
     float x, y, z;
     Vec3() {}
     __forceinline Vec3(float x, float y, float z) : x(x), y(y), z(z) {}
@@ -55,35 +60,38 @@ struct Vec3 {
     __forceinline Vec3& operator=(const Vec3& v) {
         x = v.x; y = v.y; z = v.z; return *this;
     }
-    static __forceinline const Vec3& Zero() {
-        static Vec3 value(g_zero, g_zero, g_zero);
-        return value;
-    }
 };
 
 extern const float g_one, g_two;
 struct Vec4 { float x, y, z, w; };
+__forceinline Vec3::Vec3(const Vec4& v) : x(v.x), y(v.y), z(v.z) {}
 struct __declspec(align(16)) Quat {
     float x, y, z, w;
     Quat() {}
     Quat(const Quat& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
-    __forceinline void Normalize() {
-        float len = sqrtf(x * x + y * y + z * z + w * w);
+    static __forceinline Quat Normalized(const Quat& in) {
+        Quat a = in;
+        float len = sqrtf(a.x * a.x + a.y * a.y + a.z * a.z + a.w * a.w);
         float zero = g_zero, one = g_one;
         if (AbsDiff(len, zero) <= g_epsilon) {
-            w = one;
-            x = zero;
-            z = zero;
-            y = zero;
-            return;
-        }
-        float inv = one / len;
-        x = x * inv;
-        y = y * inv;
-        z = z * inv;
-        w = w * inv;
-        return;
+            a.w = one;
+            a.x = zero;
+            a.z = zero;
+            a.y = zero;
+            return a;
     }
+        float inv = one / len;
+        a.x = a.x * inv;
+        a.y = a.y * inv;
+        a.z = a.z * inv;
+        a.w = a.w * inv;
+        return a;
+    }
+};
+struct __declspec(align(16)) AlignedVec3 : Vec3 {
+    __forceinline AlignedVec3() {}
+    __forceinline AlignedVec3(const Vec3& v) : Vec3(v) {}
+    __forceinline AlignedVec3(const Vec4& v) : Vec3(v) {}
 };
 struct __declspec(align(16)) Transform {
     Vec3 x, y, z, position;
@@ -94,7 +102,6 @@ struct __declspec(align(16)) Transform {
         z = t.z; position = t.position;
         return *this;
     }
-    void SetFromEulerAngles(const Vec3&);  // 0x4f11a0
     __forceinline Transform(const Quat& q, const Vec3& pos) : position(pos) {
         float two = g_two;
         float xy = q.x * q.y;
@@ -130,7 +137,7 @@ struct Attachment {
     char pad40[0x10];
     float weight;
 };
-struct HandleEntry { void* obj; unsigned tag; };
+struct HandleEntry { union { struct { void* obj; unsigned tag; }; unsigned __int64 bits; }; };
 extern HandleEntry g_handles[];
 template<class T>
 __forceinline T* Resolve(HandleEntry* p, const unsigned& h)
@@ -144,19 +151,15 @@ __forceinline T* Resolve(HandleEntry* p, const unsigned& h)
     e.tag = tag;
     unsigned __int64 a = e.tag;
     unsigned __int64 b = key;
-    if (a == b) return static_cast<T*>(e.obj);
+    if (a == b) return static_cast<T*>(((HandleEntry&)e).obj);
     return 0;
 }
 
-
 struct Settings {
     char pad0[0x8b0];
-    int* indices;
-    int count;
-    int* channels;
-    int channelCount;
-    int* sampleIndices;
-    int sampleCount;
+    Array<int> indices;
+    Array<int> channels;
+    Array<int> sampleIndices;
     char pad8c8[0x8f8 - 0x8c8];
     int start;
 };
@@ -166,22 +169,22 @@ struct Frame {
     int count;
     char* data;
     int pad28, rotOffset, posOffset, pad34, weightOffset, eventOffset;
+    __forceinline int Count() const { return count; }
 };
 struct Model;
-struct ModelRef { unsigned handle; };
+struct ModelRef { unsigned handle; __forceinline Model* Get() const { return Resolve<Model>(&g_handles[handle & 0xffff], handle); } };
 struct Biped {
     char pad0[0x1c];
     unsigned settings;
     char pad20[0x618 - 0x20];
     int source;
     char pad61c[0x79c - 0x61c];
-    Pose** poses;
-    int boneCount;
-    Attachment** attachments;
-    int attachmentCount;
+    Array<Pose*> poses;
+    Array<Attachment*> attachments;
     ModelRef* CurrentSlot();                 // 0x93f060
     void ProcessEvent(const SampleEvent*);   // 0x9617a0
     void ApplyFrame(const Frame*);
+    __forceinline Settings* GetSettings() const { return Resolve<Settings>(&g_handles[settings & 0xffff], settings); }
 };
 struct MeleeEvent {
     virtual void vf0();
@@ -197,51 +200,47 @@ struct MeleeEvent {
     static void operator delete(void* p) { Mem_FreeOrRelease(p, g_heap); }
 };
 
-
 // FUNCTION: 00961cc0
 void Biped::ApplyFrame(const Frame* frame)
 {
-    Settings* config = Resolve<Settings>(&g_handles[settings & 0xffff], settings);
+    Settings* config = GetSettings();
     const Vec4* positions = (const Vec4*)(frame->data + frame->posOffset);
     const Quat* rotations = (const Quat*)(frame->data + frame->rotOffset);
     const float* weights = (const float*)(frame->data + frame->weightOffset);
     Pose* pose = poses[0];
-    for (int i = config->start; i < boneCount; ++i) {
-        Vec3 p(positions[i].x, positions[i].y, positions[i].z);
-        Quat q = rotations[i];
-        q.Normalize();
+    for (int i = config->start; i < poses.Count(); ++i) {
+        AlignedVec3 p(positions[i]);
+        Quat q = Quat::Normalized(rotations[i]);
         Transform t(q, p);
         pose->records[i] = t;
     }
 
-    for (int i = 0; i < attachmentCount; ++i) {
+    for (int i = 0; i < attachments.Count(); ++i) {
         Attachment* a = attachments[i];
         if (a) {
-            int j = boneCount + i;
-            Vec3 p(positions[j].x, positions[j].y, positions[j].z);
-            Quat q = rotations[j];
-            q.Normalize();
+            AlignedVec3 p(positions[poses.Count() + i]);
+            Quat q = Quat::Normalized(rotations[poses.capacity + i]);
             Transform t(q, p);
             a->transform = t;
         }
     }
-    int n = config->sampleCount;
-    if (n > 0) {
+    if (config->sampleIndices.capacity > 0) {
+        int n = config->sampleIndices.Count();
         pose->samples.Resize(n);
         for (int i = 0; i < n; ++i)
-            pose->samples.data[i] = weights[config->sampleIndices[i]];
+            pose->samples.data[i] = weights[config->sampleIndices.Get(i)];
     }
     const SampleEvent* event = (const SampleEvent*)(frame->data + frame->eventOffset);
-    for (int i = 0; i < frame->count; ++i)
+    for (int i = 0; i < frame->Count(); ++i)
         ProcessEvent(&event[i]);
 
     ModelRef* slot = CurrentSlot();
     if (!slot) return;
-    Model* model = Resolve<Model>(&g_handles[slot->handle & 0xffff], slot->handle);
+    Model* model = slot->Get();
     if (!model) return;
-    for (int i = 0; i < config->count; ++i) {
+    for (int i = 0; i < config->indices.capacity; ++i) {
         int index = config->channels[i];
-        Attachment* a = attachments[config->indices[i] - boneCount];
+        Attachment* a = attachments[config->indices.Get(i) - poses.Count()];
         if (weights[index] == 1.0f) {
             MeleeEvent* message = new MeleeEvent(model, a, 1, source, this);
             message->Post();

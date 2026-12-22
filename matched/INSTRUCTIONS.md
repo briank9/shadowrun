@@ -2883,3 +2883,12 @@ For functions where ONLY operand roles or load order of SSE2 products are left:
 - `mov ecx,eax; shr ecx,0x12` between argument pushes -> getters on the id struct, not open-coded shifts.
 - `mov [n],eax; jle; mov [n],50; mov eax,[n]` is not a volatile: a clamped local that lost its register; look for what should outrank it.
 - OPEN: `this`/`center` are swapped (edi/ebx); `this` needs more weight in the second loop. Try the real visible body of 008edaa0.
+
+## LESSONS: ARRAY GETTERS (Dec 22; 00961cc0 72.4 -> 99.7%, Biped::ApplyFrame)
+Same transform and weight loops in 00962950, 009634c0, 00964030: redo their headers from this file first.
+- Config/settings pointer spilled in ours but held in a register in the original, `mov ebx,[this+N]; lea eax,[ebx+ecx]` twice -> BY-VALUE getters on the array classes (`int Count() const`, `T Get(int) const`). An `operator[]` returning a reference compiles like a plain field. This was the jump to 95.8%.
+- Find such getters by toggling them per access site in all combinations up to three: single toggles look useless or worse.
+- All low slots off by 4 with the right frame size, unused dword right after the handle entry -> 8-aligned HandleEntry (fourth function; a union with `unsigned __int64` also works).
+- A Vec3 local's x/y/z in scattered slots -> copy it as a Vec3; if the next slot is unused and its address is 16-aligned, a 16-byte-aligned vector type.
+- `x * inv` swapped for x only in a quaternion normalize -> `static Quat Normalized(const Quat& in) { Quat a = in; ...; return a; }`, not an in-place Normalize.
+- Registers rotated from some loop onward -> look for a by-value temporary in the first loop that is wrong; dummy locals do nothing here.
