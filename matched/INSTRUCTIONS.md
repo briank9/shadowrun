@@ -2913,6 +2913,7 @@ Putting `__declspec(align(8))` on the struct of the volatile handle copy was tes
 - Give local helper classes with a constructor or destructor a specific name (`TransitionEntry`, not `Entry`): refcheck.py flags generic ones that another file already defines.
 
 ## LESSONS: TWINS (Dec 22; 00962950, 009634c0, 00964030, 00961cc0 all matched together)
+- `python3 -I tools/match/twins.py <address>` finds near-copies in seconds (full list: matched/twins.tsv, 370 unfinished functions have one).
 - Before working on a function, look for unfinished or matched functions of the SAME SIZE or with the same callees, and diff the originals: solve one, then carry the source over.
 - `arr[idx[i] - base]` interleaved with a second index load -> name only the raw index (`int node = idx[i];`), read the second index, then `arr[node - base]`. Naming the difference rotates registers far away (this was the last 0.3% of 00961cc0).
 - A loop placed after the function's `ret`, entered by `jg` with `mov ecx,eax` at its top -> not a layout matter: fix the order of the first loads in the loop.
