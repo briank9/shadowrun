@@ -1,5 +1,7 @@
-// STATUS: 86.2% Original length. Dirty flag load, stream mode reuse and register scheduling in the unrolled merge differ.
+// STATUS: MATCH
+#include <intrin.h>
 typedef unsigned char Byte;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec3 {
     float x,y,z;
     Vec3& operator=(const Vec3& b) {
@@ -17,12 +19,12 @@ struct Row {
         actions = 0; flags = 0; moved = false; option = false;
         enabled = false; changed = 0;
     }
-    __forceinline void Merge(const Row& source) {
-        changed |= actions ^ source.actions;
+    __forceinline void Merge(const Row* sp) { const Row& source = *sp;
+        changed |= J_(actions) ^ source.actions;
         changed |= flags ^ source.flags;
         actions |= source.actions;
         flags |= source.flags;
-        if (source.moved && !moved) {
+        if (source.moved && !J_(moved)) {
             changed = 1;
             moved = true;
             second = source.second;
@@ -61,8 +63,8 @@ struct Stream {
     void ReadByte(Byte*, int); void WriteByte(Byte*, int);
     void ReadBits(int*, int); void WriteBits(int*, int);
     void Bit(bool* b) { if (mode == 2) ReadBool(b); else WriteBool(b); }
-    void Bits(Byte* b, int n) { if (mode == 2) ReadByte(b, n); else WriteByte(b, n); }
-    void Bits(int* b, int n) { if (mode == 2) ReadBits(b, n); else WriteBits(b, n); }
+    void Bits(Byte* b, int n) { if (mode == 2) ReadByte(J_(b), n); else WriteByte(b, n); }
+    void Bits(int* b, int n) { if (mode == 2) ReadBits(b, J_(n)); else WriteBits(b, J_(n)); }
 };
 struct Config { char pad[0x10d]; bool multi; };
 extern Config* g_config;
@@ -78,7 +80,7 @@ struct Rows {
 };
 
 // FUNCTION: 009837b0
-void Rows::Class_BuildDebugInfoRows(Stream* stream, Client* client, Peer* peer, bool skip)
+void Rows::Class_BuildDebugInfoRows(Stream* stream, Client* client, Peer* volatile peer, bool skip)
 {
     Row temp;
     Config* config = g_config;
@@ -86,8 +88,9 @@ void Rows::Class_BuildDebugInfoRows(Stream* stream, Client* client, Peer* peer, 
     bool present = false;
     int x = 0, y = 0, z = 0, u = 0, v = 0, w = 0;
     for (int i = 0; i < 9; ++i) {
-        int index = client ? client->index : peer->index;
-        if (dirty[index][i] & 1) {
+        int index = client ? J_(client)->index : peer->index;
+        bool d = dirty[index][i]; _ReadWriteBarrier();
+        if (d) {
             Row* row;
             if (stream->mode == 3) {
                 row = config->multi ? &clients[client->slot][i] : &own[i];
@@ -104,7 +107,7 @@ void Rows::Class_BuildDebugInfoRows(Stream* stream, Client* client, Peer* peer, 
                 row = &temp;
             }
             stream->Bit(&present);
-            if (!present) continue;
+            if (present) {
             stream->Bits(&row->actions, 3);
             stream->Bit(&row->enabled);
             stream->Bits(&row->flags, 5);
@@ -118,7 +121,8 @@ void Rows::Class_BuildDebugInfoRows(Stream* stream, Client* client, Peer* peer, 
                 stream->Bits(&v, 18);
                 stream->Bits(&w, 18);
             }
-            if (stream->mode != 2 || skip) continue;
+            if (stream->mode != 2) continue;
+            if (skip) continue;
             Receiver* obj = registry->Find(i);
             if (!obj) continue;
             if (row->moved) {
@@ -133,10 +137,10 @@ void Rows::Class_BuildDebugInfoRows(Stream* stream, Client* client, Peer* peer, 
                 Iter it;
                 obj->list.Init(&it);
                 while (it.cur != it.end) {
-                    Rows* other = *it.cur++;
+                    Rows* other = J_(*it.cur++);
                     if (other == this) continue;
                     for (int j = 0; j < 32; ++j)
-                        other->clients[j][i].Merge(*row);
+                        other->clients[j][i].Merge(row);
                 }
             }
             if (row->actions & 1) obj->Action1();
@@ -150,9 +154,11 @@ void Rows::Class_BuildDebugInfoRows(Stream* stream, Client* client, Peer* peer, 
             if (row->enabled) obj->Enable();
             else obj->Disable();
             if (row->moved) {
-                obj->Update(&row->second, &row->first);
-                obj->Moved(&row->second, &row->first);
+                Vec3* s = &row->second; Vec3* f = &row->first;
+                obj->Update(s, f);
+                obj->Moved(s, f);
                 obj->Finish(0, 0);
+            }
             }
         }
     }

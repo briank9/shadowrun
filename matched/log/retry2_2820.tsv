@@ -1,0 +1,1 @@
+00941ed0	99.6	1900	36	default	improved from 97.6%: struct L {hit,origin} with origin placement-new from Position(), struct MS {mode,scale}, else branch via inline DotTo(from,to,dir) helper; remaining Normalize xmm3/xmm4 swap

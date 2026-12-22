@@ -1,0 +1,1 @@
+00969100	98.2	3600	32	default	improved from 97.6%: split Mul into Mul1/Mul2 copies, live Pad(b[0][1]) in Mul2 (0,1) fixes the whole second product; Mul1 term order stuck (any Mul1 edit or extra local collapses the schedule; count-sensitive with ~32-symbol plateaus)

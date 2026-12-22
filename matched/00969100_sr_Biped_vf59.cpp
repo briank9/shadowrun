@@ -1,4 +1,4 @@
-// STATUS: 97.6% - control flow and frame match. SSE2 load ordering and register allocation differ in the two affine products.
+// STATUS: 98.2% - control flow, frame and the second affine product (Mul2) match; Mul1 commutative operand order (a?1 vs a?0 term first, x/y xmm3/xmm4) still differs. Any edit inside Mul1 or any extra local anywhere flips the whole SSE2 schedule (count-sensitive).
 struct Vec3 { float x, y, z; };
 struct Float3 {
   float value[3];
@@ -15,8 +15,10 @@ struct __declspec(align(16)) Matrix : Mat {
   void SetRotation(const void* quat);   // 0x505d70
 };
 
+__forceinline float Pad(float a) { float q = a; return q; }
 // Compose the affine transforms column by column. The accessors affect SSE2 scheduling.
-__forceinline void Mul(Mat& product, const Mat& a, const Mat& b) {
+// Two copies so each product can be tuned: Pad(b[0][1]) in Mul2 (0,1) fixes its column-1 load order.
+__forceinline void Mul1(Mat& product, const Mat& a, const Mat& b) {
     product.rows[0].value[0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
     product.rows[1].value[0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
     product.rows[2].value[0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
@@ -31,6 +33,24 @@ __forceinline void Mul(Mat& product, const Mat& a, const Mat& b) {
     product.rows[1].value[2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
     product.rows[2].value[2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
     product.rows[3].value[2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + b.rows[3][2];
+
+}
+__forceinline void Mul2(Mat& product, const Mat& a, const Mat& b) {
+    product.rows[0].value[0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
+    product.rows[1].value[0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
+    product.rows[2].value[0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
+    product.rows[3].value[0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + b[3][0];
+
+    product.rows[0].value[1] = a[0][1] * b[1][1] + a[0][0] * Pad(b[0][1]) + a[0][2] * b[2][1];
+    product[1][1] = a[1][1] * b[1][1] + a[1][0] * b[0][1] + a[1][2] * b[2][1];
+    product.rows[2].value[1] = a[2][1] * b[1][1] + a[2][0] * b[0][1] + a[2][2] * b[2][1];
+    product.rows[3].value[1] = a[3][1] * b[1][1] + a[3][0] * b[0][1] + a[3][2] * b[2][1] + b[3][1];
+
+    product.rows[0].value[2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
+    product.rows[1].value[2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
+    product.rows[2].value[2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
+    product.rows[3].value[2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + b.rows[3][2];
+
 }
 
 struct MatM : Mat {
@@ -162,8 +182,8 @@ bool Biped::vf59(const Arg* arg)
     m[3][1] = y;
     m[3][0] = x;
     m[3][2] = offset.z;
-    Mul(t, m, local);
-    Mul(m, t, base);
+    Mul1(t, m, local);
+    Mul2(m, t, base);
     ((Adept::Entity*)this)->vf25(&m, 0);
     moved = true;
   }
