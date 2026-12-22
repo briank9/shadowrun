@@ -1,5 +1,6 @@
 // STATUS: 99.9% two stack reloads swapped (this/map before the reverse claim loop); the reference to the map parameter is a workaround, without it 99.6%
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Builds the links of one AI map node: finds nearby nodes, path-finds to each and sorts the routes into direction slots and near and far lists.
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

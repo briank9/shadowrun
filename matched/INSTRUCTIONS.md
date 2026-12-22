@@ -3396,3 +3396,9 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - mulsd roles wrong in a whole inlined cross product, and nothing else helps -> name one operand with a `const T&` just before the call, then search the blocks after it again (0095a400).
 - An extra EH state from an explicit destructor call in `operator=` -> use a plain `Release()` (0092a1b0).
 - OPEN: 0066f4c0 84.5%, 13 rows plus slots; `unsigned index = id.Low() & 127; return done[index] != 0;` in Done() fixes one of them (inst4.py). Frame 0x94 instead of 0x9c: two StringBuffers share slots with spilled temporaries.
+
+## OPEN LEADS: 004c7090 98.0%, 006b4740 99.6%, 005ee850 99.9% (Dec 22, no gain in this run)
+- 005ee850: with ToOctant (005efdb0) visible, the two reloads come out in the right order, but our source of 005efdb0 is only 50.5%. SOLVE 005efdb0 FIRST, then put its real body into 005ee850.
+- 004c7090: symbol counts matter here. T loop head right with 11 to 33 used function-level locals; V loop flips get easy with `Vec4 m; m = Blend(a,b,w); m *= factor; v[..] = m;`, but elements 1, 2 and 3 were never right together. Bare declarations do nothing.
+- 006b4740: used locals (0 to 99), about 80 Handle/Ref constructor forms and wrappers around Spawn do not move the two slots.
+- Flips that ignore function-level counts -> try another structure first (named result plus `*=`), then scan the counts again. Locals in per-element helpers move the elements against each other.

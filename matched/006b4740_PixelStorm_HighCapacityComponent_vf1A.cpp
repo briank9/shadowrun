@@ -1,6 +1,7 @@
 // STATUS: 99.6%
 // Per-frame particle update. All instructions equal; only two 4-byte stack slots are swapped (the emitter pointer in
 // both loops and the particle prefetch limit pEnd). Notes: matched/scratch/hard_006b4740/notes.md
+// DOES: [Effects] Per-frame update of a particle effect: spawns, moves, colours and respawns its particles, including ribbon trails.
 #include <xmmintrin.h>
 #include <math.h>
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
