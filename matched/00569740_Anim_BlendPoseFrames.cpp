@@ -1,17 +1,23 @@
-// STATUS: 74.0% structure/size exact (TonemapEvent::Blend); SSE2 product/operand scheduling per component differs
+// STATUS: 94.8% TonemapEvent::Blend; size and structure exact, only the order of the two SSE2 products differs at a few components
+// ToneParams is the struct that 0056ba30 blends (same fields, same order, same g_one / 1.0f split between Vec3 and Vec2/float).
+// Vec3 values are blended in place (component stores before the next source load), not through a returned Vec3.
+// Which product comes first depends on the number of symbols (repeats every 8 to 16); the helper copies were found by search.
 #include <string.h>
 #pragma intrinsic(memset)
 
 extern const float g_one;
 
-struct Vec2 { float x, y; };
-struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {} float& operator[](int i) { return (&x)[i]; } const float& operator[](int i) const { return (&x)[i]; } };
+static inline float OneMinus(float t) { return g_one - t; }
+struct Vec2 { float x, y; float& operator[](int i) { return (&x)[i]; } const float& operator[](int i) const { return (&x)[i]; }     void Blend2(const float& t, const Vec2& a, const Vec2& b) { float s = 1.0f - t; (*this)[0] = a[0]*s + b.x*t; (*this)[1] = a[1]*s + b.y*t; }
+};
+struct Vec3 { float x, y, z; Vec3() {} Vec3(const float& a, const float& b, const float& c) : x(a), y(b), z(c) {} float& operator[](int i) { return (&x)[i]; } const float& operator[](int i) const { return (&x)[i]; } };
 
+struct EvalContext { float time; float params[15]; };
 struct Curve {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10();
-    virtual float Evaluate(float*);
+    virtual float Evaluate(const EvalContext*);
 };
 
 struct ToneParams {
@@ -35,30 +41,8 @@ struct ToneParams {
     Vec3 m;                  // +0x148
 };
 
-static inline void LerpS3(Vec3& d, float s, float w)
-{
-    float iw = g_one - w;
-    d.x = s * w + d.x * iw;
-    d.y = s * w + d.y * iw;
-    d.z = s * w + d.z * iw;
-}
-static inline void Lerp3(Vec3& d, const Vec3& s, const float& w)
-{
-    float iw = g_one - w;
-    for (int k = 0; k < 3; k++)
-        d[k] = s[k] * w + d[k] * iw;
-}
-static inline void Lerp2(Vec2& d, const Vec2& s, float w)
-{
-    float iw = 1.0 - w;
-    d.x = s.x * w + d.x * iw;
-    d.y = s.y * w + d.y * iw;
-}
-static inline void Lerp1(float& d, float s, float w)
-{
-    d = s * w + d * (1.0 - w);
-}
 
+// Elemental::TonemapEvent: blends its settings into the current tone parameters
 struct TonemapEvent {
     char pad_0[0x40];
     Curve* curve;            // +0x40
@@ -85,40 +69,62 @@ struct TonemapEvent {
     void Blend(ToneParams* p, float t);
 };
 
+static inline void Blend0(Vec3& d, const Vec3& b, const float& t) { float s = OneMinus(t); d.x = d.x*s + b.x*t; d.y = d.y*s + b.y*t; d.z = d.z*s + b.z*t; }
+static inline void Blend1(Vec3& d, const Vec3& b, float t) { float one = g_one; float s = one - t; d[0] = d[0]*s + b[0]*t; d[1] = d[1]*s + b[1]*t; d[2] = d[2]*s + b[2]*t; }
+static inline void Blend3(float& d, float a, float b, const float& t) { d = a*(1.0f - t) + b*t; }
+static inline void Blend4(float& d, const float& a, const float& b, const float& t) { d = a*(1.0f - t) + b*t; }
+static inline float Mix5(const float& a, const float& b, const float& t) { return a*(1.0f - t) + b*t; }
+static inline void Blend6(Vec3& d, const float& t, const Vec3& a, const Vec3& b) { float s = OneMinus(t); d[0] = a.x*s + b.x*t; d[1] = a.y*s + b.y*t; d[2] = a.z*s + b.z*t; }
+
 // FUNCTION: 00569740
 void TonemapEvent::Blend(ToneParams* p, float t)
 {
-    t = EvaluateOrInvert(t);
-    float w = w44 * t;
-    Lerp3(p->v4, Vec3(s48, s48, s48), w);
+    const float& ev48 = s48;
+    const Vec3& ev4c = v4c;
+    const Vec3& ev58 = v58;
+    const Vec3& ev64 = v64;
+    const float& ev74 = s74;
+    const float& ev78 = s78;
+    const float& ev7c = s7c;
+    const float& ev80 = s80;
+    const Vec2& ev88 = v88;
+    const float& ev90 = s90;
+    const Vec2& ev98 = v98;
+    const float& eva0 = sa0;
+    const float& eva8 = sa8;
+    float r;
+    ToneParams* dst = p;
+    float strength = EvaluateOrInvert(t);
+    float w0 = w44 * strength;
+    { Vec3 vs48(ev48, ev48, ev48); Blend0(dst->v4, vs48, w0); }
     for (int n = 0; n < 3; n++) {
-        Lerp3(p->a[n], v4c, w);
-        Lerp3(p->b[n], v58, w);
-        Lerp3(p->c[n], v64, w);
+        Blend1(dst->a[n], ev4c, w0);
+        Blend1(dst->b[n], ev58, w0);
+        Blend1(dst->c[n], ev64, w0);
     }
-    w = w70 * t;
-    Lerp3(p->d[0], Vec3(s74, s74, s74), w);
-    Lerp3(p->d[1], Vec3(s78, s78, s78), w);
-    Lerp3(p->d[2], Vec3(s7c, s7c, s7c), w);
-    Lerp3(p->d[3], Vec3(s80, s80, s80), w);
-    w = w84 * t;
-    Lerp2(p->e, v88, w);
-    Lerp1(p->g, s90, w);
-    w = w94 * t;
-    Lerp2(p->f, v98, w);
-    Lerp1(p->h, sa0, w);
-    w = wa4 * t;
-    Lerp3(p->i, Vec3(sa8, sa8, sa8), w);
-    w = wac * t;
-    Lerp1(p->j, sb0, w);
-    Lerp1(p->l, sb8, w);
-    Lerp3(p->m, vbc, w);
-    float r = 1.0f;
+    float w1 = w70 * strength;
+    { Vec3 vs74(ev74, ev74, ev74); Blend1(dst->d[0], vs74, w1); }
+    { Vec3 vs78(ev78, ev78, ev78); Blend1(dst->d[1], vs78, w1); }
+    { Vec3 vs7c(ev7c, ev7c, ev7c); Blend1(dst->d[2], vs7c, w1); }
+    { Vec3 vs80(ev80, ev80, ev80); Blend1(dst->d[3], vs80, w1); }
+    float w2 = w84 * strength;
+    dst->e.Blend2(w2, dst->e, ev88);
+    Blend3(dst->g, dst->g, ev90, w2);
+    float w3 = w94 * strength;
+    dst->f.Blend2(w3, dst->f, ev98);
+    Blend4(dst->h, dst->h, eva0, w3);
+    float w4 = wa4 * strength;
+    { Vec3 vsa8(eva8, eva8, eva8); Blend1(dst->i, vsa8, w4); }
+    float w5 = wac * strength;
+    Blend3(dst->j, dst->j, sb0, w5);
+    dst->l = Mix5(dst->l, sb8, w5);
+    Blend6(dst->m, w5, dst->m, vbc);
+    r = 1.0f;
     if (curveB4) {
-        float args[16];
-        memset(args, 0, sizeof(args));
-        args[0] = p->f0;
-        r = curveB4->Evaluate(args);
+        EvalContext ctx;
+        memset(&ctx, 0, sizeof(ctx));
+        ctx.time = dst->f0;
+        r = curveB4->Evaluate(&ctx);
     }
-    Lerp1(p->k, r, w);
+    Blend3(dst->k, dst->k, r, w5);
 }

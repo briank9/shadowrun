@@ -3328,3 +3328,10 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - 00bf5d30 is the solver step of a powered chain; its callers 00bf6bb0, 00bfc200, 00c02460, 00c0c220 and 00c11850 (all at or below 9%) can take its types.
 - OPEN: 00b61490, frame 0x10 too big (the original shares one slot between `normal`, `com` and the geometry). 00bf5d30, registers of the final loop.
 - Scoring many variants at once: sink.compile_many picks the compiler per file, but takes ONE flag list for the whole call. Group variants by their `// FLAGS:` line first (evalmany in some scratch lib.py files takes the flags of the first variant).
+
+## LESSONS: TONEMAP BLEND (Dec 22; 00569740 74.0 -> 94.8%, exact size; it is TonemapEvent::Blend, not a pose blend)
+- First argument slot reused for a call result and `sub esp` placed first -> a new local for the result, not `t = f(t)`. One weight local per section instead of one reused `w`.
+- `movss [d.x]` before `s.y` is loaded, from different base pointers -> in-place helper `(Vec3& d, const Vec3& b, t)`, not a returned struct. A separate parameter for the value being overwritten made four of ten calls impossible: test the parameter list before the helper body.
+- Product order wrong only at scattered calls -> for DIAGNOSIS put k dummy locals into the helper of one early call and tabulate which offsets make each later call right (repeats every 8 to 16 symbols): t1.py, t2.py in matched/scratch/hard_00569740/. For a call no helper form fixes, take about 1,500 random samples and compare how often each named member reference appears among the hits (e1.py, e4.py).
+- One cl call with 100 files and full UNC paths hung for 8 minutes; 45 files per call was fine.
+- OPEN: 37 differing lines, all product order; the named references are a stand-in for about 9 function-level symbols whose origin is unknown. No further gain from about 8,300 variants.
