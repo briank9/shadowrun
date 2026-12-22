@@ -98,7 +98,7 @@ bool SourceCtrl_CheckOutFile(const Str& file, int exclusive)
             Msg title;
             title.Assign("Unable to check out file \"");
             title += file.P();
-            title += "\"";
+            title += ".\"";
             Msg2 msg("Cannot check out ");
             msg += file.P();
             msg += ". It is binary and is already checked out.";
@@ -107,7 +107,7 @@ bool SourceCtrl_CheckOutFile(const Str& file, int exclusive)
             Msg title;
             title.Assign("Unable to check out file \"");
             title += file.P();
-            title += "\"";
+            title += ".\"";
             Msg2 msg("Cannot check out ");
             msg += file.P();
             msg += ". You can't exclusively check out a file which is already checked out, or check out a file which is already exclusivly checked out";
@@ -116,7 +116,7 @@ bool SourceCtrl_CheckOutFile(const Str& file, int exclusive)
             Msg title;
             title.Assign("Unable to check out file \"");
             title += file.P();
-            title += "\"";
+            title += ".\"";
             Msg2 msg("Cannot check out ");
             msg += file.P();
             MessageBoxA(0, msg.P(), title.P(), 0x35);

@@ -69,10 +69,10 @@ void Encounter::vf40(WS* out, bool flag) {
   Obj* o = Resolve(&g_HandleTable[handle & 0xffff], handle);
   if (o != 0) {
     out->Append(o->FindMatchingIndexed(this).c_str());
-    out->Append("");
+    out->Append("\n");
   } else if (!Str_IsBlankWide(Name())) {
     out->Append(Name().c_str());
-    out->Append("");
+    out->Append("\n");
   }
   if (flag) {
     if (l1) l1->vf40(out, flag);

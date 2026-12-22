@@ -8,6 +8,7 @@ struct Vec3 {
 };
 
 
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Elem {
     char pad_0[0x14];
     Vec3 v;
@@ -39,7 +40,7 @@ struct Cls {
 // FUNCTION: 005f05f0
 Vec3 Cls::GetStateSnapshot()
 {
-    static Vec3 z(1.0f, 1.0f, 1.0f);
+    static Vec3 z(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c);
     Vec3 r(z);
     Track* t = Get();
     if (t->TryLock()) {

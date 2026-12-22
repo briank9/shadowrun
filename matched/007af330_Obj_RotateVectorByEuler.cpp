@@ -5,7 +5,8 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
 };
 
-inline const Vec3& Vec3_Zero() { static Vec3 v(2.0f, 2.0f, 2.0f); return v; }
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
+inline const Vec3& Vec3_Zero() { static Vec3 v(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c); return v; }
 inline const Vec3& Vec3_UnitZ() { static Vec3 v(0.0f, 0.0f, 1.0f); return v; }
 
 struct Mat3 {

@@ -57,8 +57,8 @@ void sr::srLightManager::vf02(Light* l, Light* src) {
     Rec(i).Mark(0x200);
     Rec(i).value = v;
     int k = i * 2;
-    a13c[k] = 1.0f; a13c[k + 1] = 1.0f;
-    a144[k] = 1.0f; a144[k + 1] = 1.0f;
-    a14c[k] = 1.0f; a14c[k + 1] = 1.0f;
+    a13c[k] = 3.402823466e+38F; a13c[k + 1] = 3.402823466e+38F;
+    a144[k] = 3.402823466e+38F; a144[k + 1] = 3.402823466e+38F;
+    a14c[k] = 3.402823466e+38F; a14c[k + 1] = 3.402823466e+38F;
   }
 }

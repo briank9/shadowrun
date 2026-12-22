@@ -5,6 +5,7 @@ struct Vec3 {
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
 };
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Obj {
   char pad_0[0xb4];
   Vec3 pos;                                      // +0xb4
@@ -42,7 +43,7 @@ struct Entity {
 
 // FUNCTION: 0052a1e0
 int Entity::vf32(Vec3 p, float r, bool flat) {
-  static Vec3 s(1.0f, 1.0f, 1.0f);
+  static Vec3 s(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c);
   Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
   Vec3 a(o->pos);
   if (flat) {

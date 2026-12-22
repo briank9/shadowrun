@@ -38,7 +38,7 @@ struct Vec3 {
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-inline const Vec3& DefPos() { static Vec3 v(-1.0f, -1.0f, -1.0f); return v; }
+inline const Vec3& DefPos() { static Vec3 v(3.402823466e+38F, 3.402823466e+38F, 3.402823466e+38F); return v; }
 extern const float g_k1;
 extern const float g_k2;
 struct S16 {

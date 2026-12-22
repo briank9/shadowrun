@@ -23,7 +23,7 @@ int Curve::SampleBounds(Vec2* out, const Vec2* p0, const Vec2* p1, const Vec2* p
     if (r.y < miny) miny = r.y;
     if (r.y > maxy) maxy = r.y;
     o++;
-    t += 1.0 / 13.0;
+    t += 1.0f / 13.0f;
   } while (--i);
   return 0;
 }

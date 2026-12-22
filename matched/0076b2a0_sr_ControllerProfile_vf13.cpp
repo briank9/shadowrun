@@ -17,9 +17,9 @@ struct ControllerProfile {
 inline void ApplyDeadZone(float& axis)
 {
     if (axis < -0.15f)
-        axis = (float)(axis + 0.15f) * (1.0f / 0.85f);
+        axis = (float)(axis + 0.15f) * (float)(1.0 / 0.85);
     else if (axis > 0.15f)
-        axis = (float)(axis - 0.15f) * (1.0f / 0.85f);
+        axis = (float)(axis - 0.15f) * (float)(1.0 / 0.85);
     else
         axis = 0.0f;
 }
@@ -35,7 +35,7 @@ inline float Clamp(float v, float lo, float hi)
 
 inline float Remap(float v, float lo, float hi, float a, float b)
 {
-    float t = (Clamp(v, lo, hi) - lo) / (hi - lo);
+    float t = (Clamp(v, lo, hi) - lo) / (float)(hi - lo);
     return t * (float)(b - a) + a;
 }
 

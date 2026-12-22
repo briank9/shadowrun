@@ -18,9 +18,9 @@ struct Obj {
 // FUNCTION: 006ba9f0
 void Obj::ClampScaleFactors(float s) {
   f88 = s;
-  f74 *= (s < 0.33 ? 0.33f : s);
-  f68 *= (s < 0.33 ? 0.33f : s);
-  f54 *= (s < 0.33 ? 0.33f : s);
-  f4c *= (s < 0.33 ? 0.33f : s);
-  f5c *= (s < 0.33 ? 0.33f : s);
+  f74 *= (0.33f > (double)s ? 0.33f : s);
+  f68 *= (0.33f > (double)s ? 0.33f : s);
+  f54 *= (0.33f > (double)s ? 0.33f : s);
+  f4c *= (0.33f > (double)s ? 0.33f : s);
+  f5c *= (0.33f > (double)s ? 0.33f : s);
 }

@@ -12,7 +12,8 @@ struct CacheIter {
 
 struct Vec3 { float x, y, z; Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
 
-inline const Vec3& ZeroVec() { static Vec3 v(1.0f, 1.0f, 1.0f); return v; }
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
+inline const Vec3& ZeroVec() { static Vec3 v(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c); return v; }
 
 struct Checker {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();

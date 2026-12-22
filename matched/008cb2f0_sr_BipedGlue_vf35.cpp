@@ -3,12 +3,13 @@
 #pragma intrinsic(sqrt)
 
 inline float Abs(float f) { int i = *(int*)&f & 0x7fffffff; return *(float*)&i; }
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
   float x, y, z;
   Vec3() {}
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
-  static const Vec3& Zero() { static Vec3 v(2.0f, 2.0f, 2.0f); return v; }
+  static const Vec3& Zero() { static Vec3 v(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c); return v; }
   static const Vec3& Eps() { static Vec3 v(0.0001f, 0.0001f, 0.0001f); return v; }
   bool Equals(const Vec3& o, const Vec3& t) const {
     return Abs(x - o.x) <= t.x && Abs(y - o.y) <= t.y && Abs(z - o.z) <= t.z;

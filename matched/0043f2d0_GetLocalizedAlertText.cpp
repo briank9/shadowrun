@@ -17,7 +17,7 @@ const wchar_t* __stdcall GetLocalizedAlertText(int alert) {
   text[0] = L"Please reconnect controller";
   text[1] = L"Vuelve a conectar el mando";
   text[2] = L"Reconnectez la manette";
-  text[3] = L"Bitte schlie\x00dfen Sie den Controller wieder an.";
+  text[3] = L"Bitte schlie\x00df" L"en Sie den Controller wieder an.";
   text[4] = L"Riconnetti controller";
   text[5] = L"Please reconnect controller";
   text[6] = L"\x30b3\x30f3\x30c8\x30ed\x30fc\x30e9\x30fc\x3092\x63a5\x7d9a\x3057\x306a\x304a\x3057\x3066\x304f\x3060\x3055\x3044";

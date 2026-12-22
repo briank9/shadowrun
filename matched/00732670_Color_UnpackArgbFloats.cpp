@@ -8,9 +8,9 @@ struct Color {
 
 // FUNCTION: 00732670
 Color& Color::SetArgb(unsigned argb) {
-  *this = Color((float)((unsigned char)(argb >> 16) * (1.0 / 255.0)),
-                (float)((unsigned char)(argb >> 8) * (1.0 / 255.0)),
-                (float)((unsigned char)argb * (1.0 / 255.0)),
-                (float)((unsigned char)(argb >> 24) * (1.0 / 255.0)));
+  *this = Color((float)((unsigned char)(argb >> 16) * (1.0f / 255.0f)),
+                (float)((unsigned char)(argb >> 8) * (1.0f / 255.0f)),
+                (float)((unsigned char)argb * (1.0f / 255.0f)),
+                (float)((unsigned char)(argb >> 24) * (1.0f / 255.0f)));
   return *this;
 }

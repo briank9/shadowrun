@@ -48,7 +48,8 @@ struct Vec3 {
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-inline const Vec3& DefVec() { static Vec3 v(1.0f, 1.0f, 1.0f); return v; }
+extern const float g_float_00f1b18c;   // 0.0f (00000000)
+inline const Vec3& DefVec() { static Vec3 v(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c); return v; }
 struct Flags { unsigned lo : 4; unsigned rest : 28; Flags() { lo = 0; } };
 
 struct Owner {

@@ -3012,3 +3012,9 @@ For the siblings (untested there) start from matched/006d1920_PixelStorm_TriTube
 - Spill slots of an inlined helper rotated within a group -> split the function into `{ }` blocks with their own locals of the right type (`Vec3` in one, `Quat` in the other); declaration order does nothing.
 - First of two identical normalizes scheduled differently -> name the length in the helper, and bind the second call's source to a `const Vec3&` before the first call.
 - Extra copy instructions around a matrix copy -> user-written `Vec3::operator=`, compiler-made `Matrix::operator=`.
+
+## LESSONS: WRONG CONSTANTS IN MATCHES (Dec 22; the last 22 known ones fixed, plus three wrong address names)
+- A zero that the original LOADS (`movss xmm0,[00f1b18c]`): `extern const float g_float_00f1b18c;   // 0.0f`, never another number that happens to give the bytes (12 functions had 1.0f, 2.0f or 0.5f there).
+- Float compared through a widened double -> constant on the left, variable cast: `0.33f > (double)s`. Double constant one float step off -> one rounding more or less: `(float)(1.0 / 0.85)` against `1.0f / 0.85f`, `1.0f / 13.0f`, `(float)(hi - lo)`.
+- constcheck.py prints a repeated wrong constant once: fix every use and rerun. A `\x` escape swallows following hex letters: split the literal (`L"schlie\x00df" L"en"`).
+- constcheck.py skips extern constants; refcheck.py catches a name with the wrong address (`g_float_<address>`): run both.
