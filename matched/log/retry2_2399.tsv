@@ -1,0 +1,1 @@
+0059b960	92.2	1500	29	default	unchanged: ~1100 sink variants (Tn/named locals on handle-loop sites, Resolve forms, WS2 dtor forms, Reg() inline helpers, CacheIter ctor forms, use-count probes); only Tn/named t->name fixes handle-loop scratch regs but flips this/zero/t callee-saved (70.4%)

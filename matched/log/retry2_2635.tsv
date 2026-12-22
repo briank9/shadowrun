@@ -1,0 +1,1 @@
+00b92daa	93.1	2400	34	/O1 /Oy- /Gy /Oi	improved from 92.3%: case 4/5 as CalcRows/CalcCols storing rows/cols in if/else (forces cols reload before imul, fixes ebx/edi swap); fraction = Modf(n, &fraction) one var (fixes pop/fstp order); cols = rows = count = 1; no volatiles (packing on, frame 0x10); left: stack slot permutation and one fsub vs rows store order

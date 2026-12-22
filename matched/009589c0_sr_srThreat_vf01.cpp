@@ -1,4 +1,5 @@
-// STATUS: 92.4% t needs its own 4-byte slot (frame 0xc vs 8, r/t slots swapped) and the final null test is cmp mem,0; plain t gives right frame but reloads t into ebx early
+// STATUS: MATCH
+// fixed by flat sequential stats ifs (if (b446 && state<2){..} if (b446){..} if (b446 && f[5]){..}) + plain tail; nested ifs made cl reload t into ebx at the merges
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -152,22 +153,20 @@ int sr::srThreat::vf01(int a)
     if (f[0xb]) {
       if (t144.Has(s->Id())) state = 0;
     }
+    if (b446 && state < 2) {
+      Stats* st = g_stats;
+      if (s->CountNear(this, g_five, (int)st->Get(0x1c, s->Id()))) state = 3;
+    }
     if (b446) {
-      if (state < 2) {
-        Stats* st = g_stats;
-        if (s->CountNear(this, g_five, (int)st->Get(0x1c, s->Id()))) state = 3;
-      }
-      if (b446) {
-        Stats* st = g_stats;
-        if (st->Get(0x12, s->Id()) == 0.0f) state = 0xe;
-        if (b446 && f[5]) {
-          Stats* st2 = g_stats;
-          if (st2->Get(0x11, s->Id()) == 0.0f) state = 0xe;
-        }
-      }
+      Stats* st = g_stats;
+      if (st->Get(0x12, s->Id()) == 0.0f) state = 0xe;
+    }
+    if (b446 && f[5]) {
+      Stats* st = g_stats;
+      if (st->Get(0x11, s->Id()) == 0.0f) state = 0xe;
     }
     if (f[9] && !s->CanUseSlot(5) && state <= 2) state = 2;
-    if (t) { Obj* volatile const& tr = t; Obj* q = tr; if (q->Test230()) GetFlag(); }
+    if (t) { if (t->Test230()) GetFlag(); }
   }
   return r;
 }

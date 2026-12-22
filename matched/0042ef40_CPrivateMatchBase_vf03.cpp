@@ -1,4 +1,4 @@
-// STATUS: 92.3%
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -65,7 +65,7 @@ struct NetLock {
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 
 struct H2 { unsigned a, b; H2() : a(0), b(0x80000000) {} void Fill(); };
-struct SB { bool f; char pad[0x40 - 1]; H2 h; SB() { f = false; } };
+struct SB { bool f; char pad[0x44 - 1]; H2 h; SB() { f = false; } };
 struct Mid : SB { virtual void g(); };
 struct DyconetConnectionIdentifier : Mid {
     void g();
@@ -77,6 +77,7 @@ struct NameBuf { char name[0x40]; NameBuf() { name[0] = 0; } };
 struct TAddr { int f44, f48, f4c, f50; TAddr() { f44 = 4; f48 = 0; f4c = 0x80000000; f50 = 0x80000000; } };
 struct TrunkPortAddress : NameBuf {
     TAddr a;
+    int f54;
     TrunkPortAddress();
     virtual void v0();
 };
@@ -208,7 +209,7 @@ int CPrivateMatchBase::vf03(void* id, void* a, int* h)
                                     Game* g = g_1279fd8;
                                     DyconetConnectionIdentifier cid;
                                     cid.NewId();
-                                    ((Party*)(void*)&g_1940160)->Join(g->f1c, 1, 1, &g_1101d1c, Tag(1), na, p->key, 1, cid);
+                                    ((Party*)(void*)&g_1940160)->Join(Id4(g->f1c), 1, 1, &g_1101d1c, Tag(1), na, p->key, 1, cid);
                                 }
                             }
                         }
