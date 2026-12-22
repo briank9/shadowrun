@@ -5,6 +5,7 @@ Usage: python3 -I tools/match/numfix.py [--rounds 4] [--max 60] (--from list.txt
 Reads the check.py diff, collects (ours -> original) pairs from lines that are equal apart from one number, then tries
 on the source: replace that literal; add the difference (also /2, /4) to each integer literal; add padding of that size
 before each struct member. Keeps the best-scoring variant and repeats. Writes the file only when its score rises.
+WARNING: a higher score does not prove the new number: it once turned `i >> 3` into `i >> 96` (matched/suspect_numbers.tsv). Read each change.
 Best used on twinport.py output. Re-check the results with check.py and constcheck.py.
 """
 import os, re, sys, subprocess, shutil, uuid

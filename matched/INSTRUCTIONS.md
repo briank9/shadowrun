@@ -2983,7 +2983,7 @@ For the siblings (untested there) start from matched/006d1920_PixelStorm_TriTube
 - Dead `mov [slot],hi` or `mov [slot],0` beside 32-bit math on a 64-bit id -> a class holding a 64-bit value, results masked with `& 0xffffffff`, passed by value to small inline helpers. `add reg,-1` instead of `sub reg,1` -> `operator-(n)` written as `*this + -n`.
 - `xor eax,eax; push eax; push reg` for a by-value 64-bit class -> no user-written copy constructor. `add [m],1; adc [m+4],0; mov [m+4],0` -> `++value; value &= 0xffffffff;`.
 - `mov reg,[g_log]` above a store through a pointer -> the global is `static`. Two callee-saved registers swapped through a whole function -> try the signedness of a 64-bit member.
-- WRONG NUMBERS: `numfix.py` once changed numbers only to raise the score (`i >> 3` became `i >> 96`). In an unfinished file, distrust numbers that make no sense.
+- WRONG NUMBERS: `numfix.py` once changed numbers only to raise the score (`i >> 3` became `i >> 96`). In an unfinished file, distrust numbers that make no sense. matched/suspect_numbers.tsv lists 25 unfinished files that still carry such changes, with the line before and after: check them against the original first.
 
 ## LESSONS: HAVOK CAPSULE AND SPHERE AGENTS (Dec 22; ten of thirteen twins -> 100%: 005a3200 00a7a390 00a7b460 00a7df90 00a78a10 00a78ca0 00a79010 00a7ba20 00a7b6f0 00bd2c90)
 - `fld st(n); fmul [m]` against `fld [m]; fmul st,st(n)` in an inlined transform loop -> add one `__forceinline` level, swap accessor for direct member (`m_separatingNormal(3)` for `getDistance()`), or name a float local elsewhere; the spelling of the transform does not matter.

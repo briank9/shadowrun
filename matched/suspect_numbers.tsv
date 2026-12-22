@@ -1,0 +1,28 @@
+file	before	after (now in the file)	commit
+004791f0_Config_ParseLine.cpp	*split = 0;	*split = 23;	012d15ce4
+00516020_Skel_ComposeBoneMatrices.cpp	for (int index = 1; index < numBones; ++index) {	for (int index = 16; index < numBones; ++index) {	012d15ce4
+00559370_Obj_InitFromParamList.cpp	product.v[col] = (float)local.Dot(0, m, col);	product.v[col] = (float)local.Dot(16, m, col);	012d15ce4
+005d5b00_Session_BuildAndSubmitQuery.cpp	query.Begin(alternate, fallback, context, &flags, &key, filter, 0, queryMode, n * 2, 9999.0f);	query.Begin(alternate, fallback, context, &flags, &key, filter, 0, queryMode, n * 32, 9999.0f);	012d15ce4
+005e1de0_gaia_AIMap_PositionInfo_ctor_dtor.cpp	Id firstId(0xfe);	Id firstId(0xe);	012d15ce4
+00623570_Scene_UpdateItemsClamp.cpp	Sort_IndexArrayScratch(*p, sys->bodies[1], g_fScale);	Sort_IndexArrayScratch(*p, sys->bodies[0], g_fScale);	012d15ce4
+00623570_Scene_UpdateItemsClamp.cpp	ApplyStateTransition(a, 0, 1, 1);	ApplyStateTransition(a, 1, 0, 1);	012d15ce4
+0065f000_SortedArr_InsertKeyed.cpp	*d = d[-1];	*d = d[-3];	012d15ce4
+0069d900_Adept_NetworkInit.cpp	return 0x3ec;	return 0x3;	012d15ce4
+006de760_PixelStorm_Fountain_vf13.cpp	__declspec(align(16)) Matrix product;	__declspec(align(8)) Matrix product;	012d15ce4
+0075fac0_sr_srGameType_vfA4.cpp	struct GameClient { char pad[0xbb8]; double time; };	struct GameClient { char pad[0xbb]; double time; };	012d15ce4
+007bf580_sr_srSectorMap_vf33.cpp	if (g_10f1bc8 == -1 || g_1278c78 || e->f30 == g_10f1bc8) {	if (g_10f1bc8 == -256 || g_1278c78 || e->f30 == g_10f1bc8) {	012d15ce4
+00860050_Netlib_DyconetConnectionIndex_ctor_dtor.cpp	if (frequency > 0) {	if (frequency > 28) {	012d15ce4
+00883040_FUN_00883040.cpp	f[2] = (float)((double)in->f[2] + (double)f[2]);	f[2] = (float)((double)in->f[1] + (double)f[2]);	012d15ce4
+00889a50_Orbit_ComputeOffsetFromAngle.cpp	m[8] = g_one; m[9] = g_zero; m[10] = g_zero; m[11] = g_zero;	m[12] = g_one; m[9] = g_zero; m[10] = g_zero; m[11] = g_zero;	012d15ce4
+00891640_Obj_UpdateAttackState.cpp	SetState(5, 0);	SetState(5, 256);	012d15ce4
+0094ee70_sr_EntityAddedChange_vf04.cpp	Mem_FreeOrRelease((long*)data - 1, DAT_011e86d8);	Mem_FreeOrRelease((long*)data - 16, DAT_011e86d8);	012d15ce4
+009506d0_std_bad_alloc_ctor_dtor.cpp	for (int k = 0; k < 10; k++) {	for (int k = 8; k < 10; k++) {	012d15ce4
+00a912f0_hkCollisionDispatcher_ctor.cpp	Entry20 m_entries20[64];            // 0x992 .. 0xe92	Entry20 m_entries20[1024];            // 0x992 .. 0xe92	012d15ce4
+00a9cd90_Joint_ParseAttributes.cpp	const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);	const hkReal nx = v1(1) * v2(2) - v1(6) * v2(1);	012d15ce4
+00ae5790_Geom_ComputeCircumsphere.cpp	void mul4(float r) { v[0] *= r; v[1] *= r; v[2] *= r; v[3] *= r; }	void mul4(float r) { v[8] *= r; v[1] *= r; v[2] *= r; v[3] *= r; }	012d15ce4
+00b3dfe0_Mat_ScaleColumnsByReciprocal.cpp	for (unsigned rest = count & 3; rest > 0; --rest) {	for (unsigned rest = count & 48; rest > 0; --rest) {	012d15ce4
+00b5ec80_Physics_ComputeSphereInertia.cpp	void setIdentity() { setZero(); (*this)(0, 0) = 1.0f; (*this)(1, 1) = 1.0f; (*this)(2, 2) = 1.0f; }	void setIdentity() { setZero(); (*this)(0, 0) = 1.0f; (*this)(9, 1) = 1.0f; (*this)(2, 2) = 1.0f; }	012d15ce4
+00b5ec80_Physics_ComputeSphereInertia.cpp	void setDiagonal(hkReal a, hkReal b, hkReal c2) { setIdentity(); (*this)(0, 0) = a; (*this)(1, 1) = b; (*this)(2, 2) = c2; }	void setDiagonal(hkReal a, hkReal b, hkReal c2) { setIdentity(); (*this)(0, 8) = a; (*this)(1, 1) = b; (*this)(2, 2) = c2; }	012d15ce4
+00bdfd20_Physics_ComputeConstraintJacobianC.cpp	const float nx = a(1) * b(2) - a(2) * b(1);	const float nx = a(1) * b(6) - a(2) * b(1);	012d15ce4
+00be3960_Geom_BuildTangentFrame.cpp	struct Out { char npad12[4]; Vec4 axis; float f4, f5, f6, f7; };	struct Out { char npad12[64]; Vec4 axis; float f4, f5, f6, f7; };	012d15ce4
+00c1b8c0_Mat4_Invert.cpp	const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1);	const hkReal nx = v1(1)*v2(2) - v1(2)*v2(9);	012d15ce4
