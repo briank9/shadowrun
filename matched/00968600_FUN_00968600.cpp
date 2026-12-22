@@ -1,4 +1,4 @@
-// STATUS: 93.4% - frame, slots and length match; left are SSE2 operand roles in the two matrix products and the blend
+// STATUS: 95.9% - frame, slots and length match; left are SSE2 operand roles in the two matrix products and the blend
 // The bodies of the math helpers and of UpdateChain (0x9656a0) are visible: called, not inlined.
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
@@ -79,19 +79,31 @@ struct __declspec(align(16)) Mat43 {
         rows[2].Set(z, z, o);
         rows[3].Set(z, z, z);
     }
+    __forceinline void SetIdentity() {
+        float z = g_zero;
+        rows[0].x = g_one; rows[0].y = z; rows[0].z = z;
+        rows[1].x = z; rows[1].y = g_one; rows[1].z = z;
+        rows[2].x = z; rows[2].y = z; rows[2].z = g_one;
+        rows[3].x = z; rows[3].y = z; rows[3].z = z;
+    }
+    __forceinline float Get(int i, int j) const { return rows[i][j]; }
+    // One helper for both products. Its accessors decide the SSE2 operand order.
     __forceinline void Multiply(const Mat43& a, const Mat43& b) {
-        rows[0][0] = a[0].x * b[0].x + a[0].y * b[1].x + a[0].z * b[2].x;
-        rows[1][0] = a[1].x * b[0].x + a[1].y * b[1].x + a[1].z * b[2].x;
-        rows[2][0] = a[2].x * b[0].x + a[2].y * b[1].x + a[2].z * b[2].x;
-        rows[3][0] = a[3].x * b[0].x + a[3].y * b[1].x + a[3].z * b[2].x + b[3].x;
-        rows[0][1] = a[0].x * b[0].y + a[0].y * b[1].y + a[0].z * b[2].y;
-        rows[1][1] = a[1].x * b[0].y + a[1].y * b[1].y + a[1].z * b[2].y;
-        rows[2][1] = a[2].x * b[0].y + a[2].y * b[1].y + a[2].z * b[2].y;
-        rows[3][1] = a[3].x * b[0].y + a[3].y * b[1].y + a[3].z * b[2].y + b[3].y;
-        rows[0][2] = a[0].x * b[0].z + a[0].y * b[1].z + a[0].z * b[2].z;
-        rows[1][2] = a[1].x * b[0].z + a[1].y * b[1].z + a[1].z * b[2].z;
-        rows[2][2] = a[2].x * b[0].z + a[2].y * b[1].z + a[2].z * b[2].z;
-        rows[3][2] = a[3].x * b[0].z + a[3].y * b[1].z + a[3].z * b[2].z + b[3].z;
+        rows[0].x = a[0][0] * b[0].x + a[0][1] * b[1].x + a[0][2] * b[2].x;
+        rows[1].x = a[1][0] * b[0].x + a[1][1] * b[1].x + a[1][2] * b[2].x;
+        rows[2].x = a[2][0] * b[0].x + a[2][1] * b[1].x + a[2][2] * b[2].x;
+        rows[3].x = a[3][0] * b[0].x + a[3][1] * b[1].x + a[3][2] * b[2].x + b.Get(3, 0);
+        rows[0][1] = a[0][0] * b[0].y + a[0][1] * b[1].y + a[0][2] * b[2].y;
+        rows[1][1] = a[1][0] * b[0].y + a[1][1] * b[1].y + a[1][2] * b[2].y;
+        rows[2][1] = a[2][0] * b[0].y + a[2][1] * b[1].y + a[2][2] * b[2].y;
+        rows[3][1] = a[3][0] * b[0].y + a[3][1] * b[1].y + a[3][2] * b[2].y + b.Get(3, 1);
+        const float& x2 = b[0].z;
+        const float& y2 = b[1].z;
+        const float& z2 = b[2].z;
+        rows[0][2] = a[0][0] * x2 + a[0][1] * y2 + a[0][2] * z2;
+        rows[1][2] = a[1][0] * x2 + a[1][1] * y2 + a[1][2] * z2;
+        rows[2][2] = a[2][0] * x2 + a[2][1] * y2 + a[2][2] * z2;
+        rows[3][2] = a[3][0] * x2 + a[3][1] * y2 + a[3][2] * z2 + b.Get(3, 2);
     }
 };
 float* Mat34_InvertRigid(float*, const float*);                 // 0x4cdf60
@@ -366,6 +378,7 @@ struct Pose {
     Quat rotation;
     char pad710[0x9c5 - 0x710];
     bool active;
+    __forceinline const Quat& GetRotation() const { return rotation; }
     __forceinline bool IsActive() const { return active; }
 };
 bool __stdcall IsBelowThreshold(Pose*);                      // 0x8dc7e0
@@ -405,9 +418,11 @@ void Controller::FUN_00968600(Pose* pose) {
     Mat43 world;
     target->GetWorld(world);
     Mat43 poseTransform;
-    poseTransform.Identity();
-    poseTransform.rows[3] = pose->position;
-    poseTransform.SetRotation(pose->rotation);
+    poseTransform.SetIdentity();
+    poseTransform.rows[3].x = pose->position.x;
+    poseTransform.rows[3].y = pose->position.y;
+    poseTransform.rows[3].z = pose->position.z;
+    poseTransform.SetRotation(pose->GetRotation());
     Mat43 result;
     result.Multiply(current->local, poseTransform);
     Mat34_InvertRigid(&poseTransform[0].x, &result[0].x);
@@ -420,8 +435,7 @@ void Controller::FUN_00968600(Pose* pose) {
     Quat from;
     from.FromMatrix(c);
     float t = layer->GetWeight();
-    const float one = g_one;
-    float s = one - t;
+    float s = g_one - t;
     Vec3 blended;
     const Vec3& origin = start;
     blended.x = origin.x*s + result.rows[3].x*t;
@@ -430,11 +444,12 @@ void Controller::FUN_00968600(Pose* pose) {
     Quat to, rotation;
     to.FromMatrix(result);
     rotation.Slerp(from, to, layer->GetWeight());
-    Mat43 identity;
-    identity.Identity();
+    Mat43 identity(Mat43::IDENTITY);
     result = identity;
     result.SetRotation(rotation);
-    result.rows[3] = blended;
+    result.rows[3].x = blended.x;
+    result.rows[3].y = blended.y;
+    result.rows[3].z = blended.z;
     UpdateChain(&result, &a, &b, &c, 0);
     skel->BlendTransformKey(root, a);
     skel->BlendTransformKey(middle, b);

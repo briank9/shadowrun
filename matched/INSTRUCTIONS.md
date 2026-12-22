@@ -3173,3 +3173,9 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - `mov edi,eax; mov esi,eax; add eax,0xc; push eax; call Enter` -> `global->Lock(&iterator)`, a member that fills an out-parameter (005cac20). `movsd [slot],xmm0` kept across calls, then `cvtsd2ss` -> by-value `double Time()` getter, float conversion at the call.
 - xmm0/xmm1 swapped in a compare -> `time + 5.0f < now`, not `now > time + 5.0f`. Final vector math -> `operator-` that fills a local Vec3 one component at a time.
 - Padding before loops wrong in several places -> do not tune it, it follows from the slots.
+
+## LESSONS: SCORING MATRIX PRODUCTS (Dec 22; 00968600 93.4 -> 95.9%, 0096ba50 still 83.1%)
+- Compare products with EXACT stack offsets. Masked offsets hide swapped matrix elements (x and y exchanged in all 12) and report a wrong product as perfect.
+- Terms swapped in whole rows -> wrong symbol count; here it repeats every 32 symbols, not 8, so scan dummies 0 to 31. A single `mulsd` role swapped -> accessor. Every small Vec3 temporary that gets split into floats counts as about 5 symbols, so `rows[k] = Vec3(...)` shifts it a lot.
+- 4x3 product stored column by column -> plain `a[i][k] * b[k][j]` into an out parameter; matched models: 00554370, 004fac50, 00513690.
+- OPEN: 00968600, each product alone reaches 11 wrong, never both (24 + 22 now). 0096ba50, last product only: the original adds x y z in column 0 and y x z in columns 1 and 2. The per-column search of 006bcc00 did not help in either. 0096c5f0 has the same helper, untested.
