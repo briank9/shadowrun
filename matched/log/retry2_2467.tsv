@@ -1,0 +1,1 @@
+00713150	99.3	900	9	default	unchanged: dead end confirmed - 1300 sink variants (no-code dummy refs x16 positions, idx/loop/lo-hi forms, 720 extern decl orders, 23 store orders, per-array element ref/pointer forms, info/Next/count forms, idx types) never move the loop-top reload order of the 3 hi-side IVs (ours edx/edi/ecx vs edi/ecx/edx)

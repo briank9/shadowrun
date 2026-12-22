@@ -1,0 +1,1 @@
+00be3070	97.3	1500	23	/O2 /Gy	improved from 95.4%: J_(acc)/J_(jac) pointer joins in setAngB + t0.w self-assign (96.6), then live Pad() on a, c0.x, c1.x in setAngA x row fixed setMul t0.x order (97.3); left: loop-setup mov ecx vs count store order, setAngA rows c0/c1 product order

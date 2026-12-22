@@ -1,7 +1,9 @@
 // FUNCTION: 0x00be3070
-// STATUS: 95.4% improved from 95.1% by t0.setMul(t0, A->invMasses) and d sum order; 884/884 bytes exact
+// STATUS: 97.3% improved from 95.4%: live Pad() in setAngA x row fixed setMul t0.x; left: loop-setup mov ecx order and setAngA column order (c1 vs c0 first)
 // FLAGS: /O2 /Gy
 // Build one linear and two angular Jacobian vectors for each coordinate axis.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__forceinline float Pad(float a) { float q = a; return q; }
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
     __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
@@ -44,7 +46,7 @@ struct Jac {
             float a = t.x, b = t.y, c = t.z;
             const hkVector4& col0 = acc->rot.c0;
             const hkVector4& col1 = acc->rot.c1;
-            dst.x = a * acc->rot.c0.x + b * acc->rot.c1.x + c * acc->rot.c2.x;
+            dst.x = Pad(a) * Pad(acc->rot.c0.x) + b * Pad(acc->rot.c1.x) + c * acc->rot.c2.x;
             dst.y = a * col0.y + b * col1.y + c * acc->rot.c2.y;
             dst.z = a * col0.z + b * col1.z + c * acc->rot.c2.z;
         }
@@ -54,9 +56,9 @@ struct Jac {
         if (acc->identity) {
             dst.x = t.x; dst.y = t.y; dst.z = t.z;
         } else {
-            dst.x = t.x * acc->rot.c0.x + t.y * acc->rot.c1.x + t.z * acc->rot.c2.x;
-            dst.y = t.x * acc->rot.c0.y + t.y * acc->rot.c1.y + t.z * acc->rot.c2.y;
-            dst.z = t.x * acc->rot.c0.z + t.y * acc->rot.c1.z + t.z * acc->rot.c2.z;
+            dst.x = t.x * J_(acc)->rot.c0.x + t.y * J_(acc)->rot.c1.x + t.z * J_(acc)->rot.c2.x;
+            dst.y = t.x * J_(acc)->rot.c0.y + t.y * acc->rot.c1.y + t.z * acc->rot.c2.y;
+            dst.z = J_(&t)->x * acc->rot.c0.z + t.y * acc->rot.c1.z + J_(&t)->z * acc->rot.c2.z;
         }
         dst.w = 0.0f;
     }
@@ -82,19 +84,27 @@ void Constraint_ComputeFrames(const QueryIn* in, const hkTransform& frameA, cons
         jac->lin = dof;
         hkVector4 dA; dA.setSub4(frameA.position, A->center);
         hkVector4 dB; dB.setSub4(frameB.position, B->center);
+
         {
             hkVector4 t; t.setCross(dA, dof);
+
             jac->setAngA(jac->ang0, A, t);
+
         }
         {
             hkVector4 t; t.setCross(dof, dB);
-            jac->setAngB(jac->ang1, B, t);
+
+            jac->setAngB(J_(jac)->ang1, B, t);
+
         }
         hkVector4 t0; t0.setMul(jac->ang0, jac->ang0);
-        hkVector4 t1; t1.setMul(jac->ang1, jac->ang1);
+        hkVector4 t1; t1.setMul(J_(jac)->ang1, jac->ang1);
+
         t0.setMul(t0, A->invMasses);
         t1.setMul(B->invMasses, t1);
+t0.w = t0.w;
         t0.add(t1);
+
         t0.w = B->invMasses.w + A->invMasses.w;
         float d = t0.x + t0.y + t0.z + t0.w;
         d += 1.1920928955078125e-07f;
@@ -105,6 +115,7 @@ void Constraint_ComputeFrames(const QueryIn* in, const hkTransform& frameA, cons
             float err = e.dot3(dof);
             jac->lin.w = err * f;
         }
+
         jac->lin.x += 1.1920928955078125e-07f;
         *(char*)&jac->lin = 5;
         jac++;

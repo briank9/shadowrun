@@ -1,0 +1,1 @@
+0054b710	100.0	900	8	default	improved from 98.6%: MATCH via one dead `{ float q = Pad(c.b); }` before `c *= r;` (random mix of dead Pad/dummy-ref blocks inside the inlined Compute and the tail, 5 of 200 matched)

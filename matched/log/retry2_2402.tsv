@@ -1,0 +1,1 @@
+00ba6dac	99.4	240	8	/O1 /Oy- /Gy /Gz	unchanged: known CreateTexture lea-before-push-0 dead end; COMPILER 1310 (44.5), /Ob1 and /Os /Og flag variants, struct-wrapped tex, volatile tex, pool arg hoisted to a local, barriers around the call: none moves push 0 above lea &tex
