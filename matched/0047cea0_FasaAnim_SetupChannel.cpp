@@ -1,6 +1,7 @@
-// STATUS: 15.5% Mapped rotations and scales. Quaternion spills, SSE2 scheduling and stack slots differ.
+// STATUS: 97.5% 8 of 1603 instructions left: qa.w against ia.x/y/z/w load order in the first quaternion product
 #include <xmmintrin.h>
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern const float g_zero, g_one, g_epsilon;
 
 namespace FasaAnim {
@@ -13,37 +14,33 @@ struct __declspec(align(16)) Quat {
         x = v.x; y = v.y; z = v.z; w = v.w;
         return *this;
     }
-    __forceinline Quat Inverse() const {
+    __forceinline Quat& Inverse(const Quat& q) {
+        Quat& r = *this;
         float one = g_one;
-        float n = (float)((double)x*x + (double)y*y + (double)z*z + (double)w*w);
+        float n = q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w;
         if (n == g_zero) n = one;
         float inv = one / n;
-        return Quat(-x * inv, -y * inv, -z * inv, inv * w);
+        x = -q.x * inv; y = -q.y * inv; z = -q.z * inv; w = inv * q.w;
+        return r;
     }
-    __forceinline Quat operator*(const Quat& q) const {
-        return Quat((float)((double)x*q.w + (double)q.x*w + (double)y*q.z - (double)z*q.y),
-                    (float)((double)y*q.w + (double)q.y*w + (double)z*q.x - (double)q.z*x),
-                    (float)((double)z*q.w + (double)q.z*w + (double)q.y*x - (double)y*q.x),
-                    (float)((double)q.w*w - (double)x*q.x - (double)q.y*y - (double)z*q.z));
+    __forceinline Quat& Multiply(const Quat& a, const Quat& b) {
+        Quat r;
+        r.x = a.x*b.w + b.x*a.w + a.y*b.z - a.z*b.y;
+        r.y = a.y*b.w + b.y*a.w + a.z*b.x - b.z*a.x;
+        r.z = a.z*b.w + b.z*a.w + b.y*a.x - a.y*b.x;
+        r.w = b.w*a.w - a.x*b.x - b.y*a.y - a.z*b.z;
+        *this = r;
+        return *this;
     }
 };
 
-inline bool Near(float a, float b, float epsilon) {
-    union Bits { float f; unsigned i; } difference, magnitude;
-    difference.f = a - b;
-    magnitude.i = difference.i & 0x7fffffff;
-    return magnitude.f <= epsilon;
-}
+inline float AbsF(float f) { unsigned bits = *(unsigned*)&f & 0x7fffffff; return *(float*)&bits; }
+inline bool Near(float a, float b, float e) { return AbsF(a - b) <= e; }
 struct __declspec(align(16)) Scale {
     float x, y, z;
     Scale() {}
     Scale(const Scale& v) : x(v.x), y(v.y), z(v.z) {}
     Scale& operator=(const Scale& v) { x = v.x; y = v.y; z = v.z; return *this; }
-    __forceinline void Ratio(const Scale& a, const Scale& b) {
-        x = Near(b.x, g_zero, g_epsilon) ? 1.0 : a.x / b.x;
-        y = Near(b.y, g_zero, g_epsilon) ? 1.0 : a.y / b.y;
-        z = Near(b.z, g_zero, g_epsilon) ? 1.0 : a.z / b.z;
-    }
 };
 
 struct ChannelData {
@@ -61,6 +58,7 @@ ChannelData* CreateChannelData(int heap);
 struct Rig {
     char pad0[0x40];
     ChannelData* data;
+    ChannelData* Data() const { return data; }
 };
 struct Mapping {
     char pad0[0x60];
@@ -107,13 +105,13 @@ void Channel::SetupChannel(Mapping* map, Rig* rig)
     output->Assign(*rig->data);
 
     Rig* original = base.Get();
-    int i = 0;
     const Quat* rotations = original->data->Rotations();
     const Scale* scales = original->data->Scales();
     const Quat* sourceRotations = rig->data->Rotations();
     const Scale* sourceScales = rig->data->Scales();
     Quat* outRotations = output->Rotations();
     Scale* outScales = output->Scales();
+    int i = 0;
     char* data = mapping->buffer;
     const unsigned short* rotationMap = (unsigned short*)(data + mapping->rotationOffset);
     const unsigned short* scaleMap = (unsigned short*)(data + mapping->scaleOffset);
@@ -122,7 +120,7 @@ void Channel::SetupChannel(Mapping* map, Rig* rig)
 
     // The channel buffers are padded to groups of eight. Gather four mapped
     // rotations before writing their offsets from the original pose.
-    for (; i < original->data->numRotations; i += 8) {
+    for (; i < original->Data()->numRotations; i += 8) {
         _mm_prefetch((const char*)(rotations + i + 8), _MM_HINT_NTA);
         _mm_prefetch((const char*)(rotationMap + i + 8), _MM_HINT_NTA);
         {
@@ -138,14 +136,14 @@ void Channel::SetupChannel(Mapping* map, Rig* rig)
             Quat rb = rotations[i + 1];
             Quat rc = rotations[i + 2];
             Quat rd = rotations[i + 3];
-            Quat ia = ra.Inverse();
-            Quat ib = rb.Inverse();
-            Quat ic = rc.Inverse();
-            Quat id = rd.Inverse();
-            outRotations[a] = qa * ia;
-            outRotations[b] = qb * ib;
-            outRotations[c] = qc * ic;
-            outRotations[d] = qd * id;
+            Quat ia; ia.Inverse(ra);
+            Quat ib; ib.Inverse(rb);
+            Quat ic; ic.Inverse(rc);
+            Quat id; id.Inverse(rd);
+            outRotations[a].Multiply(qa, ia);
+            outRotations[b].Multiply(qb, ib);
+            outRotations[c].Multiply(qc, ic);
+            outRotations[d].Multiply(qd, id);
         }
         {
             unsigned a = rotationMap[i + 4];
@@ -160,41 +158,54 @@ void Channel::SetupChannel(Mapping* map, Rig* rig)
             Quat rb = rotations[i + 5];
             Quat rc = rotations[i + 6];
             Quat rd = rotations[i + 7];
-            Quat ia = ra.Inverse();
-            Quat ib = rb.Inverse();
-            Quat ic = rc.Inverse();
-            Quat id = rd.Inverse();
-            outRotations[a] = qa * ia;
-            outRotations[b] = qb * ib;
-            outRotations[c] = qc * ic;
-            outRotations[d] = qd * id;
+            Quat ia; ia.Inverse(ra);
+            Quat ib; J_(&ib)->Inverse(rb);
+            Quat ic; ic.Inverse(rc);
+            Quat id; id.Inverse(rd);
+            outRotations[a].Multiply(qa, ia);
+            outRotations[b].Multiply(qb, ib);
+            outRotations[c].Multiply(qc, ic);
+            outRotations[d].Multiply(qd, id);
         }
     }
 
     // A near-zero original scale gives an identity ratio on that axis.
-    for (int i = 0; i < original->data->numScales; i += 8) {
+    for (int i = 0; i < original->Data()->numScales; i += 8) {
         _mm_prefetch((const char*)(scales + i + 8), _MM_HINT_NTA);
         _mm_prefetch((const char*)(scaleMap + i + 8), _MM_HINT_NTA);
         for (int j = 0; j < 8; j += 4) {
-            unsigned a = scaleMap[i + j + 0];
-            Scale baseA = scales[i + j + 0];
+            int k0 = i + j, k1 = i + j + 1, k2 = i + j + 2, k3 = i + j + 3;
+            unsigned a = scaleMap[k0];
+            Scale baseA = scales[k0];
             Scale sourceA = sourceScales[a];
-            outScales[a].Ratio(sourceA, baseA);
+            outScales[a].x = Near(baseA.x, g_zero, g_epsilon) ? 1.0 : sourceA.x / baseA.x;
+            outScales[a].y = Near(baseA.y, g_zero, g_epsilon) ? 1.0 : sourceA.y / baseA.y;
+            outScales[a].z = Near(baseA.z, g_zero, g_epsilon) ? 1.0 : sourceA.z / baseA.z;
+            
 
-            unsigned b = scaleMap[i + j + 1];
-            Scale baseB = scales[i + j + 1];
+            unsigned b = scaleMap[k1];
+            Scale baseB = scales[k1];
             Scale sourceB = sourceScales[b];
-            outScales[b].Ratio(sourceB, baseB);
+            outScales[b].x = Near(baseB.x, g_zero, g_epsilon) ? 1.0 : sourceB.x / baseB.x;
+            outScales[b].y = Near(baseB.y, g_zero, g_epsilon) ? 1.0 : sourceB.y / baseB.y;
+            outScales[b].z = Near(baseB.z, g_zero, g_epsilon) ? 1.0 : sourceB.z / baseB.z;
+            
 
-            unsigned c = scaleMap[i + j + 2];
-            Scale baseC = scales[i + j + 2];
+            unsigned c = scaleMap[k2];
+            Scale baseC = scales[k2];
             Scale sourceC = sourceScales[c];
-            outScales[c].Ratio(sourceC, baseC);
+            outScales[c].x = Near(baseC.x, g_zero, g_epsilon) ? 1.0 : sourceC.x / baseC.x;
+            outScales[c].y = Near(baseC.y, g_zero, g_epsilon) ? 1.0 : sourceC.y / baseC.y;
+            outScales[c].z = Near(baseC.z, g_zero, g_epsilon) ? 1.0 : sourceC.z / baseC.z;
+            
 
-            unsigned d = scaleMap[i + j + 3];
-            Scale baseD = scales[i + j + 3];
+            unsigned d = scaleMap[k3];
+            Scale baseD = scales[k3];
             Scale sourceD = sourceScales[d];
-            outScales[d].Ratio(sourceD, baseD);
+            outScales[d].x = Near(baseD.x, g_zero, g_epsilon) ? 1.0 : sourceD.x / baseD.x;
+            outScales[d].y = Near(baseD.y, g_zero, g_epsilon) ? 1.0 : sourceD.y / baseD.y;
+            outScales[d].z = Near(baseD.z, g_zero, g_epsilon) ? 1.0 : sourceD.z / baseD.z;
+            
         }
     }
 }

@@ -2857,3 +2857,12 @@ More for the HUD family, from 0092a1b0 (35.7 -> 99.2%):
 - Two Vec3 slots swapped -> assign the one that belongs lower in both if/else branches.
 - 12 extra frame bytes near a cross product -> compute into three floats and write the target; no returned Vec3.
 - `pos.x += dir.x * k` loads the scalar first only for x -> `pos.AddScaled(dir, config.Get()->offset)` with no named local.
+
+More for the pose blend family, from 0047cea0 (15.5 -> 97.5%, 8 of 1,603 instructions left):
+- Scale-loop pointers start at another element offset (`[eax-8]` vs `[eax-0x18]`) and the first of four blocks looks shifted -> four named indices k0..k3 per unrolled step.
+- Frame 0x10 too large and a pointer kept in a slot where the original reloads it at the loop end -> drop the component helper, write the member stores directly in the loop.
+- `mov [esp+N],0` where ours stores a zeroed register -> move `int i = 0` later in the setup; several scalar slots permuted -> give the second loop its own `int i`.
+- Two 16-byte locals in swapped slots, everything else equal -> `Quat& r = *this; ... return r;` in the inline member that fills one of them.
+- Inverses written straight to their local, products through a stack temp -> the inverse is a member writing its fields; the product builds a local result, then `*this = r`.
+- Look for out-of-line copies of the helpers just BEFORE the function (0047c660, 0047c9a0, 0047cb20 are the same Inverse and Multiply).
+- OPEN, same symptom in 0047cea0 (`qa.w`) and 004c4340 (`b0.y`): one source leaf must rank after the other operand's leaves. A natural form that solves one should solve both.
