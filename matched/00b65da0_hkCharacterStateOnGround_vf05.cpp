@@ -1,6 +1,7 @@
-// STATUS: 99.3% x87 load order differs for the lateral speed and first cross product.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
 #include <math.h>
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -103,7 +104,7 @@ void hkCharacterStateOnGround::vf05(hkCharacterContext& context, const hkCharact
     if (!input.m_isSupported) {
         if (m_killVelocityOnLaunch) {
             float speed = input.m_velocity.dot3(input.m_up);
-            output.m_velocity.subMul4(speed, input.m_up);
+            output.m_velocity.subMul4(J_(speed), input.m_up);
         }
         context.setState(HK_CHARACTER_IN_AIR, input, output);
         return;
@@ -115,15 +116,14 @@ void hkCharacterStateOnGround::vf05(hkCharacterContext& context, const hkCharact
     mi.m_up = input.m_up;
     mi.m_surfaceNormal = input.m_surfaceNormal;
     mi.m_currentVelocity = input.m_velocity;
-    // The x87 code reads walk speed separately for each component.
-    mi.m_desiredVelocity.set(input.m_inputUD * static_cast<const volatile float&>(m_walkSpeed),
-                             input.m_inputLR * m_walkSpeed, 0.0f, 0.0f);
+    // J_ joins below only steer the x87 operand-load tie-break (no code).
+    mi.m_desiredVelocity.set(input.m_inputUD * m_walkSpeed, input.m_inputLR * J_(this)->m_walkSpeed, 0.0f, 0.0f);
     mi.m_maxVelocityDelta = 100.0f;
     mi.m_surfaceVelocity = input.m_surfaceVelocity;
     hkCharacterMovementUtil::calculateMovement(mi, output.m_velocity);
 
     if (m_limitVerticalVelocity) {
-        float limit = input.m_characterGravity.dot3(input.m_up) * input.m_stepInfo.m_deltaTime;
+        float limit = input.m_characterGravity.dot3(J_(&input)->m_up) * input.m_stepInfo.m_deltaTime;
         float change = output.m_velocity.dot3(input.m_up) - input.m_velocity.dot3(input.m_up);
         if (input.m_up.dot3(output.m_velocity) < 0.0f && change < limit)
             output.m_velocity.addMul4(limit - change, input.m_up);
@@ -137,7 +137,7 @@ void hkCharacterStateOnGround::vf05(hkCharacterContext& context, const hkCharact
             float length = v.normalizeWithLength3();
             float scale = length / input.m_surfaceNormal.dot3(input.m_up);
             hkVector4 side;
-            side.setCross(input.m_surfaceNormal, v);
+            side.setCross(input.m_surfaceNormal, *J_(&v));
             v.setCross(side, input.m_up);
             v.mul4(scale);
         }

@@ -1,0 +1,1 @@
+0065b1b0	99.2	1500	10	default	unchanged: case-3 restoring fldcw still before the fmt push; ~50 new variants (fp:fast/fenv/except pragmas, member/varargs Log, inline Log wrappers, int64/double conversions, implicit/C casts, struct pct, flag sweep /arch:SSE /Ox /Ob1 /Oi- /EHa) + knobs 116 variants, no gain

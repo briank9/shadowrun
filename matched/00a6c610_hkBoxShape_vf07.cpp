@@ -1,4 +1,4 @@
-// STATUS: 98.3% Stack slots differ for the low mask, sign, distance spills and timer stamps.
+// STATUS: 99.4% Only the timer stamp slots differ (first stamp should share exit's slot, exit stamps the side slot).
 // FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
@@ -142,9 +142,9 @@ hkBool hkBoxShape::castRay(const RayInput& ray, RayOutput& out) const {
                 }
             }
         }
-        sign = g_negX.data[0];
         both = fromLo | toLo;
         from = fromLo;
+        sign = g_negX.data[0];
     } while (--side >= 0);
 
     out.normal = box.hi;

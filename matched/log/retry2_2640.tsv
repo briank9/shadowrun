@@ -1,0 +1,1 @@
+00a6c610	99.4	742	38	/O2 /Gy /GS-	improved from 98.3%: moving sign = g_negX after the from/both updates at the loop end swapped the fromLo/sign spill slots; only the timer stamp slots remain (first stamp wants exit slot 0x1c, exit stamps the side slot 0x28)
