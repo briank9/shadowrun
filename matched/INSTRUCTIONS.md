@@ -3366,3 +3366,10 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - `mov eax,[esi]; mov edx,[eax+N]; lea ecx; push ecx`, ours edx/eax -> inline setter for the member store before the previous call (00559370).
 - Inlined 4x3 * 4x4 product stuck at 12 or 13 of 16 elements -> vary the accessor per TERM, not per element (96.7 -> 99.5%); p16.py, p20.py, evo20.py in matched/scratch/hard_lights/. Check indexes first: the old source read outside the matrix.
 - OPEN: 00559370, operands of `a[0][1] * b[1][2]` swapped (3 instructions). Untried relatives: 005530a0, 005535c0, 0056e4c0.
+
+## LESSONS: TRACK SAMPLE AND MINION SUMMON (Dec 22; 007fa350 85.3 -> 100%, 0087aba0 75.3 -> 100%)
+- Products wrong whatever their own accessors are -> change how the matrix was WRITTEN before them: `m[r][c] =` through `operator[]` against `m[r].x =` (007fa350). Use natural x, y, z terms first.
+- Two products in if/else -> fix the first, search the second's accessors, then the first's again with the second fixed. sim.py and lib2.py in matched/scratch/hard_trans2/ turn the xmm code into strings like `14*m9c+10*m90+18*m18`, which separates term order from mulsd roles.
+- Holes of 4 and 12 bytes in an `and esp,-16` frame, handle copies at 8-aligned slots -> `__declspec(align(8))` on the volatile handle copy, and remove a wrong `align(16)` elsewhere (0087aba0, all slots at once).
+- `mov eax,[obj+N]; cmp eax,[g]; jne; mov ecx,[obj+N+4]; cmp ecx,[g+4]`, ours loads the global first -> compare as one `__int64`; an earlier lesson says the reverse, test both.
+- xmm0/xmm1 swapped through a whole block after a branch chain -> swap the two statements in the last branch. `pos + r` role wrong only in x -> name the rotated vector and add per component.

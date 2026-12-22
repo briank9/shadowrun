@@ -1,4 +1,5 @@
-// STATUS: 85.3% Track transform update. Column-0 Multiply term order (1,0,2) eliminates 0x392-0x3a8 mismatch; remaining SSE2 order diffs at 0x3e8+.
+// STATUS: MATCH
+// DOES: [Animation] Moves an object along an animation track: samples position and rotation, combines them with the parent or base transform and applies the result.
 extern const float g_two;
 struct Vec3 {
     union { struct { float x, y, z; }; float data[3]; };
@@ -9,7 +10,7 @@ struct Vec3 {
 struct Quat { float x, y, z, w; };
 struct Matrix {
     Vec3 m[4];
-    __forceinline float operator()(int i, int j) const { return m[i][j]; }
+    __forceinline const float& At(int i, int j) const { return m[i][j]; }
     __forceinline void Set(const Quat& q, const Vec3& pos) {
         float two = g_two;
         float xy = q.x * q.y;
@@ -22,32 +23,47 @@ struct Matrix {
         float xx = q.x * q.x;
         float yy = q.y * q.y;
         float zz = q.z * q.z;
-        m[0].x = xx + ww - yy - zz;
-        m[1].x = (xy - wz) * two;
-        m[2].x = (wy + zx) * two;
-        m[0].y = (wz + xy) * two;
-        m[1].y = ww - xx + yy - zz;
-        m[2].y = (yz - wx) * two;
-        m[0].z = (zx - wy) * two;
-        m[1].z = (wx + yz) * two;
-        m[2].z = ww - xx - yy + zz;
+        m[0][0] = xx + ww - yy - zz;
+        m[1][0] = (xy - wz) * two;
+        m[2][0] = (wy + zx) * two;
+        m[0][1] = (wz + xy) * two;
+        m[1][1] = ww - xx + yy - zz;
+        m[2][1] = (yz - wx) * two;
+        m[0][2] = (zx - wy) * two;
+        m[1][2] = (wx + yz) * two;
+        m[2][2] = ww - xx - yy + zz;
         m[3] = pos;
     }
 };
 
-__forceinline void Multiply(Matrix& product, const Matrix& left, const Matrix& right) {
-    product.m[0][0] = left.m[0].y * right(1, 0) + left.m[0].x * right(0, 0) + left.m[0].z * right(2, 0);
-    product.m[1][0] = left.m[1].y * right(1, 0) + left.m[1].x * right(0, 0) + left.m[1].z * right(2, 0);
-    product.m[2][0] = left.m[2].y * right(1, 0) + left.m[2].x * right(0, 0) + left.m[2].z * right(2, 0);
-    product.m[3][0] = left.m[3].y * right(1, 0) + left.m[3].x * right(0, 0) + left.m[3].z * right(2, 0) + right.m[3][0];
-    product.m[0][1] = left.m[0].y * right(1, 1) + left.m[0].x * right(0, 1) + left.m[0].z * right(2, 1);
-    product.m[1][1] = left.m[1].y * right(1, 1) + left.m[1].x * right(0, 1) + left.m[1].z * right(2, 1);
-    product.m[2][1] = left.m[2].y * right(1, 1) + left.m[2].x * right(0, 1) + left.m[2].z * right(2, 1);
-    product.m[3][1] = left.m[3].y * right(1, 1) + left.m[3].x * right(0, 1) + left.m[3].z * right(2, 1) + right.m[3][1];
-    product.m[0][2] = left.m[0].y * right(1, 2) + left.m[0].x * right(0, 2) + left.m[0].z * right(2, 2);
-    product.m[1][2] = left.m[1].y * right(1, 2) + left.m[1].x * right(0, 2) + left.m[1].z * right(2, 2);
-    product.m[2][2] = left.m[2].y * right(1, 2) + left.m[2].x * right(0, 2) + left.m[2].z * right(2, 2);
-    product.m[3][2] = left.m[3].y * right(1, 2) + left.m[3].x * right(0, 2) + left.m[3].z * right(2, 2) + right.m[3][2];
+__forceinline void MultiplyByNode(Matrix& out, const Matrix& a, const Matrix& b) {
+    out.m[0][0] = a.m[0][0] * b.At(0, 0) + a.m[0][1] * b.At(1, 0) + a.m[0][2] * b.At(2, 0);
+    out.m[1][0] = a.m[1][0] * b.At(0, 0) + a.m[1][1] * b.At(1, 0) + a.m[1][2] * b.At(2, 0);
+    out.m[2][0] = a.m[2][0] * b.At(0, 0) + a.m[2][1] * b.At(1, 0) + a.m[2][2] * b.At(2, 0);
+    out.m[3][0] = a.m[3][0] * b.At(0, 0) + a.m[3][1] * b.At(1, 0) + a.m[3][2] * b.At(2, 0) + b.At(3, 0);
+    out.m[0][1] = a.m[0][0] * b.At(0, 1) + a.m[0][1] * b.At(1, 1) + a.m[0][2] * b.At(2, 1);
+    out.m[1][1] = a.m[1][0] * b.At(0, 1) + a.m[1][1] * b.At(1, 1) + a.m[1][2] * b.At(2, 1);
+    out.m[2][1] = a.m[2][0] * b.At(0, 1) + a.m[2][1] * b.At(1, 1) + a.m[2][2] * b.At(2, 1);
+    out.m[3][1] = a.m[3][0] * b.At(0, 1) + a.m[3][1] * b.At(1, 1) + a.m[3][2] * b.At(2, 1) + b.At(3, 1);
+    out.m[0][2] = a.m[0][0] * b.At(0, 2) + a.m[0][1] * b.At(1, 2) + a.m[0][2] * b.At(2, 2);
+    out.m[1][2] = a.m[1][0] * b.At(0, 2) + a.m[1][1] * b.At(1, 2) + a.m[1][2] * b.At(2, 2);
+    out.m[2][2] = a.m[2][0] * b.At(0, 2) + a.m[2][1] * b.At(1, 2) + a.m[2][2] * b.At(2, 2);
+    out.m[3][2] = a.m[3][0] * b.At(0, 2) + a.m[3][1] * b.At(1, 2) + a.m[3][2] * b.At(2, 2) + b.At(3, 2);
+}
+
+__forceinline void Multiply(Matrix& out, const Matrix& a, const Matrix& b) {
+    out.m[0][0] = a.m[0][0] * b.m[0].x + a.m[0][1] * b.m[1].x + a.m[0][2] * b.m[2].x;
+    out.m[1][0] = a.m[1][0] * b.m[0].x + a.m[1][1] * b.m[1].x + a.m[1][2] * b.m[2].x;
+    out.m[2][0] = a.m[2][0] * b.m[0].x + a.m[2][1] * b.m[1].x + a.m[2][2] * b.m[2].x;
+    out.m[3][0] = a.m[3][0] * b.m[0].x + a.m[3][1] * b.m[1].x + a.m[3][2] * b.m[2].x + b.m[3].x;
+    out.m[0][1] = a.m[0][0] * b.m[0].y + a.m[0][1] * b.m[1].y + a.m[0][2] * b.m[2].y;
+    out.m[1][1] = a.m[1][0] * b.m[0].y + a.m[1][1] * b.m[1].y + a.m[1][2] * b.m[2].y;
+    out.m[2][1] = a.m[2][0] * b.m[0].y + a.m[2][1] * b.m[1].y + a.m[2][2] * b.m[2].y;
+    out.m[3][1] = a.m[3][0] * b.m[0].y + a.m[3][1] * b.m[1].y + a.m[3][2] * b.m[2].y + b.m[3].y;
+    out.m[0][2] = a.m[0][0] * b.m[0].z + a.m[0][1] * b.m[1].z + a.m[0][2] * b.m[2].z;
+    out.m[1][2] = a.m[1][0] * b.m[0].z + a.m[1][1] * b.m[1].z + a.m[1][2] * b.m[2].z;
+    out.m[2][2] = a.m[2][0] * b.m[0].z + a.m[2][1] * b.m[1].z + a.m[2][2] * b.m[2].z;
+    out.m[3][2] = a.m[3][0] * b.m[0].z + a.m[3][1] * b.m[1].z + a.m[3][2] * b.m[2].z + b.m[3].z;
 }
 
 struct Track {
@@ -100,7 +116,7 @@ void srEvent::vf5C(float dt) {
         __declspec(align(16)) Matrix local, result;
         local.Set(rotation, position);
         if (Test(8))
-            Multiply(result, local, node.Get()->MatrixRef());
+            MultiplyByNode(result, local, node.Get()->MatrixRef());
         else
             Multiply(result, local, base);
         SetTransform(result);

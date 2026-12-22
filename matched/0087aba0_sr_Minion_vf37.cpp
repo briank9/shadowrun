@@ -1,4 +1,5 @@
-// STATUS: 75.3% - unneeded volatile removed; Stack slot choices and transform SSE scheduling differ, both 2399 bytes
+// STATUS: MATCH
+// DOES: [AI] Summons a minion: finds the nearest valid target in range, tries spawn spots on the navigation map, then gives it a team, a unique name and its first order.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_heap;
@@ -20,7 +21,7 @@ extern HandleEntry g_HandleTable[];
 __forceinline Obj* Resolve(const unsigned& h) {
   HandleEntry* q = &g_HandleTable[h & 0xffff];
   Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
+  __declspec(align(8)) volatile HandleEntry e;
   e.obj = o; unsigned hh = h; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
@@ -37,20 +38,27 @@ struct Vec3 {
     Vec3& operator=(const Vec3& v) { x=v.x; y=v.y; z=v.z; return *this; }
     Vec3 operator-(const Vec3& v) const { return Vec3(x-v.x,y-v.y,z-v.z); }
     void operator+=(const Vec3& v) { x+=v.x; y+=v.y; z+=v.z; }
+    __forceinline const float& operator[](int i) const { return (&x)[i]; }
+    __forceinline float X() const { return x; }
+    __forceinline float Y() const { return y; }
+    __forceinline float Z() const { return z; }
     float LengthSq() const { return x*x+y*y+z*z; }
     __declspec(noalias) Vec3(const Frame&);                                     // 005cd520
 };
 struct Frame {
-    Vec3 x, y, z, pos;
-    Vec3 Rotate(const Vec3& v) const {
-        return Vec3(x.x*v.x + y.x*v.y + z.x*v.z,
-                    x.y*v.x + y.y*v.y + z.y*v.z,
-                    x.z*v.x + y.z*v.y + z.z*v.z);
+    Vec3 m[3];
+    Vec3 pos;
+    __forceinline Vec3 Rotate(Vec3 v) const {
+        Vec3 r;
+        r.x = m[0][0] * v.X() + m[1][0] * v.Y() + m[2][0] * v.Z();
+        r.y = m[0][1] * v.X() + m[1][1] * v.Y() + m[2][1] * v.Z();
+        r.z = m[0][2] * v.X() + m[1][2] * v.Y() + m[2][2] * v.Z();
+        return r;
     }
 };
 struct Id {
-    int a, b;
-    bool operator==(const Id& v) const { return a == v.a && b == v.b; }
+    union { struct { int a, b; }; __int64 value; };
+    bool operator==(const Id& v) const { return value == v.value; }
 };
 extern Id g_nullId;                                         // 01277b08
 struct Definition {
@@ -175,10 +183,13 @@ void Minion::vf37(const Vec3& target, int, int, int)
     if (!found && def->fallback == g_nullId)
         return;
 
-    __declspec(align(16)) Vec3 spawn(frame.pos);
+    Vec3 spawn(frame.pos);
     spawn.y -= actor->vt->Height(actor);
-    spawn += frame.Rotate(def->offset);
-    if (GetNav() && GetNav()->active) {
+    Vec3 local(def->offset);
+    Vec3 turned = frame.Rotate(local);
+    spawn.x += turned.x; spawn.y += turned.y; spawn.z += turned[2];
+    Nav* nav = GetNav();
+    if (nav && nav->active) {
         int i = 0;
         do {
             Cell cell;
@@ -193,9 +204,10 @@ void Minion::vf37(const Vec3& target, int, int, int)
             ++i;
             if (i == 1) offset.x *= -1.0f;
             else if (i == 2) offset.z *= -1.0f;
-            else if (i == 3) { offset.z *= -1.0f; offset.x *= -1.0f; }
+            else if (i == 3) { offset.x *= -1.0f; offset.z *= -1.0f; }
             spawn = frame.pos;
-            spawn += frame.Rotate(offset);
+            Vec3 turned = frame.Rotate(offset);
+            spawn.x += turned.x; spawn.y += turned.y; spawn.z += turned.z;
         } while (i < 3);
     }
     Team team(0xff);
