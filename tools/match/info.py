@@ -34,12 +34,12 @@ def disasm_exe(va, size):
     return clean(r.stdout)
 
 def disasm_obj(obj, sym):
-    # the whole object, then our function's part: --disassemble-symbols stops at the first $L label of a switch
+    # the whole object, then our function's part: --disassemble-symbols stops at the first $L label of a switch or $name$N label of a goto
     r = subprocess.run(['objdump', '-d', '-r', '--no-show-raw-insn', '-M', 'intel', obj], capture_output=True, text=True)
     keep, on = [], False
     for l in r.stdout.splitlines():
         m = re.match(r'^[0-9a-f]+ <(.*)>:', l)
-        if m: on = m.group(1) == sym or (on and m.group(1).startswith('$L'))
+        if m: on = m.group(1) == sym or (on and m.group(1).startswith('$'))
         elif l.startswith('Disassembly'): on = False
         if on: keep.append(l)
     return clean('\n'.join(keep))
