@@ -28,7 +28,7 @@ public:
     return (pointer)p;
   }
   pointer allocate(size_type n, const void*) { return allocate(n); }
-  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e18b8); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
   void construct(pointer p, const T& v) { new ((void*)p) T(v); }
   void destroy(pointer p) { p->~T(); }
   size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
