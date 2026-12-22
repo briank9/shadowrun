@@ -1,0 +1,1 @@
+00647e70	100.0	2400	51	default	improved from 88.2%: MATCH; static g_statusLogC, TextValue polymorphic with Index as first base, non-volatile text plus one VOL_(state)=5, B-log load split (li->Id::Generate(); logger = g_statusLogB; li->text[0] = 0;), no barrier, J_(this)->state in the first test, knobs joins/pin; constcheck OK

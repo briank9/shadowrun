@@ -1,6 +1,5 @@
-// STATUS: 23.3%
-// FUNCTION: 0x00bd6cc0
-// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkMemoryTlsIndex;
@@ -13,19 +12,35 @@ struct hkThreadMemory {
     void* allocateChunk(int nbytes, int type);
 };
 
-__declspec(align(16)) struct hkVector4 {
+struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline hkVector4(const hkVector4& v) { *this = v; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
 };
 
 struct hkRotation {
     hkVector4 m_col0;
     hkVector4 m_col1;
     hkVector4 m_col2;
+    __forceinline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+    __forceinline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
 };
 
 struct hkTransform {
     hkRotation m_rotation;
     hkVector4 m_translation;
+
+    __forceinline hkTransform(const hkTransform& t) {
+        const hkVector4 r0 = t.m_rotation.getColumn(0);
+        const hkVector4 r1 = t.m_rotation.getColumn(1);
+        const hkVector4 r2 = t.m_rotation.getColumn(2);
+        const hkVector4 r3 = t.m_rotation.getColumn(3);
+        m_rotation.getColumn(0) = r0;
+        m_rotation.getColumn(1) = r1;
+        m_rotation.getColumn(2) = r2;
+        m_rotation.getColumn(3) = r3;
+    }
 
     void* operator new(unsigned int) {
         hkThreadMemory* mem = (hkThreadMemory*)TlsGetValue(g_hkMemoryTlsIndex);
@@ -37,34 +52,16 @@ struct hkTransform {
         }
         return mem->allocateChunkSlow(5);
     }
-
-    __forceinline hkTransform(const hkTransform& o) {
-        hkVector4 c0 = o.m_rotation.m_col0;
-        hkVector4 c1 = o.m_rotation.m_col1;
-        hkVector4 c2 = o.m_rotation.m_col2;
-        hkVector4 tr = o.m_translation;
-        m_rotation.m_col0.x = c0.x;
-        m_rotation.m_col0.y = c0.y;
-        m_rotation.m_col0.z = c0.z;
-        m_rotation.m_col0.w = c0.w;
-        m_rotation.m_col1.x = c1.x;
-        m_rotation.m_col1.y = c1.y;
-        m_rotation.m_col1.z = c1.z;
-        m_rotation.m_col1.w = c1.w;
-        m_rotation.m_col2.x = c2.x;
-        m_rotation.m_col2.y = c2.y;
-        m_rotation.m_col2.z = c2.z;
-        m_rotation.m_col2.w = c2.w;
-        m_translation.x = tr.x;
-        m_translation.y = tr.y;
-        m_translation.z = tr.z;
-        m_translation.w = tr.w;
-    }
 };
 
 struct hkShape;
 
-struct hkPhantom {
+struct hkSimplePropertyValue {
+    unsigned __int64 m_data;
+    hkSimplePropertyValue(void* p) : m_data((unsigned long)p) {}
+};
+
+struct hkSimpleShapePhantom {
     char pad00[0x140];
     void* operator new(unsigned int) {
         hkThreadMemory* mem = (hkThreadMemory*)TlsGetValue(g_hkMemoryTlsIndex);
@@ -73,40 +70,49 @@ struct hkPhantom {
         return p;
     }
     void operator delete(void*);
-    hkPhantom(const hkShape* shape, const hkTransform* t, unsigned int info);
-    void registerListener(int type, void* listener, int arg);
+    hkSimpleShapePhantom(const hkShape* shape, const hkTransform& t, unsigned int info);
+    void addProperty(unsigned int key, hkSimplePropertyValue value);
 };
 
-struct hkBaseCollector {
-    virtual ~hkBaseCollector();
+struct __declspec(novtable) hkCdBodyPairCollector {
+    hkCdBodyPairCollector() { reset(); }
+    virtual ~hkCdBodyPairCollector() {}
+    virtual void addCdBodyPair() = 0;
+    virtual void reset() { m_earlyOut = false; }
+    bool m_earlyOut;
 };
 
-struct hkCollectorBase2 {
-    virtual void vf01() = 0;
+struct hkRootCdBodyPair { void* a; void* b; int c; int d; };
+
+struct hkInplaceArray16 {
+    hkRootCdBodyPair* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    hkRootCdBodyPair m_storage[16];
+    hkInplaceArray16() { m_size = 0; m_data = m_storage; m_capacityAndFlags = 16 | 0x80000000; }
+    void clear() { m_size = 0; }
 };
 
-struct hkAllCdBodyPairCollector : hkBaseCollector, hkCollectorBase2 {
-    bool m_earlyOut;                // 0x08
-    char pad09[3];
-    void* m_hitsData;               // 0x0c
-    int m_hitsSize;                 // 0x10
-    unsigned int m_hitsCap;         // 0x14
-    char m_storage[0x100];          // 0x18
-    hkPhantom* m_phantom;           // 0x118
-    hkTransform* m_transform;       // 0x11c
-
-    hkAllCdBodyPairCollector(unsigned short a, unsigned short b, const hkTransform* t, const hkShape* shape);
-    virtual void vf01();
+struct hkAllCdBodyPairCollector : hkCdBodyPairCollector {
+    hkAllCdBodyPairCollector() { reset(); }
+    virtual ~hkAllCdBodyPairCollector();
+    virtual void addCdBodyPair();
+    virtual void reset() { m_hits.clear(); hkCdBodyPairCollector::reset(); }
+    hkInplaceArray16 m_hits;
 };
 
-hkAllCdBodyPairCollector::hkAllCdBodyPairCollector(unsigned short a, unsigned short b, const hkTransform* t, const hkShape* shape)
-    : m_hitsData(m_storage)
-    , m_hitsCap(0x80000010)
-    , m_hitsSize(0)
-    , m_earlyOut(false)
+struct ShapeCaster {
+    virtual ~ShapeCaster();
+    hkAllCdBodyPairCollector m_collector;  // 0x04
+    hkSimpleShapePhantom* m_phantom;       // 0x118
+    hkTransform* m_transform;              // 0x11c
+    ShapeCaster(unsigned short a, unsigned short b, const hkTransform* t, const hkShape* shape);
+};
+
+// FUNCTION: 00bd6cc0
+ShapeCaster::ShapeCaster(unsigned short a, unsigned short b, const hkTransform* t, const hkShape* shape)
 {
     m_transform = new hkTransform(*t);
-    unsigned int info = ((unsigned int)b << 16) | (unsigned int)a;
-    m_phantom = new hkPhantom(shape, m_transform, info);
-    m_phantom->registerListener(4, this, 0);
+    m_phantom = new hkSimpleShapePhantom(shape, *m_transform, ((unsigned int)b << 16) | a);
+    m_phantom->addProperty(4, hkSimplePropertyValue(this));
 }
