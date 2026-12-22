@@ -1,12 +1,16 @@
-// STATUS: 68.0% real size 2830 (TSV 167 too short); structure/frame/calls match, ~236 of 690 rows differ only by commutative operand/load order in the inlined rect tests (scale.y loaded early, tl.y add order); 14 bytes longer from disp32 vs disp8 loads
+// STATUS: MATCH
+// The rect test and the offset add exist in several equivalent __forceinline forms below. They compute the same thing and
+// differ only in operand order; which site uses which form was found by search, so the original's own split is not known.
 struct Vec2 {
     float x, y;
     Vec2() {}
+    float X() const { return x; } float Y() const { return y; }
     Vec2(float a, float b) : x(a), y(b) {}
     Vec2(const Vec2& o) : x(o.x), y(o.y) {}
     Vec2& operator=(const Vec2& o) { x = o.x; y = o.y; return *this; }
     Vec2 operator*(const Vec2& o) const { return Vec2(x * o.x, y * o.y); }
-    Vec2 operator+(const Vec2& o) const { return Vec2(x + o.x, y + o.y); }
+    friend Vec2 operator+(const Vec2& p, const Vec2& o) { return Vec2(p.x + o.x, p.y + o.y); }
+    Vec2 Scaled(float a, float b) const { return Vec2(x * a, y * b); }
     Vec2& operator+=(const Vec2& o) { x += o.x; y += o.y; return *this; }
 };
 
@@ -71,20 +75,74 @@ struct Trigger {
     char padz[0x8d8 - 0x6c0 - sizeof(Region)];
     Region reg1;    // 0x8d8
 
-    bool Inside(const Rect& r, const Vec2& pos, const float& x, const float& y);
+    __forceinline bool InsideScaled(const Rect& r, const Vec2& pos, const float& x, const float& y)
+    {
+        Vec2 tl = r.pos.Scaled(scale.x, scale.y) + pos;
+        if (x >= tl.x && y >= tl.y) {
+            Vec2 br = r.size * scale + tl;
+            if (x <= br.x && y <= br.y)
+                return true;
+        }
+        return false;
+    }
+    __forceinline bool InsideScaledXY(const Rect& r, const Vec2& pos, const float& x, const float& y)
+    {
+        Vec2 tl = r.pos.Scaled(scale.X(), scale.Y()) + pos;
+        if (x >= tl.x && y >= tl.y) {
+            Vec2 br = r.size * scale + tl;
+            if (x <= br.x && y <= br.y)
+                return true;
+        }
+        return false;
+    }
+    __forceinline bool Inside(const Rect& r, const Vec2& pos, const float& x, const float& y)
+    {
+        Vec2 tl = scale * r.pos + pos;
+        if (x >= tl.x && y >= tl.y) {
+            Vec2 br = r.size * scale + tl;
+            if (x <= br.x && y <= br.y)
+                return true;
+        }
+        return false;
+    }
+    __forceinline bool InsideSizeRef(const Rect& r, const Vec2& pos, const float& x, const float& y)
+    {
+        Vec2 tl = scale * r.pos + pos;
+        if (x >= tl.x && y >= tl.y) {
+            const Vec2& size = r.size;
+            Vec2 br = scale * size + tl;
+            if (x <= br.x && y <= br.y)
+                return true;
+        }
+        return false;
+    }
+    __forceinline bool InsideScaledSizeRef(const Rect& r, const Vec2& pos, const float& x, const float& y)
+    {
+        Vec2 tl = r.pos.Scaled(scale.x, scale.y) + pos;
+        if (x >= tl.x && y >= tl.y) {
+            const Vec2& size = r.size;
+            Vec2 br = scale * size + tl;
+            if (x <= br.x && y <= br.y)
+                return true;
+        }
+        return false;
+    }
+    __forceinline bool InsideScaleRef(const Rect& r, const Vec2& pos, const float& x, const float& y)
+    {
+        const Vec2& s = scale;
+        Vec2 tl = s * r.pos + pos;
+        if (x >= tl.x && y >= tl.y) {
+            Vec2 br = r.size * scale + tl;
+            if (x <= br.x && y <= br.y)
+                return true;
+        }
+        return false;
+    }
+    __forceinline void AddOffset(Vec2& out) { out.x += offset.x; out.y += offset.y; }
+    __forceinline void AddOffsetRef(Vec2& out, const Vec2& offset) { const Vec2& o = offset; out.x += o.x; out.y += o.y; }
+    __forceinline void AddTo(Vec2& out, const Vec2& offset) { out += offset; }
     bool CheckRegionHit(float px, float py, bool fire);
 };
-
-__forceinline bool Trigger::Inside(const Rect& r, const Vec2& pos, const float& x, const float& y)
-{
-    Vec2 tl = scale * r.pos + pos;
-    if (x >= tl.x && y >= tl.y) {
-        Vec2 br = r.size * scale + tl;
-        if (x <= br.x && y <= br.y)
-            return true;
-    }
-    return false;
-}
 
 // FUNCTION: 00921a50 ?CheckRegionHit@Trigger@@QAE_NMM_N@Z
 bool Trigger::CheckRegionHit(float px, float py, bool fire)
@@ -106,24 +164,24 @@ bool Trigger::CheckRegionHit(float px, float py, bool fire)
     switch (mode) {
     case 4:
         owner->GetPos(&reg4, reg4.a, reg4.b, &pos);
-        pos += offset;
-        if (Inside(reg4.r0, pos, x, y)) {
+        AddTo(pos, offset);
+        if (InsideScaledXY(reg4.r0, pos, x, y)) {
             hitA = true;
             if (f) { Fire(0x52, px, py, 1); return true; }
         }
-        if (Inside(reg4.r1, pos, x, y)) {
+        if (InsideSizeRef(reg4.r1, pos, x, y)) {
             hitB = true;
             if (f) { Fire(0x1d, px, py, 1); return true; }
         }
-        if (Inside(reg4.r2, pos, x, y)) {
+        if (InsideScaleRef(reg4.r2, pos, x, y)) {
             hitC = true;
             if (f) { Fire(0x53, px, py, 1); return true; }
         }
         break;
     case 1:
         owner->GetPos(&reg1, reg1.a, reg1.b, &pos);
-        pos += offset;
-        if (Inside(reg1.r0, pos, x, y)) {
+        AddOffsetRef(pos, offset);
+        if (InsideScaledXY(reg1.r0, pos, x, y)) {
             hitA = true;
             if (f) { Fire(0x52, px, py, 1); return true; }
         }
@@ -134,8 +192,8 @@ bool Trigger::CheckRegionHit(float px, float py, bool fire)
         break;
     case 2:
         owner->GetPos(&reg2, reg2.a, reg2.b, &pos);
-        pos += offset;
-        if (Inside(reg2.r0, pos, x, y)) {
+        AddOffset(pos);
+        if (InsideScaled(reg2.r0, pos, x, y)) {
             hitA = true;
             if (f) { Fire(0x52, px, py, 1); return true; }
         }
@@ -146,8 +204,8 @@ bool Trigger::CheckRegionHit(float px, float py, bool fire)
         break;
     case 3:
         owner->GetPos(&reg3, reg3.a, reg3.b, &pos);
-        pos += offset;
-        if (Inside(reg3.r0, pos, x, y)) {
+        AddTo(pos, offset);
+        if (InsideScaledSizeRef(reg3.r0, pos, x, y)) {
             hitA = true;
             if (f) { Fire(0x52, px, py, 1); return true; }
         }

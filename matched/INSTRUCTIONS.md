@@ -2924,3 +2924,9 @@ More on control flow and visible bodies, from 0085f1e0 (72.6 -> 100%):
 - `mov [local],eax` AFTER `mov edx,[obj]` (vtable load), ours stores first -> the function that filled that local had a visible body: add the real body, `__declspec(noinline)` if cl would inline it.
 - A tiny move in `noalias_sweep.py --singles` counts (72.2 -> 72.5% was the whole last block), even when "all" is much worse.
 - A `volatile` cast that forces a reload can stand for a missing callee body: retest without it once the body is in.
+
+## LESSONS: ONLY OPERAND SWAPS LEFT (Dec 22; 00921a50 68.0 -> 100%, inlined rect tests)
+- `movss xmm4,[scale.y]` hoisted early, y product r-first while the x product is scale-first -> `v.Scaled(s.x, s.y)` with floats by value, not `operator*` (68 -> 96.8%).
+- Swaps that ignore operand order in the source -> member against free `operator+`, then open-coded against operator `+=`.
+- Swapped only in SOME copies of a block -> an inline helper with the added vector as `const Vec2&`; one leftover product at one site -> bind that operand to a named `const Vec2&` at that site only.
+- The same helper inlined at N sites -> give each site its own choice from a menu of equivalent forms, hill-climb on wrong instructions with a varied pool, then try every form on the last site (10 wrong to 0; tools: g3.py, g8.py, g14.py, g16.py of the 00921a50 folder, maintainer's tree).
