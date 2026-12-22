@@ -3289,3 +3289,11 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
   - `mov byte [slot],0` before an `n > 1` test -> default argument `hkLess()` of an inline `hkSort`. `lea edx,[n+0x20]; and -16` -> the `+ 16` inside hkAllocateStack. `this` loaded before the other parameters -> store the member first.
   - RTM mostly ignores operand order in three-term sums; grouping `a + (b + c)` matters. `fcom; test 41; je` clamps -> plain `a < b ? a : b`.
   - OPEN: slot order in 00a7ae00, 00a72310, 00af6b00; `toFloat(hkReal)` in 00b226e0 is a stand-in, not known wording.
+
+## LESSONS: CALLERS OF Angles::FromVector (Dec 22; 005ea290, 005c0020, 005fb910, 00868bd0, 007748d0 -> 100%; 0083f080 59.0 -> 94.6%, 0081e8b0 54.8 -> 93.6%, 00802990 65.5 -> 85.9%)
+- The visible inline body of 00598270 alone solved 005ea290; use the REAL body of a callee, a stand-in left two slots swapped (005fb910).
+- Position loaded before `dest.x`, registers rotated -> subtract directly, no named copy (005c0020). x/y swapped in an inlined length -> length on a copy, y first (00868bd0).
+- `push edi` too early or late around an early return -> operand passing of `operator-`: left by reference, right by value; return forms did nothing (007748d0). `const float&` argument temporaries in the wrong order -> by-value getters passed to a `const float&` wrapper.
+- `lea eax,[edi-5]` producing the constant 1 -> SP1, not RTM (007748d0).
+- Two swapped xmm registers in a float compare -> flip it, `a > b` for `b < a`. Frame one Vec3 too large -> declare the out Vec3 inside each block.
+- OPEN: 0083f080, 1 instruction (load of `a->ctl` at 86 instead of 106). 00802990: positions must not escape through 00bd32f0 and 00bd3630, solve those two first (stand-ins give 98.5%). 0081e8b0, y-lerp. 007d6dd0 50.6%: try real bodies of 00466f70 and 007d1eb0.

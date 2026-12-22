@@ -1,4 +1,5 @@
-// STATUS: 54.8% structure/frame/calls right; y-lerp keeps ay in a reg (orig reloads it), x-lerp load scheduling, final adds use movss+cvtps2pd instead of cvtss2sd [mem]
+// STATUS: 93.6% y-lerp has xmm2/xmm3 swapped (13 instructions); everything else is identical
+#include <math.h>
 struct Vec3 {
   float x, y, z;
   Vec3() {}
@@ -242,7 +243,6 @@ __forceinline Bot* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 
-inline float Lerp(float a, float b, float t) { return (b - a) * t + a; }
 struct Cfg { char pad_0[0x14]; float scale; };   // +0x14
 
 struct State_Fire {
@@ -270,6 +270,37 @@ struct State_Fire {
   void Finish();
 };
 
+extern const float g_fvZero, g_fvEps, g_fvHalfPi;
+inline bool NearlyEqual(float a, float b)
+{
+    float delta = a - b;
+    unsigned bits = *(unsigned*)&delta & 0x7fffffff;
+    return *(float*)&bits <= g_fvEps;
+}
+inline void Vec3::FromVec(const Vec3* v)
+{
+    float zero = g_fvZero;
+    float horizontalSq = v->x * v->x + v->z * v->z;
+    z = sqrtf(v->y * v->y + horizontalSq);
+    if (NearlyEqual(z, zero)) {
+        y = zero;
+        x = zero;
+        return;
+    }
+    float horizontal = sqrtf(horizontalSq);
+    if (NearlyEqual(horizontal, zero)) {
+        y = zero;
+        x = v->y > zero ? -g_fvHalfPi : g_fvHalfPi;
+        return;
+    }
+    y = zero;
+    x = zero;
+    if (!NearlyEqual(v->x, zero) || !NearlyEqual(v->z, zero))
+        y = atan2f(v->x, v->z);
+    if (!NearlyEqual(v->y, zero) || !NearlyEqual(horizontal, zero))
+        x = -atan2f(v->y, horizontal);
+    return;
+}
 // FUNCTION: 0081e8b0
 void State_Fire::Finish()
 {
@@ -289,11 +320,13 @@ void State_Fire::Finish()
     t1 = Math_LerpWithFactor(range) * cfg->scale + t0;
     flip = !flip;
   }
-  float t = (float)((bot->time - t0) / (t1 - t0));
-  if (flip) t = 1.0 - t;
+  float f0 = (float)((bot->time - t0) / (t1 - t0));
+  float t = f0;
+  if (flip) t = 1.0f - f0;
+  Vec3 fr = *(Vec3*)&ax;
   float x0 = ax;
-  k.yp.y = Lerp(ay, by, t);
-  k.yp.x = Lerp(x0, bx, t);
+  k.yp.y = (by - fr.y) * t + ay;
+  k.yp.x = (bx - x0) * t + fr.x;
   struct { Vec3 d; Vec3 yp; } k2;
   k2.d.x = tgt->tx - sub->px;
   k2.d.y = tgt->ty - sub->py;

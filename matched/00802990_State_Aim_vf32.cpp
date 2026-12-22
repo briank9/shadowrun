@@ -1,3 +1,5 @@
+// STATUS: 85.9% 14 of 322 instructions: reads of the two position copies use the wrong cvtss2sd form, and the angle temporaries sit 12 bytes too high
+#include <math.h>
 // FUNCTION: 00802990
 struct Vec3 {
   float x, y, z;
@@ -13,9 +15,41 @@ struct Vec3 {
   }
   void SetYawPitch(const void* src);
   float LengthSquared();
-  bool WithinExtent(void* ext);
+  bool WithinExtent(void* center, void* ext);
 };
 
+extern const float g_fvZero, g_fvEps, g_fvHalfPi;
+inline bool NearlyEqual(float a, float b)
+{
+    float delta = a - b;
+    unsigned bits = *(unsigned*)&delta & 0x7fffffff;
+    return *(float*)&bits <= g_fvEps;
+}
+inline void Vec3::SetYawPitch(const void* q)
+{
+    const Vec3* v = (const Vec3*)q;
+    float zero = g_fvZero;
+    float horizontalSq = v->x * v->x + v->z * v->z;
+    z = sqrtf(v->y * v->y + horizontalSq);
+    if (NearlyEqual(z, zero)) {
+        y = zero;
+        x = zero;
+        return;
+    }
+    float horizontal = sqrtf(horizontalSq);
+    if (NearlyEqual(horizontal, zero)) {
+        y = zero;
+        x = v->y > zero ? -g_fvHalfPi : g_fvHalfPi;
+        return;
+    }
+    y = zero;
+    x = zero;
+    if (!NearlyEqual(v->x, zero) || !NearlyEqual(v->z, zero))
+        y = atan2f(v->x, v->z);
+    if (!NearlyEqual(v->y, zero) || !NearlyEqual(horizontal, zero))
+        x = -atan2f(v->y, horizontal);
+    return;
+}
 struct FRange {
   float a, b;
 };
@@ -63,6 +97,7 @@ struct Unit2 {
 struct Angle {
   char pad_0[4];
   float field_4;
+  float Yaw() const { return field_4; }
 };
 
 struct Center {
@@ -108,7 +143,7 @@ struct Obj70 {
 
 struct Sub48 {
   void Track(Vec3* a, Vec3* b);
-  void BeginTransition(Unit* u, Vec3* a, Vec3* b, void* c);
+  __declspec(noalias) void BeginTransition(Unit* u, Vec3* a, Vec3* b, void* c);
   void Thunk();
 };
 
@@ -145,7 +180,7 @@ typedef char (__thiscall *FnF)(void*, float);
 
 float __cdecl Math_LerpWithFactor(FRange r);
 void* __cdecl Const_GetEpsilonVec3();
-void* __stdcall GetSingleton_01279d90(void* v);
+void* __cdecl GetSingleton_01279d90();
 
 bool State_Aim::vf32() {
   ((State_nullLower*)this)->vf32();
@@ -201,18 +236,17 @@ bool State_Aim::vf32() {
       if ((this->field_58 - A).LengthSquared() > 2.0f || (this->field_4c - B).LengthSquared() > 2.0f) {
         ((Sub48*)((char*)this + 0x48))->Thunk();
       }
-      Vec3 d;
       int mode = this->field_70->field_164;
       if (mode == 2) {
+        Vec3 d;
         ((Sub48*)((char*)this + 0x48))->Track(&B, &d);
-        void* eps = Const_GetEpsilonVec3();
-        void* g = GetSingleton_01279d90(eps);
-        if (!d.WithinExtent(g)) {
+        if (!d.WithinExtent(GetSingleton_01279d90(), Const_GetEpsilonVec3())) {
           this->CopyVec3(&d);
         }
       } else if (mode == 3) {
         ((Sub48*)((char*)this + 0x48))->BeginTransition(u, &B, &A, (char*)a + 0x470);
       } else {
+        Vec3 d;
         Sub320* s = (Sub320*)((char*)a + 0x320);
         this->CopyVec3(s->Get(&d));
       }
@@ -222,8 +256,9 @@ bool State_Aim::vf32() {
         if (q != 0 && q->field_46c == 2 && 2.0 > *(double*)((char*)q + 0x480) && q->Flag442() != 0) {
           Target* tg = q->GetSelectActiveBuffer();
           if (tg->field_c < 64.0f) {
+            Vec3 d;
             Angle* an = q->GetTargetArg(&d)->Compute();
-            double fv = an->field_4;
+            float fv = an->Yaw();
             if (fv > 0.7853982 && 1.5707964 >= fv) {
               y->SetParamsAndEnable(0x26, 0, 1, 1.0f, 1.0f);
               return true;

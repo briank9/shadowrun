@@ -1,4 +1,4 @@
-// STATUS: 63.5% after ToYawPitch the original loads d with cvtss2sd mem and ends with cvtsd2ss (scalar forms); ours movss+cvtps2pd / cvtpd2ps. Same shape inlined in 005f19a0.
+// STATUS: MATCH
 struct Vec3 {
   float x, y, z;
   Vec3() {}
@@ -16,6 +16,37 @@ struct Polar {
 
 #include <math.h>
 
+extern const float g_fvZero, g_fvEps, g_fvHalfPi;
+inline bool NearlyEqual(float a, float b)
+{
+    float delta = a - b;
+    unsigned bits = *(unsigned*)&delta & 0x7fffffff;
+    return *(float*)&bits <= g_fvEps;
+}
+inline void Polar::ToYawPitch(const Vec3* v)
+{
+    float zero = g_fvZero;
+    float horizontalSq = v->x * v->x + v->z * v->z;
+    dist = sqrtf(v->y * v->y + horizontalSq);
+    if (NearlyEqual(dist, zero)) {
+        pitch = zero;
+        yaw = zero;
+        return;
+    }
+    float horizontal = sqrtf(horizontalSq);
+    if (NearlyEqual(horizontal, zero)) {
+        pitch = zero;
+        yaw = v->y > zero ? -g_fvHalfPi : g_fvHalfPi;
+        return;
+    }
+    pitch = zero;
+    yaw = zero;
+    if (!NearlyEqual(v->x, zero) || !NearlyEqual(v->z, zero))
+        pitch = atan2f(v->x, v->z);
+    if (!NearlyEqual(v->y, zero) || !NearlyEqual(horizontal, zero))
+        yaw = -atan2f(v->y, horizontal);
+    return;
+}
 // FUNCTION: 005ea290
 Polar* Polar::ComputeDistance(const Vec3& from, const Vec3& to) {
   Vec3 t = to;

@@ -1,5 +1,4 @@
-// COMPILER: RTM
-// STATUS: 54.4% (733 vs 733 bytes) - // COMPILER: RTM + moving bool r = false after early return jumped 12.6% -> 54.4%
+// STATUS: MATCH
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 
@@ -8,52 +7,25 @@ struct Vec3 {
   Vec3() {}
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
-  __forceinline float Length() const { float sq = y * y + x * x + z * z; return (float)sqrt((double)sq); }
+  float Length() const { double dy = y, dx = x, dz = z; return sqrtf((float)(dy * dy + dx * dx + dz * dz)); }
 };
-__forceinline Vec3 operator-(Vec3 a, Vec3 b) { return Vec3(a.x - b.x, a.y - b.y, a.z - b.z); }
+inline Vec3 operator-(const Vec3& a, Vec3 b) { return Vec3(a.x - b.x, a.y - b.y, a.z - b.z); }
 
 struct Sph {
   float pitch, yaw, dist;
+  float Yaw() const { return yaw; }
   void FromVec(const Vec3* v);   // 0x598270
 };
-__declspec(noinline) void Sph::FromVec(const Vec3* v)
-{
-  float a = v->x * v->x + v->z * v->z;
-  float b = a + v->y * v->y;
-  dist = (float)sqrt((double)b);
-  float c = (float)fabs((double)(dist - 1.0f));
-  float e = a * 3.0f + b * 5.0f + c * 7.0f;
-  float f = (e - a) * (e + b) * (c - b);
-  float g = v->x * e - v->y * f + v->z * c;
-  float h = (g + a) * (g - b) * (g + c) * (g - e) * (f + g);
-  float i = h * a - g * b + f * c - e * a + h * g * f;
-  yaw = e * f + a + i * h - g * c;
-  pitch = f * c - b + i * g - h * e;
-}
 
-#pragma intrinsic(fmod)
-static inline float WrapAngle(float a) {
-  if (a > 3.1415927f) a -= 6.2831855f;
-  else if (a <= -3.1415927f) a += 6.2831855f;
-  return a;
-}
-__declspec(noinline) float* Math_AngleDiffWrap(float* out, const float* a, const float* b)   // 0xbc22f0
-{
-  float x = WrapAngle((float)fmod((double)*a, 6.2831855));
-  float y = WrapAngle((float)fmod((double)*b, 6.2831855));
-  float d = y - x;
-  if (d > 3.1415927f) { *out = d - 6.2831855f; return out; }
-  if (d < -3.1415927f) d += 6.2831855f;
-  *out = d;
-  return out;
-}
-__forceinline float AngleDiff(float a, float b) { float o; Math_AngleDiffWrap(&o, &a, &b); return o; }
+float* Math_AngleDiffWrap(float* out, const float* a, const float* b);
+
 
 __forceinline float Abs(float v) { return (float)fabs((double)v); }
 
 struct Cue {
   char pad_0[0x154];
   float heading;   // +0x154
+  float Heading() const { return heading; }
   void Obj_SetParamsAndEnable(int id, int mode, int k, float ratio, float w);   // 0x952c10
 };
 
@@ -63,8 +35,6 @@ struct Body {
 };
 
 extern const double g_backAngle;   // 0.0
-
-struct Out12 { float a, b, c; };
 
 struct Actor {
   virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003();
@@ -99,7 +69,7 @@ struct Actor {
   virtual Body* GetBody();          // +0x1cc
   virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077();
   virtual void v078(); virtual void v079();
-  virtual void GetOut(Out12* o);    // +0x1e8
+  virtual void Face(const Sph& dir);// +0x1e8
 
   char pad_4[0x19d - 4];
   bool alt;          // +0x19d
@@ -114,42 +84,69 @@ struct Actor {
   bool Actor_TriggerFacingCue(const Vec3* target, int mode);
 };
 
+extern const float g_fvZero, g_fvEps, g_fvHalfPi;
+inline bool NearlyEqual(float a, float b)
+{
+    float delta = a - b;
+    unsigned bits = *(unsigned*)&delta & 0x7fffffff;
+    return *(float*)&bits <= g_fvEps;
+}
+inline void Sph::FromVec(const Vec3* v)
+{
+    float zero = g_fvZero;
+    float horizontalSq = v->x * v->x + v->z * v->z;
+    dist = sqrtf(v->y * v->y + horizontalSq);
+    if (NearlyEqual(dist, zero)) {
+        yaw = zero;
+        pitch = zero;
+        return;
+    }
+    float horizontal = sqrtf(horizontalSq);
+    if (NearlyEqual(horizontal, zero)) {
+        yaw = zero;
+        pitch = v->y > zero ? -g_fvHalfPi : g_fvHalfPi;
+        return;
+    }
+    yaw = zero;
+    pitch = zero;
+    if (!NearlyEqual(v->x, zero) || !NearlyEqual(v->z, zero))
+        yaw = atan2f(v->x, v->z);
+    if (!NearlyEqual(v->y, zero) || !NearlyEqual(horizontal, zero))
+        pitch = -atan2f(v->y, horizontal);
+    return;
+}
+inline float Wrap(const float& a, const float& b) { float o; Math_AngleDiffWrap(&o, &a, &b); return o; }
 // FUNCTION: 007748d0
 bool Actor::Actor_TriggerFacingCue(const Vec3* target, int mode)
 {
+  bool r = false;
   if (range < 0.1f)
     return false;
-  bool r = false;
-  Vec3 d = *target - GetBody()->pos;
-  float diff, ratio;
-  {
-    Sph s;
-    s.FromVec(&d);
-    s.dist = d.Length();
-    diff = AngleDiff(cue->heading, s.yaw);
-    ratio = s.dist / range;
-  }
-  {
-    Out12 o;
-    GetOut(&o);
-  }
-  int m = mode;
+  Vec3 p = GetBody()->pos;
+  Vec3 t = *target;
+  Vec3 d = t - p;
+  Sph s;
+  s.FromVec(&d);
+  s.dist = d.Length();
+  float diff = Wrap(cue->Heading(), s.Yaw());
+  float ratio = s.dist / range;
+  Face(s);
   Cue* c = cue;
   int k = 2;
-  if (m == 6)
+  if (mode == 6)
     k = 1;
   if (Abs(Abs(diff) - g_backAngle) <= tolerance) {
     r = true;
-    if (alt) c->Obj_SetParamsAndEnable(0x15, m, k, ratio, 1.0f);
-    else c->Obj_SetParamsAndEnable(0x10, m, k, ratio, 1.0f);
+    if (alt) c->Obj_SetParamsAndEnable(0x15, mode, k, ratio, 1.0f);
+    else c->Obj_SetParamsAndEnable(0x10, mode, k, ratio, 1.0f);
   } else if (Abs(diff - frontAngle) <= tolerance) {
     r = true;
-    if (alt) c->Obj_SetParamsAndEnable(0x17, m, k, ratio, 1.0f);
-    else c->Obj_SetParamsAndEnable(0x12, m, k, ratio, 1.0f);
+    if (alt) c->Obj_SetParamsAndEnable(0x17, mode, k, ratio, 1.0f);
+    else c->Obj_SetParamsAndEnable(0x12, mode, k, ratio, 1.0f);
   } else if (Abs(diff - -frontAngle) <= tolerance) {
     r = true;
-    if (alt) c->Obj_SetParamsAndEnable(0x16, m, k, ratio, 1.0f);
-    else c->Obj_SetParamsAndEnable(0x11, m, k, ratio, 1.0f);
+    if (alt) c->Obj_SetParamsAndEnable(0x16, mode, k, ratio, 1.0f);
+    else c->Obj_SetParamsAndEnable(0x11, mode, k, ratio, 1.0f);
   }
   return r;
 }

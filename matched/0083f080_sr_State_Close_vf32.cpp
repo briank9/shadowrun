@@ -1,4 +1,4 @@
-// STATUS: 59.0% Stack allocation and SSE2 distance reloads shift the later path checks
+// STATUS: 94.6% one instruction: the load of a->ctl before the collision test comes 20 instructions too early
 #include <math.h>
 
 struct Vec3 {
@@ -19,6 +19,37 @@ struct Angles {
   float pitch, yaw, distance;
   void FromVector(const Vec3&);                 // 0x598270
 };
+extern const float g_fvZero, g_fvEps, g_fvHalfPi;
+inline bool NearlyEqual(float a, float b)
+{
+    float delta = a - b;
+    unsigned bits = *(unsigned*)&delta & 0x7fffffff;
+    return *(float*)&bits <= g_fvEps;
+}
+inline void Angles::FromVector(const Vec3& v)
+{
+    float zero = g_fvZero;
+    float horizontalSq = v.x * v.x + v.z * v.z;
+    distance = sqrtf(v.y * v.y + horizontalSq);
+    if (NearlyEqual(distance, zero)) {
+        yaw = zero;
+        pitch = zero;
+        return;
+    }
+    float horizontal = sqrtf(horizontalSq);
+    if (NearlyEqual(horizontal, zero)) {
+        yaw = zero;
+        pitch = v.y > zero ? -g_fvHalfPi : g_fvHalfPi;
+        return;
+    }
+    yaw = zero;
+    pitch = zero;
+    if (!NearlyEqual(v.x, zero) || !NearlyEqual(v.z, zero))
+        yaw = atan2f(v.x, v.z);
+    if (!NearlyEqual(v.y, zero) || !NearlyEqual(horizontal, zero))
+        pitch = -atan2f(v.y, horizontal);
+    return;
+}
 struct Frame { char pad0[0x24]; Vec3 pos; };
 struct Aim { char pad0[0x6c]; Vec3 dir; char pad78[0x18]; };
 struct Target {
@@ -52,7 +83,7 @@ struct Ctl {
 };
 struct Node { char pad0[0xa5c]; int kind; };
 struct Path {
-  int type;
+  volatile int type;
   char pad4[0x3c - 4];
   Vec3 pos;
   char pad48[0x74 - 0x48];
@@ -151,19 +182,15 @@ bool State_Close::vf32()
 
   const Vec3& targetPos = t->GetFrame()->pos;
   const Vec3& origin = a->GetPath()->pos;
-  Vec3 delta;
-  delta.x = targetPos.x - origin.x;
-  delta.y = targetPos.y - origin.y;
-  delta.z = targetPos.z - origin.z;
-  if (delta.GetLength() * 2.0f > angles.distance) {
+  if ((targetPos - origin).GetLength() * 2.0f > angles.distance) {
     BeginPath();
-  } else if (((volatile Path*)a->GetPath())->type == 0 && a->ctl->range < angles.distance) {
+  } else if (a->GetPath()->type == 0 && angles.distance > a->ctl->range) {
     BeginPath();
   } else {
     Ctl* control = a->ctl;
     if (speed == 0.0f || control->level > 2) {
       speed = GetSpeed(a->GetId());
-      if (threshold > angles.distance) {
+      if (angles.distance < threshold) {
         speed = closeSpeed;
         if (!a->GetPath()->Ready())
           speed = GetSpeed(a->GetId());

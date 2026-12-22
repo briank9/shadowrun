@@ -1,4 +1,4 @@
-// STATUS: 50.0% calls, branch layout, statics, frame size right; stack slot assignment of vel/dir/quats/range differs (orig shares vel=q1, dir=a2=q2, q=rq, r=e), normalize inv in xmm1 not xmm0
+// STATUS: 50.6% calls, branch layout, statics and frame size right; stack slots differ (orig shares vel=q1, dir=a2=q2, q=rq, r=e)
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 inline float FAbs(float x) { return (float)fabs((double)x); }
@@ -44,6 +44,20 @@ struct __declspec(align(16)) Quat {
     float yy = y * y;
     float zz = z * z;
     rz = ww - xx - yy + zz;
+  }
+  Vec3 Up() const {
+    float two = g_two;
+    float zx = z * x;
+    float wy = w * y;
+    float ux = (zx + wy) * two;
+    float zy = z * y;
+    float wx = w * x;
+    float uy = (zy - wx) * two;
+    float ww = w * w;
+    float xx = x * x;
+    float yy = y * y;
+    float zz = z * z;
+    return Vec3(ux, uy, ww - xx - yy + zz);
   }
 };
 
@@ -236,11 +250,7 @@ check:
     }
     Quat rq;
     rq.Slerp(q2, q1, t);
-    float ox, oy, oz;
-    rq.Up(ox, oy, oz);
-    out->x = ox;
-    out->y = oy;
-    out->z = oz;
+    *out = rq.Up();
   }
   return out;
 }

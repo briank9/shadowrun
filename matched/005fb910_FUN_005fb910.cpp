@@ -1,87 +1,99 @@
-// STATUS: 43.2% (from twin 005fada0)
+// STATUS: MATCH
 #include <math.h>
 
 struct Vec3 {
     float x, y, z;
-    Vec3(float x, float y, float z) : x(x), y(y), z(z) {}
-    Vec3(const Vec3& other) : x(other.x), y(other.y), z(other.z) {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
-    float Length() const { double yv=y, xv=x, zv=z; return sqrtf(float(yv*yv+xv*xv+zv*zv)); }
+    float Length() const { double dy = y, dx = x, dz = z; return sqrtf((float)(dy * dy + dx * dx + dz * dz)); }
 };
-
 struct Polar {
     float pitch, yaw, distance;
-    Polar& ToYawPitch(const Vec3& delta);
-    void Set(const Vec3& from, const Vec3& to) {
-        Vec3 target(to);
-        Vec3 delta = target - from;
-        ToYawPitch(delta);
+    void ToYawPitch(const Vec3* d);    // 0x598270
+    void Compute(const Vec3& from, const Vec3& to) {
+        Vec3 t = to;
+        Vec3 delta = t - from;
+        ToYawPitch(&delta);
         distance = delta.Length();
     }
 };
-
-// The compiler sees the local vector is only read by the conversion.
-__declspec(noinline) Polar& Polar::ToYawPitch(const Vec3& v) {
-    float horizontalSq = v.x*v.x + v.z*v.z;
-    distance = sqrtf(v.y*v.y + horizontalSq);
-    pitch = yaw = 0.0f;
-    if (fabsf(distance) > 0.0001f) {
-        float horizontal = sqrtf(horizontalSq);
-        if (fabsf(horizontal) > 0.0001f) {
-            if (fabsf(v.x) > 0.0001f || fabsf(v.z) > 0.0001f)
-                yaw = atan2f(v.x, v.z);
-            if (fabsf(v.y) > 0.0001f || fabsf(horizontal) > 0.0001f)
-                pitch = -atan2f(v.y, horizontal);
-        } else {
-            pitch = v.y > 0.0f ? -1.5707964f : 1.5707964f;
-        }
+extern const float g_fvZero, g_fvEps, g_fvHalfPi;
+inline bool NearlyEqual(float a, float b)
+{
+    float delta = a - b;
+    unsigned bits = *(unsigned*)&delta & 0x7fffffff;
+    return *(float*)&bits <= g_fvEps;
+}
+inline void Polar::ToYawPitch(const Vec3* v)
+{
+    float zero = g_fvZero;
+    float horizontalSq = v->x * v->x + v->z * v->z;
+    distance = sqrtf(v->y * v->y + horizontalSq);
+    if (NearlyEqual(distance, zero)) {
+        yaw = zero;
+        pitch = zero;
+        return;
     }
-    return *this;
+    float horizontal = sqrtf(horizontalSq);
+    if (NearlyEqual(horizontal, zero)) {
+        yaw = zero;
+        pitch = v->y > zero ? -g_fvHalfPi : g_fvHalfPi;
+        return;
+    }
+    yaw = zero;
+    pitch = zero;
+    if (!NearlyEqual(v->x, zero) || !NearlyEqual(v->z, zero))
+        yaw = atan2f(v->x, v->z);
+    if (!NearlyEqual(v->y, zero) || !NearlyEqual(horizontal, zero))
+        pitch = -atan2f(v->y, horizontal);
+    return;
 }
 
-float Vec3_DistanceAbsY(const Vec3&, const Vec3&);
 struct Octant {
-    int value;
-    Octant() : value(0) {}
-    void Set(const Polar&, Octant&);
+    int v;
+    Octant() : v(0) {}
+    int ToOctant(const Polar* angle, Octant* alternate);   // 0x5efdb0
 };
 struct Direction {
-    int value;
-    Direction() : value(1) {}
-    void Quantize(const Polar&);
+    int v;
+    Direction() : v(1) {}
+    int Quantize(const Polar*);                            // 0x608d20
 };
-struct Table {
+struct Cell {
     int data[3];
-    int Score(Octant, Direction, int, int);
+    int Test(Octant, Direction, int*, int*);               // 0x6083a0
 };
-struct Row { char pad[0xc]; Table table[20]; int tail; };
-struct Data { char pad[0x24]; Row* rows; };
-struct World { char pad[0x3c0]; Data** data; };
+struct Row { char pad[0xc]; Cell cells[16]; int padcc; };
+struct Table { char pad[0x24]; Row* rows; };
+struct World { char pad[0x3c0]; Table** tables; };
 extern World* g_world;
-struct Index { char pad[0x28]; short* ids; };
-struct Node { int pad[2], id, slot, pad10; Vec3 pos; };
+struct Target { int pad[2]; int area, cell, id; Vec3 pos; };
+struct Probe {
+    char pad[0x28];
+    short* map;
+    bool ProbeForTile(const Target*, Octant);            // 0x5dabf0
+};
+float Vec3_DistanceAbsY(const Vec3*, const Vec3*);        // 0x5cd7d0
+float Score_ComputeSlotRank(int, int, float, float, int); // 0x5f9ae0
+float Penalty(Probe*, Target*, Target*, Target*);         // 0x5fab50
 
 // FUNCTION: 005fb910
-float FUN_005fb910(Index* map, Node* node, Node* other, Node* target) {
+float FUN_005fb910(Probe* probe, Target* from, Target* other, Target* dest)
+{
     Polar angle;
-    angle.Set(node->pos, target->pos);
-    float distance = Vec3_DistanceAbsY(node->pos, other->pos);
-    if (angle.distance < 8.0f)
+    angle.Compute(from->pos, dest->pos);
+    float distance = Vec3_DistanceAbsY(&from->pos, &other->pos);
+    if (angle.distance < 2.0f) return 0.0f;
+    int index = probe->map[from->area];
+    if (index == -1)
         return -1.0f;
-
-    int id = map->ids[node->id];
-    if (id == -1)
-        return 5000.0f - 2.0f * distance - angle.distance;
-
-    Octant first, second;
-    first.Set(angle, second);
-    Direction dir;
-    dir.Quantize(angle);
-    Table& table = (*g_world->data)->rows[id].table[node->slot];
-    int a = table.Score(first, dir, 0, 0);
-    int b = table.Score(second, dir, 0, 0);
-    float score = a * 50.0f + 1000.0f + b * 20.0f - angle.distance * 2.0f + distance;
-    if (score > 0.0f)
-        score += (node->pos.y + 100.0f) * 2.0f;
-    return score;
+    Octant facing, alternate;
+    facing.ToOctant(&angle, &alternate);
+    Direction direction;
+    direction.Quantize(&angle);
+    Cell& cell = (*g_world->tables)->rows[index].cells[from->cell];
+    int a = cell.Test(facing, direction, 0, 0);
+    int b = cell.Test(alternate, direction, 0, 0);
+    return a * 10.0 + 1000.0 + b * 5.0 + angle.distance * 5.0 - distance;
 }

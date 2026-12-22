@@ -1,4 +1,4 @@
-// STATUS: 55.2% after ToYawPitch the original reloads d with scalar cvtss2sd mem/cvtsd2ss (same stuck shape as 005ea290, LTCG-inlined Polar::ComputeDistance); g_world/tail regs rotate after that
+// STATUS: MATCH
 // sr::Gust::vf2E: when the flag is set and danger-zone messages are enabled, broadcasts a DangerZone message around
 // the target position (yaw/pitch and distance from the owner), then chains to sr::Resurrection::vf2E.
 #include <math.h>
@@ -8,9 +8,9 @@ struct Vec3 {
   Vec3() {}
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-  float LengthSq() const { return (float)((double)y * y + (double)x * x + (double)z * z); }
+  float Length() const { const Vec3 v(*this); return sqrtf(v.y * v.y + v.x * v.x + v.z * v.z); }
 };
-inline Vec3 operator-(const Vec3& a, const Vec3& b) { return Vec3(a.x - b.x, a.y - b.y, a.z - b.z); }
+inline Vec3 operator-(const Vec3& a, const Vec3& b) { Vec3 r = a; r.x -= b.x; r.y -= b.y; r.z -= b.z; return r; }
 
 struct Body { char pad[0x24]; Vec3 pos; };
 struct Owner {
@@ -44,10 +44,9 @@ struct DirInfo {
   float yaw, pitch, dist;
   void ToYawPitch(const Vec3* src);                          // 0x598270
   __forceinline DirInfo* ComputeDistance(const Vec3& from, const Vec3& to) {
-    Vec3 t = to;
-    Vec3 d = t - from;
+    Vec3 d = to - from;
     ToYawPitch(&d);
-    dist = (float)sqrt((double)d.LengthSq());
+    dist = d.Length();
     return this;
   }
 };
@@ -63,6 +62,37 @@ extern const float g_dzRadius;                               // f109cc
 extern const float g_dzHigh;                                 // f1e368
 extern const float g_dzLow;                                  // f0b094
 
+extern const float g_fvZero, g_fvEps, g_fvHalfPi;
+inline bool NearlyEqual(float a, float b)
+{
+    float delta = a - b;
+    unsigned bits = *(unsigned*)&delta & 0x7fffffff;
+    return *(float*)&bits <= g_fvEps;
+}
+inline void DirInfo::ToYawPitch(const Vec3* v)
+{
+    float zero = g_fvZero;
+    float horizontalSq = v->x * v->x + v->z * v->z;
+    dist = sqrtf(v->y * v->y + horizontalSq);
+    if (NearlyEqual(dist, zero)) {
+        pitch = zero;
+        yaw = zero;
+        return;
+    }
+    float horizontal = sqrtf(horizontalSq);
+    if (NearlyEqual(horizontal, zero)) {
+        pitch = zero;
+        yaw = v->y > zero ? -g_fvHalfPi : g_fvHalfPi;
+        return;
+    }
+    pitch = zero;
+    yaw = zero;
+    if (!NearlyEqual(v->x, zero) || !NearlyEqual(v->z, zero))
+        pitch = atan2f(v->x, v->z);
+    if (!NearlyEqual(v->y, zero) || !NearlyEqual(horizontal, zero))
+        yaw = -atan2f(v->y, horizontal);
+    return;
+}
 namespace Adept {
 struct DangerZoneMessageData {
   int v[8];
@@ -93,8 +123,10 @@ void Gust::vf2E(Vec3* pos, int a, bool flag, int b) {
   if (flag && g_settings->dangerZones) {
     Owner* o = owner.Get();
     DirInfo info;
-    info.ComputeDistance(o->GetBody()->pos, *pos);
-    bool hit = (*g_world->map)->Lookup(pos, 0, &info);
+    const Vec3& from = o->GetBody()->pos;
+    info.ComputeDistance(from, *pos);
+    AIMap* map = *g_world->map;
+    bool hit = map->Lookup(pos, 0, &info);
     Adept::DangerZoneMessageData data;
     if (hit)
       data.Init(g_dzRadius, pos, g_dzHigh, 3, 0, &o->m80);
