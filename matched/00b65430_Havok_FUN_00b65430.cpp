@@ -1,127 +1,185 @@
-__declspec(noinline) void* operator new(unsigned int, void* p) { return p; }
-// FUNCTION: 0x00b65430
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
-// STATUS: 28.8%
+// STATUS: 82.7% hkConstraintUtils::convertToPowered; per-case tails cross-jumped by cl; only scratch regs differ (enableMotors push eax/edx vs ecx, case-2 TLS ecx vs edx); variant retry2_2085_s19.cpp is 73.1% bytes but 98.8% insn (1 reg)
+// FLAGS: /O2 /Gy /GS-
+// Havok 4.5 hkConstraintUtils::convertToPowered (.\physics\hkutilities\constraint\hkConstraintUtils.cpp).
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 
-struct RefObj {
-    virtual void dtor(int del);
-    short m_size;
-    short m_ref;
-    __declspec(noinline) void removeReference() {
-        if (m_size != 0 && --m_ref == 0)
-            dtor(1);
-    }
+struct hkThreadMemory {
+    void* allocateChunk(int nbytes, int cls);           // 0xa49c70
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+    static hkThreadMemory& getInstanceJ() { return *(hkThreadMemory*)TlsGetValue(J_(g_hkThreadMemoryTls)); }
 };
 
-struct Shape {
-    virtual void v0(); virtual void v1(); virtual void v2();
-    virtual int getType(); // +0x0c
+struct hkStreamWriter;
+struct hkOstream {
+    void* vptr;
+    hkStreamWriter* m_writer;
+    hkOstream& operator<<(const char* s);              // 0xa4a3f0
 };
-
-struct Desc {
-    char pad0[0x0c];
-    Shape* m_shape;         // +0x0c
-    char pad10[0x04];
-    void* m_14;             // +0x14
-    void* m_18;             // +0x18
-    unsigned char m_1c;     // +0x1c
-    char pad1d[0x03];
-    const char* m_name;     // +0x20
+struct hkErrStream : hkOstream {
+    int m_pad8;
+    hkErrStream(void* buf, int bufSize);               // 0xa4aa60
+    ~hkErrStream();                                    // 0xa4a860
 };
-
-struct ErrStream {
-    ErrStream(void* buf, int size);
-    ~ErrStream();
-    ErrStream& operator<<(const char* s);
-};
-
-struct ErrMgr {
+struct hkError {
     virtual void v0(); virtual void v1();
-    virtual void message(int lvl, unsigned int id, ErrStream* st, const char* file, int line);
+    virtual int message(int type, int id, const char* desc, const char* file, int line);
 };
-extern ErrMgr* g_errMgr;
+extern hkError* g_hkErrorInstance;                     // 0x195b8f4
 
-extern unsigned int g_tlsMem;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
-struct HkMem {
-    void* allocate(int bytes, int tag);
-};
+struct hkBool { char m_bool; };
 
-struct Obj2 : public RefObj {
-    Obj2();
-    char pad[0x08];
-    int m_10;
-    void CopyFrom(void* src);
-    void SetA(void* a);
-    void SetB(int z, void* b);
-};
-
-struct Obj7 : public RefObj {
-    Obj7();
-    char pad[0x08];
-    int m_10;
-    void CopyFrom(void* src);
-    void SetA(void* a);
-    void SetB(void* a);
-    void SetC(void* a);
-    void SetD(int z, void* b);
-};
-
-struct Wrapper : public RefObj {
-    Wrapper(void* p14, void* p18, RefObj* obj, int flag);
-    char pad[0x18];
-    const char* m_name;     // +0x20
-};
-
-void* __cdecl MakeWrapper(Desc* desc, void* argA, void* argB) {
-    Shape* sh = desc->m_shape;
-    void* p14 = desc->m_14;
-    void* p18 = desc->m_18;
-    int t = sh->getType();
-    RefObj* inner = 0;
-    switch (t) {
-    case 2: {
-        HkMem* m = (HkMem*)TlsGetValue(g_tlsMem);
-        Obj2* o = (Obj2*)m->allocate(0xe0, 0x2a);
-        o->m_size = 0xe0;
-        inner = o;
-        o->CopyFrom((char*)sh + 0x10);
-        o->SetA(argA);
-        o->SetB(0, argB);
-            break;
+struct hkReferencedObject {
+    virtual ~hkReferencedObject();
+    unsigned short m_memSizeAndFlags;                  // +0x04
+    short m_referenceCount;                            // +0x06
+    void removeReference()
+    {
+        if (m_memSizeAndFlags != 0) {
+            if (--m_referenceCount == 0)
+                delete this;
+        }
     }
-    case 7: {
-        HkMem* m = (HkMem*)TlsGetValue(g_tlsMem);
-        Obj7* o = (Obj7*)m->allocate(0x140, 0x2a);
-        o->m_size = 0x140;
-        inner = o;
-        o->CopyFrom((char*)sh + 0x10);
-        o->SetA(argA);
-        o->SetB(argA);
-        o->SetC(argA);
-        o->SetD(0, argB);
-            break;
+    static void* operator new(unsigned int nbytes)
+    {
+        hkReferencedObject* b = (hkReferencedObject*)hkThreadMemory::getInstance().allocateChunk(nbytes, 0x2a);
+        b->m_memSizeAndFlags = (unsigned short)nbytes;
+        return b;
     }
-    default: {
-        char buf[512];
+    static void operator delete(void* p);
+};
+
+struct hkpEntity;
+struct hkpConstraintMotor;
+struct hkpConstraintAtoms { char pad[0xc]; };
+
+struct hkpConstraintData : hkReferencedObject {
+    int m_userData;                                    // +0x08
+    virtual void vf1();
+    virtual void vf2();
+    virtual int getType() const;                       // slot 3
+};
+
+struct hkpLimitedHingeAtoms : hkpConstraintAtoms {
+    hkpLimitedHingeAtoms& operator=(const hkpLimitedHingeAtoms& o);   // 0xb65650
+    char pad2[0xd0 - 0xc];
+};
+struct hkpLimitedHingeConstraintData : hkpConstraintData {
+    static void* operator new(unsigned int nbytes)
+    {
+        hkReferencedObject* b = (hkReferencedObject*)hkThreadMemory::/*H*/getInstance().allocateChunk(nbytes, 0x2a);
+        b->m_memSizeAndFlags = (unsigned short)nbytes;
+        return b;
+    }
+    int m_pad0c;
+    hkpLimitedHingeAtoms m_atoms;                      // +0x10
+    hkpLimitedHingeConstraintData();                   // 0xabaac0
+    void setMotor(hkpConstraintMotor* motor);          // 0xaba3f0
+    void setMotorActive(void* instance, hkBool toBeEnabled);   // 0xaba9e0
+};
+
+struct hkpRagdollAtoms : hkpConstraintAtoms {
+    hkpRagdollAtoms& operator=(const hkpRagdollAtoms& o);   // 0xb65730
+    char pad2[0x130 - 0xc];
+};
+struct hkpRagdollConstraintData : hkpConstraintData {
+    static void* operator new(unsigned int nbytes)
+    {
+        hkReferencedObject* b = (hkReferencedObject*)hkThreadMemory::/*R*/getInstanceJ().allocateChunk(nbytes, 0x2a);
+        b->m_memSizeAndFlags = (unsigned short)nbytes;
+        return b;
+    }
+    int m_pad0c;
+    hkpRagdollAtoms m_atoms;                           // +0x10
+    hkpRagdollConstraintData();                        // 0xae33d0
+    void setTwistMotor(hkpConstraintMotor* motor);     // 0xae2960
+    void setConeMotor(hkpConstraintMotor* motor);      // 0xae2a20
+    void setPlaneMotor(hkpConstraintMotor* motor);     // 0xae29c0
+    void setMotorsActive(void* instance, hkBool toBeEnabled);  // 0xae3350
+};
+
+struct hkpConstraintInstance : hkReferencedObject {
+    static void* operator new(unsigned int nbytes)
+    {
+        hkReferencedObject* b = (hkReferencedObject*)hkThreadMemory::/*I*/getInstanceJ().allocateChunk(nbytes, 0x2a);
+        b->m_memSizeAndFlags = (unsigned short)nbytes;
+        return b;
+    }
+    enum ConstraintPriority { PRIORITY_INVALID, PRIORITY_PSI, PRIORITY_SIMPLIFIED_TOI_UNUSED, PRIORITY_TOI };
+    int m_owner;                                       // +0x08
+    hkpConstraintData* m_data;                         // +0x0c
+    int m_constraintModifiers;                         // +0x10
+    hkpEntity* m_entities[2];                          // +0x14
+    unsigned char m_priority;                          // +0x1c
+    char pad1d[3];
+    const char* m_name;                                // +0x20
+    int m_userData;                                    // +0x24
+    int m_internal;                                    // +0x28
+    hkpConstraintInstance(hkpEntity* entityA, hkpEntity* entityB, hkpConstraintData* data, ConstraintPriority priority);  // 0xabda60
+    hkpConstraintData* getData() const { return m_data; }
+    hkpEntity* getEntityA() const { return m_entities[0]; }
+    hkpEntity* getEntityB() const { return m_entities[1]; }
+    ConstraintPriority getPriority() const { return (ConstraintPriority)m_priority; }
+    const char* getName() const { return m_name; }
+    void setName(const char* name) { m_name = name; }
+};
+
+struct hkConstraintUtils {
+    static hkpConstraintInstance* convertToPowered(const hkpConstraintInstance* originalConstraint, hkpConstraintMotor* constraintMotor, hkBool enableMotors);
+};
+
+// FUNCTION: 00b65430
+hkpConstraintInstance* hkConstraintUtils::convertToPowered(const hkpConstraintInstance* originalConstraint, hkpConstraintMotor* constraintMotor, hkBool enableMotors)
+{
+    hkpConstraintInstance* newConstraint = 0;
+    hkpConstraintData* constraintData = originalConstraint->getData();
+    hkpEntity* entityA = originalConstraint->getEntityA();
+    hkpEntity* entityB = originalConstraint->getEntityB();
+
+    switch (constraintData->getType())
+    {
+    case 2:
+    {
+        hkpLimitedHingeConstraintData* oldData = static_cast<hkpLimitedHingeConstraintData*>(constraintData);
+        hkpLimitedHingeConstraintData* newData = new hkpLimitedHingeConstraintData();
+        newData->m_atoms = oldData->m_atoms;
+        newData->setMotor(J_(constraintMotor));
+        newData->setMotorActive(0, enableMotors);
+        newConstraint = new hkpConstraintInstance(entityA, entityB, newData, originalConstraint->getPriority());
+        newData->removeReference();
+        break;
+    }
+    case 7:
+    {
+        hkpRagdollConstraintData* oldData = static_cast<hkpRagdollConstraintData*>(constraintData);
+        hkpRagdollConstraintData* newData = new hkpRagdollConstraintData();
+        newData->m_atoms = oldData->m_atoms;
+        newData->setTwistMotor(constraintMotor);
+        newData->setConeMotor(constraintMotor);
+        newData->setPlaneMotor(constraintMotor);
+        newData->setMotorsActive(0, enableMotors);
+        newConstraint = new hkpConstraintInstance(entityA, J_(entityB), J_(newData), originalConstraint->getPriority());
+        newData->removeReference();
+        break;
+    }
+    default:
+    {
         {
-            ErrStream es(buf, 512);
-            es << "Unsupported shape " << desc->m_name << " in builder";
-            g_errMgr->message(1, 0xabba1b34u, &es, "file.cpp", 0x57);
+            char assertBuf[512];
+            hkErrStream ostr(assertBuf, sizeof(assertBuf));
+            ostr << "Cannot convert constraint \"" << originalConstraint->getName() << "\" to a powered constraint.";
+            g_hkErrorInstance->message(1, 0xabba1b34, assertBuf, "G:\\dev\\external\\Havok\\4.5\\PC\\sdk\\include\\physics\\hkutilities\\constraint\\hkConstraintUtils.cpp", 0x57);
         }
         {
-            ErrStream es(buf, 512);
-            es << "Failed to build wrapper";
-            g_errMgr->message(1, 0xabba1b34u, &es, "file.cpp", 0x58);
+            char assertBuf[512];
+            hkErrStream ostr(assertBuf, sizeof(assertBuf));
+            ostr << "Only limited hinges and ragdoll constraints can be powered.";
+            g_hkErrorInstance->message(1, 0xabba1b34, assertBuf, "G:\\dev\\external\\Havok\\4.5\\PC\\sdk\\include\\physics\\hkutilities\\constraint\\hkConstraintUtils.cpp", 0x58);
         }
         return 0;
     }
     }
-    HkMem* m = (HkMem*)TlsGetValue(g_tlsMem);
-    Wrapper* w = (Wrapper*)m->allocate(0x2c, 0x2a);
-    w->m_size = 0x2c;
-    new (w) Wrapper(p14, p18, inner, desc->m_1c);
-    inner->removeReference();
-    w->m_name = desc->m_name;
-    return w;
+    newConstraint->setName(originalConstraint->getName());
+    return newConstraint;
 }

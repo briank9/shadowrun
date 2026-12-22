@@ -1,0 +1,1 @@
+00693370	100.0	2400	20	default	improved from 88.3%: plain sister-style Init() helpers (from 00638370) + dead UserIdentifier pair Set in m1 (DSE, constant load stays early) + ref-form na.b44/Pair4.b; constcheck OK

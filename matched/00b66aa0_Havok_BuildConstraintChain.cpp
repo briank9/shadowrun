@@ -1,4 +1,7 @@
-// STATUS: 88.4%
+// STATUS: MATCH
+// hkConstraintChainUtil::buildPoweredChain. Frame slots fixed with point-24 slot structs: M = motors[3] in a union with the
+// storage of the first two hkErrStreams, L = {swap temp in a union with the third hkErrStream, pivotA, pivotB, relative};
+// hkErrStream is 0xc bytes (vptr, memSize/refcount, m_writer).
 // FLAGS: /O2 /Gy /GS-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
@@ -11,11 +14,12 @@ struct hkThreadMemory {
 struct hkStreamWriter;
 struct hkOstream {
   void* vptr;
+  unsigned short m_memSizeAndFlags; short m_referenceCount;
   hkStreamWriter* m_writer;
   hkOstream& operator<<(const char* s);            // 0xa4a3f0
 };
 struct hkErrStream : hkOstream {
-  int m_pad8[4];
+
   hkErrStream(void* buf, int bufSize);             // 0xa4aa60
   ~hkErrStream();                                  // 0xa4a860
 };
@@ -104,12 +108,16 @@ struct hkConstraintChainInstance : hkReferencedObject {
 int getConstraintPivots(const hkConstraintInstance* constraint, hkVector4& a, hkVector4& b);
 int getConstraintMotors(const hkConstraintData* data, hkConstraintMotor*& a, hkConstraintMotor*& b, hkConstraintMotor*& c);
 
-static __forceinline void report(int id, const char* message, int line) {
+// HK_WARN body with the hkErrStream built in caller-provided storage so it shares the original's frame slots
+inline void* operator new(unsigned int, void* p) { return p; }
+static __forceinline void report2(void* mem, int id, const char* message, int line) {
   char buf[512];
-  hkErrStream out(buf, sizeof(buf));
+  new (mem) hkErrStream(buf, sizeof(buf));
+  hkErrStream& out = *(hkErrStream*)mem;
   out << message;
   g_hkErrorInstance->message(1, id, buf,
     "G:\\dev\\external\\Havok\\4.5\\PC\\sdk\\include\\physics\\hkutilities\\constraint\\hkConstraintChainUtil.cpp", line);
+  out.~hkErrStream();
 }
 
 // FUNCTION: 00b66aa0
@@ -123,20 +131,22 @@ hkConstraintChainInstance* Havok_BuildConstraintChain(const hkArray<hkConstraint
   chain->addEntity(first);
 
   for (int i = 0; i < constraints.size; ++i) {
-    hkVector4 a, b;
+    struct M { union { hkConstraintMotor* motors[3]; int o[3]; }; } m;
+    hkConstraintMotor** motors = m.motors;
+    struct L { union { float t[4]; int o3[3]; }; hkVector4 a; hkVector4 b; hkQuaternion relative; } l;
+    hkVector4& a = l.a; hkVector4& b = l.b; hkVector4& tmp = *(hkVector4*)l.t; hkQuaternion& relative = l.relative;
     if (getConstraintPivots(constraints[i], a, b) == 1) {
-      report(0xabbad88d, "Not supported types of constraints used to build a chain!", 183);
+      report2(m.o, 0xabbad88d, "Not supported types of constraints used to build a chain!", 183);
       data->removeReference();
       chain->removeReference();
       return 0;
     }
     if (constraints[i]->a != chain->entities.back()) {
-      hkVector4 tmp;
       tmp = a;
       a = b;
       b = tmp;
       if (constraints[i]->b != chain->entities.back()) {
-        report(0xabbad88d, "Constraints are not ordered properly ! Two consecutive constraint share no common hkEntity.", 194);
+        report2(m.o, 0xabbad88d, "Constraints are not ordered properly ! Two consecutive constraint share no common hkEntity.", 194);
         data->removeReference();
         chain->removeReference();
         return 0;
@@ -144,12 +154,10 @@ hkConstraintChainInstance* Havok_BuildConstraintChain(const hkArray<hkConstraint
     }
 
     hkConstraintInstance* const& constraint = constraints[i];
-    hkQuaternion relative;
     relative.setMulInverseMul(constraint->a->rotation, constraint->b->rotation);
-    hkConstraintMotor* motors[3];
     getConstraintMotors(constraint->data, motors[0], motors[1], motors[2]);
     if (!motors[0]) {
-      report(0xabba88d3, "No motors extracted from the original constraint.", 207);
+      report2(l.o3, 0xabba88d3, "No motors extracted from the original constraint.", 207);
       data->removeReference();
       chain->removeReference();
       return 0;
