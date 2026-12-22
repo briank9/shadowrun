@@ -3389,3 +3389,10 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Last component of a vector member stays in a register for the length, x and y reloaded -> `Vec3& vel = member;` for the whole block plus `operator[]` in the small vector methods (008ce490). `add eax,-6; cmp eax,1; ja` -> `switch` with two cases.
 - Errors per block can mislead when blocks shift: score one window between two anchor instructions plus a short load/store signature (v12.py, ga.py in matched/scratch/hard_game4/).
 - Wrong indices and offsets again hid behind the score: 00546fa0 (`b[20]`), 0075fac0 (0xc0 for 0xbb8). OPEN: 0075fac0, ours keeps a shared zero in esi.
+
+## LESSONS: JUMP TABLES AND ONE BY-VALUE READ (Dec 22; 0098a5d0 91.3, 0095a400 85.1, 0092a1b0 99.2 -> 100%)
+- Zero kept in a callee-saved register all over the function, the original uses immediates -> the cause can be ONE unrelated by-value read. Probe: `template<class T> __forceinline T Val(T x)`, wrap each value read one at a time, compile all: 165 variants, exactly one hit (0092a1b0, `End() - Begin()` with by-value iterators; a10.py in matched/scratch/hard_near4/). Try it on any file stuck above 98%, and on 0075fac0.
+- Jump table entries point to the wrong one of several identical blocks -> wrong case ORDER: cl hands out eax/ecx/edx in turn per case and merges only cases with the same register. Decode the table per case value and search the order by register (0098a5d0, com.py). check.py can print 99.9% from two swapped index bytes: trust only the word MATCH.
+- mulsd roles wrong in a whole inlined cross product, and nothing else helps -> name one operand with a `const T&` just before the call, then search the blocks after it again (0095a400).
+- An extra EH state from an explicit destructor call in `operator=` -> use a plain `Release()` (0092a1b0).
+- OPEN: 0066f4c0 84.5%, 13 rows plus slots; `unsigned index = id.Low() & 127; return done[index] != 0;` in Done() fixes one of them (inst4.py). Frame 0x94 instead of 0x9c: two StringBuffers share slots with spilled temporaries.

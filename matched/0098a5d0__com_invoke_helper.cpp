@@ -1,4 +1,4 @@
-// STATUS: 91.3%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <ole2.h>
 #include <malloc.h>
@@ -136,7 +136,7 @@ HRESULT __cdecl _com_invoke_helper(IDispatch* object, DISPID id, WORD flags, VAR
         case VT_DATE: *(DATE*)result = value.date; break;
         case VT_BSTR: *(BSTR*)result = value.bstrVal; break;
         case VT_DISPATCH: *(IDispatch**)result = value.pdispVal; break;
-        case VT_ERROR: case VT_HRESULT: case VT_RECORD: *(SCODE*)result = value.scode; break;
+        case VT_HRESULT: case VT_RECORD: case VT_ERROR: *(SCODE*)result = value.scode; break;
         case VT_BOOL: *(VARIANT_BOOL*)result = value.boolVal; break;
         case VT_VARIANT: *(VARIANT*)result = value; break;
         case VT_UNKNOWN: *(IUnknown**)result = value.punkVal; break;
@@ -149,15 +149,16 @@ HRESULT __cdecl _com_invoke_helper(IDispatch* object, DISPID id, WORD flags, VAR
         case VT_UINT: *(UINT*)result = value.uintVal; break;
         case VT_I8: *(LONGLONG*)result = value.llVal; break;
         case VT_UI8: *(ULONGLONG*)result = value.ullVal; break;
+        case VT_RECORD | VT_BYREF: *(void***)result = (void**)value.byref; break;
         case VT_I2 | VT_BYREF: *(short**)result = (short*)value.byref; break;
         case VT_I4 | VT_BYREF: *(long**)result = (long*)value.byref; break;
         case VT_R4 | VT_BYREF: *(float**)result = (float*)value.byref; break;
         case VT_R8 | VT_BYREF: *(double**)result = (double*)value.byref; break;
         case VT_DATE | VT_BYREF: *(DATE**)result = (DATE*)value.byref; break;
         case VT_CY | VT_BYREF: *(CY**)result = (CY*)value.byref; break;
-        case VT_DISPATCH | VT_BYREF: *(IDispatch***)result = (IDispatch**)value.byref; break;
         case VT_BSTR | VT_BYREF: *(BSTR**)result = (BSTR*)value.byref; break;
-        case VT_ERROR | VT_BYREF: *(SCODE**)result = (SCODE*)value.byref; break;
+        case VT_DISPATCH | VT_BYREF: *(IDispatch***)result = (IDispatch**)value.byref; break;
+        case VT_ERROR | VT_BYREF: case VT_HRESULT | VT_BYREF: *(SCODE**)result = (SCODE*)value.byref; break;
         case VT_BOOL | VT_BYREF: *(VARIANT_BOOL**)result = (VARIANT_BOOL*)value.byref; break;
         case VT_VARIANT | VT_BYREF: *(VARIANT**)result = (VARIANT*)value.byref; break;
         case VT_UNKNOWN | VT_BYREF: *(IUnknown***)result = (IUnknown**)value.byref; break;
@@ -170,8 +171,6 @@ HRESULT __cdecl _com_invoke_helper(IDispatch* object, DISPID id, WORD flags, VAR
         case VT_UINT | VT_BYREF: *(UINT**)result = (UINT*)value.byref; break;
         case VT_I8 | VT_BYREF: *(LONGLONG**)result = (LONGLONG*)value.byref; break;
         case VT_UI8 | VT_BYREF: *(ULONGLONG**)result = (ULONGLONG*)value.byref; break;
-        case VT_HRESULT | VT_BYREF: *(HRESULT**)result = (HRESULT*)value.byref; break;
-        case VT_RECORD | VT_BYREF: *(void***)result = (void**)value.byref; break;
         default:
             if (resultType & VT_ARRAY) {
                 *(SAFEARRAY**)result = value.parray;

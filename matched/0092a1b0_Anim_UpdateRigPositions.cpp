@@ -1,5 +1,6 @@
-// STATUS: 99.2% 603 of 607 instructions exact. Left: add esp,0x10 and the IAT load after Text_ExpandTimeTokens are swapped (3 rows), one EH state number is 5 instead of 4;
-// both come from the explicit this->~WS() in WS::operator= (without it the zero constant takes ebx for the whole function, 13.6%).
+// STATUS: MATCH
+// HUD icon list: draws the background, two icons and a name per row, then balance and title text.
+// DOES: [HUD] Draws the HUD icon list: background, icons, names, balance and title text.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();             // 00466680
@@ -21,7 +22,7 @@ struct WS {
             Free(Count());
     }
     __forceinline WS& operator=(const WS& s) {
-        this->~WS();
+        Release();
         const wchar_t* p = s.data; data = p;
         if (p) InterlockedIncrement((long*)p - 1);
         return *this;
@@ -39,15 +40,15 @@ struct Value {
 template<class T> struct Vector {
     int allocator;
     T *first, *last, *end;
-    unsigned Size() const { return !first ? 0 : unsigned(last - first); }
+    unsigned Size() const { return !first ? 0 : unsigned(End() - Begin()); }
     T& operator[](int n) { T* p = first; p += n; return *p; }
-    struct It { T* p; It() {} It(T* q) : p(q) {} It operator+(int n) const { It t = *this; t.p += n; return t; } };
+    struct It { T* p; int operator-(It o) const { return p - o.p; } It() {} It(T* q) : p(q) {} It operator+(int n) const { It t = *this; t.p += n; return t; } };
     void Append(const T&);                                         // 005a7fd0
     void Insert(It, unsigned, const T&);                           // 00924c50
     struct Cursor { T* p; Cursor() {} };
     Cursor Erase(It, It);                                          // 009245f0
-    It Begin() { return It(first); }
-    It End() { return It(last); }
+    It Begin() const { return It(first); }
+    It End() const { return It(last); }
     __forceinline void Resize(unsigned count, T value) {
         if (Size() < count)
             Insert(End(), count - Size(), value);
