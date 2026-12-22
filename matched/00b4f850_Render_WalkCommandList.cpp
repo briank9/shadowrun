@@ -1,5 +1,6 @@
-// STATUS: 49.3% Register arguments for the three static helpers differ, changing the switch body and jump table.
-// FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+// Helpers copied from the matched 00b4f740/00b4f790/00b4f7f0 shapes; /arch:SSE2 turns off their ebx/eax register arguments.
 struct hkStreamWriter;
 struct hkOstream {
   void* vptr;
@@ -41,40 +42,43 @@ void reserve(void*, int, int);
 struct Pointers {
   hkPointer* data;
   int size, capacityAndFlags;
-  hkPointer* expandBy(int n) {
-    int old = size, next = old + n;
-    int capacity = capacityAndFlags & 0x3fffffff;
-    if (next > capacity) reserve(this, next < 2*capacity ? 2*capacity : next, sizeof(hkPointer));
-    size = next;
-    return data + old;
-  }
+  __forceinline hkPointer* expandBy(int n) { int old = size; int ns = old + n; int c = capacityAndFlags & 0x3fffffff; if (c < ns) { int d = c * 2; reserve(this, ns < d ? d : ns, 8); } size = ns; return data + old; }
 };
 
 int Render_WalkCommandList(void* obj, const hkClass& cls, Pointers& out);
 
-static __declspec(noinline) int walkStructs(Pointers& out, int n, const hkClass& cls, void* p) {
-  int step = cls.getObjectSize();
-  for (int i = 0; i < n; ++i) {
-    if (Render_WalkCommandList(p, cls, out) == 1) return 1;
-    p = (char*)p + step;
+static __declspec(noinline) int walkStructs(char* begin, const hkClass* type, int count, Pointers* out) {
+  int stride = type->getObjectSize();
+  int i = 0;
+  if (count > 0) {
+    char* p = begin;
+    do {
+      if (Render_WalkCommandList(p, *type, *out) == 1) return 1;
+      ++i;
+      p += stride;
+    } while (i < count);
   }
   return 0;
 }
 
-static __declspec(noinline) void appendPointers(Pointers& out, int n, const hkClass& cls, void** p) {
-  hkPointer* items = out.expandBy(n);
-  for (int i = 0; i < n; ++i) {
-    items[i].address = p++;
-    items[i].type = &cls;
-  }
+static __declspec(noinline) void appendPointers(Pointers& a, void** k, const hkClass* v, int n)
+{
+    hkPointer* o = a.expandBy(n);
+    for (int i = 0; i < n; ++i) { o[i].address = k + i; o[i].type = v; }
 }
 
-static __declspec(noinline) void appendVariants(Pointers& out, int n, hkVariant* p) {
-  hkPointer* items = out.expandBy(n);
-  for (int i = 0; i < n; ++i) {
-    items[i].address = &p[i].object;
-    items[i].type = p[i].type;
-  }
+struct SP { hkVariant* p; };
+static __declspec(noinline) void appendVariants(SP sp, int count, Pointers* vec) {
+    hkVariant* src = sp.p;
+    int old = vec->size;
+    int size = old + count;
+    int capacity = vec->capacityAndFlags & 0x3fffffff;
+    if (capacity < size) {
+        int doubled = capacity * 2;
+        reserve(vec, size < doubled ? doubled : size, sizeof(hkPointer));
+    }
+    vec->size = size;
+    hkPointer* dst = vec->data + old; for (int i = 0; i < count; i++) { dst[i].address = &src[i].object; dst[i].type = src[i].type; }
 }
 
 // FUNCTION: 00b4f850
@@ -90,7 +94,7 @@ int Render_WalkCommandList(void* obj, const hkClass& cls, Pointers& out) {
     case 20:
       if (m.subtype == 25) {
         int n = m.getCstyleArraySize() ? m.getCstyleArraySize() : 1;
-        appendPointers(out, n, m.getStructClass(), (void**)p);
+        appendPointers(out, (void**)p, &m.getStructClass(), n);
       }
       break;
     case 22: case 23: case 26: {
@@ -98,25 +102,31 @@ int Render_WalkCommandList(void* obj, const hkClass& cls, Pointers& out) {
       Array& a = *(Array*)p;
       if (!a.data) break;
       if (type == 20)
-        appendPointers(out, a.size, m.getStructClass(), (void**)a.data);
+        appendPointers(out, (void**)a.data, &m.getStructClass(), a.size);
       else if (type == 25) {
-        if (walkStructs(out, a.size, m.getStructClass(), a.data) == 1) return 1;
-      } else if (type == 28)
-        appendVariants(out, a.size, (hkVariant*)a.data);
+        if (walkStructs((char*)a.data, &m.getStructClass(), a.size, &out) == 1) return 1;
+      } else if (type == 28) {
+        SP sp = { (hkVariant*)a.data };
+        appendVariants(sp, a.size, &out);
+      }
       break;
     }
     case 27: {
       HomogeneousArray& a = *(HomogeneousArray*)p;
-      if (a.data && a.type && walkStructs(out, a.size, *a.type, a.data) == 1) return 1;
+      if (a.data && a.type && walkStructs((char*)a.data, a.type, a.size, &out) == 1) return 1;
       break;
     }
-    case 25:
-      if (walkStructs(out, m.getCstyleArraySize() ? m.getCstyleArraySize() : 1, m.getStructClass(), p) == 1)
+    case 25: {
+      const hkClass& sc = m.getStructClass();
+      if (walkStructs((char*)p, &sc, m.getCstyleArraySize() ? m.getCstyleArraySize() : 1, &out) == 1)
         return 1;
       break;
-    case 28:
-      appendVariants(out, m.getCstyleArraySize() ? m.getCstyleArraySize() : 1, (hkVariant*)p);
+    }
+    case 28: {
+      SP sp = { (hkVariant*)p };
+      appendVariants(sp, m.getCstyleArraySize() ? m.getCstyleArraySize() : 1, &out);
       break;
+    }
     default: {
       char buf[512];
       hkErrStream ostr(buf, sizeof(buf));

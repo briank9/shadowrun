@@ -1,0 +1,2 @@
+004fd1e0	100.0	900	14	default	improved from 95.6%: MATCH; sister 004fedb0 member Cross/operator- shape + inline EqualB(a,b) {if (AbsF(a-b) <= eps) return true; return false;}
+00b4f850	100.0	900	12	/O2 /Gy /GS-	improved from 49.3%: MATCH; dropped /arch:SSE2 (it disables static register-arg conventions), copied matched helper shapes, appendVariants(SP, int, Pointers*) param order

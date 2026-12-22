@@ -1,4 +1,5 @@
-// STATUS: 95.7%
+// STATUS: 96.0% x*inv mulsd dest (ours inv reg, orig x reg) + x/y/z load/cvtps2pd order in Normalized; dead Pad block (knobs) fixes nothing structural
+__forceinline float Pad(float a) { float q = a; return q; }
 #include <math.h>
 
 struct Vec3 {
@@ -80,7 +81,7 @@ void Timer::UpdateSpawnProbe(Entity* entity)
         Vec3 pos;
         entity->GetPositionWithOffset(&pos);
         Vec3 direction = entity->direction;
-        Vec3 end = pos + direction.Normalized() * 2.0f;
+        Vec3 end = pos + direction.Normalized() * 2.0f; { float q = Pad(Pad(start * entity->direction.x)); }
 
         Entry* entry = entity->handle.GetEntry();
         Vec4 from, to;

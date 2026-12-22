@@ -1,0 +1,1 @@
+00bea300	100.0	1500	9	/O2 /Gy	improved from 94.4%: MATCH. Fixed rotate z typo (m[1].z -> m[2].z; old 95.3% file was wrong code). Staged sinks: per-site rotate copies + dummy const float& refs + angular.y self-assign fixed rotates; *J_(&directionA) on linearA copy and *J_(&scaled) on linearB copy fixed cross #1.

@@ -1,5 +1,8 @@
-// STATUS: 95.5% Five{f1e0=5} between Part and Q fixed EH-state/f1e0 scheduling; left: T4 4-vs-0x80000000 load order, Str n/p store order, lea q1 vs h1d0
+// STATUS: MATCH
 #include <string.h>
+#include <intrin.h>
+template<class T> inline T Tn(T x) { return x ? x : x; }
+
 struct Hd { int lo, hi; Hd() : lo(0), hi((int)0x80000000) {} };
 struct NameBuf { int name[0x10]; NameBuf() { *(char*)name = 0; } };
 struct Addr54 : NameBuf { virtual void v0(); };          // vt 0xf0cc48
@@ -19,7 +22,7 @@ struct Str {
     short* p;
     int f170;
     int cap;
-    Str() { p = &buf; *p = 0; n = 0; cap = 0x12; }
+    Str() { short* q = &buf; n = 0; *q = 0; p = q; cap = 0x12; _ReadWriteBarrier(); }
 };
 struct Part {                                           // +0x168
     Str s;
@@ -34,7 +37,7 @@ struct Part {                                           // +0x168
 };
 struct Tail { Hd h1d0; int f1d8, f1dc; };
 struct Five { int f1e0, f1e4; Five() : f1e0(5) {} };
-struct T4 { int a, b; T4() { a = 4; b = (int)0x80000000 + (a - 4); } };
+struct T4 { int a, b; T4() : a(4), b((int)0x80000000) {} };
 struct Q {                                              // 0x198 bytes
     int pad[0x64];
     int f190;
@@ -109,6 +112,7 @@ struct Conduit {
 // FUNCTION: 0066c4a0
 Conduit::Conduit() : f154(4), f158(0), f15c((int)0x80000000), f160((int)0x80000000)
 {
+    _ReadWriteBarrier();
     f4c = 0;
     b97f8 = false;
     pipe.owner = this;

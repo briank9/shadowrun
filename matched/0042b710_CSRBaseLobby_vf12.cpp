@@ -1,4 +1,4 @@
-// STATUS: 43.3% this now in ebx. User pointer spills and the width and storage of the readiness flag still differ.
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -173,18 +173,16 @@ void CSRBaseLobby::vf12()
             Wrap_InitQuadThenInvoke(f3513c, (int)t[g_lang]);
         }
         Sub* sub = g_game.GetSub();
-        int ok;
+        bool ok;
         if (sub->fc9) {
             ok = true;
             GameUser* u1 = 0;
-            GameUser* u2;
+            GameUser* u2 = 0;
             Sub* s = g_game.GetSub();
             if (Has(s->id1))
                 u1 = g_game.CastUser(s->GetId1());
             if (Has(s->id2))
                 u2 = g_game.CastUser(s->GetId2());
-            else
-                u2 = 0;
             if (u1 && u2) {
                 if (u2->cmp.CompareField0x44(&u1->cmp)) {
                     ok = true;
@@ -192,9 +190,12 @@ void CSRBaseLobby::vf12()
                     if (!f35109) {
                         f3510a = 1;
                         PostAlertCommand(xuiScene, 0x28);
+                        f35109 = 1;
+                        ok = false;
+                    } else {
+                        f35109 = 1;
+                        ok = false;
                     }
-                    ok = false;
-                    f35109 = 1;
                 }
                 if (g_11b63dd)
                     ok = false;
@@ -224,11 +225,14 @@ void CSRBaseLobby::vf12()
                 f->Fwd1(g_109ac98);
                 f->Fwd2(0, g_109ac98);
                 UserId id = sub->uid;
+                int lo;
                 if (id.IsDefaultRange())
-                    id.lo = g_10c7520;
-                else
-                    id = sub->uid;
-                Wrap_CtorCall6(id.lo);
+                    lo = g_10c7520;
+                else {
+                    lo = sub->uid.lo;
+                    id.hi = sub->uid.hi;
+                }
+                Wrap_CtorCall6(lo);
             }
         }
         if (g_11b6407 && g_game.GetFlag() && g_10e144c) {

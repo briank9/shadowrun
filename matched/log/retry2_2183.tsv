@@ -1,0 +1,1 @@
+0066c4a0	100.0	900	12	default	improved from 96.7%: MATCH; Str ctor `short* q=&buf; n=0; *q=0; p=q; cap=0x12; _ReadWriteBarrier();` + _ReadWriteBarrier() at start of Conduit body (EH state 3 store before push), T4 plain init list

@@ -1,0 +1,1 @@
+007c5cc0	95.6	1500	35	default	unchanged: true order is Resize(Count()+1) then Add (90.5% but fewer insn diffs); Count vptr copy mov edx,edi and Add arg/vptr load order resist 200+ join/shape/noalias/restrict/inline variants

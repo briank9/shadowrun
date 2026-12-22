@@ -1,0 +1,1 @@
+0077eef0	96.0	2400	25	default	improved from 95.7%: knobs dead Pad(Pad(start*entity->direction.x)) after end line; x*inv mulsd dest invariant over ~1500 variants (operator*/Normalized/sum/accumulator/scalar-wrapper/leaf/dummy-ref/dead-Pad/early-shape/flags)

@@ -1,5 +1,6 @@
-// STATUS: 84.9% - unneeded volatile removed; 596 bytes each, second frame handle reload vs ECX reuse and Create argument register order differ
+// STATUS: 85.4% second frame handle index reloads [esi+0x60] (orig reuses ecx = first hh) and Create arg regs eax/edx swapped
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
@@ -22,7 +23,7 @@ __forceinline void* ResolvePre(HandleEntry* p, unsigned h) {
   return 0;
 }
 __forceinline void* ResolveMid(HandleEntry* p, unsigned h) {
-  HandleEntry* q = p;
+  volatile HandleEntry* q = p;
   void* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o;
@@ -86,15 +87,14 @@ void Action::QueueChanges(int n, Biped* b) {
   World* world = g_world;
   Source* s = (Source*)ResolvePre(&g_HandleTable[source & 0xffff], source);
   for (int i = 0; i < n; ++i) {
-    if (b->CanChange(s->key)) {
+    if (b->CanChange(J_(s->key))) {
       Vec3 p;
       p = ((Frame*)ResolveMid(&g_HandleTable[b->frame & 0xffff], b->frame))->matrix.pos;
       Euler angles;
       angles.FromMatrix(((Frame*)ResolveMid(&g_HandleTable[b->frame & 0xffff], b->frame))->matrix);
-      const ResourceId& id = d->id;
       Factory* f = g_factory;
-      Entity* entity = f->Create(id, p, angles, 1);
-      char entry = b->NextEntry(s->key, 1);
+      Entity* entity = f->Create(d->id, p, angles, 1);
+      char entry = b->NextEntry(J_(s->key), 1);
       world->QueueApply(new BipedProjectileChange(b, entity, s->key, entry, 1));
     }
   }

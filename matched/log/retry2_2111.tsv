@@ -1,0 +1,3 @@
+00c1f260	31.3	1500	22	/O2 /Gy	improved from 11.2%: static noinline register-arg helper (esi/edi/edx) + dummy caller, V2 struct for cur/prev, J_(&x)[0] square leaves; x87 copy counts in loop differ
+005274a0	95.2	400	2	default	unchanged: dead end (TRE loop-head reload of row1/col1, al/cl swap); 16 new variants (height/width decl order, copies/refs of row1/col1, named tail args, index local, break+if tail) all 95.2 or worse
+008647d0	85.4	1300	20	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 84.9%: d->id inline in Create + knobs J_(s->key) x2; second frame index reload (orig CSEs b->frame across volatile handle copy) unsolved: volatile/noalias/restrict/const/by-ref helper variants all reload
