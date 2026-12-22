@@ -1,4 +1,4 @@
-// STATUS: 99.3%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern "C" {
@@ -17,6 +17,7 @@ extern void* g_stringHeap;
 struct String {
     char* data;
 
+    const char* c_str() const { return data; }
     long* Count() const { return reinterpret_cast<long*>(data) - 1; }
     void AddRef() {
         if (data)
@@ -33,7 +34,7 @@ struct String {
     String& operator=(const String& other) {
         Release();
         data = other.data;
-        AddRef();
+        if (data) { long* r_ = (long*)(other.Count()); InterlockedIncrement(r_); }
         return *this;
     }
     __declspec(noinline) String(const char* s, unsigned length) {
@@ -90,7 +91,7 @@ String String::CollapseParentDirectories() const
 {
     String result(*this);
     result.MakeUnique();
-    while (char* parent = strstr(result.data, "\\..\\")) {
+    while (char* parent = strstr(result.c_str(), "\\..\\")) {
         String prefix(result.data, parent - result.data);
         char* start = prefix.data;
         char* slash = strrchr(start, '\\');

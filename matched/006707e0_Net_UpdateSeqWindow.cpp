@@ -1,4 +1,4 @@
-// STATUS: 99.4% improved from 98.0% by knobs: J_(f->seq) L121. Was: push n/lea order before ReadBits/WriteBits and eax/ecx swap in the log args
+// STATUS: MATCH (was 99.4%): per-branch ReadBits/WriteBits with J_ on the WriteBits address (two-stage hoist gives push n first), J_(g_fragLog), named Stream* t after the bits call
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 006707e0
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
@@ -18,7 +18,7 @@ extern LogObj* g_fragLog;
 
 __forceinline LogObj* FragLog()
 {
-    LogObj* p = g_fragLog;
+    LogObj* p = J_(g_fragLog);
     if (p == 0) {
         GetCS()->Enter();
         p = g_fragLog;
@@ -49,12 +49,12 @@ struct Stream {
     void ReadBits(BitBuf* b, unsigned n);   // 0x65e0b0
     void WriteBits(BitBuf* b, unsigned n);  // 0x65e110
 };
-__forceinline void SerBits(Stream* s, BitBuf* b, unsigned n) { if (s->mode == 2) s->ReadBits(b, n); else s->WriteBits(b, n); }
 struct Frag {
     unsigned seq;
     bool last;
     unsigned bits;
     BitBuf data;
+    BitBuf* Data() { return &data; }
 };
 __forceinline unsigned SeqNext(unsigned a) { return (a + 1) & 0xfff; }
 __forceinline unsigned SeqAdd(int a, int b) { return (a + b) & 0xfff; }
@@ -107,8 +107,9 @@ void SeqWindow::Update(Frag* f)
         }
     } else
         n = 0x100;
-    SerBits(s, &f->data, n);
-    if (s->mode == 2) {
+    if (s->mode == 2) s->ReadBits(&f->data, n); else s->WriteBits(J_(&f->data), n);
+    Stream* t = s;
+    if (t->mode == 2) {
         f->seq = h.nseq;
         f->bits = n;
         if (last)

@@ -1,0 +1,3 @@
+00c1c550	100.0	600	4	/O2 /Gy	improved from 99.2%: MATCH with no-code self-assigns d.y = d.y; d.z = d.z; after the d loop (singles sink)
+00a81200	100.0	120	2	/O2 /Gy	improved from 99.4%: MATCH by making it __stdcall (ret 0x10, no ecx use)
+00a5f720	100.0	900	5	/O2 /Gy	improved from 7.9%: MATCH with stock Havok source (inline hkArray expandBy, real vtable hierarchy, normalize3/length3) + self-assign ray->m_end.x before add4

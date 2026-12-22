@@ -1,4 +1,4 @@
-// STATUS: 99.6%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);   // 0x4665d0
@@ -19,6 +19,22 @@ template<class T> struct Array {
                 const int old = capacity;
                 int c = n;
                 if (n >= old) c = old;
+                while (c) { --c; nd[c] = data[c]; }
+                delete[] data;
+            }
+            data = nd;
+        } else {
+            delete[] data;
+            data = 0;
+        }
+        capacity = n;
+    }
+    __forceinline void Resize2(int n) {
+        if (n == capacity) return;
+        if (n > 0) {
+            T* nd = new (g_allocDesc) T[n];
+            if (data) {
+                int c = n < capacity ? n : capacity;
                 while (c) { --c; nd[c] = data[c]; }
                 delete[] data;
             }
@@ -148,7 +164,7 @@ void ChunkyPrimitive::vf01(Stream* s, const Id& id, Ctx* c) {
         s->Read(&chunk.sa, 2).Read(&chunk.s8, 2);
         int count;
         s->Read(&count, 4);
-        chunk.items.Resize(count);
+        chunk.items.Resize2(count);
         for (int j = 0; j < count; j++) {
             unsigned __int64 resourceId = 0;
             Item& item = chunk.items.data[j];

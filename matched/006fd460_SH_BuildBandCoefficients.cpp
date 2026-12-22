@@ -1,4 +1,4 @@
-// STATUS: 99.6% one xmm5/xmm6 swap in the second store of the loop
+// STATUS: MATCH four unused const float& refs to n2 before int i = 0 fix the xmm5/xmm6 roles of the 2nd store
 #include <math.h>
 
 // FUNCTION: 006fd460
@@ -15,6 +15,7 @@ void SH_BuildBandCoefficients(float* out, const float* in, const float* dc)
     float* o2 = out + 24;
     float* o = out + 2;
     float n2 = -c2;
+    const float& d7_0 = n2; const float& d7_1 = n2; const float& d7_2 = n2; const float& d7_3 = n2;
     int i = 0;
     double k4x3 = k4 * 3.0;
     float n3 = -k3;

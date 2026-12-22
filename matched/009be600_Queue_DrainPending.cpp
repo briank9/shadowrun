@@ -1,3 +1,4 @@
+// STATUS: 30.3% PlayHistory pop loop: original keeps size in ecx and a copy in eax (mov eax,ecx; cmp eax,ebx), ours decs memory; item.m_uMultiPlay in ecx vs eax; alt while(RemoveLast()>0) form scores insn 91% (26.4%)
 // FUNCTION: 009be600
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -68,11 +69,9 @@ struct PlayHistory {
     unsigned char HistArray[32];   // +0x04
     unsigned char IsContinuous[32];// +0x24
 
+    int RemoveLast() { return --arraySize; }
     void RemoveLastAndUnset() {
-        --arraySize;
-        while (arraySize && !IsContinuous[arraySize - 1]) {
-            --arraySize;
-        }
+        for (;;) { if (!RemoveLast()) break; if (IsContinuous[arraySize - 1]) break; }
     }
 };
 
@@ -137,10 +136,7 @@ void CAkContinuousPBI::PrepareNextToPlay(bool in_bIsPreliminary) {
             }
         }
         if (m_spContList.m_pT != 0) {
-            if (m_spContList.m_pT != 0) {
-                m_spContList.m_pT->Release();
-            }
-            m_spContList.m_pT = 0;
+            m_spContList.Assign(0);
         }
     }
     m_uFlags |= 4;

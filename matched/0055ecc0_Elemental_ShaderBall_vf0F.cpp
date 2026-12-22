@@ -1,4 +1,4 @@
-// STATUS: 99.4%
+// STATUS: MATCH
 namespace std {
 class exception {
 public:
@@ -98,7 +98,7 @@ struct Entry {
 
 namespace Elemental {
 struct ShaderBall {
-  char pad_0[0x6c];
+  char pad_0[0x40];
   Entry* entries;   // 0x40
   int count;        // 0x44
   int vf0F(Array<H>* out);
@@ -110,12 +110,10 @@ int ShaderBall::vf0F(Array<H>* out) {
   out->Resize(count + base);
   int k = base;
   for (int i = 0; i < count; i++) {
-    Obj* o = entries[i].h.Get();
-    if (!o) {
-      out->Shrink(out->capacity - 1);
-    } else {
-      out->data[k++].Assign(o);
-    }
+    Entry* e = &entries[i];
+    Obj* o = e->h.Get();
+    if (!o) out->Shrink(out->capacity - 1);
+    else out->data[k++].Assign(o);
   }
   return count;
 }

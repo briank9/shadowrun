@@ -1,89 +1,124 @@
-// TARGET: 0x009d5c20
-// FUNCTION: 0x009d5c20
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// NAME: Wwise::Audio_FillSampleBuffer
 
 namespace AK {
 namespace MemoryMgr {
-    void* Malloc(long poolId, unsigned int size);
+    void* Malloc(long poolId, unsigned long size);
 }
 }
-static long g_poolId;
-void Audio_CallSourceVtbl1c(unsigned int src, void* dst, unsigned int count);
+extern long g_poolId;
 
-struct Sub64 {
-    unsigned char pad00[0x24];
-    unsigned short chanMask; // 0x24
+struct Reader {
+    void Read(unsigned int src, void* dst, unsigned int count);
+};
+
+struct FmtHdr {
+    unsigned int f00;
+    unsigned short chanMask; // 0x04
+};
+struct Fmt {
+    unsigned char pad00[0x20];
+    FmtHdr hdr;              // 0x20
 };
 struct Ctx0c {
     unsigned char pad00[0x64];
-    Sub64* fmt;              // 0x64
+    Fmt* fmt;                // 0x64
     unsigned char pad68[0x74];
     unsigned int dataBase;   // 0xdc
 };
 struct BufDesc {
-    unsigned int f00;
+    void* data;              // 0x00
     unsigned short numCh;    // 0x04
-    unsigned short pad06;
+    unsigned short validFrames; // 0x06
     unsigned short frames;   // 0x08
+    unsigned short pad0a;
+    unsigned int pad0c;
+    unsigned int consumed;   // 0x10
+    unsigned int pad14;
+    unsigned int loopEnd;    // 0x18
+    unsigned int hdr;        // 0x1c
 };
 
 struct SrcPlayer {
     unsigned char pad00[0x0c];
     Ctx0c* ctx;              // 0x0c
-    unsigned char pad10[0x10];
-    short loopFlag;          // 0x20
-    short pad22;
+    unsigned int pad10;
+    unsigned int m_14;       // 0x14
+    unsigned int pad18;
+    unsigned int m_1c;       // 0x1c
+    unsigned short loopCount;// 0x20
+    unsigned char pad22;
+    unsigned char m_23;      // 0x23
     unsigned int curOff;     // 0x24
-    unsigned int pad28;
+    unsigned int loopStart;  // 0x28
     unsigned int endOff;     // 0x2c
     unsigned int loopEnd;    // 0x30
-    unsigned int pad34;
+    unsigned int dataStart;  // 0x34
     unsigned short outStride;// 0x38
     unsigned short inStride; // 0x3a
-    unsigned char pad3c[0x20];
+    Reader reader;           // 0x3c
+    unsigned char pad3d[0x1f];
     void* buf;               // 0x5c
 
+    void Submit(unsigned int a, unsigned int b, Ctx0c* c, BufDesc* d, unsigned int consumed);
     int Audio_FillSampleBuffer(BufDesc* desc);
 };
 
+template<class T> inline T Tn(T x) { return x ? x : x; }
+
+// FUNCTION: 009d5c20
 int SrcPlayer::Audio_FillSampleBuffer(BufDesc* desc) {
     unsigned int base = ctx->dataBase;
-    if (base == 0) {
+    if (base == 0)
         return 2;
-    }
-    unsigned short ch = ctx->fmt->chanMask & 0xf;
-    desc->numCh = ch;
-    int frameBytes = (int)ch * 2;
-    void* p = AK::MemoryMgr::Malloc(g_poolId, (unsigned int)desc->frames * frameBytes);
-    buf = p;
-    if (!p) {
+    FmtHdr* hdr = &ctx->fmt->hdr;
+    desc->numCh = hdr->chanMask & 0xf;
+    int frameBytes = desc->numCh * 2;
+    void* mem = AK::MemoryMgr::Malloc(g_poolId, desc->frames * frameBytes);
+    buf = mem;
+    if (!mem)
         return 0x34;
-    }
+    unsigned char* p = (unsigned char*)mem;
+    unsigned int startOff = curOff;
     unsigned int rem = desc->frames / outStride;
     int res = 0x2d;
     while (rem != 0) {
-        if (loopFlag == 1) {
-            unsigned int avail = (loopEnd - curOff) / inStride;
-            if (avail <= rem) {
-                res = 0x11;
-                rem = avail;
+        unsigned int off = curOff;
+        if (loopCount != 1) {
+            unsigned int avail = (endOff - off) / inStride;
+            if (rem < avail) {
+                reader.Read(curOff + base, p, rem);
+                curOff += inStride * rem;
+                p += outStride * rem * frameBytes;
+                break;
             }
-            Audio_CallSourceVtbl1c(curOff + base, p, rem);
+            reader.Read(off + base, p, avail);
+            curOff = loopStart;
+            p += outStride * avail * frameBytes;
+            rem -= avail;
+        } else {
+            unsigned int avail = (loopEnd - off) / inStride;
+            if (rem >= avail) {
+                rem = avail;
+                res = 0x11;
+            }
+            reader.Read(Tn(curOff) + base, p, rem);
             curOff += inStride * rem;
+            p += outStride * rem * frameBytes;
             break;
         }
-        unsigned int avail = (endOff - curOff) / inStride;
-        if (rem < avail) {
-            Audio_CallSourceVtbl1c(curOff + base, p, rem);
-            curOff += inStride * rem;
-            break;
-        }
-        Audio_CallSourceVtbl1c(curOff + base, p, avail);
-        curOff = 0;
-        p = (unsigned char*)p + outStride * avail * frameBytes;
-        rem -= avail;
+        if (loopCount > 0)
+            loopCount--;
+    }
+    desc->validFrames = (unsigned short)((unsigned short)(p - (unsigned char*)buf) / (unsigned short)frameBytes);
+    desc->data = buf;
+    unsigned int consumed = (startOff - dataStart) * outStride / inStride;
+    Submit(m_14, m_1c, ctx, desc, consumed);
+    if (m_23) {
+        desc->hdr = hdr->f00;
+        desc->consumed = consumed;
+        desc->loopEnd = outStride * loopEnd / inStride;
     }
     return res;
 }

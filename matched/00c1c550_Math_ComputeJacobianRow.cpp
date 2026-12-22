@@ -1,4 +1,4 @@
-// STATUS: 99.2% final out.y/out.z fadd operands swapped (x87 commutative order; helper forms perturb the 2nd matmul)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -53,6 +53,8 @@ void Math_ComputeJacobianRow(const Mats* m, const Body* b, const Body* c, hkVect
     hkVector4 d;
     for (int i = 0; i < 3; i++)
         (&d.x)[i] = (&b->pos.x)[i] - (&c->pos.x)[i];
+    d.y = d.y; // no-code self-assigns fix the final out.y/out.z fadd operand order
+    d.z = d.z;
     r1.x = r1.x - r2.x;
     r1.y = r1.y - r2.y;
     r1.z = r1.z - r2.z;

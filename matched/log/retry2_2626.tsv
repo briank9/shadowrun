@@ -1,0 +1,1 @@
+00574800	100.0	600	3	/O2 /Gy /EHsc /MD	improved from 99.6%: inner Item resize as separate Resize2 with int c = n < capacity ? n : capacity

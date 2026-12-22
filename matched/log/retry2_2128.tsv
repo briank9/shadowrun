@@ -1,0 +1,1 @@
+0046a350	100.0	900	22	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.3%: strstr(result.c_str()) via inline c_str fixed loop-cond eax and throw lea ecx; operator= AddRef as other.Count() fixed add ebp,-4
