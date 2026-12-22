@@ -1,5 +1,5 @@
-// STATUS: 45.5% (using #pragma intrinsic(fabs), extern const float kEps0001, bool checks)
-extern "C" double __cdecl fabs(double);
+// STATUS: MATCH
+#include <math.h>
 #pragma intrinsic(fabs)
 inline float fabsf_(float x) { return (float)fabs((double)x); }
 
@@ -27,23 +27,25 @@ struct Track {
 
 float __cdecl Math_ModFloat(float);
 
+inline bool IsSmall(float x) { return fabsf_(x) <= 0.034906585f; }
+inline float absd(double x) { return (float)fabs(x); }
+
 // FUNCTION: 00bc94a0
 unsigned char Track::UpdateAngleRateLimited(double param_1, float* param_2) {
   float fVar3 = 0.0f;
   float fdiff = (float)(param_1 - d40);
-  if (fabsf_(fdiff) > kEps0001) {
+  if (!(fabsf_(fdiff) <= kEps0001)) {
     float d = *param_2 - f94;
     fVar3 = Math_ModFloat(d) / fdiff;
   }
-  f94 = *param_2;
+  float* pf = &f94; *pf = *param_2;
   f98 = fVar3;
   if (param_1 - d78 > (double)f00) {
-    if ((double)(*param_2 - f30) > 0.01) {
+    if ((double)(*param_2 - f30) > (double)0.01f) {
       d80 = param_1;
     }
-    bool b1 = (fabsf_(fVar3) <= 0.034906585f);
-    bool b2 = (fabsf_(f34) <= 0.034906585f);
-    if (b1 != b2) {
+    bool b1 = IsSmall(fVar3) ? true : false;
+    if (b1 ^ (IsSmall(f34) ? true : false)) {
       d78 = param_1;
       return 1;
     }
@@ -54,15 +56,17 @@ unsigned char Track::UpdateAngleRateLimited(double param_1, float* param_2) {
       dt = 0.5f;
     }
     float fVar2 = Math_ModFloat((float)((double)f34 * (double)dt + (double)f30));
-    fVar2 = (float)fabs((double)Math_ModFloat(*param_2 - fVar2));
+    fVar2 = Math_ModFloat(*param_2 - fVar2);
+    fVar2 = fabsf(fVar2);
     if (fVar2 > f08) {
       d78 = param_1;
       return 1;
     }
   }
-  if ((param_1 - d78 <= (double)f04 || param_1 - d80 >= 1.0) && param_1 - d78 <= 5.0) {
-    return 0;
+  double dt78 = param_1 - d78;
+  if ((dt78 > (double)f04 && 1.0 > param_1 - d80) || dt78 > 5.0) {
+    d78 = param_1;
+    return 1;
   }
-  d78 = param_1;
-  return 1;
+  return 0;
 }

@@ -1,0 +1,1 @@
+00b353f0	65.5	1500	24	/O2 /Gy /GS-	improved from 11.0%: rewrote as hkpMoppKDopGeometriesVirtualMachine::queryRec (case order from asm blocks, 0x18-byte query, real strings + line 0x251, for-loop command load, named float intermediates, commands += offL, hkBool helper arg); left: K-DOP [8*idx+this] offset addressing (24 bytes long), temp regs in 0x10/0x23
