@@ -1,5 +1,6 @@
-// STATUS: 59.1% - unneeded volatile removed; chunk iteration, list insertion and stack slots differ
+// STATUS: 98.8% improved from 59.1%: &chunks[j] + J_(c->flags + 1), volatile item read, J_(MakeReadCommand), Insert with named head->next + key locals; left: rem imul scheduled after the chunks load (4 insns, inert to ~400 source/join variants)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <new>
 
 struct _CRITICAL_SECTION { int d[6]; };
@@ -42,8 +43,10 @@ struct RequestList {
   Node* Buynode(Node*, Node*, Request* const&);
   void Grow(unsigned);
   __forceinline void Insert(Request* req) {
-    Node* pos = List_LowerBoundCompare(head->next, head, req, CompareRequests, 0).node;
-    Node* node = Buynode(pos, pos->prev, req);
+    Node* f = head->next;
+    Request* key = req;
+    Node* pos = List_LowerBoundCompare(f, head, key, CompareRequests, 0).node;
+    Node* node = Buynode(pos, pos->prev, key);
     Grow(1);
     pos->prev = node;
     node->prev->next = node;
@@ -57,6 +60,7 @@ struct ReadCommand {
   RequestList requests;
   ReadCommand(MappedFile* owner, unsigned first, unsigned last, int prio) throw();   // 004994c0
   int Release(int n);                // 004bce40
+  void AddRequest(Request* r) { requests.Insert(r); }
   static void* operator new(unsigned int sz) {
     void* p = Mem_AllocWithTlsHeap(sz, g_cmdHeap);
     if (!p) throw std::bad_alloc();
@@ -95,7 +99,7 @@ struct MappedFile {
   int pad_14[5];
   Waiter* waiter;         // +0x28
   _CRITICAL_SECTION cs;   // +0x2c
-  Chunk* At(int i) { return &chunks[i]; }
+  Chunk* At(int i) { return J_(&chunks[i]); }
   void SubmitRead(Request* req);
 };
 
@@ -112,24 +116,24 @@ void MappedFile::SubmitRead(Request* req)
   Chunk* pending = 0;
   Chunk* previous = 0;
   for (unsigned j = i0; j <= i1; j++) {
-    Chunk* c = At(j);
-    c->flags = At(j)->flags + 1;
+    Chunk* c = &chunks[j];
+    c->flags = J_(c->flags + 1);
     switch (*(volatile unsigned*)&c->flags & 0xc000) {
     case 0:
-      *(volatile unsigned*)&c->flags = (*(unsigned*)&c->flags & 0xffff7fff) | 0x4000;
+      *(volatile unsigned*)&c->flags = J_((*(volatile unsigned*)&c->flags & 0xffff7fff) | 0x4000);
       // Fall through to queue the read.
     case 0x4000:
     case 0x8000:
       previous = pending;
       pending = c;
-      if (!c->item)
-        c->item = MakeReadCommand(this, j, req->priority);
+      if (!*(ReadCommand* volatile*)&c->item)
+        c->item = J_(MakeReadCommand(this, j, req->priority));
     }
   }
   // Link this request to the last pending read, or complete it immediately.
   req->previous = previous;
   if (pending) {
-    pending->item->requests.Insert(req);
+    pending->item->AddRequest(req);
     ++req->refs;
     for (unsigned i = i0; i <= i1; i++) {
       Chunk* c = At(i);

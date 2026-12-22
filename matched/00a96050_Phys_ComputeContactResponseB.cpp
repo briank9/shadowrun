@@ -1,4 +1,5 @@
-// STATUS: 89.0%
+// STATUS: MATCH
+// stock form copied from sister 00a962e0: gsk.init(shapeA, shapeB, m_cache) helper, hkBool returned by value (sret), __restrict on shapeA
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } };
@@ -25,6 +26,7 @@ struct hkpConvexShape {
 
 struct hkpCdBody { const hkpConvexShape* m_shape; unsigned m_shapeKey; const hkTransform* m_motion; };
 struct hkpCollisionInput { int pad; float m_tolerance; };
+struct hkpGskCache { unsigned short m_vertices[4]; unsigned char m_dimA, m_dimB, m_maxDimA, m_maxDimB; };
 
 struct Sub40 { void set(const hkTransform* t, void* out); };
 struct GskOut {
@@ -42,42 +44,38 @@ struct hkpGsk {
     int pad18[2];
     hkVector4 m_verticesA[12];
     hkVector4 m_verticesB[10];
+    __forceinline void init(const hkpConvexShape* shapeA, const hkpConvexShape* shapeB, const hkpGskCache& cache) {
+        m_z0 = 0; m_dimA = cache.m_dimA; m_dimB = cache.m_dimB; m_maxDimA = cache.m_maxDimA; m_maxDimB = cache.m_maxDimB; m_z1 = 0;
+        shapeA->convertVertexIdsToVertices(cache.m_vertices, m_dimA, &m_verticesA[0]);
+        shapeB->convertVertexIdsToVertices(cache.m_vertices + m_dimA, m_dimB, &m_verticesB[0]);
+    }
     int getClosestFeature(const hkpConvexShape* a, const hkpConvexShape* b, const hkTransform& aTb, hkVector4& sep);
-    void checkTopology(unsigned short* ids); // 0xb079e0
+    void checkTopology(hkpGskCache* c); // 0xb079e0
     void getClosestPoint(const hkVector4& sep, GskOut* out);
 };
 
 struct ContactAgent {
     char pad[0x0c];
-    unsigned short m_vertices[4];
-    unsigned char m_dimA, m_dimB, m_maxDimA, m_maxDimB;
+    hkpGskCache m_cache;
 
     // FUNCTION: 00a96050
-    void Phys_ComputeContactResponseB(hkBool* outHit, const hkpCdBody& bodyA, const hkpCdBody& bodyB,
-                                      const hkpCollisionInput& input, GskOut* out);
+    hkBool Phys_ComputeContactResponseB(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
+                                        const hkpCollisionInput& input, GskOut* out);
 };
 
-void ContactAgent::Phys_ComputeContactResponseB(hkBool* outHit, const hkpCdBody& bodyA, const hkpCdBody& bodyB,
-                                                const hkpCollisionInput& input, GskOut* out)
+hkBool ContactAgent::Phys_ComputeContactResponseB(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
+                                                  const hkpCollisionInput& input, GskOut* out)
 {
     const hkpConvexShape* shapeB = bodyB.m_shape;
-    const hkpConvexShape* shapeA = bodyA.m_shape;
+    const hkpConvexShape* __restrict shapeA = bodyA.m_shape;
     hkTransform aTb;
     aTb.setMulInverseMul(*bodyA.m_motion, *bodyB.m_motion);
     hkpGsk gsk;
-    gsk.m_dimA = m_dimA;
-    gsk.m_z0 = 0;
-    gsk.m_dimB = m_dimB;
-    gsk.m_maxDimB = m_maxDimB;
-    gsk.m_z1 = 0;
-    gsk.m_maxDimA = m_maxDimA;
-    unsigned short* ids = m_vertices;
-    shapeA->convertVertexIdsToVertices(ids, gsk.m_dimA, gsk.m_verticesA);
-    shapeB->convertVertexIdsToVertices(ids + gsk.m_dimA, gsk.m_dimB, gsk.m_verticesB);
+    gsk.init(shapeA, shapeB, m_cache);
     hkVector4 sep;
     gsk.getClosestFeature(shapeA, shapeB, aTb, sep);
     if (gsk.m_z1 != 0) {
-        gsk.checkTopology(ids);
+        gsk.checkTopology(&m_cache);
     }
     gsk.getClosestPoint(sep, out);
     const hkTransform& mA = *bodyA.m_motion;
@@ -98,9 +96,8 @@ void ContactAgent::Phys_ComputeContactResponseB(hkBool* outHit, const hkpCdBody&
         out->m_posB.x = aTb.c0.x * tx + aTb.c0.y * ty + aTb.c0.z * tz;
         out->m_posB.y = aTb.c1.x * tx + aTb.c1.y * ty + aTb.c1.z * tz;
         out->m_posB.z = aTb.c2.x * tx + aTb.c2.y * ty + aTb.c2.z * tz;
-        *outHit = true;
         out->m_posB.w = 0.0f;
-    } else {
-        *outHit = false;
+        return true;
     }
+    return false;
 }

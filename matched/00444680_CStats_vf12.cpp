@@ -1,4 +1,4 @@
-// STATUS: 89.9% structure/frame/calls right; handle copy load order + one-step register rotation after it (volatile Handle fixes regs but breaks temp slot sharing), final (q==1) gives neg/sbb instead of xor/sete
+// STATUS: MATCH (handle copied into a named local before g_svc is read into a named local; final test as int q = Query(); f15a3 != (q == 1))
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -132,7 +132,8 @@ void CStats::vf12()
         f15a0 = 1;
         if (!g_1953f7c && g_gameState == 7) {
             Sub* s = g_session.GetSub();
-            Entry* e = Lookup(g_svc, s->f20);
+            Handle h = s->f20; Svc* sv = g_svc;
+            Entry* e = Lookup(sv, h);
             if (g_11b63eb) {
                 Wrap_ClearStoreInvokeC(f15bc, 0);
             } else if (e) {
@@ -179,7 +180,8 @@ void CStats::vf12()
                 }
             }
         }
-        if (f15a3 != IsOn(f15b4))
+        int q = Query_GetValueByHandle(f15b4);
+        if (f15a3 != (q == 1))
             Wrap_ClearStoreInvokeC(f15b4, f15a3);
     }
 }
