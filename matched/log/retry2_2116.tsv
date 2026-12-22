@@ -1,0 +1,1 @@
+008201b0	91.2	2400	36	default	unchanged: lone push edi after Max static guard; extern Vec3 (no guard) places it right so the guard diamond sinks it; ~560 variants (IsMax/helpers/static placement/nest/dref/joins/extra uses/hand guard/flags/knobs) keep it or move lea edi early
