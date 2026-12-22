@@ -3327,3 +3327,4 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - `lea` chains over a buffer behind a header -> getters that call each other: `getB(n) { return (B*)(getA(n) + n); }` (00bf5d30, setup 57 wrong to 1).
 - 00bf5d30 is the solver step of a powered chain; its callers 00bf6bb0, 00bfc200, 00c02460, 00c0c220 and 00c11850 (all at or below 9%) can take its types.
 - OPEN: 00b61490, frame 0x10 too big (the original shares one slot between `normal`, `com` and the geometry). 00bf5d30, registers of the final loop.
+- Scoring many variants at once: sink.compile_many picks the compiler per file, but takes ONE flag list for the whole call. Group variants by their `// FLAGS:` line first (evalmany in some scratch lib.py files takes the flags of the first variant).
