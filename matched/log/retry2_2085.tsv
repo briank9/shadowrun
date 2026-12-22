@@ -1,0 +1,2 @@
+00b2a620	60.6	2400	28	/O2 /Gy	improved from 40.5%: Compatible inlined as if(!cond) first=R(c,d); else first=1; second=1 pre-init form keeps original allocation; second in memory not ecx
+00b65430	82.7	3900	33	/O2 /Gy /GS-	improved from 23.5%: rewritten as Havok hkConstraintUtils::convertToPowered; per-case tails cross-jumped by cl; per-class operator new with J_ on TLS index; follow-up on s19 base (1 reg: case-2 TLS eax vs edx) ~1000 variants (index forms per class, case-2 orders/joins/pairs, placement new, enum, flags) all stuck at 98.8% insn

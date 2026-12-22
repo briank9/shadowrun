@@ -1,5 +1,4 @@
-// FUNCTION: 0x0061fa40
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /arch:SSE2 /GS-
 
 #include <math.h>
@@ -39,6 +38,7 @@ public:
     void func(const void* dir, float maxSpeed);
 };
 
+// FUNCTION: 0x0061fa40
 void Havok_0061fa40::func(const void* dir, float maxSpeed) {
     int idx[4];
     idx[0] = m_indices[0];
@@ -61,7 +61,8 @@ void Havok_0061fa40::func(const void* dir, float maxSpeed) {
             v.y = d.y * s + v.y;
             v.z = d.z * s + v.z;
             v.w = d.w * s + v.w;
-            float len = (float)sqrt((double)(v.y * v.y + v.x * v.x + v.z * v.z));
+            float l2 = v.y * v.y + v.x * v.x + v.z * v.z;
+            float len = (float)sqrt((double)l2);
             if (len > maxSpeed) {
                 float scale = maxSpeed / len;
                 v.x = scale * v.x;

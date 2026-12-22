@@ -1,0 +1,2 @@
+00bdb5c0	100.0	700	8	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy	improved from 0.0%: MATCH as stock hkpSimpleWorldRayCaster::addBroadPhaseHandle; castRay hkBool read via scoped named local, one dummy const hkReal& in _setRotatedDir
+0061fa40	100.0	240	3	/O2 /arch:SSE2 /GS-	improved from 66.1%: MATCH; length squared stored to a float local before sqrt
