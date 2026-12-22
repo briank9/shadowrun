@@ -3261,3 +3261,10 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Registers rotated after a retry loop whose retry block stands before the error block -> success condition first, the error in the `else`.
 - Both loads before both stores in an 8-byte member copy -> by-value setter parameter.
 - OPEN: 00744e10 and 00744e70 (one extra `add ecx,0x10`); 00666560, 2 instructions (Format() should be void as in 00663980, then 1 and -1 swap ebx/ebp).
+
+## LESSONS: PIXELSTORM COMPONENT LOOPS (Dec 22; 006c38b0 87.2 -> 97.5%, 006c6b60 78.6 -> 93.7%, both exact size)
+- `mov eax,[n]; push eax; sub eax,[i]; push eax` in a loop, ours keeps a second countdown -> the parameter that receives `n - i` is `unsigned short`.
+- Stride `movzx` between the load of `i` and `add eax,1` -> `for (...; ++i, p += stride)`.
+- Eye position nearly right, operand order does nothing -> named references before it: `const Frame* frame = ...; const Frame& f = *frame; const Vec3& pos = f.pos;` (26 wrong instructions without them).
+- Only eax/ecx/edx rotated from one block on -> they are handed out in turn, and a block that was later merged away can shift them: test the same statement in both arms and compare the register order (tr.py in matched/scratch/hard_comp13/), not the score.
+- OPEN: 006c38b0, rotation in the 0x38 lookup and the particle loop, each solved alone, not together. 006c6b60, esi and edi swapped (64-bit handle compare) and the eye position.

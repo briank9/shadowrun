@@ -1,4 +1,4 @@
-// STATUS: 78.6% baseline verified (unchanged)
+// STATUS: 93.7% - size right, loop exact except registers; left: this/ctx swapped between edi and esi, xmm order in the eye transform
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
 
 struct Vec3 {
@@ -17,6 +17,9 @@ struct __declspec(align(16)) Frame {
     }
 };
 struct __declspec(align(16)) TubeParams { float values[16]; };
+__forceinline float InverseTranslation(const Vec3& axis, const float& nx, const float& y, const float& z) {
+    return axis.x * nx - axis.y * y - axis.z * z;
+}
 struct Context {
     char pad0[0x34c];
     float* data;
@@ -44,7 +47,7 @@ extern Type* g_tubeType;
 struct Renderer {
     int pad0[2];
     Type* type;
-    void ApplyTransformAndDraw(TubeParams*, const Vec3*, const Vec3*, const Frame*, float, int, int, void**);
+    void ApplyTransformAndDraw(TubeParams*, const Vec3*, const Vec3*, const Frame*, float, unsigned short, int, void**);
 };
 struct HandleEntry { Renderer* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -95,10 +98,10 @@ struct TubeComponent {
 void TubeComponent::vf13(Context* ctx, Table* table, unsigned pass)
 {
     const Frame& f = *table->GetFrame(ctx);
-    float py = f.pos.y;
-    Vec3 eye(-f.pos.x * f.axes[0].x - py * f.axes[0].y - f.pos.z * f.axes[0].z,
-             -f.pos.x * f.axes[1].x - py * f.axes[1].y - f.pos.z * f.axes[1].z,
-             -f.pos.x * f.axes[2].x - py * f.axes[2].y - f.pos.z * f.axes[2].z);
+    float pz = f.pos.z;
+    Vec3 eye = Vec3(InverseTranslation(f.axes[0], -f.pos.x, f.pos.y, pz),
+                    InverseTranslation(f.axes[1], -f.pos.x, f.pos.y, pz),
+                    InverseTranslation(f.axes[2], -f.pos.x, f.pos.y, pz));
     Frame copy(f);
     Vec3 up(copy.axes[0].y, copy.axes[1].y, copy.axes[2].y);
 
@@ -145,14 +148,11 @@ void TubeComponent::vf13(Context* ctx, Table* table, unsigned pass)
 
     TubeParams local;
     memcpy_s(&local, sizeof(local), initial, sizeof(local));
-    int i = 0;
-    if (n > 0) do {
+    for (int i = 0; i < n; ++i, p += stride) {
         local.values[0] = p[0];
         local.values[1] = p[2];
         e.obj->ApplyTransformAndDraw(&local, &eye, &up, (Frame*)(p + 4), p[16], n - i, n, &cursor);
-        ++i;
-        p += stride;
-    } while (i < n);
+    }
     EndPass(table);
 }
 }

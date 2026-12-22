@@ -1,4 +1,4 @@
-// STATUS: 87.2% - unneeded volatile removed; Full 1045 bytes including final loop jump. Eye transform SSE2 order and particle loop registers differ
+// STATUS: 97.5% - size right, eye transform exact; left: eax/ecx/edx rotated in the 0x38 lookup and in the particle loop (22 instructions)
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -15,6 +15,9 @@ struct __declspec(align(16)) Frame {
     }
 };
 struct __declspec(align(16)) Params { float values[16]; };
+__forceinline float InverseTranslation(const Vec3& axis, float nx, float y, float z) {
+    return axis.x * nx - axis.y * y - axis.z * z;
+}
 struct Context {
     char pad0[0x34c];
     float* data;
@@ -130,10 +133,13 @@ void ProjectionComponent::vf13(Context* ctx, Table* table, unsigned pass)
     if (params) params->Get(ctx, &src);
     Params* initial = src;
 
-    const Frame& f = *table->GetFrame(ctx);
-    Vec3 eye(-f.pos.x * f.axes[0].x - f.pos.y * f.axes[0].y - f.pos.z * f.axes[0].z,
-             -f.pos.x * f.axes[1].x - f.pos.y * f.axes[1].y - f.pos.z * f.axes[1].z,
-             -f.pos.x * f.axes[2].x - f.pos.y * f.axes[2].y - f.pos.z * f.axes[2].z);
+    const Frame* frame = table->GetFrame(ctx);
+    const Frame& f = *frame;
+    const Vec3& pos = f.pos;
+    float nx = -pos.x;
+    Vec3 eye(InverseTranslation(f.axes[0], nx, pos.y, pos.z),
+             InverseTranslation(f.axes[1], nx, pos.y, pos.z),
+             InverseTranslation(f.axes[2], nx, pos.y, pos.z));
     Frame copy(f);
     Vec3 up(copy.axes[0].y, copy.axes[1].y, copy.axes[2].y);
 
@@ -152,9 +158,9 @@ void ProjectionComponent::vf13(Context* ctx, Table* table, unsigned pass)
     if (first) {
         int* offset;
         first->Get(ctx, &offset);
-        int* volatile size;
+        int* size;
         Entry* sizeEntry = table->Find(ctx, 0x38);
-        if (sizeEntry) sizeEntry->Get(ctx, (int**)&size);
+        if (sizeEntry) sizeEntry->Get(ctx, &size);
         int n = *size;
         float* p = ctx->data + *offset;
         for (int j = 0; j < n; ++j) {
