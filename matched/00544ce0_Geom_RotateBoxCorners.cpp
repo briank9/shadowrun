@@ -1,4 +1,4 @@
-// STATUS: 93.0% plane transform and distance dot product register allocation
+// STATUS: MATCH
 extern const float g_two;                                 // 0xf1b194
 struct Vec3 { float x, y, z; };
 struct Quat { float x, y, z, w; };
@@ -38,13 +38,14 @@ struct __declspec(align(16)) Mat43 {
 struct __declspec(align(16)) Plane {
     Vec3 n;
     float d;
-    __forceinline void Transform(const Plane& p, const Mat43& inv) {
+    __forceinline Plane Transformed(const Mat43& inv) const {
         const float* m = inv.m;
-        n.x = p.n.x * m[0] + p.n.y * m[3] + p.n.z * m[6];
-        double y = p.n.y * m[4];
-        n.y = y + p.n.x * m[1] + p.n.z * m[7];
-        n.z = p.n.y * m[5] + p.n.x * m[2] + p.n.z * m[8];
-        d = p.d - m[9] * n.x - m[10] * n.y - m[11] * n.z;
+        Plane o;
+        o.n.x = n.x * m[0] + n.y * m[3] + n.z * m[6];
+        o.n.y = n.x * m[1] + n.y * m[4] + n.z * m[7];
+        o.n.z = n.x * m[2] + n.y * m[5] + n.z * m[8];
+        o.d = d - m[9] * o.n.x - m[10] * o.n.y - m[11] * o.n.z;
+        return o;
     }
     __forceinline float Distance(const Vec3& v) const {
         return n.y * v.y + n.x * v.x + n.z * v.z + d;
@@ -77,30 +78,30 @@ int OrientedBox::RotateBoxCorners(Volume* v) {
     inv.m[0] = m[0]; inv.m[1] = m[3]; inv.m[2] = m[6];
     inv.m[3] = m[1]; inv.m[4] = m[4]; inv.m[5] = m[7];
     inv.m[6] = m[2]; inv.m[7] = m[5]; inv.m[8] = m[8];
-    inv.m[9] = -cx * m[0] - m[10] * m[1] - m[11] * m[2];
-    inv.m[10] = -cx * m[3] - m[10] * m[4] - m[11] * m[5];
-    inv.m[11] = -cx * m[6] - m[10] * m[7] - m[11] * m[8];
+    { float& q = inv.m[9]; q = -cx * m[0] - m[10] * m[1] - m[11] * m[2]; }
+    { float& q = inv.m[10]; q = -cx * m[3] - m[10] * m[4] - m[11] * m[5]; }
+    { float& q = inv.m[11]; q = -cx * m[6] - m[10] * m[7] - m[11] * m[8]; }
     int result = 0;
     const Plane* src = v->planes;
     for (int i = 0; i < 5; ++i, ++src) {
-        Plane p;
-        p.Transform(*src, inv);
+        Plane p = src->Transformed(inv);
+        const Vec3& l = p.n; const float& ld = p.d;
         Vec3 nearPoint, farPoint;
-        if (p.n.x > 0.0f) {
+        if (l.x > 0.0f) {
             nearPoint.x = -extent.x;
             farPoint.x = extent.x;
         } else {
             nearPoint.x = extent.x;
             farPoint.x = -extent.x;
         }
-        if (p.n.y > 0.0f) {
+        if (l.y > 0.0f) {
             nearPoint.y = -extent.y;
             farPoint.y = extent.y;
         } else {
             nearPoint.y = extent.y;
             farPoint.y = -extent.y;
         }
-        if (p.n.z > 0.0f) {
+        if (l.z > 0.0f) {
             nearPoint.z = -extent.z;
             farPoint.z = extent.z;
         } else {

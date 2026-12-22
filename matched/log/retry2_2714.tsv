@@ -1,0 +1,1 @@
+00544ce0	100.0	3300	90	default	improved from 93.0%: MATCH (constcheck OK) - sister 004f95b0 form: Plane Transformed() returning by value in natural row order + `const Vec3& l = p.n; const float& ld = p.d;` with the corner branch tests on l.x/l.y/l.z, plus pinned inv.m[9..11] stores

@@ -1,0 +1,1 @@
+0066d790	98.0	3300	40	default	improved from 93.0%: restrict pointer-return w_timeGetTime(&t) fixes the now copy; J_ on 2nd call result with g_connected read before the copy; Owner* o local fixes logger registers; volatile head.hi turns packing off and orders Clear; only push 0 above head stores in both Ring::Clear remains

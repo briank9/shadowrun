@@ -1,0 +1,1 @@
+00878970	93.7	2400	56	default	improved from 93.4%: knobs pin on delta.y/delta.z stores fixed all 4 SSE role diffs in Normalized; event dispatch (volatile ev reload before Make call, Post vtable load order) still differs; non-volatile forms lose the ev stack slot or swap this/d (ebx/edi)
