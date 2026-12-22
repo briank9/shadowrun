@@ -1,4 +1,4 @@
-// STATUS: 29.2% Segment else leaves dir unset, Abs uses uint32 mask copy, Project uses >= g_zero ternary, split count/Resize.
+// STATUS: 76.9% frame, slots and all float code exact; left: this/center in swapped registers (ebx/edi), clamp of count (about 14 instructions)
 #include <math.h>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
@@ -68,13 +68,18 @@ struct Space {
 };
 struct World { char pad0[0x130]; Lock lock; Space* space; };
 extern World* g_world;
+inline Lock* GetLock(World* w) { return w ? &w->lock : 0; }
 struct ReadLock {
     ReadLock() { g_world->lock.Read(); }
     ~ReadLock() { g_world->lock.DoneRead(); }
 };
 struct WriteLock {
     WriteLock() { g_world->lock.Write(); }
-    ~WriteLock() { g_world->lock.DoneWrite(); }
+    ~WriteLock() {
+        World* w = g_world;
+        __assume(w != 0);
+        GetLock(w)->DoneWrite();
+    }
 };
 
 extern const float g_zero, g_one, g_epsilon;
@@ -88,10 +93,11 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) { x=v.x; y=v.y; z=v.z; return *this; }
-    Vec3 operator+(const Vec3& v) const { return Vec3(x + v.x, y + v.y, z + v.z); }
     Vec3 operator-(const Vec3& v) const { Vec3 r; r.x = x - v.x; r.y = y - v.y; r.z = z - v.z; return r; }
-    Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
+    Vec3 operator*(float s) const { Vec3 r; r.x = x * s; r.y = y * s; r.z = z * s; return r; }
     float Dot(const Vec3& v) const { return x * v.x + y * v.y + z * v.z; }
+    float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
+    Vec3& operator+=(const Vec3& v) { x += v.X(); y += v.Y(); z += v.Z(); return *this; }
     float Length() const { float sq = Dot(*this); return sqrtf(sq); }
     static const Vec3& Zero() { static Vec3 v(g_zero,g_zero,g_zero); return v; }
     static const Vec3& Epsilon() { static Vec3 v(g_epsilon,g_epsilon,g_epsilon); return v; }
@@ -104,19 +110,20 @@ struct Segment {
     float length;
     Vec3 start;
     Segment(const Vec3& a, const Vec3& b) {
+        start = a;
         Vec3 v = b - a;
         length = v.Length();
-        start = a;
-        if (length > g_epsilon) dir = v * (g_one / length);
+        if (length > g_epsilon) { float inv = g_one / length; dir.x = v.x * inv; dir.y = v.y * inv; dir.z = v.z * inv; }
         else length = 0.0f;
     }
-    Vec3 Project(const Vec3& point) const {
+    void Project(const Vec3& point, Vec3& out) const {
         float t = (point - start).Dot(dir);
-        float d = (length - t >= g_zero) ? length : t;
-        d = (t >= g_zero) ? d : g_zero;
-        Vec3 r = dir * d;
-        r.x += start.x; r.y += start.y; r.z += start.z;
-        return r;
+        float e = length - t;
+        float d = length;
+        if (!(e >= g_zero)) d = t;
+        if (!(t >= g_zero)) d = g_zero;
+        out = dir * d;
+        out += start;
     }
 };
 
@@ -134,7 +141,7 @@ template<class T> struct Handle {
         volatile HandleSlot* p = &g_slots[id & 0xffff];
         void* obj = p->object;
         unsigned tag = p->check;
-        volatile HandleSlot slot;
+        __declspec(align(8)) volatile HandleSlot slot;
         slot.object = obj;
         unsigned h = id;
         slot.check = tag;
@@ -143,7 +150,7 @@ template<class T> struct Handle {
         return 0;
     }
 };
-struct Kind { unsigned id; Kind(); Kind(const Kind&); };
+struct Kind { unsigned id; Kind(); Kind(const Kind& o) : id(o.id) {} unsigned Index() const { return (id >> 2) & 0xffff; } unsigned Variant() const { return (id >> 18) & 0x1fff; } };
 struct Target;
 struct Object {
     char pad[8];
@@ -180,11 +187,11 @@ struct RegionQuery {
 bool RegionQuery::Run(Object* owner, Object* other, int id, float amount, const Vec3& center,
                       float radius, Curve* curve, float strength, float a, int b, float c, int d)
 {
-    World* volatile world = g_world;
+    World* world = g_world;
     Vec3 low(-radius, -radius, -radius);
-    low.x += center.x; low.y += center.y; low.z += center.z;
+    low += center;
     Vec3 high(radius, radius, radius);
-    high.x += center.x; high.y += center.y; high.z += center.z;
+    high += center;
     hkAabb bounds;
     ToVector(&bounds.m_min, &low);
     ToVector(&bounds.m_max, &high);
@@ -200,17 +207,12 @@ bool RegionQuery::Run(Object* owner, Object* other, int id, float amount, const 
     }
     ErrorLog log;
     Objects objects;
-    volatile int count;
+    int count;
     {
         ReadLock lock;
         int n = phantom->count;
-        count = n;
-        if (n > 50) {
-            count = 50;
-            objects.used = count;
-        } else {
-            objects.Resize(n);
-        }
+        if (n > 50) count = 50; else count = n;
+        objects.Resize(count);
         for (int i=0; i<count; ++i) {
             void*& item = phantom->items[i];
             objects.items[i] = GetObject(item);
@@ -227,16 +229,15 @@ bool RegionQuery::Run(Object* owner, Object* other, int id, float amount, const 
             float extent;
             obj->ComputeWorldPoints(obj->target.Get(), &first, &last, &extent);
             Segment segment(first, last);
-            pos = segment.Project(center);
+            segment.Project(center, pos);
         }
-        Vec3 delta = pos - center;
         float dist = 0.0f;
+        Vec3 delta = pos - center;
         if (!delta.Near(Vec3::Zero(), Vec3::Epsilon()))
             dist = delta.Length();
         if (dist < radius) {
             if (curve) value = curve->Eval(dist / radius) * strength;
-            if (Visit(owner, obj, id, amount, pos, delta, center, (kind.id >> 2) & 0xffff,
-                      (kind.id >> 18) & 0x1fff, value, a, b, c, d))
+            if (Visit(owner, obj, id, amount, pos, delta, center, kind.Index(), kind.Variant(), value, a, b, c, d))
                 found = true;
         }
     }

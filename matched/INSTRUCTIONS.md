@@ -2874,3 +2874,12 @@ For functions where ONLY operand roles or load order of SSE2 products are left:
 - One fewer, without disturbing earlier code: move one LATE `X = Blend(...)` into an inline member, `x.SetBlend(a, b, t)`. An early one passes the problem on to its neighbour.
 - Later sites flipped -> a used component local (`float ay = a.y;`) in the helper copy just before them shifts only later sites.
 - First to try with this: 0047cea0 (`qa.w`), 004c4340 (`b0.y`), 004c1a00, 006d4940, 006cfed0.
+
+## LESSONS: RADIUS QUERY (Dec 22; 008ee680 29.2 -> 76.9%, same class as 008edaa0)
+- Slots drift by 4 bytes after each inlined handle lookup, frame 0x10 too small -> `__declspec(align(8))` on the volatile handle copy (third function with this: 00873cf0, 007aec50).
+- `addsd` with the temporary first in `v += c` -> `operator+=` reads its argument through by-value getters.
+- `movaps xmm0,t` after each of two `comisd/jae` -> separate `if (!(a >= b)) d = ...;` statements, not `?:`. The form of a clamp decides the scheduling of the math AFTER it (2,000 variants of the math alone never fixed it).
+- `mov eax,[g_world]; lea ecx,[eax+0x130]` in a lock release -> the WriteGuard destructor from 00943210.
+- `mov ecx,eax; shr ecx,0x12` between argument pushes -> getters on the id struct, not open-coded shifts.
+- `mov [n],eax; jle; mov [n],50; mov eax,[n]` is not a volatile: a clamped local that lost its register; look for what should outrank it.
+- OPEN: `this`/`center` are swapped (edi/ebx); `this` needs more weight in the second loop. Try the real visible body of 008edaa0.
