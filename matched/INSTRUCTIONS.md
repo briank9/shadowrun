@@ -2955,3 +2955,10 @@ More on visible bodies and symbol counts, from 00968600 (68.0 -> 93.4%, uses the
 - `add ecx,eax; test eax,eax; mov [global],ecx; jle`, ours stores first and then does `cmp [obj+N],0` -> the global is `static` in that .cpp (cl then knows the store cannot change the object). Other functions using it probably come from the same .cpp.
 - `mov eax,[obj+N]; mov cl,bl; add cl,al`, ours `mov al,[obj+N]; add al,bl` -> by-value getter `obj->Count()` or a named int.
 - eax/ecx/edx shifted by one across a run of calls, right again afterwards -> see which pushed loads reuse eax (value from an inline getter or an inlined constructor's parameter) and which take the next register (field read directly in the call's argument, e.g. inside the constructor body). Two loads of the wrong kind must be fixed TOGETHER: each fix alone looks useless or worse.
+
+## LESSONS: AI MAP POINTER (Dec 22; 005ed0f0 58.4 -> 100%, debug drawing of one AI navigation map node)
+- The same global pointer chain read twice in one call's arguments, `cmp eax,1; mov edx,edi; je` (second copy of the map pointer), loop counter in a stack slot, eax/ecx/edx rotated in EARLIER code -> by-value getter on the holder behind `g_world+0x3c0`: `struct MapHolder { Map* map; Map* Get() const { return map; } };`, not `*g_world->maps` (122 -> 9 wrong instructions, some of them 500 instructions earlier). Try it first in 005ee850, 005f1b70, 005e5ca0, 005e4600, 005de8f0, 005df1b0, 005e3f10, 005e57d0, 005ee1e0, 005d6260, 005dc230, 005ded50, 006059c0, 006084b0, 00608700 (found by text search, untested).
+- Loop counter in memory, ours in a register, lookup `add ecx,[edx+eax+0x30]` with base and index swapped -> `operator[]` on the list class (404 -> 128).
+- Only `lea esp,[esp]` / `lea ecx,[ecx]` padding missing before loops -> `if (x != -1) {...}` instead of `if (x == -1) continue;` (bytes 20.6 -> 100%).
+- `mov eax,[flags]; shr eax,2; test al,1` instead of `test byte [flags],4` -> bitfield read through a `bool` getter.
+- Many variants give the identical result -> toggle by-value getters per access, in all combinations.
