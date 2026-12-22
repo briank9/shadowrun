@@ -1,109 +1,110 @@
-// FUNCTION: 0x00b65a80
-// STATUS: PARTIAL 85.1%
-// FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
+// STATUS: MATCH
+// NAME: hkCharacterStateInAir::vf05
+// FLAGS: /O2 /Gy /EHsc
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+
+struct hkSimdReal {
+    float m_real;
+    __forceinline hkSimdReal() {}
+    __forceinline hkSimdReal(float x) : m_real(x) {}
+    __forceinline operator float() const { return m_real; }
+    __forceinline hkSimdReal operator-() const { return hkSimdReal(-m_real); }
+};
+typedef const hkSimdReal& hkSimdRealParameter;
 
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
+
+    __forceinline void set(float a, float b, float c, float d) {
+        x = a; y = b; z = c; w = d;
+    }
+    __forceinline void operator=(const hkVector4& a) {
+        x = a.x; y = a.y; z = a.z; w = a.w;
+    }
+    __forceinline hkSimdReal dot3(const hkVector4& a) const {
+        return hkSimdReal(x * a.x + y * a.y + z * a.z);
+    }
+    __forceinline void addMul4(hkSimdRealParameter s, const hkVector4& a) { 
+        // three unused refs: no code, they steer the x87 operand order of the other sites
+        const float& d0 = a.x; const float& d1 = a.x; const float& d2 = a.x;
+        x += s * a.x; y += s * a.y; z += s * a.z; w += s * a.w;
+    }
+    __forceinline void addMul4b(hkSimdRealParameter s, const hkVector4& a) { // per-site copy
+        x += s * a.x; y += s * a.y; z += s * a.z; w += s * a.w;
+    }
+    __forceinline void addMul4c(hkSimdRealParameter s, const hkVector4& a) { // per-site copy
+        x += s * a.x; y += s * a.y; z += s * a.z; w += s * a.w;
+    }
 };
 
-static __forceinline void copyVec4(hkVector4& dst, const hkVector4& src) {
-    dst.x = src.x;
-    dst.y = src.y;
-    dst.z = src.z;
-    dst.w = src.w;
-}
+struct hkStepInfo {
+    float m_startTime, m_endTime, m_deltaTime, m_invDeltaTime;
+};
 
 struct hkCharacterInput {
-    float m_inputLR;              // +0x00
-    float m_inputUD;              // +0x04
-    float pad_08[2];              // +0x08..+0x0f
-    hkVector4 m_up;               // +0x10
-    hkVector4 m_forward;          // +0x20
-    bool m_isSupported;           // +0x30
-    bool m_wantJump;              // +0x31
-    char pad_32[0x1e];            // +0x32..+0x4f
-    hkVector4 m_characterGravity; // +0x50
-    float pad_60[2];              // +0x60..+0x67
-    float m_stepHeight;           // +0x68
-    float pad_6c[5];              // +0x6c..+0x7f
-    hkVector4 m_velocity;         // +0x80
-    hkVector4 m_surfaceNormal;    // +0x90
+    float m_inputLR, m_inputUD;
+    bool m_wantJump;
+    hkVector4 m_up, m_forward;
+    bool m_atLadder, m_isSupported;
+    hkVector4 m_surfaceNormal, m_surfaceVelocity;
+    hkStepInfo m_stepInfo;
+    hkVector4 m_position, m_velocity, m_characterGravity;
+};
+
+struct hkCharacterOutput {
+    hkVector4 m_velocity;
+};
+
+enum hkCharacterStateType {
+    HK_CHARACTER_ON_GROUND, HK_CHARACTER_JUMPING, HK_CHARACTER_IN_AIR, HK_CHARACTER_CLIMBING
 };
 
 struct hkCharacterContext {
-    void setState(int state, const hkCharacterInput* input, hkVector4* out); // 0x00b65900
+    void setState(hkCharacterStateType, const hkCharacterInput&, hkCharacterOutput&); // 00b65900
 };
 
-struct hkMoveParams {
-    float m_gain;              // +0x00
-    int pad_04[3];             // +0x04..+0x0f
-    hkVector4 m_forward;       // +0x10
-    hkVector4 m_up;            // +0x20
-    hkVector4 m_up2;           // +0x30
-    hkVector4 m_velocity;      // +0x40
-    hkVector4 m_desiredVel;    // +0x50
-    hkVector4 m_maxVel;        // +0x60
-    hkVector4 m_gravity;       // +0x70
+struct hkCharacterMovementUtil {
+    struct hkMovementUtilInput {
+        float m_gain;
+        hkVector4 m_forward, m_up, m_surfaceNormal, m_currentVelocity, m_desiredVelocity;
+        float m_maxVelocityDelta;
+        hkVector4 m_surfaceVelocity;
+    };
+    static void calculateMovement(const hkMovementUtilInput&, hkVector4&); // 00b68180
 };
 
-extern void __cdecl hk_00b68180(const hkMoveParams* params, hkVector4* out); // 0x00b68180
-
-static __forceinline void addMul4(hkVector4& dst, float s, const hkVector4& v) {
-    dst.x += v.x * s;
-    dst.y += v.y * s;
-    dst.z += v.z * s;
-    dst.w += v.w * s;
-}
-
-class hkCharacterStateInAir {
-public:
-    char pad_00[4];
-    float m_gain;              // +0x08
-    float m_airSpeed;          // +0x0c
-
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf05(hkCharacterContext* ctx, const hkCharacterInput* input, hkVector4* out);
+struct hkCharacterStateInAir {
+    void* vtbl;
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+    float m_gain, m_speed;
+    void vf05(hkCharacterContext&, const hkCharacterInput&, hkCharacterOutput&);
 };
 
-void hkCharacterStateInAir::vf05(hkCharacterContext* ctx, const hkCharacterInput* input, hkVector4* out) {
-    if (input->m_wantJump) {
-        ctx->setState(0, input, out);
+// FUNCTION: 00b65a80
+void hkCharacterStateInAir::vf05(hkCharacterContext& context, const hkCharacterInput& input, hkCharacterOutput& output) {
+    if (input.m_isSupported) {
+        context.setState(HK_CHARACTER_ON_GROUND, input, output);
         return;
     }
-    if (input->m_isSupported) {
-        ctx->setState(3, input, out);
+    if (input.m_atLadder) {
+        context.setState(HK_CHARACTER_CLIMBING, input, output);
         return;
     }
 
-    hkMoveParams p;
-    p.m_gain = m_gain;
-    copyVec4(p.m_forward, input->m_forward);
-    copyVec4(p.m_up, input->m_up);
-    copyVec4(p.m_up2, input->m_up);
-    copyVec4(p.m_velocity, input->m_velocity);
-    p.m_desiredVel.x = input->m_inputUD * m_airSpeed;
-    p.m_desiredVel.y = m_airSpeed * input->m_inputLR;
-    p.m_desiredVel.z = 0.0f;
-    p.m_desiredVel.w = 0.0f;
-    p.m_maxVel.x = 100.0f;
-    copyVec4(p.m_gravity, input->m_characterGravity);
+    hkCharacterMovementUtil::hkMovementUtilInput mi;
+    mi.m_gain = m_gain;
+    mi.m_forward = input.m_forward;
+    mi.m_up = input.m_up;
+    mi.m_surfaceNormal = input.m_up;
+    mi.m_currentVelocity = input.m_velocity;
+    mi.m_desiredVelocity.set(input.m_inputUD * m_speed, input.m_inputLR * J_(this)->m_speed, 0.0f, 0.0f);
+    mi.m_maxVelocityDelta = 100.0f;
+    mi.m_surfaceVelocity = input.m_surfaceVelocity;
+    hkCharacterMovementUtil::calculateMovement(mi, output.m_velocity);
 
-    hk_00b68180(&p, out);
+    output.m_velocity.addMul4(-input.m_up.dot3(output.m_velocity), input.m_up);
+    output.m_velocity.addMul4b(input.m_up.dot3(input.m_velocity), input.m_up);
 
-    float dot1 = input->m_up.y * out->y + input->m_up.x * out->x + input->m_up.z * out->z;
-    dot1 = -dot1;
-    addMul4(*out, dot1, input->m_up);
-
-    float dot2 = input->m_up.y * input->m_velocity.y + input->m_up.x * input->m_velocity.x + input->m_up.z * input->m_velocity.z;
-    addMul4(*out, dot2, input->m_up);
-
-    float sh = input->m_stepHeight;
-    out->x += sh * input->m_surfaceNormal.x;
-    out->y += input->m_surfaceNormal.y * sh;
-    out->z += input->m_surfaceNormal.z * sh;
-    out->w += sh * input->m_surfaceNormal.w;
+    output.m_velocity.addMul4c(input.m_stepInfo.m_deltaTime, input.m_characterGravity);
 }

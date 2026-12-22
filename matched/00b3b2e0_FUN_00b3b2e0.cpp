@@ -1,33 +1,34 @@
-// STATUS: 87.8%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// retry2_2195: stock 00b3abf0 helpers (loop mul4, lengthInverse3 ternary, fixed operator= v[2] copy), J_(&a) on dot3 x leaf, nrm x/y/z self-assigns after normalize3.
 #include <math.h>
 #pragma intrinsic(sqrt)
 typedef float hkReal;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__forceinline float Pad(float a) { float q = a; return q; }
 namespace hkMath {
-    inline hkReal sqrtInverse(hkReal r) { return 1.0f / (hkReal)::sqrt(r); }
-    inline hkReal sqrtInverseZ(hkReal r) { float z = 0.0f; if (r != z) return 1.0f / (hkReal)::sqrt(r); return z; }
+  __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / (hkReal)::sqrt((double)r); }
 }
 struct __declspec(align(16)) hkVector4 {
-    float v[4];
-    float& operator()(int i) { return v[i]; }
-    __forceinline hkVector4& operator=(const hkVector4& o) { v[0] = o.v[0]; v[1] = o.v[1]; v[2] = o.v[3]; v[3] = o.v[3]; return *this; }
-    const float& operator()(int i) const { return v[i]; }
-    void set(float a, float b, float c, float d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
-    void setSub3(const hkVector4& a, const hkVector4& b) { v[0] = a(0) - b(0); v[1] = a(1) - b(1); v[2] = a(2) - b(2); }
-    void setSub4(const hkVector4& a, const hkVector4& b) {
-        for (int i = 0; i < 4; i++) v[i] = a(i) - b(i);
-    }
-    void setCross(const hkVector4& v1, const hkVector4& v2) {
-        const float nx = v1(1) * v2(2) - v2(1) * v1(2);
-        const float ny = v1(2) * v2(0) - v1(0) * v2(2);
-        const float nz = v2(1) * v1(0) - v2(0) * v1(1);
-        set(nx, ny, nz, 0.0f);
-    }
-    float dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
-    float lengthSquared3() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
-    __forceinline hkReal lengthInverse3() const { hkReal l2 = lengthSquared3(); return l2 ? hkMath::sqrtInverse(l2) : 0.0f; }
-    void mul4(hkReal s) { v[0] *= s; v[1] *= s; v[2] *= s; v[3] *= s; }
-    __forceinline void normalize3() { hkReal i = lengthInverse3(); mul4(i); }
+  float v[4];
+  float& operator()(int i) { return v[i]; }
+  __forceinline hkVector4& operator=(const hkVector4& o) { v[0] = o.v[0]; v[1] = o.v[1]; v[2] = o.v[2]; v[3] = o.v[3]; return *this; }
+  const float& operator()(int i) const { return v[i]; }
+  __forceinline void set(float a, float b, float c, float d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {
+    for (int i = 0; i < 4; i++) v[i] = a(i) - b(i);
+  }
+  __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+    const float nx = v1(1) * v2(2) - v1(2) * v2(1);
+    const float ny = v1(2) * v2(0) - v1(0) * v2(2);
+    const float nz = v2(1) * v1(0) - v2(0) * v1(1);
+    set(nx, ny, nz, 0.0f);
+  }
+  __forceinline float dot3(const hkVector4& a) const { return v[0] * J_(&a)->v[0] + v[1] * a(1) + v[2] * a(2); }
+  __forceinline float lengthSquared3() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
+  __forceinline hkReal lengthInverse3() const { hkReal l2 = lengthSquared3(); return l2 ? hkMath::sqrtInverse(l2) : 0.0f; }
+  __forceinline void mul4(hkReal s) { for (int i = 0; i < 4; i++) v[i] *= s; }
+  __forceinline void normalize3() { hkReal i = lengthInverse3(); mul4(i); }
 };
 
 struct Face;
@@ -97,15 +98,16 @@ int Hull::buildFan(FaceArray* faces, int unused, Edge* edge, Vertex** apex) {
     f->e[0].twin = e;
     nf->e[1].twin = &f->e[2];
     f->e[2].twin = &nf->e[1];
-    const hkVector4& a = va->pos;
-    const hkVector4& b = vb->pos;
-    const hkVector4& c = vc->pos;
-    hkVector4 d0; d0.setSub3(a, b);
-    hkVector4 d1; d1.setSub3(b, c);
+    hkVector4 d0; d0.setSub4(va->pos, vb->pos);
+    hkVector4 d1; d1.setSub4(vb->pos, vc->pos);
     hkVector4 nrm; nrm.setCross(d0, d1);
-    if (nrm.lengthSquared3() == 0.0f) return 2;
-    nrm.mul4(hkMath::sqrtInverseZ(nrm.lengthSquared3()));
-    f->dist = nrm.dot3(a);
+    hkReal len2 = nrm.lengthSquared3();
+    if (len2 == 0.0f) return 2;
+    nrm.normalize3();
+    nrm.v[0] = nrm.v[0];
+    nrm.v[1] = nrm.v[1];
+    nrm.v[2] = nrm.v[2];
+    f->dist = nrm.dot3(va->pos);
     f->plane = nrm;
     Vertex* nv = e->next->v;
     e = nv->edge;

@@ -1,4 +1,4 @@
-// STATUS: 87.7% elapsed time subtraction uses x87 instead of SSE2, first loop alignment differs
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -92,7 +92,8 @@ struct Squad {
 
 // FUNCTION: 0084b4b0
 Entry* Squad::FindOrAllocate(Obj* target, double* lastTime) {
-  volatile double elapsed = g_clock->time - *lastTime;
+  double now = g_clock->time;
+  double elapsed = now - *lastTime;
   Settings* cfg = g_settings;
   if (!(elapsed > cfg->Get(27, GetKey()))) {
     Entry** end = last;

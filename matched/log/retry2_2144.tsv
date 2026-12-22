@@ -1,0 +1,1 @@
+0084b4b0	100.0	600	15	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 87.7%: MATCH; read g_clock->time into a named double local first (double now = g_clock->time; double elapsed = now - *lastTime;) turns the x87 fld/fsub into SSE2 movsd/subsd; loop npad followed
