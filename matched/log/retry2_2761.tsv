@@ -1,0 +1,1 @@
+0068bc90	93.4	3000	30	default	improved from 91.8% (main): *J_(&winner->id) in the winner-arm ctor fixes the eax/ecx/edx rotation in the tail loop; lea ecx,[result] still hoisted above if (!winner) (no knob found: types, temps, placement new, joins, noalias)
