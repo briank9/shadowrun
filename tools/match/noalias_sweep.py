@@ -8,7 +8,7 @@ is a candidate for "LESSONS: VISIBLE CALLEE BODIES" in matched/INSTRUCTIONS.md (
 noalias itself is only the test).
 
   python3 -I tools/match/noalias_sweep.py [--min 5] [--bytes 300] [--per 24] [--budget-secs N] [--out F] [file.cpp ...]
-  python3 -I tools/match/noalias_sweep.py --singles file.cpp      # one variant per declaration: which callee matters
+  python3 -I tools/match/noalias_sweep.py --singles file.cpp      # each declaration alone, then all but one: which callee matters
 
 Without files: every function in matched/status.tsv below 100%. Results are cached per file hash (rerun to continue).
 Columns: address, bytes, score now, score with noalias, instruction score now / with noalias, declarations, file.
@@ -75,6 +75,8 @@ def main():
         funcs, flags = parse(p)[:2]; vas = [va] if va else [v for v, _ in funcs]; offs = decls(src)
         vs = [('base', src)]
         if a.singles: vs += [(' '.join(src[o:src.index(';', o)].split())[:90], with_noalias(src, [o])) for o in offs]
+        if a.singles and len(offs) > 2:                              # bodies that only matter together show up here
+            vs += [('all but ' + ' '.join(src[o:src.index(';', o)].split())[:80], with_noalias(src, [x for x in offs if x != o])) for o in offs]
         if offs: vs.append(('all', with_noalias(src, offs)))
         jobs.append((p, h, flags, vas, len(offs), vs))
     work = os.path.join(rc.SCRATCH, 'noalias_' + uuid.uuid4().hex[:6]); os.makedirs(work); groups = {}
@@ -103,7 +105,9 @@ def main():
                             r.append((nm, sc, sink.insn_score(o, sym, va, el)[0]))
                         if a.singles or a.files:
                             print(f'{va:08x} {os.path.basename(j[0])}')
-                            for nm, sc, ins in r: print(f'  {sc:6.1f} {ins:6.1f}  {nm}')
+                            ref = {'b': r[0][1:], 'a': r[-1][1:]}     # print only what moves
+                            for nm, sc, ins in r:
+                                if nm in ('base', 'all') or (sc, ins) != (ref['a'] if nm.startswith('all but ') else ref['b']): print(f'  {sc:6.1f} {ins:6.1f}  {nm}')
                         else:
                             b, l = r[0], r[-1]
                             with open(a.out, 'a') as f: f.write('\t'.join(map(str, [f'{va:08x}', '', round(b[1], 1), round(l[1], 1), round(b[2], 1), round(l[2], 1), j[4], round(l[2] - b[2], 1), os.path.basename(j[0]), j[1]])) + '\n')
