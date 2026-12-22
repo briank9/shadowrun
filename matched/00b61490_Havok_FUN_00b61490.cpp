@@ -1,5 +1,4 @@
-// STATUS: 14.0% (973 instructions, all the same as the original except the loop padding and the stack layout:
-// our frame is 0x10 bytes bigger, the original puts geom, normal and com into one slot at esp+0x10)
+// STATUS: MATCH
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // hkInertiaTensorComputer::computeTriangleSurfaceMassProperties (Havok 4.5)
@@ -108,7 +107,20 @@ struct hkGeometry {
     __forceinline hkGeometry() {}
     ~hkGeometry();                                           // 0x8f31e0
 };
-void shiftInertiaToCom(const hkVector4& shift, float mass, hkMatrix3& inertia);     // 0xb5ee10
+// 0xb5ee10 (body from its own matched file): the original compiler could see that it does not keep the reference
+inline void shiftInertiaToCom(const hkVector4& s, float mass, hkMatrix3& I)
+{
+    I(0,0) -= (s(1)*s(1) + s(2)*s(2)) * mass;
+    I(1,1) -= (s(0)*s(0) + s(2)*s(2)) * mass;
+    I(2,2) -= (s(0)*s(0) + s(1)*s(1)) * mass;
+    float t;
+    t = I(1,0) + s(0)*mass*s(1);
+    I(1,0) = t; I(0,1) = t;
+    t = I(2,1) + mass*s(1)*s(2);
+    I(2,1) = t; I(1,2) = t;
+    t = I(0,2) + mass*s(2)*s(0);
+    I(0,2) = t; I(2,0) = t;
+}
 void computeGeometryVolumeMassProperties(const hkGeometry& geom, float mass, hkMassProperties& result);  // 0xb60960
 
 // FUNCTION: 00b61490

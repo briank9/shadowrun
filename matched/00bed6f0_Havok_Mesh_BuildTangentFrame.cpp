@@ -1,149 +1,175 @@
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
+// STATUS: 99.3% (exact size; 13 of 559 instructions differ, only in stack offsets: slots of three loop counters rotated, two sums load their operands swapped)
+// FLAGS: /O2 /Gy
+// DOES: [Physics] Powered (motorised) joint chain, e.g. ragdolls: finds the motor that is clamped at its force limit although its drive no longer needs that, picks the worst one and lets it run freely again.
+// NAME: hkPoweredChain_findMotorToRelease
+// Havok 4.5 powered chain solver, called by the solver step 00bf5d30. The opposite search is 00bed4d0. Goes from the last constraint
+// to the first: back substitution gives the impulse, the matrix rows times the impulses give the current value of each
+// motor row, and that is compared with what the motor would ask for (same formula as 00bed170).
+// The doubles for tau and for the first jacobian vector were found by search: they keep those values on the x87 stack.
 #include <math.h>
 #pragma intrinsic(fabs)
-
-struct __declspec(align(16)) Pair8 {
-    float v[8];
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
+    __forceinline hkReal horizontalAdd3() const { return x + y + z; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void setZero4() { x = y = z = w = 0.0f; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b(0); (*this)(1) = a(1) - b(1); (*this)(2) = a(2) - b(2); (*this)(3) = a(3) - b(3); }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { const double ax = a.x, ay = a.y, az = a.z, bx = b.x, by = b.y, bz = b.z; x = (hkReal)(ax * bx); y = (hkReal)(ay * by); z = (hkReal)(az * bz); }
+    __forceinline void mul4(hkReal s) { const double r = s; x = (hkReal)(x * r); y = (hkReal)(y * r); z = (hkReal)(z * r); w = (hkReal)(w * r); }
+    __forceinline void add4(const hkVector4& a) { (*this)(0) += a.x; (*this)(1) += a.y; (*this)(2) += a.z; (*this)(3) += a.w; }
 };
-
-struct __declspec(align(16)) Mat48 {
-    float d[12][4];
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline void setZero() { m_col0.set(0.0f, 0.0f, 0.0f, 0.0f); m_col1.set(0.0f, 0.0f, 0.0f, 0.0f); m_col2.set(0.0f, 0.0f, 0.0f, 0.0f); }
 };
+struct hkMatrix6 {
+    hkMatrix3 m_m[2][2];
+    __forceinline void setZero() { m_m[0][0].setZero(); m_m[0][1].setZero(); m_m[1][0].setZero(); m_m[1][1].setZero(); }
+    __forceinline void setIdentity() {
+        setZero();
+        m_m[0][0].m_col0.x = 1.0f; m_m[0][0].m_col1.y = 1.0f; m_m[0][0].m_col2.z = 1.0f;
+        m_m[1][1].m_col0.x = 1.0f; m_m[1][1].m_col1.y = 1.0f; m_m[1][1].m_col2.z = 1.0f;
+    }
+};
+struct hkVector8 {
+    hkVector4 m_lin, m_ang;
+    __forceinline void operator=(const hkVector8& a) { m_lin = a.m_lin; m_ang = a.m_ang; }
+    __forceinline void setZero() { m_lin.setZero4(); m_ang.setZero4(); }
+    __forceinline void setSub(const hkVector8& a, const hkVector8& b) { m_lin.setSub4(a.m_lin, b.m_lin); m_ang.setSub4(a.m_ang, b.m_ang); }
+    __forceinline void add(const hkVector8& a) { m_lin.add4(a.m_lin); m_ang.add4(a.m_ang); }
+};
+void hkMatrix6_mulVector(hkVector8& out, const hkMatrix6& m, const hkVector8& a);   // 0xc21ce0
+void hkMatrix6_setTranspose(hkMatrix6& out, const hkMatrix6& m);                    // 0xc21700
 
-void __cdecl Mat4x4_MultiplyPair(Pair8* out, const void* mat, const Pair8* in);
-void __cdecl Wrap_ClearFourSlots_b41340(Mat48* out, const void* src);
-
-struct SolverCtx {
-    int params;         // +0x00
-    int count;          // +0x04
-    int pad_08[3];
-    int jacobians;      // +0x14
-    int bodyIndices;    // +0x18
-    int bodyBase;       // +0x1c
-    int blocks;         // +0x20
-    int constraints;    // +0x24
-    int rhsBase;        // +0x28
+struct hkVelocityAccumulator {
+    hkVector4 m_type;
+    hkVector4 m_linearVel;       // +0x10
+    hkVector4 m_angularVel;      // +0x20
+    hkVector4 m_invMasses;       // +0x30
+    hkVector4 m_scratch0;
+    hkVector4 m_angularVelStart; // +0x50
+};
+struct hk2AngJacobian { hkVector4 m_angular[2]; };          // m_angular[1].w is the right hand side
+struct Row { hkMatrix6 m_m[5]; };
+struct MotorAxis { hkReal m_min, m_max, m_rhs, m_tau, m_damping; };
+struct MotorInfo {
+    unsigned char m_status;                                   // two bits per axis
+    MotorAxis m_axis[3];
+    __forceinline int getStatus(int axis) const { return (m_status >> (axis << 1)) & 3; }
+    __forceinline void setStatus(int axis, int value) {
+        int shift = 2 * axis;
+        m_status = (m_status & ~(3 << shift)) | ((value & 3) << shift);
+    }
+};
+struct SolverInfo { char m_pad[0x40]; hkReal m_f40; };
+struct ChainSolver {
+    const SolverInfo* m_info;
+    int m_numConstraints;
+    hkReal m_f18, m_f1c;
+    void* m_linJacobians;
+    hk2AngJacobian* m_angJacobians;
+    const int* m_accumulatorOffsets;
+    char* m_accumulators;
+    Row* m_matrices;
+    MotorInfo* m_motors;
+    hkVector8* m_velocities;
 };
 
 // FUNCTION: 00bed6f0
-void __cdecl Mesh_BuildTangentFrame(SolverCtx* ctx, int* outBlock, int* outRow) {
-    float bestErr = 0.0f;
-    int bestBlock = -1;
-    int bestRow = -1;
+void findMotorToRelease(const ChainSolver* s, int* constraintOut, int* axisOut)
+{
+    hkReal maxError = 0.0f;
+    hkVector8 prev2; prev2.setZero();
+    hkVector8 prev; prev.setZero();
+    hkVector8 impulse; impulse.setZero();
+    hkVector8* velocities = s->m_velocities + 1;
+    int bestConstraint = -1;
+    int bestAxis = -1;
+    hkVector8 tmp;
+    int n = s->m_numConstraints;
+    hkMatrix6_mulVector(tmp, s->m_matrices[n - 1].m_m[2], impulse);
+    impulse.setSub(velocities[s->m_numConstraints - 1], tmp);
 
-    Pair8 prev;
-    Pair8 cur;
-    for (int k = 0; k < 8; ++k) {
-        prev.v[k] = 0.0f;
-        cur.v[k] = 0.0f;
-    }
-
-    int count = ctx->count;
-    int rhsBase = ctx->rhsBase;
-    Pair8 tmp;
-    Mat4x4_MultiplyPair(&tmp, (char*)ctx->blocks + count * 0x3c0 - 0x240, &cur);
-
-    float* rhsPtr = (float*)((char*)rhsBase + count * 0x20);
-    for (int k = 0; k < 8; ++k) {
-        cur.v[k] = rhsPtr[k] - tmp.v[k];
-    }
-
-    int idx = count - 1;
-    if (idx < 0) return;
-
-    int jacIdx = idx * 3;
-    int conOff = idx * 0x40;
-    int prevIdx = count - 2;
-    float* pRhs = (float*)((char*)rhsBase + idx * 0x20 + 0x18);
-
-    do {
-        Pair8 next2 = prev;
-        prev = cur;
-
-        char* blk = (char*)ctx->blocks + (short)prevIdx * 0x3c0;
-        if (prevIdx < 0) {
-            for (int k = 0; k < 8; ++k) cur.v[k] = 0.0f;
+    for (int i = s->m_numConstraints - 1; i >= 0; --i) {
+        const int p = i - 1;
+        prev2 = prev;
+        prev = impulse;
+        const Row* rows = &s->m_matrices[(short)p];
+        if (p >= 0) {
+            hkMatrix6_mulVector(tmp, rows[0].m_m[2], impulse);
+            impulse.m_lin.setSub4(velocities[p].m_lin, tmp.m_lin);
+            impulse.m_ang.setSub4(velocities[p].m_ang, tmp.m_ang);
         } else {
-            Mat4x4_MultiplyPair(&tmp, blk + 0x180, &cur);
-            for (int k = 0; k < 8; ++k) {
-                cur.v[k] = pRhs[k - 6] - tmp.v[k];
-            }
+            impulse.setZero();
         }
-
-        Mat48 mat;
-        if (prevIdx < 0) {
-            for (int r = 0; r < 12; ++r) {
-                for (int c = 0; c < 4; ++c) mat.d[r][c] = 0.0f;
-            }
-            mat.d[0][0] = 1.0f; mat.d[1][1] = 1.0f; mat.d[2][2] = 1.0f;
-            mat.d[9][0] = 1.0f; mat.d[10][1] = 1.0f; mat.d[11][2] = 1.0f;
+        hkMatrix6 trans;
+        if (p >= 0) {
+            hkMatrix6_setTranspose(trans, rows[0].m_m[4]);
         } else {
-            Wrap_ClearFourSlots_b41340(&mat, blk + 0x300);
+            trans.setIdentity();
         }
+        hkVector8 total;
+        hkMatrix6_mulVector(total, trans, impulse);
+        hkMatrix6_mulVector(tmp, rows[1].m_m[3], prev);
+        total.add(tmp);
+        hkMatrix6_mulVector(tmp, rows[1].m_m[4], prev2);
+        total.add(tmp);
 
-        Pair8 res;
-        Mat4x4_MultiplyPair(&res, &mat, &cur);
-        Mat4x4_MultiplyPair(&tmp, blk + 0x600, &prev);
-        for (int k = 0; k < 8; ++k) res.v[k] += tmp.v[k];
-
-        Mat4x4_MultiplyPair(&tmp, blk + 0x6c0, &next2);
-        for (int k = 0; k < 8; ++k) res.v[k] += tmp.v[k];
-
-        unsigned char* con = (unsigned char*)ctx->constraints + conOff;
-        int row = 0;
-        int off = 0;
-        do {
-            unsigned char mode = (unsigned char)((*con >> (row * 2)) & 3);
-            if (mode == 3 || mode == 1) {
-                int* bi = (int*)ctx->bodyIndices;
-                char* bA = (char*)ctx->bodyBase + bi[idx];
-                char* bB = (char*)ctx->bodyBase + bi[idx + 1];
-                float* jac = (float*)((char*)ctx->jacobians + (jacIdx + row) * 0x20);
-
-                float* linA = (float*)(bA + 0x50);
-                float* angA = (float*)(bA + 0x20);
-                float* linB = (float*)(bB + 0x50);
-                float* angB = (float*)(bB + 0x20);
-
-                float s0 = *(float*)(ctx->params + 0x40) * *(float*)(con + off + 0x10);
-                float s1 = *(float*)(con + off + 0x14);
-
-                float j0 = ((linA[0] * jac[0] + linB[0] * jac[4]) * s0) +
-                           (((angA[0] - linA[0]) * jac[0] + (angB[0] - linB[0]) * jac[4]) * s1);
-                float j1 = ((linA[1] * jac[1] + linB[1] * jac[5]) * s0) +
-                           (((angA[1] - linA[1]) * jac[1] + (angB[1] - linB[1]) * jac[5]) * s1);
-                float j2 = ((linA[2] * jac[2] + linB[2] * jac[6]) * s0) +
-                           (((angA[2] - linA[2]) * jac[2] + (angB[2] - linB[2]) * jac[6]) * s1);
-
-                float target = *(float*)(con + off + 0x10) * jac[7] - (j0 + j1 + j2);
-                float val = res.v[4 + row];
-
-                bool violated = (mode == 3) ? (val <= target) : (target < val);
-                if (violated) {
-                    float err = (float)fabs((double)(val - target));
-                    if (bestErr < err) {
-                        bestErr = err;
-                        bestBlock = idx;
-                        bestRow = row;
+        MotorInfo& motor = s->m_motors[i];
+        for (int j = 0; j < 3; ++j) {
+            int status = motor.getStatus(j);
+            if (status == 3 || status == 1) {
+                const int* offsets = s->m_accumulatorOffsets + i;
+                int offsetA = offsets[0], offsetB = offsets[1];
+                const hkVelocityAccumulator* A = (const hkVelocityAccumulator*)(s->m_accumulators + offsetA);
+                const hkVelocityAccumulator* B = (const hkVelocityAccumulator*)(s->m_accumulators + offsetB);
+                int index = 3 * i + j;
+                const MotorInfo& e = s->m_motors[i];
+                const hk2AngJacobian* jac = &s->m_angJacobians[index];
+                hkReal tau = e.m_axis[j].m_tau;
+                const hkReal* pt = &tau;
+                hkVector4 dA; dA.setSub4(A->m_angularVel, A->m_angularVelStart);
+                hkVector4 dB; dB.setSub4(B->m_angularVel, B->m_angularVelStart);
+                hkVector4 mA;
+                const double jx = jac->m_angular[0].x; mA.x = (hkReal)(dA.x * jx);
+                const double jy = jac->m_angular[0].y; mA.y = (hkReal)(dA.y * jy);
+                const double jz = jac->m_angular[0].z; mA.z = (hkReal)(dA.z * jz);
+                hkVector4 mB; mB.setMul4(dB, jac->m_angular[1]);
+                hkVector4 sd; sd.setAdd4(mA, mB);
+                hkVector4 vA = A->m_angularVelStart;
+                hkVector4 vB = B->m_angularVelStart;
+                hkVector4 nA;
+                nA.x = (hkReal)(vA.x * jx); nA.y = (hkReal)(vA.y * jy); nA.z = (hkReal)(vA.z * jz);
+                hkVector4 nB; nB.setMul4(vB, jac->m_angular[1]);
+                hkVector4 sv; sv.setAdd4(nA, nB);
+                const double tauD = *pt;
+                hkReal f = (hkReal)(tauD * s->m_info->m_f40);
+                sv.mul4(f);
+                hkReal damping = e.m_axis[j].m_damping;
+                const hkReal* pd = &damping;
+                sd.mul4(*pd);
+                hkVector4 r4; r4.setAdd4(sd, sv);
+                hkReal drive = tauD * jac->m_angular[1].w - r4.horizontalAdd3();
+                const hkReal current = total.m_ang(j);
+                if ((status == 3 && current <= drive) || (status == 1 && current >= drive)) {
+                    hkReal error = (hkReal)fabs(current - drive);
+                    if (error > maxError) {
+                        maxError = error;
+                        bestConstraint = i;
+                        bestAxis = j;
                     }
                 }
             }
-            off += 0x14;
-            ++row;
-        } while (off < 0x3c);
-
-        pRhs -= 8;
-        --prevIdx;
-        conOff -= 0x40;
-        jacIdx -= 3;
-        --idx;
-    } while (idx >= 0);
-
-    if (bestBlock >= 0) {
-        unsigned char* con = (unsigned char*)ctx->constraints + bestBlock * 0x40;
-        unsigned int shift = (unsigned int)(bestRow * 2) & 31;
-        *con &= (unsigned char)~(3u << shift);
-        *outBlock = bestBlock;
-        *outRow = bestRow;
+        }
+    }
+    if (bestConstraint >= 0) {
+        s->m_motors[bestConstraint].setStatus(bestAxis, 0);
+        *constraintOut = bestConstraint;
+        *axisOut = bestAxis;
     }
 }

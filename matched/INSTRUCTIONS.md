@@ -3338,7 +3338,7 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Cleanup of a local inplace array missing in ours -> write `~hkInplaceArray() {}` explicitly. `mov [data]; mov [cap]; mov [size],6` -> `hkInplaceArray<T,6> a; a.setSize(6);`, not `a(6)`.
 - `lea` chains over a buffer behind a header -> getters that call each other: `getB(n) { return (B*)(getA(n) + n); }` (00bf5d30, setup 57 wrong to 1).
 - 00bf5d30 is the solver step of a powered chain; its callers 00bf6bb0, 00bfc200, 00c02460, 00c0c220 and 00c11850 (all at or below 9%) can take its types.
-- OPEN: 00b61490, frame 0x10 too big (the original shares one slot between `normal`, `com` and the geometry). 00bf5d30, registers of the final loop.
+- 00b61490 is a MATCH since: its frame was 0x10 too big because a callee body was missing (see VISIBLE CALLEE FIRST below). OPEN: 00bf5d30, registers of the final loop.
 - Scoring many variants at once: sink.compile_many picks the compiler per file, but takes ONE flag list for the whole call. Group variants by their `// FLAGS:` line first (evalmany in some scratch lib.py files takes the flags of the first variant).
 
 ## LESSONS: TONEMAP BLEND (Dec 22; 00569740 74.0 -> 94.8%, exact size; it is TonemapEvent::Blend, not a pose blend)
@@ -3442,3 +3442,12 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Loop pointer biased to the wrong member -> cl picks the member in the MIDDLE of the list of references, in statement order. An `__int64` member written in one go counts once, two dwords count twice: try 64-bit members for id and time pairs (0064a020).
 - `mov eax,[global]; add eax,[esi+N]`, ours loads the member first -> start a 64-bit value from the global, then `t.low += member`.
 - Class with `__int64` members and an explicit virtual function -> cl pads after the vtable pointer and all offsets shift; use `char pad_0[...]` for the outer class.
+
+## LESSONS: VISIBLE CALLEE FIRST, MOTOR RELEASE (Dec 22; 00b61490 14.0 -> 100%, 00bed6f0 5.2 -> 99.3%)
+- Frame too big, and an address-passed vector will not share a slot with a later object -> test `__declspec(noalias)` on each callee, then include the real body as `inline`. Do this BEFORE any scope search (00b61490: body of 00b5ee10, 100% at once).
+- `fld s; fld [x]; fmul st,st(1)` where ours has `fld [x]; fld s; fld st(0); fmulp st(2); fxch` -> `const double r = s; x = (hkReal)(x * r);` (00bed6f0). Same pattern, UNTRIED: 00afe920, 00b69fb0, 00b6f190, 00bdd160, 00bdda70, 00be6010, 00bee170, 00c1f810.
+- Vector components kept on the x87 stack across two products -> one shared `const double jx = v.x;` per component. `fstp [slot]` of a float, `fld [slot]` much later -> read the local through a pointer.
+- Compare operands follow source order, unlike products: `fcom st(1); test ah,1; je` -> `a <= b`; `test ah,0x41; jp` -> `a >= b`.
+- Struct copy with `fld/fstp` instead of `rep movsd` -> componentwise `operator=`; `mov` copy of the same type -> copy constructor. Matrix zeros in rising offset order -> `set(0,0,0,0)` per column; falling -> `x = y = z = w = 0`.
+- Base pointer and `j*0x14` kept separate in a loop -> write the row computation directly in the loop, an inline function merges them. Only `.x` sums swapped in an inlined add -> change the accessor style of the NEIGHBOURING subtract.
+- OPEN: 00bed6f0, slots of three loop counters rotated and two `ang.x` sums. The names of 00bed6f0 and 00bed4d0 in the 00bf5d30 file look swapped.
