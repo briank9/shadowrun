@@ -3215,3 +3215,12 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Order of work: leaf order first, then reach 100% with dummies as a diagnosis, then swap each dummy for a used local (one replaces about one). Fast scorer: sy.py in matched/scratch/hard_symbols/.
 - The result is proven in bytes, not in wording: 0047cea0 still has a dead `w = 1.0f` in `Load()` and locals chosen by search (stated in its header).
 - OPEN: 004c4340 99.5%, 12 instructions; its first product does react to symbols. The T/V loops still need `J_`: find their natural form first.
+
+## LESSONS: HUD ICONS (Dec 22; 00905630 61.4 -> 100%, 00909bf0 66.6 -> 96.8%)
+- Tail of the previous branch merged into a later one, whose registers are permuted -> not `const T& v = c ? a : B();` as an argument but an if/else with two full calls; cl merges them itself (00905630: 60.9 -> 99.3%).
+- One `xorps` or load a slot too early or late and statement order does nothing -> rerun the noalias sweep once the file is ABOVE 99%: it then names the callee whose real body must be visible (early sweep: 61.4 -> 62.0, late: 100%).
+- eax/ecx/edx rotated from a loop-count load to the end of the function -> nested getters, `obj->List()->Count()`. Player handle -> conversion operator, `Player* p = owner->player;`.
+- `movsd xmm2,[last]; ucomisd`, then `subsd xmm0,xmm2` -> `double delta = last; if (delta == 0.0) dt = 0.0f; else { delta = clock->time - delta; dt = (float)delta; }` (00906b20).
+- Color blends: start colour through `Color(c, alpha)`, blend through a constructor that takes both weights, `Color(from, to, t, 1 - t)`, no named `t` at the call.
+- `addsd` swapped only in the y component -> scale, add and offset steps ALL through inline methods; one site alone does nothing.
+- OPEN: 00909bf0, `location.y -= size.y` before the last text draw (`cvtps2pd` against `cvtss2sd` from memory).

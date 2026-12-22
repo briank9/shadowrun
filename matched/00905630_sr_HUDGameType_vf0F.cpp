@@ -1,4 +1,4 @@
-// STATUS: 61.4% 2527 vs 2560 bytes. Frame matches. Branch merging and temporary registers differ across display modes.
+// STATUS: MATCH
 struct WString {
     wchar_t* p;
     WString() : p(0) {}
@@ -22,6 +22,8 @@ struct Level {
     int value;
     Level(int);
     int Get() const { return value; }
+    bool operator==(const Level& o) const { return value == o.value; }
+    bool operator!=(const Level& o) const { return value != o.value; }
     bool Check(const Level&);
     bool IsTypeTwo(const Level&);
 };
@@ -40,13 +42,36 @@ struct Player {
     bool HasCharacter();
 };
 struct PlayerHandle { Player* Lookup(); };
+struct DisplayItem {
+    int id;
+    char pad04[0x4c];
+    Color value;
+    char pad60[0x18];
+    double duration, blend, time;
+};
 struct Display {
+    char pad[0xb4];
+    DisplayItem **first, **last;
     bool Active(int);
-    void Update(int, double, double, const Color&);
+    void Update(int id, double duration, double blend, const Color& value) {
+        DisplayItem* item = Find(id);
+        item->time = g_clock->time;
+        item->duration = duration;
+        item->blend = blend;
+        item->value.x = value.x;
+        item->value.y = value.y;
+        item->value.z = value.z;
+        item->value.w = value.w;
+    }
     void SetColor(int, const Color&, const Color&, const Color&);
     void SetText(int, const WString&);
     void Show(int);
-    void* Find(int);
+    DisplayItem* Find(int id) {
+        for (DisplayItem** it = first; it != last; ++it) {
+            if ((*it)->id == id) return *it;
+        }
+        return 0;
+    }
     bool Enabled(int);
 };
 struct Entity {};
@@ -256,13 +281,13 @@ void HUDGameType::vf0F()
                     display->SetColor(first, color, color, color);
                     display->Show(first);
                 }
-            } else if (source->level.value != b->team.Get() && b->untilB > g_clock->Now()) {
+            } else if (b->team.value != source->level.Get() && b->untilB > g_clock->Now()) {
                 display->SetColor(first, one, one, one);
                 display->Show(first);
             }
         }
         if (display->Active(fourth) && b->IsActive() && !b->IsLocal(source->id) &&
-            source->level.value == b->team.Get()) {
+            b->team.value == source->level.Get()) {
             b->Resolve(b->team.Get());
             display->SetColor(fourth, zero, zero, zero);
             Player* player = b->GetPlayer(0)->Lookup();
@@ -283,10 +308,13 @@ void HUDGameType::vf0F()
             display->SetColor(second, zero, zero, zero);
             display->Show(second);
         }
-        if (display->Active(third) && b->GetLevel() != 0xff && source->level.Check(Level(b->GetLevel()))) {
-            b->Resolve(b->GetLevel());
-            display->SetColor(third, one, one, one);
-            display->Show(third);
+        if (display->Active(third) && b->GetLevel() != 0xff) {
+            Level level(b->GetLevel());
+            if (source->level.Check(level)) {
+                b->Resolve(b->GetLevel());
+                display->SetColor(third, one, one, one);
+                display->Show(third);
+            }
         }
     } else if (scene->tree->IsAncestorOf(g_rootC)) {
         Scene* c = g_scene;
@@ -294,8 +322,12 @@ void HUDGameType::vf0F()
         int first = source->slots[0];
         if (!c->IsLocal(source->id)) {
             if (display->Active(first)) {
-                const Color& value = c->FindLevel(c->otherLevel) ? color : White();
-                display->SetColor(first, value, value, value);
+                if (c->FindLevel(c->otherLevel)) {
+                    display->SetColor(first, color, color, color);
+                } else {
+                    const Color& white = White();
+                    display->SetColor(first, white, white, white);
+                }
                 display->Show(first);
             }
         } else {

@@ -1,4 +1,4 @@
-// STATUS: 66.6% timer registers, vector stack slots and icon loop scheduling differ
+// STATUS: 96.8% three instructions left: location.y reloaded with movss+cvtps2pd before the last Draw (ours cvtss2sd from memory)
 struct Clock { char pad[0x30]; double time; };
 extern Clock* g_clock;
 struct Text {
@@ -6,6 +6,7 @@ struct Text {
     Text() : data(0) {}
     ~Text();
     void LocalizeDecimalSeparator();
+    bool IsBlank() const;
 };
 void __cdecl FormatWideStringAlloc(Text*, const wchar_t*, ...);
 
@@ -13,6 +14,13 @@ struct Vec2 {
     float x, y;
     Vec2() {}
     Vec2(float x, float y) : x(x), y(y) {}
+    float X() const { return x; }
+    float Y() const { return y; }
+    void SetX(float v) { x = v; }
+    void SetY(float v) { y = v; }
+    void Move(const Vec2& v) { x += v.x; y += v.y; }
+    void SetDifference(const Vec2& a, const Vec2& b) { x = a.x - b.x; y = a.y - b.y; }
+    void SetScaled(const Vec2& a, float s) { x = a.x * s; y = a.y * s; }
 };
 struct Vec3 {
     float x, y, z;
@@ -34,10 +42,12 @@ struct Vec3 {
     }
     float Length() const;
 };
-struct Color {
+struct __declspec(align(16)) Color {
     float r, g, b, a;
     Color() {}
     Color(float r, float g, float b, float a) : r(r), g(g), b(b), a(a) {}
+    Color(const Color& c, float a) : r(c.r), g(c.g), b(c.b), a(a) {}
+    __forceinline Color(const Color& from, const Color& to, float t, float inv) : r(from.r * inv + to.r * t), g(from.g * inv + to.g * t), b(from.b * inv + to.b * t), a(from.a * inv + to.a * t) {}
     Color& operator=(const Color& c) {
         r = c.r;
         g = c.g;
@@ -56,6 +66,7 @@ struct Color {
 struct Camera { int Project(const Vec3&, Vec3&, Vec3&); };
 struct Viewport { Vec2 ConvertNdcToScreen(const Vec2&); };
 extern Viewport* g_viewport;
+struct Context;
 struct Transform { char pad[0xb4]; Vec3 position; };
 struct TransformRef { unsigned id; Transform* Get(); };
 struct Actor;
@@ -68,6 +79,7 @@ struct Target {
 struct Targets {
     int count, capacity;
     Target* entries;
+    int Count() const { return count; }
 };
 struct Settings {
     char pad0[0xb8];
@@ -85,6 +97,7 @@ struct Vision {
     SettingsRef settings;
     char pad20[0x5c - 0x20];
     Targets* targets;
+    Targets* List() { return targets; }
 };
 struct Actor {
     char pad[0x60];
@@ -97,12 +110,58 @@ struct Player {
     ActorRef self;
     Camera* GetCamera(int);
 };
-struct PlayerRef { unsigned id; Player* Get(); };
+struct PlayerRef { unsigned id; Player* Get(); operator Player*() { return Get(); } };
+struct TextItem {
+    void Init(unsigned, wchar_t*, const Vec2&, const Color&, float, Context*, int, int, int);
+};
+struct TextQueue {
+    TextItem* New();
+    void Push(TextItem*);
+};
+extern TextQueue* g_textQueue;
+struct Font {
+    char pad[0x104];
+    float scaleX, scaleY;
+    void Measure(wchar_t*, float*, float*, int);
+};
+struct FontRef { unsigned id; Font* Get() const; };
+struct Fonts {
+    FontRef *first, *last;
+    unsigned Count() const { return first == 0 ? 0 : last - first; }
+};
 struct Context {
-    char pad[0x460];
+    char pad[0x88];
+    Fonts fonts;
+    char pad90[0x460 - 0x90];
     PlayerRef player;
+    char pad464[0x47c - 0x464];
+    float unitX, unitY;
     void Measure(int, const Text&, Vec2&, float);
-    void Draw(int, const Vec2&, const Text&, const Color&, int, float);
+    void Draw(unsigned index, const Vec2& at, const Text& text, const Color& color, int mode, float scale) {
+        if (index >= fonts.Count()) return;
+        Vec2 pos;
+        pos.x = at.x;
+        pos.y = at.y;
+        Font* font = fonts.first[index].Get();
+        if (!font) return;
+        if (text.IsBlank()) return;
+        if (mode == 1) {
+            font->scaleX = scale;
+            font->scaleY = scale;
+            float w, h;
+            font->Measure(text.data, &w, &h, 0);
+            pos.x -= (double)w * 0.5 * unitX;
+        } else if (mode == 2) {
+            font->scaleX = scale;
+            font->scaleY = scale;
+            float w, h;
+            font->Measure(text.data, &w, &h, 0);
+            pos.x -= (double)w * 0.25 * unitX;
+        }
+        TextItem* item = g_textQueue->New();
+        item->Init(index, text.data, pos, color, scale, this, 0, 0, 0);
+        g_textQueue->Push(item);
+    };
 };
 struct Icon { void Draw(const Vec2&, const Color&, Context*, float); };
 struct Icons {
@@ -118,7 +177,7 @@ struct HUDElement {
     char padD[0x18 - 0xd];
     Context* owner;
     char pad1c[0xb0 - 0x1c];
-    void vf10(const Color*, int);
+    void DrawFrame(const Color*, int);
 };
 struct HUDVision : HUDElement {
     Color flash, end0, start0, end2, start2, end1, start1;
@@ -135,8 +194,12 @@ struct HUDVision : HUDElement {
 // FUNCTION: 00909bf0 ?vf0F@HUDVision@sr@@QAEXXZ
 void HUDVision::vf0F() {
     if (!enabled) return;
-    float dt = lastTime == 0.0 ? 0.0f : (float)(g_clock->time - lastTime);
-    lastTime = g_clock->time;
+    double delta = lastTime;
+    float dt;
+    if (delta == 0.0) dt = 0.0f;
+    else { delta = g_clock->time - delta; dt = (float)delta; }
+    double now = g_clock->time;
+    lastTime = now;
     if (remaining > 0.0f) {
         remaining -= dt;
         remaining = remaining < 0.0f ? 0.0f : remaining;
@@ -154,7 +217,7 @@ void HUDVision::vf0F() {
                 state = 2;
                 remaining = hold;
             } else {
-                tint = Color::Blend(Color(flash.r, flash.g, flash.b, 0.0f), flash, 1.0f - remaining / fadeIn);
+                tint = Color::Blend(Color(flash, 0.0f), flash, 1.0f - remaining / fadeIn);
                 overlay = &tint;
             }
             break;
@@ -170,15 +233,15 @@ void HUDVision::vf0F() {
             if (remaining == 0.0f) {
                 state = 4;
             } else {
-                tint = Color::Blend(Color(flash.r, flash.g, flash.b, 0.0f), flash, remaining / fadeOut);
+                tint = Color::Blend(Color(flash, 0.0f), flash, remaining / fadeOut);
                 overlay = &tint;
             }
             break;
         }
     }
-    if (overlay) vf10(overlay, 0);
+    if (overlay) DrawFrame(overlay, 0);
 
-    Player* player = owner->player.Get();
+    Player* player = owner->player;
     if (!player) return;
     Actor* me = player->self.Get();
     if (!me) return;
@@ -193,9 +256,8 @@ void HUDVision::vf0F() {
     origin.z = originTransform->position.z;
     Viewport* viewport = g_viewport;
     Vec2 offset;
-    offset.x = iconOffset.x - labelOffset.x;
-    offset.y = iconOffset.y - labelOffset.y;
-    int count = vision->targets->count;
+    offset.SetDifference(iconOffset, labelOffset);
+    int count = vision->List()->Count();
     for (int i = 0; i < count; ++i) {
         Target* target = &vision->targets->entries[i];
         Actor* actor = target->actor.Get();
@@ -214,53 +276,49 @@ void HUDVision::vf0F() {
         Text name;
         FormatWideStringAlloc(&name, L"%.1f", distance);
         name.LocalizeDecimalSeparator();
-        __declspec(align(16)) Color start, end;
+        Color start, end;
         switch (target->kind) {
         case 0: start = start0; end = end0; break;
         case 1: start = start1; end = end1; break;
         case 2: start = start2; end = end2; break;
         }
 
-        Color color;
-        float t = target->blend;
-        float inv = 1.0f - t;
-        color.r = start.r * inv + end.r * t;
-        color.g = end.g * t + start.g * inv;
-        color.b = end.b * t + start.b * inv;
-        color.a = end.a * t + start.a * inv;
+        Color color(start, end, target->blend, 1.0f - target->blend);
 
         Vec2 screen;
         screen = viewport->ConvertNdcToScreen(Vec2(projected.x, projected.y));
         float scale = 1.0f / (distance / settings->maxDistance * 0.75f + 0.25f);
         Vec2 location;
-        location.x = screen.x + labelOffset.x * scale;
-        location.y = screen.y + labelOffset.y * scale;
+        location.SetScaled(labelOffset, scale);
+        location.Move(screen);
         location.y -= labelSize.y;
         Vec2 at;
         if (distance >= settings->nearDistance) {
             if (!target->kind) {
                 int n = farZeroIcons.Count();
-                at.x = location.x + offset.x;
-                at.y = offset.y + location.y;
+                at.SetX(location.X() + offset.X());
+                at.SetY(location.Y() + offset.Y());
                 for (int j = 0; j < n; ++j)
                     farZeroIcons.first[j]->Draw(at, color, owner, -1.0f);
             } else {
                 int n = farIcons.Count();
-                at.x = location.x + offset.x;
-                at.y = offset.y + location.y;
+                at.SetX(location.X() + offset.X());
+                at.SetY(location.Y() + offset.Y());
                 for (int j = 0; j < n; ++j)
                     farIcons.first[j]->Draw(at, color, owner, -1.0f);
             }
         } else {
             int n = nearIcons.Count();
-            at.x = location.x + offset.x;
-            at.y = offset.y + location.y;
+            at.SetX(location.X() + offset.X());
+            at.SetY(location.Y() + offset.Y());
             for (int j = 0; j < n; ++j)
                 nearIcons.first[j]->Draw(at, color, owner, -1.0f);
         }
-        __declspec(align(16)) Vec2 size;
+        Vec2 size;
         owner->Measure(1, name, size, 1.0f);
-        location.y -= size.y;
+        float y = location.y;
+        y -= size.y;
+        location.y = y;
         owner->Draw(1, location, name, color, 0, 1.0f);
     }
 }
