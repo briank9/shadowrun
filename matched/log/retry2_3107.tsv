@@ -1,0 +1,2 @@
+00ad55a0	100.0	900	15	/O2 /Gy	improved from 97.1%: MATCH; staged sinks: per-site mul4 copies with J_/Pad leaf forms, J_(&v)->lengthSquared3() on both vectors, two dummy const refs
+0042d010	88.1	291	20	default	unchanged: tail mode-check else block sits after the epilogue in the original; ~110 shape variants (flags, gotos, polarity, inline helpers, switch, inline condition) give only two layouts (else before cleanup 88.1, else first 61.0); knobs on both layouts and reg-rotation locals changed nothing

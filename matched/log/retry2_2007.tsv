@@ -1,0 +1,3 @@
+00a70c40	100.0	300	2	/O2 /Gy	improved from 98.8%: stock lengthInverse4 ternary l2 ? sqrtInverse(l2) : 0 with separate sqrtInverse helper
+00999bb0	100.0	600	3	/O2 /Gy	improved from 18.1%: switch with break + else-Leave + single return eResult; pLoaded = J_(pSlot); cl1310; bCanceled read after m_uCurBankId=0
+00604010	100.0	900	6	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 81.8%: cached end node as raw node pointer h = J_((LNode*)tmp.end()._Mynode()) and node-walk loop puts it straight in ebx

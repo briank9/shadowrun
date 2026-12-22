@@ -1,4 +1,4 @@
-// STATUS: 98.9% lengthSquared3 as (x*x)+(y*y)+(z*z) fixed the normalize z operand; one setCross product (last term) still loads v1 first
+// STATUS: 99.25% normalize3 = mul4(lengthInverse3()) with if/else inverse + loop mul4 fixes the cross; z multiply still `fld [m]; fmul st,st1` vs `fld st0; fmul [m]` (mixed mul4 leaf forms fix z but flip one cross product; ~1500 variants)
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;
@@ -12,15 +12,10 @@ struct __declspec(align(16)) hkVector4 {
     const hkReal& operator()(int i) const { return (&x)[i]; }
     void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
     void setZero4() { x = y = z = w = 0.0f; }
-    __forceinline void mul4(hkReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
-    hkReal lengthSquared3() const { return (x*x) + (y*y) + (z*z); }
-    __forceinline void normalize3() {
-        hkReal l2 = lengthSquared3();
-        hkReal inv;
-        if (l2 != 0.0f) inv = 1.0f / (hkReal)sqrt(l2);
-        else inv = 0.0f;
-        x *= inv; y *= inv; z *= inv; w *= inv;
-    }
+    hkReal lengthSquared3() const { return (*this)(0) * (*this)(0) + (*this)(1) * (*this)(1) + (*this)(2) * (*this)(2); }
+    __forceinline hkReal lengthInverse3() const { hkReal l2 = lengthSquared3(); hkReal q; if (l2 != 0.0f) q = 1.0f / (hkReal)sqrt(l2); else q = 0.0f; return q; }
+    __forceinline void mul4(hkReal s) { for (int i = 0; i < 4; i++) (&x)[i] *= s; }
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
     void setCross(const hkVector4& v1, const hkVector4& v2) {
         const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
         const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);

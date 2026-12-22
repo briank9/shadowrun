@@ -1,4 +1,5 @@
-// STATUS: 90.3% only ebx/ebp swapped (zero reg vs device vtable reg); structure, stack and code identical
+// STATUS: MATCH
+__forceinline float Pad(float a) { float q = a; return q; }
 // FLAGS: /O2 /Gy /arch:SSE2
 struct Unk {
     virtual long __stdcall QueryInterface(void*, void**);
@@ -178,7 +179,7 @@ long NullRasterizer::vf5B(int a1, Texture* tex, const void* rect, int a4, int a5
                 dev->StretchRect(bb, rect, surf, rect, 0);
                 if (clr) {
                     Device* d = dev;
-                    d->Clear(rect != 0, rect, 1, clr->ToD3D(), z, 0);
+                    d->Clear(rect != 0, rect, 1, clr->ToD3D(), Pad(z), 0);
                 }
             }
         }

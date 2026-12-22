@@ -1,4 +1,4 @@
-// FUNCTION: 00999bb0
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -69,6 +69,8 @@ struct CAkBankMgr {
     int ExecuteCommand();
 };
 
+template<class T> inline T J_(T x) { return x ? x : x; }
+// FUNCTION: 00999bb0
 int CAkBankMgr::ExecuteCommand() {
     int eResult = 1;
     EnterCriticalSection(&m_cs);
@@ -89,7 +91,8 @@ int CAkBankMgr::ExecuteCommand() {
 
                 pSlot = 0;
                 eResult = LoadBank(item, pSlot);
-                AkBankSlot* pLoaded = pSlot;
+                AkBankSlot* pLoaded = J_(pSlot);
+
                 if (eResult == 0x45) {
                     eResult = 1;
                     eCallbackRes = 1;
@@ -100,8 +103,8 @@ int CAkBankMgr::ExecuteCommand() {
                 }
 
                 EnterCriticalSection(&m_cs);
-                bool bCanceled = m_bCancel;
                 m_uCurBankId = 0;
+                bool bCanceled = m_bCancel;
                 m_bCancel = false;
                 LeaveCriticalSection(&m_cs);
 
@@ -115,14 +118,14 @@ int CAkBankMgr::ExecuteCommand() {
                 }
 
                 NotifyCompletion(&item, eCallbackRes);
-                return eResult;
             }
+            break;
         case 1:
-            return UnloadBank(item);
-        default:
-            return 1;
+            eResult = UnloadBank(item);
+            break;
         }
+    } else {
+        LeaveCriticalSection(&m_cs);
     }
-    LeaveCriticalSection(&m_cs);
     return eResult;
 }

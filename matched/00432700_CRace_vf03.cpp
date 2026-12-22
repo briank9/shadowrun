@@ -1,4 +1,4 @@
-// STATUS: 66.8% case tails now merge like the original (else-if chain, `*h = 1; r = 0;` per arm, `else if (*h == 0) r = ..; else r = 0; return r;`, Notify arm `return 0`); left: Notify block laid out after the *h block (orig before), *h!=0 jumps into Notify xor (orig f6c xor), Notify vptr load order
+// STATUS: MATCH (handled flag: notify arm falls to the shared *h=1 tail, case arms return; else-arm tail as "if (*h == 0) return OnNotifyPress")
 struct Base {
   virtual void v0(); virtual void v1(); virtual void v2();
   virtual void Notify(int obj, char* code, int* arg);   // slot 3 (+0xc)
@@ -18,20 +18,14 @@ struct CRace : Base {
 
 // FUNCTION: 00432700
 int CRace::vf03(int id, int a, int* h) {
-  int r;
-  if (id == backButton || id == f80) {
-    char code = -1;
-    int arg = 0;
-    Notify(f98, &code, &arg);
-    *h = 1;
-    return 0;
-  }
-  else if (id == f6c) { PlaySoundAccept(); SetPendingState(2); *h = 1; r = 0; }
-  else if (id == f70) { PlaySoundAccept(); SetPendingState(3); *h = 1; r = 0; }
-  else if (id == f74) { PlaySoundAccept(); SetPendingState(4); *h = 1; r = 0; }
-  else if (id == f78) { PlaySoundAccept(); SetPendingState(1); *h = 1; r = 0; }
-  else if (id == f7c) { PlaySoundAccept(); SetPendingState(7); *h = 1; r = 0; }
-  else if (*h == 0) r = OnNotifyPress(id, a, h);
-  else r = 0;
-  return r;
+    bool handled = true;
+    if (id == backButton || id == f80) { char code = -1; int arg = 0; Notify(f98, &code, &arg); }
+    else if (id == f6c) { PlaySoundAccept(); SetPendingState(2); *h = 1; return 0; }
+    else if (id == f70) { PlaySoundAccept(); SetPendingState(3); *h = 1; return 0; }
+    else if (id == f74) { PlaySoundAccept(); SetPendingState(4); *h = 1; return 0; }
+    else if (id == f78) { PlaySoundAccept(); SetPendingState(1); *h = 1; return 0; }
+    else if (id == f7c) { PlaySoundAccept(); SetPendingState(7); *h = 1; return 0; }
+    else handled = false;
+    if (handled) { *h = 1; return 0; }
+    else { if (*h == 0) return OnNotifyPress(id, a, h); return 0; }
 }

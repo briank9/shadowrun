@@ -1,0 +1,3 @@
+00ae4c70	100.0	600	3	/O2 /Gy /EHsc	improved from 99.2%: x = x*r mul4 form on out[0] plus no-code self-assign out[0].x = out[0].x (random sink 2 of 150 matched)
+005c05c0	100.0	900	5	default	improved from 49.7%: operator- through named float locals (Vec3(a,b,c) from locals) fixed the branch-1 xmm roles + tail merge; int return for xor eax before setge
+00ac0bc0	100.0	3600	14	/O2 /Gy /EHsc	improved from 67.3%: timerEnd e+1 fix, *p reload at call, per-slot scalar unions (lo/from.dy/to.dz etc.) passed as float& to the transform helper, dummy refs + value-identity joins in row y (sink 36 of 512)

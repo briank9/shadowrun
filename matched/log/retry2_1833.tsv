@@ -1,0 +1,3 @@
+00678da0	100.0	300	4	/O2 /Gy /arch:SSE2	improved from 90.3%: knobs live Pad(z) on the Clear float arg fixed the ebx/ebp zero-reg swap
+0060bed0	100.0	400	4	default	improved from 82.2%: pointer join J_(&b.x)[0] on the first row b.x leaf hoists its load (lesson 34)
+00432700	100.0	1500	9	default	improved from 59.5%: bool handled flag, notify arm falls through to shared *h=1 tail, case arms return, tail "if (handled) {...} else { if (*h == 0) return OnNotifyPress(); return 0; }" (structural sinks, ~1000 variants)

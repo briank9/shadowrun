@@ -1,4 +1,4 @@
-// STATUS: 99.2% final 1/sqrt scaling: out[1].y uses fld mem; fmul st,st1 where the original has fld st0; fmul [esi+0x14] (x87 operand choice)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
 #include <math.h>
 
@@ -8,7 +8,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline const float& operator()(int i) const { return (&x)[i]; }
   __forceinline hkVector4& operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
   __forceinline void mul4(const float& r) { x *= r; y *= r; z *= r; w *= r; }
-  __forceinline void mul4b(const float& r) { (*this)(0) *= r; (*this)(1) *= r; (*this)(2) *= r; (*this)(3) *= r; }
+  __forceinline void mul4e(float r) { x = x * r; y = y * r; z = z * r; w = w * r; }
   __forceinline float lengthSquared3() const { return x * x + y * y + z * z; }
 };
 
@@ -41,7 +41,8 @@ static __declspec(noinline) void Jacobian(const hkVector4* x, int a, int b, int 
   const hkVector4* q = out + 1; float len = q->lengthSquared3() + out->lengthSquared3();
   if (len > 1.0f) {
     float r = 1.0f / sqrtf(len);
-    out[0].mul4(r); out[1].mul4(r);
+    out[0].mul4e(r); out[1].mul4(r);
+    out[0].x = out[0].x; // no-code self-assign: fixes the x87 operand choice on out[1].y
     
   }
 }

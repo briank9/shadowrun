@@ -1,5 +1,5 @@
-// STATUS: 96.8% only the `push 6` (const for entry 6 id + rep stosd count) is scheduled after the four zero stores instead of right after the call
-// FLAGS: /O1 /Gy
+// STATUS: MATCH
+// FLAGS: /O1 /Gy /Gz
 typedef unsigned long DWORD;
 typedef const wchar_t* LPCWSTR;
 
