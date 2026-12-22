@@ -1,0 +1,4 @@
+00bd06d0	70.7	248	9	/O2 /Gy /EHsc /MD	improved from 30.9%: J_(w)*J_(d)*h for the new[] size stops cl sharing w*h with the plane stride (insn 80%); left d*w operand order, tmp in eax not edx, plane store above the d>0 test
+00b1f670	100.0	1200	12	/O2 /Gy /EHsc	improved from 3.2%: MATCH, hkp3AxisSweep::getAabbFromNode: hkAabb temp + named hkReal per int conversion (gives fimul and per-temp slots) + knobs J_ on the three 1/scale in setReciprocal3
+00433760	99.5	200	2	default	unchanged: COMPILER RTM, _ReadWriteBarrier before/after the f70 test, named zero local, char/uchar f70, bool accessor all keep the zero in ebx with !f70
+00a62150	24.1	290	10	/O2 /Gy	improved from 5.1%: hkMeshShape::getAabb with static noinline F helper from 00a62000, vertex ptrs computed inside int16/int32 branches; left: register allocation of part/t/out

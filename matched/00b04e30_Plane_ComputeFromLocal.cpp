@@ -1,4 +1,4 @@
-// STATUS: 98.9% only row-0 x term of the inverse rotate: orig `fld st(3); fmul [ecx+0x20]` vs ours `fld [ecx+0x20]; fmul st(4)` (source-insensitive)
+// STATUS: MATCH (c.y = c.y self-assign no-code knob + verbatim Havok _setRotatedInverseDir)
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 
@@ -21,16 +21,18 @@ struct hkVector4 {
 struct hkRotation {
   hkVector4 col[3];
   __forceinline const hkVector4& getColumn(int i) const { return col[i]; }
+  __forceinline const hkReal& operator()(int r, int c) const { return (&col[c].x)[r]; }
 };
 
-__forceinline void setRotatedInverseDir(hkVector4& out, const hkRotation& r, const hkVector4& b) {
-  const hkVector4& c0 = r.getColumn(0);
-  const hkVector4& c1 = r.getColumn(1);
-  const hkVector4& c2 = r.getColumn(2);
-  out.x = b.dot3(c0);
-  out.y = b.dot3(c1);
-  out.z = b.dot3(c2);
-  out.w = 0.0f;
+__forceinline void setRotatedInverseDir(hkVector4& out, const hkRotation& r, const hkVector4& v) {
+  hkReal v0 = v.x;
+  hkReal v1 = v.y;
+  hkReal v2 = v.z;
+  hkVector4& t = out;
+  t.x = r(0,0)*v0 + r(1,0)*v1 + r(2,0)*v2;
+  t.y = r(0,1)*v0 + r(1,1)*v1 + r(2,1)*v2;
+  t.z = r(0,2)*v0 + r(1,2)*v1 + r(2,2)*v2;
+  t.w = 0;
 }
 
 struct PlaneInfo {
@@ -56,6 +58,7 @@ void PlaneSource::ComputePlane(PlaneInfo* info) {
   unit.x = unit.y = unit.z = 0.0f;
   unit(info->axis) = 1.0f;
   __declspec(align(16)) hkVector4 c = col;
+  c.y = c.y;  // no-code self-assign: flips the row-0 x87 operand form
   __declspec(align(16)) hkVector4 n;
   n.setCross(unit, c);
   if (n.dot3(ref) < 0.0f) n.setNeg4(n);

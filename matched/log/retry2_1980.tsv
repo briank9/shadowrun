@@ -1,0 +1,3 @@
+009a5260	100.0	289	~50	/O2 /Gy (1310)	matched from 7.2%: Wwise AkAutoLock + IteratorEx BeginEx + RemoveItem; dropped /G7; break (not return) after removal makes the empty-array branch share the common exit
+0043e1d0	98.9	72	~70	/O2 /Gy	unchanged: case 2 f4/&w eax/ecx naming; knobs (32), Notify local/ref/by-value spellings, PostCommand param types, RTM - none flip it
+00c1b8c0	96.0	180	~120	/O2 /Gy	unchanged: x87 product operand order; typo/fixed setCross, 27 operand-order spellings (canonicalised), unrolled/ref/loop forms (unrolled: 3 swaps but dot3 last term uses memory operand, 373 B), dot3 spellings, knobs (83.7 best)

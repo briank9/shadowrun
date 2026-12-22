@@ -1,0 +1,3 @@
+00b47520	100.0	420	3	/O2 /Gy /GS-	improved from 8.5%: rewritten as Havok 5.1 loadEntireFileInplace (hkPackfileHeader ctor local, inline hkArray::setSize, getLocalSize()/hkSizeOf); 4.5 header has the className index/offset BEFORE contents index/offset; /GS- removes cookie
+00a99380	100.0	600	5	COMPILER RTM, /O2 /Gy	improved from 11.3%: verbatim Havok 5.1 hkVector4Util::buildOrthonormal + calculatePerpendicularVector + normalize3 recipe; RTM fixes mov ecx,1 vs lea; two no-code self-assigns after normalize3 fix setCross fmul operand order (sink 170 variants)
+00b04e30	100.0	500	4	/O2 /Gy	improved from 98.9%: verbatim Havok _setRotatedInverseDir + no-code self-assign c.y = c.y after the column copy (sink, many positions match); knobs 104 variants had no gain

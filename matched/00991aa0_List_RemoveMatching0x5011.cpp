@@ -1,3 +1,4 @@
+// STATUS: 94.8% inline CtxCall2(info, arg1, evt) wrapper fixed the Registry push order; left: Ctx call loads owner->eax, this->ecx before pushes and re-reads pArg1 after them
 // FUNCTION: 00991aa0
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
@@ -54,6 +55,9 @@ struct EvtMgr {
     Iter Sound_RemoveAndFreeNode(EvtObj* pEvt, EvtList* pList, ListNode* pCur, ListNode* pPrev);
     int List_RemoveMatching0x5011(void* pArg1, void* pArg2);
 };
+inline bool CtxCall(EvtObj* pEvt, void* a) { return pEvt->m_pInfo->Ctx_ProcessPendingCallbacks(a, pEvt->m_pOwner, pEvt); }
+inline bool CtxCall2(EvtInfo* i, void* a, EvtObj* pEvt) { return i->Ctx_ProcessPendingCallbacks(a, pEvt->m_pOwner, pEvt); }
+inline void UnregW(unsigned long u) { g_pRegistry->Registry_UnregisterEntry(u); }
 
 int EvtMgr::List_RemoveMatching0x5011(void* pArg1, void* pArg2) {
     Iter it(m_list38.m_pHead, 0);
@@ -63,7 +67,7 @@ int EvtMgr::List_RemoveMatching0x5011(void* pArg1, void* pArg2) {
         if ((!pArg1 || Set_ContainsEntry(pArg1, pInfo->m_u10)) &&
             (!pArg2 || pEvt->m_pOwner == pArg2) &&
             pInfo->m_uType == 0x5011 &&
-            pEvt->m_pInfo->Ctx_ProcessPendingCallbacks(pArg1, pEvt->m_pOwner, pEvt)) {
+            CtxCall2(pEvt->m_pInfo, pArg1, pEvt)) {
             Event_DispatchWithArgs(pEvt, 0xd, 0);
             g_pRegistry->Registry_UnregisterEntry(pEvt->m_u28);
             it = Sound_RemoveAndFreeNode(pEvt, &m_list38, it.m_pCur, it.m_pPrev);
@@ -81,7 +85,7 @@ int EvtMgr::List_RemoveMatching0x5011(void* pArg1, void* pArg2) {
         if ((!pArg1 || Set_ContainsEntry(pArg1, pInfo->m_u10)) &&
             (!pArg2 || pEvt->m_pOwner == pArg2) &&
             pInfo->m_uType == 0x5011 &&
-            pEvt->m_pInfo->Ctx_ProcessPendingCallbacks(pArg1, pEvt->m_pOwner, pEvt)) {
+            CtxCall2(pEvt->m_pInfo, pArg1, pEvt)) {
             Event_DispatchWithArgs(pEvt, 0xd, 1);
             g_pRegistry->Registry_UnregisterEntry(pEvt->m_u28);
             it = Sound_RemoveAndFreeNode(pEvt, &m_list58, it.m_pCur, it.m_pPrev);

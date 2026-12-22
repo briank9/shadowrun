@@ -1,124 +1,110 @@
-// TARGET: 0x009a5260
-// FUNCTION: 0x009a5260
+// STATUS: MATCH Wwise list-remove (AkAutoLock, IteratorEx BeginEx, RemoveItem, break out of sub-array loop)
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /G7
-// NAME: Wwise::Audio_RemoveMatchingEntry
-// STATUS: 6.4% (initial cl 13.10 Wwise draft)
+// FLAGS: /O2 /Gy
+struct CRITICAL_SECTION { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
+extern "C" {
+    __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
+    __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
+}
+extern int g_DefaultPoolId;
+namespace AK { namespace MemoryMgr { int Free(int poolId, void* ptr); } }
 
-struct CRITICAL_SECTION {
-    void* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned long SpinCount;
+struct CAkLock {
+    CRITICAL_SECTION m_cs;
+    void Lock() { EnterCriticalSection(&m_cs); }
+    void Unlock() { LeaveCriticalSection(&m_cs); }
+};
+template<class T> struct AkAutoLock {
+    T& m_lock;
+    AkAutoLock(T& l) : m_lock(l) { m_lock.Lock(); }
+    ~AkAutoLock() { m_lock.Unlock(); }
 };
 
-extern "C" {
-    __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-    __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-}
-
-extern int g_poolId; // 0x01106dd8
-
-namespace AK {
-namespace MemoryMgr {
-    int Free(int poolId, void* ptr); // 0x9d9150
-}
-}
-
+struct SubArray {
+    void* m_pItems;
+    unsigned m_uLength;
+    unsigned m_ulReserved;
+    void Term() {
+        if (m_pItems) { AK::MemoryMgr::Free(g_DefaultPoolId, m_pItems); m_pItems = 0; }
+        m_uLength = 0;
+        m_ulReserved = 0;
+    }
+};
 struct SubEntry {
     int key;
     int pad04;
-    void* ptr;
-    int pad0c;
-    int pad10;
+    SubArray arr;
 };
-
-struct ListNodePayload {
-    int id1;        // 0x00 (+0x04 in node)
-    int id2;        // 0x04 (+0x08 in node)
-    int pad08;      // 0x08
-    int pad0c;      // 0x0c
-    int pad10;      // 0x10
-    SubEntry* begin;// 0x14 (+0x18 in node)
-    SubEntry* end;  // 0x18 (+0x1c in node)
-    void FreeArrayBlocks(); // 0x9a44c0
+struct Item {
+    int id1;
+    int id2;
+    int pad08, pad0c, pad10;
+    SubEntry* m_pBegin;
+    SubEntry* m_pEnd;
+    void Term();
 };
-
 struct ListNode {
-    ListNode* next;
-    ListNodePayload payload;
+    ListNode* pNextItem;
+    Item item;
 };
-
 struct EntryMgr {
     unsigned char pad00[0x10c];
-    ListNode* head;      // 0x10c
-    ListNode* tail;      // 0x110
-    ListNode* freeList;  // 0x114
-    int count;           // 0x118
+    ListNode* m_pFirst;
+    ListNode* m_pLast;
+    ListNode* m_pFree;
+    unsigned m_ulNumListItems;
     unsigned char pad11c[0x70];
-    CRITICAL_SECTION cs; // 0x18c
+    CAkLock m_lock;
 
+    struct IteratorEx { ListNode* pItem; ListNode* pPrevItem; };
+    IteratorEx BeginEx() { IteratorEx it; it.pItem = m_pFirst; it.pPrevItem = 0; return it; }
+    void RemoveItem(ListNode* pItem, ListNode* pPrevItem) {
+        if (pItem == m_pFirst)
+            m_pFirst = pItem->pNextItem;
+        else
+            pPrevItem->pNextItem = pItem->pNextItem;
+        if (pItem == m_pLast)
+            m_pLast = pPrevItem;
+        pItem->pNextItem = m_pFree;
+        m_pFree = pItem;
+        --m_ulNumListItems;
+    }
     int RemoveMatchingEntry(int id1, int id2, int key, bool* outHadEntries);
 };
 
-int EntryMgr::RemoveMatchingEntry(int id1, int id2, int key, bool* outHadEntries) {
-    EnterCriticalSection(&cs);
-    ListNode* prev = 0;
-    ListNode* node = head;
-    while (node != 0) {
-        if (node->payload.id1 == id1 && node->payload.id2 == id2) {
-            break;
-        }
-        prev = node;
-        node = node->next;
-    }
-    if (node == 0) {
-        if (outHadEntries != 0) {
-            *outHadEntries = false;
-        }
-        LeaveCriticalSection(&cs);
-        return 1;
-    }
-    if (outHadEntries != 0) {
-        *outHadEntries = (node->payload.end != node->payload.begin);
-    }
-    for (SubEntry* it = node->payload.begin; it != node->payload.end; ++it) {
-        if (it->key == key) {
-            if (it->ptr != 0) {
-                AK::MemoryMgr::Free(g_poolId, it->ptr);
-                it->ptr = 0;
-            }
-            it->pad0c = 0;
-            it->pad10 = 0;
-            if (it < node->payload.end - 1) {
-                unsigned int n = (unsigned int)((node->payload.end - 1) - it);
-                for (unsigned int i = 0; i < n; ++i) {
-                    it[i] = it[i + 1];
+// FUNCTION: 009a5260
+// NAME: Wwise::Audio_RemoveMatchingEntry
+int EntryMgr::RemoveMatchingEntry(int id1, int id2, int key, bool* outHadEntries)
+{
+    AkAutoLock<CAkLock> gate(m_lock);
+    IteratorEx it = BeginEx();
+    while (it.pItem) {
+        Item* pItem = &it.pItem->item;
+        if (pItem->id1 == id1 && pItem->id2 == id2) {
+            if (outHadEntries)
+                *outHadEntries = pItem->m_pEnd != pItem->m_pBegin;
+            for (SubEntry* e = pItem->m_pBegin, *pEnd = pItem->m_pEnd; e != pEnd; ++e) {
+                if (e->key == key) {
+                    e->arr.Term();
+                    SubEntry* pLast = pItem->m_pEnd - 1;
+                    SubEntry* p = e;
+                    while (p < pLast) { *p = p[1]; ++p; }
+                    { SubEntry*& q = pItem->m_pEnd; --q; }
+                    if (pItem->m_pEnd == pItem->m_pBegin) {
+                        if (outHadEntries)
+                            *outHadEntries = false;
+                        pItem->Term();
+                        RemoveItem(it.pItem, it.pPrevItem);
+                    }
+                    break;
                 }
             }
-            node->payload.end--;
-            if (node->payload.end == node->payload.begin) {
-                if (outHadEntries != 0) {
-                    *outHadEntries = false;
-                }
-                node->payload.FreeArrayBlocks();
-                if (node == head) {
-                    head = node->next;
-                } else {
-                    prev->next = node->next;
-                }
-                if (node == tail) {
-                    tail = prev;
-                }
-                node->next = freeList;
-                freeList = node;
-                count--;
-            }
-            break;
+            return 1;
         }
+        it.pPrevItem = it.pItem;
+        it.pItem = it.pItem->pNextItem;
     }
-    LeaveCriticalSection(&cs);
+    if (outHadEntries)
+        *outHadEntries = false;
     return 1;
 }
