@@ -1,4 +1,4 @@
-// STATUS: 99.9% one operand order left (x of `point += advance`)
+// STATUS: MATCH
 #include <math.h>
 extern const float g_epsilon;
 struct Vec3 {
@@ -10,7 +10,6 @@ struct Vec3 {
     float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
     Vec3 operator-(const Vec3& p) const { return Vec3(X() - p.X(), Y() - p.Y(), Z() - p.Z()); }
     Vec3 operator*(float s) const { Vec3 r; r.x = x*s; r.y = y*s; r.z = z*s; return r; }
-    Vec3& operator+=(const Vec3& p) { x += p.x; y += p.y; z += p.z; return *this; }
     void Offset(const Vec3& v, float t) { x += v.x*t; y += v.y*t; z += v.z*t; }
     float LengthSq() const { return X()*X() + Y()*Y() + Z()*Z(); }
     float Length() const { return sqrtf(x*x + y*y + z*z); }
@@ -122,7 +121,9 @@ bool Probe::CanReach(const Bounds& from, const Bounds& to, const PositionList* l
     Angles angles;
     Octant direction, alternate;
     while (travelled < Radius() + length && current != g_invalid) {
-        point += advance;
+        point.x += advance.x;
+        point.y += advance.Y();
+        point.z += advance.Z();
         travelled += step;
         Bounds hit;
         Query(point, hit, 0);

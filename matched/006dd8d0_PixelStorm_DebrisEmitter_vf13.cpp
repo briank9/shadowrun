@@ -1,4 +1,4 @@
-// STATUS: 90.8% Same size and frame. SSE2 register choices and scheduling differ across the transforms.
+// STATUS: MATCH
 #include <math.h>
 extern float g_randScale;
 int Rand_NextWord(); // 0x487f60
@@ -12,11 +12,15 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
-    Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
+    float X() const { return x; }
+    float Y() const { return y; }
+    float Z() const { return z; }
+    const float& operator[](int i) const { return (&x)[i]; }
+    Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
     void AddScaled(const Vec3& v, float s) {
-        x += v.x * s;
-        y += v.y * s;
-        z += v.z * s;
+        x += v.X() * s;
+        y += v.Y() * s;
+        z += v.Z() * s;
     }
 };
 __declspec(noinline) Vec3::Vec3(const Angles& a)
@@ -36,15 +40,24 @@ struct Matrix {
         out.y = right.y * v.x + up.y * v.y + forward.y * v.z + pos.y;
         out.z = right.z * v.x + up.z * v.y + forward.z * v.z + pos.z;
     }
-    __forceinline void TransformRef(Vec3& out, const Vec3& v) const {
-        out.x = right.x * v.x + up.x * v.y + forward.x * v.z + pos.x;
-        out.y = right.y * v.x + up.y * v.y + forward.y * v.z + pos.y;
-        out.z = right.z * v.x + up.z * v.y + forward.z * v.z + pos.z;
-    }
     __forceinline void Rotate(Vec3& out, Vec3 v) const {
         out.x = right.x * v.x + up.x * v.y + forward.x * v.z;
         out.y = right.y * v.x + up.y * v.y + forward.y * v.z;
         out.z = right.z * v.x + up.z * v.y + forward.z * v.z;
+    }
+    // The two versions for the local matrix differ only in form: it decides operand order and load order.
+    __forceinline void TransformPoint(Vec3& out, float x, float y, float z) const {
+        out.x = up[0] * y + right[0] * x + forward[0] * z + pos[0];
+        out.y = up[1] * y + right[1] * x + forward[1] * z + pos[1];
+        out.z = up[2] * y + right[2] * x + forward[2] * z + pos[2];
+    }
+    __forceinline void RotateLocal(Vec3& out, Vec3 v) const {
+        const float ox = right.X() * v.x + up.X() * v.y + forward.X() * v.z;
+        const float oy = right.Y() * v.x + up.Y() * v.y + forward.Y() * v.z;
+        const float oz = right.Z() * v.x + up.Z() * v.y + forward.Z() * v.z;
+        out.x = ox;
+        out.y = oy;
+        out.z = oz;
     }
 };
 struct Channel {
@@ -115,16 +128,19 @@ void DebrisEmitter::vf13(void* p, float* data, Instance* inst, Particle* out, Co
     const Matrix& world = inst->parent->transform;
     __declspec(align(16)) Matrix local = inst->transform;
     Vec3 temp;
-    local.TransformRef(temp, point);
+    local.TransformPoint(temp, point.x, point.y, point.z);
     world.Transform(out->pos, temp);
     Vec3 origin;
     Vec3 source = ctx->origin->pos;
     world.Transform(origin, source);
-    Vec3 delta = world.pos - ctx->offset - origin;
+    Vec3 delta = world.pos;
+    delta -= ctx->offset;
+    delta -= origin;
     out->pos.AddScaled(delta, t);
     Vec3 dir(a);
-    local.Rotate(temp, dir);
-    world.Rotate(out->velocity, temp);
-    out->pos.AddScaled(out->velocity, ctx->dt * t);
+    local.RotateLocal(temp, dir);
+    Vec3& velocity = out->velocity;
+    world.Rotate(velocity, temp);
+    out->pos.AddScaled(velocity, ctx->dt * t);
 }
 }

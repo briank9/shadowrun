@@ -1,4 +1,4 @@
-// STATUS: 98.8% same instructions, slots and size; left: xmm operand order (x/y squares in Length, scaling by step, z of `point += delta`)
+// STATUS: MATCH
 #include <math.h>
 struct Vec3 {
     float x, y, z;
@@ -6,12 +6,12 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& p) : x(p.x), y(p.y), z(p.z) {}
     Vec3& operator=(const Vec3& p) { x = p.x; y = p.y; z = p.z; return *this; }
-    float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
+    float X() const { return x; }
     Vec3& operator-=(const Vec3& p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
-    float Length() const { return sqrtf(X()*X() + Y()*Y() + Z()*Z()); }
-    Vec3& operator+=(const Vec3& p) { x += p.x; y += p.y; z += p.z; return *this; }
+    float Length() const { return sqrtf(x*x + y*y + z*z); }
     Vec3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
 };
+__forceinline void Scale(float& value, float factor) { value *= factor; }
 inline void Along(Vec3& o, const Vec3& p, const Vec3& d, float t) { o.x = d.x * t + p.x; o.y = d.y * t + p.y; o.z = d.z * t + p.z; }
 struct Id {
     int value;
@@ -88,9 +88,8 @@ bool PathCheck::Check(const Bounds& from, const Bounds& to, const PositionList* 
     PositionList nearby;
     Vec3 point(from.pos);
     point.y += height;
-    Vec3 target(to.pos);
-    target.y += height;
-    Vec3 delta(target);
+    Vec3 delta(to.pos);
+    delta.y += height;
     delta -= point;
     float length = delta.Length();
     Vec3 quarter;
@@ -98,11 +97,17 @@ bool PathCheck::Check(const Bounds& from, const Bounds& to, const PositionList* 
     Vec3 threeQuarters;
     Along(threeQuarters, point, delta, 0.75f);
     if (length < Radius()) return true;
-    delta *= 1.0f / length;
+    // The three components are scaled and added one by one; the operand order of the original needs these forms.
+    const float inverse = 1.0f / length;
+    Scale(delta.x, 1.0f / length);
+    Scale(delta.y, inverse);
+    Scale(delta.z, inverse);
     float step = Radius() * 0.6f;
     float travelled = step;
     delta *= step;
-    point += delta;
+    point.x += delta.X();
+    point.y += delta.y;
+    point.z += delta.z;
     Id firstId(0xfe);
     Position first(quarter, length / 3.0f, firstId);
     Id secondId(0xfe);
@@ -128,7 +133,9 @@ bool PathCheck::Check(const Bounds& from, const Bounds& to, const PositionList* 
         hereId.Set(0xfe);
         Position here(Vec3(current.pos.x, current.pos.y + 1.0f, current.pos.z), 0.4f, hereId);
         if (Scan_MaxFieldWithFilter(&nearby, here, goal) >= 6) return false;
-        point += delta;
+        point.x += delta.X();
+        point.y += delta.y;
+        point.z += delta.z;
         travelled += step;
         Query(point, current, 0);
     }
