@@ -666,3 +666,17 @@ matched/scratch/fable2/o1.cpp (structurally closer than the 97.2% g5.cpp).
 1. Sibling scan + requeue: find unfinished functions with the struct-wrapper / hkSimdReal patterns and requeue them in retry2 with hints.
 2. More Fable runs on single hard functions (brief fully, re-check its result, write its lessons into INSTRUCTIONS.md).
 3. This week: link plan / reference checker (item 6 of the research backlog).
+
+## PLAN (2026-12-22, for the next session): document what the functions do in the game
+Decided by the user: every purpose we learn gets written down. Set up on 2026-12-22, the catch-up has NOT started.
+- **How:** `// DOES: [Area] sentence`, optional `// NAME:` and `// SEEN:` lines in `matched/*.cpp` (format: INSTRUCTIONS.md, "Say what
+  the function does"). `python3 tools/match/funcdocs.py` builds docs/FUNCTIONS.md; matched/scratch/merge_loop.sh and recount.sh run it.
+- **State:** 57 of 71,501 files have a DOES line. About 12,500 (18%) have a comment of 6 or more words above the code; in a sample of 22 nearly all
+  described the code, not its purpose in the game. About 33,800 have only an address as name; about 11,800 only a class plus a slot, or ctor/dtor.
+  Other names are partly AI guesses from early December, and several checked on Dec 22 were wrong: use NAME.
+- **Not needed for everything:** skip tiny helpers, compiler-made copies and library code (Havok, Wwise, STL).
+- **Step 1:** large game functions that already match, one area at a time in small batches: read the source, write one line, no compiling
+  except one check.py per changed file. Start with the HUD (easiest to check in the game), then AI, spells and weapons, networking.
+  Leave the line out when the code does not support a clear answer.
+- **Step 2:** the recorder (who called, which object, marker key, screenshots) shows which functions run on a given action, for example a
+  spell or a hit. Add `// SEEN:` to the ones confirmed that way.
