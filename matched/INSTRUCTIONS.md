@@ -3380,3 +3380,12 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - `lea ecx,[this+list]` before a member store, value stored after the pushes -> real `std::list::push_back` (008cc4e0). mulsd roles wrong in an inlined normalize -> build the vector with a returning `operator-` (00891090).
 - OPEN: 0043f410, slot of `help` in two blocks; 00891090, stack slots only; 008cc4e0, roles in one cross product; 0068bc90, `lea ecx,[result]` hoisted above `if (!winner)`.
 - UNTESTED LEAD: 008c95e0 (92.2%) seems to have wrong offsets, velocities at 0x180/0x190 instead of 0xe0/0xf0; compare its matched twin 008c9480.
+
+## LESSONS: WORLD STEP, DEVICE AND SCOREBOARD (Dec 22; 0060f9a0 71.9, 008ce490 81.4, 00546fa0 85.0 -> 100%; 0075fac0 85.2 -> 88.1%)
+- eax/ecx/edx rotated in a function that fills `out` -> it returns `out` (00546fa0, 85 -> 99%). Only one column of a 4x4 product wrong -> rows are a small struct with `operator[]`.
+- Dead stores to a struct high in the frame -> write through a reference to the local, not `volatile` (which puts it low). Iterator at a slot that is not a multiple of 8 -> no `align(8)` on it (0060f9a0).
+- `cmp [obj+N],0`, a long inline copy, then `je`, pointer read again for the calls -> read it into a local through a `T* __restrict` before the copy.
+- `mov esi,[esi+N]; mov edx,[esi]; mov ecx,esi` against `mov ecx,[esi+N]; mov edx,[ecx]` -> name the result: `const T& t = p->Get(); x = t;` (0060f9a0, 75 -> 100%).
+- Last component of a vector member stays in a register for the length, x and y reloaded -> `Vec3& vel = member;` for the whole block plus `operator[]` in the small vector methods (008ce490). `add eax,-6; cmp eax,1; ja` -> `switch` with two cases.
+- Errors per block can mislead when blocks shift: score one window between two anchor instructions plus a short load/store signature (v12.py, ga.py in matched/scratch/hard_game4/).
+- Wrong indices and offsets again hid behind the score: 00546fa0 (`b[20]`), 0075fac0 (0xc0 for 0xbb8). OPEN: 0075fac0, ours keeps a shared zero in esi.

@@ -1,25 +1,26 @@
-// STATUS: 81.4% Same size, SSE2 scheduling differs in velocity normalization and scaling.
+// STATUS: MATCH
+// Moving device: builds start and end transform once, then the speed-up and slow-down phases and the total duration.
+// The direction subtracts the end position from itself, so it is a zero vector; that is what the original does.
+// DOES: [Objects] Moving device: builds its start and end transforms and works out the speed-up phase, slow-down phase and total duration.
+// NAME: sr::Device::vf2C
 #include <math.h>
 #pragma intrinsic(sqrt)
 
 struct Vec3 {
   float x, y, z;
-  __forceinline float X() const { return x; }
-  __forceinline float Y() const { return y; }
-  __forceinline float Z() const { return z; }
   Vec3() {}
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-  Vec3(const Vec3& v) : x(v.X()), y(v.Y()), z(v.Z()) {}
-  void Sub(const Vec3& a, const Vec3& b) { x = a.X()-b.X(); y = a.Y()-b.Y(); z = a.Z()-b.Z(); }
-  Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
-  float Length() const {
-    float d = x*x + y*y + z*z;
-    return (float)sqrt((double)d);
-  }
+  Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
+  Vec3& operator=(const Vec3& v) { (*this)[0] = v.x; (*this)[1] = v.y; (*this)[2] = v.z; return *this; }
+  float Length() const { float d = (*this)[0]*(*this)[0] + (*this)[1]*(*this)[1] + (*this)[2]*(*this)[2]; return (float)sqrt(d); }
   void Scale(float k) { x *= k; y *= k; z *= k; }
-  float Magnitude() const { float d = ((double)x)*x + y*y + z*z; return (float)sqrt((double)d); }
-  void Normalize() { float inv = 1.0f / Magnitude(); *this = *this * inv; }
-  Vec3 operator*(const float& k) const { Vec3 t; t.x = x*k; t.y = y*k; t.z = z*k; return t; }
+  void Sub(const Vec3& a, const Vec3& b) { (*this)[0] = a.x-b.x; (*this)[1] = a.y-b.y; (*this)[2] = a.z-b.z; }
+  void Add(const Vec3& a) { x += a.x; y += a.y; z += a.z; }
+  void Normalize() { *this = *this * (1.0f / Length()); }
+  Vec3 operator*(const float& k) const { return Vec3(k*x, k*y, k*z); }
+  void ScaleBy(const float& k) { x = (*this)[0]*k; y = (*this)[1]*k; z = (*this)[2]*k; }
+  float& operator[](int i) { return (&x)[i]; }
+  const float& operator[](int i) const { return (&x)[i]; }
   static const Vec3& Zero() { static Vec3 z(0,0,0); return z; }
 };
 struct Angles : Vec3 {
@@ -35,6 +36,7 @@ struct __declspec(align(16)) Matrix {
 struct Params {
   char pad[0x338];
   Vec3 offset;
+  float Speed() const { return speed; }
   float speed, fadeIn, fadeOut;
 };
 struct Context { int pad[2]; Params* params; };
@@ -76,22 +78,30 @@ void Device::vf2C(Context* ctx)
     __declspec(align(16)) Angles angles;
     angles.FromMatrix(src);
     __declspec(align(16)) Vec3 end(src.position);
-    end.x += p->offset.x;
-    end.y += p->offset.y;
-    end.z += p->offset.z;
+    end.Add(p->offset);
     Matrix& dst = to;
     dst.SetRotation(angles);
     dst.position = end;
-    // Both operands load from the destination matrix at +0x24 in the original.
-    const Vec3& v = dst.position;
-    const Vec3& w = dst.position;
-    velocity.Sub(v, w);
-    velocity.Normalize();
-    velocity = velocity * p->speed;
-    accel = velocity;
-    if (p->fadeIn != 0.0f) accel.Scale(1.0f / p->fadeIn);
-    decel = velocity;
-    if (p->fadeOut != 0.0f) decel.Scale(1.0f / p->fadeOut);
+    Vec3& vel = velocity;
+    vel.Sub(dst.position, dst.position);
+    vel.Normalize();
+    vel.ScaleBy(p->Speed());
+    accel = vel;
+    if (p->fadeIn != 0.0f) {
+      float inv = 1.0f / p->fadeIn;
+      accel.x *= inv;
+      accel.y *= inv;
+      accel.z *= inv;
+    }
+    decel.x = vel.x;
+    decel.y = vel.y;
+    decel.z = vel.z;
+    if (p->fadeOut != 0.0f) {
+      float inv = 1.0f / p->fadeOut;
+      decel.x *= inv;
+      decel.y *= inv;
+      decel.z *= inv;
+    }
     Vec3 first = accel;
     first.Scale(0.5f * p->fadeIn * p->fadeIn);
     struct __declspec(align(16)) Offset { Vec3 dist; } endOffset;
@@ -103,8 +113,11 @@ void Device::vf2C(Context* ctx)
     pos = Vec3::Zero();
     initialized = true;
   }
-  if ((unsigned)(mode - 6) <= 1)
-    InterpolateAndApply((float)g_clock->delta, p);
+  switch (mode) {
+    case 6:
+    case 7:
+      InterpolateAndApply((float)g_clock->delta, p);
+  }
   Object::vf2C(ctx);
 }
 }

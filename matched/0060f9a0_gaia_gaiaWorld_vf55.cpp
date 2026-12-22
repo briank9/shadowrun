@@ -1,4 +1,7 @@
-// STATUS: 71.9% StepInfo and camera stack slots, provider call scheduling and vector addition differ (1612 vs 1583 bytes).
+// STATUS: MATCH
+// World step: updates every pre-step and active entry, runs the physics step on the worker queue,
+// finishes post-step entries, then sends the current camera to the debug display.
+// DOES: [Physics] One step of the game world: updates the active objects, runs the physics on the worker queue, finishes the objects that follow it and sends the camera to the debug display.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsIndex;
 
@@ -22,11 +25,17 @@ struct Mat34 {
 };
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
-    void operator+=(const Vec4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
+    Vec4() {}
+    Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+    float X() const { return x; }
+    float Y() const { return y; }
+    float Z() const { return z; }
+    float W() const { return w; }
+    void operator+=(const Vec4& v) { x = X() + v.x; y = Y() + v.y; z = Z() + v.z; w = W() + v.w; }
 };
 void Struct_CopyWithZeroTail(Vec4* out, const Vec3* v);
 struct DebugDisplay {
-    void SetCamera(const Vec4*, const Vec4*, const Vec4*, float, float, float, const char*);
+    void SetCamera(const Vec4&, const Vec4&, const Vec4&, float, float, float, const char*);
 };
 extern DebugDisplay* g_display;
 struct CameraProvider {
@@ -85,11 +94,11 @@ struct Entry { char pad[0xa0]; Handle<Object> handle; };
 struct Cache { int data[4]; };
 struct Iter {
     Cache* owner;
-    void* cur;
+    int cur;
+    Iter(Cache* c) : owner(c), cur(0) {}
     void Reclaim();
     Entry* Next();
     void Advance();
-    void Begin(Cache& c) { owner = &c; cur = 0; Reclaim(); }
 };
 
 struct Sync {
@@ -100,7 +109,7 @@ struct Sync {
 };
 struct Dynamics { void BeginStep(); };
 struct Barrier { int data[3]; };
-struct Job {
+struct __declspec(align(16)) Job {
     Dynamics* world;
     float dt;
     Barrier* barrier;
@@ -109,7 +118,7 @@ struct Job {
 void SimulateJob(Job*);
 struct Queue {
     void Push(void (*)(Job*), Job*);
-    void WaitUntilDrained(void*, int, const Vec4*);
+    void WaitUntilDrained(void*, int, const Vec4&);
 };
 struct WorkerPool {
     char pad[0x1c];
@@ -118,9 +127,9 @@ struct WorkerPool {
     int count;
 };
 extern WorkerPool* g_workers;
-struct StepInfo {
+struct __declspec(align(16)) StepInfo {
     float start, end;
-    volatile float dt, invDt;
+    float dt, invDt;
 };
 
 namespace gaia {
@@ -137,34 +146,31 @@ struct gaiaWorld {
 // FUNCTION: 0060f9a0
 void gaiaWorld::vf55(float dt)
 {
-    struct UpdateCursors {
-        Iter post;
-        Sync* lock;
-        Iter before, pre, after;
-    } cursors;
-    cursors.lock = &sync;
-    cursors.lock->Enter();
-    cursors.pre.Begin(preStep);
-    while (Entry* e = cursors.pre.Next()) {
-        cursors.pre.Advance();
+    Sync& lock = sync;
+    lock.Enter();
+    Iter pre(&preStep);
+    pre.Reclaim();
+    for (Entry* e = pre.Next(); e; e = pre.Next()) {
+        pre.Advance();
         e->handle.Get()->Update(e, dt);
     }
-    cursors.before.Begin(active);
-    while (Entry* e = cursors.before.Next()) {
-        cursors.before.Advance();
+    Iter before(&active);
+    before.Reclaim();
+    for (Entry* e = before.Next(); e; e = before.Next()) {
+        before.Advance();
         Object* o = e->handle.Get();
         if (o && o->enabled && !o->IsBusy())
             o->Update(e, dt);
     }
 
-    struct __declspec(align(16)) Batch { Job job; StepInfo info; } batch;
-    StepInfo& info = batch.info;
-    info.dt = dt;
-    info.invDt = 1.0f / dt;
+    StepInfo info;
+    StepInfo& step = info;
+    step.dt = dt;
+    step.invDt = 1.0f / dt;
     void* thread = TlsGetValue(g_tlsIndex);
     int count = g_workers->count + 1;
     Queue* queue = g_workers->queue;
-    Job& job = batch.job;
+    Job job;
     job.world = world;
     job.dt = dt;
     job.barrier = &barrier;
@@ -174,41 +180,43 @@ void gaiaWorld::vf55(float dt)
         --count;
         queue->Push(SimulateJob, &job);
     }
-    Vec4 color = {0.0f, 0.5f, 0.0f, 1.0f};
-    queue->WaitUntilDrained(thread, -1, &color);
+    Vec4 color(0.0f, 0.5f, 0.0f, 1.0f);
+    queue->WaitUntilDrained(thread, -1, color);
 
-    cursors.post.Begin(postStep);
-    while (Entry* e = cursors.post.Next()) {
-        cursors.post.Advance();
+    Iter post(&postStep);
+    post.Reclaim();
+    for (Entry* e = post.Next(); e; e = post.Next()) {
+        post.Advance();
         e->handle.Get()->Finish(e);
     }
-    cursors.after.Begin(active);
-    while (Entry* e = cursors.after.Next()) {
-        cursors.after.Advance();
+    Iter after(&active);
+    after.Reclaim();
+    for (Entry* e = after.Next(); e; e = after.Next()) {
+        after.Advance();
         e->handle.Get()->PostStep(e, dt);
     }
 
     Camera* camera = g_scene->camera.Get();
     Mat34 matrix;
-    if (camera->provider) {
-        matrix.Copy(camera->matrix);
-        if (camera->provider->Active())
-            matrix = camera->provider->GetTransform();
-    } else {
-        matrix.Copy(camera->matrix);
+    const Camera* __restrict source = camera;
+    CameraProvider* provider = source->provider;
+    matrix.Copy(camera->matrix);
+    // The compare uses the first read of the provider, the calls read it again.
+    if (provider && camera->provider->Active()) {
+        const Mat34& transform = camera->provider->GetTransform();
+        matrix = transform;
     }
-    struct View { Vec3 direction, position, up; } view;
-    view.position = matrix.position;
-    view.direction = matrix.forward;
-    view.up = matrix.up;
+    Vec3 position = matrix.position;
+    Vec3 direction = matrix.forward;
+    Vec3 up = matrix.up;
     Vec4 eye, target, vertical;
-    Struct_CopyWithZeroTail(&eye, &view.position);
-    Struct_CopyWithZeroTail(&target, &view.direction);
-    Struct_CopyWithZeroTail(&vertical, &view.up);
+    Struct_CopyWithZeroTail(&eye, &position);
+    Struct_CopyWithZeroTail(&target, &direction);
+    Struct_CopyWithZeroTail(&vertical, &up);
     target += eye;
-    g_display->SetCamera(&eye, &target, &vertical, 1.0f, 1000.0f, 60.0f, "eye");
-    // The depth check survives even though both paths release the same lock.
-    if (sync.depth == 1) cursors.lock->Leave();
-    else cursors.lock->Leave();
+    g_display->SetCamera(eye, target, vertical, 1.0f, 1000.0f, 60.0f, "eye");
+    // Both paths release the lock; the depth test is in the original.
+    if (sync.depth == 1) lock.Leave();
+    else lock.Leave();
 }
 }

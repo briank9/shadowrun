@@ -1,5 +1,8 @@
-// STATUS: 85.2%
+// STATUS: 88.1% same size, 19 instructions differ (register for the shared zero, two stack slots swapped).
+// Fills the scoreboard: remaining time, team scores and one row of statistics per active player.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Fills the scoreboard: remaining time, team scores and one row of statistics per active player.
+// NAME: sr::srGameType::vfA4
 #define _SECURE_SCL 0
 #include <vector>
 
@@ -23,7 +26,7 @@ struct NetLock {
     NetLock() { NetLock_Enter(); }
     ~NetLock() { NetLock_Leave(); }
 };
-struct GameClient { char pad[0xbb]; double time; };
+struct GameClient { char pad[0xbb8]; double time; };
 struct GameClock { char pad[0x30]; double now; };
 extern GameClient* g_client;
 extern GameClock* g_clock;
@@ -175,10 +178,8 @@ struct srGameType {
 
 // FUNCTION: 0075fac0
 void srGameType::vfA4(Scoreboard* out) {
-    // Preserve the game pointer across the nested per-team and per-player loops.
     if (!enabled && !active) return;
     float remaining = 0;
-    srGameType* volatile game = this;
     if (mode == 7 || mode == 3 || mode == 9) {
         remaining = (float)TimeLeft();
     } else if (mode == 1) {
@@ -192,12 +193,14 @@ void srGameType::vfA4(Scoreboard* out) {
             if (remaining < 0) remaining = 0;
         }
     }
-    out->overtime = mode == 9;
     out->time = remaining;
-    g_playerCount = 0;
-    out->leading = 0;
+    out->overtime = mode == 9;
+    int i = 0;
+    g_playerCount = i;
+    out->leading = i;
     int best = -1;
-    for (int i = 0; i < TeamCount(); ++i) {
+    int teamCount;
+    for (; i < (teamCount = TeamCount()); ++i) {
         Team* team = GetTeam(i);
         int score = team->score;
         out->teams[i].score = score;
@@ -230,9 +233,8 @@ void srGameType::vfA4(Scoreboard* out) {
             r.flag14B = p->GetFlag();
             Key k = p->GetKey();
             Entry* e = 0;
-            srGameType* current = game;
-            Entry** stop = current->end;
-            for (Entry** it = current->begin; it != stop; ++it) {
+            Entry** stop = end;
+            for (Entry** it = begin; it != stop; ++it) {
                 if (k == (*it)->first || k == (*it)->second) {
                     e = *it;
                     break;
