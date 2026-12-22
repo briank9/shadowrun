@@ -1,4 +1,4 @@
-// STATUS: 69.9% rewritten; left: frame 0x11c vs 0x120 and xmm order in the delta/length and advance math
+// STATUS: 98.8% same instructions, slots and size; left: xmm operand order (x/y squares in Length, scaling by step, z of `point += delta`)
 #include <math.h>
 struct Vec3 {
     float x, y, z;
@@ -6,21 +6,18 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& p) : x(p.x), y(p.y), z(p.z) {}
     Vec3& operator=(const Vec3& p) { x = p.x; y = p.y; z = p.z; return *this; }
-    Vec3 operator-(const Vec3& p) const { return Vec3(x - p.x, y - p.y, z - p.z); }
-    Vec3 operator+(const Vec3& p) const { return Vec3(x + p.x, y + p.y, z + p.z); }
-    Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
+    float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
     Vec3& operator-=(const Vec3& p) { x -= p.x; y -= p.y; z -= p.z; return *this; }
-    Vec3 operator/(float s) const { return *this * (1.0f / s); }
+    float Length() const { return sqrtf(X()*X() + Y()*Y() + Z()*Z()); }
     Vec3& operator+=(const Vec3& p) { x += p.x; y += p.y; z += p.z; return *this; }
     Vec3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
-    float LengthSq() const { return x * x + y * y + z * z; }
-    float Length() const { return sqrtf(LengthSq()); }
 };
-inline Vec3 Lerp(const Vec3& p, const Vec3& d, float t) { return Vec3(d.x * t + p.x, d.y * t + p.y, d.z * t + p.z); }
 inline void Along(Vec3& o, const Vec3& p, const Vec3& d, float t) { o.x = d.x * t + p.x; o.y = d.y * t + p.y; o.z = d.z * t + p.z; }
 struct Id {
     int value;
-    Id(int);                                       // 0x4e8df0
+    Id() {}
+    Id(int value) { Set(value); }
+    Id& Set(int);                                  // 0x4e8df0
 };
 struct Bounds {
     int type, unit, page, row, bit;
@@ -29,7 +26,6 @@ struct Bounds {
     bool operator!=(const Bounds&) const;          // 0x5e6d90
 };
 extern const Bounds g_invalidBounds;               // 0x10f4004
-extern const float g_positionRadius;               // 0xf2e05c
 
 namespace gaia {
 struct AIMap_PositionInfo {
@@ -82,7 +78,7 @@ struct PathCheck {
     int pad10[4];
     short* pageMap;
     void Query(const Vec3& p, Bounds& out, int flag); // 0x5db8f0
-    float Width() const { return width; }
+    float Radius() const { return width; }
     bool Check(const Bounds& from, const Bounds& to, const PositionList* list);
 };
 
@@ -94,24 +90,23 @@ bool PathCheck::Check(const Bounds& from, const Bounds& to, const PositionList* 
     point.y += height;
     Vec3 target(to.pos);
     target.y += height;
-    float dx = target.x - point.x;
-    float dy = target.y - point.y;
-    float dz = target.z - point.z;
-    Vec3 delta(dx, dy, dz);
-    float length = sqrtf(delta.LengthSq());
+    Vec3 delta(target);
+    delta -= point;
+    float length = delta.Length();
     Vec3 quarter;
     Along(quarter, point, delta, 0.25f);
     Vec3 threeQuarters;
     Along(threeQuarters, point, delta, 0.75f);
-    if (length < Width()) return true;
-    delta = delta / length;
-    float step = Width() * 0.6f;
+    if (length < Radius()) return true;
+    delta *= 1.0f / length;
+    float step = Radius() * 0.6f;
     float travelled = step;
-    Vec3 advance(delta.x * step, delta.y * step, delta.z * step);
-    point += advance;
-
-    Position first(quarter, length / 3.0f, Id(0xfe));
-    Position second(threeQuarters, length / 3.0f, Id(0xfe));
+    delta *= step;
+    point += delta;
+    Id firstId(0xfe);
+    Position first(quarter, length / 3.0f, firstId);
+    Id secondId(0xfe);
+    Position second(threeQuarters, length / 3.0f, secondId);
     if (list) {
         Position* it = list->first;
         Position* end = list->last;
@@ -125,14 +120,15 @@ bool PathCheck::Check(const Bounds& from, const Bounds& to, const PositionList* 
     Query(point, current, 0);
     Id goalId(0xfe);
     Position goal(Vec3(to.pos.x, to.pos.y + 1.0f, to.pos.z), 0.4f, goalId);
-    while (travelled < length - Width() && current != to && current != g_invalidBounds) {
+    Id hereId;
+    while (travelled < length - Radius() && current != to && current != g_invalidBounds) {
         Map* map = g_world->maps->Get();
         const Tile& tile = map->pages[pageMap[current.page]].tiles[current.row];
         if (!tile.Has(current.bit) || tile.GetId(current.bit) == 0xfff) return false;
-        Id hereId(0xfe);
+        hereId.Set(0xfe);
         Position here(Vec3(current.pos.x, current.pos.y + 1.0f, current.pos.z), 0.4f, hereId);
         if (Scan_MaxFieldWithFilter(&nearby, here, goal) >= 6) return false;
-        point += advance;
+        point += delta;
         travelled += step;
         Query(point, current, 0);
     }

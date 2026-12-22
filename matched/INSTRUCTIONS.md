@@ -3179,3 +3179,10 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Terms swapped in whole rows -> wrong symbol count; here it repeats every 32 symbols, not 8, so scan dummies 0 to 31. A single `mulsd` role swapped -> accessor. Every small Vec3 temporary that gets split into floats counts as about 5 symbols, so `rows[k] = Vec3(...)` shifts it a lot.
 - 4x3 product stored column by column -> plain `a[i][k] * b[k][j]` into an out parameter; matched models: 00554370, 004fac50, 00513690.
 - OPEN: 00968600, each product alone reaches 11 wrong, never both (24 + 22 now). 0096ba50, last product only: the original adds x y z in column 0 and y x z in columns 1 and 2. The per-column search of 006bcc00 did not help in either. 0096c5f0 has the same helper, untested.
+
+## LESSONS: FRAME MAPS (Dec 22; 005e4600 69.9 -> 98.8%)
+- Byte score low although the instructions fit -> print a named frame map (value name to slot) for ours and the original (fm.py in matched/scratch/hard_aimap3/). It showed two variables sharing a slot while the score still read 42.9%.
+- Frame 4 bytes short, an address-taken 4-byte local in a loop shares a slot with an outer float -> declare it before the loop and set it inside with a member call, `Id id; ... id.Set(0xfe);` (`id = Id(0xfe)` does not do it).
+- `delta.z` and `advance.z` in the same slot -> ONE vector scaled in place, no second one. Contiguous 12-byte slots for interpolated points, ours scattered -> out-parameter helper `Along(o, p, d, t)` instead of a returned Vec3.
+- One component of `v += d` with swapped operands can depend on how `d` was built earlier (constructor from three products against `*=`).
+- OPEN: 005e4600, 17 instructions, only xmm order (LO.cpp in that folder has 10 wrong but permuted slots). 005e1de0, 3 instructions at 5e23e6: visible bodies of 005db8f0 and 005efdb0 do not help either.
