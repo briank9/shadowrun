@@ -2714,3 +2714,26 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
 - 0056ba30 (96.5%): operand roles in the .x components. Dummy locals reach 98.1% but are NOT accepted; look for natural helpers with a different number of named locals.
 - 00503620 (96.1%): one position/plane load swap in the inner Distance call plus swapped stack slots. By-value wrappers (the 00502230 fix), declaration scopes and nine Distance spellings did not help.
 - 006d4940 (98.7%): in Build row 3 the original loads 1.0f before r(3,0); plus one operand role in row [3][2]. The same spot blocks 006cfed0 (95.4%), 006d2cc0 and 006cdf00; no matched function contains this pattern, so solving it here helps all of them.
+
+## LESSONS FROM PRs #2341-#2348 (Dec 21, Bryman360) - details in each PR and batch log
+Operand roles and load order (SSE2):
+- Load order in one inlined call site: give that site its own copy of the helper, or add the missing helper boundary (`static __forceinline float DotTo(...)`, PR #2342; 00969100, 008cfe30).
+- An address-taken float leaf that loads second but should load first: make it a one-float local struct, `struct { float v; } d;`, pass `&d.v` (009608a0). Only for stack locals whose address is taken.
+- An odd term order that scores higher can block the match: go back to the natural order, then change one leaf (00515b20). Run knobs.py on the natural source too, and retest old volatiles (00b65da0).
+- Roles that flip with the COUNT of unused references (repeats every 8; 00bc5900, 006e26f0): one run of 40-100 variants shows whether a function reacts. No effect on x87, integer code or most inline matrix products.
+Havok x87 commutative order:
+- It depends on each leaf's base pointer, not on source order: pointer joins `J_(this)->m_x`, `J_(&input)->m_up` flip it (00b65da0); never on hkVector4 locals held in registers.
+- Go back to the stock Havok form first, then try no-code component self-assigns such as `v.w = v.w;` (00a53d60, 00be3b60).
+Stack slots:
+- One volatile access anywhere turns off slot packing for the whole frame (0069cab0).
+- Packed slots go by use weight after optimization: more uses = lower address. Declaration order and dead uses do nothing. Moving a statement inside the loop can swap two slots (00a6c610).
+- A temp in the wrong dead slot: build it in place with placement new into the dead struct member (006b7dc0, 00941ed0); two big return temps sharing a slot: a union (006b2ba0).
+Structure:
+- `add esi,K` instead of `lea esi,[ecx+K]`: `this` and the member pointer are one variable changed in place (00867850).
+- Cold blocks after the epilogue in the wrong order: a `bool success` flag tested after the if/else; inverting the test cannot do it (00691940).
+- Check the je/jne polarity of every inline helper first (009837b0), and struct offsets and pushed constants before registers (0083ae30, 0071fa10).
+- Loads that must stay above stores: `__restrict` on the pointer LOCALS, with the stores in their natural place (007cc240).
+- Constant member store scheduled too late in a ctor: make that int a one-field struct with its own ctor (00647900).
+- `6*n` in 16-bit math: keep it unnamed; a named int makes cl use the 32-bit copy (007048e0).
+Searching:
+- Some fixes only work together: rank by instructions, not bytes (a 2-byte shift hides a win), and sink PAIRS of single changes that each score 90%+ (009837b0, 00867850).
