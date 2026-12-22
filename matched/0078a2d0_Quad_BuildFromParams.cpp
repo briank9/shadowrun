@@ -1,11 +1,12 @@
-// STATUS: 93.3% color op= y,x,z,w gives y-first stores + y,z,x,w loads; still xmm0/xmm1 swap vs orig (y should be xmm1, x xmm0) — sister 00789fc0 gets that via UV float pressure on xmm0
+// STATUS: MATCH
 struct Vec2 {
     float x, y;
     Vec2() {}
     Vec2(float a, float b) : x(a), y(b) {}
     Vec2 operator+(const Vec2& o) const { return Vec2(x + o.x, y + o.y); }
+    Vec2 operator*(const Vec2& o) const { return Vec2(x * o.x, y * o.y); }
 };
-struct Vec4 { float x, y, z, w; Vec4& operator=(const Vec4& o) { y = o.y; x = o.x; z = o.z; w = o.w; return *this; } };
+struct Vec4 { float x, y, z, w; Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 struct V8 { Vec2 v[4]; };
 struct __declspec(align(16)) M16 { Vec4 c[4]; };
 
@@ -25,7 +26,7 @@ struct Quad {
     Handle hnd;          // 0x10
     char pad_14[0x30 - 0x14];
     float w, h;          // 0x30
-    float sx, sy;        // 0x38
+    Vec2 sxy;            // 0x38 (scale factors)
     char enabled;        // 0x40
     void Build(const Vec2* pos, const Vec2* scale, const Vec4* color, int halign, int valign,
                const Vec2* uv0, const Vec2* uv1, const Vec2* uv2, const Vec2* uv3, Src* s, float f);
@@ -45,7 +46,7 @@ void Quad::Build(const Vec2* pos, const Vec2* scale, const Vec4* color, int hali
     uv.v[3] = *uv3;
     M16 pm;
     for (int i = 0; i < 4; i++) pm.c[i] = *color;
-    Vec2 c = *pos + Vec2(scale->x * sx, sy * scale->y);
+    Vec2 c = *pos + *scale * sxy;
     float cx = c.x;
     float cy = c.y;
     V8 pa;

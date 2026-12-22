@@ -1,0 +1,1 @@
+009509a0	100.0	700	3	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 9.6%: rewritten from sister 009506d0 shape (std::list GameAlloc, inline BipedSlaveChange ctor, EntList local with out-of-line Buynode/dtor, per-entry CacheIter); no align(8) needed

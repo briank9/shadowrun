@@ -1,4 +1,5 @@
-// STATUS: 53.7% - unneeded volatile removed; dropped // FLAGS: to default (+0.5% over 53.2%); repeated source handle resolution shifts subsequent code by 2B
+// STATUS: 56.6% source-handle recheck: 2nd index from first check value needs mov eax,ecx; and (ours movzx eax,cx / reload)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
 #include <new>
@@ -71,7 +72,7 @@ __forceinline Entry* Resolve(const unsigned& h) {
 }
 
 __forceinline Entry* ResolveMid(HandleEntry* p, unsigned h) {
-    HandleEntry* q = p;
+    volatile HandleEntry* q = p;
     Entry* obj = q->obj;
     unsigned tag = q->tag;
     volatile HandleEntry e;
@@ -85,7 +86,7 @@ __forceinline Entry* ResolveMid(HandleEntry* p, unsigned h) {
 }
 
 __forceinline Entry* ResolveCheck(HandleEntry* p, const unsigned& h, unsigned& checked) {
-    HandleEntry* q = p;
+    volatile HandleEntry* q = p;
     Entry* obj = q->obj;
     unsigned tag = q->tag;
     volatile HandleEntry e;
@@ -98,6 +99,19 @@ __forceinline Entry* ResolveCheck(HandleEntry* p, const unsigned& h, unsigned& c
     return 0;
 }
 
+__forceinline Entry* ResolveS(HandleEntry* p, unsigned h) {
+    volatile HandleEntry* q = p;
+    Entry* o = q->obj; unsigned t = q->tag;
+    unsigned hh = h;
+    volatile HandleEntry e;
+    e.obj = o; e.tag = t;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return e.obj;
+    return 0;
+}
+
+template<class T> inline T J_(T x) { return x ? x : x; }
 struct Handle {
     unsigned h;
     __forceinline Entry* Get() const {
@@ -192,9 +206,18 @@ void QueueMinionSealChanges(ChangeList* l)
             Entry* minion = Resolve((*cur)->minion);
             ++cur;
             Entry* source = 0;
-            unsigned checked;
-            if (ResolveCheck(&g_HandleTable[effect->source.h & 0xffff], effect->source.h, checked))
-                source = ResolveMid(&g_HandleTable[checked & 0xffff], effect->source.h);
+            {
+                volatile HandleEntry* q = &g_HandleTable[effect->source.h & 0xffff];
+                Entry* obj = q->obj;
+                unsigned tag = q->tag;
+                volatile HandleEntry e;
+                e.obj = obj;
+                unsigned check = effect->source.h;
+                e.tag = tag;
+                unsigned __int64 a = e.tag;
+                unsigned __int64 b = check;
+                if (a == b && e.obj) source = ResolveMid(&g_HandleTable[(unsigned short)check], effect->source.h);
+            }
             l->Push(new sr::MinionSealChange(e, minion, source,
                 effect->GetTransform(effect->target.Get())));
         }

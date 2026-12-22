@@ -1,0 +1,1 @@
+0078a2d0	100.0	2400	24	default	improved from 93.3%: MATCH; scale term as Vec2 operator* (*pos + *scale * sxy with Vec2 member at 0x38), natural x,y,z,w Vec4 op=

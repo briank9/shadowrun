@@ -1,0 +1,1 @@
+00889a50	100.0	1500	20	default	improved from 87.6%: fixed wrong ctor (m[8]) and row 0 of the old 93.3% hack; knobs pin on Mat ctor stores m[6], m[7], m[8] (ref-form) fixed the SSE2 rotate scheduling -> MATCH
