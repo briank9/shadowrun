@@ -1,0 +1,1 @@
+008afa90	100.0	197	3	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 90.1%: real VS2005 std::vector<Vocalization*,GameAlloc> (_SECURE_SCL 0) replaced hand-written VPtrVec; MATCH, constcheck OK

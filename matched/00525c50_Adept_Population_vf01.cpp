@@ -1,4 +1,7 @@
-// STATUS: 72.9% structure/stack/EH identical; temp register naming differs from the second list push onward (eax vs ecx/edx)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <list>
 struct Stream {
   virtual void s0();
   virtual void s1();
@@ -38,26 +41,11 @@ struct ControlBase {
 };
 
 struct Id { unsigned v; Id(Obj* o) { if (o) v = o->GetId(); else v = 0; } };
-struct Node { Node* next; Node* prev; Id val; };
-struct List {
-  int alloc;
-  Node* head;
-  unsigned size;
-  Node* Buynode(Node* next, Node* prev, const Id& v);   // 0x46c7b0
-  void Incsize(unsigned n);                                   // 0x46c390
-  void _Insert(Node* _Pnode, const Id& _Val) {
-    Node* _Newnode = Buynode(_Pnode, _Pnode->prev, _Val);
-    Incsize(1);
-    _Pnode->prev = _Newnode;
-    _Newnode->prev->next = _Newnode;
-  }
-  void push_back(const Id& _Val) { _Insert(head, _Val); }
-  void Add(Obj* p) { push_back(Id(p)); }
-};
 
 struct IdList {
-  List l;
+  std::list<Id> l;
   int extra;
+  void Add(Obj* o) { l.push_back(Id(o)); }
 };
 
 namespace Adept {
@@ -87,8 +75,8 @@ void Population::vf01(Stream* s, int key, Rec* r) {
     while (n--) {
       Obj* o = Serial_CreateObjectFromClass(&res, r, 4, DAT_01268cf0);
       if (r->count > 0) return;
-      a.l.Add(o);
-      c.l.Add(o);
+      a.Add(o);
+      c.Add(o);
     }
   }
   {
@@ -98,8 +86,8 @@ void Population::vf01(Stream* s, int key, Rec* r) {
     while (n--) {
       Obj* o = Serial_CreateObjectFromClass(&res, r, 4, DAT_01268cf0);
       if (r->count > 0) return;
-      b.l.Add(o);
-      c.l.Add(o);
+      b.Add(o);
+      c.Add(o);
     }
   }
 }

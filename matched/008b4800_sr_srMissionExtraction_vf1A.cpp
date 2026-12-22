@@ -1,4 +1,4 @@
-// STATUS: 90.5% improved from 90.3%: #include <new> + /MD + named bad_alloc e; throw e (frame 0x78). Left: EH state 1 vs 0 before ctor, locals 8B low, throw path longer (831 vs 800)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 // sr::srMissionExtraction::vf1A: for both teams, when the team's extraction object is gone, no order is pending
@@ -28,7 +28,7 @@ struct Target {
   int state;                                       // +0x78
   void Notify();                                   // 0x6a4cf0
 };
-struct HandleEntry { Target* obj; unsigned tag; };
+struct __declspec(align(8)) HandleEntry { Target* obj; unsigned tag; };   // align(8): 4-byte hole above the stack copies
 extern HandleEntry g_HandleTable[];
 
 __forceinline Target* ResolveMid(HandleEntry* p, unsigned h) {
@@ -75,7 +75,7 @@ struct OrderFormsrEvent {
   OrderFormsrEvent(Pair* team, const int& kind, int n, int a, Mat34* m, int b, int c, void (__cdecl* cb)());  // 0x7f9f50
   static __forceinline void* operator new(unsigned size) {
     void* p = Mem_AllocWithTlsHeap(size, g_heap);
-    if (p == 0) { std::bad_alloc e; throw e; }
+    if (p == 0) throw std::bad_alloc();
     return p;
   }
   static void operator delete(void* p) { Mem_FreeOrRelease(p, g_heap); }
