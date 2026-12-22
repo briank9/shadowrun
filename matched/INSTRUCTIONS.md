@@ -3165,3 +3165,11 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Parameter arriving in edi -> `static __declspec(noinline)` plus a caller in the same file. `TlsGetValue` before the pointer to free is loaded -> deallocate helper taking `T* const&`.
 - OPEN: 00aaf5b0 (four x87 multiplies with swapped operands), 00af6b00 (`ids` and the first shape buffer swap stack slots).
 - RTM scan of 438 unfinished functions between 00a40000 and 00b60000 (Dec 22): fewer wrong instructions in 22, more in 55, no difference in 361. So it is a test, not a default. Better with RTM as they stand: 00a5d940 (50 -> 10 wrong, now 97.2%), 00a5eb70, 00a44010, 00b20630, 00aff990, 00b5f930, 00b10260, 00b2ca40, 00ae3db0, 00abf400, 00a60990, 00aa2c30, 00a72310, 00ab37e0, 00ad2d20, 00b226e0, 00a7ae00, 00ab5250, 00b5c8f0, 00afcd60, 00ae1060, 00ae6be0. With a body that is still wrong the test says little: repeat it once the structure fits.
+
+## LESSONS: SPAWN POINT CHOOSER (Dec 22; 005f3f00 43.1 -> 100%)
+- Handle lookup written as `return a == b ? (T*)e.obj : 0;`, not `if (a == b) return ...; return 0;` -> fixed all low stack slots and loop alignment (40 -> 99.7% with two smaller fixes). TRY THIS in every unfinished function with an inlined handle lookup.
+- One address-taken 4-byte local too far down the frame, everything else shifted by 4 -> one source reference is missing. Diagnose with a dead `x = 0` before the assignment; if the slots snap into place, look for the natural extra reference.
+- Unknown inline helper types -> read the small functions just BEFORE the target: the out-of-line copies of its inline helpers are there, without direct callers (xref does not find them). Which destructor belongs to which stack object -> disassemble the unwind funclets: `lea ecx,[ebp-N]; jmp <destructor>`.
+- `mov edi,eax; mov esi,eax; add eax,0xc; push eax; call Enter` -> `global->Lock(&iterator)`, a member that fills an out-parameter (005cac20). `movsd [slot],xmm0` kept across calls, then `cvtsd2ss` -> by-value `double Time()` getter, float conversion at the call.
+- xmm0/xmm1 swapped in a compare -> `time + 5.0f < now`, not `now > time + 5.0f`. Final vector math -> `operator-` that fills a local Vec3 one component at a time.
+- Padding before loops wrong in several places -> do not tune it, it follows from the slots.

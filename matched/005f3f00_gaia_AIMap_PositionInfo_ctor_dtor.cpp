@@ -1,5 +1,8 @@
-// STATUS: 43.1% - STL and nested lock structure, stack slots and loop alignment differ | improved from 43.0% by loop counter int -> unsigned (family sweep)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// Really "choose a spawn point": samples candidate positions in the team's spawn boxes (any team's when none qualify),
+// scores them against living actors and recently used points, returns the best position plus angles towards the
+// spawn's look-at target, and remembers the point for five seconds unless `skip` is set.
 #define _SECURE_SCL 0
 #include <vector>
 #include <map>
@@ -9,30 +12,6 @@ void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
 extern void* DAT_011e86d8;
 
-template<class T> class GameAlloc {
-public:
-  typedef T value_type; typedef T* pointer; typedef T& reference;
-  typedef const T* const_pointer; typedef const T& const_reference;
-  typedef unsigned int size_type; typedef int difference_type;
-  template<class U> struct rebind { typedef GameAlloc<U> other; };
-  GameAlloc() throw() {}
-  GameAlloc(const GameAlloc&) throw() {}
-  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
-  pointer address(reference x) const { return &x; }
-  const_pointer address(const_reference x) const { return &x; }
-  pointer allocate(size_type n) {
-    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
-    if (!p) throw std::bad_alloc();
-    return (pointer)p;
-  }
-  pointer allocate(size_type n, const void*) { return allocate(n); }
-  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
-  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
-  void destroy(pointer p) { p->~T(); }
-  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
-};
-template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
-template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);
@@ -48,7 +27,7 @@ struct Vec3 {
     bool operator==(const Vec3& v) const { return x == v.x && y == v.y && z == v.z; }
     static const Vec3& Invalid() { static Vec3 v(FLT_MAX, FLT_MAX, FLT_MAX); return v; }
     static const Vec3& Zero() { static Vec3 v(g_zero, g_zero, g_zero); return v; }
-    Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
+    Vec3 operator-(const Vec3& o) const { Vec3 d; d.x = x - o.x; d.y = y - o.y; d.z = z - o.z; return d; }
     Vec3* FromDir(const Vec3&);
 };
 
@@ -59,13 +38,15 @@ struct Spawn {
     int pad1c;
     char box[0x30];
 };
+template<> inline void std::allocator<Spawn*>::deallocate(Spawn** p, size_t) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+typedef std::vector<Spawn*> SpawnVec;
 struct Transform { char pad[0xb4]; Vec3 pos; };
 struct Type { bool IsAncestorOf(Type*); };
 extern Type* g_actorType;
 struct Entity { char pad0[8]; Type* type; char padc[0x60 - 12]; unsigned object; };
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-__forceinline void* Resolve(HandleEntry* p, unsigned h) {
+template<class T> __forceinline T* ResolveAs(HandleEntry* p, unsigned h) {
     volatile HandleEntry* q = p;
     void* o = q->obj; unsigned t = q->tag;
     unsigned hh = h;
@@ -73,34 +54,32 @@ __forceinline void* Resolve(HandleEntry* p, unsigned h) {
     e.obj = o; e.tag = t;
     unsigned __int64 a = e.tag;
     unsigned __int64 b = hh;
-    if (a == b) return e.obj;
-    return 0;
+    return a == b ? (T*)e.obj : 0;
 }
 struct SpawnList {
     unsigned* handles;
     int count;
     __forceinline Spawn* Get(int i) {
-        unsigned* p = &handles[i];
-        return (Spawn*)Resolve(&g_HandleTable[*p & 0xffff], *p);
+        const unsigned& h = handles[i];
+        return ResolveAs<Spawn>(&g_HandleTable[h & 0xffff], h);
     }
 };
-struct MapData { char pad[0x14]; bool active[2]; };
-struct World { char pad0[0x30]; double time; char pad38[0x3c0 - 0x38]; MapData** map; };
+struct MapData { char pad[0x14]; bool active[2]; bool Active(int mode) const { int layer = (mode == 1 || mode == 4 || mode == 3) ? 1 : 0; return active[layer]; } };
+struct MapHolder { MapData* map; MapData* Get() const { return map; } };
+struct World { char pad0[0x30]; double time; double Time() const { return time; } char pad38[0x3c0 - 0x38]; MapHolder* map; };
 extern World* g_world;
 typedef std::map<int, unsigned> Entities;
-struct Registry { Entities entries; _CRITICAL_SECTION cs; };
-extern Registry* g_registry;
+struct EntityIterator;
+struct Registry { Entities entries; _CRITICAL_SECTION cs; void Lock(EntityIterator* out); };
 struct EntityIterator {
     Registry* reg;
     Entities::iterator it;
-    EntityIterator(Registry* r) : reg(r) {}
-    void lock() { EnterCriticalSection(&reg->cs); }
+    EntityIterator() {}
     ~EntityIterator() { LeaveCriticalSection(&reg->cs); }
-    void first() { it = reg->entries.begin(); }
-    bool valid() const { return it != reg->entries.end(); }
-    void next() { ++it; }
-    Entity* get() const { const unsigned& h = it->second; return (Entity*)Resolve(&g_HandleTable[h & 0xffff], h); }
 };
+inline void Registry::Lock(EntityIterator* out) { out->reg = this; EnterCriticalSection(&cs); out->it = entries.begin(); }
+extern Registry* g_registry;
+__forceinline Entity* GetEntity(const unsigned& h) { return ResolveAs<Entity>(&g_HandleTable[h & 0xffff], h); }
 struct Color { int id; void Set(int); };
 
 namespace gaia {
@@ -139,27 +118,42 @@ struct Positions {
 struct TimedPosition {
     Position position;
     float time;
-    TimedPosition(const Position& p, double t) : position(p), time((float)t) {}
+    TimedPosition(const Position& p, float t) : position(p), time(t) {}
 };
-typedef std::vector<TimedPosition, GameAlloc<TimedPosition> > Recent;
-struct RecentStore { Recent recent; _CRITICAL_SECTION cs; };
+}
+template<> inline void std::allocator<gaia::TimedPosition>::deallocate(gaia::TimedPosition* p, size_t) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+namespace gaia {
+typedef std::vector<TimedPosition> Recent;
+struct RecentStore {
+    Recent recent;
+    _CRITICAL_SECTION cs;
+    void Add(const TimedPosition& p) {
+        EnterCriticalSection(&cs);
+        recent.push_back(p);
+        LeaveCriticalSection(&cs);
+    }
+};
 struct RecentIterator {
     RecentStore* store;
     Recent::iterator it;
     RecentIterator(RecentStore* r) : store(r) {
-        EnterCriticalSection(&r->cs);
-        it = r->recent.begin();
+        EnterCriticalSection(&store->cs);
+        it = store->recent.begin();
     }
     ~RecentIterator() { LeaveCriticalSection(&store->cs); }
+    bool AtEnd() const { return it == store->recent.end(); }
+    RecentIterator& Next() { ++it; return *this; }
+    TimedPosition& Get() const { return *it; }
+    void Erase() { it = store->recent.erase(it); }
 };
 struct PositionIterator {
     Positions* list;
-    Position *cur, *end;
-    Spawn** source;
-    PositionIterator(Positions& l) : list(&l), cur(l.first), end(l.last) {}
-    bool Valid() { return cur != end; }
-    void Next() { ++cur; }
-    Position& Get() { return *cur; }
+    mutable Position* cur;
+    Position* end;
+    PositionIterator(Positions& l) : cur(0), end(0) { list = &l; cur = l.first; end = l.last; }
+    bool AtEnd() const { return cur == end; }
+    const PositionIterator& Next() const { ++cur; return *this; }
+    Position& Get() const { return *cur; }
 };
 struct AIMap_PositionInfo : RecentStore {
     void Gather(void*, Positions&, int);
@@ -172,70 +166,68 @@ void AIMap_PositionInfo::ctor_dtor(const int& team, Vec3& pos, Vec3& angles, Spa
 {
     pos = Vec3::Invalid();
     angles = Vec3::Zero();
-    MapData** data = g_world->map;
-    MapData* map = *data;
-    if (!map) return;
-    int layer = (mode == 1 || mode == 4 || mode == 3) ? 1 : 0;
-    if (!map->active[layer]) return;
+    MapHolder* h = g_world->map;
+    if (!h->map || !h->map->Active(mode)) return;
     Positions candidates;
     Vec3 best = Vec3::Invalid();
     float bestScore = -1.0f;
-    std::vector<Spawn*, GameAlloc<Spawn*> > sources;
+    SpawnVec sources;
     int count = spawns.count;
-    if (count > 0 || count < 0) {
-        for (unsigned i = 0; i < count; ++i) {
+    if (count != 0) {
+        for (int i = 0; i < count; ++i) {
             Spawn* spawn = spawns.Get(i);
             if (team == 0xff || spawn->team == team) {
                 int before = candidates.Size();
                 Gather(spawn->box, candidates, mode);
                 int added = candidates.Size() - before;
-                for (unsigned j = 0; j < added; ++j) sources.push_back(spawn);
+                for (int j = 0; j < added; ++j) sources.push_back(spawn);
             }
         }
         if (candidates.Size() == 0) {
-            for (unsigned i = 0; i < count; ++i) {
+            for (int i = 0; i < count; ++i) {
                 Spawn* spawn = spawns.Get(i);
                 int before = candidates.Size();
                 Gather(spawn->box, candidates, mode);
                 int added = candidates.Size() - before;
-                for (unsigned j = 0; j < added; ++j) sources.push_back(spawn);
+                for (int j = 0; j < added; ++j) sources.push_back(spawn);
             }
         }
         if (candidates.Size() == 0) return;
         Positions occupied;
         if (!skip) {
-            EntityIterator i(g_registry);
-            i.lock();
-            for (i.first(); i.valid(); i.next()) {
-                Entity* obj = i.get();
+            EntityIterator i;
+            g_registry->Lock(&i);
+            for (; i.it != i.reg->entries.end(); ++i.it) {
+                const unsigned& eh = i.it->second;
+                Entity* obj = GetEntity(eh);
                 if (obj && obj->type->IsAncestorOf(g_actorType)) {
                     Color color;
                     color.Set(0xfe);
                     unsigned& h = obj->object;
-                    Transform* xf = (Transform*)Resolve(&g_HandleTable[h & 0xffff], h);
+                    Transform* xf = ResolveAs<Transform>(&g_HandleTable[h & 0xffff], h);
                     Position p(xf->pos, 1.5f, 100);
                     occupied.PushBack(p);
                 }
             }
-            float now = (float)g_world->time;
+            float now = (float)g_world->Time();
             RecentIterator j(this);
-            while (j.it != recent.end()) {
-                if (now > j.it->time + 5.0f)
-                    j.it = recent.erase(j.it);
+            while (!j.AtEnd()) {
+                if (j.Get().time + 5.0f < now)
+                    j.Erase();
                 else {
-                    occupied.PushBack(j.it->position);
-                    ++j.it;
+                    occupied.PushBack(j.Get().position);
+                    j.Next();
                 }
             }
         }
         Spawn* chosen = 0;
-        PositionIterator it(candidates);
-        it.source = &sources[0];
-        for (; it.Valid(); it.Next(), ++it.source) {
+        const PositionIterator& it = PositionIterator(candidates);
+        Spawn** source = &sources[0];
+        for (; !it.AtEnd(); it.Next(), ++source) {
             Position* p = &it.Get();
             float score = Score(*p, occupied, mode);
             if (score > bestScore) {
-                chosen = *it.source;
+                chosen = *source;
                 bestScore = score;
                 best = p->pos;
             }
@@ -245,10 +237,8 @@ void AIMap_PositionInfo::ctor_dtor(const int& team, Vec3& pos, Vec3& angles, Spa
                 Color color;
                 color.Set(0xfe);
                 Position p(best, 1.5f, 100);
-                TimedPosition entry(p, g_world->time);
-                EnterCriticalSection(&cs);
-                recent.push_back(entry);
-                LeaveCriticalSection(&cs);
+                TimedPosition entry(p, (float)g_world->Time());
+                Add(entry);
             }
             pos = best;
             Vec3 eye(best);
