@@ -1,69 +1,56 @@
-// STATUS: 11.2% hkRotation::isOrthonormal local matrix copy
-// FUNCTION: 00ab0020
-// NAME: hkWheelConstraintData::vf02
-// FLAGS: /O2 /Gy /EHsc
-
+// STATUS: MATCH
+// hkpWheelConstraintData::isValid (stock form: hkTransform temps built from the steering rotations + getZero, inline hkMatrix3 copy ctor via hkVector4 operator=)
+// FLAGS: /O2 /Gy
+typedef float hkReal;
 struct hkBool {
     char m_bool;
+    hkBool(bool b) { m_bool = (char)b; }
+    operator bool() const { return m_bool != 0; }
 };
 
 struct __declspec(align(16)) hkVector4 {
-    float x, y, z, w;
+    hkReal x, y, z, w;
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    static const hkVector4& getZero();
+};
+extern hkVector4 g_vectorZero; // 0x00feaf50
+inline const hkVector4& hkVector4::getZero() { return g_vectorZero; }
+
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
+    hkMatrix3() {}
+    __forceinline hkMatrix3(const hkMatrix3& m) { m_col0 = m.m_col0; m_col1 = m.m_col1; m_col2 = m.m_col2; }
+};
+struct hkRotation : hkMatrix3 {
+    hkBool isOrthonormal(hkReal epsilon = 1e-3f) const;
+};
+struct hkTransform {
+    hkRotation m_rotation;
+    hkVector4 m_translation;
+    hkTransform() {}
+    __forceinline hkTransform(const hkRotation& r, const hkVector4& t) : m_rotation(r), m_translation(t) {}
+    const hkRotation& getRotation() const { return m_rotation; }
 };
 
-struct hkRotation {
-    hkVector4 m_col0;
-    hkVector4 m_col1;
-    hkVector4 m_col2;
-    hkBool isOrthonormal(hkBool* out, float eps) const;
-};
-
-extern hkVector4 g_zeroVec; // 0x00feaf50
-
-struct hkWheelConstraintData {
+struct hkpWheelConstraintData {
     char pad00[0x20];
-    hkRotation m_rotA;       // +0x20
-    char pad50[0x10];
-    hkRotation m_rotB;       // +0x60
-    char pad90[0x14];
-    float m_min;             // +0xa4
-    float m_max;             // +0xa8
+    hkTransform m_transformA;      // +0x20
+    hkTransform m_transformB;      // +0x60
+    char padA0[0x4];
+    hkReal m_min;                  // +0xa4
+    hkReal m_max;                  // +0xa8
     char padAC[0x24];
-    hkVector4 m_c0;          // +0xd0
-    hkVector4 m_c1;          // +0xe0
-    hkVector4 m_c2;          // +0xf0
-    hkVector4 m_d0;          // +0x100
-    hkVector4 m_d1;          // +0x110
-    hkVector4 m_d2;          // +0x120
+    hkRotation m_rotationA;        // +0xd0
+    hkRotation m_rotationB;        // +0x100
 
-    hkBool vf02(hkBool* out) const;
+    hkBool isValid() const;
 };
 
-hkBool hkWheelConstraintData::vf02(hkBool* out) const {
-    struct LocalMat {
-        hkVector4 c0, c1, c2, c3;
-    };
-    LocalMat m1;
-    m1.c0 = m_c0;
-    m1.c1 = m_c1;
-    m1.c2 = m_c2;
-    m1.c3 = g_zeroVec;
-    LocalMat m2;
-    m2.c0 = m_d0;
-    m2.c1 = m_d1;
-    m2.c2 = m_d2;
-    m2.c3 = g_zeroVec;
-
-    hkBool b1, b2, b3, b4;
-    if (m_rotA.isOrthonormal(&b1, 1e-3f).m_bool &&
-        m_rotB.isOrthonormal(&b2, 1e-3f).m_bool &&
-        ((const hkRotation*)&m1)->isOrthonormal(&b3, 1e-3f).m_bool &&
-        ((const hkRotation*)&m2)->isOrthonormal(&b4, 1e-3f).m_bool &&
-        m_min <= m_max)
-    {
-        out->m_bool = 1;
-        return *out;
-    }
-    out->m_bool = 0;
-    return *out;
+// FUNCTION: 00ab0020
+hkBool hkpWheelConstraintData::isValid() const
+{
+    hkTransform a(m_rotationA, hkVector4::getZero());
+    hkTransform b(m_rotationB, hkVector4::getZero());
+    return m_transformA.getRotation().isOrthonormal() && m_transformB.getRotation().isOrthonormal()
+        && a.getRotation().isOrthonormal() && b.getRotation().isOrthonormal() && m_min <= m_max;
 }

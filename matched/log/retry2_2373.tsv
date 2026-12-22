@@ -1,0 +1,1 @@
+0054d0f0	97.5	809	24	default	unchanged: ~600 variants (dummy refs, self-assigns, c/r symbol orders, GetPos/temp/ctor forms, sister 0054ceb0 shape, e-subtraction IR orders, noalias, volatiles, flags); our reloads after the call are always ascending xmm register order, the original reloads xmm6,5,4,7 (descending slot)

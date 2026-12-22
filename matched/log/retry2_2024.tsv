@@ -1,0 +1,2 @@
+007a7260	100.0	89	5	default	improved from 97.0%: MATCH; named local for flags&0x18 gives cmp eax (no byte narrowing), recs[k] direct (no rs local) fixes ecx/eax roles
+009d7460	100.0	325	6	/O2 /Gy	improved from 50.6%: MATCH; 20-byte SliceDesc local (frame 0x18), Helper vptr at +4 Release(1), list Find returning &node->item, Tn(m_14) in the c4 test, if(m_1c){..}else res=0x34, m_14=0 outside the cleanup if

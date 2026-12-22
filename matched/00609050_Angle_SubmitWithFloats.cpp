@@ -1,4 +1,4 @@
-// STATUS: 95.9% Radius and phase XMM registers and initial store order differ. Both lengths include the final return.
+// STATUS: MATCH
 struct Angle { float value; };
 struct Direction { unsigned index; Angle Radians() const; };
 struct Phase { unsigned index; Angle Constant() const; };
@@ -25,7 +25,7 @@ struct Context {
     Profile& For(int type) { Profiles* p = *slot; return p->For(type); }
 };
 extern Context* g_context;
-float ProbeClearance(const Vec3&, const Polar&, int& hit);
+__declspec(noalias) float ProbeClearance(const Vec3&, const Polar&, int& hit);
 
 // FUNCTION: 00609050
 void Angle_SubmitWithFloats(unsigned index, unsigned phase, const Vec3& origin, int type, unsigned& result)
@@ -36,11 +36,10 @@ void Angle_SubmitWithFloats(unsigned index, unsigned phase, const Vec3& origin, 
     Angle base = ph.Constant();
     Polar forward, side;
     const Profile& forwardProfile = g_context->For(type);
-    float radius = forwardProfile.radius;
     forward.angle.value = angle.value;
-    angle.value = (float)(angle.value + (double)1.5707964f);
     forward.phase.value = base.value;
-    forward.radius = (float)(radius * 8.0);
+    forward.radius = (float)(forwardProfile.radius * 8.0);
+    angle.value = (float)(angle.value + (double)1.5707964f);
     const Profile& sideProfile = g_context->For(type);
     side.angle.value = angle.value;
     side.phase.value = base.value;

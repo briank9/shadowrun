@@ -1,8 +1,9 @@
-// STATUS: 97.1% 1721 bytes. TIM dispatch registers, saved body pointers, one x87 product and loop load order differ.
+// STATUS: 99.4% 1721 bytes. Saved bodyA/bodyB slots swapped (0x58/0x5c) and the sector-loop compare loads i before track.
 // FLAGS: /O2 /Gy
 // hkAgentNnMachine_ProcessTrack, including the inline ProcessAgent cases.
 
 typedef float hkReal;
+template<class T> inline T J_(T x) { return x ? x : x; }
 typedef unsigned char hkUchar;
 typedef unsigned int hkUint32;
 
@@ -246,6 +247,7 @@ __forceinline void processAgent(hkAgentNnEntry* entry, const hkProcessCollisionI
     process.offset = 0;
     const hkMotionState& a = process.bodyA->getMotionState();
     const hkMotionState& b = process.bodyB->getMotionState();
+    const hkReal& q0 = process.linearTim.x; const hkReal& q1 = process.linearTim.x; const hkReal& q2 = process.linearTim.x; const hkReal& q3 = process.linearTim.x; const hkReal& q4 = process.linearTim.x;
     hkSweptTransformUtil::calcTimInfo(a, b, process.input->deltaTime, process.linearTim);
     hkVector4& normal = tim->separatingNormal;
     hkReal distance;
@@ -266,7 +268,7 @@ __forceinline void processAgent(hkAgentNnEntry* entry, const hkProcessCollisionI
     if (distance >= input.tolerance) {
       normal.w = distance;
       if (entry->numContacts)
-        input.dispatcher->agents[entry->type].cleanup(entry, tim + 1, process.manager, output.owner);
+        J_(input.dispatcher)->agents[entry->type].cleanup(entry, tim + 1, process.manager, output.owner);
       ++numTim;
       break;
     }

@@ -1,0 +1,3 @@
+009e06e0	100.0	600	2	1310 /O2 /Gy /arch:SSE	improved from 7.2%: MATCH; real switch cases are 1,2,6(->5),8(->7), default fn=0 return 2; host reloaded into named local per lock block
+008e23d0	100.0	1500	9	default	improved from 96.9%: MATCH; whole-function ebx/edi swap fixed by a no-code extra use of the busy flag: char b = state.busy; if (b) return; if (b) return;
+007ca540	100.0	400	2	default	improved from 4.1%: MATCH first compile; sister 007ca410 shape: static V4 k[7] with empty V4 ctor (guard bit), memset, per-float stores, sink->SetConsts(a, 0x4b, k, 7)

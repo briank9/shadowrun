@@ -1,4 +1,4 @@
-// STATUS: 97.9% first-block handle compare loads .b eagerly into eax (orig lazy edx after jne); 3rd loop fixed by binding the element twice (Hd& h1 = bundles[j].items[k]; Hd& h2 = ...) = CSE lea
+// STATUS: 98.8% first block fixed by J_(&slots[0]) on the .b compare (breaks the base CSE); left: 3rd loop folds [items+edi] load before add (orig mov edx,items; lea eax,[edx+edi]; mov edx,[eax])
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -22,6 +22,7 @@ extern Hd g_nullHandle;                                 // 0x01277b08
 inline bool ValidV(Hd h) { return h.a != g_nullHandle.a || h.b != g_nullHandle.b; }
 inline bool Valid(const Hd& h) { return *(volatile int*)&h.a != g_nullHandle.a || *(volatile int*)&h.b != g_nullHandle.b; }
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 namespace sr { struct srPlayer; }
 
 struct Net {
@@ -55,7 +56,7 @@ struct srPlayer {
 // FUNCTION: 00781d90
 void srPlayer::vf53()
 {
-    if (current != 7 && ValidV(slots[current].h)) {
+    if (current != 7 && (slots[current].h.a != g_nullHandle.a || J_(&slots[0])[current].h.b != g_nullHandle.b)) {
         OrderFormWeapon* o = new (g_orderDesc) OrderFormWeapon(&slots[current].h, 1, 0, 0, 0, this, srPlayer_OrderCallback);
         o->SetLink(0, current);
         o->Submit();
@@ -72,9 +73,9 @@ void srPlayer::vf53()
     for (int j = 0; j < n; j++) {
         unsigned char c = bundles[j].count;
         for (unsigned char k = 0; k < c; k++) {
-            Hd& h1 = bundles[j].items[k]; Hd& h2 = bundles[j].items[k];
-            if (Valid(h1))
-                net->SendPurchaseWeapon(this, &h2, k, 0);
+            Hd* h = &bundles[j].items[k];
+            if (Valid(*h))
+                net->SendPurchaseWeapon(this, h, k, 0);
         }
     }
 }

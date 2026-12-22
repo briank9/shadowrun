@@ -1,4 +1,4 @@
-// STATUS: 78.4% structure/frame/EH identical; t (vf90 result) should be loaded into ebx per iteration and live at [esp+0x18] with the WS in the dead d slot - ours puts t in the d slot and hoists the InterlockedDecrement import into ebx. 'volatile self' keeps this on the stack like the original
+// STATUS: MATCH
 // PlayerList_CopyNames (0x755460): under the net lock copies the two player slots from the game's sub-object
 // (state 7 only), then clears the two name buffers and fills them from the obfuscated name table of g_net->vf90().
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
@@ -83,7 +83,7 @@ struct PlayerList {
 
 // FUNCTION: 00755460
 void PlayerList::CopyNames(Data* d) {
-  PlayerList* volatile self = this;
+  PlayerList* self = this;
   {
     NetLock lock;
     if (g_game.state != 7) return;
@@ -106,8 +106,7 @@ void PlayerList::CopyNames(Data* d) {
     WS s;
     if (*pa >= 10) s = t->names[1].Decode();
     unsigned a = *pa;
-    const ObfField* f = &t->names[0];
-    if (a) f = &t->names[a];
+    const ObfField* f = a == 0 ? &t->names[0] : &t->names[a];
     s = f->Decode();
     if (!s.IsBlank()) wcscpy_s(dst, 0x104, s.s);
   }

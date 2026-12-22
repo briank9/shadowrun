@@ -1,0 +1,3 @@
+00b3b620	100.0	300	2	/O2 /Gy	improved from 96.6%: MATCH, stock Havok Fpu helpers (setRotatedInverseDir/setTransformedPos via r(i,j) accessors, setSub4, dot3)
+0054ee60	100.0	600	3	default	improved from 61.8%: MATCH, copied sister 0054ec40 (Resolve helper, E::operator=, no /EHsc line) + named ref E& d = arr[i] for the Assign call
+0061dc50	100.0	2400	30	/O2 /Gy /EHsc /arch:SSE2 /GS	improved from 9.9%: MATCH, member Inner struct with inline ctor + 5 dtor members (EH state 6), non-extern-C Rand via inline RandInt(3) (idiv), barrier + redundant early 1.0f/f60 stores for scheduling

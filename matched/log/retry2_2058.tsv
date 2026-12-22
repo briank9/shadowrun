@@ -1,0 +1,3 @@
+00a962e0	100.0	900	7	/O2 /Gy	improved from 96.9%: MATCH; stock gsk.init + stock addMul4 with z = z self-assign, __restrict on shapeA local moves the m_dimA store after the shapeB spill
+00755460	100.0	1500	16	default	improved from 78.4%: MATCH; removed volatile self, name-field pick written as ternary a == 0 ? &names[0] : &names[a] (the if-assign form made t lose ebx to the hoisted InterlockedDecrement import)
+00ab0020	100.0	420	2	/O2 /Gy	improved from 11.2%: MATCH; rewritten as stock hkpWheelConstraintData::isValid (two hkTransform(rot, getZero()) locals, forceinline hkMatrix3 copy ctor using hkVector4 operator= gives the fld/fstp copy, translation by implicit copy)

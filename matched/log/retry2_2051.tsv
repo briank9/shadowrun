@@ -1,0 +1,3 @@
+00781d90	98.8	1500	20	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 96.7%: first block fixed by J_(&slots[0])[current].h.b on the 2nd compare (lazy load, no base CSE); 3rd loop items/h register (orig mov edx,items; lea eax,[edx+edi]) left, barrier gives right load order but add instead of lea
+0082bfe0	95.0	700	8	default	unchanged: player/audio esi-ebx swap; folded duplicate uses, ExtUse diagnostics, decl order, merged audio/sound var, scalar J_((unsigned)) subsets (113) all identical code
+00923210	97.9	1200	14	default	improved from 69.0%: J_(hits.begin) in the FindSlotByPair arg stops base+off CSE; left eax/ecx/edx rotation in the Pair copy; knobs 218 + ~600 join/shape variants no change

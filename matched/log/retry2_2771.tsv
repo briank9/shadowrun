@@ -1,0 +1,1 @@
+008d58b0	97.3	2400	39	default	improved from 95.9%: fixed wrong-semantics rows (World1 y, World2 x is r0.x*v.y+r1.x*v.x in original); leaf-form pointer joins (J_(this)->r0.y, J_(&v)->x, (&v.x)[i]) staged random sinks fixed Local load order and part of World rows; term order/parens do nothing

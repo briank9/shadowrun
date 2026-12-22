@@ -1,4 +1,4 @@
-// STATUS: 97.2% (650/650B) removed volatile on Clock::now, added local double n = g_clock->now; t9c0 = n; and volatile Clock* ptr; only diff: cmp [esi+0xdb0], 0 hoisted before movsd
+// STATUS: MATCH (double n = g_clock->now; then ref-form store { double& q = t9c0; q = n; } keeps cmp fdb0 after the movsd store)
 struct Pair {
   int a, b;
   bool operator!=(const Pair& o) const;           // 0x4afad0
@@ -52,7 +52,7 @@ struct Q { void Adjust(); };                       // 0x88d170
 struct Slot { Q* Lookup(); };                      // 0x71eb40
 
 struct Clock { char pad_0[0x30]; double now; };
-extern Clock* volatile g_clock;                             // 0x126deec
+extern Clock* g_clock;                             // 0x126deec
 
 struct ObjBase {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -122,7 +122,7 @@ void Obj::ProcessAlertState(Unit* u) {
   if (IsBelow(u)) return;
   if (((unsigned char)~(flagsb88 >> 2) & 1) == 0) return;
   flags9ac |= 4;
-  double n = g_clock->now; t9c0 = n;
+  double n = g_clock->now; { double& q = t9c0; q = n; }
   sel = -1;
   if (fdb0) flagsdcc |= 2;
   if (f8e8) {

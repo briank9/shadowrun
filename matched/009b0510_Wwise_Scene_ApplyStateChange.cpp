@@ -1,11 +1,24 @@
-// FUNCTION: 009b0510
-// STATUS: PARTIAL
+// STATUS: 47.1% callee conventions fixed (thiscall on g_pStateMgr / this); register allocation differs (orig p1=ebp, newV=ebx, e spilled; ours p1=ebx, e in ebx)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct Pair {
+    int first;
+    int second;
+    Pair() {}
+};
 struct Vec { int f0; int* begin; int* end; };
 struct Node { Node* next; int key; Vec v; };
-struct Node2 { Node2* next; int key; int f8, fc, f10, f14; };
+struct Entry16 { unsigned char m_0; unsigned char m_1; unsigned char pad[14]; };
+struct Node2 { Node2* next; int key; Entry16 data; };
 struct EvNode { EvNode* next; int a1; int p2[6]; int key; };
+struct StateMgr {
+    Pair GetState(int obj, int key);
+    void Remove(int key, int obj);
+    int Check(int obj, int key, Pair* p);
+};
+extern StateMgr* g_pStateMgr;
+void Cmd_QueueAndSignal(int code);
 struct Scene {
     char pad00[0x0c];
     int m_0c;
@@ -17,58 +30,66 @@ struct Scene {
     Node2* m_e0;
     char pade4[0x1c];
     EvNode* m_100;
+    __forceinline Vec* FindVec(int key) {
+        Node* n = m_c0;
+        while (n) {
+            if (n->key == key) break;
+            n = J_(n->next);
+        }
+        return n ? &n->v : 0;
+    }
+    __forceinline Entry16* FindEntry(int key) {
+        Node2* n = m_e0;
+        while (n) {
+            if (n->key == key) break;
+            n = n->next;
+        }
+        return n ? &n->data : 0;
+    }
+    int Process(Vec* a, Vec* b, int p2);
+    int Dispatch(int id, int* p);
     int ApplyStateChange(int p1, int p2);
 };
-extern "C" void __cdecl Table_LookupPairByKey(int* out, int p2, int m0c);
-extern "C" void __cdecl Cmd_QueueAndSignal(int code);
-extern "C" int __cdecl Iter_ProcessListEntries(Vec* a, Vec* b, int p2);
-extern "C" void __cdecl Sound_RemoveFromHashList(int m0c, int p2);
-extern "C" void __cdecl Audio_CheckWithStruct(int p2, int m0c, int* out);
-extern "C" int __cdecl Audio_DispatchEventById(int id, int* p);
+// FUNCTION: 009b0510
 int Scene::ApplyStateChange(int p1, int p2) {
-    int cur[3];
-    Table_LookupPairByKey(cur, p2, m_0c);
-    if (p1 == cur[0]) return 1;
-    Vec* oldV = 0;
-    for (Node* n = m_c0; n; n = n->next) {
-        if (n->key == cur[0]) { oldV = &n->v; break; }
-    }
-    Vec* newV = 0;
-    for (Node* n = m_c0; n; n = n->next) {
-        if (n->key == p1) { newV = &n->v; break; }
-    }
+    int res = 1;
+    Pair cur = g_pStateMgr->GetState(*(volatile int*)&p2, m_0c);
+    if (p1 != cur.first) {
+    Vec* oldV = FindVec(cur.first);
+    Vec* newV = J_(FindVec(p1));
     if (!newV) {
         p1 = m_b8;
-        for (Node* n = m_c0; n; n = n->next) {
-            if (n->key == p1) { newV = &n->v; break; }
-        }
+        newV = J_(FindVec(p1));
         if (!newV) Cmd_QueueAndSignal(0x3ed);
     }
-    int res = Iter_ProcessListEntries(oldV, newV, p2);
-    Sound_RemoveFromHashList(m_0c, p2);
-    int lastKey = -1;
-    int count = 0;
-    for (EvNode* e = m_100; e; e = e->next) {
-        if (lastKey == p1) ++count;
-        else { count = 1; lastKey = p1; }
+    res = Process(oldV, newV, *(volatile int*)&p2);
+    g_pStateMgr->Remove(m_0c, p2);
+    Pair lk;
+    lk.second = 0;
+    lk.first = -1;
+    for (EvNode* e = J_(m_100); e; e = e->next) {
+        if (lk.first == p1) ++lk.second;
+        else { lk.first = p1; lk.second = 1; }
         if (e->key == p2 && newV) {
             for (int* it = newV->begin; it != newV->end; ++it) {
                 int id = *it;
-                bool skip = false;
-                for (Node2* n2 = m_e0; n2; n2 = n2->next) {
-                    if (n2->key == id) {
-                        if (((unsigned int)n2->f8 >> 8) & 0xff && oldV) {
-                            for (int* oit = oldV->begin; oit != oldV->end; ++oit) {
-                                if (*oit == id) { skip = true; break; }
-                            }
+                Entry16* d = FindEntry(id);
+                if (d) {
+                    Entry16 entry = *d;
+                    if (entry.m_1 && oldV) {
+                        int* s = oldV->begin;
+                        int* se = oldV->end;
+                        for (; s != se; ++s) {
+                            if (*s == id) break;
                         }
-                        break;
+                        if (s != se) continue;
                     }
                 }
-                if (!skip) res = Audio_DispatchEventById(id, e->p2);
+                res = Dispatch(id, e->p2);
             }
         }
     }
-    Audio_CheckWithStruct(p2, m_0c, &lastKey);
+    g_pStateMgr->Check(p2, J_(m_0c), &lk);
+    }
     return res;
 }

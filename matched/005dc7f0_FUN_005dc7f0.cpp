@@ -1,9 +1,16 @@
-// STATUS: 28.1%
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast /MD
+// STATUS: 99.2% only the idx spill and the hoisted (float)z temp swap stack slots (0x18/0x1c)
+#include <intrin.h>
+template<class T> inline T J_(T x){ return x ? x : x; }
 struct Vec3 {
     float x, y, z;
+    Vec3() {}
+    __forceinline void Set(float a, float b, float c) { x = a; y = b; z = c; }
+    __forceinline void SetD(double a, double b, double c) { float fa = (float)a, fb = (float)b, fc = (float)c; _ReadWriteBarrier(); x = fa; y = fb; z = fc; }
+    __forceinline void SetR(const float& a, const float& b, const float& c) { x = a; y = b; z = c; }
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
 };
 
+static __forceinline void SetPos(Vec3& p, double a, double b, double c) { p.x = (float)a; p.y = (float)b; p.z = (float)c; }
 struct Box {
     char pad[0x20];
     void Init();
@@ -18,7 +25,7 @@ struct Item {
 
 struct GridInfo {
     char pad[0x74];
-    void GetOrigin(Box* outBox, Vec3* outOrigin) const;
+    void GetOrigin(Vec3* outA, Vec3* outOrigin) const;
 };
 
 struct SceneData {
@@ -59,26 +66,28 @@ struct GridVolume {
 };
 
 void GridVolume::RebuildCells() {
+    short*& arr = indices;
     int idx = -1;
     for (int y = 0; y < countY; ++y) {
         for (int z = 0; z < countZ; ++z) {
             for (int x = 0; x < countX; ++x) {
-                Vec3 origin;
-                Box cellInfo;
+                struct { Vec3 pos; Vec3 origin; Box box; Vec3 cellInfo; } L;
                 ++idx;
-                g_world->sub->data->grids[gridIndex].GetOrigin(&cellInfo, &origin);
-                Vec3 pos;
-                pos.x = (float)((float)x * stepXZ * 0.5 + origin.x);
-                pos.y = (float)((float)y * stepY + origin.y);
-                pos.z = (float)((float)z * stepXZ * 0.5 + origin.z);
-                Box box;
-                box.Init();
-                ComputeCellBox(&pos, &box, 0);
-                if (indices[idx] != -1) {
-                    Item item(&g_world->sub->data->items[indices[idx]]);
-                    if (item.Intersects(&box)) {
-                        g_world->sub->data->RemoveItem(indices[idx]);
-                        indices[idx] = g_world->sub->data->AddItem(&item);
+                g_world->sub->data->grids[gridIndex].GetOrigin(&L.cellInfo, &L.origin);
+                float px = (float)x * stepXZ * 0.5 + L.origin.x;
+                float py = (float)y * stepY + L.origin.y;
+                float pz = (float)z * stepXZ * 0.5 + L.origin.z;
+                _ReadWriteBarrier();
+                L.pos.x = px;
+                L.pos.y = py;
+                L.pos.z = pz;
+                L.box.Init();
+                ComputeCellBox(&L.pos, &L.box, 0);
+                if (arr[idx] != -1) {
+                    Item item(&g_world->sub->data->items[arr[idx]]);
+                    if (item.Intersects(&L.box)) {
+                        g_world->sub->data->RemoveItem(arr[idx]);
+                        { short& r = arr[idx]; SceneData* d = g_world->sub->data; r = d->AddItem(&item); }
                     }
                 }
             }

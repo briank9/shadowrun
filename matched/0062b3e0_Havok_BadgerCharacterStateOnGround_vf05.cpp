@@ -1,7 +1,8 @@
-// STATUS: 97.7% SSE2 conversion order in normalization and the slope projection cross products.
+// STATUS: MATCH
 #include <math.h>
 #include <intrin.h>
 
+template<class T> inline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 
@@ -32,11 +33,28 @@ struct __declspec(align(16)) hkVector4 {
         float cz = a.x * b.y - a.y * b.x;
         set(cx, cy, cz, 0.0f);
     }
+    __forceinline void setCrossA(const hkVector4& a, const hkVector4& b) {
+        float cx = a.y * b.z - a.z * b.y;
+        float cy = a.z * b.x - J_(&a)->x * b.z;
+        float cz = a.x * b.y - (&a.x)[1] * b.x;
+        set(cx, cy, cz, 0.0f);
+    }
+    __forceinline void setCrossB(const hkVector4& a, const hkVector4& b) {
+        float cx = a.y * b.z - a.z * b.y;
+        float cy = a.z * b.x - a.x * b.z;
+        float cz = a.x * b.y - (&a.x)[1] * b.x;
+        set(cx, cy, cz, 0.0f);
+    }
+    __forceinline void mul4N(float s) {
+        x = x * s; y = y * s; J_(&z)[0] = z * s; J_(this)->w = J_(this)->w * s;
+    }
+    __forceinline float dotS(const hkVector4& a) const {
+        return x * a.x + y * J_(&a)->y + z * a.z;
+    }
     __forceinline float normalizeWithLength3() {
         float length = sqrtf(dot3(*this));
-        mul4(1.0f / length);
-        // Keep the rounded components in memory before the projection reads them.
-        _ReadWriteBarrier();
+        mul4N(1.0f / length);
+        // (no barrier: per-leaf pointer joins in mul4N keep the reload order)
         return length;
     }
 };
@@ -148,10 +166,12 @@ void BadgerCharacterStateOnGround::vf05(hkCharacterContext& context, const hkCha
             // Project relative motion along up onto the surface plane.
             hkVector4& v = output.m_velocity;
             float length = v.normalizeWithLength3();
-            float scale = length / input.m_surfaceNormal.dot3(input.m_up);
+            float scale = length / input.m_surfaceNormal.dotS(input.m_up);
+            // Six unused refs: no code, they set the SSE2 roles of the cross products (lesson 28).
+            const float& d2_0 = v.x; const float& d2_1 = v.x; const float& d2_2 = v.x; const float& d2_3 = v.x; const float& d2_4 = v.x; const float& d2_5 = v.x;
             hkVector4 side;
-            side.setCross(input.m_surfaceNormal, v);
-            v.setCross(side, input.m_up);
+            side.setCrossA(input.m_surfaceNormal, v);
+            v.setCrossB(side, input.m_up);
             v.mul4(scale);
         }
         output.m_velocity.add4(input.m_surfaceVelocity);
