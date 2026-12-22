@@ -3039,3 +3039,9 @@ For the siblings (untested there) start from matched/006d1920_PixelStorm_TriTube
 - Vec3 slots reused across repeated inlined blocks with only some components stored -> one set of function-scope vectors updated per component. Where a component is stored shows its LAST assignment; earlier uses are copy-propagated.
 - `-0.0 - x0` instead of a reload of width -> `-x0` with `x0 = -width` (cl does not fold the double negation).
 - OPEN: two near misses each get one half right (36 and 27 differing instructions): `a.x` last assigned in block 2, only `a.y` in block 4, height in xmm4.
+
+## LESSONS: HAVOK TIMERS (Dec 22; 00a7a6f0 1.4 -> 99.5%, 00a7ebe0 1.7 -> 52.9%, 00a80780 0.4 -> 14.9%)
+- LEAVE FOR NOW: 00a79410, 00a79810, 00a7bde0, 00a7a6f0, 00a7ebe0, 00a80780. Their code is right or nearly right, only stack slots (and one operand order) are left. The original timer macro was very likely inline asm, which counts as extra uses of every address-taken local; about 30 C++ forms of the timer did not reproduce it.
+- One flipped `fld [m]; fmul st,st(n)` in the first transform loop -> timer as a macro with a small `__forceinline` set-time helper; transform and util call written directly in the function body.
+- Second body's pointer loaded before `bodyA.m_motion` -> declare shape A, shape B, then posA. `mov ecx,1`, ours `lea ecx,[edx+1]` -> declare the variable set to 1 before the one set to 0.
+- `fmul st,st; fstp [m]; fld [m]; fcomp; test ah,0x41; jnp` -> `limit = limit * limit; if (dist >= limit) return 0;`. `test ah,0x44; jnp` to a block that only pops -> `if (len2 != 0.0f) return 1.0f / sqrt(len2); return 0.0f;`.
