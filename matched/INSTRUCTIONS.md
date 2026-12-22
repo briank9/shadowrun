@@ -2824,3 +2824,9 @@ More from 008edaa0 (68.0 -> 100%):
 - `test al,al; jne` to a far else-block where ours has `je` with the blocks swapped -> store `A() && B()` in a named `bool` first.
 - Everything equal except a few slots in a cycle, and an out-param used by two calls -> a separate out-param for each call, each in its own block (99.3 -> 100%).
 - `divsd; cvtpd2ps; cvtss2sd; mulsd` -> a named float for the quotient.
+
+More from 008f33c0 (28.2 -> 100%, camera frustum):
+- Scattered single-float slots written next to a 12-byte local and reloaded in a later identical block -> the compiler kept a common subexpression across calls: call the same inline helper twice and make the callee that fills the struct visible; do not pass the values on by hand (28 -> 89%).
+- `mov [slot],const` read back right away for a by-value struct argument -> reuse the struct already passed to an earlier call.
+- Same-size locals in swapped slots, renaming and reordering do nothing -> give unused call results their own temporary.
+- `addsd` operands swapped in only SOME copies of an inlined helper -> vary the helper's signature first (whole struct by value, Vec3 by value, pointer), crossed with how each call names its object (`p[i]` or `obj.planes[i]`), before any operand search (9,000 operand variants failed here).

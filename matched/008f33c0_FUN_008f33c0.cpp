@@ -1,4 +1,4 @@
-// STATUS: 28.2% 4288 vs 4315 bytes. Stack slots for the frustum edges and corners and endpoint stores differ.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <math.h>
 
@@ -108,7 +108,8 @@ template<class T> struct Array {
     T& operator[](unsigned i) { return data[i]; }
 };
 
-extern const float g_zero;
+#pragma intrinsic(fabs, sqrt)
+extern const float g_zero, g_one, g_epsilon;
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -117,6 +118,22 @@ struct Vec3 {
     Vec3& operator=(const Vec3& v) {
         x = v.x; y = v.y; z = v.z;
         return *this;
+    }
+    float Dot(const Vec3& r) const { return x * r.x + y * r.y + z * r.z; }
+    Vec3 Cross(const Vec3& r) const {
+        return Vec3(y * r.z - z * r.y, z * r.x - x * r.z, x * r.y - y * r.x);
+    }
+    void Normalize(const Vec3& v) {
+        float inv = 1.0f / (float)sqrt(v.Dot(v));
+        x = v.x * inv;
+        y = v.y * inv;
+        z = v.z * inv;
+    }
+    void Blend(const Vec3& left, float s, const Vec3& right, float t) {
+        Vec3 a = left; Vec3 b = right;
+        x = a.x * s + b.x * t;
+        y = a.y * s + b.y * t;
+        z = a.z * s + b.z * t;
     }
 };
 struct Transform { Vec3 axis[4]; };
@@ -127,25 +144,43 @@ extern "C" Vec3* __stdcall D3DXPlaneIntersectLine(Vec3*, const Plane*, const Vec
 struct Plane {
     Vec3 normal;
     float distance;
-    Line Intersect(const Plane&) const; // 0x8f1410
-    __forceinline void IntersectNear(Vec3& out, const Line& line, Vec3& end) const {
+    void Intersect(Line& line, const Plane& other) const; // 0x8f1410
+    // Taking the line by value sets the operand order of the end point additions.
+    __forceinline void IntersectLine(Vec3& out, Line line) const {
         float z = g_zero;
         Vec3 a = line.point;
         Vec3 b;
-        b.x = end.x = line.dir.x + a.x;
-        b.y = end.y = line.dir.y + a.y;
-        b.z = end.z = line.dir.z + a.z;
-        if (!D3DXPlaneIntersectLine(&out, this, &a, &b))
-            { out.x = z; out.y = z; out.z = z; }
-    }
-    __forceinline void Intersect(Vec3& out, const Line& line, const Vec3& end) const {
-        float z = g_zero;
-        Vec3 a = line.point;
-        Vec3 b = end;
-        if (!D3DXPlaneIntersectLine(&out, this, &a, &b))
-            { out.x = z; out.y = z; out.z = z; }
+        b.x = line.dir.x + line.point.x;
+        b.y = line.dir.y + line.point.y;
+        b.z = line.dir.z + line.point.z;
+        if (!D3DXPlaneIntersectLine(&out, this, &a, &b)) { out.x = z; out.y = z; out.z = z; }
     }
 };
+inline const Vec3& ZeroVec() { static Vec3 v(g_zero, g_zero, g_zero); return v; }
+inline const Vec3& UnitZ() { static Vec3 v(0.0f, 0.0f, 1.0f); return v; }
+
+// Body must be visible: the lines then stay unaliased across the calls (copy of 008f1410).
+inline void Plane::Intersect(Line& line, const Plane& other) const
+{
+    float one = g_one;
+    float ax = normal.x, ay = normal.y, az = normal.z;
+    float aa = ax * ax + ay * ay + az * az;
+    float bx = other.normal.x, by = other.normal.y, bz = other.normal.z;
+    float ab = ay * by + ax * bx + az * bz;
+    float bb = bx * bx + by * by + bz * bz;
+    float det = aa * bb - ab * ab;
+    if (fabsf(det) < g_epsilon) {
+        line.point = ZeroVec();
+        line.dir = UnitZ();
+        line.length = one;
+        return;
+    }
+    float inv = one / det;
+    float s = (distance * bb - other.distance * ab) * inv;
+    float t = (other.distance * aa - distance * ab) * inv;
+    line.dir.Normalize(normal.Cross(other.normal));
+    line.point.Blend(normal, s, other.normal, t);
+}
 struct Frustum {
     Plane planes[6];
     // Only the six planes are read here. Remaining layout inferred from the stack.
@@ -178,33 +213,30 @@ void CameraManager::FUN_008f33c0(const Transform& pose, const Camera& camera, un
     Frustum frustum;
     frustum.Build(width, height, 0.001f, 0.1f);
     Plane* p = frustum.planes;
-    // Both passes use plane zero in the executable.
-    p[0].Intersect(p[2]);
-    p[0].Intersect(p[3]);
-    p[0].Intersect(p[4]);
-    p[0].Intersect(p[5]);
-    p[0].Intersect(p[2]);
-    p[0].Intersect(p[3]);
-    p[0].Intersect(p[4]);
-    p[0].Intersect(p[5]);
-    Line leftTop = p[2].Intersect(p[4]);
-    Line leftBottom = p[2].Intersect(p[5]);
-    Line rightTop = p[3].Intersect(p[4]);
-    Line rightBottom = p[3].Intersect(p[5]);
+    // Both passes use plane zero in the executable, and the results are not used.
+    Line tmp;
+    p[0].Intersect(tmp, p[2]);
+    p[0].Intersect(tmp, p[3]);
+    p[0].Intersect(tmp, p[4]);
+    p[0].Intersect(tmp, p[5]);
+    p[0].Intersect(tmp, p[2]);
+    p[0].Intersect(tmp, p[3]);
+    p[0].Intersect(tmp, p[4]);
+    p[0].Intersect(tmp, p[5]);
+    Line leftTop; p[2].Intersect(leftTop, p[4]);
+    Line leftBottom; p[2].Intersect(leftBottom, p[5]);
+    Line rightTop; p[3].Intersect(rightTop, p[4]);
+    Line rightBottom; p[3].Intersect(rightBottom, p[5]);
 
     Vec3 n0, n1, n2, n3, f0, f1, f2, f3;
-    Vec3 e0;
-    p[0].IntersectNear(n0, leftTop, e0);
-    Vec3 e1;
-    p[0].IntersectNear(n1, leftBottom, e1);
-    Vec3 e2;
-    p[0].IntersectNear(n2, rightTop, e2);
-    Vec3 e3;
-    p[0].IntersectNear(n3, rightBottom, e3);
-    p[1].Intersect(f0, leftTop, e0);
-    p[1].Intersect(f1, leftBottom, e1);
-    p[1].Intersect(f2, rightTop, e2);
-    p[1].Intersect(f3, rightBottom, e3);
+    frustum.planes[0].IntersectLine(n0, leftTop);
+    frustum.planes[0].IntersectLine(n1, leftBottom);
+    frustum.planes[0].IntersectLine(n2, rightTop);
+    frustum.planes[0].IntersectLine(n3, rightBottom);
+    frustum.planes[1].IntersectLine(f0, leftTop);
+    frustum.planes[1].IntersectLine(f1, leftBottom);
+    frustum.planes[1].IntersectLine(f2, rightTop);
+    frustum.planes[1].IntersectLine(f3, rightBottom);
 
     Array<Vec3> vertices;
     vertices.Resize(36);
@@ -226,8 +258,10 @@ void CameraManager::FUN_008f33c0(const Transform& pose, const Camera& camera, un
     hkStridedVertices input = {vertices.data, vertices.capacity, sizeof(Vec3)};
     hkGeometry geometry;
     CreateConvexGeometry(input, geometry, planes, 1);
-    hkStridedVertices hull = {geometry.vertices.m_data, geometry.vertices.m_size, sizeof(hkVector4)};
-    shape = new hkConvexVerticesShape(hull, planes, 0.001f);
+    input.data = geometry.vertices.m_data;
+    input.count = geometry.vertices.m_size;
+    input.stride = sizeof(hkVector4);
+    shape = new hkConvexVerticesShape(input, planes, 0.001f);
     phantom = new hkSimpleShapePhantom(shape, t, filter);
     GetShapeState(shape);
 }
