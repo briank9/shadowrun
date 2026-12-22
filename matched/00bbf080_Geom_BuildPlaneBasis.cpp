@@ -1,4 +1,4 @@
-// STATUS: 20.3% different SSE scheduling and vector spills in the four side plane calculations
+// STATUS: 43.7% register choice and stack slots for the x coordinate of the near corner (stored too late)
 #include <math.h>
 #pragma intrinsic(sqrt)
 extern const float g_zero, g_one, g_epsilon;
@@ -29,7 +29,11 @@ struct Vec3 {
         return n;
     }
     Vec3 operator-(const Vec3& v) const {
-        return Vec3(x - v.x, y - v.y, z - v.z);
+        Vec3 r;
+        r.x = x - v.x;
+        r.y = y - v.y;
+        r.z = z - v.z;
+        return r;
     }
     Vec3 Cross(const Vec3& v) const {
         return Vec3(y * v.z - z * v.y, z * v.x - x * v.z, x * v.y - y * v.x);
@@ -52,9 +56,7 @@ struct Plane {
         float length = n.Length();
         if (!(Absolute(length - g_zero) <= g_epsilon)) {
             float inv = g_one / length;
-            normal.x = n.x * inv;
-            normal.y = n.y * inv;
-            normal.z = n.z * inv;
+            normal.Set(n.x * inv, n.y * inv, n.z * inv);
             d = -normal.Dot(a);
         }
     }
@@ -74,32 +76,39 @@ Frustum::Frustum(float width, float height, float nearZ, float farZ) {
     farPlane.normal = Vec3::Front();
     // Scale the near rectangle to obtain the corners on the far plane.
     float scale = farZ / nearZ;
-    float x0 = -width;
-    float fx0 = x0 * scale, fx1 = scale * width;
-    float y0 = -height;
-    float fy1 = scale * height, fy0 = y0 * scale;
-    float y1 = height, x1 = width;
+    Vec3 a, b, c;
+    float x0 = -width, x1 = width, y1 = height, y0 = -height;
+    float fx0 = x0 * scale, fx1 = x1 * scale, fy1 = y1 * scale, fy0 = y0 * scale;
 
     // Each side uses one near point and a directed edge of the far plane.
-    Vec3 a, b, c;
-    a.Set(-x0, y1, nearZ);
+    // Only the coordinates that change are written between the planes.
+    a.x = -x0;
+    a.y = height;
+    a.z = nearZ;
     b.Set(-fx0, fy1, farZ);
-    c.Set(-fx0, fy0, farZ);
+    c.x = -fx0;
+    c.y = fy0;
+    c.z = farZ;
     right.Set(a, b, c);
 
-    a.Set(-x1, y1, nearZ);
-    b.Set(-fx1, fy0, farZ);
-    c.Set(-fx1, fy1, farZ);
+    a.Set(x0, height, nearZ);
+    b.x = -fx1;
+    b.y = fy0;
+    c.x = -fx1;
+    c.y = fy1;
     left.Set(a, b, c);
 
-    a.Set(-x1, y1, nearZ);
-    b.Set(-fx1, fy1, farZ);
-    c.Set(-fx0, fy1, farZ);
+    a = Vec3(-width, height, nearZ);
+    b.y = fy1;
+    c.x = -fx0;
     top.Set(a, b, c);
 
-    a.Set(-x1, y0, nearZ);
-    b.Set(-fx0, fy0, farZ);
-    c.Set(-fx1, fy0, farZ);
+    a.x = -width;
+    a.y = y0;
+    b = c;
+    b.y = fy0;
+    c.x = -fx1;
+    c.y = b.y;
     bottom.Set(a, b, c);
     BuildBounds();
 }

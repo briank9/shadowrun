@@ -3034,3 +3034,8 @@ For the siblings (untested there) start from matched/006d1920_PixelStorm_TriTube
 - 16-byte quaternion shares the slot of an earlier 12-byte local whose address is taken -> close that local's block before declaring the quaternion, then try each later local inside or outside the inner block (32 variants in one compile; 64 -> 99.6%).
 - `movss [obj.y],x` stored before the limits for y are loaded -> limits through named `const Vec3&` references. Clamp and matrix copy in the wrong order -> `operator=` that copies the rows as `Vec3`, not nine floats.
 - Masking all esp offsets hides swapped matrix elements: once a matrix sits in the right slot, compare its offsets exactly.
+
+## LESSONS: REPEATED PLANE BLOCKS (Dec 22; 00bbf080 20.3 -> 43.7%, frustum planes, still open)
+- Vec3 slots reused across repeated inlined blocks with only some components stored -> one set of function-scope vectors updated per component. Where a component is stored shows its LAST assignment; earlier uses are copy-propagated.
+- `-0.0 - x0` instead of a reload of width -> `-x0` with `x0 = -width` (cl does not fold the double negation).
+- OPEN: two near misses each get one half right (36 and 27 differing instructions): `a.x` last assigned in block 2, only `a.y` in block 4, height in xmm4.
