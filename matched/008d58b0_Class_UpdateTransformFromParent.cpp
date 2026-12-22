@@ -1,4 +1,5 @@
-// STATUS: 95.9%
+// STATUS: 97.3% SSE2 load order left in World1 rows y/z and World2 row x (leaf-form joins fixed Local), += x addsd dest, movzx edx vs eax
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -23,20 +24,20 @@ struct Transform {
     char pad0[0x90];
     Vec3 r0, r1, r2, position;
     __forceinline Vec3 Local(const Vec3& p) const {
-        return Vec3(r0.x * p.x + r0.y * p.y + r0.z * p.z,
+        return Vec3(r0.x * p.x + J_(this)->r0.y * p.y + r0.z * p.z,
                     (r1.y * p.y + r1.x * p.x) + r1.z * p.z,
                     r2.x * p.x + r2.y * p.y + r2.z * p.z);
     }
     __forceinline void World2(Vec3& d, const Vec3& v) const {
-        d.x = r0.x * v.x + r1.x * v.y + r2.x * v.z;
+        d.x = r0.x * v.y + r1.x * J_(&v)->x + r2.x * v.z;
         d.y = r0.y * v.x + r1.y * v.y + r2.y * v.z;
         d.z = r0.z * v.x + r1.z * v.y + r2.z * v.z;
     }
 };
 static __forceinline void World1(Vec3& d, const Vec3& v, const Transform* t) {
-        d.x = t->r0.x * v.x + t->r1.x * v.y + t->r2.x * v.z;
-        d.y = t->r0.y * t->r1.y + v.x * v.y + t->r2.y * v.z;
-        d.z = t->r0.z * v.x + t->r1.z * v.y + t->r2.z * v.z;
+        d.x = t->r0.x * (&v.x)[0] + t->r1.x * v.y + t->r2.x * v.z;
+        d.y = t->r0.y * v.x + J_(&t->r1)->y * v.y + t->r2.y * J_(&v)->z;
+        d.z = t->r0.z * v.x + t->r1.z * (&v.x)[1] + t->r2.z * (&v.x)[2];
 }
 struct Source {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -121,6 +122,7 @@ void Object::UpdateTransformFromParent(Source* a, Source* b, bool flag)
     active = flag;
     local = o->local;
     other = o->other;
+    const float& d0_0 = o->scale.x;
     Transform* t = transform.Get();
     Vec3& worldA = world.a;
     Vec3& worldB = world.b;

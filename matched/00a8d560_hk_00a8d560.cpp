@@ -1,4 +1,4 @@
-// STATUS: 38.2%
+// STATUS: 97.7% childBody.m_parent store + vtable load scheduled after the end-pointer and m_motion stores (getContainer setup); rest matches
 // FUNCTION: 0x00a8d560
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 
@@ -84,8 +84,9 @@ struct hkInplaceArray {
     __forceinline hkInplaceArray() : m_data(m_storage), m_size(0), m_capacityAndFlags(0x80000080) {}
     __forceinline ~hkInplaceArray() {
         if ((m_capacityAndFlags & 0x80000000) == 0) {
+            int cap = m_capacityAndFlags & 0x3fffffff;
             hkThreadMemory* mem = (hkThreadMemory*)TlsGetValue(g_hkMemoryTlsIndex);
-            mem->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * 4, 0x15);
+            mem->deallocateChunk(m_data, cap * sizeof(unsigned int), 0x15);
         }
     }
 };
@@ -94,17 +95,21 @@ struct __declspec(align(16)) ShapeBuffer {
     char data[512];
 };
 
+void ExtUse(void*);
+template<class T> inline T J_(T x){ return x ? x : x; }
 typedef void (__cdecl *AgentProcessFn)(const hkCdBody*, const hkCdBody*, const hkCollisionInput*, void*);
 
 extern "C" void __cdecl hk_00a8d560(const hkCdBody* bodyA, const hkCdBody* bodyB, const hkCollisionInput* input, void* output) {
+    union { unsigned stamp; unsigned int* end; } u;
     hkMonitorStream* mon = (hkMonitorStream*)TlsGetValue(g_hkMonitorTlsIndex);
     if (mon->m_current < mon->m_end) {
         unsigned int* cur = mon->m_current;
         cur[0] = (unsigned int)"LtBvTree";
         cur[3] = (unsigned int)"StQueryTree";
+        if (0) ExtUse(&u.stamp);
         _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        cur[1] = t;
+        u.stamp = (unsigned)__rdtsc(); _ReadWriteBarrier();
+        cur[1] = u.stamp;
         mon->m_current = cur + 4;
     }
 
@@ -114,34 +119,36 @@ extern "C" void __cdecl hk_00a8d560(const hkCdBody* bodyA, const hkCdBody* bodyB
     hkAabb aabb;
     bodyA->m_shape->getAabb(tAB, input->m_tolerance, aabb);
 
+    const hkShape* shapeB = bodyB->m_shape;
     hkInplaceArray hits;
-    bodyB->m_shape->queryAabb(aabb, &hits);
+    shapeB->queryAabb(aabb, &hits);
 
     hkMonitorStream* mon2 = (hkMonitorStream*)TlsGetValue(g_hkMonitorTlsIndex);
     if (mon2->m_current < mon2->m_end) {
         unsigned int* cur = mon2->m_current;
         cur[0] = (unsigned int)"StNarrowPhase";
+        if (0) ExtUse(&u.stamp);
         _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        cur[1] = t;
+        u.stamp = (unsigned)__rdtsc(); _ReadWriteBarrier();
+        cur[1] = u.stamp;
         mon2->m_current = cur + 3;
     }
 
     unsigned int typeA = bodyA->m_shape->m_type;
     unsigned int* it = hits.m_data;
-    unsigned int* end = it + hits.m_size;
+    u.end = it + hits.m_size;
     hkCdBody childBody;
     childBody.m_parent = bodyB;
     childBody.m_motion = bodyB->m_motion;
-    const hkShapeContainer* cont = bodyB->m_shape->getContainer();
+    const hkShapeContainer* cont = shapeB->getContainer();
 
-    while (it != end) {
+    while (it != u.end) {
         hkBool res;
         if (input->m_filter->isCollisionEnabled(&res, input, bodyA, bodyB, cont, *it)->m_bool) {
             ShapeBuffer buf;
             hkShape* childShape = (hkShape*)cont->getChildShape(*it, buf.data);
-            childBody.m_shape = childShape;
             childBody.m_shapeKey = *it;
+            childBody.m_shape = childShape;
             char* disp = input->m_dispatcher;
             unsigned int idx = (unsigned char)disp[childShape->m_type + (typeA << 5) + 0x194] + 0x7b;
             AgentProcessFn fn = *(AgentProcessFn*)(disp + idx * 0x14);
@@ -154,9 +161,10 @@ extern "C" void __cdecl hk_00a8d560(const hkCdBody* bodyA, const hkCdBody* bodyB
     if (mon3->m_current < mon3->m_end) {
         unsigned int* cur = mon3->m_current;
         cur[0] = ((int)g_00fc9640);
+        if (0) ExtUse(&u.stamp);
         _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        cur[1] = t;
+        u.stamp = (unsigned)__rdtsc(); _ReadWriteBarrier();
+        cur[1] = u.stamp;
         mon3->m_current = cur + 3;
     }
 }

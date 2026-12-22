@@ -1,4 +1,4 @@
-// STATUS: 96.9% only an ebx/edi swap: original keeps the entity (and later the new event) in ebx and &state in edi
+// STATUS: MATCH
 // sr::Biped::vf83: if the owner entity's threshold is set and the (obfuscated) value at +0x284 is within it, spawn an
 // OrderFormsrEvent for this biped; otherwise reset the state flags of the sub-object at +0x308.
 struct Pair {
@@ -99,7 +99,9 @@ void Biped::vf83() {
       float v = value.Get();
       if (!((double)v > (double)e->threshold)) {
         if (state.Lookup() != 0) return;
-        if (state.busy) return;
+        char b = state.busy;
+        if (b) return;
+        if (b) return;
         if (!(e->team != g_NoTeam)) return;
         OrderFormsrEvent* ev = new OrderFormsrEvent(e->team, MakeKind(), 3, 0, 0, &state, 0, Order_Callback);
         ev->SetId(GetId(this, this, 0, 0, 0, 0, 1, 0));

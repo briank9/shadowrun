@@ -1,6 +1,7 @@
-// STATUS: 69.0% by-value Pair copy materializes base+off (orig [edi+ecx] twice, eax=esp), so base load uses eax not ecx/edx; rest matches
+// STATUS: 97.9% J_(hits.begin) on the FindSlotByPair arg removes the base+off CSE; left: eax/ecx/edx rotation in the Pair copy (orig begin ecx, esp copy eax) and later begin reg (orig edx)
 // Ai_ApplyPathHits: resolves the owner handle, looks up the entity and its slot record, then walks the 0x30-byte
 // path-hit array: matching ids are applied through the owner (vf 0x13c) or rejected (0x7ab080 with +0xf8).
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -113,7 +114,7 @@ void Ai::ApplyPathHits() {
     if (hits.begin[i].id.a == rec->a && hits.begin[i].id.b == rec->b) {
       int v = hits.begin[i].v;
       if (((Owner*)e.obj)->Limit() >= v && v >= 0 &&
-          ent->FindSlotByPair(hits.begin[i].id) &&
+          ent->FindSlotByPair(J_(hits.begin)[i].id) &&
           hits.begin[i].flag == 0) {
         Owner* oo = *(Owner**)&e.obj;
         ((void (__thiscall*)(Owner*, Hit*, int))(*(void***)oo)[0x13c / 4])(oo, &hits.begin[i], v);

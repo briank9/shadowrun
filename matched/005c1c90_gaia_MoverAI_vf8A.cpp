@@ -1,4 +1,4 @@
-// STATUS: 98.0% trans/euler build: f154 preloaded into a named local (ry) + store order Tx,Tz,Ty,Ez,Ex,Ey; left: xmm0/xmm1 roles of f94 vs f154 and the 3 late stores
+// STATUS: MATCH
 #include <math.h>
 extern const float g_initValue;                       // 0xf1b18c
 
@@ -84,15 +84,15 @@ void MoverAI::vf8A(float speed, bool full)
     Vec3 target = actor->LookupDynamicPos();
     if (!(target != *Static_GetInitBlock()))
         return;
-    float ry = body->f154;
+    Body* __restrict b = body;
     Vec3 trans;
     Vec3 euler;
-    trans.x = body->f94;
-    trans.z = body->f9c;
+    trans.x = b->f94;
+    trans.z = b->f9c;
     trans.y = 0.0f;
-    euler.z = body->f158;
+    euler.y = b->f154;
+    euler.z = b->f158;
     euler.x = 0.0f;
-    euler.y = ry;
     Mat4 m(trans);
     ((Mat3*)&m)->SetFromEulerAngles(euler);
     const Vec3& r0 = m.rows[0];

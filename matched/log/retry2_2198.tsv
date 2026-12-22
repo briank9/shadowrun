@@ -1,0 +1,1 @@
+007ad000	100.0	420	4	default	improved from 97.2%: ref-form store { double& q = t9c0; q = n; } (non-volatile g_clock) keeps cmp [esi+0xdb0] after the movsd store; MATCH

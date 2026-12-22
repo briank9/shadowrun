@@ -1,0 +1,1 @@
+00609050	100.0	300	4	default	improved from 95.9%: MATCH with __declspec(noalias) on ProbeClearance (gets &forward/&pos) plus forward.radius read inline from forwardProfile (near2_058 v5 form); lets the 2nd For() loads hoist above the Polar stores

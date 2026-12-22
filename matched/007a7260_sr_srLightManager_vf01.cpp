@@ -1,4 +1,4 @@
-// STATUS: 97.0%
+// STATUS: MATCH
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
@@ -82,7 +82,7 @@ struct srLightManager {
 // FUNCTION: 007a7260
 unsigned sr::srLightManager::vf01(Light* l, int a, int b, int c, int d) {
   bool skip = false;
-  if ((l->flags & 0x18) == 0x18) {
+  unsigned m18 = l->flags & 0x18; if (m18 == 0x18) {
     skip = true;
   } else if (l->Is(g_classA)) {
     skip = l->v35() == 0;
@@ -101,11 +101,10 @@ unsigned sr::srLightManager::vf01(Light* l, int a, int b, int c, int d) {
     ScopedLock g(&lock250);
     h = freeHead;
     if (h >= highWater) highWater = h + 1;
-    LightRec* rs = recs;
     const int& k = h;
-    freeHead = rs[k].next;
+    freeHead = recs[k].next;
     freeCount--;
-    rs[k].Build(l, a, b, c, d);
+    recs[k].Build(l, a, b, c, d);
     slots[h] = 0xffffffff;
     l->handle = h;
     OnAdd(l);

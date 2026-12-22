@@ -1,7 +1,49 @@
-inline void* operator new(unsigned int, void* p) { return p; }
-// FUNCTION: 0x006146e0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /GS /MT
-// STATUS: PARTIAL
+// STATUS: MATCH
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_threadMemoryTls;
+
+struct hkThreadMemory {
+    void* allocateChunk(int nbytes, int cls);           // 0xa49c70
+    void deallocateChunk(void* p, int nbytes, int cls);
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_threadMemoryTls); }
+};
+
+template<class T> inline T Tn(T x){ return x ? x : x; }
+struct hkpShape;
+struct hkSimplePropertyValue {
+    unsigned __int64 m_data;
+    hkSimplePropertyValue(const int i) : m_data(i) {}
+    hkSimplePropertyValue(const hkSimplePropertyValue& o) : m_data(o.m_data) {}
+};
+
+struct __declspec(align(16)) hkpRigidBodyCinfo {
+    unsigned int m_collisionFilterInfo;     // +0x00
+    const hkpShape* m_shape;                // +0x04
+    int pad8[(0x90 - 0x08)/4];
+    float m_friction;                       // +0x90
+    int pad94[(0xb0 - 0x94)/4];
+    signed char m_motionType;               // +0xb0
+    signed char padb1; short padb2; int padb4[3];
+    hkpRigidBodyCinfo();                    // 0xac2090
+};
+
+struct hkpRigidBody {
+    void* vfptr;
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+    int pad8[(0x200 - 8)/4];
+    static void* operator new(unsigned int nbytes) {
+        hkpRigidBody* b = (hkpRigidBody*)hkThreadMemory::getInstance().allocateChunk(nbytes, 0x2b);
+        b->m_memSizeAndFlags = (unsigned short)nbytes;
+        return b;
+    }
+    static void operator delete(void* p, unsigned int nbytes) {
+        hkpRigidBody* b = (hkpRigidBody*)p;
+        hkThreadMemory::getInstance().deallocateChunk(p, b->m_memSizeAndFlags, 0x2b);
+    }
+    hkpRigidBody(const hkpRigidBodyCinfo& info);                       // 0xab3070
+    void addProperty(unsigned int key, hkSimplePropertyValue value);    // 0xac1870
+};
 
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2();
@@ -9,85 +51,59 @@ struct Stream {
     virtual void Read(void* dst, int bytes); // +0x18
 };
 
-struct InfoArg {
-    char pad0[0x0c];
-    int m_mode;
-};
+struct InfoArg { char pad0[0x0c]; int m_mode; };
+struct Registry;
+extern Registry* g_1279f48;
 
 struct Ctx {
-    char pad0[0x24];
+    int d0;
+    Ctx(void* const* b, Registry* g, InfoArg* c);   // 0x48dec0
 };
 
-extern void* g_1279f48;
-extern "C" Ctx* __cdecl MakeCtx(Ctx* out, int b, void* g, InfoArg* c);
-extern "C" int __cdecl HashBytes(void* buf, int one, int zero);
+extern "C" const hkpShape* __cdecl Shape_Find(void* key, int one, int zero);   // 0x61a110
 
-struct HkObj {
-    char pad0[0x04];
-    short m_sizeFlags;
-    short m_ref;
-    HkObj(void* local);
-    void InitKey(int a, __int64 key);
-};
-
-struct LocalObj {
-    char pad0[0x04];
-    int m_4;
-    int m_8;
-    char padc[0x88];
-    float m_94;
-    char pad98[0x1f];
-    unsigned char m_b7;
-    char padb8[0x100];
-    LocalObj();
-};
-
-extern unsigned int g_tlsMem;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
-struct HkMem {
-    void* allocate(int bytes, int tag);
+struct BodyTable {
+    int f0;
+    int f4;
+    hkpRigidBody** m_bodies;  // +0x08
+    int fc;
+    int* m_ids;               // +0x10
+    hkpRigidBody*& Body(int i) { return m_bodies[i]; }
+    int& Id(int i) { return m_ids[i]; }
+    void Resize(int n);       // 0x6143b0
 };
 
 struct SkeletonGlue {
     char pad0[0x24];
-    int m_arr24;
-    char pad28[0x04];
-    HkObj** m_objs; // +0x2c
-    char pad30[0x04];
-    int* m_ids;     // +0x34
-
-    void Resize24(int n);
-    void Helper_618a00(Stream* s, Ctx* ctx);
-    void vf01(Stream* s, int b, InfoArg* c);
+    BodyTable m_table;        // +0x24
+    void Helper_618a00(Stream* s, const Ctx& ctx);
+    void vf01(Stream* s, void* const* b, InfoArg* c);
 };
 
-void SkeletonGlue::vf01(Stream* s, int b, InfoArg* c) {
-    Ctx ctx;
-    MakeCtx(&ctx, b, g_1279f48, c);
-    Helper_618a00(s, &ctx);
-    if (c->m_mode > 0) return;
-    int n = 0;
+// FUNCTION: 006146e0
+void SkeletonGlue::vf01(Stream* s, void* const* b, InfoArg* c)
+{
+    Helper_618a00(s, Ctx(b, g_1279f48, c));
+    if (c->m_mode > 0)
+        return;
+    int n;
     s->Read(&n, 4);
-    Resize24(n);
-    if (n <= 0) return;
-    int dummy = 0;
-    s->Read(&dummy, 4);
-    for (int i = 0; i < n; ++i) {
-        s->Read(&m_ids[i], 4);
-        int tmp[2] = { 0, 0 };
-        s->Read(tmp, 8);
-        int h = HashBytes(tmp, 1, 0);
-        LocalObj lo;
-        lo.m_4 = tmp[0];
-        lo.m_8 = h;
-        lo.m_94 = 1.0f;
-        lo.m_b7 = 6;
-        HkMem* m = (HkMem*)TlsGetValue(g_tlsMem);
-        void* mem = m->allocate(0x200, 0x2b);
-        HkObj* obj = (HkObj*)mem;
-        obj->m_sizeFlags = 0x200;
-        new (obj) HkObj(&lo);
-        m_objs[i] = obj;
-        obj->InitKey(2, (__int64)m_ids[i]);
+    m_table.Resize(n);
+    if (n > 0) {
+        unsigned int filter;
+        s->Read(&filter, 4);
+        for (int i = 0; i < n; i++) {
+            s->Read(Tn(&m_table.m_ids[i]), 4);
+            struct { int a, b; } key = { 0, 0 };
+            s->Read(&key, 8);
+            const hkpShape* shape = Shape_Find(&key, 1, 0);
+            hkpRigidBodyCinfo info;
+            info.m_friction = 1.0f;
+            info.m_motionType = 6;
+            info.m_collisionFilterInfo = filter;
+            info.m_shape = shape;
+            m_table.m_bodies[i] = new hkpRigidBody(info);
+            m_table.Body(i)->addProperty(2, hkSimplePropertyValue(m_table.m_ids[i]));
+        }
     }
 }
