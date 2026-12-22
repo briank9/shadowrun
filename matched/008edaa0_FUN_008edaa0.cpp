@@ -1,4 +1,4 @@
-// STATUS: 68.0% Damage visit. Real size 2780 (TSV 2755), including switch table. Same size with different spills and stack layout.
+// STATUS: MATCH
 struct Actor;
 struct Vec3 {
     float x, y, z;
@@ -24,12 +24,36 @@ struct Profile {
     char pad0[0xc];
     float nearLow, nearHigh, farLow, farHigh;
     float farValue, nearValue, first, second;
-    char pad2c[0x1c];
+    int* data; int numData;
+    int* keys; int count; float* vals;
+    char pad40[8];
     Tags normal, alternate;
     bool Contains(unsigned);                                 // 008ef310
-    bool Find(unsigned, float*);                             // 008ef340
+    bool Find(int key, float* out);                          // 008ef340
 };
+inline bool Profile::Find(int key, float* out) {
+    int n = count;
+    int i = 0;
+    if (n > 0) {
+        int* p = keys;
+        do {
+            if (*p == key) {
+                *out = vals[i];
+                return true;
+            }
+            i = i + 1;
+            p = p + 1;
+        } while (i < n);
+    }
+    return false;
+}
 struct ProfileRef { unsigned id; Profile* Get(); };          // 008eb280
+struct ProfileArray {
+    ProfileRef* data;
+    int count;
+    int Size() const { return count; }
+    ProfileRef& operator[](int i) { return data[i]; }
+};
 struct Type { bool IsAncestorOf(Type*); };                   // 00488ca0
 extern Type *g_bipedType, *g_damageType;
 struct Team {
@@ -117,8 +141,7 @@ struct Damage {
     float alternateScale;
     float scale1, scale2, scale3, extra1, extra2, extra3, factor;
     ProfileRef defaultProfile;
-    ProfileRef* profiles;
-    int numProfiles;
+    ProfileArray profiles;
     char pad84[0xc];
     int type;
     bool FUN_008eba60(Actor*, Actor*, int, float, const Vec3&, const Vec3&, const Vec3&, unsigned, int, float, float);
@@ -168,10 +191,10 @@ bool Damage::Visit(Actor* owner, Actor* obj, int mode, float amount, const Vec3&
             FUN_008eba60(owner, obj, mode, amount, pos, dir, center, kind, configure, weight, strength);
             return false;
         }
-        void* volatile state = obj->state.Get();
+        void* state = obj->state.Get();
         Profile* base = defaultProfile.Get();
         Profile* profile = base;
-        int n = numProfiles;
+        int n = profiles.Size();
         for (int i = 0; i < n; ++i) {
             Profile* candidate = profiles[i].Get();
             if (candidate->Contains(kind)) {
@@ -181,9 +204,14 @@ bool Damage::Visit(Actor* owner, Actor* obj, int mode, float amount, const Vec3&
         }
         if (!profile) return false;
         float keyScale = 1.0f;
-        float value;
-        if (base && base->Find(key, &value)) keyScale = value;
-        if (profile->Find(key, &value)) keyScale = value;
+        if (base) {
+            float value;
+            if (base->Find(key, &value)) keyScale = value;
+        }
+        {
+            float value;
+            if (profile->Find(key, &value)) keyScale = value;
+        }
 
         Actor* source = 0;
         if (owner && owner->IsBiped()) source = owner;
@@ -194,7 +222,7 @@ bool Damage::Visit(Actor* owner, Actor* obj, int mode, float amount, const Vec3&
         float scale = 1.0f;
         if (!normal) {
             scale = alternateScale;
-            if (special && scale > 1.0f && source && !source->Active()) {
+            if (special && alternateScale > 1.0f && source && !source->Active()) {
                 scale = g_settings->Value(0x16, team) * (alternateScale - 1.0f) + 1.0f;
                 if (scale < 0.0f) scale = 0.0f;
             }
@@ -210,13 +238,14 @@ bool Damage::Visit(Actor* owner, Actor* obj, int mode, float amount, const Vec3&
         }
         if (weight < 0.0f) weight = 0.0f;
         else if (weight > 1.0f) weight = 1.0f;
-        float low = profile->nearLow * weight + profile->farLow * (1.0f - weight);
         float high = profile->nearHigh * weight + profile->farHigh * (1.0f - weight);
+        float low = profile->nearLow * weight + profile->farLow * (1.0f - weight);
         if (low > high) low = high;
         if (fixed) low = (g_one - blend) * low + high * blend;
         else low = Math_LerpRandom(low, high);
         if (owner && (unsigned short)owner->actor.id) {
-            if (!owner->IsBiped() || !owner->Active()) {
+            bool player = owner->IsBiped() && owner->Active();
+            if (!player) {
                 if (regular) low *= g_settings->Value(0, team);
                 else if (special) low *= g_settings->Value(1, team);
             } else if (regular) {
@@ -232,7 +261,8 @@ bool Damage::Visit(Actor* owner, Actor* obj, int mode, float amount, const Vec3&
         low *= factorMode * amount;
         low *= keyScale;
         low *= strength;
-        low *= 1.0f / count;
+        float share = 1.0f / count;
+        low *= share;
         if (!ignoreA) low *= obj->ScaleA();
         if (!ignoreB) low *= obj->ScaleB();
         if (!ignoreC) low *= obj->ScaleC();
@@ -241,15 +271,15 @@ bool Damage::Visit(Actor* owner, Actor* obj, int mode, float amount, const Vec3&
         hit.amount = low;
         hit.point = pos;
         hit.direction = dir;
+        hit.flag50 = flag50;
         hit.type = type;
         hit.owner = owner;
         hit.first = first;
         hit.second = second;
         hit.key = key;
-        hit.flag50 = flag50;
         hit.flag51 = flag51;
-        hit.flag52 = flag52;
         hit.flag49 = flag49;
+        hit.flag52 = flag52;
         hit.mode = mode;
         hit.extra = extra;
         hit.factor = factor;

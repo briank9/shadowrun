@@ -2817,3 +2817,10 @@ Same helpers (Begin, sprite draw, vector resize) in 0092aa20, 0092f040, 009316c0
 - Roles wrong in an inlined Lerp -> bind the arguments (`starts[i]`, `ends[i]`, zero, epsilon) to named `const Vec3&` just before the call, then search which ones are bound.
 - Two static-vector constants loaded in swapped order before their guards -> `const Vec3& zero = Zero(); const Vec3& eps = Epsilon();` before the call. Same statics in 00882250, 007b6a20, 008ee680.
 - Two "identical" loops influence each other: score each separately, compile both.
+
+More from 008edaa0 (68.0 -> 100%):
+- A loop bound in a stack slot in the original but in a register in ours, so a later pointer loses its register -> read the bound through an inline accessor, `int n = arr.Size()`, not `int n = member` (13.6 -> 99.3%).
+- A local that seems to need `volatile` to stay in memory -> register pressure elsewhere: remove the volatile and find which other value wrongly holds a register.
+- `test al,al; jne` to a far else-block where ours has `je` with the blocks swapped -> store `A() && B()` in a named `bool` first.
+- Everything equal except a few slots in a cycle, and an out-param used by two calls -> a separate out-param for each call, each in its own block (99.3 -> 100%).
+- `divsd; cvtpd2ps; cvtss2sd; mulsd` -> a named float for the quotient.
