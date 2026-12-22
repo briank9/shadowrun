@@ -1,0 +1,1 @@
+00b3b2e0	100.0	270	10	/O2 /Gy	improved from 87.8%: MATCH; ported 00b3abf0 stock helpers (loop mul4, lengthInverse3 ternary, operator= had v[2]=o.v[3] bug), J_(&a) on dot3 x leaf, nrm x/y/z self-assigns after normalize3 (7 of 200 sink variants matched)
