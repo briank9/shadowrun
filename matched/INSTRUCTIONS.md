@@ -3308,7 +3308,7 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - `push edi` too early or late around an early return -> operand passing of `operator-`: left by reference, right by value; return forms did nothing (007748d0). `const float&` argument temporaries in the wrong order -> by-value getters passed to a `const float&` wrapper.
 - `lea eax,[edi-5]` producing the constant 1 -> SP1, not RTM (007748d0).
 - Two swapped xmm registers in a float compare -> flip it, `a > b` for `b < a`. Frame one Vec3 too large -> declare the out Vec3 inside each block.
-- OPEN: 0083f080, 1 instruction (load of `a->ctl` at 86 instead of 106). 00802990: positions must not escape through 00bd32f0 and 00bd3630, both are MATCHes in matched/, so try their real bodies as visible inline functions (stand-ins give 98.5%). 0081e8b0, y-lerp. 007d6dd0 50.6%: try real bodies of 00466f70 and 007d1eb0.
+- 0083f080, 0081e8b0 and 00802990 are MATCHes since; 007d6dd0 98.4% (see BOT STATES AND FACING below).
 
 ## LESSONS: HUD MENUS AND MARKERS (Dec 22; 00911a70 91.4 -> 100%, 0090b180 63.4 -> 100%, 0079d730 79.3 -> 100%)
 - Selected value or pointer followed by arithmetic (`sprite = alt ? b : a`), frame 16 bytes too large -> compute the results in BOTH arms of an if/else; cl merges them itself (0090b180). Same idea: assign the target in every arm instead of adjusting a temporary and copying it (0079d730, 96.8 -> 99.9%).
@@ -3459,3 +3459,12 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Return blocks merged differently -> compare the positions of the `ret`s, and search `if (bad) {fail} step` against `if (ok) {step} fail` per case.
 - SSE2 frame 0x20 too big with a vector passed to a real call -> nested block per variable; first add of a quaternion product as `t(i) += b(i) * r` (00bd4f80).
 - OPEN: 00bd4f80, x/y order in the first rotation's dot product and the scalar part of the quaternion product. UNTRIED x87 siblings: 00b3d9b0 (21.6%), 00b37e20 (56.0%).
+
+## LESSONS: BOT STATES AND FACING (Dec 22; 0083f080 94.6 and 0081e8b0 93.6 -> 100%, 007d6dd0 50.6 -> 98.4%)
+- One load of `[obj+N]` about 20 instructions too early, before stores to a local whose address is passed on -> read it through a `T* __restrict` local; if the call's registers then go wrong, name the callee's `this` inside the inline helper (0083f080).
+- A struct that only groups locals to force their slots also causes register errors elsewhere: remove it BEFORE searching expressions (0081e8b0, 93.6 -> 98.8%).
+- `movaps x3,x1; cvtps2pd x3,x3`, or the same member loaded twice in a lerp -> the two reads use different access paths (member, `operator[]`, copied Vec3); search all four reads together (0081e8b0).
+- `(zx+wy)*2, (zy-wx)*2, ww-xx-yy+zz`, one component spilled high, unused holes of 12 or 24 bytes in the frame -> a full Matrix(quat, pos) of which one row is used; its rows need `operator[]` or array elements (007d6dd0).
+- Locals share slots in the original, not in ours -> make ALL callees that take their address visible, the map lookup and its find too; noalias or a single body showed nothing.
+- A tail block merged into the wrong copy -> inline function returning bool plus `goto`. `cvtps2pd x1,x0` with x0 kept for a later store in a clamp -> clamp a local copy, then store it back.
+- OPEN: 007d6dd0, every instruction right, two pairs of stack slots swapped; cl seems to order slots by number of memory references (one extra read of `q2` and one of `t` would fix it).

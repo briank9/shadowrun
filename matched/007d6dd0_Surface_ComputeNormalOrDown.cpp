@@ -1,5 +1,5 @@
-// STATUS: 50.6% calls, branch layout, statics and frame size right; stack slots differ (orig shares vel=q1, dir=a2=q2, q=rq, r=e)
-// DOES: [Math] Up vector of a surface, with the pitch clamped.
+// STATUS: 98.4% every instruction right; two pairs of stack slots swapped (dir/a2/q2 with a3/q/rq, t with lo)
+// DOES: [Animation] Direction a moving object should face: from its velocity, or from its stored facing when nearly still, with the pitch blended back between the soft and hard limits of its animation entry. Straight down when the "down" flag is set.
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 inline float FAbs(float x) { return (float)fabs((double)x); }
@@ -12,6 +12,7 @@ extern const float g_two;    // 0xf1b194
 struct Vec3 {
   float x, y, z;
   Vec3() {}
+  float LengthSq() const { return y * y + x * x + z * z; }
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
@@ -32,36 +33,125 @@ struct __declspec(align(16)) Quat {
   float x, y, z, w;
   Quat* FromEuler(const Vec3& e);                          // 0x466f70
   Quat& Slerp(const Quat& a, const Quat& b, float t);      // 0x7d1eb0
-  template<class Z> void Up(float& rx, float& ry, Z& rz) const {
-    float two = g_two;
-    float zx = z * x;
-    float wy = w * y;
-    rx = (zx + wy) * two;
-    float zy = z * y;
-    float wx = w * x;
-    ry = (zy - wx) * two;
-    float ww = w * w;
-    float xx = x * x;
-    float yy = y * y;
-    float zz = z * z;
-    rz = ww - xx - yy + zz;
-  }
-  Vec3 Up() const {
-    float two = g_two;
-    float zx = z * x;
-    float wy = w * y;
-    float ux = (zx + wy) * two;
-    float zy = z * y;
-    float wx = w * x;
-    float uy = (zy - wx) * two;
-    float ww = w * w;
-    float xx = x * x;
-    float yy = y * y;
-    float zz = z * z;
-    return Vec3(ux, uy, ww - xx - yy + zz);
-  }
 };
 
+extern const float g_half;
+inline Quat* Quat::FromEuler(const Vec3& e)
+{
+    float half = g_half;
+    float a = e.z * half;
+    float sz = sinf(a);
+    float cz = cosf(a);
+    float b = e.x * half;
+    float sx = sinf(b);
+    float cx = cosf(b);
+    float c = e.y * half;
+    float sy = sinf(c);
+    float cy = cosf(c);
+    double a1 = sy * cx;
+    double b1 = cy * sx;
+    x = cz * b1 + sz * a1;
+    y = cz * a1 - sz * b1;
+    double c1 = cy * cx;
+    double d1 = sy * sx;
+    z = sz * c1 - cz * d1;
+    w = sz * d1 + cz * c1;
+    if (w < g_zero) {
+        x = -x;
+        y = -y;
+        z = -z;
+        w = -w;
+    }
+    return this;
+}
+extern const float g_one, g_eps;
+inline float AbsF(float f) { unsigned bits = *(unsigned*)&f & 0x7fffffff; return *(float*)&bits; }
+inline Quat& Quat::Slerp(const Quat& a, const Quat& b, float t)
+{
+    Quat q;
+    const Quat* pa = &a; const Quat* pb = &b;
+    double d = (double)b.x * a.x;
+    d += b.y * pa->y;
+    d += pb->z * pa->z;
+    d += b.w * a.w;
+    float dot = d;
+    if (dot < g_zero) {
+        dot = -dot;
+        q.x = -b.x;
+        q.y = -b.y;
+        q.z = -b.z;
+        q.w = -b.w;
+    } else {
+        q.x = b.x;
+        q.y = b.y;
+        q.z = b.z;
+        q.w = b.w;
+    }
+    if (dot < 0.949999988079071) {
+        float one = g_one;
+        float theta = acosf(dot);
+        float inv = one / sinf(theta);
+        float sb = sinf(t * theta);
+        float sa = sinf((one - t) * theta);
+        x = (q.x * sb + a.x * sa) * inv;
+        y = (q.y * sb + a.y * sa) * inv;
+        z = (q.z * sb + a.z * sa) * inv;
+        w = (q.w * sb + a.w * sa) * inv;
+    } else {
+        x = (q.x - a.x) * t + a.x;
+        y = (q.y - a.y) * t + a.y;
+        z = (q.z - a.z) * t + a.z;
+        w = (q.w - a.w) * t + a.w;
+    }
+    float length = sqrtf(x * x + y * y + z * z + w * w);
+    float zero = g_zero;
+    float one = g_one;
+    if (AbsF(length - zero) <= g_eps) {
+        w = one;
+        x = zero;
+        z = zero;
+        y = zero;
+    } else {
+        float inv = one / length;
+        x *= inv;
+        y *= inv;
+        z *= inv;
+        w *= inv;
+    }
+    return *this;
+}
+struct Row { union { struct { float x, y, z; }; float data[3]; }; float& operator[](int i) { return data[i]; } const float& operator[](int i) const { return data[i]; } };
+struct Matrix {
+  Row m[4];
+  Matrix() {}
+  __forceinline Matrix(const Quat& q, const Vec3& pos) { Set(q, pos); }
+  __forceinline void Set(const Quat& q, const Vec3& pos) {
+    float two = g_two;
+    float xy = q.x * q.y;
+    float yz = q.z * q.y;
+    float zx = q.z * q.x;
+    float wx = q.w * q.x;
+    float wy = q.w * q.y;
+    float wz = q.w * q.z;
+    float ww = q.w * q.w;
+    float xx = q.x * q.x;
+    float yy = q.y * q.y;
+    float zz = q.z * q.z;
+    m[0][0] = xx + ww - yy - zz;
+    m[1][0] = (xy - wz) * two;
+    m[2][0] = (wy + zx) * two;
+    m[0][1] = (wz + xy) * two;
+    m[1][1] = ww - xx + yy - zz;
+    m[2][1] = (yz - wx) * two;
+    m[0][2] = (zx - wy) * two;
+    m[1][2] = (wx + yz) * two;
+    m[2][2] = ww - xx - yy + zz;
+    m[3][0] = pos.x;
+    m[3][1] = pos.y;
+    m[3][2] = pos.z;
+  }
+  Vec3 ZAxis() const { Vec3 r; r.x = m[2][0]; r.y = m[2][1]; r.z = m[2][2]; return r; }
+};
 struct Info {
   char pad_0[0x154];
   float lo;
@@ -79,9 +169,22 @@ struct MapNode {
   MapNode* l; MapNode* p; MapNode* r;
   int key;
   Ref val;
+  char color, isnil;
 };
-struct Range { void* owner; MapNode* b; MapNode* e; };
-struct EntryMap { Range EqualRange(const int& k); };   // 0x7d5520
+struct It { MapNode* p; It() : p(0) {} It(MapNode* n) : p(n) {} bool operator==(const It& r) const { return p == r.p; } };
+struct EntryMap;
+struct Range { void* owner; It b; It e; __forceinline Range(EntryMap* m, const int& k); };
+struct EntryMap { int comp; MapNode* head; It End() { return It(head); }  Range EqualRange(const int& k); It Find(const int& k); };
+inline It EntryMap::Find(const int& k) {
+  MapNode* n = head->p; MapNode* w = head;
+  while (!n->isnil)
+    if (n->key < k) n = n->r;
+    else { w = n; n = n->l; }
+  It it(w);
+  return (it == End() || k < it.p->key ? End() : it);
+}
+Range::Range(EntryMap* m, const int& k) { owner = m; b = m->Find(k); e = m->End(); }
+__declspec(noinline) Range EntryMap::EqualRange(const int& k) { return Range(this, k); }
 
 struct Obj {
   virtual void v00();
@@ -156,10 +259,10 @@ struct Obj {
   Vec3 Forward();                         // 0x7af330
   bool IsIdle();                          // 0x959570
   bool TimerRunning();                    // 0x7a9550
-  Vec3* ComputeUp(Vec3* out);
+  Vec3* ComputeDirection(Vec3* out);
   char pad_4[0x8ec - 4];
   EntryMap entries;
-  char pad_8ed[0xc9c - 0x8ed];
+  char pad_8f4[0xc9c - 0x8f4];
   Vec3 face;
   char pad_ca8[0xcf2 - 0xca8];
   char down;
@@ -167,21 +270,51 @@ struct Obj {
   char clampAll;
 };
 
-__forceinline bool StatDir(Vec3* out, const Vec3* f, double& rz) {
-  float lsq = f->x * f->x + f->y * f->y + f->z * f->z;
-  if (lsq > 0.04f) {
-    float inv = 1.0 / Sqrt(f->x * f->x + f->y * f->y + f->z * f->z);
+__forceinline bool StatDir(Vec3* out, const Vec3* f) {
+  if (f->LengthSq() > 0.04f) {
+    float inv = 1.0 / Sqrt(f->LengthSq());
     out->x = f->x * inv;
     out->y = f->y * inv;
-    rz = f->z * inv;
+    out->z = f->z * inv;
     return true;
   }
   *out = *DefaultDir();
   return false;
 }
 
+extern const float fv_zero, fv_eps, fv_halfPi;
+inline bool FvNear(float a, float b)
+{
+    float delta = a - b;
+    unsigned bits = *(unsigned*)&delta & 0x7fffffff;
+    return *(float*)&bits <= fv_eps;
+}
+inline Angles& Angles::FromVector(const Vec3& v)
+{
+    float zero = fv_zero;
+    float horizontalSq = v.x * v.x + v.z * v.z;
+    dist = sqrtf(v.y * v.y + horizontalSq);
+    if (FvNear(dist, zero)) {
+        yaw = zero;
+        pitch = zero;
+        return *this;
+    }
+    float horizontal = sqrtf(horizontalSq);
+    if (FvNear(horizontal, zero)) {
+        yaw = zero;
+        pitch = v.y > zero ? -fv_halfPi : fv_halfPi;
+        return *this;
+    }
+    yaw = zero;
+    pitch = zero;
+    if (!FvNear(v.x, zero) || !FvNear(v.z, zero))
+        yaw = atan2f(v.x, v.z);
+    if (!FvNear(v.y, zero) || !FvNear(horizontal, zero))
+        pitch = -atan2f(v.y, horizontal);
+    return *this;
+}
 // FUNCTION: 007d6dd0
-Vec3* Obj::ComputeUp(Vec3* out) {
+Vec3* Obj::ComputeDirection(Vec3* out) {
   const Vec3* f = &face;
   Vec3 vel = Velocity();
   Vec3 dir = Forward();
@@ -191,7 +324,7 @@ Vec3* Obj::ComputeUp(Vec3* out) {
   Range r = entries.EqualRange(k);
   Info* info;
   Entry* en;
-  if (r.b != r.e && (en = r.b->val.Get()) != 0) info = en->tbl.Lookup();
+  if (r.b.p != r.e.p && (en = r.b.p->val.Get()) != 0) info = en->tbl.Lookup();
   else info = 0;
   float t = 0.0f;
   if (down) {
@@ -200,30 +333,26 @@ Vec3* Obj::ComputeUp(Vec3* out) {
     out->z = -0.0f;
     return out;
   }
-  float vsq = vel.x * vel.x + vel.y * vel.y + vel.z * vel.z;
-  double rz;
-  if (vsq < 0.01f) {
-    if (!StatDir(out, f, rz)) goto check;
+  if (vel.LengthSq() < 0.01f) {
+    if (!StatDir(out, f)) goto check;
   } else if (IsIdle() && !TimerRunning()) {
-    if (!StatDir(out, f, rz)) goto check;
+    if (!StatDir(out, f)) goto check;
   } else {
     static Vec3 s_e(g_zero, g_zero, g_zero);
     Vec3 e = s_e;
     if (!f->NearEqual(ZeroVec(), EpsVec())) ((Angles*)&e)->FromVector(*f);
     Angles a3;
     a3.FromVector(vel);
-    if (e.x < -0.78539816339) e.x = -0.78539816339;
-    else if (e.x > 0.78539816339) e.x = 0.78539816339;
+    float p = e.x;
+    if (p < -0.78539816339) p = -0.78539816339;
+    else if (p > 0.78539816339) p = 0.78539816339;
+    e.x = p;
     e.y = a3.yaw;
     e.z = 0.0f;
     Quat q;
     q.FromEuler(e);
-    float ox, oy;
-    q.Up(ox, oy, rz);
-    out->x = ox;
-    out->y = oy;
+    *out = Matrix(q, Vec3(0.0f, 0.0f, 0.0f)).ZAxis();
   }
-  out->z = (float)rz;
 check:
   if ((ang.pitch > info->hi || ang.pitch < -info->lo) && (clampAll || !(ang.pitch > info->hi))) {
     if (*out == ZeroVec()) {
@@ -251,7 +380,7 @@ check:
     }
     Quat rq;
     rq.Slerp(q2, q1, t);
-    *out = rq.Up();
+    *out = Matrix(rq, Vec3(0.0f, 0.0f, 0.0f)).ZAxis();
   }
   return out;
 }

@@ -1,19 +1,16 @@
-// STATUS: 93.6% y-lerp has xmm2/xmm3 swapped (13 instructions); everything else is identical
-// DOES: [AI] Bot sweeping its aim between two angles while firing.
+// STATUS: MATCH
+// DOES: [AI] Bot sweeping its aim between two angle offsets around its target while firing.
 #include <math.h>
 struct Vec3 {
   float x, y, z;
   Vec3() {}
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+  const float& operator[](int i) const { return (&x)[i]; }
   void FromVec(const Vec3* v);   // 0x598270
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
 };
-struct V2 {
-  float x, y;
-};
 struct Frame;
-inline Vec3 ToYP(const Vec3* p) { Vec3 r; r.FromVec(p); return r; }
 struct Frame { char pad_0[0x6c]; Vec3 pos; };
 struct Sub {
   char pad_0[0xc4];
@@ -259,10 +256,9 @@ struct State_Fire {
   double t1;                 // +0x80
   char flip;                 // +0x88
   char pad_89[3];
-  float ax, ay;              // +0x8c
-  char pad_94[4];
-  float bx, by;              // +0x98
-  char pad_a0[0xd4 - 0xa0];
+  Vec3 a;                    // +0x8c, sweep start (pitch, yaw offset)
+  Vec3 b;                    // +0x98, sweep end
+  char pad_a4[0xd4 - 0xa4];
   FRange range;              // +0xd4
   char pad_dc[0xfc - 0xdc];
   float valueScale;          // +0xfc
@@ -310,10 +306,13 @@ void State_Fire::Finish()
   Sub* sub = bot->sub;
   Actor* tgt = bot->GetTarget(1);
   Frame* f = (tgt->Flag0x442() || tgt->f444) ? &tgt->fa : &tgt->fb;
-  struct { Vec3 v; Vec3 yp; } k;
-  k.yp.FromVec(&f->pos);
-  k.v = k.yp;
-  bot->Face(&k.v);
+  Vec3 kv;
+  {
+    Vec3 yp;
+    yp.FromVec(&f->pos);
+    kv = yp;
+  }
+  bot->Face(&kv);
   if (!stopOnDone) return;
   Sub* s2 = bot->sub;
   if (bot->time > t1) {
@@ -324,19 +323,18 @@ void State_Fire::Finish()
   float f0 = (float)((bot->time - t0) / (t1 - t0));
   float t = f0;
   if (flip) t = 1.0f - f0;
-  Vec3 fr = *(Vec3*)&ax;
-  float x0 = ax;
-  k.yp.y = (by - fr.y) * t + ay;
-  k.yp.x = (bx - x0) * t + fr.x;
-  struct { Vec3 d; Vec3 yp; } k2;
-  k2.d.x = tgt->tx - sub->px;
-  k2.d.y = tgt->ty - sub->py;
-  k2.d.z = tgt->tz - sub->pz;
-  k2.yp.FromVec(&k2.d);
-  k.v.z = k2.yp.z;
-  k.v.y = k2.yp.y + k.yp.y;
-  k.v.x = k2.yp.x + k.yp.x;
-  bot->Face(&k.v);
+  Vec3 off;
+  Vec3 from = a;                                 // guess: the copies and [] only reproduce which reads are shared
+  float y0 = a.y;
+  off.y = (b.y - a[1]) * t + y0;
+  off.x = (b.x - a[0]) * t + from[0];
+  Vec3 d(tgt->tx - sub->px, tgt->ty - sub->py, tgt->tz - sub->pz);
+  Vec3 yp;
+  yp.FromVec(&d);
+  kv.z = yp.z;
+  kv.y = yp.y + off.y;
+  kv.x = yp.x + off.x;
+  bot->Face(&kv);
   if (mode == 1 && (!checkDist || CheckDistance())) {
     Mgr* m = g_01277b7c;
     s2->SetFlagAndValue(m->Get(6, bot->vf154()) * valueScale);

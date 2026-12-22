@@ -1,4 +1,4 @@
-// STATUS: 94.6% one instruction: the load of a->ctl before the collision test comes 20 instructions too early
+// STATUS: MATCH
 // DOES: [AI] Bot closing in on its target.
 // NAME: sr::State_Close::vf32
 #include <math.h>
@@ -85,7 +85,7 @@ struct Ctl {
 };
 struct Node { char pad0[0xa5c]; int kind; };
 struct Path {
-  volatile int type;
+  volatile int type;                             // guess: read into a register before each compare
   char pad4[0x3c - 4];
   Vec3 pos;
   char pad48[0x74 - 0x48];
@@ -93,10 +93,14 @@ struct Path {
   void Reset();                                  // 0x5eff40
   bool Ready();                                  // 0x5f0500
 };
-struct CollWorld { bool Test(Vec3*, Vec3*, int, int); }; // 0x595b40
-__forceinline bool Test(Vec3* a, Vec3* b, int id, CollWorld* world) { return world->Test(a,b,id,0); }
+struct CollWorld { bool Test(const Vec3&, const Vec3&, int, int); }; // 0x595b40
 struct World { char pad[0x3c0]; CollWorld** coll; };
 extern World* g_world;                           // 0x1279d80
+inline bool Test(const Vec3& from, const Vec3& to, int id)
+{
+  CollWorld* world = *g_world->coll;
+  return world->Test(from, to, id, 0);
+}
 
 #define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
@@ -169,10 +173,9 @@ bool State_Close::vf32()
   Vec3 point = frame->pos;
   Vec3 toward = t->pos - point;
   toward.Normalize();
-  Ctl* controller = a->ctl;
-  World* world = g_world;
+  Actor* __restrict self = a;                    // guess: the read of ctl must not alias `point`
   point += toward;
-  if (Test(&t->pos, &point, controller->id, *world->coll)) {
+  if (Test(t->pos, point, self->ctl->id)) {
     float amount = angles.distance < threshold ? closeSpeed :
       (angles.distance * 0.5 < 1.0 ? angles.distance * 0.5 : 1.0) * GetSpeed(a->GetId());
     Vec3 movement(0.0f, 0.0f, amount);
@@ -210,7 +213,7 @@ bool State_Close::vf32()
   else
     a->SetSpeed(speed == 0.0f ? GetSpeed(a->GetId()) : speed, 0);
   Target* other = a->GetOther();
-  if (!triggered && other && other->score > 0.8) {
+  if (!triggered && other && other->score > 0.8f) {
     Path* path = a->GetPath();
     Node* node = path->type == 6 ? path->next : path->current;
     if (node->kind == 3 && !other->blocked && a->ctl->level <= 2) {
