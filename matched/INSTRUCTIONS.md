@@ -3231,3 +3231,12 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Vector copied into float locals first -> cl ignores `v*m` against `m*v` and the order of the sums; only the order of the locals and the symbol count matter.
 - Ours suddenly much shorter with an array copy broken -> inlining limit; `__forceinline` on the array's `operator=` cured it.
 - OPEN: 92 rows. A form with 5 unused ints has 47; the flat helper (`float fx, fy, fz`, `.x` matrix access) fixes the copy loop.
+
+## LESSONS: HAVOK CHAINS AND CHARACTER PROXY (Dec 22, RTM; 00b5c8f0 10.3 -> 100% updateManifold, 00ab5250 9.3 -> 98.9% buildJacobian)
+- Below 15%: rewrite the body with the typed classes of a matched sibling (hkArray, hkLocalArray, hkThreadMemory; here 00b5ba00) and correct the callee signatures first. The RTM test only separates once the structure fits.
+- `[index + data]` against `[data + index]` everywhere in one function -> not the indexing code: change the accessor style of the inlined vector helpers (`v(1)` or `v.y`, `getRotation()(r,c)`): 95.7 -> 98.5% (00ab5250).
+- All registers rotated by one after some point -> add or remove ONE by-value inline getter on the argument just before it; reference getters and extra locals do nothing.
+- `mov r,[m]; mov [m2],r` for a float copy in x87 code -> member wrapped in a struct (`hkPadSpu<hkReal>`), default assignment. Fields zeroed right after a big `rep movsd` -> the copy's own pointer members are cleared.
+- `lea ebp,[ebx-0x18]` next to `[ebx+4]` in one loop -> `arr[i]` throughout, no named element reference. Reload order at the exit of an unrolled copy loop -> assign `m_size` directly.
+- `fcomp qword [double constant]` -> float constant (`< 0.1f`). HK_REAL_MAX is `3.40282e+38f`.
+- OPEN: 00ab5250, 8 rows (0xab5387 and 0xab5927). Relatives with shared callees: 00ac0370 (ball socket chain), 00ab0f00 (stiff spring chain).

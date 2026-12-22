@@ -1,259 +1,267 @@
-// FUNCTION: 00b5c8f0 ?vf02@hkCharacterProxy@@QAEXPAUManifoldIn@@0@Z
-// STATUS: PARTIAL
+// STATUS: MATCH (hkCharacterProxy::updateManifold)
+// COMPILER: RTM
 // FLAGS: /O2 /Gy
+typedef float hkReal;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_hkThreadMemoryTls;
 
-typedef unsigned int uint;
-typedef unsigned char uchar;
-
-extern "C" void* __stdcall TlsGetValue(uint idx);
-extern "C" uint g_tlsIndex;
-
-struct hkTempAlloc {
-    void* pad_00[5];
-    void* (__thiscall *alloc)(hkTempAlloc*, int size);
-    void (__thiscall *free)(hkTempAlloc*, void* p);
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
 };
 
-struct hkThreadMem {
-    void* (__thiscall **vtbl)(void*);
-    int pad_04[7];
-    char* m_stackCur; // 0x20
-    int pad_24;
-    char* m_stackTop; // 0x28
-    char* m_stackEnd; // 0x2c
-
-    void FreeBlock(void* p, int size, int align);
+struct hkThreadMemory {
+    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04();
+    virtual void* onStackOverflow(int nbytes);
+    virtual void popStack(void* p);
+    char pad04[0x1c];
+    char* m_current;
+    char pad24[4];
+    char* m_base;
+    char* m_end;
+    void deallocateChunk(void* p, int nbytes, int cls);
+    static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+    __forceinline void* allocateStack(int nbytes) {
+        nbytes = (nbytes + 0x10) & -0x10;
+        char* cur = m_current;
+        char* next = cur + nbytes;
+        if (next <= m_end) { m_current = next; return cur; }
+        return onStackOverflow(nbytes);
+    }
+    __forceinline void deallocateStack(void* p) {
+        m_current = (char*)p;
+        if (p == m_base) popStack(p);
+    }
 };
+
+void _reserveMore(void* arr, int elemSize);
+
+template <class T> struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    __forceinline hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+    __forceinline ~hkArray() {
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            int cap = m_capacityAndFlags & 0x3fffffff;
+            hkThreadMemory::getInstance().deallocateChunk(m_data, cap * sizeof(T), 0x15);
+        }
+    }
+    __forceinline int getSize() const { return m_size; }
+    __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+    __forceinline T& operator[](int i) { return m_data[i]; }
+    __forceinline const T& operator[](int i) const { return m_data[i]; }
+    __forceinline void clear() { m_size = 0; }
+    __forceinline void pushBack(const T& e) {
+        if (m_size == getCapacity()) _reserveMore(this, sizeof(T));
+        m_data[m_size++] = e;
+    }
+    __forceinline void removeAt(int i) {
+        m_size--;
+        m_data[i] = m_data[m_size];
+    }
+    __forceinline int indexOf(const T& t) const {
+        for (int i = 0; i < m_size; i++) if (m_data[i] == t) return i;
+        return -1;
+    }
+};
+
+template <class T> struct hkLocalArray : public hkArray<T> {
+    T* m_localMemory;
+    __forceinline hkLocalArray(int n) {
+        T* p = (T*)hkThreadMemory::getInstance().allocateStack(n * sizeof(T));
+        this->m_data = p;
+        m_localMemory = p;
+        this->m_capacityAndFlags = n | 0x80000000;
+    }
+    __forceinline ~hkLocalArray() { hkThreadMemory::getInstance().deallocateStack(m_localMemory); }
+};
+
+struct hkEntityListener { virtual void ev0(); };
+struct hkPhantomListener { virtual void pv0(); };
+struct hkRigidBody { void removeEntityListener(hkEntityListener* l); void addEntityListener(hkEntityListener* l); };
+struct hkPhantom { void removePhantomListener(hkPhantomListener* l); void addPhantomListener(hkPhantomListener* l); };
 
 struct hkCollidable {
     char pad00[0x10];
     signed char m_ownerOffset;
-    char pad11[0x07];
+    char pad11[7];
     signed char m_type;
+    __forceinline void* getOwner() const { return (char*)this + m_ownerOffset; }
 };
+__forceinline hkRigidBody* hkGetRigidBody(const hkCollidable* c) { return c->m_type == 1 ? (hkRigidBody*)c->getOwner() : 0; }
+__forceinline hkPhantom* hkGetPhantom(const hkCollidable* c) { return c->m_type == 2 ? (hkPhantom*)c->getOwner() : 0; }
 
-struct ManifoldPoint {
-    float m_00;
-    float m_04;
-    float m_08;
-    float m_0c;
-    float m_10;
-    float m_14;
-    float m_18;
-    float m_1c;
-    int m_20;
-    int m_24;
-    hkCollidable* m_28;
-    int m_2c;
+struct hkContactPoint {
+    hkVector4 m_position, m_separatingNormal;
+    __forceinline hkReal getDistance() const { return m_separatingNormal.w; }
+};
+struct hkRootCdPoint {
+    hkContactPoint m_contact;
+    const hkCollidable* m_rootCollidableA;
+    unsigned int m_shapeKeyA;
+    const hkCollidable* m_rootCollidableB;
+    unsigned int m_shapeKeyB;
+};
+struct hkAllCdPointCollector {
+    virtual void v0();
+    hkReal m_earlyOutDistance;
+    int pad8[2];
+    hkArray<hkRootCdPoint> m_hits;    // 0x10
+    __forceinline const hkArray<hkRootCdPoint>& getHits() const { return m_hits; }
+};
+struct hkCharacterProxy;
+struct hkCharacterProxyListener {
+    virtual void vf00();
+    virtual void processConstraintsCallback();
+    virtual void contactPointAddedCallback(const hkRootCdPoint& p);
+    virtual void contactPointRemovedCallback(const hkRootCdPoint& p);
+};
+struct hkReferencedObject { virtual void rv0(); int m_refs; };
 
-    __forceinline void copyFrom(const ManifoldPoint& o) {
-        m_00 = o.m_00; m_04 = o.m_04; m_08 = o.m_08; m_0c = o.m_0c;
-        m_10 = o.m_10; m_14 = o.m_14; m_18 = o.m_18; m_1c = o.m_1c;
-        m_20 = o.m_20; m_24 = o.m_24; m_28 = o.m_28; m_2c = o.m_2c;
+struct hkCharacterProxy : public hkReferencedObject, public hkEntityListener, public hkPhantomListener {
+    char pad10[0x64];
+    hkArray<hkRootCdPoint> m_manifold;               // 0x74
+    hkArray<hkCharacterProxyListener*> m_listeners;  // 0x80
+    hkArray<hkRigidBody*> m_bodies;                  // 0x8c
+    hkArray<hkPhantom*> m_phantoms;                  // 0x98
+
+    hkReal manifoldPointDistance(const hkRootCdPoint& a, const hkRootCdPoint& b);
+    int findContact(const hkRootCdPoint& p);
+    __forceinline void fireContactPointAdded(const hkRootCdPoint& p) {
+        for (int i = m_listeners.getSize() - 1; i >= 0; i--) m_listeners[i]->contactPointAddedCallback(p);
     }
-};
-
-struct ManifoldIn {
-    int pad00[4];
-    ManifoldPoint* m_data; // 0x10
-    int m_size;            // 0x14
-};
-
-struct hkListener {
-    void** vtbl;
-};
-
-extern "C" void __cdecl Buffer_GrowDoubleCopy(void* arr, int elemSize);
-extern "C" void __cdecl hk_00ac2250(void* ent, void* listener);
-extern "C" void __cdecl hk_00ac3ef0(void* ent, void* listener);
-extern "C" void __cdecl hk_00ac2680(void* ent, void* listener);
-extern "C" void __cdecl hk_00ac3f90(void* ent, void* listener);
-
-struct hkCharacterProxy {
-    char pad00[0x74];
-    ManifoldPoint* m_manifold; // 0x74
-    int m_manifoldSize;        // 0x78
-    uint m_manifoldCap;        // 0x7c
-    hkListener** m_listeners;  // 0x80
-    int m_numListeners;        // 0x84
-    int pad88;
-    void** m_bodies;           // 0x8c
-    int m_numBodies;           // 0x90
-    uint m_capBodies;          // 0x94
-    void** m_phantoms;         // 0x98
-    int m_numPhantoms;         // 0x9c
-    uint m_capPhantoms;        // 0xa0
-
-    float contactDist(const ManifoldPoint* a, const ManifoldPoint* b);
-    int findContact(const ManifoldPoint* p);
-    void vf02(ManifoldIn* inManifold, ManifoldIn* extra);
-};
-
-typedef void (__thiscall *NotifyFn)(hkListener*, const ManifoldPoint*);
-
-void hkCharacterProxy::vf02(ManifoldIn* inManifold, ManifoldIn* extra) {
-    for (int i = 0; i < m_numBodies; ++i) {
-        hk_00ac2250(m_bodies[i], (char*)this + 8);
+    __forceinline void fireContactPointRemoved(const hkRootCdPoint& p) {
+        for (int i = m_listeners.getSize() - 1; i >= 0; i--) m_listeners[i]->contactPointRemovedCallback(p);
     }
-    m_numBodies = 0;
-    for (int i = 0; i < m_numPhantoms; ++i) {
-        hk_00ac3ef0(m_phantoms[i], (char*)this + 0xc);
-    }
-    m_numPhantoms = 0;
+    void updateManifold(const hkAllCdPointCollector& startPointCollector, const hkAllCdPointCollector& castCollector);
+};
 
-    float minDist = 3.402823466e+38f;
-    int origSize = inManifold->m_size;
-    hkThreadMem* mem = (hkThreadMem*)TlsGetValue(g_tlsIndex);
-    int allocBytes = (origSize * 0x30 + 0x10) & ~0xf;
-    ManifoldPoint* tmp;
-    if (mem->m_stackCur + allocBytes <= mem->m_stackEnd) {
-        tmp = (ManifoldPoint*)mem->m_stackCur;
-        mem->m_stackCur += allocBytes;
-    } else {
-        typedef void* (__thiscall *AllocFn)(hkThreadMem*, int);
-        tmp = (ManifoldPoint*)((AllocFn)mem->vtbl[5])(mem, allocBytes);
+// FUNCTION: 00b5c8f0 ?updateManifold@hkCharacterProxy@@QAEXABUhkAllCdPointCollector@@0@Z
+void hkCharacterProxy::updateManifold(const hkAllCdPointCollector& startPointCollector, const hkAllCdPointCollector& castCollector)
+{
+    {
+        for (int i = 0; i < m_bodies.getSize(); i++) m_bodies[i]->removeEntityListener(this);
+        m_bodies.clear();
     }
-    uint tmpCap = (uint)origSize | 0x80000000u;
+    {
+        for (int i = 0; i < m_phantoms.getSize(); i++) m_phantoms[i]->removePhantomListener(this);
+        m_phantoms.clear();
+    }
 
-    int tmpSize = inManifold->m_size;
-    for (int i = 0; i < tmpSize; ++i) {
-        tmp[i].copyFrom(inManifold->m_data[i]);
-        if (tmp[i].m_1c < minDist) {
-            minDist = tmp[i].m_1c;
+    hkReal minDistance = 3.40282e+38f;
+    hkLocalArray<hkRootCdPoint> current(startPointCollector.getHits().getSize());
+    current.m_size = startPointCollector.m_hits.m_size;
+    {
+        for (int i = 0; i < current.getSize(); i++)
+        {
+            current[i] = startPointCollector.getHits()[i];
+            if (current[i].m_contact.getDistance() < minDistance) minDistance = current[i].m_contact.getDistance();
         }
     }
 
-    for (int i = m_manifoldSize - 1; i >= 0; --i) {
-        float best = 1.1f;
-        int bestIdx = -1;
-        ManifoldPoint* dst = &m_manifold[i];
-        for (int j = 0; j < tmpSize; ++j) {
-            float d = contactDist(&tmp[j], dst);
-            if (d < best) {
-                best = d;
-                bestIdx = j;
+    {
+        for (int i = m_manifold.getSize() - 1; i >= 0; i--)
+        {
+            hkReal best = 1.1f;
+            int bestIndex = -1;
+            hkRootCdPoint& manifoldPoint = m_manifold[i];
+            for (int j = 0; j < current.getSize(); j++)
+            {
+                hkReal d = manifoldPointDistance(current[j], manifoldPoint);
+                if (d < best) { best = d; bestIndex = j; }
             }
-        }
-        if (bestIdx >= 0) {
-            ManifoldPoint* src = &tmp[bestIdx];
-            if (src->m_28 != dst->m_28) {
-                for (int l = m_numListeners - 1; l >= 0; --l) {
-                    ((NotifyFn)m_listeners[l]->vtbl[3])(m_listeners[l], dst);
+            if (bestIndex >= 0)
+            {
+                hkRootCdPoint& newPoint = current[bestIndex];
+                if (newPoint.m_rootCollidableB != manifoldPoint.m_rootCollidableB)
+                {
+                    fireContactPointRemoved(manifoldPoint);
+                    fireContactPointAdded(newPoint);
                 }
-                for (int l = m_numListeners - 1; l >= 0; --l) {
-                    ((NotifyFn)m_listeners[l]->vtbl[2])(m_listeners[l], src);
-                }
+                manifoldPoint = newPoint;
+                current.removeAt(bestIndex);
             }
-            dst->copyFrom(*src);
-            --tmpSize;
-            src->copyFrom(tmp[tmpSize]);
-        } else {
-            for (int l = m_numListeners - 1; l >= 0; --l) {
-                ((NotifyFn)m_listeners[l]->vtbl[3])(m_listeners[l], dst);
+            else
+            {
+                fireContactPointRemoved(m_manifold[i]);
+                m_manifold.removeAt(i);
             }
-            --m_manifoldSize;
-            m_manifold[i].copyFrom(m_manifold[m_manifoldSize]);
         }
     }
 
-    for (int i = 0; i < tmpSize; ++i) {
-        ManifoldPoint* src = &tmp[i];
-        if ((double)src->m_1c == (double)minDist) {
-            int found = findContact(src);
-            if (found < 0) {
-                for (int l = m_numListeners - 1; l >= 0; --l) {
-                    ((NotifyFn)m_listeners[l]->vtbl[2])(m_listeners[l], src);
-                }
-                if (m_manifoldSize == (int)(m_manifoldCap & 0x3fffffffu)) {
-                    Buffer_GrowDoubleCopy(&m_manifold, 0x30);
-                }
-                m_manifold[m_manifoldSize++].copyFrom(*src);
-            } else {
-                ManifoldPoint* dst = &m_manifold[found];
-                if (src->m_28 != dst->m_28) {
-                    for (int l = m_numListeners - 1; l >= 0; --l) {
-                        ((NotifyFn)m_listeners[l]->vtbl[3])(m_listeners[l], dst);
+    {
+        for (int i = 0; i < current.getSize(); i++)
+        {
+            hkRootCdPoint& newPoint = current[i];
+            if (current[i].m_contact.getDistance() == minDistance)
+            {
+                int index = findContact(current[i]);
+                if (index >= 0)
+                {
+                    hkRootCdPoint& manifoldPoint = m_manifold[index];
+                    if (current[i].m_rootCollidableB != manifoldPoint.m_rootCollidableB)
+                    {
+                        fireContactPointRemoved(manifoldPoint);
+                        fireContactPointAdded(current[i]);
                     }
-                    for (int l = m_numListeners - 1; l >= 0; --l) {
-                        ((NotifyFn)m_listeners[l]->vtbl[2])(m_listeners[l], src);
-                    }
+                    manifoldPoint = newPoint;
                 }
-                dst->copyFrom(*src);
-            }
-        }
-    }
-
-    if (extra->m_size > 0) {
-        ManifoldPoint* p = extra->m_data;
-        if (findContact(p) == -1) {
-            for (int l = m_numListeners - 1; l >= 0; --l) {
-                ((NotifyFn)m_listeners[l]->vtbl[2])(m_listeners[l], p);
-            }
-            if (m_manifoldSize == (int)(m_manifoldCap & 0x3fffffffu)) {
-                Buffer_GrowDoubleCopy(&m_manifold, 0x30);
-            }
-            m_manifold[m_manifoldSize++].copyFrom(*p);
-        }
-    }
-
-    for (int i = m_manifoldSize - 1; i > 0; --i) {
-        for (int j = i - 1; j >= 0; --j) {
-            if (contactDist(&m_manifold[i], &m_manifold[j]) < 0.1) {
-                for (int l = m_numListeners - 1; l >= 0; --l) {
-                    ((NotifyFn)m_listeners[l]->vtbl[3])(m_listeners[l], &m_manifold[i]);
-                }
-                --m_manifoldSize;
-                m_manifold[i].copyFrom(m_manifold[m_manifoldSize]);
-                break;
-            }
-        }
-    }
-
-    for (int i = 0; i < m_manifoldSize; ++i) {
-        hkCollidable* c = m_manifold[i].m_28;
-        if (c->m_type == 1) {
-            void* ent = (char*)c + c->m_ownerOffset;
-            if (ent) {
-                int idx = -1;
-                for (int k = 0; k < m_numBodies; ++k) {
-                    if (m_bodies[k] == ent) { idx = k; break; }
-                }
-                if (idx == -1) {
-                    hk_00ac2680(ent, (char*)this + 8);
-                    if (m_numBodies == (int)(m_capBodies & 0x3fffffffu)) {
-                        Buffer_GrowDoubleCopy(&m_bodies, 4);
-                    }
-                    m_bodies[m_numBodies++] = ent;
-                }
-            }
-        }
-        c = m_manifold[i].m_28;
-        if (c->m_type == 2) {
-            void* ent = (char*)c + c->m_ownerOffset;
-            if (ent) {
-                int idx = -1;
-                for (int k = 0; k < m_numPhantoms; ++k) {
-                    if (m_phantoms[k] == ent) { idx = k; break; }
-                }
-                if (idx == -1) {
-                    hk_00ac3f90(ent, (char*)this + 0xc);
-                    if (m_numPhantoms == (int)(m_capPhantoms & 0x3fffffffu)) {
-                        Buffer_GrowDoubleCopy(&m_phantoms, 4);
-                    }
-                    m_phantoms[m_numPhantoms++] = ent;
+                else
+                {
+                    fireContactPointAdded(current[i]);
+                    m_manifold.pushBack(current[i]);
                 }
             }
         }
     }
 
-    mem = (hkThreadMem*)TlsGetValue(g_tlsIndex);
-    mem->m_stackCur = (char*)tmp;
-    if ((char*)tmp == mem->m_stackTop) {
-        typedef void (__thiscall *FreeFn)(hkThreadMem*, void*);
-        ((FreeFn)mem->vtbl[6])(mem, tmp);
+    if (castCollector.getHits().getSize() > 0)
+    {
+        const hkRootCdPoint& p = castCollector.getHits()[0];
+        if (findContact(p) == -1)
+        {
+            fireContactPointAdded(p);
+            m_manifold.pushBack(p);
+        }
     }
-    if ((int)tmpCap >= 0) {
-        mem = (hkThreadMem*)TlsGetValue(g_tlsIndex);
-        mem->FreeBlock(tmp, (int)((tmpCap & 0x3fffffffu) * 0x30), 0x15);
+
+    {
+        for (int i = m_manifold.getSize() - 1; i > 0; i--)
+        {
+            for (int j = i - 1; j >= 0; j--)
+            {
+                if (manifoldPointDistance(m_manifold[i], m_manifold[j]) < 0.1f)
+                {
+                    fireContactPointRemoved(m_manifold[i]);
+                    m_manifold.removeAt(i);
+                    break;
+                }
+            }
+        }
+    }
+
+    {
+        for (int i = 0; i < m_manifold.getSize(); i++)
+        {
+            hkRigidBody* body = hkGetRigidBody(m_manifold[i].m_rootCollidableB);
+            if (body)
+            {
+                if (m_bodies.indexOf(body) == -1)
+                {
+                    body->addEntityListener(this);
+                    m_bodies.pushBack(body);
+                }
+            }
+            hkPhantom* phantom = hkGetPhantom(m_manifold[i].m_rootCollidableB);
+            if (phantom)
+            {
+                if (m_phantoms.indexOf(phantom) == -1)
+                {
+                    phantom->addPhantomListener(this);
+                    m_phantoms.pushBack(phantom);
+                }
+            }
+        }
     }
 }
