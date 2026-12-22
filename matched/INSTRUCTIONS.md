@@ -3276,3 +3276,10 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Last product role and conversion order -> `operator-` that fills a local Vec3 one component at a time instead of returning `Vec3(...)` (also 005f3f00).
 - Find the block that matters: used dummy ints 0 to 31, each block scored separately; then look for the natural form.
 - OPEN: 008ee680 (76.9%). Its clamp is a plain `if (count > 50) count = 50;` whose local lost its register; one extra use of `this` in the second loop makes clamp and slots exact, but no natural source for it is known. Drafts with 38 wrong instructions (was 64) in matched/scratch/hard_reg2/.
+- Same recipe, next three (RTM, `/O2 /Gy`): 00ab0f00 4.4 -> 100% (stiff spring chain, types of 00ab5250), 00b2ca40 13.3 -> 97.9% (planar hull around points), 00b10260 3.6 -> 11.3% but only 96 of 1,011 instructions wrong (which contact point to drop).
+  - `fld y; fld x; fld z; fld st(2); fmulp st(3)` in a length -> named copies `const hkReal a = x, b = y, c = z;`. `fmul st(n),st` against `fld st(0); fmulp` in mul4 -> named copy of the factor.
+  - eax/ecx/edx rotated by one inside a loop -> by-value getter for the argument of the last call BEFORE the loop (83 -> 7 wrong rows).
+  - `mov eax,[size]; mov ebx,eax; add eax,1; shl ebx,4; add ebx,[data]` -> `return m_data[m_size++]`. `fstp [arr]; fld [arr]` -> store to the array, then read it back.
+  - Swapped operands in `plane.dot3(c)` -> declare the vector before the loop, use it through a named reference. Base point kept on the x87 stack across an unrolled loop -> `const hkVector4& p = arr[k].getPosition();` before the loop.
+  - Frame 0x10 too small with all variables there -> declare the later variable before the test that last reads the earlier one.
+  - OPEN: 00b2ca40, esi/edi swapped in the first 260 instructions. 00b10260, ours keeps the constant 1 in ebx. Notes: matched/scratch/hard_havokrtm4/.

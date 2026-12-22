@@ -1,181 +1,172 @@
-// FUNCTION: 00ab0f00
-// FLAGS: /O2 /Gy /GS- /EHs-c-
-// STATUS: 4.4% hkInplaceArrayInt32 and x87 scheduling differ
-
+// STATUS: MATCH
+// COMPILER: RTM
+// FLAGS: /O2 /Gy
 #include <math.h>
+typedef float hkReal;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_hkThreadMemoryTls;   // 0x195b754
 
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-static unsigned long& g_memTls = *(unsigned long*)0x0195b754;
-
-struct hkVec4 {
-    float x, y, z, w;
+struct hkTransform;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline hkReal lengthSquared3() const { const hkReal a = x, b = y, c = z; return a * a + b * b + c * c; }
+    __forceinline hkReal length3() const { return sqrtf(lengthSquared3()); }
+    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline hkReal normalizeWithLength3() { hkReal len = length3(); mul4(1.0f / len); return len; }
+    void setTransformedPos(const hkTransform& t, const hkVector4& v);   // 0xb3bfa0
 };
-
-struct hkArrayInt {
-    int* m_data;
+extern const hkVector4 hkQuadReal1000;   // 0x1164200
+struct hkRotation { hkVector4 m_col0, m_col1, m_col2; };
+struct hkTransform { hkRotation m_rotation; hkVector4 m_translation; };
+struct hkThreadMemory {
+    void deallocateChunk(void* p, int nbytes, int cls);          // 0xa49ce0
+    static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+};
+void hkArrayUtil_reserveMore(void* arr, int elemSize);           // 0xa4dc60
+template <class T> struct hkArray {
+    T* m_data;
     int m_size;
-    unsigned int m_capacityAndFlags;
-
-    void pushBack(int v) {
-        if (m_size == (int)(m_capacityAndFlags & 0x3fffffff)) {
-            typedef void (__cdecl *GrowFn)(hkArrayInt*, int);
-            ((GrowFn)0x00a4dc60)(this, 4);
-        }
-        m_data[m_size++] = v;
-    }
-
-    ~hkArrayInt() {
+    int m_capacityAndFlags;
+    __forceinline hkArray(T* p, int s, int c) : m_data(p), m_size(s), m_capacityAndFlags(c | 0x80000000) {}
+    __forceinline ~hkArray() {
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            int cap = (int)(m_capacityAndFlags & 0x3fffffff);
-            void* mem = TlsGetValue(g_memTls);
-            typedef void (__thiscall *FreeFn)(void*, void*, int, int);
-            ((FreeFn)0x00a49ce0)(mem, m_data, cap * 4, 0x15);
+            hkThreadMemory::getInstance().deallocateChunk(m_data, getCapacity() * sizeof(T), 0x15);
         }
     }
-};
-
-struct hkInplaceArrayInt32 : hkArrayInt {
-    int m_storage[32];
-
-    hkInplaceArrayInt32() {
-        m_data = m_storage;
-        m_size = 0;
-        m_capacityAndFlags = 0x80000020;
+    __forceinline int getSize() const { return m_size; }
+    __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+    __forceinline T* begin() { return m_data; }
+    __forceinline T& operator[](int i) { return m_data[i]; }
+    __forceinline const T& operator[](int i) const { return m_data[i]; }
+    __forceinline void pushBackUnchecked(const T& e) { m_data[m_size++] = e; }
+    __forceinline void pushBack(const T& e) {
+        if (m_size == getCapacity()) hkArrayUtil_reserveMore(this, sizeof(T));
+        m_data[m_size++] = e;
     }
 };
-
-struct hkConstraintIn {
-    char m_pad[0x60]; // 24 dwords
+template <class T, int N> struct hkInplaceArray : public hkArray<T> {
+    T m_storage[N];
+    __forceinline hkInplaceArray() : hkArray<T>(m_storage, 0, N) {}
 };
+template <class T> __forceinline T* hkAddByteOffset(T* p, int o) { return (T*)((char*)p + o); }
+__forceinline int hkGetByteOffset(const void* base, const void* p) { return int((const char*)p - (const char*)base); }
 
+struct hkVelocityAccumulator;
+struct hkSolverResults { hkReal m_impulseApplied, m_internalSolverData; };
 struct hkEntity {
-    char pad_0[0x64];
-    int m_solverData; // 0x64
-    char pad_68[0x48];
-    char m_transform[0x40]; // 0xb0
+    __forceinline const hkTransform& getTransform() const { return m_transform; }
+    char pad00[0x64];
+    int m_solverData;              // 0x64
+    char pad68[0xb0 - 0x68];
+    hkTransform m_transform;       // 0xb0
 };
-
-struct hkChain {
-    char pad_0[0x14];
-    hkEntity* m_fixedEntity; // 0x14
-    char pad_18[0x14];
-    hkEntity** m_entities;   // 0x2c
-    int m_numEntities;       // 0x30
+struct hkChainAction { char pad00[0x1c]; void* m_runtime; __forceinline void* getRt() const { return m_runtime; } };
+struct hkChainInstance {
+    char pad00[0x14];
+    hkEntity* m_entities[2];       // 0x14
+    char pad1c[0xc];
+    hkChainAction* m_action;       // 0x28
+    __forceinline hkChainAction* getAction() const { return m_action; }
+    __forceinline void* getRuntime() const { return m_action->m_runtime; }
+    hkArray<hkEntity*> m_chainedEntities;   // 0x2c
 };
-
-struct hkBuildIn {
-    void* vtbl;
-    char pad_4[0x4];
-    int m_f08;      // 0x08
-    char pad_c[0x24];
-    int m_master;   // 0x30 (0x0c dword)
-    char pad_34[0x14];
-    hkChain* m_chain; // 0x48 (0x12 dword)
-    int m_f4c;      // 0x4c (0x13 dword)
-    char pad_50[0x10];
+template <class T> struct hkPadSpu {
+    T m_storage;
+    __forceinline void operator=(const T& v) { m_storage = v; }
+    __forceinline operator T() const { return m_storage; }
+    __forceinline T val() const { return m_storage; }
 };
+struct hkConstraintQueryIn {
+    hkPadSpu<hkReal> m_subStepDeltaTime;     // 0x00
+    hkPadSpu<hkReal> m_microStepDeltaTime;   // 0x04
+    hkPadSpu<hkReal> m_microStepInvDeltaTime;   // 0x08
+    int m_pad0c[4];
+    hkPadSpu<hkReal> m_rhsFactor;            // 0x1c
+    hkPadSpu<hkReal> m_virtMassFactor;       // 0x20
+    int m_pad24[3];
+    hkPadSpu<const hkVelocityAccumulator*> m_bodyA;   // 0x30
+    hkPadSpu<const hkVelocityAccumulator*> m_bodyB;   // 0x34
+    hkPadSpu<const hkTransform*> m_transformA;   // 0x38
+    hkPadSpu<const hkTransform*> m_transformB;        // 0x3c
+    int m_pad40[2];
+    hkChainInstance* m_constraintInstance;  // 0x48
+    hkPadSpu<void*> m_constraintRuntime;     // 0x4c
+    int m_pad50[4];
+};
+struct hk1dLinearBilateralConstraintInfo { hkVector4 m_pivotA, m_pivotB, m_constrainedDofW; };
+struct hk1dJacobian { char m_data[0x30]; };
+struct hkConstraintQueryOut { void* m_jacobianSchemas; __forceinline void* getSchemas() const { return m_jacobianSchemas; } };
 
-struct hkStiffSpringChainInfo {
-    hkVec4 m_pivotA;
-    hkVec4 m_pivotB;
-    float m_springLength;
-    char pad_24[0xc];
-}; // size 0x30
+void hkBeginConstraints(const hkConstraintQueryIn& in, hkConstraintQueryOut& out, void* results, int size);   // 0xbe5e70
+hk1dJacobian* hkGetStiffSpringJacobians(void* schema);                      // 0xbe14e0
+void hkPrepareQuery(hkConstraintQueryIn& in);                               // 0xbdf530
+void hk1dBilateralBuildJacobianWithCustomRhs(const hk1dLinearBilateralConstraintInfo& info, const hkConstraintQueryIn& in, hk1dJacobian* jac, hkReal rhs);   // 0xbe0640
+void hkStiffSpringChainBuildJacobian(int numConstraints, hkReal tau, hkReal damping, hkReal cfm, const int* accumulatorOffsets,
+    const hkVelocityAccumulator* accumulators, hk1dJacobian* jacobiansEnd, const hkConstraintQueryIn& in, hkConstraintQueryOut& out);   // 0xbde6a0
 
 struct hkStiffSpringChainData {
-    void* vtbl;
-    char pad_4[0x14];
-    hkStiffSpringChainInfo* m_infos; // 0x18
-    char pad_1c[0x8];
-    float m_tau;      // 0x24
-    float m_damping;  // 0x28
-    float m_cfm;      // 0x2c
+    struct ConstraintInfo { hkVector4 m_pivotInA, m_pivotInB; hkReal m_springLength; };
+    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05(); virtual void vf06();
+    virtual void buildJacobian(const hkConstraintQueryIn& in, hkConstraintQueryOut& out);
+    char pad04[0x14];
+    hkArray<ConstraintInfo> m_infos;     // 0x18
+    hkReal m_tau, m_damping, m_cfm;      // 0x24
 };
 
-struct hkSolverParams {
-    int m_data[24];
-};
-
-static hkVec4& g_fallbackDir = *(hkVec4*)0x01164200;
-
-extern "C" void __fastcall hkStiffSpringChainData_vf07(
-    hkStiffSpringChainData* self,
-    int /*edx*/,
-    hkBuildIn* in,
-    void** out)
+// FUNCTION: 00ab0f00 ?buildJacobian@hkStiffSpringChainData@@UAEXABUhkConstraintQueryIn@@AAUhkConstraintQueryOut@@@Z
+void hkStiffSpringChainData::buildJacobian(const hkConstraintQueryIn& in, hkConstraintQueryOut& out)
 {
-    typedef void (__cdecl *InitFn)(hkBuildIn*, void**, int, int);
-    ((InitFn)0x00be5e70)(in, out, in->m_f4c, 8);
+    hkBeginConstraints(in, out, in.m_constraintRuntime, sizeof(hkSolverResults));
 
-    hkSolverParams params;
-    int* src = (int*)in;
-    for (int i = 0; i < 24; i++) {
-        params.m_data[i] = src[i];
+    hkConstraintQueryIn localIn = in;
+    localIn.m_constraintInstance = 0;
+    localIn.m_constraintRuntime = 0;
+    hkInplaceArray<int, 32> offsets;
+    hkChainInstance* instance = in.m_constraintInstance;
+    const hkVelocityAccumulator* accumulators = hkAddByteOffset(in.m_bodyA.val(), -instance->m_entities[0]->m_solverData);
+    int numConstraints = instance->m_chainedEntities.getSize() - 1;
+
+    {
+        hkEntity* entity = instance->m_chainedEntities[0];
+        localIn.m_bodyB = hkAddByteOffset(accumulators, entity->m_solverData);
+        offsets.pushBackUnchecked(hkGetByteOffset(accumulators, localIn.m_bodyB));
+        localIn.m_transformB = &entity->m_transform;
     }
 
-    int* p_out_data = (int*)&params;
-    p_out_data[0x12] = 0; // +0x48
-    p_out_data[0x13] = 0; // +0x4c
+    localIn.m_rhsFactor = localIn.m_microStepInvDeltaTime;
+    localIn.m_virtMassFactor = 1.0f;
+    hk1dJacobian* jacobians = hkGetStiffSpringJacobians(out.getSchemas());
 
-    hkInplaceArrayInt32 bodyOffsets;
-    hkChain* chain = in->m_chain;
-    int baseOffset = in->m_master - chain->m_fixedEntity->m_solverData;
-    int bodyBOffset = chain->m_entities[0]->m_solverData + baseOffset;
-    *(float*)&p_out_data[8] = 1.0f; // +0x20 -> local_e0
-    bodyOffsets.m_data[0] = bodyBOffset - baseOffset;
-    char* transformB = chain->m_entities[0]->m_transform;
-    int numSprings = chain->m_numEntities - 1;
-    bodyOffsets.m_size = 1;
-    p_out_data[7] = params.m_data[2]; // +0x1c -> local_e4
+    for (int i = 0; i < numConstraints; i++)
+    {
+        localIn.m_bodyA = localIn.m_bodyB;
+        localIn.m_transformA = localIn.m_transformB;
+        hkEntity* entity = instance->m_chainedEntities[i + 1];
+        localIn.m_bodyB = hkAddByteOffset(accumulators, entity->m_solverData);
+        offsets.pushBack(hkGetByteOffset(accumulators, localIn.m_bodyB));
+        localIn.m_transformB = &entity->m_transform;
 
-    typedef int (__cdecl *GetOutFn)(void*);
-    int outPtr = ((GetOutFn)0x00be14e0)(*out);
+        hk1dLinearBilateralConstraintInfo info;
+        info.m_pivotA.setTransformedPos(*localIn.m_transformA.val(), m_infos[i].m_pivotInA);
+        info.m_pivotB.setTransformedPos(*localIn.m_transformB.val(), m_infos[i].m_pivotInB);
 
-    int bodyAOffset;
-    char* transformA;
-    for (int i = 0; i < numSprings; i++) {
-        bodyAOffset = bodyBOffset;
-        transformA = transformB;
-        hkEntity* entB = chain->m_entities[i + 1];
-        bodyBOffset = entB->m_solverData + baseOffset;
-        bodyOffsets.pushBack(bodyBOffset - baseOffset);
-        transformB = entB->m_transform;
-
-        hkVec4 posA, posB;
-        typedef void (__thiscall *MatTransformFn)(hkVec4*, char*, hkVec4*);
-        ((MatTransformFn)0x00b3bfa0)(&posA, transformA, &self->m_infos[i].m_pivotA);
-        ((MatTransformFn)0x00b3bfa0)(&posB, transformB, &self->m_infos[i].m_pivotB);
-
-        float dx = posA.x - posB.x;
-        float dy = posA.y - posB.y;
-        float dz = posA.z - posB.z;
-        float dw = posA.w - posB.w;
-        float len = (float)sqrt(dx * dx + dy * dy + dz * dz);
-        float invLen = 1.0f / len;
-        float nx = invLen * dx;
-        float ny = dy * invLen;
-        float nz = dz * invLen;
-        float nw = invLen * dw;
-
-        hkVec4 dir;
-        if (len <= 0.0f) {
-            dir = g_fallbackDir;
-            len = 0.0f;
+        hkVector4 dir;
+        dir.setSub4(info.m_pivotA, info.m_pivotB);
+        hkReal length = dir.normalizeWithLength3();
+        if (length > 0.0f) {
+            info.m_constrainedDofW = dir;
         } else {
-            dir.x = nx;
-            dir.y = ny;
-            dir.z = nz;
-            dir.w = nw;
+            info.m_constrainedDofW = hkQuadReal1000;
+            length = 0.0f;
         }
 
-        typedef void (__cdecl *Step1Fn)(void*);
-        typedef void (__cdecl *Step2Fn)(hkVec4*, void*, int, float);
-        ((Step1Fn)0x00bdf530)(&params);
-        ((Step2Fn)0x00be0640)(&posA, &params, outPtr, self->m_infos[i].m_springLength - len);
-
-        outPtr += 0x30;
+        hkPrepareQuery(localIn);
+        hk1dBilateralBuildJacobianWithCustomRhs(info, localIn, jacobians, m_infos[i].m_springLength - length);
+        jacobians++;
     }
 
-    typedef void (__cdecl *FinalizeFn)(int, float, float, float, int*, int, int, hkBuildIn*, void**);
-    ((FinalizeFn)0x00bde6a0)(numSprings, self->m_tau, self->m_damping, self->m_cfm, bodyOffsets.m_data, baseOffset, outPtr, in, out);
+    hkStiffSpringChainBuildJacobian(numConstraints, m_tau, m_damping, m_cfm, offsets.begin(), accumulators, jacobians, in, out);
 }
