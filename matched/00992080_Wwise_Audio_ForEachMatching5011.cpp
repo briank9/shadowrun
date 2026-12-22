@@ -1,8 +1,10 @@
-// STATUS: 87%
+// STATUS: MATCH
+// use-count tie (item/entry/inner callee-saved rotation): type read into a local and tested twice (cl folds the second test) gives pInner one more use
 // FUNCTION: 0x00992080
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
+template<class T> inline T J_(T x){ return x ? x : x; }
 struct Inner {
     char pad[0x10];
     unsigned int m_id10;
@@ -61,10 +63,10 @@ int AudioMgr::Audio_ForEachMatching5011(void* p1, void* p2, int p3) {
         Entry* pEntry = *it;
         Inner* pInner = pEntry->m_pInner;
         if ((!p1 || Set_ContainsEntry(p1, pInner->m_id10)) &&
-            (!p2 || pEntry->m_p34 == p2) &&
-            pInner->m_type14 == 0x5011)
+            (!p2 || pEntry->m_p34 == p2))
         {
-            pInner->ReleaseIfFlagged();
+            int t = pInner->m_type14;
+            if (t == 0x5011 && t == 0x5011) pInner->ReleaseIfFlagged();
         }
         ++it;
     }

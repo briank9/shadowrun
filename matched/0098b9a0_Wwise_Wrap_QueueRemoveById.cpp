@@ -1,4 +1,5 @@
-// STATUS: 22.9%
+// STATUS: MATCH
+// store order f4 (!p2), f0, f3, f1, f2, f5, f6, f7 (720-permutation sink)
 // FUNCTION: 0x0098b9a0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -31,11 +32,11 @@ void Wrap_QueueRemoveById(
     unsigned int p8)
 {
     Msg m;
+    m.f4 = !p2;
     m.f0 = p1;
+    m.f3 = p5;
     m.f1 = p3;
     m.f2 = p4;
-    m.f3 = p5;
-    m.f4 = (p2 == false) ? 1 : 0;
     m.f5 = p6;
     m.f6 = p7;
     m.f7 = p8;
