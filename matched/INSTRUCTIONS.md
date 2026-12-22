@@ -3057,3 +3057,13 @@ For the siblings (untested there) start from matched/006d1920_PixelStorm_TriTube
 - Extra `xor reg,reg` inside a loop that uses `1 << n` -> name mask and bit: `unsigned mask = ..., bit = 1u << n; if ((mask & bit) == 0)`. Whether a zero register appears depends on the number of zero uses in the WHOLE function: to diagnose, replace zeros by 77 one group at a time.
 - `mov [slot],reg; mov [slot+4],0` kept although the high half is never read -> an 8-byte union or __int64 time struct bound to a const reference. Time read back from its slot in later stages -> `value = ms` into an unsigned __int64.
 - Log blocks: `log->level >= log->cfg->Level()` with a by-value getter. Response messages derive from a plain base {type, sender, receipt} whose constructor takes `Sender* const&`.
+
+## LESSONS: PARTICLE UPDATE (Dec 22; 006b4740 61.2 -> 99.6%, PixelStorm per-frame particle update; only two 4-byte slots swapped)
+- One zero use too many (`xor edi,edi; cmp [m],edi` instead of `cmp [m],0`) and a pointer spilled too early -> `if (particles) { Particle* p = particles; ...`, not a local tested by the `if` (69.5 -> 98.3%).
+- `mov eax,[flags]; shr eax,1; test al,1` -> 1-bit bitfields read through `bool` getters.
+- A member cached in a slot across a call, ours only -> name the call result: `int r = Rand(); idx = r % (def->n - 1) * def->w;`.
+- `lea ecx,[edx+4*ecx]; mov ecx,[ecx]` -> `const unsigned& c = colors[i]; p->color = c;`.
+- `cvtsd2ss`/`sqrtsd` interleaved with the stores of a centre and radius -> `const float r = v.Length();` first, then both through one `Sphere` member `Set(pos, r)`.
+- `movss [m],x` before `mov [slot],n` for `n = int(m); m -= n` -> inline member returning the count. `mov [slot],esp` before `mov ecx,esp; push` for a by-value argument -> inline copy constructor that calls the external copy method.
+- Loop pointer base one float off (`p+0x44` against `p+0x40`) -> named reference `Particle& tail = p[1]` together with a pointer-walking Vec3 copy for that one copy.
+- OPEN: 006e0f20 and other emitters call 006b3c50 and 006b3bb0 too: carry over the `Particle` layout and the random-index form.

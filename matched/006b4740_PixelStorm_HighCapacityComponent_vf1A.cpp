@@ -1,10 +1,12 @@
-// STATUS: 61.2%
+// STATUS: 99.6%
+// Per-frame particle update. All instructions equal; only two 4-byte stack slots are swapped (the emitter pointer in
+// both loops and the particle prefetch limit pEnd). Notes: matched/scratch/hard_006b4740/notes.md
 #include <xmmintrin.h>
 #include <math.h>
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
 extern const float g_zero, g_one;
 struct Timer { char pad[0x30]; double now; };
-struct View { char pad[0x30]; float distance; };
+struct View { char pad[0x30]; float distance; float D() const { return distance; } };
 extern Timer* g_timer;
 extern View* g_view;
 int Rand_LaggedFibonacci(); // 006e6090
@@ -14,8 +16,11 @@ struct Vec3 {
     float x, y, z;
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    float Length() const { return sqrtf(x * x + y * y + z * z); }
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+    float& operator[](int i) { return (&x)[i]; } const float& operator[](int i) const { return (&x)[i]; } float At(int i) const { return (&x)[i]; }
+ void CopyFrom(const Vec3& o) { float* d = &x; const float* e = &o.x; *d++ = *e++; *d++ = *e++; *d = *e; }
 };
 struct Color {
     float r, g, b, a;
@@ -30,6 +35,7 @@ struct Color {
 struct __declspec(align(16)) Frame { Vec3 x, y, z, origin; };
 struct Parent { char pad[0x90]; Frame transform; };
 struct Bounds { Vec3 size, pos; float radius; Color color; Color extra; };
+struct Sphere { Vec3 c; float r; Sphere() {} Sphere(const Vec3& a, float b) : c(a), r(b) {} Sphere(const Sphere& o) : c(o.c), r(o.r) {} Sphere& operator=(const Sphere& o) { c = o.c; r = o.r; return *this; } void Set(const Vec3& a, float b) { c = a; r = b; } };
 struct Particle {
     Vec3 pos, previous;
     float birth, extra[3];
@@ -42,7 +48,7 @@ struct HighCapacityComponent;
 struct Ref {
     unsigned id;
     Ref(HighCapacityComponent*); // 006b4080
-    Ref(const Ref&); // 0049aff0
+    Ref& Assign(const Ref&); Ref(const Ref& o) { Assign(o); } // 0049aff0
     ~Ref(); // 0040155f
 };
 struct Handle { unsigned id; Handle(const Handle& h) : id(h.id) {} };
@@ -83,12 +89,13 @@ struct HighCapacityComponent {
     char p132[10];
     Parent* parent;
     char p140[16];
-    Vec3 pos;
-    float radius;
+    Sphere sphere;
     Color shade;
     Vec3 size;
     float p17c;
-    unsigned flags;
+    unsigned m_active : 1, m_repeat : 1;
+    bool IsActive() const { return m_active; }
+    bool IsRepeating() const { return m_repeat; }
     char p184[0x6c];
     double prev;
     float progress, rate, value;
@@ -101,6 +108,7 @@ struct HighCapacityComponent {
     Vec3 start;
     char p25c[8];
     unsigned* colors;
+    int TakeSpawns() { int n = int(spawnCount); spawnCount -= float(n); return n; }
     float scale;
     Def* def;
     Particle *particles, *unused, *next, *end, *last;
@@ -119,18 +127,17 @@ inline void Prefetch(char*& ahead, char* limit) {
 
 // FUNCTION: 006b4740
 char HighCapacityComponent::vf1A(Context* ctx) {
-    if (!(flags & 1)) return false;
+    if (!IsActive()) return false;
     Frame frame = parent->transform;
     Bounds bounds;
     bounds.pos = frame.origin;
     bounds.color = Color::Default();
     def->emitter.Get()->GetBounds(&bounds, def);
-    const float length = bounds.size.y * bounds.size.y + bounds.size.x * bounds.size.x + bounds.size.z * bounds.size.z;
+    const float r = bounds.size.Length();
     shade = bounds.color;
     size = bounds.size;
-    pos = bounds.pos;
-    radius = sqrtf(length);
-    if (!def->width || !def->resource) return (flags & 1) != 0;
+    sphere.Set(bounds.pos, r);
+    if (!def->width || !def->resource) return IsActive();
 
     memcpy_s(data, sizeof(data), ctx->data, sizeof(data));
     data[0] = progress;
@@ -141,7 +148,7 @@ char HighCapacityComponent::vf1A(Context* ctx) {
         elapsed = ctx->dt + elapsed;
         if (elapsed < delay) {
             active = 1;
-            return (flags & 1) != 0;
+            return IsActive();
         }
         started = true;
     }
@@ -159,30 +166,29 @@ char HighCapacityComponent::vf1A(Context* ctx) {
         tint.a = def->b.a * tint.a;
     }
     float mult = 1.0f;
-    if (def->distanceScale) mult = def->slope * g_view->distance + def->bias;
+    if (def->distanceScale) mult = def->slope * g_view->D() + def->bias;
     spawnCount = frequency * ctx->dt * mult + spawnCount;
     if (def->kind == 3 && spawnCount > 1.0f) spawnCount = 1.0f;
     if (progress >= 1.0f) spawnCount = 0.0f;
     float now = float(g_timer->now);
-    int amount = int(spawnCount);
-    spawnCount -= float(amount);
+    int amount = TakeSpawns();
     short has = 0;
     handle = ctx->handle;
     {
         Ref ref(this);
-        Particle* p = particles;
         lastIndex = 0;
-        if (p) {
+        if (particles) {
+            Particle* p = particles;
             State* s = states;
+            char* pEnd = (char*)(p + count);
             _mm_prefetch((char*)p, _MM_HINT_T0);
             _mm_prefetch((char*)s, _MM_HINT_T0);
             char* pNext = (char*)p + 128;
-            char* sNext = (char*)s + 128;
             char* sEnd = (char*)(s + count);
-            char* pEnd = (char*)(p + count);
+            char* sNext = (char*)s + 128;
             if (def->kind == 3) {
                 Vec3 previous(0, 0, 0);
-                for (int i = 0; i < count; i += 2, p += 2, s += 2) {
+                for (int i = 0; i < count; p += 2, s += 2, i += 2) {
                     Prefetch(pNext, pEnd);
                     Prefetch(sNext, sEnd);
                     float delta = now - p->birth;
@@ -195,7 +201,8 @@ char HighCapacityComponent::vf1A(Context* ctx) {
                         Emitter* e = def->emitter.Get();
                         if (amount && (p == next || last == next)) {
                             e->Spawn(&frame, now, def, p, s, handle, ref);
-                            s->index = Rand_LaggedFibonacci() % (def->variants - 1) * def->width;
+                            int r = Rand_LaggedFibonacci();
+                            s->index = r % (def->variants - 1) * def->width;
                             p->random = RandScaled();
                             --amount;
                             if (!gotFirst) {
@@ -205,19 +212,20 @@ char HighCapacityComponent::vf1A(Context* ctx) {
                             if (i == count - 2) {
                                 *particles = *p;
                                 next = particles + 2;
-                            } else next = p + 2;
+                            } else next = p;
                         }
                     } else {
                         if (s->index > (def->variants - 1) * def->width) s->index = 0;
                         has = 1;
-                        p->color = colors[s->index + int(scale * age)];
+                        const unsigned& c = colors[s->index + int(scale * age)]; p->color = c;
                         lastIndex = i - 2;
                         s->alive = true;
                         last = p;
                     }
                     p->previous = previous;
-                    p[1].previous = previous;
-                    p[1].color = p->color;
+                    Particle& tail = p[1];
+                    tail.previous.CopyFrom(previous);
+                    tail.color = p->color;
                     previous = p->pos;
                 }
             } else {
@@ -230,14 +238,15 @@ char HighCapacityComponent::vf1A(Context* ctx) {
                         Emitter* e = def->emitter.Get();
                         if (amount) {
                             e->Spawn(&frame, now, def, p, s, handle, ref);
-                            s->index = Rand_LaggedFibonacci() % (def->variants - 1) * def->width;
+                            int r = Rand_LaggedFibonacci();
+                            s->index = r % (def->variants - 1) * def->width;
                             p->random = RandScaled();
                             --amount;
                         }
                     } else {
                         if (s->index > (def->variants - 1) * def->width) s->index = 0;
                         has = 1;
-                        p->color = colors[s->index + int(scale * age)];
+                        const unsigned& c = colors[s->index + int(scale * age)]; p->color = c;
                     }
                 }
             }
@@ -247,8 +256,8 @@ char HighCapacityComponent::vf1A(Context* ctx) {
     progress = rate * ctx->dt + progress;
     if (progress >= 1.0f) {
         progress = 1.0f;
-        if ((flags >> 1) & 1) Restart(ctx);
+        if (IsRepeating()) Restart(ctx);
         else if (Done()) Stop();
     }
-    return (flags & 1) != 0;
+    return IsActive();
 }
