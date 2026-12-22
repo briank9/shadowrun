@@ -2936,3 +2936,10 @@ More on visible bodies and symbol counts, from 00968600 (68.0 -> 93.4%, uses the
 - `mulsd`/`cvtps2pd` roles swapped across a whole 3x4 product, slots and length right -> wrong number of symbols (inlined `this` and parameters count too). Add 0..25 dummy floats to find the counts that work, then replace the dummies with natural one-line accessors (GetWeight(), IsActive()...): 91 -> 10 wrong rows.
 - Column-by-column 3x4 product -> `Vec3 rows[4]` with nested `operator[]` responds best to that count.
 - OPEN: second product needs const-ref columns, which breaks the first; search both together.
+
+## LESSONS: SWITCH LAYOUT AND SLOTS (Dec 22; 0090c9c0 79.9 -> 100%, HUD reticle)
+- Case bodies in source order, later cases `jne` into the first case's body -> no `goto`: the arms only set fields, one shared last statement follows the if/else. cl copies that tail and merges it late.
+- `outer - angle` and a partial sum spilled as qwords before a call, `fld [eax]` for its argument only afterwards -> by-value inline `InvLerp(a, b, v)` with `(float)tan((double)x)` nested in its argument; `tanf(x)` there copies the argument early.
+- `and esp,-0x10` with color locals on 16-byte slots -> align the TYPE, not the variable.
+- Loop temp in the wrong slot, shifting an unrelated local too -> reuse an earlier dead variable of the same meaning. Local too low in the frame -> declare it at function scope (51 -> 97.3%).
+- Only a few swapped `addsd` operands left -> try about 25 neutral edits elsewhere, each adding or removing one named reference or inline call (3 of 25 gave 100%).

@@ -1,4 +1,4 @@
-// STATUS: 79.9% real size 3748 including both jump tables (TSV 3122), tangent spills and label switch layout differ
+// STATUS: MATCH, real size 3748 including both jump tables (TSV 3122)
 // Reticle layout, queued arcs and target label. Two switch tables end at 0090d863.
 #include <math.h>
 
@@ -10,7 +10,7 @@ struct Vec2 {
     Vec2(const Vec2& v) : x(v.x),y(v.y) {}
 };
 extern Vec2 g_unit;
-struct Color {
+struct __declspec(align(16)) Color {
     float r,g,b,a;
     Color() {}
     Color(const Color& v) : r(v.r),g(v.g),b(v.b),a(v.a) {}
@@ -107,6 +107,8 @@ float Math_Lerp(float,float,float);
 inline const float& High(const Vec2& v) { return v.x < v.y ? v.y : v.x; }
 inline const float& Low(const Vec2& v) { return v.x < v.y ? v.x : v.y; }
 inline float Blend(float a,float b,float t) { return (1.0f-t)*a + t*b; }
+inline Vec2 operator+(const Vec2& a,const Vec2& b) { return Vec2(a.x+b.x,a.y+b.y); }
+inline float InvLerp(float a,float b,float v) { return (v-a)/(b-a); }
 
 namespace sr {
 struct HUDElement {
@@ -155,7 +157,8 @@ void HUDReticle::vf0F()
     if (!item || player->Hidden()) return;
 
     Vec2 size(g_unit);
-    __declspec(align(8)) Style* style = item->style.Get();
+    Vec2 center;
+    Style* style = item->style.Get();
     Status* status = owner->status.Get();
     Source* source = owner->source.Resolve();
     Queue* queue = g_queue;
@@ -163,7 +166,7 @@ void HUDReticle::vf0F()
     float angle = style->angle;
     bool dot = source->ShowDot();
     Timer* timer = player->FindTimer(16);
-    __declspec(align(16)) Color color;
+    Color color;
     if (item->Timed() && item->Type() < 5) {
         Actor* target = item->Target();
         if (timer && timer->active && g_ui)
@@ -205,9 +208,7 @@ draw:
         game->Layout(anchor,0,0,pos);
         sprite->Draw(pos,size,color,0,0,game,-1.0f);
     } else {
-        struct __declspec(align(8)) ArcParams { Vec2 center; Color tint; } params;
-        Color& tint = params.tint;
-        tint = color;
+        Color tint(color);
         if (style->alpha) {
             float v = item->Value();
             if (v < 0.0f) v = 0.0f;
@@ -218,10 +219,9 @@ draw:
         }
         Pair dimensions = game->size;
         Pair origin = game->origin;
-        Vec2& center = params.center;
         center.x = dimensions.x*0.5f + origin.x - 0.5f;
         center.y = dimensions.y*0.5f + origin.y - 0.5f;
-        float radius = tanf(angle) * 0.57537836f * dimensions.x;
+        float radius = (float)tan((double)angle) * 0.57537836f * dimensions.x;
         Arc* arc = queue->New();
         float w = width;
         if (wide && width*2.0 + radius > 0.1) w *= 2.0;
@@ -239,23 +239,21 @@ draw:
             queue->Push(arc);
         }
         Vec2 x(0,0),y(0,0);
-        Vec2 ranges[2] = { Vec2(0,0), Vec2(0,0) };
+        Vec2 rx(0,0),ry(0,0);
         item->GetSpread(x,y);
-        item->GetRanges(ranges[0],ranges[1]);
+        item->GetRanges(rx,ry);
         float outer = (style->weightX*High(x) + style->weightY*High(y))*0.5f;
         if (outer > angle) {
-            double hiX = tanf(High(ranges[0]));
-            float loX = tanf(Low(ranges[0]));
-            float hiY = tanf(High(ranges[1]));
-            float loY = tanf(Low(ranges[1]));
-            float extent = (hiX - loX + hiY - loY) * 0.25f;
-            float fraction = Math_Lerp(0.25f,0.0625f,(outer-angle)/(extent-angle));
+            float hiX = tanf(High(rx));
+            float loX = tanf(Low(rx));
+            float hiY = tanf(High(ry));
+            float fraction = Math_Lerp(0.25f,0.0625f,InvLerp(angle,(hiX - loX + hiY - (float)tan((double)Low(ry)))*0.25f,outer));
             if (fraction > 0.0f) {
-                float r = tanf(outer) * 0.57537836f * dimensions.x;
+                radius = tanf(outer) * 0.57537836f * dimensions.x;
                 for (int i = 0; i < 4; ++i) {
                     float start = float(i)*0.25f + 0.125f - fraction*0.5f;
                     arc = queue->New();
-                    arc->Init(center,start,start+fraction,r,outerWidth+r,color,material,game);
+                    arc->Init(center,start,start+fraction,radius,outerWidth+radius,color,material,game);
                     queue->Push(arc);
                 }
             }
@@ -273,13 +271,12 @@ draw:
         switch (state) {
         case 0:
             state = 1;
-resetDelay:
             remaining = delay;
             label = current;
             break;
         case 1:
-            if (Differs(current,g_empty)) goto resetDelay;
-            state = 0;
+            if (!Differs(current,g_empty)) state = 0;
+            else remaining = delay;
             label = current;
             break;
         case 2:
@@ -289,11 +286,8 @@ resetDelay:
             break;
         case 4:
             if (remaining == 0.0f) {
-                if (Differs(current,g_empty)) {
-                    state = 1;
-                    goto resetDelay;
-                }
-                state = 0;
+                if (!Differs(current,g_empty)) state = 0;
+                else { state = 1; remaining = delay; }
                 label = current;
             }
             break;
@@ -324,8 +318,9 @@ resetDelay:
     if (opacity != 0.0f) {
         Vec2 pos;
         ComputeLayout(pos);
-        Vec2 shifted(offset.x+pos.x,offset.y+pos.y);
-        color = game->GetColor(font);
+        Vec2 shifted = offset + pos;
+        const Color& c = game->GetColor(font);
+        color = c;
         color.a *= opacity;
         game->DrawLabel(6,shifted,label,color,2,1.0f);
     }
