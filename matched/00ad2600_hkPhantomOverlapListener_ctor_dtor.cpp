@@ -1,4 +1,4 @@
-// STATUS: 97.3%
+// STATUS: MATCH
 // COMPILER: SP1
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 #include <new>
@@ -76,85 +76,71 @@ hkBroadPhaseBorder::hkBroadPhaseBorder(hkWorld* world, int type)
     }
     world->addWorldDeletionListener(static_cast<hkWorldDeletionListener*>(this));
 
-    struct __declspec(align(16)) LocalPair {
-        hkAabb extents;
-        hkAabb box;
-    } lp;
+    hkVector4 mn = m_world->m_broadPhaseExtents.m_min;
+    hkVector4 mx = m_world->m_broadPhaseExtents.m_max;
+    hkAabb box;
 
-    volatile unsigned int* d = (volatile unsigned int*)&lp.extents;
-    hkWorld* w = m_world;
-    unsigned int a = *(const unsigned int*)&w->m_broadPhaseExtents.m_min.x;
-    unsigned int b = *(const unsigned int*)&w->m_broadPhaseExtents.m_min.y;
-    d[0] = a; a = *(const unsigned int*)&w->m_broadPhaseExtents.m_min.z;
-    d[1] = b; b = *(const unsigned int*)&w->m_broadPhaseExtents.m_min.w;
-    d[2] = a; a = *(const unsigned int*)&w->m_broadPhaseExtents.m_max.x;
-    d[3] = b; b = *(const unsigned int*)&w->m_broadPhaseExtents.m_max.y;
-    d[5] = b; b = *(const unsigned int*)&w->m_broadPhaseExtents.m_max.w;
-    d[4] = a; a = *(const unsigned int*)&w->m_broadPhaseExtents.m_max.z;
-    d[6] = a;
-    d[7] = b;
-
-    lp.box.setMinMax(lp.extents.m_max.x, lp.extents.m_min.y, lp.extents.m_min.z, lp.extents.m_max.x, lp.extents.m_max.y, lp.extents.m_max.z);
+    box.setMinMax(mx.x, mn.y, mn.z, mx.x, mx.y, mx.z);
     {
         hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsMem);
         hkAabbPhantom* ph = (hkAabbPhantom*)mem->allocChunk(0xa0, 0x2f);
         ph->m_memSizeAndFlags = 0xa0;
-        hkAabbPhantom* obj = new (ph) hkAabbPhantom(lp.box, 0);
+        hkAabbPhantom* obj = new (ph) hkAabbPhantom(box, 0);
         obj->m_type = 3;
         obj->addPhantomOverlapListener(static_cast<hkPhantomOverlapListener*>(this));
         m_phantoms[0] = obj;
         world->addPhantom(obj);
     }
-    lp.box.setMinMax(lp.extents.m_min.x, lp.extents.m_min.y, lp.extents.m_min.z, lp.extents.m_min.x, lp.extents.m_max.y, lp.extents.m_max.z);
+    box.setMinMax(mn.x, mn.y, mn.z, mn.x, mx.y, mx.z);
     {
         hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsMem);
         hkAabbPhantom* ph = (hkAabbPhantom*)mem->allocChunk(0xa0, 0x2f);
         ph->m_memSizeAndFlags = 0xa0;
-        hkAabbPhantom* obj = new (ph) hkAabbPhantom(lp.box, 0);
+        hkAabbPhantom* obj = new (ph) hkAabbPhantom(box, 0);
         obj->m_type = 3;
         obj->addPhantomOverlapListener(static_cast<hkPhantomOverlapListener*>(this));
         m_phantoms[1] = obj;
         world->addPhantom(obj);
     }
-    lp.box.setMinMax(lp.extents.m_min.x, lp.extents.m_max.y, lp.extents.m_min.z, lp.extents.m_max.x, lp.extents.m_max.y, lp.extents.m_max.z);
+    box.setMinMax(mn.x, mx.y, mn.z, mx.x, mx.y, mx.z);
     {
         hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsMem);
         hkAabbPhantom* ph = (hkAabbPhantom*)mem->allocChunk(0xa0, 0x2f);
         ph->m_memSizeAndFlags = 0xa0;
-        hkAabbPhantom* obj = new (ph) hkAabbPhantom(lp.box, 0);
+        hkAabbPhantom* obj = new (ph) hkAabbPhantom(box, 0);
         obj->m_type = 3;
         obj->addPhantomOverlapListener(static_cast<hkPhantomOverlapListener*>(this));
         m_phantoms[2] = obj;
         world->addPhantom(obj);
     }
-    lp.box.setMinMax(lp.extents.m_min.x, lp.extents.m_min.y, lp.extents.m_min.z, lp.extents.m_max.x, lp.extents.m_min.y, lp.extents.m_max.z);
+    box.setMinMax(mn.x, mn.y, mn.z, mx.x, mn.y, mx.z);
     {
         hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsMem);
         hkAabbPhantom* ph = (hkAabbPhantom*)mem->allocChunk(0xa0, 0x2f);
         ph->m_memSizeAndFlags = 0xa0;
-        hkAabbPhantom* obj = new (ph) hkAabbPhantom(lp.box, 0);
+        hkAabbPhantom* obj = new (ph) hkAabbPhantom(box, 0);
         obj->m_type = 3;
         obj->addPhantomOverlapListener(static_cast<hkPhantomOverlapListener*>(this));
         m_phantoms[3] = obj;
         world->addPhantom(obj);
     }
-    lp.box.setMinMax(lp.extents.m_min.x, lp.extents.m_min.y, lp.extents.m_max.z, lp.extents.m_max.x, lp.extents.m_max.y, lp.extents.m_max.z);
+    box.setMinMax(mn.x, mn.y, mx.z, mx.x, mx.y, mx.z);
     {
         hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsMem);
         hkAabbPhantom* ph = (hkAabbPhantom*)mem->allocChunk(0xa0, 0x2f);
         ph->m_memSizeAndFlags = 0xa0;
-        hkAabbPhantom* obj = new (ph) hkAabbPhantom(lp.box, 0);
+        hkAabbPhantom* obj = new (ph) hkAabbPhantom(box, 0);
         obj->m_type = 3;
         obj->addPhantomOverlapListener(static_cast<hkPhantomOverlapListener*>(this));
         m_phantoms[4] = obj;
         world->addPhantom(obj);
     }
-    lp.box.setMinMax(lp.extents.m_min.x, lp.extents.m_min.y, lp.extents.m_min.z, lp.extents.m_max.x, lp.extents.m_max.y, lp.extents.m_min.z);
+    box.setMinMax(mn.x, mn.y, mn.z, mx.x, mx.y, mn.z);
     {
         hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsMem);
         hkAabbPhantom* ph = (hkAabbPhantom*)mem->allocChunk(0xa0, 0x2f);
         ph->m_memSizeAndFlags = 0xa0;
-        hkAabbPhantom* obj = new (ph) hkAabbPhantom(lp.box, 0);
+        hkAabbPhantom* obj = new (ph) hkAabbPhantom(box, 0);
         obj->m_type = 3;
         obj->addPhantomOverlapListener(static_cast<hkPhantomOverlapListener*>(this));
         m_phantoms[5] = obj;

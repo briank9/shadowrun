@@ -1,9 +1,9 @@
-// STATUS: 49.7%
+// STATUS: MATCH
 struct Vec3 {
     float x, y, z;
     Vec3() {}
     __forceinline Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-    __forceinline Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
+    __forceinline Vec3 operator-(const Vec3& o) const { float a = x - o.x; float b = y - o.y; float c = z - o.z; return Vec3(a, b, c); }
     __forceinline float LengthSq() const { return y * y + x * x + z * z; }
 };
 struct Sub { char pad_0[0x24]; Vec3 pos; };   // 0x30
@@ -60,11 +60,11 @@ struct Seeker {
     char pad_4[0x22c - 4];
     Entity** listBegin;   // +0x22c
     Entity** listEnd;     // +0x230
-    char CountNearbyWithin(Entity* except, float radius, int needed);
+    int CountNearbyWithin(Entity* except, float radius, int needed);
 };
 
 // FUNCTION: 005c05c0
-char Seeker::CountNearbyWithin(Entity* except, float radius, int needed) {
+int Seeker::CountNearbyWithin(Entity* except, float radius, int needed) {
     int count = 0;
     for (Entity** it = listBegin; it != listEnd; ++it) {
         if (count >= needed) break;

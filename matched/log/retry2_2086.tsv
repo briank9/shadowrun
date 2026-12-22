@@ -1,0 +1,2 @@
+00a6c340	100.0	1500	22	/O2 /Gy	improved from 18.4%: MATCH; real memberwise operator=, set() args as he(i) * p with double p = 1.0 (gives the per-arg float rounding), negation (he(i) * p) * -1.0
+00ab6400	99.3	2400	18	/O2 /Gy	improved from 98.5%: normalize3 = mul4(lengthInverse3()) with if/else inverse + loop mul4 fixes the cross term; normalize z fld order left (mixed mul4 leaf forms fix z but always flip one cross product, ~1500 sink variants)

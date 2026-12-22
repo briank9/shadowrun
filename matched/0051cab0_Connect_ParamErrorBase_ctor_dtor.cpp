@@ -1,4 +1,4 @@
-// STATUS: 89.4% real VS2005 std::list push_back; this in esi/zero in edi (orig ebp/esi) and the list address (this+0x30) is computed after the null test, not before. Hoisting it (IList* l = &list) gives the right placement but either wrong scratch regs (hand list, 85.6%) or a different loop allocation (STL)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Connect::ParamErrorBase::ctor_dtor (0x51cab0): for each non-null 64-bit id in the owner's id vector, loads the
 // object with an ErrorLog local and appends its +4 value to the owner's list.
@@ -50,6 +50,7 @@ struct ErrorLog {
   int count;
   char buf[0x6608];
   ErrorLog() : count(0) { Reset(); }
+  ErrorLog(unsigned z) : count(z) { Reset(); }
   virtual ~ErrorLog() {}
   void Reset();                                           // 0x48e5b0
 };
@@ -69,6 +70,7 @@ Loaded* Serial_CreateObjectFromClass(IoResource* r, ErrorLog* log, int b, ClassI
 
 typedef std::list<int, GameAlloc<int> > IList;
 
+template<class T> inline T Tn(T x){ return x ? x : x; }
 namespace Connect {
 struct ParamErrorBase {
   char pad_0[0x24];
@@ -83,10 +85,11 @@ struct ParamErrorBase {
 void ParamErrorBase::ctor_dtor() {
   for (unsigned __int64* it = idsBegin; it != idsEnd; ++it) {
     if (*it != g_nullId) {
-      ErrorLog log;
+      unsigned z = (unsigned)it & (unsigned)-(int)(it == 0);   // zero the compiler folds only after its constant CSE: keeps the zero register inside the loop
+      ErrorLog log(z);
       IoResource res(it, 1, 1);
       Loaded* obj = Serial_CreateObjectFromClass(&res, &log, 4, g_classInfo);
-      list.push_back(obj ? obj->f4 : 0);
+      IList* pl = &list; pl->push_back(obj ? obj->f4 : z);
     }
   }
 }

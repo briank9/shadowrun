@@ -1,6 +1,7 @@
-// STATUS: MATCH (no-code self-assigns edge.v[0] before / edge.v[1] after normalize4 fix the x87 load orders)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <math.h>
+inline float sqrtInverse_(float r) { return 1.0f / (float)sqrt(r); }
 
 struct __declspec(align(16)) hkVector4 {
   float v[4];
@@ -18,13 +19,8 @@ struct __declspec(align(16)) hkVector4 {
   float dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
   float lengthSquared4() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + v[3] * v[3]; }
   void mul4(float r) { v[0] *= r; v[1] *= r; v[2] *= r; v[3] *= r; }
-  __forceinline void normalize4() {
-    float lsq = lengthSquared4();
-    float inv;
-    if (lsq != 0.0f) inv = 1.0f / (float)sqrt(lsq);
-    else inv = 0.0f;
-    mul4(inv);
-  }
+  __forceinline float lengthInverse4() const { float l2 = lengthSquared4(); return l2 ? sqrtInverse_(l2) : 0; }
+  __forceinline void normalize4() { mul4(lengthInverse4()); }
 };
 
 void Vec3_CrossNormalized(const hkVector4& a, const hkVector4& b, const hkVector4& c, hkVector4& out);
@@ -41,9 +37,7 @@ float Vec_NormalizeHelper(const hkVector4* vertices, float& sinOut, float& cosOu
   Vec3_CrossNormalized(vertices[1], vertices[0], vertices[3], normal1);
   hkVector4 edge;
   edge.setSub4(vertices[1], vertices[0]);
-  edge.v[0] = edge.v[0];
   edge.normalize4();
-  edge.v[1] = edge.v[1];
   hkVector4 orth;
   orth.setCross(edge, normal0);
   sinOut = normal1.dot3(orth);

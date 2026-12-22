@@ -1,4 +1,4 @@
-// STATUS: 81.8% only diff: original caches tmp.end() in ebx for the push_back loop (ours reloads [esp+0x1c]; caching it in source adds mov ebx,eax)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -61,6 +61,8 @@ struct Container {
   void Rebuild(Src* src);
 };
 
+template<class T> inline T J_(T x) { return x ? x : x; }
+struct LNode { LNode* next; LNode* prev; Item* val; };
 // FUNCTION: 00604010
 void Container::Rebuild(Src* src)
 {
@@ -72,8 +74,8 @@ void Container::Rebuild(Src* src)
     ItemList tmp;
     for (Src* s = src; s; s = s->next)
       tmp.push_front((Item*)s->item);
-    for (ItemList::const_iterator it = tmp.begin(); it != tmp.end(); ++it)
-      m_vec.push_back(*it);
+    LNode* h = J_((LNode*)tmp.end()._Mynode());
+    for (LNode* n = h->next; n != h; n = n->next) m_vec.push_back(n->val);
     ((IntVec*)&m_vec)->push_back(*(int*)&m_c);
   }
   Changed();

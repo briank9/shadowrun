@@ -1,55 +1,43 @@
-// STATUS: 18.4%
-// FUNCTION: 00a6c340
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy
-
+// STATUS: MATCH
+// hkBoxShape vertex/sphere list: 8 corners of halfExtents (w = radius). The doubled 'p = 1.0' factor reproduces the
+// float rounding (fst/fld [esp+0xc]) of every set() argument; negation is (x * p) * -1.0.
+// FLAGS: /O2 /Gy
+typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
-    float x, y, z, w;
-
-    void set(float _x, float _y, float _z, float _w) {
-        x = _x; y = _y; z = _z; w = _w;
-    }
+    hkReal x, y, z, w;
+    hkReal& operator()(int i) { return (&x)[i]; }
+    const hkReal& operator()(int i) const { return (&x)[i]; }
+    void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
 };
 
 class hkBoxShape {
 public:
     char pad_00[0x10];
-    float m_radius;          // +0x10
+    hkReal m_radius;          // +0x10
     char pad_14[0x0c];
     hkVector4 m_halfExtents; // +0x20
-
-    void getVertices(hkVector4* out) const;
+    const hkVector4* getVertices(hkVector4* out) const;
 };
 
-static inline void storeVec(hkVector4& dst, const hkVector4& src) {
-    dst.x = src.x;
-    dst.y = src.y;
-    dst.z = src.z;
-    dst.w = src.w;
-}
-
-void hkBoxShape::getVertices(hkVector4* out) const {
-    float r = m_radius;
+// FUNCTION: 00a6c340
+const hkVector4* hkBoxShape::getVertices(hkVector4* out) const {
     hkVector4 he = m_halfExtents;
-    he.w = r;
-
+    he(3) = m_radius;
+    double p = 1.0;
     hkVector4 v0, v1;
-    v0.set(he.x, he.y, he.z, he.w);
-    v1.set((float)(he.x * -1.0), he.y, he.z, he.w);
-    storeVec(out[0], v0);
-    storeVec(out[1], v1);
+    v0.set(he(0) * p, he(1) * p, he(2) * p, he(3) * p);
+    v1.set((he(0) * p) * -1.0, he(1) * p, he(2) * p, he(3) * p);
+    out[0] = v0; out[1] = v1;
+    v0.set(he(0) * p, (he(1) * p) * -1.0, he(2) * p, he(3) * p);
+    v1.set((he(0) * p) * -1.0, (he(1) * p) * -1.0, he(2) * p, he(3) * p);
+    out[2] = v0; out[3] = v1;
+    v0.set(he(0) * p, he(1) * p, (he(2) * p) * -1.0, he(3) * p);
+    v1.set((he(0) * p) * -1.0, he(1) * p, (he(2) * p) * -1.0, he(3) * p);
+    out[4] = v0; out[5] = v1;
+    v0.set(he(0) * p, (he(1) * p) * -1.0, (he(2) * p) * -1.0, he(3) * p);
+    v1.set((he(0) * p) * -1.0, (he(1) * p) * -1.0, (he(2) * p) * -1.0, he(3) * p);
+    out[6] = v0; out[7] = v1;
 
-    v0.set(he.x, (float)(he.y * -1.0), he.z, he.w);
-    v1.set((float)(he.x * -1.0), (float)(he.y * -1.0), he.z, he.w);
-    storeVec(out[2], v0);
-    storeVec(out[3], v1);
-
-    v0.set(he.x, he.y, (float)(he.z * -1.0), he.w);
-    v1.set((float)(he.x * -1.0), he.y, (float)(he.z * -1.0), he.w);
-    storeVec(out[4], v0);
-    storeVec(out[5], v1);
-
-    v0.set(he.x, (float)(he.y * -1.0), (float)(he.z * -1.0), he.w);
-    v1.set((float)(he.x * -1.0), (float)(he.y * -1.0), (float)(he.z * -1.0), he.w);
-    storeVec(out[6], v0);
-    storeVec(out[7], v1);
+    return out;
 }

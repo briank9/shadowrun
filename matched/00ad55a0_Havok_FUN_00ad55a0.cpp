@@ -1,12 +1,16 @@
-// STATUS: 97.1% only x87 operand form in mul4 differs (fld [z]; fmul st,st1 vs fld st0; fmul [z]) for 3 components; mul4 shapes/hkSimdReal/RTM sinks (160 variants) all identical
+// STATUS: MATCH
+// NOTE: per-site mul4 copies with pointer-join/Pad leaf forms, J_(&v)->lengthSquared3() on both vectors and two dummy refs fix the x87 fld st0/fmul [m] operand form (staged sinks).
 // FLAGS: /O2 /Gy
 // hkSweptTransformUtil::_clipVelocities (Havok 4.5; hkSweptTransformUtil.inl)
 #include <math.h>
 typedef float hkReal;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+template<class T> __forceinline T Pad(T x) { return x; }
 struct hkVector4 {
     hkReal x, y, z, w;
     __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
-    __forceinline void mul4(hkReal f) { x *= f; y *= f; z *= f; w *= f; }
+    __forceinline void mul4(hkReal f) { x = Pad(x) * f; y *= f; J_(&z)[0] *= f; w *= f; }
+    __forceinline void mul4b(hkReal f) { x = Pad(x) * f; J_(this)->y *= f; (&x)[2] *= f; J_(&w)[0] *= f; }
     __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
 };
 struct hkTransform {
@@ -32,14 +36,14 @@ struct hkSweptTransformUtil {
 // FUNCTION: 00ad55a0
 void __cdecl hkSweptTransformUtil::_clipVelocities(const hkMotionState& motionState, hkVector4& linearVelocity, hkVector4& angularVelocity)
 {
-    hkReal linVelSq = linearVelocity.lengthSquared3();
-    hkReal angVelSq = angularVelocity.lengthSquared3();
+    hkReal linVelSq = J_(&linearVelocity)->lengthSquared3();
+    hkReal angVelSq = J_(&angularVelocity)->lengthSquared3();
     const hkReal maxLinear = motionState.m_maxLinearVelocity * motionState.m_maxLinearVelocity;
     const hkReal maxAngular = motionState.m_maxAngularVelocity * motionState.m_maxAngularVelocity;
     if ((linVelSq > maxLinear) || (linVelSq != linVelSq))
     {
         hkReal f = motionState.m_maxLinearVelocity * hkMath::sqrtInverse(linVelSq);
-        linearVelocity.mul4(f);
+        linearVelocity.mul4(f); 
         if (linVelSq != linVelSq)
         {
             linearVelocity = hkTransform::getIdentity().getColumn(0);
@@ -47,8 +51,8 @@ void __cdecl hkSweptTransformUtil::_clipVelocities(const hkMotionState& motionSt
     }
     if ((angVelSq > maxAngular) || (angVelSq != angVelSq))
     {
-        hkReal f = motionState.m_maxAngularVelocity * hkMath::sqrtInverse(angVelSq);
-        angularVelocity.mul4(f);
+         const hkReal& d7_0 = angularVelocity.y; const hkReal& d7_1 = angularVelocity.y; hkReal f = motionState.m_maxAngularVelocity * hkMath::sqrtInverse(angVelSq);
+        angularVelocity.mul4b(f); 
         if (angVelSq != angVelSq)
         {
             angularVelocity = hkTransform::getIdentity().getColumn(0);

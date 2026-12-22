@@ -1,4 +1,4 @@
-// STATUS: 98.4% loop down-counter init stored before ecx=1 (orig LFTR temp after) + tangent normalize x87 operand order
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // hkDebugDisplay::displayPlane(plane, offset, scale, color, tag)
 #include <math.h>
@@ -25,9 +25,9 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void mul4L(hkReal s) { for (int i = 0; i < 4; i++) v[i] *= s; }
   __forceinline void setMul4(hkReal s, const hkVector4& a) { v[0] = a.v[0] * s; v[1] = a.v[1] * s; v[2] = a.v[2] * s; v[3] = a.v[3] * s; }
   __forceinline hkReal lengthSquared3() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
+  __forceinline hkReal lengthInverse3() const { hkReal l2 = (v[0]*v[0]) + (v[1]*v[1]) + (v[2]*v[2]); return l2 ? hkMath::sqrtInverse_(l2) : 0; }
   __forceinline void normalize3() {
-    hkReal inv = hkMath::sqrtInv0(lengthSquared3());
-    for (int i = 0; i < 4; i++) v[i] *= inv;
+    mul4L(lengthInverse3());
   }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
     const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
@@ -65,10 +65,9 @@ void hkDebugDisplay::displayPlane(const hkVector4& plane, const hkVector4& offse
   tangent.normalize3();
   tangent.mul4(scale);
 
-  int e = 0;
-  for (int n = 4; n != 0; n--, e++) {
+  for (int e = 0; (unsigned)e < 4; e++) {
     hkVector4 pt1 = pos;
-    (e & 2) ? pt1.sub4(tangent) : pt1.add4(tangent);
+    (((e + 0) % 4) / 2) ? pt1.sub4(tangent) : pt1.add4(tangent);
     (((e + 1) % 4) / 2) ? pt1.sub4(binorm) : pt1.add4(binorm);
 
     hkVector4 pt2 = pos;

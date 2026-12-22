@@ -1,0 +1,1 @@
+00ad2600	100.0	2400	40	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	improved from 97.3%: MATCH; extents copied into two plain hkVector4 locals (mn = m_min; mx = m_max;) + separate hkAabb box, no LocalPair struct, no volatile hand copy
