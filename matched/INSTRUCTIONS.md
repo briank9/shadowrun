@@ -3207,3 +3207,11 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
   - Cookie code in Havok buffer functions -> add `/GS-` (00b47970, 00b511d0). Two jump-table entries for one address -> case labels with an empty statement before `default:` (00b511d0).
   - `neg al; sbb eax,eax; neg eax; setne bl` -> `int hit = f() ? 1 : 0; return hit != 0;` (008e8270). `test; jne; xor eax,eax; jmp` -> `!d ? 0 : d->count` (00b971db). `div edi; mov edx,edi; cmp edx,ecx` -> block size through `const int&` (00a40ba0).
   - Uninitialized stack dwords copied around a loop compare -> real iterator whose `End()` sets only the item pointer (0098e540). Missing EH state before a list destructor's `clear` -> `clear() throw()` (008f5450).
+
+## LESSONS: SYMBOL COUNTS IN BIG FUNCTIONS (Dec 22; 0047cea0 97.5 -> 100%, 8,368 bytes)
+- One leaf of a product loaded in the wrong order against all leaves of the other operand -> its field symbol falls on the wrong side of a 32-symbol block border. Change the total count, also with code AFTER the spot. Two summed products swapped (`a*b + c*d`) with the roles right -> symbol count mod 32.
+- What counts: used or self-assigned locals, by-value parameters and temporaries, once per inline expansion. A bare `float x;` does NOT count, so tests with bare declarations prove nothing. A function-level local counts the same wherever it stands.
+- Shift by many: by-value parameters -> `const T&` (fewer), or used locals inside a helper called often (more).
+- Order of work: leaf order first, then reach 100% with dummies as a diagnosis, then swap each dummy for a used local (one replaces about one). Fast scorer: sy.py in matched/scratch/hard_symbols/.
+- The result is proven in bytes, not in wording: 0047cea0 still has a dead `w = 1.0f` in `Load()` and locals chosen by search (stated in its header).
+- OPEN: 004c4340 99.5%, 12 instructions; its first product does react to symbols. The T/V loops still need `J_`: find their natural form first.

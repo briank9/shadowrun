@@ -1,7 +1,7 @@
-// STATUS: 97.5% 8 of 1603 instructions left: qa.w against ia.x/y/z/w load order in the first quaternion product
+// STATUS: MATCH (100%). Operand order here depends on the symbol count (mod 32), so the many small locals in the helpers matter.
+// Load() writes w twice on purpose: qa.w must be the first quaternion field the compiler sees; the original form is not known.
 #include <xmmintrin.h>
 
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern const float g_zero, g_one, g_epsilon;
 
 namespace FasaAnim {
@@ -10,9 +10,10 @@ struct __declspec(align(16)) Quat {
     Quat() {}
     Quat(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
     Quat(const Quat& v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
-    Quat& operator=(const Quat& v) {
-        x = v.x; y = v.y; z = v.z; w = v.w;
-        return *this;
+    void Load(const Quat& v) { w = 1.0f; x = v.x; y = v.y; z = v.z; w = v.w; }
+    Quat& operator=(const Quat& v) { Quat& q = *this;
+        q.x = v.x; q.y = v.y; q.z = v.z; q.w = v.w;
+        return q;
     }
     __forceinline Quat& Inverse(const Quat& q) {
         Quat& r = *this;
@@ -24,22 +25,23 @@ struct __declspec(align(16)) Quat {
         return r;
     }
     __forceinline Quat& Multiply(const Quat& a, const Quat& b) {
-        Quat r;
-        r.x = a.x*b.w + b.x*a.w + a.y*b.z - a.z*b.y;
-        r.y = a.y*b.w + b.y*a.w + a.z*b.x - b.z*a.x;
-        r.z = a.z*b.w + b.z*a.w + b.y*a.x - a.y*b.x;
-        r.w = b.w*a.w - a.x*b.x - b.y*a.y - a.z*b.z;
-        *this = r;
-        return *this;
+        Quat& o = *this;
+        float rx = a.x*b.w + b.x*a.w + a.y*b.z - a.z*b.y;
+        float ry = a.y*b.w + b.y*a.w + a.z*b.x - b.z*a.x;
+        float rz = a.z*b.w + b.z*a.w + b.y*a.x - a.y*b.x;
+        float rw = b.w*a.w - a.x*b.x - b.y*a.y - a.z*b.z;
+        Quat r; r.x = rx; r.y = ry; r.z = rz; r.w = rw;
+        o = r;
+        return o;
     }
 };
 
-inline float AbsF(float f) { unsigned bits = *(unsigned*)&f & 0x7fffffff; return *(float*)&bits; }
-inline bool Near(float a, float b, float e) { return AbsF(a - b) <= e; }
+inline float AbsF(float f) { unsigned mask = 0x7fffffff; unsigned bits = *(unsigned*)&f & mask; return *(float*)&bits; }
+inline bool Near(const float& a, const float& b, const float& e) { float x = a, y = b, lim = e; float d = x - y; bool r = AbsF(d) <= lim; return r; }
 struct __declspec(align(16)) Scale {
     float x, y, z;
     Scale() {}
-    Scale(const Scale& v) : x(v.x), y(v.y), z(v.z) {}
+    Scale(const Scale& v) { float sx = v.x, sy = v.y, sz = v.z; x = sx; y = sy; z = sz; }
     Scale& operator=(const Scale& v) { x = v.x; y = v.y; z = v.z; return *this; }
 };
 
@@ -49,8 +51,8 @@ struct ChannelData {
     char pad14[0x24 - 0x14];
     char* buffer;
     unsigned size, rotationOffset, scaleOffset;
-    Quat* Rotations() { return (Quat*)(buffer + rotationOffset); }
-    Scale* Scales() { return (Scale*)(buffer + scaleOffset); }
+    Quat* Rotations() { char* p = buffer; unsigned o = rotationOffset; return (Quat*)(p + o); }
+    Scale* Scales() { char* p = buffer; unsigned o = scaleOffset; Scale* r = (Scale*)(p + o); return r; }
     void Assign(const ChannelData&);
 };
 ChannelData* CreateChannelData(int heap);
@@ -112,9 +114,10 @@ void Channel::SetupChannel(Mapping* map, Rig* rig)
     Quat* outRotations = output->Rotations();
     Scale* outScales = output->Scales();
     int i = 0;
-    char* data = mapping->buffer;
-    const unsigned short* rotationMap = (unsigned short*)(data + mapping->rotationOffset);
-    const unsigned short* scaleMap = (unsigned short*)(data + mapping->scaleOffset);
+    const Mapping* m = mapping;
+    char* data = m->buffer;
+    const unsigned short* rotationMap = (unsigned short*)(data + m->rotationOffset);
+    const unsigned short* scaleMap = (unsigned short*)(data + m->scaleOffset);
     _mm_prefetch((const char*)rotations, _MM_HINT_NTA);
     _mm_prefetch((const char*)rotationMap, _MM_HINT_NTA);
 
@@ -128,7 +131,7 @@ void Channel::SetupChannel(Mapping* map, Rig* rig)
             unsigned b = rotationMap[i + 1];
             unsigned c = rotationMap[i + 2];
             unsigned d = rotationMap[i + 3];
-            Quat qa = sourceRotations[a];
+            Quat qa; qa.Load(sourceRotations[a]);
             Quat qb = sourceRotations[b];
             Quat qc = sourceRotations[c];
             Quat qd = sourceRotations[d];
@@ -140,10 +143,14 @@ void Channel::SetupChannel(Mapping* map, Rig* rig)
             Quat ib; ib.Inverse(rb);
             Quat ic; ic.Inverse(rc);
             Quat id; id.Inverse(rd);
-            outRotations[a].Multiply(qa, ia);
-            outRotations[b].Multiply(qb, ib);
-            outRotations[c].Multiply(qc, ic);
-            outRotations[d].Multiply(qd, id);
+            Quat& oa = outRotations[a];
+            oa.Multiply(qa, ia);
+            Quat& ob = outRotations[b];
+            ob.Multiply(qb, ib);
+            Quat& oc = outRotations[c];
+            oc.Multiply(qc, ic);
+            Quat& od = outRotations[d];
+            od.Multiply(qd, id);
         }
         {
             unsigned a = rotationMap[i + 4];
@@ -159,13 +166,17 @@ void Channel::SetupChannel(Mapping* map, Rig* rig)
             Quat rc = rotations[i + 6];
             Quat rd = rotations[i + 7];
             Quat ia; ia.Inverse(ra);
-            Quat ib; J_(&ib)->Inverse(rb);
+            Quat ib; ib.Inverse(rb);
             Quat ic; ic.Inverse(rc);
             Quat id; id.Inverse(rd);
-            outRotations[a].Multiply(qa, ia);
-            outRotations[b].Multiply(qb, ib);
-            outRotations[c].Multiply(qc, ic);
-            outRotations[d].Multiply(qd, id);
+            Quat& oa = outRotations[a];
+            oa.Multiply(qa, ia);
+            Quat& ob = outRotations[b];
+            ob.Multiply(qb, ib);
+            Quat& oc = outRotations[c];
+            oc.Multiply(qc, ic);
+            Quat& od = outRotations[d];
+            od.Multiply(qd, id);
         }
     }
 
@@ -174,14 +185,13 @@ void Channel::SetupChannel(Mapping* map, Rig* rig)
         _mm_prefetch((const char*)(scales + i + 8), _MM_HINT_NTA);
         _mm_prefetch((const char*)(scaleMap + i + 8), _MM_HINT_NTA);
         for (int j = 0; j < 8; j += 4) {
-            int k0 = i + j, k1 = i + j + 1, k2 = i + j + 2, k3 = i + j + 3;
+            const int k0 = i + j, k1 = i + j + 1, k2 = i + j + 2, k3 = i + j + 3;
             unsigned a = scaleMap[k0];
             Scale baseA = scales[k0];
             Scale sourceA = sourceScales[a];
             outScales[a].x = Near(baseA.x, g_zero, g_epsilon) ? 1.0 : sourceA.x / baseA.x;
             outScales[a].y = Near(baseA.y, g_zero, g_epsilon) ? 1.0 : sourceA.y / baseA.y;
             outScales[a].z = Near(baseA.z, g_zero, g_epsilon) ? 1.0 : sourceA.z / baseA.z;
-            
 
             unsigned b = scaleMap[k1];
             Scale baseB = scales[k1];
@@ -189,7 +199,6 @@ void Channel::SetupChannel(Mapping* map, Rig* rig)
             outScales[b].x = Near(baseB.x, g_zero, g_epsilon) ? 1.0 : sourceB.x / baseB.x;
             outScales[b].y = Near(baseB.y, g_zero, g_epsilon) ? 1.0 : sourceB.y / baseB.y;
             outScales[b].z = Near(baseB.z, g_zero, g_epsilon) ? 1.0 : sourceB.z / baseB.z;
-            
 
             unsigned c = scaleMap[k2];
             Scale baseC = scales[k2];
@@ -197,7 +206,6 @@ void Channel::SetupChannel(Mapping* map, Rig* rig)
             outScales[c].x = Near(baseC.x, g_zero, g_epsilon) ? 1.0 : sourceC.x / baseC.x;
             outScales[c].y = Near(baseC.y, g_zero, g_epsilon) ? 1.0 : sourceC.y / baseC.y;
             outScales[c].z = Near(baseC.z, g_zero, g_epsilon) ? 1.0 : sourceC.z / baseC.z;
-            
 
             unsigned d = scaleMap[k3];
             Scale baseD = scales[k3];
@@ -205,7 +213,6 @@ void Channel::SetupChannel(Mapping* map, Rig* rig)
             outScales[d].x = Near(baseD.x, g_zero, g_epsilon) ? 1.0 : sourceD.x / baseD.x;
             outScales[d].y = Near(baseD.y, g_zero, g_epsilon) ? 1.0 : sourceD.y / baseD.y;
             outScales[d].z = Near(baseD.z, g_zero, g_epsilon) ? 1.0 : sourceD.z / baseD.z;
-            
         }
     }
 }
