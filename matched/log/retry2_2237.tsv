@@ -1,0 +1,1 @@
+007c5920	100.0	1500	25	default	improved from 90.3%: 8-byte Res + Get split from FindPairMatch (Res temp shares EH esp-save slot), J_(name)+J_(team Decode) pair on Format args fixes eax/ecx/edx rotation, plain Free (old knobs J_ removed)

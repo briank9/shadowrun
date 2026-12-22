@@ -1,4 +1,4 @@
-// STATUS: 81.9%
+// STATUS: MATCH
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
 struct RefObj {
@@ -82,12 +82,12 @@ struct HighCapacityRenderer : BakedModule {
 HighCapacityRenderer::HighCapacityRenderer(int a) : BakedModule(a)
 {
     ref.Release();
-    f158 = 1;
-    f60 = 1;
+    buffer = 0;
     f134 = 0;
     f138 = 0;
-    buffer = 0;
     f15d = true;
+    f158 = 1;
+    f60 = 1;
     f12c = 0;
     f130 = 2;
     ff4 = ff8 = 0.5f;

@@ -1,4 +1,4 @@
-// STATUS: 91.8% left: `lea ecx,[result]` is hoisted above the `if (!winner)` branch (original computes it in each arm), which rotates eax/ecx/edx up to the end; push_back (0x68b3d0) must be visible, noalias on its _Insert_n is a guess
+// STATUS: 93.4% left: `lea ecx,[result]` still hoisted above `if (!winner)` (original computes it in each arm after the pushes), which shifts the arm registers and the loop-entry alignment; `*J_(&winner->id)` fixed the tail register rotation; push_back (0x68b3d0) must be visible
 // DOES: [Network] Counts the votes of a player vote after 10 seconds, picks the winner, sends the result to all clients and removes the vote.
 extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 extern char Netlib_User_RTTI_Type_Descriptor[];
@@ -6,6 +6,7 @@ extern char PCNetwork_GameUser_RTTI_Type_Descriptor[];
 extern char Netlib_DyconetClient_RTTI_Type_Descriptor[];
 extern char PCNetwork_GameClient_RTTI_Type_Descriptor[];
 
+template<class T> inline T J_(T x) { return x ? x : x; }
 struct Clock { unsigned low, high; Clock() : low(0), high(0x80000000) {} };
 struct Session {
     char pad[0x58];
@@ -207,7 +208,7 @@ void VoteManager::UpdateVote()
                     VoteResult result(pipe, UserIdentifier());
                     pipe->Send(&result);
                 } else {
-                    VoteResult result(pipe, winner->id);
+                    VoteResult result(pipe, *J_(&winner->id));
                     pipe->Send(&result);
                 }
             }

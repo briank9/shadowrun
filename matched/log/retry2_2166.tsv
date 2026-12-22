@@ -1,0 +1,1 @@
+006b6290	100.0	900	13	default	improved from 81.9%: f15d = true moved to the top of the body (before the f158/f60 stores of 1) gives mov byte,1 instead of al; then buffer/f134/f138 order sink -> MATCH

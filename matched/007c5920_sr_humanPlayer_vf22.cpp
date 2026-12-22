@@ -1,4 +1,5 @@
-// STATUS: 90.3% (was 90.0): old=team before nt=*(unsigned*)t fixed entry ecx load; remaining: Res Get out-slot at +0x20 vs shared +0x1c (lea after push), later eax/ecx/edx rotation on &str/IsLocal/FindLevelEntry; size 679 vs 680
+// STATUS: MATCH
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                          // 0x11e86d8
@@ -37,8 +38,8 @@ struct Id8 {
     Id8(const Id8& o) : lo(o.lo), hi(o.hi) {}
 };
 struct Res {
-    int v;
-    Res(const Res& o) : v(o.v) {}
+    int v, w;
+    Res(const Res& o) : v(o.v), w(o.w) {}
     Res() {}
 };
 struct PairObj {
@@ -101,12 +102,12 @@ void humanPlayer::vf22(Team* t)
     if (old != nt && (old == 0 || old == 1) && (nt == 0 || nt == 1)) {
         LevelTable* lt = g_levelTable;
         if (lt != 0)
-            SetTeamRes(lt->FindPairMatch(GetId())->Get(t));
+            { PairObj* p = lt->FindPairMatch(GetId()); SetTeamRes(p->Get(t)); }
         WS str;
         Notifier* n = g_notifier;
         if (n != 0) {
             Names* nm = Global_GetDat01959DE8()->names;
-            FormatWideStringAlloc(&str, nm->f90.Decode(), name, (nt == 0 ? nm->f88 : nm->f84).Decode());
+            FormatWideStringAlloc(&str, nm->f90.Decode(), J_(name), J_((nt == 0 ? nm->f88 : nm->f84).Decode()));
             n->Dispatch(0, 0, &str, 0, 20.0);
         }
         if (IsLocal()) {
