@@ -1,4 +1,5 @@
-// STATUS: 90.0% - unneeded volatile removed; 1320 of 1325 bytes, player lookup registers, lock cleanup and static vector initialization differ
+// STATUS: 92.3% 1319 of 1325 bytes; player lookup fixed by paired joins J_(src->count) + J_((unsigned)&players[i]), lock dtor J_(g_manager); left: constant 1 not held in ebx across the guard block and static init (or [guard],ebx)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define V4(s) virtual void s##a(); virtual void s##b(); virtual void s##c(); virtual void s##d();
 #define V16(s) V4(s##a) V4(s##b) V4(s##c) V4(s##d)
 
@@ -22,7 +23,7 @@ struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __forceinline void* Resolve(HandleEntry* p, unsigned h)
 {
-    HandleEntry* q = p;
+    volatile HandleEntry* q = p;
     void* o = q->obj;
     unsigned tag = q->tag;
     volatile HandleEntry e;
@@ -83,7 +84,7 @@ struct Source {
     V16(v21) V4(v31) V4(v35) virtual void v39();
     virtual void Refresh(); // +0xe8
     char pad_4[0x108 - 4];
-    volatile int count;
+    int count;
     int pad_10c;
     PlayerRef* players;
     char pad_114[0x248 - 0x114];
@@ -108,7 +109,7 @@ struct Manager { char pad[0x130]; Sync sync; };
 extern Manager* g_manager;                          // 0x12790c4
 struct Guard {
     Guard() { g_manager->sync.Enter(); }
-    ~Guard() { g_manager->sync.Leave(); }
+    ~Guard() { J_(g_manager)->sync.Leave(); }
 };
 struct AnimData { void* Lookup(); };                // 0x5bf270
 struct Anim {
@@ -185,7 +186,7 @@ void Biped::vf75(int arg)
         src->Refresh();
         if (src->HasPlayers()) {
             int i = GetPlayerIndex();
-            Player* player = src->count > i ? src->players[i].Get() : 0;
+            Player* player = J_(src->count) > i ? (((PlayerRef*)J_((unsigned)&src->players[i])))->Get() : 0;
             if (player) {
                 int id = Connect_EnsureInitAndGet()->GetId();
                 player->Notify(id, 0.0f);
