@@ -1,8 +1,9 @@
-// STATUS: 94.1%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>
+template<class T> inline T J_(T x){ return x ? x : x; }
 
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
@@ -107,6 +108,25 @@ struct Ai {
   void BuildCandidateSet();
 };
 
+__forceinline int Ai_Pick(Ai* a, Rule* r2, Group* g, int n) {
+  int lim;
+  if (r2) {
+    int k = *r2->key;
+    a->k80 = k;
+    g->SetKey(k);
+    float m = r2->frac * n;
+    float lo = (float)r2->lo;
+    float hi = (float)r2->hi;
+    if (m < lo) m = lo;
+    else if (m > hi) m = hi;
+    lim = (int)m;
+  } else {
+    a->k80 = 0;
+    g->SetKeyFrom(&a->f54);
+    lim = n / 2;
+  }
+  return lim;
+}
 // FUNCTION: 008507b0
 void Ai::BuildCandidateSet()
 {
@@ -172,21 +192,7 @@ void Ai::BuildCandidateSet()
   else if (lim > c) lim = c;
   while (g0->CountNotMatching(1) < lim) { int v = g2->GetAt(1); g0->Add(v); }
   Rule* r2 = w->finder->Next(r);
-  if (r2) {
-    int k = *r2->key;
-    g1->SetKey(k);
-    float m = r2->frac * n;
-    k80 = k;
-    float lo = (float)r2->lo;
-    float hi = (float)r2->hi;
-    if (m < lo) m = lo;
-    else if (m > hi) m = hi;
-    lim = (int)m;
-  } else {
-    k80 = 0;
-    lim = n / 2;
-    g1->SetKeyFrom(&f54);
-  }
+  lim = Ai_Pick(this, r2, g1, n);
   c = g2->CountNotMatching(1);
   if (lim < 0) lim = 0;
   else if (lim > c) lim = c;

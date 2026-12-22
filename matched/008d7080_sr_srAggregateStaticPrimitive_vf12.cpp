@@ -1,4 +1,5 @@
-// STATUS: 95.1% ebx/ebp swapped whole function (key param vs entry ptr/obj); rest identical
+// STATUS: MATCH
+// ebx/ebp whole-fn swap was a use-count tie on q: a redundant reload `if (idx) q = r->q_e0;` (CSEd away) adds one loop use; then src/idx slot order fixed by one struct { src; idx; }
 struct Entry;
 struct Rec;
 
@@ -92,7 +93,9 @@ void srAggregateStaticPrimitive::vf12(Ctx* key, Table* table)
 {
     if (count_e4 == 0)
         return;
-    Src* src = ref_d4.Lookup();
+    struct { Src* src; int idx; } s;
+    s.src = ref_d4.Lookup();
+    Src*& src = s.src;
     if (src == 0)
         return;
     Obj* obj = src->Refresh(key, table);
@@ -120,11 +123,13 @@ found:
             Entry* e2 = entries_f0;
             Rec* r = 0;
             for (int i = 0; i < count_e4; i++, e2++) {
-                int idx = e2->idx;
+                int& idx = s.idx;
+                idx = e2->idx;
                 if (flags[idx] != 0) {
                     r = handles_e0[i].Resolve();
                     P* p = *r->pp_f8;
                     Q* q = r->q_e0;
+                    if (idx) q = r->q_e0;
                     if (p != 0) {
                         if (obj->flag_28)
                             key->Build(e2, mat, p->v4, q->v4, r->field_d0, r->s_ea, r->s_ec,

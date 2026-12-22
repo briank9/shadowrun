@@ -1,4 +1,4 @@
-// STATUS: 94.6% - unneeded volatile removed; only the prologue differs: original loads/stores the 4 cache dims serially through edx (no eax pipelining) and loads shapeB into ebx after the first movzx; tried ctor/init/loop/volatile/placement-new/LTCG/local orders
+// STATUS: MATCH stock Havok gsk.init order: m_10 = 0 BEFORE the dim copies (zero CSE in eax keeps the copies serial through edx), m_14 = 0 after; shapeB read before init
 // Physics_ProjectPointAlongEdge: Havok GSK closest point: run GSK on the cached simplex, then output the
 // separating normal (w = distance) and the closest point on B in world space.
 // FLAGS: /O2 /Gy
@@ -60,8 +60,7 @@ struct __declspec(align(16)) hkpGsk {
   int pad_18[2];
   hkVector4 m_v[22];                                   // +0x20
   __forceinline void init(const hkpGskCache& c) {
-    m_dimA = c.m_dimA; *(int*)&m_dimB = c.m_dimB; *(int*)&m_dimC = c.m_dimC; *(volatile int*)&m_dimD = c.m_dimD;
-    m_10 = 0; m_14 = 0;
+    m_10 = 0; m_dimA = c.m_dimA; m_dimB = c.m_dimB; m_dimC = c.m_dimC; m_dimD = c.m_dimD; m_14 = 0;
   }
   int getClosestFeature(Shape* a, Shape* b, int t, hkVector4& n);   // 0xb09ac0
   void checkTopology(hkpGskCache* c);                                // 0xb079e0
@@ -70,10 +69,10 @@ struct __declspec(align(16)) hkpGsk {
 // FUNCTION: 00b0b220
 int Physics_ProjectPointAlongEdge(const GskInput* in, hkpGskCache* cache, hkVector4* normalOut, hkVector4* pointOut) {
   Shape* a = in->m_shapeA;
+  Shape* b = in->m_shapeB;
   hkpGsk gsk;
   hkVector4 n;
   gsk.init(*cache);
-  Shape* b = in->m_shapeB;
   a->convertVertexIdsToVertices(cache->m_vertices, gsk.m_dimA, &gsk.m_v[0]);
   b->convertVertexIdsToVertices(cache->m_vertices + gsk.m_dimA, gsk.m_dimB, &gsk.m_v[12]);
   gsk.getClosestFeature(in->m_shapeA, in->m_shapeB, in->m_0, n);
