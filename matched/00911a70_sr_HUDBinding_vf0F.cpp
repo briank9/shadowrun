@@ -1,4 +1,4 @@
-// STATUS: 91.4% else-branch: count>0 guard tested early (test ebp) and i/offset in ebx/edi swapped; WString title local at esp+0x14 (orig 0x18); commutative mul operand order for pos124
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // sr::HUDBinding::vf0F: draws the radial binding menu - backgrounds, the tab title, the selection frames and one
 // slot per entry of the current tab (tab 0 has two fixed slots), then lays out the binding element when needed.
@@ -100,7 +100,7 @@ struct HUDBinding : HUDElement {
     SpriteVec spr144;       // 0x144
     char pad_154[0x180 - 0x154];
     Vec2 slotPos;           // 0x180
-    void QueryHandleFlags(SubEntry* e, Flags* out);                          // 0x910af0
+    void QueryHandleFlags(const SubEntry& e, Flags* out);                          // 0x910af0
     void DrawSlot(Vec2* pos, Ang a, bool selected, bool flag, SubEntry* e);  // 0x90f600
     void LayoutAndDraw();                                                    // 0x910c50
     void vf0F();
@@ -122,13 +122,13 @@ void HUDBinding::vf0F()
     Vec2 factor = scale;
     timer_c8 = Now();
     Vec2 drawPos;
-    Vec2 p = bgPos * factor;
+    Vec2 p(bgPos.x * factor.x, bgPos.y * factor.y);
     drawPos.x = p.x + origin.x;
     drawPos.y = p.y + origin.y;
     for (unsigned i = 0; i < background.size(); ++i)
         background[i]->Draw(drawPos, factor, game, 1, 1, g_negOne);
     if (g_tabs[tab].name) {
-        Vec2 t = titlePos * factor;
+        Vec2 t(titlePos.x * factor.x, titlePos.y * factor.y);
         drawPos.x = t.x + origin.x;
         drawPos.y = t.y + origin.y;
         WString ws(g_tabs[tab].name);
@@ -150,7 +150,7 @@ void HUDBinding::vf0F()
         drawPos.y = a.y + origin.y;
         for (unsigned i = 0; i < spr12c.size(); ++i)
             spr12c[i]->Draw(drawPos, factor, game, a2c, a30, -1.0f);
-        Vec2 b(pos13c.x * factor.x, pos13c.y * factor.y);
+        Vec2 b = pos13c * factor;
         drawPos.x = b.x + origin.x;
         drawPos.y = b.y + origin.y;
         for (unsigned i = 0; i < spr144.size(); ++i)
@@ -163,20 +163,20 @@ void HUDBinding::vf0F()
     } else {
         float off = g_tabs[tab].offset;
         int count = g_tabs[tab].count;
-        float step = 6.283185307179586 / (float)count;
+        float step = double(6.2831853f) / (float)count;
         Vec2 c = slotPos * factor;
         drawPos.x = c.x + origin.x;
         drawPos.y = c.y + origin.y;
         for (int i = 0; i < count; i++) {
             Flags fl;
-            QueryHandleFlags(&g_tabs[tab].subs[i], &fl);
-            float ang = (float)i * step + off;
+            const SubEntry& e = g_tabs[tab].subs[i];
+            QueryHandleFlags(e, &fl);
             if (slot == i) {
-                if (fl.b0) DrawSlot(&drawPos, Ang(ang), true, true, &g_tabs[tab].subs[i]);
-                else DrawSlot(&drawPos, Ang(ang), true, false, &g_tabs[tab].subs[i]);
+                if (fl.b0) DrawSlot(&drawPos, Ang((float)i * step + off), true, true, &g_tabs[tab].subs[i]);
+                else DrawSlot(&drawPos, Ang((float)i * step + off), true, false, &g_tabs[tab].subs[i]);
             } else {
-                if (fl.b0) DrawSlot(&drawPos, Ang(ang), false, true, &g_tabs[tab].subs[i]);
-                else DrawSlot(&drawPos, Ang(ang), false, false, &g_tabs[tab].subs[i]);
+                if (fl.b0) DrawSlot(&drawPos, Ang((float)i * step + off), false, true, &g_tabs[tab].subs[i]);
+                else DrawSlot(&drawPos, Ang((float)i * step + off), false, false, &g_tabs[tab].subs[i]);
             }
         }
     }

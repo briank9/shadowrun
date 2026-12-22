@@ -3297,3 +3297,11 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - `lea eax,[edi-5]` producing the constant 1 -> SP1, not RTM (007748d0).
 - Two swapped xmm registers in a float compare -> flip it, `a > b` for `b < a`. Frame one Vec3 too large -> declare the out Vec3 inside each block.
 - OPEN: 0083f080, 1 instruction (load of `a->ctl` at 86 instead of 106). 00802990: positions must not escape through 00bd32f0 and 00bd3630, both are MATCHes in matched/, so try their real bodies as visible inline functions (stand-ins give 98.5%). 0081e8b0, y-lerp. 007d6dd0 50.6%: try real bodies of 00466f70 and 007d1eb0.
+
+## LESSONS: HUD MENUS AND MARKERS (Dec 22; 00911a70 91.4 -> 100%, 0090b180 63.4 -> 100%, 0079d730 79.3 -> 100%)
+- Selected value or pointer followed by arithmetic (`sprite = alt ? b : a`), frame 16 bytes too large -> compute the results in BOTH arms of an if/else; cl merges them itself (0090b180). Same idea: assign the target in every arm instead of adjusting a temporary and copying it (0079d730, 96.8 -> 99.9%).
+- Counter and byte offset swapped (ebx/edi), early `test reg,reg` loop guard, a 4-byte local in the wrong slot -> a named float passed to several alternative calls: write the expression inside every call (00911a70, 91.4 -> 99.6%).
+- `mov al,[m]; test al,al; je; cmp [a],0; jmp; cmp [b],0; je` with one exit -> `bool f = m; if ((f && !a) || (!f && !b)) return;` (0079d730, 79 -> 95.4%).
+- Inlined vector size with `mov eax,edx`, ours ecx -> `first == 0 ? 0 : last - first`, not `first ? last - first : 0`.
+- Only one product in a series has swapped operands -> mix `operator*` and the component constructor across ALL neighbouring products. Spilled fields 12 bytes apart high in the frame -> unaligned 12-byte Vec3.
+- An `xorps` for 0.0f far above the test -> initialize the variable, then a single `if`, no `else x = 0`. Two equal stores in reversed order after merged branches -> put the second one in each branch as well.

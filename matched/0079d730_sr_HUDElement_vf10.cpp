@@ -1,4 +1,6 @@
-// STATUS: 79.3%
+// STATUS: MATCH
+// sr::HUDElement::vf10: draws the element's image, its parts (scaled up when a part is wider than 320 units) and, while
+// flashing, an overlay whose alpha fades in, holds, fades out and waits.
 struct Vec2 {
     float x, y;
     Vec2() {}
@@ -38,7 +40,7 @@ struct Part {
 struct Parts {
     int allocator;
     Part *first, *last, *end;
-    unsigned size() const { return first ? last - first : 0; }
+    unsigned size() const { return first == 0 ? 0 : last - first; }
     Part& operator[](unsigned i) { return first[i]; }
 };
 
@@ -64,11 +66,10 @@ struct HUDElement {
 
 // FUNCTION: 0079d730
 void HUDElement::vf10(const Color* color, bool center) {
-    if (owner->alternate) {
-        if (!showAlternate) return;
-    } else if (!showNormal) return;
-    Vec2 base = scale;
+    bool alternate = owner->alternate;
+    if ((alternate && !showAlternate) || (!alternate && !showNormal)) return;
     if (!visible) return;
+    Vec2 base = scale;
     Vec2 pos;
     owner->Layout(position, horizontal, vertical, pos, scale);
     if (center && !g_manager->fixedSize) {
@@ -81,16 +82,18 @@ void HUDElement::vf10(const Color* color, bool center) {
     else
         image->Draw(pos, g_unit, owner, horizontal, vertical, -1.0f);
 
-    bool wide = false;
     Vec2 factor = base;
+    bool wide = false;
     if (!horizontal && !vertical) {
-        for (unsigned i = 0; i < parts.size(); ++i)
-            if (parts[i].size.x > 320.0f) wide = true;
+        for (unsigned i = 0; i < parts.size(); ++i) {
+            Part& part = parts[i];
+            if (part.size.x > 320.0f) wide = true;
+        }
         if (wide) {
             Size screen = owner->size;
             double x = screen.x / 1280.0, y = screen.y / 720.0;
-            factor.x = float(base.x * (x > y ? x : y));
-            factor.y = float(base.y * (x > y ? x : y));
+            factor.x *= (x > y ? x : y);
+            factor.y *= (x > y ? x : y);
         }
     }
     for (unsigned i = 0; i < parts.size(); ++i) {
@@ -104,19 +107,21 @@ void HUDElement::vf10(const Color* color, bool center) {
         origin.x = float(double(offset.x) + pos.x);
         origin.y = float(double(offset.y) + pos.y);
         if (horizontal == 0)
-            origin.x = float(origin.x - part.size.x * 0.5 * factor.x);
+            a.x = origin.x - part.size.x * 0.5 * factor.x;
         else if (horizontal == 2)
-            origin.x = float(double(part.size.x) * factor.x + origin.x);
-        a.x = origin.x;
+            a.x = origin.x + part.size.x * factor.x;
+        else
+            a.x = origin.x;
         if (vertical == 0)
-            origin.y = float(origin.y - part.size.y * factor.y * 0.5);
+            a.y = origin.y - part.size.y * 0.5 * factor.y;
         else if (vertical == 2)
-            origin.y = float(double(part.size.y) * factor.y + origin.y);
-        a.y = origin.y;
-        b.x = float(double(part.size.x) * factor.x + a.x);
+            a.y = origin.y + part.size.y * factor.y;
+        else
+            a.y = origin.y;
+        b.x = part.size.x * factor.x + a.x;
         b.y = a.y;
         c.x = b.x;
-        c.y = float(double(part.size.y) * factor.y + a.y);
+        c.y = part.size.y * factor.y + a.y;
         d.x = a.x;
         d.y = c.y;
         if (color)
@@ -135,15 +140,16 @@ void HUDElement::vf10(const Color* color, bool center) {
             b.y = pos.y;
             c.x = b.x;
             c.y = float(double(fallback.y) * base.y + pos.y);
+            d.y = c.y;
         } else {
             a = pos;
             b.x = float(double(base.x) * overlay->size.x + pos.x);
             b.y = pos.y;
             c.x = b.x;
             c.y = float(double(overlay->size.y) * base.y + pos.y);
+            d.y = c.y;
         }
         d.x = pos.x;
-        d.y = c.y;
         Color col = tint;
         const double low = double(0.15f);
         switch (state) {
