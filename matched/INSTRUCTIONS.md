@@ -2892,3 +2892,12 @@ Same transform and weight loops in 00962950, 009634c0, 00964030: redo their head
 - A Vec3 local's x/y/z in scattered slots -> copy it as a Vec3; if the next slot is unused and its address is 16-aligned, a 16-byte-aligned vector type.
 - `x * inv` swapped for x only in a quaternion normalize -> `static Quat Normalized(const Quat& in) { Quat a = in; ...; return a; }`, not an in-place Normalize.
 - Registers rotated from some loop onward -> look for a by-value temporary in the first loop that is wrong; dummy locals do nothing here.
+
+## LESSONS: POSE TO MATRICES (Dec 22; 008dd1a0 71.2 -> 100%)
+- Frame too large, the 12-byte copies of a helper inlined twice do not share a slot -> take `const Vec3&` and copy INSIDE the helper.
+- Two inlined 16-aligned locals in swapped slots, exception object at the top of the frame -> put align(16) on the TYPE, not on the variable.
+- `add [slot],0x40; add edi,1` (pointer in memory, counter in a register) -> `&items[i]`; a stepped pointer gives the reverse.
+- `movss xmm0,[A]; fld [B]; movss [posB],xmm0; fstp [posA]` -> name the first value, write the second store before the first.
+- A form gives the right instructions but the score collapses (75 -> 31%) because registers rotate -> keep it; try small changes elsewhere, first removing a named index local (`int k = n + j` -> write `n + j` twice: 98.6%).
+- align(8) on the volatile handle copy can show no effect until everything else is right: retest it at the end.
+- bad_alloc constructor through the import table -> the file needs /MD in its FLAGS line.

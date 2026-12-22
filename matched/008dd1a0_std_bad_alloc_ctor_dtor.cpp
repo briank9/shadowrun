@@ -1,4 +1,5 @@
-// STATUS: 71.2% (improved from 71.1%: drop // FLAGS line)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
@@ -41,7 +42,7 @@ extern const float g_two;
 extern const float g_zero;
 extern const float g_one;
 
-struct Quat {
+struct __declspec(align(16)) Quat {
     float x, y, z, w;
     Quat() {}
     Quat(const Quat& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
@@ -90,10 +91,12 @@ struct Mat3 {
         return *this;
     }
 };
+struct __declspec(align(16)) AlignedMat3 : Mat3 {};
 struct Mat43 { Mat3 r; Vec3 t; };
 
-__forceinline void Compose(Mat43& d, const Quat& q, Vec3 p) {
-    __declspec(align(16)) Mat3 m;
+__forceinline void Compose(Mat43& d, const Quat& q, const Vec3& pp) {
+    Vec3 p = pp;
+    AlignedMat3 m;
     m.FromQuat(q);
     d.r = m;
     d.t = p;
@@ -138,7 +141,7 @@ template<class T>
 __forceinline T* Resolve(HandleEntry* p, unsigned h) {
     volatile HandleEntry* q = p;
     void* o = q->obj; unsigned t = q->tag;
-    volatile HandleEntry e;
+    __declspec(align(8)) volatile HandleEntry e;
     e.obj = o;
     unsigned hh = h;
     e.tag = t;
@@ -148,6 +151,7 @@ __forceinline T* Resolve(HandleEntry* p, unsigned h) {
     return 0;
 }
 
+struct Item { char b[0x40]; };
 struct Anim {
     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039(); virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059(); virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069(); virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079(); virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088(); virtual void v089(); virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094(); virtual void v095(); virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099(); virtual void v100(); virtual void v101(); virtual void v102(); virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108(); virtual void ApplyItem(void* item);
     char pad_4[0x18];
@@ -185,8 +189,7 @@ void Anim::Apply(AnimData* a)
     for (int j = 0; j < numNodes; j++) {
         Node* n = nodes[j];
         if (n) {
-            int k = numBones + j;
-            Compose(n->mat, quats[k], pos[k].v);
+            Compose(n->mat, quats[numBones + j], pos[numBones + j].v);
         }
     }
     if (rig->bc != -1 && rig->c4 != -1) {
@@ -210,23 +213,21 @@ void Anim::Apply(AnimData* a)
     }
     if (rig->c0 != -1 && rig->c8 != -1) {
         Vec3 tb = pos[rig->c8].v;
-        posB.y = tb.y;
         posA.y = p34[rig->c0].v.y;
+        posB.y = tb.y;
     }
     if (rig->b8 != -1 && rig->c4 != -1) {
         Vec3 c = p34[rig->b8].v;
-        __declspec(align(16)) Quat q = quats[rig->c4];
+        Quat q = quats[rig->c4];
         posC = c;
         Vec3 e;
         e.FromQuat(q);
         euler = e;
         dirty = true;
     }
-    char* item = a->base + a->off3c;
-    for (int i = 0; i < a->count; i++) {
-        ApplyItem(item);
-        item += 0x40;
-    }
+    Item* items = (Item*)(a->base + a->off3c);
+    for (int i = 0; i < a->count; i++)
+        ApplyItem(&items[i]);
     int n = rig->count;
     if (n > 0) {
         Skel* s = *skel;
