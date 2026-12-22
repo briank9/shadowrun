@@ -1,4 +1,4 @@
-// STATUS: 98.0% dead Pad copies (5 before parent.Get, 1 after Multiply, 1 before mode; else body braced) fix the (0,0) row and the pos block roles. Still: column-0 rows 1-3 first two products swapped, pos x leaf order.
+// STATUS: 98.1% Multiply takes the ChoppedElement* and binds r = p->world inside (no dead Pads) - pos block now matches. Still: column-0 rows 1-3 first two products swapped, row (0,0) product-2 operand roles. Lead: matched/scratch/retry2_2792_00565c60_d.cpp (r as #define (p->world), live Pad on col-1 row-0 leaves) is down to 6 differing loads (rows (0,0) and (0,2)) but bytes score 96.8%.
 namespace Adept {
 __forceinline float Pad(float a) { float q = a; return q; }
 struct Vec3 { float x, y, z; };
@@ -9,21 +9,6 @@ struct Mat3x4 {
   Mat3x4* CopyFromBlock(const Mat3x4* src);   // 0x00514b80
 };
 
-__forceinline void Multiply(Mat3x4& out, const Mat3x4& l, const Mat3x4& r)
-{
-  out.m[0][0] = r(0, 0) * l.At(0, 0) + r(1, 0) * l.At(0, 1) + r(2, 0) * l.At(0, 2);
-  out.m[1][0] = r(0, 0) * l.At(1, 0) + r(1, 0) * l.At(1, 1) + r(2, 0) * l.At(1, 2);
-  out.m[2][0] = r(0, 0) * l.At(2, 0) + r(1, 0) * l.At(2, 1) + r(2, 0) * l.At(2, 2);
-  out.m[3][0] = r(0, 0) * l.At(3, 0) + r(1, 0) * l.At(3, 1) + r(2, 0) * l.At(3, 2) + r.m[3][0];
-  out.m[0][1] = l.m[0][1] * r(1, 1) + r(0, 1) * l.m[0][0] + (double)(l(0, 2) * r.m[2][1]);
-  out.m[1][1] = r(0, 1) * l.At(1, 0) + r(1, 1) * l.At(1, 1) + r(2, 1) * l.At(1, 2);
-  out.m[2][1] = r(0, 1) * l.At(2, 0) + r(1, 1) * l.At(2, 1) + r(2, 1) * l.At(2, 2);
-  out.m[3][1] = r(0, 1) * l.At(3, 0) + r(1, 1) * l.At(3, 1) + r(2, 1) * l.At(3, 2) + r.m[3][1];
-  out.m[0][2] = r(0, 2) * l.At(0, 0) + r(1, 2) * l.At(0, 1) + r(2, 2) * l.At(0, 2);
-  out.m[1][2] = r(0, 2) * l.At(1, 0) + r(1, 2) * l.At(1, 1) + r(2, 2) * l.At(1, 2);
-  out.m[2][2] = r(0, 2) * l.At(2, 0) + r(1, 2) * l.At(2, 1) + r(2, 2) * l.At(2, 2);
-  out.m[3][2] = r(0, 2) * l.At(3, 0) + r(1, 2) * l.At(3, 1) + r(2, 2) * l.At(3, 2) + r.m[3][2];
-}
 
 struct Pose {
   Vec3 pos;
@@ -58,6 +43,23 @@ struct ChoppedElement {
   void vf17(int unused);
 };
 
+__forceinline void Multiply(Mat3x4& out, const Mat3x4& l, const ChoppedElement* p)
+{
+  const Mat3x4& r = p->world;
+  out.m[0][0] = r(0, 0) * l.At(0, 0) + r(1, 0) * l.At(0, 1) + r(2, 0) * l.At(0, 2);
+  out.m[1][0] = r(0, 0) * l.At(1, 0) + r(1, 0) * l.At(1, 1) + r(2, 0) * l.At(1, 2);
+  out.m[2][0] = r(0, 0) * l.At(2, 0) + r(1, 0) * l.At(2, 1) + r(2, 0) * l.At(2, 2);
+  out.m[3][0] = r(0, 0) * l.At(3, 0) + r(1, 0) * l.At(3, 1) + r(2, 0) * l.At(3, 2) + r.m[3][0];
+  out.m[0][1] = l.m[0][1] * r(1, 1) + r(0, 1) * l.m[0][0] + (double)(l(0, 2) * r.m[2][1]);
+  out.m[1][1] = r(0, 1) * l.At(1, 0) + r(1, 1) * l.At(1, 1) + r(2, 1) * l.At(1, 2);
+  out.m[2][1] = r(0, 1) * l.At(2, 0) + r(1, 1) * l.At(2, 1) + r(2, 1) * l.At(2, 2);
+  out.m[3][1] = r(0, 1) * l.At(3, 0) + r(1, 1) * l.At(3, 1) + r(2, 1) * l.At(3, 2) + r.m[3][1];
+  out.m[0][2] = r(0, 2) * l.At(0, 0) + r(1, 2) * l.At(0, 1) + r(2, 2) * l.At(0, 2);
+  out.m[1][2] = r(0, 2) * l.At(1, 0) + r(1, 2) * l.At(1, 1) + r(2, 2) * l.At(1, 2);
+  out.m[2][2] = r(0, 2) * l.At(2, 0) + r(1, 2) * l.At(2, 1) + r(2, 2) * l.At(2, 2);
+  out.m[3][2] = r(0, 2) * l.At(3, 0) + r(1, 2) * l.At(3, 1) + r(2, 2) * l.At(3, 2) + r.m[3][2];
+}
+
 // FUNCTION: 00565c60
 void ChoppedElement::vf17(int unused) {
   unsigned f = flags;
@@ -67,15 +69,13 @@ void ChoppedElement::vf17(int unused) {
   }
   local.CopyFromBlock(&pending);
   flags &= ~2u;
-  { float q = Pad(Pad(Pad(Pad(Pad(local.m[0][0] * world.m[0][0]))))); }
+  
   ChoppedElement* par = parent.Get();
   if (!par)
     world.CopyFromBlock(&pending);
   else {
-    Multiply(world, local, par->world);
-  { float q = Pad(local.m[0][0] * world.m[0][0]); }
+    Multiply(world, local, par);
   }
-  { float q = Pad(local.m[0][0] * world.m[0][0]); }
   unsigned mode = flags & 0x18;
   Pose* p = &in;
   if (mode != 0) {

@@ -1,5 +1,6 @@
-// STATUS: 85.3% Video reset scheduling, frame counter, scale calculation and final layout registers differ.
+// STATUS: 85.3% g_check countdown uses or ebp,-1/add instead of sub/xor ebp zero register; tail zero register ecx vs ebp; addsd operand roles for old + step.
 // Full body through the return at 0x70fc14 includes 2901 bytes.
+// With plain `extern int g_check; if (--g_check <= 0)` the zero register matches, but Finish(0) then joins the ebp zero web (xor ebp at Finish, 71%); with Finish(1) that form is 99.8% (diagnostic only).
 struct CriticalSection { int data[6]; };
 extern "C" {
 __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -134,7 +135,9 @@ struct Child { bool Visible(); };
 extern Child* g_child;
 struct Shell { void UpdateTime(); };
 extern Shell* g_shell;
-extern bool g_videoEnabled, g_playing;
+extern bool g_videoEnabled;
+static bool g_playing;
+void StartVideo() { g_playing = true; }
 extern float g_timeScale, g_decay;
 extern int g_frameState;
 extern volatile int g_check;

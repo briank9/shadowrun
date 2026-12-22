@@ -1,0 +1,1 @@
+009608a0	100.0	4607	84	default	improved from 99.9%: MATCH - pitchDiff/yawDiff as one-float local structs (struct { float v; }) read directly in the product; fixes the SSE2 Diff/Rate load order without a barrier and keeps slots (first run 4200 s / 62 compiles included)

@@ -1,0 +1,1 @@
+0088d7f0	99.3	1900	52	default	unchanged: commutative-xmm dead end; ~1360 sink variants (double accumulators, VOL/RWB, decl/sum/store perms, self-assigns, dup stores, Length/operator*=/free/by-value Normalize forms, one-float struct locals singles+pairs in both decl orders, F1-cast reads) none beat 99.3
