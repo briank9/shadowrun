@@ -1,53 +1,64 @@
+// STATUS: MATCH
 // FUNCTION: 0x00a675c0
-// STATUS: PARTIAL
 // FLAGS: /O2 /GS-
 
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
+typedef float hkReal;
+
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
 };
 
-struct hkMatrix3 {
-    hkVec4 c0, c1, c2;
+struct hkSphere {
+    hkVector4 m_pos;
+    __forceinline void setPositionAndRadius(const hkVector4& p) { m_pos = p; }
+};
+
+struct FourVectors {
+    hkVector4 m_x;
+    hkVector4 m_y;
+    hkVector4 m_z;
 };
 
 class hkConvexVerticesShape {
 public:
     char pad0[0x10];
-    float m_radius;
+    hkReal m_radius;
     char pad1[0x2c];
-    const hkMatrix3* m_rotatedVertices;
-    char pad2[0x08];
+    FourVectors* m_rotatedVertices;
+    int m_rotatedSize;
+    int m_rotatedCap;
     int m_numVertices;
 
-    hkVec4* getOriginalVertices(hkVec4* out) const;
+    const hkSphere* getCollisionSpheres(hkSphere* sphereBuffer) const;
 };
 
-hkVec4* hkConvexVerticesShape::getOriginalVertices(hkVec4* out) const {
-    const float* src = (const float*)m_rotatedVertices;
-    hkVec4* dst = out;
-    int count = m_numVertices - 1;
-    if (count > 2) {
-        unsigned int n = (unsigned int)m_numVertices >> 2;
-        count -= n * 4;
-        do {
-            dst[0].x = src[0]; dst[0].y = src[4]; dst[0].z = src[8];  dst[0].w = m_radius;
-            dst[1].x = src[1]; dst[1].y = src[5]; dst[1].z = src[9];  dst[1].w = m_radius;
-            dst[2].x = src[2]; dst[2].y = src[6]; dst[2].z = src[10]; dst[2].w = m_radius;
-            dst[3].x = src[3]; dst[3].y = src[7]; dst[3].z = src[11]; dst[3].w = m_radius;
-            src += 12;
-            dst += 4;
-        } while (--n != 0);
+const hkSphere* hkConvexVerticesShape::getCollisionSpheres(hkSphere* sphereBuffer) const {
+    hkSphere* s = sphereBuffer;
+    const FourVectors* fv = m_rotatedVertices;
+    int i = m_numVertices - 1;
+    for (; i >= 3; i -= 4) {
+        hkVector4 v;
+        v.set(fv->m_x(0), fv->m_y(0), fv->m_z(0), m_radius); (s++)->setPositionAndRadius(v);
+        v.set(fv->m_x(1), fv->m_y(1), fv->m_z(1), m_radius); (s++)->setPositionAndRadius(v);
+        v.set(fv->m_x(2), fv->m_y(2), fv->m_z(2), m_radius); (s++)->setPositionAndRadius(v);
+        v.set(fv->m_x(3), fv->m_y(3), fv->m_z(3), m_radius); (s++)->setPositionAndRadius(v);
+        fv++;
     }
-    if (count >= 0) {
-        dst->x = src[0]; dst->y = src[4]; dst->z = src[8]; dst->w = m_radius;
-        ++dst;
+    if (i >= 0) {
+        hkVector4 v;
+        v.set(fv->m_x(0), fv->m_y(0), fv->m_z(0), m_radius); (s++)->setPositionAndRadius(v);
     }
-    if (count > 0) {
-        dst->x = src[1]; dst->y = src[5]; dst->z = src[9]; dst->w = m_radius;
-        ++dst;
+    if (i >= 1) {
+        hkVector4 v;
+        v.set(fv->m_x(1), fv->m_y(1), fv->m_z(1), m_radius); (s++)->setPositionAndRadius(v);
     }
-    if (count > 1) {
-        dst->x = src[2]; dst->y = src[6]; dst->z = src[10]; dst->w = m_radius;
+    if (i >= 2) {
+        hkVector4 v;
+        v.set(fv->m_x(2), fv->m_y(2), fv->m_z(2), m_radius); s->setPositionAndRadius(v);
     }
-    return out;
+    return sphereBuffer;
 }

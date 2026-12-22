@@ -1,0 +1,3 @@
+00792500	100.0	900	5	default	improved from 45.5%: MATCH; push_back defined in-file __declspec(noinline) reading only the Handle (mod/ref keeps h in esi), long r = InterlockedDecrement for cmp eax,ebx, J_(h) on the hh read
+00a57410	100.0	300	2	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy	improved from 97.4%: MATCH; copied sister 00a69530 (stock _setTransformedInversePos via setTIP, timer/spill union); vptr padded to 16 by align(16) member
+00a69710	100.0	120	1	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy	improved from 98.0%: MATCH; same source as 00a57410 with child +0x18, transform +0x20

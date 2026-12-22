@@ -1,4 +1,4 @@
-// STATUS: 98.8% improved from 97.1% via per-site 4B rdtsc temps + struct { pair, typeA, i }; only this/i (0x1c<->0x2c) and tol (0x18 vs 0x1c) differ
+// STATUS: 99.6% point-51 stamps in union {stamp, loop ptr} (port of sister 00aa94f0); only the "lt" stamp slot differs (ours 0x18 with u, original 0x1c with the i/tolerance spills)
 // FLAGS: /O2 /Gy
 // LthkWorld::getPenetrations (Havok hkpWorld::getPenetrations variant, sister of 00aa94f0): broadphase AABB query into an
 // hkInplaceArray<pair,128>, then for every hit run the dispatcher's getClosestPoints function.
@@ -7,11 +7,12 @@
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsMonitorStream;         // 0x195b8f8
 extern unsigned long g_tlsThreadMemory;          // 0x195b754
+void ExtUse(unsigned*);
 
 struct TimerCommand {
     const char* name;
     unsigned time;
-    __forceinline void setTime() { struct { unsigned lo, hi; } t; _ReadWriteBarrier(); *(volatile unsigned*)&t.lo = (unsigned)__rdtsc(); time = *(volatile unsigned*)&t.lo; }
+    __forceinline void setTime(unsigned& lo) { _ReadWriteBarrier(); lo = (unsigned)__rdtsc(); _ReadWriteBarrier(); time = lo; }
 };
 struct TimerBeginListCommand : TimerCommand {
     int pad;
@@ -27,22 +28,22 @@ struct MonitorStream {
     char* end;
     static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-__forceinline void TimerBeginList(const char* n, const char* s) {
+__forceinline void TimerBeginList(const char* n, const char* s, unsigned& lo) {
     MonitorStream& m = MonitorStream::getInstance();
     TimerBeginListCommand* h = (TimerBeginListCommand*)m.cur;
     if (h < (TimerBeginListCommand*)m.end) {
         h->name = n;
         h->firstSplit = s;
-        struct { unsigned lo; } t; _ReadWriteBarrier(); *(volatile unsigned*)&t.lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&t.lo;
+        h->setTime(lo);
         m.cur = (char*)(h + 1);
     }
 }
-__forceinline void TimerCmd(const char* n) {
+__forceinline void TimerCmd(const char* n, unsigned& lo) {
     MonitorStream& m = MonitorStream::getInstance();
     TimerSplitCommand* h = (TimerSplitCommand*)m.cur;
     if (h < (TimerSplitCommand*)m.end) {
         h->name = n;
-        h->setTime();
+        h->setTime(lo);
         m.cur = (char*)(h + 1);
     }
 }
@@ -144,7 +145,8 @@ struct LthkWorld {
 // FUNCTION: 00aa96d0
 void LthkWorld::getPenetrations(const hkpCollidable* collA, const hkpCollisionInput& input, hkpCdBodyPairCollector& collector)
 {
-    TimerBeginList("LthkWorld::getPenetrations", "Stbroadphase");
+    union { unsigned lo; hkpTypedBroadPhaseHandle* const* bp; hkpBroadPhaseHandlePair* pp; } u; if (0) ExtUse(&u.lo);
+    TimerBeginList("LthkWorld::getPenetrations", "Stbroadphase", u.lo);
     hkAabb aabb;
     {
         float tolerance = input.m_tolerance - m_margin->m_value * 0.5;
@@ -152,38 +154,23 @@ void LthkWorld::getPenetrations(const hkpCollidable* collA, const hkpCollisionIn
     }
     hkInplaceArray<hkpBroadPhaseHandlePair, 128> hits;
     m_broadPhase->querySingleAabb(aabb, hits);
-    struct { hkpBroadPhaseHandlePair* pair; int typeA; int i; } _s;
-    _s.pair = hits.m_data;
-    _s.typeA = collA->getShape()->getType();
+    hkpBroadPhaseHandlePair* pair = hits.m_data;
+    int typeA = collA->getShape()->getType();
 
-    {
-        MonitorStream& m = MonitorStream::getInstance();
-        TimerSplitCommand* h = (TimerSplitCommand*)m.cur;
-        if (h < (TimerSplitCommand*)m.end) {
-            h->name = "Stnarrowphase";
-            struct { unsigned lo; } t; _ReadWriteBarrier(); *(volatile unsigned*)&t.lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&t.lo;
-            m.cur = (char*)(h + 1);
-        }
-    }
-    for (_s.i = hits.getSize() - 1; _s.i >= 0; _s.pair++, _s.i--) {
-        const hkpTypedBroadPhaseHandle* tp = _s.pair->m_b;
+    TimerCmd("Stnarrowphase", u.lo);
+    int i = hits.getSize() - 1;
+    if (i >= 0) u.bp = &pair->m_b;
+    for (; i >= 0; u.bp += 2, i--) {
+        const hkpTypedBroadPhaseHandle* tp = *u.bp;
         const hkpCollidable* collB = (const hkpCollidable*)tp->getOwner();
         if (collA == collB) continue;
         if (!m_collisionFilter->isCollisionEnabled(*collA, *collB)) continue;
         const hkpShape* shapeB = collB->getShape();
         if (!shapeB) continue;
         int typeB = shapeB->getType();
-        GetPenetrationsFunc f = input.m_dispatcher->getGetPenetrationsFunc(_s.typeA, typeB);
+        GetPenetrationsFunc f = input.m_dispatcher->getGetPenetrationsFunc(typeA, typeB);
         f(*collA, *collB, input, collector);
         if (collector.getEarlyOut()) break;
     }
-    {
-        MonitorStream& m = MonitorStream::getInstance();
-        TimerSplitCommand* h = (TimerSplitCommand*)m.cur;
-        if (h < (TimerSplitCommand*)m.end) {
-            h->name = "lt";
-            struct { unsigned lo; } t; _ReadWriteBarrier(); *(volatile unsigned*)&t.lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&t.lo;
-            m.cur = (char*)(h + 1);
-        }
-    }
+    TimerCmd("lt", u.lo);
 }

@@ -1,0 +1,1 @@
+004edca0	100.0	1500	22	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 98.4%: g_1279078 as TU-static with a reader (scheduler sinks its store below the reserved cmp) + _ReadWriteBarrier between count/reserved and arr zero stores in a GBuf-only Vec(int) ctor (blocks store->load forward, puts mov eax,0x400 after the reserved store)

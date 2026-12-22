@@ -1,75 +1,88 @@
+// STATUS: MATCH
 // FUNCTION: 0x00a62940
-// STATUS: PARTIAL
 // FLAGS: /O2 /GS-
 
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
+typedef float hkReal;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+
+    __forceinline void setMin4(const hkVector4& a, const hkVector4& b) {
+        x = (a.x < b.x) ? a.x : b.x;
+        y = (a.y < b.y) ? a.y : b.y;
+        z = (a.z < b.z) ? a.z : b.z;
+        w = (a.w < b.w) ? a.w : b.w;
+    }
+    __forceinline void setMax4(const hkVector4& a, const hkVector4& b) {
+        if (a.x > b.x) x = a.x; else x = b.x;
+        if (a.y > b.y) y = a.y; else y = b.y;
+        if (a.z > b.z) z = a.z; else z = b.z;
+        if (a.w > b.w) w = a.w; else w = b.w;
+    }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {
+        x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w;
+    }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) {
+        x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w;
+    }
+    __forceinline void mul4(hkReal s) {
+        x *= s; y *= s; z *= s; w *= s;
+    }
 };
 
 struct hkAabb {
-    hkVec4 m_min;
-    hkVec4 m_max;
+    hkVector4 m_min;
+    hkVector4 m_max;
+    __forceinline void includeAabb(const hkAabb& aabb) {
+        m_min.setMin4(m_min, aabb.m_min);
+        m_max.setMax4(m_max, aabb.m_max);
+    }
 };
+
+struct hkTransform;
+extern const hkTransform g_identityTransform;
 
 struct hkShape {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5();
-    virtual void getAabb(const void* t, float tol, hkAabb& out) const;
+    virtual ~hkShape();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void getAabb(const hkTransform& t, hkReal tolerance, hkAabb& out) const;
 };
 
-struct ChildEntry {
-    hkShape* m_shape;
+struct ChildInfo {
+    const hkShape* m_shape;
     char pad[12];
 };
-
-extern unsigned char g_identityTransform[];
 
 class hkListShape {
 public:
     char pad0[0x18];
-    ChildEntry* m_children;
+    ChildInfo* m_childInfo;
     int m_numChildren;
     char pad1[0x10];
-    hkVec4 m_aabbHalfExtents;
-    hkVec4 m_aabbCenter;
+    hkVector4 m_aabbHalfExtents;
+    hkVector4 m_aabbCenter;
 
-    void calcAabb();
+    void recalcAabbExtents();
+    __forceinline const hkShape* getChildShape(int i) const { return m_childInfo[i].m_shape; }
 };
 
-void hkListShape::calcAabb() {
+void hkListShape::recalcAabbExtents() {
     hkAabb aabb;
-    m_children[0].m_shape->getAabb(g_identityTransform, 0.0f, aabb);
+    m_childInfo[0].m_shape->getAabb(g_identityTransform, 0.0f, aabb);
 
-    for (int i = 1; i < m_numChildren; ++i) {
-        hkAabb c;
-        m_children[i].m_shape->getAabb(g_identityTransform, 0.0f, c);
-        aabb.m_min.x = (c.m_min.x <= aabb.m_min.x) ? c.m_min.x : aabb.m_min.x;
-        aabb.m_min.y = (c.m_min.y <= aabb.m_min.y) ? c.m_min.y : aabb.m_min.y;
-        aabb.m_min.z = (c.m_min.z <= aabb.m_min.z) ? c.m_min.z : aabb.m_min.z;
-        aabb.m_min.w = (c.m_min.w <= aabb.m_min.w) ? c.m_min.w : aabb.m_min.w;
-        aabb.m_max.x = (aabb.m_max.x <= c.m_max.x) ? c.m_max.x : aabb.m_max.x;
-        aabb.m_max.y = (aabb.m_max.y <= c.m_max.y) ? c.m_max.y : aabb.m_max.y;
-        aabb.m_max.z = (aabb.m_max.z <= c.m_max.z) ? c.m_max.z : aabb.m_max.z;
-        aabb.m_max.w = (aabb.m_max.w <= c.m_max.w) ? c.m_max.w : aabb.m_max.w;
+    for (int i = 1; i < m_numChildren; i++) {
+        hkAabb t;
+        getChildShape(i)->getAabb(g_identityTransform, 0.0f, t);
+        aabb.includeAabb(t);
     }
 
-    m_aabbHalfExtents.x = aabb.m_max.x - aabb.m_min.x;
-    m_aabbHalfExtents.y = aabb.m_max.y - aabb.m_min.y;
-    m_aabbHalfExtents.z = aabb.m_max.z - aabb.m_min.z;
-    m_aabbHalfExtents.w = aabb.m_max.w - aabb.m_min.w;
-
-    m_aabbHalfExtents.x *= 0.5f;
-    m_aabbHalfExtents.y *= 0.5f;
-    m_aabbHalfExtents.z *= 0.5f;
-    m_aabbHalfExtents.w *= 0.5f;
-
-    m_aabbCenter.x = aabb.m_min.x + aabb.m_max.x;
-    m_aabbCenter.y = aabb.m_min.y + aabb.m_max.y;
-    m_aabbCenter.z = aabb.m_min.z + aabb.m_max.z;
-    m_aabbCenter.w = aabb.m_min.w + aabb.m_max.w;
-
-    m_aabbCenter.x *= 0.5f;
-    m_aabbCenter.y *= 0.5f;
-    m_aabbCenter.z *= 0.5f;
-    m_aabbCenter.w *= 0.5f;
+    m_aabbHalfExtents.setSub4(aabb.m_max, aabb.m_min);
+    m_aabbHalfExtents.mul4(0.5f);
+    m_aabbCenter.setAdd4(aabb.m_min, aabb.m_max);
+    m_aabbCenter.mul4(0.5f);
 }

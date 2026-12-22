@@ -1,0 +1,3 @@
+00a62940	100.0	266	6	/O2 /GS-	improved from 24.5%: stock recalcAabbExtents, setMax4 as if/else, getChildShape(i) inline accessor
+00a675c0	100.0	94	4	/O2 /GS-	improved from 3.8%: getCollisionSpheres (not getOriginalVertices): for(i=n-1;i>=3;i-=4) 4x v.set(fv->m_x(j),..,m_radius); (s++)->setPositionAndRadius(v); then if(i>=0/1/2) tails
+006c30e0	98.4	113	6	default	unchanged: ~60 sink variants (noalias on Token/Mem_FreeOrRelease, restrict nm/q, Resolve2 volatile q/e mixes with nm read inside, by-value entry helper, barrier, NotEq(WString&), J_ nm in loop, if splits) - tok.s load stays after the volatile e stores

@@ -1,0 +1,3 @@
+00c22800	100.0	900	6	/O2 /Gy	improved from 98.3%: MATCH, 12 hkVector4 add4 helper forms per vector hill-climbed (sister 00c21740), last flip by exhaustive pair c[2]xc[3]
+0062d0b0	100.0	600	1	default	improved from 6.8%: MATCH, rewritten with stock hkpCharacterProxyCinfo ctor (Havok 5.1 header), align(16) hkVector4, inline class operator new/delete, phantom stored into cinfo
+00537c20	100.0	2400	12	default	improved from 40.8%: MATCH, shared tail release (no comp=0 at end), comp=0 before Str ctor, flags local with dead ExtUse(&flags) so it spills to a local and dir/errs take the dead param slots, f=flags_in|0x100 then flags=f, joins on a4/f/flags

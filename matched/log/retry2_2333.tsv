@@ -1,0 +1,1 @@
+005fe550	100.0	600	9	default	improved from 97.9%: dead Pad(d.x) block before h + float c = -Dot(h, d) -> MATCH

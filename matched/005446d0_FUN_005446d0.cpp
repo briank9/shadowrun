@@ -1,6 +1,6 @@
+// STATUS: MATCH
 // FUNCTION: 0x005446d0
 // FLAGS: /O2 /Ob2 /Gy /arch:SSE2
-// STATUS: 23.6%
 
 #include <math.h>
 
@@ -32,21 +32,25 @@ struct Sphere {
 };
 
 int Sphere::TestFrustum(FrustumArg* arg) {
+    float t2x = x;
+    float tx = x;
+    float ty = y;
     int overlap = 0;
-    for (int i = 0; i < 5; ++i) {
-        const Plane& p = arg->m_planes[i];
-        float dist = (float)((double)p.b * (double)y + (double)p.a * (double)x + (double)p.c * (double)z + (double)p.d);
+    const Plane* p = arg->m_planes;
+    for (int i = 0; i < 5; ++i, ++p) {
+        float dist = (float)((double)p->b * (double)ty + (double)p->a * (double)t2x + (double)p->c * (double)z + (double)p->d);
         if ((double)dist >= (double)r)
             return 2;
-        if ((double)dist > (double)(0.0f - r))
+        if ((double)dist > (double)(-r))
             overlap = 1;
     }
     if ((double)g_scale_10f2dc4 > g_thresh_f1cd60) {
-        float vx = (float)((double)arg->m_60[3] * (double)y + (double)arg->m_60[0] * (double)x + (double)arg->m_60[6] * (double)z + (double)arg->m_60[9]);
-        float vy = (float)((double)arg->m_60[4] * (double)y + (double)arg->m_60[1] * (double)x + (double)arg->m_60[7] * (double)z + (double)arg->m_60[10]);
-        float vz = (float)((double)arg->m_60[5] * (double)y + (double)arg->m_60[2] * (double)x + (double)arg->m_60[8] * (double)z + (double)arg->m_60[11]);
+        const float* m = arg->m_60;
+        float vx = (float)((double)m[3] * (double)y + (double)arg->m_60[0] * (double)tx + (double)m[6] * (double)z + (double)m[9]);
+        float vy = (float)((double)m[4] * (double)y + (double)m[1] * (double)tx + (double)m[7] * (double)z + (double)m[10]);
+        float vz = (float)((double)m[5] * (double)y + (double)m[2] * (double)tx + (double)m[8] * (double)z + (double)m[11]);
         float len = (float)sqrt((double)((float)((double)vx * (double)vx + (double)vy * (double)vy + (double)vz * (double)vz)));
-        if ((double)(float)((double)len * (double)g_scale_10f2dc4) > (double)r)
+        if ((double)r < (double)(float)((double)len * (double)g_scale_10f2dc4))
             return 2;
     }
     if (!overlap)

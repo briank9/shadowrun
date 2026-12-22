@@ -1,4 +1,4 @@
-// STATUS: 97.0% code identical; only stack-slot coloring differs (rdtsc temps / hits base vs loop pointer / typeA slots)
+// STATUS: 99.6% point-51 timer stamps (address-taken union {stamp, loop ptr}); only the "lt" stamp slot differs (ours shares u at 0x18, original shares the i/tolerance spill slot 0x1c)
 // FLAGS: /O2 /Gy
 // LthkWorld::getClosestPoints (Havok hkpWorld::getClosestPoints variant): broadphase AABB query into an
 // hkInplaceArray<pair,128>, then for every hit run the dispatcher's getClosestPoints function.
@@ -7,11 +7,12 @@
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsMonitorStream;         // 0x195b8f8
 extern unsigned long g_tlsThreadMemory;          // 0x195b754
+void ExtUse(unsigned*);
 
 struct TimerCommand {
     const char* name;
     unsigned time;
-    __forceinline void setTime() { struct { unsigned lo, hi; } t; _ReadWriteBarrier(); *(volatile unsigned*)&t.lo = (unsigned)__rdtsc(); time = *(volatile unsigned*)&t.lo; }
+    __forceinline void setTime(unsigned& lo) { _ReadWriteBarrier(); lo = (unsigned)__rdtsc(); _ReadWriteBarrier(); time = lo; }
 };
 struct TimerBeginListCommand : TimerCommand {
     int pad;
@@ -27,22 +28,22 @@ struct MonitorStream {
     char* end;
     static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-__forceinline void TimerBeginList(const char* n, const char* s) {
+__forceinline void TimerBeginList(const char* n, const char* s, unsigned& lo) {
     MonitorStream& m = MonitorStream::getInstance();
     TimerBeginListCommand* h = (TimerBeginListCommand*)m.cur;
     if (h < (TimerBeginListCommand*)m.end) {
         h->name = n;
         h->firstSplit = s;
-        h->setTime();
+        h->setTime(lo);
         m.cur = (char*)(h + 1);
     }
 }
-__forceinline void TimerCmd(const char* n) {
+__forceinline void TimerCmd(const char* n, unsigned& lo) {
     MonitorStream& m = MonitorStream::getInstance();
     TimerSplitCommand* h = (TimerSplitCommand*)m.cur;
     if (h < (TimerSplitCommand*)m.end) {
         h->name = n;
-        h->setTime();
+        h->setTime(lo);
         m.cur = (char*)(h + 1);
     }
 }
@@ -139,7 +140,9 @@ struct LthkWorld {
 // FUNCTION: 00aa94f0
 void LthkWorld::getClosestPoints(const hkpCollidable* collA, const hkpCollisionInput& input, hkpCdPointCollector& collector)
 {
-    TimerBeginList("LthkWorld::getClosestPoints", "Stbroadphase");
+    // stamp shares its slot with the loop pointer as in the original; the dead call marks it address-taken
+    union { unsigned lo; hkpTypedBroadPhaseHandle* const* bp; hkpBroadPhaseHandlePair* pp; } u; if (0) ExtUse(&u.lo);
+    TimerBeginList("LthkWorld::getClosestPoints", "Stbroadphase", u.lo);
     hkAabb aabb;
     {
         float tolerance = input.m_tolerance - m_margin->m_value * 0.5;
@@ -150,9 +153,11 @@ void LthkWorld::getClosestPoints(const hkpCollidable* collA, const hkpCollisionI
     hkpBroadPhaseHandlePair* pair = hits.m_data;
     int typeA = collA->getShape()->getType();
 
-    TimerCmd("Stnarrowphase");
-    for (int i = hits.getSize() - 1; i >= 0; pair++, i--) {
-        const hkpTypedBroadPhaseHandle* tp = pair->m_b;
+    TimerCmd("Stnarrowphase", u.lo);
+    int i = hits.getSize() - 1;
+    if (i >= 0) u.bp = &pair->m_b;
+    for (; i >= 0; u.bp += 2, i--) {
+        const hkpTypedBroadPhaseHandle* tp = *u.bp;
         const hkpCollidable* collB = (const hkpCollidable*)tp->getOwner();
         if (collA == collB) continue;
         if (!m_collisionFilter->isCollisionEnabled(*collA, *collB)) continue;
@@ -162,5 +167,6 @@ void LthkWorld::getClosestPoints(const hkpCollidable* collA, const hkpCollisionI
         GetClosestPointsFunc f = input.m_dispatcher->getGetClosestPointsFunc(typeA, typeB);
         f(*collA, *collB, input, collector);
     }
-    TimerCmd("lt");
+    TimerCmd("lt", u.lo);
 }
+

@@ -1,4 +1,5 @@
-// STATUS: 97.5% only the two lim[i] range tests differ: original compares memory twice (cmp [x],0xa / cmp [x],1), ours loads once into eax
+// STATUS: MATCH
+template<class T> inline T J_(T x){ return x ? x : x; }
 void __cdecl Net_LockEnter();               // 0x631550
 void __cdecl Network_CheckLockHoldTime();   // 0x631560
 
@@ -66,7 +67,7 @@ struct srGameType {
     ResId id;                               // +0x108
     char pad_110[0x148 - 0x110];
     int f148;                               // +0x148
-    __forceinline bool Open(const unsigned& v) { return (v < 10 && v != 1) || f100; }
+    __forceinline bool Open(const unsigned& v) { return (*J_(&v) < 10 && v != 1) || f100; }
     Group* GetGroup(unsigned i);            // 0x4e70e0
     int SoundEngine_ProcessCallbacks(unsigned team, int* out);
 };

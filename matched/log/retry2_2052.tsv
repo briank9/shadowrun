@@ -1,0 +1,3 @@
+00aa96d0	99.6	3300	26	/O2 /Gy	improved from 98.8%: port of sister 00aa94f0 union {stamp, loop ptr} walking u.bp; only the "lt" stamp slot differs (0x18 vs i/tol slot 0x1c)
+007ac360	100.0	420	2	/O2 /Gy /EHsc /arch:SSE2	improved from 12.3%: MATCH natural loop, thiscall, Vec3* __restrict out, cl unrolls 4x
+00ac4c40	100.0	900	7	/O2 /Gy	improved from 6.0%: MATCH point-51 stamp in union with startTime copy + J_(this) fadd joins
