@@ -3107,3 +3107,12 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Count in the dead parameter's home slot and the loop counter elsewhere, ours swapped, in several inlined array copies -> ONE function-level `int n` shared by all copies.
 - `fld [eax+ebx]` against `add eax,ecx; fld [eax]` in only some of N identical loops -> symbol count, not the loop's form: score errors per copy, find a count with dummies, then replace them site by site: `X()/Y()/Z()` getters on a Vec3 copy (+3), by-value instead of `const int&` parameters.
 - Same family, untested: 00523da0, 00522e00.
+
+## LESSONS: INLINED TEMPLATES (Dec 22; 008e5f90 16.2 -> 100%, sr::Object load function)
+- Same template inlined at some sites, called at others (`operator new[]`, constructor loops) -> cl decides per site from the estimated frequency: enclosing ifs lower it, the number of loops counts too. Do not force sites: write ONE natural template with a visible inline `operator new[]`, then fix the if nesting. A separate later `if (p)` with `p = 0` set earlier gives the same jumps as nesting but different inlining. Compare the called/inlined sequence with the original first (`sig()` in lib.py of that folder).
+- `cmp n,[capacity]; je` in an inlined Resize, registers and spills wrong all over the function -> `if (n != capacity) { ... }`, not `if (n == capacity) return;` (27 -> 9 wrong instructions). Try it wherever that template is inlined.
+- `mov ecx,[key]; cmp ecx,[none]; jne; mov edx,[key+4]; cmp edx,[none+4]` -> a 64-bit integer key, not two dwords.
+- `add [slot],4` plus a separate `add ebx,0x18`, frame 4 bytes too small -> a second counter variable, not `arr[i + 1]`.
+- `lea ebx,[this+off]` before the null test, then `[ebx+4]` -> a list member helper taking the object pointer (`children.Add(child)`).
+- A call result stored in the slot of a variable still used afterwards -> it is an assignment to that variable (`base = Load(...)`). Only two swapped reloads left -> move the declaration of one of the two to the top.
+- Obfuscated floats (`movss [tmp],xmm0; mov eax,[tmp]; je`) -> copy `SecureFloat` from 008dc670 / 008dc5d0.

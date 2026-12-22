@@ -1,58 +1,20 @@
-// STATUS: 16.3% stack frame, reserve inlining and register allocation differ across child and channel loops | improved from 16.3% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <new>
 #include <list>
+struct Obj;
+void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);   // 0x004665d0
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();      // 0x00466680
 struct AllocDesc { void* heap; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
-void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
-void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
-inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
-
-template<class T> struct Array {
-    T* data;
-    int capacity;
-    __forceinline void ResizeKeep(int n, int keep) {
-        if (n == capacity) return;
-        if (n > 0) {
-            T* nd = new (g_allocDesc) T[n];
-            if (data) {
-                int c = keep < capacity ? keep : capacity;
-                while (c) { --c; nd[c] = data[c]; }
-                delete[] data;
-            }
-            data = nd;
-        } else {
-            delete[] data;
-            data = 0;
-        }
-        capacity = n;
-    }
-};
-template<class T> struct Vec {
-    int count;
-    int reserved;
-    Array<T> arr;
-    __forceinline void Reserve(int n, const int& keep) { if (n > reserved) reserved = n; if (n > arr.capacity) arr.ResizeKeep(reserved, keep); }
-    __forceinline void SetCount(int n) { Reserve(n, count); count = n; }
-};
-struct Obj;
-struct HandleEntry { Obj* obj; unsigned tag; };
-extern HandleEntry g_HandleTable[];
-
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  unsigned hh = h;
-  volatile HandleEntry e;
-  e.obj = o; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return ((HandleEntry&)e).obj;
-  return 0;
+inline void* operator new[](unsigned int bytes, AllocDesc& d) {     // 0x004010e1
+    void* p = Mem_AllocWithTlsHeap(bytes, d.heap);
+    if (!p) throw std::bad_alloc();
+    return p;
 }
-void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 template<class T> class GameAlloc {
 public:
   typedef T value_type; typedef T* pointer; typedef T& reference;
@@ -76,18 +38,52 @@ public:
   size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
 };
 template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
-struct InlineAlloc {
-    static void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
-    static __forceinline void* operator new[](unsigned n, AllocDesc& desc) {
-        void* p = Mem_AllocWithTlsHeap(n, desc.heap);
-        if (!p) throw std::bad_alloc();
-        return p;
+
+template<class T> struct Array {
+    T* data;
+    int capacity;
+    __forceinline void Resize(int n, int keep) {
+        if (n != capacity) {
+            if (n > 0) {
+                T* nd = new (g_allocDesc) T[n];
+                if (data) {
+                    int c = keep < capacity ? keep : capacity;
+                    while (c) { --c; nd[c] = data[c]; }
+                    delete[] data;
+                }
+                data = nd;
+            } else {
+                delete[] data;
+                data = 0;
+            }
+            capacity = n;
+        }
     }
+    __forceinline void Resize(int n) { Resize(n, n); }
+    T& operator[](int i) { return data[i]; }
 };
-struct Key {
-    unsigned lo, hi;
-    bool operator!=(const Key& rhs) const { return lo != rhs.lo || hi != rhs.hi; }
+template<class T> struct Vec {
+    int count;
+    int reserved;
+    Array<T> arr;
+    __forceinline void Reserve(int n) { int& r = reserved; if (n > r) r = n; if (n > arr.capacity) arr.Resize(r, count); }
+    __forceinline void SetCount(int n) { Reserve(n); count = n; }
+    T& operator[](int i) { return arr.data[i]; }
 };
+struct HandleEntry { Obj* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o; unsigned hh = h; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return ((HandleEntry&)e).obj;
+  return 0;
+}
+typedef unsigned __int64 Key;                         // resource key, compared as one 64-bit value
 extern Key g_none;
 struct Object;
 struct Type { bool IsA(void*); };
@@ -108,7 +104,7 @@ struct Handle {
     unsigned id;
     __forceinline Obj* Get() const { return Resolve(&g_HandleTable[id & 0xffff], id); }
 };
-struct Ref : InlineAlloc {
+struct Ref {
     unsigned id;
     Ref(); // 008dbd50
     ~Ref(); // 008dbab0
@@ -116,7 +112,7 @@ struct Ref : InlineAlloc {
     Ref& operator=(Obj*); // 0047c770
     __forceinline Ref& operator=(const Ref& r) { return *this = r.Get(); }
 };
-struct Channel : InlineAlloc {
+struct Channel {
     Ref a;
     bool flagA;
     int x;
@@ -126,6 +122,7 @@ struct Channel : InlineAlloc {
     Channel();
     ~Channel();
     void Setup(Obj*, Obj*); // 0047cea0
+    __forceinline void SetBase(Obj* o) { a = o; b = o; }
     __forceinline Channel& operator=(const Channel& o) {
         a = o.a;
         flagA = o.flagA;
@@ -136,52 +133,15 @@ struct Channel : InlineAlloc {
         return *this;
     }
 };
-struct Binding { void* slot; Obj* obj; };
+struct Binding {
+    void* slot;
+    Obj* obj;
+    __forceinline void Set(void* s, Obj* o) { obj = o; slot = s; }
+};
 struct Id {
     int id;
-    Id(); // 00888dd0
-    explicit Id(int i) : id(i) {}
+    Id() : id(0) {}                                   // 0x00888dd0
     void Set(Obj* p) { if (p) id = p->id; else id = 0; }
-};
-struct Ids {
-    int count, reserved;
-    Array<Id> arr;
-    __forceinline void AddFirst(Obj* p) {
-        int i = count;
-        int n = i + 1;
-        if (n > reserved) reserved = n;
-        if (n > arr.capacity) arr.ResizeKeep(reserved, count);
-        count = n;
-        arr.data[i].Set(p);
-    }
-    __forceinline void Add(Obj* p) {
-        int i = count;
-        int n = i + 1;
-        if (n > reserved) reserved = n;
-        if (n > arr.capacity) Resize(reserved, count);
-        count = n;
-        arr.data[i].Set(p);
-    }
-    __forceinline void Resize(int n, int keep) {
-        if (n == arr.capacity) return;
-        if (n > 0) {
-            unsigned bytes = unsigned(n) * sizeof(Id);
-            if (unsigned(n) > 0x3fffffff) bytes = ~0u;
-            Id* dest = (Id*)Mem_AllocWithTlsHeap(bytes, g_allocDesc.heap);
-            if (!dest) throw std::bad_alloc();
-            for (int j = 0; j < n; ++j) new (&dest[j]) Id(0);
-            if (arr.data) {
-                int c = keep < arr.capacity ? keep : arr.capacity;
-                while (c) { --c; dest[c] = arr.data[c]; }
-                delete[] arr.data;
-            }
-            arr.data = dest;
-        } else {
-            delete[] arr.data;
-            arr.data = 0;
-        }
-        arr.capacity = n;
-    }
 };
 struct Record {
     char pad[0x98];
@@ -206,44 +166,32 @@ struct Stream {
 struct WS { wchar_t* data; bool IsBlank(); };
 Stream* Stream_ReadWString(Stream*, WS*);
 struct Context { char pad[12]; int errors; };
-struct Table {
-    int dummy;
-    Table() {}
-    unsigned Find(unsigned*, unsigned);
+struct ClassTable;
+struct ClassKey {
+    unsigned value;
+    ClassKey(const ClassKey& key, const ClassTable* table);   // 0x0048dec0
 };
-extern unsigned g_table;
+extern const ClassTable* g_table;
 extern void* g_childType;
 Obj* Create(void*, const Key&, Context*, int, void*); // 0052ec30
 Obj* Load(const Key&, Context*); // 0049d0f0
 void __stdcall StoreValue(int, int, unsigned);
+union FU { float f; unsigned u; };
+__forceinline unsigned Bits(float f) { FU c; c.f = f; return c.u; }
+__forceinline unsigned Encode(unsigned v, unsigned k) { return (~v & k) | (~k & v); }
 struct Value {
     unsigned key;
     bool enabled;
     int a, b, c;
     unsigned saved;
-    __forceinline void Set(float v) {
-        union { float f; unsigned u; } bits;
-        bits.f = v;
-        unsigned n = bits.u;
-        if (enabled) StoreValue(b, c, n);
-        else saved = (~key & n) | (~n & key);
+    __forceinline void Set(float f) {
+        if (enabled) StoreValue(b, c, Bits(f));
+        else saved = Encode(Bits(f), key);
     }
 };
 #define V4(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); virtual void v##n##d()
-struct List {
-    struct Node { Node *next, *prev; int id; };
-    int heap;
-    Node* head;
-    int count;
-    Node* Buy(Node*, Node*, const int&); // 0046c7b0
-    void Grow(int); // 0046c390
-    __forceinline void push_back(const int& h) {
-        Node* where = head;
-        Node* node = Buy(where, where->prev, h);
-        Grow(1);
-        where->prev = node;
-        node->prev->next = node;
-    }
+struct List : std::list<int, GameAlloc<int> > {
+    void Add(Obj* p) { int id = p ? p->id : 0; push_back(id); }
 };
 struct Object {
     V4(0); V4(1); V4(2); V4(3); V4(4); V4(5); V4(6); V4(7);
@@ -263,7 +211,7 @@ struct Object {
     Array<Ref> assets;
     Vec<Channel> channels;
     Vec<Binding> bindings;
-    Ids ids;
+    Vec<Id> ids;
     char slot[12];
     Value first, second;
     char p2b4[0x28];
@@ -272,16 +220,19 @@ struct Object {
     WS name, other;
     char p330[8];
     bool hasRoot;
-    void ReadBase(Stream*, unsigned, Context*);
-    void vf01(Stream*, unsigned*, Context*);
+    void ReadBase(Stream*, const ClassKey&, Context*);
+    void vf01(Stream*, const ClassKey&, Context*);
 };
 #undef V4
 
 // FUNCTION: 008e5f90
-void Object::vf01(Stream* stream, unsigned* key, Context* ctx) {
-    ReadBase(stream, Table().Find(key, g_table), ctx);
+// Reads the object's stream data, creates its child objects, loads its animation assets and,
+// when the owner has a root resource, builds one animation channel per asset.
+void Object::vf01(Stream* stream, const ClassKey& key, Context* ctx) {
+    ReadBase(stream, ClassKey(key, g_table), ctx);
     if (ctx->errors > 0) return;
 
+    Obj* base = 0;
     float x, y;
     stream->Read(&x, 4);
     first.Set(x);
@@ -299,16 +250,13 @@ void Object::vf01(Stream* stream, unsigned* key, Context* ctx) {
         const Key& id = r->children[i];
         if (id != g_none) {
             Obj* child = Create(0, id, ctx, 4, g_childType);
-            int handle;
-            if (child) handle = child->id;
-            else handle = 0;
-            children.push_back(handle);
+            children.Add(child);
             child->Attach(this);
         }
     }
     state = 0;
     int n = r->size;
-    assets.ResizeKeep(n, n);
+    assets.Resize(n);
     for (int i = 0; i < n; ++i) {
         const Key& id = r->resources[i];
         if (id != g_none)
@@ -322,27 +270,34 @@ void Object::vf01(Stream* stream, unsigned* key, Context* ctx) {
         if (root != g_none) {
             hasRoot = true;
             bindings.SetCount(1);
-            Obj* base = Load(root, ctx);
-            bindings.arr.data[0].obj = base;
-            bindings.arr.data[0].slot = slot;
-            ids.AddFirst(base);
-            if (base) {
-                channels.SetCount(n + 2);
-                Channel& firstChannel = channels.arr.data[0];
-                firstChannel.a = base;
-                firstChannel.b = base;
-                for (int i = 0; i < n; ++i) {
-                    Obj* asset = assets.data[i].Get();
-                    Obj* secondary = Load(asset->secondary, ctx);
-                    ids.Add(secondary);
-                    if (asset->primary != base->key)
-                        ids.Add(Load(asset->primary, ctx));
-                    Channel& channel = channels.arr.data[i + 1];
-                    channel.a = base;
-                    channel.b = base;
-                    channel.Setup(asset, secondary);
-                }
+            base = Load(root, ctx);
+            bindings[0].Set(slot, base);
+            int at = ids.count;
+            ids.SetCount(at + 1);
+            ids[at].Set(base);
+        }
+    }
+    if (base) {
+        channels.SetCount(n + 2);
+        channels[0].SetBase(base);
+        int k = 1;
+        for (int i = 0; i < n; ++i, ++k) {
+            Obj* asset = assets.data[i].Get();
+            Obj* secondary = Load(asset->secondary, ctx);
+            int at = ids.count;
+            ids.SetCount(at + 1);
+            ids[at].Set(secondary);
+            ++at;
+            const Key& primary = asset->primary;
+            if (base->key != primary) {
+                base = Load(primary, ctx);
+                ids.SetCount(at + 1);
+                ids[at].Set(base);
             }
+            Channel& channel = channels[k];
+            channel.a = base;
+            channel.b = base;
+            channels[k].Setup(asset, secondary);
         }
     }
     Finish(ctx);

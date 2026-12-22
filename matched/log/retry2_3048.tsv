@@ -1,0 +1,1 @@
+008e5f90	100.0			/O2 /Gy /EHsc /arch:SSE2 /MD	MATCH: one natural Array/Vec template with visible operator new[]; if nesting; Resize without early return
