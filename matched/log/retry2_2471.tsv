@@ -1,0 +1,1 @@
+00aa77f0	100.0	900	4	/O2 /Gy /arch:SSE2	improved from 95.1%: MATCH; op + first hkLocalArray in one function-scope union (POD local array init/destroy) restores slot sharing lost to the volatile timer

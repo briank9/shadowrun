@@ -2720,7 +2720,7 @@ Operand roles and load order (SSE2):
 - Load order in one inlined call site: give that site its own copy of the helper, or add the missing helper boundary (`static __forceinline float DotTo(...)`, PR #2342; 00969100, 008cfe30).
 - An address-taken float leaf that loads second but should load first: make it a one-float local struct, `struct { float v; } d;`, pass `&d.v` (009608a0). Only for stack locals whose address is taken.
 - An odd term order that scores higher can block the match: go back to the natural order, then change one leaf (00515b20). Run knobs.py on the natural source too, and retest old volatiles (00b65da0).
-- Roles that flip with the COUNT of unused references (repeats every 8; 00bc5900, 006e26f0): one run of 40-100 variants shows whether a function reacts. No effect on x87, integer code or most inline matrix products.
+- Roles that flip with the COUNT of unused references (repeats every 8; 00bc5900, 006e26f0): one run of 40-100 variants shows whether a function reacts. No effect on integer code or most inline matrix products; on Havok x87 code it DOES work (corrected in #2351).
 Havok x87 commutative order:
 - It depends on each leaf's base pointer, not on source order: pointer joins `J_(this)->m_x`, `J_(&input)->m_up` flip it (00b65da0); never on hkVector4 locals held in registers.
 - Go back to the stock Havok form first, then try no-code component self-assigns such as `v.w = v.w;` (00a53d60, 00be3b60).
@@ -2797,3 +2797,13 @@ Same helpers (Begin, sprite draw, vector resize) in 0092aa20, 0092f040, 009316c0
 - Inlined vector resize with `lea edi,val; push; ...` -> `End()` returns a small by-value iterator struct, and `Resize(n)` calls `Resize(n, T())`.
 - Handle check `xor edx,edx; xor edi,edi; cmp; jne; cmp; jne; cmp [slot],edx` -> volatile entry and slot, but read the object back non-volatile.
 - Four zero stores from last member to first -> `x = y = right = bottom = 0` in the constructor body, not an initializer list.
+
+## LESSONS FROM PRs #2349-#2352 (Dec 21, Bryman360; 16 functions matched)
+- Havok x87 last flips: (1) stock Havok source split at the real helper boundaries (getRelVel, applyImpulse as one __forceinline copy per call site), even if it scores lower at first; (2) one random sink of 120-200 variants of unused `const hkReal&` ref counts at about 12 positions x helper copies; (3) continue from the variant where the stuck site is fixed, whatever its score (00c084c0, 00c07aa0, 00bdfa30, 00be0360).
+- A stuck flip can be driven by symbols created elsewhere: change a NEIGHBOUR call's helper copy, not the stuck site (00c084c0).
+- SSE2 leaves react to pointer joins only inside a per-site copy of the helper, `J_(&b)->y`, `J_(&b.z)[0]`; joins on call-site arguments do nothing (006ac770, 0056ba30).
+- Havok timer (rdtsc) slots: timer helper with an `unsigned& lo` parameter; put the temps and the value sharing their slot in one function-scope union (00ac7680, 00a3ff90).
+- /O1 stores a zero to an address-taken local too early -> `noalias` on ALL callees that receive its address; two together were needed (#2351).
+- A reload after a vcall that is off by 4*N is a wrong argument split between two chained calls, not slot order (008733d0).
+- Hill-climbing (flip 1-4 knobs per round from the best, 200 variants) beat plain random sampling (00c07aa0).
+- Joins that only work in pairs: list every value in the small inline helper and sink all pairs (getNewCollisionAgent, #2349).

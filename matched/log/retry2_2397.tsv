@@ -1,0 +1,1 @@
+00b97f28	100.0	900	9	/O1 /Oy- /Gy	improved from 97.8%: __declspec(noalias) on both out-of-line callees taking local addresses (Parse_CompressedStringTable for &v, XuiObj::LookupClass for &cls) fixed the v=0 store position and cls/k-offset load order

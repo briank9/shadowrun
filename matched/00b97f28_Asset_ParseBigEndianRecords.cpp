@@ -1,4 +1,4 @@
-// STATUS: 97.8% SIB order fixed (Rec32*& arr = t->r32 local ref); remaining: cls vs k-offset load order in first r32 store, v=0 store scheduled 5 pushes early
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 #include <stdlib.h>
 #pragma intrinsic(_byteswap_ulong, _byteswap_ushort)
@@ -57,10 +57,10 @@ struct Pool {
 };
 
 struct XuiObj {
-    int LookupClass(unsigned idx, int* out);   // 0xb975f4
+    __declspec(noalias) int LookupClass(unsigned idx, int* out);   // 0xb975f4
 };
 
-long __stdcall Parse_CompressedStringTable(StrOut* out, Target* s, int name, unsigned* outVal,
+__declspec(noalias) long __stdcall Parse_CompressedStringTable(StrOut* out, Target* s, int name, unsigned* outVal,
                                            const unsigned char** cur, unsigned* left, Pool* pool);
 long __stdcall Chunk_ReadHeaderBigEndian(Rec32* s, ChunkHdr* h, XuiObj* tab, const unsigned char** cur,
                                          unsigned* left, Pool* pool);

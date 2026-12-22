@@ -1,4 +1,4 @@
-// STATUS: 99.0% stock Havok form (getRelVel/applyImpulse helpers) + random self-assign/Pad/pointer-join knobs; left: 2 x87 fadd operand orders in the high-block angularVel add3 (impA.y, impB.x)
+// STATUS: MATCH (stock Havok form + knobs; low-block impB.x fmul order is symbol-count driven: one unused `const float&` ref before add3A in applyImpulse1, then add3A leaf forms)
 // FLAGS: /O2 /Gy
 __forceinline float Pad(float a) { float q = a; return q; }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
@@ -16,6 +16,8 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
     __forceinline void add3clobberW(const hkVector4& v) { x += v.x; y += v.y; z += v.z; }
     __forceinline void sub3clobberW(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; }
+    __forceinline void add3A(const hkVector4& v) { (&x)[0] += J_(&v.x)[0]; (*this)(1) += J_(&v.y)[0]; (&x)[2] += (&v.x)[2]; }
+    __forceinline void add3B(const hkVector4& v) { x += J_(&v)->x; y += v(1); (&x)[2] += J_(&v)->z; }
     __forceinline hkSimdReal horizontalAdd3() const { return x + y + z; }
     __forceinline float& operator()(int i) { return (&x)[i]; }
     __forceinline const float& operator()(int i) const { return (&x)[i]; }
@@ -52,10 +54,10 @@ static __forceinline void applyImpulse1(const Jacobian* jac, Accumulator* mA, Ac
         mA->m_linearVel.add3clobberW(linA);
         mB->m_linearVel.sub3clobberW(linB);
         impA.mul4(jac->m_angular[0]);
-    linB.w = Pad(linB.w);
         impB.mul4(jac->m_angular[1]);
-        mA->m_angularVel.add3clobberW(impA);
-        mB->m_angularVel.add3clobberW(impB);
+    const float& dq9_0 = impB.z;
+        mA->m_angularVel.add3A(*J_(&impA));
+        (*J_(&mB->m_angularVel)).add3B(*J_(&impB));
 }
 static __forceinline void applyImpulse2(const Jacobian* jac, Accumulator* mA, Accumulator* mB, float impulse)
 {

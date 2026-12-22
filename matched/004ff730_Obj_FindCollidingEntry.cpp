@@ -1,7 +1,8 @@
-// STATUS: 98.5% only xmm0/xmm1 swapped for sphere center x/y (decl order y,x,z fixes regs but reschedules the first branch)
+// STATUS: MATCH y,x,z decl order fixes xmm0/xmm1; Pad(dx) * Pad(dx) in d2 restores the mode-8 schedule
 #include <math.h>
 #pragma intrinsic(fabs)
 struct Obj;
+__forceinline float Pad(float a) { float q = a; return q; }
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -56,12 +57,12 @@ Obj* Table::FindCollidingEntry(Body* s) {
   for (int i = 0; i < n; i++) {
     Slot* sl = &slots[i];
     if (fabsf(sl->pl.Dist(sp->c)) < sp->r) {
-      float x = sp->c.x; float y = sp->c.y; float z = sp->c.z;
+      float y = sp->c.y; float x = sp->c.x; float z = sp->c.z;
       if (mode == 8) {
         float dx = sl->pos.x - x;
         float dy = sl->pos.y - y;
         float dz = sl->pos.z - z;
-        float d2 = dy * dy + dx * dx + dz * dz;
+        float d2 = dy * dy + Pad(dx) * Pad(dx) + dz * dz;
         float r2 = (sl->rad + sp->r) * (sl->rad + sp->r);
         if (d2 < r2 && sl->Test(&sp->c) == 0)
           return ((Handle*)&own->handles[sl->idx])->Get();
