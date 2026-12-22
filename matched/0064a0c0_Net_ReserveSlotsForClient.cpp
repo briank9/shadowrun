@@ -1,4 +1,4 @@
-// STATUS: 71.1% 71.0 over 1457 bytes (checker 71.1 over TSV 1454), tick sum, registers and final slot copy differ
+// STATUS: MATCH
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -30,22 +30,20 @@ extern LogObj *g_requestLog, *g_moreLog, *g_deniedLog, *g_successLog, *g_fullLog
 
 namespace Netlib {
 struct IdPair {
-  unsigned lo, hi;
-  IdPair() : lo(0), hi(0x80000000) {}
+    unsigned lo, hi;
+    IdPair() : lo(0), hi(0x80000000) {}
+    bool operator==(const IdPair& v) const { return lo == v.lo && hi == v.hi; }
 };
-
 struct Moniker {
     virtual void Build();
     char name[64];
     int reserved;
     const char* GetName() { if (!name[0]) Build(); return name; }
 };
-struct DyconetConnectionIdentifier : IdPair, Moniker {
+struct DyconetConnectionIdentifier : Moniker, IdPair {
     virtual void Build();
-    bool operator==(const DyconetConnectionIdentifier& v) const {
-        const IdPair* src = &v;
-        return lo == src->lo && hi == src->hi;
-    }
+    IdPair Pair() const { const IdPair* p = this; return *p; }
+    void Set(IdPair src) { IdPair::operator=(src); name[0] = 0; }
 };
 struct TimeStamp {
     unsigned time, high;
@@ -58,19 +56,15 @@ struct Reservation {
     TimeStamp stamp;
     Reservation(unsigned, const DyconetConnectionIdentifier&, TimeStamp);
     Reservation& operator=(const Reservation&);
-    void Set(unsigned n, const DyconetConnectionIdentifier& v, TimeStamp t) {
-        const IdPair* src = &v;
-        unsigned lo = src->lo, hi = src->hi;
+    void Set(unsigned n, IdPair v, TimeStamp t) {
         current = n;
         count = n;
-        id.lo = lo;
-        id.hi = hi;
-        id.name[0] = 0;
+        id.Set(v);
         stamp = t;
     }
 };
-struct ClientList { char pad[0xc8]; unsigned used; };
-struct Repl { char pad[8]; ClientList* clients; };
+struct ClientList { char pad[0xc8]; unsigned used; unsigned Used() const { return used; } };
+struct Repl { char pad[8]; ClientList* clients; ClientList* Clients() const { return clients; } };
 struct Server {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();
@@ -100,7 +94,7 @@ struct Server {
 // FUNCTION: 0064a0c0
 bool Server::Net_ReserveSlotsForClient(unsigned n, DyconetConnectionIdentifier& id)
 {
-    unsigned used = repl->clients->used;
+    unsigned used = repl->Clients()->Used();
     unsigned reserved = PurgeExpiredCount();
     unsigned allowed = MaxClients();
     LAZYLOG(log, g_requestLog)
@@ -108,12 +102,13 @@ bool Server::Net_ReserveSlotsForClient(unsigned n, DyconetConnectionIdentifier& 
     if (log->level >= lvl) {
         struct LogStamp {
             unsigned time;
-            volatile unsigned high;
+            volatile unsigned high;     // stored but never read
             LogStamp() : time(0), high(0x80000000) {}
         } t;
         if (state == 7) {
             TimeStamp now = w_timeGetTime();
-            t.time = now.time + skew;
+            unsigned offset = skew, local = now.time;
+            t.time = local + offset;
             t.high = 0;
         }
         Log_FormatMessage(log, "Received request to reserve %u slots for %s at time %u; currently %u used and %u reserved of %u allowed",
@@ -121,7 +116,7 @@ bool Server::Net_ReserveSlotsForClient(unsigned n, DyconetConnectionIdentifier& 
     }
     if (n != 0) {
         for (unsigned i = 0; i < 16; ++i) {
-            if (slots[i].id == id) {
+            if (slots[i].id == *(const IdPair*)&id) {
                 if (slots[i].count >= n) return true;
                 if (reserved - slots[i].count + used + n <= allowed) {
                     LAZYLOG(p, g_moreLog)
@@ -143,7 +138,7 @@ bool Server::Net_ReserveSlotsForClient(unsigned n, DyconetConnectionIdentifier& 
                     LAZYLOG(p, g_successLog)
                     if (p->Enabled())
                         Log_FormatMessage(p, "Successfully reserved slots");
-                    slots[i].Set(n, id, Now());
+                    slots[i].Set(n, id.Pair(), Now());
                     return true;
                 }
             }

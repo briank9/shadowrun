@@ -1,4 +1,4 @@
-// STATUS: 67.0%
+// STATUS: MATCH
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -12,10 +12,10 @@ struct LogObj {
 };
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 
-static LogObj* g_log1;
-static LogObj* g_log2;
-static LogObj* g_log3;
-static LogObj* g_log4;
+extern LogObj* g_log1;
+extern LogObj* g_log2;
+extern LogObj* g_log3;
+extern LogObj* g_log4;
 
 #define LAZYLOG(p, g, a, n) \
     LogObj* p = g; \
@@ -30,7 +30,7 @@ static LogObj* g_log4;
         GetCS()->Leave(); \
     }
 
-static LogObj* g_log5;
+extern LogObj* g_log5;
 
 struct Id { unsigned lo, hi; };
 struct Name {
@@ -50,7 +50,7 @@ struct ConnectionIndex : Name, Index {
     }
 };
 struct Record {
-    char data[0xb4];
+    char data[0xb8];
     Record(const Record& src);                         // 0x63ef50
 };
 struct Tick { unsigned lo, hi; };
@@ -97,12 +97,14 @@ struct Session {
     virtual void Complete();
     char pad4[0x68 - 4];
     int state;
-    char pad6c[0x80 - 0x6c];
+    int pad6c;
+    Tick stateSince;
+    char pad78[0x80 - 0x78];
     int status;
     char pad84[0x6f8 - 0x84];
     const char* name;
-    char pad6fc[0x724 - 0x6fc];
-    unsigned interval, pad720, defaultInterval;
+    char pad6fc[0x71c - 0x6fc];
+    unsigned skew, pad720, measuredSkew;
     char pad728[0xafc - 0x728];
     Record remote;
     char padbb4[0xc10 - 0xbb4];
@@ -117,9 +119,22 @@ struct Session {
     Manager* manager;
     void FormatDycKey();
     void UpdateClockSkew(Tick, Tick, Tick, Tick);
-    void CaptureTimestamp(const int&);
+    void SetState(const int&);
+    unsigned MeasuredSkew() const { return measuredSkew; }
     void ConfigureNetState(Response*);
 };
+
+void w_timeGetTime(Tick* now);
+
+// 00641000: stores the state and when it was entered. Called, but its body is visible here,
+// so cl knows that the constant's temporary does not escape.
+__declspec(noinline) void Session::SetState(const int& newState)
+{
+    Tick now;
+    w_timeGetTime(&now);
+    stateSince = now;
+    state = newState;
+}
 
 // FUNCTION: 0064e270
 void Session::ConfigureNetState(Response* r)
@@ -137,11 +152,13 @@ void Session::ConfigureNetState(Response* r)
         FormatDycKey();
         NetworkAddress* a = CreateNetworkAddress(&remoteId, &r->port, &r->kind, &remote, &remoteIndex);
         a->Register(manager);
-        NetworkAddress* b = CreateNetworkAddress(&localId, GetLocalPort(), GetLocalKind(), &local, &localIndex);
+        const int* kind = GetLocalKind();
+        const int* port = GetLocalPort();
+        NetworkAddress* b = CreateNetworkAddress(&localId, port, kind, &local, &localIndex);
         b->Register(manager);
         UpdateClockSkew(r->sent, r->received, r->requestSent, r->requestReceived);
-        interval = defaultInterval;
-        CaptureTimestamp(4);
+        skew = MeasuredSkew();
+        SetState(4);
         LogObj* p = g_log1;
         status = 6;
         if (!p) {
@@ -161,7 +178,10 @@ void Session::ConfigureNetState(Response* r)
         if (p->level >= p->cfg->level)
             Log_FormatMessage(p, "%s: join failed received from %s, already joined to server", name, r->name);
         status = 2;
-    } else if (code == 4 || code == 5) {
+    } else if (code == 4) {
+        status = 3;
+        Fail(Reason(12));
+    } else if (code == 5) {
         status = 3;
         Fail(Reason(12));
     } else if (code == 2) {

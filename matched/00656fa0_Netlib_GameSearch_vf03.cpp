@@ -1,4 +1,4 @@
-// STATUS: 82.7%
+// STATUS: MATCH
 void __cdecl Network_EnterLock();          // 0x631550
 void __cdecl Network_CheckLockHoldTime();  // 0x631560
 
@@ -10,7 +10,7 @@ struct LockGuard {
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
-struct LogCfg { char pad_0[0x20c]; int level; };
+struct LogCfg { char pad_0[0x20c]; volatile int level; };
 struct LogObj {
     int pad_0;
     LogCfg* cfg;                                 // +4
@@ -37,10 +37,10 @@ extern LogObj *g_new, *g_unjoinable, *g_stale, *g_ignored;
         } \
         GetCS()->Leave(); \
     } \
-    int level = *(volatile int*)&p->cfg->level;
+    int level = p->cfg->level;
 
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
-struct Allocator { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+struct Allocator { virtual void s0(); virtual void s1(); virtual void s2(); virtual void* Alloc(unsigned size, MemTag tag);
                    virtual void Free(void* p, MemTag tag); };
 extern Allocator* g_allocator;
 
@@ -136,9 +136,27 @@ struct Ring {
     char data[0x14];
     bool Find(const SessionId&);           // 0x656270
 };
+struct PeerNode {
+    Peer* value;
+    PeerNode* next;
+    PeerNode* prev;
+    static void* operator new(unsigned size) { Allocator* a = g_allocator; return a->Alloc(size, MemTag(0x18)); }
+    static void operator delete(void* p);
+    PeerNode() {}
+    PeerNode(Peer* const& v, PeerNode* n, PeerNode* p) : value(v), next(n), prev(p) {}
+};
 struct PeerList {
-    char data[0x1c];
-    void Append(Peer* const&);              // 0x655020
+    int pad_0[3];
+    PeerNode sentinel;
+    int count;
+    inline void Append(Peer* const& v) {
+        PeerNode* tail = sentinel.prev;
+        PeerNode* head = &sentinel;
+        PeerNode* n = new PeerNode(v, head, tail);
+        tail->next = n;
+        head->prev = n;
+        ++count;
+    }              // 0x655020
     Peer* Find(const SessionId&);          // 0x656190
 };
 struct GameSearch {
@@ -171,7 +189,7 @@ void GameSearch::vf03()
     Listener* owner = listener;
     bool started = active;
     if (started) {
-        __declspec(align(8)) TimeStamp now;
+        TimeStamp now;
         w_timeGetTime(&now);
         if (!op.active && !finished && !stamp.IsSet()) {
             if (Start()) {
@@ -223,32 +241,19 @@ void GameSearch::vf03()
             if (!ring.Find(keys.session)) {
                 Peer* peer = peers.Find(keys.session);
                 if (peer) {
-                    LogObj* log = g_existing;
-                    if (log == 0) {
-                        GetCS()->Enter();
-                        log = g_existing;
-                        if (!log) {
-                            static LogObj s(0, "network:GameSearch");
-                            log = &s;
-                            g_existing = log;
-                        }
-                        GetCS()->Leave();
-                    }
-                    Peer* current = peer;
-                    int level = log->cfg->level;
+                    SEARCH_LOG(log, g_existing)
                     if (log->level >= level)
-                        Log_FormatMessage(log, "search returned existing session %S, updating", current->name);
-                    current->Update(r);
+                        Log_FormatMessage(log, "search returned existing session %S, updating", peer->name);
+                    peer->Update(r);
                 } else {
                     Address addr;
                     addr.Set(r->address);
                     if (addr.Differs(local)) {
-                        Peer* created = Create(keys, r);
-                        if (!created->Unjoinable()) {
+                        peer = Create(keys, r);
+                        if (!peer->Unjoinable()) {
                             ++resultCount;
-                            peer = created;
                             peers.Append(peer);
-                            if (owner) owner->Add(created);
+                            if (owner) owner->Add(peer);
                             SEARCH_LOG(log, g_new)
                             if (log->level >= level)
                                 Log_FormatMessage(log, "search returned new session %S", peer->name);
@@ -256,9 +261,7 @@ void GameSearch::vf03()
                             SEARCH_LOG(log, g_unjoinable)
                             if (log->level >= level)
                                 Log_FormatMessage(log, "discarding unjoinable advertisement %I64x", r->low, r->high);
-                            Peer* stale = created;
-                            stale->~Peer();
-                            Wrap_FreeWithAllocator(stale);
+                            delete peer;
                         }
                     } else {
                         SEARCH_LOG(log, g_stale)

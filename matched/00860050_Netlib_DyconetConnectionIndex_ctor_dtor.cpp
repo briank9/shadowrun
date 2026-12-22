@@ -1,4 +1,4 @@
-// STATUS: 80.4%
+// STATUS: MATCH
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -33,6 +33,7 @@ struct BitStream {
   void WriteByte(unsigned char*, unsigned);
   void Flag(bool& flag) { if (mode == 2) Read(&flag); else Write(&flag); }
   void Put(unsigned v, unsigned bits) { WriteBits(&v, bits); }
+  void PutByte(unsigned char v, unsigned bits) { WriteByte(&v, bits); }
 };
 struct IdHolder { unsigned id; };
 struct ConnBase { char pad[0x44]; };
@@ -66,6 +67,7 @@ struct Peer {
 struct Network {
   char pad0[0x10d];
   bool host;
+  bool Host() const { return host; }
   char pad10e[0x134-0x10e];
   unsigned ms;
 };
@@ -129,10 +131,16 @@ struct Iter {
   Item* item;
   Component** cur;
   Component** end;
+  bool More() const { return cur != end; }
   Component* Next() { return *cur++; }
+  Component*& NextRef() { return *cur++; }
 };
 struct Item {
-  void Components(Iter*);
+  int pad0;
+  Component** first;
+  Component** last;
+  // 0085ed80: called, but its body is visible here, so cl knows the iterator does not escape
+  __declspec(noinline) void Components(Iter* d) { d->cur = 0; d->end = 0; d->item = this; d->cur = first; d->end = last; }
   void Write(BitStream*, EncodeCtx*);
 };
 int Compare(const void*, const void*);
@@ -157,9 +165,10 @@ struct World {
 
 // FUNCTION: 00860050
 bool World::Encode(BitStream* s, bool filter, float delta, Peer* peer) {
-  Iter it1, it2, scan, write, skip;
-  unsigned ms = g_net->ms;
+  Network* net = g_net;
+  unsigned ms = net->ms;
   bool sent = false;
+  int i;
   EncodeCtx ctx;
   ctx.time = ms / 1000.0;
   ctx.ms = ms;
@@ -172,7 +181,7 @@ bool World::Encode(BitStream* s, bool filter, float delta, Peer* peer) {
   ctx.registry = &g_registry;
   ctx.key.Set(AsId(&conn)->id);
   ctx.delta = delta;
-  if (g_net->host) {
+  if (net->Host()) {
     if (peer) {
       ctx.peer = peer;
       ctx.key.Set(AsId(&peer->conn)->id);
@@ -191,18 +200,21 @@ bool World::Encode(BitStream* s, bool filter, float delta, Peer* peer) {
     itemBits = 16;
     componentBits = 9;
   }
-  unsigned tier = 3;
   unsigned rate = 10000000;
+  unsigned tier = 3;
   unsigned budget = rate;
-  if (frequency > 28) {
+  if (frequency > 0) {
     budget = rate / frequency;
-    if (peer && g_net->host && peer->info->connected) {
-      rate = peer->info->rate;
-      budget = rate / frequency;
-      if (budget < 1500) tier = 0;
-      else if (budget < 2500) tier = 1;
-      else if (budget < 5000) tier = 2;
-      else tier = 3;
+    if (peer && net->Host()) {
+      RateInfo* info = peer->info;
+      if (info->connected) {
+        rate = info->rate;
+        budget = rate / frequency;
+        if (budget < 1500) tier = 0;
+        else if (budget < 2500) tier = 1;
+        else if (budget < 5000) tier = 2;
+        else tier = 3;
+      }
     }
   }
   g_totalRate += rate;
@@ -216,9 +228,10 @@ bool World::Encode(BitStream* s, bool filter, float delta, Peer* peer) {
     case 3: ++g_qualityCounts[3]; break;
   }
   ctx.quality = tier;
-  unsigned overhead = (itemBits + 1) * n + (fixedBits + componentBits);
+  unsigned perItem = (itemBits + 1) * n, base = fixedBits + componentBits;
+  unsigned overhead = base + perItem;
   if (remaining < overhead + 34) {
-    static LogSlot* s_p;
+    static LogSlot* volatile s_p;   // volatile: also keeps cl from sharing stack slots in this function
     LogSlot* p = s_p;
     if (p == 0) {
       CritSect_EnterAddRef();
@@ -239,11 +252,11 @@ bool World::Encode(BitStream* s, bool filter, float delta, Peer* peer) {
   remaining -= overhead + 34;
   unsigned queued = 0;
   if (!filter) {
-    for (int i = 0; i < n; ++i) {
+    for (i = 0; i < n; ++i) {
+      Iter it1;
       items[i]->Components(&it1);
-      Component** curit1 = it1.cur;
-      while (curit1 != it1.end) {
-        Component* c = (*curit1++);
+      while (it1.More()) {
+        Component* c = it1.Next();
         c->selected = false;
         if (c->Eligible(&ctx, tier*3)) {
           c->priority = c->age[ctx.key.id] + 1;
@@ -255,14 +268,13 @@ bool World::Encode(BitStream* s, bool filter, float delta, Peer* peer) {
           ++g_skipped[c->type];
         }
       }
-      it1.cur = curit1;
     }
   } else {
-    for (int i = 0; i < n; ++i) {
+    for (i = 0; i < n; ++i) {
+      Iter it2;
       items[i]->Components(&it2);
-      Component** curit2 = it2.cur;
-      while (curit2 != it2.end) {
-        Component* c = (*curit2++);
+      while (it2.More()) {
+        Component* c = it2.Next();
         c->selected = false;
         if (!c->Skip() && c->Eligible(&ctx, tier*3)) {
           c->priority = c->age[ctx.key.id] + 1;
@@ -274,7 +286,6 @@ bool World::Encode(BitStream* s, bool filter, float delta, Peer* peer) {
           ++g_skipped[c->type];
         }
       }
-      it2.cur = curit2;
     }
   }
   Sort(queue, queued, sizeof(Component*), Compare);
@@ -292,54 +303,44 @@ bool World::Encode(BitStream* s, bool filter, float delta, Peer* peer) {
       ++g_deferred[c->type];
     }
   }
-  for (int i = 0; i < n; ++i) {
+  for (i = 0; i < n; ++i) {
     Item* item = items[i];
     bool any = false;
     unsigned index = 0;
+    Iter scan;
     item->Components(&scan);
-    Component** curscan = scan.cur;
-    if (curscan != scan.end) {
-      do {
-        if ((*curscan++)->selected) any = true;
-      } while (curscan != scan.end);
-      scan.cur = curscan;
-    }
+    while (scan.More())
+      if (scan.NextRef()->selected) any = true;
     if (any) {
       item->Write(s, &ctx);
       ++g_itemsWritten;
+      Iter write;
       item->Components(&write);
-      Component** curwrite = write.cur;
-      if (curwrite != write.end) {
-        do {
-          Component* c = (*curwrite++);
-          if (c->selected) {
-            sent = true;
-            if (!c->SkipTrue(&ctx)) { bool value = true; s->Flag(value); }
-            c->WriteHeader(s,&ctx);
-            c->WriteData(s,&ctx);
-            c->WriteIndex(s,&ctx,index);
-            c->Finish(true,s,&ctx);
-          } else if (!c->SkipFalse(&ctx)) {
-            bool value = false;
-            s->Flag(value);
-          }
-          ++index;
-        } while (curwrite != write.end);
-        write.cur = curwrite;
+      while (write.More()) {
+        Component* c = write.Next();
+        if (c->selected) {
+          sent = true;
+          if (!c->SkipTrue(&ctx)) { bool value = true; s->Flag(value); }
+          c->WriteHeader(s, &ctx);
+          c->WriteData(s, &ctx);
+          c->WriteIndex(s, &ctx, index);
+          c->Finish(true, s, &ctx);
+        } else if (!c->SkipFalse(&ctx)) {
+          bool value = false;
+          s->Flag(value);
+        }
+        ++index;
       }
       if (ctx.version >= 2) {
-        unsigned char end = 0xd9;
-        s->WriteByte(&end,8);
+        s->PutByte(0xd9, 8);
       }
     } else {
       s->Flag(any);
       ++g_itemsEmpty;
+      Iter skip;
       item->Components(&skip);
-      Component** curskip = skip.cur;
-      if (curskip != skip.end) {
-        do { ++g_empty[(*curskip++)->type]; } while (curskip != skip.end);
-        skip.cur = curskip;
-      }
+      while (skip.More())
+        ++g_empty[skip.Next()->type];
     }
   }
   return sent;

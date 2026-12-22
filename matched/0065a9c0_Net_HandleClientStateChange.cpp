@@ -1,4 +1,4 @@
-// STATUS: 81.8% log threshold registers and virtual add argument scheduling differ, actual 2024 incl jump table (TSV 111)
+// STATUS: MATCH
 struct CS { void Enter(); void Leave(); };
 CS* __cdecl GetCS(void);
 struct LogCfg { char pad_0[0x20c]; int level; };
@@ -61,10 +61,20 @@ struct Moniker {
     const char* Text() { if (!name[0]) Format(); return name; }
 };
 struct Session {
-    struct Dispatch {
-        void* pad[0x34/4];
-        void (__thiscall *Add)(Session*, Record*, void*, int*, int*, Record*, bool, bool);
-    } *vt;
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void Add(Record*, void*, int*, int*, Record*, bool, bool);   // vtable +0x34
     char pad[0xc54];
     Record authority;
     char pad2[8];
@@ -113,7 +123,8 @@ void Net::HandleClientStateChange(Event* event) {
             STATUS_LOG(2, 1, "network:status", "ignoring the dyconet client add of a stale local client");
         } else {
             Session* s = session;
-            s->vt->Add(s, key, event->info, &event->fieldD4, &event->fieldD8, &event->record,
+            void* info = event->info;
+            s->Add(key, info, &event->fieldD4, &event->fieldD8, &event->record,
                        key->Matches(s->authority), key->Matches(s->address));
         }
         break;

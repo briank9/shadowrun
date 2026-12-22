@@ -3335,3 +3335,13 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Product order wrong only at scattered calls -> for DIAGNOSIS put k dummy locals into the helper of one early call and tabulate which offsets make each later call right (repeats every 8 to 16 symbols): t1.py, t2.py in matched/scratch/hard_00569740/. For a call no helper form fixes, take about 1,500 random samples and compare how often each named member reference appears among the hits (e1.py, e4.py).
 - One cl call with 100 files and full UNC paths hung for 8 minutes; 45 files per call was fine.
 - OPEN: 37 differing lines, all product order; the named references are a stand-in for about 9 function-level symbols whose origin is unknown. No further gain from about 8,300 variants.
+
+## LESSONS: FIVE NETWORKING FUNCTIONS (Dec 22; 0065a9c0 83.6, 00656fa0 82.7, 00860050 80.4, 0064a0c0 71.0, 0064e270 67.0 -> all 100%)
+- FIRST check member offsets and constants for wrong numbers: 0064e270 (`Record` is 0xb8 bytes, not 0xb4) and 00860050 (`> 28` was `> 0`) both had some.
+- eax/ecx/edx rotated by one from some point to the end -> a by-value getter on the FIRST load where it starts (0064e270, 59 -> 98.6% from one getter). Call tails in if/else arms not merged as in the original is usually the same rotation.
+- A slot not shared although its scope ended, and it is passed by reference to a callee -> give that callee a visible `__declspec(noinline)` body (0064e270, 00656fa0, 00860050). Separate slots everywhere -> look for a missing `volatile`: one volatile access, even in an inlined helper, turned off slot sharing for the whole function (00860050, 0085f1e0).
+- `cmp 4; jne; BLOCK; cmp 5; je BLOCK` with a backwards jump -> two `else if` arms with the same body, not `||`.
+- 8-byte member read before the destination address -> pass the pair by value through a getter (0064a0c0, 73.7 -> 89.7%). `mov eax,[mem]; mov ecx,[stack]; lea ebx,[ecx+eax]` -> both operands in named locals.
+- Vtable pointer kept across nested calls and the slot loaded late -> name one pointer argument (0065a9c0). `mov r,[cfg]; mov r,[r+20c]; cmp [log+8],r` -> `volatile int` threshold (00656fa0).
+- Iterator field in a register across virtual calls, stored back after the loop -> visible body of the function that fills the iterator. `mov ecx,eax; mov ecx,[ecx]; add eax,4` -> `T*& Next() { return *cur++; }`. Only permuted slots left -> one shared `int i` for all loops (00860050, 97.5 -> 99.9%).
+- Untried relatives: 0064a020 88.5%, 00649b90 88.3%, 00647e70 88.2%.
