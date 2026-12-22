@@ -1,4 +1,7 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 // TARGET: 0x00ac5d30
+// STATUS: 5.7% - timer read placed after a barrier as in the matched monitor-stream siblings
 // FUNCTION: 0x00ac5d30
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /arch:SSE2
 // NAME: hkSimulation::vf03
@@ -61,6 +64,7 @@ int hkSimulation::vf03(float dt) {
     TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsTimer);
     if (tb->cur < tb->end) {
         *(const char**)tb->cur = "TtSimulate";
+        _ReadWriteBarrier();
         volatile unsigned ts = (unsigned)__rdtsc();
         *(unsigned*)(tb->cur + 4) = ts;
         tb->cur += 12;
@@ -78,6 +82,7 @@ int hkSimulation::vf03(float dt) {
             tb = (TimerBuf*)TlsGetValue(g_tlsTimer);
             if (tb->cur < tb->end) {
                 *(const char**)tb->cur = "Et";
+                _ReadWriteBarrier();
                 volatile unsigned ts = (unsigned)__rdtsc();
                 *(unsigned*)(tb->cur + 4) = ts;
                 tb->cur += 12;
@@ -98,6 +103,7 @@ int hkSimulation::vf03(float dt) {
     tb = (TimerBuf*)TlsGetValue(g_tlsTimer);
     if (tb->cur < tb->end) {
         *(const char**)tb->cur = "Et";
+        _ReadWriteBarrier();
         volatile unsigned ts = (unsigned)__rdtsc();
         *(unsigned*)(tb->cur + 4) = ts;
         tb->cur += 12;

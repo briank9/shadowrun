@@ -1,4 +1,4 @@
-// STATUS: 94.9% only scheduling differs: [esi]=4 store before xor ebx,ebx; mov ecx,esi before the +0x124 byte store
+// STATUS: 94.9% - unneeded volatile removed; only scheduling differs: [esi]=4 store before xor ebx,ebx; mov ecx,esi before the +0x124 byte store
 // Constructor: two refcounted strings at +0x18/+0x1c (dtor 0x40152d), handle pairs, a Registry (3 maps,
 // ctor 0x67ff50, dtor 0x6a3eb0) at +0x50, two Class_SetHandle ids, and two Netlib::IdB identifiers at +0xd0/+0x120.
 namespace Netlib {
@@ -31,7 +31,7 @@ struct Id {
 };
 
 struct Cfg {
-  volatile int fa4, fa8, fac, fb0;      // +0xa4
+  int fa4, fa8, fac, fb0;      // +0xa4
   int padb4;
   volatile int fb8, fbc, fc0, fc4;      // +0xb8
   Cfg() : fa4(10), fa8(10), fac(6), fb0(6), fb8(0), fbc(0), fc0(0), fc4(0) {}

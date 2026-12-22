@@ -1,5 +1,5 @@
 // COMPILER: RTM
-// STATUS: 31.4% register rotation at focus type checks, bounds copy and cleanup layout differ
+// STATUS: 31.5% - unneeded volatile removed; register rotation at focus type checks, bounds copy and cleanup layout differ
 // HUD nameplates and focus indicators.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" double __cdecl fabs(double);
@@ -24,7 +24,7 @@ template<class T> struct Handle {
         volatile HandleEntry* p = &g_HandleTable[h & 0xffff];
         void* obj = p->obj;
         unsigned tag = p->tag;
-        unsigned id = static_cast<const volatile Handle*>(this)->h;
+        unsigned id = static_cast<const Handle*>(this)->h;
         volatile HandleEntry e;
         e.obj = obj;
         e.tag = tag;

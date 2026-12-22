@@ -1,4 +1,6 @@
-// STATUS: PARTIAL 92.9% (182/182 bytes; jnp vs jp on float compare, rdtsc vs str store order)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+// STATUS: MATCH - old hacks removed, natural source form
 // FUNCTION: 00ac4a40
 // FLAGS: /O2 /Gy /EHsc
 
@@ -25,6 +27,7 @@ static inline void hkTimerBegin(const char* name) {
     ProfEntry* cur = s->cur;
     if (cur < s->end) {
         cur->name = name;
+        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         cur->time = t;
         s->cur = cur + 1;
@@ -58,7 +61,7 @@ struct hkSimulation {
 int __thiscall hkSimulation::vf05() {
     float t = getTime();
     curTime = t;
-    if (!(stepTime <= t) && world->f140 != 0) {
+    if (stepTime <= t && world->f140 != 0) {
         hkTimerBegin("TtPostSimulateCb");
         hk_00accb50(world);
         hkTimerBegin(g_str_00f2f250);

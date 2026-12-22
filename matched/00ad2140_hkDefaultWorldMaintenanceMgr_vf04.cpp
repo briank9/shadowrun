@@ -1,8 +1,8 @@
-// STATUS: 11.5% (from twin 00ad2030)
+// STATUS: 14.1% - timer read placed after a barrier as in the matched monitor-stream siblings; unneeded memory barrier removed; from twin 00ad2030)
 // FUNCTION: 00ad2140
 // FLAGS: /O2 /Gy
 #include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+#pragma intrinsic(__rdtsc)
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long g_tlsIndex;
@@ -38,7 +38,6 @@ void hkDefaultWorldMaintenanceMgr::vf04(World* w, const float* dt) {
     if (p < tb->m_end) {
         p[0] = (unsigned int)"LtMaintenance";
         p[3] = (unsigned int)"StSplit";
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         p[1] = t;
         tb->m_cur = p + 4;
@@ -49,7 +48,6 @@ void hkDefaultWorldMaintenanceMgr::vf04(World* w, const float* dt) {
         p = tb->m_cur;
         if (p < tb->m_end) {
             p[0] = (unsigned int)"StResetTime";
-            _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             p[1] = t;
             tb->m_cur = p + 3;
@@ -61,7 +59,6 @@ void hkDefaultWorldMaintenanceMgr::vf04(World* w, const float* dt) {
         p = tb->m_cur;
         if (p < tb->m_end) {
             p[0] = (unsigned int)"StCheckDeactOld";
-            _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             p[1] = t;
             tb->m_cur = p + 3;
@@ -72,7 +69,6 @@ void hkDefaultWorldMaintenanceMgr::vf04(World* w, const float* dt) {
     p = tb->m_cur;
     if (p < tb->m_end) {
         p[0] = (unsigned int)"";
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         p[1] = t;
         tb->m_cur = p + 3;

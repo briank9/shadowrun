@@ -1,10 +1,9 @@
-// STATUS: 81.8% (from twin 004ced90)
-#include <intrin.h>
+// STATUS: MATCH - old hacks removed, natural source form
+struct V4 { float x, y, z, w; V4& operator=(const V4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
 struct Blk {
     float p0, p1, p2;
     float c;
-    float v0, v1, v2;
-    char npad3[4]; float f;
+    V4 v; float f;
     int a;
     int b;
     int z;
@@ -18,10 +17,7 @@ Blk* Blk::Init(const float* src, int aa, int bb, float ff) {
     float k = g_c0;
     b = bb;
     z = 0;
-    v0 = src[0];
-    v1 = src[1];
-    v2 = src[2];
-    _ReadWriteBarrier();
+    v = *(const V4*)src;
     c = k;
     return this;
 }

@@ -1,4 +1,4 @@
-// STATUS: 30.0%
+// STATUS: 30.0% - unneeded volatile removed
 // FLAGS: /O2 /Ob1 /Gy /EHsc /arch:SSE2 /MD
 #include <float.h>
 #include <math.h>
@@ -80,7 +80,7 @@ struct HandleEntry { Target* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline Target* ResolveMid(HandleEntry* p, const unsigned& h) {
-  volatile HandleEntry* q = p;
+  HandleEntry* q = p;
   Target* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o; unsigned hh = h; e.tag = t;

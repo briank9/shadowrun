@@ -1,5 +1,5 @@
 // FLAGS: /O2 /Gy /EHsc /MD
-// STATUS: 31.5%
+// STATUS: 31.5% - unneeded volatile removed
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                                  // 0x11e86d8
@@ -335,7 +335,7 @@ struct Actor {
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __forceinline void* ResolveMid(HandleEntry* p, const unsigned& h) {
-    volatile HandleEntry* q = p;
+    HandleEntry* q = p;
     void* o = q->obj; unsigned t = q->tag;
     volatile HandleEntry e;
     e.obj = o;

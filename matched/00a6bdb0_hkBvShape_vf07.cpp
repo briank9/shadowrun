@@ -1,4 +1,6 @@
-// STATUS: 92.4% same 157B, rdtsc scheduled before label store
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+// STATUS: MATCH - timer read placed after a barrier as in the matched monitor-stream siblings
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)
@@ -6,7 +8,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern "C" unsigned long g_tls;
 struct ProfEntry {
     const char* name;
-    volatile unsigned int time;
+    unsigned int time;
     int pad8;
 };
 struct ProfStream {
@@ -18,6 +20,7 @@ struct ProfStream {
         ProfEntry* p = cur;
         if (p < end) {
             p->name = s;
+            _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             p->time = t;
             cur = p + 1;
@@ -48,6 +51,6 @@ char* __thiscall hkBvShape::vf07(char* out, void* a, Collector* c) {
     if (*out) {
         c->keys[c->depth] = 0;
     }
-    ((ProfStream*)TlsGetValue(g_tls))->log("end_label");
+    ((ProfStream*)TlsGetValue(g_tls))->log("Et");
     return out;
 }

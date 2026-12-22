@@ -1,4 +1,4 @@
-// STATUS: 90.0% 1320 of 1325 bytes, player lookup registers, lock cleanup and static vector initialization differ
+// STATUS: 90.0% - unneeded volatile removed; 1320 of 1325 bytes, player lookup registers, lock cleanup and static vector initialization differ
 #define V4(s) virtual void s##a(); virtual void s##b(); virtual void s##c(); virtual void s##d();
 #define V16(s) V4(s##a) V4(s##b) V4(s##c) V4(s##d)
 
@@ -22,7 +22,7 @@ struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __forceinline void* Resolve(HandleEntry* p, unsigned h)
 {
-    volatile HandleEntry* q = p;
+    HandleEntry* q = p;
     void* o = q->obj;
     unsigned tag = q->tag;
     volatile HandleEntry e;

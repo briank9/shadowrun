@@ -1,4 +1,4 @@
-// STATUS: 74.1% (was 73.8%) direct dir = t + Vec3(...) and Vec3 t = dir * (3.0 / len); remaining esi<->edi swap and xmm scheduling
+// STATUS: 74.1% - unneeded volatile removed; was 73.8%) direct dir = t + Vec3(...) and Vec3 t = dir * (3.0 / len); remaining esi<->edi swap and xmm scheduling
 // sr::srAI member (mislabelled gaia::AIMap_PositionInfo::ctor_dtor): build a probe sphere 3 units ahead of the
 // actor's facing, then wake every threat entry it overlaps.
 #include <math.h>
@@ -71,7 +71,7 @@ struct Body {
 };
 struct Target {
     char pad_0[0x492];
-    volatile bool upd;        // +0x492
+    bool upd;        // +0x492
     void UpdateStep();        // 0x5d1740
 };
 

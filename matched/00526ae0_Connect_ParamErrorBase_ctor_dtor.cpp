@@ -1,4 +1,4 @@
-// STATUS: 93.4%
+// STATUS: 93.4% - unneeded volatile removed
 // FUNCTION: 00526ae0
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
@@ -42,7 +42,7 @@ extern HandleEntry g_HandleTable[];
 
 __forceinline Target* ResolveH(HandleEntry* p, unsigned h) {
   unsigned hh = h;
-  volatile HandleEntry* q = p;
+  HandleEntry* q = p;
   Target* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   unsigned __int64 b = hh;

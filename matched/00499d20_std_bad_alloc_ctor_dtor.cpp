@@ -1,4 +1,4 @@
-// STATUS: 59.1% chunk iteration, list insertion and stack slots differ
+// STATUS: 59.1% - unneeded volatile removed; chunk iteration, list insertion and stack slots differ
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -116,7 +116,7 @@ void MappedFile::SubmitRead(Request* req)
     c->flags = At(j)->flags + 1;
     switch (*(volatile unsigned*)&c->flags & 0xc000) {
     case 0:
-      *(volatile unsigned*)&c->flags = (*(volatile unsigned*)&c->flags & 0xffff7fff) | 0x4000;
+      *(volatile unsigned*)&c->flags = (*(unsigned*)&c->flags & 0xffff7fff) | 0x4000;
       // Fall through to queue the read.
     case 0x4000:
     case 0x8000:

@@ -1,5 +1,5 @@
 // FUNCTION: 0x00a52e30
-// STATUS: PARTIAL 6.5%
+// STATUS: 6.5% - unneeded memory barrier removed; PARTIAL 6.5%
 // NAME: hkCapsuleShape::vf07
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 
@@ -26,7 +26,6 @@ static __inline void mon_begin(const char* name) {
     unsigned int* p = m->cur;
     if (p < m->end) {
         p[0] = (unsigned int)name;
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         p[1] = t;
         m->cur = p + 3;
@@ -39,7 +38,6 @@ static __inline void mon_end() {
     unsigned int* p = m->cur;
     if (p < m->end) {
         p[0] = 0x00f2f250;
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         p[1] = t;
         m->cur = p + 3;

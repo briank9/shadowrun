@@ -1,4 +1,4 @@
-// STATUS: 88.6% exact 176/176-byte shape; volatile unsigned int vi = idx hoisted before InterlockedExchangeAdd and used in PushFree matches &state in ebp, old in ebx, and full loop tail; only ebx vs esi swap for idx and push/spill ordering remain
+// STATUS: MATCH - old hacks removed, natural source form
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* dst, long xchg, long cmp);
 extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(volatile long* dst, long val);
 
@@ -10,7 +10,6 @@ static __forceinline bool PushFree(volatile long* p, Slot* slots, unsigned int i
     long cur = *p;
     long old;
     St nw;
-    nw.v = vi;
     for (;;) {
         old = cur;
         slots[vi].next = (short)(old >> 16);
@@ -43,7 +42,7 @@ struct Pool {
 bool Pool::ReleaseSlot(unsigned int addr)
 {
     unsigned short idx = (unsigned short)((unsigned short)((unsigned short)addr - (unsigned short)base) / (int)stride);
-    volatile unsigned int vi = idx;
+    unsigned int vi = idx;
     InterlockedExchangeAdd(&used, -(int)slots[idx].size);
     slots[idx].size = 0;
     return PushFree(&state, slots, idx, vi);

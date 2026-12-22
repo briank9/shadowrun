@@ -1,4 +1,6 @@
-// STATUS: 34.3% 168/172B, rdtsc vs label store order and register choice
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+// STATUS: MATCH - old hacks removed, natural source form
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)
@@ -13,7 +15,7 @@ struct Mgr {
 extern "C" Mgr* g_mgr;
 struct ProfEntry {
     const char* name;
-    volatile unsigned int time;
+    unsigned int time;
     int pad8;
 };
 struct ProfStream {
@@ -25,6 +27,7 @@ struct ProfStream {
         ProfEntry* p = cur;
         if (p < end) {
             p->name = s;
+            _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             p->time = t;
             cur = p + 1;
@@ -51,16 +54,13 @@ struct Obj {
 // FUNCTION: 00aa4e40
 void* __thiscall Obj::run(float f) {
     void* res = m_8->vf08(f);
-    if (res) {
-        return res;
-    }
-    Sub50* s = m_50;
-    if (s) {
+    Sub50* s;
+    if (!res && (s = m_50) != 0) {
         Mgr* m = g_mgr;
         if (m->m_28 + m->m_14 > s->m_8) {
-            ((ProfStream*)TlsGetValue(g_tls))->log("start_label");
+            ((ProfStream*)TlsGetValue(g_tls))->log("TtWatchDog:FreeMem");
             s->vf08(this);
-            ((ProfStream*)TlsGetValue(g_tls))->log("end_label");
+            ((ProfStream*)TlsGetValue(g_tls))->log("Et");
         }
     }
     return res;

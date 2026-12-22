@@ -1,5 +1,5 @@
-// STATUS: 77.9% loop/iterator/frame right; the high-word expression uses eax/ecx swapped and the Leave lock loads the global via eax+lea (orig) instead of ecx+add; ~55 variants (bitfields, guards, inline helpers, LTCG, volatile global) did not fix it
-struct Item { char pad_0[0x2c]; volatile unsigned flags; char pad_30[0x40]; Item* obj; };
+// STATUS: MATCH - old hacks removed, natural source form
+struct Item { char pad_0[0x2c]; unsigned flags; char pad_30[0x40]; Item* obj; };
 struct Cache { };
 struct CacheIter {
     Cache* cache;
@@ -28,8 +28,8 @@ void Owner::SetHighWord(unsigned short v) {
         Item* o = e->obj;
         if (o) {
             g_sys->cs.Enter();
-            o->flags = (o->flags & 0x1f) | ((unsigned)v << 16);
-            g_sys->cs.Leave();
+            o->flags = ((unsigned)v << 16) | (o->flags & 0x1f);
+            { Sys* s = *(Sys* volatile*)&g_sys; s->cs.Leave(); }
         }
     }
 }

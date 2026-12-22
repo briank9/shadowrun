@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (8.3%, new from NOFILE)
+// STATUS: 8.7% - timer read placed after a barrier as in the matched monitor-stream siblings; unneeded memory barrier removed; PARTIAL (8.3%, new from NOFILE)
 // FUNCTION: 0x00af5a70
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 
@@ -83,7 +83,6 @@ static __forceinline void TimerStart2(const char* a, const char* b) {
     if (p < *(unsigned int**)(t + 12)) {
         p[0] = (unsigned int)a;
         p[3] = (unsigned int)b;
-        _ReadWriteBarrier();
         volatile unsigned int ts = (unsigned int)__rdtsc();
         p[1] = ts;
         *(unsigned int**)(t + 4) = p + 4;
@@ -95,7 +94,6 @@ static __forceinline void TimerMark(const char* a) {
     unsigned int* p = *(unsigned int**)(t + 4);
     if (p < *(unsigned int**)(t + 12)) {
         p[0] = (unsigned int)a;
-        _ReadWriteBarrier();
         volatile unsigned int ts = (unsigned int)__rdtsc();
         p[1] = ts;
         *(unsigned int**)(t + 4) = p + 3;

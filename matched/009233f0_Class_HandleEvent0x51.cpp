@@ -1,6 +1,4 @@
-// STATUS: 75.3% baseline verified (unchanged)
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
+// STATUS: 75.3% - unneeded memory barrier removed; baseline verified (unchanged)
 #define _SECURE_SCL 0
 #include <vector>
 #define V1(p) virtual void p();
@@ -113,11 +111,9 @@ void Menu::Class_HandleEvent0x51(int event)
             if (g_clock->time > next) {
                 actor->Notify(feedback->bought);
                 next = feedback->delay + g_clock->time;
-                _ReadWriteBarrier();
             }
         } else {
             actor->Notify(feedback->failed);
-            _ReadWriteBarrier();
         }
     } else {
         Item* item;

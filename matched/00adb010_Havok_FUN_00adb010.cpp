@@ -1,4 +1,6 @@
-// STATUS: PARTIAL (9.9%)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+// STATUS: 11.7% - timer read placed after a barrier as in the matched monitor-stream siblings; unneeded memory barrier removed; PARTIAL (9.9%)
 // FLAGS: /O2 /Gy /EHs-c- /MT
 #include <intrin.h>
 typedef unsigned long DWORD;
@@ -105,7 +107,7 @@ void __cdecl Havok_FUN_00adb010(Info_ad* base, Ctx_ad* ctx, int j1, int j2, int 
             *(void**)ms->cur = g_tagBegin_00fe9a14;
             *(void**)(ms->cur + 12) = g_tagCol_00fe9f8c;
             _ReadWriteBarrier();
-            volatile unsigned int t = (unsigned int)__rdtsc();
+            unsigned int t = (unsigned int)__rdtsc();
             *(unsigned int*)(ms->cur + 4) = t;
             ms->cur += 16;
         }
@@ -138,7 +140,7 @@ void __cdecl Havok_FUN_00adb010(Info_ad* base, Ctx_ad* ctx, int j1, int j2, int 
         if (ms2->cur < ms2->end) {
             *(void**)ms2->cur = g_tagEnd_00fc9640;
             _ReadWriteBarrier();
-            volatile unsigned int t = (unsigned int)__rdtsc();
+            unsigned int t = (unsigned int)__rdtsc();
             *(unsigned int*)(ms2->cur + 4) = t;
             ms2->cur += 12;
         }

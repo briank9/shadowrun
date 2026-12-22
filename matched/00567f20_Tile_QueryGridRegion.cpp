@@ -1,4 +1,4 @@
-// STATUS: 10.5% structure right (Elemental::TextPrimitive glyph quad builder); original keeps z/consts in xmm2/5/7 across the GetScale calls (LTCG register info), so ours spills z and the frame is 4 bytes bigger
+// STATUS: 10.6% - handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); unneeded volatile removed; structure right (Elemental::TextPrimitive glyph quad builder); original keeps z/consts in xmm2/5/7 across the GetScale calls (LTCG register info), so ours spills z and the frame is 4 bytes bigger
 typedef unsigned long DWORD;
 
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -9,16 +9,16 @@ struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
+  Obj* o = q->obj;
+  unsigned t = q->tag;
+  HandleEntry e;
   e.obj = o;
   unsigned hh = h;
   e.tag = t;
-  unsigned __int64 a = e.tag;
+  unsigned __int64 a = ((volatile HandleEntry&)e).tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((volatile HandleEntry&)e).obj;
   return 0;
 }
 

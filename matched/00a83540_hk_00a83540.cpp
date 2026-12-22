@@ -1,7 +1,7 @@
 // COMPILER: RTM
 // FUNCTION: 00a83540
 // FLAGS: /O2 /Gy /GS- /EHs-c-
-// STATUS: 5.4% Havok monitor+stack-alloc+rdtsc differs (RTM)
+// STATUS: 5.4% - unneeded memory barrier removed; Havok monitor+stack-alloc+rdtsc differs (RTM)
 
 #include <intrin.h>
 
@@ -22,7 +22,6 @@ static inline void hkTimerBegin(const char* name) {
     char* p = ms->m_start;
     if (p < ms->m_capacityMinus16) {
         *(const char**)p = name;
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         *(unsigned int*)(p + 4) = t;
         ms->m_start = p + 12;

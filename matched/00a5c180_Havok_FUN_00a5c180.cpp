@@ -1,5 +1,5 @@
 // FUNCTION: 0x00a5c180
-// STATUS: 86.7%
+// STATUS: 86.7% - unneeded volatile removed
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
 
 struct Vec4 {
@@ -14,7 +14,7 @@ struct Aabb {
 extern void* g_vtbl_fcd3b0;
 
 struct Self_a5c180 {
-    void* volatile vtbl;
+    void* vtbl;
     unsigned short m_4;
     unsigned short m_6;
     int m_8;

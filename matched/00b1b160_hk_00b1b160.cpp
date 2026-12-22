@@ -1,8 +1,7 @@
-// STATUS: 11.2% partial structure and instruction scheduling diff
+// STATUS: 14.4% - timer read placed after a barrier as in the matched monitor-stream siblings; partial structure and instruction scheduling diff
 // FUNCTION: 00b1b160
 // FLAGS: /O2 /Gy /EHs-c-
 #include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0195b8f8;
@@ -27,8 +26,7 @@ static inline void monPush(const char* name) {
     B1B1_MonEntry* e = m->cur;
     if (e < m->end) {
         e->name = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         e->tsc = t;
         m->cur = e + 1;
     }

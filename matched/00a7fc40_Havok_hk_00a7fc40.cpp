@@ -1,3 +1,4 @@
+// STATUS: 0.3% - timer read placed after a barrier as in the matched monitor-stream siblings
 // FUNCTION: 00a7fc40
 // NAME: Havok::hk_00a7fc40
 // SIZE: 1155
@@ -42,7 +43,7 @@ void hkSphereCapsuleAgent::vf3(hkCdBody* a, hkCdBody* b, int input, void** colle
     if (e < ts->end) {
         e->name = "TtSphereCaps";
         _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         e->time = t;
         ts->cur = e + 1;
     }

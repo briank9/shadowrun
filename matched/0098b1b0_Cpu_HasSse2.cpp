@@ -1,4 +1,4 @@
-// STATUS: 22.3% CPUID intrinsic spills registers, SSE probe uses MXCSR instead of xorps, real size 181 (TSV 119)
+// STATUS: 23.7% - unneeded volatile removed; CPUID intrinsic spills registers, SSE probe uses MXCSR instead of xorps, real size 181 (TSV 119)
 // FLAGS: /O2 /Gy /GS- /Oy-
 #include <intrin.h>
 #include <xmmintrin.h>
@@ -19,7 +19,7 @@ bool Cpu_HasSse() {
     if (!(registers[3] & 0x02000000)) return false;
     unsigned code;
     __try {
-        volatile unsigned test = _mm_getcsr();
+        unsigned test = _mm_getcsr();
     } __except (code = _exception_code(), 1) {
         if (code == 0xc000001d) return false;
     }

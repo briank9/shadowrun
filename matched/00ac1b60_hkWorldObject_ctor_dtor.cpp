@@ -1,4 +1,4 @@
-// STATUS: 92.0%
+// STATUS: MATCH - unneeded memory barrier removed
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <intrin.h>
 extern "C" void* vt_worldObj[];
@@ -37,7 +37,6 @@ struct hkWorldObject {
 };
 // FUNCTION: 00ac1b60
 hkWorldObject::hkWorldObject(int flag) {
-    _ReadWriteBarrier();
     m_refCount = 1;
     vt = vt_worldObj;
     Sub* s = &m_sub;

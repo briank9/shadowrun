@@ -1,4 +1,4 @@
-// STATUS: 38.2% Temporary refcounted strings and search body recovered, loop alignment and branch layout differ (518 vs 513 bytes)
+// STATUS: 38.2% - unneeded volatile removed; Temporary refcounted strings and search body recovered, loop alignment and branch layout differ (518 vs 513 bytes)
 #include <string.h>
 #pragma intrinsic(wcscmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long *);
@@ -43,7 +43,7 @@ struct ItemInfo {
 Item *FindItem(List *volatile list, const Wide &key) {
     List *current = list;
     ListInfo info(current);
-    volatile unsigned index;
+    unsigned index;
     unsigned i = 0;
     index = i;
     if (i >= info.count) return 0;

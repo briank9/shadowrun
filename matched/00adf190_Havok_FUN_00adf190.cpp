@@ -1,4 +1,5 @@
-// STATUS: 55.6% partial (improved from 40.8%; __cdecl + volatile key check)
+// COMPILER: 1310
+// STATUS: MATCH - old hacks removed, natural source form
 // FUNCTION: 00adf190
 // FLAGS: /O2 /Gy /EHs-c-
 struct Node_adf190 { unsigned short key; char pad_2[0x12]; Node_adf190* next; };

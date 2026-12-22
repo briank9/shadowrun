@@ -1,4 +1,4 @@
-// STATUS: 76.9% frame, slots and all float code exact; left: this/center in swapped registers (ebx/edi), clamp of count (about 14 instructions)
+// STATUS: 76.9% - unneeded volatile removed; frame, slots and all float code exact; left: this/center in swapped registers (ebx/edi), clamp of count (about 14 instructions)
 #include <math.h>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
@@ -138,7 +138,7 @@ extern HandleSlot g_slots[];
 template<class T> struct Handle {
     unsigned id;
     T* Get() const {
-        volatile HandleSlot* p = &g_slots[id & 0xffff];
+        HandleSlot* p = &g_slots[id & 0xffff];
         void* obj = p->object;
         unsigned tag = p->check;
         __declspec(align(8)) volatile HandleSlot slot;

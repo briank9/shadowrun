@@ -1,4 +1,4 @@
-// STATUS: 44.3% Register choices for this, the node and the item shift both loops (391 vs 397 bytes).
+// STATUS: 44.3% - unneeded volatile removed; Register choices for this, the node and the item shift both loops (391 vs 397 bytes).
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 
@@ -79,7 +79,7 @@ struct Minion : Gust {
   static __forceinline void RemoveItem(List<Item>& items, Obj* a, Obj* self) {
     for (Node<Item>* n = items.head->next; n != items.head; n = n->next) {
       Item* v = n->val;
-      Item* volatile k = v;
+      Item* k = v;
       Item* p;
       if (ResolveK(&g_HandleTable[v->h & 0xffff], k, p) == a) {
         self->vb5(p->v);
@@ -105,7 +105,7 @@ void Minion::vf2C(Obj* a)
   RemoveItem(l1, a, self);
   for (Node<Other>* n = l2.head->next; n != l2.head; n = n->next) {
     Other* v = n->val;
-    Other* volatile k = v;
+    Other* k = v;
     Other* p;
     if (ResolveK(&g_HandleTable[v->h & 0xffff], k, p) == a) {
       l2.remove(const_cast<Other*&>(k));

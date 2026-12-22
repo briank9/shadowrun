@@ -1,8 +1,6 @@
-// STATUS: 43.0% cl 13.10 64-bit add/tail jump merge diff
+// STATUS: MATCH - old hacks removed, natural source form
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 struct Obj {
     char pad_0[0x60];
     unsigned __int64 pos;
@@ -18,13 +16,11 @@ void Obj::Decrement(unsigned amount) {
     if (cnt != -1) {
         --cnt;
     }
-    _ReadWriteBarrier();
     if (cnt != 0) {
         pos += (unsigned __int64)amount;
-        UpdateBusy(0);
-    } else {
+        } else {
         cnt = -1;
         pos = resetPos;
-        UpdateBusy(0);
     }
+    UpdateBusy(0);
 }

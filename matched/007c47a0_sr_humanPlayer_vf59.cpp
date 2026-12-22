@@ -1,4 +1,4 @@
-// STATUS: 89.0% this file uses "post" order (hh read after both stores); "mid" order (e.obj; hh=h; e.tag) gives exact code except push ebx placed after the first store (26% from a 1-byte shift); likely LTCG scheduling
+// STATUS: MATCH - handle copy written with volatile only on the accesses that need it (resolver form of matched siblings)
 struct Obj2 {
   char pad_0[0x1a4];
   int v1a4;     // +0x1a4
@@ -12,16 +12,16 @@ struct Obj1 {
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline void* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  void* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
+__forceinline void* Resolve(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
+  void* o = q->obj;
+  unsigned t = q->tag;
+  HandleEntry e;
   e.obj = o;
-  e.tag = t;
   unsigned hh = h;
-  unsigned __int64 a = e.tag;
+  ((volatile HandleEntry&)e).tag = t;
+  unsigned __int64 a = ((volatile HandleEntry&)e).tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((volatile HandleEntry&)e).obj;
   return 0;
 }
 

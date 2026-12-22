@@ -1,4 +1,4 @@
-// STATUS: 39.6% (from twin 00a89b30)
+// STATUS: MATCH - old hacks removed, natural source form
 // FUNCTION: 00a89910
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 #include <intrin.h>
@@ -59,12 +59,12 @@ struct hkShapeCollectionFilter {
     virtual hkBool isCollisionEnabled(const void* input, const hkCdBody& a, const hkCdBody& b, const hkShapeContainer& container, unsigned int key) const;
 };
 
-typedef void (*DispatchFn)(const hkCdBody&, const hkCdBody&, const void*, void*, void*);
+typedef void (*DispatchFn)(const hkCdBody&, const hkCdBody&, const void*, void*);
 
 struct hkCollisionDispatcher {
     char pad0[0x194];
     unsigned char m_matrix[32 * 32];
-    char pad594[0x40c];
+    char pad594[0x408];
     struct Entry {
         DispatchFn m_fn;
         char pad[0x10];
@@ -81,7 +81,7 @@ struct __declspec(align(16)) ShapeBuffer {
     char data[512];
 };
 
-extern "C" void hk_00a89910(hkCdBody* bodyA, hkCdBody* bodyB, hkProcessCollisionInput* input, void* param4, void* param5)
+extern "C" void hk_00a89910(hkCdBody* bodyA, hkCdBody* bodyB, hkProcessCollisionInput* input, void* param4)
 {
     hkTimerEvent("TtShapeCollection");
     const hkShapeContainer* container = (const hkShapeContainer*)bodyA->m_shape->getContainer();
@@ -96,8 +96,8 @@ extern "C" void hk_00a89910(hkCdBody* bodyA, hkCdBody* bodyB, hkProcessCollision
             childBody.m_shape = child;
             childBody.m_shapeKey = key;
             int idx = input->m_dispatcher->m_matrix[child->m_type * 32 + typeB];
-            input->m_dispatcher->m_entries[idx].m_fn(childBody, *bodyB, input, param4, param5);
+            input->m_dispatcher->m_entries[idx].m_fn(childBody, *bodyB, input, param4);
         }
     }
-    hkTimerEvent("");
+    hkTimerEvent("Et");
 }

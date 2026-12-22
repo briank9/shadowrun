@@ -1,4 +1,6 @@
-// STATUS: 11.2% (new from disassembly; /GS- + 5 args + hkInplaceArray<unsigned,128> + rdtsc profiling)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+// STATUS: 18.9% - timer read placed after a barrier as in the matched monitor-stream siblings; new from disassembly; /GS- + 5 args + hkInplaceArray<unsigned,128> + rdtsc profiling)
 // FUNCTION: 00a8d380
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
 extern "C" {
@@ -87,7 +89,8 @@ void __cdecl hk_00a8d380(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkP
     if (cur < tb->end) {
         *(const char**)cur = "TtBvTree";
         *(const char**)(cur + 12) = "FtBvTree";
-        volatile unsigned t = (unsigned)__rdtsc();
+        _ReadWriteBarrier();
+        unsigned t = (unsigned)__rdtsc();
         *(unsigned*)(cur + 4) = t;
         tb->cur = cur + 16;
     }
@@ -112,7 +115,8 @@ void __cdecl hk_00a8d380(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkP
     cur = tb->cur;
     if (cur < tb->end) {
         *(const char**)cur = "TtBvTreeBody";
-        volatile unsigned t = (unsigned)__rdtsc();
+        _ReadWriteBarrier();
+        unsigned t = (unsigned)__rdtsc();
         *(unsigned*)(cur + 4) = t;
         tb->cur = cur + 12;
     }
@@ -140,7 +144,8 @@ void __cdecl hk_00a8d380(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkP
     cur = tb->cur;
     if (cur < tb->end) {
         *(const char**)cur = "Et";
-        volatile unsigned t = (unsigned)__rdtsc();
+        _ReadWriteBarrier();
+        unsigned t = (unsigned)__rdtsc();
         *(unsigned*)(cur + 4) = t;
         tb->cur = cur + 12;
     }

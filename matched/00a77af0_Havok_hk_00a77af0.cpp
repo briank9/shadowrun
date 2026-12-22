@@ -1,3 +1,4 @@
+// STATUS: 4.9% - unneeded memory barrier removed
 // FUNCTION: 00a77af0
 // FLAGS: /O2 /Gy /GS-
 
@@ -85,7 +86,6 @@ void __cdecl hk_00a77af0(const hkBodyA_a77af0& bodyA, const hkBodyB_a77af0& body
     TimerStream_a77af0* ts = (TimerStream_a77af0*)TlsGetValue(g_tlsSlot_a77af0);
     if (ts->cur < ts->end) {
         ts->cur->name = "start";
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         ts->cur->time = t;
         ts->cur++;
@@ -127,7 +127,6 @@ void __cdecl hk_00a77af0(const hkBodyA_a77af0& bodyA, const hkBodyB_a77af0& body
     TimerStream_a77af0* ts2 = (TimerStream_a77af0*)TlsGetValue(g_tlsSlot_a77af0);
     if (ts2->cur < ts2->end) {
         ts2->cur->name = "end";
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         ts2->cur->time = t;
         ts2->cur++;

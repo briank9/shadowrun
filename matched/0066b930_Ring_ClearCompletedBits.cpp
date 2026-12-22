@@ -1,4 +1,4 @@
-// STATUS: 83.6% only zero/hi register swap (ours zero in ebx, hi in edx; original zero edx, hi ebx)
+// STATUS: MATCH - unneeded volatile removed
 struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };
 struct Ring {
   unsigned __int64 limit;   // +0
@@ -14,7 +14,7 @@ void Ring::ClearCompletedBits() {
   do {
     if (done) break;
     if (!(head < limit)) { done = true; continue; }
-    unsigned lo = ((volatile unsigned*)&head)[0]; unsigned hi = ((volatile unsigned*)&head)[1];
+    unsigned lo = ((unsigned*)&head)[0]; unsigned hi = ((unsigned*)&head)[1];
     unsigned idx = lo & 0x7f;
     s.hi = hi;
     if (bits[idx] == 0) { done = true; continue; }

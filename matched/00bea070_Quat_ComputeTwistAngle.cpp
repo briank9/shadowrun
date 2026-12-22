@@ -1,4 +1,4 @@
-// STATUS: 95.1% improved from 91.9% by knobs (pin y L17, J_ on setCross nx/ny); sub esp 0x2c vs 0x4c
+// STATUS: 95.1% - unneeded J_ join removed; improved from 91.9% by knobs (pin y L17, J_ on setCross nx/ny); sub esp 0x2c vs 0x4c
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 #include <math.h>
@@ -20,7 +20,7 @@ struct __declspec(align(16)) hkVector4 {
   hkReal lengthSquared3() const { return (x * x + y * y) + z * z; }
   hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
   void setCross(const hkVector4& v1, const hkVector4& v2) {
-    const hkReal nx = J_(v1.y * v2.z - v1.z * v2.y);
+    const hkReal nx = (v1.y * v2.z - v1.z * v2.y);
     const hkReal ny = J_(v1.z * v2.x - v1.x * v2.z);
     const hkReal nz = v1.x * v2.y - v1.y * v2.x;
     set(nx, ny, nz, 0.0f);

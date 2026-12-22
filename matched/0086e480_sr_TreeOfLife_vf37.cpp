@@ -1,4 +1,4 @@
-// STATUS: 93.6% 516/516 bytes, second handle test branches reversed and ebx cleared before dispatcher lookup instead of in event setup
+// STATUS: 93.6% - unneeded volatile removed; 516/516 bytes, second handle test branches reversed and ebx cleared before dispatcher lookup instead of in event setup
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_heap;
@@ -18,7 +18,7 @@ struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
+  HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o; unsigned hh = h; e.tag = t;
@@ -31,7 +31,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
 struct Handle {
   unsigned h;
   __forceinline Obj* Resolve() const {
-    volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
+    HandleEntry* q = &g_HandleTable[h & 0xffff];
     Obj* o = q->obj; unsigned t = q->tag;
     volatile HandleEntry e;
     e.obj = o; unsigned hh = h; e.tag = t;

@@ -1,4 +1,4 @@
-// STATUS: 58.0% link-block register allocation: original keeps bucket/idx in ebx/ebp, spills ph/t/hi; zero in ecx not eax
+// STATUS: 58.0% - unneeded volatile removed; link-block register allocation: original keeps bucket/idx in ebx/ebp, spills ph/t/hi; zero in ecx not eax
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);
@@ -12,7 +12,7 @@ struct ScopedLock {
 struct Slot {
     unsigned __int64 v;
     void SetNext(Slot* s) { v = (v & 0xFFFFFFFF00000000ULL) | ((__int64)(int)s & 0xFFFFFFFF); }
-    void SetNextV(Slot* s) { volatile unsigned __int64* pv = &v; *pv = (*pv & 0xFFFFFFFF00000000ULL) | ((__int64)(int)s & 0xFFFFFFFF); }
+    void SetNextV(Slot* s) { unsigned __int64* pv = &v; *pv = (*pv & 0xFFFFFFFF00000000ULL) | ((__int64)(int)s & 0xFFFFFFFF); }
 };
 
 struct Pool {

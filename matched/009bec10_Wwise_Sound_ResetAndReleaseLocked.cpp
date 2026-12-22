@@ -1,5 +1,6 @@
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// STATUS: MATCH - old hacks removed, natural source form
 // FUNCTION: 009bec10
 struct RefObj {
     void Release();
@@ -12,7 +13,7 @@ struct LockBase {
 
 struct Obj {
     unsigned char pad00[0x140];
-    RefObj* volatile m_pRef;           // +0x140
+    RefObj* m_pRef;           // +0x140
     unsigned char pad144[0x48];
     int m_val;                // +0x18c
     unsigned char pad190[0x4];
@@ -24,16 +25,14 @@ struct Obj {
     int Sound_ResetAndReleaseLocked(int a, int b);
 };
 
+static inline void SafeRel(RefObj*& p) { if (p) p->Release(); p = 0; }
 int Obj::Sound_ResetAndReleaseLocked(int a, int b) {
     LockBase* pLock = (LockBase*)((unsigned char*)this - 8);
     pLock->Lock();
     m_val = 0;
     m_b2 = 1;
     if (m_pRef != 0) {
-        RefObj* p = m_pRef;
-        if (p != 0)
-            p->Release();
-        m_pRef = 0;
+        SafeRel(m_pRef);
     }
     int res = ReleaseResources(a, b);
     pLock->Unlock();

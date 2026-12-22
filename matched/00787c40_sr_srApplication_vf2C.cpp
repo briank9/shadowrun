@@ -1,4 +1,4 @@
-// STATUS: 24.9%
+// STATUS: 24.9% - unneeded volatile removed
 // FLAGS: /O2 /Gy /EHsc /MD
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
@@ -129,7 +129,7 @@ struct srApplication {
 // FUNCTION: 00787c40
 bool srApplication::vf2C(short id, Member* m)
 {
-    volatile bool handled = false;
+    bool handled = false;
     volatile unsigned char mode = 0;
     volatile unsigned char ready = 0;
     int i1 = 0;

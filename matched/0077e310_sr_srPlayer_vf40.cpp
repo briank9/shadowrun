@@ -1,4 +1,4 @@
-// STATUS: 50.8% Stack frame, dispatcher paths and countdown match. Extra float to double round trip shifts code by one byte. Initial actor register and ratio comparison differ | improved from 50.2% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
+// STATUS: 50.8% - unneeded volatile removed; Stack frame, dispatcher paths and countdown match. Extra float to double round trip shifts code by one byte. Initial actor register and ratio comparison differ | improved from 50.2% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                          // 0x11e86d8
@@ -38,7 +38,7 @@ struct HandleEntry { Biped* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __forceinline Biped* Resolve(HandleEntry* p, const unsigned& h)
 {
-    volatile HandleEntry* q = p;
+    HandleEntry* q = p;
     Biped* o = q->obj;
     unsigned t = q->tag;
     volatile HandleEntry e;

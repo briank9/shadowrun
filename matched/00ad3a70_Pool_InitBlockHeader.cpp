@@ -1,4 +1,4 @@
-// STATUS: 56.6% zero stores match; our cl folds k*16+0x10 into (k+1)<<4, original reloads b->f10/f20 without volatile (faked with volatile), f30 store scheduled later
+// STATUS: 56.6% - unneeded volatile removed; zero stores match; our cl folds k*16+0x10 into (k+1)<<4, original reloads b->f10/f20 without volatile (faked with volatile), f30 store scheduled later
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
@@ -38,7 +38,7 @@ struct Block {
   char pad_14[4];
   char* m_f18;
   char pad_1c[4];
-  BlockHeader* volatile m_f20;
+  BlockHeader* m_f20;
   char pad_24[0xc];
   char* m_f30;
   char* m_f34;

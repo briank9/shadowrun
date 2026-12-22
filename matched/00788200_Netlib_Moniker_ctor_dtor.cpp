@@ -1,4 +1,4 @@
-// STATUS: 53.6% Frame tick. Switch and session update layout, stack offsets and countdown branch differ.
+// STATUS: 53.6% - unneeded volatile removed; Frame tick. Switch and session update layout, stack offsets and countdown branch differ.
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);
@@ -41,7 +41,7 @@ struct HandleEntry { Worker* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline Worker* Resolve(HandleEntry* p, const unsigned& h) {
-  volatile HandleEntry* q = p;
+  HandleEntry* q = p;
   Worker* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o;

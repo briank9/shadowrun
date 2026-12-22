@@ -1,4 +1,4 @@
-// STATUS: 37.7%
+// STATUS: 38.0% - handle copy written with volatile only on the accesses that need it (resolver form of matched siblings)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern void* g_allocHeap;                             // 0x011e86e0
@@ -47,16 +47,16 @@ struct Obj;
 struct __declspec(align(8)) HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o;
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
+  Obj* o = q->obj;
+  unsigned t = q->tag;
+  HandleEntry e;
+  ((volatile HandleEntry&)e).obj = o;
+  ((volatile HandleEntry&)e).tag = t;
   unsigned hh = h;
-  e.tag = t;
-  unsigned __int64 a = e.tag;
+  unsigned __int64 a = ((volatile HandleEntry&)e).tag;
   unsigned __int64 b = hh;
-  if (a == b) return ((HandleEntry&)e).obj;
+  if (a == b) return e.obj;
   return 0;
 }
 

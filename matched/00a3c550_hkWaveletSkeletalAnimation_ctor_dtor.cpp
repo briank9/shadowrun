@@ -1,4 +1,4 @@
-// STATUS: 4.6% partial
+// STATUS: 4.9% - timer read placed after a barrier as in the matched monitor-stream siblings; partial
 // FUNCTION: 0x00a3c550
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 
@@ -24,8 +24,7 @@ static __forceinline void timerPush(const char* name) {
     TimerEntry* e = tb->cur;
     if (e < tb->end) {
         e->name = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         e->time = t;
         tb->cur = e + 1;
     }

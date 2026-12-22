@@ -1,18 +1,18 @@
-// STATUS: 39.7% only ebx/ebp swapped (entry param vs first resolved owner); code otherwise identical
+// STATUS: 93.9% - handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); only ebx/ebp swapped (entry param vs first resolved owner); code otherwise identical
 struct Obj { int pad[4]; int size; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o;
-  unsigned hh = h;
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
+  Obj* o = q->obj;
+  unsigned t = q->tag;
+  HandleEntry e;
   e.tag = t;
-  unsigned __int64 a = e.tag;
+  unsigned hh = h;
+  e.obj = o;
+  unsigned __int64 a = ((volatile HandleEntry&)e).tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((volatile HandleEntry&)e).obj;
   return 0;
 }
 

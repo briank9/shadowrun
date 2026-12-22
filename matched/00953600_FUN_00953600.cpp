@@ -1,4 +1,4 @@
-// STATUS: 9.4% (from twin 00953540)
+// STATUS: 39.6% - unneeded volatile removed; from twin 00953540)
 // FUN_00953600: scans vector #i of 20-byte {handle,...,dist} entries for the smallest dist below 2500
 // and returns its resolved object (global handle table, volatile entry copy, 64-bit tag compare).
 struct Obj;
@@ -8,7 +8,7 @@ extern HandleEntry g_HandleTable[];
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
+  HandleEntry e;
   e.obj = o;
   unsigned hh = h;
   e.tag = t;

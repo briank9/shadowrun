@@ -1,4 +1,4 @@
-// STATUS: 92.2% (was 90.0): named const char* before Assign on first loop + RefreshB entry loop fixes Assign eax + Replace lea/this order; handle loop still edx vs eax for t->name and lea eax vs edx for &s (named/An/PutNamed either no-ops or swaps this to ebx → 70%)
+// STATUS: 92.2% - unneeded volatile removed; was 90.0): named const char* before Assign on first loop + RefreshB entry loop fixes Assign eax + Replace lea/this order; handle loop still edx vs eax for t->name and lea eax vs edx for &s (named/An/PutNamed either no-ops or swaps this to ebx → 70%)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -38,7 +38,7 @@ struct HandleEntry { Target* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline Target* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
+  HandleEntry* q = p;
   Target* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o;

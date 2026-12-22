@@ -1,4 +1,4 @@
-// STATUS: 53.7% dropped // FLAGS: to default (+0.5% over 53.2%); repeated source handle resolution shifts subsequent code by 2B
+// STATUS: 53.7% - unneeded volatile removed; dropped // FLAGS: to default (+0.5% over 53.2%); repeated source handle resolution shifts subsequent code by 2B
 #define _SECURE_SCL 0
 #include <list>
 #include <new>
@@ -71,7 +71,7 @@ __forceinline Entry* Resolve(const unsigned& h) {
 }
 
 __forceinline Entry* ResolveMid(HandleEntry* p, unsigned h) {
-    volatile HandleEntry* q = p;
+    HandleEntry* q = p;
     Entry* obj = q->obj;
     unsigned tag = q->tag;
     volatile HandleEntry e;
@@ -85,7 +85,7 @@ __forceinline Entry* ResolveMid(HandleEntry* p, unsigned h) {
 }
 
 __forceinline Entry* ResolveCheck(HandleEntry* p, const unsigned& h, unsigned& checked) {
-    volatile HandleEntry* q = p;
+    HandleEntry* q = p;
     Entry* obj = q->obj;
     unsigned tag = q->tag;
     volatile HandleEntry e;

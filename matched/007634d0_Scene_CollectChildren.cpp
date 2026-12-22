@@ -1,4 +1,4 @@
-// STATUS: 25.0%
+// STATUS: 25.0% - unneeded volatile removed
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -39,10 +39,10 @@ struct Child;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __declspec(noinline) Obj* Resolve(const unsigned& h) {
-  volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
+  HandleEntry* q = &g_HandleTable[h & 0xffff];
   Obj* o = q->obj; unsigned t = q->tag;
   unsigned hh = h;
-  volatile HandleEntry e;
+  HandleEntry e;
   e.obj = o; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;

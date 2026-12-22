@@ -1,3 +1,4 @@
+// STATUS: 3.8% - unneeded memory barrier removed
 // FUNCTION: 00a776c0
 // FLAGS: /O2 /Gy /GS-
 
@@ -88,7 +89,6 @@ void hkMultiSphereTriangleAgent::vf03(const hkBodyA_a776c0& bodyA, const hkBodyB
     TimerStream_a776c0* ts = (TimerStream_a776c0*)TlsGetValue(g_tlsSlot_a776c0);
     if (ts->cur < ts->end) {
         ts->cur->name = "start";
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         ts->cur->time = t;
         ts->cur++;
@@ -127,7 +127,6 @@ void hkMultiSphereTriangleAgent::vf03(const hkBodyA_a776c0& bodyA, const hkBodyB
     TimerStream_a776c0* ts2 = (TimerStream_a776c0*)TlsGetValue(g_tlsSlot_a776c0);
     if (ts2->cur < ts2->end) {
         ts2->cur->name = "end";
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         ts2->cur->time = t;
         ts2->cur++;

@@ -1,4 +1,4 @@
-// STATUS: 34.5% (from twin 008522f0)
+// STATUS: 34.5% - unneeded volatile removed; from twin 008522f0)
 #define V1(n) virtual void n();
 #define V4(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3)
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
@@ -36,7 +36,7 @@ extern HandleEntry g_HandleTable[];
 
 __forceinline Team* Resolve(HandleEntry* p, unsigned h)
 {
-    volatile HandleEntry* q = p;
+    HandleEntry* q = p;
     Team* o = q->obj;
     unsigned t = q->tag;
     volatile HandleEntry e;
@@ -51,7 +51,7 @@ __forceinline Team* Resolve(HandleEntry* p, unsigned h)
 
 template<class T> struct Vec {
     int allocator;
-    T* volatile first;
+    T* first;
     T* last;
     T* end;
     T& operator[](int i) { return first[i]; }

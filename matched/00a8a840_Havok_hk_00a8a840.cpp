@@ -1,5 +1,5 @@
 // FUNCTION: 0x00a8a840
-// STATUS: PARTIAL
+// STATUS: 0.8% - timer read placed after a barrier as in the matched monitor-stream siblings; unneeded memory barrier removed; PARTIAL
 // FLAGS: /O2 /GS-
 
 #include <intrin.h>
@@ -28,7 +28,7 @@ static inline void monitorBegin(const char* name) {
     if (e < tb->end) {
         e->name = name;
         _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         e->tsc = t;
         tb->cur = e + 1;
     }
@@ -40,7 +40,7 @@ static inline void monitorEnd() {
     if (e < tb->end) {
         e->name = "Et";
         _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         e->tsc = t;
         tb->cur = e + 1;
     }

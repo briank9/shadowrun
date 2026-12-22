@@ -1,4 +1,4 @@
-// STATUS: 59.4% Indexed handle addressing shifts the transform block, later branches and registers differ.
+// STATUS: 59.5% - unneeded volatile removed; Indexed handle addressing shifts the transform block, later branches and registers differ.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -22,7 +22,7 @@ extern HandleEntry g_HandleTable[];
 template<class T> struct Handle {
     unsigned key;
     __forceinline T* Get() const {
-        volatile HandleEntry* p = &g_HandleTable[key & 0xffff];
+        HandleEntry* p = &g_HandleTable[key & 0xffff];
         void* o = p->obj;
         unsigned t = p->tag;
         volatile HandleEntry e;

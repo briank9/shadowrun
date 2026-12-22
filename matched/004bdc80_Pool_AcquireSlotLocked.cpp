@@ -1,10 +1,10 @@
-// STATUS: 62.5% only register choice differs: ours hoists the InterlockedCompareExchange IAT pointer into ebp and reloads the CS from the guard; original keeps the CS in ebp and calls [IAT] directly
+// STATUS: 62.5% - unneeded volatile removed; only register choice differs: ours hoists the InterlockedCompareExchange IAT pointer into ebp and reloads the CS from the guard; original keeps the CS in ebp and calls [IAT] directly
 // Pool_AcquireSlotLocked: under the critical section at +0xc, moves the entry's state word (+0x1c) into state 2
 // (bumping the low 16-bit counter) with InterlockedCompareExchange, then inserts the entry into the sorted
 // std::list at +4 (lower_bound with a predicate + list::insert inlined).
 struct Entry {
   char pad_0[0x1c];
-  volatile unsigned state;                                // +0x1c
+  unsigned state;                                // +0x1c
 };
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* dest, long exchange, long comparand);
@@ -41,7 +41,7 @@ struct Sub {
   void AcquireSlot(Entry* e);
 };
 
-__forceinline bool MarkState(volatile unsigned* p) {
+__forceinline bool MarkState(unsigned* p) {
   unsigned v = *p;
   unsigned old;
   do {

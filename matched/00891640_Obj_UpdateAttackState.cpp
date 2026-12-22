@@ -1,4 +1,4 @@
-// STATUS: 62.3%
+// STATUS: 62.3% - unneeded volatile removed
 // FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
 struct Pair {
   int a, b;
@@ -24,7 +24,7 @@ struct ItemRef { unsigned h; Item* Get(); };
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 __forceinline void* Resolve(HandleEntry* p, const unsigned& h) {
-    volatile HandleEntry* q = p;
+    HandleEntry* q = p;
     void* o = q->obj;
     unsigned t = q->tag;
     volatile HandleEntry e;

@@ -1,4 +1,4 @@
-// STATUS: 33.3%
+// STATUS: 33.9% - unneeded volatile removed
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2 /MD
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
@@ -12,7 +12,7 @@ struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-    volatile HandleEntry* q = p;
+    HandleEntry* q = p;
     Obj* o = q->obj; unsigned t = q->tag;
     volatile HandleEntry e;
     e.obj = o;

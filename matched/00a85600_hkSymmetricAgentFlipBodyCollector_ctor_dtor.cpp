@@ -1,4 +1,4 @@
-// STATUS: 95.6%
+// STATUS: MATCH - old hacks removed, natural source form
 // FUNCTION: 00a85600
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 extern char g_00fc9640[];
@@ -18,17 +18,21 @@ struct TimerBuf {
 extern "C" void __cdecl fn_00a956c0(void* a, void* b, void* c, void* col);
 extern "C" void __cdecl fn_00a89d60(void* a, void* b, void* c, void* col);
 
+struct __declspec(novtable) hkCdBodyPairCollector {
+    virtual void v0();
+    bool m_earlyOut;
+    hkCdBodyPairCollector() : m_earlyOut(false) {}
+};
 struct hkFlagCdBodyPairCollector {
     virtual void v0();
     bool m_earlyOut;
     hkFlagCdBodyPairCollector() : m_earlyOut(false) {}
 };
 
-struct hkSymmetricAgentFlipBodyCollector {
+struct hkSymmetricAgentFlipBodyCollector : hkCdBodyPairCollector {
     virtual void v0();
-    bool m_earlyOut;
     void* m_collector;
-    hkSymmetricAgentFlipBodyCollector(void* c) : m_earlyOut(false), m_collector(c) {}
+    hkSymmetricAgentFlipBodyCollector(void* c) : m_collector(c) {}
 };
 
 void __cdecl hk_00a85600(void* a, void* b, void* c, void* d) {

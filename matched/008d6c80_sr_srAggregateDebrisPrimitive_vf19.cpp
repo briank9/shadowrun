@@ -1,4 +1,4 @@
-// STATUS: 72.3% only the final refs[j]=cur resolve differs (original loads refs early, lea late, compares cur.handle from memory)
+// STATUS: 72.3% - unneeded volatile removed; only the final refs[j]=cur resolve differs (original loads refs early, lea late, compares cur.handle from memory)
 // sr::srAggregateDebrisPrimitive::vf19: insertion sort of the piece list by resolved node pointer; the handle
 // array (+0xe0, count +0xe4) and the parallel 0xc0-byte transform array (+0xf0) are moved together.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -16,10 +16,10 @@ struct __declspec(align(8)) HandleEntry { TestNode* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline TestNode* ResolvePre(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
+  HandleEntry* q = p;
   TestNode* o = q->obj; unsigned t = q->tag;
   unsigned hh = h;
-  volatile HandleEntry e;
+  HandleEntry e;
   e.obj = o; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
@@ -48,7 +48,7 @@ __forceinline TestNode* ResolveMidV(HandleEntry* p, const unsigned& h) {
 }
 
 __forceinline TestNode* ResolvePost(HandleEntry* p, const unsigned& h) {
-  volatile HandleEntry* q = p;
+  HandleEntry* q = p;
   TestNode* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o; e.tag = t;

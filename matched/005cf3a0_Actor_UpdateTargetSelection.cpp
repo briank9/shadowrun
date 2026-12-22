@@ -1,11 +1,11 @@
-// STATUS: 3.0% sketch only (424 of 1852 bytes): control flow and helper calls mapped, handle lookups via the volatile Resolve helper; most of the body is not written yet
+// STATUS: 3.7% - unneeded volatile removed; sketch only (424 of 1852 bytes): control flow and helper calls mapped, handle lookups via the volatile Resolve helper; most of the body is not written yet
 // Actor_UpdateTargetSelection: per-frame targeting. Two handle-table lookups (+0x14 and +0x1c), vec copies, flags.
 struct HandleEntry { void* obj; unsigned check; };
 extern HandleEntry g_HandleTable[];
 __forceinline void* ResolveH(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   void* o = q->obj; unsigned t = q->check;
-  volatile HandleEntry e;
+  HandleEntry e;
   e.obj = o;
   unsigned hh = h;
   e.check = t;

@@ -1,11 +1,11 @@
-// STATUS: 84.5% improved from 83.0% (dead Pad x2 after vf16); frame/length match, Guard register alloc & SSE2 scheduling differ
+// STATUS: 84.5% - unneeded volatile removed; improved from 83.0% (dead Pad x2 after vf16); frame/length match, Guard register alloc & SSE2 scheduling differ
 __forceinline float Pad(float a) { float q = a; return q; }
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline Obj* ResolveMid(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
+  HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o;

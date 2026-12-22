@@ -1,4 +1,4 @@
-// STATUS: 24.3% same code shape/length (816 b); register allocation differs: loop-1 index in ebx (orig keeps i0 in ebx, index in the dead size slot)
+// STATUS: 23.7% - unneeded volatile removed; same code shape/length (816 b); register allocation differs: loop-1 index in ebx (orig keeps i0 in ebx, index in the dead size slot)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -76,7 +76,7 @@ unsigned Pool::AcquireRange(unsigned addr, int size)
     c->flags = At(j)->flags + 1;
     switch (*(volatile unsigned*)&c->flags & 0xc000) {
     case 0:
-      *(volatile unsigned*)&c->flags = (*(volatile unsigned*)&c->flags & 0xffff7fff) | 0x4000;
+      *(unsigned*)&c->flags = (*(unsigned*)&c->flags & 0xffff7fff) | 0x4000;
     case 0x4000:
     case 0x8000:
       if (c->item == 0)
@@ -85,7 +85,7 @@ unsigned Pool::AcquireRange(unsigned addr, int size)
   }
   for (unsigned i = i0; i <= i1; i++) {
     Chunk* c = At(i);
-    while ((*(volatile unsigned*)&c->flags & 0xc000) != 0xc000) {
+    while ((*(unsigned*)&c->flags & 0xc000) != 0xc000) {
       Item* it = c->item;
       it->cell.AddMask(1);
       unsigned v = it->cell.value;

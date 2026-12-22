@@ -1,4 +1,4 @@
-// STATUS: 95.2% esi/edi swapped on object, brain and indices. Handle and loop spill offsets differ.
+// STATUS: 95.2% - unneeded volatile removed; esi/edi swapped on object, brain and indices. Handle and loop spill offsets differ.
 #include <intrin.h>
 
 // Keep the time in an XMM register for the comparison.
@@ -38,7 +38,7 @@ struct Brain {
   El* begin;                                  // +0x2ec
   El* end;                                    // +0x2f0
   char pad_2f4[0x338 - 0x2f4];
-  volatile int n338;
+  int n338;
   volatile int n33c;
   int Count();                                // 0x8158e0
   Node* GetEntry(int i);                      // 0x815a20
@@ -121,7 +121,7 @@ float Bot_Ammo::vf3B()
       Node* n = b.GetValueIfValid();
       Mat m;
       Mat* mp = n->GetXform(&m);
-      volatile float f = f2c;
+      float f = f2c;
       return o->ScaleIfActive(this, f, &mp->pos);
     }
   }

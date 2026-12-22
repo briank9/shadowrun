@@ -1,4 +1,4 @@
-// STATUS: 54.3% code shape matches; stack spill slots permuted (this/s/g/r) and the 56-byte zeroing uses two memsets (two pxor). _mm_storel_epi64 x7 gives the exact zeroing but breaks register use (matched/scratch/big_2313_c144.cpp)
+// STATUS: 54.3% - unneeded volatile removed; code shape matches; stack spill slots permuted (this/s/g/r) and the 56-byte zeroing uses two memsets (two pxor). _mm_storel_epi64 x7 gives the exact zeroing but breaks register use (matched/scratch/big_2313_c144.cpp)
 #include <string.h>
 #pragma intrinsic(memset)
 #define V5(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4();
@@ -156,7 +156,7 @@ void Session::HandleSessionAction(Layer* layer, void* objp, int val)
   Rec* r;
   int v;
   Obj* obj = (Obj*)objp;
-  volatile HandleEntry e;
+  HandleEntry e;
   if (!ResolveMid(&g_HandleTable[obj->h558 & 0xffff], obj->h558, e)) return;
   Tbl* const& t = *(Tbl* const*)&e.obj;
   if (!t) return;

@@ -1,3 +1,4 @@
+// STATUS: 23.0% - unneeded memory barrier removed
 // FUNCTION: 00ada320
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 #include <intrin.h>
@@ -100,7 +101,6 @@ void __cdecl Havok_FUN_00ada320(Ctx* ctx, Task* task) {
     MonitorBuf* mb = (MonitorBuf*)TlsGetValue(g_tlsMonitor);
     if (mb->cur < mb->end) {
         mb->cur[0] = (unsigned int)kStr1;
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         mb->cur[1] = t;
         mb->cur += 3;
@@ -159,7 +159,6 @@ void __cdecl Havok_FUN_00ada320(Ctx* ctx, Task* task) {
         mb = (MonitorBuf*)TlsGetValue(g_tlsMonitor);
         if (mb->cur < mb->end) {
             mb->cur[0] = (unsigned int)kStr2;
-            _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             mb->cur[1] = t;
             mb->cur += 3;
@@ -170,7 +169,6 @@ void __cdecl Havok_FUN_00ada320(Ctx* ctx, Task* task) {
     mb = (MonitorBuf*)TlsGetValue(g_tlsMonitor);
     if (mb->cur < mb->end) {
         mb->cur[0] = (unsigned int)kStr2;
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         mb->cur[1] = t;
         mb->cur += 3;

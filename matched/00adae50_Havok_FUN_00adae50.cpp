@@ -1,4 +1,7 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 // TARGET: 0x00adae50
+// STATUS: 9.3% - timer read placed after a barrier as in the matched monitor-stream siblings
 // FUNCTION: 0x00adae50
 // FLAGS: /O2 /Gy
 // NAME: Havok_FUN_00adae50
@@ -75,7 +78,8 @@ void Havok_FUN_00adae50(void* baseCtx, void* unused, Arg1* arg, void* lastArg) {
     if (tb->cur < tb->end) {
         *(const char**)tb->cur = "TtStep";
         *(const char**)(tb->cur + 12) = "StSolve";
-        volatile unsigned ts = (unsigned)__rdtsc();
+        _ReadWriteBarrier();
+        unsigned ts = (unsigned)__rdtsc();
         *(unsigned*)(tb->cur + 4) = ts;
         tb->cur += 16;
     }
@@ -119,7 +123,8 @@ void Havok_FUN_00adae50(void* baseCtx, void* unused, Arg1* arg, void* lastArg) {
     tb = (TimerBuf*)TlsGetValue(g_tlsIdx);
     if (tb->cur < tb->end) {
         *(const char**)tb->cur = "Et";
-        volatile unsigned ts = (unsigned)__rdtsc();
+        _ReadWriteBarrier();
+        unsigned ts = (unsigned)__rdtsc();
         *(unsigned*)(tb->cur + 4) = ts;
         tb->cur += 12;
     }

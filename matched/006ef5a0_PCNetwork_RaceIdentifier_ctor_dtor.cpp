@@ -1,4 +1,4 @@
-// STATUS: 97.9% only the stack slots of the two address-taken ints (4/count and 0/2) are swapped
+// STATUS: 97.9% - unneeded volatile removed; only the stack slots of the two address-taken ints (4/count and 0/2) are swapped
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
@@ -95,7 +95,7 @@ void Race::Start()
         m->SetLocalUser(&u, 0);
         Src* s = g_src;
         a = 4;
-        *(volatile int*)&m->f1cc.v = 1;
+        *(int*)&m->f1cc.v = 1;
         int b;
         if (s->count >= a) {
             b = 0;

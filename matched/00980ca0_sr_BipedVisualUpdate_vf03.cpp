@@ -1,4 +1,4 @@
-// STATUS: 61.3%
+// STATUS: 65.8% - unneeded volatile removed
 #include <math.h>
 #include <string.h>
 #pragma intrinsic(memset, fabs)
@@ -7,9 +7,9 @@ struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
+  HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
+  HandleEntry e;
   e.obj = o;
   unsigned hh = h;
   e.tag = t;
@@ -19,7 +19,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 __forceinline Obj* ResolvePre(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
+  HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
   unsigned hh = h;
   volatile HandleEntry e;

@@ -1,4 +1,4 @@
-// STATUS: 13.7% (from twin 00a61c70)
+// STATUS: 14.7% - timer read placed after a barrier as in the matched monitor-stream siblings; unneeded memory barrier removed; from twin 00a61c70)
 // FUNCTION: 00a61d40
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 
@@ -55,7 +55,7 @@ struct hkMoppBvTreeShape {
 };
 
 static __forceinline unsigned int readTsc() {
-    volatile unsigned int t = (unsigned int)__rdtsc();
+    unsigned int t = (unsigned int)__rdtsc();
     return t;
 }
 
@@ -83,7 +83,6 @@ char* hkMoppBvTreeShape::vf03(char* out, int p2, hkShapeRayCastOutput* p3) {
     if (ms2->m_end < ms2->m_capacity) {
         HkStreamEntry12* e = (HkStreamEntry12*)ms2->m_end;
         e->name = g_str_f2f250;
-        _ReadWriteBarrier();
         e->time = readTsc();
         ms2->m_end = (char*)(e + 1);
     }

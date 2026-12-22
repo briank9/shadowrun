@@ -1,4 +1,4 @@
-// STATUS: 57.8% zero reg in ebx/this in edi (orig this=ebx, 0=edi); expression form `result = A==v||B==v` fixes the switch tail-merge but loses the hoisted zero (22.5%, loop gets aligned). real size 508 (TSV 392)
+// STATUS: 57.8% - unneeded volatile removed; zero reg in ebx/this in edi (orig this=ebx, 0=edi); expression form `result = A==v||B==v` fixes the switch tail-merge but loses the hoisted zero (22.5%, loop gets aligned). real size 508 (TSV 392)
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -14,7 +14,7 @@ __forceinline Obj* ResolvePre(const unsigned& h) {
   return 0;
 }
 __forceinline Obj* ResolveMid(const unsigned& h) {
-  volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
+  HandleEntry* q = &g_HandleTable[h & 0xffff];
   Obj* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o;

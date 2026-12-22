@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (5.6%)
+// STATUS: 6.6% - timer read placed after a barrier as in the matched monitor-stream siblings
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 
 extern "C" unsigned __int64 __rdtsc(void);
@@ -23,7 +23,7 @@ __forceinline void TimerPush_ac4820(const char* name) {
     if (p < t->end) {
         p[0] = (int)name;
         _ReadWriteBarrier();
-        volatile unsigned int ts = (unsigned int)__rdtsc();
+        unsigned int ts = (unsigned int)__rdtsc();
         p[1] = ts;
         t->cur = p + 3;
     }

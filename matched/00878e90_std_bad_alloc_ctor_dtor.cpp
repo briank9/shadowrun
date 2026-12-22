@@ -1,4 +1,4 @@
-// STATUS: 99.3% one instruction pair swapped: in the negate branch the original loads the -0.0 constant BEFORE ent->dir.x (ours after); everything else is identical
+// STATUS: 99.3% - unneeded volatile removed; one instruction pair swapped: in the negate branch the original loads the -0.0 constant BEFORE ent->dir.x (ours after); everything else is identical
 // (Ghidra name std::bad_alloc::ctor_dtor is wrong.) __thiscall (Vec3 a, Vec3 b): d = b - a; n = d is ~zero ? -ent->dir : normalise(d);
 // Mat43 m(identity, a); m.BuildFrame(&n,2,1,0); then two `(new Effect(...))->Launch(...)`: the first with the class operator new
 // (null-checked), the second placement `new (heap)` with the inline throwing operator new. See matched/scratch/fable3_newexpr1/notes.md.
@@ -159,7 +159,7 @@ struct Emit {                      // handle table entry
 struct __declspec(align(8)) HEnt { int obj; int chk; };
 extern HEnt g_HandleTable[];
 __forceinline int ResolveH(HEnt* p, unsigned h) {
-  volatile HEnt* q = p;
+  HEnt* q = p;
   int o = q->obj; int t = q->chk;
   volatile HEnt e;
   e.obj = o;

@@ -1,4 +1,4 @@
-// STATUS: 80.4% original keeps data in eax and pushes data/size/flags before the blk branch (dword load + and 0xffff); ours narrows to movzx and reloads data per branch
+// STATUS: 80.4% - unneeded volatile removed; original keeps data in eax and pushes data/size/flags before the blk branch (dword load + and 0xffff); ours narrows to movzx and reloads data per branch
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);
@@ -49,7 +49,7 @@ struct Mapping {
   int a24;          // 0x24
   const char* name; // 0x28
   Block* volatile blk; // 0x2c
-  volatile unsigned flags; // 0x30
+  unsigned flags; // 0x30
   Owner* owner;     // 0x34
   void EnterAndRemap(Stream* s);
 };

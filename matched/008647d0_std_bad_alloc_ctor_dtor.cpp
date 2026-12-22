@@ -1,4 +1,4 @@
-// STATUS: 84.9% 596 bytes each, second frame handle reload vs ECX reuse and Create argument register order differ
+// STATUS: 84.9% - unneeded volatile removed; 596 bytes each, second frame handle reload vs ECX reuse and Create argument register order differ
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
@@ -22,7 +22,7 @@ __forceinline void* ResolvePre(HandleEntry* p, unsigned h) {
   return 0;
 }
 __forceinline void* ResolveMid(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
+  HandleEntry* q = p;
   void* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o;

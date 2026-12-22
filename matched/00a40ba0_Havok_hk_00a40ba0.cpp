@@ -1,3 +1,4 @@
+// STATUS: 10.4% - timer read placed after a barrier as in the matched monitor-stream siblings
 // FUNCTION: 0x00a40ba0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
 
@@ -58,7 +59,7 @@ struct CacheObj {
         if (e < tb->end) {
             e->name = "TtdecompressBlockCacheD";
             _ReadWriteBarrier();
-            volatile unsigned int tsc = (unsigned int)__rdtsc();
+            unsigned int tsc = (unsigned int)__rdtsc();
             e->tsc = tsc;
             tb->cur = e + 1;
         }
@@ -92,7 +93,7 @@ struct CacheObj {
         if (e2 < tb2->end) {
             e2->name = g_endMarker;
             _ReadWriteBarrier();
-            volatile unsigned int tsc = (unsigned int)__rdtsc();
+            unsigned int tsc = (unsigned int)__rdtsc();
             e2->tsc = tsc;
             tb2->cur = e2 + 1;
         }

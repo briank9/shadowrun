@@ -1,11 +1,11 @@
-// STATUS: PARTIAL 99.3%
+// STATUS: 99.3% - unneeded volatile removed; 
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x008e3870
 #include <string.h>
 #pragma intrinsic(wcscmp)
 struct Entry { int pad_0; const wchar_t* name; };
 struct Key { const wchar_t* s; };
-struct Range { void* owner; Entry** volatile begin; Entry** volatile end; };
+struct Range { void* owner; Entry** volatile begin; Entry** end; };
 struct EntryList {
   Range Obj_CopyHeaderFields();
 };

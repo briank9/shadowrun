@@ -1,4 +1,4 @@
-// STATUS: 87.2% Full 1045 bytes including final loop jump. Eye transform SSE2 order and particle loop registers differ
+// STATUS: 87.2% - unneeded volatile removed; Full 1045 bytes including final loop jump. Eye transform SSE2 order and particle loop registers differ
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -123,7 +123,7 @@ struct ProjectionComponent {
 };
 
 // FUNCTION: 006c38b0
-void ProjectionComponent::vf13(Context* ctx, Table* volatile table, unsigned pass)
+void ProjectionComponent::vf13(Context* ctx, Table* table, unsigned pass)
 {
     Params* src;
     Entry* params = table->parent->Find(ctx, 0x11);

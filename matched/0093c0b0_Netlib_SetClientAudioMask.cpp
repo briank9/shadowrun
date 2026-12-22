@@ -1,4 +1,4 @@
-// STATUS: 88.0% only the else branch's slot load differs (ours mov ecx,[eax+0xdc]; original mov eax,..; mov ecx,eax)
+// STATUS: 88.0% - unneeded volatile removed; only the else branch's slot load differs (ours mov ecx,[eax+0xdc]; original mov eax,..; mov ecx,eax)
 void __cdecl Net_LockEnter();             // 0x631550
 void __cdecl Network_CheckLockHoldTime(); // 0x631560
 
@@ -30,7 +30,7 @@ struct GameClient : Netlib::DyconetClient {
     char pad_e0[0xd0];
     char flag1b0;         // +0x1b0
     char pad_1b1[0x977];
-    volatile unsigned flags;   // +0xb28
+    unsigned flags;   // +0xb28
     bool IsReady() const { return ((flags >> 3) & 1) != 0; }
 };
 }

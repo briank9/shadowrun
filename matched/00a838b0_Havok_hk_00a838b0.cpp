@@ -1,8 +1,7 @@
-// STATUS: 6.9% improved from 6.1%: Havok /GS- flags + align(16) rel[16] + 16-byte MonEntry
+// STATUS: 7.1% - timer read placed after a barrier as in the matched monitor-stream siblings; improved from 6.1%: Havok /GS- flags + align(16) rel[16] + 16-byte MonEntry
 // FUNCTION: 00a838b0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 #include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
 
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -19,7 +18,6 @@ static inline void monPush(const char* name) {
     A838_MonEntry* e = m->cur;
     if (e < m->end) {
         e->name = name; e->tag = 0;
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         e->tsc = t;
         m->cur = e + 1;

@@ -1,4 +1,6 @@
-// STATUS: 91.2% same 136B, rdtsc scheduled before label store
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+// STATUS: MATCH - timer read placed after a barrier as in the matched monitor-stream siblings
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)
@@ -13,7 +15,7 @@ struct Mgr {
 extern "C" Mgr* g_mgr;
 struct ProfEntry {
     const char* name;
-    volatile unsigned int time;
+    unsigned int time;
     int pad8;
 };
 struct ProfStream {
@@ -25,6 +27,7 @@ struct ProfStream {
         ProfEntry* p = cur;
         if (p < end) {
             p->name = s;
+            _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             p->time = t;
             cur = p + 1;
@@ -45,7 +48,7 @@ void Obj::run(void* arg1) {
     if (m->m_28 + m->m_14 <= m_8) {
         return;
     }
-    ((ProfStream*)TlsGetValue(g_tls))->log("start_label");
+    ((ProfStream*)TlsGetValue(g_tls))->log("TtWatchDog:FreeMem");
     vf08(arg1);
-    ((ProfStream*)TlsGetValue(g_tls))->log("end_label");
+    ((ProfStream*)TlsGetValue(g_tls))->log("Et");
 }

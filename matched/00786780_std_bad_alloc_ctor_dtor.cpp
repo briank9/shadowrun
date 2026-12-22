@@ -1,4 +1,4 @@
-// STATUS: 28.2%
+// STATUS: 37.3% - handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); handle copy written with volatile only on the accesses that need it (resolver form of matched siblings)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 #define _SECURE_SCL 0
 #include <vector>
@@ -81,15 +81,16 @@ struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
+  Obj* o = q->obj;
+  unsigned t = q->tag;
+  HandleEntry e;
   unsigned hh = h;
-  volatile HandleEntry e;
-  e.obj = o; e.tag = t;
-  unsigned __int64 a = e.tag;
+  e.obj = o;
+  e.tag = t;
+  unsigned __int64 a = ((volatile HandleEntry&)e).tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((volatile HandleEntry&)e).obj;
   return 0;
 }
 

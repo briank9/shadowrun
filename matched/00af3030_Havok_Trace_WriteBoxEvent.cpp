@@ -1,3 +1,4 @@
+// STATUS: 1.1% - unneeded memory barrier removed
 // FUNCTION: 00af3030
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 #include <intrin.h>
@@ -26,7 +27,6 @@ char* __cdecl Trace_WriteBoxEvent(int unused, char* dst, ContactHdr* p) {
     MonitorBuf* mb = (MonitorBuf*)TlsGetValue(g_tlsMonitor);
     if (mb->cur < mb->end) {
         mb->cur[0] = (unsigned int)kStr1;
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         mb->cur[1] = t;
         mb->cur += 3;
@@ -36,7 +36,6 @@ char* __cdecl Trace_WriteBoxEvent(int unused, char* dst, ContactHdr* p) {
     mb = (MonitorBuf*)TlsGetValue(g_tlsMonitor);
     if (mb->cur < mb->end) {
         mb->cur[0] = (unsigned int)kStr2;
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         mb->cur[1] = t;
         mb->cur += 3;

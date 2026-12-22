@@ -1,4 +1,4 @@
-// STATUS: 87.6%
+// STATUS: 87.6% - unneeded volatile removed
 extern "C" char vt_f41464[];
 extern int g_19421c0;
 extern const float g_f0b038;
@@ -28,7 +28,7 @@ Obj88* Obj88::Make(int tag) {
         p->f58 = k2;
         p->f54 = k1;
         float k3 = g_f0b0ec;
-        *(void* volatile*)p = vt_f41464;
+        *(void* *)p = vt_f41464;
         p->f50 = z;
         p->f5c = k3;
         p->f68 = z;

@@ -1,12 +1,11 @@
-// STATUS: PARTIAL (5.3% - real translation from disassembly; delta-compressed animation chunk sampler with 4-wide x87 lerp loops)
+// STATUS: 5.4% - timer read placed after a barrier as in the matched monitor-stream siblings; real translation from disassembly; delta-compressed animation chunk sampler with 4-wide x87 lerp loops)
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
     unsigned __int64 __rdtsc(void);
-    void _ReadWriteBarrier(void);
     int __cdecl _ftol2_sse(double);
 }
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+#pragma intrinsic(__rdtsc)
 
 extern unsigned long g_hkMonitorTls;      // 0x195b8f8
 extern unsigned long g_hkThreadMemoryTls; // 0x195b754
@@ -24,7 +23,6 @@ static __forceinline void TimerStart2(const char* a, const char* b) {
     if (cur < s->m_capacityMinusMargin) {
         *(const char**)cur = a;
         *(const char**)(cur + 12) = b;
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         *(unsigned int*)(cur + 4) = t;
         s->m_end = cur + 16;
@@ -36,7 +34,6 @@ static __forceinline void TimerStep(const char* a) {
     char* cur = s->m_end;
     if (cur < s->m_capacityMinusMargin) {
         *(const char**)cur = a;
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         *(unsigned int*)(cur + 4) = t;
         s->m_end = cur + 12;

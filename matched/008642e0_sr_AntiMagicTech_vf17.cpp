@@ -1,4 +1,4 @@
-// STATUS: 23.1% fixed field_54 offset, volatile ResolveH handle lookup, 4-arg Connect_RaiseParamError, Str default ctor + removed duplicate dtor calls (46->40), new BipedProjectileChange EH states 2&5, exact sub esp 0x60; remaining ebp/ebx register swap
+// STATUS: 23.1% - unneeded volatile removed; fixed field_54 offset, volatile ResolveH handle lookup, 4-arg Connect_RaiseParamError, Str default ctor + removed duplicate dtor calls (46->40), new BipedProjectileChange EH states 2&5, exact sub esp 0x60; remaining ebp/ebx register swap
 struct AntiMagicTech;
 
 struct HandleEntry {
@@ -27,7 +27,7 @@ extern char* g_127905c;
 extern char* g_12790c4;
 
 __forceinline Data* ResolveH(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
+  HandleEntry* q = p;
   void* o = q->obj; unsigned t = q->check;
   volatile HandleEntry e;
   e.obj = o;

@@ -1,4 +1,4 @@
-// STATUS: 45.3%
+// STATUS: 45.3% - unneeded volatile removed
 struct Checker { bool Check(); };                 // 0x5bfb10
 struct HandleRef { int h; HandleRef() : h(0) {} struct Ent* Get(unsigned id); };  // 0x48e550
 struct Type { bool IsA(unsigned t); };               // 0x488ca0
@@ -34,9 +34,9 @@ struct Target {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void Activate(int a);  // +0x18
   char pad_4[0x492 - 4];
-  volatile bool upd;            // +0x492
+  bool upd;            // +0x492
   char pad_493[0x4ce - 0x493];
-  volatile bool active;         // +0x4ce
+  bool active;         // +0x4ce
   char pad_4cf[0x4dd - 0x4cf];
   char f4dd;           // +0x4dd
   char f4de;           // +0x4de

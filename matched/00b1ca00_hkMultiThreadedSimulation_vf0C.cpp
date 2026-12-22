@@ -1,6 +1,6 @@
 // FUNCTION: 00b1ca00
 // FLAGS: /O2 /Gy /GS- /EHs-c-
-// STATUS: 9.2% Havok monitor+rdtsc+x87 loop scheduling differs
+// STATUS: 10.4% - timer read placed after a barrier as in the matched monitor-stream siblings; Havok monitor+rdtsc+x87 loop scheduling differs
 
 #include <intrin.h>
 
@@ -22,7 +22,7 @@ static inline void hkTimerBegin(const char* name) {
     if (p < ms->m_capacityMinus16) {
         *(const char**)p = name;
         _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         *(unsigned int*)(p + 4) = t;
         ms->m_start = p + 12;
     }

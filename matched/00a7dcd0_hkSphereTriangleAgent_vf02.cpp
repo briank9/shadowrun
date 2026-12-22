@@ -1,11 +1,10 @@
-// STATUS: PARTIAL (10.6%)
+// STATUS: 12.6% - timer read placed after a barrier as in the matched monitor-stream siblings; unneeded memory barrier removed; PARTIAL (10.6%)
 // FUNCTION: 00a7dcd0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 // SIZE: 341
 
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)
-#pragma intrinsic(_ReadWriteBarrier)
 
 extern "C" void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tlsIdx_195b8f8;
@@ -63,8 +62,7 @@ void __stdcall hkSphereTriangleAgent::vf02(hkCdBody* a, hkCdBody* b, void* input
     unsigned int* p = tb->cur;
     if (p < tb->end) {
         p[0] = (unsigned int)g_str_TtSphereTri;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         p[1] = t;
         tb->cur = p + 3;
     }
@@ -96,8 +94,7 @@ void __stdcall hkSphereTriangleAgent::vf02(hkCdBody* a, hkCdBody* b, void* input
     p = tb->cur;
     if (p < tb->end) {
         p[0] = (unsigned int)g_str_f2f250;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         p[1] = t;
         tb->cur = p + 3;
     }

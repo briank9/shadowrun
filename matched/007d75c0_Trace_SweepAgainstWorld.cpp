@@ -1,4 +1,4 @@
-// STATUS: 29.5% calls, branches, EH frame, out/dir regs right; frame 0x98 vs 0xb8 so all stack offsets differ, loop float scheduling differs
+// STATUS: 29.5% - unneeded volatile removed; calls, branches, EH frame, out/dir regs right; frame 0x98 vs 0xb8 so all stack offsets differ, loop float scheduling differs
 #include <math.h>
 #pragma intrinsic(sqrt)
 
@@ -129,7 +129,7 @@ struct Tracer {
   Shape* GetShape(int k);                                                   // 0x7d5ff0
   bool QueryPoint(Entry* e, const Vec3* pt, int* res, bool flag);           // 0x7ad350
   bool FindNearest(int id, const Vec3* dir, const Vec3* base, Vec3* out);   // 0x7d7db0
-  bool Sweep(int id, const Vec3* dir, Vec3* volatile out, char allowZero, float dist, char stop);
+  bool Sweep(int id, const Vec3* dir, Vec3* out, char allowZero, float dist, char stop);
 };
 
 inline void SetOut(Vec3* o, const Vec3& v) { *o = v; }

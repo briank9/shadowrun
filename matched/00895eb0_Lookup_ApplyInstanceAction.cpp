@@ -1,4 +1,4 @@
-// STATUS: 88.8% stack slots of WString vs entry1 swapped; original keeps g_NoTeam.a in esi and reloads a from stack
+// STATUS: 88.8% - unneeded volatile removed; stack slots of WString vs entry1 swapped; original keeps g_NoTeam.a in esi and reloads a from stack
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
@@ -78,7 +78,7 @@ struct __declspec(align(8)) HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline void* ResolveMid(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
+  HandleEntry* q = p;
   void* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o;

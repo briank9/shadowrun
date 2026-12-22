@@ -1,6 +1,6 @@
 // FUNCTION: 00a89a40
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
-// STATUS: 59.0% (from twin 00a89a40)
+// STATUS: MATCH - old hacks removed, natural source form
 
 #include <intrin.h>
 
@@ -35,7 +35,8 @@ struct Body {
 
 struct Agent {
     virtual void v0(); virtual void v4(); virtual void v8();
-    virtual void vf0c(const Body* body, void* a, void* b, void* c);
+    virtual void vc();
+    virtual void vf10(const Body* body, void* a, void* b, void* c, void* d);
 };
 
 struct Entry8 {
@@ -53,15 +54,15 @@ struct hkShapeCollectionAgent {
     Entry8* m_entries;
     int m_count;
 
-    void vf04(const Body& a, void* b, void* c, void* d);
+    void vf04(const Body& a, void* b, void* c, void* d, void* e);
 };
 
-void hkShapeCollectionAgent::vf04(const Body& a, void* b, void* c, void* d) {
+void hkShapeCollectionAgent::vf04(const Body& a, void* b, void* c, void* d, void* f) {
     {
         MonitorStream* s = (MonitorStream*)TlsGetValue(g_tlsMonitor);
         MonitorEntry* cur = s->m_cur;
         if (cur < s->m_end) {
-            cur->name = "Begin";
+            cur->name = "TtShapeCollection";
             _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             cur->ticks = t;
@@ -80,7 +81,7 @@ void hkShapeCollectionAgent::vf04(const Body& a, void* b, void* c, void* d) {
             int key = e->key;
             sub.m_shape = (Shape*)col->getChildShape(key, buf);
             sub.m_key = key;
-            e->agent->vf0c(&sub, b, c, d);
+            e->agent->vf10(&sub, b, c, d, f);
             ++e;
             --n;
         } while (n >= 0);
@@ -89,7 +90,7 @@ void hkShapeCollectionAgent::vf04(const Body& a, void* b, void* c, void* d) {
         MonitorStream* s2 = (MonitorStream*)TlsGetValue(g_tlsMonitor);
         MonitorEntry* cur2 = s2->m_cur;
         if (cur2 < s2->m_end) {
-            cur2->name = "End";
+            cur2->name = "Et";
             _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             cur2->ticks = t;

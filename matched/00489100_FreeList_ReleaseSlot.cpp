@@ -1,9 +1,9 @@
-// STATUS: 81.0% Entry address calculation uses a separate lea for the tag field before the otherwise matching loop
+// STATUS: 81.0% - old hacks removed, natural source form; Entry address calculation uses a separate lea for the tag field before the otherwise matching loop
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 
 struct Entry {
     void* ptr;
-    volatile long tag;
+    long tag;
 
     __forceinline bool Release()
     {

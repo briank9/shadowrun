@@ -1,4 +1,4 @@
-// STATUS: 17.7% (from twin 00611b00)
+// STATUS: 17.7% - unneeded volatile removed; from twin 00611b00)
 namespace std {
 class exception {
 public:
@@ -31,7 +31,7 @@ struct HandleEntry { Ent* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline Ent* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
+  HandleEntry* q = p;
   Ent* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o;

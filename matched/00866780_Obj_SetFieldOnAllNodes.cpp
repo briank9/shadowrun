@@ -1,4 +1,4 @@
-// STATUS: 17.5% structure right (frame, reloads of p via address-taken pp, loop); the constant 0 of the flag store is hoisted into ebx (original: immediate 0, this in ebp, ph in ecx) - no source form found that stops the hoist
+// STATUS: 30.3% - handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); structure right (frame, reloads of p via address-taken pp, loop); the constant 0 of the flag store is hoisted into ebx (original: immediate 0, this in ebp, ph in ecx) - no source form found that stops the hoist
 struct Pair { int a; int b; };
 struct Target { char pad_0[0xf44]; char flag_f44; char pad_f45[0xf88 - 0xf45]; Pair ab;
   void Set(const Pair& v) { ab = v; flag_f44 = 0; } };
@@ -8,15 +8,16 @@ extern HandleEntry g_HandleTable[];
 struct Net { char pad_0[0x10d]; char active; };
 extern Net* g_net_1279074;
 
-__forceinline Target* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Target* o = q->obj; unsigned t = q->tag;
+__forceinline Target* Resolve(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
+  Target* o = q->obj;
+  unsigned t = q->tag;
+  HandleEntry e;
   unsigned hh = h;
-  volatile HandleEntry e;
-  e.obj = o; e.tag = t;
+  e.obj = o;
+  ((volatile HandleEntry&)e).tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((volatile HandleEntry&)e).obj;
   return 0;
 }
 

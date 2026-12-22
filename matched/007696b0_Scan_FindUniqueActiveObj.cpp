@@ -1,4 +1,4 @@
-// STATUS: 66.9% structure/stack layout exact; original keeps constant 0 in ebx for the whole function (found=0, pos=0, cmp edi/esi/[found],ebx), ours uses immediates/test and xor ebx only in the 2nd handle compare
+// STATUS: 74.5% - handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); unneeded volatile removed; structure/stack layout exact; original keeps constant 0 in ebx for the whole function (found=0, pos=0, cmp edi/esi/[found],ebx), ours uses immediates/test and xor ebx only in the 2nd handle compare
 struct Cache;
 struct Obj;
 struct Entry { char pad_0[0x11c]; unsigned h; };
@@ -15,29 +15,31 @@ struct Unit;
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline void* ResolvePre(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  void* o = q->obj; unsigned t = q->tag;
-  unsigned hh = h;
+__forceinline void* ResolvePre(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
+  void* o = q->obj;
+  unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o;
+  unsigned hh = h;
   e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
+  void* r = 0;
+  if (a == b) r = e.obj;
+  return r;
 }
-__forceinline void* ResolveMid(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  void* o = q->obj; unsigned t = q->tag;
+__forceinline void* ResolveMid(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
+  void* o = q->obj;
+  unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o;
   unsigned hh = h;
   e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
+  void* r = 0;
+  if (a == b) r = e.obj;
+  return r;
 }
 
 struct Unit {

@@ -1,11 +1,10 @@
-// STATUS: PARTIAL (21.7%)
+// STATUS: 22.9% - timer read placed after a barrier as in the matched monitor-stream siblings
 // FUNCTION: 00a93640
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 // SIZE: 341
 
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)
-#pragma intrinsic(_ReadWriteBarrier)
 
 extern "C" void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_tlsIdx_195b8f8;
@@ -60,7 +59,6 @@ void __cdecl hkFlagCdBodyPairCollector_process(hkCdBody* a, hkCdBody* b, hkEnv* 
     if (p < tb->end) {
         p[0] = (unsigned int)g_str_LthkBvAgent;
         p[3] = (unsigned int)g_str_StcheckBvShape;
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         p[1] = t;
         tb->cur = p + 4;
@@ -85,7 +83,6 @@ void __cdecl hkFlagCdBodyPairCollector_process(hkCdBody* a, hkCdBody* b, hkEnv* 
         p = tb->cur;
         if (p < tb->end) {
             p[0] = (unsigned int)g_str_Stchild;
-            _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             p[1] = t;
             tb->cur = p + 3;
@@ -100,7 +97,6 @@ void __cdecl hkFlagCdBodyPairCollector_process(hkCdBody* a, hkCdBody* b, hkEnv* 
     p = tb->cur;
     if (p < tb->end) {
         p[0] = (unsigned int)g_str_fc9640;
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         p[1] = t;
         tb->cur = p + 3;

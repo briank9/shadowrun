@@ -1,4 +1,4 @@
-// STATUS: 17.0% (NOFILE draft with cl 13.10 _mm_getcsr/_mm_setcsr/_mm_cvt_ss2si)
+// STATUS: 17.0% - unneeded volatile removed; NOFILE draft with cl 13.10 _mm_getcsr/_mm_setcsr/_mm_cvt_ss2si)
 // FUNCTION: 009d3c40
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
@@ -54,7 +54,7 @@ int Resampler::Audio_InterpolateSamples(AudioBuf* pIn, AudioBuf* pOut, unsigned 
     float fDelta = ps->fPitchDelta;
     unsigned int uRamp = ps->uRampCount;
 
-    volatile float fTmp = fPhase;
+    float fTmp = fPhase;
     int iIdx = _mm_cvt_ss2si(_mm_load_ss((const float*)&fTmp));
     int iNext = iIdx + 1;
     float fFrac = fPhase - (float)iIdx;

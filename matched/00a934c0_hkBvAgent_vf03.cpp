@@ -1,5 +1,7 @@
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 // FUNCTION: 0x00a934c0
-// STATUS: PARTIAL 23.3%
+// STATUS: 26.2% - timer read placed after a barrier as in the matched monitor-stream siblings
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 
 extern "C" {
@@ -22,6 +24,7 @@ static inline void monPush2(const char* a, const char* b) {
     if (p < ms->m_end) {
         *(const char**)p = a;
         *(const char**)(p + 0xc) = b;
+        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         *(unsigned int*)(p + 4) = t;
         ms->m_ptr = p + 0x10;
@@ -33,6 +36,7 @@ static inline void monPush1(const char* a) {
     char* p = ms->m_ptr;
     if (p < ms->m_end) {
         *(const char**)p = a;
+        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         *(unsigned int*)(p + 4) = t;
         ms->m_ptr = p + 0x0c;

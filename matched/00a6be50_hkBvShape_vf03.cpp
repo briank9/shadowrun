@@ -1,4 +1,6 @@
-// STATUS: 92.5%
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+// STATUS: MATCH - timer read placed after a barrier as in the matched monitor-stream siblings
 // FUNCTION: 0x00a6be50
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 
@@ -48,6 +50,7 @@ void hkBvShape::vf03(void* a, ShapeKey* b, void* c) {
     char* end = ms->m_end;
     if (end < ms->m_capacityMinusOne) {
         *(const char**)end = (const char*)g_00fcdb50;
+        _ReadWriteBarrier();
         volatile unsigned long t = (unsigned long)__rdtsc();
         *(unsigned long*)(end + 4) = t;
         end += 0xc;
@@ -63,6 +66,7 @@ void hkBvShape::vf03(void* a, ShapeKey* b, void* c) {
     end = ms->m_end;
     if (end < ms->m_capacityMinusOne) {
         *(const char**)end = (const char*)g_00f2f250;
+        _ReadWriteBarrier();
         volatile unsigned long t = (unsigned long)__rdtsc();
         *(unsigned long*)(end + 4) = t;
         end += 0xc;

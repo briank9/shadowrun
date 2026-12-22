@@ -1,4 +1,4 @@
-// STATUS: 69.1%
+// STATUS: 69.1% - unneeded volatile removed
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -135,7 +135,7 @@ struct EntityAddedChange {
 // FUNCTION: 0094ee70
 void EntityAddedChange::vf04()
 {
-    World* volatile world = g_world;
+    World* world = g_world;
     if (!g_world->SkipCreate()) {
         Registry* registry = g_registry;
         Entity* entity = registry->Create(data30, data0c, data20, id);

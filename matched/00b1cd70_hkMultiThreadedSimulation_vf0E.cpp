@@ -1,5 +1,5 @@
 // FUNCTION: 0x00b1cd70
-// STATUS: PARTIAL 4.2%
+// STATUS: 4.3% - unneeded memory barrier removed; PARTIAL 4.2%
 // NAME: hkMultiThreadedSimulation::vf0E
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 
@@ -129,7 +129,6 @@ void MultiThreadedSimEx::hk_00b1cd70(unsigned char* island, ToiEvent* ev, float 
         if (p < m->end) {
             p[0] = 0x00fea970;
             p[3] = 0x00fea964;
-            _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             p[1] = t;
             m->cur = p + 4;
@@ -181,7 +180,6 @@ void MultiThreadedSimEx::hk_00b1cd70(unsigned char* island, ToiEvent* ev, float 
             unsigned int* p = m->cur;
             if (p < m->end) {
                 p[0] = 0x00fce590;
-                _ReadWriteBarrier();
                 volatile unsigned int t = (unsigned int)__rdtsc();
                 p[1] = t;
                 m->cur = p + 3;
@@ -264,7 +262,6 @@ void MultiThreadedSimEx::hk_00b1cd70(unsigned char* island, ToiEvent* ev, float 
         unsigned int* p = m->cur;
         if (p < m->end) {
             p[0] = 0x00fc9640;
-            _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             p[1] = t;
             m->cur = p + 3;

@@ -1,5 +1,5 @@
 // FUNCTION: 00a8d770
-// STATUS: PARTIAL
+// STATUS: 10.3% - timer read placed after a barrier as in the matched monitor-stream siblings
 // FLAGS: /O1 /Gy
 #include <intrin.h>
 extern "C" void* __stdcall TlsGetValue(unsigned long);
@@ -12,7 +12,7 @@ __forceinline void MonBegin2(unsigned int a, unsigned int b) {
         unsigned int* p = (unsigned int*)s->cur;
         p[0] = a; p[3] = b;
         _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         p[1] = t;
         s->cur = (char*)(p + 4);
     }
@@ -23,7 +23,7 @@ __forceinline void MonEnd(unsigned int a) {
         unsigned int* p = (unsigned int*)s->cur;
         p[0] = a;
         _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         p[1] = t;
         s->cur = (char*)(p + 3);
     }

@@ -1,4 +1,4 @@
-// STATUS: 96.8% 282 bytes. EAX and ECX are reversed during session ID comparison.
+// STATUS: 96.8% - unneeded volatile removed; 282 bytes. EAX and ECX are reversed during session ID comparison.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* pool) throw();
 extern void* g_strPool;
@@ -52,7 +52,7 @@ Entry* Cache::GetOrCreate(Key* idx)
 {
   if (!g_sessions[idx->Index()]) return 0;
   Entry* e = slots[idx->Index()];
-  Session* volatile& current = g_sessions[idx->Index()];
+  Session* & current = g_sessions[idx->Index()];
   Session* initial = current;
   if (e) {
     const Id* id = IdOf(&e->h);

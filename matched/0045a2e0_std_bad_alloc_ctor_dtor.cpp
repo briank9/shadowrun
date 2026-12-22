@@ -1,4 +1,4 @@
-// STATUS: 49.7%
+// STATUS: 49.9% - unneeded hand-written count update removed
 // FLAGS: /O2 /Gy /EHsc /MD
 #include <new>
 struct AllocDesc { void* heap; };
@@ -128,7 +128,7 @@ template<class T, class A> struct Vec {
     __forceinline void SetCount(int n) { Reserve(n, count); count = n; }
     __forceinline void ReserveR(int n, const int& keep) { if (n > reserved) reserved = n; int cap = arr.capacity; if (n > cap) arr.ResizeKeep(reserved, keep); }
     __forceinline void SetCountR(int n) { ReserveR(n, count); count = n; }
-    __forceinline void PushBack(const T& v) { int i = count; Reserve(i + 1, i); count = i + 1; arr.data[i] = v; }
+    __forceinline void PushBack(const T& v) { int i = count; SetCount(i + 1); arr.data[i] = v; }
 };
 
 struct KeyEntry { unsigned lo, hi; WS name; int pad; };

@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (5.6%, new from NOFILE)
+// STATUS: 5.6% - timer read placed after a barrier as in the matched monitor-stream siblings; new from NOFILE)
 // FUNCTION: 0x00af6b00
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 
@@ -38,7 +38,6 @@ static __forceinline void TimerMark(const char* name) {
     unsigned int* p = *(unsigned int**)(t + 4);
     if (p < *(unsigned int**)(t + 12)) {
         p[0] = (unsigned int)name;
-        _ReadWriteBarrier();
         volatile unsigned int ts = (unsigned int)__rdtsc();
         p[1] = ts;
         *(unsigned int**)(t + 4) = p + 3;

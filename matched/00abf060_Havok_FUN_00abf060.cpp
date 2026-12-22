@@ -1,8 +1,6 @@
-// STATUS: 40%
+// STATUS: MATCH - old hacks removed, natural source form
 // FUNCTION: 0x00abf060
 // FLAGS: /O2 /Gy
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 struct Arr_abf060 {
     void* m_data;
     int m_size;
@@ -13,16 +11,14 @@ struct Alloc_abf060 {
     virtual void v1();
     virtual void v2(int a, int b, void* p, int oldBytes, int newBytes);
 };
-struct Obj_abf060 {
-    Alloc_abf060* m_alloc;
+struct Obj_abf060 : Alloc_abf060 {
     void grow(int a, int b, Arr_abf060* arr);
 };
 void Obj_abf060::grow(int a, int b, Arr_abf060* arr) {
     if ((arr->m_capacityAndFlags & 0x80000000) == 0) {
         int cap = arr->m_capacityAndFlags & 0x3fffffff;
         int capBytes = cap * 8;
-        _ReadWriteBarrier();
         int sz = arr->m_size;
-        m_alloc->v2(a, b, arr->m_data, sz * 8, capBytes);
+        v2(a, b, arr->m_data, sz * 8, capBytes);
     }
 }

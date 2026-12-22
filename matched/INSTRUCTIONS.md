@@ -3084,3 +3084,13 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Second handle temporary -> reread the id as volatile between the two stores of the local entry; entry type `__declspec(align(8))`.
 - A fix gives the right local instructions but collapses the score -> cross it with rewrites of the neighbouring block before rejecting it (`operator[]` fell to 10.6% first, then 99.2%).
 - Only a swapped base and index register left -> scan 0..12 dummy references, then replace them with natural names.
+
+## LESSONS: HACK SWEEP (Dec 22; 538 unfinished files: 25 new matches, 49 better, 73 cleaner at the same score)
+- One hack in four (`volatile`, barrier, J_) was useless or harmful. Remove them one at a time before anything else; a worse score does not prove a hack right, the real structure may still be missing.
+- `ret N` or `[esp+N]` shifted -> wrong parameter count, very common in Havok files copied from a twin (00a89910, 00a89a40, 00ac6be0, 00b69220, 00ada7e0).
+- `mov esi,[ecx]` directly before a virtual call, ours loads a member first -> the object itself has the virtual (00abf060, 00ac1e90). Only `jp`/`jnp` differs -> float comparison written the other way round (00ac4a40).
+- Our label store lands after `rdtsc` -> `_ReadWriteBarrier()` between them is right here (00a6bdb0, 00a6be50, 00aabca0, 00ac4a40).
+- Double null test `test; je; mov ecx,eax; test; je` -> inline `SafeRelease(T*& p)` (009bec10). Result kept in ebp and returned at the end -> one exit (00aa4e40). One call shared by both arms -> put it after the if/else (009dd200).
+- `fst [tmp]; mov edx,[tmp]; mov [obj],edx` in pairs -> temporary 2-float struct assigned by value (00b9a68b), aligned Vec4 for xyzw (00a51d50). Byte flag stored before a local's vtable -> `__declspec(novtable)` base constructor (00a85600).
+- Handle copy with a few swapped instructions -> `volatile` per access, not on the whole entry (007c47a0, 0058dfc0). Volatile reload of the global in a guard destructor: `mov eax,[g]; lea ecx,[eax+130]` (008d5740).
+- OPEN, nearly done: 0084ddd0 99.7, 0058dfc0 99.2, 00a904b0 96.3 (RTM), 008a96c0 93.9, 00497ec0 92.7. Try `// COMPILER: RTM` in 00af6b00, 00b2bcf0, 00a72310, 00a7ae00, 00b226e0, 00ae6150, 00aaf5b0. `cmp [m],0; je; mov r,[m]` without reusing the load is unsolved in 006300b0, 0062ffe0, 0053a530, 00744e10, 00744e70, 005d9170.

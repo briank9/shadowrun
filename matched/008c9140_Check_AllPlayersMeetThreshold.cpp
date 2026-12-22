@@ -1,4 +1,4 @@
-// STATUS: 38.1% callee-saved regs rotated (orig m=ebp n=ebx l=edi j=esi), out in edx; non-volatile c gives right m/n regs but adds a loop-alignment pad (34.5%)
+// STATUS: 38.1% - unneeded volatile removed; callee-saved regs rotated (orig m=ebp n=ebx l=edi j=esi), out in edx; non-volatile c gives right m/n regs but adds a loop-alignment pad (34.5%)
 struct Entry {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -53,7 +53,7 @@ struct Obj {
     static __forceinline int Count(EntryList* pl) {
         EntryList& l = *pl;
         int n = l.Pool_ReleaseInactiveNodes();
-        volatile int c = 0;
+        int c = 0;
         for (int j = 0; j < n; j++) {
             if (l.List_GetNthValidEntry(j)->Passes())
                 c++;

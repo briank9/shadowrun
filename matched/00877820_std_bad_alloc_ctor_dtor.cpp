@@ -1,4 +1,4 @@
-// STATUS: 88.6%
+// STATUS: 88.6% - unneeded volatile removed
 namespace std {
 class exception {
 public:
@@ -24,7 +24,7 @@ struct __declspec(align(8)) HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];                // 0x11e8cf0
 
 __forceinline void* ResolveH(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
+  HandleEntry* q = p;
   void* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o;

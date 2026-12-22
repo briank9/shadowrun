@@ -1,4 +1,4 @@
-// STATUS: 59.3% regalloc: orig re-reads map head after begin and reuses guard.r (esi) across Release without reload; ours reloads g.r
+// STATUS: 68.0% - unneeded volatile removed; regalloc: orig re-reads map head after begin and reuses guard.r (esi) across Release without reload; ours reloads g.r
 struct WStr {
   wchar_t* s;
   bool IsBlank() const;
@@ -14,7 +14,7 @@ struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline Obj* Resolve(const unsigned& h) {
-  volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
+  HandleEntry* q = &g_HandleTable[h & 0xffff];
   Obj* o = q->obj; unsigned t = q->tag;
   unsigned hh = h;
   volatile HandleEntry e;

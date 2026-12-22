@@ -1,4 +1,4 @@
-// STATUS: 33.4% Range scoring. Persistent zero register and different loop addressing shift the comparison code (2085 vs 2076 bytes).
+// STATUS: 33.4% - unneeded volatile removed; Range scoring. Persistent zero register and different loop addressing shift the comparison code (2085 vs 2076 bytes).
 #include <math.h>
 
 struct Vec3 {
@@ -39,7 +39,7 @@ struct Owner {
 struct HandleEntry { Owner* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 struct Handle {
-    volatile unsigned value;
+    unsigned value;
     __forceinline Owner* Get() {
         volatile HandleEntry* p = &g_HandleTable[value & 0xffff];
         Owner* o = p->obj;

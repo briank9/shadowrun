@@ -1,4 +1,5 @@
-// STATUS: 81.0% Real size 617 (TSV 599). Registration and alias-count load order differ, then LEA builds the wildcard bound instead of MOV
+// COMPILER: RTM
+// STATUS: 96.3% - old hacks removed, natural source form; Real size 617 (TSV 599). Registration and alias-count load order differ, then LEA builds the wildcard bound instead of MOV
 // FLAGS: /O2 /Gy /GS-
 const char* Debug_HavokShapeTypeName(int type);
 int hkSnprintf(char* dest, int size, const char* format, ...);
@@ -14,11 +15,11 @@ struct hkCollisionDispatcher {
     typedef DebugEntry DebugRow[32];
 
     char pad[0x1ce0];
-    volatile bool registered;
+    bool registered;
     char pad1CE1;
     bool checkOverrides;
     Alternate* alternates;
-    volatile int numAlternates;
+    int numAlternates;
 
     void FillAgentTable(AgentRow* table, int agent, int typeA, int typeB,
                         int originalA, int originalB, DebugRow* debug, int depth);

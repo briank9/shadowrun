@@ -1,3 +1,4 @@
+// STATUS: 71.1% - unneeded volatile removed
 // FUNCTION: 0062ffe0
 void Audio_Lock();
 void Audio_Unlock();
@@ -13,7 +14,7 @@ struct AudioMgr {
   char pad_34[0x4c];
   Slot slots_80[4];
   char pad_1c0[0x110];
-  volatile unsigned cur_2d0;
+  unsigned cur_2d0;
   SlotIndex FindSlotForObject(GameObj* o);
 };
 SlotIndex AudioMgr::FindSlotForObject(GameObj* o) {

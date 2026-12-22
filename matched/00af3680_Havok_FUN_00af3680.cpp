@@ -1,4 +1,6 @@
-// STATUS: PARTIAL (5.2% byte-identical)
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+// STATUS: 6.1% - timer read placed after a barrier as in the matched monitor-stream siblings; unneeded memory barrier removed; PARTIAL (5.2% byte-identical)
 // FUNCTION: 00af3680
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 
@@ -24,7 +26,7 @@ static __forceinline void TimerBegin() {
     if (r < s->end) {
         r[0] = (unsigned int)g_str_TtPredGskf3;
         _ReadWriteBarrier();
-        volatile unsigned int ts = (unsigned int)__rdtsc();
+        unsigned int ts = (unsigned int)__rdtsc();
         r[1] = ts;
         s->cur = r + 3;
     }
@@ -36,7 +38,7 @@ static __forceinline void TimerEnd() {
     if (r < s->end) {
         r[0] = (unsigned int)g_str_End_f2f250;
         _ReadWriteBarrier();
-        volatile unsigned int ts = (unsigned int)__rdtsc();
+        unsigned int ts = (unsigned int)__rdtsc();
         r[1] = ts;
         s->cur = r + 3;
     }

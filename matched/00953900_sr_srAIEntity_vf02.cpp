@@ -1,4 +1,4 @@
-// STATUS: 33.9%
+// STATUS: 33.9% - unneeded volatile removed
 extern char g_00ffffff[];
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -33,7 +33,7 @@ template<class T> struct Array {
 struct Entry { void* obj; unsigned tag; };
 extern Entry g_HandleTable[];
 __forceinline void* Resolve(Entry* p, const unsigned& handle) {
-    volatile Entry* table = p;
+    Entry* table = p;
     void* obj = table->obj;
     unsigned tag = table->tag;
     volatile Entry e;

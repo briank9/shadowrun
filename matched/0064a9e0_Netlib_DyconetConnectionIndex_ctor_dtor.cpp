@@ -1,4 +1,4 @@
-// STATUS: 89.9%
+// STATUS: 89.9% - unneeded volatile removed
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -148,9 +148,9 @@ void DyconetConnection::HandleJoinRequest(JoinMsg* msg)
             }
             status = AuthorizeJoin(msg).v;
             if (!status) {
-                if (!(*(Roster* volatile*)&list)->HasAddress(addr)) {
+                if (!(*(Roster* *)&list)->HasAddress(addr)) {
                     if (repl->roster->count < 32) {
-                        while ((*(Roster* volatile*)&list)->HasIndex(&next)) {
+                        while ((*(Roster* *)&list)->HasIndex(&next)) {
                             next.Advance();
                             if (next.value == 0x80000000) ++next;
                         }

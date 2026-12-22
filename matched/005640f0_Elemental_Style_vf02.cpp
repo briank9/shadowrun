@@ -1,4 +1,4 @@
-// STATUS: 24.2% structure right (calls, loop, inline ++, handle resolve); register allocation/spills of iterator node and end differ
+// STATUS: 25.7% - handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); structure right (calls, loop, inline ++, handle resolve); register allocation/spills of iterator node and end differ
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6();
@@ -10,16 +10,18 @@ struct Obj { void WriteRange(Stream* s, Info* info); };   // 0x46e150
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  unsigned hh = h;
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
+  Obj* o = q->obj;
+  unsigned t = q->tag;
   volatile HandleEntry e;
-  e.obj = o; e.tag = t;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
+  Obj* r = 0;
+  if (a == b) r = e.obj;
+  return r;
 }
 
 struct Node { Node* left; Node* parent; Node* right; int key; unsigned h; char color; char isnil; };

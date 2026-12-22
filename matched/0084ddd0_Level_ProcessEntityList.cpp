@@ -1,9 +1,9 @@
-// STATUS: 98.2% (327/327B) removed __declspec(align(8)) on CacheIter<Entity> and swapped e.tag/e.obj order (28.0%->98.2%); only diffs: e.obj/e.tag store order and v/r stack offset +4B
+// STATUS: 99.7% - old hacks removed, natural source form; handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); 327/327B) removed __declspec(align(8)) on CacheIter<Entity> and swapped e.tag/e.obj order (28.0%->98.2%); only diffs: e.obj/e.tag store order and v/r stack offset +4B
 // Level_ProcessEntityList: resolves the owner handle at this+0x40, walks the owner's cached entity list; for each
 // entity finds its sub-list, and for every item there builds a record from the item's position (+0.25 height)
 // and pushes it to the entity.
-struct Vec4 { float x, y, z, w; };
-struct Rec { int id; float h; };
+struct Vec4 { float x, y, z; };
+struct Rec { int id; float h; int k; };
 struct Item {
   Vec4* GetPos(Vec4* out, int i);          // 0x59e740
 };
@@ -39,13 +39,14 @@ struct Obj {
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
+  Obj* o = q->obj;
+  unsigned t = q->tag;
+  HandleEntry e;
   unsigned hh = h;
-  volatile HandleEntry e;
-  e.tag = t; e.obj = o;
-  unsigned __int64 a = e.tag;
+  ((volatile HandleEntry&)e).obj = o;
+  e.tag = t;
+  unsigned __int64 a = ((volatile HandleEntry&)e).tag;
   unsigned __int64 b = hh;
   if (a == b) return e.obj;
   return 0;

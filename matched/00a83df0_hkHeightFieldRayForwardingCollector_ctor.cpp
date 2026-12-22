@@ -1,9 +1,9 @@
-// STATUS: PARTIAL v2 - dllimport TlsGetValue, _ReadWriteBarrier before rdtsc, tighten frame to 0x104
+// STATUS: 17.5% - timer read placed after a barrier as in the matched monitor-stream siblings; unneeded memory barrier removed; PARTIAL v2 - dllimport TlsGetValue, _ReadWriteBarrier before rdtsc, tighten frame to 0x104
 // FUNCTION: 0x00a83df0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 
 #include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+#pragma intrinsic(__rdtsc)
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_tlsSlot;
@@ -138,7 +138,6 @@ extern "C" void __cdecl hkHeightFieldRayForwardingCollector_ctor(
         TimerEntry4* e = (TimerEntry4*)ts->cur;
         e->tag = (unsigned int)"LtHeightField";
         e->tag2 = (unsigned int)"StClosestPoints";
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         e->time = t;
         ts->cur = (unsigned int)(e + 1);
@@ -152,7 +151,6 @@ extern "C" void __cdecl hkHeightFieldRayForwardingCollector_ctor(
     if (ts->cur < ts->end) {
         TimerEntry3* e = (TimerEntry3*)ts->cur;
         e->tag = (unsigned int)"LtHF_Setup";
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         e->time = t;
         ts->cur = (unsigned int)(e + 1);
@@ -187,7 +185,6 @@ extern "C" void __cdecl hkHeightFieldRayForwardingCollector_ctor(
     if (ts->cur < ts->end) {
         TimerEntry3* e = (TimerEntry3*)ts->cur;
         e->tag = (unsigned int)"LtHF_Cast";
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         e->time = t;
         ts->cur = (unsigned int)(e + 1);
@@ -243,7 +240,6 @@ extern "C" void __cdecl hkHeightFieldRayForwardingCollector_ctor(
     if (ts->cur < ts->end) {
         TimerEntry3* e = (TimerEntry3*)ts->cur;
         e->tag = (unsigned int)"Et";
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         e->time = t;
         ts->cur = (unsigned int)(e + 1);

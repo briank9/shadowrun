@@ -1,4 +1,4 @@
-// STATUS: 9.4%
+// STATUS: 9.9% - unneeded memory barrier removed
 // FUNCTION: 00a5f1a0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
 #include <cmath>
@@ -32,7 +32,6 @@ int __cdecl hk_00a5f1a0(const hkVector4* ray, const hkVector4* spheres, int numS
     TimerEntry* cur = s->cur;
     if (cur < s->end) {
         cur->name = "TtrcMultiSpher";
-        _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         cur->time = t;
         cur++;

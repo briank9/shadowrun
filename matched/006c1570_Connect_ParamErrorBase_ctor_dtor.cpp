@@ -1,4 +1,4 @@
-// STATUS: 53.0% initialized n = 0; improved from 51.8%; extra 4-byte stack slot remains (0x6674 vs 0x6670)
+// STATUS: 57.4% - handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); unneeded volatile removed; initialized n = 0; improved from 51.8%; extra 4-byte stack slot remains (0x6674 vs 0x6670)
 // FLAGS: /O2 /Gy /EHsc
 // Lookup or create a PixelStorm specification and publish its handle before releasing the cache guard.
 struct AllocDesc { int x; };
@@ -122,14 +122,15 @@ struct Node {
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
+__forceinline Obj* Resolve(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
+  Obj* o = q->obj;
+  unsigned t = q->tag;
   unsigned hh = h;
   volatile HandleEntry e;
-  e.obj = o; e.tag = t;
-  unsigned __int64 a = e.tag;
+  e.obj = o;
+  e.tag = t;
   unsigned __int64 b = hh;
+  unsigned __int64 a = e.tag;
   if (a == b) return e.obj;
   return 0;
 }
