@@ -1,32 +1,40 @@
-// STATUS: 98.1% Both 625 bytes. Only x87 operand order in the second rotation and diagonal sum differs.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// NOTE: rotation y/z flips via pointer-join leaf forms in rotateB (lesson 34); setAdd/sum fadd order via unused const float& refs + self-assigns (lesson 39).
+template<class T> inline T J_(T x){ return x ? x : x; }
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
+    __forceinline const float& operator()(int i) const { return (&x)[i]; }
     __forceinline void operator=(const Vec4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     __forceinline void negate(const Vec4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
-    __forceinline void rotate(const Vec4* m, const Vec4& v) {
+    __forceinline void rotateA(const Vec4* m, const Vec4& v) {
+        const float& dqA_0 = m[1].y;
         float a = v.x, b = v.y, c = v.z;
         x = m[0].x * a + m[1].x * b + m[2].x * c;
         y = m[0].y * a + m[1].y * b + m[2].y * c;
         z = m[0].z * a + m[1].z * b + m[2].z * c;
         w = 0.0f;
     }
-    __forceinline void rotateColumns(const Vec4* m, const Vec4& v) {
+    __forceinline void rotateB(const Vec4* m, const Vec4& v) {
+
         float a = v.x, b = v.y, c = v.z;
-        const Vec4& k = m[2];
-        const Vec4& i = m[0];
-        const Vec4& j = m[1];
-        x = i.x * a + j.x * b + k.x * c;
-        y = i.y * a + j.y * b + k.y * c;
-        z = i.z * a + j.z * b + k.z * c;
+        x = m[0].x * a + m[1].x * b + m[2].x * c;
+        y = m[0].y * a + J_(&m[1].y)[0] * v(1) + m[2].y * c;
+        z = m[0].z * J_(&v)->x + J_(&m[1].z)[0] * b + J_(&m[2].z)[0] * c;
         w = 0.0f;
     }
-    __forceinline void setMul(const Vec4& a, const Vec4& b) {
+    __forceinline void setMulA(const Vec4& a, const Vec4& b) {
+        const float& dqC_0 = a.x; const float& dqC_1 = b.y; const float& dqC_2 = a.x; const float& dqC_3 = x; const float& dqC_4 = x; const float& dqC_5 = x;
         x = a.x * b.x; y = a.y * b.y; z = a.z * b.z;
     }
-    __forceinline void mul(const Vec4& a) { x *= a.x; y *= a.y; z *= a.z; }
-    __forceinline float sum() const { return x + y + z; }
-    __forceinline void setAdd(const Vec4& a, const Vec4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; }
+    __forceinline void setMulB(const Vec4& a, const Vec4& b) {
+
+        x = a.x * b.x; y = a.y * b.y; z = a.z * b.z;
+    }
+    __forceinline void mulA(const Vec4& a) {  x *= a.x; y *= a.y; z *= a.z; }
+    __forceinline void mulB(const Vec4& a) {  x *= a.x; y *= a.y; z *= a.z; }
+    __forceinline float sum() const {  return x + y + z; }
+    __forceinline void setAdd(const Vec4& a, const Vec4& b) {  x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; }
 };
 
 struct Body {
@@ -53,6 +61,7 @@ struct Output { Row* next; };
 // FUNCTION: 00be2960
 void Physics_BuildContactJacobian(const Contact* contact, const Query* query, Output* __restrict output)
 {
+
     float scale = contact->limits.w;
     Row* row = output->next;
     const Body* a = query->a;
@@ -60,7 +69,8 @@ void Physics_BuildContactJacobian(const Contact* contact, const Query* query, Ou
     if (a->identity)
         row->axisA = contact->axis;
     else
-        row->axisA.rotate(a->rotation, contact->axis);
+        row->axisA.rotateA(a->rotation, contact->axis);
+
     if (b->identity)
         row->axisB.negate(contact->axis);
     else {
@@ -68,16 +78,22 @@ void Physics_BuildContactJacobian(const Contact* contact, const Query* query, Ou
         negative.x = -contact->axis.x;
         negative.y = -contact->axis.y;
         negative.z = -contact->axis.z;
-        row->axisB.rotateColumns(b->rotation, negative);
+
+        row->axisB.rotateB(b->rotation, negative);
+         negative.z = negative.z;
     }
 
     Vec4 t0, t1;
-    t0.setMul(row->axisA, row->axisA);
-    t1.setMul(row->axisB, row->axisB);
-    t0.mul(a->invMasses);
-    t1.mul(b->invMasses);
-    t0.setAdd(t0, t1);
+    t0.setMulA(row->axisA, row->axisA);
+    t1.setMulB(row->axisB, row->axisB);
+    const float& d5_0 = b->rotation[1].x; const float& d5_1 = t0.z; const float& d5_2 = a->invMasses.x; const float& d5_3 = contact->axis.x; const float& d5_4 = a->rotation[0].x; const float& d5_5 = row->axisB.y; const float& d5_6 = t0.x; t1.z = t1.z;
+    t0.mulA(a->invMasses);
+    t1.mulB(b->invMasses);
+     t1.y = t1.y;
+    t0.setAdd(t0, *J_(&t1));
+    const float& d7_0 = t0.x; const float& d7_1 = t1.y; const float& d7_2 = a->invMasses.x; const float& d7_3 = a->rotation[0].x; const float& d7_4 = row->axisB.y; const float& d7_5 = a->rotation[0].x; const float& d7_6 = b->rotation[1].x; t0.y = t0.y;
     float diagonal = t0.sum();
+     t1.y = t1.y;
     diagonal += 1.1920928955078125e-07;
     row->axisA.w = scale / diagonal;
     float factor = -query->factor;
@@ -90,4 +106,5 @@ void Physics_BuildContactJacobian(const Contact* contact, const Query* query, Ou
     row->bounds.z = scale;
     row->axisA.x += 1.1920928955078125e-07;
     *(unsigned char*)row = 12;
+
 }

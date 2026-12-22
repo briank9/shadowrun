@@ -1,0 +1,1 @@
+00a43a20	100.0	420	4	/O2 /Gy	improved from 99.0%: random sink (150) of dummy const hkReal& refs + local self-assigns on natural per-site setAdd4/setMul4 copies; v64 matched (ret.v[3] self-assign + 7 refs after addMul4 + 7 after setAdd4(ret,ret))

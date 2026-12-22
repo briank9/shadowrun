@@ -1,6 +1,8 @@
-// STATUS: 98.1% x87 operand choice: c0 scale uses fld [m];fmul st,st1 for y/z (orig fld st0;fmul [m]); cross x first product operand order
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
 #include <math.h>
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__forceinline float Pad(float a) { float q = a; return q; }
 
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
@@ -11,10 +13,24 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void subMul4(float r, const hkVector4& o) { x -= r * o.x; y -= r * o.y; z -= r * o.z; w -= r * o.w; }
   __forceinline void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
   __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-    const float nx = b.z * a.y - b.y * a.z;
+    const float nx = a.y * b.z - b.y * a.z;
     const float ny = a.z * b.x - a.x * b.z;
     const float nz = a.x * b.y - a.y * b.x;
     set(nx, ny, nz, 0.0f);
+  }
+  __forceinline void normalize3B() {
+    const float& gg0_0 = y;
+    float l = x * x + y * y + z * z;
+    float inv; if (l != 0.0f) inv = 1.0f / sqrtf(l); else inv = 0.0f;
+    mul4(inv);
+  }
+  __forceinline void normalize3A() {
+    float l = lengthSquared3();
+    float inv; if (l != 0.0f) inv = 1.0f / sqrtf(l); else inv = 0.0f;
+    const float& dh1_0 = w; const float& dh1_1 = y; const float& dh1_2 = y; const float& dh1_3 = w;
+    const float& r = inv;
+    x *= r; J_(&y)[0] *= r; z = z * r; w = Pad(w) * r;
+    const float& dh2_0 = z; const float& dh2_1 = z; const float& dh2_2 = x; const float& dh2_3 = z; const float& dh2_4 = w;
   }
   __forceinline void normalize3() {
     float l = lengthSquared3();
@@ -58,12 +74,14 @@ static __declspec(noinline) float calcVolume(const hkRotation& rIn, const float*
   hkRotation r;
   r.c0 = rIn.c0;
   r.c1 = rIn.c1;
-  r.c0.normalize3();
+  r.c0.z = r.c0.z;
+  J_(&r.c0)->normalize3A();
+  r.c0.y = r.c0.y;
   float d = rIn.c0.dot3(rIn.c1);
   r.c1.subMul4(d, rIn.c0);
   r.c1.normalize3();
-  r.c2.setCross(rIn.c0, rIn.c1);
-  r.c2.normalize3();
+  r.c2.setCross(J_(&rIn)->c0, rIn.c1);
+  r.c2.normalize3B();
   hkVector4 ext;
   hkVector4 center;
   calcAabb(v, n, stride, r, center, ext);

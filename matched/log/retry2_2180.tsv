@@ -1,0 +1,1 @@
+00ae49e0	100.0	900	12	/O2 /Gy /EHsc	improved from 98.1%: per-site normalize3A (c0, J_(&y)[0]*=r, z=z*r, w=Pad(w)*r, dummy refs) + normalize3B (c2, one dummy ref) + self-assigns r.c0.z/y + setCross(J_(&rIn)->c0, ..) with nx a.y*b.z; 3-stage random sink

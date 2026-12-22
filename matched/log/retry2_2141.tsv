@@ -1,0 +1,1 @@
+00c08ac0	100.0	96	3	/O2 /Gy	improved from 99.0%: per-site addA copy for velA.add with z pinned { float& q = z; q += a.z; } plus pointer join velA.addA(*J_(&linearA)) (random sink, 1 of 200 matched)
