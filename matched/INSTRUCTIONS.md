@@ -2757,3 +2757,11 @@ More from 009656a0 (24.8 -> 100%, same method):
 - The same inlined length at several sites with different xmm roles -> score each site alone; the form can differ per site: by-ref member, by-value inner helper, or copy then `-=`.
 - Scalar loaded before the vector element only in the `.x` product of `p + v*s` -> `r = p; r.AddScaled(v, s);`; if that does nothing, look for a redundant Vec3 copy elsewhere.
 - Every slot off by 4 with the right frame size -> change the nesting of an inlined helper (a member that calls a by-value static).
+More from 006e9f10 (59.3 -> 95.8%):
+- `mulsd` operands swapped in `local * member`, term order does nothing -> bind the member to a `const float&` declared right AFTER the local.
+- Roles swapped in `origin + dir * length` -> a member of the owning struct that nests `Add(origin, Mul(dir, length))`, scalar as `const float&`.
+- `g_one` loaded again at a later matrix identity -> the Matrix constructor reads g_one and g_zero into locals first.
+- `fstp tmp; movss; comisd; jbe`, then ONE shared store -> `x = Min(x, limit)`, not `if (x > limit) x = limit`.
+- Frame 0x10 too small with a lone spilled float -> three loose floats were one Vec3 (the reverse of the 0086c630 case: compare the slot map).
+- A Vec3 loaded and stored at the same slot -> update in place, `v.AddMul(d, s)`.
+- Right instructions, slots in another order -> try by-value Vec3 copies and in-place normalize; names and most declaration orders do nothing. OPEN for 006e9f10: `diff` and `dir` must stay separate with `dir` in the first slot, and `g_one + bounce` loads bounce first.
