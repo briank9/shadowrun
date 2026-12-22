@@ -1,4 +1,4 @@
-// STATUS: 19.0% Actor register allocation and matrix stack slots shift event calls, 2432 vs 2405 bytes
+// STATUS: MATCH
 int Rand_NextWord();                                       // 00487f60
 extern const float g_randScale;                            // 0126e4b8
 extern const float g_zero, g_one;
@@ -16,11 +16,15 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) { x=v.x; y=v.y; z=v.z; return *this; }
-    Vec3 operator-(const Vec3& v) const { return Vec3(x-v.x,y-v.y,z-v.z); }
+    void SetCross(const Vec3& a, const Vec3& b) { x = a.y*b.z - a.z*b.y; y = a.z*b.x - a.x*b.z; z = a.x*b.y - a.y*b.x; }
+    void SetScaled(const Vec3& v, float s) { x = v.x * s; y = v.y * s; z = v.z * s; }
     float LengthSq() const { return x*x+y*y+z*z; }
     Vec3* RandomInCone(Rng*, const Vec3&, float);           // 007d1b70
     bool NearEqual(const Vec3&, const Vec3&);                // 004a8f40
 };
+inline Vec3 operator-(Vec3 a, Vec3 b) { return Vec3(a.x - b.x, a.y - b.y, a.z - b.z); }
+inline float LenSq(Vec3 v) { return v.x*v.x+v.y*v.y+v.z*v.z; }
+inline float DistSq(const Vec3& a, const Vec3& b) { return LenSq(a - b); }
 const Vec3& Zero();                                         // 004a8ec0
 const Vec3& Epsilon();                                      // 004a8f00
 struct Mat {
@@ -86,7 +90,7 @@ void Order_Callback();                                      // 007fc340
 struct OrderEvent {
     virtual void v0(); virtual void v1(); virtual void Post();
     virtual void v3(); virtual void v4(); virtual void v5();
-    virtual void Set(void*, Actor*, Actor*, int, Socket*, int, Socket*, int, Mat*);
+    virtual void Set(void*, Actor*, Actor*, int, void*, int, void*, int, Mat*);
     virtual void v7(); virtual void v8();
     virtual void SetDirection(const Vec3*);
     char pad4[0x80];
@@ -96,6 +100,97 @@ struct OrderEvent {
     static void* operator new(unsigned);
     static void operator delete(void*);
 };
+
+#include <math.h>
+#pragma intrinsic(sqrt)
+// Visible body (called, not inlined): cl then knows the call keeps no pointer to axis.
+inline float Abs(float f) { int bits = *(int*)&f & 0x7fffffff; return *(float*)&bits; }
+extern const float g_negOne;
+inline void Mat::BuildFrame(const Vec3* pv, int i, int j, int k) {
+    const Vec3& v = *pv;
+    float zero = g_zero;
+    float lengthSq = v.LengthSq();
+    if (Abs(lengthSq - zero) <= 1.0e-6f) return;
+    Vec3 first;
+    Vec3 second = ((Vec3*)this)[j];
+    Vec3 third;
+    Vec3 crossA; crossA.SetCross(second, v);
+    float a = crossA.LengthSq();
+    if (k == -1) {
+        if (Abs(a - zero) <= 1.0e-6f) return;
+        k = 3 - i - j;
+        float s = g_one / (float)sqrt(a);
+        third.SetScaled(crossA, s);
+        if ((j + 1) % 3 == i) {
+            first.SetCross(third, second);
+        } else {
+            third.x = -third.x; third.y = -third.y; third.z = -third.z;
+            first.SetCross(second, third);
+        }
+    } else {
+        first = ((Vec3*)this)[i];
+        Vec3 crossB; crossB.SetCross(first, v);
+        float b = crossB.LengthSq();
+        float one = g_one;
+        float negOne = g_negOne;
+        float inv = one / (float)sqrt(lengthSq);
+        first.SetScaled(v, inv);
+        if (a > b) {
+            if ((j + 1) % 3 == i) {
+                float s = one / (float)sqrt(a);
+                third.SetScaled(crossA, s);
+                second.SetCross(first, third);
+            } else {
+                float s = negOne / (float)sqrt(a);
+                third.SetScaled(crossA, s);
+                second.SetCross(third, first);
+            }
+        } else {
+            if ((j + 1) % 3 == i) {
+                float s = negOne / (float)sqrt(b);
+                third.SetScaled(crossB, s);
+                second.SetCross(first, third);
+            } else {
+                float s = one / (float)sqrt(b);
+                third.SetScaled(crossB, s);
+                second.SetCross(third, first);
+            }
+        }
+    }
+    ((Vec3*)this)[i] = first;
+    ((Vec3*)this)[j] = second;
+    ((Vec3*)this)[k] = third;
+}
+
+
+extern const float g_twoPi;
+struct Rng { virtual void v0(); virtual void v1(); virtual unsigned Next(); };
+inline float Rand01(Rng* r) { return (float)(int)(r->Next() & 0x7ffffff) * 7.450580596923828e-09; }
+inline float RandRange(Rng* r, float lo, float hi) { return Rand01(r) * (hi - lo) + lo; }
+inline float Col(const Mat& f, int i, float vx, float vy, float vz) { const float* m = &f.a.x; return m[3 + i] * vy + m[i] * vx + m[6 + i] * vz; }
+inline Vec3* Vec3::RandomInCone(Rng* rng, const Vec3& dir, float angle)
+{
+    if (angle == 0.0f) {
+        x = dir.x;
+        y = dir.y;
+        z = dir.z;
+        return this;
+    }
+    float len = sqrtf(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
+    float c = cosf(angle);
+    float cz = RandRange(rng, c, g_one);
+    float phi = RandRange(rng, g_zero, g_twoPi);
+    float th = asinf(cz);
+    float vx = cosf(phi) * cosf(th);
+    float vy = sinf(phi) * cosf(th);
+    __declspec(align(16)) Mat f;
+    f.Identity();
+    f.BuildFrame(&dir, 2, 1, 0);
+    x = Col(f, 0, vx, vy, cz) * len;
+    y = Col(f, 1, vx, vy, cz) * len;
+    z = Col(f, 2, vx, vy, cz) * len;
+    return this;
+}
 
 namespace sr {
 struct SegmentEvent {
@@ -112,14 +207,14 @@ struct SegmentEvent {
 };
 
 // FUNCTION: 007f76b0
-void SegmentEvent::FUN_007f76b0(Actor* volatile origin, const Mat& frame, Actor* target)
+void SegmentEvent::FUN_007f76b0(Actor* origin, const Mat& frame, Actor* target)
 {
     int fromIdx = -1, toIdx = -1;
-    Vec3 start(frame.pos), end;
     Actor* from = 0;
     Actor* to = 0;
     Socket* a = 0;
     Socket* b = 0;
+    Vec3 start(frame.pos), end;
     float time = Random(duration);
     unsigned id = 0;
     if (origin && origin->type->IsAncestorOf(g_actorType)) {
@@ -131,8 +226,8 @@ void SegmentEvent::FUN_007f76b0(Actor* volatile origin, const Mat& frame, Actor*
     Socket* picked = 0;
     if (from) {
         if (sourceNames.count) {
-            int k = Index(sourceNames.count);
-            fromIdx = from->FindSocket(sourceNames.data[k]);
+            const Name& name = sourceNames.data[Index(sourceNames.count)];
+            fromIdx = from->FindSocket(name);
             if (fromIdx >= 0) picked = from->sockets[fromIdx];
         }
         if (!picked && from->count > 0) {
@@ -157,8 +252,8 @@ void SegmentEvent::FUN_007f76b0(Actor* volatile origin, const Mat& frame, Actor*
     picked = 0;
     if (to) {
         if (targetNames.count) {
-            int k = Index(targetNames.count);
-            toIdx = to->FindSocket(targetNames.data[k]);
+            const Name& name = targetNames.data[Index(targetNames.count)];
+            toIdx = to->FindSocket(name);
             if (toIdx >= 0) picked = to->sockets[toIdx];
         }
         if (!picked && to->count > 3) {
@@ -181,17 +276,19 @@ void SegmentEvent::FUN_007f76b0(Actor* volatile origin, const Mat& frame, Actor*
         end.z = dir.z * d + start.z;
     }
     Kind initial(0x3b), finalKind(0x3b);
-    Actor* hit;
     Vec3 normal;
-    int index;
     bool impact = false;
-    if (collide && g_world->Cast(2, id, &start, &end, &end, &hit, &normal, &index, &finalKind)) {
-        if ((end-start).LengthSq() < 0.25f || end.NearEqual(Zero(), Epsilon()))
-            return;
-        impact = true;
-        if (hit && hit->type->IsAncestorOf(g_actorType)) {
-            to = hit;
-            toIdx = index;
+    if (collide) {
+        Actor* hit;
+        int index;
+        if (g_world->Cast(2, id, &start, &end, &end, &hit, &normal, &index, &finalKind)) {
+            if (DistSq(end, start) < 0.25f || end.NearEqual(Zero(), Epsilon()))
+                return;
+            impact = true;
+            if (hit && hit->type->IsAncestorOf(g_actorType)) {
+                to = hit;
+                toIdx = index;
+            }
         }
     }
     if ((to && toIdx == -1) || (from && fromIdx == -1))
@@ -205,7 +302,8 @@ void SegmentEvent::FUN_007f76b0(Actor* volatile origin, const Mat& frame, Actor*
         m.pos = start;
         m.BuildFrame(&dir, 1, 2, 0);
         OrderEvent* event = new OrderEvent(sourceEffect, kind, 3, 0, m, 0, 0, Order_Callback);
-        event->Set(origin->Context(), origin, origin, 0, a, 0, b, 1, 0);
+        void* sourceSocket = a;                             // void* copy: decides the registers of the whole function
+        event->Set(origin->Context(), origin, origin, 0, sourceSocket, 0, b, 1, 0);
         event->team = origin->team;
         event->SetDirection(&dir);
         event->Post();

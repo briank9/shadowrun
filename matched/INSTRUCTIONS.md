@@ -2772,6 +2772,13 @@ More from 008e8bd0 (68.3 -> 100%):
 - Inlined quaternion product loads `w` and `x` in the wrong order -> copy one operand inside the multiply helper (`Vector4 q; q = a;`), not at the call site.
 - A copy loop with `mov; add; add` instead of `lea; add`, loop forms do nothing -> the cause can be far away: open-coded math elsewhere belongs in an inline member helper.
 
+More from 007f76b0 (19.0 -> 100%) - the PixelStorm event family (007d2750 and others build the same event):
+- Nested bodies count: BuildOrthonormalFrame alone changed nothing, because RandomInCone (007d1b70) also takes a local's address; with both visible the frame was right. Test `noalias` on every callee that receives a local's address.
+- Event vtable spilled before a nested vcall, then `push eax; mov eax,[esp+N]; mov eax,[eax+0x18]`, where ours has `add ebx,0x18; call` -> pass one pointer argument through a named `void*` local (`void* sourceSocket = a;`). It fixed the registers of the whole function (14 -> 95%).
+- vtable +0x98 called with no pushes in one place and after 8 pushes in another -> `event->Set(obj->Context(), 8 more args)`, not `SetTarget(obj->Make(8 args))`.
+- `lea eax,[ecx+4*edx]` before the vtable load -> bind the array element to a `const T&` first.
+- All instructions equal, an out-param shares a slot with integer temps -> declare it inside the `if` block that uses it.
+
 ## LESSONS: HUD DRAWING FAMILY (Dec 21; 0092cf20 19.5 -> 100%, 8,472 bytes)
 Same helpers (Begin, sprite draw, vector resize) in 0092aa20, 0092f040, 009316c0, 0092a1b0, all unfinished: start from the helper forms in matched/0092cf20_FUN_0092cf20.cpp.
 - Many `v * scale` temps in ONE stack slot -> one function-scope offset variable, `ofs = v; ofs.Scale(s.x, s.y);` (`Scale(float, float)` by value), not a temp from operator*. Also only one sprite cursor for the whole function.
