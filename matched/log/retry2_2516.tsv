@@ -1,0 +1,1 @@
+00b361b0	100.0	2700	25	/O2 /Gy /arch:SSE2 /GS-	improved from 89.5%: MATCH; whole ecx/edx + eax/edx rotation fixed by one join on the PROPERTY8 value J_((unsigned)commands[-1]); TERM32 split hi<<16 / c3 / c4 with c3 = J_(c3) << 8; c4 += hi; key = c3 + J_(c4); assert strings corrected (constcheck OK)

@@ -1,6 +1,10 @@
-// STATUS: 89.5% all code/jump tables match except register choice (ecx<->edx) in PROPERTY16/32 cases + property tail, eax<->edx in the error block, and TERM32 key computed Horner-style (orig: (hi<<16)+c4+(c3<<8))
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
 // Havok MOPP virtual machine: recursive walk of the MOPP code collecting every terminal (primitive key) into an hkArray.
+// Notes: the scratch-register rotation (ecx/edx in PROPERTY16/32 + setProperty, eax/edx in the error block) came from ONE
+// join on the PROPERTY8 value (J_ on commands[-1]); TERM32 needs the split hi/c3/c4 form with two joins to keep
+// the original (hi<<16)+c4+(c3<<8) association and lea order.
+template<class T> inline T J_(T x) { return x ? x : x; }
 struct hkStreamWriter;
 struct hkOstream {
   void* vptr;
@@ -120,7 +124,7 @@ void hkpMoppCollectAllVirtualMachine::queryRec(const hkpMoppQueryNode* query, co
       continue;
     case 0x60: case 0x61: case 0x62: case 0x63:
       commands += 2;
-      tmp.m_properties[command - 0x60] = commands[-1];
+      tmp.m_properties[command - 0x60] = J_((unsigned)commands[-1]);
       goto setProperty;
     case 0x64: case 0x65: case 0x66: case 0x67:
       tmp.m_properties[command - 0x64] = commands[2] + (commands[1] << 8);
@@ -140,8 +144,8 @@ void hkpMoppCollectAllVirtualMachine::queryRec(const hkpMoppQueryNode* query, co
     {
       char buf[512];
       hkErrStream ostr(buf, sizeof(buf));
-      ostr << "Unknown MOPP command";
-      g_hkErrorInstance->message(3, 0x1298fedd, buf, ".\\Mopp\\hkpMoppVirtualMachine.cpp", 0x71);
+      ostr << "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkMoppBvTreeShape has been pointed at invalid mopp data.\n";
+      g_hkErrorInstance->message(3, 0x1298fedd, buf, ".\\collide\\mopp\\machine\\hkMoppFindAllVirtualMachine.cpp", 0x71);
       break;
     }
     case 0x50:
@@ -154,7 +158,15 @@ void hkpMoppCollectAllVirtualMachine::queryRec(const hkpMoppQueryNode* query, co
       key = (((commands[1] << 8) + commands[2]) << 8) + commands[3];
       goto addHit;
     case 0x53:
-      key = (commands[1] << 24) + (commands[2] << 16) + (commands[3] << 8) + commands[4];
+      {
+        // (c1<<24)+(c2<<16)+(c3<<8)+c4, split so cl keeps the original (hi<<16)+c4+(c3<<8) association
+        unsigned hi = ((commands[1] << 8) + commands[2]) << 16;
+        unsigned c3 = commands[3];
+        unsigned c4 = commands[4];
+        c3 = J_(c3) << 8;
+        c4 += hi;
+        key = c3 + J_(c4);
+      }
       goto addHit;
     case 0x30: case 0x31: case 0x32: case 0x33: case 0x34: case 0x35: case 0x36: case 0x37:
     case 0x38: case 0x39: case 0x3a: case 0x3b: case 0x3c: case 0x3d: case 0x3e: case 0x3f:
