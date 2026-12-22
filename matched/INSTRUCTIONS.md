@@ -3141,3 +3141,10 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - `imul r,r,-K; add` against `imul K; sub` -> change the parameter in place, `a -= i*K; return base + a;` (00497ec0). Vtable store sinks below member zeros -> real constructor whose first member has its own inline constructor (00873af0, 00667e20).
 - Two callee-saved registers swapped, all else equal -> `if (size >= need) return; if (size < need) {...}`, the redundant second test (008a96c0). eax/ecx/edx rotated from one call on -> getter for the argument of the call BEFORE it, `s.Str()` (0058dfc0).
 - Tool trap: check.py scores the best symbol in the file, so a leftover inline helper can hide the real function. Name conflict trap: a vector of `struct E` clashes with other files, use a specific name.
+
+## LESSONS: PARTICLE MOVERS (Dec 22; 006e6450 32.0 -> 100%, 006e77a0 58.9 -> 99.7%; not siblings of 006e0f20/006e3750)
+- `sqrtsd; cvtpd2ps B; movaps A,B; cvtss2sd A,A` after a length -> the length is computed again inside an inlined `Normalize()` and merged. Keep `float d = v.Length();` and call `v.Normalize()`, do not multiply by `1/d` by hand (006e77a0: 58.9 -> 96.1% in one step).
+- Long `mulsd`/`cvtpd2ps` runs with the right operations but rotated registers -> one member `AddScaled(d, s)` for every `v += d*s`. Frame too large and an out-of-line `Length` call -> `__forceinline` on the small Vec3 members.
+- `vel = vel*k + ...` a few instructions out of order -> build the result in a new Vec3, then assign it.
+- Stride and index `movzx` swapped before `imul` -> read through a second `const` pointer to the same object, declared in the loop.
+- OPEN: 006e77a0, one load two instructions late (one shared AddScaled after both branches is exact there but moves the -1.0f constant out of the loop). 006e9f10 95.8%: operand order of `g_one + bounce` and slot order; 2,565 combinations tried.

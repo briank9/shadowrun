@@ -1,4 +1,5 @@
-// STATUS: 58.9% Flocking update. Frame, 16 curve evaluations and 3386-byte size match. Particle addressing and SSE arithmetic differ.
+// STATUS: 99.7% one load in the second velocity update of Interact is scheduled two instructions late
+// Flocking update: 16 curve evaluations, pairwise forces every tenth call, then steering to the targets.
 #include <math.h>
 
 struct AllocDesc { int x; };
@@ -38,18 +39,22 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
-    Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
-    Vec3 operator*(float f) const { return Vec3(x * f, y * f, z * f); }
-    Vec3 operator-() const { return Vec3(-x, -y, -z); }
-    float Length() const {
+    __forceinline Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
+    __forceinline Vec3 operator*(float f) const { return Vec3(x * f, y * f, z * f); }
+    __forceinline Vec3 operator-() const { return Vec3(-x, -y, -z); }
+    __forceinline Vec3& operator*=(float k) { x *= k; y *= k; z *= k; return *this; }
+    __forceinline void Normalize() { *this *= 1.0f / Length(); }
+    __forceinline float Length() const {
         float square = x*x + y*y + z*z;
         return sqrtf(square);
     }
-    void AddScaled(const Vec3& v, float s) {
+    __forceinline void AddScaled(const Vec3& v, float s) {
         x = v.x * s + x;
         y = v.y * s + y;
         z = v.z * s + z;
     }
+    __forceinline Vec3 MulAdd(const Vec3& v, float s) const { return Vec3(v.x*s + x, v.y*s + y, v.z*s + z); }
+    __forceinline float DistanceTo(const Vec3& v) const { return (*this - v).Length(); }
     static const Vec3& Zero() {
         static const Vec3 zero(g_zero, g_zero, g_zero);
         return zero;
@@ -82,7 +87,7 @@ struct Emitter {
     unsigned short stride;
     char pad146[0x208 - 0x146];
     Vec3 position;
-    Particle* At(unsigned short i) {
+    Particle* At(unsigned short i) const {
         return (Particle*)(buffer + stride*i + offset);
     }
 };
@@ -110,8 +115,8 @@ __forceinline void Interact(Particle* other, const Vec3& pos, Vec3& vel, float d
                             float inner, float outer) {
     Vec3 offset = other->position - pos;
     float distance = offset.Length();
-    float inv = 1.0 / distance;
-    Vec3 direction(inv * offset.x, inv * offset.y, offset.z * inv);
+    Vec3 direction(offset);
+    direction.Normalize();
     float separation;
     if (distance < radius)
         separation = (radius - distance) / radius * repel * -1.0;
@@ -172,7 +177,8 @@ void Flocking::vf0E(Sample* sample, Emitter* emitter, Particle* particle,
 
     if (counter % 10 == 0) {
         for (unsigned short i = 0; i < emitter->count; ++i) {
-            Particle* other = emitter->At(i);
+            const Emitter* source = emitter;
+            Particle* other = source->At(i);
             if (other == particle) continue;
             bool active = other->life > 0.0f;
             if (particle->group == -1.0f) {
@@ -187,7 +193,7 @@ void Flocking::vf0E(Sample* sample, Emitter* emitter, Particle* particle,
     if (emitter->position.x >= delayTime) {
         if (particle->group == -1.0f) {
             for (int i = 0; i < targets.capacity; ++i) {
-                if ((pos - targets.data[i]).Length() < captureRadius) {
+                if (pos.DistanceTo(targets.data[i]) < captureRadius) {
                     particle->group = (float)i;
                     break;
                 }
@@ -198,7 +204,7 @@ void Flocking::vf0E(Sample* sample, Emitter* emitter, Particle* particle,
             vel.AddScaled(toward, dt);
         }
         if (!init && particle->group >= 0.0f) {
-            if ((pos - targets.data[(int)particle->group]).Length() <= arrivalRadius) {
+            if (pos.DistanceTo(targets.data[(int)particle->group]) <= arrivalRadius) {
                 particle->age = 1.0f;
                 particle->life = -1.0f;
                 sample->x = 1.0f;
@@ -207,9 +213,9 @@ void Flocking::vf0E(Sample* sample, Emitter* emitter, Particle* particle,
     }
     if (particle->life >= 0.0f) {
         pos.AddScaled(vel, dt);
-        vel.AddScaled(vel, -damping * dt);
+        Vec3 v = vel.MulAdd(vel, -damping * dt);
         *position = pos;
-        *velocity = vel;
+        *velocity = v;
     }
     ++counter;
 }
