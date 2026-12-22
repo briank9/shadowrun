@@ -3240,3 +3240,9 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - `lea ebp,[ebx-0x18]` next to `[ebx+4]` in one loop -> `arr[i]` throughout, no named element reference. Reload order at the exit of an unrolled copy loop -> assign `m_size` directly.
 - `fcomp qword [double constant]` -> float constant (`< 0.1f`). HK_REAL_MAX is `3.40282e+38f`.
 - OPEN: 00ab5250, 8 rows (0xab5387 and 0xab5927). Relatives with shared callees: 00ac0370 (ball socket chain), 00ab0f00 (stiff spring chain).
+
+## LESSONS: CONNECTION MIGRATION (Dec 22; 006501c0 52.6 -> 58.9%, but wrong instructions 94 -> 7; frame and slots right)
+- `lea reg,[reg2-7]` where ours has `mov reg,imm`, scratch registers rotated afterwards -> the file wrongly has `// COMPILER: RTM`; this one is SP1.
+- Const-reference temporaries in the wrong slots, or a frame 8 bytes too small -> the parameter is a small class with an int constructor, not `const int&`. A stored but unused `mov [slot],reg; mov [slot+4],0` -> 64-bit time class with field writes, bound to a const reference.
+- eax/ecx/edx rotated after a message constructor -> read the sender into a local and pass the local. Extra or missing `setne al; test al,al` after an inlined loop helper -> end it with `bool result = false; if (ready) result = true; return result;`.
+- OPEN: one zero register (`xor ebp,ebp` loaded at 18 and 324 in the original, shared in ours); the rest is padding that follows from it.

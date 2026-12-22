@@ -1,12 +1,11 @@
-// STATUS: 52.6%
-// COMPILER: RTM
+// STATUS: 58.9%
 #include <string.h>
 #pragma intrinsic(memcpy)
 
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
-struct LogCfg { char pad_0[0x20c]; int level; };
+struct LogCfg { char pad_0[0x20c]; int level; int Level() const { return level; } };
 struct LogObj {
     int pad_0;
     LogCfg* cfg;                                 // +4
@@ -28,45 +27,54 @@ void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
         }                                         \
         GetCS()->Leave();                         \
     }                                             \
-    if (log->cfg->level <= log->level)
+    if (log->level >= log->cfg->Level())
 
-static LogObj *g_timeout, *g_connected, *g_noReplication, *g_noLink, *g_stopping;
-static LogObj *g_response, *g_lostAuthority, *g_change, *g_start, *g_failed;
-static LogObj *g_lostOld, *g_done, *g_request, *g_cancel;
+extern LogObj *g_timeout, *g_connected, *g_noReplication, *g_noLink; static LogObj* g_stopping;
+extern LogObj *g_response, *g_lostAuthority, *g_change, *g_start, *g_failed;
+extern LogObj *g_lostOld, *g_done, *g_request, *g_cancel;
 
-struct Tick { unsigned time, high; };
-Tick* GetTime(Tick*); // 006325a0
+struct Tick { union { __int64 value; unsigned __int64 uvalue; struct { unsigned time, high; }; }; Tick() {} Tick(unsigned __int64 v) { time = (unsigned)v; high = 0; }  Tick operator-(const Tick& o) const { Tick r; r.time = time - o.time; r.high = 0; return r; } unsigned Low() const { return (unsigned)value; } bool operator>(float f) const { return Low() > f; } bool operator>(const Tick& f) const { return Low() > (float)f.Low(); }  };
+Tick GetTime(); // 006325a0
+inline float ToMs(Tick t) { return (float)t.Low(); }
 struct Reason {
     int value;
     Reason(int n) : value(n) {}
     Reason(const Reason& r) : value(r.value) {}
 };
 
+#pragma pack(push, 2)
+struct Key10 { __int64 a; short b; };
+struct Key18 { __int64 a, b; short c; };
+#pragma pack(pop)
+struct PlainState { int value; PlainState(int n) : value(n) {} };
+struct MigState { volatile int value; MigState(int n) : value(n) {} };
 namespace Netlib {
 struct Id { int words[20]; };
 struct Sender {
     bool Stopped();                       // 0066ae70
     void Send(void*);                     // 0066a800
 };
-struct Replication { char pad0[0x174]; int reason; };
+struct Replication { char pad0[0x174]; int reason; int Reason() const { return reason; } };
 struct Client {
     virtual void Format();
     char text[0x40];
     char pad44[0xdc - 0x44];
     int index;
     char pade0[0x1a0 - 0xe0];
-    const char* name;
+    const char* name; const char* Name() const { return name; }
     char pad1a4[12];
     bool local;
     char pad1b1[15];
-    unsigned connections;
+    unsigned connections; bool Connected(int i) const { unsigned mask = connections; return (mask & (1u << i)) != 0; }
+
     char pad1c4[0xb04 - 0x1c4];
-    Replication* repl;
+    Replication* repl; Replication* Repl() const { return repl; } bool Local() const { return local; } Sender* Out() const { return sender; } int Index() const { return index; }
     Sender* sender;
     char padb0c[0x14];
     int migration;
     bool Running();                       // 00659540
-    void StopReplication(bool);           // 0065c380
+     void StopReplication(bool);           // 0065c380
+    const char* Text() { return text[0] ? text : (Format(), text); }
     const char* String() {
         if (!text[0]) Format();
         return text;
@@ -83,52 +91,55 @@ struct ClientList {
 };
 struct Manager {
     char pad0[8];
-    ClientList* clients;
+    ClientList* clients; ClientList* Clients() const { return clients; }
     char padc[0x28 - 0xc];
     bool active;
 };
 struct Record {
     int header;
     char text[0x40];
-    unsigned char endpoint[10], address[18];
+    Key10 endpoint; Key18 address;
+    Record* CopyIds(const Record* r) { text[0] = 0; endpoint = r->endpoint; address = r->address; return this; }
     Record* CopyFields(const Record*);    // 00454dd0
 };
 struct Session {
     char pad0[0xcc];
     bool pending;
     char padcd[0x20b - 0xcd];
-    bool failed;
+    bool failed; bool Failed() const { return failed; }
     char pad20c[0x27c - 0x20c];
     Record record;
     char pad2dc[0x38c - 0x2dc];
     bool busy;
     char pad38d[0x464 - 0x38d];
-    int token;
+    int token; int Token() const { return token; }
 };
 struct StateBlock { char data[0x190]; void Reset(); }; // 00669fc0
 struct Stats {
     int a, b, c, d, e, pad;
-    void Clear() { a = b = c = d = e = 0; }
+    void Clear() { a = 0; b = 0; c = 0; d = 0; e = 0; }
 };
 
 extern int g_clientResponseType, g_transferResponseType;
-struct ClientMigrationResponse {
-    virtual void Serialize();
+struct ClientMigrationData {
     int type;
     Sender* sender;
     int receipt;
-    bool success;
-    ClientMigrationResponse(Sender* s, bool ok)
-        : type(g_clientResponseType), sender(s), receipt(0), success(ok) {}
+    ClientMigrationData(Sender* const& s) : type(g_clientResponseType), sender(s), receipt(0) {}
 };
-struct TransferAuthorityResponseMessage {
+struct ClientMigrationResponse : ClientMigrationData {
+    bool success;
     virtual void Serialize();
-    int type;
-    Sender* sender;
-    int receipt;
+    ClientMigrationResponse(Sender* const& s, bool ok) : ClientMigrationData(s), success(ok) {}
+};
+struct TransferAuthorityResponseData {
+    int type; Sender* sender; int receipt;
+    TransferAuthorityResponseData(Sender* s) : type(g_transferResponseType), sender(s), receipt(0) {}
+};
+struct TransferAuthorityResponseMessage : TransferAuthorityResponseData {
     int result;
-    TransferAuthorityResponseMessage(Sender* s, int r)
-        : type(g_transferResponseType), sender(s), receipt(0), result(r) {}
+    virtual void Serialize();
+    TransferAuthorityResponseMessage(Sender* s, int r) : TransferAuthorityResponseData(s), result(r) {}
 };
 struct ChangeAuthorityMessage {
     int header[4];
@@ -142,6 +153,8 @@ struct TransferAuthorityRequestMessage {
     TransferAuthorityRequestMessage(Sender*, bool, int); // 0063fe30
 };
 
+using namespace Netlib;
+__forceinline bool AllConnected(ClientList* list, const Client* dest) { Node* it = list->first; bool ready = true; while (it != &list->end) { Client* client = it->client; it = it->next; if (!client->local) { unsigned mask = client->connections; if (!(mask & (1u << dest->index))) ready = false; } } bool result = false; if (ready) result = true; return result; }
 #pragma pack(push, 4)
 struct DyconetConnection {
     virtual void v0();
@@ -198,9 +211,12 @@ struct DyconetConnection {
     int stage, padf64;
     Tick started;
 
+    const char* Name() const { return name; }
+    bool Leave() const { return leave; } int Stage() const { return stage; } Manager* Mgr() const { return manager; } Session* Game() const { return session; } Client* Auth() const { return authority; }
+    const Id* Target() const { return &target; }
     void MarkDone();                       // 0064d6c0
-    void SetStage(const int&);             // 006423c0
-    void BootClient(Client*, const int&);  // 0064e0d0
+    void SetStage(const MigState&);             // 006423c0
+    void BootClient(Client*, const PlainState&);  // 0064e0d0
     void UpdateState();                    // 0064d270
     void StopWait();                       // 0064d490
     void UpdateMigration();
@@ -212,34 +228,19 @@ struct DyconetConnection {
 void DyconetConnection::UpdateMigration()
 {
     if (!status) MarkDone();
-    Tick now;
-    GetTime(&now);
-    unsigned ms = now.time - started.time;
-    volatile Tick elapsed;
-    elapsed.time = ms;
-    elapsed.high = 0;
+    Tick now = GetTime();
+    const Tick& elapsed = now - started;
     LogObj* log;
     if (stage == 2 && manager->clients->Has(&target)) {
         Client* dest = manager->clients->Find(&target);
-        if (ms > 10000.0f) {
+bool go = ToMs(elapsed) > 10000.0f; if (go) {
             MIG_LOG(g_timeout, 2, "migration")
-                Log_FormatMessage(log, "%s: we have given up waiting for all clients to get connectivity with new authority, we will now stop replication and boot clients that don't have connectivity", name);
-        } else {
-            ClientList* list = manager->clients;
-            Node* it = list->first;
-            bool ready = true;
-            while (it != &list->end) {
-                Client* client = it->client;
-                it = it->next;
-                if (!client->local) {
-                    unsigned mask = client->connections;
-                    if (!(mask & (1u << dest->index))) ready = false;
-                }
-            }
-            if (!ready) goto checkAuthority;
+                Log_FormatMessage(log, "%s: we have given up waiting for all clients to get connectivity with new authority, we will now stop replication and boot clients that don't have connectivity", Name());
+ } else { go = AllConnected(manager->clients, dest); if (go) {
             MIG_LOG(g_connected, 2, "migration")
-                Log_FormatMessage(log, "%s: all clients have connectivity with hew authority, we can now stop replication", name);
-        }
+                Log_FormatMessage(log, "%s: all clients have connectivity with hew authority, we can now stop replication", Name());
+ } }
+        if (go) {
         SetStage(3);
         ClientList* list = manager->clients;
         Node* it = list->first;
@@ -249,11 +250,11 @@ void DyconetConnection::UpdateMigration()
             if (client->local) continue;
             if (!client->Running()) {
                 MIG_LOG(g_noReplication, 2, "migration")
-                    Log_FormatMessage(log, "%s: booting %s when starting migration, replication is not running", name, client->String());
+                    Log_FormatMessage(log, "%s: booting %s when starting migration, replication is not running", Name(), client->Text());
                 BootClient(client, 0);
-            } else if (!(client->connections & (1u << dest->index))) {
+            } else if (!client->Connected(dest->Index())) {
                 MIG_LOG(g_noLink, 2, "migration")
-                    Log_FormatMessage(log, "%s: booting %s when starting migration, not connectivity to new authority", name, client->String());
+                    Log_FormatMessage(log, "%s: booting %s when starting migration, not connectivity to new authority", Name(), client->String());
                 BootClient(client, 2);
             }
         }
@@ -263,9 +264,10 @@ void DyconetConnection::UpdateMigration()
             it = it->next;
             if (!client->local) client->StopReplication(true);
         }
-        manager->active = true;
+        Mgr()->active = true;
         MIG_LOG(g_stopping, 1, "migration")
-            Log_FormatMessage(log, "%s: starting migration to %s, waiting for replication to stop on all clients", name, dest->String());
+            Log_FormatMessage(log, "%s: starting migration to %s, waiting for replication to stop on all clients", Name(), dest->String());
+        }
     }
 checkAuthority:
     if (stage == 10) {
@@ -275,7 +277,9 @@ checkAuthority:
             while (it != &list->end) {
                 Client* client = it->client;
                 it = it->next;
-                if (!client->local && !client->migration) goto checkResponse;
+                if (client->local) continue;
+                if (client->migration) continue;
+                goto checkResponse;
             }
         }
         AssumeAuthority();
@@ -285,35 +289,31 @@ checkAuthority:
         num = 0;
         first.Reset();
         second.Reset();
-        a = b = 1.0;
+        a = 1.0;
+        b = 1.0;
         secondStats.Clear();
         firstStats.Clear();
         v26();
     }
 checkResponse:
     if (stage == 8 && !session->pending && !session->busy) {
-        record.text[0] = 0;
-        memcpy(record.endpoint, session->record.endpoint, sizeof(record.endpoint));
-        memcpy(record.address, session->record.address, sizeof(record.address));
-        Sender* sender = authority->sender;
+        record.CopyIds(&session->record);
+        Client* owner = Auth(); Sender* sender = owner->sender;
         if (!sender->Stopped()) {
             bool success = !session->failed;
             ClientMigrationResponse response(sender, success);
             sender->Send(&response);
             MIG_LOG(g_response, 1, "migration")
-                Log_FormatMessage(log, "%s: sending client migration response with success=%d", name, success);
+                Log_FormatMessage(log, "%s: sending client migration response with success=%d", Name(), success);
             SetStage(0);
         } else {
             MIG_LOG(g_lostAuthority, 1, "migration")
-                Log_FormatMessage(log, "%s: forcing a disconnect of the dyconet, connection to authority lost during game session migration", name);
+                Log_FormatMessage(log, "%s: forcing a disconnect of the dyconet, connection to authority lost during game session migration", Name());
             Disconnect(2);
         }
     }
-    if (stage == 9 && !session->pending && !session->busy) {
-        int result = 0;
-        if (session->failed) result = 2;
-        Sender* sender = authority->sender;
-        TransferAuthorityResponseMessage response(sender, result);
+    if (stage == 9 && !Game()->pending && !session->busy) {
+        int result = 0; if (session->failed) result = 2; Sender* sender = Auth()->sender; TransferAuthorityResponseMessage response(sender, result);
         if (!sender->Stopped()) {
             sender->Send(&response);
             if (!result) {
@@ -324,47 +324,46 @@ checkResponse:
                 while (it != &list->end) {
                     Client* client = it->client;
                     it = it->next;
-                    if (client->local) continue;
+                    if (client->Local()) continue;
                     Sender* channel = client->sender;
                     if (channel->Stopped()) continue;
-                    client->migration = 0;
+                    const PlainState& none = PlainState(0); client->migration = none.value;
                     channel->Send(&change);
                     MIG_LOG(g_change, 1, "dyconet:status")
-                        Log_FormatMessage(log, "%s: sending change authority message to %s", name, client->name);
+                        Log_FormatMessage(log, "%s: sending change authority message to %s", Name(), client->Name());
                 }
                 MIG_LOG(g_start, 1, "migration")
-                    Log_FormatMessage(log, "%s: new authority waiting for client replication to start", name);
+                    Log_FormatMessage(log, "%s: new authority waiting for client replication to start", Name());
                 SetStage(10);
             } else {
                 MIG_LOG(g_failed, 2, "migration")
-                    Log_FormatMessage(log, "%s: session migration failed, we can not become new authority", name);
+                    Log_FormatMessage(log, "%s: session migration failed, we can not become new authority", Name());
                 SetStage(0);
             }
         } else {
             MIG_LOG(g_lostOld, 3, "migration")
-                Log_FormatMessage(log, "%s: lost connection to old authority when migrating to self", name);
+                Log_FormatMessage(log, "%s: lost connection to old authority when migrating to self", Name());
             Disconnect(2);
         }
     }
     if (stage == 11 || stage == 6) {
         if (!(elapsed.time > 10000.0f)) {
-            ClientList* list = manager->clients;
+            ClientList* list = manager->Clients();
             Node* it = list->first;
             bool ready = true;
             while (it != &list->end) {
                 Client* client = it->client;
-                it = it->next;
                 Replication* repl = client->repl;
+                it = it->next;
                 if (!client->local && !client->Running() && !repl->reason)
                     ready = false;
             }
             if (!ready) goto startMigration;
         }
         MIG_LOG(g_done, 1, "migration")
-            Log_FormatMessage(log, "%s: done waiting for client replication, migration complete", name);
+            Log_FormatMessage(log, "%s: done waiting for client replication, migration complete", Name());
         stage = 0;
-        Tick t;
-        GetTime(&t);
+        Tick t = GetTime();
         started = t;
     }
 startMigration:
@@ -375,25 +374,25 @@ startMigration:
         bool ready = true;
         while (it != &list->end) {
             Client* client = it->client;
-            it = it->next;
             Replication* repl = client->repl;
+            it = it->next;
             if (!client->local && client->Running() && !repl->reason)
                 ready = false;
         }
         if (!ready) return;
-        if (manager->clients->Has(&target)) {
+        if (manager->Clients()->Has(&target)) {
             Sender* sender = manager->clients->Find(&target)->sender;
             if (!sender->Stopped()) {
-                TransferAuthorityRequestMessage request(sender, leave, session->token);
+                TransferAuthorityRequestMessage request(sender, leave, session->Token());
                 sender->Send(&request);
                 MIG_LOG(g_request, 1, "migration")
-                    Log_FormatMessage(log, "%s: finished waiting for replication to stop, waiting for transfer acknowledgement", name);
+                    Log_FormatMessage(log, "%s: finished waiting for replication to stop, waiting for transfer acknowledgement", Name());
                 SetStage(4);
             }
         }
         if (stage != 4) {
             MIG_LOG(g_cancel, 1, "migration")
-                Log_FormatMessage(log, "%s: the target of the migration is no longer available, stopping migration", name);
+                Log_FormatMessage(log, "%s: the target of the migration is no longer available, stopping migration", Name());
             StopWait();
         }
     }
