@@ -1,4 +1,4 @@
-// STATUS: 93.2% code identical except frame layout: the original keeps the "preserved" byte at esp+0x39 (inside a dead accessor temp), ours gives it its own low slot so the low locals shift by 4
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // Havok versioning: delta-compressed animation arrays packed into one data buffer.
 struct hkClass;
@@ -99,11 +99,13 @@ void Anim_ParseDeltaCompressedHeader(hkVariant& oldObj, hkVariant& newObj, hkObj
 
     int total = 0;
     int lastBlockSize = dst["numberOfPoses"].asInt32() % dst["blockSize"].asInt32();
-    unsigned char preserved = newFormat["preserved"].asUint8();
+    // 12-byte local whose byte 1 holds "preserved" (orig packs it into the accessor temp slot, byte offset 1)
+    struct { unsigned char maxBitWidth; unsigned char preserved; short pad; int numD; int offsetIdx; } fmt;
+    fmt.preserved = newFormat["preserved"].asUint8();
     unsigned char* data = buffer.data;
     const unsigned char* bitWidths = data + newFormat["bitWidthIdx"].asInt32();
     for (unsigned i = 0; i < (unsigned)numD; i++)
-        total += (bitWidths[i] * (lastBlockSize - preserved) + 7) / 8 + preserved * sizeof(float);
+        total += (bitWidths[i] * (lastBlockSize - fmt.preserved) + 7) / 8 + fmt.preserved * sizeof(float);
     dst["lastBlockSize"].asInt32() = total;
 
     SimpleArray& out = dst["dataBuffer"].asSimpleArray();

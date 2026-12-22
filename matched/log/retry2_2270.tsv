@@ -1,0 +1,1 @@
+009506d0	100.0	900	4	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 93.5%: copied sister 00950040 shape (real std::list + GameAlloc, inline op delete); old file looped k=8..9 instead of 0..9

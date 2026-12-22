@@ -1,4 +1,4 @@
-// STATUS: 93.3%
+// STATUS: MATCH
 #include <math.h>
 struct __declspec(align(8)) HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];          // 0x11e8cf0
@@ -30,12 +30,12 @@ struct Mat {
   float m[12];
   Mat() {
     m[0] = g_one; m[1] = g_zero; m[2] = g_zero; m[3] = g_zero;
-    m[4] = g_one; m[5] = g_zero; m[6] = g_zero; m[7] = g_zero;
-    m[12] = g_one; m[9] = g_zero; m[10] = g_zero; m[11] = g_zero;
+    m[4] = g_one; m[5] = g_zero; { float& q = m[6]; q = g_zero; } { float& q = m[7]; q = g_zero; }
+    { float& q = m[8]; q = g_one; } m[9] = g_zero; m[10] = g_zero; m[11] = g_zero;
   }
   void BuildFrame(Vec3* v, int a, int b, int c);   // 0x5294e0
   __forceinline void Rotate(Vec3* out, const Vec3& v) const {
-    out->x = v.x * m[0] + (v.y * v.z + m[3] * m[6]);
+    out->x = v.x * m[0] + v.y * m[3] + v.z * m[6];
     out->y = v.x * m[1] + v.y * m[4] + v.z * m[7];
     out->z = v.x * m[2] + v.y * m[5] + v.z * m[8];
   }
@@ -71,8 +71,8 @@ void Orbit::ComputeOffset(Vec3* out) {
   unsigned idx = counter_504++;
   float r = o->radius_3ac;
   float step;
-  if (idx >= a) { r = r * 0.5; idx -= a; step = 6.283185307179586 / (float)b; }
-  else step = 6.283185307179586 / (float)a;
+  if (idx >= a) { r = r * 0.5; idx -= a; step = (double)6.2831855f / (float)b; }
+  else step = (double)6.2831855f / (float)a;
   float ang = step * (float)idx;
   Vec3 v = Up();
   v.x += (float)cos(ang) * r;

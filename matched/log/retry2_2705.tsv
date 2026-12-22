@@ -1,0 +1,1 @@
+00a97c00	100.0	600	40	/O2 /Gy	improved from 93.2%: preserved byte as field 1 of a 12-byte local struct {u8 maxBitWidth; u8 preserved; short; int; int} packs into the accessor temp slot at esp+0x38 (orig byte at 0x39 + 4-byte hole)

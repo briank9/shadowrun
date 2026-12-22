@@ -1,0 +1,1 @@
+00951470	56.6	1500	24	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 53.7%: restored sister flags (old FLAGS line was merged into STATUS); source recheck inlined, 2nd index (unsigned short)check; left: mov eax,ecx;and vs movzx eax,cx, 1B short
