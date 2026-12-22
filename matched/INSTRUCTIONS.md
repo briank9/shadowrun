@@ -3026,3 +3026,11 @@ For the siblings (untested there) start from matched/006d1920_PixelStorm_TriTube
 - Plane element loaded first in only one of two inlined copies -> `const Vec3& n = normal;` inside `Distance` (00502230 needed a by-value `Vec3`).
 - A swap that toggles with each added name -> name the operand of the first k repeated statements and scan k.
 - An overload or template parameter that only steers which `operator new[]` is inlined -> remove it, use one plain `inline`.
+
+## LESSONS: TRANSFORMS AND INLINE BODIES (Dec 22; 0097b520 52.9 -> 100%, aim-at constraint)
+- A value spilled and reloaded across a call, but a dead store to an escaped local is gone -> the callee's body must be visible as plain `inline`. A non-inline or bare `__declspec(noinline)` definition also tells cl which registers the callee leaves alone. RETEST old "a visible body made it worse" results with `inline` (31 -> 6 wrong rows).
+- `xmm1=v.x, xmm0=v.y, xmm2=v.z`, x multiplied first -> by-value `Vec3` parameter whose copy constructor assigns y, x, z: register numbers follow the copy order.
+- `mulsd v,m` for some components, `mulsd m,v` for others -> `const float&` to the by-value copy (or `v[i]`) puts v first, a by-value getter `v.Y()` puts m first.
+- 16-byte quaternion shares the slot of an earlier 12-byte local whose address is taken -> close that local's block before declaring the quaternion, then try each later local inside or outside the inner block (32 variants in one compile; 64 -> 99.6%).
+- `movss [obj.y],x` stored before the limits for y are loaded -> limits through named `const Vec3&` references. Clamp and matrix copy in the wrong order -> `operator=` that copies the rows as `Vec3`, not nine floats.
+- Masking all esp offsets hides swapped matrix elements: once a matrix sits in the right slot, compare its offsets exactly.
