@@ -1,0 +1,1 @@
+004ff730	100.0	600	13	default	improved from 98.5%: MATCH - y,x,z decl order (fixes xmm0/xmm1) plus d2 = dy*dy + Pad(dx)*Pad(dx) + dz*dz (restores mode-8 schedule); found by sink over Pad forms per d2 term

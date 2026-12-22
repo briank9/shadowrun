@@ -1,0 +1,1 @@
+00c07aa0	100.0	1800	14	/O2 /Gy	improved from 99.6%: MATCH. low-block impB.x flip is symbol-count driven: random sink over unused const float& ref counts at 10 positions x setMul4B sites x knob removal gave 4 one-diff variants with impB.x fixed; the one with a single unused ref before add3A in applyImpulse1 and linB.w Pad removed was closed by an add3A leaf-form sink

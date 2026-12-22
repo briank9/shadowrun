@@ -1,4 +1,5 @@
-// STATUS: 95.1% code identical; frame 0x30 vs 0x24: the queued-op local does not share its slot with the first hkLocalArray (timer rdtsc temps in the block seem to block packing)
+// STATUS: MATCH
+// Note: the queued op and the first hkLocalArray share one slot via a function-scope union (POD local array with init/destroy); the volatile rdtsc timer turns off stack packing, so the union gives the sharing.
 // Havok hkpWorld batch entity broadphase update (sister of 00aa8320 removePhantomBatch): queue op 7 when locked, else collide, broadphase update, addPairs, per-entity callbacks.
 // FLAGS: /O2 /Gy /arch:SSE2
 #include <intrin.h>
@@ -96,6 +97,24 @@ template <typename T> struct hkArray {
   int getSize() const { return m_size; }
   T& operator[](int i) { return m_data[i]; }
 };
+template <typename T> struct hkLocalArrayPod {
+  T* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  T* m_localMemory;
+  hkArray<T>& arr() { return *(hkArray<T>*)this; }
+  __forceinline void init(int capacity) {
+    m_data = 0; m_size = 0; m_capacityAndFlags = 0x80000000;
+    m_data = hkAllocateStack<T>(capacity);
+    m_capacityAndFlags = capacity | 0x80000000;
+    m_localMemory = m_data;
+  }
+  __forceinline void destroy() {
+    hkDeallocateStack<T>(m_localMemory);
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+      hkDeallocateChunk<T>(m_data, m_capacityAndFlags & 0x3fffffff, 0x15);
+  }
+};
 template <typename T> struct hkLocalArray : public hkArray<T> {
   T* m_localMemory;
   __forceinline hkLocalArray(int capacity) {
@@ -148,7 +167,6 @@ struct EntityBatchOp {
     unsigned char type;
     hkpEntity** entities;
     unsigned short num;
-    EntityBatchOp() : type(7) {}
 };
 struct PendingOperations {
     void queueOperation(const EntityBatchOp* op);   // 0xac8ce0
@@ -183,8 +201,10 @@ struct hkpWorld {
 void hkpWorld::stepBroadPhase(hkpEntity** entities, int num)
 {
     if (num < 1) return;
+    union { EntityBatchOp op; hkLocalArrayPod<int*> handles; } u;
     if (lockCount) {
-        EntityBatchOp op;
+        EntityBatchOp& op = u.op;
+        op.type = 7;
         op.entities = entities;
         op.num = (unsigned short)num;
         pending->queueOperation(&op);
@@ -195,7 +215,8 @@ void hkpWorld::stepBroadPhase(hkpEntity** entities, int num)
     m_simulation->collide(entities, num, this, true);
     hkpEntity** end;
     {
-        hkLocalArray<int*> handles(num);
+        hkLocalArrayPod<int*>& handles = u.handles;
+        handles.init(num);
         end = entities + num;
         for (hkpEntity** it = entities; it != end; ++it) {
             hkpCollidable* c = &(*it)->m_collidable;
@@ -204,10 +225,11 @@ void hkpWorld::stepBroadPhase(hkpEntity** entities, int num)
         }
         TimerBegin("StBroadPhase");
         hkLocalArray<__int64> pairs(pairCapacity);
-        m_broadPhase->update(handles, pairs);
+        m_broadPhase->update(handles.arr(), pairs);
         TimerBegin("StAddPairs");
         m_dispatcher->addPairs(pairs.m_data, pairs.m_size);
     }
+    u.handles.destroy();
     TimerBegin("StEntities");
     for (hkpEntity** it = entities; it != end; ++it) {
         func_acc5f0(this, *it);
