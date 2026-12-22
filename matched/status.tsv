@@ -10511,7 +10511,7 @@ matched/004f8da0_Bsp_RaycastRecurse.cpp	fb1c61e90ff4	004f8da0	Bsp_RaycastRecurse
 matched/004f93b0_FUN_004f93b0.cpp	5ff4f03ae52b	004f93b0	FUN_004f93b0	100.0	25
 matched/004f93d0_FUN_004f93d0.cpp	b69067f1db12	004f93d0	FUN_004f93d0	100.0	288
 matched/004f94f0_FUN_004f94f0.cpp	d6e91e455f9c	004f94f0	FUN_004f94f0	72.0	189
-matched/004f95b0_Math_QuatRotateResidual.cpp	89520d4a0ad0	004f95b0	Math_QuatRotateResidual	93.1	1328
+matched/004f95b0_Math_QuatRotateResidual.cpp	c57dac4322a4	004f95b0	Math_QuatRotateResidual	100.0	1328
 matched/004f9ae0_Tree_TraversePlaneSplit.cpp	3bc48b45771b	004f9ae0	Tree_TraversePlaneSplit	100.0	331
 matched/004f9c30_FUN_004f9c30.cpp	7c636a0d31d2	004f9c30	FUN_004f9c30	12.2	442
 matched/004f9df0_FUN_004f9df0.cpp	ff5d12d5df63	004f9df0	FUN_004f9df0	14.2	308
@@ -13183,7 +13183,7 @@ matched/00544a90_FUN_00544a90.cpp	3935b56f49b0	00544a90	FUN_00544a90	100.0	136
 matched/00544b20_std_bad_alloc_ctor_dtor.cpp	b4f23f4f08ef	00544b20	std::bad_alloc::ctor_dtor	100.0	249
 matched/00544c20_Class_SerializeFlagsBlocks.cpp	3cd36bb33965	00544c20	Class_SerializeFlagsBlocks	100.0	88
 matched/00544c80_Adept__SectorMap__vf10.cpp	4d161b613dbc	00544c80	Adept::SectorMap::vf10	100.0	94
-matched/00544ce0_Geom_RotateBoxCorners.cpp	c26cb3811daa	00544ce0	Geom_RotateBoxCorners	93.0	1295
+matched/00544ce0_Geom_RotateBoxCorners.cpp	dfa7101a0438	00544ce0	Geom_RotateBoxCorners	100.0	1295
 matched/005451f0_Mat3x4_GetIdentitySingleton.cpp	4ac46518276b	005451f0	Mat3x4_GetIdentitySingleton	100.0	132
 matched/00545280_Obj_ResetTransformDefaults.cpp	a7b31829e5a4	00545280	Obj_ResetTransformDefaults	100.0	273
 matched/005453a0_Ctor_InitTransformDefaults.cpp	071f0fb014d3	005453a0	Ctor_InitTransformDefaults	100.0	557
@@ -13790,7 +13790,7 @@ matched/00558e30_Mat4_BuildRecordTransposed.cpp	666580064000	00558e30	Mat4_Build
 matched/00558f50_Vec_EmplaceBack0x90_00558f50.cpp	12ea26c0cc24	00558f50	Vec_EmplaceBack0x90_00558f50	100.0	327
 matched/005590a0_RenderItem_CreateWithMatrix.cpp	d704554a3c3a	005590a0	RenderItem_CreateWithMatrix	100.0	286
 matched/005591c0_FUN_005591c0.cpp	46664d6034e1	005591c0	FUN_005591c0	13.9	424
-matched/00559370_Obj_InitFromParamList.cpp	3d0ae774b450	00559370	Obj_InitFromParamList	83.8	1683
+matched/00559370_Obj_InitFromParamList.cpp	519790cb8b09	00559370	Obj_InitFromParamList	99.5	1683
 matched/00559a10_Vec_ReserveRecords88.cpp	62a673a794c3	00559a10	Vec_ReserveRecords88	100.0	275
 matched/00559b30_Vec_SetCount0x88.cpp	a3afda883116	00559b30	FUN_00559b30	100.0	231
 matched/00559c20_FUN_00559c20.cpp	41a9e2245cfb	00559c20	FUN_00559c20	100.0	29
@@ -14279,7 +14279,7 @@ matched/00569610_FUN_00569610.cpp	c44ae3e78e08	00569610	FUN_00569610	100.0	5
 matched/00569620_FUN_00569620.cpp	dc8aa96fd7e2	00569620	FUN_00569620	41.7	123
 matched/005696a0_FUN_005696a0.cpp	7c59732d5014	005696a0	FUN_005696a0	100.0	57
 matched/00569700_Elemental_TonemapEvent_vf00.cpp	b8871fba3d27	00569700	Elemental::TonemapEvent::vf00	100.0	33
-matched/00569740_Anim_BlendPoseFrames.cpp	403042717899	00569740	Anim_BlendPoseFrames	74.0	2498
+matched/00569740_Anim_BlendPoseFrames.cpp	2c0c688e70ed	00569740	Anim_BlendPoseFrames	94.8	2498
 matched/0056a110_Elemental_TonemapEvent_ctor_dtor.cpp	3972ad292f56	0056a110	Elemental::TonemapEvent::ctor_dtor	100.0	524
 matched/0056a320_Elemental_TonemapEvent_Load.cpp	06025ad5bbfe	0056a320	Elemental::TonemapEvent::Load	100.0	519
 matched/0056a530_Elemental_TonemapEvent_Save.cpp	aa7c773accf9	0056a530	Elemental::TonemapEvent::Save	100.0	428
@@ -22847,7 +22847,7 @@ matched/00649190_Timer_ElapsedSinceStamp.cpp	0fa552b4d4e1	00649190	Timer_Elapsed
 matched/006491c0_Authority_PickBestServer.cpp	1b3a7712b2ab	006491c0	Authority_PickBestServer	100.0	2502
 matched/00649b90_Net_UpdateClockSkew.cpp	c9c5b56bbd17	00649b90	Net_UpdateClockSkew	88.3	1162
 matched/0064a020_Slots_PurgeExpiredCount.cpp	d4517b6462f7	0064a020	Slots_PurgeExpiredCount	88.5	157
-matched/0064a0c0_Net_ReserveSlotsForClient.cpp	be33d10f9b46	0064a0c0	Net_ReserveSlotsForClient	71.0	1457
+matched/0064a0c0_Net_ReserveSlotsForClient.cpp	a2073f289eeb	0064a0c0	Net_ReserveSlotsForClient	100.0	1457
 matched/0064a680_Netlib_DyconetConnection_vf15.cpp	b7f33321ef9d	0064a680	Netlib::DyconetConnection::vf15	100.0	702
 matched/0064a940_Cmd_ForwardWhenState7.cpp	446650270c1a	0064a940	Cmd_ForwardWhenState7	100.0	80
 matched/0064a990_Obj_UpdateChildIfStateSeven.cpp	afa66919f3b2	0064a990	Obj_UpdateChildIfStateSeven	100.0	79
@@ -22896,7 +22896,7 @@ matched/0064df90_List_InitSentinelAndGlobal.cpp	ed8933907e8a	0064df90	List_InitS
 matched/0064dfb0_PCNetwork_PartyConnection_vf0C_dup.cpp	5d178336020e	0064dfb0	PCNetwork::PartyConnection::vf0C_dup	100.0	15
 matched/0064dfc0_Netlib_DyconetConnection_vf0C.cpp	8e5db45d81c1	0064dfc0	Netlib::DyconetConnection::vf0C	100.0	265
 matched/0064e0d0_Netlib_PortAddress_ctor_dtor.cpp	f6c594f6390e	0064e0d0	Netlib::PortAddress::ctor_dtor	70.0	404
-matched/0064e270_Session_ConfigureNetState.cpp	074a82fc1c36	0064e270	Session_ConfigureNetState	67.0	1490
+matched/0064e270_Session_ConfigureNetState.cpp	26e1f92b11af	0064e270	Session_ConfigureNetState	100.0	1490
 matched/0064e850_Netlib_RequestLeaveMessage_ctor_dtor.cpp	eccf2c8c1a41	0064e850	Netlib::RequestLeaveMessage::ctor_dtor	100.0	482
 matched/0064ea40_Session_HandleBootRequest.cpp	7decbd8f7d15	0064ea40	Session_HandleBootRequest	100.0	931
 matched/0064edf0_Netlib_DyconetHiveTransactionRequestMessage_ctor_dtor.cpp	b52611c6e1fc	0064edf0	Netlib::DyconetHiveTransactionRequestMessage::ctor_dtor	100.0	699
@@ -23125,7 +23125,7 @@ matched/00656d30_List_DrainAndMaybeFree.cpp	ced230130301	00656d30	List_DrainAndM
 matched/00656d60_List_RemoveMatchingEntries.cpp	ec311cad65b4	00656d60	List_RemoveMatchingEntries	100.0	166
 matched/00656e10_FUN_00656e10.cpp	b0dcf8e5598d	00656e10	FUN_00656e10	100.0	25
 matched/00656e30_NetSearch_HandleSessionResult.cpp	c993e113637f	00656e30	NetSearch_HandleSessionResult	100.0	364
-matched/00656fa0_Netlib_GameSearch_vf03.cpp	aeca36d013fc	00656fa0	Netlib::GameSearch::vf03	82.7	2081
+matched/00656fa0_Netlib_GameSearch_vf03.cpp	0b1cc407ea95	00656fa0	Netlib::GameSearch::vf03	100.0	2081
 matched/006577d0_Netlib_GameSearch_vf07.cpp	f0a7c8b88a5a	006577d0	Netlib::GameSearch::vf07	100.0	489
 matched/006579c0_Session_ReleaseBuffers.cpp	ead6a6c4855f	006579c0	Session_ReleaseBuffers	100.0	191
 matched/00657a80_List_DestroyEntries.cpp	4594f11c82db	00657a80	List_DestroyEntries	100.0	57
@@ -23321,7 +23321,7 @@ matched/0065a860_Wrap_00636b90.cpp	b2830a7dafee	0065a860	Wrap_00636b90	100.0	146
 matched/0065a900_List_HasOwnerId50.cpp	bedfaf8eae40	0065a900	List_HasOwnerId50	100.0	59
 matched/0065a940_FUN_0065a940.cpp	b26d41a6da46	0065a940	FUN_0065a940	100.0	60
 matched/0065a980_Tree_FindValueOrZero.cpp	5de2f1ce3d00	0065a980	Tree_FindValueOrZero	100.0	50
-matched/0065a9c0_Net_HandleClientStateChange.cpp	0daab82fa65e	0065a9c0	Net_HandleClientStateChange	83.6	2024
+matched/0065a9c0_Net_HandleClientStateChange.cpp	8aa24e5fabcc	0065a9c0	Net_HandleClientStateChange	100.0	2024
 matched/0065b1b0_Net_UpdateBandwidthTest.cpp	7d7fc02e2fc0	0065b1b0	Net_UpdateBandwidthTest	99.2	1108
 matched/0065b610_Netlib_Moniker_ctor_dtor.cpp	944da1e416f0	0065b610	Netlib::Moniker::ctor_dtor	100.0	136
 matched/0065b6a0_Dispatch_ApplyStateKind.cpp	a74ef6489331	0065b6a0	Dispatch_ApplyStateKind	100.0	217
@@ -23916,7 +23916,7 @@ matched/0066cb50_Conduit_HandlePacketLoss.cpp	7558f614742d	0066cb50	Conduit_Hand
 matched/0066d110_Buffer_SetRangeResize.cpp	5daf5dc1dd0c	0066d110	Buffer_SetRangeResize	100.0	105
 matched/0066d180_Ring_BuildOccupancyBits.cpp	de3d5950c35d	0066d180	Ring_BuildOccupancyBits	100.0	110
 matched/0066d1f0_Netlib_PortAddress_ctor_dtor.cpp	9a4ab2119e7e	0066d1f0	Netlib::PortAddress::ctor_dtor	99.4	1438
-matched/0066d790_Conduit_SetConnectionState.cpp	8f65a83369da	0066d790	Conduit_SetConnectionState	93.0	1119
+matched/0066d790_Conduit_SetConnectionState.cpp	c06b2d8b4f1d	0066d790	Conduit_SetConnectionState	98.0	1119
 matched/0066dbf0_Conduit_Start.cpp	558fbbcb2d13	0066dbf0	Conduit_Start	100.0	246
 matched/0066dcf0_Net_StopConduit.cpp	6de4fc27926b	0066dcf0	Net_StopConduit	100.0	432
 matched/0066dea0_Throttle_CheckInterval.cpp	f959b180a33d	0066dea0	Throttle_CheckInterval	100.0	119
@@ -32563,7 +32563,7 @@ matched/007a7130_std_bad_alloc_ctor_dtor.cpp	7665d1669c63	007a7130	std::bad_allo
 matched/007a7260_sr_srLightManager_vf01.cpp	f33b99b53f20	007a7260	sr::srLightManager::vf01	100.0	431
 matched/007a7410_sr_srLightManager_vf04.cpp	02f67faa18c4	007a7410	sr::srLightManager::vf04	100.0	417
 matched/007a75c0_Obj_GetTransformVector.cpp	064486c1eee7	007a75c0	Obj_GetTransformVector	100.0	393
-matched/007a7750_sr_srLightManager_vf05.cpp	1117cdd69309	007a7750	sr::srLightManager::vf05	27.3	1123
+matched/007a7750_sr_srLightManager_vf05.cpp	db591d2230e7	007a7750	sr::srLightManager::vf05	100.0	1123
 matched/007a7bc0_Entity_AppendIndexList.cpp	f756e5b5e32f	007a7bc0	Entity_AppendIndexList	100.0	485
 matched/007a7db0_FUN_007a7db0.cpp	d27975e4789a	007a7db0	FUN_007a7db0	100.0	13
 matched/007a7dc0_FUN_007a7dc0.cpp	9d67ed5cdae5	007a7dc0	FUN_007a7dc0	100.0	6
@@ -33454,7 +33454,7 @@ matched/007c7700_Connect_ParamErrorBase_ctor_dtor.cpp	e006d552e415	007c7700	Conn
 matched/007c7830_Connect_ParamErrorBase_ctor_dtor.cpp	8abc07d9527d	007c7830	Connect::ParamErrorBase::ctor_dtor	100.0	578
 matched/007c7a80_sr_humanPlayer_vf40.cpp	c50429ebf047	007c7a80	sr::humanPlayer::vf40	100.0	1596
 matched/007c80c0_Connect_ParamErrorBase_ctor_dtor.cpp	2ff74f67f501	007c80c0	Connect::ParamErrorBase::ctor_dtor	100.0	506
-matched/007c82c0_Actor_ResetStateFields.cpp	a640467a2738	007c82c0	Actor_ResetStateFields	92.5	841
+matched/007c82c0_Actor_ResetStateFields.cpp	6876e0e897ed	007c82c0	Actor_ResetStateFields	100.0	841
 matched/007c8610_sr_humanPlayer_vf2B.cpp	7ba71a231a63	007c8610	sr::humanPlayer::vf2B	100.0	1311
 matched/007c8b30_sr_humanPlayer_vf10.cpp	c431dfa03613	007c8b30	sr::humanPlayer::vf10	100.0	997
 matched/007c8f20_sr_humanPlayer_ctor_dtor.cpp	20beeea2fa2e	007c8f20	sr::humanPlayer::ctor_dtor	100.0	1556
@@ -38635,7 +38635,7 @@ matched/0085fd20_Vec_ForEachCallVtable28.cpp	1aac32ae1ef6	0085fd20	Vec_ForEachCa
 matched/0085fd60_Obj_ForEachCallVfunc2c.cpp	9164c8982db6	0085fd60	Obj_ForEachCallVfunc2c	100.0	58
 matched/0085fda0_Dispatch_ForEachCall0x30.cpp	c720158137dd	0085fda0	Dispatch_ForEachCall0x30	100.0	58
 matched/0085fde0_Client_UpdateActiveCount.cpp	fccaa4827891	0085fde0	Client_UpdateActiveCount	100.0	620
-matched/00860050_Netlib_DyconetConnectionIndex_ctor_dtor.cpp	9bb35c417a16	00860050	Netlib::DyconetConnectionIndex::ctor_dtor	80.4	2092
+matched/00860050_Netlib_DyconetConnectionIndex_ctor_dtor.cpp	61c1965b834c	00860050	Netlib::DyconetConnectionIndex::ctor_dtor	100.0	2092
 matched/00860880_Netlib_DyconetConnectionIndex_ctor_dtor.cpp	855bb19895c4	00860880	Netlib::DyconetConnectionIndex::ctor_dtor	100.0	726
 matched/00860b60_Obj_NotifyAllChildren.cpp	b6fa3aa9db02	00860b60	Obj_NotifyAllChildren	100.0	104
 matched/00860bd0_Class_ForEachVcall2c.cpp	dcf8cbad0fe1	00860bd0	Class_ForEachVcall2c	100.0	104
@@ -39494,7 +39494,7 @@ matched/00877ca0_Emitter_SpawnAlongPath.cpp	d3e86e635664	00877ca0	Emitter_SpawnA
 matched/00877e40_sr_Teleport_vf3C.cpp	c06a2c926245	00877e40	sr::Teleport::vf3C	100.0	353
 matched/00877fb0_sr_Teleport_vf17.cpp	2e090d28a22a	00877fb0	sr::Teleport::vf17	100.0	87
 matched/00878010_std_bad_alloc_ctor_dtor.cpp	545b52892268	00878010	std::bad_alloc::ctor_dtor	23.1	2398
-matched/00878970_sr_Teleport_vf18.cpp	8c55f8e1ebc0	00878970	sr::Teleport::vf18	93.4	1311
+matched/00878970_sr_Teleport_vf18.cpp	50aea30c6880	00878970	sr::Teleport::vf18	93.7	1311
 matched/00878e90_std_bad_alloc_ctor_dtor.cpp	6c48a1be4318	00878e90	std::bad_alloc::ctor_dtor	99.3	1427
 matched/00879430_Global_ReleaseInstanceF.cpp	3ddb408dfcea	00879430	Global_ReleaseInstanceF	100.0	29
 matched/00879460_FUN_00879460.cpp	dc801c7aa4b9	00879460	FUN_00879460	100.0	1
