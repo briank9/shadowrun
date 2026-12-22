@@ -1,4 +1,4 @@
-// STATUS: 91.7% Plane transform SSE2 scheduling and projection copy loop register order differ.
+// STATUS: 92.6% Only SSE operand order and scheduling inside the six inlined plane transforms differ, plus one swapped add in the projection copy loop.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -12,11 +12,11 @@ struct Mat4 {
 };
 struct Projection {
     Mat4 a;
-    float f[8];
-    __forceinline Projection& operator=(const Projection& o) {
+    float f0, f1, f2, f3, f4, f5, f6, f7;
+    Projection& operator=(const Projection& o) {
         a = o.a;
-        f[0] = o.f[0]; f[1] = o.f[1]; f[2] = o.f[2]; f[3] = o.f[3];
-        f[4] = o.f[4]; f[5] = o.f[5]; f[6] = o.f[6]; f[7] = o.f[7];
+        f0 = o.f0; f1 = o.f1; f2 = o.f2; f3 = o.f3;
+        f4 = o.f4; f5 = o.f5; f6 = o.f6; f7 = o.f7;
         return *this;
     }
 };
@@ -24,6 +24,8 @@ struct Projection {
 template<class T> struct Array {
     T* data;
     int capacity;
+    T& operator[](int i) { return data[i]; }
+    const T& operator[](int i) const { return data[i]; }
     __forceinline Array& operator=(const Array& o) {
         if (this != &o) {
             int n = o.capacity;
@@ -50,15 +52,19 @@ struct Vec2 { float x, y; };
 struct Dimensions { Vec2 values[3]; };
 struct Vec3 {
     float x, y, z;
-    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3() {}
+    Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
+    const float& operator[](int i) const { return (&x)[i]; }
 };
 struct Plane { Vec3 n; float w; };
 struct Mat3x4 {
-    float m[12];
+    Vec3 rows[4];                                           // three axes, translation
+    const Vec3& operator[](int i) const { return rows[i]; }
     Mat3x4& operator=(const Mat3x4&);                       // 0x514b80
     __forceinline void Invert(const Mat3x4& src) {
-        const float* a = src.m;
+        float* m = &rows[0].x;
+        const float* a = &src.rows[0].x;
         m[0] = a[0]; m[1] = a[3]; m[2] = a[6];
         m[3] = a[1]; m[4] = a[4]; m[5] = a[7];
         m[6] = a[2]; m[7] = a[5]; m[8] = a[8];
@@ -66,20 +72,21 @@ struct Mat3x4 {
         m[10] = -a[9]*a[3] - a[10]*a[4] - a[11]*a[5];
         m[11] = -a[9]*a[6] - a[7]*a[10] - a[11]*a[8];
     }
-    __forceinline const float& At(int i) const { return m[i]; }
-    __forceinline Vec3 Rotate(const Vec3& v) const {
-        float y = v.y, x = v.x, z = v.z;
-        float nx = y*At(3) + x*At(0) + z*At(6);
-        float ny = y*At(4) + x*At(1) + At(7)*z;
-        float nz = At(2)*x + y*At(5) + z*At(8);
-        return Vec3(nx, ny, nz);
-    }
-    __forceinline void TransformPlane(Plane& out, const Plane& p) const {
-        Vec3 n = Rotate(p.n);
-        out.n = n;
-        out.w = p.w - m[9]*n.x - n.y*m[10] - m[11]*n.z;
-    }
 };
+inline void RotateTo(Vec3& o, const Mat3x4& m, const Vec3& v) {
+    float y = v.y, x = v.x, z = v.z;
+    o.x = x*m[0][0] + y*m[1][0] + z*m[2][0];
+    o.y = x*m[0][1] + y*m[1][1] + z*m[2][1];
+    o.z = x*m[0][2] + y*m[1][2] + z*m[2][2];
+}
+inline Vec3 Rotate(const Mat3x4& m, const Vec3& v) { Vec3 o; RotateTo(o, m, v); return o; }
+// Same operation as the out-of-line 0x4f93d0 (that one matches with other wording; this one gives 86.8% there).
+inline Plane& TransformPlane(Plane& out, const Plane& p, const Mat3x4& m) {
+    Vec3 n(Rotate(m, p.n));
+    out.n.x = n.x; out.n.y = n.y; out.n.z = n.z;
+    out.w = p.w - n.x*m[3][0] - n.y*m[3][1] - n.z*m[3][2];
+    return out;
+}
 extern int g_frame;
 extern int g_planeOrder[6];
 namespace Elemental {
@@ -120,9 +127,9 @@ void Camera::vf25(CameraState* state) {
     state->oldWorld = state->world;
     state->oldView = state->view;
     if (state->projections.capacity > 0)
-        state->oldProjection = state->projections.data[0].a;
+        state->oldProjection = state->projections[0].a;
     else if (projections.capacity > 0)
-        state->oldProjection = projections.data[0].a;
+        state->oldProjection = projections[0].a;
     else
         state->oldProjection = Identity();
     state->flags = 0;
@@ -133,21 +140,21 @@ void Camera::vf25(CameraState* state) {
     state->matrix = matrix;
     state->projections = projections;
     state->frame = g_frame;
-    w.TransformPlane(state->planes[0], planes.data[g_planeOrder[0]]);
-    w.TransformPlane(state->planes[1], planes.data[g_planeOrder[1]]);
-    w.TransformPlane(state->planes[2], planes.data[g_planeOrder[2]]);
-    w.TransformPlane(state->planes[3], planes.data[g_planeOrder[3]]);
-    w.TransformPlane(state->planes[4], planes.data[g_planeOrder[4]]);
-    w.TransformPlane(state->planes[5], planes.data[g_planeOrder[5]]);
+    TransformPlane(state->planes[0], planes[g_planeOrder[0]], w);
+    TransformPlane(state->planes[1], planes[g_planeOrder[1]], w);
+    TransformPlane(state->planes[2], planes[g_planeOrder[2]], w);
+    TransformPlane(state->planes[3], planes[g_planeOrder[3]], w);
+    TransformPlane(state->planes[4], planes[g_planeOrder[4]], w);
+    TransformPlane(state->planes[5], planes[g_planeOrder[5]], w);
     for (int i = 0; i < state->projections.capacity; ++i) {
-        state->projections.data[i].f[0] = projections.data[i].f[0];
-        state->projections.data[i].f[1] = projections.data[i].f[1];
-        state->projections.data[i].f[2] = projections.data[i].f[2];
-        state->projections.data[i].f[3] = projections.data[i].f[3];
-        state->projections.data[i].f[4] = projections.data[i].f[4];
-        state->projections.data[i].f[5] = projections.data[i].f[5];
-        state->projections.data[i].f[6] = projections.data[i].f[6];
-        state->projections.data[i].f[7] = projections.data[i].f[7];
+        state->projections[i].f0 = projections[i].f0;
+        state->projections[i].f1 = projections[i].f1;
+        state->projections[i].f2 = projections[i].f2;
+        state->projections[i].f3 = projections[i].f3;
+        state->projections[i].f4 = projections[i].f4;
+        state->projections[i].f5 = projections[i].f5;
+        state->projections[i].f6 = projections[i].f6;
+        state->projections[i].f7 = projections[i].f7;
     }
     state->scale = scale;
     state->mode = mode;

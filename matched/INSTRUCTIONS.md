@@ -3224,3 +3224,10 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Color blends: start colour through `Color(c, alpha)`, blend through a constructor that takes both weights, `Color(from, to, t, 1 - t)`, no named `t` at the call.
 - `addsd` swapped only in the y component -> scale, add and offset steps ALL through inline methods; one site alone does nothing.
 - OPEN: 00909bf0, `location.y -= size.y` before the last text draw (`cvtps2pd` against `cvtss2sd` from memory).
+
+## LESSONS: INLINED PLANE TRANSFORMS (Dec 22; 00542480 91.7 -> 92.6%, camera state copy, still open)
+- `movss [out],x/y/z` and only then the load of `p.w` -> a helper writing through an `out` reference, not a returned Plane. Out-of-line model: 004f93d0.
+- N identical inlined blocks -> compare the operand roles per block first (roles.py in matched/scratch/hard_00542480/). The same roles in every block of the original with drift in ours -> the helper's structure is wrong, not the order of its terms.
+- Vector copied into float locals first -> cl ignores `v*m` against `m*v` and the order of the sums; only the order of the locals and the symbol count matter.
+- Ours suddenly much shorter with an array copy broken -> inlining limit; `__forceinline` on the array's `operator=` cured it.
+- OPEN: 92 rows. A form with 5 unused ints has 47; the flat helper (`float fx, fy, fz`, `.x` matrix access) fixes the copy loop.
