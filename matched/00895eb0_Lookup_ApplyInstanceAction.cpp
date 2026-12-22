@@ -1,4 +1,4 @@
-// STATUS: 88.8% - unneeded volatile removed; stack slots of WString vs entry1 swapped; original keeps g_NoTeam.a in esi and reloads a from stack
+// STATUS: MATCH - g_NoTeam.a read into named local na (re-read after b->GetPair) fixes esi and the WString/new-temp slots
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
@@ -130,13 +130,15 @@ void Lookup::Apply(int idx) {
   done = true;
   t1.clear();
   t2.clear();
-  Pair p = g_NoTeam;
+  int na = g_NoTeam.a;
+  Pair p; p.a = na; p.b = g_NoTeam.b;
   if (a->flag) {
     p = b->GetPair(idx);
-    if (!(p == g_NoTeam)) goto spawn;
+    na = g_NoTeam.a;
+    if (p.a != na || p.b != g_NoTeam.b) goto spawn;
   }
   p = a->GetPair(idx);
-  if (p == g_NoTeam) return;
+  if (p.a == na && p.b == g_NoTeam.b) return;
 spawn:
   Mat m;
   b->GetMat(&m);

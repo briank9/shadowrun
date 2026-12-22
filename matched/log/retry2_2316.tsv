@@ -1,0 +1,1 @@
+00895eb0	100.0	240	3	default	improved from 88.8%: g_NoTeam.a read once into named local na, re-read into na after b->GetPair; fixes esi CSE and WString/new-temp slot order

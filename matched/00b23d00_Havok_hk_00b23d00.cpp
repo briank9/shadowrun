@@ -1,6 +1,6 @@
-// STATUS: 12.2%
+// STATUS: MATCH
 // FUNCTION: 00b23d00
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy
+// FLAGS: /O2 /Gy
 
 struct Endpoint {
     unsigned short value;
@@ -37,8 +37,14 @@ struct AabbPtrArray {
     int m_size;
 };
 
-extern "C" void __cdecl Sort_QuickSortU16Keys(Endpoint* data, int low, int high, unsigned char flag);
+struct KeyLess {};
+void __cdecl quickSortRecursive(Endpoint* data, int low, int high, KeyLess less);
+template <class T, class L>
+__forceinline void quickSort(T* arr, int numElem, L less) {
+    if (numElem > 1) quickSortRecursive(arr, 0, numElem - 1, less);
+}
 
+inline void* __cdecl operator new(unsigned int, void* p) throw() { return p; }
 class hk1AxisSweepHelper {
 public:
     char pad_00[0x7c];
@@ -55,21 +61,9 @@ void hk1AxisSweepHelper::build(const AabbPtrArray* aabbs, hkArrayEndpoint* outLi
     Endpoint* base = (Endpoint*)(outLists + 3);
     int cap = aabbs->m_size * 2 + 2;
 
-    if (&outLists[0] != 0) {
-        outLists[0].m_data = base;
-        outLists[0].m_size = 0;
-        outLists[0].m_capacityAndFlags = cap | 0x80000000;
-    }
-    if (&outLists[1] != 0) {
-        outLists[1].m_data = base + cap;
-        outLists[1].m_size = 0;
-        outLists[1].m_capacityAndFlags = cap | 0x80000000;
-    }
-    if (&outLists[2] != 0) {
-        outLists[2].m_data = base + cap * 2;
-        outLists[2].m_size = 0;
-        outLists[2].m_capacityAndFlags = cap | 0x80000000;
-    }
+    new (&outLists[0]) hkArrayEndpoint(base, 0, cap);
+    new (&outLists[1]) hkArrayEndpoint(base + cap, 0, cap);
+    new (&outLists[2]) hkArrayEndpoint(base + cap * 2, 0, cap);
 
     Endpoint zero;
     zero.value = 0;
@@ -92,16 +86,12 @@ void hk1AxisSweepHelper::build(const AabbPtrArray* aabbs, hkArrayEndpoint* outLi
 
     for (int i = 0; i < 3; ++i) {
         hkArrayEndpoint* list = &outLists[i];
-        int n = list->m_size - 1;
-        if (n > 1) {
-            Sort_QuickSortU16Keys(list->m_data + 1, 0, n - 1, 0);
-        }
+        quickSort(list->m_data + 1, list->m_size - 1, KeyLess());
     }
 
-    Endpoint sentinel;
-    sentinel.value = 0xfffc;
-    sentinel.index = 0;
-    outLists[0].pushBackUnchecked(sentinel);
-    outLists[1].pushBackUnchecked(sentinel);
-    outLists[2].pushBackUnchecked(sentinel);
+    zero.value = 0xfffc;
+    zero.index = 0;
+    outLists[0].pushBackUnchecked(zero);
+    outLists[1].pushBackUnchecked(zero);
+    outLists[2].pushBackUnchecked(zero);
 }

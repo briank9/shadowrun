@@ -1,153 +1,179 @@
-// STATUS: 88.1%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
-struct hkStreamWriter;
+// Notes: sister of matched/00b361b0 / 00b368b0 (same Havok MOPP VM file): 8-byte Query, PROPERTY8 join
+// J_((unsigned)pc[-1]), TERM32 split hi/c3/c4 form, separate key variable with key = cmd - 0x30.
+template<class T> inline T J_(T x) { return x ? x : x; }
 struct hkOstream {
-  void* vptr;
-  hkStreamWriter* m_writer;
-  hkOstream& operator<<(const char* s);            // 0xa4a3f0
+    void* vptr;
+    void* writer;
+    hkOstream& operator<<(const char* text);
 };
 struct hkErrStream : hkOstream {
-  int m_pad8;
-  hkErrStream(void* buf, int bufSize);             // 0xa4aa60
-  ~hkErrStream();                                  // 0xa4a860
+    int pad8;
+    hkErrStream(void* data, int size);
+    ~hkErrStream();
 };
 struct hkError {
-  virtual void v0(); virtual void v1();
-  virtual int message(int type, int id, const char* desc, const char* file, int line);
+    virtual void v0();
+    virtual void v1();
+    virtual int message(int type, int id, const char* text, const char* path, int line);
 };
-extern hkError* g_hkErrorInstance;                 // 0x195b8f4
+extern hkError* g_error;
 
-struct hkArrayU {
-  unsigned* m_data;
-  int m_size;
-  int m_capacityAndFlags;
+struct Results;
+void Grow(Results* array, int stride);
+struct Results {
+    unsigned* data;
+    int count;
+    unsigned capacityAndFlags;
+    __forceinline void append(unsigned id) {
+        if (count == (capacityAndFlags & 0x3fffffff))
+            Grow(this, 4);
+        data[count++] = id;
+    }
 };
-void __cdecl hkArrayUtil_reserveMore(hkArrayU* a, int elemSize);   // 0xa4dc60
-
-struct MoppQuery {
-  unsigned m_offset;
-  unsigned m_properties[1];
+typedef unsigned char Byte;
+struct Query {
+    unsigned offset;
+    unsigned property[1];
 };
-
-struct MoppVM {
-  hkArrayU* m_hits;
-  void execute(const MoppQuery* query, const unsigned char* PC);
+static __forceinline unsigned read16(const Byte* p) {
+    return (p[0] << 8) + p[1];
+}
+static __forceinline unsigned read24(const Byte* p) {
+    return (read16(p) << 8) + p[2];
+}
+static __forceinline unsigned read32(const Byte* p) {
+    return (read24(p) << 8) + p[3];
+}
+static __forceinline void copyQuery(const Query*& query, Query& local) {
+    if (query != &local) {
+        local = *query;
+        query = &local;
+    }
+}
+struct MoppFindFirst {
+    Results* results;
+    void Interpret(const Query* query, const Byte* pc);
 };
 
 // FUNCTION: 00b36550
-void MoppVM::execute(const MoppQuery* query, const unsigned char* PC)
+void MoppFindFirst::Interpret(const Query* query, const Byte* pc)
 {
-  MoppQuery scratch;
-  unsigned id;
-  while (1) {
-
-    switch (*PC) {
-    case 0x10: case 0x11: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16:
-    case 0x17: case 0x18: case 0x19: case 0x1a: case 0x1b: case 0x1c:
-      PC += PC[3] + 4;
-      continue;
-    case 0x20: case 0x21: case 0x22:
-      PC += PC[2] + 3;
-      continue;
-    case 0x23: case 0x24: case 0x25:
-      PC += (PC[5] << 8) + PC[6] + 7;
-      continue;
-    case 0x29: case 0x2a: case 0x2b:
-      PC += 7;
-      continue;
-    case 5:
-      PC += PC[1] + 2;
-      continue;
-    case 6:
-      PC += (PC[1] << 8) + PC[2] + 3;
-      continue;
-    case 7:
-      PC += (PC[1] << 16) + (PC[2] << 8) + PC[3] + 4;
-      continue;
-    case 1: case 2: case 3: case 4:
-      PC += 4;
-      continue;
-    case 9:
-    {
-      unsigned v = PC[1];
-      if (query != &scratch) { scratch = *query; query = &scratch; }
-      scratch.m_offset += v;
-      PC += 2;
-      continue;
+    Query local;
+    unsigned key;
+    for (;;) {
+        int cmd = *pc;
+        switch (cmd) {
+        case 0x10: case 0x11: case 0x12: case 0x13:
+        case 0x14: case 0x15: case 0x16: case 0x17:
+        case 0x18: case 0x19: case 0x1a: case 0x1b: case 0x1c:
+            pc += 4 + pc[3];
+            break;
+        case 0x20: case 0x21: case 0x22:
+            pc += 3 + pc[2];
+            break;
+        case 0x23: case 0x24: case 0x25:
+            pc += 7 + read16(pc + 5);
+            break;
+        case 0x29: case 0x2a: case 0x2b:
+            pc += 7;
+            break;
+        case 5:
+            pc += 2 + pc[1];
+            break;
+        case 6:
+            pc += 3 + read16(pc + 1);
+            break;
+        case 7:
+            pc += 4 + read24(pc + 1);
+            break;
+        case 1: case 2: case 3: case 4:
+            pc += 4;
+            break;
+        case 9: {
+            unsigned n = pc[1];
+            copyQuery(query, local);
+            local.offset += n;
+            pc += 2;
+            break;
+        }
+        case 10: {
+            unsigned n = read16(pc + 1);
+            copyQuery(query, local);
+            local.offset += n;
+            pc += 3;
+            break;
+        }
+        case 0x26: case 0x27: case 0x28:
+            pc += 3;
+            break;
+        case 11: {
+            unsigned n = read32(pc + 1);
+            copyQuery(query, local);
+            local.offset = n;
+            pc += 5;
+            break;
+        }
+        case 0x60: case 0x61: case 0x62: case 0x63:
+            {
+                pc += 2;
+                local.property[cmd - 0x60] = J_((unsigned)pc[-1]);
+            }
+            goto property;
+        case 0x64: case 0x65: case 0x66: case 0x67:
+            local.property[cmd - 0x64] = read16(pc + 1);
+            pc += 3;
+            goto property;
+        case 0x68: case 0x69: case 0x6a: case 0x6b:
+            local.property[cmd - 0x68] = read32(pc + 1);
+            pc += 5;
+        property: {
+            unsigned property0 = local.property[0];
+            copyQuery(query, local);
+            local.property[0] = property0;
+            break;
+        }
+        default: {
+            char buf[512];
+            hkErrStream stream(buf, sizeof(buf));
+            stream << "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkMoppBvTreeShape has been pointed at invalid mopp data.\n";
+            g_error->message(3, 0x1298fedd, buf, ".\\collide\\mopp\\machine\\hkMoppFindAllVirtualMachine.cpp", 0xd3);
+            break;
+        }
+        case 0x50:
+            key = pc[1];
+            goto terminal;
+        case 0x51:
+            key = read16(pc + 1);
+            goto terminal;
+        case 0x52:
+            key = read24(pc + 1);
+            goto terminal;
+        case 0x53:
+            {
+                unsigned hi = ((pc[1] << 8) + pc[2]) << 16;
+                unsigned c3 = pc[3];
+                unsigned c4 = pc[4];
+                c3 = J_(c3) << 8;
+                c4 += hi;
+                key = c3 + J_(c4);
+            }
+            goto terminal;
+        case 0x30: case 0x31: case 0x32: case 0x33:
+        case 0x34: case 0x35: case 0x36: case 0x37:
+        case 0x38: case 0x39: case 0x3a: case 0x3b:
+        case 0x3c: case 0x3d: case 0x3e: case 0x3f:
+        case 0x40: case 0x41: case 0x42: case 0x43:
+        case 0x44: case 0x45: case 0x46: case 0x47:
+        case 0x48: case 0x49: case 0x4a: case 0x4b:
+        case 0x4c: case 0x4d: case 0x4e: case 0x4f:
+            key = cmd - 0x30;
+        terminal:
+            results->append(query->offset + key);
+            return;
+        case 0:
+            return;
+        }
     }
-    case 10:
-    {
-      unsigned v = (PC[1] << 8) + PC[2];
-      if (query != &scratch) { scratch = *query; query = &scratch; }
-      scratch.m_offset += v;
-      PC += 3;
-      continue;
-    }
-    case 0x26: case 0x27: case 0x28:
-      PC += 3;
-      continue;
-    case 11:
-    {
-      unsigned v = (PC[1] << 24) + (PC[2] << 16) + (PC[3] << 8) + PC[4];
-      if (query != &scratch) { scratch = *query; query = &scratch; }
-      scratch.m_offset = v;
-      PC += 5;
-      continue;
-    }
-    case 0x60: case 0x61: case 0x62: case 0x63:
-      scratch.m_properties[*PC - 0x60] = PC[1];
-      PC += 2;
-      goto setProp;
-    case 0x64: case 0x65: case 0x66: case 0x67:
-      scratch.m_properties[*PC - 0x64] = (PC[1] << 8) + PC[2];
-      PC += 3;
-      goto setProp;
-    case 0x68: case 0x69: case 0x6a: case 0x6b:
-      scratch.m_properties[*PC - 0x68] = (PC[1] << 24) + (PC[2] << 16) + (PC[3] << 8) + PC[4];
-      PC += 5;
-    setProp:
-    {
-      unsigned p = scratch.m_properties[0];
-      if (query != &scratch) { scratch = *query; query = &scratch; }
-      scratch.m_properties[0] = p;
-      continue;
-    }
-    default:
-    {
-      char buf[512];
-      hkErrStream ostr(buf, sizeof(buf));
-      ostr << "Unknown MOPP command";
-      g_hkErrorInstance->message(3, 0x1298fedd, buf, "mopp.cpp", 0xd3);
-      continue;
-    }
-    case 0x50:
-      id = PC[1];
-      break;
-    case 0x51:
-      id = (PC[1] << 8) + PC[2];
-      break;
-    case 0x52:
-      id = (PC[1] << 16) + (PC[2] << 8) + PC[3];
-      break;
-    case 0x53:
-      id = (((PC[1] << 8) + PC[2]) << 16) + (PC[3] << 8) + PC[4];
-      break;
-    case 0x30: case 0x31: case 0x32: case 0x33: case 0x34: case 0x35: case 0x36: case 0x37:
-    case 0x38: case 0x39: case 0x3a: case 0x3b: case 0x3c: case 0x3d: case 0x3e: case 0x3f:
-    case 0x40: case 0x41: case 0x42: case 0x43: case 0x44: case 0x45: case 0x46: case 0x47:
-    case 0x48: case 0x49: case 0x4a: case 0x4b: case 0x4c: case 0x4d: case 0x4e: case 0x4f:
-      id = *PC - 0x30;
-      break;
-    case 0:
-      return;
-    }
-    {
-      unsigned key = query->m_offset + id;
-      hkArrayU* a = m_hits;
-      a->m_data[a->m_size] = key;
-      if (a->m_size == (a->m_capacityAndFlags & 0x3fffffff)) hkArrayUtil_reserveMore(a, 4);
-      a->m_size++;
-    }
-    return;
-  }
 }

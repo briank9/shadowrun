@@ -1,0 +1,3 @@
+00b15450	100.0	600	5	/O2 /Gy	improved from 8.6%: MATCH as stock hkpGskCache::init (forceinline _setTransformedPos/_setRotatedInverseDir, scoped bInA/dirB so slots share, rotInverse written with col.x*v.x leaves)
+00b23d00	100.0	500	7	/O2 /Gy	improved from 12.2%: MATCH; placement-new hkArray ctors, inline quickSort with by-value empty KeyLess(), ONE endpoint local reused for zero and 0xfffc sentinel (gives the counter its own slot)
+00bdc760	100.0	1500	16	/O2 /Gy	improved from 14.2%: MATCH; x87 /O2 not /O1, float literals (cl emits double pi), if/else with two cos calls, x=(hkReal)(t+a) cast keeps the double CSE spill, direct table[i].f indexing (no ref) fixes IV base
