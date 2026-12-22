@@ -1,4 +1,4 @@
-// STATUS: 95.4% switch part exact; create path: spect temp loaded after the ConnId id copy (orig before, stored after the EH state store) and in slot 0x1b; size temp in 0x24 (orig 0x20)
+// STATUS: MATCH
 // Game user list: apply a GameUserTransaction (create / delete / field change + "game-user" log).
 namespace std {
 class exception {
@@ -61,7 +61,11 @@ struct Id8 { int a, b; };
 struct P48 { int d[0x48 / 4]; };
 struct Blob { char d[4]; };
 struct B1 { bool b; };
+struct CC { char c; CC(char x) : c(x) {} };
+struct CI { int v; CI(int x) : v(x) {} };
+
 __forceinline B1 MkB1(bool x) { B1 r; r.b = x; return r; }
+__forceinline B1 MkB1s(bool x, char& s, char v) { B1 r; r.b = x; s = v; return r; }
 
 struct D40 { int d[0x10]; };
 struct Pre48 { int vp; D40 data; int pad44; };
@@ -93,7 +97,7 @@ struct GameUser {
   }
   static void operator delete(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
   GameUser(int owner, Ident* idx, Ident* uid, Ident* conn, Blob* a, Blob* b, Blob* c, int d,
-           void* e, void* f, const int& map, const int& size, const char& spect, char loaded, char bound,
+           void* e, void* f, const CI& map, const CI& size, const char& spect, char loaded, char bound,
            const ConnId& cid, B1 fever);   // 0x69c830
   virtual ~GameUser();
   char pad_4[0x58 - 4];
@@ -155,10 +159,11 @@ void GameUserList::OnTransaction(GameUserTransaction* t)
   Node* n;
   { Iter it = users.Find(t->uid); n = it.n; }
   if (t->state == 0) {
+    char sp;
     new GameUser(owner, (Ident*)(p + 0x128), &t->uid, (Ident*)(p + 0x170), (Blob*)(p + 0x1b8),
                  (Blob*)(p + 0x1bc), (Blob*)(p + 0x1fc), *(int*)(p + 0x200), p + 0x20c, p + 0x254,
-                 Tn(t->MapPref()), Tn(t->SizePref()), Tn(*(bool*)(p + 0x29e)), p[0x29c], p[0x29d],
-                 (ConnBase*)(p + 0x2a0), MkB1(*(volatile bool*)(p + 0x29f)));
+                 CI(t->mapPref), CI(t->sizePref), sp, p[0x29c], p[0x29d],
+                 ConnId((ConnBase*)(p + 0x2a0)), MkB1s(*(bool*)(p + 0x29f), sp, p[0x29e]));
     return;
   }
   GameUser* u = n->user;
@@ -225,7 +230,7 @@ void GameUserList::OnTransaction(GameUserTransaction* t)
   }
   case 6: {
     LogChannel* ch = g_guSpect;
-    Assign(u->spect, t->spect);
+    Assign(u->spect, (bool)*(volatile bool*)&t->spect);
     GU_CH2(g_guSpect);
     if (ch->Enabled())
       Log_FormatMessage(ch, "game user spectator desire changed: %s, desires spectator %d", u->name.Str(), u->spect);

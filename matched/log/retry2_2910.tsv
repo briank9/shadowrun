@@ -1,0 +1,1 @@
+006b2ba0	98.4	1500	62	default	improved from 94.7%: GetView temp and the emitter Mat43 share one union slot via placement new in the Mul argument (frame 0x198 -> 0x168), named 1/dt double fixes the xmm roles, knobs J_ on the wrap memcpy args; small-slot order and PushBack reload order left

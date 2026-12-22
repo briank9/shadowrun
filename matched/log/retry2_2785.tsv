@@ -1,0 +1,1 @@
+006b7dc0	100.0	900	5	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.9%: center temp built by placement new into line.back (Vec3& center = *new (&line.back) Vec3((back+head)*0.5f)) moves center.z slot 0x30 -> 0x3c
