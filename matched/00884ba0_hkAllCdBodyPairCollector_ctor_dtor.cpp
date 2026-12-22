@@ -1,190 +1,431 @@
-// STATUS: PARTIAL 4.3%
-// FUNCTION: 00884ba0
+// STATUS: PARTIAL 67.8%
+// NAME: sr::Phenomena::Update
+// DOES: [Combat] Ticks an area effect ten times a second: finds the objects inside its volume, applies the effect to each one, starts the target, link and source effects, and forgets objects that have left.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// NOTE: About 100 of 809 instructions differ, half of them only in a register or stack slot. Left: scratch register choice around the first
+// GetBoneId call, where the pair loop reloads its array pointer, and the first load of the contact walker.
+// NOTE: `int key = object->GetId();` with `Contact(object, scale)` gives the
+// original registers for this/zero/phantom and fewer wrong instructions, but a lower byte score (alignment).
+// NOTE: ResolveTo writes its out variable separately from the result it returns. That is a stand-in: the
+// original also keeps the target in a register and re-reads the stored copy at the loop bottom.
+#define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
+#define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 
-struct S884_Node {
-    S884_Node* next;
-    S884_Node* prev;
-    char pad08[8];
-    unsigned int handle;
-    int ticks;
-    unsigned char dirty;
+struct Vec3 {
+    float x, y, z;
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
+    Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
+    Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
 };
+const Vec3& ZeroVector();                               // 0x4a8ec0
 
-struct S884_Map {
-    void* vtbl;
-    S884_Node* head;
-    int count;
-    void* __thiscall Find(void* outIter, unsigned int* key);
-    void __thiscall Insert(unsigned int* key, void* val);
-};
+struct HandleEntry { void* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];                     // 0x11e8cf0
 
-struct S884_Sync {
-    char pad00[0x130];
-    void __thiscall WaitCountZero();
-    void __thiscall ReleaseCount();
-    void __thiscall ResetEventAndEnter();
-    void __thiscall ReleaseSignal();
-};
-
-extern S884_Sync* DAT_012790c4;
-extern unsigned int DAT_01277b08;
-extern unsigned int DAT_01277b0c;
-extern void* g_HandleTable_884[2];
-
-struct S884_Collector {
-    void* vtbl;
-    unsigned char flag;
-    char pad05[3];
-    void* buf;
-    int count;
-    int cap;
-    unsigned char inlineBuf[256];
-    S884_Collector() : flag(0), buf(inlineBuf), count(0), cap(0x80000010) {}
-    ~S884_Collector();
-};
-
-extern "C" {
-    int* __cdecl Check_MatchTypeAndDispatch(unsigned int h);
-    void* __cdecl sr_new(unsigned int sz);
+template<class T> __forceinline T* Resolve(const unsigned& h) {
+    volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
+    void* o = q->obj; unsigned t = q->tag;
+    volatile HandleEntry e;
+    e.obj = o;
+    unsigned hh = h;
+    e.tag = t;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return (T*)e.obj;
+    return 0;
 }
 
-struct S884_Pair {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13();
-    virtual void v14(void* collector);
+struct ResourceId {
+    union { struct { unsigned lo, hi; }; unsigned __int64 all; };
+    bool operator==(const ResourceId& o) const { return all == o.all; }
+};
+extern ResourceId g_nullId;                             // 0x1277b08
+
+struct Type { bool IsAncestorOf(Type*); };              // 0x488ca0
+extern Type* g_keyedType;                               // 0x1279f44
+extern Type* g_modelType;                               // 0x1959f38
+
+template<class T> __forceinline T* ResolveTo(T*& out, const unsigned& h) {
+    volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
+    void* o = q->obj; unsigned t = q->tag;
+    volatile HandleEntry e;
+    e.obj = o;
+    unsigned hh = h;
+    e.tag = t;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    T* r; if (a == b) { r = (T*)e.obj; *(T* volatile*)&out = r; } else { r = 0; *(T* volatile*)&out = 0; } return r;
+}
+struct String {
+    const char* data;
+    String(const String& s);                            // 0x42ec20
+    ~String();                                          // 0x40152d
+    bool IsBlankWs() const;                             // 0x466df0
+};
+bool Check_StartsWithS(const String& s);                // 0x7fa330
+
+struct SpawnKey {
+    unsigned v;
+    SpawnKey() : v(3) {}
+    SpawnKey(unsigned a) : v(a) {}
+    SpawnKey(const SpawnKey& o) : v(o.v) {}
 };
 
-struct S884_Self {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
-    virtual bool v50(int* target, int* param_2, float dt, unsigned char isFirst, void* outHandle);
+struct Transform { float m[9]; Vec3 pos; };
+struct Body { char pad[0x90]; Transform transform; const Transform& GetTransform() const { return transform; } };
+struct BodyRef { unsigned id; Body* Get(); };           // 0x4ce200
 
-    char pad04[0x18];
-    int m_handle;
-    char pad20[0x08];
-    unsigned char m_active;
-    char pad29[0x03];
-    S884_Map m_map;
-    char pad38[0x2c];
-    float m_off[3];
-    S884_Pair* m_pair;
-    char pad74[0x02];
-    unsigned short m_id;
-    char pad78;
-    unsigned char m_b79;
-    unsigned char m_b7a;
-    char pad7b;
-    float m_timer;
-    float m_cooldown;
-    float m_val84;
-    float m_val88;
-
-    void __thiscall Update(float param_1, int* param_2);
+struct Object {
+    V16(a) V16(b) V4(c0) virtual void c10(); virtual void c11();
+    virtual int GetBoneId(Object*, Object*, int, int, int, int, int, int);    // +0x98
+    virtual void c13();
+    V4(c2) V4(c3) V16(d) V16(e) V16(f) V4(g0) V4(g1)
+    virtual void g20(); virtual void g21();
+    virtual void* FindSlot(const String&);              // +0x1a8
+    virtual void* FindBone(const String&);              // +0x1ac
+    union { unsigned short id; int handle; };
+    unsigned short GetId() const { return id; }
+    Type* type;
+    char padc[0x60 - 0xc];
+    BodyRef body;
+    char pad64[0x80 - 0x64];
+    int color;
+    SpawnKey GetKey();                                  // 0x611c90
 };
 
-void __thiscall S884_Self::Update(float param_1, int* param_2) {
-    if (!m_b7a) return;
-    int* cfg = *(int**)(&m_handle);
-    if (!cfg) return;
+bool Entity_CloneFromTemplate(struct Template*, struct Entity*, int);    // 0x7fc340
 
-    m_active = 0;
-    float t = m_timer + param_1;
-    m_timer = t;
-    if ((double)t < 0.1) return;
+struct Event {
+    virtual void e0(); virtual void e1();
+    virtual void Post();                                // +0x08
+    virtual void e3(); virtual void e4(); virtual void e5();
+    virtual void SetId(int id);                         // +0x18
+    virtual void Attach(int, Object*, Object*, void*, void*, void*, void*, void*, int, int);  // +0x1c
+    virtual void e8();
+    virtual void SetOffset(const Vec3&);                // +0x24
+    virtual void e10();
+    virtual void SetScale(float);                       // +0x2c
+    char pad4[0x84 - 4];
+    int color;
+    char pad88[0x100 - 0x88];
+    Event(const ResourceId&, const SpawnKey&, int, int, const Transform*, int, int,
+          bool (__cdecl*)(struct Template*, struct Entity*, int));     // 0x7f9f50
+    static void* operator new(unsigned size);           // 0x71e280
+    static void operator delete(void*);
+};
 
-    float cd = m_cooldown;
-    m_timer = 0.0f;
-    bool ready = (cd <= 0.0f);
-    m_cooldown = ready ? 0.0f : (cd - t);
+struct Sync {
+    void ReadEnter();                                   // 0xbbb5b0
+    void ReadLeave();                                   // 0xbbb600
+    long WriteEnter();                                  // 0xbbb660
+    long WriteLeave();                                  // 0xbbb6a0
+};
+struct World { char pad[0x130]; Sync sync; };
+extern World* g_world;                                  // 0x12790c4
+struct ReadLock {
+    ReadLock() { g_world->sync.ReadEnter(); }
+    ~ReadLock() { g_world->sync.ReadLeave(); }
+};
+struct WriteLock {
+    WriteLock() { g_world->sync.WriteEnter(); }
+    ~WriteLock() { World* w = *(World* volatile*)&g_world; w->sync.WriteLeave(); }
+};
 
+struct hkCollidable;
+Object* Collidable_GetObject(const hkCollidable*);      // 0x611d40
+
+template<class T> struct hkArray {
+    T* data; int size; int cap;
+    T& operator[](int i) { return data[i]; }
+    int getSize() const { return size; }
+};
+struct hkRootCdBodyPair { const hkCollidable* a; unsigned keyA; const hkCollidable* b; unsigned keyB; };
+template<class T, int N> struct hkInplaceArray {
+    T* data; int size; int cap;
+    T storage[N];
+    hkInplaceArray() : data(storage), size(0), cap(0x80000000 | N) {}
+};
+struct hkCdBodyPairCollector {
+    bool earlyOut;
+    hkCdBodyPairCollector() {}
+    virtual ~hkCdBodyPairCollector() {}
+};
+struct hkAllCdBodyPairCollector : hkCdBodyPairCollector {
+    hkInplaceArray<hkRootCdBodyPair, 16> hits;
+    hkAllCdBodyPairCollector() { reset(); }
+    void reset() { hits.size = 0; earlyOut = false; }
+    virtual ~hkAllCdBodyPairCollector();                // 0x506440
+};
+struct Phantom {
+    V4(a) V4(b) V4(c) virtual void d0(); virtual void d1();
+    virtual void GetPenetrations(hkAllCdBodyPairCollector&);    // +0x38
+    char pad4[0x10 - 4];
+    int collidable;
+    const hkCollidable* GetCollidable() const { return (const hkCollidable*)&collidable; }
+    char pad14[0x90 - 0x14];
+    hkArray<const hkCollidable*> overlaps;
+};
+
+static inline unsigned short Key(unsigned short k) { return k; }
+struct Contact {
+    unsigned id;
+    int ticks;
+    bool inside;
+    float scale;
+    Contact(Object* object, float s);                   // 0x8834e0
+};
+inline Contact::Contact(Object* object, float s) {
+    id = 0;
+    if (object) id = object->handle; else id = 0;
+    ticks = 0;
+    inside = true;
+    scale = s;
+}
+struct ContactNode {
+    ContactNode *left, *parent, *right;
+    unsigned short key;
+    Contact value;
+    char color, isNil;
+};
+struct ContactMap {
+    struct iterator {
+        ContactNode* node;
+        iterator() {}
+        iterator(ContactNode* n) : node(n) {}
+        bool operator==(const iterator& o) const { return node == o.node; }
+        bool operator!=(const iterator& o) const { return node != o.node; }
+        void Next();                                    // 0x882e90
+    };
+    int compare;
+    ContactNode* head;
+    int size;
+    iterator find(const unsigned short& key);           // 0x883e50
+    iterator erase(iterator it);                        // 0x883ba0
+    iterator begin() { return iterator(head->left); }
+    iterator end() { return iterator(head); }
+    void Set(const unsigned short& key, const Contact& value);  // 0x884a20
+};
+struct ContactLookup {                                  // 0x884090
+    ContactMap* map;
+    ContactMap::iterator it, last;
+    ContactLookup(ContactMap& m, const unsigned short& key) : it(0), last(0) {
+        map = &m;
+        it = map->find(key);
+        last = map->end();
+    }
+    bool Found() const { return it != last; }
+    Contact& Value() { return it.node->value; }
+};
+struct ContactWalker {
+    ContactMap* map;
+    ContactMap::iterator it;
+    ContactWalker(ContactMap& m) { map = &m; it = map->begin(); }
+    bool AtEnd() const { return it == map->end(); }
+    Contact& Value() { return it.node->value; }
+    void Next() { it.Next(); }
+    void Erase() { it = map->erase(it); }
+};
+
+struct PhenomenaData {
+    char pad0[0x78];
+    ResourceId targetEffect;
+    ResourceId sourceEffect;
+    ResourceId linkEffect;
+    String linkSourceBone, linkTargetBone;
+    ResourceId returnEffect;
+    String returnSourceBone, returnTargetBone;
+    float interval;
+    char padac[0xb0 - 0xac];
+    int maxTicks;
+    char padb4;
+    bool scaleTarget, scaleSource;
+    char padb7;
+    bool useScale;
+};
+struct DataRef { unsigned id; PhenomenaData* Get(); };  // 0x8832b0
+
+struct Phenomena {
+    V16(a) V4(b)
+    virtual bool Apply(Object* target, Object* source, float dt, bool first, Contact* contact);    // +0x50
+    char pad4[0x1c - 4];
+    DataRef data;
+    char pad20[0x28 - 0x20];
+    bool active;
+    ContactMap contacts;
+    char pad38[0x64 - 0x38];
+    Vec3 pos;
+    Phantom* phantom;
+    unsigned short filter, id;
+    bool pad78, useBounds, enabled;
+    float elapsed, cooldown, intensity, scale;
+    unsigned short GetId() const { return id; }
+    float Scale() const { return scale; }
+    Object* Self() const;
+    void Update(float dt, Object* source);
+};
+
+// FUNCTION: 00884ba0
+void Phenomena::Update(float dt, Object* source)
+{
+    if (enabled) {
+    PhenomenaData* d = data.Get();
+    bool ready = false;
     bool triggered = false;
-    if (!m_pair) {
-        struct LocalArg { int a, b; unsigned char c; float d; } arg;
-        arg.a = 0; arg.b = 1; arg.c = 1; arg.d = m_val88;
-        if (v50(0, param_2, t, 0, &arg)) triggered = true;
+    active = false;
+    elapsed += dt;
+    if (elapsed >= 0.1) {
+    float step = elapsed;
+    elapsed = 0.0f;
+    if (cooldown <= 0.0f) {
+        ready = true;
+        cooldown = 0.0f;
     } else {
-        if (m_b79) {
-            DAT_012790c4->WaitCountZero();
-            int n = *(int*)((char*)m_pair + 0x94);
-            unsigned int* arr = *(unsigned int**)((char*)m_pair + 0x90);
-            for (int i = 0; i < n; ++i) {
-                int* obj = Check_MatchTypeAndDispatch(arr[i]);
-                if (obj) {
-                    unsigned int k = *(unsigned short*)(obj + 1);
-                    struct { S884_Map* m; S884_Node* n; S884_Node* end; } it;
-                    m_map.Find(&it, &k);
-                    if (it.n == m_map.head) {
-                        int val = 0;
-                        m_map.Insert(&k, &val);
-                    } else {
-                        it.n->dirty = 1;
-                    }
+        cooldown -= step;
+    }
+    Phantom* p = phantom;
+    if (p) {
+        if (useBounds) {
+            ReadLock lock;
+            for (int i = 0; i < p->overlaps.getSize(); ++i) {
+                const hkCollidable*& other = p->overlaps[i];
+                Object* object = Collidable_GetObject(other);
+                if (object) {
+                    unsigned key = object->id;
+                    ContactMap& map = contacts;
+                    ContactLookup found(map, Key(key));
+                    if (found.Found())
+                        found.Value().inside = true;
+                    else
+                        found.map->Set(Key(key), Contact(object, scale));
                 }
             }
-            DAT_012790c4->ReleaseCount();
         } else {
-            S884_Collector col;
-            DAT_012790c4->ResetEventAndEnter();
-            m_pair->v14(&col);
-            DAT_012790c4->ReleaseSignal();
-            DAT_012790c4->WaitCountZero();
-            unsigned char* p = (unsigned char*)col.buf;
-            char* selfPtr = (char*)m_pair + 0x10;
-            for (int i = 0; i < col.count; ++i) {
-                void* a = *(void**)(p + i * 16);
-                void* b = *(void**)(p + i * 16 + 8);
-                if (a != selfPtr || b != selfPtr) {
-                    int* obj = Check_MatchTypeAndDispatch((unsigned int)(a != selfPtr ? a : b));
-                    if (obj) {
-                        unsigned int k = *(unsigned short*)(obj + 1);
-                        struct { S884_Map* m; S884_Node* n; S884_Node* end; } it;
-                        m_map.Find(&it, &k);
-                        if (it.n == m_map.head) {
-                            int val = 0;
-                            m_map.Insert(&k, &val);
-                        } else {
-                            it.n->dirty = 1;
-                        }
+            hkAllCdBodyPairCollector collector;
+            const hkCollidable* self;
+            {
+                WriteLock lock;
+                self = phantom->GetCollidable();
+                p->GetPenetrations(collector);
+            }
+            ReadLock lock;
+            for (int i = 0; i < collector.hits.size; ++i) {
+                const hkCollidable* a = collector.hits.data[i].a;
+                const hkCollidable* b = collector.hits.data[i].b;
+                const hkCollidable* other = a == self ? b : a;
+                if (other != self) {
+                    Object* object = Collidable_GetObject(other);
+                    if (object) {
+                        ContactLookup found(contacts, object->GetId());
+                        if (found.Found())
+                            found.Value().inside = true;
+                        else
+                            found.map->Set(object->GetId(), Contact(object, Scale()));
                     }
                 }
             }
-            DAT_012790c4->ReleaseCount();
         }
-
-        S884_Node* cur = m_map.head->next;
-        while (cur != m_map.head) {
-            unsigned int idx = cur->handle & 0xffff;
-            int* target = (int*)g_HandleTable_884[idx * 2];
-            unsigned int chk = (unsigned int)g_HandleTable_884[idx * 2 + 1];
-            S884_Node* next = cur->next;
-            if (chk == cur->handle && target != 0) {
-                int maxTicks = cfg[0xb0 / 4];
-                if ((maxTicks <= 0 || cur->ticks <= maxTicks) &&
-                    v50(target, param_2, t, (cur->ticks == 0) ? 1 : 0, &cur->handle)) {
-                    m_active = 1;
-                    if (m_id != (unsigned short)target[1]) {
-                        triggered = true;
-                        if (ready) {
-                            if (cfg[0x78 / 4] != (int)DAT_01277b08 || cfg[0x7c / 4] != (int)DAT_01277b0c) sr_new(0x100);
-                            if (cfg[0x88 / 4] != (int)DAT_01277b08 || cfg[0x8c / 4] != (int)DAT_01277b0c) sr_new(0x100);
-                            if (cfg[0x98 / 4] != (int)DAT_01277b08 || cfg[0x9c / 4] != (int)DAT_01277b0c) sr_new(0x100);
+        ContactWalker walker(contacts);
+        while (!walker.AtEnd()) {
+            Contact& contact = walker.Value();
+            Object* held;
+            Object* target = ResolveTo(held, contact.id);
+            if (target && (d->maxTicks <= 0 || contact.ticks <= d->maxTicks) &&
+                Apply(target, source, step, contact.ticks == 0, &contact)) {
+                active = true;
+                if (GetId() == target->GetId()) continue;
+                triggered = true;
+                if (ready) {
+                    if (!(d->targetEffect == g_nullId)) {
+                        Vec3 offset(ZeroVector());
+                        const Transform& where = target->body.Get()->GetTransform();
+                        if (source) offset = where.pos - pos;
+                        Event* e = new Event(d->targetEffect, target->GetKey(), 3, 0, &where, 0, 0, Entity_CloneFromTemplate);
+                        e->SetId(target->GetBoneId(target, source, 0, 0, 0, 0, 1, 0));
+                        if (d->scaleTarget) e->SetScale(d->useScale ? contact.scale : intensity);
+                        e->color = target->color;
+                        e->SetOffset(offset);
+                        e->Post();
+                    }
+                    if (!(d->linkEffect == g_nullId)) {
+                        void* sourceSlot = 0;
+                        void* sourceBone = 0;
+                        void* targetSlot = 0;
+                        const String& from = d->linkSourceBone;
+                        if (!from.IsBlankWs() && source && source->type->IsAncestorOf(g_modelType)) {
+                            String name(from);
+                            if (Check_StartsWithS(name)) {
+                                if (void* slot = source->FindSlot(from)) sourceSlot = slot;
+                            } else {
+                                if (void* bone = source->FindBone(from)) sourceBone = bone;
+                            }
                         }
+                        const String& to = d->linkTargetBone;
+                        if (!to.IsBlankWs() && target->type->IsAncestorOf(g_modelType)) {
+                            String name(to);
+                            if (Check_StartsWithS(name)) {
+                                if (void* slot = target->FindSlot(to)) targetSlot = slot;
+                            }
+                        }
+                        Event* e = new Event(d->linkEffect, SpawnKey(0x3b), 3, 0, 0, 0, 0, Entity_CloneFromTemplate);
+                        e->Attach(0, target, source, sourceSlot, sourceBone, sourceSlot, sourceBone, targetSlot, 1, 0);
+                        e->color = target->color;
+                        e->Post();
+                    }
+                    if (!(d->returnEffect == g_nullId)) {
+                        void* sourceSlot = 0;
+                        void* targetSlot = 0;
+                        void* bone = 0;
+                        const String& from = d->returnSourceBone;
+                        if (!from.IsBlankWs() && source && source->type->IsAncestorOf(g_modelType)) {
+                            String name(from);
+                            if (Check_StartsWithS(name)) {
+                                if (void* slot = source->FindSlot(from)) sourceSlot = slot;
+                            } else {
+                                if (void* b = source->FindBone(from)) bone = b;
+                            }
+                        }
+                        const String& to = d->returnTargetBone;
+                        if (!to.IsBlankWs() && target->type->IsAncestorOf(g_modelType)) {
+                            String name(to);
+                            if (Check_StartsWithS(name)) {
+                                if (void* slot = target->FindSlot(to)) targetSlot = slot;
+                            }
+                        }
+                        Event* e = new Event(d->returnEffect, SpawnKey(0x3b), 3, 0, 0, 0, 0, Entity_CloneFromTemplate);
+                        e->Attach(0, source, target, targetSlot, bone, targetSlot, bone, sourceSlot, 1, 0);
+                        e->color = target->color;
+                        e->Post();
                     }
                 }
             }
-            cur->ticks++;
-            cur = next;
+            contact.ticks++;
+            if (held && (contact.ticks < d->maxTicks || contact.inside)) {
+                contact.inside = false;
+                walker.Next();
+            } else {
+                walker.Erase();
+            }
+        }
+    } else {
+        Contact contact(0, scale);
+        contact.ticks = 1;
+        if (Apply(0, source, step, false, &contact)) triggered = true;
+    }
+    if (ready && triggered) {
+        cooldown = d->interval;
+        SpawnKey key;
+        if (source->type->IsAncestorOf(g_keyedType)) key = source->GetKey();
+        if (!(d->sourceEffect == g_nullId)) {
+            const Transform& where = source->body.Get()->GetTransform();
+            Event* e = new Event(d->sourceEffect, key, 3, 0, &where, 0, 0, Entity_CloneFromTemplate);
+            e->SetId(source->GetBoneId(source, source, 0, 0, 0, 0, 1, 0));
+            if (d->scaleSource) e->SetScale(d->useScale ? scale : intensity);
+            e->color = source->color;
+            e->Post();
         }
     }
-
-    if (ready && triggered) {
-        m_cooldown = *(float*)((char*)cfg + 0xa8);
-        if (cfg[0x80 / 4] != (int)DAT_01277b08 || cfg[0x84 / 4] != (int)DAT_01277b0c) sr_new(0x100);
+    }
     }
 }

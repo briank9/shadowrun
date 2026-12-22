@@ -3468,3 +3468,11 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Locals share slots in the original, not in ours -> make ALL callees that take their address visible, the map lookup and its find too; noalias or a single body showed nothing.
 - A tail block merged into the wrong copy -> inline function returning bool plus `goto`. `cvtps2pd x1,x0` with x0 kept for a later store in a clamp -> clamp a local copy, then store it back.
 - OPEN: 007d6dd0, every instruction right, two pairs of stack slots swapped; cl seems to order slots by number of memory references (one extra read of `q2` and one of `t` would fix it).
+
+## LESSONS: BOX EDGES AND AREA EFFECT (Dec 22; 00bbdbc0 9.2 -> 100%, 00884ba0 4.3 -> 67.8%)
+- Check the parameter count first (00bbdbc0: 3, not 6). Repeated vector blocks that differ only in scheduling -> sample accessor forms at random; `operator[]` in every Vec3 helper was the key, plus an edge constructor that builds a temporary copied into `out[i]`.
+- `movzx` of a 16-bit id, then a dword store to a slot whose address is passed -> by-value `unsigned short` inline parameter, or a 16-bit id converted to a `const unsigned&` parameter. `this` and zero in swapped registers across the whole function -> a 32-bit local for a 16-bit id, `int key = object->GetId();` (00884ba0).
+- `comisd t,[0.1]; jb` -> nested `if (t >= 0.1) {...}`, not an early return. 64-bit id compared with the null id -> one `unsigned __int64` compare through a union.
+- hkAllCdBodyPairCollector constructor writes data, cap, size, earlyOut=0 in that order -> it calls `reset()`. Unwanted zero store before an iterator is assigned -> its default constructor does not initialise.
+- Long function whose byte score is hidden by shifts -> score each region separately across all saved variants to see which option fixes which block.
+- OPEN: 00884ba0 (it is sr::Phenomena::Update), about 100 of 809 instructions. Continue from regs_D65.cpp (65 wrong) or regs_natural.cpp in matched/scratch/hard_havok9/, not from the installed file; left: pair loop pointer reload, function pointer of the first GetBoneId call, contact walker start.
