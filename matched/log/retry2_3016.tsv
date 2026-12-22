@@ -1,0 +1,1 @@
+007cef10	100.0				MATCH: static global; by-value Count() getter; constructor reads the table itself

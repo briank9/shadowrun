@@ -1,4 +1,5 @@
-// STATUS: 96.9%
+// STATUS: MATCH
+// Loader::LoadLevel: loads the level resources (plain and localized), creates the scene, queues one job per object.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -30,7 +31,7 @@ template<class C> struct Text {
     long* Count() const { return reinterpret_cast<long*>(data) - 1; }
     Text(const C*);
     Text(const Text& other) : data(other.data) {
-        if (data) { long* r_ = (long*)(Count()); InterlockedIncrement(r_); }
+        if (data) { long* count = Count(); InterlockedIncrement(count); }
     }
     void Release() {
         if (data && InterlockedDecrement(Count()) == 0) Free(Count());
@@ -39,18 +40,25 @@ template<class C> struct Text {
     Text& operator=(const Text& other) {
         Release();
         data = other.data;
-        if (data) { long* r_ = (long*)(Count()); InterlockedIncrement(r_); }
+        if (data) { long* count = Count(); InterlockedIncrement(count); }
         return *this;
     }
     Text Token(int i, const C* sep) const;           // 0x469ab0
     void Append(const C* text);                      // 0x45cc40
     bool IsBlank() const;
+    const C* CStr() const { return data; }
 };
 typedef Text<char> String;
+struct Language { const wchar_t* name; int pad[4]; };
+extern unsigned char g_language;
+extern Language g_languages[];
+
 struct WString {
     wchar_t* data;
     void Assign(const wchar_t*);
-    WString(const wchar_t* p) { Assign(p); }
+    WString(unsigned char language) {   // name of a language, by index
+        Assign(g_languages[language].name);
+    }
     ~WString() {
         if (data && InterlockedDecrement((long*)data - 1) == 0)
             Free((long*)data - 1);
@@ -58,10 +66,6 @@ struct WString {
 };
 String Narrow(const WString&);                       // 0x469760
 String operator+(const String&, const String&);       // 0x46a2d0
-struct Language { const wchar_t* name; int pad[4]; };
-extern unsigned char g_language;
-extern Language g_languages[];
-
 struct Resource;
 struct ResourceManager {
     Resource* Load(const String&, int, int, int);      // 0x4840d0
@@ -98,6 +102,7 @@ struct LevelData {
     char pad4[0x48 - 4];
     Key* jobs;
     int count;
+    int Count() const { return count; }
     Key id;
 };
 struct Session {
@@ -109,7 +114,7 @@ struct Session {
     virtual void Finish();
 };
 extern Session* g_session;
-struct SceneInfo { char pad0[0x60]; Key* jobs; int count; };
+struct SceneInfo { char pad0[0x60]; Key* jobs; int count; int Count() const { return count; } };
 struct SceneRef { SceneInfo* Resolve(); };
 struct Scene { char pad0[0x1c]; SceneRef info; };
 Scene* CreateScene(const Key&, const Transform&, int, int, ErrorLog&, int, int, int);
@@ -135,7 +140,7 @@ struct Request {
 };
 Request MakeRequest(int, int (*)(Job*), Scene*, unsigned, void*);
 void Submit(const Key&, const Request&);
-extern int g_pending;
+static int g_pending;                                     // 0x1957b90, file-local (shared with 007cebb0): its store must not reload the counts
 void NetLock();
 void NetUnlock();
 extern int g_netState;
@@ -203,12 +208,12 @@ void Loader::LoadLevel(const String& spec, const String& selection) {
     third = spec.Token(2, ":");
     primary = g_resources->Load(first, 1, 5, 1);
     String localized = second;
-    localized.Append((String("_") + Narrow(WString(g_languages[g_language].name))).data);
+    localized.Append((String("_") + Narrow(WString(g_language))).CStr());
     secondary = g_resources->Load(localized, 1, 6, 0);
     if (!third.IsBlank()) {
         extra = g_resources->Load(third, 1, 7, 1);
         String additional = third;
-        additional.Append((String("_") + Narrow(WString(g_languages[g_language].name))).data);
+        additional.Append((String("_") + Narrow(WString(g_language))).CStr());
         localizedExtra = g_resources->Load(additional, 1, 8, 0);
     }
     Dispatcher* const dispatch = g_system->dispatcher;
@@ -239,9 +244,7 @@ void Loader::LoadLevel(const String& spec, const String& selection) {
     UpdatePosition();
     SceneInfo* data = scene->info.Resolve();
     LevelData* current = session->GetLevel();
-    int n = data->count;
-    int c = current->count;
-    g_pending = c + n;
+    g_pending = current->Count() + data->Count();
     unsigned char total = (unsigned char)g_pending;
     for (int i = 0; i < data->count; ++i) {
         unsigned tag = PackJobTag(0, i, total);
@@ -249,7 +252,7 @@ void Loader::LoadLevel(const String& spec, const String& selection) {
         Submit(data->jobs[i], request);
     }
     for (int i = 0; i < current->count; ++i) {
-        unsigned tag = PackJobTag(1, i + data->count, total);
+        unsigned tag = PackJobTag(1, i + data->Count(), total);
         Request request = MakeRequest(-1, Job_LoadLevelObjects, scene, tag, 0);
         Submit(current->jobs[i], request);
     }

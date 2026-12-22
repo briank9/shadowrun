@@ -2950,3 +2950,8 @@ More on visible bodies and symbol counts, from 00968600 (68.0 -> 93.4%, uses the
 - `lea ebp,[eax+40]; add eax,38; mov [slot],eax` before a later call, ours keeps `mov ebp,eax` and adds offsets later -> bind both member addresses to `const T* __restrict` locals (byte-proven, maybe not the original wording; no effect inside a `__forceinline` helper).
 - `push const; lea ecx,[base+idx*4+off]` for a method on an array element's member -> `begin[i].member.Fn(x)`, no named reference.
 - 4-byte slots stored just before a call and passed by address -> by-value getter temporaries bound to `const float&` parameters.
+
+## LESSONS: STATIC GLOBALS AND REGISTER ROTATION (Dec 22; 007cef10 96.9 -> 100%, level loader)
+- `add ecx,eax; test eax,eax; mov [global],ecx; jle`, ours stores first and then does `cmp [obj+N],0` -> the global is `static` in that .cpp (cl then knows the store cannot change the object). Other functions using it probably come from the same .cpp.
+- `mov eax,[obj+N]; mov cl,bl; add cl,al`, ours `mov al,[obj+N]; add al,bl` -> by-value getter `obj->Count()` or a named int.
+- eax/ecx/edx shifted by one across a run of calls, right again afterwards -> see which pushed loads reuse eax (value from an inline getter or an inlined constructor's parameter) and which take the next register (field read directly in the call's argument, e.g. inside the constructor body). Two loads of the wrong kind must be fixed TOGETHER: each fix alone looks useless or worse.
