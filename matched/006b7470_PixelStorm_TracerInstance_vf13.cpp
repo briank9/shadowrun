@@ -1,4 +1,6 @@
-// STATUS: 45.0% Handle lookups use different stack slots. Tracer geometry and fallback normalization have different SSE2 scheduling.
+// STATUS: MATCH
+// DOES: [Effects] Draws a tracer (the streak of a shot) as a flat strip along its path that always faces the camera.
+// NAME: PixelStorm::TracerInstance::vf13
 #include <math.h>
 #pragma intrinsic(sqrt)
 extern const float g_zero;
@@ -14,18 +16,20 @@ struct Vec3 {
     float x, y, z;
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
-    Vec3 operator+(const Vec3& v) const { return Vec3(x+v.x, y+v.y, z+v.z); }
-    Vec3 operator-(const Vec3& v) const { return Vec3(x-v.x, y-v.y, z-v.z); }
-    Vec3 operator*(float n) const { return Vec3(x*n, y*n, z*n); }
-    Vec3 Cross(const Vec3& v) const {
-        return Vec3(y*v.z - z*v.y, z*v.x - x*v.z, x*v.y - y*v.x);
-    }
-    float LenSq() const { return x*x + y*y + z*z; }
-    void Normalize() {
-        float inv = 1.0f / sqrtf(LenSq());
-        x *= inv; y *= inv; z *= inv;
-    }
+    __forceinline Vec3 operator+(const Vec3& v) const { Vec3 r(*this); r += v; return r; }
+    __forceinline Vec3 operator-(const Vec3& v) const { Vec3 r(*this); r -= v; return r; }
+    __forceinline Vec3 operator*(float n) const { Vec3 r; r.x = x * n; r.y = y * n; r.z = z * n; return r; }
+    __forceinline Vec3& operator+=(const Vec3& v) { x += v.x; y += v.y; z += v.z; return *this; }
+    __forceinline Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
+    __forceinline Vec3& operator*=(float n) { x *= n; y *= n; z *= n; return *this; }
+    __forceinline Vec3 Cross(const Vec3& v) const { return Vec3(y*v.z - z*v.y, z*v.x - x*v.z, x*v.y - y*v.x); }
+    __forceinline void SetCross(const Vec3& a, const Vec3& b) { x = a.y*b.z - a.z*b.y; y = a.z*b.x - a.x*b.z; z = a.x*b.y - a.y*b.x; }
+    __forceinline float LenSq() const { return x*x + y*y + z*z; }
+    __forceinline float Length() const { return sqrtf(LenSq()); }
+    __forceinline void Normalize() { *this *= 1.0f / Length(); }
+    __forceinline void PointOnRay(const Vec3& p, const Vec3& d, float t) { x = d.x * t + p.x; y = d.y * t + p.y; z = d.z * t + p.z; }
 };
 inline const Vec3& Up() {
     static Vec3 up(0.0f, 1.0f, 0.0f);
@@ -147,35 +151,32 @@ void TracerInstance::vf13(Context* ctx, Table* table, unsigned pass)
     if (definition->enabled->Eval(state) <= 0.0f)
         length = fallback;
     float current = distance;
-    __declspec(align(16)) const Vec3 dir(direction.x, direction.y, direction.z);
     float tail = current - length > 0.0f ? current - length : 0.0f;
+    __declspec(align(16)) const Vec3 dir(direction.x, direction.y, direction.z);
+    const Vec3 start = origin;
     Vec3 head, end;
-    head.x = dir.x * current + origin.x;
-    head.y = dir.y * current + origin.y;
-    head.z = dir.z * current + origin.z;
-    end.x = dir.x * tail + origin.x;
-    end.y = dir.y * tail + origin.y;
-    end.z = dir.z * tail + origin.z;
-
-    Vec3 view = head - ctx->eye;
+    head.PointOnRay(start, dir, current);
+    end.PointOnRay(start, dir, tail);
+    const Vec3 eye = ctx->eye;
+    Vec3 view = head - eye;
     view.Normalize();
     Vec3 side = dir.Cross(view);
     float sq = side.LenSq();
     if (NearlyZero(sq)) {
         const Vec3& up = Up();
-        side.x = dir.y * up.z - dir.z * up.y;
-        side.z = dir.x * up.y - dir.y * up.x;
-        side.y = dir.z * up.x - dir.x * up.z;
+        side.SetCross(dir, up);
         sq = side.LenSq();
         if (NearlyZero(sq))
             side = Vec3(1.0f, 0.0f, 0.0f);
         else
-            side = side * (1.0f / sqrtf(sq));
+            side.Normalize();
     } else {
-        side = side * (1.0f / sqrtf(sq));
+        const float inv = 1.0f / sqrtf(sq);
+        side.x *= inv;
+        side.y *= inv;
+        side.z *= inv;
     }
-
-    side = side * halfWidth;
+    side *= halfWidth;
     v[0].pos = head - side;
     v[1].pos = head + side;
     v[2].pos = end + side;

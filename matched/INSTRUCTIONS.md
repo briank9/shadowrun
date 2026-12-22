@@ -3422,3 +3422,11 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Only x87 operand or term order left -> for DIAGNOSIS add 0 to 16 dummy vectors; a count with 0 wrong rows means the logic is right and an inlined helper or local is missing.
 - A few bytes of size difference can drop check.py from 99% to 25%: compare instruction rows as well.
 - OPEN: 00afcd60, 18 of 1190 instructions (four swapped `fld [esi+60]; fmul`, one `len.x` sum); next idea: a matched Havok function with the same edge code, or a real helper that declares an hkVector4.
+
+## LESSONS: TRACER AND FOOT PLACEMENT (Dec 22; 006b7470 45.0 -> 100%, 00bd4340 25.7 -> 71.1%)
+- Everything after two computed points is wrong although their math is right -> fill them with an out-parameter member, `p.PointOnRay(start, dir, t)`, not inline components or operators (006b7470, 95.5 -> 100%).
+- One origin component in the wrong xmm register, reloaded differently -> copy the member vector first, `const Vec3 start = origin;`. `length` in xmm5 instead of xmm1 before a clamp -> compute the clamp before copying the direction. Two normalizes in different branches -> choose the form of each separately (006b7470).
+- Inlined helper temporaries share slots with function-level vectors in the original, not in ours -> declare those vectors in an inner block that starts after the helper call (00bd4340).
+- `jne L; mov r,[arg]; jmp X+n`, with the same load before a later `jne` -> the shared code is written in both branches and cl merged the tails.
+- Quaternion rotation in SSE2 Havok code -> take the helpers from the matched 00b3c240 (looped `addMul4` there, unrolled `addMul` elsewhere). UNTRIED: 00bd4f80 (28.5%) still has the old helper.
+- OPEN: 00bd4340, 35 of its instructions wrong with offsets masked; duplicate the miss code in both branches and find what keeps `surface.w` in memory (matched/scratch/hard_ik/notes.md).

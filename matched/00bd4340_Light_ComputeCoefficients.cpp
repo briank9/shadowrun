@@ -1,54 +1,48 @@
-// STATUS: 25.7% foot placement IK, length 3125 matches, quaternion and height SSE schedules and stack slots differ
+// STATUS: 71.1% foot placement IK. SP1, not RTM. Left: offset copy in the miss branch, where that branch is entered, slot order.
 // Foot placement IK. Query the ankle and toe, blend contact height and clamp the goal.
+// DOES: [Animation] Places a character foot on the ground: casts a ray at ankle and toe, blends the contact height and stores the target position and slope.
+typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
-    float x, y, z, w;
-    void setTransformedPos(const struct hkQsTransform&, const hkVector4&); // 00b3c240
-    __forceinline void setAddMul(const hkVector4& a, float r, const hkVector4& b) {
-        x = a.x + r*b.x; y = a.y + r*b.y; z = a.z + r*b.z; w = a.w + r*b.w;
+    hkReal v[4];
+    hkReal& operator()(int i) { return v[i]; }
+    const hkReal& operator()(int i) const { return v[i]; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
+    __forceinline void operator=(const hkVector4& o) { v[0] = o.v[0]; v[1] = o.v[1]; v[2] = o.v[2]; v[3] = o.v[3]; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) + b(0); v[1] = a(1) + b(1); v[2] = a(2) + b(2); v[3] = a(3) + b(3); }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { v[0] = a.v[0] - b.v[0]; v[1] = a.v[1] - b.v[1]; v[2] = a.v[2] - b.v[2]; v[3] = a.v[3] - b.v[3]; }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) * b(0); v[1] = a(1) * b(1); v[2] = a(2) * b(2); v[3] = a(3) * b(3); }
+    __forceinline void addMul4(hkReal r, const hkVector4& a) { for (int i = 0; i < 4; i++) v[i] += r * a(i); }
+    __forceinline void addMul(hkReal r, const hkVector4& a) { v[0] += r * a.v[0]; v[1] += r * a.v[1]; v[2] += r * a.v[2]; v[3] += r * a.v[3]; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
+    __forceinline hkReal dot(const hkVector4& a) const { return v[0] * a.v[0] + v[1] * a.v[1] + v[2] * a.v[2]; }
+    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+        const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1); const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2); const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
+        v[0] = nx; v[1] = ny; v[2] = nz; v[3] = 0.0f;
     }
-    __forceinline void setSub(const hkVector4& a, const hkVector4& b) {
-        x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w;
-    }
-    __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
-    __forceinline float dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
-        w = 0.0f;
-    }
-    __forceinline void setAdd(const hkVector4& a, const hkVector4& b) {
-        x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w;
-    }
-    __forceinline void addMul4(float r, const hkVector4& a) {
-        x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w;
-    }
-    __forceinline void setRotatedDir(const hkVector4& q, const hkVector4& d);
+    __forceinline void setRotatedDir(const struct hkQuaternion& q, const hkVector4& d);
+    void setTransformedPos(const struct hkQsTransform& t, const hkVector4& p); // 00b3c240
+};
+struct hkQuaternion { hkVector4 m_vec; const hkVector4& getImag() const { return m_vec; } };
+struct hkQsTransform {
+    hkVector4 translation; hkQuaternion rotation; hkVector4 scale;
+    void setInverse(const hkQsTransform&); // 00b3e9b0
 };
 extern const hkVector4 hkQuadRealMinusHalf;
-__forceinline void hkVector4::setRotatedDir(const hkVector4& q, const hkVector4& d)
+__forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVector4& direction)
 {
-    float r = q.w;
-    hkVector4 half = hkQuadRealMinusHalf;
-    half.x += r * r;
-    half.y += r * r;
-    half.z += r * r;
-    half.w += r * r;
-    hkVector4 result;
-    result.x = d.x * half.x;
-    result.y = d.y * half.y;
-    result.z = d.z * half.z;
-    result.w = d.w * half.w;
-    result.addMul4(q.dot3(d), q);
-    hkVector4 cross;
-    cross.setCross(q, d);
-    result.addMul4(q.w, cross);
-    setAdd(result, result);
+    hkVector4 minusHalf = hkQuadRealMinusHalf;
+    const hkReal qreal = quat.m_vec(3);
+    hkVector4 q2minus1;
+    for (int i = 0; i < 4; i++) q2minus1(i) = qreal * qreal + minusHalf(i);
+    hkVector4 ret;
+    ret.setMul4(q2minus1, direction);
+    const hkReal imagDotDir = quat.getImag().dot3(direction);
+    ret.addMul4(imagDotDir, quat.getImag());
+    hkVector4 imagCrossDir;
+    imagCrossDir.setCross(quat.getImag(), direction);
+    ret.addMul4(qreal, imagCrossDir);
+    setAdd4(ret, ret);
 }
-struct hkQsTransform {
-    hkVector4 translation,rotation,scale;
-    void setInverse(const hkQsTransform&);                 // 00b3e9b0
-};
 struct hkBool {
     char value;
     hkBool() {}
@@ -86,7 +80,7 @@ struct FootSolver {
     float weight,previousHeight;
     hkVector4 previousNormal;
     float offset;
-    bool enabled;
+    hkBool enabled;
     hkQsTransform inverse;
     hkVector4 normal;
     float height,smoothedHeight;
@@ -98,79 +92,79 @@ struct FootSolver {
 // FUNCTION: 00bd4340
 void FootSolver::Light_ComputeCoefficients(const Input& input, Output& out, hkaPose* pose)
 {
-    normal.x = 0.0f;
-    normal.y = 1.0f;
-    normal.z = 0.0f;
-    normal.w = 0.0f;
+    normal.set(0.0f, 1.0f, 0.0f, 0.0f);
     inverse.setInverse(input.world);
     hkVector4 up;
     up.setRotatedDir(inverse.rotation,upWS);
     out.hit = true;
-    const float originalHeight = input.original.translation.dot3(upMS);
+    const hkReal originalHeight = input.original.translation.dot(upMS);
     pose->bone(ankle);
     hkQsTransform foot;
     foot = pose->bone(ankle);
+    hkVector4 contact;
     hkVector4 source;
     source = foot.translation;
     hkVector4 sourceWS;
     sourceWS.setTransformedPos(input.world,source);
 
+    {
+    hkVector4 surface;
+    hkVector4 target;
     hkBool active = bool(input.enabled);
-    struct Contact { hkVector4 surface,contact,target; } data;
-    hkVector4& surface = data.surface;
-    hkVector4& contact = data.contact;
-    hkVector4& target = data.target;
-    float actual, smooth;
+    hkReal actual, smooth;
     if (active) {
         hkVector4 toeMS, toeWS;
         toeMS.setTransformedPos(foot,toe);
         toeWS.setTransformedPos(input.world,toeMS);
-        hkBool hit = cast(input.raycast,sourceWS,toeWS,contact,surface);
-        if (!hit) active = false;
+        if (!cast(input.raycast,sourceWS,toeWS,contact,surface)) active = false;
     }
     if (!active) {
         out.hit = false;
         surface = previousNormal;
-        target.setAddMul(source,offset,up);
-        actual = sourceWS.dot3(upWS) + offset - originalHeight;
+        const hkReal shift = offset;
+        target = source;
+        target.addMul4(offset,up);
+        actual = upWS.dot(sourceWS);
+        actual += shift;
+        actual -= originalHeight;
         smooth = actual;
         out.error = 0.0f;
     } else {
         out.hit = true;
-        actual = contact.dot3(upWS);
-        out.error = actual - (input.world.translation.dot3(upWS) + ground);
-        surface.w = 0.0f;
-        contact.addMul4(-actual,upWS);
+        actual = upWS.dot(contact);
+        out.error = actual - (input.world.translation.dot(upWS) + ground);
+        surface(3) = 0.0f;
+        contact.addMul(-actual,upWS);
 
-        float gain = 1.0f - (originalHeight - footPlanted) / (footRaised - footPlanted);
+        hkReal gain = 1.0f - (originalHeight - footPlanted) / (footRaised - footPlanted);
         if (gain < input.raised) gain = input.raised;
         if (gain > input.planted) gain = input.planted;
         if (weight == 0.0f) {
             smooth = actual;
         } else {
-            float speed = previousHeight > actual ? input.descending : input.ascending;
+            hkReal speed = actual < previousHeight ? input.descending : input.ascending;
             speed *= gain;
             smooth = previousHeight + speed * (actual - previousHeight);
         }
-        contact.addMul4(smooth,upWS);
+        contact.addMul(smooth,upWS);
         target.setTransformedPos(inverse,contact);
-        const float upper = maxHeight;
-        target.addMul4(originalHeight - ground,up);
-        float h = target.dot3(upMS);
+        const hkReal upper = maxHeight;
+        target.addMul(originalHeight - ground,up);
+        hkReal h = target.dot(upMS);
         if (h > upper) {
-            float d = upper - h;
-            target.addMul4(d,upMS);
+            hkReal d = upper - h;
+            target.addMul(d,upMS);
             out.error = d;
         } else if (h < minHeight) {
-            float d = minHeight - h;
+            hkReal d = minHeight - h;
             target.addMul4(d,upMS);
             out.error = d;
         } else {
             out.error = 0.0f;
         }
         hkVector4 delta;
-        delta.setSub(target,source);
-        offset = delta.dot3(upMS);
+        delta.setSub4(target,source);
+        offset = delta.dot(upMS);
     }
     enabled = active;
     previousNormal = normal;
@@ -179,4 +173,5 @@ void FootSolver::Light_ComputeCoefficients(const Input& input, Output& out, hkaP
     height = actual;
     smoothedHeight = smooth;
     goal = target;
+    }
 }
