@@ -26401,7 +26401,7 @@ matched/006b71c0_Handle_LookupObject.cpp	22dd0942dcf6	006b71c0	Handle_LookupObje
 matched/006b7210_PixelStorm_TracerInstance_ctor_dtor.cpp	e1e0f8e6fbb2	006b7210	PixelStorm::TracerInstance::ctor_dtor	100.0	270
 matched/006b7320_PixelStorm_TracerInstance_vf1A.cpp	a6ec844c807c	006b7320	PixelStorm::TracerInstance::vf1A	100.0	97
 matched/006b7390_PixelStorm_TracerInstance_vf12.cpp	096e9d4d58ef	006b7390	PixelStorm::TracerInstance::vf12	100.0	209
-matched/006b7470_PixelStorm_TracerInstance_vf13.cpp	6f0d1fa833a4	006b7470	PixelStorm::TracerInstance::vf13	45.0	2376
+matched/006b7470_PixelStorm_TracerInstance_vf13.cpp	2d5a93253678	006b7470	PixelStorm::TracerInstance::vf13	100.0	2376
 matched/006b7dc0_PixelStorm_TracerInstance_vf1C.cpp	5abfb5b39da1	006b7dc0	PixelStorm::TracerInstance::vf1C	100.0	1514
 matched/006b83b0_Obj_CreateTagged.cpp	91b6d4eaf230	006b83b0	Tracer_CreateInstance	100.0	40
 matched/006b83e0_std_bad_alloc_ctor_dtor.cpp	2d0c171bfae7	006b83e0	std::bad_alloc::ctor_dtor	100.0	253
@@ -28485,7 +28485,7 @@ matched/00712d50_Audio_PlayUiSoundForMessage.cpp	5401fb14e50e	00712d50	Audio_Pla
 matched/00712e20_Map_EventCodeToSoundId.cpp	edbd3c78ef66	00712e20	Map_EventCodeToSoundId	100.0	348
 matched/00712f80_Format_LookSensitivityEntries.cpp	d18287916c5a	00712f80	Format_LookSensitivityEntries	100.0	449
 matched/00713150_Loader_ProcessPackageList.cpp	ef1b9cad243a	00713150	Loader_ProcessPackageList	99.3	868
-matched/007134c0_Stats_ResetAndRebuild.cpp	2572090cead5	007134c0	Stats_ResetAndRebuild	91.2	1279
+matched/007134c0_Stats_ResetAndRebuild.cpp	2a0ab0b03037	007134c0	Stats_ResetAndRebuild	100.0	1279
 matched/007139c0_UI_BuildNameEntries.cpp	aca1840e0866	007139c0	UI_BuildNameEntries	100.0	522
 matched/00713bd0_State_TransitionCheck.cpp	72bd7c39164b	00713bd0	State_TransitionCheck	100.0	266
 matched/00713ce0_FUN_00713ce0.cpp	1e73a26d0169	00713ce0	FUN_00713ce0	100.0	34
@@ -28916,7 +28916,7 @@ matched/00726f10_sr_ObjectManager_vf03.cpp	17f7c0d0934b	00726f10	sr::ObjectManag
 matched/00726fc0_sr_ObjectManager_vf01.cpp	d6e9fc480d3e	00726fc0	sr::ObjectManager::vf01	100.0	304
 matched/007270f0_Adept_PlayerIdentifier_ctor_dtor.cpp	25ed871efd15	007270f0	Adept::PlayerIdentifier::ctor_dtor	100.0	1187
 matched/007275a0_FUN_007275a0.cpp	3016f50a3972	007275a0	FUN_007275a0	100.0	15
-matched/007275b0_std_bad_alloc_ctor_dtor.cpp	99c71d0dfcc0	007275b0	std::bad_alloc::ctor_dtor	90.9	632
+matched/007275b0_std_bad_alloc_ctor_dtor.cpp	f41fe2d20f65	007275b0	std::bad_alloc::ctor_dtor	100.0	632
 matched/00727830_FUN_00727830.cpp	ba4f2a8fdb2c	00727830	FUN_00727830	100.0	13
 matched/00727840_Net_IsSessionActive.cpp	f90e52f04a28	00727840	Net_IsSessionActive	100.0	36
 matched/00727870_FUN_00727870.cpp	1e6152eae26c	00727870	FUN_00727870	100.0	3
@@ -42605,7 +42605,7 @@ matched/008cc0f0_hkCdPointCollector_ctor_dtor.cpp	b1aa0a2e6a08	008cc0f0	hkCdPoin
 matched/008cc440_FUN_008cc440.cpp	b6a1c41da961	008cc440	FUN_008cc440	100.0	50
 matched/008cc480_FUN_008cc480.cpp	3d2aa2883306	008cc480	FUN_008cc480	100.0	40
 matched/008cc4b0_sr_BipedGlue_vf00.cpp	b2d5cc824664	008cc4b0	sr::BipedGlue::vf00	100.0	33
-matched/008cc4e0_sr_BipedGlue_vf36.cpp	ebeafcaf5237	008cc4e0	sr::BipedGlue::vf36	92.6	1804
+matched/008cc4e0_sr_BipedGlue_vf36.cpp	c35f3bceb412	008cc4e0	sr::BipedGlue::vf36	93.4	1804
 matched/008ccbf0_std_bad_alloc_ctor_dtor.cpp	7f3d0fc057d0	008ccbf0	std::bad_alloc::ctor_dtor	100.0	329
 matched/008ccd40_Cleanup_DeleteGlobalObj_1959e98.cpp	836f5d1469d8	008ccd40	Cleanup_DeleteGlobalObj_1959e98	100.0	29
 matched/008ccd60_FUN_008ccd60.cpp	aa73a772c105	008ccd60	FUN_008ccd60	100.0	1
@@ -56770,7 +56770,7 @@ matched/00ae5d90_Havok_ReadVec4Mode.cpp	9944fab5ec98	00ae5d90	Havok::Havok_ReadV
 matched/00ae6150_Havok_Anim_SampleTransforms.cpp	e1538c0ac20a	00ae6150	Havok::Anim_SampleTransforms	100.0	2205
 matched/00ae69f0_Points_CopyAndProcessTemp.cpp	f1667369b0a1	00ae69f0	Points_CopyAndProcessTemp	100.0	179
 matched/00ae6ab0_Phys_ConvertAndSubmit.cpp	a1e59ae6017c	00ae6ab0	Havok::Phys_ConvertAndSubmit	100.0	299
-matched/00ae6be0_FUN_00ae6be0.cpp	16debf908c34	00ae6be0	Havok::FUN_00ae6be0	6.5	3649
+matched/00ae6be0_FUN_00ae6be0.cpp	63946777ff32	00ae6be0	Havok::FUN_00ae6be0	100.0	3649
 matched/00ae7a30_Havok_CreateConvexHull.cpp	d931a114fb45	00ae7a30	Havok_CreateConvexHull	100.0	406
 matched/00ae7bd0_Job_RunAndFreeTls.cpp	17555769aad4	00ae7bd0	Job_RunAndFreeTls	100.0	122
 matched/00ae7c50_Class_ResetCounters.cpp	75c214bdb8f4	00ae7c50	Class_ResetCounters	100.0	150
@@ -57015,7 +57015,7 @@ matched/00afcb50_Havok_FUN_00afcb50.cpp	b105a73078d6	00afcb50	Havok_FUN_00afcb50
 matched/00afcb60_Encode_SignPairBytes.cpp	f448f2d8a5cb	00afcb60	Encode_SignPairBytes	100.0	310
 matched/00afcca0_Havok_FUN_00afcca0.cpp	d05e6fb28f31	00afcca0	Havok_FUN_00afcca0	100.0	108
 matched/00afcd10_Havok_FUN_00afcd10.cpp	a13a26392d0f	00afcd10	Havok_FUN_00afcd10	100.0	66
-matched/00afcd60_Physics_TestObbSeparation.cpp	62c8cfaa0fb5	00afcd60	Havok::Physics_TestObbSeparation	4.3	4151
+matched/00afcd60_Physics_TestObbSeparation.cpp	9a03d11ec03d	00afcd60	Havok::Physics_TestObbSeparation	99.4	4151
 matched/00afdda0_Constraint_SolveVelocity.cpp	0b30c4db3025	00afdda0	Havok::Constraint_SolveVelocity	99.7	1173
 matched/00afe240_Contact_ProcessPairCheck.cpp	d7e75a529be8	00afe240	Contact_ProcessPairCheck	15.4	1264
 matched/00afe730_Encode_SignMaskPair.cpp	4218cb1a93a9	00afe730	Havok::Encode_SignMaskPair	100.0	495
@@ -63655,7 +63655,7 @@ matched/00bd3b10_Physics_SweepHitTest.cpp	cf88265121d1	00bd3b10	Physics_SweepHit
 matched/00bd4280_hkFootPlacementIkSolver_ctor.cpp	ec1b35384ded	00bd4280	Havok::hkFootPlacementIkSolver::ctor_dtor	16.2	99
 matched/00bd42f0_Havok_FUN_00bd42f0.cpp	0b272a5c1f8c	00bd42f0	Havok_FUN_00bd42f0	100.0	7
 matched/00bd4300_Havok_hkFootPlacementIkSolver_vf00.cpp	361db479d5a2	00bd4300	Havok::hkFootPlacementIkSolver::vf00	100.0	49
-matched/00bd4340_Light_ComputeCoefficients.cpp	364bb371c531	00bd4340	Light_ComputeCoefficients	25.7	3125
+matched/00bd4340_Light_ComputeCoefficients.cpp	a7e65250e2d8	00bd4340	Light_ComputeCoefficients	71.1	3125
 matched/00bd4f80_Fx_UpdateFadeState.cpp	2affb4385c93	00bd4f80	Fx_UpdateFadeState	28.5	2850
 matched/00bd5ab0_FUN_00bd5ab0.cpp	9d3f39469df5	00bd5ab0	FUN_00bd5ab0	100.0	1
 matched/00bd5ac0_FUN_00bd5ac0.cpp	2a92417f312b	00bd5ac0	FUN_00bd5ac0	100.0	1
