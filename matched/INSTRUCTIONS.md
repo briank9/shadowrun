@@ -17,7 +17,7 @@ When you know what a function does in the game, write it down in the source file
     // SEEN: 2026-12-23 marker appears when a bot hits the player    (only if it was watched in the running game)
 
 One line, plain words, what it means for the game and not how the code works. Only what the code, strings, callers or class
-names support: leave the line out rather than guess. Areas in use: AI, Animation, Combat, Data, Effects, HUD, Lights, Math,
+names support: leave the line out rather than guess. Not needed for tiny helpers, compiler-made copies and library code. Areas in use: AI, Animation, Combat, Data, Effects, HUD, Lights, Math,
 Network, Objects, Physics, Rendering, Spawning. `python3 tools/match/funcdocs.py` builds docs/FUNCTIONS.md from these lines (the maintainer runs it).
 
 ## Tools (always run them exactly like this)

@@ -202,7 +202,7 @@ Repeat until `MATCH` or the compile budget runs out (BULK RULES / PILOT RULES in
 `// STATUS: MATCH` (or `// STATUS: 87.5% <what differs>`) at the top, and append the log line to
 `matched/log/<batch>.tsv`. Partial results are welcome; they are a head start for the next attempt.
 
-If you found out what the function does in the game, add one `// DOES: [Area] plain sentence` line below the status line
+**Say what it does.** When you know what a function does in the game, add one `// DOES: [Area] plain sentence` line below the status line
 (format in INSTRUCTIONS.md, "Say what the function does"). They are collected in [docs/FUNCTIONS.md](docs/FUNCTIONS.md).
 
 **Parallel agents**: the orchestrating agent spawns one sub-agent per claimed batch (Haiku for `small3_*`, Opus for
@@ -217,6 +217,10 @@ Do not run git. Work in <REPO>. Your batch name is <BATCH> (log file matched/log
 Your functions: `grep '^<BATCH>	' matched/batches/<QUEUE>.tsv` (QUEUE = big, small3, near, near2, far or unlisted; the separator is a tab).
 Example matches: matched/00410ae0_List_ClearNodes.cpp, matched/005066b0_Vector_InsertCount12Byte.cpp,
 matched/0070fe40_sr_srApplication_vf23.cpp.
+Document each function: once you know what it does in the game, add one line below the STATUS / FLAGS lines, MATCH or not:
+`// DOES: [HUD] Draws fading direction markers for the last four hits.` (area, then its purpose in plain words, not how the
+code works; format in INSTRUCTIONS.md, "Say what the function does"). Never guess: leave it out when the code, strings,
+callers or class do not show it, and skip tiny helpers, compiler-made copies and library code.
 Final reply: only your log lines plus at most 8 short lines of compiler lessons.
 ```
 
@@ -257,6 +261,7 @@ Only batches whose sub-agent has finished; keep the other sub-agents running.
    scratch files (if tools/ was edited locally, undo it with `git checkout -- tools/`). No file may contain __asm or
    __declspec(naked). Every file whose header says `// STATUS: MATCH` must print MATCH in
    `python3 tools/match/check.py <file>`; otherwise change the header to the real score (e.g. `// STATUS: 87.5%`).
+   Files whose purpose in the game is known have a `// DOES:` line (INSTRUCTIONS.md, "Say what the function does"); add missing ones, never guess.
 4. `git pull --rebase origin main` (stash first if needed).
 5. Group my batches into pull requests of at most ~20 batches; for each group:
        git checkout -b work/<my-github-name>/<first-batch>-<last-batch> origin/main

@@ -104,4 +104,8 @@ elif any(r.get('hint') for r in rows):
           'matched/scratch/<your copy>.cpp --budget-secs 600` (no --apply).')
 print("""Example matches: matched/00410ae0_List_ClearNodes.cpp, matched/005066b0_Vector_InsertCount12Byte.cpp,
 matched/0070fe40_sr_srApplication_vf23.cpp.
+Document each function: once you know what it does in the game, add one line below the STATUS / FLAGS lines, MATCH or not:
+`// DOES: [HUD] Draws fading direction markers for the last four hits.` (area, then its purpose in plain words, not how the
+code works; format in INSTRUCTIONS.md, "Say what the function does"). Never guess: leave it out when the code, strings,
+callers or class do not show it, and skip tiny helpers, compiler-made copies and library code.
 Final reply: only your log lines plus at most 8 short lines of compiler lessons.""")
