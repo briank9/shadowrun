@@ -1,109 +1,116 @@
-// STATUS: 12.0% hkShapeCollectionAgent ctor with buf[512] and /GS-; regalloc differs
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-struct hkBool {
-    char m_bool;
-};
-struct hkArrayBase {
-    void* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    void _reserve(int n, int elemSize);
-};
-struct hkShapeContainer {
-    virtual void v0();
-    virtual int getNumChildShapes() const;
-    virtual unsigned int getFirstKey() const;
-    virtual unsigned int getNextKey(unsigned int key) const;
-    virtual void v4();
-    virtual void* getChildShape(unsigned int key, char* buf) const;
-};
-struct hkShape {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual hkShapeContainer* getContainer() const;
-    int pad04;
-    int m_type;
-};
-struct hkCdBody {
-    hkShape* m_shape;
-    unsigned int m_key;
-    void* m_motion;
-    hkCdBody* m_parent;
-};
-struct hkCollisionFilter {
-    virtual hkBool* isCollisionEnabled(hkBool* out, void* info, hkCdBody* a, hkCdBody* b, hkShapeContainer* c, unsigned int key);
-};
-struct hkAgentEntry {
-    void* (__cdecl *m_createAgent)(hkCdBody*, hkCdBody*, void*, void*);
-    void* pad[4];
-};
-struct hkDispatcherVtbl {
-    char pad00[0x194];
-    unsigned char m_matrixA[32][32];
-    unsigned char m_matrixB[32][32];
-    hkAgentEntry m_entries[1];
-};
-struct hkProcessInput {
-    hkDispatcherVtbl* m_disp;
-    hkCollisionFilter* m_filter;
-    char pad0c[0x04];
-    char m_useB;
-};
-struct AgentItem {
-    unsigned int m_key;
-    void* m_agent;
-};
-struct hkShapeCollectionAgent {
-    virtual ~hkShapeCollectionAgent();
-    unsigned short m_memSizeAndFlags;
-    unsigned short m_referenceCount;
-    void* m_contactMgr;
-    hkArrayBase m_agents;
-    AgentItem m_inline[4];
+// hkpShapeCollectionAgent ctor: stock Havok shape (hkInplaceArray, getNewCollisionAgent with the J_ pair from 00a8e630), counting-up loop, expandOne as 'int s = m_size; m_size = s + 1; return m_data[s];'
+template<class T> __forceinline T J_(T x){ return x ? x : x; }
+typedef unsigned int hkpShapeKey;
+void __cdecl hkArrayUtil_reserve(void* arr, int n, int elemSize);   // 0xa4dbe0
 
-    hkShapeCollectionAgent(hkCdBody* bodyA, hkCdBody* bodyB, hkProcessInput* input, void* contactMgr);
+template <typename T> struct hkArray {
+  enum { CAPACITY_MASK = 0x3fffffff, LOCKED_FLAG = 0x40000000, DONT_DEALLOCATE_FLAG = 0x80000000 };
+  T* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+  __forceinline void reserve(int n) {
+    int cap = getCapacity();
+    if (cap < n) {
+      int twice = 2 * cap;
+      hkArrayUtil_reserve(this, (n < twice) ? twice : n, sizeof(T));
+    }
+  }
+  __forceinline T& expandOne() { int s = m_size; m_size = s + 1; return m_data[s]; }
+};
+template <typename T, int N> struct hkInplaceArray : hkArray<T> {
+  __forceinline hkInplaceArray() {
+    this->m_data = m_storage;
+    this->m_size = 0;
+    this->m_capacityAndFlags = N | hkArray<T>::DONT_DEALLOCATE_FLAG;
+  }
+  T m_storage[N];
+};
+
+struct hkpShape { void* vt; int pad_4; int pad_8; int m_type; };
+struct hkpCdBody { const hkpShape* m_shape; hkpShapeKey m_shapeKey; const void* m_motion; const hkpCdBody* m_parent; };
+struct __declspec(align(16)) hkpShapeBuffer { int d[128]; };
+struct hkpShapeContainer {
+  virtual void v0();
+  virtual int getNumChildShapes() const;
+  virtual hkpShapeKey getFirstKey() const;
+  virtual hkpShapeKey getNextKey(hkpShapeKey key) const;
+  virtual void v4();
+  virtual const hkpShape* getChildShape(hkpShapeKey key, hkpShapeBuffer& buffer) const;
+};
+struct hkpShapeV {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+  virtual const hkpShapeContainer* getContainer() const;
+};
+struct hkpContactMgr;
+struct hkpCollisionInput;
+struct hkReferencedObject {
+  virtual ~hkReferencedObject() {}
+  unsigned short m_memSizeAndFlags;
+  unsigned short m_referenceCount;
+  hkReferencedObject() : m_referenceCount(1) {}
+};
+struct hkpCollisionAgent : hkReferencedObject {
+  hkpContactMgr* m_contactMgr;
+  hkpCollisionAgent(hkpContactMgr* mgr) : m_contactMgr(mgr) {}
+};
+typedef hkpCollisionAgent* (*CreateFunc)(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpContactMgr* mgr);
+struct AgentFuncs { CreateFunc m_createFunc; int pad[4]; };
+struct hkpCollisionDispatcher {
+  char pad_0[0x194];
+  unsigned char m_agent2Types[32][32];       // 0x194
+  unsigned char m_agent2TypesPred[32][32];   // 0x594
+  AgentFuncs m_agent2Func[64];                // 0x994
+  __forceinline hkpCollisionAgent* getNewCollisionAgent(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpContactMgr* mgr) const;
+};
+struct hkBool { char m_bool; operator bool() const { return m_bool != 0; } };
+struct hkpCollisionFilter {
+  virtual hkBool isCollisionEnabled(const hkpCollisionInput& input, const hkpCdBody& a, const hkpCdBody& b,
+                                    const hkpShapeContainer& bContainer, hkpShapeKey bKey) const;
+};
+struct hkpCollisionInput {
+  hkpCollisionDispatcher* m_dispatcher;
+  int pad_4;
+  const hkpCollisionFilter* m_filter;
+  int pad_c;
+  char m_createPredictiveAgents;
+};
+__forceinline hkpCollisionAgent* hkpCollisionDispatcher::getNewCollisionAgent(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpContactMgr* mgr) const {
+  int ta = a.m_shape->m_type; int tb = b.m_shape->m_type;
+  const unsigned char (*t)[32] = J_(input.m_createPredictiveAgents) ? m_agent2TypesPred : m_agent2Types;
+  int idx = t[ta][tb];
+  return J_(m_agent2Func[idx].m_createFunc)(a, b, input, mgr);
+}
+
+struct KeyAgentPair { hkpShapeKey m_key; hkpCollisionAgent* m_agent; };
+
+struct hkpShapeCollectionAgent : hkpCollisionAgent {
+  hkInplaceArray<KeyAgentPair, 4> m_agents;
+  hkpShapeCollectionAgent(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, hkpContactMgr* mgr);
 };
 
 // FUNCTION: 00a8a070
-hkShapeCollectionAgent::hkShapeCollectionAgent(hkCdBody* bodyA, hkCdBody* bodyB, hkProcessInput* input, void* contactMgr) {
-    m_contactMgr = contactMgr;
-    m_referenceCount = 1;
-    m_agents.m_data = m_inline;
-    m_agents.m_size = 0;
-    m_agents.m_capacityAndFlags = 0x80000004;
-
-    hkCdBody childBody;
-    childBody.m_motion = bodyA->m_motion;
-    childBody.m_parent = bodyA;
-
-    hkShapeContainer* container = bodyA->m_shape->getContainer();
-    int n = container->getNumChildShapes();
-    int cap = m_agents.m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int newCap = cap * 2;
-        if (newCap < n) newCap = n;
-        m_agents._reserve(newCap, 8);
+hkpShapeCollectionAgent::hkpShapeCollectionAgent(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, hkpContactMgr* mgr)
+  : hkpCollisionAgent(mgr)
+{
+  hkpCdBody newOperand;
+  newOperand.m_motion = bodyA.m_motion;
+  newOperand.m_parent = &bodyA;
+  const hkpShapeContainer* container = ((const hkpShapeV*)bodyA.m_shape)->getContainer();
+  int numChildren = container->getNumChildShapes();
+  m_agents.reserve(numChildren);
+  hkpShapeKey key = container->getFirstKey();
+  for (int i = 0; i < numChildren; i++) {
+    hkpShapeBuffer shapeBuffer;
+    newOperand.m_shape = container->getChildShape(key, shapeBuffer);
+    newOperand.m_shapeKey = key;
+    if (input.m_filter->isCollisionEnabled(input, bodyB, bodyA, *container, key)) {
+      KeyAgentPair& ap = m_agents.expandOne();
+      ap.m_agent = input.m_dispatcher->getNewCollisionAgent(newOperand, bodyB, input, mgr);
+      ap.m_key = key;
     }
-    unsigned int key = container->getFirstKey();
-    if (n <= 0) return;
-    int i = n;
-    do {
-        char buf[512];
-        void* child = container->getChildShape(key, buf);
-        childBody.m_shape = (hkShape*)child;
-        childBody.m_key = key;
-        hkBool res;
-        if (input->m_filter->isCollisionEnabled(&res, input, bodyB, bodyA, container, key)->m_bool != 0) {
-            AgentItem* item = &((AgentItem*)m_agents.m_data)[m_agents.m_size++];
-            hkDispatcherVtbl* d = input->m_disp;
-            unsigned char (*mat)[32] = input->m_useB ? d->m_matrixB : d->m_matrixA;
-            unsigned char idx = mat[childBody.m_shape->m_type][bodyB->m_shape->m_type];
-            item->m_agent = d->m_entries[idx].m_createAgent(&childBody, bodyB, input, contactMgr);
-            item->m_key = key;
-        }
-        key = container->getNextKey(key);
-        --i;
-    } while (i != 0);
+    key = container->getNextKey(key);
+  }
 }

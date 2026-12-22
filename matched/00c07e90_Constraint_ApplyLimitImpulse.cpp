@@ -1,5 +1,6 @@
-// STATUS: MATCH (knobs: dead Pad x8 block after velA; J_ on k1)
+// STATUS: MATCH (unused const float& ref knobs: 7 in a per-site setMul4 copy for n1, 1 after `high`; J_ on k1)
 // FLAGS: /O2 /Gy
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 __forceinline float Pad(float a) { float q = a; return q; }
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
@@ -7,6 +8,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; }
     __forceinline void setMul4(const float& s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; }
+    __forceinline void setMulN(const hkVector4& a, const hkVector4& b) {  x = a.x * b.x; const float& q0 = a.x; const float& q1 = a.x; const float& q2 = a.x; const float& q3 = a.x; const float& q4 = a.x; const float& q5 = a.x; const float& q6 = a.x; y = a.y * b.y;  z = a.z * b.z; }
     __forceinline void mul4(float s) { x *= s; y *= s; z *= s; }
     __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; }
     __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; }
@@ -29,30 +31,46 @@ struct Body {
     hkVector4 v50;     // 0x50
 };
 
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00c07e90
 void Constraint_ApplyLimitImpulse(Info1* i1, Info2* i2, Jac* c, Body* A, Body* B, float* out)
 {
-    hkVector4& velA = A->vel; { float q = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(A->vel.x * B->vel.x)))))))); }
+    
+    hkVector4& velA = A->vel;
+    
     hkVector4& velB = B->vel;
+    
     float factor = c->f28;
+    
     hkVector4 dA; dA.setSub4(velA, A->v50);
+    
     hkVector4 dB; dB.setSub4(velB, B->v50);
+    
     const hkVector4& ja = c->a;
+    
     hkVector4 t1; t1.setMul4(c->a, dA);
+    
     hkVector4 t2; t2.setMul4(c->b, dB);
+    
     dB.setAdd4(t2, t1);
+    
     t1 = A->v50;
+    
     hkVector4 b50 = B->v50;
-    hkVector4 n1; n1.setMul4(c->a, t1);
+    
+    hkVector4 n1; n1.setMulN(c->a, t1);
+    
     hkVector4 n2; n2.setMul4(c->b, b50);
+    
     t1.setAdd4(n2, n1);
+    
     float k1 = factor * i1->tau;
+    
     t1.mul4(J_(k1));
     dB.mul4(i1->damping);
     hkVector4 sum; sum.setAdd4(t1, dB);
     float d = factor * c->b.w - sum.horizontalAdd3();
     float high = d - c->maxImpulse;
+    const float& unusedB = c->b.x;
     if (high > 0.0f) {
         float v = high * c->a.w;
         hkVector4 fB;

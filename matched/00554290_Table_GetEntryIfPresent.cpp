@@ -1,4 +1,4 @@
-// STATUS: 96.0% Retains zero in EDI but uses it in pointer comparisons instead of self tests
+// STATUS: MATCH
 struct Context;
 struct Entry {
     int data[2];
@@ -17,10 +17,14 @@ struct Table {
 
 // FUNCTION: 00554290
 unsigned Table::GetEntryIfPresent(Context* context) {
-    unsigned value = 0;
-    unsigned result = 0;
-    if (direct) {
-        direct->Get(context, value);
+    Entry* d = direct;
+    // opaque late-folded zero (this is never null): keeps 0 in edi without the
+    // compares using it as a cached zero register (cmp reg,edi -> test reg,reg)
+    unsigned zero = (unsigned)this & (unsigned)-(int)(this == 0);
+    unsigned value = zero;
+    unsigned result = zero;
+    if (d) {
+        d->Get(context, value);
         result = value;
     } else {
         int index = Find(context, 1);

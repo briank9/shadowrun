@@ -1,0 +1,1 @@
+00ba7873	100.0	240	3	/O1 /Oy- /Gy	improved from 99.1%: declaring g_shadowVerts static moves mov eax,[ebx] above inc [ebx+0xe8] (1 of 15 sink variants)

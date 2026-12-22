@@ -1,0 +1,3 @@
+00b91fa4	99.7	2400	18	/O1 /Oy- /Gy	improved from 97.4%: opaque late-folded zero c&-(c==0) on parent cmp and a store + _ReadWriteBarrier; left: and [ebp-4],eax vs mov (this-based zero emits real code here)
+00af7690	87.8	2100	20	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	improved from 57.9%: case order 2/3/6+goto-common, forceinline FreeChunk, (cap&0x80000000)==0 + named n; left: case 4/5 block layout (cross-jump look)
+00a8a070	100	1500	4	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	improved from 12.0%: MATCH stock Havok rewrite (hkInplaceArray, cdecl _reserve, input filter +8, J_ pair in getNewCollisionAgent, count-up loop, expandOne via int s)

@@ -1,4 +1,4 @@
-// STATUS: 99.2% only loop 2 inner search: original loads out.m_data before the pa->id movzx (ours the reverse); 12 shape variants tried
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };
 
@@ -26,10 +26,12 @@ struct Pair { Key* a; Key* b; int pad[2]; float time; };
 struct Item { Key* key; float t; };
 struct Ev { Key* a; Key* b; Pair* p; int id; float t; };
 
+static __forceinline bool sameEv(const Ev& x, const Ev& y) { return x.a->id == y.a->id && x.b->id == y.b->id && x.id == y.id; }
+
 static __forceinline void addEvent(hkArray<Ev>& out, const Ev& n)
 {
     for (int j = 0; j < out.getSize(); j++) {
-        if (out[j].a->id == n.a->id && out[j].b->id == n.b->id && out[j].id == n.id) {
+        if (sameEv(out[j], n)) {
             if (out[j].t < n.t)
                 out[j] = n;
             return;

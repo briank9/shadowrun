@@ -1,0 +1,1 @@
+00a11f60	100.0	600	5	/O2 /Gy /arch:SSE	improved from 98.2%: m_fOutputGain = pow(10.0f, x*0.05f) (float pow overload -> inline powf) moves the fstp after the epilogue loads; stores ordered f0,18,1c,3c (1440 sink variants)
