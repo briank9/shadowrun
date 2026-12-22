@@ -1,4 +1,4 @@
-// STATUS: 22.8% MSVC rematerializes zero rather than retaining it in EDI across fallback
+// STATUS: MATCH
 struct Context;
 struct Entry {
     int data[2];
@@ -17,18 +17,23 @@ struct Lookup {
 
 // FUNCTION: 00554220
 unsigned Lookup::GetValueOrZero(Context* context) {
-    unsigned value = 0;
-    if (direct) {
-        direct->Get(context, value);
-        return value;
-    }
-    int index = Find(context, 0);
-    if (index != -1) {
-        Entry* e = &context->entries[index];
-        if (e) {
-            e->Get(context, value);
-            return value;
+    Entry* d = direct;
+    // opaque late-folded zero (this is never null), see 00554290
+    unsigned zero = (unsigned)this & (unsigned)-(int)(this == 0);
+    unsigned value = zero;
+    unsigned result = zero;
+    if (d) {
+        d->Get(context, value);
+        result = value;
+    } else {
+        int index = Find(context, 0);
+        if (index != -1) {
+            Entry* e = &context->entries[index];
+            if (e) {
+                e->Get(context, value);
+                result = value;
+            }
         }
     }
-    return 0;
+    return result;
 }

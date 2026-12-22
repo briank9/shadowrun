@@ -1,4 +1,4 @@
-// STATUS: 97.6% real size ~797 (TSV 789); left: path-A n load scheduled after the cp[0]=cp[3] loads (improved from 96.4% by J_ on the 2nd vertex loop store)
+// STATUS: MATCH copy cp[0]=cp[3] written BEFORE the m_numContactPoints-- (was 97.6%: n load scheduled after the copy loads)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 // Havok hkGskManifold_addPoint: inserts a new GSK contact point into the manifold (drops one if full).
@@ -142,9 +142,9 @@ int hkGskManifold_addPoint(hkpGskManifold& manifold, const hkpCdBody& bodyA, con
         Pack_CompactIndexTable((PackHeader*)&manifold);
         id = mgr->addContactPoint(bodyA, bodyB, input, output, newCache, *newCdPoint);
         if (id == 0xffff) {
+            manifold.m_contactPoints[0] = manifold.m_contactPoints[3];
             manifold.m_numContactPoints--;
             hkUint32* dst = (hkUint32*)&manifold.m_contactPoints[manifold.m_numContactPoints];
-            manifold.m_contactPoints[0] = manifold.m_contactPoints[3];
             hkUint32* src = (hkUint32*)&manifold.m_contactPoints[manifold.m_numContactPoints + 1];
             for (int i = (manifold.m_numVertsA + manifold.m_numVertsB - 1) >> 1; i >= 0; i--)
                 *dst++ = *src++;

@@ -1,0 +1,2 @@
+00554220	100.0	240	2	default	improved from 22.8%: MATCH, same shape as 00554290 with opaque late-folded zero (unsigned)this & -(int)(this==0)
+00554290	100.0	300	2	default	improved from 96.0%: MATCH, opaque zero (unsigned)this & -(int)(this==0) keeps edi zero but compares use test (1 of 12 sink forms)

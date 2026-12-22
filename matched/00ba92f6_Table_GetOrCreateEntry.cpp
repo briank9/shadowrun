@@ -1,4 +1,4 @@
-// STATUS: 99.8% only the desc-fail store 'mov [ebp-4],esi' uses ebx (known-zero reg) in ours
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 typedef long HRESULT;
 float __stdcall floorf(float x);
@@ -96,7 +96,8 @@ Entry* FontT::GetOrCreate(unsigned short id, float* y, FontT** font)
                     e->h24 = d.height;
                 } else {
                     RemoveIfFlagged(id);
-                    e = 0;
+                    // e is non-null here: an opaque zero (folded only after constant-CSE) makes the ne store use esi, not the known-zero ebx
+                    e = (Entry*)((unsigned)e & (unsigned)-(int)(e == 0));
                     ne = e;
                 }
             }

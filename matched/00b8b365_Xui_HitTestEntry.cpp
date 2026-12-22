@@ -1,10 +1,11 @@
-// STATUS: 99.9% Two x87 stack pops differ on the saturated alpha path.
+// STATUS: MATCH (x87 pop order: x set in a no-code if/else diamond; stack slots: locals grouped in small structs in the original slot order)
 // The unstyled path draws a single string. Styled text is measured and drawn one span at a time.
 // FLAGS: /O1 /Gy
 extern "C" unsigned __cdecl wcslen(const wchar_t*);
 #pragma intrinsic(wcslen)
 
 typedef unsigned long DWORD;
+inline void* operator new(unsigned int, void* p) { return p; }
 typedef unsigned char BYTE;
 typedef long HRESULT;
 struct Matrix { float m[4][4]; };
@@ -77,15 +78,17 @@ HRESULT TextStyle::Xui_HitTestEntry(int object, const wchar_t* text, DWORD flags
     float width, height;
     HRESULT hr = GetSize(object, &width, &height);
     if (hr < 0) return hr;
-    Context* dc = paint->dc;
+    struct { float x; Context* dc; } s0;
+    int length;
+    struct { int top; Color product; } s2;
+    s0.dc = paint->dc;
     SavedState saved;
     Save(object, paint, &saved);
-    hr = SetFont(dc, font);
+    hr = SetFont(s0.dc, font);
     if (hr < 0) {
         Restore(object, paint, &saved);
         return hr;
     }
-    Color product;
     Color tint(paint->color);
     Rect rect;
     rect.left = 0.0f;
@@ -93,13 +96,13 @@ HRESULT TextStyle::Xui_HitTestEntry(int object, const wchar_t* text, DWORD flags
     rect.right = width;
     rect.bottom = height;
     if (!span) {
-        product.Modulate(Color(color), tint);
-        SetColor(dc, product);
-        SetShadowColor(dc, shadow);
-        hr = Draw(dc, text, -1, flags, spacing, &rect, scroll);
+        s2.product.Modulate(Color(color), tint);
+        SetColor(s0.dc, s2.product);
+        SetShadowColor(s0.dc, shadow);
+        hr = Draw(s0.dc, text, -1, flags, spacing, &rect, scroll);
     } else {
-        int length = -1;
-        float x = 0.0f;
+        length = -1;
+        if (flags & 1) s0.x = 0.0f; else s0.x = 0.0f;
         int pos = 0;
         int lineCount = 0;
         int* lines = 0;
@@ -120,12 +123,13 @@ HRESULT TextStyle::Xui_HitTestEntry(int object, const wchar_t* text, DWORD flags
         }
         if (count == 0) span = 0;
         if (line < lineCount) {
+            s2.top = 0;
             const double limit = lineHeight + height + scroll;
             do {
                 if (!(line * float(lineHeight) < limit)) break;
-                if (x >= width) {
-                    x = 0.0f;
-                    ++line;
+                if (s0.x >= width) {
+                    s0.x = 0.0f;
+                    ++line; s2.top += lineHeight;
                     length = -1;
                     continue;
                 }
@@ -136,8 +140,8 @@ HRESULT TextStyle::Xui_HitTestEntry(int object, const wchar_t* text, DWORD flags
                         length = wcslen(text + lines[line]);
                     if (!length) {
                         length = -1;
-                        x = 0.0f;
-                        ++line;
+                        s0.x = 0.0f;
+                        ++line; s2.top += lineHeight;
                         continue;
                     }
                 }
@@ -175,13 +179,14 @@ HRESULT TextStyle::Xui_HitTestEntry(int object, const wchar_t* text, DWORD flags
                 }
 
                 rect.bottom = float(lineHeight);
-                rect.left = x;
+                rect.left = s0.x;
                 rect.right = width;
-                const wchar_t* start = text + pos;
-                hr = Measure(font, start, n, flags, spacing, &rect);
+                struct { Color c; const wchar_t* v; } t;
+                t.v = text + pos;
+                hr = Measure(font, t.v, n, flags, spacing, &rect);
                 if (hr < 0) break;
-                x = rect.right;
-                float y = float(line * lineHeight) - scroll;
+                s0.x = rect.right;
+                float y = float(s2.top) - scroll;
                 if (y < height && y + lineHeight > 0.0f) {
                     rect.top = y < 0.0f ? -y : 0.0f;
                     if (y + lineHeight > height)
@@ -191,25 +196,26 @@ HRESULT TextStyle::Xui_HitTestEntry(int object, const wchar_t* text, DWORD flags
                     Matrix transform;
                     Translation(&transform, 0.0f, line * float(lineHeight) - scroll, 0.0f);
                     Multiply(&transform, &transform, &original);
-                    SetTransform(dc, &transform);
+                    SetTransform(s0.dc, &transform);
                     if (bg) {
-                        hr = SetBrush(dc, bg);
+                        hr = SetBrush(s0.dc, bg);
                         if (hr < 0) break;
-                        SetColor(dc, paint->color);
-                        hr = FillRect(dc, &rect);
+                        SetColor(s0.dc, paint->color);
+                        hr = FillRect(s0.dc, &rect);
                         if (hr < 0) break;
                     }
-                    product.Modulate(Color(fg), tint);
-                    SetColor(dc, product);
-                    hr = Draw(dc, start, n, flags, spacing, &rect, 0.0f);
+                    new (&t.c) Color(fg);
+                    s2.product.Modulate(t.c, tint);
+                    SetColor(s0.dc, s2.product);
+                    hr = Draw(s0.dc, t.v, n, flags, spacing, &rect, 0.0f);
                     if (hr < 0) break;
                 }
 
                 pos += n;
                 if (pos == lines[line] + length) {
-                    x = 0.0f;
+                    s0.x = 0.0f;
                     length = -1;
-                    ++line;
+                    ++line; s2.top += lineHeight;
                 }
                 if (span && pos > span->last) {
                     if (--count <= 0)
@@ -219,7 +225,7 @@ HRESULT TextStyle::Xui_HitTestEntry(int object, const wchar_t* text, DWORD flags
                 }
             } while (line < lineCount);
         }
-        SetTransform(dc, &original);
+        SetTransform(s0.dc, &original);
         Free(lines);
     }
     Restore(object, paint, &saved);

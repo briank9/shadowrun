@@ -1,4 +1,4 @@
-// STATUS: 99.1% (743 vs 743 bytes) - duplicating `if (hr < 0) return hr;` in each branch jumped 21.5% -> 99.1%; left: inc [ebx+0xe8] vs mov eax,[ebx]
+// STATUS: MATCH (743 bytes) - duplicated `if (hr < 0) return hr;` per branch (21.5 -> 99.1); `static` g_shadowVerts fixed the last inc [ebx+0xe8] / mov eax,[ebx] order
 // FLAGS: /O1 /Oy- /Gy
 // XUI renderer: sets the pixel-shader colour from the renderer ARGB, optional shadow pass (offset +1,+1 with the
 // second colour), then draws count/3 triangles with DrawPrimitiveUP.
@@ -35,7 +35,7 @@ struct Float4 { float r, g, b, a; };
 
 inline float ToF(BYTE v) { return v * (1.0 / 255.0); }
 
-extern void* g_shadowVerts;                    // 0x1988bd0
+static void* g_shadowVerts;                    // 0x1988bd0 (static: lets cl schedule the dev load before inc drawCalls)
 
 struct Renderer {
   IDevice* dev;

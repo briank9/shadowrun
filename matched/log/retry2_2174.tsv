@@ -1,0 +1,1 @@
+00ba92f6	100.0	1500	22	/O1 /Oy- /Gy	improved from 99.8%: GLD-fail e=0 written as opaque zero e=(Entry*)((unsigned)e & -(int)(e==0)) so ne store uses esi not known-zero ebx

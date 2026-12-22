@@ -1,0 +1,2 @@
+00554300	100.0	300	13	default	improved from 96.0%: opaque zero from this (sister 00554290 shape), compares now test reg,reg
+0099f210	100.0	240	10	/O2 /Gy	improved from 96.0%: AkMalloc result into void* m, o = m ? m->Init(p) : 0 gives the original exit block layout (COMPILER 1310)

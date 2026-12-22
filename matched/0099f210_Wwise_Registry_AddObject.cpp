@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 void* __cdecl AkMalloc(int sz, int pool);
@@ -17,18 +18,14 @@ struct Registry {
 Obj* Registry::Add(int p) {
     Obj* o = 0;
     if ((unsigned)(end - begin) < (unsigned)max) {
-        o = (Obj*)AkMalloc(0x6c, pool);
+        void* m = AkMalloc(0x6c, pool);
+        o = m ? ((Obj*)m)->Init(p) : 0;
         if (o) {
-            o = o->Init(p);
-            if (o) {
-                Obj** slot = end;
-                if ((unsigned)(slot - begin) < (unsigned)cap) {
-                    end = slot + 1;
-                    if (slot) *slot = o;
-                }
+            Obj** slot = end;
+            if ((unsigned)(slot - begin) < (unsigned)cap) {
+                end = slot + 1;
+                if (slot) *slot = o;
             }
-        } else {
-            return 0;
         }
     }
     return o;
