@@ -3045,3 +3045,9 @@ For the siblings (untested there) start from matched/006d1920_PixelStorm_TriTube
 - One flipped `fld [m]; fmul st,st(n)` in the first transform loop -> timer as a macro with a small `__forceinline` set-time helper; transform and util call written directly in the function body.
 - Second body's pointer loaded before `bodyA.m_motion` -> declare shape A, shape B, then posA. `mov ecx,1`, ours `lea ecx,[edx+1]` -> declare the variable set to 1 before the one set to 0.
 - `fmul st,st; fstp [m]; fld [m]; fcomp; test ah,0x41; jnp` -> `limit = limit * limit; if (dist >= limit) return 0;`. `test ah,0x44; jnp` to a block that only pops -> `if (len2 != 0.0f) return 1.0f / sqrt(len2); return 0.0f;`.
+
+## LESSONS: LIGHT MANAGER (Dec 22; 00708ad0 66.4 -> 100%, rebuilds light and sector visibility)
+- Registers rotated at one spot -> toggle by-value getters on the ARGUMENTS OF EARLIER CALLS (`Valid(light->GetCategory())`, `name.Str()`) before rewriting that spot: about 40 rewrites of the spot itself did nothing.
+- Pointer used straight from the handle copy's stack slot, ours makes an extra `mov [slot2],eax` -> entry volatile, object read back non-volatile: `return (T*)*(void**)&e.obj;`. Useless alone (51%), right together with removing a forced `const int& idx = i`.
+- Counter in memory sharing an earlier loop's slot -> one nested `if (A && (B || C)) {...}` instead of `if (!A || ...) continue;`.
+- `DIFF ... 100.0%` with identical instructions -> one jump byte differs. Jump lands on or past `setne al; test al,al`, or loop padding is missing -> an inlined bool operator inside the loop: spell out the string `operator!=` (`if (a == 0) { if (b == 0) return false; return true; } if (b == 0) return true; return wcscmp(a, b) != 0;`), both pointers in locals first.

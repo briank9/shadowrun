@@ -1,7 +1,9 @@
-// STATUS: 66.5% real size 2837 (TSV 2804), 66.4% full vs 66.5% checker, ours 2833 with loop and bounds register differences
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// srLightManager rebuilds scene references and light bounds. The bad_alloc
-// label comes from the allocation failure path in the middle of the function.
+// srLightManager: rebuilds the light/sector visibility data. Resets every sector, links lights to their target
+// lights, names sectors after "sn_" lights, hides excluded sectors from marker lights, and with rebuild == true
+// refills the scene's light group references and the bounds of all spot/point lights from the sectors they touch.
+// (The bad_alloc label comes from the inlined operator new[] failure path.)
 #include <new>
 extern "C" __declspec(dllimport) unsigned __cdecl wcsnlen(const wchar_t*, unsigned);
 extern "C" int __cdecl wcscmp(const wchar_t*, const wchar_t*);
@@ -20,11 +22,16 @@ struct String {
     ~String();
     String& operator=(const wchar_t*);
     bool Blank() const;
+    const wchar_t* Str() const { return s; }
     bool StartsWith(const wchar_t*, int) const;
     bool operator!=(const String& other) const {
-        if (!s) return other.s != 0;
-        if (!other.s) return true;
-        return wcscmp(s, other.s) != 0;
+        const wchar_t *a = s, *b = other.s;
+        if (a == 0) {
+            if (b == 0) return false;
+            return true;
+        }
+        if (b == 0) return true;
+        return wcscmp(a, b) != 0;
     }
 };
 extern void* g_heap;
@@ -73,7 +80,7 @@ template<class T> __forceinline T* Resolve(const unsigned& h) {
     unsigned hh = h;
     e.tag = t;
     unsigned __int64 a = e.tag, b = hh;
-    if (a == b) return (T*)e.obj;
+    if (a == b) return (T*)*(void**)&e.obj;   // the object is read back non-volatile
     return 0;
 }
 
@@ -113,6 +120,10 @@ struct Bounds {
 
 struct Type { bool IsAncestorOf(Type*); };
 extern Type *g_mapType, *g_regionType, *g_markerType;
+template<class T> struct SectorHandle {
+    unsigned h;
+    __forceinline T* Get() const { return Resolve<T>(h); }
+};
 struct Region {
     char pad0[8];
     Type* type;
@@ -135,7 +146,7 @@ struct Map {
     int pad4;
     Type* type;
     char padc[0x174 - 0xc];
-    unsigned* handles;
+    SectorHandle<Region>* handles;
     int count;
 };
 struct MapHandle { unsigned h; Map* Get(); };
@@ -162,6 +173,7 @@ struct Light {
     char pad4c8[0x570 - 0x4c8];
     String* exclude;
     int excludeCount;
+    int GetCategory() const { return category; }
     void SetTarget(Light*);                                  // 00548330
     int GetValue(int, int);                                  // 00548100
     void SetFlags(unsigned);                                 // 00548190
@@ -211,7 +223,7 @@ void srLightManager::ctor_dtor(bool rebuild)
             map = m;
             regions = map->count;
             for (int i = 0; i < regions; ++i)
-                Resolve<Region>(map->handles[i])->Reset();
+                map->handles[i].Get()->Reset();
         }
     }
     Lock lock(&cs);
@@ -225,11 +237,11 @@ void srLightManager::ctor_dtor(bool rebuild)
         if (!(light->flags & 0x400) && !light->name.Blank()) {
             wchar_t prefix[] = L"sn_";
             if (light->name.StartsWith(prefix, 3) &&
-                wcsnlen(light->name.s, 0x7fffffff) >= 4 && map) {
+                wcsnlen(light->name.Str(), 0x7fffffff) >= 4 && map) {
                 Vec3 pos(light->pos);
                 Region* region = map->At(pos);
                 if (region && region->type->IsAncestorOf(g_regionType)) {
-                    String name(light->name.s + 3);
+                    String name(light->name.Str() + 3);
                     if (((int*)name.s)[-1] > 1) name = name.s;
                     region->SetName(name);
                 }
@@ -238,7 +250,7 @@ void srLightManager::ctor_dtor(bool rebuild)
     }
     if (map) {
         for (int i = 0; i < regions; ++i)
-            Resolve<Region>(map->handles[i])->Clear();
+            map->handles[i].Get()->Clear();
     }
     for (int i = 0; i < n; ++i) {
         Light* light = lights[i];
@@ -250,8 +262,7 @@ void srLightManager::ctor_dtor(bool rebuild)
         for (int j = 0; j < light->excludeCount; ++j) {
             for (unsigned k = 0; (int)k < regions; ++k) {
                 if (index == k) continue;
-                Region* other = Resolve<Region>(map->handles[k]);
-                if (other->name != light->exclude[j]) continue;
+                if (map->handles[k].Get()->name != light->exclude[j]) continue;
                 region->mask[k >> 5] &= ~(1u << (k & 31));
                 break;
             }
@@ -278,41 +289,41 @@ void srLightManager::ctor_dtor(bool rebuild)
         if (regions) {
             const int total = Count();
             for (int i = 0; i < total; ++i) {
-                const int& idx = i;
-                Light* light = Get(idx);
+                Light* light = Get(i);
                 int mode = light->mode;
-                if (!Valid(light->category) || (mode != 1 && mode != 2) ||
-                    !(light->flags & 0x2000) || (light->flags & 0x20000)) continue;
-                Bounds bounds;
-                float z = g_zero;
-                bounds.lo.x=z; bounds.lo.y=z; bounds.lo.z=z;
-                bounds.hi.x=z; bounds.hi.y=z; bounds.hi.z=z;
-                bool first = true;
-                for (int j = 0; j < regions; ++j) {
-                    if (light->GetValue(j, -1)) {
-                        Region* region = Resolve<Region>(map->handles[j]);
-                        Bounds box;
-                        box.FromBox(region->GetBox());
-                        if (first) {
-                            bounds = box;
-                            first = false;
-                        } else bounds.Extend(box);
+                if (Valid(light->GetCategory()) && (mode == 1 || mode == 2) &&
+                    (light->flags & 0x2000) && !(light->flags & 0x20000)) {
+                    Bounds bounds;
+                    float z = g_zero;
+                    bounds.lo.x=z; bounds.lo.y=z; bounds.lo.z=z;
+                    bounds.hi.x=z; bounds.hi.y=z; bounds.hi.z=z;
+                    bool first = true;
+                    for (int j = 0; j < regions; ++j) {
+                        if (light->GetValue(j, -1)) {
+                            Region* region = map->handles[j].Get();
+                            Bounds box;
+                            box.FromBox(region->GetBox());
+                            if (first) {
+                                bounds = box;
+                                first = false;
+                            } else bounds.Extend(box);
+                        }
                     }
-                }
-                Vec3 pos(light->pos);
-                float r = light->radius > light->extent ? light->radius : light->extent;
-                Bounds local;
-                local.lo.x = pos.x - r;
-                local.hi.x = pos.x + r;
-                local.lo.y = pos.y - r;
-                local.hi.y = pos.y + r;
-                local.lo.z = pos.z - r;
-                local.hi.z = pos.z + r;
-                if (!first) {
-                    bounds.Clip(local);
-                    light->bounds = bounds;
-                    light->SetFlags(0x8000000);
-                    Update(light);
+                    Vec3 pos(light->pos);
+                    float r = light->radius > light->extent ? light->radius : light->extent;
+                    Bounds local;
+                    local.lo.x = pos.x - r;
+                    local.hi.x = pos.x + r;
+                    local.lo.y = pos.y - r;
+                    local.hi.y = pos.y + r;
+                    local.lo.z = pos.z - r;
+                    local.hi.z = pos.z + r;
+                    if (!first) {
+                        bounds.Clip(local);
+                        light->bounds = bounds;
+                        light->SetFlags(0x8000000);
+                        Update(light);
+                    }
                 }
             }
         }
