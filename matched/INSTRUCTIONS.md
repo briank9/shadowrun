@@ -2943,3 +2943,10 @@ More on visible bodies and symbol counts, from 00968600 (68.0 -> 93.4%, uses the
 - `and esp,-0x10` with color locals on 16-byte slots -> align the TYPE, not the variable.
 - Loop temp in the wrong slot, shifting an unrelated local too -> reuse an earlier dead variable of the same meaning. Local too low in the frame -> declare it at function scope (51 -> 97.3%).
 - Only a few swapped `addsd` operands left -> try about 25 neutral edits elsewhere, each adding or removing one named reference or inline call (3 of 25 gave 100%).
+
+## LESSONS: SHARED SUCCESS BLOCK (Dec 22; 005f09c0 77.6 -> 100% in seven minutes)
+- Registers rotated by one after each `call; test al,al; jne <shared success block>`, everything before it exact -> each branch had its own inlined copy of the success code, merged later by cl: replace `goto advance/done/found` with an inline member call plus `return`. Check every unfinished file with such a goto.
+- Two double-precision dx/dy/dz chains interleaved in the wrong order in an inlined length -> by-value `X()/Y()/Z()` getters inside `Length()`.
+- `lea ebp,[eax+40]; add eax,38; mov [slot],eax` before a later call, ours keeps `mov ebp,eax` and adds offsets later -> bind both member addresses to `const T* __restrict` locals (byte-proven, maybe not the original wording; no effect inside a `__forceinline` helper).
+- `push const; lea ecx,[base+idx*4+off]` for a method on an array element's member -> `begin[i].member.Fn(x)`, no named reference.
+- 4-byte slots stored just before a call and passed by address -> by-value getter temporaries bound to `const float&` parameters.

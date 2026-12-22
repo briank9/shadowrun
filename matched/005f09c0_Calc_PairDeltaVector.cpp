@@ -1,4 +1,4 @@
-// STATUS: 77.6% 2813 vs 2811 bytes, SSE and position stack slots differ, second map sweep shifts tail
+// STATUS: MATCH
 #include <math.h>
 
 struct Vec3 {
@@ -8,11 +8,14 @@ struct Vec3 {
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) { x=v.x; y=v.y; z=v.z; return *this; }
     Vec3 operator-(const Vec3& v) const { return Vec3(x-v.x, y-v.y, z-v.z); }
-    float Length() const { return sqrtf(x*x + y*y + z*z); }
+    float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
+    float Length() const { return sqrtf(X()*X() + Y()*Y() + Z()*Z()); }
     void Offset(const Vec3& v, float t) { x += v.x*t; y += v.y*t; z += v.z*t; }
 };
 struct Angles {
     float pitch, yaw, distance;
+    float Pitch() const { return pitch; }
+    float Yaw() const { return yaw; }
     void FromVector(const Vec3&);                   // 00598270
     void FromPair(const Vec3&, const Vec3&);        // 005ea290
 };
@@ -103,21 +106,13 @@ struct Navigator {
     Path* special;
 
     __forceinline Nodes& GetNodes() { return (kind == 6 ? special : normal)->GetNodes(); }
+    __forceinline void Advance(float& d) { ++current; next = current; d = lastDistance = 9999.0f; elapsed = 0.0f; }
     unsigned Calc_PairDeltaVector(const Position&, int, float&);
 };
 
 // FUNCTION: 005f09c0
 unsigned Navigator::Calc_PairDeltaVector(const Position& target, int mode, float& distance)
 {
-    // Keep the distinct start positions and angle copies used by the map tests.
-    struct StepTest {
-        Vec3 future, end, projected;
-        float size, yaw, pitch;
-        float targetPitch, targetYaw;
-        Vec3 gridStart, collisionStart, sweepStart;
-        Angles motion, path;
-        Vec3 from, to;
-    } test;
     Waypoint& node = GetNodes()[current];
     int tile = GetMap()->Index(GetNodes()[current]);
     int destTile = GetMap()->Index(target);
@@ -142,16 +137,14 @@ unsigned Navigator::Calc_PairDeltaVector(const Position& target, int mode, float
         // Check reachable successors from the predicted position.
         if (tile != 0xff1 && distance > radius && !actor->body->airborne) {
             const Vec3& vel = actor->body->velocity;
-            Vec3& future = test.projected;
-            future = pos;
+            Vec3 future(pos);
             future.Offset(vel, 0.2f);
             Position projected;
             Locate(future, projected, actor->body->type);
             if (projected.group != -1) {
                 next = current+1;
                 while (next < GetNodes().Count() && next < current+10) {
-                    Flags& flags = GetNodes()[next].flags;
-                    if (!flags.Match(g_clearFlags)) break;
+                    if (!GetNodes().begin[next].flags.Match(g_clearFlags)) break;
                     Waypoint& n = GetNodes()[next];
                     if (n.group != target.group) break;
                     Map* map = GetMap();
@@ -177,72 +170,60 @@ unsigned Navigator::Calc_PairDeltaVector(const Position& target, int mode, float
         }
     }
     if (!locked && !actor->body->airborne && current+1 < GetNodes().size()-1) {
-        Vec3& future = test.future;
-        future = pos;
+        Vec3 future(pos);
         future.Offset(actor->body->velocity, 0.2f);
         int type = actor->body->type;
-        Vec3& end = test.end;
-        end = GetNodes()[current+1].point;
+        Vec3 end(GetNodes()[current+1].point);
         if (GetNodes()[current+1].flags.Check(0) &&
-            (test.size = actor->Size(), test.gridStart = pos,
-             GetMap()->Neighbor(test.gridStart, end, type, test.size, 0)) &&
+            GetMap()->Neighbor(Vec3(pos), end, type, actor->Size(), 0) &&
             GetMap()->Neighbor(future, end, type, actor->Size(), 0)) {
-            ++current;
-            next = current;
-            lastDistance = 9999.0f;
-            distance = 9999.0f;
-            elapsed = 0.0f;
+            Advance(distance);
         } else {
             if (GetNodes()[current+1].flags.Check(0)) {
-                Vec3& start = test.sweepStart;
-                start = pos;
+                Vec3 start(pos);
                 Map* map = GetMap();
                 const float& a = map->GetParams(type)->a38;
                 if (map->Sweep(start, end, type, a, map->GetParams(type)->a40, actor->Size(), 0)) {
                     map = GetMap();
                     Params* p = map->GetParams(type);
-                    Actor* self = actor;
-                    const float* volatile f = &p->a38;
-                    const float& g = p->a40;
-                    if (map->Sweep(future, end, type, *f, g, self->Size(), 0))
-                        goto advance;
+                    const float* __restrict upper = &p->a40;
+                    const float* __restrict lower = &p->a38;
+                    if (map->Sweep(future, end, type, *lower, *upper, actor->Size(), 0)) {
+                        Advance(distance);
+                        return current;
+                    }
                 }
             }
             if (GetNodes()[current+1].flags.Check(1)) {
-                Vec3& start = test.collisionStart;
-                start = pos;
+                Vec3 start(pos);
                 Map* map = GetMap();
                 const float& a = map->GetParams(type)->a44;
-                if (map->Collide(start, end, type, a, map->GetParams(type)->a4c, 0))
-                    goto advance;
+                if (map->Collide(start, end, type, a, map->GetParams(type)->a4c, 0)) {
+                    Advance(distance);
+                    return current;
+                }
             }
             if (GetNodes()[current+1].flags.Check(2)) {
+                Vec3 from, to;
                 Map* map = GetMap();
                 Params* p = map->GetParams(type);
-                Vec3& from = test.from;
-                Vec3& to = test.to;
-                if (map->Step(future, end, type, p->a54, p->a40, from, to)) {
+                const float* __restrict height = &p->a40;
+                const float* __restrict drop = &p->a54;
+                if (map->Step(future, end, type, *drop, *height, from, to)) {
                     Body* body = actor->body;
-                    Angles& motion = test.motion;
-                    Angles& path = test.path;
+                    Angles motion, path;
                     motion.FromVector(body->velocity);
                     path.FromPair(from, to);
                     if (motion.distance < 3.0f && !body->airborne &&
                         (motion.yaw == 0.0f ||
-                         (test.yaw = motion.yaw, test.targetYaw = path.yaw,
-                          NearAngle(test.yaw, test.targetYaw, g_yawTolerance))) &&
+                         NearAngle(motion.Yaw(), path.Yaw(), g_yawTolerance)) &&
                         (motion.pitch == 0.0f ||
-                         (test.pitch = motion.pitch, test.targetPitch = path.pitch,
-                          NearAngle(test.pitch, test.targetPitch, g_pitchTolerance))))
-                        goto advance;
+                         NearAngle(motion.Pitch(), path.Pitch(), g_pitchTolerance))) {
+                        Advance(distance);
+                        return current;
+                    }
                 }
             }
-            return current;
-advance:
-            ++current;
-            next = current;
-            lastDistance = distance = 9999.0f;
-            elapsed = 0.0f;
         }
     }
     return current;
