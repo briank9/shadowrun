@@ -3118,3 +3118,10 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - `lea ebx,[this+off]` before the null test, then `[ebx+4]` -> a list member helper taking the object pointer (`children.Add(child)`).
 - A call result stored in the slot of a variable still used afterwards -> it is an assignment to that variable (`base = Load(...)`). Only two swapped reloads left -> move the declaration of one of the two to the top.
 - Obfuscated floats (`movss [tmp],xmm0; mov eax,[tmp]; je`) -> copy `SecureFloat` from 008dc670 / 008dc5d0.
+
+## LESSONS: LIST WALKERS (Dec 22; 005d2be0 99.1 -> 100%, 005e1de0 85.6 -> 99.9%)
+- Dead stores of a small `{list, p, end}` struct plus a write-back at loop exit -> a walker bound to a const reference (`const EntryWalker& entry = EntryWalker(list);`, `mutable` position), kept alive because a volatile store can run later. Look for the volatile MEMBER (status, result, state), not volatile locals.
+- 4-byte slots permuted all over a function -> a shared state member may be missing `volatile`; `result = status = cond ? 3 : 2;` fixed every slot at once (005d2be0).
+- Inner-block locals share slots with outer floats in ours only, frame too short -> declare them before the loop and reset them inside (005e1de0, slot differences 220 -> 3).
+- Wrong registers from a length through to a scaled vector -> getter on the member (`Radius()`) plus a named scale factor (42 -> 8 wrong instructions). Operands swapped in `a < member + b` -> by-value getter on the member.
+- OPEN: 005e1de0, xmm0/xmm1 swapped in the first component of `point += advance`; untried: visible bodies of 005db8f0 and 005efdb0.

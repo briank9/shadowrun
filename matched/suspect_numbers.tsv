@@ -3,7 +3,6 @@ file	before	after (now in the file)	commit
 00516020_Skel_ComposeBoneMatrices.cpp	for (int index = 1; index < numBones; ++index) {	for (int index = 16; index < numBones; ++index) {	012d15ce4
 00559370_Obj_InitFromParamList.cpp	product.v[col] = (float)local.Dot(0, m, col);	product.v[col] = (float)local.Dot(16, m, col);	012d15ce4
 005d5b00_Session_BuildAndSubmitQuery.cpp	query.Begin(alternate, fallback, context, &flags, &key, filter, 0, queryMode, n * 2, 9999.0f);	query.Begin(alternate, fallback, context, &flags, &key, filter, 0, queryMode, n * 32, 9999.0f);	012d15ce4
-005e1de0_gaia_AIMap_PositionInfo_ctor_dtor.cpp	Id firstId(0xfe);	Id firstId(0xe);	012d15ce4
 00623570_Scene_UpdateItemsClamp.cpp	Sort_IndexArrayScratch(*p, sys->bodies[1], g_fScale);	Sort_IndexArrayScratch(*p, sys->bodies[0], g_fScale);	012d15ce4
 00623570_Scene_UpdateItemsClamp.cpp	ApplyStateTransition(a, 0, 1, 1);	ApplyStateTransition(a, 1, 0, 1);	012d15ce4
 0065f000_SortedArr_InsertKeyed.cpp	*d = d[-1];	*d = d[-3];	012d15ce4

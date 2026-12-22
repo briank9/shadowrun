@@ -1,4 +1,4 @@
-// STATUS: 85.6%
+// STATUS: 99.9% one operand order left (x of `point += advance`)
 #include <math.h>
 extern const float g_epsilon;
 struct Vec3 {
@@ -6,12 +6,14 @@ struct Vec3 {
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& p) : x(p.x), y(p.y), z(p.z) {}
-    Vec3 operator-(const Vec3& p) const { return Vec3(x-p.x, y-p.y, z-p.z); }
-    Vec3 operator+(const Vec3& p) const { return Vec3(x+p.x, y+p.y, z+p.z); }
-    Vec3 operator*(float s) const { return Vec3(x*s, y*s, z*s); }
-    Vec3& operator+=(const Vec3& p) { x+=p.x; y+=p.y; z+=p.z; return *this; }
-    float LengthSq() const { return x*x + y*y + z*z; }
-    float Length() const { return sqrtf(LengthSq()); }
+    Vec3& operator=(const Vec3& p) { x = p.x; y = p.y; z = p.z; return *this; }
+    float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
+    Vec3 operator-(const Vec3& p) const { return Vec3(X() - p.X(), Y() - p.Y(), Z() - p.Z()); }
+    Vec3 operator*(float s) const { Vec3 r; r.x = x*s; r.y = y*s; r.z = z*s; return r; }
+    Vec3& operator+=(const Vec3& p) { x += p.x; y += p.y; z += p.z; return *this; }
+    void Offset(const Vec3& v, float t) { x += v.x*t; y += v.y*t; z += v.z*t; }
+    float LengthSq() const { return X()*X() + Y()*Y() + Z()*Z(); }
+    float Length() const { return sqrtf(x*x + y*y + z*z); }
 };
 struct Bounds {
     int key[5];
@@ -25,11 +27,11 @@ struct Bounds {
 extern const Bounds g_invalid;
 struct Angles {
     float pitch, yaw, distance;
-    Angles(const Vec3&);                                     // 0x598270
+    Angles() {}
+    Angles& FromVector(const Vec3&);                         // 0x598270
 };
 struct Octant {
     int value;
-    Octant() : value(0) {}
     void FromAngle(const Angles&, Octant*);                  // 0x5efdb0
 };
 struct Id {
@@ -45,10 +47,8 @@ struct AIMap_PositionInfo {
     int score;
     short flags;
     Id id;
-    __forceinline AIMap_PositionInfo(const Vec3& p, float r, const Id&) : id(0xff) {
-        pos.x = p.x;
-        pos.y = p.y;
-        pos.z = p.z;
+    AIMap_PositionInfo(const Vec3& p, float r, const Id&) : id(0xff) {
+        pos = p;
         radius = r;
         score = 100;
         owner = 0;
@@ -60,7 +60,8 @@ typedef AIMap_PositionInfo Position;
 struct PositionList {
     int allocator;
     Position *first, *last, *limit;
-    volatile int count, reserved;
+    int count, reserved;
+    int Size() const { return first == 0 ? 0 : last - first; }
     PositionList() : first(0), last(0), limit(0), count(0), reserved(0) {}
     ~PositionList();                                        // 0x599460
     void Reserve(int);                                      // 0x5e0a40
@@ -70,6 +71,7 @@ int Scan_MaxFieldWithFilter(const PositionList*, const Position&, const Position
 struct Probe {
     int pad[3];
     float radius;
+    float Radius() const { return radius; }
     void Claim(const Bounds&, Bounds&, int, int);           // 0x5dbb80
     void Query(const Vec3&, Bounds&, int);                   // 0x5db8f0
     bool TryStep(const Bounds&, Bounds&, int, int);          // 0x5dc230
@@ -85,27 +87,20 @@ bool Probe::CanReach(const Bounds& from, const Bounds& to, const PositionList* l
     Claim(to, target, 1, 1);
     Vec3 offset;
     PositionList nearby;
-    Vec3 point = start.pos;
+    Vec3 point(start.pos);
     Vec3 delta = target.pos - start.pos;
-    struct Segment {
-        Vec3 advance, quarter;
-    } segment;
-    Vec3& quarter = segment.quarter;
-    quarter.x = delta.x * 0.25f + start.pos.x;
-    quarter.y = delta.y * 0.25f + start.pos.y;
-    quarter.z = delta.z * 0.25f + start.pos.z;
-    Vec3 threeQuarters;
-    threeQuarters.x = delta.x * 0.75f + start.pos.x;
-    threeQuarters.y = delta.y * 0.75f + start.pos.y;
-    threeQuarters.z = delta.z * 0.75f + start.pos.z;
+    Vec3 quarter(start.pos);
+    quarter.Offset(delta, 0.25f);
+    Vec3 threeQuarters(start.pos);
+    threeQuarters.Offset(delta, 0.75f);
     float length = delta.Length();
     if (length < g_epsilon) return true;
-    float step = radius * 0.6f;
-    Vec3& advance = segment.advance;
-    advance = delta * (step / length);
+    float step = Radius() * 0.6f;
     float travelled = step;
+    float scale = step / length;
+    Vec3 advance = delta * scale;
 
-    Id firstId(0xe);
+    Id firstId(0xfe);
     Position first(quarter, length / 3.0f, firstId);
     Id secondId(0xfe);
     Position second(threeQuarters, length / 3.0f, secondId);
@@ -114,7 +109,7 @@ bool Probe::CanReach(const Bounds& from, const Bounds& to, const PositionList* l
     if (list) {
         Position* it = list->first;
         Position* end = list->last;
-        nearby.Reserve(it ? end - it : 0);
+        nearby.Reserve(list->Size());
         for (; it != end; ++it) {
             if (!it->Overlaps(origin) && (it->Overlaps(first) || it->Overlaps(second)))
                 nearby.PushBack(*it);
@@ -124,7 +119,9 @@ bool Probe::CanReach(const Bounds& from, const Bounds& to, const PositionList* l
     Position goal(Vec3(target.pos.x, target.pos.y + 1.0f, target.pos.z), 0.4f, goalId);
     Bounds current(start);
     Bounds previous(start);
-    while (travelled < radius + length && current != g_invalid) {
+    Angles angles;
+    Octant direction, alternate;
+    while (travelled < Radius() + length && current != g_invalid) {
         point += advance;
         travelled += step;
         Bounds hit;
@@ -134,8 +131,9 @@ bool Probe::CanReach(const Bounds& from, const Bounds& to, const PositionList* l
             offset.x = point.x - current.pos.x;
             offset.y = point.y - current.pos.y;
             offset.z = point.z - current.pos.z;
-            Octant direction, alternate;
-            Angles angles(offset);
+            direction.value = 0;
+            alternate.value = 0;
+            angles.FromVector(offset);
             direction.FromAngle(angles, &alternate);
             Bounds next;
             if (!TryStep(current, next, direction.value, 2) &&
@@ -154,7 +152,7 @@ bool Probe::CanReach(const Bounds& from, const Bounds& to, const PositionList* l
             if (next == target) return true;
         }
     }
-    if ((target.pos - current.pos).LengthSq() < radius) return true;
+    if ((target.pos - current.pos).LengthSq() < Radius()) return true;
     return false;
 }
 }

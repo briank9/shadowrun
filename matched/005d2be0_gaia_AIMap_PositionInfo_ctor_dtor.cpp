@@ -1,4 +1,4 @@
-// STATUS: 99.1% two stores swapped in the iterator setup, eight 4-byte stack slots permuted; volatile iterator fields and explicit write-backs are a workaround
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -88,11 +88,19 @@ struct Entries {
     AIMap_PositionInfo* first;
     AIMap_PositionInfo* last;
     AIMap_PositionInfo* limit;
-    struct Iterator {
-        Entries* volatile list; AIMap_PositionInfo* volatile p; AIMap_PositionInfo* end;
-        Iterator() {}
-        AIMap_PositionInfo* Begin(Entries& e) { AIMap_PositionInfo* c = e.first; end = e.last; list = &e; return c; }
-    };
+    typedef AIMap_PositionInfo* iterator;
+    iterator begin() { return first; }
+    iterator end() { return last; }
+};
+// Walks a list. Bound to a const reference, so the position is mutable.
+struct EntryWalker {
+    Entries* list;
+    mutable Entries::iterator p;
+    Entries::iterator stop;
+    EntryWalker(Entries& e) : list(&e), p(e.begin()), stop(e.end()) {}
+    bool Valid() const { return p != stop; }
+    void Next() const { ++p; }
+    AIMap_PositionInfo& Get() const { return *p; }
 };
 struct Criteria {
     int flags, value, mode;
@@ -195,7 +203,7 @@ struct Search {
     AreaScore areaScore;
     CellScore cellScore;
     std::vector<Cell, GameAlloc<Cell> > results;
-    int status, result;
+    volatile int status, result;                // polled by other threads
     int areas[20];
     float scores[20];
     Candidate best[20];
@@ -294,24 +302,19 @@ void Search::Find()
             if (DistanceSquared(origin.pos, pos) > Range() * Range()) continue;
             int weight = 0;
             if (include.Count() > 0 && !include.Has(pos, 0)) weight = 2;
-            Entries::Iterator it;
-            AIMap_PositionInfo* cursor = it.Begin(criteria.entries);
-            it.p = cursor;
+            const EntryWalker& entry = EntryWalker(criteria.entries);
             AIMap_PositionInfo here(pos, radius);
             bool nearGoal = false;
             if (criteria.mode == 6 || criteria.mode == 8) {
                 if (here.Overlaps(AIMap_PositionInfo(goalPos, radius))) nearGoal = true;
             }
-            while (cursor != it.end) {
-                if (weight != 100) {
-                if (here.Overlaps(*cursor)) {
-                    AIMap_PositionInfo info(*cursor);
-                    if (info.rating == 100) { it.p = cursor; weight = 100; break; }
+            for (; entry.Valid() && weight != 100; entry.Next()) {
+                if (here.Overlaps(entry.Get())) {
+                    AIMap_PositionInfo info(entry.Get());
+                    if (info.rating == 100) { weight = 100; break; }
                     if (!nearGoal && ((weight < info.rating && info.rating != 0) ||
                                      (weight <= 0 && info.rating < weight))) weight = info.rating;
                 }
-                if (++cursor == it.end) it.p = cursor;
-                } else { it.p = cursor; break; }
             }
             if (weight == 100) continue;
             Cell point;
@@ -347,8 +350,7 @@ void Search::Find()
     }
     for (int i = 0; i < 20 && best[i].cell.unit != -1; ++i)
         results.push_back(best[i].cell);
-    status = results.size() && !cancel ? 3 : 2;
-    result = status;
+    result = status = results.size() && !cancel ? 3 : 2;
     Clock endTime = Counter();
     seconds = ToSeconds(endTime) - time;
 }
