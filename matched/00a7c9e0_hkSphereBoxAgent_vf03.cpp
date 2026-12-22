@@ -1,4 +1,4 @@
-// STATUS: 99.1% Stack slots differ for the absolute center and final timer stamp.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <math.h>
 #include <intrin.h>
@@ -6,11 +6,11 @@
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsMonitorStream;
 
+void ExtUse(unsigned*); // never called: only marks the timer stamp as address-taken
 struct TimerCommand {
     const char* name;
     unsigned time;
     int pad;
-    __forceinline void setTime() { _ReadWriteBarrier(); volatile unsigned lo = (unsigned)__rdtsc(); time = lo; }
 };
 struct MonitorStream {
     int pad0;
@@ -19,15 +19,18 @@ struct MonitorStream {
     char* end;
     static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-__forceinline void timerMark(const char* n) {
-    MonitorStream& s = MonitorStream::getInstance();
-    TimerCommand* h = (TimerCommand*)s.cur;
-    if (h < (TimerCommand*)s.end) {
-        h->name = n;
-        h->setTime();
-        s.cur = (char*)(h + 1);
-    }
-}
+#define TIMER_MARK(label, ticks) do {                                     \
+    MonitorStream& stream = MonitorStream::getInstance();                 \
+    TimerCommand* cmd = (TimerCommand*)stream.cur;                        \
+    if (cmd < (TimerCommand*)stream.end) {                                \
+        cmd->name = (label);                                              \
+        _ReadWriteBarrier();                                              \
+        (ticks) = (unsigned)__rdtsc();                                    \
+        _ReadWriteBarrier();                                              \
+        cmd->time = (ticks);                                              \
+        stream.cur = (char*)(cmd + 1);                                    \
+    }                                                                     \
+} while (0)
 
 struct Transform;
 struct __declspec(align(16)) Vec4 {
@@ -52,10 +55,10 @@ struct __declspec(align(16)) Vec4 {
     __forceinline int lessZero() const {
         return (x < 0.0f ? 8 : 0) | (y < 0.0f ? 4 : 0) | (z < 0.0f ? 2 : 0) | (w < 0.0f ? 1 : 0);
     }
-    __forceinline void mul3(float s) { x *= s; y *= s; z *= s; }
     __forceinline float normalize3() {
         float len = sqrtf(x*x + y*y + z*z);
-        mul3(1.0f / len);
+        const float& inv = 1.0f / len;
+        x *= inv; y *= inv; z *= inv;
         return len;
     }
     static __forceinline void flipSign(float& f, const float& sign) {
@@ -77,14 +80,17 @@ struct Transform {
     __forceinline void rotate(const Vec4& v, Vec4& out) const {
         const Vec4& a = axis[0];
         const Vec4& b = axis[1];
-        const Vec4& c = axis[2];
-        out.x = a.x * v.x + b.x * v.y + c.x * v.z;
-        out.y = a.y * v.x + b.y * v.y + c.y * v.z;
-        out.z = a.z * v.x + b.z * v.y + c.z * v.z;
+        out.x = a.x * v.x + b.x * v.y + axis[2].x * v.z;
+        out.y = a.y * v.x + b.y * v.y + axis[2].y * v.z;
+        out.z = a.z * v.x + b.z * v.y + axis[2].z * v.z;
         out.w = 0.0f;
     }
 };
-struct Shape { int header[4]; float radius; };
+struct Shape {
+    int header[4];
+    float radius;
+    float getRadius() const { return radius; }
+};
 struct Box : Shape { Vec4 halfExtents; };
 struct Body { const Shape* shape; int key; const Transform* transform; };
 struct Input { int filter; float tolerance; };
@@ -104,18 +110,27 @@ struct hkSphereBoxAgent {
     void getClosestPoints(const Body&, const Body&, const Input&, hkCdPointCollector&);
 };
 
-// Inlined sphere/box contact calculation, also present at 00a7d590.
-static __forceinline bool getClosestPoint(const Body& a, const Body& b, const Input& input, Contact& out) {
+// The contact calculation also appears at 00a7d590 and in the static twin 00a7ce50.
+// FUNCTION: 00a7c9e0
+void hkSphereBoxAgent::getClosestPoints(const Body& a, const Body& b,
+                                              const Input& input, hkCdPointCollector& collector) {
+    // The stamp is a plain address-taken local (dead ExtUse call), so the barrier forces the
+    // store/reload without a volatile access, which would turn stack packing off.
+    union { unsigned stamp; const Shape* sphere; } u;
+    if (0) ExtUse(&u.stamp);
+    TIMER_MARK("TtSphereBox", u.stamp);
+    hkCdPoint event(a, b);
+    Contact& out = event.contact;
     const Vec4& center = a.transform->translation;
-    Vec4 local, nearest, delta;
-    // Use the pending normal for the absolute coordinates until a face is chosen.
-    // Its unused fourth lane starts at zero here. The original leaves it unspecified
-    // on the inside path until it stores the signed distance.
-    Vec4& absPos = out.normal;
+    Vec4 local, absPos, nearest, delta;
+
     local.setTransformedInversePos(*b.transform, center);
-    const Box* box = static_cast<const Box*>(b.shape);
-    const Shape* sphere = a.shape;
+    // __restrict keeps the box load ahead of the sphere load/store.
+    const Box* __restrict box = static_cast<const Box*>(b.shape);
+    const Shape* sph = a.shape;
+    u.sphere = sph;
     const Vec4& extent = box->halfExtents;
+
     // Reflect into the positive octant and clamp the center to the box.
     absPos.setAbs(local);
     nearest.setMin(absPos, extent);
@@ -123,9 +138,9 @@ static __forceinline bool getClosestPoint(const Body& a, const Body& b, const In
     float distance;
     if (delta.lessZero() & 14) {
         float length = delta.normalize3();
-        distance = length - (box->radius + sphere->radius);
+        distance = length - (box->getRadius() + u.sphere->getRadius());
         if (distance > input.tolerance) {
-            return false;
+            goto finish;
         }
         delta.flipSign3(local);
         delta.negate3();
@@ -158,20 +173,12 @@ static __forceinline bool getClosestPoint(const Body& a, const Body& b, const In
             }
         }
         if (local[axis] < 0.0f) out.normal.negate4();
-        distance = distance - box->radius - sphere->radius;
+        distance = distance - box->getRadius() - u.sphere->getRadius();
     }
-    out.position.setAddMul(center, -distance - sphere->radius, out.normal);
+    out.position.setAddMul(center, -distance - u.sphere->getRadius(), out.normal);
     out.normal.w = distance;
-    return true;
-}
+    collector.addCdPoint(event);
 
-// FUNCTION: 00a7c9e0
-void hkSphereBoxAgent::getClosestPoints(const Body& a, const Body& b,
-                                        const Input& input, hkCdPointCollector& collector) {
-    timerMark("TtSphereBox");
-    hkCdPoint event(a, b);
-    if (getClosestPoint(a, b, input, event.contact)) {
-        collector.addCdPoint(event);
-    }
-    timerMark("Et");
+finish:
+    TIMER_MARK("Et", u.stamp);
 }

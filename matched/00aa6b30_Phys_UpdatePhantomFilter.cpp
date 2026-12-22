@@ -1,4 +1,5 @@
-// STATUS: 98.6% Both 569 bytes. The edi reload from the phantom parameter lands before the overlap helper call instead of after it
+// STATUS: MATCH
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy /arch:SSE2
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
@@ -126,7 +127,7 @@ struct hkpPhantom {
     virtual void updateShapeCollectionFilter();
     int pad_4[3];
     char m_collidable[0x40];                                              // +0x10
-    BroadPhaseHandle* getBroadPhaseHandle() { return (BroadPhaseHandle*)(m_collidable + 0x14); }
+    BroadPhaseHandle* getBroadPhaseHandle() { return J_((BroadPhaseHandle*)(m_collidable + 0x14)); }
     hkpCollidable* getCollidable() { return (hkpCollidable*)m_collidable; }
 };
 
@@ -230,16 +231,18 @@ void hkpWorld::updateFilterOnPhantom(hkpPhantom* p, int mode)
     ++lockCount;
     TimerListBegin("LtUpdateFilterOnPhantom", "Stbroadphase");
     hkLocalArray<HandlePair> hits(queryCapacity);
-    broadPhase->querySingle(p->getBroadPhaseHandle(), hits);
+    BroadPhase* bp = broadPhase;
+    bp->querySingle(p->getBroadPhaseHandle(), hits);
     TimerBegin("StUpdateOverlaps");
+    hkpPhantom* q = p;
     for (int i = 0; i < hits.getSize(); ++i) {
         BroadPhaseHandle* other = hits[i].b;
-        if (other != p->getBroadPhaseHandle())
-            updateFilterOnSinglePhantom(*(hkpPhantom* volatile*)&p, other->getOwner(), collisionFilter);
+        if (other != q->getBroadPhaseHandle())
+            { updateFilterOnSinglePhantom(q, other->getOwner(), collisionFilter); q = *(hkpPhantom* volatile*)&p; }
     }
     if (mode) {
         TimerBegin("StcollectionFilter");
-        p->updateShapeCollectionFilter();
+        q->updateShapeCollectionFilter();
     }
     unlock();
     TimerBegin("lt");

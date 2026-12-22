@@ -1,69 +1,127 @@
-// FUNCTION: 00a94ff0
-// STATUS: PARTIAL
-// FLAGS: /O1 /Gy
+// STATUS: 99.6% stock Havok processCollision (calcTimInfo, dot4xyz1); timer lo in union with f0; left: deltaTime spill at +0x1c instead of sharing the lo/f0 slot +0x18
+// FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
-extern "C" void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long g_tlsMonitor_195b8f8;
-struct MonStream { char pad[4]; char* cur; char pad2[4]; char* end; };
-__forceinline void MonBegin2(unsigned int a, unsigned int b) {
-    MonStream* s = (MonStream*)TlsGetValue(g_tlsMonitor_195b8f8);
-    if (s->cur < s->end) {
-        unsigned int* p = (unsigned int*)s->cur;
-        p[0] = a; p[3] = b;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        p[1] = t;
-        s->cur = (char*)(p + 4);
-    }
-}
-__forceinline void MonEnd(unsigned int a) {
-    MonStream* s = (MonStream*)TlsGetValue(g_tlsMonitor_195b8f8);
-    if (s->cur < s->end) {
-        unsigned int* p = (unsigned int*)s->cur;
-        p[0] = a;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        p[1] = t;
-        s->cur = (char*)(p + 3);
-    }
-}
-struct Vec3 { float x, y, z, w; };
-struct Motion { char pad[0x40]; Vec3 p40; Vec3 p50; float f5c; char pad60[0x3c]; float f9c; float fa0; };
-struct CdBody { char pad[0x08]; Motion* motion; };
-struct Input { char pad[0x04]; float f04; char pad08[0x18]; float f20; float f24; float f28; };
-struct hkGskfAgent {
-    char pad00[0x18];
-    float f18;
-    char pad1c[0x04];
-    Vec3 v20; // f20, f24, f28, f2c
-    void Fallback(CdBody* a, CdBody* b, Input* inp, void* out);
-    void vf05(CdBody* a, CdBody* b, Input* inp, void* out);
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsMonitorStream;         // 0x195b8f8
+
+struct TimerCommand { const char* name; unsigned time; };
+struct TimerBeginListCommand : TimerCommand { int pad; const char* firstSplit; };
+struct TimerSplitCommand : TimerCommand { int pad; };
+struct MonitorStream {
+    int pad0; char* cur; int pad8; char* end;
+    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-void hkGskfAgent::vf05(CdBody* a, CdBody* b, Input* inp, void* out) {
-    MonBegin2(0xfcf1d8, 0xfce7f4);
-    if (f18 == inp->f20) {
-        Motion* ma = a->motion;
-        Motion* mb = b->motion;
-        float dt = inp->f28;
-        float da[3] = { ma->p40.x - ma->p50.x, ma->p40.y - ma->p50.y, ma->p40.z - ma->p50.z };
-        float db[3] = { mb->p50.x - mb->p40.x, mb->p50.y - mb->p40.y, mb->p50.z - mb->p40.z };
-        float sa = dt * ma->f5c;
-        float sb = dt * mb->f5c;
-        float vx = da[0] * sa + db[0] * sb;
-        float vy = da[1] * sa + db[1] * sb;
-        float vz = da[2] * sa + db[2] * sb;
-        float w = (dt * ma->f9c) * (dt * mb->f9c) + ma->fa0 * mb->fa0;
-        if (v20.w >= inp->f04) {
-            float dot = v20.x * vx + v20.y * vy + v20.z * vz + w;
-            v20.w -= dot;
-            if (v20.w >= inp->f04) {
-                goto done;
+__forceinline void TimerBeginList(const char* n, const char* s, unsigned& lo) {
+    MonitorStream& m = MonitorStream::getInstance();
+    TimerBeginListCommand* h = (TimerBeginListCommand*)m.cur;
+    if (h < (TimerBeginListCommand*)m.end) {
+        h->name = n;
+        h->firstSplit = s;
+        _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&lo;
+        m.cur = (char*)(h + 1);
+    }
+}
+__forceinline void TimerCmd(const char* n, unsigned& lo) {
+    MonitorStream& m = MonitorStream::getInstance();
+    TimerSplitCommand* h = (TimerSplitCommand*)m.cur;
+    if (h < (TimerSplitCommand*)m.end) {
+        h->name = n;
+        _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&lo;
+        m.cur = (char*)(h + 1);
+    }
+}
+
+typedef float hkReal;
+struct hkSimdReal {
+    hkReal m_real;
+    __forceinline hkSimdReal(hkReal r) : m_real(r) {}
+    __forceinline operator hkReal() const { return m_real; }
+};
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    hkReal& operator()(int i) { return (&x)[i]; }
+    const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setMul4(hkReal s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
+    __forceinline void addMul4(hkReal s, const hkVector4& a) { x += s * a.x; y += s * a.y; z += s * a.z; w += s * a.w; }
+    __forceinline hkSimdReal dot4xyz1(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z) + w; }
+};
+struct hkTransform { hkVector4 c[4]; };
+struct hkSweptTransform {
+    hkVector4 m_centerOfMass0;
+    hkVector4 m_centerOfMass1;
+    hkVector4 m_rotation0;
+    hkVector4 m_rotation1;
+    hkVector4 m_centerOfMassLocal;
+    hkReal getInvDeltaTime() const { return m_centerOfMass1(3); }
+};
+struct hkMotionState {
+    hkTransform m_transform;
+    hkSweptTransform m_sweptTransform;
+    hkVector4 m_deltaAngle;
+    hkReal m_objectRadius;
+    const hkSweptTransform& getSweptTransform() const { return m_sweptTransform; }
+};
+struct hkpCdBody {
+    const void* m_shape;
+    unsigned m_shapeKey;
+    const hkMotionState* m_motion;
+    const hkMotionState* getMotionState() const { return m_motion; }
+};
+struct hkStepInfo { hkReal m_startTime; hkReal m_endTime; hkReal m_deltaTime; hkReal m_invDeltaTime; };
+struct hkpCollisionInput { int pad0; hkReal m_tolerance; char pad08[0x18];
+    hkReal getTolerance() const { return m_tolerance; } };
+struct hkpProcessCollisionInput : hkpCollisionInput { hkStepInfo m_stepInfo; };
+struct hkpProcessCollisionOutput;
+
+__forceinline void calcTimInfo(const hkMotionState& ms0, const hkMotionState& ms1, hkReal deltaTime, hkVector4& timOut, hkReal& f0)
+{
+    const hkSweptTransform& st0 = ms0.getSweptTransform();
+    const hkSweptTransform& st1 = ms1.getSweptTransform();
+    hkVector4 diff0; diff0.setSub4(st0.m_centerOfMass0, st0.m_centerOfMass1);
+    hkVector4 diff1; diff1.setSub4(st1.m_centerOfMass1, st1.m_centerOfMass0);
+    f0 = deltaTime * st0.getInvDeltaTime();
+    hkReal f1 = deltaTime * st1.getInvDeltaTime();
+    timOut.setMul4(f0, diff0);
+    timOut.addMul4(f1, diff1);
+    timOut(3) = f0 * ms0.m_deltaAngle(3) * ms0.m_objectRadius + f1 * ms1.m_deltaAngle(3) * ms1.m_objectRadius;
+}
+
+struct hkpGskfAgent {
+
+    void* m_vtbl;
+    int m_ref;
+    int m_contactMgr;
+    char m_cache[12];
+    hkReal m_timeOfSeparatingNormal;
+    hkReal m_allowedPenetration;
+    hkVector4 m_separatingNormal;
+    void processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& result);
+    void processCollisionNoTim(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& result);
+};
+
+// FUNCTION: 00a94ff0
+void hkpGskfAgent::processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& result)
+{
+    union { unsigned lo; hkReal f0; } u;
+    TimerBeginList("LtGskAgent", "StTim", u.lo);
+    if (m_timeOfSeparatingNormal != input.m_stepInfo.m_startTime)
+    {
+        hkVector4 timInfo;
+        calcTimInfo(*bodyA.getMotionState(), *bodyB.getMotionState(), input.m_stepInfo.m_deltaTime, timInfo, u.f0);
+        if (m_separatingNormal(3) > input.getTolerance())
+        {
+            m_separatingNormal(3) -= timInfo.dot4xyz1(m_separatingNormal);
+            if (m_separatingNormal(3) > input.getTolerance())
+            {
+                goto END;
             }
         }
     }
-    MonEnd(0xfce7e0);
-    f18 = inp->f24;
-    Fallback(a, b, inp, out);
-done:
-    MonEnd(0xfc9640);
+    TimerCmd("StGsk", u.lo);
+    m_timeOfSeparatingNormal = input.m_stepInfo.m_endTime;
+    processCollisionNoTim(bodyA, bodyB, input, result);
+END:
+    TimerCmd("lt", u.lo);
 }

@@ -1,0 +1,1 @@
+00443b20	100.0	493	16	default	improved from 98.7%: scratch-reg round robin shifted by temp count; random Tn subset sink in 3 stages (drop Tn on first Append, Tn(str.s) for ps, Tn(hScore) on GetStringFor, named int ht=hTimer)

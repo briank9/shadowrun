@@ -1,4 +1,4 @@
-// STATUS: 28.6% structure/calls/branches all right; original keeps 0 in ebx (xor ebx,ebx; cmp esi,ebx; &cache in ebp), ours uses test/imm 0 so every row shifts
+// STATUS: MATCH
 struct Tree { bool IsAncestorOf(void* t); };   // 0x488ca0
 extern void* g_tA;   // 0x1957a30
 extern void* g_t1;   // 0x1279618
@@ -176,7 +176,7 @@ struct Handler {
 extern Svc* g_svc;   // 0x1942c1c
 
 struct Cache { int v; };
-struct __declspec(align(8)) CacheIter {
+struct CacheIter {
   Cache* c;
   int b;
   CacheIter(Cache* p) : c(p), b(0) {}
@@ -217,9 +217,9 @@ struct srCinema {
 void srCinema::vf0F()
 {
   Svc* svc = g_svc;
-  __declspec(align(8)) CacheIter it(&g_world->cache);
-  it.Reclaim();
   {
+    CacheIter it(&g_world->cache);
+    it.Reclaim();
     for (Entry* e = it.Next(); e != 0; e = it.Next()) {
       it.Release();
       if (e->tree->IsAncestorOf(g_tA) && pending) {
@@ -229,7 +229,7 @@ void srCinema::vf0F()
     }
   }
   {
-    it = CacheIter(&cache);
+    CacheIter it(&cache);
     it.Reclaim();
     for (Entry* e = it.Next(); e != 0; e = it.Next()) {
       it.Release();

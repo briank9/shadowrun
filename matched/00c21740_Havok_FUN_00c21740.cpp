@@ -1,53 +1,32 @@
-// STATUS: 98.6%
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// 48 floats = 3 x 4 hkVector4; x87 fadd operand order follows per-vector add4 helper form (hill-climbed).
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct hkVector4 { float v[4];
+  __forceinline float& operator()(int i) { return v[i]; }
+  __forceinline const float& operator()(int i) const { return v[i]; }
+  __forceinline void add4L(const hkVector4& a) { for (int i = 0; i < 4; i++) v[i] += a.v[i]; }
+  __forceinline void add4U(const hkVector4& a) { v[0] += a.v[0]; v[1] += a.v[1]; v[2] += a.v[2]; v[3] += a.v[3]; }
+  __forceinline void add4X(const hkVector4& a) { for (int i = 0; i < 4; i++) v[i] = v[i] + a.v[i]; }
+  __forceinline void add4O(const hkVector4& a) { for (int i = 0; i < 4; i++) (*this)(i) += a(i); }
+  __forceinline void add4P(const hkVector4& a) { const float* s = a.v; for (int i = 0; i < 4; i++) v[i] += s[i]; }
+  __forceinline void add4D(const hkVector4& a) { const float& q = a.v[0]; for (int i = 0; i < 4; i++) v[i] += a.v[i]; }
+};
+struct M4 { hkVector4 c[4]; };
+struct S { M4 m[3]; };
 // FUNCTION: 00c21740
-// FLAGS: /O2 /Gy /fp:strict
-void Arr48_Add(float* a, const float* b) {
-    a[0] += b[0];
-    a[1] += b[1];
-    a[2] += b[2];
-    a[3] += b[3];
-    a[4] += b[4];
-    a[5] += b[5];
-    a[6] += b[6];
-    a[7] += b[7];
-    a[8] += b[8];
-    a[9] += b[9];
-    a[10] += b[10];
-    a[11] += b[11];
-    a[12] += b[12];
-    a[13] += b[13];
-    a[14] += b[14];
-    a[15] += b[15];
-    a[16] += b[16];
-    a[17] += b[17];
-    a[18] += b[18];
-    a[19] += b[19];
-    a[20] += b[20];
-    a[21] += b[21];
-    a[22] += b[22];
-    a[23] += b[23];
-    a[24] += b[24];
-    a[25] += b[25];
-    a[26] += b[26];
-    a[27] += b[27];
-    a[28] += b[28];
-    a[29] += b[29];
-    a[30] += b[30];
-    a[31] += b[31];
-    a[32] += b[32];
-    a[33] += b[33];
-    a[34] += b[34];
-    a[35] += b[35];
-    a[36] += b[36];
-    a[37] += b[37];
-    a[38] += b[38];
-    a[39] += b[39];
-    a[40] += b[40];
-    a[41] += b[41];
-    a[42] += b[42];
-    a[43] += b[43];
-    a[44] += b[44];
-    a[45] += b[45];
-    a[46] += b[46];
-    a[47] += b[47];
+void Arr48_Add(S* a, const S* b) {
+  a->m[0].c[0].add4X(b->m[0].c[0]);
+  a->m[0].c[1].add4O(b->m[0].c[1]);
+  a->m[0].c[2].add4O(b->m[0].c[2]);
+  a->m[0].c[3].add4P(b->m[0].c[3]);
+  a->m[1].c[0].add4D(b->m[1].c[0]);
+  a->m[1].c[1].add4O(b->m[1].c[1]);
+  a->m[1].c[2].add4X(b->m[1].c[2]);
+  a->m[1].c[3].add4U(b->m[1].c[3]);
+  a->m[2].c[0].add4L(b->m[2].c[0]);
+  a->m[2].c[1].add4P(b->m[2].c[1]);
+  a->m[2].c[2].add4U(b->m[2].c[2]);
+  a->m[2].c[3].add4P(b->m[2].c[3]);
 }
+

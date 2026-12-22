@@ -1,0 +1,1 @@
+00a7c9e0	100.0	300	4	/O2 /Gy	improved from 99.4%: MATCH. Ported 00a7ce50: natural body, non-volatile address-taken stamp (dead `if (0) ExtUse(&u.stamp)` + `_ReadWriteBarrier()`) in a union with the sphere pointer, `const Box* __restrict box`; no dummy refs needed in the rotate

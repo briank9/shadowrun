@@ -2,8 +2,9 @@
 // FUNCTION: 0x00b64d80
 // FLAGS: /O2 /Gy
 // NAME: Havok_FUN_00b64d80
-// STATUS: 71.7% VS2005 draft (558/562B, cached Allocator* al = TlsGetValue(g_tlsIdx) in cases 7 and 2)
+// STATUS: 99.3% hkInt16 refcount, local Allocator in the tail, field-wise c0 copy, inline MakeWrapA(mem, a, b, c, const unsigned char& d) with aa/bb locals; left: tail CtorWrap args f1c in edi (orig ecx) and f14 in ecx (orig ebp)
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Mat3 {
     unsigned int m[12]; // 0x30 bytes
     void CopyFrom(const Mat3* src); // 0x504370
@@ -19,7 +20,7 @@ struct RefObj {
     virtual void v08();
     virtual int GetType();          // 0x0c
     unsigned short memSizeAndFlags; // 0x04
-    unsigned short refCount;        // 0x06
+    short refCount;                 // 0x06
 
     void addReference() {
         if (memSizeAndFlags != 0) {
@@ -77,12 +78,20 @@ struct WrapShape : RefObj {
     WrapShape* CtorWrap(unsigned int a, unsigned int b, RefObj* c, unsigned int d); // 0xabda60
 };
 
+struct WrapShape;
 struct Allocator {
     void* Alloc(int size, int tag); // 0xa49c70
 };
 
 extern "C" __declspec(dllimport) Allocator* __stdcall TlsGetValue(int tlsIdx); // 0x198b184
-extern int g_tlsIdx;          // 0x195b754
+extern int g_tlsIdx;
+__forceinline WrapShape* MakeWrapA(void* mem, unsigned int a, unsigned int b, RefObj* c, const unsigned char& d) { unsigned int aa = a; unsigned int bb = b; return ((WrapShape*)mem)->CtorWrap(aa, bb, c, d); }
+__forceinline WrapShape* MakeWrapB(void* mem, unsigned int a, unsigned int b, RefObj* c, unsigned char d) { return ((WrapShape*)mem)->CtorWrap(a, b, c, d); }
+__forceinline WrapShape* MakeWrapC(void* mem, const unsigned int& a, const unsigned int& b, RefObj* c, const unsigned char& d) { return ((WrapShape*)mem)->CtorWrap(a, b, c, d); }
+__forceinline WrapShape* MakeWrapD(void* mem, RefObj* c, unsigned int a, unsigned int b, bool d) { return ((WrapShape*)mem)->CtorWrap(a, b, c, d); }
+__forceinline WrapShape* MakeWrapE(void* mem, RefObj* c, WrapShape* s) { return ((WrapShape*)mem)->CtorWrap(s->f14, s->f18, c, s->f1c); }
+__forceinline WrapShape* MakeWrapF(void* mem, RefObj* c, const WrapShape& s) { return ((WrapShape*)mem)->CtorWrap(s.f14, s.f18, c, s.f1c); }
+          // 0x195b754
 
 WrapShape* Havok_FUN_00b64d80(WrapShape* shape) {
     SrcShape* src = shape->child;
@@ -109,7 +118,11 @@ WrapShape* Havok_FUN_00b64d80(WrapShape* shape) {
         child = d;
         d->m20.CopyFrom(&src->m20);
         d->m50.CopyFrom(&src->m60);
-        d->f80 = src->c0;
+        d->f80.d[0] = src->c0.d[0];
+        d->f80.d[1] = src->c0.d[1];
+        d->f80.d[2] = src->c0.d[2];
+        d->f80.d[3] = src->c0.d[3];
+        d->f80.d[4] = src->c0.d[4];
         break;
     }
     case 18:
@@ -119,9 +132,10 @@ WrapShape* Havok_FUN_00b64d80(WrapShape* shape) {
     default:
         return 0;
     }
-    void* mem = TlsGetValue(g_tlsIdx)->Alloc(0x2c, 0x2a);
+    Allocator* al = TlsGetValue(g_tlsIdx);
+    void* mem = al->Alloc(0x2c, 0x2a);
     ((RefObj*)mem)->memSizeAndFlags = 0x2c;
-    WrapShape* res = ((WrapShape*)mem)->CtorWrap(shape->f14, shape->f18, child, shape->f1c);
+    WrapShape* res = MakeWrapA(mem, shape->f14, shape->f18, child, shape->f1c);
     child->removeReference();
     return res;
 }
