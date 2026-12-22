@@ -3006,3 +3006,9 @@ For the siblings (untested there) start from matched/006d1920_PixelStorm_TriTube
 - Sums where y is squared before x -> `X()/Y()/Z()` getters in the length TOGETHER with a difference built by `-=`.
 - `size()` called instead of inlined at a late site -> inline budget: `__forceinline` accessor, or move the loop into a `__forceinline` helper.
 - Local vector's `first` loaded twice, or the zero stores after its destructor merged -> a callee taking it by const reference has a visible body.
+
+## LESSONS: TWO MATRIX PRODUCTS IN ONE FUNCTION (Dec 22; 0096ba50 49.3 -> 83.1%, first 497 of 672 instructions exact)
+- Two products influence each other: score them separately, and change the accessors of the EARLIER one (0096ba50 and 00968600 are both stuck on their last product). `mulsd` roles wrong all through an inlined 3x3 product -> read one matrix through `const float& At(i, j)`, the other directly; vary the two sides separately.
+- Spill slots of an inlined helper rotated within a group -> split the function into `{ }` blocks with their own locals of the right type (`Vec3` in one, `Quat` in the other); declaration order does nothing.
+- First of two identical normalizes scheduled differently -> name the length in the helper, and bind the second call's source to a `const Vec3&` before the first call.
+- Extra copy instructions around a matrix copy -> user-written `Vec3::operator=`, compiler-made `Matrix::operator=`.
