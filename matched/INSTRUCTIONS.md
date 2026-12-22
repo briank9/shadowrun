@@ -2830,3 +2830,12 @@ More from 008f33c0 (28.2 -> 100%, camera frustum):
 - `mov [slot],const` read back right away for a by-value struct argument -> reuse the struct already passed to an earlier call.
 - Same-size locals in swapped slots, renaming and reordering do nothing -> give unused call results their own temporary.
 - `addsd` operands swapped in only SOME copies of an inlined helper -> vary the helper's signature first (whole struct by value, Vec3 by value, pointer), crossed with how each call names its object (`p[i]` or `obj.planes[i]`), before any operand search (9,000 operand variants failed here).
+
+More for the HUD family, from 0092a1b0 (35.7 -> 99.2%):
+- An address-taken local shares a slot with inline-call temporaries, ours gets its own -> a temporary bound to a reference, `const Vec2& pos = Vec2().Set(a, b);`; named variables never shared.
+- `lea edx,[4*i]; add ecx,edx; push; mov ecx,[ecx]` before the arguments -> an inline method on the element wrapper taking its arguments by const reference.
+- `mov ecx,[vec]; lea ecx,[ecx+4*k]` right after `fld1` -> a vector `operator[]` (`T* p = first; p += n; return *p;`), not a raw pointer member.
+- `first/last/end = 0` stores kept after an inlined destructor -> that object is in the SAME block as another object destroyed after it.
+- `mov eax,[edi]; xor edi,edi; cmp eax,edi; mov [slot],eax` -> `p = s.data; data = p; if (p) ...`, not a second read of the member.
+- `xor ebx,ebx` at the top and `cmp reg,ebx` everywhere, original has `test` -> the count of zero uses is just over cl's threshold. Change one zero constant as a test: if the rest snaps into place, only that count is wrong.
+- OPEN (0092a1b0): WS::operator= needs one zero use fewer than a plain Release(); `this->~WS()` is a workaround that costs 4 instructions.

@@ -1,242 +1,264 @@
-// STATUS: 35.7% structure/calls/frame (0x80, and esp,-8, EH 4 states) match; ebx/edi swapped for loop vars, packed vs scalar double narrowing (cvtpd2ps vs cvtsd2ss), Entry(tex) push not sunk into branches, ObjVec dtor zero-stores eliminated
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-#define _SECURE_SCL 0
-#include <vector>
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
-void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
-extern void* g_heap;                    // 0x11e86d8
+// STATUS: 99.2% 603 of 607 instructions exact. Left: add esp,0x10 and the IAT load after Text_ExpandTimeTokens are swapped (3 rows), one EH state number is 5 instead of 4;
+// both come from the explicit this->~WS() in WS::operator= (without it the zero constant takes ebx for the whole function, 13.6%).
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+void __stdcall Mem_FreeOrRelease(void*, void*) throw();             // 00466680
+void __stdcall Ordinal_5020(int, int, int*);                        // 00bbb572
+extern void* g_heap;                                               // 011e86d8
 
 struct WS {
-    wchar_t* s;
-    WS() : s(0) {}
-    WS(const wchar_t* p);               // 0x467320
-    static void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
-    long* Rc() const { return (long*)((char*)s - 4); }
-    ~WS() { if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free((char*)s - 4); } }
-    WS& operator=(const WS& o) {
-        if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free((char*)s - 4); }
-        s = o.s;
-        if (s != 0) InterlockedIncrement(Rc());
+    const wchar_t* data;
+    void Assign(const wchar_t*);                                   // 00467320
+    void Set(const wchar_t*);                                      // 00467860
+    WS() : data(0) {}
+    __forceinline WS(const wchar_t* s) { Assign(s); }
+    WS(const WS& s) : data(s.data) { Retain(); }
+    long* Count() const { return (long*)data - 1; }
+    __forceinline void Retain() { if (data) InterlockedIncrement(Count()); }
+    static __forceinline void Free(long* p) { Mem_FreeOrRelease(p, g_heap); }
+    __forceinline void Release() {
+        if (data && InterlockedDecrement(Count()) == 0)
+            Free(Count());
+    }
+    __forceinline WS& operator=(const WS& s) {
+        this->~WS();
+        const wchar_t* p = s.data; data = p;
+        if (p) InterlockedIncrement((long*)p - 1);
         return *this;
     }
+    __forceinline ~WS() { Release(); }
 };
+void __cdecl FormatWideStringAlloc(WS*, const wchar_t*, ...);      // 00412400
+struct Value {
+    char pad[0x2c];
+    Value();                                                       // 00586510
+    ~Value();                                                      // 005865e0
+    void Set(float);                                               // 00585950
+    void Set(const WS&);                                           // 00585fa0
+};
+template<class T> struct Vector {
+    int allocator;
+    T *first, *last, *end;
+    unsigned Size() const { return !first ? 0 : unsigned(last - first); }
+    T& operator[](int n) { T* p = first; p += n; return *p; }
+    struct It { T* p; It() {} It(T* q) : p(q) {} It operator+(int n) const { It t = *this; t.p += n; return t; } };
+    void Append(const T&);                                         // 005a7fd0
+    void Insert(It, unsigned, const T&);                           // 00924c50
+    struct Cursor { T* p; Cursor() {} };
+    Cursor Erase(It, It);                                          // 009245f0
+    It Begin() { return It(first); }
+    It End() { return It(last); }
+    __forceinline void Resize(unsigned count, T value) {
+        if (Size() < count)
+            Insert(End(), count - Size(), value);
+        else if (count < Size())
+            Erase(Begin() + count, End());
+    }
+    __forceinline void Resize(unsigned count) { Resize(count, T()); }
+};
+struct Arguments : Vector<Value> {
+    Arguments() { first = 0; last = 0; end = 0; }
+    __forceinline ~Arguments() {
+        if (first) {
+            Value* limit = last;
+            for (Value* v = first; v != limit; ++v) v->~Value();
+            Mem_FreeOrRelease(first, g_heap);
+        }
+        first = 0; last = 0; end = 0;
+    }
+};
+WS Text_ExpandTimeTokens(const WS&, Arguments*, void*);            // 00588f90
 
+struct Pair;
 struct Vec2 {
     float x, y;
     Vec2() {}
     Vec2(float a, float b) : x(a), y(b) {}
+    Vec2& Set(const Vec2& a, const Pair& b);
+    Vec2& operator+=(const Vec2& v) { x += v.x; y += v.y; return *this; }
+    Vec2& operator=(const Vec2& v) { x = v.x; y = v.y; return *this; }
 };
-inline Vec2 Mul(const Vec2& a, const Vec2& b) { return Vec2((double)a.x * b.x, (double)a.y * b.y); }
-inline Vec2 Add(const Vec2& a, const Vec2& b) { return Vec2((double)a.x + b.x, (double)a.y + b.y); }
+struct Pair {
+    float x, y;
+    Pair& Scale(float sx, float sy) { x *= sx; y *= sy; return *this; }
+    float X() const { return x; }
+    float Y() const { return y; }
+};
+__forceinline Vec2& Vec2::Set(const Vec2& a, const Pair& b) { x = a.x + b.X(); y = a.y + b.Y(); return *this; }
 struct Rect {
-    float x, y, z, w;
-    Rect() { x = y = z = w = 0.0f; }
-    Rect(float x0, float y0, float x1, float y1) : x(x0), y(y0), z(x1), w(y1) {}
+    float x, y, right, bottom;
+    Rect() { x = y = right = bottom = 0; }
+    Rect(float a, float b, float c, float d) : x(a), y(b), right(c), bottom(d) {}
 };
-
-struct RIt { Rect* p; RIt() {} RIt(Rect* q) : p(q) {} };
-struct RVec {
-    int al;
-    Rect* first;
-    Rect* last;
-    Rect* end;
-    unsigned size() const { return first == 0 ? 0 : last - first; }
-    void _Insert_n(Rect* where, unsigned n, const Rect& v);   // 0x924c50
-    RIt erase(Rect* f, Rect* l);                              // 0x9245f0
-    __forceinline void resize(unsigned n, Rect v) {
-        if (size() < n) _Insert_n(last, n - size(), v);
-        else if (n < size()) erase(first + n, last);
-    }
-    __forceinline void resize(unsigned n) { resize(n, Rect()); }
-    Rect& operator[](unsigned i) { return first[i]; }
+struct Color { float r,g,b,a; };
+struct Label {
+    unsigned value;
+    const wchar_t* Text();                                        // 004ea990
 };
-
-struct Obj {
-    int d[11];
-    Obj();                    // 0x586510
-    ~Obj();                   // 0x5865e0
-    void SetValue(float v);   // 0x585950
+struct Sprite;
+struct Game {
+    char pad[0xec];
+    Label locked, empty;
+    char padf4[0x108-0xf4];
+    Label balance, balance2;
+    char pad110[0x124-0x110];
+    Label title, previous, next, item, selection;
+    char pad138[0x1a0-0x138];
+    Label ownedPrice;
+    const Color& GetColor(int);                                    // 0078bd60
+    void Layout(const Vec2&, int, int, Vec2&, const Vec2&);        // 0078bb50
+    void DrawText(int, const Vec2&, const WS&, const Color&, int, float); // 0078d000
 };
-struct ObjVec {
-    int al;
-    Obj* first;
-    Obj* last;
-    Obj* end;
-    ObjVec() : first(0), last(0), end(0) {}
-    static void Destroy(Obj* f, Obj* l) { for (; f != l; ++f) f->~Obj(); }
-    void Tidy() {
-        if (first != 0) {
-            Destroy(first, last);
-            Mem_FreeOrRelease(first, g_heap);
+struct Sprite {
+    void Draw(const Vec2&, const Vec2&, Game*, int, int, float);   // 0078ad20
+    void DrawColored(const Vec2&, const Vec2&, const Color&, int, int, Game*, float); // 00789fc0
+};
+struct Sprites {
+    int allocator;
+    Sprite **first, **last, **end;
+    int pad[2];
+    struct Iterator {
+        Sprites* owner;
+        Sprite **node, **end;
+        Iterator() : node(0), end(0) {}
+        bool Valid() const { return node != end; }
+        Sprite** Get() const { return node; }
+        void Next() { ++node; }
+        Iterator& operator++() { ++node; return *this; }
+        void operator=(const Iterator& rhs) {
+            owner = rhs.owner;
+            if (owner) {
+                node = rhs.node;
+                end = owner->last;
+            }
         }
-        first = 0, last = 0, end = 0;
-    }
-    ~ObjVec() { Tidy(); }
-    void push_back(const Obj& o);  // 0x5a7fd0
-};
-WS __cdecl Text_ExpandTimeTokens(const WS& s, ObjVec& v, int flags);   // 0x588f90
-int __stdcall Ordinal_5020(int a, int b, unsigned* out);                 // 0xbbb572
-
-struct Coded { int d; const wchar_t* Decode(); };  // 0x4ea990
-
-struct Owner {
-    char pad_0[0x108];
-    Coded c108;
-    Coded c10c;
-    void Calc(const Vec2& p, int h, int v, Vec2& out, const Vec2& scale);   // 0x78bb50
-    int Entry(int i);                                                       // 0x78bd60
-    void Fmt(int a, Vec2* p, WS* s, int e, int mode, float f);              // 0x78d000
-};
-struct Item;
-struct Slot;
-struct Item {
-    void Fwd(Vec2* p, Vec2* scale, Owner* o, int h, int v, float f);              // 0x78ad20
-    void Build(Vec2* p, Vec2* scale, int e, int h, int v, Owner* o, float f);     // 0x789fc0
-};
-struct Slot {
-    Item* p;
-    void Fwd(Vec2* a, Vec2* s, Owner* o, int h, int v, float f) { p->Fwd(a, s, o, h, v, f); }
-    void Build(Vec2* a, Vec2* s, int e, int h, int v, Owner* o, float f) { p->Build(a, s, e, h, v, o, f); }
-};
-struct ItemList;
-struct ItemIt { ItemList* owner; Item** p; Item** e; };
-struct ItemList {
-    int a;
-    Item** first;
-    Item** last;
-    ItemIt* Begin(ItemIt* out);     // 0x91de90
+        __forceinline void Draw(const Vec2& pos, const Vec2& scale, Game*& game, const int& h, const int& v) {
+            while (node != end) {
+                (*node)->Draw(pos, scale, game, h, v, -1.0f);
+                ++node;
+            }
+        }
+    };
+    __declspec(noalias) Iterator Begin();                                              // 0091de90
 };
 struct Player {
-    char pad_0[0x440];
-    unsigned k440;
-    bool coded;
-    char pad_445[0x44c - 0x445];
-    int c44c;
-    int c450;
-    unsigned v454;
+    char pad[0x440];
+    unsigned value;
+    bool protectedValue;
+    int unused, a, b;
+    unsigned mask;
+    static __forceinline unsigned Decode(unsigned m, unsigned v) { return (~m & v) | (~v & m); }
+    __forceinline int Balance() const {
+        if (protectedValue) {
+            int out;
+            Ordinal_5020(a, b, &out);
+            return out;
+        }
+        return Decode(value, mask);
+    }
+    bool Has(int);                                                // 0077d060
+};
+struct SpriteRef {
+    Sprite* sprite;
+    Sprite* operator->() const { return sprite; }
+    __forceinline void Draw(const Vec2& pos, const Vec2& scale, Game*& game, const int& h, const int& v, float f) const { sprite->Draw(pos, scale, game, h, v, f); }
+    __forceinline void DrawColored(const Vec2& pos, const Vec2& scale, const Color& c, const int& h, const int& v, Game*& game, float f) const { sprite->DrawColored(pos, scale, c, h, v, game, f); }
+};
+struct TextStyle {
+    Vec2 offset;
+    int color, font;
 };
 
 struct Rig {
-    char pad_0[0x10];
-    float sx, sy;
-    Owner* owner;
-    char pad_1c[0xe0 - 0x1c];
-    int sel;
-    char pad_e4[0x108 - 0xe4];
-    RVec rects;
-    char pad_118[0x1e8 - 0x118];
-    WS* names;
-    char pad_1ec[0x1fc - 0x1ec];
-    int texA;
-    int texB;
-    char pad_204[0x244 - 0x204];
-    Vec2 base;
-    int h24c;
-    int v250;
-    ItemList list;
-    char pad_260[0x26c - 0x260];
-    Vec2 base2;
-    int h274;
-    int v278;
-    int i27c;
+    char pad0[0x10];
+    Vec2 factor;
+    Game* game;
+    char pad1c[0xe0-0x1c];
+    int selected;
+    char pade4[0x108-0xe4];
+    Vector<Rect> bounds;
+    char pad118[0x1e4-0x118];
+    Vector<WS> names;
+    char pad1f4[0x1fc-0x1f4];
+    int normal, highlight;
+    char pad204[0x244-0x204];
+    Vec2 offset;
+    int horizontal, vertical;
+    Sprites background;
+    Vec2 listStart;
+    int listHorizontal, listVertical, rowFont;
     Vec2 step;
-    int e288;
-    int e28c;
-    std::vector<Slot> items;
-    char pad_2a0[0x2a8 - 0x2a0];
-    Vec2 r0;
-    Vec2 r1;
-    Vec2 off1;
-    int e2c0;
-    int i2c4;
-    Vec2 off2;
-    int e2d0;
-    int i2d4;
-    void Update(float x, float y, int a, Player* pl, int b, int c);
+    int iconColor, iconHighlight;
+    Vector<SpriteRef> icons;
+    char pad2a0[0x2a8-0x2a0];
+    Vec2 hitOffset, hitExtent;
+    TextStyle balance, title;
+    void Update(Vec2, int, Player*, int, int);
 };
 
 // FUNCTION: 0092a1b0
-void Rig::Update(float x, float y, int a, Player* pl, int b, int c)
-{
-    int n = items.size();
-    if (sel < 0) sel = 3;
-    if (sel >= 4) sel = 0;
-    Vec2 scale(sx, sy);
-    Vec2 pos;
-    owner->Calc(base, h24c, v250, pos, scale);
-    pos.x = (double)x + pos.x;
-    pos.y = (double)y + pos.y;
-    {
-        ItemIt tmp;
-        ItemIt* it = list.Begin(&tmp);
-        if (it->owner) {
-            Item** p = it->p;
-            Item** end = it->owner->last;
-            for (; p != end; ++p)
-                (*p)->Fwd(&pos, &scale, owner, h24c, v250, -1.0f);
-        }
-    }
-    Vec2 pos2;
-    owner->Calc(base2, h274, v278, pos2, scale);
-    pos2.x = (double)x + pos2.x;
-    pos2.y = (double)y + pos2.y;
-    rects.resize(n);
-    for (int i = 0; i < n; i += 2) {
+void Rig::Update(Vec2 at, int, Player* player, int, int) {
+    Pair ofs;
+    int count = icons.Size();
+    if (selected < 0) selected = 3;
+    if (selected >= 4) selected = 0;
+    Vec2 scale;
+    scale = factor;
+    Vec2 origin;
+    game->Layout(offset, horizontal, vertical, origin, scale);
+    origin += at;
+    Sprites::Iterator cursor;
+    cursor = background.Begin();
+    cursor.Draw(origin, scale, game, horizontal, vertical);
+    Vec2 row;
+    game->Layout(listStart, listHorizontal, listVertical, row, scale);
+    row += at;
+    bounds.Resize(count);
+    for (int i = 0; i < count; i += 2) {
         int k = i / 2;
-        int tex;
-        if (k == sel) {
-            int e = owner->Entry(e28c);
-            items[i].Build(&pos, &scale, e, h24c, v250, owner, -1.0f);
-            e = owner->Entry(e288);
-            items[i + 1].Build(&pos, &scale, e, h24c, v250, owner, -1.0f);
-            tex = texB;
+        if (k == selected) {
+            {
+                const Color& c = game->GetColor(iconHighlight);
+                icons[i].DrawColored(origin, scale, c, horizontal, vertical, game, -1.0f);
+            }
+            {
+                const Color& c = game->GetColor(iconColor);
+                icons[i + 1].DrawColored(origin, scale, c, horizontal, vertical, game, -1.0f);
+            }
+            const Color& c = game->GetColor(highlight);
+            game->DrawText(rowFont, row, names[k], c, 2, 1);
         } else {
-            items[i].Fwd(&pos, &scale, owner, h24c, v250, -1.0f);
-            items[i + 1].Fwd(&pos, &scale, owner, h24c, v250, -1.0f);
-            tex = texA;
+            icons[i].Draw(origin, scale, game, horizontal, vertical, -1.0f);
+            icons[i + 1].Draw(origin, scale, game, horizontal, vertical, -1.0f);
+            const Color& c = game->GetColor(normal);
+            game->DrawText(rowFont, row, names[k], c, 2, 1);
         }
-        int e = owner->Entry(tex);
-        owner->Fmt(i27c, &pos2, &names[k], e, 2, 1.0f);
-        float rx = (double)r0.x * scale.x + pos2.x;
-        float ry = (double)r0.y * scale.y + pos2.y;
-        rects[k] = Rect(rx, ry, (double)r1.x * scale.x + rx, (double)r1.y * scale.y + ry);
-        pos2.x = (double)step.x * scale.x + pos2.x;
-        pos2.y = (double)scale.y * step.y + pos2.y;
+        float x = row.x + hitOffset.x * scale.x;
+        float y = row.y + hitOffset.y * scale.y;
+        bounds[k] = Rect(x, y, x + hitExtent.x * scale.x, y + hitExtent.y * scale.y);
+        row.x += step.x * scale.x;
+        row.y += scale.y * step.y;
     }
-    WS s3;
-    Vec2 o = off1;
-    Vec2 m = Mul(o, scale);
-    Vec2 p3;
-    p3.x = (double)m.x + pos.x;
-    p3.y = (double)m.y + pos.y;
     {
-    ObjVec v;
-    v.push_back(Obj());
-    unsigned val;
-    if (pl->coded) {
-        unsigned t;
-        Ordinal_5020(pl->c44c, pl->c450, &t);
-        val = t;
-    } else {
-        unsigned a = pl->v454, b = pl->k440;
-        val = (~a & b) | (~b & a);
+    WS text;
+    ofs = (const Pair&)balance.offset;
+    ofs.Scale(scale.x, scale.y);
+    const Vec2& pos = Vec2().Set(origin, ofs);
+    Arguments args;
+    args.Append(Value());
+    args[0].Set(float(player->Balance()));
+    text = Text_ExpandTimeTokens(game->balance.Text(), &args, 0);
+    {
+        const Color& c = game->GetColor(balance.color);
+        game->DrawText(balance.font, pos, text, c, 1, 1);
     }
-    v.first->SetValue((float)(int)val);
+    ofs = (const Pair&)title.offset;
+    ofs.Scale(scale.x, scale.y);
+    const Vec2& pos2 = Vec2().Set(origin, ofs);
     {
-        WS s1(owner->c108.Decode());
-        s3 = Text_ExpandTimeTokens(s1, v, 0);
-    }
-    int e = owner->Entry(e2c0);
-    owner->Fmt(i2c4, &p3, &s3, e, 1, 1.0f);
-    o = off2;
-    m = Mul(o, scale);
-    p3.x = (double)m.x + pos.x;
-    p3.y = (double)m.y + pos.y;
-    {
-        WS s4(owner->c10c.Decode());
-        e = owner->Entry(e2d0);
-        owner->Fmt(i2d4, &p3, &s4, e, 0, 1.0f);
+        WS label = game->balance2.Text();
+        const Color& c = game->GetColor(title.color);
+        game->DrawText(title.font, pos2, label, c, 0, 1);
     }
     }
 }
