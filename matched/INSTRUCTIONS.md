@@ -2839,3 +2839,11 @@ More for the HUD family, from 0092a1b0 (35.7 -> 99.2%):
 - `mov eax,[edi]; xor edi,edi; cmp eax,edi; mov [slot],eax` -> `p = s.data; data = p; if (p) ...`, not a second read of the member.
 - `xor ebx,ebx` at the top and `cmp reg,ebx` everywhere, original has `test` -> the count of zero uses is just over cl's threshold. Change one zero constant as a test: if the rest snaps into place, only that count is wrong.
 - OPEN (0092a1b0): WS::operator= needs one zero use fewer than a plain Release(); `this->~WS()` is a workaround that costs 4 instructions.
+
+## LESSONS: REAL VIRTUAL CALLS (Dec 21; 00882250 43.5 -> 100%, also 008e8bd0)
+- FIRST CHECK when registers are rotated through a whole function: any call written as `obj->vt->Fn(obj)`, a function-pointer read, or a member-function pointer in a hand-made vtable struct. Declare a class with real `virtual` methods instead (dummy virtuals up to the slot). Sign: `mov ecx,[obj]; mov eax,[ecx+N]; call eax` in ours, `mov edx,[obj]` in the original, and eax/ecx/edx rotated in every later block. This one change took 00882250 from 45 to 97%.
+- `cmp byte [m],dl` where ours has `cmp byte [m],0` -> same cause, far earlier; do not tune the tests.
+- `cvtss2sd` of y before x in an inlined length, sum order does nothing -> square through `double Square(double)` (also in 006253e0).
+- One row of an inlined 3x4 transform with a load above an `addsd` -> read that row through a by-value getter.
+- `mov byte [flag],0; mov [slot],reg` before the stores of a computed Vec3 -> declare those scalars before the Vec3.
+- Static-vector guards: match each to its source constant and push order before naming; the byte score does not see swapped symbols.
