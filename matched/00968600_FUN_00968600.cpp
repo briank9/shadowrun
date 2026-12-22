@@ -1,8 +1,8 @@
-// STATUS: 97.4% Frame, slots and length match; left are SSE2 operand roles in the two matrix products and the blend.
+// STATUS: 97.4% Frame, slots, length, first product and blend match; left is one operand order (a[i][2] * b[2].z, 11 rows) in the second product.
+// The named first products, the row references and the blend wording were found by search (fitted to the bytes, not proven).
 // Pulls a three-bone chain (root, middle, end, probably an arm) to a target site with two-bone IK: works out where the
 // end bone must be from the current layer's local transform, blends it with the animated pose by the layer weight,
 // solves the chain (UpdateChain) and writes the three bone transforms back.
-// The mix of accessors in the two products was found by search (fitted to the bytes, not proven wording).
 // The bodies of the math helpers and of UpdateChain (0x9656a0) are visible: called, not inlined.
 // DOES: [Animation] Pulls a chain of three bones (probably an arm) toward a target position and blends it with the animated pose.
 #include <math.h>
@@ -24,6 +24,9 @@ struct Vec3 {
     __forceinline float& operator[](int i) { return (&x)[i]; }
     __forceinline const float& operator[](int i) const { return (&x)[i]; }
     Vec3() {}
+    __forceinline float X() const { return x; }
+    __forceinline float Y() const { return y; }
+    __forceinline float Z() const { return z; }
     __forceinline void Set(float a, float b, float c) { x = a; y = b; z = c; }
     __forceinline Vec3(float x, float y, float z) : x(x), y(y), z(z) {}
     __forceinline Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
@@ -93,38 +96,33 @@ struct __declspec(align(16)) Mat43 {
     }
     __forceinline float Get(int i, int j) const { return rows[i][j]; }
     __forceinline void Multiply(const Mat43& a, const Mat43& b) {
-        rows[0].x = a[0][0] * b[0].x + a.rows[0][1] * b[1].x + a[0][2] * b[2].x;
-        rows[1].x = a[1][0] * b[0].x + a[1][1] * b[1].x + a[1][2] * b[2].x;
-        { const double s1 = (double)a[2][1] * b[1].x; rows[2].x = a[2][0] * b[0].x + s1 + a[2][2] * b[2].x; }
-        rows[3].x = a[3][0] * b[0].x + a[3][1] * b[1].x + a[3][2] * b[2].x + b.Get(3, 0);
-        rows[0].y = a[0][0] * b[0].y + a.rows[0][1] * b[1].y + a[0][2] * b[2].y;
-        rows[1][1] = a[1][0] * b[0].y + a[1][1] * b[1].y + a[1][2] * b[2].y;
-        { const double s1 = (double)a[2][1] * b[1].y; rows[2].y = a[2][0] * b[0].y + s1 + a[2][2] * b[2].y; }
-        rows[3][1] = a[3][0] * b[0].y + a[3][1] * b[1].y + a[3][2] * b[2].y + b.Get(3, 1);
-        const float& r02 = b[0].z;
-        const float& r12 = b[1].z;
-        const float& r22 = b[2].z;
-        rows[0].z = a[0][0] * b[0].z + a.rows[0][1] * b[1].z + a[0][2] * b[2].z;
-        rows[1][2] = a[1][0] * r02 + a[1][1] * r12 + a[1][2] * r22;
-        { const double s1 = (double)a[2][1] * b[1].z; rows[2].z = a[2][0] * b[0].z + s1 + a[2][2] * b[2].z; }
-        rows[3][2] = a[3][0] * r02 + a[3][1] * r12 + a[3][2] * r22 + b.Get(3, 2);
+        { const double f1 = (double)a.rows[0].Y() * b[1].x; rows[0][0] = f1 + a.rows[0].X() * b[0].x + a.rows[0].Z() * b[2].x; }
+        { const double f1 = (double)a.rows[1].Y() * b[1].x; rows[1][0] = f1 + a.rows[1].X() * b[0].x + a.rows[1].Z() * b[2].x; }
+        { const double f1 = (double)a.rows[2].Y() * b[1].x; rows[2][0] = f1 + a.rows[2].X() * b[0].x + a.rows[2].Z() * b[2].x; }
+        { const double f1 = (double)a.rows[3].Y() * b[1].x; rows[3][0] = f1 + a.rows[3].X() * b[0].x + a.rows[3].Z() * b[2].x + b.Get(3, 0); }
+        { const double f1 = (double)a.rows[0].X() * b[0].y; rows[0][1] = f1 + a.rows[0].Y() * b[1].y + a.rows[0].Z() * b[2].y; }
+        { const double f1 = (double)a.rows[1].Y() * b[1].y; rows[1][1] = f1 + a.rows[1].X() * b[0].y + a.rows[1].Z() * b[2].y; }
+        { const double f1 = (double)a.rows[2].Y() * b[1].y; rows[2][1] = f1 + a.rows[2].X() * b[0].y + a.rows[2].Z() * b[2].y; }
+        { const double f1 = (double)a.rows[3].X() * b[0].y; rows[3][1] = f1 + a.rows[3].Y() * b[1].y + a.rows[3].Z() * b[2].y + b.Get(3, 1); }
+        { const double f1 = (double)a.rows[0].X() * b[0].z; rows[0][2] = f1 + a.rows[0].Y() * b[1].z + a.rows[0].Z() * b[2].z; }
+        { const double f1 = (double)a.rows[1].Y() * b[1].z; rows[1][2] = f1 + a.rows[1].X() * b[0].z + a.rows[1].Z() * b[2].z; }
+        { const double f1 = (double)a.rows[2].Y() * b[1].z; rows[2][2] = f1 + a.rows[2].X() * b[0].z + a.rows[2].Z() * b[2].z; }
+        { const double f1 = (double)a.rows[3].X() * b[0].z; rows[3][2] = f1 + a.rows[3].Y() * b[1].z + a.rows[3].Z() * b[2].z + b.Get(3, 2); }
     }
     __forceinline void Multiply2(const Mat43& a, const Mat43& b) {
-        rows[0].x = a[0][0] * b.Get(0, 0) + a[0][1] * b[1].x + a[0][2] * b[2].x;
-        rows[1].x = a[1][0] * b[0].x + a[1][1] * b[1].x + a[1][2] * b[2].x;
-        rows[2].x = a[2][0] * b[0].x + a[2][1] * b[1].x + a[2][2] * b[2].x;
-        rows[3].x = a[3][0] * b[0].x + a[3][1] * b[1].x + a[3][2] * b[2].x + b.Get(3, 0);
-        rows[0].y = a[0][0] * b[0].y + a[0][1] * b[1].y + a[0][2] * b[2].y;
-        rows[1].y = a.rows[1].x * b[0].y + a[1][1] * b[1].y + a[1][2] * b[2].y;
-        rows[2].y = a[2][0] * b[0].y + a[2][1] * b[1].y + a[2][2] * b[2].y;
-        rows[3].y = a[3][0] * b[0].y + a[3][1] * b[1].y + a[3][2] * b[2].y + b.Get(3, 1);
-        const float& r02 = b[0].z;
-        const float& r12 = b[1].z;
-        const float& r22 = b[2].z;
-        rows[0].z = a[0][0] * r02 + a[0][1] * r12 + a[0][2] * r22;
-        rows[1].z = a[1][0] * r02 + a[1][1] * r12 + a[1][2] * r22;
-        rows[2].z = a[2][0] * r02 + a[2][1] * r12 + a[2][2] * r22;
-        rows[3].z = a[3][0] * r02 + a[3][1] * r12 + a[3][2] * r22 + b.Get(3, 2);
+        { const double f1 = (double)a[0][0] * b[0].x; rows[0][0] = f1 + a[0][1] * b[1].x + a[0][2] * b[2].x; }
+        { const double f1 = (double)a[1][0] * b[0].x; rows[1][0] = f1 + a[1][1] * b[1].x + a[1][2] * b[2].x; }
+        { const double f1 = (double)a[2][0] * b[0].x; rows[2][0] = f1 + a[2][1] * b[1].x + a[2][2] * b[2].x; }
+        { const double f1 = (double)a[3][0] * b[0].x; rows[3][0] = f1 + a[3][1] * b[1].x + a[3][2] * b[2].x + b[3].x; }
+        { const double f1 = (double)a[0][0] * b[0].y; rows[0][1] = f1 + a[0][1] * b[1].y + a[0][2] * b[2].y; }
+        { const double f1 = (double)a[1][0] * b[0].y; rows[1][1] = f1 + a[1][1] * b[1].y + a[1][2] * b[2].y; }
+        { const double f1 = (double)a[2][0] * b[0].y; rows[2][1] = f1 + a[2][1] * b[1].y + a[2][2] * b[2].y; }
+        { const double f1 = (double)a[3][0] * b[0].y; rows[3][1] = f1 + a[3][1] * b[1].y + a[3][2] * b[2].y + b.rows[3].y; }
+        const Vec3& a0 = a[0]; const Vec3& a1 = a[1]; const Vec3& a2 = a[2]; const Vec3& a3 = a[3]; const Vec3& r0 = b[0]; const Vec3& r1 = b[1]; const Vec3& r2 = b[2];
+        { const double f1 = (double)a0.x * r0.z; rows[0][2] = f1 + a0.y * r1.z + a0.z * r2.z; }
+        { const double f1 = (double)a1.x * r0.z; rows[1][2] = f1 + a1.y * r1.z + a1.z * r2.z; }
+        { const double f1 = (double)a2.x * r0.z; rows[2][2] = f1 + a2.y * r1.z + a2.z * r2.z; }
+        { const double f1 = (double)a3.x * r0.z; rows[3].z = f1 + a3.y * r1.z + a3.z * r2.z + b.rows[3].Z(); }
     }
 };
 float* Mat34_InvertRigid(float*, const float*);                 // 0x4cdf60
@@ -141,15 +139,15 @@ inline Mat43* Mat43::SetRotation(const Quat& q)
     float xx = q.x * q.x;
     float yy = q.y * q.y;
     float zz = q.z * q.z;
-    rows[0][0] = xx + ww - yy - zz;
-    rows[1][0] = (xy - zw) * two;
-    rows[2][0] = (yw + xz) * two;
-    rows[0][1] = (zw + xy) * two;
-    rows[1][1] = ww - xx + yy - zz;
-    rows[2][1] = (yz - xw) * two;
-    rows[0][2] = (xz - yw) * two;
-    rows[1][2] = (xw + yz) * two;
-    rows[2][2] = ww - xx - yy + zz;
+    rows[0].x = xx + ww - yy - zz;
+    rows[1].x = (xy - zw) * two;
+    rows[2].x = (yw + xz) * two;
+    rows[0].y = (zw + xy) * two;
+    rows[1].y = ww - xx + yy - zz;
+    rows[2].y = (yz - xw) * two;
+    rows[0].z = (xz - yw) * two;
+    rows[1].z = (xw + yz) * two;
+    rows[2].z = ww - xx - yy + zz;
     return this;
 }
 inline float* Mat34_InvertRigid(float* d, const float* s)
@@ -439,9 +437,7 @@ void Controller::FUN_00968600(Pose* pose) {
     target->GetWorld(world);
     Mat43 poseTransform;
     poseTransform.SetIdentity();
-    poseTransform.rows[3].x = pose->position.x;
-    poseTransform.rows[3].y = pose->position.y;
-    poseTransform.rows[3].z = pose->position.z;
+    poseTransform.rows[3] = pose->position;
     poseTransform.SetRotation(pose->GetRotation());
     Mat43 result;
     result.Multiply(current->local, poseTransform);
@@ -457,10 +453,9 @@ void Controller::FUN_00968600(Pose* pose) {
     float t = layer->GetWeight();
     float s = g_one - t;
     Vec3 blended;
-    const Vec3& origin = start;
-    blended.x = origin.x*s + result.rows[3].x*t;
-    blended.y = origin.y*s + result.rows[3].y*t;
-    blended.z = origin.z*s + result.rows[3].z*t;
+    { const float& u = s; blended.x = start.x * u + result.rows[3].x * t; }
+    { const float u = g_one - t; const double f = (double)start.y * u; blended.y = f + result.rows[3].y * t; }
+    { const float u = g_one - t; const double f = (double)start.z * u; blended.z = f + result.rows[3].z * t; }
     Quat rotation;
     {
         Quat to;

@@ -1,5 +1,5 @@
 // STATUS: MATCH
-// DOES: [Networking] Reads the status packet of a conduit: either the connection handshake (nonces, start count, clock
+// DOES: [Network] Reads the status packet of a conduit: either the connection handshake (nonces, start count, clock
 // skew) or timing data, inbound window and acknowledgements, then passes the packet on to the listener and observer.
 // The log pointers are volatile (double-checked locking); this also keeps cl from sharing stack slots.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0

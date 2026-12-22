@@ -3484,3 +3484,9 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Those arms stay unmerged and eax/edx are swapped at virtual calls -> an earlier pointer load must be a named local that survives; a `volatile` member read through it does that (a guess that matched).
 - One element of a matrix product stuck -> also vary the columns computed BEFORE it.
 - OPEN: 00559370 99.5%, resume with matched/scratch/hard_near5/notes.md (cand_55_0.cpp, h16.py).
+
+## LESSONS: SYMBOL WINDOWS OF TWO PRODUCTS (Dec 22; 00968600 97.4%, 43 -> 11 wrong rows)
+- `mulsd` takes the memory operand first in x but `1-t` first in y and z -> the weight is computed again per component, not shared.
+- x and y terms swapped only in some elements -> name the product that comes first in each element, `const double f1 = (double)a * b;`.
+- Operand roles of a LOCAL matrix wrong whatever the accessors -> change the order in which it was written earlier (`SetIdentity`). Roles of a matrix read through a pointer or reference depend on the total symbol count modulo 32: print them for counts 0 to 31 before any genetic search. A by-value `Get()` and each named value or reference cost one symbol.
+- OPEN, matched/scratch/hard_retry4/notes.md: 00968600, `a[i][2] * b[2].z` in column 2 of product 2; search the `SetIdentity` write orders together with a reference to `world`. 0096ba50 (94.9%): same method, not started.
