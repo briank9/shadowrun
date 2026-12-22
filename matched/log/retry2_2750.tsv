@@ -1,0 +1,1 @@
+00600080	100.0	2400	65	default	improved from 88.0%: MATCH; inline map->ids[t.area] + inline volatile manager read for Set, per-site MarkCells copies, named fa compare, named packed ptr, joins on GetTarget area/cell and g_world->manager in warning block

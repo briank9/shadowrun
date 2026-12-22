@@ -1,9 +1,47 @@
-// STATUS: 4.2% (from twin 00a6adb0)
-// FUNCTION: 00a6df20
-// FLAGS: /O2 /Gy
+// STATUS: MATCH
+// hkpShapeCollection::getAabb (x87 Havok): zero out, first child aabb straight into out, then include every child.
+// FLAGS: /O2 /Gy /GS-
+#include <intrin.h>
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+template<class T> inline T J_(T x){ return x ? x : x; }
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsMonitorStream;
+
+void ExtUse(unsigned*); // never called: marks the timer stamp address-taken
+
+struct TimerCommand {
+    const char* name;
+    unsigned time;
+    int pad;
+};
+struct MonitorStream {
+    int pad0;
+    char* cur;
+    int pad8;
+    char* end;
+    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+};
+#define TIMER_MARK(label) do {                                            \
+    unsigned ticks; if (0) ExtUse(&ticks);                                \
+    MonitorStream& stream = MonitorStream::getInstance();                 \
+    TimerCommand* cmd = (TimerCommand*)stream.cur;                        \
+    if (cmd < (TimerCommand*)stream.end) {                                \
+        cmd->name = (label);                                              \
+        _ReadWriteBarrier();                                              \
+        ticks = (unsigned)__rdtsc();                                      \
+        _ReadWriteBarrier();                                              \
+        cmd->time = ticks;                                                \
+        stream.cur = (char*)(cmd + 1);                                    \
+    }                                                                     \
+} while (0)
+
+typedef float hkReal;
 
 __declspec(align(16)) struct hkVector4 {
-    float x, y, z, w;
+    hkReal x, y, z, w;
+
+    __forceinline void setZero4() { x = y = z = w = 0.0f; }
 
     __forceinline void setMin4(const hkVector4& a, const hkVector4& b) {
         x = (a.x < b.x) ? a.x : b.x;
@@ -31,49 +69,55 @@ struct hkAabb {
 };
 
 struct hkTransform;
+typedef unsigned hkpShapeKey;
+#define HK_INVALID_SHAPE_KEY 0xffffffff
 
-extern "C" void __cdecl hkAabbUtil_calcAabb(
-    const hkTransform& localToWorld,
-    const hkVector4& halfExtents,
-    const hkVector4& center,
-    float extraRadius,
-    hkAabb& aabbOut);
-
-struct hkShape {
-    virtual ~hkShape();
+struct hkpShape {
+    virtual ~hkpShape();
     virtual void vf01();
     virtual void vf02();
     virtual void vf03();
     virtual void vf04();
     virtual void vf05();
-    virtual void getAabb(const hkTransform& t, float tolerance, hkAabb& out) const;
+    virtual void getAabb(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const;
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+    unsigned m_userData;
+    int m_type;
 };
 
-struct hkShapeCollection : hkShape {
-    char pad04[0x0c];
-    float m_radius;          // 0x10
-    char pad14[0x0c];
-    hkVector4 m_aabbHalfExt; // 0x20
-    hkVector4 m_aabbCenter;  // 0x30
-    bool m_useCachedAabb;    // 0x40
-    char pad41[3];
-    hkShape** m_childShapes; // 0x44
-    int m_numChildShapes;    // 0x48
-
-    virtual void getAabb(const hkTransform& t, float tolerance, hkAabb& out) const;
+struct hkpShapeContainer {
+    typedef __declspec(align(16)) unsigned char ShapeBuffer[512];
+    virtual ~hkpShapeContainer();
+    virtual int getNumChildShapes() const;
+    virtual hkpShapeKey getFirstKey() const;
+    virtual hkpShapeKey getNextKey(hkpShapeKey oldKey) const;
+    virtual unsigned getCollisionFilterInfo(hkpShapeKey key) const;
+    virtual const hkpShape* getChildShape(hkpShapeKey key, ShapeBuffer& buffer) const;
 };
 
-void hkShapeCollection::getAabb(const hkTransform& t, float tolerance, hkAabb& out) const {
-    if (m_useCachedAabb) {
-        hkAabbUtil_calcAabb(t, m_aabbHalfExt, m_aabbCenter, m_radius + tolerance, out);
-        return;
+struct hkpShapeCollection : hkpShape, hkpShapeContainer {
+    virtual void getAabb(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const;
+};
+
+// FUNCTION: 00a6df20
+void hkpShapeCollection::getAabb(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const
+{
+    TIMER_MARK("TthkShapeCollection::getAabb");
+
+    out.m_min.setZero4();
+    out.m_max.setZero4();
+
+    ShapeBuffer buffer;
+    hkpShapeKey key = getFirstKey();
+    if (key != HK_INVALID_SHAPE_KEY) {
+        getChildShape(key, buffer)->getAabb(localToWorld, tolerance, out);
+        for (; key != HK_INVALID_SHAPE_KEY; key = getNextKey(key)) {
+            hkAabb childAabb;
+            getChildShape(key, buffer)->getAabb(localToWorld, tolerance, childAabb);
+            out.includeAabb(childAabb);
+        }
     }
 
-    m_childShapes[0]->getAabb(t, tolerance, out);
-
-    for (int i = 1; i < m_numChildShapes; ++i) {
-        hkAabb tmp;
-        m_childShapes[i]->getAabb(t, tolerance, tmp);
-        out.includeAabb(tmp);
-    }
+    TIMER_MARK("Et");
 }

@@ -1,8 +1,11 @@
-// STATUS: 88.1%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// retry2_2299: dot3 z term fixed (was v[1]*a(2)); MATCH via nrm self-assigns (x before normalize3, y,z after), J_(&a) on dot3 y leaf, and `int res = 0;` (fixed tail this/start reload order).
 #include <math.h>
 #pragma intrinsic(sqrt)
 typedef float hkReal;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__forceinline float Pad(float a) { float q = a; return q; }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 struct hkThreadMemory {
@@ -53,7 +56,7 @@ struct __declspec(align(16)) hkVector4 {
     const float nz = v2(1) * v1(0) - v2(0) * v1(1);
     set(nx, ny, nz, 0.0f);
   }
-  __forceinline float dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[1] * a(2); }
+  __forceinline float dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * J_(&a)->v[1] + v[2] * a(2); }
   __forceinline float lengthSquared3() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
   __forceinline hkReal lengthInverse3() const { hkReal l2 = lengthSquared3(); return l2 ? hkMath::sqrtInverse(l2) : 0.0f; }
   __forceinline void mul4(hkReal s) { for (int i = 0; i < 4; i++) v[i] *= s; }
@@ -120,7 +123,7 @@ void Hull::Take(hkArray<Face*>* out, int n) {
 
 // FUNCTION: 00b3abf0
 int Hull::BuildCone(int count, Edge* start, Vertex* apex) {
-  int res;
+  int res = 0;
   hkInplaceArray<Face*, 100> faces;
   Take(&faces, count);
   Edge* e = start;
@@ -149,7 +152,10 @@ int Hull::BuildCone(int count, Edge* start, Vertex* apex) {
     hkVector4 nrm; nrm.setCross(d0, d1);
     hkReal len2 = nrm.lengthSquared3();
     if (len2 == 0.0f) { res = 2; goto done; }
+    nrm.v[0] = nrm.v[0];
     nrm.normalize3();
+    nrm.v[1] = nrm.v[1];
+    nrm.v[2] = nrm.v[2];
     f->dist = nrm.dot3(b->pos);
     f->plane = nrm;
     Vertex* nv = e->next->v;
