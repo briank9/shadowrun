@@ -1,0 +1,1 @@
+00941ed0	99.6	2400	22	default	improved from 99.6%: Normalize via Len() with m[0] leaf + dead vy local fixes all xmm roles (4 insns differ, was 6); remaining y load before x in Normalize; point-28 dummy const float& count sweeps at 16+ positions x leaf forms (~17k variants), barriers, accumulators, NormP(Vec3*) helper: no further gain

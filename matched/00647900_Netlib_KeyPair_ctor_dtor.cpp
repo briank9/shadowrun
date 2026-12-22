@@ -1,4 +1,4 @@
-// STATUS: 98.9% only the preheader: mov [+0x78],0x16 (mode) is stored before the loop-count lea edx in orig. Entry loop fixed by Init(){ lo = 0; char* n = name; hi = ..; *n = 0; } (IV base = name)
+// STATUS: MATCH (mode and c as one-int member structs with ctor inits: fixes the mode-store vs loop-count lea order and the c=3 store order)
 // The member offsets and timer destructors agree with DyconetConnection::~DyconetConnection at 0063d080.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 namespace Netlib {
@@ -103,11 +103,14 @@ struct Counts {
 
 struct DyconetConnection {
     virtual ~DyconetConnection();
-    int unused, a, b, c, pad14;
+    int unused, a, b;
+    struct C { int v; C() : v(3) {} } c;
+    int pad14;
     DyconetConnectionIdentifier id;
     int initial, pad6c;
     Pair start;
-    int mode, kind, pad80, pad84;
+    struct M { int v; M() : v(22) {} } mode;
+    int kind, pad80, pad84;
     ConnectionEntry entries[16];
     KeyPair key;
     Pair last;
@@ -163,7 +166,7 @@ struct DyconetConnection {
 
 // FUNCTION: 00647900
 DyconetConnection::DyconetConnection(bool f, bool g)
-    : a(4), b(4), c(3), mode(22), kind(5), otherMode(22), recovery(7), owner(0), otherTrunk(0)
+    : a(4), b(4), kind(5), otherMode(22), recovery(7), owner(0), otherTrunk(0)
 {
     volatile Pair now = w_timeGetTime();
     start.lo = now.lo;
