@@ -3186,3 +3186,11 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - `delta.z` and `advance.z` in the same slot -> ONE vector scaled in place, no second one. Contiguous 12-byte slots for interpolated points, ours scattered -> out-parameter helper `Along(o, p, d, t)` instead of a returned Vec3.
 - One component of `v += d` with swapped operands can depend on how `d` was built earlier (constructor from three products against `*=`).
 - OPEN: 005e4600, 17 instructions, only xmm order (LO.cpp in that folder has 10 wrong but permuted slots). 005e1de0, 3 instructions at 5e23e6: visible bodies of 005db8f0 and 005efdb0 do not help either.
+
+## LESSONS: MESH COMPONENT BASIS (Dec 22; 006ad0f0 75.4 -> 100%, draws a PixelStorm mesh)
+- `cvtss2sd` one step too early or late in every cross product, and operand order, statement order and symbol count do nothing -> a variable is REUSED in place (`up2.SetCross(right, d); up2.Normalize();`). Look for two locals whose components share stack slots.
+- xmm roles wrong from the second of two normalizes to the end -> copy into the matrix row first, then normalize the row: `m.axes[1].Set(up2); m.axes[1].Normalize();` (82.7 -> 98.3%).
+- Inverse translation where each matrix element is loaded just before its multiply -> one inline row helper with the translation as float arguments, `InverseTranslation(const Vec3& axis, float nx, float y, float z)`.
+- One or two product roles left -> cross the helper forms of two distant blocks (by-value `SetCross` through `Set(x, y, z)` with each eye helper signature).
+- A large search gives the same error count for every variant -> stop varying expressions, vary WHICH VARIABLE holds the result.
+- `0.95` against `0.95f` gives the same code but different data: only constcheck.py shows it.
