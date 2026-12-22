@@ -1,4 +1,6 @@
+// STATUS: 41.8% (insn 96.8%) only the tail Length()==0 block differs: original loads m_pLast before m_pFirst (ebx), dead add eax,4, reloads m_pContList; 6 bytes short
 // COMPILER: 1310
+// FLAGS: /O2 /Gy
 // FUNCTION: 009a8dd0
 
 #define V10(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3(); virtual void v##n##_4(); virtual void v##n##_5(); virtual void v##n##_6(); virtual void v##n##_7(); virtual void v##n##_8(); virtual void v##n##_9();
@@ -6,7 +8,8 @@
 struct PlayHistory {
     unsigned long arraySize;       // +0x00
     unsigned char HistArray[32];   // +0x04
-    unsigned char IsContinuous[32];// +0x24
+    unsigned long Dec() { return --arraySize; }
+    void RemoveLast() { --arraySize; }
 };
 
 struct CustomParam {
@@ -70,7 +73,9 @@ struct AkArrayItems {
         --m_pLast;
     }
     void RemoveAll() {
-        for (CAkContinueListItem* p = m_pFirst; p != m_pLast; ++p) {
+        CAkContinueListItem* p = m_pFirst;
+        CAkContinueListItem* e = m_pLast;
+        for (; p != e; ++p) {
             p->~CAkContinueListItem();
         }
         m_pLast = m_pFirst;
@@ -103,9 +108,11 @@ struct CAkCtx {
     unsigned char pad1[0x34];
     CAkContinuationList* m_pContList; // +0x48
     PlayHistory m_PlayHistory;     // +0x4c
+    unsigned char m_IsContinuous[32]; // +0x70
     unsigned char pad2[0x10];
     bool m_bMonitor;               // +0xa0
 
+    bool IsCont(unsigned long i) { return m_IsContinuous[i] != 0; }
     bool ProcessPendingCallbacks(unsigned long in_ulKey, GameObj* in_pGameObj, PlayParams* in_pParams);
 };
 
@@ -115,8 +122,8 @@ bool CAkCtx::ProcessPendingCallbacks(unsigned long in_ulKey, GameObj* in_pGameOb
             CAkContinueListItem& item = m_pContList->m_listItems.Last();
             if (item.m_uMultiPlay == 0) {
                 if (item.m_pContainer->FindContainingKeyUpwards(in_ulKey, 0)) {
-                    while (--m_PlayHistory.arraySize && !m_PlayHistory.IsContinuous[m_PlayHistory.arraySize - 1]) {
-                    }
+                    m_PlayHistory.RemoveLast();
+                    while (m_PlayHistory.arraySize && !m_IsContinuous[m_PlayHistory.arraySize - 1]) m_PlayHistory.RemoveLast();
                     m_pContList->m_listItems.RemoveLast();
                 } else {
                     unsigned long uHistory = 0;

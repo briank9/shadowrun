@@ -1,7 +1,7 @@
-// STATUS: 11.2%
-// FUNCTION: 0x009bd310
+// STATUS: 20.9% (insn 79.8%) init order now right (VarBlob ctor, 2-bit B58 bitfield ctor, FLAGS /O2 /Gy not /G7); left: param loads hoisted to body start in orig (ecx/edx/eax), m_bAD and-to-memory, or ecx,-1
+// FUNCTION: 009bd310
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /G7
+// FLAGS: /O2 /Gy
 
 #include <string.h>
 
@@ -38,7 +38,9 @@ struct NineDwords {
     unsigned int d[9];
 };
 
+struct B58 { unsigned char a : 1; unsigned char b : 1; unsigned char c : 6; B58() { a = 0; b = 0; } };
 struct VarBlob {
+    VarBlob() : uSize(0) {}
     unsigned int uSize;
     unsigned char data[0x20];
 };
@@ -72,7 +74,7 @@ struct VoiceObj : public VoiceBase, public IBase1, public IBase2 {
     SixDwords m_six38;
     unsigned int m_u50;
     unsigned int m_u54;
-    unsigned char m_b58;
+    B58 m_b58;
     unsigned char pad59[3];
     unsigned int m_u5c;
     SoundNode* m_pSound60;
@@ -123,8 +125,6 @@ VoiceObj::VoiceObj(SoundNode* in_pSound, unsigned int in_u64, GameObj* in_pGameO
     : m_u18(0), m_u1c(0), m_u20(0), m_u24(0), m_u28(0), m_u2c(0), m_u30(0),
       m_u50(0), m_u54(0)
 {
-    m_b58 &= ~3;
-    m_blob84.uSize = 0;
 
     m_bAD &= ~0x1f;
     m_u64 = in_u64;
@@ -172,6 +172,7 @@ VoiceObj::VoiceObj(SoundNode* in_pSound, unsigned int in_u64, GameObj* in_pGameO
     }
 
     m_six38 = *in_pSix;
-    m_blob84.uSize = in_pBlob->uSize;
-    memcpy(m_blob84.data, in_pBlob->data, in_pBlob->uSize);
+    unsigned int n = in_pBlob->uSize;
+    m_blob84.uSize = n;
+    memcpy(m_blob84.data, in_pBlob->data, n);
 }

@@ -1,0 +1,3 @@
+00526ae0	100.0	600	4	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 93.4%: MATCH, real std::list<HRef> + resolve reads entry before hh=h (already MATCH on main)
+009a8dd0	41.8	1500	16	/O2 /Gy (1310)	improved from 13.0%: PlayHistory is 0x24 (IsContinuous separate at +0x70), RemoveLast()+while loop, cached RemoveAll end; insn 96.8%, tail Length block register/reload differs
+00b65220	100.0	900	4	/O2 /Gy /GS-	improved from 26.5%: MATCH, stock Havok rewrite (hkBool sret, setInterpolate4, literal 1e-6f) + self-assign childPivotInChild.y after the pivot call

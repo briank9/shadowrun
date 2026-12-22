@@ -1,6 +1,6 @@
-// TARGET: 0x00b6e850
-// FUNCTION: 0x00b6e850
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// STATUS: 3.6% (insn 59.5%, was 1.9%) rewritten: /O2 /Gy /EHsc x87, numWheels reread per iteration, timer reset/accumulate/block-loop tail; left: orig keeps vehicle in edi and puts the handbrake flag in the dead vehicle-param slot (frame 0x10 vs 0x14), -radius stored to the t slot before the fmul
+// FUNCTION: 00b6e850
+// FLAGS: /O2 /Gy /EHsc
 // NAME: hkVehicleDefaultBrake::vf02
 
 #include <math.h>
@@ -64,31 +64,34 @@ struct hkVehicleDefaultBrake {
 
 void hkVehicleDefaultBrake::vf02(float dt, const VehicleInst* vehicle, const BrakeInput* input, BrakeOutput* out) {
     float pedal = input->pedal;
-    unsigned char hb = input->handbrake;
-    int numWheels = vehicle->data->numWheels;
+    bool hb = input->handbrake != 0;
     bool anyBlock = false;
-    if (numWheels > 0) {
-        float invDt = 1.0f / dt;
-        for (int i = 0; i < numWheels; ++i) {
-            out->blocked[i] = (m_props[i].handbrake != 0 && hb != 0) ? 1 : 0;
-            if (m_props[i].minPedalToBlock < pedal) {
-                anyBlock = true;
-            }
-            const WheelInfo* wi = &vehicle->data->wheels[i];
-            float r = wi->radius;
-            float t = r * -(wi->mass * invDt * r * vehicle->wheelSt[i].spinVel);
-            float maxT = m_props[i].maxTorque * pedal;
-            if (maxT < (float)fabs(t)) {
-                t = (t <= 0.0f) ? -maxT : maxT;
-            }
-            out->torque[i] = t;
+    for (int i = 0; i < vehicle->data->numWheels; ++i) {
+        out->blocked[i] = (m_props[i].handbrake != 0) & hb;
+        const WheelBrake& wb = m_props[i];
+        if (wb.minPedalToBlock < pedal) {
+            anyBlock = true;
         }
-        if (anyBlock && out->timer >= m_timeToBlock) {
-            for (int i = 0; i < numWheels; ++i) {
+        const WheelInfo& wi = vehicle->data->wheels[i];
+        float r = wi.radius;
+        float t = -r * (vehicle->wheelSt[i].spinVel * r * (wi.mass * (1.0f / dt)));
+        float maxT = wb.maxTorque * pedal;
+        if ((float)fabs(t) > maxT) {
+            t = (t > 0.0f) ? maxT : -maxT;
+        }
+        out->torque[i] = t;
+    }
+    if (anyBlock) {
+        if (out->timer >= m_timeToBlock) {
+            for (int i = 0; i < vehicle->data->numWheels; ++i) {
                 if (m_props[i].minPedalToBlock < pedal) {
                     out->blocked[i] = 1;
                 }
             }
+        } else {
+            out->timer += dt;
         }
+    } else {
+        out->timer = 0.0f;
     }
 }
