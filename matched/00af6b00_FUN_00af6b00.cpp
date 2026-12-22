@@ -1,4 +1,4 @@
-// STATUS: 94.3% Havok contact manager, process potential contacts; same size, left: stack slot order (ids/buf1 swapped), push order of the addContactPoint call
+// STATUS: 95.4% Havok contact manager, process potential contacts; same size, left: stack slot order (ids/buf0 swapped), push order of the addContactPoint call
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
@@ -95,10 +95,11 @@ void processConflict(const void* motionA, const hkShape* shapeA, const hkShape**
 void processPotentialContacts(hkAgentInput& in, hkShapeContainer* container, hkCollisionOutput& output)
 {
     hkPotentialInfo* info = output.m_potentialContacts;
-    const hkShape* shapeA = in.m_bodyA->m_shape;
+
     hkUint16 conflicts[256]; ShapeBuffer buf0; hkUint16 ids[256]; ShapeBuffer buf1;
     int numConflicts = 0;
-    hkContactRef* it = &info->m_potentials[0]; 
+    const hkShape* shapeA = in.m_bodyA->m_shape;
+    hkContactRef* it = &info->m_potentials[0];
 
     for (int idx = 0; it < info->m_firstFreePotential; it++, idx++)
     {
@@ -131,14 +132,14 @@ void processPotentialContacts(hkAgentInput& in, hkShapeContainer* container, hkC
             if (other->m_contactPointId != 0xffff) eps = quality->m_keepContact * 0.05f;
             if (!(cp->m_contact.getDistance() <= other->m_contact.getDistance() - eps)) goto next;
         }
-        if (conflict) conflicts[numConflicts++] = (hkUint16)idx;
+        if (conflict) { conflicts[numConflicts] = (hkUint16)idx; numConflicts++; }
         {
             hkContactRef& ref = info->m_potentials[idx];
             hkAgentEntry* entry = ref.m_agentEntry;
             const hkShape* child = container->getChildShape(entry->m_key, buf0);
             hkCdBody body(in.m_bodyB);
             body.setShape(child, entry->m_key);
-            
+
             hkUint16 id = in.m_contactMgr->addContactPoint(*in.m_bodyA, body, *in.m_input, output, 0, ref.m_contactPoint->m_contact);
             ids[idx] = id;
             if (ids[idx] != 0xffff) in.m_contactMgr->reserveContactPoints(-1);
@@ -151,14 +152,14 @@ next:;
         for (int i = 0; i < numConflicts; i++)
         {
             hkContactRef& ref = info->m_potentials[conflicts[i]];
-            
+
             dispatcher->m_agents[ref.m_agentEntry->m_agentType].m_removePoint(ref.m_agentEntry, ref.m_agentData, 0xffff);
         }
     }
 
     while (numConflicts >= 2)
     {
-        
+
         { unsigned int lo; timerPush("TtConflicts", lo); }
         int bestI = 0;
         int bestJ = 1;
@@ -206,7 +207,7 @@ next:;
         {
             ref--;
             hkUint16 id = ids[i];
-            
+
             if (id != 0xffff)
             {
                 dispatcher->m_agents[ref->m_agentEntry->m_agentType].m_commitPotential(ref->m_agentEntry, ref->m_agentData, id);

@@ -3283,3 +3283,9 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
   - Swapped operands in `plane.dot3(c)` -> declare the vector before the loop, use it through a named reference. Base point kept on the x87 stack across an unrolled loop -> `const hkVector4& p = arr[k].getPosition();` before the loop.
   - Frame 0x10 too small with all variables there -> declare the later variable before the test that last reads the earlier one.
   - OPEN: 00b2ca40, esi/edi swapped in the first 260 instructions. 00b10260, ours keeps the constant 1 in ebx. Notes: matched/scratch/hard_havokrtm4/.
+- Next six (none exact yet): 00aaf130 70.0 -> 99.7% and 00aaf5b0 99.1% (wheel constraint setInWorldSpace / setInBodySpace), 00a7ae00 11.6 -> 79.7% (capsule against capsule; SP1, `/GS-`), 00b226e0 5.8 -> 74.7% (axis sweep castAabb), 00a72310 5.3 -> 19.2% (BvTree stream agent processCollision, about 20 rows wrong with slots masked), 00af6b00 95.4%.
+  - Integer `mov` copy of a vector parameter -> implicit copy constructor `hkVector4 a(b);`. `const hkCdBody&` references used throughout the agent function (00a7ae00).
+  - `shr r,7; movzx` on four registers, w stored early -> per component `t = q[k]; t = t >> 7; t = hkUint16(t);`, then store out[3], out[0], out[1], out[2]. `mov cx,[p]; cmp cx,[p+step]; lea; mov [slot]` -> `ptr[i] = p + step; while (value == ptr[i]->m_value)` (00b226e0).
+  - `mov byte [slot],0` before an `n > 1` test -> default argument `hkLess()` of an inline `hkSort`. `lea edx,[n+0x20]; and -16` -> the `+ 16` inside hkAllocateStack. `this` loaded before the other parameters -> store the member first.
+  - RTM mostly ignores operand order in three-term sums; grouping `a + (b + c)` matters. `fcom; test 41; je` clamps -> plain `a < b ? a : b`.
+  - OPEN: slot order in 00a7ae00, 00a72310, 00af6b00; `toFloat(hkReal)` in 00b226e0 is a stand-in, not known wording.

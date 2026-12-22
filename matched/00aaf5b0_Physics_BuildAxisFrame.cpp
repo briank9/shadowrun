@@ -1,4 +1,4 @@
-// STATUS: 98.9% hkpWheelConstraintData::setInBodySpace; same size, 4 x87 multiplies still have their two operands swapped
+// STATUS: 99.1% hkpWheelConstraintData::setInBodySpace; same size, 3 x87 multiplies still have their two operands swapped
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
 #include <math.h>
@@ -12,7 +12,7 @@ struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
     hkReal& operator()(int i) { return (&x)[i]; }
     const hkReal& operator()(int i) const { return (&x)[i]; }
-    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v(1); z = v(2); w = v(3); }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
     __forceinline void setZero4() { x = y = z = w = 0.0f; }
     __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
@@ -20,7 +20,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline hkReal lengthInverse3() const {
         hkReal l2 = lengthSquared3(); hkReal q; if (l2 != 0.0f) q = hkMath::sqrtInverse(l2); else q = 0.0f; return q;
     }
-    __forceinline void mul4(hkReal rs) { const hkReal& RS = rs; x *= RS; { hkReal n = y * RS; y = n; } { hkReal n = z * RS; z = n; } { hkReal n = w * RS; w = n; } }
+    __forceinline void mul4(hkReal rs) { const hkReal& RS = rs; x *= RS; { hkReal n = y * RS; y = n; } z *= RS; { hkReal n = w; n *= RS; w = n; } }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
     __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
         const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
@@ -104,10 +104,10 @@ void hkWheelConstraintData::setInBodySpace(const hkVector4& pivotA, const hkVect
     m_transformB.rot.getColumn(1).normalize3();
 m_transformB.rot.getColumn(2).setCross(m_transformB.rot.getColumn(0), m_transformB.rot.getColumn(1));
 
-    hkRotation& steerA = m_steeringA; hkRotation& steerB = m_steeringB;
-    steerA.getColumn(0) = axleA;
+    hkRotation& steerB = m_steeringB; hkRotation& steerA = m_steeringA;
+    steerA.m_col0 = axleA;
     steerA.m_col0.normalize3();
-    steerB.getColumn(0) = axleB;
+    steerB.m_col0 = axleB;
     steerB.m_col0.normalize3();
     m_initialAxleInB = steerB.m_col0;
 

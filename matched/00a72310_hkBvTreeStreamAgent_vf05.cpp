@@ -1,242 +1,317 @@
-// STATUS: PARTIAL (5.3%)
-// FUNCTION: 0x00a72310
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS- /fp:strict
-
+// STATUS: 19.2% hkBvTreeStreamAgent::processCollision; 1086 of 1081 insns, about 20 rows differ apart from stack slots; bytes low because the 16-byte slots are permuted
+// COMPILER: RTM
+// FLAGS: /O2 /Gy /GS-
+#include <intrin.h>
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+typedef float hkReal;
+typedef unsigned int hkShapeKey;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-extern "C" unsigned __int64 __rdtsc(void);
-#pragma intrinsic(__rdtsc)
-
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
-};
-
-struct hkAabb {
-    hkVec4 min;
-    hkVec4 max;
-};
-
-struct hkTransform {
-    hkVec4 c0, c1, c2, pos;
-    void setMulInverseMul(const hkTransform* a, const hkTransform* b);
-};
-
-struct hkMotionState {
-    hkTransform transform;   // 0x00
-    hkVec4 sweptCenter;      // 0x40
-    hkVec4 sweptCenterPrev;  // 0x50
-    char pad60[0x20];
-    hkVec4 com;              // 0x80
-    hkVec4 angVel;           // 0x90 (w = radius)
-    float radius2;           // 0xA0
-};
-
-struct hkCdBody {
-    void*** shape;
-    int pad04;
-    hkMotionState* motion;
-};
-
-struct hkCollisionInput {
-    int pad00;
-    float tolerance;         // 0x04
-    char pad08[0x20];
-    float stepDt;            // 0x28
-    int pad2C;
-    unsigned char* config;   // 0x30
-};
-
-struct hkTimerBuf {
-    int pad00;
-    unsigned int* cur;
-    int pad08;
-    unsigned int* end;
-};
-
-struct hkTempAlloc {
-    void** vtbl;
-    void freeBlock(void* p, int size, int type);
-};
-
-struct hkMemState {
-    int pad00;
-    int overflow;            // 0x04
-    int total;               // 0x08
-    char pad0C[0x08];
-    int usedA;               // 0x14
-    char pad18[0x10];
-    int usedB;               // 0x28
-};
-
-struct hkKeyArray {
-    unsigned int* data;
-    int size;
-    int capAndFlags;
-};
-
-struct hkBvTreeStreamAgent {
-    char pad04[0x0C];
-    hkAabb m_cachedAabb;     // 0x10
-    char m_sub[0x04];        // 0x30
-    int m_numNodes;          // 0x34
-
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05(hkCdBody* bodyA, hkCdBody* bodyB, hkCollisionInput* input, void* output);
-};
-
-extern unsigned long g_tlsTimer;
-extern unsigned long g_tlsTempAlloc;
-extern hkMemState* g_memState;
-
-namespace Havok {
-    void __cdecl hk_00a73aa0(unsigned int* data, int lo, int hi, unsigned char flag);
-    void __cdecl hk_00af7e00(void* sub, int a, void* b, void* shape, unsigned int* keys, int numKeys, void* output);
+extern "C" unsigned long g_timerTlsIdx;   // 0x195b8f8
+extern unsigned long g_hkThreadMemoryTls; // 0x195b754
+struct TimerEntry { const char* name; unsigned int time; unsigned int pad; };
+struct TimerListEntry { const char* name; unsigned int time; unsigned int pad; const char* sub; };
+struct TimerBuf { int pad0; TimerEntry* cur; int pad8; TimerEntry* end; };
+static __forceinline void timerPush(const char* name, unsigned int& lo) {
+    TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
+    TimerEntry* e = tb->cur;
+    if (e < tb->end) {
+        e->name = name;
+        _ReadWriteBarrier();
+        lo = (unsigned int)__rdtsc();
+        e->time = *(volatile unsigned int*)&lo;
+        tb->cur = e + 1;
+    }
+}
+static __forceinline void timerPushList(const char* name, const char* sub, unsigned int& lo) {
+    TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
+    TimerListEntry* e = (TimerListEntry*)tb->cur;
+    if (e < (TimerListEntry*)tb->end) {
+        e->name = name;
+        e->sub = sub;
+        _ReadWriteBarrier();
+        lo = (unsigned int)__rdtsc();
+        e->time = *(volatile unsigned int*)&lo;
+        tb->cur = (TimerEntry*)(e + 1);
+    }
 }
 
-static inline float hkMinf(float a, float b) { return a < b ? a : b; }
-static inline float hkMaxf(float a, float b) { return a > b ? a : b; }
-
-void hkBvTreeStreamAgent::vf05(hkCdBody* bodyA, hkCdBody* bodyB, hkCollisionInput* input, void* output) {
-    hkTimerBuf* tb = (hkTimerBuf*)TlsGetValue(g_tlsTimer);
-    if (tb->cur < tb->end) {
-        tb->cur[0] = (unsigned int)"LtBvTree3";
-        tb->cur[3] = (unsigned int)"StQueryTree";
-        volatile unsigned int t = (unsigned int)__rdtsc(); tb->cur[1] = t;
-        tb->cur += 4;
+namespace hkMath {
+    __forceinline hkReal min2(hkReal a, hkReal b) { return a < b ? a : b; }
+    __forceinline hkReal max2(hkReal a, hkReal b) { return a > b ? a : b; }
+}
+struct hkVector4Comparison {
+    enum Mask { MASK_W = 1, MASK_Z = 2, MASK_Y = 4, MASK_X = 8, MASK_XYZ = 14 };
+    int m_mask;
+    __forceinline void setAnd(hkVector4Comparison a, hkVector4Comparison b) { m_mask = a.m_mask & b.m_mask; }
+    __forceinline int allAreSet(Mask m) const { return (m_mask & m) == m; }
+};
+struct hkRotation;
+struct hkTransform;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void setZero4() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
+    __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setMul4(hkReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+    __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
+    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
+    __forceinline void addMul4(hkReal r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+    __forceinline void setMin4(const hkVector4& a, const hkVector4& b) { x = hkMath::min2(a.x, b.x); y = hkMath::min2(a.y, b.y); z = hkMath::min2(a.z, b.z); w = hkMath::min2(a.w, b.w); }
+    __forceinline void setMax4(const hkVector4& a, const hkVector4& b) { x = hkMath::max2(a.x, b.x); y = hkMath::max2(a.y, b.y); z = hkMath::max2(a.z, b.z); w = hkMath::max2(a.w, b.w); }
+    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+        const hkReal nx = v1.y * v2.z - v1.z * v2.y;
+        const hkReal ny = v1.z * v2.x - v1.x * v2.z;
+        const hkReal nz = v1.x * v2.y - v1.y * v2.x;
+        x = nx; y = ny; z = nz; w = 0.0f;
     }
+    __forceinline hkVector4Comparison compareLessThanEqual4(const hkVector4& a) const {
+        hkVector4Comparison r;
+        r.m_mask = ((x <= a.x) ? hkVector4Comparison::MASK_X : 0) |
+                   ((y <= a.y) ? hkVector4Comparison::MASK_Y : 0) |
+                   ((z <= a.z) ? hkVector4Comparison::MASK_Z : 0) |
+                   ((w <= a.w) ? hkVector4Comparison::MASK_W : 0);
+        return r;
+    }
+    __forceinline void setRotatedInverseDir(const hkRotation& r, const hkVector4& v);
+    __forceinline void setTransformedInversePos(const hkTransform& t, const hkVector4& v);
+};
+struct hkRotation {
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+    __forceinline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+};
+struct hkTransform {
+    hkRotation m_rotation; hkVector4 m_translation;
+    void setMulInverseMul(const hkTransform& bTa, const hkTransform& bTc);   // 0xb3d020
+    void setInverse(const hkTransform& t);                                    // 0xb3ce60
+};
+__forceinline void hkVector4::setRotatedInverseDir(const hkRotation& r, const hkVector4& v) {
+    hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+    hkVector4& d = *this;
+    d(0) = v0*r(0,0) + v1*r(1,0) + v2*r(2,0);
+    d(1) = v0*r(0,1) + (v1*r(1,1) + v2*r(2,1));
+    d(2) = r(0,2)*v0 + (r(1,2)*v1 + r(2,2)*v2);
+    d(3) = 0.0f;
+}
+__forceinline void hkVector4::setTransformedInversePos(const hkTransform& t, const hkVector4& v) {
+    hkReal v0 = v(0) - t.m_translation(0); hkReal v1 = v(1) - t.m_translation(1); hkReal v2 = v(2) - t.m_translation(2);
+    hkVector4 d;
+    const hkRotation& r = t.m_rotation;
+    d(0) = r.m_col0.x*v0 + r.m_col0.y*v1 + r.m_col0.z*v2;
+    d(1) = r(0,1)*v0 + r(1,1)*v1 + r(2,1)*v2;
+    d(2) = r(0,2)*v0 + r(1,2)*v1 + r(2,2)*v2;
+    d(3) = 0.0f; *this = d;
+}
+__forceinline hkVector4 xfInv(const hkTransform& t, const hkVector4& v) { hkVector4 r; r.setTransformedInversePos(t, v); return r; }
+struct hkAabb {
+    hkVector4 m_min, m_max;
+    __forceinline bool contains(const hkAabb& other) const {
+        hkVector4Comparison mincomp = m_min.compareLessThanEqual4(other.m_min);
+        hkVector4Comparison maxcomp = other.m_max.compareLessThanEqual4(m_max);
+        hkVector4Comparison both; both.setAnd(mincomp, maxcomp);
+        return both.allAreSet(hkVector4Comparison::MASK_XYZ) != 0;
+    }
+};
 
-    hkMotionState* mA = bodyA->motion;
-    hkMotionState* mB = bodyB->motion;
-    float sA = input->stepDt * mA->sweptCenterPrev.w;
-    float sB = input->stepDt * mB->sweptCenterPrev.w;
+struct hkThreadMemory {
+    void deallocateChunk(void* p, int nbytes, int cls);   // 0xa49ce0
+    __forceinline static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+};
+template <typename T> struct hkArray {
+    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    T* m_data; int m_size; int m_capacityAndFlags;
+    __forceinline ~hkArray() {
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
+            int n = m_capacityAndFlags & CAPACITY_MASK;
+            hkThreadMemory& mem = hkThreadMemory::getInstance();
+            mem.deallocateChunk(m_data, n * sizeof(T), 0x15);
+        }
+    }
+    __forceinline void setSize(int n) { m_size = n; }
+    __forceinline T& operator[](int i) { return m_data[i]; }
+    __forceinline T* begin() { return m_data; }
+    __forceinline int getSize() const { return m_size; }
+    __forceinline void pushBackUnchecked(const T& t) { m_data[m_size++] = t; }
+};
+template <typename T, int N> struct hkInplaceArray : hkArray<T> {
+    __forceinline hkInplaceArray() { this->m_data = m_storage; this->m_size = 0; this->m_capacityAndFlags = N | hkArray<T>::DONT_DEALLOCATE_FLAG; }
+    T m_storage[N];
+};
+struct hkShapeContainer;
+struct hkShape {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual const hkShapeContainer* getContainer() const;                                       // +0x10
+    virtual void v5();
+    virtual void getAabb(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const; // +0x18
+    virtual void v7(); virtual void v8(); virtual void v9();
+    virtual void queryAabb(const hkAabb& aabb, hkArray<hkShapeKey>& hits) const;                // +0x28
+};
+struct hkSweptTransform {
+    hkVector4 m_centerOfMass0, m_centerOfMass1, m_rotation0, m_rotation1, m_centerOfMassLocal;
+    __forceinline hkReal getInvDeltaTime() const { return m_centerOfMass1(3); }
+};
+struct hkMotionState {
+    hkTransform m_transform;
+    hkSweptTransform m_sweptTransform;   // 0x40
+    hkVector4 m_deltaAngle;              // 0x90
+    hkReal m_objectRadius;               // 0xa0
+};
+struct hkCdBody {
+    const hkShape* m_shape; hkShapeKey m_shapeKey; const hkMotionState* m_motion; const hkCdBody* m_parent;
+    __forceinline const hkShape* getShape() const { return m_shape; }
+    __forceinline const hkTransform& getTransform() const { return m_motion->m_transform; }
+    __forceinline const hkMotionState* getMotionState() const { return m_motion; }
+};
+struct hkCollisionQualityInfo { char m_pad[0x10]; char m_useContinuousPhysics; };
+struct hkProcessCollisionInput {
+    void* m_dispatcher; hkReal m_tolerance; char m_pad8[0x18];
+    hkReal m_startTime, m_endTime, m_deltaTime, m_invDeltaTime;   // 0x20 hkStepInfo
+    const hkCollisionQualityInfo* m_collisionQualityInfo;          // 0x30
+};
+struct hkProcessCollisionOutput;
+struct hkContactMgr;
+struct hkAgent3ProcessInput {
+    const hkCdBody* m_bodyA; const hkCdBody* m_bodyB; const hkProcessCollisionInput* m_input; hkContactMgr* m_contactMgr;
+    hkTransform m_aTb;
+    hkReal m_distAtT1;
+    hkVector4 m_linearTimInfo;
+};
+struct hkMemory {
+    int pad_0; int m_memoryState; int m_memoryLimit; int pad_c, pad_10; int m_used14; int pad_18[4]; int m_used28;
+    static hkMemory* s_instance;   // 0x195b8e4
+    __forceinline static hkMemory& getInstance() { return *s_instance; }
+    __forceinline int getAvailableMemory() const {
+        int used = m_used28 + m_used14;
+        return (m_memoryLimit <= used) ? 0 : m_memoryLimit - used;
+    }
+};
+template <typename T> struct hkLess { __forceinline hkLess() : c(0) {} char c; };
+void Sort_QuickSortDwords(hkShapeKey* p, int lo, int hi, hkLess<hkShapeKey> cmp);   // 0xa73aa0
+__forceinline void hkSort(hkShapeKey* p, int n, hkLess<hkShapeKey> cmp = hkLess<hkShapeKey>()) { if (n > 1) Sort_QuickSortDwords(p, 0, n - 1, cmp); }
+struct hkAgentNmachineTrack { void** m_sectors; int m_numSectors; int m_capacity; };
+void hkAgentNmachine_Process(hkAgentNmachineTrack& track, void* midphase, const hkAgent3ProcessInput& input, const hkShapeContainer* container,
+                             const hkShapeKey* keys, int numKeys, hkProcessCollisionOutput& output);   // 0xaf7e00
 
-    hkVec4 relVel;
-    relVel.x = (mA->sweptCenter.x - mA->sweptCenterPrev.x) * sA + (mB->sweptCenterPrev.x - mB->sweptCenter.x) * sB;
-    relVel.y = (mA->sweptCenter.y - mA->sweptCenterPrev.y) * sA + (mB->sweptCenterPrev.y - mB->sweptCenter.y) * sB;
-    relVel.z = (mA->sweptCenter.z - mA->sweptCenterPrev.z) * sA + (mB->sweptCenterPrev.z - mB->sweptCenter.z) * sB;
-    relVel.w = (mA->angVel.w * mA->radius2) * sA + (mB->angVel.w * mB->radius2) * sB;
+static __forceinline void calcTimInfo(const hkMotionState& ms0, const hkMotionState& ms1, hkReal deltaTime, hkVector4& timOut)
+{
+    hkVector4 diff0; diff0.setSub4(ms0.m_sweptTransform.m_centerOfMass0, ms0.m_sweptTransform.m_centerOfMass1);
+    hkVector4 diff1; diff1.setSub4(ms1.m_sweptTransform.m_centerOfMass1, ms1.m_sweptTransform.m_centerOfMass0);
+    hkReal f0 = deltaTime * ms0.m_sweptTransform.m_centerOfMass1.w; hkReal f1 = deltaTime * ms1.m_sweptTransform.m_centerOfMass1.w;
+    timOut.setMul4(f0, diff0);
+    timOut.addMul4(f1, diff1);
+    hkReal a0 = ms0.m_deltaAngle(3) * ms0.m_objectRadius; hkReal a1 = ms1.m_deltaAngle(3) * ms1.m_objectRadius; timOut(3) = f0 * a0 + f1 * a1;
+}
 
-    hkTransform bTa;
-    bTa.setMulInverseMul(&mA->transform, &mB->transform);
+static __forceinline int calcAabbAndQueryTree(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkProcessCollisionInput& input,
+                                               const hkTransform& bTa, const hkVector4& linearTimInfo, hkAabb* cachedAabb, hkArray<hkShapeKey>& hits)
+{
+    const hkMotionState* msB = bodyB.getMotionState(); const hkMotionState* msA = bodyA.getMotionState();
 
-    hkKeyArray keys;
-    unsigned int stackKeys[128];
-    keys.data = stackKeys;
-    keys.size = 1;
-    keys.capAndFlags = 0x80000080;
-    stackKeys[0] = 0xFFFFFFFFu;
-
-    hkTransform& tbRef = mB->transform;
-    hkVec4 localVel;
-    localVel.x = relVel.x * tbRef.c0.x + relVel.y * tbRef.c0.y + relVel.z * tbRef.c0.z;
-    localVel.y = relVel.x * tbRef.c1.x + relVel.y * tbRef.c1.y + relVel.z * tbRef.c1.z;
-    localVel.z = relVel.x * tbRef.c2.x + relVel.y * tbRef.c2.y + relVel.z * tbRef.c2.z;
-    localVel.w = 0.0f;
-
+    hkVector4 timInB; timInB.setRotatedInverseDir(msB->m_transform.m_rotation, linearTimInfo);
     hkAabb aabb;
-    hkVec4 ext;
-    typedef void (__thiscall *GetAabbFn)(void***, hkTransform*, float, hkAabb*);
-    if (input->config[0x10] == 0) {
-        ((GetAabbFn)(*bodyA->shape)[0x18 / 4])(bodyA->shape, &bTa, input->tolerance * 0.5f, &aabb);
-        ext.x = aabb.max.x - aabb.min.x;
-        ext.y = aabb.max.y - aabb.min.y;
-        ext.z = aabb.max.z - aabb.min.z;
-        ext.w = aabb.max.w - aabb.min.w;
+    hkVector4 extents;
+    hkVector4 zero; zero.setZero4();
+    if (input.m_collisionQualityInfo->m_useContinuousPhysics) {
+        hkReal angB = msB->m_deltaAngle(3) * msB->m_deltaAngle(3) * msB->m_objectRadius;
+        hkReal ang = (msA->m_deltaAngle(3) + msB->m_deltaAngle(3)) * msA->m_objectRadius;
+        hkReal tol = ang + angB + input.m_tolerance * 0.5f;
+        bodyA.getShape()->getAabb(bTa, tol, aabb);
+
+        hkReal r = input.m_tolerance * 0.5f + msA->m_objectRadius + angB;
+        hkVector4 center = xfInv(bodyB.getTransform(), msA->m_sweptTransform.m_centerOfMass1);
+        {
+            hkVector4 r4; r4.setAll(r);
+            hkVector4 max; max.setAdd4(center, r4);
+            hkVector4 min; min.setSub4(center, r4);
+            aabb.m_min.setMax4(aabb.m_min, min);
+            aabb.m_max.setMin4(aabb.m_max, max);
+        }
+        extents.setSub4(aabb.m_max, aabb.m_min);
+        if (msB->m_deltaAngle(3) > 0.0f) {
+            hkVector4 arm; arm.setSub4(center, msB->m_sweptTransform.m_centerOfMassLocal);
+            hkVector4 cross; cross.setCross(arm, msB->m_deltaAngle);
+            hkReal f = msB->m_sweptTransform.getInvDeltaTime() * input.m_deltaTime;
+            timInB.addMul4(f, cross);
+        }
+
+        hkVector4 minPath; minPath.setMin4(zero, timInB);
+        hkVector4 maxPath; maxPath.setMax4(zero, timInB);
+        aabb.m_min.add4(minPath);
+        aabb.m_max.add4(maxPath);
+
     } else {
-        float expand = input->tolerance * 0.5f + (mA->angVel.w + mB->angVel.w) * mA->radius2 + mB->angVel.w * mB->angVel.w * mB->radius2;
-        ((GetAabbFn)(*bodyA->shape)[0x18 / 4])(bodyA->shape, &bTa, expand, &aabb);
-        float r = input->tolerance * 0.5f + mA->radius2;
-        float dx = mA->sweptCenterPrev.x - tbRef.pos.x;
-        float dy = mA->sweptCenterPrev.y - tbRef.pos.y;
-        float dz = mA->sweptCenterPrev.z - tbRef.pos.z;
-        float px = dx * tbRef.c0.x + dy * tbRef.c0.y + dz * tbRef.c0.z;
-        float py = dx * tbRef.c1.x + dy * tbRef.c1.y + dz * tbRef.c1.z;
-        float pz = dx * tbRef.c2.x + dy * tbRef.c2.y + dz * tbRef.c2.z;
-        aabb.min.x = hkMinf(aabb.min.x, px - r);
-        aabb.min.y = hkMinf(aabb.min.y, py - r);
-        aabb.min.z = hkMinf(aabb.min.z, pz - r);
-        aabb.max.x = hkMaxf(aabb.max.x, px + r);
-        aabb.max.y = hkMaxf(aabb.max.y, py + r);
-        aabb.max.z = hkMaxf(aabb.max.z, pz + r);
-        ext.x = aabb.max.x - aabb.min.x;
-        ext.y = aabb.max.y - aabb.min.y;
-        ext.z = aabb.max.z - aabb.min.z;
-        ext.w = aabb.max.w - aabb.min.w;
-        aabb.min.x += hkMinf(localVel.x, 0.0f);
-        aabb.min.y += hkMinf(localVel.y, 0.0f);
-        aabb.min.z += hkMinf(localVel.z, 0.0f);
-        aabb.max.x += hkMaxf(localVel.x, 0.0f);
-        aabb.max.y += hkMaxf(localVel.y, 0.0f);
-        aabb.max.z += hkMaxf(localVel.z, 0.0f);
+        hkReal tol = input.m_tolerance * 0.5f;
+        bodyA.getShape()->getAabb(bTa, tol, aabb);
+        extents.setSub4(aabb.m_max, aabb.m_min);
     }
 
-    bool hitCache = false;
-    if (m_cachedAabb.min.x <= aabb.min.x && m_cachedAabb.min.y <= aabb.min.y && m_cachedAabb.min.z <= aabb.min.z &&
-        m_cachedAabb.max.x >= aabb.max.x && m_cachedAabb.max.y >= aabb.max.y && m_cachedAabb.max.z >= aabb.max.z) {
-        hitCache = true;
-    } else {
-        float pad = input->tolerance * 0.5f;
-        float vxMin = hkMinf(localVel.x, 0.0f);
-        float vyMin = hkMinf(localVel.y, 0.0f);
-        float vzMin = hkMinf(localVel.z, 0.0f);
-        float vxMax = hkMaxf(localVel.x, 0.0f);
-        float vyMax = hkMaxf(localVel.y, 0.0f);
-        float vzMax = hkMaxf(localVel.z, 0.0f);
-        aabb.min.x = (aabb.min.x - pad) + hkMaxf(vxMax * -2.0f, -ext.x * 0.4f);
-        aabb.min.y = (aabb.min.y - pad) + hkMaxf(vyMax * -2.0f, -ext.y * 0.4f);
-        aabb.min.z = (aabb.min.z - pad) + hkMaxf(vzMax * -2.0f, -ext.z * 0.4f);
-        aabb.max.x = (aabb.max.x + pad) + hkMinf(vxMin * -2.0f, ext.x * 0.4f);
-        aabb.max.y = (aabb.max.y + pad) + hkMinf(vyMin * -2.0f, ext.y * 0.4f);
-        aabb.max.z = (aabb.max.z + pad) + hkMinf(vzMin * -2.0f, ext.z * 0.4f);
-        m_cachedAabb = aabb;
-        typedef void (__thiscall *QueryFn)(void***, hkAabb*, hkKeyArray*);
-        ((QueryFn)(*bodyB->shape)[0x28 / 4])(bodyB->shape, &aabb, &keys);
+    if (cachedAabb) {
+        if (cachedAabb->contains(aabb)) return 1;
+        hkVector4 minPath; minPath.setMin4(zero, timInB);
+        hkVector4 maxPath; maxPath.setMax4(zero, timInB);
+        hkReal tol = input.m_tolerance * 0.5f;
+        hkVector4 tol4; tol4.setAll(tol);
+        aabb.m_min.sub4(tol4);
+        aabb.m_max.add4(tol4);
+        hkVector4 expandMin; expandMin.setMul4(-2.0f, maxPath);
+        hkVector4 expandMax; expandMax.setMul4(-2.0f, minPath);
+        hkVector4 limit; limit.setMul4(0.4f, extents);
+        expandMax.setMin4(expandMax, limit);
+        hkVector4 negLimit; negLimit.setNeg4(limit); expandMin.setMax4(expandMin, negLimit);
+        aabb.m_min.add4(expandMin);
+        aabb.m_max.add4(expandMax);
+        cachedAabb->m_min = aabb.m_min; cachedAabb->m_max = aabb.m_max;
     }
+    bodyB.getShape()->queryAabb(aabb, hits);
+    return 0;
+}
 
-    tb = (hkTimerBuf*)TlsGetValue(g_tlsTimer);
-    if (tb->cur < tb->end) {
-        tb->cur[0] = (unsigned int)"StNarrow";
-        volatile unsigned int t = (unsigned int)__rdtsc(); tb->cur[1] = t;
-        tb->cur += 3;
-    }
+struct hkBvTreeStreamAgent {
+    void* m_vtable;
+    int m_pad4;
+    hkContactMgr* m_contactMgr;        // 0x08
+    int m_padc;
+    hkAabb m_cachedAabb;               // 0x10
+    hkAgentNmachineTrack m_agentTrack; // 0x30
+    void __thiscall processCollision(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkProcessCollisionInput& input, hkProcessCollisionOutput& result);
+};
 
-    typedef void* (__thiscall *GetSubShapeFn)(void***);
-    if (hitCache) {
-        void* subShape = ((GetSubShapeFn)(*bodyB->shape)[0x10 / 4])(bodyB->shape);
-        Havok::hk_00af7e00(m_sub, 0, &bTa, subShape, 0, 0, output);
-    } else {
-        int used = g_memState->usedB + g_memState->usedA;
-        int avail = (g_memState->total > used) ? (g_memState->total - used) : 0;
-        int need = (((keys.size / 4) - m_numNodes) + 1) * 0x200;
-        if (avail < need) {
-            g_memState->overflow = 1;
-            if (keys.capAndFlags >= 0) {
-                hkTempAlloc* alloc = (hkTempAlloc*)TlsGetValue(g_tlsTempAlloc);
-                alloc->freeBlock(keys.data, (keys.capAndFlags & 0x3FFFFFFF) * 4, 0x15);
-            }
+// FUNCTION: 00a72310
+void hkBvTreeStreamAgent::processCollision(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkProcessCollisionInput& input, hkProcessCollisionOutput& result)
+{
+    unsigned int lo;
+    timerPushList("LtBvTree3", "StQueryTree", lo);
+
+    hkAgent3ProcessInput in3;
+    in3.m_contactMgr = m_contactMgr;
+    const hkMotionState& msA0 = *bodyA.getMotionState(); const hkReal dt = input.m_deltaTime;
+    const hkMotionState& msB0 = *bodyB.getMotionState();
+    in3.m_bodyA = &bodyA; in3.m_bodyB = &bodyB; in3.m_input = &input;
+    calcTimInfo(msA0, msB0, dt, in3.m_linearTimInfo);
+    in3.m_aTb.setMulInverseMul(bodyA.getTransform(), bodyB.getTransform());
+
+    hkInplaceArray<hkShapeKey, 128> hitList; hitList.pushBackUnchecked(0xffffffff); hkTransform bTa; bTa.setInverse(in3.m_aTb);
+
+    int cached = calcAabbAndQueryTree(bodyA, bodyB, input, bTa, in3.m_linearTimInfo, &m_cachedAabb, hitList);
+    timerPush("StNarrow", lo);
+
+    if (!cached) {
+        int needed = (hitList.getSize() / 4 - m_agentTrack.m_numSectors + 1) * 512;
+        if (needed > hkMemory::getInstance().getAvailableMemory()) {
+            hkMemory::getInstance().m_memoryState = 1;
             return;
         }
-        if (keys.size > 1) {
-            Havok::hk_00a73aa0(keys.data, 0, keys.size - 1, 0);
-        }
-        void* subShape = ((GetSubShapeFn)(*bodyB->shape)[0x10 / 4])(bodyB->shape);
-        Havok::hk_00af7e00(m_sub, 0, &bTa, subShape, keys.data, keys.size, output);
+        hkSort(hitList.begin(), hitList.getSize());
+        const hkShapeContainer* container = bodyB.getShape()->getContainer();
+        hkAgentNmachine_Process(m_agentTrack, 0, in3, container, hitList.begin(), hitList.getSize(), result);
+    } else {
+        const hkShapeContainer* container = bodyB.getShape()->getContainer();
+        hkAgentNmachine_Process(m_agentTrack, 0, in3, container, 0, 0, result);
     }
-
-    tb = (hkTimerBuf*)TlsGetValue(g_tlsTimer);
-    if (tb->cur < tb->end) {
-        tb->cur[0] = 0x00FC9640;
-        volatile unsigned int t = (unsigned int)__rdtsc(); tb->cur[1] = t;
-        tb->cur += 3;
-    }
-
-    if (keys.capAndFlags >= 0) {
-        hkTempAlloc* alloc = (hkTempAlloc*)TlsGetValue(g_tlsTempAlloc);
-        alloc->freeBlock(keys.data, (keys.capAndFlags & 0x3FFFFFFF) * 4, 0x15);
-    }
+    timerPush("lt", lo);
 }

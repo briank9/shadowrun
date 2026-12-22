@@ -1,337 +1,280 @@
-// STATUS: PARTIAL 5.8%
-// FUNCTION: 00b226e0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-
+// STATUS: 74.7% hk3AxisSweep::castAabb; left: slot pairs qMin/qMax and minOffset/maxOffset swapped, endpoint-loop spills, tail merging of the two sweep branches
+// COMPILER: RTM
+// FLAGS: /O2 /Gy /GS-
+#include <math.h>
+typedef float hkReal;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
-extern unsigned long DAT_0195b754;
-extern float DAT_01164150;
-extern float DAT_01164154;
-extern float DAT_01164158;
-extern float DAT_0116415c;
-
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
+extern unsigned long g_hkThreadMemoryTls;   // 0x195b754
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+namespace hkMath {
+    inline hkReal fabs(hkReal r) { return fabsf(r); }
+    __forceinline hkReal min2b(hkReal a, hkReal b) { return b > a ? a : b; }
+    __forceinline hkReal max2b(hkReal a, hkReal b) { return b < a ? a : b; }
+    __forceinline hkReal min2(hkReal a, hkReal b) { return a < b ? a : b; }
+    __forceinline hkReal max2(hkReal a, hkReal b) { return a > b ? a : b; }
+}
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void setZero4() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
+    __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setMul4(hkReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+    __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
+    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void setMulV(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
+    __forceinline void addMul4(hkReal r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+    __forceinline void setMin4(const hkVector4& a, const hkVector4& b) { x = hkMath::min2(a.x, b.x); y = hkMath::min2(a.y, b.y); z = hkMath::min2(a.z, b.z); w = hkMath::min2(a.w, b.w); }
+    __forceinline void setMax4(const hkVector4& a, const hkVector4& b) { x = hkMath::max2(a.x, b.x); y = hkMath::max2(a.y, b.y); z = hkMath::max2(a.z, b.z); w = hkMath::max2(a.w, b.w); }
+    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+        const hkReal nx = v1.y * v2.z - v1.z * v2.y;
+        const hkReal ny = v1.z * v2.x - v1.x * v2.z;
+        const hkReal nz = v1.x * v2.y - v1.y * v2.x;
+        x = nx; y = ny; z = nz; w = 0.0f;
+    }
 };
 
-struct hkTlsMem {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void* alloc(int nbytes);
-    virtual void dealloc(void* p);
-    char pad04[0x1c];
-    char* cur;       // +0x20
-    char* prev;      // +0x24
-    char* stackBase; // +0x28
-    char* end;       // +0x2c
+struct hkThreadMemory {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void* onStackOverflow(int nbytes);     // +0x14
+    virtual void onStackUnderflow(void* p);        // +0x18
+    char pad_4[0x1c];
+    char* m_stackCurrent;   // +0x20
+    char* m_stackPrev;
+    char* m_stackBase;      // +0x28
+    char* m_stackEnd;       // +0x2c
+    __forceinline static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+    __forceinline void* allocateStack(int nbytesin) {
+        int nbytes = (nbytesin + 16) & ~15;
+        char* current = m_stackCurrent;
+        char* next = current + nbytes;
+        if (next <= m_stackEnd) { m_stackCurrent = next; return current; }
+        return onStackOverflow(nbytes);
+    }
+    __forceinline void deallocateStack(void* p) {
+        m_stackCurrent = (char*)p;
+        if (p == m_stackBase) onStackUnderflow(p);
+    }
 };
+template <typename T> __forceinline T* hkAllocateStack(int n) { return (T*)hkThreadMemory::getInstance().allocateStack(n * sizeof(T) + 16); }
+template <typename T> __forceinline void hkDeallocateStack(T* p) { hkThreadMemory::getInstance().deallocateStack(p); }
+template <typename T> __forceinline void hkSwap(T& a, T& b) { T t = a; a = b; b = t; }
 
-struct hkAxis {
-    unsigned short* m_markers; // +0x00
-    int m_numMarkers;          // +0x04
-    int m_pad08;               // +0x08
+struct hkBroadPhaseCastCollector {
+    virtual ~hkBroadPhaseCastCollector();
+    virtual hkReal addBroadPhaseHandle(hkUint32 handle, int castIndex);
 };
+struct hkEndPoint { hkUint16 m_value; hkUint16 m_nodeIndex; };
+struct hkAxis { hkEndPoint* m_data; int m_size; int m_capacityAndFlags; };
+struct hkNode { hkUint32 min_yz, max_yz; hkUint16 min_x, max_x; hkUint32 m_handle; __forceinline hkUint32 isMarker() const { return m_handle & 1; } };
+struct hkCastAabbInput { hkVector4 m_from, m_to, m_halfExtents; const hkAxis* m_aabbCacheInfo; };
+extern const hkVector4 g_hk3AxisSweep_max;   // 0x1164150
 
-struct hkCastCb {
-    virtual void v0();
-    virtual float addHit(unsigned int bodyHandle, int extra);
-};
-
+static __forceinline void convertVector(const hkVector4& in, const hkVector4& offset, const hkVector4& scale, hkUint32* out)
+{
+    hkVector4 zero; zero.setZero4();
+    hkVector4 u; hkUint32* q = (hkUint32*)&u;
+    u.setAdd4(offset, in);
+    u.mul4(scale);
+    u.setMin4(u, g_hk3AxisSweep_max);
+    u.setMax4(u, zero);
+    // float + 65536.0 puts the integer part in the mantissa; bits 7..22 are the 16-bit value
+    u(0) = hkReal(u(0) + 65536.0); hkUint32 t0 = q[0]; t0 = t0 >> 7; t0 = hkUint16(t0);
+    u(1) = hkReal(u(1) + 65536.0); hkUint32 t1 = q[1]; t1 = t1 >> 7; t1 = hkUint16(t1);
+    u(2) = hkReal(u(2) + 65536.0); hkUint32 t2 = q[2]; t2 = t2 >> 7; t2 = hkUint16(t2);
+    u(3) = hkReal(u(3) + 65536.0); hkUint32 t3 = q[3]; t3 = t3 >> 7; t3 = hkUint16(t3);
+    out[3] = t3; out[0] = t0; out[1] = t1; out[2] = t2;
+}
+static __forceinline int minIndex3(const hkVector4& v)
+{
+    if (v(0) < v(1)) { if (v(0) < v(2)) return 0; return 2; }
+    if (v(1) < v(2)) return 1; return 2;
+}
+#define FLIPC(e) { hkUint8 m = hkUint8(e); m &= mask; bits[p->m_nodeIndex] ^= m; }
+#define FLIP(i) bits[i] ^= mask
+static __forceinline hkReal toFloat(hkReal r) { return r; }
 struct hk3AxisSweep {
-    char pad00[0x40];
-    float m_offsetLow[4];  // +0x40
-    float m_offsetHigh[4]; // +0x50
-    float m_scale[4];      // +0x60
-    int m_bodies;          // +0x70
-    int m_numBodies;       // +0x74
-    char pad78[0x04];
-    hkAxis m_axes[3];      // +0x7c
-    char pada0[0x0c];
-    float m_offsetBase;    // +0xac
+    char m_pad[0x40];
+    hkVector4 m_offsetLow, m_offsetHigh, m_scale;   // 0x40
+    hkNode* m_nodes; int m_numNodes; int m_nodesCap; // 0x70
+    hkAxis m_axis[3];                                // 0x7c
+    char m_pada0[0x0c];
+    hkReal m_intToFloatFloorCorrection;              // 0xac
 
-    void __thiscall castAabb(float* param_1, hkCastCb* param_2);
+    void __thiscall castAabb(const hkCastAabbInput& input, hkBroadPhaseCastCollector& collector) const;
 };
 
-void __thiscall hk3AxisSweep::castAabb(float* param_1, hkCastCb* param_2) {
-    __declspec(align(16)) float low[4];
-    __declspec(align(16)) float high[4];
-    float qf[4];
-    unsigned int qLow[4];
-    unsigned int qHigh[4];
+// FUNCTION: 00b226e0
+void hk3AxisSweep::castAabb(const hkCastAabbInput& input, hkBroadPhaseCastCollector& collector) const
+{
+    hkVector4 aabbMin; aabbMin.setSub4(input.m_from, input.m_halfExtents);
+    hkVector4 aabbMax; aabbMax.setAdd4(input.m_halfExtents, input.m_from);
+    hkUint32 qMin[4]; convertVector(aabbMin, m_offsetLow, m_scale, qMin);
+    hkUint32 qMax[4]; convertVector(aabbMax, m_offsetLow, m_scale, qMax);
 
-    low[0] = param_1[0] - param_1[8];
-    low[1] = param_1[1] - param_1[9];
-    low[2] = param_1[2] - param_1[10];
-    low[3] = param_1[3] - param_1[11];
-
-    high[0] = param_1[8] + param_1[0];
-    high[1] = param_1[9] + param_1[1];
-    high[2] = param_1[10] + param_1[2];
-    high[3] = param_1[11] + param_1[3];
-
-    qf[0] = m_scale[0] * (low[0] + m_offsetLow[0]);
-    qf[1] = m_scale[1] * (m_offsetLow[1] + low[1]);
-    qf[2] = m_scale[2] * (m_offsetLow[2] + low[2]);
-    qf[3] = m_scale[3] * (m_offsetLow[3] + low[3]);
-
-    if (DAT_01164150 <= qf[0]) qf[0] = DAT_01164150;
-    if (DAT_01164154 <= qf[1]) qf[1] = DAT_01164154;
-    if (DAT_01164158 <= qf[2]) qf[2] = DAT_01164158;
-    if (DAT_0116415c <= qf[3]) qf[3] = DAT_0116415c;
-
-    if (qf[0] <= 0.0f) qf[0] = 0.0f;
-    if (qf[1] <= 0.0f) qf[1] = 0.0f;
-    if (qf[2] <= 0.0f) qf[2] = 0.0f;
-    if (qf[3] <= 0.0f) qf[3] = 0.0f;
-
-    qf[0] = qf[0] + 65536.0f;
-    qLow[0] = (*(unsigned int*)&qf[0] >> 7) & 0xffff;
-    qf[1] = qf[1] + 65536.0f;
-    qLow[1] = (*(unsigned int*)&qf[1] >> 7) & 0xffff;
-    qf[2] = qf[2] + 65536.0f;
-    qLow[2] = (*(unsigned int*)&qf[2] >> 7) & 0xffff;
-    qf[3] = qf[3] + 65536.0f;
-    qLow[3] = (*(unsigned int*)&qf[3] >> 7) & 0xffff;
-
-    qf[0] = m_scale[0] * (m_offsetLow[0] + high[0]);
-    qf[1] = m_scale[1] * (m_offsetLow[1] + high[1]);
-    qf[2] = m_scale[2] * (m_offsetLow[2] + high[2]);
-    qf[3] = m_scale[3] * (m_offsetLow[3] + high[3]);
-
-    if (DAT_01164150 <= qf[0]) qf[0] = DAT_01164150;
-    if (DAT_01164154 <= qf[1]) qf[1] = DAT_01164154;
-    if (DAT_01164158 <= qf[2]) qf[2] = DAT_01164158;
-    if (DAT_0116415c <= qf[3]) qf[3] = DAT_0116415c;
-
-    if (qf[0] <= 0.0f) qf[0] = 0.0f;
-    if (qf[1] <= 0.0f) qf[1] = 0.0f;
-    if (qf[2] <= 0.0f) qf[2] = 0.0f;
-    if (qf[3] <= 0.0f) qf[3] = 0.0f;
-
-    qf[0] = qf[0] + 65536.0f;
-    qHigh[0] = (*(unsigned int*)&qf[0] >> 7) & 0xffff;
-    qf[1] = qf[1] + 65536.0f;
-    qHigh[1] = (*(unsigned int*)&qf[1] >> 7) & 0xffff;
-    qf[2] = qf[2] + 65536.0f;
-    qHigh[2] = (*(unsigned int*)&qf[2] >> 7) & 0xffff;
-    qf[3] = qf[3] + 65536.0f;
-    qHigh[3] = (*(unsigned int*)&qf[3] >> 7) & 0xffff;
-
-    int nb = m_numBodies;
-    hkTlsMem* mem = (hkTlsMem*)TlsGetValue(DAT_0195b754);
-    int allocSz = (nb + 0x20) & ~0x0f;
-    char* cur = mem->cur;
-    unsigned char* bits;
-    if (cur + allocSz > mem->end) {
-        bits = (unsigned char*)mem->alloc(allocSz);
-    } else {
-        mem->cur = cur + allocSz;
-        bits = (unsigned char*)cur;
+    hkUint8* bits = hkAllocateStack<hkUint8>(m_numNodes);
+    {
+        hkVector4* block = (hkVector4*)bits;
+        for (int i = m_numNodes >> 4; i >= 0; --i) (block++)->setZero4();
     }
 
-    int* pZero = (int*)bits;
-    for (int i = nb >> 4; i >= 0; --i) {
-        pZero[0] = 0;
-        pZero[1] = 0;
-        pZero[2] = 0;
-        pZero[3] = 0;
-        pZero += 4;
-    }
-
-    hkAxis* axis = *(hkAxis**)&param_1[12];
-    if (!axis) axis = m_axes;
-
-    unsigned short* ptrs[6];
-    unsigned char mask = 1;
-    for (int a = 0; a < 3; ++a) {
-        unsigned short* m = axis->m_markers;
-        int count = axis->m_numMarkers;
-        unsigned int lo = qHigh[a];
-        unsigned int hi = qLow[a];
-        if (lo < m[(count >> 1) * 2]) {
-            unsigned short* p = m + 2;
-            unsigned short* end = m + count * 2 - 8;
-            while (p < end && p[6] <= lo) {
-                bits[p[1]] ^= mask;
-                bits[p[3]] ^= mask;
-                bits[p[5]] ^= mask;
-                bits[p[7]] ^= mask;
-                p += 8;
+    const hkAxis* axis; if (input.m_aabbCacheInfo) axis = input.m_aabbCacheInfo; else axis = m_axis;
+    const hkEndPoint* minPtr[3];
+    const hkEndPoint* maxPtr[3];
+    {
+        int mask = 1;
+        for (int a = 0; a < 3; a++, axis++, mask += mask)
+        {
+            int size = axis->m_size; const hkEndPoint* p = axis->m_data;
+            const hkUint32& lo = qMin[a];
+            if (qMin[a] < p[size >> 1].m_value)
+            {
+                const hkEndPoint* end = p + size - 4;
+                p += 1;
+                while (p < end && p[3].m_value <= qMin[a]) {
+                    FLIP(p[0].m_nodeIndex); FLIP(p[1].m_nodeIndex); FLIP(p[2].m_nodeIndex); FLIP(p[3].m_nodeIndex);
+                    p += 4;
+                }
+                
+                while (p->m_value <= lo) { FLIP(p->m_nodeIndex); p++; }
+                minPtr[a] = p;
+                while (p->m_value <= qMax[a]) { FLIPC((p->m_value & 1) - 1); p++; }
+                maxPtr[a] = p;
             }
-            while (*p <= lo) {
-                bits[p[1]] ^= mask;
-                p += 2;
-            }
-            ptrs[a] = p;
-            while (*p <= hi) {
-                bits[p[1]] ^= (unsigned char)((((*p & 1) - 1) & mask));
-                p += 2;
-            }
-            ptrs[a + 3] = p;
-        } else {
-            unsigned short* p = m + count * 2 - 4;
-            unsigned short* beg = m + 8;
-            while (p >= beg && p[-6] > hi) {
-                bits[p[1]] ^= mask;
-                bits[p[-1]] ^= mask;
-                bits[p[-3]] ^= mask;
-                bits[p[-5]] ^= mask;
-                p -= 8;
-            }
-            while (*p > hi) {
-                bits[p[1]] ^= mask;
-                p -= 2;
-            }
-            ptrs[a + 3] = p + 2;
-            while (*p > lo) {
-                bits[p[1]] ^= (unsigned char)((-(int)(*p & 1)) & mask);
-                p -= 2;
-            }
-            ptrs[a] = p + 2;
-        }
-        ++axis;
-        mask <<= 1;
-    }
-
-    float bestT = 1.0f;
-    unsigned int* w = (unsigned int*)bits;
-    unsigned int* wEnd = w + (m_numBodies >> 2) + 1;
-    unsigned int* bodies = (unsigned int*)(m_bodies + 0x1c);
-    while (w < wEnd) {
-        unsigned int val = *w;
-        if (((val + 0x01010101u) & 0x08080808u) != 0) {
-            if ((val & 0xff) == 7 && (bodies[-4] & 1) == 0) {
-                float t = param_2->addHit(bodies[-4], 0);
-                if (t <= bestT) bestT = t;
-            }
-            if (((val >> 8) & 0xff) == 7 && (bodies[0] & 1) == 0) {
-                float t = param_2->addHit(bodies[0], 0);
-                if (t <= bestT) bestT = t;
-            }
-            if (((val >> 16) & 0xff) == 7 && (bodies[4] & 1) == 0) {
-                float t = param_2->addHit(bodies[4], 0);
-                if (t <= bestT) bestT = t;
-            }
-            if (((val >> 24) & 0xff) == 7 && (bodies[8] & 1) == 0) {
-                float t = param_2->addHit(bodies[8], 0);
-                if (t <= bestT) bestT = t;
+            else
+            {
+                const hkEndPoint* end = p + 4;
+                p += size - 2;
+                const hkUint32& hi = qMax[a];
+                while (p >= end && p[-3].m_value > hi) {
+                    FLIP(p[0].m_nodeIndex); FLIP(p[-1].m_nodeIndex); FLIP(p[-2].m_nodeIndex); FLIP(p[-3].m_nodeIndex);
+                    p -= 4;
+                }
+                while (p->m_value > qMax[a]) { FLIP(p->m_nodeIndex); p--; }
+                
+                maxPtr[a] = p + 1;
+                while (p->m_value > qMin[a]) { FLIPC(-(p->m_value & 1)); p--; }
+                p++; minPtr[a] = p;
             }
         }
-        bodies += 16;
-        ++w;
     }
 
-    float rayDir[4];
-    rayDir[0] = param_1[4] - param_1[0];
-    rayDir[1] = param_1[5] - param_1[1];
-    rayDir[2] = param_1[6] - param_1[2];
-    rayDir[3] = param_1[7] - param_1[3];
-
-    int step[3];
-    int enterBit[3];
-    int exitBit[3];
-    float invDir[3];
-    float tEnter[3];
-    float tExit[3];
-
-    for (int i = 0; i < 3; ++i) {
-        float d = rayDir[i] * m_scale[i];
-        float ad = d < 0.0f ? -d : d;
-        if (d <= 0.0f) {
-            unsigned short* tmpP = ptrs[i];
-            ptrs[i] = ptrs[i + 3] - 2;
-            ptrs[i + 3] = tmpP - 2;
-            float tmpF = low[i];
-            low[i] = high[i];
-            high[i] = tmpF;
-            unsigned int tmpQ = qLow[i];
-            qLow[i] = qHigh[i];
-            qHigh[i] = tmpQ;
-            step[i] = -4;
-            enterBit[i] = 1;
-            exitBit[i] = 0;
-        } else {
-            step[i] = 4;
-            enterBit[i] = 0;
-            exitBit[i] = 1;
-        }
-        float e0 = (low[i] + m_offsetLow[i]) * m_scale[i];
-        float e1 = (param_1[4 + i] + m_offsetLow[i]) * m_scale[i];
-        if (ad < e0 * 1.1920929e-07f || ad < e1 * 1.1920929e-07f) {
-            invDir[i] = 0.0f;
-            tEnter[i] = -2.0f;
-            tExit[i] = -2.0f;
-        } else {
-            float inv = 1.0f / d;
-            invDir[i] = inv;
-            tEnter[i] = (e0 - m_offsetBase) * inv;
-            tExit[i] = ((high[i] + m_offsetLow[i]) * m_scale[i] - m_offsetBase) * inv;
+    hkReal earlyOut = 1.0f;
+    {
+        const hkNode* node = m_nodes;
+        const hkUint32* end = (const hkUint32*)bits + (m_numNodes >> 2) + 1;
+        for (const hkUint32* it = (const hkUint32*)bits; it < end; it++, node += 4)
+        {
+            if ((*it + 0x01010101) & 0x08080808)
+            {
+                const hkUint8* b = (const hkUint8*)it;
+                if (b[0] == 7 && !node[0].isMarker()) { hkReal t = collector.addBroadPhaseHandle(node[0].m_handle, 0); earlyOut = hkMath::min2(earlyOut, t); }
+                if (b[1] == 7 && !node[1].isMarker()) { hkReal t = collector.addBroadPhaseHandle(node[1].m_handle, 0); earlyOut = hkMath::min2(earlyOut, t); }
+                if (b[2] == 7 && !node[2].isMarker()) { hkReal t = collector.addBroadPhaseHandle(node[2].m_handle, 0); earlyOut = hkMath::min2(earlyOut, t); }
+                if (b[3] == 7 && !node[3].isMarker()) { hkReal t = collector.addBroadPhaseHandle(node[3].m_handle, 0); earlyOut = hkMath::min2(earlyOut, t); }
+            }
         }
     }
+
+    int minBit[3]; int maxBit[3]; int step[3];
+    hkVector4 invDir, minOffset, maxOffset;
+    {
+        hkVector4 dir; dir.setSub4(input.m_to, input.m_from);
+        for (int i = 0; i < 3; i++)
+        {
+            hkReal d = dir(i) * m_scale(i);
+            hkReal absD = hkMath::fabs(d);
+            if (d > 0.0f)
+            {
+                step[i] = sizeof(hkEndPoint); minBit[i] = 0; maxBit[i] = 1;
+            }
+            else
+            {
+                step[i] = -(int)sizeof(hkEndPoint);
+                hkSwap(aabbMin(i), aabbMax(i)); hkSwap(minPtr[i], maxPtr[i]); hkSwap(qMin[i], qMax[i]);
+                minPtr[i]--; maxPtr[i]--;
+                minBit[i] = 1; maxBit[i] = 0;
+            }
+            if (absD < toFloat((aabbMin(i) + m_offsetLow(i)) * m_scale(i)) * 1.1920929e-07f || absD < toFloat((input.m_to(i) + m_offsetLow(i)) * m_scale(i)) * 1.1920929e-07f)
+            {
+                invDir(i) = 0.0f;
+                maxOffset(i) = -2.0f; minOffset(i) = -2.0f;
+            }
+            else
+            {
+                hkReal inv = 1.0f / d;
+                invDir(i) = inv;
+                hkReal s0 = (m_offsetLow(i) + aabbMin(i)) * m_scale(i); s0 -= m_intToFloatFloorCorrection;
+                minOffset(i) = s0 * inv;
+                hkReal s1 = (aabbMax(i) + m_offsetLow(i)) * m_scale(i); s1 -= m_intToFloatFloorCorrection;
+                maxOffset(i) = s1 * inv;
+            }
+
+        }
+    }
+
+    hkVector4 minTime, maxTime;
+    minTime(0) = minPtr[0]->m_value * invDir(0) - minOffset(0);
+    
+    minTime(1) = minPtr[1]->m_value * invDir(1) - minOffset(1);
+    minTime(2) = minPtr[2]->m_value * invDir(2) - minOffset(2);
+    maxTime(0) = maxPtr[0]->m_value * invDir(0) - maxOffset(0);
+    maxTime(1) = maxPtr[1]->m_value * invDir(1) - maxOffset(1);
+    maxTime(2) = maxPtr[2]->m_value * invDir(2) - maxOffset(2);
 
     bits[0] = 8;
-    float timeLo[3];
-    float timeHi[3];
-    for (int i = 0; i < 3; ++i) {
-        timeLo[i] = (float)(*ptrs[i]) * invDir[i] - tEnter[i];
-        timeHi[i] = (float)(*ptrs[i + 3]) * invDir[i] - tExit[i];
-    }
-
-    for (;;) {
-        int minLo = (timeLo[1] <= timeLo[0]) ? ((timeLo[2] <= timeLo[1]) ? 2 : 1) : ((timeLo[2] <= timeLo[0]) ? 2 : 0);
-        int minHi = (timeHi[1] <= timeHi[0]) ? ((timeHi[1] < timeHi[2]) ? 1 : 2) : ((timeHi[0] < timeHi[2]) ? 0 : 2);
-        if (timeHi[minHi] < timeLo[minLo]) {
-            if (bestT < timeHi[minHi]) break;
-            unsigned short* p = ptrs[minHi + 3];
-            for (;;) {
-                unsigned int id = p[1];
-                int toggle = ((*p & 1) ^ exitBit[minHi]) << minHi;
-                bits[id] ^= (unsigned char)toggle;
-                if (bits[id] > 6 && toggle != 0) {
-                    if (id == 0) {
-                        timeHi[minHi] = 2.0f;
-                        goto next_iter;
-                    }
-                    unsigned int h = *(unsigned int*)(m_bodies + id * 16 + 12);
-                    if ((h & 1) == 0) {
-                        float t = param_2->addHit(h, 0);
-                        if (t <= bestT) bestT = t;
-                    }
+    int minI = minIndex3(minTime);
+    int maxI = minIndex3(maxTime);
+    while (1)
+    {
+        if (maxTime(maxI) < minTime(minI))
+        {
+            if (maxTime(maxI) > earlyOut) break;
+            const hkEndPoint* p; hkUint16 value;
+            do {
+                p = maxPtr[maxI];
+                int nodeIndex = p->m_nodeIndex;
+                int bit = ((p->m_value & 1) ^ maxBit[maxI]) << maxI;
+                bits[nodeIndex] ^= bit;
+                if (bits[nodeIndex] >= 7 && bit) {
+                    if (nodeIndex == 0) { maxTime(maxI) = 2.0f; maxI = minIndex3(maxTime); goto next; }
+                    const hkNode& node = m_nodes[nodeIndex];
+                    if (!node.isMarker()) { hkReal t = collector.addBroadPhaseHandle(node.m_handle, 0); earlyOut = hkMath::min2(earlyOut, t); }
                 }
-                unsigned short prevV = *p;
-                p = (unsigned short*)((char*)p + step[minHi]);
-                ptrs[minHi + 3] = p;
-                if (prevV != *p) break;
-            }
-            timeHi[minHi] = (float)(*p) * invDir[minHi] - tExit[minHi];
-        } else {
-            if (bestT < timeLo[minLo]) break;
-            unsigned short* p = ptrs[minLo];
-            unsigned char eb = (unsigned char)enterBit[minLo];
-            for (;;) {
-                unsigned int id = p[1];
-                bits[id] ^= (unsigned char)(((*p & 1) ^ eb) << minLo);
-                if (bits[id] > 8) {
-                    timeLo[minLo] = 2.0f;
-                    goto next_iter;
-                }
-                unsigned short prevV = *p;
-                p = (unsigned short*)((char*)p + step[minLo]);
-                ptrs[minLo] = p;
-                if (prevV != *p) break;
-            }
-            timeLo[minLo] = (float)(*p) * invDir[minLo] - tEnter[minLo];
+                value = p->m_value;
+                maxPtr[maxI] = (const hkEndPoint*)((const char*)p + step[maxI]);
+            } while (value == maxPtr[maxI]->m_value);
+            p = maxPtr[maxI];
+            maxTime(maxI) = p->m_value * invDir(maxI) - maxOffset(maxI);
+            maxI = minIndex3(maxTime);
+next:;
         }
-    next_iter:
-        ;
+        else
+        {
+            if (minTime(minI) > earlyOut) break;
+            const hkEndPoint* p; hkUint16 value;
+            hkUint8 flip = (hkUint8)minBit[minI];
+            do {
+                p = minPtr[minI];
+                int nodeIndex = p->m_nodeIndex;
+                bits[nodeIndex] ^= ((p->m_value & 1) ^ flip) << minI;
+                if (bits[nodeIndex] > 8) { minTime(minI) = 2.0f; minI = minIndex3(minTime); goto next2; }
+                value = p->m_value;
+                p = (const hkEndPoint*)((const char*)p + step[minI]);
+                minPtr[minI] = p;
+            } while (value == p->m_value);
+            minTime(minI) = p->m_value * invDir(minI) - minOffset(minI);
+            minI = minIndex3(minTime);
+            continue;
+next2:;
+        }
     }
-
-    mem = (hkTlsMem*)TlsGetValue(DAT_0195b754);
-    mem->cur = (char*)bits;
-    if ((char*)bits == mem->stackBase) {
-        mem->dealloc(bits);
-    }
+    hkDeallocateStack(bits);
 }
