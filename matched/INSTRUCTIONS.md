@@ -3451,3 +3451,11 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Struct copy with `fld/fstp` instead of `rep movsd` -> componentwise `operator=`; `mov` copy of the same type -> copy constructor. Matrix zeros in rising offset order -> `set(0,0,0,0)` per column; falling -> `x = y = z = w = 0`.
 - Base pointer and `j*0x14` kept separate in a loop -> write the row computation directly in the loop, an inline function merges them. Only `.x` sums swapped in an inlined add -> change the accessor style of the NEIGHBOURING subtract.
 - OPEN: 00bed6f0, slots of three loop counters rotated and two `ang.x` sums. The names of 00bed6f0 and 00bed4d0 in the 00bf5d30 file look swapped.
+
+## LESSONS: ONE REAL FOR LOOP SWITCHES THE X87 CODE (Dec 22; 00b383a0 9.9 -> 100%, 00ae4e60 21.7 -> 100%, 00bd4f80 28.5 -> 93.2%)
+- TRY THIS FIRST ON EVERY LOW X87 HAVOK FUNCTION: `fld st(0); fmulp st(n)` everywhere and values reloaded after the sqrt call, where the original has `fst qword [slot]` and `fmul st,st(n)` -> the function needs at least one real `for` loop, even a fully unrolled one, for example inside an inlined vector helper. Gotos, `while(1)` around a switch and `do {} while(0)` do not count. It changes the x87 code of the whole function (00b383a0, 171 -> 33 wrong rows; confirmed on 00ae4e60 by removing the loop).
+- `fld st(0); fmulp st(3),st` against `fmul st(3),st` in a normalize -> scale factor by `const hkReal&` (00ae4e60, last rows). Cross product with `v(i)`, `.x` elsewhere.
+- Only slot groups permuted, order and scope do nothing -> check the size of a local passed by address: `float[3]` against a 16-byte vector. A local with its own slot that should share one -> real visible body of the callee (00b383a0: 00b37d10, 00af9b00).
+- Return blocks merged differently -> compare the positions of the `ret`s, and search `if (bad) {fail} step` against `if (ok) {step} fail` per case.
+- SSE2 frame 0x20 too big with a vector passed to a real call -> nested block per variable; first add of a quaternion product as `t(i) += b(i) * r` (00bd4f80).
+- OPEN: 00bd4f80, x/y order in the first rotation's dot product and the scalar part of the quaternion product. UNTRIED x87 siblings: 00b3d9b0 (21.6%), 00b37e20 (56.0%).

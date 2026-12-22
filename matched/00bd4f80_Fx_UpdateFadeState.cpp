@@ -1,115 +1,99 @@
-// STATUS: 28.5% - removed redundant cross copy in setShortestRotation; joint setup matches
-extern "C" double __cdecl sqrt(double);
-#pragma intrinsic(sqrt)
+// STATUS: 93.2% foot placement IK, second half. SP1, not RTM. Left (63 of 661 rows, offsets masked): first product of the first rotation's dot product, xmm4/xmm5 choice in the quaternion product and the blend after it.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// NAME: Havok::FootPlacement_SolveLegAndAlignFoot
+// DOES: [Animation] Second half of placing a foot on the ground: fades the effect in or out, bends the leg joints so the ankle reaches its target, then turns the foot to follow the slope of the ground.
+#include <math.h>
+typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
-    float x, y, z, w;
-    __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
-    __forceinline float dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
-    __forceinline float dot4(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z + w * a.w; }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
-        w = 0.0f;
+    hkReal v[4];
+    hkReal& operator()(int i) { return v[i]; }
+    const hkReal& operator()(int i) const { return v[i]; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
+    __forceinline void operator=(const hkVector4& o) { for (int i = 0; i < 4; i++) v[i] = o(i); }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) + b(0); v[1] = a(1) + b(1); v[2] = a(2) + b(2); v[3] = a(3) + b(3); }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { v[0] = a.v[0] * b.v[0]; v[1] = a.v[1] * b.v[1]; v[2] = a.v[2] * b.v[2]; v[3] = a.v[3] * b.v[3]; }
+    __forceinline void mul4(hkReal r) { v[0] *= r; v[1] *= r; v[2] *= r; v[3] *= r; }
+    __forceinline void addMul4(hkReal r, const hkVector4& a) { for (int i = 0; i < 4; i++) v[i] += r * a(i); }
+    __forceinline void addMul(hkReal r, const hkVector4& a) { v[0] += r * a.v[0]; v[1] += r * a.v[1]; v[2] += r * a.v[2]; v[3] += r * a.v[3]; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
+    __forceinline hkReal dot4(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2) + v[3] * a(3); }
+    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+        const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1); const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2); const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
+        v[0] = nx; v[1] = ny; v[2] = nz; v[3] = 0.0f;
     }
-    __forceinline void setAdd(const hkVector4& a, const hkVector4& b) {
-        x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w;
-    }
-    __forceinline void mul4(float s) { x *= s; y *= s; z *= s; w *= s; }
-    __forceinline void addMul4(float r, const hkVector4& a) {
-        x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w;
-    }
-    __forceinline void setInterpolate(const hkVector4& a, const hkVector4& b, float t) {
-        float s = 1.0f - t;
-        x = s * a.x + t * b.x;
-        y = s * a.y + t * b.y;
-        z = s * a.z + t * b.z;
-        w = s * a.w + t * b.w;
-    }
-    __forceinline void setRotatedDir(const hkVector4& q, const hkVector4& d);
+    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) { const hkReal s = 1.0f - t; v[0] = s * a(0) + t * b(0); v[1] = s * a(1) + t * b(1); v[2] = s * a(2) + t * b(2); v[3] = s * a(3) + t * b(3); }
+    __forceinline void setRotatedDir(const struct hkQuaternion& q, const hkVector4& d);
 };
-extern const hkVector4 hkQuadRealMinusHalf;
-__forceinline void hkVector4::setRotatedDir(const hkVector4& q, const hkVector4& d)
-{
-    float r = q.w;
-    hkVector4 half = hkQuadRealMinusHalf;
-    half.x += r * r;
-    half.y += r * r;
-    half.z += r * r;
-    half.w += r * r;
-    hkVector4 result;
-    result.x = d.x * half.x;
-    result.y = d.y * half.y;
-    result.z = d.z * half.z;
-    result.w = d.w * half.w;
-    result.addMul4(q.dot3(d), q);
-    hkVector4 cross;
-    cross.setCross(q, d);
-    result.addMul4(q.w, cross);
-    setAdd(result, result);
-}
 struct hkQuaternion {
-    hkVector4 v;
-    void setFlippedRotation(const hkVector4&);
+    hkVector4 m_vec;
+    __forceinline const hkVector4& getImag() const { return m_vec; }
+    __forceinline hkReal getReal() const { return m_vec(3); }
+    void setFlippedRotation(const hkVector4& from);   // 00b3d9b0
     __forceinline void setShortestRotation(const hkVector4& from, const hkVector4& to) {
-        float dot = from.dot3(to);
-        if (dot > 0.99999f) {
-            v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; v.w = 1.0f;
-        } else if (dot < -0.99999f) {
-            setFlippedRotation(from);
-        } else {
-            float c = (dot + 1.0f) * 0.5f;
-            float cosHalf = (float)sqrt(c);
-            v.setCross(from, to);
-            v.mul4(0.5f / cosHalf);
-            v.w = cosHalf;
+        const hkReal dot = from.dot3(to);
+        if (dot > 0.99999f) { m_vec.set(0.0f, 0.0f, 0.0f, 1.0f); }
+        else if (dot < -0.99999f) { setFlippedRotation(from); }
+        else {
+            const hkReal c = hkReal(sqrt((dot + 1.0f) * 0.5f));
+            m_vec.setCross(from, to); m_vec.mul4(0.5f / c); m_vec(3) = c;
         }
     }
     __forceinline void setMul(const hkQuaternion& a, const hkQuaternion& b) {
-        const float aw = a.v.w;
-        const float bw = b.v.w;
-        v.setCross(a.v, b.v);
-        v.addMul4(aw, b.v);
-        v.addMul4(bw, a.v);
-        v.w = aw * bw - a.v.dot3(b.v);
+         hkVector4 t; t.setCross(a.getImag(), b.getImag()); { const hkReal r = a.getReal(); for (int i = 0; i < 4; i++) t(i) += b.getImag()(i) * r; } t.addMul4(b.getReal(), a.getImag()); t(3) = a.getReal() * b.getReal() - a.getImag().dot3(b.getImag()); m_vec = t;
     }
-    __forceinline void normalize() {
-        float len2 = v.dot4(v);
-        float inv = len2 != 0.0f ? 1.0f / (float)sqrt(len2) : 0.0f;
-        v.mul4(inv);
-    }
+    __forceinline void normalize() { const hkReal l2 = m_vec.dot4(m_vec); hkReal inv; if (l2 != 0.0f) inv = 1.0f / hkReal(sqrt(l2)); else inv = 0.0f; m_vec.mul4(inv); }
 };
+extern const hkVector4 hkQuadRealMinusHalf;
+__forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVector4& direction)
+{
+    hkVector4 minusHalf = hkQuadRealMinusHalf;
+    const hkReal qreal = quat.m_vec(3);
+    hkVector4 q2minus1;
+    for (int i = 0; i < 4; i++) q2minus1(i) = qreal * qreal + minusHalf(i);
+    hkVector4 ret;
+    ret.setMul4(q2minus1, direction);
+    const hkReal imagDotDir = quat.getImag().dot3(direction);
+    ret.addMul4(imagDotDir, quat.getImag());
+    hkVector4 imagCrossDir;
+    imagCrossDir.setCross(quat.getImag(), direction);
+    ret.addMul4(qreal, imagCrossDir);
+    setAdd4(ret, ret);
+}
 struct hkQsTransform { hkVector4 translation; hkQuaternion rotation; hkVector4 scale; };
-struct hkaPose { hkQsTransform& accessBoneModelSpace(int, int); };
+struct hkBool {
+    char value;
+    hkBool() {}
+    hkBool(bool b) : value(b) {}
+    operator bool() const { return value != 0; }
+};
+struct hkaPose { hkQsTransform& accessBoneModelSpace(int, int); /* 00a449c0 */ };
 struct SolverSetup {
     short first, middle, last;
     hkVector4 axis;
     float minAngle, maxAngle, firstGain, lastGain;
     hkVector4 goal;
 };
-void SolveJoints(char*, const SolverSetup&, hkaPose*);
+void SolveJoints(char*, const SolverSetup&, hkaPose*);   // 00bd8470, two-joint IK with a hinge axis
 struct Input {
-    hkQsTransform bone;
-    char pad30[0x68 - 0x30];
-    float gain;
+    hkQsTransform bone, world;
+    hkBool enabled;
+    void* raycast;
+    float gain, ascending, descending, planted, raised;
 };
 struct FootSolver {
-    char pad0[0x14];
+    char pad[0x14];
     short first, middle, last;
     hkVector4 axis;
-    char pad30[0x10];
-    hkVector4 up;
-    char pad50[0x74 - 0x50];
-    float minAngle, maxAngle;
+    hkVector4 toe, up, upMS;
+    float ground, footPlanted, footRaised, maxHeight, minHeight, minAngle, maxAngle;
     char pad7c[0x90 - 0x7c];
-    float blend;
-    char pad94[0xb4 - 0x94];
-    bool enabled;
-    char padb5[0xd0 - 0xb5];
-    hkQuaternion orientation;
-    char pade0[0x10];
+    float blend, previousHeight;
+    hkVector4 previousNormal;
+    float offset;
+    hkBool enabled;
+    hkQsTransform inverse;
     hkVector4 normal;
-    char pad100[0x10];
+    float height, smoothedHeight;
     hkVector4 goal;
     void Fx_UpdateFadeState(const Input&, float*, hkaPose*);
 };
@@ -135,15 +119,23 @@ void FootSolver::Fx_UpdateFadeState(const Input& input, float* weight, hkaPose* 
         setup.lastGain = blend;
         char solver;
         SolveJoints(&solver, setup, pose);
-        hkVector4 from, to;
-        from.setRotatedDir(orientation.v, up);
-        to.setRotatedDir(orientation.v, normal);
-        hkQuaternion adjustment;
-        adjustment.setShortestRotation(from, to);
-        hkQuaternion result;
-        result.setMul(adjustment, input.bone.rotation);
-        result.v.setInterpolate(input.bone.rotation.v, result.v, blend);
-        result.normalize();
-        pose->accessBoneModelSpace(last, 1).rotation = result;
+        // nested blocks: from, to and the rotations share stack slots with the helper temporaries
+        {
+            hkVector4 from;
+            from.setRotatedDir(inverse.rotation, up);
+            {
+                hkVector4 to;
+                to.setRotatedDir(inverse.rotation, normal);
+                {
+                    hkQuaternion adjustment;
+                    adjustment.setShortestRotation(from, to);
+                    hkQuaternion result;
+                    result.setMul(adjustment, input.bone.rotation);
+                    result.m_vec.setInterpolate4(input.bone.rotation.m_vec, result.m_vec, blend);
+                    result.normalize();
+                    pose->accessBoneModelSpace(last, 1).rotation = result;
+                }
+            }
+        }
     }
 }
