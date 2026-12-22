@@ -1,4 +1,5 @@
-// STATUS: 90.5%
+// STATUS: 91.8% left: `lea ecx,[result]` is hoisted above the `if (!winner)` branch (original computes it in each arm), which rotates eax/ecx/edx up to the end; push_back (0x68b3d0) must be visible, noalias on its _Insert_n is a guess
+// DOES: [Network] Counts the votes of a player vote after 10 seconds, picks the winner, sends the result to all clients and removes the vote.
 extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 extern char Netlib_User_RTTI_Type_Descriptor[];
 extern char PCNetwork_GameUser_RTTI_Type_Descriptor[];
@@ -79,9 +80,25 @@ struct Users {
 };
 struct Vote { UserIdentifier id; int choice; int pad; };
 struct KeyList {
-    int data[4];
-    void push_back(const Key&);  // 0x68b3d0
+    int al;
+    Key* first;
+    Key* last;
+    Key* end;
+    unsigned size() const { return first == 0 ? 0 : (unsigned)(last - first); }
+    unsigned capacity() const { return first == 0 ? 0 : (unsigned)(end - first); }
+    __declspec(noalias) void _Insert_n(Key* where, unsigned n, const Key& v);
+    void push_back(const Key& v);
 };
+inline void KeyList::push_back(const Key& v) {
+    if (size() < capacity()) {
+        Key* p = last;
+        p->low = v.low;
+        p->high = v.high;
+        last = p + 1;
+    } else {
+        _Insert_n(last, 1, v);
+    }
+}
 struct Choices {
     char pad[0x90];
     float reference;
@@ -196,8 +213,8 @@ void VoteManager::UpdateVote()
             }
         }
         if (winner) {
-            Users* others = GetUsers();
             ClientIdentifier id = winner->group;
+            Users* others = GetUsers();
             Node* next = others->first;
             while (next != &others->end) {
                 GameUser* user = CastUser(next->user);

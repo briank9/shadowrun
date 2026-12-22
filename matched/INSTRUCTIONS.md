@@ -3373,3 +3373,10 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Holes of 4 and 12 bytes in an `and esp,-16` frame, handle copies at 8-aligned slots -> `__declspec(align(8))` on the volatile handle copy, and remove a wrong `align(16)` elsewhere (0087aba0, all slots at once).
 - `mov eax,[obj+N]; cmp eax,[g]; jne; mov ecx,[obj+N+4]; cmp ecx,[g+4]`, ours loads the global first -> compare as one `__int64`; an earlier lesson says the reverse, test both.
 - xmm0/xmm1 swapped through a whole block after a branch chain -> swap the two statements in the last branch. `pos + r` role wrong only in x -> name the rotated vector and add per component.
+
+## LESSONS: SIX NEAR-MISSES (Dec 22; 00802990 85.9 and 00878e90 99.3 -> 100%; 0043f410 90.1 -> 99.7, 00891090 91.5 -> 96.1, 0068bc90 90.5 -> 91.8, 008cc4e0 92.6 with 34 instead of 38 wrong)
+- One load too early in a file above 99% -> `noalias_sweep.py --singles` first, then make the named callee's body visible, even one that is not a full match itself (00878e90, 005294e0). noalias on one callee does nothing -> try pairs (0043f410).
+- `cvtss2sd xmm,[local]` = the local does not escape, `movss; cvtps2pd` = it does. Decide per variable. Escaping locals seem to get slots first (00802990; its noalias on six callees is a guess).
+- `lea ecx,[this+list]` before a member store, value stored after the pushes -> real `std::list::push_back` (008cc4e0). mulsd roles wrong in an inlined normalize -> build the vector with a returning `operator-` (00891090).
+- OPEN: 0043f410, slot of `help` in two blocks; 00891090, stack slots only; 008cc4e0, roles in one cross product; 0068bc90, `lea ecx,[result]` hoisted above `if (!winner)`.
+- UNTESTED LEAD: 008c95e0 (92.2%) seems to have wrong offsets, velocities at 0x180/0x190 instead of 0xe0/0xf0; compare its matched twin 008c9480.

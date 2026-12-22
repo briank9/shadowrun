@@ -1,21 +1,9 @@
-// STATUS: 92.6% Cross SSE mulsd roles + BuyNode const-ref temp store still after/before pushes; horiz memberwise + empty ctor/material=3 interleaved with lea.
-namespace std {
-class exception {
-public:
-  __declspec(dllimport) exception(const char* const& msg, int unused);
-  __declspec(dllimport) virtual ~exception();
-private:
-  const char* _m_what;
-  int _m_doFree;
-};
-class bad_alloc : public exception {
-public:
-  bad_alloc() : exception(_Msg(), 1) {}
-  static const char* const& _Msg() { static const char* const m = "bad allocation"; return m; }
-  virtual ~bad_alloc() {}
-};
-}
-
+// STATUS: 92.6% real std::list (push_back/clear) fixed the list block; left: mulsd roles in the PointVelocity cross product (its out-of-line twin 008c9480 has our roles) and the x term of dir.Dot3(horizontal)
+// DOES: [Physics] Collects the climbable contacts of a walking character and computes how hard it pushes against a wall.
+// NAME: sr::BipedGlue::vf36
+#define _SECURE_SCL 0
+#include <new>
+#include <list>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);   // 0x4665d0
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;                               // 0x1942e4c
@@ -26,8 +14,6 @@ extern void* g_arrayHeap;                            // 0x11e86d8
 extern const float kZero;                            // 0xf1b18c
 extern const float kEpsilon;                         // 0xf1b174
 inline float Abs(float f) { int i = *(int*)&f & 0x7fffffff; return *(float*)&i; }
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -113,39 +99,34 @@ struct ClimbableContact {
     }
     static void operator delete(void* p) { Mem_FreeOrRelease(p, g_heap); }
 };
-struct ContactList {
-    struct Node { Node* next; Node* prev; ClimbableContact* value; };
-    int alloc;
-    Node* head;
-    unsigned size;
-    Node* BuyNode(Node*, Node*, ClimbableContact* const&); // 0x8cbd20
-    void IncSize(unsigned);                            // 0x8cbbc0
-    __forceinline void PushBack(ClimbableContact* value) {
-        Node* end = head;
-        Node* n = BuyNode(end, end->prev, value);
-        IncSize(1);
-        end->prev = n;
-        n->prev->next = n;
-    }
-    __forceinline void Clear(int& count) {
-        Node* first = head;
-        count = 0;
-        Node* n = first->next;
-        if (n != first) {
-            do { delete n->value; n = n->next; } while (n != head);
-        }
-        Node* cur = head->next;
-        head->next = head;
-        head->prev = head;
-        size = 0;
-        while (cur != head) {
-            Node* next = cur->next;
-            Mem_FreeOrRelease(cur, g_arrayHeap);
-            cur = next;
-        }
-    }
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), g_arrayHeap);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, g_arrayHeap); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
 };
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
 
+
+struct ContactList : std::list<ClimbableContact*, GameAlloc<ClimbableContact*> > {
+    void Add(ClimbableContact* p) { push_back(p); }
+};
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 namespace sr {
@@ -169,7 +150,10 @@ void BipedGlue::vf36(ContactArray* array, Biped* biped, Vec3 input)
     Vec4 dir;
     Struct_CopyWithZeroTail(&dir, &input);
     biped->material = 0x3b;
-    contacts.Clear(count);
+        count = 0;
+    for (ContactList::iterator it = contacts.begin(); it != contacts.end(); ++it) delete *it;
+    contacts.clear();
+
     for (int i = 0; i < array->count; ++i) {
         Contact& hit = array->data[i];
         Vec4 normal = hit.normal;
@@ -186,7 +170,7 @@ void BipedGlue::vf36(ContactArray* array, Biped* biped, Vec3 input)
                 if (body) body->PointVelocity(hit.point, velocity);
                 ClimbableContact* c = new ClimbableContact;
                 c->material = 3;
-                contacts.PushBack(c);
+                contacts.push_back(c);
                 ++count;
                 Vec3_Copy(&c->normal, &normal);
                 Vec3_Copy(&c->velocity, &velocity);

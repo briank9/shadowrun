@@ -1,4 +1,5 @@
-// STATUS: 91.5% Resolve e at 0x4c (want 0x54); base at 0x24 ok; addr-taken Vec3s before Resolve
+// STATUS: 96.1% every instruction right except stack slots (offset, direction, the handle entry and `end` sit elsewhere; original: end and delta share 0x3c, entry at 0x54)
+// DOES: [Combat] Casts a ray along an actor's view, then a second one from an offset start to the hit point, and tells whether it hit a relevant other actor.
 #include <math.h>
 
 extern const float g_zero;
@@ -10,13 +11,9 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
-    __forceinline void Normalize() {
-        float sq = x*x + y*y + z*z;
-        float inv = 1.0f / (float)sqrt((double)sq);
-        x *= inv;
-        y *= inv;
-        z *= inv;
-    }
+    float Length() const { float s = x*x + y*y + z*z; return (float)sqrt((double)s); }
+    Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
+    void Normalize() { float inv = 1.0f / Length(); x *= inv; y *= inv; z *= inv; }
 };
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 void CopyVector(Vec4* dst, const Vec3* src);
@@ -83,14 +80,7 @@ struct Query { unsigned handle; bool Actor_ComputeRelativePos(Actor* actor); };
 // FUNCTION: 00891090
 bool Query::Actor_ComputeRelativePos(Actor* actor)
 {
-    Vec3 start, base, offset, end, direction;
-    Vec3* ps = &start;
-    Vec3* pb = &base;
-    Vec3* po = &offset;
-    Vec3* pe = &end;
-    Vec3* pd = &direction;
-    (void)ps; (void)pb; (void)po; (void)pe; (void)pd;
-
+    Vec3 start, base, offset, direction;
     unsigned* h = actor->GetHandle(&handle);
     Obj* obj = Resolve(&g_HandleTable[*h & 0xffff], *h);
     if (obj) {
@@ -117,9 +107,7 @@ bool Query::Actor_ComputeRelativePos(Actor* actor)
         ReadLock lock;
         Vec3 point;
         {
-            end.x = origin.x + direction.x * 100.0f;
-            end.y = origin.y + direction.y * 100.0f;
-            end.z = origin.z + direction.z * 100.0f;
+            Vec3 end; end.x = origin.x + direction.x * 100.0f; end.y = origin.y + direction.y * 100.0f; end.z = origin.z + direction.z * 100.0f;
             Vec4 from, to;
             CopyVector(&from, &origin);
             CopyVector(&to, &end);
@@ -127,18 +115,10 @@ bool Query::Actor_ComputeRelativePos(Actor* actor)
             g_world->CastRay(&ray);
             ray.GetHitPosition(&point);
         }
-        start.x += base.x;
-        start.y += base.y;
-        start.z += base.z;
-        Vec3 delta;
-        delta.x = point.x - start.x;
-        delta.y = point.y - start.y;
-        delta.z = point.z - start.z;
+        start.x += base.x; start.y += base.y; start.z += base.z;
+        Vec3 delta = point - start;
         delta.Normalize();
-        Vec3 target;
-        target.x = start.x + delta.x * 100.0f;
-        target.y = start.y + delta.y * 100.0f;
-        target.z = start.z + delta.z * 100.0f;
+        Vec3 target; target.x = start.x + delta.x * 100.0f; target.y = start.y + delta.y * 100.0f; target.z = start.z + delta.z * 100.0f;
         Vec4 from, to;
         CopyVector(&from, &start);
         CopyVector(&to, &target);

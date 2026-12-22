@@ -1,4 +1,5 @@
-// STATUS: 90.1% Correct 1751-byte length, different stack offsets for entry handles and localized text arrays
+// STATUS: 99.7% only left: `help` of the first two blocks (ids 0x2d, 0x41) shares slot 0x10 with fmt, original slot 0x18 (6 stack offsets). noalias on operator= (0x467320) and FormatWideStringAlloc (0x412400) is a guess that gives the original slots
+// DOES: [Network] Shows the localized LIVE, profile and party alert messages by alert number.
 extern unsigned char g_language;
 inline unsigned Language() { return g_language; }
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -11,7 +12,7 @@ const wchar_t* __stdcall Obj_ReleaseLookupEntry(Handle);
 
 struct WS {
     wchar_t* s;
-    WS& operator=(const wchar_t*);
+    __declspec(noalias) WS& operator=(const wchar_t*);
     bool IsBlank() const;
     WS() : s(0) {}
     WS(const wchar_t* value);
@@ -37,7 +38,7 @@ bool Alert::Msg_ShowLiveSignInPrompt(Handle root, const wchar_t* name)
 {
     bool success = false;
     if (id == 0x2d) {
-        Handle help = 0, entry = 0;
+        Handle entry = 0, help = 0;
         Xui_FindNamedEntryChecked(root, L"text_help", &help);
         Xui_FindNamedEntryChecked(root, name, &entry);
         const wchar_t* text[11] = {
@@ -56,7 +57,7 @@ bool Alert::Msg_ShowLiveSignInPrompt(Handle root, const wchar_t* name)
         return Xui_ForwardToBf02Checked(help, text[Language()]) == 0;
     }
     if (id == 0x41) {
-        Handle help = 0, entry = 0;
+        Handle entry = 0, help = 0;
         Xui_FindNamedEntryChecked(root, L"text_help", &help);
         Xui_FindNamedEntryChecked(root, name, &entry);
         const wchar_t* text[11] = {
@@ -75,7 +76,7 @@ bool Alert::Msg_ShowLiveSignInPrompt(Handle root, const wchar_t* name)
         return Xui_ForwardToBf02Checked(help, text[Language()]) == 0;
     }
     if (id == 0x40) {
-        Handle help = 0, entry = 0;
+        Handle entry = 0, help = 0;
         Xui_FindNamedEntryChecked(root, L"text_help", &help);
         Xui_FindNamedEntryChecked(root, name, &entry);
         const wchar_t* text[11] = {
@@ -98,7 +99,7 @@ bool Alert::Msg_ShowLiveSignInPrompt(Handle root, const wchar_t* name)
         return Xui_ForwardToBf02Checked(help, output.s) == 0;
     }
     if (id == 0x3f) {
-        Handle help = 0, entry = 0;
+        Handle entry = 0, help = 0;
         Xui_FindNamedEntryChecked(root, L"text_help", &help);
         Xui_FindNamedEntryChecked(root, name, &entry);
         const wchar_t* text[11] = {
@@ -117,7 +118,7 @@ bool Alert::Msg_ShowLiveSignInPrompt(Handle root, const wchar_t* name)
         return Xui_ForwardToBf02Checked(help, text[Language()]) == 0;
     }
     if (id == 0x3c) {
-        Handle help = 0, entry = 0;
+        Handle entry = 0, help = 0;
         Xui_FindNamedEntryChecked(root, L"text_help", &help);
         Xui_FindNamedEntryChecked(root, name, &entry);
         const wchar_t* text[11] = {
@@ -136,7 +137,7 @@ bool Alert::Msg_ShowLiveSignInPrompt(Handle root, const wchar_t* name)
         return Xui_ForwardToBf02Checked(help, text[Language()]) == 0;
     }
     if (id == 0x3d) {
-        Handle help = 0, entry = 0;
+        Handle entry = 0, help = 0;
         Xui_FindNamedEntryChecked(root, L"text_help", &help);
         Xui_FindNamedEntryChecked(root, name, &entry);
         const wchar_t* text[11] = {
@@ -155,7 +156,7 @@ bool Alert::Msg_ShowLiveSignInPrompt(Handle root, const wchar_t* name)
         return Xui_ForwardToBf02Checked(help, text[Language()]) == 0;
     }
     if (id == 0x3e) {
-        Handle help = 0, entry = 0;
+        Handle entry = 0, help = 0;
         Xui_FindNamedEntryChecked(root, L"text_help", &help);
         Xui_FindNamedEntryChecked(root, name, &entry);
         const wchar_t* text[11] = {

@@ -1,4 +1,10 @@
-// STATUS: 85.9% 14 of 322 instructions: reads of the two position copies use the wrong cvtss2sd form, and the angle temporaries sit 12 bytes too high
+// STATUS: MATCH
+// Aim state update: refreshes the random aim offset target, restarts the look tracking when source or target moved more
+// than sqrt(2), then aims along the tracked path (or directly) and plays a turn step (0x25/0x26) when the target is 45..90 degrees off.
+// Proven in bytes, not in wording: the __declspec(noalias) marks and the model body of 0xbd3630 only reproduce
+// which locals the original compiler treated as not escaping (all of them except the target copy A).
+// DOES: [AI] Bot aiming: refreshes its random aim error, restarts tracking when the bot or its target has moved, and plays a turning step at larger angles.
+// NAME: sr::State_Aim::vf32
 #include <math.h>
 // FUNCTION: 00802990
 struct Vec3 {
@@ -6,16 +12,10 @@ struct Vec3 {
   Vec3() {}
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
-  Vec3 operator-(const Vec3& o) const {
-    Vec3 r;
-    r.x = x - o.x;
-    r.y = y - o.y;
-    r.z = z - o.z;
-    return r;
-  }
+  Vec3& SetDifference(const Vec3& a, const Vec3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; return *this; }
   void SetYawPitch(const void* src);
-  float LengthSquared();
-  bool WithinExtent(void* center, void* ext);
+  __declspec(noalias) float LengthSquared();
+  __declspec(noalias) bool WithinExtent(void* center, void* ext);
 };
 
 extern const float g_fvZero, g_fvEps, g_fvHalfPi;
@@ -115,7 +115,7 @@ struct Actor {
   bool Flag442();
   Center* GetCenter();
   Target* GetSelectActiveBuffer();
-  Target* GetTargetArg(Vec3* out);
+  __declspec(noalias) Target* GetTargetArg(Vec3* out);
   char pad_0[0x441];
   char field_441;
   char pad_442[2];
@@ -142,13 +142,24 @@ struct Obj70 {
 };
 
 struct Sub48 {
-  void Track(Vec3* a, Vec3* b);
-  __declspec(noalias) void BeginTransition(Unit* u, Vec3* a, Vec3* b, void* c);
+  void* owner;
+  Vec3 from;
+  Vec3 to;
+  __declspec(noalias) void Track(const Vec3* pos, Vec3* out);   // 0xbd32f0
+  // Model of the endpoint handling of 0xbd3630 (same idea as in 00805560): it only tells the compiler that
+  // `to` escapes through the search and `from` does not.
+  bool BeginSearch(Unit* u, Vec3 from, const Vec3* to, void* c);
+  __declspec(noinline) void BeginTransition(Unit* u, const Vec3* p2, const Vec3* p3, void* c) {
+    if (BeginSearch(u, *p2, p3, c)) {
+      to = *p3;
+      from = *p2;
+    }
+  }
   void Thunk();
 };
 
 struct Sub320 {
-  Vec3* Get(Vec3* p);
+  __declspec(noalias) Vec3* Get(Vec3* p);
 };
 
 struct State_Aim {
@@ -169,7 +180,7 @@ struct State_Aim {
   FRange field_a0;
 
   bool vf32();
-  void CopyVec3(Vec3* v);
+  __declspec(noalias) void CopyVec3(Vec3* v);
 };
 
 typedef void* (__thiscall *FnI)(void*, int);
@@ -233,12 +244,12 @@ bool State_Aim::vf32() {
       Vec3* c1 = &cen1->field_24;
       Vec3 B;
       VCOPY(B, *c1);
-      if ((this->field_58 - A).LengthSquared() > 2.0f || (this->field_4c - B).LengthSquared() > 2.0f) {
+      Vec3 d;
+      if (d.SetDifference(this->field_58, A).LengthSquared() > 2.0f || d.SetDifference(this->field_4c, B).LengthSquared() > 2.0f) {
         ((Sub48*)((char*)this + 0x48))->Thunk();
       }
       int mode = this->field_70->field_164;
       if (mode == 2) {
-        Vec3 d;
         ((Sub48*)((char*)this + 0x48))->Track(&B, &d);
         if (!d.WithinExtent(GetSingleton_01279d90(), Const_GetEpsilonVec3())) {
           this->CopyVec3(&d);
@@ -246,7 +257,6 @@ bool State_Aim::vf32() {
       } else if (mode == 3) {
         ((Sub48*)((char*)this + 0x48))->BeginTransition(u, &B, &A, (char*)a + 0x470);
       } else {
-        Vec3 d;
         Sub320* s = (Sub320*)((char*)a + 0x320);
         this->CopyVec3(s->Get(&d));
       }
@@ -256,14 +266,13 @@ bool State_Aim::vf32() {
         if (q != 0 && q->field_46c == 2 && 2.0 > *(double*)((char*)q + 0x480) && q->Flag442() != 0) {
           Target* tg = q->GetSelectActiveBuffer();
           if (tg->field_c < 64.0f) {
-            Vec3 d;
             Angle* an = q->GetTargetArg(&d)->Compute();
             float fv = an->Yaw();
-            if (fv > 0.7853982 && 1.5707964 >= fv) {
+            if (fv > 0.7853982f && 1.5707964f >= fv) {
               y->SetParamsAndEnable(0x26, 0, 1, 1.0f, 1.0f);
               return true;
             }
-            if (-0.7853982 > fv && fv >= -1.5707964) {
+            if (-0.7853982f > fv && fv >= -1.5707964f) {
               y->SetParamsAndEnable(0x25, 0, 1, 1.0f, 1.0f);
               return true;
             }
