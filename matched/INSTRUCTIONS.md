@@ -2962,3 +2962,11 @@ More on visible bodies and symbol counts, from 00968600 (68.0 -> 93.4%, uses the
 - Only `lea esp,[esp]` / `lea ecx,[ecx]` padding missing before loops -> `if (x != -1) {...}` instead of `if (x == -1) continue;` (bytes 20.6 -> 100%).
 - `mov eax,[flags]; shr eax,2; test al,1` instead of `test byte [flags],4` -> bitfield read through a `bool` getter.
 - Many variants give the identical result -> toggle by-value getters per access, in all combinations.
+
+## LESSONS: TUBE RENDERERS (Dec 22; 006d1920 TriTube 67.2 -> 100%; siblings 006cfed0, 006cdf00, 006cb9b0, 006d2cc0 still open)
+For the siblings (untested there) start from matched/006d1920_PixelStorm_TriTubeRenderer_vf14.cpp and carry over items 1-5 as a set, then the symbol count:
+1. `mulsd` roles swapped in an inlined matrix-by-point product, source order does nothing -> in `Dot(col, p)` read only the POINT through accessors (`p.X()` or `p[0]`, `p.W()`), not `p.x` (189 -> 54 wrong instructions).
+2. First arm (`ring > 0`): `Project() const` with a named local: `const float inv = g_one / W(); Vec3 o(x*inv, y*inv, z*inv); return o;`
+3. Else arm: `h = t.Mul(c); float inv = g_one / h.W(); h = h * inv; r = h.XYZ(); pos = r;`, no in-place `Homogenize()`; the multiply is the Vec3 `operator*` converted back to Vec4.
+4. `Vec4 c[N]` declared before the matrix. In `Build()`: plain `m[i][j]` stores for rows 0 and 3 and the w column, `float& at(i,j)` stores for rows 1 and 2, and a literal `w(1.0f)` in the Vec4 constructor (`g_one` there broke the whole block; 006cfed0 has `g_one`).
+5. About 97% with only scheduling left -> scan 0..25 dummy floats; if one count gives 100% (here 9), replace the dummies with natural names (`const Vec3& pointN = points[N]`, `unsigned color = Sample(uv)`, a function-scope `Vec3 r`, named constants). Search 2-4 of these at once: single changes look useless.

@@ -1,7 +1,8 @@
-// STATUS: 67.2% 4185 vs 4191 bytes. Shared Vec4 h + Project()/Homogenize() per arm, w = literal 1.0f, at() stores on rows 1,2. Row y/z products with m[0][j] have swapped mulsd operands (see matched/scratch/fable3_big3/notes.md), SSE2 scheduling.
+// STATUS: MATCH
 struct Vec3 {
     float x, y, z;
     Vec3() {}
+    __forceinline const float& operator[](int i) const { return (&x)[i]; }
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) {
@@ -35,18 +36,21 @@ struct Channel {
 };
 extern const float g_zero, g_one;
 extern const Vec3** g_tubePoints;             // 0x1942158
+__forceinline Vec3 operator*(const Vec3& v, float s) { return Vec3(v.x*s, v.y*s, v.z*s); }
 struct __declspec(align(16)) Vec4 : Vec3 {
     float w;
     Vec4() {}
     Vec4(const Vec3& xyz) : Vec3(xyz), w(1.0f) {}
     Vec4(float a, float b, float c, float d) : Vec3(a, b, c), w(d) {}
-    __forceinline Vec3 Project() const { float inv = g_one / w; return Vec3(inv * x, inv * y, inv * z); }
-    __forceinline void Homogenize() { float inv = g_one / w; x *= inv; y *= inv; z *= inv; }
+    __forceinline Vec3 XYZ() const { return Vec3(x, y, z); }
+    __forceinline float W() const { return w; }
+    __forceinline Vec3 Project() const {
+        const float inv = g_one / W();
+        Vec3 o(x * inv, y * inv, z * inv);
+        return o;
+    }
 };
-__forceinline float Dot(const Vec4& a, const Vec4& b) { return a.x*b.x + a.y*b.y + a.z*b.z + a.w*b.w; }
-__forceinline Vec4 operator*(const Vec4& v, float s) { return Vec4(v.x*s, v.y*s, v.z*s, v.w*s); }
-__forceinline Vec4 operator*(float s, const Vec4& v) { return Vec4(s*v.x, s*v.y, s*v.z, s*v.w); }
-__forceinline Vec4 operator+(const Vec4& a, const Vec4& b) { return Vec4(a.x+b.x, a.y+b.y, a.z+b.z, a.w+b.w); }
+__forceinline float Dot(const Vec4& a, const Vec4& p) { return a.x*p[0] + a.y*p[1] + a.z*p[2] + a.w*p.W(); }
 struct Mat43 { float m[4][3]; };
 struct __declspec(align(16)) Mat44 {
     float m[4][4];
@@ -75,7 +79,6 @@ struct __declspec(align(16)) Mat44 {
     }
 
     __forceinline Vec4 Col(int j) const { return Vec4(m[0][j], m[1][j], m[2][j], m[3][j]); }
-    __forceinline const Vec4& Row(int i) const { return *(const Vec4*)m[i]; }
     __forceinline Vec4 Mul(const Vec4& p) const {
         Vec4 q;
         q.x = Dot(Col(0), p);
@@ -105,39 +108,44 @@ void TriTubeRenderer::vf14(const float* uv,float radius,unsigned short ring,
                          unsigned last,Vertex*& cursor,const Mat43& mat) {
     Vertex* p = cursor;
     Vertex* q = p - 18;
-    Vec4 c0;
-    Vec4 c1;
-    Vec4 c2;
+    Vec4 c[3];
     Mat44 t;
     t.Build(radius, mat);
     ColorSource* colors = source;
     const Vec3* points = *g_tubePoints;
-    c0 = points[0];
-    c1 = points[1];
-    c2 = points[2];
-
+    const Vec3& point0 = points[0];
+    c[0] = point0;
+    const Vec3& point1 = points[1];
+    c[1] = point1;
+    const Vec3& point2 = points[2];
+    c[2] = point2;
     Vec4 h;
+    Vec3 r;
+
     if (ring > 0u) {
-        h = t.Mul(c0);
+        h = t.Mul(c[0]);
         p[0].position = h.Project();
-        h = t.Mul(c1);
+        h = t.Mul(c[1]);
         p[4].position = h.Project();
-        h = t.Mul(c2);
+        h = t.Mul(c[2]);
         p[10].position = h.Project();
-        p[0].color = colors->Sample(uv);
-        p[4].color = p[0].color;
-        p[10].color = p[0].color;
+        unsigned color = colors->Sample(uv);
+        p[0].color = color;
+        p[4].color = color;
+        p[10].color = color;
         float u = uOrigin->Eval(uv);
         float v = vOrigin->Eval(uv);
         float du = uStep->Eval(uv);
+        const float third = 1.0f / 3.0f;
+        const float twoThirds = 2.0f / 3.0f;
         float dv = vSpan->Eval(uv);
         u += ring * du;
         p[0].u = u;
         p[0].v = v;
         p[4].u = u;
-        p[4].v = v + (1.0f / 3.0f) * dv;
+        p[4].v = v + third * dv;
         p[10].u = u;
-        p[10].v = v + (2.0f / 3.0f) * dv;
+        p[10].v = v + twoThirds * dv;
         p[16] = p[5] = p[0];
         p[11] = p[6] = p[4];
         p[17] = p[12] = p[10];
@@ -147,15 +155,27 @@ void TriTubeRenderer::vf14(const float* uv,float radius,unsigned short ring,
             q[13] = q[9] = q[8] = p[10];
         }
     } else {
-        h = t.Mul(c0);
-        h.Homogenize();
-        q[1].position = h;
-        h = t.Mul(c1);
-        h.Homogenize();
-        q[2].position = h;
-        h = t.Mul(c2);
-        h.Homogenize();
-        q[8].position = h;
+        {
+            h = t.Mul(c[0]);
+            float inv = g_one / h.W();
+            h = h * inv;
+            r = h.XYZ();
+            q[1].position = r;
+        }
+        {
+            h = t.Mul(c[1]);
+            float inv = g_one / h.W();
+            h = h * inv;
+            r = h.XYZ();
+            q[2].position = r;
+        }
+        {
+            h = t.Mul(c[2]);
+            float inv = g_one / h.W();
+            h = h * inv;
+            r = h.XYZ();
+            q[8].position = r;
+        }
         q[1].color = colors->Sample(uv);
         if (clearAlpha) q[1].alpha = 0;
         else if (clearRGB) q[1].color &= 0xff000000;
@@ -163,13 +183,15 @@ void TriTubeRenderer::vf14(const float* uv,float radius,unsigned short ring,
         q[8].color = q[1].color;
         float u = uOrigin->Eval(uv);
         float v = vOrigin->Eval(uv);
+        const float third = 1.0f / 3.0f;
+        const float twoThirds = 2.0f / 3.0f;
         float dv = vSpan->Eval(uv);
         q[1].u = u;
         q[1].v = v;
         q[2].u = u;
-        q[2].v = v + (1.0f / 3.0f) * dv;
+        q[2].v = v + third * dv;
         q[8].u = u;
-        q[8].v = v + (2.0f / 3.0f) * dv;
+        q[8].v = v + twoThirds * dv;
         q[15] = q[14] = q[1];
         q[7] = q[3] = q[2];
         q[13] = q[9] = q[8];
