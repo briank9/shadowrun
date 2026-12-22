@@ -2779,6 +2779,15 @@ More from 007f76b0 (19.0 -> 100%) - the PixelStorm event family (007d2750 and ot
 - `lea eax,[ecx+4*edx]` before the vtable load -> bind the array element to a `const T&` first.
 - All instructions equal, an out-param shares a slot with integer temps -> declare it inside the `if` block that uses it.
 
+More from 007d2750 (64.5 -> 100%):
+- FIRST STEP for any unfinished function now: `python3 -I tools/match/noalias_sweep.py --singles matched/<file>.cpp`. It tests `noalias` on each declared callee; every line whose score MOVES (up or down) names a callee whose real body belongs in the file. noalias itself is only the test.
+- Locals passed by address sit in the wrong slots while registers are right -> that callee's body (here PickNearbyTarget, 47 -> 95%).
+- Each event `Set` call needs its own named `void*` copy of the pointer argument.
+- An event id local with its own slot where the original reuses a scalar's -> put that event in its own `{ }` block.
+- Swapped loads in an inlined dot product, changing the dot does nothing -> move LATER open-coded `p + d*s` math into an inline helper.
+- Two zero stores swapped around a `push` -> swap the declaration order of the two locals.
+- Run constcheck.py on every match: `0.9` against `0.9f` gave the same bytes here and only constcheck saw it.
+
 ## LESSONS: HUD DRAWING FAMILY (Dec 21; 0092cf20 19.5 -> 100%, 8,472 bytes)
 Same helpers (Begin, sprite draw, vector resize) in 0092aa20, 0092f040, 009316c0, 0092a1b0, all unfinished: start from the helper forms in matched/0092cf20_FUN_0092cf20.cpp.
 - Many `v * scale` temps in ONE stack slot -> one function-scope offset variable, `ofs = v; ofs.Scale(s.x, s.y);` (`Scale(float, float)` by value), not a temp from operator*. Also only one sprite cursor for the whole function.

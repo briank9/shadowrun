@@ -1,9 +1,10 @@
-// STATUS: 64.5% literal 0.0f/1.0f in Identity; EBX/EDI swapped, stack slots and event alloc branches differ
+// STATUS: MATCH
 #include <math.h>
 struct Rng;
 extern Rng* g_rng;
 int Rand_NextWord();                                      // 0x487f60
 extern const float g_randScale;
+extern const float g_zero, g_one;
 struct Range {
     float lo, hi;
     float Random() const {
@@ -22,6 +23,7 @@ struct Vec3 {
         d.x = x - v.x; d.y = y - v.y; d.z = z - v.z;
         return d;
     }
+    float Length() const { float d2 = x * x + y * y + z * z; return sqrtf(d2); }
     float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
     void Normalize() {
         float s = 1.0f / sqrtf(x * x + y * y + z * z);
@@ -31,13 +33,14 @@ struct Vec3 {
     Vec3* RandomInCone(Rng*, const Vec3&, float);          // 0x7d1b70
     bool NearEqual(const Vec3&, const Vec3&) const;       // 0x4a8f40
 };
+inline void AddScaled(Vec3& r, const Vec3& p, const Vec3& d, const float& s) { r.x = d.x*s+p.x; r.y=d.y*s+p.y; r.z=d.z*s+p.z; }
 const Vec3& Epsilon();                                    // 0x4a8f00
 const Vec3& Zero();                                       // 0x4a8ec0
 struct __declspec(align(16)) Transform {
     float m[9];
     Vec3 position;
     void Identity() {
-        float z = 0.0f, o = 1.0f;
+        float z = g_zero, o = g_one;
         m[0] = o; m[1] = z; m[2] = z;
         m[3] = z; m[4] = o; m[5] = z;
         m[6] = z; m[7] = z; m[8] = o;
@@ -51,6 +54,27 @@ struct Pair {
     bool operator!=(const Pair&) const;                   // 0x4afad0
 };
 extern Pair g_defaultId;
+struct Target { char pad[0xb4]; Vec3 pos; };
+struct HandleEntry { Target* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+
+__forceinline Target* Resolve(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  Target* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o; unsigned hh = h; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
+
+inline float RandIn(float lo, float hi) {
+    float t = (float)(Rand_NextWord() & 0xffffff) * g_randScale;
+    return (hi - lo) * t + lo;
+}
+inline int RandomIndex(int count) { return Rand_NextWord() % count; }
 struct Settings {
     char pad0[0x770];
     Pair effect;
@@ -59,8 +83,10 @@ struct Settings {
     char pad7a0[8];
     Range scale;
     float length, spread, repeatSpread, step, limit;
+    char pad7c4[0x7e4 - 0x7c4];
+    float probability;
 };
-struct SettingsRef { Settings* Get(); };                  // 0x6fd750
+struct SettingsRef { int handle; Settings* Get(); };                  // 0x6fd750
 struct Type { bool IsAncestorOf(Type*); };
 extern Type* g_bodyType;
 struct Body {
@@ -87,25 +113,33 @@ struct Actor {
   virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
   virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
   virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-  virtual void v36(); virtual void v37(); virtual int Make(void*, Actor*, int, void*, int, int, int, const Transform*);
+  virtual void v36(); virtual void v37(); virtual void* Context();
     unsigned short id;
     unsigned Id() const { return id; }
     char pad6[0x1c - 6];
     SettingsRef settings;
-    char pad1d[0x80 - 0x1d];
+    char pad20[0x60 - 0x20];
+    unsigned bodyRef;
+    char pad64[0x80 - 0x64];
     int team;
-    char pad84[0x90c - 0x84];
+    char pad84[0x158 - 0x84];
+    void** parts;
+    int count;
+    char pad160[0x600 - 0x160];
+    int* preferred;
+    int preferredCount;
+    char pad608[0x90c - 0x608];
     Vec3 direction;
     bool hasDirection;
     float progress;
-    bool PickNearbyTarget(Settings*, void**, int*, Vec3*); // 0x7d22d0
+    bool PickNearbyTarget(Settings*, Target**, int*, Vec3*); // 0x7d22d0
     void ComputeWorldPoints(Settings*, Vec3*, Vec3*, Vec3*); // 0x7aec50
     void Physics_UpdateBodyPose(Settings*, bool);
 };
 void __cdecl Order_Callback();                              // 0x7fc340
 struct OrderFormsrEvent {
     virtual void v0(); virtual void v1(); virtual void Post(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void SetTarget(int); virtual void v7();
+    virtual void v4(); virtual void v5(); virtual void Set(void*, void*, Actor*, int, void*, int, int, int, const Transform*); virtual void v7();
     virtual void v8(); virtual void SetDirection(const Vec3&);
     char pad4[0x84-4];
     int team;
@@ -115,34 +149,54 @@ struct OrderFormsrEvent {
     static void operator delete(void*);
 };
 
+// 0x7d22d0, visible body: cl then knows that no pointer to index/target/start is kept.
+inline bool Actor::PickNearbyTarget(Settings* settings, Target** out, int* index, Vec3* pos) {
+  int n = count;
+  Vec3 origin = Resolve(&g_HandleTable[bodyRef & 0xffff], bodyRef)->pos;
+  int i, tries = 3;
+  Target* target;
+  Vec3 p;
+  do {
+    if (RandIn(0.0f, 100.0f) <= settings->probability)
+      i = preferred[RandomIndex(preferredCount)];
+    else
+      i = RandomIndex(n - 1) + 1;
+    if (i >= 0 && (target = (Target*)parts[i])) {
+      p = target->pos;
+      if (p.y >= origin.y + 0.5f || (origin - p).Length() < 3.0f) break;
+    }
+    i = 0;
+  } while (--tries > 0);
+  if (!i) return false;
+  *out = target;
+  *index = i;
+  *pos = p;
+  return true;
+}
+
 // FUNCTION: 007d2750
 void Actor::Physics_UpdateBodyPose(Settings* data, bool forceDown) {
-    struct Ray {
-        void* target;
-        float length;
-        Vec3 normal;
-        Vec3 origin;
-    } ray;
     Pair key = data->effect;
     float strength = Range(data->scale).Random();
-    ray.length = data->length;
-    ray.target = 0;
+    float length = data->length;
     int index = 0;
+    Target* target = 0;
     Vec3 start;
-    if (!PickNearbyTarget(data, &ray.target, &index, &start)) return;
+    if (!PickNearbyTarget(data, &target, &index, &start)) return;
 
-    Vec3 dir;
+    Vec3 dir, normal;
     float spread;
     if (hasDirection && Rand_NextWord() % 100 < 80) {
         dir = direction;
         spread = data->repeatSpread;
     } else {
+        Vec3 origin;
         Settings* base = settings.Get();
-        ComputeWorldPoints(base, &ray.origin, 0, 0);
-        ray.origin.y *= 0.9;
-        float height = ray.origin.y;
+        ComputeWorldPoints(base, &origin, 0, 0);
+        origin.y *= 0.9f;
+        float height = origin.y;
         if (start.y < height) height = start.y;
-        Vec3 adjusted(ray.origin.x, height, ray.origin.z);
+        Vec3 adjusted(origin.x, height, origin.z);
         dir = start - adjusted;
         dir.Normalize();
         spread = base->spread;
@@ -152,14 +206,12 @@ void Actor::Physics_UpdateBodyPose(Settings* data, bool forceDown) {
         dir.y *= -1.0;
 
     Vec3 hit;
-    hit.x = dir.x * ray.length + start.x;
-    hit.y = dir.y * ray.length + start.y;
-    hit.z = dir.z * ray.length + start.z;
+    AddScaled(hit, start, dir, length);
     int partIndex = -1;
     Body* object;
+    normal = Vec3::Up();
     Kind kind(0x3b);
-    ray.normal = Vec3::Up();
-    if (g_world->RayCastClosest(2, Id(), start, hit, hit, &object, ray.normal, &partIndex, &kind)) {
+    if (g_world->RayCastClosest(2, Id(), start, hit, hit, &object, normal, &partIndex, &kind)) {
         Vec3 delta = hit - start;
         if (delta.Dot(delta) > 0.25f && !hit.NearEqual(Zero(), Epsilon())) {
             hasDirection = true;
@@ -180,30 +232,30 @@ void Actor::Physics_UpdateBodyPose(Settings* data, bool forceDown) {
                 Transform impact;
                 impact.Identity();
                 impact.position = hit;
-                impact.BuildFrame(ray.normal, 1, 2, 0);
+                impact.BuildFrame(normal, 1, 2, 0);
                 OrderFormsrEvent* first = new OrderFormsrEvent(*event, kind, 3, 0, impact, 0, 0, Order_Callback);
                 Transform identity, local;
                 identity.Identity();
                 local.Assign(identity);
-                // Fetch the event virtual method before building the target descriptor.
-                typedef void (__thiscall* SetTargetFn)(OrderFormsrEvent*, int);
-                SetTargetFn* methods = *(SetTargetFn**)first;
-                methods[6](first, Make(body, this, 0, part, 0, 0, 1, part ? &local : 0));
+                void* bone = part;
+                first->Set(Context(), body, this, 0, bone, 0, 0, 1, part ? &local : 0);
                 first->team = team;
                 first->SetDirection(dir);
                 first->Post();
 
-                Kind sourceKind(0x2f);
-                Transform source;
-                source.Identity();
-                source.position = start;
-                source.BuildFrame(dir, 1, 2, 0);
-                OrderFormsrEvent* second = new OrderFormsrEvent(*event, sourceKind, 3, 0, source, 0, 0, Order_Callback);
-                methods = *(SetTargetFn**)second;
-                methods[6](second, Make(this, this, 0, ray.target, 0, 0, 1, 0));
-                second->team = team;
-                second->SetDirection(dir);
-                second->Post();
+                {
+                    Kind sourceKind(0x2f);
+                    Transform source;
+                    source.Identity();
+                    source.position = start;
+                    source.BuildFrame(dir, 1, 2, 0);
+                    OrderFormsrEvent* second = new OrderFormsrEvent(*event, sourceKind, 3, 0, source, 0, 0, Order_Callback);
+                    void* socket = target;
+                    second->Set(Context(), this, this, 0, socket, 0, 0, 1, 0);
+                    second->team = team;
+                    second->SetDirection(dir);
+                    second->Post();
+                }
             }
         }
     } else {
