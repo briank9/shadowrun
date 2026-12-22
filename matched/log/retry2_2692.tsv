@@ -1,0 +1,1 @@
+006cb0d0	99.2	3600	67	/O2 /Gy /arch:SSE2	improved from 90.2%: natural unrolled a*b double rows + hill-climbed Pad() leaves; follow-up beam search (Pad/J_ address leaves, operand order, acc rows, restrict, store order) stuck at 3 mulsd role flips (out1/4/8)

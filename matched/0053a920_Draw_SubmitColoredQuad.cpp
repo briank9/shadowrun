@@ -1,4 +1,4 @@
-// STATUS: 90.0%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
 struct Rect { int l, t, r, b; };
 struct Elem {
@@ -61,8 +61,9 @@ void ElemList::Submit(unsigned idx) {
     e->dirty = 0;
     return;
   } else if (e->hasColor || e->hasZ || e->hasStencil) {
-    unsigned col = (((((unsigned)(e->color[9] * k255) << 8) | ((unsigned)(e->color[0] * k255) & 0xff)) << 8
-                    | ((unsigned)(e->color[1] * k255) & 0xff)) << 8) | ((unsigned)(e->color[2] * k255) & 0xff);
+    float* c = e->color;
+    unsigned col = ((((((unsigned)(c[3] * k255)) << 8) | ((unsigned)(c[0] * k255) & 0xff)) << 8
+                    | ((unsigned)(c[1] * k255) & 0xff)) << 8) | ((unsigned)(c[2] * k255) & 0xff);
     Rect r;
     r.l = e->x;
     r.r = e->w + e->x;

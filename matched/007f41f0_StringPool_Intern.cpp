@@ -1,4 +1,6 @@
-// STATUS: 44.6% dropped // FLAGS: override to use defaults (42.4%->44.6%)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <string.h>
 #pragma intrinsic(strcmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
@@ -9,7 +11,7 @@ void* operator new[](unsigned int n);                 // 0x440f00
 
 struct WS { char* s;
   long* Rc() const { return (long*)(s - 4); }
-  WS& operator=(const WS& o) { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); s = o.s; if (s) InterlockedIncrement(Rc()); return *this; }
+  __forceinline WS& operator=(const WS& o) { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); s = o.s; if (s) InterlockedIncrement(Rc()); return *this; }
 };
 
 struct RWLock {
@@ -50,7 +52,7 @@ int StringPool_Intern(const WS& name)
             if (strcmp(g_names[i], name.s) == 0) break;
         }
         if (i == g_nameCount && i < 0x80) {
-            i = g_nameCount++;
+            i = J_(g_nameCount++);
             unsigned len = strnlen(name.s, 0x7fffffff) + 1;
             char* p = new char[len];
             g_names[i] = p;

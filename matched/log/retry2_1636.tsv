@@ -1,0 +1,3 @@
+00a96920	100.0	300	1	/O2 /Oy /Gy /GS- /EHs-c-	improved from 94.6%: MATCH; get() returns Pair by value through sret (inline user copy ctor keeps it off edx:eax) so the four return temps share one slot; constcheck OK
+009e42b0	100.0	1500	9	/O2 /Gy /arch:SSE	improved from 17.0%: MATCH (COMPILER 1310); FLAGS /arch:SSE not SSE2 (shl, dec counter); one n variable reused for both ranges, reads b,c,a then ternary 0x400 clamp, d = bi - ai named before the second min; constcheck OK
+009e4350	100.0	120	1	/O2 /Gy /arch:SSE	improved from 12.9%: MATCH (COMPILER 1310); ported from twin 009e42b0 (8 buckets at +0x1b8, size << 3); constcheck OK

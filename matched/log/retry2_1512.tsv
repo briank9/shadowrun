@@ -1,0 +1,3 @@
+00a966f0	100.0	600	7	/O2 /Gy	improved from 83.3%: MATCH; stock hkAgent3 create(input, entry, freeMemory) with inlined hkpCollisionDispatcher::getNewCollisionAgent copied from 00a8e630, J_ on m_createFunc only; constcheck OK
+00992080	100.0	500	5	/O2 /Gy	improved from 87.0%: MATCH (COMPILER 1310); callee-saved rotation was a use-count tie on pInner: type read into a local and tested twice inside a nested if (folds away); diagnosed with g_use[] extra-use sink; constcheck OK
+0098b9a0	100.0	500	4	/O2 /Gy	improved from 22.9%: MATCH (COMPILER 1310); m.f4 = !p2 stored first, then store order f0 f3 f1 f2 f5 f6 f7 (1 of 720 permutations); constcheck OK

@@ -1,4 +1,4 @@
-// STATUS: 55.7% structure/EH/frame exact; only register naming differs (Grow arg edx vs eax, loop base eax vs edx, heap ecx vs eax)
+// STATUS: MATCH
 // Owner copy ctor: copies name WS and deep-copies the Node*/WS arrays (Node ctor 0x4971f0).
 namespace std {
 class exception {
@@ -28,6 +28,7 @@ struct WS { char* s;
   WS& operator=(const WS& o) { if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(s - 4); } s = o.s; if (s) InterlockedIncrement(Rc()); return *this; }
   ~WS() { if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(s - 4); } } };
 
+template<class T> inline T Tn(T x) { return x ? x : x; }
 template<class T> struct Array { T* data; int capacity; Array() : data(0), capacity(0) {} };
 struct Node {
   static void* operator new(unsigned size) {
@@ -61,10 +62,11 @@ Owner::Owner(char* d, const Owner& o)
   dirty = d;
   name = o.name;
   f20 = -1;
-  list.Grow(o.list.count);
+  int c = o.list.count;
+  list.Grow(c);
   for (int i = 0; i < o.list.count; i++) {
     if (o.list.a.data[i] != 0) {
-      list.a.data[i] = new Node(this, *o.list.a.data[i]);
+      list.a.data[i] = new Node(this, *Tn(o.list.a.data[i]));
       list.b.data[i] = list.a.data[i]->name;
     } else
       list.a.data[i] = 0;
