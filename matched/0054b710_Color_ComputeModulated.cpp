@@ -1,6 +1,7 @@
-// STATUS: 98.6% Blue channel uses reversed mulsd operands and different conversion scheduling
+// STATUS: MATCH dead Pad(c.b) block before c *= r flips the blue mulsd roles in the 2nd inlined Compute
 #include <math.h>
 
+__forceinline float Pad(float a) { float q = a; return q; }
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -60,6 +61,7 @@ Color4 Obj::Color_ComputeModulated(const Obj& other) const
         t = 1.0f;
     float r = t * t;
     Color4 c = Compute();
+    { float q = Pad(c.b); }
     c *= r;
     return c;
 }

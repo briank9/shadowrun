@@ -1,4 +1,4 @@
-// STATUS: 99.1% y-blend: one cvtss2sd/cvtps2pd pair swapped; z-blend mulsd dest is b.z instead of t (joins J_ on dx/dz fixed the rest)
+// STATUS: MATCH
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 extern const float g_zero;   // 0xf1b18c
@@ -53,7 +53,7 @@ void Sphere::Merge(const Sphere& a, const Sphere& b)
     float t = (float)((b.r + d - a.r) * half / d);
     float s = g_one - t;
     x = Blend(a.x, s, b.x, t);
-    y = Blend(a.y, s, b.y, t);
-    z = Blend(a.z, s, b.z, t);
+    y = Blend(a.y, s, J_(&b)->y, t);
+    z = Blend(a.z, s, J_(&b.z)[0], t);
     r = (a.r + d + b.r) * half;
 }

@@ -1,0 +1,1 @@
+006ac770	100.0	1500	10	default	improved from 99.1%: pointer joins on blend leaves, y = Blend(a.y, s, J_(&b)->y, t); z = Blend(a.z, s, J_(&b.z)[0], t) (8 of 300 random leaf-form variants matched)
