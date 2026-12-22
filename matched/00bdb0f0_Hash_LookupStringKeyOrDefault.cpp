@@ -1,4 +1,4 @@
-// STATUS: 40.4% (46/47B) int res = def; if (idx <= m_hashMod) res = m_elem[...];
+// STATUS: MATCH (one of two reads goes through a __restrict local, so cl does not reuse the first load; wording may differ)
 // FUNCTION: 00bdb0f0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 struct Hash {
@@ -11,7 +11,8 @@ struct Hash {
 int Hash::Lookup(const char* key, int def) const {
     int res = def;
     int idx = Find(key);
-    if (idx <= m_hashMod) {
+    const int* __restrict mod = &m_hashMod;
+    if (idx <= *mod) {
         res = m_elem[idx + m_hashMod * 2 + 2];
     }
     return res;

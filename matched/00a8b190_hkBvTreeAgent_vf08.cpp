@@ -1,20 +1,28 @@
-// STATUS: 6.5% (from twin 00858d50)
-struct Elem {
-    void Apply(int arg);
+// STATUS: MATCH (begin()/end() walk over 12-byte entries, agent tested through a __restrict local so cl does not reuse the first load)
+// FLAGS: /O2 /Gy
+struct TreeChildAgent {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void updateShapeCollectionFilter(void* arg);    // slot 8 (+0x20)
 };
-
-struct Vec4 {
-    char pad_0[0x2c];
-    Elem** begin;   // +0x2c
-    Elem** end;     // +0x30
-    void ForEachCall(int arg);
+struct TreeAgentEntry { int keyA; int keyB; TreeChildAgent* agent; };
+struct TreeAgentArray {
+    TreeAgentEntry* data; int count; int capacity;
+    TreeAgentEntry* begin() { return data; }
+    TreeAgentEntry* end() { return data + count; }
 };
-
+struct hkBvTreeAgent {
+    char pad_0[0xc];
+    TreeAgentArray m_agents;    // 0xc
+    void vf08(void* arg);
+};
 // FUNCTION: 00a8b190
-void Vec4::ForEachCall(int arg) {
-    Elem** it = begin;
-    Elem** e = end;
-    for (; it != e; it++) {
-        (*it)->Apply(arg);
+void hkBvTreeAgent::vf08(void* arg) {
+    TreeAgentEntry* it = m_agents.begin();
+    TreeAgentEntry* end = m_agents.end();
+    for (; it != end; ++it) {
+        TreeChildAgent* const* __restrict held = &it->agent;
+        if (*held != 0)
+            it->agent->updateShapeCollectionFilter(arg);
     }
 }

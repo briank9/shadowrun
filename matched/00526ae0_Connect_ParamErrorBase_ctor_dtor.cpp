@@ -1,4 +1,4 @@
-// STATUS: 93.4% - unneeded volatile removed
+// STATUS: MATCH (handle lookup through an inline helper taking const unsigned& (index and tag read separately); prev node in a local in push_back)
 // FUNCTION: 00526ae0
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
@@ -51,6 +51,17 @@ __forceinline Target* ResolveH(HandleEntry* p, unsigned h) {
   if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
+__forceinline Target* ResolveLate(HandleEntry* p, const unsigned& h) {
+  volatile HandleEntry* q = p;
+  Target* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h; volatile HandleEntry e; e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return ((HandleEntry&)e).obj;
+  return 0;
+}
+static __forceinline Target* LookupTarget(const unsigned& h) { return ResolveLate(&g_HandleTable[h & 0xffff], h); }
+
 
 struct Owner;
 struct Target {
@@ -74,7 +85,8 @@ struct HList {
     ListNode* n = _Buynode(where, where->prev, v);
     _Incsize(1);
     where->prev = n;
-    n->prev->next = n;
+    ListNode* before = n->prev;
+    before->next = n;
   }
 };
 
@@ -120,7 +132,7 @@ int __cdecl ParamErrorBase::ctor_dtor(Param* p) {
       if (Debug_Assert(L"failed load, check spew log")) __debugbreak();
     }
     o->world = DAT_012790c4;
-    t = ResolveH(&g_HandleTable[o->h60 & 0xffff], o->h60);
+    t = LookupTarget(o->h60);
     owner->list.push_back(HRef(t));
     if (owner != 0) t->ownerHandle = owner->handle; else t->ownerHandle = 0;
   }

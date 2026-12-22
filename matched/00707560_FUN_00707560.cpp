@@ -1,4 +1,4 @@
-// STATUS: 63.3%
+// STATUS: MATCH (capacity read once by the caller and handed to the inline Resize, so both compares use the register)
 // FUNCTION: 00707560
 // FLAGS: /O2 /Gy /EHsc
 struct AllocDesc { int x; };
@@ -12,18 +12,18 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volati
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 
 struct Obj;
-struct H {
+struct LightNodeRef {
     unsigned h;
-    H();
-    ~H();
-    H& operator=(const H& o);
+    LightNodeRef();
+    ~LightNodeRef();
+    LightNodeRef& operator=(const LightNodeRef& o);
     void Handle_AssignNodeRef(Obj* o);
 };
 template<class T> struct Array {
     T* data;
     int capacity;
-    __forceinline void Resize(int n) {
-        if (n != capacity) {
+    __forceinline void Resize(int n, int old) {
+        if (n != old) {
             if (n > 0) {
                 T* nd = new (g_allocDesc2) T[n];
                 if (data) {
@@ -43,11 +43,12 @@ template<class T> struct Array {
 namespace sr {
 struct Mgr {
     char pad_0[0xd4];
-    Array<H> lights;
+    Array<LightNodeRef> lights;
     void vf(Obj* o, int i);
 };
 void Mgr::vf(Obj* o, int i) {
-    if (i >= lights.capacity) lights.Resize(i + 1);
+    int cap = lights.capacity;
+    if (i >= cap) lights.Resize(i + 1, cap);
     lights.data[i].Handle_AssignNodeRef(o);
 }
 }

@@ -1,4 +1,4 @@
-// STATUS: 14.6% 188/198B; __forceinline Reserve with tagged operator new[]
+// STATUS: MATCH (second capacity read goes through a __restrict local (cl does not reuse the first load), capacity stored once after both arms)
 // FUNCTION: 00455770
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 
@@ -23,23 +23,25 @@ struct Arr8_00455770 {
     int m_capacity;
 
     __forceinline void Reserve(int newCap) {
-        if (newCap == m_capacity) return;
-        if (newCap <= 0) {
-            HeapFree_00466680(m_data, g_heap_011e86d8);
-            m_data = 0;
-            m_capacity = newCap;
-            return;
-        }
-        Pair8* newData = new (g_tag_11e86e0) Pair8[newCap];
-        if (m_data != 0) {
-            int n = (m_size < m_capacity) ? m_size : m_capacity;
-            for (int i = n - 1; i >= 0; --i) {
-                newData[i] = m_data[i];
+        int oldSize = m_size;
+        if (newCap != m_capacity) {
+            if (newCap > 0) {
+                Pair8* newData = new (g_tag_11e86e0) Pair8[newCap];
+                if (m_data != 0) {
+                    int n = oldSize < m_capacity ? oldSize : m_capacity;
+                    while (n != 0) {
+                        n--;
+                        newData[n] = m_data[n];
+                    }
+                    HeapFree_00466680(m_data, g_heap_011e86d8);
+                }
+                m_data = newData;
+            } else {
+                HeapFree_00466680(m_data, g_heap_011e86d8);
+                m_data = 0;
             }
-            HeapFree_00466680(m_data, g_heap_011e86d8);
+            m_capacity = newCap;
         }
-        m_data = newData;
-        m_capacity = newCap;
     }
 
     void Resize(int newSize);
@@ -50,7 +52,8 @@ void Arr8_00455770::Resize(int newSize) {
     if (newSize > m_maxSize) {
         m_maxSize = newSize;
     }
-    if (newSize > m_capacity) {
+    const int* __restrict held = &m_capacity;
+    if (newSize > *held) {
         Reserve(m_maxSize);
     }
     m_size = newSize;

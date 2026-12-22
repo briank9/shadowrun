@@ -1,4 +1,4 @@
-// STATUS: 37.1% (159/156B); IUnk* volatile f20 prevents hoisting f20=0 above key/f1c stores; extra f20 reload accounts for +3B
+// STATUS: MATCH (f18/f20 tests and the f20 store go through __restrict locals, so cl does not reuse the first load; wording may differ)
 // FLAGS: /O1 /Oy- /Gy
 struct IUnk { virtual void s0(); virtual void s1(); virtual unsigned long __stdcall Release(); };
 struct Node {
@@ -7,10 +7,10 @@ struct Node {
   void* f18;
   unsigned char f1c;
   char pad_1d[3];
-  IUnk* volatile f20;
+  IUnk* f20;
   char pad_24[0x24];
   Node* next;
-  void Init(unsigned short k) { key = k; f1c = 1; f20 = 0; }
+  void Init(unsigned short k) { key = k; f1c = 1; IUnk** __restrict u = &f20; *u = 0; }
 };
 struct Pool { void Alloc(Node** out); };
 extern Pool g_nodePool;
@@ -28,10 +28,12 @@ Node* Hash::HashTable_FindOrInsertWord(unsigned short key) {
   Node* n = Hash_FindChainNode(key);
   Node* m = n;
   if (n != 0) {
-    if (n->f18 != 0) {
+    void* const* __restrict sub = &n->f18;
+    IUnk* const* __restrict unk = &n->f20;
+    if (*sub != 0) {
       List_InsertSortedByKey(n->f18);
       n->f18 = 0;
-    } else if (n->f1c != 0 && n->f20 != 0) {
+    } else if (n->f1c != 0 && *unk != 0) {
       n->f20->Release();
     }
     n->Init(key);

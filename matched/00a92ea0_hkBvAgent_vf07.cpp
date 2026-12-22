@@ -1,3 +1,4 @@
+// STATUS: MATCH (hkCdBody(parent) + setShape(shape, key) inline; second agent tested through a __restrict local)
 // FUNCTION: 00a92ea0
 // NAME: hkBvAgent::vf07
 // SIZE: 126
@@ -12,6 +13,8 @@ struct hkShape {
 };
 
 struct hkCdBody {
+    hkCdBody(hkCdBody* p) { m_parent = p; m_motion = p->m_motion; }
+    void setShape(hkShape* s, unsigned int k) { m_shapeKey = k; m_shape = s; }
     hkShape* m_shape;       // 0x00
     unsigned int m_shapeKey;// 0x04
     const void* m_motion;   // 0x08
@@ -38,15 +41,12 @@ struct hkBvAgent {
 
 void hkBvAgent::vf07(hkCdBody* a, void* b, void* c, void* d) {
     hkShape* shape = a->m_shape;
-    hkCdBody local;
-    local.m_shape = shape->m_child0;
-    local.m_shapeKey = a->m_shapeKey;
-    local.m_motion = a->m_motion;
-    local.m_parent = a;
+    hkCdBody local(a);
+    local.setShape(shape->m_child0, local.m_parent->m_shapeKey);
     m_childAgent->vf07(&local, b, c, d);
-    if (m_childAgent2 != 0) {
-        local.m_shape = shape->m_child1;
-        local.m_shapeKey = local.m_parent->m_shapeKey;
+    hkCollisionAgent* const* __restrict second = &m_childAgent2;
+    if (*second != 0) {
+        local.setShape(shape->m_child1, local.m_parent->m_shapeKey);
         m_childAgent2->vf07(&local, b, c, d);
     }
 }

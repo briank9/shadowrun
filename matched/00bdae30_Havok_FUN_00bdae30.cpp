@@ -1,4 +1,4 @@
-// STATUS: 46.3% branch layout: original tests i>=j first and loads arr[i] before the branch
+// STATUS: MATCH (i < j first; a[i] read once through a pointer before the branch)
 // FLAGS: /O2 /Gy /EHsc /c /nologo
 struct Inner_bdae30 { int* arr; };
 struct Outer_bdae30 {
@@ -9,13 +9,13 @@ struct Outer_bdae30 {
 // FUNCTION: 00bdae30
 void Outer_bdae30::Fn(int i, int j) {
     int* a = in->arr;
-    int vi = a[i];
-    if (i >= j) {
-        a[j] += vi;
-        in->arr[i] = j;
-    } else {
-        int vj = a[j];
-        a[i] += vj;
+    int* p = &a[i];
+    int v = *p;
+    if (i < j) {
+        a[i] += a[j];
         in->arr[j] = i;
+    } else {
+        a[j] += v;
+        in->arr[i] = j;
     }
 }

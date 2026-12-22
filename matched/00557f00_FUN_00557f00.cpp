@@ -1,4 +1,4 @@
-// STATUS: 31.0% (improved from 21.1% placeholder; unsigned copyCount emits je/jne loop)
+// STATUS: MATCH (second capacity read goes through a __restrict local (cl does not reuse the first load), capacity stored once after both arms)
 // FLAGS: /O2 /Gy
 // FUNCTION: 00557f00
 extern "C" {
@@ -13,7 +13,8 @@ struct ByteArr_557F {
 };
 void __thiscall ByteArr_557F::setSize(int n) {
     if (n > m_maxSize) m_maxSize = n;
-    if (n > m_cap) {
+    const int* __restrict held = &m_cap;
+    if (n > *held) {
         int oldSize = m_size;
         int newCap = m_maxSize;
         if (newCap != m_cap) {
@@ -28,12 +29,10 @@ void __thiscall ByteArr_557F::setSize(int n) {
                     Mem_Free(m_data, DAT_011e86d8);
                 }
                 m_data = newBuf;
-                m_cap = newCap;
-                m_size = n;
-                return;
-            }
+            } else {
             Mem_Free(m_data, DAT_011e86d8);
             m_data = 0;
+            }
             m_cap = newCap;
         }
     }

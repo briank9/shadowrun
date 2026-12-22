@@ -1,3 +1,4 @@
+// STATUS: MATCH (one of two reads goes through a __restrict local, so cl does not reuse the first load; wording may differ)
 // FUNCTION: 006ae5c0
 extern void* g_heapFree; // 0x011e86d8
 struct AllocDesc { int dummy; };
@@ -8,25 +9,27 @@ void __cdecl operator delete[](void* p) {
     Mem_Free(p, g_heapFree);
 }
 
-struct Elem4 {
+struct NodeRefElem {
     int val;
-    Elem4();
-    ~Elem4();
-    Elem4& operator=(const Elem4& o);
+    NodeRefElem();
+    ~NodeRefElem();
+    NodeRefElem& operator=(const NodeRefElem& o);
 };
 
 struct Vec4 {
     int count;
     int allocCount;
-    Elem4* data;
+    NodeRefElem* data;
     int capacity;
 
     __forceinline void Reserve(int newCap) {
-        if (newCap != capacity) {
+        int oldCount = count;
+        const int* __restrict held = &capacity;
+        if (newCap != *held) {
             if (newCap > 0) {
-                Elem4* newData = new (g_allocDesc) Elem4[newCap];
+                NodeRefElem* newData = new (g_allocDesc) NodeRefElem[newCap];
                 if (data) {
-                    int n = (count < capacity) ? count : capacity;
+                    int n = (oldCount < capacity) ? oldCount : capacity;
                     while (n != 0) {
                         --n;
                         newData[n] = data[n];
@@ -46,10 +49,10 @@ struct Vec4 {
         }
     }
 
-    int Add(const Elem4& val);
+    int Add(const NodeRefElem& val);
 };
 
-int Vec4::Add(const Elem4& val)
+int Vec4::Add(const NodeRefElem& val)
 {
     int idx = count;
     int next = idx + 1;

@@ -1,36 +1,53 @@
-// STATUS: 53.3% partial (NOFILE -> 53.3%; COMPILER 1310)
-// FUNCTION: 0x009bd8c0
+// STATUS: MATCH (fade parameters passed on as an 8-byte struct by value, value as a 4-byte union-like struct, one exit)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-void Audio_StartVoice(int a, int b, int c, int d, int e);
-void Param_SetValueTyped(int a, int b, int c, int d, int e);
-void Mix_ComputeVolumeDb();
-struct Player9bd {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
-    char pad[0x54 - 4];
-    int f54;
-    char pad58[0xaf - 0x58];
-    unsigned char faf;
-    char padb0[0xd0 - 0xb0];
-    unsigned int fd0;
-    int StopVoice(int* p, bool force);
+extern "C" {
+    __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
+    __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
+}
+struct TransParamValue { float f; };
+struct TransitionMgr {
+    void SetValueTyped(void* transition, unsigned int type, TransParamValue value, int a, int b);   // 0x99fa00
 };
-int Player9bd::StopVoice(int* p, bool force) {
-    if (!force && fd0 > 1) {
-        fd0--;
+extern TransitionMgr* g_transitionMgr;   // 0x195ae40
+struct FadeParams { int time; int curve; };
+struct PlayingVoice {
+    virtual int vf00();
+    virtual int vf04();
+    virtual int vf08(int flag);
+    virtual int vf0C();
+    char pad04[0x50];
+    void* m_transition;      // +0x54
+    char pad58[0x50];
+    int m_stopped;           // +0xa8
+    char padac[3];
+    unsigned char m_state;   // +0xaf
+    char padb0[0x20];
+    unsigned int m_pauseCount;   // +0xd0
+    char padd4[0x44];
+    char m_cs[0x18];         // +0x118
+    void StartVoice(int a, unsigned int type, FadeParams fade, int b);   // 0x9bcb00
+    void ComputeVolumeDb();      // 0x9bc850
+    int StopVoice(FadeParams& fade, bool force);
+    int StartVoiceSynchronized(FadeParams& fade);
+};
+// FUNCTION: 009bd8c0
+int PlayingVoice::StopVoice(FadeParams& fade, bool force) {
+    if (!force && m_pauseCount > 1) {
+        --m_pauseCount;
         return 1;
     }
-    fd0 = 0;
-    vc();
-    if (*p != 0) {
-        Audio_StartVoice(0, 0x8000000, p[0], p[1], 0);
-        return 1;
+    m_pauseCount = 0;
+    vf0C();
+    if (fade.time != 0) {
+        StartVoice(0, 0x8000000, fade, 0);
+    } else if (m_transition != 0) {
+        TransParamValue v;
+        v.f = 0.0f;
+        g_transitionMgr->SetValueTyped(m_transition, 0x8000000, v, 0, 0);
+    } else {
+        m_state = 0xff;
+        ComputeVolumeDb();
     }
-    if (f54 == 0) {
-        faf = 0xff;
-        Mix_ComputeVolumeDb();
-        return 1;
-    }
-    Param_SetValueTyped(f54, 0x8000000, 0, 0, 0);
     return 1;
 }

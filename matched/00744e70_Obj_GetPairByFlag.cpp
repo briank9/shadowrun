@@ -1,8 +1,8 @@
-// STATUS: 83.1% Entry pointer load and pair copy use different registers
+// STATUS: MATCH (both tables read through one inline helper with a T* const& operator[], which reads the slot twice as the original does)
 struct Range {
     unsigned first;
     unsigned last;
-    Range(const Range& r) : first(r.first), last(r.last) {}
+    Range(unsigned f, unsigned l) : first(f), last(l) {}
 };
 struct Entry {
     char pad_0[0x10];
@@ -10,31 +10,28 @@ struct Entry {
 };
 extern bool g_useFirst;
 extern Range g_defaultRange;
+struct EntryVec {
+    Entry** items; Entry** last; Entry** end;
+    Entry* const& operator[](int i) const { return items[i]; }
+};
+static inline Range GetRangeAt(const EntryVec& v, int i)
+{
+    if (v[i] != 0)
+        return Range(v[i]->range.first, v[i]->range.last);
+    return g_defaultRange;
+}
 struct Lookup {
     char pad_0[0x7c];
-    Entry** first;
-    char pad_80[0xac - 0x80];
-    Entry** second;
+    EntryVec first;
+    char pad_88[0xac - 0x88];
+    EntryVec second;
     Range GetPairByFlag(int index, int unused);
 };
 
 // FUNCTION: 00744e70
 Range Lookup::GetPairByFlag(int index, int unused)
 {
-    if (g_useFirst) {
-        Entry*& entry = first[index];
-        if (entry) {
-            Entry* item = *(Entry* volatile*)&entry;
-            Range r = item->range;
-            return r;
-        }
-    } else {
-        Entry*& entry = second[index];
-        if (entry) {
-            Entry* item = *(Entry* volatile*)&entry;
-            Range r = item->range;
-            return r;
-        }
-    }
-    return g_defaultRange;
+    if (g_useFirst)
+        return GetRangeAt(first, index);
+    return GetRangeAt(second, index);
 }

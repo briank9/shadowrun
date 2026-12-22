@@ -1,7 +1,13 @@
-// STATUS: PARTIAL 25.5% (Best 25.5%; extra stack slot vs reusing id slot for bool stackTrace)
+// STATUS: MATCH (isEnabled() returns hkBool by value and stackTrace is an hkBool (both live in the dead id slot); section count tested through a __restrict local)
 // FUNCTION: 0x00a4c050
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 
+struct hkBool {
+    char m_bool;
+    hkBool(bool b) : m_bool(b) {}
+    hkBool() {}
+    operator bool() const { return m_bool; }
+};
 struct hkDefaultError {
     int pad_4[4];
     int* m_sectionIds_data; // +0x14
@@ -11,18 +17,19 @@ struct hkDefaultError {
     virtual void v1();
     virtual int message(int msg, int id, const char* description, const char* file, int line);
     virtual void v3();
-    virtual const char* section(int* idPtr, int id);
+    virtual hkBool isEnabled(int id);
 
-    void showMessage(const char* what, int id, const char* description, const char* file, int line, bool stackTrace);
+    void showMessage(const char* what, int id, const char* description, const char* file, int line, hkBool stackTrace);
 };
 
 int hkDefaultError::message(int msg, int id, const char* description, const char* file, int line) {
-    int sid = (id == -1 && m_sectionIds_size != 0) ? m_sectionIds_data[m_sectionIds_size - 1] : id;
-    if (section(&id, sid)[0] == '\0') {
+    const int* __restrict size = &m_sectionIds_size;
+    if (id == -1 && *size != 0) id = m_sectionIds_data[m_sectionIds_size - 1];
+    if (!isEnabled(id)) {
         return 0;
     }
     const char* what = "";
-    unsigned char stackTrace = 0;
+    hkBool stackTrace(false);
     switch (msg) {
     case 0:
         what = "Report";
@@ -32,13 +39,13 @@ int hkDefaultError::message(int msg, int id, const char* description, const char
         break;
     case 2:
         what = "Assert";
-        stackTrace = 1;
+        stackTrace = true;
         break;
     case 3:
         what = "Error";
-        stackTrace = 1;
+        stackTrace = true;
         break;
     }
-    showMessage(what, sid, description, file, line, stackTrace != 0);
+    showMessage(what, id, description, file, line, stackTrace);
     return (msg == 2 || msg == 3) ? 1 : 0;
 }

@@ -1,77 +1,72 @@
-// STATUS: 7.2% (236/249B; original hoists edi=1 for duplicated LeaveCriticalSection tails)
+// STATUS: 89.2% (fade parameters by value, one exit; left: ebx/edi swapped (critical section, result))
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 0x009bd6f0
-
-typedef void* LPCRITICAL_SECTION;
 extern "C" {
-__declspec(dllimport) void __stdcall EnterCriticalSection(LPCRITICAL_SECTION lpCriticalSection);
-__declspec(dllimport) void __stdcall LeaveCriticalSection(LPCRITICAL_SECTION lpCriticalSection);
+    __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
+    __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 }
-
-struct ParamMgr {
-    void SetValueTyped(int obj, int prop, float val, int a, int b); // 0x99fa00
+struct TransParamValue { float f; };
+struct TransitionMgr {
+    void SetValueTyped(void* transition, unsigned int type, TransParamValue value, int a, int b);   // 0x99fa00
 };
-extern ParamMgr* g_paramMgr; // 0x195ae40
-
-struct SeqArg {
-    int a;
-    int b;
+extern TransitionMgr* g_transitionMgr;   // 0x195ae40
+struct FadeParams { int time; int curve; };
+struct VoiceListener { virtual int Notify(int a, int b); };
+struct PlayingVoice {
+    virtual int vf00();
+    virtual int vf04();
+    virtual int vf08(int flag);
+    virtual int vf0C();
+    char pad04[0x4];
+    VoiceListener m_listener;    // +0x8
+    char pad0c[0x44];
+    void* m_pauseTransition; // +0x50
+    void* m_transition;      // +0x54
+    unsigned char m_transitionFlags;   // +0x58
+    char pad59[0x13];
+    float m_volume;          // +0x6c
+    int pad70;
+    float m_targetVolume;    // +0x74
+    char pad78[0x30];
+    int m_stopped;           // +0xa8
+    char padac;
+    unsigned char m_flags;   // +0xad
+    unsigned char m_paused;  // +0xae
+    unsigned char m_state;   // +0xaf
+    char padb0[0x20];
+    unsigned int m_pauseCount;   // +0xd0
+    char padd4[0x44];
+    char m_cs[0x18];         // +0x118
+    void StartVoice(int a, unsigned int type, FadeParams fade, int b);   // 0x9bcb00
+    void ComputeVolumeDb();      // 0x9bc850
+    int TryStartSequence(FadeParams& fade);
 };
-
-struct Listener {
-    virtual int Notify(int a, int b); // +0
-};
-
-struct Player {
-    unsigned char pad0[8];
-    Listener* listener;    // +0x8
-    unsigned char pad0c[0x50 - 0xc];
-    int f50;               // +0x50
-    int f54;               // +0x54
-    unsigned char f58;     // +0x58
-    unsigned char pad59[0x6c - 0x59];
-    float f6c;             // +0x6c
-    int f70;
-    float f74;             // +0x74
-    unsigned char pad78[0xa8 - 0x78];
-    int fa8;               // +0xa8
-    unsigned char padac;
-    unsigned char fad;     // +0xad
-    unsigned char fae;     // +0xae
-    unsigned char padaf[0x118 - 0xaf];
-    unsigned char cs[0x18]; // +0x118
-
-    void StartVoice(int a, int prop, int argA, int argB, int flag); // 0x9bcb00
-    int TryStartSequence(SeqArg* arg);
-};
-
-int Player::TryStartSequence(SeqArg* arg) {
-    int res = 1;
-    LPCRITICAL_SECTION pCS = (LPCRITICAL_SECTION)cs;
-    EnterCriticalSection(pCS);
-    if ((fad & 2) == 0 && (f54 == 0 || (f58 & 2) == 0)) {
-        fad |= 1;
-        if (arg->a != 0) {
-            StartVoice(1, 0x2000000, arg->a, arg->b, 1);
-            LeaveCriticalSection(pCS);
-            return res;
-        }
-        if (fa8 != 0) {
-            if (f50 == 0) {
-                fae = 0;
-                f6c = -96.3f;
-                f74 = -96.3f;
-                listener->Notify(0, 1);
-                LeaveCriticalSection(pCS);
-                return res;
+// FUNCTION: 009bd6f0
+int PlayingVoice::TryStartSequence(FadeParams& fade) {
+    int result = 1;
+    EnterCriticalSection(m_cs);
+    bool resumed = (m_flags & 2) == 0 && (m_transition == 0 || (m_transitionFlags & 2) == 0);
+    if (resumed) {
+        m_flags |= 1;
+        if (fade.time != 0) {
+            StartVoice(1, 0x2000000, fade, 1);
+        } else if (m_stopped != 0) {
+            if (m_pauseTransition != 0) {
+                TransParamValue v;
+                v.f = -96.3f;
+                g_transitionMgr->SetValueTyped(m_pauseTransition, 0x2000000, v, 0, 0);
+            } else {
+                m_paused = 0;
+                m_volume = -96.3f;
+                m_targetVolume = -96.3f;
+                m_listener.Notify(0, 1);
             }
-            g_paramMgr->SetValueTyped(f50, 0x2000000, -96.3f, 0, 0);
-            LeaveCriticalSection(pCS);
-            return res;
+        } else {
+            resumed = false;
         }
     }
-    res = listener->Notify(0, 0);
-    LeaveCriticalSection(pCS);
-    return res;
+    if (!resumed)
+        result = m_listener.Notify(0, 0);
+    LeaveCriticalSection(m_cs);
+    return result;
 }

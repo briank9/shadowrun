@@ -1,3 +1,4 @@
+// STATUS: MATCH (second capacity read goes through a __restrict local (cl does not reuse the first load); loops bounded by node->numChildren)
 // FUNCTION: 004ba2d0
 
 typedef unsigned int size_t;
@@ -29,10 +30,9 @@ struct NodeVec {
             Node** newData = new (&g_allocDesc) Node*[newCap];
             if (data) {
                 int copyCount = curSize < cap ? curSize : cap;
-                if (copyCount != 0) {
-                    for (int i = copyCount - 1; i >= 0; i--) {
-                        newData[i] = data[i];
-                    }
+                while (copyCount != 0) {
+                    copyCount--;
+                    newData[copyCount] = data[copyCount];
                 }
                 delete[] data;
             }
@@ -50,7 +50,8 @@ struct NodeVec {
         if (newSize > limit) {
             limit = newSize;
         }
-        if (newSize > cap) {
+        const int* __restrict held = &cap;
+        if (newSize > *held) {
             Reserve(limit);
         }
         size = newSize;
@@ -76,12 +77,11 @@ void Collector::Collect(Node* node, NodeVec* out, float weight) {
         node->weight = weight;
         out->PushBack(node);
     }
-    int n = node->numChildren;
     float sum = 0.0f;
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < node->numChildren; i++) {
         sum = (float)((double)node->children[i]->weight + (double)sum);
     }
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < node->numChildren; i++) {
         Node* child = node->children[i];
         float ratio = 0.0f;
         if (sum > 0.0f) {

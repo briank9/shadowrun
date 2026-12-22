@@ -1,19 +1,32 @@
-// STATUS: 35.3% original keeps handle ptr in esi and reloads h->idx later (ecx), array element loaded twice; ours caches idx in edx
-struct Item { char pad[0x18]; int f18; };
-struct Handle { unsigned idx; unsigned tag; };
-struct Owner {
-  char pad[0x94];
-  Item** begin;
-  Item** end;
-  int GetField18(const Handle* h);
+// STATUS: MATCH (handle check and v[idx] through shared inline helpers, as in sibling 00744ed0)
+struct Handle {
+    unsigned idx; unsigned tag;
+    bool IsValid() const { return *(const unsigned __int64*)this != 0x8000000000000000ULL; }
+};
+struct Entry { char pad[0x18]; int value; };
+struct PtrVec {
+    Entry** _Myfirst; Entry** _Mylast; Entry** _Myend;
+    unsigned size() const { return _Myfirst == 0 ? 0 : (unsigned)(_Mylast - _Myfirst); }
+    Entry* const& operator[](unsigned i) const { return _Myfirst[i]; }
 };
 
-// FUNCTION: 00744dc0
-int Owner::GetField18(const Handle* h) {
-  Item** b;
-  unsigned i;
-  if ((h->idx == 0 && h->tag == 0x80000000) || (b = begin) == 0 ||
-      (i = h->idx) >= (unsigned)(end - b) || b[i] == 0)
+struct Table {
+    char pad_0[0x7c];
+    PtrVec alt;      // 0x7c
+    char pad_88[0x94 - 0x88];
+    PtrVec main;     // 0x94
+    int GetField18(const Handle& h);
+};
+
+static inline int GetValue(const PtrVec& v, const Handle& h)
+{
+    if (h.IsValid() && h.idx < v.size() && v[h.idx] != 0)
+        return v[h.idx]->value;
     return 0;
-  return b[i]->f18;
+}
+
+// FUNCTION: 00744dc0
+int Table::GetField18(const Handle& h)
+{
+    return GetValue(main, h);
 }

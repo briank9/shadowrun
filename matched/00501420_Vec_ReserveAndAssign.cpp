@@ -1,3 +1,4 @@
+// STATUS: MATCH (one of two reads goes through a __restrict local, so cl does not reuse the first load; wording may differ)
 // 00501420 variant 4: exact 240B match attempt (while m != 0, if (old_count < alloc))
 // FLAGS: /O2 /Gy
 extern void* g_heap;
@@ -24,7 +25,8 @@ void Vec::ReserveAndAssign(int n) {
   if (n > alloc) {
     int old_count = count;
     int new_cap = cap;
-    if (new_cap != alloc) {
+    const int* __restrict held = &alloc;
+    if (new_cap != *held) {
       if (new_cap > 0) {
         Elem* np = new(&g_allocDesc) Elem[new_cap];
         if (data != 0) {

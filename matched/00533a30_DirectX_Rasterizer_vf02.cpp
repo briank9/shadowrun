@@ -1,4 +1,4 @@
-// STATUS: 70.5% only the null test differs: ours mov esi,[ebx]; test esi,esi (orig cmp [ebx],0; je; mov esi,[ebx]) and the following align pad
+// STATUS: MATCH (one of two reads goes through a __restrict local, so cl does not reuse the first load; wording may differ)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DirectX::Rasterizer::vf02: virtual flush (slot 9), then releases the four refcounted resources held in every
 // entry of the owned map (the last reference goes onto the lock-free free list), then clears the map.
@@ -74,7 +74,8 @@ void Rasterizer::vf02()
   M::iterator e = m->end();
   for (M::iterator it = m->begin(); it != e; ++it) {
     for (int i = 0; i < 4; i++) {
-      Release(it->second.r[i]);
+      Res** __restrict q = &it->second.r[i];
+      if (it->second.r[i]) { Res* o = *q; if (--o->refs == 0) PushFree(o); }
     }
   }
   entries->clear();

@@ -1,23 +1,32 @@
-// STATUS: 29.7% SSE2 handle lookup/quat transform layout differs
+// STATUS: MATCH (handle lookup through an inline helper taking const unsigned& (index and tag read separately, as in the original); toQuat is __thiscall ctor on the output, 8-aligned handle copy)
 // FLAGS: /O2 /Gy /arch:SSE2
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 
-struct HandleEntry {
-    int ptr;
-    unsigned __int64 gen;
-};
+struct BodyEntity;
+struct HandleEntry { BodyEntity* obj; unsigned tag; };
 
 extern HandleEntry g_HandleTable[];
-extern "C" void Struct_CopyWithZeroTail(Vec4* dst, const Vec3* src);
-extern "C" void Vec4_Copy(Vec4* dst, const Vec4* src);
-extern "C" void hk_00b5e910(Vec4* a, Vec4* b, float invDt, void* obj);
-extern "C" void Obj_RegisterInListIfIdle(void* obj);
+__forceinline BodyEntity* ResolveLate(HandleEntry* p, const unsigned& h) {
+  volatile HandleEntry* q = p;
+  BodyEntity* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h; __declspec(align(8)) volatile HandleEntry e; e.obj = o; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+void Struct_CopyWithZeroTail(Vec4* dst, const Vec3* src);
+void Vec4_Copy(Vec4* dst, const Vec4* src);
+void hk_00b5e910(Vec4* a, Vec4* b, float invDt, void* obj);
+struct IdleBody { void RegisterInListIfIdle(); };
 
-struct Mat3x3 {
-    void toQuat(Vec4* out);
-};
+struct BodyFrame { float m[9]; Vec3 pos; };
+struct BodyEntity { char pad_0[0x60]; unsigned handle; char pad_64[0xc0 - 0x64]; BodyFrame frame; };
+struct Quat16 : Vec4 { Quat16(const BodyFrame& f); };
 
+
+static __forceinline BodyEntity* LookupBody(const unsigned& h) { return ResolveLate(&g_HandleTable[h & 0xffff], h); }
 struct RigidBodyGlue {
     char pad00[0x18];
     void* f18;
@@ -35,19 +44,17 @@ void RigidBodyGlue::vf11(int entity, float dt) {
         t = 0.0f;
     }
     f24 = t;
-    unsigned int h = *(unsigned int*)(entity + 0x60);
-    HandleEntry e = g_HandleTable[h & 0xffff];
-    int obj = (e.gen == (unsigned __int64)h) ? e.ptr : 0;
-    char* xf = (char*)(obj + 0xc0);
-    Vec4 q;
-    ((Mat3x3*)xf)->toQuat(&q);
+    BodyEntity* owner = (BodyEntity*)entity;
+    BodyFrame* frame = &LookupBody(owner->handle)->frame;
+    Quat16 q(*frame);
     Vec3 p;
-    p.x = *(float*)(xf + 0x24);
-    p.y = *(float*)(xf + 0x28);
-    p.z = *(float*)(xf + 0x2c);
+    p.x = frame->pos.x;
+    p.y = frame->pos.y;
+    p.z = frame->pos.z;
     Vec4 pos, rot;
     Struct_CopyWithZeroTail(&pos, &p);
     Vec4_Copy(&rot, &q);
-    hk_00b5e910(&pos, &rot, (float)(1.0 / (double)dt), f18);
-    Obj_RegisterInListIfIdle(f18);
+    void* body = f18;
+    hk_00b5e910(&pos, &rot, (float)(1.0 / (double)dt), body);
+    ((IdleBody*)body)->RegisterInListIfIdle();
 }

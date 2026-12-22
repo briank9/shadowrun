@@ -1,23 +1,6 @@
-// STATUS: 39.6% - unneeded volatile removed; from twin 00953540)
-// FUN_00953600: scans vector #i of 20-byte {handle,...,dist} entries for the smallest dist below 2500
-// and returns its resolved object (global handle table, volatile entry copy, 64-bit tag compare).
-struct Obj;
-struct HandleEntry { Obj* obj; unsigned tag; };
-extern HandleEntry g_HandleTable[];
-
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
-  HandleEntry e;
-  e.obj = o;
-  unsigned hh = h;
-  e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
-}
-
+// STATUS: MATCH (returns the smallest distance (float), not an object; no handle lookup)
+// FUN_00953600: scans vector #i of 20-byte {handle,...,dist} entries and returns the smallest dist
+// (-1 when the vector is empty).
 struct Entry { unsigned handle; int pad_4[3]; float dist; };
 struct EntryVec {
   int alloc;
@@ -31,20 +14,17 @@ struct EntryVec {
 struct Finder {
   char pad_0[0x2b8];
   EntryVec lists[1];
-  Obj* FindNearest(int i);
+  float FindNearest(int i);
 };
 
 // FUNCTION: 00953600
-Obj* Finder::FindNearest(int i) {
-  if (lists[i].size() == 0) return 0;
-  float best = 2500.0f;
-  Obj* r = 0;
+float Finder::FindNearest(int i) {
+  if (lists[i].size() == 0) return -1.0f;
+  float best = 3.4028234663852886e+38f;
   Entry* e = lists[i].end();
   for (Entry* it = lists[i].begin(); it != e; ++it) {
-    if (best > it->dist) {
+    if (best > it->dist)
       best = it->dist;
-      r = Resolve(&g_HandleTable[it->handle & 0xffff], it->handle);
-    }
   }
-  return r;
+  return best;
 }

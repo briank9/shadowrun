@@ -1,4 +1,4 @@
-// STATUS: 10.3% outer loop register/induction-var layout differs (72 vs 68B)
+// STATUS: MATCH (one of two reads goes through a __restrict local, so cl does not reuse the first load; wording may differ)
 // FLAGS: /O2 /Gy
 struct Block {
     int m_lastSize;
@@ -8,8 +8,8 @@ struct Block {
 
 // FUNCTION: 00b17770
 void Havok_FUN_00b17770(Block* b) {
-    int i = 0;
-    while (i < b->m_numBlocks) {
+    const int* __restrict cnt = &b->m_numBlocks;
+    for (int i = 0; i < *cnt; ) {
         unsigned char* p = b->m_blocks[i++];
         unsigned char* end = (i == b->m_numBlocks) ? p + b->m_lastSize : p + 0x200;
         while (p < end) {

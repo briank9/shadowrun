@@ -1,17 +1,25 @@
-// STATUS: 47.6%
-// FLAGS: /O1 /Gy
-// COMPILER: 1310
-struct Ent_00744ce0 { char pad_0[0x18]; int val; };
-struct Pool_00744ce0 { int pad_0; Ent_00744ce0** first; Ent_00744ce0** last; };
+// STATUS: MATCH (handle check and v[idx] through shared inline helpers, as in sibling 00744ed0)
+struct Handle {
+    unsigned idx; unsigned tag;
+    bool IsValid() const { return *(const unsigned __int64*)this != 0x8000000000000000ULL; }
+};
+struct Entry { char pad[0x18]; int value; };
+struct PtrVec {
+    int pad_0;
+    Entry** _Myfirst; Entry** _Mylast; Entry** _Myend;
+    unsigned size() const { return _Myfirst == 0 ? 0 : (unsigned)(_Mylast - _Myfirst); }
+    Entry* const& operator[](unsigned i) const { return _Myfirst[i]; }
+};
+
+static inline int GetValue(const PtrVec& v, const Handle& h)
+{
+    if (h.IsValid() && h.idx < v.size() && v[h.idx] != 0)
+        return v[h.idx]->value;
+    return 0;
+}
 
 // FUNCTION: 00744ce0
-int __stdcall Lookup_00744ce0(Pool_00744ce0* p, unsigned* h) {
-  Ent_00744ce0** data = 0;
-  if (h[0] != 0 || h[1] != 0x80000000u) data = p->first;
-  if (data == 0) return 0;
-  unsigned idx = *(volatile unsigned*)h;
-  if (idx >= (unsigned)(p->last - data)) return 0;
-  Ent_00744ce0* e = data[idx];
-  if (e == 0) return 0;
-  return e->val;
+int __stdcall Vec_GetValueByHandle(const PtrVec& v, const Handle& h)
+{
+    return GetValue(v, h);
 }

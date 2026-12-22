@@ -1,63 +1,52 @@
-// STATUS: PARTIAL 7.5%
+// STATUS: MATCH (fade parameters passed on as an 8-byte struct by value, value as a 4-byte union-like struct, one exit)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 009bd7f0
-// NAME: Wwise::Player_StartVoiceSynchronized
-
-struct _RTL_CRITICAL_SECTION;
 extern "C" {
-    __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
-    __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION*);
+    __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
+    __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 }
-
-struct ParamMgr {
-    void SetValueTyped(void* pObj, unsigned int flags, float val, int a, int b); // 0x0099fa00
+struct TransParamValue { float f; };
+struct TransitionMgr {
+    void SetValueTyped(void* transition, unsigned int type, TransParamValue value, int a, int b);   // 0x99fa00
 };
-extern ParamMgr* g_pParamMgr;
-
-struct VoiceReq {
-    int m_a;
-    int m_b;
+extern TransitionMgr* g_transitionMgr;   // 0x195ae40
+struct FadeParams { int time; int curve; };
+struct PlayingVoice {
+    virtual int vf00();
+    virtual int vf04();
+    virtual int vf08(int flag);
+    virtual int vf0C();
+    char pad04[0x50];
+    void* m_transition;      // +0x54
+    char pad58[0x50];
+    int m_stopped;           // +0xa8
+    char padac[3];
+    unsigned char m_state;   // +0xaf
+    char padb0[0x20];
+    unsigned int m_pauseCount;   // +0xd0
+    char padd4[0x44];
+    char m_cs[0x18];         // +0x118
+    void StartVoice(int a, unsigned int type, FadeParams fade, int b);   // 0x9bcb00
+    void ComputeVolumeDb();      // 0x9bc850
+    int StopVoice(FadeParams& fade, bool force);
+    int StartVoiceSynchronized(FadeParams& fade);
 };
-
-struct Player {
-    virtual void vf00();
-    virtual void vf04();
-    virtual int Vf08(int flag); // +0x08
-
-    unsigned char pad04[0x50];
-    void* m_pObj;             // +0x54
-    unsigned char pad58[0x50];
-    int m_a8;                 // +0xa8
-    unsigned char padac[0x24];
-    int m_counter;            // +0xd0
-    unsigned char padd4[0x44];
-    unsigned char m_cs[0x18]; // +0x118
-
-    void StartVoice(int a, unsigned int flags, int b, int c, int d); // 0x009bcb00
-    int StartVoiceSynchronized(VoiceReq* pReq);
-};
-
-int Player::StartVoiceSynchronized(VoiceReq* pReq) {
-    _RTL_CRITICAL_SECTION* pCS = (_RTL_CRITICAL_SECTION*)m_cs;
-    EnterCriticalSection(pCS);
-    ++m_counter;
-    if (pReq->m_a != 0) {
-        StartVoice(0, 0x4000000, pReq->m_a, pReq->m_b, 1);
-        LeaveCriticalSection(pCS);
-        return 1;
+// FUNCTION: 009bd7f0
+int PlayingVoice::StartVoiceSynchronized(FadeParams& fade) {
+    int result = 1;
+    EnterCriticalSection(m_cs);
+    ++m_pauseCount;
+    if (fade.time != 0) {
+        StartVoice(0, 0x4000000, fade, 1);
+    } else if (m_stopped == 0) {
+        result = vf08(0);
+    } else if (m_transition != 0) {
+        TransParamValue v;
+        v.f = -96.3f;
+        g_transitionMgr->SetValueTyped(m_transition, 0x4000000, v, 0, 0);
+    } else {
+        result = vf08(1);
     }
-    if (m_a8 == 0) {
-        int res = Vf08(0);
-        LeaveCriticalSection(pCS);
-        return res;
-    }
-    if (m_pObj == 0) {
-        int res = Vf08(1);
-        LeaveCriticalSection(pCS);
-        return res;
-    }
-    g_pParamMgr->SetValueTyped(m_pObj, 0x4000000, -96.3f, 0, 0);
-    LeaveCriticalSection(pCS);
-    return 1;
+    LeaveCriticalSection(m_cs);
+    return result;
 }
