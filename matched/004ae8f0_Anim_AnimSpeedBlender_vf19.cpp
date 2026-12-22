@@ -1,4 +1,6 @@
-// STATUS: 85.3%
+// STATUS: MATCH
+// Moves the blend speed toward *target, weights the animation slots for that speed (cross-fade where two
+// slots overlap) and returns the index of the strongest slot.
 #include <math.h>
 
 namespace Anim {
@@ -33,9 +35,22 @@ struct AnimSpeedBlender {
     int vf19(float dt, float* output);
 };
 
-inline float Clamp(const float& v, float a, float b)
+// The limits may be given in either order.
+inline float ClampValue(float v, const float& a, const float& b)
 {
-    if (a <= b) {
+    if (b >= a) {
+        if (v < a) return a;
+        if (v > b) return b;
+    } else {
+        if (v < b) return b;
+        if (v > a) return a;
+    }
+    return v;
+}
+
+inline float Clamp(const float& v, const float& a, const float& b)
+{
+    if (b >= a) {
         if (v < a) return a;
         if (v > b) return b;
     } else {
@@ -52,12 +67,12 @@ int AnimSpeedBlender::vf19(float dt, float* output)
     int best = -1;
     if (!locked) {
         float value = *target;
-        value = Clamp(value, begin, end);
+        value = ClampValue(value, begin, end);
         if (dt < 0.0f) {
             speed = value;
         } else if (speed < value) {
             speed += rate * dt;
-            speed = value < speed ? value : speed;
+            speed = speed > value ? value : speed;
         } else if (speed > value) {
             speed -= rate * dt;
             speed = speed < value ? value : speed;
@@ -77,6 +92,9 @@ int AnimSpeedBlender::vf19(float dt, float* output)
     if (active >= 0) {
         Slot* slot = slots[active];
         speed = Clamp(speed, slot->begin, slot->end);
+        if (output)
+            *output = blended;
+        return best;
     } else {
         if (end >= begin) {
             for (int i = 0; i < count; ++i) {
@@ -94,16 +112,19 @@ int AnimSpeedBlender::vf19(float dt, float* output)
                     } else {
                         Slot* prev = slots[i - 1];
                         if (current >= prev->begin && current <= prev->end) {
-                            if (prev->end == slot->begin)
+                            float first = slot->begin;
+                            if (first == prev->end)
                                 slot->weight = 0.5f;
                             else
-                                slot->weight = (current - slot->begin) / (prev->end - slot->begin);
+                                slot->weight = (current - first) / (prev->end - first);
                             if (curve)
                                 slot->weight = curve->Evaluate(slot->weight);
                             float w = slot->weight;
                             slot->weight = w < 0.0f ? 0.0f : w > 1.0f ? 1.0f : w;
-                            for (int j = 0; j < i; ++j)
-                                slots[j]->weight *= 1.0f - slot->weight;
+                            for (int j = 0; j < i; ++j) {
+                                Slot* other = slots[j];
+                                other->weight *= 1.0f - slot->weight;
+                            }
                             if (!(fabsf(slot->weight) <= 0.0001f))
                                 blended = (1.0f - slot->weight) * blended + slot->speed * slot->weight;
                         }
@@ -126,14 +147,17 @@ int AnimSpeedBlender::vf19(float dt, float* output)
                     } else {
                         Slot* prev = slots[i - 1];
                         if (current <= prev->begin && current >= prev->end) {
-                            if (prev->end == slot->begin)
+                            float first = slot->begin;
+                            if (first == prev->end)
                                 slot->weight = 0.5f;
                             else
-                                slot->weight = (current - slot->begin) / (prev->end - slot->begin);
+                                slot->weight = (current - first) / (prev->end - first);
                             if (curve)
                                 slot->weight = curve->Evaluate(slot->weight);
-                            for (int j = 0; j < i; ++j)
-                                slots[j]->weight *= 1.0f - slot->weight;
+                            for (int j = 0; j < i; ++j) {
+                                Slot* other = slots[j];
+                                other->weight *= 1.0f - slot->weight;
+                            }
                             if (!(fabsf(slot->weight) <= 0.0001f))
                                 blended = (1.0f - slot->weight) * blended + slot->speed * slot->weight;
                         }

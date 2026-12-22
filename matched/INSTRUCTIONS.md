@@ -3312,3 +3312,11 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
   - `mov ecx,[p+4]; mov edx,[p]; push ecx; push edx` -> 8-byte struct by value (009bd7f0, 009bd8c0). Float constant stored, reloaded, pushed -> 4-byte struct by value. Byte local in a dead parameter's slot, result tested with `cmp byte [eax],0` -> hkBool by value (00a4c050).
   - Load delayed until after a constructor's stores -> read it through the new object, `local.m_parent->m_shapeKey` (00a92ea0). `lea end,[base+4*eax]` with an extra copy of base -> begin()/end() members (00a8b190).
   - OPEN: 009bd6f0 89.2% (ebx/edi), 00845dc0 98.7% (which two negated tails are merged), 007d5a60, 00866780.
+
+## LESSONS: NAME THE FIRST PRODUCT (Dec 22; 00521270 91.4 -> 100%, 00612c70 91.9 -> 100%, 004ae8f0 85.3 -> 100%)
+- Two products of a sum in the wrong order (`a*b + c*d`), and term order, accessors and symbol count do nothing -> name the product that must come first: `const double first = (double)p.x * m[0]; out = first + ...`. Solved the last blocks of 00521270 (99.0 -> 100) and 00612c70 (99.8 -> 100).
+- Struct fields kept in registers on the path without a call, reloaded after a call on the other -> ALL callees that take the struct have visible bodies; test noalias on all of them together (one alone did nothing). Such a body must use the struct assignment of the matched callee file (00612c70).
+- `push esi` in the prologue where ours pushes it later -> an earlier branch returns early with its own copy of the tail (004ae8f0, 87.3 -> 100%).
+- xmm0/xmm1 swapped through a range test and a division -> a named local for the field used in both. Inlined clamp with wrong registers -> choose by value or `const float&` separately per call site.
+- `mov [slot],0` before a search loop, `mov ecx,[slot]` after it -> `T* p = 0;` first, assigned only when found. An id reloaded in every step of a search loop -> `Find(Id id)` with a small id class by value and `operator==`, not volatile.
+- Genetic search stuck on one score -> keep at most 2 or 3 candidates per identical score, then widen the choices (accessors of the EARLIER product, one column on its own): e12.py to e24.py in matched/scratch/hard_trans3/.

@@ -1,4 +1,4 @@
-// STATUS: 91.4% split Test0/Test1 (was 91.2% template); remaining: cvtpd2ps before next m[] load at row ends
+// STATUS: MATCH
 #include <math.h>
 extern const float g_two;
 struct Vec3 { float x, y, z; };
@@ -31,6 +31,29 @@ struct Matrix {
         position.y = center.y;
         position.z = center.z;
     }
+    // World point into the space of the box.
+    __forceinline void ToLocalInclude(Vec3& out, const Vec3& p) const {
+        const Vec3& c = position;
+        const double firstX = (double)p.x * m[0];
+        out.x = firstX + p.y * m[1] + p.z * m[2]
+            - c.x * m[0] - c.y * m[1] - c.z * m[2];
+        const double firstY = (double)p.x * m[3];
+        out.y = firstY + p.y * m[4] + p.z * m[5]
+            - c.x * m[3] - c.y * m[4] - c.z * m[5];
+        const double firstZ = (double)p.x * m[6];
+        out.z = firstZ + p.y * m[7] + p.z * m[8]
+            - c.x * m[6] - c.y * m[7] - c.z * m[8];
+    }
+    // Same math; the second inlined copy has the direct form.
+    __forceinline void ToLocalExclude(Vec3& out, const Vec3& p) const {
+        const Vec3& c = position;
+        out.x = p.x * m[0] + p.y * m[1] + p.z * m[2]
+            - c.x * m[0] - c.y * m[1] - c.z * m[2];
+        out.y = p.x * m[3] + p.y * m[4] + p.z * m[5]
+            - c.x * m[3] - c.y * m[4] - c.z * m[5];
+        out.z = p.x * m[6] + p.y * m[7] + p.z * m[8]
+            - c.x * m[6] - c.y * m[7] - c.z * m[8];
+    }
 };
 struct OBB {
     Vec3 center;
@@ -44,22 +67,14 @@ struct BoxList {
     int capacity;
     OBB* boxes;
     int pad;
-    __forceinline bool Test0(const Vec3& p) const
+    __forceinline bool TestInclude(const Vec3& p) const
     {
         bool hit = false;
         for (int i = 0; i < count; ++i) {
             const OBB& box = boxes[i];
             __declspec(align(16)) Matrix mat(box.rotation, box.center);
-            const float& py = p.y;
-            const float& px = p.x;
-            const float& pz = p.z;
-            const float* m = mat.m;
-            const Vec3& c = mat.position;
             Vec3 local;
-            const double prodx = (double)px*m[0];
-            local.x = prodx + py*m[1] + pz*m[2] - c.x*m[0] - c.y*m[1] - c.z*m[2];
-            local.y = px*m[3] + py*m[4] + pz*m[5] - c.x*m[3] - c.y*m[4] - c.z*m[5];
-            local.z = px*m[6] + py*m[7] + pz*m[8] - c.x*m[6] - c.y*m[7] - c.z*m[8];
+            mat.ToLocalInclude(local, p);
             if (fabsf(local.x) <= box.halfSize.x && fabsf(local.y) <= box.halfSize.y && fabsf(local.z) <= box.halfSize.z) {
                 hit = true;
                 break;
@@ -67,21 +82,14 @@ struct BoxList {
         }
         return hit;
     }
-    __forceinline bool Test1(const Vec3& p) const
+    __forceinline bool TestExclude(const Vec3& p) const
     {
         bool hit = false;
         for (int i = 0; i < count; ++i) {
             const OBB& box = boxes[i];
             __declspec(align(16)) Matrix mat(box.rotation, box.center);
-            const float& py = p.y;
-            const float& px = p.x;
-            const float& pz = p.z;
-            float* m = (float*)mat.m;
-            const Vec3& c = mat.position;
             Vec3 local;
-            local.x = m[0]*px + m[1]*py + m[2]*pz - m[0]*c.x - m[1]*c.y - m[2]*c.z;
-            local.y = m[3]*px + m[4]*py + m[5]*pz - m[3]*c.x - m[4]*c.y - m[5]*c.z;
-            local.z = m[6]*px + m[7]*py + m[8]*pz - m[6]*c.x - m[7]*c.y - m[8]*c.z;
+            mat.ToLocalExclude(local, p);
             if (fabsf(local.x) <= box.halfSize.x && fabsf(local.y) <= box.halfSize.y && fabsf(local.z) <= box.halfSize.z) {
                 hit = true;
                 break;
@@ -100,7 +108,11 @@ struct Hull {
 // FUNCTION: 00521270
 bool Hull::ContainsPoint(const Vec3& p)
 {
-    bool r = false;
-    if (include.Test0(p)) { r = true; if (exclude.Test1(p)) r = false; }
-    return r;
+    // Inside at least one include box and in none of the exclude boxes.
+    bool inside = false;
+    if (include.TestInclude(p)) {
+        inside = true;
+        if (exclude.TestExclude(p)) inside = false;
+    }
+    return inside;
 }
