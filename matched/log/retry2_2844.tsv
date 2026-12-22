@@ -1,0 +1,1 @@
+006e26f0	100.0	300	3	default	improved from 99.0%: MATCH via toolkit (28) unused const float& dummy-count sweep (23 positions incl. inline helper bodies, counts 0..7, 40 random variants, first sink run); winner 1 before pos.y, 1 before inherited=ZeroVec, 7 before Transform, 7 before Velocity, 2 before float r
