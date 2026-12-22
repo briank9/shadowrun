@@ -26,6 +26,16 @@ CACHE = os.path.join(rc.SCRATCH, 'relink_cache')
 al = lambda x, a: (x + a - 1) & ~(a - 1)
 
 
+def match_files():
+    """files marked MATCH, plus those that score 100% in status.tsv without the usual STATUS line (each is re-scored anyway)"""
+    out = set(rc.all_match_files()); t = os.path.join(rc.ROOT, 'matched', 'status.tsv')
+    if os.path.exists(t):
+        with open(t, errors='replace') as f:
+            for c in (l.rstrip('\n').split('\t') for l in f):
+                if len(c) > 4 and c[4] == '100.0': out.add(os.path.join(rc.ROOT, *c[0].split('/')))
+    return sorted(p for p in out if os.path.exists(p))
+
+
 def compile_range(files, want, exe, jobs, per=30, budget=0):
     """-> {va: (bytes from our .obj, {offset: reloc type})}"""
     os.makedirs(CACHE, exist_ok=True)
@@ -238,7 +248,7 @@ def main():
         lo, hi = int(a.lo, 16), int(a.hi, 16); sk = open(a.skip[1:]).read().replace('\n', ',') if a.skip.startswith('@') else a.skip
         skip = {int(x, 16) for x in sk.split(',') if x.strip()}
         want = {v for v, _ in exe.starts if lo <= v < hi} - skip
-        files = [p for p in rc.all_match_files() if any(v in want for v, _ in parse(p)[0])]
+        files = [p for p in match_files() if any(v in want for v, _ in parse(p)[0])]
         code = compile_range(files, want, exe, 0 if a.cached else a.jobs, budget=a.budget_secs)
         print(f'{len(want)} functions in range, {len(code)} compiled at 100%', flush=True)
         if a.compile_only: return

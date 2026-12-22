@@ -1,4 +1,4 @@
-// STATUS: 99.3% - Quat product/normalize go through one inline 4-way helper; left: a few commutative operand orders and xmm roles in the first four quaternions
+// STATUS: 99.5% - own helper copy for the first four quaternions; left: a few commutative operand orders and xmm roles there
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <xmmintrin.h>
 #include <math.h>
@@ -73,7 +73,36 @@ struct __declspec(align(16)) Quat {
             x *= inv; y *= inv; z *= inv; w *= inv;
         }
     }
+    __forceinline Quat MulA(const Quat& q) const {
+        float rx = w * q.x + x * q.w + y * q.z - z * q.y;
+        float ry = w * q.y + y * q.w + z * q.x - x * q.z;
+        float rz = w * q.z + z * q.w + x * q.y - y * q.x;
+        float rw = w * q.w - x * q.x - y * q.y - z * q.z;
+        return Quat(rx, ry, rz, rw);
+    }
+    __forceinline void NormalizeA() {
+        float length = sqrtf(x*x + y*y + z*z + w*w);
+        float zero = g_zero;
+        float one = g_one;
+        if (AbsF(length - zero) <= g_eps) {
+            w = one; x = zero; z = zero; y = zero;
+        } else {
+            float inv = one / length;
+            x *= inv; y *= inv; z *= inv; w *= inv;
+        }
+    }
 };
+
+__forceinline void MultiplyFourA(const Quat& a0, const Quat& b0, Quat& o0, const Quat& a1, const Quat& b1, Quat& o1, const Quat& a2, const Quat& b2, Quat& o2, const Quat& a3, const Quat& b3, Quat& o3) {
+    Quat d0 = a0.MulA(b0);
+    Quat d1 = a1.MulA(b1);
+    Quat d2 = a2.MulA(b2);
+    Quat d3 = a3.MulA(b3);
+    { Quat& r = d0; r.NormalizeA(); o0 = r; }
+    { Quat r(d1); r.NormalizeA(); o1 = r; }
+    { Quat r(d2); r.NormalizeA(); o2 = r; }
+    { Quat r(d3); r.NormalizeA(); o3 = r; }
+}
 
 __forceinline void MultiplyFour(const Quat& a0, const Quat& b0, Quat& o0, const Quat& a1, const Quat& b1, Quat& o1, const Quat& a2, const Quat& b2, Quat& o2, const Quat& a3, const Quat& b3, Quat& o3) {
     Quat d0 = a0 * b0;
@@ -117,7 +146,7 @@ void Animator::Mat4_MultiplyTransforms(int index, Pose* out, const Pose* src)
         Quat a1(q[i+1]), b1(qs[i+1]);
         Quat a2(q[i+2]), b2(qs[i+2]);
         Quat a3(q[i+3]), b3(qs[i+3]);
-        MultiplyFour(b0, a0, q[i], b1, a1, q[i+1], b2, a2, q[i+2], b3, a3, q[i+3]);
+        MultiplyFourA(b0, a0, q[i], b1, a1, q[i+1], b2, a2, q[i+2], b3, a3, q[i+3]);
         Quat a4(q[i+4]), b4(qs[i+4]);
         Quat a5(q[i+5]), b5(qs[i+5]);
         Quat a6(q[i+6]), b6(qs[i+6]);

@@ -1,8 +1,7 @@
-// STATUS: 62.3% (insn 86.4%) layout matches; left: anim/a callee-saved regs swapped (edi<->ebp; flips when 6 'a ==' compares after the Classify call are removed, see matched/scratch/fable3_big2/notes.md), case 8/9 float operand order + 2 stack slots, Dispatch(0x53) tail position
+// STATUS: 68.8% all control flow matches; left: anim/a callee-saved regs swapped (edi<->ebp), lazy reload of p in case 9, x/y load order in the inlined normalizes, stack slots; see matched/scratch/hard_00969950/notes.md
 // NAME: sr::Biped::vf37
 // SIZE: 4432
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 #pragma intrinsic(fabs, sqrt, atan2)
 
@@ -12,6 +11,7 @@ struct Vec3 {
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+    __forceinline void Flip() { x = -x; z = -z; }
     float LengthSq() const; // 0x4a9020
 };
 
@@ -21,13 +21,11 @@ __forceinline Vec3 NormalizedOf(const Vec3& v) {
     float inv = (float)(1.0 / len);
     return Vec3((float)((double)v.x * inv), (float)((double)v.y * inv), (float)((double)inv * v.z));
 }
-__forceinline void SetNorm(Vec3& out, const Vec3& v) {
-    float l2 = (float)((double)v.x * v.x + (double)v.y * v.y + (double)v.z * v.z);
-    float len = (float)sqrt((double)l2);
-    float inv = (float)(1.0 / len);
-    out.x = (float)((double)inv * v.x);
-    out.y = (float)((double)v.y * inv);
-    out.z = (float)((double)v.z * inv);
+__forceinline void SetNorm(Vec3& out, Vec3 v) {
+    float inv = 1.0f / sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
+    out.x = v.x * inv;
+    out.y = v.y * inv;
+    out.z = v.z * inv;
 }
 __forceinline Vec3 operator-(const Vec3& v) { return Vec3(-v.x, -v.y, -v.z); }
 
@@ -59,6 +57,8 @@ struct P2 {
     char pad_0[0x8c]; Sub8c* f8c;
     char HasPending();   // 0x628410
     char IsSet();        // 0x6283f0
+    __forceinline void Zero() { f8c->f88 = 0.0f; f8c->f8c = 0.0f; }
+    __forceinline void Finish() { Sub8c* s = f8c; s->f11c = 1; s->f120 = 4; s->f124 = 1; }
 };
 struct HA0 { P2* Get(); };                              // 0x5bb620
 struct Anim {
@@ -69,6 +69,7 @@ struct Anim {
     void Update(int id); // 0x8c5350
     void Dispatch(int id, int ch); // 0x8c5a90
     char Busy();         // 0x8c5570
+    __forceinline bool Down() { int k = GetB(); if ((k >= 0x11 && k <= 0x16) || (k >= 0x2c && k <= 0x2d) || (unsigned)(k - 0x30) <= 1) return true; k = GetA(); return (k >= 0x11 && k <= 0x16) || (k >= 0x2c && k <= 0x2d) || (unsigned)(k - 0x30) <= 1; }
 };
 struct HRef { unsigned h; Anim* Get(); };                           // 0x7aba10
 struct Ovr { void SetState(int a, int b); };            // 0x8c3080
@@ -207,9 +208,7 @@ struct Biped : public BipedBase {
     char pad_614[0x2b0];
     char m_8c4; // 0x8c4
     char pad_8c5[0x3a7];
-    float m_c6c; // 0xc6c
-    char pad_c70[0x4];
-    float m_c74; // 0xc74
+    Vec3 m_c6c; // 0xc6c
     char pad_c78[0x48];
     float m_cc0; // 0xcc0
     char pad_cc4[0x4];
@@ -226,6 +225,7 @@ struct Biped : public BipedBase {
     char F7aabb0();
     char F7afa30();
     void PickTurn(Anim* anim);
+    void PlayMove(Anim* anim, bool run, const Vec3& h, float dot, const Vec3& dir, Obj734* o);
     int vf37(int a, int b);
 };
 
@@ -242,6 +242,39 @@ __forceinline void Biped::PickTurn(Anim* anim) {
 }
 
 __forceinline bool IsSteep(float p) { return (double)p >= 0.9599310755729675 || (double)p <= -0.9599310755729675; }
+__forceinline bool IsUpA(int a) { return a == 0x20 || a == 7 || a == 0xe || a == 0x29; }
+__forceinline bool IsDnA(int a) { return a == 0x1f || a == 6 || a == 0xd || a == 0x28; }
+__forceinline bool IsDown(int k) { return (k >= 0x11 && k <= 0x16) || (k >= 0x2c && k <= 0x2d) || (unsigned)(k - 0x30) <= 1; }
+__forceinline void Biped::PlayMove(Anim* anim, bool run, const Vec3& h, float dot, const Vec3& dir, Obj734* o) {
+    if (m_3a0 != 1) {
+        anim->Dispatch(m_3a0, 0x2e);
+        m_3a0 = 1;
+        return;
+    }
+    if (run) {
+        if (h.z >= 0.0f) anim->Dispatch(0x54, 0x2e);
+        else anim->Dispatch(0x53, 0x2e);
+        return;
+    }
+    if (dot >= 0.0f) {
+        if (dir.LengthSq() > g_eps) { SetNorm(m_dd4, dir); }
+        m_dd4.Flip();
+        if (m_2d4 == 0x13) anim->Dispatch(0x51, 0x2e);
+        else if (m_2d4 == 0xc) anim->Dispatch(0x55, 0x2e);
+        else if (m_2d4 == 0x11) anim->Dispatch(0x5b, 0x2e);
+        else if (m_2d0 == 1) anim->Dispatch(0x4f, 0x2e);
+        else if (m_2cc >= o->f734) anim->Dispatch(0x4d, 0x2e);
+        else anim->Dispatch(0x53, 0x2e);
+        return;
+    }
+    SetNorm(m_dd4, dir);
+        if (m_2d4 == 0x13) anim->Dispatch(0x52, 0x2e);
+        else if (m_2d4 == 0xc) anim->Dispatch(0x56, 0x2e);
+        else if (m_2d4 == 0x11) anim->Dispatch(0x5b, 0x2e);
+        else if (m_2d0 == 1) anim->Dispatch(0x50, 0x2e);
+        else if (m_2cc >= o->f734) anim->Dispatch(0x4e, 0x2e);
+        else anim->Dispatch(0x54, 0x2e);
+}
 // FUNCTION: 00969950
 int Biped::vf37(int state, int arg) {
     void* obj = Resolve(&g_HandleTable[m_1c.h & 0xffff], m_1c.h);
@@ -291,9 +324,8 @@ int Biped::vf37(int state, int arg) {
                     float diff = (float)((double)tgt - (double)yaw);
                     char kind;
                     if (Classify(&kind)) {
-                        if (!((diff < 0.0f && (a == 0x20 || a == 7 || a == 0xe || a == 0x29)) ||
-                              (diff > 0.0f && (a == 0x1f || a == 6 || a == 0xd || a == 0x28)) ||
-                              (double)(float)fabs((double)diff) <= (double)g_eps2))
+bool hold = true; if (diff < 0.0f && (a == 0x20 || a == 7 || a == 0xe || a == 0x29)) hold = false; else if (diff > 0.0f && (a == 0x1f || a == 6 || a == 0xd || a == 0x28)) hold = false; else if (fabsf(diff) <= g_eps2) hold = false;
+ if (hold)
                             break;
                     }
                     if (a == 0x20 || a == 0x1f) anim->Update(0x1c);
@@ -372,7 +404,7 @@ int Biped::vf37(int state, int arg) {
             Vec3 dir(vx, vy, vz);
             float dot;
             if (t.LengthSq() < g_eps) {
-                { float& q = dot; q = 0.0f; }
+                dot = 0.0f;
             } else {
                 Vec3 n = -NormalizedOf(m_2c0);
                 FwdHolder* fh = GetFwdHolder(m_60.Resolve());
@@ -393,43 +425,13 @@ int Biped::vf37(int state, int arg) {
                     m_608 = 0.0f;
                 }
                 if (m_cfc) {
-                    Vec3 h;
-                    { float& q = h.x; q = J_(m_c6c); }
-                    h.z = m_c74;
-                    h.y = 0.0f;
                     bool run = true;
+                    Vec3 h = m_c6c;
+                    h.y = 0.0f;
                     if (m_2d4 == 0x13 || m_2d4 == 0xc || m_2d4 == 0x11 || m_2d0 == 1 ||
                         (double)m_2cc >= (double)o->f734 || h.LengthSq() < 0.1)
                         run = false;
-                    if (m_3a0 != 1) {
-                        anim->Dispatch(m_3a0, 0x2e);
-                        m_3a0 = 1;
-                    } else {
-                        if (run) {
-                            if (h.z >= 0.0f) anim->Dispatch(0x54, 0x2e);
-                            else anim->Dispatch(0x53, 0x2e);
-                        } else if (dot >= 0.0f) {
-                            if (dir.LengthSq() > g_eps) {
-                                SetNorm(m_dd4, dir);
-                            }
-                            { float& q = m_dd4.x; q = -m_dd4.x; }
-                            { float& q = m_dd4.z; q = -m_dd4.z; }
-                            if (m_2d4 == 0x13) anim->Dispatch(0x51, 0x2e);
-                            else if (m_2d4 == 0xc) anim->Dispatch(0x55, 0x2e);
-                            else if (m_2d4 == 0x11) anim->Dispatch(0x5b, 0x2e);
-                            else if (m_2d0 == 1) anim->Dispatch(0x4f, 0x2e);
-                            else if ((double)m_2cc >= (double)o->f734) anim->Dispatch(0x4d, 0x2e);
-                            else anim->Dispatch(0x53, 0x2e);
-                        } else {
-                            SetNorm(m_dd4, dir);
-                            if (m_2d4 == 0x13) anim->Dispatch(0x52, 0x2e);
-                            else if (m_2d4 == 0xc) anim->Dispatch(0x56, 0x2e);
-                            else if (m_2d4 == 0x11) anim->Dispatch(0x5b, 0x2e);
-                            else if (m_2d0 == 1) anim->Dispatch(0x50, 0x2e);
-                            else if ((double)m_2cc >= (double)o->f734) anim->Dispatch(0x4e, 0x2e);
-                            else anim->Dispatch(0x54, 0x2e);
-                        }
-                    }
+PlayMove(anim, run, h, dot, dir, o);
                 } else {
                     m_610 = 0.2f;
                 }
@@ -471,8 +473,7 @@ int Biped::vf37(int state, int arg) {
             float dot;
             if (d.LengthSq() < g_eps) {
                 dot = 0.0f;
-                float x = 0.0f, y = -1.0f, z = 0.0f;
-                m_dd4 = NormalizedOf(Vec3(x, y, z));
+                SetNorm(m_dd4, Vec3(0.0f, -1.0f, 0.0f));
             } else {
                 SetNorm(m_dd4, d);
                 Vec3 n = -NormalizedOf(m_2c0);
@@ -481,8 +482,7 @@ int Biped::vf37(int state, int arg) {
             }
             Obj734* o = m_1c.ResolveE();
             if (dot >= 0.0f) {
-                { float& q = m_dd4.x; q = -m_dd4.x; }
-                { float& q = m_dd4.z; q = -m_dd4.z; }
+                m_dd4.Flip();
                 if (m_2d4 == 0x13) anim->Update(0x2c);
                 else if (m_2d4 == 0xc) anim->Update(0x30);
                 else if (m_2d0 == 1) anim->Update(0x15);

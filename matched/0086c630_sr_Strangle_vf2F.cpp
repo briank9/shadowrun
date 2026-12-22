@@ -1,8 +1,7 @@
-// STATUS: 24.0% structure recovered (aligned insns 0.90 regs+offsets masked, 0.83 regs kept); left: SSE2 scheduling of the ray-table block, y-first term order in two inlined transforms, frame order of 12-byte locals (offset packed with end/euler temp), positions/normals arrays swapped in the frame | notes: matched/scratch/fable3_big1/
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
+#include <math.h>
 #include <vector>
 #include <new>
 
@@ -82,6 +81,10 @@ struct Vec3 {
         x += a.x; y += a.y; z += a.z;
         return *this;
     }
+    __forceinline void SetCross(const Vec3& a, const Vec3& b) { x = a.y*b.z - a.z*b.y; y = a.z*b.x - a.x*b.z; z = a.x*b.y - a.y*b.x; }
+    __forceinline void SetScaled(const Vec3& v, float s) { x = v.x*s; y = v.y*s; z = v.z*s; }
+    const float& operator[](int i) const { return (&x)[i]; }
+    float& operator[](int i) { return (&x)[i]; }
     float LengthSquared() const { return x*x + y*y + z*z; }
     static const Vec3& Zero() {
         static Vec3 zero(g_zero, g_zero, g_zero);
@@ -92,47 +95,164 @@ struct Vec3 {
 struct __declspec(align(16)) Matrix {
     float m[4][3];
     void Identity() {
-        m[0][0] = g_one;  m[0][1] = g_zero; m[0][2] = g_zero;
-        m[1][0] = g_zero; m[1][1] = g_one;  m[1][2] = g_zero;
-        m[2][0] = g_zero; m[2][1] = g_zero; m[2][2] = g_one;
-        m[3][0] = g_zero; m[3][1] = g_zero; m[3][2] = g_zero;
-    }
-    void SetPosition(const Vec3& v) {
-        m[3][0] = v.x; m[3][1] = v.y; m[3][2] = v.z;
+        At(0,0) = g_one;
+        At(0,1) = g_zero;
+        At(0,2) = g_zero;
+        At(1,0) = g_zero;
+        At(1,1) = g_one;
+        At(1,2) = g_zero;
+        At(2,0) = g_zero;
+        At(2,1) = g_zero;
+        At(2,2) = g_one;
+        At(3,0) = g_zero;
+        At(3,1) = g_zero;
+        At(3,2) = g_zero;
     }
     void SetFromEulerAngles(const Vec3& rot);
     void BuildOrthonormalFrame(const Vec3& n, int y, int x, int z);
+    float Get(int i, int j) const { return m[i][j]; }
+    const float& At(int i, int j) const { return m[i][j]; }
+    float& At(int i, int j) { return m[i][j]; }
     __forceinline void Transform(const Vec3& v, Vec3& out) const {
-        out.x = v.x*m[0][0] + v.y*m[1][0] + v.z*m[2][0] + m[3][0];
-        out.y = v.x*m[0][1] + v.y*m[1][1] + v.z*m[2][1] + m[3][1];
-        out.z = v.x*m[0][2] + v.y*m[1][2] + v.z*m[2][2] + m[3][2];
+        out.x = v[0]*At(0,0) + v[1]*At(1,0) + v[2]*At(2,0) + At(3,0);
+        out.y = v[0]*At(0,1) + v[1]*At(1,1) + v[2]*At(2,1) + At(3,1);
+        out.z = v[0]*At(0,2) + v[1]*At(1,2) + v[2]*At(2,2) + At(3,2);
     }
     __forceinline Vec3 Transform(const Vec3& v) const {
         Vec3 out;
-        out.x = v.x*m[0][0] + v.y*m[1][0] + v.z*m[2][0] + m[3][0];
-        out.y = v.x*m[0][1] + v.y*m[1][1] + v.z*m[2][1] + m[3][1];
-        out.z = v.x*m[0][2] + v.y*m[1][2] + v.z*m[2][2] + m[3][2];
+        out.x = v[0]*Get(0,0) + v[1]*Get(1,0) + v[2]*Get(2,0) + Get(3,0);
+        out.y = v[0]*Get(0,1) + v[1]*Get(1,1) + v[2]*Get(2,1) + Get(3,1);
+        out.z = v[0]*Get(0,2) + v[1]*Get(1,2) + v[2]*Get(2,2) + Get(3,2);
         return out;
     }
     __forceinline void Multiply(const Matrix& a, const Matrix& b) {
-        m[0][0] = a.m[0][0] * b.m[0][0] + a.m[0][1] * b.m[1][0] + a.m[0][2] * b.m[2][0];
-        m[1][0] = a.m[1][0] * b.m[0][0] + a.m[1][1] * b.m[1][0] + a.m[1][2] * b.m[2][0];
-        m[2][0] = a.m[2][0] * b.m[0][0] + a.m[2][1] * b.m[1][0] + a.m[2][2] * b.m[2][0];
-        m[3][0] = a.m[3][0] * b.m[0][0] + a.m[3][1] * b.m[1][0] + a.m[3][2] * b.m[2][0] + b.m[3][0];
-        m[0][1] = a.m[0][0] * b.m[0][1] + a.m[0][1] * b.m[1][1] + a.m[0][2] * b.m[2][1];
-        m[1][1] = a.m[1][0] * b.m[0][1] + a.m[1][1] * b.m[1][1] + a.m[1][2] * b.m[2][1];
-        m[2][1] = a.m[2][0] * b.m[0][1] + a.m[2][1] * b.m[1][1] + a.m[2][2] * b.m[2][1];
-        m[3][1] = a.m[3][0] * b.m[0][1] + a.m[3][1] * b.m[1][1] + a.m[3][2] * b.m[2][1] + b.m[3][1];
-        m[0][2] = a.m[0][0] * b.m[0][2] + a.m[0][1] * b.m[1][2] + a.m[0][2] * b.m[2][2];
-        m[1][2] = a.m[1][0] * b.m[0][2] + a.m[1][1] * b.m[1][2] + a.m[1][2] * b.m[2][2];
-        m[2][2] = a.m[2][0] * b.m[0][2] + a.m[2][1] * b.m[1][2] + a.m[2][2] * b.m[2][2];
-        m[3][2] = a.m[3][0] * b.m[0][2] + a.m[3][1] * b.m[1][2] + a.m[3][2] * b.m[2][2] + b.m[3][2];
+        m[0][0] = a.Get(0,0) * b.At(0,0) + a.Get(0,1) * b.At(1,0) + a.Get(0,2) * b.At(2,0);
+        m[1][0] = a.Get(1,0) * b.At(0,0) + a.Get(1,1) * b.At(1,0) + a.Get(1,2) * b.At(2,0);
+        m[2][0] = a.Get(2,0) * b.At(0,0) + a.Get(2,1) * b.At(1,0) + a.Get(2,2) * b.At(2,0);
+        m[3][0] = a.Get(3,0) * b.At(0,0) + a.Get(3,1) * b.At(1,0) + a.Get(3,2) * b.At(2,0) + b.At(3,0);
+        m[0][1] = a.Get(0,0) * b.At(0,1) + a.Get(0,1) * b.At(1,1) + a.Get(0,2) * b.At(2,1);
+        m[1][1] = a.Get(1,0) * b.At(0,1) + a.Get(1,1) * b.At(1,1) + a.Get(1,2) * b.At(2,1);
+        m[2][1] = a.Get(2,0) * b.At(0,1) + a.Get(2,1) * b.At(1,1) + a.Get(2,2) * b.At(2,1);
+        m[3][1] = a.Get(3,0) * b.At(0,1) + a.Get(3,1) * b.At(1,1) + a.Get(3,2) * b.At(2,1) + b.At(3,1);
+        m[0][2] = a.Get(0,0) * b.At(0,2) + a.Get(0,1) * b.At(1,2) + a.Get(0,2) * b.At(2,2);
+        m[1][2] = a.Get(1,0) * b.At(0,2) + a.Get(1,1) * b.At(1,2) + a.Get(1,2) * b.At(2,2);
+        m[2][2] = a.Get(2,0) * b.At(0,2) + a.Get(2,1) * b.At(1,2) + a.Get(2,2) * b.At(2,2);
+        m[3][2] = a.Get(3,0) * b.At(0,2) + a.Get(3,1) * b.At(1,2) + a.Get(3,2) * b.At(2,2) + b.At(3,2);
     }
 };
 struct Angles {
     float x, y, z;
     void FromMatrix(const Matrix& frame);
 };
+inline float Abs(float f) { int bits = *(int*)&f & 0x7fffffff; return *(float*)&bits; }
+extern const float g_negOne, g_eps, g_halfPi, g_epsilon;
+// The next three bodies are visible in the original's headers: cl then knows that they keep no pointer to their
+// arguments, which decides the register and stack layout of vf2F.
+inline void Matrix::BuildOrthonormalFrame(const Vec3& v, int i, int j, int k) {
+    float zero = g_zero;
+    float lengthSq = v.LengthSquared();
+    if (Abs(lengthSq - zero) <= 1.0e-6f) return;
+    Vec3 first;
+    Vec3 second = ((Vec3*)m)[j];
+    Vec3 third;
+    Vec3 crossA; crossA.SetCross(second, v);
+    float a = crossA.LengthSquared();
+    if (k == -1) {
+        if (Abs(a - zero) <= 1.0e-6f) return;
+        k = 3 - i - j;
+        float s = g_one / (float)sqrt(a);
+        third.SetScaled(crossA, s);
+        if ((j + 1) % 3 == i) {
+            first.SetCross(third, second);
+        } else {
+            third.x = -third.x; third.y = -third.y; third.z = -third.z;
+            first.SetCross(second, third);
+        }
+    } else {
+        first = ((Vec3*)m)[i];
+        Vec3 crossB; crossB.SetCross(first, v);
+        float b = crossB.LengthSquared();
+        float one = g_one;
+        float negOne = g_negOne;
+        float inv = one / (float)sqrt(lengthSq);
+        first.SetScaled(v, inv);
+        if (a > b) {
+            if ((j + 1) % 3 == i) {
+                float s = one / (float)sqrt(a);
+                third.SetScaled(crossA, s);
+                second.SetCross(first, third);
+            } else {
+                float s = negOne / (float)sqrt(a);
+                third.SetScaled(crossA, s);
+                second.SetCross(third, first);
+            }
+        } else {
+            if ((j + 1) % 3 == i) {
+                float s = negOne / (float)sqrt(b);
+                third.SetScaled(crossB, s);
+                second.SetCross(first, third);
+            } else {
+                float s = one / (float)sqrt(b);
+                third.SetScaled(crossB, s);
+                second.SetCross(third, first);
+            }
+        }
+    }
+    ((Vec3*)m)[i] = first;
+    ((Vec3*)m)[j] = second;
+    ((Vec3*)m)[k] = third;
+}
+
+inline void Matrix::SetFromEulerAngles(const Vec3& a)
+{
+  float sx = sinf(a.x);
+  float cx = cosf(a.x);
+  float sy = sinf(a.y);
+  float cy = cosf(a.y);
+  float sz = sinf(a.z);
+  float cz = cosf(a.z);
+  m[2][0] = sy * cx;
+  m[0][1] = sz * cx;
+  m[0][0] = cz * cy + sz * (sy * sx);
+  m[1][1] = cx * cz;
+  m[1][0] = cz * (sy * sx) - sz * cy;
+  m[2][1] = -sx;
+  m[0][2] = sz * (cy * sx) - cz * sy;
+  m[1][2] = sz * sy + cz * (cy * sx);
+  m[2][2] = cy * cx;
+}
+
+inline bool Near(float a, float b)
+{
+    float delta = a - b;
+    unsigned bits = *(unsigned*)&delta & 0x7fffffff;
+    return *(float*)&bits <= g_epsilon;
+}
+
+inline void Vec3::ToYawPitch(const Vec3& v)
+{
+    float zero = g_zero;
+    float horizontalSq = v.x * v.x + v.z * v.z;
+    z = sqrtf(v.y * v.y + horizontalSq);
+    if (Near(z, zero)) {
+        y = zero;
+        x = zero;
+        return;
+    }
+    float horizontal = sqrtf(horizontalSq);
+    if (Near(horizontal, zero)) {
+        y = zero;
+        x = v.y > zero ? -g_halfPi : g_halfPi;
+        return;
+    }
+    y = zero;
+    x = zero;
+    if (!Near(v.x, zero) || !Near(v.z, zero))
+        y = atan2f(v.x, v.z);
+    if (!Near(v.y, zero) || !Near(horizontal, zero))
+        x = -atan2f(v.y, horizontal);
+}
+
 struct Obj {
     char pad0[0x10];
     unsigned short id;
@@ -231,8 +351,8 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
     look.ToYawPitch(direction);
     Matrix world;
     world.Identity();
-    Vec3 origin;
-    world.m[3][0] = origin.x = position.x; world.m[3][1] = origin.y = position.y; world.m[3][2] = origin.z = position.z;
+    float ox, oy, oz;
+    world.m[3][0] = ox = position.x; world.m[3][1] = oy = position.y; world.m[3][2] = oz = position.z;
     float ny = normal.y;
     float roll = 0.0f;
     if (ny < 0.7f)
@@ -240,7 +360,7 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
     world.SetFromEulerAngles(Vec3(look.x, look.y, roll));
 
     Vec3 positions[12], normals[12];
-    positions[0] = origin;
+    positions[0] = Vec3(ox, oy, oz);
     normals[0].x = normal.x;
     normals[0].y = ny;
     normals[0].z = normal.z;
@@ -254,14 +374,18 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
     starts[1] = Vec3(0, 0, nearZ);
     ends[1] = Vec3(r * .7f, r * .7f, nearZ + step);
     chain[1] = true;
-    starts[2] = ends[1];
-    ends[2] = Vec3(ends[1].x, ends[1].y - r, ends[1].z + step);
+    starts[2] = Vec3(r * .7f, r * .7f, nearZ + step);
+    ends[2] = starts[2];
+    ends[2].y -= r;
+    ends[2].z += step;
     chain[2] = false;
     starts[3] = Vec3(0, 0, nearZ);
     ends[3] = Vec3(-r * .7f, r * .7f, nearZ + step);
     chain[3] = true;
-    starts[4] = ends[3];
-    ends[4] = Vec3(ends[3].x, ends[3].y - r, ends[3].z + step);
+    starts[4] = Vec3(-r * .7f, r * .7f, nearZ + step);
+    ends[4] = starts[4];
+    ends[4].y -= r;
+    ends[4].z += step;
     chain[4] = false;
     starts[5] = Vec3(0, 0, farZ);
     ends[5] = Vec3(0, r, farZ + step);
@@ -272,14 +396,18 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
     starts[7] = Vec3(0, 0, farZ);
     ends[7] = Vec3(r * .8f, r * .5f, farZ + step);
     chain[7] = true;
-    starts[8] = ends[7];
-    ends[8] = Vec3(ends[7].x, ends[7].y - r, ends[7].z + step);
+    starts[8] = Vec3(r * .8f, r * .5f, farZ + step);
+    ends[8] = starts[8];
+    ends[8].y -= r;
+    ends[8].z += step;
     chain[8] = false;
     starts[9] = Vec3(0, 0, farZ);
     ends[9] = Vec3(-r * .8f, r * .5f, farZ + step);
     chain[9] = true;
-    starts[10] = ends[9];
-    ends[10] = Vec3(ends[9].x, ends[9].y - r, ends[9].z + step);
+    starts[10] = Vec3(-r * .8f, r * .5f, farZ + step);
+    ends[10] = starts[10];
+    ends[10].y -= r;
+    ends[10].z += step;
     chain[10] = false;
 
     // A chained ray starts at the previous world-space hit.
@@ -296,8 +424,8 @@ void Strangle::vf2F(const Vec3& position, const Vec3& normal)
         bool blocked;
         if (Raycast(start, end, 2, player, hit, hitNormal, blocked) && !blocked) {
             if ((start - hit).LengthSquared() > .0625f) {
-                normals[count] = hitNormal;
                 positions[count] = hit;
+                normals[count] = hitNormal;
                 ++count;
             }
             if (chain[i]) {

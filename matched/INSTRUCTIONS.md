@@ -2708,9 +2708,9 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
 - `mulsd` roles that flip at scattered sites with exact size can depend on the NUMBER of named locals in the function and its inlined helpers (0056ba30, repeats every 8). Use this to look for a natural helper with another local count; do not add dummy locals.
 
 ## OPEN LEADS: BIG FUNCTIONS BACK IN THE QUEUE (Dec 21) - read before taking one of these
-- 004c4340 (99.3%): only the first group of four quaternions differs (mulsd operands, xmm roles, two `[edi+eax]` SIBs). Term order, `J_` on single terms, index/pointer forms and `__restrict` on the quaternion pointers are ruled out.
+- 004c4340 (99.5%): only the first group of four quaternions differs (mulsd operands, xmm roles, two `[edi+eax]` SIBs). Term order, `J_` on single terms, index/pointer forms and `__restrict` on the quaternion pointers are ruled out.
 - 004c1a00 (97.6%): same quaternion problem; untested: the inline `MultiplyFour` helper and copy-then-Normalize form from 004c4340.
-- 004c7090 (98.0%): V loop `factor*x` role in 3 of 4 elements, `interval*f` load order, one SIB. Try a different multiply form per V element, then knobs.py. Flags and `__restrict` on array bases are ruled out.
+- 004c7090 (98.0%): V loop `factor*x` role in 3 of 4 elements, `interval*f` load order, one SIB. About 1,700 variants (per-element helper copies, multiply and blend forms, factor forms, knobs) gave nothing; needs a matched function with the same lerp-then-scale block.
 - 0056ba30 (96.5%): operand roles in the .x components. Dummy locals reach 98.1% but are NOT accepted; look for natural helpers with a different number of named locals.
 - 00503620 (96.1%): one position/plane load swap in the inner Distance call plus swapped stack slots. By-value wrappers (the 00502230 fix), declaration scopes and nine Distance spellings did not help.
 - 006d4940 (98.7%): in Build row 3 the original loads 1.0f before r(3,0); plus one operand role in row [3][2]. The same spot blocks 006cfed0 (95.4%), 006d2cc0 and 006cdf00; no matched function contains this pattern, so solving it here helps all of them.
@@ -2737,3 +2737,16 @@ Structure:
 - `6*n` in 16-bit math: keep it unnamed; a named int makes cl use the 32-bit copy (007048e0).
 Searching:
 - Some fixes only work together: rank by instructions, not bytes (a 2-byte shift hides a win), and sink PAIRS of single changes that each score 90%+ (009837b0, 00867850).
+
+## LESSONS: VISIBLE CALLEE BODIES (Dec 21; 0086c630 24.0 -> 100%, 00969950 62.3 -> 68.8%)
+Check this first on any big function whose instructions align but whose loads, spills or slots differ:
+- The original often reloads less, or keeps values across a call, because the callee's BODY was visible in a header (called, not inlined). Sign: `cvtss2sd xmm,[esp+N]` where ours has `movss; cvtps2pd`, on a local that was passed to a helper earlier. Quick test: `__declspec(noalias)` on the callee's declaration; if the score moves, put the callee's real body in the file as `inline` (0086c630: three helpers, 24 -> 44%). Copy bodies from MATCH files.
+- A 12-byte local shares a slot in ours but has its own in the original -> index it with `v[i]` (`(&x)[i]`), which keeps it address-taken.
+- Unused spill dwords low in the frame -> three separate floats, not a Vec3 (62 -> 99%).
+- `movaps` copies of a computed float before its first store -> the source repeats the expression instead of reading the array element back.
+- Swapped products in an inlined 3x4 transform, term order does nothing -> vary the accessor per helper (`m[i][j]`, by-value `Get(i,j)`, const-ref `At(i,j)`, row operator) and search all helpers together.
+- An identical `push K; call` tail kept at the FIRST copy -> put the if/else chain in a `__forceinline` helper with early returns; goto, break and else-if do not do it (00969950).
+- `subss; subss; movss; movss` on two members -> a member helper on the sub-object (`m_v.Flip()`), not two statements (00969950).
+- x and y in swapped xmm registers in an inlined normalize -> take the Vec3 by value, also in the inner `Length(Vec3 v)` (00969950).
+- Same inline helper called twice, second site exact, first not -> own copy for the first site, then vary one element at a time (004c4340).
+- Before tuning a repeated block, compare the copies in the ORIGINAL with each other; they may differ (004c7090: element 0 vs 1-3).
