@@ -1,0 +1,1 @@
+00c07aa0	99.0	3600	60	/O2 /Gy	improved from 96.5%: stock Havok rewrite with getRelVel/applyImpulse1/2 forceinline helpers + hill-climbed self-assign/Pad/pointer-join knobs; left 2 x87 fadd operand orders in high-block angularVel add

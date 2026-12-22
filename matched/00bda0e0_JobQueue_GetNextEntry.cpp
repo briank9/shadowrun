@@ -1,4 +1,4 @@
-// STATUS: 98.6% stack slots for timer stamps, saved this and queue selection differ
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
@@ -22,12 +22,12 @@ struct MonitorStream {
     char* end;
     static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-__forceinline void TimerMark(const char* n) {
+__forceinline void TimerMark(const char* n, unsigned& lo) {
     MonitorStream& s = MonitorStream::getInstance();
     TimerCommand* h = (TimerCommand*)s.cur;
     if (h < (TimerCommand*)s.end) {
         h->name = n;
-        h->setTime();
+        _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&lo;
         s.cur = (char*)(h + 1);
     }
 }
@@ -105,7 +105,7 @@ struct hkJobQueue {
         LeaveCriticalSection(m_lock);
     }
     __forceinline int findNextJob(int type, JobQueueEntry& out, DynamicData* data) {
-        __declspec(align(8)) const unsigned char* sel = m_queueSelect[type];
+        const unsigned char* sel = m_queueSelect[type];
         const unsigned char& n = sel[0];
         for (int i = 0; i < n; i++) {
             hkQueue<JobQueueEntry>& q = data->m_jobQueue[sel[i + 1]];
@@ -126,11 +126,14 @@ struct hkJobQueue {
 
 // FUNCTION: 00bda0e0
 int hkJobQueue::getNextEntry(int queue, int priority, int type, JobQueueEntry& job, int wait) {
-    TimerMark("TtGetNextJob");
+    union { unsigned lo; DynamicData* data; } u;
+    unsigned le;
+    unsigned lw;
+    TimerMark("TtGetNextJob", u.lo);
     bool first = true;
     for (;;) {
         lock();
-        DynamicData* data = m_data;
+        u.data = m_data; DynamicData* data = u.data;
         if (first) {
             if (priority == 0) data->m_jobQueue[queue].enqueueInFront(job);
             else data->m_jobQueue[queue].enqueue(job);
@@ -144,13 +147,13 @@ int hkJobQueue::getNextEntry(int queue, int priority, int type, JobQueueEntry& j
                 m_semaphore.release(1);
             }
             unlock();
-            TimerMark("Et");
+            TimerMark("Et", le);
             return 0;
         }
         if (!data->m_numJobsTaken && !data->numQueued()) {
             releaseAll(data);
             unlock();
-            TimerMark("Et");
+            TimerMark("Et", le);
             return 3;
         }
         if (wait == 1) {
@@ -159,8 +162,8 @@ int hkJobQueue::getNextEntry(int queue, int priority, int type, JobQueueEntry& j
         }
         ++data->m_numWaiting;
         unlock();
-        TimerMark("TtWaitForSignal");
+        TimerMark("TtWaitForSignal", lw);
         m_semaphore.acquire();
-        TimerMark("Et");
+        TimerMark("Et", le);
     }
 }

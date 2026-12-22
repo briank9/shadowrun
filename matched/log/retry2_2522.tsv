@@ -1,0 +1,1 @@
+00757bb0	100.0	1500	10	default	improved from 99.9%: MATCH - removed strict_gs_check (it sorts $T below address-taken locals); cookie from dead if(0) char buf, begin/end as two 4-byte iterator structs, function-scope index
