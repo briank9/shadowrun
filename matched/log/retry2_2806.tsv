@@ -1,0 +1,1 @@
+00919c50	99.6	3000	30	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.3%: union {int key; Icon* icon;} fixes key/icon/player slots, dead { Col d; } block fixes textPos load order; only text slot left (orig shares it with key/icon; EH object never reuses an earlier non-EH slot here, ~500 scope/dead-block/struct variants)

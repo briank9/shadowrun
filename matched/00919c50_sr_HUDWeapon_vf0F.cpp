@@ -1,5 +1,5 @@
-// STATUS: 99.3% Only stack slots differ: original shares one slot for key/icon/text, spills player/item above it and
-// leaves 8 unused bytes at esp+0x14 (text in its own {} block shares but shrinks the frame by 8).
+// STATUS: 99.6% Only one stack slot differs: original shares one slot for key/icon/text (text is at esp+0x18 in ours, alone); every other slot and instruction matches.
+// union u (key/icon) fixed player/icon/key slots; dead { Col d; } block before 'Vec2 off' fixes the textPos load order.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 __forceinline float Pad(float a) { float q = a; return q; }
 #define _SECURE_SCL 0
@@ -132,11 +132,13 @@ void HUDWeapon::vf0F()
     pos.y = framePos.y + origin.y;
     for (unsigned i = 0; i < frame.size(); ++i)
         frame[i]->Draw(pos, factor, game, 1, 1, g_negOne);
-    int key = item->Type();
+    union { int key; Icon* icon; } u;
+    u.key = item->Type();
     Map::Lookup it;
-    const Map::Lookup& iconIt = icons.Find(it, key);
+    const Map::Lookup& iconIt = icons.Find(it, u.key);
     if (iconIt.IsEnd()) return;
-    Icon* icon = (Icon*)iconIt.node->value;
+    u.icon = (Icon*)iconIt.node->value;
+#define icon u.icon
     const Map::Lookup& groupIt = groups.Find(it, icon->group);
     if (groupIt.IsEnd()) return;
     Group* group = (Group*)groupIt.node->value;
@@ -149,6 +151,7 @@ void HUDWeapon::vf0F()
         group->sprites[j]->Draw(pos, factor, game, 1, 1, g_negOne);
     for (unsigned k = 0; k < icon->sprites.size(); ++k)
         icon->sprites[k]->Draw(pos, factor, game, 1, 1, g_negOne);
+#undef icon
     if (!item->ShowCount()) return;
     WString text;
     Col color = game->GetColor(colorIndex);
@@ -156,6 +159,7 @@ void HUDWeapon::vf0F()
     {
         Vec2 size;
         game->Measure(0, text, size, 1.0f);
+    { Col d; (void)d; }
         Vec2 off = factor * textPos;
         pos.x += off.x;
         pos.y += off.y;

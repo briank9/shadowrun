@@ -1,5 +1,5 @@
 // FUNCTION: 0x00be3070
-// STATUS: 98.2% improved from 97.3%: natural RotateDir copies + t.y = t.y after body A setCross, mul4 forms; left: loop-setup mov ecx vs count store order
+// STATUS: 99.2% improved from 98.2%: no explicit down-counter, loop test (unsigned)i < (unsigned)n with const n; left: lea eax (jac IV) before mov ecx (rows IV) in loop setup
 // FLAGS: /O2 /Gy
 // Build one linear and two angular Jacobian vectors for each coordinate axis.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
@@ -80,8 +80,8 @@ void Constraint_ComputeFrames(const QueryIn* in, const hkTransform& frameA, cons
     const Accum* A = in->bodyA;
     const Accum* B = in->bodyB;
     Jac* jac = out.jac;
+    const int n = 3;
     int i = 0;
-    int n = 3;
     do {
         const hkVector4& dof = g_identityRows[i];
         // The query pointer is reloaded for every row.
@@ -130,6 +130,6 @@ t.y = t.y;
         *(char*)&jac->lin = 5;
         jac++;
         ++i;
-    } while (--n);
+    } while ((unsigned)i < (unsigned)n);
     out.jac = jac;
 }

@@ -1,0 +1,1 @@
+0055ecc0	100.0	151	5	/O2 /Gy /EHsc /arch:SSE2	improved from 65.9%: pad was wrongly 0x6c (constfix, faked 99.4%); loop body names Entry* e = &entries[i] -> MATCH

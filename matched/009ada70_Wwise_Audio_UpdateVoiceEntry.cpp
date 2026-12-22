@@ -1,4 +1,4 @@
-// STATUS: 98.5% single pop ebx/mov word ptr [esi+6], bp swap (478/478B exact size)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -29,7 +29,7 @@ struct SubAC {
     virtual void v04() = 0;
     virtual void v08() = 0;
     virtual short v0c_GetCount() = 0;
-    virtual u32 v10_GetItem(short a, short b) = 0;
+    virtual u32 v10_GetItem(short a) = 0;
 };
 
 struct Map {
@@ -53,7 +53,7 @@ struct Ctx {
 
 struct SessionMgr {
     bool ContainsLocked(int id);
-    void UpdateMemberStatus(int id, u32 key, Ctx* ctx, u32 val);
+    void UpdateMemberStatus(int id, u32 key, Ctx* ctx, u32 val, short idx);
 };
 
 extern SessionMgr* g_sessionMgr;
@@ -72,6 +72,10 @@ struct Voice {
 
     void Audio_UpdateVoiceEntry(int idx, u32 key, int sessionId);
 };
+
+template<class T> inline T Tn(T x) { return x ? x : x; }
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 
 // FUNCTION: 009ada70
 void Voice::Audio_UpdateVoiceEntry(int idx, u32 key, int sessionId)
@@ -130,8 +134,7 @@ void Voice::Audio_UpdateVoiceEntry(int idx, u32 key, int sessionId)
                 ne->m_4 = 1;
                 ne->m_6 = (short)idx;
                 ctx.m_04 = ne;
-                u32 v = m_ac->v10_GetItem((short)idx, (short)idx);
-                g_sessionMgr->UpdateMemberStatus(sessionId, key, &ctx, v);
+                g_sessionMgr->UpdateMemberStatus(sessionId, key, &ctx, m_ac->v10_GetItem((short)idx), (short)idx);
                 ctx.m_04 = 0;
             }
             return;
@@ -145,6 +148,6 @@ void Voice::Audio_UpdateVoiceEntry(int idx, u32 key, int sessionId)
         e = m_d0;
     }
 
-    e->m_6 = (short)idx - 1;
+    Tn(e)->m_6 = (short)idx - 1;
     e->m_4 = 1;
 }

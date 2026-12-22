@@ -1,93 +1,86 @@
-// STATUS: 7.9% partial structure and instruction scheduling diff
-// FUNCTION: 00a5f720
-// FLAGS: /O2 /Gy /EHs-c-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// hkMultiRayShape::hkMultiRayShape(const Ray* rays, int nRays, hkReal rayPenetrationDistance) (Havok stock form)
 #include <math.h>
 
-extern void* vftable_hkMultiRayShape;
-
-struct __declspec(align(16)) A5F7_Vec4 {
-    float x, y, z, w;
+typedef float hkReal;
+namespace hkMath {
+    inline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
+    inline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
+}
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    hkReal& operator()(int i) { return (&x)[i]; }
+    void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
+    void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
+    void mul4(hkReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
+    hkReal length3() const { return hkMath::sqrt((x * x) + (y * y) + (z * z)); }
+    hkReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+    void normalize3() { this->mul4(this->lengthInverse3()); }
 };
 
-struct A5F7_Ray {
-    A5F7_Vec4 m_from;
-    A5F7_Vec4 m_to;
-};
+struct hkArrayUtil { static void __cdecl _reserve(void* array, int reqElem, int sizeElem); };
 
-struct A5F7_Array {
-    A5F7_Ray* m_data;
+template <class T> struct hkArray {
+    T* m_data;
     int m_size;
     int m_capacityAndFlags;
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+    void reserve(int n) {
+        const int capacity = getCapacity();
+        if (capacity < n) {
+            int cap2 = 2 * capacity;
+            int newSize = (n < cap2) ? cap2 : n;
+            hkArrayUtil::_reserve(this, newSize, sizeof(T));
+        }
+    }
+    void setSize(int n) { reserve(n); m_size = n; }
+    T* expandBy(int n) { int oldsize = m_size; setSize(oldsize + n); return m_data + oldsize; }
 };
 
-extern "C" void __cdecl Buffer_ReallocWithCopy(A5F7_Array* arr, int newCap, int elemSize);
 
-struct hkMultiRayShape {
-    void* vft;
+struct hkReferencedObject {
+    virtual ~hkReferencedObject();
     unsigned short m_memSizeAndFlags;
     short m_referenceCount;
+    hkReferencedObject() : m_referenceCount(1) {}
+};
+struct hkShape : hkReferencedObject {
     int m_userData;
     int m_type;
-    A5F7_Array m_rays;
-    float m_rayPenetrationDistance;
-
-    hkMultiRayShape(const A5F7_Ray* rays, int numRays, float rayPenetrationDistance);
+    hkShape(int type) : m_userData(0), m_type(type) {}
 };
 
-hkMultiRayShape::hkMultiRayShape(const A5F7_Ray* rays, int numRays, float rayPenetrationDistance) {
-    m_userData = 0;
-    m_referenceCount = 1;
-    m_type = 0x14;
-    vft = &vftable_hkMultiRayShape;
-    m_rays.m_data = 0;
-    m_rays.m_size = 0;
-    m_rays.m_capacityAndFlags = 0x80000000;
+struct hkMultiRayShape : hkShape {
+    struct Ray {
+        hkVector4 m_start;
+        hkVector4 m_end;
+    };
+    hkArray<Ray> m_rays;
+    hkReal m_rayPenetrationDistance;
+
+    hkMultiRayShape(const Ray* Rays, int nRays, hkReal rayPenetrationDistance);
+    virtual ~hkMultiRayShape();
+};
+
+// FUNCTION: 00a5f720
+hkMultiRayShape::hkMultiRayShape(const Ray* Rays, int nRays, hkReal rayPenetrationDistance)
+    : hkShape(0x14)
+{
     m_rayPenetrationDistance = rayPenetrationDistance;
+    Ray* ray = m_rays.expandBy(nRays);
 
-    int oldSize = m_rays.m_size;
-    int cap = m_rays.m_capacityAndFlags & 0x3fffffff;
-    int need = oldSize + numRays;
-    if (cap < need) {
-        int newCap = cap * 2;
-        if (need >= newCap) newCap = need;
-        Buffer_ReallocWithCopy(&m_rays, newCap, 0x20);
-    }
-    A5F7_Ray* dst = m_rays.m_data + oldSize;
-    m_rays.m_size = oldSize + numRays;
-
-    for (int i = numRays - 1; i >= 0; --i) {
-        dst->m_from.x = rays->m_from.x;
-        dst->m_from.y = rays->m_from.y;
-        dst->m_from.z = rays->m_from.z;
-        dst->m_from.w = rays->m_from.w;
-        dst->m_to.x = rays->m_to.x;
-        dst->m_to.y = rays->m_to.y;
-        dst->m_to.z = rays->m_to.z;
-        dst->m_to.w = rays->m_to.w;
-
-        A5F7_Vec4 d;
-        d.x = dst->m_to.x - dst->m_from.x;
-        d.y = dst->m_to.y - dst->m_from.y;
-        d.z = dst->m_to.z - dst->m_from.z;
-        d.w = dst->m_to.w - dst->m_from.w;
-        float lenSq = d.y * d.y + d.x * d.x + d.z * d.z;
-        dst->m_from.w = sqrtf(lenSq);
-        float inv = (lenSq != 0.0f) ? (1.0f / sqrtf(lenSq)) : 0.0f;
-        d.x *= inv;
-        d.y *= inv;
-        d.z *= inv;
-        d.w *= inv;
-        float p = m_rayPenetrationDistance;
-        d.x *= p;
-        d.y *= p;
-        d.z *= p;
-        d.w *= p;
-        dst->m_to.x += d.x;
-        dst->m_to.y += d.y;
-        dst->m_to.z += d.z;
-        dst->m_to.w += d.w;
-
-        dst++;
-        rays++;
+    for (int i = nRays - 1; i >= 0; i--) {
+        *ray = *Rays;
+        hkVector4 diff; diff.setSub4(ray->m_end, ray->m_start);
+        ray->m_start(3) = diff.length3();
+        diff.normalize3();
+        diff.mul4(m_rayPenetrationDistance);
+        ray->m_end.x = ray->m_end.x; // no-code self-assign fixes the add4 w operand order
+        ray->m_end.add4(diff);
+        ray++;
+        Rays++;
     }
 }

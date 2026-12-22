@@ -1,0 +1,2 @@
+00ae2e20	100.0	300	3	/O2 /Gy	improved from 96.5%: stock Havok form (hkRotation getColumn refs + hkQuaternion(axis,angle) ctor + 5.1 setRotatedDir)
+009be600	30.3	1500	12	/O2 /Gy	improved from 26.4%: AkSmartPtr Assign(0) reproduces the double-null release tail; pop loop as for(;;){if(!RemoveLast())break;...} - 1310 copy mov eax,ecx/cmp eax,ebx in the size decrement still missing after ~300 loop shapes

@@ -1,0 +1,1 @@
+006707e0	100.0	600	12	default	improved from 99.4%: MATCH; per-branch ReadBits/WriteBits calls with J_ on the WriteBits address (pushes hoisted in two stages, push n first), J_(g_fragLog), named Stream* t for the mode test after the bits call
