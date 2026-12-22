@@ -1,5 +1,6 @@
-// STATUS: 93.1%
+// STATUS: MATCH
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__forceinline float Pad(float a) { float q = a; return q; }
 struct Vec3 { float x, y, z;
     Vec3() {}
     Vec3(const Vec3& b) { x = b.x; y = b.y; z = b.z; }
@@ -29,7 +30,7 @@ __forceinline Matrix4x3::Matrix4x3(const Quat& q) {
     m[0].x = xx + ww - yy - zz;
     m[1].x = (xy - wz) * two;
     m[2].x = (wy + zx) * two;
-    m[0].y = J_((wz + xy) * two);
+    m[0].y = (wz + xy) * two;
     m[1].y = ww - xx + yy - zz;
     m[2].y = (yz - wx) * two;
     m[0].z = (zx - wy) * two;
@@ -48,34 +49,46 @@ struct Plane {
     Vec3 n;
     float d;
     float Distance(const Box& b) const;
+    Plane Transformed(const Matrix4x3& m) const;
 };
 
+__forceinline Plane Plane::Transformed(const Matrix4x3& m) const {
+    Plane o;
+    o.n.x = n.x * m.m[0].x + n.y * m.m[1].x + n.z * m.m[2].x;
+    o.n.y = n.x * m.m[0].y + n.y * m.m[1].y + n.z * m.m[2].y;
+    o.n.z = n.x * m.m[0].z + n.y * m.m[1].z + n.z * m.m[2].z;
+    o.d = d - m.m[3].x * o.n.x - m.m[3].y * o.n.y - m.m[3].z * o.n.z;
+    return o;
+}
 // FUNCTION: 004f95b0
 float Plane::Distance(const Box& b) const {
     Matrix4x3 rot(b.orientation);
     Matrix4x3 inv;
-    inv.m[0].x = rot.m[0].x; inv.m[0].y = rot.m[1].x; inv.m[0].z = rot.m[2].x;
-    inv.m[1].x = rot.m[0].y; inv.m[1].y = rot.m[1].y; inv.m[1].z = rot.m[2].y;
-    inv.m[2].x = rot.m[0].z; inv.m[2].y = rot.m[1].z; inv.m[2].z = rot.m[2].z;
+    inv.m[2].x = rot.m[0].z;
+    inv.m[2].z = rot.m[2].z;
+    inv.m[1].x = rot.m[0].y;
+    inv.m[0].z = rot.m[2].x;
+    inv.m[0].y = rot.m[1].x;
+    inv.m[1].z = rot.m[2].y;
+    inv.m[2].y = rot.m[1].z;
+    inv.m[1].y = rot.m[1].y;
+    inv.m[0].x = rot.m[0].x;
     Vec3 p(b.center);
     float cx = -p.x;
-    inv.m[3].x = cx * inv.m[0].x - p.y * inv.m[1].x - p.z * inv.m[2].x;
-    inv.m[3].y = cx * inv.m[0].y - p.y * inv.m[1].y - p.z * inv.m[2].y;
-    inv.m[3].z = cx * inv.m[0].z - p.y * inv.m[1].z - p.z * inv.m[2].z;
-    Vec3 l;
-    l.x = n.x * inv.m[0].x + n.y * inv.m[1].x + n.z * inv.m[2].x;
-    l.y = n.x * inv.m[0].y + n.y * inv.m[1].y + n.z * inv.m[2].y;
-    l.z = n.x * inv.m[0].z + n.y * inv.m[1].z + n.z * inv.m[2].z;
-    float ld = d - inv.m[3].x * l.x - inv.m[3].y * l.y - inv.m[3].z * l.z;
+    { float& q = inv.m[3].x; q = cx * inv.m[0].x - p.y * inv.m[1].x - p.z * inv.m[2].x; }
+    { float& q = inv.m[3].y; q = cx * inv.m[0].y - p.y * inv.m[1].y - p.z * inv.m[2].y; }
+    { float& q = inv.m[3].z; q = cx * inv.m[0].z - p.y * inv.m[1].z - p.z * inv.m[2].z; }
+    Plane lp = Transformed(inv);
+    const Vec3& l = lp.n; const float& ld = lp.d;
     Vec3 a = b.extent;
     Vec3 c = b.extent;
     float zero = g_zero;
     if (l.x > zero) a.x = -a.x; else c.x = -c.x;
     if (l.y > zero) a.y = -a.y; else c.y = -c.y;
     if (l.z > zero) a.z = -a.z; else c.z = -c.z;
-    float r = c.y * c.x + l.y * l.x + c.z * l.z + ld;
+    float r; { double accc = l.y * c.y; accc += l.x * c.x; accc += l.z * c.z; accc += ld; r = (float)accc; }
     if (r < zero) return r;
-    r = a.y * l.y + a.z * l.z + a.x * l.x + ld;
+    { double acca = l.y * a.y; acca += l.x * a.x; acca += l.z * a.z; acca += ld; r = (float)acca; }
     if (r > zero) return r;
     return zero;
 }

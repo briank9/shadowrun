@@ -1,0 +1,1 @@
+007c82c0	100.0	420	3	default	improved from 92.5%: MATCH; CastUserToGameUser called BEFORE new (original order), its result joined `GameUser* g = Tn(Cast(..)); DerA* x = &g->sub;` gives lea esi,[eax+0x58] after push instead of mov esi,eax/add esi,0x58

@@ -1,7 +1,8 @@
-// STATUS: 92.5% allocating UserIdentifier before CastUserToGameUser and assigning u->type after cast improved tail diff from 88.8% to 92.5%
+// STATUS: MATCH
 #include <emmintrin.h>
 #include <string.h>
 #pragma intrinsic(memset)
+template<class T> inline T Tn(T x) { return x ? x : x; }
 
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
@@ -170,8 +171,9 @@ void Actor::ResetStateFields()
     f6a4 = false;
   }
   if (g_01279074->f10d) {
+    GameUser* g = Tn(g_0193e520.CastUserToGameUser((UserId*)user));
+    DerA* x = &g->sub;
     UserIdentifier* u = new UserIdentifier;
-    DerA* x = &g_0193e520.CastUserToGameUser((UserId*)user)->sub;
     u->type = 4;
     u->id = *(Id8*)x;
     { bool& q = u->flag_dc; q = false; }

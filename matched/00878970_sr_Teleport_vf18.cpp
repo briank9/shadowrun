@@ -1,7 +1,8 @@
-// STATUS: 93.4% 1311 of 1311 bytes, SSE register allocation and event dispatch scheduling differ
+// STATUS: 93.7% 1311 of 1311 bytes, SSE roles fixed (ref-form delta.y/z stores); event dispatch: volatile ev reload is before the Make call (original after), Post vtable load after color store
 #include <math.h>
 struct Pair {
-  int a, b;
+  int a;
+  int b;
   bool operator==(const Pair& o) const { return a == o.a && b == o.b; }
 };
 extern Pair g_NoTeam;                              // 0x1277b08
@@ -9,7 +10,9 @@ struct Kind { int v; Kind(int x) : v(x) {} Kind(const Kind& o); };
 void __cdecl Order_Callback();                     // 0x7fc340
 
 struct Vec3 {
-  float x, y, z;
+  float x;
+  float y;
+  float z;
   Vec3() {}
   float Length() const { float sq = x*x + y*y + z*z; return (float)sqrt((double)sq); }
   Vec3 Normalized() const {
@@ -24,7 +27,10 @@ struct Vec3 {
 };
 
 struct Mat {
-  Vec3 a, b, c, pos;
+  Vec3 a;
+  Vec3 b;
+  Vec3 c;
+  Vec3 pos;
   Mat() {}
   __declspec(noinline) Mat& operator=(const Mat& o) { // 0x4ceb80
     a = o.a; b = o.b; c = o.c; pos = o.pos;
@@ -118,11 +124,13 @@ struct Teleport {
     char pad20[0x18];
     ActorRef actor;
     bool linked;
-    int pad40, handle;
+    int pad40;
+    int handle;
     char pad48[0xb8-0x48];
     bool failed;
     char padb9[0xd8-0xb9];
-    Vec3 start, end;
+    Vec3 start;
+    Vec3 end;
     int index;
     char padf4[0x13e - 0xf4];
     bool pending;
@@ -144,8 +152,8 @@ void Teleport::vf18()
             if (action && action->Active()) action->Notify(0x11);
             Vec3 delta;
             delta.x = target.x - old.pos.x;
-            delta.y = target.y - old.pos.y;
-            delta.z = target.z - old.pos.z;
+            { float& q = delta.y; q = target.y - old.pos.y; }
+            { float& q = delta.z; q = target.z - old.pos.z; }
             if (!(delta.Length() < 0.1f)) {
                 Vec3 dir = delta.Normalized();
                 __declspec(align(16)) Mat m;

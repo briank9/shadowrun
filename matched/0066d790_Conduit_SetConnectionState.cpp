@@ -1,4 +1,4 @@
-// STATUS: 93.0% timestamp stack slots, logger registers and queue reset scheduling differ
+// STATUS: 98.0% only the memset push ebx sits above the head stores in both inlined Ring::Clear (ours push 0x80, lea, push 0, head, push p; original pushes 0 after head). Packing off via volatile head.hi; restrict w_timeGetTime pointer form fixes the now copy; J_ on the second call result + p load before the copy fixes connectedTime; Owner* o local fixes logger registers
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
@@ -27,12 +27,10 @@ void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);   // 0x6337a0
     }
 
 struct TimeStamp {
-    unsigned __int64 value;
-    TimeStamp() {}
-    void Assign(const TimeStamp& t) { value = t.value; }
-    TimeStamp(const TimeStamp& o) : value(o.value) {}
+    unsigned lo, hi;
+    TimeStamp& operator=(const TimeStamp& t) { lo = t.lo; hi = t.hi; return *this; }
 };
-TimeStamp __cdecl w_timeGetTime();               // 0x6325a0
+__declspec(restrict) TimeStamp* __cdecl w_timeGetTime(TimeStamp*);               // 0x6325a0
 
 extern LogObj* g_disconnect;
 extern LogObj* g_connected;
@@ -43,7 +41,7 @@ struct Owner { char pad_0[0xca8]; Session* active; };
 struct Session { char pad_0[0x44]; Owner* owner; };
 struct Fragments { void Start(); void Stop(); };
 struct Token { unsigned lo, hi; void Generate(); };
-struct PacketId { unsigned __int64 value; };
+struct PacketId { union { unsigned __int64 value; struct { unsigned lo, hi; }; }; };
 struct Reason { int code; Reason(int x) : code(x) {} };
 void w_memset(void*, unsigned char, unsigned);
 struct Ring {
@@ -53,11 +51,12 @@ struct Ring {
     char pad94[0x898 - 0x94];
     bool Empty() const { return head.value == tail.value; }
     void Clear() {
-        _ReadWriteBarrier();
-        head.value = 0;
-        tail.value = 0;
+        head.lo = 0;
+        *(volatile unsigned*)&head.hi = 0;
+        tail.lo = 0;
+        tail.hi = 0;
         w_memset(done, 0, 128);
-        count = 0;
+        *(volatile int*)&count = 0;
     }
 };
 
@@ -93,13 +92,16 @@ struct Conduit : Named {
     void SetConnectionState(int);
 };
 
+template<class T> inline T J_(T x) { return x ? x : x; }
 // FUNCTION: 0066d790
 void Conduit::SetConnectionState(int next)
 {
     if (state == 2) {
         PacketId packet;
         TimeStamp now;
-        now.Assign(w_timeGetTime());
+        TimeStamp t;
+        TimeStamp* r = w_timeGetTime(&t);
+        now = *r;
         while (!outgoing.Empty()) {
             packet = outgoing.tail;
             HandlePacketLoss(now, packet, Reason(3));
@@ -116,8 +118,10 @@ void Conduit::SetConnectionState(int next)
     if (next == 2) {
         fragments.Start();
         connected = true;
-        connectedTime.Assign(w_timeGetTime());
+        TimeStamp t;
+        TimeStamp* r = J_(w_timeGetTime(&t));
         LogObj* p = g_connected;
+        connectedTime = *r;
         timeout = 600000;
         rate = 10.0f;
         drops = 0;
@@ -130,7 +134,8 @@ void Conduit::SetConnectionState(int next)
         int level = p->cfg->level;
         if (p->level >= level)
             Log_FormatMessage(p, "%s: connecting", Name());
-        if (session->owner->active && session->owner->active == session) {
+        Owner* o = session->owner;
+        if (o->active && o->active == session) {
             LogObj* log = g_srm;
             ENSURE_LOG(log, g_srm, 1, "srm:conduit")
             if (log->level >= log->cfg->level)
