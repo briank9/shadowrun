@@ -2711,7 +2711,7 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
 - 004c4340 (99.5%): only the first group of four quaternions differs (mulsd operands, xmm roles, two `[edi+eax]` SIBs). Term order, `J_` on single terms, index/pointer forms and `__restrict` on the quaternion pointers are ruled out.
 - 004c1a00 (97.6%): same quaternion problem; untested: the inline `MultiplyFour` helper and copy-then-Normalize form from 004c4340.
 - 004c7090 (98.0%): V loop `factor*x` role in 3 of 4 elements, `interval*f` load order, one SIB. About 1,700 variants (per-element helper copies, multiply and blend forms, factor forms, knobs) gave nothing; needs a matched function with the same lerp-then-scale block.
-- 0056ba30 (96.5%): operand roles in the .x components. Dummy locals reach 98.1% but are NOT accepted; look for natural helpers with a different number of named locals.
+- 0056ba30: solved (100%), see "LESSONS: ONE SYMBOL FEWER".
 - 00503620 (96.1%): one position/plane load swap in the inner Distance call plus swapped stack slots. By-value wrappers (the 00502230 fix), declaration scopes and nine Distance spellings did not help.
 - 006d4940 (98.7%): in Build row 3 the original loads 1.0f before r(3,0); plus one operand role in row [3][2]. The same spot blocks 006cfed0 (95.4%), 006d2cc0 and 006cdf00; no matched function contains this pattern, so solving it here helps all of them.
 
@@ -2866,3 +2866,11 @@ More for the pose blend family, from 0047cea0 (15.5 -> 97.5%, 8 of 1,603 instruc
 - Inverses written straight to their local, products through a stack temp -> the inverse is a member writing its fields; the product builds a local result, then `*this = r`.
 - Look for out-of-line copies of the helpers just BEFORE the function (0047c660, 0047c9a0, 0047cb20 are the same Inverse and Multiply).
 - OPEN, same symptom in 0047cea0 (`qa.w`) and 004c4340 (`b0.y`): one source leaf must rank after the other operand's leaves. A natural form that solves one should solve both.
+
+## LESSONS: ONE SYMBOL FEWER (Dec 21; 0056ba30 96.4 -> 100% after thousands of operand variants had failed)
+For functions where ONLY operand roles or load order of SSE2 products are left:
+- cl's operand order depends on how many symbols the function has (period 8), and the temporary of a by-value result counts: `X = Blend(...)` adds one function-level symbol.
+- Diagnose: add 1 to 7 dummy function-level locals and see which count fixes the stuck block. Seven means the original has one FEWER. Then find a natural form with that count and remove the dummies.
+- One fewer, without disturbing earlier code: move one LATE `X = Blend(...)` into an inline member, `x.SetBlend(a, b, t)`. An early one passes the problem on to its neighbour.
+- Later sites flipped -> a used component local (`float ay = a.y;`) in the helper copy just before them shifts only later sites.
+- First to try with this: 0047cea0 (`qa.w`), 004c4340 (`b0.y`), 004c1a00, 006d4940, 006cfed0.

@@ -1,4 +1,4 @@
-// STATUS: 99.0% only v04.x left: the original loads b->v04.x after the first mulsd, ours hoists it. The per-call-site lerp copies (named component locals, one-float struct) were found by search, not proven original.
+// STATUS: MATCH. The per-call-site copies of the lerp helper were found by search; bytes match, exact original helper source not proven.
 #include <string.h>
 
 struct HandleEntry { void* obj; unsigned tag; };
@@ -40,6 +40,7 @@ struct Vec2 {
 };
 struct Vec3 {
     float x, y, z;
+    __forceinline void SetBlend(const Vec3& a, const Vec3& b, float t);
     Vec3& operator=(const Vec3& v) {
         x = v.x; y = v.y; z = v.z;
         return *this;
@@ -104,11 +105,11 @@ __forceinline float G(const float& f) { return f; }
 __forceinline double M(float a, float b) { return a*b; }
 __forceinline float L(float a, float s, float b, float t) { return a*s + b*t; }
 static __forceinline Vec3 Blend3_0(const Vec3& a, const Vec3& b, float t) {
-    float s = g_one - t;
+    OneF w; *(&w.f) = g_one - t;
     Vec3 v;
-    float bx = b.x; float ax = a.x; v.x = L(ax, s, bx, t);
-    v.y = (float)(M(a.y, s) + M(b.y, t));
-    v.z = a.z*s + b.z*t;
+    { double d = a.x*w.f; d += b.x*t; v.x = (float)d; }
+    v.y = a.y*w.f + b.y*t;
+    float az = a.z; v.z = az*w.f + b.z*t;
     return v;
 }
 static __forceinline Vec2 Blend2_1(float t, const Vec2& a, const Vec2& b) {
@@ -199,10 +200,15 @@ static __forceinline Vec2 Blend2_11(float t, const Vec2& a, const Vec2& b) {
 static __forceinline Vec3 Blend3_12(const Vec3& a, const Vec3& b, float t) {
     float s = g_one - t;
     Vec3 v;
-    float ax = a.x; float bx = b.x; v.x = ax*s + bx*t;
+    { double d = a.x*s; d += b.x*t; v.x = (float)d; }
     float ay = a.y; float by = b.y; { double d = by*t; d += ay*s; v.y = (float)d; }
     float az = a.z; { double d = b.z*t; d += az*s; v.z = (float)d; }
     return v;
+}
+
+__forceinline void Vec3::SetBlend(const Vec3& a, const Vec3& b, float t)
+{
+    *this = Blend3_12(a, b, t);
 }
 
 // FUNCTION: 0056ba30
@@ -244,5 +250,5 @@ void Mtx::LerpBlend(const Mtx* a, const Mtx* b, float t)
     f13c = a->f13c*(1.0f - t) + b->f13c*t;
     f140 = av*(1.0f - t) + bv*t;
     f144 = a->f144*(1.0f - t) + b->f144*t;
-    v148 = Blend3_12(a->v148, b->v148, t);
+    v148.SetBlend(a->v148, b->v148, t);
 }
