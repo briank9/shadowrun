@@ -2696,3 +2696,13 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
 - `if (f < K)` = `fcomp; fnstsw; test ah,5; jnp`; signed-char range checks = `test al,al; jl` / `cmp al,0x64; jg`.
 
 **Skip these (compiler-made or need asm):** MI adjustor thunks (`sub ecx,N; jmp`), a bare `int3`, `fldcw [global]; ret`. `// COMPILER: RTM` does not change the x87 `fld st0; fmul [m]` operand form.
+
+## LESSONS: POSE BLEND FAMILY (Dec 21; 004c4340 23.6 -> 99.3%, 004c7090 94.7 -> 98.0%, 0056ba30 96.5%)
+- A low score with the right total length is often a wrong skeleton: rebuilding the body from matched neighbours took 004c4340 from 23.6 to 90.7% at once.
+- Four products, then four normalizes, sources reloaded and destinations in registers -> one inline 4-way helper, `const Quat&` inputs copied inside, `Quat& out` results (004c4340).
+- `mulsd in,old; cvtpd2ps; movss` with stores interleaved for the first elements and grouped for the last -> copy both operands, `in op= old`, assign through `*this` (004c4340).
+- Swapped `cvtps2pd` operands in `x*x + y*y` of an inlined Normalize -> `{ Quat r(d); r.Normalize(); o = r; }` (004c4340).
+- Induction variables stepped in the wrong order (`add esi; add edi,8; add ebx`) -> `for (j=0;..;j+=4) { int k0=i+j, k1=i+j+1, k2=i+j+2, k3=i+j+3; ...}`; one `k` with `k-3..k` never gave it (004c7090).
+- `add eax,-1` instead of `sub eax,1` -> write `count-1` out at each use, no local for it (004c7090).
+- Only operand roles left, in distant blocks: switch shared helpers between a 4-step loop and written-out components, score per block (004c7090). Fix the structure first.
+- `mulsd` roles that flip at scattered sites with exact size can depend on the NUMBER of named locals in the function and its inlined helpers (0056ba30, repeats every 8). Use this to look for a natural helper with another local count; do not add dummy locals.

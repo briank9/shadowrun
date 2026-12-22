@@ -1,5 +1,7 @@
-// STATUS: 94.7% Real size 7913 (TSV 7886). Frame and call offsets match. SSE2 operand roles (Scaled x component, prev product), T-loop SIB/IV increment order differ.
+// STATUS: 98.0% Real size 7913 (TSV 7886). Same instruction count, 19 rows differ: factor*x operand role in the V loop (3 of 4 elements), one load order in the prologue, one SIB order at the T loop head.
 #include <xmmintrin.h>
+__forceinline float Pad(float a){ float q = a; return q; }
+template<class T> inline T Tn(T x){ return x ? x : x; }
 
 struct Short4 { short x,y,z,w; };
 struct Half4 { unsigned short h[4]; };
@@ -7,6 +9,7 @@ struct __declspec(align(16)) Vec4 {
     float x,y,z,w;
     Vec4() {}
     explicit Vec4(float f) { x=y=z=w=f; }
+    Vec4(float a,float b,float c,float d):x(a),y(b),z(c),w(d) {}
     Vec4& operator=(const Vec4& v) {
         x=v.x; y=v.y; z=v.z; w=v.w;
         return *this;
@@ -22,6 +25,7 @@ struct __declspec(align(16)) Vec4 {
         r.x=x*s.x; r.y=y*s.y; r.z=z*s.z; r.w=w*s.w;
         return r;
     }
+    void operator*=(const Vec4& s) { Vec4 r; r=s; for(int i=0;i<4;i++)(&r.x)[i]*=(&x)[i]; *this=r; }
     Vec4 Scaled(const Vec4& s) const {
         Vec4 r;
         r=s;
@@ -30,6 +34,8 @@ struct __declspec(align(16)) Vec4 {
     }
 };
 Vec4 Half_ConvertVec4(const Half4*); // 0x4be950
+    __forceinline Vec4 Vec4_ComponentMul(const Vec4& a,const Vec4& b){ Vec4 r; r=a; r.x*=b.x;r.y*=b.y;r.z*=b.z;r.w*=b.w; return r; }
+
 __forceinline Vec4 Unpack(const Short4& v) {
     Vec4 r;
     r.x=v.x/32767.0; r.y=v.y/32767.0; r.z=v.z/32767.0; r.w=v.w/32767.0;
@@ -89,15 +95,8 @@ void Quat_LerpNormalize(const Vec4&,const Vec4&,Vec4&,
                         const Vec4&,const Vec4&,Vec4&,
                         const Vec4&);                // 0x4c0360
 
-__forceinline float Pad(float a){ float q = a; return q; }
-template<class T> inline T Tn(T x){ return x ? x : x; }
 __forceinline Vec4 Blend(const Vec4& a,const Vec4& b,float w) {
-    Vec4 r;
-    r.x=b.x*w + a.x*(g_one-w);
-    r.y=b.y*w + a.y*(g_one-w);
-    r.z=b.z*w + a.z*(g_one-w);
-    r.w=b.w*w + a.w*(g_one-w);
-    return r;
+    Vec4 r; for(int i=0;i<4;i++)(&r.x)[i]=(&b.x)[i]*w + (&a.x)[i]*(g_one-w); return r;
 }
 
 struct Animator {
@@ -130,26 +129,22 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
     float current = Select_ByFloatSign(speed,duration-time,time);
     float maximum = (float)frameCount * interval;
     if (current > maximum) current = maximum;
-    Vec4 factor;
-    factor.x=factor.y=factor.z=factor.w=Select_ByFloatSign(speed,-scale,scale);
+    Vec4 factor; factor.w=Select_ByFloatSign(speed,-scale,scale); for(int i=2;i>=0;i--)(&factor.x)[i]=factor.w;
     *out = *reference;
     float hz = frequency;
-    float f = w_floor(Pad(hz*current));
-    float prev = w_floor(hz*(&previous[0])[index]);
+    float f = w_floor((float)(hz*current));
+    float prev = w_floor((float)(hz*(&previous[0])[index]));
     previous[index] = current;
     unsigned frame = (unsigned)f;
     unsigned next = (unsigned)(float)(f+1.0);
     unsigned last = (unsigned)prev;
-    unsigned end = frameCount - 1;
-    if (frame > end) frame = end;
-    if (next > end) next = end;
-    if (last > end) last = end;
-    const char* data = clip->data;
-    const char* block = data + clip->stride*frame;
+    if (frame > (unsigned)(frameCount-1)) frame = frameCount-1;
+    if (next > (unsigned)(frameCount-1)) next = frameCount-1;
+    if (last > (unsigned)(frameCount-1)) last = frameCount-1;
+    const char* block = clip->data + clip->stride*frame;
     const char* following = clip->data + clip->stride*next;
     _mm_prefetch(following,_MM_HINT_NTA);
-    const unsigned short* qindices=(const unsigned short*)(data+clip->indicesQ);
-    _mm_prefetch((const char*)qindices,_MM_HINT_NTA);
+    _mm_prefetch(clip->data+clip->indicesQ,_MM_HINT_NTA);
     _mm_prefetch(block,_MM_HINT_NTA);
     Vec4* q=(Vec4*)(out->data+out->offsetQ);
     Vec4* t=(Vec4*)(out->data+out->offsetT);
@@ -166,26 +161,26 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
     {
         const Short4* a=(const Short4*)(block+clip->offsetQ);
         const Short4* b=(const Short4*)(following+clip->offsetQ);
-        const unsigned short* indices=qindices;
+        const unsigned short* indices=(const unsigned short*)(clip->data+clip->indicesQ);
         Vec4 weights(weight);
         for (int i=0; i<clip->countQ; i+=16) {
             _mm_prefetch((const char*)(a+i+16),_MM_HINT_NTA);
             _mm_prefetch((const char*)(b+i+16),_MM_HINT_NTA);
             _mm_prefetch((const char*)(indices+i+16),_MM_HINT_NTA);
-            for (int j=1; j<17; j+=4) {
-                int k=i+j;
-                Vec4 a0=Unpack(a[k-1]);
-                Vec4 a1=Unpack(a[k]);
-                Vec4 a2=Unpack(a[k+1]);
-                Vec4 a3=Unpack(a[k+2]);
-                Vec4 b0=Unpack(b[k-1]);
-                Vec4 b1=Unpack(b[k]);
-                Vec4 b2=Unpack(b[k+1]);
-                Vec4 b3=Unpack(b[k+2]);
-                Quat_LerpNormalize(a0,b0,q[indices[k-1]],
-                                   a1,b1,q[indices[k]],
-                                   a2,b2,q[indices[k+1]],
-                                   a3,b3,q[indices[k+2]],
+            for (int j=0; j<16; j+=4) {
+                int k0=i+j,k1=i+j+1,k2=i+j+2,k3=i+j+3;
+                Vec4 a0=Unpack(a[k0]);
+                Vec4 a1=Unpack(a[k1]);
+                Vec4 a2=Unpack(a[k2]);
+                Vec4 a3=Unpack(a[k3]);
+                Vec4 b0=Unpack(b[k0]);
+                Vec4 b1=Unpack(b[k1]);
+                Vec4 b2=Unpack(b[k2]);
+                Vec4 b3=Unpack(b[k3]);
+                Quat_LerpNormalize(a0,b0,q[indices[k0]],
+                                   a1,b1,q[indices[k1]],
+                                   a2,b2,q[indices[k2]],
+                                   a3,b3,q[indices[k3]],
                                    weights);
             }
         }
@@ -198,20 +193,20 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
             _mm_prefetch((const char*)(a+i+16),_MM_HINT_NTA);
             _mm_prefetch((const char*)(b+i+16),_MM_HINT_NTA);
             _mm_prefetch((const char*)(indices+i+16),_MM_HINT_NTA);
-            for (int j=3; j<19; j+=4) {
-                int k=i+j;
-                Vec4 a0=Half_ConvertVec4(a+k-3);
-                Vec4 b0=Half_ConvertVec4(b+k-3);
-                t[indices[k-3]]=Blend(a0,b0,weight);
-                Vec4 a1=Half_ConvertVec4(a+k-2);
-                Vec4 b1=Half_ConvertVec4(b+k-2);
-                t[indices[k-2]]=Blend(a1,b1,weight);
-                Vec4 a2=Half_ConvertVec4(a+k-1);
-                Vec4 b2=Half_ConvertVec4(b+k-1);
-                t[indices[k-1]]=Blend(a2,b2,weight);
-                Vec4 a3=Half_ConvertVec4(a+k);
-                Vec4 b3=Half_ConvertVec4(b+k);
-                t[indices[k]]=Blend(a3,b3,weight);
+            for (int j=0; j<16; j+=4) {
+                int k0=i+j,k1=i+j+1,k2=i+j+2,k3=i+j+3;
+                Vec4 a0=Half_ConvertVec4(a+k0);
+                Vec4 b0=Half_ConvertVec4(b+k0);
+                t[indices[k0]]=Blend(a0,b0,weight);
+                Vec4 a1=Half_ConvertVec4(a+k1);
+                Vec4 b1=Half_ConvertVec4(b+k1);
+                t[indices[k1]]=Blend(a1,b1,weight);
+                Vec4 a2=Half_ConvertVec4(a+k2);
+                Vec4 b2=Half_ConvertVec4(b+k2);
+                t[indices[k2]]=Blend(a2,b2,weight);
+                Vec4 a3=Half_ConvertVec4(a+k3);
+                Vec4 b3=Half_ConvertVec4(b+k3);
+                t[indices[k3]]=Blend(a3,b3,weight);
             }
         }
     }
@@ -223,20 +218,20 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
             _mm_prefetch((const char*)(a+i+16),_MM_HINT_NTA);
             _mm_prefetch((const char*)(b+i+16),_MM_HINT_NTA);
             _mm_prefetch((const char*)(indices+i+16),_MM_HINT_NTA);
-            for (int j=3; j<19; j+=4) {
-                int k=i+j;
-                Vec4 a0=Half_ConvertVec4(a+k-3);
-                Vec4 b0=Half_ConvertVec4(b+k-3);
-                v[indices[k-3]]=Blend(a0,b0,weight).Scaled(factor);
-                Vec4 a1=Half_ConvertVec4(a+k-2);
-                Vec4 b1=Half_ConvertVec4(b+k-2);
-                v[indices[k-2]]=Blend(a1,b1,weight).ScaledL(factor);
-                Vec4 a2=Half_ConvertVec4(a+k-1);
-                Vec4 b2=Half_ConvertVec4(b+k-1);
-                v[indices[k-1]]=Blend(a2,b2,weight).ScaledL(factor);
-                Vec4 a3=Half_ConvertVec4(a+k);
-                Vec4 b3=Half_ConvertVec4(b+k);
-                v[indices[k]]=Blend(a3,b3,weight).ScaledL(factor);
+            for (int j=0; j<16; j+=4) {
+                int k0=i+j,k1=i+j+1,k2=i+j+2,k3=i+j+3;
+                Vec4 a0=Half_ConvertVec4(a+k0);
+                Vec4 b0=Half_ConvertVec4(b+k0);
+                v[indices[k0]]=Vec4_ComponentMul(Blend(a0,b0,weight),factor);
+                Vec4 a1=Half_ConvertVec4(a+k1);
+                Vec4 b1=Half_ConvertVec4(b+k1);
+                v[indices[k1]]=Vec4_ComponentMul(Blend(a1,b1,weight),factor);
+                Vec4 a2=Half_ConvertVec4(a+k2);
+                Vec4 b2=Half_ConvertVec4(b+k2);
+                v[indices[k2]]=Vec4_ComponentMul(Blend(a2,b2,weight),factor);
+                Vec4 a3=Half_ConvertVec4(a+k3);
+                Vec4 b3=Half_ConvertVec4(b+k3);
+                v[indices[k3]]=Vec4_ComponentMul(Blend(a3,b3,weight),factor);
             }
         }
     }
@@ -248,12 +243,12 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
             _mm_prefetch((const char*)(a+i+32),_MM_HINT_NTA);
             _mm_prefetch((const char*)(b+i+32),_MM_HINT_NTA);
             _mm_prefetch((const char*)(indices+i+32),_MM_HINT_NTA);
-            for (int j=3; j<35; j+=4) {
-                int k=i+j;
-                s[indices[k-3]]=(g_one-weight)*a[k-3] + b[k-3]*weight;
-                s[indices[k-2]]=(g_one-weight)*a[k-2] + b[k-2]*weight;
-                s[indices[k-1]]=(g_one-weight)*a[k-1] + b[k-1]*weight;
-                s[indices[k]]=(g_one-weight)*a[k] + b[k]*weight;
+            for (int j=0; j<32; j+=4) {
+                int k0=i+j,k1=i+j+1,k2=i+j+2,k3=i+j+3;
+                s[indices[k0]]=(g_one-weight)*a[k0] + b[k0]*weight;
+                s[indices[k1]]=(g_one-weight)*a[k1] + b[k1]*weight;
+                s[indices[k2]]=(g_one-weight)*a[k2] + b[k2]*weight;
+                s[indices[k3]]=(g_one-weight)*a[k3] + b[k3]*weight;
             }
         }
     }
@@ -267,15 +262,15 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
         for (int i=0; i<clip->fixedQ; i+=16) {
             _mm_prefetch((const char*)(indices+16),_MM_HINT_NTA);
             _mm_prefetch((const char*)(values+16),_MM_HINT_NTA);
-            for (int j=3; j<19; j+=4) {
-                unsigned k0=indices[j-3];
-                unsigned k1=indices[j-2];
-                unsigned k2=indices[j-1];
-                unsigned k3=indices[j];
-                q[k0]=Unpack(values[j-3]);
-                q[k1]=Unpack(values[j-2]);
-                q[k2]=Unpack(values[j-1]);
-                q[k3]=Unpack(values[j]);
+            for (int j=-1; j<15; j+=4) {
+                unsigned k0=indices[j+1];
+                unsigned k1=indices[j+2];
+                unsigned k2=indices[j+3];
+                unsigned k3=indices[j+4];
+                q[k0]=Unpack(values[j+1]);
+                q[k1]=Unpack(values[j+2]);
+                q[k2]=Unpack(values[j+3]);
+                q[k3]=Unpack(values[j+4]);
             }
             values+=16; indices+=16;
         }
@@ -308,21 +303,13 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
             for (int j=2; j<18; j+=4) {
                 // The scaled values are written to both the local and the pose.
                 Vec4 item0=Half_ConvertVec4(values+j-2);
-                Vec4 tmp0=item0.Scaled(factor);
-                item0=tmp0;
-                v[indices[j-2]]=tmp0;
+                item0*=factor; Vec4* __restrict d0=&v[indices[j-2]]; *d0=item0;
                 Vec4 item1=Half_ConvertVec4(values+j-1);
-                Vec4 tmp1=item1.Scaled(factor);
-                v[indices[j-1]]=tmp1;
-                item1=tmp1;
+                item1*=factor; Vec4* __restrict d1=&v[indices[j-1]]; *d1=item1;
                 Vec4 item2=Half_ConvertVec4(values+j);
-                Vec4 tmp2=item2.Scaled(factor);
-                item2=tmp2;
-                v[indices[j]]=tmp2;
+                item2*=factor; Vec4* __restrict d2=&v[indices[j]]; *d2=item2;
                 Vec4 item3=Half_ConvertVec4(values+j+1);
-                Vec4 tmp3=item3.Scaled(factor);
-                item3=tmp3;
-                v[indices[j+1]]=tmp3;
+                item3*=factor; Vec4* __restrict d3=&v[indices[j+1]]; *d3=item3;
             }
             values+=16; indices+=16;
         }
