@@ -1,0 +1,1 @@
+005cbe30	100.0	900	5	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.0%: MATCH; second count m in a union with the cnt-loop i (union { int i; int m; }) plus struct { unsigned cnt; int n; } fixed 4 reversed stack slots

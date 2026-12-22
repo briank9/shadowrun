@@ -1,9 +1,10 @@
-// STATUS: 98.9%
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x00995690
 
 #include <stddef.h>
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 inline void* operator new(size_t, void* p) { return p; }
 
 extern "C" {
@@ -163,7 +164,7 @@ struct SessionMgr {
     void Session_UpdateMemberStatus(unsigned long ulKey, unsigned long ulArg2, Arg4Struct* pArg3, unsigned long ulArg4, unsigned char bArg5);
 };
 
-inline void CopyPlayU08(RefObj::Inner8* dst, PlayState* src) { dst->u08 = *(unsigned long*)&src->u08; }
+inline void CopyPlayU08(RefObj::Inner8* dst, PlayState* src) { J_(dst)->u08 = *(unsigned long*)&src->u08; }
 void SessionMgr::Session_UpdateMemberStatus(unsigned long ulKey, unsigned long ulArg2, Arg4Struct* pArg3, unsigned long ulArg4, unsigned char bArg5) {
     void* pCS = m_cs;
     EnterCriticalSection(pCS);

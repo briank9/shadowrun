@@ -1,0 +1,1 @@
+009a74f0	100.0	66	3	/O2 /Gy	improved from 98.9%: MATCH; Wwise AkMonitorDataCreator RAII class (ctor reserves+stamps, dtor AdvanceAlloc+SetEvent) gives the {pData,size} slot pairs

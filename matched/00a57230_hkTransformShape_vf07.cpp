@@ -1,8 +1,9 @@
-// STATUS: 99.6% verbatim Havok FPU _setTransformedInversePos (t(r,c) via hkTransform::operator()); only the 2nd timer rdtsc volatile slot differs ([esp+0x1c] vs [esp+0x14])
+// STATUS: MATCH
 // FUNCTION: 00a57230
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
 
 #include <intrin.h>
+template<class T> inline T J_(T x){ return x ? x : x; }
 
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -17,12 +18,13 @@ struct hkBool {
 
 __declspec(align(16)) struct hkVector4 {
     hkReal x, y, z, w;
-    inline hkReal& operator()(int i) { return (&x)[i]; }
-    inline const hkReal& operator()(int i) const { return (&x)[i]; }
 
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
     void setRotatedDir(const struct hkRotation& r, const hkVector4& v);
 
-    __forceinline void _setTransformedInversePos(const struct hkTransform& t, const hkVector4& v);
+    __forceinline void _setTransformedInversePosA(const struct hkTransform& t, const hkVector4& v, hkReal& v1);
+    __forceinline void _setTransformedInversePosB(const struct hkTransform& t, const hkVector4& v, hkReal& v2);
 };
 
 struct hkRotation {
@@ -38,17 +40,30 @@ struct hkRotation {
 struct hkTransform {
     hkRotation m_rotation;
     hkVector4 m_translation;
-    inline const hkReal& operator()(int r, int c) const { return (&(&m_rotation.m_col0)[c].x)[r]; }
+    __forceinline hkReal operator()(int r, int c) const {
+        return (&(&m_rotation.m_col0)[c].x)[r];
+    }
 };
 
-__forceinline void hkVector4::_setTransformedInversePos(const hkTransform& t, const hkVector4& v) {
-    hkReal v0 = v(0) - t(0,3);
-    hkReal v1 = v(1) - t(1,3);
-    hkReal v2 = v(2) - t(2,3);
+__forceinline void hkVector4::_setTransformedInversePosA(const hkTransform& t, const hkVector4& v, hkReal& v1) {
+    hkReal v0 = v(0) - t(0, 3);
+    v1 = v(1) - t(1, 3);
+    hkReal v2 = v(2) - t(2, 3);
     hkVector4& d = *this;
-    d(0) = t(0,0)*v0 + t(1,0)*v1 + t(2,0)*v2;
-    d(1) = t(0,1)*v0 + t(1,1)*v1 + t(2,1)*v2;
-    d(2) = t(0,2)*v0 + t(1,2)*v1 + t(2,2)*v2;
+    d(0) = t(0, 0) * v0 + t(1, 0) * v1 + t(2, 0) * v2;
+    d(1) = t(0, 1) * v0 + t(1, 1) * v1 + t(2, 1) * v2;
+    d(2) = t(0, 2) * v0 + t(1, 2) * v1 + t(2, 2) * v2;
+    d(3) = 0.0f;
+}
+
+__forceinline void hkVector4::_setTransformedInversePosB(const hkTransform& t, const hkVector4& v, hkReal& v2) {
+    hkReal v0 = v(0) - t(0, 3);
+    hkReal v1 = v(1) - t(1, 3);
+    v2 = v(2) - t(2, 3);
+    hkVector4& d = *this;
+    d(0) = t(0, 0) * v0 + t(1, 0) * v1 + t(2, 0) * v2;
+    d(1) = t(0, 1) * v0 + t(1, 1) * v1 + t(2, 1) * v2;
+    d(2) = t(0, 2) * v0 + t(1, 2) * v1 + t(2, 2) * v2;
     d(3) = 0.0f;
 }
 
@@ -92,24 +107,24 @@ struct hkMonitorStream {
         return *(hkMonitorStream*)TlsGetValue(g_tlsIndex);
     }
 
-    __forceinline void timerBegin(const char* name) {
+    __forceinline void timerBegin(const char* name, unsigned& lo) {
         if (m_end < m_capacity) {
             TimerEntry* e = (TimerEntry*)m_end;
             e->name = name;
             _ReadWriteBarrier();
-            volatile unsigned int t = (unsigned int)__rdtsc();
-            e->time = t;
+            *(volatile unsigned*)&lo = (unsigned)__rdtsc();
+            e->time = *(volatile unsigned*)&lo;
             m_end = (char*)(e + 1);
         }
     }
 
-    __forceinline void timerEnd() {
+    __forceinline void timerEnd(unsigned& lo) {
         if (m_end < m_capacity) {
             TimerEntry* e = (TimerEntry*)m_end;
             e->name = "Et";
             _ReadWriteBarrier();
-            volatile unsigned int t = (unsigned int)__rdtsc();
-            e->time = t;
+            *(volatile unsigned*)&lo = (unsigned)__rdtsc();
+            e->time = *(volatile unsigned*)&lo;
             m_end = (char*)(e + 1);
         }
     }
@@ -125,10 +140,11 @@ struct hkpTransformShape {
 };
 
 hkBool hkpTransformShape::castRay(const hkpShapeRayCastInput& input, hkpShapeRayCastOutput& results) const {
-    hkMonitorStream::getInstance().timerBegin("TtTransform");
+    union { unsigned lo; hkReal a; hkReal b; } u;
+    hkMonitorStream::getInstance().timerBegin("TtTransform", u.lo);
     hkpShapeRayCastInput childInput = input;
-    childInput.m_from._setTransformedInversePos(m_transform, input.m_from);
-    childInput.m_to._setTransformedInversePos(m_transform, input.m_to);
+    childInput.m_from._setTransformedInversePosA(*J_(&m_transform), input.m_from, u.a);
+    childInput.m_to._setTransformedInversePosB(m_transform, input.m_to, u.b);
 
     results.m_shapeKeyIndex++;
     hkBool hit = m_childShape->castRay(childInput, results);
@@ -140,6 +156,6 @@ hkBool hkpTransformShape::castRay(const hkpShapeRayCastInput& input, hkpShapeRay
         results.m_shapeKeys[results.m_shapeKeyIndex] = 0;
     }
 
-    hkMonitorStream::getInstance().timerEnd();
+    hkMonitorStream::getInstance().timerEnd(u.lo);
     return hit;
 }

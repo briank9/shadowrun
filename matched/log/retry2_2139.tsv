@@ -1,0 +1,1 @@
+008b0b20	99.2	1500	33	default	unchanged: ~600 sink variants: any inline/user var carrying the Serial result or a returned *this at site 2 gives lea-first but kills the global ErrorLog-vtable hoist (const 2 hoisted locally into ebx, entry moves ebp->ebx); void inline/direct/cast/noalias/throw()/J_ on entry/dummy refs keep push-first
