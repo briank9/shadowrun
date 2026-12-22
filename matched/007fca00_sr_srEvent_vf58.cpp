@@ -1,4 +1,4 @@
-// STATUS: 88.6% radius fld scheduled after the z loads (orig between b.z and a.z); vptr load before the vcall arg
+// STATUS: 98.0% noalias on LengthSquared fixes the Sub/radius x87 scheduling; left: vcall vptr reg (eax vs edx) before the Angle arg push, eax vs ecx vecs reload
 // sr::srEvent::vf58: on a hit by `other` at slot idx, optional range check, then builds the reaction object
 // through IO_ConstructStreamAndCall (ErrorLog local) and applies it.
 struct ErrorLog {
@@ -16,7 +16,7 @@ struct Vec3 {
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
   void Sub(const Vec3& a, const Vec3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
-  float LengthSquared();                                  // 0x4a9020
+  __declspec(noalias) float LengthSquared();                                  // 0x4a9020
 };
 
 struct Body { char pad[0xb4]; Vec3 pos; };
