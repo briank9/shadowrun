@@ -1,142 +1,211 @@
-// STATUS: 21.9%
-// FUNCTION: 0x00a875c0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_hkMemoryTlsIndex;
+extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
+
+typedef float hkReal;
+typedef unsigned int hkpShapeKey;
 
 struct hkThreadMemory {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void* allocateStack(int nbytes); // 0x14
-    virtual void deallocateStack(void* p);   // 0x18
-    char pad04[0x1c];
-    char* m_stackCur;   // 0x20
-    char pad24[4];
-    char* m_stackStart; // 0x28
-    char* m_stackEnd;   // 0x2c
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void* onStackOverflow(int nbytes);
+    virtual void onStackUnderflow(void* p);
+    char pad_4[0x1c];
+    char* m_stackCurrent;                                // +0x20
+    char pad_24[4];
+    char* m_stackBase;                                   // +0x28
+    char* m_stackEnd;                                    // +0x2c
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+    void* allocateStack(int nbytesin) {
+        int nbytes = (nbytesin + 16) & ~15;
+        char* current = m_stackCurrent;
+        char* next = current + nbytes;
+        if (next <= m_stackEnd) {
+            m_stackCurrent = next;
+            return current;
+        }
+        return onStackOverflow(nbytes);
+    }
+    void deallocateStack(void* p) {
+        m_stackCurrent = (char*)p;
+        if (p == m_stackBase) onStackUnderflow(p);
+    }
+};
+template <typename T> __forceinline T* hkAllocateStack(int n) {
+    return (T*)hkThreadMemory::getInstance().allocateStack(n * sizeof(T));
+}
+template <typename T> __forceinline void hkDeallocateStack(T* p) { hkThreadMemory::getInstance().deallocateStack(p); }
+
+template <typename T> class hkLocalBuffer {
+public:
+    T* m_data;
+    __forceinline hkLocalBuffer(int capacity) { m_data = hkAllocateStack<T>(capacity); }
+    __forceinline ~hkLocalBuffer() { hkDeallocateStack(m_data); }
+    __forceinline T& operator[](int i) { return m_data[i]; }
 };
 
 struct __declspec(align(16)) hkVector4 {
-    float x, y, z, w;
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) {
+        x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w;
+    }
+    __forceinline void setMul4(hkReal r, const hkVector4& a) {
+        x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w;
+    }
+    __forceinline void addMul4(hkReal r, const hkVector4& a) {
+        x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w;
+    }
+};
+
+struct hkRotation { hkVector4 m_col0, m_col1, m_col2; };
+struct hkTransform {
+    hkRotation m_rotation;
+    hkVector4 m_translation;
+    void setMulInverseMul(const hkTransform& a, const hkTransform& b);
+};
+
+struct hkQuaternion { hkVector4 m_vec; };
+
+struct hkSweptTransform {
+    hkVector4 m_centerOfMass0;
+    hkVector4 m_centerOfMass1;
+    hkQuaternion m_rotation0;
+    hkQuaternion m_rotation1;
+    hkVector4 m_centerOfMassLocal;
+    __forceinline hkReal getInvDeltaTime() const { return m_centerOfMass1(3); }
 };
 
 struct hkMotionState {
-    char pad00[0x40];
-    hkVector4 m_pos0; // 0x40
-    hkVector4 m_pos1; // 0x50
-    char pad60[0x3c];
-    float m_ang0;     // 0x9c
-    float m_ang1;     // 0xa0
+    hkTransform m_transform;
+    hkSweptTransform m_sweptTransform;   // 0x40
+    hkVector4 m_deltaAngle;              // 0x90
+    hkReal m_objectRadius;               // 0xa0
+    __forceinline const hkTransform& getTransform() const { return m_transform; }
+    __forceinline const hkSweptTransform& getSweptTransform() const { return m_sweptTransform; }
 };
 
-struct hkShapeList {
-    char pad00[0x10];
-    char m_container[0x0c];
-    int m_numShapes; // 0x1c
+namespace hkSweptTransformUtil {
+    __forceinline void calcTimInfo(const hkMotionState& ms0, const hkMotionState& ms1, hkReal deltaTime, hkVector4& timOut)
+    {
+        const hkSweptTransform& st0 = ms0.getSweptTransform();
+        const hkSweptTransform& st1 = ms1.getSweptTransform();
+
+        hkVector4 diff0; diff0.setSub4(st0.m_centerOfMass0, st0.m_centerOfMass1);
+        hkVector4 diff1; diff1.setSub4(st1.m_centerOfMass1, st1.m_centerOfMass0);
+
+        hkReal f0 = deltaTime * st0.getInvDeltaTime();
+        hkReal f1 = deltaTime * st1.getInvDeltaTime();
+
+        timOut.setMul4(f0, diff0);
+        timOut.addMul4(f1, diff1);
+        timOut(3) = f0 * ms0.m_deltaAngle(3) * ms0.m_objectRadius + f1 * ms1.m_deltaAngle(3) * ms1.m_objectRadius;
+    }
+}
+
+struct hkpShapeContainer {
+    virtual void v0();
 };
 
-struct hkCdBody {
-    hkShapeList* m_shape;    // 0x00
-    unsigned int m_shapeKey; // 0x04
-    hkMotionState* m_motion; // 0x08
+struct hkpShape {
+    virtual void v00();
+    int m_memSizeAndFlags;
+    unsigned long m_userData;
+    int m_type;
 };
 
-struct hkCollisionInput {
-    char pad00[0x28];
-    float m_dt; // 0x28
+struct hkpShapeCollection : public hkpShape, public hkpShapeContainer {
+    char m_disableWelding;
+    char pad15[3];
 };
 
-struct hkTransform {
-    char data[0x40];
-    void setMulInverseMul(const hkMotionState* a, const hkMotionState* b);
+struct hkpListShape : public hkpShapeCollection {
+    struct ChildInfo { int a, b, c, d; };
+    struct { ChildInfo* m_data; int m_size; int m_capacityAndFlags; } m_childInfo;  // 0x18
 };
 
-extern void __cdecl FUN_00af7e00(void* agent, int mode, void* ctx, void* cont, int* keys, int count, void* out);
-
-struct hkCtx {
-    hkCdBody* a;
-    hkCdBody* b;
-    hkCollisionInput* input;
-    void* agentData;
-    hkTransform tr;
-    hkVector4 delta;
+struct hkpCdBody {
+    const hkpShape* m_shape;
+    unsigned int m_shapeKey;
+    const void* m_motion;
+    __forceinline const hkpShape* getShape() const { return m_shape; }
+    __forceinline const hkMotionState* getMotionState() const { return (const hkMotionState*)m_motion; }
 };
 
-struct hkListAgent {
-    char pad00[8];
-    void* m_agentData; // 0x08
-    char pad0c[4];
-    char m_inner[4];   // 0x10
-
-    void vf05(hkCdBody* bodyA, hkCdBody* bodyB, hkCollisionInput* input, void* output);
+struct hkStepInfo {
+    hkReal m_startTime;
+    hkReal m_endTime;
+    hkReal m_deltaTime;
+    hkReal m_invDeltaTime;
 };
 
-void hkListAgent::vf05(hkCdBody* bodyA, hkCdBody* bodyB, hkCollisionInput* input, void* output) {
-    hkCtx ctx;
-    ctx.a = bodyA;
-    hkMotionState* mA = bodyA->m_motion;
-    ctx.agentData = m_agentData;
-    ctx.b = bodyB;
-    ctx.input = input;
-    float dt = input->m_dt;
-    hkShapeList* shapeB = bodyB->m_shape;
-    hkMotionState* mB = bodyB->m_motion;
+struct hkpProcessCollisionInput {
+    char pad00[0x20];
+    hkStepInfo m_stepInfo;   // 0x20
+};
 
-    hkVector4 dA;
-    dA.x = mA->m_pos0.x - mA->m_pos1.x;
-    dA.y = mA->m_pos0.y - mA->m_pos1.y;
-    dA.z = mA->m_pos0.z - mA->m_pos1.z;
-    dA.w = mA->m_pos0.w - mA->m_pos1.w;
+struct hkpContactMgr;
+struct hkpProcessCollisionOutput;
+typedef hkpProcessCollisionOutput hkpProcessCollisionResult;
 
-    hkVector4 dB;
-    dB.x = mB->m_pos1.x - mB->m_pos0.x;
-    dB.y = mB->m_pos1.y - mB->m_pos0.y;
-    dB.z = mB->m_pos1.z - mB->m_pos0.z;
-    dB.w = mB->m_pos1.w - mB->m_pos0.w;
+struct hkpAgent3Input {
+    const hkpCdBody* m_bodyA;
+    const hkpCdBody* m_bodyB;
+    const hkpProcessCollisionInput* m_input;
+    hkpContactMgr* m_contactMgr;
+    hkTransform m_aTb;
+};
 
-    float sA = dt * mA->m_pos1.w;
-    float sB = dt * mB->m_pos1.w;
+struct hkpAgent3ProcessInput : public hkpAgent3Input {
+    hkReal m_distAtT1;
+    int m_offsetPpuSectorMinusSpuSector;
+    hkVector4 m_linearTimInfo;
+};
 
-    ctx.delta.x = dA.x * sA;
-    ctx.delta.y = dA.y * sA;
-    ctx.delta.z = dA.z * sA;
-    ctx.delta.w = dA.w * sA;
+struct hkpAgent1nTrack { int a, b, c; };
 
-    ctx.delta.x += dB.x * sB;
-    ctx.delta.y += dB.y * sB;
-    ctx.delta.z += dB.z * sB;
-    ctx.delta.w += dB.w * sB;
+void hkAgent1nMachine_Process(hkpAgent1nTrack& agentTrack, hkpAgent1nTrack* agentTrackOnPpu, const hkpAgent3ProcessInput& input,
+                              const hkpShapeContainer* shapeContainerB, const hkpShapeKey* hitList, int numHits,
+                              hkpProcessCollisionOutput& output);
 
-    ctx.delta.w = sB * mB->m_ang0 * mB->m_ang1 + mA->m_ang1 * mA->m_ang0 * sA;
+struct hkpCollisionAgent {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpProcessCollisionInput& input, hkpProcessCollisionResult& result);
+    int m_memSizeAndFlags;
+    hkpContactMgr* m_contactMgr;   // 0x08
+};
 
-    ctx.tr.setMulInverseMul(mA, mB);
+struct hkpListAgent : public hkpCollisionAgent {
+    int m_pad0c;
+    hkpAgent1nTrack m_agentTrack;  // 0x10
+    virtual void processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpProcessCollisionInput& input, hkpProcessCollisionResult& result);
+};
 
-    int n = shapeB->m_numShapes;
-    hkThreadMemory* mem = (hkThreadMemory*)TlsGetValue(g_hkMemoryTlsIndex);
-    int bytes = (n * 4 + 0x14) & ~0x0f;
-    char* cur = mem->m_stackCur;
-    int* keys;
-    if (cur + bytes <= mem->m_stackEnd) {
-        mem->m_stackCur = cur + bytes;
-        keys = (int*)cur;
-    } else {
-        keys = (int*)mem->allocateStack(bytes);
+// FUNCTION: 00a875c0
+void hkpListAgent::processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpProcessCollisionInput& input, hkpProcessCollisionResult& result)
+{
+    const hkpListShape* lShapeB = static_cast<const hkpListShape*>(bodyB.getShape());
+
+    hkpAgent3ProcessInput in3;
+    {
+        in3.m_bodyA = &bodyA;
+        in3.m_bodyB = &bodyB;
+        in3.m_contactMgr = m_contactMgr;
+        in3.m_input = &input;
+
+        const hkMotionState* msA = bodyA.getMotionState();
+        const hkMotionState* msB = bodyB.getMotionState();
+        hkSweptTransformUtil::calcTimInfo(*msA, *msB, input.m_stepInfo.m_deltaTime, in3.m_linearTimInfo);
+        in3.m_aTb.setMulInverseMul(msA->getTransform(), msB->getTransform());
     }
 
-    for (int i = 0; i < n; ++i) {
-        keys[i] = i;
+    int size = lShapeB->m_childInfo.m_size;
+    hkLocalBuffer<hkpShapeKey> hitList(size + 1);
+    for (int i = 0; i < size; i++) {
+        hitList[i] = i;
     }
-    keys[n] = -1;
+    hitList[size] = (hkpShapeKey)-1;
 
-    FUN_00af7e00(m_inner, 0, &ctx, shapeB->m_container, keys, n, output);
-
-    mem = (hkThreadMemory*)TlsGetValue(g_hkMemoryTlsIndex);
-    mem->m_stackCur = (char*)keys;
-    if ((char*)keys == mem->m_stackStart) {
-        mem->deallocateStack(keys);
-    }
+    hkAgent1nMachine_Process(m_agentTrack, 0, in3, lShapeB, &hitList[0], size, result);
 }

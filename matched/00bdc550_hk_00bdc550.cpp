@@ -1,127 +1,169 @@
-// STATUS: 17.5%
-// FUNCTION: 0x00bdc550
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
 #include <math.h>
 
+typedef float hkReal;
+
+namespace hkMath {
+    __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
+}
+
 struct __declspec(align(16)) hkVector4 {
-    float x, y, z, w;
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void setAdd4(const hkVector4& v0, const hkVector4& v1) {
+        x = v0.x + v1.x; y = v0.y + v1.y; z = v0.z + v1.z; w = v0.w + v1.w;
+    }
+    __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) {
+        x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w;
+    }
+    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkReal t) {
+        hkReal s = 1.0f - t;
+        hkVector4& d = *this;
+        d(0) = s * v0(0) + t * v1(0);
+        d(1) = s * v0(1) + t * v1(1);
+        d(2) = s * v0(2) + t * v1(2);
+        d(3) = s * v0(3) + t * v1(3);
+    }
+    __forceinline hkReal length3() const { return hkMath::sqrt((x * x) + (y * y) + (z * z)); }
 };
 
 struct hkTransform {
-    hkVector4 c0, c1, c2, t;
+    hkVector4 m_col0, m_col1, m_col2;
+    hkVector4 m_translation;
+    __forceinline const hkVector4& getTranslation() const { return m_translation; }
 };
 
 struct hkAabb {
-    hkVector4 min;
-    hkVector4 max;
+    hkVector4 m_min;
+    hkVector4 m_max;
 };
 
-struct hkShape {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual int getType() const; // 0x0c
-    virtual void v4();
-    virtual void v5();
-    virtual void getAabb(const hkTransform& t, float tolerance, hkAabb& out) const; // 0x18
+struct hkpShape {
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void getAabb(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const; // 0x18
+    int m_memSizeAndFlags;
+    unsigned long m_userData;
+    int m_type; // 0x0c
+    __forceinline int getType() const { return m_type; }
 };
 
-struct hkCdBody {
-    const hkShape* m_shape;      // 0x00
-    unsigned int m_shapeKey;     // 0x04
-    const hkTransform* m_motion; // 0x08
+struct hkpCollidable {
+    const hkpShape* m_shape;
+    unsigned int m_shapeKey;
+    const void* m_motion;
+    __forceinline const hkpShape* getShape() const { return m_shape; }
+    __forceinline const hkTransform& getTransform() const { return *(const hkTransform*)m_motion; }
 };
 
-struct hkInput {
-    hkVector4 m_from;
-    float m_f4;
-    float m_f5;
+struct hkpLinearCastInput {
+    hkVector4 m_to;
+    hkReal m_maxExtraPenetration;
+    hkReal m_startPointTolerance;
 };
 
-struct hkQuery_00bdc550 {
-    char pad00[4];
-    const hkInput* m_input;    // 0x04
-    void* m_p4;                // 0x08
-    void* m_p7;                // 0x0c
-    void* m_p8;                // 0x10
-    const hkCdBody* m_bodyB;   // 0x14
-    int m_typeB;               // 0x18
-    char pad1c[4];
-    unsigned int m_p5[5];      // 0x20..0x30
-    char pad34[0x0c];
-    hkVector4 m_diff;          // 0x40
-    float m_f4;                // 0x50
-    float m_len;               // 0x54
-    void* m_p6;                // 0x58
+struct hkpCollidableCollidableFilter;
+struct hkpCollisionAgentConfig;
+struct hkpCdPointCollector;
+struct hkpBroadPhaseHandle;
 
-    void run(void* p1, const hkCdBody* p2, const hkInput* p3, void* p4,
-             const unsigned int* p5, void* p6, void* p7, void* p8);
+struct hkpCollisionInput {
+    void* m_dispatcher;
+    hkReal m_tolerance;
+    const void* m_filter;
+    const void* m_convexListFilter;
+    int m_createPredictiveAgents;
 };
 
-struct hkLocalData {
-    hkVector4 center;
-    hkVector4 max;
-    hkVector4 half;
-    int zero;
+struct hkpLinearCastCollisionInput : public hkpCollisionInput {
+    hkVector4 m_path;
+    hkReal m_maxExtraPenetration;
+    hkReal m_cachedPathLength;
+    hkpCollisionAgentConfig* m_config;
+    __forceinline void setPathAndTolerance(const hkVector4& path, hkReal tolerance) {
+        m_path = path;
+        m_cachedPathLength = path.length3();
+        m_tolerance = tolerance;
+    }
 };
 
-void hkQuery_00bdc550::run(void* p1, const hkCdBody* p2, const hkInput* p3, void* p4,
-                           const unsigned int* p5, void* p6, void* p7, void* p8)
+struct hkpBroadPhaseCastCollector {
+    virtual ~hkpBroadPhaseCastCollector() {}
+    virtual hkReal addBroadPhaseHandle(const hkpBroadPhaseHandle* broadPhaseHandle, int castIndex) = 0;
+};
+
+struct hkpBroadPhaseAabbCache;
+
+struct hkpBroadPhase {
+    struct hkpCastAabbInput {
+        hkVector4 m_from;
+        hkVector4 m_to;
+        hkVector4 m_halfExtents;
+        const hkpBroadPhaseAabbCache* m_aabbCacheInfo;
+        hkpCastAabbInput() : m_aabbCacheInfo(0) {}
+    };
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void castAabb(const hkpCastAabbInput& input, hkpBroadPhaseCastCollector& collector) const; // 0x50
+};
+
+class hkpWorldLinearCaster : public hkpBroadPhaseCastCollector {
+public:
+    void linearCast(const hkpBroadPhase& broadphase, const hkpCollidable* collA,
+                    const hkpLinearCastInput& input, const hkpCollidableCollidableFilter* filter,
+                    const hkpCollisionInput& collInput, hkpCollisionAgentConfig* config,
+                    hkpCdPointCollector& castCollector, hkpCdPointCollector* startPointCollector);
+protected:
+    virtual hkReal addBroadPhaseHandle(const hkpBroadPhaseHandle* broadPhaseHandle, int castIndex);
+
+    const hkpLinearCastInput* m_input;
+    const hkpCollidableCollidableFilter* m_filter;
+    hkpCdPointCollector* m_castCollector;
+    hkpCdPointCollector* m_startPointCollector;
+    const hkpCollidable* m_collidableA;
+    int m_typeA;
+    hkpLinearCastCollisionInput m_shapeInput;
+};
+
+// FUNCTION: 00bdc550
+void hkpWorldLinearCaster::linearCast(const hkpBroadPhase& broadphase, const hkpCollidable* collA,
+                                      const hkpLinearCastInput& input, const hkpCollidableCollidableFilter* filter,
+                                      const hkpCollisionInput& collInput, hkpCollisionAgentConfig* config,
+                                      hkpCdPointCollector& castCollector, hkpCdPointCollector* startPointCollector)
 {
-    m_p8 = p8;
-    m_p7 = p7;
-    m_p4 = p4;
-    m_bodyB = p2;
-    m_input = p3;
-    m_typeB = p2->m_shape->getType();
-    m_p5[0] = p5[0];
-    m_p5[1] = p5[1];
-    m_p5[2] = p5[2];
-    m_p5[3] = p5[3];
-    m_p5[4] = p5[4];
-    m_p6 = p6;
+    m_input = &input;
+    m_castCollector = &castCollector;
+    m_startPointCollector = startPointCollector;
+    m_filter = filter;
+    m_collidableA = collA;
+    m_typeA = collA->getShape()->getType();
+    static_cast<hkpCollisionInput&>(m_shapeInput) = collInput;
+    m_shapeInput.m_config = config;
 
-    const hkTransform* tr = p2->m_motion;
-    int zero = 0;
-    hkVector4 d;
-    d.x = p3->m_from.x - tr->t.x;
-    d.y = p3->m_from.y - tr->t.y;
-    d.z = p3->m_from.z - tr->t.z;
-    d.w = p3->m_from.w - tr->t.w;
-    float f5 = p3->m_f5;
+    hkpBroadPhase::hkpCastAabbInput castInput;
+    hkVector4 path;
+    path.setSub4(input.m_to, collA->getTransform().getTranslation());
+    m_shapeInput.setPathAndTolerance(path, input.m_startPointTolerance);
 
-    m_diff.x = d.x;
-    m_diff.y = d.y;
-    m_diff.z = d.z;
-    m_diff.w = d.w;
-
-    float lenSq = d.x * d.x + d.y * d.y + d.z * d.z;
-    float len = (float)sqrt(lenSq);
-    m_len = len;
-    *(float*)&m_p5[1] = f5;
-
-    hkAabb aabb;
-    p2->m_shape->getAabb(*tr, p3->m_f5, aabb);
-
-    hkLocalData local;
-    local.zero = zero;
-    local.center.x = aabb.min.x * 0.5f + aabb.max.x * 0.5f;
-    local.center.y = aabb.min.y * 0.5f + aabb.max.y * 0.5f;
-    local.center.z = aabb.min.z * 0.5f + aabb.max.z * 0.5f;
-    local.center.w = aabb.min.w * 0.5f + aabb.max.w * 0.5f;
-
-    local.max.x = local.center.x + d.x;
-    local.max.y = local.center.y + d.y;
-    local.max.z = local.center.z + d.z;
-    local.max.w = local.center.w + d.w;
-
-    local.half.x = (aabb.max.x - aabb.min.x) * 0.5f;
-    local.half.y = (aabb.max.y - aabb.min.y) * 0.5f;
-    local.half.z = (aabb.max.z - aabb.min.z) * 0.5f;
-    local.half.w = (aabb.max.w - aabb.min.w) * 0.5f;
-
-    m_f4 = p3->m_f4;
-    void (__thiscall **vtbl)(void*, const void*, void*) = *(void (__thiscall ***)(void*, const void*, void*))p1;
-    vtbl[0x50 / 4](p1, &local, this);
+    {
+        hkAabb aabb;
+        collA->getShape()->getAabb(collA->getTransform(), input.m_startPointTolerance, aabb);
+        castInput.m_from.setInterpolate4(aabb.m_min, aabb.m_max, 0.5f);
+        castInput.m_to.setAdd4(castInput.m_from, path);
+        castInput.m_halfExtents.setSub4(aabb.m_max, aabb.m_min);
+        castInput.m_halfExtents.mul4(0.5f);
+    }
+    m_shapeInput.m_maxExtraPenetration = input.m_maxExtraPenetration;
+    broadphase.castAabb(castInput, *this);
 }

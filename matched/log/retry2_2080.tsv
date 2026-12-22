@@ -1,0 +1,3 @@
+00bd6cc0	100.0	900	5	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 23.3%: really ShapeCaster ctor (vptr + hkAllCdBodyPairCollector member); stock hkTransform copy ctor, stock reset() chain, novtable base, POD hkSimplePropertyValue arg, inplace array size store first
+00bdc550	100.0	190	4	/O2 /Gy	improved from 17.5%: identified as hkpWorldLinearCaster::linearCast (8 args); stock Havok FPU source, member store order + castInput declared before path via sink
+00a875c0	100.0	127	2	/O2 /Gy	improved from 21.9%: identified as hkpListAgent::processCollision; stock calcTimInfo + hkLocalBuffer + hkAgent1nMachine_Process (7 args), first compile

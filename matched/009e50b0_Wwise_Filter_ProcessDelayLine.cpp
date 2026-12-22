@@ -1,13 +1,9 @@
-// STATUS: 7.8% (reordered tap multiply-add + cached p0 = m_pTap[0])
+// STATUS: 49.0% (gains copied into a local struct array, p[5] array; xmm/gpr allocation of the 5-tap loop still differs: original spills gain 4 and keeps 4 temps)
 // FUNCTION: 0x009e50b0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 
-extern float g_fTap1;
-extern float g_fTap2;
-extern float g_fTap3;
-extern float g_fTap4;
-extern float g_fTap0;
+extern float g_fTapGain[5];
 
 struct DelayFilter {
     float* m_pTap[5];      // 0x00..0x10
@@ -22,28 +18,20 @@ struct DelayFilter {
 };
 
 void DelayFilter::Filter_ProcessDelayLine(float* in_pSrc, float* out_pDst, unsigned int in_uFrames) {
-    float f0 = g_fTap0; float* p0 = m_pTap[0];
-    float f1 = g_fTap1;
-    float f2 = g_fTap2;
-    float f3 = g_fTap3;
-    float f4 = g_fTap4;
-
+    struct { float g[5]; } cs;
+    float* c = cs.g;
     float* p[5];
-    p[0] = m_pTap[0];
-    p[3] = m_pTap[3];
-    p[4] = m_pTap[4];
-    p[2] = m_pTap[2];
+    unsigned int i;
+    for (i = 0; i < 5; i++) c[i] = g_fTapGain[i];
+    for (i = 0; i < 5; i++) p[i] = m_pTap[i];
     unsigned int uRem = m_uRem;
-    p[1] = m_pTap[1];
 
-    if (in_uFrames < uRem) {
+    if (uRem > in_uFrames) {
         unsigned int uCount = in_uFrames;
         do {
-            float fOld = *p[0];
-            *p[0] = *in_pSrc;
-            float fSum = ((f1 * *p[1] + f3 * *p[3]) + f2 * *p[2]) + (f4 * *p[4]++) + f0 * fOld;
+            float fIn = *in_pSrc++; float fOld = *p[0]; *p[0] = fIn;
+            float fSum = *p[1] * c[0] + *p[3] * c[2] + *p[2] * c[1] + c[3] * *p[4]++ + fOld * c[4];
             *out_pDst++ = fSum;
-            in_pSrc++;
             p[0]++;
             p[1]++;
             p[2]++;
@@ -56,9 +44,8 @@ void DelayFilter::Filter_ProcessDelayLine(float* in_pSrc, float* out_pDst, unsig
             do {
                 unsigned int uCount = uRem;
                 do {
-                    float fOld = *p[0];
-                    *p[0] = *in_pSrc++;
-                    float fSum = (*p[1] * f1 + *p[3] * f3) + (*p[2] * f2) + (f4 * *p[4]) + (fOld * f0);
+                    float fIn = *in_pSrc++; float fOld = *p[0]; *p[0] = fIn;
+                    float fSum = *p[1] * c[0] + *p[3] * c[2] + *p[2] * c[1] + c[3] * *p[4] + fOld * c[4];
                     *out_pDst++ = fSum;
                     p[0]++;
                     p[1]++;
@@ -80,16 +67,12 @@ void DelayFilter::Filter_ProcessDelayLine(float* in_pSrc, float* out_pDst, unsig
                     }
                 }
                 uRem = m_uRem;
-                if (in_uFrames - uDone <= uRem) {
+                if (uRem >= in_uFrames - uDone) {
                     uRem = in_uFrames - uDone;
                 }
             } while (uDone < in_uFrames);
         }
     }
 
-    m_pTap[1] = p[1];
-    m_pTap[2] = p[2];
-    m_pTap[0] = p[0];
-    m_pTap[3] = p[3];
-    m_pTap[4] = p[4];
+    for (i = 0; i < 5; i++) m_pTap[i] = p[i];
 }

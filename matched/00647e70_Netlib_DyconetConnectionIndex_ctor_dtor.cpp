@@ -1,4 +1,8 @@
-// STATUS: 88.2% Same size. Initial copy scheduling, temporary stores and register allocation differ.
+// STATUS: MATCH
+template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -14,7 +18,7 @@ void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 
 extern LogObj* g_statusLogA;                        // 0x153d1cc
 extern LogObj* g_statusLogB;                        // 0x153d1b8
-extern LogObj* g_statusLogC;                        // 0x153d1a8
+static LogObj* g_statusLogC;                        // 0x153d1a8
 
 #define LAZYLOG(G, P, L) \
     P = G; \
@@ -52,7 +56,8 @@ struct Registry {
 extern Registry g_registry;
 extern const char* g_trunkNames[];
 struct TextValue {
-    union { volatile char text[64]; int aligned[16]; };
+    union { char text[64]; int aligned[16]; };
+    virtual void Format();
     TextValue() { text[0] = 0; }
 };
 struct Id {
@@ -78,16 +83,16 @@ struct DyconetConnectionIdentifier : IdString, PadId, Id {
         lo = src->lo; hi = src->hi; text[0] = 0;
     }
 };
-struct DyconetConnectionIndex : TextValue, Index {
+struct DyconetConnectionIndex : Index, TextValue {
     virtual void Format();
     DyconetConnectionIndex(int n = 0) : Index(n) {}
     void Set(const DyconetConnectionIndex* other) {
         const Index* src = other;
-        value = src->value;
+        { int& q = value; q = src->value; }
         text[0] = 0;
     }
     void Advance() {
-        value = (value + 1) & 31;
+        value = J_((value + 1) & 31);
         text[0] = 0;
     }
 };
@@ -134,23 +139,26 @@ void DyconetConnection::Create(int* a, int* b, int* c, int* d, int trunk, Sessio
     endpoint = session.endpoint;
     address = session.address;
     LogObj* logger;
-    if (state != 0) {
+    if (J_(this)->state != 0) {
         LAZYLOG(g_statusLogA, logger, 2)
         int lv = logger->cfg->level;
         if (logger->level >= lv)
-            Log_FormatMessage(logger, "%s: having to force disconnection before creation", name.value);
+            Log_FormatMessage(logger, "%s: having to force disconnection before creation", J_(name.value));
         Disconnect(Reason(16));
     }
     if (!session.endpoint.data[0] && !session.address.data[0])
         g_registry.Register(&session);
     local = true;
     Initialize(a, b, c, d, trunk);
-    localId.Generate();
+    DyconetConnectionIdentifier* li = &localId;
     {
-        LAZYLOG(g_statusLogB, logger, 1)
+        li->Id::Generate();
+        logger = g_statusLogB;
+        li->text[0] = 0;
+        if (logger == 0) { GetCS()->Enter(); logger = g_statusLogB; if (logger == 0) { static LogObj s(1, "dyconet:status"); logger = &s; g_statusLogB = logger; } GetCS()->Leave(); }
         int lv = logger->cfg->level;
         if (logger->level >= lv)
-            Log_FormatMessage(logger, "trunk %s local dyconet connection identifier=%s", g_trunkNames[trunk], localId.String());
+            Log_FormatMessage(logger, "trunk %s local dyconet connection identifier=%s", J_(g_trunkNames[trunk]), localId.String());
     }
     DyconetConnectionIndex zero(0);
     next.Set(&zero);
@@ -161,7 +169,7 @@ void DyconetConnection::Create(int* a, int* b, int* c, int* d, int trunk, Sessio
     Tick now;
     GetTime(&now);
     started = now;
-    state = 5;
+    VOL_(state) = 5;
     id.Set(&localId);
     index.Set(&localIndex);
     {

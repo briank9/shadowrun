@@ -1,0 +1,2 @@
+00b58220	100.0	2300	29	/O2 /Gy /GS-	improved from 0.0%: MATCH; stock hkpDashpotAction::applyAction, non-volatile timer stamps in block scopes + union {lo; factor} with const hkReal& factor, slot struct {posA; dpos}, one no-code self-assign s.dpos.x = s.dpos.x before the first setMul4 (per-site copy)
+009e50b0	49.0	1000	17	/O2 /Gy /arch:SSE	improved from 7.8%: COMPILER 1310; gains copied into a local struct array + p[5] array, uRem clamp as uRem >= n-done; 5-tap loop xmm/gpr allocation still differs (original spills gain 4 to its home)
