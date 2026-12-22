@@ -1,1 +1,1 @@
-00b07ea0	0.0	600	0	-	skipped: 5297B x87 Havok capsule/triangle linear-cast (callees 00b07330 ClipSegmentWithPlanes, 00af8be0, 00b06c60, 00b05b00) with 25-case switch, no ref source; asm in matched/scratch/retry2_143_info.txt, needs a dedicated multi-session effort
+00b07ea0	19.1	0	~70 (+knobs 540s)	/O2 /Gy /EHsc	GSK linear cast (hkGsk simplex switch); all calls/cases/blocks match, insn-aligned 81-83%; static TriangleSweepTest copied in for its register ABI; left: ebx role, latch header dup, frame +0x10, x87 order
