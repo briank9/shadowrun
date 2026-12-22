@@ -1,0 +1,2 @@
+00bed4d0	100.0	900	16	/O2 /Gy	improved from 52.7%: MATCH; tail limit read via the s->limit(i,j) helper (constraints reloaded) + stock setState, values = J_(J_(s->values + 1)) join (knobs)
+00a8d770	97.8	2400	33	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	improved from 10.1%: ported sister 00a8d560 shape; left: m_parent store + vtable load order vs end/m_motion stores before getContainer (00a91be0 ctor forms, ctor/locals positions, inline receivers, join pairs, barrier+order random sink: no gain)

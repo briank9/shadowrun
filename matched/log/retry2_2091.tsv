@@ -1,0 +1,3 @@
+00b7e991	81.4	2400	24	/O1 /Oy- /Gy	unchanged: tail vcall forms (track->props[j] test+call gives the target reload but id push not hoisted), cmp operand forms, val forms, knobs 286 variants: no gain
+00636250	94.7	1800	16	default	improved from 49.4%: success-branch copy Operation* pl = J_(player) after the static log keeps player in a callee-saved reg and drops the cached constant 1; this ebx/edi and pl edi/ebx swap left
+00662ff0	89.0	1500	14	default	improved from 52.9%: memberwise Vec3 operator= (3 dword moves), unsigned i = J_(idx.v) for names index/log arg, refs[idx.v]++ read fresh; index esi vs ebx and logger B ebx vs esi left

@@ -1,5 +1,6 @@
-// STATUS: 52.7% x87 loop matches through the flags test, then VS2005 groups bone and axis offsets before the base and changes end registers, 537 vs 536 bytes
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
     void setZero() { x = y = z = w = 0.0f; }
@@ -41,7 +42,7 @@ void Physics_FindMaxPenetration(Solver* s, int* outBone, int* outAxis, float* ou
     Pair delta;
     delta.a.setZero();
     delta.b.setZero();
-    Pair* values = s->values + 1;
+    Pair* values = J_(J_(s->values + 1));
     int bestBone = -1;
     int bestAxis = -1;
     for (int i = s->count - 1; i >= 0; --i) {
@@ -66,7 +67,7 @@ void Physics_FindMaxPenetration(Solver* s, int* outBone, int* outAxis, float* ou
         } while (++j < 3);
     }
     if (bestBone >= 0) {
-        int state = *outValue > s->constraints[bestBone].limits[bestAxis].upper ? 1 : 3;
+        int state = *outValue > s->limit(bestBone, bestAxis).upper ? 1 : 3;
         s->constraints[bestBone].setState(bestAxis, state);
         *outBone = bestBone;
         *outAxis = bestAxis;
