@@ -2997,3 +2997,12 @@ For the siblings (untested there) start from matched/006d1920_PixelStorm_TriTube
 - An uninitialised out-param sharing its slot with a later loop counter -> read it through an inline helper returning by value.
 - Big function with an inlined template method -> match the standalone copy nearby first; it proves the source form in seconds.
 - OPEN in 00742c90: 6 loads `[ofs + data]` against `[data + ofs]` in two inlined copy loops.
+
+## LESSONS: AI MAP LINK BUILDER (Dec 22; 005ee850 30.9 -> 99.9%, two stack reloads swapped before the reverse claim loop)
+- Repeat `noalias_sweep.py --singles` after every big structural fix: `Evaluate` (005ee1e0) did not show up at first, later its visible body alone moved 35.0 -> 99.6%.
+- `mov eax,edx; push eax` after `mov edx,[esi-4]`, with `add esi,-4` -> a `reverse_iterator` loop.
+- `mov edx,eax; xor edx,ecx; and edx,1; xor eax,edx`, then the same for 2, 4, 8 -> plain bitfield assignments inside a member `Set(const Bounds&, const Flags&)`; written at the call site cl merges them.
+- `cvtss2sd xmm,[mem]` on a vector just passed to a call -> visible body of that callee (00598270); `noalias` alone does not show it, so a flat noalias test does not rule out a body.
+- Sums where y is squared before x -> `X()/Y()/Z()` getters in the length TOGETHER with a difference built by `-=`.
+- `size()` called instead of inlined at a late site -> inline budget: `__forceinline` accessor, or move the loop into a `__forceinline` helper.
+- Local vector's `first` loaded twice, or the zero stores after its destructor merged -> a callee taking it by const reference has a visible body.
