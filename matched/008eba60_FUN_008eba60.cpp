@@ -1,7 +1,9 @@
-// STATUS: 90.4%
+// STATUS: MATCH
+// Applies the push of a hit to `obj`: picks the parameter set that contains `key` (or the default one), blends the
+// pitch of the hit direction with the set's own direction, scales by `weight` and calls the actor under the world lock.
 #include <math.h>
 
-extern const float g_zero, g_one, g_epsilon;
+extern const float g_zero, g_one, g_epsilon, g_halfPi;
 inline float FAbs(float x)
 {
     int i = *(int*)&x & 0x7fffffff;
@@ -14,21 +16,17 @@ struct Vec3 {
     Vec3(float v) : x(v), y(v), z(v) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
-    Vec3 operator-(const Vec3& v) const { return Vec3(x-v.x, y-v.y, z-v.z); }
+    Vec3 operator-(const Vec3& v) const { Vec3 r; r.x = x - v.x; r.y = y - v.y; r.z = z - v.z; return r; }
     Vec3 operator*(float t) const { Vec3 r; r.x=x*t; r.y=y*t; r.z=z*t; return r; }
+    float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
     void Scale(const Vec3& v) { x = v.x * x; y = v.y * y; z = v.z * z; }
+    static bool Near(float a, float b, float e) { return FAbs(a - b) <= e; }
     bool Near(const Vec3& v, const Vec3& e) const {
-        return FAbs(x - v.x) <= e.x && FAbs(y - v.y) <= e.y && FAbs(z - v.z) <= e.z;
-    }
-    // The supplied direction still uses a wider intermediate for length
-    // squared than the binary, which rounds before the square root.
-    void SetNormalizedDirection(const Vec3& v) {
-        float inv = 1.0f / (float)sqrt((double)(v.y*v.y + v.x*v.x + v.z*v.z));
-        x = v.x * inv; y = v.y * inv; z = v.z * inv;
+        return Near(x, v.X(), e.X()) && Near(y, v.Y(), e.Y()) && Near(z, v.Z(), e.Z());
     }
     void SetNormalized(const Vec3& v) {
-        float inv = 1.0f / sqrtf(v.y*v.y + v.x*v.x + v.z*v.z);
-        x = inv * v.x; y = inv * v.y; z = inv * v.z;
+        float inv = 1.0f / sqrtf(v.x*v.x + v.y*v.y + v.z*v.z);
+        x = v.x * inv; y = v.y * inv; z = v.z * inv;
     }
 };
 inline const Vec3& Epsilon() { static Vec3 v(g_epsilon); return v; }
@@ -38,8 +36,40 @@ struct Angles {
     float pitch, yaw, distance;
     Angles& FromVector(const Vec3&);                        // 00598270
 };
+inline bool Near(float a, float b)
+{
+    float delta = a - b;
+    unsigned bits = *(unsigned*)&delta & 0x7fffffff;
+    return *(float*)&bits <= g_epsilon;
+}
+
+inline Angles& Angles::FromVector(const Vec3& v)
+{
+    float zero = g_zero;
+    float horizontalSq = v.x * v.x + v.z * v.z;
+    distance = sqrtf(v.y * v.y + horizontalSq);
+    if (Near(distance, zero)) {
+        yaw = zero;
+        pitch = zero;
+        return *this;
+    }
+    float horizontal = sqrtf(horizontalSq);
+    if (Near(horizontal, zero)) {
+        yaw = zero;
+        pitch = v.y > zero ? -g_halfPi : g_halfPi;
+        return *this;
+    }
+    yaw = zero;
+    pitch = zero;
+    if (!Near(v.x, zero) || !Near(v.z, zero))
+        yaw = atan2f(v.x, v.z);
+    if (!Near(v.y, zero) || !Near(horizontal, zero))
+        pitch = -atan2f(v.y, horizontal);
+    return *this;
+}
 struct Mat {
     Vec3 right, up, forward, pos;
+    Vec3 Forward() const { return forward; }
     void Identity() {
         float z = g_zero, o = g_one;
         right.x=o; right.y=z; right.z=z;
@@ -81,7 +111,7 @@ struct Params {
     bool flatten;
     char pad39[3];
     int extra;
-    bool Contains(int);                                      // 007f5c00
+    bool Contains(unsigned);                                    // 007f5c00
 };
 
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
@@ -116,14 +146,13 @@ struct Damage {
     unsigned defaultParams;
     unsigned* params;
     int count;
-    bool FUN_008eba60(int, Actor*, int, int, const Vec3&, const Vec3&, int, int, bool, float, int);
+    bool FUN_008eba60(Actor*, Actor*, int, float, const Vec3&, const Vec3&, const Vec3&, unsigned, bool, float, float);
 };
 
 // FUNCTION: 008eba60
-bool Damage::FUN_008eba60(int, Actor* obj, int, int, const Vec3& point, const Vec3& dir,
-                          int, int key, bool configure, float weight, int)
+bool Damage::FUN_008eba60(Actor*, Actor* obj, int, float, const Vec3& point, const Vec3& dir,
+                          const Vec3&, unsigned key, bool configure, float weight, float)
 {
-        Vec3 d;
     Params* fallback = Resolve<Params>(defaultParams);
     Params* p = fallback;
     int n = count;
@@ -137,13 +166,13 @@ bool Damage::FUN_008eba60(int, Actor* obj, int, int, const Vec3& point, const Ve
     if (!p) return false;
     Vec3 unit;
     if (dir.Near(Zero(), Epsilon())) {
-        d = Vec3(Resolve<Body>(obj->body)->pos) - point;
+        Vec3 d = Vec3(Resolve<Body>(obj->body)->pos) - point;
         if (d.Near(Zero(), Epsilon()))
             unit = Up();
         else
             unit.SetNormalized(d);
     } else {
-        unit.SetNormalizedDirection(dir);
+        unit.SetNormalized(dir);
     }
     if (p->flatten) {
         unit.y = 0.0f;
@@ -151,22 +180,20 @@ bool Damage::FUN_008eba60(int, Actor* obj, int, int, const Vec3& point, const Ve
             unit.z = 1.0f;
     }
 
-    struct DirectionBlend { Angles a; Vec3 axis; Angles b; } tmp;
-    Angles& b = tmp.b;
-    Angles& a = tmp.a;
-    Angles euler;
+    Angles a, b;
     a.FromVector(unit);
     b.FromVector(p->direction);
-    float pitch = (1.0f - p->blend) * p->blend + a.pitch * b.pitch;
+    float pitch = (1.0f - p->blend) * a.pitch + p->blend * b.pitch;
     __declspec(align(16)) Mat m;
     m.Identity();
+    Angles euler;
     euler.pitch = pitch;
     euler.yaw = a.yaw;
     euler.distance = 0.0f;
     m.SetFromEulerAngles(euler);
+    const Vec3& axis = m.Forward();
     float amount = (1.0f - weight) * p->low + p->high * weight;
-    tmp.axis = Vec3(m.forward);
-    Vec3 force = tmp.axis * amount;
+    Vec3 force = axis * amount;
     force.Scale(p->scale);
     if (!obj->type->IsAncestorOf(g_bipedType) || !obj->GetFlag(Resolve<void>(obj->state))) {
         ScopedLock lock;

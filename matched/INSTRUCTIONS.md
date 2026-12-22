@@ -3268,3 +3268,11 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Eye position nearly right, operand order does nothing -> named references before it: `const Frame* frame = ...; const Frame& f = *frame; const Vec3& pos = f.pos;` (26 wrong instructions without them).
 - Only eax/ecx/edx rotated from one block on -> they are handed out in turn, and a block that was later merged away can shift them: test the same statement in both arms and compare the register order (tr.py in matched/scratch/hard_comp13/), not the score.
 - OPEN: 006c38b0, rotation in the 0x38 lookup and the particle loop, each solved alone, not together. 006c6b60, esi and edi swapped (64-bit handle compare) and the eye position.
+
+## LESSONS: HIT PUSH (Dec 22; 008eba60 90.4 -> 100%)
+- Operand or conversion order wrong in an inlined normalize and no form of the normalize helps -> change the inline COMPARE just before it: `Near(float a, float b, float e)` by value, arguments read through getters (57 -> 98%).
+- `mulsd` roles wrong in a blend and term order does nothing -> read the slots of both factors: the source FORMULA may be wrong (here `(1-t)*t + a*b` instead of `(1-t)*a + t*b`; the byte score hid it).
+- 12-byte vector stored to its own slot and never read, frame too small without it -> `const Vec3& axis = m.Forward();`, a by-value getter bound to a reference. A struct that only groups locals to get their slots right is a sign of this.
+- Last product role and conversion order -> `operator-` that fills a local Vec3 one component at a time instead of returning `Vec3(...)` (also 005f3f00).
+- Find the block that matters: used dummy ints 0 to 31, each block scored separately; then look for the natural form.
+- OPEN: 008ee680 (76.9%). Its clamp is a plain `if (count > 50) count = 50;` whose local lost its register; one extra use of `this` in the second loop makes clamp and slots exact, but no natural source for it is known. Drafts with 38 wrong instructions (was 64) in matched/scratch/hard_reg2/.
