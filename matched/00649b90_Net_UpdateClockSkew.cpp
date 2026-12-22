@@ -1,4 +1,5 @@
-// STATUS: 88.3% Clock and counter sample slots, reloads and integer register allocation differ.
+// STATUS: 93.2% improved from 88.3%: one union {Duration d; TickPod tick;} for both duration stamps + the ReadCounter temp gives the 0x40 frame, J_(name) on two log calls fixes the scratch rotation. Left: u has 3 refs so it sorts before the three time sret slots (orig puts it after: one extra real use per time local or one fewer u store fixes it), first-block eax/edx swap, add esp,8 placement in the tail.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -32,15 +33,16 @@ extern LogObj* g_skewLog3;
 struct Duration {
     unsigned value;
     volatile unsigned high;
-    Duration() : high(0) {}
 };
+struct TickPod { unsigned value, high; };
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct Tick {
     unsigned value;
     unsigned high;
     Tick() {}
-    Duration operator-(const Tick& rhs) const { Duration t; t.value = value - rhs.value; return t; }
+    unsigned Sub(const Tick& rhs, Duration& t) const { t.high = 0; t.value = value - rhs.value; return t.value; }
+    Duration& SubR(const Tick& rhs, Duration& t) const { t.high = 0; t.value = value - rhs.value; return t; }
     Tick& operator=(const Tick& rhs) {
         value = rhs.value;
         high = rhs.high;
@@ -89,8 +91,11 @@ struct Peer {
 // FUNCTION: 00649b90
 void Peer::Net_UpdateClockSkew(Tick sent, Tick received, Tick requestSent, Tick requestReceived)
 {
-    int flight = (received - requestSent).value;
-    int process = (sent - requestReceived).value;
+    union { Duration d; TickPod tick; } u;
+    u.d.high = 0;
+    int flight = received.value - requestSent.value;
+    u.d.high = 0;
+    int process = sent.value - requestReceived.value;
     int half = (flight - process) / 2;
     latency = half < 0 ? 0 : half;
     int diff = sent.value - received.value;
@@ -100,7 +105,7 @@ void Peer::Net_UpdateClockSkew(Tick sent, Tick received, Tick requestSent, Tick 
     int lv = p->cfg->level;
     if (p->level >= lv)
         Log_FormatMessage(p, "%s: receiveTimestamp=%d, requestSentTimestamp=%d, sendTimestamp=%d, requestReceiveTimestamp=%d, timeInFlight=%d, remoteProcessTime=%d, instantaneousLatency=%d, instantaneousClockSkew=%d",
-            name, received.value, requestSent.value, sent.value, requestReceived.value, flight, process, latency, instant);
+            J_(name), received.value, requestSent.value, sent.value, requestReceived.value, flight, process, latency, instant);
     latencyStats.Add(latency);
     skewStats.Add(instant);
 
@@ -109,7 +114,7 @@ void Peer::Net_UpdateClockSkew(Tick sent, Tick received, Tick requestSent, Tick 
     if (q->level >= lv2) {
         Tick now = ReadTime();
         Log_FormatMessage(q, "%s: time:%d:instantaneous clock skew:%d:instantaneous latency:%d",
-            name, now.value, instant, latency);
+            J_(name), now.value, instant, latency);
     }
     if (state == 7) {
         LAZY_LOG(r, g_skewLog3, 1, "dyconet:skew")
@@ -124,8 +129,7 @@ void Peer::Net_UpdateClockSkew(Tick sent, Tick received, Tick requestSent, Tick 
     previous = current;
     Tick now = ReadTime();
     int offset = instant;
-    Tick tmp;
-    Tick counter = *ReadCounter(&tmp);
+    Tick counter = *ReadCounter((Tick*)&u.tick);
     current.clock = now;
     current.counter = counter;
     current.skew = offset;
