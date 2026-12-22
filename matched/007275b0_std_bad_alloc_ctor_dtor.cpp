@@ -1,4 +1,4 @@
-// STATUS: 90.9% Append evaluates actor handle before bucket lookup and spills this at list insertion, 636 vs 632 bytes
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /MD
 #include <new>
 
@@ -123,7 +123,8 @@ void Controller::Add(Actor* actor, const Data* data, int maxCount)
         buckets.Resize(n, 0);
         for (int i = 0; i < n; ++i) {
             Bucket* b = new Bucket;
-            b->id = setup->ResolveIndexed(i)->id;
+            Info* inf = setup->ResolveIndexed(i);
+            b->id = inf->id;
             buckets.first[i] = b;
         }
     }
@@ -147,7 +148,8 @@ void Controller::Add(Actor* actor, const Data* data, int maxCount)
                 }
             }
         }
-        buckets.first[i]->list.PushBack(Ref(actor));
+        Bucket* b = buckets.first[i];
+        b->list.PushBack(Ref(actor));
         ++buckets.first[i]->count;
         return;
     }

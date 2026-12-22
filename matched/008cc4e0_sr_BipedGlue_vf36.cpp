@@ -1,19 +1,44 @@
-// STATUS: 92.6% real std::list (push_back/clear) fixed the list block; left: mulsd roles in the PointVelocity cross product (its out-of-line twin 008c9480 has our roles) and the x term of dir.Dot3(horizontal)
-// DOES: [Physics] Collects the climbable contacts of a walking character and computes how hard it pushes against a wall.
-// NAME: sr::BipedGlue::vf36
+// STATUS: 93.4% real VS2005 std::list<ClimbableContact*,GameAlloc> fixed the BuyNode temp store; inlined PointVelocity cross mulsd roles (ang vs d dest) and post-Normalize dot y-cvt order remain (inert to term/store order, leaf forms, casts, pins, dummy refs, decl position, Equals forms).
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
-#include <new>
 #include <list>
+#include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);   // 0x4665d0
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                               // 0x1942e4c
 extern void* g_arrayHeap;                            // 0x11e86d8
+
+template<class T> class GameAlloc {
+public:
+  typedef T value_type; typedef T* pointer; typedef T& reference;
+  typedef const T* const_pointer; typedef const T& const_reference;
+  typedef unsigned int size_type; typedef int difference_type;
+  template<class U> struct rebind { typedef GameAlloc<U> other; };
+  GameAlloc() throw() {}
+  GameAlloc(const GameAlloc&) throw() {}
+  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
+  pointer address(reference x) const { return &x; }
+  const_pointer address(const_reference x) const { return &x; }
+  pointer allocate(size_type n) {
+    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), g_arrayHeap);
+    if (!p) throw std::bad_alloc();
+    return (pointer)p;
+  }
+  pointer allocate(size_type n, const void*) { return allocate(n); }
+  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, g_arrayHeap); }
+  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
+  void destroy(pointer p) { p->~T(); }
+  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
+};
+template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
 #include <math.h>
 #pragma intrinsic(sqrt, fabs, acos)
 
 extern const float kZero;                            // 0xf1b18c
 extern const float kEpsilon;                         // 0xf1b174
 inline float Abs(float f) { int i = *(int*)&f & 0x7fffffff; return *(float*)&i; }
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -99,34 +124,8 @@ struct ClimbableContact {
     }
     static void operator delete(void* p) { Mem_FreeOrRelease(p, g_heap); }
 };
-template<class T> class GameAlloc {
-public:
-  typedef T value_type; typedef T* pointer; typedef T& reference;
-  typedef const T* const_pointer; typedef const T& const_reference;
-  typedef unsigned int size_type; typedef int difference_type;
-  template<class U> struct rebind { typedef GameAlloc<U> other; };
-  GameAlloc() throw() {}
-  GameAlloc(const GameAlloc&) throw() {}
-  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
-  pointer address(reference x) const { return &x; }
-  const_pointer address(const_reference x) const { return &x; }
-  pointer allocate(size_type n) {
-    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), g_arrayHeap);
-    if (!p) throw std::bad_alloc();
-    return (pointer)p;
-  }
-  pointer allocate(size_type n, const void*) { return allocate(n); }
-  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, g_arrayHeap); }
-  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
-  void destroy(pointer p) { p->~T(); }
-  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
-};
-template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
+typedef std::list<ClimbableContact*, GameAlloc<ClimbableContact*> > ContactList;
 
-
-struct ContactList : std::list<ClimbableContact*, GameAlloc<ClimbableContact*> > {
-    void Add(ClimbableContact* p) { push_back(p); }
-};
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 namespace sr {
@@ -150,10 +149,9 @@ void BipedGlue::vf36(ContactArray* array, Biped* biped, Vec3 input)
     Vec4 dir;
     Struct_CopyWithZeroTail(&dir, &input);
     biped->material = 0x3b;
-        count = 0;
+    count = 0;
     for (ContactList::iterator it = contacts.begin(); it != contacts.end(); ++it) delete *it;
     contacts.clear();
-
     for (int i = 0; i < array->count; ++i) {
         Contact& hit = array->data[i];
         Vec4 normal = hit.normal;

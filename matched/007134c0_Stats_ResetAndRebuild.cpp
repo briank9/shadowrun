@@ -1,10 +1,9 @@
-// STATUS: 91.2% frame has one extra 4-byte slot (profile index temp does not share the list-iterator slot), so esp offsets shift; profile global loaded into eax not ecx; real size 1279 (TSV 1276)
+// STATUS: MATCH
 extern "C" int __cdecl wcscmp(const wchar_t* a, const wchar_t* b);
 #pragma intrinsic(wcscmp)
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t* d, unsigned n, const wchar_t* s);
 extern "C" int __cdecl Mem_CompareBytesN(const void* a, const void* b, int n);   // 0x636b90
 void w__vsnwprintf_s(wchar_t* buf, unsigned n, const wchar_t* fmt, ...);        // 0x711f00
-void __stdcall Obj_IsStateTwoForIndex(const int& idx);                      // 0x6303d0
 
 extern char Netlib_LiveAdvertisedGame_RTTI_Type_Descriptor[];
 extern char sr_SrLiveAdvertisedGame_RTTI_Type_Descriptor[];
@@ -110,10 +109,16 @@ extern Lobby g_lobby;   // 0x11b6430
 
 struct Session { char pad[0xc]; unsigned level; char pad2[4]; int mode; };
 extern Session* g_session;   // 0x153cb1c
-struct Profile { char pad[0x2d0]; unsigned index; };
+struct Profile {
+    char pad[0x2d0];
+    unsigned index;
+    bool IsStateTwoForIndex(const unsigned& idx);   // 0x6303d0 (thiscall: this in ecx)
+    bool CheckIndex(unsigned n) { return IsStateTwoForIndex(n); }
+};
 extern Profile* g_profile;   // 0x1279fd8
 extern Net* g_net;           // 0x1277b7c
 extern char g_debugMaps;     // 0x1953f7c
+void ExtUse(int*);   // never called: marks `locked` address-taken without turning stack packing off
 
 static __forceinline int FindSlot(const Id& id, const wchar_t* name) {
     for (int i = 0; i < g_lobby.count; i++) {
@@ -123,14 +128,7 @@ static __forceinline int FindSlot(const Id& id, const wchar_t* name) {
     return -1;
 }
 
-static __forceinline void CheckProfile() { unsigned idx = g_profile->index; if (idx < 4) Obj_IsStateTwoForIndex(idx); }
-struct Iter {
-    ListNode* n;
-    Iter(ListNode* p) : n(p) {}
-    bool operator!=(const Iter& o) const { return n != o.n; }
-    void operator++() { n = n->next; }
-    LiveGame* operator*() const { return n->game; }
-};
+static __forceinline void CheckProfile() { unsigned idx = g_profile->index; if (idx < 4) g_profile->CheckIndex(idx); }
 // FUNCTION: 007134c0
 void Stats_ResetAndRebuild(bool rebuild, bool idle)
 {
@@ -168,12 +166,11 @@ skip:
             g_browser.CallVtbl8IfIdle();
         } else if (g_browser.enabled) {
             GameList* list = g_browser.list;
-            Iter n(list->first), end(&list->end);
-            for (; n != end; ++n) {
-                SrLiveGame* g = (SrLiveGame*)__RTDynamicCast(*n, 0, Netlib_LiveAdvertisedGame_RTTI_Type_Descriptor,
+            for (ListNode* n = list->first; n != &list->end; n = n->next) {
+                SrLiveGame* g = (SrLiveGame*)__RTDynamicCast(n->game, 0, Netlib_LiveAdvertisedGame_RTTI_Type_Descriptor,
                                                             sr_SrLiveAdvertisedGame_RTTI_Type_Descriptor, 0);
                 Id id = g->id;
-                volatile int locked = 0;
+                int locked = 0; if (0) ExtUse(&locked);
                 int slot = L->count;
                 if (!net->refreshAll)
                     slot = FindSlot(id, g->name);
