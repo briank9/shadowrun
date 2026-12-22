@@ -1,4 +1,5 @@
-// STATUS: 49.4% Scoped static log initialization and custom delete reproduce both paths, register reuse for 1 and the player pointer differs, 545 vs 543 bytes
+// STATUS: 94.7% success-branch player copy J_(player) (after the static log) keeps it in a callee-saved reg; this ebx vs edi and player edi vs ebx swapped, a few scratch regs rotated
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct CS {
     void Enter();
     void Leave();
@@ -79,13 +80,14 @@ void GameSession::OnPlayerJoinLeave() {
     Operation* player = *pending;
     if (err == 0) {
         SESSION_LOG(p, g_successLog);
+        Operation* pl = J_(player);
         if (p->level >= p->cfg->level)
-            Log_FormatMessage(p, "Successfully %s %s player", player->action == 0 ? "added" : "removed",
-                              player->slot < 4 ? "local" : "remote");
-        if (playerCount && player) {
-            if (player->action == 0)
+            Log_FormatMessage(p, "Successfully %s %s player", pl->action == 0 ? "added" : "removed",
+                              pl->slot < 4 ? "local" : "remote");
+        if (playerCount && pl) {
+            if (pl->action == 0)
                 ++*playerCount;
-            else if (player->action == 1)
+            else if (pl->action == 1)
                 --*playerCount;
         }
     } else {

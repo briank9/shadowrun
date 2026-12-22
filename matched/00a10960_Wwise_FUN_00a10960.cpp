@@ -1,7 +1,7 @@
 // FUNCTION: 0x00a10960
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
-// STATUS: 50.1%
+// STATUS: 99.6% preheader constant loads: scale before -1.0f (original -1.0f first)
 
 #include <math.h>
 
@@ -84,11 +84,12 @@ void CAkPinkNoiseGen::Execute(float* out_pfBuf, unsigned long in_uNumFrames) {
                 idx >>= 1;
                 zeros++;
             }
-            m_fSum -= m_pState[zeros];
+            float* p = &m_pState[zeros];
+            m_fSum -= *p;
             m_uSeed = m_uSeed * 0xbb38435 + 0x3619636b;
             float r = (float)(int)m_uSeed * (1.0f / 2147483648.0f);
             m_fSum += r;
-            m_pState[zeros] = r;
+            *p = r;
         }
         m_uSeed = m_uSeed * 0xbb38435 + 0x3619636b;
         float white = (float)(int)m_uSeed * (1.0f / 2147483648.0f);
@@ -102,8 +103,8 @@ void CAkPinkNoiseGen::Execute(float* out_pfBuf, unsigned long in_uNumFrames) {
         m_uEnvCounter++;
         s *= m_fEnvVal;
         s *= m_ramp.Tick();
-        if (s < -1.0f) s = -1.0f;
-        else if (s > 1.0f) s = 1.0f;
+        if (!(s > -1.0f)) s = -1.0f;
+        else if (!(s < 1.0f)) s = 1.0f;
         *out_pfBuf++ = s;
 
         m_uSamplePos++;

@@ -1,5 +1,8 @@
-// STATUS: 88.6% 828 bytes including tables, 631 in TSV. Stack and terminal decode differ. Kept four decoded property slots over invalid one-slot indexing.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
+// Notes: sister of matched/00b361b0 (same file). 8-byte Query {offset; property[1]} (the frame is 0x214), plain buf,
+// PROPERTY8 join J_((unsigned)pc[-1]), TERM32 split hi/c3/c4 form, separate key variable with key = cmd - 0x30.
+template<class T> inline T J_(T x) { return x ? x : x; }
 struct hkOstream {
     void* vptr;
     void* writer;
@@ -32,11 +35,7 @@ struct Results {
 typedef unsigned char Byte;
 struct Query {
     unsigned offset;
-    volatile unsigned property[4];
-    void operator=(const Query& other) {
-        offset = other.offset;
-        property[0] = other.property[0];
-    }
+    unsigned property[1];
 };
 static __forceinline unsigned read16(const Byte* p) {
     return (p[0] << 8) + p[1];
@@ -63,8 +62,9 @@ struct MoppFindAll {
 void MoppFindAll::Interpret(const Query* query, const Byte* pc)
 {
     Query local;
+    unsigned key;
     for (;;) {
-        unsigned cmd = *pc;
+        int cmd = *pc;
         switch (cmd) {
         case 1: case 2: case 3: case 4:
         case 0x10: case 0x11: case 0x12: case 0x13:
@@ -114,9 +114,8 @@ void MoppFindAll::Interpret(const Query* query, const Byte* pc)
         }
         case 0x60: case 0x61: case 0x62: case 0x63:
             {
-                unsigned value = pc[1];
                 pc += 2;
-                local.property[cmd - 0x60] = value;
+                local.property[cmd - 0x60] = J_((unsigned)pc[-1]);
             }
             goto property;
         case 0x64: case 0x65: case 0x66: case 0x67:
@@ -133,23 +132,30 @@ void MoppFindAll::Interpret(const Query* query, const Byte* pc)
             break;
         }
         default: {
-            __declspec(align(8)) char buf[512];
+            char buf[512];
             hkErrStream stream(buf, sizeof(buf));
             stream << "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkMoppBvTreeShape has been pointed at invalid mopp data.\n";
             g_error->message(3, 0x1298fedd, buf, ".\\collide\\mopp\\machine\\hkMoppFindAllVirtualMachine.cpp", 305);
             break;
         }
         case 0x50:
-            cmd = pc[1];
+            key = pc[1];
             goto terminal;
         case 0x51:
-            cmd = read16(pc + 1);
+            key = read16(pc + 1);
             goto terminal;
         case 0x52:
-            cmd = read24(pc + 1);
+            key = read24(pc + 1);
             goto terminal;
         case 0x53:
-            cmd = read32(pc + 1);
+            {
+                unsigned hi = ((pc[1] << 8) + pc[2]) << 16;
+                unsigned c3 = pc[3];
+                unsigned c4 = pc[4];
+                c3 = J_(c3) << 8;
+                c4 += hi;
+                key = c3 + J_(c4);
+            }
             goto terminal;
         case 0x30: case 0x31: case 0x32: case 0x33:
         case 0x34: case 0x35: case 0x36: case 0x37:
@@ -159,9 +165,9 @@ void MoppFindAll::Interpret(const Query* query, const Byte* pc)
         case 0x44: case 0x45: case 0x46: case 0x47:
         case 0x48: case 0x49: case 0x4a: case 0x4b:
         case 0x4c: case 0x4d: case 0x4e: case 0x4f:
-            cmd += -0x30;
+            key = cmd - 0x30;
         terminal:
-            results->append(query->offset + cmd);
+            results->append(query->offset + key);
             return;
         case 0:
             return;

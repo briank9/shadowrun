@@ -1,101 +1,175 @@
-// FUNCTION: 00a8d770
-// STATUS: 10.3% - timer read placed after a barrier as in the matched monitor-stream siblings
-// FLAGS: /O1 /Gy
+// STATUS: 97.8% ported from sister 00a8d560 (BvTree getPenetrations + earlyOut break); childBody.m_parent store + shapeB vtable load scheduled after the end-pointer and m_motion stores (same diff as the sister); store order/ctor/barrier/noalias/restrict/volatile-field/knobs all no-ops
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+
 #include <intrin.h>
-extern "C" void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long g_tlsMonitor_195b8f8;
-extern unsigned long g_tlsMem_195b754;
-struct MonStream { char pad[4]; char* cur; char pad2[4]; char* end; };
-__forceinline void MonBegin2(unsigned int a, unsigned int b) {
-    MonStream* s = (MonStream*)TlsGetValue(g_tlsMonitor_195b8f8);
-    if (s->cur < s->end) {
-        unsigned int* p = (unsigned int*)s->cur;
-        p[0] = a; p[3] = b;
-        _ReadWriteBarrier();
-        unsigned int t = (unsigned int)__rdtsc();
-        p[1] = t;
-        s->cur = (char*)(p + 4);
-    }
-}
-__forceinline void MonEnd(unsigned int a) {
-    MonStream* s = (MonStream*)TlsGetValue(g_tlsMonitor_195b8f8);
-    if (s->cur < s->end) {
-        unsigned int* p = (unsigned int*)s->cur;
-        p[0] = a;
-        _ReadWriteBarrier();
-        unsigned int t = (unsigned int)__rdtsc();
-        p[1] = t;
-        s->cur = (char*)(p + 3);
-    }
-}
-struct MemMgr { void Free(void* p, int size, int tag); };
-struct hkTransform { char pad[0x40]; void SetMulInverseMul(void* a, void* b); };
-struct hkArrayU32 {
+
+extern char g_00fc9640[];
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkMonitorTlsIndex;
+extern unsigned long g_hkMemoryTlsIndex;
+
+struct hkMonitorStream {
+    char pad00[4];
+    unsigned int* m_current; // 0x04
+    char pad08[4];
+    unsigned int* m_end;     // 0x0c
+};
+
+struct hkThreadMemory {
+    void deallocateChunk(void* p, int nbytes, int type);
+};
+
+struct __declspec(align(16)) hkTransform {
+    char data[0x40];
+    void setMulInverseMul(const hkTransform& a, const hkTransform& b);
+};
+
+struct __declspec(align(16)) hkAabb {
+    char data[0x20];
+};
+
+struct hkShapeContainer {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void* getChildShape(int key, char* buf) const; // 0x14
+};
+
+struct hkShape {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual hkShapeContainer* getContainer() const; // 0x10
+    virtual void v5();
+    virtual void getAabb(const hkTransform& t, float tolerance, hkAabb& out) const; // 0x18
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void queryAabb(const hkAabb& aabb, void* hits) const; // 0x28
+    char pad04[8];
+    unsigned int m_type; // 0x0c
+};
+
+struct hkCdBody {
+    const hkShape* m_shape;        // 0x00
+    unsigned int m_shapeKey;       // 0x04
+    const hkTransform* m_motion;   // 0x08
+    const hkCdBody* m_parent;      // 0x0c
+};
+
+struct hkBool {
+    char m_bool;
+};
+
+struct hkShapeCollectionFilter {
+    virtual hkBool* isCollisionEnabled(hkBool* out, const void* input, const hkCdBody* a, const hkCdBody* b, const hkShapeContainer* cont, unsigned int key) const;
+};
+
+struct hkCollisionInput {
+    char* m_dispatcher;                    // 0x00
+    float m_tolerance;                     // 0x04
+    hkShapeCollectionFilter* m_filter;     // 0x08
+};
+
+struct hkInplaceArray {
     unsigned int* m_data;
     int m_size;
     int m_capacityAndFlags;
-    ~hkArrayU32() {
+    unsigned int m_storage[128];
+
+    __forceinline hkInplaceArray() : m_data(m_storage), m_size(0), m_capacityAndFlags(0x80000080) {}
+    __forceinline ~hkInplaceArray() {
         if ((m_capacityAndFlags & 0x80000000) == 0) {
-            ((MemMgr*)TlsGetValue(g_tlsMem_195b754))->Free(m_data, (m_capacityAndFlags & 0x3fffffff) * 4, 0x15);
+            int cap = m_capacityAndFlags & 0x3fffffff;
+            hkThreadMemory* mem = (hkThreadMemory*)TlsGetValue(g_hkMemoryTlsIndex);
+            mem->deallocateChunk(m_data, cap * sizeof(unsigned int), 0x15);
         }
     }
 };
-struct Shape {
-    int type;
-    virtual void v00();
-    virtual void v04();
-    virtual void v08();
-    virtual void v0c();
-    virtual void* GetContainer();
-    virtual void GetChild(unsigned int key, void* buf);
-    virtual void GetAabb(float tol, void* shape, void* t, void* outAabb);
-    virtual void v1c();
-    virtual void v20();
-    virtual void v24();
-    virtual void QueryAabb(void* aabb, hkArrayU32* out);
+
+struct __declspec(align(16)) ShapeBuffer {
+    char data[512];
 };
-struct Filter { virtual bool* IsCollisionEnabled(bool* res, void* inp, void* bodyA, void* bodyB, void* cont, unsigned int key); };
-struct CdBody { Shape* shape; char pad04[0x04]; void* transform; };
-struct Disp {
-    char pad00[0x0c];
-    int typeA;
-    char pad10[0x184];
-    unsigned char table[1024];
-    char pad594[0x404];
-    void (__cdecl* fns[100])(CdBody*, CdBody*, void*, void*);
+
+void ExtUse(void*);
+template<class T> inline T J_(T x){ return x ? x : x; }
+typedef void (__cdecl *AgentProcessFn)(const hkCdBody*, const hkCdBody*, const hkCollisionInput*, struct hkCdBodyPairCollector*);
+struct hkCdBodyPairCollector {
+    void* vtbl;
+    char m_earlyOut;
 };
-struct Input { float f00; float f04; Filter* filter; };
-struct Output { char pad00[0x04]; unsigned char done; };
-void __cdecl Havok_hk_00a8d770(CdBody* bodyA, CdBody* bodyB, Input* inp, Output* out) {
-    MonBegin2(0xfceb50, 0xfcdeb8);
-    hkTransform t;
-    t.SetMulInverseMul(bodyB->transform, bodyA->transform);
-    char aabb[0x20];
-    bodyA->shape->GetAabb(inp->f04, bodyA->shape, &t, aabb);
-    unsigned int buf[128];
-    hkArrayU32 hits;
-    hits.m_data = buf;
-    hits.m_size = 0;
-    hits.m_capacityAndFlags = 0x80000080;
-    bodyB->shape->QueryAabb(aabb, &hits);
-    MonEnd(0xfceb40);
-    int typeA = bodyA->shape->type;
-    void* cont = bodyB->shape->GetContainer();
-    for (int i = 0; i < hits.m_size; ++i) {
-        unsigned int key = hits.m_data[i];
-        bool ok;
-        if (*inp->filter->IsCollisionEnabled(&ok, inp, bodyA, bodyB, cont, key)) {
-            char childBuf[0x1f0];
-            void* child = &childBuf[0];
-            bodyB->shape->GetChild(key, childBuf);
-            CdBody tmpB;
-            tmpB.shape = (Shape*)child;
-            tmpB.transform = bodyB->transform;
-            Disp* d = (Disp*)bodyA->shape;
-            unsigned char idx = d->table[(typeA << 5) + ((Shape*)child)->type];
-            d->fns[idx](bodyA, &tmpB, inp, out);
-            if (out->done) break;
-        }
+
+// FUNCTION: 00a8d770
+extern "C" void __cdecl Havok_hk_00a8d770(const hkCdBody* bodyA, const hkCdBody* bodyB, const hkCollisionInput* input, hkCdBodyPairCollector* collector) {
+    union { unsigned stamp; unsigned int* end; } u;
+    hkMonitorStream* mon = (hkMonitorStream*)TlsGetValue(g_hkMonitorTlsIndex);
+    if (mon->m_current < mon->m_end) {
+        unsigned int* cur = mon->m_current;
+        cur[0] = (unsigned int)"TtBvTree";
+        cur[3] = (unsigned int)"StQueryTree";
+        if (0) ExtUse(&u.stamp);
+        _ReadWriteBarrier();
+        u.stamp = (unsigned)__rdtsc(); _ReadWriteBarrier();
+        cur[1] = u.stamp;
+        mon->m_current = cur + 4;
     }
-    MonEnd(0xfc9640);
+
+    hkTransform tAB;
+    tAB.setMulInverseMul(*bodyB->m_motion, *bodyA->m_motion);
+
+    hkAabb aabb;
+    bodyA->m_shape->getAabb(tAB, input->m_tolerance, aabb);
+
+    const hkShape* shapeB = bodyB->m_shape;
+    hkInplaceArray hits;
+    shapeB->queryAabb(aabb, &hits);
+
+    hkMonitorStream* mon2 = (hkMonitorStream*)TlsGetValue(g_hkMonitorTlsIndex);
+    if (mon2->m_current < mon2->m_end) {
+        unsigned int* cur = mon2->m_current;
+        cur[0] = (unsigned int)"StNarrowPhase";
+        if (0) ExtUse(&u.stamp);
+        _ReadWriteBarrier();
+        u.stamp = (unsigned)__rdtsc(); _ReadWriteBarrier();
+        cur[1] = u.stamp;
+        mon2->m_current = cur + 3;
+    }
+
+    unsigned int typeA = bodyA->m_shape->m_type;
+    unsigned int* it = hits.m_data;
+    u.end = it + hits.m_size;
+    hkCdBody childBody;
+    childBody.m_parent = bodyB;
+    childBody.m_motion = bodyB->m_motion;
+    const hkShapeContainer* cont = shapeB->getContainer();
+
+    while (it != u.end) {
+        hkBool res;
+        if (input->m_filter->isCollisionEnabled(&res, input, bodyA, bodyB, cont, *it)->m_bool) {
+            ShapeBuffer buf;
+            hkShape* childShape = (hkShape*)cont->getChildShape(*it, buf.data);
+            childBody.m_shapeKey = *it;
+            childBody.m_shape = childShape;
+            char* disp = input->m_dispatcher;
+            unsigned int idx = (unsigned char)disp[childShape->m_type + (typeA << 5) + 0x194];
+            AgentProcessFn fn = *(AgentProcessFn*)(disp + idx * 0x14 + 0x998);
+            fn(bodyA, &childBody, input, collector);
+            if (collector->m_earlyOut) break;
+        }
+        ++it;
+    }
+
+    hkMonitorStream* mon3 = (hkMonitorStream*)TlsGetValue(g_hkMonitorTlsIndex);
+    if (mon3->m_current < mon3->m_end) {
+        unsigned int* cur = mon3->m_current;
+        cur[0] = ((int)g_00fc9640);
+        if (0) ExtUse(&u.stamp);
+        _ReadWriteBarrier();
+        u.stamp = (unsigned)__rdtsc(); _ReadWriteBarrier();
+        cur[1] = u.stamp;
+        mon3->m_current = cur + 3;
+    }
 }
