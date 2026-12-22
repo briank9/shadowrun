@@ -1,9 +1,10 @@
 // COMPILER: RTM
-// STATUS: 96.3% - old hacks removed, natural source form; Real size 617 (TSV 599). Registration and alias-count load order differ, then LEA builds the wildcard bound instead of MOV
+// STATUS: MATCH - RTM compiler; the flag is a hkBool with operator=(bool)
 // FLAGS: /O2 /Gy /GS-
 const char* Debug_HavokShapeTypeName(int type);
 int hkSnprintf(char* dest, int size, const char* format, ...);
 
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = (char)b; } operator bool() const { return m_bool != 0; } hkBool& operator=(bool e) { m_bool = (char)e; return *this; } };
 struct hkCollisionDispatcher {
     struct Alternate {
         int type, alternate;
@@ -15,7 +16,7 @@ struct hkCollisionDispatcher {
     typedef DebugEntry DebugRow[32];
 
     char pad[0x1ce0];
-    bool registered;
+    hkBool registered;
     char pad1CE1;
     bool checkOverrides;
     Alternate* alternates;

@@ -1,4 +1,4 @@
-// STATUS: 99.7% - old hacks removed, natural source form; handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); 327/327B) removed __declspec(align(8)) on CacheIter<Entity> and swapped e.tag/e.obj order (28.0%->98.2%); only diffs: e.obj/e.tag store order and v/r stack offset +4B
+// STATUS: MATCH - Make() writes to r.h, not to the start of the record; resolver form of matched siblings
 // Level_ProcessEntityList: resolves the owner handle at this+0x40, walks the owner's cached entity list; for each
 // entity finds its sub-list, and for every item there builds a record from the item's position (+0.25 height)
 // and pushes it to the entity.
@@ -8,7 +8,7 @@ struct Item {
   Vec4* GetPos(Vec4* out, int i);          // 0x59e740
 };
 struct Conv {
-  void Make(Rec* out, Item* it, Vec4* p);  // 0x595db0
+  void Make(float* out, Item* it, Vec4* p);  // 0x595db0
 };
 struct Sub { Conv* conv; };
 struct Game { char pad_0[0x3c0]; Sub* sub; };
@@ -74,7 +74,7 @@ void Level::ProcessEntityList()
         it2.Release();
         Vec4 v;
         Rec r;
-        conv->Make(&r, i, i->GetPos(&v, 0));
+        conv->Make(&r.h, i, i->GetPos(&v, 0));
         r.h = r.h + 0.25;
         e->Push(&r, 1);
       }

@@ -1,24 +1,13 @@
-// FUNCTION: 0x00a87ad0
-// STATUS: PARTIAL (6.0%)
-extern void* g_colVtbl;
-extern void __stdcall hk_00a89d60(void* p1, void* p2, void* p3, void* col);
-struct Collector {
-    void* vtbl;
-    unsigned char flag;
-    char pad[3];
-    void* ptr;
-};
-struct hkSymmetricAgentLinearCast {
-    void __stdcall vf02(void* p1, void* p2, void* p3, void* p4);
-};
-void __stdcall hkSymmetricAgentLinearCast::vf02(void* p1, void* p2, void* p3, void* p4) {
-    Collector a;
-    Collector b;
-    a.flag = 0;
-    b.flag = 0;
-    a.vtbl = &g_colVtbl;
-    b.vtbl = &g_colVtbl;
-    a.ptr = p4;
-    b.ptr = &a;
+// STATUS: MATCH - static __stdcall method, not a thiscall; two real collector classes
+// FLAGS: /O2 /Gy
+struct hkCdPointCollector8 { virtual void addCdPoint(void*); bool m_earlyOut; hkCdPointCollector8() : m_earlyOut(false) {} };
+struct hkFlipCollector8 : hkCdPointCollector8 { virtual void addCdPoint(void*); hkCdPointCollector8& m_target; hkFlipCollector8(hkCdPointCollector8& t) : m_target(t) { } };
+void hk_00a89d60(void* p1, void* p2, void* p3, void* col);
+struct hkSymmetricAgentLinearCast { static void __stdcall vf02(void* p1, void* p2, void* p3, hkCdPointCollector8* p4); };
+// FUNCTION: 00a87ad0
+void __stdcall hkSymmetricAgentLinearCast::vf02(void* p1, void* p2, void* p3, hkCdPointCollector8* p4)
+{
+    hkFlipCollector8 a(*p4);
+    hkFlipCollector8 b((hkCdPointCollector8&)a);
     hk_00a89d60(p1, p2, p3, &b);
 }

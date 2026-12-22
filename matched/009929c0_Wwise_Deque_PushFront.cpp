@@ -1,32 +1,25 @@
-// STATUS: 35.6% (from twin 009de5d0)
-// FUNCTION: 009929c0
+// STATUS: MATCH - wrong parameter count (ret N of the original), Insert(index) on 8-byte items, not AddLast()
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-
-struct AkArray {
+struct AkPair99 { int a, b; };
+struct AkPairArray99 {
     unsigned int m_uReserved;
-    void** m_pItems;
-    void** m_pEnd;
-
-    bool GrowArray(unsigned int in_uGrowBy);
-
-    void** AddLast() {
-        unsigned int cElements = (unsigned int)(m_pEnd - m_pItems);
-        if (cElements >= m_uReserved) {
-            if (!GrowArray(8))
-                return 0;
-        }
-        if (cElements < m_uReserved)
-            return m_pEnd++;
-        return 0;
-    }
-
-    void** AddLast(void* in_rItem);
+    AkPair99* m_pItems;
+    AkPair99* m_pEnd;
+    bool GrowArray(unsigned int in_uGrowBy);                          // 0x9927c0
+    AkPair99* Insert(unsigned int in_uIndex);
 };
-
-void** AkArray::AddLast(void* in_rItem) {
-    void** pItem = AddLast();
-    if (pItem)
-        *pItem = in_rItem;
-    return pItem;
+// FUNCTION: 009929c0
+AkPair99* AkPairArray99::Insert(unsigned int in_uIndex) {
+    unsigned int cElements = (unsigned int)(m_pEnd - m_pItems);
+    if (cElements >= m_uReserved && !GrowArray(8))
+        return 0;
+    if (cElements < m_uReserved) {
+        AkPair99* p = m_pEnd++;
+        for (; p > m_pItems + in_uIndex; --p) {
+            p->a = p[-1].a; p->b = p[-1].b;
+        }
+        return m_pItems + in_uIndex;
+    }
+    return 0;
 }

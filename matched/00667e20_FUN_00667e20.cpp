@@ -1,16 +1,19 @@
-// STATUS: 28.1%
-// FLAGS: /O1 /Gy /MD
-extern char g_00f0afe0[];
-struct BaseObj {
-    int a0; int a4; void* vt; unsigned char b; char pad1[0x43]; int c50; int c54;
-    BaseObj() { a0 = 0; b = 0; vt = (void*)g_00f0afe0; c50 = 0; c54 = (int)0x80000000u; }
-};
-struct Obj : BaseObj {
-    char pad2[0x70]; int c8; int cc;
-    Obj(int x, int y);
+// STATUS: MATCH - wrong parameter count (ret N of the original), user identifier with a 64-bit key assigned from a temporary
+// FLAGS: /O2 /Gy /MD
+struct Key64 { unsigned lo, hi; __forceinline Key64() {} __forceinline Key64(unsigned a) : lo(a) {} __forceinline Key64(unsigned a, unsigned b) : lo(a), hi(b) {} };
+struct PKey { Key64 k; PKey() { k = Key64(0, 0x80000000); } };
+struct Moniker { virtual void Format(); char name[64]; Moniker() { name[0] = 0; } };
+struct __declspec(align(8)) UserIdentifier : Moniker { int pad_44; PKey key; UserIdentifier() {} };
+struct KeyedUser667 {
+    Key64 head;
+    UserIdentifier user;
+    char pad_58[0x70];
+    int c8; int cc;
+    KeyedUser667(int x, int y);
 };
 // FUNCTION: 00667e20
-Obj::Obj(int x, int y) {
-    a4 = (int)0xffff0000u;
-    c8 = y; cc = x;
+KeyedUser667::KeyedUser667(int x, int y) : head(0) {
+    head.hi = 0xffff0000;
+    c8 = y;
+    cc = x;
 }

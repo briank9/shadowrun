@@ -1,4 +1,4 @@
-// STATUS: 17.5% (from twin 004d0eb0)
+// STATUS: MATCH - wrong parameter count (ret N of the original), Vec::InsertAt(index, value)
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -32,36 +32,15 @@ template<class T> struct Vec {
     int reserved;
     Array<T> arr;
     __forceinline void Reserve(int n, const int& keep) { if (n > reserved) reserved = n; if (n > arr.capacity) arr.ResizeKeep(reserved, keep); }
+    void InsertAt(int at, const T& v);
     __forceinline void SetCount(int n) { Reserve(n, count); count = n; }
 };
 
-typedef Vec<unsigned short> WVec;
-void WVec_Finish(WVec* v);                            // 0x004d0d20
-
-struct Geo {
-    char pad_0[0x40];
-    int a40[2];        // +0x40
-    int a48;           // +0x48
-};
-
-struct __declspec(align(16)) Walker {
-    int d[0x50 / 4];
-    void Class_CopyStateFromParam(int p, int* a, int* b, float eps);   // 0x004cee30
-    void Mesh_TraverseEdgeCandidates(WVec* v, int n);                  // 0x004fa4d0
-};
-
-struct Owner {
-    char pad_0[0x170];
-    Geo* geo;          // +0x170
-    void FUN_00483ff0(WVec* v, int p);
-};
-
-// FUNCTION: 00483ff0
-void Owner::FUN_00483ff0(WVec* v, int p)
+template<class T> void Vec<T>::InsertAt(int at, const T& v)
 {
-    v->SetCount(0);
-    Walker w;
-    w.Class_CopyStateFromParam(p, geo->a40, &geo->a48, g_eps);
-    w.Mesh_TraverseEdgeCandidates(v, geo->a48);
-    WVec_Finish(v);
+    SetCount(count + 1);
+    for (int i = count - 1; i > at; --i) arr.data[i] = arr.data[i - 1];
+    arr.data[at] = v;
 }
+// FUNCTION: 00483ff0
+template struct Vec<int>;

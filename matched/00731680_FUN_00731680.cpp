@@ -1,23 +1,19 @@
-// STATUS: 3.3% (from twin 007316e0)
+// STATUS: MATCH - wrong parameter count (ret N of the original), index into 32-byte member sets
 struct Member { virtual ~Member(); };
-
-struct Obj {
-  char pad_0[0x6c];
-  Member* m_6c;
-  Member* m_70;
-  Member* m_74;
-  Member* m_78;
-  void ReleaseFourMembers();
+struct MemberSet { Member* a; Member* b; Member* c; Member* d; int pad_10[4]; };
+struct MemberSetOwner731 {
+  char pad_0[0x2c];
+  MemberSet sets[1];
+  void ReleaseSet(int i);
 };
-
 // FUNCTION: 00731680
-void Obj::ReleaseFourMembers() {
-  delete m_6c;
-  delete m_70;
-  delete m_74;
-  delete m_78;
-  m_6c = 0;
-  m_74 = 0;
-  m_70 = 0;
-  m_78 = 0;
+void MemberSetOwner731::ReleaseSet(int i) {
+  delete sets[i].a;
+  delete sets[i].b;
+  delete sets[i].c;
+  delete sets[i].d;
+  sets[i].a = 0;
+  sets[i].c = 0;
+  sets[i].b = 0;
+  sets[i].d = 0;
 }

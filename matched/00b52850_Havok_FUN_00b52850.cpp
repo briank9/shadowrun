@@ -1,26 +1,16 @@
-// STATUS: 15.0% (from twin 00b59f20)
-struct Vec {
-    int* data;
-    unsigned int count;
-    unsigned int capWord;
-};
-
-void Buffer_GrowDoubleCopy(Vec* v, int n);
-
-struct VecHolder {
-    char pad_0[0x80];
-    Vec vec;
-
-// FUNCTION: 00b52850
-    void Vec_PushBackDword(unsigned int value);
-};
-
-void VecHolder::Vec_PushBackDword(unsigned int value)
-{
-    Vec* v = &vec;
-    if (v->count == (v->capWord & 0x3fffffff)) {
-        Buffer_GrowDoubleCopy(v, 4);
+// STATUS: MATCH - wrong parameter count (ret N of the original), pair of ints
+// FLAGS: /O2 /Gy
+struct PtrPair528 { int a, b; PtrPair528(int x, int y) : a(x), b(y) {} };
+void Buffer_GrowDoubleCopy(void* v, int elemSize);                    // 0xa4dc60
+template<class T> struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    __forceinline void pushBack(const T& e) {
+        if (m_size == (m_capacityAndFlags & 0x3fffffff)) Buffer_GrowDoubleCopy(this, sizeof(T));
+        m_data[m_size++] = e;
     }
-    v->data[v->count] = value;
-    v->count = v->count + 1;
-}
+};
+struct PairHolder { char pad_0[0x18]; hkArray<PtrPair528> m_pairs; void addPair(int a, int b); };
+// FUNCTION: 00b52850
+void PairHolder::addPair(int a, int b) { m_pairs.pushBack(PtrPair528(a, b)); }

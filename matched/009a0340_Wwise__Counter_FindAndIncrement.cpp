@@ -1,11 +1,12 @@
+// STATUS: MATCH - wrong parameter count (ret N of the original), __stdcall, one exit
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
-// FUNCTION: 009a0340 ?FindAndInc@@YAJPAUObj@@J@Z
+// FUNCTION: 009a0340
 struct Ring {
     int pad00;
     long* m_begin;
     long* m_end;
-    void AllocNextSlot(long val);
+    void AllocNextSlot(long val); __forceinline long* Find(long v) { long* it = m_begin; long* e = m_end; while (it != e) { if (*it == v) break; ++it; } return it != e ? it : 0; }
 };
 
 struct Obj {
@@ -16,23 +17,18 @@ struct Obj {
     unsigned char m_pending;
 };
 
-long __cdecl FindAndInc(Obj* obj, long val) {
-    long* it = obj->m_ring.m_begin;
-    long* end = obj->m_ring.m_end;
-    while (it != end && *it != val) {
-        ++it;
+long __stdcall FindAndInc(Obj* obj, long val) {
+    long r = 0x1c;
+    if (!obj->m_ring.Find(val)) {
+        long res = 0x1b;
+        if (obj->m_count < 0xff) {
+            res = 1;
+            obj->m_ring.AllocNextSlot(val);
+            ++obj->m_count;
+        }
+        if (obj->m_pending != 0)
+            --obj->m_pending;
+        r = res;
     }
-    if (it != end && it != 0) {
-        return 0x1c;
-    }
-    long res = 0x1b;
-    if (obj->m_count < 0xff) {
-        res = 1;
-        obj->m_ring.AllocNextSlot(val);
-        ++obj->m_count;
-    }
-    if (obj->m_pending != 0) {
-        --obj->m_pending;
-    }
-    return res;
+    return r;
 }

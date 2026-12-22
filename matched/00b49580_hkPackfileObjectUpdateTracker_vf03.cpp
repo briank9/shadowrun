@@ -1,23 +1,17 @@
-// STATUS: 9.2% (from twin 00b52800)
+// STATUS: MATCH - wrong parameter count (ret N of the original), 3 parameters, array behind m_data
 // FLAGS: /O2 /Gy
-void Grow(void*, int);
-struct Entry { int a,b,c; };
-struct Vec {
-    Entry* data;
-    int count, flags;
-    void append(const Entry& e) {
-        if (count == (flags & 0x3fffffff)) Grow(this, sizeof(Entry));
-        data[count] = e;
-        ++count;
+struct Fixup495 { int a, b, c; Fixup495(int x, int y, int z) : a(x), b(y), c(z) {} };
+void Buffer_GrowDoubleCopy(void* v, int elemSize);                    // 0xa4dc60
+template<class T> struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    __forceinline void pushBack(const T& e) {
+        if (m_size == (m_capacityAndFlags & 0x3fffffff)) Buffer_GrowDoubleCopy(this, sizeof(T));
+        m_data[m_size++] = e;
     }
 };
-struct Table {
-    int pad[3];
-    Vec entries;
-    void Add(int a, int b, int c);
-};
+struct PackfileData { char pad_0[0x24]; hkArray<Fixup495> m_fixups; };
+struct hkPackfileObjectUpdateTracker { virtual void v0(); int pad_4; PackfileData* m_data; void vf03(int a, int b, int c); };
 // FUNCTION: 00b49580
-void Table::Add(int a, int b, int c) {
-    Entry e = {a, b, c};
-    entries.append(e);
-}
+void hkPackfileObjectUpdateTracker::vf03(int a, int b, int c) { m_data->m_fixups.pushBack(Fixup495(a, b, c)); }

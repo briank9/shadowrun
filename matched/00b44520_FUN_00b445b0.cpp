@@ -1,4 +1,4 @@
-// STATUS: 71.7% copy of sister 00b445b0 (not yet a MATCH)
+// STATUS: MATCH - wrong parameter count (ret N of the original), (numBones, parents, count)
 // FLAGS: /O2 /Gy
 // hkaPose-like ctor: three hkArrays, the first set to one identity hkQsTransform, then init from the skeleton.
 struct hkArrayUtil { static void __cdecl _reserve(void* array, int numElem, int sizeElem); };
@@ -41,13 +41,13 @@ struct Pose {
   int m_x;                      // +0x20
   int m_y;                      // +0x24
   hkArray<int> m_c;             // +0x28
-  Pose(const Skeleton* s);
+  Pose(int numBones, void* parents, int count);
   void init(int n, void* p, int x);
 };
 
 // FUNCTION: 00b44520
-Pose::Pose(const Skeleton* s) : m_y(0) {
+Pose::Pose(int numBones, void* parents, int count) : m_y(0) {
   m_a.setSize(1);
   m_a.m_data[0] = hkQsTransform();
-  init(s->m_numBones, s->m_parents, s->m_bones->count);
+  init(numBones, parents, count);
 }

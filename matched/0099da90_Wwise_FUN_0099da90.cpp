@@ -1,53 +1,54 @@
-// STATUS: 8.0% (from twin 0099a2a0)
+// STATUS: MATCH - wrong parameter count (ret N of the original), 8-byte key by value, 12-byte items
 // FUNCTION: 0099da90
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
-struct Item {
-    int key;
-    int rest[9];
+struct PairKey99 { int a, b; bool operator==(const PairKey99& o) const { return a == o.a && b == o.b; } };
+struct PairItem99 {
+    PairKey99 key;
+    int value;
 };
 
-struct Iterator {
-    Item* pItem;
-    Iterator& operator++() { ++pItem; return *this; }
-    bool operator!=(const Iterator& r) const { return pItem != r.pItem; }
+struct PairIter99 {
+    PairItem99* pPairItem99;
+    PairIter99& operator++() { ++pPairItem99; return *this; }
+    bool operator!=(const PairIter99& r) const { return pPairItem99 != r.pPairItem99; }
 };
 
-struct AkArray {
+struct AkPairKeyArray99 {
     unsigned int m_uReserved;
-    Item* m_pItems;
-    Item* m_pEnd;
+    PairItem99* m_pPairItem99s;
+    PairItem99* m_pEnd;
 
-    Iterator Begin() { Iterator it; it.pItem = m_pItems; return it; }
-    Iterator End() { Iterator it; it.pItem = m_pEnd; return it; }
+    PairIter99 Begin() { PairIter99 it; it.pPairItem99 = m_pPairItem99s; return it; }
+    PairIter99 End() { PairIter99 it; it.pPairItem99 = m_pEnd; return it; }
 
-    Iterator FindEx(int in_key) {
-        Iterator it = Begin();
-        Iterator itEnd = End();
+    PairIter99 FindEx(PairKey99 in_key) {
+        PairIter99 it = Begin();
+        PairIter99 itEnd = End();
         while (it != itEnd) {
-            if (it.pItem->key == in_key)
+            if (it.pPairItem99->key == in_key)
                 break;
             ++it;
         }
         return it;
     }
 
-    void Erase(Iterator& in_rIter) {
-        Item* pItem = in_rIter.pItem;
-        Item* pLast = m_pEnd - 1;
-        while (pItem < pLast) {
-            pItem[0] = pItem[1];
-            ++pItem;
+    void Erase(PairIter99& in_rIter) {
+        PairItem99* pPairItem99 = in_rIter.pPairItem99;
+        PairItem99* pLast = m_pEnd - 1;
+        while (pPairItem99 < pLast) {
+            pPairItem99[0] = pPairItem99[1];
+            ++pPairItem99;
         }
         --m_pEnd;
     }
 
-    void Remove(int in_key);
+    void Remove(PairKey99 in_key);
 };
 
-void AkArray::Remove(int in_key) {
-    Iterator it = FindEx(in_key);
+void AkPairKeyArray99::Remove(PairKey99 in_key) {
+    PairIter99 it = FindEx(in_key);
     if (it != End())
         Erase(it);
 }

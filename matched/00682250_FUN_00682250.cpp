@@ -1,4 +1,4 @@
-// STATUS: 36.4% (from twin 0068d910)
+// STATUS: MATCH - wrong parameter count (ret N of the original), second user id and a bool by value
 namespace Netlib {
 struct Moniker {
     virtual void Format();
@@ -17,17 +17,17 @@ struct Message {
 };
 }
 namespace PCNetwork {
-extern unsigned messageType;
-struct PartyMemberResponseMessage : Netlib::Message {
-    Netlib::UserIdentifier user;
-    unsigned result;
+extern unsigned g_uint_0193e168;
+struct TwoUserMessage : Netlib::Message {
+    Netlib::UserIdentifier first;
+    Netlib::UserIdentifier second;
+    bool flag;
     virtual void Dispatch();
-    PartyMemberResponseMessage(unsigned, const Netlib::UserIdentifier&, const unsigned&);
+    TwoUserMessage(unsigned destination, const Netlib::UserIdentifier& a, const Netlib::UserIdentifier& b, bool f);
 };
-
 // FUNCTION: 00682250
-PartyMemberResponseMessage::PartyMemberResponseMessage(
-        unsigned destination, const Netlib::UserIdentifier& id, const unsigned& code)
-    : Message(messageType, destination), user(id), result(code) {
+TwoUserMessage::TwoUserMessage(unsigned destination, const Netlib::UserIdentifier& a,
+                               const Netlib::UserIdentifier& b, bool f)
+    : Message(g_uint_0193e168, destination), first(a), second(b), flag(f) {
 }
 }

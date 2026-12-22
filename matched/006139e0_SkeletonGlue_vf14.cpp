@@ -1,24 +1,26 @@
-// STATUS: 9.6% (from twin 005557e0)
-// FUNCTION: 006139e0
-struct SkeletonGlue;
-
-struct SnapItem {
-    void Invoke(SkeletonGlue* s);
-    void Refresh(SkeletonGlue* s);
-};
-
+// STATUS: MATCH - wrong parameter count (ret N of the original), (world, data)
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = (char)b; } };
+struct hkPropertyValue { unsigned m_data[2]; };
+struct hkpEntity { hkPropertyValue removeProperty(unsigned key); };     // 0xac18d0
+struct hkpWorld { hkBool removeEntity(hkpEntity* e); };                 // 0xaa48d0
+struct GlueWorld { char pad_0[0x154]; hkpWorld* m_world; };
 struct SkeletonGlue {
-    char pad_0[0x2e0];
-    SnapItem** items_2e0;
-    int count_2e4;
-    void vf14();
+    char pad_4[0x1c];
+    bool m_inWorld;
+    int m_numBodies;
+    int pad_28;
+    hkpEntity** m_bodies;
+    void cleanup(GlueWorld* w, void* o);                                 // 0x618a80
+    virtual void vf14(GlueWorld* w, void* o);
 };
-
-void SkeletonGlue::vf14()
+// FUNCTION: 006139e0
+void SkeletonGlue::vf14(GlueWorld* w, void* o)
 {
-    for (int i = 0; i < count_2e4; ++i) {
-        SnapItem* it = items_2e0[i];
-        it->Invoke(this);
-        it->Refresh(this);
+    for (int i = 0; i < m_numBodies; ++i) {
+        hkpEntity* e = m_bodies[i];
+        if (m_inWorld)
+            w->m_world->removeEntity(e);
+        e->removeProperty(0);
     }
+    cleanup(w, o);
 }

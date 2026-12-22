@@ -1,4 +1,4 @@
-// STATUS: 42.4% copied from near-twin 0078c810, which matches
+// STATUS: MATCH - wrong parameter count (ret N of the original), Resize(n, keep)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -79,6 +79,22 @@ template<class T> struct Array {
         }
         return *this;
     }
+    void ResizeKeep(int n, int keep) {
+        if (n == capacity) return;
+        if (n > 0) {
+            T* nd = new (g_allocDesc) T[n];
+            if (data) {
+                int c = keep < capacity ? keep : capacity;
+                while (c) { --c; nd[c] = data[c]; }
+                delete[] data;
+            }
+            data = nd;
+        } else {
+            delete[] data;
+            data = 0;
+        }
+        capacity = n;
+    }
     void Grow(int i) { if (i >= capacity) Resize(i + 1); }
     void SetSize(int n) { Resize(n); }
 };
@@ -104,5 +120,5 @@ struct V3c { float x, y, z; V3c() {} V3c& operator=(const V3c& o) { x = o.x; y =
 template struct Array<V3c >;
 template Archive& operator>> <V3c >(Archive&, Array<V3c >&);
 
-// FUNCTION: 004cef50 ?Resize@?$Array@UV4@@@@QAEXH@Z
+// FUNCTION: 004cef50 ?ResizeKeep@?$Array@UV4@@@@QAEXHH@Z
 void tw2_anchor_0050a1d0() {}

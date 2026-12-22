@@ -1,33 +1,16 @@
-// STATUS: 40.6% (from twin 0099de30)
-// FUNCTION: 0099ddb0
+// STATUS: MATCH - wrong parameter count (ret N of the original), {from, to} pair by value plus a time
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+struct AkPairT99 { unsigned int a, b; AkPairT99(unsigned int f, unsigned int t) : a(f), b(t) {} };
+struct AkTransitionList99 { int Add(AkPairT99 t, unsigned int time); };   // 0x99da30
+struct Entry99 { char pad_0[0x3c]; AkTransitionList99 m_transitions; };
+struct Pair99 { unsigned int key; Entry99* item; };
+struct KeyArray99 {
+    Pair99* m_pItems;
+    Pair99* m_pEnd;
 
-struct AkStateTransition {
-    unsigned int from;
-    unsigned int to;
-};
-
-struct Sub3c {
-    void Remove(AkStateTransition t);
-};
-
-struct Entry {
-    char pad[0x3c];
-    Sub3c m_sub3c;
-};
-
-struct Pair {
-    unsigned int key;
-    Entry* item;
-};
-
-struct KeyArray {
-    Pair* m_pItems;
-    Pair* m_pEnd;
-
-    __forceinline Pair* FindEx(unsigned int key) {
-        Pair* it = m_pItems;
+    __forceinline Pair99* FindEx(unsigned int key) {
+        Pair99* it = m_pItems;
         while (it != m_pEnd) {
             if (it->key == key)
                 break;
@@ -36,31 +19,25 @@ struct KeyArray {
         return it;
     }
 
-    __forceinline Entry** Exists(unsigned int key) {
-        Pair* it = FindEx(key);
+    __forceinline Entry99** Exists(unsigned int key) {
+        Pair99* it = FindEx(key);
         return (it != m_pEnd) ? &it->item : 0;
     }
 };
 
-struct Manager {
-    int pad[2];
-    KeyArray m_map;
-
-    int FUN_0099ddb0(unsigned int key, unsigned int a, unsigned int b, bool bFlag);
+struct Manager99 {
+    int pad_0[2];
+    KeyArray99 m_map;
+    int AddTransition(unsigned int key, unsigned int from, unsigned int to, unsigned int time, bool shared);
 };
-
-int Manager::FUN_0099ddb0(unsigned int key, unsigned int a, unsigned int b, bool bFlag) {
-    Entry** pp = m_map.Exists(key);
+// FUNCTION: 0099ddb0
+int Manager99::AddTransition(unsigned int key, unsigned int from, unsigned int to, unsigned int time, bool shared) {
+    Entry99** pp = m_map.Exists(key);
     if (pp) {
-        AkStateTransition t;
-        t.from = a;
-        t.to = b;
-        (*pp)->m_sub3c.Remove(t);
-        if (bFlag) {
-            t.from = b;
-            t.to = a;
-            (*pp)->m_sub3c.Remove(t);
-        }
+        if (!(*pp)->m_transitions.Add(AkPairT99(from, to), time))
+            return 2;
+        if (shared && !(*pp)->m_transitions.Add(AkPairT99(to, from), time))
+            return 2;
         return 1;
     }
     return 0x14;

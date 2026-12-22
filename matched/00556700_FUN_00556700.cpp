@@ -1,4 +1,4 @@
-// STATUS: 84.5% (from twin 005567d0)
+// STATUS: MATCH - wrong parameter count (ret N of the original), one parameter less than the twin
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc2;  // desc 0x01279918
 extern void* g_heap;
@@ -7,19 +7,19 @@ void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
 struct E8 { short a, b, c, d; E8& operator=(const E8& o) { c = o.c; a = o.a; d = o.d; b = o.b; return *this; } };
-struct Vec8 {
+struct ShortQuadVec556 {
     E8* data;
     int capacity;
-    void ResizeKeep(int n, int keep);
+    void ResizeKeep(int n);
 };
 
 // FUNCTION: 00556700
-void Vec8::ResizeKeep(int n, int keep) {
+void ShortQuadVec556::ResizeKeep(int n) {
     if (n == capacity) return;
     if (n > 0) {
         E8* nd = new (g_allocDesc2) E8[n];
         if (data) {
-            int c = keep < capacity ? keep : capacity;
+            int c = n < capacity ? n : capacity;
             while (c) { --c; nd[c] = data[c]; }
             delete[] data;
         }

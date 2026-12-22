@@ -1,5 +1,5 @@
+// STATUS: MATCH - wrong parameter count (ret N of the original), (t, out pointer)
 // FLAGS: /O2 /Gy /arch:SSE2
-// STATUS: 85.3% (from twin 006a4a40)
 struct Vec3 {
     float x, y, z;
     __forceinline Vec3 operator*(float k) const {
@@ -17,14 +17,14 @@ struct Vec3 {
         return r;
     }
 };
-struct Obj {
-    char npad5[4]; Vec3 a;
-    float s;
+struct Ray6a4 {
+    Vec3 a;
+    float pad_c;
     Vec3 b;
-    Vec3 compute();
+    void compute(float s, Vec3* out) const;
 };
 
 // FUNCTION: 006a4a40
-Vec3 Obj::compute() {
-    return b + (a * s);
+void Ray6a4::compute(float s, Vec3* out) const {
+    Vec3 d = a * s; out->x = b.x + d.x; out->y = b.y + d.y; out->z = b.z + d.z;
 }

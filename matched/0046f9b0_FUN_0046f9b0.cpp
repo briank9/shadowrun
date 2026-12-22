@@ -1,34 +1,38 @@
-// STATUS: 13.1% (from twin 0048b570)
+// STATUS: MATCH - wrong parameter count (ret N of the original), (key, value): replaces the string of an existing map entry
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void*, void*);
 extern void* g_heap;
-
 struct RcStr {
     char* p;
     long* Rc() const { return (long*)(p - 4); }
     RcStr& operator=(const RcStr& o) {
-        if (p != 0) {
-            if (InterlockedDecrement(Rc()) == 0)
-                Mem_FreeOrRelease(Rc(), g_heap);
-        }
+        if (p != 0 && InterlockedDecrement(Rc()) == 0)
+            Mem_FreeOrRelease(Rc(), g_heap);
         p = o.p;
         if (p != 0)
             InterlockedIncrement(Rc());
         return *this;
     }
 };
-
-struct Pair {
-    RcStr a;
-    RcStr b;
-    Pair& operator=(const Pair& o);
+struct Node { char pad_0[0x30]; RcStr value; };
+struct Iterator { Node* node; Iterator(Node* n) : node(n) {} };
+struct Map { int count; Node* head; Iterator FindKeyIndex(const int& key); };
+struct DirtyStringMap {
+    bool dirty;
+    char pad_4[8];
+    Map map;
+    bool SetExisting(const int& key, const RcStr& value);
 };
-
 // FUNCTION: 0046f9b0
-Pair& Pair::operator=(const Pair& o)
+bool DirtyStringMap::SetExisting(const int& key, const RcStr& value)
 {
-    a = o.a;
-    b = o.b;
-    return *this;
+    Map& m = map;
+    Node* n = m.FindKeyIndex(key).node;
+    if (n != m.head) {
+        n->value = value;
+        dirty = true;
+        return true;
+    }
+    return false;
 }

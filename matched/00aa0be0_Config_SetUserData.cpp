@@ -1,16 +1,16 @@
-// STATUS: 27.6%
-// FLAGS: /O1 /Gy /Gz
-// FUNCTION: 0x00aa0be0
+// STATUS: MATCH - file-static function, argument in eax
+// FLAGS: /O2 /Gy
 struct XmlNode {
     int a, b;
     XmlNode(void* node, const char* name);
     char* Check(char* outFlag);
     int* At(int idx);
 };
-void Config_SetUserData(void* node) {
+// FUNCTION: 00aa0be0
+static __declspec(noinline) void Config_SetUserData(void* node) {
     XmlNode n(node, "userData");
     char flag;
-    if (*n.Check(&flag)) {
-        *n.At(0) = 0;
-    }
+    if (*n.Check(&flag)) *n.At(0) = 0;
 }
+void* GetNode();
+void Config_SetUserDataUser() { Config_SetUserData(GetNode()); }

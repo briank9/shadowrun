@@ -1,4 +1,4 @@
-// STATUS: 15.2% (from twin 0052cdf0)
+// STATUS: MATCH - wrong parameter count (ret N of the original), method that returns its string by value (hidden pointer), not a free function
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
@@ -19,14 +19,19 @@ struct String {
     }
 };
 
-struct Pair {
-    String key;
-    int value;
-    Pair(const String& k, int v) : key(k), value(v) {}
+extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
+struct LogBuffer {
+    char pad_0[0x20];
+    String text;
+    void* handle;
+    void Log_FlushBuffers();
+    String Finish();
 };
-
 // FUNCTION: 00491bf0
-Pair MakePair(String key, int value)
+String LogBuffer::Finish()
 {
-    return Pair(key, value);
+    Log_FlushBuffers();
+    CloseHandle(handle);
+    handle = 0;
+    return text;
 }

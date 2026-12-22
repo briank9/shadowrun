@@ -1,4 +1,4 @@
-// STATUS: 93.9% - handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); only ebx/ebp swapped (entry param vs first resolved owner); code otherwise identical
+// STATUS: MATCH - standard handle resolver; the second (redundant) size test decides ebx/ebp
 struct Obj { int pad[4]; int size; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -6,23 +6,23 @@ extern HandleEntry g_HandleTable[];
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
   Obj* o = q->obj;
   unsigned t = q->tag;
-  HandleEntry e;
-  e.tag = t;
-  unsigned hh = h;
+  volatile HandleEntry e;
   e.obj = o;
-  unsigned __int64 a = ((volatile HandleEntry&)e).tag;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return ((volatile HandleEntry&)e).obj;
+  if (a == b) return e.obj;
   return 0;
 }
 
-__forceinline Obj* Res(const unsigned& h) { return Resolve(&g_HandleTable[h & 0xffff], h); }
 struct CRITICAL_SECTION_ { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_*);
 
 struct Hnd { unsigned h;
   __forceinline Obj* Get() const { return Resolve(&g_HandleTable[h & 0xffff], h); }
+ 
 };
 __forceinline bool operator==(const Hnd& a, const Hnd& b) { return a.Get() == b.Get(); }
 struct Lock { CRITICAL_SECTION_* cs;
@@ -60,18 +60,20 @@ struct Cache {
 // FUNCTION: 008a96c0
 void Cache::EnsureEntryCapacity(const Entry* e, int need) {
   Lock lock(&cs);
-  const Entry& r = *e;
   for (It it = v.begin(); it != v.end(); ) {
-    Obj* a = it->h0.Get();
-    Obj* b = r.h0.Get();
-    Obj* o;
-    if (a == b && (o = it->h4.Get()) != 0) {
-      if (o->size >= need)
-        return;
-      it = v.erase(it);
-    } else {
-      ++it;
+    if (it->h0.Get() == e->h0.Get()) {
+      Obj* o = it->h4.Get();
+      if (o != 0) {
+        int size = o->size;
+        if (size >= need)
+          return;
+        if (size < need) {
+          it = v.erase(it);
+          continue;
+        }
+      }
     }
+    ++it;
   }
-  v.push_back(r);
+  v.push_back(*e);
 }

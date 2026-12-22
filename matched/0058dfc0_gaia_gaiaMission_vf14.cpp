@@ -1,4 +1,4 @@
-// STATUS: 99.2% - old hacks removed, natural source form; handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); structure/calls/EH/stack identical; register allocation differs: original keeps this in ebx and spills the &lists[i] pointer, ours spills this and keeps &lists[i] in ebx (cascades through the inner loop) | improved from 45.3% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
+// STATUS: MATCH - standard handle resolver, name string read through a getter
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -11,7 +11,7 @@ struct WS {
   WS& operator=(const WS& o) { s = o.s; if (s != 0) InterlockedIncrement(Rc()); return *this; }
   WS(const WS& o) : s(o.s) { if (s != 0) InterlockedIncrement(Rc()); }
   ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease((long*)s - 1, DAT_011e86d8); }
-  void Append(const wchar_t* t);               // 0x4010fa
+  void Append(const wchar_t* t); const wchar_t* Str() const { return s; }               // 0x4010fa
   bool IsBlank() const;                        // 0x466dc0
 };
 
@@ -62,13 +62,13 @@ extern HandleEntry g_HandleTable[];
 __forceinline Item* Resolve(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
   Item* o = q->obj;
   unsigned t = q->tag;
-  HandleEntry e;
-  e.tag = t;
+  volatile HandleEntry e;
   unsigned hh = h;
-  ((volatile HandleEntry&)e).obj = o;
-  unsigned __int64 a = ((volatile HandleEntry&)e).tag;
+  e.obj = o;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return ((HandleEntry&)e).obj;
   return 0;
 }
 
@@ -126,10 +126,10 @@ void gaiaMission::vf14() {
          if (!nm->IsBlank()) {
           WS tmp;
           tmp = str;
-          tmp.Append(L"");
+          tmp.Append(L"\\");
           if (i == 6)
             tmp.Append(L"tone_");
-          tmp.Append(nm->s);
+          tmp.Append(nm->Str());
           g_folderMgr->Add(it, &tmp);
          }
         }
