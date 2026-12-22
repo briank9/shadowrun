@@ -1,0 +1,1 @@
+009608a0	99.9	4200	62	default	improved from 98.6%: slots fixed (16-byte unaligned volatile handle copy, vx/vy scalars, dp clamped by reference inside a 3-float local struct); yaw Diff/Rate load order fixed by a leaf copy + _ReadWriteBarrier(); left: pitch Diff/Rate load order (same barrier moves the clamp store early; accumulator/split-product forms no change)

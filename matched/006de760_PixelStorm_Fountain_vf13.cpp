@@ -1,4 +1,5 @@
-// STATUS: 82.6%
+// STATUS: 88.9% real math (old 82.6% had a wrong-leaf out.z); frame is and esp,-8 sub 0x6c vs -0x10 0x54 (pos/origin/velocity homes), SSE2 scheduling in the source transform and velocity rows. Alt matched/scratch/retry2_2954_l.cpp = right frame (86.2% bytes, insn 90.6%)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 extern float g_randScale;
 int Rand_NextWord(); // 0x487f60
@@ -37,7 +38,7 @@ struct Matrix {
     __forceinline void Transform(Vec3& out, Vec3 v) const {
         out.x = right.x * v.x + up.x * v.y + forward.x * v.z + pos.x;
         out.y = right.y * v.x + up.y * v.y + forward.y * v.z + pos.y;
-        out.z = right.z * up.z + v.x * v.y + forward.z * v.z + pos.z;
+        out.z = right.z * v.x + up.z * v.y + forward.z * v.z + pos.z;
     }
     __forceinline void Rotate(Vec3& out, Vec3 v) const {
         out.x = right.x * v.x + up.x * v.y + forward.x * v.z;
@@ -91,11 +92,11 @@ void Fountain::vf13(void* p, float* data, Instance* inst, Particle* out, Context
     Angles a;
     float r1 = Rand01();
 
-    float y = Rand01() * 6.28318548f;
+    float y = J_(Rand01() * 6.28318548f);
     float pitch = r1 * 3.14159274f - 1.57079637f;
     a.pitch = pitch;
-    a.radius = data[2];
     a.yaw = y;
+    a.radius = data[2];
     Vec3 point;
     point.SetAngles(a);
     point.x *= width->Eval(data);
@@ -104,12 +105,12 @@ void Fountain::vf13(void* p, float* data, Instance* inst, Particle* out, Context
     float low = minimum->Eval(data);
     float span = maximum->Eval(data) - low;
     if (span < 0.0f) span = 0.0f;
-    r1 = Rand01();
+    float r2 = Rand01();
 
-    y = Rand01() * 6.28318548f;
-    pitch = r1 * span - 1.57079637f + low;
-    a.yaw = y;
-    a.pitch = pitch;
+    float y2 = Rand01() * 6.28318548f;
+    float pitch2 = J_(r2 * span - 1.57079637f + low);
+    a.pitch = pitch2;
+    a.yaw = y2;
     a.radius = speed->Eval(data);
 
     const Matrix& right = inst->parent->transform;
@@ -167,9 +168,8 @@ void Fountain::vf13(void* p, float* data, Instance* inst, Particle* out, Context
     out->pos.y = pos.y + delta.y * t;
     out->pos.z = pos.z + delta.z * t;
     point.SetAngles(a);
-    Vec3 velocity;
+    Vec3& velocity = out->velocity;
     product.Rotate(velocity, point);
-    out->velocity = velocity;
     float dt = ctx->dt * t;
     out->pos.x += velocity.x * dt;
     out->pos.y += out->velocity.y * dt;

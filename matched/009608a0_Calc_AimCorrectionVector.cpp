@@ -1,5 +1,7 @@
-// STATUS: 98.6% Same size. Step() takes the angle diffs; e is align(8); ref-form clamp store moved dp's spill. Remaining: slot order (orig: yawStart/vx 0x38, yawEnd/yawRate/vy 0x3c, pitchDiff 0x40, yawDiff 0x44, dp 0x58; velocity x/y never share with the yaw temps here).
+// STATUS: 99.9% Same size. Slots match (16-byte unaligned HE16 e, vx/vy scalars, dp clamped by ref in a 3-float struct); yaw Diff/Rate load order fixed by `float yd = yawDiff; _ReadWriteBarrier();`. Left: pitchDiff/pitchRate load order (the same barrier fixes it but schedules the t.a store 2 insns early, 99.4%).
 #include <math.h>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #pragma intrinsic(fabs, sqrt)
 extern "C" __declspec(dllimport) int _finite(double);
 extern const float g_epsilon;
@@ -11,8 +13,13 @@ inline float Sign(float v) {
     if (v > g_epsilon) return 1.0f;
     return 0.0f;
 }
+template<class T> inline T Tn(T x){ return x ? x : x; }
+inline void ClampRef(float& v, float limit) {
+    if (v < -limit) v = -limit;
+    else if (v > limit) v = limit;
+}
 inline float ClampDelta(float value, float limit) {
-    if (value < -limit) { float& q = value; q = -limit; }
+    if (value < -limit) value = -limit;
     else if (value > limit) value = limit;
     return value;
 }
@@ -61,6 +68,7 @@ struct Smoother {
     float Step(float v, float* cur, float* dir, float max, float scale, float thr, float dt); // 0x89f180
 };
 struct HandleEntry { Smoother* obj; unsigned tag; };
+struct HE16 { Smoother* obj; unsigned tag; unsigned pad0, pad1; };
 extern HandleEntry g_HandleTable[];
 __forceinline Smoother* Resolve(volatile HandleEntry* p, unsigned h)
 {
@@ -120,38 +128,47 @@ void Anim::Calc_AimCorrectionVector(Settings* settings, float dt)
     __declspec(align(64)) Smoother* sm = Resolve(&g_HandleTable[settings->handle & 0xffff], settings->handle);
     if (!sm || desired == Angles::Zero()) return;
 
-    Vec3 velocity = Vec3::Zero();
-    float yawDiff, pitchDiff;
-    { float yawEnd = desired.yaw, yawStart = current.yaw;
+    Vec3::Zero();
+    float vx;
+    float vy;
+    float yawDiff;
+    float pitchDiff;
+    { float yawEnd = desired.yaw; float yawStart = current.yaw;
     Math_AngleDiffWrap(&yawDiff, &yawStart, &yawEnd); }
-    { float pitchEnd = desired.pitch, pitchStart = current.pitch;
+    { float pitchEnd = desired.pitch; float pitchStart = current.pitch;
     Math_AngleDiffWrap(&pitchDiff, &pitchStart, &pitchEnd); }
-    float pitch, yaw;
+    float pitch;
+    float yaw;
     ComputeScaleFactors(&pitch, &yaw);
     float yawRate = g_rates->Get(4, &id) * 4.0f;
     float pitchRate = g_rates->Get(4, &id) * 2.0f;
     float p = sm->Step(pitchDiff, &pitchTime, &pitchDir, sm->pitchMax, sm->pitchScale, 0.99f, dt);
-    float dp = ClampDelta(pitchDiff * pitchRate * p, pitch);
+    struct { float a, b, c; } t;
+    float pd = pitchDiff;
+    t.a = pd * pitchRate * p;
+    ClampRef(t.a, pitch);
     float y = sm->Step(yawDiff, &yawTime, &yawDir, sm->yawMax, sm->yawScale, 0.99f, dt);
-    float dy = ClampDelta(yawDiff * yawRate * y, yaw);
-    velocity.x = dy;
-    velocity.y = dp;
+    float yd = yawDiff; _ReadWriteBarrier();
+    float yy = yd * yawRate * y;
+    float dy = ClampDelta(yy, yaw);
+    vx = dy;
+    vy = t.a;
 
-    if (Sign(prevYaw) != Sign(velocity.x) && !(fabsf(fabsf(prevYaw) - 0.0f) <= g_epsilon))
-        velocity.x = 0.0f;
-    if (Sign(prevPitch) != Sign(velocity.y) && !(fabsf(fabsf(prevPitch) - 0.0f) <= g_epsilon))
-        velocity.y = 0.0f;
-    if (_finite(velocity.y)) {
-        view.pitch += velocity.y * dt;
+    if (Sign(prevYaw) != Sign(vx) && !(fabsf(fabsf(prevYaw) - 0.0f) <= g_epsilon))
+        vx = 0.0f;
+    if (Sign(prevPitch) != Sign(vy) && !(fabsf(fabsf(prevPitch) - 0.0f) <= g_epsilon))
+        vy = 0.0f;
+    if (_finite(vy)) {
+        view.pitch += vy * dt;
         view.pitch = view.pitch > g_minPitch ? (view.pitch < g_maxPitch ? view.pitch : g_maxPitch) : g_minPitch;
     }
-    if (_finite(velocity.x)) view.yaw += velocity.x * dt;
+    if (_finite(vx)) view.yaw += vx * dt;
     view.Wrap();
     if (_finite(view.yaw) && _finite(view.pitch))
         PushHistory(settings, &view);
-    prevYaw = velocity.x;
-    prevPitch = velocity.y;
-    yawVelocity = velocity.x;
+    prevYaw = vx;
+    prevPitch = vy;
+    yawVelocity = vx;
 
     Vec3 dir(Angles(view.pitch, view.yaw, 1.0f));
     if (_finite(dir.x) && _finite(dir.y) && _finite(dir.z)) {

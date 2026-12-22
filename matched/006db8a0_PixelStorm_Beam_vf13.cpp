@@ -1,17 +1,17 @@
-// STATUS: 84.4%
+// STATUS: 87.3% Vec3(const Angles&) ctor with Angles(p,y,r) ctor arg fixes rand/pitch scheduling; union Angles fields hold span/c/s; term order per row via sink. Still: Angles above r1/tmp scalars (orig below), SSE2 roles in transforms.
 #include <math.h>
 extern float g_randScale;
 int Rand_NextWord(); // 0x487f60
 inline float Rand01() { return (float)(Rand_NextWord() & 0xffffff) * g_randScale; }
 
-struct Angles { float pitch, yaw, radius; };
+struct Angles { union { float pitch; float span; float s; }; union { float yaw; float c; }; float radius; Angles(float p, float y, float r) : pitch(p), yaw(y), radius(r) {} };
 struct Vec3 {
     float x, y, z;
     Vec3() {}
     float X() const { return x; }
     float Y() const { return y; }
     float Z() const { return z; }
-    void SetAngles(const Angles& a); // 0x5d9200
+    Vec3(const Angles& a); // 0x5d9200
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
@@ -22,7 +22,7 @@ struct Vec3 {
         z += v.z * s;
     }
 };
-__declspec(noinline) void Vec3::SetAngles(const Angles& a)
+__declspec(noinline) Vec3::Vec3(const Angles& a)
 {
   float p = a.pitch;
   y = -a.radius * sinf(p);
@@ -35,14 +35,14 @@ __declspec(noinline) void Vec3::SetAngles(const Angles& a)
 struct Matrix {
     Vec3 right, up, forward, pos;
     __forceinline void Transform(Vec3& out, Vec3 v) const {
-        out.x = right.x * v.x + up.x * v.y + forward.x * v.z + pos.x;
-        out.y = right.y * v.x + forward.y * v.z + up.y * v.y + pos.y;
-        out.z = right.z * v.x + up.z * v.y + forward.z * pos.z + v.z;
+        out.x = pos.x + right.x * v.x + up.x * v.y + forward.x * v.z;
+        out.y = up.y * v.y + forward.y * v.z + right.y * v.x + pos.y;
+        out.z = pos.z + forward.z * v.z + up.z * v.y + right.z * v.x;
     }
     __forceinline void Rotate(Vec3& out, Vec3 v) const {
-        out.x = right.x * v.x + v.y * up.x + forward.x * v.z;
+        out.x = right.x * v.x + up.x * v.y + forward.x * v.z;
         out.y = right.y * v.x + up.y * v.y + forward.y * v.z;
-        out.z = right.z * forward.z + v.x * v.z + up.z * v.y;
+        out.z = right.z * v.x + forward.z * v.z + up.z * v.y;
     }
 };
 struct Channel {
@@ -88,29 +88,24 @@ struct Beam : Emitter {
 void Beam::vf13(void* p, float* data, Instance* inst, Particle* out, Context* ctx, float t)
 {
     Emitter::vf13(p, data, inst, out, ctx, t);
-    Angles a;
     float r1 = Rand01();
-
-    a.yaw = Rand01() * 6.28318548f;
-    a.pitch = r1 * 3.14159274f - 1.57079637f;
-    a.radius = data[2];
-    Vec3 point;
-    point.SetAngles(a);
+    Angles a(r1 * 3.14159274f - 1.57079637f, Rand01() * 6.28318548f, data[2]);
+    Vec3 point(a);
     point.x *= width->Eval(data);
     point.y *= height->Eval(data);
     point.z *= depth->Eval(data);
     float low = minimum->Eval(data);
-    float span = maximum->Eval(data) - low;
-    if (span < 0.0f) span = 0.0f;
-    float angle = Rand01() * span - 1.57079637f + low;
-    float c = cosf(angle);
-    float s = sinf(angle);
-    if (Rand01() >= 0.5f) c = -c;
+    a.span = maximum->Eval(data) - low;
+    if (a.span < 0.0f) a.span = 0.0f;
+    float angle = Rand01() * a.span - 1.57079637f + low;
+    a.c = cosf(angle);
+    a.s = sinf(angle);
+    if (Rand01() >= 0.5f) a.c = -a.c;
     float scale = speed->Eval(data);
     Vec3 dir;
-    dir.x = c * scale;
+    dir.x = a.c * scale;
     dir.y = 0.0f;
-    dir.z = s * scale;
+    dir.z = a.s * scale;
 
     const Matrix& right = inst->parent->transform;
     const Matrix& left = inst->transform;
@@ -156,16 +151,19 @@ void Beam::vf13(void* p, float* data, Instance* inst, Particle* out, Context* ct
                       right.pos.z;
 
     if (inst->SkipTime()) t = 0.0f;
-    Vec3 pos;
-    product.Transform(pos, point);
-    out->pos = pos;
+    float px = product.right.x * point.x + product.up.x * point.y + product.forward.x * point.z + product.pos.x;
+    float py = product.right.y * point.x + product.up.y * point.y + product.forward.y * point.z + product.pos.y;
+    float pz = product.pos.z + product.forward.z * point.z + product.right.z * point.x + product.up.z * point.y;
+    out->pos.x = px;
+    out->pos.y = py;
+    out->pos.z = pz;
     Vec3 origin;
     Vec3 source = ctx->origin->pos;
     right.Transform(origin, source);
     Vec3 delta = right.pos - ctx->offset - origin;
-    out->pos.x = pos.x + delta.x * t;
-    out->pos.y = pos.y + delta.y * t;
-    out->pos.z = pos.z + delta.z * t;
+    out->pos.x = px + delta.x * t;
+    out->pos.y = py + delta.y * t;
+    out->pos.z = pz + delta.z * t;
     Vec3 velocity;
     product.Rotate(velocity, dir);
     out->velocity = velocity;

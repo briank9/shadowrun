@@ -1,0 +1,1 @@
+006de760	88.9	7437	82	default	improved from 82.6%: real math restored (old out.z paired wrong leaves); knobs J_ on rand exprs + separate r2/y2/pitch2 locals + store order fixed both angle blocks; Vec3& velocity = out->velocity (+2.5); dir/scalar-pos variant gets the exact frame (sub 0x54, and -0x10) but scores 86.2 bytes / 90.6 insn (scratch/retry2_2954_l.cpp)
