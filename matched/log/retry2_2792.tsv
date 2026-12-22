@@ -1,0 +1,1 @@
+00565c60	98.9	3600	64	default	improved from 98.0%: Multiply(world, local, par) with r as #define (p->world) fixes pos block and col-0 rows 1-3; live Pad on row (0,1) l leaves; knobs J_ on rows (3,1),(0,2); only row (0,0) product-2 operand roles left (323 leaf/product J_/Pad variants no help)

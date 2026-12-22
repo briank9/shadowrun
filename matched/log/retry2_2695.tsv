@@ -1,0 +1,1 @@
+008cfe30	97.5	2400	40	default	improved from 97.1%: site-2 TransformPoint2 reads v.y,v.x,r1.x,r0.x,v.z into locals + _ReadWriteBarrier + double accumulator x row (point-first loads now match); normalize xmm3/xmm4 swap and site-1 cvtpd2ps placement remain

@@ -1,4 +1,4 @@
-// STATUS: 98.5% J_(a.w * w) in mul4 (float join) moved x87 regs; left: axis-offset movzx order and later fld base regs
+// STATUS: 99.3% improved from 98.5% by no-code self-assigns (cross.y/z after setCross, cross.w/t0.w at block end); left: setCross nx/nz first-product x87 operand order (a.y loaded as fmul operand)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
 typedef float hkReal;
@@ -92,6 +92,8 @@ static __declspec(noinline) void Constraint_WriteAngleRow(const QueryIn* in, con
         float sine = a1.dot3(b2);
         hkVector4 cross;
         cross.setCross(b2, direction);
+        cross.y = cross.y;
+        cross.z = cross.z;
         float cosine = a1.dot3(cross);
         float angle = Math_Atan2Approx(sine, cosine);
         if (atom->limitOffset) {
@@ -157,6 +159,8 @@ static __declspec(noinline) void Constraint_WriteAngleRow(const QueryIn* in, con
             *previous = atom->target;
             *initialized = 1;
         }
+        cross.w = cross.w;
+        t0.w = t0.w;
     } else {
         float* record = *cursor;
         ((unsigned char*)record)[4] = 1;

@@ -1,0 +1,1 @@
+00be3b60	99.3	3000	30	/O2 /Gy	improved from 98.5%: no-code self-assigns cross.y/z after setCross + cross.w/t0.w at block end (sink subsets); left setCross nx/nz a.y operand order (4096 leaf forms, Pad/J_, decl orders, hkSimdReal, knobs x2 unchanged)
