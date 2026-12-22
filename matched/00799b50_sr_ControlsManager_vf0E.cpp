@@ -1,4 +1,5 @@
-// STATUS: 94.4% improved: double a=f1c; Gate*g; V*v0=in[0]; then add — float block matches. Left: Apply() fac hoisted before Get (sete/vfunc/ebx); 1196 vs 1197. Hoist needed vs shrink-wrap.
+// STATUS: MATCH
+template<class T> inline T J_(T x){ return x ? x : x; }
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -108,6 +109,7 @@ struct Prof {
   virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
   virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
   virtual void Apply(void* m, bool b, int a4, int ac, float x);   // 0x40
+  __forceinline void ApplyW(void* m, bool b, int a4, int ac, float x) { Apply(m, b, a4, ac, x); }
 };
 struct PHandle {
   unsigned h;
@@ -205,7 +207,7 @@ void ControlsManager::vf0E(float x, float y) {
   }
   if (b1a8) { Idle(x); return; }
   if (g && g_world->count <= 0) {
-    int c = fac; Prof* pr = prof.Get(); pr->Apply(this, !active, fa4, c, x);
+    Prof* pr = prof.Get(); bool na = !active; pr->Apply(this, J_(na), fa4, fac, x);
   }
   if (g_world->count <= 0) {
     o->ResetState();

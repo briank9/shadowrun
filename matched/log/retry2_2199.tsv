@@ -1,0 +1,1 @@
+008d7080	100.0	2400	12	default	improved from 95.1%: MATCH; ebx/ebp swap = use-count tie on q fixed by redundant reload `if (idx) q = r->q_e0;`, then src/idx slot order by one struct {src; idx;}

@@ -1,0 +1,1 @@
+008507b0	100.0	1500	4	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 94.1%: second rule block (k80 store, SetKey/SetKeyFrom, clamp) as a __forceinline helper Ai_Pick(this, r2, g1, n) with natural statement order; this no longer cached in ebx across the tail

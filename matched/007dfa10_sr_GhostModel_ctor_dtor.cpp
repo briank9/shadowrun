@@ -1,7 +1,8 @@
-// STATUS: 94.0% swapped f8/f104 order fixes xmm0/xmm1 constant loads; remaining store order diff (f8 vs f104) and vptr/movsd scheduling
+// STATUS: MATCH
+template<class T> inline T J_(T x){ return x ? x : x; }
 struct Pair {
     int a, b;
-    Pair() {}
+    Pair() : a(0), b(0) {}
     Pair& operator=(const Pair& o) { a = o.a; b = o.b; return *this; }
 };
 extern Pair g_pair;                              // 0x1277b08
@@ -21,6 +22,7 @@ struct Vec4 {
 namespace sr {
 struct TableRef {
     int h;
+    TableRef() : h(0) {}
     void ReleaseEntry();
     ~TableRef() { ReleaseEntry(); }
 };
@@ -50,19 +52,18 @@ struct GhostModel : public MagicModel {
 // FUNCTION: 007dfa10
 GhostModel::GhostModel(int a) : MagicModel(a)
 {
-    ref_12c.h = 0; ref_130.h = 0; ref_134.h = 0; p138.a = 0; p138.b = 0; p140.a = 0; p140.b = 0; p148.a = 0; p148.b = 0;
-    { float& q = f8; q = 1.0f; }
-    { float& q = f104; q = 9.6f; }
+    f8 = J_(1.0f);
+    f104 = 9.6f;
     { float& q = f108; q = 1.0f; }
     { float& q = f10c; q = 7.8 / f104; }
     { float& q = f110; q = 8.4000006 / f104; }
-    { float& q = fc; q = 21.0f; }
-    { float& q = f100; q = 0.3f; }
-    { float& q = f11c; q = 8.4000006f; }
+    fc = 21.0f;
+    f100 = 0.3f;
+    f11c = 8.4000006f;
     { float& q = f120; q = 1.0f; }
     { float& q = f124; q = 6.6000004 / f11c; }
-    { float& q = f128; q = 7.2000003 / f11c; }
-    { float& q = f114; q = 3.5f; }
+    f128 = 7.2000003 / f11c;
+    f114 = 3.5f;
     { float& q = f118; q = 0.5f; }
     p138 = g_pair;
     p140 = g_pair;

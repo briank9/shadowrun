@@ -1,0 +1,1 @@
+00799b50	100.0	900	10	default	improved from 94.4%: MATCH - Apply args loaded after Get via join on the bool arg: Prof* pr = prof.Get(); bool na = !active; pr->Apply(this, J_(na), fa4, fac, x); (restores full prologue, ebx for fac/fa4)

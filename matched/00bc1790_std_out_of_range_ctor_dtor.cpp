@@ -1,4 +1,4 @@
-// STATUS: 93.7% (from twin 004256f0)
+// STATUS: MATCH (VS2005 real STL instantiation, map<__int64, vector<int>>; twin 004256f0 with 8-byte key)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
@@ -50,9 +50,9 @@ struct WS { char* s;
 #include <string.h>
 #pragma intrinsic(wcscmp)
 typedef std::vector<int, GameAlloc<int> > T;
-typedef std::less<int> KL;
-typedef std::map<int, T, KL, GameAlloc<std::pair<const int, T> > > M;
-typedef int KT;
+typedef std::less<__int64> KL;
+typedef std::map<__int64, T, KL, GameAlloc<std::pair<const __int64, T> > > M;
+typedef __int64 KT;
 
 void U1(M& m, const M::value_type& v) { m.insert(v); }
 void U2(M& m, M::iterator h, const M::value_type& v) { m.insert(h, v); }
@@ -70,5 +70,5 @@ void U13(M& d, const M& s) { d = s; }
 typedef std::pair<M::iterator,M::iterator> (M::*PF4)(const KT&); PF4 U14() { return &M::equal_range; }
 typedef M::size_type (M::*PF5)(const KT&) const; PF5 U15() { return &M::count; }
 
-// FUNCTION: 00bc1790 ?erase@?$_Tree@V?$_Tmap_traits@HV?$vector@HV?$GameAlloc@H@@@std@@U?$less@H@2@V?$GameAlloc@U?$pair@$$CBHV?$vector@HV?$GameAlloc@H@@@std@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z
+// FUNCTION: 00bc1790 ?erase@?$_Tree@V?$_Tmap_traits@_JV?$vector@HV?$GameAlloc@H@@@std@@U?$less@_J@2@V?$GameAlloc@U?$pair@$$CB_JV?$vector@HV?$GameAlloc@H@@@std@@@std@@@@$0A@@std@@@std@@QAE?AViterator@12@V312@@Z
 void stl_anchor_00bc1790() {}
