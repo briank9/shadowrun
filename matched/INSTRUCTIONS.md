@@ -2901,3 +2901,6 @@ Same transform and weight loops in 00962950, 009634c0, 00964030: redo their head
 - A form gives the right instructions but the score collapses (75 -> 31%) because registers rotate -> keep it; try small changes elsewhere, first removing a named index local (`int k = n + j` -> write `n + j` twice: 98.6%).
 - align(8) on the volatile handle copy can show no effect until everything else is right: retest it at the end.
 - bad_alloc constructor through the import table -> the file needs /MD in its FLAGS line.
+
+## NOTE: ALIGN(8) HANDLE COPY (Dec 22)
+Putting `__declspec(align(8))` on the struct of the volatile handle copy was tested on 247 unfinished files: it helps only where the frame already uses `and esp,-8`, or where arrays of it are 8-aligned anyway, and hurts most others. So try it, but judge by the slot map. Known winner not installed because it is claimed: 0092f040 (17.7 -> 29.9% from this one word).

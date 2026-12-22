@@ -1,4 +1,4 @@
-// STATUS: 43.6% Handle lookups use different stack slots. Tracer geometry and fallback normalization have different SSE2 scheduling.
+// STATUS: 45.0% Handle lookups use different stack slots. Tracer geometry and fallback normalization have different SSE2 scheduling.
 #include <math.h>
 #pragma intrinsic(sqrt)
 extern const float g_zero;
@@ -56,7 +56,7 @@ struct Table {
     Entry* Find(Context*, int key);
 };
 
-struct HandleEntry { void* obj; unsigned tag; };
+struct __declspec(align(8)) HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline void* Resolve(HandleEntry* p, unsigned h) {

@@ -1,4 +1,4 @@
-// STATUS: 86.6%
+// STATUS: 88.6%
 namespace std {
 class exception {
 public:
@@ -20,7 +20,7 @@ void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);   // 0x4665d0
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;                               // 0x1942e4c
 
-struct HandleEntry { void* obj; unsigned tag; };
+struct __declspec(align(8)) HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];                // 0x11e8cf0
 
 __forceinline void* ResolveH(HandleEntry* p, unsigned h) {

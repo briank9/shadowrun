@@ -1,4 +1,4 @@
-// STATUS: 73.5%
+// STATUS: 74.8%
 // FLAGS: /Ox /Gy /EHsc /arch:SSE2 /MD
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
@@ -35,7 +35,7 @@ struct Kind { unsigned value; Kind() : value(3) {} Kind(const Kind& k) : value(k
 void __cdecl Order_Callback();                     // 0x7fc340
 
 
-struct HandleEntry { void* obj; unsigned tag; };
+struct __declspec(align(8)) HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline void* ResolveMid(HandleEntry* p, const unsigned& h) {
