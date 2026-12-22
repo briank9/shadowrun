@@ -3476,3 +3476,11 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - hkAllCdBodyPairCollector constructor writes data, cap, size, earlyOut=0 in that order -> it calls `reset()`. Unwanted zero store before an iterator is assigned -> its default constructor does not initialise.
 - Long function whose byte score is hidden by shifts -> score each region separately across all saved variants to see which option fixes which block.
 - OPEN: 00884ba0 (it is sr::Phenomena::Update), about 100 of 809 instructions. Continue from regs_D65.cpp (65 wrong) or regs_natural.cpp in matched/scratch/hard_havok9/, not from the installed file; left: pair loop pointer reload, function pointer of the first GetBoneId call, contact walker start.
+
+## LESSONS: VOLATILE LOG POINTERS AND SPLIT BRANCHES (Dec 22; 0066f4c0 84.5 -> 100%, 0075fac0 88.1 -> 100%)
+- Stack slots shared in ours but separate in the original, in a function with log macros -> make the static log pointers volatile, `static LogObj* volatile g_x` (fits double-checked locking), BEFORE inventing structs or moving locals (0066f4c0: this was no link-time code generation). Worth trying on every unfinished function with the ENSURE_LOG pattern.
+- Only slots permuted and one call result is never read -> call it without storing the result (0066f4c0, last 41 slots). `add eax,-1` where ours has `sub eax,1` -> unsigned 64-bit member.
+- Shared zero in a callee-saved register and `this` in the wrong register -> look for a branch written twice that cl merged: split `a || b || c` into `else if` arms with the same body (0075fac0; the Val probe gave no hit there).
+- Those arms stay unmerged and eax/edx are swapped at virtual calls -> an earlier pointer load must be a named local that survives; a `volatile` member read through it does that (a guess that matched).
+- One element of a matrix product stuck -> also vary the columns computed BEFORE it.
+- OPEN: 00559370 99.5%, resume with matched/scratch/hard_near5/notes.md (cand_55_0.cpp, h16.py).

@@ -1,5 +1,7 @@
-// STATUS: 84.5% about 11 instructions differ (load order and eax/ecx around `second = remoteNonce`, one `add eax,-1`, one index order); the rest is stack slots:
-// the original gives every local its own slot (link-time code generation), plain cl shares them, hence the two local structs
+// STATUS: MATCH
+// DOES: [Networking] Reads the status packet of a conduit: either the connection handshake (nonces, start count, clock
+// skew) or timing data, inbound window and acknowledgements, then passes the packet on to the listener and observer.
+// The log pointers are volatile (double-checked locking); this also keeps cl from sharing stack slots.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -34,16 +36,15 @@ void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);   // 0x6337a0
             Log_FormatMessage(p, __VA_ARGS__); \
     }
 
-static LogObj *g_connection, *g_ignore, *g_connected, *g_reconnect, *g_restart, *g_match;
-static LogObj *g_timing, *g_qos, *g_packet, *g_disconnected, *g_connecting;
-static LogObj *g_window, *g_discard, *g_accept;
+static LogObj * volatile g_connection, * volatile g_ignore, * volatile g_connected, * volatile g_reconnect, * volatile g_restart, * volatile g_match;
+static LogObj * volatile g_timing, * volatile g_qos, * volatile g_packet, * volatile g_disconnected, * volatile g_connecting;
+static LogObj * volatile g_window, * volatile g_discard, * volatile g_accept;
 
 typedef unsigned __int64 Sequence;
 
-// 32-bit sequence number kept in 64 bits, so that bit 63 can mark "not set".
 // 32-bit sequence number stored in 64 bits, bit 63 = "not set"; same class as in 0066c430, 0066d110 and 0066d180.
 struct TimeStamp {
-    __int64 value;
+    Sequence value;
     TimeStamp() {}
     TimeStamp(Sequence v) : value(v) {}
     unsigned Low() const { return (unsigned)value; }
@@ -112,7 +113,7 @@ struct Ring {
     PacketId End() const { return head; }
     PacketId Begin() const { return tail; }
     void ClearCompleted();
-    bool Done(PacketId id) { return done[id.Low() & 127] != 0; }
+    bool Done(PacketId id) { unsigned index = id.Low() & 127; return done[index] != 0; }
     void Mark(PacketId id) {
         done[id.Low() & 127] = 1;
         ++count;
@@ -170,44 +171,38 @@ inline const unsigned& Max(const unsigned& a, const unsigned& b) { return a > b 
 // FUNCTION: 0066f4c0
 void Conduit::ReadTimingStateMsg(BitStream* s)
 {
-    unsigned startCount;
-    TimeStamp processingStart;
-    bool noProcessing;
-    bool missing;
-    Token remoteNonce;
-    TimeStamp flightStart;
-    bool noFlight;
-    PacketId id;
-    struct { TimeStamp flightStart; Acks acks; } received;
-    struct { Size inboundSize; TimeStamp processingStart; PacketId leading; } window;
-    TimeStamp now = w_timeGetTime();             // never read; the call is in the original
+    w_timeGetTime();                             // result unused; the call is in the original
     bool connection = false;
     s->ReadBool(connection);
     remote = s->remote;
     local = s->local;
     if (connection) {
-        remoteNonce = Token(0x8000000000000000ui64);
+        Token remoteNonce(0x8000000000000000ui64);
         s->ReadToken(remoteNonce);
         Token inboundNonce(0x8000000000000000ui64);
+        bool missing;
         s->ReadBool(missing);
         if (!missing)
             s->ReadToken(inboundNonce);
+        unsigned startCount;
         s->ReadCount(startCount);
-        flightStart = TimeStamp(0x8000000000000000ui64);
-        processingStart = TimeStamp(0x8000000000000000ui64);
+        TimeStamp flightStart(0x8000000000000000ui64);
+        TimeStamp processingStart(0x8000000000000000ui64);
+        bool noFlight;
         s->ReadBool(noFlight);
         if (!noFlight)
             s->ReadTime(flightStart);
+        bool noProcessing;
         s->ReadBool(noProcessing);
         if (!noProcessing)
             s->ReadTime(processingStart);
         bool pendingFlag = false;
         s->ReadBool(pendingFlag);
 
-        StringBuffer inbound;
-        inbound.Format("%016I64X", inboundNonce.value);
         StringBuffer remoteText;
         remoteText.Format("%016I64X", remoteNonce.value);
+        StringBuffer inbound;
+        inbound.Format("%016I64X", inboundNonce.value);
         LOG(g_connection, 0, "conduit:status",
             "%s: conduit received connection packet with remote nonce %s inbound nonce %s start count %u",
             Name(), remoteText.Data(), inbound.Data(), startCount);
@@ -253,18 +248,19 @@ void Conduit::ReadTimingStateMsg(BitStream* s)
         }
         return;
     }
-        window.inboundSize = Size(0x80000000);
-        s->ReadSize(window.inboundSize);
-        window.leading = PacketId(0x8000000000000000ui64);
-        s->ReadPacketId(window.leading);
-        received.acks.size = 0;
-        s->ReadAcks(received.acks);
-        received.flightStart = TimeStamp(0x8000000000000000ui64);
-        s->ReadTime(received.flightStart);
-        window.processingStart = TimeStamp(0x8000000000000000ui64);
-        s->ReadTime(window.processingStart);
-        unsigned flight = local.Elapsed(received.flightStart).Low();
-        unsigned processing = remote.Elapsed(window.processingStart).Low();
+        Size inboundSize(0x80000000);
+        s->ReadSize(inboundSize);
+        PacketId leading(0x8000000000000000ui64);
+        s->ReadPacketId(leading);
+        Acks acks;
+        acks.size = 0;
+        s->ReadAcks(acks);
+        TimeStamp flightStart(0x8000000000000000ui64);
+        s->ReadTime(flightStart);
+        TimeStamp processingStart(0x8000000000000000ui64);
+        s->ReadTime(processingStart);
+        unsigned flight = local.Elapsed(flightStart).Low();
+        unsigned processing = remote.Elapsed(processingStart).Low();
         latency = 0;
         if (flight > processing)
             latency = (flight - processing) >> 1;
@@ -280,7 +276,7 @@ void Conduit::ReadTimingStateMsg(BitStream* s)
         // The original trace passes the whole leading ID even though the format has %d.
         LOG(g_packet, 0, "conduit:status",
             "%s : packet #%d received: latency %d, inbound window size %d, outbound leading edge %d, outbound acknowledgements size %d",
-            Name(), s->Number(), local.Low() - remote.Low() + skew, window.inboundSize.value, window.leading.value, received.acks.Count());
+            Name(), s->Number(), local.Low() - remote.Low() + skew, inboundSize.value, leading.value, acks.Count());
 
         if (state == 0) {
             LOG(g_disconnected, 1, "conduit:status",
@@ -296,20 +292,20 @@ void Conduit::ReadTimingStateMsg(BitStream* s)
         if (next > incoming.End()) {
             LOG(g_window, 0, "conduit:status",
                 "%s: adjusting inbound window to new leading edge #%d and window size %d",
-                GetName(), next, window.inboundSize.value);
-            incoming.SetRangeResize(next, window.inboundSize.value);
+                GetName(), next, inboundSize.value);
+            incoming.SetRangeResize(next, inboundSize.value);
         }
 
         // Acknowledge everything before the bitmap, then check its bits newest first.
-        sequence = window.leading - (__int64)received.acks.Count();
+        sequence = leading - (__int64)acks.Count();
         PacketId last;
         while (outgoing.Begin() < sequence) {
             last = outgoing.Begin();
             OnPacketAcked(last);
         }
-        for (unsigned i = 0; i < received.acks.size; ++i) {
-            id = window.leading - (__int64)i - (__int64)1;
-            if (received.acks.Check(i) && outgoing.Contains(id) && !outgoing.Done(id))
+        for (unsigned i = 0; i < acks.size; ++i) {
+            PacketId id = leading - (__int64)i - (__int64)1;
+            if (acks.Check(i) && outgoing.Contains(id) && !outgoing.Done(id))
                 OnPacketAcked(id);
         }
 

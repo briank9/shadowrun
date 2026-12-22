@@ -1,4 +1,4 @@
-// STATUS: 88.1% same size, 19 instructions differ (register for the shared zero, two stack slots swapped).
+// STATUS: MATCH
 // Fills the scoreboard: remaining time, team scores and one row of statistics per active player.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // DOES: [HUD] Fills the scoreboard: remaining time, team scores and one row of statistics per active player.
@@ -26,7 +26,7 @@ struct NetLock {
     NetLock() { NetLock_Enter(); }
     ~NetLock() { NetLock_Leave(); }
 };
-struct GameClient { char pad[0xbb8]; double time; };
+struct GameClient { char pad[0xbb8]; volatile double time; };  // volatile: needed for the match
 struct GameClock { char pad[0x30]; double now; };
 extern GameClient* g_client;
 extern GameClock* g_clock;
@@ -180,12 +180,15 @@ struct srGameType {
 void srGameType::vfA4(Scoreboard* out) {
     if (!enabled && !active) return;
     float remaining = 0;
-    if (mode == 7 || mode == 3 || mode == 9) {
+    if (mode == 7 || mode == 3) {
+        remaining = (float)TimeLeft();
+    } else if (mode == 9) {
         remaining = (float)TimeLeft();
     } else if (mode == 1) {
         NetLock lock;
         if (g_netMode == 7) {
-            double start = g_client->time;
+            GameClient* client = g_client;
+            double start = client->time;
             double elapsed = GetTime() - start;
             double duration = 15.0;
             if (!round) duration = 30.0;
@@ -195,12 +198,10 @@ void srGameType::vfA4(Scoreboard* out) {
     }
     out->time = remaining;
     out->overtime = mode == 9;
-    int i = 0;
-    g_playerCount = i;
-    out->leading = i;
+    g_playerCount = 0;
+    out->leading = 0;
     int best = -1;
-    int teamCount;
-    for (; i < (teamCount = TeamCount()); ++i) {
+    for (int i = 0; i < TeamCount(); ++i) {
         Team* team = GetTeam(i);
         int score = team->score;
         out->teams[i].score = score;
