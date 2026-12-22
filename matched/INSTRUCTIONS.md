@@ -3345,3 +3345,12 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - Vtable pointer kept across nested calls and the slot loaded late -> name one pointer argument (0065a9c0). `mov r,[cfg]; mov r,[r+20c]; cmp [log+8],r` -> `volatile int` threshold (00656fa0).
 - Iterator field in a register across virtual calls, stored back after the loop -> visible body of the function that fills the iterator. `mov ecx,eax; mov ecx,[ecx]; add eax,4` -> `T*& Next() { return *cur++; }`. Only permuted slots left -> one shared `int i` for all loops (00860050, 97.5 -> 99.9%).
 - Untried relatives: 0064a020 88.5%, 00649b90 88.3%, 00647e70 88.2%.
+
+## LESSONS: LIGHT MOVED AND RENDER ITEM (Dec 22; 007a7750 27.3 -> 100%, 00559370 83.8 -> 99.5%)
+- Value kept in xmm across stores through a pointer, ours reloads it -> visible bodies of ALL callees that get the local's address, small ones like LengthSquared too; two of three changed nothing (007a7750).
+- Lock-release code duplicated at several exits is not necessarily `return`s: try plain if/else first, cl copies it itself.
+- `or dl,cl` chains, ours `or al,bl; mov dl,al` -> start with `changed = false` and use `|=` for the first one too. A constant loaded before the first operand, xmm numbers rotated far away -> name the constant, `float half = g_half;`.
+- `shr al; and al,1; jne` where ours has `test cl,1` -> bool helper with `if (cond) return Test(9); return false;`, not `&&`.
+- `mov eax,[esi]; mov edx,[eax+N]; lea ecx; push ecx`, ours edx/eax -> inline setter for the member store before the previous call (00559370).
+- Inlined 4x3 * 4x4 product stuck at 12 or 13 of 16 elements -> vary the accessor per TERM, not per element (96.7 -> 99.5%); p16.py, p20.py, evo20.py in matched/scratch/hard_lights/. Check indexes first: the old source read outside the matrix.
+- OPEN: 00559370, operands of `a[0][1] * b[1][2]` swapped (3 instructions). Untried relatives: 005530a0, 005535c0, 0056e4c0.
