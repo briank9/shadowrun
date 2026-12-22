@@ -1,4 +1,5 @@
-// STATUS: 98.6% hkaPose::setBoneLocalSpace (1860 bytes). Parentless copy load order and final flag loop differ.
+// STATUS: MATCH
+// NOTE: hkaPose::setBoneLocalSpace. Stock Havok hkBool (operator= returning hkBool&) for m_modelInSync fixed the final flag loop (dead add) and the parentless copy order; flag loops in plain stock form.
 typedef float hkReal;
 template<class T> inline T Tn(T x) { return x ? x : x; }
 struct __declspec(align(16)) hkVector4 {
@@ -86,6 +87,11 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
   setAdd4(ret, ret);
 }
 
+struct hkBool {
+  char m_bool;
+  hkBool& operator=(bool e) { m_bool = static_cast<char>(e); return *this; }
+};
+
 struct hkaSkeleton {
   const char* m_name;
   short* m_parentIndices;
@@ -106,8 +112,8 @@ struct hkaPose {
   hkArray<hkQsTransform> m_localPose;
   hkArray<hkQsTransform> m_modelPose;
   hkArray<unsigned char> m_boneFlags;
-  bool m_modelInSync;
-  bool m_localInSync;
+  mutable hkBool m_modelInSync;
+  mutable hkBool m_localInSync;
   const hkQsTransform& calculateBoneModelSpace(int boneIdx) const; // 0xa43420
   __forceinline const hkQsTransform& getBoneModelSpace(int boneIdx) const {
     if (!(m_boneFlags[boneIdx] & 2)) return m_modelPose[boneIdx];
@@ -139,12 +145,15 @@ struct hkaPose {
     }
     for (int b = boneIdx + 1; b < numBones; ++b) {
       if (m_boneFlags[b] & 4) {
-        // Keep the write index distinct so VC8 reuses the tested byte.
-        m_boneFlags[Tn(b)] = m_boneFlags[b] | 2;
+        m_boneFlags[b] |= 2;
         m_boneFlags[b] &= ~4;
       }
     }
   }
+  __forceinline int isFlagOn(int i, int f) const { return m_boneFlags[i] & f; }
+  __forceinline int isFlagOnT(int i, int f) const { return m_boneFlags[Tn(i)] & f; }
+  __forceinline void setFlag(int i, int f) const { m_boneFlags[i] |= f; }
+  __forceinline void clearFlag(int i, int f) const { m_boneFlags[i] &= ~f; }
   void setBoneLocalSpace(int boneIdx, const hkQsTransform& xform);
 };
 

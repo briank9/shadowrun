@@ -1,0 +1,2 @@
+00aa6b30	100.0	1500	30	/O2 /Gy /arch:SSE2	improved from 98.6%: MATCH; loop uses a copy q of p, reloaded after the helper call by q = volatile read of p; J_ in getBroadPhaseHandle (knobs); BroadPhase* bp = broadPhase local before querySingle
+00b3f500	99.1	960	40	/O2 /Gy	improved from 69.2%: fixed hkSweptTransform layout (rot0 at +0x20), stock lengthInverse ternary, Pad(x)*Pad(x) in lengthSquared, b.y + a.y, _ReadWriteBarrier after m and after the y sum (push esi at top, esi load slot); left: else-branch interpolate z row fld st2; fmul [b.z] vs fld [b.z]; fmul st,st3

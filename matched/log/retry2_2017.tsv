@@ -1,0 +1,3 @@
+00af9190	100.0	600	5	/O2 /Gy /EHs-c-	improved from 99.5%: MATCH with stock Havok hkVector4 form (setSub4, setCross(e0,e1), set(dot3...), setSqrtInverse4)
+008b1190	100.0	500	3	default	improved from 28.6%: MATCH with plain CacheIter (no align(8)) declared in two separate scoped blocks; zero register in ebx follows
+00991c00	18.2	2400	24	COMPILER 1310 /O2 /Gy	unchanged: AkList IteratorEx/Erase form gets everything but the register choice (ours: sub in ebp, prev spilled; orig: prev in ebp, sub spilled to push-ecx slot); 200+ variants (helpers, decl order, joins, flags, map iterator) never flip it; only a semantically wrong conditional def of sub reaches 61%

@@ -1,37 +1,35 @@
-// STATUS: 9.3% partial (register allocation & stack frame differ)
-// FUNCTION: 00b1ecf0
+// STATUS: MATCH
+// hkp3AxisSweep-style node shift: each node coordinate gets +1 per bound (lo/hi) it exceeds.
 // FLAGS: /O2 /Gy /EHs-c-
-struct __declspec(align(16)) B1EC_Bounds {
-    unsigned short minX, minY, maxX, maxY, minZ, maxZ;
+typedef unsigned short BpInt;
+struct __declspec(align(16)) B1EC_Node {
+    BpInt min_y, min_z, max_y, max_z, min_x, max_x;
+    void* m_handle;
 };
 
-struct B1EC_Node {
-    unsigned short minX, minY, maxX, maxY, minZ, maxZ;
-    unsigned short padC, padE;
-};
-
-void __stdcall hk_00b1ecf0(B1EC_Node* nodes, int count, const B1EC_Bounds* b) {
-    B1EC_Bounds lo, hi;
-    lo.minZ = b->minZ - 1;
-    lo.minX = b->minX - 1;
-    hi.maxX = b->maxX - 2;
-    lo.minY = b->minY - 1;
-    hi.maxZ = b->maxZ - 2;
-    hi.maxY = b->maxY - 2;
-
+// FUNCTION: 00b1ecf0
+void __stdcall hk_00b1ecf0(B1EC_Node* nodes, int count, const B1EC_Node* b) {
+    B1EC_Node lo, hi;
+    lo.min_x = b->min_x - 1;
+    lo.max_x = b->min_x - 1;
+    lo.min_y = b->min_y - 1;
+    lo.max_y = b->min_y - 1;
+    lo.min_z = b->min_z - 1;
+    lo.max_z = b->min_z - 1;
+    hi.min_x = b->max_x - 2;
+    hi.max_x = b->max_x - 2;
+    hi.min_y = b->max_y - 2;
+    hi.max_y = b->max_y - 2;
+    hi.min_z = b->max_z - 2;
+    hi.max_z = b->max_z - 2;
     B1EC_Node* end = nodes + count;
-    for (B1EC_Node* p = nodes; p < end; ++p) {
-        unsigned short vz0 = p->minZ;
-        unsigned short vx0 = p->minX;
-        p->minZ = vz0 + (unsigned short)(((unsigned int)lo.minZ - vz0) >> 31) + (unsigned short)(((unsigned int)hi.maxZ - vz0) >> 31);
-        unsigned short vz1 = p->maxZ;
-        p->minX = vx0 + (unsigned short)(((unsigned int)lo.minX - vx0) >> 31) + (unsigned short)(((unsigned int)hi.maxX - vx0) >> 31);
-        unsigned short vx1 = p->maxX;
-        p->maxZ = vz1 + (unsigned short)(((unsigned int)lo.minZ - vz1) >> 31) + (unsigned short)(((unsigned int)hi.maxZ - vz1) >> 31);
-        unsigned short vy0 = p->minY;
-        p->maxX = vx1 + (unsigned short)(((unsigned int)lo.minX - vx1) >> 31) + (unsigned short)(((unsigned int)hi.maxX - vx1) >> 31);
-        unsigned short vy1 = p->maxY;
-        p->minY = vy0 + (unsigned short)(((unsigned int)lo.minY - vy0) >> 31) + (unsigned short)(((unsigned int)hi.maxY - vy0) >> 31);
-        p->maxY = vy1 + (unsigned short)(((unsigned int)lo.minY - vy1) >> 31) + (unsigned short)(((unsigned int)hi.maxY - vy1) >> 31);
+    for (B1EC_Node* p = nodes; p < end; p++) {
+        BpInt v;
+        v = p->min_x; p->min_x = BpInt(v + (unsigned(lo.min_x - v) >> 31) + (unsigned(hi.min_x - v) >> 31));
+        v = p->min_y; p->min_y = BpInt(v + (unsigned(lo.min_y - v) >> 31) + (unsigned(hi.min_y - v) >> 31));
+        v = p->max_x; p->max_x = BpInt(v + (unsigned(lo.max_x - v) >> 31) + (unsigned(hi.max_x - v) >> 31));
+        v = p->max_y; p->max_y = BpInt(v + (unsigned(lo.max_y - v) >> 31) + (unsigned(hi.max_y - v) >> 31));
+        v = p->min_z; p->min_z = BpInt(v + (unsigned(lo.min_z - v) >> 31) + (unsigned(hi.min_z - v) >> 31));
+        v = p->max_z; p->max_z = BpInt(v + (unsigned(lo.max_z - v) >> 31) + (unsigned(hi.max_z - v) >> 31));
     }
 }

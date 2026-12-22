@@ -1,4 +1,4 @@
-// STATUS: 97.9% `arg ? arg : arg` as the Make() arg fixes the SetTarget/color registers; left: arg in eax (orig ecx) and the Make slot load scheduled after push 0 (orig before)
+// STATUS: MATCH
 namespace std {
 class exception {
 public:
@@ -47,11 +47,12 @@ __forceinline Ent* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 
+struct Target;
 struct OrderFormsrEvent {
   virtual void v0(); virtual void v1();
   virtual void Post();
   virtual void v3(); virtual void v4(); virtual void v5();
-  virtual void SetTarget(int t);
+  virtual void SetTarget(int t, Target* a, Target* b, int c, int d, int e, int f, int g, int h);
   char pad_4[0x80];
   int color;                                       // +0x84
   char pad_88[0x78];
@@ -78,7 +79,7 @@ struct Target {
   virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
   virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
   virtual void v24(); virtual void v25();
-  virtual int Make(Target* a, Target* b, int c, int d, int e, int f, int g, int h);   // +0x98
+  virtual int Make();   // +0x98
   unsigned short id;                               // +0x4
   char pad_6[0x5a];
   Ref ref;                                         // +0x60
@@ -145,7 +146,7 @@ void Resurrection::vf22(int arg) {
     if (!*f) {
       h44 = 0;
       OrderFormsrEvent* ev = new OrderFormsrEvent(*team, p->GetKind(), 3, 0, m, f, 0, Order_Callback);
-      ev->SetTarget(p->Make(p, p, 0, 0, 0, 0, arg ? arg : arg, 0));
+      ev->SetTarget(p->Make(), p, p, 0, 0, 0, 0, arg, 0);
       ev->color = p->color;
       ev->Post();
     }

@@ -1,6 +1,7 @@
-// STATUS: 95.1% (1766/1770 bytes). Model address operands, translation scheduling and final flag loop differ.
-
+// STATUS: 98.5% (1770/1770 bytes). Only the SIB order of the model-pose reads differs: ours [edi+ebx] (b*48 IV first), original [ebx+edi].
+// NOTE: same source as 0095b0e0 (hkaPose::makeAllChildrenLocalSpace inlined there, MATCH): stock hkBool m_modelInSync fixed the flag loop; model[b] forms, joins, dummy refs, inline/forceinline mixes and loop forms do not flip the SIB order.
 typedef float hkReal;
+template<class T> inline T Tn(T x) { return x ? x : x; }
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];
   hkReal& operator()(int i) { return v[i]; }
@@ -57,7 +58,10 @@ struct hkQsTransform {
   __forceinline void setMul(const hkQsTransform& a, const hkQsTransform& b) {
     hkVector4 rotated;
     rotated.setRotatedDir(a.m_rotation, b.m_translation);
-    m_translation.setAdd4(a.m_translation, rotated);
+    m_translation(0) = a.m_translation.v[0] + rotated(0);
+    m_translation(1) = a.m_translation.v[1] + rotated(1);
+    m_translation(2) = a.m_translation.v[2] + rotated(2);
+    m_translation(3) = a.m_translation.v[3] + rotated(3);
     m_rotation.setMul(a.m_rotation, b.m_rotation);
     m_scale.setMul4(a.m_scale, b.m_scale);
   }
@@ -79,67 +83,82 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
   ret.addMul4(imagDotDir, quat.getImag());
   hkVector4 imagCrossDir;
   imagCrossDir.setCross(quat.getImag(), direction);
-  ret.addMul4(qreal, imagCrossDir);
+  ret.addMul4(quat.getReal(), imagCrossDir);
   setAdd4(ret, ret);
 }
 
+struct hkBool {
+  char m_bool;
+  hkBool& operator=(bool e) { m_bool = static_cast<char>(e); return *this; }
+};
+
 struct hkaSkeleton {
-  int pad_0;
+  const char* m_name;
   short* m_parentIndices;
-  int pad_8, pad_c;
+  int m_numParentIndices;
+  void* m_bones;
   int m_numBones;
 };
 
+template <class T> struct hkArray {
+  T* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  __forceinline T& operator[](int i) const { return m_data[i]; }
+};
+
 struct hkaPose {
-  hkaSkeleton* m_skeleton;
-  hkQsTransform* m_localPose;
-  int pad_8, pad_c;
-  hkQsTransform* m_modelPose;
-  int pad_14, pad_18;
-  unsigned char* m_boneFlags;
-  int pad_20, pad_24;
-  bool m_modelInSync;
+  const hkaSkeleton* m_skeleton;
+  hkArray<hkQsTransform> m_localPose;
+  hkArray<hkQsTransform> m_modelPose;
+  hkArray<unsigned char> m_boneFlags;
+  mutable hkBool m_modelInSync;
+  mutable hkBool m_localInSync;
   const hkQsTransform& calculateBoneModelSpace(int boneIdx) const; // 0xa43420
-  __forceinline bool isFlagOn(int i, int f) const { return (m_boneFlags[i] & f) != 0; }
-  __forceinline void setFlags(int i, int f) const { m_boneFlags[i] |= f; }
-  __forceinline void clearFlags(int i, int f) const { m_boneFlags[i] &= (unsigned char)~f; }
-  __forceinline const hkQsTransform& getBoneModelSpace(int bone) const {
-    if (!isFlagOn(bone, 2)) return m_modelPose[bone];
-    return calculateBoneModelSpace(bone);
+  __forceinline const hkQsTransform& getBoneModelSpace(int boneIdx) const {
+    if (!(m_boneFlags[boneIdx] & 2)) return m_modelPose[boneIdx];
+    return calculateBoneModelSpace(boneIdx);
   }
-  __forceinline void calculateBoneLocalSpace(int i) {
-    const hkQsTransform& model = m_modelPose[i];
-    short parent = m_skeleton->m_parentIndices[i];
-    if (parent != -1)
-      m_localPose[i].setMulInverseMul(getBoneModelSpace(parent), model);
-    else
-      m_localPose[i] = model;
+  __forceinline void calculateBoneLocalSpace(int b) {
+    const hkQsTransform* model = m_modelPose.m_data;
+    const short parentId = m_skeleton->m_parentIndices[b];
+    if (parentId != -1) {
+      const hkQsTransform& p = getBoneModelSpace(parentId);
+      hkQsTransform& out = m_localPose[b];
+      out.setMulInverseMul(p, model[b]);
+    } else {
+      m_localPose[b] = model[b];
+    }
+    m_boneFlags[b] &= ~1;
   }
+  __forceinline void makeChildrenLocalSpace(int boneIdx) {
+    const int numBones = m_skeleton->m_numBones;
+    // Preserve the local transforms of descendants before invalidating their model transforms.
+    m_boneFlags[boneIdx] |= 4;
+    for (int b = boneIdx + 1; b < numBones; ++b) {
+      short parent = m_skeleton->m_parentIndices[b];
+      if (m_boneFlags[parent] & 4) {
+        if (m_boneFlags[b] & 1) calculateBoneLocalSpace(b);
+        m_boneFlags[b] |= 4;
+        m_modelInSync = false;
+      }
+    }
+    for (int b = boneIdx + 1; b < numBones; ++b) {
+      if (m_boneFlags[b] & 4) {
+        m_boneFlags[b] |= 2;
+        m_boneFlags[b] &= ~4;
+      }
+    }
+  }
+  __forceinline int isFlagOn(int i, int f) const { return m_boneFlags[i] & f; }
+  __forceinline int isFlagOnT(int i, int f) const { return m_boneFlags[Tn(i)] & f; }
+  __forceinline void setFlag(int i, int f) const { m_boneFlags[i] |= f; }
+  __forceinline void clearFlag(int i, int f) const { m_boneFlags[i] &= ~f; }
   void updateBoneTransforms(int bone);
 };
 
 // FUNCTION: 0095a9f0 ?updateBoneTransforms@hkaPose@@QAEXH@Z
 void hkaPose::updateBoneTransforms(int bone)
 {
-  const int count = m_skeleton->m_numBones;
-  // Preserve local transforms before invalidating the descendants' model transforms.
-  setFlags(bone, 4);
-  for (int i = bone + 1; i < count; ++i) {
-    short parent = m_skeleton->m_parentIndices[i];
-    if (isFlagOn(parent, 4)) {
-      if (isFlagOn(i, 1)) {
-        calculateBoneLocalSpace(i);
-        clearFlags(i, 1);
-      }
-      setFlags(i, 4);
-      m_modelInSync = false;
-    }
-  }
-  // The starting bone keeps its marker for the caller.
-  for (int i = bone + 1; i < count; ++i) {
-    if (isFlagOn(i, 4)) {
-      setFlags(i, 2);
-      clearFlags(i, 4);
-    }
-  }
+  makeChildrenLocalSpace(bone);
 }

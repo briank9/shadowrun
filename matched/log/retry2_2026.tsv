@@ -1,0 +1,3 @@
+0087f480	100.0	120	1	default	improved from 97.9%: MATCH - wrong arg split, SetTarget(p->Make(), p, p, 0,0,0,0, arg, 0) as in sisters 0087f300/0087f640
+009bdaf0	8.1	900	9	/O2 /Gy	unchanged: COMPILER 1310; code is instruction-identical except EnterCriticalSection cached in ebx so eRes spills (orig: eRes=1 in ebx, Enter via call [iat]); case order, eRes forms, decl order, enum, bitfields, flags (/Ox /G5 /Op /GA), knobs 100 variants all equal
+00b71aa0	100.0	1800	10	/O2 /Gy	improved from 99.1%: MATCH - stock Havok setRotatedDir (00a487d0 form) + `{ hkVector4 d; d.setRotatedDir(...); displayArrow(f, d, ...); }` block scope so d shares the q2minus1/imagCrossDir slot

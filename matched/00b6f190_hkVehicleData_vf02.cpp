@@ -1,6 +1,9 @@
-// STATUS: 69.5% (1769/1745 bytes). Axle count registers, x87 operand order and the unrolled suspension loop differ.
+// STATUS: 71.2% (1769/1745 bytes). First x87 product of every scalar*vector helper uses fld st0;fmul [m] (original fld [m];fmul st,st1); unrolled setAddMul4 iterations 2-4 reload order; one SIB order.
 // FLAGS: /O2 /Gy
 #include <math.h>
+#include <intrin.h>
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__forceinline float Pad(float a) { float q = a; return q; }
 
 struct hkSimdReal {
     float m_real;
@@ -24,6 +27,7 @@ struct __declspec(align(16)) hkVector4 {
         q[2] = ::fabsf(v(2));
     }
     void setMul4(float s, const hkVector4& v) {
+        const float& d0 = s; (void)d0;
         q[0] = s * v(0);
         q[1] = s * v(1);
         q[2] = s * v(2);
@@ -141,12 +145,11 @@ struct hkVehicleData {
 // FUNCTION: 00b6f190
 void hkVehicleData::vf02(const hkArray<SuspensionParams>& suspension, const hkRigidBody* chassis)
 {
-    alreadyInitialized = true;
+    { bool& f = alreadyInitialized; f = true; }
     int initialWheels = numWheels;
     int numAxles = 0;
     for (int i = 0; i < initialWheels; ++i) {
-        int count = wheelParams[i].axle + 1;
-        if (count > numAxles) numAxles = count;
+        if (wheelParams[i].axle + 1 > numAxles) numAxles = wheelParams[i].axle + 1;
     }
     if (numAxles > wheelsPerAxle.size) wheelsPerAxle.setSize(numAxles);
     for (int i = 0; i < wheelsPerAxle.size; ++i) wheelsPerAxle[i] = 0;
@@ -184,10 +187,10 @@ void hkVehicleData::vf02(const hkArray<SuspensionParams>& suspension, const hkRi
     for (int i = 0, wheelCount = numWheels; i < wheelCount; ++i) {
         const WheelParams& wheel = wheelParams[i];
         int axle = wheel.axle;
-        input.wheelRadius[axle] = wheel.radius;
+        input.wheelRadius[axle] = wheelParams[i].radius;
         input.wheelPosition[axle].setAddMul4(
             suspension[i].hardpoint, suspension[i].direction, suspension[i].length);
-        input.wheelSurfaceInertia[axle] += wheel.mass * wheel.radius;
+        input.wheelSurfaceInertia[axle] += wheelParams[i].mass * wheelParams[i].radius;
     }
     InitFriction(input, friction);
 }

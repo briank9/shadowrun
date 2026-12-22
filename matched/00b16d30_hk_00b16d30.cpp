@@ -1,8 +1,9 @@
-// STATUS: 98.6% exact 418/418B (x87 operand order in m_10.z and m_20 sum)
+// STATUS: MATCH
 // FUNCTION: 00b16d30
 // FLAGS: /O2 /Gy /EHs-c-
 extern "C" unsigned char __cdecl Havok_CheckComponentsEnabled(int);
 extern unsigned char DAT_01986183;
+template<class T> inline T J_(T x){ return x ? x : x; }
 
 struct B16D_Vec4 {
     float x, y, z, w;
@@ -76,10 +77,10 @@ void __thiscall B16D_Self::fn(B16D_Param1* p1, void* p2, void* p3) {
     l50.m_28 = (float)(tree->m_offset.w * (1.0 / 65536.0));
     float s = l50.m_28;
     l50.m_10.x = p1->m_ext.x * s;
-    l50.m_10.y = p1->m_ext.y * s;
-    l50.m_10.z = s * p1->m_ext.z;
+    l50.m_10.y = J_(&p1->m_ext)->y * s;
+    l50.m_10.z = p1->m_ext.z * s;
     l50.m_10.w = p1->m_ext.w * s;
-    float sum = (p1->m_ext.y + p1->m_ext.z) + p1->m_ext.x;
+    float sum = p1->m_ext.x + p1->m_ext.y + p1->m_ext.z;
     l50.m_20 = (float)(sum * 3.0);
 
     B16D_Aabb aabb;

@@ -1,3 +1,4 @@
+// STATUS: 94.7% union up/e, double yaw + barrier after it; left: xmm0/xmm2 roles in the yaw lerp, lea eax/mov edx order at the final vcall
 // FUNCTION: 0x00616a10
 
 #include <math.h>
@@ -8,13 +9,28 @@ struct Vec3 {
 
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
+    void Set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+    void Set3(const Vec3& a) { x = a.x; y = a.y; z = a.z; w = 0.0f; }
 };
 
 struct Euler {
     float yaw, pitch, roll;
+    Euler() {}
+    Euler(float a, float b, float c) : yaw(a), pitch(b), roll(c) {}
+    void Set(float a, float b, float c) { yaw = a; pitch = b; roll = c; }
 };
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+extern "C" void _WriteBarrier();
+#pragma intrinsic(_WriteBarrier)
+extern "C" void _ReadBarrier();
+#pragma intrinsic(_ReadBarrier)
+inline double LerpD(float a, float b, float t) { return (1.0 - t) * a + t * b; }
+inline void* operator new(unsigned int, void* p) { return p; }
+inline float Lerp(float a, float b, float t) { return (float)((1.0 - t) * a + t * b); }
+inline Vec3 Scale(const Vec3& a, float s) { Vec3 r; r.x = a.x * s; r.y = a.y * s; r.z = a.z * s; return r; }
 
-struct Mat3 {
+struct __declspec(align(16)) Mat3 {
     Vec3 r0, r1, r2;
     void __thiscall SetFromEulerAngles(const Euler* e); // 0x4f11a0
 };
@@ -62,6 +78,9 @@ struct Slot {
     unsigned short pad32;
 }; // size 0x34
 
+extern const float kZero;
+extern const float kOne;
+
 struct RigidBodyGlue {
     int pad0[0x18 / 4];
     Body* m_18;
@@ -80,7 +99,11 @@ struct RigidBodyGlue {
         if (!m_44) return;
         if (!(m_2c[idx].m_1c > 0.7f) && !m_2c[idx].m_31) return;
         Body* b = m_18;
-        Vec4 v = b->m_180;
+        Vec4 v;
+        v.x = b->m_180.x;
+        v.y = b->m_180.y;
+        v.z = b->m_180.z;
+        v.w = b->m_180.w;
         float lenSq = v.x * v.x + v.y * v.y + v.z * v.z;
         if (lenSq > 0.0f) {
             float speed = (float)sqrt(lenSq) * m_48;
@@ -88,21 +111,26 @@ struct RigidBodyGlue {
             Vec3_Copy(&v3, &v);
             Euler e1;
             ((EulerHelper*)&e1)->ToYawPitch(&v3);
-            Vec3 up = { 0.0f, 1.0f, 0.0f };
+            union { Vec3 up; struct { float a,b,c; } e; } u;
+            u.up.x = 0.0f; u.up.y = 1.0f; u.up.z = 0.0f;
             Euler e2;
-            ((EulerHelper*)&e2)->ToYawPitch(&up);
-            Euler e;
-            e.yaw = (float)((1.0 - m_4c) * e2.yaw + m_4c * e1.yaw);
-            e.pitch = e2.pitch;
-            e.roll = 0.0f;
+            ((EulerHelper*)&e2)->ToYawPitch(&u.up);
+            double yaw = (1.0 - m_4c) * e1.yaw + m_4c * e2.yaw;
+            _ReadWriteBarrier();
             Mat3 m;
-            m.r2.x = 0.0f;
-            m.r2.y = 0.0f;
-            m.r2.z = 1.0f;
+            _ReadWriteBarrier();
+            m.r2.x = kZero;
+            m.r2.y = kZero;
+            m.r2.z = kOne;
+            Euler& e = *(Euler*)&u.e;
+            e.pitch = e1.pitch;
+            e.roll = 0.0f;
+            e.yaw = (float)yaw;
             m.SetFromEulerAngles(&e);
-            v.x = m.r2.x * speed;
-            v.y = m.r2.y * speed;
-            v.z = m.r2.z * speed;
+            Vec3 t = Scale(m.r2, speed);
+            v.x = t.x;
+            v.y = t.y;
+            v.z = t.z;
             v.w = 0.0f;
             b->m_a0.vf3c(&v);
         }

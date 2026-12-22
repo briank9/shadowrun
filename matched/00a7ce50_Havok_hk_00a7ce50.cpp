@@ -1,4 +1,4 @@
-// STATUS: 99.3% Only the scratch slot for the absolute center differs.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <math.h>
 #include <intrin.h>
@@ -6,6 +6,7 @@
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tlsMonitorStream;
 
+void ExtUse(unsigned*); // never called: only marks the timer stamp as address-taken
 struct TimerCommand {
     const char* name;
     unsigned time;
@@ -25,6 +26,7 @@ struct MonitorStream {
         cmd->name = (label);                                              \
         _ReadWriteBarrier();                                              \
         (ticks) = (unsigned)__rdtsc();                                    \
+        _ReadWriteBarrier();                                              \
         cmd->time = (ticks);                                              \
         stream.cur = (char*)(cmd + 1);                                    \
     }                                                                     \
@@ -53,10 +55,10 @@ struct __declspec(align(16)) Vec4 {
     __forceinline int lessZero() const {
         return (x < 0.0f ? 8 : 0) | (y < 0.0f ? 4 : 0) | (z < 0.0f ? 2 : 0) | (w < 0.0f ? 1 : 0);
     }
-    __forceinline void mul3(float s) { x *= s; y *= s; z *= s; }
     __forceinline float normalize3() {
         float len = sqrtf(x*x + y*y + z*z);
-        mul3(1.0f / len);
+        const float& inv = 1.0f / len;
+        x *= inv; y *= inv; z *= inv;
         return len;
     }
     static __forceinline void flipSign(float& f, const float& sign) {
@@ -112,20 +114,21 @@ struct hkSphereBoxAgent {
 // FUNCTION: 00a7ce50
 void hkSphereBoxAgent::staticGetClosestPoints(const Body& a, const Body& b,
                                               const Input& input, hkCdPointCollector& collector) {
-    volatile unsigned stamp;
-    TIMER_MARK("TtSphereBox", stamp);
+    // The stamp is a plain address-taken local (dead ExtUse call), so the barrier forces the
+    // store/reload without a volatile access, which would turn stack packing off.
+    union { unsigned stamp; const Shape* sphere; } u;
+    if (0) ExtUse(&u.stamp);
+    TIMER_MARK("TtSphereBox", u.stamp);
     hkCdPoint event(a, b);
     Contact& out = event.contact;
     const Vec4& center = a.transform->translation;
-    Vec4 local, nearest, delta;
+    Vec4 local, absPos, nearest, delta;
 
-    // Use the pending normal for the absolute coordinates until a face is chosen.
-    // Its unused fourth lane starts at zero here. The original leaves it unspecified
-    // on the inside path until it stores the signed distance.
-    Vec4& absPos = out.normal;
     local.setTransformedInversePos(*b.transform, center);
-    const Box* box = static_cast<const Box*>(b.shape);
-    const Shape* sphere = a.shape;
+    // __restrict keeps the box load ahead of the sphere load/store.
+    const Box* __restrict box = static_cast<const Box*>(b.shape);
+    const Shape* sph = a.shape;
+    u.sphere = sph;
     const Vec4& extent = box->halfExtents;
 
     // Reflect into the positive octant and clamp the center to the box.
@@ -135,14 +138,16 @@ void hkSphereBoxAgent::staticGetClosestPoints(const Body& a, const Body& b,
     float distance;
     if (delta.lessZero() & 14) {
         float length = delta.normalize3();
-        distance = length - (box->getRadius() + sphere->getRadius());
+        distance = length - (box->getRadius() + u.sphere->getRadius());
         if (distance > input.tolerance) {
             goto finish;
         }
         delta.flipSign3(local);
         delta.negate3();
-        const Vec4& localNormal = delta;
-        b.transform->rotate(localNormal, out.normal);
+        // Two unused refs: no code, they fix the x87 operand order of the rotate below.
+        const float& d0 = delta.x;
+        const float& d1 = delta.y;
+        b.transform->rotate(delta, out.normal);
     } else {
         // Inside the box, choose the closest face. Equal distances favor the later axis.
         float dx = absPos.x - extent.x;
@@ -171,12 +176,12 @@ void hkSphereBoxAgent::staticGetClosestPoints(const Body& a, const Body& b,
             }
         }
         if (local[axis] < 0.0f) out.normal.negate4();
-        distance = distance - box->getRadius() - sphere->getRadius();
+        distance = distance - box->getRadius() - u.sphere->getRadius();
     }
-    out.position.setAddMul(center, -distance - sphere->getRadius(), out.normal);
+    out.position.setAddMul(center, -distance - u.sphere->getRadius(), out.normal);
     out.normal.w = distance;
     collector.addCdPoint(event);
 
 finish:
-    TIMER_MARK("Et", stamp);
+    TIMER_MARK("Et", u.stamp);
 }

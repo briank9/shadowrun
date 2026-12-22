@@ -1,4 +1,4 @@
-// STATUS: 98.7% IntToWString arg regs after ShowTeam: myTeam/score/&text edx/eax/ecx vs eax/ecx/edx (7 insn)
+// STATUS: MATCH
 // HUD_UpdateTimerDisplay: layout the score/timer widgets, format "%d:%02d" and build the team score string.
 #include <string.h>
 #pragma intrinsic(memset)
@@ -141,17 +141,18 @@ void HUD::UpdateTimer() {
     int sec = (int)time % 60;
     if (sec >= 0) {
         FormatWideStringAlloc(&text, L"%d:%02d", (int)(time / 60.0), sec);
-        Xui_SetText(hTimer, text.s);
+        int ht = hTimer;
+        Xui_SetText(ht, text.s);
     }
     int k = 4;
     if (f84 > f8c) k = b9c != 0;
     else if (f84 < f8c) k = (b9c != 0) + 2;
-    str = Xui_GetStringFor(hScore, k);
+    str = Xui_GetStringFor(Tn(hScore), k);
     g_table->Reset();
     if (myTeam == 0 || myTeam == 1) {
         ShowTeam(myTeam);
         IntToWString(&text, Score(myTeam));
-        str.Append(Tn(text.s));
+        str.Append(text.s);
         for (int i = 0; i < 2; i++) {
             if (i != myTeam) {
                 ShowTeam(i);
@@ -160,7 +161,7 @@ void HUD::UpdateTimer() {
                 str.Append(Tn(text.s));
             }
         }
-        wchar_t* ps = str.s;
+        wchar_t* ps = Tn(str.s);
         Xui_SetTextV(hScore, ps);
     }
 }

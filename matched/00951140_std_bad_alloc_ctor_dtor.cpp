@@ -1,7 +1,9 @@
-// STATUS: 99.5% pushed Value lands in the new-temp slot [esp+0x18] instead of sharing [esp+0x14] with the int arg
+// STATUS: MATCH
 // Walks the world entity cache and queues a new sr::BipedBleedOutChange for each bleeding-out entry under g_rootNode into a locked change list.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
 #include <new>
+#include <list>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_changeHeap;            // 0x1942e4c
 struct CRITICAL_SECTION_ { int d[6]; };
@@ -56,24 +58,12 @@ struct BipedBleedOutChange : StateOfTheWorldChange {
 };
 }
 typedef sr::StateOfTheWorldChange* Value;
-struct Node { Node* next; Node* prev; Value val; };
 struct ChangeList {
-    int al;
-    Node* head;
-    unsigned size;
+    std::list<Value> list;
     CRITICAL_SECTION_ cs;
-    Node* Buynode(Node* next, Node* prev, const Value& v);   // 0x723150
-    void Incsize(unsigned n);                                // 0x720f90
-    __forceinline void push_back(const Value& v) {
-        Node* h = head;
-        Node* n = Buynode(h, h->prev, v);
-        Incsize(1);
-        h->prev = n;
-        n->prev->next = n;
-    }
     __forceinline void Push(Value v) {
         EnterCriticalSection(&cs);
-        push_back(v);
+        list.push_back(v);
         LeaveCriticalSection(&cs);
     }
 };

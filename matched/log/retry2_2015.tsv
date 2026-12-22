@@ -1,0 +1,3 @@
+00951140	100.0	300	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.5%: real VS2005 std::list<Value> push_back (_SECURE_SCL 0) instead of hand-written Buynode/Incsize list; Value slot now shared
+00b16d30	100.0	600	2	/O2 /Gy /EHs-c-	improved from 98.6%: natural ext*s rows and x+y+z sum, plus pointer join J_(&p1->m_ext)->y on one row (13 of 173 singles matched)
+00b1ecf0	100.0	900	3	/O2 /Gy /EHs-c-	improved from 9.3%: lo/hi as two align(16) 16-byte node structs with every field set (min and max fields hold the same bound), so each of the 12 fields is its own hoisted invariant
