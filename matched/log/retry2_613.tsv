@@ -1,1 +1,1 @@
-00a44010	Havok::hk_00a44010	663	PARTIAL	10.1	00a44010_Havok_hk_00a44010.cpp	4.4%->10.1%; 3 compiled variants; hkVector4::setRotatedDir with hkQuadRealMinusHalf + Havok flags
+00a44010	100.0			/O2 /Gy	MATCH: see NINE SMALLER HAVOK FUNCTIONS in INSTRUCTIONS.md

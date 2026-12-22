@@ -3402,3 +3402,14 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - 004c7090: symbol counts matter here. T loop head right with 11 to 33 used function-level locals; V loop flips get easy with `Vec4 m; m = Blend(a,b,w); m *= factor; v[..] = m;`, but elements 1, 2 and 3 were never right together. Bare declarations do nothing.
 - 006b4740: used locals (0 to 99), about 80 Handle/Ref constructor forms and wrappers around Spawn do not move the two slots.
 - Flips that ignore function-level counts -> try another structure first (named result plus `*=`), then scan the counts again. Locals in per-element helpers move the elements against each other.
+
+## LESSONS: NINE SMALLER HAVOK FUNCTIONS (Dec 22; 00ab37e0 22.3, 00a5eb70 9.2, 00ad2d20 18.3, 00a44010 10.1, 00aa2c30 5.6, 00a60990 5.3, 00b5f930 9.8 -> all 100%; 00b20630 51.5 and 00abf400 8.7 -> 98.9%)
+- `fst qword [slot]` right after `fld [mem]`, `fld qword` after the sqrt call -> x, y, z copied into `const double` locals, the 1/length factor in a double too (00b5f930). Same pattern, unsolved: 00ae4e60, 00b383a0.
+- `[esi]` reloaded after a store -> store through a loop, `(*this)(i) = d[i] * r`. `fdivp` instead of a divide by a memory temp -> load the elements into named locals first (00b5f930).
+- `fcomp st(1); test ah,5; jp` in a "find largest" -> one reused `entry` variable and `if (entry > largest)`.
+- `movzx ebx,word; mov word [slot],bx; mov [slot],bh; mov [slot+1],bl` -> 16-bit swap through a union, writing `v >> 8` and `v` (00a60990).
+- 16-byte stack blocks that must not share slots -> lo and hi in one struct. Unused w computed or not -> read the bits per component, `*(const hkUint32*)&u.x` (00b20630).
+- `fsub [mem]` twice instead of a kept load -> repeat `spheres[index]` in each call. `or eax,-1; cmp` -> `if (best == -1) return -1;` (00a5eb70).
+- Tail-merged identical switch cases still count for register choice -> write them separately; a `goto` back into the dispatch is the invalid-type case (00ad2d20).
+- `or [ecx+eax],1` -> `unsigned char* const flags`, then `flags[i] |= 1` (00a44010). Load moved above a store -> `__restrict` on the destination; `cmp ebp,edx` against zero -> declare the mask before the counter (00aa2c30). Members zeroed before the derived vtable store -> a base-class constructor does it (00ab37e0).
+- OPEN: 00b20630, 3 small spots (first x addition, load of `lo.y`, bit-field pointer reload); 00abf400, one swapped product pair. Ideas in matched/scratch/hard_havok7/notes.md.

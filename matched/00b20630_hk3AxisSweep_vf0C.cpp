@@ -1,5 +1,8 @@
-// STATUS: 51.5% (1710 bytes, x87 clamp sequence, local slots and node addressing differ)
+// STATUS: 98.9% hk3AxisSweep query of one AABB; left: operand order of the first x addition, load of lo.y at 0xb20a47, reload of the bit field at 0xb20c9b
+// COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Broad phase query: finds every object whose box overlaps a given box.
+// NAME: hk3AxisSweep
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tls_0195b754; // 0x195b754
 
@@ -32,6 +35,12 @@ struct hkThreadMemory {
     }
 };
 
+struct hkLocalBits {
+    unsigned* m_bits;
+    __forceinline hkLocalBits(int n) { m_bits = (unsigned*)hkThreadMemory::getInstance().allocate(n); }
+    __forceinline ~hkLocalBits() { hkThreadMemory::getInstance().release(m_bits); }
+    __forceinline unsigned* begin() { return m_bits; }
+};
 struct hkArrayUtil { static void reserveMore(void* array, int elemSize); }; // 0xa4dc60
 template<class T> struct hkArray {
     T* data;
@@ -40,82 +49,64 @@ template<class T> struct hkArray {
 
 typedef unsigned int hkUint32;
 typedef unsigned short hkUint16;
-struct hkQuadReal { float v[4]; };
-union hkIntUnion64 { hkUint16 u16[4]; hkUint32 u32[2]; };
-struct hkVector4 {
-    hkQuadReal m_quad;
-    void setZero() { m_quad.v[0] = 0; m_quad.v[1] = 0; m_quad.v[2] = 0; m_quad.v[3] = 0; }
-    float& operator()(int i) { return m_quad.v[i]; }
-    void setAdd4(const hkVector4& a, const hkVector4& b) {
-        m_quad.v[0] = a.m_quad.v[0] + b.m_quad.v[0]; m_quad.v[1] = a.m_quad.v[1] + b.m_quad.v[1];
-        m_quad.v[2] = a.m_quad.v[2] + b.m_quad.v[2]; m_quad.v[3] = a.m_quad.v[3] + b.m_quad.v[3];
-    }
-    void mul4(const hkVector4& a) {
-        m_quad.v[0] *= a.m_quad.v[0]; m_quad.v[1] *= a.m_quad.v[1];
-        m_quad.v[2] *= a.m_quad.v[2]; m_quad.v[3] *= a.m_quad.v[3];
-    }
-    __forceinline void setMin4(const hkVector4& a, const hkVector4& b) {
-        m_quad.v[0] = b.m_quad.v[0] > a.m_quad.v[0] ? a.m_quad.v[0] : b.m_quad.v[0];
-        m_quad.v[1] = b.m_quad.v[1] > a.m_quad.v[1] ? a.m_quad.v[1] : b.m_quad.v[1];
-        m_quad.v[2] = b.m_quad.v[2] > a.m_quad.v[2] ? a.m_quad.v[2] : b.m_quad.v[2];
-        m_quad.v[3] = b.m_quad.v[3] > a.m_quad.v[3] ? a.m_quad.v[3] : b.m_quad.v[3];
-    }
-    __forceinline void setMax4(const hkVector4& a, const hkVector4& b) {
-        m_quad.v[0] = a.m_quad.v[0] > b.m_quad.v[0] ? a.m_quad.v[0] : b.m_quad.v[0];
-        m_quad.v[1] = a.m_quad.v[1] > b.m_quad.v[1] ? a.m_quad.v[1] : b.m_quad.v[1];
-        m_quad.v[2] = a.m_quad.v[2] > b.m_quad.v[2] ? a.m_quad.v[2] : b.m_quad.v[2];
-        m_quad.v[3] = a.m_quad.v[3] > b.m_quad.v[3] ? a.m_quad.v[3] : b.m_quad.v[3];
-    }
-};
-
-__forceinline void quantize(const hkVector4& in, const hkVector4& offset, const hkVector4& scale,
-                                const hkVector4& min, const hkVector4& max, hkIntUnion64& out)
-{
-    union { __declspec(align(16)) hkVector4 x; hkUint32 i[4]; } u;
-    u.x.setAdd4(in, offset);
-    u.x.mul4(scale);
-    u.x.setMin4(u.x, max);
-    u.x.setMax4(u.x, min);
-    // Bias the clipped coordinates so bits 7 through 22 hold the integer part.
-    u.x(0) = float(u.x(0) + 65536.0);
-    out.u16[0] = hkUint16(u.i[0] >> 7);
-    u.x(1) = float(u.x(1) + 65536.0);
-    out.u16[1] = hkUint16(u.i[1] >> 7);
-    u.x(2) = float(u.x(2) + 65536.0);
-    out.u16[2] = hkUint16(u.i[2] >> 7);
-    u.x(3) = float(u.x(3) + 65536.0);
-    out.u16[3] = hkUint16(u.i[3] >> 7);
+typedef float hkReal;
+namespace hkMath {
+    __forceinline hkReal min2(hkReal a, hkReal b) { return a < b ? a : b; }
+    __forceinline hkReal max2(hkReal a, hkReal b) { return a > b ? a : b; }
 }
-
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void setZero4() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { for (int i = 0; i < 4; i++) (*this)(i) = a(i) + b(i); }
+    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void setMin4(const hkVector4& a, const hkVector4& b) { x = hkMath::min2(a.x, b.x); y = hkMath::min2(a.y, b.y); z = hkMath::min2(a.z, b.z); w = hkMath::min2(a.w, b.w); }
+    __forceinline void setMax4(const hkVector4& a, const hkVector4& b) { x = hkMath::max2(a.x, b.x); y = hkMath::max2(a.y, b.y); z = hkMath::max2(a.z, b.z); w = hkMath::max2(a.w, b.w); }
+};
+__forceinline void convertVector(const hkVector4& in, const hkVector4& offset, const hkVector4& scale,
+                                const hkVector4& min, const hkVector4& max, hkUint16* out)
+{
+    hkVector4 u;
+    const hkVector4& bias = offset;
+    u.setAdd4(in, bias);
+    u.mul4(scale);
+    u.setMin4(u, max);
+    u.setMax4(u, min);
+    // float + 65536.0 puts the integer part in the mantissa; bits 7..22 are the 16-bit value
+    u.x = hkReal(u.x + 65536.0); out[0] = hkUint16(*(const hkUint32*)&u.x >> 7);
+    u.y = hkReal(u.y + 65536.0); out[1] = hkUint16(*(const hkUint32*)&u.y >> 7);
+    u.z = hkReal(u.z + 65536.0); out[2] = hkUint16(*(const hkUint32*)&u.z >> 7);
+}
 struct hkAabb { hkVector4 min, max; };
 extern const hkVector4 g_sweepMax; // 0x1164150, 65532.0f
 struct Quantized { unsigned x, y, z, pad; };
 
 struct EndPoint { hkUint16 value, nodeIndex; };
+union PackedYZ { struct { hkUint16 y, z; }; unsigned both; };
+struct Bounds { PackedYZ min, max; };
 struct Axis : hkArray<EndPoint> {
     EndPoint* lowerBound(EndPoint* begin, EndPoint* end, unsigned value); // 0xb1f110
     __forceinline void range(unsigned lo, unsigned hi, hkUint16& min, hkUint16& max) {
-        EndPoint* base = data;
-        EndPoint* last = base + size - 2;
-        min = (hkUint16)(lowerBound(base + 1, last, lo) - base);
-        max = (hkUint16)(lowerBound(base + 1, last, hi) - 1 - base);
+        EndPoint* base = data; int n = size;
+        min = hkUint16(lowerBound(base + 1, base + n - 2, lo) - base);
+        max = hkUint16(lowerBound(base + 1, base + n - 2, hi) - 1 - base);
     }
 };
 
 struct Marker { hkUint16 nodeIndex, pad; hkArray<hkUint16> active; };
 struct Pair { unsigned first, second; };
-union PackedYZ { struct { hkUint16 y, z; }; unsigned both; };
-struct Bounds { PackedYZ min, max; };
 struct Node {
     unsigned minYZ, maxYZ;
     hkUint16 minX, maxX;
     unsigned handle;
 
+    __forceinline unsigned isMarker() const { return handle & 1; }
     // Each subtraction compares the Y and Z endpoint indices in parallel.
-    __forceinline void collect(const Bounds& box, hkArray<Pair>& out) const {
-        if (((box.max.both - minYZ) | (maxYZ - box.min.both)) & 0x80008000) return;
-        unsigned value = handle;
-        if (value & 1) return;
+    __forceinline unsigned isDisjointYZ(const Bounds& box) const { return ((box.max.both - minYZ) | (maxYZ - box.min.both)) & 0x80008000; }
+    __forceinline void addTo(hkArray<Pair>& out) const {
+        const unsigned value = handle;
         if (out.size == (out.capacityAndFlags & 0x3fffffff))
             hkArrayUtil::reserveMore(&out, sizeof(Pair));
         Pair pair = {0, value};
@@ -146,11 +137,11 @@ struct hk3AxisSweep {
     __forceinline void convert(const hkAabb& aabb, Quantized& lo, Quantized& hi) const
     {
         hkVector4 zero;
-        zero.setZero();
-        hkVector4 limit = g_sweepMax;
-        __declspec(align(16)) hkIntUnion64 min, max;
-        quantize(aabb.min, offsetLow, scale, zero, limit, min);
-        quantize(aabb.max, offsetHigh, scale, zero, limit, max);
+        zero.setZero4();
+        const hkVector4& limit = g_sweepMax;
+        struct { hkUint16 u16[8]; } min, max;
+        convertVector(aabb.min, offsetLow, scale, zero, limit, min.u16);
+        convertVector(aabb.max, offsetHigh, scale, zero, limit, max.u16);
         // Starts use even keys, ends use odd keys.
         lo.x = min.u16[0] & 0xfffe;
         lo.y = min.u16[1] & 0xfffe;
@@ -185,17 +176,20 @@ struct hk3AxisSweep {
     }
 
     __forceinline void collect(const unsigned* bits, const Bounds& box, hkArray<Pair>& out) const {
-        Node* row = nodes.data;
+        const unsigned* it = bits;
+        const Node* row = nodes.data;
         const unsigned* end = bits + (nodes.size >> 5) + 1;
-        for (const unsigned* it = bits; it < end; ++it, row += 32) {
+        for (; it < end; row += 32, it++)
+        {
             unsigned mask = *it;
-            Node* p = row;
-            while (mask) {
+            const Node* p = row;
+            while (mask)
+            {
                 if (mask & 15) {
-                    if (mask & 1) p[0].collect(box, out);
-                    if (mask & 2) p[1].collect(box, out);
-                    if (mask & 4) p[2].collect(box, out);
-                    if (mask & 8) p[3].collect(box, out);
+                    if (mask & 1) { if (!p[0].isDisjointYZ(box) && !p[0].isMarker()) p[0].addTo(out); }
+                    if (mask & 2) { if (!p[1].isDisjointYZ(box) && !p[1].isMarker()) p[1].addTo(out); }
+                    if (mask & 4) { if (!p[2].isDisjointYZ(box) && !p[2].isMarker()) p[2].addTo(out); }
+                    if (mask & 8) { if (!p[3].isDisjointYZ(box) && !p[3].isMarker()) p[3].addTo(out); }
                 }
                 p += 4;
                 mask >>= 4;
@@ -211,9 +205,10 @@ void hk3AxisSweep::vf0C(const hkAabb& aabb, hkArray<Pair>& out)
     int count = nodes.size;
     unsigned* bits = (unsigned*)hkThreadMemory::getInstance().allocate((count >> 5) * 4 + 32);
     hkVector4* block = (hkVector4*)bits;
-    for (int i = count >> 7; i >= 0; --i) (block++)->setZero();
+    for (int i = count >> 7; i >= 0; --i) (block++)->setZero4();
 
-    Quantized lo, hi;
+    struct { Quantized lo, hi; } range;
+    Quantized& lo = range.lo; Quantized& hi = range.hi;
     convert(aabb, lo, hi);
     sweep(bits, lo, hi);
 

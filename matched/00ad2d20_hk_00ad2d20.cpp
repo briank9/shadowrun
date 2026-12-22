@@ -1,87 +1,133 @@
-// STATUS: 18.3% 548B vs 612B switch layout and reg alloc diff
-// FUNCTION: 00ad2d20
-// FLAGS: /O2 /Gy /EHs-c-
-struct AD2D_Stats {
-    int total;
-    int jacobians;
-    int rows;
-    int bodies;
-    unsigned short* data;
-    int size;
+// STATUS: MATCH hkConstraintData::getConstraintInfoUtil, sums schema and solver sizes over the atoms
+// COMPILER: RTM
+// FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Adds up how much solver memory a constraint needs by walking its parts.
+// NAME: hkConstraintData::getConstraintInfoUtil
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned long hkUlong;
+struct hkConstraintAtom {
+    hkUint16 m_type;                 // 0x00
 };
+struct hkCountedConstraintAtom : hkConstraintAtom {   // friction atoms: the constrained axes are counted
+    hkUint8 m_isEnabled;             // 0x02
+    hkUint8 m_numAxes;               // 0x03
+};
+struct hkLinFrictionConstraintAtom : hkConstraintAtom {
+    hkUint8 m_isEnabled;             // 0x02
+    hkUint8 m_firstAxis;             // 0x03
+    hkUint8 m_numAxes;               // 0x04
+};
+struct hkSimpleContactConstraintAtom : hkConstraintAtom {
+    hkUint16 m_sizeOfAllAtoms;       // 0x02
+    hkUint16 m_numContactPoints;     // 0x04
+};
+struct hkConstraintData {
+    struct ConstraintInfo {
+        int m_maxSizeOfSchema;       // 0x00
+        int m_sizeOfSchemas;         // 0x04
+        int m_numSolverResults;      // 0x08
+        int m_numSolverElemTemps;    // 0x0c
+        const hkConstraintAtom* m_atoms; // 0x10
+        int m_sizeOfAllAtoms;        // 0x14
+        __forceinline void add(int schemaSize, int numResults, int numElemTemps) {
+            m_sizeOfSchemas += schemaSize;
+            m_numSolverResults += numResults;
+            m_numSolverElemTemps += numElemTemps;
+        }
+    };
+    static void getConstraintInfoUtil(const hkConstraintAtom* atoms, int sizeOfAllAtoms, ConstraintInfo& info);
+};
+#define HK_NEXT_ATOM(SIZE) currentAtom = reinterpret_cast<const hkConstraintAtom*>(reinterpret_cast<const char*>(currentAtom) + SIZE)
+// FUNCTION: 00ad2d20
+void hkConstraintData::getConstraintInfoUtil(const hkConstraintAtom* atoms, int sizeOfAllAtoms, ConstraintInfo& info)
+{
+    info.m_atoms = atoms;
+    info.m_sizeOfAllAtoms = sizeOfAllAtoms;
+    info.m_maxSizeOfSchema = 0;
+    info.m_numSolverResults = 0;
+    info.m_numSolverElemTemps = 0;
+    info.m_sizeOfSchemas = 0x10;
 
-void __cdecl hk_00ad2d20(unsigned short* data, int size, AD2D_Stats* out) {
-    out->data = data;
-    out->size = size;
-    out->total = 0;
-    out->rows = 0;
-    out->bodies = 0;
-    out->jacobians = 0x10;
-
-    if (*data == 0x16) {
-        int n = data[2];
-        int j = ((n & 1) + 3) * 0x30 + (n >> 1) * 0x70;
-        out->jacobians = j;
-        int t = j + 0x20;
-        out->total = t;
-        out->rows = n + 2;
-        out->bodies = n + 3;
-        if (n >= 2) {
-            out->bodies = n + 4;
-            out->rows = n + 3;
-            out->jacobians = t;
+    const hkConstraintAtom* currentAtom = atoms;
+    if (currentAtom->m_type == 22)
+    {
+        const int numPoints = static_cast<const hkSimpleContactConstraintAtom*>(currentAtom)->m_numContactPoints;
+        info.m_sizeOfSchemas = (numPoints >> 1) * 0x70 + ((numPoints & 1) + 3) * 0x30;
+        info.m_maxSizeOfSchema = info.m_sizeOfSchemas + 0x20;
+        info.m_numSolverResults = numPoints + 2;
+        info.m_numSolverElemTemps = numPoints + 3;
+        if (numPoints >= 2)
+        {
+            info.m_numSolverResults++;
+            info.m_numSolverElemTemps++;
+            info.m_sizeOfSchemas += 0x20;
         }
         return;
     }
-
-    unsigned short* end = (unsigned short*)((char*)data + size);
-    while (data < end) {
-        unsigned int op = *data;
-        if (op == 0) {
-            data = (unsigned short*)(((unsigned int)data + 15) & ~15u);
-            op = *data;
-            if (op > 0x1a) continue;
-        }
-        switch (op) {
-        case 1:
-            out->jacobians += 0x90; out->rows += 3; out->bodies += 3; data += 1; break;
-        case 2:
-            out->jacobians += 0x30; out->rows += 1; out->bodies += 1; data += 4; break;
-        case 3:
-            out->jacobians += 0x30; out->rows += 1; out->bodies += 1; data += 2; break;
-        case 4:
-            out->jacobians += 0x40; out->rows += 1; out->bodies += 1; data += 6; break;
+    const hkConstraintAtom* const lastAtom = reinterpret_cast<const hkConstraintAtom*>(reinterpret_cast<const char*>(atoms) + sizeOfAllAtoms);
+    while (currentAtom < lastAtom)
+    {
+    dispatch:
+        switch (currentAtom->m_type)
+        {
+        case 0:
+            currentAtom = reinterpret_cast<const hkConstraintAtom*>((hkUlong(currentAtom) + 15) & ~15);
+            goto dispatch;
         case 5:
-            out->jacobians += 0x40; out->rows += 1; out->bodies += 2; data += 4; break;
+            info.add(0x90, 3, 3); HK_NEXT_ATOM(0x02); break;
         case 6:
-            out->jacobians += 0x50; out->rows += 1; out->bodies += 3; data += 8; break;
+            info.add(0x30, 1, 1); HK_NEXT_ATOM(0x08); break;
         case 7:
-            out->jacobians += 0x60; out->rows += 2; out->bodies += 2; data += 2; break;
-        case 8: {
-            int k = *((unsigned char*)data + 3);
-            out->rows += k; out->bodies += k; out->jacobians += k * 0x30; data += 2; break;
-        }
+            info.add(0x30, 1, 1); HK_NEXT_ATOM(0x04); break;
+        case 8:
+            info.add(0x40, 1, 1); HK_NEXT_ATOM(0x0c); break;
         case 9:
-            out->jacobians += 0x30; out->rows += 1; out->bodies += 1; data += 8; break;
+            info.add(0x40, 1, 1); HK_NEXT_ATOM(0x0c); break;
         case 10:
-            out->jacobians += 0x30; out->rows += 1; out->bodies += 1; data += 10; break;
-        case 11: {
-            int k = *(unsigned char*)(data + 2);
-            out->rows += k; out->jacobians += k * 0x30; out->bodies += k * 2; data += 6; break;
-        }
+            info.add(0x40, 1, 2); HK_NEXT_ATOM(0x08); break;
+        case 11:
+            info.add(0x50, 1, 3); HK_NEXT_ATOM(0x10); break;
         case 12:
-            out->jacobians += 0x40; out->rows += 1; out->bodies += 3; data += 10; break;
+            info.add(0x60, 2, 2); HK_NEXT_ATOM(0x04); break;
         case 13:
-            out->jacobians += 0xc0; out->rows += 3; out->bodies += 9; data += 0x28; break;
+        {
+            const int numAxes = static_cast<const hkCountedConstraintAtom*>(currentAtom)->m_numAxes;
+            info.add(numAxes * 0x30, numAxes, numAxes);
+            HK_NEXT_ATOM(0x04); break;
+        }
         case 14:
-            out->jacobians += 0x40; out->rows += 1; out->bodies += 1; data += 0x20; break;
+            info.add(0x30, 1, 1); HK_NEXT_ATOM(0x10); break;
         case 15:
-            data += 0x48; break;
+            info.add(0x30, 1, 1); HK_NEXT_ATOM(0x14); break;
         case 16:
-            data += 0x38; break;
+            info.add(0x30, 1, 1); HK_NEXT_ATOM(0x14); break;
         case 17:
-            data += 0x18; break;
-        default:
+        {
+            const hkLinFrictionConstraintAtom& atom = *static_cast<const hkLinFrictionConstraintAtom*>(currentAtom);
+            info.add(atom.m_numAxes * 0x30, atom.m_numAxes, atom.m_numAxes * 2);
+            HK_NEXT_ATOM(0x0c); break;
+        }
+        case 18:
+            info.add(0x40, 1, 3); HK_NEXT_ATOM(0x14); break;
+        case 19:
+            info.add(0xc0, 3, 9); HK_NEXT_ATOM(0x50); break;
+        case 20:
+            info.add(0x40, 1, 1); HK_NEXT_ATOM(0x40); break;
+        case 2:
+            HK_NEXT_ATOM(0x90); break;
+        case 4:
+            HK_NEXT_ATOM(0x70); break;
+        case 3:
+            HK_NEXT_ATOM(0x30); break;
+        case 21:
+        case 22:
+            break;
+        case 1:
+        case 23:
+        case 24:
+        case 25:
+        case 26:
             return;
         }
     }
