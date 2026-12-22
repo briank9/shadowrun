@@ -1,4 +1,4 @@
-// STATUS: 72.6% (nested debug>=2/debug>=3 guard; 2871/2874B)
+// STATUS: MATCH
 struct LogObj {
     char pad0[9];
     char f9, fa, fb;
@@ -126,11 +126,14 @@ struct Range {
     void* owner;
     Update** current;
     Update** end;
-    bool HasNext() const { return static_cast<const volatile Range*>(this)->current != end; }
+    bool HasNext() const { return current != end; }
     Update* Next() { return *current++; }
 };
 struct Packet {
-    char pad0[0x18];
+    int pad0;
+    Update** first;
+    Update** last;
+    char pad0c[0x18 - 0xc];
     int slot;
     void GetRange(Range*);
     void ReadWithBitset(Stream*, Context*);
@@ -139,6 +142,16 @@ struct Packet {
 #define PARAGRAPH_ERROR() \
     LOG_SYNC(Enabled2, "%d - Paragraph %d Failed on Update Set %d LAST slot:%d - updateindex:%d", \
              context->version, slot, index, lastSlot, lastIndex)
+
+// 0085ed80: called, but its body is visible here, so cl knows `range` does not escape
+__declspec(noinline) void Packet::GetRange(Range* range)
+{
+    range->current = 0;
+    range->end = 0;
+    range->owner = this;
+    range->current = first;
+    range->end = last;
+}
 
 // FUNCTION: 0085f1e0
 void Packet::ReadWithBitset(Stream* stream, Context* context)
@@ -202,34 +215,34 @@ void Packet::ReadWithBitset(Stream* stream, Context* context)
                     LOG_SYNC(Enabled2, "Update Type doesn't match! version:%d -  slot:%d - updateindex:%d - update:`%s` - nodeid:%d  LAST slot:%d - updateindex:%d",
                              context->version, slot, index, update->Name(), update->nodeId, lastSlot, lastIndex)
             }
-            if (update->Ignore() || update->lastTime >= context->timestamp) {
-                update->Skip(stream, context);
-            } else {
+            bool skip = update->Ignore() || update->lastTime >= context->timestamp;
+            if (!skip) {
                 update->lastTime = context->timestamp;
                 update->Read(stream, context);
-                if (context->Debug() >= 3) {
-                    Node* node = update->handle.Get();
-                    if (node) {
-                        unsigned short id = node->id;
-                        if (update->CheckNode() && id != nodeId)
-                            LOG_SYNC(ShouldLog, "node id doesn't match!  version:%d - slot:%d - updateindex:%d - update:`%s` - nodeid:%d - update node id %d LAST slot:%d - updateindex:%d",
-                                     context->version, slot, index, update->Name(), update->nodeId, nodeId, lastSlot, lastIndex)
-                    }
+            } else {
+                update->Skip(stream, context);
+            }
+            // a separate test (not nested above): cl threads the jumps and moves the Skip block away
+            if (!skip && context->Debug() >= 3) {
+                Node* node = update->handle.Get();
+                if (node) {
+                    unsigned short id = node->id;
+                    if (update->CheckNode() && id != nodeId)
+                        LOG_SYNC(ShouldLog, "node id doesn't match!  version:%d - slot:%d - updateindex:%d - update:`%s` - nodeid:%d - update node id %d LAST slot:%d - updateindex:%d",
+                                 context->version, slot, index, update->Name(), update->nodeId, nodeId, lastSlot, lastIndex)
                 }
             }
-            if (context->debug >= 2) {
-                if (context->debug >= 3) {
-                    Byte check = 0;
-                    stream->ReadByte(&check, 8);
-                    if (check != index) PARAGRAPH_ERROR()
-                    Byte magic = 0;
-                    stream->ReadByte(&magic, 8);
-                    if (magic != 0xc3) PARAGRAPH_ERROR()
-                } else {
-                    Byte magic = 0;
-                    stream->ReadByte(&magic, 4);
-                    if (magic != 9) PARAGRAPH_ERROR()
-                }
+            if (context->Debug() >= 3) {
+                Byte check = 0;
+                stream->ReadByte(&check, 8);
+                if (check != index) PARAGRAPH_ERROR()
+                Byte magic = 0;
+                stream->ReadByte(&magic, 8);
+                if (magic != 0xc3) PARAGRAPH_ERROR()
+            } else if (context->Debug() >= 2) {
+                Byte magic = 0;
+                stream->ReadByte(&magic, 4);
+                if (magic != 9) PARAGRAPH_ERROR()
             }
             lastSlot = slot;
             lastIndex = index;

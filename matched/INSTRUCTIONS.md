@@ -2918,3 +2918,9 @@ Putting `__declspec(align(8))` on the struct of the volatile handle copy was tes
 - `arr[idx[i] - base]` interleaved with a second index load -> name only the raw index (`int node = idx[i];`), read the second index, then `arr[node - base]`. Naming the difference rotates registers far away (this was the last 0.3% of 00961cc0).
 - A loop placed after the function's `ret`, entered by `jg` with `mov ecx,eax` at its top -> not a layout matter: fix the order of the first loads in the loop.
 - Event pointer kept in a stack slot (`add [esp+N],0x40`), counter in a register -> `&event[i]`, not `event++`.
+
+More on control flow and visible bodies, from 0085f1e0 (72.6 -> 100%):
+- Small `else` block moved behind a later `jmp`, jump back to the join -> a named bool (`bool skip = A() || b >= c;`), if/else, then a SEPARATE `if (!skip && ...)` for the rest; `goto` cannot do it (second function with this, after 00970dd0).
+- `mov [local],eax` AFTER `mov edx,[obj]` (vtable load), ours stores first -> the function that filled that local had a visible body: add the real body, `__declspec(noinline)` if cl would inline it.
+- A tiny move in `noalias_sweep.py --singles` counts (72.2 -> 72.5% was the whole last block), even when "all" is much worse.
+- A `volatile` cast that forces a reload can stand for a missing callee body: retest without it once the body is in.
