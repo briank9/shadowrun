@@ -1,35 +1,40 @@
-// STATUS: 50.5% LTCG-only: original keeps out ptr in ecx and xmm3 across calls to Set (IPA register knowledge); ours spills to esi/ebp
-
-struct Angle { int pad; float a; };
-
-namespace {
-struct Octant {
-    int v;
-    __forceinline void SetI(const float& in) {
-        float f = in;
-        while (f < 0.0f) f = (float)(f + 6.283185307179586);
-        if (f >= 5.8904862f || 0.39269908169872414 >= f) v = 0;
-        else v = 1 - (int)((f - 0.39269908169872414) / -0.78539816339744828);
-    }
-    __declspec(noinline) void Set(const float& in) { SetI(in); }
-    int ToOctant(const Angle* a, Octant* out);
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Turns the yaw of a direction into one of eight sectors; also gives the neighbouring sector when the direction is close to the border.
+struct Angles {
+    float pitch, yaw, distance;
 };
+struct Octant {
+    int index;
+    int FromAngle(const float&);
+    int ToOctant(const Angles&, Octant*);
+};
+
+// 005efc80, called twice and inlined once: its body must be visible and not marked `inline`
+int Octant::FromAngle(const float& radians)
+{
+    const float pi = 3.14159265f;
+    float angle = radians;
+    while (angle < 0.0f)
+        angle += 2.0 * pi;
+    if (angle >= 5.89048624f || angle <= pi / 8.0) {
+        index = 0;
+    } else {
+        index = 1 - int((angle - pi / 8.0) / (-pi / 4.0));
+    }
+    return index;
 }
 
 // FUNCTION: 005efdb0
-int Octant::ToOctant(const Angle* a, Octant* out)
+int Octant::ToOctant(const Angles& angles, Octant* neighbour)
 {
-    SetI(a->a);
-    int r = v;
-    if (out) {
-        float t = (float)(a->a + 0.19634954631328583);
-        out->Set(t);
-        if (out->v == v) {
-            t = (float)(a->a - 0.19634954631328583);
-            out->Set(t);
-        }
+    const float pi = 3.14159265f;
+    FromAngle(angles.yaw);
+    int result = index;
+    if (neighbour) {
+        neighbour->FromAngle(angles.yaw + pi / 16.0);
+        if (neighbour->index == index)
+            neighbour->FromAngle(angles.yaw - pi / 16.0);
     }
-    return r;
+    return result;
 }
-
-int Use(Octant* o, const Angle* a, Octant* b) { return o->ToOctant(a, b); }

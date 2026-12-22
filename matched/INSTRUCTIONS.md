@@ -3379,7 +3379,6 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - `cvtss2sd xmm,[local]` = the local does not escape, `movss; cvtps2pd` = it does. Decide per variable. Escaping locals seem to get slots first (00802990; its noalias on six callees is a guess).
 - `lea ecx,[this+list]` before a member store, value stored after the pushes -> real `std::list::push_back` (008cc4e0). mulsd roles wrong in an inlined normalize -> build the vector with a returning `operator-` (00891090).
 - OPEN: 0043f410, slot of `help` in two blocks; 00891090, stack slots only; 008cc4e0, roles in one cross product; 0068bc90, `lea ecx,[result]` hoisted above `if (!winner)`.
-- UNTESTED LEAD: 008c95e0 (92.2%) seems to have wrong offsets, velocities at 0x180/0x190 instead of 0xe0/0xf0; compare its matched twin 008c9480.
 
 ## LESSONS: WORLD STEP, DEVICE AND SCOREBOARD (Dec 22; 0060f9a0 71.9, 008ce490 81.4, 00546fa0 85.0 -> 100%; 0075fac0 85.2 -> 88.1%)
 - eax/ecx/edx rotated in a function that fills `out` -> it returns `out` (00546fa0, 85 -> 99%). Only one column of a 4x4 product wrong -> rows are a small struct with `operator[]`.
@@ -3398,7 +3397,7 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - OPEN: 0066f4c0 84.5%, 13 rows plus slots; `unsigned index = id.Low() & 127; return done[index] != 0;` in Done() fixes one of them (inst4.py). Frame 0x94 instead of 0x9c: two StringBuffers share slots with spilled temporaries.
 
 ## OPEN LEADS: 004c7090 98.0%, 006b4740 99.6%, 005ee850 99.9% (Dec 22, no gain in this run)
-- 005ee850: with ToOctant (005efdb0) visible, the two reloads come out in the right order, but our source of 005efdb0 is only 50.5%. SOLVE 005efdb0 FIRST, then put its real body into 005ee850.
+- 005ee850: 005efdb0 (ToOctant) is a MATCH since Dec 22, but its real visible body does NOT help here (329 other rows go wrong): the original did not see through it. Also no effect: noalias or throw() per callee, 400 random combinations of 34 small rewrites. Notes: matched/scratch/hard_octant/notes.md.
 - 004c7090: symbol counts matter here. T loop head right with 11 to 33 used function-level locals; V loop flips get easy with `Vec4 m; m = Blend(a,b,w); m *= factor; v[..] = m;`, but elements 1, 2 and 3 were never right together. Bare declarations do nothing.
 - 006b4740: used locals (0 to 99), about 80 Handle/Ref constructor forms and wrappers around Spawn do not move the two slots.
 - Flips that ignore function-level counts -> try another structure first (named result plus `*=`), then scan the counts again. Locals in per-element helpers move the elements against each other.
@@ -3436,3 +3435,10 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - x and y terms swapped in all rows of a product -> name the first product of every element, `const double f = (double)a[i][0] * b[0].x;`, then search the earlier product again (00968600, 24 -> 11 rows).
 - Three quaternion slots rotated and one should reuse a dead vector's slot -> an inner scope for that one (00968600). Always retest a search winner without its unused locals (00542480: 93.2% falls to 19.9%).
 - OPEN, matched/scratch/hard_retry3/notes.md: 00968600, continue from cand_68_1.cpp (96.7% but only 19 wrong rows); 0096ba50, 60 rows; 00542480, a natural replacement for two dead pointers in `Invert`.
+
+## LESSONS: OCTANT, POINT VELOCITY AND SLOTS (Dec 22; 005efdb0 50.5, 008c95e0 92.2, 0064a020 88.5 -> 100%)
+- ecx or an xmm constant kept across calls to a small function that is also inlined once in the same caller -> put its real body in the file as a PLAIN function, not `inline` (005efdb0; with `inline` back to 50.5%).
+- `movss [out+c],xmm1` followed by a reload of `[out]`, ours reloads first -> inline vector members, `out.SetCross(ang, d); out.Add(lin);`, not component statements (008c95e0).
+- Loop pointer biased to the wrong member -> cl picks the member in the MIDDLE of the list of references, in statement order. An `__int64` member written in one go counts once, two dwords count twice: try 64-bit members for id and time pairs (0064a020).
+- `mov eax,[global]; add eax,[esi+N]`, ours loads the member first -> start a 64-bit value from the global, then `t.low += member`.
+- Class with `__int64` members and an explicit virtual function -> cl pads after the vtable pointer and all offsets shift; use `char pad_0[...]` for the outer class.

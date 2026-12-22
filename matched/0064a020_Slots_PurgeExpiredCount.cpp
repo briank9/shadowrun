@@ -1,56 +1,84 @@
-// STATUS: 88.5% loop pointer bias differs (ours on stamp +0x58, original on flag +0xc) and DAT_010f6750 is loaded after the stamp; logic/flow/frame match
-struct Hd { unsigned lo; unsigned hi; void Clear() { lo = 0; hi = 0x80000000; } };
-extern unsigned DAT_010f6750;
-struct Inner {
-  char flag;      // 0x0c
-  char padd[3];
-  int pad10[16];
-  Hd hd;          // 0x44 -> slot 0x50
-  unsigned stamp; // 0x4c
-  int y;          // 0x50
-  bool Alive(unsigned __int64 t) const { return !((unsigned __int64)(DAT_010f6750 + stamp) < t); }
-  void Reset() { hd.lo = 0; hd.hi = 0x80000000; flag = 0; stamp = 0; y = 0; }
+// STATUS: MATCH
+// DOES: [Network] Frees the slot reservations of joining clients that have expired and returns how many slots are still reserved.
+// The 64-bit ids and times are real __int64 members: the two halves of one count as a single reference, which decides the bias of the loop pointer.
+typedef unsigned __int64 u64;
+
+struct Id {
+    u64 value;
+    Id() : value(0x8000000000000000ui64) {}
 };
-struct Slot {
-  int a;          // 0x00
-  int count;      // 0x04
-  int pad8;       // 0x08
-  Inner in;
+struct Moniker {
+    virtual void Build();
+    char name[64];
+    int reserved;
 };
-void w_timeGetTime(unsigned __int64* out);
-struct Slots {
-  char pad0[0x68];
-  int state;            // 0x68
-  char pad6c[0x88 - 0x6c];
-  Slot slots[16];       // 0x88
-  char pad[0x71c - 0x88 - 16 * 0x60];
-  unsigned offset;      // 0x71c
-  int PurgeExpiredCount();
+struct ConnectionIdentifier : Moniker, Id {
+    virtual void Build();
+    void Set(Id src) { Id::operator=(src); name[0] = 0; }
+};
+struct TimeStamp {
+    union {
+        u64 value;
+        struct { unsigned low, high; };
+    };
+    TimeStamp() : value(0x8000000000000000ui64) {}
+    TimeStamp(unsigned ms) : value(ms) {}
+    unsigned Low() const { return low; }
+    TimeStamp& operator+=(const TimeStamp& t) { low += t.Low(); return *this; }     // wraps at 32 bits
+    bool operator<(const TimeStamp& t) const { return value < t.value; }
+};
+TimeStamp w_timeGetTime();                          // 0x6325a0
+extern unsigned g_reservationTimeout;               // 0x10f6750
+
+struct Reservation {
+    unsigned current, count;
+    ConnectionIdentifier id;
+    TimeStamp stamp;                                // 0x58
+    TimeStamp Expiry() const
+    {
+        TimeStamp t(g_reservationTimeout);
+        t += stamp;
+        return t;
+    }
+    void Clear()
+    {
+        current = 0;
+        count = 0;
+        id.Set(Id());
+        stamp = TimeStamp(0);
+    }
+};
+struct Server {
+    char pad_0[0x68];
+    int state;                                      // 0x68
+    char pad_6c[0x88 - 0x6c];
+    Reservation slots[16];                          // 0x88
+    char pad_688[0x71c - 0x688];
+    unsigned skew;                                  // 0x71c
+    TimeStamp Now() const
+    {
+        TimeStamp result;
+        if (state == 7) {
+            TimeStamp now = w_timeGetTime();
+            result.value = now.Low() + skew;
+        }
+        return result;
+    }
+    unsigned PurgeExpiredCount();
 };
 
 // FUNCTION: 0064a020
-int Slots::PurgeExpiredCount() {
-  int total = 0;
-  int i = 0;
-  do {
-    Slot* s = &slots[i];
-    Inner* in = &s->in; int n = s->count;
-    if (n != 0) {
-      unsigned __int64 t = 0x8000000000000000ULL;
-      if (state == 7) {
-        unsigned __int64 now;
-        w_timeGetTime(&now);
-        t = (unsigned)(offset + (unsigned)now);
-      }
-      if ((unsigned __int64)(DAT_010f6750 + in->stamp) < t) {
-        s->a = 0;
-        s->count = 0;
-        in->hd.lo = 0; in->hd.hi = 0x80000000; in->flag = 0; in->stamp = 0; in->y = 0;
-      } else {
-        total += n;
-      }
+unsigned Server::PurgeExpiredCount()
+{
+    unsigned total = 0;
+    for (unsigned i = 0; i < 16; ++i) {
+        unsigned n = slots[i].count;
+        if (n) {
+            if (slots[i].Expiry() < Now())
+                slots[i].Clear();
+            else
+                total += n;
+        }
     }
-    ++i;
-  } while (i < 16);
-  return total;
+    return total;
 }
