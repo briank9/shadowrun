@@ -2765,3 +2765,13 @@ More from 006e9f10 (59.3 -> 95.8%):
 - Frame 0x10 too small with a lone spilled float -> three loose floats were one Vec3 (the reverse of the 0086c630 case: compare the slot map).
 - A Vec3 loaded and stored at the same slot -> update in place, `v.AddMul(d, s)`.
 - Right instructions, slots in another order -> try by-value Vec3 copies and in-place normalize; names and most declaration orders do nothing. OPEN for 006e9f10: `diff` and `dir` must stay separate with `dir` in the first slot, and `g_one + bounce` loads bounce first.
+
+## LESSONS: HUD DRAWING FAMILY (Dec 21; 0092cf20 19.5 -> 100%, 8,472 bytes)
+Same helpers (Begin, sprite draw, vector resize) in 0092aa20, 0092f040, 009316c0, 0092a1b0, all unfinished: start from the helper forms in matched/0092cf20_FUN_0092cf20.cpp.
+- Many `v * scale` temps in ONE stack slot -> one function-scope offset variable, `ofs = v; ofs.Scale(s.x, s.y);` (`Scale(float, float)` by value), not a temp from operator*. Also only one sprite cursor for the whole function.
+- `addsd` operands swapped in `a.x + b.x`, term order does nothing -> change WHO touches the component: a member read or written directly anywhere in the function ranks differently from one used only through inline methods (`X()`, `Set()`). Fixed about 10 sums at once.
+- An iterator kept in a register during a loop and stored back after it -> `__declspec(noalias)` on the function that returns it, plus a named reference to it in the loop.
+- `mov reg,[arg]` above `fld [const]` at a loop top -> a literal (`-1.0f`) at that call, not the extern const.
+- Inlined vector resize with `lea edi,val; push; ...` -> `End()` returns a small by-value iterator struct, and `Resize(n)` calls `Resize(n, T())`.
+- Handle check `xor edx,edx; xor edi,edi; cmp; jne; cmp; jne; cmp [slot],edx` -> volatile entry and slot, but read the object back non-volatile.
+- Four zero stores from last member to first -> `x = y = right = bottom = 0` in the constructor body, not an initializer list.
