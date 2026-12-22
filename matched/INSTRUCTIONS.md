@@ -3320,3 +3320,10 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - xmm0/xmm1 swapped through a range test and a division -> a named local for the field used in both. Inlined clamp with wrong registers -> choose by value or `const float&` separately per call site.
 - `mov [slot],0` before a search loop, `mov ecx,[slot]` after it -> `T* p = 0;` first, assigned only when found. An id reloaded in every step of a search loop -> `Find(Id id)` with a small id class by value and `operator==`, not volatile.
 - Genetic search stuck on one score -> keep at most 2 or 3 candidates per identical score, then widen the choices (accessors of the EARLIER product, one column on its own): e12.py to e24.py in matched/scratch/hard_trans3/.
+
+## LESSONS: TRIANGLE INERTIA AND POWERED CHAIN (Dec 22; 00b61490 6.5 -> 14.0% with 3 of 973 instructions wrong when stack offsets are masked; 00bf5d30 3.9 -> 27.4%; both RTM, /O2 /Gy /GS-)
+- x87 keeps the wrong one of two values on the stack while the term order is right -> do not permute terms (hundreds of orders gave nothing); switch each vector helper, `operator=` included, between `.x` and `(i)` (00b61490, 42 wrong to 0).
+- Cleanup of a local inplace array missing in ours -> write `~hkInplaceArray() {}` explicitly. `mov [data]; mov [cap]; mov [size],6` -> `hkInplaceArray<T,6> a; a.setSize(6);`, not `a(6)`.
+- `lea` chains over a buffer behind a header -> getters that call each other: `getB(n) { return (B*)(getA(n) + n); }` (00bf5d30, setup 57 wrong to 1).
+- 00bf5d30 is the solver step of a powered chain; its callers 00bf6bb0, 00bfc200, 00c02460, 00c0c220 and 00c11850 (all at or below 9%) can take its types.
+- OPEN: 00b61490, frame 0x10 too big (the original shares one slot between `normal`, `com` and the geometry). 00bf5d30, registers of the final loop.
