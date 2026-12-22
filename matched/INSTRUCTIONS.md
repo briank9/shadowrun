@@ -2807,3 +2807,13 @@ Same helpers (Begin, sprite draw, vector resize) in 0092aa20, 0092f040, 009316c0
 - A reload after a vcall that is off by 4*N is a wrong argument split between two chained calls, not slot order (008733d0).
 - Hill-climbing (flip 1-4 knobs per round from the best, 200 variants) beat plain random sampling (00c07aa0).
 - Joins that only work in pairs: list every value in the small inline helper and sink all pairs (getNewCollisionAgent, #2349).
+
+## LESSONS: VISIBILITY TEST (Dec 21; 008ecb40 16.7 -> 100%)
+- The same small helper inlined at one site and CALLED at a later one, with values kept across the call -> one plain `inline` function used at both sites; do not declare a second external function.
+- `lea eax,[esp+N]; push eax; call; movss xmm,[eax+0x24]`, the buffer sharing a slot with an object in the other branch -> the callee returns the struct by value; do not pass a named local.
+- Extra `add eax,0x24` before member loads -> read the member through a by-value getter.
+- `mulsd a,b; mulsd a,[const]` without float rounding between, result used for both + and - -> write the products per component, not through `Vec3 operator*`.
+- Struct copies component by component where ours uses dword moves (or the reverse) -> user-written Vec3 copy constructor.
+- Roles wrong in an inlined Lerp -> bind the arguments (`starts[i]`, `ends[i]`, zero, epsilon) to named `const Vec3&` just before the call, then search which ones are bound.
+- Two static-vector constants loaded in swapped order before their guards -> `const Vec3& zero = Zero(); const Vec3& eps = Epsilon();` before the call. Same statics in 00882250, 007b6a20, 008ee680.
+- Two "identical" loops influence each other: score each separately, compile both.
