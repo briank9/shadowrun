@@ -1,80 +1,91 @@
-// STATUS: 96.5% identity joins J_ on: total; left: 0dc fld dword ptr [esp + 0x14] | b7c fld dword ptr [esp + 0x10]
+// STATUS: 99.0% stock Havok form (getRelVel/applyImpulse helpers) + random self-assign/Pad/pointer-join knobs; left: 2 x87 fadd operand orders in the high-block angularVel add3 (impA.y, impB.x)
 // FLAGS: /O2 /Gy
-struct __declspec(align(16)) V4 {
+__forceinline float Pad(float a) { float q = a; return q; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct hkSimdReal {
+    float m_real;
+    __forceinline hkSimdReal(float x) : m_real(x) {}
+    __forceinline operator float() const { return m_real; }
+};
+struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
-    __forceinline void setSub(const V4& a, const V4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
-    __forceinline void setMul(const V4& a, const V4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; }
-    __forceinline void setMul(const V4& a, float r) { x = a.x * r; y = a.y * r; z = a.z * r; w = a.w * r; }
-    __forceinline void mul(const V4& a) { x *= a.x; y *= a.y; z *= a.z; }
-    __forceinline void add(const V4& a) { x += a.x; y += a.y; z += a.z; }
-    __forceinline void sub(const V4& a) { x -= a.x; y -= a.y; z -= a.z; }
-    __forceinline float sum() const { return x + y + z; }
+    __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+    __forceinline void setMul4(hkSimdReal rs, const hkVector4& a) { float r = rs; x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
+    __forceinline void add3clobberW(const hkVector4& v) { x += v.x; y += v.y; z += v.z; }
+    __forceinline void sub3clobberW(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; }
+    __forceinline hkSimdReal horizontalAdd3() const { return x + y + z; }
+    __forceinline float& operator()(int i) { return (&x)[i]; }
+    __forceinline const float& operator()(int i) const { return (&x)[i]; }
 };
 struct Jacobian {
-    V4 linear;
-    V4 angularA;
-    V4 angularB;
-    float upper, lower;
+    hkVector4 m_linear0;
+    hkVector4 m_angular[2];
+    float m_maxImpulse, m_minImpulse;
 };
-struct Body {
+struct Accumulator {
     char pad0[0x10];
-    V4 linear;
-    V4 angular;
-    V4 invMass;
+    hkVector4 m_linearVel;
+    hkVector4 m_angularVel;
+    hkVector4 m_invMasses;
 };
 
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-// FUNCTION: 00c07aa0
-void Constraint_ApplyContactImpulse(int arg1, int arg2, const Jacobian* jac, Body* a, Body* b, float* total)
+static __forceinline float getRelVel(const Jacobian* jac, const Accumulator* mA, const Accumulator* mB)
 {
-    V4& velB = b->linear;
-    V4& velA = a->linear;
-    V4 relative, t0, t1;
-    relative.setSub(velA, velB);
-    t0.setMul(jac->angularA, a->angular);
-    t1.setMul(b->angular, jac->angularB);
-    relative.mul(jac->linear);
-    t0.add(t1);
-    t0.add(relative);
-
-    float speed = t0.sum();
-    float delta = jac->linear.w - speed;
-    float high = delta - jac->upper;
+    hkVector4 lin; lin.setSub4(mA->m_linearVel, mB->m_linearVel);
+    lin.z = Pad(lin.z);
+    hkVector4 ang0; ang0.setMul4(mA->m_angularVel, jac->m_angular[0]);
+    hkVector4 ang1; ang1.setMul4(mB->m_angularVel, jac->m_angular[1]);
+    lin.mul4(jac->m_linear0);
+    ang0.add4(ang1);
+    ang0.add4(lin);
+    return ang0.horizontalAdd3();
+}
+static __forceinline void applyImpulse1(const Jacobian* jac, Accumulator* mA, Accumulator* mB, float impulse)
+{
+        hkVector4 impA; impA.setMul4(impulse, mA->m_invMasses);
+        hkVector4 impB; impB.setMul4(impulse, mB->m_invMasses);
+        hkVector4 linA; linA.setMul4(impA(3), jac->m_linear0);
+        hkVector4 linB; linB.setMul4(impB(3), jac->m_linear0);
+        mA->m_linearVel.add3clobberW(linA);
+        mB->m_linearVel.sub3clobberW(linB);
+        impA.mul4(jac->m_angular[0]);
+    linB.w = Pad(linB.w);
+        impB.mul4(jac->m_angular[1]);
+        mA->m_angularVel.add3clobberW(impA);
+        mB->m_angularVel.add3clobberW(impB);
+}
+static __forceinline void applyImpulse2(const Jacobian* jac, Accumulator* mA, Accumulator* mB, float impulse)
+{
+        hkVector4 impA; impA.setMul4(impulse, mA->m_invMasses);
+        hkVector4 impB; impB.setMul4(impulse, mB->m_invMasses);
+        hkVector4 linA; linA.setMul4(impA(3), jac->m_linear0);
+        hkVector4 linB; linB.setMul4(impB(3), jac->m_linear0);
+    impB.y = Pad(impB.y);
+        mA->m_linearVel.add3clobberW(linA);
+        mB->m_linearVel.sub3clobberW(linB);
+    impA.z = impA.z;
+        impA.mul4(jac->m_angular[0]);
+        impB.mul4(J_(jac)->m_angular[1]);
+        (*J_(&mA->m_angularVel)).add3clobberW(impA);
+        mB->m_angularVel.add3clobberW(impB);
+}
+// FUNCTION: 00c07aa0
+void Constraint_ApplyContactImpulse(int arg1, int arg2, const Jacobian* jac, Accumulator* mA, Accumulator* mB, float* total)
+{
+    float delta = jac->m_linear0(3) - getRelVel(jac, mA, mB);
+    float high = delta - jac->m_maxImpulse;
     if (high > 0.0f) {
-        V4& angularA = a->angular;
-        V4& angularB = b->angular;
-        float impulse = high * jac->angularA.w;
-        V4 massA, massB, linearA, linearB;
-        massA.setMul(a->invMass, impulse);
-        massB.setMul(b->invMass, impulse);
-        linearA.setMul(jac->linear, massA.w);
-        linearB.setMul(jac->linear, massB.w);
-        velA.add(linearA);
-        velB.sub(linearB);
-        massA.mul(jac->angularA);
-        const V4& axisB = jac->angularB;
-        massB.mul(axisB);
-        angularA.add(massA);
-        angularB.add(massB);
-        *J_(total) += impulse;
+        float impulse = high * jac->m_angular[0](3);
+        applyImpulse1(jac, mA, mB, impulse);
+        *total += impulse;
     }
-    float low = delta - jac->lower;
+    float low = delta - jac->m_minImpulse;
     if (low < 0.0f) {
-        const V4& axisA = jac->angularA;
-        const V4& direction = jac->linear;
-        float impulse = low * jac->angularA.w;
-        V4 massA, massB, linearA, linearB;
-        massA.setMul(a->invMass, impulse);
-        massB.setMul(b->invMass, impulse);
-        linearA.setMul(direction, massA.w);
-        linearB.setMul(direction, massB.w);
-        velA.add(linearA);
-        velB.sub(linearB);
-        massA.mul(axisA);
-        const V4& axisB = jac->angularB;
-        massB.mul(axisB);
-        a->angular.add(massA);
-        b->angular.add(massB);
+        float impulse = low * jac->m_angular[0](3);
+        applyImpulse2(jac, mA, mB, impulse);
         *total += impulse;
     }
 }

@@ -1,5 +1,5 @@
-// STATUS: PARTIAL 99.9%
-#pragma strict_gs_check(on)
+// STATUS: MATCH
+// No strict_gs_check: the cookie comes from a dead `if (0)` char buffer; begin/end are two 4-byte iterators; index is function scope.
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -56,6 +56,7 @@ struct Users {
   char pad58[8];
   Node end;
 };
+struct NIter { Node* p; NIter(Node* n) : p(n) {} bool operator!=(const NIter& o) const { return p != o.p; } void Next() { p = p->next; } };
 struct UserIterator {
   Node* end;
   Node* node;
@@ -93,6 +94,7 @@ struct Session {
   PCNetwork::GameUser* GetGameUser(Netlib::UserIdentifier*);
 };
 extern Session g_session;
+void ExtUse(char*);
 struct Slots { bool IsActive(const int& idx); };
 extern Slots* g_slots;
 
@@ -149,7 +151,9 @@ struct srGameType : Adept::GameTypeRounds {
 
 // FUNCTION: 00757bb0
 void srGameType::vf5C() {
+  int index;
   Adept::GameTypeRounds::vf5C();
+  if (0) { char buf[16]; buf[0] = 0; ExtUse(buf); }
   g_pool->counter = 0;
   for (int i = 0; i < TeamCount(); ++i) {
     Team* t = GetTeam(i);
@@ -183,9 +187,11 @@ void srGameType::vf5C() {
           Log_PrintFormatted(p, "Skill> Reporting scores for round %d", Round());
 
         PlayerPool* pool = g_pool;
-        Netlib::UserIterator it(g_session.GetUsers());
-        while (it.HasUser()) {
-          PCNetwork::GameUser* user = dynamic_cast<PCNetwork::GameUser*>(it.node->user);
+        Netlib::Users* us = g_session.GetUsers();
+        Netlib::NIter it(us->first);
+        Netlib::NIter end(&us->end);
+        while (it != end) {
+          PCNetwork::GameUser* user = dynamic_cast<PCNetwork::GameUser*>(it.p->user);
           it.Next();
           Player* player = pool->Find(&user->id);
           if (player && !player->IsInactive()) {
@@ -203,7 +209,7 @@ void srGameType::vf5C() {
     }
     if (!g_session.skipEnd) g_session.EndRound();
   }
-  for (int index = 0; index < 4; ++index) {
+  for (index = 0; index < 4; ++index) {
     if (g_slots->IsActive(index)) {
       Netlib::LocalUser* u = g_locals[index];
       SrLocalUser* local = dynamic_cast<SrLocalUser*>(u);

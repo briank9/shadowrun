@@ -1,6 +1,8 @@
-// STATUS: 98.1% both agent factory calls use EAX instead of ECX, with a reordered body argument load
+// STATUS: MATCH
+// fn ptr register fixed by the PAIR J_(input.m_createPredictiveAgents) + J_(m_createFunc) in getNewCollisionAgent (neither alone works)
 // FLAGS: /O2 /Gy
 // Merge sorted Havok shape keys into the child-agent array, staging the result in thread-local memory.
+template<class T> __forceinline T J_(T x){ return x ? x : x; }
 typedef unsigned int hkpShapeKey;
 void hkArrayUtil_reserve(void* arr, int n, int elemSize);   // 0xa4dbe0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -129,9 +131,9 @@ struct hkpCollisionInput {
 };
 __forceinline hkpCollisionAgent* hkpCollisionDispatcher::getNewCollisionAgent(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpContactMgr* mgr) const {
   int ta = a.m_shape->m_type; int tb = b.m_shape->m_type;
-  const unsigned char (*t)[32] = input.m_createPredictiveAgents ? m_agent2TypesPred : m_agent2Types;
+  const unsigned char (*t)[32] = J_(input.m_createPredictiveAgents) ? m_agent2TypesPred : m_agent2Types;
   int idx = t[ta][tb];
-  return m_agent2Func[idx].m_createFunc(a, b, input, mgr);
+  return J_(m_agent2Func[idx].m_createFunc)(a, b, input, mgr);
 }
 struct hkpNullAgent { static hkpCollisionAgent* getNullAgent(); };   // 0xa96520
 
