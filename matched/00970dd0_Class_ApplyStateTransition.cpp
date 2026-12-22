@@ -1,4 +1,4 @@
-// STATUS: 78.5% empty list dispatch placement and cleanup loop register allocation differ
+// STATUS: MATCH
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                             // 0x011e86e0
 extern void* g_heap;                                      // 0x011e86d8
@@ -9,6 +9,7 @@ inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 template<class T> struct Array {
     T* data;
     int capacity;
+    T& operator[](int i) { return data[i]; }
     __forceinline void ResizeKeep(int n, int keep) {
         if (n == capacity) return;
         if (n > 0) {
@@ -53,7 +54,7 @@ void IntToWString(WString&, int);                         // 0x488ab0
 struct Context;
 struct Obj;
 struct Pair { void* a; Obj* b; };
-struct Entry { char pad[0x18]; ~Entry(); };               // 0x4bf3c0
+struct TransitionEntry { char pad[0x18]; ~TransitionEntry(); };               // 0x4bf3c0
 struct Key {
     unsigned lo, hi;
     Key(const Key& other) : lo(other.lo), hi(other.hi) {}
@@ -135,7 +136,7 @@ struct Obj {
     char pad65c[0x9c8 - 0x65c];
     bool alternate;
     void SetOwnerForChildren(int);                        // 0x8c5620
-    void Dispatch(Vec<Pair>&, Vec<Entry>&, const Vec<Entry>&); // 0x4b0d80
+    void Dispatch(Vec<Pair>&, Vec<TransitionEntry>&, const Vec<TransitionEntry>&); // 0x4b0d80
     void SetOwnerAndNotify(Context*);                     // 0x8c47e0
     void Fn8c3070(Context*);
     void PropagateOwnerField(int);                        // 0x8c2610
@@ -183,7 +184,7 @@ struct Source {
     char pad[0x1c];
     RecordHandle record;
     char pad20[0x248 - 0x20];
-    Vec<Entry> list;
+    Vec<TransitionEntry> list;
     char pad258[0x10];
     int enabled;
     int field26c;
@@ -202,7 +203,7 @@ struct Context {
     char pad20[0x78 - 0x20];
     int mode;
     char pad7c[0x248 - 0x7c];
-    Vec<Entry> list;
+    Vec<TransitionEntry> list;
     Vec<Pair> first;
     char pad268[0x338 - 0x268];
     bool flag338;
@@ -216,7 +217,7 @@ struct Context {
     Handle ref790;
     char pad794[0x7c0 - 0x794];
     Pair pair7c0, pair7c8, pair7d0;
-    Vec<Entry> otherList;
+    Vec<TransitionEntry> otherList;
     Vec<Pair> second;
     int field7f8;
     Array<Handle> other;
@@ -234,6 +235,13 @@ struct Context {
     Obj* Create(Key, bool, void*);                        // 0x970980
     bool IsBusyOrPending();                               // 0x7a96f0
     void UpdateStateMachine(int, int, int, float, float); // 0x966440
+    __forceinline bool IndexInUse(int i) {
+        for (unsigned char j = 0; j < 4; ++j) {
+            Source* src = slots[j].Get();
+            if (src && src->GetIndex() == i) return true;
+        }
+        return false;
+    }
     void ApplyStateTransition(void*, Source*, Source*);
 };
 
@@ -269,67 +277,65 @@ void Context::ApplyStateTransition(void* header, Source* prior, Source* source)
     }
 
     Iter it = parent->leftMap.Find(index);
-    if (!left.data[index].ResolveObject() && it != parent->leftMap.End()) {
+    if (!left[index].ResolveObject() && it != parent->leftMap.End()) {
         Key key = it.node->key;
         Obj* obj = Create(key, false, header);
-        left.data[index] = obj;
+        left[index] = obj;
         obj->SetOwner(this);
         obj->SetContext(this);
         obj->SetOwnerForChildren(3);
     }
-    Obj* a = left.data[index].ResolveObject();
+    Obj* a = left[index].ResolveObject();
     if ((old || index) && a) {
         a->Activate();
         if (source) a->Dispatch(first, list, source->list);
-        else a->Dispatch(first, list, Vec<Entry>());
+        else a->Dispatch(first, list, Vec<TransitionEntry>());
     }
 
     it = parent->rightMap.Find(index);
-    if (!right.data[index].ResolveObject() && it != parent->rightMap.End()) {
+    if (!right[index].ResolveObject() && it != parent->rightMap.End()) {
         Key key = it.node->key;
         Obj* obj = Create(key, false, header);
-        right.data[index] = obj;
+        right[index] = obj;
         obj->flagF8 = false;
         obj->SetOwnerAndNotify(this);
         obj->Fn8c3070(this);
         obj->PropagateOwnerField(1);
         obj->InitSubObjectSlots(this);
     }
-    Obj* b = right.data[index].ResolveObject();
+    Obj* b = right[index].ResolveObject();
     if ((old || index) && b) {
         b->Activate();
         if (source) b->Dispatch(first, list, source->list);
-        else b->Dispatch(first, list, Vec<Entry>());
+        else b->Dispatch(first, list, Vec<TransitionEntry>());
     }
 
     bool hasExtra = ref790.ResolveObject() != 0;
     // Copy out the candidate so it stays in EDI during the handle lookup.
     Iter candidate;
     it = candidate = parent->otherMap.Find(index);
-    if (hasExtra && !other.data[index].GetRight() && candidate != parent->otherMap.End()) {
+    if (hasExtra && !other[index].GetRight() && candidate != parent->otherMap.End()) {
         Key key = candidate.node->key;
         Obj* obj = Create(key, true, header);
-        other.data[index] = obj;
+        other[index] = obj;
         obj->flagF8 = true;
         obj->RegisterCallbacks(this);
         obj->SetOwnerAndRefreshSubs(this);
         obj->Fn8c3060(this);
         obj->PropagateOwnerField(2);
     }
-    Obj* c = other.data[index].ResolveObject();
+    Obj* c = other[index].ResolveObject();
     if ((old || index) && c) {
         c->Activate();
-        if (source) {
-            c->Dispatch(second, otherList, source->list);
-            if (!source->CallIfResolved()) {
+        if (source) c->Dispatch(second, otherList, source->list);
+        else c->Dispatch(second, otherList, Vec<TransitionEntry>());
+        if (source && !source->CallIfResolved()) {
                 c->Order(6);
-                Controller* controller = c->controller;
-                if (controller) {
-                    controller->SetWeight(1.0f, 0);
+                if (c->controller) {
+                    c->controller->SetWeight(1.0f, 0);
                     c->ConfigureObjects(0.0f);
                 }
-            }
-        } else c->Dispatch(second, otherList, Vec<Entry>());
+        }
     }
 
     if (!a || !b) {
@@ -356,17 +362,13 @@ void Context::ApplyStateTransition(void* header, Source* prior, Source* source)
     }
     for (int i = 1; i < 11; ++i) {
         if (i == 9 || i == index) continue;
-        Obj* l = left.data[i].GetLeft();
-        Obj* r = right.data[i].GetRight();
-        Obj* x = other.data[i].GetRight();
+        Obj* l = left[i].GetLeft();
+        Obj* r = right[i].GetRight();
+        Obj* x = other[i].GetRight();
         if (!l && !r && !x) continue;
-        for (unsigned char j = 0; j < 4; ++j) {
-            Source* src = slots[j].Get();
-            if (src && src->GetIndex() == i) goto next;
-        }
+        if (IndexInUse(i)) continue;
         if (l) l->Release();
         if (r) r->Release();
         if (x) x->Release();
-    next: ;
     }
 }

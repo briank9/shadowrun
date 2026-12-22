@@ -2904,3 +2904,10 @@ Same transform and weight loops in 00962950, 009634c0, 00964030: redo their head
 
 ## NOTE: ALIGN(8) HANDLE COPY (Dec 22)
 Putting `__declspec(align(8))` on the struct of the volatile handle copy was tested on 247 unfinished files: it helps only where the frame already uses `and esp,-8`, or where arrays of it are 8-aligned anyway, and hurts most others. So try it, but judge by the slot map. Known winner not installed because it is claimed: 0092f040 (17.7 -> 29.9% from this one word).
+
+## LESSONS: CONTROL FLOW AND LOOPS (Dec 22; 00970dd0 78.2 -> 100% in three batches)
+- An `else` block moved far down with a `jmp` back to the join -> `if (p) A(); else B();` followed by a SEPARATE `if (p && !p->F()) {...}`; cl jump-threads the second test. Nesting it inside the first `if` keeps the else in place.
+- `cmp dword [obj+N],0; je; mov ecx,[obj+N]` -> `if (o->m) o->m->Call()`, no named local.
+- Loop counter in a stack slot, reloaded at the loop end, ours in a register -> read the arrays through `operator[]`, not `.data[i]`.
+- Loop counter takes the register a call result should have, and our source has a `goto next` or a multi-level continue -> move the inner search into a `__forceinline bool` helper (98.4 -> 100%). Check every `goto` in unfinished files for this.
+- Give local helper classes with a constructor or destructor a specific name (`TransitionEntry`, not `Entry`): refcheck.py flags generic ones that another file already defines.
