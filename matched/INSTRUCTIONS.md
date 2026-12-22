@@ -3106,7 +3106,9 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 ## LESSONS: REPEATED ARRAY COPIES (Dec 22; 00524580 85.9 -> 100%, copies a record with five transform arrays)
 - Count in the dead parameter's home slot and the loop counter elsewhere, ours swapped, in several inlined array copies -> ONE function-level `int n` shared by all copies.
 - `fld [eax+ebx]` against `add eax,ecx; fld [eax]` in only some of N identical loops -> symbol count, not the loop's form: score errors per copy, find a count with dummies, then replace them site by site: `X()/Y()/Z()` getters on a Vec3 copy (+3), by-value instead of `const int&` parameters.
-- Same family, untested: 00523da0, 00522e00.
+- Same family, both 100% now: 00523da0 (text reader), 00522e00 (stream reader). One element type for all arrays instead of clones; `SetCount(int n)` calls `Reserve(int n, const int& used)`; a `c_str()` getter supplied the last symbol.
+- A hoisted `&obj->array` swapped with an address-taken local's slot, same expression in both branches of an `if` -> write `arr[(*index)++]` inside each branch, no named index before the `if`.
+- `[ofs + data]` against `[data + ofs]` that does not change with 0 to 7 dummy locals -> not the symbol count, stop varying it (00742c90, still open).
 
 ## LESSONS: INLINED TEMPLATES (Dec 22; 008e5f90 16.2 -> 100%, sr::Object load function)
 - Same template inlined at some sites, called at others (`operator new[]`, constructor loops) -> cl decides per site from the estimated frequency: enclosing ifs lower it, the number of loops counts too. Do not force sites: write ONE natural template with a visible inline `operator new[]`, then fix the if nesting. A separate later `if (p)` with `p = 0` set earlier gives the same jumps as nesting but different inlining. Compare the called/inlined sequence with the original first (`sig()` in lib.py of that folder).
