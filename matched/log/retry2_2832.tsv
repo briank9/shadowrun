@@ -1,0 +1,1 @@
+00691940	100.0	1500	13	default	improved from 94.1%: MATCH; checksum-fail vs not-in-game cold block order fixed by a jump-threaded bool success flag set in the reserve-ok arm, state test moved after the checksum if into if (success) {...}

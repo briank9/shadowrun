@@ -1,5 +1,7 @@
-// STATUS: 97.6% Check arg z = refs[index].Get() named first (push 0 order fixed). Still: origin/center/hit stack slots rotated; normalize xmm3/xmm4 swapped.
+// STATUS: 99.6% slots fixed: struct L {hit,origin} (origin by placement new), struct MS {mode,scale}; else branch through inline DotTo helper. Still: Normalize loads x->xmm4,y->xmm3 (orig x->xmm3,y->xmm4). Locals operator- gives right regs but loads y first. Tried: ~40 Normalize forms, operator- forms, volatile/barrier, knobs x3, flags.
 #include <math.h>
+struct PTag {};
+inline void* operator new(size_t, PTag, void* p) { return p; }
 
 struct Vec3 {
   float x, y, z;
@@ -84,13 +86,24 @@ struct Actor {
   void ComputeBlendParams(Target*, bool, int*, float*, int*);
 };
 
+static __forceinline float DotTo(const Vec3& from, const Vec3& to, const Vec3& dir) {
+  Vec3 delta = to - from;
+  if (!delta.Near(Vec3::Zero(), Vec3::Epsilon()))
+    delta.Normalize();
+  else
+    delta = dir;
+  return delta.GetDot(dir);
+}
 // FUNCTION: 00941ed0
 void Actor::ComputeBlendParams(Target* target, bool alternate, int* kind, float* weight, int* result)
 {
   *kind = 0;
   *weight = 1.0f;
   *result = 0;
-  float scale = 1.0f;
+  struct MS { int mode; float scale; } ms;
+  float& scale = ms.scale;
+  int& mode = ms.mode;
+  scale = 1.0f;
   int id = (GetKind().bits >> 2) & 0xffff;
   if (active >= 4) return;
   Slot* slot = &slots[active];
@@ -106,7 +119,7 @@ void Actor::ComputeBlendParams(Target* target, bool alternate, int* kind, float*
     case 8: id = 63; break;
     case 6: id = 64; break;
   }
-  int mode = 0;
+  mode = 0;
   if (alternate) {
     if (enabled && cfg->altB) {
       if (flag) { mode = 5; scale = cfg->f5; }
@@ -120,7 +133,9 @@ void Actor::ComputeBlendParams(Target* target, bool alternate, int* kind, float*
   }
   if (timer > 0.0f) return;
   Params* p = params.Get();
-  Vec3 origin = Position();
+  struct L { Vec3 hit; Vec3 origin; } l;
+  new (PTag(), &l.origin) Vec3(Position());
+  Vec3& origin = l.origin;
   Vec3 normal = forward;
   target->Frame(target->ref.Resolve());
   if (target->type->IsA(g_special)) {
@@ -131,7 +146,8 @@ void Actor::ComputeBlendParams(Target* target, bool alternate, int* kind, float*
     Vec3 center = target->ref.Resolve()->pos;
     __declspec(align(16)) Mat matrix;
     Transform(&matrix);
-    Vec3 hit, point;
+    Vec3& hit = l.hit;
+    Vec3 point;
     Closest(origin, normal, center, b, a, radius, &hit, &point);
     Vec3 d;
     d.x = hit.x - origin.x;
@@ -145,12 +161,7 @@ void Actor::ComputeBlendParams(Target* target, bool alternate, int* kind, float*
   } else {
     const Mat* m = target->Frame(target->ref.Resolve());
     Vec3 pos = m->pos;
-    Vec3 delta = pos - origin;
-    if (!delta.Near(Vec3::Zero(), Vec3::Epsilon()))
-      delta.Normalize();
-    else
-      delta = normal;
-    float dot = delta.GetDot(normal);
+    float dot = DotTo(origin, pos, normal);
     if (dot < 0.0f) return;
     float angle = acosf(dot);
     if (angle > p->angle) return;

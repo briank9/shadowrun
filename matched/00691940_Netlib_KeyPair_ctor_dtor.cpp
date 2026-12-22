@@ -1,4 +1,4 @@
-// STATUS: 94.1% checksum mismatch and success outside a game compile in the opposite order.
+// STATUS: MATCH
 // Handles PartyJoinReserve and sends PartyJoinResponse. KeyPair is a temporary in this handler.
 struct LogObj {
   char pad_0[9];
@@ -156,25 +156,30 @@ void Party::HandleJoinReserve(PartyJoinReserve* msg)
             }
         } else if (!Migrating()) {
             unsigned count = msg->Slots();
+            bool success = false;
             if (msg->Check() == g_checksum->XorFourShorts()) {
                 if (count && !ReserveSlots(count, &msg->user)) {
                     result = 1;
                     PARTY_LOG(EnabledOutOfLine, "Failed to reserve requested number of slots, returning %s", g_responseNames[1]);
                 } else {
                     result = 0;
-                    if (g_game.state == 7) {
-                        key = g_game.key;
-                        address = g_game.address;
-                        isPublic = g_game.IsPublic();
-                        flags = g_game.CheckFlags();
-                        PARTY_LOG(EnabledOutOfLine, "Success, in game %s, key %s, returning %s",
-                                  address.GetOutOfLine(), key.GetOutOfLine(), g_responseNames[0]);
-                    } else {
-                        PARTY_LOG(EnabledOutOfLine, "Success, not in a game, returning %s", g_responseNames[0]);
-                    }
+                    success = true;
                 }
             } else {
                 result = 2;
+            }
+            // the success flag is jump-threaded away; it only fixes the cold block order
+            if (success) {
+                if (g_game.state == 7) {
+                    key = g_game.key;
+                    address = g_game.address;
+                    isPublic = g_game.IsPublic();
+                    flags = g_game.CheckFlags();
+                    PARTY_LOG(EnabledOutOfLine, "Success, in game %s, key %s, returning %s",
+                              address.GetOutOfLine(), key.GetOutOfLine(), g_responseNames[0]);
+                } else {
+                    PARTY_LOG(EnabledOutOfLine, "Success, not in a game, returning %s", g_responseNames[0]);
+                }
             }
         } else {
             result = 4;
