@@ -1,0 +1,1 @@
+00c0a2e0	100.0	3600	52	/O2 /Gy	improved from 99.2%: stage-1 random sink of dummy const float& refs/self-assigns fixed ia.x*jac.ang0.x (99.7); last setMul4 x flip closed by per-site copies of BOTH x.setMul4 and y.setMul4 written with (*this)(i) = a(i) * b(i) operator() leaves (3 of 240 neighbour-copy variants matched)

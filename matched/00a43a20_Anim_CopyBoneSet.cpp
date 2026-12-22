@@ -1,6 +1,8 @@
 // STATUS: MATCH
+// NOTE: x87 x-component operand order fixed by no-code knobs in setRotatedDir: self-assign ret.v[3] plus 7 dummy const hkReal& refs after addMul4 and 7 after setAdd4(ret,ret) (all three needed); per-site setAdd4T/setMul4S copies in natural order.
 // FLAGS: /O2 /Gy
 typedef float hkReal;
+template<class T> __forceinline T J_(T x){ return x ? x : x; }
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];
   hkReal& operator()(int i) { return v[i]; }
@@ -13,6 +15,8 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void setMul4p(const hkVector4& a, const hkVector4& b) { const float* p = a.v; const float* q = b.v; v[0] = p[0] * q[0]; v[1] = p[1] * q[1]; v[2] = p[2] * q[2]; v[3] = p[3] * q[3]; }
   __forceinline void setMul4x(const hkVector4& a, const hkVector4& b) { v[0] = b(0) * a(0); v[1] = a(1) * b(1); v[2] = a(2) * b(2); v[3] = a(3) * b(3); }
   __forceinline void setAdd4x(const hkVector4& a, const hkVector4& b) { v[0] = b(0) + a(0); v[1] = a(1) + b(1); v[2] = a(2) + b(2); v[3] = a(3) + b(3); }
+  __forceinline void setAdd4T(const hkVector4& a, const hkVector4& b) {  v[0] = a(0) + b(0); v[1] = a(1) + b(1); v[2] = a(2) + b(2); v[3] = a(3) + b(3);  }
+  __forceinline void setMul4S(const hkVector4& a, const hkVector4& b) {  v[0] = a(0) * b(0); v[1] = a(1) * b(1); v[2] = a(2) * b(2); v[3] = a(3) * b(3);  }
   __forceinline void add4(const hkVector4& a) { v[0] += a(0); v[1] += a(1); v[2] += a(2); v[3] += a(3); }
   __forceinline hkReal dot3(const hkVector4& a) const { const float* p = v; const float* q = a.v; return p[0] * q[0] + v[1] * a(1) + p[2] * q[2]; }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
@@ -36,26 +40,26 @@ extern const hkVector4 hkQuadRealMinusHalf;
 
 __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVector4& direction)
 {
-  hkVector4 minusHalf = hkQuadRealMinusHalf;
+   hkVector4 minusHalf = hkQuadRealMinusHalf;
   const hkReal qreal = quat.m_vec(3);
   hkVector4 q2minus1;
   for (int i = 0; i < 4; i++) q2minus1(i) = qreal * qreal + minusHalf(i);
-  hkVector4 ret;
+   hkVector4 ret;
   ret.setMul4(direction, q2minus1);
   const hkReal imagDotDir = quat.getImag().dot3(direction);
-  ret.addMul4b(imagDotDir, quat.getImag());
-  hkVector4 imagCrossDir;
+   ret.addMul4b(imagDotDir, quat.getImag());
+   hkVector4 imagCrossDir;
   imagCrossDir.setCross(quat.getImag(), direction);
-  ret.addMul4(qreal, imagCrossDir);
-  setAdd4(ret, ret);
+   ret.v[3] = ret.v[3]; ret.addMul4(qreal, imagCrossDir); const hkReal& d5_0 = minusHalf.v[0]; const hkReal& d5_1 = ret.v[0]; const hkReal& d5_2 = imagCrossDir.v[1]; const hkReal& d5_3 = minusHalf.v[0]; const hkReal& d5_4 = imagCrossDir.v[1]; const hkReal& d5_5 = ret.v[0]; const hkReal& d5_6 = direction.v[1];
+  setAdd4(ret, ret); const hkReal& d6_0 = direction.v[1]; const hkReal& d6_1 = minusHalf.v[0]; const hkReal& d6_2 = v[0]; const hkReal& d6_3 = direction.v[0]; const hkReal& d6_4 = v[0]; const hkReal& d6_5 = quat.m_vec.v[0]; const hkReal& d6_6 = quat.m_vec.v[0];
 }
 
 __forceinline void hkQsTransform::setMul(const hkQsTransform& a, const hkQsTransform& b)
 {
-  hkVector4 rotated; rotated.setRotatedDir(a.m_rotation, b.m_translation);
-  { const float* pa = a.m_translation.v; const float* pr = rotated.v; m_translation.v[0] = pa[0] + rotated.v[0]; m_translation.v[1] = rotated.v[1] + a.m_translation(1); m_translation.v[2] = a.m_translation(2) + rotated.v[2]; m_translation.v[3] = a.m_translation(3) + rotated.v[3]; }
-  m_rotation.setMul(a.m_rotation, b.m_rotation);
-  m_scale.setMul4p(b.m_scale, a.m_scale);
+   hkVector4 rotated; rotated.setRotatedDir(a.m_rotation, b.m_translation);
+   m_translation.setAdd4T(a.m_translation, rotated); 
+  m_rotation.setMul(a.m_rotation, b.m_rotation); 
+  m_scale.setMul4S(a.m_scale, b.m_scale); 
 }
 
 struct hkaSkeleton { int pad_0; short* m_parentIndices; int pad_8; int pad_c; int m_numBones; };
@@ -82,14 +86,14 @@ void hkaPose::syncModelSpace()
         const short parent = m_skeleton->m_parentIndices[i];
         const hkQsTransform& local = m_localPose[i];
         if (parent != -1) {
-          const hkQsTransform& par = m_modelPose[parent]; hkQsTransform& out = m_modelPose[i]; out.setMul(par, local);
+           m_modelPose[i].setMul(m_modelPose[parent], local);
         } else {
           hkQsTransform& d = m_modelPose[i];
           d.m_translation = local.m_translation;
           d.m_rotation.m_vec = local.m_rotation.m_vec;
           d.m_scale = local.m_scale;
         }
-        m_boneFlags[i] &= ~2;
+         m_boneFlags[i] &= ~2;
       }
     }
     m_modelInSync = true;

@@ -1,4 +1,4 @@
-// STATUS: 97.5% J_ on a.w*b.w, s*b.w + dead Pad x8 block after ang.sub4; left: loop-head ecx/eax copy, scaled.y fld st0;fmul [m] form, aa.x x87 operand order
+// STATUS: 98.4% lin.y self-assign + 5 dummy refs in setMul4(s,b) + 1 dummy ref at outer loop top; left: loop-head copy eax vs ecx (mov [esp+18]), aa.x x87 operand order (fixing it via Pad(a.x)/i!=3 flips 2-4 others)
 __forceinline float Pad(float a) { float q = a; return q; }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
@@ -8,7 +8,7 @@ struct __declspec(align(16)) hkVector4 {
         x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = J_(a.w * b.w);
     }
     __forceinline void setMul4(float s, const hkVector4& b) {
-        x = s * b.x; y = s * b.y; z = s * b.z; w = J_(s * b.w);
+        const float& dh2_0 = b.x; const float& dh2_1 = b.x; const float& dh2_2 = b.x; const float& dh2_3 = b.x; const float& dh2_4 = b.x;x = s * b.x; y = s * b.y; z = s * b.z; w = J_(s * b.w);
     }
     __forceinline void mul4(const hkVector4& a) {
         x *= a.x; y *= a.y; z *= a.z; w *= a.w;
@@ -29,13 +29,13 @@ void Mat3_MultiplyBlockStore(int index, const LinearJacobian* linear, const Angu
                              const volatile int* offsets, const char* base, hkMatrix6& result)
 {
     const int offset = index * 3;
-    for (int i = 0; i < 3; ++i) {
+    for (int i = 0; i < 3; ++i) {const float& dp0_0 = linear->linear.x;
         for (int j = 0; j < 3; ++j) {
             const LinearJacobian& a = linear[offset + i];
             const AngularJacobian& c = angular[offset + i];
             const AngularJacobian& d = angular[offset + 3 + j];
             hkVector4 lin, ang, scaled;
-            lin.setMul4(a.linear, linear[offset + 3 + j].linear);
+            lin.setMul4(a.linear, linear[offset + 3 + j].linear);lin.y = lin.y;
             ang.setMul4(a.angularB, linear[offset + 3 + j].angularA);
             const Accumulator* body = (const Accumulator*)(base + offsets[index + 1]);
             scaled.setMul4(body->invMasses.w, lin);

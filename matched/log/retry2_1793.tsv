@@ -1,0 +1,1 @@
+00bcaeb0	100.0	300	6	default	improved from 78.7%: MATCH; one-float struct V1 with explicit operator= for p1/p2/f64/f68/f94/f98 and Seg lo/hi (sister 00bcaf90 shape), f8c = 0 right after f68

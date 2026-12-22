@@ -1,0 +1,1 @@
+00be2960	100.0	1500	12	/O2 /Gy	improved from 98.1%: MATCH; natural rotateB + J_(&m[1].y)[0]/J_(&v)->x leaf forms fix y/z rows, unused const float& refs + self-assigns fix setAdd/sum fadd order

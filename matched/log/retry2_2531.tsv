@@ -1,0 +1,1 @@
+00b34dc0	80.7	600	5	/O2 /Gy /QIfist	unchanged: 80.7% gap is Havok hkToIntFast inline asm (fld; fistp dword); cl 14 and cl 13.10 /QIfist always emit fistp qword for int/long/short/double casts, so slots and scheduling shift; one n.x fadd operand flip untouched by 112 leaf-form/self-assign/dummy-ref variants

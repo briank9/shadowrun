@@ -1,0 +1,1 @@
+00bef4e0	98.4	3600	40	/O2 /Gy	improved from 97.5%: lin.y self-assign + 5 dummy const float& in setMul4(s,b) + 1 at outer loop top fixed scaled.y and la.x x87 order; left loop-head eax/ecx copy and aa.x order
