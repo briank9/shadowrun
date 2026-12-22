@@ -1,4 +1,8 @@
-// STATUS: 85.9%
+// STATUS: MATCH
+// Copy assignment of a record holding a position and five arrays of transforms.
+// Same record as the text reader at 00523da0. Each array grows to fit, then is copied.
+// The number of inlined parameters and locals decides operand order in all ten copy
+// loops, so the by-value and by-reference SetCount forms and the X/Y/Z getters matter.
 // FLAGS: /O2 /Gy /EHsc /MD
 #include <new>
 
@@ -16,6 +20,9 @@ inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
 struct Vector3 {
     float x, y, z;
+    __forceinline float X() const { return x; }
+    __forceinline float Y() const { return y; }
+    __forceinline float Z() const { return z; }
     __forceinline Vector3& operator=(const Vector3& v) {
         x = v.x; y = v.y; z = v.z;
         return *this;
@@ -67,14 +74,19 @@ template<class T, class Desc = AllocDesc> struct Array {
     int reserved;
     Storage<T, Desc> array;
 
-    __forceinline Array& operator=(const Array& src) {
-        int n = src.count;
+    __forceinline void SetCount(int n) {
         if (n > reserved) reserved = n;
         if (n > array.capacity) array.Resize(reserved, count);
         count = n;
+    }
+    __forceinline void SetCountRef(const int& n) {
+        if (n > reserved) reserved = n;
+        if (n > array.capacity) array.Resize(reserved, count);
+        count = n;
+    }
+    __forceinline void CopyItems(const Array& src, const int& n) {
         for (int i = 0; i < n; ++i)
             array.data[i] = src.array.data[i];
-        return *this;
     }
 };
 
@@ -88,11 +100,30 @@ struct TransformSet {
 // FUNCTION: 00524580
 TransformSet& TransformSet::Assign(const TransformSet& src)
 {
-    origin = src.origin;
-    first = src.first;
-    second = src.second;
-    third = src.third;
-    fourth = src.fourth;
-    fifth = src.fifth;
-    char npad16[20]; return *this;
+    int n;
+    origin.x = src.origin.X();
+    origin.y = src.origin.Y();
+    origin.z = src.origin.Z();
+
+    n = src.first.count;
+    first.SetCount(n);
+    first.CopyItems(src.first, n);
+
+    n = src.second.count;
+    second.SetCountRef(n);
+    second.CopyItems(src.second, n);
+
+    n = src.third.count;
+    third.SetCountRef(n);
+    third.CopyItems(src.third, n);
+
+    n = src.fourth.count;
+    fourth.SetCountRef(n);
+    fourth.CopyItems(src.fourth, n);
+
+    n = src.fifth.count;
+    fifth.SetCount(n);
+    fifth.CopyItems(src.fifth, n);
+
+    return *this;
 }
