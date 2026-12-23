@@ -1,230 +1,230 @@
-// COMPILER: RTM
-// FUNCTION: 0x00ab6df0
-// STATUS: PARTIAL 12.2%
-// NAME: hkPointToPathConstraintData::vf07
-// FLAGS: /O2 /Gy /GS- /EHs-c-
-
+// STATUS: 98.5% only the register width of `min` in calculatePerpendicularVector differs (dl/movzx eax vs edx, 6 instructions). With the stock `int min` SP1 emits lea ecx,[edx+1]/lea edx,[ecx+1] where the original has mov ecx,1/mov edx,1 (VS2005 RTM signature, as in 00aba4d0 and 00abaf40): try `int min` + `// COMPILER: RTM` (not installed here, untested)
+// NAME: hkPointToPathConstraintData::vf07 (buildJacobian)
+// FLAGS: /O2 /Gy
+// hkPointToPathConstraintData::buildJacobian (Havok 4.5)
 #include <math.h>
-
-struct Vec4 {
-    float x, y, z, w;
-};
-
-struct Transform {
-    float m[16];
-};
-
-struct hkPathVtbl {
-    void* f[3];
-    float (__thiscall *closestPoint)(void* self, const Vec4* p, float t, Vec4* out);
-    void (__thiscall *getTangent)(void* self, float t, Vec4* out);
-    float (__thiscall *getLength)(void* self);
-    float (__thiscall *getEndParam)(void* self);
-    float (__thiscall *getDistance)(void* self, float t);
-    void (__thiscall *getBinormal)(void* self, float t, Vec4* out);
-    char* (__thiscall *isClosedLoop)(void* self, char* out);
-};
-
-struct hkPath {
-    hkPathVtbl* vtbl;
-};
-
-struct ConstraintData {
-    unsigned char pad0[0x18];
-    hkPath* m_path;
-    float m_maxFrictionForce;
-    char m_angularConstrainedDOF;
-    unsigned char pad1[0x0f];
-    Transform m_transformA;
-    Transform m_transformB;
-};
-
-struct ConstraintQueryIn {
-    unsigned char pad0[0x38];
-    void* m_transformA;
-    void* m_transformB;
-    unsigned char pad1[0x0c];
-    unsigned char* m_runtime;
-};
-
-static __inline void fn_00be5e70(ConstraintQueryIn* in, void* out, void* rt, int n) {
-    ((void (__cdecl *)(ConstraintQueryIn*, void*, void*, int))0x00be5e70)(in, out, rt, n);
+typedef float hkReal;
+namespace hkMath {
+    inline hkReal fabs(hkReal r) { return fabsf(r); }
 }
-static __inline void fn_00b3cf00(Transform* dst, const void* a, const Transform* b) {
-    ((void (__thiscall *)(Transform*, const void*, const Transform*))0x00b3cf00)(dst, a, b);
-}
-static __inline void fn_00b3c030(Vec4* dst, const Transform* t, const Vec4* v) {
-    ((void (__thiscall *)(Vec4*, const Transform*, const Vec4*))0x00b3c030)(dst, t, v);
-}
-static __inline void fn_00b3bfa0(Vec4* dst, const Transform* t, const Vec4* v) {
-    ((void (__thiscall *)(Vec4*, const Transform*, const Vec4*))0x00b3bfa0)(dst, t, v);
-}
-static __inline void fn_00b3c0c0(Vec4* dst, const Transform* t, const Vec4* v) {
-    ((void (__thiscall *)(Vec4*, const Transform*, const Vec4*))0x00b3c0c0)(dst, t, v);
-}
-static __inline void fn_00bdfa30(const void* s, ConstraintQueryIn* in, void* out) {
-    ((void (__cdecl *)(const void*, ConstraintQueryIn*, void*))0x00bdfa30)(s, in, out);
-}
-static __inline void fn_00bdfd20(const void* s, ConstraintQueryIn* in, void* out) {
-    ((void (__cdecl *)(const void*, ConstraintQueryIn*, void*))0x00bdfd20)(s, in, out);
-}
-static __inline void fn_00bdf540(const void* s, ConstraintQueryIn* in, void* out) {
-    ((void (__cdecl *)(const void*, ConstraintQueryIn*, void*))0x00bdf540)(s, in, out);
-}
-static __inline void fn_00be0c60(const void* s, ConstraintQueryIn* in, void* out) {
-    ((void (__cdecl *)(const void*, ConstraintQueryIn*, void*))0x00be0c60)(s, in, out);
-}
-
-struct FrictionSchema {
-    Vec4 posA;
-    Vec4 axis;
-    float maxFrictionForce;
-    void* runtime;
-};
-
-struct LinearSchema {
-    Vec4 pivotA;
-    Vec4 pivotB;
-    Vec4 axis;
-};
-
-struct AngleSchema {
-    Vec4 axis;
-    Vec4 basisA;
-    Vec4 basisB;
-};
-
-struct LimitSchema {
-    Vec4 pivotA;
-    Vec4 pivotB;
-    Vec4 axis;
-    float minVal;
-    float maxVal;
-};
-
-struct ConstraintDataEx : ConstraintData {
-    void hk_00ab6df0(ConstraintQueryIn* in, void* out);
-};
-void ConstraintDataEx::hk_00ab6df0(ConstraintQueryIn* in, void* out) {
-        ConstraintData* self = this;
-    fn_00be5e70(in, out, in->m_runtime, 8);
-
-    Transform tA, tB;
-    fn_00b3cf00(&tB, in->m_transformB, &self->m_transformB);
-    fn_00b3cf00(&tA, in->m_transformA, &self->m_transformA);
-
-    unsigned char* rt = in->m_runtime;
-    Vec4 localP;
-    fn_00b3c030(&localP, &tB, (const Vec4*)((char*)&tA + 0x30));
-
-    float* paramPtr = (float*)(rt + 0x38);
-    *paramPtr = self->m_path->vtbl->closestPoint(self->m_path, &localP, *paramPtr, &localP);
-
-    Vec4 pathPt;
-    fn_00b3bfa0(&pathPt, &tB, &localP);
-
-    Vec4 tangentLocal;
-    self->m_path->vtbl->getTangent(self->m_path, *paramPtr, &tangentLocal);
-
-    Vec4 tangent;
-    fn_00b3c0c0(&tangent, &tB, &tangentLocal);
-
-    float ax = (float)fabs((double)tangent.x);
-    float ay = (float)fabs((double)tangent.y);
-    float az = (float)fabs((double)tangent.z);
-
-    int minIdx = 0;
-    int otherIdx = 1;
-    float minVal = ax;
-    if (ay < ax) {
-        minIdx = 1;
-        otherIdx = 0;
-        minVal = ay;
+struct hkTransform;
+struct hkRotation;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    hkReal& operator()(int i) { return (&x)[i]; }
+    const hkReal& operator()(int i) const { return (&x)[i]; }
+    void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    void setZero4() { x = y = z = w = 0.0f; }
+    void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+    void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) {
+        x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w;
     }
-    if (az < minVal) {
-        otherIdx = 2;
+    hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+    void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline hkReal lengthInverse3() const {
+        hkReal l2 = lengthSquared3();
+        hkReal q;
+        if (l2 != 0.0f) q = 1.0f / (hkReal)sqrt(l2);
+        else q = 0.0f;
+        return q;
+    }
+    __forceinline void normalize3() {
+        mul4(lengthInverse3());
+    }
+    void setCross(const hkVector4& v1, const hkVector4& v2) {
+        const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
+        const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
+        const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
+        set(nx, ny, nz, 0.0f);
+    }
+    void setTransformedPos(const hkTransform& t, const hkVector4& v);          // 0xb3bfa0
+    void setTransformedInversePos(const hkTransform& t, const hkVector4& v);   // 0xb3c030
+    void setRotatedDir(const hkTransform& r, const hkVector4& v);              // 0xb3c0c0
+};
+struct hkRotation { hkVector4 col[3]; };
+struct hkTransform {
+    hkRotation rot;
+    hkVector4 trans;
+    const hkVector4& getColumn(int i) const { return (&rot.col[0])[i]; }
+    const hkVector4& getTranslation() const { return trans; }
+    void setMul(const hkTransform& a, const hkTransform& b);                   // 0xb3cf00
+};
+
+__forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVector4& biVectorOut)
+{
+    unsigned char min = 0;   // stock Havok: int (see STATUS)
+    int ok1 = 1;
+    int ok2 = 2;
+
+    hkReal a0 = hkMath::fabs(vectorIn(0));
+    hkReal a1 = hkMath::fabs(vectorIn(1));
+    hkReal a2 = hkMath::fabs(vectorIn(2));
+
+    if (a1 < a0) {
+        ok1 = 0;
+        min = 1;
+        a0 = a1;
+    }
+    if (a2 < a0) {
+        ok2 = min;
+        min = 2;
+    }
+    biVectorOut.setZero4();
+    biVectorOut(ok1) = vectorIn(ok2);
+    biVectorOut(ok2) = -vectorIn(ok1);
+}
+
+struct hkBool { char m_bool; };
+
+struct hkParametricCurve {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual hkReal getNearestPoint(hkReal hint, const hkVector4& point, hkVector4& pointOnCurve);  // 0x0c
+    virtual void getTangent(hkReal t, hkVector4& tangent);                                         // 0x10
+    virtual hkReal getStart();                                                                     // 0x14
+    virtual hkReal getEnd();                                                                       // 0x18
+    virtual hkReal getLengthFromStart(hkReal t);                                                   // 0x1c
+    virtual void getBinormal(hkReal t, hkVector4& up);                                             // 0x20
+    virtual hkBool isClosedLoop();                                                                 // 0x24
+};
+
+struct Runtime {
+    char m_solverResults[0x38];
+    hkReal m_parametricPosition;
+};
+struct hkConstraintQueryIn {
+    char pad0[0x38];
+    const hkTransform* m_transformA;
+    const hkTransform* m_transformB;
+    char pad1[0x0c];
+    Runtime* m_constraintRuntime;
+};
+struct hkConstraintQueryOut;
+
+struct FrictionInfo {
+    hkVector4 m_pivot;
+    hkVector4 m_constrainedDofW;
+    hkReal m_maxFrictionForce;
+    void* m_lastSolverResults;
+};
+struct LinearInfo {
+    hkVector4 m_pivotA;
+    hkVector4 m_pivotB;
+    hkVector4 m_constrainedDofW;
+};
+struct AngularInfo {
+    hkVector4 m_constrainedDofW;
+    hkVector4 m_perp1;   // 0x10 (names of these two are guesses)
+    hkVector4 m_perp0;   // 0x20
+};
+struct LimitInfo {
+    hkVector4 m_pivotA;
+    hkVector4 m_pivotB;
+    hkVector4 m_constrainedDofW;
+    hkReal m_min;
+    hkReal m_max;
+};
+void hkBeginConstraints(const hkConstraintQueryIn& in, hkConstraintQueryOut& out, void* results, int n);     // 0xbe5e70
+void hkLinearFriction(const FrictionInfo& info, const hkConstraintQueryIn& in, hkConstraintQueryOut& out);   // 0xbdfa30
+void hk1dLinearBilateral(const LinearInfo& info, const hkConstraintQueryIn& in, hkConstraintQueryOut& out);  // 0xbdfd20
+void hk1dAngularBilateral(const AngularInfo& info, const hkConstraintQueryIn& in, hkConstraintQueryOut& out);// 0xbdf540
+void hkLinearLimits(const LimitInfo& info, const hkConstraintQueryIn& in, hkConstraintQueryOut& out);        // 0xbe0c60
+
+struct hkPointToPathConstraintData {
+    char pad0[0x18];
+    hkParametricCurve* m_path;            // 0x18
+    hkReal m_maxFrictionForce;            // 0x1c
+    signed char m_angularConstrainedDOF;  // 0x20
+    char pad1[0x0f];
+    hkTransform m_transform_OS_KS[2];     // 0x30, 0x70
+    void __thiscall buildJacobian(const hkConstraintQueryIn& in, hkConstraintQueryOut& out);
+};
+
+// FUNCTION: 00ab6df0
+void hkPointToPathConstraintData::buildJacobian(const hkConstraintQueryIn& in, hkConstraintQueryOut& out)
+{
+    hkBeginConstraints(in, out, in.m_constraintRuntime, 8);
+
+    hkTransform transformBOut;
+    transformBOut.setMul(*in.m_transformB, m_transform_OS_KS[1]);
+    hkTransform transformAOut;
+    transformAOut.setMul(*in.m_transformA, m_transform_OS_KS[0]);
+
+    Runtime* rt = in.m_constraintRuntime;
+
+    hkVector4 pathPt;
+    {
+        hkVector4 p;
+        p.setTransformedInversePos(transformBOut, transformAOut.getTranslation());
+        rt->m_parametricPosition = m_path->getNearestPoint(rt->m_parametricPosition, p, p);
+        pathPt.setTransformedPos(transformBOut, p);
+    }
+    hkVector4 tangent;
+    {
+        hkVector4 t;
+        m_path->getTangent(rt->m_parametricPosition, t);
+        tangent.setRotatedDir(transformBOut, t);
+    }
+    hkVector4 pivotB;
+    LinearInfo linInfo;
+    {
+        hkVector4 perp;
+        calculatePerpendicularVector(tangent, perp);
+        perp.normalize3();
+        hkVector4 perp2;
+        perp2.setCross(tangent, perp);
+
+        hkReal dist = -m_path->getLengthFromStart(rt->m_parametricPosition);
+        pivotB.setAddMul4(transformAOut.getTranslation(), tangent, dist);
+
+        if (m_maxFrictionForce > 0.0f) {
+            FrictionInfo info;
+            info.m_constrainedDofW = tangent;
+            info.m_pivot = pivotB;
+            info.m_maxFrictionForce = m_maxFrictionForce;
+            info.m_lastSolverResults = rt;
+            hkLinearFriction(info, in, out);
+        }
+        linInfo.m_pivotA = transformAOut.getTranslation();
+        linInfo.m_pivotB = pathPt;
+        linInfo.m_constrainedDofW = perp;
+        hk1dLinearBilateral(linInfo, in, out);
+        linInfo.m_constrainedDofW = perp2;
+        hk1dLinearBilateral(linInfo, in, out);
     }
 
-    float perp[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
-    const float* tanArr = &tangent.x;
-    perp[minIdx] = tanArr[otherIdx];
-    perp[otherIdx] = -tanArr[minIdx];
+    if (m_angularConstrainedDOF > 1) {
+        AngularInfo info;
+        info.m_constrainedDofW = tangent;
+        info.m_perp0 = transformAOut.getColumn(2);
+        info.m_perp1 = transformAOut.getColumn(1);
+        hk1dAngularBilateral(info, in, out);
 
-    float lenSq = perp[0] * perp[0] + perp[1] * perp[1] + perp[2] * perp[2];
-    float invLen = (lenSq != 0.0f) ? (1.0f / (float)sqrt((double)lenSq)) : 0.0f;
-    perp[0] *= invLen;
-    perp[1] *= invLen;
-    perp[2] *= invLen;
-    perp[3] *= invLen;
+        info.m_perp0 = transformAOut.getColumn(1);
+        info.m_perp1.setNeg4(transformAOut.getColumn(2));
+        hk1dAngularBilateral(info, in, out);
 
-    Vec4 binorm;
-    binorm.x = tangent.y * perp[2] - tangent.z * perp[1];
-    binorm.y = tangent.z * perp[0] - tangent.x * perp[2];
-    binorm.z = tangent.x * perp[1] - tangent.y * perp[0];
-    binorm.w = 0.0f;
-
-    float dist = -self->m_path->vtbl->getDistance(self->m_path, *paramPtr);
-    Vec4 pivotB;
-    pivotB.x = ((Vec4*)((char*)&tA + 0x30))->x + tangent.x * dist;
-    pivotB.y = ((Vec4*)((char*)&tA + 0x30))->y + tangent.y * dist;
-    pivotB.z = ((Vec4*)((char*)&tA + 0x30))->z + tangent.z * dist;
-    pivotB.w = ((Vec4*)((char*)&tA + 0x30))->w + tangent.w * dist;
-
-    if (self->m_maxFrictionForce > 0.0f) {
-        FrictionSchema fs;
-        fs.posA = pivotB;
-        fs.axis = tangent;
-        fs.maxFrictionForce = self->m_maxFrictionForce;
-        fs.runtime = rt;
-        fn_00bdfa30(&fs, in, out);
-    }
-
-    LinearSchema ls;
-    ls.pivotA = *(const Vec4*)((char*)&tA + 0x30);
-    ls.pivotB = pathPt;
-    ls.axis.x = perp[0]; ls.axis.y = perp[1]; ls.axis.z = perp[2]; ls.axis.w = perp[3];
-    fn_00bdfd20(&ls, in, out);
-
-    ls.axis = binorm;
-    fn_00bdfd20(&ls, in, out);
-
-    if (self->m_angularConstrainedDOF > 1) {
-        AngleSchema as;
-        as.axis = tangent;
-        as.basisA = *(const Vec4*)((char*)&tB + 0x10);
-        as.basisB = *(const Vec4*)((char*)&tA + 0x20);
-        fn_00bdf540(&as, in, out);
-
-        as.basisA = *(const Vec4*)((char*)&tA + 0x10);
-        as.basisB.x = -((const Vec4*)((char*)&tB + 0x10))->x;
-        as.basisB.y = -((const Vec4*)((char*)&tB + 0x10))->y;
-        as.basisB.z = -((const Vec4*)((char*)&tB + 0x10))->z;
-        as.basisB.w = -((const Vec4*)((char*)&tB + 0x10))->w;
-        fn_00bdf540(&as, in, out);
-
-        if (self->m_angularConstrainedDOF == 3) {
-            Vec4 pathBinormLocal, pathBinorm;
-            self->m_path->vtbl->getBinormal(self->m_path, *paramPtr, &pathBinormLocal);
-            fn_00b3c0c0(&pathBinorm, &tB, &pathBinormLocal);
-
-            as.axis = *(const Vec4*)((char*)&tA + 0x20);
-            as.basisA = *(const Vec4*)((char*)&tB + 0x00);
-            as.basisB.x = -pathBinorm.x;
-            as.basisB.y = -pathBinorm.y;
-            as.basisB.z = -pathBinorm.z;
-            as.basisB.w = -pathBinorm.w;
-            fn_00bdf540(&as, in, out);
+        if (m_angularConstrainedDOF == 3) {
+            hkVector4 b;
+            m_path->getBinormal(rt->m_parametricPosition, b);
+            hkVector4 binormal;
+            binormal.setRotatedDir(transformBOut, b);
+            info.m_constrainedDofW = transformAOut.getColumn(2);
+            info.m_perp0.setNeg4(binormal);
+            info.m_perp1 = transformAOut.getColumn(0);
+            hk1dAngularBilateral(info, in, out);
         }
     }
 
-    char flag = 0;
-    if (*self->m_path->vtbl->isClosedLoop(self->m_path, &flag) == 0) {
-        LimitSchema lim;
-        lim.pivotA = *(const Vec4*)((char*)&tA + 0x30);
-        lim.pivotB = pivotB;
-        lim.axis = tangent;
-        lim.minVal = self->m_path->vtbl->getDistance(self->m_path, self->m_path->vtbl->getLength(self->m_path));
-        lim.maxVal = self->m_path->vtbl->getDistance(self->m_path, self->m_path->vtbl->getEndParam(self->m_path));
-        fn_00be0c60(&lim, in, out);
+    if (!m_path->isClosedLoop().m_bool) {
+        LimitInfo info;
+        info.m_pivotA = transformAOut.getTranslation();
+        info.m_pivotB = pivotB;
+        info.m_min = m_path->getLengthFromStart(m_path->getStart());
+        info.m_max = m_path->getLengthFromStart(m_path->getEnd());
+        info.m_constrainedDofW = tangent;
+        hkLinearLimits(info, in, out);
     }
 }
