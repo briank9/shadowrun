@@ -1,5 +1,7 @@
-// STATUS: 11.8% structure/x87 sequence matches; diffs: aabb ptr in esi + out ptr loaded early into edx (orig aabb in edx, out loaded late into eax), dead w double temp at [esp+0x20] vs [esp+8] (same issue as sister 00b25db0)
-// FLAGS: /O2 /Gy
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+// J_ emits no code; it only fixes the x87 operand order of one sum and one product.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef unsigned int hkUint32;
 typedef unsigned short hkUint16;
 struct hkQuadReal { float v[4]; };
@@ -50,10 +52,9 @@ struct hkp3AxisSweep {
 };
 
 __forceinline void convertToUint16WithClip(const hkVector4& in, const hkVector4& offset, const hkVector4& scale,
-                                const hkVector4& min, const hkVector4& max, hkIntUnion64& out)
+                                const hkVector4& min, const hkVector4& max, hkIntUnion64& out, hkVector4& x)
 {
-    __declspec(align(16)) hkVector4 x;
-    x.setAdd4(in, offset);
+    x(0) = in.m_quad.v[0] + J_(&offset)->m_quad.v[0]; x(1) = in(1) + offset(1); x(2) = in(2) + offset(2); x(3) = in(3) + offset(3);
     x.mul4(scale);
     x.setMin4(x, max);
     x.setMax4(x, min);
@@ -66,18 +67,33 @@ __forceinline void convertToUint16WithClip(const hkVector4& in, const hkVector4&
     out.u16[2] = hkUint16(u.i[2] >> 7);
     out.u16[3] = hkUint16(u.i[3] >> 7);
 }
-// FUNCTION: 00b25b20
+__forceinline void convertToUint16WithClip2(const hkVector4& in, const hkVector4& offset, const hkVector4& scale,
+                                const hkVector4& min, const hkVector4& max, hkIntUnion64& out, hkVector4& x)
+{
+    x.setAdd4(in, offset);
+    x(0)*=J_(&scale)->m_quad.v[0]; x(1)*=scale(1); x(2)*=scale(2); x(3)*=scale(3);
+    x.setMin4(x, max);
+    x.setMax4(x, min);
+    union { hkQuadReal q; hkUint32 i[4]; } u;
+    hkVector4 m; m(0)=m(1)=m(2)=m(3)=65536.0f;
+    x.setAdd4(x, m);
+    u.q = x.m_quad;
+    out.u16[0] = hkUint16(u.i[0] >> 7);
+    out.u16[1] = hkUint16(u.i[1] >> 7);
+    out.u16[2] = hkUint16(u.i[2] >> 7);
+    out.u16[3] = hkUint16(u.i[3] >> 7);
+}
+// FUNCTION: 00b25b20 ?convertAabbToBroadPhaseResolution@hkp3AxisSweep@@QBEXABUhkAabb@@AAUhkAabbUint32@@@Z
 void hkp3AxisSweep::convertAabbToBroadPhaseResolution(const hkAabb& aabb, hkAabbUint32& aabbOut) const
 {
     hkVector4 zero; zero.setZero4();
-    hkIntUnion64 mi;
-    hkIntUnion64 ma;
-    convertToUint16WithClip(aabb.m_min, m_offsetLow, m_scale, zero, g_quantMax, mi);
-    convertToUint16WithClip(aabb.m_max, m_offsetHigh, m_scale, zero, g_quantMax, ma);
-    aabbOut.m_min[0] = mi.u16[0] & 0xfffe;
-    aabbOut.m_min[1] = mi.u16[1] & 0xfffe;
-    aabbOut.m_min[2] = mi.u16[2] & 0xfffe;
-    aabbOut.m_max[0] = ma.u16[0] | 1;
-    aabbOut.m_max[1] = ma.u16[1] | 1;
-    aabbOut.m_max[2] = ma.u16[2] | 1;
+    struct { __declspec(align(16)) hkVector4 x; hkIntUnion64 mi, ma; } l;
+    convertToUint16WithClip(aabb.m_min, m_offsetLow, m_scale, zero, g_quantMax, l.mi, l.x);
+    convertToUint16WithClip2(aabb.m_max, m_offsetHigh, m_scale, zero, g_quantMax, l.ma, l.x);
+    aabbOut.m_min[0] = l.mi.u16[0] & 0xfffe;
+    aabbOut.m_min[1] = l.mi.u16[1] & 0xfffe;
+    aabbOut.m_min[2] = l.mi.u16[2] & 0xfffe;
+    aabbOut.m_max[0] = l.ma.u16[0] | 1;
+    aabbOut.m_max[1] = l.ma.u16[1] | 1;
+    aabbOut.m_max[2] = l.ma.u16[2] | 1;
 }
