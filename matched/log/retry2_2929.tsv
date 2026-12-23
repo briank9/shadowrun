@@ -1,0 +1,1 @@
+006e9f10	100.0	2400	30	/O2 /Gy /EHsc /arch:SSE2	improved from 95.8%: MATCH; dir as by-value Normalized() result reused for the scatter direction, 16-byte n, bounce reuses an earlier float local (radius offset), scale accumulator; no dead knobs

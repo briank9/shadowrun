@@ -1,7 +1,13 @@
-// STATUS: 85.1% 268/268B; only fld/fmul operand order differs on y/z/w
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct Vec4 {
     float x, y, z, w;
+    inline void setMul4(const Vec4& a, const Vec4& b) {
+        x = a.x * b.x;
+        y = a.y * b.y;
+        z = a.z * b.z;
+        w = a.w * b.w;
+    }
     inline void setZero4() {
         w = 0.0f;
         z = 0.0f;
@@ -88,17 +94,8 @@ hkTri* hkFastMeshShape::vf05(int key, void* buf) {
     Vec4* v2 = (Vec4*)(idx[2] * d->m_vertexStride + verts);
     unsigned short mat = (m_numMaterialIndices == 0) ? 0 : m_materialIndices[d->m_materialBaseOffset + key];
     hkTri* tri = buf ? new (buf) hkTri(m_radius, mat, m_weldingType) : 0;
-    tri->m_vA.x = m_scaling.x * v0->x;
-    tri->m_vA.y = v0->y * m_scaling.y;
-    tri->m_vA.z = v0->z * m_scaling.z;
-    tri->m_vA.w = v0->w * m_scaling.w;
-    tri->m_vB.x = m_scaling.x * v1->x;
-    tri->m_vB.y = v1->y * m_scaling.y;
-    tri->m_vB.z = v1->z * m_scaling.z;
-    tri->m_vB.w = v1->w * m_scaling.w;
-    tri->m_vC.x = m_scaling.x * v2->x;
-    tri->m_vC.y = v2->y * m_scaling.y;
-    tri->m_vC.z = v2->z * m_scaling.z;
-    tri->m_vC.w = v2->w * m_scaling.w;
+    tri->m_vA.setMul4(*v0, m_scaling);
+    tri->m_vB.setMul4(*v1, m_scaling);
+    tri->m_vC.setMul4(*v2, m_scaling);
     return tri;
 }
