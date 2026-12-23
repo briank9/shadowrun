@@ -1,4 +1,4 @@
-// STATUS: 5.8% full structural draft (6-ch roomverb: 5x predelay+ER, mono sum, 16 comb/8 allpass, width mix); global reg alloc differs from the top (this in esi not ebx), so byte offsets drift early
+// STATUS: 13.3% 6-ch roomverb draft + scalar-mix do/while + knobs joins J_(C)/J_(o)/J_(min) in comb/allpass helpers; byte score is mostly positional luck (insn ~27%); this still esi not ebx; a slow-path-first Swap with early return (scratch hard_008_b) gets this=ebx and insn 41% but scores 5.7% bytes
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
@@ -76,13 +76,13 @@ struct CAkReverb {
         if (cnt == n) {
             unsigned i = 0;
             for (; i < cnt; ++i) {
-                float v = X[0] * g0 + g1 * C[0]; C[0] = v; o[0] = v;
+                float v = X[0] * g0 + g1 * C[0]; J_(C)[0] = v; o[0] = v;
                 X++; o++; C++;
             }
         } else {
             unsigned i = 0;
             for (; i < cnt; ++i) {
-                float v = X[0] * g0 + g1 * C[0]; C[0] = v; o[0] = v;
+                float v = X[0] * g0 + g1 * C[0]; C[0] = v; J_(o)[0] = v;
                 X++; o++; C++;
             }
             if (C >= pEnd) C = m_pCombStart[ch];
@@ -123,7 +123,7 @@ struct CAkReverb {
             if (a2 >= todo) a2 = todo;
             i = 0;
             for (; i < a2; ++i) {
-                float v = g1 * *C + g0 * *X; *C = v; *o = v + *o;
+                float v = g1 * *C + g0 * *X; *J_(C) = v; *o = v + *o;
                 o++; X++; C++;
             }
         }
@@ -165,7 +165,7 @@ struct CAkReverb {
                 uTotal += uChunk;
                 unsigned long uRem = (unsigned long)(pEnd - pCur) >> 1;
                 unsigned long uLeft = in_uFrames - uTotal;
-                uChunk = (uRem < uLeft) ? uRem : uLeft;
+                uChunk = J_((uRem < uLeft) ? uRem : uLeft);
             }
         }
         m_pApCur[in_uIdx] = pCur;
@@ -417,7 +417,7 @@ struct CAkRoomVerb51 {
 };
 
 // FUNCTION: 009fd1f0
-int CAkRoomVerb51::Execute(AkBuf* io, bool bTail) {
+int CAkRoomVerb51::Execute(AkBuf* io, volatile bool bTail) {
     J_(m_pReverb)->PrefetchCombs();
     m_pReverb->PrefetchAps();
 
@@ -597,9 +597,9 @@ int CAkRoomVerb51::Execute(AkBuf* io, bool bTail) {
                         revL += 4; revR += 4; e0 += 4; e1 += 4; e2 += 4; e3 += 4; e4 += 4;
                     } while (--i != 0);
                 }
-                while (r != 0) {
-                    float L = *revL * gB;
+                if (r != 0) do {
                     float R = *revR * gB;
+                    float L = *revL * gB;
                     float t1 = R * wA + L * wB;
                     float t2 = L * wA + R * wB;
                     *pL = ((*e0 * gC + t1) * b + *pL * a) * gA;
@@ -613,8 +613,7 @@ int CAkRoomVerb51::Execute(AkBuf* io, bool bTail) {
                     *pSR = ((*e4 * gC + t2) * b + *pSR * a) * gA;
                     ++pSR;
                     ++revL; ++revR; ++e0; ++e1; ++e2; ++e3; ++e4;
-                    --r;
-                }
+                } while (--r != 0);
             }
         } while (rem != 0);
     }

@@ -1,0 +1,1 @@
+009fd1f0	13.3	14400	~1700 (sink/knobs)	1310 /O2 /Gy /arch:SSE	improved from 5.8%: scalar mix tail as if(r) do{}while(--r) (+0.9), knobs joins J_(C)/J_(o)/J_((uRem<uLeft)?uRem:uLeft) in comb/allpass helpers (6.7->13.3 byte, insn 37->27); this=esi vs orig ebx still open (slow-first Swap w/ early return fixes it, insn 41%, but bytes 5.7)

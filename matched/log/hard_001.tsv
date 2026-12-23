@@ -1,0 +1,1 @@
+00c11850	14.8	10800	323	/O2 /Gy	improved from 0.2%: sister 00bfc200 body minus init check (insn ratio 0.55) + knobs J_(a.w*b.w) in setMul4 8.7->14.8; 245 knob singles, 4 pair2 layouts, 71 helper joins gave no more; open: x87 operand forms (case 17 pairs 0.37), pair2 cold blocks after case 15, frame 0xe24 vs 0xd64 (compiles = 5 checks + 318 knob/sink variants)
