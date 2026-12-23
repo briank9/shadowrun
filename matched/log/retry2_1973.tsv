@@ -1,0 +1,3 @@
+00a6eb40	100.0	-	-	/O2 /Gy	improved from 35.4%: MATCH. unaligned base class with pad before the 16-aligned member; constcheck and refcheck OK (about 500 variants)
+0061fd90	100.0	-	-	/O2 /Gy /arch:SSE2	improved from 13.5%: MATCH. struct copied member by member; constcheck and refcheck OK (about 251 variants)
+00671c50	16.8	-	-	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: inline asm FPU guard (fnstcw, or 0x300, fldcw) in the original; no variants run

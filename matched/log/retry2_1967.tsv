@@ -1,0 +1,3 @@
+006ebea0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2	improved from 86.7%: MATCH. copy constructor with member initialisers; constcheck and refcheck OK (about 40 variants)
+0078ce90	93.6	-	-	default	unchanged: esi/edi swap; reading *str after the scale stores flips it but moves the load (about 931 variants)
+009c2930	100.0	-	-	/O2 /Gy	improved from 24.3%: MATCH. end iterator as local refreshed in the for increment, continue when target is null; constcheck and refcheck OK (about 591 variants)

@@ -1,7 +1,5 @@
-// STATUS: PARTIAL (72.1%)
-// FUNCTION: 0x00ad10e0
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-
 struct hkBool {
     char m_bool;
     hkBool() {}
@@ -51,6 +49,7 @@ struct hkSimulationIsland {
     hkBool updateDeactivation(const hkStepInfo& info);
 };
 
+// FUNCTION: 00ad10e0
 hkBool hkSimulationIsland::updateDeactivation(const hkStepInfo& info) {
     m_timeSinceLastLowFreqCheck += info.m_deltaTime;
     m_timeSinceLastHighFreqCheck += info.m_deltaTime;
@@ -82,8 +81,7 @@ hkBool hkSimulationIsland::updateDeactivation(const hkStepInfo& info) {
         m_timeSinceLastHighFreqCheck -= m_info->m_highFreqInterval;
         bool deactivate = true;
         for (int i = 0; i < m_numEntities; ++i) {
-            hkWorldObject* e = m_entities[i];
-            if (!e->m_deactivator || !e->m_deactivator->shouldDeactivateHighFrequency(m_entities[i])) {
+            hkWorldObject** pe = &m_entities[i]; if ((m_entities[i])->m_deactivator == 0 || !(*pe)->m_deactivator->shouldDeactivateHighFrequency((m_entities[i]))) {
                 deactivate = false;
             }
         }

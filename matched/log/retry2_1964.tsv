@@ -1,0 +1,3 @@
+00af19f0	100.0	-	-	/O2 /Gy	improved from 12.6%: MATCH. twin of 00af1b60; constcheck and refcheck OK (about 3 variants)
+00b17a00	100.0	-	-	/O2 /Gy	improved from 12.0%: MATCH. callee 00b17860 defined as static noinline with its body; constcheck and refcheck OK (about 144 variants)
+00af1b60	100.0	-	-	/O2 /Gy	unchanged: already MATCH

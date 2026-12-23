@@ -1,5 +1,6 @@
-// STATUS: 51.6% register allocation: original keeps out in ebp and this/node share edi; ours spills out to [esp+0x10] (this ebp, map edi, node esi). Structure, EH, calls all right.
-struct ResId { unsigned __int64 v; };
+// STATUS: 89.2% only this/map pointer edi<->esi swap and frame 4 bytes too big (orig shares one 4-byte slot between the two find() temporaries; bool form of the compare gives the right registers but adds sete/test)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+struct ResId { unsigned __int64 v; bool operator==(const ResId& o) const { return v == o.v; } };
 extern ResId g_nullResId;              // 0x1277b08
 extern int g_serCtx;                   // 0x1277b2c
 
@@ -18,6 +19,9 @@ struct ParamHandle {
   int h;
   int count;
   ParamHandle(int x) : h(x), count(0) {}
+  ParamHandle(Rec* r) : h(r ? r->f4 : 0), count(0) {}
+  void Set(int x) { h = x; count = 0; }
+  void AddRef() { count++; }
   Target* Get(int key);                // 0x4cc330
 };
 
@@ -52,20 +56,24 @@ struct ParamSet {
   void SetParamValue(ResId id, int key, ValueOut* out);
 };
 
+__forceinline Node* Fst(const iterator& i) { return i._Ptr; }
+__forceinline bool Cmp(const iterator& a, const iterator& b, Node*& n) { n = a._Ptr; return a == b; }
+__forceinline bool Cmp2(iterator a, iterator b, Node*& n) { n = a._Ptr; return a == b; }
 // FUNCTION: 004cd660
 void ParamSet::SetParamValue(ResId id, int key, ValueOut* out)
 {
   if (enabled) {
-    if (key == -1 || id.v == g_nullResId.v) {
+    if (key == -1 || id == g_nullResId) {
       out->Store(0);
     } else {
-      Node* n = map.find(id)._Ptr;
-      if (n == map.head) {
+      ParamMap& m = map;
+      Node* n; Node* h;
+      { iterator t = m.find(id); h = map.head; n = t._Ptr; }
+      if (n == h) {
         ErrorLog log;
         Rec* r = IO_ConstructStreamAndCall(&id, &log, 4, g_serCtx);
-        int x = r ? r->f4 : 0;
-        ParamHandle& ph = map[id]; ph.h = x; ph.count = 0;
-        n = map.find(id)._Ptr;
+        int x = r ? r->f4 : 0; ParamHandle& ph = m[id]; ph.h = x; ph.count = 0;
+        n = m.find(id)._Ptr;
       }
       n->val.count++;
       out->Store(n->val.Get(key)->Value());

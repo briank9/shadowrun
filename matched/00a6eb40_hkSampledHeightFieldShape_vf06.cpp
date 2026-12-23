@@ -1,56 +1,57 @@
-// FUNCTION: 00a6eb40
-// STATUS: PARTIAL
-// FLAGS: /O2 /Ob2
-struct __declspec(align(16)) hkVec4 { float x, y, z, w; };
-extern "C" void __cdecl hk_00a5c650(const void* t, const hkVec4* halfExt, const hkVec4* center, float tol, void* out);
-struct hkSampledHeightFieldShape {
-    virtual void pad0();
-    virtual void pad1();
-    virtual void pad2();
-    virtual void pad3();
-    virtual void pad4();
-    virtual void pad5();
-    virtual void pad6();
-    virtual void pad7();
-    virtual void pad8();
-    virtual void pad9();
-    virtual float getHeightAt(int x, int z);
-    int m_xRes;
-    int m_zRes;
-    float m_yCenter;
-    int pad1c[2];
-    float m_yScale;
-    int pad28[10];
-    hkVec4 m_extents;
-    void __thiscall getAabb(const void* t, float tol, void* out);
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+typedef float hkReal;
+struct hkTransform;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline void setMul4(hkReal rs, const hkVector4& a) { hkReal r = rs; x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+
 };
-void __thiscall hkSampledHeightFieldShape::getAabb(const void* t, float tol, void* out) {
-    float minH = getHeightAt(0, 0);
-    float maxH = minH;
+struct hkAabb;
+struct hkAabbUtil { static void __cdecl calcAabb(const hkTransform& t, const hkVector4& halfExtents, const hkVector4& center, hkReal extraRadius, hkAabb& out); };
+template<class T> __forceinline T min2(T x, T y) { return x < y ? x : y; }
+template<class T> __forceinline T max2(T x, T y) { return x > y ? x : y; }
+struct hkHeightFieldShape {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void getAabb(const hkTransform& t, hkReal tol, hkAabb& out);
+    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
+    virtual hkReal getHeightAt(int x, int z) const;
+    char pad4[0xc];
+};
+struct hkSampledHeightFieldShape : hkHeightFieldShape {
+    virtual void getAabb(const hkTransform& t, hkReal tol, hkAabb& out);
+    int m_xRes;                       // +0x10
+    int m_zRes;                       // +0x14
+    hkReal m_heightCenter;            // +0x18
+    int pad1c;
+    hkVector4 m_intToFloatScale;      // +0x20
+    hkVector4 m_floatToIntScale;      // +0x30
+    hkVector4 m_floatToIntOffsetFloorCorrected; // +0x40
+    hkVector4 m_extents;              // +0x50
+};
+// FUNCTION: 00a6eb40
+void hkSampledHeightFieldShape::getAabb(const hkTransform& t, hkReal tol, hkAabb& out)
+{
+    hkReal minH = getHeightAt(0, 0);
+    hkReal maxH = minH;
     if (m_extents.y < 0.0f) {
         for (int i = 0; i < m_xRes; ++i) {
             for (int j = 0; j < m_zRes; ++j) {
-                float h = getHeightAt(i, j);
-                if (h <= minH) minH = h;
-                if (h >= maxH) maxH = h;
+                hkReal h = getHeightAt(i, j);
+                minH = min2(minH, h);
+                maxH = max2(maxH, h);
             }
         }
-        minH *= m_yScale;
-        maxH *= m_yScale;
-        float lo = (minH < maxH) ? minH : maxH;
-        float hi = (minH > maxH) ? minH : maxH;
-        m_yCenter = (lo + hi) * 0.5f;
-        m_extents.y = hi - lo;
+        minH *= m_intToFloatScale.y;
+        maxH *= m_intToFloatScale.y;
+        hkReal tmp = minH;
+        minH = min2(minH, maxH);
+        maxH = max2(tmp, maxH);
+        m_heightCenter = (minH + maxH) * 0.5f;
+        m_extents.y = maxH - minH;
     }
-    hkVec4 halfExt;
-    halfExt.x = m_extents.x * 0.5f;
-    halfExt.y = m_extents.y * 0.5f;
-    halfExt.z = m_extents.z * 0.5f;
-    halfExt.w = m_extents.w * 0.5f;
-    hkVec4 center;
-    center.x = halfExt.x;
-    center.y = m_yCenter;
-    center.z = halfExt.z;
-    center.w = halfExt.w;
-    hk_00a5c650(t, &halfExt, &center, tol, out);
+    hkVector4 center, halfExtents; center.setMul4(0.5f, m_extents);
+    halfExtents = center;
+    center.y = m_heightCenter;
+    hkAabbUtil::calcAabb(t, halfExtents, center, tol, out);
 }

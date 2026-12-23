@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (86.7%)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" int __cdecl AssertFail_4811e0(const char* msg); // 0x4811e0
 extern "C" const char g_assertMsg_f41b60[];
@@ -6,6 +6,7 @@ extern "C" const char g_assertMsg_f41b60[];
 struct Vec4_6ebea0 {
     float x, y, z, w;
     Vec4_6ebea0() : x(0.0f), y(0.0f), z(0.0f), w(0.0f) {}
+    Vec4_6ebea0(const Vec4_6ebea0& v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
     Vec4_6ebea0(float _x, float _y, float _z, float _w) : x(_x), y(_y), z(_z), w(_w) {}
 };
 

@@ -1,0 +1,2 @@
+00ea5320	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2	improved from no score: MATCH. three offset tables, multiples of 0.025; constcheck and refcheck OK (about 40 variants)
+009d4a30	100.0	-	-	/O2 /Gy /arch:SSE /Op	improved from 44.1%: MATCH. rebuilt from the matched stereo sibling 009d4ba0 with /Op; NOTE knob Tn() keeps the factor order; constcheck and refcheck OK (about 42 variants)

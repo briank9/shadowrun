@@ -1,16 +1,18 @@
-// STATUS: 8.9% 4x-unrolled float dot loop; x87/unroll schedule differs
-// FUNCTION: 00b58db0
+// STATUS: 97.6% only the first two products of the first unrolled copy are in the other order (orig x,y there; y,x in copies 2-4)
 // FLAGS: /O2 /Gy
-struct Elem {
-    float pad0[4];
-    float x, y, z, w;
-    float pad8[4];
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
 };
+struct Elem { hkVector4 a, b, c; };
+// FUNCTION: 00b58db0
+void __stdcall hk_00b58db0(Elem* arr, int count, const hkVector4& n)
+{
+    Elem* p = arr; int i = count - 1; while (i >= 0) {
 
-void hk_00b58db0(Elem* arr, int count, const float* n) {
-    for (int i = 0; i < count; ++i) {
-        float w = arr[i].w;
-        arr[i].pad0[3] = w;
-        arr[i].w = -(arr[i].x * n[0] + arr[i].y * n[1] + arr[i].z * n[2]) * w;
+        const hkVector4& m = n; hkReal w = p->b.w;
+        p->a.w = w; p->b.w = -p->b.dot3(m) * w;
+        i--; p++;
     }
 }

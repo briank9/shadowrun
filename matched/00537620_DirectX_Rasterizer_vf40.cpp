@@ -1,4 +1,4 @@
-// STATUS: 77.3% only register names differ (fail-block heap/s regs, vptr/slot regs, compare tail); if/else with real virtuals gives exact regs but P-block fallthrough layout (scratch/big_1649_r_* variants)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
@@ -10,15 +10,13 @@ struct WS {
     char* s;
     long* Rc() const { return (long*)(s - 4); }
     WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
-    ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); }
+    ~WS() {  if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); }
     __declspec(noinline) WS& operator=(const char* p);   // 0x467930
     __declspec(noinline) void ToLowerRaw();               // 0x468fd0
-    void MakeLower() { if (*(int*)(s - 4) > 1) *this = s; ToLowerRaw(); }
+    void MakeLower() { char* p = s; if (*(int*)(p - 4) > 1) *this = p; ToLowerRaw(); }
 };
 bool operator!=(const WS& a, const char* b);           // 0x447a60
 
-struct Rasterizer;
-typedef const char* (Rasterizer::*MPF)(int);
 struct Rasterizer {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b(); virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
@@ -31,19 +29,19 @@ struct Rasterizer {
     virtual const char* VertexProfile(int best);   // 0xf8
     virtual const char* PixelProfile(int best);    // 0xfc
     virtual bool SupportsProfile(const WS& name);  // 0x100
-    const char* Call(int off, int a) { MPF f = *(MPF*)(*(char**)this + off); return (this->*f)(a); }
 };
 
 // FUNCTION: 00537620
 bool Rasterizer::SupportsProfile(const WS& name)
 {
-    if (strnlen(name.s, 0x7fffffff) < 6) return false;
+    const char* text = name.s;
+    if (strnlen(text, 0x7fffffff) < 6) return false;
     WS s(name);
     s.MakeLower();
     const char* prof;
     switch (s.s[0]) {
-    case 'p': prof = Call(0xfc, 1); break;
-    case 'v': prof = Call(0xf8, 1); break;
+    case 'v': prof = VertexProfile(1); break;
+    case 'p': prof = PixelProfile(1); break;
     default: return false;
     }
     if (!(s != prof)) return true;
