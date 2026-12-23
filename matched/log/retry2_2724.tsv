@@ -1,0 +1,1 @@
+00ac7960	100	2400	1500	/O2 /Gy /GS- /EHs-c-	improved from 38.8%: MATCH; hkpMultiThreadedSimulation method that adds and removes cross-island agents after the collision step (name inferred), rewritten from the stock shape; no-code knobs in the NOTE line

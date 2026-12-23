@@ -1,229 +1,191 @@
-// STATUS: 38.8%
-// FUNCTION: 00ac7960
-// FLAGS: /O2 /Ob2 /GS- /EHs-c-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Finishes the collision step of the multithreaded simulation: renumbers the merged islands, adds and removes the agents for pairs that cross islands, advances the current time and fires the post collide callbacks.
+// NOTE: no-code knobs: J_() (x ? x : x) on the two predictive-agent flags, and shared timer variables passed by reference; the timer variable also counts the loop over the added pairs; one size is read as unsigned, which flips the operand order of the sum; for register and stack slot choice.
 #include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
-
-extern "C" {
-    __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-    __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
-    void __cdecl Sort_QuickWithCompare(void* base, int zero, int hi, void* cmp);
-    void __cdecl Sort_MergeRangeRecords(void* a, void* b);
-    int __cdecl Graph_MergeNodeLists(void* world, int a, int b);
-    void __cdecl hk_00ad1e90(int p);
-    void __cdecl FUN_00b18550(int a, void* b, void* c, int d);
-    int __cdecl hk_00b17720(int a, int b);
-    int __cdecl hk_00ad1d20(int a, int b, void* c);
-    void __cdecl hk_00ac75e0(void* p);
-    void __cdecl hk_00accbf0(void* world, void* stepInfo);
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsMonitorStream;       // 0x195b8f8
+extern unsigned long g_hkThreadMemoryTls;      // 0x195b754
+typedef float hkReal;
+struct TimerCommand {
+  const char* name; unsigned time; int pad;
+  __forceinline void setTime() { unsigned lo; _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); time = *(volatile unsigned*)&lo; }
+  __forceinline void setTime(unsigned& lo) { _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); time = *(volatile unsigned*)&lo; }
+};
+struct MonitorStream {
+  int pad0; char* cur; int pad8; char* end;
+  static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+};
+__forceinline void TimerBegin(const char* n) {
+  MonitorStream& s = MonitorStream::getInstance();
+  TimerCommand* h = (TimerCommand*)s.cur;
+  if (h < (TimerCommand*)s.end) { h->name = n; h->setTime(); s.cur = (char*)(h + 1); }
 }
-extern unsigned long DAT_0195b8f8;
-extern char* DAT_0195b8e4;
-extern char LAB_00ac7450;
-extern char DAT_00f2f250;
-extern char DAT_00fc9640;
-
-struct AC79_World {
-    char pad00[0x28];
-    void** m_islands;
-    int m_numIslands;
-    char pad30[0x38];
-    int* m_dispatch;
-    char pad6c[0x0c];
-    char* m_78;
-    int m_7c;
-    int m_80;
-    char pad84[0x04];
-    char m_88;
-    char pad89[0xcf];
-    int m_158;
-
-    void __thiscall Stub_NoOp_00aa4520();
-    void __thiscall Obj_ResetFieldAndFlush();
-};
-
-struct AC79_Lock {
-    char pad00[0x0c];
-    char m_cs[0x1c];
-    int m_ea;
-    int m_eb;
-    void __thiscall LockWithTrace();
-};
-
-struct AC79_MonEntry { const char* name; unsigned int tsc; unsigned int pad; };
-struct AC79_Mon { unsigned int pad0; AC79_MonEntry* cur; unsigned int pad8; AC79_MonEntry* end; };
-static __forceinline void monPush(const char* name) {
-    AC79_Mon* m = (AC79_Mon*)TlsGetValue(DAT_0195b8f8);
-    AC79_MonEntry* e = m->cur;
-    if (e < m->end) {
-        e->name = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        e->tsc = t;
-        m->cur = e + 1;
-    }
+__forceinline void TimerBegin(const char* n, unsigned& lo) {
+  MonitorStream& s = MonitorStream::getInstance();
+  TimerCommand* h = (TimerCommand*)s.cur;
+  if (h < (TimerCommand*)s.end) { h->name = n; h->setTime(lo); s.cur = (char*)(h + 1); }
 }
-static __forceinline void monPushPair(const char* name1, const char* name2) {
-    AC79_Mon* m = (AC79_Mon*)TlsGetValue(DAT_0195b8f8);
-    unsigned int* e = (unsigned int*)m->cur;
-    if ((AC79_MonEntry*)e < m->end) {
-        e[0] = (unsigned int)name1;
-        e[3] = (unsigned int)name2;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        e[1] = t;
-        m->cur = (AC79_MonEntry*)(e + 4);
-    }
+struct TimerListCommand : TimerCommand { const char* first; };
+__forceinline void TimerListBegin(const char* n, const char* first) {
+  MonitorStream& s = MonitorStream::getInstance();
+  TimerListCommand* h = (TimerListCommand*)s.cur;
+  if (h < (TimerListCommand*)s.end) { h->name = n; h->first = first; h->setTime(); s.cur = (char*)(h + 1); }
 }
-
-struct AC79_StepInfo {
-    float t0;
-    float t1;
-    float dt;
-    float invDt;
+__forceinline void TimerListBegin(const char* n, const char* first, unsigned& lo) {
+  MonitorStream& s = MonitorStream::getInstance();
+  TimerListCommand* h = (TimerListCommand*)s.cur;
+  if (h < (TimerListCommand*)s.end) { h->name = n; h->first = first; h->setTime(lo); s.cur = (char*)(h + 1); }
+}
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
+struct __declspec(align(16)) hkStepInfo {
+  hkReal m_startTime, m_endTime, m_deltaTime, m_invDeltaTime;
+  __forceinline hkStepInfo(hkReal startTime, hkReal endTime) {
+    m_startTime = startTime; m_endTime = endTime; m_deltaTime = endTime - startTime;
+    m_invDeltaTime = (m_deltaTime == 0.0f) ? 0.0f : 1.0f / m_deltaTime;
+  }
 };
-
-struct __declspec(align(16)) AC79_ColBuf {
-    char* ptr;
-    int pad4;
-    int pad8;
-    int padc;
-    char buf[12320];
-    float minToi;
-    char pad3034[0x2c];
-    int flag;
-    int pad3064[4];
+struct __declspec(align(16)) hkVector4 { hkReal x, y, z, w; };
+template <typename T> struct hkArray {
+  T* m_data; int m_size; int m_capacityAndFlags;
+  __forceinline int getSize() const { return m_size; }
+  __forceinline T& operator[](int i) const { return m_data[i]; }
+  __forceinline T* begin() const { return m_data; }
+  __forceinline void clear() { m_size = 0; }
 };
-
-struct AC79_Sim {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-
-    char pad04[0x04];
-    AC79_World* m_world;
-    char pad0c[0x08];
-    float m_time;
-    float m_dt;
-    char pad1c[0x58];
-    char m_flag74;
-    char pad75[0x03];
-    int* m_addPairs;
-    int m_numAdd;
-    char pad80[0x38];
-    int* m_remPairs;
-    int m_numRem;
-    char padc0[0x44];
-    int m_islandBase;
-    char pad108[0x278];
-    AC79_Lock m_lock;
-
-    void __thiscall hk_00ac7960();
-    void __thiscall ToiQueue_PushEvent_00b19fb0(void* buf, int agent);
+struct hkpSimulationIsland { char pad0[0x20]; unsigned short m_storageIndex; };
+struct hkpEntity { char pad0[0x90]; hkpSimulationIsland* m_simulationIsland; __forceinline hkpSimulationIsland* getSimulationIsland() const { return m_simulationIsland; } };
+struct hkpCollidable { char pad0[0x10]; signed char m_ownerOffset; char pad11[9]; unsigned short m_qualityType; __forceinline hkpEntity* getEntity() const { return (hkpEntity*)((char*)this + m_ownerOffset); } };
+struct hkpBroadPhaseHandle { unsigned m_id; char m_type; signed char m_ownerOffset; __forceinline hkpCollidable* getOwner() const { return (hkpCollidable*)((char*)this + m_ownerOffset); } };
+struct hkpBroadPhaseHandlePair { hkpBroadPhaseHandle* m_a; hkpBroadPhaseHandle* m_b; };
+struct hkpCollisionQualityInfo { char pad0[0x10]; bool m_createPredictiveAgents; char pad11[0x2b]; };
+struct hkpCollisionDispatcher { char pad0[0x1aa0]; signed char m_collisionQuality[9][9]; char pad1af1[0xf]; hkpCollisionQualityInfo m_qualityInfo[7]; };
+struct hkpProcessCollisionInput { hkpCollisionDispatcher* m_dispatcher; char pad4[0xc]; bool m_createPredictiveAgents; char pad11[0x1f]; hkpCollisionQualityInfo* m_collisionQualityInfo; };
+struct hkpProcessCdPoint { hkVector4 m_position, m_normal; int m_id; int pad[3]; };
+struct hkpProcessCollisionOutput {
+  hkpProcessCdPoint* m_firstFreeContactPoint; hkpSimulationIsland* m_constraintOwner; int pad8[2];
+  hkpProcessCdPoint m_contactPoints[256];
+  struct { hkVector4 m_position, m_normal; hkReal m_time; hkReal m_seperatingVelocity; int pad[10]; } m_toi;     // +0x3010
+  int m_potentialContacts;                                                                          // +0x3060
+  __forceinline hkpProcessCollisionOutput(hkpSimulationIsland* owner) { m_toi.m_time = 3.40282e+38f; m_constraintOwner = owner; }
+  __forceinline void reset() { m_firstFreeContactPoint = &m_contactPoints[0]; m_toi.m_time = 3.40282e+38f; m_potentialContacts = 0; }
 };
-
-void __thiscall AC79_Sim::hk_00ac7960() {
-    monPush("TtSimulate");
-    int count = m_world->m_numIslands - m_islandBase;
-    if (count > 1) {
-        Sort_QuickWithCompare(m_world->m_islands + m_islandBase, 0, count - 1, &LAB_00ac7450);
-    }
-    for (int i = m_islandBase; i < m_world->m_numIslands; ++i) {
-        char* isl = (char*)m_world->m_islands[i];
-        *(short*)(isl + 0x20) = (short)i;
-    }
-    m_world->Stub_NoOp_00aa4520();
-    if (m_numRem + m_numAdd != 0) {
-        monPushPair("LtInterIsland", "Stduplicates");
-        Sort_MergeRangeRecords(&m_addPairs, &m_remPairs);
-        monPush("StsortPairs");
-        hk_00ac75e0(&m_addPairs);
-        hk_00ac75e0(&m_remPairs);
-        monPush("StaddAgt");
-        AC79_ColBuf st;
-        st.minToi = 3.402823466e+38f;
-        int lastMerged = 0;
-        for (int i = 0; i < m_numAdd; ++i) {
-            int* pair = m_addPairs + i * 2;
-            int a = pair[0], b = pair[1];
-            int cA = *(signed char*)(a + 5) + a;
-            int cB = *(signed char*)(b + 5) + b;
-            int iA = *(int*)(*(signed char*)(cA + 0x10) + 0x90 + cA);
-            int iB = *(int*)(*(signed char*)(cB + 0x10) + 0x90 + cB);
-            if (iA != iB) {
-                iA = Graph_MergeNodeLists(m_world, iA, iB);
+struct hkpContactMgr { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+  virtual void processContact(const hkpCollidable& a, const hkpCollidable& b, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& output); };
+struct hkpAgentNnEntry { char pad0[0xc]; hkpContactMgr* m_contactMgr; signed char m_collisionQualityIndex; char pad11[3]; hkpCollidable* m_collidable[2]; };
+struct hkpWorldOperationQueue { char pad0[0x1c]; bool m_1c; };
+struct hkpWorld {
+  char pad0[0x28]; hkArray<hkpSimulationIsland*> m_activeSimulationIslands; char pad34[0x34]; hkpProcessCollisionInput* m_collisionInput;
+  char pad6c[0xc]; hkpWorldOperationQueue* m_pendingOperations; int m_pendingOperationsCount; int m_criticalOperationsLockCount; int m_criticalOperationsLockCountForPhantoms; bool m_blockExecutingPendingOperations;
+  char pad89[0x158 - 0x89]; int m_numPostCollideListeners;
+  __forceinline void unlockAndAttemptToExecutePendingOperations() {
+    if (--m_criticalOperationsLockCount == 0 && m_pendingOperationsCount && !m_blockExecutingPendingOperations) attemptToExecutePendingOperations();
+  }
+  void attemptToExecutePendingOperations();   // 0xaa4650
+  void checkDeterminism();                    // 0xaa4520, empty
+};
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct hkMemory { void* vt; int m_memoryState; int m_size; int pad0c[2]; int m_used14; int pad18[4]; int m_used28;
+  __forceinline int getAvailableMemory() { int used = m_used28 + m_used14; return (m_size <= used) ? 0 : (m_size - used); } };
+extern hkMemory* g_hkMemory;                  // 0x195b8e4
+struct hkBool { char m_bool; __forceinline hkBool& operator=(bool b) { m_bool = (char)b; return *this; } };
+struct CriticalSection { char pad0[0xc]; char m_section[0x1c]; int m_28, m_2c; void Enter(); __forceinline void Leave() { m_28 = -1; m_2c = -1; LeaveCriticalSection(m_section); } };   // Enter 0x60a190
+void islandLess(unsigned char* out, hkpSimulationIsland* const* a, hkpSimulationIsland* const* b);   // 0xac7450
+void quickSortRecursive(hkpSimulationIsland** p, int d, int h, void (*cmp)(unsigned char*, hkpSimulationIsland* const*, hkpSimulationIsland* const*));   // 0xac84d0
+__forceinline void quickSort(hkpSimulationIsland** p, int n) { if (n > 1) quickSortRecursive(p, 0, n - 1, islandLess); }
+void removeDuplicates(hkArray<hkpBroadPhaseHandlePair>& newPairs, hkArray<hkpBroadPhaseHandlePair>& delPairs);   // 0xbdc000
+void sortPairs(hkArray<hkpBroadPhaseHandlePair>& pairs);                                              // 0xac75e0
+hkpSimulationIsland* internalMergeTwoIslands(hkpWorld* world, hkpSimulationIsland* a, hkpSimulationIsland* b);   // 0xace3d0
+hkpAgentNnEntry* addAgent(hkpCollidable* a, hkpCollidable* b, const hkpProcessCollisionInput& input);  // 0xad1d20
+void processAgent(hkpAgentNnEntry* entry, const hkpProcessCollisionInput& input, hkpProcessCollisionOutput& output, hkpContactMgr* mgr);   // 0xb18550
+hkpAgentNnEntry* findAgent(hkpCollidable* a, hkpCollidable* b);                                       // 0xb17720
+void removeAgent(hkpAgentNnEntry* entry);                                                             // 0xad1e90
+void firePostCollideCallback(hkpWorld* world, const hkStepInfo& stepInfo);                            // 0xaccbf0
+struct hkpMultiThreadedSimulation {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v14();
+  int pad4; hkpWorld* m_world; int pad0c[2]; hkReal m_currentTime; hkReal m_physicsDeltaTime; char pad1c[0x58]; hkBool m_74; char pad75[3];
+  hkArray<hkpBroadPhaseHandlePair> m_addedCrossIslandPairs; char pad84[0x34]; hkArray<hkpBroadPhaseHandlePair> m_removedCrossIslandPairs; char padc4[0x40];
+  int m_numActiveIslandsProcessed; char pad108[0x278]; CriticalSection m_toiQueueCriticalSection;       // +0x380
+  void addToiEvent(const hkpProcessCollisionOutput& result, const hkpAgentNnEntry& entry);              // 0xb19fb0
+  void finishCollide();
+};
+// FUNCTION: 00ac7960
+void hkpMultiThreadedSimulation::finishCollide()
+{
+  int tm;
+  TimerBegin("TtSimulate", (unsigned&)tm);
+  quickSort(m_world->m_activeSimulationIslands.begin() + m_numActiveIslandsProcessed, m_world->m_activeSimulationIslands.getSize() - m_numActiveIslandsProcessed);
+  for (int i = m_numActiveIslandsProcessed; i < m_world->m_activeSimulationIslands.getSize(); i++) {
+    m_world->m_activeSimulationIslands[i]->m_storageIndex = (unsigned short)i;
+  }
+  m_world->checkDeterminism();
+  if (*(unsigned*)&m_removedCrossIslandPairs.m_size + m_addedCrossIslandPairs.getSize()) {
+    TimerListBegin("LtInterIsland", "Stduplicates", (unsigned&)tm);
+    removeDuplicates(m_addedCrossIslandPairs, m_removedCrossIslandPairs);
+    TimerBegin("StsortPairs", (unsigned&)tm);
+    sortPairs(m_addedCrossIslandPairs);
+    sortPairs(m_removedCrossIslandPairs);
+    TimerBegin("StaddAgt", (unsigned&)tm);
+    {
+      hkpProcessCollisionOutput output(0);
+      for (tm = 0; tm < m_addedCrossIslandPairs.getSize(); tm++) {
+        hkpBroadPhaseHandlePair& pair = m_addedCrossIslandPairs[tm];
+        hkpCollidable* collA = pair.m_a->getOwner();
+        hkpCollidable* collB = pair.m_b->getOwner();
+        hkpSimulationIsland* islA = collA->getEntity()->getSimulationIsland();
+        hkpSimulationIsland* islB = collB->getEntity()->getSimulationIsland();
+        if (islA != islB) islA = internalMergeTwoIslands(m_world, islA, islB);
+        output.m_constraintOwner = islA;
+        hkpProcessCollisionInput* input = m_world->m_collisionInput;
+        signed char quality = input->m_dispatcher->m_collisionQuality[collA->m_qualityType][collB->m_qualityType];
+        if (quality) {
+          input->m_createPredictiveAgents = J_(input->m_dispatcher->m_qualityInfo[quality].m_createPredictiveAgents);
+          hkpAgentNnEntry* entry = addAgent(collA, collB, *input);
+          if (entry) {
+            hkpProcessCollisionInput* in = m_world->m_collisionInput;
+            hkpCollidable* a = entry->m_collidable[0];
+            hkpCollidable* b = entry->m_collidable[1];
+            in->m_collisionQualityInfo = &in->m_dispatcher->m_qualityInfo[entry->m_collisionQualityIndex];
+            in->m_createPredictiveAgents = J_(in->m_collisionQualityInfo->m_createPredictiveAgents);
+            output.reset();
+            processAgent(entry, *in, output, entry->m_contactMgr);
+            if (g_hkMemory->getAvailableMemory() == 0) g_hkMemory->m_memoryState = 1;
+            if (g_hkMemory->m_memoryState != 1) {
+              if (output.m_firstFreeContactPoint != output.m_contactPoints) entry->m_contactMgr->processContact(*a, *b, *in, output);
+              if (output.m_toi.m_time != 3.40282e+38f) {
+                m_toiQueueCriticalSection.Enter();
+                addToiEvent(output, *entry);
+                m_toiQueueCriticalSection.Leave();
+              }
             }
-            lastMerged = iA;
-            int* inp = m_world->m_dispatch;
-            char mat = *(char*)(*(unsigned short*)(cB + 0x1a) + 0x1aa0 + *inp + (unsigned int)*(unsigned short*)(cA + 0x1a) * 9);
-            if (mat) {
-                *(char*)(inp + 4) = *(char*)(*inp + 0x1b10 + mat * 0x3c);
-                int ag = hk_00ad1d20(cA, cB, inp);
-                if (ag) {
-                    inp = m_world->m_dispatch;
-                    double toi = *(float*)(ag + 0x14);
-                    int u4 = *(int*)(ag + 0x18);
-                    int entry = *inp + 0x1b00 + *(signed char*)(ag + 0x10) * 0x3c;
-                    inp[0xc] = entry;
-                    *(char*)(inp + 4) = *(char*)(entry + 0x10);
-                    st.ptr = st.buf;
-                    st.minToi = 3.402823466e+38f;
-                    st.flag = 0;
-                    FUN_00b18550(ag, inp, &st.ptr, *(int*)(ag + 0xc));
-                    int used = *(int*)(DAT_0195b8e4 + 0x28) + *(int*)(DAT_0195b8e4 + 0x14);
-                    if (*(int*)(DAT_0195b8e4 + 8) <= used) {
-                        *(int*)(DAT_0195b8e4 + 4) = 1;
-                    }
-                    if (*(int*)(DAT_0195b8e4 + 4) != 1) {
-                        if (st.ptr != st.buf) {
-                            typedef void (__thiscall *Fn)(void*, float, int, int*, char**);
-                            void* v = *(void**)(ag + 0xc);
-                            (*(Fn)((*(void***)v)[5]))(v, toi, u4, inp, &st.ptr);
-                        }
-                        if (st.minToi != 3.402823466e+38) {
-                            m_lock.LockWithTrace();
-                            ToiQueue_PushEvent_00b19fb0(&st.ptr, ag);
-                            m_lock.m_ea = -1;
-                            m_lock.m_eb = -1;
-                            LeaveCriticalSection(m_lock.m_cs);
-                        }
-                    }
-                }
-            }
+          }
         }
-        m_numAdd = 0;
-        monPush("StremoveAgt");
-        for (int i = 0; i < m_numRem; ++i) {
-            int a = m_remPairs[i * 2];
-            int b = m_remPairs[i * 2 + 1];
-            int p = hk_00b17720(*(signed char*)(a + 5) + a, *(signed char*)(b + 5) + b);
-            if (p) hk_00ad1e90(p);
-        }
-        m_numRem = 0;
-        monPush(&DAT_00fc9640);
+      }
     }
-    m_flag74 = 0;
-    m_world->m_78[0x1c] = 0;
-    if (--m_world->m_80 == 0 && m_world->m_7c != 0 && m_world->m_88 == 0) {
-        m_world->Obj_ResetFieldAndFlush();
+    m_addedCrossIslandPairs.clear();
+    TimerBegin("StremoveAgt", (unsigned&)tm);
+    for (int i = 0; i < m_removedCrossIslandPairs.getSize(); i++) {
+      hkpBroadPhaseHandlePair& pair = m_removedCrossIslandPairs[i];
+      hkpCollidable* a = pair.m_a->getOwner();
+      hkpCollidable* b = pair.m_b->getOwner();
+      hkpAgentNnEntry* entry = findAgent(a, b);
+      if (entry) removeAgent(entry);
     }
-    m_time += m_dt;
-    if (m_world->m_158 != 0) {
-        monPush("TtPostCollideCB");
-        AC79_StepInfo info;
-        double t0 = m_time - m_dt;
-        double t1 = m_time;
-        info.t0 = t0;
-        info.t1 = t1;
-        info.dt = t1 - t0;
-        info.invDt = (info.dt == 0.0f) ? 0.0f : (1.0f / info.dt);
-        hk_00accbf0(m_world, &info);
-        monPush(&DAT_00f2f250);
-    }
-    m_world->Stub_NoOp_00aa4520();
-    monPush(&DAT_00f2f250);
-    vf14();
+    m_removedCrossIslandPairs.clear();
+    TimerBegin("lt", (unsigned&)tm);
+  }
+  m_74 = false;
+  m_world->m_pendingOperations->m_1c = false;
+  m_world->unlockAndAttemptToExecutePendingOperations();
+  m_currentTime += m_physicsDeltaTime;
+  if (m_world->m_numPostCollideListeners) {
+    TimerBegin("TtPostCollideCB", (unsigned&)tm);
+    hkStepInfo stepInfo(m_currentTime - m_physicsDeltaTime, m_currentTime);
+    firePostCollideCallback(m_world, stepInfo);
+    TimerBegin("Et", (unsigned&)tm);
+  }
+  m_world->checkDeterminism();
+  TimerBegin("Et", (unsigned&)tm);
+  v14();
 }

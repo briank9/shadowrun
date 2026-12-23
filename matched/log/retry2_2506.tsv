@@ -1,0 +1,1 @@
+00ac63d0	100	5000	3500	/O2 /Gy /GS- /EHs-c-	improved from 4.8%: MATCH; hkpSimulation::collide rewritten from the stock shape; stack slot order of the timer variables fixed with no-code knobs in the timer helpers (see NOTE)
