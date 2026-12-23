@@ -4,6 +4,16 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2547: retry2 2560,2573,2699,2756: 4 improved
+
+- In-place members (`third.SetCross(a, b)`, `third.Scale(k)`) instead of returned `Vec3` copies shrank the frame from 0x24 to 0x18 and cut the wrong instructions from 275 to 57 (006c9290).
+- Dot products as `a.Dot(b)` member calls instead of expressions over named floats fixed register roles across the whole function (008f1410).
+- `comiss k, f; jae` came from `if (fabs(v) <= k || sign(v) == sign(d))`, not from a nested if with a goto (00960f90).
+- A constant or global loaded once for several clamps means a by-value local or inline parameter. Reading the global directly loads it again after each member store.
+- Handle checks: `cmp ecx, ebx` without an extra `mov` came from comparing a 64-bit tag with a plain `unsigned` handle. Copying the handle before the volatile entry store fixed the length of 00960f90.
+- To pick the operand that starts an SSE2 sum, put one product in a `const double` local (`{ const double f = (double)b.y * t; y = f + a.y * s; }`). It works per component.
+- While the frame size is still wrong, mask `[esp+N]` when counting wrong instructions. Otherwise a good structural change looks worse than it is.
+
 ## PR 2546: retry2 2218,2230,2352,2649,2763 and two follow-ups: 1 match, 6 improved
 
 - Parentheses round only the first product, `(r00*v0) + r01*v1 + r02*v2`, in the x row can repair the y and z rows too (00a84690: 57.6 -> 81.6).

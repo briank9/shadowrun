@@ -26686,7 +26686,7 @@ matched/006c11d0_FUN_006c11d0.cpp	6ea26f42b7b4	006c11d0	FUN_006c11d0	100.0	64
 matched/006c1210_PixelStorm_Specification_vf00.cpp	3499de0428f9	006c1210	PixelStorm::Specification::vf00	100.0	33
 matched/006c1240_FUN_006c1240.cpp	77bc321bef47	006c1240	FUN_006c1240	28.7	109
 matched/006c12b0_Connect_ParamErrorBase_ctor_dtor.cpp	26689137abba	006c12b0	Connect::ParamErrorBase::ctor_dtor	100.0	698
-matched/006c1570_Connect_ParamErrorBase_ctor_dtor.cpp	7b6f84892e52	006c1570	Connect::ParamErrorBase::ctor_dtor	57.4	1004
+matched/006c1570_Connect_ParamErrorBase_ctor_dtor.cpp	129ee5e742d6	006c1570	Connect::ParamErrorBase::ctor_dtor	97.1	1004
 matched/006c1960_FUN_006c1960.cpp	cf23b469f8d0	006c1960	FUN_006c1960	100.0	67
 matched/006c19b0_FUN_006c19b0.cpp	ddc0ade93899	006c19b0	FUN_006c19b0	100.0	4
 matched/006c19c0_Stub_Noop_B.cpp	f45ef8660dfb	006c19c0	Stub_Noop_B	100.0	29
@@ -26846,7 +26846,7 @@ matched/006c9230_PixelStorm_ShapeRenderer_vf0E.cpp	2b651bb073ac	006c9230	PixelSt
 matched/006c9260_FUN_006c9260.cpp	7d3cd4d0fa3a	006c9260	FUN_006c9260	100.0	3
 matched/006c9270_FUN_006c9270.cpp	b5d3ad6dd50d	006c9270	FUN_006c9270	100.0	5
 matched/006c9280_FUN_006c9280.cpp	b0aedf616fea	006c9280	FUN_006c9280	100.0	5
-matched/006c9290_Basis_BuildOrthonormal.cpp	142f15e093c5	006c9290	Basis_BuildOrthonormal	31.8	1370
+matched/006c9290_Basis_BuildOrthonormal.cpp	d3f7651e22ac	006c9290	Basis_BuildOrthonormal	47.9	1370
 matched/006c97f0_PixelStorm_ShapeRenderer_ctor_dtor.cpp	9f85a3472dec	006c97f0	PixelStorm::ShapeRenderer::ctor_dtor	100.0	81
 matched/006c9850_PixelStorm_ShapeRenderer_vf15.cpp	bc25fc5bac17	006c9850	PixelStorm::ShapeRenderer::vf15	100.0	3
 matched/006c9860_PixelStorm_ShapeRenderer_vf17.cpp	a8ae9d55f4e9	006c9860	PixelStorm::ShapeRenderer::vf17	100.0	3
@@ -28157,7 +28157,7 @@ matched/00701480_sr_srLightManager_vf15.cpp	da9ed477ed1e	00701480	sr::srLightMan
 matched/00701640_sr_srLightManager_vf2D.cpp	3d3ebdcdbdd3	00701640	sr::srLightManager::vf2D	100.0	269
 matched/00701750_Anim_ComputeWeightArray.cpp	35a4dc24c555	00701750	Anim_ComputeWeightArray	100.0	811
 matched/00701a80_Snapshot_FillBuffer.cpp	e4bdb72e2747	00701a80	Snapshot_FillBuffer	100.0	1215
-matched/00701f40_Class_UpdateMatrixPipeline.cpp	d0669e0b6943	00701f40	Class_UpdateMatrixPipeline	40.2	9708
+matched/00701f40_Class_UpdateMatrixPipeline.cpp	43bd1b2c9464	00701f40	Class_UpdateMatrixPipeline	93.6	9708
 matched/00704530_FUN_00704530.cpp	20f45a34c2e8	00704530	FUN_00704530	100.0	117
 matched/007045b0_Lookup_FindMatchingByKey.cpp	8a8a1bb00481	007045b0	Lookup_FindMatchingByKey	100.0	353
 matched/00704720_sr_srLightManager_vf1B.cpp	1dff8c938b80	00704720	sr::srLightManager::vf1B	100.0	445
@@ -41332,7 +41332,7 @@ matched/008a79da_Catch_All_008a79da.cpp	06ff89cc1b36	008a79da	Catch_All@008a79da
 matched/008a7a70_Factory_CreateDialogue600.cpp	2af74a6fc3bc	008a7a70	Factory_CreateDialogue600	100.0	40
 matched/008a7aa0_sr_Dialogue_vf00.cpp	3ab5013f60ba	008a7aa0	sr::Dialogue::vf00	100.0	33
 matched/008a7ad0_Connect_ParamErrorBase_ctor_dtor.cpp	8638a9923c5a	008a7ad0	Connect::ParamErrorBase::ctor_dtor	100.0	427
-matched/008a7c80_FUN_008a7c80.cpp	a92e27374183	008a7c80	FUN_008a7c80	28.4	6464
+matched/008a7c80_FUN_008a7c80.cpp	2e11282bac79	008a7c80	FUN_008a7c80	100.0	6464
 matched/008a95c0_Vec52_InsertPtrReserve.cpp	b58c1260cd51	008a95c0	Vec52_InsertPtrReserve	100.0	98
 matched/008a9630_Vector_PushBack52.cpp	a6661a4108c1	008a9630	Vector_PushBack52	100.0	142
 matched/008a96c0_Cache_EnsureEntryCapacity.cpp	953d083cb602	008a96c0	Cache_EnsureEntryCapacity	100.0	343
@@ -43399,7 +43399,7 @@ matched/008f12e0_FUN_008f12e0.cpp	453e6d42bdf3	008f12e0	FUN_008f12e0	100.0	6
 matched/008f12f0_FUN_008f12f0.cpp	0f660124b1fe	008f12f0	FUN_008f12f0	100.0	5
 matched/008f1300_FUN_008f1300.cpp	d5a5fee8106d	008f1300	FUN_008f1300	100.0	72
 matched/008f1350_FUN_008f1350.cpp	3ac9bbd498ef	008f1350	FUN_008f1350	100.0	182
-matched/008f1410_Math_IntersectTwoPlanes.cpp	f7aa57c88c4f	008f1410	Math_IntersectTwoPlanes	83.4	985
+matched/008f1410_Math_IntersectTwoPlanes.cpp	52755ebbe28f	008f1410	Math_IntersectTwoPlanes	97.4	985
 matched/008f17f0_Vec3_SetDefaults.cpp	3f0777e0d208	008f17f0	Vec3_SetDefaults	100.0	187
 matched/008f18b0_Obj_CopyVec3ToPairFields.cpp	41727fd0b339	008f18b0	Obj_CopyVec3ToPairFields	100.0	125
 matched/008f1930_Adept_PlayerIdentifier_ctor_dtor.cpp	caf3cddb89b4	008f1930	Adept::PlayerIdentifier::ctor_dtor	100.0	1002
@@ -43969,8 +43969,8 @@ matched/0090e820_Ptr_ReleaseField4.cpp	a828072a065e	0090e820	Ptr_ReleaseField4	1
 matched/0090e850_sr_HUDBinding_vf02.cpp	aadc32a3f931	0090e850	sr::HUDBinding::vf02	100.0	1920
 matched/0090efd0_sr_HUDBinding_vf13.cpp	08176d7db8c0	0090efd0	sr::HUDBinding::vf13	100.0	611
 matched/0090f240_sr_HUDBinding_vf12.cpp	2b77dbffff07	0090f240	sr::HUDBinding::vf12	100.0	946
-matched/0090f600_Collision_TestSweep.cpp	e77cb388c5db	0090f600	Collision_TestSweep	53.1	5348
-matched/0090f600_Collision_TestSweep.cpp	e77cb388c5db	0090f600	Collision_TestSweep	53.1	5348
+matched/0090f600_Collision_TestSweep.cpp	afd4d1c3023c	0090f600	Collision_TestSweep	87.3	5348
+matched/0090f600_Collision_TestSweep.cpp	afd4d1c3023c	0090f600	Collision_TestSweep	87.3	5348
 matched/00910af0_Obj_QueryHandleFlags.cpp	4a264b8243cf	00910af0	Obj_QueryHandleFlags	100.0	352
 matched/00910c50_HUD_LayoutAndDrawElement.cpp	5fdbad35bc94	00910c50	HUD_LayoutAndDrawElement	100.0	919
 matched/00910ff0_sr_HUDBinding_ctor_dtor.cpp	e2b461e8233a	00910ff0	sr::HUDBinding::ctor_dtor	100.0	1636
@@ -45852,7 +45852,7 @@ matched/009606e0_sr__Biped__vf69.cpp	88fc210364a9	009606e0	sr::Biped::vf69	100.0
 matched/00960740_Item_ClassifyPickupType.cpp	ffb55da1e77c	00960740	Item_ClassifyPickupType	100.0	202
 matched/00960810_Obj_CopyPositionsAndNotify.cpp	35a362427e3b	00960810	Obj_CopyPositionsAndNotify	100.0	134
 matched/009608a0_Calc_AimCorrectionVector.cpp	5444aef527a5	009608a0	Calc_AimCorrectionVector	100.0	1773
-matched/00960f90_Angle_SmoothStepYaw.cpp	be3282484bf7	00960f90	Angle_SmoothStepYaw	35.5	1264
+matched/00960f90_Angle_SmoothStepYaw.cpp	cdde99b6076f	00960f90	Angle_SmoothStepYaw	85.0	1264
 matched/00961480_Obj_HandleStateSwitch.cpp	28cee7ee0a92	00961480	Obj_HandleStateSwitch	100.0	185
 matched/00961540_Obj_SetSubobjectRefs.cpp	433bd8079319	00961540	Obj_SetSubobjectRefs	100.0	91
 matched/009615a0_Class_PostOrderFormEvent.cpp	c2bced257976	009615a0	Class_PostOrderFormEvent	100.0	382
