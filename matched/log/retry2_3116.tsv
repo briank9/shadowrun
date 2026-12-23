@@ -1,0 +1,2 @@
+00b44e90	80.5	5400	110	/O2 /Gy	improved from 70.6%: file-local static function (array in ecx, caller pops 4 args), int parent with ?:, __restrict body pointer fix parent lookup, stack cleanup and load schedule. 2293/2287 bytes, 27 instructions differ, all x87 operand order and what follows from it. OVER BUDGET: about 110 grouped runs (limit 80). seconds is an estimate.
+00612c70	100.0	0	1	default	unchanged: already MATCH

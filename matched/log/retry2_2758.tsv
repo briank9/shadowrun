@@ -1,0 +1,1 @@
+0061d440	100.0	5400	260	/O2 /Gy /EHsc /arch:SSE2	improved from 61.2%: MATCH, constcheck and refcheck clean. Quaternion product written with per-row leaf forms found by hill climb, then pruned to 12 knobs. OVER BUDGET: about 260 grouped runs (limit 80). seconds is an estimate.
