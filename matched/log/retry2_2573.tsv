@@ -1,0 +1,1 @@
+006c1570	97.1	115	1232	/O2 /Gy /EHsc	improved from 57.4%: handle publish through an inline Cache::Publish, tag compared as unsigned __int64 with the plain unsigned handle, keep count clamped from capacity, n left uninitialized; left: 2 load positions (ebx import pointer, ebp reload); compiles are scripted variants
