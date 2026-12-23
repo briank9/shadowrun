@@ -1,4 +1,6 @@
-// STATUS: 50.2% Peer iteration and log register choices differ, one extra stack slot and one byte shorter
+// STATUS: 95.0% one extra stack slot (the peer list end pointer does not share the slot of the connectivity type), which also moves the slots of the later locals; the type compare sits two instructions later
+// DOES: [Network] Once a second checks this client's peer connectivity, outbound bandwidth and hosting reliability, and sends change requests to the server when a value moved.
+// NOTE: the volatile reads of the log pointers and of the connection type are no-code knobs for register choice.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -13,7 +15,7 @@ struct LogObj {
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);   // 0x6337a0
 
 #define LAZY_LOG(var, g, lvl, name) \
-    LogObj* var = g; \
+    LogObj* var = *(LogObj* volatile*)&g; \
     if (var == 0) { \
         GetCS()->Enter(); \
         var = g; \
@@ -41,10 +43,12 @@ struct Link {
     int state;
     char pad174[0x1754-0x174];
     unsigned ping;
+    unsigned Ping() const { return ping; }
 };
 struct Peer {
     char pad[0xdc];
     unsigned index;
+    unsigned Index() const { return index; }
     char padE0[0xb04-0xe0];
     Link* link;
 };
@@ -93,38 +97,6 @@ struct DyconetClient {
     char pad204[0xb14-0x204];
     bool ready, flag, pending;
     void UpdatePending();
-    __forceinline void UpdateConnection() {
-        unsigned bits = 0, count = 0, total = 0;
-        Peers* list = client->GetPeers();
-        Node* n = list->head;
-        Node* end = &list->end;
-        while (n != end) {
-            Peer* peer = n->peer;
-            Link* link = peer->link;
-            n = n->next;
-            if (link->state == 2) {
-                const unsigned bit = 1u << peer->index;
-                ++count;
-                bits |= bit;
-                total += link->ping;
-            }
-        }
-        unsigned average = 0;
-        if (count > 0) average = total / count;
-        int diff = average - latency.lo;
-        Time kind;
-        kind.hi = 0;
-        kind.lo = 2;
-        if (g_network->type <= 2) kind.lo = g_network->type;
-        if (bits != mask || (diff < 0 ? -diff : diff) > 20 || kind.lo != type.lo) {
-            LAZY_LOG(p, g_connectLog, 1, "network:status")
-            int threshold = p->cfg->level;
-            if (p->level >= threshold)
-                Log_FormatMessage(p, "Requesting connectivity change, new=(0x%x,%dms, %s), old=(0x%x, %dms, %s)",
-                                  bits, average, g_typeNames[kind.lo], mask, latency, g_typeNames[kind.lo]);
-            client->Send(MakeConnection(address, bits, average, &kind));
-        }
-    }
     void vf04(const Time& now);
 };
 
@@ -138,7 +110,37 @@ void DyconetClient::vf04(const Time& now)
     Time connectionTime = connectionTick;
     if (connectionTime.Invalid() || now.Since(connectionTime) > 1000) {
         connectionTick = now;
-        UpdateConnection();
+        unsigned bits = 0, count = 0, total = 0;
+        Peers* list = client->GetPeers();
+        Node* n = list->head;
+        Node* end = &list->end;
+        while (n != end) {
+            Peer* peer = n->peer;
+            Link* link = peer->link;
+            n = n->next;
+            if (link->state == 2) {
+                const unsigned bit = 1u << peer->Index();
+                ++count;
+                bits |= bit;
+                total += link->Ping();
+            }
+        }
+        unsigned average = 0;
+        if (count > 0) average = total / count;
+        int diff = average - latency.lo;
+        Time kind;
+        const NetConfig* nc = g_network;
+        kind.lo = 2;
+        kind.hi = 0;
+        if (nc->type < 3) kind.lo = *(const volatile unsigned*)&nc->type;
+        if (bits != mask || (diff < 0 ? -diff : diff) > 20 || kind.lo != type.lo) {
+            LAZY_LOG(p, g_connectLog, 1, "network:status")
+            int threshold = p->cfg->level;
+            if (p->level >= threshold)
+                Log_FormatMessage(p, "Requesting connectivity change, new=(0x%x,%dms, %s), old=(0x%x, %dms, %s)",
+                                  bits, average, g_typeNames[kind.lo], mask, latency, g_typeNames[kind.lo]);
+            client->Send(MakeConnection(address, bits, average, &kind));
+        }
     }
     Time rateTime = rateTick;
     if (rateTime.Invalid() || now.Since(rateTime) > 1000) {

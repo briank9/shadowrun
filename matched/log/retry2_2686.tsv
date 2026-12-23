@@ -1,0 +1,1 @@
+0065c770	95.0	2200	3300	default	improved from 50.2%: UpdateConnection written inline, Ping() and Index() getters, volatile reads of the log pointers and the connection type. One extra stack slot left. Seconds and compiles estimated

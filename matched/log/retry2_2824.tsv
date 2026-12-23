@@ -1,0 +1,1 @@
+004d7310	100.0	600	330	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 44.9%: MATCH. Volatile static log cache, muted declared without a start value, separate mask variable with v = mask | 0x100 after the loop. Four format strings corrected to 0x%. Seconds and compiles estimated
