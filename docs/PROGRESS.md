@@ -66,7 +66,7 @@ _As of 2026-12-23 15:41 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| Bryman360 | 169: retry2_1439, retry2_1478, retry2_1570, retry2_1634, retry2_1640, retry2_1676, retry2_1716, retry2_1717, retry2_1737, retry2_1779, retry2_1821, retry2_1859 ... | 769 |
+| Bryman360 | 178: retry2_1439, retry2_1478, retry2_1570, retry2_1634, retry2_1640, retry2_1676, retry2_1716, retry2_1717, retry2_1737, retry2_1779, retry2_1821, retry2_1859 ... | 769 |
 | Steve | 15: hard_001, hard_002, hard_003, hard_008, retry2_1145, retry2_2056, retry2_2093, retry2_2112, retry2_2169, retry2_2545, retry2_2774, retry2_2815 ... | 161 |
 | briank9 | 49: hard_082, hard_089, hard_101, hard_113, hard_129, hard_135, hard_140, hard_151, hard_153, hard_174, hard_177, hard_179 ... | 0 |
 
