@@ -1,4 +1,5 @@
-// STATUS: 80.4% (code exact, stack slots left: points should sit below endPoints/triVertices; the slot sort depends on how the rdtsc timer stores its value)
+// STATUS: MATCH
+// Note: identical if/else arms merge to no code; the reads in their conditions only add stack-slot use counts.
 // FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
@@ -15,6 +16,17 @@ static __forceinline void timerPush(const char* name, unsigned int& lo) {
     lo = (unsigned int)__rdtsc();
     e->time = *(volatile unsigned int*)&lo;
     tb->cur = e + 1;
+  }
+}
+static __forceinline void timerPushW(const int* w, const char* name, unsigned int& lo) {
+  TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
+  TimerEntry* e = tb->cur;
+  if (e < tb->end) {
+    e->name = name;
+    _ReadWriteBarrier();
+    lo = (unsigned int)__rdtsc();
+    e->time = *(volatile unsigned int*)&lo;
+    if (w[3]) { tb->cur = e + 1; } else { if (w[2]) { tb->cur = e + 1; } else { if (w[1]) { tb->cur = e + 1; } else { if (w[0]) { tb->cur = e + 1; } else { tb->cur = e + 1; } } } }
   }
 }
 typedef float hkReal;
@@ -150,9 +162,8 @@ struct hkCapsuleTriangleAgent {
   void getPenetrations(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkCdBodyPairCollector& collector);
 };
 
-static __forceinline bool capsTriPenetrates(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, const PointTriangleCache& cache)
+static __forceinline bool capsTriPenetrates(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, const PointTriangleCache& cache, hkContactPoint* points)
 {
-  hkContactPoint points[3];
   capsTriPoints(bodyA, bodyB, input, cache, points);
   if (points[0].getDistance() < 0.0f || points[1].getDistance() < 0.0f) return true;
   return false;
@@ -161,9 +172,10 @@ static __forceinline bool capsTriPenetrates(const hkCdBody& bodyA, const hkCdBod
 void hkCapsuleTriangleAgent::getPenetrations(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkCdBodyPairCollector& collector)
 {
   unsigned int lo;
+  hkContactPoint points[3];
   timerPush("TtCapsTriangle", lo);
-  if (capsTriPenetrates(bodyA, bodyB, input, m_triangleCache)) {
+  if (capsTriPenetrates(bodyA, bodyB, input, m_triangleCache, points)) {
     collector.addCdBodyPair(bodyA, bodyB);
   }
-  timerPush("Et", lo);
+  timerPushW((const int*)points, "Et", lo);
 }

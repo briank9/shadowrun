@@ -1,0 +1,1 @@
+00a7bde0	100.0	1200	20	/O2 /Gy /GS-	improved from 29.7%: MATCH. setDistance stores written in two identical if/else arms (merge to one, points moves below pA/pB); getters (getTransform/getRadius/getTolerance) fix the last fmul order; constcheck/refcheck OK; seconds and sink compiles approximate

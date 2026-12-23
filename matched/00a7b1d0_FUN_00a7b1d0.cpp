@@ -1,77 +1,129 @@
-// STATUS: 71.6% (score via tools/match/ltcg.py; LTCG register ABI eax=bodyA esi=points stack=bodyB, but input lands in edx not ecx; x87 product order v0*c0 vs v1*c1 first)
+// STATUS: MATCH (stock Havok transformPoints inlined in a file-local static helper: eax=bodyA ecx=input esi=points)
 // FLAGS: /O2 /Gy
-// Havok (x87): hkCapsuleCapsuleAgent getClosestPoints helper: transform both capsules' vertices, init 3 contact
-// distances to the tolerance, then hkCollideCapsuleUtilCapsCapsMultiplePoints (0xaf9fa0).
-struct hkQuadReal { float v[4]; };
-struct hkVector4 {
-  hkQuadReal q;
-  hkVector4() {}
-  hkVector4(const hkVector4& o) { q = o.q; }
-  void operator=(const hkVector4& o) { q = o.q; }
-  float& operator()(int i) { return q.v[i]; }
-  const float& operator()(int i) const { return q.v[i]; }
+typedef float hkReal;
+struct hkMatrix3;
+struct hkTransform;
+__declspec(align(16)) struct hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  inline hkReal& operator()(int i) { return (&x)[i]; }
+  inline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void _setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v);
+  __forceinline void _setMul3(const hkMatrix3& r, const hkVector4& v);
+  __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
+  __forceinline void _setMul4xyz1(const hkTransform& t, const hkVector4& v);
 };
-struct hkRotation { hkVector4 c[3]; float operator()(int r, int col) const { return c[col](r); } };
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline hkMatrix3() {}
+  __forceinline hkMatrix3(const hkMatrix3& other) { m_col0 = other.m_col0; m_col1 = other.m_col1; m_col2 = other.m_col2; }
+  inline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+};
+struct hkRotation : public hkMatrix3 { __forceinline hkRotation() {} };
 struct hkTransform {
   hkRotation m_rotation;
   hkVector4 m_translation;
+  __forceinline hkTransform() {}
+  __forceinline hkTransform(const hkTransform& t) {
+    const hkVector4 r0 = t.m_rotation.getColumn(0);
+    const hkVector4 r1 = t.m_rotation.getColumn(1);
+    const hkVector4 r2 = t.m_rotation.getColumn(2);
+    const hkVector4 r3 = t.m_rotation.getColumn(3);
+    m_rotation.getColumn(0) = r0;
+    m_rotation.getColumn(1) = r1;
+    m_rotation.getColumn(2) = r2;
+    m_translation = r3;
+  }
+  inline hkVector4& getColumn(int i) { return (&m_rotation.m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_rotation.m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
-struct hkCapsuleShape { char pad_0[0x10]; float m_radius; char pad_14[0xc]; hkVector4 m_vertices[2]; };
-struct hkCdBody { const hkCapsuleShape* m_shape; unsigned m_key; const hkTransform* m_motion; };
-struct hkCollisionInput { int pad_0; float m_tolerance; };
-struct hkContactPoint { hkVector4 m_position; hkVector4 m_separatingNormal; };
-
-int hkCollideCapsuleUtilCapsCapsMultiplePoints(const hkVector4* capsA, float radiusA, const hkVector4* capsB,
-                                               float radiusB, hkContactPoint* points);
-
-static __forceinline void setTransformedPos(hkVector4& out, const hkTransform& t, const hkVector4& b)
-{
-  const float v0 = b(0);
-  const float v1 = b(1);
-  const float v2 = b(2);
-  out(0) = (v2 * t.m_rotation(0, 2) + (v0 * t.m_rotation(0, 0) + v1 * t.m_rotation(0, 1))) + t.m_translation(0);
-  out(1) = (v2 * t.m_rotation(1, 2) + (v0 * t.m_rotation(1, 0) + v1 * t.m_rotation(1, 1))) + t.m_translation(1);
-  out(2) = (v2 * t.m_rotation(2, 2) + (v0 * t.m_rotation(2, 0) + v1 * t.m_rotation(2, 1))) + t.m_translation(2);
-  out(3) = 0.0f;
+__forceinline void hkVector4::_setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& t = *this;
+  t(0) = r(0,0)*v0 + r(1,0)*v1 + r(2,0)*v2;
+  t(1) = r(0,1)*v0 + r(1,1)*v1 + r(2,1)*v2;
+  t(2) = r(0,2)*v0 + r(1,2)*v1 + r(2,2)*v2;
+  t(3) = 0;
 }
-
-static __forceinline void transformPoints(const hkTransform& t, const hkVector4* vIn, int numVec, hkVector4* vOut)
+__forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& t = *this;
+  t(0) = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
+  t(1) = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
+  t(2) = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
+  t(3) = 0;
+}
+__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+  d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
+  d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+  d(3) = 0;
+}
+__forceinline void hkVector4::_setMul4xyz1(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+  d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
+  d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+  d(3) = t(3,0)*v0 + t(3,1)*v1 + t(3,2)*v2 + t(3,3);
+}
+__forceinline void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut)
 {
-  hkVector4 c0 = t.m_rotation.c[0];
-  hkVector4 c1 = t.m_rotation.c[1];
-  hkVector4 c2 = t.m_rotation.c[2];
-  hkVector4 tr = t.m_translation;
-  int i = numVec - 1;
-  do {
-    const hkVector4& b = vIn[i];
-    const float v0 = b(0);
-    const float v1 = b(1);
-    const float v2 = b(2);
-    hkVector4& out = vOut[i];
-    out(0) = (v2 * c2(0) + (v0 * c0(0) + v1 * c1(0))) + tr(0);
-    out(1) = (v2 * c2(1) + (v0 * c0(1) + v1 * c1(1))) + tr(1);
-    out(2) = (v2 * c2(2) + (v0 * c0(2) + v1 * c1(2))) + tr(2);
-    out(3) = 0.0f;
+  hkTransform unaliased = t;
+  int i = numVectors - 1;
+  do
+  {
+    vectorsOut[i]._setTransformedPos(unaliased, vectorsIn[i]);
   } while (--i >= 0);
 }
+struct hkVector4Util {
+  static void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
+  static void mul4xyz1Points(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
+  static void rotatePoints(const hkMatrix3& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
+  static void rotateInversePoints(const hkRotation& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
+};
+struct hkShape { char pad_0[0x10]; float m_radius; char pad_14[0xc]; hkReal getRadius() const { return m_radius; } };
+struct hkCapsuleShape : hkShape { hkVector4 m_vertices[2]; const hkVector4* getVertices() const { return m_vertices; } const hkVector4& getVertex(int i) const { return m_vertices[i]; } };
+struct hkTriangleShape : hkShape { hkVector4 m_vertices[3]; const hkVector4* getVertices() const { return m_vertices; } const hkVector4& getVertex(int i) const { return m_vertices[i]; } };
+struct hkCdBody { const hkShape* m_shape; int m_shapeKey; const hkTransform* m_motion; const hkShape* getShape() const { return m_shape; } const hkTransform& getTransform() const { return *m_motion; } };
+struct hkContactPoint {
+  hkVector4 m_position;
+  hkVector4 m_separatingNormal;
+  __forceinline hkReal getDistance() const { return m_separatingNormal(3); }
+  __forceinline void setDistance(hkReal d) { m_separatingNormal(3) = d; }
+};
+struct hkCollisionInput { int pad_0; float m_tolerance; hkReal getTolerance() const { return m_tolerance; } };
+void hkCollideCapsuleUtilCapsVsCaps(const hkVector4* capsA, hkReal radiusA, const hkVector4* capsB, hkReal radiusB, hkContactPoint* points);
 
 // FUNCTION: 00a7b1d0
-static __declspec(noinline) int getClosestPointsInl(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkContactPoint* points)
+static __declspec(noinline) void getClosestPointsInl(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkContactPoint* points)
 {
-  const hkCapsuleShape* capsA = bodyA.m_shape;
-  const hkCapsuleShape* capsB = bodyB.m_shape;
-  float tol = input.m_tolerance;
-  points[0].m_separatingNormal(3) = tol;
-  points[1].m_separatingNormal(3) = tol;
-  points[2].m_separatingNormal(3) = tol;
-  __declspec(align(16)) hkVector4 pA[2];
-  transformPoints(*bodyA.m_motion, capsA->m_vertices, 2, pA);
-  __declspec(align(16)) hkVector4 pB[2];
-  transformPoints(*bodyB.m_motion, capsB->m_vertices, 2, pB);
-  return hkCollideCapsuleUtilCapsCapsMultiplePoints(pA, capsA->m_radius, pB, capsB->m_radius, points);
+  hkReal tolerance = input.getTolerance();
+  points[0].setDistance(tolerance);
+  points[1].setDistance(tolerance);
+  points[2].setDistance(tolerance);
+  const hkCapsuleShape* capsA = static_cast<const hkCapsuleShape*>(bodyA.m_shape);
+  const hkCapsuleShape* capsB = static_cast<const hkCapsuleShape*>(bodyB.m_shape);
+
+  hkVector4 pA[2];
+  transformPoints(bodyA.getTransform(), capsA->getVertices(), 2, pA);
+  hkVector4 pB[2];
+  transformPoints(bodyB.getTransform(), capsB->getVertices(), 2, pB);
+
+  hkCollideCapsuleUtilCapsVsCaps(pA, capsA->getRadius(), pB, capsB->getRadius(), points);
 }
 
-int Caller(const hkCdBody& a, const hkCdBody& b, const hkCollisionInput& in, hkContactPoint* p)
+
+void Caller(const hkCdBody& a, const hkCdBody& b, const hkCollisionInput& in, hkContactPoint* p)
 {
-  return getClosestPointsInl(a, b, in, p) + getClosestPointsInl(b, a, in, p);
+  getClosestPointsInl(a, b, in, p);
+  getClosestPointsInl(b, a, in, p);
 }

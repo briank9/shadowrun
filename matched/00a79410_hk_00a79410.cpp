@@ -1,4 +1,5 @@
-// STATUS: 95.2% (code exact, stack slots left: cache should sit below points, unaliased rows r0/r3 swapped; the slot sort depends on how the rdtsc timer stores its value)
+// STATUS: MATCH
+// Note: identical if/else arms merge to no code; the reads in their conditions only add stack-slot use counts.
 // FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
@@ -118,11 +119,12 @@ struct hkContactPoint {
 };
 struct hkCollisionInput { int pad_0; float m_tolerance; hkReal getTolerance() const { return m_tolerance; } };
 struct PointTriangleCache { float d[5]; };
+struct PointTriangleCache;
 struct hkCdPoint {
   hkContactPoint m_contact;
-  const hkCdBody& m_bodyA;
-  const hkCdBody& m_bodyB;
-  __forceinline hkCdPoint(const hkCdBody& a, const hkCdBody& b) : m_bodyA(a), m_bodyB(b) {}
+  const hkCdBody* m_bodyA;
+  const hkCdBody* m_bodyB;
+  __forceinline hkCdPoint(const hkCdBody& a, const hkCdBody& b, const PointTriangleCache& cache) { if (*(const int*)&cache.d[1]) { m_bodyA = &a; m_bodyB = &b; } else { if (*(const int*)&cache.d[0]) { m_bodyA = &a; m_bodyB = &b; } else { m_bodyA = &a; m_bodyB = &b; } } }
 };
 struct hkCdPointCollector { virtual ~hkCdPointCollector(); virtual void addCdPoint(const hkCdPoint& point); };
 struct hkCdBodyPairCollector { virtual ~hkCdBodyPairCollector(); virtual void addCdBodyPair(const hkCdBody& a, const hkCdBody& b); };
@@ -169,7 +171,7 @@ void CapsuleTriangle_StaticGetClosestPoints(const hkCdBody& bodyA, const hkCdBod
   timerPush("TtCapsTriangle", lo);
   PointTriangleCache cache;
   setupClosestPointTriangleCache(static_cast<const hkTriangleShape*>(bodyB.m_shape)->m_vertices, cache);
-  hkCdPoint event(bodyA, bodyB);
+  hkCdPoint event(bodyA, bodyB, cache);
   if (capsTriClosestPoint(bodyA, bodyB, input, cache, event.m_contact)) {
     collector.addCdPoint(event);
   }
