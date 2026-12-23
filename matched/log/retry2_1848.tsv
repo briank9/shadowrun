@@ -1,0 +1,3 @@
+00b5e190	100.0	150	8	/O2 /Gy	improved from 61.1%: MATCH; stock setMul4 plus in-place setNeg4, w compared with int 0 (seconds and compiles estimated)
+00422290	100.0	120	6	default	improved from 45.6%: MATCH; 8-byte pair struct passed by value, p.a = p.b = 4 (seconds and compiles estimated)
+004e5130	100.0	120	6	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 38.6%: MATCH; inline length wrapper around wcsnlen (seconds and compiles estimated)

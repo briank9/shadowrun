@@ -1,4 +1,4 @@
-// STATUS: 61.1% (from twin 00b5e2f0)
+// STATUS: MATCH
 // Havok-style pos/rot interpolation setup (x87): dq = q1*q0^-1, axis*angle*t; `a = getAngle(); a *= t;` fixes the last mul4.
 // FLAGS: /O2 /Gy
 #include <math.h>
@@ -12,6 +12,8 @@ struct hkVector4 {
     void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     void mul4(float s) { x *= s; y *= s; z *= s; w *= s; }
+    void setMul4(float s, const hkVector4& v) { x = v.x * s; y = v.y * s; z = v.z * s; w = v.w * s; }
+    void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
     void setZero4() { x = y = z = w = 0.0f; }
 };
 
@@ -42,13 +44,7 @@ void Interp::set(const hkVector4& p0, const hkQuaternion& q0, const hkVector4& p
     m_rot = q0;
     hkQuaternion dq;
     dq.setMulInverse(q1, q0);
-    dq.normalize();
-    if (hkMath::fabs(dq.getReal()) > 0.9999999) {
-        m_drot.setZero4();
-        return;
-    }
-    dq.getAxis(m_drot);
-    float a = dq.getAngle();
-    a *= t;
-    m_drot.mul4(a);
+    m_drot.setMul4(2.0f * t, dq.m_vec);
+    if (dq.m_vec.w < 0)
+        m_drot.setNeg4(m_drot);
 }

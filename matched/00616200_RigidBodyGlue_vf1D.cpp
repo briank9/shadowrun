@@ -1,7 +1,9 @@
-// STATUS: PARTIAL
+// STATUS: MATCH
+// DOES: [Physics] Scales a vector by the frame time times 30 and passes it with a second vector to the rigid body, activating the body before and after.
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /arch:SSE2
 struct hkVec4 {
     float x, y, z, w;
+    __forceinline hkVec4& operator*=(float s) { x *= s; y *= s; z *= s; w *= s; return *this; }
 };
 
 struct Vec3 {
@@ -69,11 +71,7 @@ void RigidBodyGlue::vf1D(const Vec3* a, Vec3 b, int p1, int p2) {
             __declspec(align(16)) hkVec4 va;
             CopyVec3ToVec4(&va, a);
             CopyVec3ToVec4(&vb, &b);
-            float scale = (float)g_clock_0126deec->dt * 30.0f;
-            vb.x = vb.x * scale;
-            vb.y = scale * vb.y;
-            vb.z = vb.z * scale;
-            vb.w = vb.w * scale;
+            va *= (float)g_clock_0126deec->dt * 30.0f;
             ent->ActivateIfIdle();
             ent->m_body.Apply(&va, &vb);
             ent->ActivateIfIdle();

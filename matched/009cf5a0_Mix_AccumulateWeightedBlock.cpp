@@ -1,5 +1,6 @@
+// STATUS: MATCH
 // FUNCTION: 009cf5a0
-// FLAGS: /O2 /Gy /arch:SSE
+// FLAGS: /O2 /Gy
 // COMPILER: 1310
 
 #include <xmmintrin.h>
@@ -14,8 +15,8 @@ struct Mixer {
 };
 
 void Mixer::Mix_AccumulateWeightedBlock(float** ppIn, float** ppOut, float fGain, float fStep) {
-    float* pOut = *ppOut;
     float* pIn = *ppIn;
+    float* pOut = *ppOut;
     float* pEnd = pIn + m_uNumSamples;
 
     if (fStep == 0.0f) {
@@ -27,13 +28,13 @@ void Mixer::Mix_AccumulateWeightedBlock(float** ppIn, float** ppOut, float fGain
         do {
             __m128 v0 = _mm_load_ps(pIn);
             __m128 v1 = _mm_load_ps(pIn + 4);
+            pIn += 8;
             __m128 o0 = _mm_load_ps(pOut);
             __m128 o1 = _mm_load_ps(pOut + 4);
             o0 = _mm_add_ps(o0, _mm_mul_ps(v0, vGain));
             _mm_store_ps(pOut, o0);
             o1 = _mm_add_ps(o1, _mm_mul_ps(v1, vGain));
             _mm_store_ps(pOut + 4, o1);
-            pIn += 8;
             pOut += 8;
         } while (pIn < pEnd);
     } else {
@@ -50,13 +51,13 @@ void Mixer::Mix_AccumulateWeightedBlock(float** ppIn, float** ppOut, float fGain
         do {
             __m128 v0 = _mm_load_ps(pIn);
             __m128 v1 = _mm_load_ps(pIn + 4);
+            pIn += 8;
             __m128 o0 = _mm_load_ps(pOut);
             __m128 o1 = _mm_load_ps(pOut + 4);
             o0 = _mm_add_ps(o0, _mm_mul_ps(v0, vG0));
             _mm_store_ps(pOut, o0);
             o1 = _mm_add_ps(o1, _mm_mul_ps(v1, vG1));
             _mm_store_ps(pOut + 4, o1);
-            pIn += 8;
             pOut += 8;
             vG0 = _mm_add_ps(vG0, vStep);
             vG1 = _mm_add_ps(vG1, vStep);

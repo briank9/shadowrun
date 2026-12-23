@@ -1,4 +1,5 @@
-// STATUS: 89.3%
+// STATUS: MATCH
+// NOTE: no-code knobs: the second read of index in Selected() decides esi/edi; J_ on g_game the eax/ecx choice.
 struct Key { bool Same(Key* o); };
 struct X { int pad[4]; Key key; };
 struct Slot { int h; X* Get(); };
@@ -53,6 +54,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
 
 struct Owner { char pad_0[0x460]; unsigned h; };
 
+template<class T> __forceinline T J_(T x){return x?x:x;}
 struct Self {
   char pad_0[0x18];
   Owner* owner;          // +0x18
@@ -60,6 +62,7 @@ struct Self {
   int index;             // +0xe0
   char pad_e4[0x1d0 - 0xe4];
   Slot* slots;           // +0x1d0
+  int Selected() const { return index == -1 ? -1 : index; }
   void OnMessage(int msg);
 };
 
@@ -67,11 +70,9 @@ struct Self {
 void Self::OnMessage(int msg) {
   unsigned* ph = &owner->h;
   Obj* o = Resolve(&g_HandleTable[*ph & 0xffff], *ph);
-  if (o == 0) return;
+  if (o == 0 || Selected() == -1) return;
   Notifier* n = o->holder.Get();
-  if (index == -1) return;
-  Game* g = g_game;
-  Info* info = g->lookup.Find();
+  Info* info = J_(g_game)->lookup.Find();
   if (info == 0 || msg != 0x53) return;
   if (o->Level() >= info->level) {
     X* x = slots[index].Get();
@@ -82,4 +83,5 @@ void Self::OnMessage(int msg) {
     }
   }
   if (n) n->Notify(&info->b);
+
 }

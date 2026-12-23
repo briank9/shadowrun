@@ -1,4 +1,4 @@
-// STATUS: 58.4% (274/274B; ebx/edi reg swap + pointer-diff copy-loop induction + relocs, /O2 /Gy)
+// STATUS: MATCH
 // FUNCTION: 0x00a6b6e0
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -9,6 +9,7 @@ struct hkMemory {
     void deallocateChunk(void* p, int numBytes, int cls);
 };
 
+__forceinline hkMemory& inst() { return *(hkMemory*)TlsGetValue(g_tlsIndex); }
 struct hkBaseObject {
     virtual ~hkBaseObject() {}
 };
@@ -51,29 +52,19 @@ struct hkArray {
     int m_size;
     int m_capacityAndFlags;
 
+    static __forceinline void copy(T* d, const T* s, int n) { for (int i = 0; i < n; ++i) d[i] = s[i]; }
     hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
-    __forceinline hkArray& operator=(const hkArray& other) {
-        int cap = m_capacityAndFlags & 0x3fffffff;
-        if (cap < other.m_size) {
-            if ((m_capacityAndFlags & 0x80000000) == 0) {
-                hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsIndex);
-                mem->deallocateChunk(m_data, cap * sizeof(T), 0x15);
-            }
-            hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsIndex);
-            m_data = (T*)mem->allocateChunk(other.m_size * sizeof(T), 0x15);
-            m_capacityAndFlags = (m_capacityAndFlags & 0x40000000) | other.m_size;
+    __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+    __forceinline void releaseMemory() { if ((m_capacityAndFlags & 0x80000000) == 0) { int c = getCapacity(); hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsIndex); mem->deallocateChunk(m_data, c * sizeof(T), 0x15); } }
+    __forceinline hkArray& operator=(const hkArray& a) {
+        if (getCapacity() < a.m_size) {
+            releaseMemory();
+            m_data = static_cast<T*>(inst().allocateChunk(a.m_size * sizeof(T), 0x15));
+            m_capacityAndFlags = a.m_size | (m_capacityAndFlags & 0x40000000);
         }
-        int n = other.m_size;
-        m_size = n;
-        T* dst = m_data;
-        const T* src = other.m_data;
-        if (n > 0) {
-            do {
-                *dst++ = *src++;
-                --n;
-            } while (n != 0);
-        }
+        m_size = a.m_size;
+        copy(m_data, a.m_data, m_size);
         return *this;
     }
 };

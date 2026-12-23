@@ -1,0 +1,1 @@
+009a5bb0	100.0	50	1	/O2 /Gy (1310)	improved from 97.6%: MATCH; flat chain if (eRes == 1) eRes = Next(); with one shared exit, two inline list Init() calls (seconds and compiles estimated)

@@ -1,11 +1,12 @@
-// STATUS: 85.6%
+// STATUS: MATCH
+// DOES: [Data] Loads the post-game application state: resets the HUD, sets up post-game audio and stores the time it began.
 struct LogObj {
   char pad_0[9];
   char f9;
   char fa;
   char fb;
   char pad_c[0x60];
-  volatile int f6c;
+  int f6c; int Th() const { return f6c; }
 };
 
 struct LogSlot {
@@ -15,7 +16,7 @@ struct LogSlot {
   LogSlot(int level, const char* name);
   bool Enabled() const {
     LogObj* o = obj;
-    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= o->f6c;
+    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= o->Th();
   }
 };
 
@@ -51,7 +52,7 @@ extern Audio* g_audio;
 
 struct Tm { double d; };
 struct Clock { char pad[0x30]; double t; };
-__declspec(noinline) double Now(Clock* c) { return c->t; }
+inline double Now(Clock* c) { return c->t; }
 extern Clock* g_clock;
 
 struct AppState {
