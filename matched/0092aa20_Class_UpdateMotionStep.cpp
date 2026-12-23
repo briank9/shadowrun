@@ -1,12 +1,10 @@
-// STATUS: 16.3% structure close (insn ~57%); frame 0x200 vs 0x1f8, regalloc (ebx zero/priceColor), SSE2 scheduling, k-loop filled/total spills differ
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
+// STATUS: 75.8% wip: same length and stack slots; ebx/edi swapped from the title text to the row loop, ebx/edx in two balance decodes
+// DOES: [HUD] Draws the buy menu: title and money texts, item rows with prices and owned state, and the rating icons of the selected item.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();             // 00466680
 void __stdcall Ordinal_5020(int, int, int*);                        // 00bbb572
 extern void* g_heap;                                               // 011e86d8
-extern const float g_negOne;                                       // 00f0df24
 
 struct WS {
     const wchar_t* data;
@@ -24,8 +22,8 @@ struct WS {
     }
     __forceinline WS& operator=(const WS& s) {
         Release();
-        data = s.data;
-        Retain();
+        const wchar_t* p = s.data; data = p;
+        if (p) { long* c = (long*)p - 1; InterlockedIncrement(c); }
         return *this;
     }
     __forceinline ~WS() { Release(); }
@@ -42,17 +40,21 @@ template<class T> struct Vector {
     int allocator;
     T *first, *last, *end;
     unsigned Size() const { return !first ? 0 : unsigned(last - first); }
-    T& operator[](int n) { return first[n]; }
+    T& operator[](int n) { T& r = first[n]; return r; }
+    struct It { T* p; It() {} It(T* q) : p(q) {} It operator+(int n) const { It t = *this; t.p += n; return t; } };
     void Append(const T&);                                         // 005a7fd0
-    void Insert(T*, unsigned, const T&);                           // 00924c50
+    void Insert(It, unsigned, const T&);                           // 00924c50
     struct Cursor { T* p; Cursor() {} };
-    Cursor Erase(T*, T*);                                          // 009245f0
+    Cursor Erase(It, It);                                          // 009245f0
+    It Begin() { return It(first); }
+    It End() { return It(last); }
     __forceinline void Resize(unsigned count, T value) {
         if (Size() < count)
-            Insert(last, count - Size(), value);
+            Insert(End(), count - Size(), value);
         else if (count < Size())
-            Erase(first + count, last);
+            Erase(Begin() + count, End());
     }
+    __forceinline void Resize(unsigned count) { Resize(count, T()); }
 };
 struct Arguments : Vector<Value> {
     Arguments() { first = 0; last = 0; end = 0; }
@@ -61,8 +63,8 @@ struct Arguments : Vector<Value> {
             Value* limit = last;
             for (Value* v = first; v != limit; ++v) v->~Value();
             Mem_FreeOrRelease(first, g_heap);
-            first = 0; last = 0; end = 0;
         }
+        first = 0; last = 0; end = 0;
     }
 };
 WS Text_ExpandTimeTokens(const WS&, Arguments*, void*);            // 00588f90
@@ -71,14 +73,22 @@ struct Vec2 {
     float x, y;
     Vec2() {}
     Vec2(float a, float b) : x(a), y(b) {}
-    Vec2 operator+(const Vec2& v) const { return Vec2(x + v.x, y + v.y); }
-    Vec2 operator*(const Vec2& v) const { Vec2 tmp = *this; tmp.x *= v.x; tmp.y *= v.y; return tmp; }
+    float GX() const { return x; }
+    float GY() const { return y; }
+    template<class P> void Set(const Vec2& a, const P& c) { x = a.x + c.X(); y = a.y + c.Y(); }
     Vec2& operator+=(const Vec2& v) { x += v.x; y += v.y; return *this; }
     Vec2& operator=(const Vec2& v) { x = v.x; y = v.y; return *this; }
 };
+struct Pair {
+    float x, y;
+    void Scale(float sx, float sy) { x *= sx; y *= sy; }
+    float X() const { return x; }
+    float Y() const { return y; }
+};
 struct Rect {
     float x, y, right, bottom;
-    Rect() : x(0), y(0), right(0), bottom(0) {}
+    Rect() { x = y = right = bottom = 0; }
+    Rect(float a, float b, float c, float d) : x(a), y(b), right(c), bottom(d) {}
 };
 struct Color { float r,g,b,a; };
 struct Label {
@@ -112,17 +122,20 @@ struct Sprites {
         Sprites* owner;
         Sprite **node, **end;
         Iterator() : node(0), end(0) {}
+        bool Valid() const { return node != end; }
+        Sprite** Get() const { return node; }
+        void Next() { ++node; }
+        Iterator& operator++() { ++node; return *this; }
         void operator=(const Iterator& rhs) {
-            Sprites* source = rhs.owner;
-            owner = source;
-            if (source) {
+            owner = rhs.owner;
+            if (owner) {
                 node = rhs.node;
-                end = source->last;
+                end = owner->last;
             }
         }
-        __forceinline void Draw(const Vec2& pos, const Vec2& scale, Game*& game, int h, int v) {
+        __forceinline void Draw(const Vec2& pos, const Vec2& scale, Game*& game, const int& h, const int& v) {
             while (node != end) {
-                (*node)->Draw(pos, scale, game, h, v, g_negOne);
+                (*node)->Draw(pos, scale, game, h, v, -1.0f);
                 ++node;
             }
         }
@@ -130,7 +143,7 @@ struct Sprites {
     __declspec(noalias) Iterator Begin();                                              // 0091de90
     __forceinline void Draw(const Vec2& pos, const Vec2& scale, Game*& game) {
         Iterator i = Begin();
-        i.Draw(pos, scale, game, 1, 1);
+        while (i.node != i.end) { (*i.node)->Draw(pos, scale, game, 1, 1, -1.0f); ++i.node; }
     }
 };
 struct Key {
@@ -152,13 +165,15 @@ struct Player {
     bool protectedValue;
     int unused, a, b;
     unsigned mask;
+    static __forceinline unsigned Decode(unsigned m, const unsigned& v) { return (~m & v) | (~v & m); }
     __forceinline int Balance() const {
         if (protectedValue) {
             int out;
             Ordinal_5020(a, b, &out);
             return out;
         }
-        return (~mask & value) | (~value & mask);
+        unsigned m = mask, v = value;
+        return (~m & v) | (~v & m);
     }
     int Count(const Item&);                                      // 0077e050
 };
@@ -183,7 +198,7 @@ struct Ratings {
     char pad[0x354];
     int first, second, third, fourth;
 };
-struct Slot { Ratings* object; unsigned check; };
+struct Slot { union { struct { Ratings* object; unsigned check; }; unsigned __int64 whole; }; };
 extern Slot g_handles[];                                          // 011e8cf0
 struct TextStyle {
     Vec2 offset;
@@ -225,12 +240,13 @@ struct HUDBuy {
     Vec2 iconStep, row1, row2, row3, row4, row5;
     Sprites emptyIcons, filledIcons, inactive, active, purchased, selectedPurchased;
     Vec2 hitOffset, hitExtent;
-    void Class_UpdateMotionStep(float, float, Labels*, Player*, Inventory*, int);
+    void Class_UpdateMotionStep(Vec2, Labels*, Player*, Inventory*, int);
 };
 
 // FUNCTION: 0092aa20
-void HUDBuy::Class_UpdateMotionStep(float x, float y, Labels* labels, Player* player,
+void HUDBuy::Class_UpdateMotionStep(Vec2 at, Labels* labels, Player* player,
                                     Inventory* inventory, int) {
+    Pair ofs;
     int count = items.Size();
     if (selected < 0) selected = count - 1;
     if (selected >= count) selected = 0;
@@ -238,18 +254,20 @@ void HUDBuy::Class_UpdateMotionStep(float x, float y, Labels* labels, Player* pl
     scale = factor;
     Vec2 origin;
     game->Layout(offset, horizontal, vertical, origin, scale);
-    origin.x += x;
-    origin.y += y;
+    origin.x += at.GX();
+    origin.y = at.y + origin.GY();
     Sprites::Iterator cursor;
     cursor = background.Begin();
-    _ReadWriteBarrier();
-    while (cursor.node != cursor.end) {
-        (*cursor.node)->Draw(origin, scale, game, horizontal, vertical, g_negOne);
-        ++cursor.node;
+    {
+        Sprites::Iterator& c = cursor;
+        c.Draw(origin, scale, game, horizontal, vertical);
     }
     {
-        Vec2 pos = balance.offset * scale;
-        pos += origin;
+        Vec2 pos;
+        ofs = (const Pair&)balance.offset;
+        ofs.Scale(scale.x, scale.y);
+        pos.x = origin.x + ofs.X();
+        pos.y = origin.y + ofs.Y();
         {
             Arguments args;
             args.Append(Value());
@@ -264,28 +282,36 @@ void HUDBuy::Class_UpdateMotionStep(float x, float y, Labels* labels, Player* pl
             Arguments args;
             args.Append(Value());
             args[0].Set(items[selected].name);
-            pos = selection.offset * scale;
-            pos += origin;
+            ofs = (const Pair&)selection.offset;
+            ofs.Scale(scale.x, scale.y);
+            pos.x = origin.x + ofs.X();
+            pos.y = origin.y + ofs.Y();
             WS value = Text_ExpandTimeTokens(game->selection.Text(), &args, 0);
             const Color& c = game->GetColor(selection.color);
             game->DrawText(selection.font, pos, value, c, 2, 1);
         }
-        pos = item.offset * scale;
-        pos += origin;
+        ofs = (const Pair&)item.offset;
+        ofs.Scale(scale.x, scale.y);
+        pos.x = origin.x + ofs.X();
+        pos.y = origin.y + ofs.Y();
         {
             WS label = game->item.Text();
             const Color& c = game->GetColor(item.color);
             game->DrawText(item.font, pos, label, c, 0, 1);
         }
-        pos = title.offset * scale;
-        pos += origin;
+        ofs = (const Pair&)title.offset;
+        ofs.Scale(scale.x, scale.y);
+        pos.x = origin.x + ofs.X();
+        pos.y = origin.y + ofs.Y();
         {
             WS label = game->title.Text();
             const Color& c = game->GetColor(title.color);
             game->DrawText(title.font, pos, label, c, 0, 1);
         }
-        pos = previous.offset * scale;
-        pos += origin;
+        ofs = (const Pair&)previous.offset;
+        ofs.Scale(scale.x, scale.y);
+        pos.x = origin.x + ofs.X();
+        pos.y = origin.y + ofs.Y();
         if (prevActive) {
             WS label = game->previous.Text();
             const Color& c = game->GetColor(highlight);
@@ -295,8 +321,10 @@ void HUDBuy::Class_UpdateMotionStep(float x, float y, Labels* labels, Player* pl
             const Color& c = game->GetColor(previous.color);
             game->DrawText(previous.font, pos, label, c, 0, 1);
         }
-        pos = next.offset * scale;
-        pos += origin;
+        ofs = (const Pair&)next.offset;
+        ofs.Scale(scale.x, scale.y);
+        pos.x = origin.x + ofs.X();
+        pos.y = origin.y + ofs.Y();
         if (nextActive) {
             WS label = game->next.Text();
             const Color& c = game->GetColor(highlight);
@@ -308,14 +336,23 @@ void HUDBuy::Class_UpdateMotionStep(float x, float y, Labels* labels, Player* pl
         }
     }
 
-    Vec2 row = listStart * scale;
-    row += origin;
-    Rect rect;
-    bounds.Resize(8, rect);
+    Vec2 row;
+    ofs = (const Pair&)listStart;
+    ofs.Scale(scale.x, scale.y);
+    row.Set(origin, ofs);
+    bounds.Resize(8);
     for (int i = -1; i < 8; ++i) {
         if (i == -1) {
-            Vec2 left = row + headerName * scale;
-            Vec2 right = row + headerPrice * scale;
+            Vec2 left;
+            ofs = (const Pair&)headerName;
+            ofs.Scale(scale.x, scale.y);
+            left.x = row.GX() + ofs.X();
+            left.y = row.GY() + ofs.Y();
+            Vec2 right;
+            ofs = (const Pair&)headerPrice;
+            ofs.Scale(scale.x, scale.y);
+            right.x = row.GX() + ofs.X();
+            right.y = row.GY() + ofs.Y();
             {
                 WS label = labels->name.Text();
                 const Color& c = game->GetColor(headerColor);
@@ -328,14 +365,19 @@ void HUDBuy::Class_UpdateMotionStep(float x, float y, Labels* labels, Player* pl
             }
         } else {
             if (i == selected) {
+                bool has = false, blocked = false;
                 if (player->Has(items[i])) {
-                    // The selected owned row still queries the balance.
-                    player->Balance();
+                    has = true;
+                    if (player->Balance() < items[i].secondaryPrice || items[i].locked) blocked = true;
+                } else {
+                    if (player->Balance() < items[i].price || items[i].locked) blocked = true;
+                }
+                if (has)
                     selectedPurchased.Draw(row, scale, game);
-                } else if (player->Balance() >= items[i].price && !items[i].locked)
-                    active.Draw(row, scale, game);
-                else
+                else if (blocked)
                     inactive.Draw(row, scale, game);
+                else
+                    active.Draw(row, scale, game);
             } else if (i < int(items.Size()) && player->Has(items[i])) {
                 purchased.Draw(row, scale, game);
             }
@@ -350,21 +392,32 @@ void HUDBuy::Class_UpdateMotionStep(float x, float y, Labels* labels, Player* pl
                     } else if (!inventory->Contains(items[i].key)) {
                         unavailable = true;
                         priceColor = i == selected ? ownedHighlight : owned;
-                    } else if (player->Balance() < items[i].secondaryPrice || items[i].locked == 1) {
-                        priceColor = disabled;
-                    } else {
+                    } else if (player->Balance() >= items[i].secondaryPrice && items[i].locked != 1) {
                         priceColor = i == selected ? highlight : normal;
+                    } else {
+                        priceColor = disabled;
                     }
                 } else {
-                    if (player->Balance() >= items[i].price && !items[i].locked)
-                        priceColor = i == selected ? highlight : normal;
-                    else
-                        priceColor = disabled;
-                    color = priceColor;
+                    if (player->Balance() >= items[i].price && !items[i].locked) {
+                        if (i == selected)
+                            color = priceColor = highlight;
+                        else
+                            color = priceColor = normal;
+                    } else {
+                        color = priceColor = disabled;
+                    }
                 }
                 WS cost, name;
-                Vec2 left = row + nameOffset * scale;
-                Vec2 right = row + priceOffset * scale;
+                Vec2 left;
+                ofs = (const Pair&)nameOffset;
+                ofs.Scale(scale.x, scale.y);
+                left.x = row.GX() + ofs.X();
+                left.y = row.GY() + ofs.Y();
+                Vec2 right;
+                ofs = (const Pair&)priceOffset;
+                ofs.Scale(scale.x, scale.y);
+                right.x = row.GX() + ofs.X();
+                right.y = row.GY() + ofs.Y();
                 if (player->Has(items[i]) && items[i].secondaryPrice >= 0) {
                     name = items[i].name;
                     if (items[i].locked)
@@ -399,14 +452,14 @@ void HUDBuy::Class_UpdateMotionStep(float x, float y, Labels* labels, Player* pl
                     }
                 }
 
-                rect.x = hitOffset.x * scale.x + left.x;
-                rect.y = hitOffset.y * scale.y + left.y;
-                rect.right = hitExtent.x * scale.x + rect.x;
-                rect.bottom = hitExtent.y * scale.y + rect.y;
-                bounds[i] = rect;
+                float x = left.x + hitOffset.x * scale.x;
+                float y = left.y + hitOffset.y * scale.y;
+                bounds[i] = Rect(x, y, x + hitExtent.x * scale.x, y + hitExtent.y * scale.y);
             }
         }
-        row += step * scale;
+        ofs = (const Pair&)step;
+        ofs.Scale(scale.x, scale.y);
+        row.Set(row, ofs);
     }
 
     const Item& entryItem = items[selected];
@@ -414,32 +467,52 @@ void HUDBuy::Class_UpdateMotionStep(float x, float y, Labels* labels, Player* pl
     Ratings* object = entry->object;
     unsigned tag = entry->check;
     unsigned check = entryItem.handle;
-    Slot slot;
-    // The lookup stores both words locally and reads the tag back before using the object.
-    volatile Slot& copy = slot;
-    copy.object = object;
-    copy.check = tag;
-    unsigned __int64 stored = copy.check;
+    volatile Slot slot;
+    slot.object = object;
+    slot.check = tag;
+    unsigned __int64 stored = slot.check;
     unsigned __int64 expected = check;
-    if (stored != expected || !slot.object) return;
-    Vec2 detail = detailOffset * scale;
-    detail += origin;
+    if (stored != expected || !((Slot&)slot).object) return;
+    Vec2 detail;
+    ofs = (const Pair&)detailOffset;
+    ofs.Scale(scale.x, scale.y);
+    detail.x = origin.x + ofs.X();
+    detail.y = origin.y + ofs.Y();
     cursor = details.Begin();
     cursor.Draw(detail, scale, game, 1, 1);
-    Vec2 icon = iconOffset * scale;
-    icon += detail;
-    Sprite* sprite = game->Find(15)->Lookup(items[selected].id);
-    if (sprite) sprite->Draw(icon, scale, game, 0, 0, g_negOne);
-    Vec2 first = firstText * scale;
-    first += detail;
-    Vec2 second = secondText * scale;
-    second += detail;
-    Vec2 third = thirdText * scale;
-    third += detail;
-    Vec2 fourth = fourthText * scale;
-    fourth += detail;
-    Vec2 fifth = fifthText * scale;
-    fifth += detail;
+    Vec2 icon;
+    ofs = (const Pair&)iconOffset;
+    ofs.Scale(scale.x, scale.y);
+    icon.x = detail.x + ofs.X();
+    icon.y = detail.y + ofs.Y();
+    SpriteMap* icons = game->Find(15);
+    Sprite* sprite = icons->Lookup(items[selected].id);
+    if (sprite) sprite->Draw(icon, scale, game, 0, 0, -1.0f);
+    Vec2 first;
+    ofs = (const Pair&)firstText;
+    ofs.Scale(scale.x, scale.y);
+    first.x = detail.x + ofs.X();
+    first.y = detail.y + ofs.Y();
+    Vec2 second;
+    ofs = (const Pair&)secondText;
+    ofs.Scale(scale.x, scale.y);
+    second.x = detail.x + ofs.X();
+    second.y = detail.y + ofs.Y();
+    Vec2 third;
+    ofs = (const Pair&)thirdText;
+    ofs.Scale(scale.x, scale.y);
+    third.x = detail.x + ofs.X();
+    third.y = detail.y + ofs.Y();
+    Vec2 fourth;
+    ofs = (const Pair&)fourthText;
+    ofs.Scale(scale.x, scale.y);
+    fourth.x = detail.x + ofs.X();
+    fourth.y = detail.y + ofs.Y();
+    Vec2 fifth;
+    ofs = (const Pair&)fifthText;
+    ofs.Scale(scale.x, scale.y);
+    fifth.x = detail.x + ofs.X();
+    fifth.y = detail.y + ofs.Y();
     {
         WS label = labels->first.Text();
         const Color& c = game->GetColor(detailColor);
@@ -471,34 +544,44 @@ void HUDBuy::Class_UpdateMotionStep(float x, float y, Labels* labels, Player* pl
         Vec2 pos;
         switch (k) {
         case 0:
-            pos = row1 * scale;
-            pos += detail;
-            filled = slot.object->first;
+            ofs = (const Pair&)row1;
+            ofs.Scale(scale.x, scale.y);
+            pos.x = detail.x + ofs.X();
+            pos.y = detail.y + ofs.Y();
+            filled = ((Slot&)slot).object->first;
             total = columns;
             break;
         case 1:
-            pos = row2 * scale;
-            pos += detail;
-            filled = slot.object->second;
+            ofs = (const Pair&)row2;
+            ofs.Scale(scale.x, scale.y);
+            pos.x = detail.x + ofs.X();
+            pos.y = detail.y + ofs.Y();
+            filled = ((Slot&)slot).object->second;
             total = columns;
             break;
         case 2:
-            pos = row3 * scale;
-            pos += detail;
-            filled = slot.object->third;
+            ofs = (const Pair&)row3;
+            ofs.Scale(scale.x, scale.y);
+            pos.x = detail.x + ofs.X();
+            pos.y = detail.y + ofs.Y();
+            filled = ((Slot&)slot).object->third;
             total = columns;
             break;
         case 3:
-            pos = row4 * scale;
-            pos += detail;
-            filled = slot.object->fourth;
+            ofs = (const Pair&)row4;
+            ofs.Scale(scale.x, scale.y);
+            pos.x = detail.x + ofs.X();
+            pos.y = detail.y + ofs.Y();
+            filled = ((Slot&)slot).object->fourth;
             total = columns;
             break;
         case 4:
-            pos = row5 * scale;
-            pos += detail;
+            ofs = (const Pair&)row5;
+            ofs.Scale(scale.x, scale.y);
+            pos.x = detail.x + ofs.X();
+            pos.y = detail.y + ofs.Y();
             if (items[selected].capacity == -1) {
-                total = filled = 0;
+                filled = total = 0;
             } else {
                 total = columns;
                 if (player->Has(items[selected])) {
@@ -522,7 +605,10 @@ void HUDBuy::Class_UpdateMotionStep(float x, float y, Labels* labels, Player* pl
                 cursor = filledIcons.Begin();
                 cursor.Draw(pos, scale, game, 1, 1);
             }
-            pos += iconStep * scale;
+            ofs = (const Pair&)iconStep;
+            ofs.Scale(scale.x, scale.y);
+            pos.x = pos.x + ofs.X();
+            pos.y = pos.y + ofs.Y();
         }
     }
 }
