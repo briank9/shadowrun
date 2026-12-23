@@ -1,0 +1,3 @@
+00c1ee80	100.0	604	26	/O2 /Gy	improved from 98.5%: MATCH, hill-climb (crossover, best per diff-location set) then minimised: 7 unused const float& refs before angB + angA.y/angB.z self-assigns
+006320c0	100.0	180	5	default	improved from 84.5%: MATCH, Tn() around the volatile g_netCfg->user index read fixes the scratch rotation; int lv = l->cfg->level before the compare
+0065b7b0	100.0	193	8	default	improved from 97.7%: MATCH, __declspec(noalias) on FindMatchingPeer (receives &it) lets the Tag esp-save share the dead it slot

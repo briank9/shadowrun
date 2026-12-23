@@ -1,45 +1,47 @@
-// STATUS: 99.0% (Havok getNonDiag shape: this=j1 member, setMul4/mul4/add4 real FPU bodies, masses as by-value hkSimdReal struct into a finish helper); left: ang0.x fmul operand order + one fadd z order
+// STATUS: MATCH
+// The unused const float& refs and the angA.y / angB.z self-assigns are no-code x87 operand order knobs.
 // FLAGS: /O2 /Gy
-typedef float hkReal;
-struct hkSimdReal { hkReal r; hkSimdReal(hkReal f) : r(f) {} hkSimdReal(const hkSimdReal& o) : r(o.r) {} operator hkReal() const { return r; } };
-typedef hkSimdReal hkSimdRealParameter;
+struct hkSimdReal {
+  float r;
+  hkSimdReal(float f) : r(f) {}
+  hkSimdReal(const hkSimdReal& o) : r(o.r) {}
+  operator float() const { return r; }
+};
 struct __declspec(align(16)) hkVector4 {
-  hkReal x, y, z, w;
-  inline hkReal& operator()(int i) { return (&x)[i]; }
-  inline const hkReal& operator()(int i) const { return (&x)[i]; }
-  inline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-  inline void setMul4(hkSimdRealParameter rs, const hkVector4& a) { hkReal r = hkReal(rs); x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
-  inline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
-  inline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
-  inline hkSimdReal horizontalAdd3() const { return hkSimdReal(x + y + z); }
+  float x, y, z, w;
+  void setMul3(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; }
+  void setMul3(hkSimdReal s, const hkVector4& b) { x = b.x * s.r; y = b.y * s.r; z = b.z * s.r; }
+  void mul3(const hkVector4& a) { x = a.x * x; y = a.y * y; z = a.z * z; }
+  void setAdd3(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; }
+  hkSimdReal horizontalAdd3() const { return x + y + z; }
 };
-struct hkpVelocityAccumulator { char pad[0x30]; hkVector4 m_invMasses; };
-struct hk1Lin2AngJacobian {
-  hkVector4 m_linear0; hkVector4 m_angular[2];
-  __forceinline hkSimdReal getNonDiag(const hkpVelocityAccumulator& mA, const hkpVelocityAccumulator& mB, const hk1Lin2AngJacobian& jacB) const;
-};
+struct Body { char pad[0x30]; hkVector4 invInertia; };   // invMass = invInertia.w
+struct Jac { hkVector4 lin; hkVector4 angA; hkVector4 angB; };
 
-static __forceinline hkSimdReal finish(const hkVector4& lin, hkVector4& ang0, hkVector4& ang1, const hkpVelocityAccumulator& mA, const hkpVelocityAccumulator& mB, hkSimdReal massB, hkSimdReal massA)
-{
-  hkVector4 linA; linA.setMul4(massA, lin);
-  hkVector4 linB; linB.setMul4(massB, lin);
-  ang0.mul4(mA.m_invMasses);
-  ang1.mul4(mB.m_invMasses);
-  linA.add4(linB);
-  ang0.add4(ang1);
-  ang0.add4(linA);
-  return ang0.horizontalAdd3();
-}
-
-__forceinline hkSimdReal hk1Lin2AngJacobian::getNonDiag(const hkpVelocityAccumulator& mA, const hkpVelocityAccumulator& mB, const hk1Lin2AngJacobian& jacB) const
-{
-  hkVector4 lin; lin.setMul4(m_linear0, jacB.m_linear0);
-  hkVector4 ang0; ang0.setMul4(m_angular[0], jacB.m_angular[0]);
-  hkVector4 ang1; ang1.setMul4(m_angular[1], jacB.m_angular[1]);
-  return finish(lin, ang0, ang1, mA, mB, mB.m_invMasses(3), mA.m_invMasses(3));
+static __forceinline hkSimdReal Tail(hkVector4& lin, hkVector4& angA, hkVector4& angB, const Body* bA, const Body* bB, hkSimdReal mB, hkSimdReal mA) {
+  hkVector4 tA; tA.setMul3(mA, lin);
+  hkVector4 tB; tB.setMul3(mB, lin);
+  angA.mul3(bA->invInertia);
+  angB.mul3(bB->invInertia);
+  tA.setAdd3(tB, tA);
+  angA.setAdd3(angB, angA);
+  angA.setAdd3(tA, angA);
+  return angA.horizontalAdd3();
 }
 
 // FUNCTION: 00c1ee80
-float Math_WeightedDot12(const hkpVelocityAccumulator* mA, const hkpVelocityAccumulator* mB, const hk1Lin2AngJacobian* j1, const hk1Lin2AngJacobian* j2) {
-  return j1->getNonDiag(*mA, *mB, *j2);
+float Math_WeightedDot12(const Body* bA, const Body* bB, const Jac* j1, const Jac* j2) {
+  hkVector4 lin; lin.setMul3(j1->lin, j2->lin);
+  hkVector4 angA; angA.setMul3(j1->angA, j2->angA);
+  const float& u0 = j1->lin.x;
+  const float& u1 = j1->lin.x;
+  const float& u2 = j1->lin.x;
+  const float& u3 = j1->lin.x;
+  const float& u4 = j1->lin.x;
+  const float& u5 = j1->lin.x;
+  const float& u6 = j1->lin.x;
+  hkVector4 angB; angB.setMul3(j1->angB, j2->angB);
+  angA.y = angA.y;
+  angB.z = angB.z;
+  return Tail(lin, angA, angB, bA, bB, bB->invInertia.w, bA->invInertia.w);
 }

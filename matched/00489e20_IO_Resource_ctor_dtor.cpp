@@ -1,119 +1,110 @@
-// STATUS: 37.0% structure right; loop keeps i in ebx (orig: lock cs in ebx, i spilled, 0 in edi), id/state-0 store order, entry->flags load narrowed to movzx (orig dword load + and 0xffff, extra entry reload)
-struct _CRITICAL_SECTION { int d[6]; };
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);
-
-struct ScopedLock {
-    _CRITICAL_SECTION* cs;
-    ScopedLock(_CRITICAL_SECTION* c) { cs = c; EnterCriticalSection(c); }
-    ~ScopedLock() { LeaveCriticalSection(cs); }
-};
-
-struct ResId { unsigned lo, hi; };
-ResId Res_HashPath(const char* path);   // 0x4b5c30
-extern ResId g_nullResId;               // 0x1277b08
-
-struct ResEntry {
-    char pad_0[0x18];
-    int size;
-    int f1c;
-    char pad_20[0x10];
-    int flags;
-    short pad_34x;
-    char name[1];
-};
-
-struct ResMgr {
-    char pad_0[0x144];
-    _CRITICAL_SECTION cs;
-    ResEntry* Find(ResId id, int flag);   // 0x485d10
-};
-
-struct ResMgrList {
-    int pad_0;
-    _CRITICAL_SECTION cs;
-    char pad_1c[0xc];
-    int count;
-    int pad_2c;
-    ResMgr** items;
-    _CRITICAL_SECTION* Lock() { return &cs; }
-    ResMgr* Get(const int& i) const { return items[i]; }
-};
-extern ResMgrList* g_resMgrs;   // 0x126de9c
+// STATUS: MATCH
+// IO::Resource ctor: look the hashed path up in every resource manager, last one first.
+// Count() accessor in the loop start gives `add eax,-1; cmp; jl`; Key's user copy ctor orders the state-0 store;
+// the two Tn joins are no-code register-rotation knobs.
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 
 namespace IO {
 struct Stream {
-    int f4;
-    int f8;
-    struct Info {
-        int size;
-        int f10;
-        int f14;
-        int f18;
-        void SetSize(int n) { size = f10 = n; }
-        void SetF18(int v) { f18 = v; }
-    } info;
-    int f1c;
-    Stream(int a, int b, int c);   // 0x48f5c0
     virtual ~Stream();
-};
-struct Resource : Stream {
-    ResId id;
-    const char* name;
-    ResEntry* entry;
-    unsigned flags;
-    ResMgr* mgr;
-    Resource(const char* path, int mode, int arg);
-    void SetFlags(unsigned short f) { flags = f; }
-    void Bind(ResMgr* m) {
-        info.SetSize(entry->size);
-        info.SetF18(entry->f1c);
-        flags = (unsigned)entry->flags % 0x10000u;
-        name = entry->name;
-        mgr = m;
-    }
-    __forceinline bool Search(const char* path, ResMgr*& found);
-    void Open(int arg);           // 0x4899c0
-    virtual ~Resource();
+    int f4;
+    char f8;
+    char pad_9[3];
+    int f0c;
+    int f10;
+    int f14;
+    int f18;
+    int f1c;
+    Stream(unsigned int a, int b, int c);   // 0x48f5c0
 };
 
-bool Resource::Search(const char* path, ResMgr*& found)
+struct Record {
+    char pad_0[0x18];
+    int x18;
+    int x1c;
+    char pad_20[0x10];
+    int x30;
+    char pad_34[2];
+    char name[2];
+};
+
+struct Key { unsigned lo, hi; Key() {} Key(const Key& o) : lo(o.lo), hi(o.hi) {} };
+struct Manager {
+    Record* Find(unsigned a, unsigned b, int z);   // 0x485d10
+    char pad_0[0x144];
+    char cs[0x18];
+};
+
+struct Lock {
+    void* cs;
+    Lock(void* c) { cs = c; EnterCriticalSection(c); }
+    ~Lock() { LeaveCriticalSection(cs); }
+};
+
+struct ManagerList {
+    int f0;
+    char cs[0x18];
+    char pad_1c[0xc];
+    int count;          // +0x28
+    int reserved;       // +0x2c
+    Manager** data;     // +0x30
+    Manager* Get(int i) const { return data[i]; }
+    int Count() const { return count; }
+};
+extern ManagerList* g_managers;             // 0x126de9c
+
+struct KeyP { unsigned lo, hi; };
+KeyP Hash_StringPair64(const char* s);   // 0x4b5c30
+extern Key g_nullKey;                   // 0x1277b08
+
+struct Resource : Stream {
+    Key key;
+    const char* name;
+    Record* volatile rec;
+    int f30;
+    Manager* mgr;
+
+    Resource(const char* nm, int mode, int arg);
+    void Dispatch(int x);   // 0x4899c0
+};
+}
+
+// FUNCTION: 00489e20 ??0Resource@IO@@QAE@PBDHH@Z
+IO::Resource::Resource(const char* nm, int mode, int arg) : Stream(0, 0, 0), key(g_nullKey), f30(0)
 {
-    ResEntry* e = 0;
-    if (path) {
-        id = Res_HashPath(path);
-        ScopedLock lock(g_resMgrs->Lock());
-        for (int i = g_resMgrs->count - 1; i >= 0; --i) {
-            ResMgr* m = g_resMgrs->Get(i);
+    Manager* found = 0;
+    mgr = 0;
+    if (nm) {
+        *(KeyP*)&key = Hash_StringPair64(nm);
+        Lock lock(g_managers->cs);
+        for (int i = g_managers->Count() - 1; !(i < 0); --i) {
+            Manager* m = g_managers->Get(i);
             if (m) {
-                if (!found)
-                    found = m;
-                ScopedLock l2(&m->cs);
-                e = m->Find(id, 0);
-                entry = e;
-                if (e) {
-                    Bind(m);
-                    return true;
+                if (!found) found = m;
+                Lock l2(m->cs);
+                Record* r = m->Find(Tn(key.lo), key.hi, 0);
+                rec = r;
+                if (r) {
+                    int v = r->x18;
+                    f10 = v;
+                    f0c = v;
+                    Record* q = rec;
+                    f18 = Tn(q->x1c);
+                    f30 = q->x30 & 0xffff;
+                    name = (const char*)rec + 0x36;
+                    mgr = m;
+                    goto done;
                 }
             }
         }
     } else {
-        entry = e;
+        rec = 0;
     }
-    return false;
-}
-
-// FUNCTION: 00489e20 ??0Resource@IO@@QAE@PBDHH@Z
-Resource::Resource(const char* path, int mode, int arg) : Stream(0, 0, 0), id(g_nullResId)
-{
-    flags = 0;
-    ResMgr* found = 0;
-    mgr = 0;
-    if (!Search(path, found)) {
-        name = path;
-        mgr = found;
-    }
+    name = nm;
+    mgr = found;
+done:
     if (mode == 1)
-        Open(arg);
-}
+        Dispatch(arg);
 }

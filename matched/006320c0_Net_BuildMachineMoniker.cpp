@@ -1,4 +1,5 @@
-// STATUS: 84.5%
+// STATUS: MATCH
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }   // no code, shifts register choice
 extern "C" __declspec(dllimport) int __stdcall GetComputerNameA(char* buf, unsigned long* size);
 void* __cdecl w_memset(void* p, int v, unsigned int n);          // 0x636b80
 
@@ -50,13 +51,6 @@ extern NetCfg* g_netCfg;                         // 0x1279fd8
 extern char g_netOffline;                        // 0x1279ff8
 extern char* g_users[4];                         // 0x153cdc0
 
-__forceinline char* LocalUser()
-{
-    if (!g_netOffline && g_netCfg->user < 4)
-        return g_users[g_netCfg->user];
-    return 0;
-}
-
 // FUNCTION: 006320c0
 void Net_BuildMachineMoniker()
 {
@@ -65,7 +59,7 @@ void Net_BuildMachineMoniker()
     char name[256];
     char* user = 0;
     if (!g_netOffline && g_netCfg->user < 4)
-        user = g_users[*(volatile unsigned*)&g_netCfg->user];
+        user = g_users[Tn(*(volatile unsigned*)&g_netCfg->user)];
     size = 0x100;
     w_memset(name, 0, 0x100);
     GetComputerNameA(name, &size);
@@ -74,6 +68,7 @@ void Net_BuildMachineMoniker()
     else
         Str_FormatAppend(&g_moniker, "%s#nouser", name);
     LogObj* l = StatusLog();
-    if (l->cfg->level <= l->level)
+    int lv = l->cfg->level;
+    if (l->level >= lv)
         Log_FormatMessage(l, "machine moniker=%s", g_moniker.buf);
 }
