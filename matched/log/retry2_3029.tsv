@@ -1,0 +1,1 @@
+00b0b5a0	100.0	2400	45	/O2 /Gy	improved from 8.6%: stock hkpGsk simplex solver (switch on dimA<<3|dimB, inlined 00b070f0 edge helper, stock setSub4 everywhere, case 1|1 written first). NOTE knobs: unused const int& refs for x87 dot order, equal-arm if (k + 4) for a live index. constcheck and refcheck clean. compiles = grouped runs (about 4000 sink variants)
