@@ -4,6 +4,37 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2534: retry2 2458,2604,2670,2800,2819,2823: 2 matches, 4 improved
+
+- If a getter result is stored to a slot and loaded again later, the source uses a named variable in one place and calls the getter again in another (00ade4b0: 25% to 69%).
+- If a constant sits in a register from the function start, look for a variable set before a switch and used by a fall-through case.
+- Two identical tails that cl does not merge call two different functions that the linker folded. Write a second copy of the helper (00add340).
+- `if (left) return 1;` instead of `if (left == 0) {...}` stops cl from reusing the known-zero register for later zero stores.
+- Constructors that take the info pointer and read its fields in the body keep each load next to its store. Passing the fields as arguments does not.
+- `if (0) ExtUse(&size);` on a size used across a retry loop fixed the length of 00ad43a0. An if/else with identical arms on the pointer increment then raised it from 12.6% to 54.8%.
+- When an inlined helper's temporary shares its slot with a later local, declare one variable in the caller and pass it by reference (00ae16a0: 59 to 29 differing instructions).
+
+## PR 2533: retry2 2138,2404,2690,2739,2743,2760: 3 matches, 3 near 99%
+
+- Timer stamp in the wrong slot: `if (r & 1) { _ReadWriteBarrier(); lo = r; } else { _ReadWriteBarrier(); lo = r; }`. It adds a reference and leaves no `test`. Put the equal arms on the store `lo = r`; around `time = lo` they do not merge. Only the stamps in the wrong slot need it, so try every subset of timers.
+- After the slots are fixed, the x87 loop can flip its load order. Swapping the two products and moving the join to the other factor then gave the match in 00a3c550.
+- x87 interpolation loops: `const double alpha` made from a float, a loop-local `const double ia = invAlpha;`, and a join on one factor give `fld st(0)` / `fld qword` before the loop.
+- `__restrict` on the output and block pointers lets cl hoist `m_blockSize` out of the unrolled loop. Without it the value is read again at every step.
+- If both exits leave the "out" pointer in eax, the function returns the struct by value (00a42e70: 95.6 to 99.7%).
+- A `_ReadWriteBarrier()` between two plain loads fixes their order without code (00a40df0).
+- Factor order of a dot product: swap the operands and write `J_(&b.x)[0] * a.x` for the first term only (00a42e70).
+- hkLocalArray destructors: pass the stack pointer by value, the chunk pointer by const reference and the element count by value, and test `(cap & 0x80000000) == 0`.
+
+## PR 2532: retry2 2571,2572,2614,2759,2795,2839: 4 improved
+
+- An if / else-if chain that sets the flag in each arm, with direct member reads, stops `v < 0 || v >= n` from folding into one unsigned compare (00741e10).
+- A mask bit stored as `unsigned short bit = 1 << i` stops later `1 << i` tests from reusing its register, so the shift is computed again as in the original (005ff970).
+- A volatile read never folds into `cmp [mem], reg`. Reading the same slot through `((HandleEntry&)e).obj` gives the memory compare.
+- In a hand-written handle lookup, using `e.obj` again reads its home slot again, so no extra spill slot appears and the frame layout fits (008d9cb0).
+- `T& picked = arr[i]; picked.handle.Get()` addresses the entry differently from `arr[i].handle.Get()` or a pointer to the handle. Together with a volatile table pointer this took 007b3500 from 59.6% to 93.7%.
+- `if (used > 0)` before an inlined `if (n > 0)` removes the second test; `used != 0` keeps both.
+- When lengths differ, compare the number of differing instructions, not only the percentage.
+
 ## PR 2531: retry2 1821,1884,1888,1891-1893,1896,1898,1899: 16 matches
 
 - SSE has `mulsd inv, x` where the original has `mulsd x, inv`, with the float conversions grouped at the end: pass the source vector through an inline helper that returns a copy by value, `Quat q = Copy(*in);` (004bee30).
