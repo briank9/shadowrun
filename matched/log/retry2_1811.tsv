@@ -1,0 +1,3 @@
+00884840	61.1	400	15	default	improved from 39.3%: lock release reads g_mgr through a volatile pointer; left: original keeps constant 1 in ebx (EH state twice and cmp word), ours uses immediates (seconds estimated)
+009abeb0	100.0	60	1	/O2 /Gy	improved from 43.1%: MATCH; constcheck and refcheck clean; --remaining then return remaining != 0; short local n; /O2 instead of /G7 (seconds estimated)
+00ae56a0	100.0	60	1	/O2 /Gy	improved from 93.4%: MATCH; constcheck and refcheck clean; stock hkVector4 with a float-by-value setMul4 and (float)sqrt(lengthSquared3()); fixed a wrong z*y term in the old source (seconds estimated)

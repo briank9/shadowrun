@@ -1,69 +1,45 @@
-// STATUS: 28.6%
-// FUNCTION: 0x0044a070
-
-struct Entry_0044a070 {
-    int f0, f4, f8;
+// STATUS: MATCH
+struct Key8 { unsigned lo, hi; };
+struct Entry {
+    Key8 key; int f8;
     void* m_c;
-    int m_10;
-    unsigned char m_14;
-    unsigned char pad[3];
+    unsigned m_10;
+    bool m_14;
 };
-
-struct SubList_0044a070 {
-    char pad[0x10];
-    void Add(const int* x);
+template<class T> struct It { T* p; It(T* q) : p(q) {} It operator+(int n) const { It t = *this; t.p += n; return t; } T& operator*() const { return *p; } T* operator->() const { return p; } };
+template<class T> struct Vec {
+    int al; T* _Myfirst; T* _Mylast; T* _Myend;
+    It<T> begin() { return It<T>(_Myfirst); }
+    T& operator[](unsigned n) { return _Myfirst[n]; }
+    void push_back(const T& v);
 };
-
-struct SubList2_0044a070 {
-    char pad[0x10];
-    void Add(const void* x);
+struct IUnk;
+struct ImgInfo { unsigned w, h, dep, mips; int fmt, type, ff; };
+struct Mgr {
+    char pad0[0x74];
+    Vec<IUnk*> m_74;
+    Vec<Entry> m_84;
+    Vec<IUnk*> m_94;
+    Vec<int> m_a4;
 };
+struct Gfx { char pad[0xc]; IUnk* m_c; };
+extern Mgr* g_mgr;
+extern Gfx* g_ctx;
+int __stdcall Api1(IUnk* a, IUnk** out1);
+int __stdcall Api2(void* a, unsigned b, IUnk* c, IUnk** out, ImgInfo* info);
+int __stdcall Api3(IUnk* a, IUnk* b, ImgInfo* info, int* out3);
 
-struct Mgr_0044a070 {
-    char pad0[0x78];
-    void** m_78;
-    char pad1[0x88 - 0x7c];
-    Entry_0044a070* m_88;
-    char pad2[0x94 - 0x8c];
-    SubList_0044a070 m_94;
-    SubList2_0044a070 m_a4;
-};
-
-struct Global2_0044a070 {
-    char pad[0xc];
-    void* m_c;
-};
-
-struct Buf_0044a070 {
-    int d[7];
-};
-
-extern Mgr_0044a070* g_mgr_0044a070;
-extern Global2_0044a070* g_ctx_0044a070;
-
-int __stdcall Api1_0044a070(void* a, int* out1);
-int __stdcall Api2_0044a070(void* a, int b, int c, int* outIdx, Buf_0044a070* outBuf);
-int __stdcall Api3_0044a070(void* a, int b, Buf_0044a070* buf, int* out3);
-
-void __cdecl Process_0044a070(int idx) {
-    if (!g_mgr_0044a070) return;
-    Entry_0044a070* arr = g_mgr_0044a070->m_88;
-    int saved = idx;
-    if (!arr[saved].m_c) {
-        arr[saved].m_14 = 1;
-        return;
-    }
-    int local1;
-    int localOut;
-    Buf_0044a070 localBuf;
-    Api1_0044a070(g_ctx_0044a070->m_c, &local1);
-    Entry_0044a070* e2 = &g_mgr_0044a070->m_88[saved];
-    if (Api2_0044a070(e2->m_c, e2->m_10, local1, &idx, &localBuf) == 0) {
-        g_mgr_0044a070->m_94.Add(&idx);
-        void* h = g_mgr_0044a070->m_78[saved];
-        if (Api3_0044a070(h, idx, &localBuf, &localOut) == 0) {
-            g_mgr_0044a070->m_a4.Add(&localOut);
+// FUNCTION: 0044a070
+void __cdecl Process(void* arg) { int idx = (int)arg;
+    if (g_mgr != 0) {
+        if (g_mgr->m_84[idx].m_c == 0) { g_mgr->m_84[idx].m_14 = true; return; }
+        IUnk* tex; int out3; IUnk* dev; ImgInfo info;
+        Api1(g_ctx->m_c, &dev);
+        if (Api2(g_mgr->m_84[idx].m_c, g_mgr->m_84[idx].m_10, dev, &tex, &info) == 0) {
+            g_mgr->m_94.push_back(tex);
+            IUnk* h = g_mgr->m_74[idx];
+            if (Api3(h, tex, &info, &out3) == 0) g_mgr->m_a4.push_back(out3);
         }
+        g_mgr->m_84[idx].m_14 = true;
     }
-    g_mgr_0044a070->m_88[saved].m_14 = 1;
 }

@@ -1,0 +1,3 @@
+0044a070	100.0	240	6	default	improved from 28.6%: MATCH; constcheck and refcheck clean; vector-style operator[](unsigned), idx param, push_back(tex), local copy of the vector element (seconds estimated)
+00af3550	94.7	700	14	/O2 /Gy	improved from 12.8%: replaceCylindersWithCapsules helper, inlined in 00af3680; bodies and storage as one by-value struct stay on the stack; J_ on the second vertex (knob); left: eax/edx choice in the last two pointer stores (seconds estimated)
+00b4b2e0	100.0	120	1	/O2 /Gy /EHs-c- /GS-	improved from 26.2%: MATCH; constcheck and refcheck clean; writePackfileHeader body from matched 00b4a0d0 as static noinline gives the eax/edi/stack convention; stream used through a base pointer so tell/seek stay virtual (seconds estimated)

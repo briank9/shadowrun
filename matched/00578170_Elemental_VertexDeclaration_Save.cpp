@@ -1,4 +1,6 @@
-// STATUS: 86.2% decl ptr lands in eax instead of edi (reuses dead this); n=0x100 store scheduled before EH state store
+// STATUS: MATCH
+// NOTE: J_ and the barrier branches on d and s are no-code knobs: they add uses that decide the registers.
+// OLD: 86.2% decl ptr lands in eax instead of edi (reuses dead this); n=0x100 store scheduled before EH state store
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap_11e86d8;
 
@@ -28,7 +30,16 @@ struct IDeclVtbl {
     void* f0; void* f1; void* f2; void* f3;
     long (__stdcall *GetDeclaration)(IDecl* self, VertexElement* e, unsigned* n);
 };
-struct IDecl { IDeclVtbl* lpVtbl; };
+struct IDecl { virtual long __stdcall QI(void*, void**); virtual unsigned long __stdcall AddRef(); virtual unsigned long __stdcall Release(); virtual long __stdcall GetDevice(void**); virtual long __stdcall GetDeclaration(VertexElement* e, unsigned* n); };
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+typedef long (__stdcall *GDF)(IDecl*, VertexElement*, unsigned*);
+#define VT(d) (*(IDeclVtbl**)(d))
+template<class T> __forceinline T* Raw(T* p) { return p; }
+__forceinline unsigned G1(IDecl* d, VertexElement* e) { unsigned n = 0x100; J_(d)->GetDeclaration(e, &n); if ((int)d > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); return n; }
+__forceinline void G2(IDecl* d, VertexElement* e, unsigned& n) { n = 0x100; d->GetDeclaration(e, &n); }
+__forceinline void G3(IDecl*& d, VertexElement* e, unsigned* n) { IDecl* p = d; *n = 0x100; p->GetDeclaration(e, n); }
 
 struct VertexDeclaration {
     char pad[0x40];
@@ -44,11 +55,12 @@ void VertexDeclaration::Save(Serializer* s, Ctx* c)
     if (c->mode <= 0) {
         s->Write(&format, 4);
         ElemVec v;
-        IDecl* d = decl;
+        
         VertexElement buf[0x100];
-        unsigned n = 0x100;
-        d->lpVtbl->GetDeclaration(d, buf, &n);
+        
+        unsigned n = G1(decl, buf);
         v.AssignFromBuffer(buf, n);
-        Serializer_WriteElems(s, &v);
+        if ((int)s > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); Serializer_WriteElems(s, &v);
+        
     }
 }

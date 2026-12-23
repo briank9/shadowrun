@@ -1,4 +1,8 @@
-// STATUS: 98.7% case order 1,3,2,4: neg-pair merge+default@case1; want case2->case4 pos merge
+// STATUS: MATCH
+// NOTE: _ReadWriteBarrier emits no code; it keeps the compiler from merging the return of the default case with the one of case 3.
+// OLD: 98.7% case order 1,3,2,4: neg-pair merge+default@case1; want case2->case4 pos merge
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Entry {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -50,21 +54,18 @@ Entry* Queue::PopFiltered(int mode) {
             }
             it.Release();
         } while (e->IsDead());
+        bool ok;
         switch (mode) {
-        case 1:
-            if (!e->Flag5D()) return e;
-            break;
-        case 3:
-            if (!e->Flag340()) return e;
-            break;
-        case 2:
-            if (e->Flag5D()) return e;
-            break;
-        case 4:
-            if (e->Flag340()) return e;
-            break;
-        default:
-            return e;
+        case 1: if (e->Flag5D()) continue; return e;
+        case 2: ok = e->Flag5D(); break;
+        case 3: if (e->Flag340()) continue; return e;
+        case 4: ok = e->Flag340(); break;
+        default: _ReadWriteBarrier(); return e;
         }
+        if (!ok) continue;
+        
+done:
+        _ReadWriteBarrier(); 
+        return e;
     }
 }

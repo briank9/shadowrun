@@ -1,0 +1,3 @@
+0099e690	100.0	120	2	/O2 /Gy	improved from 21.4%: MATCH; constcheck and refcheck clean; AkArray Exists() inline; res==1 && !Set gives res=2, then one cleanup branch (seconds estimated)
+00615360	99.1	240	11	/O2 /Gy /EHs-c- /GS- /arch:SSE2	unchanged: only the first product differs: mulsd xmm4,xmm0 against mulsd xmm0,xmm4; operand order, helpers, accumulators, dummy refs, copy forms and 6 flag sets tried (seconds estimated)
+007c47a0	100.0	5	0	default	unchanged: already MATCH (seconds estimated)

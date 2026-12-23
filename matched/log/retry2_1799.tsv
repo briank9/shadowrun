@@ -1,0 +1,2 @@
+008c9140	100.0	400	13	default	improved from 38.1%: MATCH; constcheck and refcheck clean; volatile copy of this removes loop padding, J_ joins, barriers on j, swapped base/index in the flag read (knobs) (seconds estimated)
+009dc810	100.0	150	3	/O2 /Gy	improved from 17.9%: MATCH; constcheck and refcheck clean; size in a local, SignalMem as separate inline, reference to bufEnd then --e gives add [mem],-8 (seconds estimated)

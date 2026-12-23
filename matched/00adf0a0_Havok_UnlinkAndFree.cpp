@@ -1,71 +1,73 @@
-// FUNCTION: 00adf0a0
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-
-struct Node {
-    unsigned short type;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsIdx;                     // 0x195b754
+struct hkThreadMemory { void deallocateChunk(void* p, int size, int cl); };   // 0xa49ce0
+struct hkpConstraintInfo {
+    int m_maxSizeOfSchema, m_sizeOfSchemas, m_numSolverResults, m_numSolverElemTemps;
+    __forceinline void clear() { m_maxSizeOfSchema = 0; m_sizeOfSchemas = 0; m_numSolverResults = 0; m_numSolverElemTemps = 0; }
+};
+struct hkpConstraintAtom {
+    unsigned short m_type;
+    int getType() const { return m_type; }
+    bool isModifierType() const { return m_type >= 0x17; }
+};
+struct hkpModifierConstraintAtom : hkpConstraintAtom {
     unsigned char pad[0xe];
-    unsigned short size;
-    unsigned short flags;
-    Node* next;
-    void FillBuf(int* out);
+    unsigned short m_modifierAtomSize;             // 0x10
+    unsigned short m_childSize;                    // 0x12
+    hkpConstraintAtom* m_child;                    // 0x14
+    int addModifierDataToConstraintInfo(hkpConstraintInfo& cinfo) const;   // 0xad3670
 };
-
-struct Extra {
-    int id;
+struct hkConstraintInternal {
+    struct hkpConstraintInstance* m_constraint;
     int pad[2];
-    Node* head;
-    unsigned short flags;
+    hkpConstraintAtom* m_atoms;                    // 0x0c
+    unsigned short m_atomsSize;                    // 0x10
 };
-
-struct Container {
+struct hkpConstraintInstance {
     int pad[4];
-    Node* head;
+    hkpModifierConstraintAtom* m_constraintModifiers;   // 0x10
     int pad2[5];
-    Extra* extra;
+    hkConstraintInternal* m_internal;              // 0x28
 };
-
-struct Mgr {
+struct hkpConstraintOwner {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual void MarkDirty();
-    void Notify(int id, int* buf);
+    virtual void checkAccessRW();
+    void subConstraintInfo(hkpConstraintInstance* c, hkpConstraintInfo& cinfo);   // 0xad07f0
 };
 
-struct Allocator {
-    void Free(void* p, int size, int tag);
-};
-extern unsigned int g_tlsIdx;
-extern Allocator* (__stdcall *g_TlsGetValue)(unsigned int);
-
-void __cdecl Havok_FUN_00adf0a0(Container* c, Mgr* m, int key) {
-    m->MarkDirty();
-    Node* cur = c->head;
-    if (!cur) return;
-    Extra* ext = c->extra;
-    Node* next = cur->next;
-    if (cur->type == key) {
-        if (ext) {
-            ext->head = next;
-            ext->flags = cur->flags;
+// FUNCTION: 00adf0a0
+void __cdecl hkpWorldConstraintUtil_removeModifier(hkpConstraintInstance* instance, hkpConstraintOwner& constraintOwner, int type) {
+    constraintOwner.checkAccessRW();
+    hkpModifierConstraintAtom* modifier = instance->m_constraintModifiers;
+    if (!modifier) return;
+    hkConstraintInternal* internal = instance->m_internal;
+    if (modifier->getType() == type) {
+        hkpConstraintAtom* child = modifier->m_child;
+        if (internal) {
+            internal->m_atoms = child;
+            internal->m_atomsSize = modifier->m_childSize;
         }
-        c->head = (next->type >= 0x17) ? next : 0;
+        instance->m_constraintModifiers = child->isModifierType() ? (hkpModifierConstraintAtom*)child : 0;
     } else {
-        Node* prev = cur;
-        if (next->type < 0x17) return;
+        hkpModifierConstraintAtom* prev;
         for (;;) {
-            cur = next;
-            if (cur->type == key) break;
-            prev = cur;
-            next = cur->next;
-            if (next->type < 0x17) return;
+            prev = modifier;
+            hkpConstraintAtom* c = modifier->m_child;
+            unsigned short t = c->m_type;
+            if (t < 0x17) return;
+            modifier = (hkpModifierConstraintAtom*)c;
+            if (t == type) break;
         }
-        prev->next = cur->next;
-        prev->flags = cur->flags;
+        prev->m_child = modifier->m_child;
+        prev->m_childSize = modifier->m_childSize;
     }
-    if (ext) {
-        int buf[4];
-        buf[0] = 0; buf[1] = 0; buf[2] = 0; buf[3] = 0;
-        cur->FillBuf(buf);
-        m->Notify(ext->id, buf);
+    if (internal) {
+        hkpConstraintInfo cinfo; cinfo.clear();
+        modifier->addModifierDataToConstraintInfo(cinfo);
+        constraintOwner.subConstraintInfo(internal->m_constraint, cinfo);
     }
-    g_TlsGetValue(g_tlsIdx)->Free(cur, cur->size, 0x2a);
+    hkThreadMemory* mem = (hkThreadMemory*)TlsGetValue(g_tlsIdx);
+    mem->deallocateChunk(modifier, modifier->m_modifierAtomSize, 0x2a);
 }
