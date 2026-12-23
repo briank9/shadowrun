@@ -1,0 +1,1 @@
+00b42930	100.0	469	11	/O2 /Gy	improved from 8.3%: MATCH. hkMathUtil::decompose4x4ColTransform rewritten from the havok-5.1 headers with real hkVector4/hkMatrix3/hkRotation/hkQuaternion types; polar decomposition loop as do-while with prev declared outside; one no-code knob (redundant && det != 0.0f) for the x87 compare order; constcheck and refcheck clean
