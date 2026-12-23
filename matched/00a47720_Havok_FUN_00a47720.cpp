@@ -1,36 +1,41 @@
-// FUNCTION: 00a47720
-// FLAGS: /O2 /Gy /EHsc /MD
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Animation] Adds another bone transform to this one, scaled by a blend weight (flips the rotation when it points the other way).
+// NAME: hkQsTransform::blendAddMul
+typedef float hkReal;
+typedef const hkReal& hkSimdRealParameter;
+typedef hkReal hkSimdReal;
 
-struct Vec4 {
-    float x, y, z, w;
-};
-
-struct SweptTransformA47 {
-    Vec4 m_c0;
-    Vec4 m_rot;
-    Vec4 m_c2;
-
-    void addScaled(const SweptTransformA47& other, float scale);
-};
-
-void SweptTransformA47::addScaled(const SweptTransformA47& other, float scale)
-{
-    m_c0.x = other.m_c0.x * scale + m_c0.x;
-    m_c0.y = other.m_c0.y * scale + m_c0.y;
-    m_c0.z = other.m_c0.z * scale + m_c0.z;
-    m_c0.w = other.m_c0.w * scale + m_c0.w;
-    m_c2.x = other.m_c2.x * scale + m_c2.x;
-    m_c2.y = other.m_c2.y * scale + m_c2.y;
-    m_c2.z = other.m_c2.z * scale + m_c2.z;
-    m_c2.w = other.m_c2.w * scale + m_c2.w;
-    float dot = other.m_rot.x * m_rot.x + other.m_rot.y * m_rot.y +
-                other.m_rot.z * m_rot.z + other.m_rot.w * m_rot.w;
-    float s = dot;
-    if (dot < 0.0f) {
-        s = -dot;
+struct hkVector4 {
+    hkReal x, y, z, w;
+    inline void addMul4(hkSimdRealParameter rs, const hkVector4& a) {
+        hkReal r = hkReal(rs);
+        x += r * a.x;
+        y += r * a.y;
+        z += r * a.z;
+        w += r * a.w;
     }
-    m_rot.x = other.m_rot.x * s + m_rot.x;
-    m_rot.y = other.m_rot.y * s + m_rot.y;
-    m_rot.z = other.m_rot.z * s + m_rot.z;
-    m_rot.w = other.m_rot.w * s + m_rot.w;
+    inline hkSimdReal dot4(const hkVector4& a) const {
+        return (x * a.x) + (y * a.y) + (z * a.z) + (w * a.w);
+    }
+};
+
+struct hkQuaternion { hkVector4 m_vec; };
+
+struct hkQsTransform {
+    hkVector4 m_translation;
+    hkQuaternion m_rotation;
+    hkVector4 m_scale;
+    void blendAddMul(const hkQsTransform& other, hkReal weight);
+};
+
+// FUNCTION: 00a47720
+void hkQsTransform::blendAddMul(const hkQsTransform& other, hkReal weight)
+{
+    m_translation.addMul4(weight, other.m_translation);
+    m_scale.addMul4(weight, other.m_scale);
+
+    // Check quaternion polarity
+    const hkSimdReal signedWeight = (m_rotation.m_vec.dot4(other.m_rotation.m_vec) < 0.0f) ? -weight : weight;
+    m_rotation.m_vec.addMul4(signedWeight, other.m_rotation.m_vec);
 }

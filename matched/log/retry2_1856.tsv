@@ -1,0 +1,3 @@
+00bc53a0	100.0	240	3	default	improved from 30.4%: MATCH; by-value cross product, *= per component, Vec3 with user copy ctor read into a local
+00bc8190	100.0	300	3	default	improved from 93.5%: MATCH; the old draft multiplied the wrong operands; natural lerp helper, volatile fraction local
+00bc82a0	100.0	60	0	default	improved from 38.8%: MATCH; same source as 00bc8190

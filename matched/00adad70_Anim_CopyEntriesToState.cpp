@@ -1,6 +1,6 @@
-// STATUS: 81.7% only the prologue differs: the entries load (ebp) is sunk below the count test (ebp pushed late); keeping it early (j/aa variants) makes cl cache the constant 1 in ebx and spill the counter
+// STATUS: MATCH
+// NOTE: Tn is a no-code value join; it only keeps the load of the entry pointer above the count test.
 // FLAGS: /O2 /Gy /EHsc
-
 struct Anim { short type; };
 struct hkBool { char v; hkBool(bool b) : v(b) {} };
 
@@ -48,8 +48,12 @@ struct State {
 void SampleSpline(Anim* anim, State* st, hkBool b, Out** out);              // 0xbf06c0
 void SampleTrack(Anim* anim, unsigned short track, State* st, Out** out);   // 0xbe6010
 
-__forceinline void Loop(Entry* e, int n, Job* job, State* st, Out*& out)
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+__forceinline void Loop(Entry* e0, int n, Job* job, State* st, Out*& out)
 {
+Entry* e = Tn(e0);
       do {
         Entry* cur = e++;
         st->c = cur->c;

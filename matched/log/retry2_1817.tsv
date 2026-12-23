@@ -1,0 +1,2 @@
+004bdc80	100.0	600	5	default	improved from 62.5%: MATCH; no-code knob: InterlockedCompareExchange called through a plain pointer variable standing for its import slot, so cl does not hoist the load
+00aa3a20	100.0	180	1	/O2 /Gy /GS- /EHs-c-	improved from 9.9%: MATCH; motion state set by an init method in the body, not by a constructor, so the two velocity clears come first
