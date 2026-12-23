@@ -4,6 +4,16 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2560: retry2 2152,2159,2358,2444,2504,2551,2802: 2 matches, 3 improved
+
+- Look for a stock body in the 5.1 headers first, including the .inl files. 00ad9270 went from 3.3% to MATCH once mul4, setMul4 and addMul4 took the factor by value (`hkReal`); `const hkReal&` gave 1601 bytes instead of 1612.
+- A matched sibling may already contain the function as an inlined or static helper: 00ae5470 contained the search of 00ae5120.
+- x87 compare direction follows source operand order: `a < b` and `b > a` give different fcom/fcomp and test masks (0x5 or 0x41). Flip all the comparisons before anything else.
+- If two branches each declare `const float y, v`, declare them once outside and assign. That fixed the last 12 stack offsets of 00ae5120.
+- Fields loaded into registers before a row of stores: an inline init function with value parameters. Arguments are evaluated right to left, so parameter order sets load order (00ada320: 35% to 54%).
+- A pointer compared in memory and then reloaded for the call: read the size into a local, then put `_ReadWriteBarrier()` before the call (00ada320: 54% to 98%).
+- hkArray::expandAt: calling `reserve(newsize)` without an outer capacity check gave the original code. The form of a nearby copy loop also changes the registers of the whole function.
+
 ## PR 2559: retry2 1938,1941-1943,1947,1948,1952,1955: 14 matches, 4 improved
 
 - Lock guard on the global at 0x12790c4: `~Lock(){ Mgr* m = g_mgr; __assume(m != 0); GetWorldLock(m)->Leave(); }` gives `mov eax,[g]; lea ecx,[eax+0x130]`. If the function already holds the manager, give the first lock a constructor that takes it.

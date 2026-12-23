@@ -56421,7 +56421,7 @@ matched/00ad59c0_hk_00ad59c0.cpp	34111731a540	00ad59c0	Havok::hk_00ad59c0	100.0	
 matched/00ad7790_Joints_UpdateTransformsByType.cpp	2c923b81d6ce	00ad7790	Havok::Joints_UpdateTransformsByType	65.8	1516
 matched/00ad8eb0_Joint_UpdateSampleIfMoved.cpp	5726dcc228ed	00ad8eb0	Joint_UpdateSampleIfMoved	100.0	761
 matched/00ad91b0_Xform_ComputeOffset.cpp	333c24d8cb08	00ad91b0	Xform_ComputeOffset	100.0	187
-matched/00ad9270_Havok_Float_ClassifyHugeNaN.cpp	3b2a897f9834	00ad9270	Havok::Float_ClassifyHugeNaN	3.3	1612
+matched/00ad9270_Havok_Float_ClassifyHugeNaN.cpp	35e2cce30f95	00ad9270	Havok::Float_ClassifyHugeNaN	100.0	1612
 matched/00ad98c0_Havok_FUN_00ad98c0.cpp	d9ae4c7ba453	00ad98c0	Havok_FUN_00ad98c0	100.0	12
 matched/00ad98d0_Havok_FUN_00ad98d0.cpp	7b1fe37aee50	00ad98d0	Havok_FUN_00ad98d0	100.0	11
 matched/00ad98e0_Havok_FUN_00ad98e0.cpp	32bcf517b46c	00ad98e0	Havok_FUN_00ad98e0	100.0	5
@@ -56460,7 +56460,7 @@ matched/00ada1d0_Havok_FUN_00ada1d0.cpp	9449c6b8f09d	00ada1d0	Havok_FUN_00ada1d0
 matched/00ada210_Havok_FUN_00ada210.cpp	43a49e648456	00ada210	Havok_FUN_00ada210	100.0	37
 matched/00ada240_Havok_FUN_00ada240.cpp	077c69ca97c2	00ada240	Havok_FUN_00ada240	100.0	103
 matched/00ada2b0_Havok_FUN_00ada2b0.cpp	318b73cb8dce	00ada2b0	Havok_FUN_00ada2b0	100.0	110
-matched/00ada320_Havok_FUN_00ada320.cpp	2929332d7fe0	00ada320	Havok_FUN_00ada320	23.0	630
+matched/00ada320_Havok_FUN_00ada320.cpp	98ee2cafbe73	00ada320	Havok_FUN_00ada320	98.3	630
 matched/00ada5a0_Havok_FUN_00ada5a0.cpp	27108f12a09d	00ada5a0	Havok_FUN_00ada5a0	100.0	5
 matched/00ada5b0_Obj_ClearFlagsAndSortContacts.cpp	f3ca2b17a7f2	00ada5b0	Obj_ClearFlagsAndSortContacts	100.0	65
 matched/00ada600_Havok_FUN_00ada600.cpp	763501aa4147	00ada600	Havok_FUN_00ada600	25.1	191
@@ -56716,7 +56716,7 @@ matched/00ae2a10_Obj_GetField0xE4.cpp	4977dcacadf1	00ae2a10	Obj_GetField0xE4	100
 matched/00ae2a20_Havok_FUN_00ae2a20.cpp	224707ce7acc	00ae2a20	Havok_FUN_00ae2a20	100.0	74
 matched/00ae2a70_Havok_FUN_00ae2a70.cpp	494e54d49717	00ae2a70	Havok_FUN_00ae2a70	100.0	15
 matched/00ae2a80_hkRagdollConstraintData_vf03.cpp	ef02a30d735c	00ae2a80	hkRagdollConstraintData::vf03	100.0	6
-matched/00ae2a90_Havok_FUN_00ae2a90.cpp	234607bfd5b5	00ae2a90	Havok_FUN_00ae2a90	51.6	911
+matched/00ae2a90_Havok_FUN_00ae2a90.cpp	527865503fda	00ae2a90	Havok_FUN_00ae2a90	98.5	911
 matched/00ae2e20_Xform_BuildFromAngles.cpp	25568326c729	00ae2e20	Havok::Xform_BuildFromAngles	100.0	519
 matched/00ae3030_hkRagdollConstraintData_vf02.cpp	fd2ce4cb7829	00ae3030	hkRagdollConstraintData::vf02	100.0	251
 matched/00ae3130_Havok_FUN_00ae3130.cpp	52939741ddaa	00ae3130	Havok_FUN_00ae3130	100.0	78
@@ -56761,7 +56761,7 @@ matched/00ae4580_Bounds_ComputeTransformedAABB.cpp	b44efd7fa6dc	00ae4580	Havok::
 matched/00ae49e0_Mat_OrthonormalizeBasis.cpp	827e39b262c0	00ae49e0	Havok::Mat_OrthonormalizeBasis	100.0	642
 matched/00ae4c70_Physics_NumericJacobianColumn.cpp	772811f71147	00ae4c70	Havok::Physics_NumericJacobianColumn	100.0	487
 matched/00ae4e60_Mat_OrthonormalizeBasis.cpp	34cbf2eac325	00ae4e60	Havok::Mat_OrthonormalizeBasis	100.0	696
-matched/00ae5120_Havok_Solver_GoldenSectionSearch.cpp	ccd48fb2cdeb	00ae5120	Havok::Solver_GoldenSectionSearch	11.3	842
+matched/00ae5120_Havok_Solver_GoldenSectionSearch.cpp	00ea64a5b22a	00ae5120	Havok::Solver_GoldenSectionSearch	100.0	842
 matched/00ae5470_Phys_IterativeRootSearch.cpp	20da30b0c5b8	00ae5470	Havok::Phys_IterativeRootSearch	100.0	545
 matched/00ae56a0_Vec4_MidpointAndLength.cpp	42050cd5a5f0	00ae56a0	Havok::Vec4_MidpointAndLength	100.0	228
 matched/00ae5790_Geom_ComputeCircumsphere.cpp	51cf36f80967	00ae5790	Havok::Geom_ComputeCircumsphere	100.0	695
@@ -56953,7 +56953,7 @@ matched/00af6830_Havok_FUN_00af6830.cpp	cce32839d0f1	00af6830	Havok_FUN_00af6830
 matched/00af68b0_Mem_AllocTlsSlot.cpp	9d0f94d0f979	00af68b0	Mem_AllocTlsSlot	100.0	169
 matched/00af6960_Collide_TestSphereCapsule.cpp	98e73418ff0e	00af6960	Collide_TestSphereCapsule	100.0	401
 matched/00af6b00_FUN_00af6b00.cpp	3bbd649225b5	00af6b00	Havok::FUN_00af6b00	95.4	2032
-matched/00af72f0_hk_00af72f0.cpp	1504d329cbe8	00af72f0	Havok::hk_00af72f0	42.3	776
+matched/00af72f0_hk_00af72f0.cpp	5c339faf3dba	00af72f0	Havok::hk_00af72f0	55.5	776
 matched/00af7600_Havok_FUN_00af7600.cpp	3333f15f16e0	00af7600	Havok_FUN_00af7600	0.9	109
 matched/00af7670_Havok_hk_00af7670.cpp	ed3144fc5770	00af7670	Havok::hk_00af7670	100.0	24
 matched/00af7690_Havok_hk_00af7690.cpp	c9d1d120dd72	00af7690	Havok::hk_00af7690	87.8	392
