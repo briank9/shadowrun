@@ -1,6 +1,6 @@
-// STATUS: 84.0% different stack slots and merged timer tail on the no-work path
+// STATUS: MATCH
 // The table ends at 0xbda0d0, just before the final ret 0x14.
-// FLAGS: /O2 /Gy /GF-
+// FLAGS: /O2 /Gy
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -10,7 +10,6 @@ struct TimerCommand {
     const char* name;
     unsigned time;
     int pad;
-    __forceinline void setTime() { _ReadWriteBarrier(); __declspec(align(8)) volatile unsigned lo = (unsigned)__rdtsc(); time = lo; }
 };
 struct MonitorStream {
     int pad0;
@@ -19,16 +18,30 @@ struct MonitorStream {
     char* end;
     static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-__forceinline void TimerBegin(const char* n) {
+__forceinline void TimerMark(const char* n, unsigned& lo) {
     MonitorStream& s = MonitorStream::getInstance();
     TimerCommand* h = (TimerCommand*)s.cur;
     if (h < (TimerCommand*)s.end) {
         h->name = n;
-        h->setTime();
+        _ReadWriteBarrier();
+        *(volatile unsigned*)&lo = (unsigned)__rdtsc();
+        h->time = *(volatile unsigned*)&lo;
         s.cur = (char*)(h + 1);
     }
 }
 
+// Same mark; the second barrier only keeps cl from merging the whole stamp with the other tail.
+__forceinline void TimerMarkSplit(const char* n, unsigned& lo) {
+    MonitorStream& s = MonitorStream::getInstance();
+    TimerCommand* h = (TimerCommand*)s.cur;
+    if (h < (TimerCommand*)s.end) {
+        h->name = n;
+        _ReadWriteBarrier();
+        *(volatile unsigned*)&lo = (unsigned)__rdtsc(); _ReadWriteBarrier();
+        h->time = *(volatile unsigned*)&lo;
+        s.cur = (char*)(h + 1);
+    }
+}
 struct __declspec(align(16)) JobQueueEntry { int d[32]; };
 
 template<class T> struct hkQueue {
@@ -130,10 +143,14 @@ struct hkJobQueue {
 // FUNCTION: 00bd9cb0
 int hkJobQueue::finishJobAndGetNextJob(int type, const JobQueueEntry* old, JobQueueEntry& out, int, int wait)
 {
-    TimerBegin("TtGetNextJob");
+    union { unsigned lo; DynamicData* data; } u;
+    unsigned le;
+    unsigned lw;
+    TimerMark("TtGetNextJob", u.lo);
     for (;;) {
         Lock();
-        DynamicData* d = m_data;
+        u.data = m_data;
+        DynamicData* d = u.data;
         if (old) {
             JobCreationInfo info;
             if (m_finishFunc(this, d, *old, info) == 0) {
@@ -143,7 +160,7 @@ int hkJobQueue::finishJobAndGetNextJob(int type, const JobQueueEntry* old, JobQu
             if (type == -1) {
                 wakeOne(d);
                 unlock();
-                TimerBegin("Et");
+                TimerMark("Et", le);
                 return 1;
             }
             --d->m_numJobsTaken;
@@ -152,24 +169,24 @@ int hkJobQueue::finishJobAndGetNextJob(int type, const JobQueueEntry* old, JobQu
         if (findNextJob(type, out, d) == 0) {
             wakeOne(d);
             unlock();
-            TimerBegin("Et");
+            TimerMark("Et", le);
             return 0;
         }
         if (!d->m_numJobsTaken && !d->pending()) {
             releaseAll(d);
             unlock();
-            TimerBegin("Et");
+            TimerMark("Et", le);
             return 3;
         }
         if (wait == 1) {
             unlock();
-            TimerBegin("Et");
+            TimerMarkSplit("Et", le);
             return 1;
         }
         ++d->m_numWaiting;
         unlock();
-        TimerBegin("TtWaitForSignal");
+        TimerMark("TtWaitForSignal", lw);
         m_semaphore.Wait();
-        TimerBegin("Et");
+        TimerMark("Et", le);
     }
 }
