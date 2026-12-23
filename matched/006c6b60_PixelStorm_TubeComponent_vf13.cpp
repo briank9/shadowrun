@@ -1,6 +1,8 @@
-// STATUS: 93.7% - size right, loop exact except registers; left: this/ctx swapped between edi and esi, xmm order in the eye transform
+// STATUS: 96.0% - size and all general registers right; left: xmm order in the eye transform and one store order at the loop start (28 instructions)
+// NOTE: J_() on the stride is a no-code knob that only steers cl's register choice (it swaps this and ctx between edi and esi).
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -148,7 +150,7 @@ void TubeComponent::vf13(Context* ctx, Table* table, unsigned pass)
 
     TubeParams local;
     memcpy_s(&local, sizeof(local), initial, sizeof(local));
-    for (int i = 0; i < n; ++i, p += stride) {
+     if (n > 0) for (int i = 0; i < n; ++i, p += J_((unsigned)stride)) {
         local.values[0] = p[0];
         local.values[1] = p[2];
         e.obj->ApplyTransformAndDraw(&local, &eye, &up, (Frame*)(p + 4), p[16], n - i, n, &cursor);

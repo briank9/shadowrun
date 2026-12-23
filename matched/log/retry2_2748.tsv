@@ -1,0 +1,1 @@
+0055f3c0	99.3	400	4132	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 93.8%: Elem Resize loop is while (c) { --c; ... } with a volatile reference to data; left: base offset added before the index in that loop (4 instructions); compiles are scripted variants; seconds approximate (search time only)

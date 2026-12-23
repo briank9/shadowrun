@@ -1,4 +1,7 @@
-// STATUS: 97.5% - size right, eye transform exact; left: eax/ecx/edx rotated in the 0x38 lookup and in the particle loop (22 instructions)
+// STATUS: 99.2% - size right, everything exact except the register choice in the 0x38 lookup and the size read after it (7 instructions)
+// NOTE: J_() on the stride and the volatile read of size are no-code knobs that only steer cl's register choice.
+extern const float zdum;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -125,6 +128,12 @@ struct ProjectionComponent {
     void vf13(Context*, Table*, unsigned);
 };
 
+__forceinline int Deref(const int* p) { return *p; }
+__forceinline int DerefR(int* const& p) { return *p; }
+__forceinline int DerefP(int** p) { int* q = *p; return *q; }
+__forceinline void GetI(Entry* e, Context* c, int*& v) { e->Get(c, &v); }
+__forceinline void GetK(Table* t, Context* c, int k, int*& v) { Entry* e = t->Find(c, k); if (e) e->Get(c, &v); }
+__forceinline bool GetKR(Table* t, Context* c, int k, int*& v) { Entry* e = t->Find(c, k); if (!e) return false; e->Get(c, &v); return true; }
 // FUNCTION: 006c38b0
 void ProjectionComponent::vf13(Context* ctx, Table* table, unsigned pass)
 {
@@ -156,12 +165,10 @@ void ProjectionComponent::vf13(Context* ctx, Table* table, unsigned pass)
     Renderer* r = renderer.Get();
     Entry* first = table->Find(ctx, 0x37);
     if (first) {
-        int* offset;
+        int* offset; int* size;
         first->Get(ctx, &offset);
-        int* size;
-        Entry* sizeEntry = table->Find(ctx, 0x38);
-        if (sizeEntry) sizeEntry->Get(ctx, &size);
-        int n = *size;
+        Entry* sizeEntry = table->Find(ctx, 0x38); if (sizeEntry) sizeEntry->Get(ctx, &size);
+        int n = *(int* volatile&)size;
         float* p = ctx->data + *offset;
         for (int j = 0; j < n; ++j) {
             initial->values[0] = p[0];
@@ -171,7 +178,7 @@ void ProjectionComponent::vf13(Context* ctx, Table* table, unsigned pass)
         }
     } else {
         unsigned i = start;
-        float* p = data + (stride * i + col);
+        float* p = data + (stride * i + J_((unsigned)col));
         for (;;) {
             if (p[1] > 0.0f) {
                 initial->values[0] = p[0];
