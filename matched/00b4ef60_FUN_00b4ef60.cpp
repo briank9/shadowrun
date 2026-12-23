@@ -1,5 +1,7 @@
-// STATUS: 12.0% hkVersionRegistry::getVersionPath; logic+layout right, but orig keeps toVersion/fromVersion in ebx/ebp and this in edi (ours: this ebx, 0 in ebp, 4*i CSE) - shifts everything
-// FLAGS: /O2 /Gy /arch:SSE2
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Data] Finds the chain of update steps that converts a Havok data file from one version to another, by searching the known updaters backwards from the wanted version.
+// NAME: hkVersionRegistry::getVersionPath
 // Havok hkVersionRegistry::getVersionPath (breadth-first search over updaters)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
@@ -63,6 +65,7 @@ template <typename T> struct hkArray {
 
 enum hkResult { HK_SUCCESS = 0, HK_FAILURE = 1 };
 
+__forceinline bool sameStr(const char* a, const char* b) { return hkString_strCmp(a, b) == 0; }
 struct hkVersionRegistry {
   struct Updater { const char* fromVersion; const char* toVersion; };
   int pad_0[2];
@@ -73,15 +76,15 @@ struct hkVersionRegistry {
 // FUNCTION: 00b4ef60
 hkResult hkVersionRegistry::getVersionPath(const char* fromVersion, const char* toVersion, hkArray<const Updater*>& pathOut) const
 {
-  if (hkString_strCmp(fromVersion, toVersion) == 0) {
+  if (sameStr(fromVersion, toVersion)) {
     return HK_SUCCESS;
   }
   hkArray<int> parent(m_updaters.getSize(), -1);
   hkArray<int> remaining;
   hkArray<int> frontier;
   for (int i = 0; i < m_updaters.getSize(); ++i) {
-    if (hkString_strCmp(toVersion, m_updaters[i]->toVersion) == 0) {
-      if (hkString_strCmp(fromVersion, m_updaters[i]->fromVersion) == 0) {
+    if (sameStr(toVersion, m_updaters[i]->toVersion)) {
+      if (sameStr(fromVersion, m_updaters[i]->fromVersion)) {
         pathOut.pushBack(m_updaters[i]);
         return HK_SUCCESS;
       }
@@ -96,14 +99,10 @@ hkResult hkVersionRegistry::getVersionPath(const char* fromVersion, const char* 
       int ri = remaining[r];
       for (int f = 0; f < frontier.getSize(); ++f) {
         int fi = frontier[f];
-        if (hkString_strCmp(m_updaters[ri]->toVersion, m_updaters[fi]->fromVersion) == 0) {
+        if (sameStr(m_updaters[ri]->toVersion, m_updaters[fi]->fromVersion)) {
           parent[ri] = fi;
-          if (hkString_strCmp(m_updaters[ri]->fromVersion, fromVersion) == 0) {
-            int c = ri;
-            while (c != -1) {
-              pathOut.pushBack(m_updaters[c]);
-              c = parent[c];
-            }
+          if (sameStr(m_updaters[ri]->fromVersion, fromVersion)) {
+            for (int c = ri; c != -1; c = parent[c]) pathOut.pushBack(m_updaters[c]);
             return HK_SUCCESS;
           }
           newFrontier.pushBack(ri);

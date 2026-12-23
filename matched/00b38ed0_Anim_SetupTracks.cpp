@@ -1,5 +1,6 @@
-// STATUS: 13.6% structure/calls/frame layout match; global register permutation (orig ebx=slot ptr, esi=n at entry; ours ebx=shapesB walker) shifts nearly every row, plus canonicalised x87 operand order in the rotate. Variant with Setup inside an inline SetInit scores 18.7% (je layout differs).
-// FLAGS: /O2 /Gy
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Works out how deeply one convex shape overlaps up to two others at the same time, and writes a contact point (position, direction, depth) for each of them.
 // Havok penetration depth for one shape A against up to two shapes B (multi-object EPA): per-B GJK setup in
 // 0x3000-byte stack slots, shared plane search, hull expansion, then contact output.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -35,6 +36,13 @@ template <typename T> __forceinline T* hkAllocateStack(int n) {
 }
 template <typename T> __forceinline void hkDeallocateStack(T* p) { hkThreadMemory::getInstance().deallocateStack(p); }
 
+template <typename T> struct hkLocalBuffer {
+  T* m_buffer;
+  __forceinline hkLocalBuffer(int n) { m_buffer = hkAllocateStack<T>(n); }
+  __forceinline ~hkLocalBuffer() { hkDeallocateStack<T>(m_buffer); }
+  __forceinline T& operator[](int i) { return m_buffer[i]; }
+  __forceinline T* begin() { return m_buffer; }
+};
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
@@ -66,6 +74,20 @@ struct Result { hkVector4 normal, position; float distance; };
 
 void FindPlanePair(const Hull* a, const Hull* b, hkVector4& out, const Face*& fa, const Face*& fb);   // 0xb3a7e0
 
+__forceinline void setRotatedDir(hkVector4& d, const hkTransform& t, const hkVector4& v) {
+  float v0 = v.x; float v1 = v.y; float v2 = v.z;
+  d.x = t.col0.x * v0 + t.col1.x * v1 + t.col2.x * v2;
+  d.y = t.col0.y * v0 + t.col1.y * v1 + t.col2.y * v2;
+  d.z = t.col0.z * v0 + t.col1.z * v1 + t.col2.z * v2;
+  d.w = 0.0f;
+}
+__forceinline void setTransformedPos(hkVector4& d, const hkTransform& t, const hkVector4& v) {
+  float v0 = v.x; float v1 = v.y; float v2 = v.z;
+  d.x = t.col0.x * v0 + t.col1.x * v1 + t.col2.x * v2 + t.trans.x;
+  d.y = t.col0.y * v0 + t.col1.y * v1 + t.col2.y * v2 + t.trans.y;
+  d.z = t.col0.z * v0 + t.col1.z * v1 + t.col2.z * v2 + t.trans.z;
+  d.w = 0.0f;
+}
 struct Slot {
   hkTransform transform;         // +0x00
   hkVector4 radius;              // +0x40
@@ -92,25 +114,15 @@ struct Slot {
     transform = t;
     shapeA = A;
     shapeB = B;
-    radius.setAll(0.01f);
-    radiusSq = 0.0001f;
+    radius.setAll(0.0001f);
+    radiusSq = 0.0001f * 0.0001f;
     zero = 0;
     pa = a;
     pb = b;
     pc = c;
     pcount = &count;
   }
-  int Init(Result* r, int* status);
-  __forceinline int Start(const hkTransform& t, const ConvexShape* A, const ConvexShape* const& B, hkContactPoint* o, Result* r, int* st) {
-    shape = B;
-    out = o;
-    count = 0;
-    Set(t, A, B);
-    if (Init(r, st) == 1) return 1;
-    hull.Setup(a, b, c);
-    return 0;
-  }
-  int InitX(Result* r, int* status);                                         // 0xb383a0
+  int Init(Result* r, int* status);                                          // 0xb383a0
   void getSupport(const hkVector4& dir, Vertex& out);                       // 0xb37780
   int Expand(Hull* hull, const Face* face, const hkVector4& p, int* status); // 0xb378e0
   void GetContact(Hull* hull, const Face* face, Result* result);            // 0xb37ab0
@@ -120,31 +132,31 @@ struct Slot {
 int Anim_SetupTracks(const hkTransform& aTb, const ConvexShape* shapeA, const ConvexShape** shapesB, int numB,
                      const hkTransform& bTa, hkContactPoint** points)
 {
-  Slot* slots = hkAllocateStack<Slot>(numB);
+  hkLocalBuffer<Slot> slots(numB);
   hkVector4 sep;
   {
   int status[2];
   {
     Result res;
-    Slot* s = slots;
+    int n = 0;
     for (int i = 0; i < numB; i++) {
-      s->shape = shapesB[i];
-      s->out = points[i];
-      s->count = 0;
-      s->Set(bTa, shapeA, shapesB[i]);
-      if (s->Init(&res, status) == 1) {
+      Slot& s = slots[n];
+      s.shape = shapesB[i];
+      s.out = points[i];
+      s.count = 0;
+      s.Set(bTa, shapeA, shapesB[i]);
+      if (s.Init(&res, status) == 1) {
         numB--;
       } else {
-        s->hull.Setup(s->a, s->b, s->c);
-        s++;
+        n++;
+        s.hull.Setup(s.a, s.b, s.c);
       }
     }
   }
   if (numB > 2)
     numB = 2;
   else if (numB < 2) {
-    hkDeallocateStack(slots);
-    return 1;
+      return 1;
   }
   status[0] = 0;
   status[1] = 0;
@@ -156,14 +168,13 @@ int Anim_SetupTracks(const hkTransform& aTb, const ConvexShape* shapeA, const Co
       if (status[i] == 2) continue;
       Slot& s = slots[i];
       Hull& hull = s.hull;
-      if (hull.numVertices < 0x37) continue;
+      if (s.hull.numVertices < 0x37) continue;
       Vertex& v = hull.vertices[hull.numVertices++];
       v.flag = 0;
       s.getSupport(s.bestFace->plane, v);
       if (s.Expand(&hull, s.bestFace, v.pos, &status[i]) == 1) {
         if (status[i] != 3) continue;
-        hkDeallocateStack(slots);
-        return 1;
+              return 1;
       }
       again = 1;
     }
@@ -178,20 +189,12 @@ int Anim_SetupTracks(const hkTransform& aTb, const ConvexShape* shapeA, const Co
     Slot& s = slots[i];
     Result res;
     s.GetContact(&s.hull, s.bestFace, &res);
-    hkContactPoint* cp = s.out;
-    cp->normal.x = aTb.col1.x * n.y + aTb.col0.x * n.x + aTb.col2.x * n.z;
-    cp->normal.y = aTb.col1.y * n.y + aTb.col0.y * n.x + aTb.col2.y * n.z;
-    cp->normal.z = aTb.col1.z * n.y + aTb.col0.z * n.x + aTb.col2.z * n.z;
-    cp->normal.w = 0.0f;
+    setRotatedDir(s.out->normal, aTb, n);
     hkVector4 p;
-    p.x = aTb.col1.x * res.position.y + aTb.col0.x * res.position.x + aTb.col2.x * res.position.z + aTb.trans.x;
-    p.y = aTb.col1.y * res.position.y + aTb.col0.y * res.position.x + aTb.col2.y * res.position.z + aTb.trans.y;
-    p.z = aTb.col1.z * res.position.y + aTb.col0.z * res.position.x + aTb.col2.z * res.position.z + aTb.trans.z;
-    p.w = 0.0f;
+    setTransformedPos(p, aTb, res.position);
     float radiusB = s.shape->radius;
-    cp->position = p;
-    cp->normal.w = nw - radiusA - radiusB;
+    s.out->position = p;
+    s.out->normal.w = nw - radiusA - radiusB;
   }
-  hkDeallocateStack(slots);
   return 0;
 }

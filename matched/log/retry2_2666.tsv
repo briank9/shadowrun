@@ -1,0 +1,1 @@
+00b38ed0	100	1200	355	/O2 /Gy /EHs-c-	improved from 13.6%: MATCH; the slot index is advanced before the setup call, stock hkLocalBuffer and stock setRotatedDir/setTransformedPos; two float constants of the old draft corrected; real name unknown
