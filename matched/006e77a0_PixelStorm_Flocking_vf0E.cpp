@@ -1,4 +1,5 @@
-// STATUS: 99.7% one load in the second velocity update of Interact is scheduled two instructions late
+// STATUS: MATCH
+// DOES: [Effects] Moves flocking particles: they repel and attract their neighbours, then steer to a target and join its group.
 // Flocking update: 16 curve evaluations, pairwise forces every tenth call, then steering to the targets.
 #include <math.h>
 
@@ -137,7 +138,11 @@ __forceinline void Interact(Particle* other, const Vec3& pos, Vec3& vel, float d
     Vec3 acceleration = direction * force;
     acceleration.y = 0.0f;
     vel.AddScaled(acceleration, dt);
-    other->velocity.AddScaled(-acceleration, dt);
+    // Equal and opposite push on the neighbour; member-wise, AddScaled here schedules one load too late.
+    acceleration = -acceleration;
+    other->velocity.x += acceleration.x * dt;
+    other->velocity.y += acceleration.y * dt;
+    other->velocity.z += acceleration.z * dt;
 }
 
 // FUNCTION: 006e77a0

@@ -1,6 +1,8 @@
-// STATUS: 99.8% (3176 of 3176 bytes). Left: 6 loads in the two inlined ProfileRecord copy loops use [ofs + data] where the original has [data + ofs].
+// STATUS: MATCH
 // sr::PlayerProfile::ReadProfile(Bitstream*): counterpart of Config::Serialize (0073ffa0), versions 18 to 20.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// NAME: sr::PlayerProfile::ReadProfile
+// DOES: [Data] Loads a saved player profile (settings, options and stored records) from a bit stream.
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
@@ -10,7 +12,15 @@ extern Heap g_heapVal;                                // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, Heap heap);   // 0x4665d0
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
-inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
+// The unused references emit no code. They only add symbols to every inlined copy, which decides the
+// [data + ofs] operand order in the ProfileRecord copy loops (17 to 24 of them work, 13 to 16 fix one loop).
+inline void operator delete[](void* p) {
+  void *const &u0 = g_heap, *const &u1 = g_heap, *const &u2 = g_heap, *const &u3 = g_heap, *const &u4 = g_heap;
+  void *const &u5 = g_heap, *const &u6 = g_heap, *const &u7 = g_heap, *const &u8 = g_heap, *const &u9 = g_heap;
+  void *const &u10 = g_heap, *const &u11 = g_heap, *const &u12 = g_heap, *const &u13 = g_heap, *const &u14 = g_heap;
+  void *const &u15 = g_heap, *const &u16 = g_heap, *const &u17 = g_heap, *const &u18 = g_heap, *const &u19 = g_heap;
+  Mem_FreeOrRelease(p, g_heap);
+}
 inline void* operator new[](unsigned int bytes, Heap& h) {
   void* p = Mem_AllocWithTlsHeap(bytes, h);
   if (!p) throw std::bad_alloc();

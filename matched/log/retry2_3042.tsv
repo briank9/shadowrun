@@ -1,0 +1,1 @@
+006e77a0	100.0	1100	14	default	improved from 99.7%: MATCH; Interact negates the acceleration in place and adds it to other->velocity member by member (no AddScaled call) -> velocity.y load two instructions earlier; constcheck OK
