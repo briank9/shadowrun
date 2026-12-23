@@ -1,0 +1,1 @@
+00bbba80	99.8	120	1500	default	improved from 46.6%: distances declared b before a, zero loaded into a local, component-wise projection with a local copy of the plane normal in the second one, separate copies for the two projections; one pair of conversions swapped before the sign test (first distance and the zero); compiles are scripted variants

@@ -1,0 +1,1 @@
+00bbe940	93.7	155	1490	/O2 /Gy /arch:SSE2	improved from 5.2%: the function is a 4x3 transform of a line followed by the inlined 00bbba80 body for six planes, reading the transformed line each time; left: operand order of length times direction and of the sum with the origin before the inner loop; compiles are scripted variants

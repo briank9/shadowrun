@@ -1,4 +1,5 @@
-// STATUS: 43.0% frame now right (volatile e.val read + volatile (*a)[key]=0 store turn off stack packing, temps unshared); left: loop offset counter should live in the dead ids arg slot, key at esp+0x14, zero register esi vs ebx
+// STATUS: 50.5% same instructions and frame size; left: key and the loop offset have swapped stack slots (0x88/0x14), a and key have swapped registers (ebp/edi)
+// NOTE: the volatile read of val is a no-code knob (it changes the stack slots).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
@@ -36,12 +37,17 @@ template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<
 
 typedef std::map<unsigned int, int, std::less<unsigned int>, GameAlloc<std::pair<const unsigned int, int> > > MapA;
 typedef std::map<unsigned short, int, std::less<unsigned short>, GameAlloc<std::pair<const unsigned short, int> > > MapB;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+extern const float zdum;
+template<class I> __forceinline bool Ne(I x, I y) { return x != y; }
+template<class I, class C> __forceinline bool NeP(I x, C& c) { return x != c.end(); }
+template<class I, class C> __forceinline bool NeR(const I& x, C& c) { return x != c.end(); }
 struct KV { unsigned key; unsigned val; KV(unsigned k, unsigned v) : key(k), val(v) {} };
 struct IdVec { void push_back(const unsigned& v); };   // 0xbd7be0
 struct KVVec { void push_back(const KV& v); };         // 0xbd7b20
 
-struct SetA : MapA { int x, y; SetA() : x(0), y(0) {} };
-struct SetB : MapB { int x, y; SetB() : x(0), y(0) {} };
+struct SetA : MapA { int x, y; SetA() : x(0), y(0) {} __forceinline bool Has(const unsigned& k) { return find(k) != end(); } __forceinline bool HasN(const unsigned& k) { return find(k)._Mynode() != end()._Mynode(); } __forceinline bool HasE(const unsigned& k) { iterator e = end(); iterator it = find(k); return it != e; } __forceinline bool HasI(const unsigned& k) { iterator it = find(k); return it != end(); } };
+struct SetB : MapB { int x, y; SetB() : x(0), y(0) {} __forceinline bool Has(const unsigned short& k) { return find(k) != end(); } __forceinline bool HasN(const unsigned short& k) { return find(k)._Mynode() != end()._Mynode(); } __forceinline bool HasE(const unsigned short& k) { iterator e = end(); iterator it = find(k); return it != e; } __forceinline bool HasI(const unsigned short& k) { iterator it = find(k); return it != end(); } };
 
 struct Thing { int f0; unsigned id; };
 Thing* Check_MatchTypeAndDispatch(unsigned key);
@@ -64,17 +70,17 @@ void Collector::Collect(IdVec* ids, KVVec* pairs, SetA* a, SetB* b)
   if (!b) b = &lb;
   for (int i = 0; i < count; i++) {
     const Elem& e = elems[i];
-    unsigned key = e.key;
-    unsigned val = *(volatile unsigned*)&e.val;
-    Thing* t = Check_MatchTypeAndDispatch(key);
-    bool found = a->find(key) != a->end();
-    if (found != false || (t && b->find((unsigned short)t->id) != b->end())) {
+    unsigned k0 = e.key; unsigned key = k0;
+    unsigned val = *(volatile unsigned*)&elems[i].val;
+    Thing* t = Check_MatchTypeAndDispatch(k0);
+    bool found = a->find(key)._Mynode() != a->end()._Mynode();
+    if (found != false || (t && b->find((unsigned short)t->id)._Mynode() != b->end()._Mynode())) {
       (*a)[key] = 1;
       if (t) (*b)[(unsigned short)t->id] = 1;
     } else {
-      *(volatile int*)&(*a)[key] = 0;
+      (*a)[key] = 0;
       if (t) {
-        ids->push_back(t->id);
+         unsigned id = t->id; ids->push_back(id);
         (*b)[(unsigned short)t->id] = 0;
       } else {
         pairs->push_back(KV(key, val));
