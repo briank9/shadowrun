@@ -1,7 +1,9 @@
-// STATUS: PARTIAL (99.9%, same length) samplePartialPose - left: one instruction, sub ebx,2 where the original has add ebx,-2
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
-// NOTE: more no-code knobs: in the timer macros TM<n> both arms of `if (r & 1)` do the same store; cl merges them after it has chosen the stack slots, so the stamp only counts one more reference.
-// NOTE: no-code knobs: `if (0) ExtUse/ExtI(&x)` (variable stays in memory) and J_(x) = x ? x : x (keeps alpha / 1-alpha as doubles in the loops); three timer stamps reuse the dead `cache` parameter slot.
+// DOES: [Animation] Samples a wavelet-compressed skeletal animation at a time: decompresses the block with the two neighbouring frames (from the chunk cache if there is one), blends them, and writes the pose for the first numTracks tracks.
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
+// FILLER: J_(x) = x ? x : x emits no code; it keeps alpha and 1-alpha as doubles in the blend loops.
+// The body of GetCachedBlock (00a3cb10) must be visible: the timer stamps then reuse the stack slot of `cache`.
 extern "C" const char g_endMarker[]; // 0xf2f250
 #include <intrin.h>
 #include <new>
@@ -11,73 +13,30 @@ extern unsigned long g_hkThreadMemoryTls;   // 0x195b754
 typedef unsigned char hkUint8;
 typedef float hkReal;
 
-template<class T> __forceinline T mA(const T& x, const T& y) { return x > y ? y : x; }
-template<class T> __forceinline const T& mB(const T& x, const T& y) { return x > y ? y : x; }
-template<class T> __forceinline T mC(const T& x, const T& y) { return y < x ? y : x; }
-template<class T> __forceinline T mD(T x, T y) { return x > y ? y : x; }
-template<class T> __forceinline T mE(T x, const T& y) { return x > y ? y : x; }
-template<class T> __forceinline T mF(const T& x, T y) { return x > y ? y : x; }
-template<class T> __forceinline T mG(const T& x, const T& y) { if (x > y) return y; return x; }
-template<class T> __forceinline T mH(const T& x, const T& y) { T r = x; if (r > y) r = y; return r; }
-template<class T> __forceinline T mI(const T& x, const T& y) { return !(x > y) ? x : y; }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
-template<class T> __forceinline T K_(T x) { return x; }
-template<class T> __forceinline const T& Q_(const T& x) { return x; }
-struct RF { hkReal v; };
-__forceinline hkReal dv(const hkReal& a, const hkReal& b) { return a / b; }
-__forceinline double dd(const hkReal& a, const hkReal& b) { return a / b; }
-__forceinline hkReal fdl(const hkReal& d, int n) { return d / (hkReal)(unsigned)n; }
-__forceinline void gfd(const hkReal& time, int np, const hkReal& dur, int& frame, hkReal& r) { hkReal fd = dur / (hkReal)(unsigned)(np - 1); double ff = time / fd; frame = (int)ff; const int last = np - 2; if (frame > last) frame = last; r = (hkReal)(ff - frame); if (r > 1.0f) r = 1.0f; }
-void ExtV(double);
-void ExtI(int*);
-void ExtF(hkReal*);
-template<class T> __forceinline T min2(T x, T y) { return x < y ? x : y; }
-template<class T> __forceinline T min2r(const T& x, const T& y) { return x < y ? x : y; }
-template<class T> __forceinline const T& min2q(const T& x, const T& y) { return x < y ? x : y; }
-__forceinline hkReal lerp1(hkReal a, hkReal b, hkReal ia, hkReal t) { return a * ia + b * t; }
-__forceinline hkReal lerp2(const hkReal& a, const hkReal& b, const hkReal& ia, const hkReal& t) { return a * ia + b * t; }
-void ExtD(double*);
-__forceinline double lf(hkReal a, hkReal b, hkReal ia, double t) { return a * ia + b * t; }
-__forceinline double lg(hkReal a, hkReal b, double ia, double t) { return a * ia + b * t; }
-__forceinline double lh(double a, double b, double ia, double t) { return a * ia + b * t; }
-__forceinline double li(double a, double b, double ia, double t) { return b * t + a * ia; }
-__forceinline double lj(const hkReal& a, const hkReal& b, const hkReal& ia, const double& t) { return b * t + a * ia; }
-struct TimerEntry { const char* name; unsigned int tsc; unsigned int pad; };
-struct TimerListEntry { const char* name; unsigned int tsc; unsigned int pad; const char* nameOfFirstSplit; };
-struct TimerBuf { int pad; TimerEntry* cur; int pad8; TimerEntry* end; };
-void ExtUse(unsigned*); // never called: marks the timer stamp address-taken
-#define TIMER_MARK(label) do {                                            \
-    TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx);                      \
-    TimerEntry* e = tb->cur;                                              \
-    if (e < tb->end) {                                                    \
-        unsigned ticks; if (0) ExtUse(&ticks);                            \
-        e->name = (label);                                                \
-        _ReadWriteBarrier();                                              \
-        ticks = (unsigned)__rdtsc();                                      \
-        _ReadWriteBarrier();                                              \
-        e->tsc = ticks;                                                   \
-        tb->cur = e + 1;                                                  \
-    }                                                                     \
-} while (0)
-#define TIMER_LIST(label, first) do {                                     \
-    TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx);                      \
-    TimerListEntry* e = (TimerListEntry*)tb->cur;                         \
-    if ((TimerEntry*)e < tb->end) {                                       \
-        unsigned ticks; if (0) ExtUse(&ticks);                            \
-        e->name = (label);                                                \
-        e->nameOfFirstSplit = (first);                                    \
-        _ReadWriteBarrier();                                              \
-        ticks = (unsigned)__rdtsc();                                      \
-        _ReadWriteBarrier();                                              \
-        e->tsc = ticks;                                                   \
-        tb->cur = (TimerEntry*)(e + 1);                                   \
-    }                                                                     \
-} while (0)
-
-#define TM0(label, first) do { TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx); TimerListEntry* e = (TimerListEntry*)tb->cur; if ((TimerEntry*)e < tb->end) { unsigned lo; if (0) ExtUse(&lo); e->name = (label); e->nameOfFirstSplit = (first); _ReadWriteBarrier(); unsigned r = (unsigned)__rdtsc(); if (r & 1) { _ReadWriteBarrier(); lo = r; } else { _ReadWriteBarrier(); lo = r; } _ReadWriteBarrier(); e->tsc = lo; tb->cur = (TimerEntry*)(e + 1); } } while (0)
-#define TM1(label) do { TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx); TimerEntry* e = tb->cur; if (e < tb->end) { unsigned lo; if (0) ExtUse(&lo); e->name = (label); _ReadWriteBarrier(); unsigned r = (unsigned)__rdtsc(); if (r & 1) { _ReadWriteBarrier(); lo = r; } else { _ReadWriteBarrier(); lo = r; } _ReadWriteBarrier(); e->tsc = lo; tb->cur = (TimerEntry*)(e + 1); } } while (0)
-#define TM2(label) do { TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx); TimerEntry* e = tb->cur; if (e < tb->end) { unsigned lo; if (0) ExtUse(&lo); e->name = (label); _ReadWriteBarrier(); unsigned r = (unsigned)__rdtsc(); if (r & 1) { _ReadWriteBarrier(); lo = r; } else { _ReadWriteBarrier(); lo = r; } _ReadWriteBarrier(); e->tsc = lo; tb->cur = (TimerEntry*)(e + 1); } } while (0)
-#define TM3(label) do { TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx); TimerEntry* e = tb->cur; if (e < tb->end) { unsigned lo; if (0) ExtUse(&lo); e->name = (label); _ReadWriteBarrier(); unsigned r = (unsigned)__rdtsc(); if (r & 1) { _ReadWriteBarrier(); lo = r; } else { _ReadWriteBarrier(); lo = r; } _ReadWriteBarrier(); e->tsc = lo; tb->cur = (TimerEntry*)(e + 1); } } while (0)
+struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
+struct TimerCommand {
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
+    }
+};
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tlsIdx); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 struct hkThreadMemory {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual void* onStackOverflow(int nbytes);           // +0x14
@@ -211,9 +170,9 @@ struct hkWaveletSkeletalAnimation : hkSkeletalAnimation {
 };
 struct hkaChunkCache;
 struct SampleContext { hkaChunkCache* m_cache; };
-hkReal* GetCachedBlock(const hkWaveletSkeletalAnimation* self, unsigned frame, int numTracks, SampleContext* ctx); // 00a3cb10
+
 static __declspec(noinline) void DecompressBlockCacheWavelet(const hkWaveletSkeletalAnimation* o, unsigned int frame, float* out, unsigned int numTracks) {
-    TIMER_MARK("TtdecompressBlockCacheW");
+    HK_TIMER("TtdecompressBlockCacheW");
     int base = (int)o->m_buffer;
     BlockInfo bp;
     bp.m_numTracks = numTracks;
@@ -226,36 +185,49 @@ static __declspec(noinline) void DecompressBlockCacheWavelet(const hkWaveletSkel
     const int* blockOffsets = (const int*)(o->m_blockIndexIdx + base);
     bp.m_data = (const unsigned char*)(blockOffsets[frame / (unsigned)o->m_blockSize] + o->m_4c + base);
     readBlock(bp, out);
-    TIMER_MARK(g_endMarker);
+    HK_TIMER(g_endMarker);
 }
 
-#define TIMER_AT(label, t) do { TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx); TimerEntry* e = tb->cur; if (e < tb->end) { e->name = (label); _ReadWriteBarrier(); t = (unsigned)__rdtsc(); _ReadWriteBarrier(); e->tsc = t; tb->cur = e + 1; } } while (0)
-#define TIMER_LAT(label, first, t) do { TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx); TimerListEntry* e = (TimerListEntry*)tb->cur; if ((TimerEntry*)e < tb->end) { e->name = (label); e->nameOfFirstSplit = (first); _ReadWriteBarrier(); t = (unsigned)__rdtsc(); _ReadWriteBarrier(); e->tsc = t; tb->cur = (TimerEntry*)(e + 1); } } while (0)
+struct hkaChunkCache { virtual void v0(); virtual void v1(); virtual float* getChunk(int key, int size); virtual float* allocateChunk(int key, int size); };
+ hkReal* GetCachedBlock(const hkWaveletSkeletalAnimation* self, unsigned frame, int numTracks, SampleContext* ctx) {
+    HK_TIMER("TtcacheW");
+    int bs = self->m_blockSize;
+    int key = (int)(frame / (unsigned)bs) * (self->m_numTracks + 1) + (int)self;
+    int size = bs * numTracks * sizeof(float);
+    float* chunk = ctx->m_cache->getChunk(key, size);
+    if (!chunk) {
+        chunk = ctx->m_cache->allocateChunk(key, size);
+        if (!chunk) { HK_TIMER(g_endMarker); return 0; }
+        DecompressBlockCacheWavelet(self, frame, chunk, numTracks);
+    }
+    HK_TIMER(g_endMarker);
+    return chunk;
+}
 // FUNCTION: 00a3cc20
 void hkWaveletSkeletalAnimation::samplePartialPose(hkReal time, unsigned numTracks, hkQsTransform* out, hkaChunkCache* cache) const
 {
     
-    TM0("LtSampleWave", "StStaticW");
+    HK_TIMER_BEGIN_LIST("LtSampleWave", "StStaticW");
     const unsigned nd = m_numDynamicDofs; unsigned numDofs = nd;
     const unsigned short* masks = (const unsigned short*)(m_buffer + m_staticMaskIdx);
     if (numTracks != m_numTracks) { DofCounts counts; getNumDynamicDofs(masks, numTracks, &counts); numDofs = counts.m_translation + counts.m_rotation + counts.m_scale; }
-    TM1("StDecompressW");
-    int np = m_numPoses; hkReal fdA[1]; fdA[0] = m_duration / (hkReal)(unsigned)(np - 1); const hkReal& frameDelta = fdA[0]; const double ff = time / frameDelta; int frA[1]; frA[0] = (int)ff; int& frame = frA[0]; np += -2; if (frame > np) frame = np; hkReal r = (hkReal)(ff - frame); if (r > 1.0f) r = 1.0f; const double alpha = r; const hkReal invAlpha = (hkReal)(1.0f - alpha);
+    HK_TIMER("StDecompressW");
+    const int np = m_numPoses; hkReal fdA[1]; fdA[0] = m_duration / (hkReal)(unsigned)(np - 1); const hkReal& frameDelta = fdA[0]; const double ff = time / frameDelta; int frame = (int)ff; const int last = np - 2; if (frame > last) frame = last; hkReal r = (hkReal)(ff - frame); if (r > 1.0f) r = 1.0f; const double alpha = r; const hkReal invAlpha = (hkReal)(1.0f - alpha);
     hkLocalBuffer<hkReal> blockBuffer(m_blockSize * numDofs);
     hkLocalBuffer<hkReal> dofBuffer(numDofs);
     hkReal* blockData = blockBuffer.begin(); hkReal* dofs = dofBuffer.begin();
     hkReal* data = 0; if (cache) data = GetCachedBlock(this, frame, nd, (SampleContext*)&cache); if (!data) { DecompressBlockCacheWavelet(this, frame, blockData, numDofs); data = blockData; }
-    TM2("StInterp");
+    HK_TIMER("StInterp");
     int index = frame % m_blockSize; if (index + 1 != m_blockSize) {
         for (unsigned i = 0; i < numDofs; ++i) { const double ia = invAlpha; dofs[i] = (hkReal)(data[index + 1] * J_(alpha) + data[index] * ia); index += m_blockSize; }
     } else {
         for (unsigned i = 0; i < numDofs; ++i) { const double ia = invAlpha; dofs[i] = (hkReal)(data[index] * J_(ia)); index += m_blockSize; }
-        TM3("StDecompressW");
+        HK_TIMER("StDecompressW");
         frame += 1; index = 0; data = 0;  if (cache) data = GetCachedBlock(this, frame, nd, (SampleContext*)&cache); if (!data) { DecompressBlockCacheWavelet(this, frame, blockData, numDofs); data = blockData; }
-        TIMER_AT("StInterp", (unsigned&)cache);
+        HK_TIMER("StInterp");
         for (unsigned i = 0; i < numDofs; ++i) { dofs[i] += data[index] * alpha; index += m_blockSize; }
     }
-    TIMER_AT("StRecomposeW", (unsigned&)cache);
+    HK_TIMER("StRecomposeW");
     MaskInfo mi; mi.m_numTracks = numTracks; mi.m_static = (const hkReal*)(m_buffer + m_staticDofsIdx); mi.m_masks = masks; recompose(&mi, dofs, out);
-    TIMER_AT("lt", (unsigned&)cache);
+    HK_TIMER("lt");
 }

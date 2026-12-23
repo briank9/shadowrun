@@ -1,4 +1,4 @@
-// STATUS: 99.5% (exact size; 4 of 600 instructions differ: register of the schema argument of hkGetMotorJacobians)
+// STATUS: MATCH
 // DOES: [Physics] Prepares the solver rows of a powered (motorised) chain, e.g. a ragdoll: ball socket rows, motor rows and motor targets per link.
 // NAME: hkPoweredChainData::buildJacobian
 // COMPILER: RTM
@@ -145,7 +145,7 @@ struct hkConstraintQueryIn {
 };
 struct hkJacobianElement { __forceinline hkVector4& getAngular(int i) { return m_angular[i]; } hkVector4 m_angular[2]; };
 struct hkBallSocketJacobian { char m_data[0x90]; };
-struct hkConstraintQueryOut { __forceinline void* getSchemas() const { return m_jacobianSchemas; } void* m_jacobianSchemas; };
+struct hkConstraintQueryOut { void* m_jacobianSchemas; };
 struct hkMotorInput {
     hkReal m_virtualMass;
     const hkConstraintQueryIn* m_stepInfo;
@@ -208,6 +208,15 @@ struct hkPoweredChainData {
     hkReal m_maxErrorDistance;           // 0x3c
 };
 
+// Returns the ball socket rows and hands back the schema buffer for the motor rows. As an inline function it makes cl
+// read the schema pointer before the result is stored (ecx instead of eax).
+static __forceinline hkBallSocketJacobian* beginJacobians(hkConstraintQueryOut& out, void*& schemas)
+{
+    hkBallSocketJacobian* ballSocket = hkGetBallSocketJacobians(out.m_jacobianSchemas);
+    schemas = out.m_jacobianSchemas;
+    return ballSocket;
+}
+
 // FUNCTION: 00ab5250 ?buildJacobian@hkPoweredChainData@@UAEXABUhkConstraintQueryIn@@AAUhkConstraintQueryOut@@@Z
 void hkPoweredChainData::buildJacobian(const hkConstraintQueryIn& in, hkConstraintQueryOut& out)
 {
@@ -232,8 +241,9 @@ void hkPoweredChainData::buildJacobian(const hkConstraintQueryIn& in, hkConstrai
 
     localIn.m_rhsFactor = localIn.m_microStepInvDeltaTime;
     localIn.m_virtMassFactor = 1.0f;
-    hkBallSocketJacobian* ballSocket = hkGetBallSocketJacobians(out.m_jacobianSchemas);
-    hkJacobianElement* motorJac = hkGetMotorJacobians(out.getSchemas(), numConstraints);
+    void* schemas;
+    hkBallSocketJacobian* ballSocket = beginJacobians(out, schemas);
+    hkJacobianElement* motorJac = hkGetMotorJacobians(schemas, numConstraints);
 
     for (int i = 0; i < numConstraints; i++)
     {

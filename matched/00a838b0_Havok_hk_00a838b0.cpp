@@ -1,42 +1,36 @@
-// STATUS: 98.2% (7.1% -> 98.2%)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NAME: hkpHeightFieldAgent::getClosestPoints
 // DOES: [Physics] Transforms the collision spheres of a convex shape into height field space, collides them with the height field, and reports a contact point for each sphere within the tolerance.
-// NOTE: if (0) ExtUse makes no code; it only marks the timer stamp as address-taken. Left: slots of five scalar temps, two commuted addresses.
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
+// FILLER: J_(x) = x ? x : x emits no code; on the transformSpheres output and on the tolerance it fixes the base/index order of one lea and the x87 operand order.
+// NOTE: _setTransformedPos2 is _setTransformedPos with the first product in parentheses (x87 load order).
 // FUNCTION: 00a838b0
-#include <intrin.h>
-void ExtUse(void*);
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long g_timerTlsIdx; // 0x195b8f8
-struct TimerEntry { const char* name; unsigned int time; unsigned int pad; };
-struct TimerBuf { int pad0; TimerEntry* cur; int pad8; TimerEntry* end; };
-static __forceinline void timerPush(const char* name, unsigned int& lo) {
-  TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
-  TimerEntry* e = tb->cur;
-  if (e < tb->end) {
-    e->name = name;
-    _ReadWriteBarrier();
-    lo = (unsigned int)__rdtsc();
-    _ReadWriteBarrier();
-    e->time = lo;
-    tb->cur = e + 1;
-  }
-}
-struct TimerListEntry { const char* name; unsigned int time; unsigned int pad; const char* first; };
-static __forceinline void timerList(const char* name, const char* first, unsigned int& lo) {
-  TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
-  TimerListEntry* e = (TimerListEntry*)tb->cur;
-  if (e < (TimerListEntry*)tb->end) {
-    e->name = name;
-    e->first = first;
-    _ReadWriteBarrier();
-    lo = (unsigned int)__rdtsc();
-    _ReadWriteBarrier();
-    e->time = lo;
-    tb->cur = (TimerEntry*)(e + 1);
-  }
-}
+struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
+struct TimerCommand {
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
+    }
+};
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_timerTlsIdx); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 
 struct hkThreadMemory {
@@ -88,6 +82,7 @@ __declspec(align(16)) struct hkVector4 {
   inline hkReal& operator()(int i) { return (&x)[i]; }
   inline const hkReal& operator()(int i) const { return (&x)[i]; }
   __forceinline void _setRotatedDir(const hkTransform& t, const hkVector4& v);
+  __forceinline void _setTransformedPos2(const hkTransform& t, const hkVector4& v);
   __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
 };
 struct hkMatrix3 {
@@ -130,6 +125,14 @@ __forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkV
   d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
   d(3) = 0;
 }
+__forceinline void hkVector4::_setTransformedPos2(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = (t(0,0)*v0) + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+  d(1) = (t(1,0)*v0) + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
+  d(2) = (t(2,0)*v0) + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+  d(3) = 0;
+}
 __forceinline void hkVector4::_setRotatedDir(const hkTransform& t, const hkVector4& v) {
   hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
   hkVector4& d = *this;
@@ -138,6 +141,7 @@ __forceinline void hkVector4::_setRotatedDir(const hkTransform& t, const hkVecto
   d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2;
   d(3) = 0;
 }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 __forceinline void transformSpheres(const hkTransform& t, const hkVector4* spheresIn, int numSpheres, hkVector4* spheresOut)
 {
   hkTransform un = t;
@@ -168,8 +172,7 @@ struct hkCdPoint {
 struct hkCdPointCollector { virtual ~hkCdPointCollector() {} virtual void addCdPoint(const hkCdPoint& point) = 0; };
 void getClosestPoints(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkCdPointCollector& collector)
 {
-  unsigned int loa; if (0) ExtUse(&loa);
-  timerList("LtHeightField", "StbTA", loa);
+  HK_TIMER_BEGIN_LIST("LtHeightField", "StbTA")
   const hkConvexShape* shapeA = static_cast<const hkConvexShape*>(bodyA.getShape());
   const hkHeightFieldShape* shapeB = static_cast<const hkHeightFieldShape*>(bodyB.getShape());
   {
@@ -177,11 +180,11 @@ void getClosestPoints(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkColl
   bTa.setMulInverseMul(bodyB.getTransform(), bodyA.getTransform());
   int numSpheres = shapeA->getNumCollisionSpheres();
   hkLocalBuffer<hkVector4> sphereBuffer(numSpheres);
-  timerPush("StgetSpheres", loa);
+  HK_TIMER("StgetSpheres")
   const hkVector4* spheres = shapeA->getCollisionSpheres(sphereBuffer.m_data);
-  timerPush("Sttransform", loa);
-  transformSpheres(bTa, spheres, numSpheres, sphereBuffer.m_data);
-  timerPush("Stcollide", loa);
+  HK_TIMER("Sttransform")
+  transformSpheres(bTa, spheres, numSpheres, J_(sphereBuffer.m_data));
+  HK_TIMER("Stcollide")
   hkLocalBuffer<hkVector4> planes(numSpheres);
   {
     hkCollideSpheresInput in;
@@ -190,9 +193,9 @@ void getClosestPoints(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkColl
     in.m_spheres = sphereBuffer.m_data;
     shapeB->collideSpheres(in, planes.m_data);
   }
-  timerPush("Stexamine", loa);
+  HK_TIMER("Stexamine")
   {
-    const hkReal tolerance = input.getTolerance();
+    const hkReal tolerance = J_(input.getTolerance());
     const hkVector4* sphere = sphereBuffer.m_data;
     const hkVector4* plane = planes.m_data;
     int i = numSpheres;
@@ -200,7 +203,7 @@ void getClosestPoints(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkColl
       if ((*plane)(3) <= tolerance) {
         hkCdPoint point(bodyA, bodyB);
         hkVector4 pos; pos.setAddMul4(*sphere, *plane, -(*sphere)(3) - (*plane)(3));
-        point.m_contact.m_position._setTransformedPos(bodyB.getTransform(), pos);
+        point.m_contact.m_position._setTransformedPos2(bodyB.getTransform(), pos);
         point.m_contact.m_separatingNormal._setRotatedDir(*bodyB.m_motion, *plane);
         point.m_contact.m_separatingNormal(3) = (*plane)(3);
         collector.addCdPoint(point);
@@ -209,5 +212,5 @@ void getClosestPoints(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkColl
     }
   }
   }
-  timerPush("lt", loa);
+  HK_TIMER("lt")
 }

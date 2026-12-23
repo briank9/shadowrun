@@ -532,3 +532,29 @@ hard_530	00b19700	Havok::hk_00b19700	343	RTM alone solves it
 hard_531	00b68ca0	hkVehicleRaycastWheelCollide::vf02	742	RTM alone solves it
 hard_532	00b6f190	hkVehicleData::vf02	1745	98.1% with RTM (was 71.2%)
 hard_533	00b434c0	Havok::hk_00b434c0	643	96.6% with RTM (was 18.2%)
+hard_534	00af4c80	Havok::Tt_SortList3Profiled	615	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_535	00a680b0	hkConvexVerticesShape::vf07	619	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_536	00a5f1a0	Havok::hk_00a5f1a0	649	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_537	00a5d630	hkPackedConvexVerticesShape::vf07	623	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_538	00aa96d0	Havok::LthkWorld::getPenetrations	480	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_539	00aa94f0	Havok::LthkWorld::getClosestPoints	471	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_540	00a94ff0	hkGskfAgent::vf05	521	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_541	00a6c610	hkBoxShape::vf07	1137	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_542	00a7ebe0	hkSphereTriangleAgent::vf05	710	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_543	00a7c540	hkSphereBoxAgent::vf05	1180	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_544	00a7e430	Havok::hk_00a7e430	684	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_545	00a6dda0	Havok::MeshShape::vf07	371	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_546	00ada320	Havok_FUN_00ada320	630	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_547	00adc150	Havok::Anim_IntegrateActions	1114	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_548	00a8d770	Havok::hk_00a8d770	536	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_549	00a8d560	Havok::hk_00a8d560	520	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_550	00a8d380	Havok::hk_00a8d380	472	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_551	00a88440	hkTransformAgent::vf05	546	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_552	00a41d60	Havok::hk_00a41d60	627	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_553	00ad9c60	hkDeferredConstraintOwner::ctor_dtor	1129	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_554	00a93340	hkSimpleClosestContactCollector::ctor_dtor	371	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_555	00aa98b0	Havok::World_UpdateFilterTree	888	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_556	00a8a840	Havok::hk_00a8a840	494	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_557	00a5f480	hkMultiSphereShape::vf03	324	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_558	00aa4fa0	Havok_FUN_00aa4fa0	148	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first
+hard_559	00a79b40	Havok::hk_00a79b40	819	old __rdtsc timer: use the marked Havok asm timer form (00a41340) first

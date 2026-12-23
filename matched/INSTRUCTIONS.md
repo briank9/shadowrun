@@ -3845,3 +3845,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `mov eax,[ebp]; mov edx,[eax+N]; call edx` with eax and edx swapped -> a getter instead of the field in the compare before it. Two globals loaded A, B but stored B, A -> assign B first (0072d680).
 - insndiff masks rows with relocations: swapped vtable stores show only in check.py's own listing (0072d680).
 - OPEN, matched/scratch/hard_near_e/notes.md: 007cfbb0 compare reads [this+60h]; 008befb0 which x offset stays in a register.
+
+## LESSONS: REPLACE THE __rdtsc TIMER FIRST (Dec 23; 00a41340, 00a3cc20 99.9, 00a84690 99.5, 00a838b0 98.2, 00ab5250 99.5 -> all 100%)
+- Havok function with a timer where only stamp slots, x87 temporaries or a few registers differ -> drop the `__rdtsc` version with all its slot tricks (unions, barriers, volatile) and use the `setTime()` member with the marked asm, plus `getEnd` / `memoryAvailable` / `setEnd` getters. It fixed most or all slots in four of four functions. Converter: matched/scratch/hard_near_b/tm.py; copy the form from 00a41340.
+- Stamps in the home slot of another parameter -> the callee that takes that parameter's address was visible: put its real body in the file, test quickly with `__declspec(noalias)` (00a3cc20).
+- `add ebx,-2` where ours has `sub ebx,2` -> `const int last = np - 2; if (frame > last) frame = last;` (00a3cc20).
+- `mov ecx,[ebp+c]; mov ecx,[ecx]` with the previous call's result stored only after the pushes -> an inline helper that makes the call, reads the member into an output reference and returns the result (00ab5250, RTM).
+- `[a+b]` against `[b+a]`, or x87 order flipped far from any edit -> a joint random search over the possible spots (evo.py, then min.py to drop what is not needed), since single changes mislead (00a84690).
+- refcheck.py baseline is 910: 00ab5250 adds three more rows of the known hkQuaternion::setMul clash.

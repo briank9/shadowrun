@@ -1,7 +1,8 @@
-// STATUS: PARTIAL (99.9%, same length) samplePartialPose - left: stack slot of the last timer stamp
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
-// NOTE: more no-code knobs: in the timer macros TM<n> both arms of `if (r & 1)` do the same store; cl merges them after it has chosen the stack slots, so the stamp only counts one more reference.
-// NOTE: no-code knobs: `if (0) ExtUse(&ticks)` (timer stamp stays in memory) and J_(x) = x ? x : x (keeps alpha / 1-alpha as doubles in the loops).
+// DOES: [Animation] Samples a delta-compressed skeletal animation at a time: decompresses the block with the two neighbouring frames (from the chunk cache if there is one), blends them, and writes the pose for the first numTracks tracks.
+// NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
+// FILLER: J_(x) = x ? x : x emits no code; it keeps alpha and 1-alpha as doubles in the blend loops.
 extern "C" const char g_endMarker[]; // 0xf2f250
 #include <intrin.h>
 #include <new>
@@ -11,77 +12,30 @@ extern unsigned long g_hkThreadMemoryTls;   // 0x195b754
 typedef unsigned char hkUint8;
 typedef float hkReal;
 
-template<class T> __forceinline T mA(const T& x, const T& y) { return x > y ? y : x; }
-template<class T> __forceinline const T& mB(const T& x, const T& y) { return x > y ? y : x; }
-template<class T> __forceinline T mC(const T& x, const T& y) { return y < x ? y : x; }
-template<class T> __forceinline T mD(T x, T y) { return x > y ? y : x; }
-template<class T> __forceinline T mE(T x, const T& y) { return x > y ? y : x; }
-template<class T> __forceinline T mF(const T& x, T y) { return x > y ? y : x; }
-template<class T> __forceinline T mG(const T& x, const T& y) { if (x > y) return y; return x; }
-template<class T> __forceinline T mH(const T& x, const T& y) { T r = x; if (r > y) r = y; return r; }
-template<class T> __forceinline T mI(const T& x, const T& y) { return !(x > y) ? x : y; }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
-template<class T> __forceinline T K_(T x) { return x; }
-template<class T> __forceinline const T& Q_(const T& x) { return x; }
-struct RF { hkReal v; };
-__forceinline hkReal dv(const hkReal& a, const hkReal& b) { return a / b; }
-__forceinline double dd(const hkReal& a, const hkReal& b) { return a / b; }
-__forceinline hkReal fdl(const hkReal& d, int n) { return d / (hkReal)(unsigned)n; }
-__forceinline void gfd(const hkReal& time, int np, const hkReal& dur, int& frame, hkReal& r) { hkReal fd = dur / (hkReal)(unsigned)(np - 1); double ff = time / fd; frame = (int)ff; const int last = np - 2; if (frame > last) frame = last; r = (hkReal)(ff - frame); if (r > 1.0f) r = 1.0f; }
-void ExtV(double);
-template<class T> __forceinline T mC2(const T& x, T y) { return y < x ? y : x; }
-template<class T> __forceinline T mF2(const T& x, T y) { if (x > y) return y; return x; }
-template<class T> __forceinline T mF3(const T& x, T y) { return x <= y ? x : y; }
-template<class T> __forceinline T mR(const T& x, const T y) { const T& z = x; return z > y ? y : z; }
-template<class T> __forceinline T mS(const T& x, T y) { return y >= x ? x : y; }
-template<class T> __forceinline T mT(T y, const T& x) { return x > y ? y : x; }
-template<class T> __forceinline T mU(T y, const T& x) { return y < x ? y : x; }
-void ExtI(int*);
-void ExtF(hkReal*);
-template<class T> __forceinline T min2(T x, T y) { return x < y ? x : y; }
-template<class T> __forceinline T min2r(const T& x, const T& y) { return x < y ? x : y; }
-template<class T> __forceinline const T& min2q(const T& x, const T& y) { return x < y ? x : y; }
-__forceinline hkReal lerp1(hkReal a, hkReal b, hkReal ia, hkReal t) { return a * ia + b * t; }
-__forceinline hkReal lerp2(const hkReal& a, const hkReal& b, const hkReal& ia, const hkReal& t) { return a * ia + b * t; }
-void ExtD(double*);
-__forceinline double lf(hkReal a, hkReal b, hkReal ia, double t) { return a * ia + b * t; }
-__forceinline double lg(hkReal a, hkReal b, double ia, double t) { return a * ia + b * t; }
-__forceinline double lh(double a, double b, double ia, double t) { return a * ia + b * t; }
-__forceinline double li(double a, double b, double ia, double t) { return b * t + a * ia; }
-__forceinline double lj(const hkReal& a, const hkReal& b, const hkReal& ia, const double& t) { return b * t + a * ia; }
-struct TimerEntry { const char* name; unsigned int tsc; unsigned int pad; };
-struct TimerListEntry { const char* name; unsigned int tsc; unsigned int pad; const char* nameOfFirstSplit; };
-struct TimerBuf { int pad; TimerEntry* cur; int pad8; TimerEntry* end; };
-void ExtUse(unsigned*); // never called: marks the timer stamp address-taken
-#define TIMER_MARK(label) do {                                            \
-    TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx);                      \
-    TimerEntry* e = tb->cur;                                              \
-    if (e < tb->end) {                                                    \
-        unsigned ticks; if (0) ExtUse(&ticks);                            \
-        e->name = (label);                                                \
-        _ReadWriteBarrier();                                              \
-        ticks = (unsigned)__rdtsc();                                      \
-        _ReadWriteBarrier();                                              \
-        e->tsc = ticks;                                                   \
-        tb->cur = e + 1;                                                  \
-    }                                                                     \
-} while (0)
-#define TIMER_LIST(label, first) do {                                     \
-    TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx);                      \
-    TimerListEntry* e = (TimerListEntry*)tb->cur;                         \
-    if ((TimerEntry*)e < tb->end) {                                       \
-        unsigned ticks; if (0) ExtUse(&ticks);                            \
-        e->name = (label);                                                \
-        e->nameOfFirstSplit = (first);                                    \
-        _ReadWriteBarrier();                                              \
-        ticks = (unsigned)__rdtsc();                                      \
-        _ReadWriteBarrier();                                              \
-        e->tsc = ticks;                                                   \
-        tb->cur = (TimerEntry*)(e + 1);                                   \
-    }                                                                     \
-} while (0)
-
-#define TM0(label, first) do { TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx); TimerListEntry* e = (TimerListEntry*)tb->cur; if ((TimerEntry*)e < tb->end) { unsigned lo; if (0) ExtUse(&lo); e->name = (label); e->nameOfFirstSplit = (first); _ReadWriteBarrier(); unsigned r = (unsigned)__rdtsc(); if (r & 1) { _ReadWriteBarrier(); lo = r; } else { _ReadWriteBarrier(); lo = r; } _ReadWriteBarrier(); e->tsc = lo; tb->cur = (TimerEntry*)(e + 1); } } while (0)
+struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } };
+struct TimerCommand {
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
+    }
+};
+struct TimerListCommand : TimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tlsIdx); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define HK_TIMER_BEGIN_LIST(NAME1, NAME2) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerListCommand* h = reinterpret_cast<TimerListCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+#define HK_TIMER(NAME) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { TimerCommand* h = reinterpret_cast<TimerCommand*>(mStream.getEnd()); h->m_commandAndMonitor = NAME; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 struct hkThreadMemory {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual void* onStackOverflow(int nbytes);           // +0x14
@@ -231,15 +185,7 @@ struct hkaChunkCache;
 struct SampleContext { hkaChunkCache* m_cache; };
 hkReal* GetCachedBlock(const hkDeltaCompressedSkeletalAnimation* self, unsigned frame, int numTracks, SampleContext* ctx); // 00a40ca0
 static __declspec(noinline) void DecompressBlockCache(const hkDeltaCompressedSkeletalAnimation* o, unsigned int frame, float* out, unsigned int numTracks) {
-        TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx);
-        TimerEntry* e = tb->cur;
-        if (e < tb->end) {
-            e->name = "TtdecompressBlockCacheD";
-            _ReadWriteBarrier();
-            volatile unsigned int tsc = (unsigned int)__rdtsc();
-            e->tsc = tsc;
-            tb->cur = e + 1;
-        }
+        HK_TIMER("TtdecompressBlockCacheD")
 unsigned int blockIdx = frame / (unsigned int)o->m_blockSize; int count = o->m_blockSize; if (count > o->m_numPoses) { count = o->m_numPoses; blockIdx = 0; } if ((int)(o->m_blockSize * blockIdx) + count > o->m_numPoses) count = o->m_numPoses - o->m_blockSize * blockIdx; int blockSize = o->m_blockSize;
         int base = (int)o->m_buffer;
         BlockInfo bp;
@@ -254,20 +200,12 @@ unsigned int blockIdx = frame / (unsigned int)o->m_blockSize; int count = o->m_b
         bp.m_data = (const unsigned char*)( o->m_54 * (int)blockIdx + o->m_3c + base);
         readBlock(bp, out);
 
-        TimerBuf* tb2 = (TimerBuf*)TlsGetValue(g_tlsIdx);
-        TimerEntry* e2 = tb2->cur;
-        if (e2 < tb2->end) {
-            e2->name = g_endMarker;
-            _ReadWriteBarrier();
-            volatile unsigned int tsc = (unsigned int)__rdtsc();
-            e2->tsc = tsc;
-            tb2->cur = e2 + 1;
-        }
+        HK_TIMER(g_endMarker)
     }
 // FUNCTION: 00a41340
 void hkDeltaCompressedSkeletalAnimation::samplePartialPose(hkReal time, unsigned numTracks, hkQsTransform* out, hkaChunkCache* cache) const
 {
-    TM0("LtSampleDelta", "StTrackAnalysis");
+    HK_TIMER_BEGIN_LIST("LtSampleDelta", "StTrackAnalysis");
     const unsigned nd = m_numDynamicDofs; unsigned numDofs = nd;
     const unsigned short* masks = (const unsigned short*)(m_buffer + m_staticMaskIdx);
     if (numTracks != m_numTracks) { DofCounts counts; getNumDynamicDofs(masks, numTracks, &counts); numDofs = counts.m_translation + counts.m_rotation + counts.m_scale; }
@@ -282,7 +220,7 @@ void hkDeltaCompressedSkeletalAnimation::samplePartialPose(hkReal time, unsigned
         frame += 1; index = 0; hkReal* data = 0; if (cache) data = GetCachedBlock(this, frame, nd, (SampleContext*)&cache); if (!data) { DecompressBlockCache(this, frame, blockData.begin(), numDofs); data = blockData.begin(); }
         for (unsigned i = 0; i < numDofs; ++i) { dofs[i] += data[index] * alpha; index += m_blockSize; }
     }
-    TIMER_MARK("StRecomposeD");
+    HK_TIMER("StRecomposeD");
     MaskInfo mi; mi.m_numTracks = numTracks; mi.m_static = (const hkReal*)(m_buffer + m_staticDofsIdx); mi.m_masks = masks; recompose(&mi, dofs.begin(), out);
-    TIMER_MARK("lt");
+    HK_TIMER("lt");
 }
