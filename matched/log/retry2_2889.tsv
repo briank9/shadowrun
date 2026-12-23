@@ -1,0 +1,1 @@
+00695a60	100.0	1500	1100	default	improved from 26.5%: MATCH. One flags = 0 after the whole if/else with return in the 0x20 arm (compiler copies it into the arms), deadline as a type with operator=(unsigned), RespName(), Sequence() and GetSession() getters. The log macro already was a plain block. Seconds and compiles estimated

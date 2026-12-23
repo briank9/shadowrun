@@ -1,4 +1,5 @@
-// STATUS: 33.4% - unneeded volatile removed; Range scoring. Persistent zero register and different loop addressing shift the comparison code (2085 vs 2076 bytes).
+// STATUS: MATCH
+// DOES: [AI] Scores the two equipped items by target distance, their range and remaining fraction; returns 1 when item 1 beats item 0.
 #include <math.h>
 
 struct Vec3 {
@@ -26,6 +27,7 @@ struct Context {
     ClassInfo* type;
     char padc[0x48-0xc];
     Vec3 point;
+    const Vec3& Point() const { return point; }
 };
 struct State { char pad0[0xa8]; int mode; };
 extern State* g_state;
@@ -182,8 +184,9 @@ int sr::srAI::UpdateRangeTarget() {
     float distance;
     if (owner && context && owner->state == 4 && context->type->IsA(g_type)) {
         usePoint = true;
-        const Vec3& point = owner->Point(this, context->point);
-        distance = (point - GetPosition()->pos).Length();
+        const Vec3& point = owner->Point(this, context->Point());
+        Position* q = GetPosition();
+        distance = (point - q->pos).Length();
     } else {
         target = GetTarget(true);
         if (!target) return 0;
@@ -203,8 +206,7 @@ int sr::srAI::UpdateRangeTarget() {
     penalties[1] = b->items[1]->penalty;
     float score[2];
     score[0] = score[1] = 0.0f;
-    for (int left = 2; left; --left) {
-        int i = 2 - left;
+    for (int i = 0; i < 2; ++i) {
         if (b->special[i]) {
             if (distance < 5.0f) score[i] += 3000.0f;
             else if (distance < 10.0f)
@@ -238,7 +240,8 @@ int sr::srAI::UpdateRangeTarget() {
             } else score[i] = 0.0f;
             if (!target && body->state != 1 && GetPath()->Active()) {
                 Position* p = GetPosition();
-                if ((GetPath()->Get()->pos - p->pos).LengthSquared() > 400.0f)
+                PathPoint* q = GetPath()->Get();
+                if ((q->pos - p->pos).LengthSquared() > 400.0f)
                     score[i] /= float(penalties[i] + 1);
             }
         }

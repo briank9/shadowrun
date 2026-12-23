@@ -1,0 +1,1 @@
+004d82f0	94.3	2700	3300	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 23.0%: volatile static cache, repeater local inside the log macro with a J_ join (no-code knob), IsServer() getter, SSE2 flag; size right, left: ebx and edi swapped between dst and its id. Seconds and compiles estimated
