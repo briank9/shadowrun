@@ -1,0 +1,2066 @@
+# Lessons from pull requests
+
+Compiler lessons copied from the descriptions of merged pull requests, newest first (made by tools/match/pr_lessons.py).
+They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
+and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
+
+## PR 2519: retry2_2376: 1 match (was tagged RTM)
+
+- RTM sign: `mov r,imm` for a small constant while another register is known to be 0. SP1 writes `lea r,[x+n]`. SP1 does give `mov eax,0x40` when the compare uses the same register (`cmp esi,eax`), so check the compare before calling it RTM.
+- `fld [m]; fmul st,st(n)` in a blend: pass t as `double` read through a pointer to the rounded float, and take 1-t as `const hkReal s = ...; const hkReal* p = &s; const double S = *p;`.
+- `fst qword` of a sum: `const double d = sum;` for the compare and the sqrt.
+- The x87 load order of `S*a + T*b` flips per line with a named product (`const double p1 = S*a.x; x = p1 + T*x;`), index or member form, and own member or parameter. Use one helper copy per call site.
+- A local struct fixes array slot order but can move stores to its members. Put the array whose store must stay late outside the struct.
+- Push order of a long virtual call: bind single arguments to references and permute those statements with the local object's constructor.
+
+## PR 2518: retry2 2244,2254,2383,2384,2478,2576,2617,2625: 2 matches, 5 improved
+
+- Give collector classes inline empty virtual destructors. Declared-only destructors add a call on every return path and move the stack slots. This and three small fixes took 00a943e0 from 10% to 95.5%.
+- `fld [limit]; fcomp st(1); test ah,5; jnp`: the computed value is on the left in the source, `if (fraction > collector.getEarlyOutDistance())`.
+- In a fill loop, `lea edx,[array]` before the loop test means an output pointer (`*out++ = ...`), not `array[i]` (00acb8a0).
+- A 4x unrolled pointer loop needs the end pointer in a local. Reading the end from memory on each pass prevents the unrolling (00acb8a0).
+- A table pointer that steps by 4 beside a byte-size loop counter means a separate row index (00a498b0).
+- setInBodySpace: the memory operands of the cross product show its inputs. 00aba6c0 crosses the input axes, 00ab4100 the normalized columns.
+- x87 operand order in normalize3 and setCross depends on how a column is addressed (member, base pointer or reference), not on the order of the factors. Mixing these forms per use took 00ab4100 from 73.8% to 98.7% without knobs.
+
+## PR 2517: retry2 2636,2680,2889,2895: 2 matches, 2 improved
+
+- If identical literal stores (`flags = 0`) end many branches, the source probably has one store after the if/else, and the compiler copies it into each branch (00695a60).
+- If two branches share a temp stack slot for the same call, that call is probably one statement after the branches.
+- An unwanted zero register (`xor ebx,ebx`, then `cmp x,ebx`) can come from a distant expression. In 007737f0, putting the result of a chained call in a named local removed it.
+- Temp registers rotated from some point on: try a getter on the first differing member access (`Point()`, `GetSession()`, `IsServer()`). This gave the last step to both matches.
+- A lo/hi pair written as two assignments is scheduled differently from one type with `operator=(unsigned)`.
+- A getter and a direct field read differ as call arguments: with getters the values are first stored in stack temps. The number of temps in the original shows which arguments use getters.
+- Log macros: a plain `{ }` block instead of `do { } while (0)` took 00754680 from 91.0 to 96.7. A volatile static cache helped 004d82f0. A pointer reloaded only after the `Enabled()` call points to a local inside the macro's `if`.
+
+## PR 2516: retry2 2133,2231,2465,2521,2581,2726: 2 matches, 4 improved
+
+- Both getAabb functions matched from verbatim stock source: transformPoints, then setMin4/sub4/setMax4/add4 in that order.
+- `fsubr qword` where `fld1` is expected means the constant is not 1.0. Here it was 1.01f; read it before trying operand forms (00a66330).
+- A sister function that already matches can hold the inlined helper: decodeVertexId from 00a65c10 gave the second half of 00a658b0.
+- The order of pointer increments in a loop follows the for-increment list. `i++, v++, out += 8` fixed what `out += 8` in the body could not.
+- In `x += s * a.x` the form of the destination (`(*this)(1)` or `y`) also decides the operand order of the product.
+- A subtraction stored to memory before a division needs a named local: `denom = a - b; f = a / denom`.
+- `const double` copies of a vector that is still used later gave the original's three `fld st(3)` pushes before the squared length (00a54c50).
+
+## PR 2515: retry2 2259,2274,2278,2301,2527,2582: 5 matches
+
+- The original ends in `call; pop; ret` but ours ends in a tail `jmp`: declare the large char buffer once at function scope. Buffers in block scope allow the tail call (00a90790).
+- Inlined hkArray `reserve`/`setSize`: `const int cap = getCapacity(); if (cap < n) { int cap2 = 2 * cap; ... }`. Calling getCapacity() twice changed the eax/ecx choice 70 instructions earlier (00a64a80).
+- Inlined hkArray `operator=`: `int n = getCapacity(); hkThreadMemory& mem = getInstance(); mem.deallocateChunk(m_data, n * sizeof(T), 0x15);`. Without the reference local the arguments are pushed before the TlsGetValue call.
+- `fld [x]; ...; fmul st,st(1); fmulp` for a float used twice: the value sits in a `const double` local. A `float` local is spilled to the stack, plain member reads give two memory fmuls (00a90b40).
+- A struct addressed as [this+N] after a copy into it: copy by index (`m_info[K] = base;`) and declare the reference later, in the block that uses it.
+- A byte store between the floating-point loads of the next expression: its statement comes after that expression in the source.
+- A local loaded from a member before an inlined constructor must be declared before that object. A string constant tested at run time (`cmp byte [addr],0`) is an extern array, not a literal (00a50630).
+- 00a43d50 matched on the first compile from the types and flag helpers of its sister 00a44010.
+
+## PR 2514: retry2 1286,1621,1789,2240,2361,2656,2700,3072: 9 matches
+
+- A static helper with one argument in a register and the rest on the stack: `static __declspec(noinline)`, each stack argument in a one-field struct by value, the register argument last (00afc7b0).
+- A register-argument callee that already matches: paste its body into the caller's file as `static __declspec(noinline)`, and build temporaries directly in the call (00a96c80).
+- Our loop turns into a moving pointer but the original indexes `[base+4*i]`: read the struct member each time instead of copying it to a local. That alone took 00afc8a0 from 29 wrong rows to 0.
+- Only x87 operand order left: add 0 to 12 `const hkReal& n = g_unusedReal;` lines. Only the total count mattered, not the position. Then change the spelling of single x lines, `x = a(0) * x` against `(*this)(0) = (*this)(0) * a(0)` (00afcd60).
+- Zero stores in z, y, x order: an inline member with `x = y = z = w = 0`. The same chain written directly in the function body changed the code after it (00afdda0).
+- Swapped `fld` pair in a squared length: copy to `float dx = x, dy = y, dz = z;` first (00afdda0).
+- `fld [m]; fld st(0); fmulp` comes from plain `hkReal` copies, `fmul st,st(n)` from the `const double` form. If only the first product of setMul4 is swapped, swap the arguments and read the second one through a pointer (00b01fa0).
+- cl 13.10: an inline `Clear()` called on two buffers schedules differently from the stores written out (009d2960). A division by 512 may need to be written `* 0.001953125f` (009cfb90).
+
+## PR 2513: retry2 1694,1860,1866,1868,1869,1870,1875,1876,1877: 18 matches
+
+- Havok: copy the stock classes from the 5.1 headers (constructors, `reset()`, `setSize`, `operator new`) and mark array constructors `__forceinline`. 0060d7e0 went from 15% to 100% with that one keyword.
+- A callee that takes arguments in eax/ecx is a file-local `static __declspec(noinline)` function. Define it in the same file with ordinary parameters (00ab2270).
+- An extra `fstp`/`fld` pair to memory around a float compare: the square was in a named float local, `float m2 = m * m; if (r2 < m2)`.
+- Two pointer chains load in the wrong order: bind both objects as references first, then read the members. Use `in.a->x` again later if the original reloads it (00af4450).
+- `d = Tn(param)` (`x ? x : x`) at the top moves parameter loads into the prologue. An equal-arm barrier `if` fixes swapped callee-saved registers.
+- A result pointer in edi for no visible reason can come from an inlined string copy constructor on the null path; the dead InterlockedIncrement moves out (00469990).
+- A class with a vtable and a 16-byte aligned first member already starts that member at +0x10. Do not add padding after the vptr.
+- A local struct filled just before a call: try both member orders. Setting `m_class` before `m_object` took 00a98590 from 92% to 100%.
+
+## PR 2512: retry2 1768,1777,1784,1808,1816,1824,1828,1831,1840,1851,1853: 19 matches
+
+`Tn(x)` is the no-code join `x ? x : x`.
+
+- A handle or out value kept in a register where the original spills it: read the competing pointer again (`*(T* volatile*)&e`), so it outranks the value (0087ba80).
+- Scratch registers rotated through several calls: one or two `Tn(x)` on arguments of an earlier call. Each one shifts the eax/ecx/edx rotation by one step (009b8c30, 009a3a60).
+- `mov al,1 / xor al,al / test al,al` that cl otherwise folds away: set an `unsigned char` flag in both arms, then `_ReadWriteBarrier()` before the test (008b3370).
+- A static table that the original fills at run time: cl folds leading constants, so pass the first run-time field through an inline function. Every field after it is then stored at run time (00b7897d).
+- A callee that takes its first argument in eax (also cl 13.10): paste its body as `static __declspec(noinline)`. A rough draft is enough (0099b700).
+- Array field held in callee-saved registers across a call: put the matched callee's body in the same file as noinline (00b253f0, 20.8% to 92.6%).
+- Havok matrix code: call the stock inlined helper instead of typing the loop (00b41c70, 57.5% typed directly).
+- x87 rows: change the grouping (`a + (b + c)`) and the order in which v0, v1, v2 are declared before changing operands (00b02320).
+- Several early failures: one shared `goto fail` label with separate ifs, not `||` (004023e0). For cl 13.10, one nested if with a single result variable (009d3230).
+
+## PR 2511: retry2 2742,2930,2934,3037: 1 match, 3 improved
+
+- Havok inlines: writing `operator=` as `(*this)(i) = v(i)` instead of `x = v.x` fixed the x87 operand order in 00a9c840 without any knobs.
+- `mov ecx,1 / mov esi,2 / mov edx,1` in calculatePerpendicularVector is the RTM sign. About 1,000 variants did not remove all three `lea` under SP1.
+- A vector that is later indexed with a variable needs `V t; t = src; V v = t;`. That gives the float copy followed by the integer copy.
+- A file static that differs only in the order its arguments are loaded or pushed: try all parameter orders. The register arguments hide the real order (last 0.6% of 00b51c90).
+- An argument pushed before a nested call means that parameter comes after the call's parameter in the declaration.
+- Paste all matched file statics as `static noinline`, with real types and references. 00b51c90 reached 87.8% on the first compile that way.
+- `length3()` must go through `lengthSquared3()`. Otherwise the squares are stored as doubles and the frame grows by 16 bytes.
+
+## PR 2510: retry2 1545,2255,2589,2702,2813,2842: 4 matches, 4 improved
+
+- Typed stock structs (`hkArray`, node, end point, axis) instead of casts gave most of the gain. The first typed draft of addObject was already at 99.5%.
+- A result vector that is local to the inlined helper, instead of an out parameter, can change x87 operand order.
+- A no-code local alias or copy (`const T& sc = m_scale`, `const int nb = n`) flips the operand order of `fld`/`fmul` or `lea [a+b]`.
+- `lea [old+n]`: `newSize = m_size; newSize += n;` gave the original order where `old + n` did not.
+- `__declspec(align(16))` on the 64-bit union, with two separate locals, gave the original frame size (00b24330).
+- A second `indexOf` in one function: plain `for (i...) if (m_data[i] == t) return i;` avoids an extra jump that the barrier version adds.
+- Storing the bit field byte count (`numNodes >> 3`) in a local before the allocation sets the evaluation order.
+- 00b26970 (83.2%, not touched): its file uses a 24-byte node, the original steps 0x10 per node.
+
+## PR 2509: retry2 2878,3057: 2 matches (2 KB, 3.8 KB)
+
+- `do { } while (0)` in a log macro: cl seems to weight it as a loop. With 7 log sites that put the EH state -1 in `ebp` instead of the constant 0. A plain `{ }` block fixed it (28% to 73%). Try this wherever ours has `or ebp,-1` and the original has `xor ebp,ebp`.
+- `and esp,-0x40` with `ebp` as a general register: remove every `__declspec(align)` first, even if the score drops.
+- Stores before a call, written directly in the function, are scheduled after the pushes as in the original. The same stores in an inline helper were not.
+- `if (r->views && ...)` followed by `r->views->rows->columns[0]` reuses the loaded pointer. A `Get(0)` helper reloads it.
+- Identical cleanups merged at early returns: fix the register rotation before them first. Two named `int` locals for array indices gave the copies different registers, so they stayed apart without a barrier (0076c420).
+- `break` or `return` in switch cases can reorder the stack slots of the whole function even when the instructions are identical. Changing 18 cases to `break` fixed all five slots (0076c420).
+- One wrong byte in a `jne` target after `x == -1 && ...` is jump threading. `(unsigned)(x - 10) <= 9` stops cl from skipping the second range test, `x >= 10 && x < 20` does not.
+- Jump tables: an instruction diff reads them as code. Cut the listing at the last `ret` before counting.
+
+## PR 2508: retry2 1819,1825,1830,1835,1836,1844,1847,1852,1857: 19 matches
+
+`USE(x)` is `if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();`, `Tn(x)` is `x ? x : x`; neither emits code.
+
+- Register swaps: once the source shape is right, random placement of these two usually finishes it (0048fe10, 008c1840, 009c8170).
+- To push a value out of eax, keep the old eax value alive: `USE(old)` in both arms of the next `if` moves the new value to edi (00bb4ef2).
+- `mov eax,1; cmp r,eax` just before the exits: the function returns 1. A void draft gives `dec`/`cmp r,1` (009d50e0).
+- cl 13.10 cold block order: write one cleanup, `if (r != 1) { if (p) {...} *out = 0; } else *out = p;`. cl threads the null path into its own copy; gotos and early returns gave the wrong order (009da6b0).
+- cl 13.10 static functions: the register convention depends on the callee's body and its number of call sites. A realistic body gave eax + stack (0099b810); 3 params with one call site gave ecx/eax/stack (009c8170).
+- A `const int&` key argument with its own stack slot instead of the dead argument slot: copy the key to a named local, and declare the lookups noalias (007d93c0).
+- `add [mem],-1` scheduled too late: decrement through a reference, `{ int& q = o->size; q--; }` (00acd8f0).
+- cmovb/xorps in Wwise code means /arch:SSE. The `lea r,[8*i]` CSE goes away with `Tn(i)` in the reads (009d3b40, 0046b9c0). The old draft of 0076e920 had a wrong formula at 91.5%.
+
+## PR 2507: retry2 2892,2947: 2 improved (0.9 to 94.8%, 12.8 to 66%)
+
+- SSE2 matrix copy: reading the temp through `const float* q = o.m[0]` keeps the temps in separate stack slots. That one change took 0061e9c0 from about 6% to 94.8%. A pointer on the destination side does not do this.
+- Identity 1.0f/0.0f values that survive as real multiplications come from `extern const float`, not literals. Copy them into locals first, zero before one.
+- `t = Mul(..); out = t;` and `out = Mul(..);` schedule differently, so the number of copy steps matters.
+- cl reloads memory after any call, even an `extern const`; noalias did not prevent it. If the original holds such a value in a register across a call, put it in a local before the loop. This gave the right frame size for 00a424a0 at once.
+- x87 values stay on the stack over a branch if the locals are `double`. As `hkReal` they are read from memory again.
+- Two arms of an `if` stop being tail-merged when their last loads are in opposite order (z, w against w, z).
+- Declaring a helper's temps in the caller and passing them by reference changes the x87 operand order.
+
+## PR 2506: retry2 1653,1661,1725: 5 matches
+
+- Two swapped callee-saved registers: try every order of the local declarations. 0060ea00 matched on 1 of 40 orders, after about 60 other variants had failed.
+- A value reloaded from an argument slot after a call: check which slot it is. In 00b1e0e0 the "unused" parameter was a float, which also explained the second division.
+- An index stored as 16 bits but loaded with a 32-bit `mov` from its argument slot was passed as int (00b1fa50).
+- A field that gets 0 and then its real value: the constructor zeroes it and the caller assigns it later. Zero stores after the vtable stores of an embedded object: those fields are set in the constructor body, not in the initialiser list (00b68fe0).
+- A function listed as "ctor/dtor" may only build that class as a local object. Check whether the vtable goes to the stack or to `this` (0060ea00).
+- Scratch registers rotated from one call onward: one join on the first pushed argument of that call can fix the rest (00b1e1a0).
+
+## PR 2505: retry2 1977,2601,2777: 4 matches
+
+- A pair helper should take the list and an int index and compute the element address itself. Passing `&nodes[list[i]]` loads in the wrong order (00b238d0, last step to 100).
+- Declare a helper's "current" pointer copy before its early-out test (00b238d0, 31.9 to 97.55).
+- A second const reference to the same object swaps the operand order of `a.max-b.min | b.max-a.min` (00b1faf0).
+- A member float loaded once before a loop and kept on the x87 stack, or spilled as a qword: use a `double` local. A `float` local adds a store/reload pair.
+- A short constant-count loop is unrolled 7 or 8 times if only one component is computed. Writing all four vector components stops that, and the dead ones vanish.
+- Use a new variable (`int n1 = markers2 - 1;`) instead of `markers2 -= 1`. It gives `add eax,-1` and `cmp` against a zeroed register, and it separates the stack slots.
+- Swapped pairs of small stores usually follow the source order directly.
+- The score hides constants: on partial matches compare every float constant with the exe by hand. Two were wrong here (65532 and 1/65532).
+
+## PR 2504: retry2 2899,3014: 1 match, 1 improved
+
+- `f(flag)` instead of `f(flag == true)` gives the whole-dword push (005fe840). One no-code use in the loop then put the flag in `bl`.
+- Naming each pointer of a load chain (`Holder* h = w->holder; Entry* e = h->entries;`) keeps the chain ahead of an inlined index helper.
+- noalias on a callee that takes a local's address changes stack slot sharing for that local, and can remove stores before the call.
+- Filling small vectors field by field instead of by constructor changes SSE operand roles in later inlined maths (119 to 57 masked differences in one step).
+- A getter instead of a field access at a single call moved the callee-saved registers and argument order for the whole loop.
+- An extra EH state store before the last destructor suggests the file has `/EHa` where the original used `/EHsc`.
+- The frame rounds to 16, so compare slot offsets per variable to find missing dead bytes. Slot order followed references that survive into the code.
+
+## PR 2503: retry2 3087: 0092f040 from 17.7% to 95.7%
+
+- One `Pair ofs` per scope (header block, row header, row texts, first detail block), plus a function-level one for list start, row step and the group detail. With the next point this fixed the frame and slots (16% to 85%).
+- `has = false; if (Count > 0) has = true; if (!CanAdd) has = true;` gives the original jump-threaded layout; `has = !CanAdd || any` does not.
+- Swapping operands in the source never changes the SSE2 mul/add order here. What counts is which member is read first in the function: a dead `{ float z = scale.y; }` before the first use fixed four regions at once.
+- A helper that returns the product (`u = mul(ofs, scale)`) gives other operand orders than `ofs *= scale`. The order also depends on the forms used at other sites, so search all sites together.
+- Unused `const float&` refs had no effect on operand order here.
+- ebx/edi swap, shared with 0092aa20 and still open: a `const int& z = 0` at the top of the row loop flips the register but adds code or moves stack slots. So the original probably has one more use of zero in that loop.
+
+## PR 2502: retry2 3044: 00afe920 matches (3.4 KB)
+
+- Stock Havok form plus the matched out-of-line helpers (00afcca0, 00afcb60) pasted inline gave 3422 of 3423 bytes on the first compile. Only x87 order, a few slots and exits were left.
+- `fld [slot]` x3 and then `fmul st,st(n)` in a matrix-vector product: store `hkReal v0..v2`, then read them into `const double d1, d0, d2` through `const hkReal*` pointers. The double declaration order is the load order.
+- Same pattern in mul4, and for `fcom` before `mov [slot],8`: `hkReal r = s; if (0) ExtUse(&r); _ReadWriteBarrier();` keeps the rounding store first and stack packing on.
+- setCross: doubles in the original load order (b2, a1, b1, a2), store `x` directly, and only then declare `b0, a0`. This fixes both load order and FP stack depth.
+- Order of `return` blocks after the epilogue: `return` in the else arm places a block too early, `goto` reverses the order. What matched: a separate `resultA` / `resultB` per branch, then `if (resultA) return resultA; if (resultB) return resultB;` after the if chain.
+- `sub eax,4` kept outside the address: `int idx = p->f; idx -= 4;`, not `f - 4` in the index.
+- `mov ecx,ebx` before a member store: `int i = best - 4; p->f = i + 4;` with `i` reused as the index.
+- `lea eax` against `lea ecx` for a shared `best - 8`: swap the order of the two member stores that use it.
+
+## PR 2501: retry2 1746,2468,2483,2891: 3 matches, 3 improved
+
+- `if (0) ExtUse(&x);` keeps a local or parameter in memory without producing code. Use it when the original reloads a value from its slot every time. If the original loads it once per block, copy it to a local for that block.
+- The original does not tail-merge its rdtsc timer stamps. One extra `_ReadWriteBarrier()` in a single stamp blocks the merge (00b1ca00).
+- Put the timer stamp variable inside the `if` of the timer inline. One shared variable for all stamps gives wrong slots.
+- The order of large stack objects did not react to declaration order, names or scope nesting. It seems to follow references per byte; grouping the objects in one struct forces the order.
+- A `goto` out of the scope of a local with a destructor gives the original's separate cold copy of the cleanup. A label inside that scope does not.
+- An implicit struct copy becomes `rep movsd` or an out-of-line call. For field-by-field copies write a `__forceinline operator=`, also for the nested struct.
+- Reading `x->size` once into a local fixed the register use of a whole allocate-and-clear block (00b1cd70).
+- 00af7aa0: the stock agent entry loop does `index++` before it reads the end pointer.
+
+## PR 2500: retry2 2986,3021: 1 match, castRay to 60.6%
+
+- Loop alignment padding follows the estimated loop size. Statement order (`delta++` before `ep++`) can decide it while the instructions stay identical.
+- One extra named local anywhere shifts symbol numbering and can flip operand and register pairs.
+- Quantized values pass through a 16-bit temporary (`hkUint16 h[4]` or `hkIntUnion64`). The 65536 bias is a broadcast vector added with `add4`.
+- A named float local gives `fstp`/`fld` through a stack slot. If the original keeps a loaded float on the x87 stack without that store, a `double` local reproduces it.
+- Moving a loop body between an inline helper and inline code changes register allocation hundreds of instructions later.
+- Declaration order of loop pointers matters far away too: `it`, `node`, `end` instead of `node`, `end`, `it` removed 18 masked differences.
+- `axis[a]` indexing gives a spilled pointer plus a byte offset as two induction variables. `axis++` with a reference to `start[a]` causes extra reloads.
+- A min/max object made as one 16-byte struct of two `hkIntUnion64` fixes the frame when a small union slides into the alignment hole.
+
+## PR 2499: retry2 2969,2974,2991,3010: 2 matches
+
+- -1 and 1 swapped between callee-saved registers: one no-code use, `if ((int)p == -1) _ReadWriteBarrier(); else _ReadWriteBarrier();`, fixes it (00666560).
+- The same kind of branch can balance several values at once (center, this, phantom). It also stopped cl keeping the constant 50 in a register, and the plain clamp then matched (008ee680).
+- `Object* o = f(item); arr[i] = o;` instead of a direct store gives the original's load plus leftover address add.
+- noalias on a later callee that takes a local's address lets the store move past the push.
+- Unused `const float&` declarations flip SSE operand roles (period about 32), but also change earlier code.
+- Matrix products: try the same accessor pair on every term first; 192 variants solved the first product of 0096ba50 in one run. Two inlined products are coupled, so rank on the whole function.
+- 00968600: 11 instructions left, all the `mulsd` operand order of the third term in column 3 of the second product. Variants with a higher byte score exist (98.5%) but have more wrong instructions, so they are not installed.
+
+## PR 2498: retry2 1766,1778,1781,1782,1788,1815,1817,1856: 18 matches
+
+`Tn(x)` is the no-code join `x ? x : x`.
+
+- cl keeps `it + 1` as a second loop variable in a vector-erase loop: write `it = Tn(it + 1)` (0093dda0). 0093dcf0 and 008e5680 have the same shape.
+- Write duplicated code the way the source had it; cl merges it later but it still affects registers. Two switch cases with the same body (009aa080); constant stores in both if/else arms keep 0 in a register (00bd11a0).
+- Do not unroll by hand under cl 13.10. A plain loop with named locals and `*=`/`+=` steps gives the original SSE register roles (009e3390).
+- Member stores that come before a member's "constructor" call: the call is an init method in the constructor body (00aa3a20).
+- Stack slots that look like separate locals but sit inside a parameter struct's gaps are fields of that struct. Declare it at the top and use the fields directly (009b2f00).
+- Havok: small packed-key getters as inline member functions gave the `[esp+param]` temporary slot and the `shr 1; and 0x70` table index. A loop-form `setMul4` fixes the x87 operand order (00b02160).
+- A load that sinks below a test: value join on the by-value parameter inside the inlined helper (00adad70). Lerp rows loaded in the wrong order: address joins `Tn(&a)->x` on both sources of the row (00bc45f0).
+
+## PR 2497: retry2 3069,3071: 2 matches (4.1 KB each)
+
+- ecx/edx/eax rotation in 24-bit reads: a helper-or-written-out choice per read site fixes it where joins and operand swaps did not. Test all subsets of sites in one run.
+  `__forceinline unsigned int R24(const unsigned char* p) { return (((p[0] << 8) + p[1]) << 8) + p[2]; }`
+  In 00aecba0 both left-child reads and both reads in cases 0x29-0x2b use it; in 00aedbb0 both left-child reads and only the first read in those cases.
+- R24 on the left-child reads also stops cl from hoisting the shared `code[leftOff+1]` load out of both if arms.
+- Swapped stack slots can come from variable reuse. `rightOff` also holds the skip byte (cases 0x13-0x1c) and `code[1] + 1` (0x20-0x22); in 00aedbb0 `leftOff` also holds `code[2]` (0x10-0x12, 0x23-0x25). Barriers, structs, declaration order and named pointers did not fix that swap.
+- `leftOff = 0; code += 3; rightOff = code[-1];` gives `movzx eax,[esi-1]` after `add esi,3`.
+- x87 minimum: `return b < a ? b : a;` with by-value floats gives `test ah,41h; jne`. `a > b ? b : a` gives `test ah,5; jp`.
+- Identical copies of the box test and of the squared length, one per call site, fix the x87 load order; merging them flips two fld pairs again.
+- 00aeb6e0 (99.8%): the same helper removes its decode swap in a test copy (99.92%); an x87 order at two places is left.
+
+## PR 2496: retry2 1812,1814,1818,1834,1837,1841,1846,1858: 19 matches
+
+`KEEP_USE(x)` is `if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();`, which emits no code. The pointer join is `x ? x : x` on an operand's address.
+
+- Swapped callee-saved registers: `KEEP_USE(x)` on `this`, a cached value or a member address; try positions and counts (0085ec70, 007d9d40, 009912a0, 00a642c0).
+- Stack slot order follows uses per byte: put a big buffer and a busy struct into one local struct. A stray store of `this` can be the last member of a local event struct (00a608a0, 00acacd0).
+- x87/SSE2 operand roles: fix them term by term with the pointer join on the matrix element. Reading the vector through a `const T* q = &v` copy also changes them (00a698e0, 0060bbb0).
+- cl 13.10, `return p` block at the end of the function: one result variable set in every branch and a single return. Several `return`s move the block inline (009b8a70).
+- cl 13.10, `mov ecx` before the argument pushes came right once the nested call returned, and the constructor took, an `unsigned char` instead of an `int` (009b8a70).
+- Vtable store before `push edi; lea edi`: `KEEP_USE(this)` in an inlined base constructor, derived class novtable (009c9cf0).
+- A large by-value argument where only the first dword is zeroed: a struct whose constructor sets only its first field. If ecx is not set before a call, the call may belong to the object already in ecx, not to `this` (00995b30).
+- hkBool callee called with an extra pushed pointer and `cmp byte ptr [eax],0`: give hkBool constructors, so that it is returned through a hidden pointer (00a642c0).
+
+## PR 2495: retry2 2909,3012: 2 improved
+
+- x87 operand order (`fmul [mem]` or `fld` + `fmulp`) in repeated inline blocks can depend on the number of local symbols. In 00b1bcb0 two empty `{ int q = 0; if (q) {} }` blocks fixed both rotation blocks (69.3 to 85.5). Reordering the terms did not.
+- hkArray destructor: pass the data pointer as `T* const&` and bind the thread memory to a local reference first. This gives capacity saved, TlsGetValue called, then data loaded.
+- Give hkInplaceArray its own empty `__forceinline` destructor, or VS2005 may call the destructor out of line.
+- `while (!ok && --k >= 0)` inside `if (!ok)` gave the original loop and return-block order; `for (...; k >= 0 && !ok; --k)` did not.
+- Reading `.m_bool` of a returned hkBool into a `char` keeps the flag in a register and avoids a dead stack store.
+- A volatile access turns stack packing off, so each inline timer stamp gets its own slot. When packing is off, a local struct of vectors fixes their slot order.
+- A store that looks like the wrong slot (`[esp+28]` against `[esp+2c]`) can be the same slot, scheduled before a `push`. Check the push depth first.
+
+## PR 2494: retry2 1729,1801,1917,2410: 8 matches
+
+- One volatile access anywhere in a function turns off stack slot sharing. If the original frame is too big because guards, strings and temps each have their own slot, mark one global `volatile`, preferably one that only gets a constant stored (0074c620).
+- An 8-byte copy as `movsd` needs /arch:SSE2 plus a plain double local. A struct copy gives two int moves, a direct member copy gives fld/fstp (0074c620).
+- `mov cl,[eax+9]; test cl,cl; cmp [eax+0xa],cl`: the first flag was read into a `bool` local. `cmp byte [..],0`: it was tested directly.
+- Putting a call result in a local before passing it on swapped ebx and ebp in the code before it (0074c620).
+- Under /O1, small inline wrappers around the called functions changed the register choice for the zero constant. `if (ok) {..} else return E;` against `if (!ok) return E;` decides whether the error block comes before or after the shared return (00b85370).
+- `movss xmm,[mem]; subss` with -0.0 in memory is plain `-r`, not `0.0f - r` (004f94f0).
+- A near-100% score can hide wrong code: 00b3f760 at 99.5% used the wrong array index, and fixing it dropped the score to 78.1% before the match.
+- Write Havok identity plus zero blocks with the stock hkMatrix3 methods. With a flat float array the compiler drops the zero stores that get overwritten (00beaf90).
+- The world lock guard form also explains 008d0830 (all instructions in place in a test, one register left). It does not explain 0074de10.
+
+## PR 2493: retry2 2912,2980: 2 improved
+
+- cl sinks a `sqrt` result into the one branch that uses it. An inline helper with a reference out-parameter (`sqrtTo(x0, v); hkReal& x = x0;`) keeps it before the branch.
+- Reading the array index (`int idx = r.m_shapeKeyIndex;`) before the normal is stored stopped cl from tail-merging two similar success blocks.
+- How vector components are accessed (`.x`, `operator()(i)`, `(&x)[i]`) in one inline helper changes x87 order far away. Give each call site its own helper copy.
+- Count the masked diff per code region and copy the helper forms from a similar region that already matches.
+- Passing `&m_vertexA, m_vertexB, m_vertexC` directly, without a local `vertices` pointer, kept `this` in ebx.
+- 00a543e0: `default: return X;` in the sector switch gave the original layout; listing the accept cases did not.
+- Reusing one outer-scope vector for two purposes reproduced most of the castRay slot map.
+
+## PR 2492: retry2 2917,2968: 1 match, 00bf5330 to 98.9%
+
+- Look for a matched twin first: 00c0af80 with the 5.1 `hkpSolverInfo` layout gave about 96% on 00bf5330 within two runs. It is plain SP1.
+- The `setCross` form decides stack slots. The stock form (nx, ny, nz locals, then `set()`) lets the cross floats share slots with later address-taken ints; direct member stores do not.
+- Give late address-taken ints their own `{ }` block so they can reuse earlier slots. Their declaration order had no effect.
+- `__declspec(noalias)` on the callee that receives a local array moves that array's zero stores later in the argument setup.
+- `T* e = end; if (!end) e = (T*)-1;` with a second local for the start pointer gives the separate end slot and the exact prologue order.
+- A self-assign on one vector component just before the cross product fixes x87 operand order. Try all subsets of the 6 components in one run.
+- Separate per-site copies of a helper can matter even when their bodies are identical: merging two cost 1.5% (00bf5330).
+
+## PR 2491: retry2 3030: 00adb4e0 from 4.5% to 99.4%
+
+- A named reference to a struct member early in the function (`PtrArr& cb = ...`, `hkUint16& numFirst = ...`) can fix register and slot choice far away; here it replaced a no-code join.
+- Code that appears twice in the original was one `__forceinline` function with reference parameters, inlined twice.
+- `__declspec(align(8))` on a local struct gives the `and esp,-8` frame.
+- Name u16 values in locals before doing `+1` on them; this changes the widening and the registers.
+- One extra `begin()` use on a local array changed the stack slot order of the whole frame. `if (0)` uses, self-assignments and unused references do not.
+- A barrier after the stores into a local struct stops the compiler from hoisting a later load above them.
+
+## PR 2490: retry2 1764,1765,1767,1771,1773,1774,1775,1776: 19 matches
+
+- `for (k = j; k < n - 1; ++k) a[k] = a[k + 1];` on a small struct becomes `rep movsd` with `and ecx,0x3ffffffe`. memcpy gives a call (00551340).
+- A by-value temp whose dtor is missing on the normal path but present in the EH map: the callee was visible. Give the inline copy ctor its real body and cl proves the temp stays empty (004708e0).
+- `mov ecx,[m]; add ecx,1; mov [m],ecx` instead of `inc`/`add [m],1`: the field is volatile. Look for a matched function that uses the same struct (004994c0).
+- x87 dot3 where x and z load both operands but y uses memory: write `z*z' + (y*y' + x*x')`. It also brought back the `lea esp,[esp]` loop padding (00a6ac60).
+- `return 0` placed before the failure block: put the `||` condition in a bool local first. Direct ifs always moved it (00a51560).
+- Fields copied as fld/fstp right after zero stores through the same object: write the zeros through a pointer or reference local, so cl does not forward the constants (00628880).
+- A list's count and data hoisted out of a loop with calls: noalias on the list's own Add and dtor helper as well as on the callee in the loop (00b99534).
+- SSE2 dot with one swapped product: read the plane normal through `const Vec3& n = *(const Vec3*)&a;` with the vector operand first (00500f10).
+- Open, possibly RTM but not proven: 00aa1bc0 (4 instructions, a `fld st(0)` copy before each loop) and 00b35310 (ours shrink-wraps `push edi`, about 1,400 variants and 8 flag sets give the same code). 00b3f260: about 4,000 variants.
+
+## PR 2489: retry2 1910,1929,2507,2509: 7 matches
+
+- `if ((int)x > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();` also fixes the order of two stack reloads (00b265f0) and an eax/ecx swap (00b26730). Try it at all positions with all locals in one run; many positions matched.
+- Array search: if `m_data[i] == t` gives the wrong registers for the whole function, write `int i = 0; if (m_size > 0) { const T* p = m_data; for (; i < m_size; i++, p++) ... }` (00b26730, 49 to 9 wrong).
+- A reference to the outer struct (`hkpBpMarker& m`) matched where a reference to its array member fell to 27%.
+- Vtable slot computed before a nested call (`mov edi,[esi]; add edi,0x10; ... mov edx,[edi]`): call through a named pointer local, not through the reference (00a9f4e0).
+- Float member negated too late, after the next pointer store: `float& b = member; b = -b;` moves the store up (004f9df0).
+- An inline body used for several axes: no joins inside the helper, one join at the single call site that is wrong. X and Z each needed one, Y none.
+- cl 13.10 byte argument: `xor eax,eax; mov al,[m]; push eax` means the parameter is `unsigned char` or `bool`; `movzx` means `int` or `unsigned long` (009d30e0).
+- hkMotionState / hkSweptTransform: `_setRotatedDir` with three `hkReal` copies v0..v2 plus memberwise `operator=` and `setAdd4` matched at once (00b409c0). 00b40600 (88.4%) still uses `const hkReal& v0`.
+- 009d30e0, open: 7 instructions, the copy of three config dwords; about 1,300 forms tried.
+
+## PR 2488: retry2 1461,1703,1731,1780,1783,1787,1822,1895: 18 matches
+
+- World lock guard: a destructor with `Manager* m = g; __assume(m != 0); GetWorldLock(m)->Leave();` fixed four stuck functions on the first try. Look for other files whose status mentions `lea ecx,[eax+0x130]`.
+- Zero stores that the original keeps before the 1.0 diagonal: write the diagonal through `operator()(int i) { return (&x)[i]; }`. A plain `c0.x = 1.0f` removes the earlier zero store (00ab66b0).
+- x87 `setMul4(d, n)`: an `hkSimdReal` scalar (float wrapper) fixes the `fld st(0); fmul` form. One wrong fadd order in add4 went away with an index loop (00ad34b0).
+- cl 13.10 merges two identical `LeaveCriticalSection; return` endings. A `_ReadWriteBarrier()` before the early one keeps both copies (009be130).
+- eax/ecx/edx swaps: a no-code join on one or two loads; 100 to 200 random placements find the spot quickly (009be130, 009ce650).
+- Swapped callee-saved registers: `if ((int)v > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();` works, but its position matters: in 009be130 it had to stand after the lookup.
+- A constant that the original reloads from the field just stored: store it through a named `float&`. volatile gives the wrong length (0061ad40).
+- `movzx edx, byte ptr` where ours gives `mov dl`: the value goes through an int or enum parameter before it is stored as a byte (00a5b2a0).
+- ecx already set before a helper call: the helper is a member of that object (00959040).
+
+## PR 2487: retry2 1792,1799,1802,1803,1805,1807,1809,1811: 18 matches
+
+- A callee with odd register arguments is often a file-local static. Paste the matched helper's body as `static __declspec(noinline)` and cl picks the same convention (00b4b2e0). cl passed up to three scalar arguments of such a helper in registers; an 8-byte struct by value keeps those two values on the stack (00af3550).
+- The order in which call arguments are loaded can be set with locals: read them one by one in the original load order before the call (00ac6c70).
+- An extra use of a variable (equal-arm barrier test) placed after its last real use moves it into a callee-saved register. Put it inside the innermost `if`, or it changes a jump target (00bb49d0).
+- A redundant `n > 0` test kept before an inner loop: a no-code join on the loop bound (00b39c70).
+- cl 13.10: `inc [mem]` appears when `++global` stands in its own block after `if (obj)`, not in the ctor. `T*& e = m_end; --e;` gives `add [mem],-8`.
+- x87 order: `(float)sqrt(floatExpr)` and `sqrtf(floatExpr)` order the squares differently; passing the scale as `float` or `const float&` also matters (00ae56a0).
+- A volatile local copy of `this` removes loop-alignment padding (008c9140). A barrier before a shared return stops tail merging between switch cases (00845dc0).
+- 009cfe00 matched its bytes with two wrong constants; constcheck found them.
+- Open: 00af2490 needs Havok's inline asm (`fistp dword`), eight forms without asm never gave it. 00615360, one `mulsd` with swapped operands, about 240 variants. 00884840, the original keeps constant 1 in ebx.
+
+## PR 2486: retry2 3088: 0092aa20 16% to 76% (9468 B)
+
+### HUD drawing (0092aa20), open
+- Left: ebx/edi swapped from the title text to the row loop, ebx/edx in two Balance decodes, one missing loop nop.
+- With an extern const float for -1.0f instead of the literal, only the background loop's load order and the two decodes differ (99.1% by instruction), but the byte score is 73.3%. Literal and extern give the same fld, but a different callee-saved register for zero across about 700 instructions. Test both early.
+- Rebuilt from the matched 0092cf20 helpers, as 009316c0 was (PR 2457).
+- A decode with an unused result but a kept address add comes from two bools (`has`, `blocked`) set in nested ifs and tested afterwards, which cl jump-threads.
+- A 4-byte hole beside a handle slot: an `unsigned __int64` member in a union in the struct. `__declspec(align(8))` made the frame 16-aligned instead.
+- Slot order counts stores before tail merging, so separate if/else assignments and a ternary give different slots. `color = priceColor = X` gave the right cross-jump direction.
+- `Iterator& c = cursor; c.Draw(...)` keeps the owner store. `cursor.Draw(...)` directly changed the length and most slots.
+- `T& operator[](int n) { T& r = first[n]; return r; }` gives the index+base address form and `add reg,[mem]`.
+- xor decode: named locals `unsigned m = mask, v = value;` fix the load order at most inlined sites.
+- No effect on the ebx/edi tie: Size/Resize, Balance and has/blocked forms, dummy refs at each statement.
+
+## PR 2485: retry2 2914,2963: 2 matches (2157 B and 2482 B)
+
+- 0061f1d0: the stock body with real hkVector4 / hkQuaternion / hkTransform types gave 92.9% and the exact length on the first compile (flags /O2 /Gy /arch:SSE2 /GS-).
+- SSE2 roles in an inlined setMulInverse: write the subMul4 / addMul4 rows as `const hkReal& r = q(3); for (i < 4) h(i) -= r * v(i);`. By-value `r` with the same loop changed the length.
+- SSE2 mulsd role in a last scale: `v.setMul4(s, v)` with a named `s = angle * invDt` matched where `v.mul4(s)` did not. It also fixed a flip about 360 instructions earlier.
+- `fst qword [slot]` on a repeated float expression (`height * 0.5f`) is not an RTM sign: SP1 does it by itself.
+- x87 normalize: `return d ? sqrtInverse(d) : 0;` with sqrtInverse as its own inline helper matched 00b62210. The if/return form left the second normalize 4 bytes too long.
+- Failure block placed right after the first test: two separate `if (..) return HK_FAILURE;` statements. `a || b` moved the block to the end.
+- x87 add4 order (`fld local; fadd member` on all four rows): write `shift.x += e.t.x; ...` at the call site. The add4 helper reversed three of the four rows.
+- A class with a vptr and an align(16) member pads the vptr to 16 bytes, so padding after it must be 12 bytes less than expected.
+
+## PR 2484: retry2 2956: 00b27ec0 matches (2456 B)
+
+### 3-axis sweep, single object update (00b27ec0)
+- Sisters: 00b27380, 00b275e0 and 00b27980 look like the out-of-line X, Y and Z versions of this file's `updateAxis<0/1/2>` (cdecl: sweep, nodes, node, idx, min, max, new, del).
+- A store between the overlap loads and the final `or`: compute the overlap into a local, do the store to the other node, then test the local.
+- `and r,mask; test r,r` where the original has `test r,mask`: keep the unmasked value in the local and mask inside the `if`. That expression directly at the call site, with plain field stores, also fixed the subtraction order at all 4 X sites.
+- `movzx eax,ax; test eax,0x8000`: collect the OR in a `hkUint16` local, then `return r & 0x8000`.
+- Two swapped spill slots: swapping their two declarations fixed it. `shl` scheduled wrongly in the count-down loop: put `delta--` before `ep--`.
+- `or`/`sub` operand order can depend on symbol numbering: all 24 term orders gave the same code, one pointer join on a leaf flipped it, and deleting an unused inline helper flipped it back. Re-check after every tidy-up.
+- When a climber sticks at 99.6%, print the load/sub/store order per site and rank on that. The variant with the right schedule scored only 46% by bytes.
+
+## PR 2483: retry2 3015: 00779cf0 matches (3050 B)
+
+### srAI::vf9B (00779cf0)
+- Check whether an inlined constructor is a real call at some sites: 0x598a20 is called at 8 sites and inlined at 3. An extern constructor plus a `__forceinline` twin with a dummy parameter fixed most of the frame and EH at once.
+- `movss; cvtps2pd` where the original has `cvtss2sd xmm,[mem]` on a constructor-filled Vec3: put the constructor's real body in the file as noinline. `__declspec(noalias)` on it shows the same effect and works as a quick test. Rewriting the expressions did nothing.
+- eax/ecx/edx rotated at every `this->cfg` read: a `GetConfig()` accessor, sweeping all subsets of the sites. One site had to stay a plain read.
+- A constant EH state hoisted into ebx, with `this` spilled over a later loop, was caused far above: wrapping one virtual call result in an inline accessor (`OwnTeam() { return GetTeam(); }`) fixed it. A join sweep over every value found it (4 of 220 variants).
+- `mov ecx,[world]; mov ecx,[ecx+N]; mov ecx,[ecx]` in one register: a `__forceinline` getter with a `T* const&` local, and the other operand read into a named local first.
+- Iterator stored whole but walked in esi/edi: volatile iterator fields plus a separate cursor, `if (cur != stop) { do {} while (++cur != stop); it.cur = cur; }`.
+- `mov esi,eax` with `[esi+0x24]` instead of `add esi,0x24`: return the position through an accessor on the frame (`GetFrame()->Pos()`).
+- The byte score stayed at 14 to 16% while the masked instruction diff fell from 76 to 4, and only the last change took it to 100%. Rank by the masked diff.
+
+## PR 2482: retry2 2907,2970: 2 matches (2559 B and 2118 B)
+
+- A float call result kept in a qword slot (`fstp qword`, `fsubr qword`) where the original uses a dword slot: put the callee's real body in the file as `inline __declspec(noinline)`; here hkMath::asin (00ac5330).
+- `fld [s]; fld st0; fmul [x]` in a normalize, where ours has `fld [x]; fld [s]; fld st0; fmulp`: write mul4 as a real `for (i < 4)` loop.
+- x87 max with `fldz; fld x; fcom st(1); test ah,0x41`: pass the whole expression into the call, `max2<hkReal>((a - b) / c, 0.0f)`, not a named local.
+- Only one inlined copy of a helper has a wrong term order: unused inline methods left over from experiments can cause it. Deleting them turned a one-reference knob match into a match without knobs.
+- hkTransform copied by integer `mov` into four temporaries, then fld/fstp: the stock copy constructor, `const hkVector4 r0..r3` first, then operator= on each column.
+- Fields 0xc too far after a vptr: put the vptr and refcount in a base class. An align(16) member in the same class pads the vptr to 16 bytes.
+- Fields read through `[edi+0x130]` while the transform uses its own pointer: no `motionState&` local, call the getter on the entity each time.
+- cl unrolls copy loops by 4 itself. Declare the counter in each `for` (one shared counter gives wrong slots), and name an index that is computed before the loop (00a44fc0).
+
+## PR 2481: retry2 1935,1971,2318: 7 matches
+
+- A vptr load that sits early while its slot load sits late, with argument registers rotated, can be a wrong argument split. Read `ret N` of the outer callee first (0086e330: `ret 0x18`, so the pushes belonged to the outer call).
+- SSE2 loads of `this->` members that sit above stores through an out reference: `__restrict` on the member function itself (`void f(...) __restrict`). On the parameters alone it did nothing (0061e080).
+- A field reloaded from memory right after it was stored: read it through hkVector4 `operator()(i)`, not `.y`, in the compare (0061e080).
+- cl 13.10: `neg; sbb; neg` is `(a - b) ? 1 : 0`, while `a != b` gives `setne`. Never hand-unroll by 4; the plain loop does it (00a11440).
+- Block layout with a shared "done" arm: set a bool in both early tests, then `if (done) {...} else {...}`. The `||` and `&&` forms place the arms the other way round (009bfa60).
+- One swapped fld pair in an x87 squared length: try single self-assigns on the local vector first; `v.y = v.y` was enough (00af9020).
+- A stock Havok port off only by a moved dot product: change the statement order before any knob (00af8be0: `dA.dot3(dB)` belongs after `r.setSub4`).
+- Message constructors that load the connection before the id global: `conn(*(Conn* const volatile*)&c)` (0065c380). It fails when more members are copied after it (00659e80, about 2,000 more variants, still 99.3%).
+
+## PR 2480: retry2 1813,1829,1838,1843,1862,1894: 14 matches
+
+- World lock guard: `mov eax,[g]; lea ecx,[eax+0x130]` in the guard destructor comes from `Manager* m = g; __assume(m != 0); GetWorldLock(m)->Leave();` (006110d0). The STATUS lines of 0079feb0, 008e2f20, 008e30f0 and 008e31b0 describe the same difference; not tried there.
+- ecx not set up before a call: the callee is a member function that gets the same `this` (00b5d360).
+- The loop anchor in an array copy is a few bytes off: group the fields into small sub-structs with a memberwise `operator=` (007fe8d0, 0054c640). In 007fd580 the flat fields were right.
+- 64-bit slot pack: a `volatile u64` slot member and one expression per step (0046db40). For a packed local, a plain first store, a volatile second step, then a copy through a temp to a volatile destination (0046da50).
+- CAS loop: the new value written directly in the InterlockedCompareExchange call through a no-code join gives `lea ecx,[eax-0x80000000]` (00491800).
+- Havok: a buffer pointer kept in eax while edx walks means the function returns the buffer (00a54170). x87 `fldz; fcomp x; test ah,0x41; jp` means `x >= 0`, not `x > 0` (00ae3030).
+- Array resize with two `delete[]`: if one is a call with `push 3` and the other is inlined, write the first as a direct member call with argument 3 and keep the global `operator delete[]` inline (007fd580, 69 to 100%).
+- cl 13.10 list erase: iterator by const reference, the new one returned by value. If the original reloads `next` in both branches, a volatile read for the returned `next` stops the merge (0099bdb0, 67 to 99.6%). Left there: `mov eax,edi` against `mov eax,[esi]`.
+- 0046dc70, open: 4 instructions, the second 64-bit pack step gives xor/xor where the original has xor/or.
+
+## PR 2479: retry2 3022: 00933210 23% to 99.2% (3110 B)
+
+### Buy menu item list (00933210), open
+- Left, 1: in the limits arm the original loads the gear cost into edi early and copies it to esi; ours loads it late, into esi. Left, 2: in the loop 3 handle check the original has the tag in ecx and the zero in edx; ours has them swapped. A volatile key read or a join gives the right registers but loses the [esp+b4] store. Several thousand variants fixed neither.
+- `__declspec(align(8))` on the volatile 8-byte handle entry locals fixed the frame size and all slot offsets at once (25 to 99.2%). Try it when the frame is 8 bytes short and slots are shifted by 4 or 8.
+- Byte score and masked instruction diff can move in opposite directions: the best structure scored only 25% until the frame was right.
+- The form of an inline decode helper (single expression, two named locals, or union) decides spills and registers. Choose it per call site.
+- Results in named locals (hi, lo, ex, co) before the constructor call, and `~key` as a separate helper argument, gave the original's up-front loads in the limits arm.
+- noalias on the format and row constructors changes a string pointer reload into `lea esi,[eax-4]`. throw() on a getter removes an EH state store.
+- A real array class with Size() and operator[] gives the separate count load in loops. An inline string constructor that calls Assign(t) gives the repeated `lea` of the string.
+- Reading the handle through a volatile pointer before the entry stores fixes the load order in the loop 2 handle check.
+
+## PR 2478: retry2 2932,2958: 2 matches (2305 B and 2469 B)
+
+### Ball-socket chain solver (00bdd160, 00bdda70)
+- `fstp qword [slot]` plus `fmul st,st(n)` in an inner loop: write the hoisted values as `const double` locals inside `if (j < 3) { ... }` before the loop (7 to 48%).
+- Two locals sharing one 8-byte slot (a double and a later float) need no union: separate locals, with `if (0) ExtUse(&f)` on the float in its inner scope. In 00bdda70 this also fixed the order of three stack slots that about 45 other variants did not change.
+- Swapped 4-byte slots of two loop counters: walk the array with its own pointer (`p[0]`, `p[-1]`) and put `k++` first in the for-increment (`k++, off += 0x90, p++`).
+- x87 operand order in componentwise products can depend on the parity of the unused-reference count (0, 2, 4, 6 matched; 1, 3, 5, 7 did not). Random mixes of leaf forms per component found it; prune afterwards.
+- Copy loop `mov esi,[edx]; mov [ecx+edx],esi; add edx,4`: write the target as source plus a loop-invariant difference, with the source pointer declared at the top of the function.
+- A separate `add ecx,4` where ours folds it into the `lea`: wrap the base pointer in a no-code join (`x ? x : x`).
+- 00bdda70 was 100% in check.py with a wrong double constant (1.1920929e-07 instead of exactly 2^-23): run constcheck on every match.
+- Twins: finish the static function first and reuse it as `__forceinline` in the bigger one.
+
+## PR 2477: retry2 2925: 00b54780 matches (2253 B)
+
+### Powered chain mapper (00b54780)
+- Read the .rdata strings first: the HK_WARN file string (hkPoweredChainMapper.cpp) and the matched callee 00b66aa0 (buildPoweredChain) named the function.
+- A member array's address wrongly kept in a callee-saved register for the whole function came from one statement: `Target& dst = m_targets[n]; dst.a = ..; dst.b = ..;`. The struct assignment `m_targets[n] = src.m_target;` matched at once, including the original's dead `add ebx,0x14`.
+- Repeated `m_links[l].x` must stay unnamed here: a `LinkInfo& li` in the counting loop dropped the score to 96.45%.
+- `setSize(n)` on a fresh hkArray folds to `if (n > 0) reserve(n < 0 ? 0 : n)` (the setl / sub 1 / and sequence).
+- Leads, not compiled: 00b545b0 (6.9%) looks like setMotors and 00b54660 (29.2%) like setTargetOrientation of the same class. The hkArray, LinkInfo and Target types of this file can be reused; also check /GS-, `short` for m_referenceCount and a stock hkQuaternion copy.
+
+## PR 2476: retry2 2927: 00b42930 matches (2285 B)
+
+### Polar decomposition (00b42930)
+- Stock header types (hkVector4, hkMatrix3, hkRotation, hkQuaternion) gave the right structure on the first compile.
+- Iterate-until-converged loop: `for`/`break` or `if (++i >= 30 || eq) break;` makes cl peel the first iteration (about 500 extra bytes). `do { ... ++i; } while (i < 30 && !eq);` does not.
+- In that loop, declare `prev` outside and assign it inside. A `bool done` form or `prev` inside left 6 to 7 more instructions wrong.
+- Temp matrices that share one slot each need their own `{ }` scope or inline helper.
+- hkVector4 without a user copy constructor: `hkVector4 c0(m.getColumn(0))` gives the integer mov copies; operator= gives fld/fstp.
+- `mov al,1 / xor al,al` with the byte stored later: a local bool set in both if/else arms, then assigned to the member.
+- x87 `fxch; fcomp [det]; test ah,0x41` against a cached 0, where ours gives `fld det; fcomp st(n)`: an extra folded-away use of zero fixes it (`det < 0.0f && det != 0.0f`). `0.0f > det` folds to a qword constant and changes earlier code.
+
+## PR 2475: retry2 2952: 00c0af80 matches (2431 B)
+
+### Solver velocity integration (00c0af80)
+- The first draft from the 5.1 headers had almost the right shape: 76 masked differences out of about 760.
+- Combining comparison masks: `l.setAnd(c0,c1)` straight after c0 and c1, then `m.setAnd(c2,c3)`, then `c0.setAnd(l,m)`, a separate named result each time. This gave the right frame size and spill order; reusing c0 or c2 made the frame 16 bytes too big.
+- A pointer reload (`mov eax,[spill]`) hoisted above a `jne`: write the shared tail store once, using `do { if (a) { if (b) { ...; break; } ... } tail; } while (0);`, not once in each arm.
+- A helper inlined twice: give each call site its own copy, so each can be tuned alone.
+- `fld [global]; fadd [stack]` against the reverse on a value that was just computed did not depend on the global's name, type or declaration, nor on the leaf form, but on how much code comes before it in SOURCE order.
+- So for a flip that never moves, change the order of the `switch` cases in the source; the emitted block order stayed the same. With the KEYFRAMED case first the flips started to move, and a hill climb matched in 5 rounds.
+- To find what controls a stuck flip, delete whole blocks of the function one at a time and watch only that instruction pair. Then weight the score on the stuck rows, start from variants where they already move, and prune.
+
+## PR 2474: retry2 3089: 00701f40 30% to 40% (9708 B)
+
+### Light manager update (00701f40), open
+- Frame 0x1E8, should be 0x1F8. Vectors are 16-aligned, so isolated dwords between them cost 16 bytes each. For a frame 0x10 off, compare which variables share a slot before looking for a missing local.
+- The original groups its dwords as {table, actor, len, t, u, id, f}, {cell float, el2, i}, {model, count} and {best, row count}. One extra use of `el2` after `PushBack(el2, 1.0f)` makes the grouping exact; about 45 natural forms of that use failed.
+- Quaternion products (xmm registers), still open. No effect: plain fields against `operator[]`, four ways of building the result, operand order, about 40 result-flow and forward-vector forms.
+- A redundant null test can change register allocation without code: `int j = Extract(index); void* blk = obj ? Block(j) : 0;` inside `if (obj)` made cl spill `this` as in the original.
+- noalias on a small `this` callee lets the object share a slot with later locals. Its visible body did too, but made cl merge two calls the original keeps apart.
+- `(float)cell * 0.125` inline instead of a named float made the cell block exact. `(float)(1.0 - t)` repeated in an inline helper keeps the double, and cl spills it.
+- Check that a "better" helper was really inlined: three promising forms were only out-of-line calls.
+
+## PR 2473: retry2 3062: 00aa85d0 matches, the hkWorld constructor (3872 B)
+
+### hkWorld constructor (00aa85d0)
+- Taking the constructor from the 5.1 headers (hkpWorld.h, hkpWorldCinfo.h, hkpSolverInfo.h, real hkBool/hkEnum/hkHalf/hkArray, class operator new) gave 37.8% on the first compile and 89.5% on the third version.
+- Inline `fnstcw; or 0xc00; fldcw; fistp dword; mov ax` is a float cast to `unsigned short`. A cast to `short` calls _ftol2, which moved registers through the rest of the function.
+- Null test after `new`: it disappears for hkReferencedObject classes, because operator new already writes m_memSizeAndFlags. It stays for non-virtual classes that have a constructor.
+- Two of the four `new hkCriticalSection(4000)` are inlined and two are calls. A plain `inline` constructor gives exactly that.
+- A byte store of 0 on the wrong side of a neighbouring pointer store: the field is plain `bool`, not hkBool.
+- Statement order of a local info struct (InitCollisionQualityInfo) decided its own stores and also the registers and spill position in the later pushBack. Permuting the 8 statements fixed all of them together.
+- Last x87 flip (x*x + y*y + z*z on a member): expression order, dummy references and operator() forms never reached it. It needed `const hkpWorld* world = this;` at the call site plus a named reference for x only.
+- Print the distinct instruction windows of a sweep and count them: it shows which combination is never reached, so change the kind of knob instead of adding variants.
+
+## PR 2472: retry2 3040: 00af9fa0, 988 of 989 instructions
+
+### Capsule against capsule manifold (00af9fa0), open
+- `lea eax,[ecx+4]` instead of `mov eax,5` is not always RTM: putting `i++` before `mask = 5` at the loop end removed it.
+- Two identical arms got merged when written with `goto`. A plain if/else with the `eB.addMul4` line written twice kept the original layout (209 to 51 wrong rows).
+- Vectors that share a slot in the original each need their own `{ }` scope. That also fixed most of the remaining x87 stack order (39 to 17).
+- A clamp shared by two cases (t = 1 and t = 0): write it once after the if/else, with a `goto` past it for the third case. Written twice, cl folds the constants into both copies.
+- Repeating `radiusSum = radiusA + radiusB` inside the loop gives the original's extra per-loop copy.
+- `4*index` precomputed into a register: a J_() join on the index at some of its uses brings back `[base+4*reg]`.
+- Integer `mov` copies of a vector mean copy-initialisation with no user copy constructor; fld/fstp copies mean `operator=`.
+
+### Neighbours, from the reference headers (not edited here)
+- 00af8be0 is hkCollideTriangleUtil::closestLineSegLineSeg; the s/t/flags block of this file is the same algorithm.
+- 00af9020 is hkCollideTriangleUtil::setupClosestPointTriangleCache. 00afb2e0 is hkCollideCapsuleUtilCapsVsTri.
+
+## PR 2471: retry2 1791,1850,1864,1930,1972,2204: 11 matches
+
+- Copy loop with a constant offset difference (+4B): the pointer offset depends on which members are sub-structs with their own `operator=`. Generate every split of the record (2^(n-1)) and compare. This solved 00886850 at once.
+- A load scheduled one store too early or late in a run of float copies: the same split sweep. 99 of the 256 splits matched 007f6570.
+- A string's address passed to an extern member, but its value should stay in a register: `__declspec(noalias)` on that member (`operator+=`), not on the later function that only reads the value (00491eb0).
+- Tail-duplicated return paths in a switch: `if (a || b) break; return;` gets duplicated, two separate `if (...) break;` lines do not (008ced00).
+- Two inlined copies of a helper with different scratch registers: write the helper success-first, `if (r) {...; return true;} return false;`, and call it in every case. cl merges the equal copies itself (008efe30).
+- Connection/global load order in inlined message constructors: read the connection through `*(Conn* const volatile*)&c` with `const&` parameters. Reading the id as volatile does not work (00659d70).
+- cl 13.10, a parameter kept in ebx and a copy stored in a dead argument slot: the source changes the parameter itself, and the saved copy is the new variable. An unexplained 8-byte frame can be a small key struct passed by value (009b5420).
+- A local class with `char pad[]` members causes a /GS cookie: use int pads. A static helper that takes register arguments also needs its callee's real body in the same file (00a3ca30).
+- 00a69c80, open: the operand order of one `fmul` (t11*v1), about 3,500 variants tried.
+
+## PR 2470: retry2 1848,1865,1867,1872,1881,1883: 15 matches
+
+- `__declspec(align(8))` on a local can stop cl from hoisting an import pointer (InterlockedDecrement) into a register for a loop. If the original has `mov ebp,[import]` and one call in the loop, try without the alignment first (0058e6b0).
+- cl 13.10, a pure ebx/ebp swap: replace nested ifs or `return 1` with the flat Wwise chain `if (eRes == 1) eRes = Next();` and one shared exit (009a5bb0).
+- A callee that gets the address of a local iterator: define it noinline in the same file, so cl knows the iterator does not escape (009a3be0).
+- Port the classes of a matched near-copy unchanged before trying knobs: 00522ce0, 00469880 and 009a3be0 fell this way.
+- Two adjacent 4-byte arguments with the same value may be one 8-byte struct passed by value (00422290).
+- Unrolled SSE loop: the place of the pointer increment decides all xmm numbers. Put `pIn += 8;` directly after the input loads (009cf5a0).
+- `float ScaleL() { float r = m; return r; }` changes the operand roles of an SSE product compared with a direct member read (0061fc80, 93.8 to 98.5%). Left there: the roles of the first scaled component; about 4,000 variants did not move them.
+- Havok: stock helper bodies (hkArray operator=, setMul4 plus setNeg4), and floats compared with int `0` (00a6b6e0, 00b5e190).
+
+## PR 2469: retry2 3023: 00b30fc0 matches (3111 B)
+
+### Convex hull merge (00b30fc0)
+- Types from the matched callees and the caller, plus stock hkArray/hkVector4 helpers, gave 90 wrong instructions (masked) on the first compile.
+- Argument registers rotated in calls after a long x87 block, and `[esi]`/`[esi+4]` loaded in swapped order far above: try noalias subsets over ALL callees together. One alone did nothing, two together fixed both spots and made the pointer joins unnecessary.
+- Zero in the wrong callee-saved register across the whole function, with a param reloaded from `[ebp+N]`: permute the ORDER of the setup statements (hkInplaceArray constructors, counts, tolerance). 300 orders took it from 77 to 97.6%.
+- A dead store to a high slot next to an unused 4-byte hole: a local struct whose address escapes, with the loop testing a const copy of the field.
+- A loop with no bottom test and only `cmp reg,0; jle` at entry: the condition is loop-invariant (`maxIterations > 0`).
+- x87 load order in lengthSquared3 (x first): write it with `(*this)(i)`. Order in a later cross product: change the accessor form in the setAdd4 that fills its operand, not the cross itself.
+- An array-storage `lea` 4 bytes off while all other slots are right: the element type is wrongly align(16).
+- The `*= 1.1` constant is `1.1f` widened to double. check.py says MATCH either way, only constcheck shows it.
+
+## PR 2468: retry2 3086: Weapon::TestForHit, 12 of 2019 instructions left (masked)
+
+### Weapon::TestForHit (008d1820), open
+- Null-id compares: make the 8-byte id a union of `unsigned __int64` and two ints, with an inline `operator==` on the int64. This fixed every such compare.
+- Matrix product: column by column, left matrix by field names, right matrix through `operator[]`. All four products became exact.
+- Vector scale: `for (i<3) { float v = (*this)[i]; (*this)[i] = v * s; }` gives the original load and store order. Copying an id as `lo`/`hi` instead of the int64 fixed the order around the ray setup.
+- A visible noinline callee body changes the caller's registers: the real BonePosition body keeps `bone` in ebx, a visible TeamId ctor keeps the id in ebx/edi across the call.
+- A class with an 8-byte-aligned id: put the vptr in a base class, otherwise cl adds 4 bytes of vptr padding.
+- A copy ctor on a type returned by value from a real call (Surface) gave its temporary its own slot and grew the frame by 0x10.
+- Left: the original stores each copied owner id to its own slot before the TeamId ctor call and never reads it back; one normalize operand role; the push order at the second SetInfo.
+- Tried, not used: a dead `if (0) ExtUse(&id)` reproduces those stores (frame 0x458, 19.9%). Assigning id and team as one 16-byte struct gives frame 0x468 and 42.9%, but adds movdqa copies the original does not have.
+- Second round, about 100 more batches, nothing better installed. `__declspec(align(16))` on Mat34 and align(8) on the handle entry reproduce the holes between the original's slots. The full frame 0x478 was reached with those two, function-scope locals for the address-taken bone pointer, Surface and id, an explicit out-pointer GetSurface, and a dead use of the id in a forceinline setter, but with 71 masked differences.
+- Still unexplained: the TeamId temporary has its own slot and is read back from it (a no-code join on the read gives that, but flips the SSE operand roles in all four matrix products); a second float `t` shares with `part` instead of `team`.
+- Slots sort by uses divided by size after sharing is decided: fix the sharing first, the order second.
+
+## PR 2467: retry2 2357,2475: 2 srAI matches
+
+### AI vector code (00775350, 00775660)
+- Missing dead store of a local before a branch: write the fallback call in both else arms (`if (A) { ...; if (B) f(l); else f(v); } else f(v);`). A `return` in the good path plus one shared tail call drops the store.
+- mulsd roles in "local position": read the point through accessors (`p.X()`) and the axis and position as plain fields. All 12 roles then came right; plain on both sides, or accessors on both, leaves some flipped.
+- `cvtpd2ps` then store per component, mixed with the math: scale a copy (`Vec3 t = dir; t *= k;`), then write each sum straight into the output (`Vec3Add(&dir, &t, &p)`). `dir = t + p` converts everything first; `dir *= k; dir += p` leaves 3 extra stores.
+- Position minus height: `Vec3 p(body->pos); p.y -= h;` schedules differently from `Vec3(x, y - h, z)`.
+- Scratch registers one step off: plain named locals (`Body* b = body;`, `const Angles& a = actor->angles;`) shift the eax/ecx/edx sequence.
+- `this` against the loop pointer in esi/edi: the register goes to the value with more uses. Test calls with `this` in the loop showed 3 uses missing; `Timer* tm; if (force) tm = timer; else tm = timer;` adds them without code.
+- The epsilon in 00775660 is `(double)1e-4f`, not `1e-4`. check.py cannot see the difference, constcheck does.
+
+## PR 2466: retry2 3011: 00af3680 rewritten, 6% to 18% (looks RTM)
+
+### Predictive GSK cylinder agent (00af3680), open
+- `fst qword [slot]` on float values plus `fmul st(n),st`, where SP1 gives `fld st0; fmulp`, suggests an RTM build. Three matched `COMPILER: RTM` files (00ae6be0, 00ae4e60, 00b61490) lose most of the same pattern when compiled with SP1. Test RTM before any x87 knobs.
+- SP1 can imitate the qword spills with `const double` locals, but 400 random variants of the product rows never gave the operand order.
+- Agent3 callback tables name the function: `f28` is process, `f24` is sepNormal. Shape types 4 and 1 are cylinder and convex.
+- An `hkpCdBody` constructor written as `const void* m = parent->m_motion; m_parent = parent; m_motion = m;` fixed the scratch registers in both capsule loops.
+- The strength-reduced loop pointer sits on `m_parent` when `setShape` stores the key before the shape and one `hkpCdBody& nb = newBodies[i]` is used throughout.
+- A value twice on the x87 stack: a second local, `const double rs = minRadius;`, fixed most of that block.
+- A compare followed by `test ah,0x41; jnp` came from `!(a <= b)`, not `a > b`.
+- In a matched pair of field writes, `m_dimA = 2` before copying the vertex id fixed scratch registers up to the next call.
+
+## PR 2465: retry2 2979: 00af5000 matches (2660 B)
+
+### BvTree agent query (00af5000)
+- A sister at "18.9%" by bytes (00a73d70) was really about 98% by instruction. Porting it took this function from 6.5% to 22 differing instructions in one compile.
+- A `(mask & 14) == 14` test that ORs into the wrong register or spills a mask: call the stock `hkAabb::contains()` instead of writing the two compares inline.
+- The return types inside `contains` matter: `hkBool allAreSet(Mask)` with `return both.allAreSet(..) != 0;` matched; int or bool versions stayed 2 or more instructions off.
+- Unused `const hkReal&` refs work even when placed after the wrong x87 code: before `if (cachedAabb)` they fixed an earlier rotation.
+- Sweep the ref count past 7, and together with the helper return types: only 14 matched here. Refs bound to another ref (`&n1 = n0`) are not equivalent; bind each one directly to the member.
+- Stock quickSort: pass the empty functor by value as a parameter (`quickSort(arr, n, Less())`). The `mov byte [slot],0` then lands before the size branch.
+
+## PR 2464: retry2 3036: 00af7e00 matches (3244 B)
+
+### hkAgent1nMachine_Process (00af7e00)
+- Block order: a shared block after a switch lands behind the last case, but the original has it after the first case. Write one case (here `STREAM_END`) separately at the end of the switch with the same body as an earlier one. cl merges the copies and moves the shared block up (32.8 to 96.7%). Reordering cases, gotos, nested loops and barriers did nothing.
+- `memCpy16` needs the stock declaration order, `src32` before `dst32`. Swapping them swaps the pointer roles in the whole loop.
+- `mov cl,[flag]; test cl,cl` read before the other operands: pass the flag by value as the `hkBool` class. `bool`, `int` and `char` parameters all gave `cmp byte [m],0`.
+- Function pointer loaded after the first argument pushes: name the arguments before the call, `Owner& owner = *out.m_owner; Mgr* mgr = in.m_mgr;` (96.7 to 98.6%).
+- `this` load scheduled before an argument load in a virtual call: `J_(input.m_input)->m_filter->f(...)`, a join on the pointer one level above the object.
+- Last x87 or SIB flips: once each flip had been fixed in some variant, unused refs (1 to 3 positions, count 1 to 7) across several near-best bases matched in one run of 300. A ref inside the inlined `memCpy16` was part of the winner.
+- Rank variants without the jump table bytes: they add about 14 fake wrong rows.
+
+## PR 2463: retry2 3079: 006c4c40 matches (6669 B)
+
+### Particle cluster update, 6669 bytes (006c4c40)
+- Locals in the wrong slot groups: slots sort by uses divided by size, so check the type sizes. An align(16) Quat makes Bounds 0x30 instead of 0x2c, and that put every slot right at once.
+- An align(16) member in a class with a vptr: put the virtuals and early fields in a base class, or every offset moves by 0x10.
+- Handle table copy: volatile entry, but return `*(void**)&e.obj`. This removed 0x10 of frame and made the size exact (56 to 82%). Where the id is read, between or after the two entry stores, is a separate choice per getter.
+- A by-value matrix copy sharing a slot with the result is one variable multiplied in place (`Mat m(src); m.preMultiply(l);`).
+- Matrix product roles: write rows and elements through `operator[]` on both inputs and the output. Term order, operand order and casts did nothing on named fields.
+- `x = p->t; p->t = x;` survives only when both sides spell the full `particle->transform.t`; through a `Vec& t` alias cl deletes it. Copying `Vec now(t)` first, then `now - old`, fixed the load order of the difference.
+- PushBack/Resize: the `__restrict` capacity read from 006ae5c0 fixed the growth code. Passing `keep` as a second by-value parameter fixed the last spill order.
+- Last swapped load pair: stop ranking by total error. Keep a separate pool of variants where that pair is already right, even at 20 to 90 errors, and repair the rest from there (matched after 5,880 variants; about 27,000 ranked by total error stuck at 2 or 17).
+
+## PR 2462: retry2 1849,1854,1855,1940,2462: 13 matches
+
+- ebx/ebp swap between two long-lived values: `if ((int)t > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();` adds a use of `t` and no code. The signed compare matters, plain `if (t)` did not move it (008519b0).
+- Loop counter spill scheduled before the data load: `for (i < n; ++i, ++p)` inside `if (n > 0)`, the pointer loaded through a joined struct pointer, and an equal-arm barrier on it (009761c0).
+- Self passed in eax: a `static __declspec(noinline)` copy of the callee in the file. If the first timer stamp must reuse the dead stack slot of self, `o = J_(self)` at the top; a plain copy did not do it (00a40ca0, 00a3cb10).
+- Timer stamp sharing a slot with one x87 spill: function-scope `union { unsigned stamp; hkReal v1; }`, with v1 passed as `hkReal&` to the inline transform (00a7dcd0).
+- hkArray::operator=: forceinline, keep `int cap = getCapacity()` and reuse it for the free size, call `deallocateChunk(m_data, cap*sizeof(T), 0x15)` directly, so the loads stay after TlsGetValue (00b6ca10).
+- Count or pointer hoisted out of a loop: pass them to a small forceinline helper, nest the success path, put the failure return last (00b47a50).
+- `lea r,[idx+G]; je; add r,K` that cl folds: assign r in both arms, then an equal-arm barrier on r in both paths (00978310).
+- cl 13.10: reuse the input variable for the result (`x = c*y1; x += d;`) to fix xmm naming (009e3470). When both branches store a field and make the same call, write one ternary store and one call (00a123b0).
+
+## PR 2461: retry2 1839,1874,1918,1974: 8 matches, 1 improvement
+
+- Right size but wrong registers in a whole function: write it as natural C++, with a member function, a real vtable, a scoped lock guard, class `operator new/delete`, `long hr < 0`. 00babef2 went from 53% to a match on the first such version.
+- A volatile 64-bit local gets its own stack slot inside an inline class or helper; as a plain local it shared the slot of a dead variable (0046dda0).
+- `r = lo; r |= v & HI_MASK; v = r;` orders the two halves differently from the one-line expression (0046dda0, 89.9 to 93.4%). The rest came from the form of 0046da50 (PR 2480): plain first store, volatile second step, then a copy through a temp to a volatile slot.
+- An inline `operator*=(float)` called with an unnamed product (`v *= dt * 30.0f`) gives the right mulsd roles; a named local changes them (00616310).
+- A by-value getter chained inside the call arguments, `f(body->getShapeKey())`, fixes which register is reused (00a63760).
+- cl 13.10: a bool range helper `if (!In(p))` flips the block order, a by-value iterator struct stops jump threading, a `static` global gives better alias knowledge (0099c340).
+- Use the parameter directly instead of copying it to a local (00477df0, 30.4 to 98.9%). Left: `add ebp,-4` in one version, `sub ebp,4` in the other.
+- Struct copies: check the member types first. Two Vec3 members with memberwise `operator=` set the loop base register (007b90a0). Profiling slots can be unions of timer stamp and data (00a71d20).
+- Dead ends: 00659e80, ecx/edx for q.a, about 10,000 variants. 00404ca0, `push 0x100` stays after the m2 flag/vptr stores, about 900 variants.
+
+## PR 2460: retry2 3081: 00775e80 matches (7249 B)
+
+### AI steering, 7249 bytes (00775e80)
+- `and esp,-0x10` plus an unexplained 12-byte gap in the frame: one local struct is `__declspec(align(16))` (here Sphere). Aligning a different local gave the right frame size but wrong slots.
+- The original has a scoped local and a spilled pointer in one slot: make the pointer a memory-resident local (`const T* s; memcpy(&s, &s0, 4);`). It also put the whole tied slot order right. `volatile` gives the same slots but moves the store.
+- Slots with equal uses per byte keep an order that depends on which locals exist. Adding 1 to 33 dummy externs or unused locals changed nothing: fix the set of locals first.
+- An accessor `const T& Gx() const { const T* const& q = &x; return *q; }` makes cl compute the member address before the call; plain member access delays it.
+- Real visible noinline bodies of callees (vector length, angles from vector, map lookup) decide reloads and float/double forms. With them in place every noalias hint could go.
+- The only differences are branches to another copy of the same `return false` cleanup: add an explicit `return false;` after the enclosing block.
+- A lone extra `jmp` over alignment padding at a loop head comes from code size: ignore it until the slots match.
+- A late edit flips one mulsd operand order: sample the inline helper's term order together with 0 to 7 unused `const float&` refs.
+
+## PR 2459: retry2 3029: 00b0b5a0 matches (3161 B)
+
+### GSK simplex solver (00b0b5a0)
+- Look for an already matched out-of-line copy of an inlined helper: 00b070f0 as `__forceinline` plus stock types gave the frame, the blocks and most of the code on the first compile.
+- Use the stock `setSub4` even where w is never read. cl drops the dead w, but it still changes later x87 operand order: it fixed 4 dot sites that `setSub3` got wrong.
+- When identical case tails are merged, the case order in the source decides which copy survives: `case 1|1` written first gave the original `fstp st(0); jmp shared` stub.
+- `mov ecx,[dimB]; or eax,ecx` at loop entry but `or eax,[mem]` at the bottom: both switch operands are named locals. `sub eax,1; je; sub eax,1; jne` is a `switch` on the result.
+- `lea eax,[edi+N]` where ours gives `add edi,N`: the index is still live. `if (k + 4) q.w = p.w; else q.w = p.w;` for the last store fixes it; conditions on `k` or `k == 1` changed other code.
+- The last x87 dot-order flips: a hill climb over only the COUNT (0 to 7) of unused refs at 16 positions matched within 250 variants. Fix integer and register differences first, they shift the operand orders again.
+
+## PR 2458: retry2 1889,1897,1902,1908,1912: 13 matches
+
+### Small functions, one form each
+- Long constructor tail with free x87/int store order: give one float store a named reference (`{ float& q = m; q = 0.0f; }`) and try it on each store in turn. 2 of 17 positions matched in both hinge constructors (00ab4500, 00abaac0).
+- `lea ebp,[esp-0x6c]` ... `add ebp,0x6c; leave` is /O1 WITHOUT /Oy-. Two block locals that do not share slots in the original belong at function scope (00ba41a2).
+- `inc p; inc q` copy loops need `*d++ = *s++`; the index form gives one counter plus a pointer difference (00bef1c0).
+- `[base+8*i]` where the original has a pointer set up after the loop guard: join the element pointer, `p = J_(&e[i])` (00b344a0).
+- Scratch registers rotated just before two adjacent dword copies: make them one 8-byte struct copy (009dc480).
+- STL-style iterator loops: a user-written copy constructor on the one-pointer iterator, with first/last in a Range struct, keeps the iterator in memory and fixes every register (005640f0, 25.7 to 100).
+- cl 13.10: `return` instead of `break` in the found branch of a locked search swapped two callee-saved registers into place (009a58f0).
+- 004509b0, open: id and n in ebx/ebp swapped. n wins because id has no use inside the save block; it needs 6 extra uses there, uses elsewhere do nothing.
+
+## PR 2457: retry2 3080: 009316c0 16% to 99.9% (6944 B)
+
+### Buy screen (009316c0), open
+- Left: ebx and edi swapped between the constant -1 and the InterlockedDecrement import in the four column headers at the end. More than 1,000 variants did not fix it (joins, pins, pads, barriers, noalias on every callee, extra uses of -1). `GetColor()` written inside the `DrawText` call in 3 or more headers does give -1 to ebx, but moves the argument pushes (98.0 to 98.5%).
+- HUD family: start from the matched 0092a1b0 and 0092cf20 helpers. That alone took this function from 16 to 44%; 0092aa20 and 0092f040, both unfinished, should start there too.
+- All `addsd`/`mulsd` operands swapped: sweep all subsets of getter against direct member reads (`pos.GX()`, `scale.GY()`, `ofs.X()`). 4 of 7 together fixed it, no single one helped.
+- A null test jump-threaded into the end of an earlier if/else chain: close the chain and reopen with a second `if (i != -1) { ... }`.
+- A named, address-taken local keeps its slot until its scope ends. Passing the value as a temporary (`keys.Append(m ? m->key : 0)`) let later locals share it (95.5 to 99.9%).
+- A load that must stay below stores to a loop-local struct: declare the struct before the loop, together with the second loop's struct.
+- An inlined push_back that passes tag structs plus an element-by-element copy loop fits a `std::vector` of an enum, with push_back `__forceinline`.
+- `const Vec2& s = step;` before `pos.x += s.x * scale.x` flipped one last `mulsd` operand order without disturbing the rest.
+
+## PR 2456: retry2 2525,3017: 1 match, 1 improvement
+
+### Game subclass of a stock Havok class (0060c850)
+- Port the matched stock method (00a6cbe0): 4 wrong instructions on the first compile, with registers and stack offsets masked. `cvtss2sd xmm,[local]` on the transform needed noalias on the callees that fill it.
+- A result struct that shares its slot with the object pointer: keep it as a named local (`hkpPropertyValue p = obj->getProperty(1);`) and call `p.getPtr()` at each use.
+- Two early spill stores swapped: permute the declaration lines at the top of the function (3 of 120 orders matched).
+
+### Area effect update (00884ba0), open
+- eax/ecx/edx rotated from one event block onwards, and no join moves it: the argument split was wrong. `SetId(t->GetBoneId(8 args))` was really `SetTarget(t->MakeTarget(), 8 args)`. Check every unfinished `new Event(...)` function that calls vtable slot +0x98 and then +0x18.
+- A std::map walk starting with `mov eax,[head]; mov ecx,[eax]; cmp ecx,eax`: the body of the iterator's `_Inc` was visible. Put it in the file as noinline.
+- "The other one of the pair": `if (a != self) other = a; else if ((other = b) == self) continue;` has the same branches as the plain form but one more use of `self`, which changed the registers of the whole function.
+- `this` and zero in swapped registers: adding uses of `this` did nothing. The key type (`int` or `unsigned`) and `map.Set`, `found.map->Set` or `contacts.Set` in the loops moved them.
+- To continue: replace `J_(phantom)` with `phantom` in the file. That leaves 35 wrong instructions instead of 56, with `this` and zero in the original registers, but scores 23.6% by bytes because it is 14 bytes short. Left: the self register and the reload place in the pair loop.
+
+## PR 2455: retry2 2859: 009868a0 matches (1924 B)
+
+### std::string and register rotation (009868a0)
+- For MSVCP80 `basic_string` imports use the real `<string>` with /MD and copy the class from the matched sister (009864e0, 009861a0): the first compile was within 1 byte of the original length. Compare `find()` with `-1`, not `std::string::npos`, which is loaded through an import.
+- Cold blocks after the epilogue: `if (success) {...} else {fail tail}` instead of `if (!success) {...} else {...}`.
+- `add ebp,ecx; add ebp,[mem]`: name the first size and write one sum, `headerSize + footer.size() + remaining`. Separate `+=` statements fold differently.
+- Only an eax/ecx/edx rotation left: print "original minus ours, mod 3" for each load/lea site. It shows how many independent shifts there are and where each begins.
+- Call arguments read through inline getters (`WriteChunked(item->Data(), item->Size())`) or a named local change the rotation after that site without adding code.
+- A rotation that starts at the very first allocation can be caused by a callee much later: noalias on the function that receives the address of a local fixed it after more than 300 joins, shapes and barriers had failed. Run noalias singles over all callees first.
+
+## PR 2454: retry2 3025: 00b4a6a0 matches (3133 B)
+
+### Havok serialize code from the stock headers (00b4a6a0)
+- Write the bodies verbatim from ref/havok-5.1 (`hkArray.inl`, `hkObjectArray.inl`, `hkPointerMapBase.h`): the first compile had the exact size and 15 masked instruction differences. `hkObjectArray::setSize`/`reserve` explains the whole "old array, copy, destroy, free" block. The padding helper matched at 00b4a5e0 is inlined 8 times.
+- A user copy constructor with an empty body (`hkRelocationInfo(const hkRelocationInfo&) {}`) explains a copy loop that only zeroes the member arrays and skips the last field.
+- hkBool by value, `cmp byte [esp+N],0` in its own slot where ours gives `cmp byte [eax],0`: one more inline wrapper returns the hkBool (`hkStringMap::isValid` forwarding to `hkStringMapBase::isValid`).
+- The hkPointerMap wrapper with typed keys, or a named local for the key, fixed a scratch-register rotation caused by a cast at the call site (86.0 to 99.8%).
+- `[ebx+ecx+N]` against `[ecx+ebx+N]`: a named element reference flips it in a simple loop. When the index product is reused across calls, only a named byte offset does (`(char*)data + off`), assigned at the original's first use.
+- An extra `test eax,eax; je` on an appended element means placement new: use `T& e = arr.expandOne(); e.a = ...;`.
+- `xor bl,bl` after an inlined iterator search: declare the flag after `int it = map.getIterator();` and leave the for-init empty.
+
+## PR 2453: retry2 2252,2758,3116: 2 matches, 1 improvement
+
+### SSE2 quaternion product (0061d440, 0061d180)
+- Start from a matched sister's `setMul` (here 0095a400 and 0061c1d0), then hill-climb the leaf form of each row separately: 61% to 99.9%.
+- For the last one or two wrong rows run the full grid (form of r x form of a x form of the result) on that row, then vary its neighbours. One closing form scored worse alone and matched only after a neighbouring form changed.
+- An alias `hkVector4& self = *this;` with `self.v[i]` stores in an inline helper emits no code but changes operand order (92.1% without it).
+- 0061d180 matched with the setRotatedDir helper of the older 0061d440 draft, compiled as its own function.
+
+### File-local Havok helper (00b44e90), open
+- A plain `ret` with stack arguments and a live ecx: a `static __declspec(noinline)` function plus a caller in the same file fixed the prologue and stack cleanup.
+- `movsx eax,word; test eax,eax` with a jump over the else arm: `int parent = arr[i]; p = parent >= 0 ? &a[parent].world : &root;`.
+- Member loads interleaved with constant stores to a local: `const T* __restrict body = ...` on the source pointer (101 to 75 differing instructions).
+- Left, 27 instructions, all x87 operand order: rows 0 and 3 of `d * factor` in the first two setRotatedDir copies, one dot3 term in the first copy, one translation add, one `dot * q` row in the third copy, plus the loop increment. The x/y/z/w form of the stock helpers scored lower than the v[] form.
+
+## PR 2452: retry2 1863,2884,2929: 4 matches
+
+### Stack slot order, continued from 00a79410
+- Counting missing uses with `ext2(&local)` calls also changes which locals share a slot. Plain reads into distinct globals (`gg[0] = *(int*)&q2.x;`) leave sharing alone; in 007d6dd0 they showed exactly one missing use of q2 and one of t.
+- The equal-arms knob disappears only when both arms store a constant or a value already in a register. An arm that also loads something leaves a `cmp` behind.
+- A "spill above the range buffer" can be a field of a real struct: the function returns a 12-byte range by value and `r.Take(InitRange())` copies the fields. The temporary dies at the end of that expression, so `r.end` reuses its slot (00588850).
+- An unused 4-byte hole after a Vec3 slot can mean the local is 16 bytes; the lower use density also moves it higher in the frame (006e9f10).
+- Two Vec3s that must keep separate slots: `Vec3 dir = Normalized(diff);` with a helper that fills a local result component by component.
+- Score a slot search as 3 x masked instruction differences plus the number of wrong slot pairs.
+
+### Operand order (006e9f10, 00a63880)
+- SSE2 `global + local` with the wrong addsd destination: the local has to be a variable already read as a float earlier in the function. About 1,700 variants of operand form and symbol count did not fix it.
+- Havok products with y/z/w flipped but x right: a plain inline `setMul4(a, b)`, both argument orders, before any knob.
+
+## PR 2451: retry2 2960: 00bbfaa0 matches (2475 B)
+
+### Frustum planes, continued from 00bbf080 (00bbfaa0)
+- Port the solved neighbour before tuning: 00bbf080's body without the `scale` step (far size = near size) scored 97.8% in the first run.
+- Switch a relative's no-code knob off first: the `if (*(int*)&nearZ) {X} else {X}` that 00bbf080 needs costs 91 points here.
+- Name only the negated edges (`left = -width; bottom = -height;`) and use the `width` and `height` parameters directly. Extra named locals swapped the parameter home slots.
+- `Vec3 n; n = a.Cross(b);` instead of `Vec3 n = a.Cross(b);` fixed one swapped pair in a later plane.
+- One repeated block adds `x*x + y*y` in the other operand order: give that block its own helper copy with `double s = x*x; s += y*y; s += z*z;`. About 21,000 body variants and 2,500 unused-ref variants did not fix it.
+- Print the flip pattern per block (which component is squared first): it shows which knobs reach the stuck place when the score barely moves.
+
+## PR 2450: retry2 2962: 00ac9240 matches (2480 B)
+
+### Havok operation queue (00ac9240)
+- `TlsGetValue` must be `__declspec(dllimport)`. Without it every call is 1 byte short and cl merges other case tails (34.7 to 97.1% with the exact size). Check this first in any Havok file with a plain `extern "C" TlsGetValue`.
+- Arguments loaded before the TLS call: a by-value `__forceinline` helper `deallocateChunk(T* p, int n, int cls)` with `hkMemory& m = getInstance();` inside. In `~hkArray`, m_data is read after the TLS call, so write that body directly.
+- A frame 0x10 too small was one 4-byte spill that pushed it past its 16-byte alignment: `((hkVector4*)op.ptr)[1], ((hkVector4*)op.ptr)[0]` in the call instead of a named pointer.
+- `mov edi,[esi+4]; mov ecx,edi; call activate; lea ecx,[edi+0xa0]` is an inlined `hkpRigidBody::setLinearVelocity(v) { activate(); m_motion.setLinearVelocity(v); }`.
+- A field reloaded after it was compared: read it the second time through the original record (`op.m_ptr4->m_world`), not through the local.
+- `hkArray::swap` direction matters: `oldPending.swap(m_pending)` at both ends fixed two swapped 12-byte slots; `m_pending.clear()` after the second swap gives the final store order.
+- `js` instead of `jl` on m_capacityAndFlags comes from `(flags & 0x80000000) == 0`, not `flags >= 0`.
+
+## PR 2449: retry2 2946: 00871160 matches (2395 B)
+
+### Per-frame function with std::list and vector math (00871160)
+- Two xmm registers swapped in an inlined normalize can be a use-count tie. Find the value by adding a real extra use (`if (x == x)`), then replace it with equal arms, `if (s > 0.0f) x *= s; else x *= s;`, which cl merges. Dead reads, self-assigns, `if (0)` uses and constant conditions did not count.
+- The 32-symbol scan did not help here: 0 to 32 unused refs only changed mulsd roles after the first one or two.
+- A sub-object address spilled in the original but kept in ebp in ours changed the callee-saved registers everywhere: an inline `const Mat& GetMat()` plus a by-value copy of the position.
+- `Table* team = &user->table` declared early was substituted away; `user->table` at each use made cl keep the address in ebp (128 to 16 differences).
+- An inlined `Clear()`: the class's real `SetCount(0)` with a by-value capacity getter gives the zero register, slots and load order.
+- Hand-written unlink, free and `--size` code was really `std::list::erase(it++)` with `_SECURE_SCL 0`. Use real iterators, a named `first` and a named `Wave* wave = *first;`.
+- A /GS- line on an old low-scoring file can be a false gain (26.4 to 28.4%): the original's exception prologue pushes the cookie, so default /GS is right. Rank by masked instruction differences.
+
+## PR 2448: retry2 1920,1921,1923,1953: 10 matches
+
+### Stock Havok source (00a86bd0, 00a41c00, 00a6e9f0)
+- Search ref/havok-5.1 for the member or helper name, not only the class file. The source of 00a86bd0 was in hkpConvexListUtils.h, and typing it in matched on the first compile after about 400 failed variants.
+- A `movzx byte [p+2*i+1]` loop that is not strength-reduced and re-reads its limit is a `hkUint16` array read as `(0xff00 & v[i]) >> 8`, not a struct of two bytes.
+- cl moves an early x87 division down to its only use: write the expression that uses it twice (`(int)(t/dt)` and `t/dt - i`).
+- Remaining fmul order in an interpolate: `t*v1 + s*v0` instead of `s*v0 + t*v1`.
+- `fld [m]; fld [slot]; fld st0; fmulp` after a call: pass the call directly as the inline helper's argument, not through a named float.
+
+### Destructors and cookies (009b8430, 00596030)
+- A virtual call on `this` written inside a destructor is devirtualised. An original `call [eax+N]` means it sits in an inline member function (cl 13.10).
+- An inline array `Term(pool)` with the pool as a value parameter loads the global too early: use a template reference parameter (`template<long& POOL>`).
+- A `char pad[N]` in a local object brings in the /GS cookie: pad with int or single chars instead of adding /GS- when the EH frame still XORs the cookie.
+
+### Reader and writer twins (0061af90, 005e87a0)
+- Read the fields in the order of the matched writer (0061b0e0). Key and map pointer go into locals in the order index, type, map.
+
+## PR 2447: retry2 2347,2417,2424,2583: 3 matches, 1 improvement
+
+### Port the twin first (0060a6b0, 008e1790, 008cfb30)
+- Port the twin's helpers literally before using any knobs: 0060a6b0 went from 23.5 to 98.3 on the first compile (twin 00962950), 008e1790 matched in the first run (twin 0096de50).
+- `[eax]` and member loads around a call that returns a string depend on the compare overload: `names[i] == ToNarrow(name).Get()` reads the temp first, comparing with the string object reads the array base first.
+- mulsd roles in a quaternion normalize and the products after it follow the field COPY ORDER of the local quaternion (24 orders), and differ between `q = rot; q = Normalized(q);` and direct initialisation.
+- All `cvtpd2ps` just before the stores of a float transform: return `Vec3(a, b, c)` by value from the inline helper, with the components as named locals in xmm order.
+- Stuck on two instructions: sweep every single knob around the best state, note which flip each one moves, then combine the knob for flip A with a full sweep of the knob for flip B.
+
+### Havok setInWorldSpace (00ab4630), open
+- Almost all x87 order came from the twin's helpers; the rest needed one ternary `l2 ? sqrtInv(l2) : 0` in the first normalize and two self-assigns.
+- `mov ecx,1; mov esi,2` next to `xor edx,edx`, where SP1 gives `lea ecx,[edx+1]`: about 25 flag sets, integer types, joins and barriers did not stop the lea. Try `// COMPILER: RTM`.
+
+<details><summary>Stock-form source of 00ab4630 to try with RTM (untested)</summary>
+
+```cpp
+// NOTE: the original looks like VS2005 RTM code. Try // COMPILER: RTM on this source (stock Havok form).
+// NOTE: the self-assigns (r.m_col0.y, basis.m_col0.x) and the second helper copies (...B) are no-code knobs for x87 operand order.
+// FLAGS: /O2 /Gy
+#include <math.h>
+typedef float hkReal;
+namespace hkMath {
+    __forceinline hkReal fabs(hkReal r) { return ::fabsf(r); }
+}
+__forceinline hkReal sqrtInv(hkReal r) { return 1.0f / (hkReal)::sqrt(r); }
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    hkVector4() {}
+    __forceinline hkVector4(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void setZero4() { x = y = z = w = 0.0f; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+    __forceinline hkReal lengthInverse3() const {
+        hkReal l2 = dot3(*this);
+        return l2 ? sqrtInv(l2) : 0;
+    }
+    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
+    __forceinline hkReal dot3B(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+    __forceinline hkReal lengthInverse3B() const {
+        hkReal l2 = dot3B(*this);
+        hkReal inv;
+        if (l2 != 0.0f) inv = 1.0f / (hkReal)::sqrt(l2);
+        else inv = 0.0f;
+        return inv;
+    }
+    __forceinline void mul4B(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void normalize3B() { mul4B(lengthInverse3B()); }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
+        const hkReal ny = a.z * b.x - a.x * b.z;
+        const hkReal nz = a.x * b.y - a.y * b.x;
+        const hkReal& yval = ny; const hkReal& zval = nz;
+        x = a.y * b.z - a.z * b.y;
+        y = yval; z = zval; w = 0.0f;
+    }
+    void setTransformedInversePos(const struct hkTransform& t, const hkVector4& v);
+};
+struct hkRotation {
+    hkVector4 m_col0, m_col1, m_col2;
+    hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+    const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+    __forceinline void setMulInverseMul(const hkRotation& a, const hkRotation& b) {
+        hkRotation r = a;
+        r.m_col0.y = r.m_col0.y;
+        int i = 2;
+        do {
+            const hkVector4& col = b.getColumn(i);
+            hkReal x = col.x; hkReal y = col.y; hkReal z = col.z;
+            getColumn(i).set(r.m_col0.x * x + r.m_col0.y * y + r.m_col0.z * z, r.m_col1.x * x + r.m_col1.y * y + r.m_col1.z * z, r.m_col2.x * x + r.m_col2.y * y + r.m_col2.z * z, 0.0f);
+        } while (--i >= 0);
+    }
+    __forceinline void setMulInverseMulB(const hkRotation& a, const hkRotation& b) {
+        hkRotation r = a;
+        int i = 2;
+        do {
+            const hkVector4& col = b.getColumn(i);
+            hkReal x = col.x; hkReal y = col.y; hkReal z = col.z;
+            getColumn(i).set(r.m_col0.x * x + r.m_col0.y * y + r.m_col0.z * z, r.m_col1.x * x + r.m_col1.y * y + r.m_col1.z * z, r.m_col2.x * x + r.m_col2.y * y + r.m_col2.z * z, 0.0f);
+        } while (--i >= 0);
+    }
+};
+struct hkTransform { hkRotation m_rotation; hkVector4 m_translation; };
+
+__forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVector4& biVectorOut)
+{
+    int min = 0; int ok1 = 1; int ok2 = 2;
+    hkReal a0 = hkMath::fabs(vectorIn(0));
+    hkReal a1 = hkMath::fabs(vectorIn(1));
+    hkReal a2 = hkMath::fabs(vectorIn(2));
+    if (a1 < a0) { ok1 = 0; min = 1; a0 = a1; }
+    if (a2 < a0) { ok2 = min; min = 2; }
+    biVectorOut.setZero4();
+    biVectorOut(ok1) = vectorIn(ok2);
+    biVectorOut(ok2) = -vectorIn(ok1);
+}
+
+struct hkPrismaticConstraintData {
+    char pad[0x20];
+    hkTransform transA, transB;
+    void setInWorldSpace(const hkTransform& bodyA, const hkTransform& bodyB,
+                         const hkVector4& pivot, const hkVector4& axis);
+};
+
+// FUNCTION: 00ab4630
+void hkPrismaticConstraintData::setInWorldSpace(const hkTransform& bodyA, const hkTransform& bodyB,
+                                                const hkVector4& pivot, const hkVector4& axis)
+{
+    hkRotation basis;
+    basis.m_col0 = axis;
+    basis.m_col0.x = basis.m_col0.x;
+    basis.m_col0.normalize3();
+    hkVector4& col = basis.m_col1;
+    calculatePerpendicularVector(basis.m_col0, col);
+    col.normalize3B();
+    basis.m_col2.setCross(basis.m_col0, col);
+    transA.m_rotation.setMulInverseMul(bodyA.m_rotation, basis);
+    transB.m_rotation.setMulInverseMulB(bodyB.m_rotation, basis);
+    transA.m_translation.setTransformedInversePos(bodyA, pivot);
+    transB.m_translation.setTransformedInversePos(bodyB, pivot);
+}
+```
+
+</details>
+
+## PR 2446: retry2 2973: 00bbf080 matches (2587 B)
+
+### Frustum planes, continued from 0053e3a0 (00bbf080)
+- Six named `Plane` members (`nearPlane, farPlane, rightPlane, ...`) instead of `Plane planes[6]` took the same body from 15% to 43%. Try both when repeated inlined blocks write to consecutive structs; 0053e3a0 matched with a pointer to an array.
+- Carried over from 0053e3a0: function-scope a, b and c, with a and b through constructors, c by component, and only the changed components rewritten; `normal = n; normal.x *= inv; ...`; `AbsF(len - g_zero) <= g_epsilon` written directly.
+- `-0.0 - x0` where x0 is itself `-width`: use edge locals (`left = -width, right = width`) and write `-left` and `-right`.
+- A slot written once and only read in later blocks means no reassignment there.
+- In the identical-arms if, the type of the test matters: `*(int*)&nearZ` gives 100%, `nearZ > 0.0f` 99.3%, `nearZ != 0.0f` 23%, `&nearZ` 14.5% (folds early).
+- The last slots came from a redundant store (`b.z = farZ`), `c.Set(x, y, z)` for one full update, and the declaration order of the edges (top, bottom, left, right).
+- Scores are very non-linear: single changes to near-final forms often fell back to 15%. What worked was a genetic search ranked by the sum of per-block instruction differences with stack offsets masked, seeded with several half-right families.
+
+## PR 2445: retry2 3068: 006501c0 matches (4053 B)
+
+### Zero register and loop padding in a long function (006501c0)
+- A zero register reloaded inside a loop after `1 << n` borrows it, and later null checks as `cmp r,ebp`: read the shift count through a by-value getter (`1u << dest->Index()`, not `dest->index`). This fixed the whole first half.
+- One `xor ebp,ebp` before a join block in the original, several later ones in ours: the join block lacks a zero use. Test by adding a real zero store there; if everything else then fits, only that use is missing.
+- A zero use without code: `if (member == 0) { if (stage != 10) goto next; } else { if (stage != 10) goto next; }`. cl merges the arms after register allocation. The arms must be control flow, and the member must not be one the block already uses.
+- No effect, folded too early: `bool x = false` flags, dead stores to locals, an empty `if`, by-value zero temporaries. `const int& z = 0` leaves a store.
+- A loop padded to 16 in ours only: change the return AFTER the loop in the inlined helper, `if (ready) goto yes; return false; yes: return true;`. Eight loop forms changed nothing.
+- Score each half separately, and leave padding out of the count until last: a total count ranked the right first-half fix below the old version.
+
+## PR 2444: retry2 1832,2136,2596: 4 matches
+
+### Havok data structs and file-local helpers (00a3f840, 00b4a0d0)
+- Two or more grow-and-copy blocks at +8, +0x14, +0x20 are a compiler-made memberwise operator= of a data struct: write the struct with hkArray members and make hkArray::operator= `__forceinline`.
+- Read the element stride from the shift or imul first: a 0x40 stride with vectors at +0x10 means hkVector4 is align(16).
+- "Reads eax/edi before writing them" is a file-local `static __declspec(noinline)` helper plus one caller in the file. With the stock class constructors 00b4a0d0 matched on the first compile.
+
+### SSE2 sums and joins (0078a5d0, 0073e380)
+- `a + b` operand order ignores the source order. In 0078a5d0 it followed pointer joins and getters on the leaves, and the declaration order of `const Vec2& off` against the array.
+- An empty user constructor `Vec2() {}` was required although it adds no code: vary constructor presence together with the leaf forms.
+- When every top variant has the same score, cluster them by instruction diff. One that fixed the bad spot and broke its neighbour gave the match after one more round.
+- 0073e380 took the form of its solved twin 0073e280: a `User* u` local, a join on the index in the test and one on the size in the store.
+
+## PR 2443: retry2 3082: 004c7090 matches (7913 B)
+
+### SSE2 operand roles follow the function's symbol count (004c7090)
+- An unused `const T& d = x;` in any one inline helper counts; which element's copy of the helper holds it made no difference here.
+- The pattern repeats every 32 symbols. As the count grows, a flip moves from the last loop element back to the first: "element 0 differs from 1 to 3" means the flip falls between them. Scan the count in single steps and print one signature per site.
+- Two loops that are never right together need a different number of compiler temporaries between them: change the forms of the loops in between (Vec4 constructor or member stores for unpacking, memberwise or `operator=` copies, a named float result). Mixing forms per element gives fine steps.
+- `[a+b]` against `[b+a]` at loop heads follows the count too, with a much longer period. About 17 ways of writing the pointers and prefetches did nothing.
+- Load order of `(t - interval*f)*frequency`: put `interval`, `frequency` and `frameCount` in a nested struct and compute it in an inline member taking `const float&`.
+- `__forceinline` around the whole body is wrong here: parameters lose their registers (490 rows differ).
+- Method: score per site, find a form where each site is right somewhere, then align the windows with a genetic search (57 differing rows to 3, 1, 0).
+
+## PR 2442: retry2 2187,2409,2548,2579,2860: 5 matches
+
+### Stack slot order (00a79410, 00a79810, 00a7bde0)
+- Slots sort by uses divided by size, densest lowest (nearest esp). A 0x60-byte array with 3 uses sits above a 0x20-byte array with 2 uses.
+- Diagnosis: add N real calls `ext2(&local)` and watch the `lea [esp+N]` offsets. The N where they flip to the original order is the number of missing uses.
+- A use without code: `if (*(const int*)&local.member) { S } else { S }`, with S the same plain memory store in both arms. cl merges the arms and drops the test, but the read still counts. S must be a real memory store; arms with calls do not merge.
+- No effect: `__assume`, `__noop`, `if (0) f(&x)`, extra barriers, self-assigns, dead refs, pointer joins.
+- Fix the slot density first: swapped rows and most fmul/fadd flips then fixed themselves.
+
+### Register-argument Havok helper (00a7b1d0)
+- The matched sibling's stock types and `transformPoints` in a `static __declspec(noinline)` function with a dummy caller matched on the first run.
+
+### Path expansion (00606a70)
+- A `volatile` pointer local in the old draft turned stack packing off and hid the real shape; removing it lowered the score (42 to 23.6) but was right.
+- The real VS2005 std::vector (`_SECURE_SCL 0`, GameAlloc, /MD) instead of a hand-written struct fixed the frame size at once.
+- `inline Grid* grid() { Grid* const& r = *manager->current; return r; }` instead of returning it directly fixed the loop register, spills and pointer reloads: 230 to 31 wrong instructions.
+- Entry fields loaded before the global: the lookup is an inline member of the entry that calls grid() itself.
+- An extra `cvtpd2ps; cvtss2sd` on one side of a float compare: an explicit `(float)(x * 2.0f)` inside the compare.
+- Next: 00607850 (95.7%) still uses a hand-written vector; try the real std::vector there (untested).
+
+## PR 2441: retry2 2146,2209,2286: 3 matches
+
+### Quaternion product, SSE2 (007c9db0)
+- One component with the wrong mulsd role in every row (here `a.y`): change only that leaf's base pointer, in all rows at once, `const Quat& p = *J_(&a);` and then `p.y`.
+- Row grouping matters: `t2 + (t0 + t1) - t3` gives another load order than `t0 + t1 + t2 - t3`. Give each row its own grouping in the search.
+- Unused refs can stand for real locals: after a match with 10 to 18 of them, used float locals declared in load order (`bw, bx, bz, by`) replaced them all.
+- A stalled hill climb finished once each leaf had its own choice of form (plain, `(&a.x)[i]`, `J_(&a)->y`, reference).
+
+### Havok agent constructor (00a921e0)
+- Take the loop body from the class's matched vf05, and getNewCollisionAgent with its join pair from 00a8e630 (89.5% without the pair).
+- hkInplaceArray expand, `mov eax,[size]; lea ecx,[eax+1]; lea eax,[data+8*eax]`: `int s = m_size; T& r = m_data[s]; m_size = s + 1; return r;`. The named `T& r` also fixed an x87 operand flip earlier in the loop.
+- `this` spilled and the element pointer in esi: a separate pointer stepped in the loop header (`spheres++`) instead of indexing by `i`.
+
+### Virtual override that ends in the base call (00610be0)
+- Copy the vtable layout from the matched base file (00529fb0) and write real virtual calls and by-value returns (`mat.pos = curve->Eval(t)`), with the quaternion-to-matrix code from 009617a0 and 0088e610. It matched on the first compile.
+
+## PR 2440: retry2 3043 (9% to 95.5%) and two HUD follow-ups (2 matches)
+
+### Slots and SSE2 order in HUD drawing (00919c50, 0091c5b0)
+- Two locals in separate blocks do not share a slot and one is passed by address: give that callee a visible noinline body that does not leak the address. `noalias` was not enough here.
+- `addsd` roles right only at the first inlined copy of a helper: remove the helper's temporary and compute in place in the destination (`x = v.x * scale.x; x = x + origin.x;`). If that breaks y at other sites, use one function-level temporary shared by all of them.
+- A `cvtps2pd` swapped with an unrelated `mov` is statement order: move the neighbouring assignment between the product and the sum.
+- The last product load orders repeat every 8 symbols, per site: fix sites in code order, adding unused refs after the previous site.
+
+### Island split (00acf250), open
+- Left: the registers of the three constraint sizes in the inner entity loop rotate (ours ebx/ecx/edx, original ecx/edx/ebx) and 3 stack slots. Length and instructions are equal.
+- 00acdf40 and 00ace0d0 are inlined here: their matched bodies as `__forceinline` helpers plus /O2 /Gy /EHs-c- /arch:SSE2 gave the frame size at once.
+- A stray call where the original inlines a destructor: the implicit `~hkInplaceArray()` is not forceinline even if `~hkArray()` is. Write `__forceinline ~X() {}`.
+- `if (ok) {...} else return;` instead of an early return changes which epilogue copies are tail-merged.
+- hkInplaceArray::optimizeCapacity: read m_capacityAndFlags into a local first. A deallocate call with constant arguments pushed before TlsGetValue: `hkThreadMemory& m = getInstance();`.
+- Rereading a single field in the inner loop (one extra load) fixed the registers of the whole function. Next try: that split without the extra load; the stock getConstraintInfo/subConstraintInfo forms reached 93.3% by instructions at best.
+
+## PR 2439: retry2 2765,2992,3005: 2 matches, one 27% to 99.8%
+
+### Repeated plane blocks, SSE2 (0053e3a0)
+- One set of function-scope vectors a, b, c, updating only the components that change, fixed the frame and most of planes 3 to 5; a new Vec3 per call broke them. a and b through constructors, c by component assignment.
+- A stored coordinate with its own spill slot: one use reads the member (`c.y = p.top`), the later one the local (`c.y = top`).
+- Slots or registers wrong in the first block after a straight-line copy: `if (cond) {X} else {X}` around the copy, with a test that does not fold early. cl merges the arms late.
+- The last xmm roles needed three helper forms together: `normal = n; normal.x *= inv; ...` in place, the Vec3 constructor taking `const float&`, and `AbsF(len - g_zero) <= g_epsilon` written directly.
+- Score each block separately, then search source forms and helper forms together.
+
+### Forwarding loop with log blocks (00760cf0)
+- `static LogChannel* volatile cached;` in the lazy-log macro fixed the registers in the log blocks, although the byte score fell at first: rank by instruction diff.
+- Scratch registers rotated from one spot on: by-value getters. No single one helped, only a random grid over all sites, scored per code region.
+- `mov [dest],vtable` before the source temp's fields: `T dest; dest = T(i);` with a default constructor and an `operator=` that copies the value.
+- `test [mem],reg` where ours loads first: join the memory operand, `if (J_(connected) & bit)`.
+- One index variable for both loops fixed two swapped slots. `Peer* p = net->GetPeer(dest); p->voice->Forward(...)` instead of one chained call fixed a register swap across the loop.
+
+### String table, open (004429a0)
+- Left: in the `!detailed` arm of cases 3, 2 and 1 the original adds cc,c4,c8 and ours cc,c8,c4. Spelling does nothing: term order, parentheses, stepwise `+=`, inline helpers by value, reference or pointer all give the same code.
+- A counter used as `cols[c++]` in every statement, including the last, gives fixed eax/ecx/edx roles; literal column numbers rotate the registers.
+- `_ReadBarrier();` at the start of both if/else arms stops cl hoisting a whole common sum, but still shares the first load.
+- An out-parameter local declared once per arm, not once above the `if`, shares a frame slot.
+- An extra `mov [state],-1` after an inlined string destructor went away once all later in-file helpers and their externs were `throw()`.
+
+## PR 2438: retry2 2281,2311,2345,2421: 4 matches (Havok constraints)
+
+### Havok constraint functions: x87 operand order is not a dead end
+- All four matched from the natural source form of the solved twin plus knobs that emit no code.
+- Unused refs (`void*const& zu = g_heap;`) also steer x87 fmul/fadd order, not only [base+index]. In 00befff0, seven of them between the two cross-product blocks were the only knob needed.
+- Vary the knobs together: unused refs per position, operand form per inline helper, and self-assigns. Random mutation from the best 12 variants, ranked by aligned instruction diff and not by byte score, matched each function in 1 to 7 rounds of 150 to 200 variants. Afterwards set each knob back to 0 while the score stays exact.
+- Rotation rows y/z loading c1 before c0: vary the row form (`m.c0.y * v.x` directly or through locals), together with self-assigns on the local cross vector (`c.y = c.y;`).
+- dot3 with one flipped product: mix leaf forms per term, `dir.x * e(0) + e(1) * dir.y + dir.z * e(2)` (00be0920).
+- Named `const hkVector4&` refs to a parameter's members, declared at the top, load that parameter first: declare them after the loads the original does first (00be0920).
+
+## PR 2437: retry2 2442,2443,2712,2965: 3 matches, 1 improvement
+
+### Aim point twins (00807bd0, 0083cce0)
+- The original repeats the `v.x` / `s` cvtss2sd pair in each branch: write `v *= expr;` with an inline `operator*=(float)` in every branch. A shared `float s` set per branch merges too early.
+- It matched only with all vector helpers changed together (`Normalize()`, `*=` and `+=`); each partial change stayed near 50%. The solved 008191d0 has the same helpers.
+- The copy form is a separate choice: a plain struct gives movq + mov, a user memberwise copy gives three movss. One function can need both types.
+
+### Matrix product (00547600)
+- eax/ecx/edx rotated everywhere in a function that fills `out`: it returns `out`.
+- Operand roles only partly right: row structs with `operator[]` (`Vec4` rows on the output, `Vec3` rows on `a`) instead of `float[4][4]`.
+
+### Animation blend, open (00569740)
+- Left: SSE2 product operand order in b[], c[], d[0], d[1] and i.
+- Scanning 0 to 80 unused refs in each of 11 inline helpers: every block except b[] and f/h reached zero differences on its own, never all in one variant. 11 to 25 refs in Blend2 fix e/g; OneMinus counts 6, 7, 14, 15, 29 to 31 fix i; B0 counts 14, 21, 22, 30 fix d[1].
+- b[] was exact only with plain `d.x = d.x*iw + b.x*w` and c[] in loop form, in a separate version that scored 92.4% overall. Best lead: its early blocks with this file's later ones.
+- `float e = EvaluateOrInvert(t)` instead of assigning back to `t` fixes the `sub esp` / `fld` order in the prologue.
+
+## PR 2436: retry2 2984,3032 and two follow-ups: 4 matches
+
+### Large AI function (00953900)
+- 33.9% by bytes was nearly finished: with registers and stack offsets masked and two types fixed, only 35 of 844 instructions differed. Diff that way first.
+- `lea edi,[this+N]` followed by reads through `[esi+N+4]`: test the members directly (`v.x`, `v.y`, `v.z`); an inline `Valid()` on the Vec3 reads through edi.
+- The same `mov ecx,obj` in the "null" and "wrong type" paths before one merged call: nested ifs, each with its own `else a->Set(0)`.
+- Two 4-byte slots swapped, all else exact: count the writes to the locals. Merging two `missing = true` statements into one `||` condition fixed all 17 offsets.
+- `cvtpd2ps`, `movss [slot]`, later `cvtss2sd`: the local is a `float` widened at each use.
+- Identical instructions but 99.7%: a constant written as a symbol (`offset g_00ffffff` instead of `0xffffff`).
+
+### Frame and slots (00788200)
+- `and esp,-0x40` with no 64-aligned slot: `__declspec(align(64))` on a pointer local that stays in a register.
+- A 4-byte hole after an 8-byte handle copy: `struct __declspec(align(8)) HandleEntry`.
+- A constant loaded before a switch: write identical case bodies separately; cl merges them but keeps the load.
+- A field compare that must stay above a struct fill: `T* __restrict net = g_network;`.
+- A scratch-register rotation from mid-function on: a real inline accessor with its own index local (`LocalPlayer() { int i = g_slots->current; return g_users[i]; }`).
+- `cvtpd2ps; mov byte [flag],1; movss [global]`: name the converted float first.
+
+### Operand order in `[base+index]` (007a51a0, 00ad12d0)
+- The symbol count works both ways: try REMOVING inline accessors and old joins before adding dummies (007a51a0 needs none).
+- If the count fixes the target but changes a nearby copy loop, vary that loop: `int k = c; T& d = nd[k]; d = data[k];`.
+- A loop without an inline helper: wrap its access in a `__forceinline` getter first.
+
+## PR 2435: retry2 2243,2556,3002: 3 matches
+
+### Large function with streams and log blocks (00486050)
+- Check `ret N` first: `ret 0x10` means a 4th argument that is never used.
+- Two objects that must not share a slot: put all locals in ONE block, with the `goto` failure labels after that block. A sibling block made cl merge the slots and drop a vptr store.
+- Log macro with `mov dl,[eax+9]; test dl,dl` kept across both level checks: load `LogObj* o = q->obj` once, with `LogSlot* const& q = g_log`, and pass `o` into the inlined Emit.
+- One late call argument read through an inline accessor (`blocks.Get()` instead of `blocks.data`) fixed the callee-saved registers and the `&member` spill of the whole function (instructions 86.2 to 97.1, while the byte score fell from 74.7 to 30.7).
+- `if (!opened && access == 3) opened = true; return opened;` instead of an early return fixed slots and a register far from that code.
+- `cmp eax,ebx` instead of `test eax,eax` after a call: store the result in a named int first.
+- `t.low = t.high = 0` stores high first; `{0, 0}` stores low first. A 4-byte hole right after a local object can mean its class is 4 bytes larger.
+
+### HUD functions (009090b0, 00901c90)
+- A register spill that should share the slot of a later object with a destructor: put that object in an inner block, `if (cam->Project(...)) { WS str; ... }`, instead of an early return (fixed all 22 slot rows).
+- An extra `lea ecx,[ecx]` before a loop that passes a float constant went away when the `extern const float` argument became the literal `-1.0f`.
+- Fields loaded into xmm registers above a switch: the source copies the structs into locals first, before the time calculation; the order of the copies matters.
+- A blend written straight into the target: a `__forceinline void Blend(from, to, t)` member that assigns r, g, b, a, called in full in each case.
+- An extra `cvtsd2ss; cvtss2sd` between a multiply and an add: a named float holds the product.
+- Extra exception-state stores around `s = Func(...)` on a string: declare the string's `operator=` as `throw()`.
+
+## PR 2434: retry2 2598,2977: 2 matches (1059 B, 2648 B)
+
+### Port from the next function in the exe (0076eda0)
+- The matched neighbour 0076f800 has the same switch: its types and inline string wrapper gave the exact length and frame on the first compile.
+- A low byte score with the exact length can be one local problem: one wrong register choice in case 1 rotated eax/ecx/edx through the rest of the function (48 to 99.6 when fixed there).
+- A stack parameter loaded into a callee-saved register before a call, where ours reloads it afterwards: `int k = Tn(id);` before the call.
+- `cmp eax,k` in the else arm and `mov ebp,eax` only in the loop arm: the call result is reused as the loop index, `int index = GetCount(); if (all) { int count = index; for (index = 0; index < count; ++index) ... } else if (index > k)`.
+- `mov esi,[esi+N]; lea ecx,[esi+10h]` instead of `mov ecx,[esi+N]; add ecx,10h`: an inline getter on the pointed-to object.
+
+### Havok timer tails (00bd9cb0)
+- Slots as in the sister 00bda0e0: the timer mark takes `unsigned& lo`, the first stamp sits in `union { unsigned lo; DynamicData* data; } u;`, all "Et" marks share one temp and the wait mark has its own.
+- Two "Et" tails merged only from the stamp reload: an extra `_ReadWriteBarrier()` between the stamp store and its reload in exactly ONE of the two tails. No barrier, or the same in both, merges far too much (1001 bytes); after `h->time = lo` too little (1081). Separate stamp temps per tail stop the merge at the wrong place.
+- /GF- was not needed; it only made the "Et" strings distinct, which hid the over-merging.
+- Signature: thiscall on the job queue, (type, old job, job out, unused params, wait), `ret 0x14`, consistent with the callers 00adb010 and 00adae50.
+
+## PR 2433: retry2 1949: 3 matches
+
+### Repeated tests and use counts (00acf0f0)
+- The original repeats the same `x->isFixed()` test: do not name `x`. Read `entities[j]` at every use and give the inline helper `T*&` parameters; cl then keeps both tests and holds the constant 7 in bl. (The old note guessed an LTCG-inlined helper; it is not.)
+- The equal arm of `if (island != world->fixed)` has no `mov ecx`: the source uses `world->fixed` in that arm, not the local. This lowered the local's use count and fixed a whole-function register swap (21 to 98%).
+- A spill store that lands among an inlined ctor's stores follows declaration order: declare the spilled value before the object with the ctor.
+
+### Loads before a small while loop (00adb010)
+- Loads between a `cmp` and its `jb`: the later call argument was read into a named local before the loop.
+- For the finish-job tail call `(0, job, job, 0, arg)`, count the pushes before reading `[esp+N]`: `job` is parameter 3 and `this` is parameter 2. Types from 00adae50 (#2428).
+
+### Havok x87 (00a7de30)
+- An rdtsc stamp that shares a slot with an x87 temp: one function-scope `union { unsigned stamp; float f; }`, and `u.f` passed as a `float&` for exactly that temp (here v1; the others scored lower).
+- Frame 0x10 bytes short with one field read at the wrong offset: an output struct is too small (the distance is at +0x10, not in `.w`).
+- `fstp [slot]; fld [slot]; fcompp` comes from a named `float sum = a + b;` before the compare.
+
+## PR 2432: retry2 2374,2676: 1 match, 1 improved
+
+### Vec3 reload forms around a call (006bc8e0)
+- `__declspec(noalias)` on the extern callee that fills one Vec3 and reads another gives a mixed reload: `cvtss2sd [mem]` for the output, `movss` + `cvtps2pd` for the input. Plain extern gives `movss` for both, a noinline in-file body `cvtss2sd` for both.
+- Tolerance in xmm0 with `movaps` copies to xmm1/xmm2 and all stores from xmm0: two identical Vec3 locals, one per test.
+- Track returns its Vec3 by value (as in 004a0bd0, #2424).
+
+### Memory Vec3s are not always link-time inlining (008f23a0)
+- The 0x30 frame came from using the copy `start` for one subtraction and `*a` directly for the other (15 to 88% in the first sink).
+- `movss` loads of all three components before the output stores: a second copy made at the end, `Vec3 r = *outPoint; Sub(*out, r, w);`, with `w = *outPoint - *p` earlier.
+- All 300 instructions are right; only the slot order is left (original start,d,e,c; ours e,start,d,c). Aggregate slot order seems to follow the number of real memory references: two real reads of `start` moved it below `e`. No gain: slot structs, unions, variable reuse, joins, loops, helper splits.
+- Low-scoring float functions: hill-climb on the instruction diff with `[esp+N]` masked, then fix the slots separately.
+
+## PR 2431: retry2 2939,3000: 1 match, 1 improved
+
+### movss + cvtps2pd against cvtss2sd [mem] (00909bf0)
+- `movss [mem]; cvtps2pd` means the local escapes and may have been changed since; `cvtss2sd xmm,[mem]` means cl knows the calls in between did not touch it. If one local shows both forms at different sites, check which callee sits between init and use at each site.
+- A visible body on the wrong callee can score high and hide the cause: making `Context::Draw` extern dropped the score from 96.8 to 82.2 but fixed the tail; a visible `__declspec(noinline)` body of `Icons::Count` (008fcd10) then fixed the rest.
+- `__declspec(noalias)` on Icons::Count did nothing, so a flat noalias sweep does not rule out a visible body. Sweep visible/extern per callee in both directions and judge by which sites are fixed.
+- The tail needs `float y = location.y; y -= size.y; location.y = y;`; plain `location.y -= size.y` stays at 99.6.
+
+### A parameter evicted from ebp (008e7790)
+- `xor ebp,ebp` for zero stores, then `mov ebp,[vtable]` and a parameter reload after the call: the parameter was evicted from ebp in that block. A plain constant 0 never causes this; a zero that cl folds late does, `int z = (int)((unsigned)r & (unsigned)-(int)(r == 0));` inside `if (r)`. `!r`, `r ? 0 : 1` and `(r==0)*4` fold too early.
+- Two such evictions of the same parameter swap ebx/ebp across the whole function; one does not.
+- The inlined helper's store order decides how a constant zero is written: `id` last gives immediates, `id` before `a`/`b` gives `xor ecx,ecx`.
+- The single-eviction form scored 56.8 by bytes but 99.2 by instructions, and led to the 98.9 version.
+- Left: only the first notice block uses ecx/eax for the zero and vtable instead of ebp. No gain: joins, about 230 local/helper/condition forms, a `__forceinline` body wrapper, by-value notice makers.
+
+## PR 2430: retry2 3031,3042: 2 matches (3176 B, 3386 B)
+
+### `[ofs + data]` against `[data + ofs]` (00742c90)
+- The note that this does not follow the symbol count is wrong: it does, but only symbols created inside INLINED helpers count. Dummies in the outer function did nothing (1 to 139 at the top, 1 to 119 before the first copy).
+- 0 to 7 dummies is too short a scan. With k dummy refs in the inlined `operator=`, k = 25-32 fixes the second loop, 33-52 both, 53-56 only the first. Scan 0 to 80 in steps of 8, then refine.
+- Put them in the helper that is inlined most often: the smallest count that matched was 17 in `operator delete[]`, 32 in the array destructor, 33 in `operator=`.
+- Named locals and references inside an inline body count. A global passed by value to a nested inline counts too. A parameter bound to an lvalue, `&local` or a constant adds nothing, so extra wrapper layers do not shift the count.
+- About 330 index, pointer, join, cast and copy-shape variants gave the same order: if every spelling gives the same code, go straight to the inline symbol count.
+- Print the operand order per site instead of only the score: a half-fixed variant pointed straight to the answer.
+- Worth trying (untested): 0079c340, 007a1420, 004ffa60, 004d21c0.
+
+### One load two instructions late in `v += -a*s` (006e77a0)
+- Two changes were needed together: negate in place (`a = -a;`), then write `o->v.x += a.x*s;` and so on for y and z directly on the member path. Each half alone is not enough, and the AddScaled member never fixed it in 14 body forms.
+- One shared AddScaled after both branches is a dead end: cl then keeps -1.0f in xmm2 across the loop (480 mixes).
+- Group variants by their exact diff: the fix sat inside a variant that ranked worse than the base.
+- The same change does not help 006e9f10 (43 variants, best 94.1 against 95.8).
+
+## PR 2429: retry2 2967,3052,3076: 1 match (4677 B), 2 improved
+
+### Reload order of `this` and a parameter (005ee850)
+- Two stack reloads swapped before a loop: move the WHOLE body into a `__forceinline` member and make the real function a one-line caller, `void N::F(M* m) { FInline(m); }`. 99.9 to MATCH on the first compile. Plain `inline` (16.0) or a free function (10.6) does not work. It is one variant and needs no search, so try it early.
+- Did not change the order: local copies, struct, union, array or `__restrict` holders, joins, named locals before the loop. A `T* const& map = m` that gains score here only hides the problem.
+- Diagnosis: add real uses (`g_a = (int)this; g_b = (int)map;`) before the loop; the reloads then follow the order of those uses.
+
+### Large function structure (007b59c0)
+- Dead `mov ecx,[g+0x148]; cmp ecx,1` with no jump: `int n = lock.count; if (n == 1) Leave(); else Leave();`. It also explains a `mov edi,1` reused for an EH state store.
+- Mirrored slot order of equal-sized objects in different branches can come from one other local having the wrong size (a matrix of 0x30 bytes instead of 0x24 fixed every slot).
+- `movss xmm0,[eax+0x90]` runs with no `add eax,0x90`: declare the local, then assign from a getter returning `const T&`. Copy-initialisation gives the add.
+- Collector vptr store after its field stores: set the fields in the base class ctor body and make the local a derived class with an empty inline ctor.
+- Score variants per address range instead of by total: it shows which block each variant fixes.
+- Left: y/z operand roles in 4 SSE2 dot products, one late cvtps2pd, 0.1f and -0.1f in swapped registers.
+
+### 00897f20
+- `Vec3 dir = dst - src; dir.Normalize();` (by-value operator-, in-place `x *= inv`) fixed all SSE2 roles of the normalize block at once.
+- A shared tail block placed after the first loop: end the else arm with `if (!found) goto done; _ReadWriteBarrier();`. A `return` there duplicates the destructors.
+- Left: three dead zero stores of the vector destructor, scratch registers in the last pair block, scalar slot order. Reading the loop handle index as `(unsigned short)*it` keeps the stores but emits movzx instead of `mov; and 0xffff`.
+
+## PR 2428: retry2 1988,2996: 3 matches, 1 improved
+
+### Slot swap between spilled locals (006b4740)
+- A plain local struct, no address taken, moves the slots without changing any instruction. Its fields sit next to each other in declaration order. A spilled loop iterator may go in it (pNext is one), which contradicts the older note.
+- Slot structs interact: `{pEnd,has,e,previous}` alone scored 99.37, below the base, because two other pairs swapped; adding `{pNext,now}` fixed both. Sink sets of structs together and read the original-to-ours slot map, not the score.
+- A `short` local that the original stores as a dword must be `int` in the struct, with `(short)` at the final store.
+- No effect on these slots: about 200 single-value joins, block scope, `if (0) ExtUse(&x)`, folded ternaries, dummy refs.
+
+### this-spill before the argument loads in a /GS function (00648e40)
+- cl puts the arg loads first. To put the spill first: args as `struct Arg { T* p; Arg(const Arg&); }` by value, `if (0) { ExtUse(&a); ExtUse(&b); }`, then `_ReadWriteBarrier();`, and read the first global before `a.p` / `b.p`.
+
+### Havok jobs (00adae50)
+- Frame about 0x1c too big with one value spilled in the middle: a local copy of the task header (only the spilled field stays in memory). Sinking all orders of the field reads fixed the prologue load order.
+- `mov byte [slot],1; mov ecx,[slot]; push ecx` is a POD hkBool returned by an inline maker; a converting ctor builds it in place (`push ecx; mov eax,esp`).
+- `mov eax,edi` at the loop top with `add edi,N` near the bottom: `cur = p; p++;` at the top of the body, then read through `cur`.
+- The end-of-list timer string is "lt", not "Et": check.py masks this, constcheck finds it.
+
+### Loops (0066a0a0, open)
+- A repeated range test that cl folds away survives if the first test goes through a by-value struct (`now.GeV(end)`). Left: the loop is not inverted and `fld 1000.0` comes above the entry test. A do-while has the right bottom but `cmp ebp,[slot]` instead of `mov eax,[slot]; cmp`.
+
+## PR 2427: retry2 2966 + 2 follow-ups: 3 matches
+
+### Large function with inlined callees and lazy-log blocks (0075b350)
+- EH state numbers that jump (0,1 then 8,9) come from inlined callees whose dead branches still use up states: inline the callee's whole real body, dead log blocks included (here 00754680 and 00754af0).
+- Frame one Identifier (0x50) short because two temps share a slot: the lazy-log re-read under the lock is volatile, `ch = *(LogChannel* volatile*)&cache;`.
+- `lea ecx,[eax+0x10]; test; je; add ecx,0x48` is a base cast through a pointer inside a helper: `const IdKey* p = &id; lo = p->lo; ...`. A base reference gives `lea [eax+0x58]`.
+- `(cond ? (float)f() : (float)n) * share + 0.5` came out right only as two full assignments, `if (c) v = (int)(..); else v = (int)(..);`.
+- To find a callee-saved swap, add one real extra test, `if (ch) if (ch->Enabled())`. When that fixed everything, `J_(ch->cfg->a)` in the Enabled test was the version that adds no code.
+- A wrong SSE2 register far away was only a knock-on effect: it fixed itself once the earlier log-block registers were right.
+- Last scratch rotation: name both member arguments in push order, together with the joins in the next log block; neither was enough alone.
+
+### Handle check followed by a second Resolve (008ab530, 00951470; same family as 00515360 in #2386 and 00448d10 in #2423)
+- The checking helper uses volatile stores and reads the tag back non-volatile, `a = *(u64*)&e >> 32; b = h;` (tag first, handle second). Reading the handle between the two stores in source always lost the reuse; cl still schedules the load there.
+- A Resolve that returns the object needs `if (a == b) return e.obj; return 0;`; the form with a result variable gave 85%. The reusing helper takes the handle by `const unsigned&` (by value: 22.8 or 82.4%).
+- Caller: `Entry* source = 0; if (IsValid) source = Get();`; `?:` and if/else gave 30-36%.
+
+## PR 2426: retry2 2790,3049: 2 matches (1548 B, 3559 B)
+
+### Large Havok function (00a72310)
+- Port the stock code first: the body is hkpListAgent::processCollision (calcTimInfo from 00a875c0) plus an inlined hkpBvTreeAgent::calcAabbAndQueryTree. The structure was right on the first compile (/O2 /Gy /GS-).
+- Slot sharing follows variable identity: overwriting a vector in place (`minPath.setMul4(-2, minPath)`) merges or splits slots. Adding or removing separate result vectors restored the layout; declaration order hardly mattered.
+- Several block-scoped rdtsc stamps can pack into different slot groups. One stamp whose scope spans both later marks overlaps the by-value hkLess temp and so cannot share its slot: this fixed the last 64 slot differences. /FAs shows which names share a slot. A function-scope stamp, or a union with the float spills, was worse.
+- Three x87 dot rows in the wrong order: write the inline rotate as a `for (i < 3)` loop with v(0), v(1), v(2) read directly; unrolled rows stuck at 99.66. The number of unused `const hkReal&` refs matters even far upstream (exactly 7 flipped the dots, 1 to 6 did not). The last setCross flip: `J_(&v1.y)[0] * v2(2)`.
+- constcheck caught a wrong timer label: the end mark of a split-list timer is "lt", not "Et".
+
+### Refcounted strings (0047a370)
+- Dtor: `if (s && !InterlockedDecrement(Rc())) HeapFree(Rc());`, where HeapFree(p) is a small inline wrapper around `Mem_FreeOrRelease(p, g_heap)`. Calling Mem_FreeOrRelease directly rotated eax/ecx/edx in every inlined dtor. This alone took it from 35 to 95.4.
+- Failure exits inside a loop that skip the code after it: plain `return;` for each; cl merges the duplicated cleanup tails. `goto fail` gave wrong slots, `a || b` added temporary-dtor flags.
+- `mov eax,[x]; push eax` against ecx/edx at a call argument depends on `x.c()` or raw `x.s`: sink the subsets per call site.
+- Copy-on-write char write: `char* Uniq() { if (*Rc() > 1) Assign(s); return s; }` with `char& operator[](int i) { return Uniq()[i]; }`.
+- EH state numbers that jump: two dead `if (false) { String t; throw 0; }` blocks in the `__forceinline` ctor reproduce them with no code (as in 0047a100).
+- Diagnosis: give one call to an import a second fake extern name. If slots or registers then become right, the problem is how that import pointer is cached.
+
+## PR 2425: retry2 2781,2848: 2 matches (1503 B, 1853 B)
+
+### 0049fc30: port of 004a0bd0 (#2424)
+- The direct port gave 99.1 and the exact length on the first compile: Vec3 returned by value, function-scope `Vec3& p = member;`, inline operator[], `rate[i]` used directly.
+- Operand order inside fabs matters: `Abs(target - p[i])`, not `Abs(p[i] - target)`. It also fixed SSE registers in two later, unrelated blocks.
+- SIB base/index order (`[eax+ecx]` against `[ecx+eax]`): name the difference first, `float delta = in[i] - prev[i]; rate[i] = Wrap(delta);`. Naming only one operand is worse.
+
+### 00562230
+- cl may inline the vector constructor iterator (`??_H`) at one `new T[n]` site and call it at another. An extra `if (k < 3)` around the `for (; k < 3; k++) lists[k] = lists[0];` loop brought back the call and fixed the callee-saved registers of the whole function (14 to 30%). The element ctor also had to be inline.
+- Biggest step (30 to 94%): an inline map lookup that writes into the caller's variable, `Find(key, Obj*& o)`, instead of returning a zero-initialised result. Sign: the original zeroes and spills the result before the `if (key != 0)` test.
+- `cmp eax,[ebx+4]`, a reload of map end() after find, comes from a locked-iterator struct (`g.it != g.g->map.end()`, as in 005617c0). Declaring its Lock Enter/Leave `throw()` removes the EH states.
+- A zero written to a stream that shares a slot with other temps is a literal temp (`bs << id << 0`); a named local takes its own slot.
+- A vtable load for a call on a local object means the call goes through a base reference: `Stream& bs = buf;`.
+- `mov [k],edi` before the `jge`: `int k = cnt; if (k < 3) for (...)`, testing k and not cnt.
+- A scratch rotation around a vcall argument: a named pointer, `float* value = &lists[i].data[j].value; s->Read(value, 4);`. An `Elem&` reference made it worse.
+
+## PR 2424: retry2 1763,1797,2787: 6 matches
+
+### Per-axis loops over Vec3 members (004a0bd0)
+- Bind each member to a function-scope `Vec3& p = member;` and index it with an inline `operator[]`: one induction variable plus difference registers. Direct member indexing folds everything into offsets (6.6%), `float*` locals pick the wrong registers. Use local arrays and vectors in the same loop directly, without a ref.
+- The original reloads lo/hi just after comparing them: write the range out twice, `t = Sub(v,lo[i])/Sub(hi[i],lo[i]); r = t*Sub(hi[i],lo[i])+lo[i];`.
+- `mov eax,[out]` scheduled before the first `fld` of the final copy: the "out" parameter is the hidden return pointer. `return position;` with a user copy ctor closed it. Try this on any `void f(Vec3& out, ...)` whose eax holds out at `ret`.
+- SSE2 compare load order follows the written side: `pos >= target` loads pos first. Flip the operands before trying knobs.
+- Rank variants of large functions by an instruction diff with registers and stack offsets masked: the byte score sat at 23-31% while the structure was about 92% right.
+
+### Havok
+- hkTransformAgent family: a load that must follow stores to a fresh local struct while other loads may still move up: no volatile read (it also blocks later loads). Read the value through the pointer just stored in the local: `hkpCdBody newB(&bodyB, &ms); newB.setShape(child, newB.m_parent->getShapeKey());`. The ctor `m_parent = J_(parent); m_motion = J_(ms);` then matches without volatile or barriers.
+- 00b603c0, x87 max chain (`fstp st(1); test ah,5; jnp`, then a store only in the else arm): write the result back into the same variable, `m = max2(m, b);`. For the result staying in the same slot divide in place, `m /= ratio;`.
+
+### cl 13.10 (00996f70)
+- `push ebp` delayed until after the first early exit: `res = 2;` in the else arm and a single `return res;`; an explicit `return 2;` loses the shrink-wrapping. `xor esi,esi` before `test ebp,ebp`: declare the counter right after the Malloc, before the null check.
+
+## PR 2423: retry2 1890,1984: 6 matches
+
+### Callee-saved swap from a value that leaves no code (007cd9f0, was on the dead-end list)
+- `this` in ebp while edi/ebx are never used: a scalar temp that cl folds away still takes part in register allocation. Read the global once and test it in both arms: `int flag = g; if (flag && A) b = false; else if (flag && B) b = false;` instead of `if (g && (A || B))`.
+- To find such a value: add an odd bool/int temp at each condition and look for the variant that gets the register right, even if it adds code; then sink fold-away forms at that one site.
+- Pairs of joins on two of the `cfg->a/b/c` flag reads in the inlined Enabled() also gave 100%: worth trying on other lazy-log functions with a callee-saved swap.
+
+### Return values
+- 00431410: `xor esi,esi` at entry, `mov eax,esi` on one return path and `xor eax,eax` on another is not LTCG: one `int r = 0` with a shared tail, and re-assigning `r = 0` in one arm makes that arm join the plain zero return.
+- 00993a10 (cl 13.10): a redundant load+store before a tail call (`mov eax,[esp+4]; mov [esp+4],eax`): the result is a separate local sharing the dead parameter's slot. `case N: r = f(r); break;` plus one return gives the block order with the default last.
+- 00a6cbe0: two separate `fld; pop; ret` epilogues came from one `if (shape) {...} return x;`, not from an early return. The vcall at +0xc is on the shape, not on the caster.
+
+### cl 13.10 loops (009e4f30)
+- A simple loop between the other branch's entry code and its big loop means the big loop is shared after the if/else: `if (rem < n) { block = rem; done = 0; } else { ...; done = n; } while (done < n) {...}`.
+- `cmovae` for a min comes from `?:`. Do not hand-unroll float copy loops: a plain for loop gives the original 4x unroll with its split pointer adds.
+
+### Handle check followed by Get (00448d10)
+- Volatile stores into the entry copy, but a non-volatile tag read (`*(u64*)&e >> 32`) and object read: the second lookup then reuses the checked handle and the first check loads it in the right place. Details in #2386 (00515360).
+
+## PR 2422: retry2 1826,2854: 3 matches, 1 improved
+
+### noalias on a function returning through a hidden pointer (0045ab90)
+- A container returned through a hidden pointer whose data pointer is reloaded or kept differently around later calls: try `__declspec(noalias)` on the function that returns it. This contradicts the older note not to use it on such callees.
+- Run the noalias subset sink with the most natural source first: about 2500 volatile, barrier and join variants peaked at 91.6, the first noalias sink matched (1 of 640).
+- `entries[j]->x = f(entries[j]->key)` gives `lea esi,[ecx+4*eax]` plus a reload by itself; a named `T*& e = entries[j]` broke it.
+
+### Havok
+- 00a80ec0: timer stamp in the same slot as x87 spills: `unsigned lo; if (0) ExtUse(&lo);` inside the timer helper, so each inlined copy has its own (a function-scope union: 98.3).
+- 00abf720: `mov byte [argslot],1; mov edx,[argslot]; push edx` is a 1-byte hkBool named local passed by value; a direct `true` gives `push ecx; mov eax,esp`. `push obj; lea ecx,[dead arg]; push ecx; mov ecx,X; call` is a member call whose unused hkBool result comes back through a hidden pointer.
+- 00ab6df0: slot packing follows block scopes: per-block info structs share one slot, and a struct that must not share goes at function scope (16 to 88.5). x87 normalize3 giving `fld inv; fld st0; fmul [x]`: `mul4(lengthInverse3())` with a named result set by if/else. `path->getLengthFromStart(path->getStart())` as one nested expression gives the `mov ebx,[eax]; add ebx,0x1c; ... mov edx,[ebx]` pattern.
+- Rank by sink.py's insn number too: a 20.3% variant had only 3 wrong instructions, an 88.5% one had more.
+
+## PR 2421: retry2 1535,1810,1827,2849: 7 matches, 1 improved
+
+### Float locals reloaded from memory (00810fc0)
+- The original has `cvtss2sd xmm,[esp+N]` on a Vec3 local where ours has `movss` + `cvtps2pd`: define the small callees that run between the local's init and its use in the same file as `__declspec(noinline)`.
+- The callees that matter need not take the local's address (here MaxValue, Equal and LengthSquared), and it can need the whole set: L or E alone changed nothing, E+M gave 81.0, L+E+M matched. Sink all subsets.
+- Too many hurts: also defining Begin() gave 99.8, Begin() + Direction() 47.8. Leave callees with guessed bodies extern unless a subset needs them.
+- A hoisted `Cfg* c = a->cfg;` raised the byte score slightly and was still wrong; `--rank insn` showed the plain form was closer.
+
+### Slots and registers
+- 00a607b0: two stack locals in swapped slots can be a use-count tie: the address computation in both arms of a fold-away ternary, `p = n ? ALIGN(buf) : ALIGN(buf);`, adds no code. `if (0) ExtUse(buf)`, refs and self-assigns do not count as uses.
+- 00b758af: XUI handle table (0x19872c8): `Entry* volatile g_pages[]` with a named `page` local gives `mov edx,[4*edx+T]; add eax,edx`. A value in ecx where ours uses edx, pushed as the only stack argument: try the callee as a thiscall member on that same value.
+
+### Havok
+- 00a607b0: `mov eax,esi` at the end plus `cmp byte [esi],0` after a call is hkBool returned by value: `hkBool hit = vm.query(...)`, an empty hkBool ctor and `return hit`.
+- 00a889b0: hkMotionState is 0xc0 bytes; stock order newB(parent, ms), setShape(shape, key), getNewCollisionAgent, plus `J_` on m_createFunc. A load that must follow stores to a fresh local while other loads may still move up: read the value through the pointer just stored in the local, `newB.setShape(child, newB.m_parent->getShapeKey());`, not a volatile read, which also blocks later loads.
+
+### cl 13.10
+- 009d8150: a callee-saved swap after an allocation: chain the store, `T* dst = tgt->items = (T*)Alloc(..);`.
+- 009d4dd0 (/arch:SSE /Op): `mov ecx,esi` inside one arm means the loop sits in a `__forceinline` helper that takes the pointer as a parameter, plus Tn joins on both header loads. The unused local `BiquadState* pSt = pState;` before the test is needed (15.8 without it), so do not clean it up.
+
+## PR 2420: retry2 1970,1985: 3 matches, 2 improved
+
+### Havok
+- 00ac6820: `float end = ...; float start = ...; hkStepInfo step(start, end);` fixes the load order; reading the values in the constructor arguments does not. Port of sister 00b1c860.
+- 00615ee0: a callee-saved swap over the whole function (esi/edi) was fixed by naming one call result, `const Vec3* linVel = b->getLinVel(); Vec3ToVec4(&lv, linVel);`. All 11 variants at 100% had it.
+- 00615ee0: in the volatile handle-resolve helper, `e.obj = o; unsigned hh = h; e.tag = t;` (handle read between the two entry stores) gives the right store order. A frame 16 bytes short with a handle copy in an `and esp,-0x10` frame: `__declspec(align(8))` on HandleEntry.
+
+### Wwise (cl 13.10)
+- 009ad090: the 9-dword argument of 0x98e850 is the 0x24-byte context struct from 009a9010, passed as a temp whose constructor clears only the first field. A byte loaded before a char store through another pointer: the source read it into a local first. Recount the pushes to see which parameter an `[esp+N]` load uses (the event data came from p3, not p2).
+- 009ce350: whether the constant 0 or a bool parameter gets ebx depends on use counts; no-code extra uses of a bool copy (`if (!bb) bb = false;`, `if (bb) bb = bArg;`) moved it from 38 to 97. /Oa or /Ow changes how a struct copy into a member array interleaves loads and stores. `res = 3; goto fail;` into a shared cleanup tail is duplicated by cl and gives the separate epilogues. Left: a flag store and the bArg load come one push early in the prologue.
+
+### VC8 (008736b0)
+- `Self* sf = ...; const Id* id = &sf->id;` plus an inline getter returning `const Mat&` gives the id spill and `lea reg,[eax+0x90]`.
+- Two address registers swapped: a redundant pointer reassignment under a condition already known to be true raised the byte score from 39.6 to 91.5 while the instruction score fell from 92.6 to 88.5, so check both rankings. Left: ebx/ebp swap between &target and &flags.
+
+## PR 2383: retry2 2082,2918,3028: 2 matches, 3 improved
+
+### Compare polarity and bool forms
+- 00bc94a0: SSE2 `comisd eps,x; jae skip` (NaN enters the body) is `if (!(x <= eps))`; `eps < x` is canonicalised back to `comisd x,eps; jbe`. `mov eax,1 / xor eax,eax; test al,al; setne cl` then `xor al,cl; je` is `bool b1 = F(a) ? true : false; if (b1 ^ (F(b) ? true : false))`; `!=` gives cmp/jne and moves the shared return block. x87 `fabs; fstp [t]; fld [t]; fstp [t]` (two float roundings after one fabs) is `<math.h>` `fabsf(v)` on a float variable holding an x87 call result. A double compare constant 3f847ae140000000 is `(double)0.01f`, not 0.01.
+
+### Havok
+- 00ab29e0: `mov ecx,[mem]; test ecx,ecx; je -> xor esi,esi` is the null check of placement new (`new (memory) T(pos, rot)`); every case shares that null tail, and the x87 min/max branch `if (max*0.8f < min)` sets the order of the jump targets. Field offsets all 4 too high on a class with a vptr: the pad already counted the vptr.
+- 00b36c30 and 00b353f0 were rough drafts; both are now rewritten as the stock MOPP queryRec machines with the real assert strings and line numbers and the case order taken from the asm blocks. 00b36c30 needs a shared split tail (`offL = 0; offR = commands[3]; commands += 4;`) that cl copies into each case; `sub ebx,1` in one case comes from entering that tail with `commands -= 1`. The merged `return false` block sits where the source puts the split's return, so two cases `goto` it. 00b353f0 is plain x87: `fstp [t]; fld [t]` pairs are named float locals; `fiadd` is a float + int term; a command load in both preheader and latch is `for (int c = *p; !flag; c = *p)`. Open on 00b353f0: the K-DOP table addressed as `[8*idx + this]` (struct, 2-D, flat and reference forms all give `[ebp+8*idx+disp]`). A masked per-instruction probe ranked variants far better than byte scores on these two.
+
+### cl 13.10
+- 009d87c0: a forceinline block helper taking dst by value and returning it keeps dst in memory and the step index in ebp; a `short*&` or `short**` parameter is optimised back to an enregistered dst. Open: stack slot choice and frame size (instruction score 63 -> 79).
+
+## PR 2382: retry2 2092,2144,2195: 5 matches
+
+### x87 versus SSE2 for one double subtraction
+- 0084b4b0: under /arch:SSE2, a double subtraction whose only use is an x87 compare against a call's st0 result is done in x87 (fld/fsub/fstp), whatever the flags or storage class. The SSE2 form (`movsd xmm0,[a]; subsd xmm0,[b]; movsd [spill],xmm0; ... fld [spill]`) needs the LEFT operand read into a named double local first: `double now = g_clock->time; double elapsed = now - *lastTime;`. Naming both operands gives `subsd xmm0,xmm1`, which is wrong. The loop alignment difference went away once the code before the loop had the right size.
+
+### A join on a call ARGUMENT
+- 00616c70: a vptr in edx instead of eax right after a call was fixed by a value join with a cast on that call's argument, `Convert(J_((int)ci.m_motionType))`; joins on the result, the stream pointer or the call chain did nothing, and the store-order barriers used before became unnecessary and were removed. A load/store pair that should be two loads first: `const T* __restrict p = f();` on the returned pointer.
+
+### Timer stamps
+- 00b19cd0: a hoisted TlsGetValue before `test result` means both timer marks sit inside the `if (result)` arm with one more after it. One function-scope stamp for all marks but the last, and the last in `union { unsigned lo; float t; } u;` with `const float& timeToAdvanceTo = u.t;`. Stamps sharing one function-scope variable made cl jump one `return result` path into the other's epilogue (a 6-byte jae); one `_ReadWriteBarrier()` before one of the two returns stops that. An instruction score of 99.5 with 4 extra bytes points to an epilogue merge, not a slot problem.
+
+### Twins need their own knobs
+- 00b3b2e0: the old file copied the wrong component in a helper `operator=` (`v[2] = o.v[3]`). Porting the helpers of the matched twin 00b3abf0 fixed that and the normalize form at once; the remaining dot3 term order needed a different leaf than the twin (`J_(&a)` on the x leaf here, the y leaf there) with all three self-assigns after normalize3: one random sink over leaf forms, self-assign subsets and their position found it (7 of 200).
+- 00b65a80: x87 order of addMul4 across three sites: one helper copy per site plus three unused `const float&` refs in the first copy.
+
+## PR 2381: retry2 2080,2096,2541: 5 matches, 1 improved
+
+### Keeping a compare after stores without a barrier
+- 00647e70: a compare that cl hoists above this-> member copies stays after them with a pointer join on the read, `if (J_(this)->state != 0)`. It adds no code and, unlike `_ReadWriteBarrier`, does not drag the /GS shadow parameter stores up. A lazy-log global load that belongs between an inline helper's out-of-line call and its trailing store: split the helper at the call site (`li->Id::Generate(); logger = g_B; li->text[0] = 0;`). `static` on the global or `__restrict` give the same load order but swap callee-saved registers. Multiple inheritance: MSVC lays a polymorphic base out first but still constructs bases in declaration order (`struct D : Index, TextValue` with `virtual` on TextValue gives store order value, text, vptr). Dead stores to a temp are kept when one volatile STORE follows the temp; a volatile read or an earlier volatile store does not keep them.
+
+### Misidentified Havok routines (all three of batch 2080)
+- 00bd6cc0 is the ShapeCaster ctor: 16 SSE2 float loads then stores is the stock hkTransform copy ctor (four `const hkVector4 r = getColumn(i)` locals; the implicit copy gives `rep movsd`). A 64-bit property argument pushed as `xor ecx,ecx; push ecx; push esi` is a POD hkSimplePropertyValue with no user copy ctor (with one, cl builds it with `sub esp,8`). One vptr store per subobject needs a `__declspec(novtable)` base plus the stock ctor chain calling the inline virtual reset() directly. /EHsc, not /EHa.
+- 00bdc550 is `hkpWorldLinearCaster::linearCast` (8 args): an early zero store was the hkpCastAabbInput ctor; declaring castInput before `path` placed it.
+- 00a875c0 is `hkpListAgent::processCollision`: `lea [4*n+0x14]; and -0x10` is `hkLocalBuffer(size+1)` through allocateStack; matched on the first compile with helpers copied from 00a49120.
+
+### Timer stamps and x87 slots
+- 00b58220: rebuilt from an empty stub as stock code (94.9 on the first compile). Each timer stamp in its own block (`{ unsigned lo; if (0) ExtUse(&lo); TIMER_MARK(..., lo); }`); the stamp that shares a slot with a float: `union { unsigned lo; hkReal factor; } u; const hkReal& factor = u.factor;`. A slot struct `{posA; dpos}` gives the 16-byte slot map; the setMul4 fld flip it causes goes away with one no-code self-assign (`s.dpos.x = s.dpos.x;`) before a per-site setMul4 copy. The union only matched after an earlier self-assign was removed again: re-sink older knobs after each structural fix. A negation written `setMul4(-1.0f, v)` gives `fld qword -1.0`.
+
+### cl 13.10
+- 009e50b0: gains copied into a local array wrapped in a local struct (`struct { float g[5]; } cs;`) give the original 0x34 frame (10.6 -> 48.3); `float fIn = *in++;` keeps the copy as movss. Open: xmm/gpr allocation in the 5-tap loop.
+
+## PR 2380: retry2 2094,2299,2750: 4 matches, 1 improved
+
+### Removing a named local
+- 00600080: the largest gain (89.3 -> 97.5) came from REMOVING a single-use named local (`int tile = map->ids[t.area];`) and writing the read inline in the index expression; the named local had pushed tile into eax and the manager pointer into esi. A `mov ecx,[ecx]` reload before a call is a volatile read written inline at the call (`(*static_cast<TileManager* volatile*>(g_world->manager))->Set(...)`); a named local for it dropped the score to 44%. Three inlined copies of one loop rotated differently: identical per-site copies of the helper let shape changes be applied per site. Inside the loops rotation was fixed by shape, not joins (`unsigned* pp = n->packed; unsigned packed = *pp;`, a named compare value, and the compare written in the operand order of the asm). Argument rotation needed joins on BOTH arguments together; the last rotation needed a join on the inner pointer (`*J_(g_world->manager)`), not the outer value.
+
+### Wrong helper code
+- 00b3abf0: the old 88.1% file had a wrong dot3 term (`v[1]*a(2)`); fixing it dropped the score to 80.3 but was required. Then: no-code self-assigns one per component around normalize3 (singles sink, then subset sink) for `fld st0; fmul [m]`, `J_(&a)->v[1]` on one dot3 leaf, and `int res = 0;` instead of an uninitialised `int res;` used with goto, which fixed the reload order at the loop-exit merge.
+
+### cl 13.10 flags
+- 009d4ba0: /G7 makes cl 13.10 emit `add/sub reg,1` for ++/--; an original with inc/dec has no /G7. Without /Op cl 13.10 reassociates float sums (a 4-term biquad came out with one temp register instead of two); /Op keeps source order, and then the result register follows which subexpressions are named locals and where the statements sit (sink over named-subexpression subsets plus statement placement).
+
+### Havok
+- 00a6df20: stock `hkpShapeCollection::getAabb` (setZero4, getFirstKey/getChildShape/getNextKey on the container base) matched in 2 compiles. A timer rdtsc stamp declared inside the timer macro block shares its slot with a spilled pointer local; a function-scope union of the two kept the pointer in memory.
+- 00a88440: Havok 4.5 hkMotionState is 0xc0 bytes (16 more than the 5.1 header): pad with `int[4]`; a char pad turns on the /GS cookie. A struct of locals in the original slot order fixed the frame. Open: bodyA.m_shapeKey is loaded before the child-shape load in the tail (about 300 variants; same family as the open leftover in 00a8d770 / 00a8d560).
+
+## PR 2379: retry2 2087,2316,2464,2652: 5 matches, 1 improved
+
+### Port the matched sister first
+- 00b36550: third machine of the same Havok MOPP file; it matched on the first compile of a port of 00b368b0, changing only the skip cases, the case order (taken from the asm block order) and the assert line. The old file also had wrong assert strings and wrote the hit before the grow check: read the real strings from the exe before tuning.
+
+### One cause behind two symptoms
+- 00895eb0: "global field kept in a register" and "two stack slots swapped" were one problem. Read the field once into a named local (`int na = g_NoTeam.a;`), compare against the local, and assign the same local again at the point where the original reloads it after a call (`na = g_NoTeam.a;`). The slot swap came from the register choice and went away with no slot struct.
+
+### x87 frames and constants (Havok)
+- 00b15450: two vectors with non-overlapping lifetimes share one slot only when each sits in its own block scope. `rot^T * v` needed `col0.x*v.x + col0.y*v.y + ...` leaves; the stock `r(0,0)*v0` form gave the wrong fmul operand order.
+- 00b23d00: `mov byte [slot],0; push dword [slot]` is a by-value empty functor (`KeyLess()`) passed through an inline `quickSort(arr, n, less)`. A loop counter landing in a parameter's home slot: use ONE named local for both the zero and the sentinel pushes, which gives the counter its own slot.
+- 00bdc760: `fld qword` of a value that is exactly a float can be a plain float literal: x87 /O2 promotes float constants in float expressions to double. A `fst qword` spill of an unrounded common subexpression needs its two uses written with DIFFERENT conversions (an inline by-value parameter and an explicit `(hkReal)(t+a)` cast); identical conversions are merged as a float. A clamp with a cos call in each arm must be an explicit if/else at the call site. A strength-reduced induction base (`&e.f04` versus `&e.f08`) moved only on dropping the `Entry& e = table[i];` reference and indexing `table[i].f` directly.
+
+### Frame slots
+- 00649b90: a named local never shares a slot with an inline-return temp, even of the same type; one function-scope union holding both does it (frame 0x40 fixed). Slot order of address-taken locals follows reference counts taken AFTER optimisation: references, pointer locals, forceinline helpers and joins fold away and do not change it; only real code does. Run knobs as soon as the frame is right (a join on a varargs log argument gave +4.7). Open: union slot sorted before three time sret slots, one eax/edx swap, one `add esp,8` placement.
+
+## PR 2378: retry2 2085,2098,2293,2585: 4 matches, 2 improved
+
+### An early constant load is a dead store
+- 00693370: a constant loaded far above its first use (`mov eax,0x80000000` right after a vptr store) comes from a DEAD store. cl removes the early store but leaves the register load where the store was: here a member's ctor sets a pair (hi=0x80000000, lo=0) and the outer ctor body sets it again. The removal needs no volatile store or barrier between the two stores; cl also drops the LATER store when it holds the same value as an earlier one.
+- Raw `*(T*)(p+off)` stores in a long ctor get grouped by source register. Writing them through small struct helpers called on cast pointers, `((KP*)(p+0x12e0))->Init()` (as in sister 00638370), keeps source order with no volatile; ref-form pins `{ int& q = b; q = K; }` on one store per helper fixed the last two orders.
+
+### Frame slots
+- 00b66aa0: the code was already right; only frame slots and error-tail merging were off. The stock hkErrStream is 0xc bytes (earlier files used 0x18). Tails stop merging when `lea ecx,[out]` offsets differ, so the merging fixed itself once the slots matched. Where HK_WARN errstreams share slots with other locals: build each with placement new in a union field of that local's slot struct and call the dtor explicitly; write `new (mem) T(...); T& out = *(T*)mem;` (using the pointer returned by placement new keeps it in a register and adds moves).
+- 00bdb5c0: an sret hkBool tested as `cmp byte [esp+N]` is a named local; where the original reuses that slot for later x87 spills, end its scope early: `bool ok; { hkBool hit = f(); ok = hit; } if (ok)`. Stock x87 helpers copied from matched 00a69530 matched the inverse-transform rows on the first compile; re-read `m_input[castIndex]` at each use instead of a ref local.
+
+### Other
+- 0061fa40: `cvtsd2ss; cvtss2sd; sqrtsd` is the sum of squares stored to a `float` local before `(float)sqrt((double)l2)`.
+- 00b65430: a common block after a switch with no variable for its data pointer can be identical per-case tails that cl cross-jumps after register allocation; write the tail in each case (an explicit common tail shifts registers). The merge only happens once both tails use identical scratch registers. A spilled int whose low byte is tested later is an int result narrowed to char (hkBool forms add setne). Open: one TLS index register in one case (instruction score 98.8 on an uninstalled variant; about 1,000 variants identical).
+- 00b2a620: `int v = 1; if (!c) v = f();` and `if (!c) v = f(); else v = 1;` give completely different whole-function register allocations.
+
+## PR 2377: retry2 2084,2256,2993: 3 matches, 2 improved
+
+### Alias knowledge, not scheduling
+- 007fca00: an x87 load placed one step "too late" (radius fld after the z loads) was not a scheduling problem: stores into a local whose address goes to an out-of-line callee blocked the following loads. `__declspec(noalias)` on that callee (or `__restrict` on both object pointers) fixed it; self-assigns and reshaping the local did nothing. Open: a vptr loaded before the argument math (original: after the last push, reusing the pushed register); inline wrappers, base-class upcasts and joins over 24 sites do not delay it.
+- 00a3fd70: `1-t` hoisted out of the loop with `t` reloaded from its own slot after a call means `__declspec(noalias)` on the callee that received `&delta` (19 -> 56 with stock setInterpolate4). An induction pair spilled next to pointer registers is a pointer-increment loop (`src0++; src1++;` with `out[i]`), not index form. `fld st0; fmul [m]` versus `fld [m]; fmul st,st1` per component: random per-component leaf-form sink, then a full sweep of two components with the rest fixed. A dead `hkReal om = 1.0f - delta;` is required (commented in the file).
+
+### By-value struct arguments and zero stores
+- 00b59160: a by-value 8-byte struct argument built as `sub esp,8; mov eax,esp` needs a user copy ctor on the struct (18.8 -> 97 from that alone). Four zero stores in descending order are the chained `z[0]=z[1]=z[2]=z[3]=0`. The stock loop-form mul4 flipped an unrelated later `fadd` operand order; the unrolled `v[0]*=s; ...` form fixed it.
+
+### Wrong code and variable reuse
+- 004791f0: the old file had wrong code (an extra store, a wrong ctor argument). `add eax,2; push eax; mov esi,eax` versus `lea esi,[eax+2]`: the wcsrchr result is written back into the same pointer variable (`fileName = path; path = wcsrchr(path, ...)`).
+
+### SSE2 plane rows
+- 00542480: here the by-value `Transformed()` sister shape is wrong (adds a temp copy, 21%); keep the in-place transform. Row forms (accumulator, one double expression, plain float, chosen per row) fall into a few score groups; the best combination raised the instruction score but lowered the byte score, and unused `const float&` refs on that base then lifted both. A base can be worth taking at a lower byte score.
+
+## PR 2376: retry2 2088,2089,2091,2426: 3 matches, 4 improved
+
+### Port the sister, and read the frame size
+- 00b368b0: the stack difference was a struct size error. The original frame (0x214 = 512 buffer + 12 stream + 8 local) only fits an 8-byte Query, so the old `volatile property[4]` and align(8) were wrong. The join and byte-composition forms of the matched sister 00b361b0 carried over unchanged. `add eax,-0x30` versus `sub eax,0x30`: write the result into a separate variable (`key = cmd - 0x30`); writing back into `cmd` gives `sub`.
+- 00a8d770 is the twin of 00a8d560: porting the sister took it 10.1 -> 97.8 in one compile. Both share one open leftover (m_parent store and vtable load order before getContainer); ctor forms, store order, barriers, noalias/restrict and 270 join/order variants do not move it.
+
+### Misidentified Havok routine
+- 00b47f10: `ret 0xc` (3 args) and a 0x30 section header identify stock `hkBinaryPackfileReader::loadSection`; in stock form 6.3 -> 94 in 3 compiles. Success path falling through with the failure return last: `if (nread == size) { ...; return OK; } return FAIL;`. In the hkArray dtor, `hkDeallocateChunk(T* const& p, ...)` with `getInstance()` in a named local keeps the count in a callee-saved register across TlsGetValue; the plain `T* p` form does not. Header fields loaded before a `&&` chain and then passed as arguments: read them into named locals before the if.
+
+### Helper identity and joins
+- 00bed4d0: an x87 address-sum order (base+jOff versus jOff+iOff) responded to no address form; a double join on an unrelated pointer, `J_(J_(s->values + 1))`, fixed it. The tail matched only when it used the same inline `s->limit(i,j)` helper as the loop, not a cached reference.
+- 00636250: an address-taken local (later passed by const&) is reloaded from memory after every call. Where the original keeps it in a callee-saved register, a branch-local joined copy `T* pl = J_(x);` does that (a plain copy is propagated away); the constant 1 that cl had cached in that register then disappears as well (49.4 -> 94.7).
+- 00662ff0: a 12-byte struct copy as movq + dword where the original has three dword moves needs a memberwise `operator=`; `unsigned i = J_(idx.v)` for the index, with one use left reading the sret field fresh so it reloads after the calls.
+
+### cl 13.10
+- 00a10960: `comiss x,c; ja` clamp is `if (!(s > -1.0f)) s = -1.0f; else if (!(s < 1.0f)) s = 1.0f;`. `m_fSum -= *p; ...; m_fSum += r; *p = r;` through a named `float* p = &arr[i]` changes the addss operand roles; indexing twice does not. Open: the preheader loads the scale before -1.0f; it does not follow first-seen source order (named constants in both orders, helper arguments, extern/static constants, 210 variants).
+
+## PR 2375: retry2 2516,2609,2728: 1 match, 2 improved
+
+### A rotation's source sits above the first bad site
+- 00b361b0: an ecx/edx and eax/edx rotation through many switch cases (PROPERTY16/32, setProperty, the error block) came from ONE block just above the first bad site, the PROPERTY8 case. One value join there, `J_((unsigned)commands[-1])`, fixed everything after it; joins at the bad sites and at about 20 earlier sites did nothing. Diagnostic: an unrelated form in one block that uses one register fewer moved all later blocks, which located the cause.
+- Byte composition `(c1<<24)+(c2<<16)+(c3<<8)+c4`: every plain arithmetic form becomes the same Horner chain (about 100 tried). The original `(hi<<16)+c4+(c3<<8)` order needs named locals, an in-place `c4 += hi`, and joins, with the join INSIDE the shift: `c3 = J_(c3) << 8;` works, `J_(c3 << 8)` does not.
+- A 100% check.py result still had two wrong assert strings (message text and the `.\collide\mopp\machine\hkMoppFindAllVirtualMachine.cpp` path); constcheck caught both.
+
+### Layout before tuning
+- 0064a9e0: every slot offset was off by 4 because a struct member belonged at +0x68, not +0x64. An sret temp shares a spill slot through `union { Client* old; int res; }` plus `new (&u.res) Res(f())`; do not declare a matching placement `operator delete` (adds an EH cleanup state, +29 bytes). `int lv = p->cfg->level; if (p->level >= lv)` gives `cmp [p+8],eax`. Open: msg/addr in ebp/ebx instead of ebx/ebp through the whole function. It is not a use-count tie: about 16 extra real uses are needed to flip it, extra stores of every other live value do nothing, and about 450 far-site join/named-local variants leave it alone. Measuring how many extra uses a flip needs tells a tie (1 or 2) from a real priority gap, where no-code use knobs cannot help.
+
+### Constant kept in a register
+- 007bacb0: the 5 missing bytes are `mov ebx,1`: the original keeps the constant 1 in ebx for an EH state store, a push and the static-guard `or [g],ebx`. cl registers a constant only from 4 dword uses in the live region; a byte `test` does not count. One extra real use (a global store, or a second static guard) brings it back, but no fold-away form did: named constants, duplicated arms, extra EH objects with empty dtors and helper-wrapped statics all fold before uses are counted. Also here: `lea eax,[ecx+4*eax]; mov ecx,eax` before a thiscall needed TWO joins together (on the compared count and on the element address cast through unsigned); a guard dtor reloading the global as `mov eax,[g]; lea ecx,[eax+N]` is `J_(g_manager)->sync.Leave()`; reading the EH funcinfo first avoids guessing hidden EH states.
+
+## PR 2374: retry2 1512,1636,2028,2692: 9 matches, 1 improved
+
+### Wrong code that scored higher
+- 0053a920: the old file read `e->color[9]` (offset 0x64) because that scored higher. With the offset fixed, the real cause showed: in an x87 inline-ftol colour pack the order of the float-to-int conversions follows leaf identity, not source order (40 OR-tree forms gave identical code); reading through a local `float* c = e->color` gives the original order.
+
+### Register rotation
+- 00494190: a 1-byte length difference (`mov ecx,[abs]` instead of the short `mov eax,[abs]`) cost 45 points of byte score. A named local for a call argument (`int c = o.list.count;`) plus one value join on the copied node pointer inside the `new Node(...)` argument fixed the whole eax/ecx/edx rotation.
+- 007f41f0: a whole-function callee-saved swap was fixed by one value join on a far-away post-increment of a global, `i = J_(g_nameCount++)`, found by knobs after about 300 hand variants near the diff had done nothing. CRT calls through `call [IAT]` need /MD. An inline `operator=` silently stopped being inlined once the function grew, making a variant look better than it was: mark such helpers `__forceinline` before comparing variants.
+- 00992080 (cl 13.10): a callee-saved rotation was a use-count tie, located with one extra store to a distinct global per candidate; no-code fix: read the type into a local and test it twice (`if (t == 0x5011 && t == 0x5011)`).
+
+### Havok signatures
+- 00a966f0: a `(struct of 4 pointers, entry, mem) -> mem` routine dispatching through the table at +0x994 is the stock hkAgent3 create on an hkpAgent3Input with `hkpCollisionDispatcher::getNewCollisionAgent` inlined (copied from matched 00a8e630). Before the rewrite, 230 join/order/use-count variants left the esi/ebp choice unchanged.
+- 00a96920: four return temps in separate slots where the original shares one: the getter returns the 8-byte struct by value, with a user copy ctor so it goes through sret and not edx:eax.
+
+### cl 13.10
+- 009e42b0, 009e4350: a prefetch loop showing `shl reg,2` and a `mov/dec/mov` memory counter needs /arch:SSE; /arch:SSE2 gives `add,add` and `sub [m],1`. Both ranges using the same count and offset registers means ONE count variable reused for both; separate locals move the whole allocation. The twin was a straight port.
+- 0098b9a0: a by-value struct built from parameters: the computed field (`m.f4 = !p2`) first, then a sink over every permutation of the other stores (1 of 720 matched).
+
+### SSE2 matrix product (open)
+- 006cb0d0 (new source, 99.2%): only mulsd operand roles and first-pair term order differ. The roles behave like a global hash: a Pad on one output changes roles in other outputs, so one-output-at-a-time sweeps fail; a whole-function random hill climb over per-leaf Pad forms and operand order went 92.7 -> 97.3 -> 99.2 and then stalled at three outputs across about 9,000 more variants (accumulator rows, `__restrict`, address joins, regular Pad patterns, store order). Loop forms do not unroll at 3x4. A per-output probe that prints the product sequence was more useful than the score, but it must also check store order before a search may permute statements.
+
+## PR 2373: retry2 1965,2192,2242,2523: 5 matches, 1 improved
+
+### Identify the stock Havok routine and its real signature first
+- 00a91be0: it was misnamed. `ret 0x14` means 5 arguments, so it is linearCast, not getPenetrations; rewritten in stock form (hkMotionState copy, `_setRotatedDir` + `setAdd4`, `hkCdBody(parent, ms)` storing m_parent before m_motion, spheres indexed inline with no hoisted pointer) it went 8.4 -> MATCH in 3 compiles.
+- 00a96050: a tail reading `mov eax,[ebp+8]; mov byte [eax],1/0` in both arms is an hkBool returned BY VALUE (hidden sret pointer, also returned in eax), not an `hkBool*` out param; that also fixes where the byte store is scheduled. `add esi,0xc` with the dims read through it is one embedded struct member passed by reference to the stock gsk init helper, not field-by-field copies. With the sister's init order (zero first, zero last) and `__restrict` on shapeA: MATCH in 3 compiles.
+- 00b419b0: an hkSimdReal struct passed by value but a plain `hkReal dinv` drops a struct copy and gives the right x87 stack shape. A compare constant that is exactly a float value written as a double (2^-69) is narrowed to a float compare by cl; a non-const `static double` (or `extern const double`) keeps the `fld qword`; `static const double` is narrowed too, and a rounded literal scores the same but has the wrong constant.
+
+### Twins
+- 0089b630: the 0082c230 form (real `std::map`, one volatile store of the last global to turn stack packing off) matched on the first compile.
+
+### Load order and compares
+- 00444680: copy the handle into a named local first (`Handle h = s->f20;`), then the global into a named local (`Svc* sv = g_svc;`), then call the inline helper by value. Copying inline in the argument (`Lookup(g_svc, s->f20)`) loads the global after the copy stores and leaves later scratch registers one step off. `sete` versus `neg/sbb`: an inline `IsOn()` returning `x == 1` gives neg/sbb; a named int and `f != (q == 1)` gives xor/cmp/sete.
+- 00499d20: `mov reg,[m]; test reg,reg` where cl emits `cmp [m],0` is a volatile read of the field (the frame already has stack packing off). A wrong loop rotation came from a fused read-modify-write (`add [edi+edx],1`): `Chunk* c = &chunks[j]; c->flags = J_(c->flags + 1);` splits it. Key store placement before a by-ref call: name both values in the inline insert helper and pass the named key to BOTH callees (96.0 -> 98.8). A join inside an inline accessor (`return J_(&chunks[i]);`) moved insn from 82 to 94. The real `std::list` is wrong here (11.8%, list pointer spilled). A 1-byte encoding difference dropped the byte score to 69% while insn rose; the next base was picked by insn. `addr % 0x50000` is wrong (the original re-reads addr after the lock and reuses the quotient): the hand-written `addr - i0*0x50000` is the shape. Open: the imul placed after the chunks load (4 insns).
+
+## PR 2372: retry2 2031,2069,2074: 3 matches, 3 improved
+
+### Look for a sister or the stock source first
+- 00473960: a scratch-register rotation that 78 join variants left identical matched straight away by copying the wide-string class of sister 00474380 (`long* r_ = Rc(); InterlockedIncrement(r_);` named in the inlined AddRef) and writing the path combine as `WS operator+`.
+- 00b65220: a stock Havok rewrite (hkBool sret, a float local that cl rounds with fstp/fld, `setInterpolate4`) went 26.5 -> 99.6 on the first compile; one no-code self-assign `v.y = v.y;` after the pivot call fixed the last fld order. An `extern const float` epsilon gives `fld; fcompp; test ah,5`; the literal read from the exe (1e-6f) gives the original `fcomp dword`.
+- 00b6e850: rewritten from the Havok vehicle shape (x87 flags, numWheels reread per iteration, hkBool-style setne/and). Installed on its instruction score; an earlier draft had a higher byte score with worse code.
+
+### Stack packing off in the original
+- 0082c230: three separate bad_alloc throw slots plus a "dead" flag reset mean stack packing is off. One volatile store of the last global (`*(Pool* volatile*)&g = new Pool;`) reproduces that and matched on the first sink. Real `std::map`/`std::list` in place of the hand-written tree and list gave identical code here, so the volatile store was the fix. Twin 0089b630 should take the same form.
+
+### Containers: not always the real one
+- 00526ae0: real `std::list<HRef>` in place of a hand-written list with out-of-line helpers, plus `hh = h` moved after the volatile entry reads, matches (same result as main).
+- 00490fe0: the hand-written PopFront is already right; real `std::list::pop_front` scores worse. Left: an inner pop-loop rotation that goto/do-while/barrier/flag/comma/ternary forms do not stop (unrotated forms hoist 0 into ebx).
+
+### cl 13.10
+- 009a8dd0: a 9-dword `rep movsd` means the by-value struct is 0x24 bytes; a byte array the old file kept inside it sits after it at +0x70. `while (cond) RemoveLast();` after one separate `RemoveLast()` gives the original `dec ecx; mov eax,ecx; test eax,eax; store` loop. Open: the tail `Length()==0` block (load order of two members, a dead `add eax,4`, one reload).
+- 009bd310: FLAGS were wrong (/G7); with /O2 /Gy, a ctor initialising `uSize(0)` and a 2-bit bitfield clear in init order, and the size read once for memcpy, it reaches insn 79.8%. The original mixes /G6 forms (`inc`, `and byte [mem]`) with /G7-like ones (`or reg,-1`); no single /G flag fits.
+
+### Open
+- 0089c0a0: an expression form `result = (A==v || B==v)` plus `e != 0 && e != 0` gives the exact code except a hoisted zero register (insn 87.1% but bytes 26.0%, so not installed).
+
+## PR 2371: retry2 2166,2237,2761,2829: 2 matches, 1 improved
+
+### Constant stores
+- 006b6290: whether cl reuses a constant register for a byte store (`mov [x],al`) or writes the immediate (`mov byte [x],1`) depends on where that store sits in the SOURCE relative to the int/short stores of the same constant: before them gives the immediate, after them the register. The scheduler then still places the store where the original has it. Volatile, type changes, bitfields, a folded expression and 394 knob variants did nothing; the init list gave the immediate in the wrong place. Method: one sink that moves a single store line to every position in the body (about 140 variants), then a second sink on the order of its three neighbours.
+
+### EH slot sharing
+- 007c5920: a return temp that would not share the EH esp-save slot had two causes. It sat in the same full expression as a by-value argument call: split out as `PairObj* p = lt->FindPairMatch(GetId()); SetTeamRes(p->Get(t));`. And it was the wrong size: the result type is 8 bytes, which fills the 4-byte hole the original leaves above it. The `/FAs` `$T`/`_x$` offset lines show a missing slot or wrong temp size.
+
+### Scratch-register rotation
+- 007c5920: a one-step eax/ecx/edx rotation from mid-function to the end did not move under any single join or named local (about 300 identical variants). It needed a PAIR of value joins on two arguments of the same varargs call (`J_(name)` and `J_((cond ? a : b).Decode())`); either alone added code or did nothing. A join left by an earlier knobs run had only covered for the wrong rotation and had to come out.
+- 0068bc90 (from main's 91.8% file): joins on pointers barely move the rotation, a join on an ADDRESS does: `*J_(&winner->id)` in the winner-arm ctor fixed the tail loop (91.8 -> 93.4). Open: `lea ecx,[result]` is still hoisted above `if (!winner)`; separate types, temps, placement new, named or reffed arguments, barriers, joins and noalias all bring it back. `HasClient(J_(user)->client)` makes the arms right but costs 16 bytes. A fake second Send overload scores 97.6% only because it stops the Send cross-jump the original has; not installed.
+
+## PR 2370: retry2 2276,2321,2391,2611,2770: 4 matches
+
+### Real VS2005 containers instead of hand-written ones
+- 008afa90: a hand-written vector calling out-of-line reserve/_Insert_n gave the push_back temp its own slot, a late store and a frame 4 bytes too big. `std::vector<T*, GameAlloc<T*> >` with `#define _SECURE_SCL 0` and /MD matched on the first compile with no other change: the real `push_back(const T&)` takes the named local by reference, which puts it in the slot of the `new` EH-cleanup temp and stores it right after the ctor.
+- 00525c50: a hand-written list (Buynode/Incsize helpers) replaced by `std::list<Id>` made structure, stack and EH frame identical (72.9 -> 78.8). The rest was register colouring: the original computes the list address before the Id ctor branch, i.e. the list pointer is named before the value temp is built. An inline wrapper `void Add(Obj* o) { l.push_back(Id(o)); }`, a named `std::list<Id>* p = &a.l;` or a named ref each matched; `push_back(Id(o))` written directly on the member expression did not.
+- Rule of thumb: a hand-written vector/list struct whose helpers are called out of line should be tried as the real container before slot structs or knobs. Counter-example already merged: 007275b0 (no EH frame, `_Incsize` called out of line).
+- 008b4800: needed no container. Plain `throw std::bad_alloc();` gave the right code; the frame was 16 bytes short because the volatile handle-entry stack copies must be 8-byte aligned: `struct __declspec(align(8)) HandleEntry` leaves a 4-byte hole above them and the `and esp,-0x10` padding adds 12 bytes at the bottom. The named `bad_alloc e; throw e;` form only got the frame size by accident and its code is wrong. Dead duplicate throws are removed before slots are assigned. /GL + /LTCG gave the same frame as plain cl.
+
+### Rank by instructions when the length changes
+- 0074ad20: `list->recent[i] = (a - b < 1.0) ? true : false;` gives `mov al,1 / xor al,al`; the plain bool assignment gives `mov eax,1 / xor eax,eax`. Earlier attempts dropped the right form because the byte score fell to 32.6% (3 bytes shorter, everything after shifted) while the instruction score rose to 92.6%. The remaining `add` versus `lea+test` was a scratch-register rotation, fixed by value joins on BOTH reads of `names[i].text` together; either join alone made it worse (56.6%).
+
+### SSE2
+- 00891090 (not sent: main reached the same 96.1% today by another route, so main's file is kept): a normalize whose mulsd destination (inverse length versus component) did not move under about 600 multiply/leaf/cast/dummy-ref/knob variants was fixed in one step by building the vector as a by-value inline operator result: `Vec3 delta = point - start;`. Declaring `end` in the inner block placed most slots. A local struct holding a Vec3 that is read straight from memory changes instruction selection (`movss`+`cvtps2pd` instead of `cvtss2sd xmm,[mem]`), so the slot-struct trick is unsafe for such vectors. Open: frame slots only (one Vec3 after the wrong neighbour).
+
+## PR 2369: retry2 2116,2161,2706,2840: 2 matches, 1 improved
+
+### Frame slots
+- 007134c0: one `volatile` local turns stack packing off for the whole frame (one extra 4-byte slot here). A plain `int` plus a dead `if (0) ExtUse(&locked);` keeps the value in memory with packing on, and the index temp then shared the list-iterator slot with no union. With packing on, an iterator struct loop gave a rotated register round robin; a plain `for (ListNode* n = first; n != &list->end; n = n->next)` matched.
+- Limit of that trick (tested on 00b28f10 and 00878970, both unchanged): it does not keep an x87 float local in memory (cl keeps it on the FP stack and still hoists the fdiv), and a pointer copied into another local stays in a register and is not reloaded after a call.
+
+### Calls
+- 007134c0: a `mov ecx,[global]` right before `lea; push; call` that no join moves means the callee is a thiscall member on that global. Grep matched/ for the callee address first: two matched files already declared it that way. The shape that matched is their by-value wrapper `CheckIndex(unsigned n) { return Check(n); }`; a direct `Check(idx)` left a misplaced jae (99.5%).
+- 008cc4e0: a hand-written list with out-of-line BuyNode/IncSize fixed its const-ref temp store order on the first compile once replaced by the real VS2005 `std::list<T*, GameAlloc>` (`_SECURE_SCL 0`, /MD). Open: an inlined cross product whose mulsd roles are inert to about 900 source forms; its out-of-line twin 008c9480 compiles to our bytes, so the inlining context decides.
+- 007275b0: the real std::list does NOT fit here (adds an EH frame and inlines `_Incsize`, the original calls it).
+
+### Registers
+- 007275b0: a wrong callee-saved assignment in the tail (`this` reloaded from its spill where the original keeps it in esi) was fixed in an EARLIER loop by naming one call result: `Info* inf = setup->ResolveIndexed(i); b->id = inf->id;` instead of `b->id = setup->ResolveIndexed(i)->id;`. The count of value temps earlier in the function moves registers in later code, so named-local/join sinks belong at every earlier call-result site, not only near the diff. A fold-away form scored 95.0% but was the wrong shape; the plain 90.7% base is the one that matched. Helpers taking the object as a parameter, index copies, barriers and volatile did nothing.
+- 00878970 (unchanged at 93.7): a this/d edi/ebx swap was a use-count tie fixed with no extra code by copying the `Cancel(1); failed = true; pending = false; return;` tail into the inner `if`. As a this-argument, cl evaluates an assignment, comma, inline wrapper or copy BEFORE a nested call in the argument list; only a bare volatile lvalue is read after it.
+
+## PR 2368: retry2 2061,2285,2395,2429,2643: 1 match, 4 improved
+
+### Check the code before tuning
+- 005156a0: the 91.9% file had a wrong quaternion row; fixed to the Hamilton product r*q the score first dropped to 87.3%.
+- 004ffb60: see the note above.
+- 00b28f10 and 00a8a840 are stock Havok routines; writing them from the stock shape took 00a8a840 from 0.6 to 82.5 (needs /GS-).
+
+### Branches and registers
+- 007608c0: `test al,al; mov eax,[edi+0x10]; je` (a load between test and branch) is not a hoist in the source. cl merges the identical first instruction of both arms after register allocation, so the read is written separately in each arm. One local above the `if` makes the value live together with the test result in al and costs it eax. A named single-use `App* app = g_app;` fixed that register where joins and accessors did nothing; removing another named local (`p->Bit4()` instead of `unsigned fl = p->flags;`) shifted later code back.
+- 008122c0: a frame where an iterator sret temp overlays other locals: a union of the two layouts, filled through an explicit `EntryIter* Begin(EntryIter*)` declared `__declspec(noalias)`. Without noalias cl reloads a value across the call (5 extra bytes) and two callee-saved registers swap across the whole function (53.6 -> 97.8). A dead 8-byte hole + key + extra was one 24-byte local struct, which placed every low slot (92.4 -> 96.3). A key class with a user copy ctor is packed into another slot; as a POD with operator= it is scalar-replaced. Prologue `push ebp` placement followed the order of a store versus a load in an inlined resolve helper; cmp operand order followed the declaration order of the two compared locals. Open: a balance/market spill slot swap that is a use-count tie (two extra real uses fix it; no no-code form found).
+
+### SSE2 and x87 products
+- 005156a0: explicit double accumulators (`double d = x*r0; d += y*r1; ...`) decide which product is computed first. cl's commutative operand order follows the identity of each leaf across the WHOLE function: reordering switch cases flipped a row in another case. Rows as a loop made it worse here; by-value helpers with const refs pushed the temp to memory (frame 0x1c -> 0x2c). Open: one position row and a quaternion load order.
+- 00b28f10: a literal `1.1920929e-07f` gives `fcomp [mem]`; an `extern const float` gives `fld; fcompp`. The original's `mov edx,edi; mov ecx,ebx` tail is cl forwarding earlier member stores into a member swap; any volatile read or barrier between them breaks the forwarding, while the float half needs a volatile to keep `fdiv` in place. No form gave both.
+- 00a8a840: a 48-byte local plus transform/aabb/path placed by one slot struct `{path; aabb; machine; bTa}` (29.8 -> 82.5). Open: operand order of the first `fadd` after `tol.setAll(t); v.add4(tol)`.
+
+## PR 2367: retry2 2239,2399,2419,2635,3106: 4 matches, 1 improved
+
+### Control flow shape
+- 009589c0: where cl reloads a spilled value (into a callee-saved register at block merges, or straight into ecx at the use) follows the NESTING DEPTH of the ifs before it. Tail forms, helpers, barriers, joins and union/struct params all gave identical code; flattening `if (a) { if (b)..; if (a) {..; if (a && c)..} }` into three flat `if (a && ..)` statements matched (cl threads the repeated member tests back into the same jumps). The old notes called this a frame slot problem; the plain tail gave the right frame at once.
+- 004fd040: three near-identical SSE2 rows whose mulsd roles did not move under about 600 cast/order/leaf variants: write them as a `for (i < 3)` loop that cl unrolls, with `const Vec3& t = m->t; const Vec3& v = *p;` outside the loop and `const Vec3& r = m->r[i];` inside. An inline Row() helper called per row never matched.
+
+### Frames and layout
+- 0042ef40: a by-value argument temp sharing the EH esp-save slot: write the argument as an explicit functional cast (`Id4(g->f1c)`), not an implicit conversion (92.3 -> 97.8). When every slot above some point is off by 4, check struct sizes and member offsets against the asm field stores first: here a member was at +0x48, not +0x44, and a class was 4 bytes short. `__declspec(align(8))` on a member type turns a /GS frame into ebp + `and esp`; pad with bytes instead.
+
+### /O1
+- 00b92daa: a member written in BOTH arms of an if/else through an `int&` is reloaded from memory later (`mov eax,[rows]; imul eax,[cols]`), where a ternary forwards it in a register; that also fixed a whole-function ebx/edi swap. `float f; f = modf(n, &f);` (one variable for both parts) shares the slot and gives `pop ecx; fstp [t]` after the floor call. `a = b = c = 1` stores c first. Volatiles left by earlier attempts cost 12 bytes of frame. Local structs always land below the scalar slots cl packs itself, and compiler temps never share with them. Open: a slot permutation and one fsub/store order.
+
+### cl 13.10 x87
+- 009cbe50: `fstp [dead arg slot]; fmul [slot]` (not `fst; fmulp`) = in-place update of the variable holding a call result (`a = Dot(..); a = 1 - a*k;`). A float call result popped with `fstp st(0)` = assigned to a variable that is overwritten before use. A value kept in st(1) across expressions = the member read once into a named local.
+
+## PR 2366: retry2 2439,2628,2714,2721,2729: 3 matches, 2 improved
+
+### Check the code before tuning
+- 004f95b0: the 93.1% file had wrong products (`c.y*c.x`, `l.y*l.x`) and scored higher than the correct source (91.5%).
+- 007c82c0: the 92.5% file allocated before a cast call; the original calls the cast first. The right order scored 88.8% at first and then matched in 3 compiles.
+
+### mulsd destination and xmm naming (plane transform followed by corner dots)
+- Swapping operands of an SSE2 product or reordering terms changes nothing: cl canonicalises. The destination follows the IDENTITY of the leaf.
+- 004f95b0, 00544ce0: compute the plane transform as an inline member `Plane Transformed(const Matrix4x3&) const` that RETURNS BY VALUE, then bind `const Vec3& l = lp.n; const float& ld = lp.d;` and use those in the dots. The helper without the refs, or an out-param helper, did nothing.
+- 00544ce0: the corner-select BRANCH TESTS before the dots must read the same leaf (`l.x`, not `p.n.x`); with the refs present but the branches on `p.n.*` it stayed at 98.1%. Once in place the dot form no longer mattered and two older hacks came out.
+- 004f95b0: commutative addsd term order only followed the source as an explicit double accumulator with the terms in the asm order (as in sister Vec3_Dot 004f88b0).
+- 004f95b0: the last xmm4/xmm6 swap was the STATEMENT ORDER of the nine transpose stores into the in-memory inverse matrix: a random sink over store orders matched 10 of 159; stock row-major and column-major did not. Declaration order of named locals, Pad and extra uses did not move it. Rule: when a naming or load-order flip involves values that pass through memory, sink the order of the stores that fill it.
+- Ref-form pins `{ float& q = inv.m[9]; q = ...; }` on the stores made before a loop fix the load order and mulsd destination of the uses inside it (both functions; also 00878970 inside an inlined Normalized()).
+
+### Calls
+- 007c82c0: `mov esi,eax` ... `add esi,K` where the original has one `lea esi,[eax+K]` after the push: a value join on the call result, `GameUser* g = Tn(Cast(..)); Sub* x = &g->sub;`. A join on `&g->sub` did nothing.
+- 0066d790: an sret result copied load,load,store,store into an address-taken local: declare the callee in its real form `__declspec(restrict) T* f(T*)` and write `T* r = f(&t); now = *r;`. A second call site that must not get that ordering: `T* r = J_(f(&t));`. A global load scheduled between the sret load and the member store: read the global after the call and before the copy. Naming an intermediate pointer (`Owner* o = session->owner;`) fixed a logger register rotation and a later lea. Open: one `push 0` lands above two head stores in an inlined Clear.
+- 00878970: cl hoists the WHOLE body of an inline helper or comma expression used as a call argument to before the argument pushes; a plain nested call is evaluated in push order. Open: an event pointer the original spills to its own slot and reloads after a Make() call.
+
+## PR 2365: retry2 2075,2270,2287,2340,2489,2567,2705,2716: 6 matches, 2 improved
+
+### Check the code before tuning
+- 009506d0: the 93.5% file looped k=8..9 where the original runs 0..9 (`mov ebp,0xa`, `lea eax,[ebp-0xa]; cmp eax,0xa`).
+- 00889a50: the 93.3% file wrote `m[12]` (out of bounds) instead of `m[8]` in an inline ctor and had a wrong row formula; the correct code started at 87.6%. Its 2*pi constant is the float value widened (`(double)6.2831855f`, 401921fb60000000), not the double literal: byte-identical either way, only constcheck sees it.
+- 00951470: the FLAGS line had been merged into the STATUS line, so the file was compiling with default flags.
+
+### Copy a matched sister
+- The QueueXxxChanges family near 0x950xxx: copy 00950040 / 009506d0 (real VS2005 `std::list` with the game allocator, inline class `operator delete`, inline accessors such as `SetEntity(e->Id())` for `movzx` instead of `mov ax`) and change only the change class and the per-entry loops. 009509a0 went from 9.6% to MATCH on its third compile. A hand-written list (Buynode/Incsize) gave the wrong frame; the real template gives two separate bad_alloc slots. The `and esp,-8` frame needed no align(8). Field assignment order in the inlined change ctors follows the out-of-line sister ctor.
+
+### SSE2 register naming and scheduling
+- 005530a0: named float locals held in registers get xmm0, xmm1, ... in DECLARATION order, so the order can be read off the original's register numbers. A 89.7% base with the right naming matched; the 94.4% base with the wrong naming was a dead end. Then the first two terms of every row loaded in swapped order (swapping source terms does nothing): `__forceinline float Pad(float a) { float q = a; return q; }` on one leaf of the second term in all 16 rows at once. A single row did nothing; both leaves was worse.
+- 00889a50: the scheduling of an inlined 3x3 rotate (hoisted matrix load, cvtps2pd order, mulsd destination) was decided by the inline matrix CTOR stores, not by the product: ref-form pins `{ float& q = m[6]; q = g_zero; }` on three ctor stores. About 600 variants of the product itself changed nothing.
+- 0078a2d0: an apparent xmm0/xmm1 naming swap in a colour copy was caused by a later `mulsd` operand role. Reordering the product, accumulators, casts and temps did nothing; changing its STRUCTURE did: a Vec2 member plus an inline componentwise `Vec2 operator*`, used as `*pos + *scale * sxy`. The natural x,y,z,w assignment then matched where a hand-reordered one scored 97.5%. One extra real use of a value moved its register, which pointed to a downstream consumer.
+
+### Frame layout
+- 00a97c00: code identical, frame different. A byte local at offset +1 inside another temp's slot, followed by a 4-byte hole, was field 1 of a 12-byte local struct `{u8; u8; short; int; int}` that cl packed into the 8-byte temp slot. Struct size decides: 8 bytes got its own slot, 16 was worse, a char array changed the code. Diagnostic: pair `/FAs` listing names (`_name$[esp+N]`) with the original dump line by line for a per-name offset delta.
+
+### cl 13.10
+- 009a5480: cl 13.10 keeps every field of an iterator in memory once its address escapes (including the object a call returns into). To enregister: return into a block-scoped temp, then copy field by field into the loop variable. An Erase returning a fresh iterator by value adds a 16-byte temp; an in-place `IteratorEx& Erase(IteratorEx& io)` gives the original frame size. `ListItemData& d = *it;` schedules the `lea` before the branch and loads the compare operand into a register.
+
+## PR 2364: retry2 2033,2044,2184,2199,2224,2288,2667,2669: 8 matches, 2 improved
+
+### Use counts and register allocation
+- 008d7080: a whole-function ebx/ebp swap was a use-count tie on a value live in the loop. Diagnostic: one store to a distinct global per candidate (`g_x[n] = v`); only that loop-live value flipped it. No-code form: a redundant same-value reload behind an unrelated test, `Q* q = r->q_e0; if (idx) q = r->q_e0;`, which cl CSEs away only after the allocator has counted it. Forms that fold too early to count: joins, volatile reads, `q = q`, dead uses under an opposite test, `if (c) q = .. else q = ..` with the same value, identical switch cases. Duplicating a call into both arms did not merge here (each copy got its own register rotation).
+- 008507b0: cl kept `this` in a freed callee-saved register from one block to the function tail where the original reloads it from its spill slot. Joins, ref-form stores and an inline tail member changed nothing (65 variants). Fix: move the block into a `__forceinline` helper taking `Ai* a` as a parameter; the inline parameter is its own value, so `this` is not carried into the tail. An extra-use diagnostic pointed at allocation, not statement order.
+- 00799b50: a shrink-wrapped prologue (ebx/ebp pushes sunk) against the original's full prologue: the original keeps two int arguments of a tail call in ebx. A value join on the COMPUTED bool argument (`bool na = !active; pr->Apply(this, J_(na), fa4, fac, x);`) creates that pressure; joins on the int arguments, on pointers, named locals and a forceinline wrapper all gave identical code.
+- 008d7080: after the registers were right, two locals in swapped slots: one local `struct { Src* src; int idx; } s;` with ref aliases.
+
+### Ctors and init order
+- 007dfa10: where the zero-init lives decides where the zero stores and the early vptr store go: moving it from the ctor body into the members' own ctors (`TableRef() : h(0) {}`) let constant loads hoist above the vptr store. `f8 = J_(1.0f);` written first gives the store order of two constants while 1.0 still takes xmm0. Ref-form versus plain form per float store is a no-code knob for movsd hoists; sink it again on top of each structural fix (94.0 -> 97.0 -> 97.9 -> MATCH).
+- 00b0b220: a prologue where all copies go serially through one register: look for a zero store earlier in source order. `m_10 = 0` before the four dim copies keeps the zero in eax so the copies go through edx (order zero, dims, zero, as in matched sisters 00a962e0 and 00a95490). No volatile or barriers needed. Moving the whole init into the stock sister form broke hand-tuned x87 rows, so only the order was copied.
+- 0060ddf0: an array of an align(16) class with a virtual dtor: `new (tag) T[n]` gives the 16-byte count cookie, `add ecx,0x10` and the eh vector constructor iterator. `cmp [p-0x10],0` / vcall / raw free is hand-written `if (((int*)p)[-4]) delete[] p; else operator delete[]((int*)p - 4);`. Declaring a placement operator delete adds an EH state around the new.
+
+### STL
+- 00bc1790: when a twin's source differs only by field offsets in an STL node (+8 on every field), derive key and value sizes from the node layout first: here `std::map<__int64, std::vector<int> >` instead of an int key. Matched in 2 compiles.
+
+### Stock Havok
+- 00bea070, 00bf1ff0: a 16-byte frame shortfall was the missing `hkRotation m_ws_us` (c0 = axis; c1.setCross; c2.setCross(c1, c0)) of the stock inlineCalcRelativeAngle; Havok 4.5 uses double literals there (`> 1e-16`, `* 0.5`). A user operator= written per float gives fld/fstp copies where the default memberwise copy gives integer movs. The last x87 flip did not move at its own site in about 1,000 variants and closed with mixed leaf forms in the EARLIER mul4 normalize; on the sister, no-code self-assigns `v.y = v.y; v.z = v.z;` after the first write closed it (before the first write they still match but warn C4700).
+- 00b91c5f (/O1): `xor eax,eax; mov [x],eax` zero stores at the end of a ctor are int-typed members, not float 0.0f.
+
+## PR 2363: retry2 2051,2100,2111,2122,2126,2142,2183,2267,2514,2568,3110: 8 matches, 5 improved
+
+### Callee-saved register swap as a use-count tie (0090efd0, 0082bfe0, 0042b710, 00815ad0)
+- Diagnostic first, with code that costs bytes: extra real uses of each candidate value through DISTINCT globals (`g_x[0] = v; g_x[1] = v;`). One use is often not enough; repeated stores to one global are CSEd and do not count. The prologue push order shows which value has priority.
+- Fold-away form: a tail or call duplicated into both arms of an if/else, which cl cross-jumps back to the same bytes while the value gains uses. The arms must end in identical bytes: route the differing argument through one named local (`const wchar_t* name; if (c) { name = a; r = f(name); } else { name = b; r = f(name); }`), and if an arm forwards a just-stored value into the tail, put `_ReadWriteBarrier()` before the tail in each arm.
+- Forms that add no use because cl folds them too early: `a && a`, the same test twice in a row on a loop `continue`, `if (i) X; else X;`, joins, copies or refs of the pointer.
+- Dosage matters: on 0082bfe0 the duplication had to go into both switch cases; in one case only, or without the named local, another value was pushed out of its register.
+- Limit (00664100): fixing the tie only renames registers; it cannot split a web the coalescer has merged.
+
+### Loop bodies and helper shapes
+- 004feb40: in a loop that inlines a helper, named refs for the call's object and first argument decide the schedule and the order of the pointer increments (`Plane& p = out[i];` 93.2 -> 99.4; `const Vec3& c = points[i];` closed it). A dozen loop-body variants did more than hundreds of operand-level knobs.
+- 004fd1e0: an inline compare helper must be `if (AbsF(a - b) <= eps) return true; return false;`; `return AbsF(a - b) <= eps;` gives a different block layout. Dummy refs and leaf forms gave a single score bucket because scheduling followed block structure.
+- 00b4f850: /arch:SSE2 stops cl passing arguments to static noinline helpers in registers; removing it took the file from 18% to 98%. The parameter ORDER of a static helper changes the caller's register allocation. Copy helper shapes from the helpers' own matched files.
+- 00bc3110: a struct swap must be `T t = *this; *this = o; o = t;` (sister form), not field by field. A no-code join inside a later loop fixed the load order of an earlier loop.
+
+### Ctors
+- 0066c4a0: `_ReadWriteBarrier()` at the end of one inline member ctor also fixed the constant-load order in an EARLIER member ctor, and made a constant-splitting hack unnecessary. A store through a register followed by the pointer member store: `short* q = &buf; n = 0; *q = 0; p = q;` then the barrier. If that barrier pushes an EH state store below a call-argument push, one barrier at the start of the outer ctor body puts it back.
+- 0042b710: a dead store of `id.lo` before a by-value argument: pass a separate `lo` local and copy only `id.hi` in the else arm.
+
+### x87
+- 00bea300: unused `const float&` refs (counts 1-7) moved operand order where leaf and shape sinks gave one bucket; cross-product flips were fixed by pointer joins on unrelated EARLIER copies (`row.linearA = *J_(&directionA);`).
+- 00c1f260: `test ah,0x41; jne` is `while (!(x > 1.0f))`; `x * J_(&x)[0]` gives `fld st(0); fmul st,st(1)`.
+
+### Dead ends recorded
+- 0077eef0: the `x * inv` mulsd destination did not move in about 1,500 variants (same family as 00879d80).
+- 00bc3110: eax/ecx roles in the signed radix loop, about 1,100 variants.
+- 008647d0: volatile accesses to a local handle copy stop reuse of a member load across them.
+
+## PR 2362: retry2 2024,2034,2042,2051,2054,2058,2063,2079,2198,2373,2390,2638,2660,2771,3111,3113: 18 matches, 7 improved
+
+### Use-count and alias knobs
+- 008e23d0: a whole-function ebx/edi swap was a use-count tie. First add one real use that costs code to find which value decides it, then find a form cl folds away: `char b = state.busy; if (b) return; if (b) return;`. About 250 earlier compiles had not moved it. Counter-example: 0082bfe0, where no folded-away use changed the choice.
+- 005c1c90: `Body* __restrict b = body;` with every load through b moves the loads ahead of the local stores, but only together with the right store order. On the old order it scored lower (95.6), so sink restrict and store order in one run.
+- 00609050: `__declspec(noalias)` on the one out-of-line callee that receives the local's address let global-chain loads hoist above the local's stores. It only matched on an earlier, lower-scoring base form (94.4): run alias knobs on every candidate base, not only the best one.
+- 00a962e0: a Havok gsk member store scheduled after a spill: `__restrict` on the shapeA pointer local. One leading `z = z;` self-assign in the stock addMul4 fixes the z-term `fld st0; fmul [m]` order.
+- 007ad000: a flag load hoisted above a movsd store: ref-form store `double n = g->now; { double& q = dst; q = n; }` (a barrier right after the store also works).
+
+### Two-register addressing and CSE
+- 00781d90, 00923210: a pointer join on the BASE of one of two accesses to the same element (`J_(&slots[0])[idx].h.b`, `J_(hits.begin)[i].id`) stops base+offset CSE across blocks and gives `[IV+base]` SIB order (69.0 -> 97.9 in one sink on 00923210).
+- 005dc7f0: `short*& arr = indices;` before the loops flipped `[edi+edx]` to `[edx+edi]`. `short& r = indices[idx]; ...; r = d->AddItem(..)` computes the store address before the call. A batch of cvtsd2ss then stores is `float px = .., py = .., pz = ..; _ReadWriteBarrier(); pos.x = px; ...`.
+- 007a7260: `cmp eax,0x18` where cl gives `cmp al,0x18`: `unsigned m = x & 0x18; if (m == 0x18)`. Indexing the member directly instead of through a cached pointer local swapped base/offset register roles.
+
+### Stock Havok source
+- 00b3b620 (first compile): literal hkFpuVector4.inl helpers with `t(i,j) = getColumn(j)(i)` accessors and natural term order. A hand-ordered setTransformedPos had been stuck at 96.6.
+- 00b115d0: stock calcCenterOfMassAt / setInterpolate4 / add3clobberW; then the COUNT of dummy `const hkReal&` refs at the function top mattered (7), not which leaf; then a per-site setInterpolate4 copy with leaf forms enumerated one row at a time.
+- 00ab0020: stock hkpWheelConstraintData::isValid. Component-wise fld/fstp copies next to integer mov copies: a forceinline hkMatrix3 copy ctor using hkVector4 operator= gives the x87 columns, the implicit hkVector4 copy gives the mov translation.
+- 006146e0: `new hkpRigidBody(info)` is a class operator new plus sized delete (gives the EH state store without a null check). An in-place 8-byte by-value argument with an EH esp-save is hkSimplePropertyValue with a user copy ctor. A temp class passed by const& must have its true size (4 bytes here) or it stops sharing slots. A char array pad in a local struct turns on a second /GS cookie.
+- 00ab3070: a static register-ABI helper whose `lea ecx` / `mov edx` setup is in the wrong order: write it as a same-file `static __declspec(noinline)` with the parameter order reversed.
+- 0062b3e0 (SSE2): per-site setCross/mul4/dot3 copies with pointer-join leaves (`J_(&z)[0] = z * s; J_(this)->w = ...`) made an earlier barrier unnecessary; unused refs at a NEIGHBOURING statement fixed the last cross roles.
+
+### EH and ctors
+- 0061dc50: EH state numbers count only direct members with dtors (empty `struct E { ~E(); }` members set the count). Ctor stores out of offset order before the last state store are one big member struct with an inline ctor. An `extern "C"` callee counts as nothrow and removes the whole EH frame. `mov ecx,3; cdq; idiv ecx` is a constant divisor passed to an inline helper (`RandInt(3)`). Redundant stores of the same value after a barrier, which cl drops, still pin an early constant load and a register choice.
+- 007ca540: a static guard bit with no init code is a static array of a type with an empty user ctor.
+- 00755460: a `volatile` copy of `this` turns stack packing off; `if (0) ExtUse(&self);` keeps a local on the stack without that. `a == 0 ? &x[0] : &x[a]` instead of if-assign kept a local in ebx against a hoisted import.
+
+### cl 13.10 (Wwise)
+- 009e06e0: decode the jump table bytes; the old case numbers were wrong (real: 1, 2, 6->5, 8->7, default sets fn = 0 and returns 2). Lock/unlock blocks that reload `host` need a named local per block.
+- 009d7460: the frame size gives the true size of an out-struct local (20 bytes, not int). A cold block placed after the epilogue is `if (p) {...} else res = 0x34;`. A 99.8% score with identical instructions was one store on the wrong side of an if (short-jump displacement).
+- 009b0510: callees entered with `mov ecx,[global]` are thiscall members of a global manager; the 8-byte out struct is a non-POD pair returned by value (8.7 -> 47.1 from declarations alone). sink.py/knobs.py on a 1310 file must run with SR_VCVARS set to the 1310 value.
+
+### Dead ends recorded
+- 0054d0f0: spilled xmm values are reloaded after a call in ascending register order in every one of about 600 variants; the original uses xmm6, 5, 4, 7.
+- 00879d80: mulsd destination roles for `v.c * inv` follow use weight; every knob flips all three components together.
+- 00661430: only a volatile size gives the vptr-first load order, and it splits another instruction; inlining the vcall into a helper drops the EH esp save.
+
+## PR 2361: retry2 2035,2045,2052,2064,2071,2097,2105,2236,2333,2430,2668,3108: 18 matches, 3 improved
+
+### Non-volatile timer stamp, continued (see the previous PR for the base form)
+- 00ac4c40: when the stamp shares its slot with an inline by-value float param that goes through memory (the hkStepInfo startTime copy): `union { unsigned lo; hkTime start; } u; u.start = m_currentTime;`, pass `u.start` to the ctor, all stamps use `u.lo`.
+- 00aa94f0, 00aa96d0: when the stamp shares the LOOP POINTER's slot while the pre-loop pointer keeps its own: make the loop pointer an explicit union member, `union { unsigned lo; T* const* bp; } u;`, set with `if (i >= 0) u.bp = &pair->m_b;` after `int i = n - 1;`, and walk `u.bp`. In a plain `pair++` loop both land in one slot. One stamp slot is still off on both.
+- A stamp declared inside an inline helper packs with spill slots; a function-scope address-taken stamp never does. Dead `if (0) ExtUse(&x)` calls do not count as uses for slot order. A spilled float must stay a plain local: as a union field its x87 computation moves earlier.
+- Did not help: 00a6c610 (about 600 variants), 00adc150, where the original packs spills into a slot the stamp forms cannot share.
+
+### Stock source and matched sisters
+- 00a719d0 (7.2 -> MATCH, first compile): literal Havok FPU getAabb: setAll(HK_REAL_MAX), loop `_setTransformedPos` with v0/v1/v2 locals, setMin4/setMax4, tol4 sub4/add4.
+- 0062d0b0 (6.8 -> MATCH, first compile): stock hkpCharacterProxyCinfo ctor, align(16) hkVector4, class operator new/delete for the EH state. A char pad array in the struct had added a second /GS cookie.
+- 00a57410, 00a69710: copied the matched castRay sister 00a69530. A class with a vptr and an align(16) member pads the vptr to 16 bytes.
+- 00a62940: x87 setMax4 that stores in place (`fcom; fstp st1; test ah,5; jnp; fstp [old]`) is if/else; the ?: form goes through a spill temp. A child shape reloaded for `this` after the vtable load: inline accessor `getChildShape(i)`.
+- 00a675c0 was misidentified (it is getCollisionSpheres): `(s++)->setPositionAndRadius(v)` with a post-increment per store gives the build-in-temp-then-copy loop.
+- 007ac360: cl unrolls a plain loop 4x itself (`(n-4)>>2 + 1` count); the hand-unrolled file was the problem. `Vec3* __restrict out` keeps the components in registers.
+- 0061c1d0: the same float loaded twice means the helper is unrolled with `a.v[i]` leaves and `float r` by value; a loop or `a(i)` merges the loads.
+
+### Alias knowledge
+- 004edca0: a store to a global scheduled BELOW a later heap load means cl knew they do not alias: make the global `static` in the TU, with a dummy reader function so the store survives. A memory `cmp [edi+4],eax` right after a zero store is blocked store-to-load forwarding: `_ReadWriteBarrier()` between the zero stores; its position also places `mov eax,imm`. Give the class its own ctor overload to change one inline ctor only.
+- 00be5c00: a stuck integer copy store/load order: `__declspec(noalias)` on the callee that later takes the address (sink over noalias/restrict subsets).
+- 00792500: a value kept in a register across a call where we reload it is not an LTCG artifact: define the callee in the same file as `__declspec(noinline)` with a body that only reads its by-ref argument. `long r = InterlockedDecrement(..); if (r == 0)` gives `cmp eax,ebx` against the cached zero.
+- 00754c70: the original compares the same memory twice where cl loads once: pointer join on the FIRST read only, `*J_(&v) < 10 && v != 1`. On the second read, on both, or on the whole struct it does nothing; barriers, volatile, casts and value joins had failed before.
+
+### Stack slots and registers
+- 00537c20: a flags value spilled to a local while two class temps reuse the dead param home slots: dead `if (0) ExtUse(&flags);`. Then `f = flags_in | 0x100; flags = f; f |= 2;` keeps the value in esi. A `comp = 0` after the final Release blocks the shared release tail.
+- 005d5b00: a struct with `__int64` pads to 8 (0xb4 -> 0xb8) and hid a 4-byte local below it; use int fields and `struct { int spare; Query q; } s;`.
+
+### SSE2 / x87 operand order
+- 00c22800: same family as 00c21740: per-vector add4 helper forms, hill-climb, then an exhaustive pair sink over the stuck vector and its neighbour (14x14).
+- 00527db0: an addsd destination flip was fixed by one unused `const float&` ref in an EARLIER inline helper (operator* that builds the operand), not at the differing site; a singles sink of 168 variants was enough.
+- 005fe550: dot-product accumulator order: a dead `{ float q = Pad(Pad(Pad(Pad(d.x)))); }` block before the second vector's construction. Operand order of a negation's subss: name it, `float c = -Dot(h, d); if (c > 0.866)`.
+- 005446d0: a `movaps` copy of a float loaded once is two source variables holding one member; sink local vs member per use site (23.6 -> 96). `(double)r < (double)scaled` sets which cvtss2sd comes first. One leaf written through the param fixed the last load order.
+- 00be5c00: last fadd flip: one self-assign on the destination (`copy.velocity.x = copy.velocity.x;`).
+- 0087d080, 007b07c0 (unchanged): in 0087d080 only joins on the three negations change code and their 8 combinations trade three sites against each other; in 007b07c0 the barrier that keeps two inlined tails merged also causes both leftover differences.
+
+## PR 2360: retry2 2015,2017,2026,2081,2099,2101,2106,2366,2381,2639,3109,3114,3115: 16 matches, 6 improved
+
+### The Havok timer stamp does not need `volatile` (00a7ce50, 00a7c9e0)
+- A `volatile` rdtsc stamp turns stack packing OFF for the function. Workarounds for the resulting slot layout then change x87 value identities, which looked like two unrelated leftovers.
+- Non-volatile store/reload: `unsigned lo; if (0) ExtUse(&lo); lo = (unsigned)__rdtsc(); _ReadWriteBarrier(); time = lo;`. The dead call marks the local address-taken, the barrier forces `mov [slot],eax; mov edx,[slot]`, and packing stays on.
+- Forms that still fold the stamp away: barrier on a plain local, pointer alias, unions of mixed types, 1-element array, struct copy, bitfield, `const unsigned&` temp.
+- A function-scope address-taken stamp does not share a slot with a spill; if the original has both in one slot, put them in a union (`union { unsigned stamp; const Shape* sphere; } u;`). Block-local or per-inline-instance stamps each share with a spill but never with each other.
+- With that in place the natural source of an already matched timer-free twin (00a7d590) matched with no dummy refs. A swapped pair of pointer loads was fixed by `const Box* __restrict box = ...` on the other pointer.
+- Limit: 00a94ff0 has three stamps plus two floats in one slot; no stamp form reproduces all five.
+
+### Stock types and helpers first
+- 0095b0e0: `m_modelInSync` must be the stock `struct hkBool { char m_bool; hkBool& operator=(bool e) { m_bool = (char)e; return *this; } }`. With plain `bool`, `flag = false` after a loop loses a dead address add of cl and moves a load; a void-returning operator= does not work. Found with about 10 one-line variants in a small standalone file after about 400 in-function variants had failed.
+- Write Havok code with the stock hkVector4 helpers before any knob. 00af9190 (setSub4, setCross, dot3, setSqrtInverse4) matched on the first compile after 140 knob singles had changed nothing. 00b16d30 matched after going BACK to natural `a.c * s` rows plus one pointer join.
+- 00951140: calls to Buynode(next, prev, const T&)/Incsize are `std::list<T>::push_back`. The real `std::list` (`#define _SECURE_SCL 0`, /MD) fixed a pushed-value slot on the first compile after 60+ slot/union variants.
+- 00b64d80: `add word ptr [x],-1` with imm8 means the field is signed `short` (hkReferencedObject m_referenceCount is hkInt16).
+- 00a48070: HK_ERROR blocks are `char buf[0x200]; hkErrStream s(buf, 0x200); s << msg; g_hkError->message(3, id, buf, file, line);` with /GS-.
+- 00a94ff0: do not declare a method `virtual` on a struct holding an align(16) hkVector4 (vptr padding moves every field by 0xc); use a plain `void* m_vtbl` field. `fucompp; test ah,0x44; jnp` skipping the body is `!=`.
+
+### Stack slots
+- 00b71aa0: with stock setRotatedDir every instruction matched and only the frame was too big. A `{ }` block around the OUTPUT local together with the call that consumes it (`{ hkVector4 d; d.setRotatedDir(...); use(d); }`) lets it share the scratch slot. Blocks around the temps inside the inline, dead refs, declaration order and result-by-reference did nothing; a union fixed the frame but brought back an x87 flip.
+- 00b1ecf0: loop invariants that come out duplicated, each in its own slot, were separate struct FIELDS in the source (two full 16-byte align(16) node structs lo/hi whose min and max fields hold the same bound).
+- 00616a10: a local reusing a dead local's slot: both in one union (frame -0x10, 8.3 -> 75.5).
+- 008b1190: a zero kept in ebx (`xor ebx,ebx; cmp esi,ebx`) appeared when each iterator was its own plain local in a separate `{ }` block, without `__declspec(align(8))`.
+
+### Registers
+- 00443b20: eax/ecx/edx swapped as a group, continuing across calls, is cl's round-robin choice of scratch registers. Expression shape and callee declarations do nothing (about 110 variants). The count of value temps earlier in the function shifts it: each join or named single-use local moves all later code by one register, and removing a join is a knob too. Fix in stages from the top with a random subset sink (P 0.1-0.2) over the call arguments before the first wrong site; three stages reached MATCH.
+- 00b64d80: all ctor arguments loaded into registers before the pushes: call through a `__forceinline` wrapper with by-value params and copy them into locals inside it. A struct copy giving `lea eax,[src+off]` where the original uses direct offsets: copy field by field.
+- 00664100: `add reg,[mem]` then a later `mov ebx,reg` is two separate webs; about 1,300 variants either unfold the add (lea) or merge the webs (ebx/edi swapped function-wide). cl never folds a volatile load into an ALU operand.
+- 00991c00, 009bdaf0 (cl 13.10): one register choice each, not moved by joins (which had no effect at all on 13.10), helpers, declaration order or flags.
+- 00aa6b30: a reload right after a call to a custom-convention static helper (`mov edi,[esp+0x38]`): pass a local copy q to the helper, then `q = *(T* volatile*)&p;` after the call, keeping p itself unmodified. Wrong load order of a vcall object against its argument: named local `BroadPhase* bp = broadPhase;`.
+- 0095a9f0: two-register SIB order on a byte-offset IV (b*48 added to two base registers) is set by surrounding code; the named-difference form from 0046d010 is folded back here (it needs a pointer IV).
+
+### x87 / SSE
+- 00c21740: fadd operand flips over an unrolled 3x4 hkVector4 add: give each vector its own choice of add4 helper form (loop, unrolled, `v = v + a`, `operator()`, `const float*` alias) and hill-climb 1-4 changes per variant (98.6 -> 99.0 -> 99.3 -> 99.7 -> MATCH). Dummy refs and joins stayed flat.
+- 009d7cb0 (cl 13.10, MMX/SSE intrinsics): `punpck*wd; movaps tmp,zero; cvtpi2ps; movlhps; cvtpi2ps` is the VS2003 header body of `_mm_cvtpu16_ps`; copy it into a `__forceinline` helper and pass the zeros in as params declared before the loop (hoists pxor/xorps). `[ebx+edx+0x10]` destinations need `__m128*` pointers. `_mm_srli_pi16(v, 8)` inline in the call argument schedules the shift after the unpack. `(n >> 4) * 16` keeps shr/shl where `(n >> 4) << 4` folds to `and`.
+- 00616a10: a `cvtpd2ps` left late: keep the value as a `double` local and narrow it at the store.
+- 00b3f500: commutative lengthSquared order is not moved by term order; a Pad on both operands of ONE term (`Pad(x)*Pad(x) + y*y + ...`) flipped it. An x87 `push esi` sunk into the body: `_ReadWriteBarrier()` after the first statement. Check struct offsets against the asm first (the old file read +0x40 for +0x20).
+
+## PR 2359: retry2 2043,2048,2090,2139,2163,2339,2501,2736,2866: 9 matches, 3 improved
+
+### Two-register SIB order in a strength-reduced address (0046d010)
+- When cl itself rewrites `g[i]` against another array's pointer induction variable, it always emits `[diff + IV]`. About 900 in-place variants (index types, helpers, ref bindings, joins, dummy refs, loop forms) confirmed that.
+- `[IV + diff]` appears only when the difference is a NAMED variable added to the IV pointer, defined inside the loop from the two per-iteration element pointers: `Pool** pp = &g_pools[i]; Count* c = &counts[i]; int d = (char*)pp - (char*)c; pool = *(Pool**)((char*)c + d);`. Written inline without the named `d` it is linearised back. Defined before the loop it flips the SIB but is computed too early (97.8%).
+- The new temp swapped a spill reload pair at a later loop exit. Cure: reuse an existing function-scope variable from the later code as the temp; which variable matters.
+- `[esi+ebp]` in place of `[ebp+esi]` is an encoding artifact (ebp as base needs a disp8), not an operand flip.
+- Method: a tiny standalone file with about 20 one-line loop variants, one compile, grep the SIB lines.
+- It needs two arrays: on 00ad12d0 (one array, byte-offset IV from 0) every named-difference form folds back.
+
+### Stack slots
+- A script that masks `[ebp+N]`/`[esp+N]` offsets and prints the original-to-ours offset map tells at once whether a difference is a pure slot permutation.
+- 005cbe30: a "reversed" slot order came from a MISSING slot share: the original's second count shared a slot with an earlier loop index. `union { int i; int m; } u;` for the sharing values plus one struct of the remaining address-taken locals in original order fixed 4 slots; one-field structs alone did nothing.
+- 005de1d0: two temps in each other's dead parameter home slots: named param-derived refs at the top of the function (`const Vec3& bp = b->pos; const Vec3& ap = a->pos;`) emit no code and change which temp gets which dead slot.
+- 009a74f0: adjacent {pData, size} slot pairs with one dead pData slot (frame 0x30 instead of 0x28) are the signature of an RAII class kept in memory as one aggregate: Wwise `AkMonitorDataCreator(type, size)` (ctor reserves and stamps the header, dtor calls AdvanceAlloc + SetEvent). The class form matched on the first compile and also fixed a swapped reload order.
+- 00a57230: one function-scope `union { unsigned lo; hkReal a; hkReal b; } u;` for the timer stamp and the two helper floats that share its slot, passed by `hkReal&`; a plain shared `unsigned lo` gets its own slot.
+
+### x87
+- 00a48e90: stock setRotatedDir (template 00a487d0), then one leaf form `(&v2.x)[1]` in setCross nz for the last flip; dummy refs and self-assigns did nothing there.
+- 00abcd90: a mul4 z operand flip did not respond to any mul4 body form. Probing the statement order of the helper that PRODUCES the value showed that storing w before z fixed it; the in-place equivalent is a ref-form store `{ float& q = z; q = expr; }` on the z store inside setCross. Probe store order in the producing helper, not only in the consumer.
+- 00a57230: the old file had wrong matrix indices and still scored 97.5%; the literal Havok `_setTransformedInversePos` fixed the first site, and one pointer join on the FIRST site's argument (`*J_(&m_transform)`) fixed a flip in the second call.
+
+### Integer code
+- 00786fc0: a branchy min (`cmp; jae; mov; mov` where cl gives cmovb) is `if (limit < v) { v = limit; _ReadWriteBarrier(); } limit = v;`: the barrier inside the then-arm blocks if-conversion. A byte `movzx`'d twice is an accessor read twice (`if (limit > s->Cap()) limit = s->Cap();`).
+- 00995690 (cl 13.10): a 7-instruction eax/ecx/edx swap in a pointer-chain copy went away with one value join on the store pointer INSIDE the inline helper (`J_(dst)->u08 = ...`); the same join on the call arguments made it worse.
+- 00992f70 (cl 13.10): esi/edi swapped between a loop counter and a virtual-call object: cache the object in a local in the shared else-arm. `size -= n; left = size;` fuses a register copy with an address-taken parameter where `left = size - n; size -= n;` keeps both.
+- hkArray capacity checks that compile to `js` are `(cap & 0x80000000) == 0`.
+- 008b0b20: `lea ecx` before `push eax` at a thiscall site comes from an inline helper returning `*this`; here every such form also stopped a global vtable constant from being hoisted, so it stays at 99.2%.
+- 00a3be0b: a VS2003-style /GS cookie (no `xor ebp`) can be imitated with /GS- and an explicit cookie field last in one frame struct plus `__security_check_cookie`, but only at instruction level (97%); the byte score is worse, so the file is unchanged.
+
+## PR 2358: retry2 2049,2068,2078,2095,2109,2128,2201,2223,2408,2486,2626,2806: 16 matches, 4 improved
+
+### Literal stock Havok source first (x87 operand order)
+- 00a487d0 was on the x87 "commutative order dead end" list. The literal hkVector4.inl setRotatedDir (qreal as a setBroadcast vector, `setAddMul4(minusHalf, qreal, qreal)`, `addMul4(vec, vec)`, dot3 over x,y,z) matched on the first compile; 224 dummy-ref variants had not moved it.
+- 00ae2e20: the literal hkpRagdollLimitsData::setAsymmetricConeAngle source (`hkRotation& baseB` with getColumn(i) refs, the hkQuaternion(axis, angle) inline ctor, 5.1 setRotatedDir) fixed all four flips on the first compile. Leaf identity through the real accessors is what sets the operand order.
+- 00a69530: the stock FPU `_setTransformedInversePos` (t(i,3) as the translation, d(i) = t(0,i)*v0 + ...) fixed every x87 difference at once.
+- 00a5f720: stock source (hkArray with inline ctor and inline expandBy/setSize/reserve, length3, normalize3, mul4(hkReal), add4) went 7.9 -> 93.9 on the first compile. A real virtual dtor on base and derived put the vtable store in the right place (a hand-written vft store is scheduled after the member init).
+- It is not universal: on 00be3b60, 126 clean stock-shape variants reached 96.9 against 99.7 for the knob-tuned file.
+- When shape is exhausted, a last flip closes with per-site helper copies: 00c08270 needed a mul3 copy with mixed leaf forms plus a second per-site add3 copy (`x = x + a.x`) for the other body; 50 of 452 single knobs changed the code and none fixed it. 00c1c550 closed with two self-assigns on the local vector after its fill loop (each alone gave 99.6).
+
+### Timer slot shared with x87 spills
+- When the rdtsc timer stamp shares a stack slot with x87 spill temps, put the timer temps and exactly those spill temps in ONE function-scope union and pass the spills to a per-site helper copy as `hkReal&` parameters. Putting other spills in structs flips fmul order (00a69530, 00a95490).
+- Two locals that share a slot in the original but not in ours: a `{ }` block scope around the first one (00b58a50); a union scored worse there.
+- A class with a virtual function and an align(16) hkVector4 member gets its vfptr padded to 16; write the vptr as a plain `void* m_vtbl;` field when the original has fields at +4/+8.
+- Inline hkpGsk::init store order: only 4 of 720 permutations matched. Sink every permutation of such stores.
+
+### Loops
+- 00be3070: no explicit down-counter. `const int n = 3; do { ... ++i; } while ((unsigned)i < (unsigned)n);` makes cl build the counter itself and store it after both pointer setups. Plain `(unsigned)i < 3`, unsigned i, and every `for` form were worse.
+- 0055ecc0: induction-variable slot rotation (index*24 offset and counters in the wrong slots, latch 6 bytes long): name the element pointer, `Entry* e = &entries[i]; Obj* o = e->h.Get();`. 302 earlier compiles of other loop shapes had failed.
+- 00574800: when the same Array::Resize is inlined twice, each copy can need its own min form (`int c = n; if (n >= old) c = old;` at one site, `int c = n < capacity ? n : capacity;` at the other): give the second site its own forceinline copy.
+- 006fd460: an SSE2 xmm5/xmm6 swap in a loop store closed with 4 unused `const float&` refs to one local just before `int i = 0;` (553 operand/leaf/declaration variants had not).
+
+### Calls and registers
+- 006707e0: common call arguments hoisted out of an if/else. An address passed once through an inline helper is CSEd early and lands BEFORE the hoisted `push n`; per-branch address expressions are hoisted after register allocation, so `push n` comes first, but only when both branches get the same lea register: put J_ on the address in ONE branch only.
+- 0046a350: routing a plain member read through a trivial inline accessor (`result.c_str()`) changed register choice at a duplicated loop-bottom condition and in a distant throw block. `lea eax,[ebp-4]` where the original has `add ebp,-4`: the inlined helper read the count through the wrong object (`other.Count()` vs `Count()`).
+- 00a81200: the only difference was the final `ret 0x10` with ecx never used: the function is `__stdcall`. Check `ret N` before any knob work.
+- 009ada70 (cl 13.10): recount `ret N` of the outer callee; the first push belonged to the 5-argument outer call, not the virtual call.
+
+### Scoring caveat
+- 0055ecc0's header said 99.4% but a constant-fix pass had changed `pad_0[0x40]` to `0x6c`; the field offsets were wrong and the byte score was inflated by a length coincidence. With the right pad it scored 65.9%. If a header score jumped after a constant fix, check field offsets against the original displacements.
+
+### cl 13.10 (Wwise)
+- `u16field & 0xf` is shrunk to `movzx byte; and eax,0xf` even through volatile or helpers. Storing the masked value into its u16 destination and reading it back keeps `mov ax,word; and ax,0xf`.
+- Write the branch the original places last as the else arm. `for(;;){ if(!f()) break; ... }` gives the jmp-to-aligned-top layout; while/do forms rotate the loop.
+- A tail `if (p) { if (p) p->Release(); p = 0; }` that keeps both null tests is the smart-pointer `Assign(0)` inline.
+- IMA ADPCM decoder: `sar` on the nibble needs a signed int; `cmp 0x59; jl` is `ni >= 89`; header address offsets `[p-2]/[p-4]/[p]` need an explicit pointer variable carried across blocks.
+
+### /EHsc stack slots (00919c50)
+- An EH object (class with a dtor) does not reuse the slot of an EARLIER non-EH address-taken local in a sibling block; the reverse works. `union { int key; Icon* icon; } u;` moved an address-taken key and a spilled pointer into one slot.
+
+## PR 2357: retry2 1833,1998,2007,2055,2086,2261,2562,2733,3107: 17 matches, 1 improved
+
+### Source shape before knobs
+- 00b71380 had resisted 118 compiles of knob search (thousands of variants). It matched in 8 compiles once the source was written in the stock Havok shape. The two "coupled" differences were independent and both were shape errors.
+  - Normalize `fld st0; fmul [m]` vs `fld [m]; fmul st,st1`: stock `lengthInverse3() { hkReal l2 = x*x+y*y+z*z; return l2 ? hkMath::sqrtInverse(l2) : 0; }` passed to a loop-form mul4 (`for (i<4) v[i] *= s`). Both halves are needed together: the ternary with an unrolled mul4 scored 29.6%, the old if/else helper with the loop stayed flat. Test stock helper forms as pairs.
+  - Loop preheader order (`mov ecx,1` before a memory down-counter store): an explicit down-counter was wrong. `for (int e = 0; (unsigned)e < 4; e++)` makes cl create the counter itself in the original order.
+  - `test dl,2` on a signed loop variable is the stock `(((e+0)%4)/2)`.
+- 00a70c40: the same ternary matched in 2 compiles, but only with the inverse sqrt as its OWN inline helper; `l2 ? 1.0f/sqrt(l2) : 0` written inline scored 38.8%.
+- It is not universal. 00ab6400 needs the if/else inverse with the loop mul4 (the ternary changes the zero branch, 76%). On 00ad55a0 all 54 stock-shape variants compiled to identical code and the match came from per-site mul4 copies with mixed leaf forms per component plus `J_(&v)->lengthSquared3()` on the earlier read of the same vector, in three staged searches.
+- 00ad2600: a lag-1 pipelined dword copy with alternating ecx/edx is how cl copies 16-byte POD vectors that are COPY-CONSTRUCTED into separate locals (`hkVector4 mn = src.m_min; hkVector4 mx = src.m_max;`). Assigning into members of a local struct is not pipelined, and a whole-frame slot struct added by an earlier attempt was what blocked it. 428 knob variants had found nothing.
+- 00b794ab: XUI /O1 property tables where a constant push lands after the zero stores before rep stosd need `/Gz`, as its matched sister already used. Check the FLAGS line of matched sisters before trusting an old dead-end note.
+
+### x87
+- `fst [t]; fld [t]` on a plain float load (/fp:precise rounding) means the expression was double: write `x * p` with a local `double p = 1.0;`. A literal `* 1.0` folds before rounding. Negation in that pattern is `(x * p) * -1.0` (keeps `fmul qword [const]` as a memory operand); `x * -1.0` loads the constant into a register and grows the frame by 0x10 (00a6c340).
+- A real memberwise `operator=` keeps vector temps in memory (fld/fstp copies); the default copy gives integer movs.
+- 00ac0bc0: spilled x87 temps whose slots differ per call site (one shared with the rdtsc stamp): a struct of three one-slot unions, `{ union { unsigned lo; float fdy; float tdz; } a; ... }`, passed as `float&` to the helper. fmul/fadd operand order follows the field order of a struct temp; per-slot unions decouple operand order from slot order.
+- 00ae4c70: the `x = x * r` mul4 form on one vector plus a no-code `out[0].x = out[0].x;` fixed the `fld st0; fmul [m]` choice on the OTHER vector.
+
+### Registers and zero
+- 0051cab0: opaque late-folded zero again (`unsigned z = (unsigned)it & -(int)(it == 0);`), needed at TWO of the loop's constant zeros to stop the zero being hoisted into ebx; one alone left 2 instructions.
+- 00678da0: an ebx/ebp swap (zero register vs vtable register) was fixed by a live Pad() on a float argument of a later virtual call.
+- 0060bed0: an SSE2 member leaf loaded too late: one pointer join `J_(&b.x)[0]` on that leaf, first row only.
+- 005c05c0: SSE2 xmm roles wrong in only one branch of a tail-merged if/else: `Vec3 operator-` computing named float locals and returning `Vec3(a,b,c)`. `xor eax,eax; cmp; setge al` means the function returns int, not bool.
+- 00604010: an LTCG-cached list end in a callee-saved register: a raw node pointer with a join, `LNode* h = J_((LNode*)tmp.end()._Mynode()); for (LNode* n = h->next; n != h; n = n->next)`, loads straight into ebx; an iterator copy of end() adds `mov ebx,eax`.
+
+### Block layout
+- 00432700: wrong block order or missing tail merges in an if-chain of returning arms: use a `bool handled` flag; the arm whose block sits out of order falls through to a shared `if (handled) { *h = 1; return 0; }`, the others keep their own return. Sink every return-or-fall-through choice per arm. Which block a `return 0` cross-jumps to depends on the tail form (`if (*h == 0) return f(); return 0;` inside an else vs `if (*h) return 0; return f();`).
+- 00999bb0 (cl 13.10): an extra epilogue came from a return in each switch case; `case: eResult = ...; break;` with one `return eResult` fixed it.
+- 009d1db0 (cl 13.10): `T d = {0};` stores the first member from the cached zero register and the rest from eax; memset zeroes everything from eax. On a register-ABI static helper, swapping the source parameter order keeps the same registers but flips the order the caller sets up the arguments.
+- 0042d010: an else block that sits after the epilogue in the original could not be reproduced; about 110 shape variants give only two layouts.
+
+## PR 2356: retry2 951,1479,1480,1995,2174,2214,2305,2326,2344,2385,2822,2872: 12 matches, 3 improved
+
+### Opaque late-folded zero (/O1 "cached known-zero register" family)
+- Symptom: a store or compare uses the register that already holds 0 (`xor ebx,ebx` kept for the function) where the original uses the variable's own register, or `cmp reg,edi` where the original has `test reg,reg`.
+- Fix: write the zero as a value cl folds only AFTER its constant-CSE pass, using a fact from the dominating branch. 00ba92f6: inside `if (e) { ... }`, `e = (Entry*)((unsigned)e & (unsigned)-(int)(e == 0));` gives `xor esi,esi; mov [x],esi`.
+- 00554290 / 00554220 / 00554300: `unsigned zero = (unsigned)this & (unsigned)-(int)(this == 0);` keeps 0 in edi for the stores and the return while the null checks use `test`. It must be built from `this` (known non-null); the same form on a local or member pointer emits real code.
+- Early-folding zeros (x^x, x-x, x&0, x*0, `p ? 0 : p`, volatile/struct stores, barriers) do nothing.
+- Test something other than the branch's own value: `& -(hr >= 0)` on the call-result local turned `test eax,eax` into `cmp eax,ebx`.
+- 00b91fa4: it only stayed late-folded when the compare operand and the store used the SAME expression plus a `_ReadWriteBarrier()` after the store; the `this` form emitted code there.
+- Does not help when SP1 builds a constant 1 from a register known zero after a switch `sub R,K; jne` fall-through (00b9011f: the exe uses `xor R,R; inc R` at all 4 such sites, which looks like the RTM constant-materialisation family).
+
+### x87 dead-value pop order and /O1 stack slots (00b8b365)
+- When several dead x87 values are popped at a block exit, the order is a ranking of the enregistered FP values, not something statement order controls. One more use of the hoisted zero, one fewer register use of another constant, or one more load of an FP frame variable in the right block each flip it; the weight of a use depends on its block.
+- No-code flip: `float x; if (flags & 1) x = 0.0f; else x = 0.0f;` in place of `float x = 0.0f;`. It survives because x is reassigned in a loop. On loop-free code (sister 00b8d332) every such diamond adds code.
+- That flip reshuffled stack slots. A script that masks `[ebp+N]` offsets and prints the original-to-ours offset map showed a pure permutation, repaired by: small structs of locals in original order (`struct { float x; int dc; } s0;`); keeping a value that is stored in both if/else arms as a plain local (a struct-field store sinks below its arms); making a compiler induction temp (line*lineHeight) an explicit struct field; ordering an unnamed class temporary by building it in a struct field with placement new.
+- Declaration order of the locals had no effect on slots; the position of the diamond relative to the other zero inits did.
+
+### Havok x87 operand order
+- 00c07e90: for a LAST flip, a sink of single knobs beat random mixed sinks (200 mixed variants were all worse than base). 7 unused `const float&` refs inside a per-site setMul4 copy fixed one flip; one unused ref right after `float high = ...` fixed the one it moved to.
+- 00ae2040: a normalize `fld st0; fmul [m]` flip where fixing z broke y closed only with different forms on all four components at once (`x *= s; y = s * y; J_(&z)[0] *= s; w = s * w;`) plus its own lengthSquared copy with one unused ref at its top (3 of 300). Within a cross-product row every knob swaps which term is flipped and never fixes both; that is what is left.
+
+### Load and store scheduling
+- 00b10f50: "load scheduled after a struct copy's loads": move the copy in the source ABOVE the read-modify-write that precedes it (a byte `--`). The counter is then read before the copy loads although the copy's stores still come out later. About 900 orderings of the statements after the RMW never did it; include the RMW itself in the permutation.
+- 00b2c7a0: the order of hoisted loads in a loop preheader follows the inline-helper boundary. Moving the whole `&&` compare into `static __forceinline bool sameEv(const Ev& x, const Ev& y)` fixed it; with the arguments swapped it fell to 70%.
+- 00ba7873: a load stuck behind an `inc [mem]` just before a call that pushes a global: declare that global `static` instead of `extern`.
+- 00a11f60 (cl 13.10): `pow(10.0f, x)` (float overload through the inline powf wrapper) moved the fstp of the result below the later loads; a hand-written `(float)pow(10.0, (double)x)` never did. The order of the following stores also mattered (all permutations sunk together with each pow form).
+- 0099f210 (cl 13.10): a tail-merged `return 0` epilogue with the wrong jump target: replace `if (o) {...} else return 0;` by `void* m = alloc(); o = m ? m->Init(p) : 0;`.
+
+### Havok idioms
+- `sub [n],1; jne` loop counter = a source loop counting UP (`for (int i = 0; i < n; i++)`); a down-counting loop gives sub/test/jg.
+- hkArray expandOne with `lea ecx,[eax+1]` before `lea eax,[edx+8*eax]` is `int s = m_size; m_size = s + 1; return m_data[s];`.
+- `test eax,eax; js` on m_capacityAndFlags is `(cap & 0x80000000) == 0`; `>= 0` gives cmp/jl.
+- The getNewCollisionAgent J_ pair from 00a8e630 carried over unchanged to the hkShapeCollectionAgent ctor (00a8a070, 12.0 -> MATCH with a stock Havok rewrite).
+
+## PR 2354: 8 functions matched, 6 improved, 8 retry2 batches (300+ bytes)
+
+- **Rewrite small Havok helpers from the real Havok 5.1 bodies** (hkVector4Util::buildOrthonormal, loadEntireFileInplace, hkBvAgent::staticLinearCast, hkp3AxisSweep::getAabbFromNode, hkMeshShape::getAabb). Old files written from the disassembly were stuck at 3-11%; the verbatim bodies hit 90-100% within a few compiles.
+- **Self-assign sweep for x87 operand order**: a no-code `v.c = v.c;` after each statement fixed near-misses knobs could not move (00b04e30 98.9 to 100 after 104 fruitless knob variants; 00a99380 needed two). Run it before knobs on Havok x87 code. It did not help 00c08960 (1000+ variants): some commutative orders stay canonicalised.
+- **`mov reg,1` where we emit `lea reg,[reg+1]`** means VS2005 RTM: `// COMPILER: RTM` took 00a99380 from 18.3 to 97.9 in one step. RTM made no difference on 00433760 or 00476e90, so it is not a general fix.
+- **Wwise list code (1310)**: use the real AK helpers (AkAutoLock, IteratorEx from BeginEx, inline RemoveItem), drop /G7, and `break` out of the search loop instead of `return` so the exits merge (009a5260 40 to 100). A small inline free wrapper around a thiscall changed scheduling of a later call (00991aa0 +5).
+- **J_ joins on a single value** can reassign registers across the whole function: `unsigned n = J_(t->n)` (00b0d030 38.6 to 88.9); `J_(w)*J_(d)*h` stops cl sharing w*h with another product (00bd06d0 31 to 71); one J_ on one timer tick fixes just that timer.
+- **Fix the structure first, then let knobs fix the registers**, even if the score drops in between (007a1040: swapping two stores went 98.3 to 87.5, then one knobs round gave 100).
+- Havok 4.5 hkPackfileHeader has the contents class-name index/offset at +0x18/+0x1c, BEFORE the contents index/offset (differs from 5.1).
+- `movsx ecx,bp` on an int counter used only as an index = an inline getter with an hkInt16 index; `lea eax,[p+0x10]; add edx,eax` = a Havok relative pointer `val()`.
+- x87 int-to-float: a named `hkReal f = hkReal(x);` local gives fimul; writing straight into a member stores first.
+- Making an extern global `static` changed load scheduling (00669dd0). A volatile read inside an `if` picks a fresh register; a local plus `_ReadWriteBarrier` reuses the last one (00836a70).
+- 00c1b8c0's file on main scores 96.0 only because of an out-of-range `v2(9)` typo in setCross; the correct index gives 94.7. Worth a note for whoever retries it.
+- sink.py needs SR_VCVARS_RTM / SR_VCVARS_1310 exported in the same shell, or every `// COMPILER:` variant shows COMPILE FAILED.
+
+## PR 2353: retry2 1793,2125,2141,2148,2153,2180,2211,2283,2486,2531,2650: 7 matches, 3 improved
+
+All six Havok matches came from one routine, applied to files whose only differences were x87 fmul/fadd operand order or term order:
+
+1. Write the source in the stock Havok form, split at the real helper boundaries (setMul4, addMul4, setCross, normalize3, add3 ...), with a separate `__forceinline` copy of a helper for each call site that differs.
+2. Run one random search (150-300 variants) over no-code knobs: unused `const float& d = v.x;` references, self-assignments on local vector components (`t.y = t.y;`), pointer joins on leaves (`J_(&v)->x`, `*J_(&arg)`), and leaf forms inside the per-site copies.
+3. Judge each variant by WHICH difference sites it fixes (a diff-site probe), not by its score, then minimise the winning variant by hand.
+
+What each function added:
+
+- Source term order, operand order and parentheses have no effect on x87 rows (00a43a20, 00be2960: exhaustive rewrites all gave identical code). The compiler orders the operands itself; what changes the order is the identity of the leaves and the number of symbols in the function.
+- 00c08ac0: the last fadd flip needed two knobs together: a per-site copy of add() with the flipped component in reference-pin form (`{ float& q = z; q += a.z; }`) plus a pointer join on the call argument (`velA.addA(*J_(&linearA))`). The pin alone made it worse (97.6).
+- 00a43a20: the stuck flips in setAdd4/setMul4 were fixed by knobs placed EARLIER, inside the inlined setRotatedDir: one `ret.v[3] = ret.v[3];` before addMul4 and 7 unused refs after addMul4 and after setAdd4. All three were needed.
+- 00ae49e0: staged searches. Each stage fixed one or two flips and its best variant became the template for the next (120/300/240 variants). The `fld st0; fmul [m]` vs `fld [m]; fmul st,st1` choice in a normalize was fixed by a per-site copy with a different leaf form per component (`J_(&y)[0] *= r; z = z * r; w = Pad(w) * r;`). A lengthSquared load-order flip was fixed by giving that call site its own identical copy plus one unused ref at its top. `J_(&rIn)->c0` on a setCross argument fixed the cross operand order.
+- 00c0a2e0 (stuck through 17 earlier versions): unused refs fixed the first flip but always moved it somewhere else. The last setMul4 flip closed only when the stuck site AND its twin on the other body each got a per-site copy written with operator() leaves (`(*this)(i) = a(i) * b(i)`).
+- 00be2960: do not judge a form by its byte size. The natural rotation form compiled 2 bytes short (623 vs 625) yet was the only one that led to the match; the 625-byte form was a dead end. Leaf forms (`J_(&m[1].y)[0]`, `J_(&v)->x`, `v(1)`) flipped the y and z rows.
+- 00c08d30: reference locals vs direct member access change x87 operand order. A random search over which occurrences use the ref local (`vA`) and which use `a->linear` directly took it from 96.3 to 98.1; 5000+ knob variants on the all-refs base had never passed 5 flips. Change the source shape first, then tune knobs.
+- Unused refs only act when they name distinct, real leaf expressions; 7 refs to the same leaf do nothing. A count of 7 refs gave the same code as removing one Pad from an 8-Pad block, so these knobs behave like a function-wide symbol count.
+- 00bcaeb0: an "fstp one slot late" difference was not an ordering problem. Plain float copies let the compiler interleave the fstp with other stores; a one-float struct with an explicit memberwise `operator=` for the parameters and fields gives back-to-back fld/fstp (78.7 -> 87.3), and moving one constant store closed it. Copy the shape of matched sisters first (00bcaf90, 00bcad20).
+
+What did not carry over:
+
+- 00be3070: the loop-setup `mov ecx` vs count store order did not move with any of 127 `__restrict` subsets, a volatile/struct/ctor count, or statement moves. The count is a spilled local, not a store through a pointer, so aliasing knobs have nothing to act on.
+- 00be3b60: the last cross product term (`a.y*b.z`) flips only with a recomputed array reference, which changes the whole frame (74%).
+- 00bef4e0: one flip (c.angularB loaded before d.angularA) only fixes together with 2-4 new flips; the loop-head temp register changes only with pointer joins that break the x87 code.
+- 00b34dc0: the gap is the hkToIntFast pattern (`fstp [t]; fld [t]; fistp dword [i]` with no fldcw). /QIfist emits `fistp qword` for every cast form on both cl 14 and cl 13.10, so it is out of reach without inline asm; the same applies to its sisters with that pattern.
+
+## PR 2338: retry2: 2 matches, 4 big partials improved (batches 145/484/696/809/1045/1052-1055)
+
+- **SSE2 vs x87:** 0079b530 went from 37% to 69% just by adding `/arch:SSE2`. If the asm has `movss`/`cvttss2si`, try that flag first.
+- **Out-param beats return-by-value:** on 008e00d0, copying the shape of the sister function 00969100 and using `RotateTo(Vec3& out, ...)` fixed the slots for v and w and the frame length.
+- **Prefetch position:** in 004c1a00, a `_ReadWriteBarrier()` right before the last pointer computation makes the compiler issue `prefetcht0 [base+off]` before the add, as the original does. The same barrier at the top of the prologue (which fixed a sister function) scored lower here. On its own, `_mm_prefetch` is scheduled to the end of the prologue wherever it is written.
+- **knobs.py vol:** the vol knob fails to compile on structs with a user-written `operator=`.
+- **Thiscall + EH (00626b60):** check the original's `ret N` and its EH state count first, then lay out the locals that have destructors (hkLocalBuffer, hkArray) in that state order.
+- **Tail calls through a function pointer:** with one stack argument, the compiler loads it through edx (00555610).
+- **Not matchable:** MI adjustor thunks (`sub ecx,N; jmp`) are compiler-made. A bare `int3` can't be produced, because `__debugbreak` adds a `ret`. `fldcw [global]; ret` needs inline asm.
+
+## PR 2337: 4 functions improved, 8 retry2 batches (retry2_143-retry2_695)
+
+- `and esp,-0x40` while ebp is still a general register: that frame comes from code with NO explicit alignment. Any `__declspec(align(N))`, even on a union member, keeps ebp reserved. If the original pushes ebp twice, remove every align first (0066df20 18 to 30%; 0063ba60 and 0064b600 have the same symptom).
+- A volatile field read blocks CSE of nearby plain loads; move the volatile into temp-only types (Span returned by operator-) so the plain loads stay shared (0066df20).
+- `fild; jge; fadd [2^32]` before a double divide is `(float)u / 1000.0`.
+- Big switch functions: take the source case order from the decoded jump table (block order = source order). This fixed the frame size of 00aeb6e0 (decoder: matched/scratch/retry2_503_jt.py, not committed).
+- MOPP virtual machines are sisters: 00b368b0 gives the case shapes, property save/restore and hkOstream layout for the others.
+- `for (int i = n; --i >= 0; )` gives the original's memory down-counter (`sub [esp+N],1; jns`); `i = n-1; i >= 0` gives a register counter.
+- Array<T>::Resize copy loop `sub ecx,1; lea edx,[4*ecx]; add eax,edx` needs a user `T& operator=` on the element; reading the element as `const int& k = ...` then undoes the ebx/edi swap that operator= causes (009719f0).
+- Havok x87 timers: `_ReadWriteBarrier()` before the volatile rdtsc read keeps rdtsc after the name stores. In x87 min/max ternaries the operand written first is loaded first.
+- Local declaration order did not change VC8 frame layout in 720 permutations: don't spend compiles on it. Watch for locals crossing esp+0x7f (disp8 to disp32 shifts every later byte and can drop the score from 53% to 10%).
+- When byte and insn scores disagree, steer by insn score and keep files by byte score.
+
+## PR 2275: 2 functions matched, 5 improved (near2_104, far_013-far_174)
+
+- **Field read inside a call's argument list (007697e0, 71.4% to 98.7%):** copy the field to a named local first (`int bonus = pickupBonus; ReceiveMoney(id, bonus, ...)`). The compiler then keeps `&player->id` in ebp across the calls, as the original does. Removing an old `Actor* volatile` hack also helped.
+- **`cvtss2sd xmm,[mem]` reloads (005e57d0):** these come from a callee. Defining `Length()` in the same file as `__declspec(noinline)` with its real body produced them. Using Vec3 locals instead of a float array fixed the length.
+- **From scratch with sister types (00686de0):**
+  - Each local list struct needs a trailing `int` (4 bytes) to fill the frame.
+  - Sentinel links come from a `Node(next, prev)` init-list ctor.
+  - Declaring the non-polymorphic base first sets the inlined ctor's store order.
+- **Tail merging (008935f0):** writing math through `Transform* t` with full offsets stopped the compiler building `this = t+0x90` and merging two branch tails. A hidden-return Kind temp is really 16 bytes, and an `Actor&` ref breaks an address CSE.
+- **Havok:**
+  - In 00a95c30, the "prologue byte-load" residual was the store order inside the inlined `gsk.init`. A sink over the orders found `dimA, dimB, z0, maxDimA, maxDimB, z1`. Sister 00a962e0 probably takes the same fix.
+  - In 00b05fa0, the final x87 dot product matched once written through named local pointers.
+- **Tooling:** the "ours N calls" hint is wrong for functions with a jump table, because objdump stops at the `$LN` label. A `/FAs` listing, or `matched/scratch/far_013_view.py` (agent scratch), shows the whole body.
+
+All MATCH files were re-checked with `check.py`. No inline asm.

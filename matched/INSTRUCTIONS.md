@@ -3502,3 +3502,19 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - A switch case falls straight into the shared code, the others placed after it -> `if (!actor && cat != 5) continue;` first, then a plain select (008aa690).
 - `size()` computed again from scratch -> the two tests use different names for the same vector, `cv->size()` and `cands.size()`.
 - `mov eax,[obj+N]; xor ecx,ecx; test eax,eax; setne cl`, ours `cmp [obj+N],eax` -> by-value getter. `comiss; jae`, ours widened to `comisd` -> `t <= 0.0f`, not `0.0f >= t`.
+
+## SEARCH PR_LESSONS.md BEFORE YOU START (Dec 23; hundreds of lessons from pull requests, most of them by Bryman360)
+matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request, by address and instruction pattern. Before you start, and again when you are stuck:
+`grep -n -i -A3 "<address>\|<pattern, e.g. fst qword>" matched/PR_LESSONS.md`. What came up again and again there:
+- STOCK SOURCE FIRST (Havok): search ref/havok-5.1 for the member or helper name, write the body verbatim with the real types (hkArray, hkVector4, hkTransform, hkBool, operator new); dozens matched on the first or second compile. Otherwise port a matched sister or the next function in the exe.
+- /GS- IN THE FIRST FLAG SWEEP for Havok: it changes registers even when no cookie is emitted (00b25db0 3.1% -> MATCH). FLAGS and COMPILER lines of old files can be wrong, both ways.
+- WRONG ARGUMENT SPLIT: right size, but 2-3 registers rotated around a call -> read the `ret N` of the NEXT callee; the pushes may belong to it.
+- RANK BY MASKED INSTRUCTION DIFF (registers and [esp+N] masked), per block, not by byte score: right versions often score 20-30% until the length is exact.
+- ALIASING: whole-function register swap, reloads or a slot that is not shared -> `__declspec(noalias)` on the ONE callee that gets a local's address, or its real body in the file as noinline. Sweep singles over all callees, then subsets.
+- STACK PACKING: one volatile access to a local or global turns slot sharing off (or explains why nothing shares in the original). Slots sort by uses divided by size: check type sizes and align(16) first.
+- FILE-LOCAL HELPERS: arguments in eax, ecx or edi, or registers read before they are written -> `static __declspec(noinline)` with a caller in the same file.
+- Class with a vptr and an align(16) member: put the vptr in a base class, or every offset moves by up to 0x10.
+- `movss; cvtps2pd` means the local escapes, `cvtss2sd xmm,[mem]` means cl knows the calls in between do not touch it: look at the callee between init and use.
+- Constants: check.py can say MATCH with a wrong constant (1.1f against 1.1, 1e-4f, FLT_MAX, timer strings "lt" and "Et"). Always run constcheck.py.
+- RTM sign: `mov r,imm` for a small constant while another register is known to be 0, where SP1 gives `lea r,[x+n]`. `fst qword` alone is not a sign.
+- Write what you learn in your PR under a heading "## Compiler lessons": it is copied to PR_LESSONS.md.
