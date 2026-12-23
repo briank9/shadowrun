@@ -1,0 +1,1 @@
+004b17a0	18.3	99	1388	/O2 /Gy /EHsc /arch:SSE2	improved from 10.7%: state search as a helper on array, count and id, both inner paths set the source state themselves, so the first half is in the original block order; left: position of the shared tail and the constant 0 in edx, no variant kept it there; compiles are scripted variants

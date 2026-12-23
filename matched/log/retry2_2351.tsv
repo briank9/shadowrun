@@ -1,0 +1,1 @@
+004adbb0	100	69	938	default	improved from 72.5%: clamp compares the range members directly while the later test uses local copies, frame distance written as a conditional expression, final comparison through a bool local; compiles are scripted variants

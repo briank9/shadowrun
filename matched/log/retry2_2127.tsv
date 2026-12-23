@@ -1,0 +1,1 @@
+009f5dd0	87.1	91	1416	/O2 /Gy /arch:SSE	improved from 5.7%: the unrolling comes from the compiler, source is one simple loop; third argument is the state array, channel numbers come from a map at 0x60, sum built up in steps with the state moves between the terms; left: pointer setup before the loop and base and index order of the state stores; compiles are scripted variants

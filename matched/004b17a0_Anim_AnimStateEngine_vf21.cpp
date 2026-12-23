@@ -1,4 +1,5 @@
-// STATUS: 10.7% logic/calls/registers right; block layout differs (original puts the shared tail right after the t==0 path, have_t and tr!=0 paths after it) and original keeps 0 in edx for the early null compares/stores
+// STATUS: 18.3% logic, calls and registers right; left: the original puts the shared tail (cur, trans, Enter, Started) right after the first path and jumps back to it from the last one, and keeps 0 in edx for the early compares
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Tree { bool IsAncestorOf(int g); };                      // 0x488ca0
 extern int g_12779b8;
 struct Node {
@@ -70,12 +71,9 @@ struct AnimStateEngine {
     int f5c;             // +0x5c
     Node* cur;           // +0x60
     Node* trans;         // +0x64
+    static __forceinline Node* FindP(Node** st, int n, int id) { for (int i = 0; i < n; i++) if (st[i]->id == id) return st[i]; return 0; }
     Node* Find(int id) {
-        for (int i = 0; i < count; i++) {
-            Node* s = states[i];
-            if (s->id == id)
-                return s;
-        }
+        for (int i = 0; i < count; i++) { Node* s = states[i]; if (s->id == id) return s; }
         return 0;
     }
     __forceinline bool Begin(Node* t) {
@@ -91,13 +89,11 @@ struct AnimStateEngine {
 // FUNCTION: 004b17a0
 bool AnimStateEngine::vf21()
 {
-    Node* s = Find(index);
-    int a = f5c;
-    Node* tr = trans;
-    Node* c = cur;
+    
+    Node* s = FindP(states, count, index);
+    Node* c = cur; Node* tr = trans; int a = f5c;
     Node* t;
-    index = -1;
-    f5c = 0;
+    index = -1; f5c = 0;
     if (s == 0)
         return false;
     if (tr == 0) {
@@ -122,30 +118,20 @@ bool AnimStateEngine::vf21()
             if (c->tree->IsAncestorOf(g_12779b8))
                 t->f80 = c->f3c;
             t->ba4 = true;
+            t->SetFrom(c);
         } else {
-            if (s == c && a != 0 && t->i38 == 0)
-                return false;
-            if (c == 0) {
-                if (t->i38 == 0) {
-                    cur = s;
-                    s->Enter();
-                    return false;
-                }
-            } else {
-                if (c->Blocks(t) && !b18)
-                    return false;
-            }
+            if (s == c && a != 0 && t->i38 == 0) return false;
+            if (c == 0) { if (t->i38 == 0) { cur = s; s->Enter(); return false; } } else if (c->Blocks(t) && !b18) return false;
+            t->SetFrom(c);
         }
-        t->SetFrom(c);
+        ;
+        tail: cur = 0; trans = t; t->Enter(); Started(trans); return true;
     } else {
         if (a == 0 && tr->Target() == s)
             return false;
         t = FindTrans(tr, s, a);
         if (!tr->IsDone()) {
-            if (t == 0)
-                return false;
-            if (t->f14 < 1000)
-                return false;
+            if (t == 0) return false; if (t->f14 < 1000) return false;
         }
         if (a != 0 && t == 0)
             return false;
@@ -178,11 +164,7 @@ bool AnimStateEngine::vf21()
         }
         tr->Leave();
         t->SetFromTrans(tr);
+        goto tail;
     }
-    cur = 0;
-    trans = t;
-    t->Enter();
-    Started(trans);
-    return true;
 }
 }

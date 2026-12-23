@@ -1,91 +1,31 @@
-// STATUS: 5.7% (new from disassembly; COMPILER: 1310 /arch:SSE, 4x unrolled biquad filter loop + scalar tail)
+// STATUS: 87.1% same length, inner loops identical; left: this-pointer copy, order of the map pointer setup before the loop and base/index order of the state stores
 // FUNCTION: 009f5dd0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
-struct BiquadCoeffs {
-    float b0, b1, b2, a1, a2;
-};
-
-struct BiquadState {
-    float x1, x2, y1, y2;
-};
-
-struct AudioBuf {
-    float** channels;
-    int pad4;
-    int numFrames;
-};
-
+struct BiquadCoeffs { float b0, b1, b2, a1, a2; };
+struct BiquadState { float x1, x2, y1, y2; };
+struct AudioBuf { float** channels; int pad4; int numFrames; };
 struct BiquadFilter {
     int pad0;
     int pad4;
-    unsigned numCh;
+    unsigned numCh;       // 0x08
     char padc[0x54];
-    BiquadState state[4];
-
-    void Mesh_TransformVertexBlock(AudioBuf* buf, const BiquadCoeffs* c, int flags);
+    int map[8];           // 0x60
+    void Mesh_TransformVertexBlock(AudioBuf* buf, const BiquadCoeffs* c, BiquadState* state);
 };
 
-void BiquadFilter::Mesh_TransformVertexBlock(AudioBuf* buf, const BiquadCoeffs* c, int) {
-    float b0 = c->b0;
-    float b1 = c->b1;
-    float b2 = c->b2;
-    float a1 = c->a1;
-    float a2 = c->a2;
-
-    unsigned i = 0;
-    if (numCh > 0) {
-        do {
-            float* p = buf->channels[i];
-            float* end = p + buf->numFrames;
-            BiquadState* st = &state[i];
-            float x1 = st->x1;
-            float x2 = st->x2;
-            float y1 = st->y1;
-            float y2 = st->y2;
-
-            int q = (int)((char*)end - (char*)p + 3) / 4;
-            if (q >= 4) {
-                float* end4 = end - 3;
-                do {
-                    float x0 = p[0];
-                    float y0 = b0 * x0 + b1 * x1 + b2 * x2 + a1 * y1 + a2 * y2;
-                    p[0] = y0;
-
-                    float x0_1 = p[1];
-                    float y0_1 = b0 * x0_1 + b1 * x0 + b2 * x1 + a1 * y0 + a2 * y1;
-                    p[1] = y0_1;
-
-                    float x0_2 = p[2];
-                    float y0_2 = b0 * x0_2 + b1 * x0_1 + b2 * x0 + a1 * y0_1 + a2 * y0;
-                    p[2] = y0_2;
-
-                    float x0_3 = p[3];
-                    float y0_3 = b0 * x0_3 + b1 * x0_2 + b2 * x0_1 + a1 * y0_2 + a2 * y0_1;
-                    p[3] = y0_3;
-
-                    x2 = x0_2;
-                    x1 = x0_3;
-                    y2 = y0_2;
-                    y1 = y0_3;
-                    p += 4;
-                } while (p < end4);
-            }
-            while (p < end) {
-                float x0 = *p;
-                float y0 = b0 * x0 + b1 * x1 + b2 * x2 + a1 * y1 + a2 * y2;
-                *p = y0;
-                x2 = x1;
-                x1 = x0;
-                y2 = y1;
-                y1 = y0;
-                ++p;
-            }
-            st->x1 = x1;
-            st->x2 = x2;
-            st->y1 = y1;
-            st->y2 = y2;
-            ++i;
-        } while (i < numCh);
+void BiquadFilter::Mesh_TransformVertexBlock(AudioBuf* buf, const BiquadCoeffs* c, BiquadState* state)
+{
+    float b0 = c->b0; float b1 = c->b1; float b2 = c->b2; float a1 = c->a1; float a2 = c->a2;
+    
+    
+    int* m = map;
+    for (unsigned i = 0; i < numCh; ++i, ++m) {
+        float* p = buf->channels[*m]; float* end = p + buf->numFrames;
+        float x1 = state[i].x1; float x2 = state[i].x2; float y1 = state[i].y1; float y2 = state[i].y2;
+        int o = i * 16; while (p < end) {
+            float x = *p; float y = x2 * b2 + x * b0; x2 = x1; y += x1 * b1; x1 = x; y += y2 * a2; y2 = y1; y += y1 * a1; *p++ = y; y1 = y;
+        }
+        ((BiquadState*)((char*)state + o))->x1 = x1; ((BiquadState*)((char*)state + o))->x2 = x2; ((BiquadState*)((char*)state + o))->y1 = y1; ((BiquadState*)((char*)state + o))->y2 = y2;
     }
 }

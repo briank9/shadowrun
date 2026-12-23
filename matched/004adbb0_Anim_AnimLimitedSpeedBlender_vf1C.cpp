@@ -1,4 +1,4 @@
-// STATUS: 72.5% real size 770 (TSV 756); logic/layout identical, xmm1/xmm2 roles of lo/hi swapped in the clamp and one-step reg rotation in the best-candidate copy block
+// STATUS: MATCH
 struct Tree { bool IsAncestorOf(void* other); };      // 0x488ca0
 extern void* DAT_01277a24;
 extern const float g_negOne;
@@ -37,7 +37,6 @@ struct Params {
   char atFrame;    // 0x29
 };
 
-inline bool Less(double x, double y) { return x < y; }
 struct Range {
   float lo, hi;
   float Clamp(float v) const {
@@ -79,18 +78,10 @@ struct AnimLimitedSpeedBlender {
 bool AnimLimitedSpeedBlender::vf1C(Params* p) {
   int i = 0;
   vf19(g_negOne, 0);
-  int frames = (int)(p->time * 30.0);
-  Slot* sel = 0;
-  float zlo = range.lo;
-  float ahi = range.hi;
-  float v = *src;
-  if (ahi > zlo) {
-    if (zlo > v) v = zlo;
-    else if (v > ahi) v = ahi;
-  } else {
-    if (ahi > v) v = ahi;
-    else if (v > zlo) v = zlo;
-  }
+
+  int frames = (int)(p->time * 30.0); Slot* sel = 0;
+  float zlo, ahi; float v = *src; ahi = range.hi; zlo = range.lo;
+  if (range.hi > range.lo) { if (v < range.lo) v = range.lo; else if (v > range.hi) v = range.hi; } else { if (v < range.hi) v = range.hi; else if (v > range.lo) v = range.lo; }
   speed = v;
   int idx = p->index;
   if (idx >= 0 && idx < count) {
@@ -104,8 +95,7 @@ bool AnimLimitedSpeedBlender::vf1C(Params* p) {
       }
     }
   } else {
-    if (zlo > v) active = i;
-    else if (v > ahi) active = count - 1;
+    if (v < zlo) active = i; else if (v > ahi) active = count - 1;
   }
   if (active >= 0) {
     sel = items[active];
@@ -128,20 +118,10 @@ bool AnimLimitedSpeedBlender::vf1C(Params* p) {
     active = -1;
     for (int j = 0; j < count; j++) {
       Slot* s = items[j];
-      if (s->tree->IsAncestorOf(DAT_01277a24) && s->lo - speed < 0.01 && s->hi - speed >= -0.01) {
+      if (s->tree->IsAncestorOf(DAT_01277a24) && s->lo - speed < 0.01f && s->hi - speed >= -0.01f) {
         int add = 0;
         int dist;
-        if (!s->noFrame) {
-          dist = s->frame - p->frame;
-          if (dist == -1 || dist == frames) {
-            add = 1;
-            dist = 0;
-          } else if (s->frame < p->frame) {
-            dist += frames;
-          }
-        } else {
-          dist = 0;
-        }
+        if (s->noFrame) dist = 0; else { int d = s->frame - p->frame; if (d == -1 || d == frames) { add = 1; dist = 0; } else dist = s->frame < p->frame ? d + frames : d; }
         if (best < 0 || dist < best) {
           best = dist;
           p->atFrame = 0;
@@ -163,9 +143,7 @@ bool AnimLimitedSpeedBlender::vf1C(Params* p) {
     }
   }
   if (sel->tree->IsAncestorOf(DAT_01277a24) && !sel->noFrame) {
-    int dist = sel->frame - p->frame;
-    if (dist != -1 && dist != frames)
-      return sel->frame < p->frame;
+    int dist = sel->frame - p->frame; if (dist != -1 && dist != frames) { bool r = sel->frame < p->frame; return r; }
   }
   return false;
 }

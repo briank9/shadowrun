@@ -1,4 +1,5 @@
-// STATUS: 45.3% structure/float math match; cl hoists const 1 into edx (mode==1 cmp + two byte stores), last call pushes &m after the Focus branch, setge instead of jge to shared return
+// STATUS: MATCH
+// NOTE: the volatile read in the f64 ? f64 : f68 choice is a no-code knob (it keeps the second memory read).
 struct Timer { double GetPerfCounterSeconds(); };   // 0x671f90
 extern Timer* g_126dee8;
 extern double g_11b6428;
@@ -41,14 +42,14 @@ struct XInfo { int a, b, c; int x, y; int pad[3]; };
 int __stdcall Input_TranslateMouseMessage(int hObj, XMsg* m, XInfo* info, unsigned msg, unsigned w, long l);  // 0xb8599a
 int __stdcall Tree_WalkValidateAndReset(int hObj, XMsg* m);   // 0xb85aec
 
-__forceinline int Walk(XMsg* m, Scene* s) { return Tree_WalkValidateAndReset(s->hObj, m); }
 
 // FUNCTION: 00418f30
 bool Input_MapMouseToView(unsigned msg, unsigned w, long l)
 {
   g_11b6428 = g_126dee8->GetPerfCounterSeconds();
+  
   if (g_11b6415)
-    return true;
+    yes: return true;
   if (!g_gameUi->f68)
     return true;
   if (g_gameUi->f68 == (Scene*)g_activeId && msg == 0x202 && Netlib_CheckUserSlot(UserIdx(0))) {
@@ -85,11 +86,8 @@ bool Input_MapMouseToView(unsigned msg, unsigned w, long l)
   }
   info.x = (int)(((float)info.x - ox - ui->f50) / sx);
   info.y = (int)(((float)info.y - oy - ui->f54) / sy);
-  g_11b6408 = true;
-  ui->Focus()->dirty = true;
+  g_11b6408 = true; ui->Focus()->dirty = true;
   g_11b641c = info.x;
   g_11b6420 = info.y;
-  if (Tree_WalkValidateAndReset(g_gameUi->Focus()->hObj, &m) < 0)
-    return false;
-  return true;
+  if ((g_gameUi->f64 ? Tree_WalkValidateAndReset((*(Scene* volatile*)&g_gameUi->f64)->hObj, &m) : Tree_WalkValidateAndReset(g_gameUi->f68->hObj, &m)) < 0) return false; goto yes;
 }
