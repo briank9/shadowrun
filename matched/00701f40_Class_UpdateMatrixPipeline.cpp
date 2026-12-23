@@ -1,4 +1,6 @@
-// STATUS: 30.0% byte score (insn-aligned ~71%, esp offsets masked). Frame 0x1E8 vs 0x1F8, original spills this to [esp+0x40] and keeps obj/lock cs in ebx (ours keeps this in ebx); xmm scheduling of quaternion products differs
+// STATUS: 40.2% byte score, 474 differing instructions with stack slots ignored (was 900). `this` now spills and obj/lock share ebx like the original. Frame 0x1E8 vs 0x1F8; xmm choice in the quaternion products differs
+// DOES: [Lights] Picks the lighting for one object for this frame: light probe harmonics, the model's own rig lights turned towards the camera, and the strongest nearby lights
+// NOTE: no-code knobs: `obj ? Block(j) : 0` is a redundant null test (obj is already checked) that makes cl spill `this`; `__declspec(noalias)` on LightId::Weight stands for "does not keep the pointer" (its real body makes cl merge two calls)
 #include <math.h>
 #include <string.h>
 #pragma intrinsic(sqrt, fabs)
@@ -27,10 +29,13 @@ struct __declspec(align(16)) Vec4 {
     Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
     Vec4 operator*(const Vec4& o) const { return Vec4(x * o.x, y * o.y, z * o.z, w * o.w); }
     Vec4 operator+(const Vec4& o) const { return Vec4(x + o.x, y + o.y, z + o.z, w + o.w); }
+    Vec4& operator/=(float g) { float f = 1.0 / g; x *= f; y *= f; z *= f; w *= f; return *this; }
+    Vec4& operator*=(const Vec4& o) { x *= o.x; y *= o.y; z *= o.z; w *= o.w; return *this; }
     Vec4* CopyFrom(const Vec4* s);                                  // 0x51fc10
     static const Vec4& Zero();                                      // 0x6ebae0
     static const Vec4& Default();                                   // 0x6fcda0
 };
+inline void LerpC(Vec4& d, const Vec4& a, const Vec4& b, float t, double u) {  d.x = a.x * (float)u + b.x * t; d.y = a.y * (float)u + b.y * t; d.z = a.z * (float)u + b.z * t; }
 struct Mat3 { float m[3][3]; };
 struct Mat34 { float m[12]; };
 struct __declspec(align(16)) Quat {
@@ -151,8 +156,8 @@ NI Pose* TransformPose(Pose* out, const Pose* in, const Mat34* m) {            /
     out->scale = in->scale;
     return out;
 }
-void __stdcall GetItemRect(int, Vec4*);                                     // 0x7001f0
-void __stdcall QueryRect(int, int, int, int, int, Vec4*);                   // 0x7002a0
+//                                     // 0x7001f0
+//                   // 0x7002a0
 
 struct ClassInfo;
 extern ClassInfo* g_actorClass;                       // 0x19579e8
@@ -228,7 +233,7 @@ struct Elem {
 NI void Elem::SetVec4(const Vec4* v) { float* o = (float*)((char*)this + 0x180); o[0] = v->x; o[1] = v->y; o[2] = v->z; o[3] = v->w; }
 NI void Matrix3x4::BuildFrame(const Vec3& v, int i, int j, int k) { m[i][0] = v.x; m[j][1] = v.y; m[k][2] = v.z; }
 struct ElemId { int id; Elem* Lookup(); };            // 0x555b70
-struct LightId { unsigned v; float Weight(); };       // 0x6fb9f0
+struct LightId { unsigned v; __declspec(noalias) float Weight(); };       // 0x6fb9f0
 struct View {
     char list0[0x10];
     ElemId id10, id14;
@@ -298,12 +303,12 @@ struct Cs { int c[6]; };
 struct CsCount : Cs { long n; };
 struct Lock {
     Cs* cs;
-    Lock(Cs* c) { cs = c; EnterCriticalSection(cs); }
+    Lock(Cs* c) { cs = c; EnterCriticalSection(c); }
     ~Lock() { LeaveCriticalSection(cs); }
 };
 struct ReadLock {
     CsCount* cs;
-    ReadLock(CsCount* c) { cs = c; EnterCriticalSection(cs); InterlockedIncrement(&cs->n); }
+    ReadLock(CsCount* c) { cs = c; EnterCriticalSection(c); InterlockedIncrement(&cs->n); }
     ~ReadLock() { InterlockedDecrement(&cs->n); LeaveCriticalSection(cs); }
 };
 extern int g_cells;                                   // 0x110127c
@@ -322,6 +327,9 @@ struct Manager {
     Cs cs234;
     char pad24c[4];
     CsCount cs250;
+    Probe* At(int i) { return &probes[i]; }
+    void GetItemRect(int, Vec4*);                                     // 0x7001f0
+    void QueryRect(int, int, int, int, int, Vec4*);                   // 0x7002a0
     bool IsFree(int);                                 // 0x7a5fc0
     int Extract(int);                                 // 0x7a5fe0
     void* Block(int);                                 // 0x7a6730
@@ -338,26 +346,28 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
     s->view->de = s->view->dc || s->view->dd;
     s->view->df = !s->view->de && !s->view->dd;
     s->view->e0 = false;
-    Vec4 base;
-    if (s->view->dc || s->view->dd) {
-        if (s->view->dc)
-            GetItemRect(s->item, &base);
-        else
-            QueryRect(s->item, s->alt, s->key, s->p0, s->p1, &base);
+    if (s->view->dc) {
+        Vec4 base;
+        GetItemRect(s->item, &base);
+        k->AddVec(s, 0x11f, base);
+    } else if (s->view->dd) {
+        Vec4 base;
+        QueryRect(s->item, s->alt, s->key, s->p0, s->p1, &base);
         k->AddVec(s, 0x11f, base);
     }
     if (s->on && obj) {
         int index = obj->index;
         if (IsFree(index)) {
             Lock lock(&cs234);
-            void* blk = Block(Extract(index));
-            k->AddBlock(s, 0x23, blk, 7);
+            int j = Extract(index);
+            void* blk = obj ? Block(j) : 0;
+            k->AddBlock(s, 0x23, blk, 7); return false;
         } else {
             Target* target = obj;
             ReadLock lock(&cs250);
             if (HasParent(index)) {
                 index = probes[index].parent;
-                Target* t = probes[index].target.Get();
+                Target* t = At(index)->target.Get();
                 if (t)
                     target = t;
             }
@@ -371,21 +381,18 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
             memset(s->view->sh, 0, sizeof(s->view->sh));
             if (IsProbe(index)) {
                 Lookup* look = lookup.Get();
-                Probe* e = &probes[index];
+                Probe* e = At(index);
                 int cell = e->cell;
                 if (cell != -1 && k->f4) {
                     float* table = tbl;
-                    float o = 0.5 / (float)g_cells + 0.5;
-                    Matrix44 m1(0.5f, 0.0f, 0.0f, 0.0f, 0.0f, -0.5f, 0.0f, 0.0f,
-                                0.0f, 0.0f, 1.0f, 0.0f, o, o, 0.0f, 1.0f);
-                    float c = (float)cell;
-                    Matrix44 m2(0.125f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
-                                0.0f, 0.0f, 1.0f, 0.0f, c * 0.125, 0.0f, 0.0f, 1.0f);
+Matrix44 m1;m1.m[0][0] = 0.5f;m1.m[0][1] = 0.0f;m1.m[0][2] = 0.0f;m1.m[0][3] = 0.0f;m1.m[1][0] = 0.0f;m1.m[1][1] = -0.5f;m1.m[1][2] = 0.0f;m1.m[1][3] = 0.0f;m1.m[2][0] = 0.0f;m1.m[2][1] = 0.0f;m1.m[2][2] = 1.0f;m1.m[2][3] = 0.0f;m1.m[3][0] = 0.5 / (float)g_cells + 0.5;m1.m[3][1] = 0.5 / (float)g_cells + 0.5;m1.m[3][2] = 0.0f;m1.m[3][3] = 1.0f;
+Matrix44 m2;m2.m[0][0] = 0.125f;m2.m[0][1] = 0.0f;m2.m[0][2] = 0.0f;m2.m[0][3] = 0.0f;m2.m[1][0] = 0.0f;m2.m[1][1] = 1.0f;m2.m[1][2] = 0.0f;m2.m[1][3] = 0.0f;m2.m[2][0] = 0.0f;m2.m[2][1] = 0.0f;m2.m[2][2] = 1.0f;m2.m[2][3] = 0.0f;m2.m[3][0] = (float)cell * 0.125;m2.m[3][1] = 0.0f;m2.m[3][2] = 0.0f;m2.m[3][3] = 1.0f;
                     Matrix44 out;
                     D3DXMatrixMultiply(&out, &mats[cell], &m1);
                     D3DXMatrixMultiply(&out, &out, &m2);
+                    Vec4 base;
                     base.x = table[cell % 4 + cell / 4 * 4];
-                    base.y = (c + 0.5) * 0.125;
+                    base.y = ((float)cell + 0.5) * 0.125;
                     base.z = 0.0f;
                     base.w = (float)g_cells;
                     k->AddMatrix(s, 0x19d, out);
@@ -403,9 +410,9 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                     D3DXSHAdd(s->view->sh[0], 3, s->view->sh[0], e->sh[0]);
                     D3DXSHAdd(s->view->sh[1], 3, s->view->sh[1], e->sh[1]);
                     D3DXSHAdd(s->view->sh[2], 3, s->view->sh[2], e->sh[2]);
+                    Actor* a = target->actor;
                     Actor* actor = 0;
                     Model* model = 0;
-                    Actor* a = target->actor;
                     if (a && a->type->IsA(g_actorClass)) {
                         actor = a;
                         model = a->model.Get();
@@ -419,12 +426,8 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                         li.dir.y = -li.dir.y;
                         li.dir.z = -li.dir.z;
                         if (li.color.w > 1.0f) {
-                            float inv = 1.0 / li.color.w;
-                            li.color.x = li.color.x * inv;
-                            li.color.y = inv * li.color.y;
-                            li.color.z = inv * li.color.z;
-                            li.color.w = inv * li.color.w;
-                        }
+                            
+li.color /= li.color.w;                        }
                         Vec4 scale, offset;
                         if (model) {
                             scale = model->scale;
@@ -433,7 +436,7 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                             scale = Vec4(1.0f, 1.0f, 1.0f, 1.0f);
                             offset = Vec4(0.0f, 0.0f, 0.0f, 0.0f);
                         }
-                        Vec4 col = scale * li.color + offset;
+                        scale *= li.color; Vec4 col = offset + scale;
                         el->SetVec4(&col);
                         float zero = g_zero, one = g_one;
                         float* m = el->m90;
@@ -480,17 +483,9 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                         Quat fwd(0.0f, 0.0f, -1.0f, 0.0f);
                         Quat fromDir, toDir, cam, invCam, sun, invSun, sun2, invSun2;
                         Vec3 angles;
-                        {
-                            Vec3 a0(set->angles0.x, -set->angles0.y, 0.0f);
-                            Vec3 a1(set->angles1.x, -set->angles1.y, 0.0f);
-                            angles.LerpAngles(a0, a1, t);
-                        }
-                        double u = 1.0 - t;
-                        float uf = (float)u;
-                        base.x = set->color0.x * uf + set->color1.x * t;
-                        base.y = set->color0.y * uf + set->color1.y * t;
-                        base.z = set->color0.z * uf + set->color1.z * t;
-                        Vec3 angles2(set->angles2.x, -set->angles2.y, 0.0f);
+angles.LerpAngles(Vec3(set->angles0.x, -set->angles0.y, 0.0f), Vec3(set->angles1.x, -set->angles1.y, 0.0f), t);
+                        Vec4 base;
+double u = 1.0 - t; LerpC(base, set->color0, set->color1, t, u);                        Vec3 angles2(set->angles2.x, -set->angles2.y, 0.0f);
                         fromDir.FromVectors(dir, Vec3(s->rot.m[2][0], s->rot.m[2][1], s->rot.m[2][2]));
                         cam.FromMatrix(s->rot);
                         sun.FromEuler(angles);
@@ -513,11 +508,9 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                         invSun2.Positive();
                         Vec3 n1;
                         {
-                            Quat r = invSun.Rotate(fwd, sun);
-                            r = invCam.Rotate(r, cam);
-                            if (!far_) {
-                                r = toDir.Rotate(r, fromDir);
-                            }
+Quat r1; r1 = invSun * fwd * sun;
+Quat r = invCam * r1 * cam;
+if (!far_) { r = toDir * r * fromDir; }
                             float l = (float)sqrt(r.y * r.y + r.x * r.x + r.z * r.z);
                             float inv = 1.0 / l;
                             n1.x = inv * r.x;
@@ -547,11 +540,9 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                         }
                         s->view->PushBack(el2, 1.0f);
                         {
-                            Quat r = invSun2.Rotate(fwd, sun2);
-                            r = invCam.Rotate(r, cam);
-                            if (!far_) {
-                                r = toDir.Rotate(r, fromDir);
-                            }
+Quat r1; r1 = invSun2 * fwd * sun2;
+Quat r = invCam * r1 * cam;
+if (!far_) { r = toDir * r * fromDir; }
                             float l = (float)sqrt(r.y * r.y + r.x * r.x + r.z * r.z);
                             float inv = 1.0 / l;
                             s->view->f20 = inv * r.x;
@@ -561,9 +552,7 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                         s->view->f2c = set->f98;
                         s->view->v30.CopyFrom(&set->v70);
                         s->view->v40.CopyFrom(&set->v80);
-                        float w = (float)u;
-                        s->view->v30.w = set->f90 * w;
-                        s->view->v40.w = set->f94 * w;
+float w = (float)u;s->view->v30.w = set->f90 * w; s->view->v40.w = set->f94 * w;
                     }
                 }
                 if (e->Test(6)) {
@@ -574,14 +563,14 @@ bool Manager::Update(Scene* s, Target* obj, Consts* k)
                 for (int i = 0; i < count; i++) {
                     LightId id;
                     id.v = e->At(i);
-                    Target* l = probes[id.v & 0xffff].target.Get();
+                    Target* l = At(id.v & 0xffff)->target.Get();
                     if (l && l->type->IsA(g_lightClass)) {
                         unsigned fl = l->flags;
                         if (fl & 0x400) {
                             bool df = s->view->df;
                             if (!df && (fl & 0x20000))
                                 continue;
-                            if (df && (fl & 0x40000))
+                            if (s->view->df && (fl & 0x40000))
                                 continue;
                             {
                                 switch (l->kind) {
