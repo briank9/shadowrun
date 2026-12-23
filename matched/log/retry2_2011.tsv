@@ -1,0 +1,2 @@
+00ac4820	100.0	100	5	/O2 /Gy	improved from 5.6%: MATCH; copied sister 00ac4c40 (stock hkStepInfo::set per branch), union of timer stamp + time temp, currentTime read into a named local first
+0052a040	100.0	190	26	default	improved from 48.4%: MATCH; vf32 body written directly in the function (no by-value inline helper) + dead if(0) ExtUse(&a) keeps the copy on the stack; static is 0.0f from g_zero

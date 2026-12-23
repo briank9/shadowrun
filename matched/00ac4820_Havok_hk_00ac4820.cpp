@@ -1,106 +1,117 @@
-// STATUS: 6.6% - timer read placed after a barrier as in the matched monitor-stream siblings
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-
-extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// hkpSimulation::reCollideAfterStepFailure-style step (Havok 4.5): refilter, collide, out-of-memory check, post-collide callbacks.
+#include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsMonitorStream;  // 0x195b8f8
+void ExtUse(unsigned*); // never called: only marks the timer stamp as address-taken
 
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern "C" unsigned long g_tls_0195b8f8;
-extern "C" const char g_str_TtPostCollideCB[];
-extern "C" const char g_str_end[];
-
-struct Timer_ac4820 {
-    char pad0[4];
-    int* cur;
-    int* pad8;
-    int* end;
-};
-
-__forceinline void TimerPush_ac4820(const char* name) {
-    Timer_ac4820* t = (Timer_ac4820*)TlsGetValue(g_tls_0195b8f8);
-    int* p = t->cur;
-    if (p < t->end) {
-        p[0] = (int)name;
-        _ReadWriteBarrier();
-        unsigned int ts = (unsigned int)__rdtsc();
-        p[1] = ts;
-        t->cur = p + 3;
-    }
-}
-
-struct State_ac4820 {
+struct TimerCommand { const char* name; unsigned time; int pad; };
+struct hkMonitorStream {
     int pad0;
-    int mode;
+    char* cur;
+    int pad8;
+    char* end;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-extern "C" State_ac4820* g_state_0195b8e4;
+#define TIMER_MARK(label, ticks) do {                                     \
+    hkMonitorStream& stream = hkMonitorStream::getInstance();             \
+    TimerCommand* cmd = (TimerCommand*)stream.cur;                        \
+    if (cmd < (TimerCommand*)stream.end) {                                \
+        cmd->name = (label);                                              \
+        _ReadWriteBarrier();                                              \
+        (ticks) = (unsigned)__rdtsc();                                    \
+        _ReadWriteBarrier();                                              \
+        cmd->time = (ticks);                                              \
+        stream.cur = (char*)(cmd + 1);                                    \
+    }                                                                     \
+} while (0)
 
-struct World_ac4820 {
-    char pad0[0x158];
-    int m_158;
-    void __thiscall UpdateFilter(int a, int b); // 0xaa98b0
-};
+struct hkMemory { int pad; int m_memoryState; };
+extern hkMemory* g_hkMemory;               // 0x195b8e4
 
-extern "C" void __cdecl hk_00accbf0(World_ac4820* w, const float* v);
-
-struct Step_ac4820 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void vf30(const float* step); // +0x30
-
-    int pad4;
-    World_ac4820* m_world; // +0x08
-    int m_0c;              // +0x0c
-    float m_10;            // +0x10
-    float m_14;            // +0x14
-    float m_18;            // +0x18
-    int pad1c;
-    int pad20;
-    int m_24;              // +0x24
-
-    int hk_00ac4820();
+typedef float hkTime;
+struct __declspec(align(16)) hkStepInfo {
+    hkStepInfo() {}
+    hkStepInfo(hkTime startTime, hkTime endTime) { set(startTime, endTime); }
+    void set(hkTime startTime, hkTime endTime) {
+        m_startTime = startTime;
+        m_endTime = endTime;
+        m_deltaTime = endTime - startTime;
+        m_invDeltaTime = m_deltaTime == 0.0f ? 0.0f : 1.0f / m_deltaTime;
+    }
+    hkTime m_startTime;
+    hkTime m_endTime;
+    float m_deltaTime;
+    float m_invDeltaTime;
 };
 
-// FUNCTION: 00ac4820 ?hk_00ac4820@Step_ac4820@@QAEHXZ
-int Step_ac4820::hk_00ac4820() {
-    m_world->UpdateFilter(0, 1);
-    float t0, t1;
-    if (m_24 == 3) {
-        t0 = m_10;
-        t1 = m_14;
+struct hkpWorld {
+    void reintegrateAndRecollide(int a, int b);   // 0xaa98b0
+    char pad[0x158];
+    int m_postCollideListenersSize;        // 0x158
+};
+struct hkpWorldCallbackUtil {
+    static void firePostCollideCallback(hkpWorld* world, const hkStepInfo& info);   // 0xaccbf0
+};
+
+struct hkpSimulation {
+    virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual int stepDeltaTime();
+    virtual void vf05();
+    virtual void vf06();
+    virtual void vf07();
+    virtual void vf08();
+    virtual void vf09();
+    virtual void vf0A();
+    virtual void vf0B();
+    virtual void collide(const hkStepInfo& info); // +0x30
+
+    int m_pad04;
+    hkpWorld* m_world;          // +0x08
+    int m_stepDone;             // +0x0c
+    hkTime m_f10;              // +0x10
+    hkTime m_currentTime;       // +0x14
+    float m_physicsDeltaTime;   // +0x18
+    int m_pad1c;
+    int m_pad20;
+    int m_previousStepResult;   // +0x24
+
+    int reCollideAfterStepFailure();   // 0xac4820
+};
+
+// FUNCTION: 00ac4820
+int hkpSimulation::reCollideAfterStepFailure()
+{
+    m_world->reintegrateAndRecollide(0, 1);
+    union { unsigned lo; hkTime a; } u; if (0) ExtUse(&u.lo);
+    hkStepInfo info;
+    if (m_previousStepResult == 3) {
+        u.a = m_f10;
+        info.set(u.a, m_currentTime);
     } else {
-        t0 = m_14;
-        t1 = m_18 + m_14;
+        hkTime s = m_currentTime;
+        u.a = m_physicsDeltaTime + m_currentTime;
+        info.set(s, u.a);
     }
-    float step[4];
-    step[0] = t0;
-    step[1] = t1;
-    step[2] = t1 - t0;
-    step[3] = (step[2] == 0.0f) ? 0.0f : (1.0f / step[2]);
-    vf30(step);
-    if (g_state_0195b8e4->mode == 1) {
-        TimerPush_ac4820(g_str_end);
-        return m_24;
+    collide(info);
+    if (g_hkMemory->m_memoryState == 1) {
+        TIMER_MARK("Et", u.lo);
+        return m_previousStepResult;
     }
-    if (m_24 == 2) {
-        m_14 = m_18 + m_14;
-        if (m_world->m_158 != 0) {
-            TimerPush_ac4820(g_str_TtPostCollideCB);
-            hk_00accbf0(m_world, step);
-            TimerPush_ac4820(g_str_end);
+    if (m_previousStepResult == 2) {
+        m_currentTime = m_physicsDeltaTime + m_currentTime;
+        if (m_world->m_postCollideListenersSize) {
+            TIMER_MARK("TtPostCollideCB", u.lo);
+            hkpWorldCallbackUtil::firePostCollideCallback(m_world, info);
+            TIMER_MARK("Et", u.lo);
         }
-        m_0c = 1;
+        m_stepDone = 1;
     }
-    m_24 = 0;
+    m_previousStepResult = 0;
     return 0;
 }

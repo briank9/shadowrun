@@ -1,88 +1,104 @@
-// STATUS: 8.2% (new file from disassembly) hkBvTreeAgent::vf07
-// FUNCTION: 00a8b280
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+// hkpBvTreeAgent::updateShapeCollectionFilter: re-check the collision filter for every cached child agent.
+typedef unsigned int hkpShapeKey;
 struct hkBool {
-    bool m_bool;
+    char m_bool;
+    hkBool() {}
+    hkBool(bool b) { m_bool = (char)b; }
+    operator bool() const { return m_bool != 0; }
 };
-struct hkCollisionAgent {
-    virtual void v00(); virtual void v04(); virtual void v08();
-    virtual void v0c(); virtual void v10(); virtual void v14();
-    virtual void removePair(void* output); // +0x18
-    virtual void processCollision(const void* bodyA, const void* bodyB, const void* input, void* output); // +0x1c
+struct hkpShapeContainer;
+struct hkpShape {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual const hkpShapeContainer* getContainer() const;  // 0x10
+    int pad_4; int pad_8; int m_type;
 };
-extern "C" hkCollisionAgent* __cdecl hkNullAgent_instance();
-
-struct hkShapeContainer {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
-    virtual const void* getChildShape(unsigned int key, char* buf) const; // +0x14
+struct hkpShapeContainer {
+    enum { HK_SHAPE_BUFFER_SIZE = 512 };
+    typedef __declspec(align(16)) char ShapeBuffer[HK_SHAPE_BUFFER_SIZE];
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual const hkpShape* getChildShape(hkpShapeKey key, char* buffer) const;  // 0x14
 };
-struct hkShape {
-    virtual void v00(); virtual void v04(); virtual void v08();
-    virtual int getType() const; // +0x0c
-    virtual const hkShapeContainer* getContainer() const; // +0x10
-};
-struct hkCdBody {
-    const hkShape* m_shape;
-    unsigned int m_shapeKey;
+struct hkpCdBody {
+    const hkpShape* m_shape;
+    hkpShapeKey m_shapeKey;
     const void* m_motion;
-    const hkCdBody* m_parent;
+    const hkpCdBody* m_parent;
+    __forceinline hkpCdBody(const hkpCdBody* parent) { m_parent = parent; m_motion = parent->m_motion; }
+    const hkpShape* getShape() const { return m_shape; }
+    __forceinline void setShape(const hkpShape* shape, hkpShapeKey key) { m_shape = shape; m_shapeKey = key; }
 };
-struct hkFilter {
-    virtual hkBool isCollisionEnabled(const void* input, const hkCdBody& a, const hkCdBody& b, const hkShapeContainer& cont, unsigned int key);
+struct hkpCollisionInput;
+struct hkpConstraintOwner;
+struct hkpContactMgr;
+struct hkpShapeCollectionFilter {
+    virtual hkBool isCollisionEnabled(const hkpCollisionInput& input, const hkpCdBody& a, const hkpCdBody& b, const hkpShapeContainer& container, hkpShapeKey key) const;
 };
-struct hkDispatcher {
-    char pad[0x194];
-    unsigned char m_matrix[0x400];
-    unsigned char m_altMatrix[0x400];
-    hkCollisionAgent* (__cdecl *m_agentCtor[128])(const hkCdBody&, const hkCdBody&, const void*, void*); // +0x994
+struct hkpCollisionAgent {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+    virtual void cleanup(hkpConstraintOwner& owner);  // 0x18
+    virtual void updateShapeCollectionFilter(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpConstraintOwner& owner);  // 0x1c
+    int m_memSizeAndFlags;
+    hkpContactMgr* m_contactMgr;  // 0x8
 };
-struct hkProcessInput {
-    hkDispatcher* m_dispatcher;
-    char pad[0x4];
-    hkFilter* m_filter;
-    char pad2[0x4];
-    unsigned char m_useAlt; // +0x10
+struct hkpNullAgent { static hkpCollisionAgent* __cdecl getNullAgent(); };
+
+template<class T> __forceinline T J_(T x){ return x ? x : x; }
+typedef hkpCollisionAgent* (*CreateFunc)(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpContactMgr* mgr);
+struct AgentFuncs { CreateFunc m_createFunc; int pad[4]; };
+struct hkpCollisionDispatcher {
+    char pad_0[0x194];
+    unsigned char m_agent2Types[32][32];       // 0x194
+    unsigned char m_agent2TypesPred[32][32];   // 0x594
+    AgentFuncs m_agent2Func[64];               // 0x994
+    hkpCollisionAgent* getNewCollisionAgent(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpContactMgr* mgr) const;
 };
-struct AgentEntry {
-    unsigned int key;
-    int pad4;
-    hkCollisionAgent* agent;
+struct hkpCollisionInput {
+    hkpCollisionDispatcher* m_dispatcher;
+    int pad_4;
+    hkpShapeCollectionFilter* m_filter;
+    int pad_c;
+    char m_createPredictiveAgents;
 };
-struct hkBvTreeAgent {
-    char pad[0x8];
-    void* m_output;
-    AgentEntry* m_entries; // +0x0c
-    int m_numEntries;      // +0x10
-    void vf07(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkProcessInput& input, void* output);
+__forceinline hkpCollisionAgent* hkpCollisionDispatcher::getNewCollisionAgent(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpContactMgr* mgr) const {
+    int ta = a.m_shape->m_type; int tb = b.m_shape->m_type;
+    const unsigned char (*t)[32] = J_(input.m_createPredictiveAgents) ? m_agent2TypesPred : m_agent2Types;
+    int idx = t[ta][tb];
+    return J_(m_agent2Func[idx].m_createFunc)(a, b, input, mgr);
+}
+struct KeyAgentPair {
+    hkpShapeKey m_key;
+    int pad_4;
+    hkpCollisionAgent* m_agent;
 };
-void hkBvTreeAgent::vf07(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkProcessInput& input, void* output) {
-    const hkShapeContainer* cont = bodyB.m_shape->getContainer();
-    for (int i = 0; i < m_numEntries; ++i) {
-        char buf[512];
-        AgentEntry& entry = m_entries[i];
-        const hkShape* child = (const hkShape*)cont->getChildShape(entry.key, buf);
-        hkCdBody childBody;
-        childBody.m_shape = child;
-        childBody.m_shapeKey = entry.key;
-        childBody.m_motion = bodyB.m_motion;
-        childBody.m_parent = &bodyB;
-        if (input.m_filter->isCollisionEnabled(&input, bodyA, bodyB, *cont, entry.key).m_bool) {
-            hkCollisionAgent* nullAg = hkNullAgent_instance();
-            if (entry.agent == nullAg) {
-                hkDispatcher* disp = input.m_dispatcher;
-                unsigned char* mat = input.m_useAlt ? disp->m_altMatrix : disp->m_matrix;
-                int tA = bodyA.m_shape->getType();
-                int tB = child->getType();
-                unsigned char idx = mat[tA * 32 + tB];
-                entry.agent = disp->m_agentCtor[idx](bodyA, childBody, &input, m_output);
+struct hkpBvTreeAgent : hkpCollisionAgent {
+    KeyAgentPair* m_data;  // 0xc
+    int m_size;            // 0x10
+    KeyAgentPair& at(int i) { return m_data[i]; }
+    virtual void updateShapeCollectionFilter(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpConstraintOwner& owner);
+};
+
+// FUNCTION: 00a8b280
+void hkpBvTreeAgent::updateShapeCollectionFilter(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, hkpConstraintOwner& constraintOwner)
+{
+    const hkpShapeContainer* container = bodyB.getShape()->getContainer();
+    for (int i = 0; i < m_size; i++) {
+        hkpShapeContainer::ShapeBuffer buffer;
+        const hkpShape* child = container->getChildShape(at(i).m_key, buffer);
+        hkpCdBody newBodyB(&bodyB);
+        newBodyB.setShape(child, at(i).m_key);
+
+        if (input.m_filter->isCollisionEnabled(input, bodyA, bodyB, *container, at(i).m_key)) {
+            if (at(i).m_agent == hkpNullAgent::getNullAgent()) {
+                at(i).m_agent = input.m_dispatcher->getNewCollisionAgent(bodyA, newBodyB, input, m_contactMgr);
             } else {
-                entry.agent->processCollision(bodyA.m_shape, &childBody, &input, output);
+                at(i).m_agent->updateShapeCollectionFilter(bodyA, newBodyB, input, constraintOwner);
             }
         } else {
-            hkCollisionAgent* nullAg = hkNullAgent_instance();
-            if (entry.agent != nullAg) {
-                entry.agent->removePair(output);
-                entry.agent = hkNullAgent_instance();
+            if (at(i).m_agent != hkpNullAgent::getNullAgent()) {
+                at(i).m_agent->cleanup(constraintOwner);
+                at(i).m_agent = hkpNullAgent::getNullAgent();
             }
         }
     }

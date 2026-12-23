@@ -1,4 +1,6 @@
-// STATUS: 48.4% code identical except push esi/pop esi placement (original pushes late after 1st entry store, pops before flat je; ours in prologue/epilogue). Likely LTCG inlining of vf32 (by-value Vec3 param home).
+// STATUS: MATCH
+// Is the other entity within r of this one (flat: ignore height)? The dead ExtUse keeps `a` in stack
+// memory; a by-value inline parameter does that too but moves push esi into the prologue.
 struct Vec3 {
   float x, y, z;
   Vec3() {}
@@ -9,6 +11,8 @@ struct Obj {
   char pad_0[0xb4];
   Vec3 pos;                                      // +0xb4
 };
+void ExtUse(Vec3*);                              // never called
+extern const float g_zero;                       // 0xf1b18c = 0.0f
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -35,31 +39,24 @@ struct Entity {
   virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
   virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
   virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-  virtual int vf32(Vec3 p, float r, bool flat);
+  virtual void v32();
   virtual int vf33(Entity* other, float r, bool flat);
   char pad_4[0x5c];
   unsigned h;                                    // +0x60
 };
 
-inline const Vec3& Zero() { static Vec3 s(1.0f, 1.0f, 1.0f); return s; }
-
-__forceinline int Within(Entity* e, Vec3 p, float r, bool flat) {
-  Obj* o = Resolve(&g_HandleTable[e->h & 0xffff], e->h);
+// FUNCTION: 0052a040
+int Entity::vf33(Entity* other, float r, bool flat) {
+  static Vec3 s(g_zero, g_zero, g_zero);
+  Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
   Vec3 a(o->pos);
-  if (flat) {
-    a.y = 0.0f;
-    p.y = 0.0f;
-  }
-  Vec3 v(a.x - p.x, a.y - p.y, a.z - p.z);
+  if (0) ExtUse(&a);
+  Obj* o2 = Resolve(&g_HandleTable[other->h & 0xffff], other->h);
+  Vec3 p(o2->pos);
+  if (flat) { a.y = 0.0f; p.y = 0.0f; }
+  Vec3 v(p.x - a.x, p.y - a.y, p.z - a.z);
   float d = v.y * v.y + v.x * v.x + v.z * v.z;
   if (d <= r * r) return 1;
   return 0;
-}
-
-// FUNCTION: 0052a040
-int Entity::vf33(Entity* other, float r, bool flat) {
-  Zero();
-  Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  return Within(other, o->pos, r, flat);
 }
 }
