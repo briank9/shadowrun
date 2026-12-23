@@ -1,0 +1,1 @@
+006a7550	99.7	900	6	default	unchanged: 2nd Compose out.m[0][0] product order; named first product (const double, 6 forms x pad counts) fixes order but swaps xmm0/xmm1 for base00/base10 (98.3%); pads after 2nd Compose q0-15 and 240 random per-leaf accessor mixes for column 0 no gain (best 99.3%)

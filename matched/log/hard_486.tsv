@@ -1,0 +1,1 @@
+004c1a00	98.0	900	10	default	improved from 97.6%: operator* copies its operand first (Quat p; p = q;) and a dead 33-deep Pad(t) block after Vec4 weight(t) shifts the symbol count (56 diff rows from 83); tried static Normalized/copy-then-Normalize, MulB for 2nd group, 12 Normalize scale forms no gain; left: normalize mulsd dest roles, prefetch r scheduling, identity copy order
