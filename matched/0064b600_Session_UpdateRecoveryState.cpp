@@ -1,5 +1,7 @@
-// STATUS: 91.8% stack slots of the spilled locals (fast/slow/bad/count/total, clients, it/end) and two Stamp copy load orders differ
-template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
+// STATUS: 98.7% stack slots of the spilled locals (one 8-byte temporary sits in another slot) and one `mov eax,esi` differ; VOL_, J_ and the volatile iterator read are stand-ins
+// DOES: [Network] Adaptive bandwidth of the host: from the state of all client conduits it decides whether to grow quickly,
+// grow slowly, hold or back off, marks slow conduits as bad, and spreads the resulting rate over the clients.
+// NAME: DyconetConnection::UpdateRecoveryState (guess)
 template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // Real size 5021 bytes through the return at 0064c99c. The function table lists 4994.
@@ -43,15 +45,13 @@ struct State {
     State(const State& other) : value(other.value) {}
 };
 struct Stamp {
-    unsigned lo, hi;
+    union { unsigned __int64 value; struct { unsigned lo, hi; }; };
     bool IsDefault();
-    Stamp& operator=(const Stamp& t) { lo = t.lo; hi = t.hi; return *this; }
-    unsigned Elapsed(const Stamp& since) const {
-        Stamp diff;
-        diff.lo = lo - since.lo;
-        (volatile unsigned&)diff.hi = 0;
-        return diff.lo;
-    }
+    Stamp() {}
+    
+    
+    Stamp Since(const Stamp& t) const { Stamp d; d.value = (value - t.value) & 0xffffffff; return d; }
+    unsigned Elapsed(const Stamp& t) const { return Since(t).lo; }
 };
 struct Conduit {
     char pad0[0x44];
@@ -102,10 +102,12 @@ struct ClientList {
 };
 struct Manager { int pad0[2]; ClientList* clients; };
 namespace Netlib {
-struct DyconetConnection {
+struct DyconetInterface {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual bool CanRecover();
+};
+struct DyconetConnection : DyconetInterface {
     char pad4[0x6f8 - 4];
     const char* name;
     const char* Name() const { return name; }
@@ -137,7 +139,7 @@ struct DyconetConnection {
 // FUNCTION: 0064b600
 void DyconetConnection::Session_UpdateRecoveryState()
 {
-    __declspec(align(64)) bool adaptiveEnabled = (volatile bool&)adaptive;
+    bool adaptiveEnabled = (volatile bool&)adaptive;
     if (!adaptiveEnabled) {
         // The first live log uses guard bit 2. A compiled-out log reserves bit 1.
         static const bool trace = false;
@@ -149,9 +151,10 @@ void DyconetConnection::Session_UpdateRecoveryState()
             SetRecoveryState(5, 4);
         }
     }
+    Node* it;
     ClientList* clients = manager->clients;
     if (mode == 5) {
-        for (Node* it = clients->first; it != &clients->end; it = it->next) {
+        for (it = clients->first; it != &clients->end; it = it->next) {
             Client* client = it->client;
             if (client->local) continue;
             Conduit* channel = client->transport->channel;
@@ -165,7 +168,7 @@ void DyconetConnection::Session_UpdateRecoveryState()
         unsigned rate = target;
         if (clients->count > 1) rate /= clients->count - 1;
         if (rate > PacketSize() * 240) rate = PacketSize() * 240;
-        for (Node* it = clients->first; it != &clients->end; it = it->next) {
+        for (it = clients->first; it != &clients->end; it = it->next) {
             Client* client = it->client;
             if (client->local) continue;
             Conduit* channel = client->transport->channel;
@@ -182,7 +185,7 @@ void DyconetConnection::Session_UpdateRecoveryState()
         unsigned rate = unsigned(float(source) * 0.85);
         if (clients->count > 1) rate /= clients->count - 1;
         if (rate > PacketSize() * 240) rate = PacketSize() * 240;
-        for (Node* it = clients->first; it != &clients->end; it = it->next) {
+        for (it = clients->first; it != &clients->end; it = it->next) {
             Client* client = it->client;
             if (client->local) continue;
             Conduit* channel = client->transport->channel;
@@ -204,14 +207,14 @@ void DyconetConnection::Session_UpdateRecoveryState()
     float threshold = mode == 1 ? 0.8f : 0.95f;
     unsigned count = 0, slow = 0, fast = 0, bad = 0;
 
-    for (Node* it = clients->first; it != &clients->end; it = it->next) {
+    for (it = clients->first; it != &clients->end; it = it->next) {
         Client* client = it->client;
         if (client->local) continue;
         Conduit* channel = client->transport->channel;
         if (channel->state != 2) continue;
         if (channel->mode != 0) {
             if (channel->bad) {
-                PIN_(total) += channel->desired;
+                total += channel->desired;
                 ++bad;
             } else {
                 total += channel->throughput;
@@ -229,15 +232,17 @@ void DyconetConnection::Session_UpdateRecoveryState()
         healthy = false;
     }
     if (good != healthy) {
-        good = healthy;
-        goodSince = now;
+Stamp& t = goodSince;
+good = healthy;
+t = now;
     }
     if (congested != overloaded) {
-        congested = overloaded;
-        congestedSince = now;
+Stamp& t = congestedSince;
+congested = overloaded;
+t = now;
     }
     if (fast > count / 2 && (mode == 3 || mode == 2 || mode == 1 || mode == 0)) {
-        for (Node* it = clients->first; it != &clients->end; it = it->next) {
+        for (it = clients->first; it != &clients->end; it = it->next) {
             Client* client = ((Node* volatile&)it)->client;
             if (client->local) continue;
             Conduit* c = client->conduit;
@@ -293,9 +298,8 @@ void DyconetConnection::Session_UpdateRecoveryState()
                 if (current >= target) SetRecoveryState(2, 3);
             } else {
                 unsigned step = unsigned(float(target) * 0.2);
-                unsigned next = current + step;
-                goodSince = now;
-                if (next > limit) next = limit;
+Stamp& t = goodSince; unsigned next = current + step;
+t.lo = now.lo; next = next > limit ? limit : next; t.hi = now.hi;
                 if (next != current) {
                     LogObj* p = J_(g_rapid);
                     current = next;
@@ -338,9 +342,10 @@ void DyconetConnection::Session_UpdateRecoveryState()
             if (current >= target) {
                 SetRecoveryState(3, 1);
             } else if (current < limit) {
+Stamp& t = goodSince;
                 unsigned next = unsigned(float(current) * 1.05);
-                goodSince = now;
-                if (next > limit) next = limit;
+                
+t = now;                if (next > limit) next = limit;
                 if (next != current) {
                     LogObj* p = g_slow;
                     current = next;
@@ -357,7 +362,7 @@ void DyconetConnection::Session_UpdateRecoveryState()
         if (congested && (lastReduction.IsDefault() || now.Elapsed(lastReduction) >= 5000)) {
             unsigned next = unsigned(float(current) * 0.9);
             if (next < 64000) next = 64000;
-            lastReduction = now;
+            { Stamp& t = lastReduction; t = now; }
             if (next != current) {
                 LogObj* p = g_backoff;
                 current = next;
@@ -384,19 +389,11 @@ void DyconetConnection::Session_UpdateRecoveryState()
         if (local) {
             extra = 5500;
             ClientIndex* slot = authority->slots;
-            for (int i = 0; i < 32; ++i, ++slot) {
-                if (slot->value == (int)0x80000000u || !manager->clients->Contains(slot)) continue;
-                Client* client = manager->clients->Find(slot);
-                if (!client || client->local) continue;
-                int index = slot->value;
-                if (client->conduit->state == 2 && !selected[index]) {
-                    VOL_(selected[index]) = true;
-                    reserve += extra;
-                }
-            }
+for (int i = 0; i < 32; ++i, ++slot) { if (slot->value != (int)0x80000000u && manager->clients->Contains(slot)) {
+ Client* client = manager->clients->Find(slot);
+ if (client && !client->local) { int index = slot->value; if (client->conduit->state == 2 && !selected[index]) { VOL_(selected[index]) = true; reserve += extra; } } } }
         }
-        rate = reserve < current ? current - reserve : 0;
-        rate /= count;
+        rate = (reserve < current ? current - reserve : 0u) / count;
         step /= count;
     }
     rate = Min(rate, PacketSize() * 240);
@@ -406,7 +403,7 @@ void DyconetConnection::Session_UpdateRecoveryState()
         limited = 50000;
         rate += unsigned(double(float((rate - limited) * bad)) / float(regular));
     }
-    for (Node* it = clients->first; it != &clients->end; it = it->next) {
+    for (it = clients->first; it != &clients->end; it = it->next) {
         Client* client = it->client;
         if (client->local) continue;
         Conduit* c = client->transport->channel;

@@ -1,4 +1,7 @@
-// STATUS: 30.2% natural -0x40 frame (no explicit align, ebp free); zero constant not kept in ebp, temp slot offsets and some reg choices differ
+// STATUS: 91.9% ebx/edi swapped for the cached time and &reset, one missing mov at the last age test, constant 2000 of the timeout clamp not in eax; `remote ? remote : remote` is a stand-in
+// DOES: [Network] Per-tick update of one conduit: notices lost connections and timeouts, declares old packets lost, measures the
+// throughput, grows or cuts the bandwidth from the latency, and decides when the next packet is due.
+// NAME: Conduit::Update (guess)
 typedef unsigned int UInt;
 typedef unsigned __int64 U64;
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
@@ -26,37 +29,34 @@ void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);   // 0x6337a0
         GetCS()->Leave(); \
     }
 
-
-
-struct VSpan { UInt low; volatile UInt high; VSpan(UInt t) : low(t), high(0) {} };
-struct Span { UInt low; UInt high; Span(UInt t) : low(t), high(0) {} Span(U64 v) : low(UInt(v)), high(UInt(v >> 32)) {} };
-struct Time {
-    UInt low;
-    volatile UInt high;
-    Time() {}
-    Time(const Time& t) : low(t.low),high(*(const UInt*)&t.high) {}
-    Time& operator=(const Time& t) { low=t.low; high=*(const UInt*)&t.high; return *this; }
-    Time(UInt t) : low(t), high(0) {}
-    bool Empty() const { return !low && high == 0x80000000u; }
-    bool Default() const;
-    __forceinline Span operator-(const Time& rhs) const { return Span(low - rhs.low); }
-    __forceinline Time operator+(UInt ms) const { return Time(low + ms); }
-};
-struct Packet {
+// 32-bit sequence number stored in 64 bits, bit 63 = "not set"; same class as in 0066f4c0.
+struct TimeStamp {
     U64 value;
-    __forceinline UInt operator-(const Packet& o) const { VSpan diff(UInt(value)-UInt(o.value)); return diff.low; }
+    TimeStamp() {}
+    TimeStamp(U64 v) : value(v) {}
+    TimeStamp& operator=(const TimeStamp& t) { value = t.value; return *this; }
+    UInt Low() const { return (UInt)value; }
+    bool Valid() const { return value != 0x8000000000000000ui64; }
+    __declspec(noalias) bool IsDefault() const;
+    TimeStamp operator+(UInt n) const { TimeStamp r; r.value = (value + n) & 0xffffffff; return r; }
+    TimeStamp Elapsed(const TimeStamp& then) const { return TimeStamp((value - then.value) & 0xffffffff); }
+    bool operator<(const TimeStamp& o) const { return value < o.value; }
+    bool operator<=(const TimeStamp& o) const { return Low() <= o.Low(); }
 };
-struct Reason { int code; Reason(int c) : code(c) {} };
-struct Mode { int state; Mode(int n) : state(n) {} };
-struct Rate {
+typedef TimeStamp PacketId;
+inline UInt AgeAt(UInt a, const TimeStamp& b) { TimeStamp d((a - b.value) & 0xffffffff); return d.Low(); }
+struct Reason { int code; Reason(int c) : code(c) {} Reason(const Reason& r) : code(r.code) {} };
+struct BackoffMode { int state; BackoffMode(int n) : state(n) {} BackoffMode(const BackoffMode& r) : state(r.state) {} };
+struct RateMeter {
     char pad[0x188];
     int elapsed;
     int reserved;
+    int Elapsed() const { return elapsed; }
     float Bits();
     float Frequency();
 };
-struct Fraction { double Get() const; };
-struct Fragments { bool Ready(); };
+struct LossFraction { double Get() const; };
+struct FragmentQueue { bool Ready(); };
 struct Source {
     virtual bool Pending();
     virtual void v1();
@@ -73,19 +73,27 @@ struct Session {
     bool local;
 };
 
-Time __cdecl w_timeGetTime();
+TimeStamp __cdecl w_timeGetTime();
 UInt __stdcall Address(UInt);
 int __stdcall ConnectStatus(UInt);
 UInt __cdecl MinimumPacketSize();
 extern bool g_checkTimeout;
-extern LogObj *g_lost,*g_fail,*g_inbound,*g_timeout,*g_peak,*g_heartbeat;
-extern LogObj *g_reset,*g_grow,*g_overflow,*g_srm;
+static LogObj * volatile g_lost, * volatile g_fail, * volatile g_inbound, * volatile g_timeout, * volatile g_peak, * volatile g_heartbeat;
+static LogObj * volatile g_reset, * volatile g_grow, * volatile g_overflow, * volatile g_srm;
+inline const UInt& Ref(const UInt& a) { return a; }
 __forceinline const UInt& Max(const UInt& a,const UInt& b) { return a>b ? a:b; }
 
-#pragma pack(push,4)
-struct Conduit {
+struct PacketRing {
+    PacketId head, tail;
+    UInt Size() const { return head.Elapsed(tail).Low(); }
+    PacketId End() const { return head; }
+    PacketId Begin() const { return tail; }
+};
+struct NamedChannel {
     virtual void BuildName();
     char name[0x4c];
+};
+struct Conduit : NamedChannel {
     Session* session;
     char pad54[0x158-0x54];
     UInt remote;
@@ -94,18 +102,18 @@ struct Conduit {
     char pad174[8];
     bool retry;
     char pad17d[3];
-    Time lastAttempt, connecting, connected;
+    TimeStamp lastAttempt, connecting, connected;
     char pad198[0x1b8-0x198];
     bool pending;
     char pad1b9[7];
-    Time lastSend;
+    TimeStamp lastSend;
     char pad1c8[0x1e0-0x1c8];
     int mode;
     int reserved;
-    Rate throughput;
+    RateMeter throughput;
     UInt measured;
     float frequency;
-    Rate demand;
+    RateMeter demand;
     UInt offered, peak, bandwidth;
     UInt pad51c;
     UInt interval;
@@ -114,26 +122,26 @@ struct Conduit {
     int pad530;
     float targetRate;
     UInt ceiling, step;
-    Time nextSend, changed, reset, heartbeat;
+    TimeStamp nextSend, changed, reset, heartbeat;
     float high, low;
     UInt delay;
     char pad56c[0x5f0-0x56c];
     UInt timeout;
     char pad5f4[0x608-0x5f4];
-    Packet head, tail;
+    PacketRing outgoing;
     UInt losses;
     char pad61c[0x6a0-0x61c];
-    Time sent[128];
+    TimeStamp sent[128];
     char padaa0[0x1738-0xaa0];
-    Packet acknowledged;
+    PacketId acknowledged;
     char pad1740[8];
-    Time received;
+    TimeStamp received;
     char pad1750[8];
     float latency, deviation, maximum;
     int pad1764;
-    Fragments fragment;
+    FragmentQueue fragment;
     char pad1769[0x17b0-0x1769];
-    Fraction fraction;
+    LossFraction fraction;
     char pad17b1[0x57c0-0x17b1];
     double loss;
     char pad57c8[0x97f0-0x57c8];
@@ -142,10 +150,10 @@ struct Conduit {
     const char* Name() { if (!name[0]) BuildName(); return name; }
     const char* Description();
     void Stop(Reason);
-    void Lose(const Time&,const Packet&,const Reason&);
-    bool Within(const Time&);
+    __declspec(noalias) void Lose(const TimeStamp&,const PacketId&,const Reason&);
+    bool Within(const TimeStamp&);
     void SetState(int);
-    void Backoff(Mode,Reason);
+    void Backoff(BackoffMode,Reason);
     void Recompute(UInt);
 
     __forceinline void Raise() {
@@ -154,7 +162,8 @@ struct Conduit {
         if (rate > bandwidth) Recompute(rate);
     }
     __forceinline void Reduce(float scale) {
-        if (bandwidth > MinimumPacketSize()*16) {
+        UInt least = MinimumPacketSize()*16;
+        if (bandwidth > least) {
             UInt rate = UInt(bandwidth * scale);
             rate = Max(rate,MinimumPacketSize()*16);
             Recompute(rate);
@@ -162,11 +171,10 @@ struct Conduit {
     }
     void Net_UpdateTimedStep();
 };
-#pragma pack(pop)
 
 // FUNCTION: 0066df20
 void Conduit::Net_UpdateTimedStep() {
-    Time now = w_timeGetTime();
+    TimeStamp now = w_timeGetTime();
     if (state == 2 && !session->local && ConnectStatus(Address(remote ? remote : remote)) == 3) {
         Stop(9);
         LogObj* p = g_lost;
@@ -175,7 +183,7 @@ void Conduit::Net_UpdateTimedStep() {
             Log_FormatMessage(p,"%s: conduit shutdown due to connection loss (XNET_CONNECT_LOST)",Name());
     }
     if (state == 1) {
-        if (!connecting.Empty() && (now-connecting).low > 10000) {
+        if (connecting.Valid() && now.Elapsed(connecting).Low() > 10000) {
             Stop(16);
             LogObj* p = g_fail;
             ENSURE_LOG(p,g_fail,1,"conduit:status");
@@ -185,31 +193,24 @@ void Conduit::Net_UpdateTimedStep() {
     } else if (state == 2 && !session->local) {
         timeout = UInt(latency)*6;
         if (timeout < 1000) timeout = 1000;
-        if (timeout > 2000) timeout = 2000;
-        U64 cutoff = now.low - timeout;
-        while (head-tail >= 1) {
-            Time& stamp = sent[Span(tail.value).low & 127];
-            if (*(U64*)&stamp >= cutoff) break;
-            Packet id = tail;
+        timeout = timeout > 2000 ? 2000 : timeout;
+        UInt limit = timeout; TimeStamp cutoff(now.Low() - limit);
+        while (outgoing.Size() >= 1) {
+            PacketId t = outgoing.Begin(); if (!(sent[t.Low() & 127] < cutoff)) break;
+            PacketId id = outgoing.Begin();
             Lose(now,id,Reason(0));
         }
-        {
-            Reason r(1);
-            while (losses >= 3) {
-                Packet id = tail;
-                Lose(now,id,Reason(1));
-            }
-        }
+        if (losses >= 3) { Reason r(1); do { PacketId id = outgoing.Begin(); Lose(now,id,r); } while (losses >= 3); }
         if (g_checkTimeout && !Within(now)) {
-            if (!received.Default()) {
-                if ((now-received).low > 10000) {
+            if (!received.IsDefault()) {
+                if (now.Elapsed(received).Low() > 10000) {
                     Stop(10);
                     LogObj* p = g_inbound;
                     ENSURE_LOG(p,g_inbound,1,"conduit:status");
                     int lv = p->cfg->level; if (p->level >= lv)
                         Log_FormatMessage(p,"%s: conduit shutdown due to lack of inbound traffic.",Description());
                 }
-            } else if ((now-connected).low > 10000) {
+            } else if (now.Elapsed(connected).Low() > 10000) {
                 Stop(11);
                 LogObj* p = g_timeout;
                 ENSURE_LOG(p,g_timeout,1,"conduit:status");
@@ -220,7 +221,7 @@ void Conduit::Net_UpdateTimedStep() {
     }
 
     if (state == 2) {
-        if (throughput.elapsed >= 500) {
+        if (throughput.Elapsed() >= 500) {
             measured = UInt(throughput.Bits());
             frequency = throughput.Frequency();
         }
@@ -233,7 +234,7 @@ void Conduit::Net_UpdateTimedStep() {
                 Log_FormatMessage(p,"%s: new maximum measured throughput = %fkbps",Name(),(float)peak/1000.0);
         }
 
-        if (mode && (heartbeat.Empty() || (now-heartbeat).low >= 4000)) {
+        if (mode && (!heartbeat.Valid() || now.Elapsed(heartbeat).Low() >= 4000)) {
             LogObj* p = g_heartbeat;
             ENSURE_LOG(p,g_heartbeat,1,"conduit:heartbeat");
             int lv = p->cfg->level; if (p->level >= lv) { double ls = loss; double fr = fraction.Get(); int sid = session->id;
@@ -244,10 +245,11 @@ void Conduit::Net_UpdateTimedStep() {
             heartbeat = now;
         }
 
+        const UInt ms = now.Low();
         if (mode == 1) {
-            UInt age = (now-changed).low;
+            UInt age = AgeAt(ms, changed);
             if (age >= 2000 && measured >= UInt(bandwidth*0.85f) &&
-                latency < low + (age-2000)/100) {
+                latency < low + Ref((age-2000)/100)) {
                 delay = 4000;
                 Backoff(2,0);
                 Raise();
@@ -257,18 +259,18 @@ void Conduit::Net_UpdateTimedStep() {
                 Backoff(1,1);
                 Reduce(0.9f);
             } else if (bandwidth < ceiling) {
-                UInt age = (now-changed).low;
+                UInt age = AgeAt(ms, changed);
                 if (age >= delay) {
                     float current = (float)bandwidth;
                     if (measured >= UInt(current*0.95f)) {
                         Backoff(3,2);
-                    } else if (current*0.95f <= offered && age > 4000 && measured < UInt(current*0.8f)) {
+                    } else if (!(current*0.95f > offered) && age > 4000 && measured < UInt(current*0.8f)) {
                         Backoff(1,3);
                         peak = measured;
                         LogObj* p = g_reset;
                         ENSURE_LOG(p,g_reset,0,"conduit:bandwidth");
                         int lv = p->cfg->level; if (p->level >= lv)
-                            Log_FormatMessage(p,"%s: reset maximum measured throughput = %fkbps",Description(),peak/1000.0);
+                            Log_FormatMessage(p,"%s: reset maximum measured throughput = %fkbps",Description(),(float)peak/1000.0);
                         Raise();
                     }
                 }
@@ -277,7 +279,7 @@ void Conduit::Net_UpdateTimedStep() {
             if (latency > high) {
                 Backoff(1,1);
                 Reduce(0.6f);
-            } else if (reset.Default() || (now-reset).low >= 2000) {
+            } else if (reset.IsDefault() || AgeAt(ms, reset) >= 2000) {
                 if (measured >= UInt(bandwidth*0.95f)) {
                     if (bandwidth < ceiling) {
                         UInt rate = step + bandwidth;
@@ -287,7 +289,7 @@ void Conduit::Net_UpdateTimedStep() {
                         UInt old = sizeBits;
                         Recompute(rate);
                         UInt bits = sizeBits-old;
-                        float kbps = bandwidth < 128000 ? 128.0f : float(bandwidth/1000.0);
+                        float kbps = bandwidth < 128000 ? 128.0 : (float)bandwidth/1000.0;
                         float ms = bits/kbps;
                         high += ms;
                         low += ms;
@@ -301,7 +303,7 @@ void Conduit::Net_UpdateTimedStep() {
                         delay = 0;
                         Backoff(2,2);
                     }
-                } else if (!reset.Default() && (now-reset).low >= 5000) {
+                } else if (!reset.IsDefault() && AgeAt(ms, reset) >= 5000) {
                     delay = 2000;
                     Backoff(2,3);
                     Reduce(0.9f);
@@ -312,39 +314,38 @@ void Conduit::Net_UpdateTimedStep() {
 
     if (state) {
         if (state == 1) {
-            if (!retry) retry = (now-lastAttempt).low >= 100;
+            if (!retry) retry = now.Elapsed(lastAttempt).Low() >= 100;
         } else {
             bool ready = fragment.Ready() || (primary && primary->Pending()) ||
                          (secondary && secondary->HasData());
             if (mode) {
                 if (!pending) {
-                    if (nextSend.Default()) {
+                    if (nextSend.IsDefault()) {
                         pending = true;
                         nextSend = now + interval;
-                    } else if (nextSend.low <= now.low) {
+                    } else if (nextSend <= now) {
                         pending = true;
-                        do {
-                            nextSend = nextSend + interval;
-                        } while (nextSend.low <= now.low);
+                        nextSend = nextSend + interval;
+                        while (nextSend <= now) nextSend = nextSend + interval;
                     }
                 }
             } else if (!pending) {
                 pending = ready;
-                if (!pending) pending = (now-lastSend).low > 333;
+                if (!pending) pending = now.Elapsed(lastSend).Low() > 333;
             }
         }
     }
-    if (pending && head-acknowledged >= 128) {
+    if (pending && outgoing.End().Elapsed(acknowledged).Low() >= 128) {
         LogObj* p = g_overflow;
         ENSURE_LOG(p,g_overflow,1,"conduit:status");
         int lv = p->cfg->level; if (p->level >= lv)
             Log_FormatMessage(p,"%s: packet window overflow, leading edge = %u, acknowledged trailing edge = %u, connecting",
-                              Name(),head.value,acknowledged.value);
+                              Name(),outgoing.End().value,acknowledged.value);
         if (session->owner->active && session->owner->active == session) {
             LogObj* srm = g_srm;
             ENSURE_LOG(srm,g_srm,1,"srm:conduit");
             if (srm->level >= srm->cfg->level)
-                Log_FormatMessage(srm,"of:%u,%u",UInt(head.value),UInt(acknowledged.value));
+                Log_FormatMessage(srm,"of:%u,%u",UInt(outgoing.End().value),UInt(acknowledged.value));
         }
         SetState(1);
     }

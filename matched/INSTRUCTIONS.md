@@ -3768,3 +3768,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Quaternion products -> `h.SetMul(a, b)` writing straight into a separate destination, two locals in turn, not an `operator*` returning a value. Frame 16 bytes short with dwords before a matrix -> align(16) on the matrix type (00701f40).
 - `points[0] = pos` copied in each branch -> write it at the start of each arm, the other corners before the test (0090f600, 25.9 -> 87.3%).
 - OPEN, matched/scratch/hard_big3/notes.md: 00701f40 115 instructions (xmm choice in the quaternion products), 0090f600 41.
+
+## LESSONS: CONNECTION TICKS AND BANDWIDTH (Dec 23; 0064b600 91.8 -> 98.7%, 0066df20 30.2 -> 91.9%, 006512c0 47.6 -> 48.2% but 188 -> 62 wrong rows)
+- 7 kept in ebx/edi for `cmp [state],reg` -> separate consecutive `if (state == 7 ...)` blocks, not nested: cl folds the repeated tests late but still counts them (006512c0).
+- Low half of a local struct in a register during a loop, stored only after it -> noalias on the later call that takes its address (006512c0). Whole stack layout wrong in a function with many logs -> `static LogObj* volatile` pointers (0066df20).
+- All members off by 8 after adding a 64-bit member -> put the virtuals in a base class. `mov [t],edx; mov [t],0` around an elapsed-time compare -> by-value `operator-` that copies `*this`, subtracts, then masks with 0xffffffff (006512c0).
+- `fld` of the member before the integer conversion in `a < b + int` -> pass the integer through a const reference (0066df20).
+- 0064b600: no explicit align, one shared loop iterator, nested ifs instead of `continue`, time copies through a reference bound before the byte store.
+- A loop helper that suddenly improves the score may only have stopped being inlined: test it with `__forceinline` first.
+- OPEN, matched/scratch/hard_big2/notes.md: 0064b600 one group of 8-byte temporaries at esp+0x4c instead of esp+0x34; 0066df20 ebx/edi swap for the cached time; 006512c0 zero kept in ebx from state 6 on (i6_faithful.cpp is the truer version).

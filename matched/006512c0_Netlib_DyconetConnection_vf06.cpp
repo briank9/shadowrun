@@ -1,4 +1,7 @@
-// STATUS: 47.6% Same length as the original; ebx zero-register/7-constant allocation after state 6, stack slots of the time temps and log-block register rotation still differ
+// STATUS: 48.2% only the constant zero is not kept in ebx from state 6 to the keep-alive (the code in that range is shifted), plus the order of a few loads; Tn(x) and the volatile slot read are stand-ins; the original tests the migration stage twice where this has `stage == 0`
+// DOES: [Network] Per-tick update of the game connection: drives the join and create states with their timeouts, sends join, keep-alive
+// and leave requests, drops stopped clients, starts host migration, and passes the oldest client time to the transaction manager.
+// NAME: DyconetConnection::Update (guess)
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
@@ -42,37 +45,26 @@ void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
     if (logger->level >= logger->cfg->level) Log_FormatMessage(logger, msg, name); \
 } while (0)
 
-extern LogObj *g_noType, *g_sessionError, *g_create, *g_noAddress, *g_join2, *g_wait;
-extern LogObj *g_addressTimeout, *g_connected, *g_createTimeout, *g_server, *g_join3;
-extern LogObj *g_sessionTimeout, *g_request, *g_joinTimeout, *g_received, *g_stopped;
-extern LogObj *g_lost, *g_noCandidate, *g_alone, *g_leaveTimeout, *g_leave;
+static LogObj * volatile g_noType, * volatile g_sessionError, * volatile g_create, * volatile g_noAddress, * volatile g_join2, * volatile g_wait;
+static LogObj * volatile g_addressTimeout, * volatile g_connected, * volatile g_createTimeout, * volatile g_server, * volatile g_join3;
+static LogObj * volatile g_sessionTimeout, * volatile g_request, * volatile g_joinTimeout, * volatile g_received, * volatile g_stopped;
+static LogObj * volatile g_lost, * volatile g_noCandidate, * volatile g_alone, * volatile g_leaveTimeout, * volatile g_leave;
 
+typedef unsigned __int64 U64;
 struct Tick {
-    unsigned lo, hi;
-    bool Invalid() const { return lo == 0 && hi == 0x80000000; }
+    U64 value;
+    Tick() {}
+    Tick(U64 v) : value(v) {}
+    Tick& operator=(const Tick& t) { value = t.value; return *this; }
+    bool Invalid() const { return value == 0x8000000000000000ui64; }
     bool IsDefault() const;
-    bool operator<(const Tick& t) const {
-        return hi < t.hi || (hi == t.hi && lo < t.lo);
-    }
-    __forceinline unsigned Since(const Tick& t) const {
-        unsigned elapsed = lo - t.lo;
-        volatile unsigned upper = 0;
-        return elapsed;
-    }
+    unsigned Low() const { return (unsigned)value; }
+    Tick operator-(const Tick& t) const { Tick r = *this; r.value -= t.value; r.value &= 0xffffffff; return r; }
+    bool operator<(const Tick& t) const { return value < t.value; }
+    unsigned Since(const Tick& t) const { Tick r; r.value = (value - t.value) & 0xffffffff; return r.Low(); }
 };
-Tick* __cdecl w_timeGetTime(Tick*);
-__forceinline Tick Now() { Tick t; w_timeGetTime(&t); return t; }
-__forceinline Tick NowP() { Tick t; return *w_timeGetTime(&t); }
-__forceinline bool Due(const Tick& now, Tick last, unsigned ms) { return last.Invalid() || now.Since(last) > ms; }
-__forceinline unsigned Elapsed(const Tick& start) {
-    Tick temp;
-    Tick* t = w_timeGetTime(&temp);
-    unsigned elapsed = t->lo - start.lo;
-    struct Duration { unsigned lo; volatile unsigned hi; } d;
-    d.hi = t->hi;
-    d.hi = 0;
-    return elapsed;
-}
+Tick __cdecl w_timeGetTime();
+__forceinline unsigned Elapsed(const Tick& start) { return (w_timeGetTime() - start).Low(); }
 struct Reason {
     int value;
     Reason(int v) : value(v) {}
@@ -139,6 +131,7 @@ struct PortAddress : Text {
         low = data.low;
         high = data.high;
     }
+    PortAddress(const Address& a) { int l = a.data.low, h = a.data.high, p = a.data.port; port = p; low = l; high = h; }
     PortAddress(int, int, int);
 };
 struct SharedEndpoint { char pad[0x44]; Endpoint endpoint; Key key; };
@@ -155,9 +148,11 @@ struct Session {
 struct Resolver { bool Lookup(State*, Endpoint*, Address*); };
 extern Resolver g_resolver;
 struct Conduit { char pad[0x174]; int stopped; void CheckInterval(); };
-struct Client {
+struct ClientInterface {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void Update(const Tick&);
+};
+struct Client : ClientInterface {
     char pad4[0x48-4];
     Identifier id;
     char pad98[0x1b0-0x98];
@@ -185,8 +180,10 @@ struct Manager {
     Roster* clients;
     char padc[0x20-0xc];
     Tick initial;
+    Roster* Clients() { return clients; }
+    void SetInitial(const Tick& t) { initial = t; }
     void Add(Transaction*);
-    void Expire(const Tick&);
+    __declspec(noalias) void Expire(const Tick&);
 };
 void* GetLocalId();
 void* GetSession();
@@ -208,13 +205,16 @@ struct Messenger { void Send(void*, const PortAddress*); };
 extern Messenger g_messenger;
 
 namespace Netlib {
-struct DyconetConnection {
+struct DyconetInterface {
     virtual void vf00();
     virtual void Disconnect(Reason);
     virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05();
     virtual void vf06(); virtual void vf07(); virtual void vf08(); virtual void vf09();
     virtual void vf0a(); virtual void vf0b(); virtual void vf0c(); virtual void vf0d();
     virtual void vf0e(); virtual void vf0f(); virtual void Connected();
+};
+struct DyconetConnection : DyconetInterface {
+    virtual void vf06();
     int pad4, flags, type, options, limit;
     char config[0x68-0x18];
     int state, reserved;
@@ -265,10 +265,10 @@ struct DyconetConnection {
     void Bandwidth();
     void UpdateMigration();
     void UpdateAuthority();
+    bool InState(int n) const { return state == n; }
     bool Stable() const { return stage == 0 || stage == 1; }
     __forceinline void SetState(int n) {
-        Tick t;
-        w_timeGetTime(&t);
+        Tick t = w_timeGetTime();
         started = t;
         state = n;
     }
@@ -277,39 +277,25 @@ struct DyconetConnection {
 // FUNCTION: 006512c0
 void DyconetConnection::vf06() {
     delta = 0;
-    Tick temp;
-    Tick current = *w_timeGetTime(&temp);
-    Tick old = now;
-    if (!old.Invalid()) {
-        struct Duration { unsigned lo; volatile unsigned hi; };
-        Duration d;
-        d.lo = current.lo - old.lo;
-        d.hi = 0;
-        delta = d.lo;
-    }
+    Tick current; current = w_timeGetTime();
+    if (!now.Invalid()) delta = current.Since(now);
     now = current;
 
     if (!g_gateway.Available(&type)) {
         STATUS(g_noType, 1, "%s: focing a disconnect of the dyconet, connection type is no longer available", Tn(name));
         Disconnect(11);
     }
-    if (state == 7 && session->error) {
+    if (InState(7) && session->error) {
         STATUS(g_sessionError, 1, "%s: focing a disconnect of the dyconet, game session is in an error state", Tn(name));
         Disconnect(3);
     }
     g_skills.Update();
-    if (state == 5) {
+    if (InState(5)) {
         Moniker m(g_gateway.GetMoniker());
         if (!m.waiting) {
             session->Create(&type, &options, flags, flag1, flag2, event);
-            Tick time;
-            w_timeGetTime(&time);
-            LogObj* logger = g_create;
-            started = time;
-            state = 6;
-            LOG_READY(logger, g_create, 1, "dyconet:status")
-            int threshold = logger->cfg->level;
-            if (logger->level >= threshold) Log_FormatMessage(logger, "%s: waiting for game session to be created", Tn(name));
+            SetState(6);
+            STATUS(g_create, 1, "%s: waiting for game session to be created", name);
             localState.Populate(m, &account->first, &account->last);
             server.CopyFrom(localState);
         }
@@ -318,7 +304,7 @@ void DyconetConnection::vf06() {
             Disconnect(6);
         }
     }
-    if (state == 1) {
+    if (InState(1)) {
         Moniker m(g_gateway.GetMoniker());
         Settings* settings = g_settings;
         if (!m.waiting && settings->slot < 4) {
@@ -332,27 +318,19 @@ void DyconetConnection::vf06() {
             Disconnect(6);
         }
     }
-    if (state == 6) {
+    if (InState(6)) {
         if (session->ready) {
             void* user = GetLocalId();
             void* info = GetSession();
             text[0] = 0;
-            const SharedEndpoint& source = session->address;
+            SharedEndpoint& source = session->address;
             endpoint = source.endpoint;
             secret = source.key;
-            Tick initial;
-            initial.lo = 1000;
-            initial.hi = 0;
-            manager->initial = initial;
+            manager->SetInitial(1000);
             Transaction* tx = CreateTransaction(&localId, user, info, &localState, &localIndex);
             manager->Add(tx);
-            Tick time = NowP();
-            LogObj* logger = g_connected;
-            started = time;
-            state = 7;
-            LOG_READY(logger, g_connected, 1, "dyconet:status")
-            int threshold = logger->cfg->level;
-            if (logger->level >= threshold) Log_FormatMessage(logger, "%s: connected", Tn(name));
+            SetState(7);
+            STATUS(g_connected, 1, "%s: connected", Tn(name));
             Connected();
         }
         if (Elapsed(started) > 10000) {
@@ -360,7 +338,7 @@ void DyconetConnection::vf06() {
             Disconnect(7);
         }
     }
-    if (state == 2) {
+    if (InState(2)) {
         if (session->ready) {
             Address serverAddress;
             if (g_resolver.Lookup(&server, &session->address.endpoint, &serverAddress)) {
@@ -375,9 +353,8 @@ void DyconetConnection::vf06() {
             Disconnect(8);
         }
     }
-    if (state == 3) {
-        Tick lj = lastJoin;
-        if (lj.Invalid() || now.Since(lj) > 100) {
+    if (InState(3)) {
+        if (lastJoin.Invalid() || now.Since(lastJoin) > 100) {
             SharedEndpoint& sa = session->address;
             g_resolver.Lookup(&server, &sa.endpoint, &address);
             void* user = GetLocalId();
@@ -392,61 +369,61 @@ void DyconetConnection::vf06() {
             Disconnect(9);
         }
     }
-    if (state == 4) {
-        Tick ini = manager->initial;
-        if (!ini.Invalid()) {
+    if (InState(4)) {
+        if (!manager->initial.Invalid()) {
             STATUS(g_received, 1, "%s: initial state received, %dms spent waiting for initial state", Tn(name), Elapsed(started));
             SetState(7);
             Connected();
-        } else if (authority->conduit->stopped) {
+        }
+        if (Tn(authority->conduit)->stopped) {
             STATUS(g_stopped, 2, "%s: conduit to authority stopped while waiting for initial state, disconnecting", Tn(name));
             Disconnect(9);
         }
     }
-    if (state == 7) {
-        if (!local && Stable() && Due(now, heartbeat, 2000)) {
+    if (InState(7)) {
+        if (!local && Stable() && (heartbeat.Invalid() || now.Since(heartbeat) > 2000)) {
             heartbeat = now;
             KeepAlive msg(endpoint);
-            PortAddress port(address.data);
+            PortAddress port(address);
             g_messenger.Send(&msg, &port);
         }
-        if (state == 7) {
-            if (local) {
-                if (Stable()) {
-                    Roster* r = manager->clients;
-                    for (Node* n = r->first; n != &((ClientList*)((char*)Tn(r) + 0xd0))->end; ) {
-                        Client* c = n->client;
-                        n = n->next;
-                        if (c->conduit->stopped) {
-                            if (c->local) Disconnect(13);
-                            else RemoveClient(c);
-                        }
+    }
+    if (InState(7)) {
+        if (local) {
+            if (Stable()) {
+                Roster* r = manager->Clients();
+                for (Node* n = r->first; n != &r->end; ) {
+                    Client* c = n->client;
+                    n = n->next;
+                    if (c->conduit->stopped) {
+                        if (c->local) Disconnect(13);
+                        else RemoveClient(c);
                     }
                 }
-            } else {
-                if (delta > 0) AdjustSkew(delta);
-                if (Stable() && !leaving) {
-                    Roster* r = manager->clients;
-                    for (Node* n = r->first; n != &r->end; ) {
-                        Client* c = n->client;
-                        n = n->next;
-                        Conduit* channel = c->conduit;
-                        if (!c->local && !c->inactive && channel->stopped)
-                            channel->CheckInterval();
-                    }
+            }
+        } else {
+            if (delta > 0) AdjustSkew(delta);
+            if (Stable() && !leaving) {
+                Roster* r = manager->Clients();
+                for (Node* n = r->first; n != &Tn(r)->end; ) {
+                    Client* c = n->client;
+                    n = n->next;
+                    Conduit* channel = Tn(c)->conduit;
+                    if (!c->local && !c->inactive && channel->stopped)
+                        channel->CheckInterval();
                 }
-                if (authority->conduit->stopped) {
-                    STATUS(g_lost, 1, "%s: forcing a disconnect of the dyconet, connection to authority is stopped", Tn(name));
-                    Disconnect(2);
-                }
+            }
+            if (authority->conduit->stopped) {
+                STATUS(g_lost, 1, "%s: forcing a disconnect of the dyconet, connection to authority is stopped", name);
+                Disconnect(2);
             }
         }
     }
-    if (state == 7) {
+    if (InState(7)) {
         if (leaving) {
             if (local) {
-                if (manager->clients->count > 1) {
-                    if (Stable() && stage != 1) {
+                if (manager->Clients()->count > 1) {
+                    if (stage == 0) {
                         Client* choice = PickServer(true, true);
                         if (!choice) {
                             LEAVE(g_noCandidate, "%s: forcing a disconnect, no clients are valid for migration");
@@ -471,41 +448,36 @@ void DyconetConnection::vf06() {
                 }
             }
         }
-        if (state == 7) {
-            Tick rc = recovery;
-            if (rc.Invalid() || now.lo - rc.lo >= 1000) {
+        if (InState(7)) {
+            if (recovery.Invalid() || now.Since(recovery) >= 1000) {
                 recovery = now;
                 UpdateRecovery();
             }
             Estimate();
             Bandwidth();
-            if (state == 7) {
-                Roster* r = manager->clients;
-                for (Node* n = r->first; n != &r->end; ) {
-                    Client* c = n->client;
-                    n = n->next;
-                    c->Update(now);
-                }
+        }
+        if (InState(7)) {
+            ClientList* r = manager->Clients()->L();
+            for (Node* n = r->first; n != &r->end; ) {
+                Client* c = n->client;
+                n = n->next;
+                Tn(c)->Update(now);
             }
         }
     }
     if (!Stable() || stage == 1) UpdateMigration();
-    if (state == 7 && local && Stable()) {
+    if (InState(7) && local && Stable()) {
         UpdateAuthority();
-        Roster* r = manager->clients;
-        Tick oldest;
-        unsigned olo = 0;
-        oldest.hi = 0x80000000;
+        ClientList* r = manager->Clients()->L();
+        Tick oldest(0x8000000000000000ui64);
         for (Node* n = r->first; n != &r->end; ) {
             Client* c = n->client;
             n = n->next;
             if (c->HasStamp()) {
                 Tick t = c->stamp;
-                if (!(olo == 0 && oldest.hi == 0x80000000)) { if (t.hi > oldest.hi) continue; if (!(t.hi < oldest.hi) && t.lo >= olo) continue; }
-                olo = t.lo; oldest.hi = t.hi;
+                if (oldest.Invalid() || t < oldest) oldest = t;
             }
         }
-        oldest.lo = olo;
         manager->Expire(oldest);
     }
 }
