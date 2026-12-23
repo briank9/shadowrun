@@ -1,0 +1,1 @@
+00b7e6c3	MATCH	718	166	/O1 /Oy- /Gy	improved from 48.6%: property read again as tl->props[j] each time, Lerp out parameter first, constants are 0.1f and 16.666666f as double; J_ knob for two base/index orders

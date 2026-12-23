@@ -1,0 +1,1 @@
+00bd1440	MATCH	1132	95	/O2 /Gy /MD /EHsc /arch:SSE2	improved from 12.6%: volume texture build, twin of 00bd18b0; inline level-desc and level-copy helpers, one filter object with 3.0f, height read before width

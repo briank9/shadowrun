@@ -1,0 +1,1 @@
+00bd18b0	MATCH	1008	23	/O2 /Gy /MD /EHsc /arch:SSE2	improved from 14.4%: cube texture build; same helpers, named row length n = w * 4 reused for the allocation and the row pitch
