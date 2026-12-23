@@ -1,4 +1,5 @@
-// STATUS: 63.7% scratch registers rotated (eax/ecx/edx) from the log block onward; b in ebx vs edi
+// STATUS: 92.3% knobs (pin type/a, volatile c/vis params, J_ on Copy arg, fa and f6c reads); c-str/b-str in ebp/edi swapped, scratch rotation in printf args, alloc vcall and tail
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -15,7 +16,7 @@ struct LogSlot {
   LogSlot(int level, const char* name);
   bool Enabled() const {
     LogObj* o = obj;
-    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= *(volatile int*)&o->f6c;
+    return (o->f9 != 0 || J_(o->fa) != 0 || o->fb != 0) && level >= J_(*(volatile int*)&o->f6c);
   }
 };
 
@@ -68,7 +69,7 @@ extern const char* g_phaseNames[];
 extern const char* g_visNames[];
 
 // FUNCTION: 00692da0
-Msg* PhaseChange_CreateAndLog(int phase, Addr* b, Named* c, int* vis, bool e)
+Msg* PhaseChange_CreateAndLog(int phase, Addr* b, Named* volatile c, int* volatile vis, bool e)
 {
   {
     static LogSlot* s_p;
@@ -90,12 +91,12 @@ Msg* PhaseChange_CreateAndLog(int phase, Addr* b, Named* c, int* vis, bool e)
     }
   }
   D* d = new D;
-  d->type = 1;
+  { int& q = d->type; q = 1; }
   d->phase = phase;
   d->flag = false;
-  d->a = b->a;
+  { A10& q = d->a; q = b->a; }
   d->b = b->b;
-  d->sub.Copy(c);
+  d->sub.Copy(J_(c));
   d->idx = *vis;
   d->e = e;
   return d;

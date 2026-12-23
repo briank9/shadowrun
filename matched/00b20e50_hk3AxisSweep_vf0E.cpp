@@ -1,71 +1,90 @@
-// TARGET: 0x00b20e50
-// FUNCTION: 0x00b20e50
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// STATUS: 67.9% hkp3AxisSweep::shiftBroadPhase; code identical except hkToIntFast: original is Havok inline asm (fld; fistp dword, no fldcw), /QIfist gives fistp qword + 16-byte larger frame, so every esp offset shifts by 8
 // NAME: hk3AxisSweep::vf0E
+// FLAGS: /O2 /Gy /QIfist
+// hkp3AxisSweep::shiftBroadPhase (Havok 4.5)
+typedef float hkReal;
+typedef unsigned short hkUint16;
 
-struct Marker {
-    unsigned short val;
-    unsigned short idx;
+__forceinline int hkToIntFast(hkReal r) { volatile hkReal v = r; return (int)v; }
+
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
 };
 
-struct Axis {
-    Marker* markers;
-    int count;
-    int pad08;
-    int pad0c;
-};
+struct hkArrayBase { void* m_data; int m_size; int m_capacityAndFlags; };
+void __cdecl hkArrayUtil_reserveMore(void* array, int elemSize);   // 0xa4dc60
 
-struct Node16 {
-    int pad00[3];
-    unsigned int handle; // 0x0c
-};
-
-struct IntArray {
-    unsigned int* data;
-    int size;
-    int cap;
-};
-
-extern "C" void Buffer_GrowDoubleCopy(IntArray* arr, int elemSize);
-
-struct hk3AxisSweep {
-    unsigned char pad00[0x60];
-    float scale[3]; // 0x60
-    int pad6c;
-    Node16* nodes;  // 0x70
-    int pad74[2];
-    Axis axes[3];   // 0x7c (count at 0x80)
-
-    void vf0E(const float* inPos, float* outPos, IntArray* out);
-};
-
-void hk3AxisSweep::vf0E(const float* inPos, float* outPos, IntArray* out) {
-    float p[4] = { inPos[0], inPos[1], inPos[2], inPos[3] };
-    unsigned int q[3];
-    for (int i = 0; i < 3; ++i) {
-        q[i] = (unsigned int)((int)(scale[i] * p[i] + 0.5f)) & 0xfffffffe;
-        p[i] = (float)(int)q[i] / scale[i];
+template<class T> struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    __forceinline int getSize() const { return m_size; }
+    __forceinline T& operator[](int i) { return m_data[i]; }
+    __forceinline void pushBack(const T& e) {
+        if (m_size == (m_capacityAndFlags & 0x3fffffff)) {
+            hkArrayUtil_reserveMore(this, sizeof(T));
+        }
+        m_data[m_size++] = e;
     }
-    outPos[0] = p[0];
-    outPos[1] = p[1];
-    outPos[2] = p[2];
-    outPos[3] = p[3];
+};
 
-    for (int axis = 0; axis < 3; ++axis) {
-        unsigned int qv = q[axis];
-        int end = axes[axis].count - 1;
-        Marker* markers = axes[axis].markers;
-        for (int j = 1; j < end; ++j) {
-            unsigned int v = markers[j].val;
-            if (v - 2 < 0xfffa) {
-                int sum = (int)(qv + v);
-                if (sum < 0) {
-                    if (out->size == (out->cap & 0x3fffffff)) {
-                        Buffer_GrowDoubleCopy(out, 4);
-                    }
-                    out->data[out->size++] = nodes[markers[j].idx].handle;
-                }
+struct hkBroadPhaseHandle;
+
+struct hkpBpEndPoint {
+    hkUint16 m_value;
+    hkUint16 m_nodeIndex;
+};
+struct hkpBpAxis {
+    hkArray<hkpBpEndPoint> m_endPoints;
+};
+struct hkpBpNode {
+    int pad[3];
+    hkBroadPhaseHandle* m_handle;   // 0x0c
+};
+
+struct hkp3AxisSweep {
+    char pad00[0x60];
+    hkVector4 m_scale;                  // 0x60
+    hkpBpNode* m_nodes;                 // 0x70
+    int m_nodesSize;
+    int m_nodesCap;
+    hkpBpAxis m_axis[3];                // 0x7c
+
+    void shiftBroadPhase(const hkVector4& shiftDistance, hkVector4& effectiveShiftDistanceOut, hkArray<hkBroadPhaseHandle*>& objectsEnteringBroadphaseBorder);
+};
+
+// FUNCTION: 00b20e50
+void hkp3AxisSweep::shiftBroadPhase(const hkVector4& shiftDistance, hkVector4& effectiveShiftDistanceOut, hkArray<hkBroadPhaseHandle*>& objectsEnteringBroadphaseBorder) {
+    hkVector4 shift = shiftDistance;
+    int intShift[3];
+    for (int i = 0; i < 3; i++) {
+        int s = hkToIntFast(m_scale(i) * shift(i)) & ~1;
+        intShift[i] = s;
+        shift(i) = hkReal(s) / m_scale(i);
+    }
+    effectiveShiftDistanceOut = shift;
+
+    for (int axisIndex = 0; axisIndex < 3; axisIndex++) {
+        hkpBpAxis& axis = m_axis[axisIndex];
+        int shiftValue = intShift[axisIndex];
+        for (int i = 1; i < axis.m_endPoints.getSize() - 1; i++) {
+            hkpBpEndPoint& ep = axis.m_endPoints[i];
+            int value = ep.m_value;
+            if (unsigned(value - 2) > 0xfff9) {
+                continue;
             }
+            int newValue = shiftValue + value;
+            if (newValue < 0) {
+                newValue = value & 1;
+                objectsEnteringBroadphaseBorder.pushBack(m_nodes[ep.m_nodeIndex].m_handle);
+            } else if (newValue >= 0xfffc) {
+                newValue = 0xfffc | (value & 1);
+                objectsEnteringBroadphaseBorder.pushBack(m_nodes[ep.m_nodeIndex].m_handle);
+            }
+            ep.m_value = hkUint16(newValue);
         }
     }
 }

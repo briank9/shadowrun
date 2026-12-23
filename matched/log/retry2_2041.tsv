@@ -1,0 +1,3 @@
+00a45810	100.0	900	6	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	improved from 29.3%: MATCH; for loop (jbe entry) + stock hkVector4 setZero4 (chained)/set(0,0,0,1)/setAll(1) helpers moved the strength-reduced base to out+0x18
+00692da0	92.3	3000	38	default	improved from 63.7%: knobs pin d->type/d->a, volatile c/vis params, J_(c) at Copy, J_ on o->fa and o->f6c in Enabled; c-str/b-str ebp/edi swap and scratch rotation left
+00771390	53.3	2400	26	default	improved from 44.9%: threshold as temp in SweepPair (literal 2.0f/4.0f, exe constants verified), svc local, second compare Len2() < 4.0f (comiss); threshold copy movss vs orig fld/fstp left
