@@ -3807,3 +3807,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Encrypted balance decode with ebx/edx swapped -> `Mask()` and `Coded()` getters in `(~Coded() & Mask()) | (~Mask() & Coded())`, `scale.x` and `scale.y` assigned separately. `mov edx,[vertical]` before the `fld` in a sprite loop -> literal `-1.0f` instead of an extern constant.
 - Operand order of the decode or of float products flips -> total number of locals in the function, repeating at about 32; where they stand makes no difference (0092f040). Several stack slots for the same offset copy -> separate `ofs` variables in inner scopes; one slot -> one variable for the function.
 - OPEN, matched/scratch/hard_buymenu/notes.md: 0092f040 add order of origin.x at three sites, one balance decode; 009316c0 99.9%, ebx/edi swap in the column headers (`WS label(false); label.Assign(game->columnA.Text());` gives the right registers, but the exception state store comes too early).
+
+## LESSONS: RAGDOLL UPDATE AND FOLLOW CAMERA (Dec 23; 00624010 43.9 -> 99.6%, 00626b60 17.5 -> 40.0%, 008f7160 13.8 -> 15.0% but 1,639 -> 780 wrong rows)
+- Made-up slot structs (Frame1, LoA) give the right frame and block everything else: replace them by real locals, even if the frame is wrong for a while (all three).
+- Two vectors in high slots that ours puts low -> objects of 16 bytes or less are split into fields and get low slots; one larger struct stays whole (two velocities = one 32-byte struct, 00624010). Frame too large by one matrix -> put the temporary in its own scope.
+- Three unused ints after every 3x3 matrix slot -> the matrix is 48 bytes with a translation; a "separate" Vec3 right behind it is that translation (008f7160).
+- `movdqa` constant copy into a local vector -> `*(hkQuadReal*)&v = constant`. `mulsd` operands swapped everywhere -> accessor form and total symbol count modulo 32 (00624010, 00626b60).
+- setl/sub/and on a counter -> `count = MaxI(count, 0)`. Dot products out of order -> term order y, z, x with the vector component on the left (008f7160).
+- OPEN, matched/scratch/hard_ragdoll/notes.md: 00624010 all 1,066 instructions right, frame 0x208 instead of 0x1f8 (poseA 0x10 too high); 00626b60 quaternion product and normalize; 008f7160 frame 0x3c8 instead of 0x3f8, `below` block out of line.

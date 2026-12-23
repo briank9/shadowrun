@@ -1,4 +1,6 @@
-// STATUS: 17.5% (insn-aligned 58%) full translation: ragdoll driver update (hkaPose sync, hkQsTransform setMul + applyHardKeyFrame / powered-constraint driveToPose / rigid-body controller ControlData). Remaining: SSE2 double-promoted register allocation in the inverse-transform and 3x4 build blocks (ours ~39 B shorter there, fewer spills), state-1 loop ~60 B longer, frame 0x218 vs 0x238.
+// STATUS: 40.0% full translation with natural locals; about 260 of 1,320 instructions differ in registers or order (quaternion product, normalize), frame 0x228 instead of 0x238
+// DOES: [Animation] Per-frame ragdoll driver of a character: maps the animated bone matrices to the ragdoll pose in world space and drives the ragdoll bodies toward it (keyframed, powered or by a rigid body controller).
+// NAME: RagdollCtrl::Drive (made up)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -13,93 +15,105 @@ struct hkBool {
 };
 
 struct __declspec(align(16)) hkQuadReal { float x, y, z, w; };
-
-class __declspec(align(16)) hkVector4 {
-public:
-    float x, y, z, w;
-    __forceinline hkQuadReal& getQuad() { return *reinterpret_cast<hkQuadReal*>(this); }
-    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
-    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
-    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-    __forceinline void mul4(float s) { x *= s; y *= s; z *= s; w *= s; }
-    __forceinline void addMul4(float r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
-    __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
-    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
-    __forceinline void setBroadcast(const hkVector4& v, int i) { float r = (&v.x)[i]; x = r; y = r; z = r; w = r; }
-    __forceinline void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
-    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
-        const float nx = v1.y * v2.z - v1.z * v2.y;
-        const float ny = v1.z * v2.x - v1.x * v2.z;
-        const float nz = v1.x * v2.y - v1.y * v2.x;
-        set(nx, ny, nz, 0.0f);
-    }
-    __forceinline float dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
-    __forceinline float lengthInverse4() const {
-        float l2 = (x * x) + (y * y) + (z * z) + (w * w);
-        return l2 ? 1.0f / sqrtf(l2) : 0;
-    }
-    __forceinline void normalize4() { mul4(lengthInverse4()); }
-    __forceinline float lengthInverse4b() const {
-        float l2 = (x * x) + (y * y) + (z * z) + (w * w);
-        float r;
-        if (l2 != 0.0f) r = 1.0f / sqrtf(l2); else r = 0.0f;
-        return r;
-    }
-    __forceinline void normalize4b() { mul4(lengthInverse4b()); }
-    __forceinline void setRotatedDir(const class hkQuaternion& q, const hkVector4& d);
-};
-
 extern const hkQuadReal hkQuadRealMinusHalf;
-
-class hkQuaternion {
-public:
-    hkVector4 m_vec;
-    __forceinline const hkVector4& getImag() const { return m_vec; }
-    __forceinline float getReal() const { return m_vec.w; }
-    __forceinline void setMul(const hkQuaternion& q0, const hkQuaternion& q1) {
-        hkVector4 vec;
-        vec.setCross(q0.getImag(), q1.getImag());
-        vec.addMul4(q0.m_vec.w, q1.getImag());
-        vec.addMul4(q1.m_vec.w, q0.getImag());
-        float real = q0.getReal() * q1.getReal() - float(q0.m_vec.dot3(q1.m_vec));
-        m_vec = vec;
-        m_vec.w = real;
-    }
-    __forceinline void normalize() { m_vec.normalize4(); }
-    __forceinline void normalizeB() { m_vec.normalize4b(); }
-    hkBool isOk() const;
+#include <math.h>
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 {
+  union { hkReal v[4]; struct { hkReal x,y,z,w; }; };
+  hkVector4() {}
+  __forceinline hkVector4(const hkVector4& o) { v[0]=o.v[0]; v[1]=o.v[1]; v[2]=o.v[2]; v[3]=o.v[3]; }
+  __forceinline float lengthSquared3() const { return v[0]*v[0]+v[1]*v[1]+v[2]*v[2]; }
+  float read(int i) const { return v[i]; }
+  hkReal& operator()(int i) { return v[i]; }
+  const hkReal& operator()(int i) const { return v[i]; }
+  __forceinline void operator=(const hkVector4& a) {
+    v[0] = a(0); v[1] = a(1); v[2] = a(2); v[3] = a(3);
+  }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) {
+    v[0] = a.v[0] + b(0); v[1] = a.v[1] + b(1);
+    v[2] = a.v[2] + b(2); v[3] = a.v[3] + b(3);
+  }
+  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) {
+    v[0] = a(0) * b(0); v[1] = a(1) * b(1);
+    v[2] = a(2) * b(2); v[3] = a(3) * b(3);
+  }
+  __forceinline void addMul4(hkReal r, const hkVector4& a) { v[0] += r * a(0); v[1] += r * a(1); v[2] += r * a(2); v[3] += r * a(3); }
+  struct Scalar { float v; Scalar(float x) : v(x) {} operator float() const { return v; } };
+  __forceinline Scalar dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
+  __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+    const hkReal nx = v1(1) * v2.v[2] - v1(2) * v2.v[1];
+    const hkReal ny = v1(2) * v2.v[0] - v1(0) * v2.v[2];
+    const hkReal nz = v1(0) * v2.v[1] - v1(1) * v2.v[0];
+    v[0] = nx; v[1] = ny; v[2] = nz; v[3] = 0.0f;
+  }
+  __forceinline void setRotatedDir(const struct hkQuaternion& q, const hkVector4& d);
 };
+struct hkQuaternion {
+  hkVector4 m_vec;
+  hkQuaternion() {}
+  __forceinline hkQuaternion(const hkQuaternion& o) : m_vec(o.m_vec) {}
+  float value() const { return m_vec(3); }
+  const hkVector4& getImag() const { return m_vec; }
+  hkBool isOk() const;
+//NORMB
+  __forceinline void setMul(const hkQuaternion& a, const hkQuaternion& b) {
+    const hkVector4& a1 = a.m_vec; const hkVector4& b1 = b.m_vec;
+     
+    hkVector4 q;
+    const hkVector4& a3 = a1; const hkVector4& b3 = b1;
+    {
+    hkReal nx = b1(2) * a.m_vec(1) - b1(1) * a.m_vec(2);
+    hkReal ny = b1(0) * a.m_vec(2) - b1(2) * a.m_vec(0);
+    hkReal nz = b1(1) * a.m_vec(0) - b1(0) * a.m_vec(1);
+    q(0) = nx; q(1) = ny; q(2) = nz; q(3) = 0.0f;
+    }
+    {  q.v[0] += b.m_vec.v[0] * a.m_vec(3); q.v[1] += b1(1) * a.m_vec(3); q.v[2] += b3.v[2] * a.m_vec(3); q.v[3] += b3.v[3] * a.m_vec(3); }
+    { const hkReal& r = b.m_vec(3); for (int i = 0; i < 4; i++) q.v[i] += a3.v[i] * r; }
+    q(3) = J_(a1.read(3) * b1.read(3) - (float)(a3(0) * b3(0) + a.m_vec.read(1) * b.m_vec(1) + b.m_vec.v[2] * a1(2)));
+    m_vec = q;
+  }
+  __forceinline void normalize() {
+    float n = m_vec.v[0] * m_vec.v[0] + m_vec.v[1] * m_vec.v[1] + m_vec.v[2] * m_vec.v[2] + m_vec.v[3] * m_vec.v[3];
+    float inv = (n != 0.0f) ? 1.0f / sqrtf(n) : 0.0f;
+    m_vec.v[0] *= inv; m_vec.v[1] *= inv; m_vec.v[2] *= inv; m_vec.v[3] *= inv;
+  }
+};
+struct hkQsTransform {
+  hkVector4 m_translation;
+  hkQuaternion m_rotation;
+  hkVector4 m_scale;
+  hkQsTransform() {}
+  __forceinline hkQsTransform(const hkQsTransform& o) : m_translation(o.m_translation), m_rotation(o.m_rotation), m_scale(o.m_scale) {}
+  __forceinline void setMul(const hkQsTransform& a, const hkQsTransform& b) {
+    hkVector4 rotated;
+    rotated.setRotatedDir(a.m_rotation, b.m_translation);
+    m_translation.setAdd4(a.m_translation, rotated);
+    m_rotation.setMul(a.m_rotation, b.m_rotation);
+    m_scale.setMul4(a.m_scale, b.m_scale);
+  }
+};
+
 
 __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVector4& direction)
 {
-    hkVector4 minusHalf; minusHalf.getQuad() = hkQuadRealMinusHalf;
-    hkVector4 qreal;
-    qreal.setBroadcast(quat.m_vec, 3);
-    hkVector4 q2minus1;
-    q2minus1.setAddMul4(minusHalf, qreal, qreal);
-    hkVector4 ret;
-    ret.setMul4(direction, q2minus1);
-    float imagDotDir = quat.getImag().dot3(direction);
-    ret.addMul4(imagDotDir, quat.getImag());
-    hkVector4 imagCrossDir;
-    imagCrossDir.setCross(quat.getImag(), direction);
-    ret.addMul4(imagCrossDir, qreal);
-    this->setAdd4(ret, ret);
+  hkVector4 minusHalf; *(hkQuadReal*)&minusHalf = hkQuadRealMinusHalf;
+  const hkReal qreal = quat.m_vec(3);
+  hkVector4 q2minus1;
+  for (int i = 0; i < 4; i++) q2minus1(i) = qreal * qreal + minusHalf(i);
+  hkVector4 ret;
+  ret(0) = direction.read(0) * q2minus1.v[0];
+  ret(1) = direction.read(1) * q2minus1.v[1];
+  ret(2) = direction.read(2) * q2minus1.v[2];
+  ret(3) = direction.read(3) * q2minus1.v[3];
+  const hkReal imagDotDir = quat.getImag().dot3(direction);
+  ret.addMul4(imagDotDir, quat.getImag());
+  hkVector4 imagCrossDir;
+  imagCrossDir.setCross(quat.getImag(), direction);
+  ret.addMul4(qreal, imagCrossDir);
+  setAdd4(ret, ret);
 }
 
-class hkQsTransform {
-public:
-    hkVector4 m_translation;
-    hkQuaternion m_rotation;
-    hkVector4 m_scale;
-    __forceinline void setMul(const hkQsTransform& aTb, const hkQsTransform& bTc) {
-        hkVector4 extraTrans;
-        extraTrans.setRotatedDir(aTb.m_rotation, bTc.m_translation);
-        m_translation.setAdd4(aTb.m_translation, extraTrans);
-        m_rotation.setMul(aTb.m_rotation, bTc.m_rotation);
-        m_scale.setMul4(aTb.m_scale, bTc.m_scale);
-    }
-};
 
 template <typename T> struct hkArray {
     T* m_data;
@@ -184,9 +198,66 @@ template <typename T> __forceinline T hkMin2(T x, T y) { return x > y ? y : x; }
 template <typename T> __forceinline T hkMax2(T x, T y) { return x < y ? y : x; }
 
 // ---- game side ----
-struct Vec3 { float x, y, z; __forceinline Vec3() {} __forceinline Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };
-struct Xform { Vec3 r0, r1, r2, t; };
-
+struct Vec3 {
+    float x, y, z;
+    __forceinline Vec3() {}
+    __forceinline Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+    __forceinline Vec3& operator=(const Vec3& s) { x = s.x; y = s.y; z = s.z; return *this; }
+};
+struct Mat3x4 {
+    Vec3 r[3], t;
+    __forceinline Mat3x4() {}
+    __forceinline Mat3x4(const Mat3x4& o) { r[0] = o.r[0]; r[1] = o.r[1]; r[2] = o.r[2]; t = o.t; }
+    Mat3x4& operator=(const Mat3x4& o);              // 0x004ceb80
+    __forceinline void copyFrom(const Mat3x4& o) { r[0] = o.r[0]; r[1] = o.r[1]; r[2] = o.r[2]; t = o.t; }
+    __forceinline float& operator()(int i, int j) { return (&r[i].x)[j]; }
+    __forceinline const float& operator()(int i, int j) const { return (&r[i].x)[j]; }
+    __forceinline float at(int i, int j) const { return (&r[i].x)[j]; }
+    __forceinline Mat3x4& invert() {
+        Mat3x4 s(*this);
+        r[0].x = s(0, 0);
+        r[0].y = s(1, 0);
+        r[0].z = s(2, 0);
+        r[1].x = s(0, 1);
+        r[1].y = s(1, 1);
+        r[1].z = s(2, 1);
+        r[2].x = s(0, 2);
+        r[2].y = s(1, 2);
+        r[2].z = s(2, 2);
+        t.x = s(0, 0) * -s.t.x - s.t.y * s(0, 1) - s.t.z * s(0, 2);
+        t.y = s(1, 0) * -s.t.x - s.t.y * s(1, 1) - s.t.z * s(1, 2);
+        t.z = s(2, 0) * -s.t.x - s.t.y * s(2, 1) - s.t.z * s(2, 2);
+        return *this;
+    }
+    __forceinline void setMul(const Mat3x4& a, const Mat3x4& b) {
+        (*this)(0, 0) = a(0, 0) * b.r[0].x + b.r[1].x * a(0, 1) + a(0, 2) * b.r[2].x;
+        (*this)(1, 0) = a(1, 0) * b.r[0].x + b.r[1].x * a(1, 1) + a(1, 2) * b.r[2].x;
+        (*this)(2, 0) = a(2, 0) * b.r[0].x + b.r[1].x * a(2, 1) + a(2, 2) * b.r[2].x;
+        (*this)(3, 0) = a(3, 0) * b.r[0].x + b.r[1].x * a(3, 1) + a(3, 2) * b.r[2].x + b(3, 0);
+        (*this)(0, 1) = a(0, 0) * b.r[0].y + b.r[1].y * a(0, 1) + a(0, 2) * b.r[2].y;
+        (*this)(1, 1) = a(1, 0) * b.r[0].y + b.r[1].y * a(1, 1) + a(1, 2) * b.r[2].y;
+        (*this)(2, 1) = a(2, 0) * b.r[0].y + b.r[1].y * a(2, 1) + a(2, 2) * b.r[2].y;
+        (*this)(3, 1) = a(3, 0) * b.r[0].y + b.r[1].y * a(3, 1) + a(3, 2) * b.r[2].y + b(3, 1);
+        (*this)(0, 2) = a(0, 0) * b.r[0].z + b.r[1].z * a(0, 1) + a(0, 2) * b.r[2].z;
+        (*this)(1, 2) = a(1, 0) * b.r[0].z + b.r[1].z * a(1, 1) + a(1, 2) * b.r[2].z;
+        (*this)(2, 2) = a(2, 0) * b.r[0].z + b.r[1].z * a(2, 1) + a(2, 2) * b.r[2].z;
+        (*this)(3, 2) = a(3, 0) * b.r[0].z + b.r[1].z * a(3, 1) + a(3, 2) * b.r[2].z + b(3, 2);
+    }
+    __forceinline void orthonormalize() {
+        float l0 = sqrtf(at(0, 0) * at(0, 0) + at(0, 1) * at(0, 1) + at(0, 2) * at(0, 2)); float s0 = 1.0f / l0;
+        r[0].x *= s0;
+        r[0].y *= s0;
+        r[0].z *= s0;
+        float l1 = sqrtf(at(1, 0) * at(1, 0) + at(1, 1) * at(1, 1) + at(1, 2) * at(1, 2)); float s1 = 1.0f / l1;
+        r[1].x *= s1;
+        r[1].y *= s1;
+        r[1].z *= s1;
+        r[2].x = r[1].z * r[0].y - r[1].y * r[0].z;
+        r[2].y = r[1].x * r[0].z - r[1].z * r[0].x;
+        r[2].z = r[1].y * r[0].x - r[1].x * r[0].y;
+    }
+};
+typedef Mat3x4 Xform;
 struct hkpRigidBody { char pad[0x5c]; float m_5c; __forceinline void Set5c(float f) { m_5c = f; } };
 struct hkpConstraintInstance;
 struct hkaSkeleton { char pad[0x10]; int m_numBones; };
@@ -293,7 +364,7 @@ void RagdollCtl::Update(const Xform* worldXf, Actor* actor, float dt)
         m_70 += dt;
         if (m_70 < 0.5f) {
             hkArray<hkpConstraintInstance*>& cs = m_ragdoll->m_constraints;
-            for (int i = cs.getSize() - 1; i > -1; i--) {
+            for (int i = cs.getSize() - 1; i >= 0; i--) {
                 if (hk_00b65220(cs[i], 0.1f, 0.8f))
                     break;
             }
@@ -323,45 +394,23 @@ void RagdollCtl::Update(const Xform* worldXf, Actor* actor, float dt)
         return;
 
     GameObj* obj = Resolve(&g_HandleTable[actor->m_handle & 0xffff], actor->m_handle);
-    Xform R = obj->m_xf;
-    float tx = R.r0.x * -R.t.x - R.r0.y * R.t.y - R.r0.z * R.t.z;
-    float ty = -R.t.x * R.r1.x - R.t.y * R.r1.y - R.t.z * R.r1.z;
-    float tz = -R.t.x * R.r2.x - R.t.y * R.r2.y - R.t.z * R.r2.z;
-    R.t.x = tx; R.t.y = ty; R.t.z = tz;
-
+    Mat3x4 R(obj->m_xf);
+    R.invert();
     hkQsTransform worldFromModel; Xform_ToQs(&worldFromModel, worldXf);
     hkLocalBuffer<hkQsTransform> poseBuf(m_animSkel->m_numBones);
-    hkQsTransform* out = poseBuf.begin();
-    int nb = m_numMapped;
     {
         Xform b = GetBoneXform(m_boneMap[0]);
-        Xform m;
-        m.r0.x = b.r0.x * R.r0.x + b.r0.y * R.r0.y + b.r0.z * R.r0.z;
-        m.r1.x = b.r1.x * R.r0.x + b.r1.y * R.r0.y + b.r1.z * R.r0.z;
-        m.t.x = b.t.x * R.r0.x + b.t.y * R.r0.y + b.t.z * R.r0.z + R.t.x;
-        m.r0.y = b.r0.x * R.r1.x + b.r0.y * R.r1.y + b.r0.z * R.r1.z;
-        m.r1.y = b.r1.x * R.r1.x + b.r1.y * R.r1.y + b.r1.z * R.r1.z;
-        m.t.y = b.t.x * R.r1.x + b.t.y * R.r1.y + b.t.z * R.r1.z + R.t.y;
-        m.r0.z = b.r0.x * R.r2.x + b.r0.y * R.r2.y + b.r0.z * R.r2.z;
-        m.r1.z = b.r1.x * R.r2.x + b.r1.y * R.r2.y + b.r1.z * R.r2.z;
-        m.t.z = b.t.x * R.r2.x + b.t.y * R.r2.y + b.t.z * R.r2.z + R.t.z;
-        float s0 = 1.0f / sqrtf(m.r0.x * m.r0.x + m.r0.y * m.r0.y + m.r0.z * m.r0.z);
-        m.r0.x = s0 * m.r0.x; m.r0.y = s0 * m.r0.y; m.r0.z = s0 * m.r0.z;
-        float s1 = 1.0f / sqrtf(m.r1.x * m.r1.x + m.r1.y * m.r1.y + m.r1.z * m.r1.z);
-        m.r1.x = s1 * m.r1.x; m.r1.y = s1 * m.r1.y; m.r1.z = s1 * m.r1.z;
-        m.r2.x = m.r0.y * m.r1.z - m.r0.z * m.r1.y;
-        m.r2.y = m.r0.z * m.r1.x - m.r0.x * m.r1.z;
-        m.r2.z = m.r0.x * m.r1.y - m.r0.y * m.r1.x;
-        hkQsTransform q; Xform_ToQs(&q, &m); out[0] = q;
+        Mat3x4 m;
+        m.setMul(b, R);
+        m.orthonormalize();
+        hkQsTransform q; Xform_ToQs(&q, &m); poseBuf[0] = q;
     }
     {
-        hkQsTransform* o = out + 1;
-        for (int i = 1; i < nb; i++, o++) {
-            hkQsTransform q; Xform_ToQs(&q, &obj->m_bones[m_boneMap[i]]); *o = q;
+        for (int i = 1, nb = m_numMapped; i < nb; i++) {
+            hkQsTransform q; Xform_ToQs(&q, &obj->m_bones[m_boneMap[i]]); poseBuf[i] = q;
         }
     }
-    int np = m_animSkel->m_numBones;
-    hkObjArray<hkQsTransform> pose(out, np, np);
+    hkObjArray<hkQsTransform> pose(poseBuf.begin(), m_animSkel->m_numBones, m_animSkel->m_numBones);
     m_pose34->setPoseModelSpace(pose);
     hk_00a3e940(m_24, m_pose34, m_pose38, 2);
     m_pose38->syncAll();
@@ -374,7 +423,8 @@ void RagdollCtl::Update(const Xform* worldXf, Actor* actor, float dt)
         for (int i = 0; i < n; i++) {
             hkpRigidBody* rb = m_ragdoll->m_rigidBodies[i];
             hkQsTransform w;
-            w.setMul(worldFromModel, model[i]);
+            const hkQsTransform& mi = model[i];
+            w.setMul(worldFromModel, mi);
             w.m_rotation.normalize();
             applyHardKeyFrame(w.m_translation, w.m_rotation, invDt, rb);
         }
@@ -385,7 +435,7 @@ void RagdollCtl::Update(const Xform* worldXf, Actor* actor, float dt)
         for (int i = 0; i < n; i++) {
             tmp[i] = local[i];
             if (!tmp[i].m_rotation.isOk())
-                tmp[i].m_rotation.normalizeB();
+                { hkQuaternion& qr = tmp[i].m_rotation; qr.normalize(); }
         }
         if (m_60 && m_6c > 0.15f) {
             m_80 = 1.0f;

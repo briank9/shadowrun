@@ -1,4 +1,6 @@
-// STATUS: PARTIAL (13.8%) full decompilation from disassembly; frame layout and call order match, differs in register allocation, po local spill, block placement
+// STATUS: PARTIAL (15.0%) full decompilation with natural locals; about 780 of 1,640 instructions differ, frame 0x3c8 instead of 0x3f8, register allocation and block placement
+// DOES: [Camera] Per-frame update of the character-follow camera: springs the view angles toward the look direction, blends two camera poses, pulls the camera in with a Havok linear cast, then writes the camera matrix.
+// NAME: CamCtrl::Update (made up)
 // FUNCTION: 0x008f7160
 #pragma warning(disable:4291)
 #include <math.h>
@@ -6,7 +8,12 @@
 
 extern const float g_one;
 
-struct Vec3 { float x, y, z; };
+struct Vec3 {
+    float x, y, z;
+    __forceinline Vec3() {}
+    __forceinline Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+    __forceinline Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
 struct __declspec(align(16)) hkVector4 { float x, y, z, w; };
 struct __declspec(align(16)) Quat {
     float x, y, z, w;
@@ -14,6 +21,8 @@ struct __declspec(align(16)) Quat {
 };
 struct Mat3 {
     float m[9];
+    Vec3 t;
+    __forceinline Mat3() {}
     Mat3* SetFromEulerAngles(const Vec3& a);
     Mat3* FromQuat(const Quat& q);
 };
@@ -272,33 +281,34 @@ struct Game {
     hkWorld* world;
 };
 extern Game* g_game;
-struct SyncWrap {
+struct WorldLock {
     char d;
-    SyncWrap* Wrap();
+    WorldLock();
+    __forceinline ~WorldLock() { g_game->pool.Release(); }
 };
 
 __forceinline void Compose(Transform& o, const Mat3& A, const Mat3& B, const Vec3& p, const Vec3& t)
 {
-    o.a.x = A.m[0] * B.m[0] + A.m[3] * B.m[1] + A.m[6] * B.m[2];
-    o.b.x = A.m[0] * B.m[3] + A.m[3] * B.m[4] + A.m[6] * B.m[5];
-    o.c.x = A.m[0] * B.m[6] + A.m[3] * B.m[7] + A.m[6] * B.m[8];
-    o.d.x = A.m[0] * p.x + A.m[3] * p.y + A.m[6] * p.z + t.x;
-    o.a.y = A.m[1] * B.m[0] + A.m[4] * B.m[1] + A.m[7] * B.m[2];
-    o.b.y = A.m[1] * B.m[3] + A.m[4] * B.m[4] + A.m[7] * B.m[5];
-    o.c.y = A.m[1] * B.m[6] + A.m[4] * B.m[7] + A.m[7] * B.m[8];
-    o.d.y = A.m[1] * p.x + A.m[4] * p.y + A.m[7] * p.z + t.y;
-    o.a.z = A.m[2] * B.m[0] + A.m[5] * B.m[1] + A.m[8] * B.m[2];
-    o.b.z = A.m[2] * B.m[3] + A.m[5] * B.m[4] + A.m[8] * B.m[5];
-    o.c.z = A.m[2] * B.m[6] + A.m[5] * B.m[7] + A.m[8] * B.m[8];
-    o.d.z = A.m[2] * p.x + A.m[5] * p.y + A.m[8] * p.z + t.z;
+    o.a.x = B.m[1] * A.m[3] + B.m[2] * A.m[6] + B.m[0] * A.m[0];
+    o.b.x = B.m[4] * A.m[3] + B.m[5] * A.m[6] + B.m[3] * A.m[0];
+    o.c.x = B.m[7] * A.m[3] + B.m[8] * A.m[6] + B.m[6] * A.m[0];
+    o.d.x = p.y * A.m[3] + p.z * A.m[6] + p.x * A.m[0] + t.x;
+    o.a.y = B.m[1] * A.m[4] + B.m[2] * A.m[7] + B.m[0] * A.m[1];
+    o.b.y = B.m[4] * A.m[4] + B.m[5] * A.m[7] + B.m[3] * A.m[1];
+    o.c.y = B.m[7] * A.m[4] + B.m[8] * A.m[7] + B.m[6] * A.m[1];
+    o.d.y = p.y * A.m[4] + p.z * A.m[7] + p.x * A.m[1] + t.y;
+    o.a.z = B.m[1] * A.m[5] + B.m[2] * A.m[8] + B.m[0] * A.m[2];
+    o.b.z = B.m[4] * A.m[5] + B.m[5] * A.m[8] + B.m[3] * A.m[2];
+    o.c.z = B.m[7] * A.m[5] + B.m[8] * A.m[8] + B.m[6] * A.m[2];
+    o.d.z = p.y * A.m[5] + p.z * A.m[8] + p.x * A.m[2] + t.z;
 }
 
 __forceinline void Lerp(Vec3& r, const Vec3& a, const Vec3& b, float t)
 {
     float s = g_one - t;
-    r.x = s * a.x + t * b.x;
-    r.y = s * a.y + t * b.y;
-    r.z = s * a.z + t * b.z;
+    r.x = a.x * s + b.x * t;
+    r.y = a.y * s + b.y * t;
+    r.z = a.z * s + b.z * t;
 }
 
 __forceinline float Min2(float a, float b) { return a < b ? a : b; }
@@ -350,93 +360,24 @@ struct CamCtrl {
     void Update(float dt, float dt2);
 };
 
-// slot structs: frame offsets of the original in comments
-#pragma pack(push, 4)
-struct __declspec(align(8)) LoA {          // esp+0x14
-    float f;                               // 0x14
-    char p18, p19, p1a;
-    bool below;                            // 0x1b
-    union { PosObj* po; float hgt; int mask; } u1c;   // 0x1c
-    Vec3 pos;                              // 0x20
-    char p2c, p2d, p2e;
-    bool eq;                               // 0x2f
-    union { Angles ang; Vec3 op; } u30;    // 0x30
-    union { double age; Vec3 base; } u3c;  // 0x3c
-    int pad48;                             // 0x48
-    union { Angle wy; float eye; } u4c;    // 0x4c
-    Vec3 pos2;                             // 0x50
-    char p5c, p5d, p5e;
-    SyncWrap lockb;                        // 0x5f
-    float yaw;                             // 0x60
-};
-#pragma pack(pop)
-struct __declspec(align(16)) HiA {         // esp+0x64
-    hkAabb a1;                             // 0x64
-    int pad84;                             // 0x84
-    hkWorld* world;                        // 0x88
-    Mgr* mgr;                              // 0x8c
-    Vec3 lp;                               // 0x90
-    float rb;                              // 0x9c
-    Camera* cam;                           // 0xa0
-    Mat3 A;                                // 0xa4
-    int padc8[3];                          // 0xc8
-    Mat3 C;                                // 0xd4
-    Vec3 lp2;                              // 0xf8
-    int pad104[2];                         // 0x104
-    HandleEntry e;                         // 0x10c
-    int pad114;                            // 0x114
-    Vec3 v;                                // 0x118
-    Transform m;                           // 0x124
-    Mat3 B;                                // 0x154
-    int pad178[5];                         // 0x178
-    float fov;                             // 0x18c
-    float aspect;                          // 0x190
-    Mat3 R;                                // 0x194
-    int pad1b8[3];                         // 0x1b8
-    hkLinearCastInput in;                  // 0x1c4
-    Xf16 t2;                               // 0x1e4
-    int pad224[3];                         // 0x224
-    Vec3 to;                               // 0x230
-    Vec3 e1;                               // 0x23c
-    Vec3 e2;                               // 0x248
-    Quat qa;                               // 0x254
-    hkVector4 to4;                         // 0x264
-    hkAabb wa;                             // 0x274
-    hkAabb a2;                             // 0x294
-    hkTransform xf;                        // 0x2b4
-    Transform m0;                          // 0x2f4
-    int pad324[3];                         // 0x324
-    float rb330;                           // 0x330
-    Quat qb;                               // 0x334
-    int pad344[3];                         // 0x344
-    float ra350;                           // 0x350
-    Quat q;                                // 0x354
-    Mat3 G;                                // 0x364
-    int pad388[3];                         // 0x388
-    Mat3 Y;                                // 0x394
-    int pad3b8[3];                         // 0x3b8
-};
-
 // FUNCTION: 008f7160
 void CamCtrl::Update(float dt, float dt2)
 {
-    LoA L;
-    HiA H;
-    H.mgr = g_mgr;
+    Mgr* mgr = g_mgr;
     volatile HandleEntry* qe = &g_HandleTable[handle & 0xffff];
     Target* o = qe->obj; unsigned tg = qe->tag;
-    volatile HandleEntry& e = H.e;
+    volatile HandleEntry e;
     e.obj = o;
     unsigned hh = handle;
     e.tag = tg;
     unsigned __int64 ea = e.tag;
     unsigned __int64 eb = hh;
     if (ea != eb) return;
-    Target* tgt = H.e.obj;
+    Target* tgt = e.obj;
     if (tgt == 0) return;
     if (tgt->count <= 0) return;
-    H.cam = tgt->link->Get();
-    if (H.cam == 0) return;
+    Camera* cam = tgt->link->Get();
+    if (cam == 0) return;
     Char* ch = ResolveOrCreateLinked();
     if (ch == 0) return;
     if (ch->HasPart(1))
@@ -444,39 +385,33 @@ void CamCtrl::Update(float dt, float dt2)
     ApplyConnectParams(ch);
     if (ch->level >= 4)
         ch->SetFlags(0, -0x21);
-    L.eq = IsHandleEqual(ch);
+    bool eq = IsHandleEqual(ch);
     bool use = false;
-    {
-    bool b = ch->IsBelow(ch->s1c.Key());
+    bool below = ch->IsBelow(ch->s1c.Key());
     double age = g_clock->now - ch->time;
-    L.below = b;
-    L.u3c.age = age;
-    }
-    if (L.eq && ch->IsActive(ch->s1c.Key())) {
+    if (eq && ch->IsActive(ch->s1c.Key())) {
         use = true;
     } else {
-        if (f1bc < f1b8) use = true;
-        if (L.below && L.u3c.age < 2.0) use = false;
+        if (f1b8 > f1bc) use = true;
+        if (below && 2.0 > age) use = false;
     }
-    L.u1c.po = ch->h60.Get();
+    PosObj* po = ch->h60.Get();
     if (CanActivateChild()) {
-        if (H.mgr->frozen == 0)
+        if (mgr->frozen == 0)
             Track(dt2, &target, fd2, &fa4, &fa8, &angles);
     } else {
+        angles = target;
         fa8 = 0.0f;
         fa4 = 0.0f;
-        angles.x = target.x;
-        angles.y = target.y;
-        angles.z = target.z;
     }
     if (state == 1) {
         float v = blend - rate * dt2;
         timer = 0.0f;
         blend = v;
         if (v < 0.0f) v = 0.0f;
-        --count;
         blend = v;
-        count = count & -(count >= 0);
+        --count;
+        if (count < 0) count = 0;
         if (v <= 0.0f && count <= 0) {
             state = 0;
             SetStateWithDelay(0, 0.0f);
@@ -499,150 +434,175 @@ void CamCtrl::Update(float dt, float dt2)
         }
         f124 = 0;
     }
+    Transform m;
     if (fd0 == 0 && blendA != 0 && blendB != 0) {
-        H.world = g_game->world;
-        L.yaw = angles.y;
-        L.u30.ang.distance = 0.0f;
+        hkWorld* world = g_game->world;
+        float stiff, damp;
+        Angles ang;
+        Vec3 v;
+        ang.distance = 0.0f;
+        float yaw = angles.y;
         if (use) {
-            L.f = f1a8;
-            H.rb = f1ac;
-            L.u30.ang.pitch = angles.x;
+            stiff = f1a8;
+            damp = f1ac;
+            ang.pitch = angles.x;
         } else {
-            L.f = f1b0;
-            H.rb = f1b4;
-            if (!L.below) {
-                ch->CopyVec3Field0xBD0(&H.v.x);
-                L.u30.ang.FromVector(H.v);
-                L.yaw = L.u30.ang.yaw;
-            } else {
-                L.u30.ang.pitch = 0.0f;
-                if (4.0 > L.u3c.age) {
-                    H.v.x = ch->vel.x * -1.0;
-                    H.v.y = ch->vel.y * -1.0;
-                    H.v.z = ch->vel.z * -1.0;
-                    L.u30.ang.FromVector(H.v);
-                    if ((float)fabs(H.v.y) <= 0.85f) L.yaw = L.u30.ang.yaw;
-                    else L.u30.ang.pitch = 0.0f;
+            stiff = f1b0;
+            damp = f1b4;
+            if (below) {
+                ang.pitch = 0.0f;
+                if (4.0 > age) {
+                    v.x = ch->vel.x * -1.0;
+                    v.y = ch->vel.y * -1.0;
+                    v.z = ch->vel.z * -1.0;
+                    ang.FromVector(v);
+                    if ((float)fabs(v.y) <= 0.85f) yaw = ang.yaw;
+                    else ang.pitch = 0.0f;
                 }
+            } else {
+                ch->CopyVec3Field0xBD0(&v.x);
+                ang.FromVector(v);
+                yaw = ang.yaw;
             }
-            angles.x = L.u30.ang.pitch;
-            angles.y = L.yaw;
+            angles.x = ang.pitch;
+            angles.y = yaw;
             angles.z = 0.0f;
         }
-        L.u4c.wy.v = f148 + L.yaw;
-        L.u4c.wy.Normalize();
-        spring.stiff = L.f;
-        spring.damp = H.rb;
-        spring.tgtX = L.u30.ang.pitch;
-        spring.tgtY = L.u4c.wy.v;
-        spring.tgtZ = L.u30.ang.distance;
+        Angle wy;
+        wy.v = f148 + yaw;
+        wy.Normalize();
+        spring.stiff = stiff;
+        spring.damp = damp;
+        spring.tgtX = ang.pitch;
+        spring.tgtY = wy.v;
+        spring.tgtZ = ang.distance;
         spring.update(dt2);
-        L.yaw = spring.curY;
-        L.f = (spring.curX + 1.5707964f) / 3.1415927f;
-        if (L.f < 0.0f) L.f = 0.0f;
-        else if (L.f > 1.0f) L.f = 1.0f;
-        L.f = 1.0f - L.f;
-        blendA->SetScaledField(L.f);
-        blendB->SetScaledField(L.f);
-        blendA->getTransform(L.pos, H.qa);
-        blendB->getTransform(L.pos2, H.qb);
-        L.f = blend;
-        H.q.Slerp(H.qa, H.qb, L.f);
-        timer = timer + dt2;
+        yaw = spring.curY;
+        float t = (spring.curX + 1.5707964f) / 3.1415927f;
+        t = t < 0.0f ? 0.0f : (t > 1.0f ? 1.0f : t);
+        t = 1.0f - t;
+        blendA->SetScaledField(t);
+        blendB->SetScaledField(t);
+        Vec3 pos;
+        Quat qa;
+        Vec3 pos2;
+        Quat qb;
+        Quat q;
+        blendA->getTransform(pos, qa);
+        blendB->getTransform(pos2, qb);
+        float f = blend;
+        q.Slerp(qa, qb, f);
+        timer += dt2;
         if (timer > delay) {
-            blend = rate2 * dt2 + L.f;
+            blend = rate2 * dt2 + f;
             if (blend > 1.0f) blend = 1.0f;
         }
-        L.u3c.base = L.u1c.po->pos;
-        L.u1c.hgt = ch->Height();
-        L.u4c.eye = ch->EyeHeight();
-        L.u3c.base.y = L.u3c.base.y - (L.u1c.hgt - L.u4c.eye);
-        H.e1.x = 0.0f; H.e1.y = L.yaw; H.e1.z = 0.0f;
-        H.A.SetFromEulerAngles(H.e1);
-        H.B.FromQuat(H.qa);
-        Compose(H.m0, H.A, H.B, L.pos, L.u3c.base);
-        H.to.x = H.A.m[0] * L.pos2.x + H.A.m[3] * L.pos2.y + H.A.m[6] * L.pos2.z + L.u3c.base.x;
-        H.to.y = H.A.m[1] * L.pos2.x + H.A.m[4] * L.pos2.y + H.A.m[7] * L.pos2.z + L.u3c.base.y;
-        H.to.z = H.A.m[2] * L.pos2.x + H.A.m[5] * L.pos2.y + H.A.m[8] * L.pos2.z + L.u3c.base.z;
+        Vec3 base = po->pos;
+        float hgt = ch->Height();
+        float eye = ch->EyeHeight();
+        base.y = base.y - (hgt - eye);
+        Vec3 e1;
+        e1.x = 0.0f; e1.y = yaw; e1.z = 0.0f;
+        Mat3 A;
+        A.SetFromEulerAngles(e1);
+        Mat3 B;
+        B.FromQuat(qa);
+        Transform m0;
+        Compose(m0, A, B, pos, base);
+        Vec3 to;
+        to.x = A.m[3] * pos2.y + A.m[6] * pos2.z + A.m[0] * pos2.x + base.x;
+        to.y = A.m[4] * pos2.y + A.m[7] * pos2.z + A.m[1] * pos2.x + base.y;
+        to.z = A.m[5] * pos2.y + A.m[8] * pos2.z + A.m[2] * pos2.x + base.z;
+        Vec3 lp;
         if (phantom != 0) {
-            L.lockb.Wrap();
-            Matrix_CopyTransform(&H.xf, H.m0);
-            phantom->setTransform(H.xf);
-            Struct_CopyWithZeroTail(&H.to4, &H.to);
-            H.in.maxExtraPenetration = 1.1920929e-07f;
-            H.in.startPointTolerance = 1.1920929e-07f;
-            new (&H.in.to) V4(*(V4*)&H.to4);
+            WorldLock lock;
+            hkTransform xf;
+            Matrix_CopyTransform(&xf, m0);
+            phantom->setTransform(xf);
+            hkVector4 to4;
+            Struct_CopyWithZeroTail(&to4, &to);
+            hkLinearCastInput in;
+            in.maxExtraPenetration = 1.1920929e-07f;
+            in.startPointTolerance = 1.1920929e-07f;
+            in.to = *(V4*)&to4;
             const hkCollidable* coll = &phantom->coll;
             {
             hkClosestCdPointCollector hit;
-            H.world->bp->getExtents(H.wa.mn, H.wa.mx);
-            new (&H.t2) Xf16(H.xf.x);
-            coll->shape->getAabb(H.t2, 1.1920929e-07f, H.a1);
-            new (&H.t2.d) V4(H.in.to);
-            coll->shape->getAabb(H.t2, 1.1920929e-07f, H.a2);
-            H.a1.includePoint(H.a2.mn);
-            H.a1.includePoint(H.a2.mx);
+            hkAabb wa;
+            world->bp->getExtents(wa.mn, wa.mx);
+            Xf16 t2(xf.x);
+            hkAabb a1, a2;
+            coll->shape->getAabb(t2, 1.1920929e-07f, a1);
+            t2.d = in.to;
+            coll->shape->getAabb(t2, 1.1920929e-07f, a2);
+            a1.includePoint(a2.mn);
+            a1.includePoint(a2.mx);
+            int mask;
             {
-                int x = H.a1.mn.x >= H.wa.mn.x ? 8 : 0;
-                L.u1c.mask = x;
-                int y = H.a1.mn.y >= H.wa.mn.y ? 4 : 0;
-                int z = H.a1.mn.z >= H.wa.mn.z ? 2 : 0;
-                int w = H.a1.mn.w >= H.wa.mn.w ? 1 : 0;
-                L.u1c.mask = w | z | y | L.u1c.mask;
+                int x = a1.mn.x >= wa.mn.x ? 8 : 0;
+                int y = a1.mn.y >= wa.mn.y ? 4 : 0;
+                int z = a1.mn.z >= wa.mn.z ? 2 : 0;
+                int w = a1.mn.w >= wa.mn.w ? 1 : 0;
+                mask = w | z | y | x;
             }
-            int x1 = H.wa.mx.x >= H.a1.mx.x ? 8 : 0;
-            int y1 = H.wa.mx.y >= H.a1.mx.y ? 4 : 0;
-            int z1 = H.wa.mx.z >= H.a1.mx.z ? 2 : 0;
-            int w1 = H.wa.mx.w >= H.a1.mx.w ? 1 : 0;
+            int x1 = wa.mx.x >= a1.mx.x ? 8 : 0;
+            int y1 = wa.mx.y >= a1.mx.y ? 4 : 0;
+            int z1 = wa.mx.z >= a1.mx.z ? 2 : 0;
+            int w1 = wa.mx.w >= a1.mx.w ? 1 : 0;
             int m1 = w1 | z1 | y1 | x1;
-            bool inside = ((m1 & L.u1c.mask) & 0xe) == 0xe;
+            bool inside = ((m1 & mask) & 0xe) == 0xe;
             if (inside) {
-                H.world->linearCast(coll, &H.in, &hit, 0);
+                world->linearCast(coll, &in, &hit, 0);
                 if (hit.hasHit() && hit.dist < blend) {
                     if (state == 2) state = 0;
                     blend = hit.dist;
                     timer = 0.0f;
                 }
             }
-            L.f = blend;
-            Lerp(H.lp, L.pos, L.pos2, L.f);
-            H.q.Slerp(H.qa, H.qb, L.f);
+            f = blend;
+            Lerp(lp, pos, pos2, f);
+            q.Slerp(qa, qb, f);
             }
-            g_game->pool.Release();
         } else {
             blend = 1.0f;
-            Lerp(H.lp, L.pos, L.pos2, 1.0f);
-            H.q.Slerp(H.qa, H.qb, 1.0f);
+            Lerp(lp, pos, pos2, 1.0f);
+            q.Slerp(qa, qb, 1.0f);
         }
-        H.lp2 = H.lp;
-        H.C.FromQuat(H.q);
-        Compose(H.m, H.A, H.C, H.lp2, L.u3c.base);
+        Mat3 C;
+        C.t = lp;
+        C.FromQuat(q);
+        Compose(m, A, C, C.t, base);
     } else {
-        L.u30.op = L.u1c.po->pos;
-        H.R.SetFromEulerAngles(angles);
+        Vec3 op = po->pos;
+        Mat3 R;
+        R.SetFromEulerAngles(angles);
         Singleton_GetGlobalTable();
-        H.e2.x = 0.0f; H.e2.y = angles.y; H.e2.z = 0.0f;
-        H.Y.SetFromEulerAngles(H.e2);
-        L.pos2.x = offset.x * H.Y.m[0] + offset.y * H.Y.m[3] + offset.z * H.Y.m[6];
-        L.pos2.y = offset.x * H.Y.m[1] + offset.y * H.Y.m[4] + offset.z * H.Y.m[7];
-        L.pos2.z = offset.x * H.Y.m[2] + offset.y * H.Y.m[5] + offset.z * H.Y.m[8];
-        L.pos = *Singleton_GetGlobalTable();
-        L.pos.y = ch->EyeHeight() + L.pos.y;
-        L.pos.x = L.pos.x + L.pos2.x;
-        L.pos.y = L.pos2.y + L.pos.y;
-        L.pos.z = L.pos.z + L.pos2.z;
-        H.G.SetFromEulerAngles(Static_GetInitBlock());
-        Compose(H.m, H.G, H.R, L.u30.op, L.pos);
+        Vec3 e2;
+        e2.x = 0.0f; e2.y = angles.y; e2.z = 0.0f;
+        Mat3 Y;
+        Y.SetFromEulerAngles(e2);
+        Vec3 pos2, pos;
+        pos2.x = offset.x * Y.m[0] + offset.y * Y.m[3] + offset.z * Y.m[6];
+        pos2.y = offset.x * Y.m[1] + offset.y * Y.m[4] + offset.z * Y.m[7];
+        pos2.z = offset.x * Y.m[2] + offset.y * Y.m[5] + offset.z * Y.m[8];
+        pos = *Singleton_GetGlobalTable();
+        pos.y = ch->EyeHeight() + pos.y;
+        pos.x = pos.x + pos2.x;
+        pos.y = pos2.y + pos.y;
+        pos.z = pos.z + pos2.z;
+        Mat3 G;
+        G.SetFromEulerAngles(Static_GetInitBlock());
+        Compose(m, G, R, op, pos);
     }
-    Camera* cam = H.cam;
-    cam->SetMatrix(&H.m);
+    cam->SetMatrix(&m);
     if (cam->mode > 2) {
         Info* inf = Connect_EnsureInitAndGet();
-        cam->GetRecordFields(&H.ra350, &H.rb330, &H.fov, &H.aspect, 0);
-        cam->BuildPerspective(inf->zn, inf->zf, H.fov, H.aspect, 2);
+        float ra, rb, fov, aspect;
+        cam->GetRecordFields(&ra, &rb, &fov, &aspect, 0);
+        cam->BuildPerspective(inf->zn, inf->zf, fov, aspect, 2);
     }
     if (CanActivateChild())
-        H.e.obj->Update(dt);
+        e.obj->Update(dt);
     cam->Commit(-1);
     if (fader.cur < fader.max) {
         if (fader.max > fader.cur) {
@@ -653,7 +613,6 @@ void CamCtrl::Update(float dt, float dt2)
             fader.update();
         cam->Class_SetFieldAndNotifyAll(fader.val, 0);
     }
-    Mgr* mgr = H.mgr;
     if (mgr->IsOn())
         mgr->listener->Notify(cam, dt);
 }
