@@ -1,0 +1,1 @@
+006501c0	100.0	2098	4300	default	improved from 58.9%: MATCH, constcheck and refcheck OK; by-value Index() getter in the bit test, goto return in AllConnected (no loop align), identical-arms no-code knob before stage 10 (compiles approximate, seconds is wall clock incl. pause)

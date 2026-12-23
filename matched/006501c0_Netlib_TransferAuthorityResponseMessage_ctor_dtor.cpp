@@ -1,4 +1,8 @@
-// STATUS: 58.9%
+// STATUS: MATCH
+// NAME: DyconetConnection::UpdateMigration
+// DOES: [Network] Steps a network session through moving its authority to another client: checks connectivity, stops replication, hands over, and restarts.
+// NOTE: the two identical arms before stage 10 are a no-code knob (one extra zero use there makes cl reload ebp = 0); the original wording is unknown.
+// NOTE: the goto return in AllConnected is needed for the exact bytes (it stops cl aligning the loop); the original wording may differ.
 #include <string.h>
 #pragma intrinsic(memcpy)
 
@@ -154,7 +158,7 @@ struct TransferAuthorityRequestMessage {
 };
 
 using namespace Netlib;
-__forceinline bool AllConnected(ClientList* list, const Client* dest) { Node* it = list->first; bool ready = true; while (it != &list->end) { Client* client = it->client; it = it->next; if (!client->local) { unsigned mask = client->connections; if (!(mask & (1u << dest->index))) ready = false; } } bool result = false; if (ready) result = true; return result; }
+__forceinline bool AllConnected(ClientList* list, const Client* dest) { Node* it = list->first; bool ready = true; while (it != &list->end) { Client* client = it->client; it = it->next; if (!client->local) { unsigned mask = client->connections; if (!(mask & (1u << dest->Index()))) ready = false; } } if (ready) goto connected; return false; connected: return true; }
 #pragma pack(push, 4)
 struct DyconetConnection {
     virtual void v0();
@@ -270,7 +274,8 @@ bool go = ToMs(elapsed) > 10000.0f; if (go) {
         }
     }
 checkAuthority:
-    if (stage == 10) {
+    if (status == 0) { if (stage != 10) goto checkResponse; } else { if (stage != 10) goto checkResponse; }
+    {
         if (!(elapsed.time > 10000.0f)) {
             ClientList* list = manager->clients;
             Node* it = list->first;
