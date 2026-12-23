@@ -1,115 +1,243 @@
-// STATUS: PARTIAL (16.8%)
-// FUNCTION: 0060c850
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c- /GS- /arch:SSE2
-extern unsigned int DAT_01279fc4;
-extern char* DAT_012790c4;
+// DOES: [Physics] Casts a world ray against one broad phase hit, using the object's own ray cast or its interpolated transform when needed.
+// Game version of the stock hkpWorldRayCaster::addBroadPhaseHandle (matched/00a6cbe0_hkWorldRayCaster_vf01.cpp).
+// NOTE: noalias on the two calls that fill the transform stands in for their bodies being visible in the original.
 
-extern "C" {
-    char* __stdcall List_ContainsIntValue(void* out, int val);
-    void __stdcall Table_FindPairByKey(void* out, int val);
-    char __cdecl Tree_IsAncestorOf(unsigned int key);
-    void __cdecl Mat4_Copy(void* dst, int src);
+typedef float hkReal;
+
+struct hkBool {
+    hkBool() {}
+    hkBool(bool b) { m_bool = (char)b; }
+    operator bool() const { return m_bool != 0; }
+    char m_bool;
+};
+
+struct hkTransform;
+
+__declspec(align(16)) struct hkVector4 {
+    hkReal x, y, z, w;
+
+    hkReal& operator()(int i) { return (&x)[i]; }
+    const hkReal& operator()(int i) const { return (&x)[i]; }
+
+    __forceinline void _setTransformedInversePos(const hkTransform& t, const hkVector4& v);
+};
+
+struct hkRotation {
+    hkVector4 m_col0;
+    hkVector4 m_col1;
+    hkVector4 m_col2;
+
+    const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+    const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+};
+
+struct hkTransform {
+    hkRotation m_rotation;
+    hkVector4 m_translation;
+
+    hkTransform() {}
+    __declspec(noalias) hkTransform& operator=(const hkTransform& o);   // 005048d0
+    const hkReal& operator()(int r, int c) const { return m_rotation(r, c); }
+};
+
+__forceinline void hkVector4::_setTransformedInversePos(const hkTransform& t, const hkVector4& v) {
+    hkReal v0 = v(0) - t(0,3);
+    hkReal v1 = v(1) - t(1,3);
+    hkReal v2 = v(2) - t(2,3);
+
+    hkVector4& d = *this;
+    d(0) = t(0,0)*v0 + t(1,0)*v1 + t(2,0)*v2;
+    d(1) = t(0,1)*v0 + t(1,1)*v1 + t(2,1)*v2;
+    d(2) = t(0,2)*v0 + t(1,2)*v1 + t(2,2)*v2;
+    d(3) = 0.0f;
 }
 
-struct A60C_Shape {
+struct hkpShape;
+
+struct TypeInfoNode {
+    bool IsAncestorOf(TypeInfoNode* other);     // 00488ca0
+};
+extern TypeInfoNode* g_type_01279fc4;           // 0x01279fc4
+
+struct hkpCollidable;
+struct hkpWorldRayCastInput;
+struct hkpShapeRayCastInput;
+struct hkpRayHitCollector;
+
+struct AdeptObject {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38();
+    virtual void castRay(const hkpCollidable& body, hkpShapeRayCastInput& local, const hkpWorldRayCastInput& input, hkpRayHitCollector& collector);
+
+    int m_4;
+    TypeInfoNode* m_type;
+    bool isA(TypeInfoNode* t) { return m_type->IsAncestorOf(t); }
+};
+
+struct hkpPropertyValue {
+    int m_lo, m_hi;
+    hkpPropertyValue() : m_lo(0), m_hi(0) {}
+    void* getPtr() const { return (void*)m_lo; }
+};
+
+struct hkpWorldObject {
+    hkBool hasProperty(int key) const;              // 0060c780
+    hkpPropertyValue getProperty(int key) const;    // 0060c720
+};
+
+struct hkpMotion {
+    __declspec(noalias) void approxTransformAt(hkReal time, hkTransform& out);      // 00aa3940
+};
+
+struct hkpRigidBody {
+    char m_pad[0xa0];
+    hkpMotion m_motion;
+};
+
+struct hkpTypedBroadPhaseHandle {
+    unsigned int m_id;
+    char m_type;
+    signed char m_ownerOffset;
+    void* getOwner() const { return (void*)((char*)this + m_ownerOffset); }
+};
+
+struct hkpCollidable {
+    const hkpShape* m_shape;
+    unsigned int m_shapeKey;
+    const void* m_motion;
+    const void* m_parent;
+    signed char m_ownerOffset;
+    char m_pad[7];
+    signed char m_type;
+    char m_pad2[3];
+    unsigned int m_collisionFilterInfo;
+
+    const hkpShape* getShape() const { return m_shape; }
+    const hkTransform& getTransform() const { return *(const hkTransform*)m_motion; }
+    unsigned int getCollisionFilterInfo() const { return m_collisionFilterInfo; }
+    int getType() const { return m_type; }
+    void* getOwner() const { return (void*)((char*)this + m_ownerOffset); }
+};
+
+inline hkpRigidBody* hkGetRigidBody(const hkpCollidable* c) {
+    if (c->getType() == 1) return (hkpRigidBody*)c->getOwner();
+    return 0;
+}
+
+struct hkpWorldRayCastInput {
+    hkVector4 m_from;
+    hkVector4 m_to;
+    hkBool m_enableShapeCollectionFilter;
+    unsigned int m_filterInfo;
+    char m_pad[0x10];
+};
+
+struct hkpShapeRayCastInput {
+    hkVector4 m_from;
+    hkVector4 m_to;
+    unsigned int m_filterInfo;
+    const void* m_rayShapeCollectionFilter;
+};
+
+struct hkpRayHitCollector {
+    virtual void addRayHit();
+    hkReal m_earlyOutHitFraction;
+    hkReal getEarlyOutHitFraction() const { return m_earlyOutHitFraction; }
+};
+
+struct hkpShape {
     virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C(void* ray, void* cdBody, void* out);
+    virtual void vf01();
+    virtual void vf02();
+    virtual void castRayWithCollector(const hkpShapeRayCastInput& input, const hkpCollidable& body, hkpRayHitCollector& collector) const;
 };
 
-struct A60C_CdBody {
-    A60C_Shape* shape;
-    int pad04;
-    int transform;
-    int pad0c;
-    signed char offset;
-    char pad11[7];
-    unsigned char type;
-    char pad19[3];
-    unsigned int filter;
-};
+struct hkpFilterBases { virtual void vf00(); int m_pad[4]; };
+struct hkpRayCollidableFilter { virtual hkBool isCollisionEnabled(const hkpWorldRayCastInput& a, const hkpCollidable& b) const; };
+struct hkpGroupFilter : hkpFilterBases, hkpRayCollidableFilter {
+    int m_pad18[7];
+    unsigned int m_collisionLookupTable[32];
 
-struct A60C_Ray {
-    float from[4];      // +0x00
-    float to[4];        // +0x10
-    int pad20;          // +0x20
-    unsigned int filter;// +0x24
-    char pad28[0x18];   // +0x28..0x3f (stride = 0x40)
-};
-
-struct A60C_Anim {
-    void __thiscall Thunk_AnimSlerpTransformPose(float t, void* out);
-};
-
-struct A60C_Entity {
-    virtual void vf00();
-    virtual void vf9C(void* cdBody, void* rayIn, void* ray, void* out);
-};
-
-struct AdeptWorldRayCaster {
-    int pad00;
-    A60C_Ray* m_rays;
-    int m_filter;
-    char* m_results;
-    int m_stride;
-    int pad14[3];
-    float m_localRay[12];
-
-    float __thiscall vf01(char* rawBody, int idx);
-};
-
-static __forceinline bool checkFilter(int flt, unsigned int rf, unsigned int bf) {
-    if ((((rf ^ bf) & 0xffff0000u) == 0) && ((rf & 0xffff0000u) != 0)) {
-        unsigned int u7 = (bf >> 10) & 0x1f;
-        unsigned int u8 = (rf >> 10) & 0x1f;
-        if ((((rf >> 5) & 0x1f) == u7) || (((bf >> 5) & 0x1f) == u8) || u7 == 0 || u8 == 0) {
-            return false;
+    __forceinline hkBool isEnabled(unsigned int infoA, unsigned int infoB) const {
+        if (0 == ((infoA ^ infoB) & 0xffff0000)) {
+            if ((infoA & 0xffff0000) != 0) {
+                int idA = (infoA >> 5) & 0x1f;
+                int ignoreB = (infoB >> 10) & 0x1f;
+                if (idA == ignoreB) return false;
+                int idB = (infoB >> 5) & 0x1f;
+                int ignoreA = (infoA >> 10) & 0x1f;
+                if (idB == ignoreA) return false;
+                if (ignoreB == 0) return false;
+                if (ignoreA == 0) return false;
+            }
         }
+        return (m_collisionLookupTable[infoA & 0x1f] & (1 << (infoB & 0x1f))) != 0;
     }
-    return (*(unsigned int*)(flt + 0x34 + (rf & 0x1f) * 4) & (1u << (bf & 0x1f))) != 0;
-}
+};
 
-float __thiscall AdeptWorldRayCaster::vf01(char* rawBody, int idx) {
-    A60C_CdBody* body = (A60C_CdBody*)(rawBody + (signed char)rawBody[5]);
-    char* res = m_results + m_stride * idx;
-    A60C_Ray* ray = &m_rays[idx];
+struct GameTime { char m_pad[0x10]; hkReal m_time; };
+struct GameWorldInner { char m_pad[8]; GameTime* m_time; };
+struct GameGlobals { char m_pad[0x154]; GameWorldInner* m_world; };
+extern GameGlobals* g_012790c4;     // 0x012790c4
+
+struct hkpBroadPhaseCastCollector {
+    virtual ~hkpBroadPhaseCastCollector() {}
+    virtual hkReal addBroadPhaseHandle(const hkpTypedBroadPhaseHandle* h, int castIndex) = 0;
+};
+
+struct AdeptWorldRayCaster : hkpBroadPhaseCastCollector {
+    virtual hkReal addBroadPhaseHandle(const hkpTypedBroadPhaseHandle* h, int castIndex);
+
+    const hkpWorldRayCastInput* m_input;
+    const hkpRayCollidableFilter* m_filter;
+    hkpRayHitCollector* m_collectorBase;
+    int m_collectorStriding;
+    hkpShapeRayCastInput m_shapeInput;
+};
+
+// FUNCTION: 0060c850 ?addBroadPhaseHandle@AdeptWorldRayCaster@@UAEMPBUhkpTypedBroadPhaseHandle@@H@Z
+hkReal AdeptWorldRayCaster::addBroadPhaseHandle(const hkpTypedBroadPhaseHandle* h, int castIndex) {
+    const hkpCollidable* col = static_cast<const hkpCollidable*>(h->getOwner());
+    hkpRayHitCollector& collector = *(hkpRayHitCollector*)((char*)m_collectorBase + castIndex * m_collectorStriding);
     bool handled = false;
-    int flt = m_filter ? (m_filter - 0x14) : 0;
-    if (checkFilter(flt, ray->filter, body->filter)) {
-        if (body->type == 2) {
-            A60C_Entity* ent = (A60C_Entity*)((char*)body + body->offset);
-            char tmp;
-            if (*List_ContainsIntValue(&tmp, 1)) {
-                void* p = ent;
-                Table_FindPairByKey(&p, 1);
-                if (Tree_IsAncestorOf(DAT_01279fc4)) {
-                    ent->vf9C(body, m_localRay, ray, res);
+    const hkpWorldRayCastInput& input = m_input[castIndex];
+    const hkpGroupFilter* filter = static_cast<const hkpGroupFilter*>(m_filter);
+
+    if (filter->isEnabled(input.m_filterInfo, col->getCollisionFilterInfo())) {
+        if (col->getType() == 2) {
+            hkpWorldObject* obj = (hkpWorldObject*)col->getOwner();
+            if (obj->hasProperty(1)) {
+                hkpPropertyValue p = obj->getProperty(1);
+                if (((AdeptObject*)p.getPtr())->isA(g_type_01279fc4)) {
+                    ((AdeptObject*)p.getPtr())->castRay(*col, m_shapeInput, input, collector);
                     handled = true;
                 }
             }
         }
-        if (body->shape && !handled) {
-            __declspec(align(16)) float m[16];
-            if (body->type == 1 && (char*)body + body->offset != 0) {
-                float t = *(float*)(*(char**)(*(char**)(DAT_012790c4 + 0x154) + 8) + 0x10);
-                ((A60C_Anim*)((char*)body + body->offset))->Thunk_AnimSlerpTransformPose(t, m);
+        const hkpShape* shape = col->getShape();
+        if (shape && !handled) {
+            hkTransform trans;
+            hkpRigidBody* body = hkGetRigidBody(col);
+            if (body) {
+                body->m_motion.approxTransformAt(g_012790c4->m_world->m_time->m_time, trans);
             } else {
-                Mat4_Copy(m, body->transform);
+                trans = col->getTransform();
             }
-            float fx = ray->from[0] - m[12], fy = ray->from[1] - m[13], fz = ray->from[2] - m[14];
-            m_localRay[0] = m[0]*fx + m[1]*fy + m[2]*fz;
-            m_localRay[1] = m[4]*fx + m[5]*fy + m[6]*fz;
-            m_localRay[2] = m[8]*fx + m[9]*fy + m[10]*fz;
-            m_localRay[3] = 0.0f;
-            float tx = ray->to[0] - m[12], ty = ray->to[1] - m[13], tz = ray->to[2] - m[14];
-            m_localRay[4] = m[0]*tx + m[1]*ty + m[2]*tz;
-            m_localRay[5] = m[4]*tx + m[5]*ty + m[6]*tz;
-            m_localRay[6] = m[8]*tx + m[9]*ty + m[10]*tz;
-            m_localRay[7] = 0.0f;
-            m_localRay[8] = *(float*)&ray->filter;
-            body->shape->vf0C(m_localRay, body, res);
+            m_shapeInput.m_from._setTransformedInversePos(trans, input.m_from);
+            m_shapeInput.m_to._setTransformedInversePos(trans, input.m_to);
+            m_shapeInput.m_filterInfo = input.m_filterInfo;
+            shape->castRayWithCollector(m_shapeInput, *col, collector);
         }
     }
-    return *(float*)(res + 4);
+    return collector.getEarlyOutHitFraction();
 }
