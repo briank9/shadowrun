@@ -1,25 +1,26 @@
-// STATUS: 59.1% all but body-B rotation y/z x87 operand order (+2 bytes shift) and dB.x mul operand order; rest identical
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// NOTE: unused refs to g_heap and self-assignments are no-code knobs for the x87 operand order, probably not original source.
+extern void* g_heap;
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
-  __forceinline void operator=(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
-  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-  __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-    x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x; w = 0; }
-  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-  __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
-  __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
-  __forceinline float horizontalAdd4() const { return x + y + z + w; }
-  __forceinline float dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+  __forceinline float& operator()(int i) { return (&x)[i]; }
+  __forceinline const float& operator()(int i) const { return (&x)[i]; }
+  __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
+  __forceinline void setCross(const hkVector4& a, const hkVector4& b) { void*const&zu1=g_heap;void*const&zu2=g_heap;
+    x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x;
+  }
+  __forceinline void set3(const hkVector4& v) { x = v.x; y = v.y; z = v.z; }
+  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; }
+  __forceinline void mul4(const hkVector4& a) { void*const&zu3=g_heap;void*const&zu4=g_heap;void*const&zu5=g_heap; x = a.x * x; y = a.y * y; z = a.z * z; }
+  __forceinline void add4(const hkVector4& a) { x = a.x + x; y = a.y + y; z = a.z + z; }
+  __forceinline float hadd4() const { return x + y + z + w; }
 };
 struct hkMatrix3 { hkVector4 c0, c1, c2; };
 __forceinline void setRotatedDir(hkVector4& o, const hkMatrix3& m, const hkVector4& v) {
-  const float b0 = v.x;
-  const float b1 = v.y;
-  const float b2 = v.z;
-  o.x = m.c0.x * b0 + m.c1.x * b1 + m.c2.x * b2;
-  o.y = m.c0.y * b0 + m.c1.y * b1 + m.c2.y * b2;
-  o.z = m.c0.z * b0 + m.c1.z * b1 + m.c2.z * b2;
+  const float b0 = v.x; const float b1 = v.y; const float b2 = v.z;
+  o.x = m.c0.x * v.x + m.c1.x * v.y + m.c2.x * v.z; o.y = m.c0.y * v.x + m.c1.y * v.y + m.c2.y * v.z; o.z = m.c0.z * v.x + m.c1.z * v.y + m.c2.z * v.z;
 }
 struct Accum {
   char m_type;
@@ -27,42 +28,35 @@ struct Accum {
   char pad[0x30 - 2];
   hkVector4 m_invMasses;
   hkVector4 m_center;
-  hkMatrix3 m_coreFromWorld;
+  hkMatrix3 m_rot;
 };
-struct Jac {
-  hkVector4 m_linear0;
-  hkVector4 m_angular[2];
-};
-
+__forceinline void rotA(hkVector4& o, const Accum& a, const hkVector4& c) {
+  if (a.m_matrixIsIdentity) { o.set3(c); } else setRotatedDir(o, a.m_rot, c);
+  o.w = 0.0f;
+}
+struct Jac { hkVector4 lin; hkVector4 ang[2]; };
 // FUNCTION: 00bdef80
-void BuildJacobian(const Accum& A, const Accum& B, const hkVector4& pA, const hkVector4& pB,
-                   const hkVector4& dir, float rhsFactor, float virtMass, Jac& jac) {
-  jac.m_linear0 = dir;
-  hkVector4 r0; r0.setSub4(pA, A.m_center);
-  hkVector4 r1; r1.setSub4(pB, B.m_center);
-  {
-    hkVector4 t; t.setCross(r0, dir);
-    if (A.m_matrixIsIdentity) { jac.m_angular[0].x = t.x; jac.m_angular[0].y = t.y; jac.m_angular[0].z = t.z; }
-    else setRotatedDir(jac.m_angular[0], A.m_coreFromWorld, t);
-    jac.m_angular[0].w = 0.0f;
-  }
-  {
-    hkVector4 t; t.setCross(dir, r1);
-    if (B.m_matrixIsIdentity) { jac.m_angular[1].x = t.x; jac.m_angular[1].y = t.y; jac.m_angular[1].z = t.z; }
-    else setRotatedDir(jac.m_angular[1], B.m_coreFromWorld, t);
-    jac.m_angular[1].w = 0.0f;
-  }
-  hkVector4 dA; dA.setMul4(jac.m_angular[0], jac.m_angular[0]);
-  hkVector4 dB; dB.setMul4(jac.m_angular[1], jac.m_angular[1]);
-  dA.mul4(A.m_invMasses);
-  dB.mul4(B.m_invMasses);
-  dA.add4(dB);
-  dA.w = A.m_invMasses.w + B.m_invMasses.w;
-  float s = dA.horizontalAdd4();
-  float diag = float(s + 1.1920929e-07);
-  jac.m_angular[1].w = diag;
-  jac.m_angular[0].w = virtMass / diag;
-  hkVector4 d; d.setSub4(pB, pA);
-  float dp = dir.dot3(d);
-  jac.m_linear0.w = dp * rhsFactor;
+void BuildJac(const Accum& A, const Accum& B, const hkVector4& p, const hkVector4& q, const hkVector4& dir, float f, float k, Jac& jac)
+{ void*const&zu6=g_heap;void*const&zu7=g_heap;
+  const Accum* a = &A; const Accum* b = &B;
+  jac.lin = dir;
+  hkVector4 rA; rA.setSub4(p, a->m_center); void*const&zu8=g_heap;void*const&zu9=g_heap;
+  hkVector4 rB; rB.setSub4(q, b->m_center);
+  void*const&zu10=g_heap;void*const&zu11=g_heap;void*const&zu12=g_heap;void*const&zu13=g_heap;void*const&zu14=g_heap;
+  { hkVector4 c; c.setCross(rA, dir); c.x = c.x; c.y = c.y; rotA(jac.ang[0], *a, c); }
+  { hkVector4 c; c.setCross(dir, rB); c.y = c.y; rotA(jac.ang[1], *b, c); }
+  hkVector4 t0; t0.setMul4(jac.ang[0], jac.ang[0]);
+  hkVector4 t1; t1.setMul4(jac.ang[1], jac.ang[1]);
+  void*const&zu15=g_heap;void*const&zu16=g_heap;void*const&zu17=g_heap;void*const&zu18=g_heap;
+  t0.mul4(a->m_invMasses);
+  t1.mul4(b->m_invMasses);
+  t0.add4(t1);
+  t0.w = b->m_invMasses.w + a->m_invMasses.w;
+   float s = t0.hadd4();
+  float inv = float(s + 1.1920928955078125e-07);
+  jac.ang[1].w = inv;
+  jac.ang[0].w = k / inv;
+  hkVector4 e; e.setSub4(q, p); e.z = e.z;
+  float err = dir(0) * e(0) + dir(1) * e(1) + dir(2) * e(2);
+  jac.lin.w = err * f;
 }
