@@ -1,4 +1,4 @@
-// STATUS: 95.9% improved from 95.4% by pinning the island flag store ({ T& q = ...; q = ...; }), which fixed the memmove count load order; left: post-atom-loop zero kept in ecx (original edi), so master-array size/data regs rotate
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
 // Havok: remove a constraint instance from its owner island and master/slave entities
 // (hkpWorldConstraintUtil-style removeConstraint), then removeReference().
@@ -140,8 +140,9 @@ void Phys_RemoveBroadPhaseEntry(hkpConstraintInstance* c)
     in->m_atoms = 0;
     c->m_internal = 0;
 
-    hkConstraintInternal* end = master->m_constraintsMaster + master->m_constraintsMasterSize - 1;
-    for (hkConstraintInternal* p = in; p < end; p++) {
+    int n = master->m_constraintsMasterSize;
+    hkConstraintInternal* d = master->m_constraintsMaster;
+    for (hkConstraintInternal* p = in; p < d + n - 1; p++) {
         *p = p[1];
         p->m_constraint->m_internal = p;
         p->m_runtime = p->m_runtime ? (char*)p->m_runtime + offset : 0;
