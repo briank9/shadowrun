@@ -1,0 +1,1 @@
+006bc8e0	100.0	401	14	default	improved from 51.7%: MATCH. two separate tolerance Vec3s (one per test) + __declspec(noalias) on extern Track, which returns Vec3 by value; the noinline-body lead gave cvtss2sd for both operands (sinks: 14 compile runs, about 1360 variants)

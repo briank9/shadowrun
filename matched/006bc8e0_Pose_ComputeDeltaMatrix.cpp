@@ -1,4 +1,4 @@
-// STATUS: 51.7% structure/frame/calls match; the 3 Abs(trans-pos)<=tol compares differ in load form (movss vs cvtss2sd mem) and tol copy registers
+// STATUS: MATCH
 extern const float g_zero;   // 0xf1b18c
 inline float Abs(float x) { int i = *(int*)&x & 0x7fffffff; return *(float*)&i; }
 
@@ -30,22 +30,12 @@ Mat3x4* Mat3x4_GetIdentity();           // 0x5451f0
 
 struct Tracker {
     char pad0[0x60]; bool first; char p61[3]; Vec3 a; char p70[0x88-0x70]; Vec3 b;
-    void Track(Vec3* out, float t, const Vec3* ref, float eps);   // 0x4a0bd0
+    // noalias keeps the cvtss2sd [mem] reload of the result and the movss + cvtps2pd reload of pos
+    __declspec(noalias) Vec3 Track(float t, const Vec3& ref, float eps);   // 0x4a0bd0
 };
 struct Rotator {
     void Interp(Vec3* out, float t, const Vec3* ref, float eps);  // 0x49fc30
 };
-__declspec(noinline) void Rotator::Interp(Vec3* out, float t, const Vec3* ref, float eps) {
-    out->x = t + eps;
-    out->y = t;
-    out->z = eps;
-}
-__declspec(noinline) void Tracker::Track(Vec3* out, float t, const Vec3* ref, float eps) {
-    if (first) { first = false; a = *ref; b = *ref; }
-    out->x = (ref->x - b.x) * t + eps;
-    out->y = ref->y - b.y;
-    out->z = ref->z - b.z;
-}
 struct TrackHandle { unsigned h; Tracker* Get(); };    // 0x6bb290
 struct RotHandle { unsigned h; Rotator* Get(); };      // 0x6bb2e0
 
@@ -70,6 +60,10 @@ __forceinline PoseSrc* Resolve(HandleEntry* p, unsigned h) {
     return 0;
 }
 
+__forceinline bool IsNear(const Vec3& a, const Vec3& b, const Vec3& tol) {
+    return Abs(a.x - b.x) <= tol.x && Abs(a.y - b.y) <= tol.y && Abs(a.z - b.z) <= tol.z;
+}
+
 struct Pose {
     char pad0[0xd8];
     unsigned handle;
@@ -83,16 +77,15 @@ bool Pose::ComputeDelta(float t, Mat3x4* out) {
         return false;
     bool same = false;
     Vec3 pos = ZeroA();
-    Vec3 trans;
     Tracker* tr = src->track.Get();
-    tr->Track(&trans, t, &pos, g_trackEps);
+    Vec3 trans = tr->Track(t, pos, g_trackEps);
     Vec3 ang0 = ZeroB();
     Vec3 ang;
     Rotator* ro = src->rot.Get();
     ro->Interp(&ang, t, &ang0, g_trackEps);
-    Vec3 tol(g_tol, g_tol, g_tol);
-    if (Abs(trans.x - pos.x) <= g_tol && Abs(trans.y - pos.y) <= g_tol &&
-        Abs(trans.z - pos.z) <= g_tol && ang.WithinTolerance(ang0, tol)) {
+    Vec3 posTol(g_tol, g_tol, g_tol);
+    Vec3 angTol(g_tol, g_tol, g_tol);
+    if (IsNear(trans, pos, posTol) && ang.WithinTolerance(ang0, angTol)) {
         same = true;
         out->CopyFrom(Mat3x4_GetIdentity());
     } else {
