@@ -171,7 +171,7 @@ struct Resource;
 struct Record;
 Record* LoadRecord(bool, Stream*);                           // 0x47baf0
 Record* FindRecord(Resource*, const Entry&);                 // 0x485d10
-__declspec(dllimport) bool F003(Resource*, Stream*, Record* (*)(bool, Stream*),
+extern bool (*F003)(Resource*, Stream*, Record* (*)(bool, Stream*),
                                 Record* (*)(Resource*, const Entry&));
 struct Resource {
     unsigned magic;
