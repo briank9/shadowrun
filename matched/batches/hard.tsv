@@ -526,3 +526,9 @@ hard_524	00b15670	Havok::hk_00b15670	727	RTM alone solves it
 hard_525	00b19a70	Havok::hk_00b19a70	607	RTM gives 99.0%: mov edi,-0x40 comes one instruction too late
 hard_526	00a7f3e0	Havok::FUN_00a7f3e0	967	same body as 00a803a0 (MATCH); start from its source, RTM
 hard_527	00aa1bc0	Havok::hk_00aa1bc0	202	RTM alone solves it
+hard_528	00a47af0	Havok_FUN_00a47af0	67	RTM alone solves it
+hard_529	00a53900	hkTriangleShape::vf0C	676	RTM alone solves it
+hard_530	00b19700	Havok::hk_00b19700	343	RTM alone solves it
+hard_531	00b68ca0	hkVehicleRaycastWheelCollide::vf02	742	RTM alone solves it
+hard_532	00b6f190	hkVehicleData::vf02	1745	98.1% with RTM (was 71.2%)
+hard_533	00b434c0	Havok::hk_00b434c0	643	96.6% with RTM (was 18.2%)
