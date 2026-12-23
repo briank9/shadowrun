@@ -1,94 +1,90 @@
-// STATUS: 79.6% (299/299B) volatile hkVector4 prevents DSE; tail store order differs
-// FUNCTION: 00abaac0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy
-
+// STATUS: MATCH
+// FUNCTION: 0x00abaac0
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Sets up a hinge joint with an angle range: identity frames, range -180 to 180 degrees, no friction and no motor.
+// NOTE: the named reference for the friction store is a no-code knob that keeps the store order.
+// Stock Havok source: hkpLimitedHingeConstraintData.
 struct hkVector4 {
     float x, y, z, w;
+    __forceinline float& operator()(int i) { return (&x)[i]; }
+    __forceinline void setZero4() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
+    __forceinline void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
 };
-
 struct hkRotation {
-    volatile hkVector4 c0, c1, c2;
-    void setIdentity() {
-        c0.x = 0.0f; c0.y = 0.0f; c0.z = 0.0f; c0.w = 0.0f;
-        c1.x = 0.0f; c1.y = 0.0f; c1.z = 0.0f; c1.w = 0.0f;
-        c2.x = 0.0f; c2.y = 0.0f; c2.z = 0.0f; c2.w = 0.0f;
-        c0.x = 1.0f;
-        c1.y = 1.0f;
-        c2.z = 1.0f;
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline void setIdentity() {
+        m_col0.setZero4();
+        m_col1.setZero4();
+        m_col2.setZero4();
+        m_col0(0) = 1.0f;
+        m_col1(1) = 1.0f;
+        m_col2(2) = 1.0f;
     }
 };
-
 struct hkTransform {
-    hkRotation rot;
-    hkVector4 trans;
-    void setIdentity() {
-        rot.setIdentity();
-        trans.w = 0.0f; trans.z = 0.0f; trans.y = 0.0f; trans.x = 0.0f;
+    hkRotation m_rotation;
+    hkVector4 m_translation;
+    __forceinline void setIdentity() {
+        m_rotation.setIdentity();
+        m_translation.w = 0.0f; m_translation.z = 0.0f; m_translation.y = 0.0f; m_translation.x = 0.0f;
     }
 };
-
 struct hkReferencedObject {
     unsigned short m_memSizeAndFlags;
     short m_referenceCount;
-    int m_userData;
-    hkReferencedObject() : m_referenceCount(1), m_userData(0) {}
-    virtual void v00();
+    hkReferencedObject() : m_referenceCount(1) {}
+    virtual ~hkReferencedObject() {}
+};
+struct hkConstraintData : hkReferencedObject {
+    unsigned int m_userData;
+    hkConstraintData() : m_userData(0) {}
 };
 
-struct hkAtoms {
-    char pad[0x10];
-    hkTransform m_transformA;
-    hkTransform m_transformB;
-    hkAtoms();
-};
-
-extern const float g_negPi_00f61a60;
-extern const float g_pi_00f30dc0;
-
-struct hkLimitedHingeConstraintData : hkReferencedObject {
-    int f0c;
-    hkAtoms m_atoms;
-    unsigned char f_a0[2];
-    unsigned char m_a2;
-    unsigned char m_a3;
-    unsigned short m_a4;
-    unsigned short m_a6;
-    unsigned short m_a8;
-    unsigned short pad_aa;
-    float m_ac;
-    int m_b0;
-    unsigned char pad_b4[3];
-    unsigned char m_b7;
-    unsigned char m_b8;
-    unsigned char pad_b9[3];
-    float m_bc;
-    unsigned char pad_c0[3];
-    unsigned char m_c3;
-    float m_minAngle;
-    float m_maxAngle;
+struct hkLimitedHingeAtoms {
+    // hkSetLocalTransformsConstraintAtom
+    unsigned short m_transformsType;
+    __declspec(align(16)) hkTransform m_transformA;   // 0x20 in the constraint
+    hkTransform m_transformB;                         // 0x60
+    // hkAngMotorConstraintAtom, 0xa0
+    unsigned short m_motorType;
+    unsigned char m_motorIsEnabled, m_motorAxis;
+    unsigned short m_initializedOffset, m_previousTargetAngleOffset, m_correspondingAngLimitSolverResultOffset;
+    float m_targetAngle;
+    void* m_motor;
+    // hkAngFrictionConstraintAtom, 0xb4
+    unsigned short m_frictionType;
+    unsigned char m_frictionIsEnabled, m_firstFrictionAxis, m_numFrictionAxes;
     float m_maxFrictionTorque;
-    unsigned char pad_d0[2];
-    unsigned char m_d2;
-
+    // hkAngLimitConstraintAtom, 0xc0
+    unsigned short m_limitType;
+    unsigned char m_limitIsEnabled, m_limitAxis;
+    float m_minAngle, m_maxAngle, m_angularLimitsTauFactor;
+    // hk2dAngConstraintAtom, 0xd0
+    unsigned short m_2dAngType;
+    unsigned char m_freeRotationAxis;
+    hkLimitedHingeAtoms();
+};
+struct hkLimitedHingeConstraintData : hkConstraintData {
+    __declspec(align(16)) hkLimitedHingeAtoms m_atoms;
     hkLimitedHingeConstraintData();
 };
 
 hkLimitedHingeConstraintData::hkLimitedHingeConstraintData() {
     m_atoms.m_transformA.setIdentity();
     m_atoms.m_transformB.setIdentity();
-    m_minAngle = g_negPi_00f61a60;
-    m_d2 = 0;
-    m_c3 = 0;
-    m_maxAngle = g_pi_00f30dc0;
-    m_b7 = 0;
-    m_b8 = 1;
-    m_maxFrictionTorque = 1.0f;
-    m_a4 = 0x40;
-    m_a6 = 0x44;
-    m_a8 = 0x10;
-    m_bc = 0.0f;
-    m_a2 = 0;
-    m_b0 = 0;
-    m_ac = 0.0f;
-    m_a3 = 0;
+    m_atoms.m_minAngle = -3.14159265358979f;
+    m_atoms.m_freeRotationAxis = 0;
+    m_atoms.m_limitAxis = 0;
+    m_atoms.m_maxAngle = 3.14159265358979f;
+    m_atoms.m_firstFrictionAxis = 0;
+    m_atoms.m_numFrictionAxes = 1;
+    m_atoms.m_angularLimitsTauFactor = 1.0f;
+    m_atoms.m_initializedOffset = 0x40;
+    m_atoms.m_previousTargetAngleOffset = 0x44;
+    m_atoms.m_correspondingAngLimitSolverResultOffset = 0x10;
+    { float& friction = m_atoms.m_maxFrictionTorque; friction = 0.0f; }
+    m_atoms.m_motorIsEnabled = false;
+    m_atoms.m_motor = 0;
+    m_atoms.m_targetAngle = 0.0f;
+    m_atoms.m_motorAxis = 0;
 }

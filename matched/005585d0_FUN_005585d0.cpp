@@ -1,72 +1,122 @@
-// FUNCTION: 005585d0
-extern void* g_heapFree; // 0x011e86d8
-struct AllocDesc { int dummy; };
-extern AllocDesc g_allocDesc; // 0x011e86e0
-void* __cdecl operator new[](unsigned int bytes, AllocDesc& desc); // 0x004010e1
-void __stdcall Mem_Free(void* p, void* heap) throw(); // 0x00466680
-
-struct Elem12 {
-    int a;
-    int b;
-    int c;
-};
-
-struct Vec12 {
-    int count;
-    int allocCount;
-    Elem12* data;
+// STATUS: MATCH
+// Same types and shape as 00558710 (the version that appends n records).
+struct AllocDesc { int x; };
+extern AllocDesc g_allocDesc;                         // 0x011e86e0
+extern void* g_heap;                                  // 0x011e86d8
+void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+struct WS { char* s;
+  long* Rc() const { return (long*)(s - 4); }
+  WS() : s(0) {}
+  WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
+  WS& operator=(const WS& o) { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); s = o.s; if (s) InterlockedIncrement(Rc()); return *this; }
+  ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); } };
+struct Archive { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+                 virtual void Read(void* p, int n); };
+template<class T> struct Array {
+    T* data;
     int capacity;
-
-    __forceinline void Reserve(int newCap) {
-        if (newCap != capacity) {
-            if (newCap > 0) {
-                Elem12* newData = new (g_allocDesc) Elem12[newCap];
-                if (data) {
-                    int n = (count < capacity) ? count : capacity;
-                    while (n != 0) {
-                        --n;
-                        newData[n] = data[n];
-                    }
-                    Mem_Free(data, g_heapFree);
-                }
-                data = newData;
-            } else {
-                Mem_Free(data, g_heapFree);
-                data = 0;
+#ifdef ARR_DTOR
+    ~Array() { if (data) delete[] data; }
+    Array() : data(0), capacity(0) {}
+#endif
+    __forceinline void Resize(int n) { ResizeKeep(n, n); }
+    __forceinline void ResizeKeep(int n, int keep) {
+        if (n == capacity) return;
+        if (n > 0) {
+            T* nd = new (g_allocDesc) T[n];
+            if (data) {
+                int c = keep < capacity ? keep : capacity;
+                while (c) { --c; nd[c] = data[c]; }
+                delete[] data;
             }
-            capacity = newCap;
+            data = nd;
+        } else {
+            delete[] data;
+            data = 0;
+        }
+        capacity = n;
+    }
+    __forceinline void Alloc(int n) {
+        if (n == capacity) return;
+        if (n > 0) {
+            if (data) delete[] data;
+            capacity = n;
+            data = new (g_allocDesc) T[n];
+        } else {
+            delete[] data;
+            data = 0;
         }
     }
+    Array(const Array& o) : data(0), capacity(0) {
+        int n = o.capacity;
+        if (n > 0) {
+            const T* src = o.data;
+            capacity = n;
+            data = new (g_allocDesc) T[n];
+            for (int i = 0; i < capacity; i++) data[i] = src[i];
+        }
+    }
+    Array(const T& v, int n) : data(0), capacity(0) { Alloc(n); for (int i = 0; i < capacity; i++) data[i] = v; }
+    void Assign(int n, const T* src) { Alloc(n); for (int i = 0; i < capacity; i++) data[i] = src[i]; }
+    void Assign2(const T* src, int n) { Alloc(n); for (int i = 0; i < capacity; i++) data[i] = src[i]; }
+    void Fill2(const T& v, int n) { Alloc(n); for (int i = 0; i < capacity; i++) data[i] = v; }
+    void Fill(int n, const T& v) { Alloc(n); for (int i = 0; i < capacity; i++) data[i] = v; }
+    __forceinline Array& operator=(const Array& o) {
+        if (this != &o) {
+            int n = o.capacity;
+            if (n > 0) {
+                const T* src = o.data;
+                if (n != capacity) {
+                    if (data) delete[] data;
+                    capacity = n;
+                    data = new (g_allocDesc) T[n];
+                }
+                for (int i = 0; i < capacity; i++) data[i] = src[i];
+            } else if (data) {
+                delete[] data;
+                capacity = 0;
+                data = 0;
+            }
+        }
+        return *this;
+    }
+    void Grow(int i) { if (i >= capacity) Resize(i + 1); }
+    __forceinline void Append(const T& v) { int n = capacity; Resize(n + 1); data[n] = v; }
+    void SetSize(int n) { Resize(n); }
+};
+template<class T> Archive& operator>>(Archive& ar, Array<T>& a) {
+    int n; ar.Read(&n, 4); a.Resize(n); if (n > 0) ar.Read(a.data, a.capacity * sizeof(T)); return ar;
+}
+template<class T> struct Vec {
+    int count;
+    int reserved;
+    Array<T> arr;
+    __forceinline void Reserve(int n, const int& keep) { if (n > reserved) reserved = n; if (n > arr.capacity) arr.ResizeKeep(reserved, keep); }
+    __forceinline void SetCountF(int n) { Reserve(n, count); count = n; }
+    void SetCount(int n) { Reserve(n, count); count = n; }
+    void Grow(int i) { if (i >= count) SetCount(i + 1); }
+    __forceinline int PushBack(const T& v) { int n = count; Reserve(n + 1, n); count = n + 1; arr.data[n] = v; return n; }
+};
+inline int Max(int a, int b) { return a < b ? b : a; }
+struct E12 { int a; int b; int c; };
+struct Obj {
+    char pad_0[0x18]; int maxIdx;
+    char pad_1c[0x24c - 0x1c];
+    Vec<E12> vec;
+    E12* Append(int v);
 };
 
-struct Owner {
-    int pad0[6];
-    int highWater; // 0x18
-    int pad1[140];
-    Vec12 vec; // 0x24c
-
-    Elem12* Push(int val);
-};
-
-Elem12* Owner::Push(int val)
-{
-    int idx = vec.count;
-    if (idx == vec.allocCount) {
-        highWater++;
-        return 0;
-    }
-    if (highWater < idx) {
-        highWater = idx;
-    }
-    int next = idx + 1;
-    if (next > vec.allocCount) {
-        vec.allocCount = next;
-    }
-    if (next > vec.capacity) {
-        vec.Reserve(vec.allocCount);
-    }
-    vec.count = idx + 1;
-    Elem12* elem = &vec.data[idx];
-    elem->b = val;
-    return elem;
+// FUNCTION: 005585d0
+E12* Obj::Append(int v) {
+    int old = vec.count;
+    if (old == vec.reserved) { maxIdx++; return 0; }
+    maxIdx = Max(maxIdx, old);
+    vec.SetCountF(old + 1);
+    E12* p = &vec.arr.data[old];
+    p->b = v;
+    return p;
 }

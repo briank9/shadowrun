@@ -1,0 +1,3 @@
+00ab4500	100.0	120	3	/O2 /Gy /EHs-c- /GS-	improved from 56.1%: MATCH; setIdentity through operator()(i) as in 00aafe60, stock atom members, one ref-form store (friction = 0) fixes the tail order (seconds estimated)
+00b40c50	100.0	60	1	/O2 /Gy /EHs-c- /GS-	improved from 10.9%: MATCH on the first compile; hkSweptTransformUtil::warpToPosition with the types of 00b40da0 (seconds estimated)
+00bef1c0	100.0	120	2	/O2 /Gy /EHs-c- /GS-	improved from 7.9%: MATCH; header getters of 00bf5d30, inline header setup, copy loops as *d++ = *s++ (seconds estimated)

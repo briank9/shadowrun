@@ -1,51 +1,72 @@
+// STATUS: MATCH
 // FUNCTION: 0x00b40c50
-// STATUS: PARTIAL
 // FLAGS: /O2 /Gy /EHs-c- /GS-
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
+// DOES: [Physics] Teleports a rigid body's motion state to a new position without giving it any velocity.
+// Havok hkSweptTransformUtil::warpToPosition(position, motionState); types from 00b40da0.
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+  __forceinline void setZero4() { x = y = z = w = 0.0f; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void _setRotatedDir(const struct hkMatrix3& r, const hkVector4& v);
+};
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline const hkReal& operator()(int r, int c) const { return (&m_col0)[c](r); }
+};
+struct hkRotation : hkMatrix3 {
+};
+__forceinline void hkVector4::_setRotatedDir(const hkMatrix3& r, const hkVector4& v)
+{
+  hkReal v0 = v(0);
+  hkReal v1 = v(1);
+  hkReal v2 = v(2);
+  x = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
+  y = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
+  z = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
+  w = 0;
+}
+struct hkQuaternion {
+  hkVector4 m_vec;
+  __forceinline hkQuaternion& operator=(const hkQuaternion& q) { m_vec = q.m_vec; return *this; }
+};
+struct hkTransform {
+  hkRotation m_rotation;
+  hkVector4 m_translation;
+  __forceinline hkRotation& getRotation() { return m_rotation; }
+  __forceinline hkVector4& getTranslation() { return m_translation; }
+};
+struct hkSweptTransform {
+  hkVector4 m_centerOfMass0;     // +0x40
+  hkVector4 m_centerOfMass1;     // +0x50
+  hkQuaternion m_rotation0;      // +0x60
+  hkQuaternion m_rotation1;      // +0x70
+  hkVector4 m_centerOfMassLocal; // +0x80
+};
+struct hkMotionState {
+  hkTransform m_transform;       // +0x00
+  hkSweptTransform m_sweptTransform;  // +0x40
+  hkVector4 m_deltaAngle;        // +0x90
+  __forceinline hkSweptTransform& getSweptTransform() { return m_sweptTransform; }
+  __forceinline hkTransform& getTransform() { return m_transform; }
 };
 
-struct hkBody {
-    hkVec4 c0; // +0x00
-    hkVec4 c1; // +0x10
-    hkVec4 c2; // +0x20
-    hkVec4 p3; // +0x30
-    hkVec4 p4; // +0x40
-    hkVec4 p5; // +0x50
-    hkVec4 p6; // +0x60
-    hkVec4 p7; // +0x70
-    hkVec4 p8; // +0x80
-    hkVec4 p9; // +0x90
-};
+// FUNCTION: 00b40c50
+void warpToPosition(const hkVector4& position, hkMotionState& ms)
+{
+  hkSweptTransform& sweptTransform = ms.getSweptTransform();
 
-void __cdecl hk_00b40c50(const hkVec4* v, hkBody* b) {
-    b->p9.w = 0.0f;
-    b->p9.z = 0.0f;
-    b->p9.y = 0.0f;
-    b->p9.x = 0.0f;
-    b->p3.x = v->x;
-    b->p3.y = v->y;
-    b->p3.z = v->z;
-    b->p3.w = v->w;
-    float lx = b->p8.x;
-    float ly = b->p8.y;
-    float lz = b->p8.z;
-    float oldW = b->p4.w;
-    float rx = b->c1.x * ly + b->c0.x * lx + b->c2.x * lz;
-    float ry = b->c1.y * ly + b->c0.y * lx + b->c2.y * lz;
-    float rz = b->c1.z * ly + b->c0.z * lx + b->c2.z * lz;
-    b->p4.x = v->x + rx;
-    b->p4.y = v->y + ry;
-    b->p4.z = v->z + rz;
-    b->p4.w = v->w + 0.0f;
-    b->p5.x = b->p4.x;
-    b->p5.y = b->p4.y;
-    b->p5.z = b->p4.z;
-    b->p5.w = b->p4.w;
-    b->p6.x = b->p7.x;
-    b->p6.y = b->p7.y;
-    b->p6.z = b->p7.z;
-    b->p6.w = b->p7.w;
-    b->p4.w = oldW;
-    b->p5.w = 0.0f;
+  ms.m_deltaAngle.setZero4();
+  ms.getTransform().getTranslation() = position;
+
+  hkVector4 centerShift; centerShift._setRotatedDir(ms.getTransform().getRotation(), sweptTransform.m_centerOfMassLocal);
+  hkReal startTime = sweptTransform.m_centerOfMass0(3);
+  sweptTransform.m_centerOfMass0.setAdd4(position, centerShift);
+  sweptTransform.m_centerOfMass1 = sweptTransform.m_centerOfMass0;
+  sweptTransform.m_rotation0 = sweptTransform.m_rotation1;
+  sweptTransform.m_centerOfMass0(3) = startTime;
+  sweptTransform.m_centerOfMass1(3) = 0.0f;
 }

@@ -1,52 +1,74 @@
+// STATUS: MATCH
 // FUNCTION: 0x00bef1c0
-// STATUS: PARTIAL
 // FLAGS: /O2 /Gy /EHs-c- /GS-
-struct PacketIn {
-    int count;          // +0x00
-    float f04;          // +0x04
-    float f08;          // +0x08
-    char pad0c[0x10];   // +0x0c..0x1b
-    int* p1c;           // +0x1c
-    int p20;            // +0x20
-    char* p24;          // +0x24
-    float f28;          // +0x28
-    float f2c;          // +0x2c
+// DOES: [Physics] Writes the solver data of a chain of joints with motors (powered chain): header, body offsets, motor rows and the matrices of the system.
+// Types from 00bf5d30 (solver step) and 00ab5250 (buildJacobian, the caller).
+typedef float hkReal;
+struct hkVector4 { hkReal x, y, z, w; };
+struct hkMatrix3 { hkVector4 m_col0, m_col1, m_col2; };
+struct hkMatrix6 { hkMatrix3 m_m[2][2]; };
+struct hkVector8 { hkVector4 m_lin, m_ang; };
+struct hk1Lin2AngJacobian { hkVector4 m_linear0, m_angular[2]; };
+struct hk2AngJacobian { hkVector4 m_angular[2]; };
+struct Row { hkMatrix6 m_m[5]; };
+struct hkMotorRow { hkReal m_maxImpulse, m_minImpulse, m_targetVelocity, m_tau, m_damping; };
+struct hkMotorRows { unsigned char m_isEnabled; hkMotorRow m_motors[3]; };
+struct ChainHeader {
+    unsigned char m_type, m_pad01[3];
+    unsigned short m_numConstraints;                          // +0x04
+    unsigned char* m_flags;                                   // +0x08
+    int m_pad0c;
+    int m_sizeInBytes;                                        // +0x10
+    hkReal m_f14;
+    hkReal m_tau, m_damping;                                  // +0x18
+    // buffer behind the header: linear jacobians, angular jacobians, matrices, velocities, right hand sides, offsets, motors
+    __forceinline hk1Lin2AngJacobian* getLinJacobians() { return (hk1Lin2AngJacobian*)(this + 1); }
+    __forceinline hk2AngJacobian* getAngJacobians(int n) { return (hk2AngJacobian*)(getLinJacobians() + 3 * n); }
+    __forceinline Row* getMatrices(int n) { return (Row*)(getAngJacobians(n) + 3 * n); }
+    __forceinline hkVector8* getVelocities(int n) { return (hkVector8*)(getMatrices(n) + n); }
+    __forceinline hkVector8* getRhs(int n) { return getVelocities(n) + n + 1; }
+    __forceinline int* getAccumulatorOffsets(int n) { return (int*)(getRhs(n) + n); }
+    __forceinline hkMotorRows* getMotors(int n) { return (hkMotorRows*)(getAccumulatorOffsets(n) + n + 1); }
+    __forceinline static int getSize(int n) { return (0x20 + n * 0x534 + 0x24 + 0xf) & ~0xf; }
 };
-
-struct Block16 {
-    int d[16];
+struct hkChainDesc {
+    int m_numConstraints;
+    hkReal m_tau, m_damping;
+    hkReal m_f0c[4];
+    int* m_accumulatorOffsets;     // 0x1c
+    const void* m_accumulators;    // 0x20
+    hkMotorRows* m_motorRows;      // 0x24
+    hkReal m_zero;                 // 0x28
+    unsigned char* m_flags;        // 0x2c
 };
+struct hkConstraintQueryIn;
+struct hkConstraintQueryOut { void* m_jacobianSchemas; };
+void hk_00bee170(int numConstraints, const hkReal* diag, hkMotorRows* rows, const hk1Lin2AngJacobian* linear, const hk2AngJacobian* angular,
+                 const int* offsets, const void* accumulators, Row* matrices, int matricesSize);   // 0xbee170
 
-void __cdecl hk_00bee170(int count, void* p0c, void* p24, void* b1, void* b2, void* b3, int p20, void* b4, int sz); // 0xbee170
+__forceinline void initHeader(ChainHeader* h, int n, hkReal tau, hkReal damping, const int* offsets, const hkMotorRows* rows, unsigned char* flags) {
+    h->m_flags = flags;
+    *(hkReal*)h += 1.1920928955078125e-7f;
+    h->m_tau = tau;
+    h->m_damping = damping;
+    h->m_sizeInBytes = ChainHeader::getSize((unsigned short)n);
+    h->m_type = 0x1a;
+    h->m_numConstraints = (unsigned short)n;
+    int* dst = h->getAccumulatorOffsets(h->m_numConstraints);
+    for (int i = 0; i < n + 1; i++) *dst++ = *offsets++;
+    hkMotorRows* motors = h->getMotors(h->m_numConstraints);
+    for (int i = 0; i < n; i++) *motors++ = *rows++;
+}
 
-void __cdecl hk_00bef1c0(PacketIn* in, int unused, char** outPtr) {
-    int count = in->count;
-    char* p24 = in->p24;
-    float f04 = in->f04;
-    float f08 = in->f08;
-    int* p1c = in->p1c;
-    char* out = *outPtr;
-    *(float*)(out + 8) = in->f2c;
-    *(float*)out = *(float*)out + 1.1920929e-07f;
-    *(float*)(out + 0x18) = f04;
-    *(float*)(out + 0x1c) = f08;
-    int total = ((count & 0xffff) * 0x534 + 0x53) & ~0xf;
-    *(int*)(out + 0x10) = total;
-    out[0] = 0x1a;
-    *(short*)(out + 4) = (short)count;
-    int* dst = (int*)(out + (count & 0xffff) * 0x4f0 + 0x40);
-    for (int i = 0; i < count + 1; ++i) {
-        dst[i] = p1c[i];
-    }
-    Block16* bdst = (Block16*)(out + (*(unsigned short*)(out + 4)) * 0x4f4 + 0x44);
-    Block16* bsrc = (Block16*)p24;
-    for (int i = 0; i < count; ++i) {
-        bdst[i] = bsrc[i];
-    }
-    *(float*)(out + 0x14) = in->f28;
-    *(float*)(out + 8) = in->f2c;
-    unsigned short sc = *(unsigned short*)(out + 4);
-    hk_00bee170(in->count, &in->pad0c, in->p24, *outPtr + 0x20, *outPtr + 0x20 + count * 0x90,
-                out + sc * 0x4f0 + 0x40, in->p20, out + sc * 0xf0 + 0x20, count * 0x3c0);
-    *outPtr += *(int*)(out + 0x10);
+// FUNCTION: 00bef1c0
+void hkPoweredChainBuildJacobian(const hkChainDesc& desc, const hkConstraintQueryIn& in, hkConstraintQueryOut& out) {
+    ChainHeader* h = (ChainHeader*)out.m_jacobianSchemas;
+    int n = desc.m_numConstraints;
+    initHeader(h, n, desc.m_tau, desc.m_damping, desc.m_accumulatorOffsets, desc.m_motorRows, desc.m_flags);
+    h->m_f14 = desc.m_zero;
+    h->m_flags = desc.m_flags;
+    ChainHeader* o = (ChainHeader*)out.m_jacobianSchemas;
+    hk_00bee170(desc.m_numConstraints, desc.m_f0c, desc.m_motorRows, o->getLinJacobians(), o->getAngJacobians(n),
+                h->getAccumulatorOffsets(h->m_numConstraints), desc.m_accumulators, h->getMatrices(h->m_numConstraints), n * sizeof(Row));
+    out.m_jacobianSchemas = (char*)out.m_jacobianSchemas + h->m_sizeInBytes;
 }
