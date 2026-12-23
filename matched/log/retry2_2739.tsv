@@ -1,0 +1,1 @@
+00a3cc20	99.9	1271	2830	/O2 /Gy /GS-	improved from 6.4%: same length (1342); left: 1 instruction, sub ebx,2 where the original has add ebx,-2; compiles approx.

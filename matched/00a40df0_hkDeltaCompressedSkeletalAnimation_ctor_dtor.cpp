@@ -1,243 +1,257 @@
-// STATUS: 5.4% - timer read placed after a barrier as in the matched monitor-stream siblings; real translation from disassembly; delta-compressed animation chunk sampler with 4-wide x87 lerp loops)
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-extern "C" {
-    __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-    unsigned __int64 __rdtsc(void);
-    int __cdecl _ftol2_sse(double);
-}
-#pragma intrinsic(__rdtsc)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- 
+// DOES: [Animation] Samples a chunked delta-compressed skeletal animation at the given time: decompresses the blocks around the frame, interpolates the dynamic values and rebuilds the track transforms.
+// NOTE: more no-code knobs: in the timer macros TM<n> both arms of `if (r & 1)` do the same store; cl merges them after it has chosen the stack slots, so the stamp only counts one more reference.
+// NOTE: the _ReadWriteBarrier() before `count` only keeps the load of m_blockSize ahead of the load of m_numPoses.
+// NOTE: no-code knobs: `if (0) ExtUse(&ticks)` (timer stamp stays in memory) and J_(x) = x ? x : x (keeps alpha / 1-alpha as doubles in the loops).
+#include <intrin.h>
+#include <new>
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern "C" unsigned long g_tlsIdx;          // 0x195b8f8
+extern unsigned long g_hkThreadMemoryTls;   // 0x195b754
+typedef unsigned char hkUint8;
+typedef float hkReal;
 
-extern unsigned long g_hkMonitorTls;      // 0x195b8f8
-extern unsigned long g_hkThreadMemoryTls; // 0x195b754
+template<class T> __forceinline T mA(const T& x, const T& y) { return x > y ? y : x; }
+template<class T> __forceinline const T& mB(const T& x, const T& y) { return x > y ? y : x; }
+template<class T> __forceinline T mC(const T& x, const T& y) { return y < x ? y : x; }
+template<class T> __forceinline T mD(T x, T y) { return x > y ? y : x; }
+template<class T> __forceinline T mE(T x, const T& y) { return x > y ? y : x; }
+template<class T> __forceinline T mF(const T& x, T y) { return x > y ? y : x; }
+template<class T> __forceinline T mG(const T& x, const T& y) { if (x > y) return y; return x; }
+template<class T> __forceinline T mH(const T& x, const T& y) { T r = x; if (r > y) r = y; return r; }
+template<class T> __forceinline T mI(const T& x, const T& y) { return !(x > y) ? x : y; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+template<class T> __forceinline T K_(T x) { return x; }
+template<class T> __forceinline const T& Q_(const T& x) { return x; }
+struct RF { hkReal v; };
+__forceinline hkReal dv(const hkReal& a, const hkReal& b) { return a / b; }
+__forceinline double dd(const hkReal& a, const hkReal& b) { return a / b; }
+__forceinline hkReal fdl(const hkReal& d, int n) { return d / (hkReal)(unsigned)n; }
+__forceinline void gfd(const hkReal& time, int np, const hkReal& dur, int& frame, hkReal& r) { hkReal fd = dur / (hkReal)(unsigned)(np - 1); double ff = time / fd; frame = (int)ff; const int last = np - 2; if (frame > last) frame = last; r = (hkReal)(ff - frame); if (r > 1.0f) r = 1.0f; }
+void ExtV(double);
+template<class T> __forceinline T mC2(const T& x, T y) { return y < x ? y : x; }
+template<class T> __forceinline T mF2(const T& x, T y) { if (x > y) return y; return x; }
+template<class T> __forceinline T mF3(const T& x, T y) { return x <= y ? x : y; }
+template<class T> __forceinline T mR(const T& x, const T y) { const T& z = x; return z > y ? y : z; }
+template<class T> __forceinline T mS(const T& x, T y) { return y >= x ? x : y; }
+template<class T> __forceinline T mT(T y, const T& x) { return x > y ? y : x; }
+template<class T> __forceinline T mU(T y, const T& x) { return y < x ? y : x; }
+void ExtF(hkReal*);
+template<class T> __forceinline T min2(T x, T y) { return x < y ? x : y; }
+template<class T> __forceinline T min2r(const T& x, const T& y) { return x < y ? x : y; }
+template<class T> __forceinline const T& min2q(const T& x, const T& y) { return x < y ? x : y; }
+__forceinline hkReal lerp1(hkReal a, hkReal b, hkReal ia, hkReal t) { return a * ia + b * t; }
+__forceinline hkReal lerp2(const hkReal& a, const hkReal& b, const hkReal& ia, const hkReal& t) { return a * ia + b * t; }
+void ExtD(double*);
+__forceinline double lf(hkReal a, hkReal b, hkReal ia, double t) { return a * ia + b * t; }
+__forceinline double lg(hkReal a, hkReal b, double ia, double t) { return a * ia + b * t; }
+__forceinline double lh(double a, double b, double ia, double t) { return a * ia + b * t; }
+__forceinline double li(double a, double b, double ia, double t) { return b * t + a * ia; }
+__forceinline double lj(const hkReal& a, const hkReal& b, const hkReal& ia, const double& t) { return b * t + a * ia; }
+struct TimerEntry { const char* name; unsigned int tsc; unsigned int pad; };
+struct TimerListEntry { const char* name; unsigned int tsc; unsigned int pad; const char* nameOfFirstSplit; };
+struct TimerBuf { int pad; TimerEntry* cur; int pad8; TimerEntry* end; };
+void ExtUse(unsigned*); // never called: marks the timer stamp address-taken
+#define TIMER_MARK(label) do {                                            \
+    TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx);                      \
+    TimerEntry* e = tb->cur;                                              \
+    if (e < tb->end) {                                                    \
+        unsigned ticks; if (0) ExtUse(&ticks);                            \
+        e->name = (label);                                                \
+        _ReadWriteBarrier();                                              \
+        ticks = (unsigned)__rdtsc();                                      \
+        _ReadWriteBarrier();                                              \
+        e->tsc = ticks;                                                   \
+        tb->cur = e + 1;                                                  \
+    }                                                                     \
+} while (0)
+#define TIMER_LIST(label, first) do {                                     \
+    TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx);                      \
+    TimerListEntry* e = (TimerListEntry*)tb->cur;                         \
+    if ((TimerEntry*)e < tb->end) {                                       \
+        unsigned ticks; if (0) ExtUse(&ticks);                            \
+        e->name = (label);                                                \
+        e->nameOfFirstSplit = (first);                                    \
+        _ReadWriteBarrier();                                              \
+        ticks = (unsigned)__rdtsc();                                      \
+        _ReadWriteBarrier();                                              \
+        e->tsc = ticks;                                                   \
+        tb->cur = (TimerEntry*)(e + 1);                                   \
+    }                                                                     \
+} while (0)
 
-struct MonitorStream {
-    char* m_start;
-    char* m_end;
-    char* m_capacity;
-    char* m_capacityMinusMargin;
-};
-
-static __forceinline void TimerStart2(const char* a, const char* b) {
-    MonitorStream* s = (MonitorStream*)TlsGetValue(g_hkMonitorTls);
-    char* cur = s->m_end;
-    if (cur < s->m_capacityMinusMargin) {
-        *(const char**)cur = a;
-        *(const char**)(cur + 12) = b;
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        *(unsigned int*)(cur + 4) = t;
-        s->m_end = cur + 16;
-    }
-}
-
-static __forceinline void TimerStep(const char* a) {
-    MonitorStream* s = (MonitorStream*)TlsGetValue(g_hkMonitorTls);
-    char* cur = s->m_end;
-    if (cur < s->m_capacityMinusMargin) {
-        *(const char**)cur = a;
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        *(unsigned int*)(cur + 4) = t;
-        s->m_end = cur + 12;
-    }
-}
-
+#define TM0(label, first) do { TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx); TimerListEntry* e = (TimerListEntry*)tb->cur; if ((TimerEntry*)e < tb->end) { unsigned lo; if (0) ExtUse(&lo); e->name = (label); e->nameOfFirstSplit = (first); _ReadWriteBarrier(); unsigned r = (unsigned)__rdtsc(); if (r & 1) { _ReadWriteBarrier(); lo = r; } else { _ReadWriteBarrier(); lo = r; } _ReadWriteBarrier(); e->tsc = lo; tb->cur = (TimerEntry*)(e + 1); } } while (0)
+#define TM1(label) do { TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx); TimerEntry* e = tb->cur; if (e < tb->end) { unsigned lo; if (0) ExtUse(&lo); e->name = (label); _ReadWriteBarrier(); unsigned r = (unsigned)__rdtsc(); if (r & 1) { _ReadWriteBarrier(); lo = r; } else { _ReadWriteBarrier(); lo = r; } _ReadWriteBarrier(); e->tsc = lo; tb->cur = (TimerEntry*)(e + 1); } } while (0)
 struct hkThreadMemory {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void* allocateStack(int size);
-    virtual void deallocateStack(void* p);
-    char pad[0x1c];
-    char* m_stackCur;   // +0x20
-    char* m_stackPrev;  // +0x24
-    char* m_stackStart; // +0x28
-    char* m_stackEnd;   // +0x2c
-};
-
-static __forceinline void* hkAllocStack(int size) {
-    hkThreadMemory* m = (hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls);
-    int aligned = (size + 0x10) & -0x10;
-    char* p = m->m_stackCur;
-    if (p + aligned <= m->m_stackEnd) {
-        m->m_stackCur = p + aligned;
-        return p;
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void* onStackOverflow(int nbytes);           // +0x14
+    virtual void onStackUnderflow(void* ptr);            // +0x18
+    char pad_4[0x1c];
+    char* m_current;                                     // +0x20
+    int pad_24;
+    char* m_start;                                       // +0x28
+    char* m_end;                                         // +0x2c
+    static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+    __forceinline void deallocateStack(void* p) {
+        m_current = (char*)p;
+        if (p == m_start) onStackUnderflow(p);
     }
-    return m->allocateStack(aligned);
-}
-
-static __forceinline void hkFreeStack(void* p) {
-    hkThreadMemory* m = (hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls);
-    m->m_stackCur = (char*)p;
-    if ((char*)p == m->m_stackStart) {
-        m->deallocateStack(p);
+    __forceinline void* allocateStack(int nbytesin) {
+        int actualBytes = (nbytesin + 16) & (~((16) - 1));
+        char* p = m_current;
+        char* end = p + actualBytes;
+        if (end <= m_end) { m_current = end; return p; }
+        return onStackOverflow(actualBytes);
     }
+};
+template <class T> __forceinline T* hkAllocateStack(int n) {
+    hkThreadMemory& mem = hkThreadMemory::getInstance();
+    return (T*)mem.allocateStack(n * sizeof(T));
 }
-
-struct ChunkDesc {
-    int totalDOFs;          // +0x00
-    int numFramesPerBlock;  // +0x04
-    int numFramesInChunk;   // +0x08
-    unsigned char b0c;      // +0x0c
-    unsigned char b0d;      // +0x0d
-    unsigned char pad0e[2];
-    int pOffsets;           // +0x10
-    int pScales;            // +0x14
-    int pBitWidths;         // +0x18
-    int pData;              // +0x1c
+template <class T> __forceinline void hkDeallocateStack(T* const& ptr) {
+    hkThreadMemory& mem = hkThreadMemory::getInstance();
+    mem.deallocateStack((void*)ptr);
+}
+template <class T> struct hkLocalBuffer {
+    T* m_data;
+    __forceinline hkLocalBuffer(int n) { m_data = hkAllocateStack<T>(n); }
+    __forceinline ~hkLocalBuffer() { hkDeallocateStack<T>(m_data); }
+    __forceinline T& operator[](int i) { return m_data[i]; }
+    __forceinline T* begin() { return m_data; }
 };
 
-struct AnimObj {
-    virtual void v00();
-    unsigned short m_memSize;   // +0x04
-    unsigned short m_refCount;  // +0x06
-    float m_duration;           // +0x0c
-    char pad10[0x10];
-    int m_numFrames;            // +0x20
-    int m_maxFramesPerBlock;    // +0x24
-    unsigned char m_b28;        // +0x28
-    unsigned char m_b29;        // +0x29
-    unsigned char pad2a[2];
-    int m_off30;                // +0x30
-    int m_off34;                // +0x34
-    int m_off38;                // +0x38
-    int m_off3c;                // +0x3c
-    int m_off40;                // +0x40
-    int m_off44;                // +0x44
-    int m_off48;                // +0x48
-    int m_off4c;                // +0x4c
-    int m_off50;                // +0x50
-    unsigned int m_lastBlock;   // +0x54
+struct QuantizationFormat {
+    hkUint8 m_maxBitWidth;
+    hkUint8 m_preserved;
+    hkReal m_scale;
+    hkReal m_offset;
 };
-
-struct SampleCtx {
-    AnimObj* m_anim;            // +0x00
-    int pad04[2];
-    int m_basePtr;              // +0x0c
-    int pad10[2];
-    int m_chunk0Base;           // +0x18
-    unsigned int m_chunk0Idx;   // +0x1c
-    unsigned char m_chunk0Off;  // +0x20
-    unsigned char pad21[3];
-    int m_chunk1Base;           // +0x24
-    unsigned int m_chunk1Idx;   // +0x28
-    unsigned char m_chunk1Off;  // +0x2c
+struct BlockInfo {               // passed by value (0x20 bytes)
+    unsigned m_numTracks;
+    int m_stride;                // reals between two output tracks
+    int m_numSamples;
+    hkUint8 m_preserved;
+    hkUint8 m_maxBitWidth;
+    const hkReal* m_offsets;
+    const hkReal* m_scales;
+    const hkUint8* m_bitWidths;
+    const hkUint8* m_data;
 };
+int getSizeInBytes(int numSamples, const QuantizationFormat& format);                                // 00aa33a0
+void dequantize(const hkUint8* src, const QuantizationFormat& format, hkReal* dst, int numSamples);  // 00aa2c30
+void inverseTransform(hkReal* data, int numSamples);                                                 // 00aa3740
 
-struct StaticDofCounts {
-    int a, b, c;
-};
-
-struct RecompArg {
-    void* outPose;
-    int staticA;
-    int staticB;
-};
-
-void __cdecl hk_00a44e50(int src, void* outPose, StaticDofCounts* counts);
-void __cdecl hk_00a40a80(ChunkDesc desc);
-void __cdecl hk_00a45810(RecompArg* arg, float* dofs, int count);
-
-// FUNCTION: 00a40df0
-void __cdecl hk_00a40df0(float time, void* outPose, int unused, SampleCtx* ctx, int mode)
+// 00a40a80: takes out in eax, the BlockInfo by value on the stack
+static __declspec(noinline) void readBlock(BlockInfo info, hkReal* out)
 {
-    AnimObj* anim = ctx->m_anim;
-    if (anim) {
-        anim->m_refCount = 1;
-        // vtable init simulated via virtual class
+    QuantizationFormat format;
+    format.m_preserved = info.m_preserved;
+    const hkUint8* const data = info.m_data;
+    int offset = 0;
+    for (unsigned i = 0; i < info.m_numTracks; ++i) {
+        format.m_offset = info.m_offsets[i];
+        format.m_scale = info.m_scales[i];
+        format.m_maxBitWidth = info.m_bitWidths ? info.m_bitWidths[i] : info.m_maxBitWidth;
+        dequantize(data + offset, format, out, info.m_numSamples);
+        inverseTransform(out, info.m_numSamples);
+        out += info.m_stride;
+        offset += getSizeInBytes(info.m_numSamples, format);
     }
-    TimerStart2("LtSampleDeltaChunk", "StStaticD");
+}
 
-    int base = ctx->m_basePtr;
-    int staticA = anim->m_off44 + base;
-    int staticB = anim->m_off4c + base;
-    StaticDofCounts counts;
-    hk_00a44e50(staticA, outPose, &counts);
-    int totalDOFs = counts.a + counts.b + counts.c;
+struct hkQsTransform;
+struct DofCounts { int m_pad[6]; int m_translation, m_rotation, m_scale; int m_pad2[4]; };  // 0x34 bytes
+void getNumDynamicDofs(const unsigned short* masks, unsigned numTracks, DofCounts* out);             // 00a44e50
+struct MaskInfo { unsigned m_numTracks; const unsigned short* m_masks; const hkReal* m_static; };
+void recompose(const MaskInfo* info, const hkReal* dynamicDofs, hkQsTransform* out);                 // 00a45810
 
-    TimerStep("StDecompressDChunk");
-
-    int numFrames = anim->m_numFrames;
-    float frameDur = anim->m_duration / (float)(numFrames - 1);
-    float fFrame = time / frameDur;
-    int frameIdx = (int)fFrame;
-    if (frameIdx > numFrames - 2) frameIdx = numFrames - 2;
-    float frac = fFrame - (float)frameIdx;
-    if (frac > 1.0f) frac = 1.0f;
-    float invFrac = 1.0f - frac;
-
-    int blockFrames = anim->m_maxFramesPerBlock;
-    float* chunkBuf = (float*)hkAllocStack(blockFrames * totalDOFs * 4);
-    float* outDofs = (float*)hkAllocStack(totalDOFs * 4);
-
-    ChunkDesc desc;
-    desc.totalDOFs = totalDOFs;
-    desc.numFramesPerBlock = anim->m_maxFramesPerBlock;
-    desc.numFramesInChunk = (anim->m_numFrames < anim->m_maxFramesPerBlock) ? anim->m_numFrames : anim->m_maxFramesPerBlock;
-    if (ctx->m_chunk0Idx < anim->m_lastBlock) {
-        desc.numFramesInChunk = anim->m_numFrames % anim->m_maxFramesPerBlock;
+enum hkFinishLoadedObjectFlag { hkFinishLoadedObject = 1 };
+struct hkBaseObject { virtual ~hkBaseObject(); };
+struct hkReferencedObject : hkBaseObject {
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+    __forceinline hkReferencedObject(hkFinishLoadedObjectFlag) : m_referenceCount(1) {}
+    __forceinline void* operator new(unsigned, void* p) { return p; }
+    __forceinline void operator delete(void*, void*) {}
+    void operator delete(void*);
+};
+struct hkSkeletalAnimation : hkReferencedObject {
+    int m_type;                 // +0x08
+    hkReal m_duration;          // +0x0c
+    unsigned m_numTracks;       // +0x10
+    int pad14[3];
+    __forceinline hkSkeletalAnimation(hkFinishLoadedObjectFlag f) : hkReferencedObject(f) {}
+};
+struct hkDeltaCompressedSkeletalAnimation : hkSkeletalAnimation {
+    int m_numPoses;             // +0x20
+    int m_blockSize;            // +0x24
+    hkUint8 m_maxBitWidth;      // +0x28
+    hkUint8 m_preserved;        // +0x29
+    unsigned m_numDynamicDofs;  // +0x2c
+    int m_offsetIdx;            // +0x30, offsets into the data buffer
+    int m_scaleIdx;             // +0x34
+    int m_bitWidthIdx;          // +0x38
+    int m_3c;
+    int m_40;
+    int m_staticMaskIdx;        // +0x44
+    int m_48;
+    int m_staticDofsIdx;        // +0x4c
+    int m_50;
+    unsigned m_54;
+    int m_58;
+    const hkUint8* m_buffer;    // +0x5c
+    virtual ~hkDeltaCompressedSkeletalAnimation();
+    __forceinline hkDeltaCompressedSkeletalAnimation(hkFinishLoadedObjectFlag f) : hkSkeletalAnimation(f) {}
+};
+struct Chunk { const hkUint8* m_data; unsigned m_index; hkUint8 m_offset; };
+struct ChunkContext {
+    hkDeltaCompressedSkeletalAnimation* m_animation;           // +0x00
+    int pad4[2];
+    const hkUint8* m_buffer;    // +0x0c
+    int pad10[2];
+    Chunk m_chunks[2];          // +0x18
+};
+// FUNCTION: 00a40df0
+void sampleDelta(hkReal time, unsigned numTracks, hkQsTransform* out, const ChunkContext* ctx, int mode)
+{
+    const hkDeltaCompressedSkeletalAnimation* anim2 = new (ctx->m_animation) hkDeltaCompressedSkeletalAnimation(hkFinishLoadedObject); const hkDeltaCompressedSkeletalAnimation* anim = anim2;
+    TM0("LtSampleDeltaChunk", "StStaticD");
+    const hkUint8* buffer = ctx->m_buffer;
+    const unsigned short* masks = (const unsigned short*)(buffer + anim->m_staticMaskIdx);
+    const hkReal* staticDofs = (const hkReal*)(buffer + anim->m_staticDofsIdx);
+    unsigned numDofs;
+    { DofCounts counts; getNumDynamicDofs(masks, numTracks, &counts); numDofs = counts.m_translation + counts.m_rotation + counts.m_scale; }
+    TM1("StDecompressDChunk");
+    const int np = anim->m_numPoses; hkReal fdA[1]; fdA[0] = anim->m_duration / (hkReal)(unsigned)(np - 1); const hkReal& frameDelta = fdA[0]; const double ff = time / frameDelta; int frame = (int)ff; const int last = np - 2; if (frame > last) frame = last; hkReal r = (hkReal)(ff - frame); if (r > 1.0f) r = 1.0f; const double alpha = r; const hkReal invAlpha = (hkReal)(1.0f - alpha);
+    { hkLocalBuffer<hkReal> blockBuffer(anim->m_blockSize * numDofs);
+    hkLocalBuffer<hkReal> dofBuffer(numDofs);
+    hkReal* __restrict blockData = blockBuffer.begin();
+    hkReal* __restrict dofs = dofBuffer.begin();
+    BlockInfo info;
+    const int bs = anim->m_blockSize; _ReadWriteBarrier(); const int count = mF<int>(bs, anim->m_numPoses); info.m_numSamples = count;
+    info.m_numTracks = numDofs;
+    if (ctx->m_chunks[0].m_index < anim->m_54) info.m_numSamples = anim->m_numPoses % anim->m_blockSize;
+    info.m_stride = anim->m_blockSize;
+    info.m_preserved = anim->m_preserved;
+    info.m_maxBitWidth = anim->m_maxBitWidth;
+    info.m_offsets = (const hkReal*)(buffer + anim->m_offsetIdx);
+    info.m_scales = (const hkReal*)(buffer + anim->m_scaleIdx);
+    info.m_bitWidths = (const hkUint8*)(buffer + anim->m_bitWidthIdx);
+    if (mode == 3) { info.m_data = ctx->m_chunks[0].m_data + ctx->m_chunks[0].m_offset;
+    readBlock(info, blockData);
+    int index = frame % anim->m_blockSize;
+ for (unsigned i = 0; i < numDofs; ++i) { const double ia = invAlpha; dofs[i] = (hkReal)(blockData[index] * ia + blockData[index + 1] * J_(alpha)); index += anim->m_blockSize; } } else { info.m_data = ctx->m_chunks[0].m_data + ctx->m_chunks[0].m_offset;
+    readBlock(info, blockData);
+    int index = frame % anim->m_blockSize;
+ for (unsigned i = 0; i < numDofs; ++i) { const double x = blockData[index]; const double ia = invAlpha; dofs[i] = (hkReal)(x * J_(ia)); index += anim->m_blockSize; }
+    info.m_data = ctx->m_chunks[1].m_data + ctx->m_chunks[1].m_offset;
+    if (ctx->m_chunks[1].m_index < anim->m_54) info.m_numSamples = anim->m_numPoses % anim->m_blockSize;
+    readBlock(info, blockData);
+    
+    index = 0; for (unsigned i = 0; i < numDofs; ++i) { dofs[i] += blockData[index] * alpha; index += anim->m_blockSize; } }
+    TIMER_MARK("StRecomposeDChunk");
+    MaskInfo mi; mi.m_numTracks = numTracks; mi.m_static = staticDofs; mi.m_masks = masks; recompose(&mi, dofs, out);
     }
-    desc.b0c = anim->m_b29;
-    desc.b0d = anim->m_b28;
-    desc.pOffsets = anim->m_off30 + base;
-    desc.pScales = anim->m_off34 + base;
-    desc.pBitWidths = anim->m_off38 + base;
-
-    if (mode == 3) {
-        desc.pData = ctx->m_chunk0Base + ctx->m_chunk0Off;
-        hk_00a40a80(desc);
-        int localFrame = frameIdx % anim->m_maxFramesPerBlock;
-        int stride = anim->m_maxFramesPerBlock;
-        int i = 0;
-        for (; i + 3 < totalDOFs; i += 4) {
-            outDofs[i]     = chunkBuf[localFrame] * invFrac + chunkBuf[localFrame + 1] * frac; localFrame += stride;
-            outDofs[i + 1] = chunkBuf[localFrame] * invFrac + chunkBuf[localFrame + 1] * frac; localFrame += stride;
-            outDofs[i + 2] = chunkBuf[localFrame] * invFrac + chunkBuf[localFrame + 1] * frac; localFrame += stride;
-            outDofs[i + 3] = chunkBuf[localFrame] * invFrac + chunkBuf[localFrame + 1] * frac; localFrame += stride;
-        }
-        for (; i < totalDOFs; i++) {
-            outDofs[i] = chunkBuf[localFrame] * invFrac + chunkBuf[localFrame + 1] * frac;
-            localFrame += stride;
-        }
-    } else {
-        desc.pData = ctx->m_chunk0Base + ctx->m_chunk0Off;
-        hk_00a40a80(desc);
-        int localFrame = frameIdx % anim->m_maxFramesPerBlock;
-        int stride = anim->m_maxFramesPerBlock;
-        int i = 0;
-        for (; i + 3 < totalDOFs; i += 4) {
-            outDofs[i]     = chunkBuf[localFrame] * invFrac; localFrame += stride;
-            outDofs[i + 1] = chunkBuf[localFrame] * invFrac; localFrame += stride;
-            outDofs[i + 2] = chunkBuf[localFrame] * invFrac; localFrame += stride;
-            outDofs[i + 3] = chunkBuf[localFrame] * invFrac; localFrame += stride;
-        }
-        for (; i < totalDOFs; i++) {
-            outDofs[i] = chunkBuf[localFrame] * invFrac;
-            localFrame += stride;
-        }
-        desc.pData = ctx->m_chunk1Base + ctx->m_chunk1Off;
-        if (ctx->m_chunk1Idx < anim->m_lastBlock) {
-            desc.numFramesInChunk = anim->m_numFrames % stride;
-        }
-        hk_00a40a80(desc);
-        localFrame = 0;
-        i = 0;
-        for (; i + 3 < totalDOFs; i += 4) {
-            outDofs[i]     += chunkBuf[localFrame] * frac; localFrame += anim->m_maxFramesPerBlock;
-            outDofs[i + 1] += chunkBuf[localFrame] * frac; localFrame += anim->m_maxFramesPerBlock;
-            outDofs[i + 2] += chunkBuf[localFrame] * frac; localFrame += anim->m_maxFramesPerBlock;
-            outDofs[i + 3] += chunkBuf[localFrame] * frac; localFrame += anim->m_maxFramesPerBlock;
-        }
-        for (; i < totalDOFs; i++) {
-            outDofs[i] += chunkBuf[localFrame] * frac;
-            localFrame += anim->m_maxFramesPerBlock;
-        }
-    }
-
-    TimerStep("StRecomposeDChunk");
-    RecompArg recomp;
-    recomp.outPose = outPose;
-    recomp.staticA = staticA;
-    recomp.staticB = staticB;
-    hk_00a45810(&recomp, outDofs, totalDOFs);
-
-    hkFreeStack(outDofs);
-    hkFreeStack(chunkBuf);
-    TimerStep("");
+    TIMER_MARK("lt");
 }
