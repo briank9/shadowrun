@@ -1,97 +1,111 @@
-// STATUS: 3.4% frame (ebp + 16-byte align), the clamp min/max x87 select chain and the child vtable call order are not reproduced; struct layout and call order are a first guess
-// CustomCachingShapePhantom::vf0C: copies 4 floats of the first arg into +0xa0, calls a virtual on the child at +0x10,
-// builds a clamped delta box from the two input boxes, calls Net_BuildAndSendTlsMessage, then calls a virtual on each
-// entry of the list at +0x130 (count at +0x134).
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-
-struct ShapeChild {
-  virtual void vf0();
-  virtual void vf1();
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
-  virtual void vf5();
-  virtual void Query(float* out, float value, float* extra);   // slot 6 (+0x18)
-};
-
-struct ShapeEntryObj {
-  virtual void vf0();
-  virtual void vf1();
-  virtual void vf2();
-  virtual void vf3();
-  virtual void Call(void* self, unsigned int arg, float* box, unsigned int a, unsigned int b);  // slot 4 (+0x10)
-};
-
-struct ShapeEntry {
-  void* obj;                  // +0x0
-  unsigned int arg;           // +0x4
-};
-
-struct CustomCachingShapePhantom {
-  char pad_0[0x8];
-  char* owner;               // +0x8 (owner->+0x68 is a float array)
-  ShapeChild* child;         // +0x10
-  char pad_14[0x5c];
-  float field_70[4];         // +0x70 (out box)
-  float field_a0;            // +0xa0 (copied box, 4 floats)
-  float field_a4;
-  float field_a8;
-  float field_ac;
-  char pad_b0[0x80];
-  ShapeEntry* entries;       // +0x130
-  int count;                 // +0x134
-
-  void vf0C(float* param_2, float* param_3, unsigned int param_4, unsigned int param_5);
-};
-
-void __cdecl Net_BuildAndSendTlsMessage(float* msg);
-float __cdecl CIsqrt_f(float v);
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Moves a caching shape phantom to a new position, updates its bounds to cover the whole cast path, and linear casts its shape against every overlapping collidable.
 // FUNCTION: 00abe7b0
-void CustomCachingShapePhantom::vf0C(float* param_2, float* param_3, unsigned int param_4, unsigned int param_5) {
-  field_a0 = param_2[0];
-  field_a4 = param_2[1];
-  field_a8 = param_2[2];
-  field_ac = param_2[3];
-
-  float local_70_arr[4];
-  float* box = (float*)(&field_70[0]);
-  child->Query(box, *(float*)(*(int*)(owner + 0x68) + 4) * 0.5f + param_3[5], local_70_arr);
-
-  float dx = param_3[0] - param_2[0];
-  float dy = param_3[1] - param_2[1];
-  float dz = param_3[2] - param_2[2];
-  float dw = param_3[3] - param_2[3];
-
-  float neg[4], pos[4];
-  neg[0] = dx <= 0.0f ? dx : 0.0f;
-  neg[1] = dy <= 0.0f ? dy : 0.0f;
-  neg[2] = dz <= 0.0f ? dz : 0.0f;
-  neg[3] = dw <= 0.0f ? dw : 0.0f;
-  pos[0] = 0.0f <= dx ? dx : 0.0f;
-  pos[1] = 0.0f <= dy ? dy : 0.0f;
-  pos[2] = 0.0f <= dz ? dz : 0.0f;
-  pos[3] = 0.0f <= dw ? dw : 0.0f;
-
-  float msg[8];
-  msg[0] = field_70[0] + neg[0];
-  msg[1] = field_70[1] + neg[1];
-  msg[2] = field_70[2] + neg[2];
-  msg[3] = field_70[3] + neg[3];
-  msg[4] = msg[4] + pos[0];
-  msg[5] = msg[5] + pos[1];
-  msg[6] = msg[6] + pos[2];
-  msg[7] = msg[7] + pos[3];
-  Net_BuildAndSendTlsMessage(msg);
-
-  unsigned char* owner_box = (unsigned char*)owner;
-  float* src = *(float**)(owner_box + 0x68);
-  float radius = CIsqrt_f(src[0] * src[0] + src[1] * src[1] + src[3] * src[3]);
-  src[4] = radius;
-
-  int i = count;
-  while (--i >= 0) {
-    ShapeEntryObj* o = (ShapeEntryObj*)entries[i].obj;
-    o->Call(&child, entries[i].arg, src, param_4, param_5);
-  }
+typedef float hkReal;
+#include <math.h>
+namespace hkMath { __forceinline hkReal sqrt(hkReal r) { return ::sqrtf(r); } }
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+    __forceinline void setZero4() { setAll(0.0f); }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline void setMin4(const hkVector4& a, const hkVector4& b) { x = a.x < b.x ? a.x : b.x; y = a.y < b.y ? a.y : b.y; z = a.z < b.z ? a.z : b.z; w = a.w < b.w ? a.w : b.w; }
+    __forceinline void setMax4(const hkVector4& a, const hkVector4& b) { x = a.x > b.x ? a.x : b.x; y = a.y > b.y ? a.y : b.y; z = a.z > b.z ? a.z : b.z; w = a.w > b.w ? a.w : b.w; }
+    __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+    __forceinline hkReal length3() const { return hkMath::sqrt(lengthSquared3()); }
+};
+struct hkTransform { hkVector4 m_col[3]; hkVector4 m_translation; __forceinline void setTranslation(const hkVector4& t) { m_translation = t; } };
+struct hkAabb { hkVector4 m_min, m_max; };
+struct hkShape {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+    virtual void getAabb(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const;
+    int m_pad4, m_pad8;
+    int m_type;
+    __forceinline int getType() const { return m_type; }
+};
+struct hkCollidable { const hkShape* m_shape; __forceinline const hkShape* getShape() const { return m_shape; } };
+struct hkCdPointCollector;
+struct hkLinearCastInput { hkVector4 m_to; hkReal m_maxExtraPenetration; hkReal m_startPointTolerance; };
+extern const hkReal HK_REAL_EPSILON_;
+struct hkCollisionDispatcher;
+struct hkCollisionInput {
+    hkCollisionDispatcher* m_dispatcher;
+    hkReal m_tolerance;
+    int m_filter;
+    int m_convexListFilter;
+    int m_createPredictiveAgents;
+    __forceinline hkReal getTolerance() const { return m_tolerance; }
+};
+struct __declspec(align(16)) hkWorldCollisionInput : hkCollisionInput { char m_pad14[0x24]; int m_config; };
+struct hkLinearCastCollisionInput : hkCollisionInput {
+    hkVector4 m_path;
+    hkReal m_maxExtraPenetration;
+    hkReal m_cachedPathLength;
+    int m_config;
+    __forceinline hkLinearCastCollisionInput() : m_maxExtraPenetration(1.1920929e-07f) {}
+    __forceinline void set(const hkWorldCollisionInput& input) { *(hkCollisionInput*)this = input; m_config = input.m_config; }
+    __forceinline void setPathAndTolerance(const hkVector4& path, hkReal tolerance) { m_path = path; m_cachedPathLength = path.length3(); m_tolerance = tolerance; }
+};
+typedef void (__cdecl *hkLinearCastFunc)(const hkCollidable& a, const hkCollidable& b, const hkLinearCastCollisionInput& input, hkCdPointCollector& collector, hkCdPointCollector* startCollector);
+struct hkCollisionDispatcher {
+    struct Funcs { hkLinearCastFunc m_linearCast; int m_pad[4]; };
+    char m_pad0[0x194];
+    unsigned char m_agentTypes[32][32];
+    char m_pad594[0x9a0 - 0x594];
+    Funcs m_agentFuncs[1];
+    __forceinline hkLinearCastFunc getLinearCastFunc(int a, int b) const { return m_agentFuncs[m_agentTypes[a][b]].m_linearCast; }
+};
+struct hkWorld {
+    char m_pad0[0x68];
+    hkWorldCollisionInput* m_collisionInput;
+    int m_pad6c;
+    hkCollisionDispatcher* m_collisionDispatcher;
+};
+template <typename T> struct hkArray { T* m_data; int m_size; int m_cap; __forceinline int getSize() const { return m_size; } __forceinline T& operator[](int i) { return m_data[i]; } };
+struct hkCollisionAgent {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void linearCast(const hkCollidable& a, const hkCollidable& b, const hkLinearCastCollisionInput& input, hkCdPointCollector& collector, hkCdPointCollector* startCollector);
+};
+struct hkCollisionDetail { hkCollisionAgent* m_agent; const hkCollidable* m_collidable; };
+struct hkCustomCachingShapePhantom {
+    int m_vt, m_pad4;
+    hkWorld* m_world;
+    int m_padc;
+    hkCollidable m_collidable;
+    char m_pad14[0x5c];
+    hkTransform m_transform;
+    char m_padb0[0x80];
+    hkArray<hkCollisionDetail> m_collisionDetails;
+    void setAabb(const hkAabb& aabb); // 00ac4190
+    void setPositionAndLinearCast(const hkVector4& position, const hkLinearCastInput& input, hkCdPointCollector& castCollector, hkCdPointCollector* startCollector);
+};
+void hkCustomCachingShapePhantom::setPositionAndLinearCast(const hkVector4& position, const hkLinearCastInput& input, hkCdPointCollector& castCollector, hkCdPointCollector* startCollector)
+{
+    m_transform.setTranslation(position);
+    hkAabb aabb;
+    hkReal halfTolerance = hkReal(0.5 * m_world->m_collisionInput->getTolerance());
+    hkReal radius = halfTolerance + input.m_startPointTolerance;
+    m_collidable.getShape()->getAabb(m_transform, radius, aabb);
+    hkVector4 path;
+    path.setSub4(input.m_to, position);
+    {
+        hkVector4 zero; zero.setZero4();
+        hkVector4 pathMin; pathMin.setMin4(zero, path);
+        hkVector4 pathMax; pathMax.setMax4(zero, path);
+        aabb.m_min.add4(pathMin);
+        aabb.m_max.add4(pathMax);
+    }
+    setAabb(aabb);
+    hkLinearCastCollisionInput lcInput;
+    lcInput.set(*m_world->m_collisionInput);
+    lcInput.setPathAndTolerance(path, input.m_startPointTolerance);
+    lcInput.m_maxExtraPenetration = input.m_maxExtraPenetration;
+    for (int i = m_collisionDetails.getSize() - 1; i >= 0; i--) {
+        hkCollisionDetail& det = m_collisionDetails[i];
+        det.m_agent->linearCast(m_collidable, *det.m_collidable, lcInput, castCollector, startCollector);
+    }
 }

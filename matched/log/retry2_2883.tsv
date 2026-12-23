@@ -1,0 +1,1 @@
+00af5a70	89.9	420	277	/O2 /Gy /GS- /EHs-c-	improved from 8.7%: hkpBvTreeAgent3::process, same size (2027). Left: the shape pointer is spilled later in the original, and scalar stack slots. Seconds are an estimate; compiles is the counted number of variants.

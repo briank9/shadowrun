@@ -1,0 +1,1 @@
+00af2980	100.0	420	298	/O2 /Gy /GS- /EHs-c-	improved from 10.9%: MATCH. hkpCapsuleTriangleAgent3::process with stock transformPoints; inline addContactPoint wrapper; no-code reads of endPoints in the second timer fix the 16-byte slot order. constcheck and refcheck clean. Seconds are an estimate; compiles is the counted number of variants.
