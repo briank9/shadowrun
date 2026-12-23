@@ -1,0 +1,1 @@
+00911680	72.2	2400	450	/O2 /Gy /EHsc /arch:SSE2	unchanged: the second loop keeps the id in esi for the table index but compares with ref.id read again from its slot; a named key gives at best 59.9%; 450 variants. Seconds and compiles estimated

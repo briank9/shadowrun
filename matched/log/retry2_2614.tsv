@@ -1,0 +1,1 @@
+008d9cb0	64.4	1800	670	/O2 /Gy /EHsc	improved from 61.3%: first lookup written out, explicit Transform copy, all stack slots right; reading the slot without volatile gives the original compare with ebx (14 differing instructions, 1081 bytes, 43.1%); left: element address in the copy loop. Seconds and compiles estimated

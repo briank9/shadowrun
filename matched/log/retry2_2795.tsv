@@ -1,0 +1,1 @@
+00741e10	92.3	900	414	/O2 /Gy /EHsc /arch:SSE2	improved from 60.7%: range tests as an if / else if chain with direct member reads; left: zero register edi instead of ebp after the second list, 4 bytes too long. Seconds and compiles estimated

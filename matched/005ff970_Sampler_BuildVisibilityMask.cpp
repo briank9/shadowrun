@@ -1,4 +1,5 @@
-// STATUS: 69.6% Register choices and shift reuse diverge after the initial trace. Full size 1795, TSV omits 3 jump bytes.
+// STATUS: 77.3% - manager load order in the prologue, push order around Matches and InBox, and two extra and-31 masks differ.
+// NOTE: the shift count is written as i & 31 at three tests; a plain 1 << i leaves 8 differing instructions but is 5 bytes shorter.
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -56,6 +57,7 @@ struct TileManager {
     MapArray maps[2];
     char pad40[0xf8 - 0x40];
     Shape* shapes;
+    Shape& ShapeOf(int i) { return shapes[i]; }
     Map* GetMap(int);                          // 0x5be950
     void Set(Target*, int);                    // 0x594660
     void Clear(Target*);                       // 0x594690
@@ -121,14 +123,14 @@ void TileEntry::Sampler_BuildVisibilityMask(const Target* from)
                 words.Set(i, 0xffa);
                 continue;
             }
-            int bit = 1 << i;
-            mask |= bit;
+            mask |= 1 << i;
+            unsigned short bit = 1 << i;
             if (map->InBox(point))
                 words.Set(i, 0xff2);
-            if (Manager()->shapes[map->shape].InBox(point)) {
+            if (Manager()->ShapeOf(map->shape).InBox(point)) {
                 if (!(raised & (1 << (i & 31))))
                     words.Set(i, 0xff2);
-            } else if (Manager()->shapes[map->shape].HitsEdges(point)) {
+            } else if (Manager()->ShapeOf(map->shape).HitsEdges(point)) {
                 words.Set(i, 0xff1);
                 blocked |= bit;
             }
@@ -174,7 +176,7 @@ void TileEntry::Sampler_BuildVisibilityMask(const Target* from)
                     mask |= bit;
                 }
             }
-        } else if (Manager()->shapes[map->shape].HitsEdges(point)) {
+        } else if (Manager()->ShapeOf(map->shape).HitsEdges(point)) {
             mask |= 1 << i;
             blocked |= 1 << i;
             words.Set(i, 0xff1);

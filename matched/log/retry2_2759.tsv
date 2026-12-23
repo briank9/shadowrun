@@ -1,0 +1,1 @@
+007b3500	93.7	1200	558	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 59.5%: table entry read through a volatile pointer, named reference to the picked element, choice >= 0; left: jle for je at the used count, one xmm pair, operand order for key131. Seconds and compiles estimated
