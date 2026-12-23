@@ -1,6 +1,7 @@
-// STATUS: 11.8% partial (stack/fistp rounding & scheduling differ)
-// FUNCTION: 00b374d0
-// FLAGS: /O2 /Gy /EHs-c-
+// STATUS: 85.3% Havok hkToIntFast is inline asm (fistp dword); /QIfist gives fistp qword, plus a few load/sub-vs-add schedule rows around it
+// FLAGS: /O2 /Gy /EHs-c- /QIfist
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" unsigned char __cdecl Havok_CheckComponentsEnabled(int);
 extern unsigned char DAT_01986187;
 
@@ -36,6 +37,10 @@ struct B374_Self {
     void __thiscall fn(B374_Grid* grid, const float* aabb, B374_Callback* cb);
 };
 
+struct FI { int i; float f; };
+__forceinline int toInt(float f) { FI u; *(volatile float*)&u.f = f; return (int)*(volatile float*)&u.f; }
+
+// FUNCTION: 00b374d0
 void __thiscall B374_Self::fn(B374_Grid* grid, const float* aabb, B374_Callback* cb) {
     if (!DAT_01986187 && !(DAT_01986187 = Havok_CheckComponentsEnabled(4))) {
         return;
@@ -43,28 +48,26 @@ void __thiscall B374_Self::fn(B374_Grid* grid, const float* aabb, B374_Callback*
     m_grid = grid;
     m_cb = cb;
     m_00 = 0;
-    m_20 = (int)((aabb[0] - grid->ox) * grid->scale) - 1;
-    m_10 = (int)((aabb[4] - m_grid->ox) * m_grid->scale) + 1;
-    m_24 = (int)((aabb[1] - m_grid->oy) * m_grid->scale) - 1;
-    m_14 = (int)((aabb[5] - m_grid->oy) * m_grid->scale) + 1;
-    m_28 = (int)((aabb[2] - m_grid->oz) * m_grid->scale) - 1;
-    int hiZ = (int)((aabb[6] - m_grid->oz) * m_grid->scale) + 1;
-    m_18 = hiZ;
-
+    m_20 = toInt((aabb[0] - m_grid->ox) * m_grid->scale) + -1;
+    m_10 = toInt((aabb[4] - m_grid->ox) * m_grid->scale) + 1;
+    m_24 = toInt((aabb[1] - m_grid->oy) * m_grid->scale) + -1;
+    m_14 = toInt((aabb[5] - m_grid->oy) * m_grid->scale) + 1;
+    m_28 = toInt((aabb[2] - m_grid->oz) * m_grid->scale) + -1;
+    m_18 = toInt((aabb[6] - m_grid->oz) * m_grid->scale) + 1;
     B374_Box box;
-    box.minX = ((short*)&m_10)[1] + 1;
-    box.minY = ((short*)&m_14)[1] + 1;
-    box.minZ = (hiZ >> 16) + 1;
     box.maxX = ((short*)&m_20)[1];
+    box.minX = ((short*)&m_10)[1] + 1;
     box.maxY = ((short*)&m_24)[1];
+    box.minY = ((short*)&m_14)[1] + 1;
     box.maxZ = ((short*)&m_28)[1];
+    box.minZ = (m_18 >> 16) + 1;
     box.extra[0] = 0;
     box.extra[1] = 0;
     box.extra[2] = 0;
     box.extra[3] = 0;
     box.extra[4] = 0;
     box.extra[5] = 0;
-
+_ReadWriteBarrier();
     unsigned char hit;
     processStream(&hit, &box, m_grid->stream, 0);
     if (hit) {
