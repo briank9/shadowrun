@@ -1,274 +1,307 @@
-// STATUS: PARTIAL (8.9% byte-identical)
-// FUNCTION: 00afe920
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// DOES: [Physics] Finds the pair of box features (corner and face, or two edges) that lie closest together, as a new contact point.
+// NOTE: Havok box-box collision detection (class of 00afcd60, 00afdda0, 00aff990); method and member names are ours. Returns 0 none, 1 already in the manifold, 2 new point.
+// NOTE: no-code knobs: STORE_FIRST (dead call plus barrier) and the v0..v2 reads through pointers keep the rounding stores in place.
 #include <math.h>
+typedef float hkReal;
+typedef unsigned int hkUint32;
+typedef unsigned char hkUint8;
 
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
-    __forceinline float& operator[](int i) { return (&x)[i]; }
-    __forceinline const float& operator[](int i) const { return (&x)[i]; }
-    __forceinline void setZero4() { x = y = z = w = 0.0f; }
-    __forceinline void setAdd4(const hkVec4& a, const hkVec4& b) {
-        x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w;
-    }
-    __forceinline void setNeg4(const hkVec4& a) {
-        x = -a.x; y = -a.y; z = -a.z; w = -a.w;
-    }
-    __forceinline void setMul4(float s, const hkVec4& a) {
-        x = a.x * s; y = a.y * s; z = a.z * s; w = a.w * s;
-    }
-    __forceinline void setCross(const hkVec4& a, const hkVec4& b) {
-        x = a.y * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
+namespace hkMath {
+    __forceinline hkReal fabs(hkReal r) { return fabsf(r); }
+}
+struct hkBool {
+    char m_bool;
+    __forceinline hkBool() {}
+    __forceinline hkBool(bool b) : m_bool(b) {}
+    __forceinline operator bool() const { return m_bool != 0; }
+};
+struct hkVector4Comparison {
+    enum Mask { MASK_NONE = 0, MASK_W = 1, MASK_Z = 2, MASK_Y = 4, MASK_X = 8, MASK_XYZ = 14 };
+    int m_mask;
+    __forceinline int getMask(int m) const { return m_mask & m; }
+};
+struct hkMatrix3;
+struct hkTransform;
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+void ExtUse(void*);
+// No code: keeps the rounding store of a float local before the code that follows.
+#define STORE_FIRST(f) if (0) ExtUse(&f); _ReadWriteBarrier()
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d = 0.0f) { x = a; y = b; z = c; w = d; }
+    __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+    __forceinline void setZero4() { x = y = z = w = 0; }
+    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+    __forceinline void setAbs4(const hkVector4& v) { x = hkMath::fabs(v.x); y = hkMath::fabs(v.y); z = hkMath::fabs(v.z); w = hkMath::fabs(v.w); }
+    __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
+    __forceinline void mul4(hkReal rs) { hkReal r = rs; 
+        STORE_FIRST(r);
+        const double s = r;
+        x *= s; y *= s; z *= s; w *= s; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+        const double b2 = v2(2), a1 = v1(1), b1 = v2(1), a2 = v1(2);
+        x = a1*b2 - a2*b1;
+        const double b0 = v2.x, a0 = v1.x;
+        const double ny = a2*b0 - a0*b2;
+        const double nz = a0*b1 - a1*b0;
+        y = ny;
+        z = nz;
         w = 0.0f;
     }
-    __forceinline float dot3(const hkVec4& b) const {
-        return x * b.x + y * b.y + z * b.z;
+    __forceinline int allLessThan3(const hkVector4& a) const { return x<a.x && y<a.y && z<a.z; }
+    __forceinline hkVector4Comparison compareLessThanZero4() const {
+        hkVector4Comparison c;
+        c.m_mask = ((x < 0) ? hkVector4Comparison::MASK_X : 0) | ((y < 0) ? hkVector4Comparison::MASK_Y : 0) |
+                   ((z < 0) ? hkVector4Comparison::MASK_Z : 0) | ((w < 0) ? hkVector4Comparison::MASK_W : 0);
+        return c;
+    }
+    __forceinline void setTransformedPos(const hkTransform& t, const hkVector4& v);
+    __forceinline void setTransformedInversePos(const hkTransform& t, const hkVector4& v);
+    __forceinline void setRotatedInverseDir(const hkTransform& r, const hkVector4& v);
+};
+struct hkTransform {
+    hkVector4 m_col[3], m_translation;
+    __forceinline const hkVector4& getColumn(int i) const { return m_col[i]; }
+    __forceinline const hkReal& operator()(int r, int c) const { return m_col[c](r); }
+};
+__forceinline void hkVector4::setTransformedPos(const hkTransform& t, const hkVector4& v) {
+    hkReal v0 = v(0);
+    hkReal v1 = v(1);
+    hkReal v2 = v(2);
+    const hkReal* p0 = &v0;
+    const hkReal* p1 = &v1;
+    const hkReal* p2 = &v2;
+    const double d1 = *p1;
+    const double d0 = *p0;
+    const double d2 = *p2;
+    hkVector4& d = *this;
+    d(0) = t(0,0)*d0 + t(0,1)*d1 + t(0,2)*d2 + t(0,3);
+    d(1) = t(1,0)*d0 + t(1,1)*d1 + t(1,2)*d2 + t(1,3);
+    d(2) = t(2,0)*d0 + t(2,1)*d1 + t(2,2)*d2 + t(2,3);
+    d(3) = 0;
+}
+__forceinline void hkVector4::setTransformedInversePos(const hkTransform& t, const hkVector4& v) {
+    hkReal v0 = v(0) - t(0,3);
+    hkReal v1 = v(1) - t(1,3);
+    hkReal v2 = v(2) - t(2,3);
+    const hkReal* p0 = &v0;
+    const hkReal* p1 = &v1;
+    const hkReal* p2 = &v2;
+    const double d1 = *p1;
+    const double d0 = *p0;
+    const double d2 = *p2;
+    hkVector4& d = *this;
+    d(0) = t(0,0)*d0 + t(1,0)*d1 + t(2,0)*d2;
+    d(1) = t(0,1)*d0 + t(1,1)*d1 + t(2,1)*d2;
+    d(2) = t(0,2)*d0 + t(1,2)*d1 + t(2,2)*d2;
+    d(3) = 0;
+}
+__forceinline void hkVector4::setRotatedInverseDir(const hkTransform& r, const hkVector4& v) {
+    hkReal v0 = v(0);
+    hkReal v1 = v(1);
+    hkReal v2 = v(2);
+    const hkReal* p0 = &v0;
+    const hkReal* p1 = &v1;
+    const hkReal* p2 = &v2;
+    const double d1 = *p1;
+    const double d0 = *p0;
+    const double d2 = *p2;
+    hkVector4& d = *this;
+    d(0) = r(0,0)*d0 + r(1,0)*d1 + r(2,0)*d2;
+    d(1) = r(0,1)*d0 + r(1,1)*d1 + r(2,1)*d2;
+    d(2) = r(0,2)*d0 + r(1,2)*d1 + r(2,2)*d2;
+    d(3) = 0;
+}
+
+struct Contact {
+    hkVector4 pointA, pointB, normal;
+    hkReal sign, distance;
+    int featureA, featureB;
+};
+struct hkpFeatureContactPoint {
+    hkUint8 m_featureIdA;
+    hkUint8 m_featureIdB;
+    unsigned short m_contactPointId;
+};
+struct hkpBoxBoxManifold {
+    hkpFeatureContactPoint m_contactPoints[8];
+    hkUint8 m_faceVertexFeatureCount;
+    hkUint8 m_numPoints;
+    hkBool m_isComplete;
+    hkBool m_manifoldNormalInitialized;
+    __forceinline hkBool findInManifold(const hkpFeatureContactPoint& fcp) const {
+        for (int i = m_numPoints - 1; i >= 0; i--) {
+            if (m_contactPoints[i].m_featureIdA == fcp.m_featureIdA && m_contactPoints[i].m_featureIdB == fcp.m_featureIdB)
+                return true;
+        }
+        return false;
     }
 };
 
-struct FeatureEntry {
-    unsigned char a;
-    unsigned char b;
-    unsigned char pad[2];
-};
-
-struct FeatureHistory {
-    FeatureEntry entries[8];
-    unsigned char pad20;
-    unsigned char count;
-};
-
-struct ManifoldOut {
-    hkVec4 axisA;      // +0x00
-    hkVec4 axisB;      // +0x10
-    hkVec4 pad20;      // +0x20
-    float sign;        // +0x30
-    float depth;       // +0x34
-    int featA;         // +0x38
-    int featB;         // +0x3c
-};
-
-struct BoxBoxSat {
-    hkVec4 pad00[2];   // +0x00..+0x1f
-    hkVec4 col0;       // +0x20
-    hkVec4 col1;       // +0x30
-    hkVec4 col2;       // +0x40
-    hkVec4 trans;      // +0x50
-    hkVec4 halfA;      // +0x60
-    hkVec4 halfB;      // +0x70
-    hkVec4 pad80;      // +0x80
-    hkVec4 extentsA;   // +0x90
-    hkVec4 extentsB;   // +0xa0
-    hkVec4 padB0;      // +0xb0
-    hkVec4 dispA;      // +0xc0
-    hkVec4 dispB;      // +0xd0
-    float sep[20];     // +0xe0..+0x12f
-
-    void __thiscall solveEdgeEdge(unsigned char* ok, ManifoldOut* out); // 0x00afdda0
-    int __thiscall findSeparatingAxis(FeatureHistory* hist, unsigned char* feat, ManifoldOut* out);
-};
-
-static __forceinline void flipSignByMask(float& dst, float test) {
-    unsigned int& d = *(unsigned int*)&dst;
-    unsigned int t = *(unsigned int*)&test;
-    d ^= (t & 0x80000000u);
+// 00afcca0: vertex signs in the top bits, face direction in bit 3
+__forceinline hkUint8 vertexFeature(const hkVector4& v, hkReal sign) {
+    hkReal sg = sign;
+    STORE_FIRST(sg);
+    int m = v.compareLessThanZero4().getMask(hkVector4Comparison::MASK_XYZ);
+    return (hkUint8)((m << 4) | ((*(const hkUint32*)&sg >> 28) & 8));
+}
+// 00afcb60
+__forceinline void edgeFeatures(const hkVector4& a, const hkVector4& b, int i, int j, hkpFeatureContactPoint& fcp) {
+    hkVector4 x = a;
+    hkVector4 y = b;
+    x(i) = 1.0f;
+    y(j) = 1.0f;
+    int ma = x.compareLessThanZero4().getMask(hkVector4Comparison::MASK_XYZ);
+    hkVector4Comparison cb = y.compareLessThanZero4();
+    cb.m_mask = ~cb.m_mask;
+    int mb = cb.getMask(hkVector4Comparison::MASK_XYZ);
+    fcp.m_featureIdA = (hkUint8)(((ma | 1) << 4) | i);
+    fcp.m_featureIdB = (hkUint8)((mb << 4) + j);
+}
+__forceinline void flipSigns(hkVector4& v, const hkVector4& s) {
+    for (int i = 0; i < 4; i++) ((hkUint32*)&v)[i] ^= ((const hkUint32*)&s)[i] & 0x80000000;
 }
 
-static __forceinline unsigned char buildSignBits(const hkVec4& v) {
-    unsigned char b = (v.x < 0.0f) ? 8 : 0;
-    unsigned char b1 = (v.y < 0.0f) ? 4 : 0;
-    unsigned char b2 = (v.z < 0.0f) ? 2 : 0;
-    unsigned char b3 = (v.w < 0.0f) ? 1 : 0;
-    return (unsigned char)(b | b1 | b2 | b3);
-}
+struct hkpBoxBoxCollisionDetection {
+    char pad00[0x20];
+    hkTransform m_aTb;          // 0x20
+    hkVector4 m_radiusA;        // 0x60
+    hkVector4 m_radiusB;        // 0x70
+    hkVector4 m_tolerance4;     // 0x80
+    hkVector4 m_keepRadiusA;    // 0x90
+    hkVector4 m_keepRadiusB;    // 0xa0
+    hkReal m_tolerance;         // 0xb0
+    int padb4[3];
+    hkVector4 m_tinA;           // 0xc0
+    hkVector4 m_tinB;           // 0xd0
+    hkVector4 m_dist[5];        // 0xe0: 3 face axes of A, 3 of B, 9 edge pairs
 
-int __thiscall BoxBoxSat::findSeparatingAxis(FeatureHistory* hist, unsigned char* feat, ManifoldOut* out) {
-    int iter = 8;
-    const unsigned int negMaxBits = 0xff7fffeeu;
-    const float negMax = *(const float*)&negMaxBits;
-    const float eps = 1e-5f;
-    const float negEps = -1e-5f;
+    enum ContactType { CONTACT_NONE = 0, CONTACT_OLD = 1, CONTACT_NEW = 2 };
+    hkBool calcContact(Contact& c) const;   // 0xafdda0
+    ContactType findClosestPoint(const hkpBoxBoxManifold& manifold, hkpFeatureContactPoint& fcp, Contact& contact);
+};
 
-    do {
-        unsigned int best = 0;
-        float maxSep = sep[0];
-        if (maxSep < sep[0]) { maxSep = sep[0]; best = 0; }
-        if (maxSep < sep[1]) { maxSep = sep[1]; best = 1; }
-        if (maxSep < sep[2]) { maxSep = sep[2]; best = 2; }
-        if (maxSep < sep[4]) { maxSep = sep[4]; best = 4; }
-        if (maxSep < sep[5]) { maxSep = sep[5]; best = 5; }
-        if (maxSep < sep[6]) { maxSep = sep[6]; best = 6; }
-        if (maxSep < sep[8]) { maxSep = sep[8]; best = 8; }
-        if (maxSep < sep[9]) { maxSep = sep[9]; best = 9; }
-        if (maxSep < sep[10]) { maxSep = sep[10]; best = 10; }
-        if (maxSep < sep[12]) { maxSep = sep[12]; best = 12; }
-        if (maxSep < sep[13]) { maxSep = sep[13]; best = 13; }
-        if (maxSep < sep[14]) { maxSep = sep[14]; best = 14; }
-        if (maxSep < sep[16]) { maxSep = sep[16]; best = 16; }
-        if (maxSep < sep[17]) { maxSep = sep[17]; best = 17; }
-        if (maxSep < sep[18]) { best = 18; }
+// FUNCTION: 00afe920
+hkpBoxBoxCollisionDetection::ContactType hkpBoxBoxCollisionDetection::findClosestPoint(
+    const hkpBoxBoxManifold& manifold, hkpFeatureContactPoint& fcp, Contact& contact)
+{
+    for (int tries = 8; tries > 0; tries--) {
+        unsigned best = 0;
+        int resultA = CONTACT_NONE;
+        int resultB = CONTACT_NONE;
+        hkReal maxDist = m_dist[0](0);
+#define TEST(i, j) if (m_dist[i](j) > maxDist) { maxDist = m_dist[i](j); best = i * 4 + j; }
+        TEST(0, 0) TEST(0, 1) TEST(0, 2)
+        TEST(1, 0) TEST(1, 1) TEST(1, 2)
+        TEST(2, 0) TEST(2, 1) TEST(2, 2)
+        TEST(3, 0) TEST(3, 1) TEST(3, 2)
+        TEST(4, 0) TEST(4, 1) TEST(4, 2)
 
         if (best <= 2) {
-            feat[0] = (unsigned char)best;
-            out->featA = (int)best;
-            hkVec4 row;
-            row.x = (&col0.x)[best];
-            row.y = (&col1.x)[best];
-            row.z = (&col2.x)[best];
-            if ((&dispA.x)[best] >= 0.0f) {
-                out->sign = 1.0f;
-                out->axisB.setNeg4(halfB);
+            fcp.m_featureIdA = (hkUint8)best;
+            contact.featureA = best;
+            hkVector4 normal;
+            normal.set(m_aTb(best, 0), m_aTb(best, 1), m_aTb(best, 2));
+            if (m_tinA(best) < 0) {
+                contact.sign = -1.0f;
+                contact.pointB = m_radiusB;
             } else {
-                out->sign = -1.0f;
-                out->axisB = halfB;
+                contact.sign = 1.0f;
+                contact.pointB.setNeg4(m_radiusB);
             }
-            hkVec4 nudge;
-            nudge.x = (dispB.x > 0.0f) ? eps : negEps;
-            nudge.y = (dispB.y > 0.0f) ? eps : negEps;
-            nudge.z = (dispB.z > 0.0f) ? eps : negEps;
-            nudge.w = negEps;
-            nudge.setMul4(out->sign, nudge);
-            row.x += nudge.x;
-            row.y += nudge.y;
-            row.z += nudge.z;
-            row.w = 0.0f + nudge.w;
-            flipSignByMask(out->axisB.x, row.x);
-            flipSignByMask(out->axisB.y, row.y);
-            flipSignByMask(out->axisB.z, row.z);
-            flipSignByMask(out->axisB.w, row.w);
-
-            float bx = out->axisB.x, by = out->axisB.y, bz = out->axisB.z;
-            out->axisA.x = col0.x * bx + col1.x * by + col2.x * bz + trans.x;
-            out->axisA.y = col0.y * bx + col1.y * by + col2.y * bz + trans.y;
-            out->axisA.z = col0.z * bx + col1.z * by + col2.z * bz + trans.z;
-            out->axisA.w = 0.0f;
-
-            unsigned char bits = (unsigned char)((buildSignBits(out->axisB) & 0xfe) << 4);
-            bits |= (unsigned char)(((*(unsigned int*)&out->sign) >> 28) & 8);
-            feat[1] = bits;
-
-            for (int i = (int)hist->count - 1; i >= 0; --i) {
-                if (hist->entries[i].a == feat[0] && hist->entries[i].b == bits) {
-                    return 1;
+            hkVector4 eps;
+            eps.setAll(-1e-5f);
+            if (m_tinB(0) > 0) eps(0) = 1e-5f;
+            if (m_tinB(1) > 0) eps(1) = 1e-5f;
+            if (m_tinB(2) > 0) eps(2) = 1e-5f;
+            eps.mul4(contact.sign);
+            normal.add4(eps);
+            flipSigns(contact.pointB, normal);
+            contact.pointA.setTransformedPos(m_aTb, contact.pointB);
+            fcp.m_featureIdB = vertexFeature(contact.pointB, contact.sign);
+            if (!manifold.findInManifold(fcp)) {
+                hkVector4 absP = contact.pointA;
+                absP.setAbs4(absP);
+                if (absP.allLessThan3(m_keepRadiusA)) {
+                    contact.distance = contact.pointA(contact.featureA) * contact.sign - m_radiusA(contact.featureA);
+                    return CONTACT_NEW;
                 }
-            }
-            hkVec4 absA;
-            absA.x = (float)fabs(out->axisA.x);
-            absA.y = (float)fabs(out->axisA.y);
-            absA.z = (float)fabs(out->axisA.z);
-            absA.w = out->axisA.w;
-            if (absA.x < extentsA.x && absA.y < extentsA.y && absA.z < extentsA.z) {
-                int idx = out->featA;
-                out->depth = (&out->axisA.x)[idx] * out->sign - (&halfA.x)[idx];
-                return 2;
+            } else {
+                resultA = CONTACT_OLD;
             }
         } else if (best <= 6) {
-            feat[0] = (unsigned char)best;
-            out->featA = (int)best;
-            hkVec4 col = (&col0)[best - 4];
-            if ((&dispA.x)[best] >= 0.0f) {
-                out->sign = 1.0f;
-                out->axisA = halfA;
+            fcp.m_featureIdA = (hkUint8)best;
+            int i = best - 4;
+            contact.featureA = i + 4;
+            hkVector4 normal = m_aTb.getColumn(i);
+            if (m_tinA(best) < 0) {
+                contact.sign = -1.0f;
+                contact.pointA.setNeg4(m_radiusA);
             } else {
-                out->sign = -1.0f;
-                out->axisA.setNeg4(halfA);
+                contact.sign = 1.0f;
+                contact.pointA = m_radiusA;
             }
-            hkVec4 nudge;
-            nudge.x = (dispA.x > 0.0f) ? negEps : eps;
-            nudge.y = (dispA.y > 0.0f) ? negEps : eps;
-            nudge.z = (dispA.z > 0.0f) ? negEps : eps;
-            nudge.w = eps;
-            nudge.setMul4(-out->sign, nudge);
-            col.x += nudge.x;
-            col.y += nudge.y;
-            col.z += nudge.z;
-            col.w += nudge.w;
-            flipSignByMask(out->axisA.x, col.x);
-            flipSignByMask(out->axisA.y, col.y);
-            flipSignByMask(out->axisA.z, col.z);
-            flipSignByMask(out->axisA.w, col.w);
-
-            float dx = out->axisA.x - trans.x;
-            float dy = out->axisA.y - trans.y;
-            float dz = out->axisA.z - trans.z;
-            out->axisB.x = col0.x * dx + col0.y * dy + col0.z * dz;
-            out->axisB.y = col1.x * dx + col1.y * dy + col1.z * dz;
-            out->axisB.z = col2.x * dx + col2.y * dy + col2.z * dz;
-            out->axisB.w = 0.0f;
-
-            unsigned char bits = (unsigned char)((buildSignBits(out->axisA) & 0xfe) << 4);
-            bits |= (unsigned char)(((*(unsigned int*)&out->sign) >> 28) & 8);
-            feat[1] = bits;
-
-            for (int i = (int)hist->count - 1; i >= 0; --i) {
-                if (hist->entries[i].a == feat[0] && hist->entries[i].b == bits) {
-                    return 1;
+            hkVector4 eps;
+            eps.setAll(1e-5f);
+            if (m_tinA(0) > 0) eps(0) = -1e-5f;
+            if (m_tinA(1) > 0) eps(1) = -1e-5f;
+            if (m_tinA(2) > 0) eps(2) = -1e-5f;
+            eps.mul4(-contact.sign);
+            normal.add4(eps);
+            flipSigns(contact.pointA, normal);
+            contact.pointB.setTransformedInversePos(m_aTb, contact.pointA);
+            fcp.m_featureIdB = vertexFeature(contact.pointA, contact.sign);
+            if (!manifold.findInManifold(fcp)) {
+                hkVector4 absP = contact.pointB;
+                absP.setAbs4(absP);
+                if (absP.allLessThan3(m_keepRadiusB)) {
+                    int idx = contact.featureA;
+                    idx -= 4;
+                    contact.distance = -contact.sign * contact.pointB(idx) - m_radiusB(idx);
+                    return CONTACT_NEW;
                 }
-            }
-            hkVec4 absB;
-            absB.x = (float)fabs(out->axisB.x);
-            absB.y = (float)fabs(out->axisB.y);
-            absB.z = (float)fabs(out->axisB.z);
-            absB.w = out->axisB.w;
-            if (absB.x < extentsB.x && absB.y < extentsB.y && absB.z < extentsB.z) {
-                int idx = out->featA - 4;
-                out->depth = -out->sign * (&out->axisB.x)[idx] - (&halfB.x)[idx];
-                return 2;
+            } else {
+                resultB = CONTACT_OLD;
             }
         } else {
-            unsigned int idxA = (best - 8u) >> 2;
-            unsigned int idxB = (best - 8u) & 3u;
-            out->featA = (int)idxA;
-            out->featB = (int)idxB;
-
-            hkVec4 aDir;
-            aDir.setZero4();
-            aDir[idxA] = 1.0f;
-            hkVec4 bDir = (&col0)[idxB];
-
-            hkVec4 axis;
-            axis.setCross(aDir, bDir);
-            if (axis.dot3(dispA) < 0.0f) {
-                axis.setNeg4(axis);
-            }
-            hkVec4 axisB;
-            axisB.x = col0.x * axis.x + col0.y * axis.y + col0.z * axis.z;
-            axisB.y = col1.x * axis.x + col1.y * axis.y + col1.z * axis.z;
-            axisB.z = col2.x * axis.x + col2.y * axis.y + col2.z * axis.z;
-            axisB.w = 0.0f;
-
-            out->axisA = axis;
-            out->axisB = axisB;
-
-            hkVec4 signA = out->axisA;
-            hkVec4 signB = out->axisB;
-            signA[out->featA] = 1.0f;
-            signB[out->featB] = 1.0f;
-
-            unsigned char bA = (unsigned char)(((buildSignBits(signA) & 0x0e) | 1) << 4 | (out->featA & 0xff));
-            unsigned char bB = (unsigned char)(((~buildSignBits(signB) & 0x0e) << 4) + (out->featB & 0xff));
-            feat[0] = bA;
-            feat[1] = bB;
-            out->featA = (int)bA;
-            out->featB = (int)bB;
-
-            for (int i = (int)hist->count - 1; i >= 0; --i) {
-                if (hist->entries[i].a == feat[0] && hist->entries[i].b == feat[1]) {
-                    return 1;
-                }
-            }
-            unsigned char ok = 0;
-            solveEdgeEdge(&ok, out);
-            if (ok != 0) {
-                return 2;
+            unsigned e = best - 8;
+            contact.featureA = e >> 2;
+            contact.featureB = e & 3;
+            hkVector4 edgeA;
+            edgeA.setZero4();
+            edgeA(contact.featureA) = 1.0f;
+            hkVector4 edgeB = m_aTb.getColumn(contact.featureB);
+            hkVector4 normal;
+            normal.setCross(edgeA, edgeB);
+            if (normal.dot3(m_tinA) < 0.0f)
+                normal.setNeg4(normal);
+            hkVector4 normalB;
+            normalB.setRotatedInverseDir(m_aTb, normal);
+            contact.pointA = normal;
+            contact.pointB = normalB;
+            edgeFeatures(contact.pointA, contact.pointB, contact.featureA, contact.featureB, fcp);
+            contact.featureA = fcp.m_featureIdA;
+            contact.featureB = fcp.m_featureIdB;
+            if (!manifold.findInManifold(fcp)) {
+                hkBool hit = calcContact(contact);
+                if (hit)
+                    return CONTACT_NEW;
+            } else {
+                return CONTACT_OLD;
             }
         }
-
-        sep[best] = negMax;
-        --iter;
-    } while (iter > 0);
-    return 0;
+        if (resultA)
+            return (ContactType)resultA;
+        if (resultB)
+            return (ContactType)resultB;
+        m_dist[best >> 2](best & 3) = -3.40282e+38f;
+    }
+    return CONTACT_NONE;
 }
