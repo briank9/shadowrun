@@ -1,4 +1,6 @@
-// STATUS: 36.4% original calls ??_E (push 3; call 0x4d1000) for the delete[] in the copy branch but inlines it in the else branch; ours inlines both; also this/n edi/ebp swapped
+// STATUS: 98.7% only the reload order of this (edi) and n (ebp) after the copy loop differs
+// DOES: [Core] Resizes an array of 0x34-byte records, keeps the first records and frees the old storage.
+// NOTE: the first delete[] is written as a direct call to the compiler-made delete helper of E, because the original calls it there and inlines it below.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -15,6 +17,7 @@ struct E {
     int f2c;
     char f30;
     E();                 // 0x4d1bd0
+    void* VectorDelete(unsigned int flags);   // 0x4d1000
     ~E();                // 0x4d0fc0
     static void operator delete(void* p) { Mem_FreeOrRelease(p, g_heap); }
     static void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
@@ -30,7 +33,7 @@ template<class T> struct Array {
             if (data) {
                 int c = keep < capacity ? keep : capacity;
                 while (c) { --c; nd[c] = data[c]; }
-                delete[] data;
+                if (data) data->VectorDelete(3);
             }
             data = nd;
         } else {

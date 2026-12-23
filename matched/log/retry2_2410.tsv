@@ -1,0 +1,1 @@
+0074c620	100.0	350	6	/O2 /Gy /EHsc /arch:SSE2	improved from 44.0%: MATCH. volatile global stops stack slot sharing (no-code knob); /arch:SSE2 with a double local for movsd; bool local in 2nd log check; Lookup result in a local; constcheck and refcheck OK

@@ -1,10 +1,13 @@
-// STATUS: 85.3% only the lock-release g_Game+0x130 address calc differs (orig mov eax,[g]; lea ecx,[eax+0x130]) - LTCG shape
+// STATUS: MATCH
+// DOES: [Game] Under the world lock, tells the table entry's receiver that this object's state changed, once per pending flag.
+// NOTE: __assume(m != 0) in the lock guard is a no-code knob.
 struct Sync { void Enter(); void Leave(); };
 struct Mgr { char pad_0[0x130]; Sync sync; };
 extern Mgr* g_mgr;
+__forceinline Sync* GetWorldLock(Mgr* m) { return &m->sync; }
 struct Lock {
   Lock() { g_mgr->sync.Enter(); }
-  ~Lock() { g_mgr->sync.Leave(); }
+  ~Lock() { Mgr* m = g_mgr; __assume(m != 0); GetWorldLock(m)->Leave(); }
 };
 
 struct Target {

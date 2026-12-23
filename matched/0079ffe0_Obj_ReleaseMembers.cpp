@@ -1,4 +1,6 @@
-// STATUS: 45.1% all code/EH/states exact; only the two lock releases differ (orig mov eax,[g]; lea ecx,[eax+0x130] = known LTCG shape, 2-byte shift)
+// STATUS: MATCH
+// DOES: [Game] Under the world lock takes its entity out of the physics world and drops it, then releases its shared holder and object.
+// NOTE: __assume(m != 0) in the lock guard is a no-code knob.
 // Obj_ReleaseMembers: under the global sync lock removes the entity at +0x10 from the world and drops it, then
 // (again locked) releases the shared holder at +0xc and the referenced object at +0x8.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -23,9 +25,10 @@ struct hkpWorld { hkBool removeEntity(RefObj* e); };   // 0xaa48d0
 struct Sync { void Enter(); void Leave(); };    // 0xbbb660 / 0xbbb6a0
 struct Mgr { char pad_0[0x130]; Sync sync; char pad_134[0x154 - 0x134]; hkpWorld* world; };
 extern Mgr* g_mgr;                              // 0x12790c4
+__forceinline Sync* GetWorldLock(Mgr* m) { return &m->sync; }
 struct Lock {
   Lock() { g_mgr->sync.Enter(); }
-  ~Lock() { g_mgr->sync.Leave(); }
+  ~Lock() { Mgr* m = g_mgr; __assume(m != 0); GetWorldLock(m)->Leave(); }
 };
 
 void ReleaseOwnedPtr8(void* h);                 // 0x62e010

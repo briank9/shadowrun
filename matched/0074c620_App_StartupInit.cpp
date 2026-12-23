@@ -1,4 +1,7 @@
-// STATUS: 44.0% structure/calls right; original frame 0x1c keeps String, both lock guards (ebp-0x14/-0x10) and auth temps in separate slots (ours shares them), so all esp offsets differ; also ebx/ebp swap, movsd copy of +0x30, cl-reuse in 2nd log check
+// STATUS: MATCH
+// DOES: [Game] Starts the app: logs the start, sets the retry and audio values, notes the start time, runs the setup step under its locks and signs in the first user.
+// NOTE: the volatile on g_193f671 keeps the compiler from sharing stack slots between the guards (a no-code knob).
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);
@@ -32,6 +35,15 @@ struct LogSlot {
     bool Enabled() const {
         LogObj* o = obj;
         if (o->f9 != 0 || o->fa != 0 || o->fb != 0) {
+            int t = o->f6c;
+            if (level >= t) return true;
+        }
+        return false;
+    }
+    bool EnabledB() const {
+        LogObj* o = obj;
+        bool b = o->f9;
+        if (b || o->fa || o->fb) {
             int t = o->f6c;
             if (level >= t) return true;
         }
@@ -135,7 +147,7 @@ struct Auth {
 extern Auth g_auth;                                  // 0x193e520
 extern int g_193e588;
 extern int g_193e52c;
-extern bool g_193f671;
+extern volatile bool g_193f671;
 struct Flag291 { char pad_0[0x291]; bool f291; };
 extern Flag291* g_1277b7c;
 
@@ -178,13 +190,14 @@ void App::StartupInit(int a)
         g_resLog = &s_res;
         CritSection_ReleaseRef();
     }
-    if (g_resLog->Enabled()) {
+    if (g_resLog->EnabledB()) {
         String n("Startup");
         Emit(g_resLog, &n);
     }
     f20 = 0;
     g_clock->Update();
-    f268 = g_clock->now;
+    double now = g_clock->now.t;
+    f268.t = now;
     g_12790c4->f128 = true;
     g_127905c->Run94();
     Setup* p = g_setup;
@@ -196,7 +209,8 @@ void App::StartupInit(int a)
         }
         if (r == 0) {
             ScopedLock l2(&g_setupCS);
-            p->InitPoints(table.Lookup());
+            int v = table.Lookup();
+            p->InitPoints(v);
         }
     }
     g_1279680->Run40();
