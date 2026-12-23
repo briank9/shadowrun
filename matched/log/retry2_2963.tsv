@@ -1,0 +1,1 @@
+00b62210	100.0	311	8	/O2 /Gy	improved from 7.0%: MATCH under SP1 (not RTM); hkInertiaTensorComputer::computeCapsuleVolumeMassProperties, types from sister 00b62bd0, ternary lengthInverse3 with sqrtInverse helper
