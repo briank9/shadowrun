@@ -1,27 +1,48 @@
+// STATUS: 66.6% (insn 88.2%) structure/registers/frame right (static noinline, align(16) hkVector4, wrapped stack ptrs); x87 operand order left in first dot (y,x), cross A, lerp B, dot B
 // FLAGS: /O2 /Gy
-struct Vec3 { float x, y, z, w; };
-struct Body { char pad[0x40]; float p0x, p0y, p0z, t0; float p1x, p1y, p1z, invDt; };
-struct BP { const Body* p; };
-struct VP { const Vec3* p; };
-// FUNCTION: 00b117e0 ?F@@YAMPBUVec3@@00PBUBody@@UBP@@UVP@@M@Z
-static __declspec(noinline) float F(const Vec3* n, const Vec3* dir, const Vec3* pt, const Body* b, BP ap, VP op, float t)
+struct __declspec(align(16)) hkVector4 { float x, y, z, w; };
+struct Motion { char pad[0x40]; hkVector4 c0; hkVector4 c1; };
+struct MP { const Motion* p; };
+struct VP { const hkVector4* p; };
+
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+static __forceinline void calcCom(const Motion* m, float time, hkVector4& out)
 {
-    const Body* a = ap.p; const Vec3* o = op.p;
-    Vec3 no; no.x = -o->x; no.y = -o->y; no.z = -o->z;
-    float d = n->x * no.x + n->y * no.y + n->z * no.z;
-    float sA = (t - a->t0) * a->invDt; float wA = 1.0f - sA;
-    Vec3 pA; pA.x = a->p0x * wA + a->p1x * sA; pA.y = a->p0y * wA + a->p1y * sA; pA.z = a->p0z * wA + a->p1z * sA;
-    Vec3 qA; qA.x = pt->x - pA.x; qA.y = pt->y - pA.y; qA.z = pt->z - pA.z;
-    Vec3 c; c.x = qA.y * dir[0].z - qA.z * dir[0].y; c.y = qA.z * dir[0].x - qA.x * dir[0].z; c.z = qA.x * dir[0].y - qA.y * dir[0].x;
-    float v = n->x * c.x + n->y * c.y + n->z * c.z;
-    if (v > 0.0f) v = (float)(v / 1.2); else v = (float)(v * 1.2);
-    v = v + d;
-    float sB = (t - b->t0) * b->invDt; float wB = 1.0f - sB;
-    Vec3 pB; pB.x = b->p0x * wB + b->p1x * sB; pB.y = b->p0y * wB + b->p1y * sB; pB.z = b->p0z * wB + b->p1z * sB;
-    Vec3 qB; qB.x = pt->x - pB.x; qB.y = pt->y - pB.y; qB.z = pt->z - pB.z;
-    Vec3 e; e.x = qB.y * dir[1].z - qB.z * dir[1].y; e.y = qB.z * dir[1].x - qB.x * dir[1].z; e.z = qB.x * dir[1].y - qB.y * dir[1].x;
-    float vb = n->x * e.x + n->y * e.y + n->z * e.z;
-    if (vb < 0.0f) return (float)(v - vb / 1.2);
-    return (float)(v - vb * 1.2);
+    float t = (time - m->c0.w) * m->c1.w;
+    float s = 1.0f - t;
+    out.x = s * m->c0.x + t * m->c1.x;
+    out.y = s * m->c0.y + t * m->c1.y;
+    out.z = s * m->c0.z + t * m->c1.z;
 }
-float Use(const Vec3* n, const Vec3* dir, const Vec3* pt, const Body* b, const Vec3* o, float t) { BP q = {b + 1}; VP r = {o}; return F(n, dir, pt, b, q, r, t) + F(dir, n, pt, b + 2, q, r, t * 2); }
+
+// FUNCTION: 00b117e0 ?F@@YAMPBUhkVector4@@00PBUMotion@@UMP@@UVP@@M@Z
+static __declspec(noinline) float F(const hkVector4* n, const hkVector4* ang, const hkVector4* pt, const Motion* mB, MP mAw, VP lw, float time)
+{
+    const Motion* mA = J_(mAw.p);
+    hkVector4 nl;
+    const hkVector4* lin = J_(lw.p);
+    nl.x = -lin->x; nl.y = -lin->y; nl.z = -lin->z;
+    float rel = n->x * nl.x + n->y * nl.y + n->z * nl.z;
+    {
+        hkVector4 com; calcCom(mA, time, com);
+        hkVector4 r; r.x = pt->x - com.x; r.y = pt->y - com.y; r.z = pt->z - com.z;
+        hkVector4 c;
+        c.x = r.y * ang[0].z - r.z * ang[0].y;
+        c.y = r.z * ang[0].x - r.x * ang[0].z;
+        c.z = r.x * ang[0].y - r.y * ang[0].x;
+        float v = n->x * c.x + n->y * c.y + n->z * c.z;
+        if (v <= 0.0f) rel += v * 1.2; else rel += v / 1.2;
+    }
+    {
+        hkVector4 com; calcCom(mB, time, com);
+        hkVector4 r; r.x = pt->x - com.x; r.y = pt->y - com.y; r.z = pt->z - com.z;
+        hkVector4 c;
+        c.x = ang[1].y * J_(&r)->z - J_(&ang[1].z)[0] * r.y;
+        c.y = ang[1].z * r.x - ang[1].x * r.z;
+        c.z = ang[1].x * r.y - ang[1].y * r.x;
+        float v = n->x * c.x + n->y * c.y + n->z * c.z;
+        if (v >= 0.0f) rel -= v * 1.2; else rel -= v / 1.2;
+    }
+    return rel;
+}
+float Use(const hkVector4* n, const hkVector4* d, const hkVector4* pt, const Motion* b, const hkVector4* o, float t) { MP q = {b + 1}; VP r = {o}; return F(n, d, pt, b, q, r, t) + F(d, n, pt, b + 2, q, r, t * 2); }

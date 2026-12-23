@@ -1,0 +1,1 @@
+00816c00	100.0	2400	36	default	improved from 65.9%: MATCH. __declspec(noalias) on NearestTargetInRadius (the callee that gets &special and returns target via sret) fixed the whole leader/targetEntry ebx-ebp swap and the special=false store placement; natural entry compare (targetEntry != currentEntry at the branch, no early bool)

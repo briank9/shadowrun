@@ -1,0 +1,1 @@
+00812040	100.0	2400	33	default	improved from 44.6%: MATCH; true ErrorLog size 0x6618 + no volatile (packing on), TableRef ternary ctor, named double for movsd copy, const-ref R4 helper with ~mask CSE, refs[index] re-read in the Load call, J_ on R4(max)/R4(base)/R4(step)/entry->handle

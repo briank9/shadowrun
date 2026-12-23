@@ -1,4 +1,4 @@
-// STATUS: 21.0% Triangle decode, loop retained but endian conversions and x87 temporaries differ, generated 610 bytes vs 587 through original ret
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 typedef unsigned char Byte;
 typedef unsigned short Word;
@@ -14,15 +14,16 @@ inline float Decode(float value) {
     Swap(p[0], p[3]);
     return v;
 }
-inline Word Decode(const Word& value) {
-    Word v = value;
-    Byte* p = (Byte*)&v;
-    const Byte* src = (const Byte*)&value;
-    p[0] = src[1]; p[1] = src[0];
-    return v;
+inline Word Decode(Word value) {
+    union { Word w; Byte b[2]; } v;
+    v.w = value;
+    const Byte* s = (const Byte*)&value;
+    v.b[0] = s[1]; v.b[1] = s[0];
+    return v.w;
 }
 struct __declspec(align(16)) Vec {
     float x, y, z, w;
+    Vec& operator=(const Vec& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
     void Set(float a, float b, float c) { x = a; y = b; z = c; w = 0.0f; }
     void SetMulAdd(const Vec& offset, const Vec& point, const Vec& scale) {
         x = offset.x + point.x * scale.x;
@@ -51,9 +52,10 @@ void GetTriangle(Triangle* output, int index, const Block* block) {
     origin.Set(Decode(block->x), Decode(block->y), Decode(block->z));
     scale.Set(Decode(block->sx), Decode(block->sy), Decode(block->sz));
     const Byte* indices = (const Byte*)&block->vertices[block->numVertices];
+    const Byte* tri = indices + index*3;
     int i = 0;
     do {
-        const Vertex& v = block->vertices[indices[index*3 + i]];
+        const Vertex& v = block->vertices[tri[i]];
         Vec p, result;
         p.Set((float)Decode(v.x), (float)Decode(v.y), (float)Decode(v.z));
         result.SetMulAdd(origin, p, scale);

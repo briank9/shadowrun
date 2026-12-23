@@ -1,4 +1,5 @@
-// STATUS: 65.9% (1283/1282 bytes). Leader uses ebx instead of ebp. The entry comparison and special flag initialization run early.
+// STATUS: MATCH
+// noalias on NearestTargetInRadius (gets &special, returns via sret) fixed the ebx/ebp swap and the special=false store.
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 
@@ -101,7 +102,7 @@ struct Bot_Resurrection {
     Vec3 dest;
     char pad_4c[4];
     double t50;
-    Vec3 NearestTargetInRadius(const Vec3& center, float radius, bool& special, float weight);   // 0x816830
+    __declspec(noalias) Vec3 NearestTargetInRadius(const Vec3& center, float radius, bool& special, float weight);   // 0x816830
     float vf3B();
 };
 
@@ -157,12 +158,11 @@ float Bot_Resurrection::vf3B() {
     if (dist >= 0.0f && weight * 60.0 > dist) {
         Entry* targetEntry = g_entryFinder->Find(&target, 0.0f, 0);
         Entry* currentEntry = g_entryFinder->Find(&pos, 0.0f, 0);
-        const bool differentEntries = targetEntry != currentEntry;
         if (targetEntry) {
             int classification = targetEntry->Classify(o->GetId());
             if (classification == 0) {
                 if (!special) {
-                    if (differentEntries && dist > 10.0f) return 0;
+                    if (targetEntry != currentEntry && dist > 10.0f) return 0;
                     dist = dist * 10.0;
                 }
             } else if (classification == 3) {
