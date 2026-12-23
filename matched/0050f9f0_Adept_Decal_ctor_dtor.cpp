@@ -1,10 +1,10 @@
-// STATUS: 43.6% only x87 order differs: original loads 255.0f before static r (fld 255; fld st0; fmul [r]), ours fld r; fld 255; fxch (2-byte shift); fp:fast gives the dword 255 constant
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast
+// STATUS: MATCH
 typedef unsigned long DWORD;
 #define D3DCOLOR_ARGB(a,r,g,b) ((DWORD)((((a)&0xff)<<24)|(((r)&0xff)<<16)|(((g)&0xff)<<8)|((b)&0xff)))
 #define D3DCOLOR_RGBA(r,g,b,a) D3DCOLOR_ARGB(a,r,g,b)
 #define D3DCOLOR_COLORVALUE(r,g,b,a) D3DCOLOR_RGBA(F(r),F(g),F(b),F(a))
-inline DWORD F(float x) { return (DWORD)(x * 255.f); }
+extern const float g_colorScale; // 0xf1b184 = 255.0f, defined in another file (loaded, not folded)
+inline DWORD F(float x) { return (DWORD)(x * g_colorScale); }
 
 
 struct Color4 {

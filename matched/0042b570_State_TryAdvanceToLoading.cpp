@@ -1,4 +1,5 @@
-// STATUS: 61.3% only the 2x8-byte copy loop differs: VS2005 turns it into one dst-src delta pointer; original keeps two pointers (likely an LTCG-inlined implicit operator= of an array member); rest identical but shifted
+// STATUS: MATCH
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {
@@ -51,14 +52,9 @@ bool App::TryAdvanceToLoading()
         if (id.IsDefaultRange())
             return false;
         UserId set[3];
-        const UserId* src = s->ids;
         UserId* d = &set[1];
-        int n = 2;
-        do {
-            *d = *src;
-            ++src;
-            ++d;
-        } while (--n);
+        const UserId* src = s->ids;
+        for (int n = 0; n < 2; ++n) { *d = *src; src = J_(src + 1); /* no code: keeps two loop pointers */ ++d; }
         set[0] = id;
         g_game.Authorize(*(UserIdSet*)set);
         Wrap_CtorCall6(id.lo);

@@ -1,0 +1,3 @@
+00ba61ea	100.0	660	12	/O1 /Oy- /Gy	improved from 33.3%: MATCH; tail shared with twin 00ba63b3; flatten count addressed relative to the flattener object (cast past its 4 bytes, not natural source) to get the dead count param home
+00a89ea0	100.0	400	12	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	improved from 8.3%: MATCH as hkpShapeCollectionAgent::updateShapeCollectionFilter; agent search as inline helper returning the index (goto/break loop puts agent in esi)
+00a91730	100.0	60	3	/O2 /Gy	improved from 3.5%: MATCH as hkMultiSphereAgent::processCollision, port of sister 00a91be0 plus the two swept centre-of-mass setAdd4

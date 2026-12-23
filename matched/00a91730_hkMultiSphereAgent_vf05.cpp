@@ -1,78 +1,128 @@
-// FUNCTION: 0x00a91730
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
-// STATUS: PARTIAL
+// STATUS: MATCH
+// hkMultiSphereAgent::processCollision (vf05): stock Havok 4.5 shape, port of matched sister 00a91be0; also offsets the two swept centres of mass.
+// FLAGS: /O2 /Gy
+typedef float hkReal;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    inline void _setRotatedDir(const struct hkMatrix3& r, const hkVector4& b);
+};
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline hkReal& operator()(int r, int c) { return (&m_col0)[c](r); }
+    __forceinline const hkReal& operator()(int r, int c) const { return (&m_col0)[c](r); }
+};
+struct hkRotation : public hkMatrix3 {};
+struct hkTransform {
+    hkRotation m_rotation;
+    hkVector4 m_translation;
+    __forceinline const hkRotation& getRotation() const { return m_rotation; }
+    __forceinline const hkVector4& getTranslation() const { return m_translation; }
+    __forceinline hkVector4& getTranslation() { return m_translation; }
+};
+__forceinline void hkVector4::_setRotatedDir(const hkMatrix3& r, const hkVector4& b)
+{
+    const hkReal v0 = b(0);
+    const hkReal v1 = b(1);
+    const hkReal v2 = b(2);
+    x = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
+    y = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
+    z = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
+    w = 0.0f;
+}
 
-struct Vec4 {
-    float x, y, z, w;
+struct hkMotionState {
+    hkTransform m_transform;
+    hkVector4 m_swept[5];
+    hkVector4 m_deltaAngle;
+    hkReal m_objectRadius;
+    hkReal m_maxLinearVelocity;
+    hkReal m_maxAngularVelocity;
+    hkReal m_linearDamping;
+    hkReal m_angularDamping;
+    hkMotionState(const hkMotionState& o);
+    __forceinline hkTransform& getTransform() { return m_transform; }
 };
 
-struct Mat4 {
-    Vec4 c0, c1, c2, c3;
+struct hkShape;
+struct hkCdBody {
+    const hkShape* m_shape;
+    unsigned m_shapeKey;
+    const void* m_motion;
+    const hkCdBody* m_parent;
+    __forceinline hkCdBody(const hkCdBody* parent, const void* motionState) { m_parent = parent; m_motion = motionState; }
+    __forceinline void setShape(const hkShape* s, unsigned key) { m_shape = s; m_shapeKey = key; }
+    __forceinline const hkShape* getShape() const { return m_shape; }
+    __forceinline const hkMotionState* getMotionState() const { return (const hkMotionState*)m_motion; }
+    __forceinline const hkTransform& getTransform() const { return *(const hkTransform*)m_motion; }
 };
 
-struct Transform {
-    Mat4 m;
-    Transform(Mat4* src);
+struct hkShape {
+    void* vfptr;
+    void* m_userData;
+    int m_type;
+};
+struct hkSphereShape {
+    void* vfptr;
+    void* m_userData;
+    int m_type;
+    int pad;
+    hkReal m_radius;
+    hkSphereShape(hkReal radius);
+    __forceinline void setRadius(hkReal r) { m_radius = r; }
+};
+struct hkMultiSphereShape {
+    char pad[0x10];
+    int m_numSpheres;
+    char pad2[0xc];
+    hkVector4 m_spheres[8];
+    __forceinline const hkVector4* getSpheres() const { return m_spheres; }
 };
 
-struct SphereShape {
-    char pad0[0x0c];
-    float m_radius;
-    SphereShape(float r);
+struct hkProcessCollisionInput;
+struct hkProcessCollisionOutput;
+struct hkCollisionAgent {
+    virtual ~hkCollisionAgent();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void linearCast();
+    virtual void processCollision(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkProcessCollisionInput& input, hkProcessCollisionOutput& result);
 };
 
-struct Collidable {
-    char pad0[0x08];
-    Mat4* m_transform;
-    Vec4* getSpheres();
+struct KeyAgentPair {
+    unsigned m_key;
+    hkCollisionAgent* m_agent;
 };
 
-struct Agent {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
-    virtual void vf14(void* input, void* b, void* c, void* d);
-};
-
-struct Entry {
-    int m_idx;
-    Agent* m_agent;
-};
-
-struct EntryArr {
-    Entry* m_data;
+struct hkMultiSphereAgent : public hkCollisionAgent {
+    char pad4[8];
+    KeyAgentPair* m_data;
     int m_size;
+    virtual void processCollision(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkProcessCollisionInput& input, hkProcessCollisionOutput& result);
 };
 
-struct Input {
-    void* m_bodyA;
-    int m_idx;
-    void* m_mat;
-};
-
-struct hkMultiSphereAgent {
-    char pad0[0x0c];
-    EntryArr m_entries;
-
-    void vf05(Collidable* colA, void* b, void* c, void* d);
-};
-
-void hkMultiSphereAgent::vf05(Collidable* colA, void* b, void* c, void* d) {
-    Transform tr(colA->m_transform);
-    SphereShape sp(0.0f);
-    Vec4* spheres = (Vec4*)colA->getSpheres();
-    Mat4 out;
-    Input in;
-    in.m_bodyA = &sp;
-    in.m_mat = &tr;
-    for (int i = m_entries.m_size - 1; i >= 0; --i) {
-        Entry* e = &m_entries.m_data[i];
-        Vec4* s = &spheres[e->m_idx + 2];
-        Mat4* m = colA->m_transform;
-        out.c3.x = m->c3.x + tr.m.c0.x * s->x + tr.m.c1.x * s->y + tr.m.c2.x * s->z;
-        out.c3.y = m->c3.y + tr.m.c0.y * s->x + tr.m.c1.y * s->y + tr.m.c2.y * s->z;
-        out.c3.z = m->c3.z + tr.m.c0.z * s->x + tr.m.c1.z * s->y + tr.m.c2.z * s->z;
-        out.c3.w = m->c3.w;
-        sp.m_radius = s->w;
-        in.m_idx = i;
-        e->m_agent->vf14(&in, b, c, d);
+// FUNCTION: 00a91730
+void hkMultiSphereAgent::processCollision(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkProcessCollisionInput& input, hkProcessCollisionOutput& result)
+{
+    const hkMultiSphereShape* msA = (const hkMultiSphereShape*)bodyA.getShape();
+    hkMotionState ms = *bodyA.getMotionState();
+    hkSphereShape sphereShape(0.0f);
+    hkCdBody newA(&bodyA, &ms);
+    KeyAgentPair* agents = m_data;
+    for (int i = m_size - 1; i >= 0; agents++, i--)
+    {
+        const hkVector4& sphere = msA->getSpheres()[agents->m_key];
+        const hkMotionState* motionA = bodyA.getMotionState();
+        hkVector4 tb; tb._setRotatedDir(ms.getTransform().getRotation(), sphere);
+        ms.getTransform().getTranslation().setAdd4(tb, motionA->m_transform.getTranslation());
+        ms.m_swept[0].setAdd4(tb, motionA->m_swept[0]);
+        ms.m_swept[1].setAdd4(tb, motionA->m_swept[1]);
+        sphereShape.setRadius(sphere(3));
+        newA.setShape((const hkShape*)&sphereShape, i);
+        agents->m_agent->processCollision(newA, bodyB, input, result);
     }
 }
