@@ -1,0 +1,1 @@
+00af5000	100.0	900	7	/O2 /Gy /GS- /EHs-c-	improved from 6.5%: MATCH. It is hkBvTreeAgent3::calcAabbAndQueryTree, ported from sister 00a73d70 (stock Havok source); stock hkAabb::contains fixed the mask registers, 14 unused refs (no code) fixed the x87 order; 7 sink runs; constcheck and refcheck OK
