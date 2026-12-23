@@ -1,0 +1,1 @@
+00a9d1a0	100.0	878	28	/O2 /Gy /EHsc	improved from 16.3%: Havok versioning of the old ragdoll constraint base, rewritten with the accessor types of 00a9c400/00a9da40; knobs: noalias on RagdollMotor_SetParams, two self-assigns

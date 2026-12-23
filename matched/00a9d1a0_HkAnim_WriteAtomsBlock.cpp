@@ -1,166 +1,279 @@
-// STATUS: PARTIAL (16.3%, new from NOFILE)
-// FUNCTION: 0x00a9d1a0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc
+// NAME: Havok_CopyAtomsBase
+// NOTE: no-code knobs: the self-assigns twist.y and twist.z set x87 operand order; noalias on RagdollMotor_SetParams moves the motors[] zero stores.
+// DOES: [Physics] Havok versioning: old ragdoll constraint base (basisA/basisB, limits, friction) -> new atoms layout.
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  hkVector4() {}
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  hkReal& operator()(int i) { return (&x)[i]; }
+  const hkReal& operator()(int i) const { return (&x)[i]; }
+  void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  void setCross(const hkVector4& v1, const hkVector4& v2) {
+    const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
+    const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
+    const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
+    set(nx, ny, nz, 0.0f);
+  }
+};
+struct hkRotation {
+  hkVector4 col[3];
+  __forceinline void setCols(const hkVector4& c0, const hkVector4& c1, const hkVector4& c2) { col[0] = c0; col[1] = c1; col[2] = c2; }
+};
+struct hkTransform { hkRotation rot; hkVector4 trans; };
+struct hkClassMember;
+struct hkClassEnum { int getValueOfName(const char* name, int* val) const; };      // 0xa511c0
+struct hkClass {
+  const hkClassEnum* getEnumByName(const char* name) const;                        // 0xa4c400
+  int getNumMembers() const;                                                       // 0xa4c480
+  const hkClassMember& getMember(int i) const;                                     // 0xa4c4a0
+  int getObjectSize() const;                                                       // 0xa4c5a0
+};
+struct hkClassMember {
+  const char* name; int pad[3]; short pad2; unsigned short offset;
+  const hkClassEnum& getEnumType() const;                                          // 0xa50050
+  const hkClass& getStructClass() const;                                           // 0xa50040
+};
+struct hkVariant { void* obj; const hkClass* klass; hkVariant() {} };
+struct hkConstraintMotor;
+struct hkClassMemberAccessor {
+  void* addr; const hkClassMember* m_member;
+  hkClassMemberAccessor(hkVariant& v, const char* name);                          // 0xbd9080
+  hkClassMemberAccessor(void* obj, const hkClass* klass, const char* name);        // 0xbd90c0
+  const hkClassMember& getClassMember() const;                                     // 0xbd9210
+  hkClassMemberAccessor member(const char* name);                                  // 0xbd9220
+  hkVariant object();                                                              // 0xbd92a0
+  float& asReal(int i);                                                            // 0xbd9150
+  short& asInt16(int i);                                                           // 0xbd9170
+  char& asInt8(int i);                                                             // 0xbd91a0
+  hkVector4& asVector4(int i);                                                     // 0xbd91b0
+};
+struct hkClassAccessor {
+  hkVariant v;
+  hkClassAccessor(const hkVariant& o);                                             // 0xbd9280
+  hkClassMemberAccessor member(const char* n) { return hkClassMemberAccessor(v.obj, v.klass, n); }
+};
+struct hkObjectUpdateTracker;
+struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };
+extern short g_atomsSize;         // 0x1161b48
+extern short g_twistLimitType;   // 0x1161af4, initialised to -1
+extern short g_coneLimitType;     // 0x1161af8
+extern short g_angFrictionType;   // 0x1161afc
+extern short g_ballSocketType;    // 0x1161acc
 
-extern "C" {
-extern short DAT_01161b48;
-extern const char* DAT_00fd0e84;
-short __cdecl FUN_00a999b0();
-void __cdecl Havok_SetLocalTransforms(void* a, const void* b, const void* c);
-void __cdecl RagdollMotor_SetParams(void* a, const void* b, int c, int d, const void* e, const void* f);
-void __cdecl Physics_WriteAngFrictionProps(int a, int b, int c, float d);
-void __cdecl Physics_WriteTwistLimitAttrs(int a, int b, int c, float d, float e, float f);
-void __cdecl Physics_WriteConeLimitAttrs(int a, int b, int c, int d, float e, float f, float g);
-void __cdecl Physics_GetBallSocketTypeId();
+static __declspec(noinline) short getAtomsSize(hkClassMemberAccessor& a)
+{
+  const hkClass* k = a.object().klass;
+  const hkClassMember& m = k->getMember(k->getNumMembers() - 1);
+  unsigned short off = a.member(m.name).getClassMember().offset;
+  return (short)(m.getStructClass().getObjectSize() + off);
 }
 
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
-};
+static __declspec(noinline) void Physics_WriteTwistLimitAttrs(hkVariant& v, char enabled, char twistAxis, char refAxis, float minAngle, float maxAngle, float tau)
+{
+  if (g_twistLimitType == -1) {
+    int val;
+    hkClassMemberAccessor t(v.obj, v.klass, "type");
+    t.getClassMember().getEnumType().getValueOfName("TYPE_TWIST_LIMIT", &val);
+    g_twistLimitType = (short)val;
+  }
+  {
+    hkClassMemberAccessor t(v.obj, v.klass, "type");
+    t.asInt16(0) = g_twistLimitType;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "isEnabled");
+    l.asInt8(0) = enabled;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "twistAxis");
+    l.asInt8(0) = twistAxis;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "refAxis");
+    l.asInt8(0) = refAxis;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "minAngle");
+    l.asReal(0) = minAngle;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "maxAngle");
+    l.asReal(0) = maxAngle;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "angularLimitsTauFactor");
+    l.asReal(0) = tau;
+  }
+}
 
-struct hkMat3 {
-    hkVec4 r0, r1, r2, r3;
-};
+static __declspec(noinline) void Physics_WriteConeLimitAttrs(hkVariant& v, char enabled, char twistAxis, char refAxis, char mode, float minAngle, float maxAngle, float tau)
+{
+  if (g_coneLimitType == -1) {
+    int val;
+    hkClassMemberAccessor t(v.obj, v.klass, "type");
+    t.getClassMember().getEnumType().getValueOfName("TYPE_CONE_LIMIT", &val);
+    g_coneLimitType = (short)val;
+  }
+  {
+    hkClassMemberAccessor t(v.obj, v.klass, "type");
+    t.asInt16(0) = g_coneLimitType;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "isEnabled");
+    l.asInt8(0) = enabled;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "twistAxisInA");
+    l.asInt8(0) = twistAxis;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "refAxisInB");
+    l.asInt8(0) = refAxis;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "angleMeasurementMode");
+    l.asInt8(0) = mode;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "minAngle");
+    l.asReal(0) = minAngle;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "maxAngle");
+    l.asReal(0) = maxAngle;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "angularLimitsTauFactor");
+    l.asReal(0) = tau;
+  }
+}
 
-struct XmlPair {
-    void* a;
-    void* b;
-    void FindChild(const char* name, XmlPair* out);
-    void CopyTo(XmlPair* out);
-    void Lookup(void* a0, void* b0, const char* name);
-    float* Elem4(int idx);
-    hkVec4* Elem16(int idx);
-    void FindPair(XmlPair* out, const char* name);
-};
+static __declspec(noinline) void Physics_WriteAngFrictionProps(hkVariant& v, char enabled, char firstAxis, char numAxes, float maxTorque)
+{
+  if (g_angFrictionType == -1) {
+    int val;
+    hkClassMemberAccessor t(v.obj, v.klass, "type");
+    t.getClassMember().getEnumType().getValueOfName("TYPE_ANG_FRICTION", &val);
+    g_angFrictionType = (short)val;
+  }
+  {
+    hkClassMemberAccessor t(v.obj, v.klass, "type");
+    t.asInt16(0) = g_angFrictionType;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "isEnabled");
+    l.asInt8(0) = enabled;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "firstFrictionAxis");
+    l.asInt8(0) = firstAxis;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "numFrictionAxes");
+    l.asInt8(0) = numAxes;
+  }
+  {
+    hkClassMemberAccessor l(v.obj, v.klass, "maxFrictionTorque");
+    l.asReal(0) = maxTorque;
+  }
+}
 
-struct XmlNode {
-    void Init(void* src, const char* name);
-    void Assign(void* dst);
-};
+static __declspec(noinline) void setBallSocketType(hkVariant& v)
+{
+  if (g_ballSocketType == -1) {
+    int val;
+    hkClassMemberAccessor t(v.obj, v.klass, "type");
+    t.getClassMember().getEnumType().getValueOfName("TYPE_BALL_SOCKET", &val);
+    g_ballSocketType = (short)val;
+  }
+  {
+    hkClassMemberAccessor t(v.obj, v.klass, "type");
+    t.asInt16(0) = g_ballSocketType;
+  }
 
-struct TableObj {
-    void FindEntry(const char* key, int* out);
-    void FindName(const char* name, int* out);
-};
+}
 
-extern "C" void __cdecl HkAnim_WriteAtomsBlock(void* param_1, void* param_2) {
-    XmlNode root;
-    XmlPair atoms, basis, tmp;
-    hkVec4 pivot, twist, plane, cross;
-    hkMat3 basisA, basisB;
-    int axisTwist, axisPlanes, modeAligned, modePerp;
+void Havok_SetLocalTransforms(hkVariant& v, const hkTransform& a, const hkTransform& b);         // 0xa99b10
+__declspec(noalias) void RagdollMotor_SetParams(hkVariant& v, hkBool isEnabled, int initOff, int prevOff,
+                            const hkRotation& frame, hkConstraintMotor** motors);               // 0xa9ac10
 
-    root.Init(param_2, "atoms");
-    root.Assign(param_1);
-    if (DAT_01161b48 == -1) {
-        DAT_01161b48 = FUN_00a999b0();
+inline hkClassMemberAccessor memberOf(const hkVariant& v, const char* n) { return hkClassMemberAccessor(v.obj, v.klass, n); }
+
+inline const hkClass* classOf(const hkVariant& v) { return v.klass; }
+inline void enumValue(const hkClass* k, const char* e, const char* n, int* val) { k->getEnumByName(e)->getValueOfName(n, val); }
+
+// FUNCTION: 00a9d1a0
+void Havok_CopyAtomsBase(hkVariant& oldObj, hkVariant& newObj, hkObjectUpdateTracker& tracker)
+{
+  hkClassMemberAccessor atoms(newObj, "atoms");
+  hkClassAccessor old(oldObj);
+  if (g_atomsSize == -1)
+    g_atomsSize = getAtomsSize(atoms);
+
+  {
+    hkVector4 pivot, twist, plane, cross;
+    {
+    hkTransform a, b;
+    {
+      hkVariant basis = old.member("basisA").object();
+      pivot = memberOf(basis, "pivot").asVector4(0);
+      twist = memberOf(basis, "twistAxis").asVector4(0);
+      plane = memberOf(basis, "planeAxis").asVector4(0);
+      twist.y = twist.y;
+      cross.setCross(twist, plane);
+      a.rot.setCols(twist, plane, cross);
+      a.trans = pivot;
     }
+    {
+      hkVariant basis = old.member("basisB").object();
+      pivot = memberOf(basis, "pivot").asVector4(0);
+      twist = memberOf(basis, "twistAxis").asVector4(0);
+      plane = memberOf(basis, "planeAxis").asVector4(0);
+      twist.z = twist.z;
+      cross.setCross(twist, plane);
+      b.rot.setCols(twist, plane, cross);
+      b.trans = pivot;
+    }
+    Havok_SetLocalTransforms(atoms.member("transforms").object(), a, b);
+    }
+    {
+      hkRotation frame;
+      frame.setCols(twist, plane, cross);
+      hkConstraintMotor* motors[3] = { 0, 0, 0 };
+      RagdollMotor_SetParams(atoms.member("ragdollMotors").object(), false, 0x60, 0x64, frame, motors);
+    }
+  }
+  Physics_WriteAngFrictionProps(atoms.member("angFriction").object(), 1, 0, 3, old.member("maxFrictionTorque").asReal(0));
 
-    atoms.Lookup(atoms.a, atoms.b, "basisA");
-    atoms.CopyTo(&basis);
-    tmp.Lookup(basis.a, basis.b, "pivot");
-    pivot = *tmp.Elem16(0);
-    tmp.Lookup(basis.a, basis.b, "twistAxis");
-    twist = *tmp.Elem16(0);
-    tmp.Lookup(basis.a, basis.b, "planeAxis");
-    plane = *tmp.Elem16(0);
-
-    cross.x = twist.y * plane.z - twist.z * plane.y;
-    cross.y = plane.x * twist.z - plane.z * twist.x;
-    cross.z = plane.y * twist.x - plane.x * twist.y;
-    cross.w = 0.0f;
-    basisA.r0 = twist;
-    basisA.r1 = plane;
-    basisA.r2 = cross;
-    basisA.r3 = pivot;
-
-    atoms.Lookup(atoms.a, atoms.b, "basisB");
-    atoms.CopyTo(&basis);
-    tmp.Lookup(basis.a, basis.b, "pivot");
-    pivot = *tmp.Elem16(0);
-    tmp.Lookup(basis.a, basis.b, "twistAxis");
-    twist = *tmp.Elem16(0);
-    tmp.Lookup(basis.a, basis.b, "planeAxis");
-    plane = *tmp.Elem16(0);
-
-    cross.x = twist.y * plane.z - twist.z * plane.y;
-    cross.y = plane.x * twist.z - plane.z * twist.x;
-    cross.z = plane.y * twist.x - plane.x * twist.y;
-    cross.w = 0.0f;
-    basisB.r0 = twist;
-    basisB.r1 = plane;
-    basisB.r2 = cross;
-    basisB.r3 = pivot;
-
-    XmlPair outXf;
-    outXf.FindPair(&atoms, "transforms");
-    outXf.CopyTo(&tmp);
-    Havok_SetLocalTransforms(&tmp, &basisA, &basisB);
-
-    hkVec4 zero = { 0.0f, 0.0f, 0.0f, 0.0f };
-    basisB.r0 = twist;
-    basisB.r1 = plane;
-    basisB.r2 = cross;
-    basisB.r3 = zero;
-    unsigned char flag = 0;
-    outXf.FindPair(&atoms, "ragdollMotors");
-    outXf.CopyTo(&tmp);
-    RagdollMotor_SetParams(&tmp, &flag, 0x60, 100, &basisB, &zero);
-
-    tmp.Lookup(atoms.a, atoms.b, "maxFrictionTorque");
-    float maxFric = *tmp.Elem4(0);
-    outXf.FindPair(&atoms, "angFriction");
-    outXf.CopyTo(&tmp);
-    Physics_WriteAngFrictionProps(1, 0, 3, maxFric);
-
-    atoms.CopyTo(&tmp);
-    TableObj* tbl = (TableObj*)tmp.b;
-    tbl->FindEntry(DAT_00fd0e84, &axisTwist);
-    tbl->FindName("AXIS_TWIST", &axisTwist);
-    atoms.CopyTo(&tmp);
-    tbl = (TableObj*)tmp.b;
-    tbl->FindEntry(DAT_00fd0e84, &axisPlanes);
-    tbl->FindName("AXIS_PLANES", &axisPlanes);
-
-    atoms.CopyTo(&tmp);
-    outXf.Lookup(tmp.a, tmp.b, "coneLimit");
-    outXf.CopyTo(&tmp);
-    tbl = (TableObj*)tmp.b;
-    tbl->FindEntry("MeasurementMode", &modeAligned);
-    tbl->FindName("ZERO_WHEN_VECTORS_ALIGNED", &modeAligned);
-
-    atoms.CopyTo(&tmp);
-    outXf.Lookup(tmp.a, tmp.b, "coneLimit");
-    outXf.CopyTo(&tmp);
-    tbl = (TableObj*)tmp.b;
-    tbl->FindEntry("MeasurementMode", &modePerp);
-    tbl->FindName("ZERO_WHEN_VECTORS_PERPENDICULAR", &modePerp);
-
-    XmlPair pTau, pMax, pMin;
-    pTau.Lookup(atoms.a, atoms.b, "angularLimitsTauFactor");
-    pMax.Lookup(atoms.a, atoms.b, "twistMaxAngle");
-    pMin.Lookup(atoms.a, atoms.b, "twistMinAngle");
-    float fTau = *pTau.Elem4(0), fMax = *pMax.Elem4(0), fMin = *pMin.Elem4(0);
-    outXf.FindPair(&atoms, "twistLimit");
-    outXf.CopyTo(&tmp);
-    Physics_WriteTwistLimitAttrs(1, axisTwist, axisPlanes, fMin, fMax, fTau);
-
-    pTau.Lookup(atoms.a, atoms.b, "angularLimitsTauFactor");
-    pMin.Lookup(atoms.a, atoms.b, "coneMinAngle");
-    fTau = *pTau.Elem4(0); fMin = *pMin.Elem4(0);
-    outXf.FindPair(&atoms, "coneLimit");
-    outXf.CopyTo(&tmp);
-    Physics_WriteConeLimitAttrs(1, axisTwist, axisTwist, modeAligned, -100.0f, fMin, fTau);
-
-    pTau.Lookup(atoms.a, atoms.b, "angularLimitsTauFactor");
-    pMax.Lookup(atoms.a, atoms.b, "planeMaxAngle");
-    pMin.Lookup(atoms.a, atoms.b, "planeMinAngle");
-    fTau = *pTau.Elem4(0); fMax = *pMax.Elem4(0); fMin = *pMin.Elem4(0);
-    outXf.FindPair(&atoms, "planesLimit");
-    outXf.CopyTo(&tmp);
-    Physics_WriteConeLimitAttrs(1, axisTwist, axisPlanes, modePerp, fMin, fMax, fTau);
-
-    outXf.FindPair(&atoms, "ballSocket");
-    outXf.CopyTo(&tmp);
-    Physics_GetBallSocketTypeId();
+  {
+  int twistAxis, planeAxis, aligned, perpendicular;
+  enumValue(atoms.object().klass, "Axis", "AXIS_TWIST", &twistAxis);
+  enumValue(atoms.object().klass, "Axis", "AXIS_PLANES", &planeAxis);
+  enumValue(memberOf(atoms.object(), "coneLimit").object().klass, "MeasurementMode", "ZERO_WHEN_VECTORS_ALIGNED", &aligned);
+  enumValue(memberOf(atoms.object(), "coneLimit").object().klass, "MeasurementMode", "ZERO_WHEN_VECTORS_PERPENDICULAR", &perpendicular);
+  {
+    hkClassMemberAccessor tau = old.member("angularLimitsTauFactor");
+    hkClassMemberAccessor maxAngle = old.member("twistMaxAngle");
+    hkClassMemberAccessor minAngle = old.member("twistMinAngle");
+    Physics_WriteTwistLimitAttrs(atoms.member("twistLimit").object(), 1, twistAxis, planeAxis,
+                                 minAngle.asReal(0), maxAngle.asReal(0), tau.asReal(0));
+  }
+  {
+    hkClassMemberAccessor tau = old.member("angularLimitsTauFactor");
+    hkClassMemberAccessor maxAngle = old.member("coneMinAngle");
+    Physics_WriteConeLimitAttrs(atoms.member("coneLimit").object(), 1, twistAxis, twistAxis, aligned,
+                                -100.0f, maxAngle.asReal(0), tau.asReal(0));
+  }
+  {
+    hkClassMemberAccessor tau = old.member("angularLimitsTauFactor");
+    hkClassMemberAccessor maxAngle = old.member("planeMaxAngle");
+    hkClassMemberAccessor minAngle = old.member("planeMinAngle");
+    Physics_WriteConeLimitAttrs(atoms.member("planesLimit").object(), 1, twistAxis, planeAxis, perpendicular,
+                                minAngle.asReal(0), maxAngle.asReal(0), tau.asReal(0));
+  }
+  setBallSocketType(atoms.member("ballSocket").object());
+  }
 }
