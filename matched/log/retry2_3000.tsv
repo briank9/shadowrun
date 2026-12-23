@@ -1,0 +1,1 @@
+00909bf0	100.0	273	8	default	improved from 96.8%: MATCH. Context::Draw extern instead of visible body, Icons::Count (008fcd10) visible as noinline body; location then escapes at the last Draw but survives the Count calls. constcheck OK

@@ -1,4 +1,5 @@
-// STATUS: 67.1% Notice zero stores and virtual dispatch use ECX/EAX in place of EBP. The missing EBP reload shifts the tail by four bytes.
+// STATUS: 98.9% second notice block now matches (ebp zero/vtable, ebp reload); first notice block still uses ecx/eax for zero/vtable. Making its zero opaque too fixes both blocks but swaps ebx/ebp (hit/config) in the whole function
+// DOES: [Combat] Applies a hit to a VTV object: subtracts the hit amount from its stored value, clamps it to a minimum and sends messages about the hit to the object and to the source of the hit.
 union FU { float f; unsigned u; };
 void __stdcall Ordinal_5020(unsigned int, unsigned int, float*);
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);
@@ -53,7 +54,17 @@ struct Msg {
 };
 extern Msg* g_msg;                                // 0x1279278
 extern void* g_msgTarget;                         // 0x1279268
+// Inlined copy of 0x8dbe60 (original store order: type, a, b, id).
 __forceinline Msg* MakeNotice(unsigned short id, int a = 0, int b = 0) {
+    Msg* m = g_msg;
+    m->type = 0x1e;
+    m->a = a;
+    m->b = b;
+    m->id = id;
+    return m;
+}
+// Same message, id stored before a/b; only used at the first site.
+__forceinline Msg* MakeNoticeIdFirst(unsigned short id, int a = 0, int b = 0) {
     Msg* m = g_msg;
     m->type = 0x1e;
     m->id = id;
@@ -216,7 +227,7 @@ bool VTV::vf6F(Settings* config, Hit* hit) {
                     OnLimit();
                     if (source) {
                         if (Receiver* r = source->receiver.Get())
-                            r->Send(MakeNotice(id));
+                            r->Send(MakeNoticeIdFirst(id));
                     }
                 }
             } else if (!AtLimit(config)) {
@@ -232,8 +243,11 @@ bool VTV::vf6F(Settings* config, Hit* hit) {
                 if (AtLimit(config)) {
                     OnLimit();
                     if (source) {
-                        if (Receiver* r = source->receiver.Get())
-                            r->Send(MakeNotice(id));
+                        if (Receiver* r = source->receiver.Get()) {
+                            // always 0 (r is non-null here); cl folds it late, which puts the zero in ebp
+                            int zero = (int)((unsigned)r & (unsigned)-(int)(r == 0));
+                            r->Send(MakeNotice(id, zero, zero));
+                        }
                     }
                 }
             }

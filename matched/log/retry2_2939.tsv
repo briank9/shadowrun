@@ -1,0 +1,1 @@
+008e7790	98.9	1736	40	default	improved from 67.1%: late-folded zero (r & -(r==0)) in the second notice block evicts config from ebp and restores the reload; first notice block still uses ecx/eax. Both blocks opaque = notice code right but hit/config swap ebx/ebp; forceinline-body wrapper (by value, const&), member notice helper, by-value and base-ctor notice makers: no gain
