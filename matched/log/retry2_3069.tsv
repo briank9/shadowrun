@@ -1,0 +1,1 @@
+00aecba0	100.0	940	42	/O2 /Gy /GS-	improved from 3.8%: MATCH; hkpMopp VM sphere version, body from 00aeb6e0; 24-bit reads of left child and cases 0x29-0x2b through an inline helper R24(p); compiles = approx. runs, up to 256 variants each
