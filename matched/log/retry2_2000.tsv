@@ -1,0 +1,3 @@
+00ac2970	100.0	-	1	/O2 /Gy	improved from 13.4%: MATCH, finish constructor chain (forceinline flag constructors, throw() placement new)
+00b96112	99.0	-	6	/O1 /Oy- /GS- /Gy	improved from 97.5%: no-code barrier (NOTE); left: first two row counts loaded in swapped order
+00bdcd20	100.0	-	-	/O2 /Gy	unchanged: already MATCH

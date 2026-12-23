@@ -1,0 +1,1 @@
+004af130	95.7	-	16	/O2 /Gy /EHsc /arch:SSE2	improved from 73.1%: clamp through a float copy with fast compare; left: xmm0/xmm1 in the clamp, quotient not stored before the test

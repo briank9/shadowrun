@@ -1,4 +1,4 @@
-// STATUS: 48.8% real size 400 (TSV 305); rest is byte-identical, but our build caches 0 in esi (xor esi,esi) for the List/iterator/EH-state zero stores where the original uses immediates (shifts the code and adds a loop-align pad)
+// STATUS: MATCH
 // sr::Action_Threat::vf32: unless the base action is done, resolves the named target (if set), collects the
 // affected actors and applies the threat mode (+0x84) to every actor under the global tree node.
 struct Obj;
@@ -63,9 +63,8 @@ struct Action_Threat : gaia::Action_Migrate {
   char pad_68[0x84 - 0x68];
   int mode;                   // +0x84
   Obj* FindTarget() {
-    bool b = name.IsBlank();
     Obj* o = 0;
-    if (!b) {
+    if (!name.IsBlank()) {
       Obj* r = name.Resolve(owner->GetCtx()->Get(2));
       if (r != 0) o = r;
     }
@@ -81,7 +80,7 @@ bool Action_Threat::vf32()
     Obj* o = FindTarget();
     List l;
     DispatchStateCheck(&l);
-    __declspec(align(8)) CacheIter it((Cache*)&l);
+    CacheIter it((Cache*)&l);
     it.Reset();
     for (Actor* a = it.Next(); a != 0; a = it.Next()) {
       it.Release();

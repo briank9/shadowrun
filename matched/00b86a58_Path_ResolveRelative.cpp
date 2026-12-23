@@ -1,4 +1,5 @@
-// STATUS: 32.4% structure/calls/frame match; p (walked '..' pointer) init is stored early and the skip loop keeps p in ecx/char in eax with a store per step (orig: p in eax, char in ecx, one store after the loop) -> 3-byte shift. Declaring p after path gives p edi and spills path instead (33.4%).
+// STATUS: 97.8% left: first wcslen uses edx/cx (original ecx/dx); cmp of frag comes after rep movsb (original before)
+// NOTE: the volatile store to p is a no-code knob: it splits the walk pointer (eax) from p (memory); not from the original.
 // FLAGS: /O1 /Oy- /Gy
 #include <string.h>
 #include <wchar.h>
@@ -31,20 +32,24 @@ long __stdcall Path_ResolveRelative(wchar_t** out, const wchar_t* base, const wc
   wchar_t* frag;
   hr = Url_SplitSchemeHostFragment(url, &scheme, &host, &frag);
   if (hr >= 0) {
-    const wchar_t* p = rel;
     const wchar_t* path = frag;
     if (!path)
       path = host;
     int ups = 0;
-    while (*p) {
-      if (p[0] != L'.' || p[1] != L'.' || (p[2] != L'/' && p[2] != L'\\'))
-        break;
-      p += 3;
-      ups++;
+    const wchar_t* p;
+    {
+      const wchar_t* w = rel;
+      while (*w) {
+        if (w[0] != L'.' || w[1] != L'.' || (w[2] != L'/' && w[2] != L'\\'))
+          break;
+        w += 3;
+        ups++;
+      }
+      *(const wchar_t* volatile*)&p = w;
     }
     const wchar_t* q = path + wcslen(path);
     ups++;
-    for (; ups > 0; ups--) {
+    while (ups > 0) {
       if (q < path)
         break;
       do {
@@ -52,7 +57,7 @@ long __stdcall Path_ResolveRelative(wchar_t** out, const wchar_t* base, const wc
           break;
         q--;
       } while (q >= path);
-      q--;
+      ups--; q--;
     }
     if (ups > 0) {
       hr = 0x80300012;

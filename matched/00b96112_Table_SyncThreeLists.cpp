@@ -1,5 +1,6 @@
-// STATUS: 97.5% All 396 bytes align. Ten register operand bytes differ in the row count maximum.
+// STATUS: 99.0% Only the first two row counts are loaded in swapped order (original: first list, then second)
 // Table_SyncThreeLists: splits three text lists, resizes the table rows to the longest one and fills each column.
+// NOTE: BAR (both branches only a compiler barrier) emits no code, it only steers which register the third count gets; not from the original
 // FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -76,7 +77,9 @@ void __stdcall Table_SetCol0(int h, int row, int text);       // 0xb896a9
 void __stdcall Table_SetCol1(int h, int row, int text);       // 0xb896dc
 void __stdcall Table_SetCol2(int h, int row, int text, int a, int b, int c);  // 0xb899d8
 
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define BAR(x) if (x) { _ReadWriteBarrier(); } else { _ReadWriteBarrier(); }
 
 struct Table {
     int hObj;
@@ -103,14 +106,10 @@ void Table::SyncThreeLists()
     Text_StripCrLf(text2, &l2);
 
     int cur = Obj_GetQueryValueClamped(hObj);
-    int longest = MAX(l0.count, l1.count);
     int n;
-    if (longest > l2.count) {
-        int rows = l0.count;
-        if (rows <= l1.count) rows = *(const volatile int*)&l1.count;
-        n = rows;
-    } else n = l2.count;
-
+    int longest = l1.count; int a = l0.count; if (a > longest) longest = a; int c = l2.count;
+    BAR(c) BAR(c) BAR(c)
+    if (longest > c) { if (a <= l1.count) a = *(const volatile int*)&l1.count; n = a; } else { n = c; }
     if (n > cur)
         Table_InsertRows(hObj, cur, n - cur);
     else

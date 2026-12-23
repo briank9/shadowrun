@@ -1,6 +1,12 @@
-// STATUS: 71.9% structure exact (hkBool top-test slot loop, 2 IVs); left: ebx/ebp swap for i/best in the search loop, 9-byte Addr copy load order (orig loads byte first), xor order in last loop
+// STATUS: MATCH
+// NOTE: BAR((char)i) (a compiler barrier in both branches) emits no code, it only steers i into ebx; not from the original.
+// The __restrict pointers of the two address copies fix the order of loads and stores (byte and qword are both read before the first store).
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <string.h>
 #pragma intrinsic(memcpy)
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define BAR(x) if (x) { _ReadWriteBarrier(); } else { _ReadWriteBarrier(); }
 typedef long long __time64_t;
 __time64_t* w__time64(__time64_t* p);                // 0x66a3b0
 
@@ -52,16 +58,15 @@ void Queue::Pump()
         if (s < 4 && g_slots[s].active) {
             Sub& sub = g_slots[s].subs[idx];
             if (!sub.flag) {
-                Addr a; memcpy(&a, g_net.AcquireLocalAddress(), sizeof(Addr));
+                Addr a; { const Addr* __restrict p = g_net.AcquireLocalAddress(); a = *p; }
                 Read(&sub.block);
-                cur = 0;
-                unsigned i = 0;
-                Entry* best = 0;
+                cur = 0; Entry* best = 0; unsigned i = 0;
                 for (; i < count; i++) {
                     Entry* e = &entries[i];
                     if (!best || e->time < best->time) best = e;
                     if (e->Equals(&a)) { cur = e; break; }
                 }
+                BAR((char)i)
                 if (cur == 0) {
                     if (count == 3) {
                         cur = best;
@@ -71,7 +76,7 @@ void Queue::Pump()
                         cur->data = 0;
                         cur->n = 0;
                     }
-                    memcpy(&cur->addr, &a, sizeof(Addr));
+                    { Entry* __restrict c = cur; c->addr = a; }
                     cur->time = *w__time64((__time64_t*)&a);
                     dirty = true;
                 }
@@ -83,21 +88,18 @@ void Queue::Pump()
     if (g_game->slot >= 4) {
         Reopen();
     } else if (dirty) {
-        unsigned i = 0;
-        hkBool done = false;
-        unsigned k = 0;
+        hkBool done = false; unsigned off = 0; unsigned k = 0;
         do {
             if (done) break;
-            if (!(i < sizeof(g_slots))) { done = true; continue; }
-            if (g_slots[k].active) {
-                Sub& sub = g_slots[k].subs[idx];
+            if (!(k * sizeof(Slot) < sizeof(g_slots))) { done = true; continue; }
+            if ((*(Slot*)((char*)g_slots + off)).active) {
+                Sub& sub = (*(Slot*)((char*)g_slots + off)).subs[idx];
                 if (!sub.flag) {
                     Write(&sub.block);
                     dirty = false;
                 }
             }
-            i += sizeof(Slot);
-            k++;
+            k++; off += sizeof(Slot);
         } while (true);
     }
 }
