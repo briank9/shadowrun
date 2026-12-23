@@ -1,147 +1,106 @@
-// STATUS: 16.0% first draft: large (1911 byte) routine, not a ctor/dtor despite the Ghidra name. Allocates arrays (n, 4n, 12n bytes) with a throw on null, fills them with Rand_NextWord values, writes and reads an IO stream, frees everything. Missing: the state-based exception frame (local objects with dtors, local_4 states 0/1/2/-1) and the exact call/float helper shapes. | improved from 15.6% by sign test as & 0x80000000 (js) (family sweep)
-// 4n and 12n byte blocks, each checked against null with a std::exception throw), fills them with Rand_NextWord values,
-// builds an IO stream, writes and reads bits back, then frees everything. Calls and float helpers are guessed.
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-extern void* g_heap;                                   // DAT_011e86d8
-extern char g_exc_msg;                                 // 0x010f1370
-extern char g_exc_info;                                // 0x01050758
-extern void* g_exc_vftable;                            // 0x00f0a808
+// STATUS: MATCH
+// NAME: TestPackedStream (own name; sibling of the bit stream test 0049e8b0)
+// DOES: [Data] Self test of the packed bit stream: writes random whole numbers, decimal numbers and yes/no values with random bit widths, reads them back and also computes the values it expects, but never compares them and always reports success.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#include <new>
 
-void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);   // 0x4665d0
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);             // 0x466680
-void __stdcall _CxxThrowException(void* obj, void* info);          // 0x9891f8
-int Rand_NextWord();
-void Obj_ResetCachedHandle();
-void _vector_constructor_iterator_(void* base, unsigned elem, unsigned count, void* fn);
-void Random_RollRangePair();
-void Rng_FillVec3Random();
+extern void* g_heap;                               // 0x11e86d8
+void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+int Rand_NextWord();                               // 0x487f60
 
-struct StdException {
-  void* vfptr;
-  StdException(const char* what, int flag);
-};
-
-struct IoStream {
-  void* vptr;
-  char pad_4[0x14];
-  void ctor_dtor(void* buf, unsigned size, unsigned flags, int zero);
-};
-
-void BitWriter_ScaleAndPut(int dst, int a, int b, int c);
-void BitWriter_NormalizeAndPut(int dst, int a, int b, int c);
-void BitWriter_PutBit(int dst);
-void BitStream_ReadRangeValue(int dst, int a, int b, int c);
-void BitStream_ReadBit(int dst);
-void Archive_ReadFloat(int dst, int a, int b, int c);
-int Math_ScaleToRange(int a, int b, int c, int d);
-int Rand_PickInRangeMask(int a, int b, int c, int d);
-int Float_NormalizeToBits(int a, int b, int c, int d);
-float Interp_MaskFraction(int a, int b, int c, int d);
-
-template <class T>
-static inline void CheckedAlloc(T*& p, unsigned size) {
-  p = (T*)Mem_AllocWithTlsHeap(size, g_heap);
-  if (p == 0) {
-    StdException e((const char*)&g_exc_msg, 1);
-    e.vfptr = g_exc_vftable;
-    _CxxThrowException(&e, &g_exc_info);
-  }
+__forceinline void* operator new[](unsigned size) {
+    void* p = Mem_AllocWithTlsHeap(size, g_heap);
+    if (!p) throw std::bad_alloc();
+    return p;
 }
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
-static inline unsigned MulSize(unsigned n, unsigned k) {
-  unsigned long long p = (unsigned long long)n * k;
-  return (unsigned)p | (unsigned)-(int)((p >> 32) != 0);
+namespace IO {
+struct Stream {
+    virtual ~Stream() {}
+    virtual void f1();
+    virtual void f2();
+    virtual void Seek(int);
+    int bit;
+    int data[5];
+    Stream(unsigned char* p, int bytes, int offset); // 0x48f5c0
+    void Flush();                                    // 0x48f800
+    void Reset() { Flush(); Seek(0); bit = -20; }
+    Stream& PutInt(const int& value, int lo, int hi, int bits);        // 0x48ff60
+    Stream& PutFloat(const float& value, float lo, float hi, int bits); // 0x48fff0
+    Stream& PutBool(const bool& value);                                // 0x48f8e0
+    Stream& GetInt(int& value, int lo, int hi, int bits);              // 0x48ff10
+    Stream& GetFloat(float& value, float lo, float hi, int bits);      // 0x48ffa0
+    Stream& GetBool(bool& value);                                      // 0x48f860
+};
 }
+unsigned PackInt(int value, int lo, int hi, int bits);          // 0x488330
+int UnpackInt(unsigned value, int lo, int hi, int bits);        // 0x4883d0
+unsigned PackFloat(float value, float lo, float hi, int bits);  // 0x4881e0
+float UnpackFloat(unsigned value, float lo, float hi, int bits); // 0x4882a0
+
+struct RandomInt {
+    int lo, hi, value;
+    RandomInt();                                   // 0x49e750
+};
+struct RandomFloat {
+    float lo, hi, value;
+    RandomFloat();                                 // 0x49e7f0
+};
 
 // FUNCTION: 0049ea90
-bool std_bad_alloc_ctor_dtor(unsigned int param_1) {
-  char* flags;
-  char* tmp;
-  int* a4;
-  int* b4;
-  int* c4;
-  int* d4;
-  int* e4;
-  int* f4;
-  void* vec_a;
-  int* vec_b;
-  int* enc;
-  IoStream stream;
-  int acc = 0;
-  int i;
-  int k;
-  int hi;
-  unsigned n = param_1;
-
-  CheckedAlloc(flags, n);
-  CheckedAlloc(tmp, n);
-  CheckedAlloc(a4, MulSize(n, 4));
-  CheckedAlloc(b4, MulSize(n, 4));
-  CheckedAlloc(c4, MulSize(n, 4));
-  CheckedAlloc(d4, MulSize(n, 4));
-  CheckedAlloc(e4, MulSize(n, 4));
-  CheckedAlloc(f4, MulSize(n, 4));
-  CheckedAlloc(vec_a, MulSize(n, 12));
-  _vector_constructor_iterator_(vec_a, 12, n, (void*)Random_RollRangePair);
-  CheckedAlloc(vec_b, MulSize(n, 12));
-  _vector_constructor_iterator_(vec_b, 12, n, (void*)Rng_FillVec3Random);
-
-  i = 0;
-  if (0 < (int)n) {
-    int* p = a4;
-    do {
-      int r = Rand_NextWord();
-      flags[i] = (4 < r % 10);
-      r = Rand_NextWord() & 0x8000001f;
-      if (r & 0x80000000) {
-        r = (r - 1 | 0xffffffe0) + 1;
-      }
-      *p = r + 1;
-      r = Rand_NextWord() & 0x8000001f;
-      if (r & 0x80000000) {
-        r = (r - 1 | 0xffffffe0) + 1;
-      }
-      *(int*)((char*)p + ((char*)e4 - (char*)a4)) = r + 1;
-      acc = acc + *p + r + 1;
-      i = i + 1;
-      p = p + 1;
-    } while (i < (int)n);
-  }
-
-  hi = (int)((float)(int)(acc + n) * 0.125f);
-  if (acc + (int)n != hi * 8) {
-    hi = hi + 1;
-  }
-  CheckedAlloc(enc, hi);
-  stream.ctor_dtor(enc, hi, 0, 0);
-  k = 0;
-  if (0 < (int)n) {
-    int* p = a4;
-    int* q = b4;
-    int* r2 = c4;
-    do {
-      BitWriter_ScaleAndPut((int)vec_a + 8 + i * 0, 0, 0, 0);
-      BitWriter_NormalizeAndPut(0, *q, q[1], *p);
-      BitWriter_PutBit((int)flags + k);
-      k = k + 1;
-      p = p + 1;
-      q = q + 3;
-      r2 = r2 + 1;
-    } while (k < (int)n);
-  }
-  Obj_ResetCachedHandle();
-  ((void (*)(int))((void**)stream.vptr)[3])(0);
-
-  Mem_FreeOrRelease(e4, g_heap);
-  Mem_FreeOrRelease(d4, g_heap);
-  Mem_FreeOrRelease(c4, g_heap);
-  Mem_FreeOrRelease(b4, g_heap);
-  Mem_FreeOrRelease(a4, g_heap);
-  Mem_FreeOrRelease(f4, g_heap);
-  Mem_FreeOrRelease(tmp, g_heap);
-  Mem_FreeOrRelease(flags, g_heap);
-  Mem_FreeOrRelease(vec_a, g_heap);
-  Mem_FreeOrRelease(vec_b, g_heap);
-  Mem_FreeOrRelease(enc, g_heap);
-  return true;
+bool TestPackedStream(int count) {
+    int total = 0;
+    int i;
+    bool* srcFlags = new bool[count];
+    bool* dstFlags = new bool[count];
+    int* wantInts = new int[count];
+    float* wantFloats = new float[count];
+    int* dstInts = new int[count];
+    float* dstFloats = new float[count];
+    int* floatBits = new int[count];
+    int* intBits = new int[count];
+    RandomInt* ints = new RandomInt[count];
+    RandomFloat* floats = new RandomFloat[count];
+    for (i = 0; i < count; ++i) {
+        srcFlags[i] = Rand_NextWord() % 10 > 4;
+        floatBits[i] = Rand_NextWord() % 32 + 1;
+        intBits[i] = Rand_NextWord() % 32 + 1;
+        total += floatBits[i] + intBits[i];
+    }
+    total += count;
+    int bytes = (int)((float)total * 0.125);
+    if (total - 8 * bytes) ++bytes;
+    unsigned char* buffer = new unsigned char[bytes];
+    IO::Stream stream(buffer, bytes, 0);
+    for (i = 0; i < count; ++i) {
+        stream.PutInt(ints[i].value, ints[i].lo, ints[i].hi, intBits[i]);
+        stream.PutFloat(floats[i].value, floats[i].lo, floats[i].hi, floatBits[i]);
+        stream.PutBool(srcFlags[i]);
+    }
+    stream.Reset();
+    for (i = 0; i < count; ++i) {
+        stream.GetInt(dstInts[i], ints[i].lo, ints[i].hi, intBits[i]);
+        stream.GetFloat(dstFloats[i], floats[i].lo, floats[i].hi, floatBits[i]);
+        stream.GetBool(dstFlags[i]);
+    }
+    for (i = 0; i < count; ++i) {
+        unsigned packedInt = PackInt(ints[i].value, ints[i].lo, ints[i].hi, intBits[i]);
+        wantInts[i] = UnpackInt(packedInt, ints[i].lo, ints[i].hi, intBits[i]);
+        unsigned packedFloat = PackFloat(floats[i].value, floats[i].lo, floats[i].hi, floatBits[i]);
+        wantFloats[i] = UnpackFloat(packedFloat, floats[i].lo, floats[i].hi, floatBits[i]);
+    }
+    delete[] ints;
+    delete[] floats;
+    delete[] floatBits;
+    delete[] intBits;
+    delete[] buffer;
+    delete[] dstInts;
+    delete[] dstFloats;
+    delete[] wantInts;
+    delete[] wantFloats;
+    delete[] srcFlags;
+    delete[] dstFlags;
+    return true;
 }

@@ -3573,3 +3573,13 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Registers wrong around two calls taking a quaternion -> real callee body in the file (0061bff0, 76 -> 47 wrong rows). First of two inlined rotations has y before x -> its own helper copy, first product named as double (00bd4f80).
 - Both paths into a shared block load the same pointer -> the block was written twice, for example an inlined helper called from both branches (00bd4340). `movaps xmm3,xmm4` after one load, then `cvtss2sd` from the copy and `cvtps2pd` from the original -> a selection or block boundary separates the two uses.
 - OPEN, matched/scratch/hard_foot/notes.md: 00bd4f80 xmm4/xmm5 in the quaternion product; 00bd4340 continue from K_B.cpp (the scalar passed to `addMul4(offset, up)`), not from the installed file.
+
+## LESSONS: KEY BINDINGS, STREAM TEST AND STEP PASSES (Dec 23; 004641f0 50.9, 0049ea90 16.0, 008bd9d0 16.9 -> all 100%)
+- Only `[ebx+eax]` against `[eax+ebx]` left -> one `int i` at the top for all loops instead of one per `for` (three flips at once, 0049ea90).
+- Loop entered by `jmp` past a reload of the counter, `cvtsi2ss xmm,eax`, ours converts from memory -> repeat the expression as start value, `i = width / 2`, instead of copying the local (44.6 -> 98.1%, 008bd9d0).
+- `divsd; xorps xmm0; cvtpd2ps xmm1`, stores in x, y, z, w order -> `v = Vec4(0, y, 0, 0)` through a user-written memberwise `operator=` (008bd9d0).
+- Zero register stored to a slot before the first call -> that counter is set at the top of the function. Nested calls `F(G(a,b),a,b)` with reloads -> inner result in a named local (0049ea90).
+- Two-pass loop that stays rolled -> `b != 2` or `do {} while (b < 2)`; `b < 2` in a `for` unrolls (004641f0).
+- A second read that is not merged (`cmp [eax+N],4; jae; mov edi,[eax+N]`) -> pointer in a local, second read through `const unsigned& current = u->slot` (004641f0).
+- `map.begin()` loaded before `count = 0` -> declare the iterator first. Two constants of a pair constructor in swapped registers -> assign in the constructor body in reverse order.
+- Two arms that set a constant and share one store -> `int extra; if (..) extra = A; else if (..) extra = B; else continue;`, then one store.

@@ -1,4 +1,6 @@
-// STATUS: 50.9% 1868 bytes with switch table, iterator spills and axis loop register allocation differ
+// STATUS: MATCH
+// NAME: Settings::ApplyBindings (own name)
+// DOES: [Data] Turns the key bindings and the other values of the control settings page into the binding table of the local player, adds a few fixed entries, and queues the result as a command.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
@@ -40,7 +42,7 @@ template<class T> struct Array {
 struct Binding {
     int key, action;
     Binding() {}
-    Binding(int k, int a) : key(k), action(a) {}
+    Binding(int k, int a) { action = a; key = k; }
 };
 struct Players {
     int header;
@@ -53,7 +55,7 @@ struct Players {
 };
 void Players_InitAppearanceTable(Players*);              // 0x0074b320
 void QueueCommand(int, Players*, int, unsigned);         // 0x0073efb0
-struct User { char pad[0x20]; volatile unsigned slot; };
+struct User { char pad[0x20]; unsigned slot; };
 extern User* g_user;
 
 typedef std::vector<int> Keys;
@@ -66,7 +68,7 @@ struct Settings {
     int horizontal, vertical;
     char useDefault, invertX, invertY, z;
     bool enabled;
-    void Save();
+    void ApplyBindings();
 };
 
 inline bool Reserved(int k) {
@@ -74,21 +76,23 @@ inline bool Reserved(int k) {
 }
 
 // FUNCTION: 004641f0
-void Settings::Save() {
-    if (g_user->slot >= 4) return;
-    unsigned slot = g_user->slot;
+void Settings::ApplyBindings() {
+    User* u = g_user;
+    if (u->slot >= 4) return;
+    const unsigned& current = u->slot;
+    unsigned slot = current;
     Players_InitAppearanceTable(&players);
     Keys axes[4];
+    Mapping::iterator it = map.begin();
     unsigned count = 0;
-    for (Mapping::iterator it = map.begin(); it != map.end(); ++it) {
+    for (; it != map.end(); ++it) {
         int action = it->first;
-        Keys& keys = it->second;
-        unsigned n = keys.size();
+        unsigned n = it->second.size();
         if (action == 0x26 || action == 0x28 || action == 0x29 || action == 0x27) {
             int index = action == 0x28 ? 0 : action == 0x26 ? 1 : action == 0x27 ? 2 : 3;
-            axes[index].insert(axes[index].end(), keys.begin(), keys.end());
+            axes[index].insert(axes[index].end(), it->second.begin(), it->second.end());
             count += n;
-            for (Keys::iterator k = keys.begin(); k != keys.end(); ++k)
+            for (Keys::iterator k = it->second.begin(); k != it->second.end(); ++k)
                 if (Reserved(*k)) --count;
         } else if (action == 0x5a || action == 0x18) {
             count += 2 * n;
@@ -119,20 +123,22 @@ void Settings::Save() {
             }
             entry.key = *k;
             if (entry.key >= 0xba) entry.key = 0xc;
-            if ((entry.action == 0x54 || entry.action == 0x55 ||
-                 entry.action == 0x52 || entry.action == 0x51) && Reserved(entry.key)) {
+            if (!((entry.action == 0x54 || entry.action == 0x55 ||
+                 entry.action == 0x52 || entry.action == 0x51) && Reserved(entry.key))) {
+                int extra;
+                if (entry.action == 0x5a) extra = 0x5b;
+                else if (entry.action == 0x18) extra = 0x4d;
+                else continue;
+                out.data[++i] = Binding(entry.key, extra);
+            } else {
                 --i;
-            } else if (entry.action == 0x5a) {
-                out.data[++i] = Binding(entry.key, 0x5b);
-            } else if (entry.action == 0x18) {
-                out.data[++i] = Binding(entry.key, 0x4d);
             }
         }
     }
     for (unsigned a = 0; a < 2; ++a) {
         for (unsigned j = 0; j < sizes[a]; ++j) {
-            for (Keys* axis = axes + 2 * a; axis != axes + 2 * a + 2; ++axis) {
-                Keys& keys = *axis;
+            for (int b = 0; b != 2; ++b) {
+                Keys& keys = axes[2 * a + b];
                 if (j < keys.size() && keys[j] >= 0xba) keys[j] = 0xc;
                 out.data[i++] = Binding(j < keys.size() ? keys[j] : 0xc, a == 0 ? 8 : 7);
             }
