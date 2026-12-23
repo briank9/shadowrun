@@ -1,4 +1,4 @@
-// VARIANT v1: 00771390 SweepPair by const float&
+// STATUS: 53.3% threshold temp copied with movss (orig fld/fstp from the param-home slot); Sweep arg load order; last Len2 dx/dy xmm roles
 struct Vec3 { float x, y, z; };
 struct AimData { char pad_0[0x24]; Vec3 pos; };
 struct FieldData { char IsStateActive(); Vec3* LookupDynamicPos(Vec3* out); char pad_0[0x64]; float sweepValue; };
@@ -16,6 +16,7 @@ extern Game* g_game;
 extern const float g_two;
 extern const float g_four;
 inline double Sq(double x) { return x * x; }
+inline float Len2(float x, float y, float z) { return (float)(Sq(x) + Sq(y) + Sq(z)); }
 #define VF(n) virtual void v##n();
 struct Target {
   VF(0) VF(1) VF(2) VF(3) VF(4) VF(5) VF(6) VF(7)
@@ -52,17 +53,18 @@ char Target::InRangeCheck(char closeRange) {
     position.y = (float)((double)position.y - (double)body->offsetAt0x14c);
     Vec3 dynamicPos;
     GetField0x1D0()->LookupDynamicPos(&dynamicPos);
-    const float threshold = closeRange ? g_two : g_four;
+    float t = closeRange ? 2.0f : 4.0f;
     const FieldData* fd = GetField0x1D0();
-    if (g_game->motion->svc->Sweep(&position, body->handle, SweepPair(fd->sweepValue, threshold))) {
+    MotionSvc* svc = g_game->motion->svc;
+    if (svc->Sweep(&position, body->handle, SweepPair(fd->sweepValue, t))) {
       const float dx = (float)((double)position.x - (double)dynamicPos.x);
       const float dy = (float)((double)position.y - (double)dynamicPos.y);
       const float dz = (float)((double)position.z - (double)dynamicPos.z);
-      const float len2 = (float)(Sq(dy) + Sq(dx) + Sq(dz));
+      const float len2 = Len2(dx, dy, dz);
       if ((double)len2 > 25.0)
         return 1;
       if (closeRange) {
-        if (g_four > (dx * dx + dy * dy + dz * dz))
+        if (Len2(dx, dy, dz) < 4.0f)
           return 0;
       }
       return closeRange;

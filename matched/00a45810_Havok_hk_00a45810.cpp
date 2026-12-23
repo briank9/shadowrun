@@ -1,7 +1,10 @@
-// STATUS: WIP
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
 struct hkVector4 {
     float x, y, z, w;
+    void setZero4() { x = y = z = w = 0.0f; }
+    void setAll(float a) { x = a; y = a; z = a; w = a; }
+    void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
 };
 
 struct hkQsTransform {
@@ -19,9 +22,7 @@ struct MaskInfo {
 // FUNCTION: 00a45810
 void hk_00a45810(const MaskInfo* info, const float* dynData, hkQsTransform* out) {
     const float* s = info->staticData;
-    unsigned int i = 0;
-    if (info->numTracks == 0) return;
-    do {
+    for (unsigned int i = 0; i < info->numTracks; i++) {
         unsigned int m = info->masks[i];
         unsigned int bits = m >> 6;
         hkQsTransform& t = out[i];
@@ -31,10 +32,7 @@ void hk_00a45810(const MaskInfo* info, const float* dynData, hkQsTransform* out)
             t.m_translation.y = (bits & 0x2) ? *dynData++ : *s++;
             t.m_translation.z = (bits & 0x1) ? *dynData++ : *s++;
         } else {
-            t.m_translation.w = 0.0f;
-            t.m_translation.z = 0.0f;
-            t.m_translation.y = 0.0f;
-            t.m_translation.x = 0.0f;
+            t.m_translation.setZero4();
         }
 
         if ((m & 0xc) != 8) {
@@ -43,10 +41,7 @@ void hk_00a45810(const MaskInfo* info, const float* dynData, hkQsTransform* out)
             t.m_rotation.z = (bits & 0x10) ? *dynData++ : *s++;
             t.m_rotation.w = (bits & 0x8) ? *dynData++ : *s++;
         } else {
-            t.m_rotation.x = 0.0f;
-            t.m_rotation.y = 0.0f;
-            t.m_rotation.z = 0.0f;
-            t.m_rotation.w = 1.0f;
+            t.m_rotation.set(0.0f, 0.0f, 0.0f, 1.0f);
         }
 
         if ((m & 0x30) != 0x20) {
@@ -54,12 +49,8 @@ void hk_00a45810(const MaskInfo* info, const float* dynData, hkQsTransform* out)
             t.m_scale.y = (bits & 0x100) ? *dynData++ : *s++;
             t.m_scale.z = (bits & 0x80) ? *dynData++ : *s++;
         } else {
-            t.m_scale.x = 1.0f;
-            t.m_scale.y = 1.0f;
-            t.m_scale.z = 1.0f;
-            t.m_scale.w = 1.0f;
+            t.m_scale.setAll(1.0f);
         }
 
-        i++;
-    } while (i < info->numTracks);
+    }
 }

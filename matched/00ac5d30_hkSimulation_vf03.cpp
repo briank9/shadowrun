@@ -1,112 +1,138 @@
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-// TARGET: 0x00ac5d30
-// STATUS: 5.7% - timer read placed after a barrier as in the matched monitor-stream siblings
-// FUNCTION: 0x00ac5d30
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /arch:SSE2
+// STATUS: MATCH
 // NAME: hkSimulation::vf03
-
+// FLAGS: /O2 /Gy
+// hkpSimulation::integrate(hkReal physicsDeltaTime) (Havok 4.5)
 #include <intrin.h>
-#pragma intrinsic(__rdtsc)
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsMonitorStream;   // 0x195b8f8
+extern unsigned long g_tlsThreadMemory;    // 0x195b754
 
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-static unsigned long g_tlsTimer;
-static unsigned long g_tlsMem;
-
-struct TimerBuf {
-    int pad00;
-    unsigned char* cur; // 0x04
-    int pad08;
-    unsigned char* end; // 0x0c
+struct TimerCommand {
+    const char* name;
+    unsigned time;
+    int pad;
+    __forceinline void setTime(unsigned& lo) { _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); time = *(volatile unsigned*)&lo; }
 };
-
-struct MemTls {
-    int pad00[8];
-    int cur; // 0x20
-    int pad24[2];
-    int end; // 0x2c
+struct MonitorStream {
+    int pad0;
+    char* cur;
+    int pad8;
+    char* end;
+    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-
-struct MemMgr {
-    int pad00;
-    int overflow; // 0x04
-    int cap;      // 0x08
-    int pad0c[2];
-    int usedA;    // 0x14
-    int pad18[4];
-    int usedB;    // 0x28
-};
-static MemMgr* g_memMgr;
-
-struct World {
-    unsigned char pad00[0x190];
-    float t0;    // 0x190
-    float t1;    // 0x194
-    float dt;    // 0x198
-    float invDt; // 0x19c
-};
-
-extern "C" int hk_00aa57f0(void* self);
-
-struct hkSimulation {
-    int pad00[2];
-    World* m_world;     // 0x08
-    int pad0c[2];
-    float m_time;       // 0x14
-    float m_stepDt;     // 0x18
-    int pad1c[2];
-    int m_failed;       // 0x24
-
-    int vf03(float dt);
-};
-
-int hkSimulation::vf03(float dt) {
-    TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsTimer);
-    if (tb->cur < tb->end) {
-        *(const char**)tb->cur = "TtSimulate";
-        _ReadWriteBarrier();
-        volatile unsigned ts = (unsigned)__rdtsc();
-        *(unsigned*)(tb->cur + 4) = ts;
-        tb->cur += 12;
+__forceinline void TimerBegin(const char* n, unsigned& lo) {
+    MonitorStream& s = MonitorStream::getInstance();
+    TimerCommand* h = (TimerCommand*)s.cur;
+    if (h < (TimerCommand*)s.end) {
+        h->name = n;
+        h->setTime(lo);
+        s.cur = (char*)(h + 1);
     }
+}
 
-    m_stepDt = dt;
-    int need = hk_00aa57f0(this);
-    MemTls* mt = (MemTls*)TlsGetValue(g_tlsMem);
-    if ((mt->end - mt->cur) - 0x10 < need) {
-        int used = g_memMgr->usedB + g_memMgr->usedA;
-        int freeBytes = (used < g_memMgr->cap) ? (g_memMgr->cap - used) : 0;
-        if (freeBytes < need) {
-            g_memMgr->overflow = 1;
-            m_failed = 1;
-            tb = (TimerBuf*)TlsGetValue(g_tlsTimer);
-            if (tb->cur < tb->end) {
-                *(const char**)tb->cur = "Et";
-                _ReadWriteBarrier();
-                volatile unsigned ts = (unsigned)__rdtsc();
-                *(unsigned*)(tb->cur + 4) = ts;
-                tb->cur += 12;
-            }
+typedef float hkReal;
+
+struct hkThreadMemory {
+    struct Stack {
+        char* m_current;
+        int pad4;
+        int pad8;
+        char* m_end;
+        __forceinline int getAvailableSize() const { return (int)(m_end - m_current); }
+    };
+    char pad[0x20];
+    Stack m_stack;   // 0x20
+    static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_tlsThreadMemory); }
+    __forceinline int getAvailableStackSize() { Stack& s = m_stack; return s.getAvailableSize() - 16; }
+};
+
+struct hkMemory {
+    int pad0;
+    int m_memoryState;   // 0x04
+    int m_size;          // 0x08
+    int pad0c[2];
+    int m_used14;        // 0x14
+    int pad18[4];
+    int m_used28;        // 0x28
+    __forceinline int getAvailableMemory() {
+        int used = m_used28 + m_used14;
+        return (m_size <= used) ? 0 : (m_size - used);
+    }
+};
+extern hkMemory* g_hkMemory;   // 0x195b8e4
+
+struct __declspec(align(16)) hkStepInfo {
+    hkReal m_startTime;
+    hkReal m_endTime;
+    hkReal m_deltaTime;
+    hkReal m_invDeltaTime;
+    __forceinline hkStepInfo(hkReal startTime, hkReal endTime) {
+        m_startTime = startTime;
+        m_endTime = endTime;
+        m_deltaTime = endTime - startTime;
+        m_invDeltaTime = (m_deltaTime == 0.0f) ? 0.0f : 1.0f / m_deltaTime;
+    }
+};
+
+struct hkpWorld;
+struct hkpWorldMaintenanceMgr {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void performMaintenance(hkpWorld* world, hkStepInfo& stepInfo);
+};
+struct hkpCollisionInput { char pad[0x20]; hkStepInfo m_stepInfo; };
+
+struct hkpWorld {
+    char pad_0[0x4c];
+    hkpWorldMaintenanceMgr* m_maintenanceMgr;   // 0x4c
+    char pad_50[0x18];
+    hkpCollisionInput* m_collisionInput;        // 0x68
+    char pad_6c[0x190 - 0x6c];
+    hkStepInfo m_stepInfo;                      // 0x190
+    int calcRequiredSolverBufferSize();         // 0xaa57f0
+};
+
+struct hkpSimulation {
+    void* vt;
+    int pad_4;
+    hkpWorld* m_world;          // 0x08
+    int m_stepDone;             // 0x0c
+    int m_pad10;
+    hkReal m_currentTime;       // 0x14
+    hkReal m_physicsDeltaTime;  // 0x18
+    int m_pad1c;
+    int m_pad20;
+    int m_previousStepResult;   // 0x24
+
+    void integrateInternal(const hkStepInfo& stepInfo);   // 0xac4e30
+    int integrate(hkReal physicsDeltaTime);
+};
+
+// FUNCTION: 00ac5d30
+int hkpSimulation::integrate(hkReal physicsDeltaTime) {
+    union { hkReal st; unsigned lo1; unsigned lo2; unsigned lo3; } u;
+    TimerBegin("TtSimulate", u.lo1);
+    m_physicsDeltaTime = physicsDeltaTime;
+    {
+        int memoryNeeded = m_world->calcRequiredSolverBufferSize();
+        if (memoryNeeded > hkThreadMemory::getInstance().getAvailableStackSize() &&
+            memoryNeeded > g_hkMemory->getAvailableMemory()) {
+            g_hkMemory->m_memoryState = 1;
+            m_previousStepResult = 1;
+            TimerBegin("Et", u.lo2);
             return 1;
         }
     }
-
-    float t0 = m_time;
-    float t1 = m_stepDt + m_time;
-    float d = t1 - t0;
-    float inv = (d == 0.0f) ? 0.0f : (1.0f / d);
-    m_world->t0 = t0;
-    m_world->t1 = t1;
-    m_world->dt = d;
-    m_world->invDt = inv;
-
-    tb = (TimerBuf*)TlsGetValue(g_tlsTimer);
-    if (tb->cur < tb->end) {
-        *(const char**)tb->cur = "Et";
-        _ReadWriteBarrier();
-        volatile unsigned ts = (unsigned)__rdtsc();
-        *(unsigned*)(tb->cur + 4) = ts;
-        tb->cur += 12;
-    }
+    u.st = m_currentTime;
+    hkStepInfo physicsStepInfo(u.st, m_currentTime + m_physicsDeltaTime);
+    m_world->m_stepInfo = physicsStepInfo;
+    m_world->m_collisionInput->m_stepInfo = physicsStepInfo;
+    m_world->m_maintenanceMgr->performMaintenance(m_world, physicsStepInfo);
+    integrateInternal(physicsStepInfo);
+    m_stepDone = 0;
+    m_previousStepResult = 0;
+    TimerBegin("Et", u.lo3);
     return 0;
 }
