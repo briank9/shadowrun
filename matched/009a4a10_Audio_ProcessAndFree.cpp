@@ -1,4 +1,5 @@
-// FUNCTION: 009a4a10
+// STATUS: MATCH
+// Stock AkHashList IteratorEx walk with Erase; BeginEx (009a2380) must be defined in this file as noinline, so cl knows the iterator does not escape.
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
 
@@ -10,6 +11,12 @@ extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 }
+
+struct CAkAutoLock {
+    CRITICAL_SECTION& m_cs;
+    __forceinline CAkAutoLock(CRITICAL_SECTION& cs) : m_cs(cs) { EnterCriticalSection(&m_cs); }
+    __forceinline ~CAkAutoLock() { LeaveCriticalSection(&m_cs); }
+};
 
 namespace AK {
 namespace MemoryMgr {
@@ -24,10 +31,23 @@ struct HashNode {
 };
 
 struct HashIter {
-    HashNode** m_pBuckets;
-    unsigned long m_uBucket;
-    HashNode* m_pCur;
-    HashNode* m_pPrev;
+    HashNode** pTable;
+    unsigned int uiTable;
+    HashNode* pItem;
+    __forceinline bool operator!=(const HashIter& op) const { return pItem != op.pItem; }
+};
+
+struct HashIterEx : public HashIter {
+    HashNode* pPrevItem;
+    __forceinline HashIterEx& operator++() {
+        pPrevItem = pItem;
+        pItem = pItem->m_pNext;
+        while (pItem == 0 && ++uiTable < 31) {
+            pItem = pTable[uiTable];
+            pPrevItem = 0;
+        }
+        return *this;
+    }
 };
 
 struct HashTable {
@@ -36,7 +56,34 @@ struct HashTable {
     unsigned long m_uCount;
 
     void Sound_FreeHashBuckets();
-    HashIter Bitmap_FindFirstSet();
+    __declspec(noinline) HashIterEx BeginEx() {
+        HashIterEx it;
+        it.pTable = m_buckets;
+        it.uiTable = 0;
+        it.pItem = m_buckets[0];
+        it.pPrevItem = 0;
+        while (it.pItem == 0 && ++it.uiTable < 31) {
+            it.pItem = m_buckets[it.uiTable];
+        }
+        return it;
+    }
+    __forceinline HashIter End() { HashIter it; it.pItem = 0; return it; }
+    __forceinline void RemoveItem(unsigned int uiTable, HashNode* pItem, HashNode* pPrev) {
+        HashNode* n = pItem->m_pNext;
+        if (pPrev) pPrev->m_pNext = n;
+        else m_buckets[uiTable] = n;
+        AK::MemoryMgr::Free(m_poolId, pItem);
+        --m_uCount;
+    }
+    __forceinline HashIterEx Erase(const HashIterEx& in) {
+        HashIterEx r;
+        r.pTable = in.pTable;
+        r.uiTable = in.uiTable;
+        r.pItem = in.pItem->m_pNext;
+        r.pPrevItem = in.pPrevItem;
+        RemoveItem(in.uiTable, in.pItem, in.pPrevItem);
+        return r;
+    }
 };
 
 struct ITarget {
@@ -104,44 +151,33 @@ struct RtpcMgr {
     void Audio_ProcessAndFree(void* pGameObj);
 };
 
+// FUNCTION: 009a4a10
 void RtpcMgr::Audio_ProcessAndFree(void* pGameObj) {
-    EnterCriticalSection(&m_cs);
+    CAkAutoLock lock(m_cs);
 
     if (pGameObj == 0) {
         m_hash.Sound_FreeHashBuckets();
     } else {
-        HashIter it = m_hash.Bitmap_FindFirstSet();
-        while (it.m_pCur != 0) {
-            if (it.m_pCur->m_pGameObj == pGameObj) {
-                HashNode* pNext = it.m_pCur->m_pNext;
-                if (it.m_pPrev) {
-                    it.m_pPrev->m_pNext = pNext;
-                } else {
-                    m_hash.m_buckets[it.m_uBucket] = pNext;
-                }
-                AK::MemoryMgr::Free(m_hash.m_poolId, it.m_pCur);
-                --m_hash.m_uCount;
-                it.m_pCur = pNext;
+        HashIterEx it = m_hash.BeginEx();
+        while (it != m_hash.End()) {
+            if (it.pItem->m_pGameObj == pGameObj) {
+                it = m_hash.Erase(it);
             } else {
-                it.m_pPrev = it.m_pCur;
-                it.m_pCur = it.m_pCur->m_pNext;
-                while (it.m_pCur == 0 && ++it.m_uBucket < 0x1f) {
-                    it.m_pCur = it.m_pBuckets[it.m_uBucket];
-                    it.m_pPrev = 0;
-                }
+                ++it;
             }
         }
     }
 
     for (SubNode* p = m_pSubHead; p != 0; p = p->m_pNext) {
         int eType = p->m_info.m_eType;
+        SubInfo* pi = &p->m_info;
         if (eType == 2 || eType == 1) {
-            p->m_info.m_pTarget->V40();
+            pi->m_pTarget->V40();
         } else if (eType == 0) {
-            float fVal = Track_SumSegmentMetric(&p->m_info, p->m_info.m_uRtpcId, 0xffffffff);
-            p->m_info.m_pTarget->SetParam(p->m_info.m_uParamId, &fVal, 4);
+            float fVal = Track_SumSegmentMetric(pi, pi->m_uRtpcId, 0xffffffff);
+            pi->m_pTarget->SetParam(pi->m_uParamId, &fVal, 4);
         } else {
-            p->m_info.m_pTarget->Entries_ForEachVf40Active();
+            pi->m_pTarget->Entries_ForEachVf40Active();
         }
     }
 
@@ -150,6 +186,4 @@ void RtpcMgr::Audio_ProcessAndFree(void* pGameObj) {
             q->m_pObj->Notify(0, pGameObj);
         }
     }
-
-    LeaveCriticalSection(&m_cs);
 }

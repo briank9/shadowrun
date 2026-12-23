@@ -1,0 +1,3 @@
+00866120	100.0	220	5	default	improved from 88.9%: MATCH; named n assigned from Vec3(d.x*inv, inv*d.y, d.z*inv), joined inv, self-assign n.x = Pad(n.x); one 300-variant sink (seconds estimated)
+009a5a20	100.0	80	6	/O2 /Gy	improved from 12.1%: MATCH; cl 1310, CAkAutoLock with reference member, cached array end, goto done with one eRes, failure branch first (seconds estimated)
+00a405e0	100.0	10	1	/O2 /Gy	unchanged: already MATCH

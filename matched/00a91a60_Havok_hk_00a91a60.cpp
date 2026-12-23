@@ -1,72 +1,128 @@
-// STATUS: 7.0% (new file from disassembly) multi-sphere dispatch loop
-// FUNCTION: 00a91a60
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS-
-__declspec(align(16)) struct hkVector4 {
-    float x, y, z, w;
+// STATUS: MATCH
+// hkMultiSphereAgent::staticGetClosestPoints (4 args, cdecl): stock Havok 4.5 shape, port of matched sister 00a91d50; dispatcher m_agent2Func entry 0x14 bytes, getClosestPoint at +8.
+// FLAGS: /O2 /Gy
+typedef float hkReal;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    inline void _setRotatedDir(const struct hkMatrix3& r, const hkVector4& b);
 };
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline hkReal& operator()(int r, int c) { return (&m_col0)[c](r); }
+    __forceinline const hkReal& operator()(int r, int c) const { return (&m_col0)[c](r); }
+};
+struct hkRotation : public hkMatrix3 {};
 struct hkTransform {
-    hkVector4 r0, r1, r2, t;
-    void setInverse(const hkTransform* other);
+    hkRotation m_rotation;
+    hkVector4 m_translation;
+    __forceinline const hkRotation& getRotation() const { return m_rotation; }
+    __forceinline const hkVector4& getTranslation() const { return m_translation; }
+    __forceinline hkVector4& getTranslation() { return m_translation; }
+};
+__forceinline void hkVector4::_setRotatedDir(const hkMatrix3& r, const hkVector4& b)
+{
+    const hkReal v0 = b(0);
+    const hkReal v1 = b(1);
+    const hkReal v2 = b(2);
+    x = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
+    y = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
+    z = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
+    w = 0.0f;
+}
+
+struct hkMotionState {
+    hkTransform m_transform;
+    hkVector4 m_swept[5];
+    hkVector4 m_deltaAngle;
+    hkReal m_objectRadius;
+    hkReal m_maxLinearVelocity;
+    hkReal m_maxAngularVelocity;
+    hkReal m_linearDamping;
+    hkReal m_angularDamping;
+    hkMotionState(const hkMotionState& o);
+    __forceinline hkTransform& getTransform() { return m_transform; }
+};
+
+struct hkShape;
+struct hkCdBody {
+    const hkShape* m_shape;
+    unsigned m_shapeKey;
+    const void* m_motion;
+    const hkCdBody* m_parent;
+    __forceinline hkCdBody(const hkCdBody* parent, const void* motionState) { m_parent = parent; m_motion = motionState; }
+    __forceinline void setShape(const hkShape* s, unsigned key) { m_shape = s; m_shapeKey = key; }
+    __forceinline const hkShape* getShape() const { return m_shape; }
+    __forceinline const hkMotionState* getMotionState() const { return (const hkMotionState*)m_motion; }
+    __forceinline const hkTransform& getTransform() const { return *(const hkTransform*)m_motion; }
+};
+
+struct hkShape {
+    void* vfptr;
+    void* m_userData;
+    int pad;
+    int m_type;
+    __forceinline int getType() const { return m_type; }
 };
 struct hkSphereShape {
-    char pad[0x10];
-    float m_radius;
-    void setRadius(float r);
-};
-struct hkSphereElem {
-    hkVector4 m_pos;
-    float m_radius;
-    int pad[3];
+    void* vfptr;
+    void* m_userData;
+    int pad;
+    int m_type;
+    hkReal m_radius;
+    hkSphereShape(hkReal radius);
+    __forceinline int getType() const { return m_type; }
+    __forceinline void setRadius(hkReal r) { m_radius = r; }
 };
 struct hkMultiSphereShape {
     char pad[0x10];
     int m_numSpheres;
     char pad2[0xc];
-    hkSphereElem m_spheres[1]; // +0x20
+    hkVector4 m_spheres[8];
+    __forceinline const hkVector4* getSpheres() const { return m_spheres; }
 };
-struct hkCdBody {
-    hkMultiSphereShape* m_shape;
-    unsigned int m_shapeKey;
-    hkTransform* m_motion;
+
+struct hkCdPointCollector;
+struct hkCollisionInput;
+typedef void (*ClosestPointsFunc)(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkCdPointCollector& collector);
+struct Agent2Funcs {
+    void* m_createFunc;
+    void* m_getPenetrationsFunc;
+    ClosestPointsFunc m_getClosestPointFunc;
+    void* m_linearCastFunc;
+    int m_flags;
 };
-struct hkShape {
-    char pad[0xc];
-    int m_type;
-};
-struct hkCdBodyB {
-    hkShape* m_shape;
-};
-struct hkProcessInput {
+struct hkCollisionDispatcher {
     char pad[0x194];
-    unsigned char m_matrix[0x400];
+    unsigned char m_agent2Types[32][32];
+    char pad594[0x400];
+    Agent2Funcs m_agent2Func[1];   // +0x994
+    __forceinline ClosestPointsFunc getClosestPointsFunc(int typeA, int typeB) const { return m_agent2Func[m_agent2Types[typeA][typeB]].m_getClosestPointFunc; }
 };
-extern "C" void __cdecl hk_00a91a60(const hkCdBody& bodyA, const hkCdBodyB& bodyB, const hkProcessInput& input, void* output) {
-    hkTransform inv;
-    inv.setInverse(bodyA.m_motion);
-    hkSphereShape sp;
-    sp.setRadius(0.0f);
-    hkMultiSphereShape* ms = bodyA.m_shape;
-    int typeB = bodyB.m_shape->m_type;
-    for (int i = 0; i < ms->m_numSpheres; ++i) {
-        const hkSphereElem& e = ms->m_spheres[i];
-        float px = e.m_pos.x;
-        float py = e.m_pos.y;
-        float pz = e.m_pos.z;
-        float tx = py * inv.r1.x + px * inv.r0.x + pz * inv.r2.x;
-        float ty = py * inv.r1.y + px * inv.r0.y + pz * inv.r2.y;
-        float tz = py * inv.r1.z + px * inv.r0.z + pz * inv.r2.z;
-        inv.t.x = bodyA.m_motion->t.x + tx;
-        inv.t.y = bodyA.m_motion->t.y + ty;
-        inv.t.z = bodyA.m_motion->t.z + tz;
-        inv.t.w = (float)((double)bodyA.m_motion->t.w + 0.0);
-        sp.m_radius = e.m_radius;
-        hkCdBody tmp;
-        tmp.m_shape = (hkMultiSphereShape*)&sp;
-        tmp.m_shapeKey = (unsigned int)i;
-        tmp.m_motion = &inv;
-        typedef void (__cdecl *Fn)(hkCdBody*, const hkCdBodyB&, const hkProcessInput&, void*);
-        Fn* table = (Fn*)input.m_matrix;
-        int idx = input.m_matrix[typeB] + 0x7b;
-        table[idx * 5](&tmp, bodyB, input, output);
+struct hkCollisionInput { const hkCollisionDispatcher* m_dispatcher; };
+struct hkMultiSphereAgent {
+    static void staticGetClosestPoints(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkCdPointCollector& collector);
+};
+
+// FUNCTION: 00a91a60
+void hkMultiSphereAgent::staticGetClosestPoints(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkCdPointCollector& collector)
+{
+    const hkMultiSphereShape* msA = (const hkMultiSphereShape*)bodyA.getShape();
+    hkMotionState ms = *bodyA.getMotionState();
+    hkSphereShape sphereShape(0.0f);
+    hkCdBody newA(&bodyA, &ms);
+    int typeB = bodyB.getShape()->getType();
+    for (int i = 0; i < msA->m_numSpheres; i++)
+    {
+        const hkVector4& sphere = msA->getSpheres()[i];
+        hkVector4 tb; tb._setRotatedDir(ms.getTransform().getRotation(), sphere);
+        ms.getTransform().getTranslation().setAdd4(tb, bodyA.getTransform().getTranslation());
+        sphereShape.setRadius(sphere(3));
+        newA.setShape((const hkShape*)&sphereShape, i);
+        ClosestPointsFunc func = input.m_dispatcher->getClosestPointsFunc(sphereShape.getType(), typeB);
+        func(newA, bodyB, input, collector);
     }
 }

@@ -1,0 +1,2 @@
+00a91a60	100.0	60	4	/O2 /Gy	improved from 7.0%: MATCH, staticGetClosestPoints, port of sister 00a91d50 (m_agent2Func entry +8, 4 args), natural setAdd4
+009a4a10	100.0	892	42	1310 /O2 /Gy	improved from 15.9%: MATCH, stock AkHashList IteratorEx/Erase; BeginEx defined in file as noinline removed the iterator store-backs; about 25 batch runs (2600 variants) + 17 check.py runs

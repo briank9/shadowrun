@@ -1,4 +1,4 @@
-// FUNCTION: 009a5a20
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
 
@@ -10,6 +10,12 @@ extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
 }
+
+struct CAkAutoLock {
+    CRITICAL_SECTION& m_cs;
+    __forceinline CAkAutoLock(CRITICAL_SECTION& cs) : m_cs(cs) { EnterCriticalSection(&m_cs); }
+    __forceinline ~CAkAutoLock() { LeaveCriticalSection(&m_cs); }
+};
 
 namespace AK {
 namespace MemoryMgr {
@@ -24,6 +30,14 @@ struct CurveData {
     unsigned long m_uLen;
     unsigned long m_uCap;
 
+    __forceinline void Unset() {
+        if (m_pData) {
+            AK::MemoryMgr::Free(g_poolDD8, m_pData);
+            m_pData = 0;
+        }
+        m_uLen = 0;
+        m_uCap = 0;
+    }
     int AkArray_AssignCopy(void* pSrc, unsigned long uCount, unsigned long uScaling);
 };
 
@@ -39,6 +53,22 @@ struct CurveArray {
     CurveItem* m_pEnd;
 
     CurveItem* Pool_AllocRecord0x14();
+    __forceinline void RemoveLast() { --m_pEnd; }
+    __forceinline CurveItem* FindEx(unsigned long uKey) {
+        CurveItem* pIt = m_pBegin;
+        CurveItem* pEnd = m_pEnd;
+        for (; pIt != pEnd; ++pIt)
+            if (pIt->m_uKey == uKey) break;
+        return pIt;
+    }
+    __forceinline void Erase(CurveItem* pIt) {
+        CurveItem* pLast = m_pEnd - 1;
+        while (pIt < pLast) {
+            pIt[0] = pIt[1];
+            ++pIt;
+        }
+        --m_pEnd;
+    }
 };
 
 struct SubEntry {
@@ -52,6 +82,7 @@ struct SubEntry {
 };
 
 struct EntryList {
+    unsigned char pad0[0x10];
     SubEntry* FreeList_AllocNode();
     void List_RemoveMatchingToFree(SubEntry* pEntry);
 };
@@ -59,7 +90,7 @@ struct EntryList {
 struct RtpcMgr {
     unsigned char pad0[0x10c];
     EntryList m_list10c;
-    unsigned char pad110[0x7c];
+    unsigned char pad11c[0x70];
     CRITICAL_SECTION m_cs;
 
     SubEntry* List_FindPairKey(void* pTarget, unsigned long uParamId);
@@ -68,56 +99,48 @@ struct RtpcMgr {
                         unsigned long p5, void* p6, unsigned long p7, unsigned long p8, unsigned long p9);
 };
 
+// FUNCTION: 009a5a20
 int RtpcMgr::Audio_PlayEvent(void* p1, unsigned long p2, unsigned long p3, unsigned long p4,
                              unsigned long p5, void* p6, unsigned long p7, unsigned long p8, unsigned long p9) {
-    EnterCriticalSection(&m_cs);
+    CAkAutoLock lock(m_cs);
     int eRes = 0x1f;
 
     if (p1 != 0) {
         SubEntry* pEntry = List_FindPairKey(p1, p3);
-        if (pEntry == 0) {
-            pEntry = m_list10c.FreeList_AllocNode();
-            if (pEntry == 0) {
-                eRes = 0x34;
-                goto done;
+        if (pEntry) {
+            CurveItem* pIt = pEntry->m_arr.m_pBegin;
+            CurveItem* pEnd = pEntry->m_arr.m_pEnd;
+            for (; pIt != pEnd; ++pIt) {
+                if (pIt->m_uKey == p4) {
+                    pIt->m_curve.Unset();
+                    pEntry->m_arr.Erase(pIt);
+                    break;
+                }
             }
+        } else {
+            pEntry = m_list10c.FreeList_AllocNode();
+            if (!pEntry)
+                { eRes = 0x34; goto done; }
             pEntry->m_pTarget = p1;
             pEntry->m_uParamId = p3;
             pEntry->m_uC = p9;
             pEntry->m_u8 = p8;
-        } else {
-            for (CurveItem* pIt = pEntry->m_arr.m_pBegin; pIt != pEntry->m_arr.m_pEnd; ++pIt) {
-                if (pIt->m_uKey == p4) {
-                    if (pIt->m_curve.m_pData) {
-                        AK::MemoryMgr::Free(g_poolDD8, pIt->m_curve.m_pData);
-                        pIt->m_curve.m_pData = 0;
-                    }
-                    pIt->m_curve.m_uLen = 0;
-                    pIt->m_curve.m_uCap = 0;
-                    CurveItem* pLast = pEntry->m_arr.m_pEnd - 1;
-                    while (pIt < pLast) {
-                        pIt[0] = pIt[1];
-                        ++pIt;
-                    }
-                    --pEntry->m_arr.m_pEnd;
-                    break;
-                }
-            }
         }
 
-        if (p6 != 0 && p7 != 0) {
+        if (p6 && p7) {
             CurveItem* pItem = pEntry->m_arr.Pool_AllocRecord0x14();
-            if (pItem == 0) {
+            if (!pItem) {
                 eRes = 0x34;
             } else {
                 pItem->m_uRtpcId = p2;
                 pItem->m_uKey = p4;
                 eRes = pItem->m_curve.AkArray_AssignCopy(p6, p7, p5);
-                if (eRes == 1) {
+                if (eRes != 1) {
+                    pEntry->m_arr.RemoveLast();
+                } else {
                     eRes = Audio_ApplyParamToListeners(p1);
                     goto done;
                 }
-                --pEntry->m_arr.m_pEnd;
             }
         }
 
@@ -126,8 +149,6 @@ int RtpcMgr::Audio_PlayEvent(void* p1, unsigned long p2, unsigned long p3, unsig
             m_list10c.List_RemoveMatchingToFree(pEntry);
         }
     }
-
 done:
-    LeaveCriticalSection(&m_cs);
     return eRes;
 }
