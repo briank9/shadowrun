@@ -1,4 +1,5 @@
-// STATUS: 99.5%
+// STATUS: MATCH
+// DOES: [Havok] Stores a new position, turns the step since the last one into a correction and adds it to two vectors of the object.
 // FUNCTION: 0x00b3f760
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
 
@@ -18,7 +19,7 @@ struct __declspec(align(16)) hkVector4 {
 void __cdecl hk_00b3f760(const float* pos, Obj* obj) {
     hkVector4 delta;
     delta.x = pos[0] - obj->prev[0];
-    delta.y = pos[2] - obj->prev[1];
+    delta.y = pos[1] - obj->prev[1];
     delta.z = pos[2] - obj->prev[2];
     delta.w = pos[3] - obj->prev[3];
     obj->prev[0] = pos[0];
@@ -28,9 +29,9 @@ void __cdecl hk_00b3f760(const float* pos, Obj* obj) {
     hkVector4 out;
     out.setRotatedDir(obj, &delta);
     obj->a[0] += out.x;
-    obj->a[1] += out.y;
-    obj->a[2] += out.z;
-    obj->b[0] += out.x;
-    obj->b[1] += out.y;
+    { float& k = obj->a[1]; k += out.y; }
+    { float& k = obj->a[2]; k += out.z; }
+    obj->b[0] = out.x + obj->b[0];
+    { float& k = obj->b[1]; k += out.y; }
     obj->b[2] += out.z;
 }

@@ -1,4 +1,6 @@
-// STATUS: 80.0% eax/ecx/edx rotated in the wcsnlen arg and loop temps (logic and layout identical; likely LTCG reg alloc)
+// STATUS: MATCH
+// DOES: [Core] Replaces the dot between two digits by the user's own decimal separator, which it looks up once.
+// NOTE: Tn(s) (x ? x : x) in Length is a no-code knob.
 extern "C" __declspec(dllimport) int __stdcall GetLocaleInfoW(unsigned long, unsigned long, wchar_t*, int);
 extern "C" __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t*, unsigned int);
 extern "C" __declspec(dllimport) int __cdecl iswdigit(unsigned short);
@@ -7,9 +9,11 @@ extern bool g_decSepOk;
 extern wchar_t g_decSep;
 extern bool g_decSepInit;
 
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
+
 struct WStr {
     wchar_t* s;
-    int Length() const { return (int)wcsnlen(s, 0x7fffffff); }
+    int Length() const { return (int)wcsnlen(Tn(s), 0x7fffffff); }
     void LocalizeDecimalSeparator();
 };
 

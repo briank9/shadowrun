@@ -1,4 +1,5 @@
-// STATUS: 42.5% layout right (lock guard + early returns); original merges the 0 constant with the hr/key register (esi), ours keeps 0 in ebx and spills the i*12 offset
+// STATUS: MATCH
+// DOES: [Core] Under the sync lock looks up the root name and every active pending name in the key tree; stops at the first error.
 // FLAGS: /O1 /Oy- /Gy
 typedef long HRESULT;
 struct CRITICAL_SECTION_ { int d[6]; };
@@ -24,6 +25,9 @@ extern int g_pendingCount;             // 0x0198859c
 extern const wchar_t* g_rootName;      // 0x019885b4
 extern int g_hasRoot;                  // 0x019885bc
 
+static __forceinline bool SetName(WStr& s, const wchar_t* n) { return s.Assign(n) != 0; }
+static __forceinline HRESULT FindKey(WStr& s, int key) { return Tree_FindWideKeyEntry(s.p, key); }
+
 struct CsLock {
   CRITICAL_SECTION_* cs;
   CsLock(CRITICAL_SECTION_* c) : cs(c) { EnterCriticalSection(cs); }
@@ -37,19 +41,21 @@ HRESULT __stdcall Sync_ApplyAllPending()
   Resource_UnloadByName(0);
   CsLock lock(&g_syncCs);
   if (g_hasRoot != 0) {
-    if (!s.Assign(g_rootName))
+    if (SetName(s, g_rootName)) {
+      HRESULT r = FindKey(s, 0);
+      if (r < 0)
+        return r;
+    } else {
       return 0x8007000e;
-    HRESULT r = Tree_FindWideKeyEntry(s.p, 0);
-    if (r < 0)
-      return r;
+    }
   }
   for (int i = 0; i < g_pendingCount; i++) {
     Pending* e = g_pending[i];
     if (e->active != 0) {
       int key = g_keys[i].key;
-      if (!s.Assign(e->name))
+      if (!SetName(s, e->name))
         return 0x8007000e;
-      HRESULT r = Tree_FindWideKeyEntry(s.p, key);
+      HRESULT r = FindKey(s, key);
       if (r < 0)
         return r;
     }

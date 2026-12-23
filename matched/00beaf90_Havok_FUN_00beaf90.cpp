@@ -1,57 +1,38 @@
-// STATUS: 62.9% (from twin 00beaec0)
+// STATUS: MATCH
+// DOES: [Havok] Sets the first and last of four 3x3 matrices to identity and the two in the middle to zero.
 // FLAGS: /O2 /Gy
-struct M48 {
-    float m[48];
-    void Zero();
+// Stock Havok hkMatrix3 (setZero, setIdentity).
+typedef float hkReal;
+struct hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline void setZero4() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
+};
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+    __forceinline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+    __forceinline void setZero() {
+        getColumn(0).setZero4();
+        getColumn(1).setZero4();
+        getColumn(2).setZero4();
+    }
+    __forceinline void setIdentity() {
+        setZero();
+        hkReal one = 1.0f;
+        (*this)(0, 0) = one;
+        (*this)(1, 1) = one;
+        (*this)(2, 2) = one;
+    }
+};
+struct Mats {
+    hkMatrix3 a, b, c, d;
+    void SetIdentity();
 };
 // FUNCTION: 00beaf90
-void M48::Zero() {
-    m[0] = 0.0f;
-    m[1] = 0.0f;
-    m[2] = 0.0f;
-    m[3] = 0.0f;
-    m[4] = 0.0f;
-    m[5] = 0.0f;
-    m[6] = 0.0f;
-    m[7] = 0.0f;
-    m[8] = 0.0f;
-    m[9] = 0.0f;
-    m[10] = 0.0f;
-    m[11] = 0.0f;
-    m[12] = 0.0f;
-    m[13] = 0.0f;
-    m[14] = 0.0f;
-    m[15] = 0.0f;
-    m[16] = 0.0f;
-    m[17] = 0.0f;
-    m[18] = 0.0f;
-    m[19] = 0.0f;
-    m[20] = 0.0f;
-    m[21] = 0.0f;
-    m[22] = 0.0f;
-    m[23] = 0.0f;
-    m[24] = 0.0f;
-    m[25] = 0.0f;
-    m[26] = 0.0f;
-    m[27] = 0.0f;
-    m[28] = 0.0f;
-    m[29] = 0.0f;
-    m[30] = 0.0f;
-    m[31] = 0.0f;
-    m[32] = 0.0f;
-    m[33] = 0.0f;
-    m[34] = 0.0f;
-    m[35] = 0.0f;
-    m[36] = 0.0f;
-    m[37] = 0.0f;
-    m[38] = 0.0f;
-    m[39] = 0.0f;
-    m[40] = 0.0f;
-    m[41] = 0.0f;
-    m[42] = 0.0f;
-    m[43] = 0.0f;
-    m[44] = 0.0f;
-    m[45] = 0.0f;
-    m[46] = 0.0f;
-    m[47] = 0.0f;
+void Mats::SetIdentity() {
+    a.setIdentity();
+    b.setZero();
+    c.setZero();
+    d.setIdentity();
 }

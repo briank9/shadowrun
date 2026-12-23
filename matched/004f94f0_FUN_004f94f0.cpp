@@ -1,6 +1,9 @@
-// STATUS: PARTIAL 72.0% (Best 72.0%; only const-pool zero literals vs xorps/fldz)
+// STATUS: MATCH
+// DOES: [Math] Tests a sphere against a plane: returns how far it lies outside, on either side, or 0 when it touches the plane.
 // FUNCTION: 0x004f94f0
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c- /arch:SSE2
+
+extern const float g_zero;   // 0xf1b18c = 0.0f
 
 struct Plane {
     float x, y, z, w;
@@ -13,8 +16,8 @@ float Plane::testSphere(const Plane* s) const {
     if ((double)d > (double)r) {
         return d - r;
     }
-    if ((double)(float)(0.0f - r) > (double)d) {
+    if (d < -r) {
         return r + d;
     }
-    return 0.0f;
+    return g_zero;
 }
