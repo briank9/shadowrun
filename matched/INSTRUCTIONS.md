@@ -3756,3 +3756,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Triangle corners loaded once and reused as floats -> local `Vec3` copies through a user copy constructor or `operator=`; third corner declared after the first edge. `u.SetCross(a, b)`, not `u = a.Cross(b)`. Edge values computed before the determinant test -> store them in `Vec3` members (00508340).
 - Same helper inlined at first use, called later -> visible bodies: forceinline copy for the first, noinline for the rest.
 - OPEN, matched/scratch/hard_big1/notes.md: 0096eca0 16 rows, 009719f0 7 rows (two copy loops), 00508340 the opening matrix product.
+
+## LESSONS: CONSTRAINT PATH SEARCH, A FUNCTION SPLIT IN TWO (Dec 23; RTM; 00b670f0 MATCH at its real size 2,190, 00b67162 was its tail)
+- `!found` tested inside an inner loop -> outer `while (!found)`, not do-while. Zero in ebp and `side` in ebx -> repeat the expression `(1 - side)` in the compare as well as in the local. Array clears after the argument pushes -> an inline wrapper that clears the arrays and then calls.
+- To join a split function: set the real size in src/Shadowrun_exe_functions.tsv, remove the tail's row, retire the tail's file, then run check.py and constcheck.py.

@@ -59822,8 +59822,7 @@ address	name	size	file
 00b66aa0	Havok::Havok_BuildConstraintChain	1035	Shadowrun_exe_0057.c
 00b66eb0	Havok::FUN_00b66eb0	164	Shadowrun_exe_0057.c
 00b66f60	Havok::FUN_00b66f60	391	Shadowrun_exe_0057.c
-00b670f0	Havok_FUN_00b670f0	114	Shadowrun_exe_0057.c
-00b67162	Havok::FUN_00b67162	2076	Shadowrun_exe_0057.c
+00b670f0	Havok_FUN_00b670f0	2190	Shadowrun_exe_0057.c
 00b67980	Havok_FUN_00b67980	16	Shadowrun_exe_0057.c
 00b67990	Havok_FUN_00b67990	19	Shadowrun_exe_0057.c
 00b679b0	Havok_FUN_00b679b0	39	Shadowrun_exe_0057.c
