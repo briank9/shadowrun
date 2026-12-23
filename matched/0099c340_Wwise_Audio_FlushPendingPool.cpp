@@ -1,123 +1,88 @@
-// STATUS: 30.2%
-// FUNCTION: 0x0099c340
-// COMPILER: SP1
+// STATUS: MATCH
+// NOTE: g_queue is static only so the compiler knows the calls cannot change it (whole-program knowledge in the original).
+// COMPILER: 1310
 // FLAGS: /O2 /Gy
-
-namespace AK {
-namespace MemoryMgr {
-    int __cdecl Free(long in_poolId, void* in_pMemAddress);
-}
-}
+namespace AK { namespace MemoryMgr { int __cdecl Free(long in_poolId, void* in_pMemAddress); } }
 
 struct StateObj {
-    virtual void Vf00(unsigned int in_uFlags);
+    virtual void Vf00(unsigned int flags);
     unsigned char pad04[0x08];
-    StateObj* pNext0c;
-
-    void HandleCommand(unsigned int in_uType, unsigned int in_uArg1, unsigned int in_uArg2);
+    StateObj* pNext;                                                    // +0x0c
+    void HandleCommand(unsigned int type, unsigned int arg1, unsigned int arg2);   // 0x9bba60
 };
+extern void __cdecl CleanupStateObj(StateObj* obj);                     // 0x99bec0
 
-extern void __cdecl CleanupStateObj(StateObj* in_pObj);
-
-struct PendingCmd {
-    StateObj* pObj00;
-    unsigned int uType04;
-    unsigned int uArg08;
-    unsigned int uArg0c;
-};
-
-struct QueueNode {
-    QueueNode* pNext;
-    PendingCmd item;
-};
+struct PendingCmd { StateObj* pObj; unsigned int type, arg1, arg2; };
+struct QueueNode { QueueNode* pNext; PendingCmd item; };
 
 struct PendingQueue {
     QueueNode* m_pFirst;
     QueueNode* m_pLast;
     QueueNode* m_pFree;
-    unsigned int m_uNumItems;
-    unsigned int m_uReserved;
-    unsigned int m_uMaxItems;
-    QueueNode* m_pMem;
+    unsigned int m_ulNumListItems;
+    unsigned int m_ulMinNumListItems;
+    unsigned int m_ulMaxNumListItems;
+    QueueNode* m_pvMemStart;
     long m_poolId;
 
-    void RemoveFirst() {
-        if (m_pFirst) {
-            QueueNode* pItem = m_pFirst;
-            if (pItem == m_pLast) {
-                m_pLast = 0;
-            }
-            bool b_ = pItem < m_pMem || pItem >= m_pMem + m_uMaxItems; if (b_) {
-                m_pFirst = pItem->pNext;
-                AK::MemoryMgr::Free(m_poolId, pItem);
-            } else {
-                QueueNode* pNext = pItem->pNext;
-                pItem->pNext = m_pFree;
-                m_pFirst = pNext;
-                m_pFree = pItem;
-            }
-            --m_uNumItems;
+    PendingCmd& First() { return m_pFirst->item; }
+    bool IsEmpty() const { return m_ulNumListItems == 0; }
+    void RemoveItem(QueueNode* item) {
+        if (!In(item)) {
+            AK::MemoryMgr::Free(m_poolId, item);
+        } else {
+            item->pNext = m_pFree;
+            m_pFree = item;
         }
+    }
+    bool In(QueueNode* item) const { return item >= m_pvMemStart && item < m_pvMemStart + m_ulMaxNumListItems; }
+    void RemoveFirst() {
+        QueueNode* item = m_pFirst;
+        if (item == 0) return;
+        m_pFirst = item->pNext;
+        if (item == m_pLast) m_pLast = 0;
+        RemoveItem(item);
+        --m_ulNumListItems;
     }
 };
 
 struct ActiveList {
-    struct IteratorEx {
-        StateObj* pItem;
-        StateObj* pPrev;
-    };
-
     StateObj* m_pFirst;
     StateObj* m_pLast;
-    unsigned int m_uNumItems;
-
-    IteratorEx FindEx(StateObj* in_pObj) {
-        IteratorEx it;
-        it.pItem = m_pFirst;
-        it.pPrev = 0;
-        while (it.pItem != 0) {
-            if (it.pItem == in_pObj) {
-                break;
-            }
-            it.pPrev = it.pItem;
-            it.pItem = it.pItem->pNext0c;
-        }
-        return it;
-    }
-
-    void Remove(StateObj* in_pObj) {
-        IteratorEx it = FindEx(in_pObj);
-        if (it.pItem != 0) {
-            if (it.pItem == m_pFirst) {
-                m_pFirst = it.pItem->pNext0c;
-            } else {
-                it.pPrev->pNext0c = it.pItem->pNext0c;
-            }
-            if (it.pItem == m_pLast) {
-                m_pLast = it.pPrev;
-            }
-            --m_uNumItems;
+    unsigned int m_ulNumListItems;
+    struct It { StateObj* p; StateObj* prev; };
+    It Find(StateObj* obj) { It i; i.p = m_pFirst; i.prev = 0; while (i.p != 0) { if (i.p == obj) break; i.prev = i.p; i.p = i.p->pNext; } return i; }
+    void Remove(StateObj* obj) {
+        It i = Find(obj);
+        if (i.p != 0) {
+            if (i.p == m_pFirst) m_pFirst = i.p->pNext;
+            else i.prev->pNext = i.p->pNext;
+            if (i.p == m_pLast) m_pLast = i.prev;
+            --m_ulNumListItems;
         }
     }
 };
 
-extern PendingQueue g_queue;
-extern ActiveList g_activeList;
-extern long g_poolId;
+static PendingQueue g_queue;       // 0x1106eb0
+extern ActiveList g_activeList;    // 0x195aef8
+extern long g_poolId;              // 0x1106dd8
 
+// FUNCTION: 0099c340
 void __cdecl Audio_FlushPendingPool() {
-    while (g_queue.m_uNumItems != 0) {
-        PendingCmd& cmd = g_queue.m_pFirst->item;
-        cmd.pObj00->HandleCommand(cmd.uType04, cmd.uArg08, cmd.uArg0c);
-        if (cmd.uType04 == 4) {
-            g_activeList.Remove(cmd.pObj00);
-            StateObj* pObj = cmd.pObj00;
-            if (pObj) {
-                CleanupStateObj(pObj);
-                pObj->Vf00(1);
-                AK::MemoryMgr::Free(g_poolId, pObj);
+    QueueNode* n = g_queue.m_pFirst;
+    while (!g_queue.IsEmpty()) {
+        PendingCmd& cmd = n->item;
+        cmd.pObj->HandleCommand(cmd.type, cmd.arg1, cmd.arg2);
+        if (cmd.type == 4) {
+            g_activeList.Remove(cmd.pObj);
+            StateObj* obj = cmd.pObj;
+            if (obj) {
+                CleanupStateObj(obj);
+                obj->Vf00(1);
+                AK::MemoryMgr::Free(g_poolId, obj);
             }
         }
         g_queue.RemoveFirst();
+        n = g_queue.m_pFirst;
     }
 }

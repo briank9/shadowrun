@@ -1,6 +1,6 @@
-// STATUS: 57.5% structure right (alloc+bad_alloc, key decode, lock guard, EncodeWordPair, 64-bit slot pack, counter wrap);
-//   frame 4 bytes short (orig keeps the volatile u64 in its own slot, not overlapping idx), orig reads only v.lo in the
-//   first pack step and loads the counter via mov dx + movzx; union/bitfield/inline-helper variants scored lower
+// STATUS: 93.4% everything matches except the order inside the 64-bit pack: original stores the high half before
+//   the low half in the first step, and stores the low half before `or ecx,ebx` in the second
+// NOTE: the volatile accesses (pack value, its low half, pool->counter) are no-code knobs that force the reloads seen in the original.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Handle-registered allocation: Mem_AllocWithTlsHeap (throws bad_alloc), then decodes the slot key,
 // locks the bucket pool and stores (object, encoded handle) into the 8-byte slot.
@@ -44,29 +44,27 @@ struct Handle {
     PackOut h;              // +0x04
 };
 
+struct Key { unsigned short v; };
+struct Packed { volatile unsigned __int64 v; 
+    __forceinline Packed(void* p, unsigned hd) {
+        v = *(volatile unsigned*)&v | (((unsigned __int64)hd & 0xFFFFFFFF) << 32); {
+        unsigned __int64 r = ((__int64)(int)p & 0xFFFFFFFFULL); r |= v & 0xFFFFFFFF00000000ULL; v = r; } } };
+static inline void Decode(const unsigned short& h, int& bucket, unsigned short& idx) { unsigned k = h; if (k & 0x8000) { bucket = 4; idx = (unsigned short)(k & 0x7fff); } else { bucket = (k >> 13) & 3; idx = (unsigned short)(k & 0x1fff); } }
 // FUNCTION: 0046dda0
-void* Handle_Alloc(unsigned int size, unsigned short key)
+void* Handle_Alloc(unsigned int size, Key key)
 {
     void* p = Mem_AllocWithTlsHeap(size, g_handleHeap);
     if (p == 0) throw std::bad_alloc();
     int bucket;
     unsigned short idx;
-    if (key & 0x8000) {
-        bucket = 4;
-        idx = (unsigned short)(key & 0x7fff);
-    } else {
-        bucket = (key >> 13) & 3;
-        idx = (unsigned short)(key & 0x1fff);
-    }
+    Decode(key.v, bucket, idx);
     Pool* pool = g_pools[bucket];
     Slot* s = &pool->slots[idx];
     ScopedLock lock(pool);
-    unsigned short c = pool->counter;
+    unsigned short c = *(volatile unsigned short*)&pool->counter;
     unsigned hd = ((Handle*)p)->h.EncodeWordPair(c, bucket, idx);
-    volatile unsigned __int64 v;
-    v = (v & 0xFFFFFFFFULL) | ((unsigned __int64)hd << 32);
-    v = (v & 0xFFFFFFFF00000000ULL) | ((__int64)(int)p & 0xFFFFFFFF);
-    s->v = v;
+    Packed e(p, hd);
+    s->v = e.v;
     c = c + 1;
     if (c >= 0xfff1) c = 1;
     pool->counter = c;

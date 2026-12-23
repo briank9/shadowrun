@@ -1,4 +1,7 @@
-// STATUS: 30.4% (372/370B) dropped // FLAGS: override to use defaults (28.2%->30.4%); compiler still puts 0 in ebx instead of cap
+// STATUS: 99.5% only the string destructor: `add ebp,-4` in the original, `sub ebp,4` in ours
+// NOTE: the _ReadWriteBarrier in ~RcWStr is a no-code knob (keeps the pointer in ebp).
+// DOES: [Data] Copies text into a buffer and replaces every $(NAME) macro by its value, nested macros included.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
 #include <new>
@@ -36,14 +39,14 @@ template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<
 #include <string.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
+
 struct RcWStr {
   wchar_t* s;
-  void Reserve(unsigned int n);                                   // 0x411810
+  void Reserve(unsigned int n) throw();                                   // 0x411810
   RcWStr(unsigned int n) : s(0) { Reserve(n); }
-  ~RcWStr() {
-    if (s != 0 && InterlockedDecrement((long*)((char*)s - 4)) == 0)
-      Mem_FreeOrRelease((char*)s - 4, DAT_011e86d8);
-  }
+  __forceinline ~RcWStr() { char* q = (char*)s; if (q) { _ReadWriteBarrier(); q -= 4; if (InterlockedDecrement((long*)q) == 0) Mem_FreeOrRelease(q, DAT_011e86d8); } }
 };
 
 struct Macro { const wchar_t* text; bool busy; };
@@ -53,38 +56,32 @@ struct KLess { bool operator()(K a, K b) const { return wcscmp(a, b) < 0; } };
 typedef std::map<K, Macro*, KLess, GameAlloc<std::pair<const K, Macro*> > > MacroMap;
 
 static inline const wchar_t* FindChar(const wchar_t* s, wchar_t c) {
-  if (*s == 0) return 0;
-  return wcschr(s, c);
+  const wchar_t* r = 0; if (*s != 0) r = wcschr(s, c); return r;
 }
 
 // FUNCTION: 00477df0
 void Str_ExpandMacroRefs(MacroMap* map, const wchar_t* src, wchar_t* dst, int left)
 {
-  int cap = left;
   for (;;) {
-    while (*src && !(src[0] == L'$' && src[1] == L'(')) {
-      *dst++ = *src++;
-      cap--;
-    }
+    while (*src && !(src[0] == L'$' && src[1] == L'(')) { *dst++ = *src++; left--; }
     if (*src == 0) break;
-    const wchar_t* end = (const wchar_t*)wcschr(src, L')');
-    if (!end) break;
+    const wchar_t* end = FindChar(src, L')');
+    if (!end) { *dst = 0; return; }
     {
       int len = (int)(end - src) - 2;
       RcWStr name(len + 1);
       const wchar_t* p = src + 2;
-      wchar_t* d = name.s;
-      while (*p != L')')
-        *d++ = *p++;
-      src = p + 1;
+      if (*p != L')') { wchar_t* d = name.s; do { *d = *p; ++p; ++d; } while (*p != L')'); }
       name.s[len] = 0;
+      src = p + 1;
       MacroMap::iterator it = map->find(name.s);
       if (it != map->end() && !it->second->busy) {
         Macro* m = it->second;
+        const wchar_t* text = m->text;
         m->busy = true;
-        Str_ExpandMacroRefs(map, m->text, dst, cap);
+        Str_ExpandMacroRefs(map, text, dst, left);
         int n = wcsnlen(dst, 0x7fffffff);
-        cap -= n;
+        left -= n;
         dst += n;
         m->busy = false;
       }

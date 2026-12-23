@@ -1,4 +1,5 @@
-// STATUS: 97.2%
+// STATUS: MATCH
+// NOTE: the slots struct is a no-code knob: it gives hitKey, the two timer stamps and the container pointer the original stack slots.
 // FUNCTION: 00a71d20
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 #include <intrin.h>
@@ -15,14 +16,12 @@ struct hkTimerStream {
     unsigned int* m_end;
 };
 
-static __forceinline void hkTimerEvent(const char* name) {
+static __forceinline void hkTimerEvent(const char* name, volatile unsigned int& t) {
     hkTimerStream* s = (hkTimerStream*)TlsGetValue(g_tlsTimer);
     unsigned int* cur = s->m_cur;
     if (cur < s->m_end) {
         *cur = (unsigned int)name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        cur[1] = t;
+_ReadWriteBarrier(); t = (unsigned int)__rdtsc(); cur[1] = t;
         s->m_cur = cur + 3;
     }
 }
@@ -84,27 +83,28 @@ struct hkConvexPieceShape {
 
 hkBool hkConvexPieceShape::vf07(const hkShapeRayCastInput& input, hkShapeRayCastOutput& output) const
 {
-    hkTimerEvent("TtrcConvxPiece");
+    struct { union { int hitKey; unsigned int lo; }; union { unsigned int lo2; const hkShapeContainer* c; }; } slots;
+    hkTimerEvent("TtrcConvxPiece", slots.lo);
     output.m_shapeKeyIndex++;
-    int hitKey = -1;
+    slots.hitKey = -1;
     for (int i = 0; i < m_numKeys; i++) {
         if (!input.m_rayShapeCollectionFilter ||
             input.m_rayShapeCollectionFilter->isCollisionEnabled(
-                input, m_pieceStream, m_pieceStream ? m_pieceStream->m_container : *(hkShapeContainer*)0, m_keys[i]).m_bool) {
+                input, m_pieceStream, *(slots.c = m_pieceStream ? &m_pieceStream->m_container : 0), m_keys[i]).m_bool) {
             ShapeBuffer buf;
             const hkShape* child = m_pieceStream->m_container.getChildShape(m_keys[i], buf.data);
             hkBool hit = child->vf1C(input, &output);
             if (hit.m_bool) {
-                hitKey = i;
+                slots.hitKey = i;
             }
         }
     }
     output.m_shapeKeyIndex--;
-    if (hitKey != -1) {
-        output.m_shapeKeys[output.m_shapeKeyIndex] = hitKey;
+    if (slots.hitKey != -1) {
+        output.m_shapeKeys[output.m_shapeKeyIndex] = slots.hitKey;
     }
-    hkTimerEvent("");
+    hkTimerEvent("Et", slots.lo2);
     hkBool ret;
-    ret.m_bool = (hitKey != -1);
+    ret.m_bool = (slots.hitKey != -1);
     return ret;
 }

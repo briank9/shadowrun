@@ -1,15 +1,11 @@
-// STATUS: 53.0% (317/317B) flipped if (found != 0) early return (36.3%->51.4%) and fixed >= 0x200 / > t->cap comparisons (51.4%->53.0%); remaining diff: ebx holds out vs h, ecx vs eax for 0
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
-// HashTable_InsertOrRef: stdcall(5 args). Lock, find entry by key; if found bump its refcount,
-// otherwise allocate a 0x4c entry, insert it into bucket (h % 17), call the vtable hooks.
-
+// HashTable_InsertOrRef: under the table lock, find an entry by key and add a reference to it, or create and insert a new one.
 struct Entry;
-struct HashTable;
-
-__declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
-__declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
-void* __stdcall Mem_AllocWithFloatConst(unsigned size);
-void __stdcall SafeFree_Object(Entry* e);
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
+void* __stdcall Mem_AllocWithFloatConst(unsigned size);                 // 0x427700
+void __stdcall SafeFree_Object(void* e);                                // 0x427720
 
 struct Entry {
     char pad_0[8];
@@ -18,13 +14,26 @@ struct Entry {
     int size;             // 0x38
     Entry* next;          // 0x3c
     Entry* prev;          // 0x40
-    Entry* ZeroInitState();
-    int CopyArrayInit(int a2, int a3, unsigned h, int a4, int a5);
-    void ReleaseTwoMembers();
+    int pad_44[2];
+    Entry();                                                            // 0xbab4e5
+    ~Entry();                                                           // 0xbab51d
+    long Init(int a2, int a3, unsigned h, int a4, int a5);              // 0xbab586
+    static void* operator new(unsigned n) { return Mem_AllocWithFloatConst(n); }
+    static void operator delete(void* p) { SafeFree_Object(p); }
+};
+
+struct Lock {
+    void* cs;
+    __forceinline Lock(void* c) : cs(c) { EnterCriticalSection(cs); }
+    __forceinline ~Lock() { LeaveCriticalSection(cs); }
 };
 
 struct HashTable {
-    void* vptr;            // 0x00
+    virtual void __stdcall v0(); virtual void __stdcall v1(); virtual void __stdcall v2(); virtual void __stdcall v3();
+    virtual void __stdcall v4(); virtual void __stdcall v5(); virtual void __stdcall v6(); virtual void __stdcall v7();
+    virtual void __stdcall OnInsert(Entry* e);                          // +0x20
+    virtual void __stdcall v9();
+    virtual void __stdcall MakeRoom(int size);                          // +0x28
     Entry* buckets[17];    // 0x04..0x47
     int pad_48[2];         // 0x48..0x4f
     unsigned cap;          // 0x50
@@ -33,54 +42,48 @@ struct HashTable {
     unsigned count;        // 0x5c
     int pad_60;            // 0x60
     int cs_at_64;          // 0x64 (critical section lives here)
-    unsigned SumRoundedPairs(int a, int b);
-    Entry* FindEntryLocked(int a, int b, unsigned h);
-    void SweepRemovable();
+    unsigned Hash(int a, int b);                                        // 0xbab855
+    Entry* FindEntryLocked(int a, int b, unsigned h);                   // 0xbab791
+    void SweepRemovable();                                              // 0xbabdef
+    long __stdcall InsertOrRef(int a2, int a3, int a4, Entry** out);
 };
 
 // FUNCTION: 00babef2
-int __stdcall HashTable_InsertOrRef(HashTable* t, int a2, int a3, int a4, Entry** out) {
+long __stdcall HashTable::InsertOrRef(int a2, int a3, int a4, Entry** out) {
     if (a3 == 0 || a4 == 0 || out == 0) return 0x80070057;
     *out = 0;
-    unsigned h = t->SumRoundedPairs(a2, a3);
-    void* cs = &t->cs_at_64;
-    EnterCriticalSection(cs);
-    Entry* found = t->FindEntryLocked(a2, a3, h);
-    if (found != 0) {
-        found->ref++;
-        *out = found;
-        LeaveCriticalSection(cs);
+    unsigned h = Hash(a2, a3);
+    Lock lock(&cs_at_64);
+    Entry* e = FindEntryLocked(a2, a3, h);
+    if (e != 0) {
+        e->ref++;
+        *out = e;
         return 1;
     }
-    int base = t->base;
-    if (t->cap != 0) {
-        if (t->count + 1U >= 0x200) t->SweepRemovable();
-        if (t->used + base > t->cap) {
-            ((void (__stdcall*)(HashTable*, int))((void**)t->vptr)[10])(t, base);
-        }
+    int size = base;
+    if (cap != 0) {
+        if (count + 1 >= 0x200) SweepRemovable();
+        if (used + size > cap) MakeRoom(size);
     }
     unsigned idx = h % 17;
-    Entry* e = (Entry*)Mem_AllocWithFloatConst(0x4c);
-    if (e) e = e->ZeroInitState();
-    int ret;
-    if (e == 0) {
-        ret = 0x8007000e;
+    Entry* n = new Entry;
+    long hr;
+    if (n == 0) {
+        hr = 0x8007000e;
     } else {
-        ret = e->CopyArrayInit(a2, a3, h, a4, base);
-        if (ret & 0x80000000) {
-            e->ReleaseTwoMembers();
-            SafeFree_Object(e);
+        hr = n->Init(a2, a3, h, a4, size);
+        if (hr < 0) {
+            delete n;
         } else {
-            Entry** bucket = &t->buckets[idx];
-            e->next = *bucket;
-            if (*bucket) (*bucket)->prev = e;
-            *bucket = e;
-            ((void (__stdcall*)(HashTable*, Entry*))((void**)t->vptr)[8])(t, e);
-            *out = e;
-            t->used += e->size;
-            t->count++;
+            Entry** bucket = &buckets[idx];
+            n->next = *bucket;
+            if (*bucket) (*bucket)->prev = n;
+            *bucket = n;
+            OnInsert(n);
+            *out = n;
+            used += n->size;
+            count++;
         }
     }
-    LeaveCriticalSection(cs);
-    return ret;
+    return hr;
 }
