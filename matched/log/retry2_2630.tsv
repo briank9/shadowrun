@@ -1,0 +1,1 @@
+00a78230	95.0	330	910	/O2 /Gy /GS- /EHs-c-	improved from 46.6%: processCollision, same size. Left: numSpheres and the transform copy temp use swapped registers (lea edx,[ecx-1] vs add edx,-1). Well over the 400 variant budget, stopped. Seconds and compiles (variants) are estimates.

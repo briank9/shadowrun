@@ -1,0 +1,1 @@
+00a77080	100.0	240	129	/O2 /Gy /GS- /EHs-c-	improved from 3.7%: MATCH. getPenetrations with stock transformPoints; triangle vertices as a joined byte pointer += 0x20 in a per-site copy, getSpheres before getNumSpheres. constcheck and refcheck clean. Seconds and compiles (variants) are estimates.

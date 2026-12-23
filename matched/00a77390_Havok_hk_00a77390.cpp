@@ -1,78 +1,118 @@
-// FUNCTION: 0x00a77390
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// NAME: hkpMultiSphereTriangleAgent::staticGetPenetrations
+// DOES: [Physics] Static version that sets up its own triangle cache, then reports a multi sphere shape and a triangle as touching when any sphere overlaps it.
+// NOTE: J_ is a no-code value join.
+// FUNCTION: 00a77390
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+typedef float hkReal;
+struct hkMatrix3;
+struct hkTransform;
+__declspec(align(16)) struct hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal t) { x = a.x + b.x*t; y = a.y + b.y*t; z = a.z + b.z*t; w = a.w + b.w*t; }
+  inline hkReal& operator()(int i) { return (&x)[i]; }
+  inline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
 };
-
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline hkMatrix3() {}
+  __forceinline hkMatrix3(const hkMatrix3& other) { m_col0 = other.m_col0; m_col1 = other.m_col1; m_col2 = other.m_col2; }
+  inline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+};
+struct hkRotation : public hkMatrix3 { __forceinline hkRotation() {} };
 struct hkTransform {
-    float m[4][4];
+  hkRotation m_rotation;
+  hkVector4 m_translation;
+  __forceinline hkTransform() {}
+  __forceinline hkTransform(const hkTransform& t) {
+    const hkVector4 r0 = t.m_rotation.getColumn(0);
+    const hkVector4 r1 = t.m_rotation.getColumn(1);
+    const hkVector4 r2 = t.m_rotation.getColumn(2);
+    const hkVector4 r3 = t.m_rotation.getColumn(3);
+    m_rotation.getColumn(0) = r0;
+    m_rotation.getColumn(1) = r1;
+    m_rotation.getColumn(2) = r2;
+    m_translation = r3;
+  }
+  inline hkVector4& getColumn(int i) { return (&m_rotation.m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_rotation.m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
-
-struct hkTriangle {
-    char pad00[0x10];
-    float m_radius;     // 0x10
-    char pad14[0x0c];
-    hkVec4 m_verts[3];  // 0x20, 0x30, 0x40
-};
-
-struct hkConvexShape {
-    char pad00[0x10];
-    int m_numVerts;     // 0x10
-    char pad14[0x0c];
-    hkVec4 m_verts[1];  // 0x20
-};
-
-struct hkBody {
-    void* m_shape;      // 0x00
-    int pad04;
-    hkTransform* m_tx;  // 0x08
-};
-
-struct hkOutput {
-    virtual void vf00();
-    virtual void addCollision(hkBody* a, hkBody* b); // 0x04
-};
-
-extern "C" void __cdecl hk_00af9020(const hkVec4* triVerts, hkVec4* outPlane); // 0xaf9020
-extern "C" void __cdecl Geom_TriangleSideTest(const hkVec4* v, const hkVec4* triVerts, const hkVec4* plane, hkVec4* out); // 0xaf95f0
-
-static __forceinline void transformPoint(hkVec4& out, const hkTransform& t, const hkVec4& v) {
-    float x = v.x;
-    float y = v.y;
-    float z = v.z;
-    out.x = t.m[0][0] * x + t.m[1][0] * y + t.m[2][0] * z + t.m[3][0];
-    out.y = t.m[0][1] * x + t.m[1][1] * y + t.m[2][1] * z + t.m[3][1];
-    out.z = t.m[0][2] * x + t.m[1][2] * y + t.m[2][2] * z + t.m[3][2];
-    out.w = 0.0f;
+__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+  d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
+  d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+  d(3) = 0;
 }
+__forceinline void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut)
+{
+  hkTransform unaliased = t;
+  int i = numVectors - 1;
+  do
+  {
+    vectorsOut[i]._setTransformedPos(unaliased, vectorsIn[i]);
+  } while (--i >= 0);
+}
+struct hkShape { char pad_0[0x10]; };
+struct hkTriangleShape : hkShape { hkReal m_radius; hkVector4 m_vertices[3]; const hkVector4* getVertices() const { return m_vertices; } hkReal getRadius() const { return m_radius; } };
+struct hkMultiSphereShape : hkShape { int m_numSpheres; hkVector4 m_spheres[8]; int getNumSpheres() const { return m_numSpheres; } const hkVector4* getSpheres() const { return m_spheres; } };
+struct hkCdBody {
+  const hkShape* m_shape; int m_shapeKey; const hkTransform* m_motion;
+  const hkShape* getShape() const { return m_shape; }
+  const hkTransform& getTransform() const { return *m_motion; }
+};
+struct hkCollisionInput { int pad_0; hkReal m_tolerance; hkReal getTolerance() const { return m_tolerance; } };
+struct PointTriangleCache { hkReal d[4]; };
+struct ClosestPointTriangleResult { hkVector4 hitDirection; hkReal distance; };
+int closestPointTriangle(const hkVector4& position, const hkVector4* tri, const PointTriangleCache& cache, ClosestPointTriangleResult& result); // 00af95f0
+void setupClosestPointTriangleCache(const hkVector4* tri, PointTriangleCache& cache); // 00af9020
+struct hkContactPoint {
+  hkVector4 m_position;
+  hkVector4 m_separatingNormal;
+  __forceinline hkVector4& getPosition() { return m_position; }
+  __forceinline void setSeparatingNormal(const hkVector4& n) { m_separatingNormal = n; }
+  __forceinline void setSeparatingNormal(const hkVector4& n, hkReal d) { m_separatingNormal = n; m_separatingNormal(3) = d; }
+  __forceinline void setDistance(hkReal d) { m_separatingNormal(3) = d; }
+};
+struct hkCdBodyPairCollector { virtual ~hkCdBodyPairCollector() {} virtual void addCdBodyPair(const hkCdBody& a, const hkCdBody& b) = 0; };
+struct hkMultiSphereTriangleAgent {
+  virtual ~hkMultiSphereTriangleAgent();
+  int m_pad4;
+  struct hkContactMgr* m_contactMgr;
+  PointTriangleCache m_triangleCache; // 0x0c
+  unsigned short m_contactPointId[8]; // 0x1c
+  static void staticGetPenetrations(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkCdBodyPairCollector& collector);
+};
 
-void hk_00a77390(hkBody* bodyA, hkBody* bodyB, void* a3, hkOutput* out) {
-    (void)a3;
-    hkTriangle* tri = (hkTriangle*)bodyB->m_shape;
-    hkTransform tB = *bodyB->m_tx;
-    hkVec4 triWorld[3];
-    for (int i = 2; i >= 0; --i) {
-        transformPoint(triWorld[i], tB, tri->m_verts[i]);
+void hkMultiSphereTriangleAgent::staticGetPenetrations(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkCdBodyPairCollector& collector)
+{
+  const hkTriangleShape* triB = static_cast<const hkTriangleShape*>(bodyB.getShape());
+  hkVector4 triVertices[3];
+  transformPoints(bodyB.getTransform(), J_(triB->getVertices()), 3, triVertices);
+  const hkMultiSphereShape* multiA = static_cast<const hkMultiSphereShape*>(bodyA.getShape());
+  int numSpheres = multiA->getNumSpheres();
+  const hkVector4* spheresA = multiA->getSpheres();
+  hkVector4 positionsA[8];
+  transformPoints(bodyA.getTransform(), spheresA, numSpheres, positionsA);
+  PointTriangleCache cache;
+  setupClosestPointTriangleCache(triB->getVertices(), cache);
+  for (int i = 0; i < numSpheres; i++) {
+    hkReal radius = spheresA[i](3) + triB->getRadius();
+    ClosestPointTriangleResult result;
+    closestPointTriangle(positionsA[i], triVertices, cache, result);
+    if (result.distance < radius) {
+      collector.addCdBodyPair(bodyA, bodyB);
+      break;
     }
-
-    hkConvexShape* shp = (hkConvexShape*)bodyA->m_shape;
-    int numVerts = shp->m_numVerts;
-    hkTransform tA = *bodyA->m_tx;
-    hkVec4 vertsWorld[32];
-    for (int i = numVerts - 1; i >= 0; --i) {
-        transformPoint(vertsWorld[i], tA, shp->m_verts[i]);
-    }
-
-    hkVec4 plane;
-    hk_00af9020(triWorld, &plane);
-    for (int i = 0; i < numVerts; ++i) {
-        float thresh = shp->m_verts[i].w + tri->m_radius;
-        hkVec4 res;
-        Geom_TriangleSideTest(&vertsWorld[i], triWorld, &plane, &res);
-        if (res.w > thresh) {
-            out->addCollision(bodyA, bodyB);
-            return;
-        }
-    }
+  }
 }

@@ -1,0 +1,1 @@
+00a77af0	65.0	150	516	/O2 /Gy /GS- /EHs-c-	improved from 4.9%: staticGetClosestPoints, 1063 vs 1072 bytes. Left: triB in another register (original esi) and order around the cache setup call. Over the 400 variant budget, stopped. Seconds and compiles (variants) are estimates.

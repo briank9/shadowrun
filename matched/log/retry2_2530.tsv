@@ -1,0 +1,1 @@
+00a765b0	100.0	310	358	/O2 /Gy /GS- /EHs-c-	improved from 16.4%: MATCH. processCollision; rayResults constructed after the transforms, two frame structs, join on m_contactInfo in the remove branch. constcheck and refcheck clean. Seconds and compiles (variants) are estimates.
