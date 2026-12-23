@@ -1,6 +1,6 @@
+// STATUS: MATCH
 // FUNCTION: 0x00ad3f60
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
+// FLAGS: /O2 /Gy /GS- /EHs-c-
 struct Sub {
     char pad[9];
     unsigned char flag;
@@ -18,6 +18,7 @@ struct __declspec(align(16)) LocalData {
     float v[8];
     char pad2[0x10];
     float v2[8];
+    char pad3[0x20];
     void copyFrom(const void* src); // 0xad4a70
 };
 

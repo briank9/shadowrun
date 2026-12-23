@@ -1,5 +1,6 @@
-// FUNCTION: 0x00b573b0
-// STATUS: PARTIAL
+// STATUS: MATCH
+
+
 // FLAGS: /O2 /Gy /EHs-c-
 #include <math.h>
 
@@ -13,14 +14,17 @@ struct hkQuaternion {
     float x, y, z, w;
 };
 
+struct hkBool { char m_bool; __forceinline hkBool& operator=(bool e) { m_bool = (char)e; return *this; } };
+
 struct hkMotorAction : hkUnaryAction {
     hkQuaternion m_axis;
     float m_spinRate;
     float m_gain;
-    bool m_active;
+    hkBool m_active;
     hkMotorAction(void* body, const hkQuaternion& axis, float spinRate, float gain);
 };
 
+// FUNCTION: 00b573b0
 hkMotorAction::hkMotorAction(void* body, const hkQuaternion& axis, float spinRate, float gain)
     : hkUnaryAction(body, 0) {
     m_axis.x = axis.x;

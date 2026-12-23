@@ -1,0 +1,3 @@
+00ad3f60	100.0	68	3	/O2 /Gy /GS- /EHs-c-	improved from 18.3%: MATCH; /GS- plus LocalData tail pad (true size 0x80)
+00b4a5e0	100.0	68	6	/O2 /Gy /GS-	improved from 7.3%: MATCH; static noinline helper (self edi, n eax) with inlined hkInplaceArray<uchar,32>::setSize fill; J_(m_data)[i] for SIB order
+00b573b0	100.0	68	5	/O2 /Gy /EHs-c-	improved from 90.1%: MATCH; m_active is stock hkBool (inline operator=)
