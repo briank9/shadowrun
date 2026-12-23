@@ -1,0 +1,1 @@
+007c9db0	100.0	2100	30	default	improved from 83.3%: MATCH; pointer join for the a.y leaf, named floats for c, z row as ax*cy + (aw*cz + az*cw) - ay*cx; hill climb over leaf forms and symbol counts, then pruned to one join and no dummy refs; constcheck and refcheck clean
