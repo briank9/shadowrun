@@ -1,0 +1,3 @@
+00ac8010	100.0	420	4	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /arch:SSE2	improved from 99.3%: MATCH; members 0x50/0x5c/0x68 are a derived class with inline virtual dtor (dead derived vtable store moves pop edi)
+008fbd40	83.2	2400	29	default	improved from 68.7%: forceinline Enabled with int lv test (jl), Id copy through address-taken temp in inline setter, address-taken name local, knobs join; left name/id callee-saved choice at entry
+00515360	77.5	1500	16	default	improved from 51.7%: one ReleaseIfValid inline reusing the check hh as the Release index + knobs J_(e.tag); byte score only (insn 83.6 vs 91.2 of old base); old reload-vs-reuse diff unsolved

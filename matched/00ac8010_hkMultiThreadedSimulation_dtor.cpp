@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 0x00ac8010
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /arch:SSE2
 
@@ -62,10 +63,11 @@ struct hkBaseObjectInline {
     int pad4[2];
 }; // size 0x0c
 
+struct hkDer : public hkBaseObjectInline { virtual ~hkDer() {} };
 struct hkSub50 {
-    hkBaseObjectInline m_50;    // 0x50
-    hkBaseObjectInline m_5c;    // 0x5c
-    hkBaseObjectInline m_68;    // 0x68
+    hkDer m_50;    // 0x50
+    hkDer m_5c;    // 0x5c
+    hkDer m_68;    // 0x68
 };
 
 struct hkContinuousSimulation {

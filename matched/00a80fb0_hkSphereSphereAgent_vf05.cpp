@@ -1,152 +1,140 @@
-// FUNCTION: 0x00a80fb0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
-
-#include <intrin.h>
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// hkpSphereSphereAgent::processCollision: timer "SphereSphere", sphere-sphere distance test, keeps one contact id.
 #include <math.h>
+#include <intrin.h>
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsMonitorStream;
 
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern "C" unsigned long g_tlsIdx; // 0x195b8f8
-extern "C" const char g_endMarker[]; // 0xf2f250
-extern "C" const float g_defaultNormal[4]; // 0x1164200
-
-struct TimerEntry {
+struct TimerCommand {
     const char* name;
-    unsigned int tsc;
-    unsigned int pad;
-};
-
-struct TimerBuf {
+    unsigned time;
     int pad;
-    TimerEntry* cur;
+};
+struct MonitorStream {
+    int pad0;
+    char* cur;
     int pad8;
-    TimerEntry* end;
+    char* end;
+    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+};
+__forceinline void TM_R(const char* n, unsigned& lo) {
+    MonitorStream& s = MonitorStream::getInstance();
+    TimerCommand* h = (TimerCommand*)s.cur;
+    if (h < (TimerCommand*)s.end) {
+        h->name = n;
+        _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&lo;
+        s.cur = (char*)(h + 1);
+    }
+}
+
+typedef float hkReal;
+namespace hkMath {
+    inline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
+    inline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
+}
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+    __forceinline void setMul4(hkReal s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + b.x * r; y = a.y + b.y * r; z = a.z + b.z * r; w = a.w + b.w * r; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+};
+extern const hkVector4 g_xAxis;   // 0x1164200
+struct hkTransform { hkVector4 rot[3]; hkVector4 t; const hkVector4& getTranslation() const { return t; } };
+struct hkMotionState { hkTransform m_transform; };
+struct hkpSphereShape { char pad_0[0x10]; hkReal m_radius; hkReal getRadius() const { return m_radius; } };
+struct hkCdBody {
+    const hkpSphereShape* m_shape;
+    int m_shapeKey;
+    const hkMotionState* m_motion;
+    const hkpSphereShape* getShape() const { return m_shape; }
+    const hkTransform& getTransform() const { return m_motion->m_transform; }
+};
+struct hkpCollisionInput { int pad_0; hkReal m_tolerance; hkReal getTolerance() const { return m_tolerance; } };
+struct hkContactPoint {
+    hkVector4 m_position;
+    hkVector4 m_separatingNormal;
+    hkVector4& getSeparatingNormal() { return m_separatingNormal; }
+    hkVector4& getPosition() { return m_position; }
+    void setDistance(hkReal d) { m_separatingNormal.w = d; }
+};
+struct hkpProcessCdPoint {
+    hkContactPoint m_contact;
+    unsigned m_contactPointId;
+    int pad[3];
+};
+struct hkpConstraintOwner;
+struct hkpProcessCollisionOutput {
+    hkpProcessCdPoint* m_firstFreeContactPoint;
+    hkpConstraintOwner* m_constraintOwner;
+};
+typedef unsigned short hkContactPointId;
+const hkContactPointId HK_INVALID_CONTACT_POINT = 0xffff;
+struct hkpGskCache;
+struct hkpContactMgr {
+    virtual ~hkpContactMgr();
+    virtual void v1();
+    virtual hkContactPointId addContactPoint(const hkCdBody&, const hkCdBody&, const hkpCollisionInput&, hkpProcessCollisionOutput&, const hkpGskCache*, hkContactPoint&);
+    virtual void reserveContactPoints(int);
+    virtual void removeContactPoint(hkContactPointId, hkpConstraintOwner&);
+};
+struct hkpSphereSphereAgent {
+    virtual ~hkpSphereSphereAgent();
+    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void processCollision(const hkCdBody&, const hkCdBody&, const hkpCollisionInput&, hkpProcessCollisionOutput&);
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+    hkpContactMgr* m_contactMgr;
+    hkContactPointId m_contactPointId;
 };
 
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
-};
+#define DS distSquared
+#define DD dist
+// FUNCTION: 00a80fb0
+void hkpSphereSphereAgent::processCollision(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkpCollisionInput& input, hkpProcessCollisionOutput& result)
+{
+    union { unsigned lo; hkReal ds; hkReal d; } u;
+    hkReal& distSquared = u.ds; hkReal& dist = u.d;
+    TM_R("TtSphereSphere", u.lo);
 
-struct ContactPoint {
-    hkVec4 m_pos;    // 0x00
-    hkVec4 m_normal; // 0x10 (w = distance)
-    int m_id;        // 0x20
-    int pad24[3];
-}; // size 0x30
+    const hkpSphereShape* sphereA = bodyA.getShape();
+    const hkpSphereShape* sphereB = bodyB.getShape();
+    const hkVector4& posA = bodyA.getTransform().getTranslation();
+    const hkVector4& posB = bodyB.getTransform().getTranslation();
 
-struct ContactMgr {
-    virtual void vf00();
-    virtual void vf04();
-    virtual unsigned short addContactPoint(void* a, void* b, void* input, void* out, int flags, ContactPoint* cp); // 0x08
-    virtual void vf0c();
-    virtual void removeContactPoint(unsigned short id, void* constraintOwner); // 0x10
-};
+    hkVector4 vec; vec.setSub4(posA, posB);
+    DS = vec.dot3(vec);
+    hkReal radiusSum = sphereA->getRadius() + sphereB->getRadius() + input.getTolerance();
 
-struct SphereShape {
-    int pad[4];
-    float m_radius; // 0x10
-};
-
-struct Motion {
-    int pad[0x30 / 4];
-    hkVec4 m_pos; // 0x30
-};
-
-struct CdBody {
-    SphereShape* m_shape;
-    int m_key;
-    Motion* m_motion;
-};
-
-struct ProcessInput {
-    int m_0;
-    float m_collisionTolerance; // 0x04
-};
-
-struct ContactOutput {
-    ContactPoint* m_points;
-    void* m_constraintOwner;
-};
-
-struct hkSphereSphereAgent {
-    int pad[2];
-    ContactMgr* m_contactMgr; // 0x08
-    unsigned short m_contactPointId; // 0x0c
-
-    void vf05(CdBody* bodyA, CdBody* bodyB, ProcessInput* input, ContactOutput* out) {
-        TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx);
-        TimerEntry* e = tb->cur;
-        if (e < tb->end) {
-            e->name = "TtSphereSphere";
-            _ReadWriteBarrier();
-            volatile unsigned int tsc = (unsigned int)__rdtsc();
-            e->tsc = tsc;
-            tb->cur = e + 1;
-        }
-
-        SphereShape* sA = bodyA->m_shape;
-        SphereShape* sB = bodyB->m_shape;
-        Motion* mA = bodyA->m_motion;
-        Motion* mB = bodyB->m_motion;
-
-        hkVec4 diff;
-        diff.x = mA->m_pos.x - mB->m_pos.x;
-        diff.y = mA->m_pos.y - mB->m_pos.y;
-        diff.z = mA->m_pos.z - mB->m_pos.z;
-        diff.w = mA->m_pos.w - mB->m_pos.w;
-
-        float distSq = diff.y * diff.y + diff.x * diff.x + diff.z * diff.z;
-        float maxDist = sA->m_radius + sB->m_radius + input->m_collisionTolerance;
-
-        if (distSq < maxDist * maxDist) {
-            ContactPoint* cp = out->m_points;
-            float dist;
-            if (distSq > 0.0f) {
-                float invDist = 1.0f / (float)sqrt(distSq);
-                cp->m_normal.x = diff.x * invDist;
-                cp->m_normal.y = diff.y * invDist;
-                cp->m_normal.z = diff.z * invDist;
-                cp->m_normal.w = diff.w * invDist;
-                dist = invDist * distSq - (bodyA->m_shape->m_radius + bodyB->m_shape->m_radius);
-            } else {
-                cp->m_normal.x = g_defaultNormal[0];
-                cp->m_normal.y = g_defaultNormal[1];
-                cp->m_normal.z = g_defaultNormal[2];
-                cp->m_normal.w = g_defaultNormal[3];
-                dist = -(bodyA->m_shape->m_radius + bodyB->m_shape->m_radius);
-            }
-            float rB = bodyB->m_shape->m_radius;
-            cp->m_pos.x = mB->m_pos.x + rB * cp->m_normal.x;
-            cp->m_pos.y = mB->m_pos.y + rB * cp->m_normal.y;
-            cp->m_pos.z = mB->m_pos.z + rB * cp->m_normal.z;
-            cp->m_pos.w = mB->m_pos.w + rB * cp->m_normal.w;
-            cp->m_normal.w = dist;
-
-            if (m_contactPointId == 0xffff) {
-                m_contactPointId = m_contactMgr->addContactPoint(bodyA, bodyB, input, out, 0, cp);
-            }
-            if (m_contactPointId != 0xffff) {
-                cp->m_id = m_contactPointId;
-                out->m_points++;
-            }
+    if (DS < radiusSum * radiusSum) {
+        hkpProcessCdPoint& point = *result.m_firstFreeContactPoint;
+        if (DS > 0.0f) {
+            hkReal invDist = hkMath::sqrtInverse(DS);
+            point.m_contact.getSeparatingNormal().setMul4(invDist, vec);
+            DD = invDist * DS - (sphereA->getRadius() + sphereB->getRadius());
         } else {
-            if (m_contactPointId != 0xffff) {
-                m_contactMgr->removeContactPoint(m_contactPointId, out->m_constraintOwner);
-                m_contactPointId = 0xffff;
-            }
+            point.m_contact.getSeparatingNormal() = g_xAxis;
+            DD = -(sphereA->getRadius() + sphereB->getRadius());
         }
+        hkReal rB = bodyB.getShape()->getRadius();
+        point.m_contact.getPosition().setAddMul4(posB, point.m_contact.getSeparatingNormal(), rB);
+        point.m_contact.setDistance(DD);
 
-        TimerBuf* tb2 = (TimerBuf*)TlsGetValue(g_tlsIdx);
-        TimerEntry* e2 = tb2->cur;
-        if (e2 < tb2->end) {
-            e2->name = g_endMarker;
-            _ReadWriteBarrier();
-            volatile unsigned int tsc = (unsigned int)__rdtsc();
-            e2->tsc = tsc;
-            tb2->cur = e2 + 1;
+        if (m_contactPointId == HK_INVALID_CONTACT_POINT) {
+            m_contactPointId = m_contactMgr->addContactPoint(bodyA, bodyB, input, result, 0, point.m_contact);
+        }
+        if (m_contactPointId != HK_INVALID_CONTACT_POINT) {
+            point.m_contactPointId = m_contactPointId;
+            result.m_firstFreeContactPoint++;
+        }
+    } else {
+        if (m_contactPointId != HK_INVALID_CONTACT_POINT) {
+            m_contactMgr->removeContactPoint(m_contactPointId, *result.m_constraintOwner);
+            m_contactPointId = HK_INVALID_CONTACT_POINT;
         }
     }
-};
-
-void anchor(hkSphereSphereAgent* a, CdBody* b1, CdBody* b2, ProcessInput* in, ContactOutput* out) {
-    a->vf05(b1, b2, in, out);
+    TM_R("Et", u.lo);
 }
