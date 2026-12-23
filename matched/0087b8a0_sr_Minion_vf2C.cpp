@@ -1,7 +1,9 @@
-// STATUS: 44.3% - unneeded volatile removed; Register choices for this, the node and the item shift both loops (391 vs 397 bytes).
+// STATUS: 80.1% length exact (397); this/node/zero registers differ (ebx/edi/esi, original edi/esi/ebx), handle reloaded through eax instead of ebp
+// p is a volatile re-read of the address-taken key k: that keeps p in ebp and spills self as in the original.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -19,19 +21,27 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
 
 struct Item { unsigned h; int v; };
 struct Other { unsigned h; };
-template<typename T> __forceinline Obj* ResolveK(HandleEntry* p, T* volatile& k, T*& out) {
+__forceinline Obj* ResolveR(HandleEntry* p, const unsigned& h) {
   volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
-  T* pp = k;
   volatile HandleEntry e;
-  e.obj = o; unsigned hh = pp->h; e.tag = t;
-  out = pp;
+  e.obj = o; unsigned hh = h; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
   if (a == b) return e.obj;
   return 0;
 }
 
+template<typename T> __forceinline Obj* ResolveK(HandleEntry* p, T* const& k, T*& out) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o; out = *(T* const volatile*)&k; unsigned hh = k->h; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
   virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b(); virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
@@ -67,6 +77,10 @@ template<typename T> struct List {
   void remove(T* const& v);
 };
 
+void List_RemoveValue(void* list, void* v);
+// Defined in this file so that cl sees the by-reference key is only read.
+
+
 namespace sr {
 struct Gust {
   char pad_0[0x38];
@@ -76,20 +90,6 @@ struct Gust {
 };
 
 struct Minion : Gust {
-  static __forceinline void RemoveItem(List<Item>& items, Obj* a, Obj* self) {
-    for (Node<Item>* n = items.head->next; n != items.head; n = n->next) {
-      Item* v = n->val;
-      Item* k = v;
-      Item* p;
-      if (ResolveK(&g_HandleTable[v->h & 0xffff], k, p) == a) {
-        self->vb5(p->v);
-        items.remove(const_cast<Item*&>(k));
-        Mem_FreeOrRelease(p, DAT_011e86d8);
-        return;
-      }
-    }
-  }
-
   char pad_3c[0xd8 - 0x3c];
   List<Item> l1;   // +0xd8, remove at 0087b540
   List<Other> l2;  // +0xe4, remove at 0087a880
@@ -102,14 +102,24 @@ void Minion::vf2C(Obj* a)
   Gust::vf2C(a);
   Gust::vf2B(a);
   Obj* self = Resolve(&g_HandleTable[h38 & 0xffff], h38);
-  RemoveItem(l1, a, self);
-  for (Node<Other>* n = l2.head->next; n != l2.head; n = n->next) {
-    Other* v = n->val;
+  for (Node<Item>* n = l1.head->next; n != l1.head; n = n->next) {
+    Item* v = n->val;
+    Item* k = v;
+    Item* p;
+    if (ResolveK<Item>(&g_HandleTable[v->h & 0xffff], k, p) == a) {
+      self->vb5(J_(p)->v);
+      l1.remove(k);
+      Mem_FreeOrRelease(J_(p), DAT_011e86d8);
+      break;
+    }
+  }
+  for (Node<Other>* m = l2.head->next; m != l2.head; m = m->next) {
+    Other* v = m->val;
     Other* k = v;
     Other* p;
-    if (ResolveK(&g_HandleTable[v->h & 0xffff], k, p) == a) {
-      l2.remove(const_cast<Other*&>(k));
-      Mem_FreeOrRelease(p, DAT_011e86d8);
+    if (ResolveK<Other>(&g_HandleTable[v->h & 0xffff], k, p) == a) {
+      l2.remove(k);
+      Mem_FreeOrRelease(J_(p), DAT_011e86d8);
       return;
     }
   }

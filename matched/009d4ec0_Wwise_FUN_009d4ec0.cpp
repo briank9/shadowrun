@@ -1,6 +1,8 @@
+// STATUS: MATCH
+// Returns the frame count (kept in eax throughout); /Op like the block version 009d4ba0.
 // FUNCTION: 009d4ec0
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /EHsc /arch:SSE
+// FLAGS: /O2 /Gy /arch:SSE /Op
 
 struct AkAudioBuffer {
     float* pData;
@@ -30,10 +32,10 @@ struct BiquadFilter {
     int pad0;
     BiquadState* pState;
 
-    void ProcessStereo(AkAudioBuffer* io_pBuffer);
+    unsigned int ProcessStereo(AkAudioBuffer* io_pBuffer);
 };
 
-void BiquadFilter::ProcessStereo(AkAudioBuffer* io_pBuffer) {
+unsigned int BiquadFilter::ProcessStereo(AkAudioBuffer* io_pBuffer) {
     unsigned int uNumFrames = io_pBuffer->uValidFrames;
     float* pBufL = io_pBuffer->pData;
     float* pBufR = pBufL + io_pBuffer->uMaxFrames;
@@ -49,38 +51,34 @@ void BiquadFilter::ProcessStereo(AkAudioBuffer* io_pBuffer) {
         float b1 = pSt->b1;
         float a1 = pSt->a1;
 
-        unsigned int n = uNumFrames;
-        while (n > 0) {
-            float out = ((*pBufL + x2) * b0 + b1 * x1) + (pSt->a2 * y2) + (a1 * y1);
+        if (uNumFrames > 0) { unsigned int n = uNumFrames; do {
+            float s1 = (*pBufL + x2) * b0 + b1 * x1;
             x2 = x1;
             x1 = *pBufL;
+            float out = (pSt->a2 * y2 + s1) + a1 * y1;
             *pBufL = out;
             pBufL++;
             y2 = y1;
             y1 = out;
-            n--;
-        }
+        } while (--n); }
         pSt->x1_L = x1;
-        pSt->x2_L = x2;
-        pSt->y1_L = y1;
-        pSt->y2_L = y2;
-
         x1 = pSt->x1_R;
+        pSt->x2_L = x2;
         x2 = pSt->x2_R;
+        pSt->y1_L = y1;
         y1 = pSt->y1_R;
+        pSt->y2_L = y2;
         y2 = pSt->y2_R;
-
-        n = uNumFrames;
-        while (n > 0) {
-            float out = ((*pBufR + x2) * b0 + b1 * x1) + (pSt->a2 * y2) + (a1 * y1);
+        if (uNumFrames > 0) { unsigned int n = uNumFrames; do {
+            float s1 = (*pBufR + x2) * b0 + b1 * x1;
             x2 = x1;
             x1 = *pBufR;
+            float out = (pSt->a2 * y2 + s1) + a1 * y1;
             *pBufR = out;
             pBufR++;
             y2 = y1;
             y1 = out;
-            n--;
-        }
+        } while (--n); }
         pSt->x1_R = x1;
         pSt->x2_R = x2;
         pSt->y1_R = y1;
@@ -97,4 +95,5 @@ void BiquadFilter::ProcessStereo(AkAudioBuffer* io_pBuffer) {
             pState->y2_R = pBufR[uNumFrames - 2];
         }
     }
+    return uNumFrames;
 }
