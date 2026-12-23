@@ -1,4 +1,6 @@
-// STATUS: 98.7% two SSE2 load-scheduling spots differ (holder->pos.x load before pos.y in the offset; target.pos.y/z loads hoisted above the offset stores in the timer block).
+// STATUS: MATCH
+// DOES: [Game modes] Capture the flag, per-frame update: follows the flag (at home, carried, dropped, in the goal), tells the players, pays out money and handles captures.
+// NAME: sr::srGameTypeCTF::Update
 void NetLock_Enter();
 void NetLock_Leave();
 struct NetLock {
@@ -66,7 +68,7 @@ struct Vec3 {
         return d;
     }
     float LengthSq() const { return y * y + x * x + z * z; }
-    float LengthSquared() const;
+    __declspec(noalias) float LengthSquared() const;   // 004a9020: the compiler knew that it writes nothing
     float Length() const;
 };
 struct Transform {
@@ -338,11 +340,11 @@ void srGameTypeCTF::vf13()
                     if (player && total < limit) {
                         Actor* actor = player->actor.Get();
                         Vec3 pos = current->GetTransform(0).Position();
-                        const Transform& target = actor->GetTransform(0);
+                        const Transform* __restrict target = &actor->GetTransform(0);
                         Vec3 offset;
-                        offset.x = pos.x - target.pos.x;
-                        offset.y = pos.y - target.pos.y;
-                        offset.z = pos.z - target.pos.z;
+                        offset.x = pos.x - target->pos.x;
+                        offset.y = pos.y - target->pos.y;
+                        offset.z = pos.z - target->pos.z;
                         float distance = offset.Length();
                         if (distance < radius) {
                             timer += g_clock->Delta();

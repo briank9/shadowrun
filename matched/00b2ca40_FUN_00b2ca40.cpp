@@ -1,4 +1,4 @@
-// STATUS: 97.9% createPlanarHull (gift wrapping): writes the hull vertices and one plane per edge; same size, left: esi/edi swapped in the first part, two x87 load orders
+// STATUS: 98.4% createPlanarHull (gift wrapping): writes the hull vertices and one plane per edge; same size, only esi/edi swapped in the first 260 instructions (43 rows), the rest is exact. hkVector4 is the stock Havok FPU source with hkSimdReal as a struct passed by value.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Wraps a hull around points lying in a plane and writes its corner points and planes.
@@ -12,31 +12,27 @@ namespace hkMath {
     __forceinline hkReal fabs(hkReal r) { return (hkReal)::fabs(r); }
     __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
 }
+struct hkSimdReal { hkReal m_real; __forceinline hkSimdReal() {} __forceinline hkSimdReal(const hkReal& r) : m_real(r) {} __forceinline operator hkReal() const { return m_real; } };
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
     __forceinline hkVector4() {}
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-    __forceinline hkVector4& operator=(const hkVector4& v) { (*this)(0) = v(0); (*this)(1) = v(1); (*this)(2) = v(2); (*this)(3) = v(3); return *this; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d = 0.0f) { x = a; y = b; z = c; w = d; }
-    __forceinline void setNeg4(const hkVector4& a) { x = -a.x; y = -a.y; z = -a.z; w = -a.w; }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void mul4t(hkReal s) { hkReal t = s; x *= t; y *= t; z *= t; w *= t; }
-    __forceinline hkReal lengthSquared3zxy() const { return z * z + x * x + y * y; }
-    __forceinline void normalize3zxy() { hkReal l2 = lengthSquared3zxy(); hkReal i = l2 ? hkMath::sqrtInverse(l2) : 0.0f; mul4t(i); }
-    __forceinline void normalize3t() { hkReal i = lengthInverse3(); mul4t(i); }
-    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
-    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+    __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
+    __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
+    __forceinline void mul4(hkSimdReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
     __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
-        const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
-        const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
-        const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
-        x = nx; y = ny; z = nz; w = 0.0f;
+        const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1);
+        const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2);
+        const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0);
+        set(nx, ny, nz, 0.0f);
     }
-    __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
-    __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
-    __forceinline hkReal length3() const { return hkMath::sqrt(lengthSquared3()); }
-    __forceinline hkReal lengthInverse3() const { hkReal l2 = lengthSquared3(); return l2 ? hkMath::sqrtInverse(l2) : 0.0f; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + ( y * a.y ) + ( z * a.z ); }
+    __forceinline hkSimdReal length3() const { return hkMath::sqrt((x * x) + ( y * y ) + ( z * z )); }
+    __forceinline hkSimdReal lengthInverse3() const { hkReal l2 = (x*x) + (y*y) + (z*z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
     __forceinline void normalize3() { hkReal i = lengthInverse3(); mul4(i); }
 };
 
@@ -111,15 +107,15 @@ void hkGeometryUtil_createPlanarHull(const hkVector4& plane, const hkVector4* po
 
     while (true) {
         hkReal nextSin = -2.0f;
-        dir.normalize3t();
+        dir.normalize3();
         {
             hkReal bestAngle = 3.40282e+38f; hkVector4 cross;
             for (int i = 0; i < numPoints; i++) {
                 if (i == cur) continue;
                 hkVector4 v; v.setSub4(points[i], points[cur]);
-                hkVector4& c = cross; c.setCross(dir, v);
-                hkReal len = v.length3(); hkReal s = c.length3() / len; hkReal co = v.dot3(dir) / len;
-                if (plane.dot3(c) > 0.0f) s = -1.0f * s;
+                hkVector4 c; c.setCross(dir, v);
+                hkReal len = v.length3(); hkReal s = hkReal(c.length3()) / len; hkReal co = hkReal(v.dot3(dir)) / len;
+                if (hkReal(plane.dot3(c)) > 0.0f) s = -1.0f * s;
                 hkReal angle;
                 if (co < 0.0f) angle = 2.0f - s;
                 else if (s > 0.0f) angle = s;
@@ -133,9 +129,9 @@ void hkGeometryUtil_createPlanarHull(const hkVector4& plane, const hkVector4* po
             if (prev != next) n.setCross(v1, v2);
             else n = plane;
             p.setCross(v1, n);
-            p.mul4(v2.dot3(p) < 1e-6f ? -1.0f : 1.0f);
+            p.mul4(hkReal(v2.dot3(p)) < 1e-6f ? -1.0f : 1.0f);
             p.normalize3();
-            p(3) = -p.dot3(points[cur]);
+            p.w = -hkReal(p.dot3(points[cur]));
         } else {
             second = next;
         }
@@ -144,7 +140,7 @@ void hkGeometryUtil_createPlanarHull(const hkVector4& plane, const hkVector4* po
             used[next] = true;
             verticesOut.pushBack(points[next]);
             hkVector4 v; v.setSub4(points[next], points[cur]);
-            v.normalize3zxy();
+            v.normalize3();
             if (nextSin < 1e-4f) dir = v;
             else dir.add4(v);
             prev = cur;
@@ -152,9 +148,9 @@ void hkGeometryUtil_createPlanarHull(const hkVector4& plane, const hkVector4* po
         } else {
             hkVector4 v1; v1.setSub4(points[next], points[cur]); hkVector4 v2; v2.setSub4(points[next], points[second]);
             hkVector4& p = planesOut.expandOne(); p.setCross(v1, planesOut[0]);
-            p.mul4(v2.dot3(p) < 1e-6f ? -1.0f : 1.0f);
+            p.mul4(hkReal(v2.dot3(p)) < 1e-6f ? -1.0f : 1.0f);
             p.normalize3();
-            p(3) = -p.dot3(points[next]);
+            p.w = -hkReal(p.dot3(points[next]));
             break;
         }
     }

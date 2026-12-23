@@ -1,4 +1,6 @@
-// STATUS: 98.9% hkPoweredChainData::buildJacobian; same size, 8 instructions left (register of the second jacobian getter argument, load order in the motor input fill)
+// STATUS: 99.5% (exact size; 4 of 600 instructions differ: register of the schema argument of hkGetMotorJacobians)
+// DOES: [Physics] Prepares the solver rows of a powered (motorised) chain, e.g. a ragdoll: ball socket rows, motor rows and motor targets per link.
+// NAME: hkPoweredChainData::buildJacobian
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
 typedef float hkReal;
@@ -294,7 +296,8 @@ void hkPoweredChainData::buildJacobian(const hkConstraintQueryIn& in, hkConstrai
             hkAngularBuildJacobian(axis, localIn, motorJac, &motorIn.m_virtualMass);
             motorIn.m_deltaTarget = delta(j);
             motorIn.m_stepInfo = &localIn;
-            motorIn.m_lastResults = results[i * 6 + 3 + j];
+            const hkSolverResults* __restrict last = &results[i * 6 + 3 + j];
+            motorIn.m_lastResults = *last;
             motorIn.m_positionError = error(j);
             hkMotorOutput motorOut;
             hkCalcMotorData(m_infos[i].m_motors[j], &motorIn, &motorOut);

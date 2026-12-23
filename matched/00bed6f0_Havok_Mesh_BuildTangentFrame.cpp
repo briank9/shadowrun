@@ -1,4 +1,4 @@
-// STATUS: 99.3% (exact size; 13 of 559 instructions differ, only in stack offsets: slots of three loop counters rotated, two sums load their operands swapped)
+// STATUS: 99.7% (exact size; 9 of 559 instructions differ, only in stack offsets: the slots of three loop counters are rotated)
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Powered (motorised) joint chain, e.g. ragdolls: finds the motor that is clamped at its force limit although its drive no longer needs that, picks the worst one and lets it run freely again.
 // NAME: hkPoweredChain_findMotorToRelease
@@ -18,6 +18,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
     __forceinline void setZero4() { x = y = z = w = 0.0f; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b(0); (*this)(1) = a(1) - b(1); (*this)(2) = a(2) - b(2); (*this)(3) = a(3) - b(3); }
+    __forceinline void setSub4b(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; (*this)(1) = a(1) - b(1); (*this)(2) = a(2) - b(2); (*this)(3) = a(3) - b(3); }
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { const double ax = a.x, ay = a.y, az = a.z, bx = b.x, by = b.y, bz = b.z; x = (hkReal)(ax * bx); y = (hkReal)(ay * by); z = (hkReal)(az * bz); }
     __forceinline void mul4(hkReal s) { const double r = s; x = (hkReal)(x * r); y = (hkReal)(y * r); z = (hkReal)(z * r); w = (hkReal)(w * r); }
@@ -103,7 +104,7 @@ void findMotorToRelease(const ChainSolver* s, int* constraintOut, int* axisOut)
         if (p >= 0) {
             hkMatrix6_mulVector(tmp, rows[0].m_m[2], impulse);
             impulse.m_lin.setSub4(velocities[p].m_lin, tmp.m_lin);
-            impulse.m_ang.setSub4(velocities[p].m_ang, tmp.m_ang);
+            impulse.m_ang.setSub4b(velocities[p].m_ang, tmp.m_ang);
         } else {
             impulse.setZero();
         }

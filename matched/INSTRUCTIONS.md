@@ -3541,3 +3541,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Registers kept across one call -> `__declspec(noalias)` on it: 00684770 took 00687e20 from 21 to 98.4%. Log temporaries -> volatile static log pointers.
 - Early vptr store with dead stores kept -> name and value in a base class, assigned through the base `operator=`.
 - Long chain of name compares -> `else if` into a local, `out = type` once at the end; names with the same id joined by `||` (00719110).
+
+## LESSONS: CTF UPDATE AND THREE NEAR-MISSES (Dec 23; 007697e0 98.7 -> 100%, 00bed6f0 99.7%, 00ab5250 99.5%, 00b2ca40 98.4%)
+- Load of `[obj+N]` hoisted above float stores to a local -> read the object through a `T* __restrict` local. One early or late member load far from any call -> run the noalias sweep on small math callees too (`Vec3::LengthSquared`, 007697e0).
+- `mov edx,[a]; mov eax,[a+4]; mov [b],edx`, ours loads and stores one at a time -> copy the struct from a `const T* __restrict` source (00ab5250).
+- `total += tmp` swapped only in `.x` -> change the `.x` accessor in the last earlier write, one call site at a time (00bed6f0).
+- x87 length loads in the wrong order (x, y, z expected) -> verbatim `hkFpuVector4.inl` from ref/havok-5.1 first, with `hkSimdReal` as a struct passed by value; a typedef or `const&` scored worse (00b2ca40).
+- OPEN, matched/scratch/hard_near6/notes.md: 00bed6f0 three slots rotated (count the missing uses as in PRs 2442 and 2452); 00ab5250 `mov ecx,[ebp+c]; mov ecx,[ecx]` for the second getter argument; 00b2ca40 (RTM) esi and edi swapped in the first 260 instructions.
