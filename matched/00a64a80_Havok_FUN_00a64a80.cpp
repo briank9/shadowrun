@@ -1,169 +1,151 @@
-// STATUS: 5.7% full ctor translation with hkArray init after baseCtor; copy loop and reserveExactly regalloc diff
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// NAME: hkExtendedMeshShape::hkExtendedMeshShape(const hkMeshShape*)
+// DOES: [Physics] Builds an extended mesh collision shape from a plain mesh shape by copying its triangle parts and welding data.
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;              // 0x195b754
+struct hkThreadMemory {
+  void* allocateChunk(int nbytes, int cls);            // 0xa49c70
+  void deallocateChunk(void* p, int nbytes, int cls);  // 0xa49ce0
+  static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+};
+void hkArrayUtil_reserve(void* arr, int n, int elemSize);   // 0xa4dbe0
+template <typename T> struct hkArray {
+  enum { CAPACITY_MASK = 0x3fffffff, LOCKED_FLAG = 0x40000000, DONT_DEALLOCATE_FLAG = 0x80000000 };
+  T* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  hkArray() { m_data = 0; m_size = 0; m_capacityAndFlags = DONT_DEALLOCATE_FLAG; }
+  int getSize() const { return m_size; }
+  int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+  T& operator[](int i) { return m_data[i]; }
+  const T& operator[](int i) const { return m_data[i]; }
+  static void copy(T* dst, const T* src, int n) { for (int i = 0; i < n; ++i) dst[i] = src[i]; }
+  __forceinline hkArray& operator=(const hkArray& a) {
+    if (getCapacity() < a.getSize()) {
+      if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+      {
+        int n = getCapacity();
+        hkThreadMemory& mem = hkThreadMemory::getInstance();
+        mem.deallocateChunk(m_data, n * sizeof(T), 0x15);
+      }
+      hkThreadMemory& mem = hkThreadMemory::getInstance();
+      m_data = (T*)mem.allocateChunk(a.getSize() * sizeof(T), 0x15);
+      m_capacityAndFlags = (m_capacityAndFlags & LOCKED_FLAG) | a.getSize();
+    }
+    m_size = a.getSize();
+    copy(m_data, a.m_data, m_size);
+    return *this;
+  }
+  __forceinline void reserve(int n) {
+    const int cap = getCapacity();
+    if (cap < n) {
+      int cap2 = 2 * cap;
+      int newSize = (n < cap2) ? cap2 : n;
+      hkArrayUtil_reserve(this, newSize, sizeof(T));
+    }
+  }
+  __forceinline void setSize(int n) { reserve(n); m_size = n; }
+};
+typedef float hkReal;
+typedef unsigned int hkpShapeKey;
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  hkVector4() {}
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+};
+struct hkBaseObject { virtual ~hkBaseObject(); };
+struct hkReferencedObject : public hkBaseObject { unsigned short m_memSizeAndFlags; short m_referenceCount; };
+struct hkShape : public hkReferencedObject { int m_userData; int m_type; };
+struct hkShapeContainer { virtual ~hkShapeContainer(); };
+struct hkShapeCollection : public hkShape, public hkShapeContainer {
+  bool m_disableWelding;
+  hkShapeCollection(int type);                          // 0xa6dd70
+  virtual ~hkShapeCollection();
+};
+
+struct hkMeshShape : public hkShapeCollection {
+  struct Subpart {
+    const float* m_vertexBase;
+    int m_vertexStriding;
+    int m_numVertices;
+    const void* m_indexBase;
+    char m_stridingType;
+    char m_materialIndexStridingType;
+    int m_indexStriding;
+    int m_numTriangles;                                 // +0x18
+    const void* m_materialIndexBase;
+    int m_materialIndexStriding;
+    const void* m_materialBase;
+    int m_materialStriding;
+    int m_numMaterials;
+    int m_triangleOffset;
+  };
+  hkVector4 m_scaling;                                  // +0x20
+  int m_numBitsForSubpartIndex;                         // +0x30
+  hkArray<Subpart> m_subparts;                          // +0x34
+  hkArray<unsigned short> m_weldingInfo;                // +0x40
+  unsigned char m_weldingType;                          // +0x4c
+  hkReal m_radius;                                      // +0x50
+  virtual ~hkMeshShape();
+  const Subpart& getSubPart(hkpShapeKey shapeKey) const {
+    int subpartIndex = shapeKey >> (32 - m_numBitsForSubpartIndex);
+    return m_subparts[subpartIndex];
+  }
+};
+
+struct hkExtendedMeshShape : public hkShapeCollection {
+  struct TrianglesSubpart {
+    char m_type;
+    char m_materialIndexStridingType;
+    const void* m_materialIndexBase;                    // +0x04
+    int m_materialIndexStriding;
+    const void* m_materialBase;
+    int m_materialStriding;
+    int m_numMaterials;
+    int m_numTriangleShapes;                            // +0x18
+    const float* m_vertexBase;
+    int m_vertexStriding;
+    int m_numVertices;
+    const void* m_indexBase;
+    char m_stridingType;                                // +0x2c
+    int m_indexStriding;
+    int m_triangleOffset;
+  };
+  struct ShapesSubpart { char pad[0x70]; };
+  hkVector4 m_scaling;                                  // +0x20
+  int m_numBitsForSubpartIndex;                         // +0x30
+  hkArray<TrianglesSubpart> m_trianglesSubparts;        // +0x34
+  hkArray<ShapesSubpart> m_shapesSubparts;              // +0x40
+  hkArray<unsigned short> m_weldingInfo;                // +0x4c
+  unsigned char m_weldingType;                          // +0x58
+  hkReal m_radius;                                      // +0x5c
+  hkExtendedMeshShape(const hkMeshShape* meshShape);
+  virtual ~hkExtendedMeshShape();
+};
+
 // FUNCTION: 00a64a80
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-
-extern "C" void* __stdcall TlsGetValue(unsigned long);
-
-struct hkMemory {
-    void* __thiscall allocateChunk(int nbytes, int cls);
-    void __thiscall deallocateChunk(void* p, int nbytes, int cls);
-};
-
-struct hkArrayUtil {
-    static void __cdecl _reserve(void* array, int numElem, int sizeElem);
-};
-
-struct SrcElem {
-    int f00;
-    int f04;
-    int f08;
-    int f0c;
-    unsigned char f10;
-    unsigned char f11;
-    unsigned char pad12[2];
-    int f14;
-    int f18;
-    int f1c;
-    int f20;
-    int f24;
-    int f28;
-    int f2c;
-    int f30;
-}; // 0x34 bytes
-
-struct DstElem {
-    unsigned char pad00;
-    unsigned char f01;
-    unsigned char pad02[2];
-    int f04;
-    int f08;
-    int f0c;
-    int f10;
-    int f14;
-    int f18;
-    int f1c;
-    int f20;
-    int f24;
-    int f28;
-    unsigned char f2c;
-    unsigned char pad2d[3];
-    int f30;
-    int f34;
-}; // 0x38 bytes
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    __forceinline void init() {
-        m_data = 0;
-        m_size = 0;
-        m_capacityAndFlags = 0x80000000;
-    }
-
-    __forceinline void reserveExactly(int n) {
-        int cap = m_capacityAndFlags & 0x3fffffff;
-        if (cap < n) {
-            if ((m_capacityAndFlags & 0x80000000) == 0) {
-                hkMemory* mem = (hkMemory*)TlsGetValue(*(unsigned long*)0x195b754);
-                mem->deallocateChunk(m_data, cap * (int)sizeof(T), 0x15);
-            }
-            hkMemory* mem = (hkMemory*)TlsGetValue(*(unsigned long*)0x195b754);
-            m_data = (T*)mem->allocateChunk(n * (int)sizeof(T), 0x15);
-            m_capacityAndFlags = (m_capacityAndFlags & 0x40000000) | n;
-        }
-    }
-
-    __forceinline void setSizeUnchecked(int n) {
-        reserveExactly(n);
-        m_size = n;
-    }
-
-    __forceinline void _setSize(int n) {
-        int cap = m_capacityAndFlags & 0x3fffffff;
-        if (cap < n) {
-            int nextCap = cap + cap;
-            if (n >= nextCap) nextCap = n;
-            hkArrayUtil::_reserve(this, nextCap, (int)sizeof(T));
-        }
-        m_size = n;
-    }
-};
-
-struct CtorInput {
-    char pad00[0x20];
-    float v20[4];        // +0x20
-    int m_bits;          // +0x30
-    SrcElem* m_src;      // +0x34
-    int m_srcCount;      // +0x38
-    int pad3c;           // +0x3c
-    short* m_shorts;     // +0x40
-    int m_shortCount;    // +0x44
-    int pad48;           // +0x48
-    unsigned char m_b4c; // +0x4c
-    unsigned char pad4d[3];
-    float m_f50;         // +0x50
-};
-
-struct hkpObj_00a64a80 {
-    void* vtbl0;               // +0x00
-    char pad04[0x0c];
-    void* vtbl1;               // +0x10
-    char pad14[0x0c];
-    float v20[4];              // +0x20
-    int m_bits;                // +0x30
-    hkArray<DstElem> m_dst;    // +0x34
-    hkArray<int> m_arr40;      // +0x40
-    hkArray<short> m_shorts;   // +0x4c
-    unsigned char m_b58;       // +0x58
-    unsigned char pad59[3];
-    float m_f5c;               // +0x5c
-
-    __thiscall hkpObj_00a64a80(const CtorInput* in);
-};
-
-// FUNCTION: 00a64a80
-__thiscall hkpObj_00a64a80::hkpObj_00a64a80(const CtorInput* in)
+hkExtendedMeshShape::hkExtendedMeshShape(const hkMeshShape* meshShape) : hkShapeCollection(2)
 {
-    void (__thiscall *baseCtor)(hkpObj_00a64a80*, int) = (void (__thiscall*)(hkpObj_00a64a80*, int))0xa6dd70;
-    baseCtor(this, 2);
-
-    vtbl0 = (void*)0xfcd7e4;
-    vtbl1 = (void*)0xfcd7c4;
-
-    m_dst.init();
-    m_arr40.init();
-    m_shorts.init();
-
-    v20[0] = in->v20[0];
-    v20[1] = in->v20[1];
-    v20[2] = in->v20[2];
-    v20[3] = in->v20[3];
-    m_f5c = in->m_f50;
-    m_bits = in->m_bits;
-    m_b58 = in->m_b4c;
-
-    m_shorts.setSizeUnchecked(in->m_shortCount);
-    for (int i = 0; i < in->m_shortCount; ++i) {
-        m_shorts.m_data[i] = in->m_shorts[i];
-    }
-
-    m_dst._setSize(in->m_srcCount);
-    for (int i = 0; i < in->m_srcCount; ++i) {
-        m_dst.m_data[i].f18 = in->m_src[(unsigned int)i >> (32 - in->m_bits)].f18;
-        m_dst.m_data[i].f04 = in->m_src[(unsigned int)i >> (32 - in->m_bits)].f1c;
-        m_dst.m_data[i].f08 = in->m_src[(unsigned int)i >> (32 - in->m_bits)].f20;
-        m_dst.m_data[i].f01 = in->m_src[(unsigned int)i >> (32 - in->m_bits)].f11;
-        m_dst.m_data[i].f0c = in->m_src[(unsigned int)i >> (32 - in->m_bits)].f24;
-        m_dst.m_data[i].f10 = in->m_src[(unsigned int)i >> (32 - in->m_bits)].f28;
-        m_dst.m_data[i].f14 = in->m_src[(unsigned int)i >> (32 - in->m_bits)].f2c;
-        m_dst.m_data[i].f1c = in->m_src[(unsigned int)i >> (32 - in->m_bits)].f00;
-        m_dst.m_data[i].f20 = in->m_src[(unsigned int)i >> (32 - in->m_bits)].f04;
-        m_dst.m_data[i].f24 = in->m_src[(unsigned int)i >> (32 - in->m_bits)].f08;
-        m_dst.m_data[i].f28 = in->m_src[(unsigned int)i >> (32 - in->m_bits)].f0c;
-        m_dst.m_data[i].f2c = in->m_src[(unsigned int)i >> (32 - in->m_bits)].f10;
-        m_dst.m_data[i].f30 = in->m_src[(unsigned int)i >> (32 - in->m_bits)].f14;
-    }
+  m_scaling = meshShape->m_scaling;
+  m_radius = meshShape->m_radius;
+  m_numBitsForSubpartIndex = meshShape->m_numBitsForSubpartIndex;
+  m_weldingType = meshShape->m_weldingType;
+  m_weldingInfo = meshShape->m_weldingInfo;
+  m_trianglesSubparts.setSize(meshShape->m_subparts.getSize());
+  for (int i = 0; i < meshShape->m_subparts.getSize(); ++i) {
+    m_trianglesSubparts[i].m_numTriangleShapes = meshShape->getSubPart(i).m_numTriangles;
+    m_trianglesSubparts[i].m_materialIndexBase = meshShape->getSubPart(i).m_materialIndexBase;
+    m_trianglesSubparts[i].m_materialIndexStriding = meshShape->getSubPart(i).m_materialIndexStriding;
+    m_trianglesSubparts[i].m_materialIndexStridingType = meshShape->getSubPart(i).m_materialIndexStridingType;
+    m_trianglesSubparts[i].m_materialBase = meshShape->getSubPart(i).m_materialBase;
+    m_trianglesSubparts[i].m_materialStriding = meshShape->getSubPart(i).m_materialStriding;
+    m_trianglesSubparts[i].m_numMaterials = meshShape->getSubPart(i).m_numMaterials;
+    m_trianglesSubparts[i].m_vertexBase = meshShape->getSubPart(i).m_vertexBase;
+    m_trianglesSubparts[i].m_vertexStriding = meshShape->getSubPart(i).m_vertexStriding;
+    m_trianglesSubparts[i].m_numVertices = meshShape->getSubPart(i).m_numVertices;
+    m_trianglesSubparts[i].m_indexBase = meshShape->getSubPart(i).m_indexBase;
+    m_trianglesSubparts[i].m_stridingType = meshShape->getSubPart(i).m_stridingType;
+    m_trianglesSubparts[i].m_indexStriding = meshShape->getSubPart(i).m_indexStriding;
+  }
 }

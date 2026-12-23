@@ -1,0 +1,1 @@
+00a99500	34.2	60	7	/O2 /Gy /EHsc	improved from 21.7%: RTM code (mov r,imm where SP1 gives lea, 6 bytes shorter). hkVector4Util::buildOrthonormal(dir, dir2, out), stock source; 5 x87 operand orders also differ; no variants spent on it

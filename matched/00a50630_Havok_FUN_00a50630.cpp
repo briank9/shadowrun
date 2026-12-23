@@ -1,137 +1,108 @@
-// STATUS: 13.3% full hkClassMember::getTypeName translation; minor regalloc and hkString::assign header offset diff
-// FUNCTION: 00a50630
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// NAME: hkClassMember::getTypeName
+// DOES: [Physics] Writes the C++ type name of a reflected class member (such as hkArray<hkReal>) into a buffer and returns its length.
+int hkString_strLen(const char* s);                           // 0xa4e000
+char* hkString_allocate(int len);                             // 0xa4e450
+void hkString_memCpy(void* d, const void* s, int n);          // 0xa4e0f0
+void hkString_strNcpy(char* dst, const char* src, int n);     // 0xa4dfe0
 
+struct hkStringHeader { int m_length; int m_capacity; int m_references; void free(); };   // free: 0xa4e3d0
+struct hkEmptyString { hkStringHeader h; char s[4]; };
+extern hkEmptyString g_hkEmptyString;                         // 0x195b904
 struct hkString {
-    struct Data {
-        int m_length;
-        int m_capacity;
-        int m_refCount;
-    };
-    char* m_string;
-
-    static int __cdecl strLen(const char* s);
-    static void __cdecl strNcpy(char* dst, const char* src, int n);
-    static void __cdecl release(Data* d);
-    static Data* __cdecl allocData(int len);
-    static int __cdecl printfTo(hkString* self, const char* fmt, ...);
-    static void __cdecl copyToBuf(const char* src, int len, char* dst);
-
-    __forceinline hkString() {
-        Data* empty = (Data*)0x195b904;
-        empty->m_refCount++;
-        m_string = (char*)0x195b910;
+  char* m_str;
+  hkStringHeader* getHeader() const { return (hkStringHeader*)(m_str - sizeof(hkStringHeader)); }
+  hkString() { ++g_hkEmptyString.h.m_references; m_str = g_hkEmptyString.s; }
+  ~hkString() {
+    hkStringHeader* h = getHeader();
+    if (--h->m_references < 0) h->free();
+  }
+  const char* cString() const { return m_str; }
+  int getLength() const { return getHeader()->m_length; }
+  void __cdecl printf(const char* fmt, ...);                  // 0xa4e530
+  __forceinline hkString& operator=(const char* s) {
+    if (s && s[0]) {
+      int len = hkString_strLen(s);
+      if (getHeader()->m_capacity < len || getHeader()->m_references > 0) {
+        hkStringHeader* h = getHeader();
+        if (--h->m_references < 0) h->free();
+        m_str = hkString_allocate(len) + sizeof(hkStringHeader);
+      }
+      hkString_memCpy(m_str, s, len + 1);
+      getHeader()->m_length = len;
+    } else {
+      hkStringHeader* h = getHeader();
+      if (--h->m_references < 0) h->free();
+      ++g_hkEmptyString.h.m_references;
+      m_str = g_hkEmptyString.s;
     }
-
-    __forceinline ~hkString() {
-        Data* d = (Data*)(m_string - 0xc);
-        if (--d->m_refCount < 0) {
-            release(d);
-        }
-    }
-
-    __forceinline void setLengthAndCopy(const char* s, int len) {
-        Data* d = (Data*)(m_string - 0xc);
-        if (d->m_capacity < len || d->m_refCount > 0) {
-            if (--d->m_refCount < 0) {
-                release(d);
-            }
-            d = allocData(len);
-            m_string = (char*)d + 0xc;
-        }
-        strNcpy(m_string, s, len + 1);
-        ((Data*)(m_string - 0xc))->m_length = len;
-    }
-
-    __forceinline void operator=(const char* s) {
-        if (s && s[0] != '\0') {
-            setLengthAndCopy(s, strLen(s));
-        } else {
-            Data* d = (Data*)(m_string - 0xc);
-            if (--d->m_refCount < 0) {
-                release(d);
-            }
-            Data* empty = (Data*)0x195b904;
-            empty->m_refCount++;
-            m_string = (char*)0x195b910;
-        }
-    }
-
-    __forceinline int getLength() const {
-        return ((Data*)(m_string - 0xc))->m_length;
-    }
+    return *this;
+  }
 };
 
-struct hkClass {
-    const char* __thiscall getName() const;
-};
-
-struct hkClassEnum {
-    const char* m_name;
-};
-
+struct hkClass { const char* getName() const; };              // 0xa4c2c0
+struct hkClassEnum { const char* m_name; const char* getName() const { return m_name; } };
 struct hkClassMember {
-    const char* m_name;          // +0x00
-    const hkClass* m_class;      // +0x04
-    const hkClassEnum* m_enum;   // +0x08
-    unsigned char m_type;        // +0x0c
-    unsigned char m_subtype;     // +0x0d
-    short m_cArraySize;          // +0x0e
-
-    int __thiscall getTypeName(char* buf, int bufLen) const;
+  enum Type { TYPE_VOID = 0, TYPE_CHAR = 2, TYPE_ZERO = 19, TYPE_POINTER, TYPE_FUNCTIONPOINTER, TYPE_ARRAY, TYPE_INPLACEARRAY, TYPE_ENUM,
+    TYPE_STRUCT, TYPE_SIMPLEARRAY, TYPE_HOMOGENEOUSARRAY, TYPE_VARIANT, TYPE_CSTRING, TYPE_ULONG };
+  struct TypeProperties { unsigned char m_type; const char* m_name; short m_size, m_align; };
+  const char* m_name;
+  const hkClass* m_class;
+  const hkClassEnum* m_enum;
+  unsigned char m_type;                                       // +0x0c
+  unsigned char m_subtype;                                    // +0x0d
+  short m_cArraySize;                                         // +0x0e
+  int getTypeName(char* buf, int bufLen) const;
 };
+extern const hkClassMember::TypeProperties s_typeProperties[];   // 0xfcad60
+extern const char s_hkArray[], s_hkSimpleArray[], s_charPtr[];   // 0xfcac68, 0xfcac34, 0xfcac0c (names used by the type table)
 
-struct TypeProps {
-    unsigned char m_type;
-    const char* m_name;
-    short m_size;
-    short m_align;
-};
-
-static const TypeProps* const g_typeProps = (const TypeProps*)0xfcad60;
+static __declspec(noinline) void assignSimpleTypeName(hkString& s, int type, int cArraySize)   // 0xa501f0
+{
+  if (cArraySize == 0)
+    s = s_typeProperties[type].m_name;
+  else
+    s.printf("%s[%i]", s_typeProperties[type].m_name, cArraySize);
+}
 
 // FUNCTION: 00a50630
-int __thiscall hkClassMember::getTypeName(char* buf, int bufLen) const
+int hkClassMember::getTypeName(char* buf, int bufLen) const
 {
-    int type = m_type;
-    hkString name;
-    if (type < 0x14 || type == 0x1b || type == 0x1d) {
-        void (__fastcall *fn)(hkString*, int, int) = (void (__fastcall*)(hkString*, int, int))0xa501f0;
-        fn(&name, 0, m_cArraySize);
-    } else if (type == 0x14) {
-        if (m_class) {
-            hkString::printfTo(&name, "struct %s*", m_class->getName());
-        } else if (m_subtype == 2) {
-            name = (const char*)0xfcac0c;
-        } else {
-            name = (const char*)0xfcaf90;
-        }
-    } else if (type == 0x16 || type == 0x1a) {
-        const char* arrName = (type == 0x16) ? "hkArray" : "hkSimpleArray";
-        int st = m_subtype;
-        if (st < 0x14 || st == 0x1d) {
-            hkString::printfTo(&name, "%s&lt;%s&gt;", arrName, g_typeProps[st].m_name);
-        } else if (st == 0x14) {
-            if (m_class) {
-                hkString::printfTo(&name, "%s&lt;%s*&gt;", arrName, m_class->getName());
-            } else {
-                hkString::printfTo(&name, "%s&lt;void*&gt;", arrName);
-            }
-        } else if (st == 0x19) {
-            hkString::printfTo(&name, "%s&lt;struct %s&gt;", arrName, m_class->getName());
-        } else if (st == 0x1c) {
-            hkString::printfTo(&name, "%s&lt;struct hkVariant&gt;", arrName);
-        }
-    } else if (type == 0x18) {
-        hkString::printfTo(&name, "enum %s", m_enum->m_name);
-    } else if (type == 0x19) {
-        if (m_cArraySize == 0) {
-            hkString::printfTo(&name, "struct %s", m_class->getName());
-        } else {
-            hkString::printfTo(&name, "struct %s[%i]", m_class->getName(), (int)m_cArraySize);
-        }
+  int type = m_type;
+  hkString name;
+  if (type < TYPE_POINTER || type == TYPE_HOMOGENEOUSARRAY || type == TYPE_CSTRING) {
+    assignSimpleTypeName(name, type, m_cArraySize);
+  } else if (type == TYPE_POINTER) {
+    if (m_class)
+      name.printf("struct %s*", m_class->getName());
+    else if (m_subtype == TYPE_CHAR)
+      name = s_charPtr;
+    else
+      name = "void*";
+  } else if (type == TYPE_ARRAY || type == TYPE_SIMPLEARRAY) {
+    int subtype = m_subtype;
+    const char* arr = type == TYPE_ARRAY ? s_hkArray : s_hkSimpleArray;
+    if (subtype < TYPE_POINTER || subtype == TYPE_CSTRING) {
+      name.printf("%s&lt;%s&gt;", arr, s_typeProperties[subtype].m_name);
+    } else if (subtype == TYPE_POINTER) {
+      if (m_class)
+        name.printf("%s&lt;%s*&gt;", arr, m_class->getName());
+      else
+        name.printf("%s&lt;void*&gt;", arr);
+    } else if (subtype == TYPE_STRUCT) {
+      name.printf("%s&lt;struct %s&gt;", arr, m_class->getName());
+    } else if (subtype == TYPE_VARIANT) {
+      name.printf("%s&lt;struct hkVariant&gt;", arr);
     }
-
-    hkString::copyToBuf(name.m_string, bufLen, buf);
-    return name.getLength();
+  } else if (type == TYPE_ENUM) {
+    name.printf("enum %s", m_enum->getName());
+  } else if (type == TYPE_STRUCT) {
+    if (m_cArraySize == 0)
+      name.printf("struct %s", m_class->getName());
+    else
+      name.printf("struct %s[%i]", m_class->getName(), m_cArraySize);
+  }
+  hkString_strNcpy(buf, name.cString(), bufLen);
+  return name.getLength();
 }

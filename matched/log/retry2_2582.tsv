@@ -1,0 +1,1 @@
+00a90b40	100.0	170	40	/O2 /Gy	improved from 3.5%: MATCH. hkCollisionDispatcher::initCollisionQualityInfo; min delta time held in a const double local, weld rejection flag set after the gravity term, quality infos copied by index and the refs declared in the block that uses them

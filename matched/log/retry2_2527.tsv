@@ -1,0 +1,1 @@
+00a90790	100.0	170	49	/O2 /Gy /GS-	improved from 7.5%: MATCH. hkCollisionDispatcher::debugPrintTable; one 512-byte text buffer at function scope (block-scope buffers give a tail jmp for the last sectionEnd)

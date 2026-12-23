@@ -1,59 +1,56 @@
-// STATUS: 2.4% (NOFILE -> 2.4%) Real full translation of Havok 4-wide unrolled pose/flag update loop (6 compiled versions).
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-
-struct Vec4 { float x, y, z, w; };
-struct Pose { Vec4 t; Vec4 r; Vec4 s; }; // sizeof == 0x30
-struct Bone {
-    int pad0;
-    unsigned char flag4;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// NAME: hkaPose::enforceSkeletonConstraintsLocalSpace
+// DOES: [Animation] Puts the bones with a locked translation back on the offsets of the skeleton's reference pose, in local space.
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
 };
-struct Skeleton {
-    int pad0;
-    short* parents;    // +0x04
-    int pad8;
-    Bone** bones;      // +0x0c
-    int numBones;      // +0x10
-    Pose* refPoses;    // +0x14
+struct hkQsTransform { hkVector4 m_translation, m_rotation, m_scale; };
+struct hkaBone { const char* m_name; bool m_lockTranslation; };
+struct hkaSkeleton {
+  const char* m_name;               // 0x00
+  short* m_parentIndices;           // 0x04
+  int m_numParentIndices;           // 0x08
+  hkaBone** m_bones;                // 0x0c
+  int m_numBones;                   // 0x10
+  hkQsTransform* m_referencePose;   // 0x14
 };
-struct PoseObj {
-    Skeleton* skel;         // +0x00
-    Pose* outPoses;         // +0x04
-    char pad8[0x1c - 0x08];
-    unsigned char* flags;   // +0x1c
-    int numFlags;           // +0x20
-
-    void Helper_a436f0();
-    __forceinline void UpdateOne(int i) {
-        if (skel->bones[i]->flag4) {
-            outPoses[i].t = skel->refPoses[i].t;
-            flags[i] |= 2;
-            flags[i] |= 4;
-        } else {
-            short p = skel->parents[i];
-            if (p != -1 && (flags[p] & 4)) {
-                flags[i] |= 2;
-                flags[i] |= 4;
-            }
-        }
-    }
-    void Update();
+struct hkaPose {
+  const hkaSkeleton* m_skeleton;    // 0x00
+  hkQsTransform* m_localPose;       // 0x04
+  int pad_8, pad_c;
+  hkQsTransform* m_modelPose;       // 0x10
+  int pad_14, pad_18;
+  unsigned char* m_boneFlags;       // 0x1c
+  int m_numBoneFlags;               // 0x20
+  void syncLocalSpace();            // 0xa436f0
+  void enforceSkeletonConstraintsLocalSpace();
+  __forceinline bool isFlagOn(int i, int f) const { return (m_boneFlags[i] & f) != 0; }
+  __forceinline void setFlag(int i, int f) { m_boneFlags[i] |= f; }
+  __forceinline void clearFlag(int i, int f) { m_boneFlags[i] &= ~f; }
 };
 
-// FUNCTION: 0x00a43d50
-void PoseObj::Update() {
-    int n = skel->numBones;
-    Helper_a436f0();
-    int i = 0;
-    for (; i < n - 3; i += 4) {
-        UpdateOne(i);
-        UpdateOne(i + 1);
-        UpdateOne(i + 2);
-        UpdateOne(i + 3);
+// FUNCTION: 00a43d50
+void hkaPose::enforceSkeletonConstraintsLocalSpace()
+{
+  const int numBones = m_skeleton->m_numBones;
+  syncLocalSpace();
+  for (int i = 0; i < numBones; i++) {
+    if (m_skeleton->m_bones[i]->m_lockTranslation) {
+      m_localPose[i].m_translation = m_skeleton->m_referencePose[i].m_translation;
+      setFlag(i, 2);
+      setFlag(i, 4);
+    } else {
+      const short parentIdx = m_skeleton->m_parentIndices[i];
+      if (parentIdx != -1 && isFlagOn(parentIdx, 4)) {
+        setFlag(i, 2);
+        setFlag(i, 4);
+      }
     }
-    for (; i < n; ++i) {
-        UpdateOne(i);
-    }
-    for (i = 0; i < numFlags; ++i) {
-        flags[i] &= ~0x1c;
-    }
+  }
+  const int numFlags = m_numBoneFlags;
+  for (int i = 0; i < numFlags; i++)
+    clearFlag(i, 0x1c);
 }
