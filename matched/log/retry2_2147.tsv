@@ -1,0 +1,1 @@
+00626070	100.0	900	161	/O2 /Gy /EHsc /GS /MD	improved from 30.6%: MATCH; real class with virtual destructor, six buffer members with inline destructors, owned pointers deleted; argument read into a local before the call for register rotation

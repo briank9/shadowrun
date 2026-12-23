@@ -1,172 +1,109 @@
-// FUNCTION: 006207f0 ?vf01@RagDoll@Havok@@QAEXPAUStream@@PAIPAUErrCtx@@@Z
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHsc
-
-typedef unsigned int uint;
-typedef unsigned short ushort;
-
-struct StreamVtbl {
-    int pad[6];
-    void (__thiscall *read)(void* self, void* dst, int size);
-};
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /GS /MD
+// DOES: [Physics] Loads a ragdoll: reads the embedded Havok packfile, finds its ragdoll instance and then the parameter arrays and versioned settings from the stream.
+struct ErrCtx { int pad[3]; int m_errCount; };
 struct Stream {
-    StreamVtbl* vtbl;
-    int pad_04[3];
-    int m_pos;     // 0x10
-    int m_maxPos;  // 0x14
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+    virtual void Read(void* dst, int size);    // +0x18
+    int pad4[3];
+    int m_pos;                                 // 0x10
+    int m_maxPos;                              // 0x14
+    __forceinline const void* Pos() { const void* p = (const void*)m_pos; return p; }
+    __forceinline void Skip(int n) { m_pos += n; if ((unsigned)m_pos > (unsigned)m_maxPos) m_maxPos = m_pos; }
 };
-
-struct ErrCtx {
-    int pad_00[3];
-    int m_errCount; // 0x0c
+struct VersionTable;
+struct ErrCtx;
+struct VersionLookup { int x; VersionLookup(const unsigned* ver, VersionTable* t); };   // 0x48dec0
+extern VersionTable* g_versionTable;                  // 0x01279fc0
+struct GlueBase {
+    void Load(Stream* s, const VersionLookup& v, ErrCtx* e);         // 0x46d8a0
 };
-
 struct hkRefObj {
-    int m_vtable;
-    short m_memSize;
-    short m_refCount;
+    virtual ~hkRefObj();
+    unsigned short m_size;
+    short m_ref;
+    __forceinline void addReference() { if (m_size != 0) ++m_ref; }
 };
-
-struct hkRagdollData {
-    int pad_00[2];
-    void** m_08; // 0x08
-    int pad_0c[5];
-    int* m_20;   // 0x20
+struct Skeleton { char pad0[0x10]; int m_count; };
+struct RagdollBody { char pad0[0x10]; void* m_userData; };
+struct RagdollInstance : hkRefObj {
+    RagdollBody** m_bodies;     // 0x08
+    char pad0c[0x14];
+    Skeleton* m_skel;           // 0x20
 };
-
+struct hkStreamReader;
+struct RootContainer;
 struct hkBinaryPackfileReader {
-    int* m_vtable;
-    char pad[0x50];
-    hkBinaryPackfileReader();
-    ~hkBinaryPackfileReader();
-    void loadEntireFile(void* stream);
+    hkBinaryPackfileReader();                              // 0xb48180
+    virtual ~hkBinaryPackfileReader();                     // 0xb48200
+    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+    virtual hkRefObj* getPackfileData();                   // +0x24
+    void loadEntireFile(hkStreamReader* s);                // 0xb48290
+    RootContainer* getContents(const char* type);          // 0xb49c80
+    int pad[0x1d];
+};
+struct hkStreamReader { int pad0[7]; };
+struct hkMemoryStreamReader : hkStreamReader {
+    hkMemoryStreamReader(const void* p, int len, int type);  // 0xa4efa0
+    ~hkMemoryStreamReader();                               // 0xa4f010
+};
+struct hkClass { int x; const char* getName() const; };           // 0xa4c2c0
+extern hkClass g_rootContainerClass;                       // 0x019868dc
+extern hkClass g_ragdollClass;                             // 0x01986264
+struct RootContainer { RagdollInstance* findObjectByType(const char* type, void* prev); };   // 0xb499f0
+void __cdecl Err_Set(ErrCtx* e, const wchar_t* msg);       // 0x48f100
+struct Arr { void* p; int n; };
+void __cdecl Stream_ReadArray(Stream* s, Arr* a);          // 0x4b8a10
+void __cdecl ReadBodyProps(Stream* s, void* p, ErrCtx* e); // 0x62e030
+
+struct RagDoll : GlueBase {
+    char pad00[0x14];
+    RootContainer* m_root;       // 0x14
+    hkRefObj* m_container;       // 0x18
+    RagdollInstance* m_ragdoll;  // 0x1c
+    char pad20[0x80];
+    int m_a0, m_a4, m_a8, m_ac, m_b0, m_b4, m_b8, m_bc, m_c0, m_c4, m_c8, m_cc;
+    char padd0[0x0c];
+    Arr m_dc, m_e4;
+    char padec[0x10];
+    Arr m_fc, m_104;
+    int m_10c, m_110;
+    void vf01(Stream* s, unsigned* ver, ErrCtx* e);
 };
 
-struct hkMemoryStreamReader {
-    char pad[0x1c];
-    hkMemoryStreamReader(int pos, int len, int flags);
-    ~hkMemoryStreamReader();
-};
-
-extern "C" uint g_1279fc0;
-extern "C" int __cdecl Table_FindIndexBinary(uint* ver, uint key);
-extern "C" void __cdecl Debug_SetByteFormatted(ErrCtx* err, const wchar_t* msg);
-extern "C" void __cdecl Vector_ResizeCount(Stream* s, void* arr);
-extern "C" void __cdecl ReadRagdollElem(Stream* s, int val, ErrCtx* err);
-extern "C" void* __cdecl hkGetRootContainer(hkBinaryPackfileReader* reader, int type);
-extern "C" hkRagdollData* __cdecl hkFindRagdoll(void* root, int type);
-extern "C" int __cdecl Accessor_ReadFirstDword(int arg);
-
-namespace Havok {
-
-struct RagDoll {
-    char pad_00[0x14];
-    void* m_14;
-    hkRefObj* m_18;
-    hkRagdollData* m_1c;
-    char pad_20[0x80];
-    int m_a0;
-    int m_a4;
-    int m_a8;
-    int m_ac;
-    int m_b0;
-    int m_b4;
-    int m_b8;
-    int m_bc;
-    int m_c0;
-    int m_c4;
-    int m_c8;
-    int m_cc;
-    char pad_d0[0x0c];
-    int m_dc;
-    int m_e0;
-    int m_e4;
-    char pad_e8[0x14];
-    int m_fc;
-    int m_100;
-    int m_104;
-    int m_108;
-    int m_10c;
-    int m_110;
-
-    void baseLoad(Stream* s, int idx);
-    void vf01(Stream* s, uint* ver, ErrCtx* err);
-};
-
-void RagDoll::vf01(Stream* s, uint* ver, ErrCtx* err) {
-    int idx = Table_FindIndexBinary(ver, g_1279fc0);
-    baseLoad(s, idx);
-    if (err->m_errCount > 0) {
-        return;
-    }
-
+// FUNCTION: 0x006207f0
+void RagDoll::vf01(Stream* s, unsigned* ver, ErrCtx* e) {
+    Load(s, VersionLookup(ver, g_versionTable), e);
+    if (e->m_errCount > 0) return;
     int len;
-    s->vtbl->read(s, &len, 4);
+    s->Read(&len, 4);
     hkBinaryPackfileReader reader;
-    hkMemoryStreamReader memStream(s->m_pos, len, 2);
-    s->m_pos += len;
-    if ((uint)s->m_maxPos < (uint)s->m_pos) {
-        s->m_maxPos = s->m_pos;
+    hkMemoryStreamReader mem(s->Pos(), len, 2);
+    s->Skip(len);
+    reader.loadEntireFile(&mem);
+    hkBinaryPackfileReader& r = reader;
+    m_container = r.getPackfileData();
+    m_container->addReference();
+    m_root = reader.getContents(g_rootContainerClass.getName());
+    if (!m_root) { Err_Set(e, L"No Havok Root Container in file"); return; }
+    m_ragdoll = m_root->findObjectByType(g_ragdollClass.getName(), 0);
+    if (!m_ragdoll) { Err_Set(e, L"No Ragdoll in havok file"); return; }
+    m_ragdoll->addReference();
+    Stream_ReadArray(s, &m_dc);
+    Stream_ReadArray(s, &m_e4);
+    s->Read(&m_110, 4);
+    if ((*ver & 0xfff00000u) >= 0x300000u) s->Read(&m_10c, 4);
+    for (int i = 0; i < m_ragdoll->m_skel->m_count; ++i)
+        { RagdollBody* q = m_ragdoll->m_bodies[i]; void* t = q->m_userData; ReadBodyProps(s, t, e); }
+    if ((*ver & 0xfff00000u) >= 0x100000u) {
+        Stream_ReadArray(s, &m_fc);
+        Stream_ReadArray(s, &m_104);
     }
-    reader.loadEntireFile(&memStream);
-
-    typedef hkRefObj* (__thiscall *GetContentsFn)(hkBinaryPackfileReader*);
-    hkRefObj* contents = ((GetContentsFn)reader.m_vtable[9])(&reader);
-    m_18 = contents;
-    if (contents->m_memSize != 0) {
-        contents->m_refCount++;
-    }
-
-    int t0 = Accessor_ReadFirstDword(0);
-    m_14 = hkGetRootContainer(&reader, t0);
-    if (!m_14) {
-        Debug_SetByteFormatted(err, L"No Havok Root Container in file");
-    } else {
-        int t1 = Accessor_ReadFirstDword(0);
-        m_1c = hkFindRagdoll(m_14, t1);
-        if (!m_1c) {
-            Debug_SetByteFormatted(err, L"No Ragdoll in havok file");
-        } else {
-            if (((hkRefObj*)m_1c)->m_memSize != 0) {
-                ((hkRefObj*)m_1c)->m_refCount++;
-            }
-            Vector_ResizeCount(s, &m_dc);
-            Vector_ResizeCount(s, &m_e4);
-            s->vtbl->read(s, &m_110, 4);
-            if ((*ver & 0xfff00000u) >= 0x300000u) {
-                s->vtbl->read(s, &m_10c, 4);
-            }
-            for (int i = 0; i < m_1c->m_20[4]; ++i) {
-                int val = *(int*)((char*)m_1c->m_08[i] + 0x10);
-                ReadRagdollElem(s, val, err);
-            }
-            if ((*ver & 0xfff00000u) >= 0x100000u) {
-                Vector_ResizeCount(s, &m_fc);
-                Vector_ResizeCount(s, &m_104);
-            }
-            if ((*ver & 0xfff00000u) >= 0x200000u) {
-                s->vtbl->read(s, &m_a8, 4);
-                s->vtbl->read(s, &m_b4, 4);
-            }
-            if ((*ver & 0xfff00000u) >= 0x400000u) {
-                s->vtbl->read(s, &m_ac, 4);
-                s->vtbl->read(s, &m_b0, 4);
-            }
-            if ((*ver & 0xfff00000u) >= 0x500000u) {
-                s->vtbl->read(s, &m_a0, 4);
-                s->vtbl->read(s, &m_a4, 4);
-            }
-            if ((*ver & 0xfff00000u) >= 0x600000u) {
-                s->vtbl->read(s, &m_b8, 4);
-                s->vtbl->read(s, &m_bc, 4);
-                s->vtbl->read(s, &m_c0, 4);
-                s->vtbl->read(s, &m_c4, 4);
-                s->vtbl->read(s, &m_c8, 4);
-                s->vtbl->read(s, &m_cc, 4);
-            }
-        }
+    if ((*ver & 0xfff00000u) >= 0x200000u) { s->Read(&m_a8, 4); s->Read(&m_b4, 4); }
+    if ((*ver & 0xfff00000u) >= 0x400000u) { s->Read(&m_ac, 4); s->Read(&m_b0, 4); }
+    if ((*ver & 0xfff00000u) >= 0x500000u) { s->Read(&m_a0, 4); s->Read(&m_a4, 4); }
+    if ((*ver & 0xfff00000u) >= 0x600000u) {
+        s->Read(&m_b8, 4); s->Read(&m_bc, 4); s->Read(&m_c0, 4);
+        s->Read(&m_c4, 4); s->Read(&m_c8, 4); s->Read(&m_cc, 4);
     }
 }
-
-} // namespace Havok
