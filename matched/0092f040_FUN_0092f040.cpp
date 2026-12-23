@@ -1,4 +1,4 @@
-// STATUS: 95.7% wip: ebx/edi swapped from the money text to the title text, add order of origin.x at three sites
+// STATUS: 99.3% add order of origin.x at three sites (list start, both detail blocks) and the load order of one balance decode differ
 // DOES: [HUD] Draws the buy menu for items and item groups: title and money texts, rows with prices and owned state, and the details of the selected entry.
 // NOTE: the unused `{ float z = scale.y; }` makes no code; it only sets the operand order of the later scale products.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
@@ -9,12 +9,14 @@ void __stdcall Ordinal_5020(int, int, int*);                        // 00bbb572
 extern const float g_negOne;                                       // 00f0df24
 extern void* g_heap;                                               // 011e86d8
 
+struct Label;
 struct WS {
     const wchar_t* data;
     void Assign(const wchar_t*);                                   // 00467320
     void Set(const wchar_t*);                                      // 00467860
     WS() : data(0) {}
     __forceinline WS(const wchar_t* s) { Assign(s); }
+    WS(Label& l);
     WS(const WS& s) : data(s.data) { Retain(); }
     long* Count() const { return (long*)data - 1; }
     __forceinline void Retain() { if (data) InterlockedIncrement(Count()); }
@@ -84,40 +86,26 @@ struct Vec2 {
 };
 struct Pair {
     float x, y;
-    __forceinline void ScaleT(float sx, float sy) { float a = x * sx, c = y * sy; x = a; y = c; }
-    __forceinline void ScaleU(const Vec2& s) { float a = x * s.x; float c = y * s.y; x = a; y = c; }
-    void MulP(const Pair& s) { x *= s.x; y *= s.y; }
-    void MulV(const Vec2& s) { x = x * s.x; y = y * s.y; }
-    __forceinline void MulVf(const Vec2& s) { float a = s.x * x; float b = s.y * y; x = a; y = b; }
-    __forceinline void MulS(Vec2 s) { x *= s.x; y *= s.y; }
-    __forceinline void MulSx(float sx, float sy) { sx *= x; sy *= y; x = sx; y = sy; }
     void X1(float s) { x *= s; }
-    void Y1(float s) { y *= s; }
-    void Scale(float sx, float sy) { x *= sx; y *= sy; }
     float X() const { return x; }
     float Y() const { return y; }
 };
-inline Vec2 operator*(Vec2 a, const Vec2& b) { Vec2 r; r.x = a.x * b.x; r.y = a.y * b.y; return r; }
-inline Vec2 operator+(const Vec2& a, const Vec2& b) { Vec2 r; r.x = a.x + b.x; r.y = a.y + b.y; return r; }
-inline Pair MulA(Pair a, const Vec2& b) { a.x *= b.x; a.y *= b.y; return a; }
-inline Pair MulB(Pair a, const Vec2& b) { Pair r; r.x = a.x * b.x; r.y = a.y * b.y; return r; }
-inline Pair MulC(Pair a, const Vec2& b) { Pair r = { a.x * b.x, a.y * b.y }; return r; }
-inline Vec2 MulD(Vec2 a, const Vec2& b) { return Vec2(a.x * b.x, a.y * b.y); }
-inline Vec2 MulE(Pair a, const Vec2& b) { return Vec2(a.x * b.x, a.y * b.y); }
-inline Vec2 AddC(const Vec2& a, const Vec2& b) { return Vec2(a.x + b.x, a.y + b.y); }
-struct Q { float x, y; Q() {} Q(float a, float b) : x(a), y(b) {} Q& operator*=(const Q& s) { x *= s.x; y *= s.y; return *this; } Q& operator+=(const Q& s) { x += s.x; y += s.y; return *this; }
-  Q operator*(const Q& s) const { return Q(x * s.x, y * s.y); } Q operator+(const Q& s) const { return Q(x + s.x, y + s.y); } Q& Mul(const Q& a, const Q& b) { x = a.x * b.x; y = a.y * b.y; return *this; } void Add(const Q& a, const Q& b) { x = a.x + b.x; y = a.y + b.y; } };
-inline Q mr(const Q& a, const Q& b) { Q r; r.x = a.x * b.x; r.y = a.y * b.y; return r; }
-inline Q ar(const Q& a, const Q& b) { Q r; r.x = a.x + b.x; r.y = a.y + b.y; return r; }
-inline Q mc(const Q& a, const Q& b) { Q r(a); r *= b; return r; }
-inline Q ac(const Q& a, const Q& b) { Q r(a); r += b; return r; }
-inline Q mv(Q a, Q b) { a.x *= b.x; a.y *= b.y; return a; }
-inline Q av(Q a, Q b) { a.x += b.x; a.y += b.y; return a; }
-inline Q mr2(const Q& a, const Q& b) { Q r; r.y = a.y * b.y; r.x = a.x * b.x; return r; }
-inline Q mk(const Q& a, const Q& b) { return Q(a.x * b.x, a.y * b.y); }
-inline Q mf(const Q& a, float x, float y) { Q r; r.x = a.x * x; r.y = a.y * y; return r; }
-inline Q mg(const Q& a, const Q& b) { float x = a.x * b.x, y = a.y * b.y; return Q(x, y); }
-inline Q mh(const Q& a, const Q& b) { float x = a.x * b.x; float y = a.y * b.y; Q r; r.x = x; r.y = y; return r; }
+struct Scaled {
+    float x, y;
+    Scaled() {}
+    Scaled(float a, float b) : x(a), y(b) {}
+};
+inline Scaled ScaleBy(const Scaled& a, const Scaled& b) { Scaled r; r.x = a.x * b.x; r.y = a.y * b.y; return r; }
+inline Scaled Product(const Scaled& a, const Scaled& b) { return Scaled(a.x * b.x, a.y * b.y); }
+inline Scaled ScaleXY(const Scaled& a, float x, float y) { Scaled r; r.x = a.x * x; r.y = a.y * y; return r; }
+inline Scaled Multiply(const Scaled& a, const Scaled& b) {
+    float x = a.x * b.x;
+    float y = a.y * b.y;
+    Scaled r;
+    r.x = x;
+    r.y = y;
+    return r;
+}
 struct Rect {
     float x, y, right, bottom;
     Rect() { x = y = right = bottom = 0; }
@@ -128,6 +116,7 @@ struct Label {
     unsigned value;
     const wchar_t* Text();                                        // 004ea990
 };
+inline WS::WS(Label& l) { Assign(l.Text()); }
 struct Sprite;
 struct Game {
     char pad[0xec];
@@ -185,14 +174,14 @@ struct Player {
     bool protectedValue;
     int unused, a, b;
     unsigned mask;
+    static __forceinline unsigned Decode(unsigned m, const unsigned& v) { return (~m & v) | (~v & m); }
     __forceinline int Balance() const {
         if (protectedValue) {
             int out;
             Ordinal_5020(a, b, &out);
             return out;
         }
-        unsigned m = mask, v = value;
-        return (~m & v) | (~v & m);
+        return Decode(mask, value);
     }
     bool Owns(int);                                              // 0077d040
 };
@@ -292,13 +281,18 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
     cursor = background.Begin();
     {
         Sprites::Iterator& c = cursor;
-        c.Draw(origin, scale, game, horizontal, vertical);
+        while (c.node != c.end) { (*c.node)->Draw(origin, scale, game, horizontal, vertical, -1.0f); ++c.node; }
     }
     {
         WS text;
         Vec2 pos;
         Pair ofs;
-        { ofs = (const Pair&)balance.offset; Q u = mk((Q&)ofs, (const Q&)scale); pos.x = origin.x + u.x; pos.y = origin.GY() + u.y; }
+        {
+            ofs = (const Pair&)balance.offset;
+            Scaled u = Product((Scaled&)ofs, (const Scaled&)scale);
+            pos.x = origin.x + u.x;
+            pos.y = origin.GY() + u.y;
+        }
         Arguments args;
         args.Append(Value());
         args[0].Set(float(player->Balance()));
@@ -311,62 +305,104 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
             Arguments args;
             args.Append(Value());
             args[0].Set(items[selected].name);
-            { ofs = (const Pair&)selection.offset; Q u = mk((Q&)ofs, (const Q&)scale); pos.x = origin.x + u.x; pos.y = origin.GY() + u.y; }
+            {
+                ofs = (const Pair&)selection.offset;
+                Scaled u = Product((Scaled&)ofs, (const Scaled&)scale);
+                pos.x = origin.x + u.x;
+                pos.y = origin.GY() + u.y;
+            }
             WS value = Text_ExpandTimeTokens(game->selection.Text(), &args, 0);
             const Color& c = game->GetColor(selection.color);
             game->DrawText(selection.font, pos, value, c, 2, 1);
         }
-        { ofs = (const Pair&)item.offset; Q u = mk((Q&)ofs, (const Q&)scale); pos.x = origin.x + u.x; pos.y = origin.GY() + u.y; }
         {
-            WS label = game->item.Text();
+            ofs = (const Pair&)item.offset;
+            Scaled u = Product((Scaled&)ofs, (const Scaled&)scale);
+            pos.x = origin.x + u.x;
+            pos.y = origin.GY() + u.y;
+        }
+        {
+            WS label(game->item);
             const Color& c = game->GetColor(item.color);
             game->DrawText(item.font, pos, label, c, 0, 1);
         }
-        { ofs = (const Pair&)title.offset; Q u = mk((Q&)ofs, (const Q&)scale); pos.x = origin.x + u.x; pos.y = origin.GY() + u.y; }
         {
-            WS label = game->title.Text();
+            ofs = (const Pair&)title.offset;
+            Scaled u = Product((Scaled&)ofs, (const Scaled&)scale);
+            pos.x = origin.x + u.x;
+            pos.y = origin.GY() + u.y;
+        }
+        {
+            WS label(game->title);
             const Color& c = game->GetColor(title.color);
             game->DrawText(title.font, pos, label, c, 0, 1);
         }
-        { ofs = (const Pair&)previous.offset; Q u = mk((Q&)ofs, (const Q&)scale); pos.x = origin.x + u.x; pos.y = origin.GY() + u.y; }
+        {
+            ofs = (const Pair&)previous.offset;
+            Scaled u = Product((Scaled&)ofs, (const Scaled&)scale);
+            pos.x = origin.x + u.x;
+            pos.y = origin.GY() + u.y;
+        }
         if (prevActive) {
-            WS label = game->previous.Text();
+            WS label(game->previous);
             const Color& c = game->GetColor(highlight);
             game->DrawText(previous.font, pos, label, c, 0, 1);
         } else {
-            WS label = game->previous.Text();
+            WS label(game->previous);
             const Color& c = game->GetColor(previous.color);
             game->DrawText(previous.font, pos, label, c, 0, 1);
         }
-        { ofs = (const Pair&)next.offset; Q u = mk((Q&)ofs, (const Q&)scale); pos.x = origin.x + u.x; pos.y = origin.GY() + u.y; }
+        {
+            ofs = (const Pair&)next.offset;
+            Scaled u = Product((Scaled&)ofs, (const Scaled&)scale);
+            pos.x = origin.x + u.x;
+            pos.y = origin.GY() + u.y;
+        }
         if (nextActive) {
-            WS label = game->next.Text();
+            WS label(game->next);
             const Color& c = game->GetColor(highlight);
             game->DrawText(next.font, pos, label, c, 1, 1);
         } else {
-            WS label = game->next.Text();
+            WS label(game->next);
             const Color& c = game->GetColor(next.color);
             game->DrawText(next.font, pos, label, c, 1, 1);
         }
     }
 
     Vec2 row;
-    { ofs = (const Pair&)listStart; Q u; u.x = ofs.x * scale.x; u.y = ofs.y * scale.y; row.x = origin.x + u.x; row.y = origin.y + u.y; }
+    {
+        ofs = (const Pair&)listStart;
+        Scaled u;
+        u.x = ofs.x * scale.x;
+        u.y = ofs.y * scale.y;
+        row.x = origin.x + u.x;
+        row.y = origin.y + u.y;
+    }
     bounds.Resize(8);
     for (int i = -1; i < 8; ++i) {
         if (i == -1) {
             Pair ofs;
             Vec2 left;
-            { ofs = (const Pair&)headerName; Q u = mf((Q&)ofs, scale.x, scale.y); left.x = row.x + u.x; left.y = row.GY() + u.y; }
-            Vec2 right;
-            { ofs = (const Pair&)headerPrice; Q u = mf((Q&)ofs, scale.x, scale.y); right.x = row.x + u.x; right.y = row.GY() + u.y; }
             {
-                WS label = labels->name.Text();
+                ofs = (const Pair&)headerName;
+                Scaled u = ScaleXY((Scaled&)ofs, scale.x, scale.y);
+                left.x = row.x + u.x;
+                left.y = row.GY() + u.y;
+            }
+            Vec2 right;
+            {
+                ofs = (const Pair&)headerPrice;
+                Scaled u = ScaleXY((Scaled&)ofs, scale.x, scale.y);
+                right.x = row.x + u.x;
+                right.y = row.GY() + u.y;
+            }
+            {
+                WS label(labels->name);
                 const Color& c = game->GetColor(headerColor);
                 game->DrawText(headerFont, left, label, c, 0, 1);
             }
             {
-                WS label = labels->price.Text();
+                WS label(labels->price);
                 const Color& c = game->GetColor(headerColor);
                 game->DrawText(headerFont, right, label, c, 1, 1);
             }
@@ -422,9 +458,19 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
                 WS cost, name;
                 Pair ofs;
                 Vec2 left;
-                { ofs = (const Pair&)nameOffset; Q u = mf((Q&)ofs, scale.x, scale.y); left.x = row.GX() + u.x; left.y = row.GY() + u.y; }
+                {
+                    ofs = (const Pair&)nameOffset;
+                    Scaled u = ScaleXY((Scaled&)ofs, scale.x, scale.y);
+                    left.x = row.GX() + u.x;
+                    left.y = row.GY() + u.y;
+                }
                 Vec2 right;
-                { ofs = (const Pair&)priceOffset; Q u = mf((Q&)ofs, scale.x, scale.y); right.x = row.GX() + u.x; right.y = row.GY() + u.y; }
+                {
+                    ofs = (const Pair&)priceOffset;
+                    Scaled u = ScaleXY((Scaled&)ofs, scale.x, scale.y);
+                    right.x = row.GX() + u.x;
+                    right.y = row.GY() + u.y;
+                }
                 name = items[i].name;
                 if (items[i].grouped) {
                     if (items[i].locked)
@@ -455,7 +501,13 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
                 bounds[i] = Rect(x, y, x + hitExtent.x * scale.x, y + hitExtent.y * scale.y);
             }
         }
-        { ofs = (const Pair&)step; ofs.X1(scale.x); ofs.y *= scale.y; row.x = row.x + ofs.x; row.y = row.GY() + ofs.y; }
+        {
+            ofs = (const Pair&)step;
+            ofs.X1(scale.x);
+            ofs.y *= scale.y;
+            row.x = row.x + ofs.x;
+            row.y = row.GY() + ofs.y;
+        }
     }
 
     const Item& entryItem = items[selected];
@@ -471,29 +523,49 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
     if (stored == expected && ((Slot&)slot).object) {
         Pair ofs;
         Vec2 detail;
-        { ofs = (const Pair&)detailOffset; Q u = mh((Q&)ofs, (const Q&)scale); detail.Set(origin, (const Pair&)u); }
+        {
+            ofs = (const Pair&)detailOffset;
+            Scaled u = Multiply((Scaled&)ofs, (const Scaled&)scale);
+            detail.Set(origin, (const Pair&)u);
+        }
         cursor = details.Begin();
         cursor.Draw(detail, scale, game, 1, 1);
         Vec2 icon;
-        { ofs = (const Pair&)iconOffset; Q u = mh((Q&)ofs, (const Q&)scale); icon.Set(detail, (const Pair&)u); }
+        {
+            ofs = (const Pair&)iconOffset;
+            Scaled u = Multiply((Scaled&)ofs, (const Scaled&)scale);
+            icon.Set(detail, (const Pair&)u);
+        }
         Sprite* sprite = game->ItemIcon(items[selected].id);
         if (sprite) sprite->Draw(icon, scale, game, 0, 0, g_negOne);
         Vec2 first;
-        { ofs = (const Pair&)descriptionOffset; Q u = mh((Q&)ofs, (const Q&)scale); first.Set(detail, (const Pair&)u); }
+        {
+            ofs = (const Pair&)descriptionOffset;
+            Scaled u = Multiply((Scaled&)ofs, (const Scaled&)scale);
+            first.Set(detail, (const Pair&)u);
+        }
         Vec2 second;
-        { ofs = (const Pair&)usesOffset; Q u = mh((Q&)ofs, (const Q&)scale); second.Set(detail, (const Pair&)u); }
+        {
+            ofs = (const Pair&)usesOffset;
+            Scaled u = Multiply((Scaled&)ofs, (const Scaled&)scale);
+            second.Set(detail, (const Pair&)u);
+        }
         {
             WS label = items[selected].description.data;
             const Color& c = game->GetColor(detailColor);
             game->DrawText(detailFont, first, label, c, 0, 1);
         }
         {
-            WS label = labels->uses.Text();
+            WS label(labels->uses);
             const Color& c = game->GetColor(detailColor);
             game->DrawText(detailFont, second, label, c, 0, 1);
         }
         Vec2 pos;
-        { ofs = (const Pair&)pipOffset; Q u = mh((Q&)ofs, (const Q&)scale); pos.Set(detail, (const Pair&)u); }
+        {
+            ofs = (const Pair&)pipOffset;
+            Scaled u = Multiply((Scaled&)ofs, (const Scaled&)scale);
+            pos.Set(detail, (const Pair&)u);
+        }
         int total = items[selected].count;
         if (total != 0) {
             for (int k = 0; k < total; ++k) {
@@ -504,31 +576,55 @@ void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
             }
         } else {
             {
-                WS label = game->empty.Text();
+                WS label(game->empty);
                 const Color& c = game->GetColor(detailColor);
                 game->DrawText(detailFont, pos, label, c, 0, 1);
             }
         }
     } else if (items[selected].grouped) {
         Vec2 detail;
-        { ofs = (const Pair&)detailOffset; Q u; u = mr((Q&)ofs, (const Q&)scale); detail.x = origin.x + u.x; detail.y = origin.y + u.y; }
+        {
+            ofs = (const Pair&)detailOffset;
+            Scaled u;
+            u = ScaleBy((Scaled&)ofs, (const Scaled&)scale);
+            detail.x = origin.x + u.x;
+            detail.y = origin.y + u.y;
+        }
         cursor = details.Begin();
         cursor.Draw(detail, scale, game, 1, 1);
         Vec2 icon;
-        { ofs = (const Pair&)iconOffset; Q u; u = mr((Q&)ofs, (const Q&)scale); icon.x = detail.x + u.x; icon.y = detail.y + u.y; }
+        {
+            ofs = (const Pair&)iconOffset;
+            Scaled u;
+            u = ScaleBy((Scaled&)ofs, (const Scaled&)scale);
+            icon.x = detail.x + u.x;
+            icon.y = detail.y + u.y;
+        }
         Sprite* sprite = game->GroupIcon(items[selected].group);
         if (sprite) sprite->Draw(icon, scale, game, 0, 0, g_negOne);
         Vec2 first;
-        { ofs = (const Pair&)descriptionOffset; Q u; u = mr((Q&)ofs, (const Q&)scale); first.x = detail.x + u.x; first.y = detail.y + u.y; }
+        {
+            ofs = (const Pair&)descriptionOffset;
+            Scaled u;
+            u = ScaleBy((Scaled&)ofs, (const Scaled&)scale);
+            first.x = detail.x + u.x;
+            first.y = detail.y + u.y;
+        }
         Vec2 second;
-        { ofs = (const Pair&)carriedOffset; Q u; u = mr((Q&)ofs, (const Q&)scale); second.x = detail.x + u.x; second.y = detail.y + u.y; }
+        {
+            ofs = (const Pair&)carriedOffset;
+            Scaled u;
+            u = ScaleBy((Scaled&)ofs, (const Scaled&)scale);
+            second.x = detail.x + u.x;
+            second.y = detail.y + u.y;
+        }
         {
             WS label = items[selected].description.data;
             const Color& c = game->GetColor(detailColor);
             game->DrawText(detailFont, first, label, c, 0, 1);
         }
         {
-            WS label = labels->carried.Text();
+            WS label(labels->carried);
             const Color& c = game->GetColor(detailColor);
             game->DrawText(detailFont, second, label, c, 0, 1);
         }

@@ -3801,3 +3801,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `[edi+eax]` where ours has `[eax+edi]` around paired calls -> the original loops over the two blocks, `for (k < 2)`. Zero stores in x, y, z, w order -> `setZero4()` written as `setAll(0)` (00c21f20, RTM).
 - Two stores of immediate 0 where ours has `xor edx,edx` and register stores -> set the flag before the inlined `init()` (00a82bd0). Frame too large by a round amount that is never touched -> a function-scope local; a block-scope one shares slots (filler, 00a82bd0).
 - refcheck.py baseline is 907: 00bd8470 adds two more rows of the known hkQuaternion::setMul clash (0061bff0 against 00ac4600).
+
+## LESSONS: BUY MENU (Dec 23; 0092aa20 75.8 -> 100%, 9,468 bytes; 0092f040 95.7 -> 99.3%)
+- ebx and edi swapped between the constant -1 and the InterlockedDecrement import around text labels -> build the string from the label object, `WS label(game->title);` with `inline WS::WS(Label& l) { Assign(l.Text()); }`. A named text pointer in that constructor brings the swap back.
+- Encrypted balance decode with ebx/edx swapped -> `Mask()` and `Coded()` getters in `(~Coded() & Mask()) | (~Mask() & Coded())`, `scale.x` and `scale.y` assigned separately. `mov edx,[vertical]` before the `fld` in a sprite loop -> literal `-1.0f` instead of an extern constant.
+- Operand order of the decode or of float products flips -> total number of locals in the function, repeating at about 32; where they stand makes no difference (0092f040). Several stack slots for the same offset copy -> separate `ofs` variables in inner scopes; one slot -> one variable for the function.
+- OPEN, matched/scratch/hard_buymenu/notes.md: 0092f040 add order of origin.x at three sites, one balance decode; 009316c0 99.9%, ebx/edi swap in the column headers (`WS label(false); label.Assign(game->columnA.Text());` gives the right registers, but the exception state store comes too early).

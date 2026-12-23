@@ -1,4 +1,4 @@
-// STATUS: 75.8% wip: same length and stack slots; ebx/edi swapped from the title text to the row loop, ebx/edx in two balance decodes
+// STATUS: MATCH
 // DOES: [HUD] Draws the buy menu: title and money texts, item rows with prices and owned state, and the rating icons of the selected item.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -6,12 +6,14 @@ void __stdcall Mem_FreeOrRelease(void*, void*) throw();             // 00466680
 void __stdcall Ordinal_5020(int, int, int*);                        // 00bbb572
 extern void* g_heap;                                               // 011e86d8
 
+struct Label;
 struct WS {
     const wchar_t* data;
     void Assign(const wchar_t*);                                   // 00467320
     void Set(const wchar_t*);                                      // 00467860
     WS() : data(0) {}
     __forceinline WS(const wchar_t* s) { Assign(s); }
+    WS(Label& l);
     WS(const WS& s) : data(s.data) { Retain(); }
     long* Count() const { return (long*)data - 1; }
     __forceinline void Retain() { if (data) InterlockedIncrement(Count()); }
@@ -95,6 +97,7 @@ struct Label {
     unsigned value;
     const wchar_t* Text();                                        // 004ea990
 };
+inline WS::WS(Label& l) { Assign(l.Text()); }
 struct Sprite;
 struct SpriteMap { Sprite* Lookup(int); };                      // 00919c10
 struct Game {
@@ -166,14 +169,15 @@ struct Player {
     int unused, a, b;
     unsigned mask;
     static __forceinline unsigned Decode(unsigned m, const unsigned& v) { return (~m & v) | (~v & m); }
+    __forceinline unsigned Mask() const { return mask; }
+    __forceinline unsigned Coded() const { return value; }
     __forceinline int Balance() const {
         if (protectedValue) {
             int out;
             Ordinal_5020(a, b, &out);
             return out;
         }
-        unsigned m = mask, v = value;
-        return (~m & v) | (~v & m);
+        return (~Coded() & Mask()) | (~Mask() & Coded());
     }
     int Count(const Item&);                                      // 0077e050
 };
@@ -251,7 +255,8 @@ void HUDBuy::Class_UpdateMotionStep(Vec2 at, Labels* labels, Player* player,
     if (selected < 0) selected = count - 1;
     if (selected >= count) selected = 0;
     Vec2 scale;
-    scale = factor;
+    scale.x = factor.x;
+    scale.y = factor.y;
     Vec2 origin;
     game->Layout(offset, horizontal, vertical, origin, scale);
     origin.x += at.GX();
@@ -260,7 +265,7 @@ void HUDBuy::Class_UpdateMotionStep(Vec2 at, Labels* labels, Player* player,
     cursor = background.Begin();
     {
         Sprites::Iterator& c = cursor;
-        c.Draw(origin, scale, game, horizontal, vertical);
+        while (c.node != c.end) { (*c.node)->Draw(origin, scale, game, horizontal, vertical, -1.0f); ++c.node; }
     }
     {
         Vec2 pos;
@@ -295,7 +300,7 @@ void HUDBuy::Class_UpdateMotionStep(Vec2 at, Labels* labels, Player* player,
         pos.x = origin.x + ofs.X();
         pos.y = origin.y + ofs.Y();
         {
-            WS label = game->item.Text();
+            WS label(game->item);
             const Color& c = game->GetColor(item.color);
             game->DrawText(item.font, pos, label, c, 0, 1);
         }
@@ -304,7 +309,7 @@ void HUDBuy::Class_UpdateMotionStep(Vec2 at, Labels* labels, Player* player,
         pos.x = origin.x + ofs.X();
         pos.y = origin.y + ofs.Y();
         {
-            WS label = game->title.Text();
+            WS label(game->title);
             const Color& c = game->GetColor(title.color);
             game->DrawText(title.font, pos, label, c, 0, 1);
         }
@@ -313,11 +318,11 @@ void HUDBuy::Class_UpdateMotionStep(Vec2 at, Labels* labels, Player* player,
         pos.x = origin.x + ofs.X();
         pos.y = origin.y + ofs.Y();
         if (prevActive) {
-            WS label = game->previous.Text();
+            WS label(game->previous);
             const Color& c = game->GetColor(highlight);
             game->DrawText(previous.font, pos, label, c, 0, 1);
         } else {
-            WS label = game->previous.Text();
+            WS label(game->previous);
             const Color& c = game->GetColor(previous.color);
             game->DrawText(previous.font, pos, label, c, 0, 1);
         }
@@ -326,11 +331,11 @@ void HUDBuy::Class_UpdateMotionStep(Vec2 at, Labels* labels, Player* player,
         pos.x = origin.x + ofs.X();
         pos.y = origin.y + ofs.Y();
         if (nextActive) {
-            WS label = game->next.Text();
+            WS label(game->next);
             const Color& c = game->GetColor(highlight);
             game->DrawText(next.font, pos, label, c, 1, 1);
         } else {
-            WS label = game->next.Text();
+            WS label(game->next);
             const Color& c = game->GetColor(next.color);
             game->DrawText(next.font, pos, label, c, 1, 1);
         }
@@ -354,12 +359,12 @@ void HUDBuy::Class_UpdateMotionStep(Vec2 at, Labels* labels, Player* player,
             right.x = row.GX() + ofs.X();
             right.y = row.GY() + ofs.Y();
             {
-                WS label = labels->name.Text();
+                WS label(labels->name);
                 const Color& c = game->GetColor(headerColor);
                 game->DrawText(headerFont, left, label, c, 0, 1);
             }
             {
-                WS label = labels->price.Text();
+                WS label(labels->price);
                 const Color& c = game->GetColor(headerColor);
                 game->DrawText(headerFont, right, label, c, 1, 1);
             }
@@ -514,27 +519,27 @@ void HUDBuy::Class_UpdateMotionStep(Vec2 at, Labels* labels, Player* player,
     fifth.x = detail.x + ofs.X();
     fifth.y = detail.y + ofs.Y();
     {
-        WS label = labels->first.Text();
+        WS label(labels->first);
         const Color& c = game->GetColor(detailColor);
         game->DrawText(detailFont, first, label, c, 0, 1);
     }
     {
-        WS label = labels->second.Text();
+        WS label(labels->second);
         const Color& c = game->GetColor(detailColor);
         game->DrawText(detailFont, second, label, c, 0, 1);
     }
     {
-        WS label = labels->third.Text();
+        WS label(labels->third);
         const Color& c = game->GetColor(detailColor);
         game->DrawText(detailFont, third, label, c, 0, 1);
     }
     {
-        WS label = labels->fourth.Text();
+        WS label(labels->fourth);
         const Color& c = game->GetColor(detailColor);
         game->DrawText(detailFont, fourth, label, c, 0, 1);
     }
     if (items[selected].capacity > 0) {
-        WS label = labels->fifth.Text();
+        WS label(labels->fifth);
         const Color& c = game->GetColor(detailColor);
         game->DrawText(detailFont, fifth, label, c, 0, 1);
     }
