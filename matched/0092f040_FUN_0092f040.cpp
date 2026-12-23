@@ -1,392 +1,547 @@
-// STATUS: 17.7% (insn 71.3%) frame now 0x220 = original (one header pos reused via placement new); stack slot ORDER still differs from the original, ebx/edi zero-reg swap, SSE2 operand roles in pos math
+// STATUS: 95.7% wip: ebx/edi swapped from the money text to the title text, add order of origin.x at three sites
+// DOES: [HUD] Draws the buy menu for items and item groups: title and money texts, rows with prices and owned state, and the details of the selected entry.
+// NOTE: the unused `{ float z = scale.y; }` makes no code; it only sets the operand order of the later scale products.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// HUDBuy item menu: header texts, up to eight item rows, then details of the selected item.
-#define _SECURE_SCL 0
-#include <vector>
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-void __stdcall Mem_FreeOrRelease(void*, void*) throw();
-extern void* g_heap;                                  // 11e86d8
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
+void __stdcall Mem_FreeOrRelease(void*, void*) throw();             // 00466680
+void __stdcall Ordinal_5020(int, int, int*);                        // 00bbb572
+extern const float g_negOne;                                       // 00f0df24
+extern void* g_heap;                                               // 011e86d8
 
 struct WS {
-    wchar_t* s;
-    WS() : s(0) {}
-    void Assign(const wchar_t*);                      // 467320
-    void Set(const wchar_t*);                         // 467860
-    WS(const wchar_t* text) { Assign(text); }
-    WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
-    long* Rc() const { return (long*)s - 1; }
-    static void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
-    void Release() { if (s && InterlockedDecrement(Rc()) == 0) Free(Rc()); }
-    ~WS() { Release(); }
-    WS& operator=(const WS& o) {
+    const wchar_t* data;
+    void Assign(const wchar_t*);                                   // 00467320
+    void Set(const wchar_t*);                                      // 00467860
+    WS() : data(0) {}
+    __forceinline WS(const wchar_t* s) { Assign(s); }
+    WS(const WS& s) : data(s.data) { Retain(); }
+    long* Count() const { return (long*)data - 1; }
+    __forceinline void Retain() { if (data) InterlockedIncrement(Count()); }
+    static __forceinline void Free(long* p) { Mem_FreeOrRelease(p, g_heap); }
+    __forceinline void Release() {
+        if (data && InterlockedDecrement(Count()) == 0)
+            Free(Count());
+    }
+    __forceinline WS& operator=(const WS& s) {
         Release();
-        s = o.s;
-        if (s) InterlockedIncrement(Rc());
+        const wchar_t* p = s.data; data = p;
+        if (p) { long* c = (long*)p - 1; InterlockedIncrement(c); }
         return *this;
     }
+    __forceinline ~WS() { Release(); }
 };
+void __cdecl FormatWideStringAlloc(WS*, const wchar_t*, ...);      // 00412400
+struct Value {
+    char pad[0x2c];
+    Value();                                                       // 00586510
+    ~Value();                                                      // 005865e0
+    void Set(float);                                               // 00585950
+    void Set(const WS&);                                           // 00585fa0
+};
+template<class T> struct Vector {
+    int allocator;
+    T *first, *last, *end;
+    unsigned Size() const { return !first ? 0 : unsigned(last - first); }
+    T& operator[](int n) { T& r = first[n]; return r; }
+    struct It { T* p; It() {} It(T* q) : p(q) {} It operator+(int n) const { It t = *this; t.p += n; return t; } };
+    void Append(const T&);                                         // 005a7fd0
+    void Insert(It, unsigned, const T&);                           // 00924c50
+    struct Cursor { T* p; Cursor() {} };
+    Cursor Erase(It, It);                                          // 009245f0
+    It Begin() { return It(first); }
+    It End() { return It(last); }
+    __forceinline void Resize(unsigned count, T value) {
+        if (Size() < count)
+            Insert(End(), count - Size(), value);
+        else if (count < Size())
+            Erase(Begin() + count, End());
+    }
+    __forceinline void Resize(unsigned count) { Resize(count, T()); }
+};
+struct Arguments : Vector<Value> {
+    Arguments() { first = 0; last = 0; end = 0; }
+    __forceinline ~Arguments() {
+        if (first) {
+            Value* limit = last;
+            for (Value* v = first; v != limit; ++v) v->~Value();
+            Mem_FreeOrRelease(first, g_heap);
+        }
+        first = 0; last = 0; end = 0;
+    }
+};
+WS Text_ExpandTimeTokens(const WS&, Arguments*, void*);            // 00588f90
 
 struct Vec2 {
     float x, y;
     Vec2() {}
     Vec2(float a, float b) : x(a), y(b) {}
+    float GX() const { return x; }
+    float GY() const { return y; }
+    template<class P> void Set(const Vec2& a, const P& c) { x = a.x + c.X(); y = a.y + c.Y(); }
     Vec2& operator+=(const Vec2& v) { x += v.x; y += v.y; return *this; }
+    Vec2& operator=(const Vec2& v) { x = v.x; y = v.y; return *this; }
+};
+struct Pair {
+    float x, y;
+    __forceinline void ScaleT(float sx, float sy) { float a = x * sx, c = y * sy; x = a; y = c; }
+    __forceinline void ScaleU(const Vec2& s) { float a = x * s.x; float c = y * s.y; x = a; y = c; }
+    void MulP(const Pair& s) { x *= s.x; y *= s.y; }
+    void MulV(const Vec2& s) { x = x * s.x; y = y * s.y; }
+    __forceinline void MulVf(const Vec2& s) { float a = s.x * x; float b = s.y * y; x = a; y = b; }
+    __forceinline void MulS(Vec2 s) { x *= s.x; y *= s.y; }
+    __forceinline void MulSx(float sx, float sy) { sx *= x; sy *= y; x = sx; y = sy; }
+    void X1(float s) { x *= s; }
+    void Y1(float s) { y *= s; }
+    void Scale(float sx, float sy) { x *= sx; y *= sy; }
+    float X() const { return x; }
+    float Y() const { return y; }
 };
 inline Vec2 operator*(Vec2 a, const Vec2& b) { Vec2 r; r.x = a.x * b.x; r.y = a.y * b.y; return r; }
 inline Vec2 operator+(const Vec2& a, const Vec2& b) { Vec2 r; r.x = a.x + b.x; r.y = a.y + b.y; return r; }
+inline Pair MulA(Pair a, const Vec2& b) { a.x *= b.x; a.y *= b.y; return a; }
+inline Pair MulB(Pair a, const Vec2& b) { Pair r; r.x = a.x * b.x; r.y = a.y * b.y; return r; }
+inline Pair MulC(Pair a, const Vec2& b) { Pair r = { a.x * b.x, a.y * b.y }; return r; }
+inline Vec2 MulD(Vec2 a, const Vec2& b) { return Vec2(a.x * b.x, a.y * b.y); }
+inline Vec2 MulE(Pair a, const Vec2& b) { return Vec2(a.x * b.x, a.y * b.y); }
+inline Vec2 AddC(const Vec2& a, const Vec2& b) { return Vec2(a.x + b.x, a.y + b.y); }
+struct Q { float x, y; Q() {} Q(float a, float b) : x(a), y(b) {} Q& operator*=(const Q& s) { x *= s.x; y *= s.y; return *this; } Q& operator+=(const Q& s) { x += s.x; y += s.y; return *this; }
+  Q operator*(const Q& s) const { return Q(x * s.x, y * s.y); } Q operator+(const Q& s) const { return Q(x + s.x, y + s.y); } Q& Mul(const Q& a, const Q& b) { x = a.x * b.x; y = a.y * b.y; return *this; } void Add(const Q& a, const Q& b) { x = a.x + b.x; y = a.y + b.y; } };
+inline Q mr(const Q& a, const Q& b) { Q r; r.x = a.x * b.x; r.y = a.y * b.y; return r; }
+inline Q ar(const Q& a, const Q& b) { Q r; r.x = a.x + b.x; r.y = a.y + b.y; return r; }
+inline Q mc(const Q& a, const Q& b) { Q r(a); r *= b; return r; }
+inline Q ac(const Q& a, const Q& b) { Q r(a); r += b; return r; }
+inline Q mv(Q a, Q b) { a.x *= b.x; a.y *= b.y; return a; }
+inline Q av(Q a, Q b) { a.x += b.x; a.y += b.y; return a; }
+inline Q mr2(const Q& a, const Q& b) { Q r; r.y = a.y * b.y; r.x = a.x * b.x; return r; }
+inline Q mk(const Q& a, const Q& b) { return Q(a.x * b.x, a.y * b.y); }
+inline Q mf(const Q& a, float x, float y) { Q r; r.x = a.x * x; r.y = a.y * y; return r; }
+inline Q mg(const Q& a, const Q& b) { float x = a.x * b.x, y = a.y * b.y; return Q(x, y); }
+inline Q mh(const Q& a, const Q& b) { float x = a.x * b.x; float y = a.y * b.y; Q r; r.x = x; r.y = y; return r; }
 struct Rect {
-    float x, y, z, w;
-    Rect() { x = y = z = w = 0.0f; }
-    Rect(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+    float x, y, right, bottom;
+    Rect() { x = y = right = bottom = 0; }
+    Rect(float a, float b, float c, float d) : x(a), y(b), right(c), bottom(d) {}
 };
-
-struct Arg {                                          // format argument, 2c bytes
-    int d[11];
-    Arg();                                            // 586510
-    ~Arg() throw();                                   // 5865e0
-    void SetValue(float v);                           // 585950
-    void SetText(const WS& s);                        // 585fa0
+struct Color { float r,g,b,a; };
+struct Label {
+    unsigned value;
+    const wchar_t* Text();                                        // 004ea990
 };
-template<> inline void std::allocator<Arg>::deallocate(Arg* p, size_t) { Mem_FreeOrRelease(p, g_heap); }
-template<> inline void std::allocator<Rect>::deallocate(Rect* p, size_t) { Mem_FreeOrRelease(p, g_heap); }
-typedef std::vector<Arg> Args;
-WS Text_ExpandTimeTokens(const WS& s, const Args& v, int flags);   // 588f90
-void WS_Format(WS* out, const wchar_t* fmt, ...);                  // 412400
-int __stdcall Obf_Decode(int a, int b, int* out);                  // bbb572
-
-struct Coded { int d; const wchar_t* Text(); };       // 4ea990
-struct Col;
-struct Game;
-struct Sprite {
-    void Draw(const Vec2&, const Vec2&, Game*, int, int, float);   // 78ad20
-};
+struct Sprite;
 struct Game {
-    char pad_0[0xec];
-    Coded cEC, cF0;
-    char pad_f4[0x108 - 0xf4];
-    Coded c108;
-    char pad_10c[0x138 - 0x10c];
-    Coded c138, c13c, c140, c144, c148;
-    char pad_14c[0x1a0 - 0x14c];
-    Coded c1a0, c1a4;
-    void Layout(const Vec2&, int, int, Vec2&, const Vec2&);        // 78bb50
-    const Col& GetColor(int);                                      // 78bd60
-    void DrawText(int, const Vec2&, const WS&, const Col&, int, float);   // 78d000
-    Sprite* IconA(int);                                            // 790b00
-    Sprite* IconB(int);                                            // 790b80
+    char pad[0xec];
+    Label locked, empty;
+    char padf4[0x108-0xf4];
+    Label balance;
+    char pad10c[0x138-0x10c];
+    Label title, previous, next, item, selection;
+    char pad14c[0x1a0-0x14c];
+    Label owned, full;
+    const Color& GetColor(int);                                    // 0078bd60
+    void Layout(const Vec2&, int, int, Vec2&, const Vec2&);        // 0078bb50
+    void DrawText(int, const Vec2&, const WS&, const Color&, int, float); // 0078d000
+    Sprite* ItemIcon(int);                                         // 00790b00
+    Sprite* GroupIcon(int);                                        // 00790b80
 };
-struct SpriteList;
-struct Cursor { Sprite** q; };
-struct SpriteIt {
-    SpriteList* owner;
-    Sprite** p;
-    Sprite** e;
-    SpriteIt() { Sprite*** a = &p; a[0] = 0; a[1] = 0; }
-    inline SpriteIt& operator=(const SpriteIt& o);
-    bool Done() const { return p == e; }
-    Sprite* operator->() const { return *p; }
-    void operator++() { ++p; }
+struct Sprite {
+    void Draw(const Vec2&, const Vec2&, Game*, int, int, float);   // 0078ad20
 };
-struct SpriteList {
-    int alloc;
-    Sprite **first, **last, **cap;
-    int f10, f14;
-    __declspec(noalias) SpriteIt Begin();                                              // 91de90
-};
-inline SpriteIt& SpriteIt::operator=(const SpriteIt& o) {
-    owner = o.owner;
-    if (owner) { p = o.p; e = owner->last; }
-    return *this;
-}
-
-struct Wallet {
-    char pad_0[0x440];
-    int k440;
-    bool coded;
-    int c448, c44c, c450;
-    int v454;
-    int Money() const {
-        if (coded) { int t; Obf_Decode(c44c, c450, &t); return t; }
-        return (~k440 & v454) | (~v454 & k440);
+struct Sprites {
+    int allocator;
+    Sprite **first, **last, **end;
+    int pad[2];
+    struct Iterator {
+        Sprites* owner;
+        Sprite **node, **end;
+        Iterator() : node(0), end(0) {}
+        bool Valid() const { return node != end; }
+        Sprite** Get() const { return node; }
+        void Next() { ++node; }
+        Iterator& operator++() { ++node; return *this; }
+        void operator=(const Iterator& rhs) {
+            owner = rhs.owner;
+            if (owner) {
+                node = rhs.node;
+                end = owner->last;
+            }
+        }
+        __forceinline void Draw(const Vec2& pos, const Vec2& scale, Game*& game, const int& h, const int& v) {
+            while (node != end) {
+                (*node)->Draw(pos, scale, game, h, v, g_negOne);
+                ++node;
+            }
+        }
+    };
+    __declspec(noalias) Iterator Begin();                                              // 0091de90
+    __forceinline void Draw(const Vec2& pos, const Vec2& scale, Game*& game) {
+        Iterator i = Begin();
+        while (i.node != i.end) { (*i.node)->Draw(pos, scale, game, 1, 1, g_negOne); ++i.node; }
     }
-    bool Owns(int);                                                // 77d040
+};
+struct Player {
+    char pad[0x440];
+    unsigned value;
+    bool protectedValue;
+    int unused, a, b;
+    unsigned mask;
+    __forceinline int Balance() const {
+        if (protectedValue) {
+            int out;
+            Ordinal_5020(a, b, &out);
+            return out;
+        }
+        unsigned m = mask, v = value;
+        return (~m & v) | (~v & m);
+    }
+    bool Owns(int);                                              // 0077d040
 };
 struct Slots {
-    int CountValid(int);                                           // 940f80
-    int Capacity(int);                                             // 93f470
-    bool CanAdd(int);                                              // 942ba0
+    int CountValid(int);                                         // 00940f80
+    int Capacity(int);                                           // 0093f470
+    bool CanAdd(int);                                            // 00942ba0
 };
 struct Labels {
-    char pad_0[0x6c];
-    Coded c6c;
-    char pad_70[0x98 - 0x70];
-    Coded c98;
-    char pad_9c[0xb8 - 0x9c];
-    Coded cB8;
-    char pad_bc[0xc4 - 0xbc];
-    Coded cC4;
+    char pad[0x6c];
+    Label name;
+    char pad70[0x98-0x70];
+    Label price;
+    char pad9c[0xb8-0x9c];
+    Label uses;
+    char padbc[0xc4-0xbc];
+    Label carried;
 };
-
-struct Object;
-struct HandleEntry { Object* obj; unsigned tag; };
-extern HandleEntry g_HandleTable[];                                // 11e8cf0
-struct Handle {
-    unsigned h;
-    __forceinline Object* Resolve() const {
-        volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
-        Object* o = q->obj;
-        unsigned t = q->tag;
-        unsigned hh = h;
-        volatile HandleEntry en;
-        en.obj = o;
-        en.tag = t;
-        unsigned __int64 a = en.tag;
-        unsigned __int64 b = hh;
-        if (a == b) return en.obj;
-        return 0;
-    }
-};
-struct Item {                                                      // 38 bytes
+struct Ratings;
+struct Item {
     WS name;
     int id;
-    int f8[4];
-    int group;                                                     // 18
-    int cost;                                                      // 1c
-    Handle handle;                                                 // 20
-    int count;                                                     // 24
-    int f28, f2c;
-    WS desc;                                                       // 30
-    bool isGroup;                                                  // 34
-    bool disabled;                                                 // 35
+    int unused[4];
+    int group, price;
+    unsigned handle;
+    int count, f28, f2c;
+    WS description;
+    bool grouped, locked;
 };
-struct TextSpec { Vec2 off; int color; int font; };
+struct Slot { union { struct { Ratings* object; unsigned check; }; unsigned __int64 whole; }; };
+extern Slot g_handles[];                                          // 011e8cf0
+struct TextStyle {
+    Vec2 offset;
+    int color, font;
+};
 
 struct HUDBuy {
-    char pad_0[0x10];
-    Vec2 scale;                                                    // 10
-    Game* game;                                                    // 18
-    char pad_1c[0xb0 - 0x1c];
-    bool b0, b1;
-    char pad_b2[0xe0 - 0xb2];
-    int sel;                                                       // e0
-    char pad_e4[0x138 - 0xe4];
-    std::vector<Rect> rects;                                       // 138
-    char pad_148[0x1b4 - 0x148];
-    std::vector<Item> items;                                       // 1b4
-    char pad_1c4[0x1fc - 0x1c4];
-    int colNormal, colSel, colPoor, colOwnedSel, colOwned;         // 1fc
-    char pad_210[0x404 - 0x210];
-    int rowFont;                                                   // 404
-    char pad_408[0x6c0 - 0x408];
-    Vec2 base;                                                     // 6c0
-    int alignX, alignY;
-    SpriteList frame;                                              // 6d0
-    TextSpec moneyText, t6f8, t708, t718, t728, titleText;         // 6e8
-    char pad_748[0x768 - 0x748];
-    int headFont, headColor;                                       // 768
-    int f770;
-    Vec2 headA, headB;                                             // 774
-    char pad_784[0x78c - 0x784];
-    Vec2 rowsOff, rowStep, nameOff, costOff;                       // 78c
-    Vec2 detailOff;                                                // 7ac
-    SpriteList detailFrame;                                        // 7b4
-    int detailColor, detailFont;                                   // 7cc
-    Vec2 iconOff, descOff, countOff;                               // 7d4
-    char pad_7ec[0x7fc - 0x7ec];
-    Vec2 slotsOff;                                                 // 7fc
-    int f804;
-    Vec2 countStep;                                                // 808
-    char pad_810[0x818 - 0x810];
-    Vec2 pipOff;                                                   // 818
-    char pad_820[0x838 - 0x820];
-    SpriteList pips;                                               // 838
-    char pad_850[0x868 - 0x850];
-    SpriteList selPoor, selNormal, rowOwned, selOwned;             // 868
-    Vec2 rectOff, rectSize;                                        // 8c8
-    char pad_8d8[0xa4c - 0x8d8];
-    SpriteList slotFree, slotUsed;                                 // a4c
-    void DrawItems(Vec2, Labels*, Wallet*, Slots*, int);
+    char pad0[0x10];
+    Vec2 factor;
+    Game* game;
+    char pad1c[0xb0-0x1c];
+    bool nextActive, prevActive;
+    char padb2[0xe0-0xb2];
+    int selected;
+    char pade4[0x138-0xe4];
+    Vector<Rect> bounds;
+    char pad148[0x1b4-0x148];
+    Vector<Item> items;
+    char pad1c4[0x1fc-0x1c4];
+    int normal, highlight, disabled, ownedHighlight, owned;
+    char pad210[0x404-0x210];
+    int rowFont;
+    char pad408[0x6c0-0x408];
+    Vec2 offset;
+    int horizontal, vertical;
+    Sprites background;
+    TextStyle balance, title, previous, next, item, selection;
+    char pad748[0x768-0x748];
+    int headerFont, headerColor, pad770;
+    Vec2 headerName, headerPrice;
+    char pad784[0x78c-0x784];
+    Vec2 listStart, step, nameOffset, priceOffset, detailOffset;
+    Sprites details;
+    int detailColor, detailFont;
+    Vec2 iconOffset, descriptionOffset, usesOffset;
+    char pad7ec[0x7fc-0x7ec];
+    Vec2 carriedOffset;
+    int pad804;
+    Vec2 usesStep;
+    char pad810[0x818-0x810];
+    Vec2 pipOffset;
+    char pad820[0x838-0x820];
+    Sprites pips;
+    char pad850[0x868-0x850];
+    Sprites inactive, active, purchased, selectedPurchased;
+    Vec2 hitOffset, hitExtent;
+    char pad8d8[0xa4c-0x8d8];
+    Sprites freeSlots, usedSlots;
+    void DrawItems(Vec2, Labels*, Player*, Slots*, int);
 };
 
-#define DRAW(list, pos, h, v) \
-    for (SpriteIt s = (list).Begin(); !s.Done(); ++s) (*s.p)->Draw(pos, factor, game, h, v, -1.0f)
-#define DRAW_IT(list, pos, h, v) \
-    for (it = (list).Begin(); !it.Done(); ++it) (*it.p)->Draw(pos, factor, game, h, v, -1.0f)
-
-#define TEXT(font, pos, str, color, align) \
-    do { const Col& tint = game->GetColor(color); game->DrawText(font, pos, str, tint, align, 1.0f); } while (0)
-#define LABEL(font, pos, txt, color, align) \
-    do { WS str(txt); TEXT(font, pos, str, color, align); } while (0)
-
-// FUNCTION: 0092f040 ?DrawItems@HUDBuy@@QAEXUVec2@@PAULabels@@PAUWallet@@PAUSlots@@H@Z
-void HUDBuy::DrawItems(Vec2 at, Labels* labels, Wallet* wallet, Slots* slots, int)
-{
-    int count = items.size();
-    if (sel < 0) sel = count - 1;
-    if (sel >= count) sel = 0;
-    float fx = scale.x, fy = scale.y; Vec2 factor(fx, fy);
+// FUNCTION: 0092f040 ?DrawItems@HUDBuy@@QAEXUVec2@@PAULabels@@PAUPlayer@@PAUSlots@@H@Z
+void HUDBuy::DrawItems(Vec2 at, Labels* labels, Player* player,
+                       Slots* slots, int) {
+    Pair ofs;
+    int count = items.Size();
+    if (selected < 0) selected = count - 1;
+    if (selected >= count) selected = 0;
+    Vec2 scale;
+    scale = factor;
     Vec2 origin;
-    game->Layout(base, alignX, alignY, origin, factor);
-    origin.x = origin.x + at.x; origin.y = at.y + origin.y;
-    SpriteIt it;
-    DRAW_IT(frame, origin, alignX, alignY);
+    game->Layout(offset, horizontal, vertical, origin, scale);
+    origin.x += at.GX();
+    origin.y = at.y + origin.GY();
+    { float z = scale.y; }
+    Sprites::Iterator cursor;
+    cursor = background.Begin();
+    {
+        Sprites::Iterator& c = cursor;
+        c.Draw(origin, scale, game, horizontal, vertical);
+    }
     {
         WS text;
-        Vec2 pos = moneyText.off * factor + origin;
-        Args args;
-        args.push_back(Arg());
-        args[0].SetValue((float)wallet->Money());
-        text = Text_ExpandTimeTokens(WS(game->c108.Text()), args, 0);
-        TEXT(moneyText.font, pos, text, moneyText.color, 1);
+        Vec2 pos;
+        Pair ofs;
+        { ofs = (const Pair&)balance.offset; Q u = mk((Q&)ofs, (const Q&)scale); pos.x = origin.x + u.x; pos.y = origin.GY() + u.y; }
+        Arguments args;
+        args.Append(Value());
+        args[0].Set(float(player->Balance()));
+        text = Text_ExpandTimeTokens(game->balance.Text(), &args, 0);
         {
-            Args args;
-            args.push_back(Arg());
-            args[0].SetText(items[sel].name);
-            new (&pos) Vec2(titleText.off * factor + origin);
-            WS title = Text_ExpandTimeTokens(WS(game->c148.Text()), args, 0);
-            TEXT(titleText.font, pos, title, titleText.color, 2);
+            const Color& c = game->GetColor(balance.color);
+            game->DrawText(balance.font, pos, text, c, 1, 1);
         }
         {
-        new (&pos) Vec2(t728.off * factor + origin);
-        LABEL(t728.font, pos, game->c144.Text(), t728.color, 0);
+            Arguments args;
+            args.Append(Value());
+            args[0].Set(items[selected].name);
+            { ofs = (const Pair&)selection.offset; Q u = mk((Q&)ofs, (const Q&)scale); pos.x = origin.x + u.x; pos.y = origin.GY() + u.y; }
+            WS value = Text_ExpandTimeTokens(game->selection.Text(), &args, 0);
+            const Color& c = game->GetColor(selection.color);
+            game->DrawText(selection.font, pos, value, c, 2, 1);
         }
+        { ofs = (const Pair&)item.offset; Q u = mk((Q&)ofs, (const Q&)scale); pos.x = origin.x + u.x; pos.y = origin.GY() + u.y; }
         {
-        new (&pos) Vec2(t6f8.off * factor + origin);
-        LABEL(t6f8.font, pos, game->c138.Text(), t6f8.color, 0);
+            WS label = game->item.Text();
+            const Color& c = game->GetColor(item.color);
+            game->DrawText(item.font, pos, label, c, 0, 1);
         }
+        { ofs = (const Pair&)title.offset; Q u = mk((Q&)ofs, (const Q&)scale); pos.x = origin.x + u.x; pos.y = origin.GY() + u.y; }
         {
-        new (&pos) Vec2(t708.off * factor + origin);
-        if (b1)
-            LABEL(t708.font, pos, game->c13c.Text(), colSel, 0);
-        else
-            LABEL(t708.font, pos, game->c13c.Text(), t708.color, 0);
+            WS label = game->title.Text();
+            const Color& c = game->GetColor(title.color);
+            game->DrawText(title.font, pos, label, c, 0, 1);
         }
-        {
-        new (&pos) Vec2(t718.off * factor + origin);
-        if (b0)
-            LABEL(t718.font, pos, game->c140.Text(), colSel, 1);
-        else
-            LABEL(t718.font, pos, game->c140.Text(), t718.color, 1);
+        { ofs = (const Pair&)previous.offset; Q u = mk((Q&)ofs, (const Q&)scale); pos.x = origin.x + u.x; pos.y = origin.GY() + u.y; }
+        if (prevActive) {
+            WS label = game->previous.Text();
+            const Color& c = game->GetColor(highlight);
+            game->DrawText(previous.font, pos, label, c, 0, 1);
+        } else {
+            WS label = game->previous.Text();
+            const Color& c = game->GetColor(previous.color);
+            game->DrawText(previous.font, pos, label, c, 0, 1);
+        }
+        { ofs = (const Pair&)next.offset; Q u = mk((Q&)ofs, (const Q&)scale); pos.x = origin.x + u.x; pos.y = origin.GY() + u.y; }
+        if (nextActive) {
+            WS label = game->next.Text();
+            const Color& c = game->GetColor(highlight);
+            game->DrawText(next.font, pos, label, c, 1, 1);
+        } else {
+            WS label = game->next.Text();
+            const Color& c = game->GetColor(next.color);
+            game->DrawText(next.font, pos, label, c, 1, 1);
         }
     }
-    Vec2 row = origin + rowsOff * factor;
-    rects.resize(8);
+
+    Vec2 row;
+    { ofs = (const Pair&)listStart; Q u; u.x = ofs.x * scale.x; u.y = ofs.y * scale.y; row.x = origin.x + u.x; row.y = origin.y + u.y; }
+    bounds.Resize(8);
     for (int i = -1; i < 8; ++i) {
         if (i == -1) {
-            Vec2 posA = headA * factor + row;
-            Vec2 posB = headB * factor + row;
-            LABEL(headFont, posA, labels->c6c.Text(), headColor, 0);
-            LABEL(headFont, posB, labels->c98.Text(), headColor, 1);
-        } else {
-            if (i == sel) {
-                bool poor = false;
-                bool owned = false;
-                bool has;
-                if (items[i].isGroup) {
-                    if (wallet->Money() < items[i].cost || items[i].disabled) poor = true;
-                    if (slots->CountValid(items[i].group) > 0) owned = true;
-                    has = !slots->CanAdd(items[i].group) || owned;
-                } else {
-                    if (wallet->Money() < items[i].cost || items[i].disabled) poor = true;
-                    has = wallet->Owns(items[i].id);
-                }
-                if (has) { DRAW(selOwned, row, 1, 1); }
-                else if (poor) { DRAW(selPoor, row, 1, 1); }
-                else { DRAW(selNormal, row, 1, 1); }
-            } else if (i < (int)items.size()) {
-                bool owned = false;
-                bool has;
-                if (items[i].isGroup) {
-                    if (slots->CountValid(items[i].group) > 0) owned = true;
-                    has = !slots->CanAdd(items[i].group) || owned;
-                } else {
-                    has = wallet->Owns(items[i].id);
-                }
-                if (has) { DRAW(rowOwned, row, 1, 1); }
+            Pair ofs;
+            Vec2 left;
+            { ofs = (const Pair&)headerName; Q u = mf((Q&)ofs, scale.x, scale.y); left.x = row.x + u.x; left.y = row.GY() + u.y; }
+            Vec2 right;
+            { ofs = (const Pair&)headerPrice; Q u = mf((Q&)ofs, scale.x, scale.y); right.x = row.x + u.x; right.y = row.GY() + u.y; }
+            {
+                WS label = labels->name.Text();
+                const Color& c = game->GetColor(headerColor);
+                game->DrawText(headerFont, left, label, c, 0, 1);
             }
-            if (i < (int)items.size()) {
-                bool owned = false;
-                bool full = false;
+            {
+                WS label = labels->price.Text();
+                const Color& c = game->GetColor(headerColor);
+                game->DrawText(headerFont, right, label, c, 1, 1);
+            }
+        } else {
+            if (i == selected) {
+                bool blocked = false, has = false;
+                if (items[i].grouped) {
+                    if (player->Balance() < items[i].price || items[i].locked) blocked = true;
+                    if (slots->CountValid(items[i].group) > 0) has = true;
+                    if (!slots->CanAdd(items[i].group)) has = true;
+                } else {
+                    if (player->Balance() < items[i].price || items[i].locked) blocked = true;
+                    if (player->Owns(items[i].id)) has = true;
+                }
+                if (has)
+                    selectedPurchased.Draw(row, scale, game);
+                else if (blocked)
+                    inactive.Draw(row, scale, game);
+                else
+                    active.Draw(row, scale, game);
+            } else if (i < int(items.Size())) {
+                bool has = false;
+                if (items[i].grouped) {
+                    if (slots->CountValid(items[i].group) > 0) has = true;
+                    if (!slots->CanAdd(items[i].group)) has = true;
+                } else {
+                    if (player->Owns(items[i].id)) has = true;
+                }
+                if (has) purchased.Draw(row, scale, game);
+            }
+            if (i < int(items.Size())) {
+                bool ownedItem = false, full = false;
                 int color;
-                if (items[i].isGroup) {
+                if (items[i].grouped) {
                     if (!slots->CanAdd(items[i].group)) {
-                        color = i == sel ? colOwnedSel : colOwned;
+                        color = i == selected ? ownedHighlight : owned;
                         full = true;
                     } else if (slots->CountValid(items[i].group) > 0) {
-                        color = i == sel ? colOwnedSel : colOwned;
-                    } else if (wallet->Money() >= items[i].cost && !items[i].disabled) {
-                        color = i == sel ? colSel : colNormal;
+                        color = i == selected ? ownedHighlight : owned;
+                    } else if (player->Balance() >= items[i].price && !items[i].locked) {
+                        color = i == selected ? highlight : normal;
                     } else {
-                        color = colPoor;
+                        color = disabled;
                     }
-                } else if (wallet->Owns(items[i].id)) {
-                    owned = true;
-                    color = i == sel ? colOwnedSel : colOwned;
-                } else if (wallet->Money() >= items[i].cost && !items[i].disabled) {
-                    color = i == sel ? colSel : colNormal;
+                } else if (player->Owns(items[i].id)) {
+                    ownedItem = true;
+                    color = i == selected ? ownedHighlight : owned;
+                } else if (player->Balance() >= items[i].price && !items[i].locked) {
+                    color = i == selected ? highlight : normal;
                 } else {
-                    color = colPoor;
+                    color = disabled;
                 }
-                WS cost;
-                WS name;
-                Vec2 namePos = nameOff * factor + row;
-                Vec2 costPos = costOff * factor + row;
+                WS cost, name;
+                Pair ofs;
+                Vec2 left;
+                { ofs = (const Pair&)nameOffset; Q u = mf((Q&)ofs, scale.x, scale.y); left.x = row.GX() + u.x; left.y = row.GY() + u.y; }
+                Vec2 right;
+                { ofs = (const Pair&)priceOffset; Q u = mf((Q&)ofs, scale.x, scale.y); right.x = row.GX() + u.x; right.y = row.GY() + u.y; }
                 name = items[i].name;
-                if (items[i].isGroup) {
-                    if (items[i].disabled) cost.Set(game->cEC.Text());
-                    else if (full) WS_Format(&cost, game->c1a4.Text(), items[i].cost);
-                    else WS_Format(&cost, L"%d", items[i].cost);
+                if (items[i].grouped) {
+                    if (items[i].locked)
+                        cost.Set(game->locked.Text());
+                    else if (full)
+                        FormatWideStringAlloc(&cost, game->full.Text(), items[i].price);
+                    else
+                        FormatWideStringAlloc(&cost, L"%d", items[i].price);
                 } else {
-                    if (items[i].disabled) cost.Set(game->cEC.Text());
-                    else if (owned) WS_Format(&cost, game->c1a0.Text(), items[i].cost);
-                    else WS_Format(&cost, L"%d", items[i].cost);
+                    if (items[i].locked)
+                        cost.Set(game->locked.Text());
+                    else if (ownedItem)
+                        FormatWideStringAlloc(&cost, game->owned.Text(), items[i].price);
+                    else
+                        FormatWideStringAlloc(&cost, L"%d", items[i].price);
                 }
-                TEXT(rowFont, namePos, name, color, 0);
-                TEXT(rowFont, costPos, cost, color, 1);
-                float rx = rectOff.x * factor.x + namePos.x;
-                float ry = rectOff.y * factor.y + namePos.y;
-                Rect r(rx, ry, rectSize.x * factor.x + rx, rectSize.y * factor.y + ry);
-                rects[i] = r;
+                {
+                    const Color& c = game->GetColor(color);
+                    game->DrawText(rowFont, left, name, c, 0, 1);
+                }
+                {
+                    const Color& c = game->GetColor(color);
+                    game->DrawText(rowFont, right, cost, c, 1, 1);
+                }
+
+                float x = left.x + hitOffset.x * scale.x;
+                float y = left.y + hitOffset.y * scale.y;
+                bounds[i] = Rect(x, y, x + hitExtent.x * scale.x, y + hitExtent.y * scale.y);
             }
         }
-        row += rowStep * factor;
+        { ofs = (const Pair&)step; ofs.X1(scale.x); ofs.y *= scale.y; row.x = row.x + ofs.x; row.y = row.GY() + ofs.y; }
     }
-    if (items[sel].handle.Resolve()) {
-        Vec2 pos = detailOff * factor + origin;
-        DRAW_IT(detailFrame, pos, 1, 1);
-        Vec2 iconPos = iconOff * factor + pos;
-        Sprite* icon = game->IconA(items[sel].id);
-        if (icon) icon->Draw(iconPos, factor, game, 0, 0, -1.0f);
-        Vec2 descPos = descOff * factor + pos;
-        Vec2 countPos = countOff * factor + pos;
-        LABEL(detailFont, descPos, items[sel].desc.s, detailColor, 0);
-        LABEL(detailFont, countPos, labels->cB8.Text(), detailColor, 0);
-        Vec2 pipPos = pipOff * factor + pos;
-        int n = items[sel].count;
-        if (n != 0) {
-            for (int k = 0; k < n; ++k) {
-                DRAW_IT(pips, pipPos, 1, 1);
-                pipPos.x = pipPos.x + countStep.x; pipPos.y = pipPos.y + countStep.y;
+
+    const Item& entryItem = items[selected];
+    const volatile Slot* entry = &g_handles[entryItem.handle & 0xffff];
+    Ratings* object = entry->object;
+    unsigned tag = entry->check;
+    unsigned check = entryItem.handle;
+    volatile Slot slot;
+    slot.object = object;
+    slot.check = tag;
+    unsigned __int64 stored = slot.check;
+    unsigned __int64 expected = check;
+    if (stored == expected && ((Slot&)slot).object) {
+        Pair ofs;
+        Vec2 detail;
+        { ofs = (const Pair&)detailOffset; Q u = mh((Q&)ofs, (const Q&)scale); detail.Set(origin, (const Pair&)u); }
+        cursor = details.Begin();
+        cursor.Draw(detail, scale, game, 1, 1);
+        Vec2 icon;
+        { ofs = (const Pair&)iconOffset; Q u = mh((Q&)ofs, (const Q&)scale); icon.Set(detail, (const Pair&)u); }
+        Sprite* sprite = game->ItemIcon(items[selected].id);
+        if (sprite) sprite->Draw(icon, scale, game, 0, 0, g_negOne);
+        Vec2 first;
+        { ofs = (const Pair&)descriptionOffset; Q u = mh((Q&)ofs, (const Q&)scale); first.Set(detail, (const Pair&)u); }
+        Vec2 second;
+        { ofs = (const Pair&)usesOffset; Q u = mh((Q&)ofs, (const Q&)scale); second.Set(detail, (const Pair&)u); }
+        {
+            WS label = items[selected].description.data;
+            const Color& c = game->GetColor(detailColor);
+            game->DrawText(detailFont, first, label, c, 0, 1);
+        }
+        {
+            WS label = labels->uses.Text();
+            const Color& c = game->GetColor(detailColor);
+            game->DrawText(detailFont, second, label, c, 0, 1);
+        }
+        Vec2 pos;
+        { ofs = (const Pair&)pipOffset; Q u = mh((Q&)ofs, (const Q&)scale); pos.Set(detail, (const Pair&)u); }
+        int total = items[selected].count;
+        if (total != 0) {
+            for (int k = 0; k < total; ++k) {
+                cursor = pips.Begin();
+                cursor.Draw(pos, scale, game, 1, 1);
+                pos.x += usesStep.x;
+                pos.y += usesStep.y;
             }
         } else {
-            LABEL(detailFont, pipPos, game->cF0.Text(), detailColor, 0);
+            {
+                WS label = game->empty.Text();
+                const Color& c = game->GetColor(detailColor);
+                game->DrawText(detailFont, pos, label, c, 0, 1);
+            }
         }
-    } else if (items[sel].isGroup) {
-        Vec2 pos = detailOff * factor + origin;
-        DRAW_IT(detailFrame, pos, 1, 1);
-        Vec2 iconPos = iconOff * factor + pos;
-        Sprite* icon = game->IconB(items[sel].group);
-        if (icon) icon->Draw(iconPos, factor, game, 0, 0, -1.0f);
-        Vec2 descPos = descOff * factor + pos;
-        Vec2 slotsPos = slotsOff * factor + pos;
-        LABEL(detailFont, descPos, items[sel].desc.s, detailColor, 0);
-        LABEL(detailFont, slotsPos, labels->cC4.Text(), detailColor, 0);
-        int used = slots->CountValid(items[sel].group);
-        int total = slots->Capacity(items[sel].group);
+    } else if (items[selected].grouped) {
+        Vec2 detail;
+        { ofs = (const Pair&)detailOffset; Q u; u = mr((Q&)ofs, (const Q&)scale); detail.x = origin.x + u.x; detail.y = origin.y + u.y; }
+        cursor = details.Begin();
+        cursor.Draw(detail, scale, game, 1, 1);
+        Vec2 icon;
+        { ofs = (const Pair&)iconOffset; Q u; u = mr((Q&)ofs, (const Q&)scale); icon.x = detail.x + u.x; icon.y = detail.y + u.y; }
+        Sprite* sprite = game->GroupIcon(items[selected].group);
+        if (sprite) sprite->Draw(icon, scale, game, 0, 0, g_negOne);
+        Vec2 first;
+        { ofs = (const Pair&)descriptionOffset; Q u; u = mr((Q&)ofs, (const Q&)scale); first.x = detail.x + u.x; first.y = detail.y + u.y; }
+        Vec2 second;
+        { ofs = (const Pair&)carriedOffset; Q u; u = mr((Q&)ofs, (const Q&)scale); second.x = detail.x + u.x; second.y = detail.y + u.y; }
+        {
+            WS label = items[selected].description.data;
+            const Color& c = game->GetColor(detailColor);
+            game->DrawText(detailFont, first, label, c, 0, 1);
+        }
+        {
+            WS label = labels->carried.Text();
+            const Color& c = game->GetColor(detailColor);
+            game->DrawText(detailFont, second, label, c, 0, 1);
+        }
+        int used = slots->CountValid(items[selected].group);
+        int total = slots->Capacity(items[selected].group);
         for (int k = 0; k < total; ++k) {
-            if (used <= k) { DRAW_IT(slotFree, pos, 1, 1); }
-            else { DRAW_IT(slotUsed, pos, 1, 1); }
+            if (used <= k) {
+                cursor = freeSlots.Begin();
+                cursor.Draw(detail, scale, game, 1, 1);
+            } else {
+                cursor = usedSlots.Begin();
+                cursor.Draw(detail, scale, game, 1, 1);
+            }
         }
     }
 }
