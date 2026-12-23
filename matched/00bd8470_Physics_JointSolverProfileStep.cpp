@@ -1,42 +1,55 @@
-// STATUS: 23.7% two-joint IK. Stock Havok helpers; code right except the stack frame and about 28 of 660 rows of x87 order.
-// Left: the original timer is inline asm (rdtsc, stock hkMonitorStream.inl). The volatile stamp used here instead turns
-// stack slot sharing off, so the frame is 0xf4 instead of 0x84. See matched/scratch/hard_foot/notes.md.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// NOTE: the Havok timer (hkMonitorStream.inl) is inline asm in the original too; no other asm.
+// NOTE: FILLER: reference aliases that emit no code (in lengthSquaredLower, setSubLower, getBoneModelSpace and fixLength); they only set the x87 operand order.
 // NAME: hkaTwoJointsIkSolver::solve
 // DOES: [Animation] Bends a two-joint limb such as a leg so that its end reaches a target: sets the middle joint from the triangle of bone lengths, then turns the first joint to point the limb at the target.
 #include <math.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_hkMonitorStreamTls; // 0195b8f8
-extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(__rdtsc)
-#pragma intrinsic(_ReadWriteBarrier)
 typedef float hkReal;
-struct MonitorEntry { const char* name; unsigned int time; unsigned int pad; };
-struct MonitorListEntry { const char* name; unsigned int time; unsigned int pad; const char* first; };
-struct MonitorStream { int pad00; MonitorEntry* m_current; int pad08; MonitorEntry* m_end; };
-static __forceinline void timerBeginList(const char* name, const char* first) {
-    MonitorStream* s = (MonitorStream*)TlsGetValue(g_hkMonitorStreamTls);
-    MonitorListEntry* e = (MonitorListEntry*)s->m_current;
-    if ((MonitorEntry*)e < s->m_end) {
-        e->name = name; e->first = first;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        e->time = t;
-        s->m_current = (MonitorEntry*)(e + 1);
+struct hkBool {
+    char m_bool;
+    __forceinline hkBool(bool b) : m_bool(b) {}
+    __forceinline operator bool() const { return m_bool != 0; }
+};
+struct JointIkTimerCommand {
+    const char* m_commandAndMonitor; unsigned int m_time0; unsigned int m_time1;
+    __forceinline void setTime() {
+        unsigned int ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        m_time0 = ticks;
     }
-}
-static __forceinline void timerSplit(const char* name) {
-    MonitorStream* s = (MonitorStream*)TlsGetValue(g_hkMonitorStreamTls);
-    MonitorEntry* e = s->m_current;
-    if (e < s->m_end) {
-        e->name = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        e->time = t;
-        s->m_current = e + 1;
-    }
-}
+};
+struct JointIkTimerListCommand : JointIkTimerCommand { const char* m_nameOfFirstSplit; };
+struct hkMonitorStream {
+    char* m_start; char* m_end; char* m_capacity; char* m_capacityMinus16;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_hkMonitorStreamTls); }
+    __forceinline char* getEnd() { return m_end; }
+    __forceinline hkBool memoryAvailable() { return m_end < m_capacityMinus16; }
+    __forceinline void setEnd(char* ptr) { m_end = ptr; }
+};
+#define TIMER_LIST(NAME1, NAME2) { \
+    hkMonitorStream& mStream = hkMonitorStream::getInstance(); \
+    if (mStream.memoryAvailable()) { \
+        JointIkTimerListCommand* h = reinterpret_cast<JointIkTimerListCommand*>(mStream.getEnd()); \
+        h->m_commandAndMonitor = "Lt" NAME1; \
+        h->m_nameOfFirstSplit = "St" NAME2; \
+        h->setTime(); \
+        mStream.setEnd((char*)(h + 1)); \
+    } }
+#define TIMER_MARK(CMD) { \
+    hkMonitorStream& mStream = hkMonitorStream::getInstance(); \
+    if (mStream.memoryAvailable()) { \
+        JointIkTimerCommand* h = reinterpret_cast<JointIkTimerCommand*>(mStream.getEnd()); \
+        h->m_commandAndMonitor = CMD; \
+        h->setTime(); \
+        mStream.setEnd((char*)(h + 1)); \
+    } }
 struct hkQuadReal { hkReal x, y, z, w; };
 namespace hkMath {
     inline hkReal sqrt(hkReal r) { return ::sqrtf(r); }
@@ -73,6 +86,9 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
     __forceinline hkReal lengthSquared3() const { return this->dot3(*this); }
     __forceinline hkReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+    // FILLER: the partial use of `self` in the next two helpers fixes the x87 order of the squared lengths
+    __forceinline hkReal lengthSquaredLower() const { const hkVector4& self = *this; return (self.x * self.x) + (y * y) + (z * z); }
+    __forceinline void setSubLower(const hkVector4& v0, const hkVector4& v1) { hkVector4& self = *this; x = v0.x - v1.x; self.y = v0.y - v1.y; self.z = v0.z - v1.z; w = v0.w - v1.w; }
     __forceinline void normalize3() { this->mul4(this->lengthInverse3()); }
     __forceinline void setCross(const hkVector4& v1, const hkVector4& v2)
     {
@@ -120,10 +136,6 @@ inline void hkQuaternion::setMul(const hkQuaternion& q0, const hkQuaternion& q1)
     m_vec(3) = real;
 }
 struct hkQsTransform { hkVector4 m_translation; hkQuaternion m_rotation; hkVector4 m_scale; };
-struct hkBool {
-    char m_bool;
-    __forceinline hkBool(bool b) : m_bool(b) {}
-};
 struct hkaPose {
     char pad00[0x10];
     hkQsTransform* m_modelPose;
@@ -131,9 +143,10 @@ struct hkaPose {
     unsigned char* m_boneFlags;
     const hkQsTransform& updateBoneModelSpace(int bone);                 // 00a43420
     hkQsTransform& accessBoneModelSpace(int bone, int propagate);        // 00a449c0
+    // FILLER: the references `bonePose` and `updated` only fix the x87 order (symbol count) in fixLength
     __forceinline const hkQsTransform& getBoneModelSpace(int bone) {
-        if (!(m_boneFlags[bone] & 2)) return m_modelPose[bone];
-        return updateBoneModelSpace(bone);
+        if (!(m_boneFlags[bone] & 2)) { const hkQsTransform& bonePose = m_modelPose[bone]; return bonePose; }
+        { const hkQsTransform& updated = updateBoneModelSpace(bone); return updated; }
     }
 };
 struct TwoJointsIkSetup {
@@ -150,17 +163,24 @@ static __forceinline void fixLength(const TwoJointsIkSetup& setup, hkaPose& pose
     const hkVector4& end = pose.getBoneModelSpace(setup.m_endBoneIdx).m_translation;
     hkReal wantedAngle, currentAngle;
     {
-        hkVector4 upper; upper.setSub4(second, first);
-        hkVector4 lower; lower.setSub4(end, second);
+        hkVector4 upper;
+        hkVector4& upperRef = upper; // FILLER: alias, x87 order of the squared lengths and the cosine
+        upperRef.setSub4(second, first);
+        hkVector4 lower; lower.setSubLower(end, second);
         hkVector4 reach; reach.setSub4(setup.m_endTargetMS, first);
         const hkReal upper2 = upper.lengthSquared3();
-        const hkReal lower2 = lower.lengthSquared3();
+        const hkReal lower2 = lower.lengthSquaredLower();
         hkReal cosAngle = hkMath::max2<hkReal>(setup.m_cosineMinHingeAngle, hkMath::min2<hkReal>(setup.m_cosineMaxHingeAngle, (reach.lengthSquared3() - upper2 - lower2) / (-2.0f * hkMath::sqrt(upper2) * hkMath::sqrt(lower2))));
         wantedAngle = hkMath::acos(cosAngle);
         upper.normalize3();
-        upper.setNeg4(upper);
-        lower.normalize3();
-        currentAngle = hkMath::acos(upper.dot3(lower));
+        {
+            const hkVector4& toFirst = upper; // FILLER: alias, x87 order in dot3 and setRotatedDir
+            upper.setNeg4(toFirst);
+        }
+        hkVector4& lowerRef = lower; // FILLER: alias, same
+        lowerRef.normalize3();
+        const hkVector4& lowerDir = lower; // FILLER: alias, same
+        currentAngle = hkMath::acos(upper.dot3(lowerDir));
     }
     {
         hkQsTransform& bone = pose.accessBoneModelSpace(setup.m_secondJointIdx, 1);
@@ -168,8 +188,8 @@ static __forceinline void fixLength(const TwoJointsIkSetup& setup, hkaPose& pose
         hkVector4 axisMS;
         axisMS.setRotatedDir(old, setup.m_hingeAxisLS);
         hkQuaternion bend;
-        hkReal angle = wantedAngle - currentAngle;
-        angle *= setup.m_secondJointIkGain;
+        const hkReal delta = wantedAngle - currentAngle;
+        const hkReal angle = delta * setup.m_secondJointIkGain;
         bend.setAxisAngle(axisMS, angle);
         bone.m_rotation.setMul(bend, old);
         bone.m_rotation.normalize();
@@ -193,11 +213,11 @@ static __forceinline void fixDirection(const TwoJointsIkSetup& setup, hkaPose& p
 // FUNCTION: 00bd8470
 hkBool Physics_JointSolverProfileStep(const TwoJointsIkSetup& setup, hkaPose& pose)
 {
-    timerBeginList("LtTWOJOINTSOLVER", "StINIT");
-    timerSplit("StFIXLENGTH");
+    TIMER_LIST("TWOJOINTSOLVER", "INIT");
+    TIMER_MARK("StFIXLENGTH");
     fixLength(setup, pose);
-    timerSplit("StFIXDIRECTION");
+    TIMER_MARK("StFIXDIRECTION");
     fixDirection(setup, pose);
-    timerSplit("lt");
+    TIMER_MARK("lt");
     return true;
 }

@@ -3794,3 +3794,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `mov eax,ecx; jb; mov eax,20; sub ecx,eax; mov [n],eax; shr eax,2` -> `uVec = (uLeft < 32 ? uLeft : 32); n = uVec; uLeft -= n; uVec >>= 2;` (00a0a500). `add ebx,10` right after one channel's store -> increment each pointer straight after its own store. Order of the `add`s in comb loops -> increment the parameters directly.
 - 00a08a00 is the STEREO and 00a07020 the MONO version of the room reverb (init 00a06770 selects by channel count).
 - OPEN: matched/scratch/hard_wwise3/notes.md (low-pass copies, comb counter slot) and matched/scratch/hard_main/notes.md (00405aa0: field of view temporary must share slot 0x50; better structure in A12.cpp, A13.cpp).
+
+## LESSONS: LEG SOLVER, PREDICTIVE AGENT AND 6x6 INVERSE (Dec 23; 00bd8470 23.7, 00a82bd0 3.8, 00c21f20 2.0 -> all 100%)
+- Havok function with a frame far too large and every slot wrong -> a volatile timer stamp turns slot sharing off: use the marked asm timer with a `setTime()` member (00bd8470, frame 0xf4 -> 0x84). `__rdtsc` reached at most 99.3% on 00a82bd0.
+- `fld [a]; fmul [b]` order wrong in an inlined block -> depends on how many named references and locals are parsed BEFORE that spot; later ones do not count. Wrong at several spots at once -> add n unused references to see whether the symbol count is the cause, then replace them with natural named locals. Score by the number of wrong spots, not rows.
+- `[edi+eax]` where ours has `[eax+edi]` around paired calls -> the original loops over the two blocks, `for (k < 2)`. Zero stores in x, y, z, w order -> `setZero4()` written as `setAll(0)` (00c21f20, RTM).
+- Two stores of immediate 0 where ours has `xor edx,edx` and register stores -> set the flag before the inlined `init()` (00a82bd0). Frame too large by a round amount that is never touched -> a function-scope local; a block-scope one shares slots (filler, 00a82bd0).
+- refcheck.py baseline is 907: 00bd8470 adds two more rows of the known hkQuaternion::setMul clash (0061bff0 against 00ac4600).
