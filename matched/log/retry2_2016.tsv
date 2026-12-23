@@ -1,0 +1,3 @@
+0054b280	100.0	1376	16	default	improved from 70.2%: MATCH; p-pos temp with x/z copied to locals, named inv copy for x, by-value Vec3 copies of n and dir, Pad(a.x) in the dot (random sinks)
+00a6a480	100.0	60	2	/O2 /Gy /EHsc /GS-	improved from 6.1%: MATCH; stock hkShapeContainer key loop, embedded container, setMin4/setMax4 as direct ternaries (sister 00a6adb0)
+00a88c20	100.0	60	3	/O2 /Gy /EHsc /GS-	improved from 4.3%: MATCH; hkMotionState::operator= returning *this, transform via 4 local hkVector4 struct copies then 16 float stores

@@ -1,73 +1,70 @@
-// STATUS: 6.1% partial (fmin/fmax & loop register scheduling differ)
-// FUNCTION: 00a6a480
-// FLAGS: /O2 /Gy /EHs-c-
-struct __declspec(align(16)) A6A4_Vec4 {
-    float x, y, z, w;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /GS-
+typedef float hkReal;
+typedef unsigned int hkShapeKey;
+#define HK_REAL_MAX 3.40282e+38f
+
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d = 0) { x = a; y = b; z = c; w = d; }
+    __forceinline void setMin4(const hkVector4& a, const hkVector4& b) {
+        x = a.x < b.x ? a.x : b.x;
+        y = a.y < b.y ? a.y : b.y;
+        z = a.z < b.z ? a.z : b.z;
+        w = a.w < b.w ? a.w : b.w;
+    }
+    __forceinline void setMax4(const hkVector4& a, const hkVector4& b) {
+        x = a.x > b.x ? a.x : b.x;
+        y = a.y > b.y ? a.y : b.y;
+        z = a.z > b.z ? a.z : b.z;
+        w = a.w > b.w ? a.w : b.w;
+    }
 };
 
-struct A6A4_Aabb {
-    A6A4_Vec4 m_min;
-    A6A4_Vec4 m_max;
+struct hkAabb {
+    hkVector4 m_min;
+    hkVector4 m_max;
 };
 
-struct A6A4_ChildShape {
-    virtual void vf00();
+struct hkTransform;
+
+struct hkShape {
+    virtual ~hkShape();
+    virtual void calcStatistics();
+    virtual void calcContentStatistics();
+    virtual void vf03();
     virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void getAabb(const void* t, float tol, A6A4_Aabb& out) const;
+    virtual void vf05();
+    virtual void getAabb(const hkTransform& t, hkReal tolerance, hkAabb& out) const;
 };
 
-struct A6A4_Container {
-    virtual void vf00();
-    virtual void vf04();
-    virtual unsigned int getFirstKey() const;
-    virtual unsigned int getNextKey(unsigned int oldKey) const;
-    virtual void vf10();
-    virtual const A6A4_ChildShape* getChildShape(unsigned int key, char* buf) const;
+struct hkShapeContainer {
+    typedef __declspec(align(16)) char ShapeBuffer[512];
+    virtual ~hkShapeContainer();
+    virtual int getNumChildShapes() const;
+    virtual hkShapeKey getFirstKey() const;
+    virtual hkShapeKey getNextKey(hkShapeKey oldKey) const;
+    virtual unsigned getCollisionFilterInfo(hkShapeKey key) const;
+    virtual const hkShape* getChildShape(hkShapeKey key, char* buffer) const;
 };
 
 struct hkConvexPieceMeshShape {
     char pad00[0x10];
-    A6A4_Container* m_container; // wait: lea edi, [ecx+0x10] => embedded!
-
-    void __thiscall vf06(const void* t, float tol, A6A4_Aabb& out);
+    hkShapeContainer m_container;
+    void getAabb(const hkTransform& t, hkReal tolerance, hkAabb& out) const;
 };
 
-struct hkConvexPieceMeshShape_Emb {
-    char pad00[0x10];
-    A6A4_Container m_container;
-
-    void __thiscall vf06(const void* t, float tol, A6A4_Aabb& out);
-};
-
-static inline float fmin_(float a, float b) { return a < b ? a : b; }
-static inline float fmax_(float a, float b) { return a > b ? a : b; }
-
-void __thiscall hkConvexPieceMeshShape_Emb::vf06(const void* t, float tol, A6A4_Aabb& out) {
-    out.m_min.x = 3.402823e+38f;
-    out.m_min.y = 3.402823e+38f;
-    out.m_min.z = 3.402823e+38f;
-    out.m_min.w = 0.0f;
-    out.m_max.x = -3.402823e+38f;
-    out.m_max.y = -3.402823e+38f;
-    out.m_max.z = -3.402823e+38f;
-    out.m_max.w = 0.0f;
-
-    for (unsigned int k = m_container.getFirstKey(); k != 0xffffffffu; k = m_container.getNextKey(k)) {
-        char buf[512];
-        const A6A4_ChildShape* child = m_container.getChildShape(k, buf);
-        A6A4_Aabb sub;
-        child->getAabb(t, tol, sub);
-        out.m_min.x = fmin_(sub.m_min.x, out.m_min.x);
-        out.m_min.y = fmin_(sub.m_min.y, out.m_min.y);
-        out.m_min.z = fmin_(sub.m_min.z, out.m_min.z);
-        out.m_min.w = fmin_(sub.m_min.w, out.m_min.w);
-        out.m_max.x = fmax_(sub.m_max.x, out.m_max.x);
-        out.m_max.y = fmax_(sub.m_max.y, out.m_max.y);
-        out.m_max.z = fmax_(sub.m_max.z, out.m_max.z);
-        out.m_max.w = fmax_(sub.m_max.w, out.m_max.w);
+// FUNCTION: 00a6a480
+void hkConvexPieceMeshShape::getAabb(const hkTransform& t, hkReal tolerance, hkAabb& out) const {
+    out.m_min.set(HK_REAL_MAX, HK_REAL_MAX, HK_REAL_MAX);
+    out.m_max.set(-HK_REAL_MAX, -HK_REAL_MAX, -HK_REAL_MAX);
+    const hkShapeContainer* container = &m_container;
+    for (hkShapeKey key = container->getFirstKey(); key != 0xffffffff; key = container->getNextKey(key)) {
+        hkShapeContainer::ShapeBuffer buffer;
+        const hkShape* child = container->getChildShape(key, buffer);
+        hkAabb local;
+        child->getAabb(t, tolerance, local);
+        out.m_min.setMin4(out.m_min, local.m_min);
+        out.m_max.setMax4(out.m_max, local.m_max);
     }
 }
