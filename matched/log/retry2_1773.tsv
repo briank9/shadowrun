@@ -1,0 +1,3 @@
+005da1f0	100.0	250	1	/O2 /Gy /EHsc	improved from 87.1%: MATCH; receiver pointer and destination slot named in evaluation order before the call
+00ad1d20	100.0	600	2	/O2 /Gy /GS- /EHs-c-	improved from 16.2%: MATCH; hkpWorldAgentUtil::addAgent shape, both islands read into locals before the index tests
+005efdb0	100.0	5	0	default	unchanged: already MATCH

@@ -1,7 +1,9 @@
-// FUNCTION: 00acb440
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// NOTE: J_ is a value join without code; it only steers register choice.
+// FUNCTION: 00acb440
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Body {
     char pad0[8];
     void* m_world;
@@ -43,7 +45,7 @@ struct hkSimpleConstraintContactMgr {
 };
 
 static __forceinline bool isFixed(Body* b) {
-    char t = b->m_motionType;
+    char t = (b->m_motionType);
     return t == 7 || t == 6;
 }
 
@@ -65,7 +67,8 @@ void hkSimpleConstraintContactMgr::vf10(ContactMgr* mgr, float arg2, void* arg3)
     if (mgr->m_bodyB->m_numListeners != 0) {
         Obj_NotifyChildrenSlot4(mgr->m_bodyB, &ev);
     }
-    if (!isFixed(mgr->m_bodyA) || !isFixed(mgr->m_bodyB)) {
-        hk_00b194f0(world, mgr, ev.m_arg2, arg3);
+    Body* a = (mgr->m_bodyA); Body* b = J_(mgr->m_bodyB);
+    if (!isFixed(a) || !isFixed(b)) {
+        hk_00b194f0((world), (mgr), ev.m_arg2, (arg3));
     }
 }

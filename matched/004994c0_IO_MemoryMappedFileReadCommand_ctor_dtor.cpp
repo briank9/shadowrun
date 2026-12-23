@@ -1,5 +1,7 @@
-// STATUS: 53.1% list/owner/EH match; base-ctor arg scheduling (chunk base computed before length) and loop `++v` not fused (orig load/add/store) differ - likely LTCG-inlined helpers
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Builds the read command for a range of 320 KB chunks of a memory mapped file and takes a reference on every chunk in the range.
+// NOTE: J_ is a value join without code; it only steers instruction order.
 #define _SECURE_SCL 0
 #include <list>
 #include <new>
@@ -8,6 +10,7 @@ void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
 extern void* DAT_011e86d8;
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 template<class T> class GameAlloc {
 public:
   typedef T value_type; typedef T* pointer; typedef T& reference;
@@ -37,8 +40,10 @@ struct V { int a; };
 typedef std::list<V, GameAlloc<V> > List;
 
 struct Chunk {
-    unsigned v;         // +0x0
+    volatile unsigned v;  // +0x0 state word: base address in the high half, reference count in the low bits
     int pad[9];
+    unsigned Base() const { return v & 0xffff0000; }
+    void AddRef() { unsigned n = v + 1; v = n; }
 };
 
 struct MappedFile {
@@ -47,13 +52,13 @@ struct MappedFile {
     int pad_14[4];
     int handle;         // +0x24
     Chunk* At(int i) { return &chunks[i]; }
-    unsigned Base(int i) { Chunk* c = At(i); return c->v & 0xffff0000; }
+    unsigned Base(int i) { return chunks[i].Base(); }
 };
 
 namespace IO {
 struct ReadCommand {
     int pad_4[7];
-    ReadCommand(int h, int offset, int length, unsigned base, int p5);
+    ReadCommand(int h, int offset, int length, int base, unsigned p5);
     virtual ~ReadCommand();
 };
 
@@ -65,17 +70,10 @@ struct MemoryMappedFileReadCommand : ReadCommand {
 
 // FUNCTION: 004994c0
 MemoryMappedFileReadCommand::MemoryMappedFileReadCommand(MappedFile* f, int first, int last, int p5)
-    : ReadCommand(f->handle, first * 0x50000, (last - first + 1) * 0x50000,
-                  f->chunks[first].v & 0xffff0000, p5)
+    : ReadCommand(J_(f->handle), first * 0x50000, (last - first + 1) * 0x50000,
+                  f->Base(first), p5)
 {
     owner = f;
-    if (first <= last) {
-        int n = last - first + 1;
-        int i = first;
-        do {
-            f->At(i)->v++;
-            ++i;
-        } while (--n);
-    }
+    for (int i = first; i <= last; i++) f->chunks[i].AddRef();
 }
 }

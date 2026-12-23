@@ -1,0 +1,3 @@
+00628880	100.0	400	2	/O2 /Oy /Gy /GS- /EHs-c- /arch:SSE2	improved from 60.3%: MATCH; own tail (zero vector, then copy through a pointer local) instead of the twin's
+00bc9770	100.0	500	3	default	improved from 5.9%: MATCH; Angle returned by value, clamp helper, float local before the by-value argument
+00beab30	100.0	250	1	/O2 /Gy	improved from 98.0%: MATCH; two no-code self-assigns around add4

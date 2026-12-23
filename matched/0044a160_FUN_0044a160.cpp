@@ -1,7 +1,7 @@
-// STATUS: PARTIAL 67.1%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
-// FUNCTION: 0044a160
 // NAME: FUN_0044a160
+// FUNCTION: 0044a160
 
 extern "C" {
     void* __stdcall AllocFn(unsigned int size, void* heap); // 0x004665d0
@@ -68,6 +68,8 @@ extern void* g_heap;        // 0x011e18b8
 extern GlobalMgr* g_mgr;    // 0x01279050
 extern void __cdecl CallbackFn(int idx); // 0x0044a070
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__forceinline bool operator==(const Key& a, const Key& b) { return a.m_lo == b.m_lo && a.m_hi == b.m_hi; }
 int FUN_0044a160(Req* pReq) {
     if (!g_enabled) {
         pReq->Release();
@@ -79,16 +81,9 @@ int FUN_0044a160(Req* pReq) {
     Entry* end = pOwner->m_end;
     SrcItem* pSrc = pInner->m_src;
     int idx = 0;
-    while (it != end) {
-        const Key* k = pSrc->GetKey();
-        if (it->m_lo == k->m_lo && it->m_hi == k->m_hi) {
-            break;
-        }
-        ++it;
-        ++idx;
-    }
+    for (int i = 0; it != end; ++it, ++i) { if (*(Key*)it == *pSrc->GetKey()) { idx = i; break; } }
     if (it != end) {
-        void* pBuf = AllocFn(pSrc->m_size, g_heap);
+        unsigned int n = pSrc->m_size; void* pBuf = AllocFn(n, g_heap);
         unsigned int sz = pSrc->m_size;
         MemCpyFn(pBuf, pSrc->m_data, sz);
         it->m_data = pBuf;

@@ -1,0 +1,3 @@
+00a6ac60	100.0	500	3	/O2 /Gy /GS- /EHs-c-	improved from 2.9%: MATCH; dot written as z + (y + x), componentwise hkVector4 copy
+00b35310	35.9	700	6	default	unchanged: 95.9% of instructions; ours shrink-wraps push edi around the record copy; about 1400 source variants and 8 flag sets give the same code, looks like RTM compiler
+00b3f260	38.3	1200	14	/O2 /Gy	unchanged: best new form 59% of instructions but only 16-26% bytes; needs exact op order for spills; about 4000 source variants tried

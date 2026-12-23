@@ -1,0 +1,3 @@
+007ed420	100.0	200	1	/O2 /Gy /EHsc /arch:SSE2	improved from 60.0%: MATCH; direct Array::operator= with a float + two-int id element that has its own operator=
+007ef5d0	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2	improved from 60.0%: MATCH; same source as 007ed420
+00500f10	100.0	500	3	/O2 /Gy /arch:SSE2	improved from 52.9%: MATCH; plane dot through a Vec3 reference to the normal, a second return 0 in the first arm, helper object is argument 4

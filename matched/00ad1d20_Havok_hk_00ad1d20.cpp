@@ -1,36 +1,40 @@
-// STATUS: 16.2%
-// FLAGS: /O1 /Gy
-struct World { char pad[0x20]; unsigned short flag; };
-struct Body {
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Starts collision handling for a pair of bodies: merges their simulation islands if both can move, picks the agent type and creates the contact manager and collision agent.
+struct Island { char pad[0x20]; unsigned short m_storageIndex; char pad2[0x3a]; int m_agentTrack; };
+struct World;
+struct Entity {
     char pad0[8];
-    int mgr;
+    World* m_world;
     char padC[0x4c];
-    char type58;
+    signed char m_qualityType;  // 58
     char pad59[0x37];
-    World* world90;
+    Island* m_island;           // 90
     char pad94[0x14];
-    char typeA8;
+    char m_motionType;          // a8
+    __forceinline bool isFixed() const { return m_motionType == 7; }
+    __forceinline Island* getIsland() const { return m_island; }
 };
-struct ColObj { char pad[0x10]; char offset; };
-struct Agent { virtual int vf00(); virtual int vf04(); virtual int vf08(ColObj* a, ColObj* b, void* env); };
-struct Env {
-    struct Vtbl { int a, b, c; Agent* table[64]; }* vtbl;
-};
-extern "C" void __cdecl Phys_MergeNodesOrQueue(int mgr, Body* a, Body* b);
-extern "C" void __cdecl hk_00b17940(ColObj* a, ColObj* b, Env* env, int* out1, int* swap);
-extern "C" void __cdecl hk_00b17a00(char* w, ColObj* a, ColObj* b, int x, Env* env, int res);
+struct Collidable { char pad[0x10]; signed char m_ownerOffset; __forceinline Entity* getOwner() const { return (Entity*)((char*)this + m_ownerOffset); } };
+struct Input;
+struct ContactMgrFactory { virtual void vf00(); virtual void vf04(); virtual void* createContactMgr(Collidable& a, Collidable& b, const Input& in); };
+struct Dispatcher { char pad[0xc]; ContactMgrFactory* m_contactMgrFactory[8][8]; };
+struct Input { Dispatcher* m_dispatcher; };
+void Merge(World* w, Entity* a, Entity* b);
+ void GetAgentType(Collidable* a, Collidable* b, const Input& in, int& type, int& flipped);
+void CreateAgent(int& track, Collidable* a, Collidable* b, int type, const Input& in, void* mgr);
 // FUNCTION: 00ad1d20
-void hk_00ad1d20(ColObj* a, ColObj* b, Env* env) {
-    Body* ba = (Body*)((char*)a + a->offset);
-    Body* bb = (Body*)((char*)b + b->offset);
-    if (ba->typeA8 != 7 && bb->typeA8 != 7 && ba->world90 != bb->world90) {
-        Phys_MergeNodesOrQueue(ba->mgr, ba, bb);
+void hk_00ad1d20(Collidable* a, Collidable* b, const Input& in) {
+    
+    Entity* ea = a->getOwner();
+    Entity* eb = b->getOwner();
+    if (!ea->isFixed() && !eb->isFixed() && ea->getIsland() != eb->getIsland()) {
+        Merge(ea->m_world, ea, eb);
     }
-    World* w = (ba->world90->flag == 0xffff && bb->world90->flag != 0xffff) ? bb->world90 : ba->world90;
-    int local, swap;
-    hk_00b17940(a, b, env, &local, &swap);
-    if (swap) { ColObj* t = a; a = b; b = t; }
-    Agent* ag = env->vtbl->table[bb->type58 + ba->type58 * 8];
-    int r = ag->vf08(a, b, env);
-    hk_00b17a00((char*)w + 0x5c, a, b, local, env, r);
+    Island* wa = ea->m_island; Island* wb = eb->m_island; Island* w = (wa->m_storageIndex == 0xffff && wb->m_storageIndex != 0xffff) ? wb : wa;
+    int type; int flipped;
+    GetAgentType(a, b, in, type, flipped);
+    if (flipped) { Collidable* t = a; a = b; b = t; }
+    void* mgr = in.m_dispatcher->m_contactMgrFactory[ea->m_qualityType][eb->m_qualityType]->createContactMgr(*a, *b, in);
+    CreateAgent(w->m_agentTrack, a, b, type, in, mgr);
 }

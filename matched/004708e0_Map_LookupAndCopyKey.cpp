@@ -1,4 +1,4 @@
-// STATUS: 41.4% VS2005 map<K,V>::operator[]; original drops the normal-path dtor of the mapped_type() temp (EH unwind map still has it: LTCG IPA), rest identical
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
@@ -34,11 +34,12 @@ template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<
 template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 
 struct WS {
   char* s;
   WS() : s(0) {}
-  WS(const WS& o);
+  WS(const WS& o) : s(o.s) { if (s) InterlockedIncrement(Rc()); }
   long* Rc() const { return (long*)(s - 4); }
   ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, DAT_011e86d8); }
 };
