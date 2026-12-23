@@ -3631,3 +3631,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `jnp` in the inverse length -> `if (l2 != 0.0f) return sqrtInverse(l2); return 0.0f;`. Pointer store between the last sqrt and the rhs store -> non-const `hkReal error` bound to `const hkReal& e`.
 - When a search stalls, check whether all candidates share one option; keep the best of each family (00be3ff0, 35 -> 27 wrong).
 - OPEN, matched/scratch/hard_contact/notes.md: 00be4870 one swapped pair of loads; 00be3ff0 continue from best_rows_3ff0.cpp.
+
+## LESSONS: BOX SWEEP AND CONTACT PICKING (Dec 23; 00b226e0 74.7 -> 100%, 00b10260 11.3 -> 99.7%, 00c08fa0 14.6 -> 99.3%)
+- Successive result indices alternate esi/edi/esi, constant 1 not held in a register -> set `int next = 0;` before the last use of the previous index (00b10260, 59 -> 10 wrong rows).
+- `fcomp st(1); fnstsw; fxch st(1); test; jp; fst [m]` -> inline helper `(double v, const float& value, float& best)` that compares `v` and stores `value` (00b10260).
+- `mov edi,[step+i*4]; add eax,edi; cmp dx,[eax]; mov [ptr+i*4],eax` -> `p = ptr[i] = add(p, step[i]);`, then compare through `p` (00b226e0).
+- Two branches share only the tail of an inlined "index of smallest" -> `return a < b ? 0 : 2;`. Index in ebx with a separate spilled element pointer -> `arr[a].field`, not a stepped pointer (00b226e0).
+- One x87 operand pair swapped in an inlined helper -> vary how many results go through named locals that are really used; unused locals have no effect (00b226e0).
+- OPEN, matched/scratch/hard_havok10/notes.md: 00b10260 one operand pair (`best * dist2[3]`); 00c08fa0 three pairs (0xc09078, 0xc09232, 0xc0928c).
