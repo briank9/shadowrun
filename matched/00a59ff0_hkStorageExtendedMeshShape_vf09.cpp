@@ -1,143 +1,198 @@
-// STATUS: 8.6% partial
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Adds a shapes subpart to a storage extended mesh and copies its child shapes, material indices and materials into its own storage.
 // FUNCTION: 00a59ff0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
-#include <new>
+typedef float hkReal;
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0195b754;
-
-struct A59F_Mem {
-    void* __thiscall alloc(int size, int tag);
+struct hkThreadMemory {
+  void* allocateChunk(int nbytes, int cls);
+  static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(DAT_0195b754); }
 };
-
-struct A59F_Arr {
-    char* data;
-    int size;
-    int cap;
-    void __cdecl growDouble(int elemSize);
-    void __thiscall reallocCopy(int newCap, int elemSize);
+struct hkArrayUtil { static void _reserve(void* array, int numElem, int sizeElem); static void _reserveMore(void* array, int elemSize); };
+template <typename T> struct hkArray {
+  enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+  T* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  __forceinline hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+  __forceinline int getSize() const { return m_size; }
+  __forceinline int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+  __forceinline T* begin() { return m_data; }
+  __forceinline T& operator[](int i) { return m_data[i]; }
+  __forceinline T& back() { return m_data[m_size - 1]; }
+  __forceinline void reserve(int n) { const int capacity = getCapacity(); if (capacity < n) { const int cap2 = 2 * capacity; const int newSize = (n < cap2) ? cap2 : n; hkArrayUtil::_reserve(this, newSize, sizeof(T)); } }
+  __forceinline T& expandOne() { if (m_size == getCapacity()) hkArrayUtil::_reserveMore(this, sizeof(T)); return m_data[m_size++]; }
+  __forceinline void pushBack(const T& t) { if (m_size == getCapacity()) hkArrayUtil::_reserveMore(this, sizeof(T)); m_data[m_size] = t; m_size++; }
+  __forceinline T* expandBy(int n) { const int oldSize = m_size; const int newSize = oldSize + n; reserve(newSize); m_size = newSize; return m_data + oldSize; }
 };
+template <typename T> __forceinline const T* addByteOffsetConst(const T* p, int n) { return (const T*)((const char*)p + n); }
+template <typename T> __forceinline T* addByteOffset(T* p, int n) { return (T*)((char*)p + n); }
 
-struct A59F_RefObj {
-    virtual void vf00();
-    short m_memSize;
-    short m_refCount;
+struct hkBaseObject { virtual ~hkBaseObject() {} };
+struct hkReferencedObject : hkBaseObject {
+  hkUint16 m_memSizeAndFlags;
+  short m_referenceCount;
+  __forceinline hkReferencedObject() : m_referenceCount(1) {}
+  __forceinline void addReference() const { if (m_memSizeAndFlags != 0) const_cast<hkReferencedObject*>(this)->m_referenceCount++; }
+  static __forceinline void* operator new(unsigned int n) {
+    hkReferencedObject* b = static_cast<hkReferencedObject*>(hkThreadMemory::getInstance().allocateChunk(n, 0x23));
+    b->m_memSizeAndFlags = (hkUint16)n;
+    return b;
+  }
+  static void operator delete(void* p) {}
 };
+struct hkConvexShape : hkReferencedObject {};
+struct hkMeshMaterial { hkUint32 m_filterInfo; };
+extern const hkMeshMaterial hkExtendedMeshShape_defaultMaterial;  // 0xfeaf50
 
-struct A59F_Storage {
-    void* vftable;
-    short m_memSize;
-    short m_refCount;
-    A59F_Arr m_shapes;
-    A59F_Arr m_matIndices8;
-    A59F_Arr m_matIndices16;
-
-    A59F_Storage() : m_memSize(0x38), m_refCount(1) {
-        m_shapes.data = 0; m_shapes.size = 0; m_shapes.cap = 0x80000000;
-        m_matIndices8.data = 0; m_matIndices8.size = 0; m_matIndices8.cap = 0x80000000;
-        m_matIndices16.data = 0; m_matIndices16.size = 0; m_matIndices16.cap = 0x80000000;
-    }
+struct hkExtendedMeshShape {
+  struct Subpart {
+    char m_type;
+    char m_materialIndexStridingType;
+    const void* m_materialIndexBase;
+    int m_materialIndexStriding;
+    const hkMeshMaterial* m_materialBase;
+    int m_materialStriding;
+    int m_numMaterials;
+  };
+  struct TrianglesSubpart : Subpart {
+    int m_numTriangleShapes;
+    const float* m_vertexBase;
+    int m_vertexStriding;
+    int m_numVertices;
+    const void* m_indexBase;
+    char m_stridingType;
+    int m_indexStriding;
+    int m_triangleOffset;
+    __forceinline TrianglesSubpart() { m_type = 0; m_materialIndexStridingType = 1; m_materialIndexStriding = 0; m_materialStriding = 0; m_numMaterials = 1; m_materialBase = 0; m_materialIndexBase = 0; }
+  };
+  struct ShapesSubpart : Subpart {
+    const hkConvexShape* const* m_childShapes;
+    int m_numChildShapes;
+    char pad20[0x50];
+    ShapesSubpart& operator=(const ShapesSubpart& p);
+  };
 };
-
-struct A59F_Subpart {
-    char pad00[1];
-    unsigned char m_matType;
-    char pad02[2];
-    void* m_matBase;
-    int m_matStride;
-    char pad0c[0x0c];
-    A59F_RefObj** m_shapes;
-    int m_numShapes;
-};
-
 struct hkStorageExtendedMeshShape {
-    char pad00[0x40];
-    A59F_Arr m_subparts;
-    char pad4c[0x20];
-    A59F_Arr m_storage;
-
-    void __thiscall hk_00a5aae0(A59F_Subpart* sp);
-    void __thiscall vf09(A59F_Subpart* sp);
+  struct MeshSubpartStorage : hkReferencedObject {
+    hkArray<hkReal> m_vertices;
+    hkArray<hkUint16> m_indices16;
+    hkArray<hkUint32> m_indices32;
+    hkArray<hkUint8> m_materialIndices8;
+    hkArray<hkUint32> m_materials;
+    hkArray<hkUint16> m_materialIndices16;
+    __forceinline MeshSubpartStorage() {}
+    virtual ~MeshSubpartStorage();
+  };
+  struct ShapeSubpartStorage : hkReferencedObject {
+    hkArray<const hkConvexShape*> m_shapes;
+    hkArray<hkUint8> m_materialIndices8;
+    hkArray<hkUint32> m_materials;
+    hkArray<hkUint16> m_materialIndices16;
+    __forceinline ShapeSubpartStorage() {}
+    virtual ~ShapeSubpartStorage();
+  };
+  char pad00[0x34];
+  hkArray<hkExtendedMeshShape::TrianglesSubpart> m_trianglesSubparts;
+  hkArray<hkExtendedMeshShape::ShapesSubpart> m_shapesSubparts;
+  char pad4c[0x14];
+  hkArray<MeshSubpartStorage*> m_meshstorage;
+  hkArray<ShapeSubpartStorage*> m_shapestorage;
+  void addTrianglesSubpart(const hkExtendedMeshShape::TrianglesSubpart& partIn);
+  void addShapesSubpart(const hkExtendedMeshShape::ShapesSubpart& partIn);
 };
 
-void __thiscall hkStorageExtendedMeshShape::vf09(A59F_Subpart* sp) {
-    A59F_Arr* arr = &m_subparts;
-    if (arr->size == (arr->cap & 0x3fffffff)) {
-        arr->growDouble(0x70);
+template <typename PART, typename STORAGE>
+__forceinline void copyMaterials(PART& part, const PART& partIn, const int& numIndices, STORAGE& storage)
+{
+  part.m_materialIndexStridingType = partIn.m_materialIndexStridingType;
+  if (partIn.m_materialIndexBase)
+  {
+    if (partIn.m_materialIndexStridingType == 1)
+    {
+      if (partIn.m_materialIndexStriding == 0)
+      {
+        storage.m_materialIndices8.pushBack(*static_cast<const hkUint8*>(partIn.m_materialIndexBase));
+        part.m_materialIndexBase = &storage.m_materialIndices8.back();
+      }
+      else
+      {
+        hkUint8* dst = storage.m_materialIndices8.expandBy(numIndices);
+        part.m_materialIndexBase = dst;
+        const hkUint8* src = static_cast<const hkUint8*>(partIn.m_materialIndexBase);
+        for (int i = 0; i < numIndices; i++) { dst[i] = *src; src = addByteOffsetConst(src, partIn.m_materialIndexStriding); }
+      }
     }
-    A59F_Subpart* dst = (A59F_Subpart*)(arr->data + arr->size * 0x70);
-    arr->size++;
+    else
+    {
+      if (partIn.m_materialIndexStriding == 0)
+      {
+        storage.m_materialIndices16.pushBack(*static_cast<const hkUint16*>(partIn.m_materialIndexBase));
+        part.m_materialIndexBase = &storage.m_materialIndices16.back();
+      }
+      else
+      {
+        hkUint16* dst = storage.m_materialIndices16.expandBy(numIndices);
+        part.m_materialIndexBase = dst;
+        const hkUint16* src = static_cast<const hkUint16*>(partIn.m_materialIndexBase);
+        for (int i = 0; i < numIndices; i++) { dst[i] = *src; src = addByteOffsetConst(src, partIn.m_materialIndexStriding); }
+      }
+    }
+    part.m_materialIndexStriding = partIn.m_materialIndexStriding;
+    if (part.m_materialIndexStriding)
+    {
+      switch (part.m_materialIndexStridingType)
+      {
+        case 1: part.m_materialIndexStriding = sizeof(hkUint8); break;
+        case 2: part.m_materialIndexStriding = sizeof(hkUint16); break;
+      }
+    }
+  }
+  else
+  {
+    part.m_materialIndexBase = 0;
+    part.m_materialIndexStriding = 0;
+  }
+  if (part.m_materialIndexBase)
+  {
+    if (partIn.m_materialStriding == 0)
+    {
+      storage.m_materials.pushBack(*(const hkUint32*)partIn.m_materialBase);
+      part.m_materialStriding = 0;
+      part.m_numMaterials = 1;
+    }
+    else
+    {
+      hkUint32* dst = storage.m_materials.expandBy(partIn.m_numMaterials);
+      const hkUint32* src = (const hkUint32*)partIn.m_materialBase;
+      for (int i = 0; i < partIn.m_numMaterials; i++) { dst[i] = *src; src = addByteOffsetConst(src, partIn.m_materialStriding); }
+      part.m_materialStriding = sizeof(hkUint32);
+      part.m_numMaterials = partIn.m_numMaterials;
+    }
+    part.m_materialBase = (const hkMeshMaterial*)storage.m_materials.begin();
+  }
+  else
+  {
+part.m_numMaterials = 1; part.m_materialBase = &hkExtendedMeshShape_defaultMaterial; part.m_materialStriding = 0; part.m_materialIndexBase = part.m_materialBase;
+  }
+}
 
-    A59F_Mem* mem = (A59F_Mem*)TlsGetValue(DAT_0195b754);
-    void* raw = mem->alloc(0x38, 0x23);
-    *(short*)((char*)raw + 4) = 0x38;
-    A59F_Storage* st = new (raw) A59F_Storage();
-
-    if (m_storage.size == (m_storage.cap & 0x3fffffff)) {
-        m_storage.growDouble(4);
-    }
-    ((A59F_Storage**)m_storage.data)[m_storage.size++] = st;
-    hk_00a5aae0(sp);
-
-    for (int i = 0; i < sp->m_numShapes; ++i) {
-        A59F_RefObj* obj = sp->m_shapes[i];
-        if (st->m_shapes.size == (st->m_shapes.cap & 0x3fffffff)) {
-            st->m_shapes.growDouble(4);
-        }
-        ((A59F_RefObj**)st->m_shapes.data)[st->m_shapes.size++] = obj;
-        if (obj->m_memSize != 0) obj->m_refCount++;
-    }
-    dst->m_shapes = (A59F_RefObj**)st->m_shapes.data;
-    dst->m_matType = sp->m_matType;
-    if (!sp->m_matBase) {
-        dst->m_matBase = 0;
-        dst->m_matStride = 0;
-    } else if (sp->m_matType == 1) {
-        if (sp->m_matStride == 0) {
-            if (st->m_matIndices8.size == (st->m_matIndices8.cap & 0x3fffffff)) {
-                st->m_matIndices8.growDouble(1);
-            }
-            st->m_matIndices8.data[st->m_matIndices8.size++] = *(char*)sp->m_matBase;
-            dst->m_matBase = st->m_matIndices8.data + st->m_matIndices8.size - 1;
-        } else {
-            int old = st->m_matIndices8.size;
-            int need = old + sp->m_numShapes;
-            int cap = st->m_matIndices8.cap & 0x3fffffff;
-            if (cap < need) {
-                int nc = cap * 2;
-                st->m_matIndices8.reallocCopy(nc > need ? nc : need, 1);
-            }
-            st->m_matIndices8.size = need;
-            char* base = st->m_matIndices8.data + old;
-            dst->m_matBase = base;
-            char* src = (char*)sp->m_matBase;
-            for (int i = 0; i < sp->m_numShapes; ++i) {
-                base[i] = *src;
-                src += sp->m_matStride;
-            }
-        }
-    } else {
-        if (sp->m_matStride == 0) {
-            if (st->m_matIndices16.size == (st->m_matIndices16.cap & 0x3fffffff)) {
-                st->m_matIndices16.growDouble(2);
-            }
-            ((short*)st->m_matIndices16.data)[st->m_matIndices16.size++] = *(short*)sp->m_matBase;
-            dst->m_matBase = st->m_matIndices16.data + (st->m_matIndices16.size - 1) * 2;
-        } else {
-            int old = st->m_matIndices16.size;
-            int need = old + sp->m_numShapes;
-            int cap = st->m_matIndices16.cap & 0x3fffffff;
-            if (cap < need) {
-                int nc = cap * 2;
-                st->m_matIndices16.reallocCopy(nc > need ? nc : need, 2);
-            }
-            st->m_matIndices16.size = need;
-            short* base = (short*)st->m_matIndices16.data + old;
-            dst->m_matBase = base;
-            char* src = (char*)sp->m_matBase;
-            for (int i = 0; i < sp->m_numShapes; ++i) {
-                base[i] = *(short*)src;
-                src += sp->m_matStride;
-            }
-        }
-    }
+void hkStorageExtendedMeshShape::addShapesSubpart(const hkExtendedMeshShape::ShapesSubpart& partIn)
+{
+  hkExtendedMeshShape::ShapesSubpart& part = m_shapesSubparts.expandOne();
+  m_shapestorage.pushBack(new ShapeSubpartStorage);
+  ShapeSubpartStorage& storage = *m_shapestorage.back();
+  part = partIn;
+  for (int i = 0; i < partIn.m_numChildShapes; i++)
+  {
+    const hkConvexShape* shape = partIn.m_childShapes[i];
+    storage.m_shapes.pushBack(shape);
+    shape->addReference();
+  }
+  part.m_childShapes = storage.m_shapes.begin();
+  copyMaterials(part, partIn, partIn.m_numChildShapes, storage);
 }

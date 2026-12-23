@@ -1,0 +1,1 @@
+00a5f1a0	99.7	649	268	/O2 /Gy /GS- /EHs-c-	improved from 9.9%: stock ray loop as file-local static noinline helper with dummy caller; left: stack slot of the end timer stamp (0x1c, original 0x10)

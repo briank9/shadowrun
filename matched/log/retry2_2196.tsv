@@ -1,0 +1,1 @@
+00a5c320	99.4	649	296	/O2 /Gy /GS- /EHs-c-	improved from 32.8%: stock castRay with function timer; left: first dot product loads m_plane.x and from.x in swapped order (2 instructions); J_ joins and a union for the timer slot

@@ -1,107 +1,84 @@
-// FUNCTION: 0x00a6a1d0
-// STATUS: 2.9% (hkConvexPieceMeshShape::getChildShape partial)
-// FLAGS: /O2 /Gy
-
-#include <new>
-
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
+// STATUS: 90.0% stock getChildShape, structure exact; esi and edi (shape, vertex pointer) are swapped and the first mesh pointer uses ebx, not ecx
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Builds the convex piece shape for a key in the buffer, copying the used vertices of its display triangles behind it.
+// FUNCTION: 00a6a1d0
+typedef float hkReal;
+typedef unsigned int hkUint32;
+typedef unsigned int hkpShapeKey;
+inline void* operator new(unsigned int, void* p) { return p; }
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
 };
-
-struct hkTriangleShape {
-    char pad[0x20];
-    hkVec4 v0;
-    hkVec4 v1;
-    hkVec4 v2;
-    char pad2[0x1bc];
+struct hkShape { virtual ~hkShape(); int m_memSizeAndRef; int m_userData; int m_type; };
+struct hkTriangleShape : hkShape {
+  hkReal m_radius; int m_welding[2]; int pad1c;
+  hkVector4 m_vertexA, m_vertexB, m_vertexC;
+  __forceinline const hkVector4& getVertex(int i) const { return (&m_vertexA)[i]; }
 };
-
+typedef __declspec(align(16)) char ShapeBuffer[512];
 struct hkShapeContainer {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual const hkTriangleShape* getChildShape(unsigned int key, char* buffer) const;
+  virtual ~hkShapeContainer();
+  virtual int getNumChildShapes() const;
+  virtual hkpShapeKey getFirstKey() const;
+  virtual hkpShapeKey getNextKey(hkpShapeKey oldKey) const;
+  virtual hkUint32 getCollisionFilterInfo(hkpShapeKey key) const;
+  virtual const hkShape* getChildShape(hkpShapeKey key, char* buffer) const;
 };
-
-struct hkMeshShape {
-    char pad[0x10];
-    hkShapeContainer m_container;
+struct hkShapeCollection : hkShape, hkShapeContainer { __forceinline const hkShapeContainer* getContainer() const { return this; } };
+struct hkConvexPieceStreamData {
+  char pad00[8];
+  const hkUint32* m_convexPieceStream; int m_convexPieceStreamSize; int m_convexPieceStreamCap;
+  const hkUint32* m_convexPieceOffsets; hkUint32 m_numConvexPieces; int m_convexPieceOffsetsCap;
+  const hkUint32* m_convexPieceSingleTriangles;
 };
-
-struct hkConvexPieceStream {
-    char pad0[0x08];
-    const unsigned int* m_stream;   // 0x08
-    char pad1[0x08];
-    const unsigned int* m_offsets;  // 0x14
-    unsigned int m_numPieces;       // 0x18
-    int m_pad;                      // 0x1c
-    const unsigned int* m_singleKeys; // 0x20
-};
-
 struct hkConvexPieceShape {
-    char pad[0x18];
-    hkVec4* m_vertices;             // 0x18
-    int m_numVertices;              // 0x1c
-    const hkMeshShape* m_mesh;      // 0x20
-    const unsigned int* m_keys;     // 0x24
-    int m_numKeys;                  // 0x28
-    hkConvexPieceShape(float radius);
+  char pad00[0x18];
+  hkVector4* m_vertices;
+  int m_numVertices;
+  const hkShapeCollection* m_displayMesh;
+  const hkpShapeKey* m_displayShapeKeys;
+  int m_numDisplayShapeKeys;
+  hkConvexPieceShape(hkReal radius);
 };
-
 struct hkConvexPieceMeshShape {
-    char pad[0x08];
-    const hkConvexPieceStream* m_data; // 0x08
-    const hkMeshShape* m_inputMesh;    // 0x0c
-    float m_radius;                    // 0x10
-
-    const void* getChildShape(unsigned int key, char* buffer) const;
+  char pad00[8];
+  const hkConvexPieceStreamData* m_convexPieceStream;
+  const hkShapeCollection* m_displayMesh;
+  hkReal m_radius;
+  const hkConvexPieceShape* getChildShape(hkpShapeKey key, char* buffer) const;
 };
+__forceinline bool isBitSet(const hkUint32* stream, hkUint32 bit) { const hkUint32 word = bit / 31; const hkUint32 b = bit % 31; return (stream[1 + stream[0] + word] & (1 << b)) != 0; }
 
-const void* hkConvexPieceMeshShape::getChildShape(unsigned int key, char* buffer) const {
-    hkConvexPieceShape* shape = 0;
-    if (buffer) shape = new (buffer) hkConvexPieceShape(m_radius);
-    shape->m_mesh = m_inputMesh;
-    hkVec4* verts = (hkVec4*)(((unsigned int)buffer + 0x3b) & ~0x0fu);
-    if (key < m_data->m_numPieces) {
-        const unsigned int* base = m_data->m_stream + m_data->m_offsets[key];
-        int numTris = (int)base[0];
-        shape->m_keys = base + 1;
-        shape->m_numKeys = numTris;
-        shape->m_vertices = verts;
-        shape->m_numVertices = 0;
-        unsigned int bitIdx = 2;
-        for (int i = 0; i < numTris; i++, bitIdx += 3) {
-            const hkTriangleShape* tri = m_inputMesh->m_container.getChildShape(shape->m_keys[i], buffer);
-            char stackBuf[524];
-            tri = m_inputMesh->m_container.getChildShape(shape->m_keys[i], stackBuf);
-            const unsigned int* bits = base + base[0] + 1;
-            unsigned int b0 = bitIdx - 2;
-            if (bits[b0 / 31] & (1u << (b0 % 31))) {
-                *verts++ = tri->v0;
-                shape->m_numVertices++;
-            }
-            unsigned int b1 = bitIdx - 1;
-            if (bits[b1 / 31] & (1u << (b1 % 31))) {
-                *verts++ = tri->v1;
-                shape->m_numVertices++;
-            }
-            if (bits[bitIdx / 31] & (1u << (bitIdx % 31))) {
-                *verts++ = tri->v2;
-                shape->m_numVertices++;
-            }
-        }
-    } else {
-        shape->m_numKeys = 1;
-        shape->m_keys = &m_data->m_singleKeys[key - m_data->m_numPieces];
-        shape->m_vertices = verts;
-        shape->m_numVertices = 3;
-        char stackBuf[524];
-        const hkTriangleShape* tri = m_inputMesh->m_container.getChildShape(shape->m_keys[0], stackBuf);
-        verts[0] = tri->v0;
-        verts[1] = tri->v1;
-        verts[2] = tri->v2;
+const hkConvexPieceShape* hkConvexPieceMeshShape::getChildShape(hkpShapeKey key, char* buffer) const
+{
+  hkConvexPieceShape* shape = new (buffer) hkConvexPieceShape(m_radius);
+  shape->m_displayMesh = m_displayMesh;
+  hkVector4* vertices = (hkVector4*)((unsigned)(buffer + sizeof(hkConvexPieceShape) + 15) & ~15);
+  ShapeBuffer triBuffer;
+  if (key < m_convexPieceStream->m_numConvexPieces)
+  {
+    const hkUint32* stream = &m_convexPieceStream->m_convexPieceStream[m_convexPieceStream->m_convexPieceOffsets[key]];
+    shape->m_numDisplayShapeKeys = stream[0]; shape->m_displayShapeKeys = &stream[1];
+    shape->m_vertices = vertices;
+    shape->m_numVertices = 0;
+    for (int i = 0; i < shape->m_numDisplayShapeKeys; i++)
+    {
+      const hkpShapeKey childKey = shape->m_displayShapeKeys[i]; const hkTriangleShape* tri = static_cast<const hkTriangleShape*>(m_displayMesh->getChildShape(childKey, triBuffer));
+      if (isBitSet(stream, i * 3 + 0)) { *vertices = tri->m_vertexA; vertices++; shape->m_numVertices++; }
+      if (isBitSet(stream, i * 3 + 1)) { *vertices = tri->m_vertexB; vertices++; shape->m_numVertices++; }
+      if (isBitSet(stream, i * 3 + 2)) { *vertices = tri->m_vertexC; vertices++; shape->m_numVertices++; }
     }
-    return shape;
+  }
+  else
+  {
+    shape->m_numDisplayShapeKeys = 1;
+    shape->m_displayShapeKeys = &m_convexPieceStream->m_convexPieceSingleTriangles[key - m_convexPieceStream->m_numConvexPieces];
+    shape->m_vertices = vertices;
+    shape->m_numVertices = 3;
+    const hkpShapeKey childKey = shape->m_displayShapeKeys[0]; const hkTriangleShape* tri = static_cast<const hkTriangleShape*>(m_displayMesh->getChildShape(childKey, triBuffer));
+    vertices[0] = tri->m_vertexA; vertices[1] = tri->m_vertexB; vertices[2] = tri->m_vertexC;
+  }
+  return shape;
 }
