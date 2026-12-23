@@ -1,0 +1,2 @@
+009d54e0	100.0	130	3	/O2 /Gy (1310)	improved from 94.4%: 64-bit local for the vcall result (__allmul), as in sister 009d59e0
+009d7b40	100.0	705	105	/O2 /Gy /arch:SSE (1310)	improved from 8.1%: function returns the frame count (eax stays live), MMX loop has its own __m64* input pointer; over the 40-compile budget (97 of these are sink batches of 40)

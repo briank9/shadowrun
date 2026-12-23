@@ -1,4 +1,4 @@
-// STATUS: 94.4%
+// STATUS: MATCH
 // FUNCTION: 0x009d54e0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -73,9 +73,6 @@ struct SrcMem {
     int Audio_ConfigureSampleCursor();
 };
 
-static inline unsigned __int64 Mul64(unsigned __int64 a, unsigned __int64 b) {
-    return a * b;
-}
 
 int SrcMem::Audio_ConfigureSampleCursor() {
     void* pData = m_pCtx->pData;
@@ -115,8 +112,8 @@ int SrcMem::Audio_ConfigureSampleCursor() {
         eRes = 2;
     }
 
-    int uSeek = m_pCtx->GetSeekPos();
-    unsigned int const& uSample = (unsigned int)((unsigned __int64)((__int64)m_pCtx->pFormat->uSampleRate * (__int64)uSeek) / 48000);
+    unsigned __int64 a = m_pCtx->GetSeekPos();
+    unsigned uSample = (unsigned)(a * m_pCtx->pFormat->uSampleRate / 48000);
     m_uCurPos24 = m_uDataOffset34 + uSample * m_uBlockAlign38;
     m_uLoopCnt20 = m_pCtx->uLoopCount;
     return eRes;
