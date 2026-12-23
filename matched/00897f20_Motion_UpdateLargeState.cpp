@@ -1,8 +1,10 @@
-// STATUS: 74.8%
+// STATUS: 80.9% same instructions except: contacts dtor's 3 zero stores are dropped (dead), scratch regs of the last team pair rotated, scalar stack slots permuted
 // FLAGS: /Ox /Gy /EHsc /arch:SSE2 /MD
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
-void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw(); void ExtUse(void*);   // 0x466680
 extern void* DAT_011e86d8;
 
 struct StrBuf {
@@ -29,6 +31,7 @@ struct Pair {
   int a, b;
   Pair& operator=(const Pair& p) { a = p.a; b = p.b; return *this; }
   bool operator==(const Pair& o) const { return a == o.a && b == o.b; }
+  bool operator!=(const Pair& o) const { return a != o.a || b != o.b; }
 };
 extern Pair g_NoTeam;                              // 0x1277b08
 struct Kind { unsigned value; Kind() : value(3) {} Kind(const Kind& k) : value(k.value) {} };
@@ -56,6 +59,10 @@ struct Vec3 {
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
+    Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
+    float LengthSq() const { return x * x + y * y + z * z; }
+    float Length() const { return (float)sqrt(LengthSq()); }
+    void Normalize() { float inv = 1.0f / Length(); x *= inv; y *= inv; z *= inv; }
 };
 struct __declspec(align(16)) Mat { Vec3 axes[3], pos; Vec3 Position() const { return pos; } };
 
@@ -95,6 +102,7 @@ struct OrderFormsrEvent {
   float scale;
   char pad_f8[8];
   OrderFormsrEvent(const Pair& team, const Kind& kind, int n, int a, const Mat& m, int b, int c, void (__cdecl* cb)());  // 0x7f9f50
+  void SetBlend(int b, float s) { blend = b; scale = s; }
   static void* operator new(unsigned size);        // 0x71e280
   static void operator delete(void* p);
 };
@@ -133,7 +141,7 @@ struct Actor {
     int color;
     char pad84[0xf90 - 0x84];
     PlayerRef player;
-    void ProbeBodyPairs(Vector<unsigned>&, Vector<Contact>&, void*, void*);
+    __declspec(noalias) void ProbeBodyPairs(Vector<unsigned>&, Vector<Contact>&, void*, void*);
     Pair GetPair(int);
     Pair GetOtherPair(int);
     bool Active();
@@ -171,12 +179,12 @@ struct Motion {
 void Motion::Motion_UpdateLargeState(int index, void* context, bool busy)
 {
     Settings* settings = (Settings*)ResolveMid(&g_HandleTable[settingsHandle & 0xffff], settingsHandle);
-    Motion* volatile self = this; // Preserve the owner across the event callbacks.
     Actor* actor = (Actor*)ResolveMid(&g_HandleTable[actorHandle & 0xffff], actorHandle);
     if (!actor) return;
 
     Vector<unsigned> hits;
     Vector<Contact> contacts;
+    if (0) ExtUse(&hits);
     actor->ProbeBodyPairs(hits, contacts, data4b8, data4cc);
     Kind first;
     bool have = false;
@@ -216,28 +224,18 @@ probe:
             else event->SetTarget(0, other, actor, context, 0, 0, 0, 1, 0);
             event->color = actor->color;
             event->SetPosition(position);
-            Vec3 delta;
-            delta.x = dst.x - src.x;
-            delta.y = dst.y - src.y;
-            delta.z = dst.z - src.z;
-            float len2 = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
-            float inv = 1.0f / (float)sqrt(len2);
-            Vec3 dir;
-            dir.x = delta.x * inv;
-            dir.y = delta.y * inv;
-            dir.z = delta.z * inv;
+            Vec3 dir = dst - src;
+            dir.Normalize();
             event->SetDirection(dir);
             if (blend) {
-                event->blend = blend;
-                event->scale = scale;
+                event->SetBlend(blend, scale);
             }
             event->Post();
 
             AimRecord record;
-            Motion* owner = self;
-            owner->BuildAimRecord(record, other, index);
-            owner->SendRecord(record);
-            if (!owner->suppress && other->type->IsAncestorOf(g_playerType)) {
+            BuildAimRecord(record, other, index);
+            SendRecord(record);
+            if (!suppress && other->type->IsAncestorOf(g_playerType)) {
                 Player* player = other->player.Get();
                 actor->player.Get();
                 if (player) {
@@ -259,17 +257,21 @@ probe:
             }
         }
     } else {
-        if (!contacts.size() || !pending) goto done;
-        have = false;
-        for (Contact* it = contacts.begin; it != contacts.end && !have; ++it) {
-            first = Wrap_CallWithValue(*it->p, it->index);
+        if (!contacts.size()) goto done;
+        if (!pending) goto done;
+        bool found = false;
+        Contact* it = contacts.begin;
+        while (it != contacts.end && !found) {
+            unsigned v = *it->p;
+            first = Wrap_CallWithValue(v, it->index);
             unsigned code = (first.value >> 2) & 0xffff;
-            if (code != 14 && code != 13) have = true;
+            if (code != 14 && code != 13) found = true;
+            ++it;
         }
-        if (!have) return;
+        if (!found) goto done;
+        _ReadWriteBarrier();
     }
-    Motion* current = self;
-    if (current->pending) {
+    if (pending) {
         Pair pair = g_NoTeam;
         if (settings->custom) {
             pair = actor->GetOtherPair(index);
@@ -277,14 +279,14 @@ probe:
         }
         pair = settings->GetOtherPair(index);
         if (pair == g_NoTeam) goto done;
-spawn:
+spawn: {
         Mat matrix = actor->GetMatrix();
         OrderFormsrEvent* event = new OrderFormsrEvent(pair, first, 3, 0, matrix, 0, 0, Order_Callback);
         if (busy) event->SetTarget(0, actor, actor, 0, 0, context, 0, 1, 0);
         else event->SetTarget(0, actor, actor, context, 0, 0, 0, 1, 0);
         event->color = actor->color;
         event->Post();
-        current->pending = false;
-    }
+        pending = false;
+    } }
 done:;
 }
