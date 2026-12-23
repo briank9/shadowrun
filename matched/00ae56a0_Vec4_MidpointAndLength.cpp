@@ -1,23 +1,17 @@
-// STATUS: 93.4%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <math.h>
 struct __declspec(align(16)) hkVector4 {
-  float v[4];
-  float& operator()(int i) { return v[i]; }
-  const float& operator()(int i) const { return v[i]; }
-  void operator=(const hkVector4& o) { v[0] = o.v[0]; v[1] = o.v[1]; v[2] = o.v[2]; v[3] = o.v[3]; }
-  void setSub4(const hkVector4& a, const hkVector4& b) {
-    v[0] = a.v[0] - b.v[0]; v[1] = a.v[1] - b.v[1]; v[2] = a.v[2] - b.v[2]; v[3] = a.v[3] - b.v[3];
-  }
-  void setAdd4(const hkVector4& a, const hkVector4& b) {
-    v[0] = a.v[0] + b.v[0]; v[1] = a.v[1] + b.v[1]; v[2] = a.v[2] + b.v[2]; v[3] = a.v[3] + b.v[3];
-  }
-  void setMul4(float r, const hkVector4& a) {
-    v[0] = r * a.v[0]; v[1] = r * a.v[1]; v[2] = r * a.v[2]; v[3] = r * a.v[3];
-  }
-  float dot3(const hkVector4& a) const { return v[0] * a.v[0] + v[1] * a.v[1] + v[2] * a.v[2]; }
-  float lengthSquared3() const { return v[0] * v[0] + v[2] * v[1] + v[2] * v[2]; }
-  float length3() const { return sqrtf(lengthSquared3()); }
+  float x, y, z, w;
+  float& operator()(int i) { return (&x)[i]; }
+  const float& operator()(int i) const { return (&x)[i]; }
+  __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+  __forceinline void setMul4(const float& r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+  __forceinline float lengthSquared3() const { return x * x + y * y + z * z; }
+  __forceinline float length3() const { return (float)sqrt(lengthSquared3()); }
 };
 
 // FUNCTION: 00ae56a0

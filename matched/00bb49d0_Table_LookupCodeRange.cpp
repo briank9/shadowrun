@@ -1,5 +1,8 @@
-// STATUS: 50.9% TrueType cmap fmt0/fmt4 lookup; logic right, original spills `start` to the dead code-param slot [ebp+0xc] (seg in ebx), ours keeps start in ebx
+// STATUS: MATCH
+// NOTE: The identical-arm test of seg is a no-code knob: its extra use puts seg in ebx and start in the dead slot of code.
 // FLAGS: /O1 /Oy- /Gy
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Font {
   char pad_0[0x138];
   unsigned char* cmap;   // +0x138
@@ -35,14 +38,18 @@ int __stdcall Table_LookupCodeRange(Font* f, int code) {
     unsigned short* deltas = starts + segCount;
     unsigned short* dp = deltas + seg;
     unsigned short* rp = deltas + (segCount + seg);
-    int ro = BE16(rp);
+    int ro;
+    GetBE16(ro, rp);
     int delta = (short)(((unsigned char*)dp)[0] << 8) | ((unsigned char*)dp)[1];
     if (ro == 0) {
       r = delta + code;
     } else {
-      unsigned char* q = (unsigned char*)rp + ro + (code - start) * 2;
-      r = BE16(q);
-      if (r != 0) r += delta;
+      unsigned short* q = (unsigned short*)((unsigned char*)rp + ro) + (code - start);
+      GetBE16(r, q);
+      if (r != 0) {
+        r += delta;
+        if (seg > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+      }
     }
   }
   return r % 65536;

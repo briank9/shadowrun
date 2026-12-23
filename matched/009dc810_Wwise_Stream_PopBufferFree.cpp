@@ -1,93 +1,65 @@
-// STATUS: 17.9%
-// FUNCTION: 0x009dc810
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-
-struct CRITICAL_SECTION {
-    unsigned char pad[0x18];
-};
-
+typedef unsigned long AkUInt32;
+struct CRITICAL_SECTION { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
 extern "C" {
-__declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-__declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-__declspec(dllimport) int __stdcall SetEvent(void* hEvent);
+    __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
+    __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
+    __declspec(dllimport) int __stdcall SetEvent(void*);
 }
-
-namespace AK {
-namespace MemoryMgr {
-    int __cdecl Free(long in_poolId, void* in_pvMemAddress);
-}
-}
-
-struct BufItem {
-    void* pData;
-    unsigned int uSize;
+namespace AK { namespace MemoryMgr { int Free(long pool, void* p); } }
+struct CAkLock {
+    CRITICAL_SECTION m_cs;
+    void Lock() { EnterCriticalSection(&m_cs); }
+    void Unlock() { LeaveCriticalSection(&m_cs); }
 };
-
-struct BufArray {
-    BufItem* m_pItems;
-    BufItem* m_pEnd;
-
-    void Erase(unsigned int in_uIndex) {
-        BufItem* pItem = m_pItems + in_uIndex;
-        BufItem* pLast = m_pEnd - 1;
-        while (pItem < pLast) {
-            *pItem = *(pItem + 1);
-            ++pItem;
-        }
-        --m_pEnd;
+struct BufEntry { void* ptr; AkUInt32 size; };
+struct Device {
+    char pad00[0x0c];
+    void* hEvent;                // 0x0c
+    char pad10[4];
+    int waiting;                 // 0x14
+    bool memFull;                // 0x18
+    char pad19[0xf];
+    CAkLock lock;                // 0x28
+    char pad40[0x34];
+    long poolId;                 // 0x74
+    __forceinline void FreeBuffer(void* p) {
+        AK::MemoryMgr::Free(poolId, p);
+        SignalMem();
+    }
+    __forceinline void SignalMem() {
+        if (memFull) { memFull = false; if (waiting > 0) SetEvent(hEvent); }
     }
 };
-
-struct DevObj {
-    unsigned char pad00[0x0C];
-    void* m_h0c;
-    unsigned int m_u10;
-    int m_i14;
-    bool m_b18;
-    unsigned char pad19[0x0F];
-    CRITICAL_SECTION m_cs28;
-    unsigned char pad40[0x34];
-    long m_poolId74;
-
-    void SignalIfWaiting() {
-        if (m_b18) {
-            m_b18 = false;
-            if (m_i14 > 0) {
-                SetEvent(m_h0c);
-            }
-        }
-    }
+struct Stream {
+    char pad00[0x70];
+    Device* dev;                 // 0x70
+    char pad74[0xb8 - 0x74];
+    AkUInt32 bufferedSize;       // 0xb8
+    char padbc[8];
+    BufEntry* bufStart;          // 0xc4
+    BufEntry* bufEnd;            // 0xc8
+    unsigned short markIdx;      // 0xcc
+    unsigned char lockedCount;   // 0xce
+    int PopBufferFree(AkUInt32& outSize);
 };
 
-struct StreamObj {
-    unsigned char pad00[0x70];
-    DevObj* m_pDev70;
-    unsigned char pad74[0x44];
-    unsigned int m_uB8;
-    unsigned char padBC[0x08];
-    BufArray m_arrC4;
-    unsigned short m_wCC;
-    unsigned char m_bCE;
-
-    int Stream_PopBufferFree(unsigned int& out_ruSize);
-};
-
-int StreamObj::Stream_PopBufferFree(unsigned int& out_ruSize) {
-    if (m_bCE > 0) {
-        BufItem* pFirst = m_arrC4.m_pItems;
-        unsigned int uSize = pFirst->uSize;
-        out_ruSize = uSize;
-        m_uB8 -= uSize;
-        EnterCriticalSection(&m_pDev70->m_cs28);
-        AK::MemoryMgr::Free(m_pDev70->m_poolId74, pFirst->pData);
-        m_pDev70->SignalIfWaiting();
-        LeaveCriticalSection(&m_pDev70->m_cs28);
-        m_arrC4.Erase(0);
-        --m_bCE;
-        if (m_wCC != 0xffff) {
-            --m_wCC;
-        }
+// FUNCTION: 009dc810
+int Stream::PopBufferFree(AkUInt32& outSize) {
+    if (lockedCount > 0) {
+        BufEntry* it = bufStart;
+        AkUInt32 size = it->size;
+        outSize = size;
+        bufferedSize -= size;
+        dev->lock.Lock();
+        AK::MemoryMgr::Free(dev->poolId, it->ptr); dev->SignalMem();
+        dev->lock.Unlock();
+        BufEntry* last = bufEnd - 1; while (it < last) { *it = it[1]; ++it; }
+        { BufEntry*& e = bufEnd; --e; }
+        --lockedCount;
+        if (markIdx != 0xffff) --markIdx;
         return 1;
     }
     return 2;

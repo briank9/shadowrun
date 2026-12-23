@@ -1,0 +1,3 @@
+00adf0a0	100.0	60	2	/O2 /Gy	improved from 34.6%: MATCH; constcheck and refcheck clean; stock hkpWorldConstraintUtil::removeModifier; child type read into an unsigned short local; TlsGetValue result in a local before the size read (seconds estimated)
+00b39c70	100.0	120	2	/O2 /Gy	improved from 33.6%: MATCH; constcheck and refcheck clean; hkBool by hidden return, res && call, const n; J_ on the inner loop count keeps the n > 0 test (knob) (seconds estimated)
+00bb49d0	100.0	240	5	/O1 /Oy- /Gy	improved from 50.9%: MATCH; constcheck and refcheck clean; identical-arm test of seg after r += delta puts seg in ebx and start in the dead code slot (knob) (seconds estimated)

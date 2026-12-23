@@ -1,4 +1,5 @@
-// STATUS: 39.3% structure/EH/states exact; orig caches const 1 in ebx (state + cmp word) and releases the lock as mov eax,[g]; lea ecx,[eax+0x130] (known LTCG shape); score low only from the extra push ebx shift
+// STATUS: 61.1% every instruction right except constant 1: original keeps it in ebx (EH state twice, cmp word), ours uses immediates; a dead (int)p > 1 test after the release gives ebx but leaves one extra cmp
+// NOTE: the lock release reads g_mgr through a volatile pointer to force the second load the original has (a no-code knob).
 // sr::Phenomena::~Phenomena: listener ref at +0x70 (unregistered under the global sync lock when shared),
 // then the tree at +0x2c (_Tidy: erase(begin,end), free head), then the Component base dtor.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -16,7 +17,7 @@ struct Mgr { char pad_0[0x130]; Sync sync; char pad_134[0x154 - 0x134]; Listener
 extern Mgr* g_mgr;
 struct Lock {
   Lock() { g_mgr->sync.Enter(); }
-  ~Lock() { g_mgr->sync.Leave(); }
+  ~Lock() { Mgr* w = *(Mgr* volatile*)&g_mgr; w->sync.Leave(); }
 };
 
 struct ListenerRef {

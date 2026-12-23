@@ -1,4 +1,6 @@
-// STATUS: 38.1% - unneeded volatile removed; callee-saved regs rotated (orig m=ebp n=ebx l=edi j=esi), out in edx; non-volatile c gives right m/n regs but adds a loop-alignment pad (34.5%)
+// STATUS: MATCH
+// NOTE: no-code knobs: volatile self copy (stops loop padding), J_ joins, barrier branches on j (adds uses), and the swapped base/index in the flag read.
+struct HB { bool v; HB() {} HB(bool b) : v(b) {} operator bool() const { return v; } };
 struct Entry {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -13,7 +15,9 @@ struct Entry {
 struct EntryList {
     int Pool_ReleaseInactiveNodes();
     Entry* List_GetNthValidEntry(int n);
+    __forceinline int Count();
 };
+__forceinline int EntryList::Count() { int c = 0; int n = Pool_ReleaseInactiveNodes(); for (int j = 0; j < n; ++j) if (List_GetNthValidEntry(j)->Passes()) ++c; return c; }
 struct Player {
     char pad_0[0x1c];
     EntryList list;
@@ -38,7 +42,7 @@ struct Mgr {
 };
 struct Cfg {
     char pad_0;
-    char flags[0x1b];
+    struct B { char f; }; union { char flags[0x1b]; B b[0x1b]; };
     int idx;    // +0x1c
     bool Cur() const { return flags[idx] != 0; }
 };
@@ -49,37 +53,40 @@ extern Cfg* g_cfg;
 struct Obj {
     char pad_0[0x70];
     int threshold;   // +0x70
+    HB Check_AllPlayersMeetThresholdH(); bool Check_AllPlayersMeetThresholdR();
     void Check_AllPlayersMeetThreshold(bool* out);
-    static __forceinline int Count(EntryList* pl) {
-        EntryList& l = *pl;
-        int n = l.Pool_ReleaseInactiveNodes();
+    static __forceinline int CountA(EntryList* l) {
+        int n = l->Pool_ReleaseInactiveNodes();
         int c = 0;
-        for (int j = 0; j < n; j++) {
-            if (l.List_GetNthValidEntry(j)->Passes())
-                c++;
-        }
+        for (int j = 0; j < n; ++j) if (l->List_GetNthValidEntry(j)->Passes()) ++c;
         return c;
+    }
+    static __forceinline void CountB(EntryList* l, int& c) {
+        int n = l->Pool_ReleaseInactiveNodes();
+        c = 0;
+        for (int j = 0; j < n; ++j) if (l->List_GetNthValidEntry(j)->Passes()) ++c;
     }
 };
 
+#include <intrin.h>
+struct Thr { Mgr* m; EntryList* GL(int i) { return &m->HandleTable_ResolveIndexed(i)->list; } };
+#include <intrin.h>
+struct Cnt { int n; Cnt() : n(0) {} __forceinline void Add(Entry* e) { if (e->Passes()) ++n; } };
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__forceinline bool Cur2(const Cfg* c, int i) { return c->flags[i] != 0; }
+__forceinline bool Cur3(const char* c, int i) { return c[i] != 0; }
 // FUNCTION: 008c9140
 void Obj::Check_AllPlayersMeetThreshold(bool* out)
 {
     *out = true;
-    Mgr* m = g_mgr;
-    if (g_mode == 1 && g_cfg->Cur()) {
-        for (int i = 0; i < m->GetCount(); i++) {
-            EntryList* l = m->HandleTable_ResolveIndexed(i)->GetList();
+    Mgr* m = g_mgr; Obj* volatile self = this;
+    if (g_mode == 1 && ((char*)J_(g_cfg->idx))[J_((int)g_cfg) + 1] != 0) {
+        for (int i = 0; i < m->GetCount(); ++i) {
+            EntryList* l = &J_(m->HandleTable_ResolveIndexed(i))->list;
             int n = l->Pool_ReleaseInactiveNodes();
-            volatile int c = 0;
-            for (int j = 0; j < n; j++) {
-                if (l->List_GetNthValidEntry(j)->Passes())
-                    c++;
-            }
-            if (c < threshold)
-                *out = false;
+            int c = 0;
+            for (int j = 0; j < n; ++j) { if (l->List_GetNthValidEntry(j)->Passes()) ++c; if (j > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();if (j > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); }
+            if (c < self->threshold) *out = false;
         }
-    } else {
-        *out = false;
-    }
+    } else *out = false;
 }

@@ -1,4 +1,11 @@
-// STATUS: 75.0% only diff: original stores Slot.value via `lea eax,[eax+ebx+8]; mov [eax],ecx` (ours folds the address into the mov; 2-byte shift after)
+// STATUS: MATCH
+// NOTE: J_ (x ? x : x) is a no-code knob that keeps the address of the slot value in a register.
+// OLD: 75.0% only diff: original stores Slot.value via `lea eax,[eax+ebx+8]; mov [eax],ecx` (ours folds the address into the mov; 2-byte shift after)
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__forceinline void SetI(int* p, int v) { *p = v; }
+__forceinline void SetR(int& p, const int& v) { p = v; }
 struct Src {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -51,7 +58,7 @@ void Table::UpdateEntryFromQuery(int idx, Src* o) {
   if (id < entries.size()) {
     double t = g_clock->now;
     entries[*o->GetId()].slots[idx].time = t;
-    entries[*o->GetId()].slots[idx].value = o->value;
+    *J_(&entries[*o->GetId()].slots[idx].value) = o->value;
     double t2 = g_clock->now;
     times[*o->GetId()] = t2;
   }

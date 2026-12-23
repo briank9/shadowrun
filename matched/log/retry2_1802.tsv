@@ -1,0 +1,3 @@
+00578170	100.0	240	7	default	improved from 86.2%: MATCH; constcheck and refcheck clean; inline helper that owns n=0x100 and returns it; J_ and barriers on d and s (knobs) (seconds estimated)
+009adee0	100.0	150	3	/O2 /Gy	improved from 27.6%: MATCH; constcheck and refcheck clean; outer result eR=1 separate from inner eRes, one shared exit (seconds estimated)
+00af2490	20.0	60	1	/O2 /Gy /QIfist	unchanged: original is the Havok hkToIntFast inline asm (fistp dword in dead arg slots); 8 cast and volatile forms all give fistp qword (seconds estimated)
