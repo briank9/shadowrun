@@ -1,6 +1,7 @@
-// STATUS: 99.3% same code and length; only 8 stack displacements differ (the deadline shares a slot with the last lock guard instead of the third iterator)
+// STATUS: MATCH
 // DOES: [Objects] Shuts the game world down: waits up to 60 seconds for pending work, empties the object caches, signals the worker threads to stop, clears the players and lists, and removes the class load callbacks.
-// NOTE: no-code knob: Touch2 and the range check in Counts::At are inline tests that are always false; they only keep the dead stores of 0 and of the count table that the original also has.
+// FILLER: Touch2(&dead, false) is an inline test that is never true; it only keeps the store of 0 to `dead` that the original also has (the real use of that variable is unknown).
+// NOTE: the range check in Counts::At folds away in the same way and keeps the stores of the count table.
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);
@@ -201,8 +202,6 @@ void Escape(volatile int* p);
 __forceinline void Touch2(volatile int* p, bool b) { if (b) Escape(p); }
 __forceinline void ClearSlots()
 {
-    int dead = 0;
-    Touch2(&dead, false);
     for (int i = 0; i < 91; i++) {
         if (g_slots->b[i] <= 0)
             g_slots->a[i] = 0;
@@ -237,40 +236,45 @@ void Worker::Loop(bool shutdown)
                 break;
         }
     }
-    Item* e = 0;
     if (f230)
         Stop230();
-    ClearSlots();
-    if (g_sync) {
-        g_sync->ResetLists();
-        while (g_sync->busy)
-            Sleep(5);
+    Players* pl;
+    {
+        Item* e;
+        int dead = 0;
+        Touch2(&dead, false);
+        ClearSlots();
+        if (g_sync) {
+            g_sync->ResetLists();
+            while (g_sync->busy)
+                Sleep(5);
+        }
+        if (g_slotTables)
+            g_slotTables->Reset();
+        pl = g_players;
+        CacheIter it1(&pl->c9c);
+        it1.Reset();
+        for (e = it1.Next(); e != 0; e = it1.Next()) {
+            it1.Release();
+            e->SetFlagAndUpdate();
+        }
+        pl->c9c.Clear();
+        pl->Unlink();
+        CacheIter it2(&pl->cac);
+        it2.Reset();
+        for (e = it2.Next(); e != 0; e = it2.Next()) {
+            it2.Release();
+            e->SetFlagAndUpdate();
+        }
+        pl->cac.Clear();
+        CacheIter it3(&pl->cbc);
+        it3.Reset();
+        for (e = it3.Next(); e != 0; e = it3.Next()) {
+            it3.Release();
+            e->SetFlagAndUpdate();
+        }
+        pl->cbc.Clear();
     }
-    if (g_slotTables)
-        g_slotTables->Reset();
-    Players* pl = g_players;
-    CacheIter it1(&pl->c9c);
-    it1.Reset();
-    for (e = it1.Next(); e != 0; e = it1.Next()) {
-        it1.Release();
-        e->SetFlagAndUpdate();
-    }
-    pl->c9c.Clear();
-    pl->Unlink();
-    CacheIter it2(&pl->cac);
-    it2.Reset();
-    for (e = it2.Next(); e != 0; e = it2.Next()) {
-        it2.Release();
-        e->SetFlagAndUpdate();
-    }
-    pl->cac.Clear();
-    CacheIter it3(&pl->cbc);
-    it3.Reset();
-    for (e = it3.Next(); e != 0; e = it3.Next()) {
-        it3.Release();
-        e->SetFlagAndUpdate();
-    }
-    pl->cbc.Clear();
     Worker2* w = g_worker2;
     Ring* ring = w->ring;
     if (ring)

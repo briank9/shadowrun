@@ -3837,3 +3837,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Order of the 1/w products -> `void Project(Vec3& o) const { o = *this * (one / w); }`. Load order in the matrix product -> `at(i,j) * p[k] + ... * p.W()`.
 - Twins need not share one form: separate `c0..c4` in 006cfed0 and 006d2cc0, an array `c[n]` in 006cdf00 and 006cb9b0. Search natural forms with zero dummy locals and score each region separately; that gained more than any pin.
 - OPEN, matched/scratch/hard_tubes/notes.md: load order of 1.0f against the matrix value in row 3 of `Mat44::Build`.
+
+## LESSONS: SLOT SHARING IN GAME CODE (Dec 23; 0074de10 99.3 -> 100%, 007cfbb0 99.9, 008f23a0 99.1, 0072d680 98.8%)
+- An address-taken local keeps its slot for its whole block. Slots shared with the wrong partner -> other block nesting, for example one block around several objects (0074de10), or locals declared before the `for` (007cfbb0).
+- Wrong slot of an unnamed by-reference temporary -> a named local declared outside the loop (007cfbb0).
+- Vec3 slots follow the number of real memory references: one variable reused for two roles adds up and moves to a lower slot (008f23a0).
+- `mov eax,[ebp]; mov edx,[eax+N]; call edx` with eax and edx swapped -> a getter instead of the field in the compare before it. Two globals loaded A, B but stored B, A -> assign B first (0072d680).
+- insndiff masks rows with relocations: swapped vtable stores show only in check.py's own listing (0072d680).
+- OPEN, matched/scratch/hard_near_e/notes.md: 007cfbb0 compare reads [this+60h]; 008befb0 which x offset stays in a register.

@@ -1,6 +1,4 @@
-// STATUS: 98.4% only stack slots of user / key8 / svc / joined and two register choices differ; the `volatile` user copy and the `svr` reference are stand-ins that only keep both variables in memory, the original form is unknown
-// NAME: Net_JoinPlayer (own name; the file name, a std::bad_alloc constructor, is wrong)
-// DOES: [Network] Adds or updates a joining player: reads the user's team, class and identifiers under the network lock, looks for an existing player with the same user id, creates or updates it, queues change events, writes a log line and hands over the player's position.
+// STATUS: 98.8% only the stack slots of user / key8 / svc / joined and the operand order of one lea differ; the `volatile` user copy and the `svr` reference are stand-ins that only keep both variables in memory (original: svc stays alive to the end of the function)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 namespace std {
@@ -224,8 +222,8 @@ Player* __stdcall Net_JoinPlayer(User* user_)
   key8.lo = 0; key8.hi = 0;
   Player* found = 0;
   bool joined = false;
-  TeamIdentifier team;
   RaceIdentifier race;
+  TeamIdentifier team;
   int f0;
   SOW* sow;
   Svc* svc;
@@ -234,8 +232,8 @@ Player* __stdcall Net_JoinPlayer(User* user_)
     LockGuard g;
     GameUser* gu = g_193e520.CastUser(user_);
     GameClient* client = g_193e520.CastClient(&gu->fa8);
-    svr = g_127905c;
     sow = g_1279074;
+    svr = g_127905c;
     unsigned idx = gu->race.id;
     if (idx >= svc->Count()) idx = 0;
     int m = svc->mode;
@@ -266,7 +264,7 @@ Player* __stdcall Net_JoinPlayer(User* user_)
   if (found == 0) {
     found = Player_Create(&pid, *user, f0, info.s, &key8, c, &conn, 0, kind, b, a);
   } else {
-    if (found->f128 != c.v) changed = true;
+    if (found->F128() != c.v) changed = true;
     if (*found->Key() != key8) changed = true;
     for (int i = 0; i < 10; i++) a[i] = found->GetA(i + 10);
     for (int j = 0; j < 9; j++) b[j] = found->GetB(j);

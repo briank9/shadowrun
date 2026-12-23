@@ -1,4 +1,5 @@
-// STATUS: 98.4% same instructions, same length; only stack slots differ: original order start, d, e, c (e at +0x18), ours e, start, d, c
+// STATUS: 99.1% same instructions, same length; only the stack slots of `d` and `e` are swapped (original d at +0x0c, e at +0x18)
+// DOES: [Math] Finds the point on a segment closest to a line (outPoint), and the point reached from there by moving towards the line by at most maxDist (outOffset).
 #include <math.h>
 struct Vec3 {
     float x, y, z;
@@ -19,18 +20,18 @@ __forceinline void Cross(Vec3& r, const Vec3& a, const Vec3& b) { r.x = a.y * b.
 void Geom_ClosestPointOnRay(const Vec3* p, const Vec3* n, int unused, const Vec3* a, const Vec3* b,
                             float maxDist, Vec3* outOffset, Vec3* outPoint)
 {
+    Vec3 d;
     Vec3 start(*a);
     Vec3 e = *b - *a;
     Vec3 c;
     Cross(c, e, *n);
     float lenSq = c.LengthSq();
     if (lenSq > 0.0f) {
-        Vec3 d = *p - start;
-        Vec3 q;
-        q.x = n->z * d.y - n->y * d.z;
-        q.y = n->x * d.z - n->z * d.x;
-        q.z = n->y * d.x - n->x * d.y;
-        float t = c.Dot(q) / lenSq;
+        d = *p - start;
+        start.x = n->z * d.y - n->y * d.z;
+        start.y = n->x * d.z - n->z * d.x;
+        start.z = n->y * d.x - n->x * d.y;
+        float t = c.Dot(start) / lenSq;
         if (t < 0.0f)
             t = 0.0f;
         else if (t > 1.0f)
@@ -43,16 +44,16 @@ void Geom_ClosestPointOnRay(const Vec3* p, const Vec3* n, int unused, const Vec3
         *outPoint = *a;
     }
     const Vec3& N = *n;
-    Vec3 w = *outPoint - *p;
-    float s = -N.Dot(w);
-    w.x += N.x * s;
-    w.y += N.y * s;
-    w.z += N.z * s;
-    float len = (float)sqrt((double)w.LengthSq());
+    c = *outPoint - *p;
+    float s = -N.Dot(c);
+    c.x += N.x * s;
+    c.y += N.y * s;
+    c.z += N.z * s;
+    float len = (float)sqrt((double)c.LengthSq());
     if (len > maxDist) {
         maxDist = maxDist / len;
-        w *= maxDist;
+        c *= maxDist;
     }
     Vec3 r = *outPoint;
-    Sub(*outOffset, r, w);
+    Sub(*outOffset, r, c);
 }

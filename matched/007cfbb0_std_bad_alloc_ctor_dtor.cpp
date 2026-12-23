@@ -1,4 +1,4 @@
-// STATUS: 99.6% about 10 of 489 rows differ: the count compare reads layout->count, the original reads the member (that form moves 1 and 6 to other registers); slots of fov, aspect and a rotated
+// STATUS: 99.9% one instruction differs: the count compare reads layout->count, the original reads the member `count` (written that way, the constants 1 and 6 move to other registers)
 // DOES: [Rendering] Loads the loading-screen state: sizes the split-screen layout, sets up one camera per local player and queues the level loading work.
 // NAME: AppState::LoadLoadingState
 // AppState loading screen entry. The return ends at 0x7d02a3, followed by the switch table.
@@ -108,7 +108,7 @@ count = n; int slot = Index(n, current); index = slot; Update();
     }
 };
 extern Layout* g_layout; // 0x1279898
-struct Angle { float value; Angle(float v) : value(v) {} };
+struct Angle { float value; Angle() {} Angle(float v) : value(v) {} };
 struct Camera {
     char pad0[0x18c];
     int x, y, width, height;
@@ -282,6 +282,8 @@ void AppState::LoadLoadingState(int)
         case 3: g_manager->SetLayout(2); break;
         case 4: g_manager->SetLayout(3); break;
         }
+        float a, b;
+        Angle angle;
         for (int i = 0; i < count; ++i) {
             int n = layout->Index(layout->count, i);
             float fov = layout->slots[n].fov;
@@ -289,9 +291,10 @@ void AppState::LoadLoadingState(int)
             float aspect = layout->slots[m].aspect;
             unsigned* h = &cameras[i];
             Camera* camera = Resolve<Camera>(&g_HandleTable[*h & 0xffff], *h);
-            float a, b, c, d;
+            float c, d;
             camera->GetRecordFields(&a, &b, &c, &d, 0);
-            camera->BuildPerspective(a, b, fov, aspect, 0);
+            angle = Angle(fov);
+            camera->BuildPerspective(a, b, angle, aspect, 0);
             layout->Select(count, i);
             Viewport& vp = layout->slots[layout->index];
             camera->SetViewport(vp.x, vp.y, vp.width, vp.height);
