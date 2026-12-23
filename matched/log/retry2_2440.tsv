@@ -1,0 +1,1 @@
+00af0260	86.0	137	294	/O2 /Gy /GS- /QIfist /EHs-c-	improved from 14.1%: code complete, same size 841; left: inline-asm hkToIntFast (fistp dword, ours qword), its slot and the fld order next to it

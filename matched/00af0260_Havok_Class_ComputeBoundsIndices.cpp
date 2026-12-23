@@ -1,132 +1,76 @@
-// FUNCTION: 00af0260
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-
+// STATUS: 86.0% code complete, same size; only Havok's inline-asm hkToIntFast differs (fistp dword, ours /QIfist fistp qword), the hx/int temp slot and the fld order next to it
+// NOTE: the vectors sit in one local struct only to get the original stack slot order
+// FLAGS: /O2 /Gy /GS- /QIfist /EHs-c-
 #include <math.h>
 
-struct __declspec(align(16)) hkVec4 {
+namespace hkMath {
+    inline float fabs(float r) { return fabsf(r); }
+}
+__forceinline int hkToIntFast(float r) { volatile float v = r; return (int)v; }
+
+struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };
-
 struct hkTransform {
-    hkVec4 c0;
-    hkVec4 c1;
-    hkVec4 c2;
-    hkVec4 t;
+    hkVector4 col0, col1, col2, t;
 };
-
-struct hkGridInfo {
-    unsigned char pad0[0x10];
-    float m_origin[3];      // +0x10..+0x1b
-    float m_invCellSize;    // +0x1c
-    void* m_p20;            // +0x20
+struct Grid {
+    char pad_0[0x10];
+    float origin[3];   // +0x10
+    float scale;       // +0x1c
+    const unsigned char* code;   // +0x20
 };
-
-struct hkBoundsLocal {
-    int hi[3];
-    int pad0c;
-    int lo[3];
-    int pad1c;
+struct __declspec(align(16)) CellQuery {
+    int hi[4];
+    int lo[4];
     int z[6];
 };
-
-extern "C" void __cdecl hk_00aefae0(hkBoundsLocal* b, void* p20, int flag);
-
-struct hkBoundsObj {
-    void* m_00;             // +0x00
-    unsigned int pad04[3];
-    int m_maxX;             // +0x10
-    int m_maxY;             // +0x14
-    int m_maxZ;             // +0x18
-    int pad1c;
-    int m_minX;             // +0x20
-    int m_minY;             // +0x24
-    int m_minZ;             // +0x28
-    int pad2c;
-    hkGridInfo* m_grid;     // +0x30
-
-    void ComputeBoundsIndices(hkGridInfo* grid, const hkTransform* xf, const hkVec4* halfExt, float radius, void* p0);
+struct GridRange;
+struct GridRange {
+    void* f0;
+    int pad_4[3];
+    int hi[4];      // +0x10
+    int lo[4];      // +0x20
+    Grid* grid;     // +0x30
+    void queryRecurse(const CellQuery* q, const unsigned char* code, int chunk);   // 00aefae0
+    void query(Grid* g, const hkTransform* m, const float* he, float tol, void* out);
 };
 
-static __forceinline float hkFabs(float f) {
-    return (float)fabs((double)f);
-}
-
-static __forceinline int hkMathFloatToInt(float f) {
-    return (int)f;
-}
-
-void hkBoundsObj::ComputeBoundsIndices(hkGridInfo* grid, const hkTransform* xf, const hkVec4* halfExt, float radius, void* p0) {
-    m_00 = p0;
-    m_grid = grid;
-
-    float hx = halfExt->x;
-    float hy = halfExt->y;
-    float hz = halfExt->z;
-
-    hkVec4 r0, r1, r2;
-    r0.x = xf->c0.x * hx;
-    r0.y = xf->c0.y * hx;
-    r0.z = xf->c0.z * hx;
-
-    r1.x = xf->c1.x * hy;
-    r1.y = xf->c1.y * hy;
-    r1.z = xf->c1.z * hy;
-
-    r2.x = xf->c2.x * hz;
-    r2.y = xf->c2.y * hz;
-    r2.z = xf->c2.z * hz;
-
-    r0.x = hkFabs(r0.x);
-    r0.y = hkFabs(r0.y);
-    r0.z = hkFabs(r0.z);
-
-    r1.x = hkFabs(r1.x);
-    r1.y = hkFabs(r1.y);
-    r1.z = hkFabs(r1.z);
-
-    r2.x = hkFabs(r2.x);
-    r2.y = hkFabs(r2.y);
-    r2.z = hkFabs(r2.z);
-
-    hkVec4 ext;
-    ext.x = r1.x + r0.x + r2.x + radius;
-    ext.y = r1.y + r0.y + r2.y + radius;
-    ext.z = r1.z + r0.z + r2.z + radius;
-
-    hkVec4 negExt;
-    negExt.x = -ext.x;
-    negExt.y = -ext.y;
-    negExt.z = -ext.z;
-
-    hkVec4 maxV, minV;
-    maxV.x = xf->t.x + ext.x;
-    maxV.y = xf->t.y + ext.y;
-    maxV.z = xf->t.z + ext.z;
-
-    minV.x = xf->t.x + negExt.x;
-    minV.y = xf->t.y + negExt.y;
-    minV.z = xf->t.z + negExt.z;
-
-    m_minX = hkMathFloatToInt((minV.x - m_grid->m_origin[0]) * m_grid->m_invCellSize) - 1;
-    m_maxX = hkMathFloatToInt((maxV.x - m_grid->m_origin[0]) * m_grid->m_invCellSize) + 1;
-    m_minY = hkMathFloatToInt((minV.y - m_grid->m_origin[1]) * m_grid->m_invCellSize) - 1;
-    m_maxY = hkMathFloatToInt((maxV.y - m_grid->m_origin[1]) * m_grid->m_invCellSize) + 1;
-    m_minZ = hkMathFloatToInt((minV.z - m_grid->m_origin[2]) * m_grid->m_invCellSize) - 1;
-    m_maxZ = hkMathFloatToInt((maxV.z - m_grid->m_origin[2]) * m_grid->m_invCellSize) + 1;
-
-    hkBoundsLocal local;
-    local.lo[0] = (short)(m_minX >> 16);
-    local.hi[0] = (short)(m_maxX >> 16) + 1;
-    local.lo[1] = (short)(m_minY >> 16);
-    local.hi[1] = (short)(m_maxY >> 16) + 1;
-    local.lo[2] = (short)(m_minZ >> 16);
-    local.hi[2] = (short)(m_maxZ >> 16) + 1;
-    local.z[0] = 0;
-    local.z[1] = 0;
-    local.z[2] = 0;
-    local.z[3] = 0;
-    local.z[4] = 0;
-    local.z[5] = 0;
-
-    hk_00aefae0(&local, m_grid->m_p20, 0);
+__forceinline void Vaddp(hkVector4& r, const hkVector4& a, const hkVector4& b) { float x = a.x + b.x, y = a.y + b.y, z = a.z + b.z; r.x = x; r.y = y; r.z = z; }
+// FUNCTION: 00af0260
+void GridRange::query(Grid* g, const hkTransform* m, const float* he, float tol, void* out)
+{
+    f0 = out;
+    grid = g;
+    struct __declspec(align(16)) { hkVector4 e, n, a, b; } s;
+    float hx = he[0];
+    float hy = he[1];
+    float hz = he[2];
+    s.a.x = m->col0.x * hx; s.a.y = m->col0.y * hx; s.a.z = m->col0.z * hx;
+    s.b.x = m->col1.x * hy; s.b.y = m->col1.y * hy; s.b.z = m->col1.z * hy;
+    s.n.x = m->col2.x * hz; s.n.y = m->col2.y * hz; s.n.z = m->col2.z * hz;
+    s.a.x = hkMath::fabs(s.a.x); s.a.y = hkMath::fabs(s.a.y); s.a.z = hkMath::fabs(s.a.z);
+    s.b.x = hkMath::fabs(s.b.x); s.b.y = hkMath::fabs(s.b.y); s.b.z = hkMath::fabs(s.b.z);
+    s.n.x = hkMath::fabs(s.n.x); s.n.y = hkMath::fabs(s.n.y); s.n.z = hkMath::fabs(s.n.z);
+    s.e.x = s.b.x + s.a.x; s.e.y = s.b.y + s.a.y; s.e.z = s.b.z + s.a.z;
+    s.e.x = s.e.x + s.n.x; s.e.y = s.e.y + s.n.y; s.e.z = s.e.z + s.n.z;
+    s.e.x = s.e.x + tol; s.e.y = s.e.y + tol; s.e.z = s.e.z + tol;
+    s.n.x = -s.e.x; s.n.y = -s.e.y; s.n.z = -s.e.z;
+    s.e.x = s.e.x + m->t.x; s.e.y = s.e.y + m->t.y; s.e.z = s.e.z + m->t.z;
+    Vaddp(s.n, m->t, s.n);  
+    lo[0] = hkToIntFast((s.n.x - grid->origin[0]) * grid->scale) + -1;
+    hi[0] = hkToIntFast((s.e.x - grid->origin[0]) * grid->scale) + 1;
+    lo[1] = hkToIntFast((s.n.y - grid->origin[1]) * grid->scale) + -1;
+    hi[1] = hkToIntFast((s.e.y - grid->origin[1]) * grid->scale) + 1;
+    lo[2] = hkToIntFast((s.n.z - grid->origin[2]) * grid->scale) + -1;
+    hi[2] = hkToIntFast((s.e.z - grid->origin[2]) * grid->scale) + 1;
+    CellQuery q;
+    q.lo[0] = lo[0] >> 16;
+    q.hi[0] = (hi[0] >> 16) + 1;
+    q.lo[1] = lo[1] >> 16;
+    q.hi[1] = (hi[1] >> 16) + 1;
+    q.lo[2] = lo[2] >> 16;
+    q.hi[2] = (hi[2] >> 16) + 1;
+    q.z[0] = 0; q.z[1] = 0; q.z[2] = 0; q.z[3] = 0; q.z[4] = 0; q.z[5] = 0;
+    queryRecurse(&q, grid->code, 0);
 }
