@@ -1,0 +1,1 @@
+007737f0	100.0	1500	2100	default	improved from 33.4%: MATCH. Plain for loop, both GetPosition() and GetPath()->Get() results in named locals (this removed the persistent zero register), Point() getter on the context for the call argument. Seconds and compiles estimated

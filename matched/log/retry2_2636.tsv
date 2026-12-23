@@ -1,0 +1,1 @@
+00754680	96.7	2100	2600	default	improved from 91.0%: LOG_MONEY as plain block instead of do-while(0), size right and no masked differences; left: pure register swap (this in edi and amount in ebx in the original). Seconds and compiles estimated

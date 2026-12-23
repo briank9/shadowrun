@@ -1,4 +1,4 @@
-// STATUS: 91.0% volatile static cache in LOG_MONEY fixed the string-temp slots and size; left: this in ebx vs edi (amount swapped), 3 slot offsets
+// STATUS: 96.7% LOG_MONEY as plain block (not do-while) fixed all slots and size; left: pure register swap, this in edi and amount in ebx
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };
@@ -59,7 +59,7 @@ struct Player {
 struct PlayerList { Player* Find(const Identifier* id); };  // 0x4ec640
 extern PlayerList* g_players;                               // 0x1279074
 
-#define LOG_MONEY(value) do { \
+#define LOG_MONEY(value) { \
     static LogChannel* volatile cache; \
     LogChannel* ch = cache; \
     if (!ch) { \
@@ -74,7 +74,7 @@ extern PlayerList* g_players;                               // 0x1279074
     } \
     if (ch->Enabled()) \
         Log_FormatMessage(ch, "%S,%S,%d,%d", p->Name(), p->ReasonName(reason).Str(), value, detail); \
-} while (0)
+}
 
 struct Srm {
     char pad_0[0x19c];

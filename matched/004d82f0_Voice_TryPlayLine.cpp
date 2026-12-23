@@ -1,5 +1,7 @@
-// STATUS: 23.0%
-// FLAGS: /O2 /Gy /EHsc /MD
+// STATUS: 94.3% volatile static cache, repeater local inside the log macro, right size; left: ebx and edi swapped between dst and its id
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// NOTE: J_() is a no-code helper that only steers register choice
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct LogObj {
   char pad_0[9];
   char f9;
@@ -26,8 +28,8 @@ void __stdcall CritSect_EnterAddRef();
 void __stdcall CritSection_ReleaseRef();
 int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
 
-#define LOG_VOICE(EN, level, ...) do { \
-  static LogSlot* cached; \
+#define LOG_VOICE(EN, level, ...) { \
+  static LogSlot* volatile cached; \
   LogSlot* log = cached; \
   if (log == 0) { \
     CritSect_EnterAddRef(); \
@@ -40,7 +42,23 @@ int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);
     CritSection_ReleaseRef(); \
   } \
   if (log->EN()) Log_PrintFormatted(log, __VA_ARGS__); \
-} while (0)
+}
+
+#define LOG_VOICER(EN, level, ...) { \
+  static LogSlot* volatile cached; \
+  LogSlot* log = cached; \
+  if (log == 0) { \
+    CritSect_EnterAddRef(); \
+    log = cached; \
+    if (log == 0) { \
+      static LogSlot slot(level, "voice"); \
+      log = &slot; \
+      cached = log; \
+    } \
+    CritSection_ReleaseRef(); \
+  } \
+  if (log->EN()) { Client* r = J_(rep); Log_PrintFormatted(log, __VA_ARGS__); } \
+}
 
 struct Named {
   virtual void BuildName();
@@ -59,6 +77,7 @@ struct Client {
   char pad_1b2[0x1c0 - 0x1b2];
   unsigned conn;               // +0x1c0
   unsigned Id() const { return id; }
+  bool IsServer() const { return isServer; }
   unsigned Conn() const { return conn; }
 };
 
@@ -103,7 +122,7 @@ void VoiceMgr::TryPlayLine(Router* router, Client* src, Client* dst, VoiceMap* m
   double now = g_timer->now;
   if (rep == 0) {
     if (now - times[idx] > 5.0) {
-      if (src->isServer) {
+      if (src->IsServer()) {
         LOG_VOICE(Enabled, 1, "Voice> No repeater found for Client #%u [connectivity 0x%0x, server, %s] to Client #%u [%s]",
                   a, src->Conn(), src->named.Name(), dst->Id(), dst->named.Name());
       } else {
@@ -116,12 +135,10 @@ void VoiceMgr::TryPlayLine(Router* router, Client* src, Client* dst, VoiceMap* m
   }
   if (rep != dst) {
     if (now - times[idx] > 5.0) {
-      if (src->isServer) {
-        LOG_VOICE(EnabledOOL, 0, "Voice> Using Client #%u [%s, connectivity 0x%0x] as repeater for Client #%u [server, %s, connectivity 0x%0x] to Client #%u [%s]",
-                  rep->Id(), rep->named.NameOOL(), rep->Conn(), src->Id(), src->named.NameOOL(), src->Conn(), dst->Id(), dst->named.NameOOL());
+      if (src->IsServer()) {
+        LOG_VOICER(EnabledOOL, 0, "Voice> Using Client #%u [%s, connectivity 0x%0x] as repeater for Client #%u [server, %s, connectivity 0x%0x] to Client #%u [%s]", r->Id(), r->named.NameOOL(), r->Conn(), src->Id(), src->named.NameOOL(), src->Conn(), dst->Id(), dst->named.NameOOL());
       } else {
-        LOG_VOICE(EnabledOOL, 0, "Voice> Using Client #%u [%s, connectivity 0x%0x] as repeater for Client #%u [%s, connectivity 0x%0x] to Client #%u [%s]",
-                  rep->Id(), rep->named.NameOOL(), rep->Conn(), src->Id(), src->named.NameOOL(), src->Conn(), dst->Id(), dst->named.NameOOL());
+        LOG_VOICER(EnabledOOL, 0, "Voice> Using Client #%u [%s, connectivity 0x%0x] as repeater for Client #%u [%s, connectivity 0x%0x] to Client #%u [%s]", r->Id(), r->named.NameOOL(), r->Conn(), src->Id(), src->named.NameOOL(), src->Conn(), dst->Id(), dst->named.NameOOL());
       }
       times[idx] = now;
     }
@@ -130,8 +147,6 @@ void VoiceMgr::TryPlayLine(Router* router, Client* src, Client* dst, VoiceMap* m
   if (MapIter(n) == m->end()) {
     (*m)[rep] = 1 << b;
   } else {
-    unsigned v = n->val;
-    unsigned bit = 1 << b;
-    if (!(bit & v)) (*m)[rep] = v | bit;
+    if (!(n->val & (1 << b))) (*m)[rep] = n->val | (1 << b);
   }
 }
