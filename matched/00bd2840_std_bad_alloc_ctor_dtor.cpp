@@ -1,4 +1,4 @@
-// STATUS: 71.5% (from twin 00bd2a40)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -29,7 +29,7 @@ struct ImageInfo { unsigned Width, Height, Depth, MipLevels, Format, ResourceTyp
 extern "C" long __stdcall D3DXGetImageInfoFromFileA(const char* name, ImageInfo* info);
 
 struct File {
-    int d0[2];
+    int d0[3];
     int end;
     int pos;
     int d14;
@@ -73,7 +73,7 @@ extern TexMgr* g_texMgr;
 void CopyCubeFaces(void* cube, int level, void* texture, int srcLevel);
 
 // FUNCTION: 00bd2840
-void* CubeTexture_LoadFromFile(const char* name, ImageInfo* info)
+void* Texture_LoadFromFile(const char* name, ImageInfo* info)
 {
     ImageInfo local;
     if (info == 0)
@@ -95,12 +95,5 @@ void* CubeTexture_LoadFromFile(const char* name, ImageInfo* info)
     void* res;
     g_texMgr->Create(&s, info->Width, info->Height, 1, 0, info->Format, 2, -1, -1, 0, 0, &res);
     Mem_FreeOrRelease(buf, g_heap);
-    unsigned edge = info->Height / 4;
-    info->Height = edge;
-    info->Width = edge;
-    void* cube;
-    g_texMgr->CreateCube(edge, 1, 0, info->Format, 2, &cube);
-    CopyCubeFaces(cube, 0, res, 0);
-    g_texMgr->Release(res);
-    return cube;
+    return res;
 }

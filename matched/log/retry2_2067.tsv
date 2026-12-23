@@ -1,0 +1,3 @@
+00b75dca	99.6	270	22	/O1 /Oy- /Gy	improved from 48.8%: case-5 loop as for (unsigned short i = 0; i < (unsigned short)(len >> 1); i++) over a separate pointer d; left: movzx ecx,word [edi] vs mov cx in loop body
+00628960	100.0	181	8	/O2 /Gy /EHs-c- /arch:SSE2	improved from 10.1%: MATCH as stock hkCharacterStateJumping::update (setSub4/dot3/length3/setAddMul4, align16 relVelocity gives and esp frame); lengthSquared3 with named locals hkReal fy = y; hkReal fx = x; for the load order
+009cde30	100.0	230	10	1310 /O2 /Gy	improved from 20.8%: MATCH; /G7 removed (it gives add instead of inc/dec), slot struct + memset for the 6 zero stores, loop as if(res==0x11 && count>1) do{...}while(count>1), early exits as res = X; break; (not return)

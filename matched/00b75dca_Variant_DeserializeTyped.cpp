@@ -1,4 +1,4 @@
-// 00b75dca variant 2: if (len >> 1) do-while loop
+// STATUS: 99.6% case-5 loop load is mov cx,[edi] where original has movzx ecx,word [edi]
 // FLAGS: /O1 /Oy- /Gy
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 extern "C" unsigned short __cdecl _byteswap_ushort(unsigned short);
@@ -54,12 +54,9 @@ int __stdcall Variant_DeserializeTyped(void* p, unsigned* size, int type, Varian
         unsigned short len = _byteswap_ushort(*s);
         if (len >= *size)
             return 0x8030000f;
-        unsigned short cnt = len;
-        cnt >>= 1;
-        while (cnt--) {
-            *s = _byteswap_ushort(s[1]);
-            s++;
-        }
+        unsigned short* d = s;
+        for (unsigned short i = 0; i < (unsigned short)(len >> 1); i++) { *d = _byteswap_ushort(d[1]); d++; }
+        s = d;
         *s = 0;
         int hr = Variant_SetTypeStringCopy(v, (unsigned short*)p);
         if (hr < 0)

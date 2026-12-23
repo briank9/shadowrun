@@ -1,0 +1,3 @@
+00bd2840	100.0	300	2	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 71.5%: MATCH, twin 00bd2a40 shape without the cube part (Texture_LoadFromFile returns res)
+00b42680	100.0	1700	27	/O2 /Gy /EHsc	improved from 3.8%: MATCH, hkRotation::isOrthonormal (hkBool sret, dot3 cols, setCross+equals3); cross x row second product as v2(1)*J_(&v1.z)[0]
+009d6eb0	80.4	1800	17	/O2 /Gy	improved from 8.5%: rewritten as Src::StartStream (ReadNext desc, CreateAuto by id/name, swprintf name, loop seek); left: SetPosition zero args use xor eax instead of cached ebx, m_50 test, scratch rotation at Prepare
