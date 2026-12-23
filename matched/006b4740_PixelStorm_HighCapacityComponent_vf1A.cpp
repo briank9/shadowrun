@@ -1,6 +1,4 @@
-// STATUS: 99.6%
-// Per-frame particle update. All instructions equal; only two 4-byte stack slots are swapped (the emitter pointer in
-// both loops and the particle prefetch limit pEnd). Notes: matched/scratch/hard_006b4740/notes.md
+// STATUS: MATCH
 // DOES: [Effects] Per-frame update of a particle effect: spawns, moves, colours and respawns its particles, including ribbon trails.
 #include <xmmintrin.h>
 #include <math.h>
@@ -171,9 +169,12 @@ char HighCapacityComponent::vf1A(Context* ctx) {
     spawnCount = frequency * ctx->dt * mult + spawnCount;
     if (def->kind == 3 && spawnCount > 1.0f) spawnCount = 1.0f;
     if (progress >= 1.0f) spawnCount = 0.0f;
-    float now = float(g_timer->now);
+    // N and L0 only group spilled locals in the original stack-slot order.
+    struct { char* pNext; float now; } N;
+    N.now = float(g_timer->now);
     int amount = TakeSpawns();
-    short has = 0;
+    struct { char* pEnd; int has; Emitter* e; Vec3 previous; } L0;
+    L0.has = 0;
     handle = ctx->handle;
     {
         Ref ref(this);
@@ -181,27 +182,27 @@ char HighCapacityComponent::vf1A(Context* ctx) {
         if (particles) {
             Particle* p = particles;
             State* s = states;
-            char* pEnd = (char*)(p + count);
+            L0.pEnd = (char*)(p + count);
             _mm_prefetch((char*)p, _MM_HINT_T0);
             _mm_prefetch((char*)s, _MM_HINT_T0);
-            char* pNext = (char*)p + 128;
+            N.pNext = (char*)p + 128;
             char* sEnd = (char*)(s + count);
             char* sNext = (char*)s + 128;
             if (def->kind == 3) {
-                Vec3 previous(0, 0, 0);
+                L0.previous = Vec3(0, 0, 0);
                 for (int i = 0; i < count; p += 2, s += 2, i += 2) {
-                    Prefetch(pNext, pEnd);
+                    Prefetch(N.pNext, L0.pEnd);
                     Prefetch(sNext, sEnd);
-                    float delta = now - p->birth;
+                    float delta = N.now - p->birth;
                     float age = s->inverse * delta;
                     if (age > 1.0f) {
                         if (s->alive) {
                             end = p + 2;
                             s->alive = false;
                         }
-                        Emitter* e = def->emitter.Get();
+                        L0.e = def->emitter.Get();
                         if (amount && (p == next || last == next)) {
-                            e->Spawn(&frame, now, def, p, s, handle, ref);
+                            L0.e->Spawn(&frame, N.now, def, p, s, handle, ref);
                             int r = Rand_LaggedFibonacci();
                             s->index = r % (def->variants - 1) * def->width;
                             p->random = RandScaled();
@@ -217,28 +218,28 @@ char HighCapacityComponent::vf1A(Context* ctx) {
                         }
                     } else {
                         if (s->index > (def->variants - 1) * def->width) s->index = 0;
-                        has = 1;
+                        L0.has = 1;
                         const unsigned& c = colors[s->index + int(scale * age)]; p->color = c;
                         lastIndex = i - 2;
                         s->alive = true;
                         last = p;
                     }
-                    p->previous = previous;
+                    p->previous = L0.previous;
                     Particle& tail = p[1];
-                    tail.previous.CopyFrom(previous);
+                    tail.previous.CopyFrom(L0.previous);
                     tail.color = p->color;
-                    previous = p->pos;
+                    L0.previous = p->pos;
                 }
             } else {
                 for (int i = 0; i < count; ++i, ++p, ++s) {
-                    Prefetch(pNext, pEnd);
+                    Prefetch(N.pNext, L0.pEnd);
                     Prefetch(sNext, sEnd);
-                    float delta = now - p->birth;
+                    float delta = N.now - p->birth;
                     float age = s->inverse * delta;
                     if (age > 1.0f) {
-                        Emitter* e = def->emitter.Get();
+                        L0.e = def->emitter.Get();
                         if (amount) {
-                            e->Spawn(&frame, now, def, p, s, handle, ref);
+                            L0.e->Spawn(&frame, N.now, def, p, s, handle, ref);
                             int r = Rand_LaggedFibonacci();
                             s->index = r % (def->variants - 1) * def->width;
                             p->random = RandScaled();
@@ -246,14 +247,14 @@ char HighCapacityComponent::vf1A(Context* ctx) {
                         }
                     } else {
                         if (s->index > (def->variants - 1) * def->width) s->index = 0;
-                        has = 1;
+                        L0.has = 1;
                         const unsigned& c = colors[s->index + int(scale * age)]; p->color = c;
                     }
                 }
             }
         }
     }
-    active = has;
+    active = (short)L0.has;
     progress = rate * ctx->dt + progress;
     if (progress >= 1.0f) {
         progress = 1.0f;

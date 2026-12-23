@@ -1,4 +1,5 @@
-// STATUS: 93.2% only the this-spill (mov [esp+0x14],ecx) is scheduled after the log-ptr/param loads instead of first
+// STATUS: MATCH
+#include <intrin.h>
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -14,9 +15,8 @@ void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 
 static LogObj* g_statusLog;                      // 0x153d248
 
-__forceinline LogObj* StatusLog()
+__forceinline LogObj* StatusLog(LogObj* p)      // p = first read of g_statusLog
 {
-    LogObj* p = g_statusLog;
     if (p == 0) {
         GetCS()->Enter();
         p = g_statusLog;
@@ -70,23 +70,30 @@ struct Client {
     const char* Name() { if (!name[0]) FillName(); return name; }
 };
 
-__forceinline void LogBoot(Client* c, const int* reason) {
-    LogObj* p = StatusLog();
+// by-value pointer wrappers with a user copy ctor: the arguments stay in their stack slots (no /GS shadow copies)
+struct ClientArg { Client* p; ClientArg(const ClientArg&); };
+struct ReasonArg { const int* p; ReasonArg(const ReasonArg&); };
+void ExtUse(void*);
+
+struct Server {
+    char pad[0xadc];
+    Addr10 addr;        // +0xadc
+    void RequestBoot(ClientArg clientArg, ReasonArg reasonArg);
+};
+
+// FUNCTION: 00648e40
+void Server::RequestBoot(ClientArg clientArg, ReasonArg reasonArg)
+{
+    if (0) { ExtUse(&clientArg); ExtUse(&reasonArg); }   // no code: address taken, so both loads go up to the first block
+    _ReadWriteBarrier();                                 // no code: this-spill stays above the argument loads
+    LogObj* p = g_statusLog;
+    Client* c = clientArg.p;
+    const int* reason = reasonArg.p;
+    p = StatusLog(p);
     if (p->level >= p->cfg->level) {
         const char* r = g_bootReasons[*reason];
         Log_FormatMessage(p, "requesting authority to boot client %s for reason %s", c->Name(), r);
     }
-}
-struct Server {
-    char pad[0xadc];
-    Addr10 addr;        // +0xadc
-    void RequestBoot(Client* c, const int* reason);
-};
-
-// FUNCTION: 00648e40
-void Server::RequestBoot(Client* c, const int* reason)
-{
-    LogBoot(c, reason);
     Moniker m(&addr, &c->id, reason);
     SendTo(m, c->host);
 }

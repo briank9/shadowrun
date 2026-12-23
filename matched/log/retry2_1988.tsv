@@ -1,0 +1,3 @@
+00648e40	100.0	675	21	default	improved from 93.2%: params are by-value pointer wrappers with a user copy ctor + dead address use + _ReadWriteBarrier at entry (moves this-spill above arg loads)
+00adae50	100.0	480	16	/O2 /Gy /EHsc	improved from 9.1%: hkCpuBuildJacobiansJob from Havok 5.1 types; x87 (no SSE2), local task-header copy struct, POD hkBool temp, union {timer stamp, query out}
+0066a0a0	91.4	2125	95	default	improved from 24.8%: default flags (no /fp:fast), s/iv locals + Time end passed by value to first test, branchy GeU() entry test; left: loop not inverted (jmp to top test) and fld 1000.0 above entry test. do-while form has the right bottom but cmp ebp,[slot] instead of mov eax,[slot]; cmp (383B, insn 98.7%)

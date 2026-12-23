@@ -1,0 +1,1 @@
+006b4740	100.0	805	28	default	improved from 99.6% (main version; local copy was 61.2%): MATCH, constcheck OK. Two slot structs {pNext,now} and {pEnd,int has,e,previous} fix the pEnd/emitter slot swap; compiles = compiler/sink runs, about 400 variants
