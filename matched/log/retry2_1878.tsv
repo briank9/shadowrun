@@ -1,0 +1,3 @@
+00ba2ef7	52.7	1259	11	/O1 /Oy- /Gy	improved from 37.4%: one return with by-value inline Side(); all registers match; left: cl folds !x ^ !y so neg/sbb/inc is missing four times
+00737990	100.0	129	5	default	improved from 96.8%: MATCH. session loaded before the cache entry; constcheck and refcheck OK
+008eadd0	100.0	5	1	default	unchanged: already MATCH

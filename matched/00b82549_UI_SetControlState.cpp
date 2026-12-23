@@ -1,4 +1,4 @@
-// STATUS: 80.8% block layout: original keeps the hLinked!=0 lookup inline and moves the Wrap_LookupStringResult branch after the detach code (push+jmp into the shared call); ours does the opposite
+// STATUS: MATCH - the string lookup sits in the else arm and jumps back into the detach code
 // FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
@@ -25,7 +25,6 @@ static __declspec(noinline) void _XuiMessageExtra(XUIMessage* pMsg, void* pData,
     pMsg->cbData = cbData;
 }
 
-
 struct D_fd5d {
     int f0;
 };
@@ -36,7 +35,6 @@ static __declspec(noinline) void __stdcall Obj_InitZeroAndSet_00b7fd5d(XUIMessag
     _XuiMessageExtra(pMsg, pData, sizeof(*pData));
     pData->f0 = a0;
 }
-
 
 struct D_ff99 {
     int f0;
@@ -51,7 +49,6 @@ static __declspec(noinline) void __stdcall Ctor_InitSized30(XUIMessage* pMsg, D_
     pData->f0 = a0;
     pData->f8 = a8;
 }
-
 
 struct XuiElem {
     char pad0[0x24];
@@ -70,6 +67,7 @@ int __stdcall Xui_Detach(int h, int x);
 int __stdcall Obj_AllocZeroed0x1CAndInvoke(int h, int a);
 int __stdcall Xui_Finish(int h);
 
+__forceinline XuiElem* L(int h) { return Lookup_ResolveHandleToValue(h, g_elemClass); }
 // FUNCTION: 00b82549
 void __stdcall UI_SetControlState(int h, int state, int mode)
 {
@@ -89,22 +87,22 @@ void __stdcall UI_SetControlState(int h, int state, int mode)
     XuiElem* p = Lookup_ResolveHandleToValue(h, g_elemClass);
     if (p == 0)
         return;
-    if (p->hLinked != 0)
-        q = Lookup_ResolveHandleToValue(p->hLinked, g_elemClass);
-    else if ((hp = Wrap_LookupStringResult(h)) != 0)
-        q = Lookup_ResolveHandleToValue(hp, g_elemClass);
-    if (q != 0 && (q->flags & 3) != 0)
-        goto send;
-    Xui_Detach(h, 1);
+
     if (p->hLinked != 0) {
-        Xui_Detach(p->hLinked, 1);
-        p->hLinked = 0;
-    } else if (hp != 0) {
-        Xui_Detach(hp, 1);
-        if (q != 0)
-            q->hLinked = 0;
+      q = L(p->hLinked);
+      if (q != 0 && (q->flags & 3) != 0) goto send3;
+detach3:
+      Xui_Detach(h, 1);
+      if (p->hLinked != 0) { Xui_Detach(p->hLinked, 1); p->hLinked = 0; }
+      else if (hp != 0) { Xui_Detach(hp, 1); if (q != 0) q->hLinked = 0; }
+    } else {
+      hp = Wrap_LookupStringResult(h);
+      if (hp == 0) goto detach3;
+      q = L(hp);
+      if (q == 0 || (q->flags & 3) == 0) goto detach3;
     }
-send:
+send3:
+
     Ctor_InitSized30(&msg2, &d2, state, mode);
     Resource_InvokeChainForHandle(Handle_ToObject(h), &msg2);
     if (state == 4)
