@@ -1,4 +1,4 @@
-// STATUS: 24.1% slots Resize copy/n register split, inverse-root matrix swap dance through memory, frame 16 bytes too big, extraManager op new out of line in original
+// STATUS: 91.6% (7 instructions differ apart from registers): names copy loop computes the element offset before the load; binding copy loop adds data before the offset
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 struct AllocDesc { int x; };
@@ -15,7 +15,7 @@ struct WS {
     WS();
     ~WS();
     WS& operator=(const WS& o) {
-        if (s && !InterlockedDecrement((long*)(s-4))) Mem_FreeOrRelease(s-4,g_heap);
+        if (s) { long* h = (long*)(s-4); if (!InterlockedDecrement(h)) operator delete[](s-4); }
         s = o.s;
         if (s) InterlockedIncrement((long*)(s-4));
         return *this;
@@ -25,7 +25,7 @@ struct WS {
 template<typename T> struct Array {
     T* data;
     int size;
-    __forceinline void Resize(const int& n,int keep) {
+    __forceinline void Resize(int n,int keep) {
         if (n == size) return;
         if (n > 0) {
             T* copy = new (g_allocDesc) T[n];
@@ -44,7 +44,9 @@ template<typename T> struct Array {
         }
         size = n;
     }
-    __forceinline void Resize(const int& n) { Resize(n,n); }
+    __forceinline void Resize(int n) { Resize(n,n); }
+    T& operator[](int i) { return data[i]; }
+    const T& operator[](int i) const { return data[i]; }
     int Count() const { return size; }
     __forceinline void Reset(int n) {
         if (n == size) return;
@@ -54,7 +56,6 @@ template<typename T> struct Array {
             data = new (g_allocDesc) T[n];
         } else {
             delete[] data;
-            size = 0;
             data = 0;
         }
     }
@@ -84,6 +85,7 @@ template<typename T> struct Vector {
         if (n > reserve) reserve = n;
         if (n > storage.size) storage.Resize(reserve,used);
     }
+    __forceinline void SetCount(int n) { Ensure(n); used = n; }
     __forceinline T& Add() {
         int old = used;
         Ensure(old+1);
@@ -100,11 +102,12 @@ struct Vec {
     Vec& operator=(const Vec& v) { x=v.x; y=v.y; z=v.z; return *this; }
     float dot(const Vec& v) const { return x*v.x + y*v.y + z*v.z; }
 };
-struct Mat {
+struct __declspec(align(16)) Mat {
     Vec a,b,c,t;
     Mat() {}
     Mat(const Mat& m) : a(m.a),b(m.b),c(m.c),t(m.t) {}
     Mat& operator=(const Mat& m) { a=m.a; b=m.b; c=m.c; t=m.t; return *this; }
+    __forceinline void Invert() { Mat t(*this); t.inverse(*this); }
     __forceinline void inverse(Mat& r) const {
         r.a.x = a.x; r.a.y = b.x; r.a.z = c.x;
         r.b.x = a.y; r.b.y = b.y; r.b.z = c.y;
@@ -116,20 +119,31 @@ struct Mat {
     }
 };
 
-struct Entry { void* ptr; unsigned tag; };
-extern Entry g_HandleTable[];
+struct __declspec(align(8)) HandleSlot { void* ptr; unsigned tag; };
+extern HandleSlot g_HandleTable[];
 template<typename T> struct Handle {
     unsigned id;
     __forceinline T* Get() const {
-        volatile Entry* p = g_HandleTable + (id & 0xffff);
+        volatile HandleSlot* p = g_HandleTable + (id & 0xffff);
         void* ptr = p->ptr;
         unsigned tag = p->tag;
-        volatile Entry v;
+        volatile HandleSlot v;
         v.ptr = ptr;
         unsigned h = id;
         v.tag = tag;
         unsigned __int64 a = v.tag, b = h;
         return a == b ? (T*)v.ptr : 0;
+    }
+    __forceinline T* Resolve() const {
+        volatile HandleSlot* p = g_HandleTable + (id & 0xffff);
+        void* ptr = p->ptr;
+        unsigned tag = p->tag;
+        volatile HandleSlot v;
+        v.ptr = ptr;
+        unsigned h = id;
+        v.tag = tag;
+        unsigned __int64 a = v.tag, b = h;
+        return a == b ? (T*)const_cast<HandleSlot&>(v).ptr : 0;
     }
 };
 
@@ -140,14 +154,14 @@ struct Key { unsigned low,high; };
 extern Key g_invalid;
 extern Type *g_nodeType,*g_modelType;
 struct Context;
-struct Node : Obj {
+struct EffectNode : Obj {
     char pad[0x220-12];
     Key asset;
     void Count(Byte*,Byte*,Byte*);
-    void CopyRef(Byte*,Byte*,Array<WS>*,Array<Node*>*,Array<Obj*>*);
+    void CopyRef(Byte*,Byte*,Array<WS>*,Array<EffectNode*>*,Array<Obj*>*);
     void Update();
 };
-struct Joint : Obj { void Attach(Node*); };
+struct Joint : Obj { void Attach(EffectNode*); };
 struct Skeleton : Obj {
     char pad[0x238-12];
     Joint** joints;
@@ -157,6 +171,7 @@ struct Skeleton : Obj {
 struct NodeID {
     unsigned id;
     NodeID();
+    NodeID& operator=(const NodeID& o) { id = o.id; return *this; }
     __forceinline NodeID& operator=(Obj* p) { if (p) id = p->id; else id = 0; return *this; }
 };
 struct AssetID {
@@ -170,17 +185,26 @@ struct Ref {
     Ref& operator=(const Ref&);
     Ref& operator=(Obj*);
 };
-struct Link { Ref handle; bool enabled; unsigned value; };
-struct Binding {
-    Link current, previous;
-    Binding();
-    ~Binding();
+struct AssetLink { Ref handle; unsigned char enabled; unsigned value; };
+struct AssetBinding {
+    AssetLink current, previous;
+    AssetBinding& operator=(const AssetBinding& o) {
+        current.handle = o.current.handle;
+        { unsigned e = o.current.enabled; current.enabled = (unsigned char)e; }
+        current.value = o.current.value;
+        previous.handle = o.previous.handle;
+        { unsigned e = o.previous.enabled; previous.enabled = (unsigned char)e; }
+        previous.value = o.previous.value;
+        return *this;
+    }
+    AssetBinding();
+    ~AssetBinding();
 };
-struct Mapping { void* key; Obj* value; };
+struct AssetMapping { void* key; Obj* value; };
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size,void* heap);
 struct Manager {
     char data[0x3c];
-    Manager(Vector<Mapping>&);
+    Manager(Vector<AssetMapping>&);
     static void* operator new(unsigned bytes) {
         void* p = Mem_AllocWithTlsHeap(bytes,g_heap);
         if (!p) throw std::bad_alloc();
@@ -226,7 +250,7 @@ struct Biped {
     char pad20[0x158 - 0x20];
     Skeleton** skeletons;  // +0x158
     int nodeCount;
-    Node** nodes;  // +0x15c
+    EffectNode** nodes;  // +0x15c
     char pad164[0x170 - 0x164];
     int root;  // +0x170
     char pad174[0x1c0 - 0x174];
@@ -234,7 +258,7 @@ struct Biped {
     char pad1f0[0x23c - 0x1f0];
     Manager* manager;  // +0x23c
     char pad240[0x258 - 0x240];
-    Vector<Mapping> mappings;  // +0x258
+    Vector<AssetMapping> mappings;  // +0x258
     Vector<AssetID> assets;  // +0x268
     char pad278[0x338 - 0x278];
     bool loadAssets;  // +0x338
@@ -260,27 +284,29 @@ struct Biped {
     char pad65c[0x780 - 0x65c];
     Array<Byte> nodeFlags;  // +0x780
     Array<Byte> itemFlags;  // +0x788
-    Handle<Node> rootNode;  // +0x790
+    Handle<EffectNode> rootNode;  // +0x790
     Array<WS> names;  // +0x794
-    Array<Node*> tree;  // +0x79c
+    Array<EffectNode*> tree;  // +0x79c
     Array<Obj*> items;  // +0x7a4
     char pad7ac[0x7b0 - 0x7ac];
     Key extraKey;  // +0x7b0
     Key baseKey;  // +0x7b8
     char pad7c0[0x7d8 - 0x7c0];
-    Vector<Binding> bindings;  // +0x7d8
-    Vector<Mapping> extra;  // +0x7e8
+    Vector<AssetBinding> bindings;  // +0x7d8
+    Vector<AssetMapping> extra;  // +0x7e8
     Manager* extraManager;  // +0x7f8
     char pad7fc[0xe70 - 0x7fc];
     NodeID nodeE,nodeF;  // +0xe70
 
-    __forceinline Node* At(const int& i) { int offset = nodeCount; return nodes[i - offset]; }
+    __forceinline EffectNode* At(const int& i) { int offset = nodeCount; return nodes[i - offset]; }
     Handle<Obj>* GetCurrentPtr();
     void Finish(Context*, int, Obj*);
     void vf8B(Context*);
 };
 
 // FUNCTION: 009719f0
+// DOES: [Animation] Sets a biped up from its skeleton and config: caches bone slots and node handles, the inverse root pose and limb matrices, collects the attached effect tree, and queues the asset loads and bindings for it.
+// NAME: Biped::vf8B (virtual, skeleton/config setup)
 void Biped::vf8B(Context* ctx) {
     Config* c = config.Get();
     nodeB = At(c->nodeB);
@@ -291,9 +317,9 @@ void Biped::vf8B(Context* ctx) {
     if (c->optional >= 0) optional = At(c->optional);
 
     slots.Resize(c->slots.Count());
-    for (int i=0;i<c->slots.size;++i) {
-        int k = c->slots.data[i];
-        if (k >= 0) slots.data[i] = At(k);
+    for (int i=0;i<c->slots.Count();++i) {
+        int k = c->slots[i];
+        if (k >= 0) slots[i] = At(k);
     }
     nodeE = At(c->nodeE);
     nodeF = At(c->nodeF);
@@ -301,7 +327,6 @@ void Biped::vf8B(Context* ctx) {
     nodeH = At(c->nodeH);
     parts.Assign(c->parts);
 
-    Skeleton* skeleton = *skeletons;
     primary = 0;
     auxiliary = 0;
     root = 0;
@@ -323,14 +348,14 @@ void Biped::vf8B(Context* ctx) {
     joints[3] = 0;
     joints[4] = 0;
     joints[5] = 0;
+    Skeleton* skeleton = *skeletons;
     skeletonID = skeleton;
     primary = c->primary;
     auxiliary = c->auxiliary;
     root = c->root;
-    __declspec(align(16)) Mat transform = skeleton->transforms[root];
-    __declspec(align(16)) Mat temp;
-    transform.inverse(temp);
-    inverseRoot = temp;
+    Mat transform(skeleton->transforms[root]);
+    transform.Invert();
+    inverseRoot = transform;
 
     if (c->body > 0) body = c->body;
     base = c->base;
@@ -371,7 +396,7 @@ void Biped::vf8B(Context* ctx) {
     joints[4] = c->joints[4];
     joints[5] = c->joints[5];
 
-    Node* n = rootNode.Get();
+    EffectNode* n = rootNode.Resolve();
     if (n && n->type->IsA(g_nodeType)) {
         Byte count=0, itemCount=0, indexed=0;
         n->Count(&count,&itemCount,&indexed);
@@ -383,9 +408,10 @@ void Biped::vf8B(Context* ctx) {
         n->Update();
         nodeFlags.Clear(names.size);
         itemFlags.Clear(items.size);
-        extraA = items.data[c->extraA - tree.size];
-        extraB = items.data[c->extraB - tree.size];
-        skeleton->joints[primary]->Attach(n);
+        extraA = items.data[c->extraA - tree.Count()];
+        extraB = items.data[c->extraB - tree.Count()];
+        Joint* joint = skeleton->joints[primary];
+        joint->Attach(n);
     }
     extraManager = 0;
     if (loadAssets) {
@@ -396,21 +422,22 @@ void Biped::vf8B(Context* ctx) {
                 extra.Ensure(1);
                 extra.used = 1;
                 Obj* obj = Resource_LoadAndPublish(key,ctx);
-                extra.storage.data[0].value = obj;
-                extra.storage.data[0].key = &extraKey;
-                assets.Add() = obj;
-                bindings.Ensure(1);
-                bindings.used = 1;
-                Binding& b = bindings.storage.data[0];
-                b.current.handle = obj;
-                b.previous.handle = obj;
-                extraManager = new Manager(extra);
+                AssetMapping& m = extra.storage.data[0];
+                m.value = obj;
+                m.key = &extraKey;
+                { int at = assets.used; assets.SetCount(at + 1); assets.storage.data[at] = obj; }
+                bindings.SetCount(1);
+                AssetBinding& b = bindings.storage.data[0];
+                AssetLink& current = b.current; current.handle = obj; AssetLink& previous = b.previous; previous.handle = obj;
+                extraManager = ::new Manager(extra);
             }
         }
         if (mappings.used > 0) mappings.storage.data[0].key = &baseKey;
         if (!manager) manager = new Manager(mappings);
     }
     Handle<Obj>* slot = GetCurrentPtr();
-    Finish(ctx,0,slot ? slot->Get() : 0);
+    Obj* object = 0;
+    if (slot) object = slot->Get();
+    Finish(ctx,0,object);
 }
 }

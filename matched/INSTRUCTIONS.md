@@ -3733,3 +3733,26 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Late `lea ebx,[edx+ebx+10h]` before a vector's use -> declare the reference one step early, before a store through another pointer.
 - Frame too big in 16-byte steps, a scalar at +0xC inside a vector-sized gap -> a named local sits between aligned vectors; read `s.m_velocities[i + 1]` directly instead of through a local pointer (00bf5d30).
 - OPEN, matched/scratch/hard_havok11/notes.md: 00bec940 slots of i and j, two store orders (a23b.cpp has them right but swaps 4 z products); 00c1bb70 78 rows of x87 order; 00bf5d30 continue from b14_0.cpp (114 masked rows, frame 0x1d4 against 0x1c4).
+
+## LESSONS: WAVELET, MOTION STEP AND FRICTION (Dec 23; 00aa2060 18.2 and 00ad59c0 10.2 -> 100%, 00c09730 53.7 -> 99.9%)
+- A real `for` loop over the 8 coefficients took 00aa2060 from 45 to 100% (RTM; cl unrolls it): `fld [esi]; fstp [slot]` twice, then `table * s + slot` -> two `setAll4(data[0])`, then `addMul4` in the loop. Guarded static table filled by dword `mov`s -> `static const Row t[8] = { k0, k1, ... }` with file-scope constants.
+- `fstp [t]; fld [t]; fstp [dst]` after `fabs` -> `::fabsf(r)`, not `(float)fabs((double)r)`. `add [ptr],4; sub [i],1; jns` -> `for (i = n - 1; i >= 0; motions++, i--)`, in that order (00ad59c0).
+- `fld st(0); fmul [x]` on the first component of a scale -> `mul4(hkSimdReal r) { float s = r; x *= s; ... }`; a plain `float` parameter loads `[x]` first. y and x swapped in a squared length -> change the return type between `hkSimdReal` and `float` (00ad59c0).
+- `fld max; fmulp; fxch; fstp [t]; fld [t]; fcomp` -> `float maxSq = m * m;` first, then compare. `fld [k]; fld [v]; fld st(0); fmulp` where ours has `fmul [k]` -> name the other factor, `const float invDiag0 = ...;` (00c09730).
+- 00ad59c0 adds one known row to refcheck.py (baseline 905): hkQuaternion::setMul exists twice in the exe, at 0061bff0 (game code, 96.6%) and 00ac4600 (Havok, MATCH). Goes away when 0061bff0 is a MATCH.
+- OPEN, matched/scratch/hard_havok13/notes.md: 00c09730 one swapped pair, `ang0.z + lin.z` at 0xc097fb.
+
+## LESSONS: SHAPE MASS AND HULL CLEAN-UP (Dec 23; RTM; 00b63610 4.7 -> 99.1%, 00b2e2f0 7.1 -> 86.9%)
+- Prologue missing and the "function" starts at a jne target -> the function table split one function in two; look at the bytes before it (00b67162 is the tail of 00b670f0, real size 2,190).
+- 1/sqrt block with registers wrong everywhere -> own inline `sqrtInverse(float)` (00b2e2f0, 10.9 -> 86.9%). Array size stored late -> `arr.clear();` right after the declaration. Vector subtraction in the wrong order -> write through `set(x, y, z, w)`.
+- `1 - tolerance` computed before a loop -> `const float minDot = 1.0f - config->tol;` inside the loop body. Tolerance spilled as a qword across the sqrt call -> read `config->tol` directly in both places.
+- `!found` tested inside an inner loop -> outer `while (!found)`. Frame 0x10 too big -> tail in its own block. Dead `cmp eax,8` -> if/else on the type with the same field read through two classes. Switch blocks out of order -> source case order, no `default:` (00b63610).
+- OPEN, matched/scratch/hard_havok12/notes.md: 00b63610 11 rows; 00b2e2f0 38 rows of float registers.
+
+## LESSONS: POSE, BIPED SET-UP AND DECALS (Dec 23; 0096eca0 32.6 -> 96.8%, 009719f0 24.1 -> 91.6%, 00508340 12.6 -> 13.8% but 945 -> 381 wrong rows)
+- Matrix written over its own source copy -> `Invert() { Mat t(*this); t.inverse(*this); }` (009719f0, 130 -> 0 rows). First `new X` calls the global operator new, the second is inlined -> `::new X` for the first.
+- `sub ecx,1; lea edx,[4*ecx]` in Resize -> user `operator=` on the element plus by-value `int n`. `movzx eax, byte` in a struct copy -> read into `unsigned`, store as `unsigned char`, copy per field. Frame too big and one handle read differs -> `const_cast` on that read only, plus align(8) on the slot type.
+- Base index computed twice, loop counter not spilled -> by-value getter for the count. Copy loop not unrolled -> `if (i < n) { dest = ...; do {} while (i < n); }`. One component kept in an aligned struct's own slot -> copy the whole struct, `Vec4 h(positions[i])` (0096eca0).
+- Triangle corners loaded once and reused as floats -> local `Vec3` copies through a user copy constructor or `operator=`; third corner declared after the first edge. `u.SetCross(a, b)`, not `u = a.Cross(b)`. Edge values computed before the determinant test -> store them in `Vec3` members (00508340).
+- Same helper inlined at first use, called later -> visible bodies: forceinline copy for the first, noinline for the rest.
+- OPEN, matched/scratch/hard_big1/notes.md: 0096eca0 16 rows, 009719f0 7 rows (two copy loops), 00508340 the opening matrix product.

@@ -1,6 +1,6 @@
-// STATUS: 32.6% Entry without align(8) puts the handle entry at esp+0x1c like the original; knobs joins/pins/vol. Spill slots A/B (orig 0x14/0x18), node loop 2 (+0x10 bytes: orig keeps i in ecx, n in edi) and later section lengths differ
-template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// STATUS: 96.8% 16 instructions left: y factor roles in the rotated move vector (products of the local matrix), one x * inv role in the inlined normalize, load order of two rotation x reads
+// DOES: [Animation] Applies one evaluated animation frame to an actor: bone positions and rotations go to the output pose, attached nodes get their matrices and weights, root motion sets the actor's movement or its position and angles, and the frame's events and weight channels are passed on.
+// NAME: AnimatedActor::ApplyPose (own name)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 #include <math.h>
@@ -17,7 +17,7 @@ __forceinline void* operator new[](size_t n, ArrayHeap& heap) {
     return p;
 }
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
-struct Channels {
+struct WeightChannels {
     char pad[0x200];
     float* data;
     int capacity;
@@ -38,16 +38,29 @@ struct Channels {
     }
 };
 
-struct Entry { void* obj; unsigned tag; };
-extern Entry g_HandleTable[];
+struct PoseHandleEntry { void* obj; unsigned tag; };
+extern PoseHandleEntry g_HandleTable[];
 template<class T> struct Handle {
     unsigned value;
     T* Get();
-    __forceinline T* Resolve() const {
-        volatile Entry* p = &g_HandleTable[value & 0xffff];
+    // same lookup, but the object is read again from its slot by the caller
+    __forceinline T* ResolveV() const {
+        volatile PoseHandleEntry* p = &g_HandleTable[value & 0xffff];
         void* obj = p->obj;
         unsigned t = p->tag;
-        volatile Entry e;
+        volatile PoseHandleEntry e;
+        e.obj = obj;
+        unsigned id = value;
+        e.tag = t;
+        unsigned __int64 a = e.tag, b = id;
+        if (a == b) return (T*)const_cast<PoseHandleEntry&>(e).obj;
+        return 0;
+    }
+    __forceinline T* Resolve() const {
+        volatile PoseHandleEntry* p = &g_HandleTable[value & 0xffff];
+        void* obj = p->obj;
+        unsigned t = p->tag;
+        volatile PoseHandleEntry e;
         e.obj = obj;
         unsigned id = value;
         e.tag = t;
@@ -58,6 +71,7 @@ template<class T> struct Handle {
 };
 
 struct Quat;
+inline float Dot3(float x,float y,float z,float a,float b,float c) { return x*a+y*b+z*c; }
 extern const float g_tolerance;
 extern const float g_zero, g_one, g_two;
 struct Vec3 {
@@ -74,10 +88,15 @@ struct Vec3 {
         return zero;
     }
     Vec3& Euler(const Quat&);
+    float Dot(float a, float b, float c) const { return x * a + y * b + z * c; }
 };
-struct Vec4 { Vec3 xyz; float w; };
+struct __declspec(align(16)) BonePosition {
+    Vec3 xyz;
+    BonePosition() {}
+    BonePosition(const BonePosition& v) : xyz(v.xyz) {}
+};
 inline float AbsF(float f) { int i = *(int*)&f & 0x7fffffff; return *(float*)&i; }
-struct Quat {
+struct __declspec(align(16)) Quat {
     float x, y, z, w;
     Quat(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
     Quat(const Quat& q) : x(q.x), y(q.y), z(q.z), w(q.w) {}
@@ -94,6 +113,7 @@ struct Quat {
         return q;
     }
     Quat& Normalize(float);
+    Vec3 ToEuler() const { Vec3 e; e.Euler(*this); return e; }
     __forceinline Quat& NormalizeInline(float tol);
 };
 Quat& Quat::NormalizeInline(float tol)
@@ -102,7 +122,7 @@ Quat& Quat::NormalizeInline(float tol)
     float zero = g_zero, one = g_one;
     if (AbsF(len - zero) <= tol) {
         w = one;
-        x = J_(zero);
+        x = zero;
         z = zero;
         y = zero;
         return *this;
@@ -114,7 +134,7 @@ Quat& Quat::NormalizeInline(float tol)
     w = w * inv;
     return *this;
 }
-struct Matrix {
+struct __declspec(align(16)) Matrix {
     float m[9];
     Vec3 position;
     __forceinline Matrix(const Quat& q, const Vec3& center) : position(center) {
@@ -133,7 +153,7 @@ struct Matrix {
         m[3] = (xy - wz) * two;
         m[6] = (wy + zx) * two;
         m[1] = (wz + xy) * two;
-        m[4] = J_(ww - xx + yy - zz);
+        m[4] = ww - xx + yy - zz;
         m[7] = (yz - wx) * two;
         m[2] = (zx - wy) * two;
         m[5] = (wx + yz) * two;
@@ -143,27 +163,25 @@ struct Matrix {
     Matrix(const Matrix&);
     void SetRotation(const Quat&);
     __forceinline Matrix& operator=(const Matrix& src) {
-        m[0] = src.m[0]; m[1] = src.m[1]; m[2] = src.m[2]; { float& q = m[3]; q = src.m[3]; } m[4] = src.m[4]; m[5] = src.m[5]; { float& q = m[6]; q = src.m[6]; } m[7] = src.m[7]; m[8] = src.m[8];
+        *(Vec3*)&m[0] = *(Vec3*)&src.m[0];
+        *(Vec3*)&m[3] = *(Vec3*)&src.m[3];
+        *(Vec3*)&m[6] = *(Vec3*)&src.m[6];
         position = src.position;
         return *this;
     }
-    __forceinline Vec3 Rotate(const Vec3& v) const {
-        return Vec3(v.x*m[0]+v.y*m[3]+v.z*m[6], v.x*m[1]+v.y*m[4]+v.z*m[7],
-                    v.x*m[2]+v.y*m[5]+v.z*m[8]);
-    }
 };
 
-struct Pose {
+struct OutputPose {
     char pad0[0x258];
     Matrix* entries;
     void Set(int, const Matrix&);
 };
-struct Parameters {
+struct DriverParameters {
     float values[8];
     Vec3 angles, position;
 };
-struct Driver { char pad0[0x10]; Parameters** target; };
-struct Rig {
+struct RigDriver { char pad0[0x10]; DriverParameters** target; };
+struct BipedRig {
     char pad0[0xb4];
     int first, turn, move, vertical, root, extra;
     char padcc[0x128-0xcc];
@@ -171,8 +189,10 @@ struct Rig {
     int count;
     char pad130[0x6e0-0x130];
     float scale;
+    int EventCount() const { return eventCount; }
+    float Scale() const { return scale; }
     char pad6e4[0x768-0x6e4];
-    Handle<Driver> driver;
+    Handle<RigDriver> driver;
     char pad76c[0x8a0-0x76c];
     int* indices;
     int eventCount;
@@ -186,10 +206,12 @@ struct Rig {
 };
 #define V4(t) virtual void t##0(); virtual void t##1(); virtual void t##2(); virtual void t##3();
 #define V16(t) V4(t##a) V4(t##b) V4(t##c) V4(t##d)
-struct Node {
+struct AttachedNodeBase {
     V4(a) V4(b) V4(c)
     virtual void f12(); virtual void f13();
     virtual void SetWeight(float);
+};
+struct AttachedNode : AttachedNodeBase {
     char pad4[0xc];
     Matrix transform;
     char pad40[0x10];
@@ -197,27 +219,27 @@ struct Node {
     char pad54[0xc];
     int state;
 };
-struct Track {
+struct AnimTrackObj {
     char pad[0x68];
     bool rotate, unused, translate;
     bool Active();
     int Index();
     int ActiveIndex();
 };
-struct State { bool Enabled(); };
-struct Context { char pad[0x8c]; State* state; };
-struct Record { char data[0x40]; };
-struct Frame {
+struct ContextState { bool Enabled(); };
+struct AnimContext { char pad[0x8c]; ContextState* state; };
+struct AnimEventRecord { char data[0x40]; };
+struct AnimFrameData {
     char pad0[0x20];
     int count;
     char* data;
     int unused, rotation, translation, delta, weights, records;
 };
-struct Actor;
-struct Order {
+struct AnimatedActor;
+struct NodeChangedEvent {
     virtual void f0(); virtual void f1(); virtual void Post();
     char pad[0x2c];
-    Order(void*, Node*, int, int, Actor*);
+    NodeChangedEvent(void*, AttachedNode*, int, int, AnimatedActor*);
     __forceinline static void* operator new(size_t n) {
         void* p = Mem_AllocWithTlsHeap(n, g_heap);
         if (!p) throw std::bad_alloc();
@@ -226,20 +248,22 @@ struct Order {
     static void operator delete(void* p) { Mem_FreeOrRelease(p, g_heap); }
 };
 
-struct Actor {
+struct AnimatedActorBase {
     V16(a) V16(b) V16(c) V16(d) V16(e) V16(f) V4(g) V4(h) V4(i)
     virtual void j();
-    virtual void Process(Record*);
+    virtual void Process(AnimEventRecord*);
+};
+struct AnimatedActor : AnimatedActorBase {
     char pad4[0x1c-4];
-    Handle<Rig> rig;
+    Handle<BipedRig> rig;
     char pad20[0x78-0x20];
     int mode;
     char pad7c[0xa0-0x7c];
-    Handle<Context> context;
+    Handle<AnimContext> context;
     char pada4[0x158-0xa4];
-    Channels** channels;
+    WeightChannels** channels;
     int boneCount;
-    Node** nodes;
+    AttachedNode** nodes;
     int nodeCount;
     char pad168[8];
     int pivot;
@@ -247,13 +271,13 @@ struct Actor {
     char pad18c[0x334-0x18c];
     bool dirty;
     char pad335[0x354-0x335];
-    Handle<Track>* tracks;
+    Handle<AnimTrackObj>* tracks;
     int capacity;
-    Handle<Track>* other;
+    Handle<AnimTrackObj>* other;
     int capacity2, current;
     bool disabled;
     char pad369[0x3a4-0x369];
-    Handle<Pose> pose;
+    Handle<OutputPose> pose;
     char pad3a8[0x41c-0x3a8];
     float speed;
     char pad420[0x454-0x420];
@@ -265,10 +289,10 @@ struct Actor {
     char pad488[0x4dc-0x488];
     int special;
     char pad4e0[0x4fc-0x4e0];
-    Handle<Node> left, right;
+    Handle<AttachedNode> left, right;
     char pad504[0x61c-0x504];
     int orderId;
-    Handle<Node> right2, left2;
+    Handle<AttachedNode> right2, left2;
     char pad628[0x670-0x628];
     Quat rotations[2];
     char pad690[0x6f0-0x690];
@@ -278,37 +302,38 @@ struct Actor {
     char padc60[0xc];
     Vec3 displacement;
     Handle<void>* CurrentSlot();
-    void PostEvent(Node*);
+    int BoneCount() const { return boneCount; }
+    int Mode() const { return mode; }
+    void PostEvent(AttachedNode*);
     void OnRight();
     void OnLeft();
-    void ApplyPose(Frame*);
+    void ApplyPose(AnimFrameData*);
 };
 
 // FUNCTION: 0096eca0
-void Actor::ApplyPose(Frame* frame) {
-    Rig* r = rig.Resolve();
-    Vec4* positions = (Vec4*)(frame->data + frame->translation);
+void AnimatedActor::ApplyPose(AnimFrameData* frame) {
+    BipedRig* r = rig.Resolve();
+    BonePosition* positions = (BonePosition*)(frame->data + frame->translation);
     Quat* rotationsIn = (Quat*)(frame->data + frame->rotation);
-    Vec4* offsets = (Vec4*)(frame->data + frame->delta);
+    BonePosition* offsets = (BonePosition*)(frame->data + frame->delta);
     float* weights = (float*)(frame->data + frame->weights);
-    Pose* output = J_(pose.Resolve());
-    for (int i = r->first; i < boneCount; ++i) {
+    OutputPose* output = pose.Resolve();
+    for (int i = r->first; i < BoneCount(); ++i) {
         if (i == r->skip1 || i == r->skip2 || i == r->skip3 || i == r->skip4 ||
             i == r->skip5 || i == r->skip6 || i == r->skip7 || i == r->skip8) continue;
         __declspec(align(16)) Vec3 pos(positions[i].xyz);
         if (i == r->first) {
-            float k = J_(r->scale);
-            pos.x = k * pos.x; pos.y = k * pos.y; pos.z = k * pos.z;
+            pos.x = r->Scale() * pos.x;
+            pos.y = r->Scale() * pos.y;
+            pos.z = r->Scale() * pos.z;
         }
         __declspec(align(16)) Quat q(rotationsIn[i]);
         q.Normalize(g_tolerance);
-        Driver* d = r->driver.Get();
+        RigDriver* d = r->driver.Get();
         if (d && i == special) {
-            Parameters* p = *d->target;
+            DriverParameters* p = *d->target;
             p->position = pos;
-            Vec3 e;
-            e.Euler(q);
-            p->angles = e;
+            p->angles = q.ToEuler();
         } else {
             Matrix m;
             m.position = pos;
@@ -316,42 +341,38 @@ void Actor::ApplyPose(Frame* frame) {
             output->Set(i, m);
         }
     }
-    Node* a = right.Resolve();
-    Node* b = left.Resolve();
+    AttachedNode* a = right.Resolve();
+    AttachedNode* b = left.Resolve();
     a->SetWeight(weights[r->right]);
     b->SetWeight(weights[r->left]);
     for (int i = 0; i < nodeCount; ++i) {
-        Node* n = nodes[i];
+        AttachedNode* n = nodes[i];
         if (n == a && (a->weight < 1.f || disabled)) continue;
         if (n == b && (b->weight < 1.f || disabled)) continue;
         if (n) {
-            __declspec(align(16)) Vec3 pos(positions[boneCount+i].xyz);
-            Quat q(rotationsIn[boneCount+i]);
+            BonePosition pos(positions[BoneCount()+i]);
+            Quat q(rotationsIn[BoneCount()+i]);
             q.NormalizeInline(g_tolerance);
-            __declspec(align(16)) Matrix m(q, pos);
+            __declspec(align(16)) Matrix m(q, pos.xyz);
             n->transform = m;
         }
     }
-    Track* track = tracks[current].Resolve();
-    bool translate = track->translate, rotate = track->rotate;
-    Context* ctx = context.Resolve();
+    AnimTrackObj* track = tracks[current].Resolve();
+    bool rotate = track->rotate, translate = track->translate;
+    AnimContext* ctx = context.Resolve();
     bool blocked = ctx && ctx->state && ctx->state->Enabled();
-    if (mode == 4) {
+    if (Mode() == 4) {
         if (r->root != -1) {
-            __declspec(align(16)) Vec3 pos(positions[r->root].xyz);
-            __declspec(align(16)) Quat q(rotationsIn[r->root]);
-            position = pos;
-            Vec3 e;
-            e.Euler(q);
-            angles = e;
+            BonePosition pos(positions[r->root]);
+            Quat q(rotationsIn[r->root]);
+            position = pos.xyz;
+            angles = q.ToEuler();
             dirty = true;
             if (r->extra != -1) {
-                __declspec(align(16)) Vec3 add(positions[r->extra].xyz);
-                __declspec(align(16)) Quat extra(rotationsIn[r->extra]);
-                position.y += add.y;
-                Vec3 e2;
-                e2.Euler(extra);
-                angles = e2;
+                BonePosition add(positions[r->extra]);
+                Quat extra(rotationsIn[r->extra]);
+                position.y += add.xyz.y;
+                angles = extra.ToEuler();
             }
         }
     } else {
@@ -359,12 +380,13 @@ void Actor::ApplyPose(Frame* frame) {
         moving = false;
         if (translate && !blocked && r->move != -1 && r->root != -1) {
             moving = true;
-            move = Vec3(offsets[r->move].xyz);
-            float height = J_(Vec3(positions[r->root].xyz).y);
+            BonePosition offset(offsets[r->move]);
+            BonePosition height(positions[r->root]);
+            move = offset.xyz;
             if (r->vertical != -1 && r->extra != -1) {
-                VOL_(move.y) = Vec3(offsets[r->vertical].xyz).y;
+                move.y = Vec3(offsets[r->vertical].xyz).y;
                 Matrix m(output->entries[pivot]);
-                m.position = Vec3(0.f, height, 0.f);
+                m.position = Vec3(0.f, height.xyz.y, 0.f);
                 output->Set(pivot, m);
             }
         }
@@ -374,14 +396,17 @@ void Actor::ApplyPose(Frame* frame) {
                 Quat q(Quat::Identity());
                 if (r->extra != -1) q = rotationsIn[r->extra];
                 else if (r->root != -1) q = rotationsIn[r->root];
-                __declspec(align(16)) Matrix m(q, Vec3(g_zero,g_zero,g_zero));
-                move = m.Rotate(move);
+                __declspec(align(16)) Matrix m(q, Vec3(g_zero, g_zero, g_zero));
+                Vec3 v(move);
+                move.x = v.Dot(m.m[0], m.m[3], m.m[6]);
+                move.y = v.Dot(m.m[1], m.m[4], m.m[7]);
+                move.z = Dot3(v.x, v.y, v.z, m.m[2], m.m[5], m.m[8]);
             }
         }
         if (translate && !blocked) {
-            Track* alt = other[current].Resolve();
+            AnimTrackObj* alt = other[current].Resolve();
             if (!alt || !alt->Active()) {
-                Track* t = tracks[current].Resolve();
+                AnimTrackObj* t = tracks[current].Resolve();
                 if (!t->Active()) {
                     int id = t->Index();
                     if (id == -1) id = t->ActiveIndex();
@@ -404,43 +429,47 @@ void Actor::ApplyPose(Frame* frame) {
     }
     int count = r->count;
     if (count > 0) {
-        Channels* c = *channels;
-        Driver* d = r->driver.Resolve();
+        WeightChannels* c = *channels;
+        RigDriver* d = r->driver.Resolve();
         if (!d) {
             c->Resize(count);
-            float* dest = c->data;
             int i = 0;
-            do {
-                dest[i] = weights[r->channels[i]];
-                ++i;
-            } while (i < count);
+            if (i < count) {
+                float* dest = c->data;
+                do {
+                    dest[i] = weights[r->channels[i]];
+                    ++i;
+                } while (i < count);
+            }
         } else {
-            float* dest = (*d->target)->values;
             int i = 0;
-            do {
-                dest[i] = weights[r->channels[i]];
-                ++i;
-            } while (i < count);
+            if (i < count) {
+                float* dest = (*d->target)->values;
+                do {
+                    dest[i] = weights[r->channels[i]];
+                    ++i;
+                } while (i < count);
+            }
         }
     }
-    Record* records = (Record*)(frame->data + frame->records);
+    AnimEventRecord* records = (AnimEventRecord*)(frame->data + frame->records);
     for (int i = 0; i < frame->count; ++i) Process(records + i);
     Handle<void>* slot = CurrentSlot();
     if (slot) {
-        void* owner = slot->Resolve();
+        void* owner = slot->ResolveV();
         if (owner) {
-            for (int i = 0; i < r->eventCount; ++i) {
+            for (int i = 0; i < r->EventCount(); ++i) {
                 int bone = r->indices[i];
                 int index = r->triggers[i];
-                Node* n = nodes[bone-boneCount];
+                AttachedNode* n = nodes[bone-BoneCount()];
                 if (weights[index] == 1.f)
-                    (new Order(owner, n, 0, orderId, this))->Post();
+                    (new NodeChangedEvent(owner, n, 0, orderId, this))->Post();
                 n->SetWeight(weights[index]);
             }
         }
     }
-    Node* first = right2.Resolve();
-    Node* second = left2.Resolve();
+    AttachedNode* first = right2.Resolve();
+    AttachedNode* second = left2.Resolve();
     int prevFirst = first->state, prevSecond = second->state;
     first->SetWeight(weights[r->right2]);
     second->SetWeight(weights[r->left2]);
