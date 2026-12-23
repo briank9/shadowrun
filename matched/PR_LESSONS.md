@@ -4,6 +4,70 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2529: retry2 2454,2487,2506,2619,2724,2793: 5 matches
+
+- Extra reference without code: `r = rdtsc; if ((int)r > 0) { _ReadWriteBarrier(); lo = r; } else { _ReadWriteBarrier(); lo = r; }`. cl merges the equal arms only after it has chosen stack slots, so `lo` counts one more reference. This fixed the slot order in 00ac4e30.
+- The arms merge only if both use the same scratch register. `J_()` (`x ? x : x`) in one arm forces that. A signed test such as `(int)r > 0` disappears completely, while `if (r)` can leave a `test` behind.
+- Timer stamp without volatile: `if (0) ExtUse(&lo); _ReadWriteBarrier(); lo = rdtsc; _ReadWriteBarrier(); time = lo;`. It keeps stack packing on. A volatile stamp turns it off and makes the frame too large.
+- Operation queue record: declare it at function scope with no constructor and assign the type field first. It then keeps its own slot and store order (00aa7fc0).
+- Load hoisted above a store on the same object: put `J_()` on the object pointer of the later access. Unlike a barrier, it does not move the `add esp` (00aa71e0).
+- Timer sharing a slot with a spilled pointer: pass the pointer variable itself as the timer's `unsigned&` (00aa71e0).
+- `add eax,0x1a0` after another load: the loaded value belongs to the same sub-object, so read it through the same reference (world+0x2d8 is solverInfo+0x138).
+- HK_REAL_MAX is `3.40282e+38f`, not FLT_MAX. check.py cannot see the difference, constcheck.py does.
+
+## PR 2528: retry2_3078: 0088aaf0 15.7% to 86.5%
+
+- Write the inverse translation as `-s.t.x * ...` inline three times, not with a named negated local. The shared compiler temporary fixed about 120 rows.
+- Where symbol-count dummies are placed hardly matters, only their total. After changing an expression form, sweep the total again.
+- In the `*=` loop, use column locals declared in the order `b1, b0, b2`, with the y term first.
+- Build the last product into an outer `Mat43 result` passed by reference, with `chain` in an inner scope. That gave the exact length.
+- Reads through a volatile table pointer block reuse of global loads. Reads of a volatile local do not.
+- To make a later resolve reuse an earlier handle read, pass that value out through an `unsigned&` and index with it.
+- Loop alignment padding absorbs length errors, so one only spoils the score up to the next aligned loop. Fix lengths first, and count wrong rows per region.
+
+## PR 2527: retry2 2194,2317,2335,2380,2393,2597,2711,2786: 3 matches, 5 improved
+
+- Vector copies show the source form. Integer mov copies mean the compiler's own struct copy, so hkVector4 has no user `operator=` there; fld/fstp copies mean explicit float assignment. One class can need both (box-box detector: radii by default copy, matrix by float copies).
+- More weight for a timer stamp slot: `e = lo ? e + 1 : e + 1; tb->cur = e;` in the timer helper makes no code and raises the slot weight of `lo`. `if (lo) {S} else {S}` leaves a `cmp` behind.
+- Two 64-byte locals in the wrong order: give the second timer helper a `const int*` to the local that should be lower, and put the identical arms on the `e->name = name` store.
+- hkBool result: name it (`hkBool hit = f(); if (hit)`). With `if (f())` the test goes through the returned pointer.
+- Derived input structs: an aligned base is padded to 16 bytes before the derived members start. hkpSphereCastInput needs the real base hkpShapeRayCastInput, which gives m_radius at 0x30.
+- Class with a vtable and hkVector4 members: put the vptr and the first small members in an unaligned base class. Otherwise the vptr takes 16 bytes and every offset moves by 0x10.
+- Two big locals the original does not overlap: one of them is declared at function scope, before the `goto`s (00a858a0).
+
+## PR 2526: retry2 1859,1871,1873,1878-1880,1882,1886,1887: 16 matches
+
+- The original has a /GS cookie plus a large, apparently unused stack area: look for an identifier local with a char buffer that a key is copied into (0093d720).
+- `if (0) AssertFailed();` in an inline destructor removes the EH state store (00499790).
+- A cold block between two arms can be the else arm jumping back with goto into the first arm (00b82549).
+- `__declspec(noalias)` on the callee that fills a local lets a member stay in a register across later calls (00860cb0; no-code knob).
+- Wwise list erase: write RemoveItem(item, prev) as its own inline function that Erase calls. That gives the "redundant" register copies and the right spills (009c9df0).
+- cl 13.10: `m_i64 += u32` compiles to `adc [mem],reg`. An inline helper `Add(__int64& v, unsigned n) { v = v + n; }` gives the load/add/adc/store form (009db3e0).
+- Compare operand order survives: `written >= total` and `total <= written` give different cmp/jcc pairs. cmovae with movss/comiss means 1310 with /arch:SSE (00a10de0).
+- Stock Havok source from ref/havok-5.1 matched 00b59040 and 00b56600 on the first run. Try it before editing a Havok draft.
+
+## PR 2525: retry2 2502,2553,2561,2686,2824,2921: 1 match, 4 improved
+
+- A local whose address goes to a call inside a loop: leave it without a start value if the original has no store for it. A leftover `= 0` changed registers and slots across all of 004d7310.
+- Collect loop results in their own variable and assign the outer one after the loop (`v = mask | 0x100`). This gives load / or / store instead of `or [mem], imm`.
+- A value getter in a comparison (`gu->IsLoaded() != msg->loaded`) adds one use of the object pointer. In 006851c0 that moved it from a stack slot to ebx; swapping the operands or using bool fields did not.
+- If a call comes before the pushed constants of `__RTDynamicCast`, its result was a named local. If the pushes come first, the call was nested in the cast.
+- A stored false followed by a constant 1 on the success path means `r = a || b; if (!r && c && d) r = true;`, not `r = a || b || (c && d)`.
+- Writing a helper out by hand and reading its fields through getters (`link->Ping()`, `peer->Index()`) corrected most of the register roles in 0065c770 (50% to 92%).
+- Two locals in swapped stack slots: one local struct for both fixes the order. A lock guard class made it much worse in 0063a8c0.
+- constcheck finds wrong format strings that a 100% byte match does not show (`%I64x` against `0x%I64x`), so always run it after a match.
+
+## PR 2524: retry2 2364,2396,2530,2550,2552,2606,2608,2630: 6 matches, 2 improved
+
+- A stock `transformPoints` over a shape's own vertices needs the source pointer kept opaque: one join on `getVertices()` took 00a77390 from 9% to MATCH.
+- The original does `mov [spill],r; add r,0x20` and ours `lea r2,[r+0x20]`: write a byte pointer, `const char* p = J_((const char*)tri); p += 0x20;`, placed after `unaliased = t`.
+- Timer stamp slots: put the stamp in a union with the transform temp that shares its slot, passed by reference. A stamp in another slot gets its own block. For a stamp sharing a slot with a spilled loop count, use a plain local read back through volatile.
+- The order of two pointer increments at a loop end follows first use: `const hkVector4& pos = positions[i];` before the radius fixed it (00a776c0).
+- x87 operand order in an inlined rotate follows the number of small accessors. `getTransform()` plus a direct distance store fixed the static twin 00a75a10 (80% to MATCH).
+- A 16-byte local placed after a transform: put both in one struct. Every member store then becomes live, so drop writes the original does not have.
+- A compiler spill between two groups of scalars: split the frame struct at that point into two structs (00a765b0).
+- `movzx eax,[mem]; cmp ax,-1; mov [slot],eax`: store the ID into the shared int slot and compare it back as unsigned short.
+
 ## PR 2523: retry2 2157,2225,2277,2284,2495,2508,2740,2870: 5 matches, 3 improved
 
 - `hkVector4 c; c = A;` with a user-written operator= gives x87 copies, `hkVector4 c = A;` gives integer moves. This made 00a52740 exact.
