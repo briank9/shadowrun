@@ -1,35 +1,52 @@
-// STATUS: 96.7% - file-static, BlockParams by value; only the load order of bp.data + ofs differs
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-struct TrackQuant { unsigned char type; unsigned char packing; float scale; float offset; };
-extern "C" void __cdecl fn_00aa2c30(const unsigned char* data, const TrackQuant* q, float* out, int count);
-extern "C" void __cdecl fn_00aa3740(float* out, int count);
-extern "C" int __cdecl fn_00aa33a0(int count, const TrackQuant* q);
-struct BlockParams {
-    unsigned int numTracks;
-    int blockSize;
-    int count;
-    unsigned char packing;
-    unsigned char defaultType;
-    const float* offsets;
-    const float* scales;
-    const unsigned char* types;
-    const unsigned char* data;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /fp:fast
+// Havok wavelet animation: dequantize and transform one block of static data (twin of 00a3c3b0).
+// BlockInfo comes by value on the stack; the static helper takes "out" in eax.
+typedef unsigned char hkUint8;
+typedef float hkReal;
+
+struct QuantizationFormat {
+    hkUint8 m_maxBitWidth;
+    hkUint8 m_preserved;
+    hkReal m_scale;
+    hkReal m_offset;
 };
-// FUNCTION: 00a40a80
-static __declspec(noinline) void DecompressBlock(float* out, BlockParams bp) {
-    TrackQuant q;
-    q.packing = bp.packing;
-    int ofs = 0;
-    for (unsigned int i = 0; i < bp.numTracks; ++i) {
-        q.offset = bp.offsets[i];
-        q.scale = bp.scales[i];
-        q.type = bp.types ? bp.types[i] : bp.defaultType;
-        const unsigned char* src = bp.data + ofs;
-        fn_00aa2c30(src, &q, out, bp.count);
-        fn_00aa3740(out, bp.count);
-        out += bp.blockSize;
-        ofs += fn_00aa33a0(bp.count, &q);
+struct BlockInfo {               // passed by value (0x20 bytes)
+    unsigned m_numTracks;
+    int m_stride;                // reals between two output tracks
+    int m_numSamples;
+    hkUint8 m_preserved;
+    hkUint8 m_maxBitWidth;
+    const hkReal* m_offsets;
+    const hkReal* m_scales;
+    const hkUint8* m_bitWidths;
+    const hkUint8* m_data;
+};
+
+int getSizeInBytes(int numSamples, const QuantizationFormat& format);                                  // 00aa33a0
+void dequantize(const hkUint8* src, const QuantizationFormat& format, hkReal* dst, int numSamples);  // 00aa2c30
+void inverseTransform(hkReal* data, int numSamples);                                                 // 00aa3740
+
+// FUNCTION: 00a40a80 ?readBlock@@YAXUBlockInfo@@PAM@Z
+static __declspec(noinline) void readBlock(BlockInfo info, hkReal* out)
+{
+    QuantizationFormat format;
+    format.m_preserved = info.m_preserved;
+
+    const hkUint8* const data = info.m_data;   // named local fixes the add operand order
+    int offset = 0;
+    for (unsigned i = 0; i < info.m_numTracks; ++i) {
+        format.m_offset = info.m_offsets[i];
+        format.m_scale = info.m_scales[i];
+        format.m_maxBitWidth = info.m_bitWidths ? info.m_bitWidths[i] : info.m_maxBitWidth;
+        dequantize(data + offset, format, out, info.m_numSamples);
+        inverseTransform(out, info.m_numSamples);
+        out += info.m_stride;
+        offset += getSizeInBytes(info.m_numSamples, format);
     }
 }
-float* NextBlockBuffer();
-void DecompressBlockUser(const BlockParams& bp) { DecompressBlock(NextBlockBuffer(), bp); }
+
+void keepReadBlock(const BlockInfo* a, hkReal* out) {
+    readBlock(a[0], out);
+    readBlock(a[1], out + 1);
+}

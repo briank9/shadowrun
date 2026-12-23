@@ -1,5 +1,5 @@
+// STATUS: MATCH
 // FUNCTION: 0x00615450
-// STATUS: PARTIAL
 // FLAGS: /O2 /arch:SSE2 /GS-
 
 #include <math.h>
@@ -55,10 +55,10 @@ void RigidBodyGlue::vf19(const Vec3* accel, float maxSpeed) {
     lin.z = (float)((double)accel->z * (double)dt30 + (double)lin.z);
     float len = (float)sqrt((double)(float)((double)lin.y * (double)lin.y + (double)lin.x * (double)lin.x + (double)lin.z * (double)lin.z));
     if ((double)len > (double)maxSpeed) {
-        float scale = (float)((double)maxSpeed / (double)len);
-        lin.x = lin.x * scale;
-        lin.y = lin.y * scale;
-        lin.z = lin.z * scale;
+        maxSpeed = maxSpeed / len;   // the param is reused as the scale (sets the mulsd operand roles)
+        lin.x *= maxSpeed;
+        lin.y *= maxSpeed;
+        lin.z *= maxSpeed;
     }
     EntityObj* ent = m_entity;
     Vec4 outV;

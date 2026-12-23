@@ -1,7 +1,9 @@
-// STATUS: PARTIAL 96.7%
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009b6140
+
+struct RampTarget;
 
 struct GameObj {
     unsigned char pad0[0xd0];
@@ -88,20 +90,20 @@ struct SoundNode {
     virtual void pad68();
     virtual void pad69();
     virtual void pad70();
-    virtual int Vf11c(GameObj* pObj, float val, int action, int arg4, int arg5);
+    virtual RampTarget* GetRampTarget(GameObj* pObj); // +0x11c
 
     unsigned char pad[0x08];
     unsigned int m_id;
     unsigned char pad1b[0x42];
     unsigned short m_52;
 
-    void DoAction(GameObj* pObj, int action, float val, int arg4, int arg5);
-    void HandleResult(int r);
+    void DoAction(GameObj* pObj, int action, float val, int curve, int duration);
+    void SetValueWithModeRamp(RampTarget* pTarget, float val, int mode, int curve, int duration); // 009b9510
 };
 
-void SoundNode::DoAction(GameObj* pObj, int action, float val, int arg4, int arg5) {
+void SoundNode::DoAction(GameObj* pObj, int action, float val, int curve, int duration) {
     unsigned int objId = pObj ? pObj->m_id : (unsigned int)-1;
-    AkLogParam1(0x68, m_id, objId, val, action, arg5);
+    AkLogParam1(0x68, m_id, objId, val, action, duration);
 
     Helper h;
     h.m_val = 0;
@@ -112,8 +114,6 @@ void SoundNode::DoAction(GameObj* pObj, int action, float val, int arg4, int arg
         AkLogParam2(0x68, m_id, objId2);
     }
 
-    int a4 = arg4;
-    int a5 = arg5;
-    int res = Vf11c(pObj, val, action, a4, a5);
-    HandleResult(res);
+    // The virtual only takes pObj; the other pushes belong to SetValueWithModeRamp (009b9510).
+    SetValueWithModeRamp(GetRampTarget(pObj), val, action, curve, duration);
 }

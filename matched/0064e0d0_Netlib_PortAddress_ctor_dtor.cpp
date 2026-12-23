@@ -1,6 +1,8 @@
-// STATUS: 70.0% BootClient (sister of 00648e40): original keeps this in ebx and spills reason (ebp); ours swaps them; PortAddress copy loads all 3 fields before the stores
+// STATUS: MATCH
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
+
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }   // no code, shifts register choice
 
 struct LogCfg { char pad_0[0x20c]; int level; };
 struct LogObj {
@@ -53,7 +55,12 @@ struct PortAddress : NameBuf {
     int port;           // +0x44
     int f48;            // +0x48
     int f4c;            // +0x4c
-    PortAddress(const Trio& t) { f4c = t.b; port = t.c; f48 = t.a; }
+    PortAddress(const Host* h) {
+        int a = *(const volatile int*)&h->addr.t.a;   // volatile: loaded before b
+        int b = h->addr.t.b;
+        int c = Tn(h->addr.t.c);
+        f48 = a; f4c = b; port = c;
+    }
     virtual void v0();
 };
 struct Blob { int d[0xb8 / 4]; };
@@ -61,7 +68,7 @@ struct Moniker {
     char d[0x188];
     Moniker(const Addr10* a, const ConnId* c, const Blob& b, const int* x);   // 0x63f170 DyconetBootMessage
 };
-__forceinline void SendTo(Moniker& m, const Host* h) { PortAddress pa(h->addr.t); g_messenger.SendAndLog(&m, &pa); }
+__forceinline void SendTo(Moniker& m, const Host* h) { PortAddress pa(h); g_messenger.SendAndLog(&m, &pa); }
 
 struct Client {
     virtual void FillName();
