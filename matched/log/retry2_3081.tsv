@@ -1,0 +1,1 @@
+00775e80	100	5189	60	default	improved from 22.5%: MATCH; aligned(16) Sphere, memory-resident sweep pointer, explicit return false after target block, unused refs for one SSE operand order; seconds and compiles approximate
