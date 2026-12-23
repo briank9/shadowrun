@@ -1,257 +1,275 @@
-// STATUS: PARTIAL (6.2%, new from NOFILE)
+// STATUS: MATCH
+// NAME: Wwise::Reverb_Init
+// DOES: [Audio] Sets up the reverb effect: picks the process function for mono, stereo, 5.1 or 7.1, allocates the delay blocks, late reverb unit, low-pass filters, diffusers and delay lines, and starts the parameter ramps.
 // FUNCTION: 0x009e1980
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
-
 #include <math.h>
+#include <string.h>
 
-extern "C" {
-void Filter_ProcessBlocksA();
-void Filter_ProcessBlocksB();
-void Math_TransformBlockFloat();
-void Geom_ComputeContactPoints();
-void Obj_ZeroLargeState();
-void Ctor_ZeroObjectFields();
-int Table_InitPrimeBuckets(void* a, unsigned int b, int c);
-int Table_InitPrimeBucketsB(void* a, unsigned int b, int c);
-void Curve_BuildPowTable(float f);
-void Class_BuildPowerCurveTable(float f);
-int Table_BuildPrimeIndexes(void* a, unsigned int b);
+inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+
+struct IReverbAlloc {
+    virtual void* Malloc(unsigned int uSize) = 0;
+};
+
+struct IReverbInitParams {
+    virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void Lock();
+    virtual void Unlock();
+    unsigned char pad04[0x20];
+    float m_fDelayA;     // +0x24
+    float m_fDelayB;     // +0x28
+    float m_fDecayTime;  // +0x2c
+    float m_fCutoff;     // +0x30
+    float m_fWidth;      // +0x34
+    float m_fOutputDb;   // +0x38
+
+    __forceinline float GetDelayA() { Lock(); float f = m_fDelayA; Unlock(); return f; }
+    __forceinline float GetDelayB() { Lock(); float f = m_fDelayB; Unlock(); return f; }
+    __forceinline float GetDecayTime() { Lock(); float f = m_fDecayTime; Unlock(); return f; }
+    __forceinline float GetCutoff() { Lock(); float f = m_fCutoff; Unlock(); return f; }
+    __forceinline float GetWidth() { Lock(); float f = m_fWidth; Unlock(); return f; }
+    __forceinline float GetOutputGain() { Lock(); float f = m_fOutputDb; Unlock(); return powf(10.0f, f * 0.05f); }
+    float GetFrontGain(); // 009e0f20
+    float GetRearGain();  // 009e0e70
+};
+
+struct ReverbTankMono {
+    unsigned char data[0x118];
+    ReverbTankMono();                                                       // 009e28c0
+    int Init(IReverbAlloc* pAlloc, unsigned int uSampleRate, unsigned int uCount); // 009e2970
+    void SetDecay(float fTime);                                             // 009e2c10
+};
+struct ReverbTankStereo {
+    unsigned char data[0x218];
+    ReverbTankStereo();                                                     // 009e2d30
+    int Init(IReverbAlloc* pAlloc, unsigned int uSampleRate, unsigned int uCount); // 009e2e00
+    void SetDecay(float fTime);                                             // 009e30e0
+};
+
+extern const float g_fAntiDenormal; // 00f65dec, 1e-18f
+
+static __forceinline void RemoveDenormal(float& f) {
+    float fVal = f;
+    fVal += g_fAntiDenormal;
+    fVal -= g_fAntiDenormal;
+    f = fVal;
 }
 
-struct Alloc {
-    void* (__cdecl *alloc)(unsigned int sz);
-};
-
-struct Params {
-    void** vtbl;
-    unsigned char pad4[0x20];
-    float delayScale1;  // +0x24
-    float delayScale2;  // +0x28
-    float f2c;          // +0x2c
-    float f30;          // +0x30
-    float f34;          // +0x34
-    float f38;          // +0x38
-    void Lock() { ((void (*)(Params*))vtbl[5])(this); }
-    void Unlock() { ((void (*)(Params*))vtbl[6])(this); }
-    float GetGain1();
-    float GetGain2();
-};
-
-struct Filter4 {
-    unsigned int sr;
-    float s0, s1, s2;
-};
-
-struct DelayLine {
-    unsigned int len;
-    unsigned int* buf;
-    unsigned int* cur;
-    unsigned int* end;
-};
-
-struct CombFilter {
-    int f0, f4, f8, fc, f10, f14, f18, f1c;
-    unsigned char pad20[0x1c];
-};
-
-struct Ramp {
-    float cur;
-    float stepUp;
-    float stepDown;
-    float target;
-    int delta;
-    int count;
-};
-
-struct FormatInfo {
-    unsigned int sampleRate;
-    unsigned char chanMask;
-};
-
-struct Codec9e {
-    void* vtbl;
-    Params* params;           // +0x04
-    void* stateA;             // +0x08
-    void* stateB;             // +0x0c
-    Filter4* filters;         // +0x10
-    unsigned int dcRate;      // +0x14
-    float dcX;                // +0x18
-    float dcY;                // +0x1c
-    float dcCoeff;            // +0x20
-    DelayLine* delaysB;       // +0x24
-    DelayLine* delaysA;       // +0x28
-    CombFilter* combs;        // +0x2c
-    void* chBufs[10];         // +0x30
-    float f58;                // +0x58
-    float f5c;                // +0x5c
-    void (*procFn)();         // +0x60
-    Ramp ramp0;               // +0x64
-    Ramp ramp1;               // +0x7c
-    Ramp ramp2;               // +0x94
-    Ramp ramp3;               // +0xac
-    Ramp ramp4;               // +0xc4
-    unsigned int sampleRate;  // +0xdc
-    unsigned int numCombs;    // +0xe0
-    unsigned int numFilters;  // +0xe4
-    int fe8;                  // +0xe8
-    float fec;                // +0xec
-    unsigned char ff0;        // +0xf0
-
-    int SetupChannels(Alloc* pAlloc, void* p2, Params* pParams, FormatInfo* pFmt);
-};
-
-int Codec9e::SetupChannels(Alloc* pAlloc, void* p2, Params* pParams, FormatInfo* pFmt) {
-    unsigned int mask = pFmt->chanMask & 0xf;
-    numCombs = mask;
-    sampleRate = pFmt->sampleRate;
-    unsigned int nCh = 1;
-    if (mask != 1) {
-        if (mask != 2 && mask != 6 && mask != 8) return 2;
-        nCh = 2;
-    }
-    switch (mask) {
-    case 1: procFn = Filter_ProcessBlocksA; break;
-    case 2: procFn = Filter_ProcessBlocksB; break;
-    case 6: procFn = Math_TransformBlockFloat; numCombs = 5; break;
-    case 8: procFn = Geom_ComputeContactPoints; numCombs = 7; break;
-    default: return 2;
-    }
-    unsigned int totalBufs = numCombs + nCh;
-    for (unsigned int i = 0; i < totalBufs; ++i) {
-        chBufs[i] = pAlloc->alloc(0x80);
-        if (!chBufs[i]) return 2;
-    }
-    params = pParams;
-    pParams->Lock();
-    f58 = pParams->f2c;
-    pParams->Unlock();
-
-    if (nCh == 1) {
-        void* p = pAlloc->alloc(0x118);
-        if (p) Obj_ZeroLargeState();
-        stateA = p;
-        if (!p) return 2;
-        int r = Table_InitPrimeBuckets(pAlloc, sampleRate, 0x20);
-        if (r != 1) return r;
-        Curve_BuildPowTable(f58);
-    } else {
-        void* p = pAlloc->alloc(0x218);
-        if (p) Ctor_ZeroObjectFields();
-        stateB = p;
-        if (!p) return 2;
-        int r = Table_InitPrimeBucketsB(pAlloc, sampleRate, 0x20);
-        if (r != 1) return r;
-        Class_BuildPowerCurveTable(f58);
-    }
-
-    numFilters = nCh * 2;
-    filters = (Filter4*)pAlloc->alloc(nCh << 5);
-    if (!filters) return 2;
-
-    params->Lock();
-    f5c = params->f30;
-    params->Unlock();
-    for (unsigned int i = 0; i < numFilters; ++i) {
-        Filter4* fl = &filters[i];
-        fl->s1 = 0.0f; fl->s2 = 0.0f; fl->s0 = 0.0f;
-        fl->sr = sampleRate;
-        float fsr = (float)(int)fl->sr;
-        if ((int)fl->sr < 0) fsr += 4294967296.0f;
-        if (fsr * 0.5f <= f5c) {
-            fl->s1 = 1.0f;
-            fl->s2 = 0.0f;
+struct ReverbLowPass {
+    unsigned int m_uSampleRate;
+    float m_fMem;
+    float m_fB0;
+    float m_fA1;
+    ReverbLowPass() { m_fB0 = 0.0f; m_fA1 = 0.0f; m_fMem = 0.0f; }
+    __forceinline void Init(unsigned int uSampleRate) { m_uSampleRate = uSampleRate; }
+    __forceinline void SetCutoff(float fCutoff) {
+        float fSR = (float)m_uSampleRate;
+        if (fCutoff < fSR * 0.5f) {
+            float fTmp = 1.0f - (fCutoff * 2.0f) / fSR;
+            m_fA1 = fTmp * fTmp;
+            m_fB0 = 1.0f - m_fA1;
+            RemoveDenormal(m_fB0);
+            RemoveDenormal(m_fA1);
         } else {
-            float c = 1.0f - (f5c * 2.0f) / fsr;
-            c = c * c;
-            fl->s2 = c;
-            float g = 1.0f - c;
-            fl->s1 = (g + 1e-18f) - 1e-18f;
-            fl->s2 = (fl->s2 + 1e-18f) - 1e-18f;
+            m_fB0 = 1.0f;
+            m_fA1 = 0.0f;
         }
     }
+};
 
-    dcRate = sampleRate;
-    float fdc = (float)(int)dcRate;
-    if ((int)sampleRate < 0) fdc += 4294967296.0f;
-    dcX = 0.0f; dcY = 0.0f;
-    dcCoeff = 1.0f - 62.831856f / fdc;
+struct ReverbDCFilter {
+    unsigned int m_uSampleRate;
+    float m_fMemX;
+    float m_fMemY;
+    float m_fCoeff;
+    __forceinline void Init(unsigned int uSampleRate) { m_uSampleRate = uSampleRate; }
+    __forceinline void SetFreq(float fFreq) {
+        m_fCoeff = 1.0f - (fFreq * 6.2831853f) / (float)m_uSampleRate;
+        m_fMemX = 0.0f;
+        m_fMemY = 0.0f;
+    }
+};
 
-    combs = (CombFilter*)pAlloc->alloc(numCombs * 0x3c);
-    if (!combs) return 2;
-    for (unsigned int i = 0; i < numCombs; ++i) {
-        CombFilter* cb = &combs[i];
-        cb->f18 = 0; cb->f1c = 0;
-        cb->f0 = 0; cb->f4 = 0; cb->f8 = 0; cb->fc = 0; cb->f10 = 0;
+struct ReverbDelayLine {
+    unsigned int m_uLength;
+    float* m_pStart;
+    float* m_pCur;
+    float* m_pEnd;
+    ReverbDelayLine() { m_pStart = 0; m_pCur = 0; m_pEnd = 0; }
+    __forceinline int Init(IReverbAlloc* pAlloc, unsigned int uLength) {
+        m_uLength = uLength > 1 ? uLength : 1;
+        m_pStart = (float*)pAlloc->Malloc(m_uLength * 4);
+        if (!m_pStart) return 2;
+        m_pEnd = m_pStart + m_uLength;
+        m_pCur = m_pStart;
+        memset(m_pStart, 0, m_uLength * 4);
+        return 1;
     }
-    for (unsigned int i = 0; i < numCombs; ++i) {
-        int r = Table_BuildPrimeIndexes(pAlloc, sampleRate);
-        if (r != 1) return r;
+};
+
+struct ReverbDiffuser {
+    unsigned int* m_pLane[5];   // +0x00
+    unsigned int m_uTotal;      // +0x14
+    unsigned int* m_pBuf;       // +0x18
+    unsigned int* m_pEnd;       // +0x1c
+    int m_iDiff[5];             // +0x20
+    int m_iCur;                 // +0x34
+    int m_iReady;               // +0x38
+    ReverbDiffuser() {
+        m_pBuf = 0;
+        m_pEnd = 0;
+        for (unsigned int i = 0; i < 5; ++i) m_pLane[i] = 0;
+    }
+    int Init(IReverbAlloc* pAlloc, unsigned int uSampleRate);               // 009e1850
+};
+
+struct ReverbRamp {
+    float m_fRate;       // +0x00
+    float m_fInc;        // +0x04
+    float m_fTarget;     // +0x08
+    float m_fCurrent;    // +0x0c
+    unsigned int m_uStep;      // +0x10
+    unsigned int m_uNumSteps;  // +0x14
+    __forceinline void SetTarget(float fTarget) {
+        m_fTarget = fTarget;
+        float fDiff = fTarget - m_fCurrent;
+        m_uStep = 0;
+        m_uNumSteps = (unsigned int)(fabsf(fDiff) / m_fRate);
+        m_fInc = (fDiff > 0.0f) ? m_fRate : -m_fRate;
+    }
+    __forceinline void Init(float fRate, float fValue) {
+        m_fRate = fRate;
+        m_fCurrent = fValue;
+        SetTarget(fValue);
+    }
+};
+
+struct ReverbFormat {
+    unsigned int uSampleRate;
+    unsigned char uNumChannels : 4;
+};
+
+struct ReverbInitFX {
+    virtual void vf00();
+    IReverbInitParams* m_pParams;   // +0x04
+    ReverbTankMono* m_pMono;        // +0x08
+    ReverbTankStereo* m_pStereo;    // +0x0c
+    ReverbLowPass* m_pFilters;      // +0x10
+    ReverbDCFilter m_DC;            // +0x14
+    ReverbDelayLine* m_pDelaysB;    // +0x24
+    ReverbDelayLine* m_pDelaysA;    // +0x28
+    ReverbDiffuser* m_pDiffusers;   // +0x2c
+    void* m_apBlocks[10];           // +0x30
+    float m_fPrevDecay;             // +0x58
+    float m_fPrevCutoff;            // +0x5c
+    void (ReverbInitFX::*m_fpProcess)(void* pBuf, void* pArg);  // +0x60
+    ReverbRamp m_Ramp[5];           // +0x64
+    unsigned int m_uSampleRate;     // +0xdc
+    unsigned int m_uNumChannels;    // +0xe0
+    unsigned int m_uNumFilters;     // +0xe4
+    unsigned int m_uE8;             // +0xe8
+    float m_fEC;                    // +0xec
+    bool m_bF0;                     // +0xf0
+
+    void Process10(void* pBuf, void* pArg); // 009e7930
+    void Process20(void* pBuf, void* pArg); // 009e99e0
+    void Process51(void* pBuf, void* pArg); // 009ec730
+    void Process71(void* pBuf, void* pArg); // 009f07d0
+
+    int Init(IReverbAlloc* pAlloc, void* pCtx, IReverbInitParams* pParams, ReverbFormat* pFmt);
+};
+
+int ReverbInitFX::Init(IReverbAlloc* pAlloc, void* pCtx, IReverbInitParams* pParams, ReverbFormat* pFmt) {
+    m_uNumChannels = pFmt->uNumChannels;
+    m_uSampleRate = pFmt->uSampleRate;
+
+    unsigned int uNumOut;
+    if (m_uNumChannels == 1) uNumOut = 1;
+    else if (m_uNumChannels == 2 || m_uNumChannels == 6 || m_uNumChannels == 8) uNumOut = 2;
+    else return 2;
+    switch (m_uNumChannels) {
+    case 1: m_fpProcess = &ReverbInitFX::Process10; break;
+    case 2: m_fpProcess = &ReverbInitFX::Process20; break;
+    case 6: m_fpProcess = &ReverbInitFX::Process51; m_uNumChannels = 5; break;
+    case 8: m_fpProcess = &ReverbInitFX::Process71; m_uNumChannels = 7; break;
+    default: return 2;
     }
 
-    delaysA = (DelayLine*)pAlloc->alloc(numCombs << 4);
-    if (!delaysA) return 2;
-    params->Lock();
-    float ds1 = params->delayScale1;
-    params->Unlock();
-    unsigned int dlen1 = (unsigned int)((float)sampleRate * ds1);
-    for (unsigned int i = 0; i < numCombs; ++i) {
-        DelayLine* dl = &delaysA[i];
-        dl->buf = 0; dl->cur = 0; dl->end = 0;
-    }
-    for (unsigned int i = 0; i < numCombs; ++i) {
-        DelayLine* dl = &delaysA[i];
-        unsigned int n = (dlen1 < 2) ? 1 : dlen1;
-        dl->len = n;
-        dl->buf = (unsigned int*)pAlloc->alloc(n << 2);
-        if (!dl->buf) return 2;
-        dl->end = dl->buf + n;
-        dl->cur = dl->buf;
-        for (unsigned int j = 0; j < n; ++j) dl->buf[j] = 0;
+    unsigned int uNumBlocks = m_uNumChannels + uNumOut;
+    for (unsigned int i = 0; i < uNumBlocks; ++i) {
+        m_apBlocks[i] = pAlloc->Malloc(0x80);
+        if (!m_apBlocks[i]) return 2;
     }
 
-    delaysB = (DelayLine*)pAlloc->alloc(numCombs << 4);
-    if (!delaysB) return 2;
-    params->Lock();
-    float ds2 = params->delayScale2;
-    params->Unlock();
-    unsigned int dlen2 = (unsigned int)((float)sampleRate * ds2);
-    for (unsigned int i = 0; i < numCombs; ++i) {
-        DelayLine* dl = &delaysB[i];
-        dl->buf = 0; dl->cur = 0; dl->end = 0;
-    }
-    for (unsigned int i = 0; i < numCombs; ++i) {
-        DelayLine* dl = &delaysB[i];
-        unsigned int n = (dlen2 < 2) ? 1 : dlen2;
-        dl->len = n;
-        dl->buf = (unsigned int*)pAlloc->alloc(n << 2);
-        if (!dl->buf) return 2;
-        dl->end = dl->buf + n;
-        dl->cur = dl->buf;
-        for (unsigned int j = 0; j < n; ++j) dl->buf[j] = 0;
+    m_pParams = pParams;
+    m_fPrevDecay = m_pParams->GetDecayTime();
+    if (uNumOut == 1) {
+        m_pMono = new (pAlloc->Malloc(sizeof(ReverbTankMono))) ReverbTankMono;
+        if (!m_pMono) return 2;
+        int eRes = m_pMono->Init(pAlloc, m_uSampleRate, 32);
+        if (eRes != 1) return eRes;
+        m_pMono->SetDecay(m_fPrevDecay);
+    } else {
+        m_pStereo = new (pAlloc->Malloc(sizeof(ReverbTankStereo))) ReverbTankStereo;
+        if (!m_pStereo) return 2;
+        int eRes = m_pStereo->Init(pAlloc, m_uSampleRate, 32);
+        if (eRes != 1) return eRes;
+        m_pStereo->SetDecay(m_fPrevDecay);
     }
 
-    fe8 = 0;
-    fec = -1.0f;
-    ff0 = 0;
-    params->Lock();
-    float g0 = params->f38;
-    params->Unlock();
-    float lv0 = (float)pow(10.0, g0 * 0.05);
-    ramp0.target = lv0; ramp0.cur = lv0; ramp0.stepUp = 0.003f; ramp0.stepDown = -0.003f; ramp0.delta = 0; ramp0.count = 0;
-    float lv1 = params->GetGain1();
-    ramp1.target = lv1; ramp1.cur = lv1; ramp1.stepUp = 0.003f; ramp1.stepDown = -0.003f; ramp1.delta = 0; ramp1.count = 0;
-    float lv2 = params->GetGain2();
-    ramp2.target = lv2; ramp2.cur = lv2; ramp2.stepUp = 0.003f; ramp2.stepDown = -0.003f; ramp2.delta = 0; ramp2.count = 0;
-    params->Lock();
-    float f4 = params->f30;
-    params->Unlock();
-    ramp4.target = f4; ramp4.cur = f4; ramp4.stepUp = 625.0f; ramp4.stepDown = -625.0f; ramp4.delta = 0; ramp4.count = 0;
-    if (nCh == 2) {
-        params->Lock();
-        float f3 = params->f34;
-        params->Unlock();
-        ramp3.target = f3; ramp3.cur = f3; ramp3.stepUp = 0.003f; ramp3.stepDown = -0.003f; ramp3.delta = 0; ramp3.count = 0;
+    m_uNumFilters = uNumOut * 2;
+    m_pFilters = (ReverbLowPass*)pAlloc->Malloc(m_uNumFilters * sizeof(ReverbLowPass));
+    if (!m_pFilters) return 2;
+    m_fPrevCutoff = m_pParams->GetCutoff();
+    for (unsigned int i = 0; i < m_uNumFilters; ++i) {
+        new (&m_pFilters[i]) ReverbLowPass;
+        m_pFilters[i].Init(m_uSampleRate);
+        m_pFilters[i].SetCutoff(m_fPrevCutoff);
     }
+
+    m_DC.Init(m_uSampleRate);
+    m_DC.SetFreq(10.0f);
+
+    m_pDiffusers = (ReverbDiffuser*)pAlloc->Malloc(m_uNumChannels * sizeof(ReverbDiffuser));
+    if (!m_pDiffusers) return 2;
+    for (unsigned int i = 0; i < m_uNumChannels; ++i) new (&m_pDiffusers[i]) ReverbDiffuser;
+    for (unsigned int i = 0; i < m_uNumChannels; ++i) {
+        int eRes = m_pDiffusers[i].Init(pAlloc, m_uSampleRate);
+        if (eRes != 1) return eRes;
+    }
+
+    m_pDelaysA = (ReverbDelayLine*)pAlloc->Malloc(m_uNumChannels * sizeof(ReverbDelayLine));
+    if (!m_pDelaysA) return 2;
+    unsigned int uLenA = (unsigned int)(m_uSampleRate * m_pParams->GetDelayA());
+    for (unsigned int i = 0; i < m_uNumChannels; ++i) new (&m_pDelaysA[i]) ReverbDelayLine;
+    for (unsigned int i = 0; i < m_uNumChannels; ++i) {
+        int eRes = m_pDelaysA[i].Init(pAlloc, uLenA);
+        if (eRes != 1) return eRes;
+    }
+
+    m_pDelaysB = (ReverbDelayLine*)pAlloc->Malloc(m_uNumChannels * sizeof(ReverbDelayLine));
+    if (!m_pDelaysB) return 2;
+    unsigned int uLenB = (unsigned int)(m_uSampleRate * m_pParams->GetDelayB());
+    for (unsigned int i = 0; i < m_uNumChannels; ++i) new (&m_pDelaysB[i]) ReverbDelayLine;
+    for (unsigned int i = 0; i < m_uNumChannels; ++i) {
+        int eRes = m_pDelaysB[i].Init(pAlloc, uLenB);
+        if (eRes != 1) return eRes;
+    }
+
+    m_uE8 = 0;
+    m_fEC = -1.0f;
+    m_bF0 = false;
+
+    m_Ramp[0].Init(0.003f, m_pParams->GetOutputGain());
+    m_Ramp[1].Init(0.003f, m_pParams->GetFrontGain());
+    m_Ramp[2].Init(0.003f, m_pParams->GetRearGain());
+    m_Ramp[4].Init(625.0f, m_pParams->GetCutoff());
+    if (uNumOut == 2) m_Ramp[3].Init(0.003f, m_pParams->GetWidth());
     return 1;
 }

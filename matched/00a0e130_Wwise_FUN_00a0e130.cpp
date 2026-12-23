@@ -1,256 +1,257 @@
-// FUNCTION: 00a0e130
+// STATUS: MATCH
+// NAME: Wwise::ToneGenerator_Init
+// DOES: [Audio] Sets up the test tone generator: copies its settings, works out the volume envelope and loop length, picks a random start and stop frequency (or fills the pink noise state), sets the smoothing filters and chooses the routine for sine, other table waves, white or pink noise.
+// FUNCTION: 0x00a0e130
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
-
 #include <math.h>
-#include <stdlib.h>
 
-typedef unsigned int uint32;
-typedef unsigned short uint16;
-typedef unsigned char uint8;
+extern "C" __declspec(dllimport) int __cdecl rand(void);
 
-struct Allocator {
-    virtual void* Malloc(uint32 uSize);
+extern float g_fToneSineTable[512];     // 0110c8c0
+extern float g_fToneWaveTable1[512];    // 0110d0c0
+extern float g_fToneWaveTable2[512];    // 0110d8c0
+extern float g_fToneWaveTable3[512];    // 0110e0c0
+
+struct IToneAlloc {
+    virtual void* Malloc(unsigned int uSize) = 0;
 };
 
-struct SourceCtx {
-    virtual uint16 GetNumLoops();
+struct IToneSourceContext {
+    virtual unsigned short GetNumLoops() = 0;
 };
 
-struct ToneParams {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
+struct ToneFormat {
+    unsigned int uSampleRate;
+};
+
+struct ToneStaticParams {
+    float fStartFreqMin;    // +0x00
+    float fStartFreqMax;    // +0x04
+    bool bFreqSweep;        // +0x08
+    int eSweepType;         // +0x0c
+    float fStopFreqMin;     // +0x10
+    float fStopFreqMax;     // +0x14
+    int eWaveType;          // +0x18
+    int eDurMode;           // +0x1c
+    float fFixDur;          // +0x20
+    float fAttackDur;       // +0x24
+    float fDecayDur;        // +0x28
+    float fSustainDur;      // +0x2c
+    float fSustainLevel;    // +0x30
+    float fReleaseDur;      // +0x34
+};
+
+static __forceinline float ToneDbToLin(float fDb) { return powf(10.0f, fDb * 0.05f); }
+
+struct IToneParams {
+    virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
     virtual void Lock();
     virtual void Unlock();
-    uint8 pad4[0x18];
-    float fGainDb;      // +0x1c
-    uint8 pad20[0x08];
-    uint32 aStaticParams[14]; // +0x28..0x5f
+    unsigned char pad04[0x18];
+    float m_fGainDb;             // +0x1c
+    unsigned char pad20[0x08];
+    ToneStaticParams m_Static;   // +0x28
+
+    __forceinline float GetGain() { Lock(); float f = m_fGainDb; Unlock(); return ToneDbToLin(f); }
+    __forceinline void GetStaticParams(ToneStaticParams* pOut) { Lock(); *pOut = m_Static; Unlock(); }
 };
 
-struct FormatInfo {
-    uint32 uSampleRate;
+struct ToneBiquad {
+    unsigned char data[0x24];
+    void ClearMemories();                                 // 00a0ee90
+    void ComputeLowPass(float fCutFreq, float fSampleRate); // 00a0ee00
 };
 
-struct BiquadFilter {
-    uint8 data[0x24];
-    void Reset();
-    void SetLPF(float fCutoff, float fSampleRate);
-};
-
-struct StaticParams {
-    float fStartFreqMin;    // +0x00 (+0x8c)
-    float fStartFreqMax;    // +0x04 (+0x90)
-    uint8 bFreqSweep;       // +0x08 (+0x94)
-    uint8 pad09[3];
-    int eSweepType;         // +0x0c (+0x98)
-    float fStopFreqMin;     // +0x10 (+0x9c)
-    float fStopFreqMax;     // +0x14 (+0xa0)
-    uint32 eWaveType;       // +0x18 (+0xa4)
-    int eDurMode;           // +0x1c (+0xa8)
-    float fFixDur;          // +0x20 (+0xac)
-    float fAttackDur;       // +0x24 (+0xb0)
-    float fDecayDur;        // +0x28 (+0xb4)
-    float fSustainDur;      // +0x2c (+0xb8)
-    float fSustainLevel;    // +0x30 (+0xbc)
-    float fReleaseDur;      // +0x34 (+0xc0)
-};
-
-struct CAkToneGen {
-    uint8 pad0[0x04];
-    uint32 uSampleRate;     // +0x04
-    uint16 uLoopCount;      // +0x08
-    uint8 pad0a[0x0a];
-    uint32 uTotalSamples;   // +0x14
-    uint32 uIterSamples;    // +0x18
-    uint8 pad1c[0x0c];
-    float fStartFreq;       // +0x28
-    float fMaxFreq;         // +0x2c
-    float fStopFreq;        // +0x30
-    uint8 pad34[0x04];
-    uint8 bFinite;          // +0x38
-    uint8 pad39[0x03];
-    uint32 uPinkMask;       // +0x3c
-    uint32 uPinkIdx;        // +0x40
-    float fPinkSum;         // +0x44
-    uint32 uPinkSeed;       // +0x48
-    float fPinkScale;       // +0x4c
-    float fOverSampleRate;  // +0x50
-    float fAttackInc;       // +0x54
-    float fDecayInc;        // +0x58
-    float fSustainInc;      // +0x5c
-    float fReleaseInc;      // +0x60
-    uint16 uEnvStage;       // +0x64
-    uint8 pad66[0x02];
-    uint32 uAttackSamples;  // +0x68
-    uint32 uDecaySamples;   // +0x6c
-    uint32 uSustainSamples; // +0x70
-    uint32 uReleaseSamples; // +0x74
-    uint32 uEnvCount;       // +0x78
-    float fEnvCur;          // +0x7c
-    void* pExecFn;          // +0x80
-    void* pWaveTable;       // +0x84
-    float* pPinkRows;       // +0x88
-    StaticParams params;    // +0x8c..0xc3
-    BiquadFilter aFilters[3]; // +0xc4..0x12f
-    ToneParams* pParams;    // +0x130
-    SourceCtx* pCtx;        // +0x134
-    float fGainStep;        // +0x138
-    float fGainInc;         // +0x13c
-    float fGainTarget;      // +0x140
-    float fGainCur;         // +0x144
-    uint32 uGainCount;      // +0x148
-    uint32 uGainRampLen;    // +0x14c
-
-    int Init(Allocator* in_pAlloc, SourceCtx* in_pCtx, FormatInfo* io_pFmt, ToneParams* in_pParams);
-};
-
-int CAkToneGen::Init(Allocator* in_pAlloc, SourceCtx* in_pCtx, FormatInfo* io_pFmt, ToneParams* in_pParams) {
-    pCtx = in_pCtx;
-    uSampleRate = io_pFmt->uSampleRate;
-    float fNyquist = (float)uSampleRate * 0.5f;
-    fMaxFreq = (fNyquist < 20000.0f) ? fNyquist : 20000.0f;
-
-    pParams = in_pParams;
-    in_pParams->Lock();
-    for (int k = 0; k < 14; ++k) {
-        ((uint32*)&params)[k] = in_pParams->aStaticParams[k];
+struct ToneRamp {
+    float m_fRate;       // +0x00
+    float m_fInc;        // +0x04
+    float m_fTarget;     // +0x08
+    float m_fCurrent;    // +0x0c
+    unsigned int m_uStep;      // +0x10
+    unsigned int m_uNumSteps;  // +0x14
+    __forceinline void SetTarget(float fTarget) {
+        m_fTarget = fTarget;
+        float fDiff = fTarget - m_fCurrent;
+        m_uStep = 0;
+        m_uNumSteps = (unsigned int)(fabsf(fDiff) / m_fRate);
+        m_fInc = (fDiff > 0.0f) ? m_fRate : -m_fRate;
     }
-    in_pParams->Unlock();
+    __forceinline void Init(float fRate, float fValue) {
+        m_fRate = fRate;
+        m_fCurrent = fValue;
+        SetTarget(fValue);
+    }
+};
 
-    uint16 uLoops = pCtx->GetNumLoops();
-    uLoopCount = uLoops;
-    bFinite = (uLoops != 0) ? 1 : 0;
-    uEnvStage = 0;
-    uEnvCount = 0;
+static __forceinline float ToneRandRange(float fMin, float fMax) {
+    float fRand = rand() * (1.0f / 32767.0f);
+    return fRand * (fMax - fMin) + fMin;
+}
 
-    float fInitEnv = 0.0f;
-    if (params.eDurMode == 1) {
-        uAttackSamples = (uint32)((float)uSampleRate * params.fAttackDur);
-        uDecaySamples = (uint32)((float)uSampleRate * params.fDecayDur);
-        uSustainSamples = (uint32)((float)uSampleRate * params.fSustainDur);
-        uReleaseSamples = (uint32)((float)uSampleRate * params.fReleaseDur);
-        uIterSamples = uAttackSamples + uDecaySamples + uSustainSamples + uReleaseSamples;
+struct ToneSource {
+    void* m_vtbl;
+    unsigned int m_uSampleRate;     // +0x04
+    short m_sNumLoops;              // +0x08
+    unsigned char pad0a[0x0a];
+    unsigned int m_uTotalSamples;   // +0x14
+    unsigned int m_uIterSamples;    // +0x18
+    unsigned char pad1c[0x0c];
+    float m_fStartFreq;             // +0x28
+    float m_fMaxFreq;               // +0x2c
+    float m_fStopFreq;              // +0x30
+    unsigned char pad34[4];
+    bool m_bFinite;                 // +0x38
+    unsigned int m_uPinkMask;       // +0x3c
+    unsigned int m_uPinkIndex;      // +0x40
+    float m_fPinkSum;               // +0x44
+    unsigned int m_uPinkSeed;       // +0x48
+    float m_fPinkScale;             // +0x4c
+    float m_fOverSampleRate;        // +0x50
+    float m_fAttackInc;             // +0x54
+    float m_fDecayInc;              // +0x58
+    float m_fSustainInc;            // +0x5c
+    float m_fReleaseInc;            // +0x60
+    unsigned short m_uEnvStage;     // +0x64
+    unsigned int m_uAttackSamples;  // +0x68
+    unsigned int m_uDecaySamples;   // +0x6c
+    unsigned int m_uSustainSamples; // +0x70
+    unsigned int m_uReleaseSamples; // +0x74
+    unsigned int m_uEnvCount;       // +0x78
+    float m_fEnvCurrent;            // +0x7c
+    void (ToneSource::*m_fpExecute)(void* pBuf); // +0x80
+    float* m_pWaveTable;            // +0x84
+    float* m_pPinkRows;             // +0x88
+    ToneStaticParams m_Params;      // +0x8c
+    ToneBiquad m_Filters[3];        // +0xc4
+    IToneParams* m_pParams;         // +0x130
+    IToneSourceContext* m_pContext; // +0x134
+    ToneRamp m_GainRamp;            // +0x138
 
-        if (uAttackSamples == 0) uAttackSamples = 1;
-        fAttackInc = 1.0f / (float)uAttackSamples;
+    void SineFixed(void* pBuf);     // 00a0f070
+    void SineSweepLin(void* pBuf);  // 00a0f320
+    void SineSweepLog(void* pBuf);  // 00a0f640
+    void WaveFixed(void* pBuf);     // 00a0f9b0
+    void WaveSweepLin(void* pBuf);  // 00a0fde0
+    void WaveSweepLog(void* pBuf);  // 00a102a0
+    void WhiteNoise(void* pBuf);    // 00a107d0
+    void PinkNoise(void* pBuf);     // 00a10960
 
-        float fSustLin = (float)pow(10.0, (double)(params.fSustainLevel * 0.05f));
-        if (uDecaySamples == 0) uDecaySamples = 1;
-        fDecayInc = (-1.0f / (float)uDecaySamples) * (1.0f - fSustLin);
-        fSustainInc = 0.0f;
+    int Init(IToneAlloc* pAlloc, IToneSourceContext* pContext, IToneParams* pParams, ToneFormat* pFormat);
+};
 
-        if (uReleaseSamples == 0) uReleaseSamples = 1;
-        fReleaseInc = (-1.0f / (float)uReleaseSamples) * fSustLin;
+int ToneSource::Init(IToneAlloc* pAlloc, IToneSourceContext* pContext, IToneParams* pParams, ToneFormat* pFormat) {
+    m_pContext = pContext;
+    m_uSampleRate = pFormat->uSampleRate;
+    float fNyquist = m_uSampleRate * 0.5f;
+    m_fMaxFreq = (fNyquist < 12000.0f) ? fNyquist : 12000.0f;
+    m_pParams = pParams;
+    m_pParams->GetStaticParams(&m_Params);
+
+    m_sNumLoops = m_pContext->GetNumLoops();
+    m_bFinite = m_sNumLoops != 0;
+    m_uEnvStage = 0;
+    m_uEnvCount = 0;
+
+    float fEnv = 0.0f;
+    if (m_Params.eDurMode == 1) {
+        m_uAttackSamples = (unsigned int)(m_uSampleRate * m_Params.fAttackDur);
+        m_uDecaySamples = (unsigned int)(m_uSampleRate * m_Params.fDecayDur);
+        m_uSustainSamples = (unsigned int)(m_uSampleRate * m_Params.fSustainDur);
+        m_uReleaseSamples = (unsigned int)(m_uSampleRate * m_Params.fReleaseDur);
+        m_uIterSamples = m_uAttackSamples + m_uDecaySamples + m_uSustainSamples + m_uReleaseSamples;
+        if (m_uAttackSamples == 0) m_uAttackSamples = 1;
+        m_fAttackInc = 1.0f / m_uAttackSamples;
+        float fSustain = ToneDbToLin(m_Params.fSustainLevel);
+        float fDrop = 1.0f - fSustain;
+        if (m_uDecaySamples == 0) m_uDecaySamples = 1;
+        m_fDecayInc = (-1.0f / m_uDecaySamples) * fDrop;
+        m_fSustainInc = 0.0f;
+        if (m_uReleaseSamples == 0) m_uReleaseSamples = 1;
+        m_fReleaseInc = (-1.0f / m_uReleaseSamples) * fSustain;
+        fEnv = 0.0f;
     } else {
-        uDecaySamples = 0;
-        if (uLoops == 1) {
-            uAttackSamples = 240;
-            uSustainSamples = (uint32)((float)uSampleRate * params.fFixDur);
-            fAttackInc = 1.0f / 240.0f;
-            uReleaseSamples = 240;
-            fDecayInc = 0.0f;
-            fSustainInc = 0.0f;
-            fReleaseInc = -1.0f / (float)uReleaseSamples;
+        m_uDecaySamples = 0;
+        if (m_sNumLoops == 1) {
+            m_uAttackSamples = 240;
+            m_uSustainSamples = (unsigned int)(m_uSampleRate * m_Params.fFixDur);
+            m_uReleaseSamples = 240;
+            m_fAttackInc = 1.0f / 240.0f;
+            m_fDecayInc = 0.0f;
+            m_fSustainInc = 0.0f;
+            m_fReleaseInc = -1.0f / m_uReleaseSamples;
+            fEnv = 0.0f;
         } else {
-            uAttackSamples = 0;
-            uSustainSamples = (uint32)((float)uSampleRate * params.fFixDur);
-            fAttackInc = 0.0f;
-            fDecayInc = 0.0f;
-            fSustainInc = 0.0f;
-            fReleaseInc = 0.0f;
-            fInitEnv = 1.0f;
-            uReleaseSamples = 0;
+            m_uAttackSamples = 0;
+            m_uSustainSamples = (unsigned int)(m_uSampleRate * m_Params.fFixDur);
+            m_uReleaseSamples = 0;
+            m_fAttackInc = 0.0f;
+            m_fDecayInc = 0.0f;
+            m_fSustainInc = 0.0f;
+            m_fReleaseInc = 0.0f;
+            fEnv = 1.0f;
         }
-        uIterSamples = uAttackSamples + uSustainSamples + uReleaseSamples;
+        m_uIterSamples = m_uAttackSamples + m_uSustainSamples + m_uReleaseSamples;
+    }
+    m_fEnvCurrent = fEnv;
+    m_uTotalSamples = m_sNumLoops * m_uIterSamples;
+
+    float fRate = 1.0f / (m_uSampleRate * 0.1f);
+    m_GainRamp.Init(fRate, m_pParams->GetGain());
+
+    if (m_Params.eWaveType == 0 || m_Params.eWaveType == 1 || m_Params.eWaveType == 2 || m_Params.eWaveType == 3) {
+        m_fStartFreq = ToneRandRange(m_Params.fStartFreqMin, m_Params.fStartFreqMax);
+        if (m_Params.bFreqSweep) m_fStopFreq = ToneRandRange(m_Params.fStopFreqMin, m_Params.fStopFreqMax);
+    } else if (m_Params.eWaveType == 5) {
+        m_pPinkRows = (float*)pAlloc->Malloc(30 * sizeof(float));
+        if (!m_pPinkRows) return 2;
+        m_uPinkIndex = 0;
+        m_uPinkMask = 0x3fffffff;
+        m_uPinkSeed = 0x56ce;
+        m_fPinkScale = 4.0f / 31.0f;
+        float*& rRows = m_pPinkRows;
+        for (unsigned int i = 0; i < 30; ++i) rRows[i] = 0.0f;
+        m_fPinkSum = 0.0f;
     }
 
-    fEnvCur = fInitEnv;
-    uTotalSamples = (int)(short)uLoops * uIterSamples;
-
-    float fStep = 1.0f / ((float)uSampleRate * 0.05f);
-    pParams->Lock();
-    float fGainDb = pParams->fGainDb;
-    pParams->Unlock();
-
-    float fGainLin = (float)pow(10.0, (double)(fGainDb * 0.05f));
-    fGainTarget = fGainLin;
-    fGainCur = fGainLin;
-    fGainStep = fStep;
-    float fDiff = 0.0f;
-    uGainCount = 0;
-    uGainRampLen = (uint32)(fabsf(fDiff) / fStep);
-    fGainInc = (fDiff > 0.0f) ? fStep : -fStep;
-
-    if (params.eWaveType <= 3) {
-        float fR = (float)rand() * (1.0f / 32767.0f);
-        fStartFreq = fR * (params.fStartFreqMax - params.fStartFreqMin) + params.fStartFreqMin;
-        if (params.bFreqSweep) {
-            float fR2 = (float)rand() * (1.0f / 32767.0f);
-            fStopFreq = fR2 * (params.fStopFreqMax - params.fStopFreqMin) + params.fStopFreqMin;
-        }
-    } else if (params.eWaveType == 5) {
-        pPinkRows = (float*)in_pAlloc->Malloc(0x78);
-        if (!pPinkRows) return 2;
-        uPinkIdx = 0;
-        uPinkMask = 0x3fffffff;
-        uPinkSeed = 0x56ce;
-        fPinkScale = 1.0f / 31.0f;
-        for (int i = 0; i < 30; ++i) {
-            pPinkRows[i] = 0.0f;
-        }
-        fPinkSum = 0.0f;
-    }
-
-    fOverSampleRate = (float)(uSampleRate * 4);
+    m_fOverSampleRate = (float)(m_uSampleRate * 4);
     for (int i = 0; i < 3; ++i) {
-        aFilters[i].Reset();
-        aFilters[i].SetLPF(18000.0f, fOverSampleRate);
+        m_Filters[i].ClearMemories();
+        m_Filters[i].ComputeLowPass(18000.0f, m_fOverSampleRate);
     }
 
-    switch (params.eWaveType) {
+    switch (m_Params.eWaveType) {
     case 0:
-        pWaveTable = (void*)0x0110c8c0;
-        if (params.bFreqSweep) {
-            pExecFn = (params.eSweepType == 1) ? (void*)0x00a0f640 : (void*)0x00a0f320;
-        } else {
-            pExecFn = (void*)0x00a0f070;
-        }
+        m_pWaveTable = g_fToneSineTable;
+        if (m_Params.bFreqSweep) {
+            if (m_Params.eSweepType == 1) m_fpExecute = &ToneSource::SineSweepLog;
+            else m_fpExecute = &ToneSource::SineSweepLin;
+        } else m_fpExecute = &ToneSource::SineFixed;
         break;
     case 1:
-        pWaveTable = (void*)0x0110d0c0;
-        if (!params.bFreqSweep) {
-            pExecFn = (void*)0x00a0f9b0;
-        } else {
-            pExecFn = (params.eSweepType == 1) ? (void*)0x00a102a0 : (void*)0x00a0fde0;
-        }
+        m_pWaveTable = g_fToneWaveTable1;
+        if (!m_Params.bFreqSweep) m_fpExecute = &ToneSource::WaveFixed;
+        else if (m_Params.eSweepType == 1) m_fpExecute = &ToneSource::WaveSweepLog;
+        else m_fpExecute = &ToneSource::WaveSweepLin;
         break;
     case 2:
-        pWaveTable = (void*)0x0110d8c0;
-        if (!params.bFreqSweep) {
-            pExecFn = (void*)0x00a0f9b0;
-        } else {
-            pExecFn = (params.eSweepType == 1) ? (void*)0x00a102a0 : (void*)0x00a0fde0;
-        }
+        m_pWaveTable = g_fToneWaveTable2;
+        if (m_Params.bFreqSweep) { if (m_Params.eSweepType == 1) m_fpExecute = &ToneSource::WaveSweepLog; else m_fpExecute = &ToneSource::WaveSweepLin; } else m_fpExecute = &ToneSource::WaveFixed;
         break;
     case 3:
-        pWaveTable = (void*)0x0110e0c0;
-        if (!params.bFreqSweep) {
-            pExecFn = (void*)0x00a0f9b0;
-        } else {
-            pExecFn = (params.eSweepType == 1) ? (void*)0x00a102a0 : (void*)0x00a0fde0;
-        }
+        m_pWaveTable = g_fToneWaveTable3;
+        if (m_Params.bFreqSweep) { if (m_Params.eSweepType == 1) m_fpExecute = &ToneSource::WaveSweepLog; else m_fpExecute = &ToneSource::WaveSweepLin; } else m_fpExecute = &ToneSource::WaveFixed;
         break;
     case 4:
-        pExecFn = (void*)0x00a107d0;
+        m_fpExecute = &ToneSource::WhiteNoise;
         break;
     case 5:
-        pExecFn = (void*)0x00a10960;
+        m_fpExecute = &ToneSource::PinkNoise;
         break;
     }
-
     return 1;
 }

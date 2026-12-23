@@ -3647,3 +3647,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - A double member reloaded after an update in one inlined copy but kept in a register in the other -> member form in the first, a local stored once at the end in the second.
 - Look for smaller neighbour functions of the same class: 00bc9290 was inlined whole and 00bca6d0 was the scalar twin of 00bc9db0. The quaternion version 00bca9d0 should take the same structure.
 - OPEN, matched/scratch/hard_anim/notes.md: 00bc9db0 `elapsed` in xmm4 instead of xmm1; 0096ba50 two matrix products, each exact alone, never both.
+
+## LESSONS: REVERB, DELAY AND TONE GENERATOR (Dec 23; Wwise, cl 13.10, /O2 /Gy /arch:SSE; 009e1980 6.2, 009df4e0 12.2, 00a0e130 14.9 -> all 100%)
+- `add eax,edx; je` before zero stores inside a loop -> `new (&m_pArr[i]) T;` with a constructor that zeroes the fields; init calls in a separate loop or after it (009e1980).
+- Index and pointer registers swapped through a whole function plus an extra slot around an inlined `Init(alloc, n)` -> do not modify the parameter: `m_uLength = n > 1 ? n : 1;`, then allocate from `m_uLength` (009e1980, 271 -> 3 wrong rows).
+- Denormal helper: `float v = f; v += g_anti; v -= g_anti; f = v;` with the global used directly. `cmp 1; jne; jmp` and then `cmp 2 / 6 / 8` before a jump table -> `if / else if (a || b || c) / else return` chain. `xor ecx,ecx; mov cl,[eax+4]; and ecx,0Fh` -> `unsigned char x : 4`.
+- Channel pointers increased late or early -> `*p++ = expr;` in the store, no separate `++p` (009df4e0, 66 -> 19). `m_uStep = 0` stored before the `subss` at one site -> call `SetTarget` in both arms of the `if`. `inc edx; mov [step],edx; movss [cur]` -> `++m_uStep;` before `m_fCurrent += m_fInc;`. Tail loop -> `float d = *m_pCur++;` in a named local.
+- `fld 1; cmp; fsub st,st(1)` before a zero test -> `float drop = 1.0f - x;` before that test. Only `[edx+eax-8]` against `[eax+edx-8]` left in one copy of an unrolled loop -> index through a reference to the pointer member, `float*& rows = m_pRows;` (00a0e130).
+- 009df4e0 reads `uMaxFrames` through a volatile pointer: a forced form (about 90 natural ones stopped at 4 wrong rows). Replace it if you find the original.
+- Twin of 009df4e0 with more channels: 009dfd10; probable sibling: 009de910.
