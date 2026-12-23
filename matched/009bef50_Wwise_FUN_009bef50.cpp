@@ -1,128 +1,123 @@
-// FUNCTION: 009bef50
+// STATUS: MATCH
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /EHsc
+// FLAGS: /O2 /Gy
 
-struct TargetObj {
+struct Node {
     virtual void v0();
-    virtual void v1();
+    virtual void AddRef();
     virtual void Release();
 
-    bool Check(int a, int b);
+    bool FindContainingKeyUpwards(int key, int unused);
 };
 
-struct BankTable {
-    int idx;
-    TargetObj* Find(unsigned int id);
+struct NodeIndex {
+    int lock;
+    Node* FindAndRef(unsigned int id);
 };
 
-struct BankMgr {
+struct SoundEngine {
     int pad0;
-    BankTable table;
+    NodeIndex index;
 };
 
-extern BankMgr* g_bankMgr;
+extern SoundEngine* g_pIndex;
 
-struct Item14 {
-    TargetObj* obj;
+struct PathEntry {          // 0x14 bytes
+    Node* node;
     int a;
     int b;
-    int flagC;
+    int isMultiple;         // +0xc
     int d;
-    ~Item14();
+    void CallSlot4IfSet();
 };
 
-struct ItemVec {
+struct PathArray {
     int pad0;
-    Item14* first;
-    Item14* last;
+    PathEntry* first;
+    PathEntry* last;
 
-    __forceinline bool empty() const { return last == first; }
-    __forceinline unsigned int size() const { return (unsigned int)(last - first); }
-    __forceinline Item14& back() { return *(last - 1); }
-    __forceinline void pop_back() {
-        (last - 1)->~Item14();
+    __forceinline bool IsEmpty() const { return last == first; }
+    __forceinline unsigned int Length() const { return (unsigned int)(last - first); }
+    __forceinline PathEntry& Last() { return *(last - 1); }
+    __forceinline void RemoveLast() {
+        (last - 1)->CallSlot4IfSet();
         last--;
     }
-    __forceinline void clear() {
-        Item14* it = first;
-        Item14* end = last;
-        for (; it != end; ++it) {
-            it->~Item14();
-        }
+    __forceinline void RemoveAll() {
+        PathEntry* it = first;
+        PathEntry* end = last;
+        for (; it != end; ++it) it->CallSlot4IfSet();
         last = first;
     }
 };
 
-struct ItemList {
+struct Path {
     int pad0;
-    ItemVec vec;
-
-    ~ItemList();
+    PathArray arr;          // +0x4
+    long refCount;          // +0x10
+    void Release();
 };
 
 struct Param {
     unsigned char pad0[0xc];
-    int valC;
+    int key;
+    __forceinline int Key() const { return key; }
 };
 
-struct WwiseObj {
-    unsigned char pad0[0x148];
-    ItemList* pList;
-    unsigned int uDepth;
-    unsigned char pad150[0x1f];
-    unsigned char flags16f[0x25];
-    unsigned int uTargetId;
-    int pad198;
-    unsigned char uFlags;
+struct PlayHistory {
+    unsigned int size;
+    unsigned char items[32];
+    void RemoveLast() { --size; }
+};
 
-    void Lock();
-    void Unlock();
+__forceinline void SafeRelease(Path*& p) { if (p) p->Release(); p = 0; }
+
+struct Pbi {
+    unsigned char pad0[0x148];
+    Path* path;             // +0x148
+    PlayHistory history;    // +0x14c
+    unsigned char marks[0x24];   // +0x170
+    unsigned int targetId;  // +0x194
+    int pad198;
+    unsigned char flags;    // +0x19c
+
+    int Lock();
+    int Unlock();
     int DoAction(Param* p);
     int HandleEvent(Param* p);
 };
 
-int WwiseObj::HandleEvent(Param* p) {
+// FUNCTION: 009bef50
+int Pbi::HandleEvent(Param* p) {
     Lock();
-    TargetObj* target = 0;
-    if (uTargetId != 0) {
-        target = g_bankMgr->table.Find(uTargetId);
+    Node* target = 0;
+    if (targetId != 0) {
+        target = g_pIndex->index.FindAndRef(targetId);
     }
-    if ((uFlags & 4) && uTargetId != 0) {
-        if (!target->Check(p->valC, 0)) {
-            goto done;
-        }
+    if ((flags & 4) && targetId != 0) {
+        if (!target->FindContainingKeyUpwards(p->Key(), 0)) goto done;
     }
-    uTargetId = 0;
-    uFlags &= ~4;
-    if (pList != 0) {
-        while (!pList->vec.empty()) {
-            ItemList* list = pList;
-            Item14& back = list->vec.back();
-            if (back.flagC == 0) {
-                if (!back.obj->Check(p->valC, 0)) {
-                    break;
-                }
-                while (--uDepth != 0) {
-                    if (flags16f[uDepth] != 0) {
-                        break;
-                    }
-                }
-                pList->vec.pop_back();
+    targetId = 0;
+    flags &= ~4;
+    if (path != 0) {
+        while (!path->arr.IsEmpty()) {
+            Path* pp = path;
+            PathEntry& back = pp->arr.Last();
+            if (back.isMultiple == 0) {
+                if (!back.node->FindContainingKeyUpwards(p->Key(), 0)) break;
+                history.RemoveLast();
+                while (history.size && !marks[history.size - 1]) history.RemoveLast();
+                path->arr.RemoveLast();
             } else {
-                list->vec.clear();
+                pp->arr.RemoveAll();
             }
         }
-        if (pList->vec.size() == 0) {
-            if (pList) {
-                pList->~ItemList();
-            }
-            pList = 0;
+        if (path->arr.Length() == 0) {
+            SafeRelease(path);
         }
     }
 done:
-    if (target) {
-        target->Release();
-    }
+    if (target) target->Release();
     int res = DoAction(p);
     Unlock();
     return res;

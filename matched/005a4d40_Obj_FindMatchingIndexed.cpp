@@ -1,13 +1,17 @@
-// STATUS: 50.3% return copy+dtor of r: original reuses one esi=r.s-4 for AddRef/Release (r.s not reloaded, likely LTCG escape analysis); rest matches
-extern "C" __declspec(dllimport) __declspec(noalias) long __stdcall InterlockedIncrement(long volatile*);
-extern "C" __declspec(dllimport) __declspec(noalias) long __stdcall InterlockedDecrement(long volatile*);
+// STATUS: MATCH
+// operator+= (0x4010fa) has a stand-in noinline body here so cl knows it does not leak &r; WS_Concat is a made-up name
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) int __cdecl _itow_s(int value, wchar_t* buf, unsigned int size, int radix);
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 
+wchar_t* WS_Concat(wchar_t* s, const wchar_t* p);
+
 struct WS {
     wchar_t* s;
-    WS() : s(0) {}
+    WS() {}
+    void Init(const WS& o) { s = o.s; if (s) InterlockedIncrement(Rc()); }
     WS(const wchar_t* p);                             // 0x467320
     WS& operator=(const WS& o) {
         if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease((char*)s - 4, g_heap);
@@ -15,10 +19,10 @@ struct WS {
         if (s) InterlockedIncrement(Rc());
         return *this;
     }
-    WS(const WS& o) : s(0) { *this = o; }
+    WS(const WS& o) { Init(o); }
     long* Rc() const { return (long*)((char*)s - 4); }
     ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease((char*)s - 4, g_heap); }
-    WS& operator+=(const wchar_t* p);                 // 0x4010fa
+    __declspec(noinline) void operator+=(const wchar_t* p) { s = WS_Concat(s, p); }   // 0x4010fa
 };
 
 struct Item {
@@ -71,7 +75,7 @@ WS Obj::FindMatchingIndexed(Item* h)
         return WS(s_empty);
     WS r;
     cnt = 0;
-    r = name;
+    r.Init(name);
     r += s_prefix;
     int n = tbl.Count();
     for (int i = 0; i < n; i++) {

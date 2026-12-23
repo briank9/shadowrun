@@ -1,0 +1,2 @@
+00a61a10	100.0	60	2	/O2 /Gy /GS-	improved from 90.4%: MATCH; ported min/max + calcMoppAabb helper from 00a605e0
+00baac56	100.0	490	18	/O1 /Oy- /Gy	improved from 85.1%: MATCH; forceinline wrapper around SplitLine, noalias on Tokenize, {hr, length} slot struct in inner block (6 sink batches, ~2900 variants)

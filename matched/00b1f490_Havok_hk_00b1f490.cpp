@@ -1,91 +1,98 @@
-// TARGET: 0x00b1f490
-// FUNCTION: 0x00b1f490
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-// NAME: Havok::hk_00b1f490
+// STATUS: MATCH
+// FUNCTION: 00b1f490
+// FLAGS: /O2 /Gy
+// Havok hkp3AxisSweep::setBitsBasedOnXInterval
 
-struct SubEntry {
-    unsigned short idx;     // 0x00
-    unsigned short pad02;
-    unsigned short* list;   // 0x04
-    int count;              // 0x08
-    int pad0c;
+typedef unsigned short BpInt;
+typedef unsigned int hkUint32;
+typedef float hkReal;
+
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    hkVector4& operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
+    __forceinline void setZero4() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
 };
 
-struct NodeRange {
-    unsigned int pad00[2];
-    unsigned short start;   // 0x08
-    unsigned short end;     // 0x0a
-    unsigned int pad0c;
+__forceinline void clearMemory16(void* p, int numBytes) {
+    hkVector4 zero;
+    zero.setZero4();
+    hkVector4* q = (hkVector4*)p;
+    for (int i = numBytes >> 4; i >= 0; i--) *(q++) = zero;
+}
+
+struct BpNode {             // 0x10 bytes
+    BpInt min_y, min_z, max_y, max_z, min_x, max_x;
+    void* m_handle;
 };
 
-struct EdgeRec {
-    unsigned char flags;    // 0x00
-    unsigned char pad01;
-    unsigned short idx;     // 0x02
+struct BpEndPoint {
+    BpInt m_value;
+    BpInt m_nodeIndex;
+    __forceinline int isMaxPoint() const { return m_value & 1; }
 };
 
-struct BvhObj {
-    unsigned char pad00[0x70];
-    NodeRange* nodes;       // 0x70
-    unsigned int pad74[2];
-    EdgeRec* edges;         // 0x7c
-    unsigned char pad80[0x20];
-    int hasTable;           // 0xa0
-    unsigned int shift;     // 0xa4
-    SubEntry* table;        // 0xa8
-
-    void hk_00b1f490(int count, int key, const NodeRange* range, unsigned short skipIdx, unsigned int* bits);
+struct BpMarker {           // 0x10 bytes
+    BpInt m_nodeIndex;
+    BpInt m_value;
+    BpInt* m_overlapping;
+    int m_numOverlapping;
+    int m_capacityAndFlags;
 };
 
-void BvhObj::hk_00b1f490(int count, int key, const NodeRange* range, unsigned short skipIdx, unsigned int* bits) {
-    unsigned short endIdx = range->end;
-    unsigned short startIdx = range->start;
-    unsigned int* dst = bits;
-    for (int i = count >> 7; i >= 0; --i) {
-        dst[0] = 0;
-        dst[1] = 0;
-        dst[2] = 0;
-        dst[3] = 0;
-        dst += 4;
+struct BpEndPointArray { BpEndPoint* m_data; int m_size; int m_capacityAndFlags; };
+
+struct hk3AxisSweep {
+    char pad00[0x70];
+    BpNode* m_nodes;        // +0x70
+    int m_nodesSize;
+    int m_nodesCap;
+    BpEndPointArray m_axis[3];   // +0x7c
+    int m_numMarkers;       // +0xa0
+    int m_ld2NumMarkers;    // +0xa4
+    BpMarker* m_markers;    // +0xa8
+
+    static __forceinline void flipBit(hkUint32* bf, int i) { int w = i >> 5; bf[w] ^= 1 << (i & 0x1f); }
+    static __forceinline void clearBit(hkUint32* bf, int i) { int w = i >> 5; bf[w] &= ~(1 << (i & 0x1f)); }
+
+    void setBitsBasedOnXInterval(int numNodes, int x, const BpNode& query, BpInt skip, hkUint32* bitField) const;
+};
+
+void hk3AxisSweep::setBitsBasedOnXInterval(int numNodes, int x, const BpNode& query, BpInt skip, hkUint32* bitField) const {
+    int queryMin = query.min_x;
+    int queryMax = query.max_x;
+    {
+        clearMemory16(bitField, numNodes >> 3);
     }
-
-    EdgeRec* e = edges + 1;
-    if (hasTable != 0) {
-        int slot = key >> ((16 - (unsigned char)shift) & 0x1f);
-        if (slot > 0) {
-            SubEntry* se = &table[slot - 1];
-            unsigned short idx = se->idx;
-            bits[idx >> 5] ^= (1u << (idx & 0x1f));
-            unsigned short* p = se->list;
-            for (int n = se->count - 1; n >= 0; --n) {
-                unsigned short v = *p++;
-                if (v != skipIdx) {
-                    bits[v >> 5] ^= (1u << (v & 0x1f));
-                }
+    const BpEndPoint* ep = &m_axis[0].m_data[1];
+    if (m_numMarkers) {
+        int markerIndex = x >> (16 - m_ld2NumMarkers);
+        if (markerIndex > 0) {
+            const BpMarker& marker = m_markers[markerIndex - 1];
+            flipBit(bitField, marker.m_nodeIndex);
+            const BpInt* o = marker.m_overlapping;
+            for (int i = marker.m_numOverlapping - 1; i >= 0; i--) {
+                BpInt n = *o;
+                if (n != skip) flipBit(bitField, n);
+                o++;
             }
-            NodeRange* nr = &nodes[se->idx];
-            EdgeRec* eEnd = edges + nr->end;
-            for (EdgeRec* it = edges + nr->start + 1; it < eEnd; ++it) {
-                if ((it->flags & 1) == 0) {
-                    unsigned short v = it->idx;
-                    bits[v >> 5] &= ~(1u << (v & 0x1f));
-                }
+            const BpNode& node = m_nodes[marker.m_nodeIndex];
+            const BpEndPoint* p = &m_axis[0].m_data[node.min_x + 1];
+            const BpEndPoint* end = &m_axis[0].m_data[node.max_x];
+            for (; p < end; p++) {
+                if (!p->isMaxPoint()) clearBit(bitField, p->m_nodeIndex);
             }
-            e = edges + nr->start + 1;
+            ep = &m_axis[0].m_data[node.min_x + 1];
         }
     }
-
-    EdgeRec* sEnd = edges + startIdx;
-    for (; e < sEnd; ++e) {
-        unsigned short v = e->idx;
-        bits[v >> 5] ^= (1u << (v & 0x1f));
+    {
+        const BpEndPoint* end = &m_axis[0].m_data[queryMin];
+        for (; ep < end; ep++) flipBit(bitField, ep->m_nodeIndex);
     }
-
-    EdgeRec* fEnd = edges + endIdx;
-    for (e = e + 1; e < fEnd; ++e) {
-        if ((e->flags & 1) == 0) {
-            unsigned short v = e->idx;
-            bits[v >> 5] ^= (1u << (v & 0x1f));
+    ep++;
+    {
+        const BpEndPoint* end = &m_axis[0].m_data[queryMax];
+        for (; ep < end; ep++) {
+            if (!ep->isMaxPoint()) flipBit(bitField, ep->m_nodeIndex);
         }
     }
 }
