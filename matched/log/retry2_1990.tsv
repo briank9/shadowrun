@@ -1,0 +1,3 @@
+0084b010	100.0	545	12	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 25.4%: MATCH, real std::list, end iterators in locals (pick written back into end), HList& local; identical best>0 arms in the last loop as fold-away uses keep best in ebx (7 sink runs, about 4600 variants)
+00b92332	100.0	545	3	/O1 /Oy- /Gy	improved from 94.3%: MATCH, applied flag set in the ok arm then if (!applied) return fallback puts the fallback block after the epilogue (1 sink run, 90 variants)
+00be3960	100.0	545	28	/O2 /Gy	improved from 72.0%: MATCH, stock hkVector4 helpers, two pointer joins for lengthSquared, info pointer passed in a by-value struct fixes all b.x operand orders (4 sink runs of 1900 variants + a stopped hill-climb of about 3500 that found nothing)

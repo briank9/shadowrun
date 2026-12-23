@@ -1,45 +1,56 @@
-// FUNCTION: 0x00a94f80
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c-
-struct hkBody {
-    int m_pad0;
-    int m_pad4;
-    void* m_shape;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+// hkGskfAgent::processCollisionNoTim: build the agent input (bodies, input, contact manager, aTb) and run hkGskManifold processing
+struct __declspec(align(16)) hkVector4 { float x, y, z, w; };
+struct hkTransform {
+    hkVector4 c0, c1, c2, t;
+    void setMulInverseMul(const hkTransform& a, const hkTransform& b);     // 0xb3d020
+};
+struct hkCdBody {
+    const void* m_shape;
+    unsigned m_shapeKey;
+    const void* m_motion;
+    const hkTransform& getTransform() const { return *(const hkTransform*)m_motion; }
+};
+struct hkProcessCollisionInput;
+struct hkProcessCollisionOutput;
+struct hkContactMgr;
+struct hkAgent3ProcessInput {
+    const hkCdBody* m_bodyA;
+    const hkCdBody* m_bodyB;
+    const hkProcessCollisionInput* m_input;
+    hkContactMgr* m_contactMgr;
+    hkTransform m_aTb;
+    float m_distAtT1;
+    hkVector4 m_linearTimInfo;
+};
+struct hkGskProcessInfo { int m_f0; unsigned char m_f4, m_f5, m_f6, m_f7; };    // 0xb16ee0 clears m_f5
+struct hkGskCache { unsigned short m_vertices[4]; unsigned char m_dimA, m_dimB, m_maxDimA, m_maxDimB; };
+struct hkGskManifold { int m_counts; };
+void hkGskfAgent_process(const hkAgent3ProcessInput& input, hkGskProcessInfo& info, int zero, hkGskCache& cache,
+                         hkGskManifold& manifold, hkVector4& sepNormal, hkProcessCollisionOutput& result);     // 0xb16ee0
+
+struct hkGskfAgent {
+    void* m_vtbl;
+    unsigned short m_memSizeAndFlags, m_referenceCount;
+    hkContactMgr* m_contactMgr;
+    hkGskCache m_cache;
+    float m_timeOfSeparatingNormal;
+    float m_allowedPenetration;
+    hkVector4 m_separatingNormal;
+    hkGskManifold m_manifold;
+    void processCollisionNoTim(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkProcessCollisionInput& input, hkProcessCollisionOutput& result);
 };
 
-struct __declspec(align(16)) hkTemp64 {
-    char m_buf[0x60];
-    hkTemp64(void* a, void* b);
-};
-
-struct hkCtx {
-    const hkBody* m_a;
-    const hkBody* m_b;
-    void* m_p3;
-    void* m_p4;
-};
-
-extern "C" void hk_b16ee0(const hkCtx* ctx, hkTemp64* tmp, int zero, void* c, void* d, void* e, void* p4);
-
-namespace Havok {
-struct hk_00a94f80_s {
-    int m_pad0;
-    int m_pad4;
-    void* m_f8;
-    char m_fc[0x14];
-    char m_f20[0x10];
-    char m_f30[0x10];
-
-    void hk_00a94f80(const hkBody* a, const hkBody* b, void* p3, void* p4);
-};
-
-void hk_00a94f80_s::hk_00a94f80(const hkBody* a, const hkBody* b, void* p3, void* p4) {
-    hkCtx ctx;
-    ctx.m_a = a;
-    ctx.m_b = b;
-    ctx.m_p3 = p3;
-    ctx.m_p4 = m_f8;
-    hkTemp64 tmp(a->m_shape, b->m_shape);
-    hk_b16ee0(&ctx, &tmp, 0, m_fc, m_f30, m_f20, p4);
-}
+// FUNCTION: 00a94f80
+void hkGskfAgent::processCollisionNoTim(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkProcessCollisionInput& input, hkProcessCollisionOutput& result)
+{
+    hkGskProcessInfo info;
+    hkAgent3ProcessInput in;
+    in.m_bodyA = &bodyA;
+    in.m_bodyB = &bodyB;
+    in.m_contactMgr = m_contactMgr;
+    in.m_input = &input;
+    in.m_aTb.setMulInverseMul(bodyA.getTransform(), bodyB.getTransform());
+    hkGskfAgent_process(in, info, 0, m_cache, m_manifold, m_separatingNormal, result);
 }

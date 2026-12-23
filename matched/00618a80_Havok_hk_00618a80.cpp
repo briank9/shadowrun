@@ -1,48 +1,35 @@
-// STATUS: 10.3% cleanup member/call diff
-// FLAGS: /O2 /Gy
-
-struct Item {
-    void release(void* out, int flag);
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+struct hkPropertyValue { unsigned m_data[2]; };
+struct hkpEntity {
+    char pad_0[0x28];
+    unsigned m_flags;
+    hkPropertyValue removeProperty(unsigned key);      // 0xac18d0
 };
-
-struct Registry {
-    void unregister(void* obj);
+struct HandleTable { int m_f0, m_f4, m_f8, m_fc; void UnregisterObject(void* obj); };   // 0xbbb720
+struct GlueWorld {
+    char pad_0[0x164];
+    HandleTable m_table164;
+    HandleTable m_table174;
 };
-
-struct World {
-    char m_pad00[0x164];
-    Registry m_reg1;
-    char m_pad165[0x0f];
-    Registry m_reg2;
-};
-
-struct Obj {
-    char m_pad00[0x28];
-    unsigned int m_flags;
-};
-
-struct hk_00618a80 {
-    char m_pad00[0x14];
-    int m_14;
-    Item* m_item;
-    unsigned char m_1c;
-    unsigned char m_1d;
-
-    void cleanup(World* w, Obj* o);
+struct GlueInfo {
+    char pad_0[0x14];
+    int m_f14;
+    hkpEntity* m_entity;
+    bool m_inTable174;
+    bool m_inTable164;
+    void cleanup(GlueWorld* w, hkpEntity* o);
 };
 
 // FUNCTION: 00618a80
-void hk_00618a80::cleanup(World* w, Obj* o) {
-    m_14 = 0;
-    if (m_item) {
-        char tmp[8];
-        m_item->release(tmp, 0);
-    }
-    o->m_flags &= 0xfffffeff;
-    if (m_1d) {
-        w->m_reg1.unregister(o);
-    }
-    if (m_1c) {
-        w->m_reg2.unregister(o);
-    }
+void GlueInfo::cleanup(GlueWorld* w, hkpEntity* o)
+{
+    { int& q = m_f14; q = 0; }   // reference form keeps the store before the load
+    if (m_entity)
+        m_entity->removeProperty(0);
+    o->m_flags &= ~0x100u;
+    if (m_inTable164)
+        w->m_table164.UnregisterObject(o);
+    if (m_inTable174)
+        w->m_table174.UnregisterObject(o);
 }
