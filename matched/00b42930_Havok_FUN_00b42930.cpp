@@ -1,149 +1,201 @@
-// STATUS: PARTIAL (8.3%)
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// DOES: [Math] Splits a 4x4 matrix into translation, rotation, scale and skew, and notes whether it mirrors, scales or skews.
+// NAME: hkMathUtil::decompose4x4ColTransform
+// NOTE: no-code knob: the redundant `&& det != 0.0f` (folds away, but the extra use of zero fixes the order of the x87 compare).
 #include <math.h>
+typedef float hkReal;
+enum hkResult { HK_SUCCESS = 0, HK_FAILURE = 1 };
+#define HK_REAL_EPSILON 1.192092896e-07f
 
-struct __declspec(align(16)) hkVector4 {
-    float x, y, z, w;
+namespace hkMath {
+    inline hkReal sqrt(hkReal r) { return ::sqrtf(r); }
+    inline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
+    inline hkReal fabs(hkReal r) { return ::fabsf(r); }
+}
+
+struct hkBool {
+    char m_bool;
+    hkBool() {}
+    hkBool(bool b) { m_bool = (char)b; }
+    hkBool& operator=(bool e) { m_bool = (char)e; return *this; }
+    operator bool() const { return m_bool != 0; }
 };
 
-struct hkQuaternion;
-
-struct __declspec(align(16)) hkMatrix3 {
-    hkVector4 col0, col1, col2;
-    void Step(float s);                                // 0xb417e0
-    void Inv();                                        // 0xb41300
-    void Mul(const hkMatrix3& b);                      // 0xb41b20
-    void Blend(float s, const hkMatrix3& b);           // 0xb41390
-    bool* Eq(bool* res, const hkMatrix3& b, float eps) const; // 0xb41490
-    void QuatToMat3(hkMatrix3* out) const;             // 0xb42520
-    void MulMat(const hkMatrix3& a, const hkMatrix3& b); // 0xb41d70
+struct hkVector4Comparison {
+    enum Mask { MASK_NONE = 0, MASK_W = 1, MASK_Z = 2, MASK_Y = 4, MASK_X = 8, MASK_XYZ = 14, MASK_XYZW = 15 };
+    int m_mask;
+    hkBool allAreSet(Mask m) const { return (m_mask & m) == m; }
 };
 
-struct hkTransform {
-    hkMatrix3 rot;
-    hkVector4 pos;
-    void SetFromMat4(const float* m); // 0xb3cc90
+class __declspec(align(16)) hkVector4 {
+public:
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d = 0) { x = a; y = b; z = c; w = d; }
+    __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+    __forceinline void setZero4() { x = y = z = w = 0; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setAbs4(const hkVector4& v) { x = hkMath::fabs(v.x); y = hkMath::fabs(v.y); z = hkMath::fabs(v.z); w = hkMath::fabs(v.w); }
+    __forceinline void setNeg3(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = v.w; }
+    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+        const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
+        const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
+        const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
+        set(nx, ny, nz, 0.0f);
+    }
+    __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline hkReal lengthInverse3() const {
+        hkReal l2 = (x * x) + (y * y) + (z * z);
+        return l2 ? hkMath::sqrtInverse(l2) : 0;
+    }
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
+    __forceinline hkVector4Comparison compareLessThanEqual4(const hkVector4& a) const {
+        hkVector4Comparison r;
+        r.m_mask = ((x <= a.x) ? hkVector4Comparison::MASK_X : 0) |
+                   ((y <= a.y) ? hkVector4Comparison::MASK_Y : 0) |
+                   ((z <= a.z) ? hkVector4Comparison::MASK_Z : 0) |
+                   ((w <= a.w) ? hkVector4Comparison::MASK_W : 0);
+        return r;
+    }
+    __forceinline hkBool equals3(const hkVector4& v, hkReal epsilon) const {
+        hkVector4 t; t.setSub4(*this, v);
+        t.setAbs4(t);
+        hkVector4 epsilonV; epsilonV.setAll(epsilon);
+        return t.compareLessThanEqual4(epsilonV).allAreSet(hkVector4Comparison::MASK_XYZ);
+    }
 };
 
-struct hkQuaternion {
-    hkVector4 vec;
-    void SetFromRotation(const hkMatrix3& m); // 0xb3d6e0
-    void Normalize();                         // 0x61bf20
+class hkQuaternion;
+class hkMatrix3 {
+public:
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline hkMatrix3() {}
+    __forceinline hkMatrix3(const hkMatrix3& o) { m_col0 = o.m_col0; m_col1 = o.m_col1; m_col2 = o.m_col2; }
+    __forceinline void operator=(const hkMatrix3& a) { m_col0 = a.getColumn(0); m_col1 = a.getColumn(1); m_col2 = a.getColumn(2); }
+    __forceinline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+    __forceinline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+    __forceinline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+    __forceinline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+    __forceinline void setCols(const hkVector4& a, const hkVector4& b, const hkVector4& c) { m_col0 = a; m_col1 = b; m_col2 = c; }
+    __forceinline void setZero() { hkVector4 zero; zero.setZero4(); getColumn(0) = zero; getColumn(1) = zero; getColumn(2) = zero; }
+    __forceinline void setDiagonal(hkReal m00, hkReal m11, hkReal m22) { setZero(); (*this)(0, 0) = m00; (*this)(1, 1) = m11; (*this)(2, 2) = m22; }
+    static __forceinline const hkMatrix3& getIdentity();
+    hkResult invert(hkReal epsilon);                                        // 0xb417e0
+    void transpose();                                                       // 0xb41300
+    void add(const hkMatrix3& a);                                           // 0xb41b20
+    void setMul(hkReal scale, const hkMatrix3& a);                          // 0xb41390
+    void setMul(const hkMatrix3& a, const hkMatrix3& b);                    // 0xb41d70
+    hkBool isApproximatelyEqual(const hkMatrix3& m, hkReal epsilon = 1e-3f) const;  // 0xb41490
+};
+extern const hkMatrix3 g_hkMatrix3Identity;                                 // 0x1164200
+__forceinline const hkMatrix3& hkMatrix3::getIdentity() { return g_hkMatrix3Identity; }
+
+class hkRotation : public hkMatrix3 {
+public:
+    void set(const hkQuaternion& q);                                        // 0xb42520
 };
 
+class hkQuaternion {
+public:
+    hkVector4 m_vec;
+    __forceinline hkQuaternion() {}
+    __forceinline explicit hkQuaternion(const hkRotation& r) { set(r); }
+    __forceinline void operator=(const hkQuaternion& q) { m_vec = q.m_vec; }
+    void set(const hkRotation& r);                                          // 0xb3d6e0
+    void normalize();                                                       // 0x61bf20
+    __forceinline void setInverse(const hkQuaternion& q) { m_vec.setNeg3(q.m_vec); }
+};
+
+class hkTransform {
+public:
+    hkRotation m_rotation;
+    hkVector4 m_translation;
+    __forceinline hkTransform() {}
+    void set4x4ColumnMajor(const hkReal* p);                                // 0xb3cc90
+    __forceinline const hkRotation& getRotation() const { return m_rotation; }
+    __forceinline const hkVector4& getTranslation() const { return m_translation; }
+};
+
+namespace hkMathUtil {
 struct Decomposition {
     hkVector4 m_translation;
     hkQuaternion m_rotation;
     hkVector4 m_scale;
-    bool m_hasScale;
-    bool m_hasSkew;
-    bool m_flips;
-    char pad33[0x40 - 0x33];
+    hkBool m_hasScale;
+    hkBool m_hasSkew;
+    hkBool m_flips;
     hkMatrix3 m_scaleAndSkew;
     hkMatrix3 m_skew;
-    hkMatrix3 m_basis;
+    hkRotation m_basis;
 };
+void decompose4x4ColTransform(const hkReal* matrixIn, Decomposition& decomposition);
+}
 
-extern float g_0f30dc4;
-extern float g_0f1af88;
-extern float g_0f1d658;
-extern double g_0f11ba8;
-extern hkMatrix3 g_identity;
+// Polar decomposition: Q = (Q + Q^-T) / 2 until it stops changing.
+static __forceinline void polarDecompose(const hkMatrix3& m, hkMatrix3& out) {
+    hkMatrix3 q = m;
+    int i = 0;
+    hkMatrix3 prev;
+    do {
+        prev = q;
+        hkMatrix3 inv = q;
+        inv.invert(HK_REAL_EPSILON);
+        inv.transpose();
+        hkMatrix3 sum = prev;
+        sum.add(inv);
+        q.setMul(0.5f, sum);
+        ++i;
+    } while (i < 30 && !q.isApproximatelyEqual(prev, HK_REAL_EPSILON));
+    out = q;
+}
 
 // FUNCTION: 00b42930
-void Havok_FUN_00b42930(const float* matrixIn, Decomposition* out) {
-    hkTransform tr;
-    tr.SetFromMat4(matrixIn);
-    out->m_translation = tr.pos;
+void hkMathUtil::decompose4x4ColTransform(const hkReal* matrixIn, Decomposition& decomposition) {
+    hkTransform t;
+    t.set4x4ColumnMajor(matrixIn);
+    decomposition.m_translation = t.getTranslation();
 
-    hkMatrix3 r = tr.rot;
-    for (int i = 0; i < 30; ++i) {
-        hkMatrix3 prev = r;
-        hkMatrix3 inv = r;
-        prev.Step(g_0f30dc4);
-        inv.Inv();
-        hkMatrix3 prod;
-        prod.Mul(inv);
-        r.Blend(g_0f1af88, prod);
-        bool eq = false;
-        if (*r.Eq(&eq, prev, g_0f1d658)) {
-            break;
+    polarDecompose(t.getRotation(), decomposition.m_basis);
+
+    {
+        hkVector4 c0(decomposition.m_basis.getColumn(0)); c0.normalize3();
+        hkVector4 c1(decomposition.m_basis.getColumn(1)); c1.normalize3();
+        hkVector4 c2(decomposition.m_basis.getColumn(2)); c2.normalize3();
+        bool flips;
+        hkVector4 cross; cross.setCross(c1, c2);
+        hkReal det = cross.dot3(c0);
+        if (det < 0.0f && det != 0.0f) {
+            c0.mul4(-1.0f);
+            flips = true;
+        } else {
+            flips = false;
         }
+        decomposition.m_flips = flips;
+        hkRotation rot; rot.setCols(c0, c1, c2);
+        hkQuaternion q(rot);
+        decomposition.m_rotation = q;
+    }
+    decomposition.m_rotation.normalize();
+    {
+        hkQuaternion inv; inv.setInverse(decomposition.m_rotation);
+        hkRotation rot; rot.set(inv);
+        decomposition.m_scaleAndSkew.setMul(rot, t.getRotation());
     }
 
-    out->m_basis = r;
-    hkVector4 c0 = out->m_basis.col0;
-    float l0 = c0.x * c0.x + c0.y * c0.y + c0.z * c0.z;
-    float inv0 = (l0 > 0.0f) ? (1.0f / (float)sqrt(l0)) : 0.0f;
-    c0.x *= inv0; c0.y *= inv0; c0.z *= inv0; c0.w *= inv0;
-
-    hkVector4 c1 = out->m_basis.col1;
-    float l1 = c1.x * c1.x + c1.y * c1.y + c1.z * c1.z;
-    float inv1 = (l1 > 0.0f) ? (1.0f / (float)sqrt(l1)) : 0.0f;
-    c1.x *= inv1; c1.y *= inv1; c1.z *= inv1; c1.w *= inv1;
-
-    hkVector4 c2 = out->m_basis.col2;
-    float l2 = c2.x * c2.x + c2.y * c2.y + c2.z * c2.z;
-    float inv2 = (l2 > 0.0f) ? (1.0f / (float)sqrt(l2)) : 0.0f;
-    c2.x *= inv2; c2.y *= inv2; c2.z *= inv2; c2.w *= inv2;
-
-    hkVector4 cross;
-    cross.x = c1.y * c2.z - c1.z * c2.y;
-    cross.y = c1.z * c2.x - c1.x * c2.z;
-    cross.z = c1.x * c2.y - c1.y * c2.x;
-    float det = cross.x * c0.x + cross.y * c0.y + cross.z * c0.z;
-
-    bool flips = false;
-    if (det <= 0.0f) {
-        flips = true;
-        c0.x = (float)(c0.x * g_0f11ba8);
-        c0.y = (float)(c0.y * g_0f11ba8);
-        c0.z = (float)(c0.z * g_0f11ba8);
-        c0.w = (float)(c0.w * g_0f11ba8);
+    decomposition.m_scale.set(decomposition.m_scaleAndSkew(0, 0), decomposition.m_scaleAndSkew(1, 1), decomposition.m_scaleAndSkew(2, 2));
+    {
+        hkVector4 one; one.setAll(1.0f);
+        decomposition.m_hasScale = !decomposition.m_scale.equals3(one, 1e-3f);
     }
-    out->m_flips = flips;
-
-    hkMatrix3 basis;
-    basis.col0 = c0;
-    basis.col1 = c1;
-    basis.col2 = c2;
-    hkQuaternion q;
-    q.SetFromRotation(basis);
-    out->m_rotation = q;
-    out->m_rotation.Normalize();
-
-    hkMatrix3 negR;
-    negR.col0.x = -out->m_rotation.vec.x;
-    negR.col0.y = -out->m_rotation.vec.y;
-    negR.col0.z = -out->m_rotation.vec.z;
-    negR.col0.w = out->m_rotation.vec.w;
-
-    hkMatrix3 invRot;
-    negR.QuatToMat3(&invRot);
-    out->m_scaleAndSkew.MulMat(invRot, tr.rot);
-
-    out->m_scale.x = out->m_scaleAndSkew.col0.x;
-    out->m_scale.y = out->m_scaleAndSkew.col1.y;
-    out->m_scale.z = out->m_scaleAndSkew.col2.z;
-    out->m_scale.w = 0.0f;
-
-    float dx = (float)fabs(out->m_scale.x - 1.0f);
-    float dy = (float)fabs(out->m_scale.y - 1.0f);
-    float dz = (float)fabs(out->m_scale.z - 1.0f);
-    float dw = (float)fabs(out->m_scale.w - 1.0f);
-    int mask = 0;
-    if (dx <= g_0f1d658) mask |= 8;
-    if (dy <= g_0f1d658) mask |= 4;
-    if (dz <= g_0f1d658) mask |= 2;
-    if (dw <= g_0f1d658) mask |= 1;
-    out->m_hasScale = ((mask & 0xe) != 0xe);
-
-    hkMatrix3 invScale;
-    invScale.col0.x = 1.0f / out->m_scale.x; invScale.col0.y = 0.0f; invScale.col0.z = 0.0f; invScale.col0.w = 0.0f;
-    invScale.col1.x = 0.0f; invScale.col1.y = 1.0f / out->m_scale.y; invScale.col1.z = 0.0f; invScale.col1.w = 0.0f;
-    invScale.col2.x = 0.0f; invScale.col2.y = 0.0f; invScale.col2.z = 1.0f / out->m_scale.z; invScale.col2.w = 0.0f;
-    out->m_skew.MulMat(invScale, out->m_scaleAndSkew);
-
-    bool eqId = false;
-    out->m_hasSkew = !(*out->m_skew.Eq(&eqId, g_identity, g_0f1d658));
+    {
+        hkMatrix3 invScale;
+        invScale.setDiagonal(1.0f / decomposition.m_scale(0), 1.0f / decomposition.m_scale(1), 1.0f / decomposition.m_scale(2));
+        decomposition.m_skew.setMul(invScale, decomposition.m_scaleAndSkew);
+    }
+    decomposition.m_hasSkew = !decomposition.m_skew.isApproximatelyEqual(hkMatrix3::getIdentity(), 1e-3f);
 }
