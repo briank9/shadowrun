@@ -1,4 +1,4 @@
-// STATUS: 72.6% Property count uses bx for zero. Success and index failure share a return path.
+// STATUS: 72.9% only one instruction differs (cmp word [count], bx instead of cmp word [count], 0 before the property loop), which shifts the bytes behind it by one
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -82,11 +82,7 @@ bool GameSearch::vf05() {
         int status = XSessionSearch(procedure, index, 25, properties, contexts, params, filters,
                                     &bytes, results, op.Prepare());
         if (!status) op.Reset();
-        else if (status != 997) {
-            Cancel();
-            return false;
-        }
-
+        if (!status || status == 997) {
         LogObj* log;
         LAZY_LOG(log, g_search, 1, "network:GameSearch")
         int searchLevel = log->cfg->level;
@@ -110,7 +106,11 @@ bool GameSearch::vf05() {
             if (log->level >= parameterLevel)
                 Log_FormatMessage(log, "%0x,%d", params[i].id, params[i].value);
         }
-        result = true;
+            result = true;
+        } else {
+            Cancel();
+            
+        }
     }
     return result;
 }

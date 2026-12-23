@@ -1,0 +1,1 @@
+00745e50	63.1	1800	2300	default	unchanged: info reload in the two flag tests and the read of ranked differ. Getters, helper functions and direct reads in all combinations gave 63.5% at most, with more differing instructions, so not installed. Seconds and compiles estimated

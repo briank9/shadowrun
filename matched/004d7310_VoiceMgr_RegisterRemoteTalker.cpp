@@ -1,5 +1,7 @@
-// STATUS: 44.9% Inlined QueryMute directly into loop (shares $S1 static guard bits 0x20/0x40), initialized muted=0, and simplified count increment; frame 0x30 vs 0x3c still differs.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Registers a remote player with the voice chat engine, reads which local users muted them, and stores the mute mask with a registration count.
+// NOTE: the log macro caches its channel pointer in a volatile static; this is a no-code knob that sets the register and slot choice.
 #define _SECURE_SCL 0
 #include <map>
 #include <new>
@@ -95,7 +97,7 @@ struct VoiceMgr {
 };
 
 #define VOICE_LOG(severity, ...) { \
-  static LogSlot* s_p; \
+  static LogSlot* volatile s_p; \
   LogSlot* l = s_p; \
   if (l == 0) { \
     CritSect_EnterAddRef(); \
@@ -114,9 +116,9 @@ __forceinline int QueryMute(Talker* t, int i, const unsigned __int64& xuid) {
   int muted = 0;
   unsigned result = XUserMuteListQuery(i, xuid, &muted);
   if (result == 0) {
-    VOICE_LOG(1, "XUserMuteListQuery(%d, %I64x) {gamerTag=%s} -> %s", i, xuid, t->tag.Get(), muted ? "true" : "false");
+    VOICE_LOG(1, "XUserMuteListQuery(%d, 0x%I64x) {gamerTag=%s} -> %s", i, xuid, t->tag.Get(), muted ? "true" : "false");
   } else {
-    VOICE_LOG(3, "XUserMuteListQuery(%d, %I64x) {gamerTag=%s} failed, dwResult=%x", i, xuid, t->tag.Get(), result);
+    VOICE_LOG(3, "XUserMuteListQuery(%d, 0x%I64x) {gamerTag=%s} failed, dwResult=0x%x", i, xuid, t->tag.Get(), result);
     muted = 0;
   }
   return muted;
@@ -139,32 +141,32 @@ void VoiceMgr::RegisterRemoteTalker(Hive* hive, Talker* t)
     if (hr >= 0) {
       VOICE_LOG(1, "Registered remote talker, xuid=%I64x, gamerTag=%s", xuid, t->tag.Get());
     } else {
-      VOICE_LOG(3, "RegisterRemoteTalker(%I64x) {gamerTag=%s} failed, hr=%x", xuid, t->tag.Get(), hr);
+      VOICE_LOG(3, "RegisterRemoteTalker(0x%I64x) {gamerTag=%s} failed, hr=0x%x", xuid, t->tag.Get(), hr);
     }
     int mode = 2;
     IXHVEngine* e = engine;
-    hr = e->StartRemoteProcessingModes(*(volatile unsigned __int64*)&xuid, &mode, 1);
+    hr = e->StartRemoteProcessingModes(xuid, &mode, 1);
     if (hr >= 0) {
       VOICE_LOG(1, "Started remote processing mode, xuid=%I64x, mode=%d", xuid, mode);
     } else {
-      VOICE_LOG(3, "StartRemoteProcessingModes(%I64x, %x) {gamerTag=%s} failed, hr=%x", xuid, mode, t->tag.Get(), hr);
+      VOICE_LOG(3, "StartRemoteProcessingModes(0x%I64x, 0x%x) {gamerTag=%s} failed, hr=0x%x", xuid, mode, t->tag.Get(), hr);
     }
-    v = 0;
+    unsigned mask = 0;
     for (int i = 0; i < localCount; ++i) {
-      int muted = 0;
+      int muted;
       unsigned result = XUserMuteListQuery(i, xuid, &muted);
       if (result == 0) {
-        VOICE_LOG(1, "XUserMuteListQuery(%d, %I64x) {gamerTag=%s} -> %s", i, xuid, t->tag.Get(), muted ? "true" : "false");
+        VOICE_LOG(1, "XUserMuteListQuery(%d, 0x%I64x) {gamerTag=%s} -> %s", i, xuid, t->tag.Get(), muted ? "true" : "false");
       } else {
-        VOICE_LOG(3, "XUserMuteListQuery(%d, %I64x) {gamerTag=%s} failed, dwResult=%x", i, xuid, t->tag.Get(), result);
+        VOICE_LOG(3, "XUserMuteListQuery(%d, 0x%I64x) {gamerTag=%s} failed, dwResult=0x%x", i, xuid, t->tag.Get(), result);
         muted = 0;
       }
-      if (muted) v |= 1u << i;
+      if (muted) mask |= 1u << i;
     }
-    v |= 0x100;
+    v = mask | 0x100;
   } else {
     unsigned old = it->second;
-    v = (old & 0xffff00ff) | ((old + 0x100) & 0xff00);
+    v = (old & 0xffff00ff) | ((old & 0xff00) + 0x100);
   }
   if (hive->state == 7)
     SyncHiveTransactionBits(hive, t, v & 0xff);

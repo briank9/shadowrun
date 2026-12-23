@@ -1,4 +1,8 @@
-// STATUS: 59.2% lock and flag stack slots swapped, unlink and KeyPair assignment use extra address calculations
+// STATUS: 73.1% same length; registers rotated in the list unlink and in the copy of the second key, where the original keeps a pointer to it
+// DOES: [Network] Lowers the reference count of a registered network key pair and, when it reaches zero, unregisters the key and removes the entry from the list.
+// NOTE: the local struct for the lock pointer and the flag is a no-code knob that sets their stack slots.
+extern "C" void* __cdecl memcpy(void*, const void*, unsigned);
+#pragma intrinsic(memcpy)
 struct CS { void Enter(); void Leave(); };
 CS* GetCS();
 struct LogCfg { char pad[0x20c]; int level; };
@@ -47,6 +51,7 @@ struct Moniker {
 };
 template<int N> struct Key {
     char data[N + 2];
+    Key& operator=(const Key& o) { memcpy(data, o.data, sizeof(data)); return *this; }
 };
 struct KeyPair : Moniker {
     virtual void Format() const;
@@ -63,16 +68,20 @@ struct Node {
     Key<8> key;
     Entry value;
     Node *next, *prev;
+    void Unlink() { Node* p = prev; Node* x = next; p->next = x; x->prev = p; }
 };
 struct List {
     Node head, tail;
     int count;
     Node** Find(Node**, const Key<8>&);
     Entry& operator[](const Key<8>&);
-    void Remove(Node* n) {
+    static void Unlink(Node* p, Node* x) { p->next = x; x->prev = p; }
+    static void Unlink(Node* m) { Node* p = m->prev; Node* x = m->next; p->next = x; x->prev = p; }
+    void Remove(Node* const& n) {
         Node* prev = n->prev;
-        prev->next = n->next;
-        n->next->prev = prev;
+        Node* next = n->next;
+        prev->next = next;
+        next->prev = prev;
         Allocator* a = g_allocator;
         a->Free(n, MemTag(55));
         --count;
@@ -88,13 +97,15 @@ struct KeyPairs {
 // FUNCTION: 0063a8c0
 void KeyPairs::RemoveRegisteredKeyPair(const KeyPair& pair)
 {
-    lock.Enter();
+    struct { CritSec* cs; bool registered; } l;
+    l.cs = &lock;
+    l.cs->Enter();
     Node* n;
     list.Find(&n, pair.first);
     unsigned refs = n->value.refs - 1;
-    bool registered = n->value.registered;
+    l.registered = n->value.registered;
     if (refs == 0) {
-        if (registered) {
+        if (l.registered) {
             int result = XNetUnregisterKey(pair.first.data + 2);
             if (!result) {
                 GET_LOG(g_unregistered, 1, p);
@@ -113,11 +124,11 @@ void KeyPairs::RemoveRegisteredKeyPair(const KeyPair& pair)
         if (p->Enabled())
             Log_FormatMessage(p, "RemoveRegisteredKeyPair %s", pair.Name());
     } else {
-        list[pair.first] = Entry(registered, refs, pair);
+        list[pair.first] = Entry(l.registered, refs, pair);
         GET_LOG(g_decremented, 1, p);
         if (p->Enabled())
             Log_FormatMessage(p, "RemoveRegisteredKeyPair %s, new ref count %u", pair.Name(), refs);
     }
-    lock.Leave();
+    l.cs->Leave();
 }
 }

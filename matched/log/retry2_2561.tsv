@@ -1,0 +1,1 @@
+00654690	72.9	1500	1400	default	improved from 72.6%: single return, cancel branch sets result = false after Cancel(). One instruction left: cmp word [count], bx instead of cmp word [count], 0 before the property loop. Seconds and compiles estimated

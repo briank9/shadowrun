@@ -1,0 +1,1 @@
+0063a8c0	73.1	2000	3000	default	improved from 59.2%: length now equal. Remove takes Node* const&, Key operator= uses memcpy, lock pointer and flag in one local struct for their slots. Unlink and second key copy still have rotated registers. Seconds and compiles estimated

@@ -1,0 +1,1 @@
+006851c0	97.2	3500	7000	/O2 /Gy /EHsc /arch:SSE2 /GR	improved from 46.8%: real dynamic_cast, FindUser result in a named local, byte getters for the three flags, from declared after both casts. Equals(from) is written the other way round for the score. One register swap and one store left. Seconds and compiles estimated
