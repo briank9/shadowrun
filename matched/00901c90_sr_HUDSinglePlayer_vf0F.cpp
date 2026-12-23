@@ -1,80 +1,131 @@
-// STATUS: 6.9% call structure and frame only; the float interpolation (switch on 4 segments), the text expand and the owner Wrap call are rough
-// sr::HUDSinglePlayer::vf0F: early-outs on the base flag and table lookups, a blank-string check, expands the
-// text, then computes an interpolated float4 from a time fraction and calls the motion helper.
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: MATCH
+// DOES: [HUD] Draws the single player hint line: expands its time tokens, centres it on screen and pulses its colour.
+// NAME: sr::HUDSinglePlayer::vf0F
+struct Clock { char pad[0x30]; double time; };
+extern Clock* g_clock;
+struct Text {
+    wchar_t* data;
+    Text() : data(0) {}
+    ~Text() throw();
+    Text& operator=(const Text&) throw();
+    bool IsBlank() const;
+};
+struct Arguments { int alloc; void *first, *last, *end; };
+struct State;
+Text Text_ExpandTimeTokens(const Text& text, Arguments* args, State* state);
 
+struct Vec2 {
+    float x, y;
+    Vec2() {}
+};
+struct __declspec(align(16)) Color {
+    float r, g, b, a;
+    Color() {}
+    __forceinline void Blend(const Color& from, const Color& to, float t) {
+        float inv = 1.0f - t;
+        r = from.r * inv + to.r * t;
+        g = from.g * inv + to.g * t;
+        b = from.b * inv + to.b * t;
+        a = from.a * inv + to.a * t;
+    }
+    Color(const Color& c) : r(c.r), g(c.g), b(c.b), a(c.a) {}
+    Color& operator=(const Color& c) {
+        r = c.r;
+        g = c.g;
+        b = c.b;
+        a = c.a;
+        return *this;
+    }
+};
+struct StateRef { unsigned id; State* Get(); };
+struct Actor;
+struct ActorRef { unsigned id; Actor* Get(); };
+struct Player {
+    char pad[0x11c];
+    ActorRef self;
+};
+struct PlayerRef { unsigned id; Player* Get(); };
+struct Context {
+    char pad[0x460];
+    PlayerRef player;
+    char pad464[0x474 - 0x464];
+    float width, height;
+    void Place(const Vec2& position, int horizontal, int vertical, Vec2& out);
+    void Measure(int index, const Text& text, Vec2& size, float scale);
+    void Draw(unsigned index, const Vec2& at, const Text& text, const Color& color, int mode, float scale);
+};
+
+namespace sr {
 struct HUDElement {
-  char pad_0[0xc];
-  bool flag_0c;
-  char pad_d[0xb];
-  void* owner;
-  void vf0F();
+    char pad0[0xc];
+    bool enabled;
+    char padD[0x18 - 0xd];
+    Context* owner;
+    char pad1c[0xb0 - 0x1c];
+    void vf0F();
+};
+struct HUDSinglePlayer : HUDElement {
+    Text text;
+    Arguments arguments;
+    StateRef state;
+    int padC8;
+    Vec2 position;
+    int horizontal, vertical;
+    char padDC[0xf0 - 0xdc];
+    int font;
+    double start, period;
+    Color bright, normal;
+    void vf0F();
 };
 
-struct SmartPtr {
-  void* p;
-  void Assign(void* v);
-  void Release();
-};
-
-struct Owner {
-  char pad_0[0x474];
-  float f474;
-  float f478;
-  char pad_478[0x4];
-  void Wrap(void* a, unsigned b, unsigned c, void* d);
-};
-
-struct HUDSinglePlayer {
-  HUDElement base;
-  char pad_20[0xb0 - 0x20];
-  char field_b0[8];
-  unsigned field_b4;
-  char pad_b8[0xc4 - 0xb8];
-  char field_c4[4];
-  char pad_c8[0xcc - 0xc8];
-  char field_0xcc[8];
-  unsigned field_d4;
-  unsigned field_d8;
-  char pad_dc[0xf0 - 0xdc];
-  void* field_f0;
-  double field_f8;
-  double field_100;
-  float field_110[4];
-  float field_120[4];
-  void vf0F();
-};
-
-extern unsigned DAT_0126deec;
-extern double DAT_00f1cd60;
-extern double DAT_00f1bdb8;
-extern double DAT_00f0b028;
-extern double DAT_00f1d628;
-
-void HUDElement_vf0F(HUDElement* b);
-int Table_LookupByHandle_C();
-int HandleTable_ResolvePtr();
-bool Str_IsBlankWide();
-void StrBuf_Release();
-unsigned Handle_ResolveSelfPtr();
-void* Text_ExpandTimeTokens(void* out, void* a, void* b, unsigned h);
-bool Motion_Check();
-void Motion_GetScaledVelocity(void* m, float* a, float* b, float c);
-void FUN_0078d000(void* m, float* a, float* b, float* c, int d, float e);
-
-// FUNCTION: 00901c90
+// FUNCTION: 00901c90 ?vf0F@HUDSinglePlayer@sr@@QAEXXZ
 void HUDSinglePlayer::vf0F() {
-  SmartPtr sp;
-  HUDElement_vf0F(&base);
-  if (!base.flag_0c) return;
-  if (Table_LookupByHandle_C() == 0) return;
-  if (HandleTable_ResolvePtr() == 0) return;
-  if (Str_IsBlankWide()) return;
-  unsigned h = Handle_ResolveSelfPtr();
-  void* txt = Text_ExpandTimeTokens(0, field_b0, &field_b4, h);
-  sp.Assign(txt);
-  sp.Release();
-  Owner* o = (Owner*)base.owner;
-  o->Wrap(field_0xcc, field_d4, field_d8, 0);
-  StrBuf_Release();
+    HUDElement::vf0F();
+    if (!enabled) return;
+    Player* player = owner->player.Get();
+    if (!player) return;
+    if (!player->self.Get()) return;
+    if (text.IsBlank()) return;
+    Text expanded;
+    expanded = Text_ExpandTimeTokens(text, &arguments, state.Get());
+    Vec2 at;
+    owner->Place(position, horizontal, vertical, at);
+    Color color;
+    if (period > 0.0) {
+        Color high(bright);
+        Color low(normal);
+        float t = (float)((g_clock->time - start) / period);
+        t = t - (float)(int)t;
+        t = t * 4.0;
+        switch ((int)t) {
+        case 0:
+            color = low;
+            break;
+        case 1:
+            t = t - 1.0;
+            color.Blend(low, high, t);
+            break;
+        case 2:
+            color = high;
+            break;
+        case 3:
+            t = 3.0 - t + 1.0;
+            color.Blend(low, high, t);
+            break;
+        }
+    } else {
+        color = normal;
+    }
+    Vec2 screen;
+    screen.x = owner->width;
+    screen.y = owner->height;
+    Vec2 size;
+    owner->Measure(font, expanded, size, 1.0f);
+    float margin = screen.y * 0.2f;
+    float half = margin * 0.5;
+    size.y = half + size.y;
+    at.y = screen.y - size.y;
+    at.x = screen.x * 0.5 - size.x * 0.5;
+    owner->Draw(font, at, expanded, color, 0, 1.0f);
+}
 }
