@@ -4,6 +4,37 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2541: retry2 2549,2593,2603,2653,2693,2718,2731: 4 matches, 3 improved
+
+- An index read through an inline getter or named copy (`arr[sel.Index()]`) is evaluated before the inlined constructor stores of a later argument. `arr[sel.value]` directly is evaluated after them (00768cd0).
+- Shared call tail in a switch: its position follows the source order of the cases, even though the compare chain is always sorted. Permute the cases before anything else.
+- `x = Min(x, y); s = x;` keeps x in its register. `s = Min(x, y)` moves all later xmm roles (00731e50).
+- Same call in both branches: address arguments such as `&p->normal` get hoisted above the branch. Making all of them named pointer locals first stops this.
+- Struct copy: a small inline helper for the first four floats changed where the loop compare lands between the stores (006e0050).
+- Constant 4-byte shift of all stack slots: check the size of the largest local struct first. A trailing uncopied member was the cause in 006e0050.
+- Second load of an unchanged value: a volatile read of only the second use reproduces it (00980ca0).
+- Unwind table with null-action entries: dead inline debug prints with temporaries. `if (false) { Print(Text(x)); }` emits no code but uses the state numbers (006262e0).
+
+## PR 2540: retry2 2528,2543,2590,2708,2722,2748,2816: 1 match, 3 improved
+
+- Build the source structure again before trying knobs: loop start index, bound in a local, if/else against a computed step. That did most of the work on 00516020.
+- `J_(x)` (`x ? x : x`) on a pointer or stride initial value or increment can swap callee-saved registers without adding code (006c38b0, 006c6b60).
+- `while (c) { --c; ... }` and `while (--c >= 0)` compile differently; check both for destroy and copy loops (0055f3c0).
+- A volatile reference to a pointer member changes the address order; a copied volatile pointer does not.
+- The declaration order of parallel or prefetch pointers affects which registers they get.
+- Matrix products: a first product held in a `const double` local, or `float& e = out; e = ...`, removed more wrong instructions than reordering terms.
+
+## PR 2539: retry2 2160,2168,2189,2365,2425,2473,2586: 5 matches, 2 at 99%
+
+- Look for a matched sister first. If the operand order still resists, put its body in a `__forceinline` builder that takes `const hkVector4&` parameters. That took 00bdfd20 from 28 differing instructions to 2, and 00bdf7a0 from 14 to 2.
+- When one or two pairs remain, change one unused-reference position at a time around the best version (00bdf7a0).
+- For the first `fld s; fld st(0); fmul [x]` of a scale, use `const hkReal r = s; x *= r; ...`, with one mul4 copy per call site.
+- If two pointers load in the wrong order, pass the whole expressions as call arguments. cl evaluates them right to left; named locals did not change the order (00bde420: 14% to 99%).
+- If cl keeps `offsets[i]` indexed but the original walks a pointer, use `const int* q = &offsets[i + 1];` with `q[-1]` and `q[0]`.
+- For a noinline helper with register arguments, parameter order decides which pointer gets `eax`.
+- Swapped slots of two loop floats: change both the order of their final assignments and the order of their zero initialisers.
+- Write constants exactly (`1.1920928955078125e-07`, not `1.1920929e-07`). check.py prints MATCH either way, constcheck.py does not.
+
 ## PR 2538: retry2 1885,1900,1901,1903-1906: 9 matches, 4 improved
 
 - Check relatives that have reached MATCH since the last attempt. The header and helpers of 00b41c70 matched 00b41e60.
