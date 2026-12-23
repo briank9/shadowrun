@@ -1,15 +1,33 @@
-// STATUS: 30.7% 602/601 bytes, frame 0x4c vs 0x54, serial comparison registers and ring buffer arithmetic differ
-struct CriticalSection { void Enter(); void Leave(); };
-CriticalSection* GetCS();
-struct LogConfig { char pad[0x20c]; int level; };
-struct Log {
-    int pad;
-    LogConfig* config;
-    int level;
-    Log(int, const char*);
+// STATUS: 85.9% Same size, frame and flow. this/history (edi, esi) and the two halves of last (ecx, eax) sit in swapped registers; original compares a copy of the low half with the first record
+struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
+CS* __cdecl GetCS(void);                         // 0x633280
+
+struct LogCfg { char pad_0[0x20c]; int level; };
+struct LogObj {
+    int pad_0;
+    LogCfg* cfg;                                 // +4
+    int level;                                   // +8
+    void Assign(int, const char*);               // 0x633920
+    LogObj(int a, const char* n) { Assign(a, n); }
 };
-extern Log* g_status;
-void LogPrint(Log*, const char*, ...);
+void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
+extern LogObj* g_status;                         // 0x153de5c
+
+__forceinline LogObj* StatusLog()
+{
+    LogObj* p = g_status;
+    if (p == 0) {
+        GetCS()->Enter();
+        p = g_status;
+        if (p == 0) {
+            static LogObj s(1, "network:status");
+            p = &s;
+            g_status = p;
+        }
+        GetCS()->Leave();
+    }
+    return p;
+}
 
 struct Tag {
     int value;
@@ -21,6 +39,20 @@ struct Allocator {
     virtual void* Alloc(unsigned size, Tag tag);
 };
 extern Allocator* g_allocator;
+struct Serial {
+    union { unsigned __int64 v; struct { unsigned lo, hi; }; };
+    Serial() : v(0x8000000000000000ui64) {}
+    bool IsValid() const { return v != 0x8000000000000000ui64; }
+    bool operator<(const Serial& o) const { return v < o.v; }
+    Serial(unsigned a, unsigned b) : lo(a), hi(b) {}
+    Serial(unsigned __int64 x) : v(x) {}
+    bool IsSet() const { return lo != 0 || hi != 0x80000000; }
+    unsigned Low() const { return lo; }
+    Serial operator-(const Serial& o) const { Serial r; r.v = lo - o.lo; return r; }
+    Serial& operator--() { --lo; hi = 0; return *this; }
+};
+struct Low32 { unsigned v; Low32(const Serial& s) : v(s.lo) {} Low32(unsigned x) : v(x) {} };
+__forceinline bool GE(unsigned a, unsigned b) { return a >= b; }
 struct Change { int pad[4]; unsigned sequence; };
 struct Node {
     Change* change;
@@ -28,24 +60,15 @@ struct Node {
     Node* prev;
     Node() {}
     Node(Change* const& c, Node* n, Node* p) : change(c), next(n), prev(p) {}
-    static void* operator new(unsigned size) {
-        Allocator* a = g_allocator;
-        return a->Alloc(size, Tag(0x18));
-    }
+    static void* operator new(unsigned size) { Allocator* a = g_allocator; return a->Alloc(size, Tag(0x18)); }
     static void operator delete(void*);
 };
 struct List {
     Node head, tail;
     int count;
-    List() {
-        head.next = &tail;
-        head.prev = 0;
-        tail.next = 0;
-        tail.prev = &head;
-        count = 0;
-    }
+    List() { head.next = &tail; head.prev = 0; tail.next = 0; tail.prev = &head; count = 0; }
     ~List() { Clear(); }
-    void Clear();
+    void Clear();                                // 0x645dd0
     __forceinline void Append(Change* const& c) {
         Node* prev = tail.prev;
         Node* n = new Node(c, &tail, prev);
@@ -55,24 +78,21 @@ struct List {
     }
 };
 struct Source { virtual void GetAll(List* changes); };
-typedef unsigned __int64 Serial;
-const Serial invalidSerial = 0x8000000000000000ui64;
 struct History {
     int pad[2];
-    Source* source;
-    unsigned capacity;
-    bool empty;
-    volatile unsigned next; unsigned first;
-    Change** records;
-    Serial current;
-    bool CanDelta(Serial base) { return base != invalidSerial && !empty && unsigned(base) >= records[first]->sequence; }
+    Source* source;                              // +8
+    unsigned capacity;                           // +c
+    bool empty;                                  // +10
+    unsigned next;                               // +14
+    unsigned first;                              // +18
+    Change** records;                            // +1c
+    Serial current;                              // +20
+    bool CanDelta(Serial base) { return (base.lo || base.hi != 0x80000000) && !empty && GE(base.lo, records[first]->sequence); }
+    Change*& Recent(unsigned back) { return records[(capacity - back - 1 + next) % capacity]; }
 };
 struct Manager { History* GetHistory(); };
 struct Message;
-struct Connection {
-    bool IsBusy();
-    void Send(Message*);
-};
+struct Connection { bool IsBusy(); void Send(Message*); };
 extern int g_replicationId;
 struct Message {
     virtual void Serialize();
@@ -81,64 +101,49 @@ struct Message {
     int flags;
     Message(Connection* c) : id(g_replicationId), conn(c), flags(0) {}
 };
-namespace Netlib {
 struct ReplicationMessage : Message {
-
     bool incremental;
     Serial sequence;
     List changes;
-    ReplicationMessage(Connection* c, bool delta)
-        : Message(c), incremental(delta), sequence(invalidSerial) {}
+    ReplicationMessage(Connection* c, bool delta) : Message(c), incremental(delta) {}
 };
 struct ClientBase {
     virtual void Format();
     char name[0x40];
-    Manager* manager;
+    Manager* manager;                            // +0x44
     char pad48[0xb08 - 0x48];
-    Connection* conn;
+    Connection* conn;                            // +0xb08
 };
 struct DyconetClient : ClientBase {
     char padb0c[0xb18 - 0xb0c];
-    Serial last;
+    Serial last;                                 // +0xb18
     const char* GetName() { if (!name[0]) Format(); return name; }
     void Replicate();
 };
 
 // FUNCTION: 0065c120
-void DyconetClient::Replicate() {
+void DyconetClient::Replicate()
+{
     History* history = manager->GetHistory();
     if (conn->IsBusy()) return;
     Serial current = history->current;
-    if (last != invalidSerial && last >= current) return;
-    bool delta = history->CanDelta(last);
+    Serial prev = last;
+    if (prev.IsValid() && prev.v >= current.v) return;
+    bool delta = history->CanDelta(prev);
     ReplicationMessage msg(conn, delta);
     if (delta) {
-        unsigned remaining = unsigned(current - last);
+        Serial remaining = current - prev;
         do {
             --remaining;
-            unsigned size = history->capacity;
-            unsigned index = (size - remaining - 1 + history->next) % size;
-            msg.changes.Append(history->records[index]);
-        } while (remaining);
+            msg.changes.Append(history->Recent(remaining.lo));
+        } while (remaining.lo);
     } else {
-        Log* log = g_status;
-        if (!log) {
-            GetCS()->Enter();
-            log = g_status;
-            if (!log) {
-                static Log status(1, "network:status");
-                log = &status;
-                g_status = log;
-            }
-            GetCS()->Leave();
-        }
-        int level = log->config->level;
-        if (log->level >= level)
-            LogPrint(log, "%s: sending full state replication", GetName());
+        LogObj* p = StatusLog();
+        int level = p->cfg->level; if (p->level >= level)
+            Log_FormatMessage(p, "%s: sending full state replication", GetName());
         history->source->GetAll(&msg.changes);
     }
     msg.sequence = current;
     conn->Send(&msg);
     last = current;
-}
 }

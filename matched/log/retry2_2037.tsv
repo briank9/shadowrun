@@ -1,0 +1,1 @@
+00b86a58	97.8	-	5	/O1 /Oy- /Gy	improved from 32.4%: volatile store splits walk pointer from p (NOTE); left: ecx/edx in first wcslen, cmp before rep movsb

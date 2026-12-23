@@ -1,4 +1,4 @@
-// STATUS: 83.4%
+// STATUS: 97.5% only xmm numbering left in the loop: the sample sits in xmm1 and the 2^-31 constant in xmm2 (original xmm0, xmm1)
 // FUNCTION: 00a107d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
@@ -18,6 +18,7 @@ struct CAkNoiseParams {
     float m_fGain;
 };
 
+inline float MulS(float a, float b) { a *= b; return a; }
 struct CAkRamp {
     float m_fRampStep;                // +0x0
     float m_fRampInc;                 // +0x4
@@ -87,14 +88,12 @@ void CAkNoiseGen::Execute(float* out_pfBuf, unsigned long in_uNumFrames) {
     while (uRemaining != 0) {
         m_uSeed = m_uSeed * 0xbb38435 + 0x3619636b;
         float fSample = (float)(int)m_uSeed * (1.0f / 2147483648.0f);
-        fSample *= ProcessEnv();
-        *out_pfBuf++ = fSample * m_ramp.Tick();
+        float s2 = MulS(fSample, ProcessEnv()); s2 = MulS(s2, m_ramp.Tick()); *out_pfBuf++ = s2;
 
         m_uSamplePos++;
         if (m_uSamplePos >= m_uLoopLen) {
             m_uSamplePos = 0;
-            m_uEnvCounter = 0;
-            m_uEnvStage = 0;
+            m_uEnvStage = 0; m_uEnvCounter = 0;
         }
         uRemaining--;
     }

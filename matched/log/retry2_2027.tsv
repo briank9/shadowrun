@@ -1,0 +1,1 @@
+00661820	100.0	-	6	/O2 /Gy /EHsc /arch:SSE2	improved from 71.9%: MATCH, __restrict address copies, row and offset counters, no-code barrier on (char)i (NOTE)
