@@ -1,4 +1,6 @@
-// STATUS: 27.9% Handle temporaries, view traversal and resize codegen differ (1782 bytes vs 1773).
+// STATUS: PARTIAL (28.0%) 91 of 456 instructions differ, 20 of them real: in the visibility loop the original keeps the zero out of a register and reads views->positions again, and the new handle has one stack slot, not two (4 bytes of frame)
+// DOES: [Effects] Starts the child effects whose time in the effect's event list has come, when a viewer is within the event's distance range; each child gets the event's transform and a random blend.
+// NAME: PixelStorm::Component::SpawnChildren
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -7,7 +9,7 @@ extern void* g_heap;     // 0x011e86d8
 struct AllocDesc { void* volatile h; };
 extern AllocDesc g_allocDesc;  // 0x011e86e0
 
-inline void* operator new[](unsigned int n, AllocDesc& d) {
+__forceinline void* operator new[](unsigned int n, AllocDesc& d) {
     void* p = Mem_AllocWithTlsHeap(n, d.h);
     if (!p) throw std::bad_alloc();
     return p;
@@ -50,40 +52,44 @@ extern HandleEntry g_HandleTable[];
 __forceinline TestNode* ResolvePre(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   TestNode* o = q->obj; unsigned t = q->tag;
-  unsigned hh = h;
   volatile HandleEntry e;
-  e.obj = o; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  TestNode* obj = 0;
-  if (a == b) obj = e.obj;
-  return obj;
+  unsigned hh = h; e.obj = o; e.tag = t;
+  if ((*(unsigned __int64*)&e >> 32) == hh) return e.obj;
+  return 0;
 }
-
+__forceinline TestNode* ResolveQ(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  TestNode* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  unsigned hh = h; e.obj = o; e.tag = t;
+  if ((*(unsigned __int64*)&e >> 32) == hh) return e.obj;
+  return 0;
+}
 __forceinline TestNode* ResolveMid(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   TestNode* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
-  e.obj = o;
-  unsigned hh = h;
-  e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  e.obj = o; unsigned hh = h; e.tag = t;
+  if ((*(unsigned __int64*)&e >> 32) == hh) return e.obj;
   return 0;
 }
-
+__forceinline TestNode* ResolveD(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  TestNode* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o; e.tag = t; unsigned hh = h;
+  if ((*(unsigned __int64*)&e >> 32) == hh) return e.obj;
+  return 0;
+}
 struct TempRef {
   unsigned h;
   __forceinline TempRef(TestNode* n) {
-    if (!n) { h = 0; return; }
-    {
-      h = n->handle;
-      InterlockedIncrement(&n->rc);
-    }
+    unsigned id = n ? n->handle : 0;
+    if (n) InterlockedIncrement(&n->rc);
+    h = id;
   }
   __forceinline ~TempRef() {
-    TestNode* n = ResolvePre(&g_HandleTable[h & 0xffff], h);
+    TestNode* n = ResolveD(&g_HandleTable[h & 0xffff], h);
     if (n && InterlockedDecrement(&n->rc) == 0) n->Destroy();
   }
 };
@@ -97,7 +103,7 @@ struct NodeRef {
     return *this;
   }
   __forceinline NodeRef& operator=(const TempRef& rhs) {
-    Assign(ResolvePre(&g_HandleTable[rhs.h & 0xffff], rhs.h));
+    Assign(ResolveQ(&g_HandleTable[rhs.h & 0xffff], rhs.h));
     return *this;
   }
 };
@@ -105,7 +111,8 @@ template<class T> struct Array {
   T* data;
   int capacity;
   __forceinline void ResizeKeep(int n, int keep) {
-    if (n == capacity) return;
+    const int* __restrict held = &capacity;
+    if (n == *held) return;
     if (n > 0) {
       T* nd = new (g_allocDesc) T[n];
       if (data) {
@@ -126,15 +133,14 @@ template<class T> struct Vec {
   int count;
   int reserved;
   Array<T> arr;
-  __forceinline void Append(const TempRef& ref) {
+  __forceinline int Append(const TempRef& ref) {
     int i = count;
-    SetCount(i + 1);
-    arr.data[i] = ref;
-  }
-  __forceinline void SetCount(int n) {
+    int n = i + 1;
     if (n > reserved) reserved = n;
     if (n > arr.capacity) arr.ResizeKeep(reserved, count);
-    count = n;
+    count = i + 1;
+    arr.data[i] = ref;
+    return i;
   }
 };
 
@@ -149,17 +155,20 @@ struct Vec3 {
 };
 struct Matrix {
   Vec3 axes[3], position;
-  void Copy(const Matrix& src);                      // 0x514b80
+  void Copy(const Matrix& src);                     // 0x514b80
 };
 struct Params { float time, blend; char data[56]; };
-struct ViewList { Vec3* positions; int count; };
+struct ViewList { Vec3* positions; int count;
+  __forceinline const Vec3& At(int i) const { return positions[i]; }
+};
 struct Pair { int a, b; };
 struct Context {
   Matrix* transform;
   void* data;
   ViewList* views;
-  Pair id;
-  void* extra;
+  __forceinline const ViewList* Views() const { return views; }
+  __forceinline const ViewList& ViewsR() const { return *views; }
+  Vec3 velocity;
   Params* params;
   float elapsed;
   Pair pad20[2];
@@ -214,7 +223,6 @@ struct Component {
   void SpawnChildren(Context* ctx);
 };
 
-// Advance timed PixelStorm events and start eligible children in the parent transform.
 // FUNCTION: 006ae9b0
 void Component::SpawnChildren(Context* ctx)
 {
@@ -222,21 +230,28 @@ void Component::SpawnChildren(Context* ctx)
   Params copy;
   memcpy_s(&copy, sizeof(copy), &params, sizeof(params));
   EventNode* node;
-  while ((node = current) != rec->end) {
+  for (;;) {
+    EventNode* end = rec->end;
+    node = current;
+    if (node == end) break;
     Event* event = node->event;
     if (event->time > elapsed) break;
-    int n = ctx->views->count;
+    float d;
+    const Context* __restrict c = ctx;
     bool visible = false;
-    for (int i = 0; i < n; ++i) {
-      float d = (ctx->views->positions[i] - world.position).LengthSquared();
-      if (g_distanceOverride >= 0.0f) d = g_distanceOverride;
-      if (d >= event->minDistSq && d <= event->maxDistSq) {
-        visible = true;
-        break;
+    for (int i = 0; i < c->views->count; ++i) {
+      d = (ctx->views->At(i) - world.position).LengthSquared();
+      float dd = g_distanceOverride >= 0.0f ? g_distanceOverride : d;
+      if (dd >= event->minDistSq) {
+        if (dd <= event->maxDistSq) {
+          visible = true;
+          break;
+        }
       }
     }
     if (!visible) {
-      current = current->next;
+      EventNode* next = current->next;
+      current = next;
       continue;
     }
     if (event->gate->Evaluate(&params) < 0.0f) {
@@ -266,8 +281,7 @@ void Component::SpawnChildren(Context* ctx)
     args.transform = &world;
     args.data = ctx->data;
     args.views = ctx->views;
-    args.id = ctx->id;
-    args.extra = ctx->extra;
+    args.velocity = ctx->velocity;
     args.params = &copy;
     args.elapsed = 0;
     args.flags = 0;

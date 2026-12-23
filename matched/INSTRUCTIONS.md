@@ -3583,3 +3583,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - A second read that is not merged (`cmp [eax+N],4; jae; mov edi,[eax+N]`) -> pointer in a local, second read through `const unsigned& current = u->slot` (004641f0).
 - `map.begin()` loaded before `count = 0` -> declare the iterator first. Two constants of a pair constructor in swapped registers -> assign in the constructor body in reverse order.
 - Two arms that set a constant and share one store -> `int extra; if (..) extra = A; else if (..) extra = B; else continue;`, then one store.
+
+## LESSONS: CYLINDER BOUNDS, ROOT MATRIX AND CHILD EFFECTS (Dec 23; 00541320 12.9 and 0061e1f0 16.6 -> 100%, 006ae9b0 171 -> 91 wrong rows)
+- Points stored one float at a time, ours `movq` + `mov` with `and esp,-8` -> aggregate initializer `Vec3 pts[8] = { a + b, ... }`. An argument stays in edx across a call -> the callee's real body in the file as noinline (00541320).
+- `mulsd` operands swapped only in x of a normalize -> `Normalized()` member with a named `inv` returning `*this * inv`. Vector scaled in its own slots, frame 0xc too big -> `v *= s`, not `v = v * s` (00541320).
+- 0061e1f0: its RTM and /fp:fast header lines were both wrong. Identity constants reloaded before every store -> copy both globals to `const float` locals first. Matrix copy with a load between two row stores -> `*(Vec3*)out.m[k] = product.Row(k)` with a user-written `operator=`.
+- Handle check whose high-word zero is also used as zero later -> `if ((*(unsigned __int64*)&e >> 32) == hh)` on the volatile entry, not two `unsigned __int64` locals. `else` block of a new handle placed far down -> `h = n ? n->handle : 0;`, then a separate `if (n) InterlockedIncrement(...)` (006ae9b0).
+- OPEN: 006ae9b0, matched/scratch/hard_game12/notes.md: one more long-lived value in the viewer loop, the new handle in one stack slot.

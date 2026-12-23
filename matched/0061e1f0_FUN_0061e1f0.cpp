@@ -1,103 +1,103 @@
-// COMPILER: RTM
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD /fp:fast
-// STATUS: 13.7% both handle lookups now match (volatile Resolve helper, globals for 0/1); frame 0x84 vs 0x94, the float matrix block and loop order differ
-// Object (this): handle chain at +0xd8 -> handle; resolved object has float matrix at +0xc0..+0xec,
-// count at +0x23c, entry array at +0x260 (0x30 bytes each). Writes a column-major 3x4 matrix to param_1.
-extern int g_HandleTable[];
-extern float g_Zero;   // 0xf1b18c
-extern float g_One;    // 0xf1b190
-struct HEnt { int obj; unsigned tag; };
-__forceinline int ResolveH(HEnt* p, unsigned h) {
-  volatile HEnt* q = p;
-  int o = q->obj; unsigned t = q->tag;
-  unsigned hh = h;
-  volatile HEnt e;
-  e.obj = o; e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+// STATUS: MATCH
+// DOES: [Animation] Works out the transform a bone starts from: the skeleton's root matrix times the local matrices of the bones before it (identity for bone 0 and for the two ignored bones).
+// NAME: Rig::ComputeRoot
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+struct HandleEntry { void* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+__forceinline void* Resolve(HandleEntry* p, const unsigned& h) {
+  volatile HandleEntry* q = p;
+  void* o = q->obj; unsigned t = q->tag;
+  volatile HandleEntry e;
+  e.obj = o; unsigned hh = h; e.tag = t;
+  if ((*(unsigned __int64*)&e >> 32) == hh) return e.obj;
   return 0;
-}   // 8-byte entries: [i*2] = object pointer, [i*2+1] = check value
-
-struct Mat3x4 { void CopyFrom(const float* src); };
-__declspec(align(16)) struct AlignedL { float v[12]; };
-
-struct Owner {
-  char pad_0[0xa0];
-  int f_a0;
-  int f_a4;
-  char pad_a8[0xd8 - 0xa8];
-  char* f_d8;
-  char pad_dc[0x117 - 0xdc];
-  unsigned char f_117;
-  void Compute(float* out, int param_2);
+}
+extern float g_zero;   // 0xf1b18c
+extern float g_one;    // 0xf1b190
+struct Vec3 { float x, y, z;
+  __forceinline Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+struct Matrix {
+  float m[4][3];
+  __forceinline float operator()(int i, int j) const { return m[i][j]; }
+  void Copy(const Matrix& src);          // 0x514b80
+  __forceinline Vec3& Row(int i) { return *(Vec3*)m[i]; }
+  __forceinline const Vec3& Row(int i) const { return *(const Vec3*)m[i]; }
+  __forceinline void SetIdentity() {
+    const float zero = g_zero, one = g_one;
+    m[0][0] = one; m[0][1] = zero; m[0][2] = zero;
+    m[1][0] = zero; m[1][1] = one; m[1][2] = zero;
+    m[2][0] = zero; m[2][1] = zero; m[2][2] = one;
+    m[3][0] = zero; m[3][1] = zero; m[3][2] = zero;
+  }
+};
+__forceinline void MulCall(Matrix& out, const Matrix& left, const Matrix& right) {
+    __declspec(align(16)) Matrix product;
+    product.m[0][0] = left(0, 0) * right.m[0][0] + left(0, 1) * right.m[1][0] + left(0, 2) * right.m[2][0];
+    product.m[1][0] = left(1, 0) * right.m[0][0] + left(1, 1) * right.m[1][0] + left(1, 2) * right.m[2][0];
+    product.m[2][0] = left(2, 0) * right.m[0][0] + left(2, 1) * right.m[1][0] + left(2, 2) * right.m[2][0];
+    product.m[3][0] = left(3, 0) * right.m[0][0] + left(3, 1) * right.m[1][0] + left(3, 2) * right.m[2][0] + right.m[3][0];
+    product.m[0][1] = left(0, 0) * right.m[0][1] + left(0, 1) * right.m[1][1] + left(0, 2) * right.m[2][1];
+    product.m[1][1] = left(1, 0) * right.m[0][1] + left(1, 1) * right.m[1][1] + left(1, 2) * right.m[2][1];
+    product.m[2][1] = left(2, 0) * right.m[0][1] + left(2, 1) * right.m[1][1] + left(2, 2) * right.m[2][1];
+    product.m[3][1] = left(3, 0) * right.m[0][1] + left(3, 1) * right.m[1][1] + left(3, 2) * right.m[2][1] + right.m[3][1];
+    product.m[0][2] = left(0, 0) * right.m[0][2] + left(0, 1) * right.m[1][2] + left(0, 2) * right.m[2][2];
+    product.m[1][2] = left(1, 0) * right.m[0][2] + left(1, 1) * right.m[1][2] + left(1, 2) * right.m[2][2];
+    product.m[2][2] = left(2, 0) * right.m[0][2] + left(2, 1) * right.m[1][2] + left(2, 2) * right.m[2][2];
+    product.m[3][2] = left(3, 0) * right.m[0][2] + left(3, 1) * right.m[1][2] + left(3, 2) * right.m[2][2] + right.m[3][2];
+    out.Copy(product);
+}
+__forceinline void Mul(Matrix& out, const Matrix& left, const Matrix& right) {
+    __declspec(align(16)) Matrix product;
+    product.m[0][0] = left(0, 0) * right.m[0][0] + left(0, 1) * right.m[1][0] + left(0, 2) * right.m[2][0];
+    product.m[1][0] = left(1, 0) * right.m[0][0] + left(1, 1) * right.m[1][0] + left(1, 2) * right.m[2][0];
+    product.m[2][0] = left(2, 0) * right.m[0][0] + left(2, 1) * right.m[1][0] + left(2, 2) * right.m[2][0];
+    product.m[3][0] = left(3, 0) * right.m[0][0] + left(3, 1) * right.m[1][0] + left(3, 2) * right.m[2][0] + right.m[3][0];
+    product.m[0][1] = left(0, 0) * right.m[0][1] + left(0, 1) * right.m[1][1] + left(0, 2) * right.m[2][1];
+    product.m[1][1] = left(1, 0) * right.m[0][1] + left(1, 1) * right.m[1][1] + left(1, 2) * right.m[2][1];
+    product.m[2][1] = left(2, 0) * right.m[0][1] + left(2, 1) * right.m[1][1] + left(2, 2) * right.m[2][1];
+    product.m[3][1] = left(3, 0) * right.m[0][1] + left(3, 1) * right.m[1][1] + left(3, 2) * right.m[2][1] + right.m[3][1];
+    product.m[0][2] = left(0, 0) * right.m[0][2] + left(0, 1) * right.m[1][2] + left(0, 2) * right.m[2][2];
+    product.m[1][2] = left(1, 0) * right.m[0][2] + left(1, 1) * right.m[1][2] + left(1, 2) * right.m[2][2];
+    product.m[2][2] = left(2, 0) * right.m[0][2] + left(2, 1) * right.m[1][2] + left(2, 2) * right.m[2][2];
+    product.m[3][2] = left(3, 0) * right.m[0][2] + left(3, 1) * right.m[1][2] + left(3, 2) * right.m[2][2] + right.m[3][2];
+    *(Vec3*)out.m[0] = product.Row(0);
+    *(Vec3*)out.m[1] = product.Row(1);
+    *(Vec3*)out.m[2] = product.Row(2);
+    *(Vec3*)out.m[3] = product.Row(3);
+}
+struct Skeleton {
+  char pad0[0xc0];
+  Matrix root;              // 0xc0
+  char padf0[0x23c - 0xf0];
+  int boneCount;            // 0x23c
+  char pad240[0x260 - 0x240];
+  Matrix* local;            // 0x260
+};
+struct Model { char pad0[0x60]; unsigned skeleton; };
+struct Instance { char pad0[0x14]; unsigned model; };
+struct Rig {
+  char pad0[0xa0];
+  int ignoreA, ignoreB;     // 0xa0
+  char pada8[0xd8 - 0xa8];
+  Instance* instance;       // 0xd8
+  char paddc[0x117 - 0xdc];
+  bool ignoreRoot;          // 0x117
+  void ComputeRoot(Matrix* out, int bone);
 };
 
 // FUNCTION: 0061e1f0
-void Owner::Compute(float* param_1, int param_2) {
-  unsigned* r14 = (unsigned*)(f_d8 + 0x14);
-  char* a = (char*)ResolveH((HEnt*)&g_HandleTable[(*r14 & 0xffff) * 2], *r14);
-  char* b = (char*)ResolveH((HEnt*)&g_HandleTable[(*(unsigned*)(a + 0x60) & 0xffff) * 2], *(unsigned*)(a + 0x60));
-
-  param_1[0] = g_One; param_1[1] = g_Zero; param_1[2] = g_Zero; param_1[3] = g_Zero;
-  param_1[4] = g_One; param_1[5] = g_Zero; param_1[6] = g_Zero; param_1[7] = g_Zero;
-  param_1[8] = g_One; param_1[9] = g_Zero; param_1[10] = g_Zero; param_1[11] = g_Zero;
-
-  if (((f_117 == 0) || (param_2 != f_a0 && param_2 != f_a4)) && param_2 != 0) {
-    AlignedL Lb;
-    float* L = Lb.v;
-    double t18 = (double)*(float*)(b + 0xc4) * 0.0;
-    double d44 = (double)*(float*)(b + 0xc8) * 0.0;
-    L[0] = (float)((double)*(float*)(b + 0xc0) * 1.0 + t18 + d44);
-    double t28 = (double)*(float*)(b + 0xd0) * 0.0;
-    double d45 = (double)*(float*)(b + 0xd4) * 0.0;
-    L[3] = (float)((double)*(float*)(b + 0xcc) * 1.0 + t28 + d45);
-    double t30 = (double)*(float*)(b + 0xdc) * 0.0;
-    double d46 = (double)*(float*)(b + 0xe0) * 0.0;
-    L[6] = (float)((double)*(float*)(b + 0xd8) * 1.0 + t30 + d46);
-    double t20 = (double)*(float*)(b + 0xe8) * 0.0;
-    double d47 = (double)*(float*)(b + 0xec) * 0.0;
-    L[9] = (float)((double)*(float*)(b + 0xe4) * 1.0 + t20 + d47 + 0.0);
-    double d43 = (double)*(float*)(b + 0xc0) * 0.0;
-    L[1] = (float)((double)*(float*)(b + 0xc4) * 1.0 + d43 + d44);
-    d44 = (double)*(float*)(b + 0xcc) * 0.0;
-    L[4] = (float)((double)*(float*)(b + 0xd0) * 1.0 + d44 + d45);
-    d45 = (double)*(float*)(b + 0xd8) * 0.0;
-    L[7] = (float)((double)*(float*)(b + 0xdc) * 1.0 + d45 + d46);
-    d46 = (double)*(float*)(b + 0xe4) * 0.0;
-    L[10] = (float)((double)*(float*)(b + 0xe8) * 1.0 + d46 + d47 + 0.0);
-    L[2] = (float)((double)*(float*)(b + 0xc8) * 1.0 + d43 + t18);
-    L[5] = (float)((double)*(float*)(b + 0xd4) * 1.0 + d44 + t28);
-    L[8] = (float)((double)*(float*)(b + 0xe0) * 1.0 + d45 + t30);
-    L[11] = (float)((double)*(float*)(b + 0xec) * 1.0 + d46 + t20 + 0.0);
-    ((Mat3x4*)param_1)->CopyFrom(L);
-
-    int count = *(int*)(b + 0x23c);
-    if (1 < count) {
-      int i = 1;
-      int off = 0x30;
-      do {
-        if (i == param_2) return;
-        float* e = (float*)(*(char**)(b + 0x260) + off);
-        float t[12];
-        t[0] = (float)((double)e[0] * param_1[0] + (double)e[1] * param_1[3] + (double)e[2] * param_1[6]);
-        t[1] = (float)((double)e[0] * param_1[1] + (double)e[1] * param_1[4] + (double)e[2] * param_1[7]);
-        t[2] = (float)((double)e[0] * param_1[2] + (double)e[1] * param_1[5] + (double)e[2] * param_1[8]);
-        t[3] = (float)((double)e[3] * param_1[0] + (double)e[4] * param_1[3] + (double)e[5] * param_1[6]);
-        t[4] = (float)((double)e[3] * param_1[1] + (double)e[4] * param_1[4] + (double)e[5] * param_1[7]);
-        t[5] = (float)((double)e[3] * param_1[2] + (double)e[4] * param_1[5] + (double)e[5] * param_1[8]);
-        t[6] = (float)((double)e[6] * param_1[0] + (double)e[7] * param_1[3] + (double)e[8] * param_1[6]);
-        t[7] = (float)((double)e[6] * param_1[1] + (double)e[7] * param_1[4] + (double)e[8] * param_1[7]);
-        t[8] = (float)((double)e[6] * param_1[2] + (double)e[7] * param_1[5] + (double)e[8] * param_1[8]);
-        t[9] = (float)((double)e[9] * param_1[0] + (double)e[10] * param_1[3] + (double)e[11] * param_1[6] + param_1[9]);
-        t[10] = (float)((double)e[9] * param_1[1] + (double)e[10] * param_1[4] + (double)e[11] * param_1[7] + param_1[10]);
-        t[11] = (float)((double)e[9] * param_1[2] + (double)e[10] * param_1[5] + (double)e[11] * param_1[8] + param_1[11]);
-        param_1[0] = t[0]; param_1[1] = t[1]; param_1[2] = t[2]; param_1[3] = t[3];
-        param_1[4] = t[4]; param_1[5] = t[5]; param_1[6] = t[6]; param_1[7] = t[7];
-        param_1[8] = t[8]; param_1[9] = t[9]; param_1[10] = t[10]; param_1[11] = t[11];
-        i = i + 1;
-        off = off + 0x30;
-      } while (i < count);
+void Rig::ComputeRoot(Matrix* out, int bone)
+{
+  const unsigned& id = instance->model;
+  Model* model = (Model*)Resolve(&g_HandleTable[id & 0xffff], id);
+  Skeleton* skel = (Skeleton*)Resolve(&g_HandleTable[model->skeleton & 0xffff], model->skeleton);
+  out->SetIdentity();
+  if ((!ignoreRoot || (bone != ignoreA && bone != ignoreB)) && bone != 0) {
+    MulCall(*out, skel->root, *out);
+    for (int i = 1; i < skel->boneCount; ++i) {
+      if (i == bone) break;
+      Mul(*out, skel->local[i], *out);
     }
   }
 }
