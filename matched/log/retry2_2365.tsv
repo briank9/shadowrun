@@ -1,0 +1,1 @@
+00bde6a0	99.4%	239	294	-	improved from 4.0%: header writer plus the inlined factoring of 00bde420, same length; left: one x87 operand pair (y of scaled.setMul4); no-code knobs noted in the file
