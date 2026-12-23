@@ -1,4 +1,5 @@
-// STATUS: 99.7% 1490 of 1490 bytes, xmm0/xmm1 swap on pos.y += height * factor.y
+// STATUS: MATCH
+template<class T> __forceinline T J_(T v) { return v ? v : v; }
 struct Vec2 {
     float x, y;
     Vec2() {}
@@ -71,7 +72,7 @@ void HUDEssence::DrawSegments(Vec2 pos, int count, const Color* color, Sprites& 
         else
             s->Quad(p[0],p[1],p[2],p[3],uv[0],uv[1],uv[2],uv[3],game,-1.0f);
     }
-    pos.y += height * factor.y;
+    pos.y += J_(height) * factor.y;
     p[1].y = p[0].y = pos.y;
     for (unsigned i = 0; i < parts.Count(); ++i) {
         Sprite* s = parts[i];

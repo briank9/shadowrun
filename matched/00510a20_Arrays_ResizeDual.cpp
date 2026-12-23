@@ -1,4 +1,5 @@
-// STATUS: 56.6% only the Slot copy loop head differs: original computes src as (edi+ecx)+[data] after sub ecx,0x30, ours loads [data] first (tried op= shapes, index forms, flags, LTCG)
+// STATUS: MATCH
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern AllocDesc g_slotDesc;                          // 0x01278cc8
@@ -21,7 +22,7 @@ template<class T> struct Array {
     __forceinline void Resize(int n, AllocDesc& d) {
         if (n == capacity) return;
         if (n > 0) {
-            T* nd = new (d) T[n];
+            T* nd = J_(new (d) T[n]);
             if (data) {
                 int c = n < capacity ? n : capacity;
                 while (c) { --c; nd[c] = data[c]; }

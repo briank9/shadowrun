@@ -1,0 +1,1 @@
+00780150	99.8	900	7	default	unchanged: RTM same; 43 self-assign sweep (Normalize+body), 15 Normalize shapes (retlen, operator*=, free ptr/ref, self ref, LengthSq fn), 17 J_ joins on x/y/z/inv/sq/this: x*inv mulsd roles identical
