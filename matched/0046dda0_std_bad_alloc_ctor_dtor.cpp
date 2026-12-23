@@ -1,5 +1,4 @@
-// STATUS: 93.4% everything matches except the order inside the 64-bit pack: original stores the high half before
-//   the low half in the first step, and stores the low half before `or ecx,ebx` in the second
+// STATUS: MATCH
 // NOTE: the volatile accesses (pack value, its low half, pool->counter) are no-code knobs that force the reloads seen in the original.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // Handle-registered allocation: Mem_AllocWithTlsHeap (throws bad_alloc), then decodes the slot key,
@@ -45,10 +44,13 @@ struct Handle {
 };
 
 struct Key { unsigned short v; };
-struct Packed { volatile unsigned __int64 v; 
-    __forceinline Packed(void* p, unsigned hd) {
-        v = *(volatile unsigned*)&v | (((unsigned __int64)hd & 0xFFFFFFFF) << 32); {
-        unsigned __int64 r = ((__int64)(int)p & 0xFFFFFFFFULL); r |= v & 0xFFFFFFFF00000000ULL; v = r; } } };
+typedef unsigned __int64 u64;
+struct Packed {
+    u64 v;
+    Packed() {}
+    __forceinline void SetKey(unsigned k) { v = *(volatile unsigned*)&v | ((u64)k << 32); }
+    __forceinline void SetPtr(void* p) { u64 r = ((__int64)(int)p & 0xFFFFFFFFULL); r |= (*(volatile u64*)&v) & 0xFFFFFFFF00000000ULL; (*(volatile u64*)&v) = r; }
+};
 static inline void Decode(const unsigned short& h, int& bucket, unsigned short& idx) { unsigned k = h; if (k & 0x8000) { bucket = 4; idx = (unsigned short)(k & 0x7fff); } else { bucket = (k >> 13) & 3; idx = (unsigned short)(k & 0x1fff); } }
 // FUNCTION: 0046dda0
 void* Handle_Alloc(unsigned int size, Key key)
@@ -63,8 +65,11 @@ void* Handle_Alloc(unsigned int size, Key key)
     ScopedLock lock(pool);
     unsigned short c = *(volatile unsigned short*)&pool->counter;
     unsigned hd = ((Handle*)p)->h.EncodeWordPair(c, bucket, idx);
-    Packed e(p, hd);
-    s->v = e.v;
+    Packed e;
+    e.SetKey(hd);
+    e.SetPtr(p);
+    u64 t = *(volatile u64*)&e.v;
+    *(volatile u64*)&s->v = t;
     c = c + 1;
     if (c >= 0xfff1) c = 1;
     pool->counter = c;

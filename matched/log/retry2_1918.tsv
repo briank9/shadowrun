@@ -1,3 +1,3 @@
 00a71d20	100.0	600	5	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	improved from 97.2%: slot is two unions (key/timer stamp 1, stamp 2/container); end timer tag fixed to "Et"
 00babef2	100.0	60	2	/O1 /Gy	improved from 53.0%: real member function with vtable, scoped lock guard, new/delete with class operators, signed hr < 0
-0046dda0	93.4	900	5	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 57.5%: inline pack class, key decode helper, volatile counter read; left: half-word store order in the 64-bit pack; ~5800 sink variants, knobs 79 (no gain)
+0046dda0	100.0	1500	10	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 57.5%: MATCH; plain first store of the packed value, volatile second step, copy through a temp to a volatile slot (form of 0046da50); constcheck clean; seconds and compiles estimated
