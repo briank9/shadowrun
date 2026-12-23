@@ -1,18 +1,21 @@
-// STATUS: 39.2% Nested command switches and scoped locks, stack layout and branches diverge beyond first table (1544 bytes vs TSV 123)
+// STATUS: MATCH
 // Two-level command dispatcher. Network guards are scoped separately for
 // nested cache access. The branch targets include 13 subcommands.
+// DOES: [HUD] Runs a queued menu command that carries two numbers: sends a server request for the given slot, leaves or updates the party, starts or stops the game, or restarts the cooldown.
+// NOTE: the cast of the SendValue pointer passes the non-zero value as a plain int, as the original call does (both calls go to 0x68b1b0).
 extern void Lock();
 extern void Unlock();
 struct Guard { Guard() { Lock(); } ~Guard() { Unlock(); } };
 struct Value {
     int id;
     Value(int n) : id(n) {}
+    Value(const Value &o) : id(o.id) {}
 };
 struct Session {
     char pad[0x68];
     int state;
     bool Active();
-    void Send(int, int);
+
     void SendValue(int, Value);
     void Update(int, Value);
     void Select(int, int);
@@ -20,7 +23,8 @@ struct Session {
 };
 struct Name {
     wchar_t chars[32];
-    Name(const wchar_t *);
+    void Set(const wchar_t *);
+    Name(const wchar_t *s) { Set(s); }
 };
 struct Party {
     char pad[0x68];
@@ -44,41 +48,93 @@ struct Profile {
     int primary, secondary;
     char rest[0x2d0 - 0x24];
     unsigned index;
+    unsigned Index() const { return index; }
 };
 struct Data {
     char pad[0x394];
     unsigned id;
 };
-struct User {
-    virtual void Init();
-    wchar_t name[32];
-    unsigned id;
-    User(unsigned i) : id(i) { name[0] = 0; }
-};
-struct KeyPair {
+struct Moniker {
     virtual void Init();
     char name[64];
+    Moniker() { name[0] = 0; }
+    Moniker(const Moniker &);
+};
+struct Identifier {
+    virtual void Init();
+    char name[64];
+    unsigned id;
+    Identifier(unsigned i) : id(i) { name[0] = 0; }
+};
+struct User : Identifier {
+    virtual void Init();
+    User(unsigned i) : Identifier(i) {}
+};
+struct KeyPair : Moniker {
+    virtual void Init();
     bool enabled;
     char pad[9];
     bool valid;
     char rest[17];
-    KeyPair() : enabled(true), valid(true) { name[0] = 0; }
+    KeyPair() : enabled(true), valid(true) {}
     KeyPair(const KeyPair &);
 };
 struct Game {
-    struct Methods {
-        void *pad[0x90 / 4];
-        Data *(__thiscall *DataFor)(Game *);
-        void *rest[(0xbc - 0x94) / 4];
-        void (__thiscall *Start)(Game *);
-        void (__thiscall *Stop)(Game *);
-    } *methods;
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v0a();
+    virtual void v0b();
+    virtual void v0c();
+    virtual void v0d();
+    virtual void v0e();
+    virtual void v0f();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v1a();
+    virtual void v1b();
+    virtual void v1c();
+    virtual void v1d();
+    virtual void v1e();
+    virtual void v1f();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual Data *DataFor();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v2a();
+    virtual void v2b();
+    virtual void v2c();
+    virtual void v2d();
+    virtual void v2e();
+    virtual void Start();
+    virtual void Stop();
     char pad[0x1c6 - 4];
     bool refreshed, changed;
     char pad2[4];
     int mode;
     void SetUser(const User &, int);
-    void Configure(const int *, int *, int *, int, KeyPair);
+    void Configure(const int &, const int &, const int &, int, KeyPair);
     void Cooldown(int, float);
     void Refresh();
 };
@@ -111,8 +167,8 @@ void XUIDoubleIntCommand::vf00() {
         int i = first, value = second;
         Game *g = game;
         if (!available || session.Active() || status == 1) break;
-        if (!value) session.SendValue(i, Value(0));
-        else session.Send(i, value);
+        if (!value) session.SendValue(i, Value(value));
+        else (session.*(void (Session::*)(int, int))&Session::SendValue)(i, value);
         g->changed = true;
         break;
     }
@@ -125,8 +181,7 @@ void XUIDoubleIntCommand::vf00() {
         session.Update(i, Value(value));
         {
             Guard nested;
-            unsigned index = profile->index;
-            CacheEntry *entry = cache.Find(index);
+            CacheEntry *entry = cache.Find(profile->Index());
             entry->values[i] = value;
             entry->dirty = true;
         }
@@ -147,20 +202,20 @@ void XUIDoubleIntCommand::vf00() {
     case 4: {
         Game *g = game;
         if (!g) break;
-        Data *data = g->methods->DataFor(g);
+        Data *data = g->DataFor();
         if (!data) break;
         switch (first) {
         case 1:
-            g->methods->Start(g);
+            g->Start();
             selection = second;
             break;
         case 4:
-            g->methods->Stop(g);
+            g->Stop();
             if (party.state == 7 && !blocked && !party.LoggedIn()) party.OnLeave();
             leaving = true;
             break;
         case 11:
-            g->methods->Stop(g);
+            g->Stop();
             break;
         case 5:
             if (party.state == 7 && !blocked && !party.LoggedIn()) party.OnLeave();
@@ -188,14 +243,13 @@ void XUIDoubleIntCommand::vf00() {
                     ApplyB(1, prefsB[1]);
                     ApplyC(0, prefsC[0]);
                     ApplyC(1, prefsC[1]);
-                    User user(data->id);
-                    g->SetUser(user, 0);
+                    g->SetUser(User(data->id), 0);
+                    Profile *p = profile;
                     int id = 4;
-                    if (g->mode == 1) id = profile->primary;
-                    else id = profile->secondary;
+                    if (g->mode == 1) id = p->primary;
+                    else id = p->secondary;
                     KeyPair pair;
-                    int count = 1;
-                    g->Configure(&id, &g->mode, &count, 0, pair);
+                    g->Configure(id, g->mode, 1, 0, pair);
                 }
             }
             break;

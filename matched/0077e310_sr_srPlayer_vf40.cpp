@@ -1,4 +1,5 @@
-// STATUS: 50.8% - unneeded volatile removed; Stack frame, dispatcher paths and countdown match. Extra float to double round trip shifts code by one byte. Initial actor register and ratio comparison differ | improved from 50.2% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
+// STATUS: 50.8% - 6 differing instructions: current must be a float (fstp dword, cvtss2sd), but then cl drops the 8-byte frame alignment; as a double it is stored with an extra round trip
+// DOES: [Objects] Runs the player's per-frame update: counts down timers and tells the game when health falls below the warning level, when the player loses or gets a character and when effects end.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                          // 0x11e86d8
@@ -12,7 +13,7 @@ struct WS : Text {
     ~WS() { if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(Rc()); } }
 };
 
-struct Clock { char pad[0x30]; double now; double p38; double dt; };
+struct Clock { char pad[0x30]; double now; double p38; double dt; double Now() const { return now; } double Since(double t) const { return now - t; } };
 extern Clock* g_clock;
 struct Notifier { char pad[0x20]; double delay; char pad28[0x4c-0x28]; float threshold; };
 extern Notifier* g_notifier;
@@ -92,8 +93,8 @@ void srPlayer::vf40()
         Data* data = actor->data.Get();
         double current = (float)((actor->Read284() - data->offset) / (actor->Read29c() - data->offset));
         double threshold = n->threshold;
-        if (current < threshold && ratio >= threshold && g_clock->now - lastLow > 2.0) {
-            lastLow = g_clock->now;
+        if (current < threshold && ratio >= threshold && g_clock->Now() - lastLow > 2.0) {
+            lastLow = g_clock->Now();
             GetDispatcher()->ResolveAndForward(0x69, actor, 0, -1, 0, -1, 0, 0, 0, RefStr(L""), 0);
         }
         ratio = current;

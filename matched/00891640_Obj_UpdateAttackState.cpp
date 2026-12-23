@@ -1,5 +1,6 @@
-// STATUS: 62.3% - unneeded volatile removed
-// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
+// STATUS: 83.2% - full length; only the two-instruction block amount = 1 sits before the empty-budget branch instead of after it
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Combat] Decides each frame whether a carried weapon may fire: checks its owner, trigger, timers and ammunition, spends the ammunition and starts the firing state, or tells the player that it is empty.
 struct Pair {
   int a, b;
   bool operator!=(const Pair& o) const;
@@ -133,6 +134,8 @@ bool Order::Obj_UpdateAttackState()
         }
         return false;
     }
+    Budget* b;
+    unsigned used;
     int s = state;
     if (s != 2 || remaining != 0.0f) goto stop;
     if ((obj->flags & 1) && !pending && !p->flag832) goto stop;
@@ -149,35 +152,29 @@ bool Order::Obj_UpdateAttackState()
     }
     if (p->CanActivateFeature() && ComputeRelativePos(p)) goto stop;
     amount = 0;
-    if (obj->cost) {
-        Budget* b = budget.Get();
-        unsigned used;
-        if (b && (used = b->SelectMaskedMin((*(Item* volatile*)&obj)->cost, 0)) != 0) {
-            amount += used / obj->cost;
-            b->ClampAndConsume(used, 0);
-        } else {
-            // The original also calls Value on the null-budget branch.
-            if (b->Value() <= 0) {
-                Item* itemDef = ref->Get();
-                Pair& team = itemDef->team;
-                if (team != g_NoTeam) {
-                    OrderFormsrEvent* ev = new OrderFormsrEvent(team, p->GetKind(), 3, 0, 0, 0, 0, Order_Callback);
-                    ev->Send(0, this, this, 0, 0, 0, 0, 1, 0);
-                    ev->Post();
-                }
-            }
-            goto stop;
+    if (!(obj->cost
+          ? ((b = budget.Get()) != 0 && (used = b->SelectMaskedMin((*(Item* volatile*)&obj)->cost, 0)) != 0)
+             && (amount += used / obj->cost, b->ClampAndConsume(used, 0), true)
+          : (amount = 1, true))) {
+      if (b->Value() <= 0) {
+        Item* itemDef = ref->Get();
+        Pair& team = itemDef->team;
+        if (team != g_NoTeam) {
+        OrderFormsrEvent* ev = new OrderFormsrEvent(team, p->GetKind(), 3, 0, 0, 0, 0, Order_Callback);
+        ev->Send(0, this, this, 0, 0, 0, 0, 1, 0);
+        ev->Post();
         }
-    } else {
-        amount = 1;
+      }
+      goto stop;
+        goto stop;
     }
     if ((obj->flags & 1) && mode == 1) pending = false;
     ++count;
     if ((obj->flags & 2) && mode == 1 && count >= obj->limit) pending = false;
-    SetState(5, 256);
+    SetState(5, 0);
     if (link.Lookup()) {
-        flag42d = false;
         duration = obj->duration;
+        flag42d = false;
     }
     return true;
 stop:

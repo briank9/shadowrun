@@ -1,8 +1,10 @@
-// STATUS: 48.2%
+// STATUS: 48.9% - spill slots, register of the second lookup, vector block
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Effects] Updates the mirror decoy: creates or releases its two props, hides them when the effect is off, otherwise places one at the owner and one mirrored across the line stored in the hologram.
+// NOTE: the first 120 instructions differ only in stack slots. With the position copied after the difference (Vec3 A = pos - origin_74 first) the length is 1142 of 1140 bytes with 91 instead of 109 differing instructions, but it scores 47.1%. The original frame is 16 bytes larger: the copy of the line point has its own slot there.
 
 struct Obj;
-struct HandleEntry { Obj* obj; unsigned check; };
+struct __declspec(align(8)) HandleEntry { Obj* obj; unsigned check; };
 
 struct Tree { char IsAncestorOf(unsigned node); };
 struct Obj;
@@ -26,8 +28,7 @@ struct Obj {
   char pad_c[0x54];
   Ref60 ref_60;
   char pad_61[0x2f];
-  float mat_90[9];
-  Vec3 pos_b4;
+  struct { float m[9]; Vec3 pos; } xf;
   char pad_c0[0x18];
   char flag_d8;
   char pad_d9[0x984 - 0xd9];
@@ -64,27 +65,17 @@ struct Hologram {
 extern HandleEntry g_HandleTable[];   // 0x011e8cf0, 8-byte entries (obj, check)
 extern unsigned DAT_01279330;         // ancestor root for Tree_IsAncestorOf
 
-__forceinline Obj* ResolveH(HandleEntry* p, unsigned h) {
-  volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->check;
-  volatile HandleEntry e;
-  e.obj = o;
-  unsigned hh = h;
-  e.check = t;
-  unsigned __int64 a = e.check;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
-  return 0;
-}
-#define ResolveHandle(x) ResolveH(&g_HandleTable[(x) & 0xffff], (x))
+#define RES(dst, x) { volatile HandleEntry* q = &g_HandleTable[(x) & 0xffff]; Obj* o = q->obj; unsigned t = q->check; e.obj = o; unsigned hh = (x); e.check = t; unsigned __int64 a = e.check; unsigned __int64 b = hh; if (a == b) dst = e.obj; else dst = 0; }
 
 // FUNCTION: 00865100
 void Hologram::vf17() {
-  Obj* local_78 = ResolveHandle(hRef_1c);
-  Obj* local_8c = ResolveHandle(hRef_28);
+  volatile HandleEntry e;
+  Obj *local_78, *local_8c, *local_90, *local_94;
+  RES(local_78, hRef_1c)
+  RES(local_8c, hRef_28)
   char cVar5 = local_8c->IsStateNotThree(0xd);
-  Obj* local_90 = ResolveHandle(h_48.value);
-  Obj* local_94 = ResolveHandle(h_4c.value);
+  RES(local_90, h_48.value)
+  RES(local_94, h_4c.value)
 
   if (cVar5 != 0) {
     if (local_90 == 0) {
@@ -101,35 +92,32 @@ void Hologram::vf17() {
   if (local_90 == 0) return;
 
   if (local_94 != 0 && local_8c != 0) {
-    Obj* iVar7 = local_90->ref_60.Resolve();
+    Obj* o1 = local_90->ref_60.Resolve();
     local_90 = 0;
-    if (iVar7 != 0) {
-      if (iVar7->tree_8->IsAncestorOf(DAT_01279330)) local_90 = iVar7;
-    }
-    Obj* iVar8 = local_94->ref_60.Resolve();
+    if (o1 != 0 && o1->tree_8->IsAncestorOf(DAT_01279330)) local_90 = o1;
+    Obj* o2 = local_94->ref_60.Resolve();
     local_94 = 0;
-    if (iVar8 != 0 && iVar8->tree_8->IsAncestorOf(DAT_01279330)) local_94 = iVar8;
-
-    if (local_90 != 0 && local_94 != 0) {
-      bool b_ = local_8c->scale_984 == 1.0f || !FlagIsFieldPositive(); if (b_) {
-        local_90->SetSlotFlagOrValue(0xffff, 0xffffffff);
-        local_94->SetSlotFlagOrValue(0xffff, 0xffffffff);
-      } else {
-        Obj* o = local_8c->ref_60.Resolve();
-        Vec3 pos = o->pos_b4;
+    if (o2 != 0 && o2->tree_8->IsAncestorOf(DAT_01279330)) local_94 = o2;
+#define first local_90
+#define second local_94
+    if (first != 0 && second != 0) {
+      if (local_8c->scale_984 != 1.0f && FlagIsFieldPositive()) {
+        Obj* body = local_8c->ref_60.Resolve();
+        const Mat34* o = (Mat34*)&body->xf;
+        Vec3 pos(o->pos);
         Quat q;
-        q.FromMatrix(o->mat_90);
+        q.FromMatrix((float*)o->m);
         if (local_78->flag_d8 != 0) {
-          local_90->SetSlotFlagOrValue(0, 0xffffffff);
-          Obj* piVar9 = h_48.Lookup();
-          ((void (__thiscall *)(void*, void*, int))(*(void***)piVar9)[37])(piVar9, o->mat_90, 0);
+          first->SetSlotFlagOrValue(0, 0xffffffff);
+          Obj* node = h_48.Lookup();
+          ((void (__thiscall *)(void*, void*, int))(*(void***)node)[37])(node, (float*)o->m, 0);
         }
-        local_94->SetSlotFlagOrValue(0, 0xffffffff);
-        Obj* piVar9 = h_4c.Lookup();
-        if (piVar9 != 0) {
-          Vec3 A = pos - origin_74;
-          Vec3 P = origin_74;
-          Vec3 B = dir_68;
+        second->SetSlotFlagOrValue(0, 0xffffffff);
+        Obj* node = h_4c.Lookup();
+        if (node != 0) {
+          Vec3 P(origin_74);
+          Vec3 A(pos - P);
+          Vec3 B(dir_68);
           float d = A.Dot(B);
           Vec3 proj = P + B * d;
           Vec3 refl = (proj - pos) + proj;
@@ -138,9 +126,11 @@ void Hologram::vf17() {
           m.pos.y = pos.y;
           m.pos.z = refl.z;
           m.FromQuat(q.v);
-          ((void (__thiscall *)(void*, void*, int))(*(void***)piVar9)[37])(piVar9, m.m, 0);
-          return;
+          ((void (__thiscall *)(void*, void*, int))(*(void***)node)[37])(node, m.m, 0);
         }
+      } else {
+        first->SetSlotFlagOrValue(0xffff, 0xffffffff);
+        second->SetSlotFlagOrValue(0xffff, 0xffffffff);
       }
     }
   }
