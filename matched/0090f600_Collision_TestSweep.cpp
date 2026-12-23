@@ -1,5 +1,8 @@
 // FUNCTION: 0x0090f600
-// STATUS: 53.1% flattened Layout locals (layers 0x48->0x40 vs 0x3c, 5423/5348 bytes; sub esp, 0xb8 vs 0xa8)
+// STATUS: 87.3% same size (5348) and frame; left: float register order around pos.y/top, copies of pos into points[0], marker height xmm2/xmm3
+// NAME: sr::HUDBinding::DrawSegment (guess; the file name Collision_TestSweep is wrong, nothing collides here)
+// DOES: [HUD] Draws one segment of the round selection wheel: its background layers, the icon tinted by state (active, selected, normal, disabled), one marker per item or essence point, and the label beside it.
+#include <math.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
@@ -55,25 +58,24 @@ struct Layers {
     Sprite** first;
     Sprite** last;
     Sprite** end;
-    unsigned Count() const;
-    unsigned size() const { return first ? last - first : 0; }
+    unsigned Count() const { if (!first) return 0; return last - first; }
     Sprite* operator[](unsigned i) const { return first[i]; }
 };
-struct Item {
+struct WheelItem {
     char pad0[0x2c];
     bool active;
     int Count();
     const wchar_t* Name();
     float Progress();
 };
-struct Ability {
+struct WheelAbility {
     char pad0[0x28];
     int state;
     float Progress();
     float Cost();
     const wchar_t* Name();
 };
-struct Body {
+struct WheelBody {
 #define SLOTS4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define SLOTS16(n) SLOTS4(n##A) SLOTS4(n##B) SLOTS4(n##C) SLOTS4(n##D)
     SLOTS16(v0) SLOTS16(v1) SLOTS16(v2) SLOTS16(v3)
@@ -81,21 +83,21 @@ struct Body {
 #undef SLOTS16
 #undef SLOTS4
     virtual float Available();
-    Item* GetItem(int);
-    Ability* GetAbility(int);
+    WheelItem* GetItem(int);
+    WheelAbility* GetAbility(int);
     int CountEntries(int);
 };
-struct BodyHandle { Body* Get(); };
-struct Player { char pad0[0x11c]; BodyHandle body; };
-struct PlayerHandle { Player* Get(); };
+struct WheelBodyHandle { WheelBody* Get(); };
+struct WheelPlayer { char pad0[0x11c]; WheelBodyHandle body; };
+struct WheelPlayerHandle { WheelPlayer* Get(); };
 struct HUD {
     char pad0[0x460];
-    PlayerHandle player;
+    WheelPlayerHandle player;
     const Color& GetColor(int);
     Sprite* GetItemIcon(int);
     Sprite* GetAbilityIcon(int);
     Sprite* GetEntryIcon(int);
-    void Measure(int, const WString&, Vec2&, float);
+    __declspec(noalias) void Measure(int, const WString&, Vec2&, float);   // NOTE: noalias steers register use: the original treats this callee as not keeping &size
     void DrawText(int, const Vec2&, const WString&, const Color&, int, float);
 };
 struct Binding {
@@ -123,12 +125,21 @@ struct HUDBinding {
     Layers items, abilities, entries;
     char pad248[0x2a0 - 0x248];
     Color normalText, selectedMissing, normalMissing;
-    void Rotate(float, float, Vec2&, Angle);
-    void Collision_TestSweep(const Vec2&, Angle, bool, bool, const Binding*);
+    __declspec(noinline) void Rotate(float, float, Vec2&, Angle);
+    void DrawSegment(const Vec2&, Angle, bool, bool, const Binding*);
 };
 
+// 0090e5d0, matched in 0090e5d0_Math_Rotate2DScaled.cpp; its body has to be visible here (stack slot sharing)
+void HUDBinding::Rotate(float x, float y, Vec2& out, Angle angle)
+{
+    float c = cosf(angle.value);
+    float s = sinf(angle.value);
+    out.x = (c * x - s * y) * scale.x;
+    out.y = (c * y + s * x) * scale.y;
+}
+
 // FUNCTION: 0090f600
-void HUDBinding::Collision_TestSweep(const Vec2& origin, Angle angle, bool selected, bool inFront, const Binding* binding)
+void HUDBinding::DrawSegment(const Vec2& origin, Angle angle, bool selected, bool inFront, const Binding* binding)
 {
     Layers* layers;
     if (selected)
@@ -167,16 +178,16 @@ void HUDBinding::Collision_TestSweep(const Vec2& origin, Angle angle, bool selec
         bool textOnly = false;
         Color color = Color::Red();
         Sprite* icon = 0;
-        Player* player = hud->player.Get();
+        WheelPlayer* player = hud->player.Get();
         if (!player)
             return;
-        Body* body = player->body.Get();
+        WheelBody* body = player->body.Get();
         if (!body)
             return;
         if (!binding->name.IsBlank())
             label = binding->name;
         if (binding->item != -1) {
-            Item* item = body->GetItem(binding->item);
+            WheelItem* item = body->GetItem(binding->item);
             if (item) {
                 active = item->active;
                 nItems = item->Count();
@@ -193,7 +204,7 @@ void HUDBinding::Collision_TestSweep(const Vec2& origin, Angle angle, bool selec
             }
             icon = hud->GetItemIcon(binding->item);
         } else if (binding->ability != -1) {
-            Ability* ability = body->GetAbility(binding->ability);
+            WheelAbility* ability = body->GetAbility(binding->ability);
             if (ability) {
                 int available = (int)body->Available();
                 if ((ability->state >= 0 && ability->state <= 2) || ability->state == 4)
@@ -236,9 +247,9 @@ void HUDBinding::Collision_TestSweep(const Vec2& origin, Angle angle, bool selec
         for (unsigned i = 0; i < layers->Count(); ++i)
             (*layers)[i]->Draw(a, b, c, d, hud, progress);
 
+        Vec2 pos, size;
         if (textOnly) {
             if (!label.IsBlank()) {
-                Vec2 pos, size;
                 Rotate(width / 5.f + offset, 0, pos, angle);
                 pos.x = origin.x + pos.x;
                 pos.y = origin.y + pos.y;
@@ -249,7 +260,6 @@ void HUDBinding::Collision_TestSweep(const Vec2& origin, Angle angle, bool selec
             return;
         }
         float radius;
-        Vec2 size;
         if (selected) {
             radius = selectedDistance;
             size = selectedSize;
@@ -266,56 +276,75 @@ void HUDBinding::Collision_TestSweep(const Vec2& origin, Angle angle, bool selec
         Rotate(radius, 0, center, angle);
         center.x = origin.x + center.x;
         center.y = origin.y + center.y;
-        Vec2 pos;
         pos.x = center.x - ((markerSize.x + margin.x) * ratio.x + size.x) * .5f * drawScale.x;
         double halfHeight = size.y * .5;
         pos.y = center.y - drawScale.y * halfHeight;
         float top = pos.y;
         if (icon) {
-            points[0] = pos;
-            points[1] = Vec2(drawScale.x * size.x + pos.x, pos.y);
-            points[2] = Vec2(points[1].x, drawScale.y * size.y + pos.y);
-            points[3] = Vec2(pos.x, points[2].y);
-            if (active)
-                icon->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(activeColor), hud, 1);
-            else if (enabled) {
-                if (selected)
-                    icon->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(selectedColor), hud, 1);
-                else
-                    icon->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(normalColor), hud, 1);
-            } else
-                icon->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(disabledColor), hud, 0);
+            points[1].x = drawScale.x * size.x + pos.x;
+            points[1].y = pos.y;
+            points[2].x = points[1].x;
+            points[2].y = drawScale.y * size.y + pos.y;
+            points[3].x = pos.x;
+            points[3].y = points[2].y;
+            if (active) {
+                points[0] = pos;
+                const Color& tint = hud->GetColor(activeColor);
+                icon->DrawTinted(points[0], points[1], points[2], points[3], tint, hud, 1);
+            } else {
+                points[0] = pos;
+                if (enabled) {
+                    if (selected) {
+                        const Color& tint = hud->GetColor(selectedColor);
+                        icon->DrawTinted(points[0], points[1], points[2], points[3], tint, hud, 1);
+                    } else {
+                        const Color& tint = hud->GetColor(normalColor);
+                        icon->DrawTinted(points[0], points[1], points[2], points[3], tint, hud, 1);
+                    }
+                } else {
+                    const Color& tint = hud->GetColor(disabledColor);
+                    icon->DrawTinted(points[0], points[1], points[2], points[3], tint, hud, 0);
+                }
+            }
         }
         pos.x += (margin.x * ratio.x + size.x) * drawScale.x;
         pos.y += (size.y - markerSize.y * ratio.y + margin.y * ratio.y) * drawScale.y;
-        points[0].x = points[3].x = pos.x;
-        points[1].x = points[2].x = pos.x + markerSize.x * ratio.x * drawScale.x;
+        points[0].x = pos.x;
+        points[1].x = pos.x + markerSize.x * ratio.x * drawScale.x;
+        points[2].x = points[1].x;
+        points[3].x = pos.x;
         for (int i = 0; i < nItems; ++i) {
             points[0].y = points[1].y = pos.y;
             points[2].y = points[3].y = pos.y + markerSize.y * ratio.y * drawScale.y;
-            for (unsigned j = 0; j < items.size(); ++j)
+            for (unsigned j = 0; j < items.Count(); ++j)
                 items[j]->Draw(points[0], points[1], points[2], points[3], hud, -1);
             pos.y -= (markerSize.y + spacing) * ratio.y * drawScale.y;
         }
         for (int i = 0; i < nFilled; ++i) {
             points[0].y = points[1].y = pos.y;
             points[2].y = points[3].y = pos.y + markerSize.y * ratio.y * drawScale.y;
-            for (unsigned j = 0; j < abilities.size(); ++j)
-                abilities[j]->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(filledColor), hud, -1);
+            for (unsigned j = 0; j < abilities.Count(); ++j) {
+                const Color& tint = hud->GetColor(filledColor);
+                abilities[j]->DrawTinted(points[0], points[1], points[2], points[3], tint, hud, -1);
+            }
             pos.y -= (markerSize.y + spacing) * ratio.y * drawScale.y;
         }
         for (int i = 0; i < nEntries; ++i) {
             points[0].y = points[1].y = pos.y;
             points[2].y = points[3].y = pos.y + markerSize.y * ratio.y * drawScale.y;
-            for (unsigned j = 0; j < entries.size(); ++j)
-                entries[j]->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(filledColor), hud, -1);
+            for (unsigned j = 0; j < entries.Count(); ++j) {
+                const Color& tint = hud->GetColor(filledColor);
+                entries[j]->DrawTinted(points[0], points[1], points[2], points[3], tint, hud, -1);
+            }
             pos.y -= (markerSize.y + spacing) * ratio.y * drawScale.y;
         }
         for (int i = 0; i < nEmpty; ++i) {
             points[0].y = points[1].y = pos.y;
             points[2].y = points[3].y = pos.y + markerSize.y * ratio.y * drawScale.y;
-            for (unsigned j = 0; j < abilities.size(); ++j)
-                abilities[j]->DrawTinted(points[0], points[1], points[2], points[3], hud->GetColor(emptyColor), hud, -1);
+            for (unsigned j = 0; j < abilities.Count(); ++j) {
+                const Color& tint = hud->GetColor(emptyColor);
+                abilities[j]->DrawTinted(points[0], points[1], points[2], points[3], tint, hud, -1);
+            }
             pos.y -= (markerSize.y + spacing) * ratio.y * drawScale.y;
         }
         if (!label.IsBlank()) {

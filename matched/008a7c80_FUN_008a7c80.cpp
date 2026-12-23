@@ -1,74 +1,70 @@
-// STATUS: 27.6% Register spills, temporary storage, and switch layout differ.
-// Builds eleven substitutions, then expands the supplied text pattern.
-// The two jump tables at 008a957c and 008a95a8 follow the return.
+// STATUS: MATCH
+// DOES: [HUD] Builds one line of event or dialogue text: fills the placeholders of the pattern with the names of the areas the characters stand in, the player names and the texts for the event
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap; // 011e86d8
 extern const wchar_t g_empty[]; // 00f0d35c
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 
-struct WString {
+struct DialogueString {
     const wchar_t* text;
-    __forceinline WString(const wchar_t* s) { Assign(s); }
+    inline DialogueString(const wchar_t* s) { Assign(s); }
     void Assign(const wchar_t*); // 00467320
     long* Count() const { return (long*)text - 1; }
-    __forceinline void Release() {
-        if (text && !InterlockedDecrement(Count()))
-            Mem_FreeOrRelease(Count(), g_heap);
+    inline void Release() {
+        if (text && !InterlockedDecrement(Count())) {
+            long* c = Count();
+            Mem_FreeOrRelease(c, g_heap);
+        }
     }
-    __forceinline ~WString() { Release(); }
-    __forceinline WString& operator=(const WString& other) {
+    inline ~DialogueString() { Release(); }
+    inline DialogueString& operator=(const DialogueString& other) {
         Release();
         text = other.text;
         if (text) InterlockedIncrement(Count());
         return *this;
     }
 };
-struct FieldString {
-    const wchar_t* text;
-    __forceinline FieldString(const wchar_t* s) { Assign(s); }
-    void Assign(const wchar_t*); // 00467320
-    ~FieldString(); // 0040114f
-};
-struct Value {
+struct DialogueArg {
     char data[0x2c];
-    Value(); // 00586510
-    ~Value(); // 005865e0
-    void Set(const WString&); // 00585fa0
-    void Set(const FieldString&); // 00585fa0
+    DialogueArg(); // 00586510
+    ~DialogueArg(); // 005865e0
+    void Set(const DialogueString&); // 00585fa0
 };
-struct Arguments {
+struct DialogueArgs {
     int allocator;
-    Value *first, *last, *end;
-    Arguments() : first(0), last(0), end(0) {}
-    ~Arguments(); // 00446970
+    DialogueArg *first, *last, *end;
+    DialogueArgs() : first(0), last(0), end(0) {}
+    ~DialogueArgs(); // 00446970
     void Reserve(unsigned); // 00827f20
-    void Append(const Value&); // 005a7fd0
-    __forceinline unsigned Size() const { return !first ? 0 : last - first; }
-    unsigned Count() const; // 00445930
-    Value& operator[](unsigned i) { return first[i]; }
+    void Append(const DialogueArg&); // 005a7fd0
+    inline unsigned Size() const { return !first ? 0 : last - first; }
+    unsigned Count() const; // 00445930: out-of-line copy of Size()
+    DialogueArg& operator[](unsigned i) { return first[i]; }
+    inline DialogueArg& Last() { return first[Size() - 1]; }
+    inline DialogueArg& LastSlot() { return first[Count() - 1]; }
 };
-WString Text_ExpandTimeTokens(const WString&, Arguments*, void*); // 00588f90
+DialogueString Text_ExpandTimeTokens(const DialogueString&, DialogueArgs*, void*); // 00588f90
 
-struct Label {
+struct DialogueTextId {
     unsigned value;
     const wchar_t* Text() const; // 004ea990
 };
-struct Labels {
-    char pad[0x24];
-    Label kinds[12], primary[6], secondary[6];
+enum { TEXT_KIND = 9, TEXT_DETAIL_A = 21, TEXT_DETAIL_B = 27 }; // first text id of each group
+struct DialogueTexts {
+    DialogueTextId ids[33];
 };
-struct Entry {
+struct DialogueRegion {
     char pad[0x20];
-    Label label;
+    DialogueTextId label;
 };
-struct Key { unsigned id; };
-struct Descriptor { char pad[0x24]; Key key; };
-struct Lookup {
-    Entry* Find(const Key&, float, int); // 0058ceb0
+struct Vec3 { float x, y, z; };
+struct DialoguePose { char pad[0x24]; Vec3 position; };
+struct DialogueRegions {
+    DialogueRegion* FindMatchingEntry(const Vec3& position, float radius, int type); // 0058ceb0
 };
-struct Link { void* Resolve(); }; // 004ce200
-struct Character {
+struct DialogueLink { void* Resolve(); }; // 004ce200
+struct DialogueCharacter {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
@@ -88,36 +84,38 @@ struct Character {
     virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
     virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
     virtual void v72();
-    virtual Descriptor* GetDescriptor(void*);
+    virtual DialoguePose* GetPose(void*);
     char pad[0x60 - 4];
-    Link link;
+    DialogueLink link;
+    DialoguePose* Pose() { return GetPose(link.Resolve()); }
 };
-struct CharacterRef { Character* Resolve(); }; // 0071ea70
-struct Player {
+struct DialogueCharacterRef { DialogueCharacter* Resolve(); }; // 0071ea70
+struct DialoguePlayer {
     char pad[0x11c];
-    CharacterRef character;
+    DialogueCharacterRef character;
     char pad120[0x224 - 0x120];
     const wchar_t* name;
 };
-struct HandleEntry { Character* ptr; unsigned tag; };
-extern HandleEntry g_handles[];
-struct Handle {
+struct DialogueHandleEntry { DialogueCharacter* ptr; unsigned tag; };
+extern DialogueHandleEntry g_handles[];
+struct DialogueHandle {
     unsigned key;
-    __forceinline Character* Resolve() const {
-        volatile HandleEntry* p = &g_handles[key & 0xffff];
-        Character* ptr = p->ptr;
+    inline DialogueCharacter* Resolve() const {
+        volatile DialogueHandleEntry* p = &g_handles[key & 0xffff];
+        DialogueCharacter* ptr = p->ptr;
         unsigned tag = p->tag;
         unsigned id = key;
-        volatile HandleEntry e;
+        volatile DialogueHandleEntry e;
         e.ptr = ptr;
         e.tag = tag;
         unsigned __int64 a = e.tag;
         unsigned __int64 b = id;
-        if (a == b) return e.ptr;
-        return 0;
+        DialogueCharacter* r = 0;
+        if (a == b) r = e.ptr;
+        return r;
     }
 };
-struct Game {
+struct DialogueGame {
     virtual void g000(); virtual void g001(); virtual void g002(); virtual void g003();
     virtual void g004(); virtual void g005(); virtual void g006(); virtual void g007();
     virtual void g008(); virtual void g009(); virtual void g010(); virtual void g011();
@@ -134,7 +132,7 @@ struct Game {
     virtual void g052(); virtual void g053(); virtual void g054(); virtual void g055();
     virtual void g056(); virtual void g057(); virtual void g058(); virtual void g059();
     virtual void g060(); virtual void g061(); virtual void g062(); virtual void g063();
-    virtual Lookup* GetLookup();
+    virtual DialogueRegions* GetRegions();
     virtual void g065(); virtual void g066(); virtual void g067(); virtual void g068();
     virtual void g069(); virtual void g070(); virtual void g071(); virtual void g072();
     virtual void g073(); virtual void g074(); virtual void g075(); virtual void g076();
@@ -157,201 +155,231 @@ struct Game {
     virtual void g141(); virtual void g142(); virtual void g143(); virtual void g144();
     virtual void g145(); virtual void g146(); virtual void g147(); virtual void g148();
     virtual void g149(); virtual void g150();
-    virtual const Handle& GetLocal(int);
+    virtual const DialogueHandle& GetLocal(int);
 };
-extern Game* g_game;
+extern DialogueGame* g_game;
 
-struct Formatter {
+struct DialogueFormatter {
     char pad[12];
-    Labels* labels;
-    void Format(const WString&, WString&, Player*, int, int, Character*, Player*,
-                Entry*, Character*, Player*, const WString&);
+    DialogueTexts* texts;
+    void Format(const DialogueString&, DialogueString&, DialoguePlayer*, int, int, DialogueCharacter*, DialoguePlayer*,
+                DialogueRegion*, DialogueCharacter*, DialoguePlayer*, const DialogueString&);
 };
 
 // FUNCTION: 008a7c80
-void Formatter::Format(const WString& pattern, WString& output, Player* player,
-                       int kind, int detail, Character* second, Player* other,
-                       Entry* entry, Character* third, Player* last, const WString& extra) {
-    Game* game = g_game;
-    Lookup* volatile lookup = game->GetLookup();
-    Character* first = 0;
+void DialogueFormatter::Format(const DialogueString& pattern, DialogueString& output, DialoguePlayer* player,
+                       int kind, int detail, DialogueCharacter* second, DialoguePlayer* other,
+                       DialogueRegion* region, DialogueCharacter* third, DialoguePlayer* last, const DialogueString& extra) {
+    DialogueGame* game = g_game;
+    DialogueRegions* regions = game->GetRegions();
+    DialogueCharacter* first = 0;
     if (player) first = player->character.Resolve();
-    Arguments args;
+    DialogueArgs args;
     args.Reserve(20);
 
-    args.Append(Value());
+    args.Append(DialogueArg());
     if (first) {
-        Descriptor* desc = first->GetDescriptor(first->link.Resolve());
-        Entry* match = lookup->Find(desc->key, 0.0f, 0);
+        DialoguePose* pose = first->Pose();
+        DialogueRegion* match = regions->FindMatchingEntry(pose->position, 0.0f, 0);
         if (!match) {
-            desc = first->GetDescriptor(first->link.Resolve());
-            match = lookup->Find(desc->key, 1.0f, 0);
+            pose = first->Pose();
+            match = regions->FindMatchingEntry(pose->position, 1.0f, 0);
         }
         if (match)
-            args[args.Size() - 1].Set(WString(match->label.Text()));
+            args.Last().Set(DialogueString(match->label.Text()));
         else
-            args[args.Size() - 1].Set(WString(g_empty));
+            args.Last().Set(DialogueString(g_empty));
     } else {
-        args[args.Size() - 1].Set(WString(g_empty));
+        args.Last().Set(DialogueString(g_empty));
     }
 
-    args.Append(Value());
+    args.Append(DialogueArg());
     if (player)
-        args[args.Size() - 1].Set(WString(player->name));
+        args.Last().Set(DialogueString(player->name));
     else
-        args[args.Size() - 1].Set(WString(g_empty));
+        args.Last().Set(DialogueString(g_empty));
 
-    args.Append(Value());
+    args.Append(DialogueArg());
     switch (kind) {
     case 0:
-        args[args.Count() - 1].Set(FieldString(labels->kinds[0].Text()));
+        args.LastSlot().Set(DialogueString(texts->ids[TEXT_KIND + 0].Text()));
         break;
     case 1:
-        args[args.Count() - 1].Set(FieldString(labels->kinds[1].Text()));
+        args.LastSlot().Set(DialogueString(texts->ids[TEXT_KIND + 1].Text()));
         break;
     case 2:
-        args[args.Count() - 1].Set(FieldString(labels->kinds[2].Text()));
+        args.LastSlot().Set(DialogueString(texts->ids[TEXT_KIND + 2].Text()));
         break;
     case 3:
-        args[args.Count() - 1].Set(FieldString(labels->kinds[3].Text()));
+        args.LastSlot().Set(DialogueString(texts->ids[TEXT_KIND + 3].Text()));
         break;
     case 4:
-        args[args.Count() - 1].Set(FieldString(labels->kinds[4].Text()));
+        args.LastSlot().Set(DialogueString(texts->ids[TEXT_KIND + 4].Text()));
         break;
     case 5:
-        args[args.Count() - 1].Set(FieldString(labels->kinds[5].Text()));
+        args.LastSlot().Set(DialogueString(texts->ids[TEXT_KIND + 5].Text()));
         break;
     case 6:
-        args[args.Count() - 1].Set(FieldString(labels->kinds[6].Text()));
+        args.LastSlot().Set(DialogueString(texts->ids[TEXT_KIND + 6].Text()));
         break;
     case 7:
-        args[args.Count() - 1].Set(FieldString(labels->kinds[7].Text()));
+        args.LastSlot().Set(DialogueString(texts->ids[TEXT_KIND + 7].Text()));
         break;
     case 8:
-        args[args.Count() - 1].Set(FieldString(labels->kinds[8].Text()));
+        args.LastSlot().Set(DialogueString(texts->ids[TEXT_KIND + 8].Text()));
         break;
     case 9:
-        args[args.Count() - 1].Set(FieldString(labels->kinds[9].Text()));
+        args.LastSlot().Set(DialogueString(texts->ids[TEXT_KIND + 9].Text()));
         break;
     case 10:
-        args[args.Count() - 1].Set(FieldString(labels->kinds[10].Text()));
+        args.LastSlot().Set(DialogueString(texts->ids[TEXT_KIND + 10].Text()));
         break;
     default:
-        args[args.Size() - 1].Set(WString(labels->kinds[11].Text()));
+        args.Last().Set(DialogueString(texts->ids[TEXT_KIND + 11].Text()));
         break;
     }
 
-    args.Append(Value());
+    args.Append(DialogueArg());
     switch (detail) {
-    case 1:
-        if (kind == 1)
-            args[args.Count() - 1].Set(FieldString(labels->primary[0].Text()));
-        else
-            args[args.Count() - 1].Set(FieldString(labels->secondary[0].Text()));
+    case 1: {
+        const DialogueTextId* text = texts->ids;
+        if (kind == 1) {
+            text += TEXT_DETAIL_A + 0;
+            args.LastSlot().Set(DialogueString(text->Text()));
+        } else {
+            text += TEXT_DETAIL_B + 0;
+            args.LastSlot().Set(DialogueString(text->Text()));
+        }
         break;
-    case 2:
-        if (kind == 1)
-            args[args.Count() - 1].Set(FieldString(labels->primary[3].Text()));
-        else
-            args[args.Count() - 1].Set(FieldString(labels->secondary[3].Text()));
+    }
+    case 2: {
+        const DialogueTextId* text = texts->ids;
+        if (kind == 1) {
+            text += TEXT_DETAIL_A + 3;
+            args.LastSlot().Set(DialogueString(text->Text()));
+        } else {
+            text += TEXT_DETAIL_B + 3;
+            args.LastSlot().Set(DialogueString(text->Text()));
+        }
         break;
-    case 3:
-        if (kind == 1)
-            args[args.Count() - 1].Set(FieldString(labels->primary[1].Text()));
-        else
-            args[args.Count() - 1].Set(FieldString(labels->secondary[1].Text()));
+    }
+    case 3: {
+        const DialogueTextId* text = texts->ids;
+        if (kind == 1) {
+            text += TEXT_DETAIL_A + 1;
+            args.LastSlot().Set(DialogueString(text->Text()));
+        } else {
+            text += TEXT_DETAIL_B + 1;
+            args.LastSlot().Set(DialogueString(text->Text()));
+        }
         break;
-    case 4:
-        if (kind == 1)
-            args[args.Count() - 1].Set(FieldString(labels->primary[2].Text()));
-        else
-            args[args.Count() - 1].Set(FieldString(labels->secondary[2].Text()));
+    }
+    case 4: {
+        const DialogueTextId* text = texts->ids;
+        if (kind == 1) {
+            text += TEXT_DETAIL_A + 2;
+            args.LastSlot().Set(DialogueString(text->Text()));
+        } else {
+            text += TEXT_DETAIL_B + 2;
+            args.LastSlot().Set(DialogueString(text->Text()));
+        }
         break;
-    case 5:
-        if (kind == 1)
-            args[args.Count() - 1].Set(FieldString(labels->primary[4].Text()));
-        else
-            args[args.Count() - 1].Set(FieldString(labels->secondary[4].Text()));
+    }
+    case 5: {
+        const DialogueTextId* text = texts->ids;
+        if (kind == 1) {
+            text += TEXT_DETAIL_A + 4;
+            args.LastSlot().Set(DialogueString(text->Text()));
+        } else {
+            text += TEXT_DETAIL_B + 4;
+            args.LastSlot().Set(DialogueString(text->Text()));
+        }
         break;
-    case 6:
-        if (kind == 1)
-            args[args.Count() - 1].Set(FieldString(labels->primary[5].Text()));
-        else
-            args[args.Count() - 1].Set(FieldString(labels->secondary[5].Text()));
+    }
+    case 6: {
+        const DialogueTextId* text = texts->ids;
+        if (kind == 1) {
+            text += TEXT_DETAIL_A + 5;
+            args.LastSlot().Set(DialogueString(text->Text()));
+        } else {
+            text += TEXT_DETAIL_B + 5;
+            args.LastSlot().Set(DialogueString(text->Text()));
+        }
         break;
+    }
     default:
-        args[args.Size() - 1].Set(WString(g_empty));
+        args.Last().Set(DialogueString(g_empty));
         break;
     }
 
-    args.Append(Value());
+    args.Append(DialogueArg());
     if (second) {
-        Descriptor* desc = second->GetDescriptor(second->link.Resolve());
-        Entry* match = lookup->Find(desc->key, 0.0f, 0);
+        DialoguePose* pose = second->Pose();
+        DialogueRegion* match = regions->FindMatchingEntry(pose->position, 0.0f, 0);
         if (!match) {
-            desc = second->GetDescriptor(second->link.Resolve());
-            match = lookup->Find(desc->key, 1.0f, 0);
+            pose = second->Pose();
+            match = regions->FindMatchingEntry(pose->position, 1.0f, 0);
         }
         if (match)
-            args[args.Size() - 1].Set(WString(match->label.Text()));
+            args.Last().Set(DialogueString(match->label.Text()));
         else
-            args[args.Size() - 1].Set(WString(g_empty));
+            args.Last().Set(DialogueString(g_empty));
     } else {
-        args[args.Size() - 1].Set(WString(g_empty));
+        args.Last().Set(DialogueString(g_empty));
     }
 
-    args.Append(Value());
+    args.Append(DialogueArg());
     if (other)
-        args[args.Size() - 1].Set(WString(other->name));
+        args.Last().Set(DialogueString(other->name));
     else
-        args[args.Size() - 1].Set(WString(g_empty));
+        args.Last().Set(DialogueString(g_empty));
 
-    args.Append(Value());
-    Character* local = game->GetLocal(0).Resolve();
+    args.Append(DialogueArg());
+    DialogueCharacter* local = game->GetLocal(0).Resolve();
     if (local) {
-        Descriptor* desc = local->GetDescriptor(local->link.Resolve());
-        Entry* match = lookup->Find(desc->key, 0.0f, 0);
+        DialoguePose* pose = local->Pose();
+        DialogueRegion* match = regions->FindMatchingEntry(pose->position, 0.0f, 0);
         if (!match) {
-            desc = local->GetDescriptor(local->link.Resolve());
-            match = lookup->Find(desc->key, 1.0f, 0);
+            pose = local->Pose();
+            match = regions->FindMatchingEntry(pose->position, 1.0f, 0);
         }
         if (match)
-            args[args.Size() - 1].Set(WString(match->label.Text()));
+            args.Last().Set(DialogueString(match->label.Text()));
         else
-            args[args.Size() - 1].Set(WString(g_empty));
+            args.Last().Set(DialogueString(g_empty));
     } else {
-        args[args.Size() - 1].Set(WString(g_empty));
+        args.Last().Set(DialogueString(g_empty));
     }
 
-    args.Append(Value());
-    if (entry)
-        args[args.Size() - 1].Set(WString(entry->label.Text()));
+    args.Append(DialogueArg());
+    if (region)
+        args.Last().Set(DialogueString(region->label.Text()));
     else
-        args[args.Size() - 1].Set(WString(g_empty));
+        args.Last().Set(DialogueString(g_empty));
 
-    args.Append(Value());
+    args.Append(DialogueArg());
     if (third) {
-        Descriptor* desc = third->GetDescriptor(third->link.Resolve());
-        Entry* match = lookup->Find(desc->key, 0.0f, 0);
+        DialoguePose* pose = third->Pose();
+        DialogueRegion* match = regions->FindMatchingEntry(pose->position, 0.0f, 0);
         if (!match) {
-            desc = third->GetDescriptor(third->link.Resolve());
-            match = lookup->Find(desc->key, 1.0f, 0);
+            pose = third->Pose();
+            match = regions->FindMatchingEntry(pose->position, 1.0f, 0);
         }
         if (match)
-            args[args.Size() - 1].Set(WString(match->label.Text()));
+            args.Last().Set(DialogueString(match->label.Text()));
         else
-            args[args.Size() - 1].Set(WString(g_empty));
+            args.Last().Set(DialogueString(g_empty));
     } else {
-        args[args.Size() - 1].Set(WString(g_empty));
+        args.Last().Set(DialogueString(g_empty));
     }
 
-    args.Append(Value());
+    args.Append(DialogueArg());
     if (last)
-        args[args.Size() - 1].Set(WString(last->name));
+        args.Last().Set(DialogueString(last->name));
     else
-        args[args.Size() - 1].Set(WString(g_empty));
+        args.Last().Set(DialogueString(g_empty));
 
-    args.Append(Value());
-    args[args.Size() - 1].Set(WString(extra.text));
+    args.Append(DialogueArg());
+    args.Last().Set(DialogueString(extra.text));
     output = Text_ExpandTimeTokens(pattern, &args, 0);
 }

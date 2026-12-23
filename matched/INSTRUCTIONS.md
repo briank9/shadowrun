@@ -3760,3 +3760,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 ## LESSONS: CONSTRAINT PATH SEARCH, A FUNCTION SPLIT IN TWO (Dec 23; RTM; 00b670f0 MATCH at its real size 2,190, 00b67162 was its tail)
 - `!found` tested inside an inner loop -> outer `while (!found)`, not do-while. Zero in ebp and `side` in ebx -> repeat the expression `(1 - side)` in the compare as well as in the local. Array clears after the argument pushes -> an inline wrapper that clears the arrays and then calls.
 - To join a split function: set the real size in src/Shadowrun_exe_functions.tsv, remove the tail's row, retire the tail's file, then run check.py and constcheck.py.
+
+## LESSONS: DIALOGUE TEXT, OBJECT LIGHTS AND ROUND WHEEL (Dec 23; 008a7c80 27.6 -> 100%, 00701f40 40.2 -> 93.6%, 0090f600 53.1 -> 87.3%)
+- `imul eax,2Ch; mov ecx,[first]; lea ecx,[eax+ecx-2Ch]` -> accessor `T& Last() { return first[Count() - 1]; }`, not `args[args.Count() - 1]` (008a7c80).
+- Release loads the string pointer before the heap, registers rotated through the whole function -> `long* c = Count(); Mem_FreeOrRelease(c, g_heap);`. `this` reloaded in every switch case -> use it less: `const TextId* text = texts->ids;` once per case. `xor esi,esi; cmp; jne; cmp edx,esi` in a handle check -> `T* r = 0; if (a == b) r = e.ptr; return r;` (008a7c80).
+- Local reloaded from the stack after a call, ours keeps it in a register -> the original could not see that callee's body: declare it only (plus noalias if the address-passed locals still share slots). Elem::SetVec4 took 00701f40 from 19.8 to 90.2%. Reverse case, frame too big and locals not sharing slots -> show the small callee's real body as noinline (0090f600).
+- Quaternion products -> `h.SetMul(a, b)` writing straight into a separate destination, two locals in turn, not an `operator*` returning a value. Frame 16 bytes short with dwords before a matrix -> align(16) on the matrix type (00701f40).
+- `points[0] = pos` copied in each branch -> write it at the start of each arm, the other corners before the test (0090f600, 25.9 -> 87.3%).
+- OPEN, matched/scratch/hard_big3/notes.md: 00701f40 115 instructions (xmm choice in the quaternion products), 0090f600 41.
