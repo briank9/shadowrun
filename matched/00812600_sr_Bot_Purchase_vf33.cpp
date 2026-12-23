@@ -1,4 +1,4 @@
-// STATUS: 95.4% option registers, iterator and market stack offsets, and instruction scheduling differ
+// STATUS: 96.7% noalias on Iter::operator= fixed most registers. Left: market spill slot sits below the options iterator (orig: options 0x40, market 0x4c), and item is held in eax instead of edi.
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct Key {
     int lo, hi;
@@ -27,7 +27,7 @@ template<class T> struct Iter {
     T* cur;
     T* end;
     Iter() { cur=0; end=0; list=0; }
-    Iter& operator=(const Iter&);
+    __declspec(noalias) Iter& operator=(const Iter&);
     __forceinline T* Current() const volatile { return cur; }
 };
 template<class T> struct Table {
