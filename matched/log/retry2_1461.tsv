@@ -1,0 +1,2 @@
+00b54660	100.0	30	1	/O2 /Gy /GS-	improved from 29.2%: MATCH; hkPoweredChainMapper::setTargetOrientation; constcheck and refcheck clean; seconds and compiles estimated (one variant run = 1)
+00b28af0	100.0	30	1	/O2 /Gy /EHs-c-	improved from 83.7%: MATCH; ?: instead of if/else around the ctor call; constcheck and refcheck clean; seconds and compiles estimated (one variant run = 1)

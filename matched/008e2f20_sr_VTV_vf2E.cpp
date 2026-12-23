@@ -1,4 +1,6 @@
-// STATUS: 84.4% only the guard dtor differs: mov eax,[g]; lea ecx,[eax+0x130] vs ours mov ecx,[g]; add ecx (same stuck shape as 008e30f0 and 0060e5b0)
+// STATUS: MATCH
+// NOTE: __assume(m != 0) in the lock guard is a no-code knob.
+// DOES: [Game] Runs the base entity update of the VTV, then under the world lock updates the transform of every attached object that needs it.
 // sr::VTV::vf2E: call Adept::Entity::vf2E, then (if flag bit 2 was set and +0x343 is clear) walk the cache at +0xac
 // under the global sync lock and update every entry with a non-zero +0x70.
 struct SyncLock {
@@ -8,9 +10,10 @@ struct SyncLock {
 struct Mgr { char pad_0[0x130]; SyncLock lock; void Unlock() { lock.Leave(); } };
 extern Mgr* g_mgr;   // 0x012790c4
 
+__forceinline SyncLock* GetWorldLock(Mgr* m) { return &m->lock; }
 struct Guard {
   Guard() { g_mgr->lock.Enter(); }
-  ~Guard() { g_mgr->Unlock(); }
+  ~Guard() { Mgr* m = g_mgr; __assume(m != 0); GetWorldLock(m)->Leave(); }
 };
 
 namespace sr { struct VTV; }

@@ -1,4 +1,6 @@
-// STATUS: 88.6% only the guard dtor differs: mov eax,[g]; lea ecx,[eax+0x130] vs ours mov ecx,[g]; add ecx (known LTCG-only shape)
+// STATUS: MATCH
+// NOTE: __assume(m != 0) in the lock guard is a no-code knob.
+// DOES: [Physics] Creates a Havok rigid body for the object's shape with the given collision layer and group and adds it to the world, under the world lock.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern unsigned long g_hkThreadMemoryTls;   // 0x0195b754
 
@@ -66,9 +68,10 @@ struct SyncLock {
 struct Mgr { char pad_0[0x130]; SyncLock lock; char pad_131[0x154 - 0x131]; hkpWorld* world; void Unlock() { lock.Leave(); } };
 extern Mgr* g_mgr;   // 0x012790c4
 
+__forceinline SyncLock* GetWorldLock(Mgr* m) { return &m->lock; }
 struct Guard {
     Guard() { g_mgr->lock.Enter(); }
-    ~Guard() { g_mgr->Unlock(); }
+    ~Guard() { Mgr* m = g_mgr; __assume(m != 0); GetWorldLock(m)->Leave(); }
 };
 
 extern float g_bodyRestitution;   // 0x010f41b4

@@ -1,4 +1,6 @@
-// STATUS: 85.3% only the guard dtor address calc differs (mov eax,[g]; lea ecx,[eax+0x130] vs mov ecx,[g]; add ecx) - every lock 0xbbb6a0 site has the lea form, maybe LTCG
+// STATUS: MATCH
+// NOTE: __assume(m != 0) in the lock guard is a no-code knob.
+// DOES: [Game] Runs the base class step, then under the world lock switches off every object in the biped's attached-object cache.
 // sr::Biped::vf1B: calls the base Havok::Collidable::vf1B, then under the game's sync lock (+0x130) walks the
 // cache at +0xac and calls Detach(0) on every element.
 struct Cache;
@@ -15,9 +17,10 @@ struct Sync { void Enter(); void Leave(); };      // 0xbbb660 / 0xbbb6a0
 struct Game { char pad_0[0x130]; Sync sync; };
 extern Game* g_Game;                               // 0x12790c4
 
+__forceinline Sync* GetWorldLock(Game* m) { return &m->sync; }
 struct SyncGuard {
     SyncGuard() { g_Game->sync.Enter(); }
-    ~SyncGuard() { g_Game->sync.Leave(); }
+    ~SyncGuard() { Game* m = g_Game; __assume(m != 0); GetWorldLock(m)->Leave(); }
 };
 
 namespace Havok { struct Collidable { void vf1B(); }; }

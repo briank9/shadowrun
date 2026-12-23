@@ -1,66 +1,51 @@
-// STATUS: PARTIAL 2.7%
+// STATUS: 99.1% one register left: the last reload of in_pSrc goes to ecx in the original and to eax here (mov ax,[eax+0xa])
+// NOTE: the volatile reads of in_pSrc, _ReadWriteBarrier and Tn(x) are no-code knobs for register choice.
+// DOES: [Audio] Appends the items of one list to another: takes over the array when the target is empty, otherwise allocates a joined copy and frees both old arrays.
+// NAME: Wwise::MemoryMgr_FreeList
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// FUNCTION: 009ce650
-// NAME: Wwise::MemoryMgr_FreeList
-
+#include <string.h>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 namespace AK {
 namespace MemoryMgr {
     void* __cdecl Malloc(long in_poolId, unsigned long in_uSize); // 0x009d9090
     int __cdecl Free(long in_poolId, void* in_pvMemAddress);      // 0x009d9150
 }
 }
-extern long g_poolId; // 0x01106f94
+extern long g_DefaultPoolId; // 0x01106f94
 
-struct ListNode {
-    unsigned char pad00[0x0a];
-    unsigned short m_count; // +0x0a
-    void* m_pData;          // +0x0c
+template<class T> inline T Tn(T x) { return x ? x : x; }
+struct Item {
+    int m_data[5];
 };
-
-struct Elem20 {
-    unsigned char data[0x14];
+struct ItemList {
+    char pad_0[0xa];
+    unsigned short m_count;    // 0x0a
+    Item* m_items;             // 0x0c
 };
-
-struct Elem400 {
-    unsigned char data[0x190];
-};
-
 struct Merger {
-    void Merge(ListNode* pSrc, ListNode* pDst);
+    void Merge(ItemList* in_pSrc, ItemList* in_pDst);
 };
 
-void Merger::Merge(ListNode* pSrc, ListNode* pDst) {
-    if (pSrc->m_count == 0) {
+// FUNCTION: 009ce650
+void Merger::Merge(ItemList* in_pSrc, ItemList* in_pDst)
+{
+    if (in_pSrc->m_count == 0)
+        return;
+    if (in_pDst->m_items == 0) {
+        in_pDst->m_items = Tn(in_pSrc->m_items);
+        in_pDst->m_count += in_pSrc->m_count;
         return;
     }
-    if (pDst->m_pData == 0) {
-        pDst->m_pData = pSrc->m_pData;
-        pDst->m_count += pSrc->m_count;
-        return;
-    }
-    unsigned int totalBytes = ((unsigned int)pSrc->m_count + (unsigned int)pDst->m_count) * 0x14;
-    unsigned char* pNew = (unsigned char*)AK::MemoryMgr::Malloc(g_poolId, totalBytes);
-    unsigned char* pDstBytes = (unsigned char*)pDst->m_pData;
-    unsigned int nDst = (unsigned int)pDst->m_count * 0x14;
-    unsigned int i;
-    for (i = 0; i < (nDst >> 2); ++i) {
-        ((unsigned int*)pNew)[i] = ((unsigned int*)pDstBytes)[i];
-    }
-    for (i = (nDst & ~3u); i < nDst; ++i) {
-        pNew[i] = pDstBytes[i];
-    }
-    unsigned char* pAppend = pNew + (unsigned int)pDst->m_count * 0x190;
-    unsigned char* pSrcBytes = (unsigned char*)pSrc->m_pData;
-    unsigned int nSrc = (unsigned int)pSrc->m_count * 0x14;
-    for (i = 0; i < (nSrc >> 2); ++i) {
-        ((unsigned int*)pAppend)[i] = ((unsigned int*)pSrcBytes)[i];
-    }
-    for (i = (nSrc & ~3u); i < nSrc; ++i) {
-        pAppend[i] = pSrcBytes[i];
-    }
-    AK::MemoryMgr::Free(g_poolId, pDst->m_pData);
-    AK::MemoryMgr::Free(g_poolId, pSrc->m_pData);
-    pDst->m_pData = pNew;
-    pDst->m_count += pSrc->m_count;
+    Item* pNew = (Item*)AK::MemoryMgr::Malloc(g_DefaultPoolId, (in_pSrc->m_count + in_pDst->m_count) * sizeof(Item));
+    memcpy(pNew, in_pDst->m_items, in_pDst->m_count * sizeof(Item));
+    memcpy(pNew + in_pDst->m_count * sizeof(Item), in_pSrc->m_items, in_pSrc->m_count * sizeof(Item));  // the original scales the offset twice
+    AK::MemoryMgr::Free(g_DefaultPoolId, in_pDst->m_items);
+    AK::MemoryMgr::Free(g_DefaultPoolId, (*(ItemList* volatile*)&in_pSrc)->m_items);
+    ItemList* s2 = (*(ItemList* volatile*)&in_pSrc);
+    in_pDst->m_items = pNew;
+    in_pDst->m_count += s2->m_count;
 }

@@ -1,4 +1,8 @@
-// STATUS: 92.8% this/p register swap (original: this=ebp, p=edi; ours p=ebp, this=edi), rest identical
+// STATUS: 96.6% one instruction left: mov ebp,ecx (this) sits before the two argument loads in the original, between them here
+// NOTE: the unused comparison on p and _ReadWriteBarrier are no-code knobs that give this=ebp, p=edi.
+// DOES: [Network] Reads or writes a list of connection entries, each preceded by a flag that says whether one more follows.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Stream {
     int x; int mode;
     void Read(char* v);            // 0x65cca0
@@ -30,12 +34,14 @@ struct WeaponUpdate {
 // FUNCTION: 0093d100
 void WeaponUpdate::vf0D(Stream* s, int p)
 {
+    _ReadWriteBarrier();
     for (;;) {
         char more = 0;
         Ser(s, &more);
         if (!more) break;
         Netlib::DyconetConnectionIdentifier id;
         ReadEntry(s, &id, p);
+ if ((int)p > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
     }
 }
 }

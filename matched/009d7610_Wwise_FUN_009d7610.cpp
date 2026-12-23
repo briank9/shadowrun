@@ -1,4 +1,5 @@
-// STATUS: PARTIAL
+// STATUS: MATCH
+// DOES: [Audio] Decodes the next block of a compressed source: splits the output buffer into channels, runs the codec under a lock and fills in the frame counts; clears the buffer when there is no codec.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -28,10 +29,9 @@ struct AkBuf {
 };
 
 struct BufDesc {
-    void* ch0;      // 0x00
-    void* ch1;      // 0x04
-    int frames;     // 0x08
-    int valid;      // 0x0c
+    void** chans;   // 0x00
+    unsigned int frames;     // 0x04
+    int valid;      // 0x08
 };
 
 struct FormatInfo {
@@ -51,7 +51,7 @@ struct ICodec {
     virtual void v1();
     virtual void v2();
     virtual void v3();
-    virtual int Decode(BufDesc** desc); // 0x10
+    virtual int Decode(BufDesc* desc); // 0x10
 };
 
 extern "C" {
@@ -74,36 +74,40 @@ struct StreamDecoder {
 
 // FUNCTION: 009d7610
 int StreamDecoder::GetBuffer(AkBuf* out) {
-    int res = 2;
+    int res;
     if (codec != 0) {
-        if (out->maxFrames == 0) {
+        if (out->maxFrames == 0)
             return 0x11;
-        }
         if (pOutBuf != 0) {
+            void* chans[2];
             BufDesc desc;
-            desc.frames = out->maxFrames;
             desc.valid = 0;
+            desc.frames = out->maxFrames;
             unsigned int ch = ctx->fmt->channelMask & 0xf;
-            desc.ch0 = pOutBuf;
+            chans[0] = pOutBuf;
             if (ch == 1) {
-                desc.ch1 = 0;
+                chans[1] = 0;
             } else if (ch == 2) {
-                desc.ch1 = pOutBuf + out->maxFrames;
+                chans[1] = pOutBuf + desc.frames;
             }
-            BufDesc* pDesc = &desc;
+            desc.chans = chans;
             LockDecode(lockHandle);
-            res = codec->Decode(&pDesc);
+            res = codec->Decode(&desc);
             UnlockDecode(lockHandle);
-            out->data = desc.ch0;
+            out->data = desc.chans[0];
             out->validFrames = (unsigned short)desc.valid;
-            out->allocFrames = (ctx->GetNumChannels() == 1) ? (unsigned short)ch : 1;
-            if (res == 0x2d || res == 0x11) {
-                return res;
+            if (ctx->GetNumChannels() != 1) out->allocFrames = 1; else out->allocFrames = (unsigned short)ch;
+            if (res != 0x2d && res != 0x11) {
+                LogError(0x3ef);
+                return 2;
             }
+        } else {
+            LogError(0x3ef);
+            return 2;
         }
-        LogError(0x3ef);
-        return 2;
+    } else {
+        out->Clear();
+        res = 2;
     }
-    out->Clear();
     return res;
 }

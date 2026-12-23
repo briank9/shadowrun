@@ -1,7 +1,8 @@
-// STATUS: 44.8% (from twin 009c51f0)
-// FUNCTION: 009a3e50
+// STATUS: MATCH
+// DOES: [Audio] Sets up a linked list with its own block of 32-byte nodes: allocates the block and chains the nodes into the free list.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// FUNCTION: 009a3e50
 
 namespace AK {
 namespace MemoryMgr {
@@ -9,9 +10,16 @@ namespace MemoryMgr {
 }
 }
 
+inline void* operator new(unsigned int, void* p) { return p; }
+
+struct Item {
+    int m_0[4]; struct P { int a, b, c; P() : a(0), b(0), c(0) {} } m_10;
+    Item() {}
+};
+
 struct ListItem {
     ListItem* pNextItem;
-    int item;
+    Item item;
 };
 
 struct AkList {
@@ -36,15 +44,15 @@ int AkList::Init(unsigned int in_ulMinNumListItems, unsigned int in_ulMaxNumList
     if (m_ulMinNumListItems > 0) {
         m_pvMemStart = (ListItem*)AK::MemoryMgr::Malloc(m_MemPoolId, sizeof(ListItem) * m_ulMinNumListItems);
         if (m_pvMemStart != 0) {
+            m_pFree = m_pvMemStart;
             ListItem* pItem = m_pvMemStart;
-            m_pFree = pItem;
             for (unsigned int i = 0; i < m_ulMinNumListItems; ++i) {
-                pItem->pNextItem = pItem + 1;
-                pItem = pItem->pNextItem;
+                new (&pItem->item) Item;
+                pItem->pNextItem = pItem + 1; ++pItem;
             }
             (pItem - 1)->pNextItem = 0;
         } else {
-            m_ulMinNumListItems = 20;
+            m_ulMinNumListItems = 0;
             m_ulMaxNumListItems = 0;
             eResult = 2;
         }
