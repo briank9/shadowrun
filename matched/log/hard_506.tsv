@@ -1,0 +1,1 @@
+007bd890	98.4	900	5	default	unchanged: RTM same; dir as three scalars (32 forms) 95.4-96.4% and still no slot sharing; rx/rz as float& refs into dir.x/dir.z (42 forms) 95.9% (insn 49 vs 61 differ, x store sinks and vptr+0x124 kept in edi); knobs on that version best 96.4%

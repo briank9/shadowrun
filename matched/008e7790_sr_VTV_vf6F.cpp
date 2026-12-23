@@ -1,4 +1,4 @@
-// STATUS: 98.9% second notice block now matches (ebp zero/vtable, ebp reload); first notice block still uses ecx/eax for zero/vtable. Making its zero opaque too fixes both blocks but swaps ebx/ebp (hit/config) in the whole function
+// STATUS: 99.3% first notice block: ref-form pin on m->a in MakeNoticeIdFirst fixes the store order; its zero/vtable still use ecx/eax (original ebp, then reloads config). Opaque zero there too swaps ebx/ebp (hit/config) in the whole function
 // DOES: [Combat] Applies a hit to a VTV object: subtracts the hit amount from its stored value, clamps it to a minimum and sends messages about the hit to the object and to the source of the hit.
 union FU { float f; unsigned u; };
 void __stdcall Ordinal_5020(unsigned int, unsigned int, float*);
@@ -68,7 +68,7 @@ __forceinline Msg* MakeNoticeIdFirst(unsigned short id, int a = 0, int b = 0) {
     Msg* m = g_msg;
     m->type = 0x1e;
     m->id = id;
-    m->a = a;
+    { int& q = m->a; q = a; }
     m->b = b;
     return m;
 }

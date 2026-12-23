@@ -1,5 +1,6 @@
-// STATUS: 97.6% improved from 97.5%: _ReadWriteBarrier() before de puts prefetcht0 [edx+eax] (dr) in the base+offset form; left: prefetch r scheduled late as [ecx], quat-mul/normalize xmm roles. Real size 9085 (TSV 9056).
+// STATUS: 98.0% improved from 97.6%: operator* copies its operand first (Quat p; p = q;) and a dead 33-deep Pad(t) block after weight shifts the symbol count; left: prefetch r scheduled late as [ecx], normalize mulsd roles (dest inv vs component), identity copy order. Real size 9085 (TSV 9056).
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__forceinline float Pad(float a) { float q = a; return q; }
 #include <xmmintrin.h>
 #include <math.h>
 #include <intrin.h>
@@ -51,11 +52,12 @@ struct __declspec(align(16)) Quat {
         return identity;
     }
     __forceinline Quat operator*(const Quat& q) const {
+        Quat p; p = q;
         Quat r;
-        r.x = w * q.x + x * q.w + y * q.z - z * q.y;
-        r.y = w * q.y + y * q.w + z * q.x - x * q.z;
-        r.z = w * q.z + z * q.w + x * q.y - y * q.x;
-        r.w = w * q.w - x * q.x - y * q.y - z * q.z;
+        r.x = w * p.x + x * p.w + y * p.z - z * p.y;
+        r.y = w * p.y + y * p.w + z * p.x - x * p.z;
+        r.z = w * p.z + z * p.w + x * p.y - y * p.x;
+        r.w = w * p.w - x * p.x - y * p.y - z * p.z;
         return r;
     }
     __forceinline void Normalize() {
@@ -68,6 +70,19 @@ struct __declspec(align(16)) Quat {
             float inv = one / length;
             x *= inv; y *= inv; z *= inv; w *= inv;
         }
+    }
+    static __forceinline Quat Normalized(const Quat& in) {
+        Quat a = in;
+        float length = sqrtf(a.x*a.x + a.y*a.y + a.z*a.z + a.w*a.w);
+        float zero = g_zero;
+        float one = g_one;
+        if (AbsF(length - zero) <= g_eps) {
+            a.w = one; a.x = zero; a.z = zero; a.y = zero;
+        } else {
+            float inv = one / length;
+            a.x *= inv; a.y *= inv; a.z *= inv; a.w *= inv;
+        }
+        return a;
     }
 };
 
@@ -102,6 +117,7 @@ inline void Prefetch(const void *p) {
 // FUNCTION: 004c1a00
 void FUN_004c1a00(float t, Pose* dst, const Pose* src) {
     Vec4 weight(t);
+    { float pq = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(t))))))))))))))))))))))))))))))))); } // dead: symbol-count knob
     Quat identity = Quat::Identity();
     const char* rbase = src->base;
     const Quat* r = PrefetchChannel((const Quat*)(rbase + src->rot));

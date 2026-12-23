@@ -1,0 +1,1 @@
+008e4880	98.6	600	4	default	unchanged: RTM same; 60 addref x tail forms ((long*)s-1, other.Rc(), AddRef member, named r, J_/plain/assign res, ternary handle) and 12 HandleOf/SetRes helper forms: none moves res from esi to ebx or fixes the addref lea; Multiply roles not retried (300+ earlier)

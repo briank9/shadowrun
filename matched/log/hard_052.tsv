@@ -1,0 +1,1 @@
+004c4340	99.5	700	4	default	unchanged: dead Pad(a0.x/q[i].x) blocks 1-32 deep at MultiplyFourA start/end/loop top (best = base, others 98.7-99.4); MulB helper with operand/this copies or const& on any subset of the 4 first-group calls (best 99.5 insn worse); named first product (const double) per component in MulA, 255 combos (all 98.7-99.3)
