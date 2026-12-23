@@ -1,5 +1,7 @@
-// STATUS: 61.3% Handle spill changes stack slots and transform copy loop indexing.
+// STATUS: 64.4% - the zero test of the resolved object and the element address in the transform copy loop differ.
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Builds one physics aggregate from a list of shapes and adds it to the output list.
+// NOTE: the first handle lookup is the body of Resolve written out, so that the object is read again from its slot.
 struct AllocDesc { void* heap; };
 extern AllocDesc g_allocDesc;                          // 0x11e86e0
 extern void* g_heap;                                   // 0x11e86d8
@@ -15,8 +17,8 @@ template<class T> struct Array {
         if (n > 0) {
             T* next = new (g_allocDesc) T[n];
             if (data) {
-                int keep = capacity;
-                if (n < capacity) keep = n;
+                int keep = n;
+                if (capacity < n) keep = capacity;
                 while (keep) {
                     --keep;
                     next[keep] = data[keep];
@@ -50,6 +52,7 @@ struct __declspec(align(16)) Transform {
     Vector4 a;
     Vector4 b;
     Vector3 c;
+    __forceinline Transform& operator=(const Transform& o) { a = o.a; b = o.b; c = o.c; return *this; }
 };
 struct Obj;
 struct ObjVtable {
@@ -145,14 +148,22 @@ void Physics_BuildAggregateShapes(Cache* ids, Cache* shapes, List* out, int key)
             g_table->Query(key, -1, index, input->id, &value);
             empty = false;
             unsigned* handle = shape->CurrentRef();
-            Obj* obj = Resolve(&g_handles[*handle & 0xffff], *handle);
-            if (obj) {
+            volatile HandleEntry* q = &g_handles[*handle & 0xffff];
+            Obj* o = q->obj;
+            unsigned t = q->tag;
+            unsigned tag = *handle;
+            volatile HandleEntry e;
+            e.obj = o;
+            e.tag = t;
+            unsigned __int64 a = e.tag;
+            unsigned __int64 b = tag;
+            if (a == b && e.obj) {
                 int n = agg->transforms.capacity;
                 agg->transforms.Resize(n + 1);
                 agg->transforms.data[n] = shape->transform;
                 agg->masks.Resize(n + 1);
                 agg->masks.data[n] = shape->flags & 0x18;
-                AddChild(n, atoms, obj, &shape->data, &value);
+                AddChild(n, atoms, e.obj, &shape->data, &value);
             }
         }
         ++index;

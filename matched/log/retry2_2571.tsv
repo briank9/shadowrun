@@ -1,0 +1,1 @@
+0086f3d0	84.5	1500	532	/O2 /Gy /EHsc /arch:SSE2	unchanged: guard spellings including the one from 00871160 and Dot orders from 008ca440 give nothing; left: guard registers and SSE2 scheduling. Seconds and compiles estimated

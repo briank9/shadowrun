@@ -1,4 +1,5 @@
-// STATUS: 60.7% range-test folding, registers and padding in both profile list loops (+4 bytes)
+// STATUS: 92.3% - after the second list the zero register is edi instead of ebp, which costs 4 extra bytes.
+// DOES: [Data] Resets out-of-range fields of a player profile to their defaults.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -37,7 +38,17 @@ template<class T> struct Array {
     }
 };
 
-struct Param { int a, b; };
+struct Param {
+    int a, b;
+    int A() const { return a; }
+    int B() const { return b; }
+    bool IsA() const { return a >= 0 && a < 186; }
+    bool IsB() const { return b >= 0 && b < 93; }
+    bool IsValid() const { return b >= 0 && b < 93 && a >= 0 && a < 186; }
+    bool Bad() const { return b < 0 || b >= 93 || a < 0 || a >= 186; }
+};
+inline bool InRange(int v, int n) { return v >= 0 && v < n; }
+inline bool InRef(const int& v, const int& n) { return v >= 0 && v < n; }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 struct WS {
@@ -117,9 +128,10 @@ void PlayerProfile::ClampFieldsDefaults()
     unsigned char invalidFirst = false;
     int firstCount = first.capacity;
     for (int i = 0; i < firstCount; ++i) {
-        Param p = first.data[i];
-        if (p.b < 0 || p.b >= 93 || p.a < 0 || p.a >= 186)
-            invalidFirst = true;
+        if (first.data[i].b < 0) invalidFirst = true;
+        else if (first.data[i].b >= 93) invalidFirst = true;
+        else if (first.data[i].a < 0) invalidFirst = true;
+        else if (first.data[i].a >= 186) invalidFirst = true;
     }
     if (invalidFirst) {
         first.Clear();
@@ -130,9 +142,10 @@ void PlayerProfile::ClampFieldsDefaults()
     unsigned char invalidSecond = false;
     int secondCount = second.capacity;
     for (int i = 0; i < secondCount; ++i) {
-        Param p = second.data[i];
-        if (p.b < 0 || p.b >= 93 || p.a < 0 || p.a >= 186)
-            invalidSecond = true;
+        if (second.data[i].b < 0) invalidSecond = true;
+        else if (second.data[i].b >= 93) invalidSecond = true;
+        else if (second.data[i].a < 0) invalidSecond = true;
+        else if (second.data[i].a >= 186) invalidSecond = true;
     }
     if (invalidSecond) {
         second.Clear();

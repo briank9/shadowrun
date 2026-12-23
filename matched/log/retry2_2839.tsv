@@ -1,0 +1,1 @@
+005ff970	77.3	1500	1026	/O2 /Gy /EHsc /arch:SSE2	improved from 69.6%: shapes read through an inline getter, bit as unsigned short after mask |= 1 << i; plain 1 << i in the tests gives 8 differing instructions but 1790 bytes and 44.5% (matched/scratch/retry2_2839_struct.cpp); left: manager load before the prologue, a movzx of bit. Seconds and compiles estimated

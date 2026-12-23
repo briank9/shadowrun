@@ -1,5 +1,6 @@
-// STATUS: 59.5% - unneeded volatile removed; Indexed handle addressing shifts the transform block, later branches and registers differ.
+// STATUS: 93.7% - one xmm register pair, one je against jle, and the last key comparison (key131) loads the empty key first.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Objects] Picks one of a biped's weighted variants at random and applies its key pairs and node offsets to the model.
 #include <new>
 
 struct AllocDesc { void* heap; };
@@ -22,7 +23,7 @@ extern HandleEntry g_HandleTable[];
 template<class T> struct Handle {
     unsigned key;
     __forceinline T* Get() const {
-        HandleEntry* p = &g_HandleTable[key & 0xffff];
+        volatile HandleEntry* p = &g_HandleTable[key & 0xffff];
         void* o = p->obj;
         unsigned t = p->tag;
         volatile HandleEntry e;
@@ -184,9 +185,9 @@ void Biped::SelectVariant(int) {
     if (m && m->type->IsAncestorOf(g_modelType)) {
         const Choices<WeightedVariant>& choices = def->variants;
         int choice = choices.Pick();
-        if (choice != -1) {
-            const Handle<Variant>* handle = &choices[choice].variant;
-            Variant* v = handle->Get();
+        if (choice >= 0) {
+            const WeightedVariant& picked = choices[choice];
+            Variant* v = picked.variant.Get();
             if (v) {
                 variantId = v->id;
                 if (v->key != g_empty) m->Cache_SetPairReleaseOld(v->key);
