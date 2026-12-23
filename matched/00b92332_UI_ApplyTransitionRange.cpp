@@ -1,4 +1,4 @@
-// STATUS: 94.3% only block layout differs: original puts the epilogue before the fallback PlayTimeline(0,0,-1) block, ours after it
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
 typedef long HRESULT;
 extern const wchar_t g_fmtNum[];                       // 0xf1614c
@@ -74,13 +74,18 @@ HRESULT XuiTransElem::ApplyTransitionRange(TransInfo* t, int* handled) {
     Xui_GetValueByName(hObj, startName, &start);
     Xui_GetValueByName(hObj, endName, &end);
   }
-  if (start < 0 || end < 0)
+  // the applied flag is jump-threaded away; it places the fallback call after the epilogue
+  bool applied = false;
+  if (start >= 0 && end >= 0) {
+    *handled = 1;
+    HRESULT hr = Xui_PropagateToChildrenChecked(hObj, start, start, end, 1, 0);
+    if (hr < 0)
+      return hr;
+    t->done = 1;
+    applied = true;
+  }
+  if (!applied)
     return Xui_PropagateToChildrenChecked(hObj, 0, 0, -1, 1, 0);
-  *handled = 1;
-  HRESULT hr = Xui_PropagateToChildrenChecked(hObj, start, start, end, 1, 0);
-  if (hr < 0)
-    return hr;
-  t->done = 1;
 done:
   return 0;
 }
