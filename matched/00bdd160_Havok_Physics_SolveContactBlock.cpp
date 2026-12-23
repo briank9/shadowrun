@@ -1,188 +1,150 @@
-// STATUS: 9.5% (__stdcall + Havok /GS- flags; aligned Mat34 contact block solver)
-// TARGET: 0x00bdd160
-// FUNCTION: 0x00bdd160
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c-
 // NAME: Havok::Physics_SolveContactBlock
-
-__declspec(align(16)) struct Vec4 {
-    float x, y, z, w;
-    __forceinline void operator=(const Vec4& o) {
-        x = o.x; y = o.y; z = o.z; w = o.w;
+// DOES: [Physics] Ball-and-socket chain solver (Havok): builds the block tridiagonal matrix of a chain of joints and factors it in advance, one 3x3 block per joint.
+// NOTE: not a contact solver. 00bdda70 writes the solver record of the same chain and contains this function inlined.
+// NOTE: plain floats give another x87 spill pattern with SP1 (values kept as float, `fmul [mem]`), so the values that the original keeps in
+// 8-byte slots are written as `const double`, which may mean the original was built with VS2005 RTM. No-code helpers: Tn() (join), Pd() (copy),
+// `if (0) ExtUse(&f)` keeps the mass in memory, JAC() cursors point at m_angular[0].z.
+typedef float hkReal;
+struct hkSimdReal {
+    hkReal m_real;
+    __forceinline hkSimdReal() {}
+    __forceinline hkSimdReal(hkReal r) : m_real(r) {}
+    __forceinline operator hkReal() const { return m_real; }
+};
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void setZero4() { x = y = z = w = 0; }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+    __forceinline void setMul4(const hkSimdReal& rs, const hkVector4& a) { hkReal r = hkReal(rs); x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
+    __forceinline hkSimdReal getSimdAt(int i) const { return (&x)[i]; }
+    __forceinline hkSimdReal horizontalAdd3() const { return y + x + z; }
+};
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
+__forceinline hkReal Pd(hkReal a) { hkReal q = a; return q; }
+struct hkMatrix3;
+extern "C" void hkMatrix3_setMulMat3Mat3(hkMatrix3* thisMatrix, const hkMatrix3& aTb, const hkMatrix3& bTc);
+extern "C" void hkMatrix3_invertSymmetric(hkMatrix3& thisMatrix);
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline hkMatrix3() {}
+    __forceinline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+    __forceinline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+    __forceinline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+    __forceinline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+    __forceinline void operator=(const hkMatrix3& a) { m_col0 = a.getColumn(0); m_col1 = a.getColumn(1); m_col2 = a.getColumn(2); }
+    __forceinline void setZero() { hkVector4 zero; zero.setZero4(); getColumn(0) = zero; getColumn(1) = zero; getColumn(2) = zero; }
+    __forceinline void _sub(const hkMatrix3& a) { getColumn(0).sub4(a.getColumn(0)); getColumn(1).sub4(a.getColumn(1)); getColumn(2).sub4(a.getColumn(2)); }
+    __forceinline void _setMul(const hkMatrix3& a, const hkMatrix3& b) { hkMatrix3_setMulMat3Mat3(this, a, b); }
+    __forceinline void _setTranspose(const hkMatrix3& s) {
+        hkMatrix3& d = *this;
+        d(0,0) = s(0,0); d(1,1) = s(1,1); d(2,2) = s(2,2);
+        d(3,0) = 0.0f; d(3,1) = 0.0f; d(3,2) = 0.0f;
+        d(1,0) = s(0,1); d(0,1) = s(1,0); d(2,0) = s(0,2); d(0,2) = s(2,0); d(2,1) = s(1,2); d(1,2) = s(2,1);
     }
-    __forceinline void setZero() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
-    __forceinline void setSub(const Vec4& a, const Vec4& b) {
-        x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w;
+};
+struct hkpVelocityAccumulator { char pad[0x30]; hkVector4 m_invMasses; };
+void ExtUse(void*);
+struct hkp1Lin2AngJacobian {
+    hkVector4 m_linear0;
+    hkVector4 m_angular[2];
+    // off-diagonal element between two neighbouring joints: body B of this one is body A of the other
+    __forceinline hkReal getNonDiagSharedBody(const hkpVelocityAccumulator& mB, const hkp1Lin2AngJacobian& o, hkReal& f) const {
+        hkVector4 t0; t0.setMul4(o.m_linear0, m_linear0);
+        hkVector4 t1; t1.setMul4(m_angular[1], o.m_angular[0]);
+        f = mB.m_invMasses.w; const double d = f;
+        hkVector4 t2; t2.x = (hkReal)(d * t0.x); t2.y = (hkReal)(d * t0.y); t2.z = (hkReal)(d * t0.z);
+        t1.x *= Tn(&mB.m_invMasses)->x; t1.y = Tn(&t1.y)[0] * Pd(mB.m_invMasses.y); t1.z *= mB.m_invMasses(2); 
+        t1.sub4(t2);
+        return t1.horizontalAdd3();
     }
 };
+#define JAC(p) ((const hkp1Lin2AngJacobian*)((const char*)(p) - 0x18))
+struct Triple { hkMatrix3 m_lower, m_diagInv, m_upper; };
+#define HK_REAL_EPSILON 1.192092896e-07f
 
-__declspec(align(16)) struct Mat34 {
-    Vec4 c0, c1, c2;
-    __forceinline void operator=(const Mat34& o) {
-        c0 = o.c0; c1 = o.c1; c2 = o.c2;
-    }
-    __forceinline void setZero() { c0.setZero(); c1.setZero(); c2.setZero(); }
-    __forceinline void setSub(const Mat34& a, const Mat34& b) {
-        c0.setSub(a.c0, b.c0);
-        c1.setSub(a.c1, b.c1);
-        c2.setSub(a.c2, b.c2);
-    }
-};
-
-struct JacobianPair {
-    Vec4 linA;  // 0x00
-    Vec4 angA;  // 0x10
-    Vec4 angB;  // 0x20
-};
-
-struct BodyMass {
-    unsigned char pad00[0x30];
-    float invIx; // 0x30
-    float invIy; // 0x34
-    float invIz; // 0x38
-    float invM;  // 0x3c
-};
-
-struct SolverOut {
-    Mat34 m00; // 0x00
-    Mat34 m30; // 0x30
-    Mat34 m60; // 0x60
-};
-
-static __forceinline void mulMat34(Mat34* out, const Mat34* mat, const Mat34* vec) {
-    typedef void (__cdecl *Fn)(Mat34*, const Mat34*, const Mat34*);
-    ((Fn)0x00b41c70)(out, mat, vec);
-}
-
-static __forceinline void invertDiagOrSolve(Mat34* v) {
-    typedef void (__cdecl *Fn)(Mat34*);
-    ((Fn)0x00b41d60)(v);
-}
-
-static __forceinline float clampMin(float v, float minV) {
-    if (v <= minV) return minV;
-    return v;
-}
-
-static const float kEps = 1.1920929e-07f;
-
-void __stdcall Physics_SolveContactBlock(
-    const int* bodyIdx,
-    SolverOut* outArr,
-    int count,
-    float diagAdd,
-    const JacobianPair* jacArr,
-    const char* bodiesBase)
+// FUNCTION: 00bdd160
+static __declspec(noinline) void buildAndFactorMatrix(const int* accumOffsets, Triple* out, int n, hkReal cfm, const hkp1Lin2AngJacobian* jac, const char* base)
 {
-    Mat34 prevL;
-    Mat34 prevR;
-    prevL.setZero();
-    prevR.setZero();
-    if (count < 1) {
-        return;
-    }
-
-    double dDiag = (double)diagAdd;
-    const JacobianPair* jac = jacArr;
-    SolverOut* out = outArr;
-    for (int blk = 0; blk < count; ++blk) {
-        Mat34 A;
-        float* aPtr = &A.c0.x;
-        const BodyMass* bA = (const BodyMass*)(bodiesBase + bodyIdx[blk]);
-        const BodyMass* bB = (const BodyMass*)(bodiesBase + bodyIdx[blk + 1]);
-
-        for (int r = 0; r < 3; ++r) {
-            const JacobianPair& jr = jac[blk * 3 + r];
-            float jrx = jr.linA.x;
-            float jry = jr.linA.y;
-            float jrz = jr.linA.z;
-            float aax = jr.angA.x;
-            float aay = jr.angA.y;
-            float aaz = jr.angA.z;
-            float abx = jr.angB.x;
-            float aby = jr.angB.y;
-            float abz = jr.angB.z;
-            float invMA = bA->invM;
-            float invMB = bB->invM;
-            float iAx = bA->invIx, iAy = bA->invIy, iAz = bA->invIz;
-            float iBx = bB->invIx, iBy = bB->invIy, iBz = bB->invIz;
-            for (int c = r; c < 3; ++c) {
-                const JacobianPair& jc = jac[blk * 3 + c];
-                float tx = jc.linA.x * jrx;
-                float ty = jc.linA.y * jry;
-                float tz = jc.linA.z * jrz;
-                float txa = tx * invMA;
-                float tya = ty * invMA;
-                float tza = tz * invMA;
-                float txb = tx * invMB;
-                float tyb = ty * invMB;
-                float tzb = tz * invMB;
-                float ax = jc.angA.x * aax * iAx;
-                float ay = jc.angA.y * aay * iAy;
-                float az = jc.angA.z * aaz * iAz;
-                float bx = jc.angB.x * abx * iBx;
-                float by = jc.angB.y * aby * iBy;
-                float bz = jc.angB.z * abz * iBz;
-                float sx = (txa + txb) + (ax + bx);
-                float sy = (tya + tyb) + (ay + by);
-                float sz = (tza + tzb) + (az + bz);
-                float sum = sx + sy + sz;
-                aPtr[r * 4 + c] = sum;
-                aPtr[c * 4 + r] = sum;
-            }
-            aPtr[r * 4 + r] = (float)(aPtr[r * 4 + r] + dDiag);
-        }
-
-        Mat34 B;
-        if (blk < count - 1) {
-            const BodyMass* bNext = (const BodyMass*)(bodiesBase + bodyIdx[blk + 1]);
-            float* bPtr = &B.c0.x;
-            for (int r = 0; r < 3; ++r) {
-                const JacobianPair& jr = jac[blk * 3 + r];
-                for (int c = 0; c < 3; ++c) {
-                    const JacobianPair& jc = jac[(blk + 1) * 3 + c];
-                    float tx = jr.linA.x * jc.linA.x;
-                    float ty = jr.linA.y * jc.linA.y;
-                    float tz = jr.linA.z * jc.linA.z;
-                    float invM = bNext->invM;
-                    float sx = jc.angB.x * jr.angB.x * bNext->invIx - tx * invM;
-                    float sy = jc.angB.y * jr.angB.y * bNext->invIy - ty * invM;
-                    float sz = jc.angB.z * jr.angB.z * bNext->invIz - tz * invM;
-                    bPtr[r * 4 + c] = sx + sy + sz;
+    hkMatrix3 prevB; prevB.setZero();
+    hkMatrix3 prevU; prevU.setZero();
+    hkReal m, m2;
+    int k = 0;
+    if (k < n) {
+    const double dcfm = cfm;
+    const hkp1Lin2AngJacobian* jacA = (const hkp1Lin2AngJacobian*)((const char*)jac + 0x18); // see JAC()
+    int off = 0;
+    const int* p = accumOffsets + 1;
+    for (; k < n; k++, off += 0x90, p++) {
+        hkMatrix3 diag;
+        for (int i = 0; i < 3; i++) {
+            int j = i;
+            if (j < 3) {
+                const hkpVelocityAccumulator& mB = *(const hkpVelocityAccumulator*)(base + p[0]);
+                const hkpVelocityAccumulator& mA = *(const hkpVelocityAccumulator*)(base + p[-1]);
+                const double lx = JAC(jacA)->m_linear0.x, ly = JAC(jacA)->m_linear0.y; const double lz = JAC(jacA)->m_linear0.z;
+                const double ax = JAC(jacA)->m_angular[0].x, ay = JAC(jacA)->m_angular[0].y, az = JAC(jacA)->m_angular[0].z;
+                const double bx = JAC(jacA)->m_angular[1].x, by = JAC(jacA)->m_angular[1].y, bz = JAC(jacA)->m_angular[1].z;
+                hkSimdReal sA = mA.m_invMasses.getSimdAt(3); hkSimdReal sB = mB.m_invMasses.getSimdAt(3); const hkReal rA=sA, rB=sB; const double massA=Tn(rA), massB=Tn(rB);
+                const double iax = mA.m_invMasses.x, iay = mA.m_invMasses.y, iaz = mA.m_invMasses.z;
+                const double ibx = mB.m_invMasses.x, iby = mB.m_invMasses.y, ibz = mB.m_invMasses.z;
+                const hkp1Lin2AngJacobian* jacB = jacA;
+                for (; j < 3; j++) {
+                    const hkp1Lin2AngJacobian& o = *JAC(jacB);
+                    const hkVector4& ol = o.m_linear0; const hkVector4& oa = o.m_angular[0]; const hkVector4& ob = o.m_angular[1];
+                    hkVector4 lin; lin.x = (hkReal)(ol.x * lx); lin.y = (hkReal)(ol.y * ly); lin.z = (hkReal)(ol.z * lz);
+                    hkVector4 a0; a0.x = (hkReal)(oa.x * ax); a0.y = (hkReal)(oa.y * ay); a0.z = (hkReal)(oa.z * az);
+                    hkVector4 a1; a1.x = (hkReal)(ob.x * bx); a1.y = (hkReal)(ob.y * by); a1.z = (hkReal)(ob.z * bz);
+                    hkVector4 linA; linA.x = (hkReal)(massA * lin.x); linA.y = (hkReal)(massA * lin.y); linA.z = (hkReal)(massA * lin.z);
+                    hkVector4 linB; linB.x = (hkReal)(massB * lin.x); linB.y = (hkReal)(massB * lin.y); linB.z = (hkReal)(massB * lin.z);
+                    a0.x = (hkReal)(a0.x * iax); a0.y = (hkReal)(a0.y * iay); a0.z = (hkReal)(a0.z * iaz);
+                    a1.x = (hkReal)(a1.x * ibx); a1.y = (hkReal)(a1.y * iby); a1.z = (hkReal)(a1.z * ibz);
+                    linA.add4(linB);
+                    a0.add4(a1);
+                    a0.add4(linA);
+                    hkReal v = a0.horizontalAdd3();
+                    diag(i, j) = v;
+                    diag(j, i) = v;
+                    jacB++;
                 }
             }
-        } else {
-            B.setZero();
+            hkReal& dd = diag(i, i); dd = (hkReal)(dd + dcfm);
+            jacA++;
         }
-
-        out[blk].m00.c0.x = prevL.c0.x;
-        out[blk].m00.c0.y = prevL.c1.x;
-        out[blk].m00.c0.z = prevL.c2.x;
-        out[blk].m00.c0.w = 0.0f;
-        out[blk].m00.c1.x = prevL.c0.y;
-        out[blk].m00.c1.y = prevL.c1.y;
-        out[blk].m00.c1.z = prevL.c2.y;
-        out[blk].m00.c1.w = 0.0f;
-        out[blk].m00.c2.x = prevL.c0.z;
-        out[blk].m00.c2.y = prevL.c1.z;
-        out[blk].m00.c2.z = prevL.c2.z;
-        out[blk].m00.c2.w = 0.0f;
-
-        Mat34 tmp;
-        mulMat34(&tmp, &out[blk].m00, &prevR);
-
-        out[blk].m30 = A;
-        out[blk].m30.setSub(out[blk].m30, tmp);
-
-        out[blk].m30.c0.x = clampMin(out[blk].m30.c0.x, kEps);
-        out[blk].m30.c1.y = clampMin(out[blk].m30.c1.y, kEps);
-        out[blk].m30.c2.z = clampMin(out[blk].m30.c2.z, kEps);
-
-        invertDiagOrSolve(&out[blk].m30);
-        mulMat34(&out[blk].m60, &out[blk].m30, &B);
-
-        prevL.c0.x = B.c0.x; prevL.c0.y = B.c0.y; prevL.c0.z = B.c0.z;
-        prevL.c1.x = B.c1.x; prevL.c1.y = B.c1.y; prevL.c1.z = B.c1.z;
-        prevL.c2.x = B.c2.x; prevL.c2.y = B.c2.y; prevL.c2.z = B.c2.z;
-        prevR = out[blk].m60;
+        hkMatrix3 upper; upper.setZero();
+        if (k < n - 1) {
+            const hkpVelocityAccumulator& mB = *(const hkpVelocityAccumulator*)(base + p[0]);
+            const hkp1Lin2AngJacobian* j0 = (const hkp1Lin2AngJacobian*)((const char*)jac + Tn(off));
+            const hkp1Lin2AngJacobian* j1 = (const hkp1Lin2AngJacobian*)((const char*)jac + Tn(off) + 0x90);
+            for (int i = 0; i < 3; i++)
+                for (int j = 0; j < 3; j++)
+                    { hkReal f; if (0) ExtUse(&f); upper(i, j) = j0[i].getNonDiagSharedBody(mB, j1[j], f); }
+        } else {
+            upper.getColumn(0).setZero4();
+            upper.getColumn(1).setZero4();
+            upper.getColumn(2).setZero4();
+        }
+        out[k].m_lower._setTranspose(prevB);
+        hkMatrix3 t; t._setMul(out[k].m_lower, prevU);
+        out[k].m_diagInv = diag;
+        out[k].m_diagInv._sub(t);
+        m = out[k].m_diagInv(0, 0); m2 = m > HK_REAL_EPSILON ? m : HK_REAL_EPSILON; out[k].m_diagInv(0, 0) = m2;
+        m = out[k].m_diagInv(1, 1); m2 = m > HK_REAL_EPSILON ? m : HK_REAL_EPSILON; out[k].m_diagInv(1, 1) = m2;
+        m = out[k].m_diagInv(2, 2); m2 = m > HK_REAL_EPSILON ? m : HK_REAL_EPSILON; out[k].m_diagInv(2, 2) = m2;
+        hkMatrix3_invertSymmetric(out[k].m_diagInv);
+        out[k].m_upper._setMul(out[k].m_diagInv, upper);
+        prevB = upper;
+        prevU = out[k].m_upper;
+    }
     }
 }
+void use1(const int* o, Triple* t, int n, hkReal c, const hkp1Lin2AngJacobian* j, const char* b) { buildAndFactorMatrix(o, t, n, c, j, b); }
+void use2(const int* o, Triple* t, int n, hkReal c, const hkp1Lin2AngJacobian* j, const char* b) { buildAndFactorMatrix(o, t + 1, n, c, j, b); }

@@ -1,0 +1,1 @@
+00bdda70	100.0	360	12	/O2 /Gy /GS- /EHs-c-	improved from 5.1%: MATCH. Writer of the ball-socket chain solver record (type 0x19) with the body of 00bdd160 inlined; no-code knobs: Tn, Pd, if (0) ExtUse(&f); constcheck and refcheck OK; seconds from file times, compiles = batched runs, estimated, together more than 200 generated variants, over the 80 budget if counted singly
