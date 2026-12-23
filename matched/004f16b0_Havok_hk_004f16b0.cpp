@@ -1,90 +1,94 @@
-// FUNCTION: 0x004f16b0
-// STATUS: PARTIAL
-// FLAGS: /O2 /EHsc
+// STATUS: MATCH
+// gaia World::vf01-style loader: base Entity::vf01, two node resources (+0x9c, +0x98), then the entity list added to the +0x9c root
+struct Table;
+extern Table* g_worldTable;      // 0x012790c0
+struct ClassData;
+extern ClassData* g_nodeClass;   // 0x01279210
+struct EntityClass;
+extern EntityClass* g_entityTable;     // 0x01279618
 
-struct Archive {
-    virtual void pad0();
-    virtual void pad1();
-    virtual void pad2();
-    virtual void pad3();
-    virtual void pad4();
-    virtual void pad5();
-    virtual void read(void* dst, int size);
-};
-
-struct LoadCtx {
-    char pad[0x0c];
-    int version;
+struct Id {
+  unsigned v;
+  Id(const Id& src, Table* t);   // 0x0048dec0
 };
 
 struct Stream {
-    char pad[0x38];
-    Stream(void* data, int a, int b);
-    ~Stream();
+  virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
+  virtual void s04(); virtual void s05();
+  virtual void Read(void* dst, int size);   // +0x18
 };
 
-struct SerialObj {
-    char pad[4];
-    unsigned int val;
+struct Ctx { char pad_0[0xc]; int count; };
+
+struct Key { unsigned lo, hi; };
+
+struct Resource {
+  virtual ~Resource();                       // 0x00489820
+  int d[13];
+  Resource(const Key& k, int mode, int arg); // 0x00489c90
 };
 
-struct PolyTarget {
-    virtual void dummy0();
-    void addItem(void* item);
+struct WorldRes {
+  char pad_0[0x68];
+  Key key0;         // +0x68
+  Key key1;         // +0x70
 };
 
-extern void* g_classTableA;
-extern void* g_classTableB;
-extern void* g_classTableC;
-
-struct IndexFinder {
-    void* FindIndexBinary(void* a, void* b, LoadCtx* ctx);
-};
-struct IdTableLookup {
-    PolyTarget* GetIdTable();
-};
-extern SerialObj* __cdecl SerialCreate(Stream* s, LoadCtx* ctx, int ver, void* cls);
-extern void* __cdecl ReadPolyObj(Archive* ar, LoadCtx* ctx, int a, int b, void* cls);
-
-struct HandleObj {
-    char pad[0x68];
-    char res68[8];
-    char res70[8];
+struct ResHandle {
+  unsigned h;
+  WorldRes* Resolve();  // 0x004f14e0
 };
 
-class AdeptEntity {
-public:
-    char pad0[0x1c];
-    char m_handle[4];
-    char pad1[0x78];
-    unsigned int m_v98;
-    unsigned int m_v9c;
+struct Node { int f0; unsigned id; };
+Node* __cdecl Serial_CreateObjectFromClass(Resource* r, Ctx* ctx, int n, ClassData* cd);  // 0x0046dfc0
 
-    void Load(Archive* ar, void* b);
-    HandleObj* getHandle();
-    void func(Archive* ar, void* b, LoadCtx* ctx);
+#define V4(n) virtual void v##n##a(); virtual void v##n##b(); virtual void v##n##c(); virtual void v##n##d();
+struct Entity;
+struct Root {
+  V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7)
+  virtual void v80(); virtual void v84(); virtual void v88();
+  virtual void Add(Entity* e);   // +0x8c
 };
 
-void AdeptEntity::func(Archive* ar, void* b, LoadCtx* ctx) {
-    char tmp[0x38];
-    void* entry = ((IndexFinder*)tmp)->FindIndexBinary(b, g_classTableA, ctx);
-    Load(ar, entry);
-    if (ctx->version < 1) {
-        HandleObj* h = getHandle();
-        Stream s1(h->res68, 1, 1);
-        SerialObj* o1 = SerialCreate(&s1, ctx, 4, g_classTableB);
-        m_v9c = o1 ? o1->val : 0;
+struct NodeHandle {
+  unsigned h;
+  void Set(Node* n) { if (n) h = n->id; else h = 0; }
+  Root* Get();          // 0x004eb140
+};
 
-        Stream s2(h->res70, 1, 1);
-        SerialObj* o2 = SerialCreate(&s2, ctx, 4, g_classTableB);
-        m_v98 = o2 ? o2->val : 0;
+Entity* __cdecl Archive_ReadPolymorphicObject(Stream* s, Ctx* ctx, int a, int b, EntityClass* cd);  // 0x0052a950
 
-        int count;
-        ar->read(&count, 4);
-        PolyTarget* tgt = ((IdTableLookup*)&count)->GetIdTable();
-        for (int i = 0; i < count; ++i) {
-            void* item = ReadPolyObj(ar, ctx, 0, 0, g_classTableC);
-            (*(void (__thiscall **)(PolyTarget*, void*))(*(char**)tgt + 0x8c))(tgt, item);
-        }
+struct EntityBase {
+  int pad_0[7];
+  ResHandle res;        // +0x1c
+  int pad_20[30];
+  void vf01(Stream* s, const Id& id, Ctx* c);   // 0x0052a710
+};
+
+struct World : EntityBase {
+  NodeHandle h98;       // +0x98
+  NodeHandle h9c;       // +0x9c
+  void vf01(Stream* s, const Id& id, Ctx* c);
+};
+
+// FUNCTION: 004f16b0
+void World::vf01(Stream* s, const Id& id, Ctx* c)
+{
+  EntityBase::vf01(s, Id(id, g_worldTable), c);
+  if (c->count <= 0) {
+    {
+      WorldRes* w = res.Resolve();
+      Resource r0(w->key0, 1, 1);
+      h9c.Set(Serial_CreateObjectFromClass(&r0, c, 4, g_nodeClass));
+      Resource r1(w->key1, 1, 1);
+      h98.Set(Serial_CreateObjectFromClass(&r1, c, 4, g_nodeClass));
     }
+    int n;
+    s->Read(&n, 4);
+    Root* root = h9c.Get();
+    for (int i = 0; i < n; i++) {
+      Entity* e = Archive_ReadPolymorphicObject(s, c, 0, 0, g_entityTable);
+      root->Add(e);
+    }
+  }
 }

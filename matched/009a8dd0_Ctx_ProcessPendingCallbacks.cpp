@@ -1,4 +1,4 @@
-// STATUS: 41.8% (insn 96.8%) only the tail Length()==0 block differs: original loads m_pLast before m_pFirst (ebx), dead add eax,4, reloads m_pContList; 6 bytes short
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009a8dd0
@@ -92,6 +92,8 @@ struct CAkContinuationList {
     void Release();
 };
 
+__forceinline void SafeRelease(CAkContinuationList*& p) { if (p) p->Release(); p = 0; }
+
 void __cdecl Event_AllocQueueAndSignal(
     unsigned long uEventId,
     unsigned long uGameObjId,
@@ -147,10 +149,7 @@ bool CAkCtx::ProcessPendingCallbacks(unsigned long in_ulKey, GameObj* in_pGameOb
             }
         }
         if (m_pContList->m_listItems.Length() == 0) {
-            if (m_pContList != 0) {
-                m_pContList->Release();
-            }
-            m_pContList = 0;
+            SafeRelease(m_pContList);
         }
     }
     return true;

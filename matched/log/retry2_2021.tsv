@@ -1,0 +1,3 @@
+008f0f80	100.0	1450	26	default	improved from 22.4%: MATCH. Vec3 fields; named ref Vec3& v = vel bound before the loop for every velocity access (random sinks of about 6000 variants without it stuck near 50%); y component before x
+009bef50	100.0	350	10	1310 /O2 /Gy	improved from 44.8%: MATCH. SafeRelease(Path*& p) by-reference inline fixes the Length()==0 tail (dead add eax,4 + reload); history.RemoveLast() then while (size && !marks[size-1]); key read through accessor Key()
+00b1f490	100.0	105	4	/O2 /Gy	improved from 4.4%: MATCH. hkp3AxisSweep::setBitsBasedOnXInterval; clear loop copies an align(16) zero hkVector4 with memberwise operator=; bit helpers with named word index; queryMin declared before queryMax

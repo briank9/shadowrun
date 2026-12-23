@@ -1,4 +1,5 @@
-// STATUS: 66.6% original keeps the incremented node in esi across the vcall (no reload of it.cur); a do-while with p=Inc() gets that (54.2%) but then the Resolve block loses the lea eax,[esi+0x10] register choice
+// STATUS: MATCH
+// InitRange is defined here (noinline) so cl knows the Range local does not escape and keeps the iterator in esi
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -74,49 +75,48 @@ struct Node {
 };
 
 struct Iter {
-  void* owner;
-  Node* cur;
-  Node* end;
+  Node* p;
+  static Node* Min(Node* q) { while (!q->left->isnil) q = q->left; return q; }
   void Inc() {
-    Node* q = cur;
-    if (!q->isnil) {
-      if (!q->right->isnil) {
-        q = q->right;
-        while (!q->left->isnil) q = q->left;
-      } else {
-        Node* n;
-        while (!(n = q->parent)->isnil && q == n->right) q = n;
-        q = n;
-      }
-      cur = q;
+    if (p->isnil)
+      ;
+    else if (!p->right->isnil)
+      p = Min(p->right);
+    else {
+      Node* n;
+      while (!(n = p->parent)->isnil && p == n->right) p = n;
+      p = n;
     }
   }
 };
-
-struct Cont { Iter GetRange(); };
+struct Range { void* m; Iter first; Iter last; };
+struct Map1 { int pad; Node** head; __declspec(noinline) void InitRange(Range* r) { r->first.p = 0; r->last.p = 0; r->m = this; r->first.p = *head; r->last.p = (Node*)head; } };    // 0x7b5230
+struct Map2 { int pad; Node** head; __declspec(noinline) void InitRange(Range* r) { r->first.p = 0; r->last.p = 0; r->m = this; r->first.p = *head; r->last.p = (Node*)head; } };    // 0x7b5250
 
 struct Owner {
   char pad_0[0x8b0];
-  Cont b;                                        // +0x8b0
-  char pad_8b1[0x8ec - 0x8b1];
-  Cont a;                                        // +0x8ec
+  Map1 b;                                        // +0x8b0
+  char pad_8b8[0x8ec - 0x8b8];
+  Map2 a;                                        // +0x8ec
   void CallBoth();
 };
 
 // FUNCTION: 007b6800
 void Owner::CallBoth() {
-  Iter it = a.GetRange();
-  while (it.cur != it.end) {
-    Node* n = it.cur;
-    Obj* o = n->key.Get();
-    it.Inc();
+  Range r;
+  a.InitRange(&r);
+  while (r.first.p != r.last.p) {
+    Node* n = r.first.p;
+    Obj* o = ResolveR(n->key.h);
+    r.first.Inc();
     o->v19();
   }
-  Iter it2 = b.GetRange();
-  while (it2.cur != it2.end) {
-    Node* n = it2.cur;
-    Obj* o = n->key.Get();
-    it2.Inc();
+  Range r2;
+  b.InitRange(&r2);
+  while (r2.first.p != r2.last.p) {
+    Node* n = r2.first.p;
+    Obj* o = ResolveR(n->key.h);
+    r2.first.Inc();
     o->v19();
   }
 }

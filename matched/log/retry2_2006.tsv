@@ -1,0 +1,3 @@
+004f16b0	100.0	120	2	default	improved from 17.4%: rewritten from Entity::vf01 (0052a710) types: Id(id,table) temp, Resource x2, NodeHandle::Set; named local for the Add() argument
+005a4d40	100.0	120	2	default	improved from 50.3%: noinline in-file body for WS append (no escape of &r), WS::Init copy, cnt=0 before the copy
+007b6800	100.0	120	6	default	improved from 66.6%: 007d6110 iterator form + noinline in-file InitRange (Range does not escape); sister 007d5a60 (56.6%) should take the same fix
