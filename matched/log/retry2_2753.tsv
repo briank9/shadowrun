@@ -1,0 +1,1 @@
+00b18550	99.6%	618	294	-	improved from 5.9%: force-inlines the body of 00b17dd0; left: one x87 load pair (w of case 2 addMul4); no-code knobs noted in the file

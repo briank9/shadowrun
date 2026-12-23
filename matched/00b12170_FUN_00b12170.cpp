@@ -1,4 +1,4 @@
-// STATUS: 16.9% all code matches up to two shifts: orig keeps constant 1 in edx across the inner loop (mov edx,1; sub edi,edx; add [newCount],edx; sub [i],edx) so the tmp copy uses only eax; and t/temp slots 0x18/0x1c swapped
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;
@@ -8,6 +8,8 @@ struct __declspec(align(16)) hkVector4 {
     void setCross(const hkVector4& a, const hkVector4& b) {
         x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x;
     }
+    hkReal& operator()(int i) { return (&x)[i]; }
+    const hkReal& operator()(int i) const { return (&x)[i]; }
     hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
 };
 struct hkTransform { hkVector4 c0, c1, c2, t; };
@@ -60,12 +62,13 @@ void FUN_00b12170(const Motion* motion, const DistInfo* info, ToiResult* result)
             hkReal margin = dt * motion->f44;
             hkReal nextT = tEnd;
             hkVector4* q = p;
-            for (int i = count; --i >= 0; p++) {
+            for (; --count >= 0; p++) {
                 hkVector4 d;
+                hkReal planeX = s.plane.x;
                 d.x = p->x - s.point.x;
                 d.y = p->y - s.point.y;
                 d.z = p->z - s.point.z;
-                hkReal dist = d.x * s.plane.x + s.plane.y * d.y + s.plane.z * d.z + s.plane.w;
+                hkReal dist = d.x * planeX + s.plane.y * d.y + s.plane.z * d.z + s.plane.w;
                 if (dist > margin + info->target) continue;
                 hkVector4 r;
                 r.x = p->x - s.p100.x;
@@ -90,7 +93,7 @@ void FUN_00b12170(const Motion* motion, const DistInfo* info, ToiResult* result)
                     hkVector4 tmp = *p;
                     *p = *q;
                     *q = tmp;
-                    q->w = dist;
+                    (*q)(3) = dist;
                     q++;
                     newCount++;
                     hkReal x = dist - info->f4;
@@ -106,13 +109,13 @@ void FUN_00b12170(const Motion* motion, const DistInfo* info, ToiResult* result)
                         if (b > step) step = b;
                     }
                     if (step > dt) continue;
-                    step = hkSqrt(z) + step;
-                    step = hkMax2(step, info->minStep);
-                    nextT = hkMin2(nextT, t + step);
+                    hkReal step2 = hkSqrt(z) + step;
+                    step2 = hkMax2(step2, info->minStep);
+                    nextT = hkMin2(nextT, t + step2);
                 }
             }
             if (tEnd < t) return;
-            if (nextT == t && tEnd <= t) return;
+            if (t == nextT && tEnd <= t) return;
             tPrev = t;
             t = nextT;
         } while (newCount);

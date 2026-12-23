@@ -1,0 +1,1 @@
+00b16ee0	28.1%	555	264	-	improved from 8.9%: hkGskAgentUtil_calcContactManifold with real types, all calls and branches present; left: register choice from the find call on, stack slots, 15 bytes short
