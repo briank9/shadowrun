@@ -7963,7 +7963,7 @@ matched/004c01c0_FUN_004c01c0.cpp	83ad54cd612a	004c01c0	FUN_004c01c0	100.0	90
 matched/004c0220_Mat4_LoadFourVec4.cpp	3ddce32a65a3	004c0220	Mat4_LoadFourVec4	100.0	306
 matched/004c0360_Quat_LerpNormalize.cpp	26dab0b9179e	004c0360	Quat_LerpNormalize	100.0	1970
 matched/004c0b20_FUN_004c0b20.cpp	f4842a8361ea	004c0b20	FUN_004c0b20	100.0	3799
-matched/004c1a00_FUN_004c1a00.cpp	ed9010df6411	004c1a00	FUN_004c1a00	97.6	9085
+matched/004c1a00_FUN_004c1a00.cpp	d44d7b45a6d3	004c1a00	FUN_004c1a00	98.0	9085
 matched/004c3d80_Mesh_CopyVertexBlocks.cpp	dbe73cac44a5	004c3d80	Mesh_CopyVertexBlocks	100.0	1468
 matched/004c4340_Mat4_MultiplyTransforms.cpp	05093bf744ea	004c4340	Mat4_MultiplyTransforms	99.5	6271
 matched/004c5bc0_FUN_004c5bc0.cpp	59869bc23fa8	004c5bc0	FUN_004c5bc0	100.0	42
@@ -21325,7 +21325,7 @@ matched/006226b0_FUN_006226b0.cpp	15a5a5510157	006226b0	FUN_006226b0	100.0	3763
 matched/00623570_Scene_UpdateItemsClamp.cpp	d08eb2b341c2	00623570	Scene_UpdateItemsClamp	100.0	488
 matched/00623760_std_bad_alloc_ctor_dtor.cpp	9234a27c38c1	00623760	std::bad_alloc::ctor_dtor	100.0	1903
 matched/00623ed0_Event_PushRecord.cpp	375a48ba5746	00623ed0	Event_PushRecord	100.0	306
-matched/00624010_hkClosestCdPointCollector_ctor_dtor.cpp	2b567fe01ab5	00624010	hkClosestCdPointCollector::ctor_dtor	43.9	5062
+matched/00624010_hkClosestCdPointCollector_ctor_dtor.cpp	05902b821657	00624010	hkClosestCdPointCollector::ctor_dtor	99.6	5062
 matched/006253e0_hk_006253e0.cpp	6c8025c4587c	006253e0	Havok::hk_006253e0	100.0	2728
 matched/00625e90_TlsArena_Alloc.cpp	44b96de65a5a	00625e90	TlsArena_Alloc	100.0	151
 matched/00625f30_Tls_FreeBlockAndNotify.cpp	918ed0a7322b	00625f30	Tls_FreeBlockAndNotify	100.0	155
@@ -21335,7 +21335,7 @@ matched/00626070_RagDoll_dtor.cpp	705e152b017c	00626070	Havok::RagDoll::ctor_dto
 matched/006262e0_RagDoll_vf02.cpp	fd0be50271e9	006262e0	Havok::RagDoll::vf02	100.0	1062
 matched/00626710_hk_00626710.cpp	770f7d046278	00626710	Havok::hk_00626710	100.0	1056
 matched/00626b30_Havok_RagDoll_vf00.cpp	1c2e7a58ae37	00626b30	Havok::RagDoll::vf00	100.0	33
-matched/00626b60_Havok_hk_00626b60.cpp	ecf3447d3513	00626b60	Havok::hk_00626b60	17.5	5829
+matched/00626b60_Havok_hk_00626b60.cpp	a8bdc2adc16a	00626b60	Havok::hk_00626b60	40.0	5829
 matched/00628230_Havok_FUN_00628230.cpp	03d20dcdd3a9	00628230	Havok_FUN_00628230	100.0	14
 matched/00628240_Havok_FUN_00628240.cpp	4f95a9571dbc	00628240	Havok_FUN_00628240	100.0	14
 matched/00628250_Havok_FUN_00628250.cpp	ea88a2c2365f	00628250	Havok_FUN_00628250	100.0	14
@@ -43176,7 +43176,7 @@ matched/008e7040_std_bad_alloc_ctor_dtor.cpp	6a95029d2bfb	008e7040	std::bad_allo
 matched/008e7140_Vec_PushBackDwordA.cpp	8374034d1c5f	008e7140	Vec_PushBackDwordA	100.0	81
 matched/008e71a0_List_MergeSortTwelve.cpp	bd25ae543288	008e71a0	List_MergeSortTwelve	100.0	604
 matched/008e7400_Ai_SelectBestCandidate.cpp	d623a4906499	008e7400	Ai_SelectBestCandidate	100.0	899
-matched/008e7790_sr_VTV_vf6F.cpp	6ac37b994bd7	008e7790	sr::VTV::vf6F	98.9	2369
+matched/008e7790_sr_VTV_vf6F.cpp	fa8904b51c94	008e7790	sr::VTV::vf6F	99.3	2369
 matched/008e80e0_Cleanup_DeleteGlobalObj_195a0dc.cpp	b6fd02b9ded6	008e80e0	Cleanup_DeleteGlobalObj_195a0dc	100.0	29
 matched/008e8100_FUN_008e8100.cpp	c40f7a600606	008e8100	FUN_008e8100	100.0	25
 matched/008e8120_FUN_008e8120.cpp	ce4ae7b95837	008e8120	FUN_008e8120	100.0	50
@@ -43452,8 +43452,8 @@ matched/008f5450_hk_008f5450.cpp	35f099d2c53a	008f5450	Havok::hk_008f5450	100.0	
 matched/008f55a0_Havok_hk_008f55a0.cpp	8febf4ca0261	008f55a0	Havok::hk_008f55a0	32.6	4964
 matched/008f6910_Obj_ResolveOrCreateLinked.cpp	68617fa613ea	008f6910	Obj_ResolveOrCreateLinked	98.7	316
 matched/008f6a50_FPStateSaver_StepPosition.cpp	ccac5e25acee	008f6a50	FPStateSaver::StepPosition	100.0	1799
-matched/008f7160_hkCdPointCollector_ctor.cpp	6960b2ba2114	008f7160	hkCdPointCollector::ctor_dtor	13.8	7959
-matched/008f7160_hkCdPointCollector_ctor.cpp	6960b2ba2114	008f7160	hkCdPointCollector::ctor_dtor	13.8	7959
+matched/008f7160_hkCdPointCollector_ctor.cpp	28065a7788a5	008f7160	hkCdPointCollector::ctor_dtor	15.0	7959
+matched/008f7160_hkCdPointCollector_ctor.cpp	28065a7788a5	008f7160	hkCdPointCollector::ctor_dtor	15.0	7959
 matched/008f9080_Camera_UpdateFromTarget.cpp	fff70733ec83	008f9080	Camera_UpdateFromTarget	100.0	424
 matched/008f9230_Anim_SetBlendAndStart.cpp	44789bc27852	008f9230	Anim_SetBlendAndStart	100.0	263
 matched/008f9340_Anim_SetBlendAndRefresh.cpp	2a34adfdbfbd	008f9340	Anim_SetBlendAndRefresh	100.0	263
@@ -44825,9 +44825,9 @@ matched/00929250_sr_HUDBuy_vf16.cpp	8ae77813c5f6	00929250	sr::HUDBuy::vf16	100.0
 matched/00929260_FUN_00929260.cpp	95ff9d4515a4	00929260	FUN_00929260	100.0	40
 matched/00929290_sr_HUDBuy_ctor_dtor.cpp	8ea3bddee965	00929290	sr::HUDBuy::ctor_dtor	100.0	3859
 matched/0092a1b0_Anim_UpdateRigPositions.cpp	0bfbfd561b10	0092a1b0	Anim_UpdateRigPositions	100.0	2154
-matched/0092aa20_Class_UpdateMotionStep.cpp	a2ad0dea2fe8	0092aa20	Class_UpdateMotionStep	75.8	9468
+matched/0092aa20_Class_UpdateMotionStep.cpp	b8cc0e03caea	0092aa20	Class_UpdateMotionStep	100.0	9468
 matched/0092cf20_FUN_0092cf20.cpp	a1e680909af2	0092cf20	FUN_0092cf20	100.0	8472
-matched/0092f040_FUN_0092f040.cpp	ce70f7e3aaf9	0092f040	FUN_0092f040	95.7	9115
+matched/0092f040_FUN_0092f040.cpp	96ea90a2527c	0092f040	FUN_0092f040	99.3	9115
 matched/009313f0_Vec_PushBack0x30.cpp	172b60478e8a	009313f0	Vec_PushBack0x30	100.0	142
 matched/00931480_Vec_PushBackStride56.cpp	53ca8333f2c9	00931480	Vec_PushBackStride56	100.0	149
 matched/00931520_Vec_PushBack4.cpp	775195246d70	00931520	Vec_PushBack4	100.0	110

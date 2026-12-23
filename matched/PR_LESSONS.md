@@ -4,6 +4,20 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2578: 2 near-misses improved, 5 logged (hard queue)
+
+- **008e7790, inlined message builder store order:** a ref-form pin on one store, `{ int& q = m->a; q = a; }`, fixed the order of `m->type; m->id; m->a; m->b`. knobs.py found it in its first round after many hand-written variants failed, so run knobs once on every near-miss.
+- **008e7790, a zero kept in a callee-saved register** (`xor ebp,ebp`, later reused): cl must fold the 0 late. `(unsigned)r & -(int)(r==0)` folds late enough. `J_(0)`, `Tn(0)`, `(int)!r` and `(int)(r==0)` all fold early, like a plain 0.
+- **00875820, frame slot order depends on whether the inlinee has EH:** locals of a `__forceinline` helper with no EH get the original's slots. A by-value class argument with a user copy ctor inside that helper then loses the `mov [esp+N],esp` save (4 bytes). Anything that gives the helper EH brings back both the save and the wrong slots. Adding or removing references to locals left the code byte-identical, so the frame order here does not follow reference counts.
+- **007bd890:** a struct-style normalize (3 muls, then 3 negates) needs a Vec3 local. Three float scalars put each negate right after its multiply and do not share spill slots. `float& rx = dir.x` aliases do share slots, but keep `vptr+0x124` in edi.
+- **004c1a00, quaternion multiply with swapped cvtps2pd roles:** copy the operand first in `operator*` (`Quat p; p = q;`). A dead `Pad(...)` block 33 deep then helped further. Depths 31, 33, 63 and 65 gave the same result, so only the depth mod 32 matters, and its position in the function does not.
+- **Normalize forms:** `x *= inv`, `x = inv*x`, `x = x*inv` and a const `inv` all compile identically.
+- **006a7550:** naming the first product as a `const double` fixes the mulsd order but swaps two bases between xmm0 and xmm1. In this form, order and register choice seem coupled.
+- **004c4340:** Pad depth, a named first product and operand copies only made it worse. It does not respond to the mod-32 knob as 004c1a00 does.
+- **RTM:** `// COMPILER: RTM` scored the same as SP1 on all four sr functions.
+
+Both changed files were re-checked with `check.py`. No inline asm.
+
 ## PR 2576: retry2 2124,2129,2208,2220,2325,2337,2346,2353,2411 and follow-ups: 7 matches, 10 improved
 
 - `cmov` or `xorps` in the original while the FLAGS line lacks `/arch:SSE2`: add it first (006738d0, 004bb200).
