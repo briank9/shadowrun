@@ -1,0 +1,3 @@
+0098e540	100.0	5	1	/O2 /Gy	unchanged: already MATCH
+00a607b0	100.0	160	8	/O2 /Gy /GS-	improved from 11.1%: castRay with hkBool sret, aligned hkMoppCode buffer, non-volatile timer stamp, second fold-away use of buffer fixes slot order
+00501420	100.0	5	1	/O2 /Gy	unchanged: already MATCH

@@ -1,0 +1,1 @@
+00810fc0	100.0	103	106	default	improved from 51.2%: MaxValue + Equal + LengthSquared defined in file as __declspec(noinline) (all three needed) gives the cvtss2sd [mem] reloads; a->cfg reread at the end instead of a hoisted Cfg*; 106 compiles = 100 sink variants + 2 bases (2 sink runs) + 4 check.py

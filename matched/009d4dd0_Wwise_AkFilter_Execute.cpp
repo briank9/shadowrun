@@ -1,55 +1,79 @@
-// FUNCTION: 009d4dd0
-// FLAGS: /O2 /Gy /arch:SSE2 /fp:fast
+// STATUS: MATCH
+// Mono sister of 009d4ec0. Needs the filter loop in an inline helper plus the Tn joins on the frame count / buffer loads (register choice).
+// COMPILER: 1310
+// FLAGS: /O2 /Gy /arch:SSE /Op
 
+template<class T> inline T Tn(T x) { return x ? x : x; }
 struct AkAudioBuffer {
     float* pData;
-    unsigned short uMaxFrames;
+    unsigned short pad4;
     unsigned short uValidFrames;
+    unsigned short uMaxFrames;
 };
 
-struct FilterState {
-    float x1, x2, y1, y2;
-    int pad[4];
-    float b0, b1, a1, a2;
-    int pad2[5];
-    unsigned char bypass;
+struct BiquadState {
+    float x1;
+    float x2;
+    float y1;
+    float y2;
+    unsigned char pad10[0x10];
+    float b0;
+    float b1;
+    float a1;
+    float a2;
+    unsigned char pad30[0x14];
+    unsigned char bBypass;
 };
 
 struct AkFilter {
     int pad0;
-    FilterState* m_pState;
-    void Execute(AkAudioBuffer* pBuf);
+    BiquadState* pState;
+
+    unsigned int Execute(AkAudioBuffer* io_pBuffer);
 };
 
-void AkFilter::Execute(AkAudioBuffer* pBuf) {
-    unsigned int n = pBuf->uValidFrames;
-    float* p = pBuf->pData;
-    FilterState* s = m_pState;
-    if (!s->bypass) {
-        float a1 = s->a1;
-        float x1 = s->x1;
-        float x2 = s->x2;
-        float y1 = s->y1;
-        float y2 = s->y2;
-        float b0 = s->b0;
-        float b1 = s->b1;
-        for (unsigned int i = 0; i < n; ++i) {
-            float x0 = *p;
-            float y0 = (x0 + x2) * b0 + b1 * x1 + s->a2 * y2 + a1 * y1;
+static __forceinline void ProcessMono(unsigned int uFrames, float* pBuf, BiquadState* pSt) {
+    float x1 = pSt->x1;
+    float x2 = pSt->x2;
+    float y1 = pSt->y1;
+    float y2 = pSt->y2;
+    float b0 = pSt->b0;
+    float b1 = pSt->b1;
+    float a1 = pSt->a1;
+
+    if (uFrames > 0) {
+        unsigned int n = uFrames;
+        do {
+            float s1 = (*pBuf + x2) * b0 + b1 * x1;
             x2 = x1;
-            x1 = *p;
-            *p++ = y0;
+            x1 = *pBuf;
+            float out = (pSt->a2 * y2 + s1) + a1 * y1;
+            *pBuf = out;
+            pBuf++;
             y2 = y1;
-            y1 = y0;
-        }
-        s->x1 = x1;
-        s->x2 = x2;
-        s->y1 = y1;
-        s->y2 = y2;
-    } else if (n >= 2) {
-        m_pState->x1 = p[n - 1];
-        m_pState->x2 = p[n - 2];
-        m_pState->y1 = p[n - 1];
-        m_pState->y2 = p[n - 2];
+            y1 = out;
+        } while (--n);
     }
+    pSt->x1 = x1;
+    pSt->x2 = x2;
+    pSt->y1 = y1;
+    pSt->y2 = y2;
+}
+
+// FUNCTION: 009d4dd0 ?Execute@AkFilter@@QAEIPAUAkAudioBuffer@@@Z
+unsigned int AkFilter::Execute(AkAudioBuffer* io_pBuffer) {
+    unsigned int uNumFrames = Tn((unsigned int)io_pBuffer->uValidFrames);
+    float* pBuf = Tn(io_pBuffer->pData);
+    BiquadState* pSt = pState;
+    if (!pState->bBypass) {
+        ProcessMono(uNumFrames, pBuf, pState);
+        return uNumFrames;
+    }
+    if (uNumFrames >= 2) {
+        pState->x1 = pBuf[uNumFrames - 1];
+        pState->x2 = pBuf[uNumFrames - 2];
+        pState->y1 = pBuf[uNumFrames - 1];
+        pState->y2 = pBuf[uNumFrames - 2];
+    }
+    return uNumFrames;
 }

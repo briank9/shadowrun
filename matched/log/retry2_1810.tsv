@@ -1,0 +1,3 @@
+009d4dd0	100.0	499	16	/O2 /Gy /arch:SSE /Op (1310)	improved from 6.5%: MATCH; mono sister of 009d4ec0, filter loop in a __forceinline helper + Tn joins on frame count and pData
+009d8150	100.0	249	4	/O2 /Gy (1310)	improved from 52.2%: MATCH; chained assignment dst = tgt->items = AkMalloc(..)
+00a889b0	93.0	749	18	/O2 /Gy /GS-	improved from 86.0%: stock hkpTransformAgent form + volatile motion store/key read; only the cmp of m_createPredictiveAgents is 5 instructions too late
