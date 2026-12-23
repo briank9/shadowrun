@@ -3490,3 +3490,15 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 - x and y terms swapped only in some elements -> name the product that comes first in each element, `const double f1 = (double)a * b;`.
 - Operand roles of a LOCAL matrix wrong whatever the accessors -> change the order in which it was written earlier (`SetIdentity`). Roles of a matrix read through a pointer or reference depend on the total symbol count modulo 32: print them for counts 0 to 31 before any genetic search. A by-value `Get()` and each named value or reference cost one symbol.
 - OPEN, matched/scratch/hard_retry4/notes.md: 00968600, `a[i][2] * b[2].z` in column 2 of product 2; search the `SetIdentity` write orders together with a reference to `world`. 0096ba50 (94.9%): same method, not started.
+
+## LESSONS: SOLVED TWINS BY ASSERT TEXT (Dec 23; 008d93b0 51.6, 0045a2e0 49.9, 008aa690 35.6 -> all 100%)
+- SEARCH THE ASSERT AND LOG STRINGS FOR A SOLVED TWIN BEFORE ANYTHING ELSE: 008d93b0 has the same assert text as the MATCH 008e8610; porting its typed classes gave 98.1% in one step.
+- Null test kept after a dereference, ours drops it -> build the ref from a derived pointer, `Ref<Atom>(group)`, with a constructor taking `T* o` (008d93b0).
+- A volatile handle copy lands on an 8-aligned address in the original only -> `__declspec(align(8))`, tested per lookup site (one site 100%, all sites 17%).
+- `lea ebx,[eax+5]` used to make a constant where ours has `mov ebx,imm` -> SP1, not RTM. A `// COMPILER: RTM` line can be wrong: test it again after every rewrite (008aa690).
+- `or ebp,-1` hoisted before a loop and used for the compare and the EH state -> `if (!Accept(p)) continue;` instead of `if (Accept(p)) {...}` (0045a2e0).
+- `add eax,-1; cmp eax,<zero reg>; jl` at the start of a countdown, ours `sub; js` -> `(int)list->Size() - 1` through a getter. `cmp [keep],ebp; jge; mov ebp,[keep]` -> ternary min.
+- `mov ecx,[p]; mov edx,[ofs]; lea eax,[ecx+edx]`, ours `add eax,[ofs]` -> repeat `list->data[i].x` in each argument, no named entry reference.
+- A switch case falls straight into the shared code, the others placed after it -> `if (!actor && cat != 5) continue;` first, then a plain select (008aa690).
+- `size()` computed again from scratch -> the two tests use different names for the same vector, `cv->size()` and `cands.size()`.
+- `mov eax,[obj+N]; xor ecx,ecx; test eax,eax; setne cl`, ours `cmp [obj+N],eax` -> by-value getter. `comiss; jae`, ours widened to `comisd` -> `t <= 0.0f`, not `0.0f >= t`.

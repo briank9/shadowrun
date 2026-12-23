@@ -1,5 +1,6 @@
-// STATUS: 35.6%
-// COMPILER: RTM
+// STATUS: MATCH
+// NAME: sr::Dialogue::TriggerLine
+// DOES: [AI] Reacts to a game event with spoken lines: collects the dialogue entries that fit the event, speaker, target, relationship, network role and per-category cooldowns, picks one at random by weight, and queues it (plus every entry of level 8, which always plays) for the speaker, then stamps the cooldown.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -52,7 +53,7 @@ struct WS {
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-struct Team { int id; int Compare(const Team* o) const; };   // 0x4ea140
+struct Team { int id; int Id() const { return id; } int Compare(const Team* o) const; };   // 0x4ea140
 struct Obj { char pad_0[0x80]; Team team; };
 struct Actor {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
@@ -70,6 +71,7 @@ struct Actor {
 };
 
 struct Item {
+  int Key() const { return key; }
   char pad_0[0xc];
   int key;         // 0x0c
   int count;       // 0x10
@@ -114,11 +116,6 @@ unsigned Rand_NextWord();                          // 0x487f60
 extern const double g_delayTable[9][9];            // 0xf5aa60
 
 struct Handle { int Valid(); };                    // 0x71eb40
-struct Game {
-  virtual void v00();
-  // slot 0x25c / 0x260 / 0x274
-};
-struct GameVt;
 extern struct Session* DAT_0127905c;
 struct Session {
   virtual void s000(); virtual void s001(); virtual void s002(); virtual void s003(); virtual void s004(); virtual void s005(); virtual void s006(); virtual void s007(); virtual void s008(); virtual void s009();
@@ -164,7 +161,7 @@ struct Scene {
   PtrVec cands;             // 0x94
   int pad_a4;
   double stamps[54];        // 0xa8
-  double (*stamps2())[9] { return (double (*)[9])stamps; }
+  double (*Stamps())[9] { return (double (*)[9])stamps; }
   double T(int i) const { return times[i].t; }
   bool CanProcess(Item* r, Actor* o);                      // 0x8a53c0
   void EnsureEntryCapacity(const Info& e, int need);       // 0x8a96c0
@@ -176,8 +173,8 @@ struct Scene {
 // FUNCTION: 008aa690
 void Scene::ProcessPendingLocked(int key, Obj* objA, Obj* objB, Actor* a1, Actor* a2, int p6, int p7, int level,
                                  int p9, int p10, void* p11, const WS& p12, Actor* p13, int p14) {
-  Registry* reg = DAT_01959e38;
   double now = GameNow();
+  Registry* reg = DAT_01959e38;
   ScopedLock lock(&cs);
   if (!reg)
     return;
@@ -201,7 +198,7 @@ void Scene::ProcessPendingLocked(int key, Obj* objA, Obj* objB, Actor* a1, Actor
   for (int c = 0; c < 6; c++) {
     for (int j = 0; j < 9; j += 3) {
       for (int k = 0; k < 3; k++) {
-        double d = now - stamps2()[c][j + k];
+        double d = now - Stamps()[c][j + k];
         if (0.0 > d) d = 0.0;
         times[c][j + k] = d;
       }
@@ -217,10 +214,10 @@ void Scene::ProcessPendingLocked(int key, Obj* objA, Obj* objB, Actor* a1, Actor
     }
     flags[c][8] = false;
   }
+  actor = a1;
   bool lv[5];
   memset(lv, 0, sizeof lv);
   lv[0] = true;
-  actor = a1;
   cat1 = 0; cat2 = 0; cat = 0;
   if (objA || a1) {
     bool b = true;
@@ -229,7 +226,7 @@ void Scene::ProcessPendingLocked(int key, Obj* objA, Obj* objB, Actor* a1, Actor
       if (a1->team.id == 0) cat1 = b ? 3 : 1;
       else cat1 = b ? 4 : 2;
     } else {
-      cat1 = (objA->team.id != 0) + 3;
+      cat1 = objA->team.Id() ? 4 : 3;
     }
   }
   if (objB || a2) {
@@ -266,13 +263,12 @@ void Scene::ProcessPendingLocked(int key, Obj* objA, Obj* objB, Actor* a1, Actor
       level = 0;
     }
   }
-done:
   lv[level] = true;
   cv = &cands;
   cv->resize(0);
   for (PtrVec::iterator it = list->v.begin(); it != list->v.end(); ++it) {
     Item* e = *it;
-    if (e->key != key) continue;
+    if (e->Key() != key) continue;
     if (e->weight == 0.0f) continue;
     int ow;
     actor = 0;
@@ -281,19 +277,12 @@ done:
     case 1: actor = a2; cat = cat2; break;
     case 4: actor = 0; cat = 5; break;
     }
+    if (!actor && cat != 5) continue;
     if (actor) {
-      if (e->mode25) {
-        if (actor->StateA() && actor != p13) continue;
-      } else {
-        if (actor->StateB()) continue;
-        if (actor == p13) continue;
-      }
-      if (cat == 5) ow = owner;
-      else ow = actor->owner;
-    } else {
-      if (cat != 5) continue;
-      ow = owner;
+      if (e->mode25) { if (actor->StateA() && actor != p13) continue; }
+      else if (actor->StateB() || actor == p13) continue;
     }
+    if (cat != 5) ow = actor->owner; else ow = owner;
     if (ow == -1) continue;
     {
       MapSlot* s = &slots[ow];
@@ -331,32 +320,32 @@ done:
     return;
   Item* pick = 0;
   PtrVec::iterator it;
-  if (cv->size() == 1) {
-    it = cands.begin();
-    pick = *it;
+  if (cands.size() == 1) {
+    pick = *cands.begin();
   } else {
     float sum = 0.0f;
     int n = 0;
-    for (it = cands.begin(); it != cands.end(); ++it) {
-      if ((*it)->count != 8) {
-        sum += (*it)->weight;
+    for (PtrVec::iterator i = cands.begin(); i != cands.end(); ++i) {
+      if ((*i)->count != 8) {
+        sum += (*i)->weight;
         n++;
       }
     }
     if (n) {
       float u = (float)(int)(Rand_NextWord() & 0xffffff) * DAT_0126e4b8;
       float t = u * sum;
-      for (it = cands.begin(); it != cands.end(); ++it) {
-        if ((*it)->count != 8) {
-          t -= (*it)->weight;
-          if (0.0f >= t)
+      PtrVec::iterator i = cands.begin();
+      for (; i != cands.end(); ++i) {
+        if ((*i)->count != 8) {
+          t -= (*i)->weight;
+          if (t <= 0.0f)
             break;
         }
       }
-      pick = *it;
+      pick = *i;
     }
   }
-  for (; it != cands.end(); ++it) {
+  for (it = cands.begin(); it != cands.end(); ++it) {
     Item* e = *it;
     if (pick != e && e->count != 8) continue;
     int ow;
@@ -365,12 +354,8 @@ done:
     case 1: actor = a2; cat = cat2; break;
     case 4: actor = 0; cat = 5; break;
     }
-    if (actor) {
-      ow = actor->owner;
-    } else {
-      if (cat != 5) continue;
-      ow = owner;
-    }
+    if (!actor && cat != 5) continue;
+    ow = actor ? actor->owner : owner;
     int v;
     if (objA) v = reg->GetO(objA);
     else v = reg->GetA(a1);

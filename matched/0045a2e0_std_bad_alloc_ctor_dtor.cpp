@@ -1,4 +1,6 @@
-// STATUS: 49.9% - unneeded hand-written count update removed
+// STATUS: MATCH
+// NAME: ServerList::Rebuild
+// DOES: [Network] Rebuilds the list shown by the dedicated server browser from the servers found: all of them, or only the player's saved servers (two saved lists, for the favorites and recent buttons) with offline ones kept by name, each filtered by the search text; also counts the servers of kind 1.
 // FLAGS: /O2 /Gy /EHsc /MD
 #include <new>
 struct AllocDesc { void* heap; };
@@ -88,7 +90,7 @@ template<class T> struct ArrayO {
         if (n > 0) {
             T* nd = new (g_allocDesc) T[n];
             if (data) {
-                int c = capacity; if (keep < capacity) c = keep;
+                int c = keep < capacity ? keep : capacity;
                 while (c) { --c; nd[c] = data[c]; }
                 delete[] data;
             }
@@ -108,7 +110,7 @@ template<class T> struct ArrayP {
         if (n > 0) {
             T* nd = new (g_allocDescP) T[n];
             if (data) {
-                int c = capacity; if (keep < capacity) c = keep;
+                int c = keep < capacity ? keep : capacity;
                 while (c) { --c; nd[c] = data[c]; }
                 delete[] data;
             }
@@ -124,15 +126,13 @@ template<class T, class A> struct Vec {
     int count;
     int reserved;
     A arr;
-    __forceinline void Reserve(int n, const int& keep) { if (n > reserved) reserved = n; if (n > arr.capacity) arr.ResizeKeep(reserved, keep); }
+    __forceinline void Reserve(int n, const int& keep) { if (n > reserved) reserved = n; int cap = arr.capacity; if (n > cap) arr.ResizeKeep(reserved, keep); }
     __forceinline void SetCount(int n) { Reserve(n, count); count = n; }
-    __forceinline void ReserveR(int n, const int& keep) { if (n > reserved) reserved = n; int cap = arr.capacity; if (n > cap) arr.ResizeKeep(reserved, keep); }
-    __forceinline void SetCountR(int n) { ReserveR(n, count); count = n; }
     __forceinline void PushBack(const T& v) { int i = count; SetCount(i + 1); arr.data[i] = v; }
 };
 
 struct KeyEntry { unsigned lo, hi; WS name; int pad; };
-struct KeyList { KeyEntry* data; int count; };
+struct KeyList { KeyEntry* data; int count; int Size() const { return count; } };
 struct CacheEntry {
     char pad_0[0x108];
     KeyList l108;
@@ -180,19 +180,18 @@ void PeerList::Rebuild(const RecordList& list)
         unsigned k = g_cfg->slot;
         cache = g_cache.GetOrCreate(&k);
     }
-    peers.SetCountR(0);
+    peers.SetCount(0);
     CacheEntry* c = cache;
     if (c != 0 && (mode == 2 || mode == 1)) {
         KeyList* kl = mode == 2 ? &c->l110 : &c->l108;
-        for (int i = kl->count - 1; i >= 0; i--) {
+        for (int i = (int)kl->Size() - 1; i >= 0; i--) {
             Peer p;
             int j = IndexOf(list, *(unsigned __int64*)&kl->data[i]);
             if (j != -1) {
                 p.Set(list.data[j]);
                 p.f13c = table.FindOrDefault(p.key);
             } else {
-                KeyEntry& e = kl->data[i];
-                p.Reset(e.lo, e.hi, e.name);
+                p.Reset(kl->data[i].lo, kl->data[i].hi, kl->data[i].name);
             }
             if (Accept(p)) peers.PushBack(p);
         }
@@ -200,10 +199,9 @@ void PeerList::Rebuild(const RecordList& list)
         for (int i = 0; i < list.count; i++) {
             Peer p(0);
             p.Set(list.data[i]);
-            if (Accept(p)) {
-                p.f13c = table.FindOrDefault(p.key);
-                peers.PushBack(p);
-            }
+            if (!Accept(p)) continue;
+            p.f13c = table.FindOrDefault(p.key);
+            peers.PushBack(p);
         }
     }
     cache = 0;

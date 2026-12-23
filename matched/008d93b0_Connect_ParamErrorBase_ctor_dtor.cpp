@@ -1,36 +1,83 @@
-// STATUS: 51.6% full structure (recursion, 3 inlined Array::Append, Params/PubInfo locals, EH states) right; Ref(o) null test dropped by cl after deref (orig keeps it, 0x18 bytes shift); one low stack slot differs
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
-
-struct AllocDesc { int x; };
-extern AllocDesc g_allocDesc;                         // 0x011e86e0
-extern void* g_heap;                                  // 0x011e86d8
-void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+// STATUS: MATCH
+// NAME: Debris_AddAtomToAggregate
+// DOES: [Objects] Adds an atom (an AtomList recursively, or one IndexedPrimitive) to a list of aggregate debris primitives: finds or creates the aggregate for the primitive's resource key, builds an instance record (transform, colour, scale, texture 7 with a fallback looked up by position) and appends the primitive and the record to it.
+// Twin of 008e8610 (Debris_ProcessAtom), found by the same assert text.
+// The aligned handle copy is only in the child lookup; the lookup in the search loop has the plain one.
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
+struct AllocDesc { int value; };
+extern AllocDesc g_allocDesc;
+extern void* g_heap;
+void* operator new[](unsigned, AllocDesc&);
+void __stdcall Mem_FreeOrRelease(void*, void*);
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
-struct Obj;
-struct Ref {
+struct Tree { bool IsAncestorOf(Tree*); };
+extern Tree *g_atomListType, *g_primitiveType;
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+struct Atom { int vptr; unsigned handle; Tree* type; long refs; void Destroy(); };
+struct HandleEntry { Atom* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+__forceinline Atom* Resolve(HandleEntry* p, const unsigned& h) {
+    volatile HandleEntry* q = p;
+    Atom* obj = q->obj;
+    unsigned tag = q->tag;
+    unsigned value = h;
+    volatile HandleEntry e;
+    e.obj = obj;
+    e.tag = tag;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = value;
+    if (a == b) return e.obj;
+    return 0;
+}
+__forceinline Atom* ResolveAligned(HandleEntry* p, const unsigned& h) {
+    volatile HandleEntry* q = p;
+    Atom* obj = q->obj;
+    unsigned tag = q->tag;
+    unsigned value = h;
+    __declspec(align(8)) volatile HandleEntry e;
+    e.obj = obj;
+    e.tag = tag;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = value;
+    if (a == b) return e.obj;
+    return 0;
+}
+template<class T> struct Ref {
     unsigned h;
     Ref() : h(0) {}
-    Ref(Obj* const& o);
-    ~Ref();                                           // 0x40155f
-    void Handle_AssignNodeRefChecked(const Ref* p);   // 0x49b540
+    Ref(T* o) {
+        h = o ? o->handle : 0;
+        if (o) InterlockedIncrement(&o->refs);
+    }
+    __declspec(noinline) void Release() { // 0x402cf0
+        T* obj = Get();
+        if (obj && !InterlockedDecrement(&obj->refs)) obj->Destroy();
+    }
+    ~Ref() { Release(); }
+    void AssignAtom(Atom*);
     void Set(void* o);                                // 0x47c770
-    Ref& operator=(const Ref& o) { Handle_AssignNodeRefChecked(&o); return *this; }
+    __declspec(noinline) void Assign(const Ref& other) { // 0x49b540
+        AssignAtom(other.Get());
+    }
+    Ref& operator=(const Ref& o) { Assign(o); return *this; }
+    T* Get() const { return static_cast<T*>(Resolve(&g_HandleTable[h & 0xffff], h)); }
+    T* GetChild() const { return static_cast<T*>(ResolveAligned(&g_HandleTable[h & 0xffff], h)); }
 };
 
 template<class T> struct Array {
     T* data;
-    int capacity;
+    int count;
     T& operator[](int i) { return data[i]; }
-    __forceinline void Append(const T& v) { int n = capacity; Resize(n + 1); data[n] = v; }
+    __forceinline void Append(const T& v) { int n = count; Resize(n + 1); data[n] = v; }
     __forceinline void Resize(int n) { ResizeKeep(n, n); }
     __forceinline void ResizeKeep(int n, int keep) {
-        if (n == capacity) return;
+        if (n == count) return;
         if (n > 0) {
             T* nd = new (g_allocDesc) T[n];
             if (data) {
-                int c = keep < capacity ? keep : capacity;
+                int c = keep < count ? keep : count;
                 while (c) { --c; nd[c] = data[c]; }
                 delete[] data;
             }
@@ -39,7 +86,7 @@ template<class T> struct Array {
             delete[] data;
             data = 0;
         }
-        capacity = n;
+        count = n;
     }
 };
 
@@ -62,7 +109,7 @@ struct __declspec(align(16)) Params {
     Vec4 b;         // +0x40
     Vec4 scale;     // +0x50
     int ctx;        // +0x60
-    Ref ref;        // +0x64
+    Ref<Atom> ref;        // +0x64
     int pad[2];
     Params& operator=(const Params& o);               // 0x8d7520
 };
@@ -76,140 +123,106 @@ struct PubInfo {
     ~PubInfo() { delete[] strs; }
 };
 
-struct Id {
-    unsigned lo, hi;
-    bool operator!=(const Id& o) const { return lo != o.lo || hi != o.hi; }
-    bool operator==(const Id& o) const { return lo == o.lo && hi == o.hi; }
-};
-extern Id g_nullId;                                   // 0x1277b08
-
-struct Class { bool IsA(void* c); };                  // 0x488ca0
-extern void* g_atomListClass;                         // 0x1279b90
-extern void* g_indexedPrimClass;                      // 0x1279bac
-
-struct HRef {
-    unsigned h;
-    void* Get();                                      // 0x504b30
-};
-
-struct Obj {
-    int f0;
-    unsigned h;              // +0x4
-    Class* cls;              // +0x8
-    long rc;                 // +0xc
-    char pad_10[0x70 - 0x10];
-    Array<HRef> children;    // +0x70 (handles)
-    char pad_78[0x90 - 0x78];
-    Vec4 v90;                // +0x90
-    Vec4 a0;                 // +0xa0
-    char pad_b0[0xd4 - 0xb0];
-    HRef hd4;                // +0xd4
-    Id id;                   // +0xd8
-    Array<Ref> arr2;         // +0xe0
-    int pad_e8[2];
-    Array<Params> arr3;      // +0xf0
-    void SetX(void* o);                               // 0x565710
-};
-__forceinline Ref::Ref(Obj* const& o) { h = o ? o->h : 0; if (o) InterlockedIncrement(&o->rc); }
-
-struct HandleEntry { Obj* obj; unsigned tag; };
-extern HandleEntry g_HandleTable[];
-__forceinline Obj* Resolve(HandleEntry* p, const unsigned& h) {
-    volatile HandleEntry* q = p;
-    Obj* o = q->obj; unsigned t = q->tag;
-    unsigned hh = h;
-    volatile HandleEntry e;
-    e.obj = o; e.tag = t;
-    unsigned __int64 a = e.tag;
-    unsigned __int64 b = hh;
-    if (a == b) return e.obj;
-    return 0;
-}
-__forceinline Obj* GetH(const unsigned& h) { return Resolve(&g_HandleTable[h & 0xffff], h); }
-
-__forceinline Obj* FindById(Array<Ref>& a, const Id& id)
-{
-    for (int i = 0; i < a.capacity; i++) {
-        Obj* c = GetH(a.data[i].h);
-        if (c->id == id)
-            return c;
+struct Material { unsigned h; void* Lookup(); };
+struct Key {
+    int a, b;
+    bool operator==(const Key& o) const {
+        return *(const unsigned __int64*)this == *(const unsigned __int64*)&o;
     }
-    return 0;
-}
-
-struct Owner {
-    char pad_0[0x70];
-    Array<Ref> arr;          // +0x70
 };
-
+extern Key g_none;
+struct AtomList : Atom {
+    char pad[0x70 - 0x10];
+    Array<Ref<Atom> > atoms;
+};
+struct IndexedPrimitive : Atom {
+    char pad[0x90 - 0x10];
+    Vec4 vec;
+    Vec4 a0;
+    char padB0[0xd4 - 0xb0];
+    Material material;
+    Key key;
+    void SetMaterial(void*);
+};
+struct DebrisPrimitive : IndexedPrimitive {
+    Array<Ref<IndexedPrimitive> > primitives;
+    int padE8[2];
+    Array<Params> transforms;
+};
 struct Res {
     char pad_0[0x58];
     float f58;
     void* Find(int k);                                // 0x55e630
 };
-Res* Resource_LoadAndPublish(Id* id, PubInfo* info);  // 0x49d0f0
-Obj* CreateStaticPrimitive(int k);                    // 0x8d7b10
+Res* Resource_LoadAndPublish(Key* id, PubInfo* info);  // 0x49d0f0
+DebrisPrimitive* CreateStaticPrimitive(int k);                    // 0x8d7b10
 int Debug_Assert(const wchar_t* msg);                 // 0x4811e0
 
-struct Node { char pad[0x154]; HRef sub; };
+struct Node { char pad[0x154]; Material sub; };
 struct NodeMgr { Node* Find(const void* pos); };      // 0x6ff1f0
 extern NodeMgr* g_nodeMgr;                            // 0x1942c1c
 struct DefNode { void* Get(); };                      // 0x539ec0
 DefNode* GetDefaultNode();                            // 0x53cfe0
 
 // FUNCTION: 008d93b0
-void Debris_AddAtom(int ctx, Owner* owner, Obj* atom, const Mat3x4* xf, const Vec4* color)
+void Debris_AddAtom(int ctx, AtomList* output, Atom* atom, const Mat3x4* xf, const Vec4* color)
 {
-    if (atom->cls->IsA(g_atomListClass)) {
-        for (int i = 0; i < atom->children.capacity; i++)
-            Debris_AddAtom(ctx, owner, GetH(atom->children.data[i].h), xf, color);
-    } else if (atom->cls->IsA(g_indexedPrimClass)) {
-        if (atom->id != g_nullId) {
-            Obj* o;
-            int i;
-            for (i = 0; i < owner->arr.capacity; i++) {
-                Obj* c = GetH(owner->arr.data[i].h);
-                if (c->id == atom->id) {
-                    o = c;
-                    goto have;
-                }
-            }
-            o = CreateStaticPrimitive(4);
-            o->id.hi = atom->id.hi;
-            o->id.lo = atom->id.lo;
-            o->SetX(atom->hd4.Get());
-            owner->arr.Append(Ref(o));
-        have:
-            Params p;
-            PubInfo info;
-            Res* res = Resource_LoadAndPublish(&o->id, &info);
-            p.mat.CopyFrom(xf);
-            p.a = *color;
-            p.b = atom->v90;
-            p.ctx = ctx;
-            void* t = res->Find(7);
-            if (!t) {
-                Node* n = g_nodeMgr->Find(&xf->m[9]);
-                if (n)
-                    t = n->sub.Get();
-                else
-                    t = GetDefaultNode()->Get();
-            }
-            p.ref.Set(t);
-            if (res) {
-                float f = res->f58;
-                float sx = (float)((double)f / atom->a0.x);
-                float sy = (float)((double)f / atom->a0.y);
-                float sz = (float)((double)f / atom->a0.z);
-                float sw = (float)((double)f / atom->a0.w);
-                p.scale.x = sx; p.scale.y = sy; p.scale.z = sz; p.scale.w = sw;
-                atom->SetX(res);
-            } else {
-                p.scale = ZeroVec4();
-            }
-            o->arr2.Append(Ref(atom));
-            o->arr3.Append(p);
+    if (atom->type->IsAncestorOf(g_atomListType)) {
+        AtomList* list = static_cast<AtomList*>(atom);
+        for (int i = 0; i < list->atoms.count; ++i) {
+            Atom* child = list->atoms[i].GetChild();
+            Debris_AddAtom(ctx, output, child, xf, color);
         }
+    } else if (atom->type->IsAncestorOf(g_primitiveType)) {
+        IndexedPrimitive* src = static_cast<IndexedPrimitive*>(atom);
+        if (src->key == g_none) return;
+        DebrisPrimitive* group = 0;
+        int count = output->atoms.count;
+        for (int i = 0; i < count; ++i, count = output->atoms.count) {
+            DebrisPrimitive* item = static_cast<DebrisPrimitive*>(output->atoms[i].Get());
+            if (item->key == src->key) {
+                group = item;
+                break;
+            }
+        }
+        if (!group) {
+            group = CreateStaticPrimitive(4);
+            Key& dest = group->key;
+            int a = src->key.a, b = src->key.b;
+            dest.b = b;
+            dest.a = a;
+            group->SetMaterial(src->material.Lookup());
+            output->atoms.Append(Ref<Atom>(group));
+        }
+        Params p;
+        PubInfo info;
+        Res* res = Resource_LoadAndPublish(&group->key, &info);
+        p.mat.CopyFrom(xf);
+        p.a = *color;
+        p.b = src->vec;
+        p.ctx = ctx;
+        void* t = res->Find(7);
+        if (!t) {
+            Node* n = g_nodeMgr->Find(&xf->m[9]);
+            if (n)
+                t = n->sub.Lookup();
+            else
+                t = GetDefaultNode()->Get();
+        }
+        p.ref.Set(t);
+        if (res) {
+            float f = res->f58;
+            float sx = (float)((double)f / src->a0.x);
+            float sy = (float)((double)f / src->a0.y);
+            float sz = (float)((double)f / src->a0.z);
+            float sw = (float)((double)f / src->a0.w);
+            p.scale.x = sx; p.scale.y = sy; p.scale.z = sz; p.scale.w = sw;
+            src->SetMaterial(res);
+        } else {
+            p.scale = ZeroVec4();
+        }
+        group->primitives.Append(Ref<IndexedPrimitive>(src));
+        group->transforms.Append(p);
     } else {
         if (Debug_Assert(L"What kind of Atom is being sent into debris?  It's not an AtomList or an IndexedPrimitive."))
             __debugbreak();
