@@ -1,4 +1,4 @@
-// STATUS: 35.9% (from twin 00aafe60)
+// STATUS: MATCH
 // FUNCTION: 00ae33d0
 // FLAGS: /O2 /Gy
 
@@ -53,37 +53,48 @@ struct hkConstraintData : hkReferencedObject {
     hkConstraintData() : m_userData(0) {}
 };
 
-struct hkWheelAtoms {
-    char pad[0x48];
-    hkWheelAtoms();
+struct hkRagdollAtoms {
+    char pad[0x128];
+    hkRagdollAtoms();
 };
 
-struct hkWheelConstraintData : hkConstraintData {
+struct hkRagdollConstraintData : hkConstraintData {
     int pad0c;
-    hkWheelAtoms m_atoms;
-    hkRotation m_rotA;           // 0xd0
-    hkRotation m_rotB;           // 0x100
-    unsigned short pad130;
-    unsigned char m_flag132;     // 0x132
-
-    hkWheelConstraintData();
+    hkRagdollAtoms m_atoms;
+    hkRagdollConstraintData();
 };
 
-hkWheelConstraintData::hkWheelConstraintData()
+hkRagdollConstraintData::hkRagdollConstraintData()
     : hkConstraintData()
 {
     unsigned char* p = (unsigned char*)this;
-    *(float*)(p + 0xa4) = -0.5f;
+    ((hkTransform*)(p + 0x20))->setIdentity();
+    ((hkTransform*)(p + 0x60))->setIdentity();
+    *(float*)(p + 0xf8) = 0.0f;
+    *(unsigned char*)(p + 0xf3) = 0;
+    *(unsigned char*)(p + 0xf4) = 3;
     *(unsigned char*)(p + 0xa2) = 0;
-    *(unsigned char*)(p + 0xae) = 0;
-    *(float*)(p + 0xa8) = 0.5f;
-    *(unsigned char*)(p + 0xba) = 1;
-    *(unsigned char*)(p + 0xbe) = 2;
-    *(float*)(p + 0xb0) = 0.0f;
-    *(float*)(p + 0xb4) = 0.0f;
-    m_rotA.setIdentity();
-    m_rotB.setIdentity();
-    ((hkTransform*)(p + 0x74))->setIdentity();
-    ((hkTransform*)(p + 0xd8))->setIdentity();
-    m_flag132 = 0;
+    *(unsigned short*)(p + 0xa4) = 0x60;
+    *(unsigned short*)(p + 0xa6) = 100;
+    ((hkRotation*)(p + 0xb0))->setIdentity();
+    *(int*)(p + 0xe0) = 0;
+    *(int*)(p + 0xe4) = 0;
+    *(int*)(p + 0xe8) = 0;
+    *(unsigned char*)(p + 0xff) = 0;
+    *(unsigned char*)(p + 0x100) = 1;
+    *(float*)(p + 0x104) = -0.5236f;
+    *(float*)(p + 0x108) = 0.5236f;
+    *(unsigned char*)(p + 0x113) = 0;
+    *(unsigned char*)(p + 0x114) = 0;
+    *(float*)(p + 0x10c) = 0.8f;
+    *(unsigned char*)(p + 0x115) = 0;
+    *(unsigned char*)(p + 0x127) = 0;
+    *(float*)(p + 0x118) = -100.0f;
+    *(unsigned char*)(p + 0x128) = 1;
+    *(unsigned char*)(p + 0x129) = 1;
+    *(float*)(p + 0x11c) = 1.0f;
+    *(float*)(p + 0x120) = 0.8f;
+    *(float*)(p + 0x12c) = -0.025f;
+    *(float*)(p + 0x130) = 0.025f;
+    *(float*)(p + 0x134) = 0.8f;
 }

@@ -1,4 +1,6 @@
-// STATUS: 81.1% frame 4 bytes too big (find temp not packed with the old-count spill) and ebx/ebp swapped (zero/new-buffer vs need)
+// STATUS: MATCH
+// ref-form pin of the iterator store in Pick packs the find temp with the old-count spill; __declspec(noalias) on MakeLookup fixes the ebx/ebp swap
+template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
@@ -83,11 +85,11 @@ struct GMap;
 struct Lookup { struct GMap* m_map; M::iterator m_it; M::iterator m_end; };
 struct GMap : M {
     typedef M::_Nodeptr NP;
-    Lookup MakeLookup(const int& k);
+    __declspec(noalias) Lookup MakeLookup(const int& k);
 };
 typedef GMap::NP NP;
 __forceinline void Pick(const Lookup& l, NP& n) { if (l.m_map != 0) n = l.m_it._Mynode(); }
-__forceinline void Pick(const Lookup& l, M::const_iterator& n) { if (l.m_map != 0) n = l.m_it; }
+__forceinline void Pick(const Lookup& l, M::const_iterator& n) { if (l.m_map != 0) PIN_(n) = l.m_it; }
 __forceinline M::iterator Find(GMap* m, const int& k) { return m->find(k); }
 extern GMap* g_map;                                    // 0x01279ad0
 struct Out { int a; int b; int index; };

@@ -1,0 +1,3 @@
+00afe730	100.0	30	0	default	unchanged: COMPILER RTM not available on this machine (file already STATUS: MATCH)
+0055ddc0	100.0	2400	31	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 81.1%: MATCH via knobs pin PIN_(n) in Pick (find temp packs with old spill) + __declspec(noalias) on GMap::MakeLookup (ebx/ebp swap)
+00852990	100.0	2100	24	default	improved from 14.1%: MATCH rewrite with thiscall member callees, std-vector-like StepVec (GetCount 0x8517f0), float t local, time diff inline in the call arg from named now (SSE2 subsd), _ReadWriteBarrier against reset-tail cross-jump

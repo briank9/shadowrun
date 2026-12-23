@@ -1,11 +1,16 @@
-// FUNCTION: 00852990
-// STATUS: PARTIAL
+// STATUS: MATCH
+// Owner::Update: steps a timed sequence. Callees are thiscall members. The time difference must be written inline in the
+// call argument from a named 'now' (a named dt local gives x87 fsub); _ReadWriteBarrier stops cross-jumping the two reset tails.
+#include <intrin.h>
 struct GlobalTime { char pad[0x30]; double time; };
 extern GlobalTime* DAT_0126deec;
+struct Obj;
+struct Handle { unsigned h; Obj* Get(); };                    // 0x771d70
 struct SubObj {
-    void** vtbl;
-    char* vf1cc() { return ((char*(__thiscall*)(SubObj*))vtbl[0x1cc/4])(this); }
+    virtual void v00();
+    char* vf1cc() { return ((char*(__thiscall*)(SubObj*))(*(void***)this)[0x1cc/4])(this); }
 };
+struct RefHandle { unsigned h; SubObj* Get(); };              // 0x8438e0
 struct Step {
     char pad00[0x1c];
     float f1c;
@@ -13,15 +18,35 @@ struct Step {
     unsigned char f27;
     char pad28[0x20];
     char f48[4];
+    bool Test(char* p);                                       // 0x85a0c0
+};
+struct StepVec {
+    int pad;
+    Step** first;
+    Step** last;
+    int GetCount();                                           // 0x8517f0
+    Step*& operator[](int i) { return first[i]; }
 };
 struct Seq {
     char pad00[0x28];
-    int __thiscall GetCount();
-    Step** m_steps;
+    StepVec steps;
+};
+struct Entry {
+    int Count(int a);                                         // 0x845eb0
+    void SetState(int s);                                     // 0x847770
+    void SetName(char* n);                                    // 0x847a20
+    void SetStep(Step* s);                                    // 0x847f80
+};
+struct EntryList { Entry* GetNth(int n); };                   // 0x480a20
+struct Obj {
+    int CountByFlags(int a, int b);                           // 0x843de0
+    char pad_0[0x8c];
+    EntryList list;
 };
 struct Owner {
     char pad00[0x40];
-    char m_40[0x28];
+    Handle m_40;
+    char pad44[0x24];
     char m_68[0x20];
     double m_88;
     char pad90[0x2c];
@@ -34,58 +59,54 @@ struct Owner {
     unsigned char padd7;
     int m_d8;
     char paddc[0x44];
-    char m_120[6];
+    RefHandle m_120;
+    char pad124[2];
     unsigned char m_126;
-    void __thiscall Update();
+    bool Run(char* p, Entry* e, float t, double dt, SubObj* s);  // 0x852680
+    void Update();
 };
-extern "C" void* __fastcall f771d70(void*);
-extern "C" void* __fastcall f480a20(void*, void*, int);
-extern "C" int __fastcall f845eb0(void*, void*, int);
-extern "C" SubObj* __fastcall f8438e0(void*);
-extern "C" bool __fastcall f85a0c0(Step*, void*, char*);
-extern "C" int __fastcall f843de0(void*, void*, int, int);
-extern "C" void __fastcall f847770(void*, void*, int);
-extern "C" void __fastcall f847a20(void*, void*, char*);
-extern "C" void __fastcall f847f80(void*, void*, Step*);
-extern "C" bool __fastcall f852680(Owner*, void*, char*, void*, float, double, SubObj*);
-void __thiscall Owner::Update() {
+
+// FUNCTION: 00852990
+void Owner::Update() {
     if (m_d8 == -1) return;
-    char* b = (char*)f771d70(m_40);
-    void* edi = f480a20(b + 0x8c, 0, 0);
-    if (!f845eb0(edi, 0, 1)) return;
-    SubObj* ebp = f8438e0(m_120);
-    if (!ebp) return;
+    Obj* b = m_40.Get();
+    Entry* e = b->list.GetNth(0);
+    if (!e->Count(1)) return;
+    SubObj* s = m_120.Get();
+    if (!s) return;
     if (!m_126) {
-        if (f85a0c0(m_bc->m_steps[m_d8], 0, ebp->vf1cc() + 0x24)) {
+        if (m_bc->steps[m_d8]->Test(s->vf1cc() + 0x24)) {
             m_126 = 1;
         }
     }
-    if (f843de0(b, 0, 1, 0) <= 2) {
+    if (b->CountByFlags(1, 0) <= 2) {
         m_d8 = -1;
         m_bc = 0;
-        f847770(edi, 0, 2);
-        f847a20(edi, 0, m_68);
+        e->SetState(2);
+        e->SetName(m_68);
+        _ReadWriteBarrier();
         m_126 = 0;
         return;
     }
-    double dt = DAT_0126deec->time - m_88;
-    Step* st = m_bc->m_steps[m_d8];
-    if (!f852680(this, 0, st->f48, edi, st->f1c, dt, ebp)) return;
-    if (m_d6 && m_bc->m_steps[m_d8]->f27) {
+    double now = DAT_0126deec->time;
+    float t = m_bc->steps[m_d8]->f1c;
+    if (!Run(m_bc->steps[m_d8]->f48, e, t, now - m_88, s)) return;
+    if (m_d6 && m_bc->steps[m_d8]->f27) {
         m_d0 = 1;
         if (!m_d1) return;
     }
     m_d8++;
-    if (m_d8 >= m_bc->GetCount()) {
+    int i = m_d8;
+    if (i >= m_bc->steps.GetCount()) {
         m_d8 = -1;
         m_bc = 0;
-        f847770(edi, 0, 2);
-        f847a20(edi, 0, m_68);
+        e->SetState(2);
+        e->SetName(m_68);
         m_126 = 0;
         return;
     }
     m_88 = DAT_0126deec->time;
-    f847770(edi, 0, 6);
-    f847f80(edi, 0, m_bc->m_steps[m_d8]);
+    e->SetState(6);
+    e->SetStep(m_bc->steps[m_d8]);
     m_126 = 0;
 }
