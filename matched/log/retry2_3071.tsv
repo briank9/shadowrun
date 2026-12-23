@@ -1,0 +1,1 @@
+00aedbb0	100.0	1440	52	/O2 /Gy /GS-	improved from 4.3%: MATCH; twin of 00aecba0 plus a second query; R24(p) helper for three 24-bit reads, leftOff reused for the high split byte, J_ and unused refs; compiles = approx. runs, up to 256 variants each
