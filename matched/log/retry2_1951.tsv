@@ -1,0 +1,3 @@
+00b66420	100.0	131	4	/O2 /Gy /EHsc	improved from 14.9%: MATCH; sister 00b66260 struct block + inline hkVector4 helpers; gravity.y self-assign (x87 load order) + Pad on impulse - relSpeed
+0042b570	100.0	131	4	default	improved from 61.3%: MATCH; for loop with src = J_(src + 1) keeps two loop pointers instead of dst-src delta
+0050f9f0	100.0	131	6	default	improved from 43.6%: MATCH; 255.0f is an extern const float (0xf1b184), not a literal; /fp:fast removed

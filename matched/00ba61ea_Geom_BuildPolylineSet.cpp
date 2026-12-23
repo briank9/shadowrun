@@ -1,4 +1,6 @@
-// STATUS: 47.9% (from twin 00ba63b3)
+// STATUS: MATCH
+// NOTE: shares the tail of twin 00ba63b3. The flatten count lands in the dead `count` param home ([ebp+0xc]) next to f ([ebp+8]);
+//       only addressing it relative to f gives that slot assignment (&count or a separate local get other slots).
 // FLAGS: /O1 /Oy- /Gy
 void* __stdcall Mem_AllocWithFloatConst(unsigned size);   // 0x427700
 void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
@@ -6,13 +8,9 @@ void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
 struct D3DXVECTOR2 {
     float x, y;
 };
-struct Segment {
-    D3DXVECTOR2 start, control1, control2;
-    int flags;
-};
 
 struct Bezier {
-    float p[4];
+    float p[8];
 };
 
 struct Rect4 {
@@ -35,6 +33,7 @@ struct PointPath {
     long AddPoint(float x, float y);
 };
 
+struct FlatCount { PointPath* sink; int count; };
 struct CurveFlattener {
     PointPath* sink;
     int Flatten(const Bezier* c, int* count);
@@ -64,38 +63,34 @@ struct PolylineSet {
     int m_numTris;            // +0x24
     D3DXVECTOR2 m_min, m_max;  // +0x28
     int m_start;              // +0x38
-    long BuildSampleArrays(const Segment* segments, int count, const D3DXVECTOR2& scale);
+    long BuildPolylineSet(const D3DXVECTOR2* pts, int count, const D3DXVECTOR2& scale);
 };
 
 // FUNCTION: 00ba61ea
-long PolylineSet::BuildSampleArrays(const Segment* segments, int count, const D3DXVECTOR2& scale)
+long PolylineSet::BuildPolylineSet(const D3DXVECTOR2* pts, int count, const D3DXVECTOR2& scale)
 {
+    if (count < 4)
+        return 0x80070057;
+    if (pts[0].x != pts[count - 1].x)
+        return 0x80070057;
+    if (pts[0].y != pts[count - 1].y)
+        return 0x80070057;
+    m_numPoints = count;
     PointPath path;
     long hr = path.Init();
     if (hr < 0)
         return hr;
-    hr = path.AddPoint(segments[1].start.x * scale.x, segments[0].start.y * scale.y);
+    hr = path.AddPoint(pts[0].x, pts[0].y);
     if (hr < 0)
         return hr;
-    m_numPoints = 0;
-    for (int i = 0; i < count; ++i) {
-        const Segment& s = segments[i];
-        const D3DXVECTOR2& next = i < count - 1 ? segments[i + 1].start : segments[0].start;
+    for (int i = 0; i < m_numPoints - 3; i += 3) {
+        m_start = path.m_count;
         CurveFlattener f;
         f.sink = &path;
-        Bezier curve;
-        curve.p[1] = s.start.x * scale.x;
-        curve.p[1] = s.start.y * scale.y;
-        curve.p[2] = s.control1.x * scale.x;
-        curve.p[3] = s.control1.y * scale.y;
-        curve.p[4] = s.control2.x * scale.x;
-        curve.p[5] = s.control2.y * scale.y;
-        curve.p[6] = next.x * scale.x;
-        curve.p[7] = next.y * scale.y;
-        m_numPoints += 4;
-        m_start = path.m_count;
-        int flattened;
-        f.Flatten(&curve, &flattened);
+        hr = f.Flatten((const Bezier*)pts, &((FlatCount*)&f)->count);
+        if (hr < 0)
+            return hr;
+        pts += 3;
     }
     int tris = path.m_count - 3;
     m_numTris = tris;
