@@ -3689,3 +3689,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `cmp [ecx+20h],edx` done twice for `f() > 1 ? f() : 1` -> `const unsigned& current = mode;` inside the getter. Vtable load before the stores, or a spilled clamped index -> name each index result (007cfbb0).
 - Unrotated loop with the bound test at the top and `jmp` back -> `while (!done) { if (i >= 4) { done = true; continue; } ... }`. `xor ebx,ebx; test; je; call; mov ebx,eax` -> `x = 0; if (p) x = ...` (007cfbb0).
 - OPEN, matched/scratch/hard_game17/notes.md: 007cfbb0 `layout->count` against the member `count`, three rotated slots; 006f26e0 `fld/fstp` against `movq` at +0x88 (`double host` is a stand-in), one loop alignment, one operand order.
+
+## LESSONS: SOUND ACTIONS, 3D POSITION AND FRAME MIX (Dec 23; Wwise, cl 13.10, /O2 /Gy; 009c7000 9.9, 009bcca0 42, 009ca8c0 15.8 -> all 100%)
+- Zero kept in ebp, whole frame rotated, `mov ecx,[node]; add ecx,1BCh` where ours has `lea [ebp+N]` -> `pVoice->line.X()` at every use, no named pointer to the sub-object (009ca8c0, 18.7 -> 96.5%).
+- Two spilled registers reloaded in the wrong order after `rep movsd` -> one result variable for the whole function, `int eResult = 1;` at the top, assigned by the calls inside the loop too (009ca8c0, 99.7 -> 100%).
+- Byte flags stored at the wrong place among a buffer constructor's stores -> one flag declared before the buffer object, the other after it. `test ah,1; jne` on a float test -> `x >= K`, not `!(x < K)`.
+- `fld [w]; fld [x]; fmul st,st(1)` repeated, then `fstp st(0)` -> weight in a named float plus plain 6-step loops.
+- eax/ecx/edx rotated in only one case body of a switch -> move that `case` group in the source; try each single move in one compile (009c7000, 95.7 -> 100%).
+- `mov eax,[f]; shr eax; test al,1` where ours has `test byte [f],2` -> one-bit bitfield through an inline getter returning `bool` (009bcca0). A local's first store on the wrong side of another store before a loop -> permute the declarations.
+- 009c7000's list class is the 0x20-byte list of 009a04c0 and 009a1e80: inline constructor (three zeros, pool id -1), separate `Init(8, -1, pool)`, `Term()` in the destructor.

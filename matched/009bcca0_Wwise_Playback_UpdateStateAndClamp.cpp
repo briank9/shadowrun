@@ -1,7 +1,9 @@
-// STATUS: 42%
+// STATUS: MATCH
 // FUNCTION: 009bcca0
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /G6
+// FLAGS: /O2 /Gy
+// DOES: [Audio] Works out where a playing 3D sound is: from its game object, from its path animation, or fixed next to a listener, and scales one 0 to 100 setting of the sound by the distance to the nearest listener.
+// NOTE: probably CAkPBI::Get3DPosition; class and member names are guesses, no string confirms them.
 
 extern "C" {
     __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -72,7 +74,9 @@ public:
 class CAkPathState {
 public:
     unsigned char pad[0x1c];
-    unsigned int m_uFlags;
+    unsigned int m_bBit0 : 1;
+    unsigned int m_bPathNotFree : 1;
+    bool NotFree() { return m_bPathNotFree; }
     void Update(bool in_bFollow);
     bool Check();
 };
@@ -149,8 +153,8 @@ int CAkPBI::Get3DPosition(AkPositioningInfo* out_pInfo) {
                     signed char cCone = 0;
                     cDiv = m_pSound->GetDivergence(&cCone);
                     if (cCone != 0) {
-                        unsigned int uMask = pPos->uListenerMask;
                         float fMinDist = 1.0e10f;
+                        unsigned int uMask = pPos->uListenerMask;
                         int i = 0;
                         while (uMask != 0) {
                             if (uMask & 1) {
@@ -195,7 +199,7 @@ int CAkPBI::Get3DPosition(AkPositioningInfo* out_pInfo) {
             if (m_pPathState) {
                 bool bFollow = p3DSound->m_bFollowOrientation;
                 m_pPathState->Update(bFollow);
-                if (bFollow && ((m_pPathState->m_uFlags >> 1) & 1) && m_pPathState->Check()) {
+                if (bFollow && m_pPathState->NotFree() && m_pPathState->Check()) {
                     g_pPathManager->UpdatePath(m_pPathState, m_pSound->GetID());
                 }
             }

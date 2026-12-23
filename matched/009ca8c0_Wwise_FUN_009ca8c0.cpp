@@ -1,232 +1,291 @@
-// FUNCTION: 009ca8c0
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-
+// DOES: [Audio] Renders one sound frame: mixes every playing voice into its bus and, if switched on, into extra effect buses, sends each bus to the final mix and removes finished effect buses. Returns 0x46 when nothing was playing.
 namespace AK {
     namespace MemoryMgr {
         int __cdecl Free(long poolId, void* pMem);
     }
 }
 
-struct Params12 {
+struct MixVolumes {
     float v[12];
 };
 
-struct State {
-    unsigned int pad0;          // +0x00
-    short s4;                   // +0x04
-    short s6;                   // +0x06
-    short s8;                   // +0x08
-    short sa;                   // +0x0a
-    unsigned int sc;            // +0x0c
-    unsigned int s10;           // +0x10
-    float f14;                  // +0x14
-    unsigned int s18;           // +0x18
-    unsigned int s1c;           // +0x1c
-    Params12 p;                 // +0x20..0x4f
+struct MixBufferHeader {
+    void* pData;                // +0x00
+    unsigned short uChannels;   // +0x04
+    unsigned short uValidFrames;// +0x06
+    unsigned short uMaxFrames;  // +0x08
+    unsigned short uFlags;      // +0x0a
+    unsigned int u0c;           // +0x0c
+    int i10;                    // +0x10
+    float fRatio;               // +0x14
+    int i18;                    // +0x18
+    int i1c;                    // +0x1c
 };
 
-struct SlotItem {
-    int id;
-    float w0;
-    float f8;
-    float w1;
+struct MixBuffer : public MixBufferHeader {
+    MixVolumes volOut;          // +0x20
+    MixVolumes volIn;           // +0x50
+    int bPanned;                // +0x80
+    float fEnvSend;             // +0x84
+    MixBuffer() {
+        i10 = -1;
+        i18 = -1;
+        Clear();
+    }
+    void Clear() {
+        pData = 0;
+        uValidFrames = 0;
+        uMaxFrames = 0;
+        uFlags = 0;
+        u0c = 0;
+        fRatio = 1.0f;
+        i1c = 1;
+    }
 };
 
-struct NodeInner {
-    virtual void vf0();
+struct EnvParamKey { int id; float fDry; float fPad; };
+struct EnvParamSlot { EnvParamKey key; float fWet; };
+struct EnvOverride { int id; float fWet; int extra; };
+struct EnvSlotTable {
+    EnvParamSlot m_def[4];
+    EnvParamSlot m_extra[4];
+};
+struct EnvDefaults { EnvParamKey keys[4]; };
+
+struct MixDevice {
+    void Send(MixBuffer* pBuf);
+    int Finish(MixBuffer* pBuf);
+};
+
+struct EnvContext {
+    void GetEnvDefaults(EnvDefaults* pOut);
+};
+
+struct DeviceIdInfo { int id; int b; int c; char d; };
+struct DeviceRef { void GetInfo(DeviceIdInfo* pOut); void* p; };
+
+struct MixBus {
+    virtual void Destroy(int flags);
     virtual void vf4();
-    virtual void vf8(State* s);
-    void UpdateIfActive();
-    int PollPlayback(int flag, State* s);
-    void* GetCurrentEntryField();
-    void SetStateFlagAndDispatch(State* s);
-    void FreeBufferOrDispatchIndex(State* s);
-    int SetupChannelPointers(State* s);
-    void CopyMatrix12ToField(void* snap);
-    void DispatchEntryByMode(State* s, int mode, int flag);
+    virtual void ReleaseBuffer(MixBuffer* pBuf);
+    void Term();
+    unsigned int m_uId;
+    int m_eState;
+    DeviceRef m_ref;            // +0x0c
+    int GetResultingBuffer(MixBuffer* pBuf);
+    int MixVoice(MixBuffer* pBuf, int eMode, bool bLast);
 };
 
-struct ListNode {
-    unsigned int pad0;
-    ListNode* next;             // +0x04
-    unsigned int pad8[3];
-    NodeInner inner;            // +0x14
-    char pad1c[0x1bc - 0x18];
-    unsigned char table[1];     // +0x1bc
+struct VoiceLine {
+    void UpdateSource();
+    int GetBuffer(bool bEnv, MixBuffer* pBuf);
+    EnvContext* GetContext();
+    void SetEnvDefaults(const EnvDefaults* pSrc);
+    void RunFilter(MixBuffer* pBuf);
+    void ReleaseBuffer(MixBuffer* pBuf);
+    char pad00[0x1a8];
+    EnvOverride m_env[4];
 };
 
-struct GroupObj {
-    unsigned int pad0;
-    ListNode* head;             // +0x04
-    unsigned int pad8;
-    int flag;                   // +0x0c
-    unsigned int pad10;
-    NodeInner inner;            // +0x14
-    unsigned char ref[0x10];    // +0x20
+struct VoiceItem {
+    unsigned int u00;
+    VoiceItem* pNextItem;
+    char pad08[0xc];
+    VoiceLine line;             // +0x14
 };
 
-struct ListElem {
-    ListElem* next;
-    unsigned int pad4;
-    void* obj;                  // +0x08
+struct VoiceGroup {
+    unsigned int u00;
+    VoiceItem* pFirst;          // +0x04
+    unsigned int u08;
+    unsigned int uCount;        // +0x0c
+    unsigned int u10;
+    MixBus bus;                 // +0x14
 };
 
-struct Dispatcher {
-    void DispatchByMsgType(State* s);
-    int EvaluatePoseParams(State* s);
+MixBus* __cdecl Env_FindOrCreate(int id, EnvContext* pCtx);
+
+extern VoiceGroup** g_groupsBegin;    // 0x195b004
+extern VoiceGroup** g_groupsEnd;      // 0x195b008
+extern MixDevice* g_pMixDevice;       // 0x195afdc
+
+struct EnvBusItem {
+    EnvBusItem* pNextItem;
+    unsigned int key;
+    MixBus* pBus;
 };
 
-struct VoiceObj {
-    virtual void Delete(int flags);
-    virtual void vf4();
-    virtual void vf8(State* s);
-    int SetupChannelPointers(State* s);
-    void TeardownVoice();
+struct EnvBusList {
+    struct IteratorEx {
+        EnvBusItem* pItem;
+        EnvBusItem* pPrevItem;
+        IteratorEx& operator++() {
+            pPrevItem = pItem;
+            pItem = pItem->pNextItem;
+            return *this;
+        }
+    };
+    EnvBusItem* m_pFirst;
+    EnvBusItem* m_pLast;
+    EnvBusItem* m_pFree;
+    unsigned int m_ulNumListItems;
+    unsigned int m_ulMaxNumListItems;
+    unsigned int m_ulMinNumListItems;
+    EnvBusItem* m_pvMemStart;
+    long m_MemPoolId;
+
+    IteratorEx BeginEx() {
+        IteratorEx it;
+        it.pItem = m_pFirst;
+        it.pPrevItem = 0;
+        return it;
+    }
+    void RemoveItem(EnvBusItem* in_pItem, EnvBusItem* in_pPrevItem) {
+        if (in_pItem == m_pFirst) m_pFirst = in_pItem->pNextItem; else in_pPrevItem->pNextItem = in_pItem->pNextItem;
+        if (in_pItem == m_pLast) m_pLast = in_pPrevItem;
+        bool bOutside = in_pItem < m_pvMemStart || in_pItem >= m_pvMemStart + m_ulMinNumListItems;
+        if (bOutside) {
+            AK::MemoryMgr::Free(m_MemPoolId, in_pItem);
+        } else {
+            in_pItem->pNextItem = m_pFree;
+            m_pFree = in_pItem;
+        }
+        --m_ulNumListItems;
+    }
+    IteratorEx Erase(IteratorEx& in_rIter) {
+        IteratorEx ret;
+        ret.pItem = in_rIter.pItem->pNextItem;
+        ret.pPrevItem = in_rIter.pPrevItem;
+        RemoveItem(in_rIter.pItem, in_rIter.pPrevItem);
+        return ret;
+    }
 };
+extern EnvBusList g_envBusses;        // 0x1106fa0
+extern long g_poolIdBus;              // 0x1106f94
 
-extern GroupObj** g_groupsBegin;    // 0x195b004
-extern GroupObj** g_groupsEnd;      // 0x195b008
-extern Dispatcher* g_dispatcher;    // 0x195afdc
-extern ListElem* g_listHead;        // 0x1106fa0
-extern ListElem* g_listTail;        // 0x1106fa4
-extern ListElem* g_freeList;        // 0x1106fa8
-extern int g_listCount;             // 0x1106fac
-extern int g_poolCap;               // 0x1106fb4
-extern ListElem* g_poolBase;        // 0x1106fb8
-extern long g_poolId_node;          // 0x1106fbc
-extern long g_poolId_obj;           // 0x1106f94
-extern const float g_minWeight;     // 0xf1d658
-
-extern "C" {
-    void __cdecl Ref_GetSentinel(int* out, void* ref);
-    void __cdecl CopySlotTable(void* out, void* snap, void* src);
-    void* __cdecl Registry_FindOrCreate(int id, void* entry);
+// Body of 009c8170, visible here because the original gives it register arguments (ecx, eax, stack).
+static __declspec(noinline) void BuildEnvSlots(const EnvParamKey* defs, EnvSlotTable* t, const EnvOverride* ov)
+{
+    t->m_def[0].key = defs[0];
+    t->m_def[0].fWet = 0;
+    t->m_def[1].key = defs[1];
+    t->m_def[1].fWet = 0;
+    t->m_def[2].key = defs[2];
+    t->m_def[2].fWet = 0;
+    t->m_def[3].key = defs[3];
+    t->m_def[3].fWet = 0;
+    for (int q = 0; q < 4; q++) { t->m_extra[q].key.id = -1; t->m_extra[q].key.fDry = 0; t->m_extra[q].key.fPad = 0; t->m_extra[q].fWet = 0; }
+    if (ov) {
+         float* out = &t->m_extra->fWet;
+        for (int n = 0; n < 4; n++, ov++) {
+            int id = ov->id;
+            if (id != -1) {
+                for (int i = 0; i < 4; i++) {
+                    if (t->m_def[i].key.id == id) {
+                        t->m_def[i].fWet = ov->fWet;
+                        goto next;
+                    }
+                }
+                *(int*)&out[-3] = id;
+                out[-2] = 0;
+                *out = ov->fWet;
+                out += 4;
+            }
+        next:;
+        }
+    }
 }
 
-int __cdecl Wwise_FUN_009ca8c0(State* param1) {
-    State st;
-    st.s10 = 0xffffffff;
-    st.s18 = 0xffffffff;
-    bool allIdle = (g_groupsEnd != g_groupsBegin);
-    bool flag = false;
-    st.pad0 = 0;
-    st.s6 = 0;
-    st.s8 = 0;
-    st.sa = 0;
-    st.sc = 0;
-    st.f14 = 1.0f;
-    st.s1c = 1;
 
-    for (GroupObj** it = g_groupsBegin; it != g_groupsEnd; ++it) {
-        GroupObj* grp = *it;
-        if (grp->flag != 0) {
-            int sent[4];
-            Ref_GetSentinel(sent, grp->ref);
-            flag = (sent[0] == -2);
+// FUNCTION: 009ca8c0
+int __cdecl Mix_RenderFrame(MixBufferHeader* io_pBuf) {
+int eResult = 1;
+    bool bIdle = false;
+bool bEnv = false;
+MixBuffer buf;
+    if (g_groupsEnd != g_groupsBegin) bIdle = true;
+
+    for (VoiceGroup** it = g_groupsBegin; it != g_groupsEnd; ++it) {
+        if ((*it)->uCount != 0) {
+            DeviceIdInfo info;
+            (*it)->bus.m_ref.GetInfo(&info);
+            bEnv = (info.id == -2);
         }
-        for (ListNode* node = grp->head; node != 0; node = node->next) {
-            st.s4 = param1->s4;
-            st.s8 = param1->s8;
-            st.pad0 = 0;
-            st.s6 = 0;
-            st.sa = 0;
-            st.sc = 0;
-            node->inner.UpdateIfActive();
-            int res = node->inner.PollPlayback(flag ? 1 : 0, &st);
-            if (st.s6 == 0) {
-                if (allIdle && res == 0x46)
-                    allIdle = true;
-                else
-                    allIdle = false;
-            } else {
-                allIdle = false;
-                int mode = 2;
-                if (st.p.v[0] == 0.0f) {
-                    mode = (st.s4 != 1) ? 1 : 0;
+        for (VoiceItem* pVoice = (*it)->pFirst; pVoice != 0; pVoice = pVoice->pNextItem) {
+            buf.pData = 0;
+            buf.uChannels = io_pBuf->uChannels;
+            buf.uValidFrames = 0;
+            buf.uMaxFrames = io_pBuf->uMaxFrames;
+            buf.uFlags = 0;
+            buf.u0c = 0;
+            pVoice->line.UpdateSource();
+            eResult = pVoice->line.GetBuffer(bEnv, &buf);
+            if (buf.uValidFrames > 0) {
+                bIdle = false;
+                int eMode;
+                if (!buf.bPanned) {
+                    eMode = buf.uChannels != 1;
+                } else {
+                    eMode = 2;
                 }
-                void* entry = node->inner.GetCurrentEntryField();
-                if (flag) {
-                    Params12 saved = st.p;
-                    unsigned char snap[48];
-                    node->inner.CopyMatrix12ToField(snap);
-                    SlotItem slots[8];
-                    CopySlotTable(slots, snap, node->table);
+                EnvContext* pCtx = pVoice->line.GetContext();
+                if (bEnv) {
+                    EnvDefaults defs;
+                    EnvSlotTable slots;
+                    MixVolumes saved = buf.volOut;
+                    pCtx->GetEnvDefaults(&defs);
+                    BuildEnvSlots(defs.keys, &slots, pVoice->line.m_env);
                     for (int i = 0; i < 8; ++i) {
-                        if (slots[i].id != -1 && slots[i].w0 >= g_minWeight) {
-                            void* found = Registry_FindOrCreate(slots[i].id, entry);
-                            if (found) {
-                                float w0 = slots[i].w0;
-                                st.p.v[0] = saved.v[0] * w0;
-                                st.p.v[1] = saved.v[1] * w0;
-                                st.p.v[2] = saved.v[2] * w0;
-                                st.p.v[3] = saved.v[3] * w0;
-                                st.p.v[4] = saved.v[4] * w0;
-                                st.p.v[5] = saved.v[5] * w0;
-                                float w1 = slots[i].w1;
-                                st.p.v[6] = saved.v[6] * w1;
-                                st.p.v[7] = saved.v[7] * w1;
-                                st.p.v[8] = saved.v[8] * w1;
-                                st.p.v[9] = saved.v[9] * w1;
-                                st.p.v[10] = saved.v[10] * w1;
-                                st.p.v[11] = saved.v[11] * w1;
-                                ((NodeInner*)found)->DispatchEntryByMode(&st, mode, 1);
+                        EnvParamSlot& slot = slots.m_def[i];
+                        if (slot.key.id != -1 && slot.key.fDry >= 0.001f) {
+                            MixBus* pBus = Env_FindOrCreate(slot.key.id, pCtx);
+                            if (pBus) {
+                                float fDry = slot.key.fDry; for (int c = 0; c < 6; ++c) buf.volOut.v[c] = buf.volIn.v[c] * fDry;
+                                float fWet = slot.fWet; for (int d = 6; d < 12; ++d) buf.volOut.v[d] = buf.volIn.v[d] * fWet;
+                                pBus->MixVoice(&buf, eMode, true);
                             }
                         }
                     }
-                    node->inner.CopyMatrix12ToField(snap);
-                    st.p = saved;
+                    pVoice->line.SetEnvDefaults(&defs);
+                    buf.volOut = saved;
                 }
-                node->inner.SetStateFlagAndDispatch(&st);
-                grp->inner.DispatchEntryByMode(&st, mode, res == 0x11);
-                node->inner.FreeBufferOrDispatchIndex(&st);
+                pVoice->line.RunFilter(&buf);
+                (*it)->bus.MixVoice(&buf, eMode, eResult == 0x11);
+                pVoice->line.ReleaseBuffer(&buf);
+            } else {
+                bIdle = bIdle && eResult == 0x46;
             }
         }
-        grp->inner.SetupChannelPointers(&st);
-        g_dispatcher->DispatchByMsgType(&st);
-        grp->inner.vf8(&st);
+        (*it)->bus.GetResultingBuffer(&buf);
+        g_pMixDevice->Send(&buf);
+        (*it)->bus.ReleaseBuffer(&buf);
     }
 
-    ListElem* prev = 0;
-    ListElem* cur = g_listHead;
-    while (cur != 0) {
-        VoiceObj* v = (VoiceObj*)cur->obj;
-        int r = v->SetupChannelPointers(&st);
-        g_dispatcher->DispatchByMsgType(&st);
-        v->vf8(&st);
-        if (r == 0x2d) {
-            prev = cur;
-            cur = cur->next;
+    EnvBusList::IteratorEx itBus = g_envBusses.BeginEx();
+    while (itBus.pItem) {
+        MixBus* pBus = itBus.pItem->pBus;
+        int eStatus = pBus->GetResultingBuffer(&buf);
+        g_pMixDevice->Send(&buf);
+        pBus->ReleaseBuffer(&buf);
+        if (eStatus != 0x2d) {
+            pBus->Term();
+            pBus->Destroy(1);
+            AK::MemoryMgr::Free(g_poolIdBus, pBus);
+            itBus = g_envBusses.Erase(itBus);
         } else {
-            v->TeardownVoice();
-            v->Delete(1);
-            AK::MemoryMgr::Free(g_poolId_obj, v);
-            ListElem* next = cur->next;
-            if (cur == g_listHead) {
-                g_listHead = next;
-            } else {
-                prev->next = next;
-            }
-            if (cur == g_listTail) {
-                g_listTail = prev;
-            }
-            if (cur >= g_poolBase && cur < g_poolBase + g_poolCap) {
-                cur->next = g_freeList;
-                g_freeList = cur;
-            } else {
-                AK::MemoryMgr::Free(g_poolId_node, cur);
-            }
-            --g_listCount;
-            cur = next;
+            ++itBus;
         }
     }
 
-    int ret = g_dispatcher->EvaluatePoseParams(&st);
-    if (ret != 2) {
-        *param1 = st;
-        if (allIdle && st.s6 == 0) {
-            ret = 0x46;
+    eResult = g_pMixDevice->Finish(&buf);
+    if (eResult != 2) {
+        *io_pBuf = buf;
+        if (bIdle && buf.uValidFrames == 0) {
+            eResult = 0x46;
         }
     }
-    return ret;
+    return eResult;
 }
