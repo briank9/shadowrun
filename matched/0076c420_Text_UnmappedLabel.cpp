@@ -1,4 +1,5 @@
-// STATUS: 53.4% - early string cleanup merged, stack locals and switch offsets differ
+// STATUS: MATCH
+// DOES: [Data] Builds the label text for a bound action: a button glyph, the localized key name or the localized "[UNMAPPED]" text.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t*, unsigned, const wchar_t*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
@@ -64,16 +65,19 @@ wchar_t* Text_UnmappedLabel(int, wchar_t* text, wchar_t* dst, unsigned capacity)
             L"[\xb9e4\xd551 \xc548 \xb428]", L"[\x672a\x5c0d\x61c9]",
             L"[\x672a\x6620\x5c04]", L"[SIN ASIGNAR]"
         };
-        g_unmapped = names[g_language];
+        int lang = g_language;
+        g_unmapped = names[lang];
     }
     dst[0] = 0;
     dst[1] = 0;
     WS name;
     wchar_t* end = text;
-    Client* client = g_clients[g_session->index];
+    int who = g_session->index;
+    Client* client = g_clients[who];
     if (!client) return end;
     Slot* slot = g_pool->FindMatchingEntry(&client->id);
-    if (!slot || !slot->IsActive()) return end;
+    if (!slot) return end;
+    if (!slot->IsActive()) return end;
     Player* player = slot->player.Get();
     Labels* labels = slot->labels.Get();
     if (!player || !labels) return end;
@@ -95,7 +99,7 @@ wchar_t* Text_UnmappedLabel(int, wchar_t* text, wchar_t* dst, unsigned capacity)
     } else {
         int index;
         if (spell >= 0 && spell <= 8) index = slot->MapIndexToRole(spell);
-        else if (spell >= 10 && spell < 20) index = slot->ClassifyIndex(spell);
+        else if ((unsigned)(spell - 10) <= 9) index = slot->ClassifyIndex(spell);
         else index = slot->IndexOfMatch(item);
         switch (index) {
         case -1: Copy(dst, capacity, g_unmapped); return end;
@@ -126,24 +130,24 @@ wchar_t* Text_UnmappedLabel(int, wchar_t* text, wchar_t* dst, unsigned capacity)
         return end;
     }
     switch (key) {
-    case 0: case 1: case 2: case 3: dst[0] = 7; return end;
-    case 4: case 5: case 6: case 7: dst[0] = 12; return end;
-    case 8: case 9: dst[0] = 5; return end;
-    case 10: case 11: dst[0] = 9; return end;
-    case 12: dst[0] = 1; return end;
-    case 13: dst[0] = 2; return end;
-    case 14: dst[0] = 3; return end;
-    case 15: dst[0] = 4; return end;
-    case 16: dst[0] = 11; return end;
-    case 17: dst[0] = 6; return end;
-    case 18: dst[0] = 18; return end;
-    case 19: dst[0] = 19; return end;
-    case 20: dst[0] = 8; return end;
-    case 21: dst[0] = 13; return end;
-    case 22: dst[0] = 15; return end;
-    case 23: dst[0] = 14; return end;
-    case 24: dst[0] = 16; return end;
-    case 25: dst[0] = 17; return end;
+    case 0: case 1: case 2: case 3: dst[0] = 7; break;
+    case 4: case 5: case 6: case 7: dst[0] = 12; break;
+    case 8: case 9: dst[0] = 5; break;
+    case 10: case 11: dst[0] = 9; break;
+    case 12: dst[0] = 1; break;
+    case 13: dst[0] = 2; break;
+    case 14: dst[0] = 3; break;
+    case 15: dst[0] = 4; break;
+    case 16: dst[0] = 11; break;
+    case 17: dst[0] = 6; break;
+    case 18: dst[0] = 18; break;
+    case 19: dst[0] = 19; break;
+    case 20: dst[0] = 8; break;
+    case 21: dst[0] = 13; break;
+    case 22: dst[0] = 15; break;
+    case 23: dst[0] = 14; break;
+    case 24: dst[0] = 16; break;
+    case 25: dst[0] = 17; break;
     case 176: Copy(dst, capacity, labels->keys[0].Decode()); break;
     case 177: Copy(dst, capacity, labels->keys[1].Decode()); break;
     case 178: Copy(dst, capacity, labels->keys[2].Decode()); break;

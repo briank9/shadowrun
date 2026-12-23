@@ -1,0 +1,1 @@
+0076c420	100.0	1500	16	default	improved from 53.4%: MATCH. Early cleanups stay apart without a barrier once language and session index are named int locals, glyph cases break instead of return (stack slots), second range test written as one unsigned compare. No no-code knobs. Seconds estimated

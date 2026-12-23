@@ -1,5 +1,8 @@
-// STATUS: 51.0% Moved idCopy = id before spec.SetSkillFields(statsId) to match XUserReadStats arg push order; EBP GP-reg allocation still differs.
+// STATUS: MATCH
+// DOES: [Network] Syncs the local user's changed properties and contexts to Live and refreshes the user's skill rating.
 // Local-user property and context sync, followed by the asynchronous skill read.
+// NOTE: J_ joins and the USER_LOG_J / USER_LOG_F spellings only steer register choice; byte-proven, original wording unknown.
+// NOTE: the log macro must be a plain block: do { } while (0) counts as a loop and puts the EH state -1 in ebp.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -8,6 +11,8 @@ struct LogObj {
     int pad_0;
     LogCfg* cfg;                                 // +4
     int level;                                   // +8
+    int Threshold() const { return cfg->level; }
+    int Level() const { return level; }
     void Assign(int, const char*);               // 0x633920
     LogObj(int a, const char* n) { Assign(a, n); }
 };
@@ -93,8 +98,15 @@ extern "C" unsigned long __stdcall XUserReadStats(
     unsigned titleId, unsigned users, UserId* ids, unsigned views, Spec* specs,
     unsigned long* size, Results* results, void* overlapped);
 
+struct LARGE_ { unsigned long lo; };
+template<class T> __forceinline T J2(const T& x) { return x ? x : x; }
+template<class T> __forceinline T J3(T x) { T y = x ? x : x; return y ? y : y; }
+__forceinline unsigned long PC(const unsigned long& x) { return x; }
+__forceinline unsigned long PV(unsigned long x) { unsigned long y = x; return y; }
+__forceinline unsigned long PP(const unsigned long* x) { return *x; }
 extern LogObj *g_first, *g_refresh, *g_startError, *g_resultError, *g_skill, *g_srm, *g_empty;
-#define USER_LOG(slot, priority, channel, ...) do { \
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+#define USER_LOG(slot, priority, channel, ...) { \
     LogObj* p = slot; \
     if (!p) { \
         GetCS()->Enter(); \
@@ -109,7 +121,41 @@ extern LogObj *g_first, *g_refresh, *g_startError, *g_resultError, *g_skill, *g_
     int threshold = p->cfg->level; \
     if (p->level >= threshold) \
         Log_FormatMessage(p, __VA_ARGS__); \
-} while (0)
+}
+
+#define USER_LOG_J(slot, priority, channel, ...) { \
+    LogObj* p = slot; \
+    if (!p) { \
+        GetCS()->Enter(); \
+        p = slot; \
+        if (!p) { \
+            static LogObj s(priority, channel); \
+            p = &s; \
+            slot = p; \
+        } \
+        GetCS()->Leave(); \
+    } \
+    int threshold = J_(p->cfg->level); \
+    if (p->level >= threshold) \
+        Log_FormatMessage(p, __VA_ARGS__); \
+}
+
+#define USER_LOG_F(slot, priority, channel, ...) { \
+    LogObj* p = slot; \
+    if (!p) { \
+        GetCS()->Enter(); \
+        p = slot; \
+        if (!p) { \
+            static LogObj s(priority, channel); \
+            p = &s; \
+            slot = p; \
+        } \
+        GetCS()->Leave(); \
+    } \
+    int threshold = p->Threshold(); \
+    if (p->Level() >= threshold) \
+        Log_FormatMessage(p, __VA_ARGS__); \
+}
 
 namespace Netlib {
 struct LocalUser {
@@ -169,18 +215,22 @@ void Netlib::LocalUser::UpdateTimers()
                          index, now.lo, last.lo);
             }
             last.Assign(now);
-            idCopy = id;
-            spec.SetSkillFields(statsId);
+            spec.viewId = statsId;
+            spec.count = 3;
+            spec.ids[0] = 0x3f;
+            spec.ids[1] = 0x40;
+            spec.ids[2] = 0x3d;
+            idCopy = J_(id);
             resultSize = 0;
             XUserReadStats(0, 1, &idCopy, 1, &spec, &resultSize, 0, 0);
             Allocator* alloc = g_alloc;
             results = (Results*)alloc->Alloc(resultSize, MemTag(0x4e));
-            __declspec(align(64)) unsigned long r = XUserReadStats(0, 1, &idCopy, 1, &spec, &resultSize, results, job.Begin());
+            unsigned long r = XUserReadStats(0, 1, &idCopy, 1, &spec, &resultSize, results, job.Begin());
             if (r != 0x3e5) {
                 job.Reset();
                 Allocator* owner = g_alloc;
                 owner->Free(results, MemTag(0x4e));
-                USER_LOG(g_startError, 1, "local-user",
+                USER_LOG_F(g_startError, 1, "local-user",
                          "unable to read local user skill, XUserReadStats returned 0x%x", r);
             }
         }
@@ -189,11 +239,11 @@ void Netlib::LocalUser::UpdateTimers()
     if (request->pending && request->IsDone()) {
         int r = request->Result();
         if (r) {
-            USER_LOG(g_resultError, 2, "local-user",
+            USER_LOG_J(g_resultError, 2, "local-user",
                      "unable to read local user skill, XUserReadStats returned 0x%x", r);
         } else if (results->views && results->count > 0) {
-            if (results->Get(0).type == 3)
-                deviation = results->Get(0).f;
+            if (results->views->rows->columns[0].type == 3)
+                deviation = results->views->rows->columns[0].f;
             else
                 deviation = 0.0;
             if (results->Get(1).type == 3)
@@ -207,11 +257,11 @@ void Netlib::LocalUser::UpdateTimers()
             // Keep the argument order of the original call despite the labels in its format string.
             USER_LOG(g_skill, 1, "skill", "Skill> Read user skill: Sigma=%f, Mu=%f, TrueSkill=%ld",
                      mean, deviation, skill);
-            USER_LOG(g_srm, 1, "srm:trueskill", "%S,%f,%f,%d", name, float(mean), float(deviation), int(skill));
-            rating = int(skill);
+            USER_LOG_J(g_srm, 1, "srm:trueskill", "%S,%f,%f,%d", name, float(mean), float(deviation), int(skill));
+            rating = J_((int&)skill);
             dirty = false;
         } else {
-            USER_LOG(g_empty, 3, "local-user", "unexpected empty stats results when reading local player skill");
+            USER_LOG_J(g_empty, 3, "local-user", "unexpected empty stats results when reading local player skill");
         }
         Allocator* owner = g_alloc;
         owner->Free(results, MemTag(0x4e));
