@@ -1,0 +1,1 @@
+00466740	98.6	900	4	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: knobs 81 variants + 9 sink forms (slot index local, ternary, negated if, split --/++, separate modulo, do-while/no pass loop) all identical code; ebx/ebp swap and final flag slots left

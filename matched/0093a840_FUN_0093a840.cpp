@@ -1,4 +1,6 @@
-// STATUS: 76.3% (38/38B; cached int g = g_hk_next_195a208 in hkIdBase removes id8 reload)
+// STATUS: 89.5% partial: _ReadWriteBarrier before the counter store fixes the xor/id order; vptr store still lands after the global store (orig: before)
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 extern int g_hk_next_195a208;
 struct hkIdBase {
     unsigned char flag4;
@@ -7,6 +9,7 @@ struct hkIdBase {
         int g = g_hk_next_195a208;
         id8 = g;
         flag4 = 0;
+        _ReadWriteBarrier();
         g_hk_next_195a208 = g + 1;
     }
 };
