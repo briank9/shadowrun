@@ -1,53 +1,68 @@
-// STATUS: 5.4% x87 code (/O2 /Gy /EHsc), temps spilled as volatile; push ebp frame and the operand order still differ
-// Physics_ApplyClampedImpulseScalar: two bodies (+0x20 vel-like, +0x30 inv-mass-like), clamped scalar impulse.
-// cdecl, 6 args; args 1,2 unused.
-struct Body {
-  char pad_0[0x20];
-  float p0, p1, p2;
-  float q0, q1, q2;
+// STATUS: MATCH
+// Stock Havok form. Per-site copies setMul4A/add3A, unused const float& refs and `x.y = x.y` are no-code x87 operand order knobs.
+// FLAGS: /O2 /Gy
+#include <math.h>
+#pragma intrinsic(fabs)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct __declspec(align(16)) hkVector4 {
+    float x, y, z, w;
+    __forceinline float& operator()(int i) { return (&x)[i]; }
+    __forceinline const float& operator()(int i) const { return (&x)[i]; }
+    __forceinline void setMul4A(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; J_(&w)[0] = a.w * b.w; }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+    __forceinline void add4(const hkVector4& a) { const float& q0 = a.x; const float& q1 = a.x; x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline void setMul4(float r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void add3A(const hkVector4& a) { x += J_(&a.x)[0]; y += a.y; z += a.z; }
+    __forceinline void add3(const hkVector4& a) { x += a.x; y += a.y; z += a.z; }
+    __forceinline float horizontalAdd3() const { return x + y + z; }
+};
+
+struct Accum {
+    char pad[0x20];
+    hkVector4 ang;      // +0x20
+    hkVector4 invMass;  // +0x30
+};
+
+struct Jac {
+    hkVector4 ang0;     // w = invJacDiag
+    hkVector4 ang1;     // w = rhs
+    float maxImpulse;   // +0x20
 };
 
 // FUNCTION: 00c0a580
-void Physics_ApplyClampedImpulseScalar(int a1, int a2, float* c, Body* A, Body* B, float* out) {
-  volatile float t0 = A->p0 * c[0];
-  volatile float t3 = c[4] * B->p0;
-  volatile float s1 = t3 + t0;
-  volatile float t1 = A->p1 * c[1];
-  volatile float t4 = c[5] * B->p1;
-  volatile float s2 = t4 + t1;
-  volatile float t2 = A->p2 * c[2];
-  volatile float t5 = c[6] * B->p2;
-  volatile float s3 = t5 + t2;
-  volatile float sum = s1 + s2;
-  volatile float S = sum + s3;
-  volatile float d = c[7] - S;
-  volatile float v0 = d * c[3];
-  volatile float v = v0;
-  volatile float a = v < 0.0f ? -v : v;
-  if (a < c[8]) {
-    out[1] = 1.0f;
-  } else {
-    float f = c[8] / a;
-    v = v * f;
-    out[1] = f;
-  }
-  volatile float q0 = A->q0 * v;
-  volatile float q1 = A->q1 * v;
-  volatile float q2 = A->q2 * v;
-  volatile float q3 = B->q0 * v;
-  volatile float q4 = B->q1 * v;
-  volatile float q5 = B->q2 * v;
-  volatile float i0 = c[0] * q0;
-  volatile float i1 = c[1] * q1;
-  volatile float i2 = c[2] * q2;
-  volatile float i3 = q3 * c[4];
-  volatile float i4 = c[5] * q4;
-  volatile float i5 = c[6] * q5;
-  A->p0 = A->p0 + i0;
-  A->p1 = A->p1 + i1;
-  A->p2 = A->p2 + i2;
-  B->p0 = B->p0 + i3;
-  B->p1 = B->p1 + i4;
-  B->p2 = B->p2 + i5;
-  *out = v + *out;
+void Physics_ApplyClampedImpulseScalar(int a1, int a2, const Jac& jac, Accum& a, Accum& b, float* out)
+{
+    hkVector4 x; x.setMul4A(a.ang, jac.ang0);
+    hkVector4 y; y.setMul4(b.ang, jac.ang1);
+    x.add4(y);
+    float s = x.horizontalAdd3();
+    float r = jac.ang1.w - s;
+    x.y = x.y;
+    const float& u5_0 = a.ang.x;
+    const float& u5_1 = a.ang.x;
+    const float& u5_2 = a.ang.x;
+    const float& u5_3 = a.ang.x;
+    const float& u5_4 = a.ang.x;
+    const float& u5_5 = a.ang.x;
+    float imp = r * jac.ang0.w;
+    float ai = (float)fabs(imp);
+    const float& u7_0 = a.ang.x;
+    const float& u7_1 = a.ang.x;
+    const float& u7_2 = a.ang.x;
+    const float& u7_3 = a.ang.x;
+    if (ai > jac.maxImpulse) {
+        float f = jac.maxImpulse / ai;
+        imp = imp * f;
+        out[1] = f;
+    } else {
+        out[1] = 1.0f;
+    }
+    hkVector4 ia; ia.setMul4(imp, a.invMass);
+    hkVector4 ib; ib.setMul4(imp, b.invMass);
+    ia.mul4(jac.ang0);
+    ib.mul4(jac.ang1);
+    a.ang.add3A(ia);
+    b.ang.add3(ib);
+    out[0] += imp;
 }

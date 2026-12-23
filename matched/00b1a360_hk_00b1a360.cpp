@@ -1,103 +1,142 @@
-// STATUS: 8.4% partial (large stack collector layout & loop scheduling differ)
-// FUNCTION: 00b1a360
-// FLAGS: /O2 /Gy /EHs-c-
-struct B1A3_Agent {
+// STATUS: MATCH (hkProcessCollisionOutput filled in place; swept transform reached through a motion-state pointer)
+// FLAGS: /O2 /Gy /GS-
+// hkContinuousSimulation: re-collide all agents of one entity up to a TOI time.
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 { hkReal x, y, z, w; };
+
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct MS { char a[0x40]; char b[0x40]; };
+void hkSweptTransform_lerp2(const void* swept, float t, void* out);
+struct hkStepInfo {
+    hkReal m_startTime;
+    hkReal m_endTime;
+    hkReal m_deltaTime;
+    hkReal m_invDeltaTime;
+
+    __forceinline void setEnd(hkReal end) {
+        m_endTime = end;
+        hkReal dt = end - m_startTime;
+        m_deltaTime = dt;
+        m_invDeltaTime = (0.0f < dt) ? 1.0f / dt : 0.0f;
+    }
+};
+
+struct hkCollisionQualityInfo { char m_useContinuousPhysics; char pad[0x3b]; };
+
+struct hkCollisionDispatcher {
+    char pad0[0x1b10];
+    hkCollisionQualityInfo m_quality[4];
+    char pad1c00[0x2c];
+    int m_config;                                   // 0x1c2c
+};
+
+struct hkProcessCollisionInput {
+    hkCollisionDispatcher* m_dispatcher;
+    int pad04[3];
+    char m_useContinuous;                           // 0x10
+    char pad11[15];
+    hkStepInfo m_stepInfo;                          // 0x20
+    int* m_config;                                  // 0x30
+};
+
+struct hkProcessCdPoint { hkVector4 a, b, c; };
+
+struct hkProcessCollisionOutput {
+    hkProcessCdPoint* m_firstFreeContactPoint;
+    void* m_constraintOwner;
+    hkProcessCdPoint m_contactPoints[256];
+    struct Toi {
+        hkVector4 m_contactPoint[2];
+        hkReal m_time;
+        int m_rest[11];
+    } m_toi;
+    void* m_potentialContacts;
+
+    
+};
+
+struct hkCollidable;
+struct hkContactMgr {
     virtual void vf00();
     virtual void vf04();
     virtual void vf08();
     virtual void vf0C();
     virtual void vf10();
-    virtual void vf14(void* a, void* b, void* c, void* d);
+    virtual void processContact(hkCollidable* a, hkCollidable* b, hkProcessCollisionInput* in, hkProcessCollisionOutput* out);
 };
 
-struct B1A3_Collidable {
+struct hkAgentNnEntry {
     char pad00[0x0c];
-    B1A3_Agent* m_agent;
-    unsigned char m_type;
+    hkContactMgr* m_contactMgr;
+    unsigned char m_quality;                        // 0x10
     char pad11[3];
-    void* m_14;
-    void* m_18;
+    hkCollidable* m_collidableA;
+    hkCollidable* m_collidableB;
 };
 
-struct B1A3_Pair {
-    B1A3_Collidable* m_a;
-    char* m_b;
+struct hkEntity;
+struct hkCollidable {
+    char pad00[0x10];
+    signed char m_ownerOffset;
+    __forceinline hkEntity* getOwner() { return (hkEntity*)((char*)this + m_ownerOffset); }
 };
 
-struct B1A3_Island {
+struct hkCollisionEntry { hkAgentNnEntry* m_agentEntry; hkCollidable* m_partner; };
+
+struct hkEntity {
     char pad00[0x34];
-    B1A3_Pair* m_pairs;
-    int m_numPairs;
-    char pad3C[0x54];
-    int m_90;
+    hkCollisionEntry* m_entries;
+    int m_numEntries;
+    char pad3c[0x68 - 0x3c];
+    unsigned short m_index;                         // 0x68
+    char pad6a[0x90 - 0x6a];
+    void* m_constraintOwner;                        // 0x90
+    char pad94[0xa8 - 0x94];
+    char m_motionType;                              // 0xa8
+    char pada9[7];
+    char m_transform[0x40];                         // 0xb0
+    char m_sweptTransform[0x40];                    // 0xf0
 };
 
-struct B1A3_Input {
-    unsigned char* m_base;
-    int pad04[3];
-    unsigned char m_10;
-    char pad11[15];
-    float m_20;
-    float m_24;
-    float m_28;
-    float m_2c;
-    unsigned char* m_30;
-};
+struct hkArrayU8 { unsigned char* m_data; __forceinline unsigned char& operator[](int i) { return m_data[i]; } };
 
-struct __declspec(align(16)) B1A3_Collector {
-    unsigned char* m_cur;
-    int m_max;
-    unsigned char m_buf[12320];
-    int m_end_f0;
-    char pad[0x2c];
-    int m_last;
-};
+void hkAgentNnMachine_ProcessAgent(hkAgentNnEntry* e, hkProcessCollisionInput* in, hkProcessCollisionOutput* out, hkContactMgr* mgr);
+void hkSweptTransform_lerp2(const void* swept, hkReal t, void* out);
 
-extern "C" void __cdecl FUN_00b18550(B1A3_Collidable*, B1A3_Input*, B1A3_Collector*, B1A3_Agent*);
-extern "C" void __cdecl Quat_SlerpPose(void*, float, void*);
+// FUNCTION: 00b1a360
+void hk_00b1a360(hkEntity* entity, int minQuality, hkProcessCollisionInput* input, hkReal t, hkArrayU8& states) {
+    hkStepInfo saved = input->m_stepInfo;
+    input->m_stepInfo.setEnd(t);
 
-void __cdecl hk_00b1a360(B1A3_Island* island, int minType, B1A3_Input* input, float t, unsigned char** flags) {
-    float old20 = input->m_20;
-    float old24 = input->m_24;
-    float old28 = input->m_28;
-    float old2c = input->m_2c;
-    input->m_24 = t;
-    float dt = t - input->m_20;
-    input->m_28 = dt;
-    input->m_2c = (dt <= 0.0f) ? 0.0f : (1.0f / dt);
-
-    for (int i = 0; i < island->m_numPairs; ++i) {
-        B1A3_Pair* pair = &island->m_pairs[i];
-        if (minType <= (int)pair->m_a->m_type) {
-            char* ent = pair->m_b + pair->m_b[0x10];
-            if (ent[0xa8] != 7) {
-                unsigned short idx = *(unsigned short*)(ent + 0x68);
-                unsigned char* fl = *flags + idx;
-                if (*fl == 8) {
-                    continue;
-                }
-                if (*fl == 0) {
-                    *fl = 1;
-                    Quat_SlerpPose(ent + 0xf0, t, ent + 0xb0);
-                }
-            }
-            B1A3_Collector col;
-            col.m_cur = col.m_buf;
-            col.m_max = island->m_90;
-            col.m_end_f0 = 0x7f7fffee;
-            col.m_last = 0;
-            B1A3_Collidable* a = pair->m_a;
-            input->m_30 = input->m_base + 0x1c2c;
-            input->m_10 = *(unsigned char*)(input->m_base + 0x1b10 + (int)(signed char)a->m_type * 0x3c);
-            FUN_00b18550(a, input, &col, a->m_agent);
-            if (col.m_cur != col.m_buf) {
-                a->m_agent->vf14(a->m_14, a->m_18, input, &col);
-            }
+    for (int i = 0; i < entity->m_numEntries; i++) {
+        hkCollisionEntry* __restrict cp = &entity->m_entries[i];
+        hkCollisionEntry& ce = *cp;
+        if (minQuality > ce.m_agentEntry->m_quality) {
+            continue;
+        }
+        hkEntity* other = ce.m_partner->getOwner();
+        if (other->m_motionType != 7 && states[other->m_index] == 8) {
+            continue;
+        }
+        if (other->m_motionType != 7 && states[other->m_index] == 0) {
+            states[other->m_index] = 1;
+            MS* ms = (MS*)other->m_transform;
+            hkSweptTransform_lerp2(ms->b, t, ms->a);
+        }
+        hkProcessCollisionOutput output;
+        output.m_toi.m_time = 3.40282e+38f;
+        hkAgentNnEntry* e = J_(&ce)->m_agentEntry;
+        output.m_constraintOwner = J_(entity->m_constraintOwner);
+        output.m_firstFreeContactPoint = &output.m_contactPoints[0];
+        input->m_config = &input->m_dispatcher->m_config;
+        int qi = (signed char)e->m_quality;
+        output.m_potentialContacts = 0;
+        input->m_useContinuous = input->m_dispatcher->m_quality[qi].m_useContinuousPhysics;
+        hkAgentNnMachine_ProcessAgent(e, input, &output, J_(e->m_contactMgr));
+        if (output.m_firstFreeContactPoint != &output.m_contactPoints[0]) {
+            e->m_contactMgr->processContact(e->m_collidableA, e->m_collidableB, input, &output);
         }
     }
 
-    input->m_20 = old20;
-    input->m_24 = old24;
-    input->m_28 = old28;
-    input->m_2c = old2c;
+    input->m_stepInfo = saved;
 }

@@ -1,32 +1,29 @@
-// STATUS: 83.2% exact 416/416B (fld/fmul/lea ordering on DAT_00fcdb70)
-// FUNCTION: 00a6c1a0
+// STATUS: MATCH
+// hkBoxShape::convertVertexIdsToVertices: out = halfExtents * sign table[id], w = id with 0.5 exponent tag (setInt24W)
 // FLAGS: /O2 /Gy /EHs-c-
-struct __declspec(align(16)) hkVec4 {
+struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) {
+        x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w;
+    }
+    __forceinline void setInt24W(int v) { *(int*)&w = v | 0x3f000000; }
 };
 
-struct A6C1_Pair {
-    float x, y;
-};
-
-extern const A6C1_Pair DAT_00fcdb70[];
+struct VertexSign { float a, b; };             // ids address the sign table in 8-byte steps
+extern const VertexSign g_boxVertexSigns[];    // 0x00fcdb70
 
 struct hkBoxShape {
     char pad00[0x20];
-    hkVec4 m_halfExtents;
+    hkVector4 m_halfExtents;   // +0x20
 
-    void __thiscall vf0C(const unsigned short* ids, int numIds, hkVec4* out);
+    void vf0C(const unsigned short* ids, int numIds, hkVector4* out);
 };
 
-void __thiscall hkBoxShape::vf0C(const unsigned short* ids, int numIds, hkVec4* out) {
-    int rem = numIds - 1;
-    for (; rem >= 0; --rem) {
-        const float* e = &DAT_00fcdb70[ids[0]].x;
-        out->x = m_halfExtents.x * e[0];
-        out->y = e[1] * m_halfExtents.y;
-        out->z = e[2] * m_halfExtents.z;
-        out->w = e[3] * m_halfExtents.w;
-        *(unsigned int*)&out->w = ids[0] | 0x3f000000u;
+// FUNCTION: 00a6c1a0
+void hkBoxShape::vf0C(const unsigned short* ids, int numIds, hkVector4* out) {
+    for (int i = numIds - 1; i >= 0; i--) {
+        out->setMul4(*(const hkVector4*)&g_boxVertexSigns[ids[0]], m_halfExtents);
+        out->setInt24W(ids[0]);
         ids++;
         out++;
     }

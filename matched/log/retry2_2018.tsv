@@ -1,0 +1,3 @@
+00b1a360	100.0	245	18	/O2 /Gy /GS-	improved from 8.4%: MATCH; hkContinuousSimulation re-collide loop, stock hkProcessCollisionOutput, pointer joins + __restrict entry pointer
+004ba2d0	100.0	0	0	default	unchanged: already MATCH
+005591c0	100.0	245	13	/O2 /Gy	improved from 13.9%: MATCH; was wrongly marked COMPILER 1310, VS2005; sister 00557b90
