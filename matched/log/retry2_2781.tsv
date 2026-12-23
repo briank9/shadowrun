@@ -1,0 +1,1 @@
+00562230	100.0	640	16	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 16.6%: MATCH; map code ported from 005617c0, inline Elem ctor, if (k < 3) around the copy loop, Find(key, obj&) and << 0 temp (16 cl runs, ~130 variants)

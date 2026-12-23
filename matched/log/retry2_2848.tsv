@@ -1,0 +1,1 @@
+0049fc30	100.0	73	5	default	improved from 45.1%: MATCH; ported 004a0bd0 (Vec3 by value, member refs + operator[]), named delta before WrapAngle, target - angle in fabs
