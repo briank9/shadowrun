@@ -1,0 +1,1 @@
+005750d0	85.6	1200	569	default	improved from 82.4%: the record index is a variable of its own and the record is not bound to a reference, which gives the separate add eax,-1. Left: the original loads the context parameter into ebx where the search paths join (we load it in both calls), and two float conversions are in the other order. Seconds estimated, compiles counted

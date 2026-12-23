@@ -1,7 +1,6 @@
-// STATUS: 99.8% - one register: the input of the next entry is loaded into eax, the original uses ecx
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
 // DOES: [Data] Loads a control scheme: resizes the binding list and creates a mouse, joystick axis or joystick action binding for each entry of the profile.
-// NOTE: the input of the next entry is read through a volatile pointer to keep the load separate from the compare.
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);
@@ -138,9 +137,10 @@ void ControllerProfile::vf0F(Table* table, int dev)
         } else if (IsStick(input)) {
             Binding* binding = 0;
             if (i + 1 < n) {
+                const Entry* e = &entries.data[i];
+                int other = e[1].input;
                 int second = entries.data[i + 1].action;
-                volatile int* pi = &entries.data[i + 1].input;
-                if (*pi == input) {
+                if (other == input) {
                     binding = new DirectX::JoystickAxisBinding("", dev, action, x, y, 1.0f, second);
                     skip = true;
                 }

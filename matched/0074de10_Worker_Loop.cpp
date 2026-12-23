@@ -1,4 +1,6 @@
-// STATUS: 52.6% frame layout: original gives 5 lock guards + 3 iterators distinct slots, keeps a dead int[4]{0,1,3,6} and a 0 store at [esp+0x14], 0 kept in edi (Sleep in ebx); /EHa gives distinct guard slots but wrong state stores
+// STATUS: 99.3% same code and length; only 8 stack displacements differ (the deadline shares a slot with the last lock guard instead of the third iterator)
+// DOES: [Objects] Shuts the game world down: waits up to 60 seconds for pending work, empties the object caches, signals the worker threads to stop, clears the players and lists, and removes the class load callbacks.
+// NOTE: no-code knob: Touch2 and the range check in Counts::At are inline tests that are always false; they only keep the dead stores of 0 and of the count table that the original also has.
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);
@@ -108,6 +110,9 @@ struct VObj {
 extern VObj* g_vobj;                              // 0x12790c4
 VObj* Global_GetDat01959DE8();                    // 0x8a3160
 
+void Array_IndexError(const int* data, int index);
+struct Counts { int n[4]; Counts() { n[0] = 0; n[1] = 1; n[2] = 3; n[3] = 6; }
+    __forceinline const int& At(int k) const { if (k < 0 || k >= 4) Array_IndexError(n, k); return n[k]; } };
 struct Mode {
     virtual void v00();
     virtual void v01();
@@ -128,9 +133,9 @@ struct Mode {
     int f28;            // +0x28
     void SetMode(int md) {
         mode = md;
-        int counts[4] = { 0, 1, 3, 6 };
+        Counts counts;
         int i = f24;
-        if (i >= counts[mode])
+        if (i >= counts.At(md))
             i = 0;
         f28 = i;
         f30();
@@ -192,9 +197,20 @@ struct Worker {
     void Loop(bool shutdown);
 };
 
+void Escape(volatile int* p);
+__forceinline void Touch2(volatile int* p, bool b) { if (b) Escape(p); }
+__forceinline void ClearSlots()
+{
+    int dead = 0;
+    Touch2(&dead, false);
+    for (int i = 0; i < 91; i++) {
+        if (g_slots->b[i] <= 0)
+            g_slots->a[i] = 0;
+    }
+}
 __forceinline void Drain(Cache* c)
 {
-    __declspec(align(8)) CacheIter it(c);
+    CacheIter it(c);
     it.Reset();
     for (Item* e = it.Next(); e != 0; e = it.Next()) {
         it.Release();
@@ -224,11 +240,7 @@ void Worker::Loop(bool shutdown)
     Item* e = 0;
     if (f230)
         Stop230();
-    int i;
-    for (i = 0; i < 91; i++) {
-        if (g_slots->b[i] <= 0)
-            g_slots->a[i] = 0;
-    }
+    ClearSlots();
     if (g_sync) {
         g_sync->ResetLists();
         while (g_sync->busy)
@@ -237,7 +249,7 @@ void Worker::Loop(bool shutdown)
     if (g_slotTables)
         g_slotTables->Reset();
     Players* pl = g_players;
-    __declspec(align(8)) CacheIter it1(&pl->c9c);
+    CacheIter it1(&pl->c9c);
     it1.Reset();
     for (e = it1.Next(); e != 0; e = it1.Next()) {
         it1.Release();
@@ -245,14 +257,14 @@ void Worker::Loop(bool shutdown)
     }
     pl->c9c.Clear();
     pl->Unlink();
-    __declspec(align(8)) CacheIter it2(&pl->cac);
+    CacheIter it2(&pl->cac);
     it2.Reset();
     for (e = it2.Next(); e != 0; e = it2.Next()) {
         it2.Release();
         e->SetFlagAndUpdate();
     }
     pl->cac.Clear();
-    __declspec(align(8)) CacheIter it3(&pl->cbc);
+    CacheIter it3(&pl->cbc);
     it3.Reset();
     for (e = it3.Next(); e != 0; e = it3.Next()) {
         it3.Release();
@@ -273,14 +285,7 @@ void Worker::Loop(bool shutdown)
     if (Global_GetDat01959DE8())
         Global_GetDat01959DE8()->f1c();
     F70d690();
-    Mode* m = g_mode;
-    m->mode = 1;
-    int counts[4] = { 0, 1, 3, 6 };
-    int j = m->f24;
-    if (j >= counts[m->mode])
-        j = 0;
-    m->f28 = j;
-    m->f30();
+    g_mode->SetMode(1);
     if (pl->f10d)
         pl->f78();
     else

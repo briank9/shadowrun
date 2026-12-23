@@ -1,6 +1,7 @@
-// STATUS: 50.0% link scan and flag-copy registers differ, shifting the vector push paths
+// STATUS: MATCH
 // Final epilogue runs through 0x606334 (1093 bytes).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Turns a path of AI map nodes into a list of packed points: finds the link between each pair of nodes, adds its point with the flags of that link type, and computes the path length.
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -21,7 +22,7 @@ struct Pt {
   unsigned packed;
   Flags fl;
   Pt() {}
-  Pt(unsigned v, const Flags& f) : packed(v), fl(f) {}
+  Pt(const unsigned& v, const Flags& f) { packed = v; fl = f; }
 };
 template<> inline void std::allocator<Pt>::deallocate(Pt* p, size_t) { Mem_FreeOrRelease(p, g_heap); }
 
@@ -67,35 +68,34 @@ void AIMap_NodePath::vf03() {
   result.push_back(origin);
   for (unsigned i = 1; i < n; ++i) {
     MapData* prev = AIMap_GetData(nodes[i-1]);
-    int id = AIMap_GetData(nodes[i])->id;
-    Elem* e = prev->e;
+    MapData* cur = AIMap_GetData(nodes[i]);
     for (int j = 0; j < 10; ++j) {
-      if (e[j].id == id) {
-        e[j].Flush(result);
+      if (prev->e[j].id == cur->id) {
+        prev->e[j].Flush(result);
         goto next;
       }
     }
     for (int j = 0; j < 3; ++j) {
-      if (prev->a[j] == id) {
-        result.push_back(Pt(AIMap_GetData(prev->a[j])->packed, g_a));
+      if (prev->a[j] == cur->id) {
+        int key = prev->a[j]; MapData* m = AIMap_GetData(key); result.push_back(Pt(m->packed, g_a));
         goto next;
       }
     }
     if (Bit(0)) for (int j = 0; j < 6; ++j) {
-      if (prev->b[j] == id) {
-        result.push_back(Pt(AIMap_GetData(prev->b[j])->packed, g_b));
+      if (prev->b[j] == cur->id) {
+        int key = prev->b[j]; MapData* m = AIMap_GetData(key); result.push_back(Pt(m->packed, g_b));
         goto next;
       }
     }
     if (Bit(2)) for (int j = 0; j < 6; ++j) {
-      if (prev->d[j] == id) {
-        result.push_back(Pt(AIMap_GetData(prev->d[j])->packed, g_d));
+      if (prev->d[j] == cur->id) {
+        int key = prev->d[j]; MapData* m = AIMap_GetData(key); result.push_back(Pt(m->packed, g_d));
         goto next;
       }
     }
     if (Bit(1)) for (int j = 0; j < 10; ++j) {
-      if (prev->c[j] == id) {
-        result.push_back(Pt(AIMap_GetData(prev->c[j])->packed, g_c));
+      if (prev->c[j] == cur->id) {
+        int key = prev->c[j]; MapData* m = AIMap_GetData(key); result.push_back(Pt(m->packed, g_c));
         goto next;
       }
     }
