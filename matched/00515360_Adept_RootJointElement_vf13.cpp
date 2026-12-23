@@ -1,4 +1,5 @@
-// STATUS: 77.5% byte score from ReleaseIfValid (hh reused as Release index) + knobs J_(e.tag); insn only 83.6 - the cleaner 51.7% base (insn 91.2, one +0x20c reload vs orig mov eax,ecx) is matched/scratch/retry2_2107_00515360_orig.cpp
+// STATUS: MATCH
+// IsValidB: volatile stores into the entry copy, but the tag is read back NON-volatile as (u64 at e) >> 32: the store+reload stays and the handle load is reused by the next Resolve.
 // Adept::RootJointElement::vf13: JointElement::vf13, then releases every live handle reference in the element array
 // (+0x1f0, ushort count +0x1f4), the single reference +0x20c and the array at +0x230 (ushort count +0x234).
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -35,27 +36,14 @@ __forceinline RefObj* ResolveB(HandleEntry* p, unsigned h) {
   return 0;
 }
 
+typedef unsigned __int64 U64;
+union HU { HandleEntry s; U64 v; struct { unsigned lo, hi; } w; unsigned a[2]; };
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
+void ExtE(void*);
 struct HRef {
   unsigned h;
   __forceinline bool IsValid() { return ResolveA(&g_HandleTable[h & 0xffff], h) != 0; }
-  __forceinline bool IsValidB() { return ResolveB(&g_HandleTable[h & 0xffff], h) != 0; }
-  __forceinline void ReleaseIfValid() {
-    volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
-    RefObj* o = q->obj; unsigned t = q->tag;
-    volatile HandleEntry e;
-    e.obj = o;
-    unsigned hh = h;
-    e.tag = t;
-    unsigned __int64 a = J_(e.tag);
-    unsigned __int64 b = hh;
-    RefObj* r = 0; if (a == b) r = e.obj; if (r != 0) {
-      RefObj* p = ResolveB(&g_HandleTable[hh & 0xffff], h);
-      if (p != 0 && InterlockedDecrement(&p->refs) == 0) p->Destroy();
-      h = 0;
-    }
-  }
-
+  __forceinline bool IsValidB() { volatile HandleEntry* q = &g_HandleTable[h & 0xffff]; RefObj* o = q->obj; unsigned t = q->tag; HandleEntry e; ((volatile HandleEntry&)e).obj = o; *(volatile unsigned*)&e.tag = t;  U64 a = *(U64*)&e >> 32; U64 b = h; RefObj* r = 0; if (a == b) r = e.obj; return r != 0; }
   __forceinline void Release() {
     RefObj* p = ResolveB(&g_HandleTable[h & 0xffff], h);
     if (p != 0 && InterlockedDecrement(&p->refs) == 0) p->Destroy();
@@ -84,7 +72,7 @@ void RootJointElement::vf13() {
   for (int i = 0; i < n; i++) {
     if (elemArray[i].IsValid()) elemArray[i].Release();
   }
-  ref_20c.ReleaseIfValid();
+  if (ref_20c.IsValidB()) ref_20c.Release();
   n = count_234;
   for (int i = 0; i < n; i++) {
     if (list_230[i].IsValid()) list_230[i].Release();

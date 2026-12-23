@@ -1,9 +1,10 @@
-// STATUS: 83.2% Enabled as forceinline if/int lv form; Id copy via SetIdT with address-taken t; name in address-taken local nm; J_(&g_network->players). Left: name in ebp and id param held in edi from entry (orig: name edi + spill, id reloaded)
+// STATUS: MATCH
+// The id pointer is taken as an unsigned and read volatile at its use: /GS makes no shadow copy of a non-pointer param, so it is loaded late from its own arg slot.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void* operator new(unsigned int size, int align);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;
-void ExtUseW(const wchar_t**);
+void ExtUseW(const wchar_t**); struct Id; void ExtUseV(void*); struct IdP { const Id* p; };
 int CheckBreak(const wchar_t* message);
 struct Id; void ExtUse(Id*);
 
@@ -122,7 +123,7 @@ struct botPlayer {
 };
 
 // FUNCTION: 008fbd40
-botPlayer* CreateBot(const PlayerIdentifier* player, const wchar_t* name, const Id* id, int index) {
+botPlayer* CreateBot(const PlayerIdentifier* player, const wchar_t* name, unsigned id, int index) {
     const wchar_t* nm = name;
     if (0) ExtUseW(&nm);
     botPlayer* bot = new (4) botPlayer(g_playerClass);
@@ -130,7 +131,7 @@ botPlayer* CreateBot(const PlayerIdentifier* player, const wchar_t* name, const 
     bot->player = *pid;
     { bool& q = bot->flag; q = false; }
     bot->SetName(name);
-    bot->SetIdT(*id);
+    bot->SetIdT(*(const Id*)*(volatile unsigned*)&id);
 
     LogChannel* channel = g_botAdded;
     if (!channel) {
