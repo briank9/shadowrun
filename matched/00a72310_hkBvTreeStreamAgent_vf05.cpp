@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Collides a shape with a bounding-volume tree and updates the list of child agents.
+// NAME: hkBvTreeStreamAgent::processCollision
 // Havok 4.5 hkpBvTreeStreamAgent::processCollision with hkpBvTreeAgent::calcAabbAndQueryTree inlined.
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
