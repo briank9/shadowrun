@@ -1,0 +1,3 @@
+0073e380	100.0	500	2	default	improved from 98.8%: MATCH; twin 0073e280 recipe: User* u local + J_(*pi) in the test + J_(size) in the store
+009444d0	95.9	600	5	default	unchanged: known dead end (mov ecx,esi before push eax at Equip vcall); about 100 more valid variants (return/param types, inline wrappers, joins, member pointer), noalias sweep flat
+00b4a0d0	100.0	400	2	/O2 /Gy /GS-	improved from 18.4%: MATCH; packfile header write helper: static noinline (options in eax, writer in edi), stock hkPackfileHeader ctor, hkRelocationInfo with 4 hkArrays + pointer

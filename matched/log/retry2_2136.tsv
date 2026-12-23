@@ -1,0 +1,1 @@
+0078a5d0	100.0	2400	13	default	improved from 72.6%: MATCH; componentwise sums from twin 00789d50 (97.7), then J_/getter leaves on b.x, c.x, d.x sums + const Vec2& off after temp + empty Vec2 ctor (about 5400 sink variants)
