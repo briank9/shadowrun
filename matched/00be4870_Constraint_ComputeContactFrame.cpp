@@ -1,102 +1,164 @@
-// STATUS: PARTIAL (6.9%, new from NOFILE)
-// FUNCTION: 0x00be4870
-// FLAGS: /O2 /Ob1 /Gy /GS-
+// STATUS: PARTIAL 99.89%
+// Exact size, all stack slots right. Left: the first two loads for the squared length of m_dirA are swapped
+// (original y then x). More in scratch/hard_contact/notes.md.
+// FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the solver row of a pulley joint: the pull directions on the two bodies, their effective mass, and how much the rope is too long or too short.
+// NAME: hk1dPulleyBuildJacobian
+// Havok constraint solver. The pulley atom 00be4f80 contains this function inlined.
+#include <math.h>
+typedef float hkReal;
+namespace hkMath {
+    inline hkReal sqrt(hkReal r) { return sqrtf(r); }
+    inline hkReal sqrtInverse(hkReal r) { return 1.0f / sqrtf(r); }
+}
+struct hkMatrix3;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v(0); y = v(1); z = v(2); w = v(3); }
+    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b(0); (*this)(1) = a(1) - b(1); (*this)(2) = a(2) - b(2); (*this)(3) = a(3) - b(3); }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) * b(0); (*this)(1) = a(1) * b(1); (*this)(2) = a(2) * b(2); (*this)(3) = a(3) * b(3); }
+    __forceinline void setMul4(hkReal r, const hkVector4& a) { (*this)(0) = r * a.x; (*this)(1) = r * a.y; (*this)(2) = r * a.z; (*this)(3) = r * a.w; }
+    __forceinline void mul4(const hkVector4& a) { (*this)(0) = a(0) * (*this)(0); (*this)(1) = a(1) * (*this)(1); (*this)(2) = a(2) * (*this)(2); (*this)(3) = a(3) * (*this)(3); }
+    __forceinline void mul4(const hkReal& r) { x *= r; y *= r; z *= r; w *= r; }
+    __forceinline void add4(const hkVector4& a) { (*this)(0) = (*this)(0) + a(0); (*this)(1) = (*this)(1) + a(1); (*this)(2) = (*this)(2) + a(2); (*this)(3) = (*this)(3) + a(3); }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+        x = v1(1) * v2(2) - v1(2) * v2(1); y = v1(2) * v2(0) - v1(0) * v2(2); z = v1(0) * v2(1) - v1(1) * v2(0); w = 0.0f;
+    }
+    __forceinline hkReal horizontalAdd3() const { return x + y + z; }
+    __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+    __forceinline hkReal length3() const { return hkMath::sqrt(lengthSquared3()); }
+    __forceinline hkReal lengthInverse3() const { hkReal l2 = (*this)(0) * (*this)(0) + (*this)(1) * (*this)(1) + (*this)(2) * (*this)(2); if (l2 != 0.0f) return hkMath::sqrtInverse(l2); return 0.0f; }
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
+    __forceinline void setRotatedDir(const hkMatrix3& m, const hkVector4& v);
+};
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline const hkReal& operator()(int r, int c) const { return (&m_col0)[c](r); }
+};
+__forceinline void hkVector4::setRotatedDir(const hkMatrix3& a, const hkVector4& v) {
+    const hkReal vx = v.x;
+    const hkReal vy = v.y;
+    const hkReal vz = v.z;
+    x = a.m_col0.x * vx + a.m_col1.x * vy + a.m_col2.x * vz;
+    y = a.m_col0.y * vx + a.m_col1.y * vy + a.m_col2.y * vz;
+    z = a.m_col0.z * vx + a.m_col1.z * vy + a.m_col2.z * vz;
+    w = 0.0f;
+}
+extern const hkVector4 g_vec1000;                       // 0x1164200
 
-#include <cmath>
+struct hkpVelocityAccumulator {
+    unsigned char m_type;
+    bool m_isIdentity;                                  // core space equals world space
+    char pad2[0x2e];
+    hkVector4 m_invMasses;                              // +0x30
+    hkVector4 m_centerOfMass;                           // +0x40
+    hkMatrix3 m_coreFromWorld;                          // +0x50
+};
+struct hkpConstraintQueryIn {
+    char pad0[8];
+    hkReal m_rhsFactor;                                 // +0x08
+    char padc[0x14];
+    hkReal m_virtMassFactor;                            // +0x20
+    char pad24[0xc];
+    const hkpVelocityAccumulator* m_bodyA;              // +0x30
+    const hkpVelocityAccumulator* m_bodyB;              // +0x34
+};
+struct hkp2LinJacobian {
+    hkVector4 m_linear[2];
+    hkVector4 m_angular[2];
+    __forceinline hkReal getAngularDiag(const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b) const {
+        hkVector4 t0; t0.setMul4(m_angular[0], m_angular[0]);
+        hkVector4 t1; t1.setMul4(m_angular[1], m_angular[1]);
+        t0.mul4(a.m_invMasses);
+        t1.mul4(b.m_invMasses);
+        t0.add4(t1);
+        return t0.horizontalAdd3();
+    }
+};
+struct hkpConstraintQueryOut { hkp2LinJacobian* m_jacobianSchemas; };
 
-extern "C" {
-extern float DAT_01164200;
-extern float DAT_01164204;
-extern float DAT_01164208;
-extern float DAT_0116420c;
+struct PulleyInfo {                                     // input of the pulley builder
+    hkVector4 m_pivots[2];                              // rope ends on the bodies
+    hkVector4 m_fixed[2];                               // where the rope runs over the pulley
+    hkReal m_ropeLength;
+    hkReal m_leverageOnBodyB;
+};
+struct PulleyRow {
+    hkVector4 m_unused;                                 // never written here
+    hkVector4 m_pivA, m_pivB;
+    hkVector4 m_dirA, m_dirB;
+    hkVector4 m_fixed[2];
+    hkReal m_ropeLength;
+    hkReal m_leverageOnBodyB;
+    hkReal m_rhsFactor;
+    hkReal m_virtMassFactor;
+};
+
+__forceinline void setAngular(hkVector4& out, const hkpVelocityAccumulator& body, const hkVector4& v)
+{
+    if (body.m_isIdentity) { out.x = v.x; out.y = v.y; out.z = v.z; out.w = 0.0f; }
+    else out.setRotatedDir(body.m_coreFromWorld, v);
 }
 
-struct hkVec4 {
-    float x, y, z, w;
-};
+__forceinline void buildRow(const PulleyRow& r, const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b, hkp2LinJacobian* jac, hkpConstraintQueryOut& out)
+{
+    hkVector4 linB; linB.setMul4(r.m_leverageOnBodyB, r.m_dirB);
+    jac->m_linear[0] = r.m_dirA;
+    jac->m_linear[1] = linB;
+    hkVector4 rA; rA.setSub4(r.m_pivA, a.m_centerOfMass);
+    hkVector4 rB; rB.setSub4(r.m_pivB, b.m_centerOfMass);
+    { hkVector4 c; c.setCross(rA, r.m_dirA); setAngular(jac->m_angular[0], a, c); }
+    { hkVector4 c; c.setCross(linB, rB); setAngular(jac->m_angular[1], b, c); }
+    const hkReal lev2 = r.m_leverageOnBodyB * r.m_leverageOnBodyB;
+    const hkReal linDiag = hkReal(lev2 * b.m_invMasses.w + a.m_invMasses.w + 1.1920928955078125e-07);
+    const hkReal diag = linDiag + jac->getAngularDiag(a, b);
+    jac->m_angular[0].w = r.m_virtMassFactor / diag;
+    hkVector4 dA; dA.setSub4(r.m_fixed[0], r.m_pivA);
+    hkVector4 dB; dB.setSub4(r.m_pivB, r.m_fixed[1]);
+    const hkReal length = dA.length3() + dB.length3() * r.m_leverageOnBodyB;
+    hkReal error = length - r.m_ropeLength;
+    const hkReal& e = error;
+    out.m_jacobianSchemas = jac + 1;
+    jac->m_linear[0].w = e * r.m_rhsFactor;
+    jac->m_linear[0].x = hkReal(jac->m_linear[0].x + 1.1920928955078125e-07);
+    *(unsigned char*)jac = 10;
+}
 
-struct hkBody {
-    unsigned char pad0[1];
-    unsigned char type;
-    unsigned char pad2[0x2e];
-    float invInertia[3];
-    float invMass;
-    float com[4];
-    float rot[3][4];
-};
+__forceinline void pulleyBegin(const PulleyInfo& info, const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out)
+{
+    const hkpVelocityAccumulator* bA = in.m_bodyA;
+    const hkpVelocityAccumulator* bB = in.m_bodyB;
+    hkp2LinJacobian* jac = out.m_jacobianSchemas;
+    PulleyRow r;
+    r.m_dirA.setSub4(info.m_fixed[0], info.m_pivots[0]);
+    r.m_dirB.setSub4(info.m_pivots[1], info.m_fixed[1]);
+    if (r.m_dirA.lengthSquared3() > 1.1920929e-07f) r.m_dirA.normalize3();
+    else r.m_dirA = g_vec1000;
+    if (r.m_dirB.lengthSquared3() > 1.1920929e-07f) r.m_dirB.normalize3();
+    else r.m_dirB.setNeg4(g_vec1000);
+    r.m_pivA = info.m_pivots[0];
+    r.m_pivB = info.m_pivots[1];
+    r.m_fixed[0] = info.m_fixed[0];
+    r.m_fixed[1] = info.m_fixed[1];
+    r.m_ropeLength = info.m_ropeLength;
+    r.m_leverageOnBodyB = info.m_leverageOnBodyB;
+    r.m_rhsFactor = in.m_rhsFactor;
+    r.m_virtMassFactor = in.m_virtMassFactor;
+    buildRow(r, *bA, *bB, jac, out);
+}
 
-extern "C" void __cdecl Constraint_ComputeContactFrame(int param_1, unsigned int* param_2, const hkVec4* esi) {
-    const hkBody* bodyB = *(const hkBody**)(param_1 + 0x34);
-    const hkBody* bodyA = *(const hkBody**)(param_1 + 0x30);
-    hkVec4* out = (hkVec4*)*param_2;
+// FUNCTION: 00be4870
+static __declspec(noinline) void hk1dPulleyBuildJacobian(const PulleyInfo& info, const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out)
+{
+    pulleyBegin(info, in, out);
+}
 
-    hkVec4 d0 = { esi[2].x - esi[0].x, esi[2].y - esi[0].y, esi[2].z - esi[0].z, esi[2].w - esi[0].w };
-    hkVec4 d1 = { esi[1].x - esi[3].x, esi[1].y - esi[3].y, esi[1].z - esi[3].z, esi[1].w - esi[3].w };
-
-    float s0 = d0.x * d0.x + d0.y * d0.y + d0.z * d0.z;
-    if (s0 <= 1.1920929e-07f) {
-        d0.x = DAT_01164200; d0.y = DAT_01164204; d0.z = DAT_01164208; d0.w = DAT_0116420c;
-    } else {
-        float inv = (s0 == 0.0f) ? 0.0f : (1.0f / sqrtf(s0));
-        d0.x *= inv; d0.y *= inv; d0.z *= inv; d0.w *= inv;
-    }
-
-    float s1 = d1.x * d1.x + d1.y * d1.y + d1.z * d1.z;
-    if (s1 <= 1.1920929e-07f) {
-        d1.x = -DAT_01164200; d1.y = -DAT_01164204; d1.z = -DAT_01164208; d1.w = -DAT_0116420c;
-    } else {
-        float inv = (s1 == 0.0f) ? 0.0f : (1.0f / sqrtf(s1));
-        d1.x *= inv; d1.y *= inv; d1.z *= inv; d1.w *= inv;
-    }
-
-    float radius = esi[4].x;
-    float scale = esi[4].y;
-    float invDt = *(const float*)(param_1 + 0x08);
-    float stiff = *(const float*)(param_1 + 0x20);
-
-    hkVec4 sd1 = { d1.x * scale, d1.y * scale, d1.z * scale, d1.w * scale };
-    out[0] = d0;
-    out[1] = sd1;
-
-    float rAx = esi[0].x - bodyA->com[0], rAy = esi[0].y - bodyA->com[1], rAz = esi[0].z - bodyA->com[2];
-    float rBx = esi[1].x - bodyB->com[0], rBy = esi[1].y - bodyB->com[1], rBz = esi[1].z - bodyB->com[2];
-
-    float cx = rAy * d0.z - rAz * d0.y;
-    float cy = rAz * d0.x - rAx * d0.z;
-    float cz = rAx * d0.y - rAy * d0.x;
-    if (bodyA->type == 0) {
-        out[2].x = cx * bodyA->rot[0][0] + cy * bodyA->rot[1][0] + cz * bodyA->rot[2][0];
-        out[2].y = cx * bodyA->rot[0][1] + cy * bodyA->rot[1][1] + cz * bodyA->rot[2][1];
-        out[2].z = cx * bodyA->rot[0][2] + cy * bodyA->rot[1][2] + cz * bodyA->rot[2][2];
-    } else {
-        out[2].x = cx; out[2].y = cy; out[2].z = cz;
-    }
-    out[2].w = 0.0f;
-
-    float bx = rBz * sd1.y - rBy * sd1.z;
-    float by = rBx * sd1.z - rBz * sd1.x;
-    float bz = rBy * sd1.x - rBx * sd1.y;
-    if (bodyB->type == 0) {
-        out[3].x = bx * bodyB->rot[0][0] + by * bodyB->rot[1][0] + bz * bodyB->rot[2][0];
-        out[3].y = bx * bodyB->rot[0][1] + by * bodyB->rot[1][1] + bz * bodyB->rot[2][1];
-        out[3].z = bx * bodyB->rot[0][2] + by * bodyB->rot[1][2] + bz * bodyB->rot[2][2];
-    } else {
-        out[3].x = bx; out[3].y = by; out[3].z = bz;
-    }
-    out[3].w = 0.0f;
-
-    float d2 = (out[2].x * out[2].x * bodyA->invInertia[0] + out[3].x * out[3].x * bodyB->invInertia[0])
-             + (out[2].y * out[2].y * bodyA->invInertia[1] + out[3].y * out[3].y * bodyB->invInertia[1])
-             + (out[2].z * out[2].z * bodyA->invInertia[2] + out[3].z * out[3].z * bodyB->invInertia[2]);
-    float mSum = (float)((double)(scale * scale * bodyB->invMass + bodyA->invMass) + 1.1920929e-07);
-    out[2].w = stiff / (mSum + d2);
-
-    float ax = esi[2].x - esi[0].x, ay = esi[2].y - esi[0].y, az = esi[2].z - esi[0].z;
-    float ex = esi[1].x - esi[3].x, ey = esi[1].y - esi[3].y, ez = esi[1].z - esi[3].z;
-    double lB = (double)sqrtf(ex * ex + ey * ey + ez * ez) * (double)scale;
-    double lA = (double)sqrtf(ax * ax + ay * ay + az * az);
-    *param_2 = (unsigned int)(out + 4);
-    out[0].w = ((float)(lA + lB) - radius) * invDt;
-    out[0].x = (float)((double)out[0].x + 1.1920929e-07);
-    *(unsigned char*)out = 10;
+void Caller(const PulleyInfo* info, const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out)
+{
+    hk1dPulleyBuildJacobian(info[0], in, out);
+    hk1dPulleyBuildJacobian(info[1], in, out);
 }

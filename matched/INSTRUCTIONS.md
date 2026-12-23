@@ -2371,7 +2371,7 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
   the outer base ctor and `id + 1` passed as a CTOR ARGUMENT to the member object (`Outer::Outer() : sub(id + 1) {}`), whose novtable base
   ctor assigns its plain fields, stores the counter, then its flag. Model "Outer vptr store order differs" ctors as novtable base + member-ctor
   argument, not as statement order in one ctor (Fable regs1).
-- Havok near-misses: try the VERBATIM Havok 5.1 bodies first (e.g. setRotatedDir + hkQsTransform::setMul, forceinline): 00a487d0 went 99.3% ->
+- Havok near-misses: try the stock Havok 5.1 FORM first, in your own code (see "HAVOK HEADERS" at the end; e.g. setRotatedDir + hkQsTransform::setMul, forceinline): 00a487d0 went 99.3% ->
   MATCH with no knobs at all; the hand-written y-first dot3 was the 99.3% dead end (Opus knobsib).
 - WWISE (cl 13.10) STORE SINKING (0098ef90 Wwise::Audio_QueueEventMessage, 51.6% -> MATCH):
   * A store of an enregistered value sits right after the next load in the original but sinks far down in ours (past neighbouring field stores,
@@ -2596,11 +2596,11 @@ Gemini run, PRs #1642-#2265 (2026-12-19 evening). What worked on more than one f
 - HAVOK CLASS SHAPES (Opus havokimp, 24 MATCH incl. motion classes 00ab1c10-00ab1e20 / 00abf990-00abffc0 and hkVector4Util 00a53710 00ab4ac0
   00afc610 00c1ba80 00be1e80 00a7a100 00a82800 00af2690): hkVector4 = x,y,z,w with a `__forceinline` memberwise operator= and NO user copy
   ctor (implicit copy = integer moves); hkMatrix3 HAS a user copy ctor (fld/fstp copies); hkTransform copy ctor = Havok's
-  `const hkVector4 r0..r3 = getColumn(i); assign`; loops verbatim `unaliased = t; do{...}while(--i>=0)`. Several "source-form invariant"
+  `const hkVector4 r0..r3 = getColumn(i); assign`; loops in the stock form `unaliased = t; do{...}while(--i>=0)`. Several "source-form invariant"
   STATUS notes were really wrong class shapes. Headers: matched/scratch/sib_havokimp/vu_hdr2..4.txt. FPU helpers (_setMul3,
   _setRotatedInverseDir) must be __forceinline (plain inline gets outlined, 9%). Read w inside `set(..., m(3))`, not via a local. Hoisted
   const refs can swap mem*mem fmul order either way (00a405e0, 00a48e90). Does NOT fit functions with hkMonitorStream timer blocks (+300 bytes).
-- HAVOK near-misses (Opus near1): hand-tuned partial -> verbatim Havok 5.1 bodies, `max2` on the raw product in ONE statement
+- HAVOK near-misses (Opus near1): hand-tuned partial -> the stock Havok 5.1 form in your own code, `max2` on the raw product in ONE statement
   (`t = max2((time - c0(3)) * c1(3), eps)`), then knobs `J_(eps)` (00b40240 80% -> MATCH; sister 00b40600). x87 cross block in the wrong
   order next to perfect Havok code = swapped setCross args (`axis.setCross(from, rotated)`, 00b3daf0 -> MATCH). Remove forcing hacks BEFORE knobs
   (00afdda0 77.7 -> 99.7). Zero stores z,y,x = Havok `x = y = z = w = 0` chain.
@@ -3506,7 +3506,7 @@ Next candidates with the same helpers (untested): 006e5730, 006e9f10, 006e6450, 
 ## SEARCH PR_LESSONS.md BEFORE YOU START (Dec 23; hundreds of lessons from pull requests, most of them by Bryman360)
 matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request, by address and instruction pattern. Before you start, and again when you are stuck:
 `grep -n -i -A3 "<address>\|<pattern, e.g. fst qword>" matched/PR_LESSONS.md`. What came up again and again there:
-- STOCK SOURCE FIRST (Havok): search ref/havok-5.1 for the member or helper name, write the body verbatim with the real types (hkArray, hkVector4, hkTransform, hkBool, operator new); dozens matched on the first or second compile. Otherwise port a matched sister or the next function in the exe.
+- STOCK SOURCE FIRST (Havok): search ref/havok-5.1 for the member or helper name, look up what it does and in which order, and write your own code with the real types (hkArray, hkVector4, hkTransform, hkBool, operator new); dozens matched on the first or second compile. Otherwise port a matched sister or the next function in the exe.
 - /GS- IN THE FIRST FLAG SWEEP for Havok: it changes registers even when no cookie is emitted (00b25db0 3.1% -> MATCH). FLAGS and COMPILER lines of old files can be wrong, both ways.
 - WRONG ARGUMENT SPLIT: right size, but 2-3 registers rotated around a call -> read the `ret N` of the NEXT callee; the pushes may belong to it.
 - RANK BY MASKED INSTRUCTION DIFF (registers and [esp+N] masked), per block, not by byte score: right versions often score 20-30% until the length is exact.
@@ -3546,7 +3546,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Load of `[obj+N]` hoisted above float stores to a local -> read the object through a `T* __restrict` local. One early or late member load far from any call -> run the noalias sweep on small math callees too (`Vec3::LengthSquared`, 007697e0).
 - `mov edx,[a]; mov eax,[a+4]; mov [b],edx`, ours loads and stores one at a time -> copy the struct from a `const T* __restrict` source (00ab5250).
 - `total += tmp` swapped only in `.x` -> change the `.x` accessor in the last earlier write, one call site at a time (00bed6f0).
-- x87 length loads in the wrong order (x, y, z expected) -> verbatim `hkFpuVector4.inl` from ref/havok-5.1 first, with `hkSimdReal` as a struct passed by value; a typedef or `const&` scored worse (00b2ca40).
+- x87 length loads in the wrong order (x, y, z expected) -> the operand order of the stock vector helpers (look it up in ref/havok-5.1) first, with `hkSimdReal` as a struct passed by value; a typedef or `const&` scored worse (00b2ca40).
 - OPEN, matched/scratch/hard_near6/notes.md: 00bed6f0 three slots rotated (count the missing uses as in PRs 2442 and 2452); 00ab5250 `mov ecx,[ebp+c]; mov ecx,[ecx]` for the second getter argument; 00b2ca40 (RTM) esi and edi swapped in the first 260 instructions.
 
 ## LESSONS: SPINNING OBJECT, SHAPE SWEEP AND THREAT CHECK (Dec 23; 0054bab0 17.2 -> 96.1%, 007d75c0 29.5 -> 79.2%, 005cf3a0 3.7 -> 37.5%)
@@ -3620,3 +3620,14 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - eax/ecx/edx rotated from one point on -> last pushed argument in a named local in the loops before it (0049f210).
 - `jmp; xor eax,eax; test eax,eax` not threaded after a handle lookup -> `return a == b ? e.obj : 0;`. `mov edx,[edi]` for a virtual call stays after float stores into the object -> copy the floats as one Vec3 member (006aad60).
 - cmov or a duplicated virtual call at the end -> one `if (owner) owner->AddEvent(dst);` after the search. Zero masked differences and only slots permuted -> align(8) on the handle copy, then reuse one local for two unrelated values (006aad60).
+
+## RULE: HAVOK HEADERS ARE FOR LOOKING THINGS UP (Dec 23)
+- ref/havok-5.1/README.md: use the headers for layouts, names and what the inline helpers do. Do not `#include` them and do not paste header text (code blocks or comments) into matched files. Earlier lines here that said "verbatim" were wrong. Write your own code and declare only what the file needs.
+
+## LESSONS: PULLEY JOINT AND JOINT MOTORS (Dec 23; 00be4f80 7.0 -> 100%, 00be4870 6.9 -> 99.9%, 00be3ff0 8.2 -> 91.2%)
+- Two float results share stack slots with temporaries, the original gives them their own -> one-element arrays (`hkReal angle[1]`) or a one-float struct (00be3ff0, 20 -> 72% and the exact size).
+- Blocks of three 16-byte slots, the first never written -> a local rotation matrix per inlined call. Unused gap just before a local struct -> the struct starts with 16 unused bytes (00be4870, 00be4f80).
+- `fld r; fld st(0); fmul [x]` where ours loads x first -> named members `m_dirA, m_dirB` instead of `m_directions[2]`. y loaded before x in a squared length -> named local before the compare (00be4f80).
+- `jnp` in the inverse length -> `if (l2 != 0.0f) return sqrtInverse(l2); return 0.0f;`. Pointer store between the last sqrt and the rhs store -> non-const `hkReal error` bound to `const hkReal& e`.
+- When a search stalls, check whether all candidates share one option; keep the best of each family (00be3ff0, 35 -> 27 wrong).
+- OPEN, matched/scratch/hard_contact/notes.md: 00be4870 one swapped pair of loads; 00be3ff0 continue from best_rows_3ff0.cpp.

@@ -1,1 +1,1 @@
-00be4f80	Havok::Constraint_ComputeContactNormals	2004	PARTIAL	7.0	00be4f80_Constraint_ComputeContactNormals.cpp	NOFILE->7.0% (3 variants: v1=6.6% v2=4.1% v3=7.0%; aligned BE4F_Vec4 locals, double eps)
+00be4f80	100.0			/O2 /Gy	MATCH: see PULLEY JOINT AND JOINT MOTORS in INSTRUCTIONS.md
