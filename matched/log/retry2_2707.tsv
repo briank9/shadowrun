@@ -1,0 +1,1 @@
+00be0fa0	98.4%	582	598	-	improved from 25.4%: ball-and-socket Jacobian builder with force limit, force-inlines the body of 00be2600, same length; left: two x87 operand pairs (maxForce * tau, x of the first interpolation); no-code knobs noted in the file

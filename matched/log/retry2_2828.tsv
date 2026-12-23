@@ -1,0 +1,1 @@
+00bf35d0	99.3%	576	591	-	improved from 2.7%: tridiagonal constraint chain solver (forward and backward pass), same length; left: two fld/fadd pairs and the base/index order of two offset loads; no-code knobs noted in the file
