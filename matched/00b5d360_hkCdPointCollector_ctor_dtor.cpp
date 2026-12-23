@@ -1,4 +1,5 @@
-// STATUS: 68.2% - stdcall, 2 parameters; constants 0 and 0x80000008 sit in swapped registers
+// STATUS: MATCH
+// DOES: [Physics] Runs a character collision query with two temporary contact lists and frees any memory the lists grew into.
 // FLAGS: /O2 /Gy /GS-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // 0x0195b754
@@ -16,7 +17,7 @@ template <typename T> struct hkArray {
   int m_capacityAndFlags;
   enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
   int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
-  hkArray(T* p, int size, int cap) : m_data(p), m_size(size), m_capacityAndFlags(cap) {}
+  hkArray() {}
   __forceinline ~hkArray() {
     if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
       hkDeallocateChunk<T>(m_data, getCapacity(), 0x15);
@@ -24,7 +25,7 @@ template <typename T> struct hkArray {
 };
 template <typename T, int N> struct hkInplaceArray : public hkArray<T> {
   T m_storage[N];
-  hkInplaceArray() : hkArray<T>(m_storage, 0, N | hkArray<T>::DONT_DEALLOCATE_FLAG) {}
+  hkInplaceArray() { this->m_data = m_storage; this->m_capacityAndFlags = N | hkArray<T>::DONT_DEALLOCATE_FLAG; this->m_size = 0; }
 };
 struct __declspec(align(16)) hkRootCdPoint { char data[0x30]; };
 struct hkCdPointCollector {
@@ -37,10 +38,13 @@ struct hkAllCdPointCollector : public hkCdPointCollector {
   hkAllCdPointCollector() {}
   virtual ~hkAllCdPointCollector() {}
 };
-void __stdcall hk_00b5a910(void* a, void* b, hkCdPointCollector& c1, hkCdPointCollector& c2); // 0xb5a910
+struct Obj_00b5d360 {
+  void castPair(void* a, void* b, hkCdPointCollector& c1, hkCdPointCollector& c2);  // 0xb5a910
+  void hk_00b5d360(void* a, void* b);
+};
 // FUNCTION: 00b5d360
-void __stdcall hk_00b5d360(void* a, void* b) {
+void Obj_00b5d360::hk_00b5d360(void* a, void* b) {
   hkAllCdPointCollector c1;
   hkAllCdPointCollector c2;
-  hk_00b5a910(a, b, c1, c2);
+  castPair(a, b, c1, c2);
 }

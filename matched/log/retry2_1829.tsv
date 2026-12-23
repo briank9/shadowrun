@@ -1,0 +1,3 @@
+00b574e0	100.0	300	5	/O2 /Gy /GS- /EHs-c-	improved from 31.1%: MATCH; the vtable class with 16-aligned members already gives the vptr 16 bytes, no pad; constcheck and refcheck clean
+0046db40	100.0	900	15	default	improved from 58.0%: MATCH; volatile u64 slot member, each pack step as one expression; constcheck and refcheck clean
+00a54170	100.0	300	5	/O2 /Gy /GS- /EHs-c-	improved from 48.0%: MATCH; the function returns the output buffer; constcheck and refcheck clean

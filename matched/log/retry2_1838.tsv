@@ -1,0 +1,2 @@
+00616100	100.0	60	1	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /arch:SSE2	improved from 13.4%: MATCH; early return inside a for loop over the constraint slots, one inline vector scale; constcheck and refcheck clean
+00ae3030	100.0	60	1	/O2 /Ob2 /Oi /Ot /Oy	improved from 99.6%: MATCH; the cone limit test is >= 0, not > 0 (test ah,0x41 instead of 0x05); constcheck and refcheck clean

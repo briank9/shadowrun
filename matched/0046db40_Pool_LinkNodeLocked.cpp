@@ -1,4 +1,6 @@
-// STATUS: 58.0% - unneeded volatile removed; link-block register allocation: original keeps bucket/idx in ebx/ebp, spills ph/t/hi; zero in ecx not eax
+// STATUS: MATCH
+// NOTE: the volatile slot member is a no-code knob that forces the reloads seen in the original.
+// DOES: [Core] Returns a handle slot to its pool under the lock: clears it, links it to the end of the free list and marks the handle as free.
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);
@@ -9,10 +11,10 @@ struct ScopedLock {
     ~ScopedLock() { LeaveCriticalSection(cs); }
 };
 
+typedef unsigned __int64 u64;
 struct Slot {
-    unsigned __int64 v;
-    void SetNext(Slot* s) { v = (v & 0xFFFFFFFF00000000ULL) | ((__int64)(int)s & 0xFFFFFFFF); }
-    void SetNextV(Slot* s) { unsigned __int64* pv = &v; *pv = (*pv & 0xFFFFFFFF00000000ULL) | ((__int64)(int)s & 0xFFFFFFFF); }
+    volatile u64 v;  // slots are read by other threads without the lock
+    __forceinline void SetPtr(void* p) { v = (v & 0xFFFFFFFF00000000ULL) | ((__int64)(int)p & 0xFFFFFFFFULL); }
 };
 
 struct Pool {
@@ -36,36 +38,33 @@ struct Node {
     PackOut h;              // +0x04
 };
 
-static inline void Decode(const PackOut& h, int& bucket, unsigned short& idx) {
-    unsigned lo = *(const unsigned short*)&h;
-    if (lo & 0x8000) {
+// A key with the top bit set belongs to pool 4, otherwise bits 13-14 select the pool.
+static inline void Decode(const unsigned short& h, int& bucket, unsigned short& idx) {
+    unsigned k = h;
+    if (k & 0x8000) {
         bucket = 4;
-        idx = (unsigned short)(lo & 0x7fff);
+        idx = (unsigned short)(k & 0x7fff);
     } else {
-        bucket = (lo >> 13) & 3;
-        idx = (unsigned short)(lo & 0x1fff);
+        bucket = (k >> 13) & 3;
+        idx = (unsigned short)(k & 0x1fff);
     }
 }
 
 // FUNCTION: 0046db40
 void Pool_LinkNodeLocked(Node* n) {
-    PackOut& h = n->h;
+    PackOut* ph = &n->h;
     int bucket;
     unsigned short idx;
-    Decode(h, bucket, idx);
+    Decode(*(const unsigned short*)ph, bucket, idx);
     Pool* p = g_pools[bucket];
-    Slot* s = &p->slots[idx];
+    Slot* s = &p->slots[(unsigned short)idx];
     ScopedLock lock(&p->cs);
-    *(int*)s = 0;
-    ((int*)s)[1] = 0;
+    unsigned __int64 z = 0; s->v = z;
     if (p->mode == 1) {
         Slot* t = p->tail;
-        if (t) {
-            volatile unsigned __int64 x = t->v; x = (x & 0xFFFFFFFF00000000ULL) | ((__int64)(int)s & 0xFFFFFFFF); t->v = x;
-        } else {
-            p->head = s;
-        }
+        if (t) t->SetPtr(s);
+        else p->head = s;
         p->tail = s;
     }
-    h.EncodeWordPair(0xfff2, bucket, idx);
+    ph->EncodeWordPair(0xfff2, bucket, idx);
 }
