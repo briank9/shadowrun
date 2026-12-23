@@ -1,0 +1,3 @@
+009b3230	100.0	11	2	/O2 /Gy	improved from 97.3%: wrong arg split, vcall +0x11c takes 1 arg, the other 4 pushes belong to RampFloat (009b93f0, ret 0x14); cl 13.10
+009b3300	100.0	11	2	/O2 /Gy	improved from 97.3%: wrong arg split, vcall +0x11c takes 1 arg, the other 4 pushes belong to SetModeRamp (009b9510, ret 0x14); cl 13.10
+009b5fe0	100.0	11	2	/O2 /Gy	improved from 95.9%: wrong arg split, vcall +0x11c takes 1 arg, the other 4 pushes belong to SetVal (009b9740, ret 0x14); solved in retry2_1717_t2; cl 13.10

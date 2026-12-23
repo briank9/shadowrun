@@ -1,4 +1,4 @@
-// STATUS: 95.9% exact 147B; edx/eax reg swap at final vcall
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009b5fe0
@@ -30,13 +30,13 @@ struct Node {
   virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
   virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
   virtual void v68(); virtual void v69(); virtual void v70();
-  virtual int Vf11C(GameObj* p1, int p3, int p2, int p4, int p5); // +0x11c
+  virtual int Vf11C(GameObj* p1); // +0x11c
   int pad4;
   int pad8;
   unsigned m_id; // +0xc
   char pad10[0x44];
   short m_54;    // +0x54
-  void SetVal(int r); // 0x9b9740
+  void SetVal(int r, int p3, int p2, int p4, int p5); // 0x9b9740
   void Fun(GameObj* p1, int p2, int p3, int p4, int p5);
 };
 
@@ -45,6 +45,5 @@ void Node::Fun(GameObj* p1, int p2, int p3, int p4, int p5) {
   if ((p2 == 2 && p3 != 0) || (p2 == 1 && p3 != m_54)) {
     Msg_PostEvent4(0x66, m_id, p1 ? p1->m_d0 : (unsigned)-1);
   }
-  int r = Vf11C(p1, p3, p2, p4, p5);
-  SetVal(r);
+  SetVal(Vf11C(p1), p3, p2, p4, p5);
 }
