@@ -1,0 +1,1 @@
+008cfb30	100.0	674	9	default	improved from 79.9%: MATCH; Xform returns Vec3(a,b,c) by value like the twins 007aeff0/007af190, named py/px/pz locals with Pad on px/pz, static default vector built from g_zero (was 1.0f)
