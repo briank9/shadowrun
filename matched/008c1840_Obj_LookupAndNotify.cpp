@@ -1,4 +1,9 @@
-// STATUS: 91.6% loop regs: group reloaded into ebx/i in edi (orig group edi, i ebx); plain `g=o->group; g->Notify` (90.4%) swaps esi/edi for this/id instead
+// STATUS: MATCH
+// NOTE: Tn(x) (x ? x : x) and USE(x) (a barrier in both arms) emit no code; they only change register choices.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+template<class T> inline T Tn(T x) { return x ? x : x; }
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 struct Tree { bool IsAncestorOf(void* other); };
 struct Node {
@@ -30,7 +35,6 @@ struct Param { char pad0[0x43c]; int a; int b; };
 extern void* g_root15;
 extern void* g_root8;
 inline bool InTree(Target* t, void* r) { return t->tree->IsAncestorOf(r); }
-
 struct Mgr {
     V4(s00) V4(s04) V4(s08) V4(s0c) V4(s10)
     virtual void s14(); virtual void s15(); virtual void s16();
@@ -40,21 +44,19 @@ struct Mgr {
     char pad4[0xe4];
     int m_e8;
 };
-
 // FUNCTION: 008c1840
 Obj* Mgr::LookupAndNotify(Param* p, int id)
 {
-    Obj* o = Find(id);
+    Obj* o = Find(Tn(id));
     if (!o)
         return 0;
     if (!o->IsActive())
         o->Activate();
     if ((id == 15 || id == 16) && InTree(o->group, g_root15)) {
-        o->group->Notify(&m_e8, 0, 0);
-        Target* g = o->group;
-        Group* gr = (Group*)g;
+        Target* g = Tn(o->group); Group* gr = (Group*)g; 
+        g->Notify(&m_e8, 0, 0);
         for (int i = 0; i < gr->count; i++) {
-            Target* t = gr->items[i]->target;
+            Target* t = gr->items[i]->target; USE(t) 
             if (InTree(t, g_root8))
                 t->Notify(&p->a, &p->b, 0);
         }

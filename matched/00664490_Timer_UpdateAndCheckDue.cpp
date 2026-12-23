@@ -1,10 +1,13 @@
-// STATUS: 93.2% (234/234B); struct E { Pkt* p; int pad; Due due; } pointer access aligns all code before 0x7f and after 0x95 byte-for-byte; only address folding (n+2)<<4 vs (n<<4)+0x20 differs
+// STATUS: MATCH
+// NOTE: Tn(x) (x ? x : x) is a no-code knob: it keeps the address of the entry's due time in its own register.
 struct Raw { unsigned lo; int hi; };
 struct Tm64 { unsigned lo; int hi; Tm64& operator=(const Raw& o){ lo=o.lo; hi=o.hi; return *this; } };
 Raw* __cdecl w_timeGetTime(Raw* out);
 
 struct Pkt { char pad[0x18]; unsigned size; };
 struct Due { unsigned lo; volatile int hi; };
+
+template<class T> inline T Tn(T x) { return x ? x : x; }
 
 struct Timer {
     char pad_0[0x10];
@@ -31,11 +34,12 @@ bool Timer::UpdateAndCheckDue() {
             d.hi = 0x80000000;
             int n = count;
             if (n != 0) {
-                struct E { Pkt* p; int pad; Due due; };
-                E* e = (E*)((char*)this + 0x20) + n;
-                p = e->p;
-                dlo = e->due.lo;
-                d.hi = e->due.hi;
+                // last entry of a 16-byte-per-entry queue that starts at this+0x30: { Pkt* p; int; Due due; }
+                int k = n * 16;
+                p = *(Pkt**)((char*)this + k + 0x20);
+                dlo = *(unsigned*)((char*)this + k + 0x28);
+                Due* due = Tn((Due*)((char*)this + k + 0x28));
+                d.hi = due->hi;
             }
             Raw now;
             w_timeGetTime(&now);

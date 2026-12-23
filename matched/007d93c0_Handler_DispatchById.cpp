@@ -1,4 +1,5 @@
-// STATUS: 72.5% frame 0xc vs 0x10: first Has() key copy lands in the dead id arg slot (orig: own slot), so id is re-stored before find
+// STATUS: MATCH
+// NOTE: the __declspec(noalias) on equal_range and find is a guess; it emits no code and only fixes stack slot reuse.
 struct Node;
 struct It {
   Node* n;
@@ -28,9 +29,12 @@ struct Node {
 };
 struct Map {
   int d[3];
-  Range equal_range(const int& k);
-  It find(const int& k);
+  __declspec(noalias) Range equal_range(const int& k);
+  __declspec(noalias) It find(const int& k);
   It erase(It it);
+  __forceinline bool Has2(const int& q) { int k = q; Range r = equal_range(k); return r.first != r.second; }
+  __forceinline bool Has3(const int& k) { return HasR(k); }
+  __forceinline bool HasR(const int& k) { Range r = equal_range(k); return r.first != r.second; }
   __forceinline bool Has(int k) { Range r = equal_range(k); return r.first != r.second; }
 };
 struct Obj {
@@ -68,14 +72,14 @@ struct Handler {
       break;
     case 11:
       flag = 0;
-      if (map.Has(11) && !(val > 0.05)) {
+      if (map.Has(11) && !(val > (double)0.05f)) {
         GetItem(11)->Do(0, 0);
         SetBit(11, 0);
       }
       break;
     }
   }
-  __forceinline void Remove(int k) {
+  __forceinline void Remove(const int& k) {
     Node* n = map.find(k).n;
     Ref& r = n->val;
     r.Get()->Release();
@@ -83,11 +87,10 @@ struct Handler {
     map.erase(It(n));
   }
 };
-
 // FUNCTION: 007d93c0
 bool Handler::Dispatch(int a, int id)
 {
-  if (map.Has(id)) {
+  int k = id; Range r = map.equal_range(k); if (r.first != r.second) {
     OnRemove(a, id);
     Remove(id);
     return true;

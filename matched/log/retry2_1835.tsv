@@ -1,0 +1,3 @@
+00ade160	30.5	600	4	/O2 /Gy /EHs-c- /GS-	improved from 22.5%: 75 of 85 instructions equal; signs of the RTM compiler (orig mov r,imm where ours gives lea r,[x+n]), edx/ebx swapped in the counter updates
+008c1840	100.0	250	2	default	improved from 91.6%: MATCH; named Target* plus Tn(id), Tn(o->group), USE(t)
+009c8170	100.0	500	5	1310 /O2 /Gy	improved from 0%: MATCH, new file; static noinline with 3 params and one call site gives ecx/eax/stack
