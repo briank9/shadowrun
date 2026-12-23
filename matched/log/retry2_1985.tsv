@@ -1,0 +1,2 @@
+00615ee0	100.0	150	6	/O2 /Gy /arch:SSE2 /GS-	improved from 29.1%: ported types from sister 006138a0, align(8) HandleEntry, named linVel result fixed esi/edi swap
+009ad090	100.0	90	4	/O2 /Gy (COMPILER 1310)	improved from 11.8%: 0x24-byte context struct from 009a9010, p2/p3 types swapped, index byte read into a local first
