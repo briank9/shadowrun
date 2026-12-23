@@ -1,4 +1,4 @@
-// STATUS: 70.3% only en/v register choice differs (orig spills enemy ptr, keeps Pos() result in ebp); _ReadWriteBarrier in IsSlotActive keeps the flags[0] re-test
+// STATUS: MATCH
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct Obj;
@@ -19,7 +19,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
 }
 
 struct Vec3 { float x, y, z; };
-struct Tmp { int a, b, c; Vec3* Pos(); };   // 0x598ba0
+struct Buf { Vec3* Angles(Vec3* out); };   // 0x598ba0, returns out
 
 struct Target {
   char pad_0[0x148];
@@ -32,7 +32,7 @@ struct Target {
   char pad_470[0x4d9 - 0x470];
   char b4d9;
   bool Fn5ce760();   // 0x5ce760
-  Tmp GetTmp();      // 0x5bd860
+  Buf* GetBuf();     // 0x5bd860
 };
 
 struct Enemy {
@@ -98,7 +98,6 @@ struct Bot_Melee {
   char pad_29[3];
   float f2c;
   float vf3B();
-  __forceinline bool Near(const Vec3& v, const Enemy& en) { return v.z <= en.f550 || (b28 && v.z <= en.f554); }
 };
 
 // FUNCTION: 00807790
@@ -113,9 +112,17 @@ float Bot_Melee::vf3B() {
         (t->Fn5ce760() || t->f46c == 6)) {
       Enemy* en = u->ctrl->enemy;
       if (en) {
-        Vec3* v = t->GetTmp().Pos();
-        if (u->timer->CheckDeadline() && t->f46c == 6) return f2c;
-        if (Near(*v, *en)) return f2c;
+        Vec3 tmp;
+        const Vec3* v = t->GetBuf()->Angles(&tmp);
+        // z is read in both arms (cl merges them): the extra use of v decides which pointer gets ebp
+        float z;
+        if (u->timer->CheckDeadline()) {
+          if (t->f46c == 6) return f2c;
+          z = v->z;
+        } else {
+          z = v->z;
+        }
+        if (z <= en->f550 || (b28 && z <= en->f554)) return f2c;
       }
     }
   }
