@@ -1,4 +1,5 @@
-// STATUS: 18.2% by bytes, but only 7 instruction groups differ: the order in which the loop start reloads the four quaternion parts, and one add in x
+// COMPILER: RTM
+// STATUS: 96.6% with VS2005 RTM (was 18.2% with SP1); left: 7 instructions in the reload order of the quaternion parts at the loop start
 // FLAGS: /O2 /Gy /EHs-c-
 // DOES: [Animation] Gives the pose of a ragdoll relative to the character instead of the world: takes the world pose and applies the inverse of the character transform to every bone.
 // NAME: hkaRagdollInstance::getPoseModelSpace

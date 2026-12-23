@@ -1,4 +1,6 @@
-// STATUS: 23.9% all but two instructions equal: the original keeps a second x87 copy of scale for the unrolled loop (fld st(0) / fstp st(0))
+// COMPILER: RTM
+// STATUS: MATCH
+// DOES: [Physics] Finds the largest scaled absolute value above the threshold of the shape type and returns its index, or -1.
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // FUNCTION: 00b19700
 #include <math.h>

@@ -1,4 +1,6 @@
-// STATUS: 71.2% (1769/1745 bytes). First x87 product of every scalar*vector helper uses fld st0;fmul [m] (original fld [m];fmul st,st1); unrolled setAddMul4 iterations 2-4 reload order; one SIB order.
+// COMPILER: RTM
+// STATUS: 98.1% with VS2005 RTM (was 71.2% with SP1); 5 instructions differ
+// DOES: [Physics] Sets up the vehicle data once: counts the wheels per axle and works out how the inertia and the wheel loads are shared.
 // FLAGS: /O2 /Gy
 #include <math.h>
 #include <intrin.h>

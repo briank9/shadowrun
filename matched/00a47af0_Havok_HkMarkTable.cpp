@@ -1,5 +1,6 @@
-// STATUS: 92.5% - loop shape and register picks match; the original keeps the constant 1 in edx (mov edx,1 in the
-// preheader, add eax,edx in the loop) while ours computes lea edx,[eax+1] and enters the loop with a jmp.
+// COMPILER: RTM
+// STATUS: MATCH
+// DOES: [Physics] Marks table entries as active: those with a positive counter, or all of them when asked to.
 // FLAGS: /O2 /Gy
 struct Ent { int pad0; unsigned char flag4; };
 struct Tbl { int pad0; short* w4; int pad8; Ent** items12; int count16; };

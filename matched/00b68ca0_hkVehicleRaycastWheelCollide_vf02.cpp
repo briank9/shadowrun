@@ -1,8 +1,8 @@
-// STATUS: PARTIAL
+// COMPILER: RTM
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Finds the ground under each vehicle wheel with a ray: stores contact point, normal, touched body, friction, suspension length and suspension speed; without a hit the wheel hangs at full suspension length.
 // NAME: hkpVehicleRaycastWheelCollide::collideWheels
-// NOTE: no knobs. Open: x87 operand order of (suspensionLength + radius), 2 instructions.
 typedef float hkReal;
 struct hkSimdReal { hkReal m_real; __forceinline hkSimdReal(const hkReal& x) : m_real(x) {} __forceinline operator hkReal() const { return m_real; } };
 struct __declspec(align(16)) hkVector4 {

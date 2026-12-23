@@ -1,4 +1,5 @@
-// STATUS: 97.0% whole function in stock form; only the first product of addMul4 (extrusion.x * s) has its two x87 operands swapped, five times by loop unrolling
+// COMPILER: RTM
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // DOES: [Physics] Converts triangle vertex ids into vertex positions, moving extruded vertices along the extrusion vector and storing the id in the w component.
 // FUNCTION: 00a53900
