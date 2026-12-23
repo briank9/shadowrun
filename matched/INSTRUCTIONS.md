@@ -3656,3 +3656,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `fld 1; cmp; fsub st,st(1)` before a zero test -> `float drop = 1.0f - x;` before that test. Only `[edx+eax-8]` against `[eax+edx-8]` left in one copy of an unrolled loop -> index through a reference to the pointer member, `float*& rows = m_pRows;` (00a0e130).
 - 009df4e0 reads `uMaxFrames` through a volatile pointer: a forced form (about 90 natural ones stopped at 4 wrong rows). Replace it if you find the original.
 - Twin of 009df4e0 with more channels: 009dfd10; probable sibling: 009de910.
+
+## LESSONS: POPUP LAYOUT, MAP TILES AND CONTACT FEATURES (Dec 23; 004317d0 24.4, 006009d0 21.4, 00b064b0 9.5 -> all 100%)
+- x87 order around `1/sqrt` with a zero test -> small helper, `l2 ? InverseRoot(l2) : 0`. `fld [x]; fld [s]; fld st(0); fmulp st(2)` in a scale -> compute the inverse length in the caller and pass it to `Scale(const GskScalar&)` (00b064b0, about 200 other spellings failed).
+- Extra `fstp [slot]; fld [slot]` pairs on cross-product components -> component squares into new locals (`da2.SetMul(da, da)`), not in place. z product of a dot loads the wrong operand first -> `z*a.z + (y*a.y + x*a.x)`.
+- Last dot-operand flip -> try FEWER symbols too: `float f` as the parameter instead of copying a scalar parameter into a local (00b064b0). `plane(3) = ...` through an accessor fixed a register choice.
+- `mov eax,[h]; push eax; mov ebx,eax` -> `int h0 = 0; GetChild(.., &h0); int h = h0;`, each in its own block scope. `mov edx,[t]; mov eax,edx; mov [slot],edx` -> handle class with a user-written `operator=`. Frame 4 bytes too big -> by-value wrapper class as parameter (004317d0).
+- `movss` copies instead of `movq` -> Vec3 with a user-written copy constructor and assignment. `shr cx,n; not cl; test cl,1` -> bool bitfield getter negated by the caller. Compute the offset vector before copying the position (006009d0).
