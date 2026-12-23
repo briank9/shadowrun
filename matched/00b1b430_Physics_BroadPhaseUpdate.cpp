@@ -1,267 +1,353 @@
-// STATUS: PARTIAL (4.8%)
-// FUNCTION: 0x00b1b430
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// STATUS: PARTIAL
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Updates the broad phase boxes of moving bodies, swept along their motion for this step, and adds or removes the collision pairs that start or stop touching.
+// NAME: hkMultiThreadedSimulation::broadPhaseUpdate (inferred from its callers and the Havok 5.1 headers)
+// NOTE: no-code knobs used: local slot structs with unions (f, v), "if (0) ExtUse(&x)" address uses, _ReadWriteBarrier around the timer stamps, J_() load forms, noalias helpers. Left over: spill slot order of e/handles and some timer stamps, x87 order in the last add4 rows.
+#include <intrin.h>
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsMonitorStream;
 
-#include <windows.h>
-
-extern "C" unsigned __int64 __rdtsc(void);
-#pragma intrinsic(__rdtsc)
-
+void ExtUse(void*);
+struct TimerCommand {
+    const char* name;
+    unsigned time;
+    int pad;
+    __forceinline void setTime(unsigned& lo) {
+        _ReadWriteBarrier();
+        lo = (unsigned)__rdtsc();
+        _ReadWriteBarrier();
+        time = lo;
+    }
+    __forceinline void setTime() {
+        unsigned lo; if (0) ExtUse(&lo);
+        setTime(lo);
+    }
+};
 struct MonitorStream {
-    char pad00[4];
-    unsigned int* m_start;
-    char pad08[4];
-    unsigned int* m_capacityEnd;
+    int pad0;
+    char* cur;
+    int pad8;
+    char* end;
+    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-
-struct LifoAllocator {
-    void** vtbl;
-    char pad04[0x1c];
-    unsigned int m_cur;   // +0x20 (index 8)
-    unsigned int pad24;
-    unsigned int m_last;  // +0x28 (index 10)
-    unsigned int m_end;   // +0x2c (index 11)
-};
-
-struct MemStats {
-    char pad00[4];
-    int m_overflow;       // +0x04
-    int m_limit;          // +0x08
-    char pad0c[8];
-    int m_used1;          // +0x14
-    char pad18[0x10];
-    int m_used2;          // +0x28
-};
-
-struct hkVec4 {
-    float x, y, z, w;
-};
-
-struct hkAabb {
-    hkVec4 m_min;
-    hkVec4 m_max;
-};
-
-struct Motion {
-    char pad00[0x40];
-    hkVec4 m_pos;         // +0x40
-    hkVec4 m_oldPos;      // +0x50
-    char pad60[0x3c];
-    float m_maxLinVel;    // +0x9c
-    float m_stepDt;       // +0xa0
-};
-
-struct ShapeVtbl {
-    void* pad00[6];
-    void (__thiscall* getAabb)(void* shape, hkAabb* out, Motion* m, float tol);
-};
-
-struct Shape {
-    ShapeVtbl* vtbl;
-};
-
-struct Entity {
-    char pad00[0x10];
-    Shape* m_shape;       // +0x10
-    char pad14[4];
-    Motion* m_motion;     // +0x18
-    char pad1c[8];
-    char m_bpHandle;      // +0x24
-    char pad25[0x6b];
-    void* m_world;        // +0x90
-};
-
-struct BroadPhase {
-    void** vtbl;
-    char pad04[0x0c];
-    int m_isLocked;       // +0x10
-};
-
-struct SimParams {
-    char pad00[4];
-    float m_collisionTol; // +0x04
-};
-
-struct World {
-    char pad00[0x54];
-    BroadPhase* m_bp;     // +0x54
-    char pad58[0x10];
-    SimParams* m_params;  // +0x68
-    int m_dispatch;       // +0x6c
-    char pad70[0x29c];
-    unsigned int m_maxPairs; // +0x30c
-};
-
-struct hkArrayPair {
-    void* m_data;
-    int m_size;
-    unsigned int m_capAndFlags;
-};
-
-extern DWORD g_hkMonitorStreamTlsIndex;
-extern DWORD g_hkLifoTlsIndex;
-extern MemStats* g_hkMemStats;
-extern const char g_bpEndTag[];
-
-extern void Wrap_Forward0060a190(void);
-extern void w_LeaveCriticalSection(void);
-extern void Sort_MergeRangeRecords(hkArrayPair* a, hkArrayPair* b);
-extern void Lock_ConditionalEnter(void* w);
-extern void Obj_DispatchEntriesVirtual(void* data, int count);
-extern void Collision_ProcessPairs(void* data, int count, int dispatch);
-extern void Lock_ReleaseSlotCritSection(void* w);
-extern void Pool_FreeBlock(void* ptr, int bytes, int memType);
-
-static inline void emitBegin(const char* name, const char* sub) {
-    MonitorStream* s = (MonitorStream*)TlsGetValue(g_hkMonitorStreamTlsIndex);
-    unsigned int* p = s->m_start;
-    if (p < s->m_capacityEnd) {
-        p[0] = (unsigned int)name;
-        p[3] = (unsigned int)sub;
-        p[1] = (unsigned int)__rdtsc();
-        s->m_start = p + 4;
+__forceinline void TimerBegin(const char* n) {
+    MonitorStream& s = MonitorStream::getInstance();
+    TimerCommand* h = (TimerCommand*)s.cur;
+    if (h < (TimerCommand*)s.end) {
+        h->name = n;
+        h->setTime();
+        s.cur = (char*)(h + 1);
     }
 }
 
-static inline void emitSwitch(const char* name) {
-    MonitorStream* s = (MonitorStream*)TlsGetValue(g_hkMonitorStreamTlsIndex);
-    unsigned int* p = s->m_start;
-    if (p < s->m_capacityEnd) {
-        p[0] = (unsigned int)name;
-        p[1] = (unsigned int)__rdtsc();
-        s->m_start = p + 3;
+__forceinline void TimerBegin(const char* n, unsigned& lo) {
+    MonitorStream& s = MonitorStream::getInstance();
+    TimerCommand* h = (TimerCommand*)s.cur;
+    if (h < (TimerCommand*)s.end) {
+        h->name = n;
+        h->setTime(lo);
+        s.cur = (char*)(h + 1);
+    }
+}
+struct TimerListCommand : TimerCommand { const char* first; };
+__forceinline void TimerListBegin(const char* n, const char* first, unsigned& lo)
+{
+    MonitorStream& s = MonitorStream::getInstance();
+    TimerListCommand* h = (TimerListCommand*)s.cur;
+    if (h < (TimerListCommand*)s.end) {
+        h->name = n;
+        h->first = first;
+        h->setTime(lo);
+        s.cur = (char*)(h + 1);
+    }
+}
+__forceinline void TimerListBegin(const char* n, const char* first)
+{
+    MonitorStream& s = MonitorStream::getInstance();
+    TimerListCommand* h = (TimerListCommand*)s.cur;
+    if (h < (TimerListCommand*)s.end) {
+        h->name = n;
+        h->first = first;
+        h->setTime();
+        s.cur = (char*)(h + 1);
     }
 }
 
-static inline void* lifoAlloc(unsigned int bytes) {
-    LifoAllocator* a = (LifoAllocator*)TlsGetValue(g_hkLifoTlsIndex);
-    unsigned int cur = a->m_cur;
-    unsigned int next = cur + ((bytes + 16u) & ~15u);
-    if (next > a->m_end) {
-        typedef void* (__thiscall* AllocFn)(LifoAllocator*, unsigned int);
-        return ((AllocFn)a->vtbl[5])(a, bytes);
+extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
+struct hkThreadMemory {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+  virtual void* onStackOverflow(int nbytes);
+  virtual void onStackUnderflow(void* p);
+  char pad_4[0x1c];
+  char* m_stackCurrent;                                // +0x20
+  char pad_24[4];
+  char* m_stackBase;                                   // +0x28
+  char* m_stackEnd;                                    // +0x2c
+  static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+  void deallocateChunk(void* p, int nbytes, int cls);  // 0xa49ce0
+  void* allocateStack(int nbytesin) {
+    int nbytes = (nbytesin + 16) & ~15;
+    char* current = m_stackCurrent;
+    char* next = current + nbytes;
+    if (next <= m_stackEnd) {
+      m_stackCurrent = next;
+      return current;
     }
-    a->m_cur = next;
-    return (void*)cur;
+    return onStackOverflow(nbytes);
+  }
+  void deallocateStack(void* p) {
+    m_stackCurrent = (char*)p;
+    if (p == m_stackBase) onStackUnderflow(p);
+  }
+};
+template <typename T> __forceinline T* hkAllocateStack(int n) {
+  return (T*)hkThreadMemory::getInstance().allocateStack(n * sizeof(T));
+}
+template <typename T> __forceinline void hkAllocateStackTo(T*& out, int n) {
+  hkThreadMemory& mem = hkThreadMemory::getInstance();
+  int nbytes = (n * sizeof(T) + 16) & ~15;
+  char* current = mem.m_stackCurrent;
+  char* next = current + nbytes;
+  if (next <= mem.m_stackEnd) { mem.m_stackCurrent = next; out = (T*)current; }
+  else out = (T*)mem.onStackOverflow(nbytes);
+}
+template <typename T> __forceinline void hkDeallocateStackR(T* const& p) { hkThreadMemory& mem = hkThreadMemory::getInstance(); mem.deallocateStack(p); }
+template <typename T> __forceinline void hkDeallocateStack(T* p) { hkThreadMemory::getInstance().deallocateStack(p); }
+template <typename T> __forceinline void hkDeallocateChunk(T* const& p, int n, int cls) {
+  hkThreadMemory& mem = hkThreadMemory::getInstance();
+  mem.deallocateChunk(p, n * sizeof(T), cls);
+}
+template <typename T> struct hkArray {
+  T* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+  int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+  hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+  __forceinline ~hkArray() {
+    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+      hkDeallocateChunk<T>(m_data, getCapacity(), 0x15);
+  }
+  int getSize() const { return m_size; }
+  T& operator[](int i) { return m_data[i]; }
+};
+inline void* operator new(unsigned, void* p) { return p; }
+template <typename T> struct hkLocalArray : public hkArray<T> {
+  T* m_localMemory;
+  __forceinline hkLocalArray(int capacity) {
+    this->m_data = hkAllocateStack<T>(capacity);
+    this->m_capacityAndFlags = capacity | hkArray<T>::DONT_DEALLOCATE_FLAG;
+    m_localMemory = this->m_data;
+  }
+  __forceinline ~hkLocalArray() { hkDeallocateStack<T>(m_localMemory); }
+};
+
+typedef float hkReal;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__forceinline float Pad(float a) { float q = a; return q; }
+struct SR { hkReal m; __forceinline SR(hkReal a) : m(a) {} __forceinline operator hkReal() const { return m; } };
+struct hkBool { char m_bool; operator bool() const { return m_bool != 0; } };
+namespace hkMath {
+    __forceinline hkReal min2(hkReal a, hkReal b) { return a < b ? a : b; }
+    __forceinline hkReal max2(hkReal a, hkReal b) { return a > b ? a : b; }
+    __forceinline hkReal min2b(hkReal a, hkReal b) { return b > a ? a : b; }
+    __forceinline hkReal max2b(hkReal a, hkReal b) { return b < a ? a : b; }
+    __forceinline hkReal min2r(const hkReal& a, const hkReal& b) { return a < b ? a : b; }
+    __forceinline hkReal max2r(const hkReal& a, const hkReal& b) { return a > b ? a : b; }
+    __forceinline hkReal min2s(const hkReal& a, const hkReal& b) { return b > a ? a : b; }
+    __forceinline hkReal max2s(const hkReal& a, const hkReal& b) { return b < a ? a : b; }
+    __forceinline const hkReal& min2t(const hkReal& a, const hkReal& b) { return a < b ? a : b; }
+    __forceinline const hkReal& max2t(const hkReal& a, const hkReal& b) { return a > b ? a : b; }
+}
+struct __declspec(align(16)) hkVector4 {
+  __forceinline void setMin4t(const hkVector4& a, const hkVector4& b, hkReal& t) { t = a.x < b.x ? a.x : b.x; x = t; t = a.y < b.y ? a.y : b.y; y = t; t = a.z < b.z ? a.z : b.z; z = t; t = a.w < b.w ? a.w : b.w; w = t; }
+  __forceinline void setMax4t(const hkVector4& a, const hkVector4& b, hkReal& t) { t = a.x > b.x ? a.x : b.x; x = t; t = a.y > b.y ? a.y : b.y; y = t; t = a.z > b.z ? a.z : b.z; z = t; t = a.w > b.w ? a.w : b.w; w = t; }
+  __forceinline void setAll2(const hkReal& a) { x = a; y = a; z = a; w = a; }
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+  __forceinline void setZero4() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+  __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
+  __forceinline void setMin4b(const hkVector4& a, const hkVector4& b) { x = a.x < b.x ? a.x : b.x; y = a.y < b.y ? a.y : b.y; z = a.z < b.z ? a.z : b.z; w = a.w < b.w ? a.w : b.w; }
+  __forceinline void setMax4b(const hkVector4& a, const hkVector4& b) { x = a.x > b.x ? a.x : b.x; y = a.y > b.y ? a.y : b.y; z = a.z > b.z ? a.z : b.z; w = a.w > b.w ? a.w : b.w; }
+  __forceinline void setMin4(const hkVector4& a, const hkVector4& b) { x = hkMath::min2(a.x, b.x); y = hkMath::min2(a.y, b.y); z = hkMath::min2(a.z, b.z); w = hkMath::min2(a.w, b.w); }
+  __forceinline void setMax4(const hkVector4& a, const hkVector4& b) { x = hkMath::max2(a.x, b.x); y = hkMath::max2(a.y, b.y); z = hkMath::max2(a.z, b.z); w = hkMath::max2(a.w, b.w); }
+};
+struct __declspec(align(16)) hkAabb { hkVector4 m_min; hkVector4 m_max; };
+struct hkTransform { hkVector4 m_col[4]; };
+struct hkSweptTransform { hkVector4 m_centerOfMass0, m_centerOfMass1, m_rotation0, m_rotation1, m_centerOfMassLocal; };
+struct hkMotionState {
+  hkTransform m_transform;             // +0
+  hkSweptTransform m_sweptTransform;   // +40
+  hkVector4 m_deltaAngle;              // +90
+  hkReal m_objectRadius;               // +a0
+};
+struct hkpBroadPhaseHandlePair { void* a; void* b; };
+struct hkpBroadPhaseHandle { int m_id; };
+
+struct hkpShape {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+  virtual void getAabb(const hkTransform& localToWorld, float tolerance, hkAabb& out) const;
+};
+struct hkpBroadPhase {
+  virtual void v0(); virtual void v1();
+  virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
+  char pad_4[0xc];
+  int m_multiThreadCheck;              // +10
+  void lock();                         // 0xb28b50
+  void unlock();                       // 0xb28b60
+  virtual void updateAabbs(hkpBroadPhaseHandle** handles, const hkAabb* bounds, int count,
+      hkArray<hkpBroadPhaseHandlePair>& added, hkArray<hkpBroadPhaseHandlePair>& removed);
+};
+struct hkpCollidableCollidableFilter { virtual void f0(); };
+struct hkpCollisionFilter {
+  void* vptr0; int ref; hkpCollidableCollidableFilter m_ccFilter;   // +8
+};
+struct hkpTypedBroadPhaseDispatcher {
+  void removePairs(hkpBroadPhaseHandlePair* pairs, int numPairs);
+  void addPairs(hkpBroadPhaseHandlePair* pairs, int numPairs, const hkpCollidableCollidableFilter* filter);  // 0xbdbeb0
+};
+struct hkpCollisionInput { int pad; float m_tolerance; };
+
+struct hkpCollidable {
+  const hkpShape* m_shape;       // +0
+  unsigned m_shapeKey;           // +4
+  const hkMotionState* m_motion;          // +8
+  void* m_parent;                // +c
+  char pad_10[4];
+  hkpBroadPhaseHandle m_handle;  // +0x14
+  const hkpShape* getShape() const { return m_shape; }
+  const hkMotionState* getMotionState() const { return m_motion; }
+};
+
+struct hkpEntity {
+  char pad_0[0x10];
+  hkpCollidable m_collidable;    // +0x10
+  char pad_28[0x90 - 0x28];
+  struct hkpSimulationIsland* m_simulationIsland;  // +0x90
+};
+
+struct hkpWorld {
+  char pad_0[0x54];
+  hkpBroadPhase* m_broadPhase;                       // +0x54
+  hkpTypedBroadPhaseDispatcher* m_broadPhaseDispatcher; // +0x58
+  char pad_5c[0xc];
+  hkpCollisionInput* m_collisionInput;               // +0x68
+  hkpCollisionFilter* m_collisionFilter;             // +0x6c
+  char pad_70[0x30c - 0x70];
+  int m_broadPhaseUpdateSize;                        // +0x30c
+  void lockIsland(hkpSimulationIsland* island);      // 0xaa5860
+  void unlockIsland(hkpSimulationIsland* island);    // 0xaa5880
+};
+
+static inline const hkpCollidableCollidableFilter* AsCC(const hkpCollisionFilter* f) {
+  return f ? &f->m_ccFilter : 0;
 }
 
-static inline void lifoFree(void* ptr) {
-    LifoAllocator* a = (LifoAllocator*)TlsGetValue(g_hkLifoTlsIndex);
-    a->m_cur = (unsigned int)ptr;
-    if ((unsigned int)ptr == a->m_last) {
-        typedef void (__thiscall* FreeFn)(LifoAllocator*, void*);
-        ((FreeFn)a->vtbl[6])(a, ptr);
-    }
+void Sort_MergeRangeRecords(hkArray<hkpBroadPhaseHandlePair>& added, hkArray<hkpBroadPhaseHandlePair>& removed);
+
+struct hkMemory {
+  virtual void v0();
+  int state;
+  int limit;
+  int pad_c[2];
+  int allocated;
+  int pad_18[4];
+  int reserved;
+  int available() const {
+    int used = reserved + allocated;
+    return limit <= used ? 0 : limit - used;
+  }
+};
+extern hkMemory* g_memory;  // 0x195b8e4
+
+struct SweepTemps { hkVector4 minR, maxR; };
+__forceinline void sweepAabb(const hkMotionState* motionState, hkReal tolerance, hkAabb& aabbOut, hkReal& t, hkReal& r, SweepTemps& v)
+{
+  {
+    hkVector4 radius4; r = (double)tolerance + J_(&motionState->m_objectRadius)[0]; radius4.setAll2(r);
+    v.maxR.setAdd4(motionState->m_sweptTransform.m_centerOfMass1, radius4);
+    v.minR.setSub4(motionState->m_sweptTransform.m_centerOfMass1, radius4);
+    aabbOut.m_min.setMax4t(aabbOut.m_min, v.minR, t);
+    aabbOut.m_max.setMin4t(aabbOut.m_max, v.maxR, t);
+  }
+  hkVector4 invPath; invPath.setSub4(motionState->m_sweptTransform.m_centerOfMass0, motionState->m_sweptTransform.m_centerOfMass1);
+  hkVector4 zero; zero.setZero4();
+  hkVector4 minPath; minPath.setMin4(zero, invPath);
+  hkVector4 maxPath; maxPath.setMax4(zero, invPath);
+  aabbOut.m_min.add4(minPath);
+  aabbOut.m_max.add4(maxPath);
 }
 
-void Physics_BroadPhaseUpdate(Entity** entities, int numEntities, World* world, volatile char* exportFlag) {
-    if (numEntities == 0) {
-        return;
+struct hkMultiThreadedSimulation {
+  void broadPhaseUpdate(hkpEntity** entities, int count, hkpWorld* world, char* exportFinished);
+};
+typedef hkLocalArray<hkpBroadPhaseHandlePair> PairArray;
+struct Raw16 { int d[4]; };
+
+// FUNCTION: 00b1b430
+void hkMultiThreadedSimulation::broadPhaseUpdate(hkpEntity** entities, int count, hkpWorld* world, char* exportFinished)
+{
+  if (count == 0) return;
+  struct Frame {
+    union { hkReal tmp; unsigned loWait; };               // 10
+    Raw16 added;                                          // 14
+    union { hkAabb* bounds; unsigned loDup; };            // 24
+    Raw16 removed;                                        // 28
+    union { hkReal tolerance; unsigned loAdd; };          // 38
+
+  } f;
+  SweepTemps v; if (0) ExtUse(&v);
+  hkReal halfTolerance; hkpBroadPhaseHandle** handles;
+  TimerListBegin("LtBroadPhase", "StInitMem");
+  PairArray& added = *new (&f.added) PairArray(world->m_broadPhaseUpdateSize);
+  PairArray& removed = *new (&f.removed) PairArray(world->m_broadPhaseUpdateSize);
+  hkAllocateStackTo(f.bounds, count);
+  handles = hkAllocateStack<hkpBroadPhaseHandle*>(count);
+  halfTolerance = world->m_collisionInput->m_tolerance * 0.5;
+
+  TimerBegin("StCalcAabbs");
+  hkpEntity** e = entities;
+  hkAabb* box = f.bounds;
+  hkpBroadPhaseHandle** h = handles;
+  for (int i = count - 1; i >= 0; --i) {
+    hkpCollidable& body = (*e)->m_collidable;
+    const hkMotionState* ms = body.getMotionState();
+    *h = &body.m_handle;
+    body.getShape()->getAabb(body.getMotionState()->m_transform, f.tolerance = ms->m_deltaAngle.w * ms->m_objectRadius + halfTolerance, *box);
+    sweepAabb(ms, halfTolerance, *box, f.tmp, f.tolerance, v);
+    ++box; ++e; ++h;
+  }
+  TimerBegin("St3AxisSweep");
+  if (world->m_broadPhase->m_multiThreadCheck) world->m_broadPhase->lock();
+  world->m_broadPhase->updateAabbs(handles, f.bounds, count, added, removed);
+  if (world->m_broadPhase->m_multiThreadCheck) world->m_broadPhase->unlock();
+  hkDeallocateStack(handles);
+  hkDeallocateStackR(f.bounds);
+  if (exportFinished && *exportFinished != 1) {
+    TimerBegin("TtWaitForExport", f.loWait);
+    while (*(volatile char*)exportFinished != 1) {}
+    TimerBegin("Et");
+  }
+  if (added.getSize() + removed.getSize() > 0) {
+    TimerBegin("StRemoveDup", f.loDup);
+    Sort_MergeRangeRecords(added, removed);
+    TimerBegin("StRemoveAgt");
+    world->lockIsland(entities[0]->m_simulationIsland);
+    world->m_broadPhaseDispatcher->removePairs(removed.m_data, removed.getSize());
+    if ((unsigned)(added.getSize() * 1024) > (unsigned)g_memory->available()) {
+      g_memory->state = 1;
+      world->unlockIsland(entities[0]->m_simulationIsland);
+    } else {
+      TimerBegin("StAddAgt", f.loAdd);
+      world->m_broadPhaseDispatcher->addPairs(added.m_data, added.getSize(), AsCC(world->m_collisionFilter));
+      world->unlockIsland(entities[0]->m_simulationIsland);
     }
-
-    emitBegin("LtBroadPhase", "StInitMem");
-
-    unsigned int maxPairs = world->m_maxPairs;
-    hkArrayPair newPairs = { lifoAlloc(maxPairs * 8), 0, maxPairs | 0x80000000u };
-    maxPairs = world->m_maxPairs;
-    hkArrayPair delPairs = { lifoAlloc(maxPairs * 8), 0, maxPairs | 0x80000000u };
-    hkAabb* aabbs = (hkAabb*)lifoAlloc((unsigned int)numEntities * 0x20u);
-    void** handles = (void**)lifoAlloc((unsigned int)numEntities * 4u);
-
-    float halfTol = world->m_params->m_collisionTol * 0.5f;
-
-    emitSwitch("StCalcAabbs");
-
-    for (int i = 0; i < numEntities; ++i) {
-        Entity* e = entities[i];
-        Motion* m = e->m_motion;
-        handles[i] = &e->m_bpHandle;
-        float tol = m->m_maxLinVel * m->m_stepDt + halfTol;
-        e->m_shape->vtbl->getAabb(e->m_shape, &aabbs[i], m, tol);
-
-        float pad = halfTol + m->m_stepDt;
-        float minX = m->m_oldPos.x - pad;
-        float minY = m->m_oldPos.y - pad;
-        float minZ = m->m_oldPos.z - pad;
-        float minW = m->m_oldPos.w - pad;
-        float maxX = m->m_oldPos.x + pad;
-        float maxY = m->m_oldPos.y + pad;
-        float maxZ = m->m_oldPos.z + pad;
-        float maxW = m->m_oldPos.w + pad;
-
-        if (minX < aabbs[i].m_min.x) aabbs[i].m_min.x = minX;
-        if (minY < aabbs[i].m_min.y) aabbs[i].m_min.y = minY;
-        if (minZ < aabbs[i].m_min.z) aabbs[i].m_min.z = minZ;
-        if (minW < aabbs[i].m_min.w) aabbs[i].m_min.w = minW;
-
-        if (aabbs[i].m_max.x < maxX) aabbs[i].m_max.x = maxX;
-        if (aabbs[i].m_max.y < maxY) aabbs[i].m_max.y = maxY;
-        if (aabbs[i].m_max.z < maxZ) aabbs[i].m_max.z = maxZ;
-        if (aabbs[i].m_max.w < maxW) aabbs[i].m_max.w = maxW;
-
-        float dx = m->m_pos.x - m->m_oldPos.x;
-        float dy = m->m_pos.y - m->m_oldPos.y;
-        float dz = m->m_pos.z - m->m_oldPos.z;
-        float dw = m->m_pos.w - m->m_oldPos.w;
-
-        aabbs[i].m_min.x += (dx <= 0.0f) ? dx : 0.0f;
-        aabbs[i].m_min.y += (dy <= 0.0f) ? dy : 0.0f;
-        aabbs[i].m_min.z += (dz <= 0.0f) ? dz : 0.0f;
-        aabbs[i].m_min.w += (dw <= 0.0f) ? dw : 0.0f;
-        aabbs[i].m_max.x += (dx >= 0.0f) ? dx : 0.0f;
-        aabbs[i].m_max.y += (dy >= 0.0f) ? dy : 0.0f;
-        aabbs[i].m_max.z += (dz >= 0.0f) ? dz : 0.0f;
-        aabbs[i].m_max.w += (dw >= 0.0f) ? dw : 0.0f;
-    }
-
-    emitSwitch("St3AxisSweep");
-
-    if (world->m_bp->m_isLocked != 0) {
-        Wrap_Forward0060a190();
-    }
-    typedef void (__thiscall* UpdateFn)(BroadPhase*, void**, hkAabb*, int, hkArrayPair*, hkArrayPair*);
-    ((UpdateFn)world->m_bp->vtbl[7])(world->m_bp, handles, aabbs, numEntities, &newPairs, &delPairs);
-    if (world->m_bp->m_isLocked != 0) {
-        w_LeaveCriticalSection();
-    }
-
-    lifoFree(handles);
-    lifoFree(aabbs);
-
-    if (exportFlag && *exportFlag != 1) {
-        emitSwitch("TtWaitForExport");
-        while (*exportFlag != 1) {}
-        emitSwitch(g_bpEndTag);
-    }
-
-    if (newPairs.m_size + delPairs.m_size > 0) {
-        emitSwitch("StRemoveDup");
-        Sort_MergeRangeRecords(&newPairs, &delPairs);
-        emitSwitch("StRemoveAgt");
-        Lock_ConditionalEnter(entities[0]->m_world);
-        Obj_DispatchEntriesVirtual(delPairs.m_data, delPairs.m_size);
-        int used = g_hkMemStats->m_used2 + g_hkMemStats->m_used1;
-        unsigned int avail = (used < g_hkMemStats->m_limit) ? (unsigned int)(g_hkMemStats->m_limit - used) : 0u;
-        if (avail < (unsigned int)(newPairs.m_size * 0x400)) {
-            g_hkMemStats->m_overflow = 1;
-        } else {
-            emitSwitch("StAddAgt");
-            int disp = (world->m_dispatch == 0) ? 0 : (world->m_dispatch + 8);
-            Collision_ProcessPairs(newPairs.m_data, newPairs.m_size, disp);
-        }
-        Lock_ReleaseSlotCritSection(entities[0]->m_world);
-    }
-
-    emitSwitch(g_bpEndTag);
-
-    lifoFree(delPairs.m_data);
-    if ((int)delPairs.m_capAndFlags >= 0) {
-        TlsGetValue(g_hkLifoTlsIndex);
-        Pool_FreeBlock(delPairs.m_data, (int)(delPairs.m_capAndFlags * 8), 0x15);
-    }
-    lifoFree(newPairs.m_data);
-    if ((int)newPairs.m_capAndFlags >= 0) {
-        TlsGetValue(g_hkLifoTlsIndex);
-        Pool_FreeBlock(newPairs.m_data, (int)(newPairs.m_capAndFlags * 8), 0x15);
-    }
+  }
+  TimerBegin("lt");
+  removed.~hkLocalArray();
+  added.~hkLocalArray();
 }
