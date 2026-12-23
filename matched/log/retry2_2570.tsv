@@ -1,0 +1,1 @@
+004f89b0	100.0	5400	39	default	improved from 87.1%: MATCH; positive split>hi gets its own front-child copy in an if/else (cl cross-jumps it into the zero-dot copy, fixing cold return order), Child() on recursion args + one advance, hit tested inline

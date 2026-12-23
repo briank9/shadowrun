@@ -1,4 +1,6 @@
-// STATUS: 93.1% if/else instead of early return (fixes temp/a/b/c slots), m_str[0] cleared again after GenerateNonZero, LogInvite(inv) reads the flag itself (volatile read for mov al/test al) fixes esi/edi; J_(g->f1c); left: vcall/arg scratch regs eax/edx/ecx rotated, a-store scheduling
+// STATUS: MATCH
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct LogObj {
   char pad_0[9];
@@ -42,7 +44,7 @@ struct Invite {
   Sender key;           // +0x100
   char pad_144[0x1b8 - 0x144];
   bool viaPresence;     // +0x1b8
-  bool Presence() const { return viaPresence != 0; }
+  bool Presence() const { return viaPresence; }
 };
 
 struct DyconetId {
@@ -86,12 +88,13 @@ struct PartyMgr {
 
 static __forceinline void LogInvite(Invite* inv)
 {
-  if (*(volatile bool*)&inv->viaPresence) {
-    static LogSlot* volatile s_pA;
+  if (inv->Presence()) {
+    static LogSlot* s_pA;
     LogSlot* p = s_pA;
+    if (inv->viaPresence) p = s_pA;
     if (p == 0) {
       CritSect_EnterAddRef();
-      p = s_pA;
+      p = *(LogSlot* volatile*)&s_pA;
       if (p == 0) {
         static LogSlot s_slotA(1, "party");
         p = &s_slotA;
@@ -102,11 +105,11 @@ static __forceinline void LogInvite(Invite* inv)
     if (p->Enabled1())
       Log_PrintFormatted(p, "Received invitation to party at %s, key %s", inv->key.Name(), inv->from.Name());
   } else {
-    static LogSlot* volatile s_pB;
+    static LogSlot* s_pB;
     LogSlot* p = s_pB;
     if (p == 0) {
       CritSect_EnterAddRef();
-      p = s_pB;
+      p = *(LogSlot* volatile*)&s_pB;
       if (p == 0) {
         static LogSlot s_slotB(1, "party");
         p = &s_slotB;
@@ -119,10 +122,13 @@ static __forceinline void LogInvite(Invite* inv)
   }
 }
 
+static __forceinline int* Ptr(int& d, int v) { d = v; return &d; }
 // FUNCTION: 00694860
 void PartyMgr::OnInvite(Invite* inv)
 {
-  int a, b, c;
+  int c;
+  int a;
+  int b;
   LogInvite(inv);
   if (state == 7 && (GetCount() > 1 || g_netMode == 7)) {
     BeginJoin(1, &inv->from, &inv->key, inv->viaPresence);
@@ -133,7 +139,6 @@ void PartyMgr::OnInvite(Invite* inv)
   id.m_str[0] = 0;
   c = 1;
   b = 1;
-  a = J_(g->f1c);
-  Start(&a, &b, &c, f718, Tag(1), &inv->key, &inv->from, 1, &id);
+  Start(Ptr(a, g->f1c), &b, &c, f718, Tag(1), &inv->key, &inv->from, 1, &id);
   }
 }

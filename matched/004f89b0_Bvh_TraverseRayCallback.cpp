@@ -1,4 +1,7 @@
-// STATUS: 87.1%
+// STATUS: MATCH
+// The positive-dot `split > hi` case is its OWN copy of the front-child code in an if/else (cl cross-jumps it
+// into the zero-dot copy, which fixes the cold return block order); Child() on the recursion args and on the
+// negative after-hit advance fixes the scratch rotation; the else-branch leaf call loads visit into a local.
 extern const float g_rayEpsilon;                 // 0xf1e40c
 
 struct Vec3 {
@@ -17,6 +20,7 @@ struct Tree {
     const Plane* planes;
     int planeCount;
     const Node* nodes;
+    const Node* Child(short i) const { return &nodes[i]; }
 };
 struct Query;
 struct Callback {
@@ -44,56 +48,40 @@ bool Query::Bvh_TraverseRayCallback(const Node* node, Callback* callback, float 
             float inv = 1.0f / dot;
             float split = -distance * inv;
             if (split > hi) {
-                if (node->back <= 0)
-                    return callback->visit(this, callback, (unsigned)node | 1, lo, hi, hi);
-                node = &t->nodes[node->back];
-                continue;
+                if (node->back <= 0) { return callback->visit(this, callback, (unsigned)node | 1, lo, hi, hi); }
+                node = &t->nodes[node->back]; continue;
             }
             if (split < lo) {
-                if (node->front <= 0)
-                    return callback->visit(this, callback, (unsigned)node, lo, lo, hi);
-                node = &t->nodes[node->front];
-                continue;
+                if (node->front <= 0) { return callback->visit(this, callback, (unsigned)node, lo, lo, hi); }
+                node = &t->nodes[node->front]; continue;
             }
-            bool hit;
-            if (node->back > 0)
-                hit = Bvh_TraverseRayCallback(&t->nodes[node->back], callback, lo, split);
-            else
-                hit = callback->visit(this, callback, (unsigned)node | 1, lo, split, split);
-            if (hit) return true;
-            if (node->front <= 0)
-                return callback->visit(this, callback, (unsigned)node, split, split, hi);
-            node = &t->nodes[node->front];
+            if (node->back > 0) {
+                if (Bvh_TraverseRayCallback(t->Child(node->back), callback, lo, split)) return true;
+            } else if (callback->visit(this, callback, (unsigned)node | 1, lo, split, split)) return true;
+            if (node->front <= 0) { return callback->visit(this, callback, (unsigned)node, split, split, hi); }
+            node = t->Child(node->front);
         } else if (dot > g_rayEpsilon) {
             float inv = 1.0f / dot;
             float split = -distance * inv;
-            if (split > hi) goto front;
-            if (split < lo) {
-                if (node->back <= 0)
-                    return callback->visit(this, callback, (unsigned)node | 1, lo, lo, hi);
+            if (split > hi) {
+                if (node->front <= 0) { return callback->visit(this, callback, (unsigned)node, lo, lo, hi); }
+                node = &t->nodes[node->front];
+            } else {
+                if (split < lo) {
+                    if (node->back <= 0) { return callback->visit(this, callback, (unsigned)node | 1, lo, lo, hi); }
+                    node = &t->nodes[node->back]; continue;
+                }
+                if (node->front <= 0) {
+                    if (callback->visit(this, callback, (unsigned)node, lo, split, split)) return true;
+                } else if (Bvh_TraverseRayCallback(t->Child(node->front), callback, lo, split)) return true;
+                if (node->back <= 0) { return callback->visit(this, callback, (unsigned)node | 1, split, split, hi); }
                 node = &t->nodes[node->back];
-                continue;
             }
-            bool hit;
-            if (node->front <= 0)
-                hit = callback->visit(this, callback, (unsigned)node, lo, split, split);
-            else
-                hit = Bvh_TraverseRayCallback(&t->nodes[node->front], callback, lo, split);
-            if (hit) return true;
-            if (node->back <= 0)
-                return callback->visit(this, callback, (unsigned)node | 1, split, split, hi);
-            node = &t->nodes[node->back];
         } else if (distance <= 0.0f) {
-front:
-            if (node->front <= 0)
-                return callback->visit(this, callback, (unsigned)node, lo, lo, hi);
+            if (node->front <= 0) { return callback->visit(this, callback, (unsigned)node, lo, lo, hi); }
             node = &t->nodes[node->front];
         } else {
-            if (node->back <= 0)
-            {
-                Callback::Visitor visit = callback->visit;
-                return visit(this, callback, (unsigned)node | 1, lo, hi, hi);
-            }
+            if (node->back <= 0) { Callback::Visitor f = callback->visit; return f(this, callback, (unsigned)node | 1, lo, hi, hi); }
             node = &t->nodes[node->back];
         }
     }
