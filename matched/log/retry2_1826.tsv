@@ -1,0 +1,3 @@
+00a80ec0	100.0	120	4	/O2 /Gy	improved from 5.9%: MATCH; hkpSphereSphereAgent::staticGetPenetrations, types ported from 00a81400, timer stamp as plain block-local with dead address use
+00abf720	100.0	120	5	/O2 /Gy /EHs-c- /MT	improved from 8.5%: MATCH; hkBool named local passed by value, removeConstraint returns hkBool, ConstraintInfo atoms at +0x10
+0045ab90	100.0	650	38	default	improved from 43.5%: MATCH; plain IndexOf source + __declspec(noalias) on RebuildSortedIndex (hidden-pointer return), entries[j] indexed twice
