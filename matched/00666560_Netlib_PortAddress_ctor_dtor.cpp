@@ -1,6 +1,7 @@
-// STATUS: 99.9% 2 instructions: original drops the result of Format() and keeps the text pointer in ebp across the call (lea ebp / push ebp), here Format() returns it in eax; with a void Format() cl swaps -1 and 1 between ebx and ebp (notes: scratch/hard_net2)
+// STATUS: MATCH
 // DOES: [Network] Opens a network socket: binds it (tries the next port when one is in use), sets its options and starts the read/write thread.
 // NAME: Sprocket::Open
+// NOTE: the empty barrier branch on `log` at the end is a no-code hint: it only adds one use of -1, so that -1 stays in ebx.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -35,6 +36,8 @@ void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 }
 #define ERROR_LOG(F) LOG(3, "open", F " with error %s", Net_GetWsaErrorString())
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 typedef unsigned long (__stdcall *ThreadProc)(void*);
 extern "C" __declspec(dllimport) void* __stdcall CreateThread(void*, unsigned, ThreadProc, void*, unsigned, unsigned long*);
 unsigned long __stdcall SprocketThread(void*);
@@ -61,13 +64,13 @@ struct Text {
     Text& operator=(const Text&) { text[0] = 0; return *this; }
 };
 struct PortAddress : Text {
-    virtual const char* Format();
+    virtual void Format();
     unsigned port;
     Host host;
     PortAddress() : port(0x80000000) { host.low = 0; host.high = 0x80000000; }
     void SetHost(Host h) { host = h; text[0] = 0; }
     void SetPort(unsigned p) { port = p; text[0] = 0; }
-    const char* Name() { return text[0] ? text : Format(); }
+    const char* Name() { if (!text[0]) Format(); return text; }
     void FillSockAddr(SockAddr*);
 };
 
@@ -183,8 +186,10 @@ bool Sprocket::Open(const Host& host, const unsigned& requestedPort)
     }
     if (!failed) {
         LAZYLOG(1, "open")
-        if (log->level >= log->cfg->level)
+        if (log->level >= log->cfg->level) {
+            if ((int)log == -1) _ReadWriteBarrier(); else _ReadWriteBarrier();
             Log_FormatMessage(log, "opened sprocket at %s", address.Name());
+        }
         opened = true;
     } else {
         CloseDebugThread();

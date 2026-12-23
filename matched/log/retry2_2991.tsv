@@ -1,0 +1,1 @@
+00968600	97.4	4500	20	default	unchanged: 11 diffs left, all the mulsd operand order of the third term in column 3 of the second product. 26 or 27 unused const float& in Multiply2 fix those four rows but break earlier rows (best 18 diffs, 98.15 by score, not installed); operand-form grid (about 1200 of 1440) and random search gave nothing better. Seconds and compiles estimated
