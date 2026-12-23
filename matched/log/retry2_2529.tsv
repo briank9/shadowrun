@@ -1,0 +1,1 @@
+00a7ae00	MATCH	255	315	/O2 /Gy /GS-	improved from 79.7%: MATCH (constcheck OK, refcheck 0 suspects); second timer reads pA, dA, dB, pB and result in identical if/else arms (no code); the counts of all outer locals decide the order of the transform rows too

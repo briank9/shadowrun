@@ -1,0 +1,1 @@
+00a80780	65.7%	89	110	/O2 /Gy /GS-	improved from 14.9%: RTM sign (mov edx,1 where ours copies ecx); block-local timer stamps with a barrier free the vector slots; left: three x87 load orders and the two stamp slots

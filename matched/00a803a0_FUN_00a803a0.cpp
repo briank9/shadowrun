@@ -1,47 +1,25 @@
-// STATUS: 51.7% transform part now matches (verbatim Havok transformPoints + vu_hdr2 shapes); differs from the distance/limit compare onward (squared limit kept in a stack temp, jp vs jne)
+// STATUS: 64.9% (RTM: three mov r,imm where our compiler gives lea r,[x+n]; else code and slots right except one x87 operand order)
 // FLAGS: /O2 /Gy
 #include <math.h>
-
 typedef float hkReal;
+static __forceinline hkReal hkMathSqrt(const hkReal r) { return hkReal(::sqrt(r)); }
+static __forceinline hkReal hkMathFabs(const hkReal r) { return hkReal(::fabs(r)); }
 struct hkMatrix3;
 struct hkTransform;
 __declspec(align(16)) struct hkVector4 {
   hkReal x, y, z, w;
   __forceinline hkVector4() {}
   __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void _setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+  __forceinline void setZero4() { x = y = z = w = 0.0f; }
+  __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+  __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+  __forceinline hkReal lengthInverse3() const { hkReal inv; hkReal l2 = lengthSquared3(); if (l2 != 0.0f) inv = 1.0f / hkMathSqrt(l2); else inv = 0.0f; return inv; }
+  __forceinline void normalize3() { mul4(lengthInverse3()); }
   inline hkReal& operator()(int i) { return (&x)[i]; }
   inline const hkReal& operator()(int i) const { return (&x)[i]; }
   __forceinline void _setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v);
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {
-        x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w;
-    }
-    __forceinline float lengthSquared3() const { return x*x + y*y + z*z; }
-    __forceinline void normalize3() {
-        float len2 = (float)((double)y*y + x*x + z*z);
-        float inv;
-        if (len2 != 0.0f) {
-            float len = sqrtf(len2);
-            inv = 1.0f / len;
-        }
-        else inv = 0.0f;
-        x *= inv; y *= inv; z *= inv; w *= inv;
-    }
-    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, float t) {
-        x = a.x + t*b.x; y = a.y + t*b.y; z = a.z + t*b.z; w = a.w + t*b.w;
-    }
-    __forceinline void setPerpendicular(const hkVector4& v) {
-        float a = fabsf(v.x), b = fabsf(v.y), c = fabsf(v.z);
-        int i = 0, j = 1, k = 2;
-        if (a > b) {
-            a = b;
-            i = 1;
-            j = 0;
-        }
-        if (a > c) k = i;
-        x = y = z = w = 0.0f;
-        (*this)(j) = v(k);
-        (*this)(k) = -v(j);
-    }
   __forceinline void _setMul3(const hkMatrix3& r, const hkVector4& v);
   __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
   __forceinline void _setMul4xyz1(const hkTransform& t, const hkVector4& v);
@@ -122,44 +100,67 @@ struct hkVector4Util {
   static void rotatePoints(const hkMatrix3& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
   static void rotateInversePoints(const hkRotation& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
 };
-
-struct hkSphereShape { char pad_0[0x10]; float radius; };
-struct hkCapsuleShape : hkSphereShape { hkVector4 vertices[2]; };
-struct hkCdBody { const hkSphereShape* shape; unsigned key; const hkTransform* motion; };
-struct hkCollisionInput { int pad_0; float tolerance; };
-struct hkContactPoint { hkVector4 position, normal; };
-
-int Geo_ClosestPointOnSegment(const hkVector4&, const hkVector4&, const hkVector4&, hkVector4&);
+struct hkShape { char pad_0[0x10]; float m_radius; char pad_14[0xc]; hkReal getRadius() const { return m_radius; } };
+struct hkSphereShape : hkShape { };
+struct hkCapsuleShape : hkShape { hkVector4 m_vertices[2]; const hkVector4* getVertices() const { return m_vertices; } const hkVector4& getVertex(int i) const { return m_vertices[i]; } };
+struct hkTriangleShape : hkShape { hkVector4 m_vertices[3]; const hkVector4* getVertices() const { return m_vertices; } const hkVector4& getVertex(int i) const { return m_vertices[i]; } };
+struct hkCdBody { const hkShape* m_shape; int m_shapeKey; const hkTransform* m_motion; const hkShape* getShape() const { return m_shape; } const hkTransform& getTransform() const { return *m_motion; } const hkVector4& getPosition() const { return m_motion->m_translation; } };
+struct hkContactPoint { hkVector4 m_position; hkVector4 m_separatingNormal; __forceinline hkReal getDistance() const { return m_separatingNormal(3); } };
+struct hkCollisionInput { int pad_0; float m_tolerance; hkReal getTolerance() const { return m_tolerance; } };
+int hkCollideCapsuleUtilClosestPointOnSegment(const hkVector4& p, const hkVector4& a, const hkVector4& b, hkVector4& closest);
+static __forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVector4& biVectorOut)
+{
+  int min = 0;
+  int ok1 = 1;
+  int ok2 = 2;
+  hkReal a0 = hkMathFabs(vectorIn(0));
+  hkReal a1 = hkMathFabs(vectorIn(1));
+  hkReal a2 = hkMathFabs(vectorIn(2));
+  if (a1 < a0) {
+    ok1 = 0;
+    min = 1;
+    a0 = a1;
+  }
+  if (a2 < a0) {
+    ok2 = min;
+    min = 2;
+  }
+  biVectorOut.setZero4();
+  biVectorOut(ok1) = vectorIn(ok2);
+  biVectorOut(ok2) = -vectorIn(ok1);
+}
 
 // FUNCTION: 00a803a0
-int SphereCapsuleContact(const hkCdBody& bodyA, const hkCdBody& bodyB,
-                         const hkCollisionInput& input, hkContactPoint& point)
+int getClosestPoint(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkContactPoint& cpoint)
 {
-    const hkSphereShape* sphere = bodyA.shape;
-    const hkCapsuleShape* capsule = static_cast<const hkCapsuleShape*>(bodyB.shape);
-    const hkVector4& center = bodyA.motion->m_translation;
-    hkVector4 ends[2];
-    transformPoints(*bodyB.motion, capsule->vertices, 2, ends);
-    hkVector4 closest;
-    Geo_ClosestPointOnSegment(center, ends[0], ends[1], closest);
-    hkVector4 delta;
-    delta.setSub4(center, closest);
-    float radii = sphere->radius + capsule->radius;
-    float limit = input.tolerance + radii;
-    float dist2 = delta.lengthSquared3();
-    if (limit * limit <= dist2) return 0;
-    float distance;
-    if (dist2 > 0.0f) {
-        distance = sqrtf(dist2);
-        point.normal = delta;
-    } else {
-        distance = 0.0f;
-        hkVector4 axis;
-        axis.setSub4(ends[1], ends[0]);
-        point.normal.setPerpendicular(axis);
-    }
-    point.normal.normalize3();
-    point.position.setAddMul4(center, point.normal, capsule->radius - distance);
-    point.normal.w = distance - radii;
-    return 1;
+  const hkSphereShape* sphereA = static_cast<const hkSphereShape*>(bodyA.m_shape);
+  const hkCapsuleShape* capsB = static_cast<const hkCapsuleShape*>(bodyB.m_shape);
+  const hkVector4& posA = bodyA.m_motion->m_translation;
+
+  hkVector4 endPoints[2];
+  transformPoints(*bodyB.m_motion, capsB->m_vertices, 2, endPoints);
+  hkVector4 closest;
+  hkCollideCapsuleUtilClosestPointOnSegment(posA, endPoints[0], endPoints[1], closest);
+  hkVector4 diff;
+  diff.setSub4(posA, closest);
+  hkReal sumRadii = sphereA->m_radius + capsB->m_radius;
+  hkReal limit = input.m_tolerance + sumRadii;
+  hkReal distSq = diff.lengthSquared3();
+  limit = limit * limit;
+  if (distSq >= limit) return 0;
+  hkReal dist;
+  if (distSq > 0.0f) {
+    dist = hkMathSqrt(distSq);
+    cpoint.m_separatingNormal = diff;
+  } else {
+    dist = 0.0f;
+    hkVector4 axis;
+    axis.setSub4(endPoints[1], endPoints[0]);
+    calculatePerpendicularVector(axis, cpoint.m_separatingNormal);
+  }
+  cpoint.m_separatingNormal.normalize3();
+  hkReal push = capsB->m_radius - dist;
+  cpoint.m_position._setAddMul4(posA, cpoint.m_separatingNormal, push);
+  cpoint.m_separatingNormal(3) = dist - sumRadii;
+  return 1;
 }

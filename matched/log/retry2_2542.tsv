@@ -1,0 +1,1 @@
+00a7f3e0	51.6%	101	125	/O2 /Gy	unchanged: RTM sign (mov r,1 where ours gives lea or a register copy); stock source of 00a803a0 scores 29.0%, so the installed file stays
