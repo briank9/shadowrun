@@ -1,0 +1,1 @@
+00a5f920	100.0	923	2	/O2 /Gy /GS- /EHs-c-	improved from 11.4%: MATCH, stock hkpMultiRayShape::getAabb with hkInplaceArray<Ray,16> and transformPoints, no knobs; constcheck and refcheck OK

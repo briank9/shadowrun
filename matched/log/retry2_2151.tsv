@@ -1,0 +1,1 @@
+00a6a1d0	90.0	623	277	/O2 /Gy /GS- /EHs-c-	improved from 2.9%: stock getChildShape, same length and structure; left: esi and edi swapped (shape, vertex pointer), first mesh pointer in ebx instead of ecx

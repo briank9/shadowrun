@@ -1,0 +1,1 @@
+00a58030	99.5	916	290	/O2 /Gy /GS- /EHs-c-	improved from 12.9%: stock hkSampledHeightFieldShape_collideSpheres; left: x multiply in convertToUint16 loads its factors in swapped order (2 instructions); no fistp in it
