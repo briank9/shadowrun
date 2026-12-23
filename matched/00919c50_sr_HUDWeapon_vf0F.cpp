@@ -1,5 +1,8 @@
-// STATUS: 99.6% Only one stack slot differs: original shares one slot for key/icon/text (text is at esp+0x18 in ours, alone); every other slot and instruction matches.
-// union u (key/icon) fixed player/icon/key slots; dead { Col d; } block before 'Vec2 off' fixes the textPos load order.
+// STATUS: MATCH
+// DOES: [HUD] Draws the weapon panel: frame, weapon icon and the ammo text, which turns to the empty colour or pulses when ammo is low.
+// NAME: sr::HUDWeapon::vf0F
+// Stack slots: union u (key/icon) shares its slot with `text` only when Map::Find has a visible body that does not leak &key,
+// and `text` lives in its own block. The dead `Col d` block and the dead Pad line only fix SSE operand order (found by search).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 __forceinline float Pad(float a) { float q = a; return q; }
 #define _SECURE_SCL 0
@@ -95,7 +98,13 @@ struct Map {
         Node* end;
         bool IsEnd() const { return !owner || node == owner->head; }
     };
-    Lookup& Find(Lookup&, const int&);
+    // stand-in body (the real ones, 0x919780 / 0x919740, call a separate tree search)
+    __declspec(noinline) Lookup& Find(Lookup& out, const int& key) {
+        Node* n = head->parent; Node* r = head;
+        while (*((char*)n + 0x15) == 0) { if (n->key < key) n = n->r; else { r = n; n = n->l; } }
+        if (r == head || key < r->key) r = head;
+        out.owner = this; out.node = r; return out;
+    }
 };
 struct HUDWeapon : HUDElement {
     Vec2 framePos, iconPos, textPos;
@@ -153,6 +162,7 @@ void HUDWeapon::vf0F()
         icon->sprites[k]->Draw(pos, factor, game, 1, 1, g_negOne);
 #undef icon
     if (!item->ShowCount()) return;
+    {
     WString text;
     Col color = game->GetColor(colorIndex);
     FormatWideStringAlloc(&text, L"%d/%d", item->Count(), item->Total());
@@ -184,5 +194,6 @@ void HUDWeapon::vf0F()
         color.a = tintA.a*a + tintB.a*b;
     } else start = -1.0;
     game->Draw(5, pos, text, color, 0, 1.0f);
+    }
 }
 }

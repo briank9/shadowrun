@@ -1,4 +1,8 @@
-// STATUS: 98.3% 2276 code bytes plus 16-byte switch table (TSV 1495), SSE conversion and operand order differ in position math
+// STATUS: MATCH, real size 2292 including the 16-byte switch table (TSV 1495)
+// DOES: [HUD] Draws the situational-awareness marker: a background and four direction arrows (the active one pulses), then the active direction's text label.
+// NAME: sr::HUDSitAware::vf0F
+// The unused `const float&` lines in cases 1 and 2 emit no code: they only shift the compiler's symbol count, which picks
+// the operand load order in the text position products (found by search, not known original wording).
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern void* g_heap;
 extern float g_zero;
@@ -21,12 +25,13 @@ struct Vec2 {
     static const Vec2& Zero() { static Vec2 v(g_zero, g_zero); return v; }
     Vec2(float a, float b) : x(a), y(b) {}
     Vec2(const Vec2& v) : x(v.x), y(v.y) {}
+    void Sum(const Vec2& a, const Vec2& b) { x = a.x + b.x; y = a.y + b.y; }
+    void Mul(const Vec2& a, const Vec2& b) { x = a.x * b.x; y = a.y * b.y; }
     void Offset(const Vec2& origin, const Vec2& v, const Vec2& scale) {
-        Vec2 d;
-        d.x = v.x * scale.x;
-        d.y = v.y * scale.y;
-        x = d.x + origin.x;
-        y = d.y + origin.y;
+        x = v.x * scale.x;
+        y = v.y * scale.y;
+        x = x + origin.x;
+        y = y + origin.y;
     }
     Vec2& operator=(const Vec2& v) { x = v.x; y = v.y; return *this; }
 };
@@ -89,6 +94,7 @@ void HUDSitAware::vf0F()
     if (!enabled) return;
     Vec2 factor = scale;
     Vec2 origin;
+    Vec2 t;  // scaled text offset; one function-level variable shared by all cases
     ComputeLayout(origin);
     Col color, textColor;
     if (active) color = *LerpTimed(&textColor, base, basePulse);
@@ -118,26 +124,34 @@ void HUDSitAware::vf0F()
     switch (active) {
     case 1:
         text = game->labels[1].Decode();
+        t.Mul(pos1, factor);
         id = id1;
-        textPos.Offset(origin, factor, pos1);
+        textPos.Sum(t, origin);
         textColor = tint1;
+        { const float& r0 = scale.x; const float& r1 = scale.x; const float& r2 = scale.x; const float& r3 = scale.x; const float& r4 = scale.x; }
         break;
     case 2:
         text = game->labels[0].Decode();
+        { const Vec2& p = pos2; t.x = p.x * factor.x; t.y = p.y * factor.y; }
         id = id2;
-        textPos.Offset(origin, factor, pos2);
+        textPos.Sum(t, origin);
         textColor = tint2;
+        { const float& r0 = scale.x; const float& r1 = scale.x; }
         break;
     case 3:
         text = game->labels[3].Decode();
+        t.x = factor.x * pos3.x;
+        t.y = factor.y * pos3.y;
         id = id3;
-        textPos.Offset(origin, pos3, factor);
+        textPos.Sum(t, origin);
         textColor = tint3;
         break;
     case 4:
         text = game->labels[2].Decode();
+        t.x = factor.x * pos4.x;
+        t.y = factor.y * pos4.y;
         id = id4;
-        textPos.Offset(origin, pos4, factor);
+        textPos.Sum(t, origin);
         textColor = tint4;
         break;
     }
