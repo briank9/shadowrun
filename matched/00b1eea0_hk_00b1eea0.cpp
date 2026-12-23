@@ -1,35 +1,35 @@
-// FUNCTION: 0x00b1eea0
-// STATUS: PARTIAL 4.2%
-// FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
-
-struct hkQuantizedAabb {
-    unsigned short m_min[3];
-    unsigned short m_max[3];
-    unsigned short pad[2];
+// STATUS: MATCH
+// hkp3AxisSweep::updateNodesAfterDelete-style node shift: each node coordinate gets -1 per removed end point (lo/hi) below it.
+// FLAGS: /O2 /Gy /EHs-c-
+typedef unsigned short BpInt;
+struct __declspec(align(16)) BpNode {
+    BpInt min_y, min_z, max_y, max_z, min_x, max_x;
+    void* m_handle;
 };
 
-void __cdecl hk_00b1eea0(hkQuantizedAabb* aabbs, int count, const unsigned short* query) {
-    unsigned short qMinX = query[0];
-    unsigned short qMinY = query[1];
-    unsigned short qMinZ = query[2];
-    unsigned short qMaxX = query[3];
-    unsigned short qMaxY = query[4];
-    unsigned short qMaxZ = query[5];
-
-    hkQuantizedAabb* end = aabbs + count;
-    for (hkQuantizedAabb* p = aabbs; p != end; ++p) {
-        unsigned short x;
-        x = p->m_max[1];
-        p->m_max[1] = x + (short)(((int)qMaxY - (int)x) >> 31) + (short)(((int)qMaxZ - (int)x) >> 31);
-        x = p->m_max[2];
-        p->m_max[2] = x + (short)(((int)qMaxY - (int)x) >> 31) + (short)(((int)qMaxZ - (int)x) >> 31);
-        x = p->m_min[0];
-        p->m_min[0] = x + (short)(((int)qMinX - (int)x) >> 31) + (short)(((int)qMinZ - (int)x) >> 31);
-        x = p->m_min[2];
-        p->m_min[2] = x + (short)(((int)qMinX - (int)x) >> 31) + (short)(((int)qMinZ - (int)x) >> 31);
-        x = p->m_min[1];
-        p->m_min[1] = x + (short)(((int)qMinY - (int)x) >> 31) + (short)(((int)qMaxX - (int)x) >> 31);
-        x = p->m_max[0];
-        p->m_max[0] = x + (short)(((int)qMinY - (int)x) >> 31) + (short)(((int)qMaxX - (int)x) >> 31);
+// FUNCTION: 00b1eea0
+void __stdcall hk_00b1eea0(BpNode* nodes, int count, const BpNode* b) {
+    BpNode lo, hi;
+    lo.min_x = b->min_x;
+    lo.max_x = b->min_x;
+    lo.min_y = b->min_y;
+    lo.max_y = b->min_y;
+    lo.min_z = b->min_z;
+    lo.max_z = b->min_z;
+    hi.min_x = b->max_x;
+    hi.max_x = b->max_x;
+    hi.min_y = b->max_y;
+    hi.max_y = b->max_y;
+    hi.min_z = b->max_z;
+    hi.max_z = b->max_z;
+    BpNode* end = nodes + count;
+    for (BpNode* p = nodes; p != end; p++) {
+        BpInt v;
+        v = p->min_x; p->min_x = BpInt(v - (unsigned(lo.min_x - v) >> 31) - (unsigned(hi.min_x - v) >> 31));
+        v = p->max_x; p->max_x = BpInt(v - (unsigned(lo.max_x - v) >> 31) - (unsigned(hi.max_x - v) >> 31));
+        v = p->min_y; p->min_y = BpInt(v - (unsigned(lo.min_y - v) >> 31) - (unsigned(hi.min_y - v) >> 31));
+        v = p->max_y; p->max_y = BpInt(v - (unsigned(lo.max_y - v) >> 31) - (unsigned(hi.max_y - v) >> 31));
+        v = p->min_z; p->min_z = BpInt(v - (unsigned(lo.min_z - v) >> 31) - (unsigned(hi.min_z - v) >> 31));
+        v = p->max_z; p->max_z = BpInt(v - (unsigned(lo.max_z - v) >> 31) - (unsigned(hi.max_z - v) >> 31));
     }
 }
