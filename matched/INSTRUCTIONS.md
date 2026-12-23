@@ -3777,3 +3777,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - 0064b600: no explicit align, one shared loop iterator, nested ifs instead of `continue`, time copies through a reference bound before the byte store.
 - A loop helper that suddenly improves the score may only have stopped being inlined: test it with `__forceinline` first.
 - OPEN, matched/scratch/hard_big2/notes.md: 0064b600 one group of 8-byte temporaries at esp+0x4c instead of esp+0x34; 0066df20 ebx/edi swap for the cached time; 006512c0 zero kept in ebx from state 6 on (i6_faithful.cpp is the truer version).
+
+## LESSONS: CAPSULES, CYLINDER AND RAIL CURVE (Dec 23; all RTM; 00af9fa0, 00af3680, 00a80780, 00a803a0, 00ab9d30 -> 100%; source started by Bryman360)
+- `fst qword [slot]` / `fmul st,st(n)` through the whole function under RTM, original without it -> remove the empty `hkVector4() {}`: with a local vector array it counts as a loop (00a803a0, 00af9fa0). A `for` loop inside `mul4` does the same (00ab9d30).
+- Transform loops with wrong operand order or too many spills -> too few symbols: write `operator=` as `(*this)(i) = v(i)` (00af3680, 53 -> 0 wrong rows apart from stack slots).
+- `fld [m]; fmul st,st(1)` against `fld st(0); fmul [m]` -> depends on how many symbols the function has: a named reference before the call, a getter by value or by reference, a local copy of the factor in `mul4` (00af9fa0).
+- Timer stamp slots wrong, or one flipped `fld [m]; fmul st,st(2)` pair -> Havok timer with stream getters and a `setTime()` member (00a80780). constcheck.py also catches wrong timer strings.
+- `lea eax,[4*esi]` where the original has `[base+4*reg]` -> join on the index, `v(J_(i))` (filler, 00af9fa0). Two equal stack slots swapped -> number of local vectors (filler, 00af3680).
+- LEADS: 00a7f7b0 and 00a7fc40 (0.3%), 00a7f3e0 (51.6%), 00a672a0: same family, try RTM without the vector constructor and with the marked timer.
+- OPEN, matched/scratch/hard_rtm/notes.md: 00a9e7f0 69.4%, the reload order of `dir` in three inlined buildOrthonormal calls.

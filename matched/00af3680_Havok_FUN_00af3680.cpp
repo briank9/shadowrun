@@ -1,15 +1,11 @@
-// STATUS: 17.9% stock agent identified and typed; integer code, calls and branches agree with the original; left: x87 spill forms, stack slots
+// COMPILER: RTM
+// STATUS: MATCH 100.0%
 // FLAGS: /O2 /Gy /GS-
 // NAME: hkPredGskCylinderAgent3::process
 // DOES: [Physics] Collides a cylinder with a convex shape, swapping a cylinder that lies on its side for a capsule so that it rolls smoothly.
-// NOTE: the original looks built with VS2005 RTM: float values kept in 8-byte spill slots and `fmul st(n),st`, which SP1 only gives for
-// doubles. SP1_SPILL_FORMS 1 (used for the score) writes those values as doubles. TRY FIRST where RTM is installed: `COMPILER: RTM` with
-// SP1_SPILL_FORMS 0, the stock Havok form. That combination has not been compiled with RTM yet.
-// NOTE: `if (0) ExtUse(&lo);` emits no code, it only keeps the timer stamp in memory.
-#define SP1_SPILL_FORMS 1
+// NOTE: source by Bryman360, finished with VS2005 RTM. The timer is written like Havok's (stream getters, setTime with a small assembly block).
+// NOTE: FILLER used once: an unused transformed vector at the start of the function (marked below, no code emitted).
 #include <math.h>
-#include <intrin.h>
-#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_hkMonitorStreamTls;                                 // 0x195b8f8
 extern unsigned long g_hkThreadMemoryTls;                                  // 0x195b754
@@ -19,34 +15,38 @@ typedef float hkReal;
 typedef unsigned char hkUchar;
 typedef unsigned short hkUint16;
 
-struct TimerEntry { const char* name; unsigned int time; unsigned int pad; };
-struct TimerBuf { int pad0; TimerEntry* cur; int pad8; TimerEntry* end; };
-void ExtUse(void*);
-static __forceinline void timerPush(const char* name) {
-  TimerBuf* tb = (TimerBuf*)TlsGetValue(g_hkMonitorStreamTls);
-  TimerEntry* e = tb->cur;
-  if (e < tb->end) {
-    unsigned int lo; if (0) ExtUse(&lo);
-    e->name = name;
-    _ReadWriteBarrier();
-    lo = (unsigned int)__rdtsc();
-    _ReadWriteBarrier();
-    e->time = lo;
-    tb->cur = e + 1;
+typedef bool hkBool;
+// one named, timed entry of the per-thread profiling buffer
+struct TimerCommand {
+  const char* m_name;
+  unsigned int m_time0;
+  unsigned int m_time1;
+  __forceinline void setTime() {
+    unsigned int ticks;
+    // INLINE ASM: Havok timer
+    __asm {
+      rdtsc
+      mov dword ptr [ticks], eax
+    }
+    m_time0 = ticks;
   }
-}
-
-#if SP1_SPILL_FORMS
-typedef double RadiusScale;
-#else
-typedef hkReal RadiusScale;
-#endif
+};
+struct hkMonitorStream {
+  char* m_start; char* m_end; char* m_capacity; char* m_limit;
+  static inline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_hkMonitorStreamTls); }
+  __forceinline char* getEnd() { return m_end; }
+  __forceinline char* getLimit() { return m_limit; }
+  __forceinline hkBool memoryAvailable() { return getEnd() < getLimit(); }
+  __forceinline void setEnd(char* p) { m_end = p; }
+};
+#define timerPush(NAME) { hkMonitorStream& stream = hkMonitorStream::getInstance(); if (stream.memoryAvailable()) { \
+  TimerCommand* h = reinterpret_cast<TimerCommand*>(stream.getEnd()); h->m_name = NAME; h->setTime(); stream.setEnd((char*)(h + 1)); } }
 
 namespace hkMath {
   __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
   __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
   __forceinline hkReal fabs(hkReal r) { return ::fabsf(r); }
-  template <class T> __forceinline T min2(T x, T y) { return x < y ? x : y; }
+  template <class T> __forceinline T min2(T x, T y) { return (x < y) ? x : y; }
 }
 
 struct hkMatrix3;
@@ -54,20 +54,15 @@ struct hkTransform;
 struct hkRotation;
 __declspec(align(16)) struct hkVector4 {
   hkReal x, y, z, w;
-  __forceinline hkVector4() {}
   __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
   inline hkReal& operator()(int i) { return (&x)[i]; }
   inline const hkReal& operator()(int i) const { return (&x)[i]; }
   __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
   __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-  __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+  __forceinline void mul4(hkReal s) { hkReal r = s; x *= r; y *= r; z *= r; w *= r; }
   __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
   __forceinline hkReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
-#if SP1_SPILL_FORMS
-  __forceinline void normalize3() { const double dx = x, dy = y, dz = z; hkReal l2 = (hkReal)((dx * dx) + (dy * dy) + (dz * dz)); hkReal s = l2 ? hkMath::sqrtInverse(l2) : 0; x = (hkReal)(dx * s); y = (hkReal)(dy * s); z = (hkReal)(dz * s); w = w * s; }
-#else
-  __forceinline void normalize3() { this->mul4(this->lengthInverse3()); }
-#endif
+  __forceinline void normalize3() { hkReal inv = lengthInverse3(); mul4(inv); }
   void setRotatedDir(const hkRotation& r, const hkVector4& v);             // 0xb3c0c0
 };
 struct hkMatrix3 {
@@ -94,50 +89,25 @@ struct hkTransform {
   }
   inline const hkRotation& getRotation() const { return m_rotation; }
   inline const hkVector4& getColumn(int i) const { return (&m_rotation.m_col0)[i]; }
-  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return m_rotation.getColumn(c)(r); }
 };
 __forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
   hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
   hkVector4& d = *this;
-  d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
-  d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
-  d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+  d(0) = t.getColumn(0)(0)*v0 + t.getColumn(1)(0)*v1 + t.getColumn(2)(0)*v2 + t.getColumn(3)(0);
+  d(1) = t.getColumn(0)(1)*v0 + t.getColumn(1)(1)*v1 + t.getColumn(2)(1)*v2 + t.getColumn(3)(1);
+  d(2) = t.getColumn(0)(2)*v0 + t.getColumn(1)(2)*v1 + t.getColumn(2)(2)*v2 + t.getColumn(3)(2);
   d(3) = 0;
 }
 namespace hkVector4Util {
   __forceinline void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut)
   {
     hkTransform unaliased = t;
-#if SP1_SPILL_FORMS
-    int i = numVectors - 1;
-    const double m01 = unaliased(0,1);
-    const double m00 = unaliased(0,0);
-    const double m02 = unaliased(0,2);
-    const double m03 = unaliased(0,3);
-    const double m11 = unaliased(1,1);
-    const double m10 = unaliased(1,0);
-    const double m12 = unaliased(1,2);
-    const double m13 = unaliased(1,3);
-    const double m20 = unaliased(2,0);
-    const double m21 = unaliased(2,1);
-    const double m22 = unaliased(2,2);
-    const double m23 = unaliased(2,3);
-    do
-    {
-      hkReal v0 = vectorsIn[i](0); hkReal v1 = vectorsIn[i](1); hkReal v2 = vectorsIn[i](2);
-      hkVector4& d = vectorsOut[i];
-      d(0) = (hkReal)(m00*v0 + m01*v1 + m02*v2 + m03);
-      d(1) = (hkReal)(m10*v0 + m11*v1 + m12*v2 + m13);
-      d(2) = (hkReal)(m20*v0 + m21*v1 + m22*v2 + m23);
-      d(3) = 0;
-    } while (--i >= 0);
-#else
     int i = numVectors - 1;
     do
     {
       vectorsOut[i]._setTransformedPos(unaliased, vectorsIn[i]);
     } while (--i >= 0);
-#endif
   }
 }
 
@@ -252,12 +222,13 @@ struct hkpGskCache {
   hkpVertexId m_vertices[4];
   hkUchar m_dimA, m_dimB, m_maxDims, m_pad;
 };
+static __forceinline int hkGetByteOffsetInt(const void* b, const void* p) { return int((const char*)p - (const char*)b); }
 struct hkpGskManifold {
   struct ContactPoint { hkUchar m_dimA, m_dimB; hkUint16 m_id; unsigned m_allVerts; };
   hkUchar m_numVertsA, m_numVertsB, m_numContactPoints, m_pad;
   ContactPoint m_contactPoints[4];
   __forceinline void init() { *((unsigned*)this) = 0; }
-  __forceinline hkpVertexId* getVertexIds() { return (hkpVertexId*)(&m_contactPoints[m_numContactPoints]); }
+  __forceinline hkpVertexId* getVertexIds() const { return (hkpVertexId*)(&m_contactPoints[m_numContactPoints]); }
   __forceinline int getTotalSizeInBytes() const {
     return 4 + m_numContactPoints * sizeof(ContactPoint) + (m_numVertsA + m_numVertsB) * sizeof(hkpVertexId);
   }
@@ -328,6 +299,8 @@ static __forceinline void replaceCylindersWithCapsules(int* replace, const hkpCd
 // FUNCTION: 00af3680
 void* hkPredGskCylinderAgent3_process(const hkpAgent3ProcessInput& input, hkpGskAgentEntry* entry, void* agentData, hkVector4* separatingNormal, hkpProcessCollisionOutput& result)
 {
+  // FILLER: fixes x87 operand order and two stack slots in the inlined transformPoints calls
+  { hkVector4 unusedVec; unusedVec._setTransformedPos(input.m_aTb, *separatingNormal); }
   timerPush("TtPredGskf3");
   hkpGskCache* gskCache = reinterpret_cast<hkpGskCache*>(agentData);
   hkpGskManifold& manifold = *reinterpret_cast<hkpGskManifold*>(gskCache + 1);
@@ -351,7 +324,7 @@ void* hkPredGskCylinderAgent3_process(const hkpAgent3ProcessInput& input, hkpGsk
       axis.setSub4(cyl->getVertex(1), cyl->getVertex(0));
       axis.normalize3();
       axis.setRotatedDir((*bodies[i])->getTransform().getRotation(), axis);
-      const hkReal u = hkMath::fabs(sepNormal.dot3(axis));
+      const hkReal d = sepNormal.dot3(axis); const hkReal u = hkMath::fabs(d);
       if (replace[i])
       {
         if (u > 0.17f)
@@ -384,7 +357,7 @@ void* hkPredGskCylinderAgent3_process(const hkpAgent3ProcessInput& input, hkpGsk
       const hkReal radA = input.m_bodyA->getRootCollidable()->m_allowedPenetrationDepth;
       const hkReal radB = input.m_bodyB->getRootCollidable()->m_allowedPenetrationDepth;
       hkReal minRadius = hkMath::min2(radA, radB);
-      const hkReal dist = separatingNormal->w; const RadiusScale rs = minRadius;
+      const hkReal dist = separatingNormal->w; const hkReal rs = minRadius;
       hkReal minSep = hkMath::min2((hkReal)(si.m_minSeparation * rs), (hkReal)(si.m_minExtraSeparation * rs + dist));
       if (!(minSep <= distAtT1))
       {
