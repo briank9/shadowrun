@@ -1,0 +1,1 @@
+00b12170	MATCH	460	219	-	improved from 16.9%: MATCH (constcheck OK, refcheck 0 suspects); not RTM: the constant 1 in edx comes from for (; --count >= 0; p++) with the existing count variable

@@ -1,0 +1,1 @@
+00b19a70	11.5%	101	48	-	improved from 5.1%: hkpContinuousSimulation::advanceTimeInternal; RTM sign: one instruction left, orig mov edi,0xffffffc0, SP1 lea edi,[edx-0x40]; not tested with RTM (not installed here)

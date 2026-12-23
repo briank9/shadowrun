@@ -1,150 +1,109 @@
-// STATUS: 5.1% event selection loop and struct copy diff
+// STATUS: 11.5% RTM sign: one instruction left, orig mov edi,0xffffffc0 where SP1 gives lea edi,[edx-0x40] (2 bytes shorter, shifts the rest); every other instruction is equal. Not tested with COMPILER: RTM (not installed here)
+// FLAGS: /O2 /Gy
+typedef float hkReal;
+typedef unsigned int hkUint32;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+};
+struct hkContactPoint { hkVector4 m_position; hkVector4 m_separatingNormal; };
+struct hkpEntity { char pad_0[0x98]; hkUint32 m_uid; hkUint32 getUid() const { return m_uid; } };
+struct hkpContactPointProperties { int a, b; };
+struct hkpToiEvent {
+    hkReal m_time;
+    hkpEntity* m_entities[2];
+    hkReal m_seperatingVelocity;
+    hkpContactPointProperties m_properties;
+    void* m_contactMgr;
+    hkContactPoint m_contactPoint;
+};
+struct hkStepInfo {
+    __declspec(align(16)) hkReal m_startTime;
+    hkReal m_endTime, m_deltaTime, m_invDeltaTime;
+    __forceinline void set(hkReal startTime, hkReal endTime) {
+        m_startTime = startTime;
+        m_endTime = endTime;
+        m_deltaTime = endTime - startTime;
+        m_invDeltaTime = m_deltaTime == 0.0f ? 0.0f : 1.0f / m_deltaTime;
+    }
+    hkStepInfo(hkReal startTime, hkReal endTime) { set(startTime, endTime); }
+};
+struct hkpProcessCollisionInput { char pad_0[0x20]; hkStepInfo m_stepInfo; };
+struct hkpWorld {
+    char pad_0[0x68];
+    hkpProcessCollisionInput* m_collisionInput;      // +0x68
+    char pad_6c[0x10];
+    int m_pendingOperationsCount;                    // +0x7c
+    int m_criticalOperationsLockCount;               // +0x80
+    int pad_84;
+    bool m_blockExecutingPendingOperations;          // +0x88
+    char pad_89[0x107];
+    hkStepInfo m_stepInfo;                           // +0x190
+    void internal_executePendingOperations();        // 00aa4650
+    void lockCriticalOperations() { m_criticalOperationsLockCount++; }
+    void unlockAndAttemptToExecutePendingOperations() {
+        if (--m_criticalOperationsLockCount == 0 && m_pendingOperationsCount && !m_blockExecutingPendingOperations)
+            internal_executePendingOperations();
+    }
+};
+struct hkMemory { void* vtbl; int m_memoryState; };
+extern hkMemory* g_hkMemoryInstance;                 // 0195b8e4
+template <class T> struct hkArray {
+    T* m_data; int m_size; int m_capacityAndFlags;
+    int getSize() const { return m_size; }
+    T& operator[](int i) { return m_data[i]; }
+    __forceinline void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
+};
+enum hkpStepResult { HK_STEP_RESULT_SUCCESS, HK_STEP_RESULT_MEMORY_FAILURE_BEFORE_INTEGRATION,
+                     HK_STEP_RESULT_MEMORY_FAILURE_DURING_COLLIDE, HK_STEP_RESULT_MEMORY_FAILURE_DURING_TOI_SOLVE };
+struct hkpContinuousSimulation {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
+    virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24();
+    virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34();
+    virtual void simulateToi(hkpWorld* world, hkpToiEvent& event, hkReal physicsDeltaTime);   // +0x38
+    int m_memSizeAndRefCount;
+    hkpWorld* m_world;                               // +0x08
+    int m_lastProcessingStep;
+    hkReal m_currentTime;                            // +0x10
+    hkReal m_currentPsiTime;                         // +0x14
+    hkReal m_physicsDeltaTime;                       // +0x18
+    char pad_1c[0x14];
+    hkArray<hkpToiEvent> m_toiEvents;                // +0x30
+    int pad_3c;
+    int m_toiCounter;                                // +0x40
+    hkpStepResult advanceTimeInternal(hkReal timeToAdvanceTo);
+};
+
+// hkpContinuousSimulation::advanceTimeInternal: solve the queued TOI events in time order (ties by entity uid).
 // FUNCTION: 00b19a70
-// FLAGS: /O2 /Gy /EHs-c-
-struct B19A_Body {
-    char pad00[0x98];
-    unsigned int m_id;
-};
-
-struct B19A_Event {
-    float m_time;
-    B19A_Body* m_bodyA;
-    B19A_Body* m_bodyB;
-    float m_0c;
-    int m_10;
-    int m_14;
-    int m_18;
-    int m_1c;
-    float m_20[8];
-};
-
-struct B19A_TimeInfo {
-    char pad00[0x20];
-    float m_20;
-    float m_24;
-    float m_28;
-    float m_2c;
-};
-
-struct B19A_World {
-    char pad00[0x68];
-    B19A_TimeInfo* m_68;
-    char pad6C[0x10];
-    int m_7c;
-    int m_80;
-    char pad84[0x04];
-    unsigned char m_88;
-    char pad89[0x107];
-    float m_190;
-    float m_194;
-    float m_198;
-    float m_19c;
-
-    void __thiscall flush();
-};
-
-struct B19A_Mgr {
-    int pad00;
-    int m_flag;
-};
-extern B19A_Mgr* DAT_0195b8e4;
-
-struct B19A_Self {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2C();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void process(B19A_World* w, B19A_Event* ev, int p2);
-
-    int pad04;
-    B19A_World* m_world;
-    int pad0C;
-    float m_10;
-    float m_14;
-    int m_18;
-    int pad1C[4];
-    B19A_Event* m_events;
-    int m_numEvents;
-    int pad38[2];
-    int m_40;
-
-    int __thiscall run(float maxTime);
-};
-
-int __thiscall B19A_Self::run(float maxTime) {
-    while (true) {
-        float bestTime = maxTime;
-        int bestIdx = -1;
-        if (m_numEvents < 1) {
-            return 0;
-        }
-        B19A_Event* evs = m_events;
-        for (int i = 0; i < m_numEvents; ++i) {
-            float t = evs[i].m_time;
-            if (bestTime > t) {
-                bestTime = t;
-                bestIdx = i;
-            } else if (bestTime == t && bestIdx != -1) {
-                unsigned int a0 = evs[i].m_bodyA->m_id;
-                unsigned int a1 = evs[bestIdx].m_bodyA->m_id;
-                unsigned int b0 = evs[i].m_bodyB->m_id;
-                unsigned int b1 = evs[bestIdx].m_bodyB->m_id;
-                if (a0 < a1 || (a0 == a1 && b0 < b1)) {
-                    bestTime = t;
-                    bestIdx = i;
+hkpStepResult hkpContinuousSimulation::advanceTimeInternal(hkReal timeToAdvanceTo)
+{
+    do {
+        hkReal minTime = timeToAdvanceTo;
+        int minIndex = -1;
+        for (int i = 0; i < m_toiEvents.getSize(); i++) {
+            double t = m_toiEvents[i].m_time; if (t < minTime) {
+                minIndex = i;
+                minTime = m_toiEvents[i].m_time;
+            } else if (t == minTime && minIndex != -1) {
+                const hkUint32 a[2] = { m_toiEvents[i].m_entities[0]->getUid(), m_toiEvents[i].m_entities[1]->getUid() }; const hkUint32 b[2] = { m_toiEvents[minIndex].m_entities[0]->getUid(), m_toiEvents[minIndex].m_entities[1]->getUid() };
+if (a[0] < b[0] || (a[0] == b[0] && a[1] < b[1])) {
+                    minIndex = i;
+                    minTime = m_toiEvents[i].m_time;
                 }
             }
         }
-        if (bestIdx < 0) break;
-
-        B19A_Event ev = evs[bestIdx];
-        m_numEvents--;
-        B19A_Event* last = &m_events[m_numEvents];
-        B19A_Event* dst = &m_events[bestIdx];
-        dst->m_time = last->m_time;
-        dst->m_bodyA = last->m_bodyA;
-        dst->m_bodyB = last->m_bodyB;
-        dst->m_0c = last->m_0c;
-        dst->m_10 = last->m_10;
-        dst->m_14 = last->m_14;
-        dst->m_18 = last->m_18;
-        for (int k = 0; k < 8; ++k) dst->m_20[k] = last->m_20[k];
-
-        m_10 = ev.m_time;
-        float t1 = m_14;
-        float dt = t1 - ev.m_time;
-        float invDt = (dt == 0.0f) ? 0.0f : (1.0f / dt);
-        B19A_World* w = m_world;
-        w->m_190 = ev.m_time;
-        w->m_194 = t1;
-        w->m_198 = dt;
-        w->m_19c = invDt;
-        B19A_TimeInfo* ti = w->m_68;
-        ti->m_20 = ev.m_time;
-        ti->m_24 = t1;
-        ti->m_28 = dt;
-        ti->m_2c = invDt;
-
-        w->m_80++;
-        process(w, &ev, m_18);
-        w = m_world;
-        if (--w->m_80 == 0 && w->m_7c != 0 && !w->m_88) {
-            w->flush();
-        }
-        m_40++;
-        if (DAT_0195b8e4->m_flag == 1) {
-            return 3;
-        }
-    }
-    return 0;
+        if (minIndex < 0) return HK_STEP_RESULT_SUCCESS;
+        hkpToiEvent event = m_toiEvents[minIndex];
+        m_toiEvents.removeAt(minIndex);
+        m_currentTime = event.m_time;
+        hkStepInfo stepInfo(m_currentTime, m_currentPsiTime);
+        m_world->m_stepInfo = stepInfo;
+        m_world->m_collisionInput->m_stepInfo = stepInfo;
+        m_world->lockCriticalOperations();
+        simulateToi(m_world, event, m_physicsDeltaTime);
+        m_world->unlockAndAttemptToExecutePendingOperations();
+        m_toiCounter++;
+    } while (g_hkMemoryInstance->m_memoryState != 1);
+    return HK_STEP_RESULT_MEMORY_FAILURE_DURING_TOI_SOLVE;
 }

@@ -1,0 +1,1 @@
+00b15670	30.0%	179	85	-	improved from 12.7%: hkpGskCache::initTriangle; RTM sign: one instruction left, orig mov edx,2, SP1 lea edx,[edi+2]; not tested with RTM (not installed here)
