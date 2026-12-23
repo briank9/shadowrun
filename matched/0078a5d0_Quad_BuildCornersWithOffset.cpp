@@ -1,10 +1,11 @@
-// STATUS: 72.6% 616/616 bytes, SSE register and instruction ordering differs while copying colors and adding offsets.
+// STATUS: MATCH
+// DOES: [Rendering] Queues one textured quad for drawing: four corners moved by the object's offset, four texture coordinates and one colour.
+// NOTE: J_ is a value join that adds no code; it, X() and the off reference (declared after temp) only steer the operand order of three x sums.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec2 {
     float x, y;
-    Vec2 operator+(const Vec2& v) const {
-        Vec2 sum = { x + v.x, y + v.y };
-        return sum;
-    }
+    Vec2() {}
+    float X() const { return x; }
 };
 struct __declspec(align(16)) Color {
     float r, g, b, a;
@@ -43,8 +44,16 @@ void Quad::BuildCornersWithOffset(const Vec2& a, const Vec2& b, const Vec2& c, c
         Command* command = g_queue->NewCommand();
         Vec2 uv[4] = {ta, tb, tc, td};
         Color colors[4] = {color, color, color, color};
-        Vec2 delta = {offset.x, offset.y};
-        Vec2 temp[4] = {a + delta, b + delta, c + delta, d + delta};
+        Vec2 temp[4];
+        const Vec2& off = offset;
+        temp[0].x = a.x + off.x;
+        temp[0].y = a.y + off.y;
+        temp[1].x = off.X() + J_(&b)->x;
+        temp[1].y = b.y + off.y;
+        temp[2].x = c.x + J_(&off.x)[0];
+        temp[2].y = c.y + off.y;
+        temp[3].x = d.X() + J_(&off.x)[0];
+        temp[3].y = d.y + off.y;
         Vec2 pos[4] = {temp[0], temp[1], temp[2], temp[3]};
         command->Init(pos, colors, uv, depth, texture, source);
         g_queue->Push(command);

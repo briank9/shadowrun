@@ -1,4 +1,6 @@
-// STATUS: 98.8% only the register for the users[idx]+8 Moniker source differs (edx vs original esi)
+// STATUS: MATCH
+// DOES: [Network] Menu command that sets the match size a local player prefers and, when a session is running, passes the choice on to it.
+// NOTE: J_ (a value join that adds no code) and the local u only steer register choice, as in the twin 0073e280.
 void __cdecl Network_EnterLock();          // 0x631550
 void __cdecl Network_CheckLockHoldTime();  // 0x631560
 
@@ -33,6 +35,7 @@ struct Session {
     void Request(void* id);        // 0x64edf0
 };
 extern Session g_session;          // 0x193e520
+template<class T> __forceinline T J_(T x){ return x ? x : x; }
 
 __forceinline bool IsLocal(const unsigned& i) { return i < 4 && g_users[i] != 0; }
 namespace sr {
@@ -51,12 +54,13 @@ struct XUISetPlayerMatchSizeCommand : XUICommand {
 void XUISetPlayerMatchSizeCommand::vf00()
 {
     const unsigned* pi = &player;
-    if (player < 4 && g_users[*pi] != 0) {
+    if (player < 4 && g_users[J_(*pi)] != 0) {
         CacheEntry* e = g_cache.GetOrCreate(pi);
-        e->matchSize = size;
+        e->matchSize = J_(size);
         LockGuard lock;
         unsigned idx = *pi;
-        Moniker m(&g_users[idx]->m);
+        User* u = g_users[idx];
+        Moniker m(&u->m);
         if (g_session.state == 7) {
             if (g_session.HasUser(&m)) {
                 GameUser* gu = g_session.CastUser(&m);
