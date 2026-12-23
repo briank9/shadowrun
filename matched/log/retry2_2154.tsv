@@ -1,0 +1,1 @@
+0062c4f0	MATCH	84	63	-	from 73.3%: the shape pointer is a __restrict local, which lets the vtable load move above the float stores

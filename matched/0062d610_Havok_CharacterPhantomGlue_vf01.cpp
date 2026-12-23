@@ -1,139 +1,133 @@
-// STATUS: 14.5%
-// FUNCTION: 0062d610
-// FLAGS: /O2 /Gy /EHs-c- /arch:SSE2
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /arch:SSE2
 #include <math.h>
-
-extern unsigned int DAT_01279fc4;
-extern unsigned int DAT_01279fc0;
-extern unsigned int DAT_012790c4;
-
-extern "C" {
-    void* __cdecl Physics_CreatePhantomShape(int a, void* b, int c);
-    void* __cdecl hk_0062d0b0(void* shape, void* b, int c, void* d);
-    void* __cdecl Serial_CreateObjectFromClass(void* a, int b, int c, unsigned int d);
-}
-
-struct D610_Tag {
-    char pad[8];
-    int __thiscall findIndex(unsigned int* table, unsigned int key);
+typedef float hkReal;
+extern const float kEps;                                   // 0xf1b174, 0.0001f
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d = 0) { x = a; y = b; z = c; w = d; }
 };
-
-struct D610_Obj8c {
-    void __thiscall setOwner(void* self);
-    void __thiscall initTag(unsigned int tag, int ctx);
-    void __thiscall loadTag(unsigned int tag, int ctx);
+struct Archive {
+    virtual void vf00(); virtual void vf04(); virtual void vf08(); virtual void vf0c(); virtual void vf10(); virtual void vf14();
+    virtual void read(void* dst, int size);                // +0x18
 };
-
-struct D610_Stream {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18(void* buf, int size);
+struct LoadContext { char pad0[0xc]; int m_mode; };
+struct GameWorld;
+extern GameWorld* g_world;                                 // 0x12790c4
+struct ClassInfo;
+extern const ClassInfo* g_glueClass;                                 // 0x1279fc4
+extern const ClassInfo* g_grappleClass;                              // 0x1279fc0
+struct Key {
+    unsigned value;
+    Key(const Key& key, const ClassInfo* info);            // 0x48dec0
 };
-
-struct D610_Ref {
-    void __thiscall addRef();
-    void __thiscall addListener(int a, void* b, int c);
+union PropertyValue { unsigned __int64 m_data; __forceinline PropertyValue(void* p) { m_data = (unsigned)p; } };
+struct Phantom {
+    void addReference();                                   // 0xac1810
+    void addProperty(unsigned key, PropertyValue value);   // 0xac1870
 };
-
-struct D610_Base {
-    void __thiscall vf01(D610_Stream* s, int idx, int ctx);
-};
-
-struct D610_Ctrl {
-    void __thiscall setCinfo(void* info);
-    void __thiscall setOwner68(void* a);
-};
-
-struct __declspec(align(16)) D610_Cinfo {
-    float pad[8];
-    float f20;
-    float f24;
-    float f28;
-    float f2c;
-    float pad2[2];
-    float f38;
-    float f3c;
-    float pad3[4];
-    float f50;
-    int i54;
-    float f58;
-    float f5c;
-    float f60;
-    float f64;
-    float f68;
-    int i6c;
-    unsigned char b70;
-};
-
-struct CharacterPhantomGlue : D610_Base {
-    char pad00[0x18];
-    D610_Ref* m_phantom;
-    char pad1c[0x02];
-    unsigned char m_1e;
-    char pad1f[0x29];
-    D610_Ctrl* m_ctrl;
-    char pad4c[0x1c];
-    void* m_68;
-    char pad6c[0x18];
-    int m_84;
-    float m_invMass;
-    D610_Obj8c* m_8c;
-    char pad90[0x0c];
-    int m_9c;
-    int m_a0;
-    int m_a4;
-
-    void __thiscall vf01(D610_Stream* s, unsigned int* table, int ctx);
-};
-
-void __thiscall CharacterPhantomGlue::vf01(D610_Stream* s, unsigned int* table, int ctx) {
-    D610_Tag tagHelper;
-    int idx = tagHelper.findIndex(table, DAT_01279fc4);
-    D610_Base::vf01(s, idx, ctx);
-    if (*(int*)(ctx + 0xc) < 1) {
-        m_phantom = (D610_Ref*)Physics_CreatePhantomShape(0, s, ctx);
-        m_phantom->addRef();
-        m_ctrl = (D610_Ctrl*)hk_0062d0b0(m_phantom, s, ctx, &m_84);
-        if ((*table & 0xfff00000) >= 0x200000) {
-            char flag;
-            s->vf18(&flag, 1);
-            if (flag) {
-                m_8c = (D610_Obj8c*)Serial_CreateObjectFromClass(s, ctx, 4, DAT_01279fc0);
-                m_8c->setOwner(this);
-                unsigned int t = DAT_012790c4;
-                m_8c->initTag(t, ctx);
-                m_8c->loadTag(t, ctx);
-            }
-        }
-        if ((*table & 0xfff00000) >= 0x300000) {
-            s->vf18(&m_9c, 4);
-            s->vf18(&m_a4, 4);
-            s->vf18(&m_a0, 4);
-        }
-        m_phantom->addListener(3, this, 0);
-
-        D610_Cinfo ci = {0};
-        ci.f28 = 0.1f;
-        ci.f50 = 0.05f;
-        ci.f20 = 1.0f;
-        ci.f38 = 1.0f;
-        ci.f58 = 10.0f;
-        ci.f5c = 10.0f;
-        ci.i54 = 4;
-        ci.f60 = 3.402823e+38f;
-        ci.f64 = 1.5707964f;
-        ci.f68 = 1.0f;
-        ci.i6c = 10;
-        ci.b70 = 0;
-        m_ctrl->setCinfo(&ci);
-        if ((float)fabs((double)ci.f60) > 0.0001f) {
-            m_invMass = (float)(1.0 / (double)ci.f60);
-        }
-        m_1e = 1;
-        m_ctrl->setOwner68(m_68);
+struct hkpCharacterProxyCinfo {
+    __forceinline hkpCharacterProxyCinfo() {
+        m_position.set(0.0f, 0.0f, 0.0f);
+        m_velocity.set(0.0f, 0.0f, 0.0f);
+        m_dynamicFriction = 1.0f;
+        m_staticFriction = 0.0f;
+        m_keepContactTolerance = 0.1f;
+        m_up.set(0.0f, 1.0f, 0.0f);
+        m_extraUpStaticFriction = 0.0f;
+        m_extraDownStaticFriction = 0.0f;
+        m_shapePhantom = 0;
+        m_keepDistance = 0.05f;
+        m_contactAngleSensitivity = 10.0f;
+        m_userPlanes = 4;
+        m_maxCharacterSpeedForSolver = 10;
+        m_characterStrength = 3.40282e38f;
+        m_characterMass = 0;
+        m_maxSlope = 3.14159265358979f * .5f;
+        m_penetrationRecoverySpeed = 1.0f;
+        m_maxCastIterations = 10;
+        m_refreshManifoldInCheckSupport = false;
     }
+    hkVector4 m_position;
+    hkVector4 m_velocity;
+    hkReal m_dynamicFriction;
+    hkReal m_staticFriction;
+    hkReal m_keepContactTolerance;
+    hkVector4 m_up;
+    hkReal m_extraUpStaticFriction;
+    hkReal m_extraDownStaticFriction;
+    Phantom* m_shapePhantom;
+    hkReal m_keepDistance;
+    hkReal m_contactAngleSensitivity;
+    unsigned int m_userPlanes;
+    hkReal m_maxCharacterSpeedForSolver;
+    hkReal m_characterStrength;
+    hkReal m_characterMass;
+    hkReal m_maxSlope;
+    hkReal m_penetrationRecoverySpeed;
+    int m_maxCastIterations;
+    bool m_refreshManifoldInCheckSupport;
+};
+struct CharacterProxy {                                    // +0x48
+    void getCinfo(hkpCharacterProxyCinfo& info);           // 0xb59040
+    void setShapePhantom(void* p);                         // 0xb59f20
+};
+struct CharacterPhantomGlue;
+struct GrappleCtrl {                                       // +0x8c
+    void SetOwner(CharacterPhantomGlue* o);                // 0x61b220
+    void Init(GameWorld* w, LoadContext* c);               // 0x623760
+    void PostLoad(GameWorld* w, LoadContext* c);           // 0x621900
+};
+Phantom* __cdecl CreatePhantom(int a, Archive* ar, LoadContext* c);              // 0x60f610
+CharacterProxy* __cdecl CreateProxy(Phantom* p, Archive* ar, LoadContext* c, hkReal* keepDistanceOut);   // 0x62d0b0
+GrappleCtrl* __cdecl CreateFromClass(Archive* ar, LoadContext* c, int n, const ClassInfo* info);  // 0x46dfc0
+struct CharacterPhantomGlue {
+    char pad0[0x18];
+    Phantom* m_phantom;                                    // +0x18
+    char pad1c[2];
+    bool m_loaded;                                         // +0x1e
+    char pad1f[0x29];
+    CharacterProxy* m_proxy;                               // +0x48
+    char pad4c[0x1c];
+    void* m_shape;                                         // +0x68
+    char pad6c[0x18];
+    float m_keepDistance;                                  // +0x84
+    float m_invMass;                                       // +0x88
+    GrappleCtrl* m_grapple;                                // +0x8c
+    char pad90[0xc];
+    float m_minDist;                                       // +0x9c
+    float m_scaleDist;                                     // +0xa0
+    float m_cooldown;                                      // +0xa4
+    void SuperLoad(Archive* ar, const Key& version, LoadContext* c);      // 0x6146e0
+    void vf01(Archive* ar, const Key& version, LoadContext* c);
+};
+// FUNCTION: 0062d610
+void CharacterPhantomGlue::vf01(Archive* ar, const Key& version, LoadContext* c) {
+    SuperLoad(ar, Key(version, g_glueClass), c);
+    if (c->m_mode > 0) return;
+    m_phantom = CreatePhantom(0, ar, c);
+    m_phantom->addReference();
+    m_proxy = CreateProxy(m_phantom, ar, c, &m_keepDistance);
+    if ((version.value & 0xfff00000) >= 0x200000) {
+        bool has;
+        ar->read(&has, 1);
+        if (has) {
+            m_grapple = CreateFromClass(ar, c, 4, g_grappleClass);
+            m_grapple->SetOwner(this);
+            GameWorld* w = g_world;
+            m_grapple->Init(w, c);
+            m_grapple->PostLoad(w, c);
+        }
+    }
+    if ((version.value & 0xfff00000) >= 0x300000) {
+        ar->read(&m_minDist, 4);
+        ar->read(&m_cooldown, 4);
+        ar->read(&m_scaleDist, 4);
+    }
+    m_phantom->addProperty(3, PropertyValue(this));
+    hkpCharacterProxyCinfo info;
+    m_proxy->getCinfo(info);
+    if (!(fabsf(info.m_characterMass) <= kEps)) m_invMass = 1.0f / info.m_characterMass;
+    m_loaded = true;
+    m_proxy->setShapePhantom(m_shape);
 }
