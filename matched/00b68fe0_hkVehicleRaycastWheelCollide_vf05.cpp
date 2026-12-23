@@ -1,58 +1,50 @@
-// STATUS: 18.5% removed /EHsc EH prologue, listener vftable setup differs
-// FLAGS: /O2 /Gy /arch:SSE2 /GS-
-#include <new>
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
-extern "C" unsigned long g_tls_mem;
-struct ThreadMem {
-    void* __thiscall alloc(int size, int tag);
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c- /arch:SSE2
+// DOES: [Physics] Clones the vehicle ray cast wheel collide object for a new phantom and moves the chassis listener over to the clone.
+// NAME: hkpVehicleRaycastWheelCollide::clone (name inferred from the vtable slot and stock Havok layout)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_hkThreadMemoryTls;
+struct hkThreadMemory {
+  void* allocateChunk(int nbytes, int cl);             // 0xa49c70
+  static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
 };
-struct World {
-    void __thiscall addRef();
-    void __thiscall removeListener(void* l);
-    void __thiscall addListener(void* l);
+struct hkBool { char m_bool; __forceinline hkBool() {} __forceinline hkBool(bool b) : m_bool((char)b) {} };
+struct hkBaseObject { virtual ~hkBaseObject() {} };
+struct hkReferencedObject : hkBaseObject {
+  unsigned short m_memSizeAndFlags; short m_referenceCount;
+  __forceinline hkReferencedObject() : m_referenceCount(1) {}
+  static __forceinline void* operator new(unsigned n) { hkReferencedObject* b = (hkReferencedObject*)hkThreadMemory::getInstance().allocateChunk(n, 0xb); b->m_memSizeAndFlags = (unsigned short)n; return b; }
+  static void operator delete(void* p);
 };
-struct RayListenerBase {
-    virtual ~RayListenerBase();
-    short size;
-    short ref;
+struct hkpPhantomOverlapListener { virtual void collidableAddedCallback(); virtual void collidableRemovedCallback(); };
+struct hkpPhantom { void addReference(); void addPhantomOverlapListener(hkpPhantomOverlapListener* l); void removePhantomOverlapListener(hkpPhantomOverlapListener* l); };
+struct hkpAabbPhantom : hkpPhantom {};
+struct hkpRejectRayChassisListener : hkReferencedObject, hkpPhantomOverlapListener {
+  int m_chassis;
+  __forceinline hkpRejectRayChassisListener() { m_chassis = 0; }
+  virtual ~hkpRejectRayChassisListener();
+  virtual void collidableAddedCallback(); virtual void collidableRemovedCallback();
 };
-struct OverlapListener {
-    virtual void v0();
+struct hkpVehicleWheelCollide : hkReferencedObject {
+  hkBool m_alreadyUsed; int m_type;
+  __forceinline hkpVehicleWheelCollide() {}
+  virtual ~hkpVehicleWheelCollide();
 };
-struct RejectObj {
-    virtual void v0();
-    short size;
-    short ref;
-    char pad8;
-    char pad9[3];
-    int padc;
-    World* world;
-    RayListenerBase ray;
-    OverlapListener overlap;
-    int m_20;
-    RejectObj(World* w) {
-        size = 0x24;
-        ref = 1;
-        ray.ref = 1;
-        m_20 = 0;
-        padc = 0;
-        pad8 = 0;
-        world = w;
-        w->addRef();
-    }
-};
-struct RayHolder {
-    char pad0[0x14];
-    RayListenerBase ray;
-    OverlapListener overlap;
-    void* __thiscall vf05(World** ppw);
+struct hkpVehicleRaycastWheelCollide : hkpVehicleWheelCollide {
+  hkpAabbPhantom* m_phantom;
+  hkpRejectRayChassisListener m_rejectRayChassisListener;
+  __forceinline hkpVehicleRaycastWheelCollide() { m_type = 0; m_alreadyUsed = false; m_phantom = 0; }
+  __forceinline hkpVehicleRaycastWheelCollide(hkpAabbPhantom* p) : m_phantom(0) { }
+  virtual ~hkpVehicleRaycastWheelCollide();
+  virtual hkpVehicleWheelCollide* clone(hkpPhantom* const* const& newPhantoms);
 };
 // FUNCTION: 00b68fe0
-void* __thiscall RayHolder::vf05(World** ppw) {
-    ThreadMem* tm = (ThreadMem*)TlsGetValue(g_tls_mem);
-    RejectObj* o = new (tm->alloc(0x24, 0xb)) RejectObj(*(World**)(*ppw));
-    RayListenerBase* r = this ? &this->ray : 0;
-    o->world->removeListener(r ? &this->overlap : 0);
-    o->world->addListener(&o->ray ? &o->overlap : 0);
-    return o;
+hkpVehicleWheelCollide* hkpVehicleRaycastWheelCollide::clone(hkpPhantom* const* const& newPhantoms)
+{
+  hkpVehicleRaycastWheelCollide* w = new hkpVehicleRaycastWheelCollide;
+  w->m_phantom = (hkpAabbPhantom*)newPhantoms[0];
+  w->m_phantom->addReference();
+  w->m_phantom->removePhantomOverlapListener(&m_rejectRayChassisListener);
+  w->m_phantom->addPhantomOverlapListener(&w->m_rejectRayChassisListener);
+  return w;
 }

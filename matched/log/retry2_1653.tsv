@@ -1,0 +1,2 @@
+00b1e1a0	100.0	60	20	/O2 /Gy /GS- /EHs-c-	improved from 89.6%: MATCH. /GS-, one J_ on the constraint data argument, float field 8 bytes later; constcheck OK
+0060ea00	100.0	300	150	/O2 /Gy /EHsc /arch:SSE2	improved from 31.6%: MATCH. not a ctor: casts a ray batch with a local AdeptWorldRayCaster; declaration order caster, world, filter, count, broad phase; constcheck OK
