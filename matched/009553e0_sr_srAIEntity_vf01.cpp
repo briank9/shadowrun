@@ -1,8 +1,11 @@
-// STATUS: 51.2% Frame 0x1d8 matches; first Cursor slot lands at esp+0x88 (orig 0x70, disp8) so 0x459-0x15ab is shifted; Next() climb stores cur in-loop, handle-copy slots and eax/ecx/edx rotation differ. A volatile flags read in FlagBit matches the tail exactly but scores 51.15.
+// STATUS: 56.6% (hard_065; insndiff 84 rows, frame slots all match the original). Left: c2 aligns the inner climb/leftmost loops instead of the two tree-loop tops (955860, 955990), b1e9 needs the original's out-of-line true block (sete here), NodeList zero/-1 constants not shared with the EH state store, alternate Slot not kept in edi.
+// DOES: [AI] Refreshes the AI entity's snapshot of its unit each update: state flags, weapon slots, nearby pickups and the target position.
 #define _SECURE_SCL 0
 #include <vector>
 #include <math.h>
 #pragma intrinsic(fabs)
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 
 typedef unsigned char Byte;
 template<class T> inline T J_(T x){ return x ? x : x; }
@@ -41,8 +44,10 @@ struct Handle {
 
 struct Pair {
     unsigned a, b;
+    Pair() {}
+    Pair(const Pair& o) : a(o.a), b(o.b) {}
     Pair& operator=(const Pair& other) { a = other.a; b = other.b; return *this; }
-    bool operator==(const Pair& other) const { return a == other.a && b == other.b; }
+    bool operator==(const Pair& other) const { return *(const unsigned __int64*)this == *(const unsigned __int64*)&other; }
 };
 extern Pair g_none;
 struct Range {
@@ -167,8 +172,8 @@ struct Obj {
     bool TimerActive();
     bool Done();
     float Fraction();
-    void FirstTree(Cursor*);
-    void SecondTree(Cursor*);
+    __declspec(noalias) void FirstTree(Cursor*);
+    __declspec(noalias) void SecondTree(Cursor*);
     int Lookup(int);
     float Query(int);
     float Value();
@@ -197,6 +202,7 @@ struct Obj {
     bool Contains(Obj*);
     bool IsRelated(Obj*);
     int TypeId();
+    __forceinline bool IsType(Obj*& info) { int t = TypeId(); return t == info->At<int>(0x438); }
     bool Valid();
     bool CanActivate();
     bool Ready();
@@ -415,6 +421,7 @@ struct srAIEntity : gaia::AIEntity {
     Vec3 reference, target;
     void vf01();
     bool Find(const int&);
+    bool HasId(Pair id) { return ids[0] == id || ids[1] == id; }
     __forceinline bool FlagBit(int n) { return (flags >> n) & 1; }
     __forceinline bool CheckBlend() {
         double now = owner->At<double>(0x30);
@@ -545,7 +552,8 @@ void srAIEntity::vf01()
     obj->Call<void>(0x2b0, &f1f0);
     b405 = false;
     b406 = false;
-    b1e9 = obj->At<bool>(0x988) && !obj->At<Handle>(0x318).Resolve();
+    if (obj->At<bool>(0x988)) b1e9 = !obj->At<Handle>(0x318).Resolve();
+    else b1e9 = false;
     action = obj->Classify(0);
     b17d = b17c;
     b17c = obj->Idle();
@@ -669,8 +677,7 @@ void srAIEntity::vf01()
                 Obj* previous = linked.Get();
                 if (previous && previous != obj &&
                         previous->At<Obj>(0x80).IsRelated(&obj->At<Obj>(0x80))) {
-                    Pair id = candidate->At<Pair>(0x20);
-                    if (ids[0] == id || ids[1] == id) continue;
+                    if (HasId(candidate->At<Pair>(0x20))) continue;
                 }
                 int value = candidate->Ordinal();
                 int count = candidate->Count();
@@ -678,9 +685,9 @@ void srAIEntity::vf01()
                 candidate->Call<void>(0x8c, &m);
                 float d = m.position.DistanceSquared(source.position);
                 entries.Push(Entry(candidate->At<Handle>(4), value, count, d));
-                if (info[0] && candidate->TypeId() == info[0]->At<int>(0x438) && count > 0)
+                if (info[0] && candidate->IsType(info[0]) && count > 0)
                     bySlot[0].Push(Entry(candidate->At<Handle>(4), value, count, d));
-                else if (info[1] && candidate->TypeId() == info[1]->At<int>(0x438) && count > 0)
+                else if (info[1] && candidate->IsType(info[1]) && count > 0)
                     bySlot[1].Push(Entry(candidate->At<Handle>(4), value, count, d));
             }
             Enumeration others(&g_world->At<Obj>(0x148));
@@ -765,8 +772,10 @@ void srAIEntity::vf01()
         if (Find(1) && owner->CanUse(1) &&
                 CheckBlend() && !b1e3)
             flags |= 4;
-        else if (FlagBit(2))
+        else if (FlagBit(2)) {
+            _ReadWriteBarrier();
             flags &= ~4;
+        }
     } else {
         flags &= ~6;
     }

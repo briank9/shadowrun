@@ -1,0 +1,1 @@
+006af7e0	62.8	7200	27	default	improved from 56.9%: sibling Normalize (1.0/sqrtf, inv*x), inline inverse translation, Set-form rotations, vf19-style direct multiplies with pinned refs for frame product, 28 dummy locals to shift SSE2 operand roles; frame slot order and some mulsd roles in relative/frame still differ
