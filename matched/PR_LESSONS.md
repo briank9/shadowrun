@@ -4,6 +4,16 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2523: retry2 2157,2225,2277,2284,2495,2508,2740,2870: 5 matches, 3 improved
+
+- `hkVector4 c; c = A;` with a user-written operator= gives x87 copies, `hkVector4 c = A;` gives integer moves. This made 00a52740 exact.
+- Two calls of the same inline can need different operand orders. Give each call its own copy of the inline and tune them separately.
+- A self-join on the memory operand (`x * J_(&a.x)[0]`) swaps the load order of a product and emits no code.
+- After the vtable pointer, VS2005 pads a class with align(16) members, so its data starts at +0x10.
+- Height field vertices: fill them component by component, then call mul4(scale), with `const hkVector4& scale` taken once.
+- Several `return false` paths that share one end timer fit best as a `goto` to one shared exit (00a52e30).
+- Try code from an already matched sibling first: the 00a59a90 template matched 00a585e0 on the first compile.
+
 ## PR 2522: retry2 2205,2245,2279,2529,2537,2542,2557,2662: 3 matches, 4 improved
 
 - Timer stamp sharing a slot: `union { unsigned stamp; hkReal v1; } u; if (0) ExtUse(&u.stamp);` with `_ReadWriteBarrier()` before and after the rdtsc. Pass `u.v1` by reference into the transform as its y component. This fixed the frame size in the sphere-triangle functions.
