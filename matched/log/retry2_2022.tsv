@@ -1,0 +1,3 @@
+00a5e060	100.0	600	5	/O2 /Gy /EHsc	improved from 99.1%: MATCH as hkpPackedConvexVerticesShape ctor, hkStridedVertices passed by value fixed spill param slots
+009427d0	68.8	670	24	default	improved from 67.0%: inline Calc() returning the hold-timer float; per-branch call (orig shape) loses ebx to constant 1 (use-count tie with e2), no fold-away extra use found
+00b66260	100.0	9	4	/O2 /Gy /EHsc	improved from 13.3%: MATCH, x87 flags plus stock Havok character structs and inline hkVector4 helpers from sister 00b65da0
