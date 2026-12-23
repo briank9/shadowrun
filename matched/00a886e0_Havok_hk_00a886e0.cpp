@@ -1,54 +1,52 @@
-// STATUS: 8.2% local aligned buffer stack layout diff
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-typedef void (__cdecl *DispatchFn)(void* a, void* b, void* c, void* d, void* e);
-struct Entry {
-    DispatchFn fn;
-    char pad4[0x10];
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+// Convex transform agent: static getClosestPoints/getPenetrations style forwarder to the child shape's agent function
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+struct __declspec(align(16)) hkVector4 { float x, y, z, w; };
+struct hkTransform {
+    hkVector4 c0, c1, c2, t;
+    void setMul(const hkTransform& a, const hkTransform& b);               // 0xb3cf00
 };
-struct Table {
-    char pad0[0x9a0];
-    Entry entries[1];
-    unsigned char getIdx(int t0, int t1) {
-        return *(unsigned char*)((char*)this + (t0 << 5) + t1 + 0x194);
-    }
+struct hkShape { void* m_vtbl; int m_sizeAndCount; int m_userData; int m_type; int getType() const { return m_type; } };
+struct hkConvexTransformShape : hkShape {
+    char pad_10[4];
+    const hkShape* m_childShape;                                          // +0x14
+    char pad_18[0x18];
+    hkTransform m_transform;                                              // +0x30
+    const hkTransform& getTransform() const { return m_transform; }
 };
-struct Shape {
-    char pad0[0xc];
-    int m_type;
+struct hkCdBody {
+    const hkShape* m_shape;
+    unsigned m_shapeKey;
+    const void* m_motion;
+    const hkCdBody* m_parent;
+    __forceinline hkCdBody(const hkCdBody* parent, const hkTransform* t) { m_parent = parent; _ReadWriteBarrier(); m_motion = t; }
+    const hkTransform& getTransform() const { return *(const hkTransform*)m_motion; }
+    void setShape(const hkShape* s, unsigned key) { m_shape = s; m_shapeKey = key; }
 };
-struct Body {
-    Shape* m_shape;
-    char pad4[0x10];
-    Shape* m_14;
-    char pad18[0x18];
-    char m_30[1];
+struct hkCollisionInput;
+struct hkCdPointCollector;
+struct hkCollisionAgentConfig;
+typedef void (*GetPointsFunc)(const hkCdBody& a, const hkCdBody& b, const hkCollisionInput& input, void* p4, void* p5);
+struct AgentFuncs { GetPointsFunc m_getClosest; void* pad[4]; };
+struct hkCollisionDispatcher {
+    char pad_0[0x194];
+    unsigned char m_agent2Types[32][32];
+    char pad_594[0x9a0 - 0x594];
+    AgentFuncs m_agent2Func[1];
+    GetPointsFunc getFunc(int a, int b) const { return m_agent2Func[m_agent2Types[a][b]].m_getClosest; }
 };
-struct Input {
-    Body* body;
-    int m_4;
-    void* m_8;
-};
-struct Buf {
-    char data[0x4c];
-    void __thiscall init(void* p, void* q);
-};
-struct LocalInput {
-    Shape* shape;
-    int m_4;
-    Buf* m_buf;
-    Input* orig;
-    Buf buf;
-};
+struct hkCollisionInput { hkCollisionDispatcher* m_dispatcher; };
+
 // FUNCTION: 00a886e0
-void __cdecl hk_00a886e0(Input* p1, Body** p2, Table** p3, void* p4, void* p5) {
-    __declspec(align(16)) LocalInput loc;
-    Body* b = p1->body;
-    loc.buf.init(p1->m_8, b->m_30);
-    loc.orig = p1;
-    loc.m_buf = &loc.buf;
-    loc.shape = b->m_14;
-    loc.m_4 = p1->m_4;
-    Table* t = *p3;
-    int idx = t->getIdx(loc.shape->m_type, (*p2)->m_shape->m_type);
-    t->entries[idx].fn(&loc, p2, p3, p4, p5);
+void hk_00a886e0(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, void* p4, void* p5)
+{
+    const hkConvexTransformShape* tA = (const hkConvexTransformShape*)bodyA.m_shape;
+    hkTransform tm;
+    tm.setMul(bodyA.getTransform(), tA->getTransform());
+    hkCdBody newA(&bodyA, &tm);
+    _ReadWriteBarrier();
+    newA.setShape(tA->m_childShape, bodyA.m_shapeKey);
+    input.m_dispatcher->getFunc(newA.m_shape->getType(), bodyB.m_shape->getType())(newA, bodyB, input, p4, p5);
 }

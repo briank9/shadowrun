@@ -1,5 +1,7 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// Wwise entry list dispatch; begin/end through a one-pointer Iterator struct fixes the ebx/edi roles
 
 struct Entry {
     unsigned long f00;
@@ -50,21 +52,20 @@ struct Dispatcher {
     int Dispatch(void* param);
 };
 
+struct Iter { Entry* p; __forceinline Iter& operator++() { ++p; return *this; } __forceinline Entry& operator*() { return *p; }
+  __forceinline bool operator!=(const Iter& r) const { return p != r.p; } };
+__forceinline Iter Begin(EntryList* l) { Iter it; it.p = l->begin; return it; }
+__forceinline Iter End(EntryList* l) { Iter it; it.p = l->end; return it; }
 // FUNCTION: 009c1650
 int Dispatcher::Dispatch(void* param) {
-    int res = 1;
-    if (m_pOwner) {
-        EntryList* pList = m_pOwner->Vf104();
-        if (pList) {
-            for (Entry* it = pList->begin; it != pList->end; ++it) {
-                if (param) {
-                    res = g_pAudio->PlayEvent(param, it->f04, it->f08, it->f0c,
-                                              it->f18, it->f10, it->f14, 0, 0);
-                }
-            }
-        }
-    } else {
-        return 2;
+  int res = 1;
+  if (m_pOwner) {
+    EntryList* pList = m_pOwner->Vf104();
+    if (pList) {
+      for (Iter it = Begin(pList); it != End(pList); ++it) {
+        if (param) { res = g_pAudio->PlayEvent(param, (*it).f04, (*it).f08, (*it).f0c, (*it).f18, (*it).f10, (*it).f14, 0, 0); }
+      }
     }
-    return res;
+  } else return 2;
+  return res;
 }

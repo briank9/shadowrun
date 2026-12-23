@@ -1,0 +1,1 @@
+00ace0d0	100.0	59	5	/O2 /Gy /EHs-c- /arch:SSE2	improved from 6.6%: MATCH. static noinline helper + dummy caller, types and helpers ported from sister 00acdf40; no-code reload "if (i) e = entities[i];" fixed an esi/edx swap
