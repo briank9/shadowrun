@@ -3786,3 +3786,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `lea eax,[4*esi]` where the original has `[base+4*reg]` -> join on the index, `v(J_(i))` (filler, 00af9fa0). Two equal stack slots swapped -> number of local vectors (filler, 00af3680).
 - LEADS: 00a7f7b0 and 00a7fc40 (0.3%), 00a7f3e0 (51.6%), 00a672a0: same family, try RTM without the vector constructor and with the marked timer.
 - OPEN, matched/scratch/hard_rtm/notes.md: 00a9e7f0 69.4%, the reload order of `dir` in three inlined buildOrthonormal calls.
+
+## LESSONS: ROOM REVERB, BOX TEST AND SITE TRANSFORM (Dec 23; 00a08a00 20.2 -> 98.8%, 00a07020 20.9 -> 92.6%, 00a0a500 22.4 -> 88.6%, 00a0c180 24.0 -> 85.0%, 004fb030 85.2 -> 97.4%, 0088aaf0 86.5 -> 92.6%)
+- Matrix product rows wrong everywhere although frame and length are right -> one matrix variable is reused for two roles. Give each role its own matrix, the dead ones in `{ }` blocks so the slots are shared (004fb030; worth trying on 004fe1f0). Two adjacent minors with swapped registers -> swap the two statements, not the operands. First radius sum in the wrong register -> change the read order of the extents.
+- Many unused reference locals in an older file -> remove them all at once first, they may do nothing (0088aaf0, 65 of them). `add eax,0xa0; mov eax,[eax+64h]` -> named reference `View& vp = s->views[1]` (00405aa0).
+- Wwise, SSE operand order or folding differs per unrolled copy -> depends on the number of locals in the OUTER function, modulo 8: look for natural locals (`ppData`, `bLast`, a ramp target). A low-pass loop close but never exact as a member -> write it out in Execute (00a08a00).
+- `mov eax,ecx; jb; mov eax,20; sub ecx,eax; mov [n],eax; shr eax,2` -> `uVec = (uLeft < 32 ? uLeft : 32); n = uVec; uLeft -= n; uVec >>= 2;` (00a0a500). `add ebx,10` right after one channel's store -> increment each pointer straight after its own store. Order of the `add`s in comb loops -> increment the parameters directly.
+- 00a08a00 is the STEREO and 00a07020 the MONO version of the room reverb (init 00a06770 selects by channel count).
+- OPEN: matched/scratch/hard_wwise3/notes.md (low-pass copies, comb counter slot) and matched/scratch/hard_main/notes.md (00405aa0: field of view temporary must share slot 0x50; better structure in A12.cpp, A13.cpp).
