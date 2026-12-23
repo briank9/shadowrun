@@ -1,4 +1,4 @@
-// STATUS: 96.8% three instructions left: location.y reloaded with movss+cvtps2pd before the last Draw (ours cvtss2sd from memory)
+// STATUS: MATCH
 // DOES: [HUD] Draws the vision ability: a fading screen overlay, then an icon and the distance for every target in range.
 // NAME: sr::HUDVision::vf0F
 struct Clock { char pad[0x30]; double time; };
@@ -113,19 +113,7 @@ struct Player {
     Camera* GetCamera(int);
 };
 struct PlayerRef { unsigned id; Player* Get(); operator Player*() { return Get(); } };
-struct TextItem {
-    void Init(unsigned, wchar_t*, const Vec2&, const Color&, float, Context*, int, int, int);
-};
-struct TextQueue {
-    TextItem* New();
-    void Push(TextItem*);
-};
-extern TextQueue* g_textQueue;
-struct Font {
-    char pad[0x104];
-    float scaleX, scaleY;
-    void Measure(wchar_t*, float*, float*, int);
-};
+struct Font;
 struct FontRef { unsigned id; Font* Get() const; };
 struct Fonts {
     FontRef *first, *last;
@@ -139,37 +127,14 @@ struct Context {
     char pad464[0x47c - 0x464];
     float unitX, unitY;
     void Measure(int, const Text&, Vec2&, float);
-    void Draw(unsigned index, const Vec2& at, const Text& text, const Color& color, int mode, float scale) {
-        if (index >= fonts.Count()) return;
-        Vec2 pos;
-        pos.x = at.x;
-        pos.y = at.y;
-        Font* font = fonts.first[index].Get();
-        if (!font) return;
-        if (text.IsBlank()) return;
-        if (mode == 1) {
-            font->scaleX = scale;
-            font->scaleY = scale;
-            float w, h;
-            font->Measure(text.data, &w, &h, 0);
-            pos.x -= (double)w * 0.5 * unitX;
-        } else if (mode == 2) {
-            font->scaleX = scale;
-            font->scaleY = scale;
-            float w, h;
-            font->Measure(text.data, &w, &h, 0);
-            pos.x -= (double)w * 0.25 * unitX;
-        }
-        TextItem* item = g_textQueue->New();
-        item->Init(index, text.data, pos, color, scale, this, 0, 0, 0);
-        g_textQueue->Push(item);
-    };
+    void Draw(unsigned index, const Vec2& at, const Text& text, const Color& color, int mode, float scale);
 };
 struct Icon { void Draw(const Vec2&, const Color&, Context*, float); };
 struct Icons {
     int alloc;
     Icon **first, **last, **end;
-    int Count() const;
+    // 0x8fcd10; the body must be visible: cl then keeps `location` across the call
+    __declspec(noinline) int Count() const { return first == 0 ? 0 : last - first; }
 };
 
 namespace sr {
