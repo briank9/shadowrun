@@ -1,0 +1,1 @@
+00b4a6a0	100.0	409	8	/O2 /Gy /GS-	improved from 5.8%: MATCH. Rewritten as stock hkBinaryPackfileWriter::writeAllObjects (hkArray, hkInplaceArray, hkObjectArray::setSize, hkPointerMap iterators); named byte offset for relocs[i]; constcheck and refcheck OK; seconds counted from first compile, sink runs counted once each
