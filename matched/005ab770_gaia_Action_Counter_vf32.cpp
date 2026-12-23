@@ -1,4 +1,4 @@
-// STATUS: 58.8% (only 8 real bytes differ) cases 2/5 (b+a, b*a): original computes into b reg (addsd xmm0,xmm1 + own cvtpd2ps), ours into a reg (shared cvtpd2ps tail)
+// STATUS: MATCH
 struct Ctx;
 struct HandleRef {
   Ctx* Resolve();                       // 0x4807b0
@@ -33,24 +33,30 @@ struct Action_Counter {
 };
 }
 
+// Float operand that starts at zero (the ctor form decides the SSE2 operand roles).
+struct ZeroedFloat {
+  float v;
+  ZeroedFloat() : v(0.0f) {}
+};
+
 // FUNCTION: 005ab770
 unsigned char gaia::Action_Counter::vf32() {
   if (base.vf32())
     return 1;
-  float b = 0.0f;
+  ZeroedFloat b;
   float r = 0.0f;
   float a = lhs.Evaluate(base.owner->h.Resolve());
   if (op != 1)
-    b = rhs.Evaluate(base.owner->h.Resolve());
+    b.v = rhs.Evaluate(base.owner->h.Resolve());
   switch (op) {
   case 1: r = a; break;
-  case 2: r = b + a; break;
-  case 3: r = a - b; break;
-  case 4: r = GetScaledValue() * a + b; break;
-  case 5: r = b * a; break;
+  case 2: r = b.v + a; break;
+  case 3: r = a - b.v; break;
+  case 4: r = GetScaledValue() * a + b.v; break;
+  case 5: r = b.v * a; break;
   case 6:
-    if (b == 0.0f) r = 0.0f;
-    else r = a / b;
+    if (b.v == 0.0f) r = 0.0f;
+    else r = a / b.v;
     break;
   }
   target.Set(r, base.owner->h.Resolve());

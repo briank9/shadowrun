@@ -1,4 +1,4 @@
-// STATUS: 96.7% real size 395 (TSV 390); only the deactivation-mask loop body has eax/ecx/edx rotated
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // Havok hkpWorldOperationUtil::internalActivateIsland(hkpWorld*, hkpSimulationIsland*).
 void hkArrayUtil_reserveMore(void* array, int elemSize);   // 0xa4dc60
@@ -30,13 +30,20 @@ struct hkpEntity {
   unsigned short m_deactivationNumInactiveFrames[2]; // +0xaa
   short pad_ae;
   char m_motionState[0x10];                          // +0xb0
-  __forceinline void setDeactivation(unsigned c0, unsigned c1, int counter) {
-    unsigned s0 = ((counter & 3u) < (m_deactivationIntegrateCounter & 3u)) ? ~c0 : c0;
-    s0 <<= 14;
-    unsigned s1 = (counter < m_deactivationIntegrateCounter) ? ~c1 : c1;
-    s1 <<= 14;
-    m_deactivationNumInactiveFrames[0] = (unsigned short)((m_deactivationNumInactiveFrames[0] & 0x3fff) | s0);
-    m_deactivationNumInactiveFrames[1] = (unsigned short)((m_deactivationNumInactiveFrames[1] & 0x3fff) | s1);
+  // hkpMotion::setWorldSelectFlagsNeg
+  __forceinline void setWorldSelectFlagsNeg(int worldFlag0, int worldFlag1, int worldDeactivationIntegrateCounter) {
+    if ((((unsigned)worldDeactivationIntegrateCounter) % 4) < (((unsigned)m_deactivationIntegrateCounter) % 4)) {
+      worldFlag0 = (~worldFlag0) << 14;
+    } else {
+      worldFlag0 <<= 14;
+    }
+    if (worldDeactivationIntegrateCounter < m_deactivationIntegrateCounter) {
+      worldFlag1 = (~worldFlag1) << 14;
+    } else {
+      worldFlag1 <<= 14;
+    }
+    m_deactivationNumInactiveFrames[0] = (unsigned short)((m_deactivationNumInactiveFrames[0] & 0x3fff) | worldFlag0);
+    m_deactivationNumInactiveFrames[1] = (unsigned short)((m_deactivationNumInactiveFrames[1] & 0x3fff) | worldFlag1);
   }
 };
 
@@ -75,7 +82,7 @@ static __forceinline void resetDeactivation(hkpWorld* world, hkpSimulationIsland
   for (int i = 0; i < island->m_entities.getSize(); i++) {
     hkpEntity* entity = island->m_entities[i];
     hkMotionState_init(0.0f, 0.0f, (hkMotionState*)entity->m_motionState);
-    entity->setDeactivation(world->m_2dd, world->m_2de, world->m_2df);
+    entity->setWorldSelectFlagsNeg(world->m_2dd, world->m_2de, world->m_2df);
   }
 }
 
