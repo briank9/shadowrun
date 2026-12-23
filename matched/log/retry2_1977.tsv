@@ -1,0 +1,3 @@
+00ac7e90	100.0	120	14	/O2 /Gy /GS- /EHs-c-	improved from 11.1%: MATCH. member constructors in the initialiser list (locks, semaphore, job queue), one _ReadWriteBarrier before the enable call; constcheck OK
+00b1a0d0	100.0	60	1	/O2 /Gy /GS- /EHs-c-	improved from 9.7%: MATCH. first draft with the types of 00b1cd70 (12-byte pointer map, removeToi, field-wise event copy); constcheck OK
+00b1faf0	100.0	240	380	/O2 /Gy /GS- /EHs-c-	improved from 4.6%: MATCH. reQuerySingleObject; bit pointer set before the interval call, second node reference for operand order; constcheck OK

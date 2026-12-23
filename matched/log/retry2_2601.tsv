@@ -1,0 +1,1 @@
+00b238d0	100.0	600	560	/O2 /Gy /GS- /EHs-c-	improved from 6.4%: MATCH. two inplace arrays of 256; pair helper takes the list and index and sets its marker pointer first; index passed as int; self and bit kept in memory; constcheck OK
