@@ -1,4 +1,6 @@
-// STATUS: 23.1% Teleport path effects. Clean non-volatile Vec3 and Pair !=; stack frame 0xcd74 vs 0xcd64 and point spills differ (2398 vs 2398 bytes).
+// STATUS: MATCH
+// NAME: sr::Teleport::SpawnAlongPath (own name; the file name, a std::bad_alloc constructor, is wrong)
+// DOES: [Effects] Teleport path effects: loads the effect resources for departure and arrival on first use, then launches effect projectiles from random points between two points of the character, one set flying along the teleport path and one set back.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -31,9 +33,10 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3 operator-() const { Vec3 v; v.x = -x; v.y = -y; v.z = -z; return v; }
-    Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
-    Vec3 operator+(const Vec3& v) const { return Vec3(x + v.x, y + v.y, z + v.z); }
-    Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
+    float& operator[](int i) { return (&x)[i]; }
+    const float& operator[](int i) const { return (&x)[i]; }
+    void Add(const Vec3& a, const Vec3& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; }
+    float Y() const { return y; } float Z() const { return z; }
     Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
 };
@@ -50,8 +53,8 @@ struct __declspec(align(16)) Mat43 {
 };
 
 struct Pair {
-    unsigned lo, hi;
-    bool operator!=(const Pair& p) const { return lo != p.lo || hi != p.hi; }
+    union { struct { unsigned lo, hi; }; unsigned __int64 v; };
+    bool operator!=(const Pair& p) const { return v != p.v; }
 };
 extern Pair g_nullKey;
 struct Data {
@@ -154,14 +157,17 @@ void Teleport::SpawnAlongPath(Data* data, Actor* actor, const Vec3& delta, const
         for (int i = 0; i < data->count; ++i) {
             float r = RandomFloat(0.0f, 1.7f);
             float s = g_one - r;
-            Vec3 point = a * s + b * r;
+            Vec3 point;                                       // operator[]: keeps the vector in memory
+            point[0] = a[0] * s + b[0] * r; point[1] = a[1] * s + b[1] * r; point[2] = a[2] * s + b[2] * r;
             Obj* node = ResolveMid(&g_HandleTable[actor->transform & 0xffff], actor->transform);
-            Vec3 start = end + (point - node->pos);
+            point -= node->pos;
+            Vec3 start; start.Add(end, point);
             Rand_NextWord();
             start -= delta;
             Mat43 frame = forward;
             frame.t = start;
-            Vec3 target = start + delta;
+            Vec3 target;
+            target.x = start.x + delta.x; target.y = start.Y() + delta.Y(); target.z = start.Z() + delta.Z();
             if (loadedFirst) {
                 OrderFormProjectile* order = new OrderFormProjectile(data->first, 3, first, frame, 0, 0, 0, Snapshot_CopyObjectState);
                 order->Setup(this, 1, 0);

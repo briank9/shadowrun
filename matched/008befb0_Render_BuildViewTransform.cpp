@@ -1,6 +1,11 @@
-// STATUS: 30.9% structure, frame layout, x87 x-offsets and rolled y-loop match; register/xmm allocation in the loop (0.5 kept in xmm6, x2 reloaded), early i=0, src reload after Get() and effect-call scheduling differ | improved from 20.6% by Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
-struct __declspec(align(16)) Vec4 { float x, y, z, w; };
+// STATUS: 98.0% only the xmm registers of the 3 x 2 offset loop and two stack slots differ (original hoists the middle x offset, ours the first)
+// NAME: PostProcess::Render (own name; the function builds no view transform)
+// DOES: [Rendering] Post-processing step: shrinks the picture from one render target into another with a six-sample blur filter, then runs the three follow-up passes.
 struct Vec2 { float x, y; };
+struct __declspec(align(16)) Vec4 {
+  float x, y, z, w;
+  void Set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+};
 struct Effect {
     virtual void __stdcall e0(); virtual void __stdcall e1(); virtual void __stdcall e2(); virtual void __stdcall e3();
     virtual void __stdcall e4(); virtual void __stdcall e5(); virtual void __stdcall e6(); virtual void __stdcall e7();
@@ -42,7 +47,7 @@ struct Item {
   char pad_0[0x40];
   Info* p40;
   void Init(Layer* l);                    // 0x554150
-  void AppendRecord(Layer* l, unsigned key, const Vec2* data, unsigned n);  // 0x552e60
+  void AppendRecord(Layer* l, unsigned key, const Vec4* data, unsigned n);  // 0x552e60
 };
 struct Seg { int Compute(Layer* l, Item* i); };  // 0x560770
 struct Src {
@@ -80,17 +85,16 @@ extern Device* g_device;                 // 0x127967c
 void Table_GetIdAndFlag(Item* i, int z, int* out);                                   // 0x562db0
 void Render_SubmitBatchLoop(Layer* l, int id, Item* i, int v, int a, int b, int c, int d); // 0x5630b0
 
-struct Ctx {
-  char pad[0x104];
-  unsigned w, h;
-  char pad10c[0x1504 - 0x10c];
-  unsigned W, H;
+struct Target {
+  char pad[0x64];
+  unsigned width, height;
+  char pad6c[0xa0 - 0x6c];
 };
 struct Dev2 {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void Begin(Layer*, int, int);
   int f4;
-  Ctx* ctx;
+  Target* targets;
 };
 extern Dev2* g_dev2;                     // 0x1279898
 
@@ -131,32 +135,24 @@ void Renderer::BuildViewTransform(Layer* a, int b)
     if (!g) return;
     Dev2* d = g_dev2;
     d->Begin(a, 0x21, 2);
-    Ctx* c = d->ctx;
+    Target* in = &d->targets[1];
+    Target* out = &d->targets[0x21];
     Item* it = a->Alloc(0);
     if (!it) return;
-    float fx = (float)c->w / (float)c->W;
-    float fy = (float)c->h / (float)c->H;
-    float t3 = (float)(c->w * 3);
-    float lo = 0.0f, hi = 1.0f;
-    float x0 = (lo - hi) / t3 * fx;
-    float x1 = lo / t3 * fx;
-    float x2 = hi / t3 * fx;
-    float d2 = (float)(c->h * 2);
-    Vec4 v[2][3];
-    for (int i = 0; i < 2; i++) {
-      float y = ((float)i - 0.5) / d2 * fy;
-      v[i][0].x = x0;
-      v[i][1].x = x1;
-      v[i][0].y = y; v[i][0].z = 0.0f; v[i][0].w = 0.0f;
-      v[i][1].y = y; v[i][1].z = 0.0f; v[i][1].w = 0.0f;
-      v[i][2].x = x2; v[i][2].y = y; v[i][2].z = 0.0f; v[i][2].w = 0.0f;
+    unsigned w = in->width;
+    float fx = (float)w / (float)out->width;
+    unsigned h = in->height;
+    float fy = (float)h / (float)out->height;
+    Vec4 v[2][3];                          // 3 x 2 sample offsets, one per vector
+    for (int i = 0; i < 2; i++)
+      for (int j = 0; j < 3; j++) {
+        v[i][j].Set(((float)j - 1.0f) / (float)(w * 3) * fx, (float)(((float)i - 0.5) / (float)(h * 2) * fy), 0.0f, 0.0f);
+      }
+    Vec4* o = v[0];
+    for (int k = 0; k < 3; k++) {              // pack two offsets per constant
+      o[k].x = v[0][k * 2].x; o[k].y = v[0][k * 2].y;
+      o[k].z = v[0][k * 2 + 1].x; o[k].w = v[0][k * 2 + 1].y;
     }
-    Vec2* o = (Vec2*)v;
-    o[1].x = v[0][1].x; o[1].y = v[0][1].y;
-    o[2].x = v[0][2].x; o[2].y = v[0][2].y;
-    o[3].x = v[1][0].x; o[3].y = v[1][0].y;
-    o[4].x = v[1][1].x; o[4].y = v[1][1].y;
-    o[5].x = v[1][2].x; o[5].y = v[1][2].y;
     it->AppendRecord(a, 0x19b, o, 3);
     it->Init(a);
     it = a->Build(it, 0, s, g->Compute(a, it));
@@ -168,10 +164,11 @@ void Renderer::BuildViewTransform(Layer* a, int b)
     Tbl* t = s->h70.Get();
     int id;
     Table_GetIdAndFlag(it, 0, &id);
-    Effect* fx2 = it->p40->fx;
+    Effect* __restrict fx2 = it->p40->fx;
+    Target* __restrict target = out;
     Vec4 vectors[2];
-    vectors[0].x = (float)(0.5 / (float)c->W);
-    vectors[0].y = (float)(0.5 / (float)c->H);
+    vectors[0].x = (float)(-1.0 / (float)target->width);
+    vectors[0].y = (float)(-1.0 / (float)target->height);
     vectors[1].x = 0.0f; vectors[1].y = 1.0f; vectors[1].z = 0.0f; vectors[1].w = 1.0f;
     const char* h1 = fx2->GetParameterByName(0, "PixelOffset");
     const char* h2 = fx2->GetParameterByName(0, "TexCoordinates");

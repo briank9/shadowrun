@@ -1,5 +1,7 @@
-// STATUS: 22.1% log cache `static LogSlot* volatile s_p` (21.1 -> 22.1, 2042 -> 2075 of 2098 bytes: packing off)
-// FLAGS: /O2 /Gy /EHsc /MD
+// STATUS: 98.4% only stack slots of user / key8 / svc / joined and two register choices differ; the `volatile` user copy and the `svr` reference are stand-ins that only keep both variables in memory, the original form is unknown
+// NAME: Net_JoinPlayer (own name; the file name, a std::bad_alloc constructor, is wrong)
+// DOES: [Network] Adds or updates a joining player: reads the user's team, class and identifiers under the network lock, looks for an existing player with the same user id, creates or updates it, queues change events, writes a log line and hands over the player's position.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 namespace std {
 class exception {
@@ -37,47 +39,48 @@ struct LockGuard {
   ~LockGuard() { Network_CheckLockHoldTime(); }
 };
 
-struct IdKey { __int64 id; };
-struct IIdent { virtual void v0(); int data[16]; };
+struct IdKey {
+  union { struct { unsigned lo, hi; }; unsigned __int64 v; };
+  IdKey() {}
+  bool operator==(const IdKey& o) const { return lo == o.lo && hi == o.hi; }
+  bool operator!=(const IdKey& o) const { return lo != o.lo || hi != o.hi; }
+};
+struct IIdent { virtual void v0(); char name[0x40]; IIdent() { name[0] = 0; } };
 struct UserIdentifier : IdKey, IIdent {
-  __forceinline UserIdentifier(const UserIdentifier& o) : IdKey(*(const IdKey*)&o), IIdent(o) {}
+  UserIdentifier(const UserIdentifier& o) : IdKey(o), IIdent(o) {}
   virtual void v0();
 };
-__forceinline const IdKey* AsKey(const UserIdentifier* u) { return u; }
-
-struct NewKey { unsigned lo, hi; NewKey() : lo(0), hi(0x80000000) {} };
-struct RandKey { unsigned lo, hi; RandKey() { Generate(); } void Generate(); };   // 0x62f9b0
-struct NameBase { virtual void v0(); char name[64]; int pad; NameBase() { name[0] = 0; } };
-struct ConnBase { char pad[0x48]; };
-struct ConnKeyed : ConnBase, IdKey {};
-struct DyconetConnectionIdentifier : NewKey, NameBase {
+struct NewKey : IdKey { NewKey() { lo = 0; hi = 0x80000000; } };
+struct RandKey : IdKey { RandKey() { Generate(); } void Generate(); };   // 0x62f9b0
+struct DyconetConnectionIdentifier : NewKey, IIdent {
   virtual void v0();
-  void Set(const IdKey* k) { lo = ((const NewKey*)k)->lo; hi = ((const NewKey*)k)->hi; name[0] = 0; }
+  void Set(const IdKey* k) { lo = k->lo; hi = k->hi; name[0] = 0; }
 };
-struct PlayerIdentifier : RandKey, NameBase {
+struct PlayerIdentifier : RandKey, IIdent {
   virtual void v0();
 };
 struct IdValue { int id; };
-struct ValueName { virtual void v0(); char name[64]; };
-struct ValueIdent : ValueName, IdValue {
-  ValueIdent() {}
-  void Set(const IdValue* v) { id = v->id; name[0] = 0; }
-};
-struct RaceIdentifier : ValueIdent { virtual void v0(); };
-struct TeamIdentifier : ValueIdent { virtual void v0(); };
+struct ValueName { virtual void v0(); char name[0x40]; };
+struct ValueIdent;
+struct ValueBase { virtual void v0(); char name[0x40]; void Set(const IdValue* v); };
+struct ValueIdent : ValueBase, IdValue { ValueIdent() {} };
+inline void ValueBase::Set(const IdValue* v) { ValueIdent* t = static_cast<ValueIdent*>(this); t->id = v->id; name[0] = 0; }
+struct RaceIdentifier : ValueIdent { RaceIdentifier() {} virtual void v0(); };
+struct TeamIdentifier : ValueIdent { TeamIdentifier() {} virtual void v0(); };
 
-struct Data64 { int d[16]; Data64() { memset(this, 0, sizeof(*this)); } };
+struct Data64 { wchar_t s[32]; Data64() { memset(this, 0, sizeof(*this)); } };
 
-struct Clr { int v; Clr* Set(int x); };   // 0x4e8df0
+struct Clr { int v; Clr(int x); };   // 0x4e8df0
 
 struct Elem {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
   virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
   virtual void v0c(); virtual void v0d();
-  virtual NewKey GetKey(const Clr& c);
+  virtual IdKey GetKey(const Clr& c);
 };
 
+struct Id128 { unsigned __int64 a, b; };
 struct Svc {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
@@ -86,13 +89,14 @@ struct Svc {
   virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
   virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
   virtual void v18();
-  virtual void GetIds(__int64* out);
+  virtual Id128 GetIds();
   char pad_4[0x3c - 4];
   struct Dec { const wchar_t* Decode(); } dec;   // +0x3c, 0x4ea990
   char pad_3d[0x40 - 0x3d];
   int mode;                                       // +0x40
   char pad_44[0xc8 - 0x44];
   int fc8;
+  int Fc8() const { return fc8; }
   unsigned Count();          // 0x752880
   Elem* Get(unsigned i);     // 0x7528a0
   bool IsKind();             // 0x752cc0
@@ -112,17 +116,20 @@ struct Player {
   virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
   virtual void v28(); virtual void v29(); virtual void v2a(); virtual void v2b();
   virtual void v2c(); virtual void v2d(); virtual void v2e(); virtual void v2f();
-  virtual NewKey* Key();
-  virtual void Update(PlayerIdentifier pid, int f0, struct PlayerData* data, NewKey* key, int c, bool kind,
+  virtual IdKey* Key();
+  virtual void Update(PlayerIdentifier pid, int f0, const wchar_t* data, IdKey* key, Clr c, bool kind,
                       DyconetConnectionIdentifier* conn, char* b, char* a);
-  char pad_4[0xa8 - 4];
-  NewKey key;                 // +0xa8
+  char pad_4[0xa8 - 8];
+  IdKey key;                 // +0xa8
   char pad_b0[0x128 - 0xb0];
   int f128;
   char pad_12c[0x224 - 0x12c];
   const wchar_t* f224;
   char pad_228[0x3a0 - 0x228];
   int f3a0;
+  int F3a0() const { return f3a0; }
+  int F128() const { return f128; }
+  const wchar_t* F224() const { return f224; }
   char GetA(int i);           // 0x77d040
   char GetB(int i);           // 0x77d060
 };
@@ -157,7 +164,7 @@ extern SOW* g_1279074;
 struct Swapper { void SwapHandlers(void* p); };   // 0x4f1940
 extern Swapper* g_12790c4;
 
-struct GameClient { char pad_0[0x48]; ConnKeyed conn; };
+struct GameClient { char pad_0[0x48]; DyconetConnectionIdentifier conn; };
 struct GameUser {
   char pad_0[0x58];
   UserIdentifier user;          // +0x58
@@ -187,82 +194,84 @@ struct LogSlot {
   int pad_8;
   LogSlot(int level, const char* name);   // 0x473140
   bool Enabled() const {
-    LogObj* o = obj;
-    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && level >= o->f6c;
+    if (!(obj->f9 || obj->fa || obj->fb)) return false;
+    int min = obj->f6c;
+    if (level < min) return false;
+    return true;
   }
 };
 void __stdcall CritSect_EnterAddRef();     // 0x471d60
 void __stdcall CritSection_ReleaseRef();   // 0x471d80
 int __cdecl Log_PrintFormatted(LogSlot*, const char*, ...);   // 0x472900
-struct Cfg2 { char pad[0xb0]; const char* name; };
+struct Name { const char* s; const char* const& Str() const { return s; } };
+struct Cfg2 { char pad[0xb0]; Name name; };
 struct Cfg { char pad[0x140]; Cfg2* f140; };
 extern Cfg* g_1277b7c;
 
-Player* __cdecl Player_Create(PlayerIdentifier* pid, UserIdentifier user, int f0, PlayerData* data, NewKey* key, int c,
+Player* __cdecl Player_Create(PlayerIdentifier* pid, UserIdentifier user, int f0, const wchar_t* data, IdKey* key, Clr c,
                               DyconetConnectionIdentifier* conn, int z, bool kind, char* b, char* a);   // 0x7c95c0
 
-struct PlayerData {
-  Data64 data;
-  RaceIdentifier race;
-  TeamIdentifier team;
-  __forceinline PlayerData() {}
-};
 
 // FUNCTION: 0072d680
-Player* __stdcall Net_JoinPlayer(User* user)
+Player* __stdcall Net_JoinPlayer(User* user_)
 {
-  PlayerData info;
+  User* volatile user = user_;
+  Data64 info;
   DyconetConnectionIdentifier conn;
   PlayerIdentifier pid;
-  Clr c;
-  c.Set(0xff);
-  NewKey key8;
+  Clr c(0xff);
+  IdKey key8;
   key8.lo = 0; key8.hi = 0;
-  bool joined = false;
   Player* found = 0;
+  bool joined = false;
+  TeamIdentifier team;
+  RaceIdentifier race;
   int f0;
   SOW* sow;
   Svc* svc;
+  Svc*& svr = svc;
   {
     LockGuard g;
-    GameUser* gu = g_193e520.CastUser(user);
+    GameUser* gu = g_193e520.CastUser(user_);
     GameClient* client = g_193e520.CastClient(&gu->fa8);
-    svc = g_127905c;
+    svr = g_127905c;
     sow = g_1279074;
     unsigned idx = gu->race.id;
     if (idx >= svc->Count()) idx = 0;
     int m = svc->mode;
-    int v = (m == 0 || m == 1) ? m : gu->team.id;
-    Clr t;
-    c = *t.Set(v);
+    int v = gu->team.id;
+    if (m == 0 || m == 1) v = m;
+    c = Clr(v);
     key8 = svc->Get(idx)->GetKey(c);
     CacheIter it((Cache*)sow->cache);
     it.Reset();
     for (Player* p = it.Next(); p != 0; p = it.Next()) {
       it.Release();
-      const IdKey* k = AsKey(&gu->user);
-      if (*(__int64*)&p->key == k->id) { found = p; break; }
+      const UserIdentifier* who = &gu->user;
+      const IdKey* k = who;
+      if (p->key == *k) { found = p; break; }
     }
     f0 = gu->f0;
-    info.data = gu->data;
-    conn.Set(&client->conn);
-    info.race.Set(&gu->race);
-    info.team.Set(&gu->team);
+    info = gu->data;
+    DyconetConnectionIdentifier* cc = &client->conn; const IdKey* ck = cc; conn.Set(ck);
+    RaceIdentifier* rr = &gu->race; const IdValue* rk = rr; race.Set(rk);
+    TeamIdentifier* tt = &gu->team; const IdValue* tk = tt; team.Set(tk);
   }
   bool kind = svc->IsKind();
-  char a[10] = {0};
-  char b[9] = {0};
   bool changed = false;
+  char a[10];
+  memset(a, 0, sizeof(a));
+  char b[9];
+  memset(b, 0, sizeof(b));
   if (found == 0) {
-    found = Player_Create(&pid, *user, f0, &info, &key8, c.v, &conn, 0, kind, b, a);
+    found = Player_Create(&pid, *user, f0, info.s, &key8, c, &conn, 0, kind, b, a);
   } else {
     if (found->f128 != c.v) changed = true;
-    NewKey* k = found->Key();
-    if (k->lo != key8.lo || k->hi != key8.hi) changed = true;
+    if (*found->Key() != key8) changed = true;
     for (int i = 0; i < 10; i++) a[i] = found->GetA(i + 10);
     for (int j = 0; j < 9; j++) b[j] = found->GetB(j);
     LockGuard g;
-    found->Update(pid, f0, &info, &key8, c.v, kind, &conn, b, a);
+    found->Update(pid, f0, info.s, &key8, c, kind, &conn, b, a);
     sow->QueueApply(new Change1(found));
     sow->QueueApply(new Change2(found, c));
     sow->QueueApply(new Change3(found, kind));
@@ -271,9 +280,8 @@ Player* __stdcall Net_JoinPlayer(User* user)
   Svc* s = g_127905c;
   if (s != 0) {
     Cfg* cfg = g_1277b7c;
-    if (cfg->f140 != 0 && s != 0) {
-      __int64 ids[2];
-      s->GetIds(ids);
+    if (cfg->f140 != 0 && g_127905c != 0) {
+      Id128 ids = g_127905c->GetIds();
       static LogSlot* volatile s_p;
       LogSlot* lp = s_p;
       if (lp == 0) {
@@ -287,14 +295,13 @@ Player* __stdcall Net_JoinPlayer(User* user)
         CritSection_ReleaseRef();
       }
       if (lp->Enabled())
-        Log_PrintFormatted(lp, "%0I64x%0I64x,%S,%S,%d,%d,%d,%s", ids[0], ids[1], found->f224,
-                           s->dec.Decode(), found->f3a0, s->fc8, found->f128, cfg->f140->name);
+        Log_PrintFormatted(lp, "%0I64x%0I64x,%S,%S,%d,%d,%d,%s", ids.a, ids.b, found->F224(),
+                           s->dec.Decode(), found->F3a0(), s->Fc8(), found->F128(), cfg->f140->name.Str());
     }
   }
   void* h = 0;
   if (!kind) {
-    Vec3 big(g_maxF, g_maxF, g_maxF);
-    h = sow->HandlePlayerIdentifier(found, &big, &ZeroVec(), 1, 0);
+    h = sow->HandlePlayerIdentifier(found, &Vec3(g_maxF, g_maxF, g_maxF), &ZeroVec(), 1, 0);
     g_12790c4->SwapHandlers(h);
   } else {
     g_1279074->QueueApply(new Change4(found, 1));

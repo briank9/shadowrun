@@ -3557,3 +3557,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - All fields off by 4 in a class with a vptr and a double -> virtuals in a base class. `movss` copies of a Vec3 where ours uses `movq` + `mov` -> user-written copy constructor and `operator=` per float (005cf3a0).
 - Double copied onto itself in one slot before a call (`fld qword [s]; fstp qword [s]`) -> read the member again through its accessor in the second compare.
 - OPEN, matched/scratch/hard_game5/notes.md: 0054bab0 10 of 429 instructions (operand order in four spots); 007d75c0 16 of 474 (one more use of `dir`, x product of the extent dot, x row of the point transform); 005cf3a0 115 (source object should be in edi: about 10 uses more, or 10 fewer of the owner).
+
+## LESSONS: TELEPORT PATH, BLUR PASS AND JOINING PLAYER (Dec 23; 00878010 23.1 -> 100%, 0072d680 22.1 -> 98.4%, 008befb0 30.9 -> 98.0%)
+- Two 32-bit halves loaded, then compared as pairs -> union with `unsigned __int64` and one 64-bit compare. Frame 0x10 too big around a vector sum -> `Vec3 r; r.Add(a, b);` instead of `operator+` (00878010).
+- `addsd` operands swapped in only some components -> mix field access and getters per component (00878010).
+- Load or test hoisted above a store -> `T* __restrict p = q;` on that ONE pointer; on the whole function it wrecks the registers. Repeated field offsets 0xa0 apart -> an array of structs (008befb0).
+- `pxor`/`movq` clearing small char arrays -> /arch:SSE2 with `memset`. Temporary colour stored through the wrong slot -> constructor `Clr(int)` with `c = Clr(v)`. `add eax,0xb0; mov eax,[eax]` -> getter returning `const char* const&`. Null-checked pointer adjustment missing or merged -> upcast in two steps through named pointers (0072d680).
+- A dead local copy that must stay -> `static_cast<Derived*>(this)` inside the base-class setter (0072d680, 007c95c0).
+- OPEN, matched/scratch/hard_game10/notes.md: 008befb0 xmm registers of the offset loop and slots 2c/30; 0072d680 four slots (`svc` probably lives until the end of the function; `User* volatile user` and `Svc*& svr` are stand-ins).
