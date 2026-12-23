@@ -1,0 +1,1 @@
+00aeb6e0	6.0	~600	~12	/O2 /Gy /EHsc	improved from 5.2%: flags only (/GS- -> /EHsc); RTM identical (integer MOPP decoder); real fix needs a rewrite: case/jump-table layout and register roles (esi=cmd ptr, edi=arg, ebx=this) differ from the first switch on

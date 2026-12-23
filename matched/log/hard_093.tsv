@@ -1,0 +1,1 @@
+00adb4e0	5.8	~400	~14	/O2 /Gy /EHsc /arch:SSE2 /GS-	improved from 4.5%: flags only (/EHs-c- -> /EHsc raises insn 11->36%); RTM no change (integer code); needs a rewrite: orig frame and esp,-8 sub 0xb4 with two hkLocalArray stack allocs at the top

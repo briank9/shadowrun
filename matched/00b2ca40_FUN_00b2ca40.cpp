@@ -1,157 +1,184 @@
-// STATUS: 98.4% createPlanarHull (gift wrapping): writes the hull vertices and one plane per edge; same size, only esi/edi swapped in the first 260 instructions (43 rows), the rest is exact. hkVector4 is the stock Havok FPU source with hkSimdReal as a struct passed by value.
 // COMPILER: RTM
+template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
+// STATUS: 68.2% COMPILER RTM rewrite from the asm (was 13.3% SP1); remaining: esi/edi swap plane<->outPlanes, x87 order in normalize3/inner loop
+// FUNCTION: 0x00b2ca40
 // FLAGS: /O2 /Gy
-// DOES: [Physics] Wraps a hull around points lying in a plane and writes its corner points and planes.
-// NAME: createPlanarHull
+
 #include <math.h>
+#pragma intrinsic(sqrt)
+
 typedef float hkReal;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long g_hkThreadMemoryTls;   // 0x195b754
+typedef char hkBool;
+
 namespace hkMath {
-    __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
-    __forceinline hkReal fabs(hkReal r) { return (hkReal)::fabs(r); }
-    __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
+    inline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
+    inline hkReal sqrtInverse(hkReal r) { return 1.0f / (hkReal)::sqrt(r); }
+    inline hkReal fabs(hkReal r) { return (hkReal)::fabs(r); }
 }
-struct hkSimdReal { hkReal m_real; __forceinline hkSimdReal() {} __forceinline hkSimdReal(const hkReal& r) : m_real(r) {} __forceinline operator hkReal() const { return m_real; } };
+
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
-    __forceinline hkVector4() {}
-    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
-    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
     __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
-    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d = 0.0f) { x = a; y = b; z = c; w = d; }
-    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
-    __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
-    __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
-    __forceinline void mul4(hkSimdReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
-    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
-        const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1);
-        const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2);
-        const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0);
+    hkReal& operator()(int i) { return (&x)[i]; }
+    const hkReal& operator()(int i) const { return (&x)[i]; }
+    void set(hkReal a, hkReal b, hkReal c, hkReal d) { { hkReal& q = x; q = a; } y = b; z = c; w = d; }
+    void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+    void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    void add4(const hkVector4& a) { { hkReal& q = x; q += a.x; } y += a.y; z += a.z; w += a.w; }
+    void setCross(const hkVector4& v1, const hkVector4& v2) {
+        const hkReal nx = v1.y * v2.z - v1.z * v2.y;
+        const hkReal ny = v1.z * v2.x - v1.x * v2.z;
+        const hkReal nz = v1.x * v2.y - v1.y * v2.x;
         set(nx, ny, nz, 0.0f);
     }
-    __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + ( y * a.y ) + ( z * a.z ); }
-    __forceinline hkSimdReal length3() const { return hkMath::sqrt((x * x) + ( y * y ) + ( z * z )); }
-    __forceinline hkSimdReal lengthInverse3() const { hkReal l2 = (x*x) + (y*y) + (z*z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
-    __forceinline void normalize3() { hkReal i = lengthInverse3(); mul4(i); }
+    hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+    hkReal lengthSquared3() const { return dot3(*this); }
+    __forceinline hkReal lengthInverse3() const {
+        hkReal l2 = (x * x) + (y * y) + (z * z);
+        return l2 ? hkMath::sqrtInverse(l2) : 0;
+    }
+    void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
 };
+
+extern unsigned long g_hkMemTlsIndex;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 
 struct hkThreadMemory {
-    void* allocateChunk(int nbytes, int cls);                    // 0xa49c70
-    void deallocateChunk(void* p, int nbytes, int cls);          // 0xa49ce0
-    static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+    void* allocateChunk(int nbytes, int cls);
+    void deallocateChunk(void* p, int nbytes, int cls);
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkMemTlsIndex); }
 };
-template <class T> __forceinline T* hkAllocateChunk(int n, int cls) { return (T*)hkThreadMemory::getInstance().allocateChunk(n * sizeof(T), cls); }
-template <class T> __forceinline void hkDeallocateChunk(T* const& p, int n, int cls) { hkThreadMemory::getInstance().deallocateChunk(p, n * sizeof(T), cls); }
-void hkArrayUtil_reserveMore(void* arr, int elemSize);           // 0xa4dc60
 
-template <class T> struct hkArray {
+struct hkArrayUtil {
+    static void __cdecl _reserveMore(void* array, int sizeElem);
+};
+
+template <typename T>
+struct hkArray {
     T* m_data;
     int m_size;
     int m_capacityAndFlags;
-    __forceinline hkArray(int n, const T& e) {
-        m_data = hkAllocateChunk<T>(n, 0x15); m_size = n; m_capacityAndFlags = n;
-        for (int i = 0; i < n; i++) m_data[i] = e;
+    __forceinline hkArray(int n, const T& t)
+        : m_data((T*)hkThreadMemory::getInstance().allocateChunk(n * sizeof(T), 0x15)),
+          m_size(n), m_capacityAndFlags(n)
+    {
+        for (int i = 0; i < n; ++i) m_data[i] = t;
     }
-    __forceinline ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) hkDeallocateChunk<T>(m_data, getCapacity(), 0x15); }
-    __forceinline int getSize() const { return m_size; }
-    __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
-    __forceinline T& operator[](int i) { return m_data[i]; }
-    __forceinline const T& operator[](int i) const { return m_data[i]; }
-    __forceinline void clear() { m_size = 0; }
-    __forceinline void pushBack(const T& e) {
-        if (m_size == getCapacity()) hkArrayUtil_reserveMore(this, sizeof(T));
-        m_data[m_size++] = e;
+    __forceinline ~hkArray() {
+        if ((m_capacityAndFlags & 0x80000000) == 0)
+            hkThreadMemory::getInstance().deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 0x15);
     }
+    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+    void clear() { m_size = 0; }
+    T& operator[](int i) { return m_data[i]; }
     __forceinline T& expandOne() {
-        if (m_size == getCapacity()) hkArrayUtil_reserveMore(this, sizeof(T));
+        if (m_size == getCapacity()) hkArrayUtil::_reserveMore(this, sizeof(T));
         return m_data[m_size++];
+    }
+    __forceinline void pushBack(const T& t) {
+        if (m_size == getCapacity()) hkArrayUtil::_reserveMore(this, sizeof(T));
+        PIN_(m_data[m_size++]) = t;
     }
 };
 
-// FUNCTION: 00b2ca40
-void hkGeometryUtil_createPlanarHull(const hkVector4& plane, const hkVector4* points, int numPoints, hkArray<hkVector4>& verticesOut, hkArray<hkVector4>& planesOut)
+namespace Havok {
+    void __cdecl FUN_00b2ca40(const hkVector4* plane, const hkVector4* verts, int numVerts,
+                              hkArray<hkVector4>* outVerts, hkArray<hkVector4>* outPlanes);
+}
+
+void Havok::FUN_00b2ca40(const hkVector4* plane, const hkVector4* verts, int numVerts,
+                         hkArray<hkVector4>* outVerts, hkArray<hkVector4>* outPlanes)
 {
-    planesOut.clear();
-    {
-        hkVector4 neg; neg.setNeg4(plane);
-        planesOut.pushBack(plane); planesOut.pushBack(neg);
-    }
+    outPlanes->clear();
+    hkVector4 negPlane; negPlane.setNeg4(*plane);
+    outPlanes->pushBack(*plane);
+    outPlanes->pushBack(negPlane);
 
-    hkArray<bool> used(numPoints, false);
+    hkArray<hkBool> used(numVerts, false);
 
-    hkVector4 side; hkVector4 up; int start = -1;
-    if (hkMath::fabs(1.0f - hkMath::fabs(plane(2))) < 1e-6f) {
-        up.set(1.0f, 0.0f, 0.0f);
-        side.setCross(up, plane);
+    int start = -1;
+    hkVector4 u;
+    if (hkMath::fabs(1.0f - hkMath::fabs(plane->z)) < 1e-6f) {
+        hkVector4 a; a.set(1.0f, 0.0f, 0.0f, 0.0f);
+        u.setCross(a, *plane);
     } else {
-        up.set(0.0f, 0.0f, 1.0f);
-        side.setCross(plane, up);
+        hkVector4 a; a.set(0.0f, 0.0f, 1.0f, 0.0f);
+        u.setCross(*plane, a);
     }
 
     {
-        hkReal best = -3.40282e+38f;
-        for (int i = 0; i < numPoints; i++) {
-            hkReal d = points[i].dot3(side);
-            if (d > best) { best = d; start = i; }
+        hkReal maxDot = -3.40282e+38f;
+        for (int i = 0; i < numVerts; i++) {
+            hkReal d = verts[i].dot3(u);
+            if (d > maxDot) { maxDot = d; start = i; }
         }
     }
 
     used[start] = true;
-    verticesOut.pushBack(points[start]);
+    outVerts->pushBack(verts[start]);
 
-    int second = -1; int next = -1; int cur = start; int prev = start;
-    hkVector4 dir;
-    dir.setCross(side, plane);
-    dir.add4(side);
+    int firstNext = -1;
+    int next = -1;
+    int prev = start;
+    int cur = start;
+    hkVector4 dir; dir.setCross(u, *plane);
+    dir.add4(u);
 
-    while (true) {
-        hkReal nextSin = -2.0f;
+    for (;;) {
+        hkReal bestSin = -2.0f;
         dir.normalize3();
-        {
-            hkReal bestAngle = 3.40282e+38f; hkVector4 cross;
-            for (int i = 0; i < numPoints; i++) {
-                if (i == cur) continue;
-                hkVector4 v; v.setSub4(points[i], points[cur]);
-                hkVector4 c; c.setCross(dir, v);
-                hkReal len = v.length3(); hkReal s = hkReal(c.length3()) / len; hkReal co = hkReal(v.dot3(dir)) / len;
-                if (hkReal(plane.dot3(c)) > 0.0f) s = -1.0f * s;
-                hkReal angle;
-                if (co < 0.0f) angle = 2.0f - s;
-                else if (s > 0.0f) angle = s;
-                else angle = 4.0f - s;
-                if (angle < bestAngle) { bestAngle = angle; next = i; nextSin = s; }
-            }
+        hkReal bestAngle = 3.40282e+38f;
+        for (int j = 0; j < numVerts; j++) {
+            if (j == cur) continue;
+            hkVector4 diff; diff.setSub4(verts[j], verts[cur]);
+            hkVector4 c; c.setCross(dir, diff);
+            hkReal len = hkMath::sqrt(diff.lengthSquared3());
+            hkReal sinA = hkMath::sqrt(c.lengthSquared3()) / len;
+            hkReal s = sinA;
+            hkReal cosA = diff.dot3(dir) / len;
+            if (plane->dot3(c) > 0.0f) s *= -1.0f;
+            hkReal angle;
+            if (cosA < 0.0f) angle = 2.0f - s;
+            else if (s > 0.0f) angle = s;
+            else angle = 4.0f - s;
+            if (angle < bestAngle) { bestAngle = angle; next = j; bestSin = s; }
         }
 
         if (cur != start) {
-            hkVector4 v1; v1.setSub4(points[cur], points[prev]); hkVector4 v2; v2.setSub4(points[cur], points[next]); hkVector4& p = planesOut.expandOne(); hkVector4 n;
-            if (prev != next) n.setCross(v1, v2);
-            else n = plane;
-            p.setCross(v1, n);
-            p.mul4(hkReal(v2.dot3(p)) < 1e-6f ? -1.0f : 1.0f);
+            hkVector4 e1; e1.setSub4(verts[cur], verts[prev]);
+            hkVector4 e2; e2.setSub4(verts[cur], verts[next]);
+            hkVector4& p = outPlanes->expandOne();
+            hkVector4 n;
+            if (prev != next) n.setCross(e1, e2);
+            else n = *plane;
+            p.setCross(e1, n);
+            p.mul4((e2.dot3(p) < 1e-6f) ? -1.0f : 1.0f);
             p.normalize3();
-            p.w = -hkReal(p.dot3(points[cur]));
+            p.w = -p.dot3(verts[cur]);
         } else {
-            second = next;
+            firstNext = next;
         }
 
-        if (!used[next]) {
-            used[next] = true;
-            verticesOut.pushBack(points[next]);
-            hkVector4 v; v.setSub4(points[next], points[cur]);
-            v.normalize3();
-            if (nextSin < 1e-4f) dir = v;
-            else dir.add4(v);
-            prev = cur;
-            cur = next;
-        } else {
-            hkVector4 v1; v1.setSub4(points[next], points[cur]); hkVector4 v2; v2.setSub4(points[next], points[second]);
-            hkVector4& p = planesOut.expandOne(); p.setCross(v1, planesOut[0]);
-            p.mul4(hkReal(v2.dot3(p)) < 1e-6f ? -1.0f : 1.0f);
-            p.normalize3();
-            p.w = -hkReal(p.dot3(points[next]));
-            break;
-        }
+        if (used[next]) break;
+        used[next] = true;
+        outVerts->pushBack(verts[next]);
+        hkVector4 edge; edge.setSub4(verts[next], verts[cur]);
+        edge.normalize3();
+        if (bestSin < 0.0001f) dir = edge;
+        else dir.setAdd4(edge, dir);
+        prev = cur;
+        cur = next;
+    }
+
+    {
+        hkVector4 e1; e1.setSub4(verts[next], verts[cur]);
+        hkVector4 e2; e2.setSub4(verts[next], verts[firstNext]);
+        hkVector4& p = outPlanes->expandOne();
+        p.setCross(e1, (*outPlanes)[0]);
+        p.mul4((e2.dot3(p) < 1e-6f) ? -1.0f : 1.0f);
+        p.normalize3();
+        p.w = -p.dot3(verts[next]);
     }
 }

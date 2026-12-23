@@ -1,109 +1,112 @@
-// STATUS: 99.7% hkGskManifold: index of the contact to drop when a fifth point is added; left: operand order of one x87 multiply (best * dist2[3])
 // COMPILER: RTM
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// FUNCTION: 0x00b10260
+// STATUS: 14.0% COMPILER RTM rewrite from the asm (was 3.6%; insn 91%); open: orig keeps m_points[4] xyz in x87 regs across the unrolled first loop (no p4 copy), edi=1 const reg, fcomp st(2)+fstp vs our fcompp
 // FLAGS: /O2 /Gy
-// DOES: [Physics] Picks which of five contact points to drop when a contact manifold is full.
+
 typedef float hkReal;
+
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
-    __forceinline hkVector4() {}
-    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
-    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline hkReal lengthSquared3() const { return (*this)(0) * (*this)(0) + (*this)(1) * (*this)(1) + (*this)(2) * (*this)(2); }
-    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = J_(a.w - b.w); }
+    void setCross(const hkVector4& v1, const hkVector4& v2) {
         const hkReal nx = v1.y * v2.z - v1.z * v2.y;
         const hkReal ny = v1.z * v2.x - v1.x * v2.z;
         const hkReal nz = v1.x * v2.y - v1.y * v2.x;
-        x = nx; y = ny; z = nz; w = 0.0f;
+        set(nx, ny, nz, 0.0f);
     }
+    hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+    hkReal lengthSquared3() const { return (x * x) + (y * y) + (z * z); }
 };
-struct hkContactPoint {
+
+namespace hkMath {
+    inline hkReal square(hkReal r) { return r * r; }
+}
+
+struct DistPoint {
     hkVector4 m_position;
     hkVector4 m_separatingNormal;
-    __forceinline const hkVector4& getPosition() const { return m_position; }
-    __forceinline hkReal getDistance() const { return m_separatingNormal.w; }
-};
-struct hkProcessCdPoint {
-    hkContactPoint m_contact;
-    unsigned int m_contactPointId;
+    hkVector4 m_extra;
 };
 
+struct DistFinder {
+    DistPoint m_points[5];
+    int __thiscall FindBasis();
+};
 
-static __forceinline void updateMax(double v, const hkReal& value, int i, hkReal& best, int& bestIdx) { if (v > best) { best = value; bestIdx = i; } }
-static __forceinline void updateMin(double v, const hkReal& value, int i, hkReal& best, int& bestIdx) { if (v < best) { best = value; bestIdx = i; } }
-// FUNCTION: 00b10260
-static __declspec(noinline) int hkGskManifold_findContactToDrop(const hkProcessCdPoint* contacts)
+int __thiscall DistFinder::FindBasis()
 {
+    hkReal maxD = 0.0f;
+    hkReal minD = 3.40282e+38f;
     int used[5] = { 0, 0, 0, 0, 0 };
-    hkReal dist2[4];
-    hkReal maxDist2 = 0.0f; int maxIdx = 0; hkReal minDist2 = 3.40282e+38f; int minIdx = 0;
-    {
-        const hkVector4& newPos = contacts[4].m_contact.getPosition();
-        for (int i = 0; i < 4; i++) {
-            hkVector4 diff; diff.setSub4(newPos, contacts[i].m_contact.getPosition());
-            dist2[i] = diff.lengthSquared3(); const hkReal d = dist2[i];
-            updateMax(d, d, i, maxDist2, maxIdx); updateMin(d, d, i, minDist2, minIdx);
-        }
-    }
-    hkReal distDiff = contacts[4].m_contact.getDistance() - contacts[minIdx].m_contact.getDistance();
-    used[maxIdx] = 1;
-    const hkVector4& p0 = contacts[maxIdx].m_contact.getPosition();
-    maxDist2 = maxDist2 * 1.05f;
-    int idx1 = 4;
-    {
-        for (int i = 0; i < 5; i++) {
-            if (used[i]) continue;
-            hkVector4 diff; diff.setSub4(p0, contacts[i].m_contact.getPosition());
-            hkReal d = diff.lengthSquared3();
-            if (d > maxDist2) { maxDist2 = d; idx1 = i; }
-        }
-    }
-    used[idx1] = 1;
-    int idx2 = 0;
-    hkVector4 edge; edge.setSub4(p0, contacts[idx1].m_contact.getPosition());
-    maxDist2 = 0.0f;
-    {
-        for (int i = 0; i < 5; i++) {
-            if (used[i]) continue;
-            hkVector4 diff; diff.setSub4(contacts[i].m_contact.getPosition(), p0);
-            hkVector4 cross; cross.setCross(diff, edge);
-            hkReal d = cross.lengthSquared3();
-            if (d > maxDist2) { maxDist2 = d; idx2 = i; }
-        }
+    hkReal dist[4];
+    int maxIdx = 0;
+    int minIdx = 0;
+    hkVector4 p4; p4 = m_points[4].m_position;
+    for (int i = 0; i < 4; i++) {
+        hkVector4 d; d.setSub4(p4, m_points[i].m_position);
+        dist[i] = d.lengthSquared3();
+        if (dist[i] > maxD) { maxD = dist[i]; maxIdx = i; }
+        if (dist[i] < minD) { minD = dist[i]; minIdx = i; }
     }
 
-#undef maxDist2
+    hkReal dw = m_points[4].m_separatingNormal.w - m_points[minIdx].m_separatingNormal.w;
+    used[maxIdx] = 1;
+    const hkVector4& base = m_points[maxIdx].m_position;
+    maxD *= 1.05f;
+    int idx = 4;
+    for (int i = 0; i < 5; i++) {
+        if (!used[i]) {
+            hkVector4 d; d.setSub4(base, m_points[i].m_position);
+            hkReal l = d.lengthSquared3();
+            if (l > maxD) { maxD = l; idx = i; }
+        }
+    }
+    used[idx] = 1;
+
+    hkVector4 e1; e1.setSub4(base, m_points[idx].m_position);
+    maxD = 0.0f;
+    int idx2 = 0;
+    for (int i = 0; i < 5; i++) {
+        if (!used[i]) {
+            hkVector4 e2; e2.setSub4(m_points[i].m_position, base);
+            hkVector4 c; c.setCross(e2, e1);
+            hkReal l = c.lengthSquared3();
+            if (l > maxD) { maxD = l; idx2 = i; }
+        }
+    }
     used[idx2] = 1;
+
+    const hkVector4& base2 = m_points[idx2].m_position;
+    maxD = 0.0f;
     int idx3 = 0;
-    const hkVector4& p2 = contacts[idx2].m_contact.getPosition();
-    maxDist2 = 0.0f;
-    {
-        for (int i = 0; i < 5; i++) {
-            if (used[i]) continue;
-            hkVector4 diff; diff.setSub4(p2, contacts[i].m_contact.getPosition());
-            hkReal d = diff.lengthSquared3();
-            if (d > maxDist2) { maxDist2 = d; idx3 = i; }
+    for (int i = 0; i < 5; i++) {
+        if (!used[i]) {
+            hkVector4 d; d.setSub4(base2, m_points[i].m_position);
+            hkReal l = d.lengthSquared3();
+            if (l > maxD) { maxD = l; idx3 = i; }
         }
     }
     used[idx3] = 1;
-#undef maxDist2
 
-    if (!used[4]) {
-        if (distDiff < 0.0f && minDist2 < distDiff * (distDiff * 526.0f)) {
-            hkReal best = 0.030461745f; int bestIdx = 4;
-            hkReal newDist = contacts[4].m_contact.getDistance();
-            for (int i = 0; i < 4; i++) {
-                hkReal val = contacts[i].m_contact.getDistance() - newDist;
-                val = val * val; val += 1e-9f;
-                if (val > dist2[i] * best) { best = val / (dist2[i] + 1e-9f); bestIdx = i; }
+    if (!used[4] && dw < 0.0f && minD < dw * 526.0f * dw) {
+        int best = 4;
+        hkReal ratio = 0.030461745f;
+        hkReal w4 = m_points[4].m_separatingNormal.w;
+        for (int i = 0; i < 4; i++) {
+            hkReal num = hkMath::square(m_points[i].m_separatingNormal.w - w4) + 1e-9f;
+            if (ratio * dist[i] < num) {
+                best = i;
+                ratio = num / (dist[i] + 1e-9f);
             }
-            return bestIdx;
         }
+        return J_(best);
     }
-    {
-        for (int i = 0; i < 5; i++) if (!used[i]) return i;
+
+    for (int i = 0; i < 5; i++) {
+        if (!used[i]) return i;
     }
     return 0;
 }
-
-int hkGskManifold_findContactToDrop_caller(const hkProcessCdPoint* contacts) { return hkGskManifold_findContactToDrop(contacts); }
