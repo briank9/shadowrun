@@ -1,10 +1,10 @@
-// STATUS: 12.7% real size 4040 incl. jump tables (TSV 2024); build with tools/match/ltcg.py: 98% instruction similarity, remaining diffs = slot kept in edx, xor ecx/inc ecx, 3 cross-jump merge directions, 0x7e6 rem reassociation, 0x7d8/0x7db cmp-before-store order
+// COMPILER: RTM
+// STATUS: MATCH (4040 bytes incl. jump tables)
 // FLAGS: /O1 /Oy- /GS- /Gy
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 extern "C" double __cdecl floor(double);
 
-__forceinline float FloorF(float x) { return (float)floor((double)x); }
 struct XUIMessage {
     unsigned cbSize;
     unsigned dwMessage;
@@ -165,21 +165,12 @@ struct XuiList {
     void UpdateSequence();
     int SetFlag8Return0(XUIMessage* m);
 
-    __forceinline void UpdateSel(const int& item, const int& t)
+    __forceinline void UpdateSel()
     {
-        if (item >= t && item < t + ComputeVisibleIndex())
-            sel = item - t;
+        if (cur >= top && cur < top + ComputeVisibleIndex())
+            sel = cur - top;
         else
             sel = -1;
-    }
-    __forceinline int IsVisibleIdx(int idx)
-    {
-        if (total != 0 && count != 0) {
-            int t = top;
-            if (t >= 0 && idx >= t && idx < t + ComputeVisibleIndex())
-                return 1;
-        }
-        return 0;
     }
     int OnMessage(XUIMessage* msg);
 };
@@ -203,6 +194,10 @@ __declspec(noinline) int XuiList::CountMatchesAfterScan()
     return 1;
 }
 
+// NAME: XuiList::OnMessage
+// DOES: [UI] Message handler of the menu list control: sets up and releases the item controls, answers count, top and
+//       selection queries, changes the selection and the scroll position (row or column rounding, scroll arrows shown
+//       or dimmed), and handles focus changes, page up/down and arrow-key moves with optional wrap-around.
 // FUNCTION: 00b93564
 int XuiList::OnMessage(XUIMessage* msg)
 {
@@ -248,12 +243,10 @@ int XuiList::OnMessage(XUIMessage* msg)
             if (src == h1c) {
                 d[1] = 1;
                 StepValueByMultiplier(-1);
-                return 0;
+                break;
             }
-            {
-                d[1] = Query_ReadValueAsStruct(hObj, (unsigned char)d[2], d[0]);
-            }
-            return 0;
+            d[1] = Query_ReadValueAsStruct(hObj, (unsigned char)d[2], d[0]);
+            break;
         }
         case 1: {
             msg->bHandled = 1;
@@ -266,7 +259,7 @@ int XuiList::OnMessage(XUIMessage* msg)
                     Resource_InvokeChainWithPair(FUN_00b75ba6(hObj), Xui_GetIdFieldOrNegOne(src), w);
             }
             Query_StringPropSetByteVisit(hObj, *pd);
-            return 0;
+            break;
         }
         case 2: {
             int src = n->hObjSource;
@@ -278,7 +271,7 @@ int XuiList::OnMessage(XUIMessage* msg)
             f0c = 1;
             if (f10 || f14)
                 ApplyAllEntries();
-            return 0;
+            break;
         }
         case 3: {
             int h = *(int*)n->pvData;
@@ -287,7 +280,7 @@ int XuiList::OnMessage(XUIMessage* msg)
             f0c = 0;
             if (f10 || f14)
                 ApplyAllEntries();
-            return 0;
+            break;
         }
         case 5: {
             msg->bHandled = 1;
@@ -303,10 +296,10 @@ int XuiList::OnMessage(XUIMessage* msg)
                 else
                     Resource_InvokeChainInit7E7(h18, 0);
             }
-            return 0;
+            break;
         }
         }
-        return 0;
+        break;
     }
     case 0xd: {
         int* d = (int*)msg->pvData;
@@ -315,7 +308,7 @@ int XuiList::OnMessage(XUIMessage* msg)
             Class_DispatchByType2(3, FUN_00b75ba6(hObj), *d);
         }
         f0c = 0;
-        return 0;
+        break;
     }
     case 0xc: {
         msg->bHandled = 1;
@@ -328,15 +321,15 @@ int XuiList::OnMessage(XUIMessage* msg)
         if (h == 0 || !Obj_WalkUntilHandleMatch(hObj, h))
             Resource_InvokeChainInit7D6Id(FUN_00b75ba6(hObj), 1);
         f0c = 1;
-        return 0;
+        break;
     }
     case 0xa:
         ReleaseChildren();
-        return 0;
+        break;
     case 9: {
         msg->bHandled = 1;
         if (w_TlsGetValue())
-            return 0;
+            break;
         int hr = Input_CheckAndCommitBinding(hObj);
         if (hr < 0) {
             ReleaseChildren();
@@ -352,19 +345,19 @@ int XuiList::OnMessage(XUIMessage* msg)
         XUIData16 dd;
         Rec_InitTag7D6Zeroed(&m, &dd);
         Resource_InvokeChainForHandle(FUN_00b75ba6(hObj), &m);
-        return 0;
+        break;
     }
     case 0x10: {
         float* p = (float*)msg->pvData;
         msg->bHandled = 1;
         UpdateChildLayouts(p[0], p[1], p[2], p[3]);
-        return 0;
+        break;
     }
     case 0x7d7:
         msg->bHandled = 1;
         *(int*)msg->pvData = cur;
         ((int*)msg->pvData)[1] = sel != -1 ? items[sel] : 0;
-        return 0;
+        break;
     case 0x7d3: {
         int* p = (int*)msg->pvData;
         for (int i = 0; i < count; i++) {
@@ -378,34 +371,34 @@ int XuiList::OnMessage(XUIMessage* msg)
                     Resource_InvokeChainInit7D3(items[i], v);
             }
         }
-        return 0;
+        break;
     }
     case 0x34:
         return StepValueFromRecord(msg);
     case 0x24: {
         int slot = Input_MapKeyCodeToSlot(*(int*)msg->pvData, 0);
         if (slot != 5 && slot != 6)
-            return 0;
+            break;
         msg->bHandled = 1;
         int pos = top;
         int t = top;
         if (pos < 0)
-            return 0;
+            break;
         int c = cur;
         int inRange = IsIndexInRange();
-        int n = count;
         if (slot == 5) {
+            int n = count;
             if (total <= n || pos == 0) {
                 if (IsReadyAndIdle())
-                    return 0;
+                    break;
                 if (!inRange)
-                    return 0;
+                    break;
                 Resource_InvokeChainWithValue(FUN_00b75ba6(hObj), 0);
-                return 0;
+                break;
             }
             if (!IsReadyAndIdle() && inRange) {
                 Resource_InvokeChainWithValue(FUN_00b75ba6(hObj), pos);
-                return 0;
+                break;
             }
             pos -= n;
             if (pos < 0)
@@ -416,18 +409,19 @@ int XuiList::OnMessage(XUIMessage* msg)
             if (c < 0)
                 c = 0;
         } else {
+            int n = count;
             int tot = total;
             if (tot <= n || (pos != -1 && n + pos >= tot)) {
                 if (CountMatchesAfterScan())
-                    return 0;
+                    break;
                 if (!inRange)
-                    return 0;
+                    break;
                 Resource_InvokeChainWithValue(FUN_00b75ba6(hObj), tot - 1);
-                return 0;
+                break;
             }
             if (!CountMatchesAfterScan() && inRange) {
                 Resource_InvokeChainWithValue(FUN_00b75ba6(hObj), ComputeVisibleIndex() + pos - 1);
-                return 0;
+                break;
             }
             pos += n;
             if (n + pos >= tot)
@@ -444,14 +438,14 @@ int XuiList::OnMessage(XUIMessage* msg)
         Resource_InvokeChainWithValue(FUN_00b75ba6(hObj), c);
     setTop:
         Resource_InvokeChainWithMsgObj(FUN_00b75ba6(hObj), pos);
-        return 0;
+        break;
     }
     case 0x21: {
         int* d = (int*)msg->pvData;
         int h = 0;
         Obj_QueryStringProperty(*d, &h);
         if (h != FUN_00b75ba6(hObj))
-            return 0;
+            break;
         if (FUN_00b75ba6(*d) == h18 || FUN_00b75ba6(*d) == h1c) {
             msg->bHandled = 1;
             d[1] = 1;
@@ -460,10 +454,10 @@ int XuiList::OnMessage(XUIMessage* msg)
             if (FUN_00b75ba6(*d) == items[i]) {
                 msg->bHandled = 1;
                 d[1] = 1;
-                return 0;
+                break;
             }
         }
-        return 0;
+        break;
     }
     case 0x7d8: {
         msg->bHandled = 1;
@@ -472,13 +466,12 @@ int XuiList::OnMessage(XUIMessage* msg)
             *p = -1;
         if (*p >= total)
             *p = total - 1;
+        if (cur == *p)
+            break;
         int old = cur;
-        int nv = *p;
-        if (old == nv)
-            return 0;
         int oldsel = sel;
-        cur = nv;
-        UpdateSel(nv, top);
+        cur = *p;
+        UpdateSel();
         if (count != 0) {
             if (f10 || f14)
                 ApplyAllEntries();
@@ -504,12 +497,12 @@ int XuiList::OnMessage(XUIMessage* msg)
             }
         }
         Tree_InitPairThenVisitAncestors(FUN_00b75ba6(hObj), cur, old);
-        return 0;
+        break;
     }
     case 0x7da:
         msg->bHandled = 1;
         *(int*)msg->pvData = top;
-        return 0;
+        break;
     case 0x7db: {
         int* d = (int*)msg->pvData;
         msg->bHandled = 1;
@@ -517,10 +510,10 @@ int XuiList::OnMessage(XUIMessage* msg)
             return 0x80070057;
         if (total == 0) {
             *d = -1;
-            return 0;
+            break;
         }
         if (*d == top)
-            return 0;
+            break;
         int mx = total - count;
         if (orient == 0 && f10) {
             float w, h;
@@ -543,12 +536,12 @@ int XuiList::OnMessage(XUIMessage* msg)
         if (m)
             *d -= *d % m;
         if (*d == top)
-            return 0;
+            break;
         int down = 0;
         if (top < *d)
             down = 1;
         top = *d;
-        UpdateSel(cur, top);
+        UpdateSel();
         int v7d2 = Resource_GetValueAfterZeroInit7D2(hObj);
         for (int i = 0; i < count; i++) {
             int idx = top + i;
@@ -593,7 +586,7 @@ int XuiList::OnMessage(XUIMessage* msg)
             } else
                 Resource_InvokeChainInit7E7(h1c, 0);
         }
-        return 0;
+        break;
     }
     case 0x7e6: {
         int* d = (int*)msg->pvData;
@@ -601,12 +594,12 @@ int XuiList::OnMessage(XUIMessage* msg)
         if (FUN_00b75b31(d[1], DAT_0198720c) == self) {
             int o = FUN_00b75ba6(self);
             if (Obj_GetQueryValueClamped(o) < 1)
-                return 0;
+                break;
             int q = Ui_QueryPairOutPtr(o, 0);
             if (q < 0)
                 q = 0;
             if (Range_ContainsIndex(o, q))
-                return 0;
+                break;
             Api_TryStagesReturnFirst(o, q);
             d[1] = Resource_GetValueAfterInitC(o, q);
         }
@@ -641,23 +634,18 @@ int XuiList::OnMessage(XUIMessage* msg)
                         Resource_InvokeChainWithValue(FUN_00b75ba6(hObj), c - m);
                     } else if (top > 0) {
                         int nc = c - m;
-                        Resource_InvokeChainWithValue(FUN_00b75ba6(hObj), nc);
+                        Resource_InvokeChainWithValue(FUN_00b75ba6(hObj), c - m);
                         if (nc == cur && ot == top)
                             Resource_InvokeChainWithMsgObj(FUN_00b75ba6(hObj), top - m);
                         changed = 1;
                     } else if (top == 0 && (flags & 1)) {
                         int last = tot - 1;
                         int rem = tot % m;
-                        int t;
-                        if (rem == 0) {
-                            c -= m;
-                            t = last + c + 1;
-                        } else if (c < rem) {
-                            c -= rem;
-                            t = last + c + 1;
-                        } else
-                            t = last;
-                        Api_TryStagesReturnFirst(FUN_00b75ba6(hObj), t);
+                        if (rem == 0)
+                            last += c - m + 1;
+                        else if (c < rem)
+                            last += c - rem + 1;
+                        Api_TryStagesReturnFirst(FUN_00b75ba6(hObj), last);
                         changed = 1;
                     }
                 } else if (k == kNext) {
@@ -692,7 +680,7 @@ int XuiList::OnMessage(XUIMessage* msg)
                 return 0;
             }
         }
-        return 0;
+        break;
     }
     case 0x7dd: {
         int child = 0;
@@ -704,16 +692,16 @@ int XuiList::OnMessage(XUIMessage* msg)
             Resource_InvokeChainForHandle(FUN_00b75ba6(hObj), &m);
         }
         UpdateSequence();
-        return 0;
+        break;
     }
     case 0x7de:
         msg->bHandled = 1;
         UpdateSequence();
-        return 0;
+        break;
     case 0x7e8:
         msg->bHandled = 1;
         ((int*)msg->pvData)[1] = 1;
-        return 0;
+        break;
     case 0x7e9: {
         msg->bHandled = 1;
         int* d = (int*)msg->pvData;
@@ -722,15 +710,15 @@ int XuiList::OnMessage(XUIMessage* msg)
             if ((w && !d[1]) || (!w && d[1]))
                 Resource_InvokeChainInit7D3(items[d[0] - top], d[1]);
         }
-        return 0;
+        break;
     }
     case 0x7e4: {
         msg->bHandled = 1;
         int* d = (int*)msg->pvData;
         if (!f04)
-            return 0;
+            break;
         if (d[0] < 0 || d[0] >= total)
-            return 0;
+            break;
         if (total != 0 && count != 0 && top >= 0 && d[0] >= top && d[0] < top + ComputeVisibleIndex()) {
             int w = Resource_GetValueAfterZeroInit7D0(items[d[0] - top]);
             if ((w && !d[1]) || (!w && d[1]))
@@ -741,20 +729,20 @@ int XuiList::OnMessage(XUIMessage* msg)
         XUIData2 dd;
         Rec_InitTag06StoreTwo(&m, &nn, &dd, FUN_00b75ba6(hObj), d[0], d[1]);
         Tree_VisitAncestorsCallback(FUN_00b75ba6(hObj), &m);
-        return 0;
+        break;
     }
     case 0x800: {
         int* d = (int*)msg->pvData;
         if (*d != 2 && *d != 3)
-            return 0;
+            break;
         unsigned tmp;
         int q = Ui_QueryPairOutPtr(hObj, &tmp);
         if (q < 0)
-            return 0;
+            break;
         Api_TryStagesReturnFirst(hObj, q);
         d[3] = 1;
         msg->bHandled = 1;
-        return 0;
+        break;
     }
     case 0x802:
         return SetFlag8Return0(msg);

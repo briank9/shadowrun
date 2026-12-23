@@ -3603,3 +3603,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - check.py compares by position: a slot on the wrong side of 0x80 adds or removes 3 bytes per access and shifts everything after it. In large functions fix early size drift before registers (`dr.py` in matched/scratch/hard_game11 prints the drift per region).
 - Give classes specific names (`AIMapEntry`, not `Entry`): a common name with a constructor or destructor clashes with another file's class and refcheck.py reports wrong targets.
 - OPEN, matched/scratch/hard_game11/notes.md: 008935f0, continue from resume_frame_ok.cpp or b52.pk 'm mref' (exact frame), not from the installed file.
+
+## LESSONS: MENU TEXT AND MENU LIST (Dec 23; 00baa3e6 8.2 and 00b93564 12.7 -> 100%; XUI, /O1 /GS- /Gy; 00baa3e6 without /Oy-, 00b93564 with /Oy- and RTM, plain cl, ltcg.py not needed)
+- Whole function with rotated registers, `this` not kept in ebx, a pointer walk that ours lacks -> `noalias` on the ONE callee that takes the addresses of the locals; keep `p[len - 1]` in the source (00baa3e6, 63 -> 10 wrong).
+- `fstp [t]; fld [t]; fstp [v]` after a floor call -> `v = floorf(x)` with `__forceinline float __cdecl floorf(float)`; a single `fstp; fld` -> `(float)floor(x)`. `movzx; fstp [t]; fld [t]` in only one arm -> a named `float d = a - b;` in that arm only.
+- `mov ecx,[len]` loaded before the start value of a loop -> limit expression in the `for` condition. `push esi` before the first early-exit test -> write the later inner test as an early `return 0`.
+- Only stack slots permuted under /O1 -> slots follow source use counts, also of uses that cl merges later: write the shared statement in both arms or join two failure exits with `||`; `mp.py` in matched/scratch/hard_game15 prints the slot map.
+- Tail merges going the wrong way in a big message switch -> `break` everywhere, then test `return 0` at single sites (00b93564: the first exit in address order).
+- Compare placed before the store of the same value -> inline member that reads the fields itself, no `const int&` parameters. A value kept in edx across an in-file callee -> move the following shared load into each arm.
+- `cmp eax,ebx; je; mov [slot],eax` -> `if (cur == *p) break; int old = cur;`. `sub ecx,[m]; mov eax,[last]; lea ecx,[eax+ecx+1]` -> `last += c - m + 1;` and pass `last` on. `mov esi,ecx; sub esi,[m]` -> repeat `c - m` in the call as well as in the named local.
