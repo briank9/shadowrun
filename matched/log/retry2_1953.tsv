@@ -1,0 +1,3 @@
+007c49f0	100.0	240	3	default	improved from 80.4%: twin 007c4b50 plus an inline helper that tries radius 0 then 1, with a join on its pointer argument
+009b8430	100.0	300	4	/O2 /Gy	improved from 24.6%: COMPILER 1310; flag clear + virtual call in an inline member (no devirtualisation), sub object Delete(1), array Term reads the pool global itself
+00a41c00	100.0	300	4	/O2 /Gy /EHs-c- /GS-	improved from 7.4%: stock setInterpolate4 with t*v1 + s*v0, time/frameDuration written twice so the early division is not moved down

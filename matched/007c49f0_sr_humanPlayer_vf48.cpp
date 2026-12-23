@@ -1,11 +1,45 @@
-// STATUS: 80.4%
-struct Obj;
-struct HandleEntry { Obj* obj; unsigned tag; };
+// STATUS: MATCH
+// NOTE: J_ (x ? x : x) in vf48 is a no-code knob for the register of the copied lookup pointer.
+struct Vec3 {
+  float x, y, z;
+  Vec3() {}
+  Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+};
+struct Node {
+  char pad_0[0x24];
+  Vec3 pos;          // +0x24
+};
+struct HandleRef { void* Handle_ResolveObject(); };   // 0x004ce200
+struct Target {
+  virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+  virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+  virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+  virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
+  virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+  virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+  virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
+  virtual void v1C(); virtual void v1D(); virtual void v1E(); virtual void v1F();
+  virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+  virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+  virtual void v28(); virtual void v29(); virtual void v2A(); virtual void v2B();
+  virtual void v2C(); virtual void v2D(); virtual void v2E(); virtual void v2F();
+  virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
+  virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
+  virtual void v38(); virtual void v39(); virtual void v3A(); virtual void v3B();
+  virtual void v3C(); virtual void v3D(); virtual void v3E(); virtual void v3F();
+  virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+  virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+  virtual void v48();
+  virtual Node* GetNode(void* o);   // 0x124
+  char pad_4[0x5c];
+  HandleRef ref;     // +0x60
+};
+struct HandleEntry { Target* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+__forceinline Target* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
-  Obj* o = q->obj; unsigned t = q->tag;
+  Target* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o;
   unsigned hh = h;
@@ -16,91 +50,89 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   return 0;
 }
 
-struct Vec3 {
-  float x, y, z;
-  Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
-};
-
-struct Placed { char pad_0[0x24]; Vec3 pos; };
-struct HRefMember { void* Get(); };              // 0x4ce200
-struct Obj {
-  virtual void v00();
-  char pad_4[0x5c];
-  HRefMember m60;                                // +0x60
-};
-struct ObjV : Obj {};
-typedef Placed* (__thiscall *GetPlacedFn)(Obj*, void*);
-
-struct Target;
-struct Finder {
-  Target* Find(Vec3* v, float r, int x);         // 0x58ceb0
-};
-struct Stater { void Init(int a); };            // 0x91baa0
-struct Holder { Stater* Find(int id); };        // 0x78e260
-struct Member690 { Holder* Get(); };            // 0x441f30
-
-struct Scene;
+struct Comp3 { void f91baa0(int k); };
+struct Comp2 { Comp3* f78e260(int k); };
+struct CompHandle { Comp2* f441f30(); };
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct Table { void* FindMatchingEntry(Vec3* pos, float radius, int k); __forceinline void* FindNear(Vec3* p) { void* e = FindMatchingEntry(p, 0.0f, 0); if (!e) e = FindMatchingEntry(p, 1.0f, 0); return e; } };   // 0x0058ceb0
 namespace sr { struct humanPlayer; }
-
-struct SceneV {
-  virtual void v00();
-};
 struct Scene {
-  void** vt;
+  virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+  virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+  virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+  virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
+  virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+  virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+  virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
+  virtual void v1C(); virtual void v1D(); virtual void v1E(); virtual void v1F();
+  virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+  virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+  virtual void v28(); virtual void v29(); virtual void v2A(); virtual void v2B();
+  virtual void v2C(); virtual void v2D(); virtual void v2E(); virtual void v2F();
+  virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
+  virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
+  virtual void v38(); virtual void v39(); virtual void v3A(); virtual void v3B();
+  virtual void v3C(); virtual void v3D(); virtual void v3E(); virtual void v3F();
+  virtual Table* GetTable();   // 0x100
   char pad_4[0x57];
-  bool active;                                   // +0x5b
-  void Notify(sr::humanPlayer* p, int k, Target* t, Finder* f, unsigned char b);  // 0x75c300
+  bool active;       // +0x5b
+  void Notify(sr::humanPlayer* p, int kind, void* entry, Table* x, unsigned char b); // 0x0075c300
 };
-extern Scene* g_scene;
+extern Scene* g_scene;   // 0x0127905c
 
 namespace sr {
-struct srPlayer {
-  virtual void v00();
-  void vf48();                                   // 0x77f9d0
-};
-struct humanPlayer : srPlayer {
+struct humanPlayer {
+  virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+  virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+  virtual void v08(); virtual void v09(); virtual void v0A(); virtual void v0B();
+  virtual void v0C(); virtual void v0D(); virtual void v0E(); virtual void v0F();
+  virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+  virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+  virtual void v18(); virtual void v19(); virtual void v1A(); virtual void v1B();
+  virtual void v1C(); virtual void v1D(); virtual void v1E(); virtual void v1F();
+  virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+  virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+  virtual void v28(); virtual void v29(); virtual void v2A(); virtual void v2B();
+  virtual void v2C(); virtual void v2D(); virtual void v2E(); virtual void v2F();
+  virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
+  virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
+  virtual void v38(); virtual void v39(); virtual void v3A(); virtual void v3B();
+  virtual void v3C(); virtual void v3D(); virtual void v3E(); virtual void v3F();
+  virtual void v40(); virtual void v41();
+  virtual void Query(Vec3* pos, Table** x, int* y, bool* f);   // 0x108
   char pad_4[0x118];
-  unsigned h11c;                                 // +0x11c
-  char pad_120[0x17a];
-  unsigned char b29a;                            // +0x29a
-  char pad_29b[0x3f5];
-  Member690 m690;                                // +0x690
+  unsigned h;        // +0x11c
+  char pad_120[0x29a - 0x120];
+  unsigned char b29a; // +0x29a
+  char pad_29b[0x690 - 0x29b];
+  CompHandle comp;   // +0x690
+  void BaseVf48();   // 0x0077f9d0
   void vf48();
 };
-}
 
-typedef Finder* (__thiscall *SceneGetFn)(Scene*);
-typedef void (__thiscall *ReportFn)(sr::humanPlayer*, Vec3*, Finder**, int*, char*);
-
-__forceinline Target* FindNear(Finder* f, Vec3* v) {
-  Target* t = f->Find(v, 0.0f, 0);
-  if (!t) t = f->Find(v, 1.0f, 0);
-  return t;
-}
-
-namespace sr {
 // FUNCTION: 007c49f0
 void humanPlayer::vf48()
 {
-  srPlayer::vf48();
-  Obj* o = Resolve(&g_HandleTable[h11c & 0xffff], h11c);
+  BaseVf48();
+  Target* o = Resolve(&g_HandleTable[h & 0xffff], h);
   if (!o) return;
-  Holder* p = m690.Get();
-  if (p) {
-    Stater* q = p->Find(0x13);
-    if (q) q->Init(1);
+  Comp2* c2 = comp.f441f30();
+  if (c2) {
+    Comp3* c3 = c2->f78e260(0x13);
+    if (c3) c3->f91baa0(1);
   }
   Scene* s = g_scene;
   if (s->active) {
-    Finder* r = ((SceneGetFn)s->vt[0x100 / 4])(s);
-    Vec3 v(((GetPlacedFn)(*(void***)o)[0x124 / 4])(o, o->m60.Get())->pos);
-    Target* t = FindNear(r, &v);
-    if (!t) return;
-    r = 0;
-    char c = 0;
-    int b = 0;
-    ((ReportFn)(*(void***)this)[0x108 / 4])(this, &v, &r, &b, &c);
-    s->Notify(this, 8, t, r, b29a);
+    Table* tbl = s->GetTable();
+    Vec3 pos(o->GetNode(o->ref.Handle_ResolveObject())->pos);
+    void* entry = J_(tbl)->FindNear(&pos);
+    if (entry) {
+      tbl = 0;
+      int y = 0;
+      bool f = false;
+      Query(&pos, &tbl, &y, &f);
+      s->Notify(this, 8, entry, tbl, b29a);
+    }
   }
 }
 }
