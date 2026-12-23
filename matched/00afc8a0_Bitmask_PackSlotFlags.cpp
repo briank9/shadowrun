@@ -1,69 +1,82 @@
-// STATUS: 19.5% logic and per-branch code shape match; our loop is strength-reduced (pointer IV, mask spilled), original indexes [h+4*i] with i stored to the a slot each iteration and h reloaded
-struct Tile { unsigned char kind; unsigned char val; unsigned char pad[2]; };
-struct Hand {
-  Tile t[8];
-  unsigned char count2;   // +0x20
-  unsigned char count;    // +0x21
-  unsigned char res;      // +0x22
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// DOES: [Physics] Decides whether the contact points between two boxes already cover the contact area, so no more need to be searched.
+// NOTE: Havok box-box collision detection (class of 00afcd60, 00aff990); names are ours. Counts two bits per box edge, as in 00afc7b0.
+typedef unsigned char hkUint8;
+typedef unsigned int hkUint32;
+struct hkBool {
+    char m_bool;
+    __forceinline hkBool() {}
+    __forceinline hkBool(bool b) : m_bool(b) {}
+    __forceinline operator bool() const { return m_bool != 0; }
+};
+struct hkpFeatureContactPoint {
+    hkUint8 m_featureIdA, m_featureIdB;
+    unsigned short m_contactPointId;
+};
+struct hkpBoxBoxManifold {
+    hkpFeatureContactPoint m_contactPoints[8];
+    hkUint8 m_faceVertexFeatureCount;   // 0x20
+    hkUint8 m_numPoints;                // 0x21
+    hkBool m_isComplete;                // 0x22
+};
+static __forceinline void addEdge(int& mask, int edge)
+{
+    int bit = 1 << (edge * 2);
+    if (!(mask & (bit * 2)))
+        mask += bit;
+}
+static __forceinline void addCornerEdges(int& mask, int axis, int code)
+{
+    hkUint32 c = code >> 4;
+    int x = ~(c >> 3) & 1;
+    int y = ~(c >> 2) & 1;
+    int z = ~(c >> 1) & 1;
+    if (axis != 0) addEdge(mask, y + 2 * z);
+    if (axis != 1) addEdge(mask, x + 2 * z + 4);
+    if (axis != 2) addEdge(mask, x + 2 * y + 8);
+}
+static __forceinline void addFeatureEdge(int& mask, int feature)
+{
+    int axis = feature & 0xf;
+    hkUint32 c = (int)feature >> 4;
+    int x = ~(c >> 3) & 1;
+    int y = ~(c >> 2) & 1;
+    int z = ~(c >> 1) & 1;
+    if (axis == 0) addEdge(mask, y + 2 * z);
+    else if (axis == 1) addEdge(mask, x + 2 * z + 4);
+    else addEdge(mask, x + 2 * y + 8);
+}
+static __forceinline int planeToAxis(int planeMask)
+{
+    int p = planeMask >> 4;
+    if (p & 8) return 0; return (p & 4) ? 1 : 2;
+}
+struct hkpBoxBoxCollisionDetection {
+    void checkCompleteness(hkpBoxBoxManifold& manifold, int planeMaskA, int planeMaskB);
 };
 
-static __forceinline int Mode(int v) {
-  v >>= 4;
-  if (v & 8) return 0;
-  return (v & 4) ? 1 : 2;
-}
-
-static __forceinline int Idx(int c) {
-  int lo = c & 0xf;
-  int hi = c >> 4;
-  int x = ~(hi >> 3) & 1;
-  int y = ~(hi >> 2) & 1;
-  int z = ~(hi >> 1) & 1;
-  if (lo == 0) return y + 2 * z;
-  if (lo == 1) return x + 2 * z + 4;
-  return x + 2 * y + 8;
-}
-
-static __forceinline int Add(int mask, int idx) {
-  int b = 1 << (idx * 2);
-  if (!(mask & (b * 2))) mask += b;
-  return mask;
-}
-
 // FUNCTION: 00afc8a0
-void __stdcall Bitmask_PackSlotFlags(Hand* h, int a, int b)
+void hkpBoxBoxCollisionDetection::checkCompleteness(hkpBoxBoxManifold& manifold, int planeMaskA, int planeMaskB)
 {
-  if (h->count < 3) return;
-  if (h->count2 >= 4) { h->res = 1; return; }
-  int ma = Mode(a);
-  b = Mode(b);
-  int m1 = 0;
-  int m2 = 0;
-  for (a = 0; a < h->count; a++) {
-    unsigned char k = h->t[a].kind;
-    if (k <= 2) {
-      unsigned v = h->t[a].val >> 4;
-      int x = ~(v >> 3) & 1;
-      int y = ~(v >> 2) & 1;
-      int z = ~(v >> 1) & 1;
-      if (b != 0) m2 = Add(m2, y + 2 * z);
-      if (b != 1) m2 = Add(m2, x + 2 * z + 4);
-      if (b != 2) m2 = Add(m2, x + 2 * y + 8);
-    } else if (k <= 6) {
-      unsigned v = h->t[a].val >> 4;
-      int x = ~(v >> 3) & 1;
-      int y = ~(v >> 2) & 1;
-      int z = ~(v >> 1) & 1;
-      if (ma != 0) m1 = Add(m1, y + 2 * z);
-      if (ma != 1) m1 = Add(m1, x + 2 * z + 4);
-      if (ma != 2) m1 = Add(m1, x + 2 * y + 8);
-    } else {
-      m1 = Add(m1, Idx(k));
-      m2 = Add(m2, Idx(h->t[a].val));
+    if (manifold.m_numPoints < 3)
+        return;
+    if (manifold.m_faceVertexFeatureCount >= 4) {
+        manifold.m_isComplete = true;
+        return;
     }
-  }
-  bool any;
-  if ((m1 & 0x555555) > 0 || (m2 & 0x555555) > 0) any = true;
-  else any = false;
-  h->res = !any;
+    int axisA = planeToAxis(planeMaskA); int axisB = planeToAxis(planeMaskB);
+    int edgesA = 0, edgesB = 0;
+    for (int i = 0; i < manifold.m_numPoints; i++) {
+        const hkpFeatureContactPoint& fcp = manifold.m_contactPoints[i];
+        if (fcp.m_featureIdA <= 2) {
+            addCornerEdges(edgesB, axisB, fcp.m_featureIdB);
+        } else if (fcp.m_featureIdA <= 6) {
+            addCornerEdges(edgesA, axisA, fcp.m_featureIdB);
+        } else {
+            addFeatureEdge(edgesA, fcp.m_featureIdA);
+            addFeatureEdge(edgesB, fcp.m_featureIdB);
+        }
+    }
+    hkBool open = (edgesA & 0x555555) > 0 || (edgesB & 0x555555) > 0; manifold.m_isComplete = !open;
 }

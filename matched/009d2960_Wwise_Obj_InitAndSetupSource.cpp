@@ -1,3 +1,5 @@
+// STATUS: MATCH
+// NOTE: the two buffer resets must be written out; an inline Clear() member schedules the stores differently.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -17,18 +19,6 @@ struct AudioBuf {
     float f14;
     unsigned long u18;
     unsigned long u1C;
-
-    void Clear() {
-        pData = 0;
-        uValidFrames = 0;
-        uMaxFrames = 0;
-        uA = 0;
-        uC = 0;
-        u10 = 0xffffffff;
-        f14 = 1.0f;
-        u18 = 0xffffffff;
-        u1C = 1;
-    }
 };
 
 struct Decoder {
@@ -51,14 +41,22 @@ struct SourceObj {
 
 // FUNCTION: 009d2960
 int SourceObj::InitAndSetup(void* p1, FormatDesc* p2, void* p3, void* p4) {
+    m_71 = 0; m_70 = 0;
     m_6c = p4;
     m_68 = p1;
-    m_71 = 0;
-    m_70 = 0;
-    m_buf1.Clear();
-    m_buf2.Clear();
-    if ((p2->flags & 0xf) <= 2) {
-        return m_decoder.Init(p2, p3);
-    }
-    return 2;
+    m_buf1.pData = 0;
+    m_buf1.uValidFrames = 0; m_buf1.uMaxFrames = 0; m_buf1.uA = 0;
+    m_buf1.uC = 0;
+    m_buf1.u10 = 0xffffffff;
+    m_buf1.u18 = 0xffffffff;
+    m_buf1.f14 = 1.0f;
+    m_buf1.u1C = 1;
+    m_buf2.pData = 0;
+    m_buf2.uValidFrames = 0; m_buf2.uMaxFrames = 0; m_buf2.uA = 0;
+    m_buf2.uC = 0;
+    m_buf2.u10 = 0xffffffff;
+    m_buf2.u18 = 0xffffffff;
+    m_buf2.f14 = 1.0f;
+    m_buf2.u1C = 1;
+    if ((p2->flags & 0xf) > 2) { return 2; } else { return m_decoder.Init(p2, p3); }
 }

@@ -1,0 +1,1 @@
+00afdda0	100.0	500	3	/O2 /Gy	improved from 99.7%: MATCH; setZero4 as inline member with x=y=z=w=0, length squared from three float locals (about 300 variants in 3 batched runs)

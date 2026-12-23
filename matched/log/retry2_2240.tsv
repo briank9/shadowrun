@@ -1,0 +1,1 @@
+00afc8a0	100.0	500	2	/O2 /Gy	improved from 19.5%: MATCH; two-bit-per-edge helpers as in 00afc7b0, member function, featureIdA read from the struct each time instead of a local copy (about 1100 variants in 1 batched run)

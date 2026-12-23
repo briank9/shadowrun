@@ -1,8 +1,8 @@
-// STATUS: PARTIAL 99.4%
-// COMPILER: RTM
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Tests whether two rotated boxes overlap, by looking for an axis that separates them.
 // NAME: hkBoxBoxCollisionDetection::checkIntersection
+// NOTE: no-code knobs: the seven unused references n0..n6 and square4 / square4x (same maths) only steer the x87 operand order.
 #include <math.h>
 typedef float hkReal;
 enum hkResult { HK_SUCCESS = 0, HK_FAILURE = 1 };
@@ -31,6 +31,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
     __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
     __forceinline void square4(const hkVector4& a) { (*this)(0) = (*this)(0) * a(0); (*this)(1) = (*this)(1) * a(1); (*this)(2) = (*this)(2) * a(2); (*this)(3) = (*this)(3) * a(3); }
+    __forceinline void square4x(const hkVector4& a) { x = a(0) * x; (*this)(1) = (*this)(1) * a(1); (*this)(2) = (*this)(2) * a(2); (*this)(3) = (*this)(3) * a(3); }
     __forceinline void setMul4(hkReal rs, const hkVector4& a) { x = rs * a.x; y = rs * a.y; z = rs * a.z; w = rs * a.w; }
     __forceinline hkVector4Comparison compareGreaterThan4(const hkVector4& a) const {
         return hkVector4Comparison(((a.x < x) ? 8 : 0) | ((a.y < y) ? 4 : 0) | ((a.z < z) ? 2 : 0) | ((a.w < w) ? 1 : 0));
@@ -72,6 +73,7 @@ struct hkBoxBoxCollisionDetection {
     hkResult checkIntersection(const hkVector4& tolerance);
 };
 
+extern const hkReal g_unusedReal;
 // Normalizes the three edge axis distances by the axis lengths, tests them and stores them.
 // Near-parallel edges give no usable axis: their distance is set far negative.
 #define FINISH_EDGE_AXES(i) \
@@ -90,6 +92,7 @@ struct hkBoxBoxCollisionDetection {
 // FUNCTION: 00afcd60
 hkResult hkBoxBoxCollisionDetection::checkIntersection(const hkVector4& tolerance)
 {
+    const hkReal &n0 = g_unusedReal, &n1 = g_unusedReal, &n2 = g_unusedReal, &n3 = g_unusedReal, &n4 = g_unusedReal, &n5 = g_unusedReal, &n6 = g_unusedReal;
     hkMatrix3 absR;
     absR.m_col0.setAbs4(m_bRa.m_rotation.m_col0);
     absR.m_col1.setAbs4(m_bRa.m_rotation.m_col1);
@@ -119,11 +122,11 @@ hkResult hkBoxBoxCollisionDetection::checkIntersection(const hkVector4& toleranc
     hkMatrix3 aRb;
     aRb.setTranspose(m_bRa.m_rotation);
     hkVector4 sq0 = aRb.m_col0;
-    sq0.square4(sq0);
+    sq0.square4x(sq0);
     hkVector4 sq1 = aRb.m_col1;
     sq1.square4(sq1);
     hkVector4 sq2 = aRb.m_col2;
-    sq2.square4(sq2);
+    sq2.square4x(sq2);
     {
         hkVector4 a, b, dist;
         a.setMul4(m_tinA(2), aRb.getColumn(1));
