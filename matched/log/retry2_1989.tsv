@@ -1,0 +1,2 @@
+00acdf40	100.0	1023	38	/O2 /Gy /EHs-c- /arch:SSE2	improved from 7.5%: MATCH; wrong parameter order fixed, static helper + dummy caller, extra uses of entities/k (compiles = sink batches)
+00b47be0	100.0	74	5	/O2 /Gy /EHs-c- /arch:SSE2	improved from 11.8%: MATCH; hkBinaryPackfileReader::finishLoadedObjects with stock hkPointerMap iterator inlines
