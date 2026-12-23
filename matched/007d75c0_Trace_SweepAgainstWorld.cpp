@@ -1,9 +1,16 @@
-// STATUS: 29.5% - unneeded volatile removed; calls, branches, EH frame, out/dir regs right; frame 0x98 vs 0xb8 so all stack offsets differ, loop float scheduling differs
+// STATUS: 79.2% - frame and all stack slots right; 16 of 474 instructions wrong: operand roles of the first x product in the extent and in the point transform, and the second test of stop after the hit
+// DOES: [Physics] Moves a collision shape along dir (its own extent in that direction when dist is 0), tests each of its points against the world and returns true with the hit position in out. Without a hit it writes the start position to out, sends the position to the entry's handler and notifies the global object. (stop: return at the first hit; volatile out and the align(8) handle copy are guesses that fit the code.)
 #include <math.h>
 #pragma intrinsic(sqrt)
 
 extern const float g_zero;   // 0xf1b18c
 extern const float g_one;    // 0xf1b190
+extern const float g_negOne;    // 0xf1b1b8
+inline float Abs(float f) {
+    int bits = *(int*)&f & 0x7fffffff;
+    return *(float*)&bits;
+}
+
 
 struct Vec3 {
   float x, y, z;
@@ -13,19 +20,84 @@ struct Vec3 {
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
   Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
   Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
+    float LengthSquared() const { return x * x + y * y + z * z; }
+    __forceinline void SetCross(const Vec3& a, const Vec3& b) {
+        x = (float)((double)a.y * b.z - (double)a.z * b.y);
+        y = (float)((double)a.z * b.x - (double)a.x * b.z);
+        z = (float)((double)a.x * b.y - (double)a.y * b.x);
+    }
+    __forceinline void SetScaled(const Vec3& v, float s) {
+        x = (float)((double)v.x * s); y = (float)((double)v.y * s); z = (float)((double)v.z * s);
+    }
+    Vec3 Cross(const Vec3& o) const {
+        return Vec3((float)((double)y * o.z - (double)z * o.y), (float)((double)z * o.x - (double)x * o.z), (float)((double)x * o.y - (double)y * o.x));
+    }
   bool operator==(const Vec3& o) const { return x == o.x && y == o.y && z == o.z; }
 };
 inline const Vec3& ZeroVec() { static Vec3 v(g_zero, g_zero, g_zero); return v; }
 
 struct __declspec(align(16)) Mat43 {
   Vec3 r0, r1, r2, t;
-  __declspec(noalias) void BuildFrame(const Vec3* v, int a, int b, int c);   // 0x5294e0
+  void BuildFrame(const Vec3& v, int i, int j, int k);   // 0x5294e0
   Vec3 operator*(const Vec3& v) const {
-    return Vec3(v.x * r0.x + v.y * r1.x + v.z * r2.x + t.x,
-                v.x * r0.y + v.y * r1.y + v.z * r2.y + t.y,
-                v.x * r0.z + v.y * r1.z + v.z * r2.z + t.z);
+    return Vec3(r0.x * v.x + r1.x * v.y + r2.x * v.z + t.x, r0.y * v.x + r1.y * v.y + r2.y * v.z + t.y, r0.z * v.x + r1.z * v.y + r2.z * v.z + t.z);
   }
 };
+
+inline void Mat43::BuildFrame(const Vec3& v, int i, int j, int k) {
+    float zero = g_zero;
+    float lengthSq = v.LengthSquared();
+    if (Abs(lengthSq - zero) <= 1.0e-6f) return;
+    Vec3 first;
+    Vec3 second = (&r0)[j];
+    Vec3 third;
+    Vec3 crossA = second.Cross(v);
+    float a = crossA.LengthSquared();
+    if (k == -1) {
+        if (Abs(a - zero) <= 1.0e-6f) return;
+        k = 3 - i - j;
+        float const& s = g_one / (float)sqrt(a);
+        third.SetScaled(crossA, s);
+        if ((j + 1) % 3 == i) {
+            first.SetCross(third, second);
+        } else {
+            third.x = -third.x; third.y = -third.y; third.z = -third.z;
+            first.SetCross(second, third);
+        }
+    } else {
+        first = (&r0)[i];
+        Vec3 const& crossB = first.Cross(v);
+        float b = crossB.LengthSquared();
+        float one = g_one;
+        float negOne = g_negOne;
+        float inv = one / (float)sqrt(lengthSq);
+        first.SetScaled(v, inv);
+        if (a > b) {
+            if ((j + 1) % 3 == i) {
+                float const& s = one / (float)sqrt(a);
+                third.SetScaled(crossA, s);
+                second.SetCross(first, third);
+            } else {
+                float const& s = negOne / (float)sqrt(a);
+                third.SetScaled(crossA, s);
+                second.SetCross(third, first);
+            }
+        } else {
+            if ((j + 1) % 3 == i) {
+                float const& s = negOne / (float)sqrt(b);
+                third.SetScaled(crossB, s);
+                second.SetCross(first, third);
+            } else {
+                float s = one / (float)sqrt(b);
+                third.SetScaled(crossB, s);
+                second.SetCross(third, first);
+            }
+        }
+    }
+    (&r0)[i] = first;
+    (&r0)[j] = second;
+    (&r0)[k] = third;
+}
 
 struct Xform {
   char pad_0[0x90];
@@ -53,13 +125,14 @@ struct Shape {
   Vec3 offset;        // 0x178
 };
 
+struct Stamp { unsigned a, b; };
 struct Marker {
   char pad_0[0x1d8];
-  unsigned stamp[2];  // 0x1d8
+  Stamp stamp;  // 0x1d8
   char flag;          // 0x1e0
 };
 struct MarkerRef { int h; Marker* Get(); };        // 0x71eac0
-extern unsigned g_stamp[2];                 // 0x1277b08
+extern Stamp g_stamp;                 // 0x1277b08
 
 struct Msg16 { int d[4]; };
 void Struct_CopyWithZeroTail(Msg16* dst, const Vec3* src);   // 0x609fd0
@@ -79,16 +152,16 @@ extern Game* g_Game;  // 0x12790c4
 
 struct Lock {
   Lock() { g_Game->cs.Enter(); }
-  ~Lock() { g_Game->cs.Leave(); }
+  ~Lock() { Game* g = *(Game* volatile*)&g_Game; g->cs.Leave(); }
 };
 
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];   // 0x11e8cf0
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+__forceinline Obj* Resolve(HandleEntry* p, const unsigned& h) {
   volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
+  __declspec(align(8)) volatile HandleEntry e;
   e.obj = o;
   unsigned hh = h;
   e.tag = t;
@@ -129,60 +202,14 @@ struct Tracer {
   Shape* GetShape(int k);                                                   // 0x7d5ff0
   bool QueryPoint(Entry* e, const Vec3* pt, int* res, bool flag);           // 0x7ad350
   bool FindNearest(int id, const Vec3* dir, const Vec3* base, Vec3* out);   // 0x7d7db0
-  bool Sweep(int id, const Vec3* dir, Vec3* out, char allowZero, float dist, char stop);
+  void Miss(Vec3* out, const Vec3& base, Entry* en);
+  bool Sweep(int id, const Vec3* dir, Vec3* volatile out, char allowZero, float dist, char stop);
 };
 
 inline void SetOut(Vec3* o, const Vec3& v) { *o = v; }
 
-// FUNCTION: 007d75c0
-bool Tracer::Sweep(int id, const Vec3* dir, Vec3* volatile out, char allowZero, float dist, char stop) {
-  if (IsBelowThreshold(id)) return false;
-  if (IsInactive() && ClosestContact(id, dir, out, stop)) return true;
-  Xform* xf = xform.Get();
-  Vec3 base = xf->pos;
-  Entry* en = entry.Get();
-  SetOut(out, base);
-  if (*dir == ZeroVec()) return allowZero == 0;
-  Vec3 flat(dir->x, 0.0f, dir->z);
-  Shape* s = GetShape(1);
-  float len = dist;
-  if (len == 0.0f) {
-    Vec3 l(xf->r0.y * dir->y + dir->x * xf->r0.x + xf->r0.z * dir->z,
-           xf->r1.y * dir->y + xf->r1.x * dir->x + xf->r1.z * dir->z,
-           xf->r2.y * dir->y + xf->r2.x * dir->x + xf->r2.z * dir->z);
-    float a = s->xScale * l.x;
-    float b = (l.z > 0.0f ? s->zPos : s->zNeg) * l.z;
-    float c = (l.y > 0.0f ? s->yPos : s->yNeg) * l.y;
-    float sq = c * c + a * a + b * b;
-    len = (float)sqrt((double)sq);
-  }
-  Mat43 m;
-  m.r0 = Vec3(g_one, g_zero, g_zero);
-  m.r1 = Vec3(g_zero, g_one, g_zero);
-  m.r2 = Vec3(g_zero, g_zero, g_one);
-  m.t = Vec3(g_zero, g_zero, g_zero);
-  m.BuildFrame(&flat, 2, 1, 0);
-  Vec3 pos = *dir * len + (s->offset + base);
-  m.t = pos;
-  Marker* mk = marker.Get();
-  if (mk) {
-    mk->flag = 1;
-    mk->stamp[0] = g_stamp[0];
-    mk->stamp[1] = g_stamp[1];
-  }
-  int res = 0;
-  bool hit = false;
-  for (int i = 0; i < s->nPts; i++) {
-    Vec3 lp(s->pts[i].x * s->scale.x, s->pts[i].y * s->scale.y, s->pts[i].z * s->scale.z);
-    Vec3 w = m * lp;
-    if (!hit) SetOut(out, w);
-    if (QueryPoint(en, &w, &res, stop == 0)) {
-      if (!stop && !hit && !FindNearest(id, dir, &base, out)) return false;
-      hit = true;
-      if (stop) return true;
-    }
-  }
-  if (hit) return true;
+__forceinline Obj* Lookup(const unsigned& h) { return Resolve(&g_HandleTable[h & 0xffff], h); }
+__forceinline void Tracer::Miss(Vec3* out, const Vec3& base, Entry* en) {
   SetOut(out, base);
   Msg16 msg;
   Struct_CopyWithZeroTail(&msg, &base);
@@ -190,8 +217,61 @@ bool Tracer::Sweep(int id, const Vec3* dir, Vec3* volatile out, char allowZero, 
     Lock lock;
     en->handler->Apply(&msg);
   }
-  Obj* o = Resolve(&g_HandleTable[g_Game->handle & 0xffff], g_Game->handle);
+  Obj* o = Lookup(g_Game->handle);
   o->Notify(this);
   SetOut(out, base);
+}
+// FUNCTION: 007d75c0
+bool Tracer::Sweep(int id, const Vec3* dir, Vec3* volatile out, char allowZero, float dist, char stop) {
+  if (IsBelowThreshold(id)) return false;
+  if (IsInactive() && ClosestContact(id, dir, out, stop)) return true;
+  Xform* xf = xform.Get();
+  Vec3 base; base = xf->pos;
+  Entry* en = entry.Get();
+  *out = base;
+  if (*dir == ZeroVec()) return allowZero == 0;
+  Vec3 flat(dir->x, 0.0f, dir->z);
+  Shape* s = GetShape(1);
+  float len;
+  if (dist == 0.0f) {
+    Vec3 l; 
+    l.x = xf->r0.x * dir->x + xf->r0.y * dir->y + xf->r0.z * dir->z;
+    l.y = xf->r1.x * dir->x + xf->r1.y * dir->y + xf->r1.z * dir->z;
+    l.z = xf->r2.x * dir->x + xf->r2.y * dir->y + xf->r2.z * dir->z;
+    l.x *= s->xScale;
+    if (l.z > 0.0f) l.z *= s->zPos; else l.z *= s->zNeg;
+    if (l.y > 0.0f) l.y *= s->yPos; else l.y *= s->yNeg;
+    len = (float)sqrt(l.x * l.x + l.y * l.y + l.z * l.z);
+  } else len = dist;
+  Mat43 m;
+  m.r0 = Vec3(g_one, g_zero, g_zero);
+  m.r1 = Vec3(g_zero, g_one, g_zero);
+  m.r2 = Vec3(g_zero, g_zero, g_one);
+  m.t = Vec3(g_zero, g_zero, g_zero);
+  m.BuildFrame(flat, 2, 1, 0);
+  Vec3 pos = s->offset + base;
+  pos.x = dir->x * len + pos.x;
+  pos.y = dir->y * len + pos.y;
+  pos.z = dir->z * len + pos.z;
+  m.t = pos;
+  Marker* mk = marker.Get();
+  if (mk) {
+    mk->flag = 1;
+    mk->stamp = g_stamp;
+  }
+  int res = 0;
+  bool hit = false;
+  for (int i = 0; i < s->nPts; i++) {
+    const Vec3& p = s->pts[i]; const Vec3& lp = Vec3(p.x * s->scale.x, p.y * s->scale.y, p.z * s->scale.z);
+    Vec3 w = m * lp;
+    if (!hit) SetOut(out, w);
+    if (QueryPoint(en, &w, &res, stop == 0)) {
+      if (stop) return true;
+      if (!hit && !FindNearest(id, dir, &base, out)) return false;
+      hit = true;
+    }
+  }
+  if (hit) return true;
+  Miss(out, base, en);
   return false;
 }

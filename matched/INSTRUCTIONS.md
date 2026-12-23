@@ -3548,3 +3548,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `total += tmp` swapped only in `.x` -> change the `.x` accessor in the last earlier write, one call site at a time (00bed6f0).
 - x87 length loads in the wrong order (x, y, z expected) -> verbatim `hkFpuVector4.inl` from ref/havok-5.1 first, with `hkSimdReal` as a struct passed by value; a typedef or `const&` scored worse (00b2ca40).
 - OPEN, matched/scratch/hard_near6/notes.md: 00bed6f0 three slots rotated (count the missing uses as in PRs 2442 and 2452); 00ab5250 `mov ecx,[ebp+c]; mov ecx,[ecx]` for the second getter argument; 00b2ca40 (RTM) esi and edi swapped in the first 260 instructions.
+
+## LESSONS: SPINNING OBJECT, SHAPE SWEEP AND THREAT CHECK (Dec 23; 0054bab0 17.2 -> 96.1%, 007d75c0 29.5 -> 79.2%, 005cf3a0 3.7 -> 37.5%)
+- Zero vector fetched after the rotation rows are stored -> `rot.SetQuat(q)` first, the translation assigned in a separate statement (0054bab0, 358 -> 21 wrong rows). `cvtss2sd` load order wrong in a cross product or normalize -> change how the EARLIER matrix product stores its result (`Row(i).y` instead of `m[i][1]`).
+- Loop with `cvtps2pd phase; cvtss2sd period` in swapped registers -> `float p = phase; p += period; phase = p;`. Orthonormalize after an inlined product -> body of the matched 00547b10.
+- 4-byte hole before an 8-byte handle copy, in a frame with `and esp,-16` -> `__declspec(align(8))` on the volatile copy (007d75c0); not in a frame without `and esp`, it adds an ebp frame (005cf3a0).
+- `mov eax,[g]; lea ecx,[eax+N]` in a guard destructor -> volatile reload of the global into a local. `movss [slot]` twice for a value set in an if -> assign it in both arms.
+- All fields off by 4 in a class with a vptr and a double -> virtuals in a base class. `movss` copies of a Vec3 where ours uses `movq` + `mov` -> user-written copy constructor and `operator=` per float (005cf3a0).
+- Double copied onto itself in one slot before a call (`fld qword [s]; fstp qword [s]`) -> read the member again through its accessor in the second compare.
+- OPEN, matched/scratch/hard_game5/notes.md: 0054bab0 10 of 429 instructions (operand order in four spots); 007d75c0 16 of 474 (one more use of `dir`, x product of the extent dot, x row of the point transform); 005cf3a0 115 (source object should be in edi: about 10 uses more, or 10 fewer of the owner).
