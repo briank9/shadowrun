@@ -1,0 +1,3 @@
+00431410	100.0	300	6	default	improved from 55.3%: r=0 at top, f74 and f18 arms fall to the shared tail "if (*h==0) r=base(); return r", with r=0 written again in the f18 arm
+00448d10	95.3	758	19	default	improved from 57.9%: length exact; IsValid reads hh last and e.obj non-volatile so 2nd Get reuses it; left: handle load scheduled after e.tag store/reload; about 11800 sink variants (order, restrict, non-volatile e, struct copy, dead joins) did not move it
+00993a10	100.0	900	19	1310 /O2 /Gy	improved from 89.2%: separate float r (unset for an empty table) shares the dead x slot; r = Eval(r); break; in each case; m_keys[i].interp instead of the volatile cast

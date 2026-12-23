@@ -1,0 +1,3 @@
+007cd9f0	100.0	330	9	default	improved from 97.1%: MATCH; this edi->ebp fixed by reading the flag into a local tested in both arms: if (flag && a) b=false; else if (flag && b2) b=false;
+009e4f30	100.0	530	7	1310 /O2 /Gy /arch:SSE	improved from 8.0%: MATCH; plain loops (cl unrolls), fit branch sets uDone = in_uFrames and falls into the shared while loop
+00a6cbe0	100.0	300	5	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy	improved from 11.6%: MATCH; stock Havok body ported from sister 00bdb5c0, single if (shape) with one return

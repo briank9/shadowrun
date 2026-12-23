@@ -1,4 +1,4 @@
-// STATUS: 89.2% switch tail jmp reload differs (279B vs 295B)
+// STATUS: MATCH (result is a plain local that stays unset for an empty table: it shares the dead x slot, which gives the load+store before each tail call)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -26,13 +26,14 @@ struct Curve {
 
 // FUNCTION: 00993a10
 float Curve::Curve_EvaluateKeyedFloat(float x) {
+    float r;
     if (m_keys != 0 && m_count != 0) {
         if (m_count == 1) {
-            x = m_keys[0].y;
+            r = m_keys[0].y;
         } else {
             for (unsigned int i = 0; i < m_count; ++i) {
                 if (x <= m_keys[i].x) {
-                    x = m_keys[i].y;
+                    r = m_keys[i].y;
                     break;
                 }
                 if (i < m_count - 1 && x < m_keys[i + 1].x) {
@@ -40,25 +41,24 @@ float Curve::Curve_EvaluateKeyedFloat(float x) {
                     if (k->interp == 4) {
                         float y0 = k->y;
                         float x0 = k->x;
-                        x = ((x - x0) / (k[1].x - x0)) * (k[1].y - y0) + y0;
+                        r = ((x - x0) / (k[1].x - x0)) * (k[1].y - y0) + y0;
                     } else if (k->interp == 9) {
-                        x = k->y;
+                        r = k->y;
                     } else {
-                        x = g_math.EvalEasing((x - k->x) / (k[1].x - k->x), k->y, k[1].y, *(volatile int*)&k->interp);
+                        r = g_math.EvalEasing((x - k->x) / (k[1].x - k->x), k->y, k[1].y, m_keys[i].interp);
                     }
                     break;
                 }
                 if (i == m_count - 1) {
-                    x = m_keys[i].y;
+                    r = m_keys[i].y;
                     break;
                 }
             }
         }
     }
     switch (m_scaleMode) {
-    case 1: return g_math.EvalInterp1(x);
-    case 2: return g_math.EvalInterp2(x);
-    case 0:
-    default: return x;
+    case 1: r = g_math.EvalInterp1(r); break;
+    case 2: r = g_math.EvalInterp2(r); break;
     }
+    return r;
 }

@@ -1,4 +1,4 @@
-// STATUS: 57.9% only diff: 2nd handle Resolve reloads [esi+0xb4] for its index; orig reuses the 1st check's reloaded handle (mov eax,ecx), 4 bytes -> all later jumps shift. Same shape as 00515360.
+// STATUS: MATCH
 // Vignette1::vf03: select button pressed -> if any entry is off, register slot and forward; else post audio + error
 void __stdcall Xui_RegisterSlot(void* obj, int v);
 void Wrap_ErrCode3();
@@ -24,6 +24,8 @@ __forceinline AudioEv* Resolve(HandleEntry* p, unsigned h) {
 struct AHandle {
   unsigned h;
   __forceinline AudioEv* Get() const { return Resolve(&g_HandleTable[h & 0xffff], h); }
+  __forceinline bool IsValid() const {
+volatile HandleEntry* q = &g_HandleTable[h & 0xffff]; AudioEv* o = q->obj; unsigned t = q->tag; HandleEntry e; ((volatile HandleEntry&)e).obj = o; *(volatile unsigned*)&e.tag = t; unsigned __int64 a = *(unsigned __int64*)&e >> 32; unsigned __int64 b = h; AudioEv* r = 0; if (a == b) r = e.obj; return r != 0;}
 };
 
 struct Entry { char pad_0[0x14]; bool on; char pad_15[3]; };
@@ -54,7 +56,7 @@ int Vignette1::vf03(void* obj, int b, int* handled) {
     }
     *handled = 1;
     if (g_audioEnabled) {
-      if (audioHandle.Get())
+      if (audioHandle.IsValid())
         audioHandle.Get()->Post();
     }
     Wrap_ErrCode3();

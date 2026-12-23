@@ -1,4 +1,4 @@
-// STATUS: 55.3% only diff: original zeroes esi at entry (push esi in prologue) and returns 0 via mov eax,esi on the f74 path; ours shrink-wraps esi into the fc block (likely LTCG reg alloc)
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -41,7 +41,7 @@ struct CPrivateMatch_Setup_Advanced : Base { int f0, f4, f8, fc, f10, f14, f18; 
     int vf03(int id, int a, int* h); };
 // FUNCTION: 00431410
 int CPrivateMatch_Setup_Advanced::vf03(int id, int a, int* h) {
-    int ret = 0;
+    int r = 0;
     if (id == fc) {
         f4277f0();
         unsigned n = g_cfg->f20;
@@ -59,12 +59,12 @@ int CPrivateMatch_Setup_Advanced::vf03(int id, int a, int* h) {
         f4277d0();
         Shell_X(f2c, f30, true);
         *h = 1;
-        return ret;
     } else if (id == f18) {
         f7d = 1;
         *h = 1;
-        return 0;
+        r = 0;
     }
-    if (*h) return 0;
-    return f4285b0(id, a, h);
+    if (*h == 0) r = f4285b0(id, a, h);
+    
+    return r;
 }
