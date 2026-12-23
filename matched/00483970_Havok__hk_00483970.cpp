@@ -1,33 +1,25 @@
-// FUNCTION: 0x00483970
-// FLAGS: /O2 /Gy /EHsc /GS /MT
-// STATUS: PARTIAL
+// STATUS: 68.4% 5 rows left: the item count is spilled from eax and compared in memory in the original, ours keeps it in ecx
+// FLAGS: /O2 /Gy /EHsc /GS /MD
+// FUNCTION: 00483970
 
 #include <string.h>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap)throw();
 extern void* g_heap_11e86d8;
 
 struct Str {
     char* m_s;
+    long* Rc() const { return (long*)(m_s - 4); }
     Str() : m_s(0) {}
     void Helper_469300();
-    __forceinline void Release() {
-        if (m_s) {
-            if (InterlockedDecrement((long*)(m_s - 4)) == 0) {
-                Mem_FreeOrRelease(m_s - 4, g_heap_11e86d8);
-            }
-        }
-    }
-    ~Str() { Release(); }
+    __forceinline void Release() { if (m_s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(Rc(), g_heap_11e86d8); }
+    ~Str()  { Release(); }
     Str& operator=(const Str& o) {
         Release();
         m_s = o.m_s;
-        if (m_s) {
-            InterlockedIncrement((long*)(m_s - 4));
-        }
-        Helper_469300();
+        if (m_s) InterlockedIncrement(Rc());
         return *this;
     }
 };
@@ -41,26 +33,28 @@ struct Owner {
     char pad0[0x28];
     int m_count;
     int pad2c;
-    Item** m_items;
+    Item** m_items; int Count() const { return m_count; } Item*& At(int i) { return m_items[i]; }
 
     Item* FindByName(const char* const* pName);
 };
 
+__forceinline bool operator!=(const Str& l, const char* b) {
+    const char* a = l.m_s;
+    if (!a) return b != 0;
+    if (!b) return true;
+    return strcmp(a, b) != 0;
+}
+extern const int g_unusedInt;
 Item* Owner::FindByName(const char* const* pName) {
-    Str cur;
-    for (int i = 0; i < m_count; ++i) {
-        if (m_items[i]) {
-            cur = m_items[i]->m_name;
-            const char* a = cur.m_s;
-            const char* b = *pName;
-            bool eq;
-            if (!a) eq = (b == 0);
-            else if (!b) eq = false;
-            else eq = (strcmp(a, b) == 0);
-            if (eq) {
-                return m_items[i];
-            }
+
+
+    int n = m_count; Str cur; int i = 0;
+    if (n > 0) do {
+if (m_items[i]) {
+            const Str& r = m_items[i]->m_name; cur = r;
+            cur.Helper_469300();
+            if (!(cur != *pName)) return m_items[i];
         }
-    }
+    ++i; } while (i < n);
     return 0;
 }

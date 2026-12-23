@@ -1,4 +1,4 @@
-// STATUS: 56.0% x87 GJK step; only the sqrt operand differs: ours CSEs x*x from the |p|^2<=eps test, original recomputes |p|^2 (no CSE); float*/copy/dot3 forms tried
+// STATUS: 66.5% only the instruction order of the three squares in the length differs (original squares y first and z through a copy)
 // FLAGS: /O2 /Gy
 #include <math.h>
 
@@ -8,7 +8,9 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
   __forceinline void set(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
   float lengthSquared3() const { return x * x + y * y + z * z; }
-  float length3() const { return hkSqrt(x * x + y * y + z * z); }
+  float length3() const { return hkSqrt(lengthSquared3()); }
+  __forceinline const float& operator()(int i) const { return (&x)[i]; }
+  __forceinline float dotp(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
   __forceinline float dot3(const hkVector4& v) const { const float* a = &v.x; return a[0] * a[0] + a[1] * a[1] + a[2] * a[2]; }
 };
 extern hkVector4 g_defaultDir;
@@ -41,9 +43,8 @@ hkBool Shape::getClosest(Result& out)
   Vertex v;
   getSupport(dir, v);
   addVertex(v);
-  const hkVector4* p = m_p;
-  if (small(*p)) {
-    out.dist = p->length3();
+  if (small(*m_p)) {
+    out.dist = m_p->length3();
     out.dir.set(dir);
     out.a.set(v.a);
     return true;

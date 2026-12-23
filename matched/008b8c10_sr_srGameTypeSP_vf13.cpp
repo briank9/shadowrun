@@ -1,5 +1,5 @@
-// STATUS: 33.9% - unneeded volatile removed
-// FLAGS: /O1 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {
@@ -12,7 +12,8 @@ struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
-    HandleEntry* q = p;
+    // NOTE: volatile here is a no-code knob for the order of the two table loads.
+    volatile HandleEntry* q = p;
     Obj* o = q->obj; unsigned t = q->tag;
     volatile HandleEntry e;
     e.obj = o;
@@ -84,7 +85,7 @@ struct srGameTypeSP : srGameType {
 void srGameTypeSP::vf13() {
     NetLock lock;
     srGameType::vf13();
-    __declspec(align(8)) CacheIter it(&g_world->cache);
+    CacheIter it(&g_world->cache);
     it.Reset();
     for (Item* e = it.Next(); e != 0; e = it.Next()) {
         it.Release();

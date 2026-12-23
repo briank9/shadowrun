@@ -1,4 +1,4 @@
-// STATUS: 33.0% (from twin 00512c30)
+// STATUS: MATCH
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 
 struct AllocDesc { int x; };
@@ -8,14 +8,6 @@ void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
-struct Obj { int f0; unsigned h; int f8; long rc; };
-struct Ref {
-  unsigned h;
-  Ref();
-  ~Ref();
-  void Handle_AssignNodeRefChecked(const Ref* p);
-  Ref& operator=(const Ref& o) { Handle_AssignNodeRefChecked(&o); return *this; }
-};
 
 template<class T> struct Array {
   T* data;
@@ -45,7 +37,7 @@ template<class T> struct Array {
 struct Vec4 {
   int count;
   int reserved;
-  Array<Ref> refs;
+  Array<int> refs;
   Array<int> ids;
   __forceinline void Reserve(int n) {
     if (n > reserved) reserved = n;

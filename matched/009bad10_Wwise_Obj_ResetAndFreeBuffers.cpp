@@ -1,4 +1,4 @@
-// STATUS: 88.6% m_arr30 loop test 0xfffffff0/jle vs sar 4/jbe (342/342B exact size)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -51,6 +51,13 @@ struct AkArray {
     T* m_end;           // +0x08
 
     inline unsigned int Length() const { return (unsigned int)(m_end - m_begin); }
+    T& operator[](unsigned int i) const { return m_begin[i]; }
+    struct It { T* p; T& operator*() const { return *p; } };
+    It Begin() const { It i; i.p = m_begin; return i; }
+    inline bool IsEmpty() const { return Length() == 0; }
+    inline unsigned int Len2() const { int n = m_end - m_begin; return n; }
+    inline unsigned int Len3() const { unsigned int n = m_end - m_begin; return n; }
+    inline unsigned int Len4() const { return ((int)m_end - (int)m_begin) / (int)sizeof(T); }
     inline void Term() {
         if (m_begin != 0) {
             m_end = m_begin;
@@ -133,8 +140,8 @@ Derived::~Derived() {
         m_44->m_sub4.Delete(1);
         AK_Free(g_pool, m_44);
     }
-    while ((int)m_arr30.Length() > 0) {
-        ((Vtbl58*)this)->ReleaseById(m_arr30.m_begin->id);
+    while (m_arr30.Length() > 0) {
+        ((Vtbl58*)this)->ReleaseById((*m_arr30.Begin()).id);
     }
     m_arr30.Term();
     if (m_20 != 0) {

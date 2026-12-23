@@ -1,8 +1,10 @@
-// STATUS: 85.2%
+// STATUS: MATCH
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                 // 0x011e86d8
 
+// NOTE: Tn (x ? x : x) is a no-code knob for the scratch register of the first load.
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct WS {
   char* s;
   long* Rc() const { return (long*)(s - 4); }
@@ -17,6 +19,7 @@ struct LogObj {
   bool fb;
   char pad_c[0x60];
   int f6c;
+  int Min() const { return f6c; }
 };
 
 struct Stream;
@@ -28,11 +31,20 @@ struct LogSlot {
   LogSlot(int level, const char* name);
   bool Enabled() const {
     LogObj* o = obj;
-    return (o->f9 != 0 || o->fa != 0 || o->fb != 0) && o->f6c <= level;
+    return (o->f9 || o->fa || o->fb) && level >= o->Min();
   }
   Stream* Begin(unsigned id);                   // 0x472250
   void WriteStr(Stream* s, WS* ps);             // 0x472220
   void End(Stream* s);                          // 0x4721c0
+  __forceinline void PutR(WS& msg) {
+    Stream* st = 0;
+    if (Enabled()) {
+      st = Begin(0x6b);
+      if (st)
+        WriteStr(st, &msg);
+    }
+    End(st);
+  }
   __forceinline void Put(WS msg) {
     Stream* st = 0;
     if (Enabled()) {
@@ -78,7 +90,7 @@ struct Loader {
 // FUNCTION: 00485450
 void Loader::Load(Arg* a)
 {
-  Ctx* c = a->in->ctx;
+  Ctx* c = Tn(a->in)->ctx;
   Res* r = c->res;
   if (g_resLog == 0) {
     CritSect_EnterAddRef();
@@ -88,14 +100,7 @@ void Loader::Load(Arg* a)
   }
   if (g_resLog->Enabled()) {
     WS s(r->name);
-    Stream* st = 0;
-    LogSlot* q = g_resLog;
-    if (q->Enabled()) {
-      st = q->Begin(0x6b);
-      if (st)
-        q->WriteStr(st, &s);
-    }
-    q->End(st);
+    g_resLog->PutR(s);
   }
   c->c = r->v;
   c->d = r->v;

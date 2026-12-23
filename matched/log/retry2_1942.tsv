@@ -1,0 +1,3 @@
+006143b0	100.0	-	1	default	improved from 33.0%: MATCH; both arrays hold plain 4-byte values (no reference class as in the twin 00512c30)
+00aaede0	100.0	-	1	/O2 /Gy	improved from no score (46.7% as found): MATCH; the byte flags are a one-byte hkBool class with an assignment operator
+008a96c0	100.0	0	0	-	unchanged: already MATCH

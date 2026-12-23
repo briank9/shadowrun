@@ -1,8 +1,8 @@
-// FUNCTION: 0x00612250
-// FLAGS: /O2 /Gy /EHsc /GS /MT
-// STATUS: PARTIAL
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /GS /MD
+// NOTE: __assume(m != 0) in the lock guard and the volatile handle copy are no-code knobs.
 
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap_11e86d8;
 
 struct HandleTarget {
@@ -30,20 +30,18 @@ struct Mgr {
 
 extern Mgr* g_mgr;
 
-struct Sub8C {
-    char pad0[0x80];
-    void* m_80;
-    int pad84;
-    void* m_88;
-};
-
-struct Sub90 {
-    char pad0[0x90];
-    void* m_90;
-    int pad94;
-    void* m_98;
-};
-
+__forceinline Lock* GetWorldLock(Mgr* m) { return &m->m_lock; }
+struct ScopedLock { ScopedLock() { g_mgr->m_lock.Acquire(); } ~ScopedLock() { Mgr* m = g_mgr; __assume(m != 0); GetWorldLock(m)->Release(); } };
+struct Buf { void* p; int n; ~Buf() { if (p) Mem_FreeOrRelease(p, g_heap_11e86d8); } };
+struct Heaped { void operator delete(void* p) { Mem_FreeOrRelease(p, g_heap_11e86d8); } };
+struct Sub8C : Heaped { char pad0[0x80]; Buf m_80, m_88; };
+struct Sub90 : Heaped { char pad0[0x90]; Buf m_90, m_98; };
+__forceinline HandleTarget* Resolve(const unsigned& h0) {
+    volatile HandleSlot* q = &g_slots[h0 & 0xffff];
+    HandleTarget* o = q->m_ptr; unsigned t = q->m_gen; volatile HandleSlot e; e.m_ptr = o; unsigned h = h0; e.m_gen = t;
+    unsigned __int64 a = e.m_gen; unsigned __int64 b = h; if (a == b) return e.m_ptr;
+    return 0;
+}
 struct Base {
     virtual ~Base();
 };
@@ -58,23 +56,14 @@ struct Collidable : public Base {
     virtual ~Collidable();
 };
 
+// FUNCTION: 00612250
 Collidable::~Collidable() {
-    unsigned int h = m_a0;
-    HandleSlot slot = g_slots[h & 0xffff];
-    if (slot.m_gen == h && slot.m_ptr != 0) {
-        g_mgr->m_lock.Acquire();
-        slot.m_ptr->vf1c();
+    HandleTarget* t = Resolve(m_a0);
+    if (t) {
+        ScopedLock lock;
+        t->vf1c();
         m_a0 = 0;
-        g_mgr->m_lock.Release();
     }
-    if (m_8c) {
-        if (m_8c->m_88) Mem_FreeOrRelease(m_8c->m_88, g_heap_11e86d8);
-        if (m_8c->m_80) Mem_FreeOrRelease(m_8c->m_80, g_heap_11e86d8);
-        Mem_FreeOrRelease(m_8c, g_heap_11e86d8);
-    }
-    if (m_90) {
-        if (m_90->m_98) Mem_FreeOrRelease(m_90->m_98, g_heap_11e86d8);
-        if (m_90->m_90) Mem_FreeOrRelease(m_90->m_90, g_heap_11e86d8);
-        Mem_FreeOrRelease(m_90, g_heap_11e86d8);
-    }
+    delete m_8c;
+    delete m_90;
 }

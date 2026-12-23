@@ -1,64 +1,21 @@
-// STATUS: PARTIAL (17.0%)
+// STATUS: 23.9% all but two instructions equal: the original keeps a second x87 copy of scale for the unrolled loop (fld st(0) / fstp st(0))
+// FLAGS: /O2 /Gy /GS- /EHs-c-
 // FUNCTION: 00b19700
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-// SIZE: 343
-
 #include <math.h>
-#pragma intrinsic(fabs)
-
-struct hkShapeB {
-    char pad0[0x1c];
-    signed char m_type; // 0x1c
-};
-
-struct hkEntryB {
-    hkShapeB* m_shape; // 0x00
-    int pad4;
-    float m_scale;     // 0x08
-};
-
-struct hkTableB {
-    float* m_data;
-};
-
-int __cdecl Havok_hk_00b19700(float scale, hkEntryB* entry, const float* vals, int count, hkTableB* tbl) {
-    float best = tbl->m_data[(entry->m_shape->m_type + 0x74) * 15] * entry->m_scale;
-    int bestIdx = -1;
-    int i = 0;
-
-    if (count > 3) {
-        const float* p = vals + 2;
-        do {
-            float v0 = (float)fabs((double)p[-2]) * scale;
-            if (v0 > best) {
-                best = v0;
-                bestIdx = i;
-            }
-            float v1 = (float)fabs((double)p[-1]) * scale;
-            if (v1 > best) {
-                best = v1;
-                bestIdx = i + 1;
-            }
-            float v2 = (float)fabs((double)p[0]) * scale;
-            if (v2 > best) {
-                best = v2;
-                bestIdx = i + 2;
-            }
-            float v3 = (float)fabs((double)p[1]) * scale;
-            if (v3 > best) {
-                best = v3;
-                bestIdx = i + 3;
-            }
-            i += 4;
-            p += 4;
-        } while (i < count - 3);
-    }
-    for (; i < count; i++) {
-        float v = (float)fabs((double)vals[i]) * scale;
-        if (v > best) {
-            best = v;
-            bestIdx = i;
-        }
-    }
-    return bestIdx;
+typedef float hkReal;
+namespace hkMath { __forceinline hkReal fabs(hkReal r) { return hkReal(::fabs(r)); } }
+struct hkShapeB { char pad0[0x1c]; signed char m_type; };
+struct hkEntryB { hkShapeB* m_shape; int pad4; hkReal m_scale; };
+struct Row { hkReal v[15]; };
+struct hkTableB { Row* m_rows; };
+int findLargest(hkReal scale, const hkEntryB& e, const hkReal* vals, int count, const hkTableB& tbl)
+{
+    int best = -1;
+  hkReal bestVal = tbl.m_rows[e.m_shape->m_type + 0x74].v[0] * e.m_scale;
+  for (int i = 0; i < count; i++)
+  {
+    const hkReal sc = scale; hkReal v = hkMath::fabs(vals[i]) * sc;
+    if (v > bestVal) { bestVal = v; best = i; }
+  }
+  return best;
 }
