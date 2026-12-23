@@ -1,0 +1,1 @@
+00ac9240	100.0	697	16	/O2 /Gy	improved from 23.0%: MATCH, constcheck and refcheck OK, jump table order checked; hkpWorldOperationQueue::executeAllPending; stock Havok shape (swap, removeReferences, deallocateChunk helpers) + dllimport TlsGetValue; compiles = batch runs (about 60 variants); no no-code knobs

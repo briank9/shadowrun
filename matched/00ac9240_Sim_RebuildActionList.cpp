@@ -1,8 +1,10 @@
-// STATUS: 23.0% full 34-case switch with /O2 /Gy (no /arch:SSE2, no /EHsc); 2412 vs 2480 B; frame 0x64 vs 0x74 (stack offsets shifted -0x0c/-0x10)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-// FUNCTION: 00ac9240
+// NAME: hkpWorldOperationQueue::executeAllPending
+// DOES: [Physics] Runs all physics world changes that were queued while the world was locked, such as adding or removing bodies.
+// Writer side: 00ac8ce0 (queueOperation).
 
-extern "C" void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_tlsSlot;
 
 struct hkMemory {
@@ -15,8 +17,12 @@ struct hkMemory {
   void deallocateChunk(void* p, int nbytes, int memClass);
 };
 
-inline hkMemory* hkGetMemory() {
-  return (hkMemory*)TlsGetValue(g_tlsSlot);
+inline hkMemory& hkGetMemory() {
+  return *(hkMemory*)TlsGetValue(g_tlsSlot);
+}
+template <class T> __forceinline void hkDeallocateChunk(T* p, int n, int memClass) {
+  hkMemory& m = hkGetMemory();
+  m.deallocateChunk(p, n * sizeof(T), memClass);
 }
 
 struct __declspec(align(16)) hkVector4 {
@@ -32,13 +38,20 @@ struct hkArray {
 
   hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
   ~hkArray() {
-    if (m_capacityAndFlags >= 0) {
+    if ((m_capacityAndFlags & 0x80000000) == 0) {
       int cap = m_capacityAndFlags & 0x3fffffff;
-      hkGetMemory()->deallocateChunk(m_data, cap * sizeof(T), 0x15);
+      hkMemory& m = hkGetMemory();
+      m.deallocateChunk(m_data, cap * sizeof(T), 0x15);
     }
   }
   int getSize() const { return m_size; }
   T& operator[](int i) { return m_data[i]; }
+  __forceinline void swap(hkArray& a) {
+    T* d = m_data; m_data = a.m_data; a.m_data = d;
+    int s = m_size; m_size = a.m_size; a.m_size = s;
+    int c = m_capacityAndFlags; m_capacityAndFlags = a.m_capacityAndFlags; a.m_capacityAndFlags = c;
+  }
+  void clear() { m_size = 0; }
   void insertAt(int idx, const T* elems, int n);
 };
 
@@ -58,11 +71,11 @@ struct Motion {
   virtual void vf12();
   virtual void vf13();
   virtual void vf14();
-  virtual void vf15(hkVector4* v); // 0x3c
-  virtual void vf16(hkVector4* v); // 0x40
-  virtual void vf17(hkVector4* v); // 0x44
-  virtual void vf18(void* q, void* p); // 0x48
-  virtual void vf19(hkVector4* v); // 0x4c
+  virtual void setLinearVelocity(const hkVector4& v); // 0x3c
+  virtual void setAngularVelocity(const hkVector4& v); // 0x40
+  virtual void applyLinearImpulse(const hkVector4& v); // 0x44
+  virtual void applyPointImpulse(const hkVector4& imp, const hkVector4& p); // 0x48
+  virtual void applyAngularImpulse(const hkVector4& v); // 0x4c
   char pad_4[4];
 };
 
@@ -71,10 +84,10 @@ struct RefObj {
   virtual void vf1();
   virtual void vf2(void* arg);
   virtual void vf3(hkArray<RefObj*>* out);
-  unsigned short m_memSizeAndFlags;
-  unsigned short m_referenceCount;
+  short m_memSizeAndFlags;
+  short m_referenceCount;
   RefObj* m_world;
-  int m_fieldC;
+  int m_actionIsland;
   char pad_10[4];
   RefObj* m_entityA;
   RefObj* m_entityB;
@@ -84,20 +97,28 @@ struct RefObj {
   struct Motion m_motion;
   unsigned char m_type;
 
-  void removeReference_inline() {
+  __forceinline void removeReference() {
     if (m_memSizeAndFlags != 0) {
-      if (--m_referenceCount == 0) {
-        vf0(1);
-      }
+      --m_referenceCount;
+      if (m_referenceCount == 0) vf0(1);
     }
   }
-  void removeReference_ool();
-  void removeReference_ool2();
-  void registerIfIdle();
-  void resetLimits();
-  void activateOrUpdate(unsigned char a, unsigned char b, unsigned char c);
-  void netSend(void* p);
-  void thunk34(void* a, void* b);
+  static __forceinline void removeReferences(RefObj** objects, int n) {
+    RefObj** end = objects + n;
+    for (; objects < end; ++objects) (*objects)->removeReference();
+  }
+  __forceinline void setLinearVelocity(const hkVector4& v) { activate(); m_motion.setLinearVelocity(v); }
+  __forceinline void setAngularVelocity(const hkVector4& v) { activate(); m_motion.setAngularVelocity(v); }
+  __forceinline void applyLinearImpulse(const hkVector4& v) { activate(); m_motion.applyLinearImpulse(v); }
+  __forceinline void applyPointImpulse(const hkVector4& imp, const hkVector4& p) { activate(); m_motion.applyPointImpulse(imp, p); }
+  __forceinline void applyAngularImpulse(const hkVector4& v) { activate(); m_motion.applyAngularImpulse(v); }
+  void removeReferenceCall();
+  void removeReferenceEntity();
+  void activate();
+  void deactivate();
+  void setMotionType(unsigned char a, unsigned char b, unsigned char c);
+  void updateBroadPhase(void* p);
+  void setPositionAndRotation(void* a, void* b);
 };
 
 struct BroadPhase {
@@ -119,7 +140,7 @@ struct World {
   char pad_0[8];
   BroadPhase* m_broadPhase;
   char pad_c[0x84];
-  int m_criticalLockCount;
+  int m_criticalOperationsLockCount;
 
   void addEntity(RefObj* e, void* act);
   void removeEntity(unsigned char* res, RefObj* e);
@@ -133,10 +154,48 @@ struct World {
   void removePhantom(RefObj* p);
   void addPhantomBatch(RefObj** arr, int cnt);
   void removePhantomBatch(RefObj** arr, int cnt);
-  void updateFilterTree(unsigned char a, unsigned char b);
-  void copyOrQueue32(void* p);
-  void updateEntityFilter(RefObj* e, unsigned char a, unsigned char b);
-  void updatePhantomFilter(RefObj* p, unsigned char a);
+  void updateCollisionFilterOnWorld(unsigned char a, unsigned char b);
+  void activateRegion(void* p);
+  void updateCollisionFilterOnEntity(RefObj* e, unsigned char a, unsigned char b);
+  void updateCollisionFilterOnPhantom(RefObj* p, unsigned char a);
+};
+
+enum OperationType {
+  OPERATION_ID_INVALID,
+  ENTITY_ADD,
+  ENTITY_REMOVE,
+  ENTITY_UPDATE_BROAD_PHASE,
+  RIGIDBODY_SET_MOTION_TYPE,
+  WORLD_OBJECT_SET_SHAPE,
+  ENTITY_BATCH_ADD,
+  ENTITY_BATCH_REMOVE,
+  CONSTRAINT_ADD,
+  CONSTRAINT_REMOVE,
+  ACTION_ADD,
+  ACTION_REMOVE,
+  ISLAND_MERGE,
+  PHANTOM_ADD,
+  PHANTOM_REMOVE,
+  PHANTOM_BATCH_ADD,
+  PHANTOM_BATCH_REMOVE,
+  PHANTOM_UPDATE_BROAD_PHASE,
+  UPDATE_FILTER_ENTITY,
+  UPDATE_FILTER_PHANTOM,
+  UPDATE_FILTER_WORLD,
+  UPDATE_MOVED_BODY_INFO,
+  ENTITY_BATCH_REINTEGRATE_AND_RECOLLIDE,
+  RIGIDBODY_SET_POSITION_AND_ROTATION,
+  RIGIDBODY_SET_LINEAR_VELOCITY,
+  RIGIDBODY_SET_ANGULAR_VELOCITY,
+  RIGIDBODY_APPLY_LINEAR_IMPULSE,
+  RIGIDBODY_APPLY_POINT_IMPULSE,
+  RIGIDBODY_APPLY_ANGULAR_IMPULSE,
+  WORLD_OBJECT_ADD_REFERENCE,
+  WORLD_OBJECT_REMOVE_REFERENCE,
+  ACTIVATE_REGION,
+  ACTIVATE_ENTITY,
+  DEACTIVATE_ENTITY,
+  USER_CALLBACK
 };
 
 struct PendingOp {
@@ -161,276 +220,239 @@ struct PendingOp {
 };
 
 void Sort_QuickPartition(PendingOp* arr, int lo, int hi, int (*cmp)(const void*, const void*));
-int CmpOps(const void*, const void*);
+int compareIslandMerges(const void*, const void*);
 void __cdecl Phys_MergeNodesOrQueue(void* w, RefObj* a, RefObj* b);
 void __cdecl Physics_BuildContactsArena(World* w, RefObj* p);
 void __cdecl Sim_DispatchGuardedStep(RefObj* p);
 
-struct Queue {
+struct hkpWorldOperationQueue {
   hkArray<PendingOp> m_pending;
   World* m_world;
-  hkArray<PendingOp> m_newPending;
+  hkArray<PendingOp> m_islandMerges;
 
   void executeAllPending();
 };
 
-void Queue::executeAllPending() {
-  if (m_newPending.m_size != 0) {
-    if (m_newPending.m_size > 1) {
-      Sort_QuickPartition(m_newPending.m_data, 0, m_newPending.m_size - 1, CmpOps);
+// FUNCTION: 00ac9240
+void hkpWorldOperationQueue::executeAllPending() {
+  if (m_islandMerges.m_size != 0) {
+    if (m_islandMerges.m_size > 1) {
+      Sort_QuickPartition(m_islandMerges.m_data, 0, m_islandMerges.m_size - 1, compareIslandMerges);
     }
-    m_pending.insertAt(0, m_newPending.m_data, m_newPending.m_size);
-    m_newPending.m_size = 0;
+    m_pending.insertAt(0, m_islandMerges.m_data, m_islandMerges.m_size);
+    m_islandMerges.m_size = 0;
   }
 
-  hkArray<PendingOp> localOps;
-  localOps.m_data = m_pending.m_data;
-  localOps.m_capacityAndFlags = m_pending.m_capacityAndFlags;
-  localOps.m_size = m_pending.m_size;
-  m_pending.m_data = 0;
-  m_pending.m_size = 0;
-  m_pending.m_capacityAndFlags = 0x80000000;
+  hkArray<PendingOp> oldPending;
+  oldPending.swap(m_pending);
 
-  m_world->m_criticalLockCount++;
+  m_world->m_criticalOperationsLockCount++;
 
-  for (int i = 0; i < localOps.m_size; i++) {
-    PendingOp& op = localOps[i];
+  for (int i = 0; i < oldPending.m_size; i++) {
+    PendingOp& op = oldPending[i];
     switch (op.m_type) {
-      case 1:
+      case ENTITY_ADD:
         if (op.m_ptr4->m_world == 0) {
           m_world->addEntity(op.m_ptr4, op.m_ptr8);
         }
-        op.m_ptr4->removeReference_ool();
+        op.m_ptr4->removeReferenceCall();
         break;
-      case 2:
+      case ENTITY_REMOVE:
         if (op.m_ptr4->m_world == (RefObj*)m_world) {
           unsigned char res;
           m_world->removeEntity(&res, op.m_ptr4);
         }
-        op.m_ptr4->removeReference_ool();
+        op.m_ptr4->removeReferenceCall();
         break;
-      case 4:
-        op.m_ptr4->activateOrUpdate(op.m_bytes[0], op.m_bytes[1], op.m_bytes[2]);
-        op.m_ptr4->removeReference_ool();
+      case RIGIDBODY_SET_MOTION_TYPE:
+        op.m_ptr4->setMotionType(op.m_bytes[0], op.m_bytes[1], op.m_bytes[2]);
+        op.m_ptr4->removeReferenceCall();
         break;
-      case 5:
+      case WORLD_OBJECT_SET_SHAPE:
         op.m_ptr4->vf2(op.m_ptr8);
-        op.m_ptr4->removeReference_ool();
-        ((RefObj*)op.m_ptr8)->removeReference_inline();
+        op.m_ptr4->removeReferenceCall();
+        ((RefObj*)op.m_ptr8)->removeReference();
         break;
-      case 6: {
+      case ENTITY_BATCH_ADD: {
         m_world->addEntityBatch((RefObj**)op.m_ptr4, op.m_cnt8, op.m_bytes[2]);
-        RefObj** p = (RefObj**)op.m_ptr4;
-        RefObj** end = p + op.m_cnt8;
-        while (p < end) {
-          (*p)->removeReference_inline();
-          p++;
-        }
-        hkGetMemory()->deallocateChunk(op.m_ptr4, (unsigned int)op.m_cnt8 * 4, 4);
+        RefObj::removeReferences((RefObj**)op.m_ptr4, op.m_cnt8);
+        hkDeallocateChunk((RefObj**)op.m_ptr4, op.m_cnt8, 4);
         break;
       }
-      case 7: {
+      case ENTITY_BATCH_REMOVE: {
         m_world->removeEntityBatch((RefObj**)op.m_ptr4, op.m_cnt8);
-        RefObj** p = (RefObj**)op.m_ptr4;
-        RefObj** end = p + op.m_cnt8;
-        while (p < end) {
-          (*p)->removeReference_inline();
-          p++;
-        }
-        hkGetMemory()->deallocateChunk(op.m_ptr4, (unsigned int)op.m_cnt8 * 4, 4);
+        RefObj::removeReferences((RefObj**)op.m_ptr4, op.m_cnt8);
+        hkDeallocateChunk((RefObj**)op.m_ptr4, op.m_cnt8, 4);
         break;
       }
-      case 8: {
+      case CONSTRAINT_ADD: {
         RefObj* c = op.m_ptr4;
         if (c->m_world == 0 && c->m_entityA->m_world == (RefObj*)m_world && c->m_entityB->m_world == (RefObj*)m_world) {
           m_world->addConstraint(c);
         }
-        op.m_ptr4->removeReference_ool();
+        op.m_ptr4->removeReferenceCall();
         break;
       }
-      case 9:
+      case CONSTRAINT_REMOVE:
         if (op.m_ptr4->m_world != 0) {
           unsigned char res;
           m_world->removeConstraint(&res, op.m_ptr4);
         }
-        op.m_ptr4->removeReference_inline();
+        op.m_ptr4->removeReference();
         break;
-      case 10:
+      case ACTION_ADD:
         if (op.m_ptr4->m_world == 0) {
           hkArray<RefObj*> entities;
           op.m_ptr4->vf3(&entities);
           for (int j = 0; j < entities.getSize(); j++) {
             if (entities[j]->m_world != (RefObj*)m_world) {
-              goto case10_done;
+              goto entityNotInWorld;
             }
           }
           m_world->addAction(op.m_ptr4);
-        case10_done:
+        entityNotInWorld:
           ;
         }
-        op.m_ptr4->removeReference_inline();
+        op.m_ptr4->removeReference();
         break;
-      case 11:
-        if (op.m_ptr4->m_fieldC != 0) {
+      case ACTION_REMOVE:
+        if (op.m_ptr4->m_actionIsland != 0) {
           m_world->removeAction(op.m_ptr4);
         }
-        op.m_ptr4->removeReference_inline();
+        op.m_ptr4->removeReference();
         break;
-      case 12: {
+      case ISLAND_MERGE: {
         RefObj* a = op.m_ptr4;
-        RefObj* b = (RefObj*)op.m_ptr8;
-        if (a->m_world == (RefObj*)m_world && b->m_world == (RefObj*)m_world &&
-            a->m_type != 7 && b->m_type != 7 && a->m_island != b->m_island) {
-          Phys_MergeNodesOrQueue(a->m_world, a, b);
+        if (a->m_world == (RefObj*)m_world && ((RefObj*)op.m_ptr8)->m_world == (RefObj*)m_world &&
+            a->m_type != 7 && ((RefObj*)op.m_ptr8)->m_type != 7 && a->m_island != ((RefObj*)op.m_ptr8)->m_island) {
+          Phys_MergeNodesOrQueue(op.m_ptr4->m_world, a, (RefObj*)op.m_ptr8);
         }
-        op.m_ptr4->removeReference_ool();
-        ((RefObj*)op.m_ptr8)->removeReference_ool();
+        op.m_ptr4->removeReferenceCall();
+        ((RefObj*)op.m_ptr8)->removeReferenceCall();
         break;
       }
-      case 13:
+      case PHANTOM_ADD:
         if (op.m_ptr4->m_world == 0) {
           m_world->addPhantom(op.m_ptr4);
         }
-        op.m_ptr4->removeReference_ool();
+        op.m_ptr4->removeReferenceCall();
         break;
-      case 14:
+      case PHANTOM_REMOVE:
         if (op.m_ptr4->m_world == (RefObj*)m_world) {
           m_world->removePhantom(op.m_ptr4);
         }
-        op.m_ptr4->removeReference_ool();
+        op.m_ptr4->removeReferenceCall();
         break;
-      case 15: {
+      case PHANTOM_BATCH_ADD: {
         m_world->addPhantomBatch((RefObj**)op.m_ptr4, op.m_cnt8);
-        RefObj** p = (RefObj**)op.m_ptr4;
-        RefObj** end = p + op.m_cnt8;
-        while (p < end) {
-          (*p)->removeReference_inline();
-          p++;
-        }
-        hkGetMemory()->deallocateChunk(op.m_ptr4, (unsigned int)op.m_cnt8 * 4, 4);
+        RefObj::removeReferences((RefObj**)op.m_ptr4, op.m_cnt8);
+        hkDeallocateChunk((RefObj**)op.m_ptr4, op.m_cnt8, 4);
         break;
       }
-      case 16: {
+      case PHANTOM_BATCH_REMOVE: {
         m_world->removePhantomBatch((RefObj**)op.m_ptr4, op.m_cnt8);
-        RefObj** p = (RefObj**)op.m_ptr4;
-        RefObj** end = p + op.m_cnt8;
-        while (p < end) {
-          (*p)->removeReference_inline();
-          p++;
-        }
-        hkGetMemory()->deallocateChunk(op.m_ptr4, (unsigned int)op.m_cnt8 * 4, 4);
+        RefObj::removeReferences((RefObj**)op.m_ptr4, op.m_cnt8);
+        hkDeallocateChunk((RefObj**)op.m_ptr4, op.m_cnt8, 4);
         break;
       }
-      case 3:
+      case ENTITY_UPDATE_BROAD_PHASE:
         if (op.m_ptr4->m_world == (RefObj*)m_world) {
           Physics_BuildContactsArena(m_world, op.m_ptr4);
         }
-        op.m_ptr4->removeReference_ool2();
+        op.m_ptr4->removeReferenceEntity();
         break;
-      case 17: {
+      case PHANTOM_UPDATE_BROAD_PHASE: {
         if (op.m_ptr4->m_world == (RefObj*)m_world) {
-          op.m_ptr4->netSend(op.m_ptr8);
+          op.m_ptr4->updateBroadPhase(op.m_ptr8);
         }
-        op.m_ptr4->removeReference_ool();
+        op.m_ptr4->removeReferenceCall();
         void* blk = op.m_ptr8;
-        hkMemory* mem = hkGetMemory();
-        if (mem->m_freeCount >= mem->m_cap) {
-          mem->slowFree(3, 0);
+        hkMemory& mem = hkGetMemory();
+        if (mem.m_freeCount >= mem.m_cap) {
+          mem.slowFree(3, 0);
         }
-        mem->m_freeCount++;
-        *(void**)blk = mem->m_freeList;
-        mem->m_freeList = blk;
+        mem.m_freeCount++;
+        *(void**)blk = mem.m_freeList;
+        mem.m_freeList = blk;
         break;
       }
-      case 18:
+      case UPDATE_FILTER_ENTITY:
         if (op.m_ptr4->m_world == (RefObj*)m_world) {
-          m_world->updateEntityFilter(op.m_ptr4, op.m_bytes[0], op.m_bytes[1]);
+          m_world->updateCollisionFilterOnEntity(op.m_ptr4, op.m_bytes[0], op.m_bytes[1]);
         }
-        op.m_ptr4->removeReference_ool();
+        op.m_ptr4->removeReferenceCall();
         break;
-      case 19:
+      case UPDATE_FILTER_PHANTOM:
         if (op.m_ptr4->m_world == (RefObj*)m_world) {
-          m_world->updatePhantomFilter(op.m_ptr4, op.m_bytes[0]);
+          m_world->updateCollisionFilterOnPhantom(op.m_ptr4, op.m_bytes[0]);
         }
-        op.m_ptr4->removeReference_ool();
+        op.m_ptr4->removeReferenceCall();
         break;
-      case 20:
-        m_world->updateFilterTree(op.m_b1, op.m_b2);
+      case UPDATE_FILTER_WORLD:
+        m_world->updateCollisionFilterOnWorld(op.m_b1, op.m_b2);
         break;
-      case 21:
+      case UPDATE_MOVED_BODY_INFO:
         Sim_DispatchGuardedStep(op.m_ptr4);
-        op.m_ptr4->removeReference_ool();
+        op.m_ptr4->removeReferenceCall();
         break;
-      case 23:
-        op.m_ptr4->thunk34(op.m_ptr8, (char*)op.m_ptr8 + 0x10);
-        hkGetMemory()->deallocateChunk(op.m_ptr8, 0x20, 4);
-        op.m_ptr4->removeReference_ool();
+      case RIGIDBODY_SET_POSITION_AND_ROTATION:
+        op.m_ptr4->setPositionAndRotation(op.m_ptr8, (char*)op.m_ptr8 + 0x10);
+        hkDeallocateChunk((hkVector4*)op.m_ptr8, 2, 4);
+        op.m_ptr4->removeReferenceCall();
         break;
-      case 24: {
+      case RIGIDBODY_SET_LINEAR_VELOCITY: {
         hkVector4 v(op.m_x, op.m_y, op.m_z, 0.0f);
-        op.m_ptr4->registerIfIdle();
-        op.m_ptr4->m_motion.vf15(&v);
-        op.m_ptr4->removeReference_ool();
+        op.m_ptr4->setLinearVelocity(v);
+        op.m_ptr4->removeReferenceCall();
         break;
       }
-      case 25: {
+      case RIGIDBODY_SET_ANGULAR_VELOCITY: {
         hkVector4 v(op.m_x, op.m_y, op.m_z, 0.0f);
-        op.m_ptr4->registerIfIdle();
-        op.m_ptr4->m_motion.vf16(&v);
-        op.m_ptr4->removeReference_ool();
+        op.m_ptr4->setAngularVelocity(v);
+        op.m_ptr4->removeReferenceCall();
         break;
       }
-      case 26: {
+      case RIGIDBODY_APPLY_LINEAR_IMPULSE: {
         hkVector4 v(op.m_x, op.m_y, op.m_z, 0.0f);
-        op.m_ptr4->registerIfIdle();
-        op.m_ptr4->m_motion.vf17(&v);
-        op.m_ptr4->removeReference_ool();
+        op.m_ptr4->applyLinearImpulse(v);
+        op.m_ptr4->removeReferenceCall();
         break;
       }
-      case 27: {
-        void* p = op.m_ptr8;
-        void* q = (char*)p + 0x10;
-        op.m_ptr4->registerIfIdle();
-        op.m_ptr4->m_motion.vf18(q, p);
-        hkGetMemory()->deallocateChunk(op.m_ptr8, 0x20, 4);
-        op.m_ptr4->removeReference_ool();
+      case RIGIDBODY_APPLY_POINT_IMPULSE: {
+        op.m_ptr4->applyPointImpulse(((hkVector4*)op.m_ptr8)[1], ((hkVector4*)op.m_ptr8)[0]);
+        hkDeallocateChunk((hkVector4*)op.m_ptr8, 2, 4);
+        op.m_ptr4->removeReferenceCall();
         break;
       }
-      case 28: {
+      case RIGIDBODY_APPLY_ANGULAR_IMPULSE: {
         hkVector4 v(op.m_x, op.m_y, op.m_z, 0.0f);
-        op.m_ptr4->registerIfIdle();
-        op.m_ptr4->m_motion.vf19(&v);
-        op.m_ptr4->removeReference_ool();
+        op.m_ptr4->applyAngularImpulse(v);
+        op.m_ptr4->removeReferenceCall();
         break;
       }
-      case 31:
-        m_world->copyOrQueue32(op.m_ptr4);
-        hkGetMemory()->deallocateChunk(op.m_ptr4, 0x20, 4);
+      case ACTIVATE_REGION:
+        m_world->activateRegion(op.m_ptr4);
+        hkDeallocateChunk((hkVector4*)op.m_ptr4, 2, 4);
         break;
-      case 32:
-        op.m_ptr4->registerIfIdle();
-        op.m_ptr4->removeReference_ool();
+      case ACTIVATE_ENTITY:
+        op.m_ptr4->activate();
+        op.m_ptr4->removeReferenceCall();
         break;
-      case 33:
+      case DEACTIVATE_ENTITY:
         if (op.m_ptr4->m_world == (RefObj*)m_world) {
-          op.m_ptr4->resetLimits();
+          op.m_ptr4->deactivate();
         }
-        op.m_ptr4->removeReference_ool();
+        op.m_ptr4->removeReferenceCall();
         break;
-      case 22: {
+      case ENTITY_BATCH_REINTEGRATE_AND_RECOLLIDE: {
         m_world->m_broadPhase->vf11(op.m_ptr4, op.m_cnt8, m_world);
-        RefObj** p = (RefObj**)op.m_ptr4;
-        RefObj** end = p + op.m_cnt8;
-        while (p < end) {
-          (*p)->removeReference_inline();
-          p++;
-        }
-        hkGetMemory()->deallocateChunk(op.m_ptr4, (unsigned int)op.m_cnt8 * 4, 4);
+        RefObj::removeReferences((RefObj**)op.m_ptr4, op.m_cnt8);
+        hkDeallocateChunk((RefObj**)op.m_ptr4, op.m_cnt8, 4);
         break;
       }
-      case 34:
+      case USER_CALLBACK:
         op.m_ptr4->vf2(op.m_ptr8);
-        op.m_ptr4->removeReference_ool();
+        op.m_ptr4->removeReferenceCall();
         break;
       default:
         break;
@@ -441,12 +463,7 @@ void Queue::executeAllPending() {
     }
   }
 
-  PendingOp* oldData = m_pending.m_data;
-  int oldCap = m_pending.m_capacityAndFlags;
-  m_pending.m_data = localOps.m_data;
-  m_pending.m_capacityAndFlags = localOps.m_capacityAndFlags;
-  m_pending.m_size = 0;
-  localOps.m_data = oldData;
-  localOps.m_capacityAndFlags = oldCap;
-  m_world->m_criticalLockCount--;
+  oldPending.swap(m_pending);
+  m_pending.clear();
+  m_world->m_criticalOperationsLockCount--;
 }
