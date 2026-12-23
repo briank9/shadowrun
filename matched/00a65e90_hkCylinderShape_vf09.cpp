@@ -1,72 +1,88 @@
-// STATUS: 6.7% partial
+// STATUS: 99.4% stock getCollisionSpheres; only the two factors of a.x * b.y in setCross load in swapped order (2 instructions)
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// NOTE: J_() self-joins in setCross emit no code
+// DOES: [Physics] Fills the sphere buffer of a cylinder shape: eight spheres on each end ring plus one near the centre of each end cap.
 // FUNCTION: 00a65e90
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
-__declspec(align(16)) struct A65E_Vec4 {
-    float x, y, z, w;
+#include <math.h>
+typedef float hkReal;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__forceinline hkReal Pad(hkReal a) { hkReal q = a; return q; }
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void setMul4(hkReal s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
+    __forceinline void setMul4B(hkReal s, const hkVector4& a) { x = s * J_(&a.x)[0]; y = s * a.y; z = s * a.z; w = s * a.w; }
+    __forceinline void setMul4C(hkReal s, const hkVector4& a) { hkReal q = a.x; x = s * q; y = s * a.y; z = s * a.z; w = s * a.w; }
+    __forceinline void setMul4D(hkReal s, const hkVector4& a) { x = J_(&a)->x * s; y = a.y * s; z = a.z * s; w = a.w * s; }
+    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
+        const hkReal nx = a.y * b.z - a.z * b.y;
+        const hkReal ny = J_(&a.z)[0] * b.x - a.x * J_(&b.z)[0];
+        const hkReal nz = J_(&a.x)[0] * J_(&b.y)[0] - J_(&a.y)[0] * J_(&b.x)[0];
+        x = nx; y = ny; z = nz; w = 0.0f;
+    }
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal s) { x = a.x + s * b.x; y = a.y + s * b.y; z = a.z + s * b.z; w = a.w + s * b.w; }
+};
+struct hkSphere {
+    hkVector4 m_pos;
+    __forceinline hkVector4& getPosition() { return m_pos; }
+    __forceinline void setRadius(hkReal r) { m_pos.w = r; }
 };
 
 struct hkCylinderShape {
     char pad00[0x10];
-    float m_radius;
-    float m_cylRadius;
-    float m_cylBaseRadiusFactor;
-    int pad1c;
-    A65E_Vec4 m_vertexA;
-    A65E_Vec4 m_vertexB;
-    A65E_Vec4 m_perpendicular1;
-    A65E_Vec4 m_perpendicular2;
-
-    void __thiscall vf09(A65E_Vec4* verts);
+    hkReal m_radius;
+    hkReal m_cylRadius;
+    hkReal m_cylBaseRadiusFactorForHeightFieldCollisions;
+    char pad1c[0x04];
+    hkVector4 m_vertexA;
+    hkVector4 m_vertexB;
+    hkVector4 m_perpendicular1;
+    hkVector4 m_perpendicular2;
+    __forceinline const hkVector4* getVertices() const { return &m_vertexA; }
+    __forceinline const hkVector4& getVertex(int i) const { return getVertices()[i]; }
+    const hkSphere* getCollisionSpheres(hkSphere* sphereBuffer) const;
 };
 
-void __thiscall hkCylinderShape::vf09(A65E_Vec4* verts) {
-    float r = m_cylRadius;
-    float off = 0.0f;
-    A65E_Vec4 diff;
-    diff.x = m_vertexB.x - m_vertexA.x;
-    diff.y = m_vertexB.y - m_vertexA.y;
-    diff.z = m_vertexB.z - m_vertexA.z;
-    float lenSq = diff.x * diff.x + diff.y * diff.y + diff.z * diff.z;
-    float thresh = (m_cylRadius * 4.0f) * m_cylRadius;
-    if (lenSq > thresh) {
-        r = m_cylBaseRadiusFactor * m_cylRadius;
-        off = m_cylRadius;
+const hkSphere* hkCylinderShape::getCollisionSpheres(hkSphere* sphereBuffer) const
+{
+    hkReal ringRadius = m_cylRadius;
+    hkReal baseOffset = 0.0f;
+    hkVector4 axis; axis.setSub4(m_vertexB, m_vertexA);
+    if (axis.lengthSquared3() >= 4.0f * m_cylRadius * m_cylRadius)
+    {
+        ringRadius = m_cylRadius * m_cylBaseRadiusFactorForHeightFieldCollisions;
+        baseOffset = m_cylRadius;
     }
-    float d = r * 0.70710677f;
-    float p1x = (m_perpendicular1.x + m_perpendicular2.x) * d;
-    float p1y = (m_perpendicular1.y + m_perpendicular2.y) * d;
-    float p1z = (m_perpendicular1.z + m_perpendicular2.z) * d;
-    float p2x = (m_perpendicular1.x - m_perpendicular2.x) * d;
-    float p2y = (m_perpendicular1.y - m_perpendicular2.y) * d;
-    float p2z = (m_perpendicular1.z - m_perpendicular2.z) * d;
-    float a1x = m_perpendicular1.x * r, a1y = m_perpendicular1.y * r, a1z = m_perpendicular1.z * r;
-    float a2x = m_perpendicular2.x * r, a2y = m_perpendicular2.y * r, a2z = m_perpendicular2.z * r;
 
-    A65E_Vec4* ends[2] = { &m_vertexA, &m_vertexB };
-    for (int i = 0; i < 2; ++i) {
-        A65E_Vec4* e = ends[i];
-        A65E_Vec4* o = verts + i * 8;
-        float wpos = m_radius + 0.0f;
-        float wneg = m_radius - 0.0f;
-        o[0].x = e->x + a1x; o[0].y = e->y + a1y; o[0].z = e->z + a1z; o[0].w = wpos;
-        o[1].x = e->x + p1x; o[1].y = e->y + p1y; o[1].z = e->z + p1z; o[1].w = wpos;
-        o[2].x = e->x + a2x; o[2].y = e->y + a2y; o[2].z = e->z + a2z; o[2].w = wpos;
-        o[3].x = e->x - p2x; o[3].y = e->y - p2y; o[3].z = e->z - p2z; o[3].w = wneg;
-        o[4].x = e->x - a1x; o[4].y = e->y - a1y; o[4].z = e->z - a1z; o[4].w = wneg;
-        o[5].x = e->x - p1x; o[5].y = e->y - p1y; o[5].z = e->z - p1z; o[5].w = wneg;
-        o[6].x = e->x - a2x; o[6].y = e->y - a2y; o[6].z = e->z - a2z; o[6].w = wneg;
-        o[7].x = e->x + p2x; o[7].y = e->y + p2y; o[7].z = e->z + p2z; o[7].w = wpos;
+    hkVector4 d0; d0.setAdd4(m_perpendicular2, m_perpendicular1); d0.mul4(ringRadius * 0.70710677f); hkVector4 d1; d1.setSub4(m_perpendicular1, m_perpendicular2); d1.mul4(ringRadius * 0.70710677f); hkVector4 p1; p1.setMul4(ringRadius, m_perpendicular1); hkVector4 p2; p2.setMul4(ringRadius, m_perpendicular2);
+    d0.w = 0.0f; d1.w = 0.0f; p1.w = 0.0f; p2.w = 0.0f;
+
+    hkSphere* out = sphereBuffer;
+    const hkVector4* v = getVertices(); for (int i = 0; i < 2; i++, v++, out += 8)
+    {
+        hkVector4 base = *v;
+        base.w = m_radius;
+        out[0].m_pos.setAdd4(base, p1);
+        out[1].m_pos.setAdd4(base, d0);
+        out[2].m_pos.setAdd4(base, p2);
+        out[3].m_pos.setSub4(base, d1);
+        out[4].m_pos.setSub4(base, p1);
+        out[5].m_pos.setSub4(base, d0);
+        out[6].m_pos.setSub4(base, p2);
+        out[7].m_pos.setAdd4(base, d1);
     }
-    float nx = m_perpendicular1.y * m_perpendicular2.z - m_perpendicular1.z * m_perpendicular2.y;
-    float ny = m_perpendicular2.x * m_perpendicular1.z - m_perpendicular1.x * m_perpendicular2.z;
-    float nz = m_perpendicular1.x * m_perpendicular2.y - m_perpendicular2.x * m_perpendicular1.y;
-    verts[16].x = m_vertexA.x + nx * off;
-    verts[16].y = m_vertexA.y + ny * off;
-    verts[16].z = m_vertexA.z + nz * off;
-    verts[16].w = m_radius + off;
-    float noff = -off;
-    verts[17].x = m_vertexB.x + nx * noff;
-    verts[17].y = m_vertexB.y + ny * noff;
-    verts[17].z = m_vertexB.z + nz * noff;
-    verts[17].w = m_radius + off;
+
+    hkVector4 n; n.setCross(m_perpendicular1, m_perpendicular2);
+    sphereBuffer[16].m_pos.setAddMul4(m_vertexA, n, baseOffset);
+    sphereBuffer[17].m_pos.setAddMul4(m_vertexB, n, -baseOffset);
+    sphereBuffer[16].setRadius(m_radius + baseOffset);
+    sphereBuffer[17].setRadius(m_radius + baseOffset);
+    return sphereBuffer;
 }

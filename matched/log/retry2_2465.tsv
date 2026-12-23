@@ -1,0 +1,1 @@
+00a658b0	24.4	861	363	/O2 /Gy /GS- /EHs-c- /QIfist	improved from 17.0%: getSupportingVertex with inlined decodeVertexId; original has the Havok inline asm fistp dword, not reachable without asm; frame and 1.0 on the x87 stack differ

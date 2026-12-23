@@ -1,105 +1,158 @@
-// STATUS: 22.5% partial
-// FUNCTION: 00a54c50
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// STATUS: 80.4% whole castRay in stock form, same size; x87 stack order of the normal differs in the squared length and the three edge tests, plus a few operand roles
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// NOTE: J_() self-joins and the double copies of the normal only steer x87 operand order; if (0) ExtUse(&lo) emits no code
+// DOES: [Physics] Casts a ray against a triangle collision shape and reports the hit fraction and the surface normal facing the ray start.
 #include <math.h>
 #include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+
+typedef float hkReal;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+
+struct hkBool {
+    char m_bool;
+    __forceinline hkBool() {}
+    __forceinline hkBool(bool b) { m_bool = (char)b; }
+};
+
+namespace hkMath {
+    __forceinline hkReal sqrt(hkReal r) { return ::sqrtf(r); }
+    __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
+}
+
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
+        const hkReal nx = a.y * b.z - a.z * b.y;
+        const hkReal ny = a.z * b.x - a.x * b.z;
+        const hkReal nz = a.x * b.y - a.y * b.x;
+        x = nx; y = ny; z = nz; w = 0.0f;
+    }
+    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) {
+        const hkReal s = 1.0f - t;
+        x = s * a.x + t * b.x; y = s * a.y + t * b.y; z = s * a.z + t * b.z; w = s * a.w + t * b.w;
+    }
+    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+    __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+    __forceinline hkReal lengthSquared3N() const { return (*this)(0) * (*this)(0) + (*this)(1) * (*this)(1) + (*this)(2) * (*this)(2); }
+    __forceinline hkReal lengthInverse3() const { hkReal l2 = lengthSquared3(); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
+};
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0195b8f8;
-extern char DAT_00f2f250;
+void ExtUse(unsigned*);
 
-struct A54C_MonEntry { const char* name; unsigned int tsc; unsigned int pad; };
-struct A54C_Mon { unsigned int pad0; A54C_MonEntry* cur; unsigned int pad8; A54C_MonEntry* end; };
-static __forceinline void monPush(const char* name) {
-    A54C_Mon* m = (A54C_Mon*)TlsGetValue(DAT_0195b8f8);
-    A54C_MonEntry* e = m->cur;
-    if (e < m->end) {
-        e->name = name;
+struct hkTimerStream {
+    int pad0;
+    unsigned* m_cur;
+    int pad8;
+    unsigned* m_end;
+};
+
+static __forceinline void hkTimerEvent(const char* name) {
+    unsigned lo;
+    if (0) ExtUse(&lo);
+    hkTimerStream* s = (hkTimerStream*)TlsGetValue(DAT_0195b8f8);
+    unsigned* cur = s->m_cur;
+    if (cur < s->m_end) {
+        cur[0] = (unsigned)name;
         _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        e->tsc = t;
-        m->cur = e + 1;
+        lo = (unsigned)__rdtsc();
+        _ReadWriteBarrier();
+        cur[1] = lo;
+        s->m_cur = cur + 3;
     }
 }
 
-struct hkBool {
-    unsigned char m_bool;
-    hkBool(bool b) : m_bool(b) {}
+struct hkShapeRayCastInput {
+    hkVector4 m_from;
+    hkVector4 m_to;
 };
 
-struct __declspec(align(16)) A54C_Vec4 { float x, y, z, w; };
+struct hkShapeRayCastOutput {
+    hkVector4 m_normal;
+    hkReal m_hitFraction;
+    int m_extraInfo;
+    int pad[2];
+    unsigned m_shapeKeys[8];
+    int m_shapeKeyIndex;
+    __forceinline void setKey(unsigned key) { m_shapeKeys[m_shapeKeyIndex] = key; }
+};
+
 struct hkTriangleShape {
-    char pad00[0x20];
-    A54C_Vec4 m_v0;
-    A54C_Vec4 m_v1;
-    A54C_Vec4 m_v2;
-
-    hkBool __thiscall vf07(const float* ray, float* res);
+    char pad00[0x10];
+    hkReal m_radius;
+    char pad14[0xc];
+    hkVector4 m_vertexA;
+    hkVector4 m_vertexB;
+    hkVector4 m_vertexC;
+    hkVector4 m_extrusion;
+    hkBool castRay(const hkShapeRayCastInput& input, hkShapeRayCastOutput& results) const;
 };
 
-static __forceinline float dot3(const A54C_Vec4& a, const A54C_Vec4& b) {
-    return a.x * b.x + a.y * b.y + a.z * b.z;
-}
-static __forceinline A54C_Vec4 sub4(const A54C_Vec4& a, const A54C_Vec4& b) {
-    A54C_Vec4 r;
-    r.x = a.x - b.x;
-    r.y = a.y - b.y;
-    r.z = a.z - b.z;
-    r.w = a.w - b.w;
-    return r;
-}
-static __forceinline A54C_Vec4 cross3(const A54C_Vec4& a, const A54C_Vec4& b) {
-    A54C_Vec4 r;
-    r.x = a.y * b.z - a.z * b.y;
-    r.y = a.z * b.x - a.x * b.z;
-    r.z = a.x * b.y - a.y * b.x;
-    r.w = 0.0f;
-    return r;
-}
+static __forceinline hkReal sq3(double a, double b, double c) { return hkReal(a * a + b * b + c * c); }
+// FUNCTION: 00a54c50
+hkBool hkTriangleShape::castRay(const hkShapeRayCastInput& input, hkShapeRayCastOutput& results) const
+{
+    hkTimerEvent("TtrcTriangle");
 
-hkBool __thiscall hkTriangleShape::vf07(const float* ray, float* res) {
-    monPush("TtrcTriangle");
-    A54C_Vec4 e1 = sub4(m_v1, m_v0);
-    A54C_Vec4 e2 = sub4(m_v2, m_v0);
-    A54C_Vec4 n = cross3(e1, e2);
-    float d = dot3(n, m_v0);
-    const A54C_Vec4& r0 = *(const A54C_Vec4*)(ray);
-    const A54C_Vec4& r1 = *(const A54C_Vec4*)(ray + 4);
-    float d0 = dot3(n, r0) - d;
-    float d1 = dot3(n, r1) - d;
-    if ((d0 * d1 < 0.0) || (d0 == 0.0f && d1 != 0.0f)) {
-        float t = d0 / (d0 - d1);
-        if (t < res[4]) {
-            float eps = (float)(dot3(n, n) * -0.0001);
-            float omt = 1.0f - t;
-            A54C_Vec4 p;
-            p.x = r0.x * omt + r1.x * t;
-            p.y = r0.y * omt + r1.y * t;
-            p.z = r0.z * omt + r1.z * t;
-            A54C_Vec4 a0 = sub4(m_v0, p);
-            A54C_Vec4 a1 = sub4(m_v1, p);
-            if (dot3(cross3(a0, a1), n) > eps) {
-                A54C_Vec4 a2 = sub4(m_v2, p);
-                if (dot3(cross3(a1, a2), n) > eps) {
-                    if (dot3(cross3(a2, a0), n) > eps) {
-                        res[4] = t;
-                        if (d0 <= 0.0f) {
-                            res[0] = -n.x; res[1] = -n.y; res[2] = -n.z; res[3] = -0.0f;
-                        } else {
-                            res[0] = n.x; res[1] = n.y; res[2] = n.z; res[3] = 0.0f;
-                        }
-                        float lenSq = res[0] * res[0] + res[1] * res[1] + res[2] * res[2];
-                        float inv = (lenSq == 0.0f) ? 0.0f : (1.0f / sqrtf(lenSq));
-                        res[0] *= inv; res[1] *= inv; res[2] *= inv; res[3] *= inv;
-                        ((int*)res)[((int*)res)[0x10] + 8] = -1;
-                        monPush(&DAT_00f2f250);
-                        return true;
-                    }
-                }
-            }
+    hkVector4 normal;
+    {
+        hkVector4 eB; eB.setSub4(m_vertexB, m_vertexA);
+        hkVector4 eC; eC.setSub4(m_vertexC, m_vertexA);
+        normal.setCross(eB, eC);
+    }
+    const hkVector4& N = normal; const hkVector4& V = m_vertexA; const hkReal planeDist = J_(&N.x)[0] * V.x + J_(&N.y)[0] * J_(&V.y)[0] + N.z * J_(&V.z)[0];
+    const hkVector4& F = input.m_from; hkReal distOrig = F.x * N.x + F.y * N.y + J_(&F.z)[0] * J_(&N.z)[0]; distOrig -= planeDist;
+    const hkVector4& T = input.m_to; hkReal distEnd = T.x * N.x + T.y * N.y + J_(&T.z)[0] * N.z; distEnd -= planeDist;
+    if (distOrig * distEnd >= 0.0f)
+    {
+        if (!(distOrig == 0.0f && distEnd != 0.0f))
+        {
+            hkTimerEvent("Et");
+            return false;
         }
     }
-    monPush(&DAT_00f2f250);
+
+    {
+        const hkReal denom = distOrig - distEnd; const hkReal fraction = distOrig / denom;
+        if (fraction < results.m_hitFraction)
+        {
+            const double nx = N.x, ny = N.y, nz = N.z; const hkReal lenSq = sq3(nx, ny, nz); const hkReal tolerance = lenSq * -1.0e-4f;
+            hkVector4 hitPoint; hitPoint.setInterpolate4(input.m_from, input.m_to, fraction);
+
+            hkVector4 a; a.setSub4(m_vertexA, hitPoint);
+            hkVector4 b; b.setSub4(m_vertexB, hitPoint);
+            hkVector4 c0; c0.setCross(a, b);
+            if (c0.dot3(normal) >= tolerance)
+            {
+            hkVector4 c; c.setSub4(m_vertexC, hitPoint);
+            hkVector4 c1; c1.setCross(b, c);
+            if (c1.dot3(normal) >= tolerance)
+            {
+            hkVector4 c2; c2.setCross(c, a);
+            if (c2.dot3(normal) >= tolerance)
+            {
+                results.m_hitFraction = fraction;
+                if (distOrig > 0.0f) results.m_normal = normal;
+                else results.m_normal.setNeg4(normal);
+                results.m_normal.normalize3();
+                results.setKey(0xffffffff);
+                hkTimerEvent("Et");
+                return true;
+            }
+            }}
+        }
+    }
+noHit:
+    hkTimerEvent("Et");
     return false;
 }

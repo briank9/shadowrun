@@ -1,0 +1,1 @@
+00a66330	100.0	1024	43	/O2 /Gy /GS- /EHs-c-	improved from 22.9%: MATCH, hkpCylinderShape::getAabb, sqrt(1.01 - axis*axis), no knobs; constcheck OK
