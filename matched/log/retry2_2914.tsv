@@ -1,0 +1,1 @@
+0061f1d0	100.0	376	7	/O2 /Gy /arch:SSE2 /GS-	improved from 2.2%: MATCH; hkpKeyFrameUtility::applyHardKeyFrameAsynchronously from stock Havok helpers; setMulInverse as loops with const hkReal& r, final scale as setMul4(s, v)
