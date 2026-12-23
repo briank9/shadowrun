@@ -1,0 +1,3 @@
+00b1fa50	100.0	40	4	/O2 /Gy /GS- /EHs-c-	improved from 47.5%: MATCH. hkArray reserve, node index passed as int; constcheck OK
+00b68fe0	100.0	60	14	/O2 /Gy /GS- /EHs-c- /arch:SSE2	improved from 18.5%: MATCH. stock clone; members set in the default constructor body, phantom assigned afterwards; constcheck OK
+00a6bdb0	100.0	0	0	default	unchanged: already MATCH

@@ -1,6 +1,7 @@
-// STATUS: 40.7% 6-arg signature with unused int arg3 matches exact stack offsets
-// FUNCTION: 00b1e0e0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Fills the step info (start, end, delta and inverse delta time) and the constraint query step values for a sub-step, then passes both on.
+// NOTE: the third parameter is a delta time of its own; names guessed.
 
 extern const float g_b1e0e0_f1af88;
 extern const float g_b1e0e0_f28bc8;
@@ -55,7 +56,7 @@ struct HkSolverB1e {
 };
 
 // FUNCTION: 00b1e0e0
-void __cdecl Havok_FUN_00b1e0e0(HkWorldB1e* w, const float* pTime, int unused, HkStepInfo* si, HkAccumB1e* acc, HkSolverB1e* solver) {
+void __cdecl Havok_FUN_00b1e0e0(HkWorldB1e* w, const float* pTime, float physicsDeltaTime, HkStepInfo* si, HkAccumB1e* acc, HkSolverB1e* solver) {
     si->startTime = *pTime;
     float endTime = w->p8->f14;
     si->endTime = endTime;
@@ -65,9 +66,9 @@ void __cdecl Havok_FUN_00b1e0e0(HkWorldB1e* w, const float* pTime, int unused, H
     acc->Init_b1d590(&w->f1a0);
     acc->f138 = 1.0f;
     acc->f12c = 1;
-    acc->f124 = dt;
+    acc->f124 = physicsDeltaTime;
     acc->f130 = 1;
-    acc->f128 = 1.0f / dt;
+    acc->f128 = 1.0f / physicsDeltaTime;
     acc->v10.setZero4();
     acc->v20.setZero4();
     acc->Call_aa4140(g_b1e0e0_f1af88, g_b1e0e0_f28bc8);
