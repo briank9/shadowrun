@@ -1,4 +1,4 @@
-// STATUS: 91.7% only block order differs: original puts the shared `xor eax,eax; jmp` fail block before the call block (ours after it); no source shape tried moved it
+// STATUS: MATCH
 typedef unsigned int size_t;
 typedef unsigned int rsize_t;
 typedef int errno_t;
@@ -15,18 +15,21 @@ int __stdcall Srs_ForwardSrswCommand(int kind, SrswArgs* args)
 {
     switch (kind) {
     case 1:
-        if (args->size >= 0x24) {
-            const char* name = args->name;
-            char prefix[] = "srs_";
-            size_t len = strnlen(prefix, 5);
-            char wprefix[] = "srsw_";
-            char buf[260];
-            if (strncmp(name, prefix, len) == 0 &&
-                strcpy_s(buf, 260, wprefix) == 0 &&
-                strcat_s(buf, 260, name + len) == 0)
-                return Startup_LoadExeDirAndRun(buf);
-        }
-        break;
+        if (args->size < 0x24)
+            goto fail;
+        const char* name = args->name;
+        char prefix[] = "srs_";
+        size_t len = strnlen(prefix, 5);
+        char wprefix[] = "srsw_";
+        char buf[260];
+        if (strncmp(name, prefix, len) != 0)
+            goto fail;
+        if (strcpy_s(buf, 260, wprefix) != 0)
+            goto fail;
+        if (strcat_s(buf, 260, name + len) != 0)
+            goto fail;
+        return Startup_LoadExeDirAndRun(buf);
     }
+fail:
     return 0;
 }

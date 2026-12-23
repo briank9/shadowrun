@@ -1,0 +1,2 @@
+00976d30	100.0	600	8	default	improved from 77.1%: inline helper returns the out value of ordinal 5020; one shared slot address for both arrays
+009d3230	100.0	180	2	/O2 /Gy	improved from 58.5%: one nested if with a single return variable

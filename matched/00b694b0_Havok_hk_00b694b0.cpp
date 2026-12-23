@@ -1,59 +1,64 @@
-// STATUS: 24.1%
-// FUNCTION: 0x00b694b0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// STATUS: MATCH
+// NOTE: J_ emits no code; it only fixes the operand order of the x row in setAddMul4.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// STATUS: PARTIAL
+// FLAGS: /O2 /Gy
+// DOES: [Physics] Works out where each wheel's suspension ray starts and ends in the world for the current vehicle pose.
+// hkpVehicleInstance (Havok 4.5), stock FPU hkVector4 forms.
+typedef float hkReal;
+struct hkTransform;
+struct hkVector4 {
+    hkReal x, y, z, w;
+    void setRotatedDir(const hkTransform& r, const hkVector4& v);        // 0xb3c0c0
+    void setTransformedPos(const hkTransform& t, const hkVector4& v);    // 0xb3bfa0
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) {
+        x = a.x + r * J_(&b)->x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; 
+    }
+};
+template <class T> struct hkArray {
+    T* m_data; int m_size; int m_capacityAndFlags;
+    T& operator[](int i) { return m_data[i]; }
+    const T& operator[](int i) const { return m_data[i]; }
+};
+struct hkpVehicleSuspension {
+    struct SuspensionWheelParameters { hkVector4 m_hardpointCs; hkVector4 m_directionCs; hkReal m_length; hkReal pad[3]; };
+    char pad_0[8];
+    hkArray<SuspensionWheelParameters> m_wheelParams;                    // 0x08
+};
+struct hkpVehicleData {
+    struct WheelComponentParams { hkReal m_radius; hkReal pad_4[9]; };
+    char pad_0[0x20];
+    signed char m_numWheels;                                             // 0x20
+    char pad_21[0x67];
+    hkArray<WheelComponentParams> m_wheelParams;                         // 0x88
+};
+struct hkpVehicleInstance {
+    struct WheelInfo {
+        char pad_0[0x30];
+        hkVector4 m_hardPointWs;                                         // 0x30
+        hkVector4 m_rayEndPointWs;                                       // 0x40
+        char pad_50[0x10];
+        hkVector4 m_suspensionDirectionWs;                               // 0x60
+        char pad_70[0x50];
+    };
+    char pad_0[0x1c];
+    hkpVehicleData* m_data;                                              // 0x1c
+    char pad_20[0x14];
+    hkpVehicleSuspension* m_suspension;                                  // 0x34
+    char pad_38[0x10];
+    hkArray<WheelInfo> m_wheelsInfo;                                     // 0x48
+    void updateSuspensionRays(const hkTransform& chassisTransform);
+};
 
-struct ElemA;
-struct hkVec4 {
-    float x, y, z, w;
-    void Fn_b3c0c0(int a1, const hkVec4* v);
-    void Fn_b3bfa0(int a1, const ElemA* e);
-};
-struct ElemA {
-    char pad0[0x10];
-    hkVec4 v10; // +0x10
-    float f20;  // +0x20
-    char pad24[0x0c]; // sizeof == 0x30
-};
-struct ElemB {
-    char pad0[0x30];
-    hkVec4 v30; // +0x30
-    hkVec4 v40; // +0x40
-    char pad50[0x10];
-    hkVec4 v60; // +0x60
-    char pad70[0x50]; // sizeof == 0xc0
-};
-struct Sub1C {
-    char pad0[0x20];
-    signed char count; // +0x20
-    char pad21[0x67];
-    char* arr88;       // +0x88 (stride 0x28)
-};
-struct Sub34 {
-    char pad0[0x08];
-    ElemA* elems; // +0x08
-};
-struct Obj_00b694b0 {
-    char pad0[0x1c];
-    Sub1C* m_1c; // +0x1c
-    char pad20[0x14];
-    Sub34* m_34; // +0x34
-    char pad38[0x10];
-    ElemB* m_48; // +0x48
-
-    void hk_00b694b0(int a1);
-};
-
-void Obj_00b694b0::hk_00b694b0(int a1) {
-    for (int i = 0; i < (int)m_1c->count; ++i) {
-        ElemB* eb = &m_48[i];
-        hkVec4* dst60 = &eb->v60;
-        dst60->Fn_b3c0c0(a1, &m_34->elems[i].v10);
-        hkVec4* dst30 = &eb->v30;
-        dst30->Fn_b3bfa0(a1, &m_34->elems[i]);
-        double s = m_34->elems[i].f20 + *(float*)(m_1c->arr88 + i * 0x28);
-        eb->v40.x = dst60->x * s + dst30->x;
-        eb->v40.y = dst60->y * s + dst30->y;
-        eb->v40.z = dst60->z * s + dst30->z;
-        eb->v40.w = dst60->w * s + dst30->w;
+// FUNCTION: 00b694b0
+void hkpVehicleInstance::updateSuspensionRays(const hkTransform& chassisTransform)
+{
+    for (int i = 0; i < m_data->m_numWheels; i++)
+    {
+        WheelInfo& wheel = m_wheelsInfo[i];
+        wheel.m_suspensionDirectionWs.setRotatedDir(chassisTransform, m_suspension->m_wheelParams[i].m_directionCs);
+        wheel.m_hardPointWs.setTransformedPos(chassisTransform, m_suspension->m_wheelParams[i].m_hardpointCs);
+        hkReal rayLength = m_suspension->m_wheelParams[i].m_length + m_data->m_wheelParams[i].m_radius;
+        wheel.m_rayEndPointWs.setAddMul4(wheel.m_hardPointWs, wheel.m_suspensionDirectionWs, rayLength);
     }
 }

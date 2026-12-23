@@ -1,0 +1,3 @@
+009b8c30	100.0	200	1	/O2 /Gy (1310)	improved from 93.9%: one no-code join on the m_0c argument of the helper call turns eax/edx in all three calls
+00b02320	100.0	1500	12	/O2 /Gy	improved from 5.0%: sister of 00b02240: position through the full transform, normal at +0x20 through the rotation, distance in w; grouping t02*v2 + (v0*t00 + t01*v1) in the x row plus no-code joins
+0087ba80	60.2	2400	18	default	improved from 35.5%: one extra mov left (entry pointer loaded a second time before the notify call, 266 against 262 bytes); owner now spilled as in the original

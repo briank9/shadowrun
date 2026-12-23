@@ -1,83 +1,122 @@
-// FUNCTION: 0x00b253f0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Collects the sorted bounding box end points of a group of objects, first step of adding or removing them together.
+// hkp3AxisSweep member; the names are guesses. Types as in 00b27ec0.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern "C" unsigned long g_tlsIdx; // 0x195b754
+extern unsigned long g_hkThreadMemoryTls;              // 0x195b754
 
-struct hkTempMem {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void* alloc(int n);        // 0x14
-    virtual void freeLarge(void* p);   // 0x18
-    int pad04[7];                      // 0x04..0x1f
-    char* m_cur;                       // 0x20
-    int m_24;                          // 0x24
-    void* m_lastLarge;                 // 0x28
-    char* m_end;                       // 0x2c
-
-    void freeBlock(void* p, int size, int tag); // 0xa49ce0
-};
-
-struct Elem {
-    int pad[5];
-    int m_14;
-};
-
-struct ElemArr {
-    Elem** data;
-    int size;
-};
-
-struct hk3AxisSweep {
-    int pad[0x70 / 4];
-    int m_70;
-
-    void __thiscall hk_00b23d00(void* arr, void* p); // 0xb23d00
-
-    void vf12(ElemArr* in, void* p) {
-        int n = in->size;
-        hkTempMem* mem = (hkTempMem*)TlsGetValue(g_tlsIdx);
-        int aligned = (n * 4 + 0x10) & ~0xf;
-        char* buf = mem->m_cur;
-        char* next = buf + aligned;
-        if (next <= mem->m_end) {
-            mem->m_cur = next;
-        } else {
-            buf = (char*)mem->alloc(aligned);
-        }
-        int* localData = (int*)buf;
-        int localSize = 0;
-        unsigned int localCap = (unsigned int)n | 0x80000000u;
-        char* localBase = buf;
-
-        if (n > 0) {
-            for (int i = 0; i < n; i++) {
-                localData[localSize++] = in->data[i]->m_14 * 16 + m_70;
-            }
-        }
-
-        struct LocalArr {
-            int* data;
-            int size;
-            unsigned int cap;
-            void* base;
-        } local = { localData, localSize, localCap, localBase };
-
-        hk_00b23d00(&local, p);
-
-        hkTempMem* mem2 = (hkTempMem*)TlsGetValue(g_tlsIdx);
-        mem2->m_cur = (char*)local.base;
-        if (local.base == mem2->m_lastLarge) {
-            mem2->freeLarge(local.base);
-        }
-        if ((int)local.cap >= 0) {
-            hkTempMem* mem3 = (hkTempMem*)TlsGetValue(g_tlsIdx);
-            mem3->freeBlock(local.data, (local.cap & 0x3fffffffu) * 4, 0x15);
-        }
+struct hkThreadMemory {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void* onStackOverflow(int nbytes);
+    virtual void onStackUnderflow(void* p);
+    char pad_4[0x1c];
+    char* m_stackCurrent;                                // +0x20
+    char* m_stackPrev;
+    char* m_stackBase;                                   // +0x28
+    char* m_stackEnd;                                    // +0x2c
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+    void deallocateChunk(void* p, int nbytes, int cls);  // 0xa49ce0
+    void* allocateStack(int nbytesin) {
+        int nbytes = (nbytesin + 16) & ~15;
+        char* current = m_stackCurrent;
+        char* next = current + nbytes;
+        if (next <= m_stackEnd) { m_stackCurrent = next; return current; }
+        return onStackOverflow(nbytes);
+    }
+    void deallocateStack(void* p) {
+        m_stackCurrent = (char*)p;
+        if (p == m_stackBase) onStackUnderflow(p);
     }
 };
+template <typename T> __forceinline T* hkAllocateStack(int n) { return (T*)hkThreadMemory::getInstance().allocateStack(n * sizeof(T)); }
+template <typename T> __forceinline void hkDeallocateStack(T* p) { hkThreadMemory::getInstance().deallocateStack(p); }
+template <typename T> __forceinline void hkDeallocateChunk(T* p, int n, int cls) { hkThreadMemory& mem = hkThreadMemory::getInstance(); mem.deallocateChunk(p, n * sizeof(T), cls); }
 
-void anchor(hk3AxisSweep* s, ElemArr* in, void* p) { s->vf12(in, p); }
+template <typename T> struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    hkArray() : m_size(0) {}
+    ~hkArray() { if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) hkDeallocateChunk<T>(m_data, getCapacity(), 0x15); }
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    int getSize() const { return m_size; }
+    const T& operator[](int i) const { return m_data[i]; }
+    T& operator[](int i) { return m_data[i]; }
+    void pushBackUnchecked(const T& e) { m_data[m_size] = e; m_size++; }
+};
+template <typename T> struct hkLocalArray : public hkArray<T> {
+    T* m_localMemory;
+    __forceinline hkLocalArray(int capacity) {
+        this->m_data = hkAllocateStack<T>(capacity);
+        this->m_capacityAndFlags = capacity | hkArray<T>::DONT_DEALLOCATE_FLAG;
+        m_localMemory = this->m_data;
+    }
+    __forceinline ~hkLocalArray() { hkDeallocateStack<T>(m_localMemory); }
+};
+
+typedef unsigned short hkUint16;
+struct hkpCollidable { char pad_0[0x14]; unsigned m_id; };   // m_broadPhaseHandle.m_id at +0x14
+struct hkp3AxisSweep {
+    struct hkpBpNode { hkUint16 min_y, min_z, max_y, max_z, min_x, max_x; void* m_handle; };
+    struct hkpBpEndPoint { hkUint16 m_value; hkUint16 m_nodeIndex; };
+    struct hkpBpEndPointList {                           // like hkArray, on memory that follows the three lists
+        hkpBpEndPoint* m_data; int m_size; int m_capacityAndFlags;
+        hkpBpEndPointList(hkpBpEndPoint* buf, int size, int cap) : m_data(buf), m_size(size), m_capacityAndFlags(cap | 0x80000000) {}
+        void pushBackUnchecked(const hkpBpEndPoint& e) { m_data[m_size] = e; m_size += 1; }
+    };
+    char pad_0[0x70];
+    hkArray<hkpBpNode> m_nodes;                          // +0x70
+    hkArray<hkpBpEndPoint> m_axis[3];                    // +0x7c, x y z
+    void collectEndPoints(const hkArray<const hkpBpNode*>& nodes, hkpBpEndPointList* lists);                 // 0xb23d00
+    void collectEndPointsOf(const hkArray<hkpCollidable*>& objects, hkpBpEndPointList* lists);
+};
+struct KeyLess {};
+void __cdecl quickSortRecursive(hkp3AxisSweep::hkpBpEndPoint* data, int low, int high, KeyLess less);
+template <class T, class L> __forceinline void quickSort(T* arr, int numElem, L less) { if (numElem > 1) quickSortRecursive(arr, 0, numElem - 1, less); }
+inline void* __cdecl operator new(unsigned int, void* p) throw() { return p; }
+
+// 0xb23d00, matched in matched/00b23d00_Havok_hk_00b23d00.cpp. Its body is here because the caller relies on it leaving the list alone.
+__declspec(noinline) void hkp3AxisSweep::collectEndPoints(const hkArray<const hkpBpNode*>& nodes, hkpBpEndPointList* lists)
+{
+    hkpBpEndPoint* base = (hkpBpEndPoint*)(lists + 3);
+    int cap = nodes.m_size * 2 + 2;
+    new (&lists[0]) hkpBpEndPointList(base, 0, cap);
+    new (&lists[1]) hkpBpEndPointList(base + cap, 0, cap);
+    new (&lists[2]) hkpBpEndPointList(base + cap * 2, 0, cap);
+    hkpBpEndPoint ep;
+    ep.m_value = 0;
+    ep.m_nodeIndex = 0;
+    lists[0].pushBackUnchecked(ep);
+    lists[1].pushBackUnchecked(ep);
+    lists[2].pushBackUnchecked(ep);
+    const hkpBpNode* const* ptr = nodes.m_data;
+    int count = nodes.m_size;
+    while (--count >= 0) {
+        lists[0].pushBackUnchecked(m_axis[0].m_data[(*ptr)->min_x]);
+        lists[0].pushBackUnchecked(m_axis[0].m_data[(*ptr)->max_x]);
+        lists[1].pushBackUnchecked(m_axis[1].m_data[(*ptr)->min_y]);
+        lists[1].pushBackUnchecked(m_axis[1].m_data[(*ptr)->max_y]);
+        lists[2].pushBackUnchecked(m_axis[2].m_data[(*ptr)->min_z]);
+        lists[2].pushBackUnchecked(m_axis[2].m_data[(*ptr)->max_z]);
+        ++ptr;
+    }
+    for (int i = 0; i < 3; ++i) {
+        hkpBpEndPointList* list = &lists[i];
+        quickSort(list->m_data + 1, list->m_size - 1, KeyLess());
+    }
+    ep.m_value = 0xfffc;
+    ep.m_nodeIndex = 0;
+    lists[0].pushBackUnchecked(ep);
+    lists[1].pushBackUnchecked(ep);
+    lists[2].pushBackUnchecked(ep);
+}
+
+// FUNCTION: 00b253f0 ?collectEndPointsOf@hkp3AxisSweep@@QAEXABU?$hkArray@PAUhkpCollidable@@@@PAUhkpBpEndPointList@1@@Z
+void hkp3AxisSweep::collectEndPointsOf(const hkArray<hkpCollidable*>& objects, hkpBpEndPointList* lists)
+{
+    hkLocalArray<const hkpBpNode*> nodes(objects.getSize());
+    for (int i = 0; i < objects.getSize(); i++)
+        nodes.pushBackUnchecked(&m_nodes[objects[i]->m_id]);
+    collectEndPoints(nodes, lists);
+}

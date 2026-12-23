@@ -1,4 +1,4 @@
-// STATUS: 98.4% only dead-arg-slot choice differs: count read into c-slot/copy in id-slot (original: read id-slot, copy c-slot)
+// STATUS: MATCH
 struct Table;
 extern Table* DAT_01277a18;
 extern int DAT_01277a24;
@@ -15,6 +15,7 @@ struct Id {
   Id(const Id& src, Table* t);   // 0x0048dec0 Table_FindIndexBinary
 };
 
+struct BinTable { int v; BinTable() {} int Find(int key, Table* t); };
 struct Stream;
 struct Ctx { char pad_0[0xc]; int count; };
 
@@ -42,6 +43,9 @@ template<class T> struct Array {
     }
 };
 
+template<class T> struct Array2 {
+ T* data; int capacity;
+ __forceinline void Resize(int n) { if (n == capacity) return; if (n > 0) { T* nd = new (g_allocDesc) T[n]; if (data) { int c = n < capacity ? n : capacity; while (c) { --c; nd[c] = data[c]; } delete[] data; } data = nd; } else { delete[] data; data = 0; } capacity = n; } };
 namespace Anim {
 struct SpeedBlendHolderSlot {
   char pad_0[0x1c];
@@ -49,7 +53,7 @@ struct SpeedBlendHolderSlot {
 };
 
 struct LimitedSpeedBlendHolderSlot : SpeedBlendHolderSlot {
-  Array<void*> items;   // +0x1c
+  Array2<void*> items;   // +0x1c
   void vf01(Stream* s, const Id& id, Ctx* c);
 };
 
@@ -58,11 +62,10 @@ void LimitedSpeedBlendHolderSlot::vf01(Stream* s, const Id& id, Ctx* c)
 {
   SpeedBlendHolderSlot::vf01(s, Id(id, DAT_01277a18), c);
   if (c->count <= 0) {
-    int n;
-    Obj_CallVirtualSlot18(s, &n);
-    items.Resize(n, n);
-    for (int i = 0; i < items.capacity; i++)
-      items.data[i] = Archive_CreateClassInstance(s, c, DAT_01277a24);
-  }
+  int n;
+  Obj_CallVirtualSlot18(s, (int*)&n);
+  items.Resize(n);
+  for (int i = 0; i < items.capacity; i++) { void* o = Archive_CreateClassInstance(s, c, DAT_01277a24); items.data[i] = o; }
+}
 }
 }

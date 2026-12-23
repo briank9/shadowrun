@@ -1,8 +1,10 @@
-// STATUS: 55.9% induction pivot +0x10 vs +0x14 (261B vs 260B)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// NOTE: the volatile read of m_beg in the copy loop only forces the reload the original has; it is a knob, not proven source.
 
-#include <new>
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
+inline void* operator new(unsigned int, void* p) { return p; }
 
 namespace AK {
 namespace MemoryMgr {
@@ -13,27 +15,15 @@ namespace MemoryMgr {
 
 extern long g_poolId;
 
-struct Elem24 {
-    unsigned int a;
-    struct S1 {
-        unsigned int b;
-        unsigned int c;
-        S1() : b(0), c(0) {}
-    } s1;
-    struct S2 {
-        unsigned int d;
-        unsigned int e;
-        S2() : d(0), e(0) {}
-    } s2;
-    unsigned int f;
-    Elem24() : f(0) {}
-};
-
+struct S2 { unsigned int d, e, f; S2() : d(0), e(0), f(0) {} };
+struct Elem24 { unsigned int a; unsigned int b; unsigned int c; S2 s2; Elem24() : b(0), c(0) {  } };
 struct Vec24 {
     unsigned int m_cap;
     Elem24* m_beg;
     Elem24* m_end;
 
+    Elem24& At(unsigned int i) { return m_beg[i]; }
+    Elem24& operator[](unsigned int i) { return m_beg[i]; }
     bool Vec_GrowElems24(unsigned int addCap);
 };
 
@@ -48,7 +38,7 @@ bool Vec24::Vec_GrowElems24(unsigned int addCap) {
     if (m_beg != 0) {
         for (unsigned int i = 0; i < count; ++i) {
             new (&newData[i]) Elem24();
-            newData[i] = m_beg[i];
+            newData[i] = (*(Elem24* volatile*)&m_beg)[i];
         }
         AK::MemoryMgr::Free(g_poolId, m_beg);
     }

@@ -1,0 +1,3 @@
+009a3a60	100.0	1300	17	/O2 /Gy (1310)	improved from 7.7%: lock pointer held twice (plain local for the first exit, volatile copy for the second) gives the ebx plus spill; two no-code joins on the call arguments turn the scratch registers
+009c0480	100.0	700	3	/O2 /Gy (1310)	improved from 55.9%: element ctor clears five fields as 1+1+3, and the source element is read through m_beg loaded again as volatile
+0099b700	100.0	420	3	/O2 /Gy (1310)	improved from 0.0%: no file before; callee 0099a660 pasted as a noinline static (draft body, 52%) so cl passes the sound in eax

@@ -1,7 +1,6 @@
-// STATUS: 6.5% (246/260B; exact instruction sequence, AutoLock keeps pCS in ebp instead of ebx+spill)
+// STATUS: MATCH
 // COMPILER: 1310
-// FLAGS: /O1 /Gy
-// FUNCTION: 0x009a3a60
+// FLAGS: /O2 /Gy
 
 typedef void* LPCRITICAL_SECTION;
 extern "C" {
@@ -9,16 +8,9 @@ __declspec(dllimport) void __stdcall EnterCriticalSection(LPCRITICAL_SECTION lpC
 __declspec(dllimport) void __stdcall LeaveCriticalSection(LPCRITICAL_SECTION lpCriticalSection);
 }
 
-struct AutoLock {
-    LPCRITICAL_SECTION m_pCS;
-    __forceinline AutoLock(LPCRITICAL_SECTION p) : m_pCS(p) {
-        EnterCriticalSection(m_pCS);
-    }
-    __forceinline ~AutoLock() {
-        LeaveCriticalSection(m_pCS);
-    }
-};
-
+// NOTE: Tn emits no code; the two uses in FadeUpdate only turn the scratch register order.
+// NOTE: the lock pointer is held twice (plain and volatile) to get the original spill.
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct CurvePt {
     float x;
     float y;
@@ -30,13 +22,7 @@ struct Curve {
     int count;    // +0x4
 
     int Evaluate(float x); // 0x9a2070
-    __forceinline float GetMid() {
-        float mid = 0.0f;
-        if (pts && count != 0) {
-            mid = (pts[count - 1].x + pts[0].x) * 0.5f;
-        }
-        return mid;
-    }
+    float GetMid() { float mid = 0.0f; if (pts && count) { int k = count - 1; mid = (pts[k].x + pts[0].x) * 0.5f; } return mid; }
 };
 
 struct FadeNode {
@@ -60,6 +46,7 @@ struct TableA {
 struct TableB {
     unsigned char pad0[4];
     PairNode* buckets[0x1f]; // +0x4 (+0x8c on SoundMgr)
+    int* FindExact(int id, unsigned int subId) { for (PairNode* p = buckets[(unsigned int)(id + subId) % 0x1f]; p; p = p->next) { if (p->id == id && p->subId == subId) return &p->val; } return 0; }
     int* FindPairEntry(int id, unsigned int subId); // 0x9a33f0
 };
 
@@ -76,31 +63,15 @@ struct SoundMgr {
     int FadeUpdate(int id, unsigned int subId);
 };
 
+// FUNCTION: 009a3a60
 int SoundMgr::FadeUpdate(int id, unsigned int subId) {
-    AutoLock lock((LPCRITICAL_SECTION)cs);
-    for (FadeNode* n = fadeHead; n != 0; n = n->next) {
+    LPCRITICAL_SECTION p = cs; LPCRITICAL_SECTION volatile lk = p; EnterCriticalSection(p);
+    for (FadeNode* n = fadeHead; n; n = n->next) {
         if (n->id == id) {
-            float* pf = tblA.FindEntryByKeyPair(n->key, subId);
-            float x;
-            if (pf) {
-                x = *pf;
-            } else {
-                x = n->curve.GetMid();
-            }
-            return n->curve.Evaluate(x);
+            float* pf = tblA.FindEntryByKeyPair(Tn(n->key), Tn(subId)); float x; if (pf) x = *pf; else x = n->curve.GetMid(); int r = n->curve.Evaluate(x); LeaveCriticalSection(p); return r;
         }
     }
-    PairNode* pn = tblB.buckets[(unsigned int)(id + subId) % 0x1f];
-    while (pn) {
-        if (pn->id == id && pn->subId == subId) {
-            break;
-        }
-        pn = pn->next;
-    }
-    int* pVal = pn ? &pn->val : 0;
-    int res = 0;
-    if (pVal || (subId != 0 && (pVal = tblB.FindPairEntry(id, 0)) != 0)) {
-        res = *pVal;
-    }
-    return res;
+    int* v = tblB.FindExact(id, subId);
+    int res = 0; if (v || (subId != 0 && (v = tblB.FindPairEntry(id, 0)) != 0)) res = *v;
+    int o = res; LeaveCriticalSection(lk); return o;
 }
