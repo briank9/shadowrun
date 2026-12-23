@@ -1,150 +1,121 @@
-// STATUS: 25.4% Havok exact sub esp 0xc4 frame, hkVec4 sqA/sqB denom math, double eps (6 compiled variants)
-// FUNCTION: 00be0fa0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-
+// STATUS: 98.4% ball-and-socket builder with force limit, force-inlines the body of 00be2600; same length, left: two x87 operand pairs (maxForce * tau, x of the first interpolation)
+// NOTE: unused references to g_unusedReal are no-code knobs for the x87 operand order, probably not original source.
+// FLAGS: /O2 /Gy
 #include <math.h>
-
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
+typedef float hkReal;
+extern float g_unusedReal;
+namespace hkMath {
+    inline hkReal sqrt(hkReal r) { return sqrtf(r); }
+    inline hkReal sqrtInverse(hkReal r) { return 1.0f / sqrtf(r); }
+}
+struct hkMatrix3;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v(0); y = v(1); z = v(2); w = v(3); }
+    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) { const hkReal s = 1.0f - t; (*this)(0) = s * a(0) + t * b(0); (*this)(1) = s * a(1) + t * b(1); (*this)(2) = s * a(2) + t * b(2); (*this)(3) = s * a(3) + t * b(3); }
+    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b(0); (*this)(1) = a(1) - b(1); (*this)(2) = a(2) - b(2); (*this)(3) = a(3) - b(3); }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) * b(0); (*this)(1) = a(1) * b(1); (*this)(2) = a(2) * b(2); (*this)(3) = a(3) * b(3); }
+    __forceinline void setMul4(hkReal r, const hkVector4& a) { (*this)(0) = r * a.x; (*this)(1) = r * a.y; (*this)(2) = r * a.z; (*this)(3) = r * a.w; }
+    __forceinline void mul4(const hkVector4& a) {const float& zu1 = g_unusedReal;  (*this)(0) = a(0) * (*this)(0); (*this)(1) = a(1) * (*this)(1); (*this)(2) = a(2) * (*this)(2); (*this)(3) = a(3) * (*this)(3); }
+    __forceinline void mul4(const hkReal& r) { x *= r; y *= r; z *= r; w *= r; }
+    __forceinline void add4(const hkVector4& a) { (*this)(0) = (*this)(0) + a(0); (*this)(1) = (*this)(1) + a(1); (*this)(2) = (*this)(2) + a(2); (*this)(3) = (*this)(3) + a(3); }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+        x = v1(1) * v2(2) - v1(2) * v2(1); y = v1(2) * v2(0) - v1(0) * v2(2); z = v1(0) * v2(1) - v1(1) * v2(0); w = 0.0f;
+    }
+    __forceinline void setCrossA(const hkVector4& v1, const hkVector4& v2) {
+        x = v1(1) * v2(2) - v1.z * v2(1); y = v1(2) * v2(0) - v1(0) * v2(2); z = v1(0) * v2(1) - v1(1) * v2(0); w = 0.0f;
+    }
+    __forceinline hkReal horizontalAdd3() const { return x + y + z; }
+    __forceinline hkReal horizontalAdd4() const { return x + y + z + w; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+    __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+    __forceinline hkReal length3() const { return hkMath::sqrt(lengthSquared3()); }
+    __forceinline hkReal lengthInverse3() const { hkReal l2 = (*this)(0) * (*this)(0) + (*this)(1) * (*this)(1) + (*this)(2) * (*this)(2); if (l2 != 0.0f) return hkMath::sqrtInverse(l2); return 0.0f; }
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
+    __forceinline void setRotatedDir(const hkMatrix3& m, const hkVector4& v);
 };
-
-struct hkMat3 {
-    hkVec4 c0, c1, c2;
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline const hkReal& operator()(int r, int c) const { return (&m_col0)[c](r); }
 };
+__forceinline void hkVector4::setRotatedDir(const hkMatrix3& a, const hkVector4& v) {
+    const hkReal vx = v.x;
+    const hkReal vy = v.y;
+    const hkReal vz = v.z;
+    x = a.m_col0.x * vx + a.m_col1.x * vy + a.m_col2.x * vz;
+    y = a.m_col0.y * vx + a.m_col1.y * vy + a.m_col2.y * vz;
+    z = a.m_col0.z * vx + a.m_col1.z * vy + a.m_col2.z * vz;
+    w = 0.0f;
+}
+extern const hkVector4 g_identityRows[3];               // 0x1164200
 
-struct hkBodyState {
-    unsigned char pad00;
-    unsigned char isStatic; // 0x01
-    char pad02[0x2E];
-    hkVec4 invInertia;      // 0x30 (x, y, z, invMass=w)
-    hkVec4 com;             // 0x40
-    hkMat3 invInertiaWorld; // 0x50
+struct hkpVelocityAccumulator {
+    unsigned char m_type;
+    bool m_isIdentity;                                  // core space equals world space
+    char pad2[0x2e];
+    hkVector4 m_invMasses;                              // +0x30
+    hkVector4 m_centerOfMass;                           // +0x40
+    hkMatrix3 m_coreFromWorld;                          // +0x50
 };
-
-struct hkConstraintInfo {
-    char pad00[0x1C];
-    float tau;              // 0x1C
-    float damping;          // 0x20
-    char pad24[0x0C];
-    hkBodyState* bodyA;     // 0x30
-    hkBodyState* bodyB;     // 0x34
+struct hkpConstraintQueryIn {
+    char pad0[8];
+    hkReal m_rhsFactor;                                 // +0x08
+    char padc[0x10];
+    hkReal m_tau;                                       // +0x1c
+    hkReal m_virtMassFactor;                            // +0x20
+    char pad24[0xc];
+    const hkpVelocityAccumulator* m_bodyA;              // +0x30
+    const hkpVelocityAccumulator* m_bodyB;              // +0x34
 };
+__forceinline void setAngular(hkVector4& out, const hkpVelocityAccumulator& body, const hkVector4& v)
+{
+    if (body.m_isIdentity) { out.x = v.x; out.y = v.y; out.z = v.z; out.w = 0.0f; }
+    else out.setRotatedDir(body.m_coreFromWorld, v);
+}
 
-struct hkJacobianRow {
-    hkVec4 axis;            // 0x00 (w = rhs)
-    hkVec4 angA;            // 0x10 (w = invMass)
-    hkVec4 angB;            // 0x20 (w = denom)
-};
-
-extern const hkVec4 g_axes[3];
-
-namespace Havok {
-    void __cdecl hk_00be2600(const float* a, const float* b, const hkConstraintInfo* info, hkJacobianRow* out);
-
-    // FUNCTION: 00be0fa0
-    void __cdecl hk_00be0fa0(const float* a, const float* b, float dt, const hkConstraintInfo* info, hkJacobianRow* out) {
-        hkBodyState* bodyA = info->bodyA;
-        hkBodyState* bodyB = info->bodyB;
-        hk_00be2600(a, b, info, out);
-
-        hkVec4 oldImp;
-        oldImp.x = out[0].axis.w;
-        oldImp.y = out[1].axis.w;
-        oldImp.z = out[2].axis.w;
-        float len = (float)sqrt(oldImp.x * oldImp.x + oldImp.y * oldImp.y + oldImp.z * oldImp.z);
-        float maxImp = dt * info->tau;
-        if (len > maxImp) {
-            float f = (float)sqrt((float)sqrt(maxImp / len));
-            float oneMinusF = 1.0f - f;
-            hkVec4 ptA, ptB, diff;
-            ptA.x = a[0] * f + oneMinusF * bodyA->com.x;
-            ptA.y = a[1] * f + oneMinusF * bodyA->com.y;
-            ptA.z = a[2] * f + oneMinusF * bodyA->com.z;
-            ptB.x = b[0] * f + oneMinusF * bodyB->com.x;
-            ptB.y = b[1] * f + oneMinusF * bodyB->com.y;
-            ptB.z = b[2] * f + oneMinusF * bodyB->com.z;
-
-            diff.x = ptB.x - ptA.x;
-            diff.y = ptB.y - ptA.y;
-            diff.z = ptB.z - ptA.z;
-
-            const hkVec4* pAxis = g_axes;
-            hkJacobianRow* row = out;
-            int count = 3;
-            do {
-                float damping = info->damping;
-                float tau = info->tau;
-                row->axis = *pAxis;
-
-                hkVec4 rA, rB;
-                rA.x = ptA.x - bodyA->com.x;
-                rA.y = ptA.y - bodyA->com.y;
-                rA.z = ptA.z - bodyA->com.z;
-                rB.x = ptB.x - bodyB->com.x;
-                rB.y = ptB.y - bodyB->com.y;
-                rB.z = ptB.z - bodyB->com.z;
-
-                hkVec4 cA;
-                cA.x = rA.y * pAxis->z - rA.z * pAxis->y;
-                cA.y = rA.z * pAxis->x - rA.x * pAxis->z;
-                cA.z = rA.x * pAxis->y - rA.y * pAxis->x;
-                if (bodyA->isStatic == 0) {
-                    row->angA.x = cA.x * bodyA->invInertiaWorld.c0.x + cA.y * bodyA->invInertiaWorld.c1.x + cA.z * bodyA->invInertiaWorld.c2.x;
-                    row->angA.y = cA.x * bodyA->invInertiaWorld.c0.y + cA.y * bodyA->invInertiaWorld.c1.y + cA.z * bodyA->invInertiaWorld.c2.y;
-                    row->angA.z = cA.x * bodyA->invInertiaWorld.c0.z + cA.y * bodyA->invInertiaWorld.c1.z + cA.z * bodyA->invInertiaWorld.c2.z;
-                } else {
-                    row->angA.x = cA.x;
-                    row->angA.y = cA.y;
-                    row->angA.z = cA.z;
-                }
-                row->angA.w = 0.0f;
-
-                hkVec4 cB;
-                cB.x = rB.z * pAxis->y - rB.y * pAxis->z;
-                cB.y = rB.x * pAxis->z - rB.z * pAxis->x;
-                cB.z = rB.y * pAxis->x - rB.x * pAxis->y;
-                if (bodyB->isStatic == 0) {
-                    row->angB.x = cB.x * bodyB->invInertiaWorld.c0.x + cB.y * bodyB->invInertiaWorld.c1.x + cB.z * bodyB->invInertiaWorld.c2.x;
-                    row->angB.y = cB.x * bodyB->invInertiaWorld.c0.y + cB.y * bodyB->invInertiaWorld.c1.y + cB.z * bodyB->invInertiaWorld.c2.y;
-                    row->angB.z = cB.x * bodyB->invInertiaWorld.c0.z + cB.y * bodyB->invInertiaWorld.c1.z + cB.z * bodyB->invInertiaWorld.c2.z;
-                } else {
-                    row->angB.x = cB.x;
-                    row->angB.y = cB.y;
-                    row->angB.z = cB.z;
-                }
-                row->angB.w = 0.0f;
-
-                hkVec4 sqA, sqB;
-                sqA.x = row->angA.x * row->angA.x;
-                sqA.y = row->angA.y * row->angA.y;
-                sqA.z = row->angA.z * row->angA.z;
-                sqB.x = row->angB.x * row->angB.x;
-                sqB.y = row->angB.y * row->angB.y;
-                sqB.z = row->angB.z * row->angB.z;
-
-                sqA.x *= bodyA->invInertia.x;
-                sqA.y *= bodyA->invInertia.y;
-                sqA.z *= bodyA->invInertia.z;
-                sqB.x *= bodyB->invInertia.x;
-                sqB.y *= bodyB->invInertia.y;
-                sqB.z *= bodyB->invInertia.z;
-
-                sqA.x = sqB.x + sqA.x;
-                sqA.y = sqB.y + sqA.y;
-                sqA.z = sqB.z + sqA.z;
-                sqA.w = bodyB->invInertia.w + bodyA->invInertia.w;
-
-                float sum = sqA.y + sqA.x + sqA.z + sqA.w;
-                float denom = (float)(sum + 1.1920928955078125e-07);
-                row->angB.w = denom;
-                row->angA.w = damping / denom;
-                row->axis.w = (diff.x * pAxis->x + diff.y * pAxis->y + diff.z * pAxis->z) * tau;
-                ++pAxis;
-                ++row;
-            } while (--count != 0);
-            out[0].axis.w = oldImp.x * f;
-            out[1].axis.w = oldImp.y * f;
-            out[2].axis.w = oldImp.z * f;
-        }
+struct hkp1Lin2AngJacobian { hkVector4 m_linear; hkVector4 m_angular[2]; };
+void hk_00be2600(const hkVector4& pivotA, const hkVector4& pivotB, const hkpConstraintQueryIn& in, hkp1Lin2AngJacobian* out);
+__forceinline void buildRow(const hkVector4& pivotA, const hkVector4& pivotB, const hkVector4& dir, const hkpConstraintQueryIn& in, const hkpVelocityAccumulator& a, const hkpVelocityAccumulator& b, hkp1Lin2AngJacobian* jac)
+{
+    const hkReal virtMass = in.m_virtMassFactor; const hkReal tau = in.m_tau;
+    jac->m_linear = dir;
+    hkVector4 rA; rA.setSub4(pivotA, a.m_centerOfMass);
+    hkVector4 rB; rB.setSub4(pivotB, b.m_centerOfMass);
+    { hkVector4 c; c.setCrossA(rA, dir); setAngular(jac->m_angular[0], a, c); }
+    { hkVector4 c; c.setCross(dir, rB); setAngular(jac->m_angular[1], b, c); }
+    hkVector4 t0; t0.setMul4(jac->m_angular[0], jac->m_angular[0]);
+    hkVector4 t1; t1.setMul4(jac->m_angular[1], jac->m_angular[1]);
+    t0.mul4(a.m_invMasses);
+    t1.mul4(b.m_invMasses);
+    t0.add4(t1);
+    t0.w = b.m_invMasses.w + a.m_invMasses.w;
+    const hkReal sum = t0.horizontalAdd4();
+    const hkReal diag = hkReal(sum + 1.1920928955078125e-07);
+    jac->m_angular[1].w = diag;
+    jac->m_angular[0].w = virtMass / diag;
+    hkVector4 e; e.setSub4(pivotB, pivotA);
+    const hkReal err = (e.x * dir.x) + e(1) * dir.y + dir.z * e(2);
+    jac->m_linear.w = err * tau;
+}
+// FUNCTION: 00be0fa0
+void buildJacobianWithLimit(const hkVector4& pivotA, const hkVector4& pivotB, hkReal maxForce, const hkpConstraintQueryIn& in, hkp1Lin2AngJacobian* out)
+{
+    const hkpVelocityAccumulator* a = in.m_bodyA; const hkpVelocityAccumulator* b = in.m_bodyB;
+    hk_00be2600(pivotA, pivotB, in, out);
+    hkVector4 rhs; rhs(0) = out[0].m_linear.w; rhs(1) = out[1].m_linear.w; rhs(2) = out[2].m_linear.w;
+    const hkReal len = rhs.length3();
+    const hkReal maxLen = maxForce * in.m_tau;
+    if (len > maxLen)
+    {
+        const hkReal f = hkMath::sqrt(hkMath::sqrt(maxLen / len));
+        hkVector4 pA; pA.setInterpolate4(a->m_centerOfMass, pivotA, f);
+        hkVector4 pB; pB.setInterpolate4(b->m_centerOfMass, pivotB, f);
+        hkp1Lin2AngJacobian* jac = out; const hkVector4* d = g_identityRows;
+        for (int i = 0; i < 3; i++, d++, jac++) buildRow(pA, pB, *d, in, *a, *b, jac);
+        out[0].m_linear.w = rhs(0) * f; out[1].m_linear.w = rhs(1) * f; out[2].m_linear.w = rhs(2) * f;
     }
 }
