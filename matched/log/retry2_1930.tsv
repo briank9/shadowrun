@@ -1,0 +1,3 @@
+00491eb0	100.0	240	4	default	improved from 42.4%: MATCH; __declspec(noalias) on WS::operator+= only (address of the local string does not escape)
+0093c0b0	100.0	180	2	default	improved from 88.0%: MATCH; join on the global client pointer in the else branch
+007f6570	100.0	700	4	default	improved from 94.9%: MATCH; rotation copy through sub-structs with their own operator= (4+5 floats) moves the vtable-slot load behind the second store; a sweep over all 256 splits of 9 floats found it

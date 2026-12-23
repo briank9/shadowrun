@@ -1,4 +1,6 @@
-// STATUS: 95.8% only eax/ecx swapped for the conn/global loads in the inlined message ctor (load order flips with by-value vs const& param)
+// STATUS: MATCH
+// DOES: [Network] Asks a peer to start replicating game objects and logs the request.
+// NOTE: the volatile read of the connection in the inlined message constructor only fixes the load order (connection before the message id); it is not known from the original.
 struct CS { void Enter(); void Leave(); };
 CS* __cdecl GetCS(void);
 struct LogCfg { char pad_0[0x20c]; int level; };
@@ -21,7 +23,7 @@ struct MsgId { int id; MsgId() : id(g_replId) {} };
 struct MsgData : MsgId {
     Conn* conn;
     int flags;
-    MsgData(Conn* const& c) : conn(c), flags(0) {}
+    MsgData(Conn* const& c) : conn(*(Conn* const volatile*)&c), flags(0) {}
 };
 struct StartReplicationRequestMessage : MsgData {
     virtual void Send();

@@ -1,4 +1,6 @@
-// STATUS: 42.4% LTCG shape: original keeps path.s in ebx across w_GetFileAttributesExA (knows callee does not write it); logic/EH same
+// STATUS: MATCH
+// DOES: [Data] Returns the name of the most recently written file in a list of file names in one directory.
+// NOTE: __declspec(noalias) on operator+= stands for what link-time code generation knew: it does not keep the address of path.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -16,10 +18,10 @@ struct WS {
         if (s) InterlockedIncrement(Rc());
         return *this;
     }
-    WS& operator+=(const char* p);
+    __declspec(noalias) WS& operator+=(const char* p);   // 0045cc40
 };
 
-__declspec(noalias) unsigned __int64 w_GetFileAttributesExA(const char* path);
+__int64 w_GetFileAttributesExA(const char* path);
 
 struct FileList {
     int pad_0;
