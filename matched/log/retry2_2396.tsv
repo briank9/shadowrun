@@ -1,0 +1,1 @@
+00a77390	100.0	60	9	/O2 /Gy /GS- /EHs-c-	improved from 2.3%: MATCH. staticGetPenetrations; one pointer join on triB->getVertices(). constcheck and refcheck clean. Seconds and compiles (variants) are estimates.

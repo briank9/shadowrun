@@ -1,0 +1,1 @@
+00a75640	100.0	300	355	/O2 /Gy /GS- /EHs-c-	improved from 28.6%: MATCH. getClosestPoints ported from 00a75de0; frame struct for hit and shared transform temps, stamp as plain local read back volatile, bTa and intersectB in one struct. constcheck and refcheck clean. Seconds and compiles (variants) are estimates.
