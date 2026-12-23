@@ -1,101 +1,84 @@
-// STATUS: 28.5% loop/counter/frame/x87 constant regs right (3-row do-while over identity rows, A/B/jac hoisted); in-pointer reg choice in prologue and x87 tie-break operand order differ (890 vs 872 bytes)
+// STATUS: 97.1% whole structure, registers and length agree; left: five x87 operand pairs (fld/fmul order in the two mul4 and the first add of the sum)
+// DOES: [Physics] Builds the three Jacobian rows (one per axis) of a joint between two pivots and advances the output pointer.
+// NOTE: padU() (unused references) and J_ (same value in both arms) are no-code knobs for the x87 operand order, probably not original source.
 // FLAGS: /O2 /Gy
+extern float g_unusedReal;
+__forceinline void padU() { const float& u = g_unusedReal; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) hkVector4 {
-    float x, y, z, w;
-    __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-        const float nx = a(1) * b(2) - a(2) * b(1);
-        const float ny = a(2) * b(0) - a(0) * b(2);
-        const float nz = a(0) * b(1) - a(1) * b(0);
-        set(nx, ny, nz, 0.0f); }
-    __forceinline void setCrossR(const hkVector4& b, const hkVector4& a) {
-        const float nx = a(1) * b(2) - a(2) * b(1);
-        const float ny = a(2) * b(0) - a(0) * b(2);
-        const float nz = a(0) * b(1) - a(1) * b(0);
-        set(nx, ny, nz, 0.0f); }
-    __forceinline void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
-    __forceinline const float& operator()(int i) const { return (&x)[i]; }
-    __forceinline void setMul(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-    __forceinline void mul(const hkVector4& a) { x = x * a.x; y = y * a.y; z = z * a.z; w = w * a.w; }
-    __forceinline void add(const hkVector4& a) { x = x + a.x; y = y + a.y; z = z + a.z; w = w + a.w; }
-    __forceinline float dot3(const hkVector4& a) const { return y * a.y + x * a.x + z * a.z; }
+  float x, y, z, w;
+  __forceinline float& operator()(int i) { return (&x)[i]; }
+  __forceinline const float& operator()(int i) const { return (&x)[i]; }
+  __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
+  __forceinline void setCross(const hkVector4& a, const hkVector4& b) { padU();
+    x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x;
+  }
+  __forceinline void set3(const hkVector4& v) { x = v.x; y = v.y; z = v.z; }
+  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; }
+  __forceinline void mul4(const hkVector4& a) { x = a.x * x; y = a.y * y; z = a.z * z; }
+  __forceinline void mul4A(const hkVector4& a) { x = J_(&x)[0] * a.x; y = a.y * y; z = a.z * z; }
+  __forceinline void mul4B(const hkVector4& a) { x = a.x * x; y = a.y * y; z = a.z * z; }
+  __forceinline void add4(const hkVector4& a) { x = a.x + x; y = a.y + y; z = a.z + z; }
+  __forceinline float hadd4() const { return x + y + z + w; }
 };
-struct hkRotation { hkVector4 c0, c1, c2; };
+struct hkMatrix3 { hkVector4 c0, c1, c2; };
+__forceinline void setRotatedDir(hkVector4& o, const hkMatrix3& m, const hkVector4& v) {
+  const float b0 = v.x; const float b1 = v.y; const float b2 = v.z;
+  o.x = m.c0.x * v.x + m.c1.x * v.y + m.c2.x * v.z; o.y = m.c0.y * v.x + m.c1.y * v.y + m.c2.y * v.z; o.z = m.c0.z * v.x + m.c1.z * v.y + m.c2.z * v.z;
+}
+__forceinline void setRotatedDir2(hkVector4& o, const hkMatrix3& m, const hkVector4& v) {
+  const float b0 = v.x; const float b1 = v.y; const float b2 = v.z;
+  o.x = m.c0.x * v.x + (m.c1.x * v.y) + m.c2.x * v.z; o.y = m.c0.y * v.x + (m.c1.y * v.y) + m.c2.y * v.z; o.z = m.c0.z * v.x + (m.c1.z * v.y) + m.c2.z * v.z;
+}
 struct Accum {
-    char type; char identity; char pad_2[0x30 - 2];
-    hkVector4 invMasses;
-    hkVector4 center;
-    hkRotation rot;
+  char m_type;
+  char m_matrixIsIdentity;
+  char pad[0x30 - 2];
+  hkVector4 m_invMasses;
+  hkVector4 m_center;
+  hkMatrix3 m_rot;
 };
-struct QueryIn { char pad_0[0x1c]; float rhsFactor; float virtMassFactor; char pad_24[0x30 - 0x24]; Accum* bodyA; Accum* bodyB; };
-struct Jac {
-    hkVector4 lin;
-    hkVector4 ang0;
-    hkVector4 ang1;
-    __forceinline void setAng2(hkVector4& dst, const Accum* acc, const hkVector4& t) {
-        if (acc->identity) {
-            dst.x = t.x; dst.y = t.y; dst.z = t.z;
-        } else {
-            float a = t.x, b = t.y, c = t.z;
-            dst.x = a * acc->rot.c0.x + b * acc->rot.c1.x + c * acc->rot.c2.x;
-            dst.y = a * acc->rot.c0.y + b * acc->rot.c1.y + c * acc->rot.c2.y;
-            dst.z = a * acc->rot.c0.z + b * acc->rot.c1.z + c * acc->rot.c2.z;
-        }
-        dst.w = 0.0f;
-    }
-    __forceinline void setAng(hkVector4& dst, const Accum* acc, const hkVector4& t) {
-        if (acc->identity) {
-            dst.x = t.x; dst.y = t.y; dst.z = t.z;
-        } else {
-            dst.x = t.x * acc->rot.c0.x + t.y * acc->rot.c1.x + t.z * acc->rot.c2.x;
-            dst.y = t.x * acc->rot.c0.y + t.y * acc->rot.c1.y + t.z * acc->rot.c2.y;
-            dst.z = t.x * acc->rot.c0.z + t.y * acc->rot.c1.z + t.z * acc->rot.c2.z;
-        }
-        dst.w = 0.0f;
-    }
-};
-struct QueryOut { Jac* jac; };
-extern const hkVector4 g_identityRows[3];
-
-// FUNCTION: 00be2290
-void Physics_BuildJointJacobianRows(const hkVector4& pivotA, const hkVector4& pivotB, const QueryIn& in, QueryOut& out)
+__forceinline void rotA(hkVector4& o, const Accum& a, const hkVector4& c) {
+  if (a.m_matrixIsIdentity) { o.set3(c); } else setRotatedDir(o, a.m_rot, c);
+  o.w = 0.0f;
+}
+__forceinline void rotA2(hkVector4& o, const Accum& a, const hkVector4& c) {
+  if (a.m_matrixIsIdentity) { o.set3(c); } else setRotatedDir2(o, a.m_rot, c);
+  o.w = 0.0f;
+}
+struct Jac { hkVector4 lin; hkVector4 ang[2]; };
+struct QueryIn { char pad_0[0x1c]; float f1c; float f20; char pad_24[0xc]; Accum* bodyA; Accum* bodyB; };
+struct Out { Jac* jac; };
+static __forceinline void buildBase(const hkVector4& p, const hkVector4& q, const hkVector4& dir, const QueryIn& in, const Accum* a, const Accum* b, Jac* jac)
 {
-    const Accum* A = in.bodyA; const Accum* B = in.bodyB; Jac* jac = out.jac; const hkVector4* pd = g_identityRows; int n = 3;
-    do {
-        const hkVector4& dof = *pd;
-        float vmf = in.virtMassFactor;
-        float f = in.rhsFactor;
-        jac->lin = dof;
-        hkVector4 dA; dA.setSub4(pivotA, A->center);
-        hkVector4 dB; dB.setSub4(pivotB, B->center);
-        {
-            hkVector4 t; t.setCross(dA, dof);
-            jac->setAng2(jac->ang0, A, t);
-        }
-        {
-            hkVector4 t; t.setCross(dof, dB);
-            jac->setAng(jac->ang1, B, t);
-        }
-        hkVector4 t0; t0.setMul(jac->ang0, jac->ang0);
-        hkVector4 t1; t1.setMul(jac->ang1, jac->ang1);
-        t0.setMul(A->invMasses, t0);
-        t1.setMul(B->invMasses, t1);
-        t1.add(t0); t0 = t1;
-        t0.w = B->invMasses.w + A->invMasses.w;
-        float d = t0.y + t0.x + t0.z + t0.w;
-        d = d + 1.1920929e-07;
-        jac->ang1.w = d;
-        jac->ang0.w = vmf / d;
-        {
-            hkVector4 e; e.setSub4(pivotB, pivotA);
-            float err = e.dot3(dof);
-            jac->lin.w = err * f;
-        }
-        jac->lin.x += 1.1920929e-07;
-        *(char*)&jac->lin = 5;
-        jac++;
-        pd++; } while (--n); if (0) {
-    }
-    out.jac = jac;
+  float k = in.f20; float f = in.f1c;
+  jac->lin = dir;
+  hkVector4 rA; rA.setSub4(p, a->m_center);
+  hkVector4 rB; rB.setSub4(q, b->m_center);
+  { hkVector4 c; c.setCross(rA, dir); rotA(jac->ang[0], *a, c); }
+  { hkVector4 c; c.setCross(dir, rB); rotA2(jac->ang[1], *b, c); }
+  hkVector4 t0; t0.setMul4(jac->ang[0], jac->ang[0]);
+  hkVector4 t1; t1.setMul4(jac->ang[1], jac->ang[1]);
+  t0.mul4A(a->m_invMasses);
+  t1.mul4B(b->m_invMasses);
+  t0.add4(t1);
+  t0.w = b->m_invMasses.w + a->m_invMasses.w;
+  ; float s = t0.hadd4();
+  float inv = float(s + 1.1920928955078125e-07);
+  jac->ang[1].w = inv;
+  jac->ang[0].w = k / inv;
+  hkVector4 e; e.setSub4(q, p);
+  float err = dir.x * e(0) + e(1) * dir.y + dir.z * e(2);
+  jac->lin.w = err * f;
+}
+extern const hkVector4 g_identityRows[3];
+// FUNCTION: 00be2290
+void Physics_BuildJointJacobianRows(const hkVector4& pivotA, const hkVector4& pivotB, const QueryIn& in, Out& out)
+{
+    const Accum* a = in.bodyA; const Accum* b = in.bodyB; Jac* jac = out.jac; const hkVector4* d = g_identityRows;
+  for (int i = 0; i < 3; i++, d++) {
+    buildBase(pivotA, pivotB, *d, in, a, b, jac); jac->lin.x += 1.1920928955078125e-07; *(char*)&jac->lin = 5;
+    jac++; }
+  out.jac = jac;
 }

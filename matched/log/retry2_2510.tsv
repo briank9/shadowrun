@@ -1,0 +1,1 @@
+00beee20	20.5	915	207	/O2 /Gy	improved from 20.0%: one test differs (cmp ecx,1/jl for test ecx,ecx/je), ours 916 bytes; start != 0 leaves 1 wrong instruction but cl drops the test after the and (913 bytes); about 190 variants and 15 flag sets do not keep it

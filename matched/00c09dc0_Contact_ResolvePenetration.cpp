@@ -1,88 +1,117 @@
-// STATUS: 45.8% x87 operand order differs. Extra float rounding in first impulse shifts following code.
+// STATUS: 96.6% every block, slot and rounding agrees; only x87 operand order left (10 fld/fadd or fld/fmul pairs)
+// DOES: [Physics] Solves two coupled constraint rows between two bodies, clamps the impulse pair to a maximum length (friction cone) and applies it.
+// NOTE: padU() (unused references) and J_ (same value in both arms) are no-code knobs for the x87 operand order, probably not original source.
 // FLAGS: /O2 /Gy
 #include <math.h>
-
-struct __declspec(align(16)) hkVector4 {
-    float x, y, z, w;
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
-    __forceinline void setMul4(float r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
-    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
-    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
-    __forceinline void add3(const hkVector4& a) { x += a.x; y += a.y; z += a.z; }
-    __forceinline void sub3(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; }
-    __forceinline void mul3(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; }
-    __forceinline void setMul3(float r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; }
-    __forceinline float horizontalAdd3() const { return x + y + z; }
+extern float g_unusedReal;
+__forceinline void padU() { const float& u = g_unusedReal; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct __declspec(align(16)) V4 {
+  float x, y, z, w;
+  __forceinline void setSub4(const V4& a, const V4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+  __forceinline void setMul4(const V4& a, const V4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+  __forceinline void setAdd4(const V4& a, const V4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void add4(const V4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+  __forceinline float hadd3() const { return x + y + z; }
+  __forceinline void setMul4(const V4& a, float s) { float* p = &x; const float* q = &a.x; p[0] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; p[3] = q[3] * s; }
+  __forceinline void setMul3(const V4& a, float s) { float* p = &x; const float* q = &a.x; p[0] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; }
+  __forceinline void mul3(const V4& a) { float* p = &x; const float* q = &a.x; p[0] = p[0] * q[0]; p[1] *= q[1]; p[2] *= q[2]; }
+  __forceinline void setAdd3(const V4& a, const V4& b) { float* p = &x; const float* q = &a.x; const float* r = &b.x; p[0] = q[0] + r[0]; p[1] = q[1] + r[1]; p[2] = q[2] + r[2]; }
+  __forceinline void add3(const V4& a) { float* p = &x; const float* q = &a.x; p[0] = J_(p)[0] + q[0]; p[1] += q[1]; p[2] += q[2]; }
+  __forceinline void sub3(const V4& a) { float* p = &x; const float* q = &a.x; p[0] -= q[0]; p[1] -= q[1]; p[2] -= q[2]; }
 };
 
-struct Accum {
-    int pad[4];
-    hkVector4 lin;      // +0x10
-    hkVector4 ang;      // +0x20
-    hkVector4 invMass;  // +0x30
+struct Body {
+  char pad_0[0x10];
+  V4 lin; // +0x10
+  V4 ang; // +0x20
+  V4 invMass; // +0x30
 };
 
 struct Jac {
-    hkVector4 lin;      // w = rhs
-    hkVector4 ang0;
-    hkVector4 ang1;     // w = effective mass
-};
-struct Contact {
-    Jac first, second;
-    float coupling;
-    float maxImpulse;
+  V4 lin; // +0x00
+  V4 a; // +0x10
+  V4 b; // +0x20
 };
 
-static __forceinline float Residual(const Jac& jac, const Accum& a, const Accum& b)
+static __forceinline void ApplyRow0(float s, const Jac* j, Body* ba, Body* bb, float* acc)
 {
-    hkVector4 d; d.setSub4(a.lin, b.lin);
-    hkVector4 x; x.setMul4(a.ang, jac.ang0);
-    hkVector4 y; y.setMul4(b.ang, jac.ang1);
-    d.mul4(jac.lin);
-    x.add4(y);
-    x.add4(d);
-    float velocity = x.horizontalAdd3();
-    return jac.lin.w - velocity;
+  const V4& jl = j->lin;
+  const V4& imA = ba->invMass;
+  const V4& imB = bb->invMass;
+  const V4& ja = j->a;
+  const V4& jb = j->b;
+  V4& linA = ba->lin;
+  V4& linB = bb->lin;
+  V4& angA = ba->ang;
+  V4& angB = bb->ang;
+  V4 ta, tb, la, lb;
+  ta.setMul4(imA, s);
+  tb.setMul4(imB, s);
+  la.setMul3(jl, ta.w);
+  lb.setMul3(jl, tb.w);
+  linA.setAdd3(linA, la);
+  linB.sub3(lb);
+  ta.mul3(ja);
+  tb.mul3(jb);
+padU(); padU();
+  angA.add3(ta);
+  angB.add3(tb);
+  *acc = s + *acc;
 }
-
-static __forceinline void Apply(const Jac& jac, Accum& a, Accum& b, float impulse, float& accumulated)
+static __forceinline void ApplyRow1(float s, const Jac* j, Body* ba, Body* bb, float* acc)
 {
-    hkVector4 ia; ia.setMul4(impulse, a.invMass);
-    hkVector4 ib; ib.setMul4(impulse, b.invMass);
-    hkVector4 la; la.setMul3(ia.w, jac.lin);
-    hkVector4 lb; lb.setMul3(ib.w, jac.lin);
-    a.lin.add3(la);
-    b.lin.sub3(lb);
-    ia.mul3(jac.ang0);
-    ib.mul3(jac.ang1);
-    a.ang.add3(ia);
-    b.ang.add3(ib);
-    accumulated += impulse;
+  const V4& jl = j->lin;
+  const V4& imA = ba->invMass;
+  const V4& imB = bb->invMass;
+  const V4& ja = j->a;
+  const V4& jb = j->b;
+  V4& linA = ba->lin;
+  V4& linB = bb->lin;
+  V4& angA = ba->ang;
+  V4& angB = bb->ang;
+  V4 ta, tb, la, lb;
+  ta.setMul4(imA, s);
+  tb.setMul4(imB, s);
+  la.setMul3(jl, ta.w);
+  lb.setMul3(jl, tb.w);
+  linA.setAdd3(linA, la);
+  linB.sub3(lb);
+  ta.mul3(ja);
+  tb.mul3(jb);
+  angA.add3(ta);
+  angB.add3(tb);
+  *acc = s + *acc;
 }
-
+struct Contact { Jac first, second; float coupling; float maxImpulse; };
+static __forceinline float Residual(const Jac& jac, const Body& a, const Body& b)
+{
+  V4 d; d.setSub4(a.lin, b.lin);
+  V4 x; x.setMul4(a.ang, jac.a);
+  V4 y; y.setMul4(b.ang, jac.b); padU(); padU(); padU();
+  d.setMul4(jac.lin, d);
+  x.setAdd4(y, x);
+  x.add4(d);
+  float v = x.hadd3(); return jac.lin.w - v;
+}
 // FUNCTION: 00c09dc0
-void Contact_ResolvePenetration(int, const Contact& c, Accum& a, Accum& b, float* out)
+void Contact_ResolvePenetration(int, const Contact& c, Body& a, Body& b, float* out)
 {
-    hkVector4 delta;
-    delta.x = Residual(c.first, a, b);
-    delta.y = Residual(c.second, a, b);
-
-    float limit = c.maxImpulse;
-    float limitSquared = limit * limit;
-    float x = c.first.ang1.w * delta.x;
-    x += c.coupling * delta.y;
-    float y = c.coupling * delta.x + c.second.ang1.w * delta.y;
-    float lengthSquared = x * x + y * y;
-    if (lengthSquared > limitSquared) {
-        float scale = sqrtf(limitSquared / lengthSquared);
-        x *= scale;
-        y *= scale;
-        out[2] = scale;
-    } else {
-        out[2] = 1.0f;
-    }
-
-    Apply(c.first, a, b, x, out[0]);
-    Apply(c.second, a, b, y, out[1]);
+  V4 delta;
+  delta.x = Residual(c.first, a, b);
+  delta.y = Residual(c.second, a, b);
+  float limit = c.maxImpulse; float limitSq = limit * limit;
+  float x = (c.first.b.w * delta.x) + c.coupling * delta.y;
+  float y = c.coupling * delta.x + c.second.b.w * delta.y;
+  float lenSq = x * x + y * y;
+  if (lenSq > limitSq) {
+    float scale = (float)sqrt(limitSq / lenSq);
+    x *= scale;
+    y *= scale;
+    out[2] = scale;
+  } else {
+    out[2] = 1.0f;
+  } padU(); padU(); padU(); padU();
+  ApplyRow0(x, &c.first, &a, &b, &out[0]); padU();
+  ApplyRow1(y, &c.second, &a, &b, &out[1]);
 }
