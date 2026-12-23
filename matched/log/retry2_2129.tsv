@@ -1,0 +1,1 @@
+00486f50	100.0	900	58	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 45.1%: the inner log test reads the level and the minimum from the objects again instead of the named values, so the second test is kept; set iterators taken directly from the member instead of through a reference. Seconds are an estimate; compiles is the counted number of variants.

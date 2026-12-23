@@ -1,0 +1,1 @@
+00877820	94.9	1500	219	/O2 /Gy /EHsc /arch:SSE2	improved from 88.6%: SetTarget takes nine arguments and Make none (same shape as 0087f300), field offsets +0x80 and +0x84 corrected, slot read through a table struct; left is only esi and edi swapped in the whole function. Seconds are an estimate; compiles is the counted number of variants.

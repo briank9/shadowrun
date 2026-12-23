@@ -1,0 +1,1 @@
+008874a0	100.0	2000	151	/O2 /Gy /EHsc /arch:SSE2	improved from 85.9%: inline destructor of the error log that is inlined on the early return and called on the nested last return, key compared as one __int64, reference to the data pointer for the address order. Seconds are an estimate; compiles is the counted number of variants.

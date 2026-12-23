@@ -1,4 +1,4 @@
-// STATUS: 86.5% length exact; left: x87 load order in the x row of the inverse rotation loop and in the first product of the cross
+// STATUS: 87.2% length exact; left: x87 load order in the inverse rotation loop (only place)
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct hkRotation;
@@ -11,7 +11,7 @@ struct __declspec(align(16)) hkVector4 {
     hkVector4(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
-    void setCross(const hkVector4& a, const hkVector4& b) { x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x; w = 0.0f; }
+    void setCross(const hkVector4& a, const hkVector4& b) { hkReal nx = a.y * b.z - a.z * b.y; hkReal ny = a.z * b.x - a.x * b.z; hkReal nz = a.x * b.y - a.y * b.x; set(nx, ny, nz, 0.0f); }
     void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
     void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }

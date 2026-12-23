@@ -1,7 +1,8 @@
-// STATUS: 95.1% structure, frame, registers and mass products agree; left: x87 operand order of 9 pairs and the base offset of the row pointer in the last loop (0x18 here, 0x28 there)
+// STATUS: 96.5% left: x87 operand order of 7 pairs and the base offset of the row pointer in the last loop (0x18 here, 0x28 there)
 // DOES: [Math] Builds the diagonal 6x6 effective-mass block of a joint (three linear and three angular rows) from the Jacobians and inverse masses of two bodies.
 // NOTE: padU() (unused references) and J_ (same value in both arms) are no-code knobs for the x87 operand order, probably not original source.
 // FLAGS: /O2 /Gy
+// NOTE: setMul4C, setMul4D, mul4A and mul4B are copies of setMul4 and mul4 that differ only in the x87 operand order
 extern float g_unusedReal;
 __forceinline void padU() { const float& u = g_unusedReal; }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
@@ -22,6 +23,10 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void mul4(const hkVector4& a) {
          x *= a.x; y *= a.y; z *= a.z; w *= a.w;
     }
+    __forceinline void setMul4C(const hkVector4& a, const hkVector4& b) { padU(); padU(); padU(); padU(); x = a.x * b.x; { const float n = a.y; y = n * b.y; } z = a.z * b.z; w = a.w * b.w; }
+    __forceinline void setMul4D(const hkVector4& a, const hkVector4& b) { padU(); padU(); padU(); padU(); { const float n = b.x; x = a.x * n; } y = a.y * b.y; z = J_(&b.z)[0] * a.z; w = a.w * b.w; }
+    __forceinline void mul4A(const hkVector4& a) { { const float n = x; x = n * a.x; } y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void mul4B(const hkVector4& a) { padU(); padU(); x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
     __forceinline void add4(const hkVector4& a) {
         ; x += a.x; y += a.y; z += a.z; w += a.w;
     }
@@ -64,9 +69,9 @@ void Math_AccumulateMatrixRows(int index, const float* diag, const LinearJacobia
 
             const AngularJacobian& ak = angular[offset + k];
             const AngularJacobian& aj = angular[offset + j];
-            hkVector4 a; a.setMul4(ak.angularA, aj.angularA);
-            hkVector4 b; b.setMul4(ak.angularB, aj.angularB);
-            a.mul4(A->invMasses);
+            hkVector4 a; a.setMul4C(ak.angularA, aj.angularA);
+            hkVector4 b; b.setMul4D(ak.angularB, aj.angularB);
+            a.mul4A(A->invMasses);
             b.mul4(B->invMasses);
             a.add4(b);
 
@@ -89,7 +94,7 @@ void Math_AccumulateMatrixRows(int index, const float* diag, const LinearJacobia
         for (int r = 0; r < 3; ++r) {
             const LinearJacobian& lr = L[r];
             hkVector4 a; a.setMul4(lr.angularA, ac.angularA); hkVector4 b; b.setMul4B(lr.angularB, ac.angularB);
-            a.mul4(invA);
+            a.mul4B(invA);
             b.mul4(invB);
             a.add4(b);
             (&result.block[1][0].col[r].x)[c] = a.horizontalAdd3();

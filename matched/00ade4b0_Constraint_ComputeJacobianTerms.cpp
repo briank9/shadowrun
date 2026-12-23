@@ -1,7 +1,10 @@
-// STATUS: 82.9% same length and slots; left: x87 operand order in the velocity cross product of body A, two instructions in that of body B
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Handles the new contact points between two bodies: reports them to the game and sets up the bounce.
 // NOTE: J_(x) = x ? x : x emits no code; it only changes the x87 operand order
+// NOTE: padU (an unused reference) is a no-code knob for the x87 operand order.
+extern const float g_unusedPad;
+__forceinline void padU() { const float& u = g_unusedPad; }
 typedef float hkReal;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) hkVector4 {
@@ -14,8 +17,8 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
   __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
   __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
-  __forceinline void setCrossA(const hkVector4& v1, const hkVector4& v2) { const hkReal nx = v1.y * v2.z - v1.z * v2.y; const hkReal ny = v1.z * v2.x - v1.x * v2.z; const hkReal nz = v1.x * v2.y - v1.y * v2.x; this->set(nx, ny, nz, 0.0f); }
-  __forceinline void setCrossB(const hkVector4& v1, const hkVector4& v2) { const hkReal nx = v1.y * v2.z - v1.z * J_(&v2.y)[0]; const hkReal ny = v1.z * v2.x - v1.x * v2.z; const hkReal nz = v1.x * v2.y - v1.y * v2.x; this->set(nx, ny, nz, 0.0f); }
+  __forceinline void setCrossA(const hkVector4& v1, const hkVector4& v2) { const hkReal nx = v1.y * v2.z - v1.z * v2.y; const hkReal ny = v1.z * v2.x - (v1.x * v2.z); const hkReal nz = v1.x * v2.y - v1.y * J_(&v2.x)[0]; this->set(nx, ny, nz, 0.0f); }
+  __forceinline void setCrossB(const hkVector4& v1, const hkVector4& v2) { const hkReal nx = v1.y * v2.z - v1.z * v2.y; const hkReal ny = v1.z * v2.x - v1.x * v2.z; const hkReal nz = v1.x * v2.y - v1.y * v2.x; this->set(nx, ny, nz, 0.0f); }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
     const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1);
     const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2);
@@ -52,7 +55,7 @@ struct hkMotion {
   char pad0[0xac]; hkReal m_invMass; hkVector4 m_linearVelocity; hkVector4 m_angularVelocity; // at entity + 0xd0
   hkReal getMassInv() const { return m_invMass; }
   __forceinline void getPointVelocityA(const hkVector4& p, const hkVector4& com, hkVector4& out) const {
-    hkVector4 relPos; relPos.setSub4(p, com);
+    padU(); hkVector4 relPos; relPos.setSub4(p, com);
     out.setCrossA(m_angularVelocity, relPos);
     out.add4(m_linearVelocity);
   }
@@ -123,10 +126,10 @@ void Constraint_ComputeJacobianTerms(void* solver, const hkConstraintQueryIn& in
         cpp->m_internalDataA = cp->m_separatingNormal(3);
       } else {
         hkReal sumInvMass = entityA->getMotion()->getMassInv() + entityB->getMotion()->getMassInv();
-        hkReal virtMass = 1.0f / (sumInvMass + 1e-10);
-        cpp->m_impulseApplied = virtMass * -0.2 * event.m_projectedVelocity * (1.0f + cpp->getRestitution());
+        hkReal virtMass = 1.0f / (sumInvMass + 1e-10f);
+        cpp->m_impulseApplied = virtMass * -0.2f * event.m_projectedVelocity * (1.0f + cpp->getRestitution());
         hkReal push = event.m_projectedVelocity * cpp->getRestitution() * in.m_subStepDeltaTime;
-        push = push * -1.3;
+        push = push * -1.3f;
         cpp->m_internalSolverData = push;
         cpp->m_internalDataA = push + cp->m_separatingNormal(3);
       }

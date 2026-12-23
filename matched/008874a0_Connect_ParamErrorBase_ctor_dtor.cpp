@@ -1,4 +1,8 @@
-// STATUS: 85.9%
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Effects] Adds a sample for a resource: loads the resource, finds or creates the segment set with its key, wakes the object that belongs to it and pushes the sample into the ring buffer of the set.
+// NOTE: `if (lk == lk)` makes no code: the last return has to be nested one level deeper, so that the compiler calls the destructor of the log there and inlines it on the early return.
+// FUNCTION: 008874a0
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
@@ -31,7 +35,7 @@ template<class T> struct Array {
   template<class K> __forceinline int Find(const K& k) {
     int i = 0;
     for (; i < capacity; i++) {
-      Seg* s = data[i]; if (s->ka == k.a && s->kb == k.b) break;
+      Seg* s = data[i]; if (*(__int64*)&s->ka == *(const __int64*)&k) break;
     }
     return i;
   }
@@ -55,7 +59,6 @@ struct ErrorLog : ParamErrorBase {
   int count;
   char buf[0x6608];
   ErrorLog();                                             // 0x485b10
-  ~ErrorLog();                                            // 0x485b70
 };
 
 struct ResId { int a, b; };
@@ -113,32 +116,30 @@ struct Recorder {
     int i = segs.Find(key);
     if (i == segs.capacity) {
       segs.Resize(i + 1);
-      Seg*& slot = segs.data[i];
+      Seg**& arr = segs.data; Seg*& slot = arr[i];
       slot = Factory_CreateSegmentSet(4);
-      segs.data[i]->Obj_SetRefPairAndAssign(&key, lk);
+      arr[i]->Obj_SetRefPairAndAssign(&key, lk);
     }
     return i;
   }
   void Record(ResId* id, void* a2, int a3, void* a4, void* a5, int a6, void* a7, float a8);
 };
 
-__forceinline void Process(Recorder* r, ResId* id, void* a2, int a3, void* a4, void* a5, int a6, void* a7, float a8) {
+void Recorder::Record(ResId* id, void* a2, int a3, void* a4, void* a5, int a6, void* a7, float a8) {
+  if (id->a == g_nullResId.a && id->b == g_nullResId.b) return;
+
   Key key;
   key.a = 0;
   key.b = 0;
   ErrorLog log;
   Res* res = Resource_LoadAndPublish(id, &log);
-  bool b_ = res == 0 || log.count > 0; if (b_) return;
+  if (res == 0 || log.count > 0) return;
   key.a = res->ka;
   key.b = res->kb;
   Looked* lk = res->tbl.Table_LookupByHandle();
-  int i = r->GetSeg(key, lk);
+  int i = GetSeg(key, lk);
   Poke(lk);
-  r->segs.data[i]->RingBuffer_PushSample(res, a2, a3, a4, a5, a6, a7, a8);
+  if (lk == lk) {  segs.data[i]->RingBuffer_PushSample(res, a2, a3, a4, a5, a6, a7, a8);
+  return;
 }
-
-// FUNCTION: 008874a0
-void Recorder::Record(ResId* id, void* a2, int a3, void* a4, void* a5, int a6, void* a7, float a8) {
-  if (id->a == g_nullResId.a && id->b == g_nullResId.b) return;
-  Process(this, id, a2, a3, a4, a5, a6, a7, a8);
 }

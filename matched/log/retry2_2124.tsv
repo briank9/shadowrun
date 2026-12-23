@@ -1,0 +1,1 @@
+009d3c40	100.0	600	20	/O2 /Gy /arch:SSE	improved from 17.0%: rebuilt on the shape of the matched sibling 009d41a0 (while loops, inline FloorToInt, conditional for the used frames), phase, delta and pitch declared after the output pointers in that order, pitch step before the counter. Seconds are an estimate; compiles is the counted number of variants.

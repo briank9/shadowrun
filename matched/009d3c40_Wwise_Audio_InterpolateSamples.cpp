@@ -1,10 +1,14 @@
-// STATUS: 17.0% - unneeded volatile removed; NOFILE draft with cl 13.10 _mm_getcsr/_mm_setcsr/_mm_cvt_ss2si)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /arch:SSE
 // FUNCTION: 009d3c40
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE
 #include <xmmintrin.h>
 
-extern unsigned int g_mxcsrRestore;
+extern unsigned int g_uSavedRounding;
+
+static __forceinline int FloorToInt(float f) {
+    return _mm_cvtss_si32(_mm_load_ss(&f));
+}
 
 struct AudioBuf {
     float* pData;
@@ -38,94 +42,72 @@ struct Resampler {
 };
 
 int Resampler::Audio_InterpolateSamples(AudioBuf* pIn, AudioBuf* pOut, unsigned int uMaxFrames) {
-    unsigned int uMx = _mm_getcsr();
-    uMx = (uMx & 0xffffbfff) | 0x2000;
-    _mm_setcsr(uMx);
+    _mm_setcsr((_mm_getcsr() & ~0x4000) | 0x2000);
 
     unsigned int uInFrames = pIn->uValidFrames;
-    float fPitch = fCurPitch;
     float* pSrc = pIn->pData + uInOffset;
-    uMaxFrames -= uOutOffset;
-    float* pDstStart = pOut->pData + uOutOffset;
-    float* pDstEnd = pDstStart + uMaxFrames;
+    unsigned int uOutRem = uMaxFrames - uOutOffset;
+    float* pDst = pOut->pData + uOutOffset;
+    float* pDstEnd = pDst + uOutRem;
+    float* pDstStart = pDst;
+    float fPhase = pState->fPhase;
+    float fDelta = pState->fPitchDelta;
+    float fPitch = fCurPitch;
+    unsigned int uRamp = pState->uRampCount;
 
-    PitchState* ps = pState;
-    float fPhase = ps->fPhase;
-    float fDelta = ps->fPitchDelta;
-    unsigned int uRamp = ps->uRampCount;
-
-    float fTmp = fPhase;
-    int iIdx = _mm_cvt_ss2si(_mm_load_ss((const float*)&fTmp));
+    int iIdx = FloorToInt(fPhase);
     int iNext = iIdx + 1;
     float fFrac = fPhase - (float)iIdx;
-    float fLast = ps->fLastSample;
-    float* pDst = pDstStart;
+    float fLast = pState->fLastSample;
 
-    if (iNext == 0) {
-        do {
-            if (pDst >= pDstEnd) break;
-            if (uRamp < 0x400) {
-                uRamp++;
-                fPitch += fDelta;
-            }
-            float fOut = (pSrc[iNext] - fLast) * fFrac + fLast;
-            fPhase += fPitch;
-            fTmp = fPhase;
-            iIdx = _mm_cvt_ss2si(_mm_load_ss((const float*)&fTmp));
-            *pDst++ = fOut;
-            iNext = iIdx + 1;
-            fFrac = fPhase - (float)iIdx;
-        } while (iNext == 0);
+    while (iNext == 0 && pDst < pDstEnd) {
+        if (uRamp < 0x400) {
+            fPitch += fDelta;
+            ++uRamp;
+        }
+        *pDst++ = (pSrc[iNext] - fLast) * fFrac + fLast;
+        fPhase += fPitch;
+        iIdx = FloorToInt(fPhase);
+        iNext = iIdx + 1;
+        fFrac = fPhase - (float)iIdx;
     }
 
-    if (iNext < (int)uInFrames) {
-        do {
-            if (pDst >= pDstEnd) {
-                if (iNext < (int)uInFrames) goto done;
-                break;
-            }
-            if (uRamp < 0x400) {
-                uRamp++;
-                fPitch += fDelta;
-            }
-            float fS0 = pSrc[iIdx];
-            float fOut = (pSrc[iNext] - fS0) * fFrac + fS0;
-            fPhase += fPitch;
-            fTmp = fPhase;
-            iIdx = _mm_cvt_ss2si(_mm_load_ss((const float*)&fTmp));
-            *pDst++ = fOut;
-            iNext = iIdx + 1;
-            fFrac = fPhase - (float)iIdx;
-        } while (iNext < (int)uInFrames);
+    while (iNext < (int)uInFrames && pDst < pDstEnd) {
+        if (uRamp < 0x400) {
+            fPitch += fDelta;
+            ++uRamp;
+        }
+        float s0 = pSrc[iIdx];
+        *pDst++ = (pSrc[iNext] - s0) * fFrac + s0;
+        fPhase += fPitch;
+        iIdx = FloorToInt(fPhase);
+        iNext = iIdx + 1;
+        fFrac = fPhase - (float)iIdx;
     }
-    iNext = (int)uInFrames;
 
-done:
-    if (iNext != 0) {
-        pState->fLastSample = pSrc[iNext - 1];
-    }
-    float fUsed = (float)(unsigned int)iNext;
-    pState->fPhase = fPhase - fUsed;
+    unsigned int uUsed = (iNext < (int)uInFrames) ? (unsigned int)iNext : uInFrames;
+    if (uUsed != 0)
+        *(unsigned int*)&pState->fLastSample = *(unsigned int*)&pSrc[uUsed - 1];
+    pState->fPhase = fPhase - (float)uUsed;
     pState->fFrac = fFrac;
     pState->uRampCount = uRamp;
-    if (uRamp == 0x400) {
+    if (uRamp == 0x400)
         pState->bRampDone = 1;
-    }
     fCurPitch = fPitch;
     pState->fPitchInc = fPitch;
-    pIn->uValidFrames -= (unsigned short)iNext;
+
     unsigned int uOutDone = (unsigned int)(pDst - pDstStart);
+    pIn->uValidFrames -= (unsigned short)uUsed;
     pOut->uValidFrames = (unsigned short)(uOutOffset + uOutDone);
 
-    unsigned int uRestore = (_mm_getcsr() & 0xffff9fff) | g_mxcsrRestore;
-    _mm_setcsr(uRestore);
+    _mm_setcsr((_mm_getcsr() & ~0x6000) | g_uSavedRounding);
 
-    if ((unsigned int)iNext == uInFrames) {
+    if (uUsed == uInFrames)
         uInOffset = 0;
-    } else {
-        uInOffset += (unsigned int)iNext;
-    }
-    if (uOutDone == uMaxFrames) {
+    else
+        uInOffset += uUsed;
+
+    if (uOutDone == uOutRem) {
         uOutOffset = 0;
         return 0x2d;
     }

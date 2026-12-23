@@ -1,0 +1,1 @@
+0073a970	100.0	600	29	/O2 /Gy /EHsc /arch:SSE2	improved from 65.6%: plain upcast of the player pointer to its id base (gives the null test) instead of a call, flag copied as char, game pointer read once as volatile. Seconds are an estimate; compiles is the counted number of variants.

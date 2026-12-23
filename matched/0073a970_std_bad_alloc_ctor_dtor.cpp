@@ -1,5 +1,9 @@
-// STATUS: 65.6%
-// sr live session start (mislabelled std::bad_alloc::ctor_dtor): unless the game is in state 7 with the block flag,
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] Starts a quick match search for a local user: copies the id and cached data of the user, creates the game search object and sets the time stamp.
+// NOTE: The game pointer is read through a volatile cast, so that it is loaded after the store of the user index.
+// FUNCTION: 0073a970
+// quick match search start (mislabelled std::bad_alloc::ctor_dtor): unless the game is in state 7 with the block flag,
 // logs the user, copies the user's id/cache data, creates the game search object (new, 0x3f0 bytes) and the stamp.
 namespace std {
 class exception {
@@ -45,12 +49,11 @@ extern const char* g_userNames[];   // 0x10f5580
 struct Id { int a, b; };
 struct PlayerBase { char pad[0x48]; };
 struct Player : PlayerBase, Id { };
-__declspec(noinline) const Id* AsId(const Player* p) { return p; }
 struct Game { char pad[0x38]; Player players[4]; };
 extern Game* g_game;             // 0x1279fd8
 
 struct CacheEntry { char pad[0xc]; char b0c; char pad_d[3]; int f10; char pad_14[0xc4 - 0x14]; int fc4;
-  bool B() const { return b0c; } int F10() const { return f10; } int Fc4() const { return fc4; } };
+  char B() const { return b0c; } int F10() const { return f10; } int Fc4() const { return fc4; } };
 struct Cache { CacheEntry* GetOrCreate(const unsigned* idx); };   // 0x737990
 extern Cache g_cache;            // 0x1953dcc
 
@@ -108,7 +111,6 @@ struct SrLiveSession {
   void Restamp();                // 0x73a680
 };
 
-// FUNCTION: 0073a970
 void SrLiveSession::Start(const unsigned& idx) {
   if (g_netState == 7 && !g_netBlock) {
     LogChannel* ch = g_liveLog3;
@@ -116,14 +118,14 @@ void SrLiveSession::Start(const unsigned& idx) {
       LogLock();
       ch = g_liveLog3;
       if (!ch) {
-        static LogChannel s_ch3(3, "live");
+        static LogChannel s_ch3(3, "network:GameSearch");
         ch = &s_ch3;
         g_liveLog3 = ch;
       }
       LogUnlock();
     }
     if (ch->Enabled())
-      Log_FormatMessage(ch, "live session not started");
+      Log_FormatMessage(ch, "attempt to start quick match when we are already connected to game");
     return;
   }
   LogChannel* ch = g_liveLog1;
@@ -131,18 +133,18 @@ void SrLiveSession::Start(const unsigned& idx) {
     LogLock();
     ch = g_liveLog1;
     if (!ch) {
-      static LogChannel s_ch1(1, "live");
+      static LogChannel s_ch1(1, "network:GameSearch");
       ch = &s_ch1;
       g_liveLog1 = ch;
     }
     LogUnlock();
   }
   if (ch->Enabled())
-    Log_FormatMessage(ch, "live session start for %s", g_userNames[idx]);
+    Log_FormatMessage(ch, "quick match search starting using local user %s", g_userNames[idx]);
   f8 = 0;
   unsigned u = idx;
   user = u;
-  const Id* id = AsId(&g_game->players[u]);
+  Game* g = *(Game* volatile*)&g_game; const Player* pl = &g->players[u]; const Id* id = pl;
   id58 = id->a;
   id5c = id->b;
   b14 = false;

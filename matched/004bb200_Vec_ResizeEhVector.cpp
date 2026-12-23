@@ -1,5 +1,7 @@
-// STATUS: 67.4%
-// FLAGS: /O2 /Gy /EHsc /MD
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Updates an animation blend: collects the weighted source nodes of every channel, then samples and blends their poses for each entry and hands the result to the sink of the entry.
+// FUNCTION: 004bb200
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -111,7 +113,6 @@ struct Blender {
     }
 };
 
-// FUNCTION: 004bb200
 void Blender::Update()
 {
     int n = count;
@@ -119,13 +120,13 @@ void Blender::Update()
     lists.Reserve(n, lists.count);
     lists.count = n;
     for (int i = 0; i < n; i++) {
-        Accum(lists[i], 1.0f, nodes[i]);
+        NodeVec& v = lists[i]; Node* nd = nodes[i]; float total = 0.0f; AccumulateWeights(nd, v, 1.0f, total);
     }
     ChannelSet* cs = Channels();
-    Pose* p1 = cs->p1;
     Pose* p0 = cs->p0;
-    Pose* p3 = cs->p3;
+    Pose* p1 = cs->p1;
     Pose* p2 = cs->p2;
+    Pose* p3 = cs->p3;
     int ne = entries->count;
     for (int j = 0; j < ne; j++) {
         p3->f20 = 0;
