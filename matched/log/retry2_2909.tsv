@@ -1,0 +1,1 @@
+00b1b430	73.0	1430	1681	/O2 /Gy /GS- /EHs-c-	improved from 4.8%: rewritten from stock Havok types (broadPhaseUpdate, sweepAabb inline); 2135 of 2138 bytes; left: e/handles spill slots, timer stamp slots, x87 order in last add4 rows; local slot structs and other no-code knobs; compile budget of 80 far exceeded (count taken from printed sweep results)

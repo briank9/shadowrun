@@ -1,0 +1,1 @@
+00b1bcb0	85.5	490	96	/O2 /Gy /GS- /EHs-c-	improved from 6.6%: rewritten from the disassembly with stock Havok containers; size equal (2980); left: numSolved=0 store two instructions early, ebx load before instead of after the 00b1a510 call, one late cmp; two empty dummy blocks as no-code knobs; budget of 80 slightly exceeded
