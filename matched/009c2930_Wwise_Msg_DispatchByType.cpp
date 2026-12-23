@@ -1,10 +1,7 @@
-// TARGET: 0x009c2930
-// FUNCTION: 0x009c2930
+// STATUS: MATCH
+// NAME: Wwise::Msg_DispatchByType
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// NAME: Wwise::Msg_DispatchByType
-// STATUS: 24.3% (375/360B, initial cl 13.10 Wwise draft)
-
 struct ChildItem {
     unsigned char pad00[0x0c];
     int id0c; // 0x0c
@@ -21,20 +18,34 @@ struct TargetObj {
     void CallC(int param);  // 0x9aa5e0
 };
 
+struct Iterator {
+    ChildItem** p;
+    Iterator& operator++() { ++p; return *this; }
+    ChildItem*& operator*() const { return *p; }
+    bool operator!=(const Iterator& o) const { return p != o.p; }
+};
+struct ItemArray {
+    ChildItem** first; ChildItem** last;
+    Iterator Begin() const { Iterator i; i.p = first; return i; }
+    Iterator End() const { Iterator i; i.p = last; return i; }
+};
 struct ListObj {
     virtual void v0();
     virtual void v4();
     virtual void Release(); // 0x08
     unsigned char pad04[0x10];
-    ChildItem** begin;      // 0x14
-    ChildItem** end;        // 0x18
+    ItemArray items;        // 0x14
 };
 
+struct HashA { TargetObj* Find(int id); };   // 0x98ca80
+struct HashB { ListObj* Find(int id); };     // 0x98cb40
 struct HashTable {
-    unsigned char pad00[0x04];
-    TargetObj* FindA(int id); // 0x98ca80
-    unsigned char pad04[0x12c];
-    ListObj* FindB(int id);   // 0x98cb40
+    int pad00;
+    HashA m_nodes;                // +0x04
+    unsigned char pad05[0x12f];
+    HashB m_actions;              // +0x134
+    TargetObj* FindA(int id) { return m_nodes.Find(id); }
+    ListObj* FindB(int id) { return m_actions.Find(id); }
 };
 
 struct AudioMgr {
@@ -53,53 +64,49 @@ extern AudioMgr* g_audioMgr;   // 0x0195ae30
 struct MsgParam {
     unsigned char pad00[0x34];
     int gameObj; // 0x34
+    int Obj() const { return gameObj; }
 };
 
 struct MsgObj {
     unsigned char pad00[0x14];
     int msgType; // 0x14
+    int Type() const { return msgType; }
     unsigned char pad18[0x0c];
     int groupId; // 0x24
 
     int DispatchByType(MsgParam* param);
 };
 
+// FUNCTION: 0x009c2930
 int MsgObj::DispatchByType(MsgParam* param) {
     ListObj* list = g_hashTable->FindB(groupId);
-    if (list != 0) {
+    if (list) {
+        Iterator it = list->items.Begin();
+        Iterator e = list->items.End();
         int gameObj = param->gameObj;
-        for (ChildItem** it = list->begin; it != list->end; ++it) {
+        for (; it != e; ++it, e = list->items.End()) {
             ChildItem* item = *it;
             if (item->type == 0x4011) {
                 TargetObj* target = g_hashTable->FindA(item->id10);
                 if (msgType == 0x20081) {
                     g_audioMgr->RemoveA(item->id10, gameObj);
-                    if (target != 0) {
-                        target->CallA(gameObj);
-                        target->Release();
-                    }
+                    if (!target) continue;
+                    target->CallA(gameObj);
                 } else if (msgType == 0x30081) {
                     g_audioMgr->RemoveB(item->id10, gameObj, 1);
-                    if (target != 0) {
-                        target->CallB(gameObj);
-                        target->Release();
-                    }
+                    if (!target) continue;
+                    target->CallB(gameObj);
                 } else {
                     g_audioMgr->RemoveC(item->id10, gameObj, 0);
                     g_audioMgr->RemoveD(item->id10, gameObj, 0);
-                    if (target != 0) {
-                        target->CallC(gameObj);
-                        target->Release();
-                    }
+                    if (!target) continue;
+                    target->CallC(gameObj);
                 }
+                target->Release();
             } else {
-                if (msgType == 0x20081) {
-                    g_audioMgr->RemoveByOwnerA(item->id0c);
-                } else if (msgType == 0x30081) {
-                    g_audioMgr->RemoveByOwnerB(item->id0c);
-                } else {
-                    g_audioMgr->RemoveByOwnerC(item->id0c);
-                }
+                if (msgType == 0x20081) g_audioMgr->RemoveByOwnerA(item->id0c);
+                else if (msgType == 0x30081) g_audioMgr->RemoveByOwnerB(item->id0c);
+                else g_audioMgr->RemoveByOwnerC(item->id0c);
             }
         }
         list->Release();

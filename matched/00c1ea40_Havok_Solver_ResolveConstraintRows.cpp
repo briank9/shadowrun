@@ -1,9 +1,10 @@
-// STATUS: 98.6% (19.6% -> 98.6%)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // NAME: hkSimplexSolverSolve
 // DOES: [Physics] Moves the character proxy through the time step, sliding it along the surfaces that it touches.
 // NOTE: __declspec(noalias) on examineActiveConstraints is a codegen knob: it probably stands for the body being visible in the original source file.
 // FUNCTION: 00c1ea40
+// NOTE: J_ (x ? x : x) emits no code, it only fixes the x87 operand order of two products.
 typedef float hkReal;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define HK_REAL_EPSILON 1.192092896e-07f
@@ -14,10 +15,10 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
     __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline hkReal dot3(const hkVector4& a) const { return a.x * x + a.y * y + a.z * z; }
-    __forceinline hkReal dot4xyz1(const hkVector4& a) const { return (a.x * x) + a.y * y + a.z * z + w; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return a.x * x + (J_(&y)[0] * a.y) + a.z * z; }
+    __forceinline hkReal dot4xyz1(const hkVector4& a) const { return (a.x * x) + (a.y * y) + a.z * z + w; }
     __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { const hkReal s = r; x = a.x + b.x * s; y = a.y + b.y * s; z = a.z + b.z * s; w = a.w + b.w * s; }
-    __forceinline void addMul4(hkReal r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+    __forceinline void addMul4(hkReal r, const hkVector4& a) { x += r * J_(&a)->x; y += r * a.y; z += r * a.z; w += r * a.w; }
 };
 
 struct hkSurfaceConstraintInfo {
@@ -99,7 +100,7 @@ void Solver_ResolveConstraintRows(const hkSimplexSolverInput& input, hkSimplexSo
                 const hkSurfaceConstraintInfo& constraint = input.m_constraints[i];
 
                 hkVector4 relativeVel; relativeVel.setSub4(output.m_velocity, constraint.m_velocity);
-                hkReal relVel = -constraint.m_plane.dot3(relativeVel);
+                hkReal relVel = -relativeVel.dot3(constraint.m_plane);
                 if (relVel <= 0.0f) continue;
 
                 hkVector4 newPos; newPos.setAddMul4(output.m_position, constraint.m_velocity, -info.m_currentTime);

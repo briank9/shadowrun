@@ -1,0 +1,3 @@
+00b3d020	92.2	-	-	/O2 /Gy	unchanged: scalar column temporaries give the right frame but another product order; 392 of the variants did not compile (about 998 variants)
+00b58db0	97.6	-	-	/O2 /Gy	improved from 8.9%: left: first two products of the first unrolled copy in other order (about 849 variants)
+004b7c10	68.0	-	-	default	unchanged: tree iterator ++ defined noinline with its body in the file keeps guard.r over Release as in the original (370 of 372 bytes, 3 small places left) but check scores it 63.2%, so not installed (about 995 variants)

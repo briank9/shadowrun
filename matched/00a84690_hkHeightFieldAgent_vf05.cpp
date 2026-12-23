@@ -1,4 +1,4 @@
-// STATUS: 98.4% same length, all stack slots right; left: edi/ecx swapped in the first timerPush, `[edi+ecx]` base/index order, load order of the output normal x and y
+// STATUS: 99.5% same length, all stack slots and the x87 code right; left: edi/ecx swapped in the first timerPush and one `[edi+ecx]` base/index order
 // NOTE: the ?: with two identical arms in timerPush makes no code; it only raises the stack slot weight of the timer stamp.
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Collides a shape made of spheres with a height field (terrain) and adds, updates or removes the contact points.
@@ -93,11 +93,11 @@ __forceinline void hkVector4::_setRotatedInverseDir(const hkMatrix3& r, const hk
   t(3) = 0;
 }
 __forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v) {
-  hkReal v1 = v(1); hkReal v0 = v(0); hkReal v2 = v(2);
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
   hkVector4& t = *this;
   t(0) = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
-  t(1) = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
-  t(2) = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
+  t(1) = r(1,0)*v0 + (r(1,1)*v1) + r(1,2)*v2;
+  t(2) = r(2,0)*v0 + (r(2,1)*v1) + r(2,2)*v2;
   t(3) = 0;
 }
 __forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
@@ -218,7 +218,7 @@ static __forceinline void transformSpheres(const hkTransform& t, const hkSphere*
     hkVector4 pos;
     pos._setTransformedPosS(unaliased, spheresIn[i].m_pos);
     pos(3) = spheresIn[i].m_pos(3);
-    spheresOut[i].m_pos = pos;
+    J_(spheresOut)[i].m_pos = pos;
   } while (--i >= 0);
 }
 
@@ -256,7 +256,7 @@ void hkHeightFieldAgent::processCollision(const hkCdBody& bodyA, const hkCdBody&
       } else {
         hkProcessCdPoint& cpoint = *result.m_firstFreeContactPoint;
         hkVector4 pointB;
-        pointB._setAddMul4(sphere->m_pos, *out, -sphere->m_pos(3));
+        pointB._setAddMul4(sphere->getPosition(), *out, -sphere->getRadius());
         cpoint.m_contact.m_position._setTransformedPos(bodyB.getTransform(), pointB);
         cpoint.m_contact.m_separatingNormal._setMul3(bodyB.getTransform().m_rotation, *out);
         cpoint.m_contact.m_separatingNormal(3) = (*out)(3);

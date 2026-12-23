@@ -1,93 +1,96 @@
-// STATUS: 44.1%
-// FUNCTION: 0x009d4a30
+// STATUS: MATCH
+// NOTE: Tn() (x ? x : x) emits no code; it keeps ym2 as the first factor of the product.
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /G7 /arch:SSE
-
-struct AkAudioBuffer {
+// FLAGS: /O2 /Gy /arch:SSE /Op
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
+struct AudioBuf {
     float* pData;
     unsigned short uMaxFrames;
     unsigned short uValidFrames;
 };
 
-struct FilterParams {
-    float m_fMem[4];
-    unsigned char pad10[0x10];
-    float m_fB0;
-    float m_fB1;
-    float m_fA1;
-    float m_fA2;
-    float m_fCurFreq;
-    unsigned int pad34;
-    unsigned int m_uStep;
-    float m_fDeltaFreq;
-    unsigned int pad40;
-    bool m_bBypass;
-    bool pad45;
-    bool m_bDone;
+struct FilterState {
+    float m_fMem[4];     // 0x00..0x0c
+    float pad10[4];
+    float m_fB0;         // 0x20
+    float m_fB1;         // 0x24
+    float m_fA1;         // 0x28
+    float m_fA2;         // 0x2c
+    float m_fCurFreq;    // 0x30
+    unsigned int pad34;  // 0x34
+    unsigned int m_uStep;// 0x38
+    float m_fFreqDelta;  // 0x3c
+    unsigned int pad40;  // 0x40
+    unsigned char m_bBypass; // 0x44
+    unsigned char pad45;
+    unsigned char m_bDone;   // 0x46
 };
 
-struct Filter {
-    void* vtbl;
-    FilterParams* m_pParams;
+struct FilterObj {
+    unsigned int pad00;
+    FilterState* m_pState;
 
     void Filter_ComputeCoefficients(float in_fFreq);
-    unsigned int Filter_ProcessBlock(AkAudioBuffer* in_pBuffer);
+    unsigned int Filter_ProcessBlock(AudioBuf* in_pBuf);
 };
 
-unsigned int Filter::Filter_ProcessBlock(AkAudioBuffer* in_pBuffer) {
-    unsigned int uTotal = in_pBuffer->uValidFrames;
-    float* pfBuf = in_pBuffer->pData;
-    FilterParams* pParams = m_pParams;
-    unsigned int uRemaining = uTotal;
+// FUNCTION: 0x009d4a30
+unsigned int FilterObj::Filter_ProcessBlock(AudioBuf* in_pBuf) {
+    unsigned int uTotal = in_pBuf->uValidFrames;
+    float* pL = in_pBuf->pData;
+    FilterState* pState = m_pState;
+    unsigned int uRem = uTotal;
 
-    while (uRemaining != 0) {
-        unsigned int uFrames = (uRemaining > 0x80) ? 0x80 : uRemaining;
-        if (m_pParams->m_uStep < 8) {
-            Filter_ComputeCoefficients(m_pParams->m_fCurFreq);
-            m_pParams->m_fCurFreq += m_pParams->m_fDeltaFreq;
-            m_pParams->m_uStep++;
+    while (uRem != 0) {
+        unsigned int uBlock = (uRem > 0x80) ? 0x80 : uRem;
+
+        if (m_pState->m_uStep < 8) {
+            Filter_ComputeCoefficients(m_pState->m_fCurFreq);
+            m_pState->m_fCurFreq += m_pState->m_fFreqDelta;
+            m_pState->m_uStep++;
         }
-        if (!m_pParams->m_bBypass) {
-            float fA1 = pParams->m_fA1;
-            float fX1 = pParams->m_fMem[0];
-            float fX2 = pParams->m_fMem[1];
-            float fY1 = pParams->m_fMem[2];
-            float fY2 = pParams->m_fMem[3];
-            float fB0 = pParams->m_fB0;
-            float fB1 = pParams->m_fB1;
-            float fA2 = pParams->m_fA2;
-            if (uFrames > 0) {
-                unsigned int uCount = uFrames;
+
+        if (!m_pState->m_bBypass) {
+
+            float xm1 = pState->m_fMem[0];
+            float xm2 = pState->m_fMem[1];
+            float ym1 = pState->m_fMem[2];
+            float ym2 = pState->m_fMem[3];
+            float fB0 = pState->m_fB0;
+            float fB1 = pState->m_fB1;
+            float fA1 = pState->m_fA1;
+            if (uBlock > 0) {
+                unsigned int uCount = uBlock;
                 do {
-                    float fOut = (*pfBuf + fX2) * fB0;
-                    fOut += fB1 * fX1;
-                    fOut += fY2 * fA2;
-                    fOut += fA1 * fY1;
-                    fX2 = fX1;
-                    fX1 = *pfBuf;
-                    fY2 = fY1;
-                    fY1 = fOut;
-                    *pfBuf++ = fOut;
+                    float s1 = (*pL + xm2) * fB0 + fB1 * xm1;
+                    xm2 = xm1;
+                    xm1 = *pL;
+                    float fOut = (Tn(ym2) * pState->m_fA2 + s1) + fA1 * ym1;
+                    *pL = fOut;
+                    pL++;
+                    ym2 = ym1;
+                    ym1 = fOut;
                 } while (--uCount);
             }
-            pParams->m_fMem[0] = fX1;
-            pParams->m_fMem[1] = fX2;
-            pParams->m_fMem[2] = fY1;
-            pParams->m_fMem[3] = fY2;
+            pState->m_fMem[0] = xm1;
+            pState->m_fMem[1] = xm2;
+            pState->m_fMem[2] = ym1;
+            pState->m_fMem[3] = ym2;
         } else {
-            if (uFrames >= 2) {
-                m_pParams->m_fMem[0] = pfBuf[uFrames - 1];
-                m_pParams->m_fMem[1] = pfBuf[uFrames - 2];
-                m_pParams->m_fMem[2] = pfBuf[uFrames - 1];
-                m_pParams->m_fMem[3] = pfBuf[uFrames - 2];
+            if (uBlock >= 2) {
+                m_pState->m_fMem[0] = pL[uBlock - 1];
+                m_pState->m_fMem[1] = pL[uBlock - 2];
+                m_pState->m_fMem[2] = pL[uBlock - 1];
+                m_pState->m_fMem[3] = pL[uBlock - 2];
             }
-            pfBuf += uFrames;
+            pL += uBlock;
         }
-        uRemaining -= uFrames;
+
+        uRem -= uBlock;
     }
 
-    if (m_pParams->m_uStep == 8) {
-        m_pParams->m_bDone = true;
+    if (m_pState->m_uStep == 8) {
+        m_pState->m_bDone = 1;
     }
     return uTotal;
 }

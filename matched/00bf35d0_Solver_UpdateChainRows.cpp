@@ -1,4 +1,4 @@
-// STATUS: 99.3% chain solver (forward and backward pass), same length; left: two fld/fadd pairs in the impulse body and the base/index order of two offset loads
+// STATUS: 99.6% chain solver (forward and backward pass), same length; left: one fld/fmul pair in the impulse body and the base/index order of two offset loads
 // NOTE: unused references to g_unusedReal are no-code knobs for the x87 operand order, probably not original source.
 // FLAGS: /O2 /Gy
 extern float g_unusedReal;
@@ -65,8 +65,8 @@ static __forceinline void applyImpulse(float s, const Jac* j, Body* ba, Body* bb
     linB.sub3(lb);
     ta.mul3(ja);
     tb.mul3(jb);
-    { hkReal* p = &angA.x; const hkReal* q = &angA.x; const hkReal* r = &ta.x; p[0] = q[0] + r[0]; p[1] = q[1] + r[1]; p[2] = angA.z + r[2]; }
-  { hkReal* p = &angB.x; const hkReal* q = &angB.x; const hkReal* r = &tb.x; p[0] = q[0] + r[0]; p[1] = q[1] + r[1]; p[2] = q[2] + r[2]; }
+    { hkReal* p = &angA.x; const hkReal* q = &angA.x; const hkReal* r = &ta.x; p[0] = q[0] + r[0]; p[1] = q[1] + r[1]; { const hkReal n = q[2]; p[2] = n + r[2]; } }
+  { hkReal* p = &angB.x; const hkReal* q = &angB.x; const hkReal* r = &tb.x; p[0] = q[0] + r[0]; p[1] = q[1] + r[1]; angB.z += tb.z; }
   *acc += s;
 }
 // FUNCTION: 00bf35d0

@@ -1,139 +1,146 @@
-// STATUS: PARTIAL (12.0%)
-// FUNCTION: 0x00b17a00
-// FLAGS: /O2 /Gy /GS-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+typedef float hkReal;
+typedef unsigned char hkUchar;
+typedef unsigned short hkUint16;
+extern unsigned long g_hkThreadMemoryTls;                // 0x195b754
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+struct hkThreadMemory { void* allocateChunk(int nbytes, int cls); };  // 0xa49c70
+struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };  // 0xa4dc60
 
-struct hkAgentNnEntry;
-struct hkLinkedCollidable;
-
-struct hkAgentNnMachine {
-    char pad00[0x16a0];
-    typedef void (__cdecl *CreateFn)(const void* input, hkAgentNnEntry* entry, void* agentData);
-    struct Entry {
-        CreateFn m_createFunc; // +0x00
-        char pad04[0x20];
-        int m_isLarge;         // +0x24
-        char pad28[0x18];
-    };
-    Entry m_table[16];         // +0x16a0
-    unsigned char m_response[9 * 9]; // +0x1aa0
-    char pad1af1[0x0f];
-    char m_materials[16 * 0x3c]; // +0x1b00
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    void setZero4() { x = y = z = w = 0; }
 };
-
-struct hkProcessCollisionInput {
-    hkAgentNnMachine* m_dispatcher; // +0x00
-    char pad04[0x2c];
-    void* m_collisionQualityInfo;   // +0x30
+struct hkTransform {
+    hkVector4 m_col0, m_col1, m_col2, m_translation;
+    void setMulInverseMul(const hkTransform& bTa, const hkTransform& bTc);  // 0xb3d020
 };
-
-struct hkAgentNnEntry {
-    unsigned char m_streamCommand; // +0x00
-    unsigned char m_agentIndex;    // +0x01
-    unsigned char pad02;
-    unsigned char m_numContactMgrs;// +0x03
-    char pad04[4];
-    unsigned short m_agentIndexA;  // +0x08
-    unsigned short m_agentIndexB;  // +0x0a
-    void* m_contactMgr;            // +0x0c
-    unsigned char m_collisionQualityIndex; // +0x10
-    char pad11[3];
-    hkLinkedCollidable* m_collidableA; // +0x14
-    hkLinkedCollidable* m_collidableB; // +0x18
-    float m_maxImpulse;            // +0x1c
-    float m_vec[4];                // +0x20
-    char m_agentData[0x40];        // +0x30
-};
-
-struct hkAgentLink {
-    hkAgentNnEntry* m_entry;
-    hkLinkedCollidable* m_other;
-};
-
-struct hkArrayBase {
-    hkAgentLink* m_data;
+template <class T> struct hkArray {
+    T* m_data;
     int m_size;
-    unsigned int m_cap;
-
-    void _reserveOne();
-    __forceinline hkAgentLink& expandOne() {
-        if (m_size == (int)(m_cap & 0x3fffffff)) {
-            _reserveOne();
-        }
+    int m_capacityAndFlags;
+    int getSize() const { return m_size; }
+    __forceinline T& expandOne() {
+        if (m_size == (m_capacityAndFlags & 0x3fffffff)) hkArrayUtil::_reserveMore(this, sizeof(T));
         return m_data[m_size++];
     }
+    __forceinline void pushBack(const T& v) {
+        if (m_size == (m_capacityAndFlags & 0x3fffffff)) hkArrayUtil::_reserveMore(this, sizeof(T));
+        m_data[m_size++] = v;
+    }
+    T& back() { return m_data[m_size - 1]; }
 };
 
+struct hkAgentNnTrack {
+    unsigned m_bytesUsedInLastSector;
+    hkArray<char*> m_sectors;
+};
+struct hkLinkedCollidable;
+struct hkAgentNnEntry {
+    hkUchar m_streamCommand;               // +0x00
+    hkUchar m_agentType;                   // +0x01
+    hkUchar m_nnTrackType;                 // +0x02
+    hkUchar m_size;                        // +0x03
+    int pad4;
+    hkUint16 m_agentIndexOnCollidable[2];  // +0x08
+    void* m_contactMgr;                    // +0x0c
+    char m_collisionQualityIndex;          // +0x10
+    hkLinkedCollidable* m_collidable[2];   // +0x14
+    hkReal m_time;                         // +0x1c
+    hkVector4 m_separatingNormal;          // +0x20
+};
+struct CollisionEntry { hkAgentNnEntry* m_agentEntry; hkLinkedCollidable* m_partner; };
 struct hkLinkedCollidable {
-    char pad00[0x08];
-    void* m_motion;                // +0x08
-    char pad0c[0x0e];
-    unsigned short m_qualityType;  // +0x1a
-    char pad1c[0x08];
-    hkArrayBase m_collisionEntries;// +0x24
+    int pad0[2];
+    const hkTransform* m_motion;           // +0x08
+    char padc[0x0e];
+    hkUint16 m_qualityType;                // +0x1a
+    char pad1c[8];
+    hkArray<CollisionEntry> m_collisionEntries;  // +0x24
 };
-
-__declspec(align(16)) struct hkAgentInput {
-    hkLinkedCollidable* m_bodyA;
-    hkLinkedCollidable* m_bodyB;
-    hkProcessCollisionInput* m_input;
+struct hkCollisionAgentInput;
+struct AgentFuncs {
+    void (*m_createFunc)(const hkCollisionAgentInput& input, hkAgentNnEntry* entry, void* agentData);
+    char pad04[0x20];
+    int m_useSepNormal;                    // +0x24
+    char pad28[0x18];
+};
+struct CollisionQuality { char pad[0x3c]; };
+struct hkCollisionDispatcher {
+    char pad00[0x16a0];
+    AgentFuncs m_agent3Func[16];           // +0x16a0
+    char m_qualityTable[9][9];             // +0x1aa0
+    char pad1af1[0x0f];
+    CollisionQuality m_qualities[16];      // +0x1b00
+};
+struct hkProcessCollisionInput {
+    hkCollisionDispatcher* m_dispatcher;   // +0x00
+    char pad04[0x2c];
+    CollisionQuality* m_collisionQualityInfo;  // +0x30
+};
+struct hkCollisionAgentInput {
+    const hkLinkedCollidable* m_bodyA;
+    const hkLinkedCollidable* m_bodyB;
+    const hkProcessCollisionInput* m_input;
     void* m_contactMgr;
-    int pad10[12];
-    void computeTransform(void* a, void* b);
+    hkTransform m_aTb;
 };
 
-extern "C" hkAgentNnEntry* __cdecl hkAgentNnTrack_allocEntry(int track);
-
-extern "C" hkAgentNnEntry* __cdecl hk_00b17a00(
-    int track,
-    hkLinkedCollidable* bodyA,
-    hkLinkedCollidable* bodyB,
-    int agentType,
-    hkProcessCollisionInput* input,
-    void* contactMgr)
+// Own copy of 00b17860: it is static in the original file, so its argument arrives in edi.
+static __declspec(noinline) hkAgentNnEntry* hkAgentNnTrack_allocEntry(hkAgentNnTrack* track)
 {
-    hkAgentNnMachine* disp = input->m_dispatcher;
+    unsigned used = track->m_bytesUsedInLastSector;
+    if (used < 0x200) {
+        char* e = track->m_sectors.m_data[track->m_sectors.m_size - 1] + used;
+        track->m_bytesUsedInLastSector = used + 0x80;
+        return (hkAgentNnEntry*)e;
+    }
+    char* sector = (char*)((hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls))->allocateChunk(0x200, 0x25);
+    hkArray<char*>* a = &track->m_sectors;
+    if (a->m_size == (a->m_capacityAndFlags & 0x3fffffff)) hkArrayUtil::_reserveMore(a, 4);
+    a->m_data[a->m_size] = sector;
+    a->m_size++;
+    track->m_bytesUsedInLastSector = 0x80;
+    return (hkAgentNnEntry*)sector;
+}
+
+// FUNCTION: 00b17a00
+hkAgentNnEntry* hkAgentNnMachine_CreateAgent(hkAgentNnTrack* track, hkLinkedCollidable* collA, hkLinkedCollidable* collB, int agentType, hkProcessCollisionInput* input, void* mgr)
+{
+    hkCollisionDispatcher* dispatcher = input->m_dispatcher;
     hkAgentNnEntry* entry = hkAgentNnTrack_allocEntry(track);
-    entry->m_contactMgr = contactMgr;
-    entry->m_collidableA = bodyA;
-    entry->m_collidableB = bodyB;
-    entry->m_agentIndexA = (unsigned short)bodyA->m_collisionEntries.m_size;
-    entry->m_agentIndexB = (unsigned short)bodyB->m_collisionEntries.m_size;
+    entry->m_contactMgr = mgr;
+    entry->m_collidable[0] = collA;
+    entry->m_collidable[1] = collB;
+    entry->m_agentIndexOnCollidable[0] = hkUint16(collA->m_collisionEntries.getSize());
+    entry->m_agentIndexOnCollidable[1] = hkUint16(collB->m_collisionEntries.getSize());
+    CollisionEntry& ea = collA->m_collisionEntries.expandOne();
+    CollisionEntry& eb = collB->m_collisionEntries.expandOne();
+    ea.m_agentEntry = entry;
+    eb.m_agentEntry = entry;
+    ea.m_partner = collB;
+    eb.m_partner = collA;
 
-    hkAgentLink& linkA = bodyA->m_collisionEntries.expandOne();
-    hkAgentLink& linkB = bodyB->m_collisionEntries.expandOne();
+    hkCollisionAgentInput in;
+    in.m_contactMgr = entry->m_contactMgr; in.m_bodyA = collA; in.m_bodyB = collB; in.m_input = input;
+    in.m_aTb.setMulInverseMul(*collA->m_motion, *collB->m_motion);
 
-    linkA.m_entry = entry;
-    linkB.m_entry = entry;
-    linkA.m_other = bodyB;
-    linkB.m_other = bodyA;
-
-    hkAgentInput ai;
-    ai.m_bodyA = bodyA;
-    ai.m_bodyB = bodyB;
-    ai.m_input = input;
-    ai.m_contactMgr = entry->m_contactMgr;
-    ai.computeTransform(bodyA->m_motion, bodyB->m_motion);
-
-    char q = disp->m_response[bodyA->m_qualityType * 9 + bodyB->m_qualityType];
-    entry->m_collisionQualityIndex = q;
-    input->m_collisionQualityInfo = disp->m_materials + (int)q * 0x3c;
-    entry->m_agentIndex = (unsigned char)agentType;
+    entry->m_collisionQualityIndex = input->m_dispatcher->m_qualityTable[collA->m_qualityType][collB->m_qualityType];
+    input->m_collisionQualityInfo = &input->m_dispatcher->m_qualities[entry->m_collisionQualityIndex];
+    entry->m_agentType = (hkUchar)agentType;
 
     void* agentData;
-    if (disp->m_table[agentType].m_isLarge != 0) {
+    if (dispatcher->m_agent3Func[agentType].m_useSepNormal) {
         entry->m_streamCommand = 4;
-        entry->m_maxImpulse = -1.0f;
-        entry->m_vec[3] = 0.0f;
-        entry->m_vec[2] = 0.0f;
-        entry->m_vec[1] = 0.0f;
-        entry->m_vec[0] = 0.0f;
-        agentData = entry->m_agentData;
+        entry->m_time = -1.0f;
+        entry->m_separatingNormal.setZero4();
+        agentData = entry + 1;
     } else {
         entry->m_streamCommand = 2;
-        agentData = entry->m_vec;
+        agentData = &entry->m_separatingNormal;
     }
-
-    disp->m_table[entry->m_agentIndex].m_createFunc(&ai, entry, agentData);
-    entry->m_numContactMgrs = 0x80;
+    dispatcher->m_agent3Func[entry->m_agentType].m_createFunc(in, entry, agentData);
+    entry->m_size = 0x80;
     return entry;
 }

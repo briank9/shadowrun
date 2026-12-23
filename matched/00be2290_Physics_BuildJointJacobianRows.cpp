@@ -1,4 +1,4 @@
-// STATUS: 97.1% whole structure, registers and length agree; left: five x87 operand pairs (fld/fmul order in the two mul4 and the first add of the sum)
+// STATUS: 98.5% whole structure, registers and length agree; left: two x87 operand pairs (x of the first and z of the second mul4)
 // DOES: [Physics] Builds the three Jacobian rows (one per axis) of a joint between two pivots and advances the output pointer.
 // NOTE: padU() (unused references) and J_ (same value in both arms) are no-code knobs for the x87 operand order, probably not original source.
 // FLAGS: /O2 /Gy
@@ -17,8 +17,8 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void set3(const hkVector4& v) { x = v.x; y = v.y; z = v.z; }
   __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; }
   __forceinline void mul4(const hkVector4& a) { x = a.x * x; y = a.y * y; z = a.z * z; }
-  __forceinline void mul4A(const hkVector4& a) { x = J_(&x)[0] * a.x; y = a.y * y; z = a.z * z; }
-  __forceinline void mul4B(const hkVector4& a) { x = a.x * x; y = a.y * y; z = a.z * z; }
+  __forceinline void mul4A(const hkVector4& a) { x = a.x * x; y = (a.y * y); z = a.z * z;  }
+  __forceinline void mul4B(const hkVector4& a) { x = a.x * x; y = a.y * y; z = a.z * z;  }
   __forceinline void add4(const hkVector4& a) { x = a.x + x; y = a.y + y; z = a.z + z; }
   __forceinline float hadd4() const { return x + y + z + w; }
 };

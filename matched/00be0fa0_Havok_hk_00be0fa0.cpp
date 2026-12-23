@@ -1,9 +1,12 @@
-// STATUS: 98.4% ball-and-socket builder with force limit, force-inlines the body of 00be2600; same length, left: two x87 operand pairs (maxForce * tau, x of the first interpolation)
+// STATUS: 99.2% ball-and-socket builder with force limit, force-inlines the body of 00be2600; same length, left: two x87 operand pairs (maxForce * tau, z of the first mul4)
 // NOTE: unused references to g_unusedReal are no-code knobs for the x87 operand order, probably not original source.
 // FLAGS: /O2 /Gy
+// NOTE: J_ (x ? x : x) emits no code; mul4A and mul4B are one source function, written twice only for the operand order of the y product.
 #include <math.h>
 typedef float hkReal;
 extern float g_unusedReal;
+__forceinline void padU() { const float& u = g_unusedReal; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 namespace hkMath {
     inline hkReal sqrt(hkReal r) { return sqrtf(r); }
     inline hkReal sqrtInverse(hkReal r) { return 1.0f / sqrtf(r); }
@@ -14,12 +17,15 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
     __forceinline void operator=(const hkVector4& v) { x = v(0); y = v(1); z = v(2); w = v(3); }
-    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) { const hkReal s = 1.0f - t; (*this)(0) = s * a(0) + t * b(0); (*this)(1) = s * a(1) + t * b(1); (*this)(2) = s * a(2) + t * b(2); (*this)(3) = s * a(3) + t * b(3); }
+    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) { const hkReal s = 1.0f - t; (*this)(0) = s * J_(&a)->x + t * b(0); (*this)(1) = s * a(1) + t * b(1); (*this)(2) = s * a(2) + t * b(2); (*this)(3) = s * a(3) + t * b(3); }
+    __forceinline void setInterpolate4B(const hkVector4& a, const hkVector4& b, hkReal t) { const hkReal s = 1.0f - t; (*this)(0) = s * a(0) + t * b(0); (*this)(1) = s * a(1) + t * b(1); (*this)(2) = s * a(2) + t * b(2); (*this)(3) = s * a(3) + t * b(3); }
     __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b(0); (*this)(1) = a(1) - b(1); (*this)(2) = a(2) - b(2); (*this)(3) = a(3) - b(3); }
     __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) * b(0); (*this)(1) = a(1) * b(1); (*this)(2) = a(2) * b(2); (*this)(3) = a(3) * b(3); }
     __forceinline void setMul4(hkReal r, const hkVector4& a) { (*this)(0) = r * a.x; (*this)(1) = r * a.y; (*this)(2) = r * a.z; (*this)(3) = r * a.w; }
     __forceinline void mul4(const hkVector4& a) {const float& zu1 = g_unusedReal;  (*this)(0) = a(0) * (*this)(0); (*this)(1) = a(1) * (*this)(1); (*this)(2) = a(2) * (*this)(2); (*this)(3) = a(3) * (*this)(3); }
+    __forceinline void mul4A(const hkVector4& a) { padU(); (*this)(0) = a(0) * (*this)(0); (*this)(1) = J_(&a)->y * (*this)(1); (*this)(2) = a(2) * (*this)(2); (*this)(3) = a(3) * (*this)(3); }
+    __forceinline void mul4B(const hkVector4& a) { padU(); (*this)(0) = a(0) * (*this)(0); (*this)(1) = (a(1) * (*this)(1)); (*this)(2) = a(2) * (*this)(2); (*this)(3) = a(3) * (*this)(3); }
     __forceinline void mul4(const hkReal& r) { x *= r; y *= r; z *= r; w *= r; }
     __forceinline void add4(const hkVector4& a) { (*this)(0) = (*this)(0) + a(0); (*this)(1) = (*this)(1) + a(1); (*this)(2) = (*this)(2) + a(2); (*this)(3) = (*this)(3) + a(3); }
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
@@ -89,8 +95,8 @@ __forceinline void buildRow(const hkVector4& pivotA, const hkVector4& pivotB, co
     { hkVector4 c; c.setCross(dir, rB); setAngular(jac->m_angular[1], b, c); }
     hkVector4 t0; t0.setMul4(jac->m_angular[0], jac->m_angular[0]);
     hkVector4 t1; t1.setMul4(jac->m_angular[1], jac->m_angular[1]);
-    t0.mul4(a.m_invMasses);
-    t1.mul4(b.m_invMasses);
+    t0.mul4A(a.m_invMasses);
+    t1.mul4B(b.m_invMasses);
     t0.add4(t1);
     t0.w = b.m_invMasses.w + a.m_invMasses.w;
     const hkReal sum = t0.horizontalAdd4();
@@ -113,7 +119,7 @@ void buildJacobianWithLimit(const hkVector4& pivotA, const hkVector4& pivotB, hk
     {
         const hkReal f = hkMath::sqrt(hkMath::sqrt(maxLen / len));
         hkVector4 pA; pA.setInterpolate4(a->m_centerOfMass, pivotA, f);
-        hkVector4 pB; pB.setInterpolate4(b->m_centerOfMass, pivotB, f);
+        hkVector4 pB; pB.setInterpolate4B(b->m_centerOfMass, pivotB, f);
         hkp1Lin2AngJacobian* jac = out; const hkVector4* d = g_identityRows;
         for (int i = 0; i < 3; i++, d++, jac++) buildRow(pA, pB, *d, in, *a, *b, jac);
         out[0].m_linear.w = rhs(0) * f; out[1].m_linear.w = rhs(1) * f; out[2].m_linear.w = rhs(2) * f;

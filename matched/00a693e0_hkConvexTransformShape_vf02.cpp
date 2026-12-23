@@ -1,4 +1,4 @@
-// STATUS: 98.5% stock Havok inlines; one fld/fmul operand order at the second component of the scaling left
+// STATUS: MATCH
 // NOTE: J_ (x ? x : x) emits no code, it only fixes the x87 operand roles
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 typedef float hkReal;
@@ -6,7 +6,7 @@ struct hkMatrix3;
 struct hkTransform;
 __declspec(align(16)) struct hkVector4 {
   hkReal x, y, z, w;
-  __forceinline void setMul4(const hkReal& s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
+  __forceinline void setMul4(const hkReal& r, const hkVector4& a) { const hkReal s = r; x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
   __forceinline hkVector4() {}
   __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
   inline hkReal& operator()(int i) { return (&x)[i]; }

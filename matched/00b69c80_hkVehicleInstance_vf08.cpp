@@ -1,69 +1,84 @@
-// STATUS: PARTIAL (34.3%)
-// FLAGS: /O2 /Ob1 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-struct __declspec(align(16)) hkVec4_b6 {
-    float x, y, z, w;
+// STATUS: MATCH
+// NOTE: the local references 'unusedTransform' and 'pos' emit no code; they fix the x87 load order.
+// FLAGS: /O2 /Gy
+typedef float hkReal;
+struct hkTransform;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    hkReal& operator()(int i) { return (&x)[i]; }
+    const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void addMul4(hkReal rs, const hkVector4& a)
+    {
+        hkReal r = hkReal(rs);
+        x += r * a.x;
+        y += r * a.y;
+        z += r * a.z;
+        w += r * a.w;
+    }
+    __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
 };
-
-struct hkQuat_b6 {
-    float x, y, z, w;
-    void setAxisAngle(const hkVec4_b6& axis, float angle); // 0xb3d450
-    void setMul(const hkQuat_b6& a, const hkQuat_b6& b);   // 0x61bff0
+struct __declspec(align(16)) hkQuaternion {
+    hkVector4 m_vec;
+    hkQuaternion() {}
+    void setAxisAngle(const hkVector4& axis, hkReal angle);        // 0xb3d450
+    void setMul(const hkQuaternion& a, const hkQuaternion& b);     // 0x61bff0
 };
-
-struct hkWheelInfo_b6 {
+struct hkRotation {
+    hkVector4 m_col0, m_col1, m_col2;
+    const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+    const hkReal& operator()(int r, int c) const { return (&m_col0)[c](r); }
+};
+struct hkTransform : hkRotation {
+    hkVector4 m_translation;
+    const hkRotation& getRotation() const { return *this; }
+};
+__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v)
+{
+    hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+    hkVector4& d = *this;
+    d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+    d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
+    d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+    d(3) = 0;
+}
+struct WheelInfo {
     char pad0[0x50];
-    float m_suspensionLength; // +0x50
+    hkReal m_currentSuspensionLength;   // +0x50
     char pad54[0x0c];
-    hkVec4_b6 m_dirWS;        // +0x60
-    hkVec4_b6 m_spinAxisCS;   // +0x70
+    hkVector4 m_suspensionDirectionWs;  // +0x60
+    hkVector4 m_spinAxisCs;             // +0x70
     char pad80[0x10];
-    hkQuat_b6 m_wheelRotCS;   // +0x90
+    hkQuaternion m_steeringOrientationChassisSpace; // +0x90
     char pada0[0x04];
-    float m_spinAngle;        // +0xa4
+    hkReal m_spinAngle;                 // +0xa4
     char pada8[0x18];
-}; // size 0xc0
-
-struct hkChassis_b6 {
+};
+struct hkRigidBody {
     char pad0[0xb0];
-    float m_m[3][4];       // +0xb0..+0xdf
-    hkVec4_b6 m_t;         // +0xe0..+0xef
+    hkTransform m_transform;            // +0xb0
     char padf0[0x30];
-    hkQuat_b6 m_rot;       // +0x120
+    hkQuaternion m_rotation;            // +0x120
+    const hkTransform& getTransform() const { return m_transform; }
+    const hkQuaternion& getRotation() const { return m_rotation; }
 };
-
-struct hkHardPoint_b6 {
-    char pad0[0x08];
-    struct Entry {
-        float x, y, z;
-        float pad[9];
-    }* m_entries; // size 0x30
-};
-
+struct WheelSuspension { hkVector4 m_hardpointChassisSpace; hkVector4 m_directionChassisSpace; hkReal m_length; };
+struct hkVehicleSuspension { char pad0[8]; WheelSuspension* m_wheelParams; };
 struct hkVehicleInstance {
     char pad0[0x48];
-    hkWheelInfo_b6* m_wheels; // +0x48
-
-    void vf08(const hkChassis_b6* chassis, const hkHardPoint_b6* hp, int idx, hkVec4_b6* outPos, hkQuat_b6* outRot);
+    WheelInfo* m_wheelsInfo; // +0x48
+    void calcCurrentPositionAndRotation(const hkRigidBody* chassis, const hkVehicleSuspension* suspension, int wheelNo, hkVector4& posOut, hkQuaternion& rotOut);
 };
-
+template<class T> __forceinline T max2(T x, T y) { return x > y ? x : y; }
 // FUNCTION: 00b69c80
-void hkVehicleInstance::vf08(const hkChassis_b6* chassis, const hkHardPoint_b6* hp, int idx, hkVec4_b6* outPos, hkQuat_b6* outRot) {
-    const hkWheelInfo_b6& w = m_wheels[idx];
-    __declspec(align(16)) hkQuat_b6 spin;
-    spin.setAxisAngle(w.m_spinAxisCS, -w.m_spinAngle);
-    __declspec(align(16)) hkQuat_b6 tmp;
-    tmp.setMul(chassis->m_rot, w.m_wheelRotCS);
-    outRot->setMul(tmp, spin);
-    float susp = w.m_suspensionLength;
-    susp = (susp < 0.0) ? 0.0f : susp;
-    const hkHardPoint_b6::Entry& e = hp->m_entries[idx];
-    float ex = e.x, ey = e.y, ez = e.z;
-    outPos->x = ex * chassis->m_m[0][0] + ey * chassis->m_m[1][0] + ez * chassis->m_m[2][0] + chassis->m_t.x;
-    outPos->y = ex * chassis->m_m[0][1] + ey * chassis->m_m[1][1] + ez * chassis->m_m[2][1] + chassis->m_t.y;
-    outPos->z = ex * chassis->m_m[0][2] + ey * chassis->m_m[1][2] + ez * chassis->m_m[2][2] + chassis->m_t.z;
-    outPos->w = 0.0f;
-    outPos->x = outPos->x + susp * w.m_dirWS.x;
-    outPos->y = w.m_dirWS.y * susp + outPos->y;
-    outPos->z = w.m_dirWS.z * susp + outPos->z;
-    outPos->w = susp * w.m_dirWS.w + outPos->w;
+void hkVehicleInstance::calcCurrentPositionAndRotation(const hkRigidBody* chassis, const hkVehicleSuspension* suspension, int wheelNo, hkVector4& posOut, hkQuaternion& rotOut)
+{
+    const WheelInfo& info = m_wheelsInfo[wheelNo];
+    hkQuaternion spin; spin.setAxisAngle(info.m_spinAxisCs, -info.m_spinAngle);
+    hkQuaternion tmp; tmp.setMul(chassis->getRotation(), info.m_steeringOrientationChassisSpace);
+    rotOut.setMul(tmp, spin);
+    hkReal len = max2(0.0f, info.m_currentSuspensionLength);
+    const hkTransform& unusedTransform = chassis->getTransform();
+
+    hkVector4& pos = posOut; pos._setTransformedPos(chassis->getTransform(), suspension->m_wheelParams[wheelNo].m_hardpointChassisSpace);
+    posOut.addMul4(len, info.m_suspensionDirectionWs);
 }

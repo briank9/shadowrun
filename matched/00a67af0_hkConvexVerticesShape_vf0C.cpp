@@ -1,53 +1,28 @@
-// STATUS: PARTIAL (1.1%)
-// FLAGS: /O2 /Gy /EHs-c- /MT
-struct hkVec4_a67af0 {
-    float x, y, z;
-    unsigned int w;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    hkReal& operator()(int i) { return (&x)[i]; }
+    const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void setInt24W(int i) { *(int*)&w = i | 0x3f000000; }
+    void set(hkReal a, hkReal b, hkReal c) { x = a; y = b; z = c; }
 };
-
-struct hkFourTransposedPoints {
-    float x[4];
-    float y[4];
-    float z[4];
-};
-
+struct hkFourTransposedPoints { hkVector4 m_x, m_y, m_z; };
+typedef unsigned short hkpVertexId;
 struct hkConvexVerticesShape {
     char pad0[0x40];
     hkFourTransposedPoints* m_rotatedVertices; // +0x40
-
-    void vf0C(const unsigned short* ids, int numIds, hkVec4_a67af0* out);
+    void getSupportingVertices(const hkpVertexId* ids, int numIds, hkVector4* out) const;
 };
-
 // FUNCTION: 00a67af0
-void hkConvexVerticesShape::vf0C(const unsigned short* ids, int numIds, hkVec4_a67af0* out) {
-    int rem = numIds - 1;
-    int blocks = numIds >> 2;
-    if (blocks > 0) {
-        rem -= blocks * 4;
-        do {
-            for (int j = 0; j < 4; ++j) {
-                unsigned int id = ids[j];
-                const hkFourTransposedPoints* blk = m_rotatedVertices + ((int)id >> 2);
-                unsigned int lane = id & 3;
-                out[j].x = blk->x[lane];
-                out[j].y = blk->y[lane];
-                out[j].z = blk->z[lane];
-                out[j].w = id | 0x3f000000u;
-            }
-            ids += 4;
-            out += 4;
-            --blocks;
-        } while (blocks != 0);
-    }
-    while (rem >= 0) {
-        unsigned int id = *ids++;
-        const hkFourTransposedPoints* blk = m_rotatedVertices + ((int)id >> 2);
-        unsigned int lane = id & 3;
-        out->x = blk->x[lane];
-        out->y = blk->y[lane];
-        out->z = blk->z[lane];
-        out->w = id | 0x3f000000u;
-        ++out;
-        --rem;
+void hkConvexVerticesShape::getSupportingVertices(const hkpVertexId* ids, int numIds, hkVector4* out) const
+{
+    for (int i = numIds - 1; i >= 0; i--) {
+        int id = *ids++;
+        const hkFourTransposedPoints& p = m_rotatedVertices[id >> 2]; int j = id & 3;
+        hkVector4& v = *out++;
+        v(0) = p.m_x(j); v(1) = p.m_y(j); v(2) = p.m_z(j);
+        v.setInt24W(id); 
     }
 }
