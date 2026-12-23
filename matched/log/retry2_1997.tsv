@@ -1,0 +1,3 @@
+00959590	100.0	357	18	default	improved from 53.3%: volatile store to f424 keeps fld/fstp; second x/dt written twice (CSEd) puts dt in xmm0
+00997b90	100.0	238	16	/O2 /Gy	improved from 34.4%: cl 13.10; IteratorEx/Erase list shape from 00990d00/00997350, 3 volatile reads of the entry param
+00a92050	100.0	119	4	/O2 /Gy	improved from 18.3%: stock hkMultiSphereAgent static getPenetrations, ported from sister 00a91ee0, first compile

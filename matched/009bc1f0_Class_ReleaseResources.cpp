@@ -1,4 +1,4 @@
-// FUNCTION: 009bc1f0
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
 
@@ -47,6 +47,7 @@ struct RefEntry {
     unsigned char pad0[0x1c];
     unsigned long m_bit0 : 1;
     unsigned long m_bBit1 : 1;
+    bool IsBit1() const { return m_bBit1; }
 };
 
 struct AncestorSlot {
@@ -58,65 +59,75 @@ struct NodeObj {
     AncestorSlot* Node_FindAncestorSlotWithField();
 };
 
-struct SubObj {
-    unsigned char pad0[0x48];
-    void* m_p48;
-    void* m_p4c;
-    unsigned char pad50[8];
-    NodeObj* m_pNode;
-    unsigned char pad5c[0x48];
-    unsigned char m_bFlagsA4;
-    unsigned char m_bFlagsA5;
-    unsigned char padA6[0x62];
-    RefEntry* m_pRef;
-    unsigned long m_u10c;
-    CRITICAL_SECTION m_cs;
-
-    int Class_ReleaseResources(int nMode, char bSkip);
+struct IBase2 {
+    virtual int ReleaseResources(int nMode, char bSkip);
 };
 
-struct MainObj : public IBase0, public IBase1, public SubObj {
+// The function overrides a virtual introduced by the third base, so `this` arrives as object+8.
+struct MainObj : public IBase0, public IBase1, public IBase2 {
+    unsigned char pad0c[0x44];
+    void* m_p48;                  // +0x50
+    void* m_p4c;                  // +0x54
+    unsigned char pad58[8];
+    NodeObj* m_pNode;             // +0x60
+    unsigned char pad64[0x48];
+    unsigned char m_ac0 : 3;      // +0xac
+    unsigned char m_ac3 : 1;
+    unsigned char m_ac4 : 1;
+    unsigned char m_ac5 : 1;
+    unsigned char m_ac6 : 1;
+    unsigned char m_ac7 : 1;
+    unsigned char m_ad0 : 1;
+    unsigned char m_ad1 : 1;
+    unsigned char padae[0x62];
+    RefEntry* m_pRef;             // +0x110
+    unsigned long m_u10c;         // +0x114
+    CRITICAL_SECTION m_cs;        // +0x118
+
+    virtual int ReleaseResources(int nMode, char bSkip);
 };
 
-int SubObj::Class_ReleaseResources(int nMode, char bSkip) {
+// FUNCTION: 009bc1f0 ?ReleaseResources@MainObj@@UAEHHD@Z
+int MainObj::ReleaseResources(int nMode, char bSkip) {
     EnterCriticalSection(&m_cs);
-    if (!(m_bFlagsA4 & 0x80)) {
-        m_bFlagsA4 |= 0x80;
+    if (!m_ac7) {
+        m_ac7 = 1;
         if (!bSkip) {
-            Audio_FindOrCreateEntry(static_cast<MainObj*>(this));
+            Audio_FindOrCreateEntry(this);
         }
         if (nMode == 0 || nMode == 2) {
             if (m_p48) {
-                static_cast<MainObj*>(this)->Notify(0x10);
-                g_pListMgr->List_RemoveValueAndUpdate(m_p48, static_cast<MainObj*>(this));
+                Notify(0x10);
+                g_pListMgr->List_RemoveValueAndUpdate(m_p48, this);
                 m_p48 = 0;
             }
             if (m_p4c) {
-                static_cast<MainObj*>(this)->Notify(0x10);
-                g_pListMgr->List_RemoveValueAndUpdate(m_p4c, static_cast<MainObj*>(this));
+                Notify(0x10);
+                g_pListMgr->List_RemoveValueAndUpdate(m_p4c, this);
                 m_p4c = 0;
             }
             if (m_pRef) {
-                if (m_pRef->m_bBit1) {
+                if (m_pRef->IsBit1()) {
                     AncestorSlot* pSlot = m_pNode->Node_FindAncestorSlotWithField();
                     pSlot->m_4 = 0;
                     pSlot->m_0 = 0;
                 }
-                g_pRefMgr->Obj_DecrementRefOrError(m_pRef, static_cast<MainObj*>(this));
+                g_pRefMgr->Obj_DecrementRefOrError(m_pRef, this);
                 m_pRef = 0;
                 m_u10c = 0xffffffff;
             }
-            if (m_bFlagsA5 & 2) {
-                static_cast<MainObj*>(this)->Notify(5);
+            if (m_ad1) {
+                Notify(5);
             }
-            if (m_bFlagsA4 & 8) {
-                if (!(m_bFlagsA4 & 0x10) && nMode != 2) {
-                    static_cast<MainObj*>(this)->Notify(1);
+            if (m_ac3) {
+                if (!m_ac4 && nMode != 2) {
+                    Notify(1);
                 } else {
-                    static_cast<MainObj*>(this)->Notify(2);
+                    Notify(2);
                 }
             }
-            m_bFlagsA4 = (m_bFlagsA4 & ~8) | 0x20;
+            m_ac3 = 0;
+            m_ac5 = 1;
         }
     }
     LeaveCriticalSection(&m_cs);

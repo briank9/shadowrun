@@ -1,0 +1,3 @@
+00489c90	100.0	97	20	default	improved from 37.2%: ported sister 00489e20 (Count()-1 with !(i<0), Key user copy ctor) + Tn on key.lo, rec, q->x1c
+009bc1f0	100.0	97	4	/O2 /Gy	improved from 11.9%: COMPILER 1310; real 3-base class, override of a virtual from the base at +8; bool accessor around the bitfield test
+00bc5d20	100.0	97	1	/O2 /Gy /arch:SSE2	improved from 18.4%: torque at +0xc (was +0x10); by-value Vec3 accumulator in inline add helper; Cross/Mul returning Vec3

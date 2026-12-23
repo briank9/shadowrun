@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00b43a50
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy
 // 00b43a50  hkRagdollInstance::ctor_dtor
@@ -17,7 +18,7 @@ static inline hkMemory* getMem() {
 
 struct hkReferencedObject {
     unsigned short m_memSizeAndFlags; // +4
-    unsigned short m_referenceCount;  // +6
+    signed short m_referenceCount;  // +6
     virtual ~hkReferencedObject() {}
     hkReferencedObject() : m_referenceCount(1) {}
     void addReference() const {
@@ -48,9 +49,12 @@ struct hkArray {
             m_data = (T*)getMem()->allocateChunk(other.m_size * sizeof(T), 0x15);
             m_capacityAndFlags = (m_capacityAndFlags & 0x40000000) | other.m_size;
         }
-        m_size = other.m_size;
-        for (int i = 0; i < other.m_size; i++) {
-            m_data[i] = other.m_data[i];
+        int n = other.m_size;
+        m_size = n;
+        T* d = m_data;
+        const T* s = other.m_data;
+        for (int i = 0; i < n; i++) {
+            d[i] = s[i];
         }
     }
 };

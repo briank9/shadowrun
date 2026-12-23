@@ -1,44 +1,35 @@
-// FUNCTION: 0x00a5bfc0
-// STATUS: PARTIAL
-// FLAGS: /O2 /GS-
-
-struct hkVec4 {
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+struct hkVector4 {
     float x, y, z, w;
+    __forceinline float& operator()(int i) { return (&x)[i]; }
+    __forceinline const float& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline float dot4xyz1(const hkVector4& a) const { return a.x * x + a.y * y + a.z * z + w; }
 };
-
-struct hkArrayVec4 {
-    const hkVec4* m_data;
-    int m_size;
+struct hkSphere {
+    hkVector4 m_pos;
+    __forceinline const hkVector4& getPosition() const { return m_pos; }
+    __forceinline float getRadius() const { return m_pos(3); }
 };
+struct hkSphereArray { hkSphere* m_data; int m_size; };
 
-class hkPlaneShape {
-public:
+struct hkPlaneShape {
     char pad[0x10];
-    hkVec4 m_plane;
-
-    void calcPlaneDistances(const hkArrayVec4& points, hkVec4* out) const;
+    hkVector4 m_plane;
+    void vf08(const hkSphereArray& spheres, hkVector4* planesOut) const;
 };
 
-void hkPlaneShape::calcPlaneDistances(const hkArrayVec4& points, hkVec4* out) const {
-    const hkVec4* src = points.m_data;
-    int count = points.m_size;
-    int i;
-    for (i = count - 1; i >= 3; i -= 4) {
-        out[0] = m_plane;
-        out[0].w = (src[0].x * m_plane.x + src[0].y * m_plane.y + src[0].z * m_plane.z + m_plane.w) - src[0].w;
-        out[1] = m_plane;
-        out[1].w = (src[1].x * m_plane.x + src[1].y * m_plane.y + src[1].z * m_plane.z + m_plane.w) - src[1].w;
-        out[2] = m_plane;
-        out[2].w = (src[2].x * m_plane.x + src[2].y * m_plane.y + src[2].z * m_plane.z + m_plane.w) - src[2].w;
-        out[3] = m_plane;
-        out[3].w = (src[3].x * m_plane.x + src[3].y * m_plane.y + src[3].z * m_plane.z + m_plane.w) - src[3].w;
-        out += 4;
-        src += 4;
-    }
-    for (; i >= 0; --i) {
-        *out = m_plane;
-        out->w = (src->x * m_plane.x + src->y * m_plane.y + src->z * m_plane.z + m_plane.w) - src->w;
-        ++out;
-        ++src;
+// FUNCTION: 00a5bfc0
+void hkPlaneShape::vf08(const hkSphereArray& spheres, hkVector4* planesOut) const
+{
+    hkVector4* o = planesOut;
+    const hkSphere* s = spheres.m_data;
+    const float& planeX = m_plane.x; // unused ref: no code, only fixes the fld/fmul operand order of the x product
+    for (int i = spheres.m_size - 1; i >= 0; i--) {
+        *o = m_plane;
+        o->w = m_plane.dot4xyz1(s->m_pos) - s->m_pos.w;
+        o++;
+        s++;
     }
 }
