@@ -1,0 +1,3 @@
+00a95ec0	100.0	87	3	/O2 /Gy /GS-	improved from 31.9%: MATCH. stock getClosestPoints with the timer macros of 00a94ff0; constcheck and refcheck OK
+00ad3880	83.2	106	4	/O2 /Gy	improved from 50.0%: factors are -0.6f and -(1.0 - 0.6f), size rounded in place; left: the late copy a[5] = a[3]
+00b114a0	100.0	5	1	/O2 /Gy	unchanged: already MATCH

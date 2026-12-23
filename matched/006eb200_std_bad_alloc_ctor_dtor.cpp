@@ -1,4 +1,4 @@
-// STATUS: 59.7% (from twin 00545c40)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
@@ -18,9 +18,8 @@ struct WString {
         }
     }
 };
-extern int g_01277960;
-extern char g_00f283c4[];
-extern short g_01279a6c;
+extern int g_01942bcc;
+extern char g_00f41acc[];
 
 struct ClassData {
     virtual void v0();
@@ -40,11 +39,14 @@ struct NodeClassData : ClassData {
         : ClassData(name, a1, a2, a3, a4, a5) { f_20 = 0; }
     virtual void v0();
 };
-extern NodeClassData* g_01279a70;
+extern NodeClassData* g_01942bc8;
 
+unsigned Rand_Next();                      // 0x487f60
+extern float g_randScale;                 // 0x126e4b8
+extern float g_noise[256];                // 0x19427c8
 // FUNCTION: 006eb200
-void Init_Elemental_BaseTexture_ClassData()
+void Init_PixelStorm_Physics_ClassData()
 {
-    g_01279a70 = new NodeClassData(WString(L"Elemental::BaseTexture"), g_01277960, 11, 0xc, 0, (int)g_00f283c4);
-    g_01279a6c = 0;
+    g_01942bc8 = new NodeClassData(WString(L"PixelStorm::Physics"), g_01942bcc, 11, 0xc, 0, (int)g_00f41acc);
+    for (unsigned i = 0; i < 256; ++i) g_noise[i] = (float)((double)(float)(int)(Rand_Next() & 0xffffff) * (double)g_randScale);
 }

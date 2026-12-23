@@ -1,0 +1,2 @@
+009dc5b0	76.0	317	6	1310 /O2 /Gy	improved from 36.4%: barriers (no-code knob, noted) keep the member order; left: original sub/sbb on memory for the 64-bit position, ours loads it; about 2500 variants, over the budget
+00ab2c70	100.0	296	5	/O2 /Gy	improved from 49.8%: MATCH. hkpRigidBody::setShape; callee 00ab27e0 repeated as a static helper in the file; constcheck and refcheck OK

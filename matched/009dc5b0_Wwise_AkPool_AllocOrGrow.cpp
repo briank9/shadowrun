@@ -1,105 +1,64 @@
-// TARGET: 0x009dc5b0
-// FUNCTION: 0x009dc5b0
+// STATUS: 76.0% only the 64-bit subtract differs: original sub [esi+0x30],ecx / sbb [esi+0x34],0, ours loads the pair into registers
+// NOTE: the _ReadWriteBarrier lines (RB) are a no-code knob; they keep the member stores and reloads in source order.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // NAME: Wwise::AkPool_AllocOrGrow
-
-typedef unsigned int uint32_t;
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define RB _ReadWriteBarrier();
 typedef void* HANDLE;
-
-struct CRITICAL_SECTION {
-    void* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned long SpinCount;
-};
-
+struct CRITICAL_SECTION { char d[0x18]; };
 extern "C" {
-    __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-    __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* lpCriticalSection);
-    __declspec(dllimport) int __stdcall ResetEvent(HANDLE hEvent);
+__declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
+__declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
+__declspec(dllimport) int __stdcall ResetEvent(HANDLE hEvent);
 }
-
-namespace AK {
-namespace MemoryMgr {
-    void* Malloc(int poolId, unsigned long size); // 0x9d9090
-}
-}
-
-struct PoolParent {
-    unsigned char pad00[0x0c];
-    HANDLE hEvent;          // 0x0c
-    int pad10;              // 0x10
-    int waitCount;          // 0x14
-    unsigned char starved;  // 0x18
-    unsigned char pad19[0x0f];
-    CRITICAL_SECTION cs;    // 0x28
-    unsigned char pad40[0x34];
-    int poolId;             // 0x74
+namespace AK { namespace MemoryMgr { void* Malloc(long poolId, unsigned long size); } }
+struct CAkLock { CRITICAL_SECTION m; inline void Lock() { EnterCriticalSection(&m); } inline void Unlock() { LeaveCriticalSection(&m); } };
+struct AkAutoLock { CAkLock& m; __forceinline AkAutoLock(CAkLock& l) : m(l) { m.Lock(); } __forceinline ~AkAutoLock() { m.Unlock(); } };
+struct Device {
+    char p0[0xc]; HANDLE m_hEvent; int p10; int m_cWait; bool m_bIdle; char p19[0xf];
+    CAkLock m_cs; char p40[0x34]; long m_poolId;
+    inline void* Alloc(unsigned long n) { return AK::MemoryMgr::Malloc(m_poolId, n); }
+    inline void Starve() { m_bIdle = true; if (m_cWait > 0) ResetEvent(m_hEvent); }
 };
-
-struct BufEntry {
-    void* ptr;
-    uint32_t size;
+template<class T> __forceinline void Sub(T& v, unsigned long n) { v -= n; }
+template<class T> __forceinline void Sub2(T* v, unsigned long n) { *v = *v - n; }
+template<class T> __forceinline void Sub3(T& v, T n) { v -= n; }
+struct LI { union { struct { unsigned lo; int hi; } u; __int64 q; }; };
+struct Buf { void* p; unsigned long n; };
+struct BufArray {
+    Buf* m_pItems; Buf* m_pEnd;
+    unsigned Length() const { return m_pEnd - m_pItems; }
+    Buf& Last() { return *(m_pEnd - 1); }
+    void RemoveLast() { --m_pEnd; }
 };
-
-struct AkStream {
-    unsigned char pad00[0x30];
-    __int64 curPos;         // 0x30
-    unsigned char pad38[0x04];
-    CRITICAL_SECTION cs;    // 0x3c
-    unsigned char pad54[0x14];
-    PoolParent* parent;     // 0x68
-    unsigned char pad6c[0x04];
-    unsigned long blockSize;// 0x70
-    unsigned char pad74[0x14];
-    uint32_t flags88;       // 0x88
-    unsigned char pad8c[0x24];
-    uint32_t cachedBytes;   // 0xb0
-    uint32_t savedPos;      // 0xb4
-    unsigned char padb8[0x04];
-    BufEntry* bufStart;     // 0xbc
-    BufEntry* bufEnd;       // 0xc0
-    unsigned short markIdx; // 0xc4
-    unsigned char minBufs;  // 0xc6
-    unsigned char padc7;    // 0xc7
-    uint32_t flagsC8;       // 0xc8
-
+struct Stream {
+    char p0[0x30]; unsigned __int64 m_pos; char p38[4];
+    CAkLock m_cs; char p54[0x14];
+    Device* m_pDev; int p6c; unsigned long m_blockSize; char p74[0x14];
+    unsigned a0 : 4; unsigned a4 : 1; unsigned a5 : 27; char p8c[0x24];
+    unsigned long m_uVirt; unsigned long m_uSaved; int pb8;
+    BufArray m_arr; unsigned short m_uMark; unsigned char m_uMin; char pc7;
+    unsigned b0 : 3; unsigned b3 : 1; unsigned b4 : 28;
     void* AllocOrGrow();
 };
+// FUNCTION: 009dc5b0
+void* Stream::AllocOrGrow() {
+    m_cs.Lock(); m_pDev->m_cs.Lock();
+    void* p; { long id = m_pDev->m_poolId; p = AK::MemoryMgr::Malloc(id, m_blockSize); }
+    if (p) { m_pDev->m_cs.Unlock(); m_cs.Unlock(); return p; }
+    if (m_arr.Length() > m_uMin) {
+        RB
+        unsigned long n = m_arr.Last().n; m_uVirt -= n;  p = m_arr.Last().p; m_arr.RemoveLast();
 
-void* AkStream::AllocOrGrow() {
-    EnterCriticalSection(&cs);
-    EnterCriticalSection(&parent->cs);
-    PoolParent* p = parent;
-    void* ptr = AK::MemoryMgr::Malloc(p->poolId, blockSize);
-    if (ptr != 0) {
-        LeaveCriticalSection(&parent->cs);
-        LeaveCriticalSection(&cs);
-        return ptr;
+        b3 = 1; a4 = 0;
+
+        if (m_uMark != 0xffff) { if (m_uMark > m_arr.Length()) { m_uMark = 0xffff;  m_pos = m_uSaved; } } else m_uMark = 0xffff;
+
+        m_pos -= n;
+
     }
-    if ((unsigned int)(bufEnd - bufStart) > (unsigned int)minBufs) {
-        uint32_t sz = (bufEnd - 1)->size;
-        cachedBytes -= sz;
-        BufEntry* last = bufEnd - 1;
-        ptr = last->ptr;
-        bufEnd = last;
-        flagsC8 |= 8;
-        flags88 &= ~0x10;
-        if (markIdx != 0xffff && markIdx > (unsigned int)(bufEnd - bufStart)) {
-            markIdx = 0xffff;
-            curPos = savedPos;
-        }
-        curPos -= sz;
-    } else {
-        parent->starved = 1;
-        if (parent->waitCount > 0) {
-            ResetEvent(parent->hEvent);
-        }
-    }
-    LeaveCriticalSection(&parent->cs);
-    LeaveCriticalSection(&cs);
-    return ptr;
+    else m_pDev->Starve();
+    m_pDev->m_cs.Unlock(); m_cs.Unlock(); return p;
 }
