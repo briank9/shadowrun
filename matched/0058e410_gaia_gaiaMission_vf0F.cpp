@@ -1,4 +1,4 @@
-// STATUS: 27.4% only diff: original caches 0 in edi for the whole function (cmp x,edi / push edi / [it.pos]=edi); ours uses test/imm 0 + loop padding. Removing the r->InsertUnique call gives the edi zero, so likely LTCG callee-register info
+// STATUS: MATCH
 // gaia::gaiaMission::vf0F: resolve every handle in the vector at +0xd0 and refresh it, then walk the global
 // cache (g_world+0x17c), resolve each entry's owner handle and register the entry with the matching record.
 struct Target {
@@ -109,7 +109,7 @@ void gaiaMission::vf0F()
         if (t)
             t->FillArrayWithSelf();
     }
-    __declspec(align(8)) CacheIter it((Cache*)g_world->cache);
+    CacheIter it((Cache*)g_world->cache);
     it.Reset();
     for (Entry* e = it.Next(); e != 0; e = it.Next()) {
         it.Release();

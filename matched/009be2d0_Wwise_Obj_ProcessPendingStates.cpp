@@ -1,4 +1,4 @@
-// STATUS: 13.7%
+// STATUS: MATCH
 // FUNCTION: 0x009be2d0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -38,11 +38,10 @@ struct PendingObj {
     int Obj_ProcessPendingStates(void* in_pArg);
 };
 
+enum AKRES { AK_NI = 0, AK_Success = 1, AK_Fail = 2 };
 int PendingObj::Obj_ProcessPendingStates(void* in_pArg) {
-    int eRes = Session_JoinOrAttachPlayer(in_pArg);
-    if (eRes != 1) {
-        return eRes;
-    }
+    int eRes = (AKRES)Session_JoinOrAttachPlayer(in_pArg);
+    if (eRes == 1) {
 
     if (m_uHandle50 != 0) {
         int r = g_pStateMgr->CheckState(m_uHandle50, &m_u04);
@@ -104,5 +103,6 @@ int PendingObj::Obj_ProcessPendingStates(void* in_pArg) {
         m_state14 = 1;
     }
 
-    return eRes;
+    }
+    return (int)eRes;
 }

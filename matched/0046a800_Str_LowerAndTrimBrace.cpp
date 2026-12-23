@@ -1,4 +1,4 @@
-// STATUS: 80.4% only the heap-global load register in the tail release differs (ecx vs eax, 1 byte longer)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
@@ -10,10 +10,12 @@ extern "C" __declspec(dllimport) int __cdecl _mbslwr_s(unsigned char* s, unsigne
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 
+// NOTE: Tn(x) below is a no-code value join (x ? x : x); it only decides which register the heap pointer is loaded into.
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct String {
     char* s;
     String(const char* p) { if (p == 0) s = 0; else Init(p, strnlen(p, 0x7fffffff) + 1); }
-    ~String() { if (s != 0) { long* rc = (long*)(s - 4); if (InterlockedDecrement(rc) == 0) Mem_FreeOrRelease(rc, DAT_011e86d8); } }
+    ~String() { if (s != 0) { long* rc = (long*)(s - 4); if (InterlockedDecrement(rc) == 0) Mem_FreeOrRelease(rc, Tn(DAT_011e86d8)); } }
     __declspec(noinline) void Init(const char* p, unsigned int n);       // 0x4672b0
     __declspec(noinline) String& operator=(const char* p);               // 0x467930
     __declspec(noinline) String& operator+=(const char* p);              // 0x45cc40

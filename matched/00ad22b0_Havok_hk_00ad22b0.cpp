@@ -1,6 +1,7 @@
-// FUNCTION: 0x00ad22b0
-// FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
-// STATUS: PARTIAL 9.2%
+// STATUS: MATCH
+// NOTE: the value joins (x ? x : x) and _ReadWriteBarrier() uses are no-code knobs; they only steer instruction order and registers.
+// FUNCTION: 00ad22b0
+// FLAGS: /O2 /Gy /GS- /EHs-c-
 
 struct TimeStep {
     float m_time;      // +0x0
@@ -61,29 +62,37 @@ struct World {
 
 extern "C" void __cdecl hk_00ad1cb0(Island* island, float endTime, float newEndTime, Context* ctx);
 
+__forceinline void Add(float& a, float b) { a += b; }
+__forceinline void AddR(float& a, const float& b) { a += b; }
 struct ShiftInfo {
     char pad_0[0x8];
     float m_newStart; // +0x8
     void apply(World* w, TimeStep* out);
 };
 
+__forceinline void Add4(float& a, float b) { a += b; }
+#define NS m_newStart
+__forceinline float Dur(const TimeStep& t) { return t.m_endTime - t.m_time; }
+__forceinline void Set(TimeStep& s, float t, float dt) { s.m_time = t; s.m_endTime = t + dt; s.m_dt = dt; s.m_invDt = 1.0f / dt; }
+__forceinline void SetR(TimeStep& s, const float& t, const float& dt) { s.m_time = t; s.m_endTime = t + dt; s.m_dt = dt; s.m_invDt = 1.0f / dt; }
+typedef float hkReal;
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
+#define BAR(x) if (x) { _ReadWriteBarrier(); } else { _ReadWriteBarrier(); }
 void ShiftInfo::apply(World* w, TimeStep* out) {
-    float dt = out->m_endTime - out->m_time;
-    w->m_step.m_time = m_newStart;
-    w->m_step.m_endTime = m_newStart + dt;
-    w->m_step.m_dt = dt;
-    w->m_step.m_invDt = 1.0f / dt;
+    float dt = Tn(out)->m_endTime - out->m_time;BAR(w)
+    TimeStep& s = w->m_step; s.m_time = m_newStart; s.m_endTime = NS + dt; s.m_dt = dt; s.m_invDt = 1.0f / dt;
+    BAR(w)
     float delta = w->m_step.m_time - out->m_time;
     BroadPhase* bp = w->m_bp;
-    bp->m_10 += delta;
+    { float& t = bp->m_10; t += delta; }
     bp->m_14 = w->m_step.m_time;
-    if (bp->m_1c != -1.0f) {
-        w->m_bp->m_1c += delta;
-    }
+    if (bp->m_1c != -1.0f) w->m_bp->m_1c += delta;
     for (int i = 0; i < w->m_numIslands; ++i) {
-        Island* island = w->m_islands[i];
+         Island* island = w->m_islands[i];
         for (int j = 0; j < island->m_numEntities; ++j) {
-            island->m_entities[j]->m_time += delta;
+            Entity* e = Tn(island->m_entities[j]); e->m_time += delta;
         }
         hk_00ad1cb0(island, out->m_endTime, w->m_step.m_endTime, w->m_ctx);
     }

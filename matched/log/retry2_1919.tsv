@@ -1,0 +1,2 @@
+00b59380	100.0	0	0	-	unchanged: already MATCH
+00a529e0	100.0	208	2	/O2 /Gy /GS- /EHs-c-	improved from 4.7%: MATCH; hkVector4 inlines of matched 00a52740 (setSub4, dot3, setAddMul4), quotient written back into the numerator variable

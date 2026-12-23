@@ -1,0 +1,3 @@
+0046a800	100.0	88	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 80.4%: MATCH; no-code join on the heap global in the inlined string destructor (ecx -> eax)
+00abffc0	100.0	0	0	-	unchanged: already MATCH
+008f6910	98.7	-	6	default	improved from 57.9%: body with a no-code barrier join on the resolved object; left: mov ebp,ebx comes after the je instead of before it

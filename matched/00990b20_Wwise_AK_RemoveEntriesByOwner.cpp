@@ -1,4 +1,4 @@
-// STATUS: 35.8% unlink mov ecx,eax / mov edx,[ebx] copy and loop2 alignment diff (300B vs 324B)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -44,19 +44,16 @@ struct List {
     int count;      // +0x0c
     int pad[4];     // total size 0x20
 
-    inline Node* RemoveNode(Node* cur, Node* prev) {
-        Node* next = cur->next;
-        if (cur == head) {
-            head = next;
-        } else {
-            prev->next = cur->next;
-        }
-        if (cur == tail) {
-            tail = prev;
-        }
-        cur->next = freeList;
-        freeList = cur;
+    void RemoveItem(Node* pItem, Node* pPrev) {
+        if (pItem == head) head = pItem->next; else pPrev->next = pItem->next;
+        if (pItem == tail) tail = pPrev;
+        pItem->next = freeList;
+        freeList = pItem;
         --count;
+    }
+    Node* Erase(Node* const& pItem, Node* const& pPrev) {
+        Node* next = pItem->next;
+        RemoveItem(pItem, pPrev);
         return next;
     }
 };
@@ -72,9 +69,8 @@ struct AudioMgr {
 
 // FUNCTION: 00990b20
 int AudioMgr::AK_RemoveEntriesByOwner(int owner) {
-    Node* cur = m_list1.head;
-    Node* prev = 0;
-    while (cur != 0) {
+    Node* cur = m_list1.head; Node* prev = 0;
+    while (cur) {
         SoundInst* p = cur->data;
         if (p->m_v8->m_c == owner) {
             Event_DispatchWithArgs(p, 0xd, 0);
@@ -82,15 +78,14 @@ int AudioMgr::AK_RemoveEntriesByOwner(int owner) {
             p->m_v8->fn8();
             p->m_sub4.Destroy(1);
             AK_Free(g_pool, p);
-            cur = m_list1.RemoveNode(cur, prev);
+            cur = m_list1.Erase(cur, prev);
         } else {
             prev = cur;
             cur = cur->next;
         }
     }
-    cur = m_list2.head;
-    prev = 0;
-    while (cur != 0) {
+    cur = m_list2.head; prev = 0;
+    while (cur) {
         SoundInst* p = cur->data;
         if (p->m_v8->m_c == owner) {
             Event_DispatchWithArgs(p, 0xd, 1);
@@ -98,7 +93,7 @@ int AudioMgr::AK_RemoveEntriesByOwner(int owner) {
             p->m_v8->fn8();
             p->m_sub4.Destroy(1);
             AK_Free(g_pool, p);
-            cur = m_list2.RemoveNode(cur, prev);
+            cur = m_list2.Erase(cur, prev);
         } else {
             prev = cur;
             cur = cur->next;

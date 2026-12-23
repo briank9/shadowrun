@@ -1,4 +1,4 @@
-// STATUS: 88.0% only the tail differs: the original keeps a redundant `test edi,edi` before the +0xc4 store (likely LTCG inlining of SetOwner)
+// STATUS: MATCH
 // gaia::Encounter::vf68: detach from the old owner (handle +0xc4), attach to the new one and copy its data.
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
@@ -142,23 +142,23 @@ struct Target : HBase {
   WS name1a0;
 };
 
+struct HndT { unsigned h; void operator=(HBase* p) { if (p) h = p->handle; else h = 0; } };
 struct Encounter : VT {
   char pad_4[0xbc - 4];
   unsigned m_bc;
   Hnd m_c0;
-  unsigned m_c4;
+  HndT m_c4;
   char pad_c8[0x118 - 0xc8];
   WS m_118;
   WS m_11c;
   int m_120;
   int m_124;
   void vf68(Target* p);
-  void SetOwner(HBase* p) { if (p) m_c4 = p->handle; else m_c4 = 0; }
 };
 
 // FUNCTION: 005c7950
 void Encounter::vf68(Target* p) {
-  Obj* o = Resolve(&g_HandleTable[m_c4 & 0xffff], m_c4);
+  Obj* o = Resolve(&g_HandleTable[m_c4.h & 0xffff], m_c4.h);
   bool flag = false;
   if (o) {
     o->RemoveEncounter(this);
@@ -176,6 +176,6 @@ void Encounter::vf68(Target* p) {
     m_124 = 0;
     if (flag)
       m_c0.Get()->v52();
-  }
-  SetOwner(p);
+    }
+  m_c4 = p;
 }

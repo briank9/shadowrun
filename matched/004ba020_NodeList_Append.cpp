@@ -1,4 +1,4 @@
-// STATUS: 57.5% only this/nd callee-saved register swap (ours ebp=this/edi=nd, original edi=this/ebp=nd); all code else identical
+// STATUS: MATCH
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
@@ -104,6 +104,8 @@ template<class T> struct Vec {
     void Grow(int i) { if (i >= count) SetCount(i + 1); }
     __forceinline int PushBack(const T& v) { int n = count; Reserve(n + 1, n); count = n + 1; arr.data[n] = v; return n; }
 };
+// NOTE: Tn(x) is a no-code value join (x ? x : x), used once on this; it only decides which registers hold this and the new node.
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct Node {
     float val;               // +0x00
     int a4;                  // +0x04
@@ -132,10 +134,7 @@ Node* Tree::Append(float f)
         return cur;
     }
     Node* nd = Make(f);
-    int n = cur->kids.count;
-    cur->kids.SetCount1(n + 1);
-    cur->kids.arr.data[n] = nd;
-    nd->parent = cur;
-    cur = nd;
-    return nd;
+    int n = cur->kids.count; cur->kids.SetCount1(n + 1); cur->kids.arr.data[n] = nd;
+    nd->parent = cur; Tn(this)->cur = nd;
+    return cur;
 }

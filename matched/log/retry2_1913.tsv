@@ -1,0 +1,2 @@
+004ba020	100.0	291	1	default	improved from 57.5%: MATCH; last store through a no-code join on this plus return cur instead of return nd (ebp/edi swap gone)
+00996100	97.4	-	5	/O2 /Gy (1310)	improved from 18.7%: nested under if (chunkSize != 0x20) with one return res and a shared fail tail; left: pop edi / mov esi,7 swapped in the last error exit
