@@ -1,76 +1,113 @@
-// FUNCTION: 0x00a3cb10
-// STATUS: PARTIAL
-// FLAGS: /O2 /Gy /EHs-c- /GS-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// DOES: [Animation] Returns one decompressed block of a wavelet-compressed skeletal animation, taking it from the chunk cache or decompressing it into a new cache entry.
+// NOTE: J_(self) is a no-code join (x ? x : x): it loads the parameter up front, so the first timer stamp can use its dead stack slot.
+// The static callee DecompressBlockCache is 00a3ca30; it must be in this file for its register arguments.
 #include <intrin.h>
 
-extern "C" void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long g_tlsSlot; // 0x195b8f8
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern "C" unsigned long g_tlsIdx; // 0x195b8f8
+extern "C" const char g_endMarker[]; // 0xf2f250
 
-struct hkTimerEntry {
+struct TimerEntry {
     const char* name;
-    unsigned int time;
+    unsigned int tsc;
     unsigned int pad;
 };
 
-struct hkTimerBuf {
+struct TimerBuf {
     int pad;
-    hkTimerEntry* cur; // +0x04
+    TimerEntry* cur;
     int pad8;
-    hkTimerEntry* end; // +0x0c
+    TimerEntry* end;
 };
 
-static const char* s_end = "";
-
-struct hkAllocator {
-    virtual void v0(); virtual void v1();
-    virtual void* blockAlloc(void* addr, int size); // +0x08
-    virtual void* blockAlloc2(void* addr, int size); // +0x0c
+struct BlockParams {
+    unsigned int numTracks;
+    int blockSize;
+    unsigned char packing;
+    unsigned char defaultType;
+    const float* offsets;
+    const float* scales;
+    const unsigned char* types;
+    const unsigned char* data;
 };
-
-struct hkAllocHandle {
-    hkAllocator* m_alloc;
+struct CacheObj {
+    int pad[0x10 / 4];
+    int m_10;
+    int pad14[4];
+    int m_24;               // block size in frames
+    unsigned char m_28;
+    unsigned char m_29;
+    int pad2c;
+    int m_30;               // offsets into the data buffer at m_54
+    int m_34;
+    int m_38;
+    int pad3c[2];
+    int m_44;
+    int pad48;
+    int m_4c;
+    int pad50;
+    int m_54;
 };
+void DecompressBlock(float* out, BlockParams bp);   // 00a3c3b0
+void ExtUse(unsigned*); // never called: marks the timer stamp address-taken
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+#define TIMER_MARK(label) do { unsigned ticks; if (0) ExtUse(&ticks); TIMER_AT(label, ticks); } while (0)
+#define TIMER_AT(label, ticks) do {                                            \
+    TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx);                      \
+    TimerEntry* e = tb->cur;                                              \
+    if (e < tb->end) {                                                    \
+        e->name = (label);                                                \
+        _ReadWriteBarrier();                                              \
+        ticks = (unsigned)__rdtsc();                                      \
+        _ReadWriteBarrier();                                              \
+        e->tsc = ticks;                                                   \
+        tb->cur = e + 1;                                                  \
+    }                                                                     \
+} while (0)
 
-struct hkCache {
-    char m_pad[0x10];
-    int m_10; // +0x10
-    char m_pad2[0x10];
-    unsigned int m_24; // +0x24
+static __declspec(noinline) void DecompressBlockCache(CacheObj* o, unsigned int frame, float* out, unsigned int numTracks) {
+    TIMER_MARK("TtdecompressBlockCacheW");
+    int base = o->m_54;
+    BlockParams bp;
+    bp.numTracks = numTracks;
+    bp.blockSize = o->m_24;
+    bp.packing = o->m_29;
+    bp.defaultType = o->m_28;
+    bp.offsets = (const float*)(o->m_30 + base);
+    bp.scales = (const float*)(o->m_34 + base);
+    bp.types = (const unsigned char*)(o->m_38 + base);
+    const int* blockOffsets = (const int*)(o->m_44 + base);
+    bp.data = (const unsigned char*)(blockOffsets[frame / (unsigned)o->m_24] + o->m_4c + base);
+    DecompressBlock(out, bp);
+    TIMER_MARK(g_endMarker);
+}
+
+struct hkaChunkCache {
+    virtual void v0();
+    virtual void v1();
+    virtual float* getChunk(int key, int size);       // 0x08
+    virtual float* allocateChunk(int key, int size);  // 0x0c
 };
+struct SampleContext { hkaChunkCache* m_cache; };
 
-void __cdecl hk_00a3ca30(hkCache* cache, void* ptr, unsigned int idx, int count); // 0xa3ca30
-
-int __cdecl hk_00a3cb10(hkCache* cache, unsigned int idx, int count, hkAllocHandle* h) {
-    hkTimerBuf* tb = (hkTimerBuf*)TlsGetValue(g_tlsSlot);
-    if (tb->cur < tb->end) {
-        tb->cur->name = "TtcacheW";
-        unsigned int t = (unsigned int)__rdtsc();
-        tb->cur->time = t;
-        tb->cur++;
-    }
-    int size = (int)(cache->m_24 * count * 4);
-    void* slot = (char*)cache + (idx / cache->m_24) * (cache->m_10 + 1);
-    void* res = h->m_alloc->blockAlloc(slot, size);
-    if (!res) {
-        res = h->m_alloc->blockAlloc2(slot, size);
-        if (!res) {
-            tb = (hkTimerBuf*)TlsGetValue(g_tlsSlot);
-            if (tb->cur < tb->end) {
-                tb->cur->name = s_end;
-                unsigned int t = (unsigned int)__rdtsc();
-                tb->cur->time = t;
-                tb->cur++;
-            }
+// FUNCTION: 00a3cb10 ?GetCachedBlock@@YAPAMPAUCacheObj@@IHPAUSampleContext@@@Z
+float* GetCachedBlock(CacheObj* self, unsigned int frame, int numTracks, SampleContext* ctx) {
+    CacheObj* o = J_(self);
+    TIMER_MARK("TtcacheW");
+    int bs = o->m_24;
+    int key = (int)(frame / (unsigned)bs) * (o->m_10 + 1) + (int)o;
+    int size = bs * numTracks * sizeof(float);
+    float* chunk = ctx->m_cache->getChunk(key, size);
+    if (!chunk) {
+        chunk = ctx->m_cache->allocateChunk(key, size);
+        if (!chunk) {
+            TIMER_MARK(g_endMarker);
             return 0;
         }
-        hk_00a3ca30(cache, res, idx, count);
+        DecompressBlockCache(o, frame, chunk, numTracks);
     }
-    tb = (hkTimerBuf*)TlsGetValue(g_tlsSlot);
-    if (tb->cur < tb->end) {
-        tb->cur->name = s_end;
-        unsigned int t = (unsigned int)__rdtsc();
-        tb->cur->time = t;
-        tb->cur++;
-    }
-    return (int)res;
+    TIMER_MARK(g_endMarker);
+    return chunk;
 }

@@ -1,9 +1,12 @@
-// STATUS: 92.8% only ebx/ebp swapped (this vs g_table local)
+// STATUS: MATCH
+// NOTE: `if ((int)t > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();` emits no code; the extra use of t gives it ebx.
 #define V1(n) virtual void n();
 #define V4(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3)
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 #define V64(n) V16(n##0) V16(n##1) V16(n##2) V16(n##3)
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Info { char pad[0x24]; int key; };
 struct Finder { int Find(int* key, float f, int z); };
 struct Mgr {
@@ -48,6 +51,7 @@ void Obj::UpdateCachedTarget()
     if (t) {
         Mgr* m = g_mgr;
         if (m) {
+            if ((int)t > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
             sub40.Update();
             Actor* a = Live();
             if (!a) {

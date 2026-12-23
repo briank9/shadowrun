@@ -1,10 +1,14 @@
-// STATUS: 97.4% loop counter spill `mov [esp+0x14],eax` scheduled before the jle (original: after the data load)
+// STATUS: MATCH
+// NOTE: J_ (x ? x : x) and the identical-arm `if (p)` barriers emit no code; they keep the data load before the counter spill.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
 #include <algorithm>
 #include <new>
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
 extern void* DAT_011e86d8;
@@ -71,12 +75,12 @@ void Owner::CollectSort()
   std::vector<E80*, GameAlloc<E80*> > ptrs;
   int n = copy.count;
   if (n > 0) {
-    E80* p = copy.arr.data;
-    do {
+    E80* p = J_(&copy)->arr.data;
+    if (p) _ReadWriteBarrier(); else _ReadWriteBarrier();
+    for (int i = 0; i < n; ++i, ++p) {
       E80* t = p;
       ptrs.push_back(t);
-      ++p;
-    } while (--n);
+    }
   }
   std::sort(ptrs.begin(), ptrs.end(), E80Less);
   int j = 0;

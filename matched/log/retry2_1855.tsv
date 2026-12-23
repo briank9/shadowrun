@@ -1,0 +1,3 @@
+00a3cb10	100.0	30	1	/O2 /Gy	improved from 11.8%: MATCH; port of 00a40ca0; static noinline 00a3ca30 in the file, J_ on the self parameter (no-code knob, NOTE in file)
+00a40ca0	100.0	200	3	/O2 /Gy	improved from 10.6%: MATCH; static noinline 00a40ba0 in the file, J_ on the self parameter (no-code knob, NOTE in file)
+008519b0	100.0	168	5	default	improved from 92.8%: MATCH; identical-arm barrier with (int)t > 0 fixes the ebx/ebp swap (no-code knob, NOTE in file)

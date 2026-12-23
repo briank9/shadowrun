@@ -1,4 +1,8 @@
-// STATUS: 52.2% only diff: Prof base-at-0x910 conversion keeps a null test (original has lea G; add 0x910 with no test, likely LTCG nonnull knowledge); a folded version scores 49.8%
+// STATUS: MATCH
+// NOTE: the two "if (r) barrier; else barrier;" pairs have identical arms: they emit no code, they only keep r as a separate
+// NOTE: value in both paths (the original, link-time compiled, kept the lea and the +0x910 base conversion apart).
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
 struct Entry {
     char pad_0[0x450];
     bool b450;                                   // +0x450
@@ -62,10 +66,14 @@ void Renderer::CopySlotState()
         for (int i = 0; i < 0x2c; i++) cur[i] = saved[i];
         if (g_cfg->mode < 4) {
             int s = player->slot;
-            Rec& r = g_recs[s];
-            if (g_net.entries[s].active) {
-                Prof& e = r;
-                if (!e.b450) ParseProfile(&e);
+            bool active = g_net.entries[s].active;
+            Rec* r = active ? &g_recs[s] : &g_recs[s];
+            if (active) {
+                if (r) _ReadWriteBarrier(); else _ReadWriteBarrier();
+                Prof* e = (Prof*)((char*)r + 0x910);
+                if (!e->b450) ParseProfile(e);
+            } else {
+                if (r) _ReadWriteBarrier(); else _ReadWriteBarrier();
             }
         }
     }

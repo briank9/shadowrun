@@ -1,101 +1,98 @@
-// STATUS: 12.6% - timer read placed after a barrier as in the matched monitor-stream siblings; unneeded memory barrier removed; PARTIAL (10.6%)
-// FUNCTION: 00a7dcd0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-// SIZE: 341
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// NAME: hkpSphereTriangleAgent::getPenetrations
+// DOES: [Physics] Reports a sphere and a triangle as touching when the distance between them is smaller than the sum of their radii.
 #include <intrin.h>
-#pragma intrinsic(__rdtsc)
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsMonitorStream;
 
-extern "C" void* __stdcall TlsGetValue(unsigned long idx);
-extern unsigned long g_tlsIdx_195b8f8;
-extern char g_str_TtSphereTri[];
-extern char g_str_f2f250[];
-
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
+void ExtUse(unsigned*); // never called: only marks the timer stamp as address-taken
+struct TimerCommand {
+    const char* name;
+    unsigned time;
+    int pad;
 };
-
-struct hkTransform {
-    hkVec4 c0; // 0x00
-    hkVec4 c1; // 0x10
-    hkVec4 c2; // 0x20
-    hkVec4 t;  // 0x30
-};
-
-struct hkShape {
-    char pad0[0x10];
-    float m_radius; // 0x10
-    char pad14[0x0c];
-    char m_geom[1]; // 0x20
-};
-
-struct hkCdBody {
-    hkShape* m_shape;      // 0x00
-    unsigned int m_key;    // 0x04
-    hkTransform* m_motion; // 0x08
-};
-
-struct hkCollector {
-    virtual void vf00();
-    virtual void __thiscall addContact(hkCdBody* a, hkCdBody* b);
-};
-
-struct hkTlsBuf {
+struct MonitorStream {
     int pad0;
-    unsigned int* cur; // 0x04
+    char* cur;
     int pad8;
-    unsigned int* end; // 0x0c
+    char* end;
+    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
+#define TIMER_MARK(label, ticks) do {                                     \
+    MonitorStream& stream = MonitorStream::getInstance();                 \
+    TimerCommand* cmd = (TimerCommand*)stream.cur;                        \
+    if (cmd < (TimerCommand*)stream.end) {                                \
+        cmd->name = (label);                                              \
+        _ReadWriteBarrier();                                              \
+        (ticks) = (unsigned)__rdtsc();                                    \
+        _ReadWriteBarrier();                                              \
+        cmd->time = (ticks);                                              \
+        stream.cur = (char*)(cmd + 1);                                    \
+    }                                                                     \
+} while (0)
 
-extern void __cdecl Geom_TriangleSideTest(const hkVec4* pt, const void* tri, void* cache, hkVec4* out);
 
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    hkReal& operator()(int i) { return (&x)[i]; }
+    const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void _setTransformedInversePos(const struct hkTransform& t, const hkVector4& v, hkReal& v1);
+};
+struct hkTransform {
+    hkVector4 m_col[4];
+    hkReal& operator()(int r, int c) { return m_col[c](r); }
+    const hkReal& operator()(int r, int c) const { return m_col[c](r); }
+    const hkVector4& getTranslation() const { return m_col[3]; }
+};
+__forceinline void hkVector4::_setTransformedInversePos(const hkTransform& t, const hkVector4& v, hkReal& v1) {
+    hkReal v0 = v(0) - t(0,3);
+    v1 = v(1) - t(1,3);
+    hkReal v2 = v(2) - t(2,3);
+    hkVector4& d = *this;
+    d(0) = t(0,0)*v0 + t(1,0)*v1 + t(2,0)*v2;
+    d(1) = t(0,1)*v0 + t(1,1)*v1 + t(2,1)*v2;
+    d(2) = t(0,2)*v0 + t(1,2)*v1 + t(2,2)*v2;
+    d(3) = 0;
+}
+struct hkShape { char pad_0[0x10]; hkReal m_radius; char pad_14[0xc]; hkReal getRadius() const { return m_radius; } };
+struct hkSphereShape : hkShape {};
+struct hkTriangleShape : hkShape { hkVector4 m_vertices[3]; const hkVector4* getVertices() const { return m_vertices; } };
+struct hkCdBody {
+    const hkShape* m_shape; int m_shapeKey; const hkTransform* m_motion;
+    const hkShape* getShape() const { return m_shape; }
+    const hkTransform& getTransform() const { return *m_motion; }
+    const hkVector4& getPosition() const { return m_motion->getTranslation(); }
+};
+struct hkCollisionInput;
+struct PointTriangleCache { float d[5]; };
+struct ClosestPointTriangleResult { hkVector4 hitDirection; hkReal distance; };
+int closestPointTriangle(const hkVector4& position, const hkVector4* tri, const PointTriangleCache& cache, ClosestPointTriangleResult& result); // 00af95f0
+struct hkCdBodyPairCollector { virtual ~hkCdBodyPairCollector(); virtual void addCdBodyPair(const hkCdBody& a, const hkCdBody& b); };
 struct hkSphereTriangleAgent {
-    char pad0[0x10];
-    char m_cache[1]; // 0x10
-
-    void __stdcall vf02(hkCdBody* a, hkCdBody* b, void* input, hkCollector* col);
+    virtual ~hkSphereTriangleAgent();
+    int m_pad4[3];
+    PointTriangleCache m_triangleCache; // 0x10
+    void getPenetrations(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkCdBodyPairCollector& collector);
 };
+// FUNCTION: 00a7dcd0
+void hkSphereTriangleAgent::getPenetrations(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkCdBodyPairCollector& collector)
+{
 
-void __stdcall hkSphereTriangleAgent::vf02(hkCdBody* a, hkCdBody* b, void* input, hkCollector* col) {
-    (void)input;
-    hkTlsBuf* tb = (hkTlsBuf*)TlsGetValue(g_tlsIdx_195b8f8);
-    unsigned int* p = tb->cur;
-    if (p < tb->end) {
-        p[0] = (unsigned int)g_str_TtSphereTri;
-        unsigned int t = (unsigned int)__rdtsc();
-        p[1] = t;
-        tb->cur = p + 3;
+
+    union { unsigned stamp; hkReal v1; } u; if (0) ExtUse(&u.stamp); TIMER_MARK("TtSphereTri", u.stamp);
+    const hkSphereShape* sphereA = static_cast<const hkSphereShape*>(bodyA.getShape());
+    const hkTriangleShape* triB = static_cast<const hkTriangleShape*>(bodyB.getShape());
+    hkVector4 posAinB;
+    posAinB._setTransformedInversePos(bodyB.getTransform(), bodyA.getPosition(), u.v1);
+    ClosestPointTriangleResult result;
+    closestPointTriangle(posAinB, triB->getVertices(), m_triangleCache, result);
+    hkReal sumRadii = triB->m_radius + sphereA->m_radius;
+    if (result.distance < sumRadii) {
+        collector.addCdBodyPair(bodyA, bodyB);
     }
-
-    hkShape* shapeA = a->m_shape;
-    hkTransform* xfA = a->m_motion;
-    hkTransform* xfB = b->m_motion;
-    hkShape* shapeB = b->m_shape;
-
-    float dx = xfA->t.x - xfB->t.x;
-    float dy = xfA->t.y - xfB->t.y;
-    float dz = xfA->t.z - xfB->t.z;
-
-    hkVec4 localPt;
-    localPt.x = xfB->c0.y * dy + xfB->c0.x * dx + xfB->c0.z * dz;
-    localPt.y = xfB->c1.y * dy + xfB->c1.x * dx + xfB->c1.z * dz;
-    localPt.z = xfB->c2.y * dy + xfB->c2.x * dx + xfB->c2.z * dz;
-    localPt.w = 0.0f;
-
-    hkVec4 out;
-    Geom_TriangleSideTest(&localPt, shapeB->m_geom, m_cache, &out);
-
-    float r = shapeB->m_radius + shapeA->m_radius;
-    if (out.w < r) {
-        col->addContact(a, b);
-    }
-
-    tb = (hkTlsBuf*)TlsGetValue(g_tlsIdx_195b8f8);
-    p = tb->cur;
-    if (p < tb->end) {
-        p[0] = (unsigned int)g_str_f2f250;
-        unsigned int t = (unsigned int)__rdtsc();
-        p[1] = t;
-        tb->cur = p + 3;
-    }
+    TIMER_MARK("Et", u.stamp);
 }
