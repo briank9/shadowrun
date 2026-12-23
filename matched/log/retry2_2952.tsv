@@ -1,0 +1,1 @@
+00c0af80	100.0	1864	60	/O2 /Gy	improved from 4.0%: MATCH; rewritten as Havok solver velocity integration; 6 no-code knobs for x87 operand order; plus about 7000 sink variants
