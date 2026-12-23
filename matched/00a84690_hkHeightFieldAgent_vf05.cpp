@@ -1,16 +1,19 @@
-// STATUS: 57.7% - stock hkHeightFieldAgent::processCollision, all stack slots right; x87 operand order in the sphere transform and the normal rotation differs
+// STATUS: 98.4% same length, all stack slots right; left: edi/ecx swapped in the first timerPush, `[edi+ecx]` base/index order, load order of the output normal x and y
 // NOTE: the ?: with two identical arms in timerPush makes no code; it only raises the stack slot weight of the timer stamp.
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Collides a shape made of spheres with a height field (terrain) and adds, updates or removes the contact points.
+// NOTE: J_(x) = x ? x : x emits no code; it only changes the x87 operand order
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned long g_timerTlsIdx; // 0x195b8f8
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct TimerEntry { const char* name; unsigned int time; unsigned int pad; };
 struct TimerBuf { int pad0; TimerEntry* cur; int pad8; TimerEntry* end; };
 void ExtUse(unsigned int*); // never called: only marks the timer stamp as address-taken
 static __forceinline void timerPush(const char* name, unsigned int& lo) {
   TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
-  TimerEntry* e = tb->cur;
+  TimerEntry* e = J_(tb)->cur;
   if (e < tb->end) {
     e->name = name;
     _ReadWriteBarrier();
@@ -90,7 +93,7 @@ __forceinline void hkVector4::_setRotatedInverseDir(const hkMatrix3& r, const hk
   t(3) = 0;
 }
 __forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v) {
-  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkReal v1 = v(1); hkReal v0 = v(0); hkReal v2 = v(2);
   hkVector4& t = *this;
   t(0) = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
   t(1) = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
@@ -108,7 +111,7 @@ __forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkV
 __forceinline void hkVector4::_setTransformedPosS(const hkTransform& t, const hkVector4& v) {
   hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
   hkVector4& d = *this;
-  d(0) = t(0,3) + (t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2);
+  d(0) = t(0,3) + ((t(0,0)*v0) + t(0,1)*v1 + t(0,2)*v2);
   d(1) = t(1,3) + (t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2);
   d(2) = t(2,3) + (t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2);
   d(3) = 0;

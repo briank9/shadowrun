@@ -1,0 +1,1 @@
+00b11a30	86.5	666	288	/O2 /Gy	improved from 54.2%: length exact; stock rotateInversePoints loop, parentheses round the first product, y read before x; left: x87 load order in the x row of the loop and in the first cross product

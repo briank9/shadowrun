@@ -1,5 +1,7 @@
-// STATUS: 68.4% structure/calls/EH-free hkInplaceArray match; x87 temp slot assignment and the clamp copy (f -> [0x14] fstp/fld) differ
+// STATUS: 98.3% size exact, 0 masked differences; left: stack slots of maxInertia, the recursion result and f
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Raises the inertia of the bodies in a constraint tree from the leaves up, so that a parent is never much lighter than its children.
+// NOTE: no-code knobs: the volatile casts force the store and reload of the float locals; the `if` with two equal arms only counts one more use of a local for the slot order
 // hkpInertiaTensorComputer::optimizeInertiasOfConstraintTree recursive helper.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
@@ -80,6 +82,8 @@ template <typename T> __forceinline T rmin2(const T& a, const T& b) { return a >
 template <typename T> __forceinline T rmax2(const T& a, const T& b) { return a > b ? a : b; }
 template <typename T> __forceinline T clamp(T x, T mi, T ma) { return rmax2(rmin2(x, ma), mi); }
 
+template <typename T> __forceinline T clampS(T x, T mi, T ma) { T r = min2(ma, x); return max2(r, mi); }
+template <typename T> __forceinline T clampM(T x, T mi, T ma) { x = min2(ma, x); return max2(x, mi); }
 // FUNCTION: 00b63d90
 hkReal Calc_SubtreeBoundsRecursive(hkArray<hkpConstraintInstance*>& constraints, hkpRigidBody* body, hkReal inertiaFactorHint)
 {
@@ -117,12 +121,10 @@ hkReal Calc_SubtreeBoundsRecursive(hkArray<hkpConstraintInstance*>& constraints,
   if (sumInertia == 0.0f) return maxDiag;
 
   hkReal f = maxDiag * inertiaFactorHint;
-  hkReal v = f;
-  v = (v > sumInertia) ? sumInertia : v;
-  if (!(maxInertia < v)) v = maxInertia;
+  hkReal v; *(volatile hkReal*)&v = f; *(volatile hkReal*)&v = (hkReal)((v > (double)sumInertia) ? (double)sumInertia : (double)v); if (!(v > maxInertia)) *(volatile hkReal*)&v = maxInertia;
   inertia.c0.x = max2(inertia.c0.x, v);
   inertia.c1.y = max2(inertia.c1.y, v);
   inertia.c2.z = max2(inertia.c2.z, v);
   body->setInertiaLocal(inertia);
-  return clamp(maxDiag + sumInertia, v, f);
+  if (*(const int*)&maxDiag) { *(volatile hkReal*)&f = f; } else { *(volatile hkReal*)&f = f; } return clampS(maxDiag + sumInertia, v, f);
 }

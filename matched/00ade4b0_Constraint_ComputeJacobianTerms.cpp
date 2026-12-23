@@ -1,6 +1,9 @@
-// STATUS: 82.2% same length and slots; left: x87 operand order in the two velocity cross products (A and B have each other's order)
+// STATUS: 82.9% same length and slots; left: x87 operand order in the velocity cross product of body A, two instructions in that of body B
 // FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Handles the new contact points between two bodies: reports them to the game and sets up the bounce.
+// NOTE: J_(x) = x ? x : x emits no code; it only changes the x87 operand order
 typedef float hkReal;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
   __forceinline hkVector4() {}
@@ -11,13 +14,15 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
   __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
   __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
+  __forceinline void setCrossA(const hkVector4& v1, const hkVector4& v2) { const hkReal nx = v1.y * v2.z - v1.z * v2.y; const hkReal ny = v1.z * v2.x - v1.x * v2.z; const hkReal nz = v1.x * v2.y - v1.y * v2.x; this->set(nx, ny, nz, 0.0f); }
+  __forceinline void setCrossB(const hkVector4& v1, const hkVector4& v2) { const hkReal nx = v1.y * v2.z - v1.z * J_(&v2.y)[0]; const hkReal ny = v1.z * v2.x - v1.x * v2.z; const hkReal nz = v1.x * v2.y - v1.y * v2.x; this->set(nx, ny, nz, 0.0f); }
   __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
     const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1);
     const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2);
     const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0);
     this->set(nx, ny, nz, 0.0f);
   }
-  __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+  __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + (y * a.y) + z * a.z; }
 };
 struct hkContactPoint {
   hkVector4 m_position; hkVector4 m_separatingNormal;
@@ -46,9 +51,14 @@ struct hkCollidable { char data[0x20]; };
 struct hkMotion {
   char pad0[0xac]; hkReal m_invMass; hkVector4 m_linearVelocity; hkVector4 m_angularVelocity; // at entity + 0xd0
   hkReal getMassInv() const { return m_invMass; }
-  __forceinline void getPointVelocity(const hkVector4& p, const hkVector4& com, hkVector4& out) const {
+  __forceinline void getPointVelocityA(const hkVector4& p, const hkVector4& com, hkVector4& out) const {
     hkVector4 relPos; relPos.setSub4(p, com);
-    out.setCross(m_angularVelocity, relPos);
+    out.setCrossA(m_angularVelocity, relPos);
+    out.add4(m_linearVelocity);
+  }
+  __forceinline void getPointVelocityB(const hkVector4& p, const hkVector4& com, hkVector4& out) const {
+    hkVector4 relPos; relPos.setSub4(p, com);
+    out.setCrossB(m_angularVelocity, relPos);
     out.add4(m_linearVelocity);
   }
 };
@@ -89,8 +99,8 @@ void Constraint_ComputeJacobianTerms(void* solver, const hkConstraintQueryIn& in
   hkEntity* entityB = instance->getEntityB();
   for (int i = atom->m_numContactPoints - 1; i >= 0; cp++, cpp++, i--) {
     if (cpp->m_flags & hkContactPointMaterial::CONTACT_IS_NEW) {
-      hkVector4 velA; entityA->getMotion()->getPointVelocity(cp->getPosition(), in.m_bodyA->getCenterOfMassInWorld(), velA);
-      hkVector4 velB; entityB->getMotion()->getPointVelocity(cp->getPosition(), in.m_bodyB->getCenterOfMassInWorld(), velB);
+      hkVector4 velA; entityA->getMotion()->getPointVelocityA(cp->getPosition(), in.m_bodyA->getCenterOfMassInWorld(), velA);
+      hkVector4 velB; entityB->getMotion()->getPointVelocityB(cp->getPosition(), in.m_bodyB->getCenterOfMassInWorld(), velB);
       hkVector4 relVel; relVel.setSub4(velA, velB);
       hkReal projVel = relVel.dot3(cp->getNormal());
       hkContactPointConfirmedEvent event(1, *entityA->getCollidable(), *entityB->getCollidable(), cp, cpp, 0.0f, projVel, solver);
