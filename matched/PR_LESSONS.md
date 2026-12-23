@@ -4,6 +4,21 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2576: retry2 2124,2129,2208,2220,2325,2337,2346,2353,2411 and follow-ups: 7 matches, 10 improved
+
+- `cmov` or `xorps` in the original while the FLAGS line lacks `/arch:SSE2`: add it first (006738d0, 004bb200).
+- A condition tested twice in the original (caller, then inlined callee): the inner test must read the fields again (`q->level >= o->f6c`). Passing the values as named locals lets cl drop the second test (00486f50, 45% to 100%).
+- Set or vector walk: `iterator end = c.end();` before the loop keeps the end node in a register, while a `C& all = c` reference costs one. If `end()` is read again after the loop, leave it in the condition.
+- An inline destructor that is inlined on one exit and called on the other: the return in the more deeply nested `if` gets the call. One extra nesting level is enough (008874a0).
+- Pair keys: comparing both ints as one `__int64` gives `mov ecx,[ecx+n]; cmp ecx,[stack]`. `cmp eax,0; je; add eax,N` is a plain upcast to a second base, not a call (0073a970).
+- `arr[i] = Resolve(h)` where the array pointer is loaded before the resolve: an inline member `arr[i].Set(h)` that does the resolve inside (008d6c80).
+- cl 13.10 with SSE: float locals get their xmm registers by declaration order, so declare them after the output pointers. Look for a matched sibling first (009d41a0 took 009d3c40 from 17% to 97% at once).
+- Cross products: write all six products as separate choices (plain, parentheses, value join on one factor) and search them together with 0 to 3 unused references. 00ade4b0 fell in 82 variants with `v1.z*v2.x - (v1.x*v2.z)` and `v1.y * J_(&v2.x)[0]`.
+- `setCross` with three locals and then `set(nx, ny, nz, 0)` gave the original order in 00b11a30; direct assignment to x, y, z did not.
+- Normalization: `const double r = i; x *= r; ...` loads the factor first (`fld st(0); fmul [mem]`) and fixed the length of 00ab97c0. Two normalizations in one function can need two different spellings.
+- The length test as `cond ? a : 0.0f` or as if/else gives different stack orders; try both per call site.
+- constcheck can fail on a 100% MATCH: 00ade4b0 had double literals (1e-10, -0.2, -1.3) where the original has float ones.
+
 ## PR 2575: 2 hard functions improved (hard_065, hard_083)
 
 **009553e0 (sr::srAIEntity::vf01)**
