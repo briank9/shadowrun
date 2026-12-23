@@ -3639,3 +3639,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Two branches share only the tail of an inlined "index of smallest" -> `return a < b ? 0 : 2;`. Index in ebx with a separate spilled element pointer -> `arr[a].field`, not a stepped pointer (00b226e0).
 - One x87 operand pair swapped in an inlined helper -> vary how many results go through named locals that are really used; unused locals have no effect (00b226e0).
 - OPEN, matched/scratch/hard_havok10/notes.md: 00b10260 one operand pair (`best * dist2[3]`); 00c08fa0 three pairs (0xc09078, 0xc09232, 0xc0928c).
+
+## LESSONS: BONE CHAIN AND POSITION SAMPLES (Dec 23; 00968600 97.4 -> 100%, 00bc9db0 23.4 -> 94.1%, 0096ba50 94.9% unchanged)
+- One `mulsd` operand order left in a product of local matrices -> search the order in which the matrix was written (`SetIdentity`) together with the symbol count; dummies for diagnosis only, then swap them for natural forms: by-value getter +1 per use, named reference +1 (00968600).
+- Frame 0x10 too big and a Vec3 passing through a second slot -> interpolate in place, `p.SetLerp(a, p, t)`, not `p = Lerp(...)` (00bc9db0, 68 -> 10 masked rows).
+- `mov ebx,1` used for a static guard and counters where the original has immediates -> repeat the code in both arms (cl merges it later), or two stores instead of one after the join (00bc9db0).
+- A double member reloaded after an update in one inlined copy but kept in a register in the other -> member form in the first, a local stored once at the end in the second.
+- Look for smaller neighbour functions of the same class: 00bc9290 was inlined whole and 00bca6d0 was the scalar twin of 00bc9db0. The quaternion version 00bca9d0 should take the same structure.
+- OPEN, matched/scratch/hard_anim/notes.md: 00bc9db0 `elapsed` in xmm4 instead of xmm1; 0096ba50 two matrix products, each exact alone, never both.

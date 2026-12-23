@@ -1,10 +1,10 @@
-// STATUS: 97.4% Frame, slots, length, first product and blend match; left is one operand order (a[i][2] * b[2].z, 11 rows) in the second product.
-// The named first products, the row references and the blend wording were found by search (fitted to the bytes, not proven).
-// Pulls a three-bone chain (root, middle, end, probably an arm) to a target site with two-bone IK: works out where the
-// end bone must be from the current layer's local transform, blends it with the animated pose by the layer weight,
-// solves the chain (UpdateChain) and writes the three bone transforms back.
-// The bodies of the math helpers and of UpdateChain (0x9656a0) are visible: called, not inlined.
+// STATUS: MATCH
 // DOES: [Animation] Pulls a chain of three bones (probably an arm) toward a target position and blends it with the animated pose.
+// Works out where the end bone must be from the current layer's local transform, blends it with the animated pose by
+// the layer weight, solves the two-bone chain (UpdateChain, 0x9656a0) and writes the three bone transforms back.
+// The bodies of the math helpers and of UpdateChain are visible: called, not inlined.
+// The write order in SetIdentity, the named first products and which values are named were found by search: they
+// give the right bytes, but they are not evidence of how the original header was written.
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 extern const float g_two, g_half;
@@ -89,25 +89,33 @@ struct __declspec(align(16)) Mat43 {
     }
     __forceinline void SetIdentity() {
         float z = g_zero;
-        rows[0].x = g_one; rows[0].y = z; rows[0].z = z;
-        rows[1].x = z; rows[1].y = g_one; rows[1].z = z;
-        rows[2].x = z; rows[2].y = z; rows[2].z = g_one;
-        rows[3].x = z; rows[3].y = z; rows[3].z = z;
+        rows[0].y = z;
+        rows[0].z = z;
+        rows[3].x = z;
+        rows[3].z = z;
+        rows[3].y = z;
+        rows[1].x = z;
+        rows[0].x = g_one;
+        rows[1].z = z;
+        rows[2].x = z;
+        rows[1].y = g_one;
+        rows[2].y = z;
+        rows[2].z = g_one;
     }
     __forceinline float Get(int i, int j) const { return rows[i][j]; }
     __forceinline void Multiply(const Mat43& a, const Mat43& b) {
-        { const double f1 = (double)a.rows[0].Y() * b[1].x; rows[0][0] = f1 + a.rows[0].X() * b[0].x + a.rows[0].Z() * b[2].x; }
-        { const double f1 = (double)a.rows[1].Y() * b[1].x; rows[1][0] = f1 + a.rows[1].X() * b[0].x + a.rows[1].Z() * b[2].x; }
-        { const double f1 = (double)a.rows[2].Y() * b[1].x; rows[2][0] = f1 + a.rows[2].X() * b[0].x + a.rows[2].Z() * b[2].x; }
-        { const double f1 = (double)a.rows[3].Y() * b[1].x; rows[3][0] = f1 + a.rows[3].X() * b[0].x + a.rows[3].Z() * b[2].x + b.Get(3, 0); }
-        { const double f1 = (double)a.rows[0].X() * b[0].y; rows[0][1] = f1 + a.rows[0].Y() * b[1].y + a.rows[0].Z() * b[2].y; }
-        { const double f1 = (double)a.rows[1].Y() * b[1].y; rows[1][1] = f1 + a.rows[1].X() * b[0].y + a.rows[1].Z() * b[2].y; }
-        { const double f1 = (double)a.rows[2].Y() * b[1].y; rows[2][1] = f1 + a.rows[2].X() * b[0].y + a.rows[2].Z() * b[2].y; }
-        { const double f1 = (double)a.rows[3].X() * b[0].y; rows[3][1] = f1 + a.rows[3].Y() * b[1].y + a.rows[3].Z() * b[2].y + b.Get(3, 1); }
-        { const double f1 = (double)a.rows[0].X() * b[0].z; rows[0][2] = f1 + a.rows[0].Y() * b[1].z + a.rows[0].Z() * b[2].z; }
-        { const double f1 = (double)a.rows[1].Y() * b[1].z; rows[1][2] = f1 + a.rows[1].X() * b[0].z + a.rows[1].Z() * b[2].z; }
-        { const double f1 = (double)a.rows[2].Y() * b[1].z; rows[2][2] = f1 + a.rows[2].X() * b[0].z + a.rows[2].Z() * b[2].z; }
-        { const double f1 = (double)a.rows[3].X() * b[0].z; rows[3][2] = f1 + a.rows[3].Y() * b[1].z + a.rows[3].Z() * b[2].z + b.Get(3, 2); }
+        { const double f1 = (double)a[0][1] * b[1].x; rows[0][0] = f1 + a[0][0] * b[0].x + a[0][2] * b[2].x; }
+        { const double f1 = (double)a[1][1] * b[1].x; rows[1][0] = f1 + a[1][0] * b[0].x + a[1][2] * b[2].x; }
+        { const double f1 = (double)a[2][1] * b[1].x; rows[2][0] = f1 + a[2][0] * b[0].x + a[2][2] * b[2].x; }
+        { const double f1 = (double)a[3][1] * b[1].x; rows[3][0] = f1 + a[3][0] * b[0].x + a[3][2] * b[2].x + b.Get(3, 0); }
+        { const double f1 = (double)a[0][0] * b[0].y; rows[0][1] = f1 + a[0][1] * b[1].y + a[0][2] * b[2].y; }
+        { const double f1 = (double)a[1][1] * b[1].y; rows[1][1] = f1 + a[1][0] * b[0].y + a[1][2] * b[2].y; }
+        { const double f1 = (double)a[2][1] * b[1].y; rows[2][1] = f1 + a[2][0] * b[0].y + a[2][2] * b[2].y; }
+        { const double f1 = (double)a[3][0] * b[0].y; rows[3][1] = f1 + a[3][1] * b[1].y + a[3][2] * b[2].y + b.Get(3, 1); }
+        { const double f1 = (double)a[0][0] * b[0].z; rows[0][2] = f1 + a[0][1] * b[1].z + a[0][2] * b[2].z; }
+        { const double f1 = (double)a[1][1] * b[1].z; rows[1][2] = f1 + a[1][0] * b[0].z + a[1][2] * b[2].z; }
+        { const double f1 = (double)a[2][1] * b[1].z; rows[2][2] = f1 + a[2][0] * b[0].z + a[2][2] * b[2].z; }
+        { const double f1 = (double)a[3][0] * b[0].z; rows[3][2] = f1 + a[3][1] * b[1].z + a[3][2] * b[2].z + b.Get(3, 2); }
     }
     __forceinline void Multiply2(const Mat43& a, const Mat43& b) {
         { const double f1 = (double)a[0][0] * b[0].x; rows[0][0] = f1 + a[0][1] * b[1].x + a[0][2] * b[2].x; }
@@ -117,12 +125,11 @@ struct __declspec(align(16)) Mat43 {
         { const double f1 = (double)a[0][0] * b[0].y; rows[0][1] = f1 + a[0][1] * b[1].y + a[0][2] * b[2].y; }
         { const double f1 = (double)a[1][0] * b[0].y; rows[1][1] = f1 + a[1][1] * b[1].y + a[1][2] * b[2].y; }
         { const double f1 = (double)a[2][0] * b[0].y; rows[2][1] = f1 + a[2][1] * b[1].y + a[2][2] * b[2].y; }
-        { const double f1 = (double)a[3][0] * b[0].y; rows[3][1] = f1 + a[3][1] * b[1].y + a[3][2] * b[2].y + b.rows[3].y; }
-        const Vec3& a0 = a[0]; const Vec3& a1 = a[1]; const Vec3& a2 = a[2]; const Vec3& a3 = a[3]; const Vec3& r0 = b[0]; const Vec3& r1 = b[1]; const Vec3& r2 = b[2];
-        { const double f1 = (double)a0.x * r0.z; rows[0][2] = f1 + a0.y * r1.z + a0.z * r2.z; }
-        { const double f1 = (double)a1.x * r0.z; rows[1][2] = f1 + a1.y * r1.z + a1.z * r2.z; }
-        { const double f1 = (double)a2.x * r0.z; rows[2][2] = f1 + a2.y * r1.z + a2.z * r2.z; }
-        { const double f1 = (double)a3.x * r0.z; rows[3].z = f1 + a3.y * r1.z + a3.z * r2.z + b.rows[3].Z(); }
+        { const double f1 = (double)a[3][0] * b[0].y; rows[3][1] = f1 + a[3][1] * b[1].y + a[3][2] * b[2].y + b[3].y; }
+        { const double f1 = (double)a[0][0] * b[0].z; rows[0][2] = f1 + a[0][1] * b[1].z + a[0][2] * b[2].z; }
+        { const double f1 = (double)a[1][0] * b[0].z; rows[1][2] = f1 + a[1][1] * b[1].z + a[1][2] * b[2].z; }
+        { const double f1 = (double)a[2][0] * b[0].z; rows[2][2] = f1 + a[2][1] * b[1].z + a[2][2] * b[2].z; }
+        { const double f1 = (double)a[3][0] * b[0].z; rows[3][2] = f1 + a[3][1] * b[1].z + a[3][2] * b[2].z + b[3].z; }
     }
 };
 float* Mat34_InvertRigid(float*, const float*);                 // 0x4cdf60
@@ -424,7 +431,7 @@ void Controller::FUN_00968600(Pose* pose) {
     if (IsBelowThreshold(pose) || HasActiveSubobject() || !pose->IsActive()) return;
     Layer* layer = first.Get();
     Layer* other = second.Get();
-    if (layer->weight <= 0.0f || other->weight <= 0.0f || disabled) return;
+    if (layer->GetWeight() <= 0.0f || other->GetWeight() <= 0.0f || disabled) return;
     Action* action = actions[selected].Get();
     if (action && action->progress < 1.0f) return;
     Skeleton* skel = skeleton.Get();
@@ -437,16 +444,20 @@ void Controller::FUN_00968600(Pose* pose) {
     target->GetWorld(world);
     Mat43 poseTransform;
     poseTransform.SetIdentity();
-    poseTransform.rows[3] = pose->position;
+    poseTransform.rows[3].Set(pose->position.x, pose->position.y, pose->position.z);
     poseTransform.SetRotation(pose->GetRotation());
     Mat43 result;
     result.Multiply(current->local, poseTransform);
     Mat34_InvertRigid(&poseTransform[0].x, &result[0].x);
-    result.Multiply2(poseTransform, world);
+    const Mat43& w = world;
+    result.Multiply2(poseTransform, w);
 
-    Mat43 a = skel->GetTransform(root);
-    Mat43 b = skel->GetTransform(middle);
-    Mat43 c = skel->GetTransform(end);
+    const Mat43& rootPose = skel->GetTransform(root);
+    Mat43 a = rootPose;
+    const Mat43& middlePose = skel->GetTransform(middle);
+    Mat43 b = middlePose;
+    const Mat43& endPose = skel->GetTransform(end);
+    Mat43 c = endPose;
     Vec3 start = c.rows[3];
     Quat from;
     from.FromMatrix(c);
