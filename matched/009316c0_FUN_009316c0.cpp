@@ -1,59 +1,32 @@
-// STATUS: 16.0% Roster layout, text, icons and hit rectangles. SSE2 scheduling and temporary offsets differ.
-// Roster keys are copied individually when an iterator range is erased.
-struct Key {
-    unsigned id;
-    Key() {}
-    Key(unsigned n) : id(n) {}
-    Key& operator=(const Key& other) { id=other.id; return *this; }
-};
-struct Keys;
-struct Alloc {};
-void __cdecl FillKeys(Key*, unsigned, const Key*, Keys*, Alloc, bool); // 00923f20
-struct Keys {
-    int allocator;
-    Key *first, *last, *end;
-    void Insert(Key*, unsigned, const Key&);                       // 00925b60
-    __forceinline void Append(const Key& k) {
-        unsigned n = first ? unsigned(last-first) : 0;
-        if (first && n < unsigned(end-first)) {
-            Key* at = last;
-            FillKeys(at,1,&k,this,Alloc(),false);
-            last = at+1;
-        } else Insert(last,1,k);
-    }
-    __forceinline void Erase(Key* begin, Key* limit) {
-        if (begin != limit) {
-            Key* source = limit;
-            Key* stop=last;
-            while (source != stop) { *begin = *source; ++source; ++begin; }
-            last = begin;
-        }
-    }
-};
-
+// STATUS: 99.9% only an ebx/edi swap (constant -1 and InterlockedDecrement import) in the column headers at the end differs
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Draws the buy screen's player list: background, texts, a row with name and icons per player, and column headers.
+// NOTE: no-code knobs: GX()/GY() getters set the SSE2 operand order; noalias on Begin(). Tried on the last swap without effect: joins, pins, pads, barriers, noalias on every callee,
+//       extra uses of -1. Only GetColor() written inside the DrawText call in 3+ headers gives ebx to -1, but it moves the argument pushes.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();             // 00466680
 void __stdcall Ordinal_5020(int, int, int*);                        // 00bbb572
 extern void* g_heap;                                               // 011e86d8
-extern const float g_negOne;                                       // 00f0df24
 
 struct WS {
     const wchar_t* data;
     void Assign(const wchar_t*);                                   // 00467320
+    void Set(const wchar_t*);                                      // 00467860
     WS() : data(0) {}
     __forceinline WS(const wchar_t* s) { Assign(s); }
     WS(const WS& s) : data(s.data) { Retain(); }
     long* Count() const { return (long*)data - 1; }
     __forceinline void Retain() { if (data) InterlockedIncrement(Count()); }
+    static __forceinline void Free(long* p) { Mem_FreeOrRelease(p, g_heap); }
     __forceinline void Release() {
         if (data && InterlockedDecrement(Count()) == 0)
-            Mem_FreeOrRelease(Count(), g_heap);
+            Free(Count());
     }
     __forceinline WS& operator=(const WS& s) {
         Release();
-        data = s.data;
-        Retain();
+        const wchar_t* p = s.data; data = p;
+        if (p) InterlockedIncrement((long*)p - 1);
         return *this;
     }
     __forceinline ~WS() { Release(); }
@@ -63,48 +36,63 @@ struct Value {
     Value();                                                       // 00586510
     ~Value();                                                      // 005865e0
     void Set(float);                                               // 00585950
+    void Set(const WS&);                                           // 00585fa0
 };
 template<class T> struct Vector {
     int allocator;
     T *first, *last, *end;
     unsigned Size() const { return !first ? 0 : unsigned(last - first); }
-    T& operator[](int n) { return first[n]; }
+    T& operator[](int n) { T* p = first; p += n; return *p; }
+    struct It { T* p; int operator-(It o) const { return p - o.p; } It() {} It(T* q) : p(q) {} It operator+(int n) const { It t = *this; t.p += n; return t; } };
     void Append(const T&);                                         // 005a7fd0
-    void Insert(T*, unsigned, const T&);                           // 00924c50
+    void Insert(It, unsigned, const T&);                           // 00924c50
     struct Cursor { T* p; Cursor() {} };
-    Cursor Erase(T*, T*);                                          // 009245f0
+    Cursor Erase(It, It);                                          // 009245f0
+    It Begin() const { return It(first); }
+    It End() const { return It(last); }
     __forceinline void Resize(unsigned count, T value) {
         if (Size() < count)
-            Insert(last, count - Size(), value);
+            Insert(End(), count - Size(), value);
         else if (count < Size())
-            Erase(first + count, last);
+            Erase(Begin() + count, End());
     }
+    __forceinline void Resize(unsigned count) { Resize(count, T()); }
 };
 struct Arguments : Vector<Value> {
-    Arguments() { first = last = end = 0; }
+    Arguments() { first = 0; last = 0; end = 0; }
     __forceinline ~Arguments() {
         if (first) {
             Value* limit = last;
             for (Value* v = first; v != limit; ++v) v->~Value();
             Mem_FreeOrRelease(first, g_heap);
-            first = 0; last = 0; end = 0;
         }
+        first = 0; last = 0; end = 0;
     }
 };
 WS Text_ExpandTimeTokens(const WS&, Arguments*, void*);            // 00588f90
 
+struct Pair;
 struct Vec2 {
     float x, y;
     Vec2() {}
     Vec2(float a, float b) : x(a), y(b) {}
-    __forceinline Vec2 operator+(const Vec2& v) const { return Vec2(x + v.x, y + v.y); }
-    __forceinline Vec2 operator*(const Vec2& v) const { Vec2 out=*this; out.x*=v.x; out.y*=v.y; return out; }
-    __forceinline Vec2& operator+=(const Vec2& v) { x += v.x; y += v.y; return *this; }
-
+    Vec2& Set(const Vec2& a, const Pair& b);
+    float GX() const { return x; }
+    float GY() const { return y; }
+    Vec2& operator+=(const Vec2& v) { x += v.x; y += v.y; return *this; }
+    Vec2& operator=(const Vec2& v) { x = v.x; y = v.y; return *this; }
 };
+struct Pair {
+    float x, y;
+    Pair& Scale(float sx, float sy) { x *= sx; y *= sy; return *this; }
+    float X() const { return x; }
+    float Y() const { return y; }
+};
+__forceinline Vec2& Vec2::Set(const Vec2& a, const Pair& b) { x = a.x + b.X(); y = a.y + b.Y(); return *this; }
 struct Rect {
     float x, y, right, bottom;
-    Rect() : x(0), y(0), right(0), bottom(0) {}
+    Rect() { x = y = right = bottom = 0; }
+    Rect(float a, float b, float c, float d) : x(a), y(b), right(c), bottom(d) {}
 };
 struct Color { float r,g,b,a; };
 struct Label {
@@ -143,22 +131,26 @@ struct Sprites {
     struct Iterator {
         Sprites* owner;
         Sprite **node, **end;
-        Iterator() {}
-        __forceinline void operator=(const Iterator& rhs) {
+        Iterator() : node(0), end(0) {}
+        bool Valid() const { return node != end; }
+        Sprite** Get() const { return node; }
+        void Next() { ++node; }
+        Iterator& operator++() { ++node; return *this; }
+        void operator=(const Iterator& rhs) {
             owner = rhs.owner;
             if (owner) {
                 node = rhs.node;
                 end = owner->last;
             }
         }
-        __forceinline void Draw(const Vec2& pos, const Vec2& scale, Game*& game, int h, int v) {
+        __forceinline void Draw(const Vec2& pos, const Vec2& scale, Game*& game, const int& h, const int& v) {
             while (node != end) {
-                (*node)->Draw(pos, scale, game, h, v, g_negOne);
+                (*node)->Draw(pos, scale, game, h, v, -1.0f);
                 ++node;
             }
         }
     };
-    Iterator* Begin(Iterator*);                                             // 0091de90
+    __declspec(noalias) Iterator Begin();                                              // 0091de90
 };
 struct Player {
     char pad[0x128];
@@ -168,21 +160,60 @@ struct Player {
     bool protectedValue;
     int unused, a, b;
     unsigned mask;
+    static __forceinline unsigned Decode(unsigned m, unsigned v) { return (~m & v) | (~v & m); }
     __forceinline int Balance() const {
         if (protectedValue) {
             int out;
             Ordinal_5020(a, b, &out);
             return out;
         }
-        return (~value & mask) | (~mask & value);
+        return Decode(mask, value);
     }
 };
-
+// Row keys, as a VS2005 std::vector: clear() copies the empty tail, push_back is inlined.
+enum Key { KeyNone = 0 };
+struct _Nonscalar_ptr_iterator_tag {};
+struct _Range_checked_iterator_tag {};
+struct Alloc {};
+Key* __cdecl FillKeys(Key*, unsigned, const Key&, Alloc&, _Nonscalar_ptr_iterator_tag, _Range_checked_iterator_tag); // 00923f20
+inline _Nonscalar_ptr_iterator_tag _Ptr_cat(Key*, Key*) { _Nonscalar_ptr_iterator_tag c; return c; }
+struct Keys {
+    Alloc allocator;
+    Key *first, *last, *end;
+    struct It { Key* p; It(Key* q) : p(q) {} };
+    unsigned Size() const { return first == 0 ? 0 : last - first; }
+    unsigned Capacity() const { return first == 0 ? 0 : end - first; }
+    It Begin() { return It(first); }
+    It End() { return It(last); }
+    Key* Ufill(Key* p, unsigned n, const Key& k) {
+        FillKeys(p, n, k, allocator, _Ptr_cat(p, p), _Range_checked_iterator_tag());
+        return p + n;
+    }
+    void InsertN(It, unsigned, const Key&);                        // 00925b60
+    It Insert(It at, const Key& k) {
+        unsigned off = Size() == 0 ? 0 : at.p - Begin().p;
+        InsertN(at, 1, k);
+        return It(Begin().p + off);
+    }
+    __forceinline void Append(const Key& k) {
+        if (Size() < Capacity()) last = Ufill(last, 1, k);
+        else Insert(End(), k);
+    }
+    static __forceinline Key* Copy(Key* source, Key* stop, Key* to) {
+        for (; source != stop; ++source, ++to) *to = *source;
+        return to;
+    }
+    __forceinline void Erase(Key* begin, Key* limit) {
+        if (begin != limit) last = Copy(limit, last, begin);
+    }
+    void Clear() { Erase(first, last); }
+};
 struct TextStyle { Vec2 offset; int color, font; };
 struct Anchor { Vec2 offset; int h, v; };
 struct Context { char pad[0x58]; int value; };
 struct Member {
-    int pad, key;
+    int pad;
+    Key key;
     char pad8[0x21a-8];
     bool hidden;
     char pad21b[0x224-0x21b];
@@ -211,8 +242,20 @@ struct Directory {
 struct Symbol { int pad, key; char pad8[0x38-8]; };
 struct Symbols : Vector<Symbol> {
     int pad[2];
-    struct Cursor { Symbols* owner; Symbol* node; };
-    Cursor* Begin(Cursor*);                                        // 00924520
+    struct Iterator {
+        Symbols* owner;
+        Symbol *node, *end;
+        Iterator() {}
+        Iterator(Symbols& s) : node(s.first), end(s.last) {}
+        void operator=(const Iterator& rhs) {
+            owner = rhs.owner;
+            if (owner) {
+                node = rhs.node;
+                end = owner->last;
+            }
+        }
+    };
+    __declspec(noalias) Iterator Begin();                                        // 00924520
 };
 extern const Vec2 g_iconScale;                                    // 01102150
 namespace sr {
@@ -245,164 +288,217 @@ struct HUDBuy {
     Sprites normalRow, selectedRow, headerRow, emptyRow;
     Vec2 hitOffset, hitSize;
 
-    void FUN_009316c0(float, float, Context*, Player*, int, Directory*);
+    void FUN_009316c0(Vec2, Context*, Player*, int, Directory*);
 };
 
-// FUNCTION: 009316c0 ?FUN_009316c0@HUDBuy@sr@@QAEXMMPAUContext@@PAUPlayer@@HPAUDirectory@@@Z
-void HUDBuy::FUN_009316c0(float x, float y, Context* context, Player* player, int, Directory* directory) {
+// FUNCTION: 009316c0 ?FUN_009316c0@HUDBuy@sr@@QAEXUVec2@@PAUContext@@PAUPlayer@@HPAUDirectory@@@Z
+void HUDBuy::FUN_009316c0(Vec2 origin, Context* context, Player* player, int, Directory* directory) {
     Roster* roster = directory->Find(&player->key);
     int count = directory->Count(roster);
-    if (selected < 0) selected = count-1;
+    if (selected < 0) selected = count - 1;
     if (selected >= count) selected = 0;
-    keys.Erase(keys.first,keys.last);
-
+    keys.Clear();
     Vec2 scale;
-    scale.x = factor.x; scale.y = factor.y;
+    scale = factor;
     Vec2 pos;
     game->Layout(panel.offset, panel.h, panel.v, pos, scale);
-    pos.x = x + pos.x; pos.y += y;
+    pos += origin;
     Sprites::Iterator cursor;
-    cursor.node = cursor.end = 0;
-    Sprites::Iterator init;
-    cursor = *background.Begin(&init);
-    cursor.Draw(pos,scale,game,panel.h,panel.v);
-
+    cursor = background.Begin();
+    cursor.Draw(pos, scale, game, panel.h, panel.v);
     {
         WS text;
-        Vec2 at = balance.offset * scale + pos;
+        Pair ofs;
+        Vec2 at;
+        ofs = (const Pair&)balance.offset;
+        ofs.Scale(scale.GX(), scale.GY());
+        at.x = pos.GX() + ofs.X();
+        at.y = pos.GY() + ofs.Y();
         Arguments args;
         args.Append(Value());
         args[0].Set(float(player->Balance()));
         text = Text_ExpandTimeTokens(game->balance.Text(), &args, 0);
-        game->DrawText(balance.font,at,text,game->GetColor(balance.color),1,1);
-        at = caption.offset * scale + pos;
+        {
+            const Color& c = game->GetColor(balance.color);
+            game->DrawText(balance.font, at, text, c, 1, 1);
+        }
+        ofs = (const Pair&)caption.offset;
+        ofs.Scale(scale.GX(), scale.GY());
+        at.x = pos.GX() + ofs.X();
+        at.y = pos.GY() + ofs.Y();
         {
             WS label = game->caption.Text();
-            game->DrawText(caption.font,at,label,game->GetColor(caption.color),0,1);
+            const Color& c = game->GetColor(caption.color);
+            game->DrawText(caption.font, at, label, c, 0, 1);
         }
-        at = title.offset * scale + pos;
+        ofs = (const Pair&)title.offset;
+        ofs.Scale(scale.GX(), scale.GY());
+        at.x = pos.GX() + ofs.X();
+        at.y = pos.GY() + ofs.Y();
         {
             WS label = game->title.Text();
-            game->DrawText(title.font,at,label,game->GetColor(title.color),0,1);
+            const Color& c = game->GetColor(title.color);
+            game->DrawText(title.font, at, label, c, 0, 1);
         }
-        at = previous.offset * scale + pos;
-        if (prevActive) {
+        ofs = (const Pair&)previous.offset;
+        ofs.Scale(scale.GX(), scale.GY());
+        at.x = pos.GX() + ofs.X();
+        at.y = pos.GY() + ofs.Y();
+        if (prevActive)
+        {
             WS label = game->previous.Text();
-            game->DrawText(previous.font,at,label,game->GetColor(highlight),0,1);
-        } else {
-            WS label = game->previous.Text();
-            game->DrawText(previous.font,at,label,game->GetColor(previous.color),0,1);
+            const Color& c = game->GetColor(highlight);
+            game->DrawText(previous.font, at, label, c, 0, 1);
         }
-        at = next.offset * scale + pos;
-        if (nextActive) {
-            WS label = game->next.Text();
-            game->DrawText(next.font,at,label,game->GetColor(highlight),1,1);
-        } else {
-            WS label = game->next.Text();
-            game->DrawText(next.font,at,label,game->GetColor(next.color),1,1);
-        }
-        at = counter.offset * scale + pos;
-        Arguments values;
-        values.Append(Value());
-        values[0].Set(float(context->value));
-        text = Text_ExpandTimeTokens(game->counter.Text(), &values, 0);
-        if (counterActive)
-            game->DrawText(counter.font,at,text,game->GetColor(highlight),1,1);
         else
-            game->DrawText(counter.font,at,text,game->GetColor(counter.color),1,1);
+        {
+            WS label = game->previous.Text();
+            const Color& c = game->GetColor(previous.color);
+            game->DrawText(previous.font, at, label, c, 0, 1);
+        }
+        ofs = (const Pair&)next.offset;
+        ofs.Scale(scale.GX(), scale.GY());
+        at.x = pos.GX() + ofs.X();
+        at.y = pos.GY() + ofs.Y();
+        if (nextActive)
+        {
+            WS label = game->next.Text();
+            const Color& c = game->GetColor(highlight);
+            game->DrawText(next.font, at, label, c, 1, 1);
+        }
+        else
+        {
+            WS label = game->next.Text();
+            const Color& c = game->GetColor(next.color);
+            game->DrawText(next.font, at, label, c, 1, 1);
+        }
+        ofs = (const Pair&)counter.offset;
+        ofs.Scale(scale.GX(), scale.GY());
+        at.x = pos.GX() + ofs.X();
+        at.y = pos.GY() + ofs.Y();
+        {
+            Arguments values;
+            values.Append(Value());
+            values[0].Set(float(context->value));
+            text = Text_ExpandTimeTokens(game->counter.Text(), &values, 0);
+            if (counterActive) {
+                const Color& c = game->GetColor(highlight);
+                game->DrawText(counter.font, at, text, c, 1, 1);
+            } else {
+                const Color& c = game->GetColor(counter.color);
+                game->DrawText(counter.font, at, text, c, 1, 1);
+            }
+        }
     }
-    game->Layout(start.offset,start.h,start.v,pos,scale);
-    pos.x = x + pos.x; pos.y += y;
-    Rect rect;
-    bounds.Resize(8,rect);
-    for (int i=-1; i<8; ++i) {
+    game->Layout(start.offset, start.h, start.v, pos, scale);
+    pos += origin;
+    bounds.Resize(8);
+    for (int i = -1; i < 8; ++i) {
         Member* member = 0;
-        if (i == -1) {
-            Sprites::Iterator it;
-            cursor = *headerRow.Begin(&it);
-            cursor.Draw(pos,scale,game,0,0);
-        } else {
-            int n = 0;
+        if (i != -1) {
             Roster::Cursor scan(&roster->list);
-            for (Member* entry=scan.Get(); entry; entry=scan.Get()) {
+            int n = 0;
+            Member* entry;
+            while ((entry = scan.Get()) != 0) {
                 scan.Advance();
                 if (!entry->hidden) {
                     if (n == i) { member = entry; break; }
                     ++n;
                 }
             }
-            if (i == selected) {
-                Sprites::Iterator it;
-                cursor = *selectedRow.Begin(&it);
-                cursor.Draw(pos,scale,game,0,0);
+        }
+        if (i == -1) {
+            cursor = headerRow.Begin();
+            cursor.Draw(pos, scale, game, 0, 0);
+        } else if (i == selected) {
+                cursor = selectedRow.Begin();
+                cursor.Draw(pos, scale, game, 0, 0);
             } else if (!member) {
-                Sprites::Iterator it;
-                cursor = *emptyRow.Begin(&it);
-                cursor.Draw(pos,scale,game,0,0);
+                cursor = emptyRow.Begin();
+                cursor.Draw(pos, scale, game, 0, 0);
             } else {
-                Sprites::Iterator it;
-                cursor = *normalRow.Begin(&it);
-                cursor.Draw(pos,scale,game,0,0);
-            }
-            Key key = member ? member->key : 0;
-            keys.Append(key);
+                cursor = normalRow.Begin();
+                cursor.Draw(pos, scale, game, 0, 0);
+        }
+        if (i != -1) {
+            keys.Append(member ? member->key : KeyNone);
             if (member) {
-                Vec2 namePos = nameOffset * scale + pos;
-                Vec2 secondPos = secondOffset * scale + pos;
-                Vec2 firstPos = firstOffset * scale + pos;
-                Vec2 primaryPos = primaryOffset * scale + pos;
-                Vec2 secondaryPos = secondaryOffset * scale + pos;
-                if (i == selected)
-                    game->DrawText(rowFont,namePos,member->name,game->GetColor(highlight),0,1);
-                else
-                    game->DrawText(rowFont,namePos,member->name,game->GetColor(normal),0,1);
-                rect.x = hitOffset.x*scale.x + namePos.x;
-                rect.y = hitOffset.y*scale.y + namePos.y;
-                rect.right = hitSize.x*scale.x + rect.x;
-                rect.bottom = hitSize.y*scale.y + rect.y;
-                bounds[i] = rect;
-                Symbol* node = first.first;
-                Symbol* end = first.last;
-                for (; node != end; ++node) {
-                    Vec2 sz;
-                    sz = scale;
-                    Sprite* pic = game->First(node->key);
+                Pair ofs;
+                Vec2 namePos;
+                ofs = (const Pair&)nameOffset;
+                ofs.Scale(scale.GX(), scale.GY());
+                namePos.x = pos.GX() + ofs.X();
+                namePos.y = pos.GY() + ofs.Y();
+                Vec2 secondPos;
+                ofs = (const Pair&)secondOffset;
+                ofs.Scale(scale.GX(), scale.GY());
+                secondPos.x = pos.GX() + ofs.X();
+                secondPos.y = pos.GY() + ofs.Y();
+                Vec2 firstPos;
+                ofs = (const Pair&)firstOffset;
+                ofs.Scale(scale.GX(), scale.GY());
+                firstPos.x = pos.GX() + ofs.X();
+                firstPos.y = pos.GY() + ofs.Y();
+                Vec2 primaryPos;
+                ofs = (const Pair&)primaryOffset;
+                ofs.Scale(scale.GX(), scale.GY());
+                primaryPos.x = pos.GX() + ofs.X();
+                primaryPos.y = pos.GY() + ofs.Y();
+                Vec2 secondaryPos;
+                ofs = (const Pair&)secondaryOffset;
+                ofs.Scale(scale.GX(), scale.GY());
+                secondaryPos.x = pos.GX() + ofs.X();
+                secondaryPos.y = pos.GY() + ofs.Y();
+                if (i == selected) {
+                    const Color& c = game->GetColor(highlight);
+                    game->DrawText(rowFont, namePos, member->name, c, 0, 1);
+                } else {
+                    const Color& c = game->GetColor(normal);
+                    game->DrawText(rowFont, namePos, member->name, c, 0, 1);
+                }
+                float x = namePos.x + hitOffset.x * scale.x;
+                float y = namePos.y + hitOffset.y * scale.y;
+                bounds[i] = Rect(x, y, x + hitSize.x * scale.x, y + hitSize.y * scale.y);
+                Vec2 sz1;
+                Vec2 sz2;
+                Symbols::Iterator it(first);
+                for (; it.node != it.end; ++it.node) {
+                    sz1 = scale;
+                    Sprite* pic = game->First(it.node->key);
                     if (!pic) {
-                        pic = game->FirstSmall(node->key);
-                        sz = Vec2(smallScale*scale.x,smallScale*scale.y);
+                        pic = game->FirstSmall(it.node->key);
+                        sz1.x = smallScale * scale.x;
+                        sz1.y = smallScale * scale.y;
                     }
                     if (pic) {
                         int color;
                         if (i == selected)
-                            color = member->HasFirst(node->key) ? selectedEnabled : selectedDisabled;
+                            color = member->HasFirst(it.node->key) ? selectedEnabled : selectedDisabled;
                         else
-                            color = member->HasFirst(node->key) ? enabled : disabled;
-                        pic->Render(firstPos,sz,game->GetColor(color),0,0,game,g_negOne);
-                        firstPos.x += pic->width * sz.x;
+                            color = member->HasFirst(it.node->key) ? enabled : disabled;
+                        const Color& c = game->GetColor(color);
+                        pic->Render(firstPos, sz1, c, 0, 0, game, -1.0f);
+                        firstPos.x += pic->width * sz1.x;
                     }
                 }
-                Symbols::Cursor iter;
-                Symbols::Cursor* begin = second.Begin(&iter);
-                if (begin->owner) {
-                    node = begin->node;
-                    end = begin->owner->last;
-                }
-                for (; node != end; ++node) {
-                    Vec2 sz;
-                    sz = scale;
-                    Sprite* pic = game->Second(node->key);
+                it = second.Begin();
+                for (; it.node != it.end; ++it.node) {
+                    sz2 = scale;
+                    Sprite* pic = game->Second(it.node->key);
                     if (!pic) {
-                        pic = game->SecondSmall(node->key);
-                        sz = Vec2(smallScale*scale.x,smallScale*scale.y);
+                        pic = game->SecondSmall(it.node->key);
+                        sz2.x = smallScale * scale.x;
+                        sz2.y = smallScale * scale.y;
                     }
                     if (pic) {
                         int color;
                         if (i == selected)
-                            color = member->HasSecond(node->key) ? selectedEnabled : selectedDisabled;
+                            color = member->HasSecond(it.node->key) ? selectedEnabled : selectedDisabled;
                         else
-                            color = member->HasSecond(node->key) ? enabled : disabled;
-                        pic->Render(secondPos,sz,game->GetColor(color),0,0,game,g_negOne);
-                        secondPos.x += pic->width * sz.x;
+                            color = member->HasSecond(it.node->key) ? enabled : disabled;
+                        const Color& c = game->GetColor(color);
+                        pic->Render(secondPos, sz2, c, 0, 0, game, -1.0f);
+                        secondPos.x += pic->width * sz2.x;
                     }
                 }
                 int a = member->Primary();
@@ -413,48 +509,62 @@ void HUDBuy::FUN_009316c0(float x, float y, Context* context, Player* player, in
                 if (!primary) primary = icons->Fallback(a);
                 if (!secondary) secondary = icons->Fallback(b);
                 if (primary) {
-                    Vec2 sz(iconScale*g_iconScale.x, iconScale*g_iconScale.y);
-                    if (i == selected)
-                        primary->Render(primaryPos,sz,game->GetColor(selectedEnabled),0,0,game,g_negOne);
-                    else
-                        primary->Render(primaryPos,sz,game->GetColor(enabled),0,0,game,g_negOne);
+                    Vec2 sz;
+                    sz.x = iconScale * g_iconScale.x;
+                    sz.y = iconScale * g_iconScale.y;
+                    if (i == selected) {
+                        const Color& c = game->GetColor(selectedEnabled);
+                        primary->Render(primaryPos, sz, c, 0, 0, game, -1.0f);
+                    } else {
+                        const Color& c = game->GetColor(enabled);
+                        primary->Render(primaryPos, sz, c, 0, 0, game, -1.0f);
+                    }
                 }
                 if (secondary) {
-                    Vec2 sz(iconScale*g_iconScale.x, iconScale*g_iconScale.y);
-                    if (i == selected)
-                        secondary->Render(secondaryPos,sz,game->GetColor(selectedEnabled),0,0,game,g_negOne);
-                    else
-                        secondary->Render(secondaryPos,sz,game->GetColor(enabled),0,0,game,g_negOne);
+                    Vec2 sz;
+                    sz.x = iconScale * g_iconScale.x;
+                    sz.y = iconScale * g_iconScale.y;
+                    if (i == selected) {
+                        const Color& c = game->GetColor(selectedEnabled);
+                        secondary->Render(secondaryPos, sz, c, 0, 0, game, -1.0f);
+                    } else {
+                        const Color& c = game->GetColor(enabled);
+                        secondary->Render(secondaryPos, sz, c, 0, 0, game, -1.0f);
+                    }
                 }
             }
         }
-        pos.x += step.x * scale.x;
-        pos.y += step.y * scale.y;
+        const Vec2& s = step;
+        pos.x += s.x * scale.x;
+        pos.y += s.y * scale.y;
     }
-
-    game->Layout(columnA.offset,columnA.h,columnA.v,pos,scale);
-    pos.x = x + pos.x; pos.y += y;
+    game->Layout(columnA.offset, columnA.h, columnA.v, pos, scale);
+    pos += origin;
     {
         WS label = game->columnA.Text();
-        game->DrawText(headerFont,pos,label,game->GetColor(headerColor),0,1);
+        const Color& c = game->GetColor(headerColor);
+        game->DrawText(headerFont, pos, label, c, 0, 1);
     }
-    game->Layout(columnB.offset,columnB.h,columnB.v,pos,scale);
-    pos.x = x + pos.x; pos.y += y;
+    game->Layout(columnB.offset, columnB.h, columnB.v, pos, scale);
+    pos += origin;
     {
         WS label = game->columnB.Text();
-        game->DrawText(headerFont,pos,label,game->GetColor(headerColor),0,1);
+        const Color& c = game->GetColor(headerColor);
+        game->DrawText(headerFont, pos, label, c, 0, 1);
     }
-    game->Layout(columnC.offset,columnC.h,columnC.v,pos,scale);
-    pos.x = x + pos.x; pos.y += y;
+    game->Layout(columnC.offset, columnC.h, columnC.v, pos, scale);
+    pos += origin;
     {
         WS label = game->columnC.Text();
-        game->DrawText(headerFont,pos,label,game->GetColor(headerColor),0,1);
+        const Color& c = game->GetColor(headerColor);
+        game->DrawText(headerFont, pos, label, c, 0, 1);
     }
-    game->Layout(columnD.offset,columnD.h,columnD.v,pos,scale);
-    pos.x = x + pos.x; pos.y += y;
+    game->Layout(columnD.offset, columnD.h, columnD.v, pos, scale);
+    pos += origin;
     {
         WS label = game->columnD.Text();
-        game->DrawText(headerFont,pos,label,game->GetColor(headerColor),0,1);
+        const Color& c = game->GetColor(headerColor);
+        game->DrawText(headerFont, pos, label, c, 0, 1);
     }
 }
 }
