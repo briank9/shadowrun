@@ -1,22 +1,24 @@
-// STATUS: 74.1% - unneeded volatile removed; was 73.8%) direct dir = t + Vec3(...) and Vec3 t = dir * (3.0 / len); remaining esi<->edi swap and xmm scheduling
-// sr::srAI member (mislabelled gaia::AIMap_PositionInfo::ctor_dtor): build a probe sphere 3 units ahead of the
-// actor's facing, then wake every threat entry it overlaps.
+// STATUS: MATCH
+// DOES: [AI] Checks a sphere 3 units ahead of the AI and, for each world position marker it touches, looks up a target there and marks that target for an update.
+// NOTE: no-code compiler hint used: the timer pointer is picked in two identical branches on `force` (gives `this` its callee-saved register).
+// NOTE: the class is sr::srAI; the file name's gaia::AIMap_PositionInfo is only the type of its local.
 #include <math.h>
 
 struct Angles { float pitch, yaw, radius; };
 struct Vec3 {
     float x, y, z;
     Vec3() {}
-    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Angles& a);                         // 0x5d9200
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
     float Length() const { return sqrtf(x * x + y * y + z * z); }
-    Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
-    Vec3 operator+(const Vec3& v) const { return Vec3(x + v.x, y + v.y, z + v.z); }
-    Vec3& operator+=(const Vec3& v) { x += v.x; y += v.y; z += v.z; return *this; }
     Vec3& operator*=(float s) { x *= s; y *= s; z *= s; return *this; }
 };
+// D3DX style: writes each sum straight to the output
+__forceinline void Vec3Add(Vec3* out, const Vec3* a, const Vec3* b)
+{
+    out->x = a->x + b->x; out->y = a->y + b->y; out->z = a->z + b->z;
+}
 inline float Abs(float f) { unsigned u = (unsigned&)f & 0x7fffffff; return (float&)u; }
 
 struct Color { int v; Color* Set(int c); };     // 0x4e8df0
@@ -94,7 +96,12 @@ struct srAI {
     char pad_1d4[0x1d8 - 0x1d4];
     Body* body;               // +0x1d8
     Target* LookupAndWrap(const Vec3& p, float r, float k);   // 0x5c51f0
-    __forceinline float Radius() { TypeEntry* tbl = *g_world->types; int k = body->kind; return tbl[(k == 1 || k == 4 || k == 3) ? 1 : 0].radius; }
+    __forceinline float Radius() {
+        TypeEntry** types = g_world->types;
+        TypeEntry* tbl = *types;
+        int k = body->kind;
+        return tbl[(k == 1 || k == 4 || k == 3) ? 1 : 0].radius;
+    }
     void Probe();
 };
 }
@@ -104,14 +111,19 @@ void sr::srAI::Probe()
 {
     if (!actor->GetStateFlag() && !timer->CheckDeadline())
         return;
-    if (body->dead)
+    Body* b = body;
+    if (b->dead)
         return;
-    Vec3 dir(actor->angles);
+    const Angles& angles = actor->angles;
+    Vec3 dir(angles);
     float len = dir.Length();
-    if (Abs(len - 0.0) <= 1e-4)
+    if (Abs(len - 0.0) <= (double)1e-4f)
         return;
-    Vec3 t = dir * (3.0 / len);
-    dir = t + Vec3(body->pos.x, body->pos.y - body->height, body->pos.z);
+    Vec3 ahead = dir;
+    ahead *= 3.0 / len;
+    Vec3 feet(body->pos);
+    feet.y -= body->height;
+    Vec3Add(&dir, &ahead, &feet);
     PosInfo info(dir, Radius(), CTag(0xfe));
     PosInfo* e = g_world->begin;
     PosInfo* end = g_world->end;
@@ -120,7 +132,9 @@ void sr::srAI::Probe()
             continue;
         if (!e->color.check(Self()) && !force)
             continue;
-        float r = timer->CheckDeadline() ? 300.0f : 100.0f;
+        Timer* tm;
+        if (force) tm = timer; else tm = timer;
+        float r = tm->CheckDeadline() ? 300.0f : 100.0f;
         Target* t = LookupAndWrap(e->GetPos(), r, g_three);
         if (t) {
             t->upd = true;
