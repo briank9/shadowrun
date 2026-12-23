@@ -1,0 +1,1 @@
+00a424a0	66.0	2872	45	/O2 /Gy /EHs-c- /GS-	improved from 12.8%: frame 0x1b4 and loop shape as in the original by holding three -0.5 words and end.rotation z/w in locals (no-code knob); left: stack slots of end/ret/dot, x87 operand order in the loops<0 arm; compiles = approx. runs, up to 384 variants each, climbs of about 700, about 14000 in all
