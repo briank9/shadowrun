@@ -1,72 +1,67 @@
-// FLAGS: /O2 /Ob2
-// FUNCTION: 00b574e0
-// STATUS: PARTIAL
-struct __declspec(align(16)) hkVec4 { float x, y, z, w; };
-struct Motion {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44();
-    virtual void vf48();
-    virtual void vf4c();
-    virtual void vf50();
-    virtual void vf54();
-    virtual void vf58(float dt, const hkVec4* imp);
+// STATUS: MATCH
+// DOES: [Physics] Applies the motor torque of a spinning body: steers its spin around the motor axis toward the target rate.
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+typedef float hkReal;
+struct hkRotation;
+struct hkVector4;
+struct hkMatrix3;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+    __forceinline void setMul4(hkReal s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
+    void setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v);   // 0xb3c140
+    void setMul3(const hkMatrix3& m, const hkVector4& v);                // 0xb3c1c0
+    void setRotatedDir(const hkMatrix3& r, const hkVector4& v);          // 0xb3c0c0
+};
+struct hkMatrix3 { hkVector4 m_col0, m_col1, m_col2; };
+struct hkStepInfo { hkReal m_startTime, m_endTime, m_deltaTime, m_invDeltaTime; };
+struct hkMotion {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void getInertiaLocal(hkMatrix3& inertia) const;              // +0x10
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v0a(); virtual void v0b(); virtual void v0c(); virtual void v0d(); virtual void v0e();
+    virtual void v0f(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15();
+    virtual void applyTorque(hkReal deltaTime, const hkVector4& torque); // +0x58
+    hkMatrix3 m_rotation;          // body +0xb0 (the vtable pointer fills 16 bytes)
+    int pad_40[0xb0 / 4];
+    hkVector4 m_angularVelocity;   // body +0x190
 };
 struct hkRigidBody {
-    char pada0[0xa0];
-    Motion motion;
-    char pad_b0[0x10 - sizeof(Motion)];
-    hkVec4 com; // 0xb0
-    char pad_c0[0xd0];
-    hkVec4 vel; // 0x190
-    void __thiscall activate();
+    int pad_0[0xa0 / 4];
+    hkMotion m_motion;             // +0xa0
+    void activate();               // 0xac27d0
+    __forceinline const hkMatrix3& getRotation() const { return m_motion.m_rotation; }
+    __forceinline const hkVector4& getAngularVelocity() const { return m_motion.m_angularVelocity; }
+    __forceinline void getInertiaLocal(hkMatrix3& i) const { m_motion.getInertiaLocal(i); }
+    __forceinline void applyTorque(hkReal dt, const hkVector4& t) { activate(); m_motion.applyTorque(dt, t); }
 };
-extern "C" void __cdecl hk_b3c140(hkVec4* out, const hkVec4* a, const hkVec4* b);
-extern "C" void __cdecl hk_b3c1c0(hkVec4* out, const hkVec4* a, const hkVec4* b);
-extern "C" void __cdecl hk_b3c0c0(hkVec4* out, const hkVec4* a, const hkVec4* b);
-struct StepInfo { float a, b, dt; };
 struct hkMotorAction {
-    char pad00[0x18];
-    hkRigidBody* m_entity;
-    char pad1c[0x04];
-    hkVec4 m_axis;     // 0x20
-    float m_targetVel; // 0x30
-    float m_gain;      // 0x34
-    unsigned char m_active; // 0x38
-    void __thiscall applyAction(const StepInfo& step);
+    int pad_0[0x18 / 4];
+    hkRigidBody* m_entity;         // +0x18
+    int pad_1c;
+    hkVector4 m_axis;              // +0x20
+    hkReal m_spinRate;             // +0x30
+    hkReal m_gain;                 // +0x34
+    bool m_active;                 // +0x38
+    void applyAction(const hkStepInfo& stepInfo);
 };
-void __thiscall hkMotorAction::applyAction(const StepInfo& step) {
-    if (!m_active) return;
-    hkRigidBody* rb = m_entity;
-    hkVec4 v;
-    hk_b3c140(&v, &rb->com, &rb->vel);
-    float cur = m_axis.x * v.x + m_axis.y * v.y + m_axis.z * v.z;
-    float impulse = (m_targetVel - cur) * m_gain;
-    hkVec4 tmp;
-    tmp.x = m_axis.x * impulse;
-    tmp.y = m_axis.y * impulse;
-    tmp.z = m_axis.z * impulse;
-    tmp.w = m_axis.w * impulse;
-    rb->motion.vf10();
-    hkVec4 m;
-    hk_b3c1c0(&tmp, &m, &tmp);
-    hk_b3c0c0(&tmp, &rb->com, &tmp);
-    float dt = step.dt;
-    rb->activate();
-    rb->motion.vf58(dt, &tmp);
+
+// FUNCTION: 00b574e0
+void hkMotorAction::applyAction(const hkStepInfo& stepInfo) {
+    if (m_active) {
+        hkRigidBody* rb = m_entity;
+        hkVector4 localVel;
+        localVel.setRotatedInverseDir(rb->getRotation(), rb->getAngularVelocity());
+        hkReal vel = m_axis.dot3(localVel);
+        hkReal error = m_spinRate - vel;
+        hkReal impulse = error * m_gain;
+        hkVector4 torque;
+        torque.setMul4(impulse, m_axis);
+        hkMatrix3 inertia;
+        rb->getInertiaLocal(inertia);
+        torque.setMul3(inertia, torque);
+        torque.setRotatedDir(rb->getRotation(), torque);
+        rb->applyTorque(stepInfo.m_deltaTime, torque);
+    }
 }

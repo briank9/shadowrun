@@ -1,3 +1,5 @@
+// STATUS: MATCH
+// DOES: [Physics] Checks that the ragdoll joint is set up correctly: both frames valid, limits in order and the cone angle between 0 and pi.
 // FUNCTION: 00ae3030
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy
 // 00ae3030  hkRagdollConstraintData::vf02
@@ -36,8 +38,8 @@ hkBool hkRagdollConstraintData::vf02() const {
     r.m_bool = (r.m_bool != 0) && (m_sub1.isValid(&tmp, 0.001f)->m_bool != 0);
     r.m_bool = (r.m_bool != 0) && (m_sub2.isValid(&tmp, 0.001f)->m_bool != 0);
     r.m_bool = (r.m_bool != 0) && (m_118 == -100.0);
-    r.m_bool = (r.m_bool != 0) && (m_11c > 0.0);
-    r.m_bool = (r.m_bool != 0) && (m_11c < 3.1415927);
+    r.m_bool = (r.m_bool != 0) && (m_11c >= 0.0);
+    r.m_bool = (r.m_bool != 0) && (m_11c < 3.1415927410125732);
     r.m_bool = (r.m_bool != 0) && (m_12c <= m_130);
     r.m_bool = (r.m_bool != 0) && (m_104 <= m_108);
     return r;

@@ -1,11 +1,12 @@
-// STATUS: 50.4% only the CAS loop schedule differs (orig: lea ecx,[eax-0x80000000]; push eax; push ecx; load cur; mov edi,eax late)
+// STATUS: MATCH
+// DOES: [Core] Takes the current memory block if it still has entries: clears its top flag bit, swaps in the emergency block, queues the old one and signals the worker event.
+// NOTE: Tn(x) is a no-code knob (x ? x : x) that keeps the new value in its own register.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 int Stub_ReturnZero_004811c0(const wchar_t* msg);
 
-__forceinline long CAS(volatile long* p, long x, long c) { return InterlockedCompareExchange(p, x, c); }
 struct CS { int d[6]; };
 
 struct Guard {
@@ -14,7 +15,7 @@ struct Guard {
     ~Guard() { LeaveCriticalSection(cs); }
 };
 
-struct AtomicL { volatile long f; long Cas(long x, long c) { return InterlockedCompareExchange(&f, x, c); } };
+struct AtomicL { volatile long f; };
 struct Block { volatile int count; AtomicL flags; };
 
 struct ListNode { ListNode* next; ListNode* prev; void* val; };
@@ -46,6 +47,7 @@ struct Pool {
     bool TryTakeFreeBlock();
 };
 
+template<class T> inline T Tn(T x) { return x ? x : x; }
 // FUNCTION: 00491800
 bool Pool::TryTakeFreeBlock()
 {
@@ -57,7 +59,7 @@ bool Pool::TryTakeFreeBlock()
         long old;
         do {
             old = v;
-            v = cur->flags.Cas(v - 0x80000000, v);
+            v = InterlockedCompareExchange(&cur->flags.f, Tn<long>(v - 0x80000000), v);
         } while (old != v);
         Block* e = emergency;
         if (e == 0 && Stub_ReturnZero_004811c0(L"m_emergencyBlock was not valid"))

@@ -1,14 +1,10 @@
-// FUNCTION: 0x006110d0
+// STATUS: MATCH
+// NOTE: __assume(m != 0) in the lock guard is a no-code knob.
+// DOES: [Physics] Adds an object to the physics world or removes it, under the world lock when adding, and updates its in-world flag.
 
 struct Lock {
     void __thiscall Enter(); // 0xbbb660
     void __thiscall Leave(); // 0xbbb6a0
-};
-
-struct LockGuard {
-    Lock* l;
-    LockGuard(Lock* lock) : l(lock) { l->Enter(); }
-    ~LockGuard() { l->Leave(); }
 };
 
 struct Manager {
@@ -69,17 +65,28 @@ struct Entry {
     virtual void vf4c(Manager* m, void* obj); // 0x4c
     virtual void vf50(Manager* m, void* obj); // 0x50
 
+    __forceinline void AddTo(void* o);
     int m_4;
     TypeObj* m_8;
-    int padC[0x13 / 4];
+    int padC[4];
     char pad1c[3];
     unsigned char m_1f;
     unsigned char m_20;
 };
 
-extern "C" Manager* g_12790c4;
-extern "C" unsigned int g_1279f54;
-extern "C" GlobalDisp* g_1279074;
+extern Manager* g_12790c4;
+extern unsigned int g_1279f54;
+extern GlobalDisp* g_1279074;
+
+__forceinline Lock* GetWorldLock(Manager* m) { return &m->m_lock; }
+struct WorldLock {
+    WorldLock() { g_12790c4->m_lock.Enter(); }
+    ~WorldLock() {
+        Manager* m = g_12790c4;
+        __assume(m != 0);  // the world stays alive while its lock is held
+        GetWorldLock(m)->Leave();
+    }
+};
 
 struct Table {
     Entry* __thiscall GetEntry(); // 0x5bb620
@@ -89,26 +96,32 @@ struct Obj6110d0 {
     int pad[0xa0 / 4];
     Table m_table;
 
-    void hk_006110d0(bool flag) {
-        Entry* e = m_table.GetEntry();
-        if (flag) {
-            if (e != 0 && !e->m_1f) {
-                {
-                    LockGuard g(&g_12790c4->m_lock);
-                    e->vf4c(g_12790c4, this);
-                }
-                e->m_1f = 1;
-                if (e->m_8->IsAncestorOf(g_1279f54) && !e->m_20) {
-                    g_1279074->vf58(this);
-                }
-            }
-        } else {
-            if (e != 0 && e->m_1f) {
-                e->vf50(g_12790c4, this);
-                e->m_1f = 0;
-            }
-        }
-    }
+    __forceinline void Add(Entry* e);
+    void hk_006110d0(bool flag);
 };
 
-void anchor(Obj6110d0* o, bool flag) { o->hk_006110d0(flag); }
+__forceinline void Entry::AddTo(void* o) { Manager* m = g_12790c4; WorldLock lock; vf4c(m, o); }
+__forceinline void AddTo(Entry* e, void* o) { Manager* m = g_12790c4; WorldLock lock; e->vf4c(m, o); }
+__forceinline void Obj6110d0::Add(Entry* e) { Manager* m = g_12790c4; WorldLock lock; e->vf4c(m, this); }
+// FUNCTION: 006110d0
+void Obj6110d0::hk_006110d0(bool flag) {
+    Table* t = &m_table; Entry* e = t->GetEntry();
+    if (flag) {
+        if (e != 0 && !e->m_1f) {
+            {
+                Manager* m = g_12790c4;
+                WorldLock lock;
+                e->vf4c(m, this);
+            }
+            e->m_1f = 1;
+            if (e->m_8->IsAncestorOf(g_1279f54) && !e->m_20) {
+                g_1279074->vf58(this);
+            }
+        }
+    } else {
+        if (e != 0 && e->m_1f) {
+            e->vf50(g_12790c4, this);
+            e->m_1f = 0;
+        }
+    }
+}

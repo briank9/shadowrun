@@ -1,34 +1,31 @@
-// STATUS: 8.1%
-// FUNCTION: 00a52560
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-struct hkVector4 {
-    float x, y, z, w;
+// STATUS: MATCH
+// DOES: [Physics] Turns capsule vertex ids into the two end points of the capsule and stores each id in the unused fourth number.
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline void setInt24W(int value) { reinterpret_cast<int*>(this)[3] = (value | 0x3f000000); }
 };
 struct hkCapsuleShape {
-    char pad0[0x20];
-    hkVector4 m_vertexA; // +0x20
-    hkVector4 m_vertexB; // +0x30
-    void getVertices(const unsigned short* ids, int numIds, hkVector4* out) const;
+    char pad_0[0x20];
+    hkVector4 m_vertexA;   // +0x20
+    hkVector4 m_vertexB;   // +0x30
+    void convertVertexIdsToVertices(const unsigned short* ids, int numIds, hkVector4* verticesOut) const;
 };
-static inline void copyVertex(hkVector4& dst, const char* base, unsigned short id) {
-    const hkVector4* src = (const hkVector4*)(base + id + 0x20);
-    dst = *src;
-    *(unsigned int*)&dst.w = (unsigned int)id | 0x3f000000u;
-}
-void hkCapsuleShape::getVertices(const unsigned short* ids, int numIds, hkVector4* out) const {
-    int i = numIds - 1;
-    const char* base = (const char*)this;
-    for (; i >= 3; i -= 4) {
-        copyVertex(out[0], base, ids[0]);
-        copyVertex(out[1], base, ids[1]);
-        copyVertex(out[2], base, ids[2]);
-        copyVertex(out[3], base, ids[3]);
-        ids += 4;
-        out += 4;
-    }
-    for (; i >= 0; --i) {
-        copyVertex(out[0], base, ids[0]);
-        ids += 1;
-        out += 1;
+
+// FUNCTION: 00a52560
+void hkCapsuleShape::convertVertexIdsToVertices(const unsigned short* ids, int numIds, hkVector4* verticesOut) const {
+    for (int i = numIds - 1; i >= 0; i--) {
+        int id = ids[0];
+        *verticesOut = *(const hkVector4*)((const char*)&m_vertexA + id);
+        verticesOut->setInt24W(id);
+        ids++;
+        verticesOut++;
     }
 }
