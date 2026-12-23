@@ -1,40 +1,26 @@
-// STATUS: PARTIAL (50.0%)
+// STATUS: 83.2% registers right; left: original stores a[3] early and copies it to a[5] after the second fldcw (mov eax,ebx), ours stores a[5] early
+// FLAGS: /O2 /Gy
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define RB _ReadWriteBarrier();
+#define AL(x) ((x) & 0xfffffff0u)
 // FUNCTION: 00ad3880
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-// SIZE: 304
+void __cdecl Havok_hk_00ad3880(unsigned p1, unsigned p2, unsigned p3, int p4, int p5, unsigned* a) {
+    a[0] = p1; a[1] = p2; a[2] = p3;
+    p5 -= p5 % 16;
+    unsigned base = AL((unsigned)p4 + 15);
 
-void __cdecl Havok_hk_00ad3880(unsigned int p1, unsigned int p2, unsigned int p3, int p4, int p5, unsigned int* p6) {
-    p6[0] = p1;
-    p6[1] = p2;
-    p6[2] = p3;
+    unsigned o1 = AL((unsigned)(p5 * 10 / 64) + base);
+    a[4] = o1; a[6] = o1;
+    unsigned o2 = AL((unsigned)(p5 * 4 / 64) + o1);
+    a[7] = o2; a[8] = o2;
+    float f = float(p5 * 4 * 10);
+    o2 = AL(o2 - (int)(f * -0.6f / 64.0));
+    a[12] = o2; a[9] = o2;
+    o2 = AL(o2 - (int)(f * -(1.0 - 0.6f) / 64.0));
 
-    int aligned = p5 - (p5 % 16);
-    unsigned int base = (unsigned int)(p4 + 15) & 0xfffffff0u;
-    unsigned int off1 = ((unsigned int)(aligned * 10 / 64) + base) & 0xfffffff0u;
-    unsigned int off2 = ((unsigned int)(aligned * 4 / 64) + off1) & 0xfffffff0u;
+     a[5] = (unsigned)(char*)base;
 
-    p6[3] = base;
-    p6[4] = off1;
-    p6[5] = base;
-    p6[6] = off1;
-    p6[7] = off2;
-    p6[8] = off2;
-
-    float f40 = (float)(aligned * 40);
-    int d1 = (int)((double)f40 * -0.6 * 0.015625);
-    off2 = (off2 - d1) & 0xfffffff0u;
-    p6[9] = off2;
-    p6[12] = off2;
-
-    int d2 = (int)((double)f40 * -0.4 * 0.015625);
-    off2 = (off2 - d2) & 0xfffffff0u;
-    p6[17] = (unsigned int)(p4 + aligned);
-    p6[10] = p6[8];
-    p6[11] = p6[8];
-    p6[13] = off2;
-    p6[14] = p6[12];
-    p6[15] = p6[12];
-    p6[16] = off2;
-    p6[18] = off2;
-    p6[19] = off2;
+    a[10] = a[8]; a[11] = a[8];
+    a[13] = o2; a[16] = o2; a[18] = o2; a[19] = o2; a[14] = a[12]; a[15] = a[12]; a[17] = (unsigned)(p4 + p5);
 }

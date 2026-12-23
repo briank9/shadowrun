@@ -1,82 +1,67 @@
-// FUNCTION: 00ab2c70
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-struct hkRefObj {
-    virtual void dtor(int flags); // +0x0
-    unsigned short memSizeAndFlags; // +0x4
-    unsigned short refCount;        // +0x6
-    void addRef() {
-        if (memSizeAndFlags != 0) ++refCount;
-    }
-    void removeRef() {
-        if (memSizeAndFlags != 0 && --refCount == 0) dtor(1);
-    }
+// STATUS: MATCH - hkpRigidBody::setShape; the callee 00ab27e0 is repeated as a static helper of the same file
+// FLAGS: /O2 /Gy
+__declspec(align(16)) struct hkVector4 { float x, y, z, w; };
+struct hkReferencedObject {
+  virtual ~hkReferencedObject();
+  short m_memSizeAndFlags;
+  short m_referenceCount;
+  inline void addReference() { if (m_memSizeAndFlags != 0) ++m_referenceCount; }
+  inline void removeReference() { if (m_memSizeAndFlags != 0) { --m_referenceCount; if (m_referenceCount == 0) delete this; } }
 };
-struct hkWorld {
-    char pad0[0x7c];
-    int locked;          // +0x7c
-    int criticalOpCount; // +0x80
-    char pad1[4];
-    unsigned char flag88; // +0x88
-    void queueOp(const void* cmd); // 0xaa4660
-    void executePending();         // 0xaa4650
+struct hkWorldOperation { unsigned char m_type; void* m_entity; const void* m_shape; };
+struct hkpWorld {
+  char pad0[0x7c];
+  int m_pendingOperationsCount;
+  int m_criticalLockCount;
+  char pad1[4];
+  bool m_blockExecutingPendingOperations;
+  void queueOperation(const hkWorldOperation& op);
+  void internal_executePendingOperations();
+  inline bool areCritical() const { return m_criticalLockCount != 0; }
+  inline void lockCriticalOperations() { ++m_criticalLockCount; }
+  inline void unlockAndAttemptToExecutePendingOperations() { --m_criticalLockCount; if (!m_criticalLockCount && m_pendingOperationsCount) { if (!m_blockExecutingPendingOperations) internal_executePendingOperations(); } }
 };
-struct SetShapeCmd {
-    unsigned char op; // +0x0 = 5
-    void* entity;     // +0x4
-    void* shape;      // +0x8
-};
-struct hkRigidBody;
-extern "C" {
-    void __cdecl hkWorld_preSetShape(hkWorld* w, hkRigidBody* b);  // 0xaced10
-    void __cdecl hkWorld_postSetShape1(hkWorld* w, hkRigidBody* b); // 0xacc640
-    void __cdecl hkWorld_postSetShape2(hkRigidBody* b);             // 0xacc260
-    void __cdecl hkWorld_postSetShape3(hkWorld* w, hkRigidBody* b); // 0xaceab0
+struct hkpRigidBody;
+void hkWorld_preSetShape(hkpWorld* w, hkpRigidBody* b);
+void hkWorld_postSetShape1(hkpWorld* w, hkpRigidBody* b);
+void hkWorld_postSetShape2(hkpRigidBody* b);
+void hkWorld_postSetShape3(hkpWorld* w, hkpRigidBody* b);
+struct Coll { hkReferencedObject* shape; char pad[0x1c]; float val; };
+static inline float hkMin(float a, float b) { return a < b ? a : b; }
+static __declspec(noinline) void hk_ab27e0r(hkReferencedObject** c, const hkVector4& v) {
+    float m = hkMin(hkMin(v.x, v.y), v.z); Coll* out = (Coll*)c;
+    if (m < 0.5f) out->val = m * 0.2; else out->val = 0.1f;
 }
-struct hkRigidBody {
-    char pad0[0x08];
-    hkWorld* world;      // +0x08
-    int pad_c;           // +0x0c
-    hkRefObj* shape;     // +0x10
-    char pad1[0x1c];
-    float mass;          // +0x30
-    void setShapeInternal(hkRefObj* s, void* out); // 0xab2860
-    void updateMass(hkRefObj** s, void* info);     // 0xab27e0
-    int setShape(hkRefObj* s);
+__forceinline void hk_ab27e0(const hkVector4& v, hkReferencedObject** c) { hk_ab27e0r(c, v); }
+__forceinline void Upd(const hkVector4& e, hkReferencedObject** c) { hk_ab27e0(e, c); }
+__forceinline void Upd2(hkReferencedObject** c, const hkVector4& e) { hk_ab27e0(e, c); }
+struct hkpRigidBody {
+  char pad0[0x08];
+  hkpWorld* m_world;
+  int pad_c;
+  hkReferencedObject* m_shape;
+  char pad1[0x1c];
+  float m_allowedPenetrationDepth;
+  void computeRadius(const hkReferencedObject* s, hkVector4& ext);
+  int setShape(hkReferencedObject* s);
 };
-int hkRigidBody::setShape(hkRefObj* s) {
-    if (world && world->criticalOpCount != 0) {
-        SetShapeCmd cmd;
-        cmd.op = 5;
-        cmd.entity = this;
-        cmd.shape = s;
-        world->queueOp(&cmd);
-        return 0;
-    }
-    if (world) {
-        ++world->criticalOpCount;
-        hkWorld_preSetShape(world, this);
-    }
-    hkRefObj* oldShape = shape;
-    shape = s;
-    s->addRef();
-    if (oldShape) oldShape->removeRef();
-    __declspec(align(16)) char buf[16];
-    setShapeInternal(s, buf);
-    if (oldShape && mass == -1.0f) {
-        mass = 0.0f;
-    }
-    if (mass > 0.0f) {
-        updateMass(&shape, buf);
-    }
-    if (world) {
-        hkWorld_postSetShape1(world, this);
-    }
-    hkWorld_postSetShape2(this);
-    if (world) {
-        hkWorld_postSetShape3(world, this);
-        if (--world->criticalOpCount == 0 && world->locked != 0 && world->flag88 == 0) {
-            world->executePending();
-        }
-    }
-    return 1;
+// FUNCTION: 00ab2c70
+int hkpRigidBody::setShape(hkReferencedObject* s) {
+  if (m_world && m_world->m_criticalLockCount) {
+    hkWorldOperation op; op.m_type = 5; op.m_entity = this; op.m_shape = s;
+    m_world->queueOperation(op);
+    return 0;
+  }
+  if (m_world) { m_world->lockCriticalOperations(); hkWorld_preSetShape(m_world, this); }
+  hkReferencedObject* old = m_shape;
+  m_shape = s; s->addReference();
+  if (old) old->removeReference();
+  { hkVector4 ext; computeRadius(s, ext);
+  if (old && m_allowedPenetrationDepth != 3.40282e+38f) m_allowedPenetrationDepth = -1.0f;
+  if (m_allowedPenetrationDepth <= 0) hk_ab27e0(ext, &m_shape);
+  }
+  if (m_world) hkWorld_postSetShape1(m_world, this);
+  hkWorld_postSetShape2(this);
+  if (m_world) { hkWorld_postSetShape3(m_world, this); m_world->unlockAndAttemptToExecutePendingOperations(); }
+  return 1;
 }

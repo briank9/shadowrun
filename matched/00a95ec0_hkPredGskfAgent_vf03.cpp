@@ -1,74 +1,51 @@
-// FUNCTION: 00a95ec0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// STATUS: MATCH - hkpGskfAgent-style getClosestPoints: aTb, gsk input, one contact point pair, collector
+// FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
-#pragma intrinsic(__rdtsc)
-#pragma intrinsic(_ReadWriteBarrier)
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_tlsMon; // 0x195b8f8
-struct MonBuf {
-    int pad0;
-    unsigned char* cur; // +0x4
-    int pad8;
-    unsigned char* end; // +0xc
-};
-static __forceinline void MonTag(const char* name) {
-    MonBuf* m = (MonBuf*)TlsGetValue(g_tlsMon);
-    unsigned char* p = m->cur;
-    if (p < m->end) {
-        *(const char**)p = name;
-        _ReadWriteBarrier();
-        volatile unsigned int ts = (unsigned int)__rdtsc();
-        *(unsigned int*)(p + 4) = ts;
-        m->cur = p + 12;
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsMonitorStream;         // 0x195b8f8
+struct TimerCommand { const char* name; unsigned time; int pad; };
+struct MonitorStream { int pad0; char* cur; int pad8; char* end;
+    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); } };
+__forceinline void TimerCmd(const char* n, unsigned& lo) {
+    MonitorStream& m = MonitorStream::getInstance();
+    TimerCommand* h = (TimerCommand*)m.cur;
+    if (h < (TimerCommand*)m.end) {
+        h->name = n;
+        _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&lo;
+        m.cur = (char*)(h + 1);
     }
 }
-extern const char g_tagStart[];
-extern const char g_tagEnd[];
-struct Body { void* shape; int pad4; void* transform; };
-struct Input { int pad0; float step; };
-struct Collector { virtual void v0(); virtual void addHit(void* hit); };
-struct GskCache {
-    char pad[0x4c];
-    void init(void* a, void* b); // 0xb3d020
+struct __declspec(align(16)) hkVector4 { float x, y, z, w; __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; } };
+struct __declspec(align(16)) hkTransform { hkVector4 m[4]; __forceinline hkTransform() {} void setMulInverseMul(const hkTransform& a, const hkTransform& b); };
+struct hkpShape;
+struct hkpCdBody { const hkpShape* m_shape; unsigned m_shapeKey; const hkTransform* m_motion; const hkTransform& getTransform() const { return *m_motion; } };
+struct hkpCollisionInput { int pad0; float m_tolerance; float getTolerance() const { return m_tolerance; } };
+struct hkContactPoint { hkVector4 m_position; hkVector4 m_separatingNormal; __forceinline void setPositionNormal(const hkVector4& p, const hkVector4& n) { m_position = p; m_separatingNormal = n; } };
+struct hkpCdPoint {
+    hkContactPoint m_contact; const hkpCdBody* m_cdBodyA; const hkpCdBody* m_cdBodyB;
+    __forceinline hkpCdPoint(const hkpCdBody& a, const hkpCdBody& b) : m_cdBodyA(&a), m_cdBodyB(&b) {}
+    __forceinline hkpCdPoint(const hkpCdBody& a, const hkpCdBody& b, const hkVector4& p, const hkVector4& n) : m_cdBodyA(&a), m_cdBodyB(&b) { m_contact.m_position = p; m_contact.m_separatingNormal = n; }
 };
-struct ProcessIn {
-    void* shapeA; // +0x0
-    void* tfA;    // +0x4
-    void* shapeB; // +0x8
-    void* tfB;    // +0xc
-    float f10;    // +0x10
+struct hkpCdPointCollector { virtual ~hkpCdPointCollector(); virtual void addCdPoint(const hkpCdPoint& p) = 0; };
+struct hkGskCache { char m[0x24]; };
+struct hkGskInput { const hkTransform* m_aTb; const hkTransform* m_transformA; const hkpShape* m_shapeA; const hkpShape* m_shapeB; float m_collisionTolerance; };
+int hkGsk_getClosestPoint(const hkGskInput& in, hkGskCache& cache, hkVector4& normal, hkVector4& pointOnA);
+struct hkpGskfAgent {
+    char pad[0xc]; hkGskCache m_cache;
+    void getClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, hkpCdPointCollector& collector);
 };
-struct Contact {
-    float p0, p1, p2, p3;
-    float n0, n1, n2, n3;
-    void* bodyA;
-    void* bodyB;
-};
-extern "C" int __cdecl gskGetClosestPoints(ProcessIn* in, void* agent, void* outA, void* outB); // 0xb0b220
-struct Agent {
-    char pad[0xc];
-    char gskData[0x30];
-    void processCollision(const Body& a, const Body& b, const Input& input, Collector& collector);
-};
-void Agent::processCollision(const Body& a, const Body& b, const Input& input, Collector& collector) {
-    MonTag(g_tagStart);
-    GskCache cache;
-    cache.init(a.transform, b.transform);
-    ProcessIn in;
-    in.shapeA = a.shape;
-    in.tfA = a.transform;
-    in.shapeB = b.shape;
-    in.tfB = &cache;
-    in.f10 = input.step;
-    __declspec(align(16)) float outA[4];
-    __declspec(align(16)) float outB[4];
-    if (gskGetClosestPoints(&in, gskData, outB, outA) == 0) {
-        Contact c;
-        c.p0 = outA[0]; c.p1 = outA[1]; c.p2 = outA[2]; c.p3 = outA[3];
-        c.n0 = outB[0]; c.n1 = outB[1]; c.n2 = outB[2]; c.n3 = outB[3];
-        c.bodyA = (void*)&a;
-        c.bodyB = (void*)&b;
-        collector.addHit(&c);
+#define HIT(N, P) if (hkGsk_getClosestPoint(in, m_cache, N, P) == 0) { hkpCdPoint p(bodyA, bodyB); p.m_contact.setPositionNormal(P, N); collector.addCdPoint(p); }
+// FUNCTION: 00a95ec0
+void hkpGskfAgent::getClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, hkpCdPointCollector& collector)
+{
+    unsigned lo;
+    TimerCmd("TtGsk", lo);
+    {
+    hkTransform aTb; aTb.setMulInverseMul(bodyA.getTransform(), bodyB.getTransform());
+    hkGskInput in;
+    in.m_shapeA = bodyA.m_shape; in.m_shapeB = bodyB.m_shape; in.m_aTb = &aTb; in.m_transformA = &bodyA.getTransform(); in.m_collisionTolerance = input.getTolerance();
+    struct { hkVector4 a, b; } u; HIT(u.b, u.a)
     }
-    MonTag(g_tagEnd);
+    TimerCmd("Et", lo);
 }

@@ -1,4 +1,5 @@
-// STATUS: 65.9% structure/size exact; register allocation differs (orig: this=ebx, item ptr in ebp, key compared from memory; ours key in ebp, this=esi)
+// STATUS: 72.2% this=ebx is right now; left: key stays in ebp in ours, original compares it from memory and loads the item pointer into ebp
+// NOTE: Tn(*i) (x ? x : x) is a no-code knob.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>
@@ -33,6 +34,7 @@ public:
 template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
 template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
@@ -40,10 +42,7 @@ extern HandleEntry g_HandleTable[];
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o;
-  unsigned hh = h;
-  e.tag = t;
+  volatile HandleEntry e; e.obj = o; unsigned hh = h; e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
   if (a == b) return e.obj;
@@ -56,7 +55,7 @@ struct Obj {
 struct Target {
   void (__thiscall Target::** vt)(int);
 };
-struct Item { unsigned handle; int x; };
+struct Item { unsigned handle; int x; __forceinline Obj* Get() { return Resolve(&g_HandleTable[handle & 0xffff], handle); } };
 typedef std::list<Item*, GameAlloc<Item*> > L;
 
 struct Owner {
@@ -66,21 +65,33 @@ struct Owner {
   L list;
   char pad_e4[0xe8 - 0xe4];
   int current;
+  __forceinline void Remove(Item* p) { list.remove(p); Mem_FreeOrRelease(p, DAT_011e86d8); }
+  __forceinline void Remove2(Item*& q) { Item* p = q; list.remove(q); Mem_FreeOrRelease(p, DAT_011e86d8); }
   void EraseByKey(Obj* key);
 };
 
+__forceinline Obj* ResolveP(HandleEntry* p, Item*& in, Item*& out) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  out = in;
+  volatile HandleEntry e;
+  e.obj = o; unsigned hh = out->handle; e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
 // FUNCTION: 00866d50
 void Owner::EraseByKey(Obj* key) {
   Target* t = (Target*)Resolve(&g_HandleTable[handle & 0xffff], handle);
   for (L::iterator i = list.begin(); i != list.end(); ++i) {
-    Item* it = *i;
-    if (Resolve(&g_HandleTable[it->handle & 0xffff], it->handle) == key) {
-      int x = it->x;
+    Item* it = Tn(*i); Item* p;
+    if (ResolveP(&g_HandleTable[it->handle & 0xffff], it, p) == key) {
+      int x = p->x;
       list.remove(it);
-      Mem_FreeOrRelease(it, DAT_011e86d8);
+      Mem_FreeOrRelease(p, DAT_011e86d8);
       if (x != -1) {
-        for (L::iterator j = list.begin(); j != list.end(); ++j)
-          if ((*j)->x == x) return;
+        for (L::iterator j = list.begin(); j != list.end(); ++j) if ((*j)->x == x) return;
         if (x == current) current = -1;
         (t->*(t->vt[0x2d4 / 4]))(x);
       }

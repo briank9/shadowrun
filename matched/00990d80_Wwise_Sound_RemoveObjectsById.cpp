@@ -1,6 +1,8 @@
-// STATUS: 84.9%
-// FUNCTION: 0x00990d80
+// STATUS: 91.5% second loop all right; first loop still has pItem/pEntry swapped between ebx and edi
+// NOTE: the _ReadWriteBarrier pair after Vf00(1) is a no-code knob (register weight of pEntry).
 // COMPILER: 1310
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 // FLAGS: /O2 /Gy
 
 namespace AK {
@@ -38,6 +40,7 @@ struct AkList2 {
         ListNode* pItem;
         ListNode* pPrev;
 
+        SoundEntry* operator*() const { return pItem->pEntry08; }
         IteratorEx& operator++() {
             pPrev = pItem;
             pItem = pItem->pNext;
@@ -97,32 +100,33 @@ struct SoundMgr {
     void Sound_RemoveObjectsById(unsigned int in_uId);
 };
 
+// FUNCTION: 00990d80
 void SoundMgr::Sound_RemoveObjectsById(unsigned int in_uId) {
-    for (AkList2::IteratorEx it = m_list38.BeginEx(); it.pItem != 0; ) {
+    AkList2::IteratorEx it = m_list38.BeginEx(); while (it.pItem) { 
         SoundEntry* pEntry = it.pItem->pEntry08;
-        if (pEntry->uId28 == in_uId) {
-            Event_DispatchWithArgs(pEntry, 0xd, 0);
+        if (pEntry->uId28 == in_uId) { 
+            Event_DispatchWithArgs(pEntry, 0xd, 0); 
             g_pRegistry->Unregister(pEntry->uId28);
-            pEntry->pAction08->Vf08();
+             pEntry->pAction08->Vf08();
             pEntry->m_sub04.Vf00(1);
             AK::MemoryMgr::Free(g_poolId, pEntry);
             it = m_list38.Erase(it);
         } else {
-            ++it;
+             ++it; 
         }
     }
 
-    for (AkList2::IteratorEx it2 = m_list58.BeginEx(); it2.pItem != 0; ) {
+    AkList2::IteratorEx it2 = m_list58.BeginEx(); while (it2.pItem) { 
         SoundEntry* pEntry = it2.pItem->pEntry08;
-        if (pEntry->uId28 == in_uId) {
-            Event_DispatchWithArgs(pEntry, 0xd, 1);
+        if (pEntry->uId28 == in_uId) { 
+            Event_DispatchWithArgs(pEntry, 0xd, 1); 
             g_pRegistry->Unregister(pEntry->uId28);
-            pEntry->pAction08->Vf08();
-            pEntry->m_sub04.Vf00(1);
+             pEntry->pAction08->Vf08();
+            pEntry->m_sub04.Vf00(1); if ((int)pEntry > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
             AK::MemoryMgr::Free(g_poolId, pEntry);
             it2 = m_list58.Erase(it2);
         } else {
-            ++it2;
+             ++it2; 
         }
     }
 }

@@ -1,71 +1,37 @@
-// STATUS: PARTIAL (11.7%)
+// STATUS: MATCH - solver-constraint dispatch loop, case 0 and case 1 written last
+// FLAGS: /O2 /Gy
+typedef unsigned char u8;
+struct Cmd { u8 m_type; u8 m_op; u8 m_pad; u8 m_size; int pad[2]; float m_val; };
+struct Chunk { int m_len; int pad[3]; char m_data[1]; Cmd* begin() { return (Cmd*)m_data; } Cmd* end() { return (Cmd*)(m_data + m_len); } };
+typedef void (__cdecl *Handler)(Cmd* cmd, void* payload, float a, float b, void* ctx);
+struct Ctx { char* m_handlers; };
+struct Entry { Handler fn; char pad[0x3c]; };
+struct Table { char pad[0x5b * 0x40]; Entry e[1]; };
+struct List { Chunk** m_data; };
+__forceinline Cmd* Next(Cmd* c) { return (Cmd*)((char*)c + c->m_size); }
 // FUNCTION: 00af6700
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-// SIZE: 304
-
-struct hkCmd {
-    unsigned char m_type;   // 0x00
-    unsigned char m_op;     // 0x01
-    unsigned char m_pad02;  // 0x02
-    unsigned char m_size;   // 0x03
-    int m_pad04[2];         // 0x04..0x0b
-    float m_val;            // 0x0c
-};
-
-struct hkChunk {
-    int m_len; // 0x00
-    int pad04[3];
-    hkCmd m_cmds[1]; // 0x10
-};
-
-typedef void (__cdecl *CmdHandler)(hkCmd* cmd, void* payload, float a, float b, void* ctx);
-
-struct hkCtx {
-    CmdHandler* m_handlers;
-};
-
-void __cdecl Havok_hk_00af6700(hkChunk*** pChunks, float a, float b, hkCtx* ctx) {
-    hkChunk* ch = **pChunks;
-    char* cur = (char*)ch + 0x10;
-    char* end = cur + ch->m_len;
-    int off = 4;
-
-    while (true) {
-        hkCmd* cmd = (hkCmd*)cur;
-        switch (cmd->m_type) {
-        case 0:
-            cur += cmd->m_size;
-            break;
-        case 1:
-            return;
-        case 2:
-        case 3:
-        case 6: {
-            void* payload = cur + 0x10;
-            cur += cmd->m_size;
-            CmdHandler fn = *(CmdHandler*)((char*)ctx->m_handlers + (cmd->m_op + 0x5b) * 0x40);
-            if (fn != 0) {
-                fn(cmd, payload, a, b, ctx);
+void __cdecl Dispatch(List* list, float a, float b, Ctx* ctx) {
+    Chunk* ch = list->m_data[0];
+    Cmd* cur = ch->begin();
+    Cmd* end = ch->end();
+    int i = 1;
+    for (;; ++i) {
+        do {
+            Cmd* cmd = cur;
+            switch (cur->m_type) {
+            case 2: case 3: case 6: {
+                void* payload = cur + 1;
+                { cur = Next(cur); Handler h = ((Table*)ctx->m_handlers)->e[cmd->m_op].fn; if (h) h(cmd, payload, a, b, ctx); }
+                break; }
+            case 4: case 5: {
+                void* payload = (char*)cur + 0x20;
+                if (cur->m_val == a) cur->m_val = b; else cur->m_val = -1.0f;
+                { cur = Next(cur); Handler h = ((Table*)ctx->m_handlers)->e[cmd->m_op].fn; if (h) h(cmd, payload, a, b, ctx); }
+                break; }
+            case 0: cur = Next(cur); break;
+            case 1: return;
             }
-            break;
-        }
-        case 4:
-        case 5: {
-            void* payload = cur + 0x20;
-            cmd->m_val = (a == cmd->m_val) ? b : -1.0f;
-            cur += cmd->m_size;
-            CmdHandler fn = *(CmdHandler*)((char*)ctx->m_handlers + (cmd->m_op + 0x5b) * 0x40);
-            if (fn != 0) {
-                fn(cmd, payload, a, b, ctx);
-            }
-            break;
-        }
-        }
-        if (cur >= end) {
-            ch = *(hkChunk**)((char*)(*pChunks) + off);
-            off += 4;
-            cur = (char*)ch + 0x10;
-            end = cur + ch->m_len;
-        }
+        } while (cur < end);
+        ch = list->m_data[i]; cur = ch->begin(); end = ch->end();
     }
 }

@@ -1,0 +1,3 @@
+00b69310	100.0	99	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	improved from 35.2%: MATCH. constants corrected, vector set and zero helpers, small init helper for +0x20..0x28; constcheck and refcheck OK
+00866d50	72.2	301	6	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 65.9%: Tn(*i) (no-code knob, noted) gives this=ebx; left: original keeps the item pointer in ebp and compares the key from memory
+00970af0	100.0	128	5	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 16.8%: MATCH. v starts at 0 and is replaced if the key is found; Tn(items + i) (no-code knob, noted); constcheck and refcheck OK

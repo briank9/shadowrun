@@ -1,0 +1,3 @@
+00b0e9e0	60.7	950	3	/O2 /Gy /GS-	unchanged: __fastcall plus a q pointer over prims[0].idx gives edx and the 1 in ebx for loop 1 but scores 60.1; left there: i++ in loops 2 and 3 also uses ebx
+00b41e60	100.0	130	4	/O2 /Gy	improved from 68.3%: MATCH. hkMatrix3::setMulInverse, transpose into a local, then inlined rotatePoints of 00b41c70; constcheck and refcheck OK
+00adf990	70.5	5	1	COMPILER: RTM	unchanged: RTM compiler not installed here

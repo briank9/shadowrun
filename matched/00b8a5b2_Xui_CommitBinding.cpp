@@ -1,4 +1,4 @@
-// STATUS: 76.5%
+// STATUS: MATCH - Touch() is an inline member with its own local; the item blob is 32 bytes
 // FLAGS: /O1 /Oy- /Gy
 int __stdcall Class_GetItemByType(unsigned h);                                   // 0xb88d94
 int __stdcall Xui_IsFlag2000Set(unsigned h);                                     // 0xb81786
@@ -16,7 +16,7 @@ int __stdcall Tree_RecurseAndRefreshByName(int target, int a);                  
 struct Blob32 {
   int f0;
   const short* path;
-  int rest[5];
+  int rest[6];
 };
 
 struct XuiBinding {
@@ -26,52 +26,40 @@ struct XuiBinding {
   int fc;
   unsigned flags;
   void ReleaseAndClearFlag();
+  void Touch() { int t = 0; Xui_GetPropertyDword(handle, &t); }
   int Commit();
 };
 
+#define E25 ((int)0x80300025)
 // FUNCTION: 00b8a5b2
 int XuiBinding::Commit() {
-  int hr;
+  int target; int it; int cls; int v; int t; int hr;
   ReleaseAndClearFlag();
-  int cls = Class_GetItemByType(handle);
-  int target = 0;
+  cls = Class_GetItemByType(handle);
+  target = 0;
   int f = Xui_IsFlag2000Set(handle) != 0;
-  hr = 0x80300025;
-  if (path != 0 && *path != 0 && Entry_LockedUpdateChecked(path, cls, &target, f) == hr)
-    goto Done;
+
+  if (path && *path) { hr = Entry_LockedUpdateChecked(path, cls, &target, f); if (hr == E25) return hr; }
   if (target == 0) {
     int t;
-    if (path != 0 && *path != 0) {
-      t = 0;
-      Xui_GetPropertyDword(handle, &t);
-    }
-    int it = Xui_FirstChildEntry(handle);
-    while (it != 0) {
+    if (path && *path) { int t = 0; Xui_GetPropertyDword(handle, &t); }
+    it = Xui_FirstChildEntry(handle);
+    while (it) {
       Blob32 b;
-      int r = Util_CopyBlob32(Parse_ReadUintOrZero(it), &b);
-      if (r < 0)
-        return r;
-      if (Entry_LockedUpdateChecked(b.path, cls, &target, f) == hr)
-        goto Done;
-      if (target != 0)
-        break;
+      int r = Parse_ReadUintOrZero(it); r = Util_CopyBlob32(r, &b);
+      if (r < 0) return r;
+      r = Entry_LockedUpdateChecked(b.path, cls, &target, f); if (r == E25) return r;
+      if (target) break;
       Handle_ResolveTableEntry(it, &it);
     }
-    if (target == 0) {
-      t = 0;
-      Xui_GetPropertyDword(handle, &t);
-      return 0x80300026;
-    }
+    if (target == 0) { int t = 0; Xui_GetPropertyDword(handle, &t); return 0x80300026; }
   }
-  int v = 0;
+  v = 0;
   Handle_GetChildValue(handle, &v);
   TLS_AdjustNestingCounter(1);
   hr = Xui_LinkNodesIfValid(handle, target, 0, v);
   TLS_AdjustNestingCounter(0);
-  if (hr < 0)
-    goto Done;
+  if (hr < 0) return hr;
   flags |= 4;
   return Tree_RecurseAndRefreshByName(target, 0);
-Done:
-  return hr;
 }
