@@ -1,4 +1,4 @@
-// STATUS: 53.0% grouping loop registers, ID base conversion and logging cleanup differ
+// STATUS: MATCH (J_ joins in the log blocks and on the 0x754af0 call pick registers)
 // Distribute a game event's rewards by each player's share of the total.
 void LogLock();
 void LogUnlock();
@@ -16,11 +16,13 @@ void Log_FormatMessage(LogChannel*, const char*, ...);
 struct Text {
     const wchar_t* s;
     ~Text() throw();
+    const wchar_t* Str() const { return s; }
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 struct ReasonText {
+    const wchar_t* Str() const { return s; }
     const wchar_t* s;
     ~ReasonText() {
         if (s && !InterlockedDecrement((long*)s - 1))
@@ -46,21 +48,22 @@ struct Identifier : IdKey, IdHead {
     Identifier& operator=(const Identifier&);
     bool operator!=(const Identifier&) const;
     bool IsDefault() const;
-    __forceinline void Set(const IdKey& id) {
-        lo = id.lo;
-        hi = id.hi;
-        name[0] = 0;
-    }
+    __forceinline void Set(const Identifier& id) { const IdKey* p = &id; lo = p->lo; hi = p->hi; name[0] = 0; }
+    __forceinline bool Same(const Identifier& id) const { const IdKey* p = &id; return lo == p->lo && hi == p->hi; }
 };
 
 struct Team {
     unsigned key;
     bool Friendly(const Team&) const;
 };
+struct Actor;
+struct ActorRef { unsigned id; Actor* Get(); };
 struct Player {
     char pad0[0x10];
     Identifier id;
-    char pad60[0x128 - 0x60];
+    char pad60[0x11c - 0x60];
+    ActorRef owner;
+    char pad120[8];
     Team team;
     char pad12c[4];
     Identifier other;
@@ -70,36 +73,68 @@ struct Player {
     int status;
     char pad238[0x46c - 0x238];
     float progress;
+    int pad470;
+    int money;
+    const wchar_t* Name() const { return name; }
     void Adjust(int amount, int reason, int extra);
-    // Both calls use 0x7809e0. The second temporary has inlined cleanup.
+    // Both are 0x7809e0; the ReasonText temporary has inlined cleanup.
     Text ReasonName(int reason);
     ReasonText ReasonTextFor(int reason);
 };
 struct PlayerList { Player* Find(const Identifier&); };
 extern PlayerList* g_players;
 
-template<int reason> __forceinline LogChannel* Channel() {
-    static LogChannel* cache;
-    LogChannel* channel = cache;
-    if (!channel) {
-        LogLock();
-        channel = cache;
-        if (!channel) {
-            static LogChannel log(1, "srm:receivemoney");
-            channel = &log;
-            cache = channel;
-        }
-        LogUnlock();
-    }
-    return channel;
-}
-
-#define LOG_REWARD(p, amount, reason, reasonName) do { \
-    LogChannel* channel = Channel<reason>(); \
-    if (channel->Enabled()) \
-        Log_FormatMessage(channel, "%S,%S,%d,%d", p->name, p->reasonName(reason).s, amount, 0); \
+#define LOG_MONEY(reasonName, value) do { \
+    static LogChannel* cache; \
+    LogChannel* ch = cache; \
+    if (!ch) { \
+        LogLock(); \
+        ch = *(LogChannel* volatile*)&cache; \
+        if (!ch) { \
+            static LogChannel channel(1, "srm:receivemoney"); \
+            ch = &channel; \
+            cache = ch; \
+        } \
+        LogUnlock(); \
+    } \
+    if (ch->Enabled()) \
+        Log_FormatMessage(ch, "%S,%S,%d,%d", p->name, p->reasonName(reason).s, value, detail); \
+} while (0)
+#define LOG_OUTER(reasonName, value) do { \
+    static LogChannel* cache; \
+    LogChannel* ch = cache; \
+    if (!ch) { \
+        LogLock(); \
+        ch = *(LogChannel* volatile*)&cache; \
+        if (!ch) { \
+            static LogChannel channel(1, "srm:receivemoney"); \
+            ch = &channel; \
+            cache = ch; \
+        } \
+        LogUnlock(); \
+    } \
+    if ((J_(ch->cfg->a) || ch->cfg->b || ch->cfg->c) && ch->level >= ch->Lvl()) \
+        Log_FormatMessage(ch, "%S,%S,%d,%d", p->Name(), p->reasonName(reason).Str(), value, detail); \
+} while (0)
+// Same block, tuned per use: cl assigns registers from these uses.
+#define LOG_FIRST(reasonName, value) do { \
+    static LogChannel* cache; \
+    LogChannel* ch = cache; \
+    if (!ch) { \
+        LogLock(); \
+        ch = *(LogChannel* volatile*)&cache; \
+        if (!ch) { \
+            static LogChannel channel(1, "srm:receivemoney"); \
+            ch = &channel; \
+            cache = ch; \
+        } \
+        LogUnlock(); \
+    } \
+    if ((J_(ch->cfg->a) || J_(ch->cfg->b) || J_(ch->cfg->c)) && ch->level >= ch->Lvl()) \
+        Log_FormatMessage(ch, "%S,%S,%d,%d", p->Name(), J_(p->reasonName(reason).Str()), value, detail); \
 } while (0)
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Contribution {
     Contribution *next, *prev;
     float value;
@@ -113,8 +148,6 @@ struct Contribution {
 };
 struct Type { bool Is(int); };
 extern int g_actorType;
-struct Actor;
-struct ActorRef { unsigned id; Actor* Get(); };
 struct PlayerRef { unsigned id; Player* Get(); };
 struct Model;
 struct ModelRef { unsigned id; Model* Get(); };
@@ -164,28 +197,59 @@ struct srGameType {
     float assistScale;
     char pad16c[0x19c - 0x16c];
     int minimum;
-    char pad1a0[0x1b4 - 0x1a0];
+    float partnerShare;
+    char pad1a4[0x1b4 - 0x1a4];
     float friendlyScale;
     void ReceiveMoney(const Identifier&, int, int, bool, int, const Identifier&, int, int);
     void ReceiveMoney(Player*, int, int, bool, int, const Identifier&, int, int);
-    template<int reason> __forceinline void Credit(const Identifier& id, int amount, bool split, const Identifier& partner) {
-        Player* p = g_players->Find(id);
-        if (!p) return;
-        if (split && amount >= 0) {
-            ReceiveMoney(p, amount, 0, true, reason, partner, 0, 0);
-            return;
-        }
-        p->Adjust(amount, reason, 0);
-        if (amount) LOG_REWARD(p, amount, reason, ReasonName);
-    }
-    template<int reason> __forceinline void Credit(Player* p, int amount, bool split, const Identifier& partner) {
+    // Inlined bodies of 0x754680 and 0x754af0.
+    __forceinline void Pay(Player* p, int amount, int money, bool split, int reason,
+                           const Identifier& id, int detail, int extra) {
         if (amount < minimum && amount >= 0) return;
-        if ((!split || amount < 0) && !partner.Valid()) {
-            p->Adjust(amount, reason, 0);
-            if (amount) LOG_REWARD(p, amount, reason, ReasonTextFor);
+        if ((!split || amount < 0) && !id.Valid()) {
+            p->money += money;
+            p->Adjust(amount, reason, extra);
+            if (amount) LOG_FIRST(ReasonTextFor, amount);
             return;
         }
-        ReceiveMoney(p, amount, 0, split, reason, partner, 0, 0);
+        Player* partner = 0;
+        if (id.Valid()) {
+            partner = g_players->Find(id);
+        } else {
+            Actor* owner = p->owner.Get();
+            if (owner) {
+                Actor* link = owner->linked.Get();
+                if (link) partner = link->player.Get();
+            }
+        }
+        if (partner) {
+            int part = (int)(partnerShare * amount);
+            int rem = part % minimum;
+            part += rem < minimum * 0.5f ? -rem : minimum - rem;
+            int rest = amount - part;
+            p->money += money / 2;
+            p->Adjust(rest, reason, extra);
+            if (amount) LOG_MONEY(ReasonName, rest);
+            ReceiveMoney(partner, part, money / 2, true, 1, Identifier(), 0, extra);
+        } else {
+            p->money += money;
+            p->Adjust(amount, reason, extra);
+            if (amount) LOG_MONEY(ReasonName, amount);
+        }
+    }
+    __forceinline void Pay(const Identifier& key, int amount, int money, bool split, int reason,
+                           const Identifier& id, int detail, int extra) {
+        if (!split || amount < 0) {
+            Player* p = g_players->Find(key);
+            if (!p) return;
+            p->money += money;
+            p->Adjust(amount, reason, extra);
+            if (!amount) return;
+            LOG_OUTER(ReasonName, amount);
+            return;
+        }
+        Player* p = g_players->Find(key);
+        if (p) Pay(p, amount, money, split, reason, id, detail, extra);
     }
     void vf3D(Actor*, bool);
 };
@@ -231,9 +295,9 @@ void srGameType::vf3D(Actor* actor, bool special)
     vf86(actor, amount, special, reason);
     if (lastPlayer && !special && last != ownerId && !linked) {
         if (lastPlayer->team.Friendly(actor->team)) {
-            Credit<27>(last, (int)(base * friendlyScale), false, Identifier());
+            Pay(last, (int)(base * friendlyScale), 0, false, 27, Identifier(), 0, 0);
         } else {
-            ReceiveMoney(last, base, 0, true, 4, Identifier(), actor->detail, 0);
+            { int d = actor->detail; int b = base; ReceiveMoney(last, b, 0, true, 4, Identifier(), d, 0); }
         }
     }
 
@@ -247,21 +311,21 @@ void srGameType::vf3D(Actor* actor, bool special)
     for (;;) {
         Identifier player, other;
         int detail = 0;
+        float sum = 0.0f;
         bool assist = false;
         bool alternate = false;
-        float sum = 0.0f;
         for (Contribution* c = actor->head->next; c != end; c = c->next) {
             if (c->value > 0.0f) {
                 if (!player.Valid()) {
                     player.Set(c->player);
-                    static_cast<volatile bool&>(assist) = c->assist;
+                    assist = c->assist;
                     alternate = c->alternate;
                     other.Set(c->other);
                     detail = c->detail;
                 }
-                if (player == c->player && assist == c->assist && alternate == c->alternate &&
-                    other == c->other && detail == c->detail) {
-                    sum += c->value;
+                if (player.Same(c->player) && assist == c->assist && alternate == c->alternate &&
+                    other.Same(c->other) && detail == c->detail) {
+                    sum = c->value + sum;
                     c->value = 0.0f;
                 }
             }
@@ -269,9 +333,14 @@ void srGameType::vf3D(Actor* actor, bool special)
         if (!player.Valid()) break;
         float share = sum / total;
         if (assist) share *= assistScale;
-        int value = (int)((alternate ? (float)vf85() : (float)amount) * share + 0.5f);
+        int value;
+        if (alternate) value = (int)((float)vf85() * share + 0.5);
+        else value = (int)((float)amount * share + 0.5);
         int rem = value % minimum;
-        value += rem < minimum * 0.5f ? -rem : minimum - rem;
+        int adj;
+        if ((float)rem < (float)minimum * 0.5) adj = -rem;
+        else adj = minimum - rem;
+        value += adj;
 
         Player* p = g_players->Find(player);
         if (!p) continue;
@@ -280,7 +349,7 @@ void srGameType::vf3D(Actor* actor, bool special)
             if (player == ownerId) adjustment = 0;
             else if (linked) adjustment = 0;
             else adjustment = (int)(friendlyScale * value);
-            Credit<25>(p, adjustment, false, Identifier());
+            Pay(p, adjustment, 0, false, 25, Identifier(), 0, 0);
         } else {
             int extra = 0;
             int kind;

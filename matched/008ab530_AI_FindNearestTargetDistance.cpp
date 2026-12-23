@@ -1,4 +1,4 @@
-// STATUS: 99.0% int count = J_(manager->Count()) join; left: handle store/reload vs [ebp+0xf90] load order
+// STATUS: MATCH
 #include <float.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;
@@ -17,8 +17,6 @@ struct WString {
 struct Entity;
 struct HandleEntry { Entity* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-// The first of two adjacent lookups can reuse its checked ID for the next index.
-template<bool ReuseId>
 __forceinline Entity* Resolve(const unsigned& handle)
 {
     volatile HandleEntry* p = &g_HandleTable[handle & 0xffff];
@@ -26,12 +24,28 @@ __forceinline Entity* Resolve(const unsigned& handle)
     unsigned tag = p->tag;
     HandleEntry entry;
     static_cast<volatile HandleEntry&>(entry).obj = obj;
-    unsigned id = ReuseId ? 0 : handle;
+    unsigned id = handle;
     static_cast<volatile HandleEntry&>(entry).tag = tag;
     unsigned __int64 a = static_cast<volatile HandleEntry&>(entry).tag;
-    unsigned __int64 b = ReuseId ? handle : id;
+    unsigned __int64 b = id;
     if (a == b)
-        return ReuseId ? entry.obj : static_cast<volatile HandleEntry&>(entry).obj;
+        return static_cast<volatile HandleEntry&>(entry).obj;
+    return 0;
+}
+// The tag is read back NON-volatile (high half of the u64 copy): the next Resolve then reuses this load of the handle.
+__forceinline Entity* ResolveReuse(const unsigned& handle)
+{
+    volatile HandleEntry* p = &g_HandleTable[handle & 0xffff];
+    Entity* obj = p->obj;
+    unsigned tag = p->tag;
+    HandleEntry entry;
+    static_cast<volatile HandleEntry&>(entry).obj = obj;
+    *(volatile unsigned*)&entry.tag = tag;
+    unsigned id = handle;
+    unsigned __int64 a = *(unsigned __int64*)&entry >> 32;
+    unsigned __int64 b = id;
+    if (a == b)
+        return entry.obj;
     return 0;
 }
 
@@ -110,7 +124,7 @@ void Dispatcher::AI_FindNearestTargetDistance(Entity* source, Entity* target, bo
             Candidate* candidate = group->list.GetNthValidEntry(j);
             Match* match = candidate->Lookup(target);
             if (match && match->active) {
-                Entity* entity = Resolve<false>(candidate->handle);
+                Entity* entity = Resolve(candidate->handle);
                 if (entity && !candidate->IsExcluded()) {
                     float d = match->distance;
                     if (d <= limit && d < bestDistance) {
@@ -138,7 +152,7 @@ void Dispatcher::AI_FindNearestTargetDistance(Entity* source, Entity* target, bo
             Candidate* candidate = group->list.GetNthValidEntry(j);
             Match* match = candidate->Lookup(source);
             if (match && match->active) {
-                Entity* entity = Resolve<false>(candidate->handle);
+                Entity* entity = Resolve(candidate->handle);
                 if (entity && !candidate->IsExcluded()) {
                     float d = match->distance;
                     if (d <= limit && d < bestDistance) {
@@ -164,10 +178,10 @@ void Dispatcher::AI_FindNearestTargetDistance(Entity* source, Entity* target, bo
         WString text(L"");
         Entity* second = 0;
         Entity* last = 0;
-        Entity* first = Resolve<false>(related->id);
+        Entity* first = Resolve(related->id);
         if (source) {
-            second = Resolve<true>(source->id);
-            last = Resolve<false>(source->id);
+            second = ResolveReuse(source->id);
+            last = Resolve(source->id);
         }
         Dispatch(0x76, related, source, first, second, 0, 0, -1, 0, 0, 0, text, last, source);
     }
