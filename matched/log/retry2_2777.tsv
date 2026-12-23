@@ -1,0 +1,1 @@
+00b232f0	55.1	900	420	/O2 /Gy /GS- /EHs-c-	improved from 5.5%: same size (1493), 15 of the instructions differ, all x87 operand choice (second clamp, three divisions, one add/lea order); constants compared by hand; untested guess: VS2005 RTM, which is not installed here
