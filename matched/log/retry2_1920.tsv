@@ -1,0 +1,3 @@
+00742440	100.0	240	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 22.8%: twin 00742a30 source without self check and return value
+00596030	100.0	420	3	default	improved from 17.4%: Havok types from neighbours, phantom setTransform + getPenetrations, no char arrays (no cookie)
+004f1c60	100.0	5	1	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: already MATCH

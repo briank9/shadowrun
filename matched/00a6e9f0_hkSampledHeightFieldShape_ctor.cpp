@@ -1,72 +1,67 @@
-// STATUS: 7.7% x87 extents/reciprocal scheduling differs
-// FLAGS: /O2 /Gy
-struct Vec4 {
-    float x, y, z, w;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Builds a Havok height field shape from its settings: resolution, extents, height centre and the scales between samples and metres.
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    hkVector4() {}
+    __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void setMul4(hkReal s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
 };
+hkReal hk_00b3ed00();
 
-struct Cinfo {
-    Vec4 m_scale;
-    int m_xRes;
-    int m_zRes;
-    float m_minHeight;
-    float m_maxHeight;
-};
-
-extern float g_negOne;
-extern "C" float hk_00b3ed00();
-
-struct hkBaseShape {
+struct hkBaseObject { virtual ~hkBaseObject(); };
+struct hkReferencedObject : hkBaseObject {
     unsigned short m_memSizeAndFlags;
-    unsigned short m_refCount;
+    short m_referenceCount;
+    hkReferencedObject() : m_referenceCount(1) {}
+    virtual ~hkReferencedObject();
+};
+struct __declspec(novtable) hkShape : hkReferencedObject {
     int m_userData;
     int m_type;
-    virtual void v0();
-    hkBaseShape(int type) {
-        m_refCount = 1;
-        m_userData = 0;
-        m_type = type;
-    }
+    hkShape(int type) : m_userData(0), m_type(type) {}
 };
-
-struct hkSampledHeightFieldShape : hkBaseShape {
+struct hkSampledHeightFieldBaseCinfo {
+    hkVector4 m_scale;
     int m_xRes;
     int m_zRes;
-    float m_heightCenter;
-    int pad1c;
-    Vec4 m_intToFloatScale;
-    Vec4 m_floatToIntScale;
-    Vec4 m_floatToIntOffsetFloorCorrected;
-    Vec4 m_extents;
+    hkReal m_minHeight;
+    hkReal m_maxHeight;
+};
+struct hkSampledHeightFieldShape : hkShape {
+    int m_xRes;
+    int m_zRes;
+    hkReal m_heightCenter;
+    hkVector4 m_intToFloatScale;
+    hkVector4 m_floatToIntScale;
+    hkVector4 m_floatToIntOffsetFloorCorrected;
+    hkVector4 m_extents;
 
-    hkSampledHeightFieldShape(const Cinfo* ci);
+    hkSampledHeightFieldShape(const hkSampledHeightFieldBaseCinfo& ci);
+    virtual ~hkSampledHeightFieldShape();
 };
 
 // FUNCTION: 00a6e9f0
-hkSampledHeightFieldShape::hkSampledHeightFieldShape(const Cinfo* ci) : hkBaseShape(0x16) {
-    m_xRes = ci->m_xRes;
-    m_zRes = ci->m_zRes;
-    m_extents.x = (float)ci->m_xRes - 1.0f;
-    m_extents.y = ci->m_maxHeight - ci->m_minHeight;
-    m_extents.z = (float)ci->m_zRes - 1.0f;
-    m_extents.w = 0.0f;
-    m_extents.x *= ci->m_scale.x;
-    m_extents.y *= ci->m_scale.y;
-    m_extents.z *= ci->m_scale.z;
-    m_extents.w *= ci->m_scale.w;
-    if (ci->m_minHeight <= ci->m_maxHeight) {
-        m_heightCenter = (ci->m_maxHeight + ci->m_minHeight) * 0.5f;
+hkSampledHeightFieldShape::hkSampledHeightFieldShape(const hkSampledHeightFieldBaseCinfo& ci) : hkShape(0x16) {
+    m_xRes = ci.m_xRes;
+    m_zRes = ci.m_zRes;
+    m_extents.set(ci.m_xRes - 1.0f, ci.m_maxHeight - ci.m_minHeight, ci.m_zRes - 1.0f, 0.0f);
+    m_extents.mul4(ci.m_scale);
+    if (ci.m_minHeight > ci.m_maxHeight) {
+        m_heightCenter = -1.0f;
+        m_extents(1) = -1.0f;
     } else {
-        m_heightCenter = g_negOne;
-        m_extents.y = g_negOne;
+        m_heightCenter = (ci.m_maxHeight + ci.m_minHeight) * 0.5f;
     }
-    m_intToFloatScale = ci->m_scale;
-    m_floatToIntScale.x = 1.0f / ci->m_scale.x;
-    m_floatToIntScale.y = 1.0f / ci->m_scale.y;
-    m_floatToIntScale.z = 1.0f / ci->m_scale.z;
-    m_floatToIntScale.w = 0.0f;
-    float f = hk_00b3ed00();
-    m_floatToIntOffsetFloorCorrected.x = f * m_intToFloatScale.x;
-    m_floatToIntOffsetFloorCorrected.y = 0.0f;
-    m_floatToIntOffsetFloorCorrected.z = f * m_intToFloatScale.z;
-    m_floatToIntOffsetFloorCorrected.w = f * m_intToFloatScale.w;
+    m_intToFloatScale = ci.m_scale;
+    m_floatToIntScale.set(1.0f / ci.m_scale(0), 1.0f / ci.m_scale(1), 1.0f / ci.m_scale(2), 0.0f);
+    hkVector4 off;
+    off.setMul4(hk_00b3ed00(), m_intToFloatScale);
+    off(1) = 0.0f;
+    m_floatToIntOffsetFloorCorrected = off;
 }

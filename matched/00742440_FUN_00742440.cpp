@@ -1,59 +1,57 @@
-// STATUS: 22.8%
-// FUNCTION: 00742440
-// FLAGS: /O2 /Gy /EHsc
-struct AllocDesc { int x; };
-extern AllocDesc g_allocDesc;
-extern AllocDesc g_allocDesc2;
-extern void* g_heap;
-void* operator new[](unsigned int bytes, AllocDesc& d);
-void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
-inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 
+struct Heap { void* handle; };
+extern Heap g_heapVal;                                // 0x011e86e0
+extern void* g_heap;                                  // 0x011e86d8
+void* __stdcall Mem_AllocWithTlsHeap(unsigned size, Heap heap);   // 0x4665d0
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
+void* operator new[](unsigned int bytes, Heap& h);
+
+inline void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
 struct WS {
-    char* s;
-    long* Rc() const { return (long*)(s - 4); }
-    WS();
-    ~WS();
-    WS& operator=(const WS& o) {
-        if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap);
-        s = o.s;
-        if (s) InterlockedIncrement(Rc());
-        return *this;
-    }
+  char* s;
+  long* Rc() const { return (long*)(s - 4); }
+  WS() : s(0) {}
+  __forceinline void AddRef() { if (s) InterlockedIncrement(Rc()); }
+  __forceinline void Release() { if (s) { if (InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); } }
+  __forceinline WS& operator=(const WS& o) {
+    if (s != 0 && InterlockedDecrement(Rc()) == 0) Free(Rc());
+    s = o.s;
+    AddRef();
+    return *this;
+  }
+  ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); }
 };
-struct Entry10 {
-    int a;
-    int b;
-    WS s;
-    int d;
-    Entry10();
-    ~Entry10();
+struct ProfileRecord {
+    unsigned __int64 id; WS slot;
+    ProfileRecord(); ~ProfileRecord();
+    __forceinline ProfileRecord& operator=(const ProfileRecord& o) { id = o.id; slot = o.slot; return *this; }
 };
 template<class T> struct Array {
-    T* data;
-    int capacity;
-    void CopyFrom(const Array<T>& o);
-};
-template<class T> void Array<T>::CopyFrom(const Array<T>& o) {
-    int n = o.capacity;
-    if (n > 0) {
-        const T* src = o.data;
-        if (n != capacity) {
-            if (data) delete[] data;
-            capacity = n;
-            data = new (g_allocDesc) T[n];
+    T* data; int capacity;
+    void CopyFrom(const Array& o) {
+        {
+            int n = o.capacity;
+            if (n > 0) {
+                const T* src = o.data;
+                if (n != capacity) {
+                    if (data) delete[] data;
+                    capacity = n;
+                    data = new (g_heapVal) T[n];
+                }
+                for (int i = 0; i < capacity; i++) { T& d = data[i]; const T& e = src[i]; d.id = e.id; d.slot = e.slot; }
+            } else if (data) {
+                delete[] data;
+                capacity = 0;
+                data = 0;
+            }
         }
-        for (int i = 0; i < capacity; ++i) {
-            data[i].a = src[i].a;
-            data[i].b = src[i].b;
-            data[i].s = src[i].s;
-        }
-    } else if (data) {
-        delete[] data;
-        capacity = 0;
-        data = 0;
     }
-}
-template struct Array<Entry10>;
+};
+// FUNCTION: 00742440
+template struct Array<ProfileRecord>;

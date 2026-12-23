@@ -1,6 +1,6 @@
-// FUNCTION: 009b8430
-// FLAGS: /O2 /Gy
+// STATUS: MATCH
 // COMPILER: 1310
+// FLAGS: /O2 /Gy
 
 namespace AK {
 namespace MemoryMgr {
@@ -12,7 +12,7 @@ extern long g_poolDD4; // 0x1106dd4
 extern long g_poolDD8; // 0x1106dd8
 
 struct InnerSub {
-    virtual ~InnerSub() {}
+    virtual void Delete(int flag);
 };
 
 struct ItemWithSub {
@@ -63,15 +63,15 @@ struct BaseB {
     virtual void W0();
 };
 
-struct AkVec {
+template <long& POOL> struct AkVec {
     unsigned long m_cap;
     void* m_pBegin;
     void* m_pEnd;
 
-    void Term(long poolId) {
+    void Term() {
         if (m_pBegin) {
             m_pEnd = m_pBegin;
-            AK::MemoryMgr::Free(poolId, m_pBegin);
+            AK::MemoryMgr::Free(POOL, m_pBegin);
             m_pBegin = 0;
             m_pEnd = 0;
             m_cap = 0;
@@ -81,7 +81,7 @@ struct AkVec {
 
 struct DerivedObj : public BaseA, public BaseB {
     unsigned char pad20[0x44];
-    AkVec m_vec64;
+    AkVec<g_poolDD8> m_vec64;
     unsigned long m_cap70;
     PairEntry* m_pBegin74;
     PairEntry* m_pEnd78;
@@ -91,21 +91,22 @@ struct DerivedObj : public BaseA, public BaseB {
     unsigned char m_bFlags88;
     unsigned char pad89[7];
     void* m_p90;
-    AkVec m_vec94;
+    AkVec<g_poolDD4> m_vec94;
 
     virtual ~DerivedObj();
+    void SetOff(bool b) { m_bFlags88 &= ~1; OnDestroy(b); }
 };
 
+// FUNCTION: 009b8430
 DerivedObj::~DerivedObj() {
     for (PairEntry* p = m_pBegin74; p != m_pEnd78; ++p) {
         if (p->m_pVal) {
-            delete &p->m_pVal->m_sub;
+            p->m_pVal->m_sub.Delete(1);
         }
         AK::MemoryMgr::Free(g_poolDD8, p->m_pVal);
     }
 
-    m_bFlags88 &= ~1;
-    OnDestroy(m_pBuf7c != 0);
+    SetOff(m_pBuf7c != 0);
 
     if (m_pBuf7c) {
         m_pBuf7c->Buffer_FreeTwoLocked();
@@ -124,7 +125,7 @@ DerivedObj::~DerivedObj() {
         m_cap70 = 0;
     }
 
-    m_vec64.Term(g_poolDD8);
+    m_vec64.Term();
 
     if (m_pObj80) {
         delete m_pObj80;
@@ -136,5 +137,5 @@ DerivedObj::~DerivedObj() {
         m_p90 = 0;
     }
 
-    m_vec94.Term(g_poolDD4);
+    m_vec94.Term();
 }

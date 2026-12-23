@@ -1,96 +1,70 @@
-// FUNCTION: 0x005e87a0
-// FLAGS: /O2 /Gy /arch:SSE2
-// STATUS: PARTIAL
-
-struct Vec3 {
-    float x, y, z;
-    Vec3();
+// STATUS: MATCH
+// DOES: [AI] Rates the cover around a map position: probes 16 neighbouring cells, then packs the best rating for each of 8 directions and 3 height phases.
+struct Vec3 { float x, y, z; };
+struct Bounds {
+    int count, first, last, a, b;
+    Vec3 limit;
+    Bounds();                                                     // 0x005e6e40
 };
-
-struct Ctx {
-    int m_type;
-    int m_idx;
-};
-
-struct Entry64 {
-    char pad0[0xc];
-    float m_val;
-    char pad1[0x30];
-};
-
-struct SlotEntry {
-    Entry64* m_ptr;
-    int m_pad;
-};
-
-struct SubTable {
-    char pad0[0x30];
-    SlotEntry m_entries[2];
-};
-
-struct MgrSub {
-    SubTable* m_tbl;
-};
-
-struct Mgr {
-    char pad0[0x3c0];
-    MgrSub* m_sub;
-};
-
-extern Mgr* g_mgr;
-
-struct Bucket {
-    char pad0[0xc];
-    void Add(const Vec3* v);
-    int Query(int k, int j, int* outA, int* outB);
-};
-
-struct Target {
-    int m_val;
-    void Set(int k, int best, int f1, int f2);
-};
-
-extern "C" bool __cdecl Helper_005e8110(Ctx* ctx, int i, float f, Vec3* out);
-
-struct Owner {
-    Target m_targets[3];
-    Bucket m_buckets[16];
-
-    void FUN_005e87a0(Ctx* ctx);
-};
-
-void Owner::FUN_005e87a0(Ctx* ctx) {
-    SubTable* tbl = g_mgr->m_sub->m_tbl;
-    int idx = ctx->m_idx;
-    int type = ctx->m_type;
-    int slot = (type == 1 || type == 4 || type == 3) ? 1 : 0;
-    float f = tbl->m_entries[slot].m_ptr[idx].m_val;
-    for (int i = 0; i < 16; ++i) {
-        Vec3 v;
-        if (Helper_005e8110(ctx, i, f, &v)) {
-            m_buckets[i].Add(&v);
-        }
+struct Key { int type; int index; int pad[3]; Vec3 pos; };
+struct Cell { char pad_0[0xc]; float size; char pad_10[0x30]; };
+struct Section { Cell* cells; int n; };
+struct AIMapData {
+    char pad_0[0x30];
+    Section sections[2];
+    float CellSize(int type, int index) const {
+        int i = (type == 1 || type == 4 || type == 3) ? 1 : 0;
+        return sections[i].cells[index].size;
     }
-    for (int j = 0; j < 3; ++j) {
-        m_targets[j].m_val = 0;
-        for (int k = 0; k < 8; ++k) {
+};
+struct NodeRef { AIMapData* p; };
+struct World { char pad_0[0x3c0]; NodeRef* map; };
+extern World* g_world;                                            // 0x01279d80
+
+bool Slot_Compute(Key* key, int i, float f, Bounds* out);         // 0x005e8110
+
+struct PackedWord {
+    unsigned v;
+    void SetNibble(int dir, int best, unsigned side, unsigned blocked);   // 0x00608e10
+};
+struct Glyph {
+    unsigned words[3];
+    void Draw(Bounds* p);                                         // 0x006084b0
+    int Get(int dir, int phase, int* side, int* blocked);         // 0x006083a0
+};
+struct CoverRating {
+    PackedWord result[3];
+    Glyph around[16];
+    void Compute(Key* key);
+};
+
+// FUNCTION: 005e87a0
+void CoverRating::Compute(Key* key) {
+    int index = key->index;
+    int type = key->type;
+    AIMapData* m = g_world->map->p;
+    float size = m->CellSize(type, index);
+    for (int i = 0; i < 16; i++) {
+        Bounds b;
+        if (Slot_Compute(key, i, size, &b))
+            around[i].Draw(&b);
+    }
+    for (int phase = 0; phase < 3; phase++) {
+        result[phase].v = 0;
+        for (int dir = 0; dir < 8; dir++) {
             int best = 0;
-            int f1 = 0;
-            int f2 = 1;
-            for (int i = 0; i < 16; ++i) {
-                int a, b;
-                int r = m_buckets[i].Query(k, j, &a, &b);
+            int side = 0;
+            int blocked = 1;
+            for (int i = 0; i < 16; i++) {
+                int s, bl;
+                int r = around[i].Get(dir, phase, &s, &bl);
                 if (r >= best) {
                     best = r;
-                    if (a == 1) {
-                        f1 = 1;
-                    }
-                    if (b == 0) {
-                        f2 = 0;
-                    }
+                    if (s == 1) side = 1;
+                    if (bl == 0) blocked = 0;
                 }
             }
-            m_targets[j].Set(k, best, f1, f2);
+            result[phase].SetNibble(dir, best, side, blocked);
         }
     }
 }
