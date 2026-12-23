@@ -1,64 +1,59 @@
-// STATUS: 28.9% (from twin 0093e3e0)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// NOTE: no-code knob Tn (x ? x : x): on `it + 1` it stops cl from keeping `it + 1` as a second loop variable for the
+// erase, on `c->bit` it moves the scratch registers by one.
+// sr::WeaponUpdate::vf0B: base vf0B, then clear this client's bit in every pending update; updates nobody needs any
+// more are destroyed and erased.
 #define _SECURE_SCL 0
-#include <new>
-
-void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
-void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
-extern void* DAT_011e86d8;
-
-template<class T> class GameAlloc {
-public:
-  typedef T value_type; typedef T* pointer; typedef T& reference;
-  typedef const T* const_pointer; typedef const T& const_reference;
-  typedef unsigned int size_type; typedef int difference_type;
-  template<class U> struct rebind { typedef GameAlloc<U> other; };
-  GameAlloc() throw() {}
-  GameAlloc(const GameAlloc&) throw() {}
-  template<class U> GameAlloc(const GameAlloc<U>&) throw() {}
-  pointer address(reference x) const { return &x; }
-  const_pointer address(const_reference x) const { return &x; }
-  pointer allocate(size_type n) {
-    void* p = Mem_AllocWithTlsHeap(n * sizeof(T), DAT_011e86d8);
-    if (!p) throw std::bad_alloc();
-    return (pointer)p;
-  }
-  pointer allocate(size_type n, const void*) { return allocate(n); }
-  void deallocate(pointer p, size_type) { Mem_FreeOrRelease(p, DAT_011e86d8); }
-  void construct(pointer p, const T& v) { new ((void*)p) T(v); }
-  void destroy(pointer p) { p->~T(); }
-  size_type max_size() const throw() { size_type c = (size_type)(-1) / sizeof(T); return 0 < c ? c : 1; }
-};
-template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
-template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 #include <vector>
+
+template<class T> inline T Tn(T x) { return x ? x : x; }
+
+extern void* DAT_011e86d8;                                      // heap
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();  // 0x466680
 
 namespace Netlib {
 struct Bitstream {
-  char pad_0[0x14];
-  void SetFlagOne4();   // 0x65d1c0
-  ~Bitstream();         // 0x65df80
+    char pad_0[0x14];
+    void SetFlagOne4();   // 0x65d1c0
+    ~Bitstream();         // 0x65df80
 };
 }
 
-struct Item {
-  int f0, f4;
-  Netlib::Bitstream bs;
-  ~Item() { bs.SetFlagOne4(); }
-  static void operator delete(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
+struct Pending {
+    unsigned mask;        // one bit per client that still needs this update
+    int f4;
+    Netlib::Bitstream bs;
+    ~Pending() { bs.SetFlagOne4(); }
+    static void operator delete(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
 };
 
-typedef std::vector<Item*, GameAlloc<Item*> > V;
+struct Client { char pad_0[0x44]; int bit; };
 
-struct Owner {
-  char pad_0[0x278];
-  V items;   // +0x278
-  void ClearAll();
+namespace sr {
+struct NetUpdate {
+    void vf0B(Client* c); // 0x85cdb0
+};
+struct WeaponUpdate : NetUpdate {
+    char pad_0[0x278];
+    std::vector<Pending*> pending;   // +0x278
+    void vf0B(Client* c);
 };
 
 // FUNCTION: 0093dda0
-void Owner::ClearAll() {
-  for (V::iterator it = items.begin(); it != items.end(); ++it)
-    delete *it;
-  items.clear();
+void WeaponUpdate::vf0B(Client* c)
+{
+    NetUpdate::vf0B(c);
+    Pending** it = &*pending.begin();
+    while (it != &*pending.end()) {
+        Pending* p = *it;
+        p->mask &= ~(1 << Tn(c->bit));
+        if (p->mask == 0) {
+            delete p;
+            pending.erase(std::vector<Pending*>::iterator(it));
+        } else {
+            it = Tn(it + 1);
+        }
+    }
+}
 }

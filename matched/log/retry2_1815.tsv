@@ -1,0 +1,2 @@
+00731b30	96.5	900	8	default	improved from 87.9%: separate members plus a join on the last clear; one store/lea pair still swapped (about 1300 variants)
+009b2f00	100.0	240	2	/O2 /Gy	improved from 35.1%: MATCH; start and target values are fields of the TransitionParameters struct declared at the top

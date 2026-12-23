@@ -1,0 +1,3 @@
+0093dda0	100.0	420	6	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 28.9%: MATCH; real std::vector erase, it = Tn(it + 1) stops the strength-reduced it+1 (the shape listed as stuck), Tn on c->bit
+009aa080	100.0	420	5	/O2 /Gy	improved from 27.4%: MATCH; case 1 and case 3 written as two separate cases with the same body
+00a47720	100.0	120	1	/O2 /Gy /GS- /EHs-c-	improved from 48.8%: MATCH; stock hkQsTransform::blendAddMul

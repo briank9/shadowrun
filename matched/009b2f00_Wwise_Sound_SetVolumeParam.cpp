@@ -1,61 +1,54 @@
-// STATUS: 35.1% sub esp 0x18 vs 0x1c cur-spill diff (221B vs 231B)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-
 struct SoundTarget {
     int pad0[2];
-    int handle;   // +0x8
-    float volume; // +0xc
+    int transition;   // +0x08
+    float value;      // +0x0c
 };
+struct TransitionParameters {
+    SoundTarget* pTarget;  // +0x00
+    int type;              // +0x04
+    float fStart;          // +0x08
+    float fTarget;         // +0x0c
+    int dur;               // +0x10
+    int curve;             // +0x14
+    bool bdB;              // +0x18
 
-struct Req {
-    SoundTarget* target; // +0x00
-    int type;            // +0x04
-    float val;           // +0x08
-    int dur;             // +0x0c
-    int curve;           // +0x10
-    unsigned char flag;  // +0x14
 };
-
-struct ParamMgr {
-    void SetValueTyped(int handle, int type, float val, int dur, int mode); // 0x99fa00
-    int AcquireEntry(Req* req, int a, int b);                               // 0x9a01f0
+struct TransitionManager {
+    void ChangeParameter(int handle, int type, float val, int dur, int mode); // 0x99fa00
+    int AddTransition(TransitionParameters* p, bool start, bool b);                               // 0x9a01f0
 };
-
-extern ParamMgr* g_paramMgr; // 0x195ae40
-
+extern TransitionManager* g_pTransitionManager; // 0x195ae40
 struct SoundObj {
     void ApplyDelta(float delta, int a, int b); // 0x9aa660
     void SetVolumeParam(SoundTarget* t, float val, int mode, int curve, int dur);
 };
-
 // FUNCTION: 009b2f00
 void SoundObj::SetVolumeParam(SoundTarget* t, float val, int mode, int curve, int dur) {
-    float cur;
-    float target;
-    if (t->handle != 0) {
-        target = val;
-        g_paramMgr->SetValueTyped(t->handle, 0x10000, target, dur, mode);
+    TransitionParameters p;
+    if (t->transition != 0) {
+        p.fTarget = val;
+        g_pTransitionManager->ChangeParameter(t->transition, 0x10000, p.fTarget, dur, mode);
     }
-    if (t->handle == 0) {
-        cur = t->volume;
-        if (mode == 0) {
-            target = 0.0f;
-        } else if (mode > 0 && mode < 3) {
-            target = val;
+    if (t->transition == 0) {
+        p.fStart = t->value;
+        switch (mode) {
+        case 0: p.fTarget = 0.0f; break;
+        case 1: case 2: p.fTarget = val; break;
         }
-        if (cur != target && dur != 0) {
-            Req req;
-            req.target = t;
-            req.type = 0x10001;
-            req.dur = dur;
-            req.curve = curve;
-            req.flag = 1;
-            t->handle = g_paramMgr->AcquireEntry(&req, 1, 0);
-            return;
+        if (p.fStart != p.fTarget && dur != 0) {
+            p.type = 0x10001;
+            p.curve = curve;
+            p.dur = dur;
+            p.bdB = true;
+            p.pTarget = t;
+            t->transition = g_pTransitionManager->AddTransition(&p, true, 0);
+        } else {
+            float old = t->value;
+            t->value = p.fTarget;
+            ApplyDelta(p.fTarget - old, 0, 0);
         }
-        float old = t->volume;
-        t->volume = target;
-        ApplyDelta(target - old, 0, 0);
     }
 }
