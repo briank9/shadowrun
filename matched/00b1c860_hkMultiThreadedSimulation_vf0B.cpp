@@ -1,101 +1,81 @@
-// STATUS: PARTIAL (27.2%)
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-
-struct Rec_b1c860 {
-    unsigned char op;
-    char pad1[3];
-    int ptr;
-    unsigned short count;
-    unsigned short padA;
-    int padC;
-};
-
-struct TimeInfo_b1c860 {
-    char pad0[0x20];
-    float t0;
-    float t1;
-    float dt;
-    float invDt;
-};
-
-struct Island_b1c860 {
-    char pad0[0x68];
-    TimeInfo_b1c860* m_time;
-    char pad6c[0x10];
-    int m_7c;
-    int m_80;
-    char pad84[4];
-    unsigned char m_88;
-
-    void __thiscall Flush();
-    void __thiscall AppendRec(const Rec_b1c860* r);
-};
-
-extern "C" void __cdecl hk_00b40240(float t, void* p);
-extern "C" void __cdecl hk_00ad59c0(const void* step, void** ents, int count, int flag);
-extern "C" void __cdecl hk_00b1b360();
-
-struct Sim_b1c860 {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void vf1c(void** ents, int count, Island_b1c860* isl);
-
-    float m_10;
-    float m_14;
-
-    void __thiscall BroadPhase(void** ents, int count, Island_b1c860* isl, int flag);
-    void __thiscall Sub_ac5330(void** ents, int count, TimeInfo_b1c860* ti, void (*cb)(), int flag);
-    void vf0B(void** ents, int count, Island_b1c860* isl);
-};
-
-struct __declspec(align(16)) StepInfo_b1c860 {
-    float t0, t1, dt, invDt;
-    StepInfo_b1c860(float a, float b) : t0(a), t1(b), dt(b - a) {
-        invDt = (dt == 0.0f) ? 0.0f : (1.0f / dt);
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+struct hkBool { char m_bool; __forceinline hkBool(bool b) : m_bool(b) {} };
+struct hkEntity;
+struct __declspec(align(16)) hkStepInfo {
+    float m_startTime, m_endTime, m_deltaTime, m_invDeltaTime;
+    __forceinline hkStepInfo() {}
+    __forceinline hkStepInfo(float start, float end) {
+        m_startTime = start;
+        m_endTime = end;
+        m_deltaTime = end - start;
+        m_invDeltaTime = (m_deltaTime == 0.0f) ? 0.0f : 1.0f / m_deltaTime;
     }
 };
+struct hkProcessCollisionInput { char pad0[0x20]; hkStepInfo m_stepInfo; };
+struct EntityBatchOp {
+    unsigned char m_type;
+    hkEntity** m_entities;
+    unsigned short m_numEntities;
+};
+struct hkWorld {
+    char pad0[0x68];
+    hkProcessCollisionInput* m_collisionInput;
+    char pad6c[0x10];
+    int m_pendingOperationsCount;
+    int m_criticalOperationsLockCount;
+    char pad84[4];
+    bool m_blockExecutingPendingOperations;
 
-// FUNCTION: 00b1c860 ?vf0B@Sim_b1c860@@QAEXPAPAXHPAUIsland_b1c860@@@Z
-void Sim_b1c860::vf0B(void** ents, int count, Island_b1c860* isl) {
-    if (isl->m_80 != 0) {
-        Rec_b1c860 r;
-        r.op = 0x16;
-        r.ptr = (int)ents;
-        r.count = (unsigned short)count;
-        isl->AppendRec(&r);
+    void queueOperation(const EntityBatchOp& op);
+    void internal_executePendingOperations();
+    __forceinline void lockCriticalOperations() { m_criticalOperationsLockCount++; }
+    __forceinline void unlockAndAttemptToExecutePendingOperations() {
+        if (--m_criticalOperationsLockCount == 0 && m_pendingOperationsCount && !m_blockExecutingPendingOperations)
+            internal_executePendingOperations();
+    }
+};
+void hkSweptTransform_backStep(float t, void* motionState);
+void hkCollideCalcAabbs(const hkStepInfo& step, hkEntity** ents, int count, int motionOffset);
+void processAgentCallback();
+
+struct hkMultiThreadedSimulation {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void collideEntitiesBroadPhase(hkEntity** ents, int count, hkWorld* world, hkBool b);
+    char pad4[0xc];
+    float m_currentTime;
+    float m_currentPsiTime;
+
+    void broadPhaseUpdate(hkEntity** ents, int count, hkWorld* world, int flag);
+    void processAgents(hkEntity** ents, int count, hkProcessCollisionInput* in, void (*cb)(), int flag);
+    void reintegrateAndRecollide(hkEntity** ents, int count, hkWorld* world);
+};
+
+// FUNCTION: 00b1c860
+void hkMultiThreadedSimulation::reintegrateAndRecollide(hkEntity** ents, int count, hkWorld* world) {
+    if (world->m_criticalOperationsLockCount) {
+        EntityBatchOp op;
+        op.m_type = 0x16;
+        op.m_entities = ents;
+        op.m_numEntities = (unsigned short)count;
+        world->queueOperation(op);
         return;
     }
-    TimeInfo_b1c860* ti = isl->m_time;
-    isl->m_80 = 1;
-    TimeInfo_b1c860 saved;
-    saved.t0 = ti->t0;
-    saved.t1 = ti->t1;
-    saved.dt = ti->dt;
-    saved.invDt = ti->invDt;
-    StepInfo_b1c860 step(m_10, m_14);
-    ti->t0 = step.t0;
-    ti->t1 = step.t1;
-    ti->dt = step.dt;
-    ti->invDt = step.invDt;
-    for (int i = 0; i < count; ++i) {
-        hk_00b40240(m_10, (char*)ents[i] + 0xb0);
+    world->lockCriticalOperations();
+
+    hkStepInfo saved = world->m_collisionInput->m_stepInfo;
+    hkStepInfo step(m_currentTime, m_currentPsiTime);
+    world->m_collisionInput->m_stepInfo = step;
+
+    for (int i = 0; i < count; i++) {
+        hkSweptTransform_backStep(m_currentTime, (char*)ents[i] + 0xb0);
     }
-    hk_00ad59c0(&step, ents, count, 0xa0);
-    vf1c(ents, count, isl);
-    BroadPhase(ents, count, isl, 0);
-    Sub_ac5330(ents, count, isl->m_time, hk_00b1b360, 0);
-    isl->m_80--;
-    if (isl->m_80 == 0 && isl->m_7c != 0 && isl->m_88 == 0) {
-        isl->Flush();
-    }
-    TimeInfo_b1c860* ti2 = isl->m_time;
-    ti2->t0 = saved.t0;
-    ti2->t1 = saved.t1;
-    ti2->dt = saved.dt;
-    ti2->invDt = saved.invDt;
+    hkCollideCalcAabbs(step, ents, count, 0xa0);
+    collideEntitiesBroadPhase(ents, count, world, false);
+    broadPhaseUpdate(ents, count, world, 0);
+    processAgents(ents, count, world->m_collisionInput, processAgentCallback, 0);
+
+    world->unlockAndAttemptToExecutePendingOperations();
+    world->m_collisionInput->m_stepInfo = saved;
 }

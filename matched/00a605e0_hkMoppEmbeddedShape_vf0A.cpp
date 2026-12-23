@@ -1,59 +1,67 @@
-// STATUS: PARTIAL (8.9%)
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-
-struct __declspec(align(16)) Vec4_a605e0 {
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
+    __forceinline void copy(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
 };
-
-struct Aabb_a605e0 {
-    Vec4_a605e0 mn;
-    Vec4_a605e0 mx;
+struct hkAabb { hkVector4 m_min; hkVector4 m_max; };
+struct hkUint8Array { const unsigned char* m_data; int m_size; int m_capacityAndFlags; };
+struct hkMoppCode {
+    void* vptr;
+    int m_ref;
+    int pad[2];
+    hkVector4 m_offset;
+    hkUint8Array m_data;
+    __forceinline void initialize(const hkVector4& info, const unsigned char* data, int size) {
+        m_offset.copy(info);
+        m_data.m_data = data;
+        m_data.m_size = size;
+        m_data.m_capacityAndFlags = size;
+    }
 };
-
-struct Grid_a605e0 {
-    char pad0[0x10];
-    Vec4_a605e0 off; // +0x10
-    int i20;         // +0x20
-    int i24;         // +0x24
-    int i28;         // +0x28
-
-    void __thiscall ComputeCellRange(const Aabb_a605e0* aabb, int out); // 0xaf05b0
+struct hkMoppObbVirtualMachine {
+    int m_state[13];
+    void queryAabb(const hkMoppCode* code, const hkAabb& aabb, void* hits);
 };
-
-struct Shape_a605e0 {
+struct hkMoppEmbeddedShape {
     char pad0[0x18];
-    int m_18;
-    int m_1c;
+    const unsigned char* m_codeData;
+    int m_codeSize;
     char pad20[0x20];
-    Vec4_a605e0 m_40;
-
-    void vf0A(const Aabb_a605e0* inAabb, int out);
+    hkVector4 m_codeInfo;
+    void queryAabb(const hkAabb& aabb, void* hits) const;
 };
 
-// FUNCTION: 00a605e0 ?vf0A@Shape_a605e0@@QAEXPBUAabb_a605e0@@H@Z
-void Shape_a605e0::vf0A(const Aabb_a605e0* inAabb, int out) {
-    __declspec(align(16)) Grid_a605e0 grid;
-    grid.off = m_40;
-    grid.i20 = m_18;
-    grid.i24 = m_1c;
-    grid.i28 = m_1c;
-    float s = (float)(16777216.0 / (double)m_40.w);
-    Aabb_a605e0 bounds;
-    bounds.mn = m_40;
-    Aabb_a605e0 tmp;
-    tmp.mn = bounds.mn;
-    tmp.mx.x = bounds.mn.x + s;
-    tmp.mx.y = bounds.mn.y + s;
-    tmp.mx.z = bounds.mn.z + s;
-    tmp.mx.w = bounds.mn.w + 0.0f;
-    bounds = tmp;
-    if (inAabb->mn.x > bounds.mn.x) bounds.mn.x = inAabb->mn.x;
-    if (inAabb->mn.y > bounds.mn.y) bounds.mn.y = inAabb->mn.y;
-    if (inAabb->mn.z > bounds.mn.z) bounds.mn.z = inAabb->mn.z;
-    if (inAabb->mn.w > bounds.mn.w) bounds.mn.w = inAabb->mn.w;
-    if (inAabb->mx.x < bounds.mx.x) bounds.mx.x = inAabb->mx.x;
-    if (inAabb->mx.y < bounds.mx.y) bounds.mx.y = inAabb->mx.y;
-    if (inAabb->mx.z < bounds.mx.z) bounds.mx.z = inAabb->mx.z;
-    if (inAabb->mx.w < bounds.mx.w) bounds.mx.w = inAabb->mx.w;
-    grid.ComputeCellRange(&bounds, out);
+// Bounds covered by the MOPP code: offset .. offset + 2^24 / scale
+__forceinline hkAabb calcMoppAabb(const hkVector4& info) {
+    hkVector4 offset = info;
+    float maxExt = (float)(16777216.0 / info.w);
+    hkAabb t;
+    t.m_min.copy(offset);
+    t.m_max.x = offset.x + maxExt;
+    t.m_max.y = offset.y + maxExt;
+    t.m_max.z = offset.z + maxExt;
+    t.m_max.w = offset.w + 0.0f;
+    return t;
+}
+
+// FUNCTION: 00a605e0
+void hkMoppEmbeddedShape::queryAabb(const hkAabb& aabb, void* hits) const {
+    char buffer[sizeof(hkMoppCode) + 16];
+    hkMoppCode* code = (hkMoppCode*)(((unsigned)buffer + 15) & ~15);
+    code->initialize(m_codeInfo, m_codeData, m_codeSize);
+
+    hkAabb moppAabb;
+    moppAabb = calcMoppAabb(m_codeInfo);
+    if (!(moppAabb.m_min.x > aabb.m_min.x)) moppAabb.m_min.x = aabb.m_min.x;
+    if (!(moppAabb.m_min.y > aabb.m_min.y)) moppAabb.m_min.y = aabb.m_min.y;
+    if (!(moppAabb.m_min.z > aabb.m_min.z)) moppAabb.m_min.z = aabb.m_min.z;
+    if (!(moppAabb.m_min.w > aabb.m_min.w)) moppAabb.m_min.w = aabb.m_min.w;
+    if (!(moppAabb.m_max.x < aabb.m_max.x)) moppAabb.m_max.x = aabb.m_max.x;
+    if (!(moppAabb.m_max.y < aabb.m_max.y)) moppAabb.m_max.y = aabb.m_max.y;
+    if (!(moppAabb.m_max.z < aabb.m_max.z)) moppAabb.m_max.z = aabb.m_max.z;
+    if (!(moppAabb.m_max.w < aabb.m_max.w)) moppAabb.m_max.w = aabb.m_max.w;
+
+    hkMoppObbVirtualMachine vm;
+    vm.queryAabb(code, moppAabb, hits);
 }

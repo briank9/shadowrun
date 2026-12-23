@@ -1,4 +1,4 @@
-// STATUS: 82.5% only the two table-lookup switch cases differ (scheduling; identical forms get tail-merged)
+// STATUS: MATCH
 // Walks a shape-key path down through shape containers (child shapes built into a Havok thread-stack buffer of
 // 8 x 512-byte ShapeBuffers) and returns the material id of the leaf (mesh/triangle-collection lookup tables,
 // otherwise the shape's user data, default 3).
@@ -64,7 +64,6 @@ struct MatShape : hkpShape {
   int bits;                                            // +0x30
   char pad_34[0x3c];
   int* table;                                          // +0x70
-  __forceinline Mat Get(unsigned k) const { return Mat(table[k >> (32 - bits)]); }
 };
 
 // FUNCTION: 0062e530
@@ -90,11 +89,12 @@ Mat TlsPool_AllocBlock(const hkpShape* shape, const unsigned* keys, int level) {
   switch (cur->m_type) {
   case 0x12: {
     const MatShape* m = (const MatShape*)shape;
-    return Mat(m->table[keys[i] >> (32 - m->bits)]);
+    unsigned index = keys[i] >> (32 - m->bits);          // named, so this arm is not tail-merged with the default one
+    return Mat(m->table[index]);
   }
   case 0x1b: {
     const MatShape* m = ((const MatShape*)shape)->inner;
-    return m->Get(keys[i]);
+    return Mat(m->table[keys[i] >> (32 - m->bits)]);
   }
   default: {
     UserMat* u = cur->m_userData;
