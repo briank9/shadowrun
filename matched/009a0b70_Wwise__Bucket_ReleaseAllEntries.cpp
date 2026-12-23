@@ -1,52 +1,65 @@
-// STATUS: 7.8% (from twin 009a6c90)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct Item {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual int vf10();
-    int f4;
-    Item* next;
-    void ReleaseAll();
+typedef long AkMemPoolId;
+namespace AK { namespace MemoryMgr { int Free(AkMemPoolId pool, void* ptr); } }
+extern AkMemPoolId g_poolId; // 0x1106dd8
+int Event_Post(int a, unsigned long key, int b); // 0x98ea50
+
+struct RefItem {
+    virtual void Destroy(int flag);
+    char pad_4[0xd4 - 4];
+    long m_ref; // 0xd4
+    __forceinline void Release() {
+        long c = --m_ref;
+        if (c <= 0) {
+            Destroy(1);
+            AK::MemoryMgr::Free(g_poolId, this);
+        }
+    }
+};
+struct HashItem {
+    HashItem* pNext;
+    unsigned long key;
+    RefItem* item;
 };
 struct HashList {
-    char pad_0[0x1c];
-    Item* buckets[31];
+    AkMemPoolId m_poolId;
+    HashItem* m_table[31];
     struct Iterator {
-        unsigned bucket;
-        char npad5[4]; Item** table;
-        Item* item;
-        Iterator& operator++() {
-            item = item->next;
-            while (!item && ++bucket < 31) {
-                item = table[bucket];
-            }
+        HashItem** pTable;
+        unsigned uiTable;
+        HashItem* pItem;
+        __forceinline Iterator& operator++() {
+            pItem = pItem->pNext;
+            while (!pItem && ++uiTable < 31) pItem = pTable[uiTable];
             return *this;
         }
-        bool operator!=(const Iterator& o) const { return item != o.item; }
+        __forceinline bool operator!=(const Iterator& o) const { return pItem != o.pItem; }
     };
     __forceinline Iterator Begin() {
         Iterator it;
-        it.item = buckets[0];
-        it.bucket = 0;
-        it.table = buckets;
-        while (!it.item && ++it.bucket < 31) {
-            it.item = it.table[it.bucket];
-        }
+        it.pTable = m_table;
+        it.uiTable = 0;
+        it.pItem = m_table[0];
+        while (!it.pItem && ++it.uiTable < 31) it.pItem = m_table[it.uiTable];
         return it;
     }
-    __forceinline Iterator End() {
-        Iterator it;
-        it.item = 0;
-        return it;
-    }
-// FUNCTION: 009a0b70
-    int ForEachCall();
+    __forceinline Iterator End() { Iterator it; it.pItem = 0; return it; }
+    __forceinline bool IsInit() { return m_poolId != -1; }
+    void Term(); // 0x9a06e0
 };
-int HashList::ForEachCall() {
-    for (Iterator it = Begin(); it != End(); ++it) {
-        if (it.item->vf10() == 2) {
-            it.item->ReleaseAll();
-        }
+struct Owner {
+    char pad_0[0x24];
+    HashList m_list; // 0x24
+    void ReleaseAll();
+};
+// FUNCTION: 009a0b70
+void Owner::ReleaseAll() {
+    if (m_list.m_poolId == -1) return;
+    for (HashList::Iterator it = m_list.Begin(); it != m_list.End(); ++it) {
+        it.pItem->item->Release();
+        Event_Post(0, it.pItem->key, 0);
     }
-    return 1;
+    m_list.Term();
 }

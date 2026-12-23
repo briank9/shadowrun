@@ -1,0 +1,3 @@
+00b6d6a0	100.0	400	3	/O2 /Gy	improved from 62.3%: stock Havok body, setAngularVelocity is vtable slot +0x40 (old draft used +0x44), damping held in a double
+00b694b0	100.0	240	2	/O2 /Gy	improved from 24.1%: stock hkpVehicleInstance ray update with typed wheel arrays, setAddMul4 with one no-code join
+009dc8f0	76.6	1200	13	/O2 /Gy	improved from 75.4%: 10 rows left: original keeps the first read of bufStart in edi and copies it for the second count; address written esi+ecx, ours ecx+esi

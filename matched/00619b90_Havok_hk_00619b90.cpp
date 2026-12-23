@@ -1,32 +1,41 @@
-// STATUS: PARTIAL 12.8%
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-// FUNCTION: 0x00619b90
-struct HandleEntry { void* obj; unsigned int handle; };
-extern "C" HandleEntry g_HandleTable_11e8cf0[];
-struct Node_619b90 { char pad0[4]; unsigned int id; char pad8[0x20]; unsigned int flags28; char pad2c[0x74]; unsigned int hA0; };
-struct Sub_619b90 { char pad0[0x2c]; unsigned int f2c; };
-struct List_619b90 { void InsertAfter(Node_619b90* n); };
-struct Owner_619b90 { char pad0[0x164]; List_619b90 l164; char pad168[0xc]; List_619b90 l174; };
-extern "C" void __stdcall Vec_AddUnique_ac1870(int a, void* b, int c);
-struct Item_619b90 {
-    char pad0[4]; unsigned int h4; char pad8[4]; unsigned int fc;
-    unsigned short w10; unsigned short pad12; unsigned int f14;
-    Sub_619b90* sub18; unsigned char b1c; unsigned char b1d;
-    void Attach(Owner_619b90* owner, Node_619b90* node);
+// STATUS: MATCH
+// DOES: [Physics] Ties a game object to a physics body wrapper: stores its id and handle, tags the body and queues it on the world lists.
+struct Obj;
+struct HandleEntry { Obj* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[]; // 0x11e8cf0
+static __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
+    volatile HandleEntry* q = p;
+    Obj* o = q->obj; unsigned t = q->tag;
+    volatile HandleEntry e;
+    e.obj = o;
+    unsigned hh = h;
+    e.tag = t;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return e.obj;
+    return 0;
+}
+union PropertyValue { unsigned __int64 m_data; __forceinline PropertyValue(void* p) { m_data = (unsigned)p; } };
+struct WorldObject { char pad_0[0x2c]; unsigned filterInfo; void addProperty(unsigned key, PropertyValue value); };
+struct Node { char pad_0[4]; unsigned id; char pad_8[0x20]; unsigned flags; char pad_2c[0x74]; unsigned handle; };
+struct List { void InsertAfter(Node* n); };
+struct World { char pad_0[0x164]; List l164; char pad_165[0xf]; List l174; };
+struct Item {
+    char pad_0[4]; unsigned handle; char pad_8[4]; unsigned group; unsigned short layer; char pad_12[2]; unsigned id;
+    WorldObject* body; char f1c; char f1d;
+    void Attach(World* world, Node* node);
 };
-void Item_619b90::Attach(Owner_619b90* owner, Node_619b90* node) {
-    if (node) f14 = node->id; else f14 = 0;
-    if (sub18) Vec_AddUnique_ac1870(0, this, 0);
-    HandleEntry e = g_HandleTable_11e8cf0[node->hA0 & 0xffff];
-    if (e.handle != node->hA0 || e.obj == 0) node->hA0 = h4;
-    node->flags28 |= 0x100;
-    if (b1d) owner->l164.InsertAfter(node);
-    if (b1c) owner->l174.InsertAfter(node);
-    if (sub18) {
-        unsigned int lo = sub18->f2c & 0x1f;
-        fc = lo;
-        unsigned short hi = (unsigned short)node->id;
-        w10 = hi;
-        sub18->f2c = ((unsigned int)hi << 16) | lo;
+// FUNCTION: 00619b90
+void Item::Attach(World* world, Node* node) {
+    if (node) id = node->id; else id = 0;
+    if (body) body->addProperty(0, PropertyValue(this));
+    if (!Resolve(&g_HandleTable[node->handle & 0xffff], node->handle)) node->handle = handle;
+    node->flags |= 0x100;
+    if (f1d) world->l164.InsertAfter(node);
+    if (f1c) world->l174.InsertAfter(node);
+    if (body) {
+        group = body->filterInfo & 0x1f;
+        layer = (unsigned short)node->id;
+        body->filterInfo = (layer << 16) | group;
     }
 }

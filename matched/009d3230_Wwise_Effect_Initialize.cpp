@@ -1,4 +1,4 @@
-// STATUS: 58.5% (239/241B; mov eax,2 vs mov ebp,2 before AkMalloc)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009d3230
@@ -6,7 +6,10 @@ extern int g_pool;
 extern void* g_tbl;
 void* AkMalloc(unsigned int size, int pool);
 void Map_FindOrAlloc(int id);
-void Log_PostMonitorWideMsg(const unsigned short* a, const unsigned short* b);
+#if _MSC_VER < 1400
+typedef unsigned short wchar_t;
+#endif
+void Log_PostMonitorWideMsg(const wchar_t* a, const wchar_t* b);
 struct IEffect {
     virtual void vf0();
     virtual int InitDone();
@@ -49,15 +52,11 @@ int EffectSlot::Initialize(int id, int param2, void* param3, Desc* desc) {
     f3c = desc->flags & 0xf;
     f40 = id;
     int res = Table_DispatchById(&g_tbl, id, &m_pEffect);
-    if (res != 1) return res;
-    Map_FindOrAlloc(id);
+    if (res == 1) { Map_FindOrAlloc(id); res = 2;
     void* mem = AkMalloc(0xc, g_pool);
     m_pCtx = mem ? new (mem) EffectCtx(param2) : 0;
-    if (m_pCtx) {
-        res = m_pEffect->Init(&g_tbl, m_pCtx, param3, desc);
-        if (res == 1) return m_pEffect->InitDone();
-        Log_PostMonitorWideMsg(L"Effect initialization : ", L"Initialization Failed");
-        return res;
-    }
-    return 2;
+    if (m_pCtx) { res = m_pEffect->Init(&g_tbl, m_pCtx, param3, desc);
+        if (res == 1) res = m_pEffect->InitDone();
+        else Log_PostMonitorWideMsg(L"Effect initialization : ", L"Initialization Failed"); } }
+    return res;
 }

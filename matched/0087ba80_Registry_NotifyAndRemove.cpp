@@ -1,4 +1,4 @@
-// STATUS: 35.5% volatile e.tag pin in Resolve + Resolve()==p gives exact sub esp,0x14 frame (insn 63.5->73.1%, 256/262B); remaining: owner kept in ecx instead of [esp+0xc]
+// STATUS: 60.2% one extra mov left (entry pointer loaded a second time before the notify call, 266 against 262 bytes); owner now spilled as in the original
 struct Obj {
   void ClearFourFields();
 };
@@ -191,33 +191,25 @@ struct Owner {
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
+// NOTE: Tn and the empty barrier tests emit no code; the entry pointer is read again as volatile so that the owner is kept on the stack, as in the original.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 __forceinline void* Resolve(HandleEntry* p, const unsigned& h) {
-  volatile HandleEntry* q = p;
-  void* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o;
-  unsigned hh = h;
-  { volatile unsigned& q = e.tag; q = t; }
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  void* o = p->obj; unsigned t = p->tag;
+  HandleEntry e;
+  e.obj = o; unsigned hh = h; e.tag = t;
+  unsigned __int64 b = hh; unsigned __int64 a = e.tag; if (a == b) return e.obj;
   return 0;
 }
-
-template<class T>
-__forceinline void ResolveTo(T*& out, HandleEntry* p, const unsigned& h) {
+__forceinline void ResolveTo(Owner*& out, HandleEntry* p, const unsigned& h) {
   volatile HandleEntry* q = p;
   void* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
-  e.obj = o;
-  unsigned hh = h;
-  e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  if (a == b) out = (T*)e.obj;
-  else out = 0;
+  e.obj = o; unsigned hh = h; e.tag = t;
+  unsigned __int64 a = e.tag; unsigned __int64 b = hh; if (a == b) { out = (Owner*)e.obj; return; }
+  out = 0;
 }
-
 struct Entry {
   unsigned h;   // +0
   int arg;      // +4
@@ -253,16 +245,10 @@ struct Registry {
 void Registry::NotifyAndRemove(Obj* p)
 {
   p->ClearFourFields();
-  Owner* owner;
-  ResolveTo(owner, &g_HandleTable[h & 0xffff], h);
+  Owner* owner; ResolveTo(owner, &g_HandleTable[h & 0xffff], h);
   for (Node* n = list.head->next; n != list.head; n = n->next) {
-    Entry* e = n->val;
-    if (Resolve(&g_HandleTable[e->h & 0xffff], e->h) == p) {
-      owner->Notify(e->arg);
-      list.RemoveByKey(&e);
-      Mem_FreeOrRelease(e, g_heap);
-      break;
-    }
+    Entry* e = n->val; volatile HandleEntry v; volatile HandleEntry* q = &g_HandleTable[e->h & 0xffff]; void* ob = q->obj; unsigned t = q->tag; v.obj = ob; unsigned hh = e->h; unsigned* c = *(unsigned* volatile*)&e; v.tag = t;
+    unsigned __int64 a = v.tag; unsigned __int64 b = hh; Obj* f; if (a == b) f = (Obj*)v.obj; else f = 0; if (f == p) { if (n) _ReadWriteBarrier(); else _ReadWriteBarrier(); owner->Notify((int)c[1]); list.RemoveByKey(&e); Mem_FreeOrRelease(e, g_heap); break; }
   }
   RemoveByHandleId(p);
 }

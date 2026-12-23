@@ -1,78 +1,68 @@
-// FUNCTION: 0x009dc8f0
+// STATUS: 76.6% 10 rows left: original keeps the first read of bufStart in edi and copies it for the second count; address written esi+ecx, ours ecx+esi
 // COMPILER: 1310
-// FLAGS: /O2 /Ob1 /Gy
-
+// FLAGS: /O2 /Gy
+// NOTE: Tn emits no code; it and the two volatile reads make cl count the entries again, as the original does (types as in 009dc810).
+typedef unsigned long AkUInt32;
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
+struct CRITICAL_SECTION { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
 extern "C" {
-    __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
-    __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
-    __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
+    __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
+    __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
+    __declspec(dllimport) int __stdcall SetEvent(void*);
 }
-
-namespace AK {
-namespace MemoryMgr {
-    int __cdecl Free(long in_poolId, void* in_pMemAddress);
-}
-}
-
-struct BufItem {
-    void* pData;
-    unsigned int uSize;
+namespace AK { namespace MemoryMgr { int Free(long pool, void* p); } }
+struct CAkLock {
+    CRITICAL_SECTION m_cs;
+    void Lock() { EnterCriticalSection(&m_cs); }
+    void Unlock() { LeaveCriticalSection(&m_cs); }
 };
-
-struct DevObj {
-    unsigned char pad00[0x0c];
-    void* m_hEvent0c;
-    unsigned char pad10[0x04];
-    int m_n14;
-    unsigned char m_b18;
-    unsigned char pad19[0x0f];
-    unsigned char m_cs28[0x18];
-    unsigned char pad40[0x34];
-    long m_poolId74;
-
-    void SignalIfWaiting() {
-        if (m_b18) {
-            m_b18 = 0;
-            if (m_n14 > 0) {
-                SetEvent(m_hEvent0c);
-            }
-        }
+struct BufEntry { void* ptr; AkUInt32 size; };
+struct Device {
+    char pad00[0x0c];
+    void* hEvent;                // 0x0c
+    char pad10[4];
+    int waiting;                 // 0x14
+    bool memFull;                // 0x18
+    char pad19[0xf];
+    CAkLock lock;                // 0x28
+    char pad40[0x34];
+    long poolId;                 // 0x74
+    __forceinline void FreeBuffer(void* p) {
+        AK::MemoryMgr::Free(poolId, p);
+        SignalMem();
+    }
+    __forceinline void SignalMem() {
+        if (memFull) { memFull = false; if (waiting > 0) SetEvent(hEvent); }
     }
 };
-
-struct StreamPool {
-    unsigned char pad00[0x70];
-    DevObj* m_pDev70;
-    unsigned char pad74[0x44];
-    unsigned int m_uB8;
-    unsigned char padBC[0x08];
-    BufItem* m_pBegC4;
-    BufItem* m_pEndC8;
-    unsigned char padCC[0x02];
-    unsigned char m_bCE;
-
-    unsigned int Length() const {
-        return (unsigned int)(m_pEndC8 - m_pBegC4);
-    }
-
-    void Pool_TrimTailLocked();
+struct Stream {
+    char pad00[0x70];
+    Device* dev;                 // 0x70
+    char pad74[0xb8 - 0x74];
+    AkUInt32 bufferedSize;       // 0xb8
+    char padbc[8];
+    BufEntry* bufStart;          // 0xc4
+    BufEntry* bufEnd;            // 0xc8
+    unsigned short markIdx;      // 0xcc
+    unsigned char lockedCount;   // 0xce
+    void TrimTail();
+    AkUInt32 Length() const { return (AkUInt32)(bufEnd - bufStart); }
 };
 
-void StreamPool::Pool_TrimTailLocked() {
-    if (Length() > m_bCE) {
-        EnterCriticalSection(m_pDev70->m_cs28);
-        for (int i = (int)Length() - 1; i >= (int)m_bCE; --i) {
-            m_uB8 -= m_pBegC4[i].uSize;
-            AK::MemoryMgr::Free(m_pDev70->m_poolId74, m_pBegC4[i].pData);
-            BufItem* pLast = m_pEndC8 - 1;
-            BufItem* pCur = m_pBegC4 + i;
-            while (pCur < pLast) {
-                *pCur = *(pCur + 1);
-                ++pCur;
-            }
-            --m_pEndC8;
+// FUNCTION: 009dc8f0
+void Stream::TrimTail() {
+    if ((AkUInt32)(bufEnd - bufStart) > lockedCount) {
+        int i = (int)(*(BufEntry* volatile*)&bufEnd - Tn(*(BufEntry* volatile*)&bufStart)) - 1;
+        dev->lock.Lock();
+        for (; i >= (int)lockedCount; --i) {
+            bufferedSize = bufferedSize - bufStart[i].size;
+            AK::MemoryMgr::Free(dev->poolId, bufStart[i].ptr);
+            BufEntry* last = bufEnd - 1;
+            BufEntry* it = bufStart + i;
+            while (it < last) { *it = it[1]; ++it; }
+            { BufEntry*& e = bufEnd; --e; }
         }
-        m_pDev70->SignalIfWaiting();
-        LeaveCriticalSection(m_pDev70->m_cs28);
+        dev->SignalMem();
+        dev->lock.Unlock();
     }
 }

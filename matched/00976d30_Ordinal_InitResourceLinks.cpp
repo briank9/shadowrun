@@ -1,4 +1,4 @@
-// STATUS: 77.1%
+// STATUS: MATCH
 struct XUID { unsigned lo, hi; };
 int __stdcall Ordinal_5020(unsigned lo, unsigned hi, int* out);
 int __stdcall Ordinal_5021(unsigned lo, unsigned hi, int v);
@@ -42,16 +42,15 @@ struct Mgr {
   void Init(int idx);
 };
 
+inline int FindProperty(const XUID& x) { int n; Ordinal_5020(x.lo, x.hi, &n); return n; }
+// NOTE: q is this moved on by i slots, so a[0] and b[0] of q are a[i] and b[i] (one shared address in the original).
 // FUNCTION: 00976d30
 void Mgr::Init(int idx) {
   if (((Iface*)sess)->IsReady() && active && g_1106ab8 != 0) {
-    int n;
-    Ordinal_5020(self.lo, self.hi, &n);
-    int i = n;
-    Slot* pa = (Slot*)((char*)this + i * 12 + 0x39c);
-    Slot* pb = (Slot*)((char*)this + i * 12 + 0x5f4);
-    Ordinal_5021(pa->x.lo, pa->x.hi, sess->id);
-    Ordinal_5021(pb->x.lo, pb->x.hi, idx + 1);
+    int i = FindProperty(self);
+    Mgr* q = (Mgr*)((int*)this + i * 3);
+    Ordinal_5021(q->a[0].x.lo, q->a[0].x.hi, sess->id);
+    Ordinal_5021(q->b[0].x.lo, q->b[0].x.hi, idx + 1);
     Link(self, i + 1);
     Slot2* e = &others[idx];
     Ordinal_5021(e->x.lo, e->x.hi, 1);

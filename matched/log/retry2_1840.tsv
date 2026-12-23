@@ -1,0 +1,2 @@
+004ac610	100.0	300	2	default	improved from 98.4%: array Resize(int n) by value with one parameter, and the created object goes through a named local before the store
+008b3370	100.0	1100	14	default	improved from 41.8%: flag as unsigned char behind a _ReadWriteBarrier keeps mov al,1/xor al,al/test al; fmodf in an inline helper; if (>0) += else if (<0) += on a second read of the pointer

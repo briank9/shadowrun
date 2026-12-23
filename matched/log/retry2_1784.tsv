@@ -1,0 +1,2 @@
+009cf780	100.0	0	0	default	unchanged: already MATCH
+00b7897d	100.0	420	2	/O1 /Gy	improved from 42.8%: flags were wrong (/O1, not /O2 /MD); ids go through an inline function so that cl stores the table at run time; real strings StrokeWidth and StrokeColor

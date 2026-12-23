@@ -1,8 +1,9 @@
-// STATUS: 93.0% only the EH state-0 store after EnterCriticalSection differs (original has the frame but no state store; LTCG-only?)
+// STATUS: MATCH
+// NOTE: `if (0) AssertFailed();` emits no code: a call that may throw keeps the exception frame, while the state store goes away.
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);
-__declspec(dllimport) int __stdcall VirtualFree(void* p, unsigned long size, unsigned long type);
+extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* p, unsigned long size, unsigned long type);
 
 struct ScopedLock {
   _CRITICAL_SECTION* cs;
@@ -10,6 +11,7 @@ struct ScopedLock {
   ~ScopedLock() { LeaveCriticalSection(cs); }
 };
 
+void AssertFailed();             // only named in a dead branch, never called
 extern int g_committedBytes;   // 0x1277930
 
 struct Chunk {
@@ -42,6 +44,7 @@ void Heap::DecommitRange(unsigned addr, int size)
     if ((n & 0x3fff) == 0) {
       unsigned f = c->flags;
       committed--;
+      if (0) AssertFailed();
       VirtualFree((void*)(c->flags & 0xffff0000), 0x50000, 0x4000);
       g_committedBytes -= 0x50000;
       c->flags = f & 0xffff3fff;

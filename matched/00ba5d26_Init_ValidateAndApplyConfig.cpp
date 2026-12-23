@@ -1,4 +1,4 @@
-// STATUS: 30.0% logic/registers equal; original sinks push ebx/edi below the null/cbSize check (push esi first, pop order edi/ebx/esi) and lays the fail block inside the p14 branch - block layout/shrink-wrap not reproducible with cl flags tried (/O1, /O2 /Os) | improved from 11.3% by sign test as & 0x80000000 (js) (family sweep)
+// STATUS: 79.2% body, registers and block order right; the original also pushes ebx/edi only after the argument checks and keeps a second mov eax,0x80070057 at the end (9 rows)
 // FLAGS: /O1 /Gy
 struct IRef {
   virtual unsigned long __stdcall AddRef() = 0;
@@ -25,23 +25,18 @@ extern int g_cfgP4;          // 0x1988ba0
 // FUNCTION: 00ba5d26
 long __stdcall Init_ValidateAndApplyConfig(Config* c)
 {
-  if (!c || c->cbSize != 0x18) return 0x80070057;
+  long ret;
+  if (!c) { ret = 0x80070057; goto done; }
+  if (c->cbSize != 0x18) return 0x80070057;
   IRef* o;
-  long hr;
   if (c->p8) {
     Engine* e = new Engine;
-    if (!e) return 0x8007000e;
     o = e;
+    if (!o) return 0x8007000e;
     o->AddRef();
-    if (!c->p14) {
-    invalid:
-      hr = 0x80070057;
-    fail:
-      o->Release();
-      return hr;
-    }
-    long r = e->Setup(c->p8, c->p14);
-    if (r & 0x80000000) { hr = r; goto fail; }
+    if (!c->p14) { long hr = 0x80070057; o->Release(); return hr; }
+    long hr = e->Setup(c->p8, c->p14);
+    if (hr < 0) { o->Release(); return hr; }
     g_useEngine = 1;
   } else {
     if (!c->pc) return 0x80070057;
@@ -50,12 +45,14 @@ long __stdcall Init_ValidateAndApplyConfig(Config* c)
     o->AddRef();
   }
   g_initDone = 1;
-  if (!c->p10) goto invalid;
+  if (!c->p10) { o->Release(); return 0x80070057; }
   g_bufParam = c->p10;
-  long r2 = Init_AllocBuffer();
-  if (r2 & 0x80000000) { g_bufParam = 0; hr = r2; goto fail; }
+  long hr = Init_AllocBuffer();
+  if (hr < 0) { g_bufParam = 0; o->Release(); return hr; }
   if (g_current) g_current->Release();
   g_current = o;
   g_cfgP4 = c->p4;
-  return 0;
+  ret = 0;
+done:
+  return ret;
 }

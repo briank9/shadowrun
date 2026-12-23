@@ -1,7 +1,9 @@
-// STATUS: 93.9% eax/edx regalloc swap in 3 calls (261B vs 261B)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// NOTE: Tn (x ? x : x) on one call argument emits no code; it only steers the eax/edx choice.
 
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct Listener {
     virtual void v0();
     virtual void v1();
@@ -84,7 +86,7 @@ bool Obj::Wwise_FUN_009b8c30(unsigned int p1, unsigned int key, bool p3, unsigne
         if (pCount) {
             ++(*pCount);
             if (m_58 != 0 && (int)((unsigned int)(*pCount) - (unsigned int)p4) > (int)(unsigned int)m_58) {
-                ret = (Helper99b350(p1, key, m_0c) != 0);
+                ret = (Helper99b350(p1, key, Tn(m_0c)) != 0);
                 ++p4;
             }
         } else {
