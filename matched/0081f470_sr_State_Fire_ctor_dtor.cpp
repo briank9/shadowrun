@@ -1,4 +1,4 @@
-// STATUS: 87.4%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -36,7 +36,7 @@ struct State_Fire : gaia::State {
     int field_a8;
     float field_ac, field_b0, field_b4, field_b8;
     float field_bc, field_c0, field_c4, field_c8;
-    float field_cc, field_d0, field_d4, field_d8, field_dc, field_e0;
+    struct G_2a { float vcc, vd0, vd4, vd8, vdc, ve0; G_2a() { vcc = 0.0f; vd0 = 0.0f; vd4 = 0.0f; vd8 = 0.0f; vdc = 0.0f; ve0 = 0.0f; } } g_2a;
     float field_e4, field_e8;
     float field_ec, field_f0, field_f4, field_f8;
     float field_fc;
@@ -52,39 +52,38 @@ struct State_Fire : gaia::State {
 
 // FUNCTION: 0081f470
 State_Fire::State_Fire(int a) : gaia::State(a) {
-    { int& q = field_a8; q = 0; }
+    field_a8 = 0;
+    { float& q = field_ac; q = 0.3926991f; }
+    field_b0 = 0.3926991f;
+    { float& q = field_b4; q = 0.3926991f; }
+    field_b8 = 0.3926991f;
     field_bc = 0.0f;
     field_c0 = 0.0f;
     field_c4 = 0.0f;
     field_c8 = 0.0f;
-    field_ac = 0.3926991f;
-    field_b0 = 0.3926991f;
-    field_b4 = 0.3926991f;
-    field_b8 = 0.3926991f;
-    field_8a = 0;
-    field_24 = 0;
-    field_cc = 2.0f;
-    field_d0 = 2.0f;
-    field_d4 = 2.0f;
-    field_d8 = 2.0f;
-    field_dc = 2.0f;
-    field_e0 = 2.0f;
-    field_108 = 0.9f;
+    g_2a.vcc = 2.0f;
+    g_2a.vd0 = 2.0f;
+    g_2a.vd4 = 2.0f;
+    g_2a.vd8 = 2.0f;
+    g_2a.vdc = 2.0f;
+    g_2a.ve0 = 2.0f;
+    field_e4 = 0.0f;
+    field_e8 = 0.0f;
     field_ec = 2.0f;
     field_f0 = 2.0f;
     field_f4 = 2.0f;
     field_f8 = 2.0f;
-    Rec r(1.0f);
-    field_e4 = 0.0f;
-    field_e8 = 0.0f;
+    field_fc = 1.0f;
     field_100 = 0.0f;
     field_104 = 0.0f;
+    field_108 = 0.9f;
     field_110 = 0.0f;
     field_10c = 0.0f;
-    field_2c = 1000.0f;
-    field_fc = 1.0f;
+    field_8a = 0;
+    field_24 = 0;
     field_34 = 2;
-    recs.resize(7, r);
+    field_2c = 1000.0f;
+    recs.resize(7, Rec(1.0f));
     SetLast();
 }
 }
