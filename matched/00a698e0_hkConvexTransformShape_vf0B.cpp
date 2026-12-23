@@ -1,51 +1,72 @@
-// STATUS: 3.0% x87 matrix transform scheduling differs
-// FLAGS: /O2 /Gy
-struct Vec4 {
-    float x, y, z, w;
-};
-
-struct hkChildShape {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void vA();
-    virtual void getSupportingVertex(const Vec4* dir, Vec4* out);
-};
-
-struct hkConvexTransformShape {
-    char pad00[0x18];
-    hkChildShape* m_childShape;
-    char pad1c[4];
-    float m_r00, m_r01, m_r02, m_r03;
-    float m_r10, m_r11, m_r12, m_r13;
-    float m_r20, m_r21, m_r22, m_r23;
-    float m_tx, m_ty, m_tz, m_tw;
-
-    void vf0B(const Vec4* dir, Vec4* out);
-};
-
+// STATUS: MATCH
+// NOTE: J_ (x ? x : x) and the pointer copies emit no code, they only fix the x87 operand roles
 // FUNCTION: 00a698e0
-void hkConvexTransformShape::vf0B(const Vec4* dir, Vec4* out) {
-    float x = dir->x;
-    float y = dir->y;
-    float z = dir->z;
-    Vec4 localDir;
-    localDir.x = y * m_r01 + x * m_r00 + z * m_r02;
-    localDir.y = z * m_r12 + x * m_r10 + y * m_r11;
-    localDir.z = z * m_r22 + y * m_r21 + x * m_r20;
-    localDir.w = 0.0f;
-    Vec4 childOut;
-    m_childShape->getSupportingVertex(&localDir, &childOut);
-    out->x = childOut.z * m_r00 + childOut.y * m_r10 + childOut.x * m_r20 + m_tx;
-    out->y = childOut.x * m_r21 + childOut.z * m_r01 + childOut.y * m_r11 + m_ty;
-    out->z = childOut.z * m_r02 + childOut.y * m_r12 + childOut.x * m_r22 + m_tz;
-    out->w = 0.0f;
-    out->w = childOut.w;
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+typedef float hkReal;
+struct hkMatrix3;
+struct hkTransform;
+__declspec(align(16)) struct hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  inline hkReal& operator()(int i) { return (&x)[i]; }
+  inline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void _setRotatedInverseDir(const hkTransform& t, const hkVector4& v);
+  __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
+};
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline hkMatrix3() {}
+  __forceinline hkMatrix3(const hkMatrix3& other) { m_col0 = other.m_col0; m_col1 = other.m_col1; m_col2 = other.m_col2; }
+  inline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+};
+struct hkRotation : public hkMatrix3 { __forceinline hkRotation() {} };
+struct hkTransform {
+  hkRotation m_rotation;
+  hkVector4 m_translation;
+  inline hkTransform() {}
+  __forceinline hkTransform(const hkTransform& t) {
+    const hkVector4 r0 = t.m_rotation.getColumn(0);
+    const hkVector4 r1 = t.m_rotation.getColumn(1);
+    const hkVector4 r2 = t.m_rotation.getColumn(2);
+    const hkVector4 r3 = t.m_rotation.getColumn(3);
+    m_rotation.getColumn(0) = r0;
+    m_rotation.getColumn(1) = r1;
+    m_rotation.getColumn(2) = r2;
+    m_translation = r3;
+  }
+  inline hkVector4& getColumn(int i) { return (&m_rotation.m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_rotation.m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+};
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__forceinline void hkVector4::_setRotatedInverseDir(const hkTransform& t, const hkVector4& v) {
+  const hkVector4* q = &v; hkReal v0 = v(0); hkReal v1 = q->y; hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = J_(&t(0,0))[0]*v0 + J_(&t(1,0))[0]*v1 + J_(&t(2,0))[0]*v2; d(1) = J_(&t(0,1))[0]*v0 + (*J_(&t.getColumn(1)))(1)*v1 + (*J_(&t.getColumn(1)))(2)*v2; d(2) = J_(&t(0,2))[0]*v0 + J_(&t(1,2))[0]*v1 + J_(&t(2,2))[0]*v2;
+  d(3) = 0;
+}
+__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3); d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3); d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+  d(3) = 0;
+}
+struct hkpConvexShape {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
+    virtual void getSupportingVertex(const hkVector4& dir, hkVector4& out) const;
+};
+struct hkpConvexTransformShape : hkpConvexShape {
+    int m_pad4[5]; const hkpConvexShape* m_childShape; int m_pad1c; hkTransform m_transform;
+    virtual void getSupportingVertex(const hkVector4& dir, hkVector4& out) const;
+};
+void hkpConvexTransformShape::getSupportingVertex(const hkVector4& dir, hkVector4& out) const {
+    hkVector4 localDir; localDir._setRotatedInverseDir(m_transform, dir);
+    hkVector4 v; m_childShape->getSupportingVertex(localDir, v);
+    out._setTransformedPos(m_transform, v);
+    out(3) = v(3);
 }

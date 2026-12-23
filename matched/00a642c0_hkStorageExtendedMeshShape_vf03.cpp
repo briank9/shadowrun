@@ -1,54 +1,61 @@
-// STATUS: 10.6% (from twin 00a61ef0)
-// hkpMeshShape::getNextKey: advance the (subpart, triangle) key, skipping degenerate triangles.
-struct hkBool {
-  char m_bool;
-  hkBool() {}
-  hkBool(bool b) { m_bool = (char)b; }
-  operator bool() const { return m_bool != 0; }
-};
-struct __declspec(align(16)) hkVector4 { float x, y, z, w; };
-struct hkpTriangleShape {
-  char pad_0[0x20];
-  hkVector4 m_vertices[3];
-};
-typedef __declspec(align(16)) int hkpShapeBuffer[128];
-extern const float g_weldTolerance;   // 0x110fe50
-hkBool isTriangleDegenerate(const hkVector4& a, const hkVector4& b, const hkVector4& c, float tol);   // 0xa71400
-
-struct Subpart {
-  char pad_0[0x18];
-  int m_numTriangles;
-  char pad_1c[0x34 - 0x1c];
-};
-typedef unsigned hkpShapeKey;
-
-struct hkpMeshShape {
-  virtual void v0(); virtual void v1(); virtual void v2();
-  virtual hkpShapeKey getNextKey(hkpShapeKey oldKey) const;
-  virtual void v4();
-  virtual const hkpTriangleShape* getChildShape(hkpShapeKey key, hkpShapeBuffer& buf) const;   // slot 5
-  char pad_4[0x1c];
-  int m_numBitsForSubpartIndex;   // +0x20
-  Subpart* m_subparts;            // +0x24
-  int m_numSubparts;              // +0x28
-};
-
+// STATUS: MATCH
+// NOTE: KEEP_USE emits no code, it only adds a use for the register choice
 // FUNCTION: 00a642c0
-hkpShapeKey hkpMeshShape::getNextKey(hkpShapeKey oldKey) const {
-  hkpShapeBuffer buffer;
-  unsigned subPart = oldKey >> (32 - m_numBitsForSubpartIndex);
-  int triIndex = oldKey & (~0U >> m_numBitsForSubpartIndex);
-  for (;;) {
-    triIndex++;
-    if (triIndex >= m_subparts[subPart].m_numTriangles) {
-      subPart++;
-      if (subPart >= (unsigned)m_numSubparts)
-        return (hkpShapeKey)-1;
-      triIndex = 0;
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = (char)b; } };
+struct hkVector4 { float x, y, z, w; };
+struct hkpShape { void* m_vtbl; int m_4; int m_userData; int m_type; };
+struct hkpTriangleShape : hkpShape { int pad10[4]; __declspec(align(16)) hkVector4 m_vertexA, m_vertexB, m_vertexC; };
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+extern const float g_weldTolerance;
+hkBool isTriangleDegenerate(const hkVector4& a, const hkVector4& b, const hkVector4& c, float tol);
+struct TrianglesSubpart { char pad_0[0x18]; int m_numTriangleShapes; char pad_1c[0x1c]; };
+struct ShapesSubpart { char pad_0[0x1c]; int m_numChildShapes; char pad_20[0x50]; };
+struct hkpExtendedMeshShape {
+    virtual void v0(); virtual void v1(); virtual void v2();
+    virtual unsigned getNextKey(unsigned oldKey) const;
+    virtual void v4();
+    virtual const hkpShape* getChildShape(unsigned key, char* buf) const;
+    char pad_4[0x1c];
+    int m_numBitsForSubpartIndex;
+    TrianglesSubpart* m_trianglesSubparts; int m_numTrianglesSubparts; int m_2c;
+    ShapesSubpart* m_shapesSubparts; int m_numShapesSubparts;
+};
+unsigned hkpExtendedMeshShape::getNextKey(unsigned oldKey) const {
+    
+    unsigned subPart = (oldKey & 0x7fffffff) >> (32 - m_numBitsForSubpartIndex);
+    int triIndex = oldKey & (~0U >> m_numBitsForSubpartIndex);
+    unsigned terminal = oldKey & 0x80000000;
+    __declspec(align(16)) char buffer[512];
+    
+    for (;;) {
+        KEEP_USE(triIndex) triIndex++;
+        if (terminal == 0) {
+            if (triIndex >= m_trianglesSubparts[subPart].m_numTriangleShapes) {
+                subPart++;
+                triIndex = 0;
+                if (subPart >= (unsigned)m_numTrianglesSubparts) {
+                    if (m_numShapesSubparts == 0) return (unsigned)-1;
+                    subPart = 0;
+                    terminal = 0x80000000;
+                    triIndex = -1;
+                    continue;
+                }
+            }
+        } else {
+            if (triIndex >= m_shapesSubparts[subPart].m_numChildShapes) {
+                subPart++;
+                if (subPart >= (unsigned)m_numShapesSubparts) return (unsigned)-1;
+                triIndex = 0;
+            }
+        }
+        unsigned key = terminal | (subPart << (32 - m_numBitsForSubpartIndex)) | triIndex;
+        
+        const hkpShape* shape = getChildShape(key, buffer);
+        if (shape->m_type != 5) return key;
+        const hkpTriangleShape* t = (const hkpTriangleShape*)shape;
+        if (!isTriangleDegenerate(t->m_vertexA, t->m_vertexB, t->m_vertexC, g_weldTolerance).m_bool) return key;
     }
-    hkpShapeKey key = (subPart << (32 - m_numBitsForSubpartIndex)) | triIndex;
-    const hkpTriangleShape* tri = getChildShape(key, buffer);
-    if (!isTriangleDegenerate(tri->m_vertices[0], tri->m_vertices[1], tri->m_vertices[2], g_weldTolerance))
-      return key;
-  }
 }

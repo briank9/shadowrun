@@ -1,42 +1,28 @@
-// FUNCTION: 0x00adeb90
-// FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
-// STATUS: PARTIAL 7.0%
-
-extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
-#pragma intrinsic(memcpy)
-
-struct Item {
-    float f[8];
-};
-
-struct Tail {
-    int i[5];
-};
-
-struct Obj {
+// STATUS: MATCH
+// FUNCTION: 00adeb90
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+struct Info { int i[8]; };
+struct hkVector4 { float x,y,z,w; __forceinline void operator=(const hkVector4& v) { x=v.x; y=v.y; z=v.z; w=v.w; } };
+struct hkContactPoint { hkVector4 m_position; hkVector4 m_separatingNormal; 
+  };
+struct Props { int i[5]; };
+struct Atom {
     char pad_0[0x4];
-    unsigned short m_count; // +0x4
-    unsigned short m_cap;   // +0x6
+    unsigned short m_count;
+    unsigned short m_cap;
     char pad_8[0x8];
-    int m_head[8];          // +0x10
+    Info m_info;
+    hkContactPoint* points() const { return (hkContactPoint*)(this + 1); }
+    Props* props() const { return (Props*)((char*)points() + sizeof(hkContactPoint) * m_cap); }
 };
-
-void __cdecl hk_00adeb90(Obj* dst, const Obj* src) {
-    memcpy(dst->m_head, src->m_head, sizeof(dst->m_head));
-    dst->m_count = src->m_count;
-    Tail* dt = (Tail*)((char*)dst + 0x30 + ((int)dst->m_cap << 5));
-    const Tail* st = (const Tail*)((const char*)src + 0x30 + ((int)src->m_cap << 5));
-    Item* di = (Item*)((char*)dst + 0x30);
-    const Item* si = (const Item*)((const char*)src + 0x30);
-    for (int i = 0; i < (int)src->m_count; ++i) {
-        di[i].f[0] = si[i].f[0];
-        di[i].f[1] = si[i].f[1];
-        di[i].f[2] = si[i].f[2];
-        di[i].f[3] = si[i].f[3];
-        di[i].f[4] = si[i].f[4];
-        di[i].f[5] = si[i].f[5];
-        di[i].f[6] = si[i].f[6];
-        di[i].f[7] = si[i].f[7];
-        dt[i] = st[i];
+void hk_00adeb90(Atom& dst, const Atom& src) {
+    dst.m_info = src.m_info;
+    dst.m_count = src.m_count;
+    hkContactPoint* di = dst.points();
+    Props* dt = dst.props();
+    hkContactPoint* si = src.points();
+    Props* st = src.props();
+    for (int i = 0; i < src.m_count; i++) {
+        *di++ = *si++; *dt++ = *st++;
     }
 }

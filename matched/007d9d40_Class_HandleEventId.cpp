@@ -1,4 +1,5 @@
-// STATUS: 97.6% only the id copy load differs: ours mov eax,[id]; mov ebx,eax vs original mov ebx,[id]; mov eax,ebx
+// STATUS: MATCH
+// NOTE: the volatile read and KEEP_USE only steer the register choice, they emit no code
 struct VObj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
   virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
@@ -39,28 +40,34 @@ struct Outer {
   bool HandleEventId(int a, int id);
 };
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+#define K KEEP_USE(i)
+#define M KEEP_USE(&m_map)
 // FUNCTION: 007d9d40
 bool Outer::HandleEventId(int a, int id) {
   Lookup l = m_map.MakeLookup(id);
   if (l.m_it != l.m_end) {
-    int i = id;
-    switch (i) {
+    int i = *(volatile int*)&id;
+        switch (i) {
     case 10:
       Toggle(a, 0);
       break;
     case 11: {
-      m_flag = 0;
+      m_flag = 0; M
       id = 11;
       Lookup r = m_map.MakeRange(id);
-      if (r.m_it != r.m_end && !(m_time > 0.05)) {
+      if (r.m_it != r.m_end && !(m_time > 0.05f)) {
         CheckRange(11)->Set(0, 0);
         SetBit(11, 0);
       }
       break;
     }
     }
-    if (Target* t = m_target.Get()) t->Clear(i);
+    if (Target* t = m_target.Get()) {  t->Clear(i); }
     l.m_it->s.Get()->Notify();
+    M
     return Dispatch(a, i);
   }
   return false;

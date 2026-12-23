@@ -1,74 +1,46 @@
-// STATUS: 46.1%
-// FUNCTION: 0x009b8a70
+// STATUS: MATCH
 // COMPILER: 1310
-// FLAGS: /O2 /G6
-extern int g_pool_009b8a70;
-void* __cdecl AkAlloc_009b8a70(unsigned int size, int pool);
-void __cdecl AkFree_009b8a70(int pool, void* p);
-
-struct ObjB_009b8a70 {
-    void Fn_9bb600(void* p);
+// FLAGS: /O2 /Gy
+// FUNCTION: 009b8a70
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+extern long g_pool;
+void* AkMalloc(unsigned int size, long pool);
+int AkFree(long pool, void* p);
+struct Owner;
+struct KeyObj { void Attach(Owner* p); };
+struct Refs { virtual void Destroy(unsigned char flag); };
+struct Item {
+    int m_0;
+    Refs m_refs;
+    char pad8[0x30];
+    Item(Owner* parent, KeyObj* key, unsigned char flag);
+    Item(Owner* parent, unsigned char flag);
+    Item* Init(Owner* parent, KeyObj* key, unsigned char flag); Item* Init(Owner* parent, unsigned char flag);
 };
-struct Entry_009b8a70 {
-    void* key;
-    void* val;
+inline void* operator new(unsigned int, void* p) { return p; }
+struct Entry { KeyObj* key; Item* val; };
+struct List {
+    int pad; Entry* m_begin; Entry* m_end;
+    int Add(KeyObj* key, Item* val);
+     Entry* Find(KeyObj* key) { Entry* it = m_begin; for (; it != m_end; ++it) if (it->key == key) break; return it; }
+    Item** Exists(KeyObj* key) { Entry* it = Find(key); return (it != m_end) ? &it->val : 0; }
 };
-struct List_009b8a70 {
-    int pad;
-    Entry_009b8a70* begin;
-    Entry_009b8a70* end;
-    int Add(void* key, void* val);
+struct Mgr { void Attach(Owner* p); };
+extern Mgr* g_mgr;
+struct Owner {
+    char pad0[0x44]; Item* m_default; char pad1[0x28]; List m_list;
+    unsigned char GetFlag(KeyObj* key);
+    Item* GetOrCreate(KeyObj* obj);
 };
-struct Item_009b8a70 {
-    void* pad;
-    virtual ~Item_009b8a70();
-    void* Init(void* parent, void* key, int flag);
-    void* InitDefault(void* parent, int flag);
-};
-struct Mgr_009b8a70 {
-    void Fn_9a1e10(void* p);
-};
-extern Mgr_009b8a70* g_mgr_009b8a70;
-
-struct Owner_009b8a70 {
-    char pad0[0x44];
-    void* defaultItem;
-    char pad1[0x28];
-    List_009b8a70 list;
-    int GetFlag(void* key);
-    void* GetOrCreate(ObjB_009b8a70* obj);
-};
-
-void* Owner_009b8a70::GetOrCreate(ObjB_009b8a70* obj) {
-    if (obj) {
-        obj->Fn_9bb600(this);
-        Entry_009b8a70* it = list.begin;
-        for (; it != list.end; ++it) {
-            if (it->key == obj) break;
+Item* Owner::GetOrCreate(KeyObj* obj) {
+Item* ret; if (obj) {obj->Attach(this); Item** pp = m_list.Exists(obj);if (pp) ret = *pp; else {Item* mem = (Item*)AkMalloc(sizeof(Item), g_pool);
+if (!mem) ret = 0; else {Item* p = new (mem) Item(this, obj, GetFlag(obj));ret = p; if (p && !m_list.Add(obj, p)) {p->m_refs.Destroy(1); AkFree(g_pool, p); ret = 0; } } }} else {        g_mgr->Attach(this);
+        if (!m_default) {
+            Item* mem = (Item*)AkMalloc(sizeof(Item), g_pool);
+            m_default = mem ? new (mem) Item(this, GetFlag(0)) : 0;
         }
-        if (it != list.end) {
-            void** pp = &it->val;
-            if (pp) return *pp;
-        }
-        Item_009b8a70* mem = (Item_009b8a70*)AkAlloc_009b8a70(0x38, g_pool_009b8a70);
-        if (!mem) return 0;
-        Item_009b8a70* p = (Item_009b8a70*)mem->Init(this, obj, GetFlag(obj));
-        if (p && !list.Add(obj, p)) {
-            delete p;
-            AkFree_009b8a70(g_pool_009b8a70, p);
-            return 0;
-        }
-        return p;
-    } else {
-        g_mgr_009b8a70->Fn_9a1e10(this);
-        if (!defaultItem) {
-            Item_009b8a70* mem = (Item_009b8a70*)AkAlloc_009b8a70(0x38, g_pool_009b8a70);
-            if (mem) {
-                defaultItem = mem->InitDefault(this, GetFlag(0));
-            } else {
-                defaultItem = 0;
-            }
-        }
-        return defaultItem;
-    }
+        ret = m_default;
+} end: return ret;
 }

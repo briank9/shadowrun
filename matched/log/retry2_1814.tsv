@@ -1,0 +1,3 @@
+0085ec70	100.0	1100	9	default	improved from 86.5%: map pointer in a local first, extra no-code uses of the cached end node
+00a608a0	100.0	2400	17	/O2 /Gy /GS- /EHs-c-	improved from 44.8%: body and code buffer in one local struct (slot order = uses per byte), __restrict vector copy
+0068bba0	95.2	1800	14	default	improved from 14.3%: DyconetConnection::Create override with the Session classes of 00647e70; four early argument loads need volatile reads, their order still differs

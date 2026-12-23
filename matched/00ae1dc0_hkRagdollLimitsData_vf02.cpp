@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 00ae1dc0
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy
 // 00ae1dc0  hkRagdollLimitsData::vf02
@@ -36,8 +37,8 @@ hkBool hkRagdollLimitsData::vf02() const {
     r.m_bool = (r.m_bool != 0) && (m_sub1.isValid(&tmp, 0.001f)->m_bool != 0);
     r.m_bool = (r.m_bool != 0) && (m_sub2.isValid(&tmp, 0.001f)->m_bool != 0);
     r.m_bool = (r.m_bool != 0) && (m_9c == -100.0);
-    r.m_bool = (r.m_bool != 0) && (m_a0 > 0.0);
-    r.m_bool = (r.m_bool != 0) && (m_a0 < 3.1415927);
+    r.m_bool = (r.m_bool != 0) && (m_a0 >= 0.0);
+    r.m_bool = (r.m_bool != 0) && (m_a0 < 3.1415927410125732);
     r.m_bool = (r.m_bool != 0) && (m_b0 <= m_b4);
     r.m_bool = (r.m_bool != 0) && (m_88 <= m_8c);
     return r;

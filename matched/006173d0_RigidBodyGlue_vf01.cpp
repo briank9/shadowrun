@@ -1,47 +1,45 @@
-// STATUS: 56.8% (from twin 005b0d40)
-// gaia::Condition_IsWithin::vf01: serialization. Maps the type id through a binary table lookup, runs the base
-// Condition::vf01, then for old versions (hdr->version <= 0) reads flags/name and version-gated flags.
+// STATUS: MATCH
+// FUNCTION: 006173d0
+// Reads the rigid body glue from a stream: type name, base class, then version-gated fields and the rigid body itself.
 struct Stream {
-  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-  virtual void v4(); virtual void v5();
-  virtual void Read(void* dst, int n);
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual void Read(void* dst, int n);
 };
 struct Header { char pad_0[0xc]; int version; };
-struct Finder { int Table_FindIndexBinary(unsigned* key, void* table); };
-extern void* g_1279d5c;
-void __cdecl Stream_ReadWStringTemp(Stream* s, void* dst);
-
-namespace gaia {
-struct Condition {
-  void vf01(Stream* s, int id, Header* h);
-  char pad_0[0x34];
+struct Finder { int Table_FindIndexBinary(const unsigned* key, void* table); };
+extern void* g_01279f54;
+struct Entity;
+Entity* hk_00616ea0(int a, Stream* s, Header* h);
+struct PhysicsGlue {
+    void hk_00618a00(Stream* s, int id, Header* h);
+    char pad_0[0x18];
 };
-struct Condition_IsWithin : Condition {
-  char field_68;     // 0x68
-  char field_69;     // 0x69
-  char field_6a;     // 0x6a
-  char pad_6b;
-  char field_6c;     // 0x6c
-  char field_6d;     // 0x6d
-  char pad_6e[6];
-  char field_74[4];  // 0x74
-  void vf01(Stream* s, unsigned* id, Header* h);
+struct RigidBodyGlue : PhysicsGlue {
+    Entity* m_entity;   // 0x18
+    int m_1c;
+    char m_20;
+    char pad_21[0x13];
+    int m_34, m_38, m_3c, m_40;
+    bool m_44;
+    float m_48, m_4c;
+    void vf01(Stream* s, const unsigned* id, Header* h);
 };
-
-// FUNCTION: 006173d0
-void Condition_IsWithin::vf01(Stream* s, unsigned* id, Header* h) {
-  Finder f;
-  Condition::vf01(s, f.Table_FindIndexBinary(id, g_1279d5c), h);
-  if (h->version <= 0) {
-    s->Read(&field_69, 1);
-    s->Read(&field_68, 4);
-    Stream_ReadWStringTemp(s, field_74);
-    if ((*id & 0xfff00000) >= 0x200000)
-      s->Read(&field_6a, 4);
-    if ((*id & 0xfff00000) >= 0x300000)
-      s->Read(&field_6c, 4);
-    if ((*id & 0xfff00000) >= 0x400000)
-      s->Read(&field_6d, 4);
-  }
-}
+void RigidBodyGlue::vf01(Stream* s, const unsigned* id, Header* h) {
+    Finder f;
+    hk_00618a00(s, f.Table_FindIndexBinary(id, g_01279f54), h);
+    if (h->version <= 0) {
+        s->Read(&m_20, 1);
+        s->Read(&m_34, 4);
+        s->Read(&m_3c, 4);
+        if ((*id & 0xfff00000) >= 0x300000)
+            s->Read(&m_38, 4);
+        if ((*id & 0xfff00000) >= 0x400000) {
+            s->Read(&m_48, 4);
+            s->Read(&m_4c, 4);
+        }
+        if (m_48 != 1.0f || m_4c != 0.0f)
+            m_44 = true;
+        m_entity = hk_00616ea0(0, s, h);
+    }
 }

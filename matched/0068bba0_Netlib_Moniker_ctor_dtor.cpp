@@ -1,50 +1,30 @@
-// STATUS: 14.3% structure right (base call, member Reset, vector clear via _Copy_opt, tail from 0x...c3d matches with last/first locals); original loads a1-a4 before the 0x60-byte Moniker copy (ebp + 2 spills) and orders the vptr stores differently
-struct C10 { short s[5]; };
-struct C18 { short s[9]; };
-namespace Netlib {
-struct MonikerBase {
-  virtual void v0();
-  int data[16];
-};
-struct Moniker : MonikerBase {
-  C10 f44;
-  C18 f4e;
-  virtual void v0();
-};
-}
-struct P8 { int x; int y; P8(const P8& o) : x(o.x), y(o.y) {} };
-struct Elem { int a; int b; Elem& operator=(const Elem& o); };
-struct TagA { TagA() {} };
-struct TagB { TagB() {} };
-struct TagC {};
-Elem* _Copy_opt(Elem* first, Elem* last, Elem* dest, TagA, TagB, TagC);
-struct ElemVec {
-  int al;
-  Elem* first;
-  Elem* last;
-  Elem* end;
-  void clear() {
-    Elem* l = last; Elem* f = first;
-    if (f != l)
-      last = _Copy_opt(l, l, f, TagA(), TagB(), TagC());
-  }
-};
-struct MemberA { void Reset(); char pad[0x180]; };
-struct ConnBase {
-  void Start(int a1, int a2, P8 a3, int a5, Netlib::Moniker m);
-  virtual void f0();
-  char pad[0xf88 - 4];
-};
-struct GameConn : ConnBase {
-  ElemVec v0;
-  char pad2[0xfb8 - 0xf98];
-  MemberA a;
-  void Start(int a1, int a2, P8 a3, int a5, Netlib::Moniker m);
-};
-
+// STATUS: 95.2% the first four arguments are read early (volatile reads here); only the order of these loads differs
 // FUNCTION: 0068bba0
-void GameConn::Start(int a1, int a2, P8 a3, int a5, Netlib::Moniker m) {
-  ConnBase::Start(a1, a2, a3, a5, m);
-  a.Reset();
-  v0.clear();
+struct Endpoint { unsigned char data[10]; };
+struct Address { unsigned char data[18]; };
+struct Name { char data[64]; };
+struct Moniker { virtual void Format(); Name name; };
+struct Session : Moniker { virtual void Format(); Endpoint endpoint; Address address; };
+struct Elem { char d[0xa0]; };
+struct Flag { unsigned char b; };
+Elem* _Copy_opt(Elem* first, Elem* last, Elem* dest, Flag, Flag, Flag);
+struct ElemVec {
+    int al; Elem* first; Elem* last; Elem* end;
+    void clear() { Elem* l = last; Elem* f = first; if (f != l) { Flag f1, f2, f3; f1.b = 0; last = _Copy_opt(l, l, f, f1, f2, f3); } }
+};
+struct Stats { void Reset(); char pad[0x180]; };
+struct ConnBase { void Create(int a, int b, int c, int d, int trunk, Session s); virtual void f0(); char pad[0xf88 - 4]; };
+struct GameConn : ConnBase {
+    ElemVec v0; char pad2[0xfb8 - 0xf98]; Stats st;
+    void Create(int a1, int a2, int a3, int a4, int trunk, Session s);
+};
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define KEEP(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+#define V(a) (*(volatile int*)&a)
+void GameConn::Create(int a1, int a2, int a3, int a4, int trunk, Session s) {
+    int x1 = V(a1), x2 = V(a2), x3 = V(a3), x4 = V(a4);
+    ConnBase::Create(x1, x2, x3, x4, trunk, s);
+    st.Reset();
+    v0.clear();
 }
