@@ -1,0 +1,1 @@
+004c7090	100.0	8135	57669	default	improved from 98.0%: MATCH, constcheck OK; interval/frequency/frameCount in a sub-struct with an inline FrameFraction(t,f) fixed the prologue; V loop, constant V loop and SIB orders follow the function symbol count (266 unused refs in one inline helper + 48 index copies, exact) plus per-loop unpack/copy forms

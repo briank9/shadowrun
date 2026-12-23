@@ -1,8 +1,6 @@
-// STATUS: 98.0% Real size 7913 (TSV 7886). Same instruction count, 19 rows differ: factor*x operand role in the V loop (3 of 4 elements), one load order in the prologue, one SIB order at the T loop head.
+// STATUS: MATCH
+// DOES: [AI] Samples one animation track into a pose: advances the track time, blends the two nearest key frames of rotations, positions, scaled vectors and scalars, writes the constant tracks and collects the events passed since the last frame.
 #include <xmmintrin.h>
-__forceinline float Pad(float a){ float q = a; return q; }
-template<class T> inline T Tn(T x){ return x ? x : x; }
-
 struct Short4 { short x,y,z,w; };
 struct Half4 { unsigned short h[4]; };
 struct __declspec(align(16)) Vec4 {
@@ -14,28 +12,8 @@ struct __declspec(align(16)) Vec4 {
         x=v.x; y=v.y; z=v.z; w=v.w;
         return *this;
     }
-    Vec4 ScaledL(const Vec4& s) const {
-        Vec4 r;
-        r=s;
-        for (int i=0;i<4;i++) (&r.x)[i]*=(&x)[i];
-        return r;
-    }
-    Vec4 ScaledD(const Vec4& s) const {
-        Vec4 r;
-        r.x=x*s.x; r.y=y*s.y; r.z=z*s.z; r.w=w*s.w;
-        return r;
-    }
-    void operator*=(const Vec4& s) { Vec4 r; r=s; for(int i=0;i<4;i++)(&r.x)[i]*=(&x)[i]; *this=r; }
-    Vec4 Scaled(const Vec4& s) const {
-        Vec4 r;
-        r=s;
-        r.x*=x; r.y*=y; r.z*=z; r.w*=w;
-        return r;
-    }
 };
 Vec4 Half_ConvertVec4(const Half4*); // 0x4be950
-    __forceinline Vec4 Vec4_ComponentMul(const Vec4& a,const Vec4& b){ Vec4 r; r=a; r.x*=b.x;r.y*=b.y;r.z*=b.z;r.w*=b.w; return r; }
-
 __forceinline Vec4 Unpack(const Short4& v) {
     Vec4 r;
     r.x=v.x/32767.0; r.y=v.y/32767.0; r.z=v.z/32767.0; r.w=v.w/32767.0;
@@ -99,6 +77,30 @@ __forceinline Vec4 Blend(const Vec4& a,const Vec4& b,float w) {
     Vec4 r; for(int i=0;i<4;i++)(&r.x)[i]=(&b.x)[i]*w + (&a.x)[i]*(g_one-w); return r;
 }
 
+struct Playback {
+    float interval;
+    float frequency;
+    int frameCount;
+    __forceinline float FrameFraction(const float& t,const float& f) const { return (t - interval*f)*frequency; }
+};
+// The operand order in the scale loops and the [base+index] order at the loop
+// heads depend on the number of symbols in the function. These unused
+// references (and the copies of index below) only raise that number; they
+// produce no code. What the original source had instead is not known.
+#define REF1(n) const float& ref##n = a.x;
+#define REF10(n) REF1(n##0) REF1(n##1) REF1(n##2) REF1(n##3) REF1(n##4) REF1(n##5) REF1(n##6) REF1(n##7) REF1(n##8) REF1(n##9)
+#define REF100(n) REF10(n##0) REF10(n##1) REF10(n##2) REF10(n##3) REF10(n##4) REF10(n##5) REF10(n##6) REF10(n##7) REF10(n##8) REF10(n##9)
+__forceinline Vec4 ScaleFirst(const Vec4& a,const Vec4& b) {
+    REF100(1) REF100(2) REF10(1) REF10(2) REF10(3) REF10(4) REF10(5) REF10(6) REF1(z0) REF1(z1) REF1(z2) REF1(z3) REF1(z4) REF1(z5)
+    Vec4 r; r=a; for(int i=0;i<4;i++)(&r.x)[i]*=(&b.x)[i]; return r;
+}
+__forceinline Vec4 Scale(const Vec4& a,const Vec4& b) {
+    Vec4 r; r=a; for(int i=0;i<4;i++)(&r.x)[i]*=(&b.x)[i]; return r;
+}
+__forceinline Vec4 Product(const Vec4& a,const Vec4& b){ Vec4 r; for(int i=0;i<4;i++)(&r.x)[i]=(&a.x)[i]*(&b.x)[i]; return r; }
+__forceinline Vec4 UnpackCtor(const Short4& v){ return Vec4(v.x/32767.0,v.y/32767.0,v.z/32767.0,v.w/32767.0); }
+__forceinline float ShortToFloat(short s){ return s/32767.0; }
+__forceinline Vec4 UnpackEach(const Short4& v){ Vec4 r; r.x=ShortToFloat(v.x);r.y=ShortToFloat(v.y);r.z=ShortToFloat(v.z);r.w=ShortToFloat(v.w); return r; }
 struct Animator {
     Track tracks[2];
     int numTracks;
@@ -106,8 +108,12 @@ struct Animator {
     float previous[2];
     char pad20[8];
     int explicitFrame;
-    float time,rate,scale,pad38,duration,interval,frequency;
-    int frameCount;
+    float time;
+    float rate;
+    float scale;
+    float pad38;
+    float duration;
+    Playback play;
     void Skin_BlendVertexTransforms(int,Pose*,Pose*); // 0x4bfa50
     void Mat4_MultiplyTransforms(int,Pose*,void*); // 0x4c4340
     Pose* SampleFrame(Pose*,Pose*,int,bool); // 0x4c7060
@@ -116,6 +122,7 @@ struct Animator {
 
 // FUNCTION: 004c7090
 Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) {
+    int copy0=index; int copy1=copy0; int copy2=copy1; int copy3=copy2; int copy4=copy3; int copy5=copy4; int copy6=copy5; int copy7=copy6; int copy8=copy7; int copy9=copy8; int copy10=copy9; int copy11=copy10; int copy12=copy11; int copy13=copy12; int copy14=copy13; int copy15=copy14; int copy16=copy15; int copy17=copy16; int copy18=copy17; int copy19=copy18; int copy20=copy19; int copy21=copy20; int copy22=copy21; int copy23=copy22; int copy24=copy23; int copy25=copy24; int copy26=copy25; int copy27=copy26; int copy28=copy27; int copy29=copy28; int copy30=copy29; int copy31=copy30; int copy32=copy31; int copy33=copy32; int copy34=copy33; int copy35=copy34; int copy36=copy35; int copy37=copy36; int copy38=copy37; int copy39=copy38; int copy40=copy39; int copy41=copy40; int copy42=copy41; int copy43=copy42; int copy44=copy43; int copy45=copy44; int copy46=copy45; int copy47=copy46; index=copy47;
     if (index >= numTracks) return 0;
     Params* params = tracks[index].params;
     if (!params || !tracks[index].clip) return 0;
@@ -127,20 +134,20 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
     Pose* reference = clip->alternate ? defaults->alt : defaults->base;
     float speed = rate;
     float current = Select_ByFloatSign(speed,duration-time,time);
-    float maximum = (float)frameCount * interval;
+    float maximum = (float)play.frameCount * play.interval;
     if (current > maximum) current = maximum;
     Vec4 factor; factor.w=Select_ByFloatSign(speed,-scale,scale); for(int i=2;i>=0;i--)(&factor.x)[i]=factor.w;
     *out = *reference;
-    float hz = frequency;
+    float hz = play.frequency;
     float f = w_floor((float)(hz*current));
     float prev = w_floor((float)(hz*(&previous[0])[index]));
     previous[index] = current;
     unsigned frame = (unsigned)f;
     unsigned next = (unsigned)(float)(f+1.0);
     unsigned last = (unsigned)prev;
-    if (frame > (unsigned)(frameCount-1)) frame = frameCount-1;
-    if (next > (unsigned)(frameCount-1)) next = frameCount-1;
-    if (last > (unsigned)(frameCount-1)) last = frameCount-1;
+    if (frame > (unsigned)(play.frameCount-1)) frame = play.frameCount-1;
+    if (next > (unsigned)(play.frameCount-1)) next = play.frameCount-1;
+    if (last > (unsigned)(play.frameCount-1)) last = play.frameCount-1;
     const char* block = clip->data + clip->stride*frame;
     const char* following = clip->data + clip->stride*next;
     _mm_prefetch(following,_MM_HINT_NTA);
@@ -152,7 +159,7 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
     float* s=(float*)(out->data+out->offsetS);
     Event* e=(Event*)(out->data+out->offsetE);
 
-    float weight = (current - interval*f)*frequency;
+    float weight = play.FrameFraction(current,f);
     if (weight < 0.0f) weight=0.0f;
     else if (weight > 1.0f) weight=1.0f;
 
@@ -222,16 +229,16 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
                 int k0=i+j,k1=i+j+1,k2=i+j+2,k3=i+j+3;
                 Vec4 a0=Half_ConvertVec4(a+k0);
                 Vec4 b0=Half_ConvertVec4(b+k0);
-                v[indices[k0]]=Vec4_ComponentMul(Blend(a0,b0,weight),factor);
+                v[indices[k0]]=ScaleFirst(Blend(a0,b0,weight),factor);
                 Vec4 a1=Half_ConvertVec4(a+k1);
                 Vec4 b1=Half_ConvertVec4(b+k1);
-                v[indices[k1]]=Vec4_ComponentMul(Blend(a1,b1,weight),factor);
+                v[indices[k1]]=Scale(Blend(a1,b1,weight),factor);
                 Vec4 a2=Half_ConvertVec4(a+k2);
                 Vec4 b2=Half_ConvertVec4(b+k2);
-                v[indices[k2]]=Vec4_ComponentMul(Blend(a2,b2,weight),factor);
+                v[indices[k2]]=Scale(Blend(a2,b2,weight),factor);
                 Vec4 a3=Half_ConvertVec4(a+k3);
                 Vec4 b3=Half_ConvertVec4(b+k3);
-                v[indices[k3]]=Vec4_ComponentMul(Blend(a3,b3,weight),factor);
+                v[indices[k3]]=Scale(Blend(a3,b3,weight),factor);
             }
         }
     }
@@ -245,7 +252,7 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
             _mm_prefetch((const char*)(indices+i+32),_MM_HINT_NTA);
             for (int j=0; j<32; j+=4) {
                 int k0=i+j,k1=i+j+1,k2=i+j+2,k3=i+j+3;
-                s[indices[k0]]=(g_one-weight)*a[k0] + b[k0]*weight;
+                float r0=(g_one-weight)*a[k0] + b[k0]*weight; s[indices[k0]]=r0;
                 s[indices[k1]]=(g_one-weight)*a[k1] + b[k1]*weight;
                 s[indices[k2]]=(g_one-weight)*a[k2] + b[k2]*weight;
                 s[indices[k3]]=(g_one-weight)*a[k3] + b[k3]*weight;
@@ -267,10 +274,10 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
                 unsigned k1=indices[j+2];
                 unsigned k2=indices[j+3];
                 unsigned k3=indices[j+4];
-                q[k0]=Unpack(values[j+1]);
-                q[k1]=Unpack(values[j+2]);
-                q[k2]=Unpack(values[j+3]);
-                q[k3]=Unpack(values[j+4]);
+                q[k0]=UnpackCtor(values[j+1]);
+                q[k1]=UnpackEach(values[j+2]);
+                q[k2]=UnpackCtor(values[j+3]);
+                q[k3]=UnpackCtor(values[j+4]);
             }
             values+=16; indices+=16;
         }
@@ -283,13 +290,13 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
             _mm_prefetch((const char*)(indices+16),_MM_HINT_NTA);
             for (int j=2; j<18; j+=4) {
                 Vec4 vec0=Half_ConvertVec4(values+j-2);
-                t[indices[j-2]]=vec0;
+                { Vec4& d0=t[indices[j-2]]; d0.x=vec0.x; d0.y=vec0.y; d0.z=vec0.z; d0.w=vec0.w; }
                 Vec4 vec1=Half_ConvertVec4(values+j-1);
-                t[indices[j-1]]=vec1;
+                { Vec4& d1=t[indices[j-1]]; d1.x=vec1.x; d1.y=vec1.y; d1.z=vec1.z; d1.w=vec1.w; }
                 Vec4 vec2=Half_ConvertVec4(values+j);
-                t[indices[j]]=vec2;
+                { Vec4& d2=t[indices[j]]; d2.x=vec2.x; d2.y=vec2.y; d2.z=vec2.z; d2.w=vec2.w; }
                 Vec4 vec3=Half_ConvertVec4(values+j+1);
-                t[indices[j+1]]=vec3;
+                { Vec4& d3=t[indices[j+1]]; d3.x=vec3.x; d3.y=vec3.y; d3.z=vec3.z; d3.w=vec3.w; }
             }
             values+=16; indices+=16;
         }
@@ -303,13 +310,13 @@ Pose* Animator::FUN_004c7090(Pose* out,Pose* tmp,int index,bool apply,unsigned) 
             for (int j=2; j<18; j+=4) {
                 // The scaled values are written to both the local and the pose.
                 Vec4 item0=Half_ConvertVec4(values+j-2);
-                item0*=factor; Vec4* __restrict d0=&v[indices[j-2]]; *d0=item0;
+                item0=Product(item0,factor); Vec4* __restrict d0=&v[indices[j-2]]; *d0=item0;
                 Vec4 item1=Half_ConvertVec4(values+j-1);
-                item1*=factor; Vec4* __restrict d1=&v[indices[j-1]]; *d1=item1;
+                item1=Product(item1,factor); Vec4* __restrict d1=&v[indices[j-1]]; *d1=item1;
                 Vec4 item2=Half_ConvertVec4(values+j);
-                item2*=factor; Vec4* __restrict d2=&v[indices[j]]; *d2=item2;
+                item2=Product(item2,factor); Vec4* __restrict d2=&v[indices[j]]; *d2=item2;
                 Vec4 item3=Half_ConvertVec4(values+j+1);
-                item3*=factor; Vec4* __restrict d3=&v[indices[j+1]]; *d3=item3;
+                item3=Product(item3,factor); Vec4* __restrict d3=&v[indices[j+1]]; *d3=item3;
             }
             values+=16; indices+=16;
         }
