@@ -1,4 +1,4 @@
-// STATUS: 99.2%
+// STATUS: MATCH
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };
@@ -73,7 +73,7 @@ void Sort_IndexArrayScratch(Pair p, hkpRigidBody* first, float f);
 
 inline float Clamp(float x, float lo, float hi) { return x < lo ? lo : (x > hi ? hi : x); }
 
-inline float Min(float a, float b) { return a > b ? b : a; }
+inline float Min(float a, float b) { return a < b ? a : b; }
 
 struct Scene {
     char pad_0[0x1c];

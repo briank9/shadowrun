@@ -1,0 +1,3 @@
+008d0e70	96.7	900	9	default	improved from 95.6%: 2nd type test = inlined SetIf(m->value3e8) with sister 008cf5c0 State/IsState/Top helpers (g_game now in ecx), GetId bool param as int + ternary arg fixes all later vcall regs; left: movzx of the bool arg and this/ev vptr load order
+00a48c60	100.0	5	1	/O2 /Gy	unchanged: already MATCH on main
+00a65660	100.0	281	3	/O2 /Gy RTM	improved from 58.4%: rewritten from sister 00abaf40 (Havok 5.1 calculatePerpendicularVector, x,y,z,w fields) + 00b59380 lengthInverse3 ternary normalize3 + mul4 local copy (98.5%), knobs J_(hkReal(rs)) in mul4 -> MATCH

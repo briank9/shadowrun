@@ -1,0 +1,1 @@
+0080f130	99.9	300	6	default	unchanged: 3rd distance rounding temp stays at [esp+18h] (orig 24h = Team slot); RTM identical; named double/float distance locals, Team in own block, Team(unsigned) ctor as named/temporary, union{Team;float}, reinterpret -> identical or worse (40 variants)

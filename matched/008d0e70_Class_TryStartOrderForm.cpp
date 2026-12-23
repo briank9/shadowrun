@@ -1,4 +1,4 @@
-// STATUS: 95.6% virtual call register order and second game flag load differ.
+// STATUS: 96.7% 2nd type test = inlined SetIf (sister 008cf5c0 IsState shape); only the GetId bool arg (int param gives movzx, bool param rotates vcall regs) and this/ev vptr load order differ
 struct Pair {
     int a, b;
     bool operator==(const Pair& o) const { return a == o.a && b == o.b; }
@@ -53,7 +53,7 @@ struct Obj {
     virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25();
-    virtual int GetId(Obj* a, Obj* b, int c, int d, int e, int f, bool g, int h);
+    virtual int GetId(Obj* a, Obj* b, int c, int d, int e, int f, int g, int h);
     unsigned short flags;
     char pad6[0x1c - 6];
     ModelRef model;
@@ -84,6 +84,15 @@ struct Obj {
         }
         return 0;
     }
+    int State() const { return (flags >> 13) & 3; }
+    bool IsState(int x) const { int s = State(); return s == x && s != 0; }
+    int Top() const { return flags & 0x8000; }
+    void SetIf(float v) {
+        if (g_game->flag != 0 || Top() || !IsState(1)) {
+            flag3eb = true;
+            value3f0 = v;
+        }
+    }
     void SetValue(float v);
     void UpdateStatus();
     bool Class_TryStartOrderForm(bool force);
@@ -105,15 +114,10 @@ bool Obj::Class_TryStartOrderForm(bool force)
         const Mat34& transform = ref.Get()->Transform();
         OrderFormsrEvent* ev = new OrderFormsrEvent(
             m->event, 0x3b, 3, 0, transform, data, 0, Order_Callback);
-        ev->SetId(GetId(this, this, 0, 0, 0, 0, !(m->flag402 && m->flag400), 0));
+        ev->SetId(GetId(this, this, 0, 0, 0, 0, (m->flag402 && m->flag400) ? false : true, 0));
         ev->Post();
     }
-    float value = m->value3e8;
-    const volatile Game& game = *g_game;
-    if (game.flag || !GetTypeCode()) {
-        flag3eb = true;
-        value3f0 = value;
-    }
+    SetIf(m->value3e8);
     active = true;
     timer = 0.0f;
     if (m->flag401) {

@@ -1,0 +1,3 @@
+00a48a00	100.0	10	1	/O2 /Gy	unchanged: already MATCH on main (verbatim Havok setRotatedDir + hkQsTransform::setMul)
+00be3700	100.0	5	1	/O2 /Gy	unchanged: already MATCH on main
+0066c030	99.7	400	8	default	unchanged: ~400 sink variants (dead const-ref temps at every statement, named Max temps, bits used directly, volatile on requested, forceinline Backoff wrappers, State copy ctor/throw dtor, RTM) - (3,4) esp-save $T still takes the dead bits arg slot

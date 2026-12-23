@@ -1,0 +1,1 @@
+006ac4f0	99.7	236	9	default	unchanged: dist spill slot (a vs b dead arg slot) inert to 37 dead const-ref/int temps at 9 positions, 220 knobs (join/pad/pin/vol + pairs), forceinline whole-body helper with ref/ptr params in both orders (89-90%), 19 J_(&a)/J_(&b) placements, noalias sweep
