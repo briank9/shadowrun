@@ -3531,3 +3531,13 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `mov [slot],eax` once after a `new X` / `xor eax,eax` join -> copy the pointer into a second local and pass that by const reference.
 - `lea eax,[p+10]; test eax,eax; je; add eax,48` -> two upcasts, each through its own named pointer. List insert with the last stores out of order -> `Prev(p) = n; Next(Prev(n)) = n;` with helpers returning references.
 - LEADS: 00900070 and 008feca0 can take the types of 008fe360, 008befb0 those of 008be6e0.
+
+## LESSONS: BONE TARGET, MATERIAL NAMES AND TEAM BALANCE (Dec 23; 0096d3a0 24.6, 00719110 19.1, 00687e20 32.8 -> all 100%)
+- 0096d3a0 was marked `// COMPILER: RTM` because that scored 1.6 points more; it is SP1. A better score at 20-30% proves nothing about the compiler.
+- Locals that stay in registers across calls -> visible `inline` bodies of those callees (00468cc0, 004ceb80). A callee inlined in one arm and called in the other -> one plain `inline` function, not `__forceinline` (004e5a50).
+- A shared tail merged across two arms -> write it in both arms; cl merges only if eax/ecx/edx rotate the same way in both.
+- Base pointer load folded into `add eax,[ecx+N]`, with `lea eax,[eax+2*eax]` between float copies -> index through a `__restrict` copy of the object pointer.
+- Matrix product with another term order per column, or rows 0 and 3 swapped -> vary the accessor AND the way the result is written per column; one uniform accessor pair never worked. Search the product again after every late fix. (These forms are fitted, no evidence of the original header.)
+- Registers kept across one call -> `__declspec(noalias)` on it: 00684770 took 00687e20 from 21 to 98.4%. Log temporaries -> volatile static log pointers.
+- Early vptr store with dead stores kept -> name and value in a base class, assigned through the base `operator=`.
+- Long chain of name compares -> `else if` into a local, `out = type` once at the end; names with the same id joined by `||` (00719110).
