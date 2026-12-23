@@ -1,6 +1,8 @@
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // STATUS: 94.8% stock hkIterativeLinearCastAgent::staticLinearCast; left: load/store order of m_parent and m_shapeKey in the hkCdBody constructor and x87 operand order of three dot3 products
 // FLAGS: /O2 /Gy /GS-
 // NAME: hkIterativeLinearCastAgent::staticLinearCast
+// NOTE: the unused references zu0 to zu1 emit no code; their number sets the x87 load order
 // DOES: [Physics] Moves one body along a straight path step by step and reports the first point where it would touch the other body.
 typedef float hkReal;
 #define HK_REAL_MAX 3.40282e+38f
@@ -11,7 +13,8 @@ struct __declspec(align(16)) hkVector4 {
   const hkReal& operator()(int i) const { return (&x)[i]; }
   __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
   __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
-  __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+  __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + (y * a.y) + z * a.z; }
+  __forceinline hkReal dot3Q(const hkVector4& a) const { return (x * a.x) + y * a.y + z * a.z; }
 };
 struct hkBool { char m_bool; hkBool() {} hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } __forceinline hkBool& operator=(bool b) { m_bool = b; return *this; } };
 struct hkContactPoint {
@@ -41,7 +44,7 @@ struct hkMotionState {
 struct hkShape { int pad[3]; int m_type; int getType() const { return m_type; } };
 struct hkCdBody {
   const hkShape* m_shape; int m_shapeKey; const void* m_motion; const hkCdBody* m_parent;
-  __forceinline hkCdBody(const hkCdBody* parent, const hkMotionState* ms) { const int k = parent->m_shapeKey; const hkShape* s = parent->m_shape; m_motion = ms; m_shapeKey = k; m_parent = parent; m_shape = s; }
+  __forceinline hkCdBody(const hkCdBody* parent, const hkMotionState* ms) { m_motion = ms; m_parent = parent; m_shapeKey = m_parent->m_shapeKey; m_shape = parent->m_shape; }
   const hkShape* getShape() const { return m_shape; }
   const hkTransform& getTransform() const { return *(const hkTransform*)m_motion; }
   const hkMotionState& getMotionState() const { return *(const hkMotionState*)m_motion; }
@@ -92,8 +95,9 @@ struct hkLinearCastCollisionInput : hkCollisionInput {
 };
 
 // FUNCTION: 00a94830
+extern float g_unusedReal;
 void __cdecl hkIterativeLinearCastAgent_staticLinearCast(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkLinearCastCollisionInput& input, hkCdPointCollector& collector, hkCdPointCollector* startCollector)
-{
+{ const float& zu0 = g_unusedReal; const float& zu1 = g_unusedReal;
   hkSimpleClosestContactCollector startCollector_;
   hkCollisionInput tmpInput = input;
   tmpInput.setTolerance(tmpInput.getTolerance() + input.m_cachedPathLength);
@@ -141,7 +145,7 @@ void __cdecl hkIterativeLinearCastAgent_staticLinearCast(const hkCdBody& bodyA, 
       if (!checkPointCollector.hasHit())
         return;
       {
-        hkReal proj = checkPointCollector.getHitContact().getNormal().dot3(input.m_path);
+        hkReal proj = checkPointCollector.getHitContact().getNormal().dot3Q(input.m_path);
         if (proj >= 0.0f)
           return;
         proj = -proj;

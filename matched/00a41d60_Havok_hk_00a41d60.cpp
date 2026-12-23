@@ -1,6 +1,7 @@
-// STATUS: 67.8% structure and length exact (10 masked differences); left: stack order of the three axis vectors and three x87 operand orders
+// STATUS: 93.0% structure and length exact (6 masked differences); left: stack order of the three axis vectors and four x87 operand orders
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NOTE: J_() self-joins emit no code
+// NOTE: padU() only declares an unused reference and emits no code; number and place of the calls set the x87 load order
 // DOES: [Physics] Extracts the root motion of an animation step: keeps the allowed up, forward and right parts of the movement and the turn around the up axis.
 // FUNCTION: 00a41d60
 #include <math.h>
@@ -21,6 +22,8 @@ struct hkVector4Comparison {
 };
 struct hkMatrix3;
 struct hkTransform;
+extern float g_unusedReal;
+__forceinline void padU() { const float& u = g_unusedReal; }
 __declspec(align(16)) struct hkVector4 {
   hkReal x, y, z, w;
   __forceinline hkVector4() {}
@@ -130,11 +133,11 @@ struct hkMotionExtractionOptions {
 
 void extractMotion(const hkMotionExtractionOptions& options, const hkQsTransform& motion, const hkVector4& previous, hkVector4& out)
 {
-  const hkVector4& up = options.m_up;
-  hkVector4 upMotion; upMotion.setMul4U(up.dot3(motion.m_translation), up);
-  hkVector4 right; right.setCrossR(up, options.m_forward);
+  hkVector4 upMotion; hkVector4 right; hkVector4 forwardMotion; const hkVector4& up = options.m_up;
+   upMotion.setMul4U(up.dot3(motion.m_translation), up);
+   right.setCrossR(up, options.m_forward);
   right.setMul4R(motion.m_translation.dot3R(right), right);
-  hkVector4 forwardMotion; forwardMotion.setMul4(options.m_forward.dot3(motion.m_translation), options.m_forward);
+   padU(); padU(); forwardMotion.setMul4(options.m_forward.dot3(motion.m_translation), options.m_forward);
   out.setZero4();
   if (options.m_allowFrontDir) { out.add4(forwardMotion); }
   if (options.m_allowUpDown) { out.add4U(upMotion); }

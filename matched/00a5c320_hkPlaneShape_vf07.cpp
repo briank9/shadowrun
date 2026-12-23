@@ -1,8 +1,11 @@
-// STATUS: 99.4% stock castRay; only m_plane.x * from.x in the first plane distance loads its factors in swapped order (2 instructions)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NOTE: J_() self-joins emit no code; the union of f and the timer stamp only shares a stack slot
+// NOTE: padU() only declares an unused reference and emits no code; number and place of the calls set the x87 load order
 // DOES: [Physics] Casts a ray against a bounded plane shape and reports the hit fraction and the plane normal when the hit lies inside the plane's box.
 // FUNCTION: 00a5c320
+extern float g_unusedReal;
+__forceinline void padU() { const float& u = g_unusedReal; }
 #include <math.h>
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
@@ -151,9 +154,9 @@ hkBool hkPlaneShape::castRay(const hkShapeRayCastInput& input, hkShapeRayCastOut
 {
   union { unsigned lo; hkReal f; } u;
   hkTimerBegin("TtrcPlane", u.lo);
-  hkBool hit;
+  padU(); padU(); hkBool hit;
   hkReal& f = u.f; f = m_plane.dot4xyz1D(input.m_from);
-  hkReal t = m_plane.dot4xyz1B(input.m_to);
+  padU(); padU(); padU(); padU(); hkReal t = m_plane.dot4xyz1B(input.m_to);
   if (f >= 0.0f && t < 0.0f)
   {
     const hkReal hitFraction = f / (f - t);
