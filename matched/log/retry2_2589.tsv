@@ -1,0 +1,1 @@
+00b20170	99.3	1041	about 2000 (grids)	/O2 /Gy /GS- /EHs-c-	improved from 8.7%: hkp3AxisSweep::removeObject, length exact, 3 lines open (order of two stack loads, one zero extension); barrier pair in indexOf as in 00b26730

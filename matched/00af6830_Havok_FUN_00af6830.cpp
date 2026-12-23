@@ -1,57 +1,44 @@
-// FUNCTION: 00af6830
+// STATUS: PARTIAL (85.3%)
 // FLAGS: /O2 /Gy
-// COMPILER: RTM
-
-struct Entry00af6830 {
-    unsigned char type;
-    unsigned char pad1[2];
-    unsigned char stride;
-    unsigned int unk4;
-    unsigned int key;
-    unsigned int unkC;
+// DOES: [Physics] Searches a collision entry stream for the entry with a given key and returns the data stored behind it.
+// NOTE: open: the block pointer is in eax (original ecx) and the block size in ecx (original esi); all other code is equal.
+// NOTE: the _ReadWriteBarrier pair emits no code; it counts as one more use of cur (edx/esi swap without it).
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags; };
+struct Entry { unsigned char m_type; unsigned char m_pad1[2]; unsigned char m_stride; unsigned int m_4; void* m_key; unsigned int m_c; };
+struct Block {
+    int m_size; unsigned int m_pad[3];
+    __forceinline Entry* begin() { return (Entry*)(this + 1); }
+    __forceinline Entry* end() { return (Entry*)((char*)(this + 1) + m_size); }
 };
-
-struct Block00af6830 {
-    unsigned int dataSize;
-    unsigned int pad[3];
-};
-
-struct Stream00af6830 {
-    Block00af6830** blocks;
-};
-
-extern "C" Entry00af6830* __cdecl Havok_FUN_00af6830(Stream00af6830* stream, unsigned int key, void** outPayload) {
-    Block00af6830** curBlock = stream->blocks;
-    for (;;) {
-        Block00af6830* block = *curBlock++;
-        char* p = (char*)block + 0x10;
-        char* end = p + block->dataSize;
-        while (p < end) {
-            Entry00af6830* e = (Entry00af6830*)p;
+struct EntryStream { hkArray<Block*> m_blocks; };
+static __forceinline Entry* next(Entry* e) { return (Entry*)((char*)e + e->m_stride); }
+// FUNCTION: 00af6830
+extern "C" Entry* __cdecl Havok_FUN_00af6830(EntryStream& s, void* key, void*& payloadOut)
+{
+    Block** cur = s.m_blocks.m_data;
+    Block* b = *cur;
+    for (;;)
+    {
+        cur++;
+        Entry* end = b->end();
+        Entry* e = b->begin();
+        if ((int)cur > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+        do {
             void* payload;
-            switch (e->type) {
-            case 0:
-                goto next;
-            case 1:
-                return 0;
-            case 2:
-            case 3:
-            case 6:
-                payload = p + 0x10;
-                break;
-            case 4:
-            case 5:
-                payload = p + 0x20;
-                break;
-            default:
-                continue;
+            switch (e->m_type) {
+            case 0: goto next;
+            case 1: return 0;                       // end of the stream
+            case 2: case 3: case 6: payload = e + 1; break;
+            case 4: case 5: payload = e + 2; break;
+            default: goto cond;
             }
-            if (e->key == key) {
-                *outPayload = payload;
-                return e;
-            }
+            if (e->m_key == key) { payloadOut = payload; return e; }
         next:
-            p += e->stride;
-        }
+            e = next(e);
+        cond:;
+        } while (e < end);
+        b = *cur;
     }
 }
