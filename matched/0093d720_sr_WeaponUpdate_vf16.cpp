@@ -1,6 +1,8 @@
-// STATUS: 90.2% logic/branches/frame size match; ebx/ebp swap (this vs key.lo), hi spill slot below the Range local (orig above it), loop entry loads begin via eax
+// STATUS: MATCH - the owner key is copied into a full 0x50 byte identifier local (char buffer, hence the cookie)
+// NOTE: Tn(r.begin) (x ? x : x) is a no-code knob.
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct Id { unsigned lo; unsigned hi; };
-struct P48 { int pad[0x12]; };
+struct P48 { char pad[0x48]; };
 struct IdHolder : P48, Id {};
 struct Ent {
   unsigned mask;
@@ -13,7 +15,7 @@ struct Ent {
 };
 inline Id* AsId(IdHolder* h) { return h; }
 struct Owner { char pad_0[0x48]; IdHolder h; };
-struct Range { int a; Ent** begin; Ent** end; char store[0x4c]; };
+struct Range { int a; Ent** begin; Ent** end; };
 struct Fields { Range Get(); };
 struct Event { double time; char pad_8[0x48]; int slot; char pad_54[0x20]; Owner* owner; };
 struct Timing { unsigned max0; int base0; unsigned max1; int base1; };
@@ -30,23 +32,25 @@ struct WeaponUpdate {
   bool Has(Event* e);
 };
 
+struct Key : P48, Id {
+  Key(const Id& o) : Id(o) {}
+  bool Is(const Id& o) const { return lo == o.lo && hi == o.hi; }
+};
 __forceinline bool WeaponUpdate::Has(Event* e) {
-  volatile bool found = false;
-  IdHolder* hh = &e->owner->h;
-  Id* id = hh;
-  unsigned lo = id->lo;
-  unsigned hi = id->hi;
+  bool found = false;
+  IdHolder* hh = &e->owner->h; Id* id = hh;
+  Key my(*id);
+
   Range r = fields.Get();
-  Ent** p = r.begin;
-  if (p != r.end) do {
+
+  for (Ent** p = Tn(r.begin); p != r.end; ) {
     Ent* o = *p;
     ++p;
     if (!o->ready) o->ResetRunState();
     if ((o->mask & (1 << e->slot)) && o->count > 0) {
-      Id* oid = AsId(&o->h);
-      if (lo == oid->lo && hi == oid->hi) return true;
+      if (my.Is(*AsId(&o->h))) { found = true; break; }
     }
-  } while (p != r.end);
+  } 
   return found;
 }
 

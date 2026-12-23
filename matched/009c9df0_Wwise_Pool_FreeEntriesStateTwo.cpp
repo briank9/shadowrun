@@ -1,4 +1,4 @@
-// STATUS: 44.4%
+// STATUS: MATCH - RemoveItem is a separate inline function of the list
 // FUNCTION: 0x009c9df0
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -106,21 +106,16 @@ struct GlobalList {
         return it;
     }
 
-    IteratorEx Erase(IteratorEx& in_rIter) {
+     void RemoveItem(GlobalNode* pItem, GlobalNode* pPrev) {
+        if (pItem == m_pFirst) m_pFirst = pItem->pNext; else pPrev->pNext = pItem->pNext;
+        if (pItem == m_pLast) m_pLast = pPrev;
+        pItem->pNext = m_pFree; m_pFree = pItem; --m_uNumItems;
+    }
+     IteratorEx Erase(IteratorEx& in_rIter) {
         IteratorEx ret;
         ret.pItem = in_rIter.pItem->pNext;
         ret.pPrev = in_rIter.pPrev;
-        if (in_rIter.pItem == m_pFirst) {
-            m_pFirst = in_rIter.pItem->pNext;
-        } else {
-            in_rIter.pPrev->pNext = in_rIter.pItem->pNext;
-        }
-        if (in_rIter.pItem == m_pLast) {
-            m_pLast = in_rIter.pPrev;
-        }
-        in_rIter.pItem->pNext = m_pFree;
-        m_pFree = in_rIter.pItem;
-        --m_uNumItems;
+        RemoveItem(in_rIter.pItem, in_rIter.pPrev);
         return ret;
     }
 };

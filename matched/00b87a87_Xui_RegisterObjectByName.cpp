@@ -1,5 +1,8 @@
-// STATUS: 85.3% register coloring: ours p=edi, name/old=esi, cs=ebx; original p=esi, cs=edi, name/old=ebx (using the addressed copy in the tail gives right regs but memory reloads)
+// STATUS: 87.9% p=esi is right now; name/old and cs still swapped (ours edi/ebx, original ebx/edi)
+// NOTE: the _ReadWriteBarrier pair before AddRef is a no-code knob (register weight of p).
 // FLAGS: /O1 /Oy- /Gy
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 
@@ -23,7 +26,7 @@ extern ObjMap* g_xuiRegMap;
 // FUNCTION: 00b87a87
 long __stdcall Xui_RegisterObjectByName(IXuiObj* obj, IXuiObj** pOld)
 {
-    IXuiObj* p = obj;
+    IXuiObj* const p = obj;
     if (!p)
         return 0x80070057;
     if (!p->IsValid())
@@ -34,7 +37,7 @@ long __stdcall Xui_RegisterObjectByName(IXuiObj* obj, IXuiObj** pOld)
     long hr = p->Init(0);
     if (hr < 0)
         return hr;
-    EnterCriticalSection(g_xuiRegCS);
+    char* cs = g_xuiRegCS; EnterCriticalSection(cs);
     IXuiObj* f = g_xuiRegMap->Find(name);
     IXuiObj* old = f;
     if (f && !g_xuiRegMap->Remove(f->GetName())) {
@@ -49,6 +52,7 @@ long __stdcall Xui_RegisterObjectByName(IXuiObj* obj, IXuiObj** pOld)
         LeaveCriticalSection(g_xuiRegCS);
         return hr;
     }
+    if ((int)p > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
     p->AddRef();
     LeaveCriticalSection(g_xuiRegCS);
     if (pOld)

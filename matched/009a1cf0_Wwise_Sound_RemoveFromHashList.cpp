@@ -1,95 +1,45 @@
-// STATUS: 20.1% (cl 13.10 /O2 /Gy; hash bucket iterator + inline Vec12 erase)
-// TARGET: 0x009a1cf0
-// FUNCTION: 0x009a1cf0
+// STATUS: MATCH
+// NAME: Wwise::Sound_RemoveFromHashList
+// NOTE: the Tn (x ? x : x) in Begin and the _ReadWriteBarrier in Remove are no-code knobs.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-// NAME: Wwise::Sound_RemoveFromHashList
-
-struct VecEntry {
-    int key;
-    int a;
-    int b;
-};
-
-struct Vec12 {
-    int pad00;
-    VecEntry* first;    // 0x04
-    VecEntry* last;     // 0x08
-
-    void EraseByValue(int key); // 0x9a1bb0
-
-    inline void EraseInline(int key) {
-        VecEntry* it = first;
-        VecEntry* end = last;
-        while (it != end && it->key != key) {
-            it++;
-        }
-        if (it != end) {
-            VecEntry* back = end - 1;
-            if (it < back) {
-                for (VecEntry* p = it; p < back; p++) {
-                    *p = *(p + 1);
-                }
-            }
-            last--;
-        }
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
+struct Elem12 { int key; int b; int c; };
+struct ElemArray {
+    int pad_0;
+    Elem12* m_pItems;
+    Elem12* m_pEnd;
+    struct Iterator { Elem12* pItem; };
+    void EraseByValue(int key);           // 0x9a1bb0
+    __forceinline void Remove(int key) {
+        Elem12* p = m_pItems; Elem12* e = m_pEnd;
+        if (p != e) { do { if (p->key == key) break; ++p; } while (p != e); _ReadWriteBarrier(); if (p != e) { Elem12* last = e - 1; while (p < last) { *p = *(p + 1); ++p; } --m_pEnd; } }
     }
 };
-
-struct HashObj {
-    unsigned char pad00[0x80];
-    Vec12 vec; // 0x80
-};
-
-struct HashNode {
-    HashNode* next; // 0x00
-    int pad04;      // 0x04
-    HashObj* obj;   // 0x08
-};
-
-struct HashList {
-    HashNode* buckets[0x1f];
-
-    struct Iterator {
-        HashList* list;
-        unsigned int idx;
-        HashNode* node;
-
-        Iterator& operator++() {
-            node = node->next;
-            while (!node && ++idx < 0x1f) {
-                node = list->buckets[idx];
-            }
-            return *this;
-        }
-    };
-
-    Iterator Begin() {
-        Iterator it;
-        it.list = this;
-        it.idx = 0;
-        it.node = buckets[0];
-        while (!it.node && ++it.idx < 0x1f) {
-            it.node = buckets[it.idx];
-        }
-        return it;
+struct Sound { char pad[0x80]; ElemArray m_arr; };
+struct HashNode { HashNode* pNextItem; unsigned key; Sound* pSound; };
+struct Iterator {
+    HashNode** pTable; unsigned uiTable; HashNode* pItem;
+    __forceinline Iterator& operator++() {
+        pItem = pItem->pNextItem;
+        while (!pItem && ++uiTable < 31) pItem = pTable[uiTable];
+        return *this;
     }
+    HashNode* operator*() const { return pItem; }
+    bool operator!=(const Iterator o) const { return pItem != o.pItem; }
 };
 
-struct HashOwner {
-    unsigned char pad00[0x28];
-    HashList list; // 0x28
-
-    int RemoveFromHashList(int key, HashObj* target);
+struct HashTable {
+    int m_poolId;
+    HashNode* m_table[31];
+    __forceinline Iterator Begin() { Iterator it; it.pTable = m_table; it.pItem = Tn(it.pTable)[0]; it.uiTable = 0; while (!it.pItem && ++it.uiTable < 31) it.pItem = m_table[it.uiTable]; _ReadWriteBarrier(); return it; }
+    __forceinline Iterator End() { Iterator it; it.pItem = 0; return it; }
 };
-
-int HashOwner::RemoveFromHashList(int key, HashObj* target) {
-    if (target) {
-        target->vec.EraseByValue(key);
-        return 1;
-    }
-    for (HashList::Iterator it = list.Begin(); it.node != 0; ++it) {
-        it.node->obj->vec.EraseInline(key);
-    }
-    return 1;
+struct SoundMgr { char pad[0x24]; HashTable m_hash; int RemoveFromHashList(int key, Sound* target); };
+// FUNCTION: 009a1cf0
+int SoundMgr::RemoveFromHashList(int key, Sound* target)
+{
+    if (target) { target->m_arr.EraseByValue(key); } else { for (Iterator it = m_hash.Begin(); it != m_hash.End(); ++it) it.pItem->pSound->m_arr.Remove(key); } return 1;
 }

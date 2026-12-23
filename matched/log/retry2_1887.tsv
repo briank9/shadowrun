@@ -1,0 +1,2 @@
+009d56d0	100.0	134	3	1310 /O2 /Gy	improved from 9.1%: MATCH. format byte read as a bitfield through a header accessor, loop end by a conditional with the != 1 arm first; constcheck and refcheck OK
+009db3e0	100.0	134	3	1310 /O2 /Gy	improved from 23.5%: MATCH. 64-bit adds through a reference helper, one shared SetState call with the state in a local; constcheck and refcheck OK

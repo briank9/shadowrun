@@ -1,66 +1,43 @@
-// STATUS: 20.0% (cl 14.00 /O2 /Oi /Gy /arch:SSE2; AkAudioBuffer silence fill)
-// TARGET: 0x00a10de0
-// FUNCTION: 0x00a10de0
-// COMPILER: 1400
-// FLAGS: /O2 /Oi /Gy /arch:SSE2
+// STATUS: MATCH
 // NAME: Wwise::Buffer_ZeroFillRange
-
+// DOES: [Audio] Silence source: fills the buffer with zeros until the requested duration has been written.
+// COMPILER: 1310
+// FLAGS: /O2 /Gy /arch:SSE
 #include <string.h>
 
-struct AkAudioBuf {
-    float** channels;           // 0x00
-    unsigned int maxFrames;     // 0x04
-    unsigned int validFrames;   // 0x08
+#define FMIN 0.001f
+struct AkAudioBuffer { float** m_ppData; unsigned long uMaxFrames; unsigned long uValidFrames; };
+struct SilenceParams {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void Lock();                 // +0x14
+    virtual void Unlock();               // +0x18
+    int pad[6];
+    float fDuration;                     // +0x1c
+    __forceinline float GetDuration() { Lock(); float f = fDuration; Unlock(); return f; }
 };
-
-struct IParamHost {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void Update();      // 0x14
-    virtual void Update2();     // 0x18
-    float duration;             // 0x1c
+static inline void Fill(AkAudioBuffer* b, unsigned long n) { memset(b->m_ppData[0], 0, n); }
+static inline void Done(AkAudioBuffer* b, unsigned long n) { b->uValidFrames = n / 4; }
+struct SilenceSource {
+    int pad_0;
+    unsigned long m_uSampleRate;         // +0x04
+    unsigned long m_uBytesWritten;       // +0x08
+    float m_fRandom;                     // +0x0c
+    short m_sNumLoops;                   // +0x10
+    int m_pad14;
+    SilenceParams* m_pParams;            // +0x18
+    __forceinline unsigned long TotalBytes() { float d = m_pParams->GetDuration() + m_fRandom; if (d < FMIN) d = FMIN; return (unsigned long)(m_uSampleRate * d) * m_sNumLoops * 4; }
+    int Execute(AkAudioBuffer* buf);
 };
-
-struct SilenceGen {
-    int pad00;                  // 0x00
-    unsigned int sampleRate;    // 0x04
-    unsigned int bytesWritten;  // 0x08
-    float extraDur;             // 0x0c
-    short numChannels;          // 0x10
-    short pad12;                // 0x12
-    int pad14;                  // 0x14
-    IParamHost* host;           // 0x18
-
-    int ZeroFillRange(AkAudioBuf* buf);
-};
-
-int SilenceGen::ZeroFillRange(AkAudioBuf* buf) {
-    unsigned int bytes = buf->maxFrames * 4;
-    int result = 0x2d;
-    if (numChannels == 0) {
-        memset(buf->channels[0], 0, bytes);
-        buf->validFrames = bytes / 4;
-        return 0x2d;
+// FUNCTION: 00a10de0
+int SilenceSource::Execute(AkAudioBuffer* buf)
+{
+    unsigned long bytes = buf->uMaxFrames * 4; int res = 0x2d;
+    unsigned long n; if (m_sNumLoops == 0) { n = bytes; memset(buf->m_ppData[0], 0, n); res = 0x2d; }
+    else {
+        unsigned long total = TotalBytes(); if (m_uBytesWritten >= total) return 0x11;
+        unsigned long left = total - m_uBytesWritten; n = bytes < left ? bytes : left;
+        memset(buf->m_ppData[0], 0, n); m_uBytesWritten += n; if (n < bytes) res = 0x11;
     }
-    host->Update();
-    float dur = host->duration;
-    host->Update2();
-    dur += extraDur;
-    if (dur < 0.0f) {
-        dur = 0.0f;
-    }
-    unsigned int totalBytes = (unsigned int)(dur * (float)sampleRate) * (int)numChannels * 4;
-    if (totalBytes <= bytesWritten) {
-        return 0x11;
-    }
-    unsigned int rem = totalBytes - bytesWritten;
-    unsigned int toWrite = (bytes < rem) ? bytes : rem;
-    memset(buf->channels[0], 0, toWrite);
-    bytesWritten += toWrite;
-    result = (toWrite < bytes) ? 0x11 : result;
-    buf->validFrames = toWrite / 4;
-    return result;
+    buf->uValidFrames = n / 4; return res;
+
 }

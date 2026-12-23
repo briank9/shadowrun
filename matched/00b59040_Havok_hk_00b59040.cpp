@@ -1,82 +1,74 @@
-// STATUS: 58.0%
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// Havok::hk_00b59040 (00b59040)
-extern "C" double __cdecl acos(double x);
-struct Inner {
-  char pad[0x30];
-  float v[4];
-};
-struct Holder {
-  char pad[0x18];
-  Inner* m_inner;
-};
-struct Out {
-  float f0[4];
-  float f10[4];
-  float f20, f24, f28, pad2c;
-  float f30[6];
-  Holder* f48;
-  float f4c;
-  float f50[5];
-  float f64;
-  float f68;
-  int f6c;
-  unsigned char f70;
-};
-struct Obj {
-  char pad0[0x10];
-  float m10[4];
-  char pad1[0x10];
-  Holder* m30;
-  float m34, m38, pad3c;
-  float m40[6];
-  float m58;
-  float m5c;
-  float m60[5];
-  char pad2[0x30];
-  float ma4;
-  float ma8;
-  int mac;
-  unsigned char mb0;
-  void fill(Out* out) const {
-    Inner* in = m30->m_inner;
-    out->f0[0] = in->v[0];
-    out->f0[1] = in->v[1];
-    out->f0[2] = in->v[2];
-    out->f0[3] = in->v[3];
-    out->f10[0] = m10[0];
-    out->f10[1] = m10[1];
-    out->f10[2] = m10[2];
-    out->f10[3] = m10[3];
-    out->f48 = m30;
-    out->f20 = m34;
-    out->f24 = m38;
-    out->f28 = m5c;
-    out->f30[0] = m40[0];
-    out->f30[1] = m40[1];
-    out->f30[2] = m40[2];
-    out->f30[3] = m40[3];
-    out->f30[4] = m40[4];
-    out->f30[5] = m40[5];
-    out->f4c = m58;
-    out->f50[0] = m60[0];
-    out->f50[1] = m60[1];
-    out->f50[2] = m60[2];
-    out->f50[3] = m60[3];
-    out->f50[4] = m60[4];
-    float x = ma4;
-    float ax = (x < 0.0f) ? -x : x;
-    float ang;
-    if (ax < 1.0f) {
-      ang = (float)acos((double)x);
-    } else {
-      ang = (x <= 0.0f) ? 3.1415927f : 0.0f;
+// STATUS: MATCH - stock hkCharacterProxy cinfo copy with hkMath::acos
+// FLAGS: /O2 /Gy
+// DOES: [Physics] Fills a character description (cinfo) from the current state of a character proxy.
+#include <math.h>
+struct hkVector4 { float x, y, z, w; __forceinline void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; } };
+struct hkMotion { char pad[0x30]; hkVector4 m_translation; };
+struct hkShapePhantom { char pad[0x18]; const hkMotion* m_motion; const hkVector4& getTranslation() const { return m_motion->m_translation; } };
+namespace hkMath {
+inline float fabs(float r) { return ::fabsf(r); }
+inline float acos(float r)
+{
+    if (fabs(r) >= 1.0f) {
+        r = (r > 0) ? 0 : 3.14159265358979f; return r;
     }
-    out->f64 = ang;
-    out->f68 = ma8;
-    out->f6c = mac;
-    out->f70 = mb0;
-  }
+    return ::acosf(r);
+}
+}
+struct hkCharacterProxyCinfo {
+    hkVector4 m_position;
+    hkVector4 m_velocity;
+    float m_dynamicFriction, m_staticFriction, m_keepContactTolerance;  // +0x20
+    int pad_2c;
+    hkVector4 m_up;                       // +0x30
+    float m_extraUpStaticFriction, m_extraDownStaticFriction;           // +0x40
+    hkShapePhantom* m_shapePhantom;       // +0x48
+    float m_keepDistance, m_contactAngleSensitivity;                    // +0x4c
+    unsigned m_userPlanes;                // +0x54
+    float m_maxCharacterSpeedForSolver, m_characterStrength, m_characterMass, m_maxSlope, m_penetrationRecoverySpeed;
+    int m_maxCastIterations;              // +0x6c
+    bool m_refreshManifoldInCheckSupport; // +0x70
 };
-// FUNCTION: 00b59040 ?fill@Obj@@QBEXPAUOut@@@Z
-void fn(const Obj* self, Out* out) { self->fill(out); }
+struct hkCharacterProxy {
+    char pad_0[0x10];
+    hkVector4 m_velocity;                 // +0x10
+    char pad_20[0x10];
+    hkShapePhantom* m_shapePhantom;       // +0x30
+    float m_dynamicFriction, m_staticFriction;
+    int pad_3c;
+    hkVector4 m_up;                       // +0x40
+    float m_extraUpStaticFriction, m_extraDownStaticFriction;           // +0x50
+    float m_keepDistance, m_keepContactTolerance;                       // +0x58
+    float m_contactAngleSensitivity;      // +0x60
+    int m_userPlanes;                     // +0x64
+    float m_maxCharacterSpeedForSolver, m_characterStrength, m_characterMass;                 // +0x68
+    char pad_74[0x30];
+    float m_maxSlopeCosine;               // +0xa4
+    float m_penetrationRecoverySpeed;     // +0xa8
+    int m_maxCastIterations;              // +0xac
+    bool m_refreshManifoldInCheckSupport; // +0xb0
+    void getProxyInfo(hkCharacterProxyCinfo& info) const;
+};
+// FUNCTION: 00b59040
+void hkCharacterProxy::getProxyInfo(hkCharacterProxyCinfo& info) const
+{
+    info.m_position = m_shapePhantom->getTranslation();
+    info.m_velocity = m_velocity;
+    info.m_shapePhantom = m_shapePhantom;
+    info.m_dynamicFriction = m_dynamicFriction;
+    info.m_staticFriction = m_staticFriction;
+    info.m_keepContactTolerance = m_keepContactTolerance;
+    info.m_up = m_up;
+    info.m_extraUpStaticFriction = m_extraUpStaticFriction;
+    info.m_extraDownStaticFriction = m_extraDownStaticFriction;
+    info.m_keepDistance = m_keepDistance;
+    info.m_contactAngleSensitivity = m_contactAngleSensitivity;
+    info.m_userPlanes = m_userPlanes;
+    info.m_maxCharacterSpeedForSolver = m_maxCharacterSpeedForSolver;
+    info.m_characterStrength = m_characterStrength;
+    info.m_characterMass = m_characterMass;
+    info.m_maxSlope = hkMath::acos(m_maxSlopeCosine);
+    info.m_penetrationRecoverySpeed = m_penetrationRecoverySpeed;
+    info.m_maxCastIterations = m_maxCastIterations;
+    info.m_refreshManifoldInCheckSupport = m_refreshManifoldInCheckSupport;
+}

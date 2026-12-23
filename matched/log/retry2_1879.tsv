@@ -1,0 +1,2 @@
+00b3a550	93.6	306	7	/O2 /Gy	unchanged: the reload of f0 stays inside the outer loop in about 2000 variants, original has it after the loop
+00b56600	100.0	91	1	/O2 /Gy	improved from 7.8%: MATCH. stock hkPairwiseCollisionFilter::disableCollisionsBetween; constcheck and refcheck OK

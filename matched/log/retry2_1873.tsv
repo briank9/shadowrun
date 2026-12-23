@@ -1,0 +1,3 @@
+00860cb0	100.0	297	6	default	improved from 56.7%: MATCH. IsEnabled() < 1; noalias on String_Format (no-code knob, noted); constcheck and refcheck OK
+009c9df0	100.0	91	6	1310 /O2 /Gy	improved from 44.4%: MATCH. RemoveItem is a separate inline function of the global list, called by Erase; constcheck and refcheck OK
+00b82549	100.0	237	5	/O1 /Oy- /GS- /Gy	improved from 80.8%: MATCH. string lookup in the else arm jumps back into the detach code; constcheck and refcheck OK

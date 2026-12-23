@@ -1,0 +1,2 @@
+00473750	100.0	265	5	default	improved from 83.1%: MATCH. inline Free(p - 4) in the string releases; string constant is "_"; constcheck and refcheck OK
+0093d720	100.0	379	7	default	improved from 90.2%: MATCH. owner key copied into a 0x50 byte identifier local; Tn(r.begin) (no-code knob, noted); constcheck and refcheck OK

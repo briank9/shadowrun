@@ -1,0 +1,2 @@
+00b59040	100.0	91	1	/O2 /Gy	improved from 58.0%: MATCH. stock hkCharacterProxy cinfo copy with hkMath::acos; constcheck and refcheck OK
+0069d900	100.0	139	2	default	improved from 76.0%: MATCH. returns 0x3ec, two strings corrected; Tn(a8) (no-code knob, noted); constcheck and refcheck OK
