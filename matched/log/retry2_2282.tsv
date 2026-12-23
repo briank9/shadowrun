@@ -1,0 +1,1 @@
+00418f30	100	32	516	default	improved from 45.3%: last success path jumps to the first return true (no constant 1 in edx any more), last call written as a choice between two complete calls so the second argument is pushed before the branch; compiles are scripted variants

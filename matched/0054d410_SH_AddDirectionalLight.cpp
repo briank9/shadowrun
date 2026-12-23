@@ -1,85 +1,69 @@
-// STATUS: 10.7% prologue/frame matches (/Oy-); x87 long-double-vs-double mix around Math_Sqrt compare and the spilled s value still differs, D3DXSH call args not reached
-// FLAGS: /O2 /Oy- /Gy /EHsc /arch:SSE2
-
+// STATUS: 90.9% same length and frame; left: operand load order of the first subtraction (p->x before position.x) and the order of the first two squares
+// NOTE: g_eps is the pooled 0.0001f at 0xf1b174, declared by name because a literal compiles to a double constant here.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+extern "C" double __cdecl sqrt(double);
+#pragma intrinsic(sqrt)
+struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
+__forceinline Vec3 operator-(const Vec3& a, const Vec3& b) { return Vec3(a.x - b.x, a.y - b.y, a.z - b.z); }
+__forceinline Vec3 operator-(const Vec3& a) { return Vec3(-a.x, -a.y, -a.z); }
+__forceinline Vec3 operator*(const Vec3& a, float f) { return Vec3(a.x * f, a.y * f, a.z * f); }
+__forceinline Vec3 operator*(float f, const Vec3& a) { return Vec3(f * a.x, f * a.y, f * a.z); }
+__forceinline float Dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+__forceinline float Sqrt(float x) { return (float)sqrt(x); }
+__forceinline float Length(const Vec3& a) { return Sqrt(a.x * a.x + a.y * a.y + a.z * a.z); }
+__forceinline void Sub(Vec3& r, const Vec3& a, const Vec3& b) { r.x = a.x - b.x; r.y = a.y - b.y; r.z = a.z - b.z; }
+__forceinline void Diff(float& r, float a, float b) { r = a - b; }
+struct __declspec(align(16)) Color { float r, g, b;  };
+void __stdcall D3DXSHEvalDirectionalLight(unsigned int order, const Vec3* dir, float r, float g, float b, float* rout, float* gout, float* bout); // 0xa3c042
+float* __stdcall D3DXSHAdd(float* out, unsigned int order, const float* in1, const float* in2); // 0xa3c03c
 struct SHLight {
   char pad_0[0x84];
-  unsigned int field_84;
+  unsigned int flags;           // 0x84
   char pad_88[0xa8 - 0x88];
-  float field_a8;
-  float field_ac;
-  float field_b0;
-  float field_b4;
-  float field_b8;
-  float field_bc;
+  Vec3 direction;               // 0xa8
+  Vec3 position;                // 0xb4
   char pad_c0[0x150 - 0xc0];
-  int field_150;
+  int type;                     // 0x150
   char pad_154[0x180 - 0x154];
-  float field_180;
-  float field_184;
-  float field_188;
+  Vec3 color;                   // 0x180
   char pad_18c[0x1d0 - 0x18c];
-  float field_1d0;
+  float scale;                  // 0x1d0
   char pad_1d4[0x528 - 0x1d4];
-  unsigned char* field_528;
+  unsigned char* table;         // 0x528
   char pad_52c[0x560 - 0x52c];
-  unsigned char field_560;
-  unsigned char field_561;
+  unsigned char tableIndex;     // 0x560
+  unsigned char always;         // 0x561
 
-  long double Interp_DistanceFraction(const float* p);
-  void AddDirectionalLight(float* sh, const float* p, float intensity);
+  float Distance(const Vec3* p);          // 0x54b600
+  float Attenuation(const Vec3* p);       // 0x54b470
+  void AddDirectionalLight(float* sh, const Vec3* p, float intensity);
 };
-
-long double Math_Sqrt(const float* v);
-double __cdecl sqrt(double);
-#pragma intrinsic(sqrt)
-void __stdcall D3DXSHEvalDirectionalLight(unsigned int order, const float* dir, float r, float g, float b,
-                                          float* rout, float* gout, float* bout);
-void __stdcall D3DXSHAdd(float* out, unsigned int order, const float* in1, const float* in2);
-
+extern const float g_eps;  // 0xf1b174, 0.0001f
 // FUNCTION: 0054d410
-void SHLight::AddDirectionalLight(float* sh, const float* p, float intensity) {
-  float rgb[3];
-  float dir[3];
-  float ro[9];
-  float go[9];
-  float bo[9];
-
-  if (field_561 == 0) {
-    long double len = Math_Sqrt(p);
-    if (len < 0.0001f) return;
-  }
-  float s = (float)(Interp_DistanceFraction(p) * (long double)intensity);
+void SHLight::AddDirectionalLight(float* sh, const Vec3* p, float intensity) {
+  
+  if (!always && Distance(p) < g_eps) return;
+  float s = Attenuation(p) * intensity;
   if (s > 0.0f) {
-    dir[0] = (float)((double)field_b4 - (double)p[0]);
-    dir[1] = (float)((double)field_b8 - (double)p[1]);
-    dir[2] = (float)((double)field_bc - (double)p[2]);
-    float r = field_180;
-    float g = field_184;
-    float b = field_188;
-    if (field_84 & 0x4000) {
-      float f = (float)field_528[field_560] / 255.0f;
-      r = f * r;
-      g = f * g;
-      b = f * b;
+    Vec3 dv; Diff(dv.x, position.x, p->x); dv.y = position.y - p->y; dv.z = position.z - p->z;
+    Vec3 cc; cc.x = color.x; cc.y = color.y; cc.z = color.z;
+    if (flags & 0x4000) {
+      float f = (float)(table[tableIndex] / 255.0);
+      cc.x = f * cc.x; cc.y = f * cc.y; cc.z = f * cc.z;
     }
-    float k = field_1d0;
-    rgb[0] = k * r * s;
-    rgb[1] = k * g * s;
-    rgb[2] = k * b * s;
-    int type = field_150;
-    if (type > 0 && (type < 4 || type == 6)) {
+    float k = scale; cc.x = k * cc.x; cc.y = k * cc.y; cc.z = k * cc.z;
+    Color rgb;
+    rgb.r = cc.x * s; rgb.g = cc.y * s; rgb.b = cc.z * s;
+    if (type > 0 && (type <= 3 || type == 6)) {
       if (type == 1) {
-        dir[0] = -0.0f - field_a8;
-        dir[1] = -0.0f - field_ac;
-        dir[2] = -0.0f - field_b0;
+        dv.x = -direction.x; dv.y = -direction.y; dv.z = -direction.z;
       }
-      float inv = 1.0f / (float)sqrt((double)(dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2]));
-      dir[0] = inv * dir[0];
-      dir[1] = inv * dir[1];
-      dir[2] = inv * dir[2];
-      D3DXSHEvalDirectionalLight(3, dir, rgb[0], rgb[1], rgb[2], ro, go, bo);
+      float inv = 1.0f / Sqrt(dv.y * dv.y + dv.x * dv.x + dv.z * dv.z);
+      Vec3 dir; float ro[9]; float go[9]; float bo[9];
+      dv.x = inv * dv.x; dv.y = inv * dv.y; dv.z = inv * dv.z; dir.x = dv.x; dir.y = dv.y; dir.z = dv.z;
+      D3DXSHEvalDirectionalLight(3, &dir, rgb.r, rgb.g, rgb.b, ro, go, bo);
       D3DXSHAdd(sh, 3, sh, ro);
-      D3DXSHAdd(sh + 9, 3, sh + 9, dir);
+      D3DXSHAdd(sh + 9, 3, sh + 9, go);
       D3DXSHAdd(sh + 18, 3, sh + 18, bo);
     }
   }

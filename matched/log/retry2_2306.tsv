@@ -1,0 +1,1 @@
+0054d410	90.9	95	1336	/O2 /Gy /EHsc /arch:SSE2	improved from 10.7%: /Oy- dropped (the frame comes from an aligned local), distance and attenuation are float members, light type test and normalisation rewritten with a float square root helper, second accumulate uses the green array; left: load order of the first subtraction and the first two squares; compiles are scripted variants

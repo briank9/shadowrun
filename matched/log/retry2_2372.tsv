@@ -1,0 +1,1 @@
+007b2e90	99.5	85	1216	/O2 /Gy /arch:SSE2	improved from 2.0%: contact search over a list, negated dot products of the normal with two directions, handle resolved through the 8-byte entry copied to a volatile local with a 64-bit compare, virtual test at +0xdc, active flag cleared at the end; left: the two dot products have swapped stack slots; compiles are scripted variants
