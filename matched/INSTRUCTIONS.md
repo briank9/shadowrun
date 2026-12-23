@@ -3698,3 +3698,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - eax/ecx/edx rotated in only one case body of a switch -> move that `case` group in the source; try each single move in one compile (009c7000, 95.7 -> 100%).
 - `mov eax,[f]; shr eax; test al,1` where ours has `test byte [f],2` -> one-bit bitfield through an inline getter returning `bool` (009bcca0). A local's first store on the wrong side of another store before a loop -> permute the declarations.
 - 009c7000's list class is the 0x20-byte list of 009a04c0 and 009a1e80: inline constructor (three zeros, pool id -1), separate `Init(8, -1, pool)`, `Term()` in the destructor.
+
+## LESSONS: MONO DELAY AND SWITCH CONTAINER (Dec 23; Wwise, cl 13.10; 009deeb0 18.3, 009de910 36.9, 009b1590 4.2 -> all 100%)
+- `mov eax,ebx; sub eax,edi; cmp ecx,eax; cmovb eax,ecx`, ours destroys the max register -> macro-style min with the expression repeated, `x < a - b ? x : a - b`; `if`, a named local and inline min helpers fail (009de910).
+- Loop iterator reloaded from the stack each pass, ours keeps it in edi -> last skip conditions in a nested `if (a && b) { ... }` around the body instead of `continue` (009b1590, 66 -> 42 wrong rows).
+- `mov ecx,[ecx+8]; mov edx,[ecx+8]` where ours alternates, scratch registers rotated at an earlier virtual call -> `(*list.Begin()).field` with `Begin()` returning a small iterator struct by value.
+- `mov eax,[eax+10h]; push eax` where ours loads into ecx -> pass a smart pointer through its `operator T*()`. Default lookup compares against the register that is used later -> assign it: `sw = m_default; p = Exists(sw);`.
+- Struct copy with loads and stores in an odd order -> try all orders of the assignments in the constructor body (720 in 90 seconds with matched/scratch/hard_wwise1/mass.py: up to 60 variants per .cpp, each in its own namespace).

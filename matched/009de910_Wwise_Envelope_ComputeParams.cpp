@@ -1,207 +1,166 @@
-// STATUS: 36.9%
+// STATUS: MATCH
+// NAME: Wwise::Delay_ExecuteMono
+// DOES: [Audio] Runs the delay effect on a mono sound buffer: mixes the delayed signal into the sound with ramped gain, wet/dry mix and feedback, and plays out the tail after the sound has ended.
 // FUNCTION: 0x009de910
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
-
 #include <math.h>
 
-typedef unsigned int AkUInt32;
-typedef int AkInt32;
-typedef unsigned char AkUInt8;
+struct IDelayMonoParams {
+    virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void Lock();
+    virtual void Unlock();
+    unsigned char pad04[0x1c];
+    float m_fFeedback;       // +0x20
+    float m_fWetDryMix;      // +0x24
+    float m_fOutputLevel;    // +0x28
+    bool m_bFeedbackEnabled; // +0x2c
 
-struct DelayParams {
-    virtual void v0() = 0;
-    virtual void v1() = 0;
-    virtual void v2() = 0;
-    virtual void v3() = 0;
-    virtual void v4() = 0;
-    virtual void LockParams() = 0;
-    virtual void UnlockParams() = 0;
-
-    AkUInt8 pad[0x1c];
-    float fFeedback;        // +0x20
-    float fWetDryMix;       // +0x24
-    float fOutputLevel;     // +0x28
-    bool bFeedbackEnabled;  // +0x2c
-
-    bool GetFeedbackEnabled() {
-        LockParams();
-        bool b = bFeedbackEnabled;
-        UnlockParams();
-        return b;
-    }
-    float GetOutputLevel() {
-        LockParams();
-        float f = fOutputLevel;
-        UnlockParams();
-        return f;
-    }
-    float GetWetDryMix() {
-        LockParams();
-        float f = fWetDryMix;
-        UnlockParams();
-        return f;
-    }
-    float GetFeedback() {
-        LockParams();
-        float f = fFeedback;
-        UnlockParams();
-        return f;
-    }
+    __forceinline bool GetFeedbackEnabled() { Lock(); bool b = m_bFeedbackEnabled; Unlock(); return b; }
+    __forceinline float GetOutputLevel() { Lock(); float f = m_fOutputLevel; Unlock(); return powf(10.0f, f * 0.05f); }
+    __forceinline float GetWetDryMix() { Lock(); float f = m_fWetDryMix; Unlock(); return f; }
+    __forceinline float GetFeedback() { Lock(); float f = m_fFeedback; Unlock(); return f * 0.01f; }
 };
 
-struct AkRamp {
-    float fIncrement;    // +0x00
-    float fCurInc;       // +0x04
-    float fTarget;       // +0x08
-    float fCurrent;      // +0x0c
-    AkUInt32 uStepCount; // +0x10
-    AkUInt32 uNumSteps;  // +0x14
-
-    void SetTarget(float fNewTarget) {
-        fTarget = fNewTarget;
-        uStepCount = 0;
-        float fDiff = fNewTarget - fCurrent;
-        uNumSteps = (AkUInt32)(fabsf(fDiff) / fIncrement);
-        fCurInc = (fDiff > 0.0f) ? fIncrement : -fIncrement;
+struct DelayMonoRamp {
+    float m_fRate;       // +0x00
+    float m_fInc;        // +0x04
+    float m_fTarget;     // +0x08
+    float m_fCurrent;    // +0x0c
+    unsigned int m_uStep;      // +0x10
+    unsigned int m_uNumSteps;  // +0x14
+    __forceinline void SetTarget(float fTarget) {
+        m_fTarget = fTarget;
+        m_uStep = 0;
+        float fDiff = fTarget - m_fCurrent;
+        m_uNumSteps = (unsigned int)(fabsf(fDiff) / m_fRate);
+        m_fInc = (fDiff > 0.0f) ? m_fRate : -m_fRate;
     }
-
-    float Tick() {
-        if (uStepCount >= uNumSteps) {
-            fCurrent = fTarget;
+    __forceinline float Tick() {
+        if (m_uStep >= m_uNumSteps) {
+            m_fCurrent = m_fTarget;
         } else {
-            ++uStepCount;
-            fCurrent += fCurInc;
+            ++m_uStep;
+            m_fCurrent += m_fInc;
         }
-        return fCurrent;
+        return m_fCurrent;
     }
 };
 
-struct AkAudioBuffer {
+struct DelayMonoBuffer {
     float** ppData;
-    AkUInt32 uMaxFrames;
-    AkUInt32 uValidFrames;
+    unsigned int uMaxFrames;
+    unsigned int uValidFrames;
 };
 
-struct DelayFX {
-    AkUInt32 pad0;
-    DelayParams* m_pParams;        // +0x04
-    AkUInt32 pad1[2];
-    AkUInt32 m_uDelayLength;       // +0x10
-    float* m_pfDelayStart;         // +0x14
-    float* m_pfDelayCur;           // +0x18
-    float* m_pfDelayEnd;           // +0x1c
-    AkUInt32 pad2;
-    AkUInt32 m_uTailRemaining;     // +0x24
+struct DelayMonoFX {
+    void* m_vtbl;
+    IDelayMonoParams* m_pParams;     // +0x04
+    unsigned int pad08[2];
+    unsigned int m_uDelayLength;   // +0x10
+    float* m_pDelayStart;          // +0x14
+    float* m_pDelayCur;            // +0x18
+    float* m_pDelayEnd;            // +0x1c
+    unsigned int pad20;
+    unsigned int m_uTailRemaining; // +0x24
     float m_fPrevFeedback;         // +0x28
     bool m_bResetTail;             // +0x2c
     bool m_bPrevEOF;               // +0x2d
-    AkUInt8 pad3[6];
-    AkRamp m_GainRamp;             // +0x34
-    AkRamp m_WetDryRamp;           // +0x4c
-    AkRamp m_FeedbackRamp;         // +0x64
+    unsigned char pad2e[6];
+    DelayMonoRamp m_GainRamp;        // +0x34
+    DelayMonoRamp m_WetDryRamp;      // +0x4c
+    DelayMonoRamp m_FeedbackRamp;    // +0x64
 
-    AkInt32 Envelope_ComputeParams(AkAudioBuffer* pBuf, bool bEOF);
+    __forceinline void WrapDelay() {
+        if (m_pDelayCur == m_pDelayEnd) m_pDelayCur = m_pDelayStart;
+    }
+    __forceinline void ProcessSample(float*& pIO, float fDry, float fWet, float fFb, float fGain) {
+        float fIn = *pIO;
+        float fDelay = *m_pDelayCur;
+        *pIO++ = (fDelay * fWet + fIn * fDry) * fGain;
+        *m_pDelayCur = fDelay * fFb + fIn;
+        ++m_pDelayCur;
+    }
+    __forceinline void ProcessTailFb(float*& pOut, float fWet, float fFb, float fGain) {
+        float fDelay = *m_pDelayCur;
+        *pOut++ = fDelay * fWet * fGain;
+        *m_pDelayCur = fDelay * fFb;
+        ++m_pDelayCur;
+    }
+    __forceinline void ProcessTail(float*& pOut, float fWet, float fGain) {
+        float fDelay = *m_pDelayCur++;
+        *pOut++ = fDelay * fWet * fGain;
+    }
+
+    int ExecuteMono(DelayMonoBuffer* pBuf, bool bEOF);
 };
 
-AkInt32 DelayFX::Envelope_ComputeParams(AkAudioBuffer* pBuf, bool bEOF) {
-    bool bFeedbackEnabled = m_pParams->GetFeedbackEnabled();
-    float fGainDb = m_pParams->GetOutputLevel();
-    float fGainLin = (float)pow(10.0, (double)(fGainDb * 0.05f));
-    m_GainRamp.SetTarget(fGainLin);
+int DelayMonoFX::ExecuteMono(DelayMonoBuffer* pBuf, bool bEOF) {
+    bool bFeedback = m_pParams->GetFeedbackEnabled();
+    m_GainRamp.SetTarget(m_pParams->GetOutputLevel());
+    m_WetDryRamp.SetTarget(m_pParams->GetWetDryMix());
+    if (bFeedback) m_FeedbackRamp.SetTarget(m_pParams->GetFeedback());
+    else m_FeedbackRamp.SetTarget(0.0f);
 
-    float fWetDry = m_pParams->GetWetDryMix();
-    m_WetDryRamp.SetTarget(fWetDry);
-
-    float fFeedback = 0.0f;
-    if (bFeedbackEnabled) {
-        fFeedback = m_pParams->GetFeedback() * 0.01f;
-    }
-    m_FeedbackRamp.SetTarget(fFeedback);
-
-    float* pfBuf = pBuf->ppData[0];
-    AkUInt32 uValid = pBuf->uValidFrames;
-    AkUInt32 uMax = pBuf->uMaxFrames;
-
-    while (uValid--) {
+    float* pfL = pBuf->ppData[0];
+    unsigned int n = pBuf->uValidFrames;
+    unsigned int uMaxFrames = pBuf->uMaxFrames;
+    for (; n != 0; --n) {
         float fGain = m_GainRamp.Tick();
-        float fWet = m_WetDryRamp.Tick();
+        float fWetDry = m_WetDryRamp.Tick();
         float fFb = m_FeedbackRamp.Tick();
-        float fIn = *pfBuf;
-        float fDel = *m_pfDelayCur;
-        float fDryMix = (100.0f - fWet) * 0.01f;
-        float fWetMix = 1.0f - fDryMix;
-        *pfBuf = (fWetMix * fDel + fIn * fDryMix) * fGain;
-        *m_pfDelayCur = fDel * fFb + fIn;
-        ++pfBuf;
-        ++m_pfDelayCur;
-        if (m_pfDelayCur == m_pfDelayEnd) {
-            m_pfDelayCur = m_pfDelayStart;
-        }
+        float fDry = (100.0f - fWetDry) * 0.01f;
+        float fWet = 1.0f - fDry;
+        ProcessSample(pfL, fDry, fWet, fFb, fGain);
+        WrapDelay();
     }
 
-    AkUInt32 uOutFrames = pBuf->uValidFrames;
-    AkInt32 eResult = 0x2d;
-
+    unsigned int uFrames = pBuf->uValidFrames;
+    int eResult = 0x2d;
     if (bEOF) {
-        float fFbTail = m_pParams->GetFeedback() * 0.01f;
-        if (bFeedbackEnabled && fFbTail != 0.0f) {
-            if (fFbTail != m_fPrevFeedback || !m_bPrevEOF) {
-                float fDb = 20.0f * log10f(fFbTail);
-                float fFactor = (fDb < -0.6f) ? (-60.0f / fDb) : 100.0f;
-                m_uTailRemaining = (AkUInt32)((float)m_uDelayLength * fFactor);
-                m_fPrevFeedback = fFbTail;
+        float fTailFb = m_pParams->GetFeedback();
+        if (bFeedback && fTailFb != 0.0f) {
+            if (fTailFb != m_fPrevFeedback || !m_bPrevEOF) {
+                float fDb = 20.0f * log10f(fTailFb);
+                float fPasses = (fDb < -0.6f) ? -60.0f / fDb : 100.0f;
+                m_uTailRemaining = (unsigned int)(m_uDelayLength * fPasses);
+                m_fPrevFeedback = fTailFb;
             }
-            AkUInt32 uRem = uMax - uOutFrames;
-            if (m_uTailRemaining < uRem) {
-                uRem = m_uTailRemaining;
-            }
-            uOutFrames += uRem;
-            for (AkUInt32 i = 0; i < uRem; ++i) {
+            unsigned int uTail = m_uTailRemaining < uMaxFrames - uFrames ? m_uTailRemaining : uMaxFrames - uFrames;
+            uFrames += uTail;
+            for (unsigned int n = uTail; n != 0; --n) {
                 float fGain = m_GainRamp.Tick();
-                float fWet = m_WetDryRamp.Tick();
+                float fWetDry = m_WetDryRamp.Tick();
                 float fFb = m_FeedbackRamp.Tick();
-                float fDel = *m_pfDelayCur;
-                float fDryMix = (100.0f - fWet) * 0.01f;
-                *pfBuf = (1.0f - fDryMix) * fDel * fGain;
-                *m_pfDelayCur = fDel * fFb;
-                ++pfBuf;
-                ++m_pfDelayCur;
+                float fWet = 1.0f - (100.0f - fWetDry) * 0.01f;
+                ProcessTailFb(pfL, fWet, fFb, fGain);
                 --m_uTailRemaining;
-                if (m_pfDelayCur == m_pfDelayEnd) {
-                    m_pfDelayCur = m_pfDelayStart;
-                }
+                WrapDelay();
             }
         } else {
-            if (m_bResetTail || !m_bPrevEOF) {
+            if (m_bResetTail == true || !m_bPrevEOF) {
                 m_uTailRemaining = m_uDelayLength;
                 m_bResetTail = false;
             }
-            AkUInt32 uRem = uMax - uOutFrames;
-            if (m_uTailRemaining < uRem) {
-                uRem = m_uTailRemaining;
-            }
-            uOutFrames += uRem;
-            for (AkUInt32 i = 0; i < uRem; ++i) {
+            unsigned int uTail = m_uTailRemaining < uMaxFrames - uFrames ? m_uTailRemaining : uMaxFrames - uFrames;
+            uFrames += uTail;
+            for (unsigned int n = uTail; n != 0; --n) {
                 float fGain = m_GainRamp.Tick();
-                float fWet = m_WetDryRamp.Tick();
+                float fWetDry = m_WetDryRamp.Tick();
                 m_FeedbackRamp.Tick();
-                float fDel = *m_pfDelayCur++;
-                float fDryMix = (100.0f - fWet) * 0.01f;
-                *pfBuf = (1.0f - fDryMix) * fDel * fGain;
-                ++pfBuf;
+                float fWet = 1.0f - (100.0f - fWetDry) * 0.01f;
+                ProcessTail(pfL, fWet, fGain);
                 --m_uTailRemaining;
-                if (m_pfDelayCur == m_pfDelayEnd) {
-                    m_pfDelayCur = m_pfDelayStart;
-                }
+                WrapDelay();
             }
         }
-        if (m_uTailRemaining == 0) {
-            eResult = 0x11;
-        }
+        if (m_uTailRemaining == 0) eResult = 0x11;
     }
-
-    pBuf->uValidFrames = uOutFrames;
+    pBuf->uValidFrames = uFrames;
     m_bPrevEOF = bEOF;
     return eResult;
 }
