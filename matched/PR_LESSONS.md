@@ -4,6 +4,39 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2546: retry2 2218,2230,2352,2649,2763 and two follow-ups: 1 match, 6 improved
+
+- Parentheses round only the first product, `(r00*v0) + r01*v1 + r02*v2`, in the x row can repair the y and z rows too (00a84690: 57.6 -> 81.6).
+- In rotate helpers the read order of the components matters: `v1 = v(1); v0 = v(0); v2 = v(2);` took 00a84690 from 81.7 to 98.5 and made the length of 00b11a30 exact.
+- If the lines before the x87 block already match but a draft carries /arch:SSE, remove the flag first. Plain x87 with `hkReal(::fabs(x))` gives the fstp/fld pair after each fabs (00b39d60).
+- `sub esi,eax; lea ecx,[esi+ecx-2]`: no reordering of the sum helped. Putting the other operand in a const local before the `if` gave the match (00b39d60).
+- If the original loads a float constant with `fld dword` and ours uses a qword or loads it per arm, put it in a named `const hkReal` before the branches.
+- Products kept as qword on the stack (`fst qword [esp+N]`) mean named `const double` copies of the vector components, declared just before each dot product.
+- If a pointer member is stored between argument loads after a call, initialise the local struct as an aggregate or in a constructor. Three separate assignments give another schedule.
+- Two address-taken ints share a slot only if each is in its own `{ }` block.
+
+## PR 2545: retry2 1907,1909,1913-1916,1919,1922: 15 matches, 3 improved
+
+- A redundant second null test that every join or barrier loses can come from a handle class: `void operator=(T* p) { if (p) h = p->handle; else h = 0; }` (005c7950). A constructor plus copy did not keep it.
+- cl 13.10 list unlink with extra copies but wrong registers: keep plain cur/prev locals and call an inline `Erase(Node* const& cur, Node* const& prev)` that calls RemoveItem and returns the next node (00990b20).
+- cl 13.10 late pushes and shared exits: put the whole body under one `if` with one `return res`, and send inner failures to one shared tail (009be2d0, 00996100). `add r,-20h` instead of `sub r,20h` means the result went into a new variable.
+- ebp/edi swap between `this` and a new node: `Tn(this)->cur = nd; return cur;` instead of `return nd` (004ba020; `Tn(x)` is `x ? x : x`).
+- Wrong scratch register for a global pushed as a call argument: join the global itself, `Free(rc, Tn(g_heap))` (0046a800).
+- x87 quotient stored in the wrong stack slot: write it back into the numerator, `num /= denom` (00a529e0). A slot shared with a conversion temp needs the local in its own inline function (009923f0).
+- Lost function-wide zero register: remove `__declspec(align(8))` from the iterator local (0058e410).
+- `seto`/`neg`/`or` size code followed by a bad_alloc throw is `new (tag) float[n]` with an inline throwing operator new[]. If the free path has no null test, it is a plain inline free function, not `delete` (00bd0b10).
+
+## PR 2544: retry2 2260,2420,2422,2441,2479,2689,2694,2784: 2 matches, 6 improved
+
+- If a callee takes `local&`, define it (noinline) in the same source file. cl then sees that the local does not escape and keeps its fields in x87 registers. In 00b04fb0 this took 173 differing instructions down to 110.
+- Parentheses around one product of a three-term sum, chosen per matrix row, with a separate helper copy per call site, change the load order (00b04fb0: 77% to 97%).
+- A named local in the caller (`const hkReal tolerance = input->m_tolerance;`) passed to an inline constructor can fix `fld mem; fadd st,st(1)` order when changes inside the helper do nothing (00af3030).
+- A named copy of the scalar inside the helper (`const float s = r;` in mul4) gives `fld st(0); fmul mem` (00ae5790).
+- Copy vectors in the constructor's initializer list (`m_radiusA(radiusA)`), not in its body, to get integer `mov` copies instead of fld/fstp.
+- `movzx ecx,cx` just before a push means an `(unsigned short)` cast passed to a callee whose parameter is `int`.
+- Call `getSize()` each time instead of using a local `size` (00ab92e0), and use `(*this)(i)` / `a(i)` accessors in vector helpers (00ab97c0).
+- When only the prologue and stack slots differ, permute the declaration order together with `if (0) ExtUse(&x)` on one pointer. This took 00ad50d0 from 44% to 93%.
+
 ## PR 2543: retry2 2212,2532,2587,2666,2685,2735,2745: 7 of 7 matched
 
 - The original has `lea ebx,[esi-N]` for the element pointer and `add esi,size` before the last call: the index is advanced before that call, `n++; s.setup(...)`. This took 00b38ed0 from about 20% to 74%.
