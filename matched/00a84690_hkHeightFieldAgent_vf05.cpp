@@ -1,190 +1,276 @@
-// STATUS: 4.0% partial
-// FUNCTION: 0x00a84690
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-
-extern "C" void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern "C" unsigned __int64 __rdtsc(void);
-#pragma intrinsic(__rdtsc)
-
-struct hkVec4 {
-    float x, y, z, w;
+// STATUS: 57.7% - stock hkHeightFieldAgent::processCollision, all stack slots right; x87 operand order in the sphere transform and the normal rotation differs
+// NOTE: the ?: with two identical arms in timerPush makes no code; it only raises the stack slot weight of the timer stamp.
+// FLAGS: /O2 /Gy /GS-
+#include <intrin.h>
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern "C" unsigned long g_timerTlsIdx; // 0x195b8f8
+struct TimerEntry { const char* name; unsigned int time; unsigned int pad; };
+struct TimerBuf { int pad0; TimerEntry* cur; int pad8; TimerEntry* end; };
+void ExtUse(unsigned int*); // never called: only marks the timer stamp as address-taken
+static __forceinline void timerPush(const char* name, unsigned int& lo) {
+  TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
+  TimerEntry* e = tb->cur;
+  if (e < tb->end) {
+    e->name = name;
+    _ReadWriteBarrier();
+    lo = (unsigned int)__rdtsc();
+    _ReadWriteBarrier();
+    e->time = lo;
+    e = lo ? e + 1 : e + 1;
+    tb->cur = e;
+  }
+}
+static __forceinline void timerList(const char* name, const char* second, unsigned int& lo) {
+  TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
+  TimerEntry* e = tb->cur;
+  if (e < tb->end) {
+    e->name = name;
+    (e + 1)->name = second;
+    _ReadWriteBarrier();
+    lo = (unsigned int)__rdtsc();
+    _ReadWriteBarrier();
+    e->time = lo;
+    tb->cur = (TimerEntry*)((char*)e + 0x10);
+  }
+}
+typedef float hkReal;
+struct hkMatrix3;
+struct hkTransform;
+__declspec(align(16)) struct hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void _setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
+  inline hkReal& operator()(int i) { return (&x)[i]; }
+  inline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void _setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v);
+  __forceinline void _setMul3(const hkMatrix3& r, const hkVector4& v);
+  __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
+  __forceinline void _setTransformedPosS(const hkTransform& t, const hkVector4& v);
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void _setMul4xyz1(const hkTransform& t, const hkVector4& v);
 };
-
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline hkMatrix3() {}
+  __forceinline hkMatrix3(const hkMatrix3& other) { m_col0 = other.m_col0; m_col1 = other.m_col1; m_col2 = other.m_col2; }
+  inline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+};
+struct hkRotation : public hkMatrix3 { __forceinline hkRotation() {} };
 struct hkTransform {
-    hkVec4 c0, c1, c2, pos;
-    void __thiscall setMulInverseMul(const hkTransform* a, const hkTransform* b);
+  hkRotation m_rotation;
+  hkVector4 m_translation;
+  __forceinline hkTransform() {}
+  __forceinline hkTransform(const hkTransform& t) {
+    const hkVector4 r0 = t.m_rotation.getColumn(0);
+    const hkVector4 r1 = t.m_rotation.getColumn(1);
+    const hkVector4 r2 = t.m_rotation.getColumn(2);
+    const hkVector4 r3 = t.m_rotation.getColumn(3);
+    m_rotation.getColumn(0) = r0;
+    m_rotation.getColumn(1) = r1;
+    m_rotation.getColumn(2) = r2;
+    m_translation = r3;
+  }
+  void setMulInverseMul(const hkTransform& a, const hkTransform& b); // 00b3d020
+  inline hkVector4& getColumn(int i) { return (&m_rotation.m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_rotation.m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
-
-struct hkContactPoint {
-    hkVec4 pos;
-    hkVec4 normal;
-    unsigned int id;
-    char pad24[0x0C];
+__forceinline void hkVector4::_setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& t = *this;
+  t(0) = r(0,0)*v0 + r(1,0)*v1 + r(2,0)*v2;
+  t(1) = r(0,1)*v0 + r(1,1)*v1 + r(2,1)*v2;
+  t(2) = r(0,2)*v0 + r(1,2)*v1 + r(2,2)*v2;
+  t(3) = 0;
+}
+__forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& t = *this;
+  t(0) = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
+  t(1) = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
+  t(2) = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
+  t(3) = 0;
+}
+__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+  d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
+  d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+  d(3) = 0;
+}
+__forceinline void hkVector4::_setTransformedPosS(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = t(0,3) + (t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2);
+  d(1) = t(1,3) + (t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2);
+  d(2) = t(2,3) + (t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2);
+  d(3) = 0;
+}
+__forceinline void hkVector4::_setMul4xyz1(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+  d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
+  d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+  d(3) = t(3,0)*v0 + t(3,1)*v1 + t(3,2)*v2 + t(3,3);
+}
+__forceinline void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut)
+{
+  hkTransform unaliased = t;
+  int i = numVectors - 1;
+  do
+  {
+    vectorsOut[i]._setTransformedPos(unaliased, vectorsIn[i]);
+  } while (--i >= 0);
+}
+struct hkVector4Util {
+  static void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
+  static void mul4xyz1Points(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
+  static void rotatePoints(const hkMatrix3& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
+  static void rotateInversePoints(const hkRotation& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut);
 };
+struct hkShape { char pad_0[0x10]; float m_radius; char pad_14[0xc]; hkReal getRadius() const { return m_radius; } };
+struct hkSphereShape : hkShape { };
+struct hkCapsuleShape : hkShape { hkVector4 m_vertices[2]; const hkVector4* getVertices() const { return m_vertices; } const hkVector4& getVertex(int i) const { return m_vertices[i]; } };
+struct hkTriangleShape : hkShape { hkVector4 m_vertices[3]; const hkVector4* getVertices() const { return m_vertices; } const hkVector4& getVertex(int i) const { return m_vertices[i]; } };
+struct hkCdBody { const hkShape* m_shape; int m_shapeKey; const hkTransform* m_motion; const hkShape* getShape() const { return m_shape; } const hkTransform& getTransform() const { return *m_motion; } const hkVector4& getPosition() const { return m_motion->m_translation; } };
+struct hkContactPoint { hkVector4 m_position; hkVector4 m_separatingNormal; __forceinline hkReal getDistance() const { return m_separatingNormal(3); } };
+struct hkCollisionInput { int pad_0; float m_tolerance; hkReal getTolerance() const { return m_tolerance; } };
+struct hkCollideTriangleUtil { struct ClosestPointTriangleResult { hkVector4 hitDirection; hkReal distance; }; };
+int hkCollideTriangleUtilClosestPoint(const hkVector4& position, const hkVector4* tri, const void* cache, hkCollideTriangleUtil::ClosestPointTriangleResult& result);
 
-struct hkCdBody {
-    void** shape;
-    int pad04;
-    hkTransform* transform;
+extern "C" unsigned long g_hkThreadMemoryTls; // 0x195b754
+struct hkThreadMemory {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+  virtual void* onStackOverflow(int nbytes);
+  virtual void onStackUnderflow(void* p);
+  char pad[0x1c]; char* m_cur; int pad24; char* m_base; char* m_end;
+  static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+  __forceinline void* allocateStack(int nbytes) {
+    nbytes = (nbytes + 16) & ~15;
+    char* cur = m_cur;
+    char* next = cur + nbytes;
+    if (next <= m_end) { m_cur = next; return cur; }
+    return onStackOverflow(nbytes);
+  }
+  __forceinline void deallocateStack(void* p) {
+    m_cur = (char*)p;
+    if (p == m_base) onStackUnderflow(p);
+  }
 };
-
-struct hkCollisionInput {
-    int pad00;
-    float tolerance;
+template <typename T> struct hkLocalBuffer {
+  T* m_data;
+  __forceinline hkLocalBuffer(int n) { m_data = (T*)hkThreadMemory::getInstance().allocateStack(n * sizeof(T)); }
+  __forceinline ~hkLocalBuffer() { hkThreadMemory::getInstance().deallocateStack(m_data); }
+  __forceinline T* begin() { return m_data; }
+  __forceinline T& operator[](int i) { return m_data[i]; }
 };
-
-struct hkCollisionOutput {
-    hkContactPoint* cur;
-    int manager;
+struct hkRayHitCollector;
+struct hkSphere { hkVector4 m_pos; const hkVector4& getPosition() const { return m_pos; } hkReal getRadius() const { return m_pos(3); } };
+struct hkCollideSpheresInput { const hkSphere* m_spheres; int m_numSpheres; hkReal m_tolerance; };
+struct hkSphereCastInput {
+  hkVector4 m_from, m_to; unsigned int m_filterInfo; const void* m_rayShapeCollectionFilter; hkReal m_radius; hkReal m_maxExtraPenetration;
+  __forceinline hkSphereCastInput() : m_filterInfo(0), m_rayShapeCollectionFilter(0) {}
 };
-
-struct hkTempAlloc {
-    void** vtbl;
-    int pad04[7];
-    unsigned char* cur;
-    unsigned char* pad24;
-    unsigned char* last;
-    unsigned char* end;
+struct hkSphereRepShape {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+  virtual int getNumCollisionSpheres() const;
+  virtual const hkSphere* getCollisionSpheres(hkSphere* sphereBuffer) const;
 };
-
-struct hkTimerBuf {
-    int pad00;
-    unsigned int* cur;
-    int pad08;
-    unsigned int* end;
+struct hkHeightFieldShape {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+  virtual void collideSpheres(const hkCollideSpheresInput& input, hkVector4* outputArray) const;
+  virtual void castSphere(const hkSphereCastInput& input, const hkCdBody& cdBody, hkRayHitCollector& collector) const;
 };
-
-struct hkHeightFieldQuery {
-    hkVec4* spheres;
-    int numSpheres;
-    float tolerance;
+typedef unsigned short hkContactPointId;
+struct hkProcessCdPoint { hkContactPoint m_contact; unsigned int m_contactPointId; };
+struct hkConstraintOwner;
+struct hkProcessCollisionOutput { hkProcessCdPoint* m_firstFreeContactPoint; hkConstraintOwner* m_constraintOwner; };
+struct hkContactMgr {
+  virtual ~hkContactMgr();
+  virtual void v1();
+  virtual hkContactPointId addContactPoint(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input,
+                                           hkProcessCollisionOutput& output, const void* gskCache, hkContactPoint& cp);
+  virtual void v3();
+  virtual void removeContactPoint(hkContactPointId id, hkConstraintOwner* owner);
 };
-
-extern unsigned long g_tlsTimer;
-extern unsigned long g_tlsTempAlloc;
-
+template <typename T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags; int getSize() const { return m_size; } T* begin() { return m_data; } T& operator[](int i) { return m_data[i]; } };
 struct hkHeightFieldAgent {
-    char pad04[0x04];
-    void*** m_contactMgr;    // 0x08
-    unsigned short* m_ids;   // 0x0C
-    int m_numSpheres;        // 0x10
-
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05(hkCdBody* bodyA, hkCdBody* bodyB, hkCollisionInput* input, hkCollisionOutput* output);
+  virtual ~hkHeightFieldAgent();
+  int m_pad4; hkContactMgr* m_contactMgr; hkArray<hkContactPointId> m_contactPointId;
+  void processCollision(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkProcessCollisionOutput& result);
 };
+static __forceinline void transformSpheres(const hkTransform& t, const hkSphere* spheresIn, int numSpheres, hkSphere* spheresOut)
+{
+  hkTransform unaliased = t;
+  int i = numSpheres - 1;
+  do {
+    hkVector4 pos;
+    pos._setTransformedPosS(unaliased, spheresIn[i].m_pos);
+    pos(3) = spheresIn[i].m_pos(3);
+    spheresOut[i].m_pos = pos;
+  } while (--i >= 0);
+}
 
-void hkHeightFieldAgent::vf05(hkCdBody* bodyA, hkCdBody* bodyB, hkCollisionInput* input, hkCollisionOutput* output) {
-    hkTimerBuf* tb = (hkTimerBuf*)TlsGetValue(g_tlsTimer);
-    if (tb->cur < tb->end) {
-        tb->cur[0] = (unsigned int)"TtHeightField";
-        tb->cur[1] = (unsigned int)__rdtsc();
-        tb->cur += 3;
-    }
-
+// FUNCTION: 00a84690
+void hkHeightFieldAgent::processCollision(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkProcessCollisionOutput& result)
+{
+  { unsigned int lo; if (0) ExtUse(&lo); timerPush("TtHeightField", lo); }
+  {
+    const hkSphereRepShape* csShape = (const hkSphereRepShape*)bodyA.getShape();
+    const hkHeightFieldShape* hfShape = (const hkHeightFieldShape*)bodyB.getShape();
     hkTransform bTa;
-    bTa.setMulInverseMul(bodyB->transform, bodyA->transform);
-
-    int numSpheres = m_numSpheres;
-    int bytes = (numSpheres + 1) * 16;
-    hkTempAlloc* alloc = (hkTempAlloc*)TlsGetValue(g_tlsTempAlloc);
-    hkVec4* localSpheres = (hkVec4*)alloc->cur;
-    if (alloc->cur + bytes > alloc->end) {
-        typedef void* (__thiscall *AllocFn)(hkTempAlloc*, int);
-        localSpheres = (hkVec4*)((AllocFn)alloc->vtbl[0x14 / 4])(alloc, bytes);
-    } else {
-        alloc->cur += bytes;
+    bTa.setMulInverseMul(bodyB.getTransform(), bodyA.getTransform());
+    int numSpheres = m_contactPointId.getSize();
+    hkLocalBuffer<hkSphere> sphereBuffer(numSpheres);
+    hkContactPointId* cpId = m_contactPointId.begin();
+    const hkSphere* spheres = csShape->getCollisionSpheres(sphereBuffer.m_data);
+    transformSpheres(bTa, spheres, numSpheres, sphereBuffer.m_data);
+    hkLocalBuffer<hkVector4> outputBuffer(numSpheres);
+    {
+      hkCollideSpheresInput csInput;
+      csInput.m_spheres = sphereBuffer.m_data;
+      csInput.m_numSpheres = numSpheres;
+      csInput.m_tolerance = input.m_tolerance;
+      hfShape->collideSpheres(csInput, outputBuffer.m_data);
     }
-
-    typedef hkVec4* (__thiscall *GetSpheresFn)(void*, hkVec4*);
-    hkVec4* srcSpheres = ((GetSpheresFn)bodyA->shape[0x24 / 4])(bodyA->shape, localSpheres);
-
-    for (int i = numSpheres - 1; i >= 0; --i) {
-        const hkVec4& s = srcSpheres[i];
-        localSpheres[i].x = s.x * bTa.c0.x + s.y * bTa.c1.x + s.z * bTa.c2.x + bTa.pos.x;
-        localSpheres[i].y = s.x * bTa.c0.y + s.y * bTa.c1.y + s.z * bTa.c2.y + bTa.pos.y;
-        localSpheres[i].z = s.x * bTa.c0.z + s.y * bTa.c1.z + s.z * bTa.c2.z + bTa.pos.z;
-        localSpheres[i].w = s.w;
-    }
-
-    alloc = (hkTempAlloc*)TlsGetValue(g_tlsTempAlloc);
-    hkVec4* outNormals = (hkVec4*)alloc->cur;
-    if (alloc->cur + bytes > alloc->end) {
-        typedef void* (__thiscall *AllocFn)(hkTempAlloc*, int);
-        outNormals = (hkVec4*)((AllocFn)alloc->vtbl[0x14 / 4])(alloc, bytes);
-    } else {
-        alloc->cur += bytes;
-    }
-
-    hkHeightFieldQuery q;
-    q.spheres = localSpheres;
-    q.numSpheres = numSpheres;
-    q.tolerance = input->tolerance;
-    typedef void (__thiscall *QueryFn)(void*, hkHeightFieldQuery*, hkVec4*);
-    ((QueryFn)bodyB->shape[0x20 / 4])(bodyB->shape, &q, outNormals);
-
-    unsigned short* ids = m_ids;
-    float tol = input->tolerance;
-    for (int i = 0; i < numSpheres; ++i) {
-        if (outNormals[i].w <= tol) {
-            float r = -localSpheres[i].w;
-            float px = localSpheres[i].x + r * outNormals[i].x;
-            float py = localSpheres[i].y + r * outNormals[i].y;
-            float pz = localSpheres[i].z + r * outNormals[i].z;
-            hkContactPoint* cp = output->cur;
-            const hkTransform* tf = bodyB->transform;
-            cp->pos.x = px * tf->c0.x + py * tf->c1.x + pz * tf->c2.x + tf->pos.x;
-            cp->pos.y = px * tf->c0.y + py * tf->c1.y + pz * tf->c2.y + tf->pos.y;
-            cp->pos.z = px * tf->c0.z + py * tf->c1.z + pz * tf->c2.z + tf->pos.z;
-            cp->pos.w = 0.0f;
-
-            float nx = outNormals[i].x;
-            float ny = outNormals[i].y;
-            float nz = outNormals[i].z;
-            cp->normal.x = nx * tf->c0.x + ny * tf->c1.x + nz * tf->c2.x;
-            cp->normal.y = nx * tf->c0.y + ny * tf->c1.y + nz * tf->c2.y;
-            cp->normal.z = nx * tf->c0.z + ny * tf->c1.z + nz * tf->c2.z;
-            cp->normal.w = outNormals[i].w;
-
-            if (ids[i] == 0xFFFF) {
-                typedef unsigned short (__thiscall *AddContactFn)(void***, hkCdBody*, hkCdBody*, hkCollisionInput*, hkCollisionOutput*, int, hkContactPoint*);
-                unsigned short id = ((AddContactFn)(*m_contactMgr)[0x08 / 4])(m_contactMgr, bodyA, bodyB, input, output, 0, cp);
-                ids[i] = id;
-                if (id != 0xFFFF) {
-                    output->cur++;
-                }
-            } else {
-                output->cur++;
-            }
-            cp->id = ids[i];
-        } else if (ids[i] != 0xFFFF) {
-            typedef void (__thiscall *RemoveContactFn)(void***, unsigned short, int);
-            ((RemoveContactFn)(*m_contactMgr)[0x10 / 4])(m_contactMgr, ids[i], output->manager);
-            ids[i] = 0xFFFF;
+    const hkSphere* sphere = sphereBuffer.m_data;
+    hkVector4* out = outputBuffer.m_data;
+    hkReal tolerance = input.m_tolerance;
+    for (int i = numSpheres - 1; i >= 0; i--) {
+      if ((*out)(3) > tolerance) {
+        if (*cpId != 0xffff) {
+          m_contactMgr->removeContactPoint(*cpId, result.m_constraintOwner);
+          *cpId = 0xffff;
         }
+      } else {
+        hkProcessCdPoint& cpoint = *result.m_firstFreeContactPoint;
+        hkVector4 pointB;
+        pointB._setAddMul4(sphere->m_pos, *out, -sphere->m_pos(3));
+        cpoint.m_contact.m_position._setTransformedPos(bodyB.getTransform(), pointB);
+        cpoint.m_contact.m_separatingNormal._setMul3(bodyB.getTransform().m_rotation, *out);
+        cpoint.m_contact.m_separatingNormal(3) = (*out)(3);
+        if (*cpId == 0xffff) {
+          *cpId = m_contactMgr->addContactPoint(bodyA, bodyB, input, result, 0, cpoint.m_contact);
+          if (*cpId != 0xffff) {
+            result.m_firstFreeContactPoint++;
+          }
+        } else {
+          result.m_firstFreeContactPoint++;
+        }
+        cpoint.m_contactPointId = *cpId;
+      }
+      cpId++;
+      sphere++;
+      out++;
     }
-
-    alloc = (hkTempAlloc*)TlsGetValue(g_tlsTempAlloc);
-    alloc->cur = (unsigned char*)outNormals;
-    if ((unsigned char*)outNormals == alloc->last) {
-        typedef void (__thiscall *FreeFn)(hkTempAlloc*, void*);
-        ((FreeFn)alloc->vtbl[0x18 / 4])(alloc, outNormals);
-    }
-
-    alloc = (hkTempAlloc*)TlsGetValue(g_tlsTempAlloc);
-    alloc->cur = (unsigned char*)localSpheres;
-    if ((unsigned char*)localSpheres == alloc->last) {
-        typedef void (__thiscall *FreeFn)(hkTempAlloc*, void*);
-        ((FreeFn)alloc->vtbl[0x18 / 4])(alloc, localSpheres);
-    }
-
-    tb = (hkTimerBuf*)TlsGetValue(g_tlsTimer);
-    if (tb->cur < tb->end) {
-        tb->cur[0] = 0x00F2F250;
-        tb->cur[1] = (unsigned int)__rdtsc();
-        tb->cur += 3;
-    }
+  }
+  { unsigned int lo; if (0) ExtUse(&lo); timerPush("Et", lo); }
 }

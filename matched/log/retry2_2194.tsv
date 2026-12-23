@@ -1,0 +1,1 @@
+00a8e0f0	99.5%	337	297	-	improved from 97.4%: J_ joins on the predictive flag, the createFunc pointer (as in 00a8a070) and end(); left: ecx and edx swapped in the last end()

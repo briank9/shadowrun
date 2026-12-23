@@ -1,0 +1,1 @@
+00a81e80	MATCH	123	108	-	improved from 45.0%: MATCH (constcheck OK, refcheck 0 suspects); second timer reads 4 ints of the event and the hkBool in identical if/else arms (no code, slot weights)

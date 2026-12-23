@@ -1,7 +1,9 @@
-// STATUS: 97.4% only the createFunc call differs: original loads the fn ptr into ecx and bodyA into eax (ours eax/edx)
+// STATUS: 99.5% - J_ joins on the predictive flag, the createFunc pointer and end(); only ecx/edx swapped in the last end()
 // FLAGS: /O2 /Gy
 // Havok: sync a shape-collection agent's child-agent list with a new hit list of shape keys
 // (remove partners whose key vanished, insert agents for new keys via the dispatcher).
+template<class T> __forceinline T J_(T x){ return x ? x : x; }
+// NOTE: J_ makes no code; it only sets the register choice (same helper as in 00a8a070).
 typedef unsigned int hkpShapeKey;
 void hkArrayUtil_reserve(void* arr, int n, int elemSize);   // 0xa4dbe0
 template <typename T> struct hkArray {
@@ -9,7 +11,7 @@ template <typename T> struct hkArray {
   int getSize() const { return m_size; }
   int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
   T* begin() { return m_data; }
-  T* end() { return m_data + m_size; }
+  T* end() { return J_(m_data) + m_size; }
   __forceinline void removeAtAndCopy(int index) {
     m_size--;
     for (int i = index; i < m_size; ++i) m_data[i] = m_data[i + 1];
@@ -68,9 +70,9 @@ struct hkpCollisionInput {
 };
 __forceinline hkpCollisionAgent* hkpCollisionDispatcher::getNewCollisionAgent(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpContactMgr* mgr) const {
   int ta = a.m_shape->m_type; int tb = b.m_shape->m_type;
-  const unsigned char (*t)[32] = input.m_createPredictiveAgents ? m_agent2TypesPred : m_agent2Types;
-  unsigned char idx = t[ta][tb];
-  return m_agent2Func[idx].m_createFunc(a, b, input, mgr);
+  const unsigned char (*t)[32] = J_(input.m_createPredictiveAgents) ? m_agent2TypesPred : m_agent2Types;
+  int idx = t[ta][tb];
+  return J_(m_agent2Func[idx].m_createFunc)(a, b, input, mgr);
 }
 struct hkpNullAgent { static hkpCollisionAgent* getNullAgent(); };   // 0xa96520
 
