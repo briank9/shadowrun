@@ -1,160 +1,164 @@
-// FUNCTION: 00a94830
+// STATUS: 94.8% stock hkIterativeLinearCastAgent::staticLinearCast; left: load/store order of m_parent and m_shapeKey in the hkCdBody constructor and x87 operand order of three dot3 products
 // FLAGS: /O2 /Gy /GS-
-
-struct hkVec4_a94830 {
-    float x, y, z, w;
+// NAME: hkIterativeLinearCastAgent::staticLinearCast
+// DOES: [Physics] Moves one body along a straight path step by step and reports the first point where it would touch the other body.
+typedef float hkReal;
+#define HK_REAL_MAX 3.40282e+38f
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  hkVector4() {}
+  hkReal& operator()(int i) { return (&x)[i]; }
+  const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
+  __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+};
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) : m_bool(b) {} __forceinline operator bool() const { return m_bool != 0; } __forceinline hkBool& operator=(bool b) { m_bool = b; return *this; } };
+struct hkContactPoint {
+  hkVector4 m_position, m_separatingNormal;
+  __forceinline void operator=(const hkContactPoint& o) { m_position = o.m_position; m_separatingNormal = o.m_separatingNormal; }
+  const hkVector4& getPosition() const { return m_position; }
+  __forceinline void setPosition(const hkVector4& p) { m_position = p; }
+  const hkVector4& getNormal() const { return m_separatingNormal; }
+  hkReal getDistance() const { return m_separatingNormal.w; }
+  __forceinline void setDistance(hkReal d) { m_separatingNormal.w = d; }
+  void setSeparatingNormal(const hkVector4& normal, hkReal dist);                                // 0xa76eb0
+};
+struct hkRotation { hkVector4 m_col[3]; };
+struct hkTransform {
+  hkRotation m_rotation; hkVector4 m_translation;
+  const hkVector4& getTranslation() const { return m_translation; }
+  __forceinline void setTranslation(const hkVector4& v) { m_translation = v; }
+};
+struct hkMotionState {
+  hkTransform m_transform;
+  hkVector4 m_rest[8];
+  hkMotionState() {}
+  hkMotionState(const hkMotionState& o);                                                         // 0xa88c20
+  hkTransform& getTransform() { return m_transform; }
+  const hkTransform& getTransform() const { return m_transform; }
+};
+struct hkShape { int pad[3]; int m_type; int getType() const { return m_type; } };
+struct hkCdBody {
+  const hkShape* m_shape; int m_shapeKey; const void* m_motion; const hkCdBody* m_parent;
+  __forceinline hkCdBody(const hkCdBody* parent, const hkMotionState* ms) { const int k = parent->m_shapeKey; const hkShape* s = parent->m_shape; m_motion = ms; m_shapeKey = k; m_parent = parent; m_shape = s; }
+  const hkShape* getShape() const { return m_shape; }
+  const hkTransform& getTransform() const { return *(const hkTransform*)m_motion; }
+  const hkMotionState& getMotionState() const { return *(const hkMotionState*)m_motion; }
+};
+struct hkCdPoint {
+  hkContactPoint m_contact; const hkCdBody& m_cdBodyA; const hkCdBody& m_cdBodyB;
+  __forceinline hkCdPoint(const hkCdBody& a, const hkCdBody& b) : m_cdBodyA(a), m_cdBodyB(b) {}
+};
+struct hkCdPointCollector {
+  hkReal m_earlyOutDistance;
+  __forceinline hkCdPointCollector() { reset(); }
+  virtual ~hkCdPointCollector() {}
+  virtual void addCdPoint(const hkCdPoint& p) = 0;
+  __forceinline void reset() { m_earlyOutDistance = HK_REAL_MAX; }
+  hkReal getEarlyOutDistance() const { return m_earlyOutDistance; }
+};
+struct hkSimpleClosestContactCollector : hkCdPointCollector {
+  hkBool m_hasHit;
+  hkContactPoint m_hitPoint;
+  __forceinline hkSimpleClosestContactCollector() { reset(); }
+  virtual ~hkSimpleClosestContactCollector() {}
+  virtual void addCdPoint(const hkCdPoint& p);
+  __forceinline void reset() { m_hasHit = false; m_hitPoint.setDistance(HK_REAL_MAX); hkCdPointCollector::reset(); }
+  hkBool hasHit() const { return m_hasHit; }
+  const hkContactPoint& getHitContact() const { return m_hitPoint; }
+};
+struct hkCollisionInput;
+typedef void (__cdecl *GetClosestPointsFunc)(const hkCdBody& a, const hkCdBody& b, const hkCollisionInput& input, hkCdPointCollector& collector);
+struct hkCollisionDispatcher {
+  struct Agent2Entry { GetClosestPointsFunc m_getClosestPointFunc; int pad[4]; };
+  char m_pad0[0x194];
+  unsigned char m_agent2Types[32][32];
+  char m_pad594[0x99c - 0x594];
+  Agent2Entry m_agent2Func[64];
+  __forceinline GetClosestPointsFunc getClosestPointsFunc(int typeA, int typeB) const { return m_agent2Func[m_agent2Types[typeA][typeB]].m_getClosestPointFunc; }
+};
+struct hkCollisionAgentConfig { hkReal m_iterativeLinearCastEarlyOutDistance; int m_iterativeLinearCastMaxIterations; };
+struct hkCollisionInput {
+  const hkCollisionDispatcher* m_dispatcher; hkReal m_tolerance; void* m_filter; void* m_convexListFilter; int m_createPredictiveAgents;
+  hkReal getTolerance() const { return m_tolerance; }
+  void setTolerance(hkReal t) { m_tolerance = t; }
+};
+struct hkLinearCastCollisionInput : hkCollisionInput {
+  hkVector4 m_path;                                                                              // +0x20
+  hkReal m_maxExtraPenetration;                                                                  // +0x30
+  hkReal m_cachedPathLength;                                                                     // +0x34
+  hkCollisionAgentConfig* m_config;                                                              // +0x38
 };
 
-struct hkTransform_a94830 {
-    hkVec4_a94830 r0, r1, r2, r3;
-};
-
-struct hkShape_a94830 {
-    int m_pad0;
-    int m_pad4;
-    int m_pad8;
-    int m_type;
-};
-
-struct hkBody_a94830 {
-    const hkShape_a94830* m_shape;
-    void* m_motion;
-    hkTransform_a94830* m_transform;
-};
-
-struct hkClosestCollector_a94830;
-struct hkLocalInput_a94830 {
-    void* m_dispatcher;
-    float m_maxExtraSeparation;
-    int m_pad8;
-    int m_padC;
-    int m_pad10;
-};
-
-typedef void (__cdecl *hkGetClosestFn_a94830)(const hkBody_a94830&, const hkBody_a94830&, const hkLocalInput_a94830&, hkClosestCollector_a94830&);
-
-struct hkDispatchEntry_a94830 {
-    hkGetClosestFn_a94830 m_getClosestPoints;
-    int m_pad4;
-    int m_pad8;
-    int m_padC;
-    int m_pad10;
-};
-
-struct hkCollisionDispatcher_a94830 {
-    char m_pad0[0x194];
-    unsigned char m_matrix[32][32];
-    char m_pad594[0x99c - 0x594];
-    hkDispatchEntry_a94830 m_entries[32];
-};
-
-struct hkLinearCastParams_a94830 {
-    hkCollisionDispatcher_a94830* m_dispatcher;
-    float m_startPointTolerance;
-    int m_pad8;
-    int m_padC;
-    int m_pad10;
-    int m_pad14;
-    int m_pad18;
-    int m_pad1C;
-    hkVec4_a94830 m_path;
-    float m_tolerance;
-    float m_pad34;
-    float* m_config;
-};
-
-struct hkCdPoint_a94830 {
-    hkVec4_a94830 m_contactPos;
-    hkVec4_a94830 m_normal;
-    float m_distance;
-    const hkBody_a94830* m_bodyA;
-    const hkBody_a94830* m_bodyB;
-};
-
-struct hkCdPointCollector_a94830 {
-    virtual void vf00();
-    virtual void addCdPoint(const hkCdPoint_a94830& pt);
-    float m_earlyOutDistance;
-};
-
-struct hkClosestCollector_a94830 {
-    virtual void addCdPoint(const hkCdPoint_a94830& pt);
-    int m_hasPoint;
-    hkCdPoint_a94830 m_point;
-    hkClosestCollector_a94830() : m_hasPoint(0) { m_point.m_distance = 1e30f; }
-};
-
-void __cdecl hkTransform_set_a94830(hkTransform_a94830* dst, const hkTransform_a94830* src);
-void __cdecl hkCdPoint_scale_a94830(hkCdPoint_a94830* pt, const hkVec4_a94830* delta, float frac);
-
-void __cdecl hk_00a94830(const hkBody_a94830& bodyA, const hkBody_a94830& bodyB, const hkLinearCastParams_a94830& input, hkCdPointCollector_a94830& castCollector, hkCdPointCollector_a94830* startCollector) {
-    hkLocalInput_a94830 localInput;
-    localInput.m_dispatcher = input.m_dispatcher;
-    localInput.m_maxExtraSeparation = input.m_startPointTolerance + input.m_pad34;
-    localInput.m_pad8 = input.m_pad8;
-    localInput.m_padC = input.m_padC;
-    localInput.m_pad10 = input.m_pad10;
-
-    hkClosestCollector_a94830 startCol;
-    hkCollisionDispatcher_a94830* disp = input.m_dispatcher;
-    int idx = disp->m_matrix[bodyA.m_shape->m_type][bodyB.m_shape->m_type];
-    hkGetClosestFn_a94830 fn = disp->m_entries[idx].m_getClosestPoints;
-    fn(bodyA, bodyB, localInput, startCol);
-    if (!startCol.m_hasPoint) {
+// FUNCTION: 00a94830
+void __cdecl hkIterativeLinearCastAgent_staticLinearCast(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkLinearCastCollisionInput& input, hkCdPointCollector& collector, hkCdPointCollector* startCollector)
+{
+  hkSimpleClosestContactCollector startCollector_;
+  hkCollisionInput tmpInput = input;
+  tmpInput.setTolerance(tmpInput.getTolerance() + input.m_cachedPathLength);
+  GetClosestPointsFunc getClosestPoints = input.m_dispatcher->getClosestPointsFunc(bodyA.getShape()->getType(), bodyB.getShape()->getType());
+  getClosestPoints(bodyA, bodyB, tmpInput, startCollector_);
+  if (!startCollector_.hasHit())
+    return;
+  hkCdPoint point(bodyA, bodyB);
+  point.m_contact.m_separatingNormal = startCollector_.getHitContact().getNormal();
+  point.m_contact.setPosition(startCollector_.getHitContact().getPosition());
+  if (point.m_contact.getDistance() < input.getTolerance() && startCollector)
+    startCollector->addCdPoint(point);
+  const hkReal startDistance = startCollector_.getHitContact().getDistance();
+  hkReal pathProjected = input.m_path.dot3(startCollector_.getHitContact().getNormal());
+  const hkReal endDistance = startDistance + pathProjected;
+  if (endDistance > 0.0f)
+    return;
+  if (pathProjected + input.m_maxExtraPenetration >= 0.0f)
+    return;
+  if (startDistance <= input.m_config->m_iterativeLinearCastEarlyOutDistance) {
+    if (startDistance > 0.0f) {
+      const hkReal fraction = startDistance / (startDistance - endDistance);
+      if (fraction > collector.getEarlyOutDistance())
         return;
+      point.m_contact.setDistance(fraction);
+    } else {
+      point.m_contact.setDistance(0.0f);
     }
-    hkCdPoint_a94830 best = startCol.m_point;
-    best.m_bodyA = &bodyA;
-    best.m_bodyB = &bodyB;
-    if (best.m_distance < input.m_startPointTolerance && startCollector) {
-        startCollector->addCdPoint(best);
-    }
-    float proj = input.m_path.x * best.m_normal.x + input.m_path.y * best.m_normal.y + input.m_path.z * best.m_normal.z;
-    if (proj >= 0.0f) {
+    collector.addCdPoint(point);
+    return;
+  }
+  point.m_contact.setDistance(startDistance / (startDistance - endDistance));
+  {
+    hkSimpleClosestContactCollector checkPointCollector;
+    hkMotionState ms = bodyA.getMotionState();
+    hkCdBody moved(&bodyA, &ms);
+    for (int i = input.m_config->m_iterativeLinearCastMaxIterations - 1; i >= 0; i--) {
+      checkPointCollector.reset();
+      {
+        hkVector4 newPosition;
+        newPosition.setAddMul4(bodyA.getTransform().getTranslation(), input.m_path, point.m_contact.getDistance());
+        ms.getTransform().setTranslation(newPosition);
+      }
+      getClosestPoints(moved, bodyB, tmpInput, checkPointCollector);
+      if (!checkPointCollector.hasHit())
         return;
+      {
+        hkReal proj = checkPointCollector.getHitContact().getNormal().dot3(input.m_path);
+        if (proj >= 0.0f)
+          return;
+        proj = -proj;
+        const hkReal dist = checkPointCollector.getHitContact().getDistance();
+        const hkReal t = point.m_contact.getDistance();
+        const hkReal check = t * proj;
+        if (check + dist > proj)
+          return;
+        const hkReal newT = t + dist / proj;
+        if (newT > collector.getEarlyOutDistance())
+          return;
+        point.m_contact.setPosition(checkPointCollector.getHitContact().getPosition());
+        point.m_contact.setSeparatingNormal(checkPointCollector.getHitContact().getNormal(), newT);
+        if (dist <= input.m_config->m_iterativeLinearCastEarlyOutDistance)
+          break;
+      }
     }
-    float dist = best.m_distance - input.m_tolerance;
-    if (dist < 1e-5f) {
-        return;
-    }
-    float targetDist = input.m_config[0];
-    if (dist < targetDist) {
-        float frac = dist / (-proj);
-        if (frac < castCollector.m_earlyOutDistance) {
-            best.m_distance = frac;
-            castCollector.addCdPoint(best);
-        }
-        return;
-    }
-    hkTransform_a94830 workTransform;
-    hkTransform_set_a94830(&workTransform, bodyA.m_transform);
-    hkBody_a94830 workBody = bodyA;
-    workBody.m_transform = &workTransform;
-    float curFrac = 0.0f;
-    int maxIter = *(const int*)(input.m_config + 1);
-    for (int i = maxIter - 1; i >= 0; --i) {
-        workTransform.r3.x = bodyA.m_transform->r3.x + input.m_path.x * curFrac;
-        workTransform.r3.y = bodyA.m_transform->r3.y + input.m_path.y * curFrac;
-        workTransform.r3.z = bodyA.m_transform->r3.z + input.m_path.z * curFrac;
-        workTransform.r3.w = bodyA.m_transform->r3.w + input.m_path.w * curFrac;
-        hkClosestCollector_a94830 stepCol;
-        fn(workBody, bodyB, localInput, stepCol);
-        if (!stepCol.m_hasPoint) {
-            return;
-        }
-        float stepProj = input.m_path.x * stepCol.m_point.m_normal.x + input.m_path.y * stepCol.m_point.m_normal.y + input.m_path.z * stepCol.m_point.m_normal.z;
-        if (stepProj >= 0.0f) {
-            return;
-        }
-        float stepFrac = curFrac + stepCol.m_point.m_distance / (-stepProj);
-        if (stepFrac >= castCollector.m_earlyOutDistance) {
-            return;
-        }
-        curFrac = stepFrac;
-        hkCdPoint_scale_a94830(&best, &stepCol.m_point.m_normal, curFrac);
-        if (stepCol.m_point.m_distance < input.m_config[0]) {
-            break;
-        }
-    }
-    castCollector.addCdPoint(best);
+    collector.addCdPoint(point);
+  }
 }

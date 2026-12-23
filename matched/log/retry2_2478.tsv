@@ -1,0 +1,1 @@
+00acb520	86.0	109	31	/O2 /Gy /GS- /EHs-c- /QIfist	improved from 12.1%: stock addContactPointImpl, same size 876 B; out of reach without inline asm (hkToIntFast: fistp dword, ours qword), which also moves the stack slots
