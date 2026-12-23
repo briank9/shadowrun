@@ -1,0 +1,1 @@
+00586700	100	1200	236	default	improved from 56.9%: MATCH; the string destructor is declared throw() (no -1 state store on the returns), Truncate is __forceinline, and the object used after the map search is a second variable copied before the null test. Seconds estimated, compiles counted

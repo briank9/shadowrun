@@ -1,0 +1,1 @@
+00452c70	100	1200	752	default	improved from 54.4%: MATCH; the release result gets a local in every switch case (this then wins edi), the refuse reason and the state are read again from the global object for the tests, and the start values stand between the state read and the first test. Seconds estimated, compiles counted

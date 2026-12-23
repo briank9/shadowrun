@@ -1,4 +1,5 @@
-// STATUS: 82.4%
+// STATUS: 85.6% - the context parameter is reloaded into ebx after the search loop; order of two float conversions
+// DOES: [Rendering] Draws a mesh part at the detail level that fits its distance from the camera: finds the record whose range holds the distance, then draws the full mesh or that record.
 struct Vec3 { float x, y, z; float LengthSq() const { return x * x + y * y + z * z; } };
 struct Mat43 { float m[12]; };
 inline Vec3 Transform(const Vec3& p, const Mat43& m) {
@@ -68,13 +69,14 @@ void ProgressiveIndexedPrimitive::vf13(Ctx* c, Node* n, int k)
         lod += g_lodBias;
         if (k == g_lodPass)
             lod += count;
-        int const& hi = count;
+        int hi = count;
         if (lod < 0) lod = 0;
         else if (lod > hi) lod = hi;
         if (lod == 0) {
             ApplyCurrentState(c, n, k, fe0, fd0, fea, fec, fe6, fe4);
         } else {
-            ApplyRec(c, n, k, records[lod - 1]);
+            int i2 = lod - 1;
+            ApplyCurrentState(c, n, k, records[i2].data, records[i2].type, records[i2].first, records[i2].last, records[i2].count, records[i2].index);
         }
     }
 }

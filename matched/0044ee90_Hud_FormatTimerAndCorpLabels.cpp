@@ -1,5 +1,6 @@
-// STATUS: 42.9% real size 1249 (TSV 1243), checker and full 42.9, ours 1262, row address and list register allocation differ
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Refreshes the multiplayer score board: writes the match clock, both team names with their scores, and one row per player with name, money, score, ratio, count and percent, and picks the row style for the own player, dropped players and others.
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -71,14 +72,17 @@ struct Range {
 };
 struct TeamRanges { Range local, drop, normal; };
 extern TeamRanges g_ranges[2];    // 0x10f0454
-struct Row { wchar_t columns[13][260]; };
+struct Row { wchar_t columns[13][260]; int value; int team; };
+struct ListHandle {
+    int h;
+    int Item(int i) const { return Wrap_ReadResetSetResult(h, i); }
+};
 struct List {
     int pad0;
-    int h;
+    ListHandle ctl;
     int count;
     Row* rows;
     void Clear();                  // 0x44ed90
-    int Item(int i) { return Wrap_ReadResetSetResult(h, i); }
 };
 struct Player {
     char pad0[0xa4];
@@ -136,49 +140,55 @@ void CSRScoreBoard::Hud_FormatTimerAndCorpLabels()
         IntToWString(&number, teams[team].score);
         label.Append(number.data);
         Xui_SetText(labels[team], label.data);
-        volatile int list = 1;
+        int list = 1;
         if (firstTeam == team) list = 0;
         if (lists[list]) {
             lists[list]->Clear();
             for (int j = 0; j < 16; ++j)
-                g_ranges[team].normal.Show(lists[list]->Item(j));
+                g_ranges[team].normal.Show(lists[list]->ctl.Item(j));
 
             Player* end = players[team].end;
             int i = 0;
             for (Player* p = players[team].begin; p != end; ++p, ++i) {
                 lists[list]->count = players[team].Count();
-                List* l = lists[list];
-                wcscpy_s(l->rows[i].columns[0], 260, p->name.data);
+                Row* rows = lists[list]->rows;
+                int col = 0;
+                wcscpy_s(rows[i].columns[col], 260, p->name.data);
+                ++col;
                 label.Set(L"$");
                 IntToWString(&number, p->money);
                 label.Append(number.data);
-                wcscpy_s(l->rows[i].columns[1], 260, label.data);
+                wcscpy_s(rows[i].columns[col], 260, label.data);
+                ++col;
                 label.Set(L"");
                 IntToWString(&number, p->statF4);
                 label.Append(number.data);
-                wcscpy_s(l->rows[i].columns[2], 260, label.data);
+                wcscpy_s(rows[i].columns[col], 260, label.data);
+                ++col;
                 label.Set(L"");
                 FormatWideStringAlloc(&number, L"%.1f", p->ratio);
                 number.LocalizeDecimal();
                 label.Append(number.data);
-                wcscpy_s(l->rows[i].columns[3], 260, label.data);
+                wcscpy_s(rows[i].columns[col], 260, label.data);
+                ++col;
                 label.Set(L"");
                 IntToWString(&number, p->stat100);
                 label.Append(number.data);
-                wcscpy_s(l->rows[i].columns[4], 260, label.data);
+                wcscpy_s(rows[i].columns[col], 260, label.data);
+                ++col;
                 label.Set(L"");
                 IntToWString(&number, p->percent);
                 label.Append(number.data);
                 label.Append(L"%");
-                wcscpy_s(l->rows[i].columns[5], 260, label.data);
+                wcscpy_s(rows[i].columns[col], 260, label.data);
 
-                int item = lists[list]->Item(i);
-                if (team == localTeam && p->local)
-                    g_ranges[team].local.Show(item);
-                else if ((team == localTeam && p->flag148) || p->dropped)
-                    g_ranges[team].drop.Show(item);
-                else
-                    g_ranges[team].normal.Show(item);
+                int item = lists[list]->ctl.Item(i);
+                if (team == localTeam) {
+                    if (p->local) g_ranges[team].local.Show(item);
+                    else if (p->flag148 || p->dropped) g_ranges[team].drop.Show(item);
+                    else g_ranges[team].normal.Show(item);
+                } else if (p->dropped) g_ranges[team].drop.Show(item);
+                else g_ranges[team].normal.Show(item);
             }
         }
     }

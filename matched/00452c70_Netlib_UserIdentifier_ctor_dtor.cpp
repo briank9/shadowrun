@@ -1,4 +1,5 @@
-// STATUS: 54.4% structure, frame, EH and jump tables match; registers differ (this in ebp vs edi, a/b in edi/ecx vs ecx/ebp) and code=0 re-zero (xor esi,esi) missing
+// STATUS: MATCH
+// DOES: [Network] Refreshes the connection status screen: shows the string for the current connection state, or turns the disconnect or refuse reason into an error code and opens the matching error message.
 void Net_Lock();            // 0x631550
 void Net_Unlock();          // 0x631560
 
@@ -117,28 +118,28 @@ void Session::Update()
         g_net.Update();
         state = g_net.state;
     }
-    if (state == 3)
-        is3 = true;
     unsigned b = 0x16;
     unsigned a = 5;
     User* user = 0;
+    if (g_net.state == 3)
+        is3 = true;
     if (state == 0) {
         ok = true;
         b = g_net.b;
-        if (b == 10)
+        if (g_net.b == 10)
             a = g_net.a;
     }
     f58 = is3;
     if (is3) {
         switch (state) {
-        case 0: Xui_Forward(f54, Xui_Release(h[0])); break;
-        case 5: Xui_Forward(f54, Xui_Release(h[1])); break;
-        case 6: Xui_Forward(f54, Xui_Release(h[2])); break;
-        case 1: Xui_Forward(f54, Xui_Release(h[3])); break;
-        case 2: Xui_Forward(f54, Xui_Release(h[4])); break;
-        case 3: Xui_Forward(f54, Xui_Release(h[5])); break;
-        case 7: Xui_Forward(f54, Xui_Release(h[6])); break;
-        default: Xui_Forward(f54, Xui_Release(h[7])); break;
+        case 0: { int r = Xui_Release(h[0]); Xui_Forward(f54, r); }; break;
+        case 5: { int r = Xui_Release(h[1]); Xui_Forward(f54, r); }; break;
+        case 6: { int r = Xui_Release(h[2]); Xui_Forward(f54, r); }; break;
+        case 1: { int r = Xui_Release(h[3]); Xui_Forward(f54, r); }; break;
+        case 2: { int r = Xui_Release(h[4]); Xui_Forward(f54, r); }; break;
+        case 3: { int r = Xui_Release(h[5]); Xui_Forward(f54, r); }; break;
+        case 7: { int r = Xui_Release(h[6]); Xui_Forward(f54, r); }; break;
+        default: { int r = Xui_Release(h[7]); Xui_Forward(f54, r); }; break;
         }
     }
     else if (ok) {
