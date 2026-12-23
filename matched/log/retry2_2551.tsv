@@ -1,0 +1,1 @@
+00b70e70	46.8	30	1	/O2 /Gy	unchanged: RTM sign confirmed: mov r,imm for the three axis indices (ok1 = 1, ok2 = 2, min = 1) where our compiler gives lea; the rest is x87 load order; RTM not tested on this PC, no variants run
