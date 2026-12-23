@@ -1,0 +1,3 @@
+005fb910	100.0	0	0	default	unchanged: already MATCH
+00a8d380	97.5	1500	31	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	improved from 11.2%: ported twin 00a8d560 (+hk_00a8df20 aabb call, 5-arg process fn, shape-then-key child stores); left: childBody.m_parent store + vtable load after end/m_motion stores (twin diff); stmt perms, ctor, restrict/noalias, pointer joins, knobs, flags all no-ops
+009a0cc0	100.0	1800	24	/O2 /Gy (COMPILER 1310)	improved from 1.9%: MATCH; AK hash-list iterator (sister 009a6c90), Begin via J_(buckets)[0] + J_(this)->Begin(), records as ((Rec*)(out+3))[k], knobs pin on out[1]
