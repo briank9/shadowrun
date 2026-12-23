@@ -1,6 +1,5 @@
-// STATUS: 99.9% one SIB base/index order in the lookup read loop ([ecx+edi+0x10] vs [edi+ecx+0x10])
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <new>
 struct AllocDesc { void* heap; };
 void* __stdcall Mem_AllocWithTlsHeap(unsigned bytes, void* heap); // 004665d0
@@ -37,7 +36,7 @@ template<class T> struct Array {
             T* nd = new (g_allocDesc) T[n];
             if (data) {
                 int c = n < capacity ? n : capacity;
-                while (c) { --c; J_(nd)[c] = data[c]; }
+                while (c) { --c; int k = c; T& d = nd[k]; d = data[k]; }
                 delete[] data;
             }
             data = nd;
@@ -53,7 +52,7 @@ template<class T> struct Array {
             T* nd = new (g_allocDesc) T[n];
             if (data) {
                 int c = n < capacity ? n : capacity;
-                while (c) { --c; nd[c] = data[c]; }
+                while (c) { --c; int k = c; T& d = nd[k]; d = data[k]; }
                 delete[] data;
             }
             data = nd;
@@ -141,7 +140,7 @@ void LightingEnv::vf01(Stream* s, const Version& ver, Ctx* ctx)
         s->Read(entries[i].second, 8);
         entries[i].names.Resize(4);
         for (int j = 0; j < 4; ++j)
-            ReadString(s, &entries[i].names[j]);
+            ReadString(s, &entries[i].names.data[j]);
         s->Read(&entries[i].color, 16);
         ReadValues(s, &entries[i].values);
     }
@@ -149,8 +148,8 @@ void LightingEnv::vf01(Stream* s, const Version& ver, Ctx* ctx)
     s->Read(&n, 4);
     lookup.Resize2(n);
     for (int i = 0; i < n; ++i) {
-        s->Read(&lookup[i].a, 8);
-        s->Read(&lookup[i].value, 16);
+        s->Read(&lookup.data[i].a, 8);
+        s->Read(&lookup.data[i].value, 16);
     }
     if ((ver.v & 0xfff00000) >= 0x400000) {
         s->Read(v2c, 12);

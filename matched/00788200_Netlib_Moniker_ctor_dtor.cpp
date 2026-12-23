@@ -1,4 +1,6 @@
-// STATUS: 53.6% - unneeded volatile removed; Frame tick. Switch and session update layout, stack offsets and countdown branch differ.
+// STATUS: MATCH
+// DOES: [Network] Runs one application frame: updates timers, players and searches, advances the online session and its start countdown, then sleeps to hold about 60 frames per second.
+// The align(64) pointer only sets the frame alignment; the *Locals structs keep the original frame order.
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);
@@ -37,7 +39,7 @@ struct Worker {
   virtual void Stop(int t);
 };
 
-struct HandleEntry { Worker* obj; unsigned tag; };
+struct __declspec(align(8)) HandleEntry { Worker* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
 __forceinline Worker* Resolve(HandleEntry* p, const unsigned& h) {
@@ -65,7 +67,8 @@ struct NameBase {
 };
 struct IdBase { union { __int64 al; struct { int lo, hi; }; }; };
 struct UserId : NameBase, IdBase {
-  UserId() {
+  UserId() {}
+    void Clear() {
     vptr = &NameBase_vftable;
     name.c[0] = 0;
     vptr = &UserId_vftable;
@@ -115,7 +118,7 @@ struct Bitstream {
 };
 struct Snapshot {
     char pad[0x60];
-    Snapshot();                                        // 0x7313c0
+    void Construct();                                        // 0x7313c0
     bool Capture();                                    // 0x9526e0
     void Dirty();                                      // 0x951b70
     void PushConfig();                                 // 0x951b90
@@ -192,7 +195,9 @@ struct QuickMatch { bool active; void Update(); };
 struct Search { bool active; void Update(); };
 extern QuickMatch g_quick;
 extern Search g_search;
-struct Filter { unsigned __int64 a, b; int c; };
+struct Quad { int v[4]; };
+static const Quad g_noKey = {{0, 0, 0, 0}};   // 0xf621b4
+struct Filter { Quad q; int c; void Clear() { q = g_noKey; c = 0; } };
 struct Text { char pad[0x10]; bool IsBlank(); };
 struct Network {
     char pad[4]; bool active;
@@ -234,14 +239,28 @@ struct Application {
 #pragma pack(pop)
 #undef V4
 
+// Large locals in their original frame order.
+struct BigLocals {
+    Snapshot snapshot;
+    int unused;
+    Filter filter;
+    UserId id;
+    BigLocals() {}
+};
+// Small locals in their original frame order.
+struct SmallLocals { double now; int unused; int record; };
+inline LocalUser* LocalPlayer() { int i = g_slots->current; return g_users[i]; }
 // FUNCTION: 00788200
 void Application::Tick()
 {
+    BigLocals big;
+    SmallLocals sm;
     g_damped0->Update();
     g_damped1->Update();
-    double start = Now();
-    double now = g_damped1->t;
-    float delta = (float)(now - previous);
+    __int64 startCount = w_QueryPerformanceCounter();
+    double start = Math_ScaleInt64ToFloat(startCount);
+    sm.now = g_damped1->t;
+    float delta = (float)(sm.now - previous);
     TlsGetValue(g_tlsIndex);
     InterlockedDecrement(&g_workerCount);
     do {
@@ -265,7 +284,8 @@ void Application::Tick()
         if (g_netMode) {
             switch (g_netMode) {
             case 7: next = 2; break;
-            case 1: case 5: case 6: next = 5; break;
+            case 1: next = 5; break;
+            case 5: case 6: next = 5; break;
             case 2: case 3: case 4: next = 3; break;
             case 0: next = 4; break;
             }
@@ -283,7 +303,8 @@ void Application::Tick()
             }
             if (g_session.Host()) {
                 if (g_netMode && g_sessionType == 1) {
-                    Snapshot snapshot;
+                    Snapshot& snapshot = big.snapshot;
+                    snapshot.Construct();
                     Bitstream stream(0x200, 0, 0);
                     if (snapshot.Capture()) {
                         snapshot.Dirty();
@@ -295,8 +316,8 @@ void Application::Tick()
                     }
                 }
                 if (info->phase) {
-                    int record = 0;
-                    g_session.AuthorizeRecord(&record);
+                    sm.record = 0;
+                    g_session.AuthorizeRecord(&sm.record);
                 }
                 Clients* clients = g_session.GetClients();
                 for (ClientNode* iter = clients->head; iter != &clients->end;) {
@@ -319,11 +340,12 @@ void Application::Tick()
                         if (target == state && g_service && CanProceed()) SetState(&g_nextState);
                     } else if (info->active) {
                         float left = info->remaining - delta;
-                        if (left > 0.0f) g_session.SetCountdown(1, left);
-                        else if (target == state && g_service && CanProceed() && !info->pending) {
-                            g_session.SetCountdown(0, 0.0f);
-                            SetState(&g_nextState);
-                        }
+                        if (left <= 0.0f) {
+                            if (target == state && g_service && CanProceed() && !info->pending) {
+                                g_session.SetCountdown(0, 0.0f);
+                                SetState(&g_nextState);
+                            }
+                        } else g_session.SetCountdown(1, left);
                     }
                 }
             }
@@ -337,7 +359,8 @@ void Application::Tick()
                         g_session.AuthorizeSlot(&slot);
                     }
                 } else {
-                    Moniker player(&g_users[g_slots->current]->name);
+                    LocalUser* local = LocalPlayer();
+                    Moniker player(&local->name);
                     if (g_session.Contains(&player) && !g_offline) {
                         GameUser* user = g_session.Find(&player);
                         if (CanProceed() && !info->pending && user->slot != (int)0x80000000 &&
@@ -348,14 +371,15 @@ void Application::Tick()
                 }
             }
         }
-        Network* net = g_network;
+        Network* __restrict net = g_network;
         if (!g_netMode || g_offline) {
             if (g_status->busy) next = 5;
             else {
                 if (mode != 4) Reset();
                 next = 4;
                 if (!type && !net->HasEntries()) {
-                    Filter filter = {0, 0, 0};
+                    Filter& filter = big.filter;
+                    filter.Clear();
                     if (!net->active) {
                         net->Start(&g_enum, filter);
                         if (!name.IsBlank()) net->SetName(&name);
@@ -368,15 +392,17 @@ void Application::Tick()
         if (type == 1 && g_slots->capacity >= 4 && g_slots->count < 1) Notify();
     }
     if (change != g_invalid) Changed(change);
-    if (now - g_lastUpdate > 2.0) {
+    if (sm.now - g_lastUpdate > 2.0) {
+        float stamp = (float)sm.now;
         changed = true;
-        g_lastUpdate = (float)now;
+        g_lastUpdate = stamp;
     }
     Accumulate(delta);
     g_bus.ReleaseChannels();
     {
         ScopedLock lock(&g_workerCS);
-        Resolve(&g_HandleTable[hWorker & 0xffff], hWorker)->Stop(-1);
+        __declspec(align(64)) Worker* worker = Resolve(&g_HandleTable[hWorker & 0xffff], hWorker);
+        worker->Stop(-1);
     }
     Update();
     {
@@ -392,16 +418,19 @@ void Application::Tick()
                     int value = 6;
                     if (g_netMode == 7 && g_sessionType == 3) value = 7;
                     if (g_override) value = 9;
-                    __declspec(align(64)) UserId id(g_slots->ids[i]);
+                    UserId& id = big.id;
+                    const UserId& from = g_slots->ids[i];
+                    id.Init(&from, from);
                     status->Update(id, value);
                 }
             }
         }
     }
     FinishFrame();
-    double end = Now();
+    __int64 endCount = w_QueryPerformanceCounter();
+    double end = Math_ScaleInt64ToFloat(endCount);
     double remaining = 0.016666 - (end - start);
     if (remaining > 0.0)
         Sleep((unsigned long)(remaining * 1000.0));
-    previous = now;
+    previous = sm.now;
 }

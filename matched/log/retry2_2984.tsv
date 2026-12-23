@@ -1,0 +1,1 @@
+00788200	100.0	1369	29	default	improved from 53.6%: MATCH; align(64) register pointer for the frame, slot structs, restrict net, inline LocalPlayer accessor for the rotation
