@@ -1,0 +1,2 @@
+00a81af0	100.0	90	6	/O2 /Gy /GS-	improved from 12.3%: MATCH, hkBoxBoxAgent::createBoxBoxAgent stock form; tol >= (float)(radius*1.999f); constant fixed after constcheck
+00b525c0	100.0	40	2	/O2 /Gy /GS-	improved from 16.0%: MATCH, hkObjectCopier::copyObject stock form; padUp static noinline body (from 00b513a0) in the same file gives eax=0x10
