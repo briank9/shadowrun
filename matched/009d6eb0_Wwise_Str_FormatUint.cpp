@@ -1,69 +1,156 @@
-// FUNCTION: 009d6eb0
-// STATUS: PARTIAL
+// STATUS: 80.4% Src::StartStream; SetPosition zero args (xor eax vs cached ebx), register rotations around swprintf/Prepare
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-#include <wchar.h>
-struct StreamMgr {
+// CAkSrcFileBase::StartStream-like: read the source descriptor, create the auto stream by id or name,
+// set its name, optionally seek to the loop start, then process the first buffer.
+typedef unsigned char AkUInt8;
+typedef unsigned short AkUInt16;
+typedef unsigned long AkUInt32;
+typedef __int64 AkInt64;
+typedef int AKRESULT;
+enum AkMoveMethod { AK_MoveBegin = 0 };
+template<class T> inline T J_(T x) { return x ? x : x; }
+typedef unsigned short wchar_t;
+
+extern "C" __declspec(dllimport) int __cdecl swprintf(wchar_t* buf, const wchar_t* fmt, ...);
+
+struct Desc {
+    AkUInt32 f00;
+    AkUInt32 name;
+    AkUInt32 id;
+    AkUInt32 f0c;
+    AkUInt32 type : 5;
+    AkUInt32 bLang : 1;
+};
+struct AkFmt { AkUInt32 uSampleRate; AkUInt32 uBits; };
+struct Node { char pad[0x1c]; AkUInt32 f0 : 6; AkUInt32 bLoop : 1; AkFmt fmt; };
+inline bool IsLoop(const Node* n) { return n->bLoop; }
+struct Ctx {
+    char pad0[0x64];
+    Node* m_pCur;                // 0x64
+    char pad68[0x48];
+    AkUInt8 m_priority;          // 0xb0
+    char padb1[0x1b];
+    AkUInt16 m_cc;               // 0xcc
+    char padce[0xe];
+    AkUInt32 m_dc;               // 0xdc
+    AkUInt32 m_e0;               // 0xe0
+    AKRESULT ReadNext(Desc* d);
+    AkFmt* GetFmt() { return &m_pCur->fmt; }
+};
+struct Heur {
+    float fThroughput;
+    AkUInt32 uLoopStart;
+    AkUInt32 uLoopEnd;
+    AkUInt32 uMinNumBuffers;
+    AkUInt8 priority;
+};
+struct FSFlags {
+    AkUInt32 uCompanyID;
+    AkUInt32 uCodecID;
+    AkUInt32 uCustomParamSize;
+    void* pCustomParam;
+    bool bIsLanguageSpecific;
+};
+struct IAkAutoStream {
+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+    virtual void SetStreamName(const wchar_t* name);
+    virtual void v14();
+    virtual AKRESULT Start();
+    virtual void v1c(); virtual void v20();
+    virtual AKRESULT SetPosition(AkInt64 offset, int method, AkInt64* real);
+};
+struct IAkStreamMgr {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
     virtual void v10(); virtual void v14();
-    virtual int OpenById(int id, void* a, void* b);
-    virtual int OpenByName(int id, void* a, void* b);
+    virtual AKRESULT CreateAutoId(AkUInt32 id, FSFlags* flags, const Heur& h, void* buf, IAkAutoStream*& out);
+    virtual AKRESULT CreateAutoName(const wchar_t* name, FSFlags* flags, const Heur& h, void* buf, IAkAutoStream*& out);
 };
-extern StreamMgr* g_pStreamMgr;
-struct StrSink {
+extern IAkStreamMgr* g_pStreamMgr;
+
+struct Src {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void Set(const wchar_t* s);
-    virtual void v14();
-    virtual void Done();
+    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
+    virtual AKRESULT Prepare(AkUInt16 n);
+    int pad4[2];
+    Ctx* m_pCtx;                 // 0x0c
+    int pad10[5];
+    IAkAutoStream* m_pStream;    // 0x24
+    int pad28;
+    AkUInt32 m_2c;               // 0x2c
+    AkUInt32 m_30;               // 0x30
+    int pad34;
+    AkUInt32 m_38;               // 0x38
+    AkUInt8 pad3c;
+    AkUInt8 m_3d;                // 0x3d
+    AkUInt8 pad3e[2];
+    int pad40[4];
+    AkUInt32 m_50;               // 0x50
+    void Advance();              // 0x9d61a0
+    AKRESULT ProcessFirst();     // 0x9d6290
+    AKRESULT StartStream();
 };
-struct Sub100 { char pad[0x1c]; unsigned int f1c; unsigned int f20; unsigned int f24; };
-struct Inner0c { char pad[0x64]; Sub100* p64; char pad68[0x48]; unsigned char fb0; char padb1[0x2b]; int fdc; int fe0; };
-struct Reader {
-    char pad00[0x0c];
-    Inner0c* p0c;
-    char pad10[0x14];
-    StrSink* p24;
-    char pad28[0x08];
-    int f30; int f34; int f38;
-    char pad3c; unsigned char f3d;
-    int FormatUint();
-};
-extern "C" int __cdecl Parser_ReadTokenResult();
-extern "C" int __cdecl Stream_ReadNextSliceDescriptor(int* a, int* b, unsigned int* c, unsigned int* d);
-int Reader::FormatUint() {
-    if (f3d) return Parser_ReadTokenResult();
-    int l28 = 0, l24 = -1;
-    unsigned int l2c = 0, l1c = 0;
-    if (Stream_ReadNextSliceDescriptor(&l28, &l24, &l2c, &l1c) == 1 && (l28 != 0 || l24 != -1)) {
-        Inner0c* i3 = p0c;
-        Sub100* s = i3->p64;
-        if (s) {
-            float params[4];
-            params[3] = 0.0f;
-            float fv = (float)s->f20;
-            params[1] = 0.0f;
-            params[2] = 0.0f;
-            params[0] = fv * (float)((s->f24 >> 10) & 0x1f) * 0.001f;
-            struct OpenOpts { unsigned char b0; int a, b, c, d; unsigned char b1; } opts;
-            opts.b0 = i3->fb0;
-            if ((s->f1c >> 6) & 1) { f30 = i3->fdc; f38 = i3->fe0; }
-            opts.b1 = (unsigned char)((l1c >> 5) & 1);
-            wchar_t* str = (wchar_t*)(l2c >> 16);
-            opts.a = 0; opts.c = 0; opts.d = 0;
-            opts.b = (int)str;
-            int r;
-            if (l28 == 0) r = g_pStreamMgr->OpenById(l24, &opts, params);
-            else r = g_pStreamMgr->OpenByName(l28, &opts, params);
-            if (r == 1) {
-                wchar_t buf[16];
-                const wchar_t* out = str;
-                if (!out) { swprintf(buf, L"%u", opts.c); out = buf; }
-                p24->Set(out);
-                p24->Done();
-                return Parser_ReadTokenResult();
-            }
-            return r;
-        }
+
+// FUNCTION: 009d6eb0
+AKRESULT Src::StartStream()
+{
+    if (m_3d)
+        return ProcessFirst();
+    Desc d;
+    if (m_pCtx->ReadNext(&d) != 1 || (d.name == 0 && d.id == (AkUInt32)-1))
+        return 2;
+    AkFmt* fmt = m_pCtx->GetFmt();
+    if (!fmt)
+        return 2;
+    AkUInt16 uMax = m_pCtx->m_cc;
+    Heur h;
+    h.uMinNumBuffers = 0;
+    h.fThroughput = (float)((fmt->uBits >> 10) & 0x1f) * (float)fmt->uSampleRate * 0.001f;
+    h.uLoopStart = 0;
+    h.uLoopEnd = 0;
+    bool bSeek = false;
+    h.priority = m_pCtx->m_priority;
+    if (IsLoop(m_pCtx->m_pCur)) {
+        m_30 = m_pCtx->m_dc;
+        m_38 = m_pCtx->m_e0;
+        bSeek = m_30 != 0 && m_38 != 0;
     }
-    return 2;
+    FSFlags fl;
+    fl.uCompanyID = 0;
+    fl.uCodecID = d.f00 >> 16;
+    fl.uCustomParamSize = 0;
+    fl.pCustomParam = 0;
+    fl.bIsLanguageSpecific = d.bLang;
+    AKRESULT r;
+    if (d.name == 0)
+        r = g_pStreamMgr->CreateAutoId(d.id, &fl, h, 0, m_pStream);
+    else
+        r = g_pStreamMgr->CreateAutoName((const wchar_t*)d.name, &fl, h, 0, m_pStream);
+    if (r != 1)
+        return r;
+    const wchar_t* name = (const wchar_t*)d.name;
+    wchar_t buf[12];
+    if (name == 0) {
+        swprintf(buf, L"%u", J_(d.id));
+        name = buf;
+    }
+    m_pStream->SetStreamName(name);
+    if (bSeek) {
+        r = Prepare(uMax);
+        if (r != 1)
+            return r;
+        AkUInt32 pos = m_38;
+        AkInt64 real;
+        if (m_pStream->SetPosition(pos, 0, &real) != 1)
+            return 2;
+        m_50 = m_2c;
+        Advance();
+        if (m_50 == 0)
+            m_50 = pos - (AkUInt32)real;
+        m_pStream->Start();
+        return 1;
+    }
+    m_pStream->Start();
+    return ProcessFirst();
 }
