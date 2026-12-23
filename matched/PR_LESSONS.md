@@ -4,6 +4,17 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2530: retry2 1640,1779,2162,2717,2796: 6 matches; 00aff990 rebuilt
+
+- Havok x87 functions: write the stock transform bodies with plain `hkReal v0 = v(0)`, then scan 0 to 40 unused `const hkReal& zuK = g_unusedReal;` at the function start. This solved 00b02080 (1) and 00b02430 (19).
+- Very large functions: `const double v1, v0, v2` in the order the original loads them gives `fld y; fld x; fld z; fmul st,st(n)`. Share these doubles between two transforms to keep the values on the x87 stack.
+- Give each call site its own copy of setMul4, dot3 or the transform. One shared inline often cannot fit every site.
+- `fstp tmp; fld tmp; fstp a.x` after `fabs` comes from an inline `float fabsf(float)` with the cast inside, used in a 3-step loop over the components.
+- The order of the x87 cleanup blocks at a loop end follows the source: nested `if (a) { if (b) call(); }` differs from two `continue`s.
+- `jl` against a table end address means an integer index loop (`i < 7`); a pointer loop gives `jb`.
+- A sign value that stays on the x87 stack is the float returned by the helper, not a reload of `contact.sign`.
+- Long virtual calls: binding one argument to a reference first, or a small forced inline around the call, changes the ebx/edi choice and the position of the vtable load.
+
 ## PR 2529: retry2 2454,2487,2506,2619,2724,2793: 5 matches
 
 - Extra reference without code: `r = rdtsc; if ((int)r > 0) { _ReadWriteBarrier(); lo = r; } else { _ReadWriteBarrier(); lo = r; }`. cl merges the equal arms only after it has chosen stack slots, so `lo` counts one more reference. This fixed the slot order in 00ac4e30.
