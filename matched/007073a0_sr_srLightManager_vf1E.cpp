@@ -1,4 +1,4 @@
-// STATUS: 94.8% entry fields indexed straight from the member each time (table[h & 0xffff].Bit(9) ... no Entry* local) gives the orig mov eax,[esi+ecx]; add esi,ecx; left: this/a ebx<->edi swap only
+// STATUS: MATCH
 struct CRITICAL_SECTION_ { int d[6]; long cnt; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_* cs);
@@ -66,7 +66,7 @@ struct srLightManager {
 };
 
 // FUNCTION: 007073a0
-void srLightManager::vf1E(Actor* a, Info* b, Sink* c) {
+void srLightManager::vf1E(Actor* a, Info* b, Sink* volatile c) {
   int h = b->h;
   if (!(h & 0x80000000) && !Busy() && !IsBusy(h)) {
     ReadLock lock(&cs);

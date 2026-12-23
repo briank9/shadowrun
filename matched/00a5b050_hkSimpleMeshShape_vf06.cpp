@@ -1,58 +1,63 @@
-// STATUS: WIP
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+typedef float hkReal;
 
-struct __declspec(align(16)) hkVector4_a5b {
-    float x, y, z, w;
-    void __thiscall setTransformedPos(const void* t, const hkVector4_a5b& v); // 0xb3bfa0
+struct hkTransform;
+
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+    __forceinline void setAll3(hkReal a) { x = a; y = a; z = a; w = 0.0f; }
+    __forceinline void setMin4(const hkVector4& a, const hkVector4& b) {
+        x = a.x < b.x ? a.x : b.x;
+        y = a.y < b.y ? a.y : b.y;
+        z = a.z < b.z ? a.z : b.z;
+        w = a.w < b.w ? a.w : b.w;
+    }
+    __forceinline void setMax4(const hkVector4& a, const hkVector4& b) {
+        x = a.x > b.x ? a.x : b.x;
+        y = a.y > b.y ? a.y : b.y;
+        z = a.z > b.z ? a.z : b.z;
+        w = a.w > b.w ? a.w : b.w;
+    }
+    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
+    void setTransformedPos(const hkTransform& t, const hkVector4& v);   // 0xb3bfa0
 };
 
-struct hkAabb_a5b {
-    hkVector4_a5b m_min;
-    hkVector4_a5b m_max;
+struct hkAabb {
+    hkVector4 m_min;
+    hkVector4 m_max;
 };
 
-struct hkSimpleMeshShape_a5b {
-    char pad0[0x18];
-    hkVector4_a5b* m_verts; // 0x18
-    int m_numVerts;         // 0x1c
-    char pad20[0x3c - 0x20];
-    float m_radius;         // 0x3c
+template<class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags; int getSize() const { return m_size; } const T& operator[](int i) const { return m_data[i]; } };
 
-    void getAabb(const void* t, float tolerance, hkAabb_a5b& out);
+#define HK_REAL_MAX 3.40282e+38f
+
+class hkSimpleMeshShape {
+public:
+    virtual ~hkSimpleMeshShape();
+    char pad4[0x14];
+    hkArray<hkVector4> m_vertices;   // 0x18
+    char pad24[0x3c - 0x24];
+    hkReal m_radius;                 // 0x3c
+
+    void getAabb(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const;
 };
 
 // FUNCTION: 00a5b050
-void hkSimpleMeshShape_a5b::getAabb(const void* t, float tolerance, hkAabb_a5b& out) {
-    const float FLT_MAX_VAL = 3.402823466e+38f;
-    out.m_min.x = FLT_MAX_VAL;
-    out.m_min.y = FLT_MAX_VAL;
-    out.m_min.z = FLT_MAX_VAL;
-    out.m_min.w = 0.0f;
-    out.m_max.x = -FLT_MAX_VAL;
-    out.m_max.y = -FLT_MAX_VAL;
-    out.m_max.z = -FLT_MAX_VAL;
-    out.m_max.w = 0.0f;
-
-    for (int i = 0; i < m_numVerts; ++i) {
-        hkVector4_a5b v;
-        v.setTransformedPos(t, m_verts[i]);
-        out.m_min.x = (v.x <= out.m_min.x) ? v.x : out.m_min.x;
-        out.m_min.y = (v.y <= out.m_min.y) ? v.y : out.m_min.y;
-        out.m_min.z = (v.z <= out.m_min.z) ? v.z : out.m_min.z;
-        out.m_min.w = (v.w <= out.m_min.w) ? v.w : out.m_min.w;
-        out.m_max.x = (out.m_max.x <= v.x) ? v.x : out.m_max.x;
-        out.m_max.y = (out.m_max.y <= v.y) ? v.y : out.m_max.y;
-        out.m_max.z = (out.m_max.z <= v.z) ? v.z : out.m_max.z;
-        out.m_max.w = (out.m_max.w <= v.w) ? v.w : out.m_max.w;
+void hkSimpleMeshShape::getAabb(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const {
+    out.m_min.setAll3(HK_REAL_MAX);
+    out.m_max.setAll3(-HK_REAL_MAX);
+    for (int i = 0; i < m_vertices.getSize(); i++) {
+        hkVector4 v;
+        v.setTransformedPos(localToWorld, m_vertices[i]);
+        out.m_min.setMin4(out.m_min, v);
+        out.m_max.setMax4(out.m_max, v);
     }
-
-    float r = m_radius + tolerance;
-    out.m_min.x -= r;
-    out.m_min.y -= r;
-    out.m_min.z -= r;
-    out.m_min.w -= r;
-    out.m_max.x += r;
-    out.m_max.y += r;
-    out.m_max.z += r;
-    out.m_max.w += r;
+    hkVector4 tol4;
+    tol4.setAll(m_radius + tolerance);
+    out.m_min.sub4(tol4);
+    const hkReal& d0 = tol4.x;  // no code: fixes the x87 operand order of the m_max.x add
+    out.m_max.add4(tol4);
 }

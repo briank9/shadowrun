@@ -1,0 +1,3 @@
+0084e570	100.0	1500	15	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 86.4%: MATCH; volatile handle copy as union with unsigned __int64 (natural 8-align, keeps ebp) + case 6/9 first and if(R==0) mode=2; else mode=4;
+00b6e4f0	91.8	1700	30	/O2 /Gy /EHsc /GS	improved from 51.0%: stock calcEngineInfo signature, a*(dRpm*dRpm) quadratic, J_ on first transmission rpm read; left: x87 rounding temps in swapped dead param home slots (0x14/0x18)
+00a5b050	100.0	600	5	/O2 /Gy /GS-	improved from 31.5%: MATCH; stock hkSimpleMeshShape::getAabb (setAll3 w=0, out-of-line setTransformedPos, setMin4/setMax4, tol4 sub4/add4) copied from sister 00a719d0 + one unused const hkReal& ref before add4

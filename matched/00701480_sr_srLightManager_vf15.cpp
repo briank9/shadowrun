@@ -1,4 +1,4 @@
-// STATUS: 84.4% only the inlined RemoveAt shift loop differs: original "sub ecx,1" (ours add ecx,-1) and lea-before-load [edx+4*eax] (ours folds +4 into the load); rest identical
+// STATUS: MATCH
 struct CRITICAL_SECTION_ { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_* cs);
@@ -87,8 +87,9 @@ void srLightManager::vf15(Light* l) {
   Detach(l);
   int i = lights.IndexOf(l);
   if (i >= 0 && i < lights.count) {
-    for (; i < lights.count - 1; i++) lights.data[i] = lights.data[i + 1];
-    lights.count--;
+    PtrVec* v = &lights;
+    for (; i < v->count - 1; i++) v->data[i] = v->data[i + 1];
+    v->count--;
     l->Release();
   }
 }
