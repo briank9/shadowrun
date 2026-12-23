@@ -1,0 +1,1 @@
+00744440	100	237	583	default	improved from 98.0%: MATCH; value join on the loaded bool, if (!J_(entries[i]->info->active)); the other 582 variants were not needed

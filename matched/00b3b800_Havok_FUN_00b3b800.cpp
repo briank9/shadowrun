@@ -1,4 +1,5 @@
 // STATUS: 26.3% structure, stack slots and calls identical (13 masked differences); left: three RTM mov r,imm where our compiler gives lea, and the x87 load order of four additions
+// NOTE: compiler evidence (Dec 23): the original has no constant built with lea from a known register in 0x00a40000-0x00bc0000 (about 11,800 functions), the SP1-built game code has about 100, so this library code is very likely VS2005 RTM. 105 forms of the index choice alone (small test file) under SP1 did not give the original form. RTM itself is not tested for this file.
 // FLAGS: /O2 /Gy
 #include <math.h>
 typedef float hkReal;

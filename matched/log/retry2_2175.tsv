@@ -1,0 +1,1 @@
+006f2010	100	197	375	default	improved from 73.2%: MATCH; the original keeps copy.s in a register across the Load call: a local taken before the call plus __assume(copy.s == cs) after it gives that without code; three path strings corrected too

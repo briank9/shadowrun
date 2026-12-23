@@ -1,4 +1,6 @@
-// STATUS: 37.6% dead UserId temp at [esp+0x28] (vptr/lo/hi/name[0] stores kept in orig) not reproduced: frame 0x60 short, self-check cmp extra
+// STATUS: 94.6% length exact; left: f1608=0 and the vptr store of the dead UserId temp are scheduled in another order, one spill slot [esp+20] instead of [esp+1c]
+// NOTE: no-code knob: the local struct tw (two UserId buffers built with placement new, only the second one escapes) keeps the dead stores of the first UserId that the original also has; the real source is probably dest = UserId().
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };
@@ -16,16 +18,20 @@ extern LogChannel* g_partyCh2;   // 0x193f860
 extern char NameBase_vftable;                 // 0xf0afd4
 extern char UserId_vftable;                   // 0xf0afe0
 
+inline void* operator new(unsigned, void* p) { return p; }
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct NameStr {
     virtual void Update();
     char buf[0x40];
     const char* CStr() { if (!buf[0]) Update(); return buf; }
     NameStr() {}
 };
-struct IdBase { union { __int64 al; struct { int lo, hi; }; }; };
+struct IdBase { union { __int64 al; unsigned __int64 ual; struct { int lo, hi; }; }; };
 struct UserId : NameStr, IdBase {
-    UserId() { buf[0] = 0; lo = 0; hi = 0x80000000; }
-    UserId& operator=(const UserId& o) { if (this != &o) { al = o.al; buf[0] = 0; } return *this; }
+    virtual void Update();
+    UserId() { lo = 0; buf[0] = 0; hi = 0x80000000; }
+    UserId& operator=(const UserId& o) { al = o.al; buf[0] = 0; return *this; }
 };
 
 struct TimeStamp {
@@ -37,8 +43,8 @@ TimeStamp __cdecl w_timeGetTime();               // 0x6325a0
 
 struct Pipe;
 struct Msg {
-    char d[0x174];
-    Msg(Pipe* p, const UserId& u, const int& kind, const NameStr& a1, const NameStr& a2,
+    char d[0x188];
+    Msg(Pipe* p, const UserId& u, const int& kind, int a1, const NameStr& a2,
         const NameStr& a3, bool f1, bool f2);   // 0x690700
 };
 struct Pipe {
@@ -62,16 +68,19 @@ struct UserIdentifier {
     bool f1608;                                  // +0x1608
     char pad_1609[0x1610 - 0x1609];
     UserId dest;                                 // +0x1610
+    void SetDest(const UserId& u) { dest = u; }
+    void SetDestV(UserId u) { dest = u; }
+    void SetDef(const UserId& u = UserId()) { dest = u; }
+    static UserId MakeId() { return UserId(); }
     UserId GetLeaderId();                        // 0x6912e0
-    void ctor_dtor(NameStr& a1, NameStr& key, NameStr& game, bool flag);
+    void ctor_dtor(int a1, NameStr& key, NameStr& game, bool flag);
 };
 
 // FUNCTION: 00691400
-void UserIdentifier::ctor_dtor(NameStr& a1, NameStr& key, NameStr& game, bool flag)
+void UserIdentifier::ctor_dtor(int a1, NameStr& key, NameStr& game, bool flag)
 {
-    dest = UserId();
-    f1608 = false;
-    Pipe* pipe = auth->pipe;
+    struct { char t[sizeof(UserId)]; char r[sizeof(UserId)]; } tw; dest = *new (tw.t) UserId; f1608 = false;
+    Authority* au = auth; Pipe* pipe = au->pipe;
     if (!pipe->IsBroken()) {
         LogChannel* ch = g_partyCh;
         if (!ch) {
@@ -87,7 +96,8 @@ void UserIdentifier::ctor_dtor(NameStr& a1, NameStr& key, NameStr& game, bool fl
         if (ch->Enabled())
             Log_FormatMessage(ch, "Leader sending party destination request to join game at %s, key %s, to authority at %s",
                               game.CStr(), key.CStr(), auth->CStr());
-        Msg m(pipe, GetLeaderId(), 1, a1, key, game, false, flag);
+        const int kind = 1;
+        Msg m(pipe, *new (tw.r) UserId(GetLeaderId()), kind, a1, key, game, false, flag);
         pipe->Send(&m);
         waiting = true;
         deadline.lo = w_timeGetTime().lo + 10000;

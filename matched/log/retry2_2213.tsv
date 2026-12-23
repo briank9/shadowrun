@@ -1,0 +1,1 @@
+00951e80	88.0	288	426	/O2 /Gy /EHsc	improved from 56.7%: length exact; b9 read into a local char and sentinel getters of the form r = -1; if (v != S) r = v; left: min and avg sentinel tests and the argument registers after them; stopped by the hard-stop counter at 588 because three script runs crashed before compiling (162 counted, not compiled)

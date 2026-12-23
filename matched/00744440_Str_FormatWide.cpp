@@ -1,4 +1,5 @@
-// STATUS: 98.0% only the team-scan block: entries[i] value/address in ecx/edx swapped (orig value edx, address ecx); fixed so far by J_ on 3 args + named p in both dtors
+// STATUS: MATCH
+// NOTE: no-code knob: J_() value joins (x ? x : x) steer the register choice.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -80,7 +81,7 @@ void __stdcall Str_FormatWide(EntryVec& entries, Output* out)
         done = true;
         int n = entries.GetCount();
         for (int i = 0; i < n; ++i) {
-            if (!entries[i]->info->active) continue;
+            if (!J_(entries[i]->info->active)) continue;
             int team = entries[i]->info->team;
             if (team != out->count + 1) continue;
             bool duplicate = false;

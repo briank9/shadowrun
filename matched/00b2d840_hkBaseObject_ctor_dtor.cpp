@@ -1,5 +1,5 @@
 // STATUS: 47.4% with SP1; one instruction differs (mov edx,16 against lea from the zero loop counter)
-// NOTE: probably VS2005 RTM (one instruction differs with SP1: mov edx,16 against lea); not tested, so no COMPILER line.
+// NOTE: compiler evidence (Dec 23): the original has no constant built with lea from a known register in 0x00a40000-0x00bc0000 (about 11,800 functions), the SP1-built game code has about 100, so this library code is very likely VS2005 RTM. 80 more source forms under SP1 did not give the original form. RTM itself is not tested for this file.
 // FLAGS: /O2 /Gy /EHs-c- /GS-
 // DOES: [Physics] Finds the outermost points of a point cloud along 26 fixed directions and returns those points and the planes through them.
 // NOTE: the function name is inferred.

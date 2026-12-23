@@ -1,5 +1,6 @@
-// STATUS: 56.7% switched ch1 check to Enabled2() (direct cfg->level); improved from 42.6% (658 vs 660B)
+// STATUS: 88.0% length exact; left: form of the min and avg sentinel tests (original: or r,-1 in the not-equal order while max overwrites the shared -1 register) and the argument registers that follow from it
 // FLAGS: /O2 /Gy /EHsc
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad[9]; char b9, ba, bb; char pad2[0x6c - 0xc]; int level;
@@ -11,15 +12,16 @@ struct LogChannel {
     int f8;
     LogChannel(int on, const char* name);   // 0x473140
     bool Enabled() const { LogCfg* c = cfg; char z = c->b9; return (z || c->ba != z || c->bb != z) && level >= c->Th(); }
+    bool Enabled3() const { char z = cfg->b9; return (z || cfg->ba || cfg->bb) && level >= cfg->Th(); }
     bool Enabled2() const { return (cfg->b9 || cfg->ba || cfg->bb) && level >= cfg->level; }
 };
 void Log_FormatMessage(LogChannel* ch, const char* fmt, ...);   // 0x472900
 extern LogChannel* g_ch1;  // 0x195aa50
 extern LogChannel* g_ch2;  // 0x195aa3c
 
-struct OptI { int v; int Get() const { return v == (int)0x80000000 ? -1 : v; }
+struct OptI { int v; int G0() const { if (v == (int)0x80000000) return -1; return v; } int G4() const { int r = -1; if (v != (int)0x80000000) r = v; return r; } int Get() const { return v == (int)0x80000000 ? -1 : v; }
     int GetA() const { int r = -1; if (v != (int)0x80000000) r = v; return r; } };
-struct OptL { __int64 v; int Get() const { return v == (__int64)0x8000000000000000ULL ? -1 : (int)v; } };
+struct OptL { __int64 v; bool Inv() const { return v == (__int64)0x8000000000000000ULL; } int G0() const { if (Inv()) return -1; return (int)v; } int G4() const { int r = -1; if (v != (__int64)0x8000000000000000ULL) r = (int)v; return r; } int Get() const { return v == (__int64)0x8000000000000000ULL ? -1 : (int)v; } };
 
 struct SessionDetails {
     int sessionType;    // 0
@@ -62,13 +64,11 @@ void SessionDetails::Log(const char* what)
         }
         LogUnlock();
     }
-    if (ch->Enabled2()) {
-        int mx = max.Get();
+    if (ch->Enabled()) {
         Log_FormatMessage(ch, "%s: sessionType=%d, executable hash=%08x, match type=%d, autobalance=%d, dedicated=%d, bandwidth=%d, hosting reliability=%d%%, avg/min/max= %d/%d/%d",
             what, sessionType, hash, matchType, autobalance, dedicated, bandwidth, (unsigned)(reliability * 100.0),
-            avg.Get(), min.Get(), mx);
+            avg.G4(), min.G4(), max.G0());
     }
-    int nm = -1;
     LogChannel* ch2 = g_ch2;
     if (!ch2) {
         LogLock();
@@ -81,13 +81,8 @@ void SessionDetails::Log(const char* what)
         LogUnlock();
     }
     if (ch2->Enabled2()) {
-        int nf = -1; if (notFull.v != (int)0x80000000) nf = notFull.v;
-        int un = -1; if (uneven.v != (int)0x80000000) un = uneven.v;
-        int ms = -1; if (mostSlots.v != (int)0x80000000) ms = mostSlots.v;
-        int mns = -1; if (maxNoSplit.v != (int)0x80000000) mns = maxNoSplit.v;
-        if (nextMap.v != (__int64)0x8000000000000000ULL) nm = (int)nextMap.v;
         Log_FormatMessage(ch2, "%s: current round=%d, lineage=%d, rna=%d, map=%d, next map=%d, max no split=%d, most slots=%d, max players=%d, current players=%d, uneven rounds=%d, not full rounds=%d, max size=%u",
-            what, round.Get(), lineage.Get(), rna.Get(), map.Get(), nm, mns, ms,
-            maxPlayers, curPlayers, un, nf, maxSize);
+            what, round.G0(), lineage.G0(), rna.G0(), map.G0(), nextMap.G0(), maxNoSplit.G0(), mostSlots.G0(),
+            maxPlayers, curPlayers, uneven.G0(), notFull.G0(), maxSize);
     }
 }

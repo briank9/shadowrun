@@ -1,0 +1,1 @@
+00684770	100	55	63	/O2 /Gy /EHsc /arch:SSE2 /GS	improved from 22.0%: MATCH; the original has a /GS cookie although no buffer is used: a dead zeroed char buf[8] gives it; plain size getter with default 8
