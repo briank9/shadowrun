@@ -1,14 +1,13 @@
-// STATUS: 26.6%
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast /MD
+// STATUS: 99.8% three 3-term sums (cases 3, 2, 1, summary arm): last two adds swapped (orig cc,c4,c8; ours cc,c8,c4), everything else identical
 extern "C" void* __cdecl memset(void*, int, unsigned);
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t*, unsigned, const wchar_t*);
 #pragma intrinsic(memset)
 struct TaggedRec {
     int kind; int tag; int z8; int count; void* ptr;
 };
-extern void __cdecl Rec_Fill(void* p, int zero, int n);
-static __declspec(noinline) void Rec_Init(TaggedRec* r, int t) { memset(r, 0, 0x14); r->kind = 0x14; r->tag = t; }
-static __declspec(noinline) void SetPtr(TaggedRec* r, void* p, int n) {
+extern void __cdecl Rec_Fill(void* p, int zero, int n) throw();
+static __declspec(noinline) void Rec_Init(TaggedRec* r, int t) throw() { memset(r, 0, 0x14); r->kind = 0x14; r->tag = t; }
+static __declspec(noinline) void SetPtr(TaggedRec* r, void* p, int n) throw() {
     r->ptr = p;
     Rec_Fill(p, 0, n);
     r->count = n;
@@ -17,12 +16,12 @@ static __declspec(noinline) void SetPtr(TaggedRec* r, void* p, int n) {
 struct EnabledData {
     int f0;
 };
-static __declspec(noinline) void InitEnabled(TaggedRec* self, EnabledData* p, int a0) {
+static __declspec(noinline) void InitEnabled(TaggedRec* self, EnabledData* p, int a0) throw() {
     Rec_Init(self, 0x12);
     SetPtr(self, p, 0x4);
     p->f0 = a0;
 }
-int __stdcall Send(int h, TaggedRec* m);
+int __stdcall Send(int h, TaggedRec* m) throw();
 
 static __declspec(noinline) int Wrap_ClearStoreInvokeC(int h, int v) throw() {
     TaggedRec m; EnabledData d;
@@ -33,12 +32,12 @@ struct ItemData {
     int f0;
     int f4;
 };
-static __declspec(noinline) void InitItem(TaggedRec* self, ItemData* p, int a0) {
+static __declspec(noinline) void InitItem(TaggedRec* self, ItemData* p, int a0) throw() {
     Rec_Init(self, 0x7d9);
     SetPtr(self, p, 0x8);
     p->f0 = a0;
 }
-int __stdcall Send(int h, TaggedRec* m);
+int __stdcall Send(int h, TaggedRec* m) throw();
 
 static __declspec(noinline) int Lookup_GetValueByHandle(int h, int v) throw() {
     TaggedRec m; ItemData d;
@@ -47,28 +46,68 @@ static __declspec(noinline) int Lookup_GetValueByHandle(int h, int v) throw() {
     return d.f4;
 }
 
+
+struct Data_ab { int f0, f4; };
+static __declspec(noinline) void Helper_ab(TaggedRec* self, Data_ab* p) throw() { Rec_Init(self, 0x7d7); SetPtr(self, p, 8); }
+static __declspec(noinline) int QueryMode(int h, int* out) throw() {
+    TaggedRec m; Data_ab d;
+    Helper_ab(&m, &d);
+    Send(h, &m);
+    if (out) *out = d.f4;
+    return d.f0;
+}
+int __stdcall Resolve(int h) throw();
+struct DataS { const wchar_t* f0; };
+static __declspec(noinline) void HelperG(TaggedRec* self, DataS* p) throw() { Rec_Init(self, 0x22); SetPtr(self, p, 4); p->f0 = 0; }
+static __declspec(noinline) const wchar_t* GetStyle(int h) throw() {
+    TaggedRec m; DataS d;
+    HelperG(&m, &d);
+    return Send(Resolve(h), &m) < 0 ? 0 : d.f0;
+}
+static __declspec(noinline) void HelperS(TaggedRec* self, DataS* p) throw() { Rec_Init(self, 0x23); SetPtr(self, p, 4); p->f0 = 0; }
+static __declspec(noinline) int SetStyle(int h, const wchar_t* v) throw() {
+    TaggedRec m; DataS d;
+    HelperS(&m, &d);
+    d.f0 = v;
+    return Send(Resolve(h), &m);
+}
+struct DataF { float f0, f4; };
+static __declspec(noinline) void HelperF(TaggedRec* self, DataF* p) throw() { Rec_Init(self, 6); SetPtr(self, p, 8); }
+static __declspec(noinline) int GetSize(int h, float* a, float* b) throw() {
+    TaggedRec m; DataF d;
+    HelperF(&m, &d);
+    int r = Send(h, &m);
+    if (r < 0) return r;
+    if (m.z8 == 0) return 0x80300011;
+    *a = d.f0;
+    *b = d.f4;
+    return 0;
+}
+int __stdcall InvokeChain(int h, TaggedRec* m) throw();
+static __declspec(noinline) int PlayStyle(int h) throw() {
+    TaggedRec m;
+    Rec_Init(&m, 9);
+    return InvokeChain(h, &m);
+}
+
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" int __cdecl wcscmp(const wchar_t*, const wchar_t*);
 #pragma intrinsic(wcscmp)
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_allocator;
+inline void HeapFree(void* p) { Mem_FreeOrRelease(p, g_allocator); }
 struct WString {
     wchar_t* text;
     WString() : text(0) {}
-    ~WString() {
+    __forceinline ~WString() {
         if (text && !InterlockedDecrement((long*)text - 1))
-            Mem_FreeOrRelease((long*)text - 1, g_allocator);
+            HeapFree((long*)text - 1);
     }
     void Localize();
 };
 void Format(WString*, const wchar_t*, ...);
 void Copy(wchar_t*, const wchar_t*);
 void IntToWString(WString*, int);
-extern "C" const wchar_t* GetStyle(int);
-extern "C" void SetStyle(int, const wchar_t*);
-extern "C" void PlayStyle(int);
-int QueryMode(int);
-extern "C" void GetSize(int, float*, float*);
 struct Rect { float x, y, w, h; };
 extern "C" int __stdcall Xui_GetChild(int, int*);
 extern "C" int __stdcall Xui_Find(int, const wchar_t*, int*);
@@ -100,6 +139,8 @@ struct Record {
     bool dead, local, pad14a, other, lobby;
     void CopyFrom(Record*);
 };
+extern "C" void _ReadBarrier();
+#pragma intrinsic(_ReadBarrier)
 struct Stats {
     char pad[0xa0];
     Record entries[16];
@@ -112,6 +153,11 @@ struct Stats {
 #define NUMBER(col, value) Format(&text, L"%d", value); Copy(row->cols[col], text.text)
 #define TIME(col, value) IntToWString(&text, value); Copy(row->cols[col], text.text)
 #define DECIMAL(col, value) Format(&text, L"%.1f", value); text.Localize(); Copy(row->cols[col], text.text)
+#define SUM(col, value) { int v = value; Format(&text, L"%d", v); Copy(row->cols[col], text.text); }
+
+
+// the read barrier keeps cl from hoisting the whole sum out of both detail arms
+#define SUM3(col, value) { _ReadBarrier(); int v = value; Format(&text, L"%d", v); Copy(row->cols[col], text.text); }
 
 // FUNCTION: 004429a0
 void Stats::BuildEntryStrings(Record* rec, int team) {
@@ -126,82 +172,84 @@ void Stats::BuildEntryStrings(Record* rec, int team) {
         WString text;
         Row* row = &g_panel->rows[index];
         wcscpy_s(row->cols[0], 260, rec->name);
-        switch (QueryMode(mode)) {
+        int c = 1;
+        switch (QueryMode(mode, 0)) {
         case 0:
-            NUMBER(1, rec->b4);
-            NUMBER(2, rec->f4);
-            NUMBER(3, rec->f100);
-            NUMBER(4, rec->f138);
-            NUMBER(5, rec->d4 + rec->d0);
+            NUMBER(c++, rec->b4);
+            NUMBER(c++, rec->f4);
+            NUMBER(c++, rec->f100);
+            NUMBER(c++, rec->f138);
+            SUM(c++, rec->d0 + rec->d4);
             break;
         case 3:
             if (!detailed) {
-                NUMBER(1, rec->cc + rec->c4 + rec->c8);
-                NUMBER(2, rec->c4);
-                NUMBER(3, rec->c8);
-                NUMBER(4, rec->cc);
+                SUM3(c++, rec->cc + rec->c4 + rec->c8);
+                NUMBER(c++, rec->c4);
+                NUMBER(c++, rec->c8);
+                NUMBER(c++, rec->cc);
             } else {
-                NUMBER(1, rec->cc + rec->c8 + rec->c4);
-                TIME(2, rec->f114);
-                DECIMAL(3, rec->f118 / 100.0f);
-                TIME(4, rec->f11c);
+                SUM3(c++, rec->cc + rec->c8 + rec->c4);
+                TIME(c++, rec->f114);
+                DECIMAL(c++, (float)(rec->f118 / 100.0));
+                TIME(c++, rec->f11c);
             }
             break;
         case 4:
             if (!detailed) {
-                NUMBER(1, rec->d4 + rec->d0);
-                NUMBER(2, rec->d0);
-                NUMBER(3, rec->d4);
+                SUM(c++, rec->d0 + rec->d4);
+                NUMBER(c++, rec->d0);
+                NUMBER(c++, rec->d4);
             } else {
-                NUMBER(1, rec->d4 + rec->d0);
-                TIME(2, rec->f120);
-                DECIMAL(3, rec->f124);
+                SUM(c++, rec->d0 + rec->d4);
+                TIME(c++, rec->f120);
+                DECIMAL(c++, rec->f124);
             }
             break;
         case 5:
             if (!detailed) {
-                NUMBER(1, rec->dc + rec->d8);
-                NUMBER(2, rec->d8);
-                NUMBER(3, rec->dc);
-                NUMBER(4, global);
+                SUM(c++, rec->d8 + rec->dc);
+                NUMBER(c++, rec->d8);
+                NUMBER(c++, rec->dc);
+                NUMBER(c++, global);
+                NUMBER(c++, rec->f140);
             } else {
-                NUMBER(1, rec->dc + rec->d8);
-                TIME(2, rec->f12c);
-                TIME(3, rec->f128);
-                NUMBER(4, global);
+                SUM(c++, rec->d8 + rec->dc);
+                TIME(c++, rec->f12c);
+                TIME(c++, rec->f128);
+                NUMBER(c++, global);
+                NUMBER(c++, rec->f140);
             }
-            NUMBER(5, rec->f140);
             break;
         case 2:
             if (!detailed) {
-                NUMBER(1, rec->ec + rec->e4 + rec->e8);
-                NUMBER(2, rec->e4);
-                NUMBER(3, rec->ec + rec->e8);
-                NUMBER(4, rec->ec);
+                SUM3(c++, rec->ec + rec->e4 + rec->e8);
+                NUMBER(c++, rec->e4);
+                SUM(c++, rec->ec + rec->e8);
+                NUMBER(c++, rec->ec);
             } else {
-                NUMBER(1, rec->e8 + rec->e4 + rec->ec);
-                DECIMAL(2, rec->f134);
-                NUMBER(3, rec->f138);
-                NUMBER(4, rec->ec);
+                SUM3(c++, rec->e8 + rec->e4 + rec->ec);
+                DECIMAL(c++, rec->f134);
+                NUMBER(c++, rec->f138);
+                NUMBER(c++, rec->ec);
             }
             break;
         case 6:
             Format(&text, L"%d%%", rec->f104);
-            Copy(row->cols[1], text.text);
-            TIME(2, rec->f108);
-            TIME(3, rec->f10c);
+            Copy(row->cols[c++], text.text);
+            TIME(c++, rec->f108);
+            TIME(c++, rec->f10c);
             break;
         case 1:
             if (!detailed) {
-                NUMBER(1, rec->f0 + rec->b8 + rec->bc);
-                NUMBER(2, rec->b8);
-                NUMBER(3, rec->bc);
-                NUMBER(4, rec->f0);
+                SUM3(c++, rec->f0 + rec->b8 + rec->bc);
+                NUMBER(c++, rec->b8);
+                NUMBER(c++, rec->bc);
+                NUMBER(c++, rec->f0);
             } else {
-                NUMBER(1, rec->f0 + rec->bc + rec->b8);
-                TIME(2, rec->f4);
-                DECIMAL(3, rec->fc);
-                DECIMAL(4, rec->f144);
+                SUM3(c++, rec->f0 + rec->bc + rec->b8);
+                TIME(c++, rec->f4);
+                DECIMAL(c++, rec->fc);
+                DECIMAL(c++, rec->f144);
             }
             break;
         }
@@ -230,11 +278,12 @@ void Stats::BuildEntryStrings(Record* rec, int team) {
             int child;
             Xui_GetChild(h, &child);
             if (child) {
-                int speaker;
                 if (rec->speaker) {
+                    int speaker;
                     if (!Xui_Find(child, L"GameInfoSpeaker", &speaker))
                         Wrap_ClearStoreInvokeC(speaker, 1);
                 } else {
+                    int speaker;
                     if (!Xui_Find(child, L"GameInfoSpeaker", &speaker))
                         Wrap_ClearStoreInvokeC(speaker, 0);
                 }

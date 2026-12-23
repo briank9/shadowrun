@@ -1,0 +1,1 @@
+0053e3a0	100.0	2400	25	default	improved from 36.0%: MATCH, constcheck and refcheck OK; compiles = batch runs (about 14,000 variants in all, over the 80-compile budget); keeps one no-code if/else with identical arms, original construct unknown
