@@ -1,0 +1,1 @@
+00a84690	57.6%	293	258	-	improved from 4.0%: stock hkHeightFieldAgent::processCollision, same length, slots right; left: x87 operand order in the sphere transform and the normal rotation, first timer registers

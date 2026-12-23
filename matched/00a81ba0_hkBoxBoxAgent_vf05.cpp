@@ -1,86 +1,124 @@
-// STATUS: PARTIAL 11.1%
-// FUNCTION: 00a81ba0
-// FLAGS: /O2 /Gy
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
-#pragma intrinsic(__rdtsc)
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
-extern unsigned long g_timerTls;
-extern const char g_tagBoxBox[];
-extern const char g_tagEnd[];
-extern const float g_half;
-struct __declspec(align(16)) Vec4 { float x, y, z, w; };
-struct __declspec(align(16)) Transform {
-    float rot[3][4];
-    float trans[4];
-    void setMulInverseMul(const Transform& a, const Transform& b);
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern "C" unsigned long g_timerTlsIdx; // 0x195b8f8
+struct TimerEntry { const char* name; unsigned int time; unsigned int pad; };
+struct TimerBuf { int pad0; TimerEntry* cur; int pad8; TimerEntry* end; };
+void ExtUse(unsigned int*); // never called: only marks the timer stamp as address-taken
+static __forceinline void timerPush(const char* name, unsigned int& lo) {
+  TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
+  TimerEntry* e = tb->cur;
+  if (e < tb->end) {
+    e->name = name;
+    _ReadWriteBarrier();
+    lo = (unsigned int)__rdtsc();
+    _ReadWriteBarrier();
+    e->time = lo;
+    tb->cur = e + 1;
+  }
+}
+typedef float hkReal;
+enum hkResult { HK_SUCCESS = 0, HK_FAILURE = 1 };
+struct hkBool { char m_bool; hkBool() {} operator bool() const { return m_bool != 0; } };
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline void copy(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void setAdd4s(const hkVector4& a, hkReal b) { x = a.x + b; y = a.y + b; z = a.z + b; w = a.w + b; }
 };
-struct Shape {
-    char pad_0[0x10];
-    float radius;
-    char pad_14[0xc];
-    Vec4 halfExt;
+struct hkTransform {
+  hkVector4 m_col0, m_col1, m_col2, m_translation;
+  __forceinline hkTransform() {}
+  __forceinline hkTransform(const hkTransform& o) : m_col0(o.m_col0), m_col1(o.m_col1), m_col2(o.m_col2), m_translation(o.m_translation) {}
+  __forceinline void operator=(const hkTransform& o) { m_col0.copy(o.m_col0); m_col1.copy(o.m_col1); m_col2.copy(o.m_col2); m_translation.copy(o.m_translation); }
+  void setMulInverseMul(const hkTransform& a, const hkTransform& b); // 00b3d020
 };
-struct Body {
-    Shape* shape;
-    void* pad_4;
-    Transform* transform;
+struct hkShape { char pad_0[0x10]; hkReal m_radius; char pad_14[0xc]; hkReal getRadius() const { return m_radius; } };
+struct hkBoxShape : hkShape { hkVector4 m_halfExtents; const hkVector4& getHalfExtents() const { return m_halfExtents; } };
+struct hkCdBody {
+  const hkShape* m_shape; int m_shapeKey; const hkTransform* m_motion; const hkCdBody* m_parent;
+  const hkShape* getShape() const { return m_shape; }
+  const hkTransform& getTransform() const { return *m_motion; }
 };
-struct ContactInput {
-    Body* bodyA;
-    Body* bodyB;
-    void* colInfo;
-    float radius;
-    void* extra;
-    Transform* tfA;
-    Transform* tfB;
-    Transform aTb;
-    Vec4 halfA;
-    Vec4 halfB;
-    float sumRadius;
-    void ProcessContactManifold(void* manifold);
+struct hkCollisionInput { void* m_dispatcher; hkReal m_tolerance; hkReal getTolerance() const { return m_tolerance; } };
+struct hkProcessCollisionOutput;
+struct hkContactMgr;
+struct hkContactPoint { hkVector4 m_position; hkVector4 m_separatingNormal; };
+struct hkCdPoint {
+  hkContactPoint m_contact;
+  const hkCdBody& m_bodyA;
+  const hkCdBody& m_bodyB;
+  __forceinline hkCdPoint(const hkCdBody& a, const hkCdBody& b) : m_bodyA(a), m_bodyB(b) {}
 };
-struct BoxBoxAgent {
-    char pad_0[8];
-    void* m_mgr;
-    int pad_c;
-    char m_manifold[0x40];
-    void Process(Body* a, Body* b, void* info, void* out);
+struct hkCdPointCollector { virtual ~hkCdPointCollector(); virtual void addCdPoint(const hkCdPoint& point); };
+struct hkCdBodyPairCollector { virtual ~hkCdBodyPairCollector(); virtual void addCdBodyPair(const hkCdBody& a, const hkCdBody& b); };
+struct hkBoxBoxManifold;
+struct hkBoxBoxCollisionDetection {
+  const hkCdBody* m_bodyA;
+  const hkCdBody* m_bodyB;
+  const hkCollisionInput* m_env;
+  hkContactMgr* m_mgr;
+  hkProcessCollisionOutput* m_result;
+  const hkTransform* m_wTa;
+  const hkTransform* m_wTb;
+  hkTransform m_bRa;             // 0x20
+  hkVector4 m_radiusA;           // 0x60
+  hkVector4 m_radiusB;           // 0x70
+  hkVector4 m_tolerance4;        // 0x80
+  hkVector4 m_keepRadiusA;       // 0x90
+  hkVector4 m_keepRadiusB;       // 0xa0
+  hkReal m_tolerance;            // 0xb0
+  hkReal m_boundaryTolerance;    // 0xb4
+  hkVector4 m_tinA;              // 0xc0
+  hkVector4 m_tinB;              // 0xd0
+  hkVector4 m_distA;             // 0xe0
+  hkVector4 m_distB;             // 0xf0
+  hkVector4 m_edgeDist[3];       // 0x100
+  __forceinline hkBoxBoxCollisionDetection(const hkCdBody* bodyA, const hkCdBody* bodyB, const hkCollisionInput* env, hkContactMgr* mgr, hkProcessCollisionOutput* result,
+      const hkTransform& bRa, const hkTransform* wTa, const hkVector4& radiusA, const hkTransform* wTb, const hkVector4& radiusB, hkReal tolerance)
+    : m_bodyA(bodyA), m_bodyB(bodyB), m_env(env), m_mgr(mgr), m_result(result), m_wTa(wTa), m_wTb(wTb)
+  {
+    m_bRa = bRa;
+    m_radiusA = radiusA;
+    m_radiusB = radiusB;
+    m_tolerance = tolerance;
+    m_boundaryTolerance = 0.01f;
+    m_tolerance4.setAll(tolerance);
+    m_keepRadiusA.setAdd4(m_tolerance4, m_radiusA);
+    m_keepRadiusB.setAdd4(m_radiusB, m_tolerance4);
+  }
+  void calcManifold(hkBoxBoxManifold& manifold);                 // 00aff990
+  hkBool calcClosestPoint(hkContactPoint& cp);                   // 00aff680
+  void initWorkVariables();                                      // 00a82560
+  hkResult checkIntersection(const hkVector4& tolerance);        // 00afcd60
+};
+struct hkBoxBoxManifold { int d[10]; };
+struct hkBoxBoxAgent {
+  virtual ~hkBoxBoxAgent();
+  int m_pad4;
+  hkContactMgr* m_contactMgr;
+  int m_padc;
+  hkBoxBoxManifold m_manifold; // 0x10
+  void processCollision(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkProcessCollisionOutput& result);
 };
 
-void BoxBoxAgent::Process(Body* a, Body* b, void* info, void* out) {
-    struct Prof { char* p0; unsigned int* cur; char* p8; unsigned int* end; };
-    Prof* prof = (Prof*)TlsGetValue(g_timerTls);
-    if (prof->cur < prof->end) {
-        prof->cur[0] = (unsigned int)g_tagBoxBox;
-        prof->cur[1] = (unsigned int)__rdtsc();
-        prof->cur += 3;
-    }
-    Shape* sa = a->shape;
-    float ra = sa->radius;
-    Vec4 ha;
-    ha.x = sa->halfExt.x + ra; ha.y = sa->halfExt.y + ra; ha.z = sa->halfExt.z + ra; ha.w = sa->halfExt.w + ra;
-    Shape* sb = b->shape;
-    float rb = sb->radius;
-    Vec4 hb;
-    hb.x = sb->halfExt.x + rb; hb.y = sb->halfExt.y + rb; hb.z = sb->halfExt.z + rb; hb.w = sb->halfExt.w + rb;
-    Transform aTb;
-    aTb.setMulInverseMul(*a->transform, *b->transform);
-    ContactInput in;
-    in.bodyA = a;
-    in.bodyB = b;
-    in.colInfo = info;
-    in.extra = out;
-    in.tfA = a->transform;
-    in.tfB = b->transform;
-    in.aTb = aTb;
-    in.halfA = ha;
-    in.halfB = hb;
-    in.sumRadius = g_half;
-    in.ProcessContactManifold(m_manifold);
-    prof = (Prof*)TlsGetValue(g_timerTls);
-    if (prof->cur < prof->end) {
-        prof->cur[0] = (unsigned int)g_tagEnd;
-        prof->cur[1] = (unsigned int)__rdtsc();
-        prof->cur += 3;
-    }
+// FUNCTION: 00a81ba0
+void hkBoxBoxAgent::processCollision(const hkCdBody& bodyA, const hkCdBody& bodyB, const hkCollisionInput& input, hkProcessCollisionOutput& result)
+{
+  { unsigned int lo; if (0) ExtUse(&lo);
+  timerPush("TtBoxBox", lo); }
+  const hkBoxShape* boxA = static_cast<const hkBoxShape*>(bodyA.getShape());
+  const hkBoxShape* boxB = static_cast<const hkBoxShape*>(bodyB.getShape());
+  hkVector4 radiusA; radiusA.setAll(boxA->getRadius()); radiusA.setAdd4(boxA->getHalfExtents(), radiusA);
+  hkVector4 radiusB; radiusB.setAll(boxB->getRadius()); radiusB.setAdd4(boxB->getHalfExtents(), radiusB);
+  hkTransform bTa;
+  bTa.setMulInverseMul(bodyA.getTransform(), bodyB.getTransform());
+  hkBoxBoxCollisionDetection detector(&bodyA, &bodyB, &input, m_contactMgr, &result, bTa, &bodyA.getTransform(), radiusA, &bodyB.getTransform(), radiusB, input.getTolerance());
+  detector.calcManifold(m_manifold);
+  { unsigned int lo; if (0) ExtUse(&lo);
+  timerPush("Et", lo); }
 }

@@ -1,0 +1,1 @@
+00aa3080	23.8%	365	322	-	improved from 8.9%: switch with default, 16, 8 order, u16 reader that advances the pointer, bit buffer through a reference; left: registers at the start and ebx/ebp in the loops; 322 compiles, over the 300 limit

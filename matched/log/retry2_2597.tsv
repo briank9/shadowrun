@@ -1,0 +1,1 @@
+00a83df0	76.4%	262	231	-	improved from 17.5%: stock hkHeightFieldAgent::staticLinearCast, same length, slots right; left: register pair in the third timer and one vtable load placed later; no-code arms noted in the file
