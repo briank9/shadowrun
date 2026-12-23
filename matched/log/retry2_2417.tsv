@@ -1,0 +1,1 @@
+008e1790	100.0	258	3	default	improved from 82.4%: MATCH; ported from twin 0096de50: compare helper takes const char*, loop 1 compares names[i] == ToNarrow(name).Get(), loop 2 compares with the Str

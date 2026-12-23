@@ -1,4 +1,4 @@
-// STATUS: 82.4% real size 812; loop 1 loads names base before t.s (original reads t.s first), rotating temps in that loop
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(strcmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
@@ -11,6 +11,7 @@ inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
 struct Str {
   char* s;
+  const char* Get() const { return s; }
   ~Str() { if (s != 0 && InterlockedDecrement((long*)(s - 4)) == 0) Mem_FreeOrRelease(s - 4, g_heap); }
 };
 struct WString {
@@ -19,13 +20,13 @@ struct WString {
 };
 Str ToNarrow(const WString& w) throw();   // 0x469760
 
-inline bool StrNe(const Str& a, const Str& b) {
-  const char* q = b.s;
+inline bool StrNe(const Str& a, const char* q) {
   if (a.s == 0) { if (q == 0) return false; }
   else if (q != 0) return strcmp(a.s, q) != 0;
   return true;
 }
-inline bool operator==(const Str& a, const Str& b) { return !StrNe(a, b); }
+inline bool operator==(const Str& a, const Str& b) { return !StrNe(a, b.s); }
+inline bool operator==(const Str& a, const char* b) { return !StrNe(a, b); }
 
 struct Item { Str Name() const throw(); };   // 0x889880
 
@@ -73,7 +74,7 @@ void VTV::vf61(const WString& name, char p3, char p4)
   } else {
     g_3c = 1;
     for (int i = 0; i < nameCount; i++) {
-      if (names[i] == ToNarrow(name)) {
+      if (names[i] == ToNarrow(name).Get()) {
         sel1.data[i] = sel1.data[i] == 0;
         break;
       }

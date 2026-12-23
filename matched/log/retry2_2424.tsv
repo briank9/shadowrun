@@ -1,0 +1,1 @@
+0060a6b0	100.0	3735	100	default	improved from 23.5%: MATCH; ported Quat/Transform helpers from twin 00962950 (98.3 on first compile), then q = rot; q = Normalized(q) plus field copy order z,y,w,x fixed the last mulsd roles; about 80 sink batches, time approximate
