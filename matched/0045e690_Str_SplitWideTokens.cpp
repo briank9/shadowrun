@@ -1,4 +1,4 @@
-// STATUS: 80.1%
+// STATUS: 99.8%  (FreeBlock inline helper fixed the dtor free-arg order; left: erase() sret temp at ebp-0x20 vs ebp-0x14 (shares with pair temp, original shares with empty))
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -39,6 +39,7 @@ public:
 template<class T, class U> bool operator==(const GameAlloc<T>&, const GameAlloc<U>&) { return true; }
 template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<U>&) { return false; }
 
+inline void FreeBlock(void* q) { Mem_FreeOrRelease(q, DAT_011e86d8); }
 struct WString {
     char* p;
     WString(const wchar_t* s);   // 0x467320
@@ -47,7 +48,7 @@ struct WString {
     }
     ~WString() {
         if (p != 0 && InterlockedDecrement((long volatile*)(p - 4)) == 0)
-            Mem_FreeOrRelease(p - 4, DAT_011e86d8);
+            FreeBlock(p - 4);
     }
     WString& operator=(const WString& o);
     WString& operator=(const wchar_t* s);   // 0x467860

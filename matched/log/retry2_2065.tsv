@@ -1,0 +1,2 @@
+00a643c0	100.0	600	5	/O2 /Gy	improved from 0.0%: MATCH as stock hkExtendedMeshShape::getChildShape (4.5 layout); (key&0x80000000)==0 test, vertexStriding named local, J_(&m_scaling.x)[0] on vertex0.x
+007759d0	93.8	1500	35	default	improved from 83.1%: lastTime = Now() and Lerp(r) + Now() (inline double accessor) fix the movsd/x87 copy roles; left: first 4 distance-load scheduling (named locals, leaf joins, dummy refs, accessors, operator forms, knobs all no gain)

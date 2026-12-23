@@ -1,5 +1,5 @@
 // FUNCTION: 00bc9290 ?Eval@Obj00bc9290@@QAEXPAMN@Z
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 
 struct Obj00bc9290 {
@@ -26,6 +26,7 @@ struct Obj00bc9290 {
     void Eval(float* out, double t);
 };
 
+extern const float g_one;
 void Obj00bc9290::Eval(float* out, double t) {
     float cc = m_cc;
     double b0 = m_b0;
@@ -42,15 +43,15 @@ void Obj00bc9290::Eval(float* out, double t) {
         return;
     }
     float s = (float)((double)(float)(t - b0) / (double)cc);
-    float one = 1.0f;
+    float one = g_one;
     float inv = (float)((double)one - (double)s);
     float x = (float)((double)m_94[0] * (double)inv + (double)m_a0[0] * (double)s);
     float y = (float)((double)m_94[1] * (double)inv + (double)m_a0[1] * (double)s);
     float z = (float)((double)m_94[2] * (double)inv + (double)m_a0[2] * (double)s);
     if (m_d8 > 0.0) {
         double dt = t - m_d8;
-        m_e0 -= dt;
-        m_f0 += dt;
+        { double& q = m_e0; q = q - dt; }
+        { double& r = m_f0; r = r + dt; }
     }
     m_d8 = t;
     if (m_e0 <= 0.0) {
