@@ -1,5 +1,6 @@
-// STATUS: 84.5%
+// STATUS: 99.7% exact length; left: one x87 operand pair in mul4 (original fld st(0); fmul [esi], ours fld [esi]; fmul st,st(1))
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the separating plane of two line segments: the unit cross product of their directions on the side of a given normal, or that normal itself when they are nearly parallel; also returns the closest point.
 #include <math.h>
 #pragma intrinsic(sqrt)
 typedef float hkReal;
@@ -27,7 +28,7 @@ struct __declspec(align(16)) hkVector4 {
     float lengthSquared3() const { return x * x + y * y + z * z; }
     __forceinline hkReal lengthInverse3() const { hkReal l2 = lengthSquared3(); return l2 ? hkMath::sqrtInverse(l2) : 0.0f; }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
-    __forceinline void mul4(const hkReal& s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void mul4(const hkReal& rs) { const double s = rs; x *= s; y *= s; z *= s; w *= s; }
 };
 struct ClosestResult { hkVector4 m_closestPointA; hkVector4 m_closestAminusClosestB; hkReal m_distanceSquared; };
 int closestLineSegLineSeg(const hkVector4& A, const hkVector4& dA, const hkVector4& B, const hkVector4& dB, ClosestResult& r);
@@ -45,7 +46,7 @@ static __declspec(noinline) void Tri_ComputeNormalAndSign(const hkVector4* A, co
     hkVector4 s; s.setAdd4(a2, b2);
     hkReal l = s.horizontalAdd3();
     if (plane.lengthSquared3() * (double)0.001f > l * l) {
-        if (0.0f > plane.dot3(defNormal))
+        if (plane.dot3(defNormal) < 0.0f)
             plane.setNeg4(plane);
         plane.normalize3();
     } else {
