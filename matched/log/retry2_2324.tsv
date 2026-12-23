@@ -1,0 +1,1 @@
+00b68ca0	98.8	700	850	/O2 /Gy	improved from 11.3%: hkpVehicleRaycastWheelCollide::collideWheels in the stock shape, same length (742), only the x87 operand order of suspensionLength + radius differs (2 instructions)

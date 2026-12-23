@@ -1,79 +1,47 @@
-// FUNCTION: 00b59f60 ?vf02@hkCharacterProxy@@QAEXPAUhkEntity@@@Z
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-
-struct hkCollidable {
-    char pad00[0x10];
-    signed char m_ownerOffset;
-    char pad11[0x07];
-    signed char m_type;
+// DOES: [Physics] Called when a body leaves the world: stops listening to it, removes its contact points from the character contact list and removes it from the list of touched bodies.
+// NAME: hkpCharacterProxy::entityRemovedCallback
+typedef float hkReal;
+struct hkVector4 { hkReal x, y, z, w; __forceinline hkVector4& operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
+struct hkContactPoint { hkVector4 m_position; hkVector4 m_separatingNormal; };
+template <typename T> struct hkArray {
+  T* m_data; int m_size; int m_capacityAndFlags;
+  __forceinline int getSize() const { return m_size; }
+  __forceinline T& operator[](int i) { return m_data[i]; }
+  __forceinline const T& operator[](int i) const { return m_data[i]; }
+  __forceinline void removeAt(int index) { m_size--; m_data[index] = m_data[m_size]; }
+  __forceinline int indexOf(const T& t) const { for (int i = 0; i < m_size; i++) { if (m_data[i] == t) return i; } return -1; }
 };
-
-struct hkEntity {
-    void removeListener(void* l);
+struct hkpEntity; struct hkpPhantom;
+struct hkpCollidable {
+  const void* m_shape; int m_shapeKey; const void* m_motion; const hkpCollidable* m_parent;
+  signed char m_ownerOffset; char pad11[7]; signed char m_type;     // +0x18
+  __forceinline void* getOwner() const { return (void*)((const char*)this + m_ownerOffset); }
 };
-
-struct ManifoldEntry {
-    float m_00;
-    float m_04;
-    float m_08;
-    float m_0c;
-    float m_10;
-    float m_14;
-    float m_18;
-    float m_1c;
-    int m_20;
-    int m_24;
-    hkCollidable* m_28;
-    int m_2c;
-
-    __forceinline void copyFrom(const ManifoldEntry& o) {
-        m_00 = o.m_00;
-        m_04 = o.m_04;
-        m_08 = o.m_08;
-        m_0c = o.m_0c;
-        m_10 = o.m_10;
-        m_14 = o.m_14;
-        m_18 = o.m_18;
-        m_1c = o.m_1c;
-        m_20 = o.m_20;
-        m_24 = o.m_24;
-        m_28 = o.m_28;
-        m_2c = o.m_2c;
-    }
+__forceinline hkpEntity* hkpGetRigidBody(const hkpCollidable* c) { return c->m_type == 1 ? (hkpEntity*)c->getOwner() : 0; }
+__forceinline hkpPhantom* hkpGetPhantom(const hkpCollidable* c) { return c->m_type == 2 ? (hkpPhantom*)c->getOwner() : 0; }
+struct hkpRootCdPoint { hkContactPoint m_contact; const hkpCollidable* m_rootCollidableA; int m_shapeKeyA; const hkpCollidable* m_rootCollidableB; int m_shapeKeyB; };
+struct hkReferencedObject { unsigned short m_memSizeAndFlags; short m_referenceCount; virtual ~hkReferencedObject(); };
+struct hkpEntityListener { virtual ~hkpEntityListener(); virtual void entityAddedCallback(hkpEntity* e); virtual void entityRemovedCallback(hkpEntity* e); };
+struct hkpPhantomListener { virtual ~hkpPhantomListener(); virtual void phantomAddedCallback(hkpPhantom* e); virtual void phantomRemovedCallback(hkpPhantom* e); };
+struct hkpEntity { void removeEntityListener(hkpEntityListener* l); };       // 0xac2250
+struct hkpPhantom { void removePhantomListener(hkpPhantomListener* l); };    // 0xac3ef0
+struct hkpCharacterProxy : hkReferencedObject, hkpEntityListener, hkpPhantomListener {
+  char pad10[0x74 - 0x10];
+  hkArray<hkpRootCdPoint> m_manifold;     // +0x74
+  hkArray<void*> m_listeners;             // +0x80
+  hkArray<hkpEntity*> m_bodies;           // +0x8c
+  hkArray<hkpPhantom*> m_phantoms;        // +0x98
+  void entityRemovedCallback(hkpEntity* entity);
+  void phantomRemovedCallback(hkpPhantom* phantom);
 };
-
-struct hkCharacterProxy {
-    char pad00[0x6c];
-    ManifoldEntry* m_data; // 0x6c
-    int m_size;            // 0x70
-    int m_cap;             // 0x74
-    char pad78[0x0c];
-    hkEntity** m_entData;  // 0x84
-    int m_entSize;         // 0x88
-
-    void vf02(hkEntity* entity);
-};
-
-void hkCharacterProxy::vf02(hkEntity* entity) {
-    entity->removeListener((void*)((char*)this == (char*)8 ? 0 : (char*)this));
-
-    for (int i = m_size - 1; i >= 0; --i) {
-        hkCollidable* c = m_data[i].m_28;
-        hkEntity* e = (c->m_type == 1) ? (hkEntity*)((char*)c + c->m_ownerOffset) : 0;
-        if (e == entity) {
-            --m_size;
-            m_data[i].copyFrom(m_data[m_size]);
-        }
-    }
-
-    int idx = -1;
-    for (int k = 0; k < m_entSize; ++k) {
-        if (m_entData[k] == entity) {
-            idx = k;
-            break;
-        }
-    }
-    --m_entSize;
-    m_entData[idx] = m_entData[m_entSize];
+// FUNCTION: 00b59f60
+void hkpCharacterProxy::entityRemovedCallback(hkpEntity* entity)
+{
+  entity->removeEntityListener(this);
+  for (int i = m_manifold.getSize() - 1; i >= 0; i--) {
+    if (hkpGetRigidBody(m_manifold[i].m_rootCollidableB) == entity) m_manifold.removeAt(i);
+  }
+  m_bodies.removeAt(m_bodies.indexOf(entity));
 }

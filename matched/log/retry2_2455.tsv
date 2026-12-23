@@ -1,0 +1,1 @@
+00b59f60	100	240	1	/O2 /Gy	improved from 7.8%: MATCH; hkpCharacterProxy::entityRemovedCallback in the stock shape (hkArray removeAt/indexOf, conversion of this to the listener base)

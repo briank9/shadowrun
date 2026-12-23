@@ -1,0 +1,1 @@
+00b68890	100	420	17	/O2 /Gy	improved from partial: MATCH; hkpVehicleRaycastWheelCollide::calcWheelsAABB, stock setMin4/setMax4 ternaries, plain loop
