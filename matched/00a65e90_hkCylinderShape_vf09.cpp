@@ -1,6 +1,7 @@
-// STATUS: 99.4% stock getCollisionSpheres; only the two factors of a.x * b.y in setCross load in swapped order (2 instructions)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NOTE: J_() self-joins in setCross emit no code
+// NOTE: the unused references zu0 to zu4 emit no code; their number sets the x87 load order
 // DOES: [Physics] Fills the sphere buffer of a cylinder shape: eight spheres on each end ring plus one near the centre of each end cap.
 // FUNCTION: 00a65e90
 #include <math.h>
@@ -22,10 +23,10 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
     __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
     __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-        const hkReal nx = a.y * b.z - a.z * b.y;
-        const hkReal ny = J_(&a.z)[0] * b.x - a.x * J_(&b.z)[0];
-        const hkReal nz = J_(&a.x)[0] * J_(&b.y)[0] - J_(&a.y)[0] * J_(&b.x)[0];
-        x = nx; y = ny; z = nz; w = 0.0f;
+        hkVector4 t; t.x = a.y * b.z - a.z * b.y;
+        t.y = J_(&a.z)[0] * b.x - a.x * J_(&b.z)[0];
+        t.z = J_(&a.x)[0] * J_(&b.y)[0] - J_(&a.y)[0] * J_(&b.x)[0];
+        x = t.x; y = t.y; z = t.z; w = 0.0f;
     }
     __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal s) { x = a.x + s * b.x; y = a.y + s * b.y; z = a.z + s * b.z; w = a.w + s * b.w; }
 };
@@ -50,8 +51,9 @@ struct hkCylinderShape {
     const hkSphere* getCollisionSpheres(hkSphere* sphereBuffer) const;
 };
 
+extern float g_unusedReal;
 const hkSphere* hkCylinderShape::getCollisionSpheres(hkSphere* sphereBuffer) const
-{
+{ const float& zu0 = g_unusedReal; const float& zu1 = g_unusedReal; const float& zu2 = g_unusedReal; const float& zu3 = g_unusedReal; const float& zu4 = g_unusedReal;
     hkReal ringRadius = m_cylRadius;
     hkReal baseOffset = 0.0f;
     hkVector4 axis; axis.setSub4(m_vertexB, m_vertexA);
@@ -61,7 +63,7 @@ const hkSphere* hkCylinderShape::getCollisionSpheres(hkSphere* sphereBuffer) con
         baseOffset = m_cylRadius;
     }
 
-    hkVector4 d0; d0.setAdd4(m_perpendicular2, m_perpendicular1); d0.mul4(ringRadius * 0.70710677f); hkVector4 d1; d1.setSub4(m_perpendicular1, m_perpendicular2); d1.mul4(ringRadius * 0.70710677f); hkVector4 p1; p1.setMul4(ringRadius, m_perpendicular1); hkVector4 p2; p2.setMul4(ringRadius, m_perpendicular2);
+    hkVector4 d0; d0.setAdd4(m_perpendicular2, m_perpendicular1); d0.mul4(ringRadius * 0.70710677f); hkVector4 d1; d1.setSub4(m_perpendicular1, m_perpendicular2); d1.mul4(ringRadius * 0.70710677f); hkVector4 p1; p1.setMul4(ringRadius, m_perpendicular1); ; hkVector4 p2; p2.setMul4(ringRadius, m_perpendicular2);
     d0.w = 0.0f; d1.w = 0.0f; p1.w = 0.0f; p2.w = 0.0f;
 
     hkSphere* out = sphereBuffer;

@@ -1,6 +1,7 @@
-// STATUS: 99.5% stock collideSpheres, structure exact; only the x multiply of the grid position loads its factors in swapped order (2 instructions)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NOTE: J_() self-joins emit no code
+// NOTE: the unused references zu0 to zu5 emit no code; their number sets the x87 load order
 // DOES: [Physics] Finds the surface plane and the depth below the height field surface for each input sphere of a sampled height field.
 // FUNCTION: 00a58030
 #include <math.h>
@@ -214,7 +215,8 @@ __forceinline void hkSampledHeightFieldShape_collideSpheres(const IMPL& impl, co
   }
 }
 
+extern float g_unusedReal;
 void hkStorageSampledHeightFieldShape::collideSpheres(const CollideSpheresInput& input, hkVector4* outputArray) const
-{
+{ const float& zu0 = g_unusedReal; const float& zu1 = g_unusedReal; const float& zu2 = g_unusedReal; const float& zu3 = g_unusedReal; const float& zu4 = g_unusedReal; const float& zu5 = g_unusedReal;
   hkSampledHeightFieldShape_collideSpheres(*this, input, outputArray);
 }

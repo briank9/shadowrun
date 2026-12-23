@@ -1,95 +1,121 @@
-// STATUS: 51.2%
-// FLAGS: /O2 /Gy /GS- /arch:SSE
-// Havok hkSweptTransformUtil::approxTransformAt-style: _lerp2 of the two rotations (normalised half quaternion),
-// setRotation, interpolated center of mass minus the rotated local center (sisters 00b420c0, 00b40f60).
+// STATUS: 97.2% size exact, 10 masked differences; left: x87 load order of single products in the two rotation interpolations
+// FLAGS: /O2 /Gy
+// NOTE: J_() self-joins and dead self-assignments emit no code
+// DOES: [Physics] Blends a swept transform at a given time: interpolates the rotation through a normalized half way quaternion and the centre of mass, then shifts by the rotated local centre.
+// FUNCTION: 00b3f820
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef float hkReal;
+typedef hkReal hkSimdReal;
+typedef hkReal hkSimdRealParameter;
 typedef float hkTime;
+struct hkMatrix3;
+struct hkRotation;
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 namespace hkMath {
-  __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / (hkReal)sqrt(r); }
+  __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt((double)r); }
+  __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
+  template<class T> inline T max2(T x, T y) { return x > y ? x : y; }
 }
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
   __forceinline hkReal& operator()(int i) { return (&x)[i]; }
   __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = b.y + a.y; z = a.z + b.z; w = b.w + a.w; }
-  __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t)
-  {
-    hkReal s = 1.0f - t;
-    x = s * a.x + t * b.x;
-    y = s * a.y + t * b.y;
-    z = s * a.z + t * b.z;
-    w = s * a.w + t * b.w;
-  }
-  __forceinline hkReal lengthSquared4() const { return x * x + y * y + z * z + w * w; }
-  __forceinline hkReal length4Inverse() const { hkReal len2 = lengthSquared4(); return (len2 != 0.0f) ? hkMath::sqrtInverse(len2) : 0.0f; }
-  __forceinline void normalize4() { mul4(length4Inverse()); }
-  __forceinline void mul4(hkReal s) { x = s * x; y = s * y; z = s * z; w = s * w; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void setAdd4A(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = J_(&a.y)[0] + b.y; z = a.z + b.z; w = b.w + a.w; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
   __forceinline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }
-  __forceinline void _setRotatedDir(const struct hkMatrix3& r, const hkVector4& v);
+  __forceinline void mul4(hkSimdRealParameter rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
+  __forceinline hkSimdReal dot4(const hkVector4& a) const { return (x * a.x) + ( y * a.y ) + ( z * a.z ) + ( w * a.w ); }
+  __forceinline hkSimdReal lengthSquared4() const { return this->dot4(*this); }
+  __forceinline hkSimdReal lengthSquared4A() const {  hkReal X=x; hkReal Y=y; hkReal Z=z; hkReal W=w; return X*X+Y*Y+Z*Z+W*W; }
+  __forceinline hkSimdReal lengthInverse4() const { hkReal X=x; hkReal Y=y; hkReal Z=z; hkReal W=w; hkReal l2 = hkReal(Y*Y+X*X+Z*Z+W*W); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+  __forceinline void normalize4() { this->mul4( this->lengthInverse4() ); }
+  __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkSimdRealParameter rt) {
+    hkReal t = hkReal(rt);
+    hkReal s = 1.0f - t;
+    hkVector4& d = *this;
+    d(0) = s * v0(0) + t * v1(0);
+    d(1) = s * v0(1) + t * v1(1);
+    d(2) = s * v0(2) + t * v1(2);
+    d(3) = s * v0(3) + t * v1(3);
+  }
+  __forceinline void setInterpolate4A(const hkVector4& v0, const hkVector4& v1, hkSimdRealParameter rt) {
+    hkReal t = hkReal(rt); hkReal s = 1.0f - t; hkVector4& d = *this; d(0) = s * v0(0) + t * v1(0); d(1) = s * v0(1) + t * v1(1); d(2) = s * v0(2) + t * v1(2); d(3) = s * v0(3) + t * v1(3);
+  }
+  __forceinline void setInterpolate4B(const hkVector4& v0, const hkVector4& v1, hkSimdRealParameter rt) {
+    hkReal t = hkReal(rt); hkReal s = 1.0f - t; hkVector4& d = *this; d(0) = s * v0(0) + t * v1(0); d(1) = s * v0(1) + t * v1(1); d(2) = s * v0(2) + t * v1(2); d(3) = s * v0(3) + t * v1(3);
+  }
+  __forceinline void setInterpolate4C(const hkVector4& v0, const hkVector4& v1, hkSimdRealParameter rt) {
+    hkReal t = hkReal(rt); hkReal s = 1.0f - t; hkVector4& d = *this; d(0) = s * v0(0) + t * J_(&v1(0))[0]; d(1) = s * v0(1) + t * J_(&v1(1))[0]; d(2) = s * v0(2) + t * J_(&v1(2))[0]; d(3) = s * v0(3) + t * J_(&v1(3))[0];
+  }
+  __forceinline void mul4N(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+  __forceinline void normalize4N() { this->mul4N(this->lengthInverse4()); }
+  __forceinline void _setMul3(const hkMatrix3& r, const hkVector4& v);
+  __forceinline void _setRotatedDir(const hkRotation& r, const hkVector4& v);
 };
 struct hkMatrix3 {
   hkVector4 m_col0, m_col1, m_col2;
+  __forceinline hkReal& operator()(int r, int c) { return (&m_col0)[c](r); }
   __forceinline const hkReal& operator()(int r, int c) const { return (&m_col0)[c](r); }
 };
-struct hkQuaternion {
-  hkVector4 m_vec;
-};
+struct hkQuaternion { hkVector4 m_vec; };
 struct hkRotation : hkMatrix3 {
   void set(const hkQuaternion& q);                 // 0xb42520
 };
-__forceinline void hkVector4::_setRotatedDir(const hkMatrix3& r, const hkVector4& v)
+__forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v)
 {
   hkReal v0 = v(0);
   hkReal v1 = v(1);
   hkReal v2 = v(2);
-  x = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
-  y = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
-  z = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
-  w = 0;
+  hkVector4& t = *this;
+  t(0) = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
+  t(1) = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
+  t(2) = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
+  t(3) = 0;
 }
+__forceinline void hkVector4::_setRotatedDir(const hkRotation& r, const hkVector4& v) { _setMul3(r, v); }
 struct hkTransform {
   hkRotation m_rotation;
   hkVector4 m_translation;
+  __forceinline hkRotation& getRotation() { return m_rotation; }
+  __forceinline hkVector4& getTranslation() { return m_translation; }
+  __forceinline void setRotation(const hkQuaternion& q) { m_rotation.set(q); }
 };
 struct hkSweptTransform {
-  hkVector4 m_centerOfMass0;     // +0x00
-  hkVector4 m_centerOfMass1;     // +0x10
-  hkQuaternion m_rotation0;      // +0x20
-  hkQuaternion m_rotation1;      // +0x30
-  hkVector4 m_centerOfMassLocal; // +0x40
-  __forceinline hkReal getInterpolationValue(hkTime t) const { return (t - m_centerOfMass0(3)) * m_centerOfMass1(3); }
+  hkVector4 m_centerOfMass0;
+  hkVector4 m_centerOfMass1;
+  hkQuaternion m_rotation0;
+  hkQuaternion m_rotation1;
+  hkVector4 m_centerOfMassLocal;
 };
-
-__forceinline void _lerp2(const hkSweptTransform& sweptTrans, hkReal t, hkQuaternion& quatOut)
-{
-  hkVector4 rot0 = sweptTrans.m_rotation0.m_vec;
-  hkVector4 rot1 = sweptTrans.m_rotation1.m_vec;
+namespace hkSweptTransformUtil {
+  __forceinline void _lerp2( const hkSweptTransform& sweptTrans, hkReal t, hkQuaternion& quatOut )
   {
-    quatOut.m_vec.setAdd4(rot0, rot1);
-    hkReal len2 = quatOut.m_vec.lengthSquared4();
-    hkReal r = 0.75 - 0.125 * len2;
-    r = r * (1.5 - 0.5 * len2 * r * r);
-    quatOut.m_vec.mul4(r);
+    hkVector4 rot0 = sweptTrans.m_rotation0.m_vec;
+    hkVector4 rot1 = sweptTrans.m_rotation1.m_vec;
+    {
+      quatOut.m_vec.setAdd4A( rot0, rot1 );
+      hkReal len2 = quatOut.m_vec.lengthSquared4A();
+      hkReal r = 0.75f - 0.125f * len2;
+      r = r * (1.5f - 0.5f * len2 * r * r);
+      quatOut.m_vec.mul4(r);
+    }
+    if ( t < 0.5f )
+      quatOut.m_vec.setInterpolate4A( rot0, quatOut.m_vec, 2.0f * t);
+    else
+      quatOut.m_vec.setInterpolate4B( quatOut.m_vec, rot1, 2.0f * t - 1.0f);
+    quatOut.m_vec.normalize4N();
   }
-  if (t < 0.5f) {
-    quatOut.m_vec.setInterpolate4(rot0, quatOut.m_vec, t * 2.0f);
-  } else {
-    quatOut.m_vec.setInterpolate4(quatOut.m_vec, rot1, t * 2.0f - 1.0f);
+  void lerp2(const hkSweptTransform& sweptTrans, hkTime time, hkTransform& transformOut)
+  {
+    hkReal t = (time - sweptTrans.m_centerOfMass0(3)) * sweptTrans.m_centerOfMass1(3);
+    hkQuaternion qt;
+    _lerp2(sweptTrans, t, qt);
+    transformOut.setRotation(qt);
+    transformOut.getTranslation().setInterpolate4C(sweptTrans.m_centerOfMass0, sweptTrans.m_centerOfMass1, t);
+    hkVector4 centerShift;
+    centerShift._setRotatedDir(transformOut.getRotation(), sweptTrans.m_centerOfMassLocal);
+    transformOut.getTranslation().sub4(centerShift);
   }
-  quatOut.m_vec.normalize4();
 }
-
-// FUNCTION: 00b3f820
-void approxTransformAt(const hkSweptTransform& sweptTrans, hkTime time, hkTransform& transformOut)
-{
-  hkReal t = sweptTrans.getInterpolationValue(time);
-  hkQuaternion q;
-  _lerp2(sweptTrans, t, q);
-  transformOut.m_rotation.set(q);
-  transformOut.m_translation.setInterpolate4(sweptTrans.m_centerOfMass0, sweptTrans.m_centerOfMass1, t);
-  hkVector4 centerShift; centerShift._setRotatedDir(transformOut.m_rotation, sweptTrans.m_centerOfMassLocal);
-  transformOut.m_translation.sub4(centerShift);
-}
-

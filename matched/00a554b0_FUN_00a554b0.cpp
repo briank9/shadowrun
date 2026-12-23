@@ -1,4 +1,4 @@
-// STATUS: 59.6% structure matches; left: x87 operand order of the first projection dot3 (original loads r.x, r.y, r.z first and multiplies by v from memory) and the reads that follow from it
+// STATUS: 66.0% structure matches; left: x87 order of the two projection dot3 products and the reads that follow from it
 // FLAGS: /O2 /Gy
 // NOTE: J_() self-joins emit no code
 // DOES: [Physics] Rotates an axis by a table angle around a second axis, then removes the part of a vector outside the plane of both and normalizes it.
@@ -29,8 +29,8 @@ struct __declspec(align(16)) hkVector4 {
     else inv = 0.0f;
     mul4(inv);
   }
-  float dot3R(const hkVector4& o) const { return x * J_(&o.x)[0] + y * o.y + z * o.z; }
-  float dot3B(const hkVector4& o) const { return x * o.x + y * o.y + z * o.z; }
+  float dot3R(const hkVector4& o) const { return (x * J_(&o.x)[0]) + (y * o.y) + (z * o.z); }
+  float dot3B(const hkVector4& o) const { return x * o.x + (y * o.y) + z * o.z; }
   float lengthSquared4() const { return x * x + y * y + z * z + w * w; }
   __forceinline void normalize4() {
     float lsq = lengthSquared4();
