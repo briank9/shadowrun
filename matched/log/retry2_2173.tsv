@@ -1,0 +1,1 @@
+00ba9811	100.0	700	20	/O1 /Oy- /Gy	improved from 12.5%: rewritten with plain float expressions; Max by const reference, 1.0f / (float), rounding up through a float helper; the two flag bytes as static variables fix the order of their compares and the stores. Seconds are an estimate; compiles is the counted number of variants.

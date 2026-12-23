@@ -1,5 +1,9 @@
-// STATUS: 57.3% baseline verified (unchanged)
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy /Gz
+// NAME: Table_ParsePackedRecords
+// DOES: [HUD] Decodes one TrueType glyph outline, simple or compound, from big-endian font data into an outline of points for font drawing.
+// NOTE: xMin reads its low byte as "(char)p[3] & 0xff", which gives the original byte insert order.
+// FUNCTION: 00bb61c0
 // Read simple and compound TrueType glyph outlines.
 typedef unsigned char Byte;
 typedef unsigned short Word;
@@ -34,19 +38,18 @@ void __stdcall BuildOutline(Point*, const Byte*, int, Outline*);
 #define BE16(p) (((p)[0] << 8) | (p)[1])
 #define FIXED(p) ((short)((p)[0] << 8) | (p)[1])
 
-// FUNCTION: 00bb61c0
 int __stdcall Table_ParsePackedRecords(Context* ctx, int glyph, const Byte* p, int size, Outline* dst)
 {
     int result = 0;
     Table* table = &ctx->font->table;
     short contours = (short)BE16(p);
-    short xMin = (short)BE16(p + 2);
+    short xMin = (short)((p[2] << 8) | (Word)(short)(char)p[3] & 0xff);
     p += 10;
     if (contours == -1) {
         Word flags;
         do {
             int matrix = 0, scaled = 0;
-            int xx = 1, yy = 1, yx = 1, xy = 1;
+            int xx = 1, yy = 1, xy = 1, yx = 1;
             flags = (Word)BE16(p);
             glyph = BE16(p + 2);
             p += 4;
@@ -113,10 +116,11 @@ int __stdcall Table_ParsePackedRecords(Context* ctx, int glyph, const Byte* p, i
         int offset = 0;
         const Byte* ends = p;
         p += contours * 2;
-        int count = (Word)(BE16(p - 2) + 1);
+        Word n16 = (Word)(BE16(p - 2) + 1);
+        int count = n16;
         p += 2 + BE16(p);
         if (table->capacity < count * sizeof(Point)) {
-            unsigned bytes = ((count >> 6) + 1) << 9;
+            unsigned bytes = ((n16 >> 6) + 1) << 9;
             if (table->points) Free(table->points);
             table->points = (Point*)Alloc(bytes);
             if (!table->points) {
@@ -132,15 +136,15 @@ int __stdcall Table_ParsePackedRecords(Context* ctx, int glyph, const Byte* p, i
             pts[i++].flags = f;
             if (f & 8) {
                 int n = *p++;
-                while (n--) pts[i++].flags = f;
+                while (n) { n--; pts[i++].flags = f; }
             }
         }
         if (!(table->flags & 2)) offset = Bearing(table, glyph) - xMin;
         short x = 0;
         for (i = 0; i < count; ++i) {
             switch (pts[i].flags & 0x12) {
-            case 0x12: x += *p++; break;
-            case 2: x -= *p++; break;
+            case 0x12: x += *p; goto incx;
+            case 2: x -= *p; incx: p++; break;
             case 0: x += BE16(p); p += 2; break;
             }
             pts[i].x = (short)(offset + x);
@@ -148,8 +152,8 @@ int __stdcall Table_ParsePackedRecords(Context* ctx, int glyph, const Byte* p, i
         short y = 0;
         for (i = 0; i < count; ++i) {
             switch (pts[i].flags & 0x24) {
-            case 0x24: y += *p++; break;
-            case 4: y -= *p++; break;
+            case 0x24: y += *p; goto incy;
+            case 4: y -= *p; incy: p++; break;
             case 0: y += BE16(p); p += 2; break;
             }
             pts[i].y = -y;

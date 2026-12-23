@@ -1,5 +1,8 @@
-// STATUS: 30.3%
-// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// NAME: Generic_FastHeap_vf00
+// DOES: [Data] Allocates memory from the fast heap: takes it from the bump block, or from the tier for the rounded size, which is created in sorted order if it is missing.
+// FUNCTION: 00bc7e80
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>
@@ -77,12 +80,10 @@ static inline unsigned RoundSize(unsigned size) {
   return sz;
 }
 
-// FUNCTION: 00bc7e80 ?Alloc@FastHeap@Generic@@UAEPAXI@Z
 void* FastHeap::Alloc(unsigned int size) {
   void* saved = Tls_GetSaved();
   Tls_Set(0);
-  void* cs = m_cs;
-  EnterCriticalSection(cs);
+  EnterCriticalSection(m_cs);
   void* r;
   if (m_bump) {
     Hdr* h = BumpAllocate16(size + 16);
@@ -92,24 +93,19 @@ void* FastHeap::Alloc(unsigned int size) {
     h->a = 0;
     r = h + 1;
   } else {
-    TierVec::iterator it;
     unsigned sz = RoundSize(size);
+    TierVec::iterator it;
     for (it = m_tiers.begin(); it != m_tiers.end(); ++it) {
-      HeapTier* t = *it;
-      if (sz == t->f20) goto found;
-      if (sz < t->f20) {
-        it = m_tiers.insert(it, new HeapTier(sz, f2c, this));
-        goto found;
-      }
+      if (sz == (*it)->f20) { r = (*it)->Alloc(sz); goto done; }
+      if (sz < (*it)->f20) { r = (*m_tiers.insert(it, new HeapTier(sz, f2c, this)))->Alloc(sz); goto done; }
     }
     m_tiers.push_back(new HeapTier(sz, f2c, this));
-    it = m_tiers.end() - 1;
-  found:
-    r = (*it)->Alloc(sz);
+    r = (*(m_tiers.end() - 1))->Alloc(sz);
+  done:;
   }
   unsigned t = f50 + f34;
   if (t > g_peakHeap) g_peakHeap = t;
-  LeaveCriticalSection(cs);
+  LeaveCriticalSection(m_cs);
   Tls_Set(saved);
   return r;
 }

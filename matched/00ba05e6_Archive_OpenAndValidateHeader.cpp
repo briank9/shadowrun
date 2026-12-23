@@ -1,5 +1,9 @@
-// STATUS: 52.1% goto oom kept E_OUTOFMEMORY block at first site (778 vs 780B, jumped 18.8% -> 52.1%); remaining diff is ebx/esi swap (ar vs &m_stream)
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// NAME: Archive_OpenAndValidateHeader
+// DOES: [Data] Opens a XUIZ archive, checks its big-endian header, reads the name table and creates one record per entry.
+// NOTE: No-code knobs: volatile store of rec, a union for name/j/t (one stack slot), and "m_stream ? m_stream : m_stream" in the release test (register choice).
+// FUNCTION: 00ba05e6
 // Archive_OpenAndValidateHeader: open the archive stream, read and check the 0x16-byte big-endian "XUIZ" v1 header,
 // read the name table and build one 16-byte record per entry; on failure release everything.
 typedef long HRESULT;
@@ -75,9 +79,7 @@ struct Archive {
   Stream* S() { return m_stream; }
 };
 
-// FUNCTION: 00ba05e6
 HRESULT __stdcall Archive::OpenAndValidateHeader(Source* src) {
-  Archive* ar = this;
   HRESULT hr;
   Header h;
   const unsigned char* p;
@@ -85,45 +87,47 @@ HRESULT __stdcall Archive::OpenAndValidateHeader(Source* src) {
   unsigned count;
   unsigned v;
   unsigned read;
+  unsigned i;
+  union { wchar_t* name; int j; Table* t; };
   Rec* rec = 0;
   unsigned char* buf = 0;
-  if (ar->m_stream != 0) return 0x8000ffff;
-  ar->m_table = new Table;
-  if (ar->m_table == 0) { hr = 0x8007000e; goto oom; }
-  hr = src->Open(&ar->m_stream);
+  if (m_stream != 0) return 0x8000ffff;
+  m_table = new Table;
+  if (m_table == 0) { hr = 0x8007000e; goto oom; }
+  hr = src->Open(&m_stream);
   if (hr < 0) goto fail;
-  hr = ar->m_stream->Seek(1, 0);
+  hr = m_stream->Seek(1, 0);
   if (hr < 0) goto fail;
   {
-    if (ar->m_stream->Read(&h, 0x16, &read) < 0 || read != 0x16) goto readfail;
+    if (m_stream->Read(&h, 0x16, &read) < 0 || read != 0x16) goto readfail;
     if (_byteswap_ulong(h.magic) != 0x5855495a || _byteswap_ulong(h.version) != 1) goto bad;
     {
       unsigned sz = _byteswap_ulong(h.size);
-      if (sz != ar->m_stream->GetSize()) goto bad;
+      if (sz != m_stream->GetSize()) goto bad;
     }
     unsigned size = _byteswap_ulong(h.tableSize);
     cb = size;
     count = _byteswap_ushort(h.count);
     buf = (unsigned char*)Mem_AllocWithFloatConst(size);
     if (buf == 0) { hr = 0x8007000e; goto fail; }
-    if (ar->m_stream->Read(buf, size, &read) < 0 || read != size) goto bad;
-    ar->m_base = _byteswap_ulong(h.tableSize) + 0x16;
-    ar->m_hasSizes = (_byteswap_ulong(h.flags) & 1) == 1;
-    if (!ar->m_table->AllocTwoArrays(count)) { hr = 0x8007000e; goto fail; }
+    if (m_stream->Read(buf, size, &read) < 0 || read != size) goto bad;
+    m_base = _byteswap_ulong(h.tableSize) + 0x16;
+    m_hasSizes = (_byteswap_ulong(h.flags) & 1) == 1;
+    if (!m_table->AllocTwoArrays(count)) { hr = 0x8007000e; goto fail; }
     p = buf;
-    for (unsigned i = 0; i < count; i++) {
-      rec = new Rec;
+    for (i = 0; i < count; i++) {
+      { Rec* t = (Rec*)Mem_AllocWithFloatConst(sizeof(Rec)); if (t) { memset(t, 0, sizeof(*t)); *(Rec* volatile*)&rec = t; } else rec = 0; }
       if (rec == 0) { hr = 0x8007000e; goto fail; }
-      wchar_t* name = 0;
+      name = 0;
       hr = Stream_ReadHeaderAndString(&p, &cb, &name, rec);
       if (hr < 0) goto cleanup;
-      if (ar->m_hasSizes) {
-        hr = ar->m_stream->Seek(1, rec->b + rec->a + ar->m_base);
+      if (m_hasSizes) {
+        hr = m_stream->Seek(1, rec->b + rec->a + m_base);
         if (hr < 0) goto freename;
-        hr = ar->m_stream->Read(&v, 4, &read);
+        hr = m_stream->Read(&v, 4, &read);
         if (hr < 0) goto freename;
         rec->d = _byteswap_ulong(v);
-        hr = ar->m_stream->Read(&v, 4, &read);
+        hr = m_stream->Read(&v, 4, &read);
         if (hr < 0) goto freename;
         rec->c = _byteswap_ulong(v);
       }
@@ -133,12 +137,11 @@ freename:
         Pool_FreeSlotLocked(name);
         goto cleanup;
       }
-      if (!ar->m_table->Append(name, &rec)) {
+      if (!m_table->Append(name, &rec)) {
         hr = 0x8007000e;
         goto cleanup;
       }
       Pool_FreeSlotLocked(name);
-      name = 0;
     }
   }
   goto ok;
@@ -152,26 +155,23 @@ cleanup:
   if (hr < 0) goto fail;
 ok:
   if (buf) SafeFree_Object(buf);
-  ar->m_18 = 0;
-  ar->m_1c = 1;
+  m_18 = 0;
+  m_1c = 1;
   return 0;
 oom:
 fail:
   SafeFree_Object(buf);
-  for (int j = 0; j < ar->m_table->count; j++)
-    SafeFree_Object(ar->m_table->ptrs[j]);
-  ar->m_table->ReleaseAll();
+  for (j = 0; j < m_table->count; j++)
+    SafeFree_Object(m_table->ptrs[j]);
+  m_table->ReleaseAll();
   {
-    Table* t = ar->m_table;
+    t = m_table;
     if (t) {
       t->ReleaseAll();
       SafeFree_Object(t);
     }
   }
-  ar->m_table = 0;
-  if (ar->m_stream) {
-    ar->m_stream->Release();
-    ar->m_stream = 0;
-  }
+  m_table = 0;
+  if (m_stream ? m_stream : m_stream) { m_stream->Release(); m_stream = 0; }
   return hr;
 }

@@ -1,0 +1,1 @@
+00ba05e6	100.0	1500	270	/O1 /Oy- /Gy	improved from 52.1%: record created by hand with a volatile store so the null path keeps its own store; name, j and t share one slot through a union; one extra m_stream use at the release swaps ebx/esi. Seconds are an estimate; compiles is the counted number of variants.
