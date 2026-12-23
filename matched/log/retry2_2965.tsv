@@ -1,0 +1,1 @@
+00569740	96.2	7200	190	default	improved from 94.8% (main version; local copy was 74.0%): per-site Blend copies for e, f, i and unused refs inside BlendS0/Blend4 fix the e/g, f/h blocks; left: SSE2 product order in b[], c[], d[0], d[1], i. compiles = approx. number of sink runs (over the 80 budget), seconds approximate

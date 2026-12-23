@@ -1,13 +1,22 @@
-// STATUS: 51.2% only the dist>9/>4 scale branches differ: original duplicates the d.x/s cvtss2sd pair into each branch (no shared cvtpd2ps); ~18 source shapes give identical code
+// STATUS: MATCH
 #include <math.h>
+struct RawVec3 {
+  float x, y, z;
+  RawVec3& operator*=(float k) { x *= k; y *= k; z *= k; return *this; }
+  void Normalize() {
+    float sq = x * x + y * y + z * z;
+    float len = (float)sqrt((double)sq);
+    *this *= 1.0f / len;
+  }
+};
 struct Vec3 {
   float x, y, z;
   Vec3() {}
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
   Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+  Vec3& operator+=(const RawVec3& v) { x += v.x; y += v.y; z += v.z; return *this; }
 };
-struct RawVec3 { float x, y, z; };
 inline const Vec3& ZeroVec() { static Vec3 v(0.0f, 0.0f, 0.0f); return v; }
 
 struct Mover {
@@ -121,22 +130,13 @@ bool Ai::ComputeAimPoint()
   Unit* u = o->v254(1);
   if (u == 0) return false;
   RawVec3 d = u->Cur()->dir;
-  float inv = 1.0f / (float)sqrt((double)(float)(d.x * d.x + d.y * d.y + d.z * d.z));
-  d.x = inv * d.x;
-  d.y = inv * d.y;
-  d.z = inv * d.z;
+  d.Normalize();
   float dist = u->Cur()->Length();
-  float s;
-  if (dist > 9.0f) s = dist - 6.0f;
-  else if (dist > 4.0f) s = dist - 2.0f;
-  else s = dist;
-  d.x = d.x * s;
-  d.y = d.y * s;
-  d.z = d.z * s;
+  if (dist > 9.0f) d *= dist - 6.0f;
+  else if (dist > 4.0f) d *= dist - 2.0f;
+  else d *= dist;
   Vec3 t(o->v1cc()->pos);
-  t.x = t.x + d.x;
-  t.y = t.y + d.y;
-  t.z = t.z + d.z;
+  t += d;
   Cell cell;
   Map* m = *g_world->map;
   m->Probe(&t, 0, &cell);
