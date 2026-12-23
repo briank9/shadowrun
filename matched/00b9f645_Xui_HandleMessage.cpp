@@ -1,9 +1,14 @@
-// STATUS: 28.0%
-// FLAGS: /O1 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 28.3% (insn 98%; all registers and blocks right) only real diff: case 0x7e8 wants xor eax,eax;inc eax after `sub eax,5; jne` (SP1 emits inc only, 2-byte shift).
+// NOTE: the same single diff in 00b94de0 became MATCH with COMPILER RTM, and no function in 0xb74000-0xbaa000 has the short inc form. TRY WHERE RTM IS INSTALLED:
+//       add a "COMPILER: RTM" line and delete the `default:` block (3 lines) below.
+// FLAGS: /O1 /Gy
 int __stdcall XuiObjectFromHandle(unsigned int h, void** out);    // 0x00b7556c
 int __stdcall Resource_InvokeChainForHandle(void* obj, void* msg); // 0x00b7adf4
 int __stdcall XuiHandle_GetIntOrNeg(unsigned int h);               // 0x00b9afc4
 extern void* g_ptrTable_00ff2818[];
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+
 
 struct TextData {
     char pad_0[8];
@@ -31,10 +36,12 @@ struct TextControl {
 int TextControl::HandleMessage(XUIMessage* msg)
 {
     switch (msg->dwMessage) {
-    case 0xb:
+    case 0xb: {
+        int* d = (int*)msg->pvData;
         msg->bHandled = 1;
-        *(int*)msg->pvData = 0;
+        *d = 0;
         break;
+    }
     case 0xe:
         OnNotify(msg);
         break;
@@ -49,10 +56,11 @@ int TextControl::HandleMessage(XUIMessage* msg)
     case 0x7dc: {
         Msg7dc* d = (Msg7dc*)msg->pvData;
         if (d->type == 0) {
-            if (data != 0) {
+            if (data) {
                 d->size = data->count;
-                if (data->count > data->blockSize && data->count % data->blockSize != 0)
-                    d->size += data->blockSize - data->count % data->blockSize;
+                if (data->count > data->blockSize)
+                    if (data->count % data->blockSize)
+                        d->size += data->blockSize - data->count % data->blockSize;
             } else {
                 d->size = 0;
             }
@@ -67,36 +75,35 @@ int TextControl::HandleMessage(XUIMessage* msg)
         if (d->unk8 != 0) {
             msg->bHandled = 1;
             d->f10 = -1.0f;
-            if (data == 0)
-                break;
-            int i = d->index;
-            if (i < 0 || i >= (int)data->count)
-                break;
-            void* r;
-            if (d->kind == 0) {
-                r = (char*)data + data->offsets[i];
-            } else {
-                if (d->kind != 1)
-                    break;
-                unsigned int k = d->index - XuiHandle_GetIntOrNeg(hObj);
-                if (k > 8)
-                    break;
-                r = g_ptrTable_00ff2818[k];
+            if (data && d->index >= 0 && d->index < (int)data->count) {
+                if (d->kind == 0)
+                    d->result = (char*)data + data->offsets[d->index];
+                else if (d->kind == 1) {
+                    unsigned int k = d->index - XuiHandle_GetIntOrNeg(hObj);
+                    if (k <= 8)
+                        d->result = g_ptrTable_00ff2818[k];
+                }
             }
-            d->result = r;
         } else if (d->kind == 1) {
             msg->bHandled = 1;
             d->result = &f8;
         }
         break;
     }
-    case 0x7e3:
-        ((Msg7e3*)msg->pvData)->value = 0;
+    case 0x7e3: {
+        Msg7e3* d = (Msg7e3*)msg->pvData;
+        d->value = 0;
         msg->bHandled = 1;
         break;
-    case 0x7e8:
-        ((Msg7e3*)msg->pvData)->value = 1;
+    }
+    case 0x7e8: {
+        Msg7e3* d = (Msg7e3*)msg->pvData;
+        d->value = 1;
         msg->bHandled = 1;
+        break;
+    }
+    default:
+        _ReadWriteBarrier();   // SP1 only: remove when building with RTM (see STATUS)
         break;
     }
     return 0;

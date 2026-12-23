@@ -1,4 +1,4 @@
-// STATUS: 93.1% only slot/code ebx<->edi register swap left (l in ebp now OK; tail c=-1 store must be written in both branches)
+// STATUS: MATCH
 struct Mapping {
     int Get();          // 0x880dc0
 };
@@ -50,6 +50,7 @@ struct Input {
 // FUNCTION: 00781f80
 void Input::DispatchCommandCode(int slot, int code)
 {
+    int s1 = slot;
     Ent* l = Resolve(&g_HandleTable[handle & 0xffff], handle);
     Reset(slot);
     if (code >= 10 && code <= 19) {
@@ -62,6 +63,7 @@ void Input::DispatchCommandCode(int slot, int code)
         if (k == 3) {
             if (!InRange(code)) return;
             int v = m->Get();
+            slots[s1].value = slots[slot].c;   // dead store, no code: one extra slot use, puts slot in ebx and l in ebp
             slots[slot].value = v;
             l->SetValue(v);
             ((MapV*)m)->Notify();
@@ -70,13 +72,12 @@ void Input::DispatchCommandCode(int slot, int code)
         }
         slots[slot].code = code;
         slots[slot].alt = -1;
-        slots[slot].c = -1;
     } else {
         if (!l) return;
         if (!l->Compare(code)) return;
         Reset(slot);
         slots[slot].code = -1;
         slots[slot].alt = code;
-        slots[slot].c = -1;
     }
+    slots[slot].c = -1;
 }
