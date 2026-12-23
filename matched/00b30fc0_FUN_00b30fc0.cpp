@@ -1,259 +1,254 @@
-// STATUS: PARTIAL (9.2%)
-// FUNCTION: 0x00b30fc0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Joins two separate convex hulls into one: starting from a first touching edge pair, it wraps outwards edge by edge until the ring of new faces closes.
+// Returns 0 when the hulls were merged (or the special case in 00b2ae90 handled it), 1 when no closed ring was found.
+// The iteration limit is only tested against 0, so it never ends the loop (as in the original).
+// NOTE: no-code knobs: `d0.x = d0.x;` (x87 operand order of the first sum in setAdd4), the mixed .x / (i) spellings of the vector
+// helpers (x87 load order), __declspec(noalias) on 00b30d50 and 00b30700 (keeps e.a cached across the block) and the limits struct (frame slots).
 #include <math.h>
-#include <windows.h>
+#pragma intrinsic(sqrt)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
+inline void* __cdecl operator new(unsigned int, void* p) { return p; }
+typedef float hkReal;
+typedef unsigned short hkUint16;
+enum hkResult { HK_SUCCESS = 0, HK_FAILURE = 1 };
 
-struct hkVec4 {
-    float x, y, z, w;
-};
-
-struct LifoAllocator {
-    void** vtbl;
-    char pad04[0x1c];
-    unsigned int m_cur;
-    unsigned int pad24;
-    unsigned int m_last;
-    unsigned int m_end;
-};
-
-struct EdgeRec {
-    unsigned short* a;    // +0x00
-    unsigned short* b;    // +0x04
-    unsigned short** ref; // +0x08
-    unsigned short tag;   // +0x0c
-    unsigned short pad0e;
-    unsigned int extra;   // +0x10
-};
-
-struct hkArrayBase {
-    void* m_data;
-    int m_size;
-    unsigned int m_capAndFlags;
-};
-
-struct hkArrayVec4 {
-    hkVec4* m_data;
-    int m_size;
-    unsigned int m_capAndFlags;
-};
-
-struct hkArrayPtr {
-    hkArrayBase** m_data;
-    int m_size;
-    unsigned int m_capAndFlags;
-};
-
-struct Mesh {
-    hkVec4* m_verts;
-    void* m_edges;
-    int m_numEdges;
-};
-
-struct Context {
-    char pad00[8];
-    int m_param;      // +0x08
-    char pad0c[0x14];
-    float m_scale;    // +0x20
-};
-
-extern DWORD g_hkLifoTlsIndex;
-extern void Buffer_GrowDoubleCopy(void* arr, int elemSize);
-extern void Pool_FreeBlock(void* ptr, int bytes, int memType);
-extern char* FUN_00b2ae90(unsigned char* outFlag, int p, Mesh* a, Mesh* b, hkVec4** outPtr);
-extern void Geom_HullExtremeWalk(Mesh* a, Mesh* b, void* edgeBuf, hkVec4* outNormal);
-extern void FUN_00b30d50(Context* ctx, Mesh* m, const hkVec4* n, unsigned short tag, void* e, hkVec4* va, hkVec4* vb, void* outArr);
-extern void FUN_00b30700(Context* ctx, hkVec4* verts, const hkVec4* n, unsigned short tag, EdgeRec* e, hkVec4* va, hkVec4* vb, void* arrA, void* arrB);
-extern void FUN_00b2c7a0(float* tol, EdgeRec* e, void* arrA, void* arrB, hkArrayBase* out);
-extern void Sort_QuickSort20(void* data, int lo, int hi, void* cmp);
-extern void Physics_PairDedup(Mesh* a, Mesh* b, hkArrayBase* edges, hkArrayVec4* out);
-extern void FUN_00b30100(Mesh* a, Mesh* b, hkArrayVec4* verts, hkVec4** out);
-extern void* g_cmp_00b2a940;
-
-static inline float invLen3(float ls) {
-    if (ls == 0.0f) return 0.0f;
-    return 1.0f / sqrtf(ls);
+namespace hkMath {
+    inline hkReal sqrtInverse(hkReal r) { return 1.0f / (hkReal)::sqrt(r); }
 }
 
-static inline float lenSq3(const hkVec4& v) {
-    return v.z * v.z + v.y * v.y + v.x * v.x;
-}
-
-static inline void cross3(hkVec4& out, const hkVec4& a, const hkVec4& b) {
-    out.x = a.y * b.z - a.z * b.y;
-    out.y = a.z * b.x - a.x * b.z;
-    out.z = a.y * b.x - b.y * a.x;
-    out.w = 0.0f;
-}
-
-static inline void* lifoAlloc(unsigned int bytes) {
-    LifoAllocator* a = (LifoAllocator*)TlsGetValue(g_hkLifoTlsIndex);
-    unsigned int cur = a->m_cur;
-    unsigned int next = cur + bytes;
-    if (next > a->m_end) {
-        typedef void* (__thiscall* AllocFn)(LifoAllocator*, unsigned int);
-        return ((AllocFn)a->vtbl[5])(a, bytes);
+class __declspec(align(16)) hkVector4 {
+public:
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) + b(0); (*this)(1) = a(1) + b(1); (*this)(2) = a(2) + b(2); (*this)(3) = a(3) + b(3); }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+        const hkReal nx = v1(1) * v2(2) - v1(2) * v2(1);
+        const hkReal ny = v1(2) * v2(0) - v1(0) * v2(2);
+        const hkReal nz = v1(0) * v2(1) - v1(1) * v2(0);
+        set(nx, ny, nz, 0.0f);
     }
-    a->m_cur = next;
-    return (void*)cur;
-}
-
-static inline void lifoFree(void* ptr) {
-    LifoAllocator* a = (LifoAllocator*)TlsGetValue(g_hkLifoTlsIndex);
-    a->m_cur = (unsigned int)ptr;
-    if ((unsigned int)ptr == a->m_last) {
-        typedef void (__thiscall* FreeFn)(LifoAllocator*, void*);
-        ((FreeFn)a->vtbl[6])(a, ptr);
+    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline hkReal lengthSquared3() const { return (*this)(0) * (*this)(0) + (*this)(1) * (*this)(1) + (*this)(2) * (*this)(2); }
+    __forceinline hkReal lengthInverse3() const {
+        hkReal l2 = lengthSquared3();
+        return l2 ? hkMath::sqrtInverse(l2) : 0.0f;
     }
-}
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
+};
 
-int FUN_00b30fc0(Context* ctx, Mesh* meshA, Mesh* meshB, hkVec4** outVerts) {
-    unsigned char flag = 0;
-    *outVerts = meshA->m_verts;
-    if (*FUN_00b2ae90(&flag, ctx->m_param, meshA, meshB, outVerts) != 0) {
-        return 0;
+struct hkBool {
+    char m_bool;
+    hkBool() {}
+    hkBool(bool b) : m_bool(b) {}
+    operator bool() const { return m_bool != 0; }
+};
+
+struct hkThreadMemory {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void* onStackOverflow(int nbytes);
+    virtual void onStackUnderflow(void* p);
+    char pad_4[0x1c];
+    char* m_stackCurrent;                                // +0x20
+    char pad_24[4];
+    char* m_stackBase;                                   // +0x28
+    char* m_stackEnd;                                    // +0x2c
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+    void deallocateChunk(void* p, int nbytes, int cls);  // 0xa49ce0
+    void* allocateStack(int nbytesin) {
+        int nbytes = (nbytesin + 15) & ~15;
+        char* current = m_stackCurrent;
+        char* next = current + nbytes;
+        if (next <= m_stackEnd) {
+            m_stackCurrent = next;
+            return current;
+        }
+        return onStackOverflow(nbytes);
     }
+    void deallocateStack(void* p) {
+        m_stackCurrent = (char*)p;
+        if (p == m_stackBase) onStackUnderflow(p);
+    }
+};
+template <typename T> __forceinline T* hkAllocateStack(int n) {
+    return (T*)hkThreadMemory::getInstance().allocateStack(n * sizeof(T));
+}
+template <typename T> __forceinline void hkDeallocateStack(T* p) { hkThreadMemory::getInstance().deallocateStack(p); }
 
-    hkVec4* vertsA = meshA->m_verts;
-    unsigned char initEdgeBuf[20];
-    hkArrayBase initEdges = { initEdgeBuf, 1, 0x80000001u };
-    hkVec4 normal = { 0.0f, 0.0f, 0.0f, 0.0f };
-    Geom_HullExtremeWalk(meshA, meshB, initEdgeBuf, &normal);
+struct hkArrayUtil {
+    static void _reserve(void* array, int numElem, int sizeElem);   // 0x00a4dbe0
+    static void _reserveMore(void* array, int sizeElem);            // 0x00a4dc60
+};
 
-    float tol = ctx->m_scale;
-    hkVec4 prevNormal = normal;
-    int maxIters = (meshA->m_numEdges + 2 + meshB->m_numEdges) * 3;
-    int threshold = meshA->m_numEdges + 2 + meshB->m_numEdges;
+template <class T> struct hkArray {
+    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+    __forceinline hkArray(T* buf, int size, int cap) : m_data(buf), m_size(size), m_capacityAndFlags(cap | DONT_DEALLOCATE_FLAG) {}
+    __forceinline ~hkArray() { releaseMemory(); }
+    __forceinline void releaseMemory() {
+        if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) {
+            int n = getCapacity();
+            hkThreadMemory& mem = hkThreadMemory::getInstance();
+            mem.deallocateChunk(m_data, n * sizeof(T), 0x15);
+        }
+    }
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    __forceinline void pushBack(const T& e) {
+        if (m_size == getCapacity()) hkArrayUtil::_reserveMore(this, sizeof(T));
+        m_data[m_size++] = e;
+    }
+    __forceinline void setSize(int n) {
+        if (getCapacity() < n) {
+            int cap2 = 2 * getCapacity();
+            int newSize = (n < cap2) ? cap2 : n;
+            hkArrayUtil::_reserve(this, newSize, sizeof(T));
+        }
+        m_size = n;
+    }
+    void clear() { m_size = 0; }
+    T* begin() { return m_data; }
+    T& operator[](int i) { return m_data[i]; }
+    const T& operator[](int i) const { return m_data[i]; }
+    int getSize() const { return m_size; }
+};
+template <class T, int N> struct hkInplaceArray : public hkArray<T> {
+    T m_storage[N];
+    __forceinline hkInplaceArray(int size = 0) : hkArray<T>(m_storage, size, N) {}
+    __forceinline ~hkInplaceArray() {}
+};
 
-    unsigned char poolBuf[260];
-    hkArrayPtr pools = { (hkArrayBase**)poolBuf, 0, 0x80000040u };
-    unsigned char outBuf[2064];
-    hkArrayVec4 outArr = { (hkVec4*)outBuf, 0, 0x80000080u };
-    hkArrayBase* curEdges = &initEdges;
+struct Edge { hkUint16 vertex, next, prev, twin; };
+struct Hull {
+    hkVector4* vertices;
+    hkInplaceArray<Edge, 128> edges;
+};
+struct EdgePair {
+    Edge* a;
+    Edge* b;
+    EdgePair* prev;
+    hkUint16 vertex;
+    float distance;
+};
+struct EdgeDist { Edge* edge; float distance; };
+struct MergedPair { int a, b, pad[2]; };
+struct Config {
+    char pad0[8];
+    hkReal planeTolerance;     // +0x08
+    char pad_c[0x14];
+    hkReal angleTolerance;     // +0x20
+};
 
-    for (int iter = 0; iter < maxIters; ++iter) {
+hkBool FUN_00b2ae90(hkReal tol, Hull* a, Hull* b, Hull* out);
+void Geom_HullExtremeWalk(Hull* a, Hull* b, EdgePair* pair, hkVector4* normal);
+__declspec(noalias) void FUN_00b30d50(const Config* cfg, Hull* h, const hkVector4& normal, hkUint16 skip, Edge* e, const hkVector4& va, const hkVector4& vb, hkArray<EdgeDist>& out);
+__declspec(noalias) void FUN_00b30700(const Config* cfg, hkVector4* verts, const hkVector4& normal, hkUint16 skip, EdgePair* e, const hkVector4& va, const hkVector4& vb, hkArray<EdgeDist>& a, hkArray<EdgeDist>& b);
+void FUN_00b2c7a0(const hkReal& tol, EdgePair* e, hkArray<EdgeDist>& a, hkArray<EdgeDist>& b, hkArray<EdgePair>* out);
+hkBool Havok_FUN_00b2a940(const EdgePair& a, const EdgePair& b);
+void Havok_Sort_QuickSort20(EdgePair* p, int lo, int hi, hkBool (*less)(const EdgePair&, const EdgePair&));
+template <class T> __forceinline void hkQuickSort(T* p, int n, hkBool (*less)(const T&, const T&)) {
+    if (n > 1) Havok_Sort_QuickSort20(p, 0, n - 1, less);
+}
+void Physics_PairDedup(Hull* a, Hull* b, hkArray<EdgePair>* in, hkArray<MergedPair>& out);
+void FUN_00b30100(Hull* a, Hull* b, hkArray<MergedPair>& pairs, Hull* out);
+
+typedef hkInplaceArray<EdgePair, 16> EdgePairArray;
+
+// FUNCTION: 00b30fc0
+hkResult FUN_00b30fc0(const Config* cfg, Hull* a, Hull* b, Hull* out)
+{
+    out->vertices = a->vertices;
+    if (FUN_00b2ae90(cfg->planeTolerance, a, b, out))
+        return HK_SUCCESS;
+
+    hkVector4* verts = a->vertices;
+    hkVector4 normal;
+    hkInplaceArray<EdgePair, 1> start; start.setSize(1);
+    Geom_HullExtremeWalk(a, b, &start[0], &normal);
+
+    hkVector4 lastNormal = normal;
+    hkInplaceArray<EdgePairArray*, 64> levels;
+    int threshold = a->edges.getSize() + b->edges.getSize() + 2;
+    const int startThreshold = threshold;
+    struct Limits { hkReal tolerance; int unused; int maxIterations; } limits;
+    limits.maxIterations = startThreshold * 3;
+    const int maxIterations = limits.maxIterations;
+    limits.tolerance = cfg->angleTolerance;
+    hkInplaceArray<MergedPair, 128> merged;
+    hkArray<EdgePair>* current = &start;
+
+    for (int iter = 0; maxIterations > 0; iter++) {
         if (iter > threshold) {
-            tol *= 1.1f;
-            if (tol > 1.0f) {
-                ++threshold;
-            }
+            limits.tolerance *= 1.1f;
+            if (limits.tolerance > 1.0f)
+                threshold++;
         }
+        EdgePairArray* next = hkAllocateStack<EdgePairArray>(1); new (next) EdgePairArray;
+        levels.pushBack(next);
 
-        hkArrayBase* nextEdges = (hkArrayBase*)lifoAlloc(0x150);
-        if (nextEdges) {
-            nextEdges->m_data = nextEdges + 1;
-            nextEdges->m_size = 0;
-            nextEdges->m_capAndFlags = 0x80000010u;
-        }
-        if ((unsigned int)pools.m_size == (pools.m_capAndFlags & 0x3fffffffu)) {
-            Buffer_GrowDoubleCopy(&pools, 4);
-        }
-        pools.m_data[pools.m_size++] = nextEdges;
-
-        for (int i = 0; i < curEdges->m_size; ++i) {
-            EdgeRec* e = (EdgeRec*)((char*)curEdges->m_data + i * 20);
-            unsigned char bufA[516], bufB[516];
-            hkArrayBase arrA = { bufA, 0, 0x80000040u };
-            hkArrayBase arrB = { bufB, 0, 0x80000040u };
-
-            hkVec4* va = &vertsA[*e->a];
-            hkVec4* vb = &vertsA[*e->b];
-            hkVec4 n;
-            if (!e->ref) {
-                n = normal;
-            } else {
-                hkVec4* p0 = &vertsA[*e->ref[0]];
-                hkVec4* p1 = &vertsA[*e->ref[1]];
-                hkVec4* other = (p0 != va) ? va : vb;
-                hkVec4 d0 = { p1->x - p0->x, p1->y - p0->y, p1->z - p0->z, 0.0f };
-                float inv0 = invLen3(lenSq3(d0));
-                d0.x *= inv0; d0.y *= inv0; d0.z *= inv0;
-
-                hkVec4 d1 = { other->x - p0->x, other->y - p0->y, other->z - p0->z, 0.0f };
-                float inv1 = invLen3(lenSq3(d1));
-                d1.x *= inv1; d1.y *= inv1; d1.z *= inv1;
-
-                cross3(n, d0, d1);
-                if (lenSq3(n) < 1e-6f) {
-                    hkVec4 d2 = { other->x - p1->x, other->y - p1->y, other->z - p1->z, 0.0f };
-                    float inv2 = invLen3(lenSq3(d2));
-                    d2.x *= inv2; d2.y *= inv2; d2.z *= inv2;
-                    cross3(n, d2, d0);
-                    if (lenSq3(n) < 1e-6f) {
-                        hkVec4 sum = { d1.x + d0.x, d1.y + d0.y, d1.z + d0.z, 0.0f };
-                        hkVec4 diff = { d0.x - d1.x, d0.y - d1.y, d0.z - d1.z, 0.0f };
-                        float lsDiff = lenSq3(diff);
-                        float lsSum = lenSq3(sum);
-                        if (lsDiff < 1e-6f || lsSum < 1e-6f) {
-                            n = prevNormal;
+        for (int i = 0; i < current->getSize(); i++) {
+            EdgePair& e = (*current)[i];
+            hkInplaceArray<EdgeDist, 64> distA;
+            hkInplaceArray<EdgeDist, 64> distB;
+            const hkVector4& va = verts[e.a->vertex];
+            const hkVector4& vb = verts[e.b->vertex];
+            hkVector4 n;
+            if (e.prev) {
+                const hkVector4& p0 = verts[e.prev->a->vertex];
+                const hkVector4& p1 = verts[e.prev->b->vertex];
+                const hkVector4& other = (&p0 == &va) ? vb : va;
+                hkVector4 d0; d0.setSub4(p1, p0); d0.normalize3();
+                hkVector4 d1; d1.setSub4(other, p0); d1.normalize3();
+                n.setCross(d0, d1);
+                if (n.lengthSquared3() < 1e-6f) {
+                    d1.setSub4(other, p1); d1.normalize3();
+                    n.setCross(d0, d1);
+                    if (n.lengthSquared3() < 1e-6f) {
+                        hkVector4 sum; sum.setAdd4(d1, d0);
+                        hkVector4 diff; diff.setSub4(d0, d1);
+                        if (diff.lengthSquared3() < 1e-6f || sum.lengthSquared3() < 1e-6f) {
+                            n = lastNormal;
                         } else {
-                            float is = invLen3(lsSum);
-                            sum.x *= is; sum.y *= is; sum.z *= is;
-                            float id = invLen3(lsDiff);
-                            diff.x *= id; diff.y *= id; diff.z *= id;
-                            cross3(n, diff, sum);
+                            sum.normalize3();
+                            diff.normalize3();
+                            d0.x = d0.x;
+                            n.setCross(diff, sum);
                         }
                     }
                 }
-                float invN = invLen3(lenSq3(n));
-                n.x *= invN; n.y *= invN; n.z *= invN; n.w *= invN;
+                n.normalize3();
+            } else {
+                n = normal;
             }
-            prevNormal = n;
-
-            FUN_00b30d50(ctx, meshA, &n, e->tag, e->a, va, vb, &arrA);
-            FUN_00b30d50(ctx, meshB, &n, e->tag, e->b, va, vb, &arrB);
-            FUN_00b30700(ctx, meshB->m_verts, &n, e->tag, e, va, vb, &arrA, &arrB);
-            FUN_00b2c7a0(&tol, e, &arrA, &arrB, nextEdges);
-
-            if ((int)arrB.m_capAndFlags >= 0) {
-                TlsGetValue(g_hkLifoTlsIndex);
-                Pool_FreeBlock(arrB.m_data, (int)(arrB.m_capAndFlags * 8), 0x15);
-            }
-            if ((int)arrA.m_capAndFlags >= 0) {
-                TlsGetValue(g_hkLifoTlsIndex);
-                Pool_FreeBlock(arrA.m_data, (int)(arrA.m_capAndFlags * 8), 0x15);
-            }
+            lastNormal = n;
+            FUN_00b30d50(cfg, a, n, e.vertex, e.a, va, vb, distA);
+            FUN_00b30d50(cfg, b, n, e.vertex, e.b, va, vb, distB);
+            FUN_00b30700(cfg, b->vertices, n, e.vertex, &e, va, vb, distA, distB);
+            FUN_00b2c7a0(limits.tolerance, &e, distA, distB, next);
         }
-
-        curEdges = nextEdges;
-        if (nextEdges->m_size > 1) {
-            Sort_QuickSort20(nextEdges->m_data, 0, nextEdges->m_size - 1, &g_cmp_00b2a940);
-        }
-        Physics_PairDedup(meshA, meshB, nextEdges, &outArr);
-        if (outArr.m_size != 0) {
+        current = next;
+        hkQuickSort(next->begin(), next->getSize(), Havok_FUN_00b2a940);
+        Physics_PairDedup(a, b, next, merged);
+        if (merged.getSize())
             break;
-        }
     }
 
-    for (int i = pools.m_size - 1; i >= 0; --i) {
-        hkArrayBase* p = pools.m_data[i];
-        if ((int)p->m_capAndFlags >= 0) {
-            unsigned int cap = p->m_capAndFlags;
-            TlsGetValue(g_hkLifoTlsIndex);
-            Pool_FreeBlock(p->m_data, (int)(((cap & 0x3fffffffu) + cap * 4) * 4), 0x15);
-        }
-        lifoFree(p);
+    for (int i = levels.getSize() - 1; i >= 0; i--) {
+        levels[i]->~EdgePairArray();
+        hkDeallocateStack(levels[i]);
     }
+    levels.clear();
 
-    int ret = 1;
-    if (outArr.m_size != 0) {
-        FUN_00b30100(meshA, meshB, &outArr, outVerts);
-        ret = 0;
+    if (merged.getSize()) {
+        FUN_00b30100(a, b, merged, out);
+        return HK_SUCCESS;
     }
-
-    if ((int)outArr.m_capAndFlags >= 0) {
-        TlsGetValue(g_hkLifoTlsIndex);
-        Pool_FreeBlock(outArr.m_data, (int)(outArr.m_capAndFlags << 4), 0x15);
-    }
-    if ((int)pools.m_capAndFlags >= 0) {
-        TlsGetValue(g_hkLifoTlsIndex);
-        Pool_FreeBlock(pools.m_data, (int)(pools.m_capAndFlags * 4), 0x15);
-    }
-    if ((int)initEdges.m_capAndFlags >= 0) {
-        unsigned int cap = initEdges.m_capAndFlags;
-        TlsGetValue(g_hkLifoTlsIndex);
-        Pool_FreeBlock(initEdges.m_data, (int)(((cap & 0x3fffffffu) + cap * 4) * 4), 0x15);
-    }
-    return ret;
+    return HK_FAILURE;
 }
