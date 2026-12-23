@@ -1,0 +1,1 @@
+0061ff00	100.0	900	44	/O2 /Gy /EHsc /arch:SSE2 /GS-	improved from 15.7%: MATCH; transform copy constructor copies its four rows into local vectors first, then assigns them

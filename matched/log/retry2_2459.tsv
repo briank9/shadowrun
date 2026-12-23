@@ -1,0 +1,1 @@
+006207f0	100.0	700	34	/O2 /Gy /EHsc /GS /MD	improved from 12.6%: MATCH; base load takes three arguments (stream, version id by reference, error context), early returns inside the reader scope, int pads instead of char pads (no GS cookie), arguments read into locals
