@@ -1,144 +1,187 @@
-// STATUS: 17.2% 513B vs 508B frame 0x54 vs 0x44 and reg alloc
-// FUNCTION: 00ac0db0
-// FLAGS: /O2 /Gy /EHs-c-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc
+
 #include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
+template<class T> inline T J_(T x) { return x ? x : x; }
 
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0195b8f8;
-extern char DAT_00f2f250;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_tlsIndex; // 0x0195b8f8
 
-struct AC0D_MonEntry {
+struct TimerEntry {
     const char* name;
-    unsigned int tsc;
+    unsigned int time;
     unsigned int pad;
 };
 
-struct AC0D_Mon {
-    unsigned int pad0;
-    AC0D_MonEntry* cur;
-    unsigned int pad8;
-    AC0D_MonEntry* end;
+struct hkMonitorStream {
+    char* m_start;
+    char* m_end;
+    char* m_pad;
+    char* m_capacity;
+
+    static __forceinline hkMonitorStream& getInstance() {
+        return *(hkMonitorStream*)TlsGetValue(g_tlsIndex);
+    }
+
+    __forceinline void timerBegin(const char* name, unsigned& lo) {
+        if (m_end < m_capacity) {
+            TimerEntry* e = (TimerEntry*)m_end;
+            e->name = name;
+            _ReadWriteBarrier();
+            *(volatile unsigned*)&lo = (unsigned)__rdtsc();
+            e->time = *(volatile unsigned*)&lo;
+            m_end = (char*)(e + 1);
+        }
+    }
+
+    __forceinline void timerEnd(unsigned& lo) {
+        if (m_end < m_capacity) {
+            TimerEntry* e = (TimerEntry*)m_end;
+            e->name = "Et";
+            _ReadWriteBarrier();
+            *(volatile unsigned*)&lo = (unsigned)__rdtsc();
+            e->time = *(volatile unsigned*)&lo;
+            m_end = (char*)(e + 1);
+        }
+    }
 };
 
-static inline void monPush(const char* name) {
-    AC0D_Mon* m = (AC0D_Mon*)TlsGetValue(DAT_0195b8f8);
-    AC0D_MonEntry* e = m->cur;
-    if (e < m->end) {
-        e->name = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        e->tsc = t;
-        m->cur = e + 1;
-    }
-}
-
-struct __declspec(align(16)) AC0D_Vec4 {
+struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };
 
-struct AC0D_Mat {
-    float m[16];
+struct hkTransform {
+    float m[4][4];
 };
 
-struct AC0D_RayIn {
-    AC0D_Vec4 m_from;
-    AC0D_Vec4 m_to;
-    unsigned char m_flag;
-    char pad21[3];
-    float m_24;
+struct RayInput {
+    hkVector4 m_from;
+    hkVector4 m_to;
+    unsigned char m_flag; // +0x20
+    unsigned char pad[3];
+    unsigned int m_val;   // +0x24
 };
 
-struct AC0D_RayLocal {
-    AC0D_Vec4 m_from;
-    AC0D_Vec4 m_to;
-    float m_20;
-    int m_24;
+struct LocalInput {
+    hkVector4 m_from;
+    hkVector4 m_to;
+    unsigned int m_val;
+    void* m_filter;
 };
 
-struct AC0D_Collidable {
+struct hkBool {
+    char m_bool;
+    hkBool() {}
+    hkBool(bool b) { m_bool = (char)b; }
+    hkBool& operator=(bool e) { m_bool = (char)e; return *this; }
+    operator bool() const { return m_bool != 0; }
+};
+
+struct PhantomEntry;
+struct RayOutput {
+    hkVector4 m_normal;
+    char pad10[0x40];
+    PhantomEntry* m_rootCollidable; // +0x50
+};
+
+struct PhantomTarget {
     virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
     virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void castRay(unsigned char* hit, const AC0D_RayLocal* ray, void* out);
+    virtual void vf05();
+    virtual void vf06();
+    virtual void castRay(hkBool& hit, const LocalInput& in, RayOutput& out) const; // +0x1c
 };
 
-struct AC0D_Entry {
-    AC0D_Collidable* m_col;
-    int pad04;
-    AC0D_Mat* m_xform;
+struct PhantomEntry {
+    PhantomTarget* m_target; // +0x00
+    int m_pad04;             // +0x04
+    hkTransform* m_transform;// +0x08
 };
 
-struct AC0D_Out {
-    char pad00[0x50];
-    AC0D_Entry* m_hit;
-
-    void __thiscall hk_00b3c0c0(AC0D_Mat* xform, AC0D_Out* self);
+struct hkVector4Ops {
+    hkVector4 v;
+    void setMul3(const hkTransform& r, const hkVector4& b); // 0xb3c0c0
 };
 
-struct AC0D_World {
-    char pad00[0x6c];
-    char* m_6c;
+struct WorldSub {
+    char pad[0x6c];
+    char* m_filter; // +0x6c
 };
 
-struct AC0D_Self {
-    char pad00[8];
-    AC0D_World* m_world;
-    char pad0C[0x84];
-    AC0D_Entry** m_entries;
-    int m_numEntries;
+struct Owner {
+    char pad00[0x08];
+    WorldSub* m_sub;         // +0x08
+    char pad0c[0x84];
+    PhantomEntry** m_items;  // +0x90
+    int m_numItems;          // +0x94
 
-    void __thiscall fn(const AC0D_RayIn* ray, AC0D_Out* out);
+    void castRay(const RayInput* in, RayOutput* out);
 };
 
-void __thiscall AC0D_Self::fn(const AC0D_RayIn* ray, AC0D_Out* out) {
-    monPush("TtrcPhantom");
+static __forceinline void TIP2(hkVector4& out, const hkTransform& t, const hkVector4& v, float& dx, float& dy, float& dz) {
 
-    AC0D_RayLocal local;
-    local.m_20 = ray->m_24;
-    if (ray->m_flag && m_world->m_6c) {
-        local.m_24 = (int)(m_world->m_6c + 0x10);
+    dx = v.x - t.m[3][0];
+    dy = v.y - t.m[3][1];
+    dz = v.z - t.m[3][2];
+
+    out.x = t.m[0][0] * dx + t.m[0][1] * dy + t.m[0][2] * dz;
+
+    out.y = t.m[1][0] * dx + t.m[1][1] * dy + t.m[1][2] * dz;
+
+    out.z = t.m[2][0] * dx + t.m[2][1] * dy + t.m[2][2] * dz;
+    out.w = 0.0f;
+}
+static __forceinline void TIP(hkVector4& out, const hkTransform& t, const hkVector4& v, float& dx, float& dy, float& dz) {
+
+    dx = v.x - t.m[3][0];
+    dy = v.y - t.m[3][1];
+    dz = v.z - t.m[3][2];
+
+    out.x = t.m[0][0] * dx + t.m[0][1] * dy + t.m[0][2] * dz;
+
+    out.y = t.m[1][0] * dx + t.m[1][1] * dy + J_(&t.m[1][2])[0] * dz;
+
+    out.z = t.m[2][0] * dx + t.m[2][1] * dy + t.m[2][2] * dz;
+    out.w = 0.0f;
+}
+
+// FUNCTION: 00ac0db0
+// stock hkAabbPhantom::castRay(input, output) in twin 00ac0bc0 shape; one pointer join + one dummy ref fix the x87 order
+void Owner::castRay(const RayInput* in, RayOutput* out) {
+    union { unsigned lo; int i; } z;
+    struct { union { float fdy; float tdz; } a; union { float fdx; float tdx; } b; union { float fdz; float tdy; } c; } u;
+    hkMonitorStream::getInstance().timerBegin("TtrcPhantom", z.lo);
+    LocalInput local;
+    local.m_filter = 0;
+    local.m_val = in->m_val;
+    bool b_ = in->m_flag && m_sub->m_filter; if (b_) {
+        local.m_filter = m_sub->m_filter + 0x10;
     } else {
-        local.m_24 = 0;
+        local.m_filter = 0;
     }
-
-    AC0D_Entry** p = m_entries;
-    for (int i = m_numEntries - 1; i >= 0; --i) {
-        AC0D_Entry* e = *p;
-        if (e->m_col) {
-            const float* m = e->m_xform->m;
-            float dx = ray->m_from.x - m[12];
-            float dy = ray->m_from.y - m[13];
-            float dz = ray->m_from.z - m[14];
-            local.m_from.x = dy * m[1] + dx * m[0] + dz * m[2];
-            local.m_from.y = dx * m[4] + dy * m[5] + dz * m[6];
-            local.m_from.z = dx * m[8] + dy * m[9] + dz * m[10];
-            local.m_from.w = 0.0f;
-
-            float ex = ray->m_to.x - m[12];
-            float ey = ray->m_to.y - m[13];
-            float ez = ray->m_to.z - m[14];
-            local.m_to.x = ey * m[1] + ex * m[0] + ez * m[2];
-            local.m_to.y = ex * m[4] + ey * m[5] + ez * m[6];
-            local.m_to.z = ex * m[8] + ey * m[9] + ez * m[10];
-            local.m_to.w = 0.0f;
-
-            unsigned char hit;
-            e->m_col->castRay(&hit, &local, out);
-            if (hit) {
-                out->m_hit = e;
-            }
+    const float& d13_0 = local.m_to.x;
+    PhantomEntry** p = m_items;
+    for (z.i = m_numItems - 1; z.i >= 0; z.i--) {
+        PhantomEntry* e = *p;
+        PhantomTarget* target = e->m_target;
+        if (target) {
+            hkTransform* t = e->m_transform;
+            
+            TIP(local.m_from, *t, in->m_from, u.b.fdx, u.a.fdy, u.c.fdz);
+            
+            TIP2(local.m_to, *t, in->m_to, u.b.tdx, u.c.tdy, u.a.tdz);
+            
+            hkBool hit;
+            target->castRay(hit, local, *out);
+            if (hit)
+                out->m_rootCollidable = *p;
         }
         p++;
     }
-
-    if (out->m_hit) {
-        out->hk_00b3c0c0(out->m_hit->m_xform, out);
-    }
-
-    monPush(&DAT_00f2f250);
+    if (out->m_rootCollidable)
+        ((hkVector4Ops*)&out->m_normal)->setMul3(*out->m_rootCollidable->m_transform, out->m_normal);
+    hkMonitorStream::getInstance().timerEnd(z.lo);
 }

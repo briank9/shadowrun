@@ -1,4 +1,4 @@
-// STATUS: 64.9% structure identical; after the parse loop w/q/o/&o->ref get edi/ebp/esi/ebx vs ebx/esi/edi/ebp (register naming only)
+// STATUS: MATCH
 extern "C" __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t*, unsigned int);
 extern "C" __declspec(dllimport) int __cdecl isdigit(int);
 
@@ -80,6 +80,19 @@ struct World {
 };
 extern World* g_world;   // 0x127905c
 
+static __forceinline int TryObj(Query* q, Obj* o)
+{
+    if (o) {
+        Pos* p = o->GetPos(o->ref.Get());
+        int r = q->Find(&p->pos, 0.0f, 0);
+        if (r)
+            return r;
+        p = o->GetPos(o->ref.Get());
+        return q->Find(&p->pos, 1.0f, 0);
+    }
+    return 0;
+}
+
 // FUNCTION: 008a4980
 int __stdcall Str_ParseFormatAndResolve(WS* str, Ent* ent, Obj* o5, int ret8, Obj* o9)
 {
@@ -116,19 +129,12 @@ int __stdcall Str_ParseFormatAndResolve(WS* str, Ent* ent, Obj* o5, int ret8, Ob
     if (ent)
         o = ent->r.Resolve();
     switch (kind) {
-    case 1: break;
-    case 5: o = o5; break;
-    case 7: o = w->GetTable(0)->Lookup(); break;
+    case 1: return TryObj(q, o);
+    case 5: return TryObj(q, o5);
+    case 7: return TryObj(q, w->GetTable(0)->Lookup());
     case 8: return ret8;
-    case 9: o = o9; break;
-    default: return 0;
+    case 9: return TryObj(q, o9);
+    case 2: case 3: case 4: case 6: return 0;
     }
-    if (!o)
-        return 0;
-    Pos* p = o->GetPos(o->ref.Get());
-    int r = q->Find(&p->pos, 0.0f, 0);
-    if (r)
-        return r;
-    p = o->GetPos(o->ref.Get());
-    return q->Find(&p->pos, 1.0f, 0);
+    return 0;
 }

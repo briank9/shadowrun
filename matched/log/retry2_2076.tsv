@@ -1,0 +1,3 @@
+00a65c10	100.0	900	26	/O2 /Gy /EHs-c-	improved from 18.4%: MATCH, stock convertVertexIdsToVertices+decodeVertexId, hkBool flags, for-loop with increments in header, per-site setMul4 copy leaf forms
+00a62e30	100.0	300	1	/O2 /Gy	improved from 9.7%: MATCH, identified as hkListShape::getAabb in stock form (old file was a misported hkConvexListShape twin)
+009ab6a0	96.9	2400	24	/O2 /Gy (COMPILER 1310)	improved from 16.8%: CAkSound::SetInitialValues, if-chains instead of switch, J_(in_pInfo->m_uFileId) on PushPair, temp-read form for the 3 shorts, CHECKBANKDATASIZE outside the success block; only epilogue duplication choice differs (flags /G5 /G6 /G7 /Ox, barriers, goto, enum, helper forms all no change)

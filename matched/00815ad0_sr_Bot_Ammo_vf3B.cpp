@@ -1,4 +1,4 @@
-// STATUS: 97.0% registers match (w-scale tail duplicated into both arms + barriers, pin on best). Frame slots differ: loop IV spills, sel/best, o and the slots array are packed differently.
+// STATUS: 97.6% registers match (w-scale tail duplicated into both arms + barriers, pin on best). w align(8) + plain slots array kept in memory by a dead ExtUseS. Left: frame slots (best/l0/sel, o spill, IV, e and slots packed differently).
 #include <intrin.h>
 
 // Keep the time in an XMM register for the comparison.
@@ -78,6 +78,7 @@ __forceinline Obj* ResolveMid(HandleEntry* p, unsigned h) {
 struct HA { unsigned h; };
 struct HB { unsigned h; Node* GetValueIfValid(); }; // 0x8159d0
 
+void ExtUseF(float*); void ExtUseS(Slot**);
 namespace sr {
 struct Bot_Ammo {
   virtual void v0();
@@ -125,14 +126,15 @@ float Bot_Ammo::vf3B()
       return o->ScaleIfActive(this, f, &mp->pos);
     }
   }
-  __declspec(align(16)) float w[2];
+  __declspec(align(8)) float w[2];
   w[1] = 0;
   w[0] = 0;
   float l0 = o->Lookup(br->p0);
   float l1 = o->Lookup(br->p1);
   int sel = l0 > l1 ? 0 : 1;
   Node* nodes[2];
-  Slot* volatile slots[2];
+  Slot* slots[2];
+  if (0) ExtUseS(slots);
   for (int i = 0; i < 2; i++) {
     Node* n = br->FindNearest(i);
     nodes[i] = n;

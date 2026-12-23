@@ -1,4 +1,5 @@
-// FUNCTION: 009ab6a0
+// STATUS: 96.9% only the epilogue copy differs (orig duplicates the epilogue for the return-2 error paths, ours for the final eRes = 2 path)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -42,37 +43,45 @@ struct CAkSound {
     int SetInitialValues(unsigned char* in_pData, unsigned long in_ulDataSize, AkBankLoadInfo* in_pInfo, bool in_bFlag);
 };
 
+// FUNCTION: 009ab6a0
 int CAkSound::SetInitialValues(unsigned char* in_pData, unsigned long in_ulDataSize, AkBankLoadInfo* in_pInfo, bool in_bFlag) {
-    SKIPBANKDATA(unsigned long, in_pData, in_ulDataSize);
-    unsigned long uPluginID = READBANKDATA(unsigned long, in_pData, in_ulDataSize);
-    unsigned long eStreamType = READBANKDATA(unsigned long, in_pData, in_ulDataSize);
-    unsigned long uSourceID = READBANKDATA(unsigned long, in_pData, in_ulDataSize);
-    unsigned long uMediaSize = READBANKDATA(unsigned long, in_pData, in_ulDataSize);
-    unsigned long uBitVec = READBANKDATA(unsigned long, in_pData, in_ulDataSize);
-    unsigned long uSize = READBANKDATA(unsigned long, in_pData, in_ulDataSize);
+    in_pData += sizeof(unsigned long);
+    in_ulDataSize -= sizeof(unsigned long);
+    unsigned long uPluginID = *(unsigned long*)in_pData;
+    in_pData += sizeof(unsigned long);
+    in_ulDataSize -= sizeof(unsigned long);
+    unsigned long eStreamType = *(unsigned long*)in_pData;
+    in_pData += sizeof(unsigned long);
+    in_ulDataSize -= sizeof(unsigned long);
+    unsigned long uSourceID = *(unsigned long*)in_pData;
+    in_pData += sizeof(unsigned long);
+    in_ulDataSize -= sizeof(unsigned long);
+    unsigned long uMediaSize = *(unsigned long*)in_pData;
+    in_pData += sizeof(unsigned long);
+    in_ulDataSize -= sizeof(unsigned long);
+    unsigned long uBitVec = *(unsigned long*)in_pData;
+    in_pData += sizeof(unsigned long);
+    in_ulDataSize -= sizeof(unsigned long);
+    unsigned long uSize = *(unsigned long*)in_pData;
+    in_pData += sizeof(unsigned long);
+    in_ulDataSize -= sizeof(unsigned long);
 
     void* pMedia;
     bool bIsLang;
     in_pInfo->LookupEntry(uSourceID, &pMedia, &bIsLang);
 
-    switch (uPluginID & 0xf) {
-    case 2:
+    unsigned long uType = uPluginID & 0xf;
+    if (uType == 2) {
         m_source.SetSource(uPluginID, in_pData, uSize);
-        break;
-    case 1:
-        switch (eStreamType) {
-        case 0:
+    } else if (uType == 1) {
+        if (eStreamType == 0) {
             SetSource0(uPluginID, in_pInfo->m_uFileId, uSourceID, uMediaSize, uBitVec);
-            break;
-        case 1:
-        case 2:
+        } else if (eStreamType == 1 || eStreamType == 2) {
             SetSource1(uPluginID, pMedia, uMediaSize, uBitVec);
-            break;
-        default:
+        } else {
             return 2;
         }
-        break;
-    default:
+    } else {
         return 2;
     }
 
@@ -82,19 +91,19 @@ int CAkSound::SetInitialValues(unsigned char* in_pData, unsigned long in_ulDataS
     m_bIsLang = bIsLang;
     m_bZeroLat = (eStreamType == 2);
 
-    int eRes = m_source.PushPair(in_pInfo->m_uFileId, uSourceID);
+    int eRes = m_source.PushPair(J_(in_pInfo->m_uFileId), uSourceID);
     if (eRes == 1) {
         eRes = DeserializeHeader(&in_pData, &in_ulDataSize, in_bFlag);
-        if (!in_bFlag) {
-            if (eRes == 1) {
-                m_wA8 = READBANKDATA(unsigned short, in_pData, in_ulDataSize);
-                m_wA4 = READBANKDATA(unsigned short, in_pData, in_ulDataSize);
-                m_wA6 = READBANKDATA(unsigned short, in_pData, in_ulDataSize);
-            }
-            if (in_ulDataSize != 0 && eRes == 1) {
-                eRes = 2;
-            }
+        if (in_bFlag)
+            return eRes;
+        if (eRes == 1) {
+            { unsigned short v = *(unsigned short*)in_pData; in_pData += 2; in_ulDataSize -= 2; m_wA8 = v; }
+            { unsigned short v = *(unsigned short*)in_pData; in_pData += 2; in_ulDataSize -= 2; m_wA4 = v; }
+            { unsigned short v = *(unsigned short*)in_pData; in_pData += 2; in_ulDataSize -= 2; m_wA6 = v; }
         }
+    }
+    if (in_ulDataSize != 0 && eRes == 1) {
+        eRes = 2;
     }
     return eRes;
 }

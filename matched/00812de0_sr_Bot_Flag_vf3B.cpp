@@ -1,4 +1,4 @@
-// STATUS: 97.8% Same size, frame slots match. Left: else-branch actor vptr load (mov edx,[esi]) not hoisted above the target stores; this reloaded into ecx instead of eax before the carrier ScaleIfActive calls.
+// STATUS: 98.1% Same size, frame slots match. Left: else-branch actor vptr load (mov edx,[esi]) not hoisted above the target stores (noalias, restrict, barriers, copy forms, joins all tried).
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 struct Vec3 {
@@ -203,8 +203,8 @@ float Bot_Flag::vf3B() {
         Player* player = carrier->player.Get();
         if (player == actor->target.Get()) {
             double d = (target - pos).Length();
+            if (d < 30.0) { float w = weight; return actor->ScaleIfActive(this, w * 2.5, target); }
             float w = weight;
-            if (d < 30.0) return actor->ScaleIfActive(this, w * 2.5, target);
             return actor->ScaleIfActive(this, w * 1.2, target);
         }
     }

@@ -1,0 +1,3 @@
+008a4980	100.0	900	9	default	improved from 63.4%: MATCH; tail is a forceinline TryObj per switch case (cross-jumped), if(o){} form, explicit case 2/3/4/6 return 0 stops tail-dup of the null test
+00ac0db0	100.0	1500	10	/O2 /Gy /EHsc	improved from 17.2%: MATCH; ported twin 00ac0bc0 (hkAabbPhantom::castRay), void castRay(hkBool&,...) out-param, natural transform rows, random sink: J_(&t.m[1][2])[0] in from-row y + one dummy const float& ref
+00b1b160	100.0	700	3	/O2 /Gy	improved from 11.2%: MATCH; stock hkpContinuousSimulation island narrowphase (HK_FOR_ALL_AGENT_ENTRIES), body ported from matched sister 00b1e8e0, timer lo in union with the sector end pointer; toi compare literal must be the exact double 3.402820018375656e+38 (constcheck)
