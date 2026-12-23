@@ -1,0 +1,1 @@
+00aad7b0	100.0	120	72	/O2 /Gy /GS- /EHs-c-	improved from 18.7%: MATCH. hkpSimpleShapePhantom::setPositionAndLinearCast; path length needs sqrtf from math.h. constcheck and refcheck clean. Seconds are an estimate; compiles is the counted number of variants.

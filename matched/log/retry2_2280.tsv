@@ -1,0 +1,1 @@
+00abe7b0	100.0	60	36	/O2 /Gy /GS- /EHs-c-	improved from 3.4%: MATCH. Same function as 00aad7b0 with an agent call per overlapping collidable. constcheck and refcheck clean. Seconds are an estimate; compiles is the counted number of variants.

@@ -1,0 +1,1 @@
+00af4620	100.0	240	109	/O2 /Gy /GS- /EHs-c-	improved from 5.8%: MATCH. hkpPredGskAgent3::process; vertex count read after the transform copy, body B declared before body A, one value join in the size formula. constcheck and refcheck clean. Seconds are an estimate; compiles is the counted number of variants.
