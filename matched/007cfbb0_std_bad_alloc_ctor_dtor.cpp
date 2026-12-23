@@ -1,4 +1,6 @@
-// STATUS: 59.5% extra index spill and differing layout of viewport arrays and user loop.
+// STATUS: 99.6% about 10 of 489 rows differ: the count compare reads layout->count, the original reads the member (that form moves 1 and 6 to other registers); slots of fov, aspect and a rotated
+// DOES: [Rendering] Loads the loading-screen state: sizes the split-screen layout, sets up one camera per local player and queues the level loading work.
+// NAME: AppState::LoadLoadingState
 // AppState loading screen entry. The return ends at 0x7d02a3, followed by the switch table.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
@@ -96,9 +98,7 @@ struct Layout {
         return offsets[n - 1] + i;
     }
     __forceinline void SetCount(int n) {
-        count = n;
-        index = Index(n, current);
-        Update();
+count = n; int slot = Index(n, current); index = slot; Update();
     }
     __forceinline void Select(int n, int i) {
         count = n;
@@ -134,7 +134,8 @@ struct Config {
     int pad10[4];
     unsigned mode;
     int PlayerCount() const {
-        return mode < 4 ? 1 : count;
+        const unsigned& current = mode;
+        return current < 4 ? 1 : count;
     }
 };
 extern Config* g_config; // 0x1279fd8
@@ -169,7 +170,7 @@ extern Settings* g_settings; // 0x1279074
 
 struct SessionInfo { char pad[0x18]; String a, b; };
 struct UserId;
-struct GameUser { char pad[0x1d4]; int index; };
+struct GameUser { char pad[0x1d4]; int index; int Index() const { return index; } };
 struct Session {
     char pad[0x68];
     int state;
@@ -183,7 +184,7 @@ struct Session {
 extern Session g_session; // 0x193e520
 
 struct AppState;
-struct Param {
+struct LoadingParam {
     AppState* owner;
     Session* session;
     String a, b;
@@ -192,12 +193,12 @@ struct Param {
         if (!p) throw std::bad_alloc();
         return p;
     }
-    Param(AppState* state) {
+    LoadingParam(AppState* state) {
         owner = state;
         session = 0;
     }
 };
-struct Entry { char pad[0x80]; String name; };
+struct CharacterEntry { char pad[0x80]; String name; };
 struct Service {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -210,7 +211,7 @@ struct Service {
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(); virtual void v38();
     virtual void Refresh(); // +0x9c
-    Entry* Get(int); // 0x7528a0
+    CharacterEntry* Get(int); // 0x7528a0
 };
 extern Service* g_service; // 0x127905c
 struct UserId { unsigned __int64 value; };
@@ -264,7 +265,7 @@ void AppState::LoadLoadingState(int)
     }
     if (log->Enabled()) Log_PrintFormatted(log, "loading loading state");
 
-    Param* param;
+    LoadingParam* param;
     {
         LockGuard lock;
         g_loadingFlag = false;
@@ -274,7 +275,7 @@ void AppState::LoadLoadingState(int)
         if (!SingleView()) count = g_config->PlayerCount() > 1 ? g_config->PlayerCount() : 1;
         Layout* layout = g_layout;
         layout->SetCount(count);
-        g_singleView = count == 1;
+        g_singleView = layout->count == 1;
         switch (count) {
         case 1: g_manager->SetLayout(0); break;
         case 2: g_manager->SetLayout(1); break;
@@ -282,8 +283,10 @@ void AppState::LoadLoadingState(int)
         case 4: g_manager->SetLayout(3); break;
         }
         for (int i = 0; i < count; ++i) {
-            float fov = layout->slots[layout->Index(layout->count, i)].fov;
-            float aspect = layout->slots[layout->Index(layout->count, i)].aspect;
+            int n = layout->Index(layout->count, i);
+            float fov = layout->slots[n].fov;
+            int m = layout->Index(layout->count, i);
+            float aspect = layout->slots[m].aspect;
             unsigned* h = &cameras[i];
             Camera* camera = Resolve<Camera>(&g_HandleTable[*h & 0xffff], *h);
             float a, b, c, d;
@@ -298,7 +301,7 @@ void AppState::LoadLoadingState(int)
         Settings* settings = g_settings;
         if (g_session.IsAuthority()) settings->Authority();
         else settings->Client();
-        param = new Param(this);
+        param = new LoadingParam(this);
         SessionInfo* info = g_session.GetInfo();
         param->session = &g_session;
         param->a = info->a;
@@ -308,8 +311,10 @@ void AppState::LoadLoadingState(int)
     Service* service = g_service;
     bool flag = false;
     String name;
-    for (unsigned n = 0; n < 4; ++n) {
-        unsigned i = n;
+    unsigned i = 0;
+    bool done = false;
+    while (!done) {
+        if (i >= 4) { done = true; continue; }
         Player* player = g_players[i];
         if (player) {
             Profile* profile = g_cache.Get(i);
@@ -318,17 +323,19 @@ void AppState::LoadLoadingState(int)
             if (g_session.HasUser(&player->id)) {
                 GameUser* user = g_session.GetUser(&player->id);
                 if (user) {
-                    Entry* entry = service->Get(user->index);
+                    CharacterEntry* entry = service->Get(user->Index());
                     name = entry->name;
                     break;
                 }
             }
         }
+        ++i;
     }
     ReleaseCached();
     if (name.IsBlank()) name = "fp_human";
     resource = g_loader->Load(name, 1, 3, 1);
-    Resource* extra = g_manager ? g_manager->SelectString(flag) : 0;
+    Resource* extra = 0;
+    if (g_manager) extra = g_manager->SelectString(flag);
 
     Scheduler* scheduler = g_scheduler;
     Worker* worker = scheduler->resources;

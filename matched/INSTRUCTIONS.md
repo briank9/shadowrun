@@ -3680,3 +3680,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Resolved handle read again from its volatile slot, two lookups sharing that slot -> one local entry object with volatile fields (008f4c90).
 - `lea; push` hoisted above a branch with a call in both arms -> `flag ? (f() ? x : false) : (f() ? x : true)`. `this` in esi instead of the parameter -> mix `s[i]` and `s.x` reads per call site (004fe1f0).
 - OPEN, matched/scratch/hard_game6/notes.md: 004fe1f0 planes 2 to 5; 008f4c90 continue from best_z4_1.cpp (right loop registers).
+
+## LESSONS: LIGHT COLLECTOR AND LOADING SCREEN (Dec 23; 00975950 13.3 -> 100%, 007cfbb0 59.5 -> 99.6%, 006f26e0 57.5 -> 71.8%)
+- Fields of a local struct stay in registers across calls, a zero-count test jumps past the later `count > 0` check -> `__declspec(noalias)` on EVERY callee that takes the struct's address; one alone changes nothing (00975950).
+- All low stack slots off by 4 in an `and esp,-10h` frame, obj/tag pair on 8-byte boundaries -> align(8) on the handle entry; not where the frame is not already aligned. Frame 0x10 too small -> inlined `operator new[]` with its `bad_alloc` throw. `call [iat]` for the exception constructor -> /MD.
+- A resolved object read again from its obj/tag slot -> return `const_cast<HandleEntry&>(e).obj` from the volatile entry. Store obj, load handle, store tag -> `unsigned hh = h;` between the two stores.
+- Vec zeros stored before index and handle -> default constructor, then field assignments in the body. `add eax,-1; cmp eax,3; ja`, then `shr 12h; not al; and al,1` -> one getter `switch (type) { case 1: case 2: case 3: case 4: return !bitfield; } return false;`.
+- `cmp [ecx+20h],edx` done twice for `f() > 1 ? f() : 1` -> `const unsigned& current = mode;` inside the getter. Vtable load before the stores, or a spilled clamped index -> name each index result (007cfbb0).
+- Unrotated loop with the bound test at the top and `jmp` back -> `while (!done) { if (i >= 4) { done = true; continue; } ... }`. `xor ebx,ebx; test; je; call; mov ebx,eax` -> `x = 0; if (p) x = ...` (007cfbb0).
+- OPEN, matched/scratch/hard_game17/notes.md: 007cfbb0 `layout->count` against the member `count`, three rotated slots; 006f26e0 `fld/fstp` against `movq` at +0x88 (`double host` is a stand-in), one loop alignment, one operand order.

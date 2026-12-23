@@ -1,4 +1,6 @@
-// STATUS: 57.5% Real size 1743 (TSV 1716). Record assignment. String array loops spill index offsets, differing in register use and alignment.
+// STATUS: 71.8% compiler-made operator= of the 0x280-byte record; 6 of 517 rows differ (fld/fstp against movq at +0x88, one loop alignment, one operand order)
+// DOES: [Network] Copies one session record: address, names, strings, key/value lists and tables; the cached address text is cleared.
+// NAME: ConsoleSessionRecord::operator=
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 struct AllocDesc { void* heap; };
@@ -45,10 +47,7 @@ template<class T, class Alloc = const AllocDesc> struct Array {
                     capacity = n;
                     data = new (static_cast<Alloc&>(g_allocDesc)) T[n];
                 }
-                for (volatile int i = 0; i < capacity; ++i) {
-                    int j = i;
-                    data[j] = src[j];
-                }
+                for (int i = 0; i < capacity; ++i) data[i] = src[i];
             } else if (data) {
                 delete[] data;
                 capacity = 0;
@@ -58,52 +57,47 @@ template<class T, class Alloc = const AllocDesc> struct Array {
         return *this;
     }
 };
-struct Label {
-    virtual ~Label();
-    char text[64];
-    Label& operator=(const Label&) { text[0] = 0; return *this; }
+#pragma pack(push, 1)
+// The original copies the first 8 bytes with movq; as a double they go through fld/fstp, but every other register
+// and stack slot then agrees. The true member type is not known.
+struct SessionEndpoint {
+    double host;
+    unsigned short port;
+    SessionEndpoint& operator=(const SessionEndpoint& o) { host = o.host; port = o.port; return *this; }
 };
-struct Field10 { char bytes[10]; };
-struct Field18 { char bytes[18]; };
-struct Block { __int64 words[3]; };
-struct Key { int words[8]; };
-struct Record {
-    int a, b, c, d;
-    Key key;
+struct NetAddress { unsigned char bytes[18]; };
+#pragma pack(pop)
+struct SessionAddress {
+    virtual void Format();
+    char text[64];
+    SessionEndpoint endpoint;
+    NetAddress address;
+    __forceinline SessionAddress& operator=(const SessionAddress& o) {
+        text[0] = 0;
+        endpoint = o.endpoint;
+        address = o.address;
+        return *this;
+    }
+};
+struct Block24 { __int64 words[3]; };
+struct RecordId { int words[8]; };
+struct ConsoleSessionRecord {
+    int a, b;
+    unsigned __int64 key;
+    RecordId id;
     int e, f, g, h, i;
-    Label label;
-    Field10 first;
-    Field18 second;
+    SessionAddress address;
     WS name, description, value;
     unsigned char flags[2];
     bool enabled;
     Array<WS, AllocDesc> strings;
-    Block blocks[12];
+    Block24 blocks[12];
     Array<WS> keys, values;
     int entries[32];
     int x, y, z;
     short type;
-    Record& operator=(const Record&);
 };
 
-// FUNCTION: 006f26e0
-Record& Record::operator=(const Record& o) {
-    a = o.a; b = o.b; c = o.c; d = o.d;
-    key = o.key;
-    e = o.e; f = o.f; g = o.g; h = o.h; i = o.i;
-    label = o.label;
-    first = o.first;
-    second = o.second;
-    name = o.name;
-    description = o.description;
-    value = o.value;
-    for (int j = 0; j < 2; ++j) flags[j] = o.flags[j];
-    enabled = o.enabled;
-    strings = o.strings;
-    for (int j = 0; j < 12; ++j) blocks[j] = o.blocks[j];
-    keys = o.keys;
-    values = o.values;
-    for (int j = 0; j < 32; ++j) entries[j] = o.entries[j];
-    x = o.x; y = o.y; z = o.z; type = o.type;
-    return *this;
-}
+typedef ConsoleSessionRecord& (ConsoleSessionRecord::*Assign)(const ConsoleSessionRecord&);
+// FUNCTION: 006f26e0 ??4ConsoleSessionRecord@@QAEAAU0@ABU0@@Z
+Assign GetAssign() { return &ConsoleSessionRecord::operator=; }
