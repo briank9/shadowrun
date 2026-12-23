@@ -1,12 +1,13 @@
-// STATUS: 31.4%
-// FLAGS: /O2 /Gy /GS- /arch:SSE
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+// DOES: [Physics] Checks that a generated convex hull is valid: points inside the planes, no broken or double triangles, every edge shared, Euler number right.
 // Havok: validate a convex hull geometry: vertices inside planes, no degenerate / duplicate triangles,
 // every triangle has all three edges shared, and the Euler characteristic holds.
 #include <math.h>
 #pragma intrinsic(fabs)
 typedef float hkReal;
 namespace hkMath {
-  __forceinline float fabs(float r) { return (float)::fabs((double)r); }
+  __forceinline hkReal fabs(hkReal r) { return hkReal(::fabs(r)); }
 }
 struct hkBool {
   char m_bool;
@@ -68,21 +69,19 @@ hkBool Geom_CompareVertexPairs(const hkArray<hkVector4>& a, const Geo& g, const 
                                const hkArray<hkVector4>& planes, const hkArray<Tri>& tris, hkReal tol)
 {
   hkBool res = true;
-  res = (bool)checkVertices(a, b, planes, tol);
-  int n = tris.getSize();
-  for (int i = 0; i < n; i++) {
+  res = res && checkVertices(a, b, planes, tol);
+
+  for (int i = 0; i < tris.getSize(); i++) {
     res = res && *tris[i].a != *tris[i].b && *tris[i].b != *tris[i].c;
     bool e0 = false, e1 = false, e2 = false;
-    for (int j = 0; j < n; j++) {
-      if (i != j) {
+    for (int j = 0; j < tris.getSize(); j++) {
+      if (j != i) {
         res = res && !sameTri(tris[i], tris[j]);
         res = res && Geom_CheckSharedEdges(&tris[i], &tris[j], &e0, &e1, &e2);
       }
     }
     res = res && e0 && e1 && e2;
   }
-  if (b.getSize() > 2) {
-    res = res && (n - g.numEdges / 2 - 2 + b.getSize() == 0);
-  }
+  { const int v = b.getSize(); if (v > 2) { res = res && (tris.getSize() - g.numEdges / 2 + v - 2 == 0); } }
   return res;
 }

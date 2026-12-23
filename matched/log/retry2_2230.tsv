@@ -1,0 +1,1 @@
+00b39d60	100.0	675	87	/O2 /Gy /GS-	improved from 31.4%: MATCH; no /arch:SSE, stock hkMath::fabs and hkBool, sizes read through getSize() in the loops, vertex count in a const local for the Euler test
