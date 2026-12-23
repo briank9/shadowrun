@@ -1,6 +1,7 @@
-// STATUS: 91.2% known-zero fallthrough: case 0x7d2 and tab(0x24/7) want xor eax,eax;inc after sub->0 (ours inc only); tab also needs and ebx,eax interleaved before Owner (movzx helps insn but not bytes)
-// NOTE (retry2_2822): tab case written `int rev = (data->flags >> 1) & 1; msg->bHandled = 1; InitTab(&tab, &n, rev, Owner(handle));` is exact except the xor -> insn 99.8%, only the 2 xor eax,eax missing (bytes 35.9% from the 4-byte shift; kept old form). The exe never uses `inc R` after `sub R,K; jne` (4 sites, all xor) and no late-folded/opaque 1, barrier, case move, flag set or __assume changes it: likely an RTM-vs-SP1 constant materialisation (like the lea reg,[reg+1] RTM signature); try `// COMPILER: RTM` + the tab form where RTM is installed.
+// STATUS: MATCH
+// COMPILER: RTM
 // FLAGS: /O1 /Oy- /Gy
+// DOES: [HUD] Message handler of a checkable menu control that belongs to a group: updates its checked state and moves the focus or selection with the Tab and arrow keys.
 extern "C" void* __cdecl memset(void*, int, unsigned);
 #pragma intrinsic(memset)
 
@@ -181,10 +182,11 @@ int Control::HandleMessageWithTls(XUIMessage* msg) {
         case 3: direction = 0; break;
         case 4: direction = 1; break;
         case 7: {
+          int rev = (data->flags >> 1) & 1;
           msg->bHandled = 1;
           XUIMessage tab;
           Navigation n;
-          InitTab(&tab, &n, (data->flags & 2) != 0, Owner(handle));
+          InitTab(&tab, &n, rev, Owner(handle));
           Send(Owner(handle), &tab);
           if (tab.bHandled) Select(n);
           return 0;

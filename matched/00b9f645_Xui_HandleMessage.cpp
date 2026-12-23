@@ -1,13 +1,11 @@
-// STATUS: 28.3% (insn 98%; all registers and blocks right) only real diff: case 0x7e8 wants xor eax,eax;inc eax after `sub eax,5; jne` (SP1 emits inc only, 2-byte shift).
-// NOTE: the same single diff in 00b94de0 became MATCH with COMPILER RTM, and no function in 0xb74000-0xbaa000 has the short inc form. TRY WHERE RTM IS INSTALLED:
-//       add a "COMPILER: RTM" line and delete the `default:` block (3 lines) below.
+// STATUS: MATCH
+// COMPILER: RTM
 // FLAGS: /O1 /Gy
+// DOES: [HUD] Message handler of the menu text source: reports how many texts it holds and hands out the text for an index.
 int __stdcall XuiObjectFromHandle(unsigned int h, void** out);    // 0x00b7556c
 int __stdcall Resource_InvokeChainForHandle(void* obj, void* msg); // 0x00b7adf4
 int __stdcall XuiHandle_GetIntOrNeg(unsigned int h);               // 0x00b9afc4
 extern void* g_ptrTable_00ff2818[];
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 
 
 struct TextData {
@@ -102,9 +100,6 @@ int TextControl::HandleMessage(XUIMessage* msg)
         msg->bHandled = 1;
         break;
     }
-    default:
-        _ReadWriteBarrier();   // SP1 only: remove when building with RTM (see STATUS)
-        break;
     }
     return 0;
 }

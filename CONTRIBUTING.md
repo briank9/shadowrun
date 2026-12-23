@@ -261,7 +261,7 @@ Only batches whose sub-agent has finished; keep the other sub-agents running.
    `git status --porcelain matched/log/`). Per batch, send its log plus the matched/<address>_*.cpp/.c file of every
    address in column 1 of that log that is new or changed.
 3. Send nothing else: nothing under tools/, bin/, docs/, README.md, matched/INSTRUCTIONS.md, matched/status.tsv, no
-   scratch files (if tools/ was edited locally, undo it with `git checkout -- tools/`). No file may contain __asm or
+   scratch files (if tools/ was edited locally, undo it with `git checkout -- tools/`). No file may contain __asm (except the marked Havok timer) or
    __declspec(naked). Every file whose header says `// STATUS: MATCH` must print MATCH in
    `python3 tools/match/check.py <file>`; otherwise change the header to the real score (e.g. `// STATUS: 87.5%`).
    Files whose purpose in the game is known have a `// DOES:` line (INSTRUCTIONS.md, "Say what the function does"); add missing ones, never guess.

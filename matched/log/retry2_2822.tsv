@@ -1,1 +1,1 @@
-00b9011f	91.2	900	12	/O1 /Oy- /Gy	unchanged: tab case rev-local form reaches insn 99.8% (only the 2 known-zero xor eax,eax missing, bytes 35.9%, saved matched/scratch/retry2_2822_best_insn.cpp); late-folded/opaque 1, pointer facts, __assume, barriers, case moves, flag sets all leave inc eax; exe never exploits sub/jne known zero, likely RTM constant materialisation
+00b9011f	100.0			/O1 /Oy- /Gy	MATCH under VS2005 RTM; source by Bryman360

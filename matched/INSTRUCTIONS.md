@@ -3720,3 +3720,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Inline assembly is allowed ONLY for the Havok timer (the `rdtsc` time stamp), because the original macro was written that way. Nothing else in the file may be assembly. Mark it `// INLINE ASM: Havok timer`. Needed so far: 00bd8470. Functions that already match without it stay as they are.
 - Filler (code that emits nothing and only nudges the compiler: unused locals or references, equal-armed branches, self-assigns) is a LAST RESORT: only when natural forms were searched seriously and the filler gives a MATCH, not just a higher score. Use as little as possible and mark every spot `// FILLER: <what it fixes>`, plus one line in the header. If you find a natural form later, replace it (009df4e0, 00b07330, 00968600).
 - Older files with unmarked filler stay valid; add the mark when you edit them.
+
+## LESSONS: TWO MENU HANDLERS THAT NEEDED THE RTM COMPILER (Dec 23; 00b9f645 28.3 and 00b9011f 91.2 -> 100%; source by Bryman360)
+- /O1 menu code with `xor eax,eax; inc eax` after `sub eax,K; jne` where SP1 gives only `inc eax` -> `// COMPILER: RTM`, and take out the SP1 workaround (00b9f645: the `default:` block with a barrier; 00b9011f: `int rev = (data->flags >> 1) & 1;` before `bHandled = 1` in the Tab case).
+- When you script the test, look for a line that STARTS with `// COMPILER: RTM`: notes often mention the words, and then you test SP1 by mistake.
+- No RTM compiler? Do not claim functions whose notes show the RTM sign; say so in the pull request, and the maintainer runs them.
