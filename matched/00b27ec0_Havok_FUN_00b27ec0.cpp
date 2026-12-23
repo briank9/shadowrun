@@ -1,167 +1,205 @@
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
-struct SweepMarker {
-    unsigned short val;
-    unsigned short handleIdx;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Moves one object's bounding box in the collision broad phase and records which object pairs start or stop overlapping.
+// hkp3AxisSweep: single object update (the member name is a guess). The object's min/max end points slide along the three sorted
+// axis lists by neighbour swaps: min down, max up (new pairs), then max down, min up (removed pairs).
+// X compares y and z of two nodes together as two 16-bit lanes and also handles markers (0xb1f890 / 0xb1f920).
+// NOTE: J_ emits no code; it only fixes the operand order of the four 16-bit differences in xyDisjoint.
+// NOTE: the X mask is applied in the if, after the store to the other node; masking before the store changes the scheduling.
+// NOTE: the yzDisjoint arm in disjoint() is never used for X, but removing it renumbers symbols and flips two Z operand pairs (99.1%).
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+struct hkArrayUtil { static void _reserveMore(void* array, int elemSize); };
+template <class T> struct hkArray {
+    T* m_data; int m_size; int m_capacityAndFlags;
+    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+    T& operator[](int i) { return m_data[i]; }
+    const T& operator[](int i) const { return m_data[i]; }
+    T& expandOne() { if (m_size == getCapacity()) hkArrayUtil::_reserveMore(this, sizeof(T)); return m_data[m_size++]; }
 };
-
-struct SweepHandle {
-    unsigned short min[3]; // axis 0 -> +0x00, axis 1 -> +0x02, axis 2 -> +0x04? Wait: min[0..2], max[0..2] interleaved:
-    unsigned short max[3];
-    char pad[4];
+struct hkpBroadPhaseHandle { hkUint32 m_id; };
+struct hkpBroadPhaseHandlePair { hkpBroadPhaseHandle* m_a; hkpBroadPhaseHandle* m_b; };
+struct hkAabbUint32 { hkUint32 m_min[3]; unsigned char m_expansionMin[3]; unsigned char m_expansionShift; hkUint32 m_max[3]; unsigned char m_expansionMax[3]; unsigned char m_shapeKeyByte; };
+class hkp3AxisSweep {
+public:
+    typedef hkUint16 BpInt;
+    struct hkpBpNode {
+        BpInt min_y, min_z, max_y, max_z, min_x, max_x;
+        hkpBroadPhaseHandle* m_handle;
+        __forceinline hkUint32 yzDisjoint(const hkpBpNode& other) const {
+            hkUint32 r = (*(const hkUint32*)&max_y - *(const hkUint32*)&other.min_y)
+                             | (*(const hkUint32*)&other.max_y - *(const hkUint32*)&min_y); return r & 0x80008000;
+        }
+        __forceinline hkUint32 xzDisjoint(const hkpBpNode& other) const {
+            hkUint16 r = hkUint16((other.max_z - min_z) | (max_z - other.min_z) | (max_x - other.min_x) | (other.max_x - min_x));
+            return r & 0x8000;
+        }
+        __forceinline hkUint32 xyDisjoint(const hkpBpNode& other) const {
+            hkUint16 r = hkUint16((other.max_y - min_y) | (max_x - other.min_x) | (J_(&other)->max_x - min_x) | (max_y - other.min_y));
+            return r & 0x8000;
+        }
+        __forceinline BpInt& getMin(int axis) { if (axis == 0) return min_x; if (axis == 1) return min_y; return min_z; }
+        __forceinline BpInt& getMax(int axis) { if (axis == 0) return max_x; if (axis == 1) return max_y; return max_z; }
+        __forceinline hkUint32 disjoint(int axis, const hkpBpNode& other) const {
+            return axis == 0 ? yzDisjoint(other) : axis == 1 ? xzDisjoint(other) : xyDisjoint(other);
+        }
+    };
+    struct hkpBpEndPoint {
+        BpInt m_value;
+        BpInt m_nodeIndex;
+    };
+    struct hkpBpAxis { hkArray<hkpBpEndPoint> m_endPoints; };
+    struct hkpBpMarker;
+    char m_pad0[0x70];
+    hkArray<hkpBpNode> m_nodes;
+    hkpBpAxis m_axis[3];
+    int m_numMarkers; int m_ld2;
+    hkpBpMarker* m_markers;
+    void updateNode(const hkpBroadPhaseHandle* object, const hkAabbUint32& aabb,
+                    hkArray<hkpBroadPhaseHandlePair>& newPairs, hkArray<hkpBroadPhaseHandlePair>& delPairs);
 };
+typedef hkArray<hkpBroadPhaseHandlePair> Pairs;
+typedef hkp3AxisSweep::hkpBpNode Node;
+typedef hkp3AxisSweep::hkpBpEndPoint EndPoint;
+typedef hkp3AxisSweep::hkpBpMarker Marker;
+void __fastcall hkBeginOverlap(Marker* markers, const Node& a, hkUint32 ia, const Node& b, Pairs& out);   // 0xb1f890
+void __fastcall hkEndOverlap(Marker* markers, const Node& a, hkUint32 ia, const Node& b, Pairs& out);     // 0xb1f920
 
-// Actually in original asm:
-// Axis 0 (markers0 at +0x7c) uses word +0x08 (min) and +0x0a (max), tests dword +0x00 and +0x04 with 0x80008000!
-// So each SweepHandle stores (min, max) pairs as 3 dwords: axis1 at +0x00, axis2 at +0x04, axis0 at +0x08!
-struct SweepHandleSwar {
-    unsigned short lo0, hi0; // +0x00, +0x02 (word 0, word 1 -> dword 0)
-    unsigned short lo1, hi1; // +0x04, +0x06 (word 2, word 3 -> dword 1)
-    unsigned short lo2, hi2; // +0x08, +0x0a (word 4, word 5 -> dword 2)
-    char pad[4];
-};
+template <int AXIS> __forceinline void beginOverlap(hkp3AxisSweep* bp, const Node& node, hkUint32 idx, const Node& other, Pairs& out) {
+    if (AXIS == 0) { hkBeginOverlap(bp->m_markers, node, idx, other, out); }
+    else { hkpBroadPhaseHandlePair& p = out.expandOne(); p.m_a = node.m_handle; p.m_b = other.m_handle; }
+}
+template <int AXIS> __forceinline void endOverlap(hkp3AxisSweep* bp, const Node& node, hkUint32 idx, const Node& other, Pairs& out) {
+    if (AXIS == 0) { hkEndOverlap(bp->m_markers, node, idx, other, out); }
+    else { hkpBroadPhaseHandlePair& p = out.expandOne(); p.m_a = node.m_handle; p.m_b = other.m_handle; }
+}
 
-struct SweepListener {
-    void __fastcall AddPair(SweepHandleSwar* a, unsigned idx, SweepHandleSwar* b, void* out);
-    void __fastcall RemovePair(SweepHandleSwar* a, unsigned idx, SweepHandleSwar* b, void* out);
-};
-
-struct hk3AxisSweep {
-    char pad_00[0x70];
-    SweepHandleSwar* handles; // +0x70
-    char pad_74[0x08];
-    SweepMarker* markers0;    // +0x7c
-    char pad_80[0x88 - 0x80];
-    SweepMarker* markers1;    // +0x88
-    char pad_8c[0x94 - 0x8c];
-    SweepMarker* markers2;    // +0x94
-    char pad_98[0xa8 - 0x98];
-    SweepListener* listener;  // +0xa8
-
-    __forceinline bool overlapsOther(const SweepHandleSwar* a, const SweepHandleSwar* b, int skipAxis) {
-        const unsigned int* pa = (const unsigned int*)a;
-        const unsigned int* pb = (const unsigned int*)b;
-        int i1 = (skipAxis == 0) ? 1 : 0;
-        int i2 = (skipAxis == 2) ? 1 : 2;
-        unsigned int d = (pb[i1] - pa[i1]) | (pa[i2] - pb[i2]);
-        return (d & 0x80008000u) == 0;
+template <int AXIS> __forceinline void updateAxis(hkp3AxisSweep* bp, Node* nodes, Node& node, hkUint32 nodeIndex,
+                                                  hkUint32 newMin, hkUint32 newMax, Pairs& newPairs, Pairs& delPairs)
+{
+    {   // min down
+        int pos = node.getMin(AXIS);
+        EndPoint* ep = &bp->m_axis[AXIS].m_endPoints[pos];
+        hkUint32 v;
+        while (newMin < (v = ep[-1].m_value)) {
+            hkUint32 oi = ep[-1].m_nodeIndex;
+            Node& other = nodes[oi];
+            ep[0].m_value = (hkUint16)v;
+            ep[0].m_nodeIndex = (hkUint16)oi;
+            if (v & 1) {
+                if (AXIS == 0) {
+                    hkUint32 d = (*(const hkUint32*)&node.max_y - *(const hkUint32*)&other.min_y)
+                             | (*(const hkUint32*)&other.max_y - *(const hkUint32*)&node.min_y);
+                    other.max_x = (hkUint16)pos;
+                    if (!(d & 0x80008000)) beginOverlap<AXIS>(bp, node, nodeIndex, other, newPairs);
+                } else {
+                    hkUint32 d = node.disjoint(AXIS, other);
+                    other.getMax(AXIS) = (hkUint16)pos;
+                    if (!d) beginOverlap<AXIS>(bp, node, nodeIndex, other, newPairs);
+                }
+            } else {
+                other.getMin(AXIS) = (hkUint16)pos;
+            }
+            ep--;
+            ep->m_nodeIndex = (hkUint16)nodeIndex;
+            pos--;
+        }
+        node.getMin(AXIS) = (hkUint16)pos;
+        ep->m_value = (hkUint16)newMin;
     }
-
-    __forceinline void updateAxis(
-        int axis,
-        SweepMarker* arr,
-        SweepHandleSwar* h,
-        unsigned hIdx,
-        unsigned newMin,
-        unsigned newMax,
-        void* addOut,
-        void* remOut)
-    {
-        unsigned short* hMinMax = (unsigned short*)h;
-        unsigned short& hMin = hMinMax[axis * 2];
-        unsigned short& hMax = hMinMax[axis * 2 + 1];
-
-        unsigned minPos = hMin;
-        SweepMarker* m = arr + minPos;
-        while (newMin < m[-1].val) {
-            unsigned short otherVal = m[-1].val;
-            unsigned short otherIdx = m[-1].handleIdx;
-            SweepHandleSwar* other = handles + otherIdx;
-            m[0].val = otherVal;
-            m[0].handleIdx = otherIdx;
-            unsigned short* oMM = (unsigned short*)other;
-            if ((otherVal & 1) != 0) {
-                oMM[axis * 2 + 1] = (unsigned short)minPos;
-                if (overlapsOther(h, other, axis)) {
-                    listener->AddPair(h, hIdx, other, addOut);
+    {   // max up
+        EndPoint* ep = &bp->m_axis[AXIS].m_endPoints[node.getMax(AXIS)];
+        int delta = 0;
+        hkUint32 v;
+        while (newMax > (v = ep[1].m_value)) {
+            ep++;
+            Node& other = nodes[ep->m_nodeIndex];
+            delta++;
+            ep[-1] = *ep;
+            ep->m_nodeIndex = (hkUint16)nodeIndex;
+            if ((v & 1) == 0) {
+                if (AXIS == 0) {
+                    hkUint32 d = (*(const hkUint32*)&node.max_y - *(const hkUint32*)&other.min_y)
+                             | (*(const hkUint32*)&other.max_y - *(const hkUint32*)&node.min_y);
+                    other.min_x--;
+                    if (!(d & 0x80008000)) beginOverlap<AXIS>(bp, node, nodeIndex, other, newPairs);
+                } else {
+                    hkUint32 d = node.disjoint(AXIS, other);
+                    other.getMin(AXIS)--;
+                    if (!d) beginOverlap<AXIS>(bp, node, nodeIndex, other, newPairs);
                 }
             } else {
-                oMM[axis * 2] = (unsigned short)minPos;
+                other.getMax(AXIS)--;
             }
-            --m;
-            m[0].handleIdx = (unsigned short)hIdx;
-            --minPos;
         }
-        hMin = (unsigned short)minPos;
-        m[0].val = (unsigned short)newMin;
-
-        unsigned maxPos = hMax;
-        m = arr + maxPos;
-        while (newMax > m[1].val) {
-            unsigned short otherVal = m[1].val;
-            unsigned short otherIdx = m[1].handleIdx;
-            SweepHandleSwar* other = handles + otherIdx;
-            m[0] = m[1];
-            m[1].handleIdx = (unsigned short)hIdx;
-            unsigned short* oMM = (unsigned short*)other;
-            if ((otherVal & 1) == 0) {
-                oMM[axis * 2] = (unsigned short)maxPos;
-                if (overlapsOther(h, other, axis)) {
-                    listener->AddPair(h, hIdx, other, addOut);
-                }
-            } else {
-                oMM[axis * 2 + 1] = (unsigned short)maxPos;
-            }
-            ++m;
-            ++maxPos;
-        }
-        hMax = (unsigned short)maxPos;
-        m[0].val = (unsigned short)newMax;
-
-        maxPos = hMax;
-        m = arr + maxPos;
-        while (newMax < m[-1].val) {
-            unsigned short otherVal = m[-1].val;
-            unsigned short otherIdx = m[-1].handleIdx;
-            SweepHandleSwar* other = handles + otherIdx;
-            m[0] = m[-1];
-            --m;
-            m[0].handleIdx = (unsigned short)hIdx;
-            unsigned short* oMM = (unsigned short*)other;
-            if ((otherVal & 1) == 0) {
-                oMM[axis * 2] = (unsigned short)(maxPos - 1);
-                if (overlapsOther(h, other, axis)) {
-                    listener->RemovePair(h, hIdx, other, remOut);
-                }
-            } else {
-                oMM[axis * 2 + 1] = (unsigned short)(maxPos - 1);
-            }
-            --maxPos;
-        }
-        hMax = (unsigned short)maxPos;
-        m[0].val = (unsigned short)newMax;
-
-        minPos = hMin;
-        m = arr + minPos;
-        while (newMin > m[1].val) {
-            unsigned short otherVal = m[1].val;
-            unsigned short otherIdx = m[1].handleIdx;
-            SweepHandleSwar* other = handles + otherIdx;
-            m[0] = m[1];
-            m[1].handleIdx = (unsigned short)hIdx;
-            unsigned short* oMM = (unsigned short*)other;
-            if ((otherVal & 1) != 0) {
-                oMM[axis * 2 + 1] = (unsigned short)(minPos + 1);
-                if (overlapsOther(h, other, axis)) {
-                    listener->RemovePair(h, hIdx, other, remOut);
-                }
-            } else {
-                oMM[axis * 2] = (unsigned short)(minPos + 1);
-            }
-            ++m;
-            ++minPos;
-        }
-        hMin = (unsigned short)minPos;
-        m[0].val = (unsigned short)newMin;
+        node.getMax(AXIS) += (hkUint16)delta;
     }
-
-    void updateAabb(unsigned* handlePtr, const int* newAabb, void* addOut, void* remOut);
-};
+    {   // max down
+        EndPoint* ep = &bp->m_axis[AXIS].m_endPoints[node.getMax(AXIS)];
+        int delta = 0;
+        hkUint32 v;
+        while (newMax < (v = ep[-1].m_value)) {
+            delta--;
+            ep--;
+            Node& other = nodes[ep->m_nodeIndex];
+            ep[1] = *ep;
+            ep->m_nodeIndex = (hkUint16)nodeIndex;
+            if ((v & 1) == 0) {
+                if (AXIS == 0) {
+                    hkUint32 d = (*(const hkUint32*)&node.max_y - *(const hkUint32*)&other.min_y)
+                             | (*(const hkUint32*)&other.max_y - *(const hkUint32*)&node.min_y);
+                    other.min_x++;
+                    if (!(d & 0x80008000)) endOverlap<AXIS>(bp, node, nodeIndex, other, delPairs);
+                } else {
+                    hkUint32 d = node.disjoint(AXIS, other);
+                    other.getMin(AXIS)++;
+                    if (!d) endOverlap<AXIS>(bp, node, nodeIndex, other, delPairs);
+                }
+            } else {
+                other.getMax(AXIS)++;
+            }
+        }
+        node.getMax(AXIS) += (hkUint16)delta;
+        ep->m_value = (hkUint16)newMax;
+    }
+    {   // min up
+        EndPoint* ep = &bp->m_axis[AXIS].m_endPoints[node.getMin(AXIS)];
+        int delta = 0;
+        hkUint32 v;
+        while (newMin > (v = ep[1].m_value)) {
+            ep++;
+            Node& other = nodes[ep->m_nodeIndex];
+            delta++;
+            ep[-1] = *ep;
+            ep->m_nodeIndex = (hkUint16)nodeIndex;
+            if (v & 1) {
+                if (AXIS == 0) {
+                    hkUint32 d = (*(const hkUint32*)&node.max_y - *(const hkUint32*)&other.min_y)
+                             | (*(const hkUint32*)&other.max_y - *(const hkUint32*)&node.min_y);
+                    other.max_x--;
+                    if (!(d & 0x80008000)) endOverlap<AXIS>(bp, node, nodeIndex, other, delPairs);
+                } else {
+                    hkUint32 d = node.disjoint(AXIS, other);
+                    other.getMax(AXIS)--;
+                    if (!d) endOverlap<AXIS>(bp, node, nodeIndex, other, delPairs);
+                }
+            } else {
+                other.getMin(AXIS)--;
+            }
+        }
+        node.getMin(AXIS) += (hkUint16)delta;
+        ep->m_value = (hkUint16)newMin;
+    }
+}
 
 // FUNCTION: 00b27ec0
-void hk3AxisSweep::updateAabb(unsigned* handlePtr, const int* newAabb, void* addOut, void* remOut) {
-    unsigned hIdx = *handlePtr;
-    SweepHandleSwar* h = handles + hIdx;
-    updateAxis(2, markers0, h, hIdx, (unsigned)newAabb[0], (unsigned)newAabb[4], addOut, remOut);
-    updateAxis(0, markers1, h, hIdx, (unsigned)newAabb[1], (unsigned)newAabb[5], addOut, remOut);
-    updateAxis(1, markers2, h, hIdx, (unsigned)newAabb[2], (unsigned)newAabb[6], addOut, remOut);
+void hkp3AxisSweep::updateNode(const hkpBroadPhaseHandle* object, const hkAabbUint32& aabb, Pairs& newPairs, Pairs& delPairs)
+{
+    Node* nodes = m_nodes.m_data;
+    hkUint32 nodeIndex = object->m_id;
+    Node& node = nodes[nodeIndex];
+    updateAxis<0>(this, nodes, node, nodeIndex, aabb.m_min[0], aabb.m_max[0], newPairs, delPairs);
+    updateAxis<1>(this, nodes, node, nodeIndex, aabb.m_min[1], aabb.m_max[1], newPairs, delPairs);
+    updateAxis<2>(this, nodes, node, nodeIndex, aabb.m_min[2], aabb.m_max[2], newPairs, delPairs);
 }

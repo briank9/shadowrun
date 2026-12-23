@@ -1,0 +1,1 @@
+00b27ec0	100.0	2456	95	/O2 /Gy /GS- /EHs-c-	improved from 4.5%: MATCH. hkp3AxisSweep single-object update (updateAxis<0..2> forceinline, 4 endpoint-swap loops each); overlap value computed before the store to the other node, X mask applied in the if after it; one no-code pointer join in xyDisjoint; constcheck OK, refcheck 0 suspects; about 95 batch compiles, over the budget of 80
