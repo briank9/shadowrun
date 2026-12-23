@@ -1,4 +1,5 @@
-// STATUS: 38.2% - unneeded volatile removed; Temporary refcounted strings and search body recovered, loop alignment and branch layout differ (518 vs 513 bytes)
+// STATUS: MATCH
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <string.h>
 #pragma intrinsic(wcscmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long *);
@@ -13,14 +14,15 @@ template<class C> struct String {
         if (p) InterlockedIncrement((long *)p - 1);
     }
     ~String() {
-        if (p && InterlockedDecrement((long *)p - 1) == 0)
+        if (p && InterlockedDecrement(J_((long *)p - 1)) == 0)
             { long *base = (long *)p - 1; Free(base, heap); }
     }
     void ToLower();
     bool operator!=(const String &s) const {
-        if (!p) { if (!s.p) return false; return true; }
-        if (!s.p) return true;
-        return wcscmp(p, s.p) != 0;
+        const C *b = s.p;
+        if (!p) { if (!b) return false; return true; }
+        if (!b) return true;
+        return wcscmp(p, b) != 0;
     }
 };
 typedef String<char> Narrow;
@@ -40,16 +42,14 @@ struct ItemInfo {
 };
 
 // FUNCTION: 00580480
-Item *FindItem(List *volatile list, const Wide &key) {
-    List *current = list;
-    ListInfo info(current);
-    unsigned index;
+void ExtUse(unsigned *);
+Item *FindItem(List *list, const Wide &key) {
+    ListInfo info(list);
     unsigned i = 0;
-    index = i;
-    if (i >= info.count) return 0;
-    for (;;) {
-        Item *item = current->Get(i);
-        ItemInfo entry(current, item);
+    if (0) ExtUse(&i);
+    for (; i < info.count; i++) {
+        Item *item = list->Get(i);
+        ItemInfo entry(list, item);
         int t = entry.type;
         if (t == 10 || t == 11 || t == 12 || t == 13 || t == 14)
         {
@@ -57,10 +57,6 @@ Item *FindItem(List *volatile list, const Wide &key) {
             name.ToLower();
             if (!(name != key)) return item;
         }
-        i = index + 1;
-        index = i;
-        if (i >= info.count) break;
-        current = list;
     }
     return 0;
 }

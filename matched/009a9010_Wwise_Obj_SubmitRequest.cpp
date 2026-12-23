@@ -1,9 +1,10 @@
+// STATUS: MATCH
 // TARGET: 0x009a9010
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 0x009a9010
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // NAME: Wwise::Obj_SubmitRequest
-// STATUS: 46.2% cl 13.10 draft (ReqCtx default ctor, inline QuerySubobjectId, bool fa1)
 
 struct KeyPair {
     unsigned int id;
@@ -28,7 +29,7 @@ struct TargetObj {
     virtual void v14();
     virtual int Submit(
         unsigned int a0, KeyPair* kp, void* ctx, Vec4* v,
-        void* p4c, unsigned int f98, unsigned int p10, unsigned int fa1,
+        void* p4c, unsigned int f98, unsigned int p10, unsigned char fa1,
         unsigned int f9c); // 0x18
 };
 
@@ -69,7 +70,7 @@ struct ReqCtx {
     unsigned int fa8;
     unsigned int extra[3]; // 0x24 total bytes (9 dwords)
     ReqCtx() : p00(0) {}
-    ReqCtx(void* a, void* b, void** c, unsigned int d) : p00(a), p04(b), pp40(c), ref(0), fa8(d) {}
+    ReqCtx(void* a, void* b, void** c, unsigned int d) { ref = 0; p00 = a; p04 = b; pp40 = c; fa8 = d; }
 };
 
 struct ReqArg {
@@ -81,10 +82,10 @@ struct ReqArg {
     unsigned char pad2c[8];
     unsigned int f34; // 0x34
 
-    unsigned int QuerySubobjectId(Vec4 v, unsigned int code); // 0x98fcc0
+    unsigned int QuerySubobjectId(); // 0x98fcc0
 };
 
-void Event_AllocQueueAndSignal(unsigned int a0, unsigned int a1, ReqCtx ctx, unsigned int id, unsigned int zero); // 0x98e850
+void Event_AllocQueueAndSignal(unsigned int a0, unsigned int a1, Vec4 v, unsigned int code, ReqCtx ctx, unsigned int id, unsigned int zero); // 0x98e850
 void Cmd_QueueAndSignal(unsigned int err); // 0x98e790
 
 struct RequestObj {
@@ -104,7 +105,7 @@ struct RequestObj {
     unsigned int f98;    // 0x98
     unsigned int f9c;    // 0x9c
     unsigned char fa0;   // 0xa0
-    bool fa1;            // 0xa1
+    unsigned char fa1;   // 0xa1
     unsigned char pad_a2[6];
     unsigned int fa8;    // 0xa8
 
@@ -142,7 +143,7 @@ int RequestObj::Obj_SubmitRequest(ReqArg* arg) {
         KeyPair kp;
         kp.id = f94;
         kp.type = 4;
-        res = target->Submit(arg->f34, &kp, &ctx, &arg->v18, f4c, f98, arg->f10, fa1 ? 1 : 0, f9c);
+        res = target->Submit(J_(arg->f34), &kp, &ctx, &arg->v18, f4c, f98, arg->f10, fa1, f9c);
         if (ref48 != 0) {
             ref48->Release();
         }
@@ -161,7 +162,7 @@ int RequestObj::Obj_SubmitRequest(ReqArg* arg) {
             ctx.ref->Release();
         }
     } else {
-        Event_AllocQueueAndSignal(arg->f28, arg->QuerySubobjectId(arg->v18, 0x13), ReqCtx(), id, 0);
+        Event_AllocQueueAndSignal(arg->f28, arg->QuerySubobjectId(), arg->v18, 0x13, ReqCtx(), id, 0);
         Cmd_QueueAndSignal(0x3eb);
     }
     return res;

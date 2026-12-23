@@ -1,5 +1,4 @@
-// STATUS: 94.7% success-branch player copy J_(player) (after the static log) keeps it in a callee-saved reg; this ebx vs edi and player edi vs ebx swapped, a few scratch regs rotated
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// STATUS: 95.0% __declspec(noalias) on Remove + success-branch Operation* pl = *pending (count uses pl) gives this=edi; player held in ebx from the top instead of reloaded, log args via eax, completed esi vs ebx
 struct CS {
     void Enter();
     void Leave();
@@ -70,7 +69,7 @@ struct GameSession {
     Overlapped op;
     char pad21[0x50 - 0x21];
     int* playerCount;
-    void Remove(Operation* const&);
+    __declspec(noalias) void Remove(Operation* const&);
     void OnPlayerJoinLeave();
 };
 
@@ -79,11 +78,11 @@ void GameSession::OnPlayerJoinLeave() {
     int err = op.GetResult();
     Operation* player = *pending;
     if (err == 0) {
+        Operation* pl = *pending;
         SESSION_LOG(p, g_successLog);
-        Operation* pl = J_(player);
         if (p->level >= p->cfg->level)
-            Log_FormatMessage(p, "Successfully %s %s player", pl->action == 0 ? "added" : "removed",
-                              pl->slot < 4 ? "local" : "remote");
+            Log_FormatMessage(p, "Successfully %s %s player", player->action == 0 ? "added" : "removed",
+                              player->slot < 4 ? "local" : "remote");
         if (playerCount && pl) {
             if (pl->action == 0)
                 ++*playerCount;
