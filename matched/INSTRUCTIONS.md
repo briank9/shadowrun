@@ -3705,3 +3705,13 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `mov ecx,[ecx+8]; mov edx,[ecx+8]` where ours alternates, scratch registers rotated at an earlier virtual call -> `(*list.Begin()).field` with `Begin()` returning a small iterator struct by value.
 - `mov eax,[eax+10h]; push eax` where ours loads into ecx -> pass a smart pointer through its `operator T*()`. Default lookup compares against the register that is used later -> assign it: `sw = m_default; p = Exists(sw);`.
 - Struct copy with loads and stores in an odd order -> try all orders of the assignments in the constructor body (720 in 90 seconds with matched/scratch/hard_wwise1/mass.py: up to 60 variants per .cpp, each in its own namespace).
+
+## LESSONS: ROTATION SAMPLES AND EDGE AGAINST TRIANGLE (Dec 23; 00bca9d0 40.9 and 00b07330 7.7 -> 100%, 00b09360 26.4 -> 70.9%)
+- `mov eax,1` shared by a static guard and a counter where the original has immediates -> `++i; index = i != cap ? i : 0;` instead of `int n = i + 1` (00bca9d0).
+- `ecx` still used as `this` after a member call -> the callee's real body earlier in the same file. `add [eax],-1` or a member store in the middle of an x87 vector copy -> `__restrict` on the vector pointer parameters (00b07330, 39 -> 23 wrong rows).
+- Vectors with separate lifetimes in one slot and no w stored -> one reused local filled with `setSub3`. Only two address-passed vectors swapped in the frame -> both in one struct; of two results that are compared, the one read first gets the lower slot.
+- `mov eax,2` one row too early in a tail -> write the decrement and `return` in every exit; cl merges them later (00b07330).
+- `fld [v.y]; fld st(0); fmul [c1.x]`, ours `fld [c]; fmulp` -> copy the point into a small struct with `hkReal m[3]` and read it through `operator[]` (00b09360).
+- Only x87 operand orders left -> scan 0 to 32 unused references to confirm the logic, then toggle natural forms together at random (cast instead of a named difference, named reference, inline condition): 27 dummies replaced in one batch of 78 variants (00b07330).
+- A symbol count that works from some number upward, not modulo 32, is a threshold: only the function's own locals before or in earlier loops count (00b09360).
+- OPEN, matched/scratch/hard_anim2/notes.md: 00b09360 continue from c_diag.cpp; about 23 natural locals are missing (98.9% with dummies).
