@@ -1,154 +1,121 @@
-// STATUS: 19.7% partial
-// FUNCTION: 00b48310
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
-#include <new>
+// DOES: [Data] Builds the table of all pointers and objects in a loaded Havok data file the first time it is needed, so objects can later be replaced or updated to the current version.
+// NAME: hkBinaryPackfileReader::getUpdateTracker
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long DAT_0195b754;
-
-struct B483_Mem {
-    void* __thiscall alloc(int size, int tag);
+extern unsigned long g_hkThreadMemoryTls;
+struct hkThreadMemory { void* allocateChunk(int nbytes, int cls); static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); } };
+struct hkBool { char m_bool; __forceinline hkBool() {} __forceinline hkBool(bool b) { m_bool = b; } __forceinline operator bool() const { return m_bool != 0; } };
+class hkClass { public: const char* getName() const; int m_dummy; };   // 0xa4c2c0
+class hkReferencedObject {
+public:
+  __forceinline hkReferencedObject() throw() : m_referenceCount(1) {}
+  virtual ~hkReferencedObject();
+  virtual void calcStatistics(void* collector) const;
+  __forceinline void* operator new(unsigned int nbytes) { hkReferencedObject* b = (hkReferencedObject*)hkThreadMemory::getInstance().allocateChunk(nbytes, 0x13); b->m_memSizeAndFlags = (unsigned short)nbytes; return b; }
+  __forceinline void operator delete(void*) {}
+  __forceinline void addReference() const { if (m_memSizeAndFlags != 0) ++m_referenceCount; }
+  __forceinline void removeReference() const { if (m_memSizeAndFlags != 0) { --m_referenceCount; if (m_referenceCount == 0) delete this; } }
+  unsigned short m_memSizeAndFlags;
+  mutable short m_referenceCount;
 };
-
-struct B483_Fixup {
-    int src;
-    int dstSec;
-    int dstOff;
+struct hkStringMap { hkStringMap() throw(); int a, b, c; };   // 0xbdb2f0
+struct UpdateFlagFromClassMap { int m_elem, m_numElems, m_hashMod; };
+class hkPackfileHeader { public: int m_magic[2]; int m_userTag; int m_fileVersion; unsigned char m_layoutRules[4]; int m_numSections, m_contentsSectionIndex, m_contentsSectionOffset, m_contentsClassNameSectionIndex, m_contentsClassNameSectionOffset; };
+class hkPackfileSectionHeader { public: char m_sectionTag[19]; char m_nullByte; int m_absoluteDataStart, m_localFixupsOffset, m_globalFixupsOffset, m_virtualFixupsOffset, m_exportsOffset, m_importsOffset, m_endOffset;
+  __forceinline int getDataSize() const { return m_localFixupsOffset; }
+  __forceinline int getGlobalSize() const { return m_virtualFixupsOffset - m_globalFixupsOffset; }
+  __forceinline int getFinishSize() const { return m_exportsOffset - m_virtualFixupsOffset; } };
+class hkClassNameRegistry : public hkReferencedObject { public: hkClassNameRegistry() throw(); virtual void registerClass(const hkClass* klass, const char* name = 0); virtual const hkClass* getClassByName(const char* className) const; hkStringMap m_map; };
+class hkPackfileObjectUpdateTracker : public hkReferencedObject {
+public:
+  hkPackfileObjectUpdateTracker(hkReferencedObject* data) throw();   // 0xb49290
+  virtual void v2(); virtual void v3();
+  virtual void objectPointedBy(void* newObject, void* fromWhere);    // +0x10
+  virtual void v5();
+  virtual void addFinish(void* newObject, const char* className);    // +0x18
+  int pad8[11];
+  void* m_topLevelObject;                                            // +0x34
+  const char* m_topLevelClassName;
 };
-
-struct B483_Section {
-    char pad00[0x1c];
-    int localFixupsOffset;
-    int globalFixupsOffset;
-    int virtualFixupsOffset;
-    char pad28[0x08];
+struct ObjectListener { virtual void visit(); };
+struct PackfilePointersMapListener : ObjectListener {
+  __forceinline PackfilePointersMapListener(hkPackfileObjectUpdateTracker* tracker, const hkClassNameRegistry* reg, int fileVersion, const char* contentsVersion, UpdateFlagFromClassMap& flags)
+    : m_tracker(tracker), m_reg(reg), m_fileVersion(fileVersion), m_contentsVersion(contentsVersion), m_updateFlagFromClass(flags) {}
+  virtual void visit();
+  hkPackfileObjectUpdateTracker* m_tracker; const hkClassNameRegistry* m_reg; int m_fileVersion; const char* m_contentsVersion; UpdateFlagFromClassMap& m_updateFlagFromClass;
 };
-
-struct B483_Header {
-    char pad00[0x0c];
-    int m_classVersion;
-    int pad10;
-    int m_numSections;
-    int m_contentsSectionIndex;
-    int m_contentsSectionOffset;
-    int m_contentsClassNameSectionIndex;
-    int m_contentsClassNameSectionOffset;
+int walkPointers(void* object, const hkClass* klass, ObjectListener* listener);   // 0xb4faa0
+class hkBinaryPackfileReader : public hkReferencedObject {
+public:
+  virtual void loadEntireFile(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6();
+  virtual hkPackfileObjectUpdateTracker& getUpdateTracker();
+  virtual const char* getContentsVersion();                       // +0x20
+  virtual void v9(); virtual void v10();
+  virtual int getSectionIndex(const char* sectionTag);            // +0x2c
+  virtual void* getSectionDataByIndex(int sectionIndex, int offset = 0);   // +0x30
+  const hkClassNameRegistry* getClassNameRegistry();              // 0xb47070
+  __forceinline void* getOriginalContents() {
+    int sectionIndex = m_header->m_contentsSectionIndex; int offset = m_header->m_contentsSectionOffset;
+    if (sectionIndex >= 0 && offset >= 0) return getSectionDataByIndex(sectionIndex, offset);
+    return getSectionDataByIndex(getSectionIndex("__data__"));
+  }
+  __forceinline const char* getOriginalContentsClassName() {
+    int sectionIndex = m_header->m_contentsClassNameSectionIndex; int offset = m_header->m_contentsClassNameSectionOffset;
+    if (sectionIndex >= 0 && offset >= 0) return (const char*)getSectionDataByIndex(sectionIndex, offset);
+    return 0;
+  }
+  UpdateFlagFromClassMap m_updateFlagFromClass;                   // +0x08
+  hkReferencedObject* m_packfileData;                             // +0x14
+  hkPackfileHeader* m_header; hkPackfileSectionHeader* m_sections;
+  void** m_sectionData; int m_sectionDataSize, m_sectionDataCap; void* m_sectionDataStorage[16];   // +0x20
+  int m_streamOffset; void* m_loadedObjects;
+  hkPackfileObjectUpdateTracker* m_tracker;                       // +0x74
 };
-
-struct B483_Tracker {
-    virtual void vf00(int);
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10(void* p, void* fixup);
-    virtual void vf14();
-    virtual void vf18(void* p, void* target);
-    char pad04[0x30];
-    void* m_contents;
-    void* m_contentsClassName;
-
-    B483_Tracker(int p);
-};
-
-struct B483_ClassNameReg {
-    virtual void vf00(int);
-    virtual void vf04();
-    virtual void vf08();
-    virtual void* vf0C(void* name);
-    short m_memSize;
-    short m_refCount;
-    B483_ClassNameReg();
-};
-
-struct B483_Listener {
-    void* vftable;
-    B483_Tracker* tracker;
-    B483_ClassNameReg* reg;
-    int classVersion;
-    void* typeRegistry;
-    void* readerBase;
-};
-
-extern "C" void __cdecl Tree_RecursiveFindLeaf(void*, void*, void*);
-
-struct hkBinaryPackfileReader {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C();
-    virtual void* vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual int vf2C(const char* name, int a);
-    virtual void* vf30(int sec, int off);
-
-    int pad04;
-    int pad08;
-    int pad0c;
-    int pad10;
-    int m_14;
-    B483_Header* m_header;
-    B483_Section* m_sections;
-    char** m_sectionData;
-    char pad24[0x50];
-    B483_Tracker* m_tracker;
-
-    B483_Tracker* __thiscall vf07();
-};
-
-B483_Tracker* __thiscall hkBinaryPackfileReader::vf07() {
-    if (m_tracker) {
-        return m_tracker;
-    }
-    B483_Mem* m = (B483_Mem*)TlsGetValue(DAT_0195b754);
-    void* mem = m->alloc(0x3c, 0x13);
-    *(short*)((char*)mem + 4) = 0x3c;
-    m_tracker = new (mem) B483_Tracker(m_14);
-
-    bool isOld = (m_header->m_classVersion == 1);
-    for (int i = 0; i < m_header->m_numSections; ++i) {
-        if (!m_sectionData[i]) continue;
-        B483_Section* sec = &m_sections[i];
-        char* data = m_sectionData[i];
-        if (!isOld) {
-            int n = (sec->globalFixupsOffset - sec->localFixupsOffset) / 4;
-            B483_Fixup* f = (B483_Fixup*)(data + sec->localFixupsOffset);
-            for (int j = 0; j < n; j += 3, ++f) {
-                if (f->src != -1) {
-                    void* dst = vf30(f->dstSec, f->dstOff);
-                    m_tracker->vf10(dst, data + f->src);
-                }
+// FUNCTION: 00b48310
+hkPackfileObjectUpdateTracker& hkBinaryPackfileReader::getUpdateTracker()
+{
+  if (m_tracker == 0) {
+    m_tracker = new hkPackfileObjectUpdateTracker(m_packfileData);
+    hkBool needsPointerWalk = m_header->m_fileVersion == 1;
+    for (int sectionIndex = 0; sectionIndex < m_header->m_numSections; sectionIndex++) {
+      if (m_sectionData[sectionIndex] != 0) {
+        const hkPackfileSectionHeader& section = m_sections[sectionIndex];
+        char* sectionBegin = (char*)m_sectionData[sectionIndex];
+        if (!needsPointerWalk) {
+          const int* global = (const int*)(sectionBegin + section.m_globalFixupsOffset);
+          for (int i = 0; i < section.getGlobalSize() / 4; i += 3) {
+            int from = global[i];
+            if (from != -1) {
+              int toSection = global[i + 1];
+              int toOffset = global[i + 2];
+              void* object = getSectionDataByIndex(toSection, toOffset);
+              m_tracker->objectPointedBy(object, sectionBegin + from);
             }
+          }
         }
-        int n = (sec->virtualFixupsOffset - sec->globalFixupsOffset) / 4;
-        B483_Fixup* f = (B483_Fixup*)(data + sec->globalFixupsOffset);
-        for (int j = 0; j < n; j += 3, ++f) {
-            if (f->src != -1) {
-                void* p = vf30(i, f->src);
-                void* t = vf30(f->dstSec, f->dstOff);
-                m_tracker->vf18(p, t);
-            }
+        const int* finish = (const int*)(sectionBegin + section.m_virtualFixupsOffset);
+        for (int i = 0; i < section.getFinishSize() / 4; i += 3) {
+          int from = finish[i];
+          if (from != -1) {
+            int classSection = finish[i + 1];
+            int classOffset = finish[i + 2];
+            void* object = getSectionDataByIndex(sectionIndex, from);
+            const char* className = (const char*)getSectionDataByIndex(classSection, classOffset);
+            m_tracker->addFinish(object, className);
+          }
         }
+      }
     }
-
-    int cIdx = m_header->m_contentsSectionIndex;
-    int cOff = m_header->m_contentsSectionOffset;
-    if (cIdx < 0 || cOff < 0) {
-        cIdx = vf2C("__data__", 0);
-        cOff = 0;
+    m_tracker->m_topLevelObject = getOriginalContents();
+    m_tracker->m_topLevelClassName = getOriginalContentsClassName();
+    if (needsPointerWalk) {
+      const hkClassNameRegistry* reg = getClassNameRegistry();
+      PackfilePointersMapListener listener(m_tracker, reg, m_header->m_fileVersion, getContentsVersion(), m_updateFlagFromClass);
+      const hkClass* klass = reg->getClassByName(m_tracker->m_topLevelClassName);
+      walkPointers(m_tracker->m_topLevelObject, klass, &listener);
+      reg->removeReference();
     }
-    m_tracker->m_contents = vf30(cIdx, cOff);
-
-    int cnIdx = m_header->m_contentsClassNameSectionIndex;
-    int cnOff = m_header->m_contentsClassNameSectionOffset;
-    if (cnIdx < 0 || cnOff < 0) {
-        m_tracker->m_contentsClassName = 0;
-    } else {
-        m_tracker->m_contentsClassName = vf30(cnIdx, cnOff);
-    }
-
-    return m_tracker;
+  }
+  return *m_tracker;
 }
