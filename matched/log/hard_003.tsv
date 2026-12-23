@@ -1,0 +1,1 @@
+00c02460	16.1	9000	45	/O2 /Gy	improved from 0.1%: all 27 schema cases written from asm (sister 00bf6bb0 frame layout), knobs J_ horizontalAdd3 + pin setMul4; frame 0xcd4 vs 0xcc4 (byte temps of Schema_GetType get own 16B slot), case 15/16 block placed after 2nd pair copy; insn-aligned ~0.62-0.72

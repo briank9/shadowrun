@@ -1,87 +1,628 @@
-// STATUS: 0.1% skeleton only: keycode check, schema dispatch loop, cases 0/1/2/3/5; the other 22 schema solvers (x87, ~20KB) are not written
+// STATUS: 16.1% all 27 schema cases written from the asm (frame layout as sister 00bf6bb0; ours 0xcd4 vs 0xcc4: the 10 Schema_GetType byte temps get their own 16-byte slot, orig packs them at esp+0x22..0x2a); case 15/16 block lands after the 2nd pair copy (orig: between case 17 and it); knobs: J_ on horizontalAdd3, ref pin on setMul4(v,s) p[0]
+#include <math.h>
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy
-// hkSolveConstraints-style schema interpreter (27 schema types, 0x80-byte velocity accumulators)
+typedef float hkReal;
+struct hkSimdReal {
+    hkReal m_real;
+    hkSimdReal() {}
+    hkSimdReal(hkReal r) : m_real(r) {}
+    operator hkReal() const { return m_real; }
+};
+__declspec(align(16)) struct hkVector4 {
+    hkReal x, y, z, w;
+    void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+    void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    hkSimdReal horizontalAdd3() const { return J_(y + x + z); }
+    void setMul4(const hkVector4& a, hkReal s) { float* p = &x; const float* q = &a.x; { float& qk = p[0]; qk = q[0] * s; } p[1] = q[1] * s; p[2] = q[2] * s; p[3] = q[3] * s; }
+    void setMul3(const hkVector4& a, hkReal s) { float* p = &x; const float* q = &a.x; p[0] = q[0] * s; p[1] = q[1] * s; p[2] = q[2] * s; }
+    void mul3(const hkVector4& a) { float* p = &x; const float* q = &a.x; p[0] *= q[0]; p[1] *= q[1]; p[2] *= q[2]; }
+    void setAdd3(const hkVector4& a, const hkVector4& b) { float* p = &x; const float* q = &a.x; const float* r = &b.x; p[0] = q[0] + r[0]; p[1] = q[1] + r[1]; p[2] = q[2] + r[2]; }
+    void add3(const hkVector4& a) { float* p = &x; const float* q = &a.x; p[0] += q[0]; p[1] += q[1]; p[2] += q[2]; }
+    void sub3(const hkVector4& a) { float* p = &x; const float* q = &a.x; p[0] -= q[0]; p[1] -= q[1]; p[2] -= q[2]; }
+};
+
+struct Acc {
+    hkVector4 m_scratch;   // +0x00
+    hkVector4 m_lin;       // +0x10
+    hkVector4 m_ang;       // +0x20
+    hkVector4 m_invMasses; // +0x30
+    hkVector4 m_40;        // +0x40
+    hkVector4 m_scr1;      // +0x50
+    hkVector4 m_pad[2];
+};
+
+struct Jac {
+    hkVector4 lin;   // w = rhs
+    hkVector4 angA;  // w = invDiag
+    hkVector4 angB;  // w = matrix diag
+};
+
+struct Schema {
+    signed char m_type;
+    unsigned char m_1;
+    unsigned short m_2;
+    unsigned short m_bodyA;
+    unsigned short m_bodyB;
+    int m_8;
+    int m_c;
+};
+
+struct PairContact {
+    Jac j0;
+    Jac j1;
+    hkReal m01;
+    hkReal pad[3];
+};
+
+struct SolverTmp {
+    int m_i;
+    hkReal m_f;
+};
+
 extern "C" unsigned char __cdecl Havok_CheckComponentsEnabled(int);
 extern unsigned char g_hkKeycodeOk;
-int Table_LookupByteFlag(char* p);
-unsigned char* __cdecl Copy_Byte(unsigned char* dst, unsigned char* src);
 
-struct Accum {
-    char pad_0[0x10];
-    float lin[4];   // 0x10
-    float ang[4];   // 0x20
-    float invM[4];  // 0x30
-    char pad_40[0x40];
+struct SolverInfo {
+    char pad[0x8];
+    hkReal m_8;
+    char pad_c[0x24];
+    hkReal m_30;
+    char pad_34[0xc];
+    hkReal m_40;
 };
 
-struct Bilateral1d {
-    float lin[3];
-    float rhs;
-    float angA[3];
-    float invJacDiag;
-    float angB[3];
-    float pad;
+extern unsigned char g_table_1166720[];
+
+extern const double g_dbl_f1cd60;
+
+void Solver_UpdateChainRows(const SolverInfo*, SolverTmp*, Acc*, const signed char*, hkReal*);
+void Solver_bf3cb0(const SolverInfo*, SolverTmp*, Acc*, const signed char*, hkReal*);
+void Solver_bf5d30(const SolverInfo*, SolverTmp*, Acc*, const signed char*, hkReal*);
+struct SchemaType { signed char m_t; SchemaType() {} };
+SchemaType __cdecl Schema_GetType(const signed char* p);
+int Table_LookupByteFlag(const signed char* p);
+
+struct Jac2Ang {
+    hkVector4 angA;  // w = invDiag
+    hkVector4 angB;  // w = rhs
 };
+struct JacAngFriction {
+    Jac2Ang j;
+    hkReal m_maxImpulse;
+};
+struct JacAngLimit {
+    Jac2Ang j;
+    hkReal m_min;
+    hkReal m_max;
+    hkReal m_tau;
+};
+struct JacAngMotor {
+    Jac2Ang j;
+    hkReal m_lo;
+    hkReal m_hi;
+    hkReal m_velocity;
+    hkReal m_tau;
+    hkReal m_damping;
+};
+
+static __forceinline hkReal getAngRelVel(const Jac2Ang* jac, const Acc* a, const Acc* b)
+{
+    const hkVector4& jB = jac->angB; const hkVector4& bA = b->m_ang;
+    hkVector4 ta; ta.setMul4(a->m_ang, jac->angA);
+    hkVector4 tb; tb.setMul4(bA, jB);
+    ta.setAdd4(tb, ta);
+    return jac->angB.w - ta.horizontalAdd3();
+}
+
+static __forceinline void applyAngImpulse(hkReal s, const Jac2Ang* j, Acc* ba, Acc* bb, hkReal* acc)
+{
+    hkVector4 ta, tb;
+    ta.setMul3(ba->m_invMasses, s);
+    tb.setMul3(bb->m_invMasses, s);
+    ta.mul3(j->angA);
+    tb.mul3(j->angB);
+    ba->m_ang.add3(ta);
+    bb->m_ang.add3(tb);
+    *acc = s + *acc;
+}
+
+static __forceinline hkReal getRelVel(const Jac* jac, const Acc* a, const Acc* b)
+{
+    const hkVector4& jB = jac->angB; const hkVector4& bA = b->m_ang;
+    hkVector4 d; d.setSub4(a->m_lin, b->m_lin);
+    hkVector4 ta; ta.setMul4(a->m_ang, jac->angA);
+    hkVector4 tb; tb.setMul4(bA, jB);
+    d.setMul4(jac->lin, d);
+    ta.setAdd4(tb, ta);
+    ta.add4(d);
+    return jac->lin.w - ta.horizontalAdd3();
+}
+
+static __forceinline void applyImpulse(hkReal s, const Jac* j, Acc* ba, Acc* bb, hkReal* acc)
+{
+    const hkVector4& imA = ba->m_invMasses;
+    const hkVector4& imB = bb->m_invMasses;
+    const hkVector4& ja = j->angA;
+    const hkVector4& jl = j->lin;
+    const hkVector4& jb = j->angB;
+    hkVector4& linA = ba->m_lin;
+    hkVector4& linB = bb->m_lin;
+    hkVector4& angA = ba->m_ang;
+    hkVector4& angB = bb->m_ang;
+    hkVector4 ta, tb, la, lb;
+    ta.setMul4(imA, s);
+    tb.setMul4(imB, s);
+    la.setMul3(jl, ta.w);
+    lb.setMul3(jl, tb.w);
+    linA.setAdd3(linA, la);
+    linB.sub3(lb);
+    ta.mul3(ja);
+    tb.mul3(jb);
+    angA.add3(ta);
+    angB.add3(tb);
+    *acc = s + *acc;
+}
+
+static __forceinline void solvePair(const signed char* schemas, Acc* mA, Acc* mB, hkReal* tmp)
+{
+    {
+        const PairContact* pc = (const PairContact*)schemas;
+        hkVector4 rv;
+        rv.x = getRelVel(&pc->j0, mA, mB);
+        rv.y = getRelVel(&pc->j1, mA, mB);
+        const hkReal& r0 = rv.x;
+        const hkReal& r1 = rv.y;
+        hkReal imp0 = pc->j0.angB.w * r0 + pc->m01 * r1;
+        hkReal imp1 = pc->j1.angB.w * r1 + pc->m01 * r0;
+        if (imp0 > 0.0f) {
+            if (imp1 > 0.0f) {
+                applyImpulse(imp0, &pc->j0, mA, mB, &tmp[0]);
+                applyImpulse(imp1, &pc->j1, mA, mB, &tmp[1]);
+                return;
+            }
+            goto L_single0;
+        }
+        {
+            hkReal x1 = r1 * pc->j1.angA.w;
+            if (x1 <= 0.0f) {
+            L_single0:
+                hkReal x0 = r0 * pc->j0.angA.w;
+                if (x0 > 0.0f) {
+                    applyImpulse(x0, &pc->j0, mA, mB, &tmp[0]);
+                }
+            } else {
+                applyImpulse(x1, &pc->j1, mA, mB, &tmp[1]);
+            }
+        }
+    }
+}
+
+
+static __forceinline void relVelVec(hkVector4& out, const Jac* j, const hkVector4& linA, const hkVector4& angA, const hkVector4& linB, const hkVector4& angB)
+{
+    hkVector4 d; d.setSub4(linA, linB);
+    hkVector4 ta; ta.setMul4(angA, j->angA);
+    hkVector4 tb; tb.setMul4(angB, j->angB);
+    d.mul4(j->lin);
+    ta.setAdd4(tb, ta);
+    out.setAdd4(ta, d);
+}
+
+static __forceinline void angVelVec(hkVector4& out, const Jac2Ang* j, const hkVector4& angA, const hkVector4& angB)
+{
+    hkVector4 ta; ta.setMul4(angA, j->angA);
+    hkVector4 tb; tb.setMul4(angB, j->angB);
+    out.setAdd4(tb, ta);
+}
+
+struct JacFriction { Jac j; hkReal m_maxImpulse; };
+struct JacLimit { Jac j; hkReal m_min; hkReal m_max; };
+struct JacUserTau { Jac j; hkReal m_tau; hkReal m_damping; };
+struct JacMotor { Jac j; hkReal m_lo; hkReal m_hi; hkReal m_velocity; hkReal m_tau; hkReal m_damping; };
+struct Friction2d { Jac j0; Jac j1; hkReal m01; hkReal m_maxFriction; hkReal pad[2]; };
+struct Friction3d { Jac j0; Jac j1; Jac2Ang ja; hkReal m01; hkReal m_maxFriction; hkReal m_angScale; hkReal pad; };
+struct JacPulley { hkVector4 linA; hkVector4 linB; hkVector4 angA; hkVector4 angB; };
 
 // FUNCTION: 00c02460
-int Physics_BuildJacobianRow(int info, int p2, int p3, char* s, char* accums, float* temp)
+int Physics_BuildJacobianRow(const SolverInfo* info, int step, int microStep, const signed char* schemasIn, Acc* accums, hkReal* tmpIn)
 {
     if (!g_hkKeycodeOk) {
         g_hkKeycodeOk = Havok_CheckComponentsEnabled(0);
         if (!g_hkKeycodeOk)
             return 0;
     }
-    volatile int info2 = p2;
-    volatile float factor = p3 ? 0.0f : 1.0f;
-    Accum* a = 0;
-    Accum* b = 0;
+    SolverTmp st;
+    st.m_i = step;
+    hkReal factor = microStep ? 0.0f : 1.0f;
+    st.m_f = factor;
+    hkReal* tmp = tmpIn;
+    const signed char* schemas = schemasIn;
+    Acc* mA;
+    Acc* mB;
+L_header:
+    {
+        const Schema* h = (const Schema*)schemas;
+        mA = accums + h->m_bodyA;
+        mB = accums + h->m_bodyB;
+    }
+    schemas += 0x10;
     for (;;) {
-        switch (*s) {
-        case 0:
-            return 1;
+        switch (((const Schema*)schemas)->m_type) {
         case 1:
-            a = (Accum*)(accums + *(unsigned short*)(s + 4) * 0x80);
-            b = (Accum*)(accums + *(unsigned short*)(s + 6) * 0x80);
-            s += 0x10;
-            break;
-        case 2:
-            s += *(int*)(s + 4);
-            break;
+            goto L_header;
         case 3:
-            s += 0x10;
+            schemas += 0x10;
             break;
-        case 5: {
-            unsigned char tmp;
-            unsigned char* next;
+        case 17:
+        case 18:
+            solvePair(schemas, mA, mB, tmp);
+            tmp += 2;
+            schemas += 0x70;
+            if (*schemas == 0x11) goto L_pair2;
+            break;
+        case 15:
+        case 16:
             do {
-                Bilateral1d* j = (Bilateral1d*)s;
-                float rel = (b->ang[0] * j->angB[0] + a->ang[0] * j->angA[0] + (a->lin[0] - b->lin[0]) * j->lin[0])
-                          + (b->ang[1] * j->angB[1] + a->ang[1] * j->angA[1] + (a->lin[1] - b->lin[1]) * j->lin[1])
-                          + (b->ang[2] * j->angB[2] + a->ang[2] * j->angA[2] + (a->lin[2] - b->lin[2]) * j->lin[2]);
-                float imp = (j->rhs - rel) * j->invJacDiag;
-                float ia = imp * a->invM[3];
-                float ib = imp * b->invM[3];
-                a->lin[0] += ia * j->lin[0];
-                a->lin[1] += ia * j->lin[1];
-                a->lin[2] += ia * j->lin[2];
-                b->lin[0] -= ib * j->lin[0];
-                b->lin[1] -= ib * j->lin[1];
-                b->lin[2] -= ib * j->lin[2];
-                a->ang[0] += j->angA[0] * imp * a->invM[0];
-                a->ang[1] += j->angA[1] * imp * a->invM[1];
-                a->ang[2] += j->angA[2] * imp * a->invM[2];
-                b->ang[0] += j->angB[0] * imp * b->invM[0];
-                b->ang[1] += j->angB[1] * imp * b->invM[1];
-                b->ang[2] += j->angB[2] * imp * b->invM[2];
-                *temp += imp;
-                temp += Table_LookupByteFlag(s);
-                next = Copy_Byte(&tmp, (unsigned char*)(s + 0x30));
-                s += 0x30;
-            } while (*next == 5);
+                const Jac* j = (const Jac*)schemas;
+                hkReal r = getRelVel(j, mA, mB);
+                if (!(r < 0.0f)) {
+                    hkReal imp = r * j->angA.w;
+                    applyImpulse(imp, j, mA, mB, tmp);
+                }
+                tmp += g_table_1166720[*schemas];
+                schemas += 0x30;
+            } while (*schemas == 0xf);
             break;
-        }
+        L_pair2:
+            solvePair(schemas, mA, mB, tmp);
+            tmp += 2;
+            schemas += 0x70;
+            if (*schemas != 0x14) break;
+        case 20:
+            {
+                const Friction3d* f3 = (const Friction3d*)schemas;
+                hkVector4 rv;
+                rv.x = getRelVel(&f3->j0, mA, mB);
+                rv.y = getRelVel(&f3->j1, mA, mB);
+                rv.z = getAngRelVel(&f3->ja, mA, mB);
+                const hkReal& r0 = rv.x;
+                const hkReal& r1 = rv.y;
+                hkReal i2 = f3->ja.angA.w * rv.z;
+                hkReal i0 = f3->j0.angB.w * r0 + f3->m01 * r1;
+                hkReal i1 = f3->j1.angB.w * r1 + f3->m01 * r0;
+                hkReal len2 = i0 * i0 + i1 * i1 + i2 * i2;
+                hkReal m2 = f3->m_maxFriction * f3->m_maxFriction;
+                if (m2 < len2) {
+                    hkReal invLen = 1.0f / ::sqrtf(len2);
+                    hkReal f = invLen * f3->m_maxFriction;
+                    i0 *= f;
+                    i1 *= f;
+                    i2 *= f;
+                    tmp[3] = f;
+                } else {
+                    tmp[3] = 1.0f;
+                }
+                i2 *= f3->m_angScale;
+                applyImpulse(i0, &f3->j0, mA, mB, &tmp[0]);
+                applyImpulse(i1, &f3->j1, mA, mB, &tmp[1]);
+                applyAngImpulse(i2, &f3->ja, mA, mB, &tmp[2]);
+                tmp += 4;
+                schemas += 0x90;
+                if (*schemas == 1) goto L_header;
+                break;
+            }
+        case 19:
+            {
+                const Friction2d* f2 = (const Friction2d*)schemas;
+                hkVector4 rv;
+                rv.x = getRelVel(&f2->j0, mA, mB);
+                rv.y = getRelVel(&f2->j1, mA, mB);
+                const hkReal& r0 = rv.x;
+                const hkReal& r1 = rv.y;
+                hkReal maxF = f2->m_maxFriction;
+                hkReal m2 = maxF * maxF;
+                hkReal i0 = f2->j0.angB.w * r0 + f2->m01 * r1;
+                hkReal i1 = f2->j1.angB.w * r1 + f2->m01 * r0;
+                hkReal len2 = i0 * i0 + i1 * i1;
+                if (m2 < len2) {
+                    hkReal f = ::sqrtf(m2 / len2);
+                    i0 *= f;
+                    i1 *= f;
+                    tmp[2] = f;
+                } else {
+                    tmp[2] = 1.0f;
+                }
+                applyImpulse(i0, &f2->j0, mA, mB, &tmp[0]);
+                applyImpulse(i1, &f2->j1, mA, mB, &tmp[1]);
+                tmp += 3;
+                schemas += 0x70;
+                if (Schema_GetType(schemas).m_t == 1) goto L_header;
+                break;
+            }
+        case 13:
+            do {
+                const JacAngFriction* jf = (const JacAngFriction*)schemas;
+                const Jac2Ang* j = &jf->j;
+                hkReal r = getAngRelVel(j, mA, mB);
+                hkReal imp = r * j->angA.w;
+                hkReal absImp = ::fabsf(imp);
+                if (jf->m_maxImpulse < absImp) {
+                    hkReal f = jf->m_maxImpulse / absImp;
+                    imp = imp * f;
+                    tmp[1] = f;
+                } else {
+                    tmp[1] = 1.0f;
+                }
+                applyAngImpulse(imp, j, mA, mB, tmp);
+                tmp += Table_LookupByteFlag(schemas);
+                schemas += 0x30;
+            } while (Schema_GetType(schemas).m_t == 13);
+            break;
+        case 12:
+            do {
+                const JacAngLimit* jl = (const JacAngLimit*)schemas;
+                const Jac2Ang* j = &jl->j;
+                hkReal tau = jl->m_tau;
+                hkVector4 d0; d0.setSub4(mA->m_ang, mA->m_scr1);
+                hkVector4 d1; d1.setSub4(mB->m_ang, mB->m_scr1);
+                hkVector4 u; angVelVec(u, j, d0, d1);
+                const hkVector4 sa = mA->m_scr1;
+                const hkVector4 sb = mB->m_scr1;
+                hkVector4 w; angVelVec(w, j, sa, sb);
+                w.mul4(info->m_40 * tau);
+                u.mul4(info->m_8);
+                hkVector4 v; v.setAdd4(w, u);
+                hkReal r = tau * j->angB.w - v.horizontalAdd3();
+                hkReal d = r - jl->m_min;
+                if (d > 0.0f) {
+                    hkReal imp = d * j->angA.w;
+                    applyAngImpulse(imp, j, mA, mB, tmp);
+                } else {
+                    hkReal e = r - jl->m_max;
+                    if (e < 0.0f) {
+                        hkReal imp = e * j->angA.w;
+                        applyAngImpulse(imp, j, mA, mB, tmp);
+                    }
+                }
+                tmp += Table_LookupByteFlag(schemas);
+                schemas += 0x30;
+            } while (Schema_GetType(schemas).m_t == 12);
+            break;
+        case 14:
+            do {
+                const JacAngMotor* jm = (const JacAngMotor*)schemas;
+                const Jac2Ang* j = &jm->j;
+                hkReal p = jm->m_velocity * factor + tmp[2];
+                tmp[2] = p;
+                hkReal tau = jm->m_tau;
+                hkVector4 d0; d0.setSub4(mA->m_ang, mA->m_scr1);
+                hkVector4 d1; d1.setSub4(mB->m_ang, mB->m_scr1);
+                hkVector4 u; angVelVec(u, j, d0, d1);
+                const hkVector4 sa = mA->m_scr1;
+                const hkVector4 sb = mB->m_scr1;
+                hkVector4 w; angVelVec(w, j, sa, sb);
+                w.mul4(info->m_40 * tau);
+                u.mul4(jm->m_damping);
+                hkVector4 v; v.setAdd4(w, u);
+                hkReal q = p + j->angB.w;
+                hkReal r = tau * q - v.horizontalAdd3();
+                hkReal imp = r * j->angA.w;
+                if (jm->m_lo < imp) {
+                    tmp[1] = jm->m_lo / imp;
+                    imp = jm->m_lo;
+                } else if (jm->m_hi > imp) {
+                    tmp[1] = jm->m_hi / imp;
+                    imp = jm->m_hi;
+                } else {
+                    tmp[1] = 1.0f;
+                }
+                applyAngImpulse(imp, j, mA, mB, tmp);
+                tmp += Table_LookupByteFlag(schemas);
+                schemas += 0x40;
+            } while (Schema_GetType(schemas).m_t == 14);
+            break;
+        case 11:
+            do {
+                const Jac2Ang* j = (const Jac2Ang*)schemas;
+                hkReal r = getAngRelVel(j, mA, mB);
+                hkReal imp = r * j->angA.w;
+                applyAngImpulse(imp, j, mA, mB, tmp);
+                tmp += Table_LookupByteFlag(schemas);
+                schemas += 0x20;
+            } while (Schema_GetType(schemas).m_t == 11);
+            break;
+        case 5:
+            do {
+                const Jac* j = (const Jac*)schemas;
+                hkReal r = getRelVel(j, mA, mB);
+                hkReal imp = r * j->angA.w;
+                applyImpulse(imp, j, mA, mB, tmp);
+                tmp += Table_LookupByteFlag(schemas);
+                schemas += 0x30;
+            } while (Schema_GetType(schemas).m_t == 5);
+            break;
+        case 6:
+            do {
+                const JacUserTau* jt = (const JacUserTau*)schemas;
+                const Jac* j = &jt->j;
+                hkReal tau = jt->m_tau;
+                hkVector4 a0; a0.setSub4(mA->m_lin, mA->m_40);
+                hkVector4 a1; a1.setSub4(mA->m_ang, mA->m_scr1);
+                hkVector4 b0; b0.setSub4(mB->m_lin, mB->m_40);
+                hkVector4 b1; b1.setSub4(mB->m_ang, mB->m_scr1);
+                hkVector4 u; relVelVec(u, j, a0, a1, b0, b1);
+                const hkVector4 sal = mA->m_40;
+                const hkVector4 saa = mA->m_scr1;
+                const hkVector4 sbl = mB->m_40;
+                const hkVector4 sba = mB->m_scr1;
+                hkVector4 h; relVelVec(h, j, sal, saa, sbl, sba);
+                h.mul4(tau * info->m_40);
+                u.mul4(jt->m_damping);
+                hkVector4 v; v.setAdd4(h, u);
+                hkReal r = tau * j->lin.w - v.horizontalAdd3();
+                hkReal imp = r * j->angA.w;
+                applyImpulse(imp, j, mA, mB, tmp);
+                tmp += Table_LookupByteFlag(schemas);
+                schemas += 0x40;
+            } while (Schema_GetType(schemas).m_t == 6);
+            break;
+        case 8:
+            do {
+                const JacFriction* jf = (const JacFriction*)schemas;
+                const Jac* j = &jf->j;
+                hkReal r = getRelVel(j, mA, mB);
+                hkReal imp = r * j->angA.w;
+                hkReal absImp = ::fabsf(imp);
+                if (jf->m_maxImpulse < absImp) {
+                    hkReal f = jf->m_maxImpulse / absImp;
+                    imp = imp * f;
+                    tmp[1] = f;
+                } else {
+                    tmp[1] = 1.0f;
+                }
+                applyImpulse(imp, j, mA, mB, tmp);
+                tmp += Table_LookupByteFlag(schemas);
+                schemas += 0x40;
+            } while (Schema_GetType(schemas).m_t == 8);
+            break;
+        case 7:
+            do {
+                const JacLimit* jl = (const JacLimit*)schemas;
+                const Jac* j = &jl->j;
+                hkReal r = getRelVel(j, mA, mB);
+                hkReal d = r - jl->m_min;
+                if (d > 0.0f) {
+                    hkReal imp = d * j->angA.w;
+                    applyImpulse(imp, j, mA, mB, tmp);
+                } else {
+                    hkReal e = r - jl->m_max;
+                    if (e < 0.0f) {
+                        hkReal imp = e * j->angA.w;
+                        applyImpulse(imp, j, mA, mB, tmp);
+                    }
+                }
+                tmp += Table_LookupByteFlag(schemas);
+                schemas += 0x40;
+            } while (Schema_GetType(schemas).m_t == 7);
+            break;
+        case 9:
+            do {
+                const JacMotor* jm = (const JacMotor*)schemas;
+                const Jac* j = &jm->j;
+                hkReal p = jm->m_velocity * factor + tmp[2];
+                tmp[2] = p;
+                hkReal tau = jm->m_tau;
+                hkVector4 a0; a0.setSub4(mA->m_lin, mA->m_40);
+                hkVector4 a1; a1.setSub4(mA->m_ang, mA->m_scr1);
+                hkVector4 b0; b0.setSub4(mB->m_lin, mB->m_40);
+                hkVector4 b1; b1.setSub4(mB->m_ang, mB->m_scr1);
+                hkVector4 u; relVelVec(u, j, a0, a1, b0, b1);
+                const hkVector4 sal = mA->m_40;
+                const hkVector4 saa = mA->m_scr1;
+                const hkVector4 sbl = mB->m_40;
+                const hkVector4 sba = mB->m_scr1;
+                hkVector4 h; relVelVec(h, j, sal, saa, sbl, sba);
+                h.mul4(tau * info->m_40);
+                u.mul4(jm->m_damping);
+                hkVector4 v; v.setAdd4(h, u);
+                hkReal q = p + j->lin.w;
+                hkReal r = tau * q - v.horizontalAdd3();
+                hkReal imp = r * j->angA.w;
+                if (jm->m_lo < imp) {
+                    tmp[1] = jm->m_lo / imp;
+                    imp = jm->m_lo;
+                } else if (jm->m_hi > imp) {
+                    tmp[1] = jm->m_hi / imp;
+                    imp = jm->m_hi;
+                } else {
+                    tmp[1] = 1.0f;
+                }
+                applyImpulse(imp, j, mA, mB, tmp);
+                tmp += Table_LookupByteFlag(schemas);
+                schemas += 0x50;
+            } while (Schema_GetType(schemas).m_t == 9);
+            break;
+        case 10:
+            {
+                const JacPulley* jp = (const JacPulley*)schemas;
+                hkVector4 la; la.setMul4(mA->m_lin, jp->linA);
+                hkVector4 lb; lb.setMul4(jp->linB, mB->m_lin);
+                hkVector4 aa; aa.setMul4(mA->m_ang, jp->angA);
+                hkVector4 ab; ab.setMul4(mB->m_ang, jp->angB);
+                hkVector4 d; d.setSub4(la, lb);
+                aa.setAdd4(ab, aa);
+                aa.setAdd4(d, aa);
+                hkReal r = jp->linA.w - aa.horizontalAdd3();
+                hkReal imp = r * jp->angA.w;
+                hkVector4 ta, tb, l1, l2;
+                ta.setMul4(mA->m_invMasses, imp);
+                tb.setMul4(mB->m_invMasses, imp);
+                l1.setMul3(jp->linA, ta.w);
+                l2.setMul3(jp->linB, tb.w);
+                mA->m_lin.setAdd3(mA->m_lin, l1);
+                mB->m_lin.sub3(l2);
+                ta.mul3(jp->angA);
+                tb.mul3(jp->angB);
+                mA->m_ang.add3(ta);
+                mB->m_ang.add3(tb);
+                tmp[0] = imp + tmp[0];
+                tmp += 1;
+                schemas += 0x40;
+            }
+            break;
+        case 21:
+            {
+                const hkVector4* v = (const hkVector4*)schemas;
+                schemas += 0x20;
+                mA->m_invMasses.x = v[0].x; mA->m_invMasses.y = v[0].y; mA->m_invMasses.z = v[0].z; mA->m_invMasses.w = v[0].w;
+                mB->m_invMasses.x = v[1].x; mB->m_invMasses.y = v[1].y; mB->m_invMasses.z = v[1].z; mB->m_invMasses.w = v[1].w;
+                break;
+            }
+        case 22:
+            {
+                hkReal f = info->m_30 * step;
+                Acc* bodies[2];
+                int idx = *(const int*)(schemas + 0x10);
+                bodies[0] = mA;
+                bodies[1] = mB;
+                Acc* b = bodies[idx];
+                const hkVector4* v = (const hkVector4*)schemas;
+                schemas += 0x20;
+                hkVector4 t; t.setMul4(*v, f);
+                b->m_lin.add4(*v);
+                b->m_lin.add4(t);
+                b->m_40.add4(t);
+                break;
+            }
+        case 2:
+            schemas += *(const int*)(schemas + 4);
+            break;
+        case 24:
+            Solver_UpdateChainRows(info, &st, accums, schemas, tmp);
+            tmp += ((const Schema*)schemas)->m_2;
+            schemas += *(const int*)(schemas + 4);
+            break;
+        case 25:
+            Solver_bf3cb0(info, &st, accums, schemas, tmp);
+            tmp += ((const Schema*)schemas)->m_2 * 3;
+            schemas += *(const int*)(schemas + 4);
+            break;
+        case 26:
+            Solver_bf5d30(info, &st, accums, schemas, tmp);
+            tmp += ((const Schema*)schemas)->m_bodyA * 6;
+            schemas += *(const int*)(schemas + 0x10);
+            break;
+        case 4:
+        case 23:
         default:
             __debugbreak();
+        case 0:
+            return 1;
         }
     }
 }
