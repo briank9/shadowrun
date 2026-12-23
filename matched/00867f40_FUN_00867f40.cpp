@@ -1,17 +1,17 @@
-// FLAGS: /O2 /Gy /EHsc /MD
-// STATUS: 31.5% - unneeded volatile removed
+// STATUS: MATCH
+// DOES: [Objects] Finishes a resurrection for a list of dead characters: clears their bleed-out, records what the caster invested in each, and plays the resurrection effects and sounds on both.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                                  // 0x11e86d8
 inline void Free(void* p) { Mem_FreeOrRelease(p, g_heap); }
 
 struct Id {
-    unsigned lo, hi;
+    union { struct { unsigned lo, hi; }; unsigned __int64 v; };
     Id() {}
     Id(const Id& o) : lo(o.lo), hi(o.hi) {}
 };
 extern Id g_nullId;                                   // 0x1277b08
-inline bool operator!=(const Id& a, const Id& b) { return a.lo != b.lo || a.hi != b.hi; }
+inline bool operator!=(const Id& a, const Id& b) { return a.v != b.v; }
 
 struct WS {
     char* s;
@@ -26,7 +26,9 @@ struct Class { bool IsA(void* c); };                  // 0x488ca0
 extern void* g_actorClass;                            // 0x1959f38
 
 struct PubInfo {
-    int d[0x1984];
+    void* msgs;
+    int capacity, count;
+    char text[0x660c];
     PubInfo();                                        // 0x485b10
     ~PubInfo();                                       // 0x485b70
 };
@@ -45,7 +47,7 @@ struct HRef {
 struct M0 { char pad[0x48]; };
 struct IdHolder { Id id; };
 struct BodyBase : M0, IdHolder {};
-struct Body {
+struct BodyV {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
@@ -62,6 +64,8 @@ struct Body {
     virtual void v2d(); virtual void v2e(); virtual void v2f(); virtual void v30();
     virtual void v31(); virtual void v32(); virtual void v33();
     virtual void vd0(int k);
+};
+struct Body : BodyV {
     char pad_4[0xc];
     BodyBase base;          // +0x10
     char pad_60[0x1c8 - 0x60];
@@ -87,14 +91,14 @@ struct Event {
     virtual void v00(); virtual void v01();
     virtual void Fire();
     virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void Set(void* r, Actor* o, int a, int b, int c, int d, int e);
+    virtual void Set(void* r);
     virtual void Set2(int z, Actor* o, Actor* a, void* p1, void* p2, void* p3, void* p4, void* p5, int k, int z2);
     char pad_4[0x80];
     int f84;
     char pad_88[0x100 - 0x88];
     static void* operator new(unsigned n);            // 0x71e280
     static void operator delete(void* p);
-    Event(const Id* id, void* x, int a, int b, void* pos, int c, int d, void (*fn)());   // 0x7f9f50
+    Event(const Id* id, const int& x, int a, int b, void* pos, int c, int d, void (*fn)());   // 0x7f9f50
 };
 void EventCallback();                                 // 0x7fc340
 
@@ -113,12 +117,12 @@ struct Game {
 extern Game* g_game;                                  // 0x1279074
 
 struct OrderMgr {
-    void Resolve(int k, Actor* o, Actor* a, int b, int c, int d, int e, int f, const WS& s, int h);   // 0x8ab490
+    void Resolve(int k, Actor* o, Actor* a, int b, int c, int d, int e, int f, int g, const WS& s, int h);   // 0x8ab490
 };
 OrderMgr* GetOrderMgr();                              // 0x8a3160
 
 struct Holder { int d; void* Get(); };                       // 0x71ea70
-struct Anchor { char pad[0x90]; char pos[0x10]; };
+struct Anchor { char pad[0x90]; char pos[0x10]; char* Pos() { return pos; } };
 struct AnchorRef { int d; Anchor* Get(); };                  // 0x4ce200
 
 struct Actor {
@@ -160,7 +164,7 @@ struct Actor {
     virtual void s023();
     virtual void s024();
     virtual void s025();
-    virtual void* v98(Actor* o);
+    virtual void* v98(Actor* a, Actor* b, int c, int d, int e, int f, int g, int h);
     virtual void s027();
     virtual void s028();
     virtual void s029();
@@ -307,9 +311,8 @@ struct Actor {
     char pad_c[0x1c - 0xc];
     HRef h1c;               // +0x1c
     char pad_20[0x28 - 0x20];
-    unsigned fl0 : 3;
-    unsigned noBleed : 1;   // +0x28 bit 3
-    unsigned fl4 : 28;
+    unsigned flags;         // +0x28
+    bool Flag3() const { return (flags >> 3) & 1; }
     char pad_2c[0x60 - 0x2c];
     AnchorRef anchor;       // +0x60
     char pad_64[0x80 - 0x64];
@@ -329,7 +332,7 @@ struct Actor {
     HRef hf90;              // +0xf90
     bool IsBelow(void* b);                            // 0x8dc7e0
     void CopyPair(void* p);                           // 0x865da0
-    void* GetX(void* tmp);                            // 0x8de190
+    int* GetX(int* tmp);                            // 0x8de190
 };
 
 struct HandleEntry { void* obj; unsigned tag; };
@@ -354,6 +357,7 @@ struct Finder {
     int d;
     Finder() : d(0) {}
     Actor* Find(unsigned short id);                   // 0x48e550
+    __forceinline Actor* Get(unsigned short id) { return Find(id); }
 };
 
 struct Pair3 {
@@ -368,16 +372,19 @@ struct PList {
     int size;
     LNode* Buynode(LNode* next, LNode* prev, Pair3* const& v);   // 0x866c30
     void Incsize(unsigned n);                                    // 0x8664b0
+    static LNode*& Prev(LNode* p) { return p->prev; }
+    static LNode*& Next(LNode* p) { return p->next; }
+    LNode* End() { return head; }
     void push_back(Pair3* const& v) {
         LNode* p = head;
-        LNode* n = Buynode(p, p->prev, v);
+        LNode* n = Buynode(p, Prev(p), v);
         Incsize(1);
-        p->prev = n;
-        n->prev->next = n;
+        Prev(p) = n;
+        Next(Prev(n)) = n;
     }
 };
 
-struct IdList { unsigned short* ids; int count; };
+struct IdList { unsigned short* ids; int count; unsigned short& operator[](int i) { return ids[i]; } };
 
 struct Self {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -413,14 +420,15 @@ void Self::Process(IdList* l, int a2, int a3)
     if (n > 0) {
         for (int i = 0; i < n; i++) {
             Finder f;
-            Actor* obj = f.Find(l->ids[i]);
+            Actor* obj = f.Get((*l)[i]);
             Body* E = (Body*)GetH(obj->hf90);
-            if (obj == 0 || E == 0)
+            if (E == 0 || obj == 0)
                 continue;
             if (Reach(A, obj, 0))
                 continue;
             if (C) {
-                const IdHolder* h = &C->base;
+                BodyBase* bb = &C->base;
+                const IdHolder* h = bb;
                 const Id* p = &h->id;
                 if (E->id != *p) {
                     if (C->v4c())
@@ -434,7 +442,7 @@ void Self::Process(IdList* l, int a2, int a3)
                 }
             }
             Game* g = g_game;
-            if (g->b10d && obj->b2d8 && !obj->noBleed)
+            if (g->b10d && obj->b2d8 && !obj->Flag3())
                 g->QueueApply(new BleedOut(obj, 0, 0, g_nullId, g_nullId, 0));
             obj->b904 = 0;
             float ft = D->f13c;
@@ -443,14 +451,15 @@ void Self::Process(IdList* l, int a2, int a3)
                 obj->v21c(A, this);
             {
                 WS s(L"");
-                GetOrderMgr()->Resolve(0x6e, obj, A, -1, 0, -1, 0, 0, s, 0);
+                GetOrderMgr()->Resolve(0x6e, obj, A, -1, 0, -1, 0, 0, 0, s, 0);
             }
             Pair3* pr = new Pair3(obj, a2, a3);
-            list.push_back(pr);
+            Pair3* entry = pr;
+            list.push_back(entry);
             A->v2cc(a2, a3);
             if (A->IsBelow(B)) {
                 Game* g2 = g_game;
-                if (g2->b10d && !obj->noBleed) {
+                if (g2->b10d && !obj->Flag3()) {
                     obj->CopyPair(A->pair);
                     g2->QueueApply(new BleedOut(obj, 1, 1, D->idB, D->idA, 1));
                 }
@@ -459,19 +468,21 @@ void Self::Process(IdList* l, int a2, int a3)
                 vac(obj);
             Lookup6* lk = (Lookup6*)obj->h1c.Get();
             Id t = D->id120;
-            obj->b924 = 0;
+            Actor* __restrict revived = obj;
+            revived->b924 = 0;
             Id out = lk->Find(6);
             if (out != g_nullId) {
                 PubInfo info;
                 Thing* th = Resource_Load(&out, &info);
-                if (th->id != g_nullId)
-                    t = th->id;
+                Id tid = th->id;
+                if (tid != g_nullId)
+                    t = tid;
             }
             if (t != g_nullId) {
-                void* pos = A->anchor.Get()->pos;
-                char tmp[0xc];
-                Event* ev = new Event(&t, A->GetX(tmp), 3, 0, pos, 0, 0, EventCallback);
-                ev->Set(obj->v98(obj), obj, 0, 0, 0, 0, 1);
+                void* pos = A->anchor.Get()->Pos();
+                int tmp;
+                Event* ev = new Event(&t, *A->GetX(&tmp), 3, 0, pos, 0, 0, EventCallback);
+                ev->Set(obj->v98(obj, obj, 0, 0, 0, 0, 1, 0));
                 ev->f84 = obj->f80;
                 ev->Fire();
             }
@@ -496,8 +507,7 @@ void Self::Process(IdList* l, int a2, int a3)
                     void* r = obj->v1a8(s1);
                     if (r) pZ = r;
                 }
-                int k = 0x3b;
-                Event* ev = new Event(pid, &k, 3, 0, 0, 0, 0, EventCallback);
+                Event* ev = new Event(pid, 0x3b, 3, 0, 0, 0, 0, EventCallback);
                 ev->Set2(0, obj, A, pY, pX, pY, pX, pZ, 1, 0);
                 ev->f84 = A->f80;
                 ev->Fire();

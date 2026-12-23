@@ -1,6 +1,5 @@
-// COMPILER: RTM
-// STATUS: 31.5% - unneeded volatile removed; register rotation at focus type checks, bounds copy and cleanup layout differ
-// HUD nameplates and focus indicators.
+// STATUS: MATCH
+// DOES: [HUD] Draws the name over each visible player, with a status icon above it that can pulse between two colours for a while.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" double __cdecl fabs(double);
 extern void* g_heap;
@@ -25,7 +24,7 @@ template<class T> struct Handle {
         void* obj = p->obj;
         unsigned tag = p->tag;
         unsigned id = static_cast<const Handle*>(this)->h;
-        volatile HandleEntry e;
+        __declspec(align(8)) volatile HandleEntry e;
         e.obj = obj;
         e.tag = tag;
         unsigned __int64 a = e.tag, b = id;
@@ -52,15 +51,23 @@ struct Vec3 {
     }
 };
 struct Vec4 { float x, y, z, w; };
-struct Color { float r, g, b, a; };
+struct __declspec(align(16)) Color { float r, g, b, a; };
+struct __declspec(align(16)) Quat {
+    float x, y, z, w;
+    Quat() {}
+    __forceinline Quat(const Quat& q) : x(q.x), y(q.y), z(q.z), w(q.w) {}
+    Quat& operator=(const Quat& q) { x = q.x; y = q.y; z = q.z; w = q.w; return *this; }
+};
 struct Bounds {
-    Vec3 center, axis1, axis2, extent;
-    __forceinline Bounds(const Bounds& b)
-        : center(b.center), axis1(b.axis1), axis2(b.axis2), extent(b.extent) {}
+    Vec3 center;
+    float radius;
+    Quat rotation;
+    Vec3 extent;
+    Bounds() {}
 };
 struct Transform { char pad[0x40]; Bounds box; };
 struct TransformRef { unsigned h; Transform* Get(); };
-struct Camera { int Project(const Vec3&, Vec4&, Vec3&); };
+struct Camera { int Project(const Vec3&, Vec3&, Vec3&); };
 struct CameraRef { unsigned h; Camera* Get(); };
 struct Viewport { Vec2 ConvertNdcToScreen(const Vec2&); };
 extern Viewport* g_viewport;
@@ -119,6 +126,8 @@ struct Owner {
 struct OwnerRef { unsigned h; Owner* Get(); };
 struct Entry {
     bool visible, alternate;
+    bool IsVisible() const { return visible; }
+    bool HasAnyChars();
     char pad2[2];
     Handle<Actor> actor;
     char pad8[0x24];
@@ -164,7 +173,6 @@ struct HUD {
 struct Clock { char pad[0x30]; double time; };
 extern Clock* g_clock;
 extern int g_mode, g_type1, g_type2;
-bool HasAnyChars();
 
 // FUNCTION: 008fe360 ?DrawNames@HUD@@QAEXXZ
 void HUD::DrawNames() {
@@ -189,13 +197,14 @@ void HUD::DrawNames() {
         }
     }
 
+    Bounds bounds;
     Entry** end = player->last;
     for (Entry** it = player->first; it != end; ++it) {
         Actor* who = (*it)->actor.Get();
         if (!who || who == me) continue;
         bool show = false, friendly = false, target = false, active = false;
         double when = -1.0;
-        if ((*it)->visible) {
+        if ((*it)->IsVisible()) {
             friendly = who->team.Friendly(me->team);
             target = who->team.Check(me->team);
             Actor* focus = owner->focus.Get();
@@ -214,14 +223,14 @@ void HUD::DrawNames() {
         switch (g_mode) {
         case 0:
             if (player->IsSpectator()) {
-                if ((*it)->visible) show = true;
+                if ((*it)->IsVisible()) show = true;
                 if (who->team.Check(player->team)) show = false;
             } else {
                 show = false;
             }
             break;
         case 1:
-            if ((*it)->visible || HasAnyChars()) show = true;
+            if ((*it)->IsVisible() || (*it)->HasAnyChars()) show = true;
             if (who->Below(who->info.Other())) show = false;
             if (spectating) show = true;
             if (who->team.Check(player->team)) show = false;
@@ -238,14 +247,13 @@ void HUD::DrawNames() {
         else name = label->name;
 
         Vec3 pos(0, 0, 0);
-        volatile Bounds bounds = who->transform.Get()->box;
-        pos.x = bounds.center.x;
-        pos.y = bounds.center.y;
-        pos.z = bounds.center.z;
+        const Transform* transform = who->transform.Get();
+        bounds = transform->box;
+        pos = bounds.center;
         pos.y += bounds.extent.y;
-        Vec4 clip;
+        Vec3 clip;
         Vec3 projected;
-        if (!camera->Project(pos, clip, projected)) continue;
+        if (camera->Project(pos, clip, projected)) {
         Vec2 ndc(projected.x, projected.y);
         // The original requires all four comparisons to pass.
         if (ndc.x < -1.0f && ndc.x > 1.0f && ndc.y < -1.0f && ndc.y > 1.0f) {
@@ -254,7 +262,7 @@ void HUD::DrawNames() {
             ndc.x /= scale;
             ndc.y /= scale;
         }
-        __declspec(align(8)) Vec2 screen;
+        Vec2 screen;
         screen = viewport->ConvertNdcToScreen(ndc);
         const Vec2& offset = Zero();
         Vec2 location;
@@ -262,7 +270,7 @@ void HUD::DrawNames() {
         location.y = screen.y + offset.y;
         if (show) ctx->Draw(font, location, name, color, 2, 1.0f);
         if (label) {
-            __declspec(align(16)) Vec2 size;
+            Vec2 size;
             ctx->Measure(font, name, size, 1.0f);
             Vec2 top;
             top.x = location.x;
@@ -280,10 +288,10 @@ void HUD::DrawNames() {
                             else t = 1.0f - (t - 0.5f) * 2.0f;
                             float inv = 1.0f - t;
                             Color result;
-                            result.r = second.r * t + first.r * inv;
-                            result.g = second.g * t + first.g * inv;
-                            result.b = second.b * t + first.b * inv;
-                            result.a = second.a * t + first.a * inv;
+                            double r2 = (double)second.r * t; r2 += (double)first.r * inv; result.r = (float)r2;
+                            double g2 = (double)second.g * t; g2 += (double)first.g * inv; result.g = (float)g2;
+                            double b2 = (double)second.b * t; b2 += (double)first.b * inv; result.b = (float)b2;
+                            double a2 = (double)second.a * t; a2 += (double)first.a * inv; result.a = (float)a2;
                             activeIcon->Draw(top, result, ctx, -1.0f);
                         } else {
                             activeIcon->Draw(top, first, ctx, -1.0f);
@@ -293,6 +301,9 @@ void HUD::DrawNames() {
                     idleIcon->Draw(top, third, ctx, -1.0f);
                 }
             }
+        }
+        } else {
+            continue;
         }
     }
 }

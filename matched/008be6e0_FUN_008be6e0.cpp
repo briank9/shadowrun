@@ -1,4 +1,5 @@
-// STATUS: 45.9% structure, calls, frame size and handle/vertex/tail code match; Vec4 constant slot order (0x30-0x70) and vtable-load scheduling around tm/shift/matrix stores differ
+// STATUS: MATCH
+// DOES: [Rendering] Runs a small post-processing pass that redraws four points into one of two render targets swapped every frame, reading the other one, and publishes the result as texture slot 0x4d.
 struct __declspec(align(16)) Vec4 {
   float x, y, z, w;
   Vec4() {}
@@ -237,7 +238,9 @@ struct Renderer {
 void Renderer::Fn3(Layer* a, Params* p, bool grab)
 {
   Vec4 v[4], m[14];
-  struct __declspec(align(16)) Pair { int pad; void* tex; IUnk* surf; int pad2; } pr;
+  struct { Vec4 shift, half, colA, colB, fade, time; } state;
+  Vec4 &shift = state.shift, &half = state.half, &colA = state.colA, &colB = state.colB, &fade = state.fade, &tm = state.time;
+  struct __declspec(align(16)) { void* textures[2]; IUnk* surface; } bound;
   Src* s = Get();
   if (!s) return;
   Material* mat = s->Check(0xe)->GetMaterial();
@@ -252,26 +255,28 @@ void Renderer::Fn3(Layer* a, Params* p, bool grab)
 
   Device* gd = g_device;
   RTMgr* mg = g_dev2;
-  D3DDev* dev = gd->d3d;
+  D3DDev* device = gd->d3d;
+  D3DDev* __restrict dev = device;
   RT* src = &mg->rts[0x24 + idx];
   RT* dst = &mg->rts[0x25 - idx];
-  pr.surf = src->surf;
+  bound.surface = src->surf;
   TexHnd* srcTex = &src->tex;
   srcTex->Get();
-  pr.tex = dst->tex.Get()->Active()->handle;
+  bound.textures[1] = dst->tex.Get()->Active()->handle;
 
-  dev->SetVertexShaderConstantF(0, Vec4((float)(0.5 / (float)src->w), (float)(0.5 / (float)src->h), 0.0f, 0.0f), 1);
+  half.x = (float)(0.5 / (float)src->w); half.y = (float)(0.5 / (float)src->h); half.z = 0.0f; half.w = 0.0f;
+  dev->SetVertexShaderConstantF(0, half, 1);
 
-  Vec4 fade((float)(1.0 - p->F(0x9c)), 0.5f, 0.0f, 0.0f);
-  Vec4 colA(p->F(0x7c), p->F(0x80), p->F(0x8c), p->F(0x90));
-  Vec4 colB(p->F(0x84), p->F(0x88), p->F(0x94), p->F(0x98));
-  Vec4 shift(p->F(0xa0), p->F(0xa4), 0.0f, 0.0f);
+  fade.x = (float)(1.0 - p->F(0x9c)); fade.y = 0.5f; fade.z = 0.0f; fade.w = 0.0f;
+  colA.x = p->F(0x7c); colA.y = p->F(0x80); colA.z = p->F(0x8c); colA.w = p->F(0x90);
+  colB.x = p->F(0x84); colB.y = p->F(0x88); colB.z = p->F(0x94); colB.w = p->F(0x98);
+  shift.x = p->F(0xa0); shift.y = p->F(0xa4); shift.z = 0.0f; shift.w = 0.0f;
   if (grab) {
     shift.x = 0.0f; shift.y = 0.0f; shift.z = 0.0f; shift.w = 0.0f;
     dev->GetRenderTarget(0, &savedRT);
     dev->GetDepthStencilSurface(&savedDS);
   }
-  Vec4 tm((float)g_timing->f30, (float)g_timing->f40, 1.0f, 1.0f);
+  tm.x = (float)g_timing->f30; tm.y = (float)g_timing->f40; tm.z = 1.0f; tm.w = 1.0f;
   dev->SetPixelShaderConstantF(1, fade, 1);
   dev->SetPixelShaderConstantF(2, colA, 1);
   dev->SetPixelShaderConstantF(3, colB, 1);
@@ -293,9 +298,9 @@ void Renderer::Fn3(Layer* a, Params* p, bool grab)
   m[12].x = p->F(0xc0); m[12].y = p->F(0xc4); m[12].z = p->F(0xc8); m[12].w = 0.0f;
   m[13].x = p->F(0x128); m[13].y = p->F(0x12c); m[13].z = p->F(0x130); m[13].w = 0.0f;
   dev->SetPixelShaderConstantF(10, m[0], 14);
-  dev->SetRenderTarget(0, pr.surf);
+  dev->SetRenderTarget(0, bound.surface);
   dev->SetDepthStencilSurface(0);
-  dev->SetTexture(0, pr.tex);
+  dev->SetTexture(0, bound.textures[1]);
 
   for (int i = 0; i < 4; i++) {
     v[i].x = (float)(((double)i + 0.5) * 0.25 * 2.0 - 1.0);
@@ -308,8 +313,8 @@ void Renderer::Fn3(Layer* a, Params* p, bool grab)
   a->SetEntry(Resolve(&g_HandleTable[srcTex->h & 0xffff], srcTex->h), 0x4d);
   Table_SetEntryIfValid(Resolve(&g_HandleTable[srcTex->h & 0xffff], srcTex->h), 0x4d);
   idx = 1 - idx;
-  dev->SetRenderTarget(0, savedRT);
-  dev->SetDepthStencilSurface(savedDS);
+  device->SetRenderTarget(0, savedRT);
+  device->SetDepthStencilSurface(savedDS);
   if (savedRT) { savedRT->Release(); savedRT = 0; }
   if (savedDS) { savedDS->Release(); savedDS = 0; }
 }

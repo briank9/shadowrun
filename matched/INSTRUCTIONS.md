@@ -3518,3 +3518,16 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Constants: check.py can say MATCH with a wrong constant (1.1f against 1.1, 1e-4f, FLT_MAX, timer strings "lt" and "Et"). Always run constcheck.py.
 - RTM sign: `mov r,imm` for a small constant while another register is known to be 0, where SP1 gives `lea r,[x+n]`. `fst qword` alone is not a sign.
 - Write what you learn in your PR under a heading "## Compiler lessons": it is copied to PR_LESSONS.md.
+
+## LESSONS: NAME TAGS, RESURRECTION AND POST PASS (Dec 23; 008be6e0 45.9, 00867f40 31.5, 008fe360 31.5 -> all 100%)
+- Vtable load kept above float stores to locals -> `Device* __restrict dev`; if a member store must stay before the next vtable load, use the plain pointer for those calls (008be6e0).
+- Only 16-byte constant blocks permuted -> one struct holding them in slot order, used through references; leave textures and surfaces out of it (008be6e0, 50 -> 100%).
+- Dead stores of a whole struct copy, frame 0x40 too small -> declare the struct before the loop, assign inside, name the source object first (008fe360). Bounds is 0x30 bytes: centre, float, align(16) Quat, extent.
+- `cmp byte [ecx],0; jne; call F` with the pointer in ecx, ours eax -> F is a member of that object. eax/ecx/edx rotated from a flag test on -> by-value getter for the flag at each site (008fe360, 44 -> 98.6%).
+- Colour blend with the two products swapped -> `double v = (double)b.r * t; v += (double)a.r * inv; out.r = (float)v;`.
+- Two copies of a destructor at the loop end -> `if (Project(...)) {...} else continue;`.
+- `new Event(...)` code: count the arguments again. The virtual at +0x98 takes 8, the one at +0x18 one, 008ab490 takes 11 (00867f40).
+- `mov ecx,[ebp+8]` hoisted before the pushes in the call AFTER an inlined lookup -> by-value parameter in the previous call, `Get(unsigned short id)`.
+- `mov [slot],eax` once after a `new X` / `xor eax,eax` join -> copy the pointer into a second local and pass that by const reference.
+- `lea eax,[p+10]; test eax,eax; je; add eax,48` -> two upcasts, each through its own named pointer. List insert with the last stores out of order -> `Prev(p) = n; Next(Prev(n)) = n;` with helpers returning references.
+- LEADS: 00900070 and 008feca0 can take the types of 008fe360, 008befb0 those of 008be6e0.
