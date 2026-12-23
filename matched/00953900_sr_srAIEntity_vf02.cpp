@@ -1,5 +1,5 @@
-// STATUS: 33.9% - unneeded volatile removed
-extern char g_00ffffff[];
+// STATUS: MATCH
+// DOES: [AI] Applies the commands stored in an AI bot to the player it controls, then clears each one.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -49,9 +49,10 @@ __forceinline void* Resolve(Entry* p, const unsigned& handle) {
 
 
 extern "C" __declspec(dllimport) int __cdecl _finite(double);
-extern float g_randomScale;
+extern float g_randomScale;                // 0x0126e4b8
+extern const float g_float_00f1b18c;       // 0.0f
 int Rand_NextWord();                       // 0x487f60
-inline float RandomUnit() { return (float)(Rand_NextWord() & ((int)g_00ffffff)) * g_randomScale; }
+inline float RandomUnit() { return (float)(Rand_NextWord() & 0xffffff) * g_randomScale; }
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -119,9 +120,11 @@ struct AI {
     bool Enabled();
     Player* Get();
 };
-struct Manager { bool IsActive(void*); };
+struct EntityRef;
+struct Manager { bool IsActive(void*); bool IsActive(EntityRef& e); };
 extern Manager* g_manager;
 struct EntityRef { void* Get(); };
+__forceinline bool Manager::IsActive(EntityRef& e) { return IsActive(e.Get()); }
 struct Hull { int data; };
 int Hull_FindContainingIndex(Hull*, int);
 struct Type { bool IsA(Type*); };
@@ -143,7 +146,6 @@ struct EntryData {
     void SetB(int, int);
 };
 struct Slot { EntryData* Get(); };
-struct SlotId { unsigned char index; };
 struct Player {
     virtual void v00(); virtual void v01(); virtual void v02();
     virtual void v03(); virtual void v04(); virtual void v05();
@@ -196,7 +198,7 @@ struct Player {
     virtual void v90(); virtual void Stop(); virtual void End();
     virtual void v93(); virtual void v94(); virtual void Start(Actor*, float);
     virtual void v96(); virtual void Finish(Actor*); virtual void Begin(Actor*);
-    virtual void v99(); virtual SlotId Current(); virtual void Reset(int);
+    virtual void v99(); virtual unsigned char Current(); virtual void Reset(int);
     virtual void v9c(); virtual void v9d(); virtual void Submit(Request*, int);
     virtual void v9f(); virtual void va0(); virtual void va1();
     virtual void va2(); virtual void va3(); virtual void va4();
@@ -216,7 +218,7 @@ struct Player {
     bool HasOther(int);
     bool Active(int);
     Action* GetAction(int);
-    Slot* GetSlot(SlotId);
+    Slot* GetSlot(unsigned char);
     void SetA(float);
     void SetB(float);
     bool Below(Actor*);
@@ -313,8 +315,8 @@ void srAIEntity::vf02()
     }
     Controller* c = p->controller.Get();
     if (c && (!c->v->Restricted(c) || owner->v->Enabled(owner))) {
-        double now = (float)owner->time;
-        if (last == 0 || now - last >= 1.0) {
+        float now = (float)owner->time;
+        if (last == 0 || (double)now - last >= 1.0) {
             int n = 0;
             if (c->Has(11) && n < 3) {
                 if (!p->Has(11)) c->Assign(n, 11);
@@ -346,8 +348,8 @@ void srAIEntity::vf02()
                     if (target) a->value = 999.0f;
                 }
             } else {
-                SlotId first = p->Current();
-                SlotId second = {(unsigned char)(1 - first.index)};
+                unsigned char first = p->Current();
+                unsigned char second = 1 - first;
                 Slot* slot;
                 if (state == 0) slot = p->GetSlot(first);
                 else slot = p->GetSlot(second);
@@ -386,11 +388,7 @@ void srAIEntity::vf02()
         unsigned short id = ai->index;
         if (id) {
             Player* q = ai->Get();
-            if (!q) missing = true;
-            else if (q->Below(q->actor.Get())) {
-                Manager* mgr = g_manager;
-                if (!mgr->IsActive(self.Get())) missing = true;
-            }
+            if (!q || (q->Below(q->actor.Get()) && !g_manager->IsActive(self))) missing = true;
         }
         if ((threshold < scale && Hull_FindContainingIndex(&hull, 4) == -1) || missing) {
             Hit event;
@@ -420,8 +418,13 @@ void srAIEntity::vf02()
             if (a) {
                 Finder f;
                 Object* obj = objectId ? f.Lookup(objectId) : 0;
-                if (obj && obj->type->IsA(g_class)) a->Set(obj);
-                else a->Set(0);
+                if (obj) {
+                    Type* cls = g_class;
+                    if (obj->type->IsA(cls)) a->Set(obj);
+                    else a->Set(0);
+                } else {
+                    a->Set(0);
+                }
             }
         }
     }
@@ -436,7 +439,8 @@ void srAIEntity::vf02()
     }
     if (store) {
         store = false;
-        if (storeValue.Valid() && storeValue.Nonzero()) p->Store(storeValue);
+        if (_finite(storeValue.x) && _finite(storeValue.y) && _finite(storeValue.z) &&
+            (storeValue.x != 0 || storeValue.y != 0 || storeValue.z != 0)) p->Store(storeValue);
     }
     if (beginAction) {
         beginAction = false;
@@ -470,8 +474,7 @@ void srAIEntity::vf02()
         Hit event;
         if (amount == -1.0f) event.amount = p->GetAmount();
         else event.amount = amount;
-        extern const float kZero;
-        static Vec3 origin(kZero, kZero, kZero);
+        static Vec3 origin(g_float_00f1b18c, g_float_00f1b18c, g_float_00f1b18c);
         event.position = origin;
         event.direction = Vec3(RandomUnit() * 2.0f - 1.0f, 1.0f, RandomUnit() * 2.0f - 1.0f);
         event.type = 17;

@@ -1,0 +1,1 @@
+00953900	100.0	595	14	default	improved from 33.9%: MATCH. float now; unsigned char Current(); inline Valid/Nonzero as direct member tests; nested ifs with own Set(0) branch; one shared missing=true with ||; literal 0xffffff mask; constcheck OK
