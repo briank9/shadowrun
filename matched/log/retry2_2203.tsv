@@ -1,0 +1,1 @@
+00bc7e80	100.0	1500	304	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 30.3%: /EHsc instead of /EHa; the call of the tier Alloc written out on each of the three paths (the compiler merges them), which gives the size its register and leaves the iterator on the stack. Seconds are an estimate; compiles is the counted number of variants.

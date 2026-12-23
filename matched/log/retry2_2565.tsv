@@ -1,0 +1,1 @@
+00bb61c0	100.0	1500	133	/O1 /Oy- /Gy /Gz	improved from 57.3%: count held in a 16-bit variable that is also used for the byte size; repeated flags written with a while (n) loop; x and y byte cases share one p++ through a label; low byte of xMin read as (char) & 0xff. Seconds are an estimate; compiles is the counted number of variants.

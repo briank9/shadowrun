@@ -1,0 +1,1 @@
+00bb2518	74.6	2700	477	/O1 /Oy- /Gy	improved from 48.6%: bounds read as 16-bit values with big-endian macro reads, scaling through an inline helper that multiplies x and y in one call; left are edx/ecx in the scaling part, one extra movzx and the byte read order of top. Seconds are an estimate; compiles is the counted number of variants.

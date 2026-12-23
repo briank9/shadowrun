@@ -1,0 +1,1 @@
+00b98845	99.8	1500	302	/O1 /Oy- /Gy	improved from 45.2%: both chunk values swapped through an inline helper, the count read again for the loop, obj stored by hand on both paths; left is one compare (cmp mem,1/jb against cmp mem,0/je). Seconds are an estimate; compiles is the counted number of variants.

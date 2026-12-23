@@ -1,0 +1,1 @@
+00b83afe	100.0	2400	373	/O1 /Oy- /GS- /Gy	improved from 48.7%: transition lookup with separate assignments of ti, literal 0.01f instead of an extern zero, float t for the ratio, a barrier between the two reads of ti->keys; __declspec(noalias) on Trans_Find lets trans and out2 share dead argument slots. Seconds are an estimate; compiles is the counted number of variants.
