@@ -1,6 +1,6 @@
-// STATUS: 13.9% (from twin 00ba40b7)
-// FLAGS: /O1 /Oy- /Gy
-struct Mat { char npad0[80]; float _11, _12, _13, _14, _21, _22, _23, _24, _31, _32, _33, _34, _41, _42, _43, _44; };
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
+struct Mat { float _11, _12, _13, _14, _21, _22, _23, _24, _31, _32, _33, _34, _41, _42, _43, _44; };
 struct Vec4 { float x, y, z, w; };
 
 struct IObj {
@@ -22,41 +22,59 @@ struct IDev {
 
 struct Ctx {
     IDev* dev;
-    void SetFields(int a, int b);
-    int SetIndexAndBind(int a);
-    int SetModeState(int a);
-    void SetIndexIfChanged(int v);
+    void SetFieldsNotify(int a, int b);   // 0xba3e2b
+    int SetModeState(int a);              // 0xba38bf
+    int SetIndexAndBind(int a);           // 0xba393d
+    void SetIndexIfChanged(int v);        // 0xba2a2e
 };
 
 struct BufParams {
     char pad0[0xc];
-    int objArg;     // +0xc
-    int index;      // +0x10
+    int objArg;       // +0xc
+    int index;        // +0x10
+    Mat own;          // +0x14
+    unsigned flags;   // +0x54, bit 0: use the own matrix
     void Setup(Ctx* ctx, int unused, const Mat* m);
 };
 
 // FUNCTION: 00ba41a2
 void BufParams::Setup(Ctx* ctx, int unused, const Mat* pm)
 {
+    Mat m1, m2; Vec4 v1, v2;
     ctx->dev->Get0c()->Set20(objArg);
     ctx->dev->SetState34(0, 1, 3);
     ctx->dev->SetState34(0, 2, 3);
-    ctx->SetFields(2, 2);
-    if (ctx->SetIndexAndBind(1) < 0)
-        return;
-    Mat m = *pm;
-    Vec4 v;
-    v.x = m._14;
-    v.y = m._24;
-    v.z = m._34;
-    v.w = 0.0f;
-    m._14 = 0.0f;
-    m._24 = 0.0f;
-    m._34 = 0.0f;
-    m._44 = 1.0f;
+    ctx->SetFieldsNotify(2, 2);
     if (ctx->SetModeState(1) < 0)
         return;
-    ctx->dev->SetConstF(9, &v.x, 1);
-    ctx->dev->SetConstF(10, &m._11, 2);
+    if (flags & 1) {
+        if (ctx->SetIndexAndBind(1) < 0)
+            return;
+        m1 = own;
+        v1.x = m1._14;
+        v1.y = m1._24;
+        v1.z = m1._34;
+        v1.w = 0.0f;
+        m1._14 = 0.0f;
+        m1._24 = 0.0f;
+        m1._34 = 0.0f;
+        m1._44 = 1.0f;
+        ctx->dev->SetConstF(9, &v1.x, 1);
+        ctx->dev->SetConstF(10, &m1._11, 2);
+    } else {
+        if (ctx->SetIndexAndBind(2) < 0)
+            return;
+        m2 = *pm;
+        v2.x = m2._14 - 0.5f;
+        v2.y = m2._24 - 0.5f;
+        v2.z = m2._34;
+        v2.w = 0.0f;
+        m2._14 = 0.0f;
+        m2._24 = 0.0f;
+        m2._34 = 0.0f;
+        m2._44 = 1.0f;
+        ctx->dev->SetConstF(9, &v2.x, 1);
+        ctx->dev->SetConstF(10, &m2._11, 2);
+    }
     ctx->SetIndexIfChanged(index);
 }

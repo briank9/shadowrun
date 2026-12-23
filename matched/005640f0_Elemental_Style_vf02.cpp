@@ -1,78 +1,76 @@
-// STATUS: 25.7% - handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); structure right (calls, loop, inline ++, handle resolve); register allocation/spills of iterator node and end differ
+// STATUS: MATCH
+// DOES: [Data] Saves an Elemental style to a stream: eight bytes of settings, then each entry of its key-to-object map.
+// Same iterator and handle classes as 007d61e0. The user-written copy constructor of Iter decides the registers.
 struct Stream {
-  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-  virtual void v4(); virtual void v5(); virtual void v6();
-  virtual void Serialize(void* p, int size);
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void Serialize(const void* p, int size);
+    void WriteU32(unsigned n) { Serialize(&n, sizeof n); }
 };
-__forceinline void WriteU32(Stream* s, unsigned n) { s->Serialize(&n, 4); }
-struct Info { char pad_0[0xc]; int version; };
-struct Obj { void WriteRange(Stream* s, Info* info); };   // 0x46e150
-struct HandleEntry { Obj* obj; unsigned tag; };
+struct Info { int major, minor, build, patch; };
+struct Object { void WriteRange(Stream* s, Info* info); };   // 0x46e150
+struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
-  Obj* o = q->obj;
-  unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o;
-  unsigned hh = h;
-  e.tag = t;
-  unsigned __int64 a = e.tag;
-  unsigned __int64 b = hh;
-  Obj* r = 0;
-  if (a == b) r = e.obj;
-  return r;
+__forceinline Object* Resolve(const unsigned& h) {
+    volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
+    void* o = q->obj; unsigned t = q->tag;
+    unsigned hh = h;
+    volatile HandleEntry e;
+    e.obj = o; e.tag = t;
+    unsigned __int64 a = e.tag;
+    unsigned __int64 b = hh;
+    if (a == b) return static_cast<Object*>(e.obj);
+    return 0;
 }
-
-struct Node { Node* left; Node* parent; Node* right; int key; unsigned h; char color; char isnil; };
-struct Map {
-  int pad; Node* head; unsigned size;
+struct Node {
+    Node* left; Node* parent; Node* right;
+    int key; unsigned handle;
+    char color, isnil;
 };
 struct Iter {
-  Map* volatile cont; Node* node;
-  Iter(Node* n, Map* m) : cont(m), node(n) {}
-  bool operator!=(Node* o) const { return node != o; }
-  __forceinline Iter& operator++() {
-    if (node->isnil) {
-    } else if (!node->right->isnil) {
-      Node* p = node->right;
-      while (!p->left->isnil) p = p->left;
-      node = p;
-    } else {
-      Node* p;
-      while (!(p = node->parent)->isnil && node == p->right) node = p;
-      node = p;
+    Node* p;
+    Iter() {} Iter(const Iter& o) : p(o.p) {}
+    __forceinline static Node* Min(Node* q) { while (!q->left->isnil) q = q->left; return q; }
+    __forceinline void Inc() {
+        if (p->isnil)
+            ;
+        else if (!p->right->isnil)
+            p = Min(p->right);
+        else {
+            Node* n;
+            while (!(n = p->parent)->isnil && p == n->right) p = n;
+            p = n;
+        }
     }
-    return *this;
-  }
 };
-
+struct Map;
+struct Range { Map* m; Iter first; Iter last;  };
+struct Map {
+    int pad; Node* head; unsigned size;
+    __forceinline void InitRange(Range* r) { r->m = this; r->first.p = head->left; r->last.p = head; }
+};
 struct StyleBase { void vf02(Stream* s, Info* info); };   // 0x49ab80
 struct Style : StyleBase {
-  char pad_0[0x48];
-  char field_48[8];
-  Map map;
-  void vf02(Stream* s, Info* info);
-  Iter Begin() { return Iter(map.head->left, &map); }
-
+    char pad_0[0x48];
+    char field_48[8];
+    Map map;
+    void vf02(Stream* s, Info* info);
 };
 
 // FUNCTION: 005640f0
 void Style::vf02(Stream* s, Info* info)
 {
-  StyleBase::vf02(s, info);
-  if (info->version > 0) return;
-  s->Serialize(field_48, 8);
-  Map* m = &map;
-  Node* e = m->head;
-  Iter it(e->left, m);
-  WriteU32(s, map.size);
-  for (; it != e; ++it) {
-    const unsigned& h = it.node->h;
-    Obj* o = Resolve(&g_HandleTable[h & 0xffff], h);
-    s->Serialize(&it.node->key, 4);
-    Info* const& ri = info;
-    o->WriteRange(s, ri);
-    if (ri->version > 0) return;
-  }
+    StyleBase::vf02(s, info);
+    if (info->patch > 0) return;
+    s->Serialize(field_48, 8);
+    Range r; map.InitRange(&r);
+    s->WriteU32(map.size);
+    for (; r.first.p != r.last.p; r.first.Inc()) {
+        Node* n = r.first.p;
+        Object* o = Resolve(n->handle);
+        s->Serialize(&n->key, 4);
+        o->WriteRange(s, info);
+        if (info->patch > 0) return;
+    }
 }

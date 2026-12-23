@@ -1,0 +1,3 @@
+009a58f0	100.0	150	3	/O2 /Gy	improved from 16.4%: MATCH; cl 1310, classes of 009a5260 (AkAutoLock, IteratorEx, RemoveItem), return instead of break inside the found branch (seconds estimated)
+00abaac0	100.0	120	3	/O2 /Gy /EHs-c- /GS-	improved from 79.6%: MATCH; same recipe as 00ab4500, one ref-form store (friction = 0) fixes the tail order (seconds estimated)
+00b866d2	100.0	300	8	/O1 /Oy- /Gy	improved from 69.6%: MATCH; no /MD (wcschr is a direct call), result of the allocation stored straight into *out, wcscpy as intrinsic (seconds estimated)
