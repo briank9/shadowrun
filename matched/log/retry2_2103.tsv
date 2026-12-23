@@ -1,0 +1,3 @@
+00a5bd80	100.0	900	10	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT	improved from 20.7%: MATCH, stock Havok castRayWithCollector (forceinline hkVector4 helpers, vptr padded to 16, float-wise operator=, unnamed delta, ternary (fromDist <= 0) ? 0 : d/delta)
+009d41a0	100.0	1800	25	/O2 /Gy /arch:SSE	improved from 4.2%: MATCH, rewritten (MXCSR round-down + cvtss2si floor, two loops); fPhase/fStep defined after pOutStart fixes both the addss roles and the spill store order
+009d7f00	54.9	2400	36	/O2 /Gy /arch:SSE	improved from 7.7%: typed __m64*/__m128* loop pointers give the original IV elimination, (uFrames/16)*16 gives shr/shl; left: MMX copy roles and GPR naming

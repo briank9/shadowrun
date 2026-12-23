@@ -1,4 +1,4 @@
-// STATUS: 59.8% capacity loads, eviction-loop register scheduling and final length subtraction differ, 511 vs 512 bytes
+// STATUS: MATCH
 // FLAGS: /O1 /Gy /Gz
 typedef unsigned char Byte;
 typedef unsigned short Word;
@@ -35,7 +35,7 @@ extern int Uncompress(Byte*, unsigned*, const Byte*, unsigned);
 // FUNCTION: 00bb4cf2
 Byte* Stream_AllocChunkRing(Stream* stream, unsigned index, unsigned* size) {
     *size = 0;
-    volatile unsigned capacity = 0;
+    unsigned capacity = 0;
     unsigned total = 0;
     const Byte* p = stream->offsets + 4 * index;
     Word block = (Word)((p[0] << 8) | p[1]);
@@ -51,7 +51,7 @@ Byte* Stream_AllocChunkRing(Stream* stream, unsigned index, unsigned* size) {
         chunk = 0;
         if (!stream->input) return 0;
         capacity = stream->blockSize;
-        if (!capacity) capacity = 0x4000;
+        if (!stream->blockSize) capacity = 0x4000;
         while (total + capacity > 0x8000) {
             Chunk* tail = g_cache.sentinel.prev;
             ListUnlinkNode(tail);
@@ -96,10 +96,12 @@ Byte* Stream_AllocChunkRing(Stream* stream, unsigned index, unsigned* size) {
         ListUnlinkNode(chunk);
     }
     List_InsertNodeBefore(chunk, &g_cache);
-    Word length = (block == nextBlock) ? (nextOffset - offset) : (chunk->length - offset);
+    Word length;
+    if (block == nextBlock) length = nextOffset - offset; else length = chunk->length - offset;
     if (length) {
+        Byte* r = chunk->data + offset;
         *size = length;
-        return chunk->data + offset;
+        return r;
     }
     return 0;
 }

@@ -1,4 +1,4 @@
-// STATUS: 89.0% memberwise Vec3 operator=, else-branch index copy J_(idx.v) for names/log, refs[idx.v] read fresh; this/frame/copy match, logger B ebx vs esi and index esi vs ebx left
+// STATUS: 97.1% Find plain + __declspec(noalias) Log_FormatMessage, index local re-read after the lock block (i = idx.v); only the reload is scheduled before the level loads instead of after the cmp
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // Sprocket::RegisterMachine: looks the machine up; a new one gets the next slot (up to 32), an existing one has its
 // moniker replaced (logged) when it differs and its reference count bumped.
@@ -13,7 +13,7 @@ struct Logger {
   int level;
   Logger(int kind, const char* name);
 };
-void Log_FormatMessage(Logger* log, const char* fmt, ...);
+__declspec(noalias) void Log_FormatMessage(Logger* log, const char* fmt, ...);
 
 extern Logger* g_sprocketLogA;
 extern Logger* g_sprocketLogB;
@@ -79,7 +79,7 @@ void Sprocket::RegisterMachine(Machine* m, const MachineName* name) {
         Log_FormatMessage(p, "unable to register machine, too many machines registered");
     }
   } else {
-    unsigned i = J_(idx.v);
+    unsigned i = idx.v;
     MachineName* old = &names[i];
     if (strcmp(name->s, old->s) != 0) {
       Logger* p = g_sprocketLogB;
@@ -93,10 +93,11 @@ void Sprocket::RegisterMachine(Machine* m, const MachineName* name) {
         }
         GetSprocketLock()->Leave();
       }
+      i = idx.v;
       if (p->level >= p->cfg->level)
         Log_FormatMessage(p, "replacing machine moniker for index %u [was %s] with %s", i, old->s, name->s);
       *old = *name;
     }
-    refs[idx.v]++;
+    refs[i]++;
   }
 }
