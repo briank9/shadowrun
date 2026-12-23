@@ -1,122 +1,84 @@
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
-// FUNCTION: 00ad3b60 _hk_00ad3b60
-// STATUS: 32.4% Havok x87 flags (/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT) + __declspec(align(16)) float z = 0.0f; (jumped 3.9% -> 32.4%)
-
-typedef unsigned int uint;
-typedef unsigned char uchar;
-
-struct JointNode {
-    char pad_00[0x64];
-    int m_64;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline hkVector4(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  inline hkReal& operator()(int i) { return (&x)[i]; }
+  inline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  __forceinline void setZero4() { x = y = z = w = 0; }
+  __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
+  __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
+  __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+    const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1);
+    const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2);
+    const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0);
+    this->set(nx, ny, nz, 0.0f);
+  }
+  __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
 };
-
-struct Block80 {
-    uchar m_00;
-    uchar m_01;
-    char pad_02[0x0e];
-    float m_10[4];
-    float m_20[4];
-    float m_30[4];
-    float m_40[8];
-    float m_60[8];
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline hkMatrix3() {}
+  __forceinline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+  __forceinline void setZero() { hkVector4 zero; zero.setZero4(); getColumn(0) = zero; getColumn(1) = zero; getColumn(2) = zero; }
 };
-
-struct Context {
-    int m_00;
-    int m_04;
-    int m_08;
-    uchar* m_0c;
-    int m_10;
-    uchar* m_14;
-    float* m_18;
+struct hkVelocityAccumulator {
+  enum { HK_RIGID_BODY, HK_KEYFRAMED_RIGID_BODY, HK_END };
+  unsigned char m_type; bool m_matrixIsIdentity; char pad2[2]; unsigned int m_deactivationClass; char pad8[8];
+  hkVector4 m_linearVel, m_angularVel, m_invMasses;
+  hkVector4 m_scratch0; hkVector4 m_scratch1, m_scratch2, m_scratch3;
+  hkVector4& getCenterOfMassInWorld() { return m_scratch0; }
+  hkMatrix3& getCoreFromWorldMatrix() { return reinterpret_cast<hkMatrix3&>(m_scratch1); }
+  hkVector4& getSumLinearVel() { return m_scratch0; }
+  hkVector4& getSumAngularVel() { return m_scratch1; }
+  __forceinline void setFixed() {
+    m_type = HK_KEYFRAMED_RIGID_BODY;
+    m_matrixIsIdentity = true;
+    m_invMasses.setZero4();
+    m_linearVel.setZero4();
+    m_angularVel.setZero4();
+    getCenterOfMassInWorld().setZero4();
+    getCoreFromWorldMatrix().setZero();
+  }
 };
+struct hkBodyVelocity { hkVector4 m_linear, m_angular; __forceinline void setZero() { m_angular.setZero4(); m_linear.setZero4(); } };
+struct hkEntity { char pad0[0x64]; unsigned int m_solverData; };
+struct hkSolverStepInfo {
+  void* m_solverInfo; int pad4[2];
+  hkVelocityAccumulator* m_accumulators; hkVelocityAccumulator* m_accumulatorsEnd; hkVelocityAccumulator* m_accumulatorsCurrent;
+  hkBodyVelocity* m_velocities;
+};
+extern "C" hkVelocityAccumulator* __cdecl Joints_UpdateTransformsByType(void* solverInfo, hkEntity* const* bodies, int numBodies, int motionOffset, hkVelocityAccumulator* accumulators);
 
-extern "C" uchar* __cdecl Joints_UpdateTransformsByType(int a0, JointNode** nodes, uint count, int a3, uchar* outBuf);
-
-extern "C" void __cdecl hk_00ad3b60(Context* ctx, JointNode** nodes, uint count) {
-    if (count == 0) {
-        return;
+// FUNCTION: 00ad3b60
+void buildAccumulators(hkSolverStepInfo& info, hkEntity** bodies, unsigned int numBodies)
+{
+  if (numBodies == 0) return;
+  if (info.m_accumulatorsCurrent == info.m_accumulators) {
+    hkVelocityAccumulator* fixed = info.m_accumulatorsCurrent;
+    fixed->setFixed();
+    info.m_accumulatorsCurrent = fixed + 1;
+    info.m_velocities->setZero();
+  }
+  {
+    for (unsigned int i = 0; i < numBodies; i++) {
+      bodies[i]->m_solverData = (i * sizeof(hkVelocityAccumulator) - (int)info.m_accumulators) + (int)info.m_accumulatorsCurrent;
     }
-
-    uchar* p = ctx->m_14;
-    if (p == ctx->m_0c) {
-        __declspec(align(16)) float z = 0.0f;
-        Block80* b = (Block80*)p;
-        b->m_00 = 1;
-        b->m_01 = 1;
-        b->m_30[3] = z; b->m_30[2] = 0.0f; b->m_30[1] = 0.0f; b->m_30[0] = 0.0f;
-        b->m_10[3] = 0.0f; b->m_10[2] = 0.0f; b->m_10[1] = 0.0f; b->m_10[0] = 0.0f;
-        b->m_20[3] = 0.0f; b->m_20[2] = 0.0f; b->m_20[1] = 0.0f; b->m_20[0] = 0.0f;
-        b->m_40[3] = 0.0f; b->m_40[2] = 0.0f; b->m_40[1] = 0.0f; b->m_40[0] = 0.0f;
-        b->m_40[4] = 0.0f; b->m_40[5] = 0.0f; b->m_40[6] = 0.0f; b->m_40[7] = 0.0f;
-        b->m_60[0] = 0.0f; b->m_60[1] = 0.0f; b->m_60[2] = 0.0f; b->m_60[3] = 0.0f;
-        b->m_60[4] = 0.0f; b->m_60[5] = 0.0f; b->m_60[6] = 0.0f; b->m_60[7] = 0.0f;
-        ctx->m_14 = p + 0x80;
-
-        float* dst0 = ctx->m_18;
-        dst0[7] = 0.0f; dst0[6] = 0.0f; dst0[5] = 0.0f; dst0[4] = 0.0f;
-        dst0[3] = 0.0f; dst0[2] = 0.0f; dst0[1] = 0.0f; dst0[0] = 0.0f;
-    }
-
-    int offset = 0;
-    for (uint i = 0; i < count; ++i) {
-        nodes[i]->m_64 = (offset - (int)ctx->m_0c) + (int)ctx->m_14;
-        offset += 0x80;
-    }
-
-    uchar* start = ctx->m_14;
-    float* out = (float*)(((uint)nodes[0]->m_64 >> 7) * 0x20 + (uchar*)ctx->m_18);
-    ctx->m_14 = Joints_UpdateTransformsByType(ctx->m_00, nodes, count, 0xa0, start);
-
-    uint i = 0;
-    if ((int)count >= 4) {
-        uint iters = ((count - 4) >> 2) + 1;
-        float* src = (float*)(start + 0x48);
-        start += iters * 0x200;
-        i = iters * 4;
-        float* dst = out + 6;
-        for (uint k = 0; k < iters; ++k) {
-            out[0] = src[-2];
-            dst[-5] = src[-1]; dst[-4] = src[0]; dst[-3] = src[1];
-            dst[-2] = src[2];  dst[-1] = src[3]; dst[0]  = src[4]; dst[1] = src[5];
-            src[1] = 0.0f; src[0] = 0.0f; src[-1] = 0.0f; src[-2] = 0.0f;
-            src[5] = 0.0f; src[4] = 0.0f; src[3]  = 0.0f; src[2]  = 0.0f;
-
-            dst[2] = src[0x1e]; dst[3] = src[0x1f]; dst[4] = src[0x20]; dst[5] = src[0x21];
-            dst[6] = src[0x22]; dst[7] = src[0x23]; dst[8] = src[0x24]; dst[9] = src[0x25];
-            src[0x21] = 0.0f; src[0x20] = 0.0f; src[0x1f] = 0.0f; src[0x1e] = 0.0f;
-            src[0x25] = 0.0f; src[0x24] = 0.0f; src[0x23] = 0.0f; src[0x22] = 0.0f;
-
-            dst[10] = src[0x3e]; dst[11] = src[0x3f]; dst[12] = src[0x40]; dst[13] = src[0x41];
-            dst[14] = src[0x42]; dst[15] = src[0x43]; dst[16] = src[0x44]; dst[17] = src[0x45];
-            src[0x41] = 0.0f; src[0x40] = 0.0f; src[0x3f] = 0.0f; src[0x3e] = 0.0f;
-            src[0x45] = 0.0f; src[0x44] = 0.0f; src[0x43] = 0.0f; src[0x42] = 0.0f;
-
-            dst[18] = src[0x5e]; dst[19] = src[0x5f]; dst[20] = src[0x60]; dst[21] = src[0x61];
-            dst[22] = src[0x62]; dst[23] = src[0x63]; dst[24] = src[0x64]; dst[25] = src[0x65];
-            src[0x61] = 0.0f; src[0x60] = 0.0f; src[0x5f] = 0.0f; src[0x5e] = 0.0f;
-            src[0x65] = 0.0f; src[0x64] = 0.0f; src[0x63] = 0.0f; src[0x62] = 0.0f;
-
-            out += 0x20;
-            src += 0x80;
-            dst += 0x20;
-        }
-    }
-    if (i < count) {
-        uint rem = count - i;
-        float* src = (float*)(start + 0x48);
-        float* dst = out + 6;
-        for (uint k = 0; k < rem; ++k) {
-            out[0] = src[-2];
-            dst[-5] = src[-1]; dst[-4] = src[0]; dst[-3] = src[1];
-            dst[-2] = src[2];  dst[-1] = src[3]; dst[0]  = src[4]; dst[1] = src[5];
-            src[1] = 0.0f; src[0] = 0.0f; src[-1] = 0.0f; src[-2] = 0.0f;
-            src[5] = 0.0f; src[4] = 0.0f; src[3]  = 0.0f; src[2]  = 0.0f;
-            out += 8;
-            src += 0x20;
-            dst += 8;
-        }
-    }
-
-    *ctx->m_14 = 2;
+  }
+  hkVelocityAccumulator* acc = info.m_accumulatorsCurrent;
+  hkBodyVelocity* vel = &info.m_velocities[bodies[0]->m_solverData / sizeof(hkVelocityAccumulator)];
+  info.m_accumulatorsCurrent = Joints_UpdateTransformsByType(info.m_solverInfo, bodies, numBodies, 0xa0, acc);
+  for (unsigned int j = 0; j < numBodies; j++) {
+    vel->m_linear = acc->getSumLinearVel();
+    vel->m_angular = acc->getSumAngularVel();
+    acc->getSumLinearVel().setZero4();
+    acc->getSumAngularVel().setZero4();
+    acc++;
+    vel++;
+  }
+  info.m_accumulatorsCurrent->m_type = hkVelocityAccumulator::HK_END;
 }

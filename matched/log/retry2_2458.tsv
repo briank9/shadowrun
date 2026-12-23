@@ -1,0 +1,1 @@
+00ad3b60	MATCH	46	12	-	improved from 32.4%: MATCH (constcheck OK, refcheck 0 suspects); stock buildAccumulators with setFixed on the first accumulator

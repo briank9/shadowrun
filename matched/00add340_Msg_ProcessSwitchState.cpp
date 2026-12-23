@@ -1,333 +1,195 @@
-// STATUS: 8.3% NOFILE Havok full switch translation with align(16) SmallMsg (3 compiled variants)
-// FUNCTION: 00add340
-// FLAGS: /O2 /Gy
-
-struct Sub1C {
-    char pad00[0x1e];
-    unsigned short s1e;  // +0x1e
-    int f20;             // +0x20
+// STATUS: MATCH
+// NOTE: job queue finishIntegrateJob (names partly guessed); the goto only picks which copy of the "return 0" exit is used, and Fill3 is
+// a second copy of Fill that the linker folded with it
+// FLAGS: /O2 /Gy /GS-
+typedef unsigned short hkUint16;
+inline void* operator new(unsigned int, void* p) { return p; }
+enum JobStatus { GOT_NEW_JOB = 0, NO_JOB = 1 };
+struct hkSimulationIsland;
+struct Entry { Entry* m_next; int pad4[6]; hkUint16 pad1c; hkUint16 m_numPairs; Entry* m_link20; };
+struct BuildJacobiansHeader { int pad0; int m_openJobs; };
+struct SolverInfo {               // shared by all jobs of one island
+  int m_openJobs;                 // 0x00
+  int m_pad4;
+  int m_8;                        // 0x08
+  int m_padc;
+  char* m_10;                     // 0x10
+  char m_finished;                // 0x14
+  char m_exportFinished;          // 0x15
+  char pad16[2];
+  int m_18; int m_1c;
+  char* m_20; int m_24; int m_28; int m_2c; char* m_30; char* m_34; int m_38; int m_3c;
+  int m_40; int m_44; hkUint16 m_48; hkUint16 m_4a; char m_4c; char pad4d[15];
+  int m_5c; int m_60; int m_64; int m_68; Entry* m_6c; hkUint16 m_70;
 };
-
-struct Target {
-    unsigned int ref;    // +0x00
-    int ref2;            // +0x04
-    int f08;             // +0x08
-    int f0c;             // +0x0c
-    int f10;             // +0x10
-    unsigned char b14;   // +0x14
-    unsigned char b15;   // +0x15
-    char pad16[2];
-    int f18;             // +0x18
-    int f1c;             // +0x1c
-    int f20;             // +0x20
-    int f24;             // +0x24
-    unsigned int f28;    // +0x28
-    unsigned int f2c;    // +0x2c
-    int f30;             // +0x30
-    int f34;             // +0x34
-    int f38;             // +0x38
-    int f3c;             // +0x3c
-    char pad40[8];
-    short s48;           // +0x48
-    char pad4a[2];
-    unsigned char b4c;   // +0x4c
-    char pad4d[0x13];
-    unsigned int f60;    // +0x60
-    int f64;             // +0x64
-    int f68;             // +0x68
-    int f6c;             // +0x6c
-    unsigned short s70;  // +0x70
-
-    void FillType4(void* out);
+struct Job {                      // header, 0x0c bytes
+  hkUint16 m_jobSubType; hkUint16 m_islandIndex; hkSimulationIsland* m_island; SolverInfo* m_info;
+  __forceinline Job(int type, hkUint16 idx, hkSimulationIsland* isl, SolverInfo* i) { m_jobSubType = (hkUint16)type; m_islandIndex = idx; m_island = isl; m_info = i; }
+  __forceinline Job(int type, const Job& j, SolverInfo* i) { m_jobSubType = (hkUint16)type; m_islandIndex = j.m_islandIndex; m_island = j.m_island; m_info = i; }
+  __forceinline Job(int type, const Job& j) { m_jobSubType = (hkUint16)type; m_islandIndex = j.m_islandIndex; m_island = j.m_island; m_info = j.m_info; }
 };
-
-struct MsgHdr {
-    unsigned short type; // +0x00
-    unsigned short id;   // +0x02
-    int f04;             // +0x04
-    Target* target;      // +0x08
+struct Job3 : Job { __forceinline Job3(const Job& j) : Job(3, j) {} };
+struct Job4 : Job { int pad; int m_10; int m_14; char m_18; __forceinline Job4(const Job& j) : Job(4, j) {} };
+struct Job5 : Job { int pad; __forceinline Job5(const Job& j) : Job(5, j) {} };
+struct Job6 : Job {
+  int pad; char* m_10; int m_14; int m_18; int m_1c; int m_20; int m_24; int m_28;
+  __forceinline Job6(const Job& j, SolverInfo* i) : Job(6, j) { m_10 = i->m_10; m_18 = i->m_20 - m_10; m_1c = i->m_30 - m_10; m_20 = i->m_34 - m_10; m_14 = i->m_18; m_24 = i->m_38; m_28 = i->m_3c; }
 };
-
-struct Msg {
-    MsgHdr hdr;          // +0x00..+0x0b
-    int f0c;             // +0x0c
-    union {
-        struct {
-            int f10;     // +0x10
-            unsigned int f14; // +0x14
-            unsigned int f18; // +0x18
-            Sub1C* sub1c;     // +0x1c
-        };
-        unsigned int raw[8];
-    };
-    unsigned short s20;  // +0x20
-    unsigned short pad22;
-    int f24;             // +0x24
-    Target* f28;         // +0x28
-    int f2c;             // +0x2c
+struct Job7 : Job { int pad; char* m_10; int m_14; __forceinline Job7(const Job& j, SolverInfo* i) : Job(7, j) { m_10 = i->m_20; m_14 = i->m_24; } };
+struct Job8 : Job {
+  int pad; int m_10; int m_14; int m_18; Entry* m_1c;
+  __forceinline Job8(const Job& j, SolverInfo* i, int iter) : Job(8, j) { m_1c = i->m_6c; m_10 = iter; m_18 = 0; }
+  __forceinline Job8(const Job& j, SolverInfo* i, const int* it) : Job(8, j) { m_1c = i->m_6c; m_10 = it[0] + 1; m_18 = 0; }
+  __forceinline Job8(const Job8& j, int) : Job(8, j) { *this = j; m_1c = j.m_1c->m_link20; }
 };
+struct Job9 : Job { int pad; char* m_10; int m_14; int m_18; char m_1c; __forceinline Job9(const Job& j, SolverInfo* i, const Job8& k) : Job(9, j) { m_10 = i->m_20; m_14 = i->m_24; m_18 = k.m_10; m_1c = 0; } };
+struct Job11 : Job { int pad; Entry* m_10; int pad14[3]; hkUint16 m_20; hkUint16 pad22; char* m_24; hkUint16 m_28; hkUint16 pad2a; int m_2c;
+  __forceinline Job11(const Job& j, SolverInfo* i) : Job(11, j) { m_10 = i->m_6c; m_28 = 0; m_20 = i->m_48; m_24 = i->m_10; } };
+struct Job12 : Job { int pad; hkUint16 m_10; __forceinline Job12(const Job& j, SolverInfo* i) : Job(12, j, i) { m_10 = 1; } };
+struct Job13 : Job { int pad[7]; BuildJacobiansHeader* m_28; };
+struct Job14 : Job { int pad; BuildJacobiansHeader* m_10; __forceinline Job14(const Job13& j) : Job(14, j) { m_islandIndex = j.m_islandIndex; m_10 = j.m_28; } };
+struct JobOut { int m_waitPolicy; int m_queue; int pad[2]; char m_job[0x80]; };
+struct JobArray { void pushBack(const Job& j); };        // 00ade040, 128 byte entries
+struct Queue { char pad[0xc]; JobArray m_jobs; };
 
-struct __declspec(align(16)) SmallMsg {
-    unsigned short type; // +0x00
-    unsigned short id;   // +0x02
-    int f04;             // +0x04
-    Target* target;      // +0x08
-};
-
-struct MsgQueue {
-    void PushBack(SmallMsg* m);
-};
-
-struct MsgCtx {
-    char pad00[0x0c];
-    MsgQueue queue;      // +0x0c
-};
-
-struct OutMsg {
-    int f00;             // +0x00
-    int f04;             // +0x04
-    int f08;             // +0x08
-    int f0c;             // +0x0c
-    unsigned short type; // +0x10
-    unsigned short id;   // +0x12
-    int f14;             // +0x14
-    Target* target;      // +0x18
-    int f1c;             // +0x1c
-    union {
-        struct {
-            int f20;     // +0x20
-            int f24;     // +0x24
-            int f28;     // +0x28
-            int f2c;     // +0x2c
-            int f30;     // +0x30
-            int f34;     // +0x34
-            int f38;     // +0x38
-        };
-        struct {
-            unsigned short s20; // +0x20
-            char pad22[0x0a];
-            unsigned char b2c;  // +0x2c
-            char pad2d[3];
-            short s30;          // +0x30
-            short pad32;
-            int f34_b;          // +0x34
-            unsigned short s38; // +0x38
-        };
-    };
-};
+static __declspec(noinline) void Fill(SolverInfo* c, const Job* h, JobOut* e) { // 00add140
+  char* m = e->m_job;
+  Job4* r = (Job4*)m;
+  if (r) {
+    int v = c->m_60;
+    r->m_jobSubType = 4; r->m_islandIndex = h->m_islandIndex; r->m_island = h->m_island; r->m_info = h->m_info;
+    r->m_14 = *(int*)&c->m_40; r->m_18 = c->m_4c; r->m_10 = v;
+  }
+  c->m_openJobs = c->m_64; e->m_queue = 0; e->m_waitPolicy = 0;
+}
+// second copy, folded with the first one by the linker (same address in the exe)
+static __declspec(noinline) void Fill3(SolverInfo* c, const Job* h, JobOut* e) { // 00add140
+  char* m = e->m_job;
+  Job4* r = (Job4*)m;
+  if (r) {
+    int v = c->m_60;
+    r->m_jobSubType = 4; r->m_islandIndex = h->m_islandIndex; r->m_island = h->m_island; r->m_info = h->m_info;
+    r->m_14 = *(int*)&c->m_40; r->m_18 = c->m_4c; r->m_10 = v;
+  }
+  c->m_openJobs = c->m_64; e->m_queue = 0; e->m_waitPolicy = 0;
+}
+#define DONE out.m_queue = 0; out.m_waitPolicy = 0
 
 // FUNCTION: 00add340
-int Msg_ProcessSwitchState(void* p1, MsgCtx* ctx, Msg* msg, OutMsg* out)
+int finishIntegrateJob(void* world, Queue* queue, const Job& in, JobOut& out)
 {
-    Target* t = msg->hdr.target;
-    int dec = 1;
-    switch (msg->hdr.type) {
-    case 1:
-    case 2:
-        if (--t->ref == 0) {
-            if (t->f68 <= 0) {
-                t->FillType4(out);
-                return 0;
-            }
-            if (&out->type != 0) {
-                out->type = 3;
-                out->id = msg->hdr.id;
-                out->f14 = msg->hdr.f04;
-                out->target = msg->hdr.target;
-            }
-            out->f04 = 0;
-            out->f00 = 0;
-            return 0;
-        }
-        break;
-    case 3:
-        t->FillType4(out);
-        return 0;
-    case 4:
-        if (--t->ref == 0) {
-            SmallMsg* pOut = (SmallMsg*)&out->type;
-            if (t->b4c == 0) {
-                if (pOut != 0) {
-                    out->type = 7;
-                    out->id = msg->hdr.id;
-                    out->f14 = msg->hdr.f04;
-                    out->target = msg->hdr.target;
-                    out->f20 = t->f20;
-                    out->f24 = t->f24;
-                }
-                out->f04 = 0;
-                out->f00 = 0;
-                t->ref = t->f28;
-            } else {
-                if (pOut != 0) {
-                    out->type = 6;
-                    out->id = msg->hdr.id;
-                    out->f14 = msg->hdr.f04;
-                    out->target = msg->hdr.target;
-                    int f10 = t->f10;
-                    out->f20 = f10;
-                    out->f28 = t->f20 - f10;
-                    out->f2c = t->f30 - out->f20;
-                    out->f30 = t->f34 - out->f20;
-                    out->f24 = t->f18;
-                    out->f34 = t->f38;
-                    out->f38 = t->f3c;
-                }
-                out->f04 = 0;
-                out->f00 = 0;
-            }
-            if (t->b15 != 0) {
-                SmallMsg sm;
-                sm.type = 5;
-                sm.id = pOut->id;
-                sm.f04 = pOut->f04;
-                sm.target = pOut->target;
-                ctx->queue.PushBack(&sm);
-            }
-            return 0;
-        }
-        break;
-    case 6:
-    case_6:
-        t->b14 = (unsigned char)dec;
-        return dec;
-    case 7:
-        if (--t->ref == 0) {
-            if (&out->type != 0) {
-                out->type = 8;
-                out->id = msg->hdr.id;
-                out->f14 = msg->hdr.f04;
-                out->target = msg->hdr.target;
-                out->f2c = t->f6c;
-                out->f20 = 0;
-                out->f28 = 0;
-            }
-            out->f04 = 0;
-            out->f00 = 0;
-            t->ref = (unsigned int)t->s70;
-            return 0;
-        }
-        break;
-    case 8:
-        if (--t->ref == 0) {
-            unsigned int nextRef = (unsigned int)msg->sub1c->s1e;
-            if (nextRef == 0) {
-                if ((unsigned int)(msg->f18 + 1) < msg->f14) {
-                    unsigned int* dst = (unsigned int*)&out->type;
-                    if (dst != 0) {
-                        out->type = 8;
-                        out->id = msg->hdr.id;
-                        out->f14 = msg->hdr.f04;
-                        out->target = msg->hdr.target;
-                        unsigned int* src = (unsigned int*)msg;
-                        for (int i = 0; i < 8; ++i) dst[i] = src[i];
-                        out->f2c = msg->sub1c->f20;
-                    }
-                    out->f28 += 1;
-                    out->f2c = t->f6c;
-                    nextRef = (unsigned int)t->s70;
-                } else {
-                    if (&out->type != 0) {
-                        out->type = 9;
-                        out->id = msg->hdr.id;
-                        out->f14 = msg->hdr.f04;
-                        out->target = msg->hdr.target;
-                        out->f20 = t->f20;
-                        out->f24 = t->f24;
-                        out->f28 = msg->f10;
-                        out->b2c = 0;
-                    }
-                    nextRef = t->f2c;
-                }
-            } else {
-                unsigned int* dst = (unsigned int*)&out->type;
-                if (dst != 0) {
-                    out->type = 8;
-                    out->id = msg->hdr.id;
-                    out->f14 = msg->hdr.f04;
-                    out->target = msg->hdr.target;
-                    unsigned int* src = (unsigned int*)msg;
-                    for (int i = 0; i < 8; ++i) dst[i] = src[i];
-                    out->f2c = msg->sub1c->f20;
-                }
-            }
-            out->f04 = 0;
-            out->f00 = 0;
-            t->ref = nextRef;
-            return 0;
-        }
-        break;
-    case 9:
-        if (--t->ref == 0) {
-            unsigned int nextRef;
-            if (*(unsigned char*)&msg->sub1c == 0) {
-                if (&out->type != 0) {
-                    out->type = 8;
-                    out->id = msg->hdr.id;
-                    out->f14 = msg->hdr.f04;
-                    out->target = msg->hdr.target;
-                    out->f2c = t->f6c;
-                    out->f20 = msg->f18 + 1;
-                    out->f28 = 0;
-                }
-                nextRef = (unsigned int)t->s70;
-            } else {
-                if (&out->type != 0) {
-                    out->type = 0xb;
-                    out->id = msg->hdr.id;
-                    out->f14 = msg->hdr.f04;
-                    out->target = msg->hdr.target;
-                    out->f20 = t->f6c;
-                    out->s38 = 0;
-                    out->s30 = t->s48;
-                    out->f34_b = t->f10;
-                }
-                nextRef = t->f60;
-            }
-            out->f04 = 0;
-            out->f00 = 0;
-            t->ref = nextRef;
-            return 0;
-        }
-        break;
-    case 10:
-        if (--t->ref == 0) goto case_6;
-        break;
-    case 0xb:
-        if (msg->f2c < 6) {
-            t->f08 = 0;
-        }
-        dec = (((unsigned int)msg->s20 - 1) >> 6) + 1;
-    case 5:
-        if ((t->ref2 -= dec) == 0) {
-            if (&out->type != 0) {
-                Target* tgt = msg->hdr.target;
-                out->type = 0xc;
-                out->id = msg->hdr.id;
-                out->f14 = msg->hdr.f04;
-                out->target = tgt;
-                out->s20 = 1;
-            }
-            out->f04 = 0;
-            out->f00 = 1;
-            return 0;
-        }
-        break;
-    case 0xd:
-        if (msg->f28 != 0 && --msg->f28->ref2 == 0) {
-            if (&out->type != 0) {
-                out->type = 0xe;
-                out->id = msg->hdr.id;
-                out->f14 = msg->hdr.f04;
-                out->target = msg->hdr.target;
-                out->id = msg->hdr.id;
-                out->f20 = (int)msg->f28;
-            }
-            out->f04 = 0;
-            out->f00 = 0;
-            return 0;
-        }
-        break;
+  SolverInfo* info = in.m_info;
+  int numFinished = 1;
+  switch (in.m_jobSubType) {
+  case 1: case 2:
+    if (--info->m_openJobs == 0) {
+      if (info->m_68 > 0) { new (out.m_job) Job3(in); DONE; return 0; }
+      Fill(info, &in, &out);
+      return 0;
+    }
+    break;
+  case 3:
+    Fill3(info, &in, &out);
+    return 0;
+  case 4:
+    if (--info->m_openJobs == 0) {
+      Job* job;
+      if (info->m_4c) {
+        job = new (out.m_job) Job6(in , info);
+        DONE;
+      } else {
+        job = new (out.m_job) Job7(in, info);
+        DONE;
+        info->m_openJobs = info->m_28;
+      }
+      if (!info->m_exportFinished) goto gotNewJob;
+      __declspec(align(16)) Job5 j(*job);
+      queue->m_jobs.pushBack(j);
+      return 0;
+    }
+    break;
+  case 7:
+    if (--info->m_openJobs == 0) {
+      new (out.m_job) Job8(in, info, 0);
+      DONE;
+      info->m_openJobs = info->m_70;
+      return 0;
+    }
+    break;
+  case 8:
+    if (--info->m_openJobs == 0) {
+      int newOpen;
+      const Job8& j = static_cast<const Job8&>(in);
+      int num = j.m_1c->m_numPairs;
+      if (num) {
+        new (out.m_job) Job8(j, 0);
+        newOpen = num;
+      } else if ((unsigned)(j.m_18 + 1) < (unsigned)j.m_14) {
+        Job8* n = new (out.m_job) Job8(j, 0);
+        n->m_18++;
+        n->m_1c = info->m_6c;
+        newOpen = info->m_70;
+      } else {
+        new (out.m_job) Job9(in, info, j);
+        newOpen = info->m_2c;
+      }
+      DONE;
+      info->m_openJobs = newOpen;
+      return 0;
+    }
+    break;
+  case 9:
+    if (--info->m_openJobs == 0) {
+      int newOpen;
+      const Job9& j = static_cast<const Job9&>(in);
+      if (!j.m_1c) {
+        new (out.m_job) Job8(in, info, &j.m_18);
+        newOpen = info->m_70;
+      } else {
+        new (out.m_job) Job11(in, info);
+        newOpen = info->m_60;
+      }
+      DONE;
+      info->m_openJobs = newOpen;
+    gotNewJob:
+      return 0;
+    }
+    break;
+  case 10:
+    if (--info->m_openJobs != 0) break;
+  case 6:
+    info->m_finished = 1;
+    break;
+  case 11: {
+    const Job11& j = static_cast<const Job11&>(in);
+    if (j.m_2c <= 5) info->m_8 = 0;
+    numFinished = ((unsigned)(j.m_20 - 1) >> 6) + 1;
+  }
+  case 5: {
+    int& open = in.m_info->m_pad4;
+    int left = open - numFinished;
+    open = left;
+    if (left) return 1;
+    {
+      new (out.m_job) Job12(in, in.m_info);
+      out.m_queue = 0; out.m_waitPolicy = 1;
+      return 0;
     }
     return 1;
+  }
+  case 13: {
+    const Job13& j = static_cast<const Job13&>(in);
+    BuildJacobiansHeader* h = j.m_28;
+    if (h) {
+      int open = h->m_openJobs - 1; h->m_openJobs = open; if (open == 0) {
+        new (out.m_job) Job14(j);
+        DONE;
+        return 0;
+      }
+      return 1;
+    }
+    break;
+  }
+  }
+  return 1;
 }

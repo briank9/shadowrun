@@ -1,0 +1,1 @@
+00add340	MATCH	205	53	-	improved from 8.3%: MATCH (constcheck OK, refcheck 0 suspects); two identical helpers folded by the linker, one goto to the wanted return

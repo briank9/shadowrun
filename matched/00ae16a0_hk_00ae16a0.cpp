@@ -1,148 +1,172 @@
-// STATUS: 4.1% full Havok swept-pos/ortho-tangent/solver translation from disassembly (5 versions tested)
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// STATUS: 24.4% RTM: mov r,imm for the perpendicular-vector indices where SP1 gives lea; plain source, 29 instructions differ, no variant search
+// FLAGS: /O2 /Gy /GS-
 #include <math.h>
-
-__declspec(align(16)) struct hkVec4 {
-    float x, y, z, w;
-    float& operator[](int i) { return (&x)[i]; }
-    const float& operator[](int i) const { return (&x)[i]; }
+typedef float hkReal;
+static __forceinline hkReal hkMathSqrt(const hkReal r) { return hkReal(::sqrt(r)); }
+static __forceinline hkReal hkMathFabs(const hkReal r) { return hkReal(::fabs(r)); }
+struct hkMatrix3;
+struct hkTransform;
+__declspec(align(16)) struct hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void _setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+  __forceinline void setMul4(hkReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+    const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1);
+    const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2);
+    const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0);
+    this->set(nx, ny, nz, 0.0f);
+  }
+  __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkReal t) {
+    hkReal s = 1.0f - t;
+    x = s * v0.x + t * v1.x; y = s * v0.y + t * v1.y; z = s * v0.z + t * v1.z; w = s * v0.w + t * v1.w;
+  }
+  __forceinline void setZero4() { x = y = z = w = 0.0f; }
+  __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+  __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+  __forceinline hkReal lengthInverse3() const { hkReal inv; hkReal l2 = lengthSquared3(); if (l2 != 0.0f) inv = 1.0f / hkMathSqrt(l2); else inv = 0.0f; return inv; }
+  __forceinline void normalize3() { mul4(lengthInverse3()); }
+  inline hkReal& operator()(int i) { return (&x)[i]; }
+  inline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void _setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v);
+  __forceinline void _setMul3(const hkMatrix3& r, const hkVector4& v);
+  __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
+  __forceinline void _setMul4xyz1(const hkTransform& t, const hkVector4& v);
 };
-
-struct hkInfo {
-    hkVec4 v0, v1, v2;
-    float invMass;
-    float pad[3];
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline hkMatrix3() {}
+  __forceinline hkMatrix3(const hkMatrix3& other) { m_col0 = other.m_col0; m_col1 = other.m_col1; m_col2 = other.m_col2; }
+  __forceinline void setZero() { hkVector4 zero; zero.setZero4(); getColumn(0) = zero; getColumn(1) = zero; getColumn(2) = zero; }
+  __forceinline void setDiagonal(hkReal m00, hkReal m11, hkReal m22) { setZero(); (*this)(0,0) = m00; (*this)(1,1) = m11; (*this)(2,2) = m22; }
+  void setMul(const hkMatrix3& a, const hkMatrix3& b); // 00b41e60
+  void transpose(); // 00b41300
+  inline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
-
-struct hkBody {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20();
-    virtual void vf24(hkVec4* out);
-    virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34();
-    virtual void v38();
-    virtual void vf3c(hkVec4* v);
-    virtual void vf40(hkVec4* v);
-    char pad04[0x50 - 0x04];
-    hkVec4 oldPos;   // +0x50
-    hkVec4 newPos;   // +0x60
-    char pad70[0xa0 - 0x70];
-    hkVec4 angAxis;  // +0xa0
-    char padb0[0xdc - 0xb0];
-    float invMass;   // +0xdc
-    hkVec4 linVel;   // +0xe0
-    hkVec4 angVel;   // +0xf0
-};
-
-struct hkSolver {
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void v30();
-    virtual void vf34(hkVec4* p, hkInfo* a, hkVec4* va, hkInfo* b, hkVec4* vb);
-    virtual void vf38(hkVec4* p, float imp, hkInfo* a, hkVec4* va, hkInfo* b, hkVec4* vb);
-};
-
-extern "C" void __cdecl hk_c1bb70(hkInfo* a, hkInfo* b, hkVec4* out, hkVec4* out2);
-extern "C" float __cdecl hk_c1c750(hkVec4* p, void* p2, hkVec4* va, hkVec4* vb);
-extern "C" void __cdecl hk_c1c550(hkVec4* out, hkVec4* n, hkVec4* va, hkVec4* vb);
-
-static inline void computeSweptPos(hkBody* b, hkVec4* pt, float time, hkInfo* info) {
-    info->invMass = b->invMass;
-    float alpha = (time - b->oldPos.w) * b->newPos.w;
-    float invAlpha = 1.0f - alpha;
-    hkVec4 pos;
-    pos.x = invAlpha * b->oldPos.x + alpha * b->newPos.x;
-    pos.y = invAlpha * b->oldPos.y + alpha * b->newPos.y;
-    pos.z = invAlpha * b->oldPos.z + alpha * b->newPos.z;
-    pos.w = invAlpha * b->oldPos.w + alpha * b->newPos.w;
-    info->v0.x = pt->x - pos.x;
-    info->v0.y = pt->y - pos.y;
-    info->v0.z = pt->z - pos.z;
-    info->v0.w = pt->w - pos.w;
-    b->vf24(&info->v1);
+__forceinline void hkVector4::_setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& t = *this;
+  t(0) = r(0,0)*v0 + r(1,0)*v1 + r(2,0)*v2;
+  t(1) = r(0,1)*v0 + r(1,1)*v1 + r(2,1)*v2;
+  t(2) = r(0,2)*v0 + r(1,2)*v1 + r(2,2)*v2;
+  t(3) = 0;
 }
-
-static inline void calcOrtho(const hkVec4& n, hkVec4& out) {
-    float ax = fabsf(n.x);
-    float ay = fabsf(n.y);
-    float az = fabsf(n.z);
-    int minIdx = 0;
-    int nextIdx = 1;
-    if (ax >= ay) {
-        ax = ay;
-        minIdx = 1;
-        nextIdx = 0;
-    }
-    if (ax >= az) {
-        nextIdx = 2;
-    }
-    out.x = 0.0f; out.y = 0.0f; out.z = 0.0f; out.w = 0.0f;
-    out[minIdx] = n[nextIdx];
-    out[nextIdx] = -n[minIdx];
-    float len2 = out.x * out.x + out.y * out.y + out.z * out.z;
-    float inv = 0.0f;
-    if (len2 != 0.0f) {
-        inv = 1.0f / sqrtf(len2);
-    }
-    out.x *= inv; out.y *= inv; out.z *= inv; out.w *= inv;
+__forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& t = *this;
+  t(0) = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2;
+  t(1) = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2;
+  t(2) = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2;
+  t(3) = 0;
+}
+static __forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVector4& biVectorOut)
+{
+  int min = 0;
+  int ok1 = 1;
+  int ok2 = 2;
+  hkReal a0 = hkMathFabs(vectorIn(0));
+  hkReal a1 = hkMathFabs(vectorIn(1));
+  hkReal a2 = hkMathFabs(vectorIn(2));
+  if (a1 < a0) {
+    ok1 = 0;
+    min = 1;
+    a0 = a1;
+  }
+  if (a2 < a0) {
+    ok2 = min;
+    min = 2;
+  }
+  biVectorOut.setZero4();
+  biVectorOut(ok1) = vectorIn(ok2);
+  biVectorOut(ok2) = -vectorIn(ok1);
+}
+struct hkContactPoint { hkVector4 m_position; hkVector4 m_separatingNormal; const hkVector4& getPosition() const { return m_position; } const hkVector4& getNormal() const { return m_separatingNormal; } };
+struct hkSimpleConstraintInfoInitInput { hkVector4 m_massRelPos; hkMatrix3 m_invInertia; hkReal m_invMass; };
+struct hkBodyVelocity { hkVector4 m_linear, m_angular; };
+struct hkSimpleConstraintInfo {
+  struct BodyInfo { hkMatrix3 m_jacT; hkMatrix3 m_invIjac; hkReal m_invMass; hkReal m_mass; };
+  BodyInfo m_bodyInfo[2]; hkMatrix3 m_base, m_invMassMatrix, m_massMatrix;
+};
+struct hkSimpleConstraintUtilCollideParams;
+extern "C" void __cdecl hkSimpleConstraintUtil_InitInfo(const hkSimpleConstraintInfoInitInput& a, const hkSimpleConstraintInfoInitInput& b, const hkMatrix3& directions, hkSimpleConstraintInfo& info); // 00c1bb70
+extern "C" hkReal __cdecl hkSimpleConstraintUtil_Collide(const hkSimpleConstraintInfo& info, hkSimpleConstraintUtilCollideParams& params, hkBodyVelocity& a, hkBodyVelocity& b); // 00c1c750
+extern "C" void __cdecl hkSimpleConstraintUtil_getPointVelocity(const hkSimpleConstraintInfo& info, hkBodyVelocity& velA, hkBodyVelocity& velB, hkVector4& out); // 00c1c550
+struct hkSweptTransform {
+  hkVector4 m_centerOfMass0, m_centerOfMass1, m_rotation0, m_rotation1, m_centerOfMassLocal; // com0.w = base time, com1.w = inverse delta time
+  hkReal getInvDeltaTimeRef() const { return m_centerOfMass1(3); }
+  __forceinline hkReal getInterpolationValue(hkReal t) const { return hkReal((t - m_centerOfMass0(3)) * m_centerOfMass1(3)); }
+};
+struct hkRigidMotion {
+  virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04();
+  virtual void vf05(); virtual void vf06(); virtual void vf07(); virtual void vf08();
+  virtual void getInertiaInvWorld(hkMatrix3& out) const;
+  virtual void vf10(); virtual void vf11(); virtual void vf12(); virtual void vf13(); virtual void vf14();
+  virtual void setLinearVelocity(const hkVector4& v);
+  virtual void setAngularVelocity(const hkVector4& v);
+  char pad10[0x40]; hkSweptTransform m_sweptTransform; hkVector4 m_deltaAngle;
+  char padb0[0x20]; hkVector4 m_inertiaAndMassInv; hkVector4 m_linearVelocity, m_angularVelocity;
+  hkReal getMassInv() const { return m_inertiaAndMassInv(3); }
+};
+struct hkResponseModifierListener {
+  virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03(); virtual void vf04(); virtual void vf05(); virtual void vf06();
+  virtual void vf07(); virtual void vf08(); virtual void vf09(); virtual void vf10(); virtual void vf11(); virtual void vf12();
+  virtual void beforeCollide(const hkContactPoint& cp, hkSimpleConstraintInfoInitInput& inA, hkBodyVelocity& velA, hkSimpleConstraintInfoInitInput& inB, hkBodyVelocity& velB);
+  virtual void afterCollide(const hkContactPoint& cp, hkReal impulse, hkSimpleConstraintInfoInitInput& inA, hkBodyVelocity& velA, hkSimpleConstraintInfoInitInput& inB, hkBodyVelocity& velB);
+};
+struct hkSolveSingleOutput { hkReal m_impulse; hkReal m_projectedVelocityA; hkReal m_projectedVelocityB; };
+static __forceinline void initInput(const hkContactPoint& cp, hkReal time, const hkRigidMotion* motion, hkSimpleConstraintInfoInitInput& in, hkVector4& com)
+{
+  in.m_invMass = motion->getMassInv();
+  hkReal t = motion->m_sweptTransform.getInterpolationValue(time);
+  com.setInterpolate4(motion->m_sweptTransform.m_centerOfMass0, motion->m_sweptTransform.m_centerOfMass1, t);
+  in.m_massRelPos.setSub4(cp.getPosition(), com);
+  motion->getInertiaInvWorld(in.m_invInertia);
+}
+static __forceinline void initSweptVelocity(const hkRigidMotion* motion, hkBodyVelocity& v)
+{
+  v.m_linear.setSub4(motion->m_sweptTransform.m_centerOfMass1, motion->m_sweptTransform.m_centerOfMass0);
+  v.m_linear.mul4(motion->m_sweptTransform.getInvDeltaTimeRef());
+  v.m_angular.setMul4(motion->m_sweptTransform.getInvDeltaTimeRef(), motion->m_deltaAngle);
 }
 
 // FUNCTION: 00ae16a0
-void __cdecl hk_00ae16a0(hkVec4* p, float time, void* p2, hkBody* bodyA, hkBody* bodyB, hkSolver* solver, float* out) {
-    __declspec(align(16)) hkInfo infoA;
-    __declspec(align(16)) hkInfo infoB;
-    computeSweptPos(bodyA, &p[0], time, &infoA);
-    computeSweptPos(bodyB, &p[0], time, &infoB);
-
-    __declspec(align(16)) hkVec4 va[2];
-    __declspec(align(16)) hkVec4 vb[2];
-    va[0].x = bodyA->linVel.x; va[0].y = bodyA->linVel.y; va[0].z = bodyA->linVel.z; va[0].w = bodyA->linVel.w;
-    va[1].x = bodyA->angVel.x; va[1].y = bodyA->angVel.y; va[1].z = bodyA->angVel.z; va[1].w = bodyA->angVel.w;
-    vb[0].x = bodyB->linVel.x; vb[0].y = bodyB->linVel.y; vb[0].z = bodyB->linVel.z; vb[0].w = bodyB->linVel.w;
-    vb[1].x = bodyB->angVel.x; vb[1].y = bodyB->angVel.y; vb[1].z = bodyB->angVel.z; vb[1].w = bodyB->angVel.w;
-
-    __declspec(align(16)) hkVec4 velA, angA, velB, angB;
-    float dtA = bodyA->newPos.w;
-    velA.x = (bodyA->newPos.x - bodyA->oldPos.x) * dtA;
-    velA.y = (bodyA->newPos.y - bodyA->oldPos.y) * dtA;
-    velA.z = (bodyA->newPos.z - bodyA->oldPos.z) * dtA;
-    velA.w = (bodyA->newPos.w - bodyA->oldPos.w) * dtA;
-    angA.x = bodyA->angAxis.x * dtA;
-    angA.y = bodyA->angAxis.y * dtA;
-    angA.z = bodyA->angAxis.z * dtA;
-    angA.w = bodyA->angAxis.w * dtA;
-
-    float dtB = bodyB->newPos.w;
-    velB.x = (bodyB->newPos.x - bodyB->oldPos.x) * dtB;
-    velB.y = (bodyB->newPos.y - bodyB->oldPos.y) * dtB;
-    velB.z = (bodyB->newPos.z - bodyB->oldPos.z) * dtB;
-    velB.w = (bodyB->newPos.w - bodyB->oldPos.w) * dtB;
-    angB.x = bodyB->angAxis.x * dtB;
-    angB.y = bodyB->angAxis.y * dtB;
-    angB.z = bodyB->angAxis.z * dtB;
-    angB.w = bodyB->angAxis.w * dtB;
-
-    hkVec4 n = p[1];
-    __declspec(align(16)) hkVec4 t1, t2;
-    calcOrtho(n, t1);
-    t2.x = n.y * t1.z - n.z * t1.y;
-    t2.y = n.z * t1.x - n.x * t1.z;
-    t2.z = n.x * t1.y - n.y * t1.x;
-    t2.w = 0.0f;
-
-    solver->vf34(p, &infoA, &va[0], &infoB, &vb[0]);
-    __declspec(align(16)) hkVec4 tmp0, tmp1, tmp2, tmp3;
-    hk_c1bb70(&infoA, &infoB, &tmp0, &tmp1);
-    float imp = hk_c1c750(&tmp1, p2, &va[0], &vb[0]);
-    out[0] = imp;
-    solver->vf38(p, imp, &infoA, &va[0], &infoB, &vb[0]);
-    hk_c1c550(&tmp1, &t1, &va[0], &tmp2);
-    hk_c1c550(&tmp1, &t2, &vb[0], &tmp3);
-    out[1] = tmp2.x;
-    out[2] = tmp3.x;
-    bodyA->vf3c(&va[0]);
-    bodyA->vf40(&va[1]);
-    bodyB->vf3c(&vb[0]);
-    bodyB->vf40(&vb[1]);
+void __cdecl solveSingleContactToi(const hkContactPoint& cp, hkReal time, hkSimpleConstraintUtilCollideParams& params, hkRigidMotion* motionA, hkRigidMotion* motionB, hkResponseModifierListener* listener, hkSolveSingleOutput& output)
+{
+  hkSimpleConstraintInfoInitInput input[2];
+  hkVector4 com;
+  initInput(cp, time, motionA, input[0], com);
+  initInput(cp, time, motionB, input[1], com);
+  hkBodyVelocity vel[2];
+  vel[0].m_linear = motionA->m_linearVelocity;
+  vel[0].m_angular = motionA->m_angularVelocity;
+  vel[1].m_linear = motionB->m_linearVelocity;
+  vel[1].m_angular = motionB->m_angularVelocity;
+  hkBodyVelocity swept[2];
+  initSweptVelocity(motionA, swept[0]);
+  initSweptVelocity(motionB, swept[1]);
+  hkMatrix3 base;
+  base.getColumn(0) = cp.getNormal();
+  calculatePerpendicularVector(cp.getNormal(), base.getColumn(1));
+  base.getColumn(1).normalize3();
+  base.getColumn(2).setCross(cp.getNormal(), base.getColumn(1));
+  listener->beforeCollide(cp, input[0], vel[0], input[1], vel[1]);
+  hkSimpleConstraintInfo info;
+  hkSimpleConstraintUtil_InitInfo(input[0], input[1], base, info);
+  hkReal impulse = hkSimpleConstraintUtil_Collide(info, params, vel[0], vel[1]);
+  output.m_impulse = impulse;
+  listener->afterCollide(cp, impulse, input[0], vel[0], input[1], vel[1]);
+  hkSimpleConstraintUtil_getPointVelocity(info, swept[0], vel[1], com);
+  hkVector4 velB; hkSimpleConstraintUtil_getPointVelocity(info, vel[0], swept[1], velB);
+  output.m_projectedVelocityA = com(0);
+  output.m_projectedVelocityB = velB(0);
+  motionA->setLinearVelocity(vel[0].m_linear);
+  motionA->setAngularVelocity(vel[0].m_angular);
+  motionB->setLinearVelocity(vel[1].m_linear);
+  motionB->setAngularVelocity(vel[1].m_angular);
 }

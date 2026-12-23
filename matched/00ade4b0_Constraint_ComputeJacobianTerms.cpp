@@ -1,163 +1,127 @@
-// STATUS: 27.3% contact loop and callbacks recovered, x87 cross products, float spills and call scheduling differ
-// FLAGS: /O2 /Gy
+// STATUS: 82.2% same length and slots; left: x87 operand order in the two velocity cross products (A and B have each other's order)
+// FLAGS: /O2 /Gy /GS-
+typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
-    float v[4];
-    hkVector4& operator=(const hkVector4& rhs) {
-        v[0] = rhs.v[0]; v[1] = rhs.v[1]; v[2] = rhs.v[2]; v[3] = rhs.v[3];
-        return *this;
-    }
-    float& operator()(int i) { return v[i]; }
-    const float& operator()(int i) const { return v[i]; }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {
-        v[0] = a(0) - b(0);
-        v[1] = a(1) - b(1);
-        v[2] = a(2) - b(2);
-        v[3] = a(3) - b(3);
-    }
-    __forceinline void add4(const hkVector4& a) {
-        for (int i = 0; i < 4; ++i) v[i] += a(i);
-    }
-    __forceinline float dot3(const hkVector4& a) const {
-        return v[0] * a(0) + v[1] * a(1) + v[2] * a(2);
-    }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-        float x = a(1) * b(2) - a(2) * b(1);
-        float y = a(2) * b(0) - a(0) * b(2);
-        float z = a(0) * b(1) - a(1) * b(0);
-        v[0] = x;
-        v[1] = y;
-        v[2] = z;
-        v[3] = 0.0f;
-    }
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline hkVector4(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  inline hkReal& operator()(int i) { return (&x)[i]; }
+  inline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
+  __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
+  __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+    const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1);
+    const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2);
+    const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0);
+    this->set(nx, ny, nz, 0.0f);
+  }
+  __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
 };
-
-struct Contact { hkVector4 position, normal; };
-struct Material {
-    unsigned userData;
-    unsigned short friction;
-    unsigned char restitution, flags;
-    float getRestitution() const { return float(restitution * (1.0 / 128.0)); }
-    float getFriction() const { return float(friction * (1.0 / 256.0)); }
+struct hkContactPoint {
+  hkVector4 m_position; hkVector4 m_separatingNormal;
+  const hkVector4& getPosition() const { return m_position; }
+  const hkVector4& getNormal() const { return m_separatingNormal; }
+  hkReal getDistance() const { return m_separatingNormal(3); }
 };
-struct Properties {
-    float impulse, bias;
-    Material material;
-    float distance;
+struct hkContactPointMaterial {
+  enum FlagEnum { CONTACT_IS_NEW = 1 };
+  unsigned int m_userData; unsigned short m_friction; unsigned char m_restitution; unsigned char m_flags;
+  hkReal getRestitution() const { return hkReal(m_restitution) * hkReal(1.0f / 128.0f); }
+  hkReal getFriction() const { return hkReal(m_friction) * hkReal(1.0f / 256.0f); }
 };
-struct Atom {
-    int header;
-    unsigned short count, capacity;
-    char pad08[0x28];
-    Contact contacts[1];
+struct hkSolverResults { hkReal m_impulseApplied; hkReal m_internalSolverData; };
+struct hkContactPointProperties : hkSolverResults, hkContactPointMaterial { hkReal m_internalDataA; };
+struct hkSimpleContactConstraintAtom {
+  int m_header; unsigned short m_numContactPoints, m_numReservedContactPoints; char pad8[0x28];
+  hkContactPoint* getContactPoints() { return (hkContactPoint*)(this + 1); }
+  hkContactPointProperties* getContactPointProperties() { return (hkContactPointProperties*)(getContactPoints() + m_numReservedContactPoints); }
 };
-struct BodyState {
-    char pad[0x40];
-    hkVector4 center;
+struct hkVelocityAccumulator { char pad[0x40]; hkVector4 m_centerOfMass; const hkVector4& getCenterOfMassInWorld() const { return m_centerOfMass; } };
+struct hkCollisionDispatcherInfo { char pad[0x70]; hkReal m_minRestitutionVelocity; };
+struct hkCollisionInput { char pad[0x34]; hkCollisionDispatcherInfo* m_info; };
+struct hkWorld { char pad[0x68]; hkCollisionInput* m_collisionInput; };
+struct hkCollidable { char data[0x20]; };
+struct hkMotion {
+  char pad0[0xac]; hkReal m_invMass; hkVector4 m_linearVelocity; hkVector4 m_angularVelocity; // at entity + 0xd0
+  hkReal getMassInv() const { return m_invMass; }
+  __forceinline void getPointVelocity(const hkVector4& p, const hkVector4& com, hkVector4& out) const {
+    hkVector4 relPos; relPos.setSub4(p, com);
+    out.setCross(m_angularVelocity, relPos);
+    out.add4(m_linearVelocity);
+  }
 };
-struct Settings { char pad[0x70]; float threshold; };
-struct Simulation { char pad[0x34]; Settings* settings; };
-struct World { char pad[0x68]; Simulation* simulation; };
-struct Collidable { char data[0x160]; };
-struct Body {
-    int pad00[2];
-    World* world;
-    int pad0c;
-    Collidable collidable;
-    float inertia[3], inverseMass;
-    hkVector4 linear, angular;
-    char pad1a0[0x34];
-    short listeners;
-    __forceinline void getPointVelocity(const BodyState* state, const hkVector4& point, hkVector4& out) const {
-        hkVector4 r;
-        r.setSub4(point, state->center);
-        out.setCross(angular, r);
-        out.add4(linear);
-    }
+struct hkEntity {
+  int pad0[2]; hkWorld* m_world; int padc; hkCollidable m_collidable; char pad30[0xa0];
+  hkMotion m_motion; char pad1a0[0x34]; unsigned short m_numListeners;
+  hkWorld* getWorld() const { return m_world; }
+  hkCollidable* getCollidable() { return &m_collidable; }
+  const hkMotion* getMotion() const { return &m_motion; }
 };
-struct ConstraintData { char pad[0x12]; unsigned char flags; };
-struct Constraint {
-    char pad[0x14];
-    Body *a, *b;
-    char pad1c[0xc];
-    ConstraintData* data;
+struct hkConstraintInternal { char pad[0x12]; unsigned char m_flags; };
+struct hkConstraintInstance {
+  char pad[0x14]; hkEntity* m_entities[2]; char pad1c[0xc]; hkConstraintInternal* m_internal;
+  hkEntity* getEntityA() const { return m_entities[0]; }
+  hkEntity* getEntityB() const { return m_entities[1]; }
 };
-struct Query {
-    float step;
-    char pad[0x2c];
-    BodyState *a, *b;
-    char pad38[0x10];
-    Constraint* constraint;
+struct hkConstraintQueryIn { hkReal m_subStepDeltaTime; char pad[0x2c]; hkVelocityAccumulator* m_bodyA; hkVelocityAccumulator* m_bodyB; char pad38[0x10]; hkConstraintInstance* m_constraintInstance; };
+struct hkResponseModifier;
+struct hkContactPointConfirmedEvent {
+  hkCollidable& m_collidableA; hkCollidable& m_collidableB; void* m_callbackFiredFrom;
+  hkContactPoint* m_contactPoint; hkContactPointMaterial* m_contactPointProperties;
+  hkReal m_rotateNormal; hkReal m_projectedVelocity; int m_type; void* m_constraintOwner;
+  __forceinline hkContactPointConfirmedEvent(int type, hkCollidable& a, hkCollidable& b, hkContactPoint* cp, hkContactPointMaterial* p, hkReal rot, hkReal vel, void* o)
+   : m_collidableA(a), m_collidableB(b), m_contactPoint(cp), m_contactPointProperties(p), m_rotateNormal(rot), m_projectedVelocity(vel), m_type(type), m_constraintOwner(o) {}
 };
-struct Solver;
-struct Event {
-    Collidable *a, *b;
-    void* manager;
-    Contact* point;
-    Material* material;
-    float rotation, velocity;
-    int type;
-    Solver* solver;
-};
-struct CollisionInput {
-    hkVector4 normal;
-    float friction, restitution, velocity, extra, rotation;
-};
-void notifyWorld(World*, Event*);
-void notifyBody(Body*, Event*);
-void solveContact(Solver*, Contact*, CollisionInput*, Body*, Body*, BodyState*, BodyState*, float*);
+struct hkSimpleConstraintUtilCollideParams { hkVector4 m_direction; hkReal m_friction, m_restitution, m_externalSeperatingVelocity, m_extraSeparatingVelocity, m_extraSlope; };
+void hkWorldCallbackUtil_fireContactPointConfirmed(hkWorld*, hkContactPointConfirmedEvent&);
+void hkEntityCallbackUtil_fireContactPointConfirmed(hkEntity*, hkContactPointConfirmedEvent&);
+void collideContact(void* owner, const hkContactPoint& cp, hkSimpleConstraintUtilCollideParams& params, hkEntity* a, hkEntity* b, hkVelocityAccumulator* accA, hkVelocityAccumulator* accB, hkReal& impulseOut);
 
 // FUNCTION: 00ade4b0
-void Constraint_ComputeJacobianTerms(Solver* solver, Query* query, Atom* atom) {
-    Properties* props = (Properties*)(atom->contacts + atom->capacity);
-    Contact* point = atom->contacts;
-    Constraint* constraint = query->constraint;
-    Body* a = constraint->a;
-    Body* b = constraint->b;
-    for (int i = atom->count; --i >= 0; ++point, ++props) {
-        if (props->material.flags & 1) {
-            hkVector4 va, vb, relative;
-            a->getPointVelocity(query->a, point->position, va);
-            b->getPointVelocity(query->b, point->position, vb);
-            relative.setSub4(va, vb);
-            float speed = point->normal.dot3(relative);
-            World* world = a->world;
-            Event event;
-            event.a = &a->collidable;
-            event.b = &b->collidable;
-            event.point = point;
-            event.material = &props->material;
-            event.rotation = 0.0f;
-            event.velocity = speed;
-            event.type = 1;
-            event.solver = solver;
-            notifyWorld(world, &event);
-            if (a->listeners) notifyBody(a, &event);
-            if (b->listeners) notifyBody(b, &event);
-
-            float restitution = props->material.getRestitution();
-            float bounce = *((volatile float*)&restitution);
-            speed = event.velocity;
-            if (speed < -world->simulation->settings->threshold && restitution > 0.3f) {
-                CollisionInput input;
-                input.normal = point->normal;
-                input.friction = props->material.getFriction();
-                input.restitution = bounce;
-                input.velocity = speed;
-                input.extra = 0.0f;
-                input.rotation = 0.0f;
-                float impulse;
-                solveContact(solver, point, &input, a, b, query->a, query->b, &impulse);
-                props->impulse = 0.0f;
-                props->distance = point->normal(3);
-            } else {
-                float mass = float(1.0 / (a->inverseMass + b->inverseMass + 1e-10));
-                props->impulse = float(mass * -0.2 * speed * (bounce + 1.0f));
-                float bias = float(speed * bounce * query->step * -1.3);
-                props->bias = bias;
-                props->distance = bias + point->normal(3);
-            }
-            props->material.flags &= ~1;
-        }
+void Constraint_ComputeJacobianTerms(void* solver, const hkConstraintQueryIn& in, hkSimpleContactConstraintAtom* atom)
+{
+  hkConstraintInstance* instance = in.m_constraintInstance;
+  hkContactPointProperties* cpp = atom->getContactPointProperties();
+  hkContactPoint* cp = atom->getContactPoints();
+  hkEntity* entityA = instance->getEntityA();
+  hkEntity* entityB = instance->getEntityB();
+  for (int i = atom->m_numContactPoints - 1; i >= 0; cp++, cpp++, i--) {
+    if (cpp->m_flags & hkContactPointMaterial::CONTACT_IS_NEW) {
+      hkVector4 velA; entityA->getMotion()->getPointVelocity(cp->getPosition(), in.m_bodyA->getCenterOfMassInWorld(), velA);
+      hkVector4 velB; entityB->getMotion()->getPointVelocity(cp->getPosition(), in.m_bodyB->getCenterOfMassInWorld(), velB);
+      hkVector4 relVel; relVel.setSub4(velA, velB);
+      hkReal projVel = relVel.dot3(cp->getNormal());
+      hkContactPointConfirmedEvent event(1, *entityA->getCollidable(), *entityB->getCollidable(), cp, cpp, 0.0f, projVel, solver);
+      hkWorld* world = entityA->getWorld();
+      hkWorldCallbackUtil_fireContactPointConfirmed(world, event);
+      if (entityA->m_numListeners) hkEntityCallbackUtil_fireContactPointConfirmed(entityA, event);
+      if (entityB->m_numListeners) hkEntityCallbackUtil_fireContactPointConfirmed(entityB, event);
+      hkReal restitution = cpp->getRestitution();
+      if (event.m_projectedVelocity < -world->m_collisionInput->m_info->m_minRestitutionVelocity && restitution > 0.3f) {
+        hkSimpleConstraintUtilCollideParams params;
+        params.m_direction = cp->getNormal();
+        params.m_friction = cpp->getFriction();
+        params.m_restitution = restitution;
+        params.m_extraSeparatingVelocity = 0.0f;
+        params.m_extraSlope = 0.0f;
+        params.m_externalSeperatingVelocity = event.m_projectedVelocity;
+        hkReal impulse;
+        collideContact(solver, *cp, params, entityA, entityB, in.m_bodyA, in.m_bodyB, impulse);
+        cpp->m_impulseApplied = 0.0f;
+        cpp->m_internalDataA = cp->m_separatingNormal(3);
+      } else {
+        hkReal sumInvMass = entityA->getMotion()->getMassInv() + entityB->getMotion()->getMassInv();
+        hkReal virtMass = 1.0f / (sumInvMass + 1e-10);
+        cpp->m_impulseApplied = virtMass * -0.2 * event.m_projectedVelocity * (1.0f + cpp->getRestitution());
+        hkReal push = event.m_projectedVelocity * cpp->getRestitution() * in.m_subStepDeltaTime;
+        push = push * -1.3;
+        cpp->m_internalSolverData = push;
+        cpp->m_internalDataA = push + cp->m_separatingNormal(3);
+      }
+      cpp->m_flags &= ~hkContactPointMaterial::CONTACT_IS_NEW;
     }
-    constraint->data->flags &= ~1;
+  }
+  instance->m_internal->m_flags &= ~1;
 }
