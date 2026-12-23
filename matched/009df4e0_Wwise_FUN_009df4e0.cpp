@@ -112,8 +112,9 @@ int Delay51FX::Execute51(Delay51Buffer* pBuf, bool bEOF) {
     float* pfLFE = pBuf->ppData[3];
     float* pfSL = pBuf->ppData[4];
     float* pfSR = pBuf->ppData[5];
-    unsigned int uMaxFrames = (*(Delay51Buffer* volatile*)&pBuf)->uMaxFrames;
-    for (unsigned int n = pBuf->uValidFrames; n != 0; --n) {
+    unsigned int n = pBuf->uValidFrames;
+    unsigned int uMaxFrames = pBuf->uMaxFrames;
+    for (; n != 0; --n) {
         float fGain = m_GainRamp.Tick();
         float fWetDry = m_WetDryRamp.Tick();
         float fFb = m_FeedbackRamp.Tick();
