@@ -1,0 +1,3 @@
+00af6830	85.3	116	not counted (about 10 grids)	/O2 /Gy	improved from 62.1%: typed Havok structs, SP1 (old RTM tag dropped); length exact, open: block pointer in eax instead of ecx, block size in ecx instead of esi; one no-code barrier knob in NOTE
+00af7b70	100.0	116	not counted	/O2 /Gy	improved from 2.6%: MATCH, typed entry/block/hkArray structs, no knobs; constcheck OK
+00b20590	100.0	116	not counted	/O2 /Gy /GS- /EHs-c-	improved from 89.7%: MATCH, hkp3AxisSweep::getAllAabbs; constcheck OK

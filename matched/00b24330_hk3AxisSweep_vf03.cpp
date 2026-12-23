@@ -1,181 +1,217 @@
-// STATUS: PARTIAL 4.5% (4 compiled variants: v1=3.6%, v2=4.5%, v3=3.6%, v4=4.0%)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// NAME: hkp3AxisSweep::addObjectBatch
+// DOES: [Physics] Adds many objects with their bounding boxes to the collision broad phase at once and lists every new overlapping pair.
+// New end points are appended to the three axes, sorted (00b264d0) and merged with the old ones (00b1f2a0); the pairs come from 00b238d0.
+// NOTE: three local copies emit no code and only fix operand order: sc (m_scale) in convertAabb, nb in allocateStack, newSize in expandBy.
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;   // 0x195b754
+struct hkThreadMemory {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void* onStackOverflow(int nbytes);     // +0x14
+    virtual void onStackUnderflow(void* p);        // +0x18
+    char pad_4[0x1c];
+    char* m_stackCurrent;   // +0x20
+    char* m_stackPrev;
+    char* m_stackBase;      // +0x28
+    char* m_stackEnd;       // +0x2c
+    __forceinline static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+    __forceinline void* allocateStack(int nbytesin) {
+        int nbytes = (nbytesin + 16) & ~15;
+        const int nb = nbytes; char* current = m_stackCurrent;
+        char* next = current + nbytes; if (next <= m_stackEnd) { m_stackCurrent = next; return current; }
+        return onStackOverflow(nbytes);
+    }
+    __forceinline void deallocateStack(void* p) {
+        m_stackCurrent = (char*)p;
+        if (p == m_stackBase) onStackUnderflow(p);
+    }
+};
+template <typename T> __forceinline T* hkAllocateStack(int n) { int nb = n * sizeof(T); return (T*)hkThreadMemory::getInstance().allocateStack(nb); }
+template <typename T> __forceinline void hkDeallocateStack(T* p) { hkThreadMemory::getInstance().deallocateStack(p); }
+struct hkArrayUtil {
+    static void __cdecl _reserve(void* array, int n, int elemSize);
+};
+template <class T> struct hkArray {
+    T* m_data; int m_size; int m_capacityAndFlags;
+    __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+    __forceinline int getSize() const { return m_size; }
+    __forceinline T* begin() { return m_data; }
+    __forceinline const T* begin() const { return m_data; }
+    __forceinline T& operator[](int i) { return m_data[i]; }
+    __forceinline const T& operator[](int i) const { return m_data[i]; }
+    __forceinline void reserve(int n) {
+        int c = getCapacity();
+        if (c < n) { int c2 = 2 * c; hkArrayUtil::_reserve(this, n < c2 ? c2 : n, sizeof(T)); }
+    }
+    __forceinline void setSize(int n) { reserve(n); m_size = n; }
+    __forceinline T* expandBy(int n) { int oldSize; oldSize = m_size; int newSize = m_size; newSize += n; setSize(newSize); return m_data + oldSize; }
+};
+struct hkpBroadPhaseHandle { hkUint32 m_id; };
+struct hkpBroadPhaseHandlePair { hkpBroadPhaseHandle* m_a; hkpBroadPhaseHandle* m_b; };
+struct hkpBpNode {
+    hkUint16 min_y, min_z, max_y, max_z, min_x, max_x;
+    hkpBroadPhaseHandle* m_handle;      // odd value: byte offset of a marker + 1
+    __forceinline hkUint32 yzDisjoint(const hkpBpNode& other) const {
+        return ((*(const hkUint32*)&max_y - *(const hkUint32*)&other.min_y) | (*(const hkUint32*)&other.max_y - *(const hkUint32*)&min_y)) & 0x80008000;
+    }
+    __forceinline hkUint32 isMarker() const { return (hkUint32)m_handle & 1; }
+    __forceinline hkUint32 markerOffset() const { return (hkUint32)m_handle & ~1; }
+};
+struct hkpBpEndPoint { hkUint16 m_value; hkUint16 m_nodeIndex; };
+struct hkpBpAxis {
+    hkArray<hkpBpEndPoint> m_endPoints;
+    void insert(const hkpBpNode* nodes, hkUint32 nodeIndex, hkUint32 minValue, hkUint32 maxValue, hkUint16& minOut, hkUint16& maxOut);   // 0xb1fa50
+    void mergeOperations(hkpBpNode* nodes, int numOldEndpoints, int numNewEndpoints, int axis, void* mem);   // 0xb1f2a0
+    void removeAt(int minPos, int maxPos);   // 0xb1f430
+};
+struct hkpBpMarker { hkUint16 m_nodeIndex; hkUint16 m_value; hkArray<hkUint16> m_overlappingObjects; };
+struct hkBool { char m_bool; __forceinline hkBool(bool b) { m_bool = (char)b; } __forceinline hkBool(const hkBool& o) { m_bool = o.m_bool; } };
+struct hkpBpEndPointLess { __forceinline bool operator()(const hkpBpEndPoint& a, const hkpBpEndPoint& b) const { return a.m_value < b.m_value; } };
+template <typename T, typename L> void __cdecl hkAlgorithm_quickSortRecursive(T* arr, int d, int h, L cmpLess);   // 0xb264d0
+template <typename T, typename L> __forceinline void hkAlgorithm_quickSort(T* arr, int n, L cmpLess) { if (n > 1) hkAlgorithm_quickSortRecursive(arr, 0, n - 1, cmpLess); }
+struct hkAabbUint32 { hkUint32 m_min[3]; unsigned char m_expansionMin[3]; unsigned char m_expansionShift; hkUint32 m_max[3]; unsigned char m_expansionMax[3]; unsigned char m_shapeKeyByte; };
+struct hkQuadReal { float v[4]; };
+union __declspec(align(16)) hkIntUnion64 { hkUint16 u16[4]; hkUint32 u32[2]; };
+class __declspec(align(16)) hkVector4 {
+public:
+    hkQuadReal m_quad;
+    float& operator()(int i) { return m_quad.v[i]; }
+    const float& operator()(int i) const { return m_quad.v[i]; }
+    void setAdd4(const hkVector4& a, const hkVector4& b) {
+        m_quad.v[0] = a.m_quad.v[0] + b.m_quad.v[0]; m_quad.v[1] = a.m_quad.v[1] + b.m_quad.v[1];
+        m_quad.v[2] = a.m_quad.v[2] + b.m_quad.v[2]; m_quad.v[3] = a.m_quad.v[3] + b.m_quad.v[3];
+    }
+    void mul4(const hkVector4& a) {
+        m_quad.v[0] *= a.m_quad.v[0]; m_quad.v[1] *= a.m_quad.v[1];
+        m_quad.v[2] *= a.m_quad.v[2]; m_quad.v[3] *= a.m_quad.v[3];
+    }
+    __forceinline void setMin4(const hkVector4& a, const hkVector4& b) {
+        m_quad.v[0] = a.m_quad.v[0] < b.m_quad.v[0] ? a.m_quad.v[0] : b.m_quad.v[0];
+        m_quad.v[1] = a.m_quad.v[1] < b.m_quad.v[1] ? a.m_quad.v[1] : b.m_quad.v[1];
+        m_quad.v[2] = a.m_quad.v[2] < b.m_quad.v[2] ? a.m_quad.v[2] : b.m_quad.v[2];
+        m_quad.v[3] = a.m_quad.v[3] < b.m_quad.v[3] ? a.m_quad.v[3] : b.m_quad.v[3];
+    }
+    __forceinline void setMax4(const hkVector4& a, const hkVector4& b) {
+        m_quad.v[0] = a.m_quad.v[0] > b.m_quad.v[0] ? a.m_quad.v[0] : b.m_quad.v[0];
+        m_quad.v[1] = a.m_quad.v[1] > b.m_quad.v[1] ? a.m_quad.v[1] : b.m_quad.v[1];
+        m_quad.v[2] = a.m_quad.v[2] > b.m_quad.v[2] ? a.m_quad.v[2] : b.m_quad.v[2];
+        m_quad.v[3] = a.m_quad.v[3] > b.m_quad.v[3] ? a.m_quad.v[3] : b.m_quad.v[3];
+    }
+    __forceinline void setZ(float z) { m_quad.v[0] = z; m_quad.v[1] = z; m_quad.v[2] = z; m_quad.v[3] = z; }
+    __forceinline void setZero4() { m_quad.v[0] = m_quad.v[1] = m_quad.v[2] = m_quad.v[3] = 0.0f; }
+};
+extern const hkVector4 g_quantMax;   // 0x1164150
+struct hkAabb { hkVector4 m_min; hkVector4 m_max; };
+struct hkp3AxisSweep {
+    char m_pad0[0x40];
+    hkVector4 m_offsetLow, m_offsetHigh, m_scale;   // 0x40
+    hkArray<hkpBpNode> m_nodes;         // 0x70
+    hkpBpAxis m_axis[3];                // 0x7c
+    int m_numMarkers;                   // 0xa0
+    int m_ld2NumMarkers;                // 0xa4
+    hkpBpMarker* m_markers;             // 0xa8
+    __forceinline hkpBpMarker& getMarker(hkUint32 offset) const { return *(hkpBpMarker*)((char*)m_markers + offset); }
+    void updateNodesAfterInsert(hkpBpNode* nodes, int numNodes, const hkpBpNode& node) const;   // 0xb1ecf0
+    void updateNodesAfterDelete(hkpBpNode* nodes, int numNodes, const hkpBpNode& node) const;   // 0xb1eea0
+    void setBitsBasedOnXInterval(int numNodes, int x, const hkpBpNode& query, hkUint32 skip, hkUint32* bitField) const;   // 0xb1f490
+    __forceinline void convertAabb(const hkAabb& aabb, hkAabbUint32& aabbOut) const;
+    void beginOverlapBitField1Axis(const hkUint32* bitField, hkArray<hkpBroadPhaseHandlePair>& newPairs, hkBool newNodes);   // 0xb238d0
+    void addObjectBatch(hkArray<hkpBroadPhaseHandle*>& objects, hkArray<hkAabb>& aabbs, hkArray<hkpBroadPhaseHandlePair>& newPairs);
+};
+__forceinline void convertToUint16WithClip(const hkVector4& in, const hkVector4& offset, const hkVector4& scale,
+                                const hkVector4& min, const hkVector4& max, hkIntUnion64& out)
+{
+    hkVector4 x;
+    x.setAdd4(in, offset);
+    x.mul4(scale);
+    x.setMin4(x, max);
+    x.setMax4(x, min);
+    union { hkQuadReal q; hkUint32 i[4]; } u;
+    hkVector4 m; m(0) = m(1) = m(2) = m(3) = 65536.0f;   // float + 65536 puts the 16-bit value in mantissa bits 7..22
+    x.setAdd4(x, m);
+    u.q = x.m_quad;
+    out.u16[0] = hkUint16(u.i[0] >> 7);
+    out.u16[1] = hkUint16(u.i[1] >> 7);
+    out.u16[2] = hkUint16(u.i[2] >> 7);
+    out.u16[3] = hkUint16(u.i[3] >> 7);
+}
+__forceinline void hkp3AxisSweep::convertAabb(const hkAabb& aabb, hkAabbUint32& aabbOut) const
+{
+    hkVector4 zero; zero.setZero4();
+    hkIntUnion64 mi, ma;
+    convertToUint16WithClip(aabb.m_min, m_offsetLow, m_scale, zero, g_quantMax, mi);
+    const hkVector4& sc = m_scale; convertToUint16WithClip(aabb.m_max, m_offsetHigh, sc, zero, g_quantMax, ma);
+    aabbOut.m_min[0] = mi.u16[0] & 0xfffe;
+    aabbOut.m_min[1] = mi.u16[1] & 0xfffe;
+    aabbOut.m_min[2] = mi.u16[2] & 0xfffe;
+    aabbOut.m_max[0] = ma.u16[0] | 1;
+    aabbOut.m_max[1] = ma.u16[1] | 1;
+    aabbOut.m_max[2] = ma.u16[2] | 1;
+}
+__forceinline void clearMemory16(void* p, int numBytes)
+{
+    hkVector4* q = (hkVector4*)p; for (int i = numBytes >> 4; i >= 0; i--) { (q++)->setZ(0.0f); }
+}
+__forceinline void flipBit(hkUint32* bitField, int index) { int w = index >> 5; bitField[w] ^= 1 << (index & 0x1f); }
 // FUNCTION: 00b24330
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-extern "C" {
-    __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-    void __cdecl Buffer_ReallocWithCopy(void* arr, int newCap, int elemSize);
-    void __cdecl Sort_QuickSortU16Keys(void* base, int lo, int hi, int flags);
-}
-extern unsigned long DAT_0195b754;
-extern float _DAT_01164150;
-extern float _DAT_01164154;
-extern float _DAT_01164158;
-
-struct B243_TlsAlloc {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void* vf14(unsigned int size);
-    virtual void vf18(void* ptr);
-    char pad04[0x1c];
-    unsigned char* m_cur;
-    char pad24[0x04];
-    unsigned char* m_base;
-    unsigned char* m_end;
-};
-
-struct B243_Arr {
-    void* data;
-    int size;
-    unsigned int capAndFlags;
-};
-
-struct B243_Marker {
-    unsigned short val;
-    unsigned short idx;
-};
-
-struct B243_Node {
-    unsigned short m_min[3];
-    unsigned short m_max[3];
-    int m_id;
-    int* m_user;
-};
-
-struct B243_Aabb {
-    float min[4];
-    float max[4];
-};
-
-struct hk3AxisSweep {
-    char pad00[0x40];
-    float m_off[4];
-    float m_offMax[4];
-    float m_scale[4];
-    B243_Arr m_nodes;
-    B243_Arr m_markers[3];
-    int m_numDirty;
-    int pad_a4;
-    char* m_dirty;
-
-    void __thiscall hk_00b1f2a0(void* nodes, int base, int count, int axis, void* scratch);
-    void __thiscall hk_00b238d0(void* bits, void* outPairs, bool flag);
-    void __thiscall vf03(B243_Arr* handles, B243_Arr* aabbs, void* outPairs);
-};
-
-static __forceinline void B243_Grow(B243_Arr* a, int add, int elemSize) {
-    int want = a->size + add;
-    int cap = (int)(a->capAndFlags & 0x3fffffff);
-    if (cap < want) {
-        int dbl = cap * 2;
-        if (dbl <= want) dbl = want;
-        Buffer_ReallocWithCopy(a, dbl, elemSize);
+void hkp3AxisSweep::addObjectBatch(hkArray<hkpBroadPhaseHandle*>& objects, hkArray<hkAabb>& aabbs, hkArray<hkpBroadPhaseHandlePair>& newPairs)
+{
+    if (aabbs.getSize() < 1) return;
+    int oldNumNodes = m_nodes.getSize();
+    int numObjects = objects.getSize();
+    m_nodes.expandBy(numObjects);
+    int oldNumEndPoints[3];
+    oldNumEndPoints[0] = m_axis[0].m_endPoints.getSize(); oldNumEndPoints[1] = m_axis[1].m_endPoints.getSize(); oldNumEndPoints[2] = m_axis[2].m_endPoints.getSize(); hkpBpEndPoint* eps[3];
+    
+    eps[0] = m_axis[0].m_endPoints.expandBy(numObjects * 2);
+    eps[1] = m_axis[1].m_endPoints.expandBy(numObjects * 2);
+    eps[2] = m_axis[2].m_endPoints.expandBy(numObjects * 2);
+    {
+        int nodeIndex = oldNumNodes; for (int i = 0; i < numObjects; i++, nodeIndex++)
+        {
+            hkAabbUint32 a;
+            convertAabb(aabbs[i], a);
+            hkpBroadPhaseHandle* object = objects[i]; m_nodes[nodeIndex].m_handle = object; object->m_id = nodeIndex;
+            eps[0][2 * i].m_value = (hkUint16)a.m_min[0];
+            eps[0][2 * i].m_nodeIndex = (hkUint16)nodeIndex;
+            eps[0][2 * i + 1].m_value = (hkUint16)a.m_max[0];
+            eps[0][2 * i + 1].m_nodeIndex = (hkUint16)nodeIndex;
+            eps[1][2 * i].m_value = (hkUint16)a.m_min[1];
+            eps[1][2 * i].m_nodeIndex = (hkUint16)nodeIndex;
+            eps[1][2 * i + 1].m_value = (hkUint16)a.m_max[1];
+            eps[1][2 * i + 1].m_nodeIndex = (hkUint16)nodeIndex;
+            eps[2][2 * i].m_value = (hkUint16)a.m_min[2];
+            eps[2][2 * i].m_nodeIndex = (hkUint16)nodeIndex;
+            eps[2][2 * i + 1].m_value = (hkUint16)a.m_max[2];
+            eps[2][2 * i + 1].m_nodeIndex = (hkUint16)nodeIndex;
+        }
     }
-    a->size = want;
-}
-
-static __forceinline float clamp0(float v, float mx) {
-    if (v >= mx) v = mx;
-    if (v <= 0.0f) v = 0.0f;
-    return v;
-}
-
-void __thiscall hk3AxisSweep::vf03(B243_Arr* handles, B243_Arr* aabbs, void* outPairs) {
-    if (aabbs->size <= 0) return;
-
-    int oldNodes = m_nodes.size;
-    int n = handles->size;
-    B243_Grow(&m_nodes, n, 16);
-
-    int oldCounts[3];
-    oldCounts[0] = m_markers[0].size;
-    oldCounts[1] = m_markers[1].size;
-    oldCounts[2] = m_markers[2].size;
-
-    B243_Marker* baseM[3];
-    int madd = n * 2;
-    for (int ax = 0; ax < 3; ++ax) {
-        int oc = m_markers[ax].size;
-        B243_Grow(&m_markers[ax], madd, 4);
-        baseM[ax] = (B243_Marker*)m_markers[ax].data + oc;
+    hkpBpNode* nodes = m_nodes.begin(); int numNew = numObjects * 2;
+    {
+        for (int k = 0; k < 3; k++) { hkAlgorithm_quickSort(eps[k], numNew, hkpBpEndPointLess()); }
     }
-
-    int curNode = oldNodes;
-    B243_Aabb* ab = (B243_Aabb*)aabbs->data;
-    int** hd = (int**)handles->data;
-    for (int i = 0; i < n; ++i) {
-        float mn0 = clamp0((ab[i].min[0] + m_off[0]) * m_scale[0], _DAT_01164150) + 65536.0f;
-        float mn1 = clamp0((ab[i].min[1] + m_off[1]) * m_scale[1], _DAT_01164154) + 65536.0f;
-        float mn2 = clamp0((ab[i].min[2] + m_off[2]) * m_scale[2], _DAT_01164158) + 65536.0f;
-
-        float mx0 = clamp0((ab[i].max[0] + m_offMax[0]) * m_scale[0], _DAT_01164150) + 65536.0f;
-        float mx1 = clamp0((ab[i].max[1] + m_offMax[1]) * m_scale[1], _DAT_01164154) + 65536.0f;
-        float mx2 = clamp0((ab[i].max[2] + m_offMax[2]) * m_scale[2], _DAT_01164158) + 65536.0f;
-
-        unsigned short qmin0 = (unsigned short)((*(unsigned int*)&mn0 >> 7) & 0xfffe);
-        unsigned short qmin1 = (unsigned short)((*(unsigned int*)&mn1 >> 7) & 0xfffe);
-        unsigned short qmin2 = (unsigned short)((*(unsigned int*)&mn2 >> 7) & 0xfffe);
-        unsigned short qmax0 = (unsigned short)(((*(unsigned int*)&mx0 >> 7) & 0xffff) | 1);
-        unsigned short qmax1 = (unsigned short)(((*(unsigned int*)&mx1 >> 7) & 0xffff) | 1);
-        unsigned short qmax2 = (unsigned short)(((*(unsigned int*)&mx2 >> 7) & 0xffff) | 1);
-
-        int* h = hd[i];
-        ((B243_Node*)m_nodes.data)[curNode].m_user = h;
-        *h = curNode;
-        unsigned short id16 = (unsigned short)curNode;
-        baseM[0][i * 2].val = qmin0;     baseM[0][i * 2].idx = id16;
-        baseM[0][i * 2 + 1].val = qmax0; baseM[0][i * 2 + 1].idx = id16;
-        baseM[1][i * 2].val = qmin1;     baseM[1][i * 2].idx = id16;
-        baseM[1][i * 2 + 1].val = qmax1; baseM[1][i * 2 + 1].idx = id16;
-        baseM[2][i * 2].val = qmin2;     baseM[2][i * 2].idx = id16;
-        baseM[2][i * 2 + 1].val = qmax2; baseM[2][i * 2 + 1].idx = id16;
-        curNode++;
+    {
+        hkpBpEndPoint* mem = hkAllocateStack<hkpBpEndPoint>(oldNumEndPoints[0]);
+        for (int k = 0; k < 3; k++) { m_axis[k].mergeOperations(nodes, oldNumEndPoints[k], numNew, k, mem); }
+        hkDeallocateStack(mem);
     }
-
-    void* nodes = m_nodes.data;
-    for (int ax = 0; ax < 3; ++ax) {
-        if (madd > 1) Sort_QuickSortU16Keys(baseM[ax], 0, madd - 1, 0);
+    if (m_numMarkers)
+    {
+        for (int i = 0; i < m_numMarkers; i++)
+        {
+            hkpBpNode& node = m_nodes[m_markers[i].m_nodeIndex]; node.max_y = hkUint16(node.max_y + numNew); node.max_z = hkUint16(node.max_z + numNew);
+        }
     }
-
-    B243_TlsAlloc* ta = (B243_TlsAlloc*)TlsGetValue(DAT_0195b754);
-    unsigned int sz = (oldCounts[0] * 4 + 0x10u) & ~0xfu;
-    void* scratch = (ta->m_cur + sz <= ta->m_end) ? (ta->m_cur += sz, ta->m_cur - sz) : ta->vf14(sz);
-
-    for (int ax = 0; ax < 3; ++ax) hk_00b1f2a0(nodes, oldCounts[ax], madd, ax, scratch);
-
-    ta = (B243_TlsAlloc*)TlsGetValue(DAT_0195b754);
-    ta->m_cur = (unsigned char*)scratch;
-    if (scratch == ta->m_base) ta->vf18(scratch);
-
-    for (int i = 0; i < m_numDirty; ++i) {
-        unsigned short idx = *(unsigned short*)(m_dirty + i * 16);
-        short* s = (short*)((char*)m_nodes.data + idx * 16);
-        s[2] += (short)madd;
-        s[3] += (short)madd;
+    {
+        int numNodes = m_nodes.getSize();
+        int numBytes = numNodes >> 3;
+        hkUint32* bitField = hkAllocateStack<hkUint32>((numNodes >> 5) + 8);
+        clearMemory16(bitField, numBytes);
+        { for (int i = 0; i < numObjects; i++) flipBit(bitField, oldNumNodes + i); }
+        beginOverlapBitField1Axis(bitField, newPairs, true);
+        hkDeallocateStack(bitField);
     }
-
-    int total = m_nodes.size;
-    ta = (B243_TlsAlloc*)TlsGetValue(DAT_0195b754);
-    unsigned int bsz = (((total >> 5) * 4) + 0x30u) & ~0xfu;
-    unsigned int* bits = (unsigned int*)((ta->m_cur + bsz <= ta->m_end) ? (ta->m_cur += bsz, ta->m_cur - bsz) : ta->vf14(bsz));
-
-    int qwords = total >> 7;
-    unsigned int* p = bits;
-    for (int i = qwords; i >= 0; --i) {
-        p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0;
-        p += 4;
-    }
-
-    for (int i = 0; i < n; ++i) {
-        int id = oldNodes + i;
-        bits[id >> 5] ^= (1u << (id & 31));
-    }
-
-    hk_00b238d0(bits, outPairs, true);
-
-    ta = (B243_TlsAlloc*)TlsGetValue(DAT_0195b754);
-    ta->m_cur = (unsigned char*)bits;
-    if (bits == (unsigned int*)ta->m_base) ta->vf18(bits);
 }
