@@ -1,4 +1,6 @@
-// STATUS: 16.8% 194B vs 202B; only 4 instructions differ: the original copies alpha (fld st(0)) before each loop; RTM-like
+// COMPILER: RTM
+// STATUS: MATCH
+// DOES: [Physics] Adds each pair of neighbouring samples, scaled by a factor, onto the output samples; the last one counts double.
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // FUNCTION: 00aa1bc0
 void hk_00aa1bc0(float alpha, const float* src, float* dst, int n) {

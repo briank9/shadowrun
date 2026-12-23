@@ -1,4 +1,5 @@
-// STATUS: 28.4% plain stock setInBodySpace, 22 masked differences; RTM compiler (mov reg,1 and mov reg,2 in calculatePerpendicularVector where SP1 gives lea), not installed here
+// COMPILER: RTM
+// STATUS: 97.2% with VS2005 RTM (was 28.4% with SP1); the index constants are right now, left: x87 differences
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Sets up a hinge between two bodies from pivots and axes, and builds the two missing perpendicular axes for each body.
 #include <math.h>

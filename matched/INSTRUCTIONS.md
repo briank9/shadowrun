@@ -3828,3 +3828,4 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `mov reg,imm` in the original where ours has `lea reg,[known reg+n]`, in Havok code -> `// COMPILER: RTM` first; it was the whole fix for 00b2d840, 00a672a0 and 00b15670.
 - A STATUS or note that mentions RTM does not switch the compiler: search with `grep '^// COMPILER: RTM'`, and rescore old notes, they may be out of date (00a672a0 already matched).
 - Sphere against capsule: `getClosestPoints` and its static twin share one source; the twin is a `static` member (plain `ret` instead of `ret 0x10`) (00a7f7b0, 00a7fc40, from 00a80780).
+- 18 files whose notes only mentioned RTM were rescored with the real line: 00aa1bc0 and 00ae1060 -> 100%, 00abb700 28.4 -> 97.2%, 00b3b800 26.3 -> 93.7%, 00b5c2e0 55.5 -> 77.0%; 00a677c0, 00a9e7f0, 00ae16a0 score lower as they stand. `fld st(0)` copies of a scalar before each loop are another RTM sign (00aa1bc0).

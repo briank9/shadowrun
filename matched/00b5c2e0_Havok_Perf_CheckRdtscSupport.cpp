@@ -1,4 +1,5 @@
-// STATUS: 55.5% every instruction group right; the solver input and output objects have swapped stack slots, about 15 instructions of x87 order open; `cmp [esp+1c],0` where SP1 reuses a zero register, so probably an RTM object
+// COMPILER: RTM
+// STATUS: 77.0% with VS2005 RTM (was 55.5% with SP1); the solver input and output objects have swapped stack slots, x87 order
 // FLAGS: /O2 /Gy /EHs-c-
 // DOES: [Physics] Checks what a character is standing on: runs the movement solver with a small downward speed and averages the normals and speeds of the surfaces it touches.
 // NAME: hkCharacterProxy::checkSupport

@@ -1,4 +1,6 @@
-// STATUS: 12.8% RTM: mov r,imm for the perpendicular-vector indices where SP1 gives lea; plain source, no variants
+// COMPILER: RTM
+// STATUS: MATCH
+// DOES: [Physics] Solves one contact point between two bodies and returns the impulse.
 // FLAGS: /O2 /Gy /GS-
 #include <math.h>
 typedef float hkReal;

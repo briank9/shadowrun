@@ -1,5 +1,6 @@
-// STATUS: 30.0% RTM sign: one instruction left, orig mov edx,2 where SP1 gives lea edx,[edi+2] (2 bytes shorter, shifts the rest); hkpGskCache::initTriangle, every other instruction is equal. Not tested with COMPILER: RTM (not installed here)
-// NOTE: compiler evidence (Dec 23): the original has no constant built with lea from a known register in 0x00a40000-0x00bc0000 (about 11,800 functions), the SP1-built game code has about 100, so this library code is very likely VS2005 RTM. 68 more source forms under SP1 did not give the original form. RTM itself is not tested for this file.
+// COMPILER: RTM
+// STATUS: MATCH
+// DOES: [Physics] Fills the collision cache with starting points for a triangle; extruded triangles use the general setup.
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 typedef unsigned short hkUint16;
