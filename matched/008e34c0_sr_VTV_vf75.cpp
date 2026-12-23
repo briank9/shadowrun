@@ -1,4 +1,8 @@
-// STATUS: 70.5% code shape identical; scratch registers eax/ecx/edx rotated from the g_net load onward (one byte longer mov edx,[abs])
+// STATUS: MATCH
+// DOES: [Vehicle] Resets the object: caps its value, clears its state, sends a message, posts the team order event and ticks its children.
+// NOTE: Tn(x) = x ? x : x on g_msgTarget is a no-code knob that shifts the scratch registers after the call. __declspec(noalias) on ChildSrc::Get is a second no-code knob.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+#include <iso646.h>
 namespace std {
 class exception {
 public:
@@ -16,28 +20,30 @@ public:
 };
 }
 
-void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);   // 0x4665d0
+void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap); // 0x4665d0
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
-extern void* g_heap;                               // 0x1942e4c
+extern void* g_heap; // 0x1942e4c
 void __stdcall Ordinal_5020(unsigned int, unsigned int, unsigned int*);
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);
 
+template<class X> __forceinline X Tn(X x) { return x ? x : x; }
 struct Pair {
   int a, b;
+  bool operator!=(const Pair& o) const { return a != o.a or b != o.b; }
   bool operator==(const Pair& o) const { return a == o.a && b == o.b; }
 };
-extern Pair g_NoTeam;                              // 0x1277b08
+extern Pair g_NoTeam; // 0x1277b08
 struct Kind { int v; Kind(); Kind(const Kind& o); };
-void __cdecl Order_Callback();                     // 0x7fc340
+void __cdecl Order_Callback(); // 0x7fc340
 
 struct Entry {
   char pad_0[0x8e];
-  bool active;                                     // +0x8e
+  bool active; // +0x8e
   char pad_8f[0xa0 - 0x8f];
-  float fa0;                                       // +0xa0
-  float maxVal;                                    // +0xa4
+  float fa0; // +0xa0
+  float maxVal; // +0xa4
   char pad_a8[0xf0 - 0xa8];
-  Pair team;                                       // +0xf0
+  Pair team; // +0xf0
   bool Active() const { return active; }
   Pair* Team() { return &team; }
 };
@@ -62,12 +68,12 @@ union FU { float f; unsigned u; };
 __forceinline unsigned Enc(unsigned v, unsigned k) { return (~k & v) | (~v & k); }
 __forceinline unsigned Bits(float f) { FU c; c.f = f; return c.u; }
 struct SecureFloat {
-  unsigned int key;        // +0x00
-  bool secure;             // +0x04
+  unsigned int key; // +0x00
+  bool secure; // +0x04
   char pad_5[0x7];
-  unsigned int blobA;      // +0x0c
-  unsigned int blobB;      // +0x10
-  unsigned int masked;     // +0x14
+  unsigned int blobA; // +0x0c
+  unsigned int blobB; // +0x10
+  unsigned int masked; // +0x14
   float Get() {
     if (secure) {
       float v;
@@ -89,23 +95,22 @@ struct SecureFloat {
 
 struct Mat { int m[12]; };
 struct Target { char pad_0[0x90]; Mat f90; const Mat& Xf() const { return f90; } };
-struct Ref { Target* Get(); };                     // 0x4ce200
+struct Ref { Target* Get(); }; // 0x4ce200
 struct Net { char pad_0[0x10d]; bool enabled; bool Enabled() const { return enabled; } };
-extern Net* g_net;                                 // 0x1279074
-inline Net* GetNet() { return g_net; }
+extern Net* g_net; // 0x1279074
 struct Clock { char pad_0[0x30]; double now; };
-extern Clock* g_clock;                             // 0x126deec
+extern Clock* g_clock; // 0x126deec
 struct Msg { int pad_0; int type; int a; int b; unsigned short id; };
-extern Msg* g_msg;                                 // 0x1279278
-extern void* g_msgTarget;                          // 0x1279268
-void __cdecl EventDispatcher_Broadcast(Msg* m, void* t);   // 0x4efe20
+extern Msg* g_msg; // 0x1279278
+extern void* g_msgTarget; // 0x1279268
+void __cdecl EventDispatcher_Broadcast(Msg* m, void* t); // 0x4efe20
 inline void SendMsg(int type, unsigned short id) {
   Msg* m = g_msg;
   m->type = type;
   m->a = 0;
   m->b = 0;
   m->id = id;
-  EventDispatcher_Broadcast(m, g_msgTarget);
+  EventDispatcher_Broadcast(m, Tn(g_msgTarget));
 }
 
 struct OrderFormsrEvent {
@@ -114,9 +119,9 @@ struct OrderFormsrEvent {
   virtual void v3(); virtual void v4(); virtual void v5();
   virtual void SetTarget(int t);
   char pad_4[0x80];
-  int color;                                       // +0x84
+  int color; // +0x84
   char pad_88[0x78];
-  OrderFormsrEvent(const Pair& team, const Kind& kind, int n, int a, const Mat& m, int b, int c, void (__cdecl* cb)());  // 0x7f9f50
+  OrderFormsrEvent(const Pair& team, const Kind& kind, int n, int a, const Mat& m, int b, int c, void (__cdecl* cb)()); // 0x7f9f50
   static void* operator new(unsigned size) {
     void* p = Mem_AllocWithTlsHeap(size, g_heap);
     if (p == 0) throw std::bad_alloc();
@@ -125,56 +130,56 @@ struct OrderFormsrEvent {
   static void operator delete(void* p) { Mem_FreeOrRelease(p, g_heap); }
 };
 
-struct Anim { void Update(int k); };               // 0x8c8010
-struct StateHnd { void ResetStateFlags(int); };    // 0x7fb8d0
-struct Child { void Tick(); };                     // 0x97aee0
+struct Anim { void Update(int k); }; // 0x8c8010
+struct StateHnd { void ResetStateFlags(int); }; // 0x7fb8d0
+struct Child { void Tick(); }; // 0x97aee0
 struct ChildList { int d; Child** begin; Child** end; };
-struct ChildSrc { __declspec(noalias) ChildList Get(); };              // 0x8e28a0
+struct ChildSrc { __declspec(noalias) ChildList Get(); }; // 0x8e28a0
 
 #define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 namespace sr {
 struct VTV;
 }
-bool __stdcall Query_IsSpecialTypeFlag(sr::VTV* v);   // 0x71f370
+bool __stdcall Query_IsSpecialTypeFlag(sr::VTV* v); // 0x71f370
 #pragma pack(push, 4)
 namespace sr {
 struct VTV {
   V16(a0) V16(a1)
   V4(b0)
   virtual void v24(); virtual void v25();
-  virtual int Make(VTV* a, VTV* b, int c, int d, int e, int f, int g, int h);   // 0x98
+  virtual int Make(VTV* a, VTV* b, int c, int d, int e, int f, int g, int h); // 0x98
   V4(c0) V4(c1) V4(c2) V4(c3)
-  virtual void Order(int a, int b);                // 0xdc
+  virtual void Order(int a, int b); // 0xdc
   V16(d0) V16(d1) V16(d2) V16(d3)
-  virtual void Refresh();                          // 0x1e0
+  virtual void Refresh(); // 0x1e0
   V16(e0) virtual void e10();
-  virtual void Begin();                            // 0x228
-  unsigned short id;                               // +0x04
+  virtual void Begin(); // 0x228
+  unsigned short id; // +0x04
   char pad_6[0x1c - 0x6];
-  unsigned h;                                      // +0x1c
+  unsigned h; // +0x1c
   char pad_20[0x60 - 0x20];
-  Ref ref;                                         // +0x60
+  Ref ref; // +0x60
   char pad_61[0x78 - 0x61];
-  int mode;                                        // +0x78
+  int mode; // +0x78
   char pad_7c[0x80 - 0x7c];
-  int color;                                       // +0x80
+  int color; // +0x80
   char pad_84[0xa8 - 0x84];
-  float fa8;                                       // +0xa8
+  float fa8; // +0xa8
   char pad_ac[0xbc - 0xac];
-  StateHnd state;                                  // +0xbc
+  StateHnd state; // +0xbc
   char pad_bd[0xd4 - 0xbd];
-  ChildSrc children;                               // +0xd4
+  ChildSrc children; // +0xd4
   char pad_d5[0x238 - 0xd5];
-  unsigned hAnim;                                  // +0x238
+  unsigned hAnim; // +0x238
   char pad_23c[0x284 - 0x23c];
-  SecureFloat val;                                 // +0x284
+  SecureFloat val; // +0x284
   char pad_29c[0x2f8 - 0x29c];
-  double stamp;                                    // +0x2f8
+  double stamp; // +0x2f8
   char pad_300[0x340 - 0x300];
-  bool flag340;                                    // +0x340
-  Kind MakeKind();                                 // 0x8de190
-  void Reset();                                    // 0x8dc8c0
+  bool flag340; // +0x340
+  Kind MakeKind(); // 0x8de190
+  void Reset(); // 0x8dc8c0
   void SetStamp(double t) { stamp = t; }
   void vf75(int unused);
 };
@@ -189,8 +194,8 @@ void VTV::vf75(int unused) {
   Refresh();
   SetStamp(g_clock->now);
   SendMsg(9, id);
-  bool on = g_net->Enabled();
-  if ((on || !Query_IsSpecialTypeFlag(this)) && e->Active()) {
+  bool on = g_net->Enabled(); if ((on or
+ !Query_IsSpecialTypeFlag(this)) && e->Active()) {
     if (mode == 1) Order(2, 0);
     flag340 = true;
     fa8 = e->fa0;

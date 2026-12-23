@@ -1,0 +1,1 @@
+007bf580	99.9%	812	573	/O2 /Gy /EHsc /arch:SSE2	improved from 81.9%: second filter compares with -1; knob: _WriteBarrier() in the loop advance (no instruction); open: one instruction, test eax,eax instead of test ebp,ebp at the end of the second loop

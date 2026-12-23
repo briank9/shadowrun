@@ -1,11 +1,13 @@
-// STATUS: 37.3% everything after the speed branch matches (offset by 1 row); the compiler hoists the shared vptr/vf19c load of both flag branches above the je (orig keeps them in each branch, branch 1 with eax/edx)
+// STATUS: MATCH
+// DOES: [AI] Patrol state update: sets the actor's speed from the current path point, advances the wait timer and starts the next move once it runs out.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // sr::State_Patrol::vf32: base vf32; when active, sets the patrol actor's speed from the current path point
 // (vf228 or vf224), advances the wait timer and, once it runs out, starts a move to the current point.
 struct PatrolTmp {
   int x;
   int a, b, c, d, e;
   PatrolTmp() : a(0), b(0), c(0), d(0), e(0) {}
-  ~PatrolTmp();                                  // 0x599460
+  ~PatrolTmp(); // 0x599460
 };
 struct R { int v; R(); R(const R& o); };
 struct Vec3 { float x, y, z; Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
@@ -13,12 +15,12 @@ struct Info { char pad_0[0x24]; int f24; };
 struct Elem { char pad_0[0xc]; Vec3 p; char pad_18[0x24 - 0x18]; float f24; };
 struct Path {
   char pad_0[0x1c8];
-  Elem** first;                                  // +0x1c8
+  Elem** first; // +0x1c8
 };
-struct Hp { Path* Lookup(); };                   // 0x586010
+struct Hp { Path* Lookup(); }; // 0x586010
 struct Move {
-  bool IsBusy();                                 // 0x5f0500
-  void Start(int* a, float* b, int c, const R& r, PatrolTmp* t, float f, int x, int y, int z);    // 0x5f0140
+  bool IsBusy(); // 0x5f0500
+  void Start(int* a, float* b, int c, const R& r, PatrolTmp* t, float f, int x, int y, int z); // 0x5f0140
 };
 struct Flags { char pad_0[0x16e]; char b16e; };
 struct Speeds { virtual void s0(); virtual void s1(); };
@@ -168,11 +170,11 @@ struct Actor {
   virtual void v154b();
   virtual void Fill(PatrolTmp* t);
   char pad_4[0x1d8 - 4];
-  Flags* flags;                                  // +0x1d8
+  Flags* flags; // +0x1d8
   char pad_1dc[0x218 - 0x1dc];
   Vec3 v218; float f224;
-  Move* GetMove();                               // 0x5bdcd0
-  float Elapsed();                               // 0x5c6d70
+  Move* GetMove(); // 0x5bdcd0
+  float Elapsed(); // 0x5c6d70
 };
 struct Tbl {
   virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3(); virtual void t4(); virtual void t5();
@@ -181,25 +183,25 @@ struct Tbl {
   virtual void t18(); virtual void t19(); virtual void t20(); virtual void t21(); virtual void t22(); virtual void t23();
   virtual void t24(); virtual void t25(); virtual void t26(); virtual void t27(); virtual void t28(); virtual void t29();
   virtual void t30(); virtual void t31(); virtual void t32(); virtual void t33(); virtual void t34();
-  virtual float Get(int k, int v);               // +0x8c
+  virtual float Get(int k, int v); // +0x8c
 };
-extern Tbl* g_tbl;                               // 0x1277b7c
-extern float g_Half;                             // 0xf1af88 (0.5f)
-extern float g_Wait;                             // 0xf3064c (60.0f)
-struct Hnd { unsigned h; Actor* Get(); };                    // 0x598870
-struct StateBase { void vf32(); };               // 0x5b7db0
+extern Tbl* g_tbl; // 0x1277b7c
+extern float g_Half; // 0xf1af88 (0.5f)
+extern float g_Wait; // 0xf3064c (60.0f)
+struct Hnd { unsigned h; Actor* Get(); }; // 0x598870
+struct StateBase { void vf32(); }; // 0x5b7db0
 namespace sr {
 struct State_Patrol : StateBase {
   char pad_0[0x20];
-  Hnd handle20;                                  // +0x20
+  Hnd handle20; // +0x20
   char pad_24[0x28 - 0x24];
-  char active;                                   // +0x28
+  char active; // +0x28
   char pad_29[0x30 - 0x29];
-  float speed;                                   // +0x30
+  float speed; // +0x30
   char pad_34[0x4c - 0x34];
-  float timer;                                   // +0x4c
-  float wait;                                    // +0x50
-  int field54;                                   // +0x54
+  float timer; // +0x4c
+  float wait; // +0x50
+  int field54; // +0x54
   bool vf32();
 };
 
@@ -209,19 +211,11 @@ bool State_Patrol::vf32() {
   if (active) {
     Actor* act = handle20.Get();
     int idx = field54;
-    if (act->flags->b16e) {
-      Elem* el = act->GetHandlePtr()->Lookup()->first[idx];
-      float f = el->f24;
-      int v = act->V154();
-      float s = g_tbl->Get(3, v) * speed;
-      act->SetSpeed2(s * f, 0);
-    } else {
-      Elem* el = act->GetHandlePtr()->Lookup()->first[idx];
-      float f = el->f24;
-      int v = act->V154();
-      float s = g_tbl->Get(3, v) * speed;
-      act->SetSpeed(s * f);
-    }
+    Flags* fl = act->flags;
+    if (fl->b16e)
+    { Elem* el = act->GetHandlePtr()->Lookup()->first[idx]; float f = el->f24; int v = act->V154(); float s = g_tbl->Get(3, v) * speed; act->SetSpeed2(s * f, 0); }
+    else
+    { Elem* el = act->GetHandlePtr()->Lookup()->first[idx]; float f = el->f24; int v = act->V154(); float s = g_tbl->Get(3, v) * speed; act->SetSpeed(s * f); }
     if (!act->GetMove()->IsBusy())
       timer += act->Elapsed();
     if (timer > wait) {
