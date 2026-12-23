@@ -1,4 +1,6 @@
-// STATUS: 66.8% code shape matches; stack slots differ: cam spill not sharing the WS slot (orig [esp+0x14]), Map temp shares it instead -> r/pt offsets +8 and an extra loop-align pad
+// STATUS: MATCH
+// DOES: [HUD] Shows the tracked hologram's value as whole'tenths, with its icons, at the projected screen position.
+// NAME: sr::HUDHologram::vf0F
 struct Vec2 {
     float x, y;
     Vec2() {}
@@ -62,8 +64,6 @@ struct SpriteVec {
     int GetCount();                                              // 0x8fcd10
 };
 
-extern const float g_negOne;    // 0xf0df24
-extern const float g_minVal;    // 0xf0b114
 
 namespace sr {
 struct HUDElement {
@@ -106,22 +106,23 @@ void HUDHologram::vf0F()
     Vec3 pos = e->GetPosition();
     if (!(r.x > 0.0f)) return;
     Vec3 mx, mn;
-    if (!cam->Project(&pos, &mn, &mx)) return;
-    WS str;
-    int i = (int)r.x;
-    FormatWideStringAlloc(&str, L"%d.%d", i, (int)((r.x - (float)i) * 10.0));
-    r = scr->Map(Vec2(mx.x, mx.y));
-    Vec2 pt;
-    pt.x = fc0 + r.x;
-    pt.y = fc4 + r.y;
-    int n = sprites.GetCount();
-    for (int k = 0; k < n; k++)
-        sprites.begin[k]->Draw(&pt, owner, g_negOne);
-    pt.x = fd0 + r.x;
-    pt.y = fd4 + r.y;
-    Vec2 size;
-    owner->GetScaledVelocity(1, &str, &size, 1.0f);
-    pt.y = pt.y - size.y;
-    owner->Add(1, &pt, &str, &fb0, 0, 1.0f);
+    if (cam->Project(&pos, &mn, &mx)) {
+        WS str;
+        int i = (int)r.x;
+        FormatWideStringAlloc(&str, L"%d'%d", i, (int)((r.x - (float)i) * 10.0));
+        r = scr->Map(Vec2(mx.x, mx.y));
+        Vec2 pt;
+        pt.x = fc0 + r.x;
+        pt.y = fc4 + r.y;
+        int n = sprites.GetCount();
+        for (int k = 0; k < n; k++)
+            sprites.begin[k]->Draw(&pt, owner, -1.0f);
+        pt.x = fd0 + r.x;
+        pt.y = fd4 + r.y;
+        Vec2 size;
+        owner->GetScaledVelocity(1, &str, &size, 1.0f);
+        pt.y = pt.y - size.y;
+        owner->Add(1, &pt, &str, &fb0, 0, 1.0f);
+    }
 }
 }

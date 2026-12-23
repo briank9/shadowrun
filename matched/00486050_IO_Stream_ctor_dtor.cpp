@@ -1,4 +1,5 @@
-// STATUS: 56.2% - stream stack reuse, reference-count call registers and cleanup order differ
+// STATUS: MATCH
+// DOES: [Data] Opens a resource package: checks the signatures in its .toc file, reads its block and record tables and opens the matching .data file.
 typedef unsigned char Byte;
 struct FileTime { unsigned low, high; };
 extern "C" {
@@ -75,10 +76,10 @@ struct LogSlot {
     void WriteInt(LogStream* s, int v);              // 0x471e30
 };
 
-__forceinline void Emit(LogSlot* q, const String* n, int v)
+__forceinline void Emit(LogSlot* q, const String* n, int v, LogObj* o)
 {
     LogStream* s = 0;
-    if (q->Enabled2()) {
+    if ((o->f9 || o->fa || o->fb) && q->level >= o->f6c) {
         s = q->Begin(0x6a);
         if (s) {
             q->WriteStr(s, n);
@@ -101,6 +102,7 @@ template<class T> struct Array {
     T* data;
     int capacity;
     __forceinline void Resize(int n) { ResizeKeep(n, n); }
+    T* Get() const { return data; }
     unsigned Bytes() const { return capacity * sizeof(T); }
     __forceinline void ResizeKeep(int n, int keep) {
         if (n == capacity) return;
@@ -156,6 +158,7 @@ Stream& operator>>(Stream&, int&);                           // 0x46d960
 Stream& operator>>(Stream&, unsigned&);                      // 0x46d980
 struct DynamicStream : Stream {
     unsigned capacity;
+    unsigned f20;                                            // never accessed here; the frame shows the size 0x24
     DynamicStream(unsigned);                                 // 0x490070
     virtual ~DynamicStream();                                // 0x490210
 };
@@ -163,10 +166,6 @@ struct Volume {
     char pad[0x4c];
     bool Open(const Path&, Context*, unsigned, Block*, int);   // 0x498970
     void AllocBlocks(int);                                   // 0x49a0d0
-};
-struct TableReader {
-    Stream in;
-    TableReader(Byte* p, int n) : in(p, n, 0) {}
 };
 struct Resource;
 struct Record;
@@ -192,11 +191,11 @@ struct Resource {
     char pad138[0x28];
     Byte signature[128];
     FileTime modified;
-    bool Open(Context* ctx, const String& id, int access);
+    bool Open(Context* ctx, const String& id, int access, int);
 };
 
 // FUNCTION: 00486050
-bool Resource::Open(Context* ctx, const String& id, int access)
+bool Resource::Open(Context* ctx, const String& id, int access, int)
 {
     ready = false;
     mode = access;
@@ -211,18 +210,26 @@ bool Resource::Open(Context* ctx, const String& id, int access)
             g_resourceLog = &slot;
             CritSection_ReleaseRef();
         }
-        if (g_resourceLog->Enabled())
-            Emit(g_resourceLog, &id, (int)this);
+        {
+            LogSlot* const& q = g_resourceLog;
+            LogObj* o = q->obj;
+            if ((o->f9 || o->fa || o->fb) && q->level >= o->f6c)
+                Emit(q, &id, (int)this, o);
+        }
 
         void* file = w_CreateFileW(toc, 0x80000000, 1, 0, 3, 0x08000000, 0);
-        FileTime time = {0, 0};
+        FileTime time;
+        time.low = time.high = 0;
         GetFileTime(file, 0, 0, &time);
         modified = time;
         unsigned size = GetFileSize(file, 0);
         if (size <= 0x6400000) {
             DynamicStream s(size);
+            Byte* table;
+            {
             unsigned bytesRead;
-            if (!ReadFile(file, s.pos, size, &bytesRead, 0) || bytesRead != size) goto failure;
+            int ok = ReadFile(file, s.pos, size, &bytesRead, 0);
+            if (ok == 0 || bytesRead != size) goto failure;
             Stream& stream = s;
             stream.Seek(0);
             s.status = -20;
@@ -242,8 +249,10 @@ bool Resource::Open(Context* ctx, const String& id, int access)
                 } else {
                     Stream h(raw, 44, 4);
                     Stream& header = h;
-                    header.Read(&version, 4) >> entries >> chunkSize;
-                    header.Read(guid, 16) >> blockCount >> tableBytes >> format;
+                    Stream& r1 = header.Read(&version, 4);
+                    r1 >> entries >> chunkSize;
+                    Stream& r2 = header.Read(guid, 16);
+                    r2 >> blockCount >> tableBytes >> format;
                 }
             }
             if (format != 0x62737364) goto failure;
@@ -266,55 +275,50 @@ bool Resource::Open(Context* ctx, const String& id, int access)
                 if (s.Remaining() < hashes.Bytes()) goto failure;
                 s.Read(hashes.data, hashes.Bytes());
             }
-            {
-                Byte* table = new (g_resourceHeap) Byte[tableBytes];
-                if (s.Remaining() < (unsigned)tableBytes) goto freeTable;
-                s.Read(table, tableBytes);
-                {
-                    unsigned signedBytes = s.Offset();
-                    if (s.Remaining() < 128) goto freeTable;
-                    s.Read(signature, 128);
-                    unsigned offset = s.Offset();
-                    s.Reset();
-                    if (!Crypto_VerifySignature(s.pos, signedBytes, signature)) goto freeTable;
-                    if (format == 0x62737364) {
-                        s.Seek(offset);
-                        if (s.Remaining() < 128) goto freeTable;
-                        s.Read(extraSignature, 128);
-                        if (s.Remaining() < 4) goto freeTable;
-                        if (magic == 0x31727273)
-                            s.Swap(&extraCount, 4, 4);
-                        else
-                            s.Read(&extraCount, 4);
-                        extra.Resize(extraCount);
-                        if (s.Remaining() < extra.Bytes()) goto freeTable;
-                        s.Read(extra.data, extra.Bytes());
-                    }
-                    records.Resize(entries);
-                    TableReader reader(table, tableBytes);
-                    if (!F003(this, &reader.in, LoadRecord, FindRecord)) goto freeTable;
-                    {
-                        Path data = g_resolver->Resolve(name + ".data");
-                        opened = volume.Open(data, ctx, access == 3 ? 0xc0000000 : 0x80000000,
-                                             blocks.data, blockCount);
-                        if (opened && !access) volume.AllocBlocks(chunkSize);
-                        Wrap_FreeParam1(table);
-                        CloseHandle(file);
-                        goto checkOpen;
-                    }
-                }
-            freeTable:
-                Wrap_FreeParam1(table);
+            table = new (g_resourceHeap) Byte[tableBytes];
+            if (s.Remaining() < (unsigned)tableBytes) goto freeTable;
+            s.Read(table, tableBytes);
+            unsigned signedBytes = s.Offset();
+            if (s.Remaining() < 128) goto freeTable;
+            s.Read(signature, 128);
+            unsigned offset = s.Offset();
+            s.Reset();
+            if (!Crypto_VerifySignature(s.pos, signedBytes, signature)) goto freeTable;
+            if (format == 0x62737364) {
+                s.Seek(offset);
+                if (s.Remaining() < 128) goto freeTable;
+                s.Read(extraSignature, 128);
+                if (s.Remaining() < 4) goto freeTable;
+                if (magic == 0x31727273)
+                    s.Swap(&extraCount, 4, 4);
+                else
+                    s.Read(&extraCount, 4);
+                extra.Resize(extraCount);
+                if (s.Remaining() < extra.Bytes()) goto freeTable;
+                s.Read(extra.data, extra.Bytes());
             }
+            records.Resize(entries);
+            Stream reader(table, tableBytes, 0);
+            if (!F003(this, &reader, LoadRecord, FindRecord)) goto freeTable;
+            Path data = g_resolver->Resolve(name + ".data");
+            opened = volume.Open(data, ctx, access == 3 ? 0xc0000000 : 0x80000000,
+                                 blocks.Get(), blockCount);
+            if (opened && !access) volume.AllocBlocks(chunkSize);
+            Wrap_FreeParam1(table);
+            CloseHandle(file);
+            goto checkOpen;
+            }
+        freeTable:
+            Wrap_FreeParam1(table);
         failure:
             CloseHandle(file);
             ShowFatalMessageAndExit();
             return false;
         }
     checkOpen:
-        if (opened) return opened;
+        ;
     }
-    if (access == 3) opened = true;
+    if (!opened && access == 3) opened = true;
     return opened;
 }
 }

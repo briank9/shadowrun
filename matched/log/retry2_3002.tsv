@@ -1,0 +1,1 @@
+00486050	100.0	1274	38	default	improved from 56.2%: MATCH. ret 0x10 = 4th (unused) argument; all locals in one block with goto labels outside it keeps two Stream slots apart; DynamicStream is 0x24 bytes; blocks.Get() accessor on one call argument fixed registers; if (!opened && access == 3) fixed the last slots; int ok = ReadFile() gave cmp eax,ebx. constcheck OK
