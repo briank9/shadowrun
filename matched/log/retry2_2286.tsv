@@ -1,0 +1,1 @@
+00610be0	100.0	240	1	default	improved from 7.4%: MATCH on first compile; rewritten from the asm (old draft had the wrong model); quat-to-matrix from twins 009617a0/0088e610, Entity base from 00529fb0; constcheck and refcheck clean

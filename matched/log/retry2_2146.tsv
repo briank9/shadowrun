@@ -1,0 +1,1 @@
+00a921e0	100.0	420	4	/O2 /Gy	improved from 7.0%: MATCH; twin 00a91730 loop body + hkInplaceArray + getNewCollisionAgent from 00a8e630; last x87 flip fixed by named T& in expandBy; constcheck and refcheck clean
