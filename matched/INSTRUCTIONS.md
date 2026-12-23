@@ -3595,3 +3595,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Source by Bryman360, whose note on the RTM sign was right (`mov r,imm` for 1 and 2 in calculatePerpendicularVector / buildOrthonormal, where SP1 gives `lea`). Use plain `int` index variables, `ok1 = 0;` BEFORE `min = 1;` (00a9c840, 64.7 -> 100% from that order alone).
 - Take out SP1 workarounds (short or char index variables, barriers) before you judge an RTM result.
 - Adding RTM alone did not help 00af9fa0, 00af3680, 00a67d20, 00a677c0, 00a803a0, 00a80780, 00a7f3e0, 00a9e7f0: their other workarounds were tuned under SP1 and need the plain stock form first.
+
+## LESSONS: AI MAP LOADER AND WEAPON FIRE (Dec 23; 005970e0 10.8 -> 100%, 008935f0 25.5 -> 38.3% with 249 -> 54 masked rows wrong)
+- Destructor tests `[mem]` and keeps a temporary array in memory -> `if (data) delete[] data;` (005970e0, 43.6 -> 100%). bad_alloc slots shared differently -> index directly, `nd[c] = data[c]`, not through a const reference.
+- 4 unused bytes after a 12-byte vector that shares its slot with a scalar -> the "scalar" is an 8-aligned 8-byte struct. Frame 0x10 too small with 8 to 12 dead bytes near the temporaries -> an inline function takes a small struct by value (008935f0).
+- z component of an update is the cached register -> update through `Vec3& r = origin`. Constant stored in the loop preheader -> initialise inside an explicit `if (i < count)` before the loop. `mov byte flag; mov [value]` with the value loaded earlier -> by-value setter (008935f0).
+- check.py compares by position: a slot on the wrong side of 0x80 adds or removes 3 bytes per access and shifts everything after it. In large functions fix early size drift before registers (`dr.py` in matched/scratch/hard_game11 prints the drift per region).
+- Give classes specific names (`AIMapEntry`, not `Entry`): a common name with a constructor or destructor clashes with another file's class and refcheck.py reports wrong targets.
+- OPEN, matched/scratch/hard_game11/notes.md: 008935f0, continue from resume_frame_ok.cpp or b52.pk 'm mref' (exact frame), not from the installed file.
