@@ -4,6 +4,118 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2559: retry2 1938,1941-1943,1947,1948,1952,1955: 14 matches, 4 improved
+
+- Lock guard on the global at 0x12790c4: `~Lock(){ Mgr* m = g_mgr; __assume(m != 0); GetWorldLock(m)->Leave(); }` gives `mov eax,[g]; lea ecx,[eax+0x130]`. If the function already holds the manager, give the first lock a constructor that takes it.
+- Handle table with `xor edx,edx; xor edi,edi; cmp; cmp`: copy the slot into a volatile local and compare tag and handle as unsigned __int64 (class in 006111d0).
+- Swapped slots of address-taken ints: do not reuse one variable. Use a block local or a literal bound to `const int&` for the short-lived values (006ef5a0).
+- Several one-byte class results in one function get separate slots under /EHsc. One shared local passed as the hidden result pointer puts them in one slot (008e9aa0).
+- Import address kept in ebx with literal `push 0`: `FN f = Tn(CreateDirectoryA);` (`Tn(x)` is `x ? x : x`). A plain local pointer is folded away and 0 takes ebx instead (0048beb0).
+- Join on the global heap argument, `Tn(g_heap)`, in the string destructor fixes the eax/ecx/edx rotation after it (0048beb0).
+- Havok flags: an hkBool class with `operator=(bool)` instead of unsigned char lets float constants and byte stores keep source order (00aaede0, 46.7% to 100%).
+
+## PR 2558: retry2 2290,2575,2620,2637: 4 of 4 matched
+
+- /O1: a local `Prop* p = &tl->props[j]` can cost a register and shift the whole loop. Writing `tl->props[j].x` at every use fixed `ebx`, the frame size and the reused parameter slot in 00b7e6c3 (48% to 78%, and 96% together with the next lesson).
+- `next = n - 1` instead of the existing variable `last` (same value) decides which register the downward loop index gets.
+- For a static function whose arguments arrive in registers, the parameter order decides which argument is pushed last.
+- A byte match can still have wrong constants: `qword 0.1` was really `(double)0.1f`. Always run constcheck after a MATCH.
+- If the vtable pointer is stored before the float member, the member belongs to the derived class and the base class has no data.
+- A wrong stack frame in Direct3D code came from open-coded get-surface/GetDesc/Release blocks. An inline helper with its own local pointer worked.
+- A named `int n = w * 4`, used for both the allocation size and the pitch, gives the shared `lea esi,[4*eax]`. Writing `w * 16` for the pitch does not (100% to 20%).
+- The order of `imul` factors followed the declaration order of the locals (`h` before `w`), not the order in the product.
+
+## PR 2557: retry2 2185,2354,2684,2701,2755,2779,2789: 3 matches, 4 improved
+
+- RTM sign, wider form: after a count-down loop SP1 knows the counter register is 0 and uses it (`lea r,[edi+16]`, `cmp mem,edi`), where the original has `mov r,16` or `cmp mem,0`. `mov edi,1` next to an `xor ecx,ecx` is not a sign; SP1 does that too (00b2dd10).
+- Loop values reloaded from their own stack home, while `w*w` and `0*w` are spilled as qwords: read the local object through a `const T* __restrict` (00b434c0).
+- x87 order in an inlined `setRotatedDir`: give each use (multiply, dot, add, cross) its own reference to the parameters at the top of the helper, then search their order. References declared later in the helper changed nothing (00b5e910).
+- One wrong x87 product early on: a second name used only in a later expression (`const hkVector4& ja = ji;`) fixed it at once, after 300 expression variants had failed (00b2dd10).
+- `len > max*max` with the length stored and reloaded, and max kept in a register: inline helper `isGreater(const float& a, const float& b) { return a > b*b; }` (00b5e410).
+- Two vectors share one slot in the original: put the first in its own `{}` block. Two result vectors that reuse older slots are new locals in a late block (00b5e410).
+- Print the list of wrong instructions for each variant, not only the count. It shows which option controls which product, and separate fixes can then be combined.
+
+## PR 2556: retry2 2707,2828: 2 improved (2.7 -> 99.3, 25.4 -> 98.4)
+
+- If the original keeps `fldz` on the x87 stack over a loop, write `w = 0.0f` in both arms of the identity/rotate branch, not once after it (00be0fa0: 38% to 57%).
+- Several arrays behind one header: compute each base directly from the header (`(char*)this + 0x14 + n * 0x40`), not from the previous array. In 00bf35d0 this also fixed the frame size and registers.
+- The declaration order of those base pointers sets the order of the address code. Inline accessors in the original order took 00bf35d0 from 11% to 82%.
+- Declare the index separately in each `for`. An `int i` shared by two loops stops the compiler from turning the first loop into a down-counter.
+- Swapping the operands of a product or sum mostly does nothing. Changing how one operand is accessed (`v.z` against `v(2)`) can flip just that pair.
+- Unused references act through their total count: adding one early changes pairs much later. Fix the structure first, then search counts and forms together.
+- A pointer store that lands too late can be moved by writing the preceding float store through a named reference (`float& w = jac->lin[0].w; w = err * tau;`). An unused 16-byte gap in the frame can be an unwritten first member of a local struct.
+
+## PR 2555: retry2 2492,2555,2566,2578,2641,2751,2791: 1 match, 5 improved
+
+- Objects passed directly as temporaries (`f(User(id))`, or `1` to a `const int&`) get their own stack slots, in a different order from named locals. In 0073d2e0 this gave the exact frame, where scoped locals shared slots.
+- The order of constructor stores shows the class layout. For id, then name, then the final vtable last: put the fields in a base class constructor and leave the derived constructor empty.
+- An argument built in place (`push ecx; mov eax,esp; mov [slot],esp; mov [eax],v`) means the class has its own copy constructor. A plain `push v` means an int or a trivial copy.
+- A getter in a call (`cache.Find(profile->Index())`) gives its temporary a separate slot. A named local shares one.
+- A range test as an inline predicate (`IsMouse(n)`) keeps the if body in source position. The same test written directly moves the body to the end (0076d4d0).
+- Indexing `data[i].field` directly, instead of through an `Entry&`, keeps the loop index in a register.
+- Several inlined table reads with one stack slot in the original: declare one volatile entry outside and share it. Write each result back into its own variable.
+- Test /EHsc against /EHa early, because it moves the unwind state stores.
+
+## PR 2554: retry2 2491,2778,2788: 3 improved
+
+- One inline helper used in two arms that compile differently: give each arm its own copy (00507d60: 122 to 63 differing instructions).
+- `b.y` and `b.z` copied to locals while `b.x` is read from memory removes the extra spill slot in the first clip arm.
+- `_ReadWriteBarrier()` before a write through a pointer can keep a loop offset in a register. Together with the split copies it took 00507d60 from 19% to 80.8%.
+- Shared `continue` tails merge only when the loop latch does real work, such as `for (;; node = next)` or `do ... while (node)`. A plain `for (;;)` keeps every copy. A hand-made `goto` label changes register allocation.
+- `comisd` against 1.0 needs an extern double constant, because the compiler narrows a literal `1.0` to a float `comiss` (007d7db0).
+- 008befb0 (98.0% now), from a separate attempt that was not finished: a local array `xs[3]` instead of three floats, `h` read between the two divisions and `int i = 0` straight after them cut the differing instructions from 99 to 35.
+
+## PR 2553: retry2 2248,2461,2474,2510,2704,2720: 6 improved
+
+- `for (int i = 0; i < 3; i++)` with walking pointers (`d++, jac++`) and the bodies read before the loop gives `mov [n],3` last in the prologue and `sub [n],1 / jne`, and fixed the prologue registers (00be2290, 00be2600). A hand-written `do {} while (--n)` stores the counter too early. The order of the increments at the loop end follows the source.
+- `(float)sqrt(a / b)` rounds once less than `float s = sqrtf(a / b)`.
+- Sums of two products: parentheses round one product, `(a * b) + c * d`, fix which product stays on the x87 stack without an extra store (00c09dc0: 43% to 76%).
+- Scalar times vector: take the scalar as `const float& m = body->invMasses.w`, not as a `float` copy. In 00bef750 this produced the missing `fld st(1)` copy and moved the score from 52.8% to 94.8%.
+- The order in which scaled vectors are stored shows the statement order (00bef750: body A before body B).
+- Two-row solvers: inline the matched one-row body twice, then try 1 to 4 unused references between the rows (00bf2ff0, 00c09dc0: exact length).
+
+## PR 2552: retry2 2190,2432,2524,2563,2682: 1 match, 4 improved
+
+- A local struct passed by reference whose fields get reloaded after every store: try `__declspec(noalias)` on the callee's declaration. In 00c1ea40 this gave the same code as a simple visible callee body (95 to 51 differing instructions).
+- Write `out.m_array[index].field` in full each time instead of taking a reference. The extra uses of `index` fixed registers, slots and size in 00c1ea40 (21% to 97%).
+- Static helpers get their register arguments from their own bodies. A realistic body of the callee in the same file gave the right calls. Pointer parameters that the function reassigns also matter: copying them to locals changed the convention.
+- `fstp [slot]; fld [slot]` marks a named float; a value that stays on the stack was never named. In 00c1d790, naming the squares and writing `(a + b) * (a + b)` twice instead of naming the sum took it from 55.9% to 98.4%.
+- Comparison direction follows source order: `limit >= value` and `value <= limit` compile differently.
+- Several result vectors that must not share slots with later locals belong in one struct (three cross products in 00c1e230: frame 0x54 to 0x64).
+- Index loops (`for (i < 4) (&x)[i] += ...`) in add4/sub4 can fix an operand order that written-out forms cannot. Test them together with 1 to 3 unused references before the call; neither alone matched 00c1c2c0.
+
+## PR 2551: retry2 1927,1928,1931-1934,1936,1937: 11 matches, 6 improved
+
+- The original's `mov esi, imm` for a critical section, reused for Leave, comes from a small lock class with an inlined destructor, not from explicit Enter/Leave calls (00b7f4bf).
+- Reading a global again (`if (table.count == 0)`, `Mem_Alloc(table.count * size)` after `n = table.count`) lowers the priority of `n`, so the pointer gets the register.
+- /O1: declaration order did not change the slots of two locals. Putting both in one local struct did (00ba8d95).
+- cl 13.10: `x -= 8; ...; x -= n` is folded into one subtraction. A never-true unsigned test `if (x < 0) return` between them emits no code and stops it.
+- cl 13.10: `res = 2` in else branches with one final return came much closer than several `return 2` (009b0cf0). `p = raw ? raw->Init() : 0` gave the right jump target where `if (raw) p = ...` did not (009a01f0).
+- /arch:SSE2: two adjacent 4-byte copies merge into a movq. Indexing both sides from the array (`a[i].x = a[i + 1].x`) kept them apart.
+- A plain `_ReadWriteBarrier()` straight after a load inside an inline getter pins that load. Between stores it also forces the reload of source members.
+- A vtable store between member initialisations: nested classes, a non-virtual base with the inits, a virtual class around it, and that class as a member of the outer class (004174a0).
+
+## PR 2550: retry2 2268,2588 and three follow-ups: 4 improved
+
+- A local passed by reference counts as escaping until every callee that receives it is defined in the file. One of two is not enough (00aff990: calcContact alone changed nothing, with findClosestPoint also defined three load-order sites matched).
+- The order in which doubles are created sets the operand order of all later matrix rows. Assigning y, x, z after the differences fixed three transforms at once.
+- `hkReal r = rs; STORE_FIRST(r); const double s = r;` gives `fstp [t]; fld [t]; fld [v]; fmul st,st(1)`, and lets equal tails merge.
+- Corner ids: copy the sign into a float first, then build an int mask in a small struct and narrow it only at the end. This solved all the sign mask code.
+- For `lea eax,[normal]` inside a loop, use a const reference for the test and a fresh reference for the copy.
+- `if (dot < 0.0f)` and `if (0.0f > dot)` compile differently. The first keeps the zero on the stack.
+- Rank variants by masked differences inside one region, with one helper copy per call site. The total score misleads until the frame size fits.
+
+## PR 2549: retry2 2767,2799,2817: 2 matches, 1 improved
+
+- For a "transform N points" loop, use the matched stock preamble first (00a52bc0: hkTransform copy constructor with four const locals, plus `transformPoints`). About 740 variants of an own version stalled at 83%; the stock text matched on its first grid (00b09360).
+- `hkVector4 n = *p` (default copy constructor) copies through integer registers, while a memberwise `operator=` gives fld/fstp. One function can contain both.
+- A loop counter kept in memory beside a moving pointer (`mov [esp+x],3 ... sub 1; jne`) comes from `p = arr; for (i = 0; i < 3; i++) { v = *p++; }`. With `arr[i]`, the counter is replaced by a pointer compare.
+- `setZero4` as `x = y = z = w = 0` stores w first; separate statements store x first.
+- `a = v >> s; a -= off;` as separate statements differs from `a = (v >> s) - off`. This took 00b34720 from 57% to 98%.
+- Two spilled locals with swapped stack slots: assign one to a variable already declared for other switch cases, so that it shares that slot.
+- 24-bit read in the order edx, eax, edx: joins on byte 1, on the 16-bit sum and on byte 3 together, `(J_((J_((int)p[0]) << 8) + p[1]) << 8) + J_((int)p[2])`.
+- In a VM loop, `for (;;) { op = *pc; if (m_hit) return; switch... }` matched, while `while (!m_hit)` did not. Binding `pc` and `q` as references to the parameters fixed the late load of the second one.
+
 ## PR 2548: retry2 2123,2310,2671,2747,2753,2805: 2 matches, 4 improved
 
 - `for (; --count >= 0; p++)` on the existing count variable keeps the constant 1 in a register across the loop (`mov edx,1; sub edi,edx; add [m],edx`). That is not an RTM sign (00b12170). The RTM sign is `mov r,imm` where SP1 gives `lea r,[r2+n]`.
