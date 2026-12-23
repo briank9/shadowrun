@@ -1,135 +1,125 @@
-// STATUS: 70.9% Logic, frame and everything outside the transform loop right; 4 bytes short.
-// Left: the original keeps two values on the x87 stack across the transform loop (c0.z and the constant 0), ours only one; c0 and c1 have swapped stack slots.
-// With 23 more named locals in the function (tested, not kept) the loop is right except 3 rows and those slots: 98.9%.
-// FLAGS: /O2 /Gy /GS-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c-
 // DOES: [Physics] Refines the closest features of two convex shapes with the penetration test: fills both point sets up to the same size, runs the test on their differences, removes duplicate vertices again, updates the local copies of the second shape's points and finds the closest edge pair.
 typedef float hkReal;
-struct __declspec(align(16)) hkVector4 {
-    hkReal x, y, z, w;
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {
-        x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w;
-    }
-    __forceinline hkVector4& operator=(const hkVector4& v) {
-        x = v.x; y = v.y; z = v.z; w = v.w;
-        return *this;
-    }
-    unsigned vertexId() const { return *(const unsigned*)&w & 0xc0ffffff; }
+struct hkMatrix3;
+struct hkTransform;
+__declspec(align(16)) struct hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  inline unsigned int id() const { return *(const unsigned int*)&w & 0xc0ffffff; }
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  inline hkReal& operator()(int i) { return (&x)[i]; }
+  inline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
+  __forceinline void setMin4(const hkVector4& a, const hkVector4& b) { x = a.x < b.x ? a.x : b.x; y = a.y < b.y ? a.y : b.y; z = a.z < b.z ? a.z : b.z; w = a.w < b.w ? a.w : b.w; }
+  __forceinline void setMax4(const hkVector4& a, const hkVector4& b) { x = a.x > b.x ? a.x : b.x; y = a.y > b.y ? a.y : b.y; z = a.z > b.z ? a.z : b.z; w = a.w > b.w ? a.w : b.w; }
+  __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+  __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
+  __forceinline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }
 };
-struct Point3 {
-    hkReal m[3];
-    __forceinline void load(const hkVector4& p) { m[0] = p.x; m[1] = p.y; m[2] = p.z; }
-    __forceinline const hkReal& operator[](int i) const { return m[i]; }
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline hkMatrix3() {}
+  __forceinline hkMatrix3(const hkMatrix3& other) { m_col0 = other.m_col0; m_col1 = other.m_col1; m_col2 = other.m_col2; }
+  inline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
+struct hkRotation : public hkMatrix3 { __forceinline hkRotation() {} };
 struct hkTransform {
-    hkVector4 c0, c1, c2, t;
+  hkRotation m_rotation;
+  hkVector4 m_translation;
+  inline hkTransform() {}
+  __forceinline hkTransform(const hkTransform& t) {
+    const hkVector4 r0 = t.m_rotation.getColumn(0);
+    const hkVector4 r1 = t.m_rotation.getColumn(1);
+    const hkVector4 r2 = t.m_rotation.getColumn(2);
+    const hkVector4 r3 = t.m_rotation.getColumn(3);
+    m_rotation.getColumn(0) = r0;
+    m_rotation.getColumn(1) = r1;
+    m_rotation.getColumn(2) = r2;
+    m_translation = r3;
+  }
+  inline hkVector4& getColumn(int i) { return (&m_rotation.m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_rotation.m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
-struct ClosestLineSegLineSegResult {
-    hkVector4 m_closestPointA;
-    hkVector4 m_closestAminusClosestB;
-    hkReal m_distanceSquared;
-};
-struct PenetrationOutput {
-    hkVector4 m_plane;
-    hkVector4 m_pointA;
-    hkVector4 m_pointB;
-};
-int closestLineSegLineSeg(const hkVector4& A, const hkVector4& dA, const hkVector4& B, const hkVector4& dB, ClosestLineSegLineSegResult& result);   // 0xaf8be0
-int penetrationTest(const void* shapeA, const void* shapeB, const hkTransform& aTb, hkReal tolerance, hkVector4* vertsA, hkVector4* vertsB, hkVector4* diffs, int* numVerts, PenetrationOutput& out);   // 0xb38dc0
-extern const hkReal g_penetrationTolerance;   // 0xf1d624
-
-struct __declspec(align(16)) GskPenetrationSimplex {
-    int m_dimA, m_dimB;
-    int pad_8[3];
-    int m_normalFlipped;      // +0x14
-    int pad_18[2];
-    hkVector4 m_vA[8];        // +0x20
-    hkVector4 m_vB[4];        // +0xa0, in the space of shape A
-    hkVector4 m_vBinB[4];     // +0xe0
-    hkVector4 m_normal;       // +0x120
-    ClosestLineSegLineSegResult m_closest;   // +0x130
-    void reduceToClosestEdges();   // 0xb07b90
-    void handlePenetration(const void* shapeA, const void* shapeB, const hkTransform& aTb);
-};
-
-// FUNCTION: 00b09360
-void GskPenetrationSimplex::handlePenetration(const void* shapeA, const void* shapeB, const hkTransform& aTb)
+__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+  d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
+  d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+  d(3) = 0;
+}
+__forceinline void transformPoints(const hkTransform& t, const hkVector4* vectorsIn, int numVectors, hkVector4* vectorsOut)
 {
-    int numVerts = 4;
-    if (m_dimB >= 3) {
-        if (m_dimB > 3) {
-            m_vA[3] = m_vA[0];
-        } else if (m_dimA > 1) {
-            m_vA[3] = m_vA[1];
-            m_vBinB[3] = m_vBinB[0];
-            m_vB[3] = m_vB[0];
-        } else {
-            numVerts = 3;
-        }
-        m_vA[1] = m_vA[0];
-        m_vA[2] = m_vA[0];
-    } else if (m_dimA >= 3) {
-        if (m_dimA > 3) {
-            m_vBinB[3] = m_vBinB[0];
-            m_vB[3] = m_vB[0];
-        } else if (m_dimB > 1) {
-            m_vA[3] = m_vA[0];
-            m_vBinB[3] = m_vBinB[1];
-            m_vB[3] = m_vB[1];
-        } else {
-            numVerts = 3;
-        }
-        m_vBinB[1] = m_vBinB[0];
-        m_vB[1] = m_vB[0];
-        m_vBinB[2] = m_vBinB[0];
-        m_vB[2] = m_vB[0];
-    } else {
-        numVerts = 1;
-    }
-
+  hkTransform unaliased = t;
+  int i = numVectors - 1;
+  do
+  {
+    vectorsOut[i]._setTransformedPos(unaliased, vectorsIn[i]);
+  } while (--i >= 0);
+}
+struct PenOut { hkVector4 plane; hkVector4 pad[2]; };
+extern const float g_tol;   // 00f1d624
+void PenetrationTest(const void* shapeA, const void* shapeB, const hkTransform& aTb, float tol, hkVector4* a, hkVector4* c, hkVector4* diffs, int& num, PenOut& out);  // 00b38dc0
+unsigned int Math_ClosestPointsSegments(const hkVector4* p1, const hkVector4* d1, const hkVector4* p2, const hkVector4* d2, void* out);  // 00af8be0
+struct Simplex {
+    int dimA;            // +0x00
+    int dimB;            // +0x04
+    int pad_8[3];
+    int valid;           // +0x14
+    int pad_18[2];
+    hkVector4 a[8];      // +0x20
+    hkVector4 b[4];      // +0xa0
+    hkVector4 c[4];      // +0xe0
+    hkVector4 plane;     // +0x120
+    hkVector4 closest[2];// +0x130
+    void FindClosestPoint();   // 00b07b90
+    void penetrate(const void* shapeA, const void* shapeB, const hkTransform& aTb);
+};
+// FUNCTION: 00b09360
+void Simplex::penetrate(const void* shapeA, const void* shapeB, const hkTransform& aTb)
+{
+    int num = 4;
+    if (dimB >= 3) {
+        if (dimB > 3) { a[3] = a[0]; }
+        else if (dimA > 1) { a[3] = a[1]; c[3] = c[0]; b[3] = b[0]; }
+        else num = 3;
+        a[1] = a[0];
+        a[2] = a[0];
+    } else if (dimA >= 3) {
+        if (dimA > 3) { c[3] = c[0]; b[3] = b[0]; }
+        else if (dimB > 1) { a[3] = a[0]; c[3] = c[1]; b[3] = b[1]; }
+        else num = 3;
+        c[1] = c[0]; b[1] = b[0];
+        c[2] = c[0]; b[2] = b[0];
+    } else num = 1;
     hkVector4 diffs[4];
-    for (int i = 0; i < numVerts; i++) diffs[i].setSub4(m_vA[i], m_vB[i]);
-
-    PenetrationOutput out;
-    penetrationTest(shapeA, shapeB, aTb, g_penetrationTolerance, m_vA, m_vBinB, diffs, &numVerts, out);
-    if (numVerts == 1) {
-        m_dimA = 1;
-        m_dimB = 1;
-    } else {
-        m_dimA = 3;
-        m_dimB = 3;
-        if (m_vA[1].vertexId() == m_vA[2].vertexId() || m_vA[0].vertexId() == m_vA[2].vertexId()) m_dimA = 2;
-        if (m_vA[0].vertexId() == m_vA[1].vertexId()) {
-            m_dimA--;
-            m_vA[0] = m_vA[m_dimA];
-        }
-        if (m_vBinB[1].vertexId() == m_vBinB[2].vertexId() || m_vBinB[0].vertexId() == m_vBinB[2].vertexId()) m_dimB--;
-        if (m_dimB >= 2 && m_vBinB[0].vertexId() == m_vBinB[1].vertexId()) {
-            m_dimB--;
-            m_vBinB[0] = m_vBinB[m_dimB];
-        }
-        {
-            hkVector4 c0 = aTb.c0;
-            hkVector4 c1 = aTb.c1;
-            hkVector4 c2 = aTb.c2;
-            hkVector4 t = aTb.t;
-            int i = m_dimB - 1;
-            do {
-                Point3 v; v.load(m_vBinB[i]);
-                m_vB[i].x = c0.x * v[0] + c1.x * v[1] + c2.x * v[2] + t.x;
-                m_vB[i].y = c0.y * v[0] + c1.y * v[1] + c2.y * v[2] + t.y;
-                const double yz = (double)c1.z * v[1];
-                m_vB[i].z = c0.z * v[0] + yz + v[2] * c2.z + t.z;
-                m_vB[i].w = 0.0f;
-                --i;
-            } while (i >= 0);
-        }
-        if (m_dimA + m_dimB > 4) reduceToClosestEdges();
-        if (m_dimA == 2 && m_dimB == 2) {
-            hkVector4 dA; dA.setSub4(m_vA[1], m_vA[0]);
-            hkVector4 dB; dB.setSub4(m_vB[1], m_vB[0]);
-            closestLineSegLineSeg(m_vA[0], dA, m_vB[0], dB, m_closest);
+    for (int i = 0; i < num; i++) diffs[i].setSub4(a[i], b[i]);
+    PenOut out;
+    PenetrationTest(shapeA, shapeB, aTb, g_tol, a, c, diffs, num, out);
+    if (num == 1) { dimA = 1; dimB = 1; }
+    else {
+        dimA = 3; dimB = 3;
+        if (a[1].id() == a[2].id() || a[0].id() == a[2].id()) dimA = 2;
+        if (a[0].id() == a[1].id()) { dimA--; a[0] = a[dimA]; }
+        if (c[1].id() == c[2].id() || c[0].id() == c[2].id()) dimB--;
+        if (dimB >= 2 && c[0].id() == c[1].id()) { dimB--; c[0] = c[dimB]; }
+        transformPoints(aTb, c, dimB, b);
+        if (dimA + dimB > 4) FindClosestPoint();
+        if (dimA == 2 && dimB == 2) {
+            hkVector4 dA; dA.setSub4(a[1], a[0]);
+            hkVector4 dB; dB.setSub4(b[1], b[0]);
+            Math_ClosestPointsSegments(a, &dA, b, &dB, closest);
         }
     }
-    m_normal = out.m_plane;
-    m_normalFlipped = 1;
+    plane = out.plane;
+    valid = 1;
 }
