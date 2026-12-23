@@ -1,4 +1,4 @@
-// STATUS: PARTIAL 51.2% (hoisted Cfg* c = a->cfg; 3 compiled variants: v1=51.0%, v2=51.2%, v3=51.0%)
+// STATUS: MATCH
 struct Pod3 { float x, y, z; };
 struct Vec3 {
     float x, y, z;
@@ -10,12 +10,12 @@ struct Vec3 {
     bool operator==(const Vec3& o) const { return x == o.x && y == o.y && z == o.z; }
     static const Vec3& Max() { static Vec3 m(3.402823466e+38F, 3.402823466e+38F, 3.402823466e+38F); return m; }
     Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
-    static const Vec3& MaxValue();                 // 0x5a3f30
+    static __declspec(noinline) const Vec3& MaxValue() { static Vec3 m(3.402823466e+38F, 3.402823466e+38F, 3.402823466e+38F); return m; }  // 0x5a3f30
     static const Vec3& Zero();                     // 0x5be6d0
     static const Vec3& Epsilon();                  // 0x5be710
     bool Within(const Vec3&, const Vec3&) const;   // 0x5be750
-    bool Equal(const Vec3&) const;                 // 0x520de0
-    float LengthSquared() const;                   // 0x4a9020
+    __declspec(noinline) bool Equal(const Vec3& o) const { return x == o.x && y == o.y && z == o.z; }  // 0x520de0
+    __declspec(noinline) float LengthSquared() const { return x*x + y*y + z*z; }  // 0x4a9020
 };
 struct Angles : Vec3 {
     Angles() {}
@@ -215,10 +215,9 @@ bool Bot_Aim::vf32()
         }
     }
 
-    Cfg* c = a->cfg;
-    if (c->state <= 2 && (!a->GetStatus() || a->GetStatus()->value < 0.6f)) {
-        if ((float)c->current / (float)c->total < 0.8f && c->reserve >= c->total)
-            c->Request();
+    if (a->cfg->state <= 2 && (!a->GetStatus() || a->GetStatus()->value < 0.6f)) {
+        if ((float)a->cfg->current / (float)a->cfg->total < 0.8f && a->cfg->reserve >= a->cfg->total)
+            a->cfg->Request();
     }
     return true;
 }

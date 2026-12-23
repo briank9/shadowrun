@@ -1,4 +1,4 @@
-// STATUS: 52.2% (226/228B; esi/edi regalloc swap between numSrc and base)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009d8150
@@ -44,8 +44,7 @@ void Owner::AK_AllocCopy(unsigned int numSrc, SrcItem* srcArr, unsigned int tag,
         }
     }
     if (tgt->count != 0) {
-        DstItem* dst = (DstItem*)AkMalloc(g_pool, (unsigned int)tgt->count * 0x14);
-        tgt->items = dst;
+        DstItem* dst = tgt->items = (DstItem*)AkMalloc(g_pool, (unsigned int)tgt->count * 0x14);
         for (unsigned int i = 0; i < numSrc; ++i) {
             if (srcArr[i].f4 >= base && srcArr[i].f4 < base + tgt->maxCount) {
                 dst->f0 = tag;

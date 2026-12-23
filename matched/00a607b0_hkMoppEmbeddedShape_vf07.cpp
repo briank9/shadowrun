@@ -1,74 +1,98 @@
-// STATUS: 11.1% (reconstructed from disassembly; rdtsc timer + MOPP query wrapper)
-// FUNCTION: 0x00a607b0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-extern "C" {
-    unsigned __int64 __rdtsc(void);
-    void* __stdcall TlsGetValue(unsigned long);
-}
-#pragma intrinsic(__rdtsc)
-extern unsigned long g_tls;
-struct TlsStream {
-    int f0;
-    unsigned int* cur;
-    int f8;
-    unsigned int* end;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+#include <intrin.h>
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsMonitorStream;
+void ExtUse(unsigned*); // never called: only marks the timer stamp as address-taken
+
+struct TimerCommand { const char* m_name; unsigned int m_time; int m_pad; };
+struct hkMonitorStream {
+    int m_pad0;
+    char* m_cur;
+    int m_pad8;
+    char* m_end;
+    static __forceinline hkMonitorStream& getInstance() { return *(hkMonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-struct __declspec(align(16)) MoppQuery {
-    char pad0[0x10];
-    float f10, f14, f18, f1c;
-    unsigned int u20, u24, u28;
-    char pad2c[0x54];
-    int z80, z84;
+#define TIMER_MARK(label, ticks) do {                                     \
+    hkMonitorStream& stream = hkMonitorStream::getInstance();             \
+    TimerCommand* cmd = (TimerCommand*)stream.m_cur;                      \
+    if (cmd < (TimerCommand*)stream.m_end) {                              \
+        cmd->m_name = (label);                                            \
+        _ReadWriteBarrier();                                              \
+        (ticks) = (unsigned)__rdtsc();                                    \
+        _ReadWriteBarrier();                                              \
+        cmd->m_time = (ticks);                                            \
+        stream.m_cur = (char*)(cmd + 1);                                  \
+    }                                                                     \
+} while (0)
+
+struct hkBool {
+    char m_bool;
+    hkBool() {}
+    operator bool() const { return m_bool != 0; }
 };
-struct Collector {
+struct __declspec(align(16)) hkVector4 {
+    float x, y, z, w;
+    __forceinline void copy(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
+};
+struct hkUint8Array { const unsigned char* m_data; int m_size; int m_capacityAndFlags; };
+struct hkMoppCode {
+    void* vptr;
+    int m_ref;
+    int pad[2];
+    hkVector4 m_offset;
+    hkUint8Array m_data;
+    __forceinline void initialize(const hkVector4& info, const unsigned char* data, int size) {
+        m_offset.copy(info);
+        m_data.m_data = data;
+        m_data.m_size = size;
+        m_data.m_capacityAndFlags = size;
+    }
+};
+struct hkShapeContainer { void* vptr; int m_shape; };
+struct hkShapeRayCastInput;
+struct hkShapeRayCastOutput {
     char pad0[0x20];
-    int stack[8];
-    int depth;
+    unsigned int m_shapeKeys[8];
+    int m_shapeKeyIndex;
+    __forceinline void changeLevel(int delta) { m_shapeKeyIndex += delta; }
+    __forceinline void setKey(unsigned int key) { m_shapeKeys[m_shapeKeyIndex] = key; }
 };
-struct MoppRunner {
-    char pad[16];
-    void Run(char* out, void* shapeBase, MoppQuery* q, void* input, Collector* col);
+struct __declspec(align(16)) hkMoppRayVirtualMachine {
+    char pad0[0x40];
+    int m_40;
+    int m_44;
+    char pad48[0x28];
+    __forceinline hkMoppRayVirtualMachine() : m_40(0), m_44(0) {}
+    hkBool queryRay(const hkShapeContainer* container, const hkMoppCode* code, const hkShapeRayCastInput& input, hkShapeRayCastOutput& output);  // 00af19f0
 };
 struct hkMoppEmbeddedShape {
     char pad0[0x10];
-    char m_base[8];
-    unsigned int u18;
-    unsigned int u1c;
+    hkShapeContainer m_container;
+    const unsigned char* m_codeData;
+    int m_codeSize;
     char pad20[0x20];
-    float f40, f44, f48, f4c;
-    char* vf07(char* out, void* input, Collector* col);
+    hkVector4 m_codeInfo;
+    hkBool castRay(const hkShapeRayCastInput& input, hkShapeRayCastOutput& output) const;
 };
-char* hkMoppEmbeddedShape::vf07(char* out, void* input, Collector* col) {
-    TlsStream* s = (TlsStream*)TlsGetValue(g_tls);
-    if (s->cur < s->end) {
-        s->cur[0] = (unsigned int)"TtrcMopp";
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        s->cur[1] = t;
-        s->cur += 3;
+
+// FUNCTION: 00a607b0
+hkBool hkMoppEmbeddedShape::castRay(const hkShapeRayCastInput& input, hkShapeRayCastOutput& output) const {
+    unsigned stamp;
+    if (0) ExtUse(&stamp);
+    TIMER_MARK("TtrcMopp", stamp);
+    output.changeLevel(1);
+    char buffer[sizeof(hkMoppCode) + 16];
+    // Both arms are the same: cl folds the test, but the second use of buffer puts it below vm in the frame.
+    hkMoppCode* code = m_codeSize ? (hkMoppCode*)(((unsigned)buffer + 15) & ~15) : (hkMoppCode*)(((unsigned)buffer + 15) & ~15);
+    code->initialize(m_codeInfo, m_codeData, m_codeSize);
+    hkMoppRayVirtualMachine vm;
+    hkBool hit = vm.queryRay(&m_container, code, input, output);
+    output.changeLevel(-1);
+    if (hit) {
+        output.setKey(0);
     }
-    col->depth += 1;
-    MoppQuery q;
-    q.f10 = f40;
-    q.f14 = f44;
-    q.f18 = f48;
-    q.f1c = f4c;
-    q.u20 = u18;
-    q.u24 = u1c;
-    q.u28 = u1c;
-    q.z80 = 0;
-    q.z84 = 0;
-    MoppRunner runner;
-    runner.Run(out, m_base, &q, input, col);
-    col->depth -= 1;
-    if (*out != 0) {
-        col->stack[col->depth] = 0;
-    }
-    s = (TlsStream*)TlsGetValue(g_tls);
-    if (s->cur < s->end) {
-        s->cur[0] = 0x00f2f250;
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        s->cur[1] = t;
-        s->cur += 3;
-    }
-    return out;
+    TIMER_MARK("Et", stamp);
+    return hit;
 }

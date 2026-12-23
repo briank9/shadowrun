@@ -1,102 +1,117 @@
-// FUNCTION: 0x00a889b0
-// FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
-// STATUS: PARTIAL 86.0%
+// STATUS: 93.0% one instruction out of place: cmp [input+0x10],0 is scheduled after the 5 newB parent/motion/key instructions (original: before them)
+// FLAGS: /O2 /Gy /GS-
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+typedef unsigned int hkpShapeKey;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+extern unsigned long g_hkThreadMemoryTls;   // 0x195b754
 
-typedef unsigned long DWORD;
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
-extern DWORD g_tlsIndex;
-
-struct hkMemory {
-    void* allocateChunk(int numBytes, int cls);
+struct hkThreadMemory {
+    void* allocateChunk(int nbytes, int cls);   // 0xa49c70
+    static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
 };
 
-struct Shape {
-    char pad_0[0xc];
-    int type; // +0xc
+struct hkTransform { float m[16]; };
+struct __declspec(align(16)) hkMotionState {
+    hkTransform m_transform;
+    char m_rest[0x80];
+    __forceinline hkMotionState() {}
+    __forceinline hkMotionState(const hkMotionState& o) { *this = o; }
+    hkMotionState& operator=(const hkMotionState& o);   // 0xa88c20
+    __forceinline hkTransform& getTransform() { return m_transform; }
+};
+struct hkTransformMul : hkTransform {
+    void setMul(const hkTransform& a, const hkTransform& b);   // 0xb3cf00
 };
 
-struct Body {
-    char pad_0[0x14];
-    Shape* shape; // +0x14
-    char pad_18[0x18];
-    char xform[0x40]; // +0x30
+struct hkpShape { void* vt; int pad_4; int pad_8; int m_type; __forceinline int getType() const { return m_type; } };
+struct hkpTransformShape : hkpShape {
+    int pad_10;
+    const hkpShape* m_childShape;   // +0x14
+    int pad_18[6];
+    hkTransform m_transform;        // +0x30
+    __forceinline const hkpShape* getChildShape() const { return m_childShape; }
+    __forceinline const hkTransform& getTransform() const { return m_transform; }
 };
 
-struct CdBody {
-    Body* body;     // +0x0
-    int shapeKey;   // +0x4
-    void* motion;   // +0x8
-    CdBody* parent; // +0xc
-    __forceinline CdBody(CdBody* parent_, Body* body_, int shapeKey_, void* motion_)
-        : parent(parent_), motion(motion_), shapeKey(shapeKey_), body(body_) {}
+struct hkpCdBody {
+    const hkpShape* m_shape;
+    hkpShapeKey m_shapeKey;
+    const void* m_motion;
+    const hkpCdBody* m_parent;
+    __forceinline hkpCdBody(const hkpCdBody* parent, const hkMotionState* ms) { m_parent = J_(parent); *(const void* volatile*)&m_motion = ms; }
+    __forceinline void setShape(const hkpShape* shape, hkpShapeKey key) { m_shapeKey = key; m_shape = shape; }
+    __forceinline const hkpShape* getShape() const { return m_shape; }
+    __forceinline hkpShapeKey getShapeKey() const { return m_shapeKey; }
+    __forceinline const hkMotionState* getMotionState() const { return (const hkMotionState*)m_motion; }
 };
 
-struct __declspec(align(16)) LocalTransform {
-    char buf[0xc0];
-    void init(void* motion);
-    void set(void* motion, void* xform);
-};
-
-struct DispatchEntry {
-    typedef void* (__cdecl *CreateFn)(CdBody*, CdBody*, void*, void*);
-    CreateFn fn;
-    int pad[4];
-};
-
-struct Dispatcher {
+struct hkpContactMgr;
+struct hkpCollisionAgent;
+struct hkpCollisionInput;
+typedef hkpCollisionAgent* (*CreateFunc)(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpContactMgr* mgr);
+struct AgentFuncs { CreateFunc m_createFunc; int pad[4]; };
+struct hkpCollisionDispatcher {
     char pad_0[0x194];
-    unsigned char table1[0x400]; // +0x194
-    unsigned char table2[0x400]; // +0x594
-    DispatchEntry entries[1];    // +0x994
+    unsigned char m_agent2Types[32][32];       // 0x194
+    unsigned char m_agent2TypesPred[32][32];   // 0x594
+    AgentFuncs m_agent2Func[64];               // 0x994
+    hkpCollisionAgent* getNewCollisionAgent(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpContactMgr* mgr) const;
 };
-
-struct Input {
-    Dispatcher* dispatcher; // +0x0
-    char pad_4[0xc];
-    bool useTable2;         // +0x10
+struct hkpCollisionInput {
+    hkpCollisionDispatcher* m_dispatcher;
+    int pad_4[3];
+    char m_createPredictiveAgents;   // +0x10
 };
+__forceinline hkpCollisionAgent* hkpCollisionDispatcher::getNewCollisionAgent(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpContactMgr* mgr) const {
+    int ta = a.getShape()->getType();
+    int tb = b.getShape()->getType();
+    char pred = J_(input.m_createPredictiveAgents);
+    const unsigned char (*t)[32] = pred ? m_agent2TypesPred : m_agent2Types;
+    int idx = J_((int)t[ta][tb]);
+    return J_(m_agent2Func[idx].m_createFunc)(a, b, input, mgr);
+}
 
 struct hkReferencedObject {
     virtual void v0();
-    unsigned short m_memSizeAndFlags; // +0x4
-    short m_referenceCount;           // +0x6
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
     __forceinline hkReferencedObject() : m_referenceCount(1) {}
 };
-
-struct hkBaseAgent : public hkReferencedObject {
-    void* m_contactMgr;               // +0x8
-    void* m_child;                    // +0xc
+struct hkpCollisionAgent : hkReferencedObject {
+    hkpContactMgr* m_contactMgr;   // +0x8
     static __forceinline void* operator new(unsigned int sz) {
-        hkMemory* mem = (hkMemory*)TlsGetValue(g_tlsIndex);
-        hkBaseAgent* p = (hkBaseAgent*)mem->allocateChunk(sz, 0x1d);
+        hkReferencedObject* p = (hkReferencedObject*)hkThreadMemory::getInstance().allocateChunk(sz, 0x1d);
         p->m_memSizeAndFlags = (unsigned short)sz;
         return p;
     }
-    __forceinline hkBaseAgent(CdBody* a, CdBody* b, Input* in, void* mgr)
-        : m_contactMgr(mgr) {
-        LocalTransform xform;
-        Body* bodyB = b->body;
-        Shape* shapeB = bodyB->shape;
-        xform.init(b->motion);
-        xform.set(b->motion, &bodyB->xform);
-        bool use2 = in->useTable2;
-        CdBody local(b, (Body*)shapeB, b->shapeKey, &xform);
-        Dispatcher* d = in->dispatcher;
-        int typeA = ((Shape*)a->body)->type;
-        int typeB = shapeB->type;
-        unsigned char* tbl = use2 ? d->table2 : d->table1;
-        int idx = tbl[(typeB << 5) + typeA];
-        DispatchEntry::CreateFn fn = d->entries[idx].fn;
-        m_child = fn(&local, a, in, mgr);
-    }
+    __forceinline hkpCollisionAgent(hkpContactMgr* mgr) : m_contactMgr(mgr) {}
 };
-
-struct hkTransformAgent : public hkBaseAgent {
-    __forceinline hkTransformAgent(CdBody* a, CdBody* b, Input* in, void* mgr)
-        : hkBaseAgent(a, b, in, mgr) {}
+struct hkpTransformAgent : hkpCollisionAgent {
+    hkpCollisionAgent* m_childAgent;   // +0xc
+    __forceinline hkpTransformAgent(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, hkpContactMgr* mgr);
+};
+struct hkpSymmetricTransformAgent : hkpTransformAgent {
+    __forceinline hkpSymmetricTransformAgent(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, hkpContactMgr* mgr)
+        : hkpTransformAgent(bodyA, bodyB, input, mgr) {}
     virtual void v0();
 };
 
-hkTransformAgent* __cdecl createTransformAgent(CdBody* a, CdBody* b, Input* in, void* mgr) {
-    return new hkTransformAgent(a, b, in, mgr);
+__forceinline hkpTransformAgent::hkpTransformAgent(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, hkpContactMgr* mgr)
+    : hkpCollisionAgent(mgr) {
+    const hkpTransformShape* tB = (const hkpTransformShape*)bodyB.getShape();
+    const hkpShape* childShape = tB->getChildShape();
+    hkMotionState ms;
+    ms = *bodyB.getMotionState();
+    ((hkTransformMul&)ms.getTransform()).setMul(bodyB.getMotionState()->m_transform, tB->getTransform());
+    hkpCdBody newB(&bodyB, &ms);
+    newB.setShape(childShape, *(const volatile hkpShapeKey*)&bodyB.m_shapeKey);
+    m_childAgent = input.m_dispatcher->getNewCollisionAgent(newB, bodyA, input, mgr);
+}
+
+// hkSymmetricAgent<hkTransformAgent>::createBTransform
+// FUNCTION: 00a889b0
+hkpCollisionAgent* __cdecl createTransformAgent(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, hkpContactMgr* mgr) {
+    return new hkpSymmetricTransformAgent(bodyA, bodyB, input, mgr);
 }
