@@ -1,0 +1,2 @@
+00b44ad0	100.0	5	1	/O2 /Ob2 /Oi /Ot /Oy	unchanged: already MATCH
+00ba00de	100.0	82	1	/O1 /Oy- /Gy	improved from 30.3%: MATCH. prefix read again for the copy, copy branch first, flag set before wcslen; constcheck and refcheck OK (250 variants)

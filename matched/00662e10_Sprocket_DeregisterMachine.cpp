@@ -1,4 +1,7 @@
-// STATUS: 85.0%
+// STATUS: MATCH
+// NOTE: Tn (x ? x : x) emits no code, it only makes the first test of count load it into a register
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 // Sprocket machine table: drop a reference; when it reaches 0, shift the later entries down.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
@@ -31,11 +34,12 @@ __forceinline LogObj* SprocketLog()
     return p;
 }
 
-struct Vec3 { int x, y, z; };
+struct Vec3 { int x, y, z;   };
 struct Machine {                                 // 0x50 bytes
     char name[0x40];
     Vec3 pos;                                    // +0x40
     int pad_4c;
+    __forceinline Machine& operator=(const Machine& o) { name[0] = 0; pos = o.pos; return *this; }
 };
 struct Blob64 { int d[16]; };
 
@@ -56,13 +60,9 @@ void MachineTable::DeregisterMachine(unsigned id)
     unsigned i = id;
     if (i != 0x80000000) {
         if (--refs[i] == 0) {
-            --count;
-            for (; i < count; ++i) {
-                const Machine& s = machines[i + 1];
-                machines[i].name[0] = 0;
-                machines[i].pos.y = s.pos.y;
-                machines[i].pos.x = s.pos.x;
-                machines[i].pos.z = s.pos.z;
+            --count; if (i < Tn(count)) for (; i < count; ++i) {
+                Machine& d = machines[i]; d.name[0] = 0;
+                machines[i].pos.x = machines[i + 1].pos.x; machines[i].pos.y = machines[i + 1].pos.y; machines[i].pos.z = machines[i + 1].pos.z;
                 blobs[i] = blobs[i + 1];
             }
         }

@@ -1,45 +1,75 @@
-// STATUS: 3.6% twin of 00a693e0; x87 transform scheduling differs
-// FLAGS: /O2 /Gy
-struct Vec4 {
-    float x, y, z, w;
+// STATUS: 98.5% stock Havok inlines; one fld/fmul operand order at the second component of the scaling left
+// NOTE: J_ (x ? x : x) emits no code, it only fixes the x87 operand roles
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+typedef float hkReal;
+struct hkMatrix3;
+struct hkTransform;
+__declspec(align(16)) struct hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline void setMul4(const hkReal& s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
+  __forceinline hkVector4() {}
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  inline hkReal& operator()(int i) { return (&x)[i]; }
+  inline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void _setRotatedInverseDir(const hkTransform& t, const hkVector4& v);
+  __forceinline void _setTransformedPos(const hkTransform& t, const hkVector4& v);
 };
-
-struct hkChildShape {
-    virtual void v0();
-    virtual void v1();
-    virtual float getMaximumProjection(const Vec4* dir);
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline hkMatrix3() {}
+  __forceinline hkMatrix3(const hkMatrix3& other) { m_col0 = other.m_col0; m_col1 = other.m_col1; m_col2 = other.m_col2; }
+  inline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
-
-struct hkTransformShape {
-    char pad00[0x14];
-    hkChildShape* m_childShape;
-    char pad18[0x18];
-    float m_r00, m_r01, m_r02, m_r03;
-    float m_r10, m_r11, m_r12, m_r13;
-    float m_r20, m_r21, m_r22, m_r23;
-    float m_tx, m_ty, m_tz, m_tw;
-
-    float vf02(const Vec4* dir);
+struct hkRotation : public hkMatrix3 { __forceinline hkRotation() {} };
+struct hkTransform {
+  hkRotation m_rotation;
+  hkVector4 m_translation;
+  inline hkTransform() {}
+  __forceinline hkTransform(const hkTransform& t) {
+    const hkVector4 r0 = t.m_rotation.getColumn(0);
+    const hkVector4 r1 = t.m_rotation.getColumn(1);
+    const hkVector4 r2 = t.m_rotation.getColumn(2);
+    const hkVector4 r3 = t.m_rotation.getColumn(3);
+    m_rotation.getColumn(0) = r0;
+    m_rotation.getColumn(1) = r1;
+    m_rotation.getColumn(2) = r2;
+    m_translation = r3;
+  }
+  inline hkVector4& getColumn(int i) { return (&m_rotation.m_col0)[i]; }
+  inline const hkVector4& getColumn(int i) const { return (&m_rotation.m_col0)[i]; }
+  inline hkReal& operator()(int r, int c) { return getColumn(c)(r); }
+  inline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
-
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__forceinline void hkVector4::_setRotatedInverseDir(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = t(0,0)*v0 + t(1,0)*v1 + t(2,0)*v2;
+  d(1) = J_(&t(0,1))[0]*v0 + (*J_(&t.getColumn(1)))(1)*v1 + (*J_(&t.getColumn(1)))(2)*v2;
+  d(2) = t(0,2)*v0 + t(1,2)*v1 + t(2,2)*v2;
+  d(3) = 0;
+}
+__forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+  d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
+  d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+  d(3) = 0;
+}
+struct hkpShape { virtual void v0(); virtual void v1(); virtual hkReal getMaximumProjection(const hkVector4& dir) const; };
+struct hkpConvexTransformShape {
+    char pad[0x14]; const hkpShape* m_childShape; char pad2[0x18]; hkTransform m_transform;
+    hkReal getMaximumProjection(const hkVector4& dir) const;
+};
 // FUNCTION: 00a570e0
-float hkTransformShape::vf02(const Vec4* dir) {
-    float x = dir->x;
-    float y = dir->y;
-    float z = dir->z;
-    Vec4 localDir;
-    localDir.x = y * m_r01 + x * m_r00 + z * m_r02;
-    localDir.y = z * m_r12 + x * m_r10 + y * m_r11;
-    localDir.z = z * m_r22 + y * m_r21 + x * m_r20;
-    localDir.w = 0.0f;
-    float maxProj = m_childShape->getMaximumProjection(&localDir);
-    Vec4 scaled;
-    scaled.x = maxProj * localDir.x;
-    scaled.y = maxProj * localDir.y;
-    scaled.z = maxProj * localDir.z;
-    Vec4 world;
-    world.x = scaled.y * m_r10 + scaled.x * m_r00 + scaled.z * m_r20 + m_tx;
-    world.y = scaled.x * m_r01 + scaled.y * m_r11 + scaled.z * m_r21 + m_ty;
-    world.z = scaled.x * m_r02 + scaled.y * m_r12 + scaled.z * m_r22 + m_tz;
-    return dir->y * world.y + dir->x * world.x + dir->z * world.z;
+hkReal hkpConvexTransformShape::getMaximumProjection(const hkVector4& dir) const {
+    hkVector4 v; v._setRotatedInverseDir(m_transform, dir);
+    const hkReal p = m_childShape->getMaximumProjection(v);
+    hkVector4 w; w.setMul4(p, v);
+    hkVector4 o; o._setTransformedPos(m_transform, w);
+    return dir.x * o.x + dir.y * o.y + dir.z * o.z;
 }

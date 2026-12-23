@@ -1,16 +1,29 @@
+// STATUS: MATCH
 // FUNCTION: 009c0e10
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
 
 struct SoundObj;
 
+struct CurveTable {
+    unsigned long m_uC;
+    unsigned char pad10[8];
+    unsigned char Curve_Evaluate(unsigned long uVal); __forceinline bool IsValid() const { return m_uC != 0; }
+};
+
+struct MutedMapItem {
+    void* Identifier;
+    unsigned long bIsPersistent : 1; unsigned long bIsGeneric : 1; __forceinline MutedMapItem() {} __forceinline MutedMapItem(void* p, bool b) : Identifier(p) { bIsPersistent = b; }
+};
+
+struct MutedMap {
+    int Table_SetOrPushFlagEntry(MutedMapItem in_key, unsigned char in_val);
+};
+
 struct RtpcEntry {
     unsigned long m_uId;
     unsigned char pad4[8];
-    unsigned long m_uC;
-    unsigned char pad10[8];
-
-    char Curve_Evaluate(unsigned long uVal);
+    CurveTable m_curve;
 };
 
 struct RtpcTable {
@@ -41,15 +54,12 @@ struct SoundObj {
     unsigned long m_u24;
     unsigned long m_u28;
 
-    void Table_SetOrPushFlagEntry(SoundObj* pObj, unsigned long uFlags, unsigned long uVal);
-    int Sound_ApplyRtpcByFlags(SoundKey* pKey, SoundParams* pParams, unsigned long uFlags, unsigned long u4, unsigned long u5);
+    int Sound_ApplyRtpcByFlags(SoundKey* pKey, SoundParams* pParams, unsigned long uFlags, MutedMap& in_rMutedMap, unsigned long u5);
 };
 
-int SoundObj::Sound_ApplyRtpcByFlags(SoundKey* pKey, SoundParams* pParams, unsigned long uFlags, unsigned long u4, unsigned long u5) {
-    RtpcEntry* pEntry = m_pBegin;
-    while (pEntry != m_pEnd && pEntry->m_uId != pKey->m_uId) {
-        ++pEntry;
-    }
+int SoundObj::Sound_ApplyRtpcByFlags(SoundKey* pKey, SoundParams* pParams, unsigned long uFlags, MutedMap& in_rMutedMap, unsigned long u5) {
+    const unsigned long uId = pKey->m_uId; RtpcEntry* pEntry = m_pBegin; RtpcEntry* const pEnd = m_pEnd;
+    while (pEntry != pEnd && pEntry->m_uId != uId) ++pEntry;
 
     if ((uFlags & 1) && (m_uMask & 1)) {
         pParams->m_fVol += g_pRtpcTable->Lookup_GetFloatForPair(this, 0, u5);
@@ -64,18 +74,16 @@ int SoundObj::Sound_ApplyRtpcByFlags(SoundKey* pKey, SoundParams* pParams, unsig
         pParams->m_fHPF += g_pRtpcTable->Lookup_GetFloatForPair(this, 1, u5);
     }
 
-    if (m_u24 && pEntry->m_uC) {
-        unsigned char bFound = 1;
-        unsigned long uCurve = 0;
-        if (!g_pRtpcTable->Table_GetValueWithFlag(m_u24, u5, &uCurve, &bFound)) {
-            uCurve = m_u28;
-            bFound = 0;
+    if (m_u24 && pEntry->m_curve.m_uC) {
+        CurveTable& curve = pEntry->m_curve;
+        unsigned long uCurve; unsigned char bFound = 1;
+        if (!g_pRtpcTable->Table_GetValueWithFlag(m_u24, u5, &uCurve, (unsigned char*)&bFound)) {
+            bFound = 0; uCurve = m_u28;
         }
-        char cRes = pEntry->Curve_Evaluate(uCurve);
-        if (cRes != -1 || bFound) {
-            unsigned long uOut = 0;
-            uOut = (uOut & ~3) | (!bFound ? 1 : 0);
-            Table_SetOrPushFlagEntry(this, uOut, (unsigned char)cRes);
+        unsigned char cRes = curve.Curve_Evaluate(uCurve);
+        if (cRes != 0xff || bFound) {
+            MutedMapItem item; item.Identifier = this; item.bIsPersistent = !bFound; item.bIsGeneric = false;
+            in_rMutedMap.Table_SetOrPushFlagEntry(item, cRes);
         }
     }
     return 1;

@@ -1,10 +1,11 @@
-// STATUS: 27.6%
-// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
-extern void* g_allocTag;
-extern void* g_freeTag;
-void* operator new[](unsigned int size, void* tag);
-void operator delete[](void* p, void* tag);
-extern "C" void Mem_FreeOrRelease(void* p, void* tag) throw();
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+struct AllocDesc { int x; };
+extern AllocDesc g_allocDesc;                         // 0x011e86e0
+extern void* g_heap;                                  // 0x011e86d8
+void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
+void __stdcall Mem_FreeOrRelease(void* p, void* heap);
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
 struct Elem {
     char data[0x34];
@@ -12,55 +13,54 @@ struct Elem {
     Elem& operator=(const Elem& o);
 };
 
+struct ElemArray {
+    Elem* data;
+    int capacity;
+    __forceinline ElemArray() : data(0), capacity(0) {}
+    ~ElemArray();
+    __forceinline void Resize(int n) {
+        if (n == capacity) return;
+        if (n > 0) {
+            Elem* nd = new (g_allocDesc) Elem[n];
+            if (data) {
+                int c = n < capacity ? n : capacity;
+                while (c) { --c; nd[c] = data[c]; }
+                delete[] data;
+            }
+            data = nd;
+        } else {
+            delete[] data;
+            data = 0;
+        }
+        capacity = n;
+    }
+};
+
 struct BaseGlue {
     BaseGlue(int a);
     virtual ~BaseGlue();
+    char pad04[0x1c];
 };
 
 struct RigidBodyGlue : BaseGlue {
-    char pad04[0x1c];
-    unsigned char f20;
-    char pad21[3];
+    bool f20;
     float f24;
     int f28;
-    Elem* f2c;
-    int f30;
+    ElemArray m_array;                                 // +0x2c
     float f34;
     float f38;
     float f3c;
     float f40;
-    unsigned char f44;
-    char pad45[3];
+    bool f44;
     float f48;
     float f4c;
-
     RigidBodyGlue(int a);
+    virtual ~RigidBodyGlue();
 };
 
 // FUNCTION: 00617240
 RigidBodyGlue::RigidBodyGlue(int a) : BaseGlue(a) {
-    f2c = 0;
-    f30 = 0;
-    f34 = 3.0f;
-    f38 = 40.0f;
-    f3c = 0.1f;
-    f20 = 0;
-    f28 = 0;
-    f40 = 0.0f;
-    if (f30 != 8) {
-        Elem* arr = new (g_allocTag) Elem[8];
-        if (f2c) {
-            int n = (f30 > 8) ? 8 : f30;
-            for (int i = n - 1; i >= 0; --i) {
-                arr[i] = f2c[i];
-            }
-            Mem_FreeOrRelease(f2c, g_freeTag);
-        }
-        f2c = arr;
-        f30 = 8;
-    }
-    f24 = 0.0f;
-    f48 = 1.0f;
-    f4c = 0.0f;
-    f44 = 0;
+    f34 = 3.0f; f38 = 40.0f; f3c = 0.1f; f20 = false; f28 = 0; f40 = 0.0f;
+    m_array.Resize(8);
+    f24 = 0.0f; f48 = 1.0f; f4c = 0.0f; f44 = false;
 }
