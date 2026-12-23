@@ -1,0 +1,1 @@
+00ae5a50	98.5	420	400	/O2 /Gy /GS- /EHs-c-	improved from 37.4%: same size (819). Left: operand order in two setCross z terms and the load order of the last squared length. Lead not tested alone (budget used): (x*x) + y*y + z*z in that last squared length, without pads, seemed to fix the third one. Seconds are an estimate; compiles is the counted number of variants.

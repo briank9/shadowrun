@@ -1,0 +1,1 @@
+00ab92e0	88.8	480	344	/O2 /Gy /GS- /EHs-c-	improved from 10.4%: same size (1245). hkLinearParametricCurve::getNearestPoint. Reading m_points.getSize() each time instead of a local fixed the frame. Left: x87 order in the two normalizations and one address form. Seconds are an estimate; compiles is the counted number of variants.

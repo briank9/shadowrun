@@ -1,192 +1,82 @@
+// STATUS: 93.3% (9.4% -> 93.3%)
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Builds the solver jacobians for all constraints of the given islands, leaving high priority constraints until the end.
+// NOTE: Havok constraint solver setup; names are ours. if (0) ExtUse(...) is a no-code knob that keeps the end pointer of the island loop in memory.
 // FUNCTION: 00ad50d0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_tls_195b754;
-extern const double g_d_fc9b90;
-
-struct HkTlsMem {
-    void __thiscall FreeBlock(void* p, int size, int tag);
+extern "C" unsigned long g_hkThreadMemoryTls; // 0x195b754
+typedef float hkReal;
+void ExtUse(void*);
+class hkBool { public: __forceinline hkBool() {} __forceinline hkBool(bool b) { m_bool = (char)b; } char m_bool; };
+struct hkThreadMemory { void deallocateChunk(void* p, int nbytes, int cl); static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); } }; // 00a49ce0
+struct hkArrayUtil { static void __cdecl _reserveMore(void* array, int sizeElem); }; // 00a4dc60
+template<class T> struct hkArray {
+  T* m_data; int m_size; int m_capacityAndFlags;
+  enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+  __forceinline hkArray(T* p, int size, int capacity) : m_data(p), m_size(size), m_capacityAndFlags(capacity | DONT_DEALLOCATE_FLAG) {}
+  __forceinline ~hkArray() { if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) hkThreadMemory::getInstance().deallocateChunk(m_data, getCapacity() * sizeof(T), 0x15); }
+  __forceinline int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+  __forceinline int getSize() const { return m_size; }
+  __forceinline T& operator[](int i) { return m_data[i]; }
+  __forceinline void pushBack(const T& e) { if (m_size == getCapacity()) hkArrayUtil::_reserveMore(this, sizeof(T)); m_data[m_size] = e; m_size++; }
 };
-
-struct HkInplaceArray {
-    void** m_data;
-    int m_size;
-    int m_capAndFlags;
-
-    HkInplaceArray(void** buf, int cap) : m_data(buf), m_size(0), m_capAndFlags(cap | 0x80000000) {}
-    int getCap() const { return m_capAndFlags & 0x3fffffff; }
-};
-
-extern "C" void __cdecl hk_00a4dc60(HkInplaceArray* arr, int elemSize);
-extern "C" void __cdecl hk_00ade4b0(void* p, void* ctx, void* arg);
-extern "C" void __cdecl hk_00bf06c0(void* shape, void* ctx, int flag, void** pOut);
-extern "C" void __cdecl hk_00be6010(void* shape, int type, void* ctx, void** pOut);
-
-struct HkBody {
-    unsigned char pad0[0x18];
-    void* m_18;             // +0x18
-    unsigned char pad1c[0x48];
-    unsigned int m_64;      // +0x64
-    unsigned char pad68[0x48];
-    unsigned char m_b0[1];  // +0xb0
-};
-
-struct HkConstraint {
-    unsigned char pad0[0x0c];
-    struct {
-        unsigned char pad0[0x28];
-        void* m_28;
-        void* vtbl_call(void* ctx);
-    }* m_0c;
-    unsigned int pad10;
-    HkBody* m_b0;           // +0x14
-    HkBody* m_b1;           // +0x18
-};
-
-struct HkEntry {
-    HkConstraint* m_c;      // +0x00
-    HkBody* m_body0;        // +0x04
-    HkBody* m_body1;        // +0x08
-    unsigned short* m_s;    // +0x0c
-    unsigned short m_type;  // +0x10
-    unsigned char m_flags;  // +0x12
-    unsigned char m_prio;   // +0x13
-    unsigned int pad14[2];
-    void* m_1c;             // +0x1c
-    unsigned int pad20[4];  // total 0x30 bytes
-};
-
-struct HkIsland {
-    unsigned char pad0[0x6c];
-    HkEntry* m_entries;     // +0x6c
-    unsigned short m_count; // +0x70
-};
-
-struct HkSolverCtx {
-    unsigned char pad0[0x30];
-    unsigned int m_30;
-    unsigned int m_34;
-    void* m_38;
-    void* m_3c;
-    unsigned int pad40[2];
-    void* m_48;
-    void* m_4c;
-    unsigned int m_50;
-    unsigned int m_54;
-    void* m_58;
-};
-
-struct HkCmd {
-    unsigned char m_type;
-    unsigned char pad[3];
-    int m_offset;
-};
-
-extern "C" void __cdecl Havok_FUN_00ad50d0(
-    HkIsland** islands,
-    int numIslands,
-    int baseOff,
-    HkCmd* cmd,
-    HkCmd* cmdLimit,
-    HkCmd* cmdNext)
+template<class T, unsigned N> struct hkInplaceArray : hkArray<T> { T m_storage[N]; __forceinline hkInplaceArray() : hkArray<T>(m_storage, 0, N) {} };
+struct hkpVelocityAccumulator { char data[0x80]; };
+struct hkTransform { hkReal m[16]; };
+struct hkpMotion { char data[0x10]; };
+struct hkpEntity { char pad_0[0x18]; const hkTransform* m_transform; char pad_1c[0x48]; unsigned m_solverData; char pad_68[0x48]; hkpMotion m_motion; };
+struct hkpConstraintAtom { unsigned short m_type; };
+struct hkpConstraintQueryIn;
+struct hkpConstraintData { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+  virtual void buildJacobianCallback(const hkpConstraintQueryIn& in); char pad_4[0x24]; void* m_callbackArg; };
+struct hkpConstraintInstance { char pad_0[0xc]; hkpConstraintData* m_data; int pad_10; hkpEntity* m_entities[2]; };
+struct hkpConstraintInternal { hkpConstraintInstance* m_constraint; hkpEntity* m_entities[2]; hkpConstraintAtom* m_atoms; unsigned short m_atomsSize; unsigned char m_callbackRequest; unsigned char m_priority; int pad_14[2]; void* m_runtime; int pad_20[4]; };
+struct hkpSimulationIsland { char pad_0[0x6c]; hkpConstraintInternal* m_constraints; unsigned short m_numConstraints; };
+struct hkpConstraintQueryIn { char pad_0[0x30]; hkpVelocityAccumulator* m_bodyA; hkpVelocityAccumulator* m_bodyB; const void* m_transformA; const void* m_transformB; char pad_40[8]; hkpConstraintInstance* m_constraintInstance; void* m_constraintRuntime; unsigned m_accumulatorAIndex; unsigned m_accumulatorBIndex; void* m_constraintRuntimeInMainMemory; };
+struct hkpJacobianElement { union { hkReal m_value; unsigned char m_type; }; int m_offset; };
+void hkpBeginCallback(hkpConstraintData* data, hkpConstraintQueryIn& in, void* arg); // 00ade4b0
+void hkpBuildContactJacobian(const hkpConstraintAtom* atoms, hkpConstraintQueryIn& in, hkBool writeHeader, hkpJacobianElement** jac); // 00bf06c0
+void hkpBuildJacobianFromAtoms(const hkpConstraintAtom* atoms, int size, hkpConstraintQueryIn& in, hkpJacobianElement** jac); // 00be6010
+__forceinline void hkSolverBuildJacobianFromAtoms(const hkpConstraintAtom* atoms, unsigned short size, hkpConstraintQueryIn& in, hkpJacobianElement*& jac)
 {
-    HkSolverCtx* pCtx;
-    HkEntry* deferredBuf[256];
-    HkInplaceArray deferred((void**)deferredBuf, 256);
-
-    HkSolverCtx ctx;
-    pCtx = &ctx;
-    HkCmd* cur = cmd;
-    HkIsland** endIsland = islands + numIslands;
-
-    while (islands < endIsland) {
-        HkIsland* isl = *islands;
-        HkEntry* e = isl->m_entries;
-        HkEntry* end = e + isl->m_count;
-        while (e < end) {
-            if (e->m_flags & 5) {
-                HkConstraint* c = e->m_c;
-                pCtx->m_48 = c;
-                pCtx->m_4c = e->m_1c;
-                pCtx->m_30 = c->m_b0->m_64 + baseOff;
-                pCtx->m_34 = c->m_b1->m_64 + baseOff;
-                pCtx->m_38 = c->m_b0->m_18;
-                pCtx->m_3c = c->m_b1->m_18;
-                if (e->m_flags & 1) {
-                    hk_00ade4b0(c->m_0c, pCtx, c->m_0c->m_28);
-                }
-                if (e->m_flags & 4) {
-                    c->m_0c->vtbl_call(pCtx);
-                }
-            }
-            if (e->m_prio >= 3) {
-                if (deferred.m_size == deferred.getCap()) {
-                    hk_00a4dc60(&deferred, 4);
-                }
-                deferred.m_data[deferred.m_size++] = e;
-            } else {
-                if (cur >= cmdLimit) {
-                    float f = *(float*)cur + (float)g_d_fc9b90;
-                    cur->m_offset = (int)((char*)cmdNext - (char*)cur);
-                    cmdLimit = (HkCmd*)-1;
-                    *(float*)cur = f;
-                    cur->m_type = 2;
-                    cur = cmdNext;
-                }
-                HkBody* b0 = e->m_body0;
-                HkBody* b1 = e->m_body1;
-                pCtx->m_30 = b0->m_64 + baseOff;
-                pCtx->m_34 = b1->m_64 + baseOff;
-                pCtx->m_38 = b0->m_b0;
-                pCtx->m_3c = b1->m_b0;
-                pCtx->m_48 = e->m_c;
-                pCtx->m_4c = e->m_1c;
-                pCtx->m_50 = (unsigned short)(b0->m_64 >> 7);
-                pCtx->m_54 = (unsigned short)(b1->m_64 >> 7);
-                pCtx->m_58 = pCtx->m_4c;
-                if (*e->m_s == 0x16) {
-                    hk_00bf06c0(e->m_s, pCtx, 1, (void**)&cur);
-                } else {
-                    hk_00be6010(e->m_s, e->m_type, pCtx, (void**)&cur);
-                }
-            }
-            ++e;
-        }
-        ++islands;
+  if (atoms->m_type == 22) { hkBool h = true; hkpBuildContactJacobian(atoms, in, h, &jac); } else hkpBuildJacobianFromAtoms(atoms, (unsigned short)size, in, &jac);
+}
+__forceinline void buildOne(hkpConstraintQueryIn& in, hkpConstraintInternal* ci, char* base, hkpJacobianElement*& jac, hkpJacobianElement*& limit, hkpJacobianElement* next)
+{
+  if (jac >= limit) { hkpJacobianElement* j = jac; j->m_value += 1.1920928955078125e-07; j->m_type = 2; j->m_offset = (int)((char*)next - (char*)j); limit = (hkpJacobianElement*)-1; jac = next; }
+  hkpEntity* a = ci->m_entities[0]; hkpEntity* b = ci->m_entities[1];
+  in.m_bodyA = (hkpVelocityAccumulator*)(base + a->m_solverData); in.m_bodyB = (hkpVelocityAccumulator*)(base + b->m_solverData);
+  in.m_transformA = &a->m_motion; in.m_transformB = &b->m_motion;
+  in.m_constraintInstance = ci->m_constraint; in.m_constraintRuntime = ci->m_runtime;
+  in.m_accumulatorAIndex = (unsigned short)(a->m_solverData >> 7); in.m_accumulatorBIndex = (unsigned short)(b->m_solverData >> 7);
+  in.m_constraintRuntimeInMainMemory = in.m_constraintRuntime;
+  hkSolverBuildJacobianFromAtoms(ci->m_atoms, ci->m_atomsSize, in, jac);
+}
+void hkpBuildJacobians(hkpConstraintQueryIn& in, hkpSimulationIsland** islands, int numIslands, char* base, hkpJacobianElement* jacIn, hkpJacobianElement* limit, hkpJacobianElement* next)
+{
+  hkpJacobianElement* jac = jacIn;
+  hkpSimulationIsland** is = islands;
+  hkpSimulationIsland** islandEnd = islands + numIslands;
+  hkInplaceArray<hkpConstraintInternal*, 256> deferred;
+  if (0) ExtUse(&islandEnd);
+  for (; is < islandEnd; is++)
+  {
+    hkpConstraintInternal* ci = (*is)->m_constraints;
+    hkpConstraintInternal* end = ci + (*is)->m_numConstraints;
+    for (; ci < end; ci++)
+    {
+      if (ci->m_callbackRequest & 5)
+      {
+        in.m_constraintInstance = ci->m_constraint;
+        in.m_constraintRuntime = ci->m_runtime;
+        hkpEntity* a = ci->m_constraint->m_entities[0]; hkpEntity* b = ci->m_constraint->m_entities[1]; in.m_bodyA = (hkpVelocityAccumulator*)(base + a->m_solverData); in.m_bodyB = (hkpVelocityAccumulator*)(base + b->m_solverData); in.m_transformA = a->m_transform; in.m_transformB = b->m_transform;
+        if (ci->m_callbackRequest & 1) { hkpConstraintData* d = ci->m_constraint->m_data; hkpBeginCallback(d, in, d->m_callbackArg); }
+        if (ci->m_callbackRequest & 4) ci->m_constraint->m_data->buildJacobianCallback(in);
+      }
+      if (ci->m_priority >= 3) { deferred.pushBack(ci); continue; }
+      buildOne(in, ci, base, jac, limit, next);
     }
-
-    for (int i = 0; i < deferred.m_size; ++i) {
-        HkEntry* e = (HkEntry*)deferred.m_data[i];
-        if (cur >= cmdLimit) {
-            float f = *(float*)cur + (float)g_d_fc9b90;
-            cur->m_offset = (int)((char*)cmdNext - (char*)cur);
-            cmdLimit = (HkCmd*)-1;
-            *(float*)cur = f;
-            cur->m_type = 2;
-            cur = cmdNext;
-        }
-        HkBody* b0 = e->m_body0;
-        HkBody* b1 = e->m_body1;
-        pCtx->m_30 = b0->m_64 + baseOff;
-        pCtx->m_34 = b1->m_64 + baseOff;
-        pCtx->m_38 = b0->m_b0;
-        pCtx->m_3c = b1->m_b0;
-        pCtx->m_48 = e->m_c;
-        pCtx->m_4c = e->m_1c;
-        pCtx->m_50 = (unsigned short)(b0->m_64 >> 7);
-        pCtx->m_54 = (unsigned short)(b1->m_64 >> 7);
-        pCtx->m_58 = pCtx->m_4c;
-        if (*e->m_s == 0x16) {
-            hk_00bf06c0(e->m_s, pCtx, 1, (void**)&cur);
-        } else {
-            hk_00be6010(e->m_s, e->m_type, pCtx, (void**)&cur);
-        }
-    }
-
-    cur->m_type = 0;
-    if ((deferred.m_capAndFlags & 0x80000000) == 0) {
-        HkTlsMem* mem = (HkTlsMem*)TlsGetValue(g_tls_195b754);
-        mem->FreeBlock(deferred.m_data, deferred.getCap() * 4, 0x15);
-    }
+  }
+  for (int i = 0; i < deferred.getSize(); i++) buildOne(in, deferred[i], base, jac, limit, next);
+  *(int*)jac = 0;
 }

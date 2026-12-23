@@ -1,0 +1,1 @@
+00ae23c0	90.4	480	386	/O2 /Gy /GS- /EHs-c-	improved from 79.5%: same size (877). Left: operand order in one cross product term and in the first matrix loop. The fewest differing instructions (6) came with (x) + y + z in the first row of the first loop, but that form is 2 bytes too long and scores 62%. Seconds are an estimate; compiles is the counted number of variants.

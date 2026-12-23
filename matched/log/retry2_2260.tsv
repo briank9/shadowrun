@@ -1,0 +1,1 @@
+00ae5790	100.0	300	279	/O2 /Gy /GS- /EHs-c-	improved from 82.4%: MATCH. The old file wrote v[8] instead of v[0] in mul4; with that fixed, a named copy of the scalar argument inside mul4 and addMul4 gives the right operand order. constcheck and refcheck clean. Seconds are an estimate; compiles is the counted number of variants.
