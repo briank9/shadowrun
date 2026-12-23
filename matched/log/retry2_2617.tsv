@@ -1,0 +1,1 @@
+00a943e0	96.3	136	663	/O2 /Gy /GS-	improved from 5.4%: stock hkIterativeLinearCastAgent::linearCast, same size; hkCdBody constructor load/store order and one dot3 term order left; over the variant limit
