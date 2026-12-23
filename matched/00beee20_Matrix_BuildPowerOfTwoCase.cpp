@@ -1,4 +1,5 @@
-// STATUS: 20.0% clamp compare shifts matrix copy by one byte, 916 vs 915 bytes
+// STATUS: 20.5% every instruction agrees except the test of start (cmp ecx,1 / jl here, test ecx,ecx / je there; the missing byte shifts the rest); start != 0 leaves one wrong instruction but drops the test (913 of 915 bytes)
+// DOES: [Math] Processes the rows of a block matrix from the row before first up to end, starting from the result stored in the previous row or from a zero matrix at row 0.
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
@@ -19,14 +20,14 @@ struct Mat6 {
 };
 struct Row { Mat6 matrices[5]; };
 struct Input { Vec4 terms[4]; };
-struct Flag { char value;  };
+struct Flag { char value; };
 void Process(Flag, Row&, const Input&, Mat6&, Mat6*&);
 
 // FUNCTION: 00beee20
 void Matrix_BuildPowerOfTwoCase(int first, int end, const Input* in, Row* rows)
 {
     // Resume one row before first, clamping the starting index to zero.
-    int start = (first - 1) & (((first - 1) < 0) - 1);
+    int start = first - 1; start = start < 0 ? 0 : start;
     Mat6 current;
     Mat6* prev;
     if (start >= 1) {

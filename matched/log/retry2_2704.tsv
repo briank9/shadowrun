@@ -1,0 +1,1 @@
+00bef750	95.1	1274	281	/O2 /Gy	improved from 53.7%: masses as const float&, first body before the second, length exact; left: 9 x87 operand pairs and the row pointer base in the last loop (0x18 here, 0x28 there)

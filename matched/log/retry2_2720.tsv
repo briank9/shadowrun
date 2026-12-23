@@ -1,0 +1,1 @@
+00c09dc0	96.6	1310	297	/O2 /Gy	improved from 45.8%: (float)sqrt instead of sqrtf and parentheses round the first product, length exact; left: 10 x87 operand pairs
