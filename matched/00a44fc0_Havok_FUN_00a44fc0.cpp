@@ -1,98 +1,83 @@
-// STATUS: PARTIAL (2.1%)
-// FUNCTION: 0x00a44fc0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS- /fp:strict
+// STATUS: MATCH
+// DOES: [Animation] Collects the changing parts of each bone's position, rotation and scale over all poses into separate value lists, padded to the compression block size.
+// FLAGS: /O2 /Gy
+typedef float hkReal;
+typedef unsigned short hkUint16;
 
-struct BlockDesc {
-    unsigned int pad00;       // +0x00
-    unsigned int numChannels; // +0x04
-    unsigned int width;       // +0x08
-    unsigned int height;      // +0x0c
-    unsigned short* flags;    // +0x10
+struct hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
 };
+struct hkQuaternion { hkVector4 m_vec; };
+struct hkQsTransform {
+    hkVector4 m_translation;
+    hkQuaternion m_rotation;
+    hkVector4 m_scale;
+};
+struct TrackData {
+    const hkQsTransform* m_transforms;  // +0x00  numPoses * numTracks
+    unsigned m_numTracks;               // +0x04
+    unsigned m_numPoses;                // +0x08
+    unsigned m_blockSize;               // +0x0c
+    const hkUint16* m_masks;            // +0x10
+};
+template <typename T> __forceinline T max2(T x, T y) { return x > y ? x : y; }
 
-void Havok_FUN_00a44fc0(const BlockDesc* desc, float* dst, const float* src) {
-    unsigned int width = desc->width;
-    unsigned int height = desc->height;
-    unsigned int stride = (width > height) ? width : height;
-    unsigned int numChannels = desc->numChannels;
+// FUNCTION: 00a44fc0
+void extractDynamicTracks(const TrackData& in, hkReal* out)
+{
+    unsigned numPoses = in.m_numPoses;
+    unsigned size = max2(numPoses, in.m_blockSize);
+    unsigned numTracks = in.m_numTracks;
+    unsigned channel = 0;
 
-    for (unsigned int ch = 0; ch < numChannels; ++ch) {
-        unsigned short f = desc->flags[ch];
-        unsigned short mask = (unsigned short)(f >> 6);
+    for (unsigned t = 0; t < numTracks; t++)
+    {
+        hkUint16 mask = in.m_masks[t];
+        hkUint16 dynamic = mask >> 6;
 
-        if ((f & 0x03) == 0) {
-            unsigned int base = ch * stride;
-            float* d0 = dst + base;
-            float* d1 = dst + base + width;
-            for (int bit = 2; bit >= 0; --bit) {
-                if (mask & (1u << bit)) {
-                    unsigned int rowBase = (ch * 3 + (unsigned int)bit) * numChannels;
-                    unsigned int i = 0;
-                    for (; i + 4 <= width; i += 4) {
-                        const float* sp = src + rowBase + i;
-                        d0[i + 0] = sp[0];
-                        d0[i + 1] = sp[1];
-                        d0[i + 2] = sp[2];
-                        d0[i + 3] = sp[3];
-                        d1[i + 0] = sp[0];
-                        d1[i + 1] = sp[1];
-                        d1[i + 2] = sp[2];
-                        d1[i + 3] = sp[3];
-                    }
-                    for (; i < width; ++i) {
-                        float v = src[rowBase + i];
-                        d0[i] = v;
-                        d1[i] = v;
-                    }
+        if ((mask & 0x03) == 0)
+        {
+            for (int c = 0, bit = 2; bit > -1; c++, bit--)
+            {
+                if (dynamic & (1 << bit))
+                {
+                    for (unsigned p = 0; p < numPoses; p++)
+                        out[channel * size + p] = in.m_transforms[p * numTracks + t].m_translation(c);
+                    unsigned last = (numPoses - 1) * numTracks + t;
+                    for (unsigned p = numPoses; p < size; p++)
+                        out[channel * size + p] = in.m_transforms[last].m_translation(c);
+                    channel++;
                 }
             }
         }
-
-        if ((f & 0x0c) == 0) {
-            unsigned int base = ch * stride;
-            float* d0 = dst + base;
-            float* d1 = dst + base + width;
-            for (int bit = 2; bit >= 0; --bit) {
-                if (mask & (1u << bit)) {
-                    unsigned int rowBase = (ch * 3 + (unsigned int)bit) * height;
-                    unsigned int i = 0;
-                    for (; i + 4 <= width; i += 4) {
-                        const float* sp = src + rowBase + i;
-                        d0[i + 0] = sp[0];
-                        d0[i + 1] = sp[1];
-                        d0[i + 2] = sp[2];
-                        d0[i + 3] = sp[3];
-                        d1[i + 0] = sp[0];
-                        d1[i + 1] = sp[1];
-                        d1[i + 2] = sp[2];
-                        d1[i + 3] = sp[3];
-                    }
-                    for (; i < width; ++i) {
-                        float v = src[rowBase + i];
-                        d0[i] = v;
-                        d1[i] = v;
-                    }
+        if ((mask & 0x0c) == 0)
+        {
+            for (int c = 0, bit = 6; bit > 2; c++, bit--)
+            {
+                if (dynamic & (1 << bit))
+                {
+                    for (unsigned p = 0; p < numPoses; p++)
+                        out[channel * size + p] = in.m_transforms[p * numTracks + t].m_rotation.m_vec(c);
+                    unsigned last = (numPoses - 1) * numTracks + t;
+                    for (unsigned p = numPoses; p < size; p++)
+                        out[channel * size + p] = in.m_transforms[last].m_rotation.m_vec(c);
+                    channel++;
                 }
             }
         }
-
-        if ((f & 0x30) == 0) {
-            unsigned int base = ch * stride;
-            float* d0 = dst + base;
-            for (int bit = 2; bit >= 0; --bit) {
-                if (mask & (1u << bit)) {
-                    unsigned int rowBase = (ch * 3 + (unsigned int)bit) * width;
-                    unsigned int i = 0;
-                    for (; i + 4 <= height; i += 4) {
-                        const float* sp = src + rowBase + i;
-                        d0[i + 0] = sp[0];
-                        d0[i + 1] = sp[1];
-                        d0[i + 2] = sp[2];
-                        d0[i + 3] = sp[3];
-                    }
-                    for (; i < height; ++i) {
-                        d0[i] = src[rowBase + i];
-                    }
+        if ((mask & 0x30) == 0)
+        {
+            for (int c = 0, bit = 9; bit > 6; c++, bit--)
+            {
+                if (dynamic & (1 << bit))
+                {
+                    for (unsigned p = 0; p < numPoses; p++)
+                        out[channel * size + p] = in.m_transforms[p * numTracks + t].m_scale(c);
+                    unsigned last = (numPoses - 1) * numTracks + t;
+                    for (unsigned p = numPoses; p < size; p++)
+                        out[channel * size + p] = in.m_transforms[last].m_scale(c);
+                    channel++;
                 }
             }
         }
