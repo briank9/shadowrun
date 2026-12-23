@@ -1,6 +1,7 @@
-// FUNCTION: 0x00b28af0
-// STATUS: PARTIAL
+// STATUS: MATCH
+// DOES: [Physics] Creates the lock object of a broad phase on first use, from the thread's small-block memory.
 // FLAGS: /O2 /Gy /EHs-c-
+// FUNCTION: 0x00b28af0
 typedef unsigned long DWORD;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD dwTlsIndex);
@@ -47,11 +48,7 @@ void hk_00b28af0_s::hk_00b28af0(void* arg) {
     if (m_ptr == 0) {
         hkMemory* mem = (hkMemory*)TlsGetValue(g_hkMemoryTlsSlot);
         FreeNode* n = (FreeNode*)mem->alloc4();
-        if (n != 0) {
-            m_ptr = n->init(arg);
-        } else {
-            m_ptr = 0;
-        }
+        m_ptr = n ? n->init(arg) : 0;
         m_sub.update();
     }
 }

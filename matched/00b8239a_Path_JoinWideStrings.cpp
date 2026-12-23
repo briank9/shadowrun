@@ -1,4 +1,6 @@
-// STATUS: 55.7% only diff: 2nd inline wcscpy dest offset; ours lea edx,[esi+2*edi], original lea ecx,[edi+edi]; sub; lea edx,[ecx+esi] (+3 bytes shifts the rest)
+// STATUS: 97.0% same length and instructions; eax and ecx swapped in the second string copy
+// NOTE: the second copy is a hand-written loop; wcscpy gives a shorter address computation (55.7%).
+// DOES: [Resource] Looks up a wide-string key, first with a prefix in front of it and then without, and returns the two values stored for it.
 // FLAGS: /O1 /Oy- /Gy
 #include <string.h>
 #pragma intrinsic(wcslen, wcscpy)
@@ -36,7 +38,15 @@ long __stdcall Path_JoinWideStrings(const wchar_t* base, const wchar_t* prefix, 
     name = Mem_AllocWithFloatConst((n1 + n2) * 2 + 2);
     if (name == 0) return 0x8007000e;
     wcscpy(name, prefix);
-    wcscpy(n2 + name, base);
+    // copy base behind the prefix; the target is kept as an offset from the source
+    const wchar_t* s = base;
+    int d = n2 * 2 - (int)s;
+    wchar_t c;
+    do {
+      c = *s;
+      *(wchar_t*)((char*)s + d + (int)name) = c;
+      s++;
+    } while (c != 0);
   }
   EnterCriticalSection(g_tableCS);
   int idx;

@@ -1,4 +1,6 @@
-// STATUS: 85.3% only the guard dtor address calc differs (mov eax,[g]; lea ecx,[eax+0x130] vs mov ecx,[g]; add ecx); same in 0060e5b0 thunk, likely LTCG
+// STATUS: MATCH
+// NOTE: __assume(m != 0) in the lock guard is a no-code knob.
+// DOES: [Game] Runs the base class step, then under the world lock switches on every object in the biped's attached-object cache.
 struct SyncLock {
   void Enter();     // 0xbbb660 Sync_ResetEventAndEnter
   void Leave();     // 0xbbb6a0 CriticalSection_ReleaseSignal
@@ -6,9 +8,10 @@ struct SyncLock {
 struct Mgr { char pad_0[0x130]; SyncLock lock; void Unlock() { lock.Leave(); } };
 extern Mgr* g_mgr;   // 0x012790c4
 
+__forceinline SyncLock* GetWorldLock(Mgr* m) { return &m->lock; }
 struct Guard {
   Guard() { g_mgr->lock.Enter(); }
-  ~Guard() { g_mgr->Unlock(); }
+  ~Guard() { Mgr* m = g_mgr; __assume(m != 0); GetWorldLock(m)->Leave(); }
 };
 
 struct Node { void SetActive(int on); };   // 0x883250

@@ -1,65 +1,79 @@
-// STATUS: PARTIAL
+// STATUS: MATCH
+// NOTE: _ReadWriteBarrier, the unused comparisons on it and Tn(x) = x ? x : x are no-code knobs for register choice and to keep the two exits apart.
+// DOES: [Audio] Under the queue's lock, stores a value for a key or removes it, handles the entry with the opposite flag, then recomputes the volume.
 // COMPILER: 1310
-// FLAGS: /O2 /Ob1 /Gy /G6
-// FUNCTION: 0x009be130
+// FLAGS: /O2 /Gy
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 
-typedef void* LPCRITICAL_SECTION;
-extern "C" {
-__declspec(dllimport) void __stdcall EnterCriticalSection(LPCRITICAL_SECTION lpCriticalSection);
-__declspec(dllimport) void __stdcall LeaveCriticalSection(LPCRITICAL_SECTION lpCriticalSection);
-}
-
-struct EntryKey {
+template<class T> inline T Tn(T x) { return x ? x : x; }
+struct KeyFlags {
+    unsigned int type : 1;
+    unsigned int other : 1;
+};
+struct Key {
     unsigned int id;
-    unsigned int type : 2;
-    unsigned int rest : 30;
+    KeyFlags flags;
+};
+struct Pair {
+    Key key;
+    int item;
+};
+struct Iterator {
+    Pair* pItem;
+    bool operator!=(const Iterator& o) const { return pItem != o.pItem; }
 };
 
-struct Iter {
-    void* p;
-};
-
-struct QueueMap {
-    unsigned char pad0[8];
-    void* end;
-    Iter* Find(Iter* out, unsigned int id, unsigned int key);
-    void Erase(unsigned int id, unsigned int key);
-    void SetOrPush(unsigned int id, unsigned int key, int val);
+struct KeyArray {
+    int m_0;
+    int m_4;
+    Pair* m_end;                                       // 0x08
+    Iterator End() { Iterator it; it.pItem = m_end; return it; }
+    Iterator FindEx(unsigned int id, KeyFlags flags);           // 0x9b4300
+    void Unset(unsigned int id, KeyFlags flags);                // 0x9bd1b0
+    void Set(unsigned int id, KeyFlags flags, int item);        // 0x9b5180
+    int* Exists(unsigned int id, KeyFlags flags) {
+        Iterator it = FindEx(id, flags);
+        return (it != End()) ? &it.pItem->item : 0;
+    }
 };
 
 struct Queue {
-    unsigned char pad0[0x18];
-    QueueMap map;
-    unsigned char pad1[0x130 - 0x18 - sizeof(QueueMap)];
-    unsigned char cs[0x18];
+    char pad_0[0x18];
+    KeyArray map;                      // 0x18
+    char pad_24[0x130 - 0x24];
+    char cs[0x18];                     // 0x130
 
-    void ComputeVolumeDb();
-    void ReinsertLocked(int val, EntryKey* entry, bool flag);
+    void ComputeVolumeDb();            // 0x9bc850
+    void ReinsertLocked(int val, const Key& entry, bool flag);
 };
 
-void Queue::ReinsertLocked(int val, EntryKey* entry, bool flag) {
-    LPCRITICAL_SECTION pCS = (LPCRITICAL_SECTION)cs;
+// FUNCTION: 009be130
+void Queue::ReinsertLocked(int val, const Key& entry, bool flag) {
+    void* pCS = &cs;
     EnterCriticalSection(pCS);
     if (flag) {
-        EntryKey alt = *entry;
-        alt.type = (entry->type == 0) ? 1 : 0;
-        unsigned int rawAlt = *((unsigned int*)&alt + 1);
-        Iter it;
-        map.Find(&it, entry->id, rawAlt);
-        if (it.p != map.end && (char*)it.p + 8 != 0) {
-            if ((entry->type & 1) != 0) {
+        Key alt;
+        alt.id = entry.id;
+        alt.flags.type = !entry.flags.type;
+        alt.flags.other = 0;
+        if (map.Exists(alt.id, alt.flags)) {
+ if ((int)&map > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+ if ((int)&map > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+            if (entry.flags.type) {
+                _ReadWriteBarrier();
                 LeaveCriticalSection(pCS);
                 return;
             }
-            map.Erase(entry->id, rawAlt);
+            map.Unset(Tn(entry.id), alt.flags);
         }
     }
-    unsigned int rawKey = *((unsigned int*)entry + 1);
-    if ((char)val == -1 && (!flag || (entry->type & 1) != 0)) {
-        map.Erase(entry->id, rawKey);
-    } else {
-        map.SetOrPush(entry->id, rawKey, val);
-    }
+    if ((signed char)val == -1 && (!flag || entry.flags.type))
+        map.Unset(entry.id, entry.flags);
+    else
+        map.Set(entry.id, entry.flags, val);
     ComputeVolumeDb();
     LeaveCriticalSection(pCS);
 }

@@ -1,22 +1,80 @@
-// STATUS: 29.2%
-// FUNCTION: 0x00b54660
-// FLAGS: /O2 /Gy
-struct Vec4_b54660 { float x, y, z, w; };
-struct Elem_b54660 { char pad[0x20]; Vec4_b54660 m_vec; char pad2[0x20]; };
-struct Inner_b54660 { char pad[0x18]; Elem_b54660* m_elems; };
-struct Pair_b54660 { Inner_b54660* m_inner; int m_idx; };
-struct Range_b54660 { int m_start; int m_count; int m_pad; };
-struct Havok_b54660 {
-    int m_0, m_4;
-    Range_b54660* m_ranges;
-    int m_c, m_10;
-    Pair_b54660* m_pairs;
-    void setVec(int rangeIdx, const Vec4_b54660* v);
+// STATUS: MATCH
+// DOES: [Physics] hkPoweredChainMapper::setTargetOrientation: sets the target orientation of a link in every powered chain that runs through it.
+// FLAGS: /O2 /Gy /GS-
+class hkBaseObject {
+public:
+  virtual ~hkBaseObject();
 };
-void Havok_b54660::setVec(int rangeIdx, const Vec4_b54660* v) {
-    Range_b54660* r = &m_ranges[rangeIdx];
-    for (int i = 0; i < r->m_count; i++) {
-        Pair_b54660* p = &m_pairs[r->m_start + i];
-        p->m_inner->m_elems[p->m_idx].m_vec = *v;
+class hkReferencedObject : public hkBaseObject {
+public:
+  __forceinline void addReference() {
+    if (m_memSizeAndFlags != 0)
+      ++m_referenceCount;
+  }
+  __forceinline void removeReference() {
+    if (m_memSizeAndFlags != 0) {
+      --m_referenceCount;
+      if (m_referenceCount == 0)
+        delete this;
     }
+  }
+  unsigned short m_memSizeAndFlags;
+  short m_referenceCount;
+};
+
+template<class T> struct hkArray {
+  T* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  __forceinline T& operator[](int i) { return m_data[i]; }
+};
+
+struct __declspec(align(16)) hkVector4 { float x, y, z, w; };
+struct __declspec(align(16)) hkQuaternion {
+  float x, y, z, w;
+  __forceinline void operator=(const hkQuaternion& q) { x = q.x; y = q.y; z = q.z; w = q.w; }
+};
+
+class hkConstraintMotor : public hkReferencedObject {};
+
+class hkPoweredChainData {
+public:
+  struct ConstraintInfo {
+    hkVector4 m_pivotInA;
+    hkVector4 m_pivotInB;
+    hkQuaternion m_aTc;
+    hkQuaternion m_bTc;
+    hkConstraintMotor* m_motors[3];
+    char m_switchBodies;
+  };
+  char pad_0[0x18];                       // vtable, reference count, user data, bridge atoms
+  hkArray<ConstraintInfo> m_infos;        // 0x18
+};
+
+class hkPoweredChainMapper : public hkReferencedObject {
+public:
+  struct Target {
+    hkPoweredChainData* m_chain;
+    int m_infoIndex;
+  };
+  struct LinkInfo {
+    int m_firstTargetIdx;
+    int m_numTargets;
+    void* m_limitConstraint;
+  };
+  hkArray<LinkInfo> m_links;              // 0x08
+  hkArray<Target> m_targets;              // 0x14
+
+  void setMotors(int linkIndex, int coordinateIndex, hkConstraintMotor* newMotor);
+  void setTargetOrientation(int linkIndex, const hkQuaternion& newTarget);
+};
+
+// FUNCTION: 00b54660
+void hkPoweredChainMapper::setTargetOrientation(int linkIndex, const hkQuaternion& newTarget)
+{
+  LinkInfo& link = m_links[linkIndex];
+  for (int i = 0; i < link.m_numTargets; i++) {
+    Target& target = m_targets[link.m_firstTargetIdx + i];
+    target.m_chain->m_infos[target.m_infoIndex].m_aTc = newTarget;
+  }
 }
