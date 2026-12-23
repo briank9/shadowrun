@@ -1,108 +1,114 @@
-#include <intrin.h>
-#pragma intrinsic(__rdtsc)
-// FUNCTION: 00a7c300 _hk_00a7c300
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-
+#include <math.h>
+#include <intrin.h>
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern unsigned long g_tlsSlot;
-extern const char g_endStr[];
+extern unsigned long g_tlsMonitorStream;
 
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
-};
-
-struct hkMat {
-    float m[16];
-    void transformInverse(const hkVec4& p, hkVec4& out) const;
-};
-
-struct hkShape {
-    char pad[0x10];
-    float m_radius;
-    char pad14[0x0c];
-    hkVec4 m_halfExtents;
-};
-
-struct hkCdBody {
-    hkShape* m_shape;
-    int m_key;
-    hkMat* m_motion;
-};
-
-struct hkManifold {
-    virtual void v0();
-    virtual void addContact(hkCdBody* a, hkCdBody* b);
-};
-
-struct TlsBuf {
+void ExtUse(unsigned*); // never called: only marks the timer stamp as address-taken
+struct TimerCommand {
+    const char* name;
+    unsigned time;
     int pad;
-    unsigned int* cur;
-    int pad2;
-    unsigned int* end;
+};
+struct MonitorStream {
+    int pad0;
+    char* cur;
+    int pad8;
+    char* end;
+    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+};
+#define TIMER_MARK(label, ticks) do {                                     \
+    MonitorStream& stream = MonitorStream::getInstance();                 \
+    TimerCommand* cmd = (TimerCommand*)stream.cur;                        \
+    if (cmd < (TimerCommand*)stream.end) {                                \
+        cmd->name = (label);                                              \
+        _ReadWriteBarrier();                                              \
+        (ticks) = (unsigned)__rdtsc();                                    \
+        _ReadWriteBarrier();                                              \
+        cmd->time = (ticks);                                              \
+        stream.cur = (char*)(cmd + 1);                                    \
+    }                                                                     \
+} while (0)
+
+struct Transform;
+struct __declspec(align(16)) Vec4 {
+    union {
+        struct { float x, y, z, w; };
+        float v[4];
+    };
+    void setTransformedInversePos(const Transform&, const Vec4&); // 00b3c030
+    __forceinline void setAbs(const Vec4& p) {
+        x = fabsf(p.x); y = fabsf(p.y); z = fabsf(p.z); w = fabsf(p.w);
+    }
+    __forceinline void setAbsT(const Vec4& p, float& t) {
+        t = (float)::fabs((double)p.x); x = t; _ReadWriteBarrier(); t = (float)::fabs((double)p.y); y = t; _ReadWriteBarrier(); t = (float)::fabs((double)p.z); z = t; _ReadWriteBarrier(); w = fabsf(p.w);
+    }
+    __forceinline void setMin(const Vec4& p, const Vec4& q) {
+        x = p.x < q.x ? p.x : q.x;
+        y = p.y < q.y ? p.y : q.y;
+        z = p.z < q.z ? p.z : q.z;
+        w = p.w < q.w ? p.w : q.w;
+    }
+    static __forceinline void flipSign(float& f, const float& sign) {
+        *(unsigned*)&f ^= *(const unsigned*)&sign & 0x80000000;
+    }
+    __forceinline void flipSign3(const Vec4& sign) {
+        flipSign(x, sign.x); flipSign(y, sign.y); flipSign(z, sign.z);
+    }
+    __forceinline void setTransformedPos(const Transform& t, const Vec4& b);
+    __forceinline void setSub(const Vec4& p, const Vec4& q) {
+        x = p.x - q.x; y = p.y - q.y; z = p.z - q.z; w = p.w - q.w;
+    }
+    __forceinline float lengthSquared3() const { return x*x + y*y + z*z; }
 };
 
-static inline void hkTimerStart(const char* name) {
-    TlsBuf* tb = (TlsBuf*)TlsGetValue(g_tlsSlot);
-    if (tb->cur < tb->end) {
-        tb->cur[0] = (unsigned int)name;
-        unsigned __int64 t = __rdtsc();
-        tb->cur[1] = (unsigned int)t;
-        tb->cur += 3;
-    }
+struct Transform {
+    Vec4 axis[3], translation;
+};
+__forceinline void Vec4::setTransformedPos(const Transform& t, const Vec4& b) {
+    float b0 = b.x, b1 = b.y, b2 = b.z;
+    x = t.axis[0].x * b0 + t.axis[1].x * b1 + t.axis[2].x * b2 + t.translation.x;
+    y = t.axis[0].y * b0 + t.axis[1].y * b1 + t.axis[2].y * b2 + t.translation.y;
+    z = t.axis[0].z * b0 + t.axis[1].z * b1 + t.axis[2].z * b2 + t.translation.z;
+    w = t.axis[0].w * b0 + t.axis[1].w * b1 + t.axis[2].w * b2 + t.translation.w;
 }
+struct Shape { int header[4]; float radius; float getRadius() const { return radius; } };
+struct Box : Shape { Vec4 halfExtents; };
+struct Body { const Shape* shape; int key; const Transform* transform; };
+struct Input { int filter; float tolerance; };
 
-static inline void hkTimerEnd() {
-    TlsBuf* tb = (TlsBuf*)TlsGetValue(g_tlsSlot);
-    if (tb->cur < tb->end) {
-        tb->cur[0] = (unsigned int)g_endStr;
-        unsigned __int64 t = __rdtsc();
-        tb->cur[1] = (unsigned int)t;
-        tb->cur += 3;
+struct hkCdBodyPairCollector {
+    virtual ~hkCdBodyPairCollector();
+    virtual void addCdBodyPair(const Body&, const Body&) = 0;
+};
+struct hkSphereBoxAgent {
+    static void staticGetPenetrations(const Body&, const Body&, const Input&, hkCdBodyPairCollector&);
+};
+
+// FUNCTION: 00a7c300
+void hkSphereBoxAgent::staticGetPenetrations(const Body& a, const Body& b,
+                                             const Input& input, hkCdBodyPairCollector& collector) {
+    union { unsigned lo; float f; } u;
+    if (0) ExtUse(&u.lo);
+    TIMER_MARK("TtSphereBox", u.lo);
+    const Shape* sphere = a.shape;
+    const Box* box = static_cast<const Box*>(b.shape);
+    const Vec4& posA = a.transform->translation;
+    Vec4 posLocalB;
+    posLocalB.setTransformedInversePos(*b.transform, posA);
+    Vec4 clipped;
+    clipped.setAbsT(posLocalB, u.f);
+    clipped.setMin(clipped, box->halfExtents);
+    clipped.flipSign3(posLocalB);
+    Vec4 posB;
+    posB.setTransformedPos(*b.transform, clipped);
+    Vec4 vec;
+    vec.setSub(posB, posA);
+    float radiusSum = box->getRadius() + sphere->getRadius();
+    if (vec.lengthSquared3() < radiusSum * radiusSum) {
+        collector.addCdBodyPair(a, b);
     }
-}
-
-static inline float hkFabs(float x) {
-    return x < 0.0f ? -x : x;
-}
-
-extern "C" void __cdecl hk_00a7c300(hkCdBody* bodyA, hkCdBody* bodyB, void* input, hkManifold* out) {
-    hkTimerStart("TtSphereBox");
-    hkMat* matA = bodyA->m_motion;
-    hkShape* shapeA = bodyA->m_shape;
-    hkShape* shapeB = bodyB->m_shape;
-    const hkVec4* posA = (const hkVec4*)((char*)matA + 0x30);
-
-    hkVec4 localPos;
-    bodyB->m_motion->transformInverse(*posA, localPos);
-
-    float ax = hkFabs(localPos.x);
-    float ay = hkFabs(localPos.y);
-    float az = hkFabs(localPos.z);
-
-    if (shapeB->m_halfExtents.x <= ax) ax = shapeB->m_halfExtents.x;
-    if (shapeB->m_halfExtents.y <= ay) ay = shapeB->m_halfExtents.y;
-    if (shapeB->m_halfExtents.z <= az) az = shapeB->m_halfExtents.z;
-
-    unsigned int ux = (*(unsigned int*)&ax) ^ ((*(unsigned int*)&localPos.x) & 0x80000000u);
-    unsigned int uy = (*(unsigned int*)&ay) ^ ((*(unsigned int*)&localPos.y) & 0x80000000u);
-    unsigned int uz = (*(unsigned int*)&az) ^ ((*(unsigned int*)&localPos.z) & 0x80000000u);
-    float cx = *(float*)&ux;
-    float cy = *(float*)&uy;
-    float cz = *(float*)&uz;
-
-    const float* m = bodyB->m_motion->m;
-    float wx = cx * m[0] + cy * m[4] + cz * m[8] + m[12];
-    float wy = cx * m[1] + cy * m[5] + cz * m[9] + m[13];
-    float wz = cx * m[2] + cy * m[6] + cz * m[10] + m[14];
-
-    float dx = wx - posA->x;
-    float dy = wy - posA->y;
-    float dz = wz - posA->z;
-
-    float r = shapeB->m_radius + shapeA->m_radius;
-    if (dx * dx + dy * dy + dz * dz < r * r) {
-        out->addContact(bodyA, bodyB);
-    }
-    hkTimerEnd();
+    TIMER_MARK("Et", u.lo);
 }

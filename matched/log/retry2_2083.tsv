@@ -1,0 +1,2 @@
+00bc9290	100.0	300	5	/O2 /Gy /EHsc /arch:SSE2	improved from 45.5%: 1.0f as extern const float (cvtps2pd load), ref-form e0/f0 updates fix store order
+00a7c300	100.0	2100	35	/O2 /Gy	improved from 21.1%: stock hkSphereBoxAgent::staticGetPenetrations; ONE function-scope union { unsigned lo; float f; } for both timer stamps and the abs temp, setAbsT writes t = (float)::fabs((double)p.x); x = t; _ReadWriteBarrier(); per component (w plain fabsf, dead)

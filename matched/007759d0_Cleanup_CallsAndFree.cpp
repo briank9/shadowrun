@@ -1,4 +1,4 @@
-// STATUS: 83.1% first 4 distance loads scheduled t.x,t.y,h vs original t.y,h,t.x,t.z; lastTime copy x87 vs movsd and now spill movsd vs fld/fstp (roles swapped)
+// STATUS: 93.8% only the first 4 distance loads differ: original t.y,h,t.x,t.z then pos.x (y-h scheduled first), ours t.x,t.y,h,pos.x; time copies fixed with inline Now() accessor
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 
@@ -76,6 +76,7 @@ struct Actor {
     char pad_3a0[4];
     Vec3 lastPos;                // +0x3a4
 
+    double Now() const { return time; }
     bool Validate(int x, const Vec3* p);     // 0x7729f0
     bool TryFire(const Vec3* p);             // 0x772c40
     bool Try(const Vec3* pos, int unused, int x);
@@ -91,11 +92,10 @@ bool Actor::Try(const Vec3* pos, int unused, int x)
     if (d < minDistSq) return false;
     if (d > maxDistSq) return false;
     if (TryFire(pos)) {
-            lastTime = time;
+            lastTime = Now();
             lastPos = *pos;
-            double now = time;
-            if (mode->kind == 4) nextTime = Math_LerpWithFactor(rB) + now;
-            else nextTime = Math_LerpWithFactor(rA) + now;
+            if (mode->kind == 4) nextTime = Math_LerpWithFactor(rB) + Now();
+            else nextTime = Math_LerpWithFactor(rA) + Now();
             Array<Vec3> empty;
             m->Set(empty, 0.1f);
     }
