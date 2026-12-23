@@ -1,0 +1,3 @@
+0061abe0	100.0	300	1	default	improved from 22.6%: read the fields from the disassembly (range array at 0x60, version gates 0x900000/0xb00000/0xc00000)
+00a952d0	100.0	400	1	/O2 /Gy /EHs-c- /GS-	improved from 6.6%: hkReferencedObject base with member initialiser, novtable middle base, shape B tested for triangle, inline getRoot and min2
+009912a0	100.0	400	2	/O2 /Gy	improved from 78.2%: early return instead of a big if, scalar iterators shared by both loops, four no-code uses of this (cl 13.10)

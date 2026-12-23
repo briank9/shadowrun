@@ -1,61 +1,45 @@
-// FUNCTION: 0x00acacd0
-// FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
-// STATUS: PARTIAL 33.2%
-
-struct Body {
-    char pad_0[0x10];
-    signed char m_off; // +0x10
-    char pad_11[0x59];
-    unsigned short m_val; // +0x6a
-    char pad_6c[0x168];
-    short m_flag; // +0x1d4
+// STATUS: MATCH
+// FUNCTION: 00acacd0
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+struct Collidable { char pad_0[0x10]; signed char m_ownerOffset; };
+struct Entity { char pad_0[0x6a]; unsigned short m_processDelay; char pad_6c[0x168]; short m_numCallbacks; };
+struct ContactPoint { char pad[0x30]; };
+struct CollisionData {
+    ContactPoint* m_firstFree;
+    void* m_owner;
+    int pad_8[2];
+    ContactPoint m_points[256];
+    int getNum() const { return (int)(m_firstFree - &m_points[0]); }
 };
-
-struct Event {
-    Body* a;
-    Body* b;
-    int pad_8;
-    void* list;
-    int arr[256];
+struct hkReportContactMgr;
+struct ContactProcessEvent {
+    const Collidable& a; const Collidable& b;
+    void* m_firedFrom;
+    CollisionData& m_data;
+    void* m_props[256];
+    hkReportContactMgr* m_mgr;
+    ContactProcessEvent(hkReportContactMgr* m, const Collidable& x, const Collidable& y, CollisionData& d) : a(x), b(y), m_data(d), m_mgr(m) {}
 };
-
-struct List {
-    char* end;
-};
-
-extern "C" void __cdecl hk_00acc910(void* p, Event* ev);
-extern "C" void __cdecl hk_00acc3d0(Body* b, Event* ev);
-
+void hk_00acc910(void* p, ContactProcessEvent& ev);
+void hk_00acc3d0(Entity* b, ContactProcessEvent& ev);
+static __forceinline Entity* getEntity(const Collidable* c) { return (Entity*)((char*)c + c->m_ownerOffset); }
+template<class T> inline T hkMin(T a, T b) { return a < b ? a : b; }
 struct hkReportContactMgr {
     char pad_0[0xc];
-    void* m_ptr;            // +0xc
+    void* m_world;
     char pad_10[0x8];
-    unsigned short m_count; // +0x18
-
-    void vf05(Body* a, Body* b, void* c, List* d);
+    unsigned short m_skip;
+    void vf05(const Collidable& a, const Collidable& b, const void* c, CollisionData& d);
 };
-
-void hkReportContactMgr::vf05(Body* a, Body* b, void* c, List* d) {
-    if (m_count-- == 0) {
-        Body* ba = (Body*)((char*)a + a->m_off);
-        Body* bb = (Body*)((char*)b + b->m_off);
-        unsigned short va = ba->m_val;
-        unsigned short vb = bb->m_val;
-        m_count = (va < vb) ? va : vb;
-        Event ev;
-        ev.a = a;
-        ev.b = b;
-        ev.list = d;
-        int n = (int)(d->end - (char*)d - 0x10) / 0x30;
-        for (int i = n - 1; i >= 0; --i) {
-            ev.arr[i] = 0;
-        }
-        hk_00acc910(m_ptr, &ev);
-        if (ba->m_flag != 0) {
-            hk_00acc3d0(ba, &ev);
-        }
-        if (bb->m_flag != 0) {
-            hk_00acc3d0(bb, &ev);
-        }
+void hkReportContactMgr::vf05(const Collidable& a, const Collidable& b, const void* c, CollisionData& d) {
+    if (m_skip-- == 0) {
+        Entity* ba = getEntity(&a);
+        Entity* bb = getEntity(&b);
+        m_skip = hkMin(ba->m_processDelay, bb->m_processDelay);
+        ContactProcessEvent ev(this, a, b, d);
+        for (int i = d.getNum() - 1; i >= 0; i--) ev.m_props[i] = 0;
+        hk_00acc910(m_world, ev);
+        if (ba->m_numCallbacks) hk_00acc3d0(ba, ev);
+        if (bb->m_numCallbacks) hk_00acc3d0(bb, ev);
     }
 }

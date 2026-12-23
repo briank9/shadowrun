@@ -1,0 +1,3 @@
+00a642c0	100.0	900	2	/O2 /Gy /EHs-c- /GS-	improved from 10.6%: hkpExtendedMeshShape::getNextKey with triangle and shape subparts (bit 31), hkBool returned through a hidden pointer, one no-code use
+009b8a70	100.0	1500	13	/O2 /Gy	improved from 46.1%: one result variable set in every branch, flag is an unsigned char, constructor called through placement new (cl 13.10)
+009c9cf0	97.6	2000	14	/O2 /Gy	improved from 16.9%: constructor inlined with novtable parts, switch for the channel count; left: load of numCh and store of m_10 are swapped (cl 13.10)

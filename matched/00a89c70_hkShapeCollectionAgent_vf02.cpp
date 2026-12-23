@@ -1,99 +1,63 @@
+// STATUS: MATCH
 // FUNCTION: 00a89c70
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
-// STATUS: 56.3% (from twin 00a89c70)
-
+// FLAGS: /O2 /Gy /GS- /EHs-c-
 #include <intrin.h>
-
-struct MonitorEntry {
-    const char* name;
-    unsigned int ticks;
-    unsigned int pad;
-};
-
-struct MonitorStream {
-    int pad0;
-    MonitorEntry* m_cur;
-    int pad1;
-    MonitorEntry* m_end;
-};
-
+struct MonitorEntry { const char* name; unsigned int ticks; unsigned int pad; };
+struct MonitorStream { int pad0; MonitorEntry* m_cur; int pad1; MonitorEntry* m_end; };
 extern unsigned int g_tlsMonitor;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
-
 struct Shape {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
-    virtual void v10();
-    virtual void* getChildShape(int key, void* buf);
+    virtual Shape* getContainer();
+    virtual const Shape* getChildShape(unsigned int key, char* buf) const;
 };
-
 struct Body {
-    Shape* m_shape;
-    int m_key;
-    void* m_motion;
+    const Shape* m_shape;
+    unsigned int m_key;
+    const void* m_motion;
     const Body* m_parent;
 };
-
+struct Out { int pad; char m_done; };
 struct Agent {
-    virtual void v0(); virtual void v4(); virtual void v8();
-    virtual void vf0c(const Body* body, void* a, void* b, void* c);
+    virtual void v0(); virtual void v4();
+    virtual void linearCast(const Body& body, const void* b, const void* c, Out& out);
 };
-
-struct Entry8 {
-    int key;
-    Agent* agent;
-};
-
-struct ShapeGetter {
-    virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc();
-    virtual Shape* getCollection();
-};
-
+struct Entry8 { unsigned int m_key; Agent* m_agent; };
 struct hkShapeCollectionAgent {
     char pad0[0xc];
     Entry8* m_entries;
     int m_count;
-
-    void vf02(const Body& a, void* b, void* c, void* d);
+    void vf02(const Body& a, const void* b, const void* c, Out& d);
 };
-
-void hkShapeCollectionAgent::vf02(const Body& a, void* b, void* c, void* d) {
-    {
-        MonitorStream* s = (MonitorStream*)TlsGetValue(g_tlsMonitor);
-        MonitorEntry* cur = s->m_cur;
-        if (cur < s->m_end) {
-            cur->name = "Begin";
-            _ReadWriteBarrier();
-            volatile unsigned int t = (unsigned int)__rdtsc();
-            cur->ticks = t;
-            s->m_cur = cur + 1;
-        }
+static __forceinline void Mark(const char* n, unsigned& lo) {
+    MonitorStream* s = (MonitorStream*)TlsGetValue(g_tlsMonitor);
+    MonitorEntry* cur = s->m_cur;
+    if (cur < s->m_end) {
+        cur->name = n;
+        _ReadWriteBarrier();
+        *(volatile unsigned*)&lo = (unsigned int)__rdtsc();
+        cur->ticks = *(volatile unsigned*)&lo;
+        s->m_cur = cur + 1;
     }
-    Shape* col = ((ShapeGetter*)a.m_shape)->getCollection();
-    Body sub;
-    sub.m_motion = a.m_motion;
-    sub.m_parent = &a;
-    __declspec(align(16)) char buf[0x200];
-    int n = m_count - 1;
-    Entry8* e = m_entries;
-    if (n >= 0) {
-        do {
-            int key = e->key;
-            sub.m_shape = (Shape*)col->getChildShape(key, buf);
+}
+void hkShapeCollectionAgent::vf02(const Body& a, const void* b, const void* c, Out& d) {
+    union { unsigned lo; int i; } u;
+    Mark("TtShapeCollection", u.lo);
+    {
+        __declspec(align(16)) char buf[0x200];
+        Shape* col = ((Shape*)a.m_shape)->getContainer();
+        Body sub;
+        sub.m_motion = a.m_motion;
+        sub.m_parent = &a;
+        Entry8* e = m_entries;
+        for (u.i = m_count - 1; u.i >= 0; --u.i) {
+            unsigned key = e->m_key;
+            sub.m_shape = col->getChildShape(key, buf);
             sub.m_key = key;
-            e->agent->vf0c(&sub, b, c, d);
-            ++e;
-            --n;
-        } while (n >= 0);
-    }
-    {
-        MonitorStream* s2 = (MonitorStream*)TlsGetValue(g_tlsMonitor);
-        MonitorEntry* cur2 = s2->m_cur;
-        if (cur2 < s2->m_end) {
-            cur2->name = "End";
-            _ReadWriteBarrier();
-            volatile unsigned int t = (unsigned int)__rdtsc();
-            cur2->ticks = t;
-            s2->m_cur = cur2 + 1;
+            e->m_agent->linearCast(sub, b, c, d);
+            if (d.m_done) break;
+            e++;
         }
     }
+    Mark("Et", u.lo);
 }

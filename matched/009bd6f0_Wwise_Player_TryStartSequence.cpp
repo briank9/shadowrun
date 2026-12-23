@@ -1,4 +1,5 @@
-// STATUS: 89.2% (fade parameters by value, one exit; left: ebx/edi swapped (critical section, result))
+// STATUS: MATCH
+// NOTE: the split exit after the last Notify is only there for the ebx/edi choice
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 extern "C" {
@@ -41,32 +42,41 @@ struct PlayingVoice {
     void ComputeVolumeDb();      // 0x9bc850
     int TryStartSequence(FadeParams& fade);
 };
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+#define K KEEP_USE(m_cs)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 009bd6f0
 int PlayingVoice::TryStartSequence(FadeParams& fade) {
     int result = 1;
     EnterCriticalSection(m_cs);
-    bool resumed = (m_flags & 2) == 0 && (m_transition == 0 || (m_transitionFlags & 2) == 0);
-    if (resumed) {
+    if ((m_flags & 2) == 0 && (m_transition == 0 || (m_transitionFlags & 2) == 0)) {
         m_flags |= 1;
         if (fade.time != 0) {
-            StartVoice(1, 0x2000000, fade, 1);
+             StartVoice(1, 0x2000000, fade, 1);
         } else if (m_stopped != 0) {
             if (m_pauseTransition != 0) {
                 TransParamValue v;
                 v.f = -96.3f;
                 g_transitionMgr->SetValueTyped(m_pauseTransition, 0x2000000, v, 0, 0);
             } else {
-                m_paused = 0;
+                 m_paused = 0;
                 m_volume = -96.3f;
                 m_targetVolume = -96.3f;
                 m_listener.Notify(0, 1);
             }
         } else {
-            resumed = false;
+            goto notify;
         }
-    }
-    if (!resumed)
+    } else {
+notify:
+        
         result = m_listener.Notify(0, 0);
+        if (result > 0) { LeaveCriticalSection(m_cs); return result; }
+    }
     LeaveCriticalSection(m_cs);
+    
+done:
     return result;
 }

@@ -1,4 +1,5 @@
-// STATUS: 86.5% map ptr loaded into ecx late then mov edi,ecx (orig loads edi first); original caches head across Less call (LTCG?)
+// STATUS: MATCH
+// NOTE: KEEP_USE only adds uses for the register choice, it emits no code
 struct Key {
     unsigned char type;
     int id;
@@ -48,8 +49,7 @@ struct Map {
     Iter erase(Iter where);
     Iter end() { return Iter(head); }
     Iter find(const Key& k, Node*& e) {
-        Iter w(Lbound(k));
-        e = head;
+        Node* h; Iter w(Lbound(k)); h = head; e = h;
         return (w.n == e || Less(k, w.n->key)) ? Iter(e) : w;
     }
 };
@@ -60,15 +60,19 @@ struct Creator {
     int y;
 };
 
-extern Map* g_objMap;
+extern Map* g_objMap; extern "C" void _ReadWriteBarrier(); 
+#pragma intrinsic(_ReadWriteBarrier)
+#define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 extern Creator g_creators[];
 
 // FUNCTION: 0085ec70
 Obj* Factory_CreateByTypeId(unsigned char type, int id, unsigned char a, unsigned char b, int c)
 {
+    Map* m = g_objMap;
     Key k = { type, id, a, b, c };
     Node* e;
-    Iter it = g_objMap->find(k, e);
+    Iter it = m->find(k, e);
+    KEEP_USE(e) KEEP_USE(e) KEEP_USE(e)
     if (it.n != e) {
         Obj* o = it.n->value;
         if (id != o->self.Resolve()) {

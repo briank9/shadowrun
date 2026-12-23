@@ -1,0 +1,3 @@
+00ae1dc0	100.0	120	1	/O2 /Ob2 /Oi /Ot /Oy	improved from 99.6%: m_a0 >= 0.0 as in the sister 00ae3030; pi constant is the promoted float
+00a912f0	86.0	700	5	/O2 /Ob2 /Oi /Ot /Oy	unchanged: signs of the RTM compiler (mov ecx,0x3f where SP1 gives lea ecx,[edx+0x3e], nop loop padding); a version with the real member layout (64 agent2 functions of 20 bytes, 16 agent3 functions of 64) scores 75.2 because of that shift, kept in matched/scratch/a912f0_b.cpp
+00995b30	100.0	300	2	/O2 /Gy	improved from 38.9%: Exists() inline, the check call belongs to the event argument (ecx not set up), 36-byte argument whose constructor clears only its first field (cl 13.10)

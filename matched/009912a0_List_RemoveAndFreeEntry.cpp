@@ -1,3 +1,5 @@
+// STATUS: MATCH
+// NOTE: KEEP_USE(this) emits no code, it only adds uses for the register choice
 // FUNCTION: 009912a0
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
@@ -8,6 +10,9 @@ namespace MemoryMgr {
 }
 }
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 extern long g_poolId;
 
 struct Registry {
@@ -67,47 +72,42 @@ struct ObjList {
 };
 
 int ObjList::List_RemoveAndFreeEntry(Entry* pEntry) {
-    if (pEntry) {
-        IteratorEx it;
-        it.pItem = m_list2.m_pFirst;
-        it.pPrev = 0;
-        while (it.pItem) {
-            if (pEntry == it.pItem->m_pEntry) {
+    if (!pEntry) return 1;
+    KEEP_USE(this) KEEP_USE(this) KEEP_USE(this) KEEP_USE(this)
+        ListNode* pItem = m_list2.m_pFirst; ListNode* pPrev = 0;
+        while (pItem) {
+            if (pEntry == pItem->m_pEntry) {
                 Event_DispatchWithArgs(pEntry, 0xd, 1);
                 g_pRegistry->UnregisterEntry(pEntry->m_28);
-                it = Sound_RemoveAndFreeNode(pEntry, m_list2, it.pItem, it.pPrev);
+                Sound_RemoveAndFreeNode(pEntry, m_list2, pItem, pPrev);
                 break;
             }
-            it.pPrev = it.pItem;
-            it.pItem = it.pItem->m_pNext;
+            pPrev = pItem;
+            pItem = pItem->m_pNext;
         }
+        pItem = m_list1.m_pFirst; pPrev = 0;
+#define I pItem
+#define P pPrev
 
-        IteratorEx it2;
-        it2.pItem = m_list1.m_pFirst;
-        it2.pPrev = 0;
-        while (it2.pItem) {
-            if (pEntry == it2.pItem->m_pEntry) {
+        while (I) {
+            if (pEntry == I->m_pEntry) {
                 Event_DispatchWithArgs(pEntry, 0xd, 0);
                 g_pRegistry->UnregisterEntry(pEntry->m_28);
                 pEntry->m_pSub->V8();
                 delete pEntry;
                 AK::MemoryMgr::Free(g_poolId, pEntry);
-                if (it2.pItem == m_list1.m_pFirst) {
-                    m_list1.m_pFirst = it2.pItem->m_pNext;
-                } else {
-                    it2.pPrev->m_pNext = it2.pItem->m_pNext;
-                }
-                if (it2.pItem == m_list1.m_pLast) {
-                    m_list1.m_pLast = it2.pPrev;
-                }
-                it2.pItem->m_pNext = m_list1.m_pFree;
-                m_list1.m_pFree = it2.pItem;
+                
+                if (I == m_list1.m_pFirst) m_list1.m_pFirst = I->m_pNext;
+                else P->m_pNext = I->m_pNext;
+                if (I == m_list1.m_pLast) m_list1.m_pLast = P;
+                I->m_pNext = m_list1.m_pFree;
+                m_list1.m_pFree = I;
                 --m_list1.m_uCount;
-                return 1;
+                break;
             }
-            it2.pPrev = it2.pItem;
-            it2.pItem = it2.pItem->m_pNext;
+            P = I;
+            I = I->m_pNext;
         }
-    }
+    
     return 1;
 }

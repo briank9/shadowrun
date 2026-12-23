@@ -1,0 +1,3 @@
+00a6afe0	100.0	500	5	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-	improved from 96.4%: hit key and timer stamp in a union, hit byte in the same struct, key read into a local after the loop
+009bd6f0	100.0	1500	9	/O2 /Gy	improved from 89.2%: one notify label reached by goto, extra exit test after it for the ebx/edi choice (cl 13.10)
+007d9d40	100.0	1800	9	default	improved from 97.6%: volatile read of the id plus one or two no-code uses of the map address
