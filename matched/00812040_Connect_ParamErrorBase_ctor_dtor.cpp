@@ -1,4 +1,7 @@
-// STATUS: 44.6% (593/606B) Shrunk ErrorLog::buf 0x6608->0x6600 (exact sub esp 0x6630 and stack offsets) and used TableRef(entry) : h(0) member initializer (35.8% -> 44.6%).
+// STATUS: MATCH
+// TryApply (sister of 008122c0 Bot_Purchase::TryPairs, called as Buy(slot, extra, player)): obfuscated params (value ^ mask form) read through const-ref helpers.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 
@@ -16,7 +19,7 @@ struct MsgArray {
 struct ErrorLog {
   MsgArray msgs;
   int count;
-  char buf[0x6600];
+  char buf[0x6608];
   ErrorLog();                                             // 0x485b10
   virtual ~ErrorLog() {}
 };
@@ -41,17 +44,13 @@ struct Params {
     unsigned mask;
     char pad14[0x58 - 0x14];
     unsigned base, maximum, step;
-    static unsigned Read(unsigned v, unsigned mask, unsigned inv) {
-        return (~v & mask) | (v & inv);
-    }
+    static unsigned R4(const unsigned& v, unsigned mask) { return (~v & mask) | (v & ~mask); }
 };
 struct TableRef {
     unsigned h;
-    TableRef(Entry* entry) : h(0) {
-        if (entry) {
-            h = entry->handle;
-            InterlockedIncrement(&entry->refs);
-        }
+    TableRef(Entry* entry) {
+        h = entry ? J_(entry->handle) : 0;
+        if (entry) InterlockedIncrement(&entry->refs);
     }
     ~TableRef();
     Params* Get() const throw();
@@ -64,7 +63,7 @@ struct Inventory {
     char pad[0x254];
     Resource* refs[3];
     unsigned first[4];
-    volatile unsigned second[4];
+    unsigned second[4];
     char pad280[0x2a8 - 0x280];
     Key keys[3];
     Key CopyPairAtIndex(int index);
@@ -122,21 +121,21 @@ bool State::TryApply(int index, int limit, Listener* listener)
     if (resource->id != g_invalidId) {
         Params* params;
         {
-            TableRef ref(Resource_LoadAndPublish(resource->id, log));
+            TableRef ref(Resource_LoadAndPublish(inventory->refs[index]->id, log));
             params = ref.Get();
         }
         if (params) {
             unsigned mask = params->mask;
-            unsigned inv = ~mask;
-            if (inventory->first[index] < Params::Read(params->maximum, mask, inv)
-                && Params::Read(params->step, mask, inv) > 0
-                && int((total - Params::Read(params->base, mask, inv))
-                       / Params::Read(params->step, mask, inv)) < limit) {
+            if (inventory->first[index] < J_(Params::R4(params->maximum, mask))
+                && Params::R4(params->step, mask) > 0
+                && int((total - J_(Params::R4(params->base, mask)))
+                       / J_(Params::R4(params->step, mask))) < limit) {
                 Table* table = g_table;
                 int value = table->Find(inventory->CopyPairAtIndex(index));
                 Key key(inventory->keys[index]);
                 listener->Apply(key, value);
-                time = g_clock->time;
+                double now = g_clock->time;
+                time = now;
                 pending = false;
                 return true;
             }
