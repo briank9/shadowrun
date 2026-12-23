@@ -1,101 +1,137 @@
-// FUNCTION: 009b57c0
-// STATUS: PARTIAL
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct BankNode {
-    virtual void v00();
-    virtual void v04();
-    virtual void Release();
-    virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18();
-    virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28();
-    virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38();
-    virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48();
-    virtual void v4c(); virtual void v50(); virtual void v54();
-    virtual int SetParent(int parentId);
-};
-struct BankMgr {
-    char pad[4];
-    BankNode* Find(unsigned int id);
-};
-extern BankMgr* g_bankMgr_195ae2c;
-static __forceinline unsigned int ReadU32(const unsigned char*& p, unsigned int& rem) {
-    unsigned int v = *(const unsigned int*)p;
-    p += 4; rem -= 4;
-    return v;
+
+template <typename T, typename D>
+__forceinline void ReadTo(D& d, unsigned char*& rpData, unsigned long& rulSize) {
+    d = *(T*)rpData;
+    rpData += sizeof(T);
+    rulSize -= sizeof(T);
 }
-struct AudioObj {
-    char pad00[0x0c];
-    int m_id;
-    char pad10[0x60];
-    int m_durationMs;
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9c();
-    virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac();
-    virtual void SetLoop(int loop); // b0
-    virtual void vb4(); virtual void vb8(); virtual void vbc();
-    virtual void vc0(); virtual void vc4(); virtual void vc8(); virtual void vcc();
-    virtual void vd0();
-    virtual int SetParamA(unsigned int a); // d4
-    virtual int SetParamB(unsigned int a, unsigned int b); // d8
-    virtual void vdc(); virtual void ve0(); virtual void ve4(); virtual void ve8();
-    virtual void vec(); virtual void vf0(); virtual void vf4(); virtual void vf8();
-    virtual void vfc(); virtual void v100(); virtual void v104(); virtual void v108();
-    virtual void ReadProps(const unsigned char** p, unsigned int* rem); // 10c
-    virtual int ReadExtra(const unsigned char** p, unsigned int* rem, int z); // 110
-    int AddChild(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned char e);
-    int ReadState(const unsigned char** p, unsigned int* rem);
-    int ParseBankHeader(const unsigned char* data, unsigned int size);
+
+template <typename T>
+__forceinline T ReadBankData(unsigned char*& rpData, unsigned long& rulSize) {
+    T val = *(T*)rpData;
+    rpData += sizeof(T);
+    rulSize -= sizeof(T);
+    return val;
+}
+
+#pragma pack(push, 1)
+struct RTPCInit {
+    unsigned long ulID;
+    unsigned char bFlag;
+    unsigned long ulValue;
 };
-int AudioObj::ParseBankHeader(const unsigned char* data, unsigned int size) {
-    const unsigned char* p = data + 4;
-    unsigned int rem = size - 4;
-    unsigned int parentId = ReadU32(p, rem);
-    int res = 1;
-    if (parentId) {
-        BankNode* node = g_bankMgr_195ae2c->Find(parentId);
-        if (node) {
-            res = node->SetParent(m_id);
-            node->Release();
-            if (res != 1) goto done;
+#pragma pack(pop)
+
+struct ParentNode {
+    virtual void vf00();
+    virtual void vf04();
+    virtual void Release();
+    virtual void vf0c(); virtual void vf10(); virtual void vf14(); virtual void vf18();
+    virtual void vf1c(); virtual void vf20(); virtual void vf24(); virtual void vf28();
+    virtual void vf2c(); virtual void vf30(); virtual void vf34(); virtual void vf38();
+    virtual void vf3c(); virtual void vf40(); virtual void vf44(); virtual void vf48();
+    virtual void vf4c(); virtual void vf50(); virtual void vf54();
+    virtual int AddChild(unsigned long ulChildID);
+};
+
+struct NodeIndex {
+    ParentNode* GetPtrAndAddRef(unsigned long ulID);
+};
+
+struct IndexMgr {
+    int pad00;
+    NodeIndex m_idx;
+};
+extern IndexMgr* g_pIndex;
+
+struct Sound {
+    virtual void vf00(); virtual void vf04(); virtual void vf08(); virtual void vf0c();
+    virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1c();
+    virtual void vf20(); virtual void vf24(); virtual void vf28(); virtual void vf2c();
+    virtual void vf30(); virtual void vf34(); virtual void vf38(); virtual void vf3c();
+    virtual void vf40(); virtual void vf44(); virtual void vf48(); virtual void vf4c();
+    virtual void vf50(); virtual void vf54(); virtual void vf58(); virtual void vf5c();
+    virtual void vf60(); virtual void vf64(); virtual void vf68(); virtual void vf6c();
+    virtual void vf70(); virtual void vf74(); virtual void vf78(); virtual void vf7c();
+    virtual void vf80(); virtual void vf84(); virtual void vf88(); virtual void vf8c();
+    virtual void vf90(); virtual void vf94(); virtual void vf98(); virtual void vf9c();
+    virtual void vfa0(); virtual void vfa4(); virtual void vfa8(); virtual void vfac();
+    virtual void SetLoop(unsigned long ulLoop); // b0
+    virtual void vfb4(); virtual void vfb8(); virtual void vfbc();
+    virtual void vfc0(); virtual void vfc4(); virtual void vfc8(); virtual void vfcc();
+    virtual void vfd0();
+    virtual int SetParamA(unsigned long a); // d4
+    virtual int SetParamB(unsigned long a, unsigned long b); // d8
+    virtual void vfdc(); virtual void vfe0(); virtual void vfe4(); virtual void vfe8();
+    virtual void vfec(); virtual void vff0(); virtual void vff4(); virtual void vff8();
+    virtual void vffc(); virtual void vf100(); virtual void vf104(); virtual void vf108();
+    virtual void SetNodeBaseParams(unsigned char*& rpData, unsigned long& rulSize); // 10c
+    virtual int SetExtra(unsigned char*& rpData, unsigned long& rulSize, bool bPartial); // 110
+
+    unsigned char pad04[0x08];
+    unsigned long m_key;
+    unsigned char pad10[0x60];
+    long m_duration;
+
+    int AddChildEntry(unsigned long a, unsigned long b, unsigned long c, unsigned long d, unsigned long e);
+    int ReadCommandBlocks(unsigned char*& rpData, unsigned long& rulSize);
+    int ParseBankHeader(unsigned char* in_pData, unsigned long in_ulDataSize);
+};
+
+// FUNCTION: 009b57c0
+int Sound::ParseBankHeader(unsigned char* in_pData, unsigned long in_ulDataSize) {
+    int eResult;
+    unsigned long ulNum;
+    ReadBankData<unsigned long>(in_pData, in_ulDataSize);
+    unsigned long ulParentID = ReadBankData<unsigned long>(in_pData, in_ulDataSize);
+    if (ulParentID) {
+        ParentNode* pParent = g_pIndex->m_idx.GetPtrAndAddRef(ulParentID);
+        if (pParent) {
+            unsigned long k = m_key;
+            eResult = pParent->AddChild(k);
+            pParent->Release();
+            if (eResult != 1) goto done;
         }
     }
-    ReadProps(&p, &rem);
-    SetLoop(ReadU32(p, rem));
-    unsigned int samples = ReadU32(p, rem);
-    m_durationMs = (int)(((long long)samples * 1000LL) / 48000LL);
-    unsigned int numChildren = ReadU32(p, rem);
-    for (unsigned int i = 0; i < numChildren; ++i) {
-        unsigned int a = ReadU32(p, rem);
-        unsigned int b = ReadU32(p, rem);
-        unsigned int c = ReadU32(p, rem);
-        unsigned int d = ReadU32(p, rem);
-        unsigned char e = *p++; rem--;
-        res = AddChild(a, b, c, d, e);
-        if (res != 1) goto done;
+    SetNodeBaseParams(in_pData, in_ulDataSize);
+    SetLoop(ReadBankData<unsigned long>(in_pData, in_ulDataSize));
+    {
+        long lDur = ReadBankData<long>(in_pData, in_ulDataSize);
+        m_duration = (long)(((__int64)lDur * 48000) / 1000);
     }
-    res = ReadExtra(&p, &rem, 0);
-    if (res != 1) goto done;
-    res = ReadState(&p, &rem);
-    if (res != 1) goto done;
-    unsigned int numParams = ReadU32(p, rem);
-    for (unsigned int i = 0; i < numParams; ++i) {
-        unsigned int a = *(const unsigned int*)p;
-        unsigned int b = *(const unsigned int*)(p + 4);
-        unsigned char c = p[8];
-        p += 9; rem -= 9;
-        if (b & 0xff) res = SetParamB(a, c);
-        else res = SetParamA(a);
-        if (res != 1) goto done;
+    {
+        ulNum = ReadBankData<unsigned long>(in_pData, in_ulDataSize);
+        for (unsigned long i = 0; i < ulNum; ++i) {
+            unsigned long a = ReadBankData<unsigned long>(in_pData, in_ulDataSize);
+            volatile unsigned long b; ReadTo<unsigned long>(b, in_pData, in_ulDataSize);
+            unsigned long c = ReadBankData<unsigned long>(in_pData, in_ulDataSize);
+            unsigned long d = ReadBankData<unsigned long>(in_pData, in_ulDataSize);
+            unsigned char e = ReadBankData<unsigned char>(in_pData, in_ulDataSize);
+            eResult = AddChildEntry(a, b, c, d, e);
+            if (eResult != 1) goto done;
+        }
+    }
+    eResult = SetExtra(in_pData, in_ulDataSize, false);
+    if (eResult != 1) goto done;
+    eResult = ReadCommandBlocks(in_pData, in_ulDataSize);
+    if (eResult != 1) goto done;
+    {
+        ulNum = ReadBankData<unsigned long>(in_pData, in_ulDataSize);
+        for (unsigned long i = 0; i < ulNum; ++i) {
+            RTPCInit r = ReadBankData<RTPCInit>(in_pData, in_ulDataSize);
+            if (r.bFlag)
+                eResult = SetParamB(r.ulValue, r.ulID);
+            else
+                eResult = SetParamA(r.ulID);
+            if (eResult != 1) break;
+        }
     }
 done:
-    if (rem != 0 && res == 1) return 2;
-    return res;
+    if (in_ulDataSize != 0 && eResult == 1) {
+        eResult = 2;
+    }
+    return eResult;
 }

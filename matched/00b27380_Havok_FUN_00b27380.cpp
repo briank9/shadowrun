@@ -1,122 +1,139 @@
-// STATUS: 5.6% (NOFILE draft of 4-loop sweep endpoint updater)
+// STATUS: 52.3% (insn 90.2%) updateAxis-style 4-loop sweep; loop1 copy/bottom order, store vs yz-test scheduling, loop3 idx reload differ
 // FUNCTION: 00b27380
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-struct Marker {
-    unsigned short value;
-    unsigned short handle;
+// FLAGS: /O2 /Ob2
+
+struct Endpoint {
+    unsigned short m_value;
+    unsigned short m_bpIdx;
 };
-struct Box {
-    unsigned int minYZ;
-    unsigned int maxYZ;
-    unsigned short minIdx;
-    unsigned short maxIdx;
-    unsigned int pad;
+
+struct Bp {
+    unsigned int m_yz0;
+    unsigned int m_yz1;
+    unsigned short m_min0;
+    unsigned short m_max0;
+    unsigned int m_payload;
+
+    inline unsigned int yzDisjoint(const Bp* o) const {
+        return ((m_yz1 - o->m_yz0) | (o->m_yz1 - m_yz0)) & 0x80008000;
+    }
 };
-struct BroadPhase;
-struct Sweep {
-    char pad0[0x7c];
-    Marker* markers;
+
+struct SweepObj {
+    char pad00[0x7c];
+    Endpoint* m_markers;
     char pad80[0x28];
-    BroadPhase* bp;
+    char* m_a8;
 };
-void __fastcall hk_b1f890(BroadPhase* bp, Box* a, unsigned int id, Box* b, void* ctx);
-void __fastcall hk_b1f920(BroadPhase* bp, Box* a, unsigned int id, Box* b, void* ctx);
 
-void __cdecl Havok_FUN_00b27380(Sweep* sweep, Box* boxes, Box* cur, unsigned int id,
-                                unsigned int newMin, unsigned int newMax, void* ctxAdd, void* ctxRem)
+void __fastcall fn_00b1f890(char* self, Bp* a, unsigned short idx, Bp* b, void* pairs);
+void __fastcall fn_00b1f920(char* self, Bp* a, unsigned short idx, Bp* b, void* pairs);
+
+void __cdecl Havok_FUN_00b27380(
+    SweepObj* sweep,
+    Bp* bps,
+    Bp* bp,
+    unsigned int bpIdx,
+    unsigned int newMin0,
+    unsigned int newMax0,
+    void* newPairs,
+    void* delPairs)
 {
-    unsigned int minIdx = cur->minIdx;
-    Marker* p = &sweep->markers[minIdx];
-    while (newMin < p[-1].value) {
-        unsigned short val = p[-1].value;
-        unsigned short h = p[-1].handle;
-        Box* other = &boxes[h];
-        p[0].value = val;
-        p[0].handle = h;
-        if (val & 1) {
-            other->maxIdx = (unsigned short)minIdx;
-            if (((other->maxYZ - cur->minYZ) | (cur->maxYZ - other->minYZ)) & 0x80008000) {
+    {
+        int idx = bp->m_min0;
+        Endpoint* p = sweep->m_markers + idx;
+        unsigned int v = p[-1].m_value;
+        while (newMin0 < v) {
+            Bp* other = bps + p[-1].m_bpIdx;
+            *p = p[-1];
+            if (v & 1) {
+                other->m_max0 = idx;
+                if (!/*OV1*/other->yzDisjoint(bp)) {
+                    fn_00b1f890(sweep->m_a8, bp, (unsigned short)bpIdx, other, newPairs);
+                }
             } else {
-                hk_b1f890(sweep->bp, cur, id, other, ctxAdd);
+                other->m_min0 = idx;
             }
-        } else {
-            other->minIdx = (unsigned short)minIdx;
+            p--;
+            p->m_bpIdx = (unsigned short)bpIdx;
+            idx--;
+            v = p[-1].m_value;
         }
-        p--;
-        p[0].handle = (unsigned short)id;
-        minIdx--;
+        bp->m_min0 = idx;
+        p->m_value = (unsigned short)newMin0;
     }
-    cur->minIdx = (unsigned short)minIdx;
-    p[0].value = (unsigned short)newMin;
 
-    unsigned int maxIdx = cur->maxIdx;
-    p = &sweep->markers[maxIdx] + 1;
-    unsigned short delta = 0;
-    while (newMax > p[0].value) {
-        unsigned short val = p[0].value;
-        unsigned short h = p[0].handle;
-        Box* other = &boxes[h];
-        delta++;
-        p[-1].value = val;
-        p[-1].handle = p[0].handle;
-        p[0].handle = (unsigned short)id;
-        if ((val & 1) == 0) {
-            other->minIdx--;
-            if ((((other->maxYZ - cur->minYZ) | (cur->maxYZ - other->minYZ)) & 0x80008000) == 0) {
-                hk_b1f890(sweep->bp, cur, id, other, ctxAdd);
+    {
+        int idx = bp->m_max0;
+        Endpoint* p = sweep->m_markers + idx;
+        int delta = 0;
+        unsigned int v = p[1].m_value;
+        while (newMax0 > v) {
+            p++;
+            Bp* other = bps + p->m_bpIdx;
+            delta++;
+            p[-1] = *p;
+            p->m_bpIdx = (unsigned short)bpIdx;
+            if ((v & 1) == 0) {
+                other->m_min0--;
+                if (!/*OV2*/other->yzDisjoint(bp)) {
+                    fn_00b1f890(sweep->m_a8, bp, (unsigned short)bpIdx, other, newPairs);
+                }
+            } else {
+                other->m_max0--;
             }
-        } else {
-            other->maxIdx--;
+            v = p[1].m_value;
         }
-        p++;
+        bp->m_max0 += delta;
     }
-    cur->maxIdx += delta;
 
-    maxIdx = cur->maxIdx;
-    p = &sweep->markers[maxIdx];
-    short sdelta = 0;
-    while (newMax < p[-1].value) {
-        unsigned short val = p[-1].value;
-        unsigned short h = p[-1].handle;
-        Box* other = &boxes[h];
-        sdelta--;
-        p--;
-        p[1].value = val;
-        p[1].handle = h;
-        p[0].handle = (unsigned short)id;
-        if ((val & 1) == 0) {
-            other->minIdx++;
-            if ((((other->maxYZ - cur->minYZ) | (cur->maxYZ - other->minYZ)) & 0x80008000) == 0) {
-                hk_b1f920(sweep->bp, cur, id, other, ctxRem);
+    {
+        int idx = bp->m_max0;
+        Endpoint* p = sweep->m_markers + idx;
+        int delta = 0;
+        unsigned int v = p[-1].m_value;
+        while (newMax0 < v) {
+            Bp* other = bps + p[-1].m_bpIdx;
+            delta--;
+            p--;
+            p[1] = *p;
+            p->m_bpIdx = (unsigned short)bpIdx;
+            if ((v & 1) == 0) {
+                other->m_min0++;
+                if (!/*OV3*/other->yzDisjoint(bp)) {
+                    fn_00b1f920(sweep->m_a8, bp, (unsigned short)bpIdx, other, delPairs);
+                }
+            } else {
+                other->m_max0++;
             }
-        } else {
-            other->maxIdx++;
+            v = p[-1].m_value;
         }
+        bp->m_max0 += delta;
+        p->m_value = (unsigned short)newMax0;
     }
-    cur->maxIdx += sdelta;
-    p[0].value = (unsigned short)newMax;
 
-    minIdx = cur->minIdx;
-    p = &sweep->markers[minIdx] + 1;
-    delta = 0;
-    while (newMin > p[0].value) {
-        unsigned short val = p[0].value;
-        unsigned short h = p[0].handle;
-        Box* other = &boxes[h];
-        delta++;
-        p[-1].value = val;
-        p[-1].handle = p[0].handle;
-        p[0].handle = (unsigned short)id;
-        if (val & 1) {
-            other->maxIdx--;
-            if ((((other->maxYZ - cur->minYZ) | (cur->maxYZ - other->minYZ)) & 0x80008000) == 0) {
-                hk_b1f920(sweep->bp, cur, id, other, ctxRem);
+    {
+        int idx = bp->m_min0;
+        Endpoint* p = sweep->m_markers + idx;
+        int delta = 0;
+        unsigned int v = p[1].m_value;
+        while (newMin0 > v) {
+            p++;
+            Bp* other = bps + p->m_bpIdx;
+            delta++;
+            p[-1] = *p;
+            p->m_bpIdx = (unsigned short)bpIdx;
+            if (v & 1) {
+                other->m_max0--;
+                if (!/*OV4*/other->yzDisjoint(bp)) {
+                    fn_00b1f920(sweep->m_a8, bp, (unsigned short)bpIdx, other, delPairs);
+                }
+            } else {
+                other->m_min0--;
             }
-        } else {
-            other->minIdx--;
+            v = p[1].m_value;
         }
-        p++;
+        bp->m_min0 += delta;
+        p->m_value = (unsigned short)newMin0;
     }
-    cur->minIdx += delta;
-    p[-1].value = (unsigned short)newMin;
 }

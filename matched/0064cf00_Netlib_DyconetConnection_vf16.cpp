@@ -1,4 +1,4 @@
-// STATUS: 82.8% scheduling only: PushBack store pair order, g_alloc load before inner->st in part 3 (eax/edx), Push temp store placement
+// STATUS: MATCH
 struct Tag { int v; Tag(int x) : v(x) {} Tag(const Tag& o) : v(o.v) {} };
 struct IAlloc {
   virtual void s0(); virtual void s1(); virtual void s2();
@@ -46,24 +46,24 @@ Msg* __cdecl MakeAddrMsg(AddrD* a);           // 0x646db0
 struct MsgPtr { Msg* p; MsgPtr(Msg* x) : p(x) {} MsgPtr(const MsgPtr& o) : p(o.p) {} };
 
 struct Link {
-  void* val;
+  int val;
   Link* next;
   Link* prev;
-  Link(void* v, Link* n, Link* p) : val(v), next(n), prev(p) {}
-  static void* operator new(unsigned sz) { IAlloc* a = g_alloc; return a->Alloc(sz, Tag(0x18)); }
+  static __forceinline void* operator new(unsigned sz) { IAlloc* a = g_alloc; return a->Alloc(sz, Tag(0x18)); }
+  Link(const int& v, Link* n, Link* p) : val(v), next(n), prev(p) {}
 };
 
 struct Queue {
   char pad_0[0xc];
   Link sent;                                 // +0xc
   int count;                                 // +0x18
-  void Push(const MsgPtr& m);                // 0x645d70
-  void Push2(Msg* const& m);                 // 0x645d70 (same function)
-  void Append(void* v) {
+  void PushBack(const int& v);               // 0x645d70
+  __forceinline void Append(const int& v) {
     Link* tail = sent.prev;
-    Link* n = new Link(v, &sent, tail);
-    sent.prev = n;
+    Link* head = &sent;
+    Link* n = new Link(v, head, tail);
     tail->next = n;
+    head->prev = n;
     ++count;
   }
 };
@@ -103,11 +103,10 @@ __forceinline Msg* MakeB(State* st) {
   b->value = v;
   return b;
 }
-__forceinline void PushTo(Queue* q, MsgPtr m) { q->Push(m); }
 
 // FUNCTION: 0064cf00
 void DyconetConnection::vf16(Queue* q) {
-  q->Push(new MsgA);
+  { Msg* m = new MsgA; q->PushBack((int)m); }
   State* st = inner->st;
   for (LNode* n = st->lHead; n != (LNode*)st->lEnd; ) {
     Listener* l = n->l;
@@ -120,11 +119,11 @@ void DyconetConnection::vf16(Queue* q) {
   for (; s != e; ) {
     Source* src = s->s;
     s = s->next;
-    q->Append(src->Get());
+    q->Append((int)src->Get());
   }
   st = inner->st;
-  PushTo(q, MakeB(st));
+  { Msg* m = MakeB(st); q->PushBack((int)m); }
   AddrD a(&st->addr);
-  PushTo(q, MakeAddrMsg(&a));
+  q->PushBack((int)MakeAddrMsg(&a));
 }
 }

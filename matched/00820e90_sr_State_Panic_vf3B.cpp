@@ -1,5 +1,4 @@
-// STATUS: 48.1%
-// FLAGS: /O2 /Gy /GS- /arch:SSE
+// STATUS: MATCH
 #define V4(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3();
 #define V16(a) V4(a##0) V4(a##1) V4(a##2) V4(a##3)
 struct Cand {
@@ -71,27 +70,24 @@ float State_Panic::vf3B() {
   Ext* e = o->ext;
   Cand* c = o->Lookup(g_key604);
   if (c && c->Value() != 0.0f) return 0.0f;
-  {
-    c = o->Lookup(g_key600);
-    if (c && c->Value() != 0.0f) return 0.0f;
-    if (active) {
-      if (o->GetActiveTarget()) {
-        char* p = o->GetPos();
-        if (!o->GetActiveTarget()->TestRadius(p + 0x24, 0.0f)) return score;
-      }
-      if (delay > o->time - start && flag98 && e->count <= 2) {} else if (!flag98 || e->count > 2) return score;
+  c = o->Lookup(g_key600);
+  if (c && c->Value() != 0.0f) return 0.0f;
+  if (active) {
+    if (o->GetActiveTarget()) {
+      char* p = o->GetPos();
+      if (!o->GetActiveTarget()->TestRadius(p + 0x24, 0.0f)) return score;
     }
-    bool b = active;
-    if (b || e->count < 5) {
-      Inv* inv = o->inv;
-      int k = inv->kind;
-      if (k != 4 && k != 3 && (mask & inv->mask)) {
-        if (b) return score;
-        float t = (float)o->time;
-        if (rnd.Check(&t, 1.0f)) return score;
-      }
-    }
+    if (delay > o->time - start) { if (!flag98) return score; } else { if (flag98) {} else return score; }
+    if (e->count > 2) return score;
   }
+  bool b = active;
+  if (!b && e->count >= 5) return 0.0f;
+  Inv* inv = o->inv;
+  int k = inv->kind;
+  if (k == 4 || k == 3 || !(mask & inv->mask)) return 0.0f;
+  if (b) return score;
+  float t = (float)o->time;
+  if (rnd.Check(&t, 1.0f)) return score;
   return 0.0f;
 }
 }

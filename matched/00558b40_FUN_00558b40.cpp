@@ -1,4 +1,6 @@
+// STATUS: MATCH
 // FUNCTION: 00558b40
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 
 typedef unsigned int size_t;
 
@@ -45,10 +47,9 @@ struct Vec8 {
             Elem8* newData = new (&g_allocDesc) Elem8[newCap];
             if (data) {
                 int copyCount = curSize < cap ? curSize : cap;
-                if (copyCount != 0) {
-                    for (int i = copyCount - 1; i >= 0; i--) {
-                        newData[i] = data[i];
-                    }
+                for (int i = copyCount; i != 0; ) {
+                    --i;
+                    newData[i] = data[i];
                 }
                 delete[] data;
             }
@@ -77,9 +78,7 @@ Elem8* Owner558::AllocRange(unsigned short* outIdx, unsigned short count) {
         highWater += count;
         return 0;
     }
-    if (highWater < newSize - 1) {
-        highWater = newSize - 1;
-    }
+    { int* hw = &highWater; *J_(hw) = *hw < newSize - 1 ? newSize - 1 : *hw; }
     if (newSize > vec.limit) {
         vec.limit = newSize;
     }
