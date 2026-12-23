@@ -1,0 +1,1 @@
+005dca00	MATCH	680	87	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 15.3% (score in an earlier log): inline member Set(short&, const T&) for the id array; holder->Get() const

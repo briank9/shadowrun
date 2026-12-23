@@ -1,77 +1,81 @@
-// FUNCTION: 005dca00
-// FLAGS: /O2 /Gy /arch:SSE2
-extern char* g_game; // 0x1279d80
-extern const char g_tagStr[]; // 0x1279e9c
-extern const double g_half; // 0xf2e068
-
-struct Vec3 { float x, y, z; Vec3(); };
-struct GridCell { char pad[0x384]; };
-struct Obj74 { char pad[0x74]; void fn_522930(char* buf, float* outPos); };
-struct CellSlot { bool fn_5fd010(int y, int mask, const char* tag); };
-struct World {
+// STATUS: MATCH
+// DOES: [AI] Goes through all areas of an AI map grid, applies a change that starts at a given position to each and stores the changed copies.
+// FLAGS: /O2 /Gy /arch:SSE2 /EHsc /MD
+#pragma warning(disable:4291)
+struct Vec3 {
+    float x, y, z;
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
+};
+struct CellRef {
+    int type, unit, area, tile, dir;
+    Vec3 pos;
+    CellRef(); // 0x5e6e40
+};
+struct Criteria;
+struct Tile {
+    unsigned short mask, pad[3];
+    unsigned short slots[16];
+    unsigned char heights[16];
+    bool Check(int dir, int mask, const void* ctx) const; // 0x5fd010
+};
+struct CoverRating;
+struct Area {
+    Tile tiles[16];
+    int tail;
+    Area(const Area&); // 0x5d1e00
+    void Modify(const CellRef& c, const CellRef& from, int* result, int flag); // 0x5e8330
+};
+struct Unit { char pad[0x74]; void GetBounds(Vec3* max, Vec3* min); }; // 0x522930
+struct Map {
     char pad0[0x18];
-    GridCell* cells;
-    char pad1c[0xdc];
-    Obj74* objs;
-    void __thiscall ReleaseIdx(int idx);
-    unsigned short __thiscall AllocFromBuf(void* buf);
+    Area* areas;
+    char pad1c[0xf8 - 0x1c];
+    Unit* units;
+    void Set(short& s, const Area& a) { s = Add(a); }
+    void Release(int index); // 0x5946b0
+    short Add(const Area& a); // 0x5954d0
 };
-struct WorldHolder { World* w; };
-struct Game { char pad[0x3c0]; WorldHolder* wh; };
-
-struct Helper5d1 {
-    char pad[0x384];
-    Helper5d1(GridCell* cell);
-    void __thiscall Apply(Vec3* a, Vec3* b, int* outIdx, int flag);
-};
-
+struct MapHolder { Map* map; Map* Get() const { return map; } };
+struct World { char pad[0x3c0]; MapHolder* maps; };
+extern World* g_world; // 0x1279d80
+extern char g_context; // 0x1279e9c
 struct Grid {
-    int m_0;
-    int m_4;
-    float m_8;
-    float m_c;
-    int m_10;
-    int m_14;
-    int m_18;
-    int m_1c;
-    short* m_20;
-
-    void __thiscall Lookup(Vec3* pos, int flag);
-    void __thiscall ComputeCoord(Vec3* a, Vec3* b, int z, int w);
-    bool __thiscall FUN_005dca00(Vec3* pos, int flag);
+    int unit, type;
+    float cellH, cellW, heightScale;
+    int width, layers, depth;
+    short* areaMap;
+    void QueryPointTile(const Vec3* p, CellRef* r, bool apply);
+    bool TryClaimCell(const CellRef* src, CellRef* r, bool skip, bool notify); // 0x5dbb80
+    Area& GetArea(int i) const { return g_world->maps->map->areas[areaMap[i]]; }
+    bool ModifyAll(const Vec3* pos, int flag);
 };
 
-
-
-bool __thiscall Grid::FUN_005dca00(Vec3* pos, int flag) {
-    char buf[0x384];
-    int coord[3];
-    Lookup(pos, 0);
-    ComputeCoord((Vec3*)coord, (Vec3*)coord, 0, 1);
-    World* w = ((Game*)g_game)->wh->w;
-    short idx = m_20[coord[0]];
-    char* cell = (char*)w->cells + (int)idx * 0x384;
-    if (!((CellSlot*)(cell + (coord[1] * 7) * 8))->fn_5fd010(coord[2], 0xff3, g_tagStr)) {
+// FUNCTION: 005dca00
+bool Grid::ModifyAll(const Vec3* pos, int flag)
+{
+    int n = -1;
+    CellRef from;
+    QueryPointTile(pos, &from, false);
+    TryClaimCell(&from, &from, false, true);
+    int result = 0;
+    if (!GetArea(from.area).tiles[from.tile].Check(from.dir, 0xff3, &g_context))
         return false;
-    }
-    int cur = -1;
-    for (int i = 0; i < m_18; ++i) {
-        for (int j = 0; j < m_1c; ++j) {
-            for (int k = 0; k < m_14; ++k) {
-                ++cur;
-                float basePos[3];
-                w->objs[m_0].fn_522930(buf, basePos);
-                Vec3 p;
-                p.x = (float)((double)k * (double)m_c * g_half + (double)basePos[0]);
-                p.y = (float)((double)i * (double)m_8 + (double)basePos[1]);
-                p.z = (float)((double)j * (double)m_c * g_half + (double)basePos[2]);
-                Lookup(&p, 0);
-                if (m_20[cur] != -1) {
-                    Helper5d1 h(&w->cells[m_20[cur]]);
-                    int tmp = cur;
-                    h.Apply(&p, (Vec3*)coord, &tmp, flag);
-                    w->ReleaseIdx(m_20[cur]);
-                    m_20[cur] = (short)w->AllocFromBuf(&h);
+    for (int y = 0; y < layers; ++y) {
+        for (int z = 0; z < depth; ++z) {
+            for (int x = 0; x < width; ++x) {
+                ++n;
+                Vec3 max, min;
+                g_world->maps->map->units[unit].GetBounds(&max, &min);
+                Vec3 t((float)x * cellW * 16.0 + min.x, (float)y * cellH + min.y, (float)z * cellW * 16.0 + min.z); Vec3 p(t);
+                CellRef c;
+                QueryPointTile(&p, &c, false);
+                if (areaMap[n] != -1) {
+                    Area a(GetArea(n));
+                    a.Modify(c, from, &result, flag);
+                    g_world->maps->Get()->Release(areaMap[n]);
+                    g_world->maps->Get()->Set(areaMap[n], a);
                 }
             }
         }

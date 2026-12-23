@@ -1,0 +1,1 @@
+005e83f0	MATCH	619	367	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 12.0%: first slot id read into a local before the math; each vector component stored right after it is computed; half = Vec3(1,0,1) * r

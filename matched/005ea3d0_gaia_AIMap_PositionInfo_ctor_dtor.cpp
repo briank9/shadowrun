@@ -1,8 +1,10 @@
-// STATUS: 85.1% only the g_world->grid->GetIndexValue call differs: original loads grid into eax then mov ecx,eax (ours ecx directly, 2 bytes shorter)
+// STATUS: MATCH
+// DOES: [AI] Scores a list of map tiles by how much each one overlaps the area around a position, and stops at 100.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct Vec3 { float x, y, z; Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
-struct Color { int v; Color* Set(int c); };     // 0x4e8df0
+struct Color { int v; Color* Set(int c); }; // 0x4e8df0
 struct CTag { int v; CTag(int c) { Set(c); } CTag* Set(int c); };
-extern const float g_PosInfoF14;               // 0xf2e274
+extern const float g_PosInfoF14; // 0xf2e274
 
 namespace gaia {
 struct AIMap_PositionInfo {
@@ -20,7 +22,7 @@ struct AIMap_PositionInfo {
     field_04 = 0;
     f1c = 0;
   }
-  virtual ~AIMap_PositionInfo();               // 0x5e6e10
+  virtual ~AIMap_PositionInfo(); // 0x5e6e10
 };
 }
 
@@ -36,7 +38,8 @@ struct Bounds {
 void Obj_DecodePackedFields(int v, Bounds* b);
 int Scan_MaxFieldWithFilter(void* a, gaia::AIMap_PositionInfo* p, gaia::AIMap_PositionInfo* q);
 struct Grid { int GetIndexValue(Bounds* b); };
-struct World { char pad[0x3c0]; Grid** grid; Grid* G() { return *grid; } };
+struct MapHolder { Grid* map; Grid* Get() const { return map; } };
+struct World { char pad[0x3c0]; MapHolder* grid; };
 extern World* g_world;
 
 struct Src { char pad[0x14]; float x, y, z; };
@@ -64,7 +67,7 @@ int Scorer::Eval(void* a, Src* s)
             r += v;
         if (r >= 100)
             break;
-        if (r == 0 && g_world->G()->GetIndexValue(&bd) == 0xff1)
+        if (r == 0 && g_world->grid->Get()->GetIndexValue(&bd) == 0xff1)
             r = 2;
     }
     return r;

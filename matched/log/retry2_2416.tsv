@@ -1,0 +1,1 @@
+005f9470	76.4%	814	557	/O2 /Gy /arch:SSE2	improved from 64.7%: exact length; Set() helper for both vectors, one product of the y and z rows in a const double local; open: xmm registers, original loads to.x before from.x

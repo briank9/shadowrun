@@ -1,111 +1,79 @@
-// STATUS: 16.8% (reconstructed from disassembly)
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// FUNCTION: 005f9e40
+// STATUS: MATCH
+// DOES: [AI] Rates an AI map area as a position with cover: cover towards the target in two directions and the distances to target and start.
+// FLAGS: /O2 /Gy /arch:SSE2 /EHsc /MD
+#pragma warning(disable:4291)
 #include <math.h>
-
-extern const float g_default_f0df24;
-extern const double g_d_f2d4b8;
-extern const double g_d_f0b510;
-extern const double g_d_f1bd40;
-
 struct Vec3 {
     float x, y, z;
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
+    Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
+    Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
+    float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
+    float LengthSq() const { return X()*X() + Y()*Y() + Z()*Z(); }
+    float Length() const { return sqrtf(LengthSq()); }
 };
-
-struct ObjA {
-    char pad[0x120];
-    ObjA(void* p);
-    int find(int a, int b);
+struct CellRef {
+    int type, unit, area, tile, dir;
+    Vec3 pos;
+    CellRef(); // 0x5e6e40
 };
-
-struct ObjB {
-    char pad[0x40];
-    ObjB(void* p);
-    void apply(int a, int b, int c, int d);
+struct Criteria;
+struct Tile { unsigned short mask, pad[3]; unsigned short slots[16]; unsigned char heights[16]; };
+struct Area {
+    Tile tiles[16];
+    int tail;
+    Area(const Area&); // 0x5d1e00
+    int ResolveDamageCode(unsigned id, const Criteria* ctx) const; // 0x5e7760
 };
-
-struct GlobalSub {
+struct Angles { float pitch, yaw, distance; Angles() {} Angles(const Vec3& from, const Vec3& to); }; // 0x5ea290
+struct Octant { int index; Octant() : index(0) {} int ToOctant(const Angles& a, Octant* alt); }; // 0x5efdb0
+struct Phase { int index; Phase() : index(1) {} void FromAngles(const Angles& a); }; // 0x608d20
+struct CoverRating {
+    unsigned words[51];
+    int ref;
+    CoverRating(const CoverRating&); // 0x5f9bf0
+    int Rate(int dir, int phase, int* side, int* blocked) const; // 0x5e8660
+};
+struct Map {
     char pad0[0x18];
-    char* arr18;
-    char pad1[0x08];
-    char* arr24;
+    Area* areas;
+    char pad1c[8];
+    CoverRating* covers;
 };
-struct GlobalWrap {
-    GlobalSub* sub;
-};
-struct GlobalRoot {
-    char pad[0x3c0];
-    GlobalWrap* wrap;
-};
-extern GlobalRoot* g_root_1279d80;
-
+struct MapHolder { Map* map; Map* Get() const { return map; } };
+struct World { char pad[0x3c0]; MapHolder* maps; };
+extern World* g_world; // 0x1279d80
 struct Grid {
-    char pad0[0x14];
-    int dimX;
-    int dimY;
-    int dimZ;
-    short* idxA;
-    char pad1[4];
-    short* idxB;
-    void getPos(int x, int y, int z, Vec3* out);
+    int unit, type;
+    float cellH, cellW, heightScale;
+    int width, layers, depth;
+    short* areaMap;
+    int pad24;
+    short* coverMap;
+    void ComputeCellBounds(int x, int y, int z, Vec3* out); // 0x5dafd0
+    Area& GetArea(int i) { return g_world->maps->map->areas[areaMap[i]]; }
+    CoverRating& GetCover(int i) { return g_world->maps->map->covers[coverMap[i]]; }
 };
 
-struct TargetObj {
-    char pad[0x14];
+// FUNCTION: 005f9e40
+float Score_AreaCover(Grid* grid, int index, const CellRef& start, const CellRef& to, Criteria* criteria, int id)
+{
+    if (grid->areaMap[index] == -1 || grid->coverMap[index] == -1) return -1.0f;
+    Area area(grid->GetArea(index));
+    CoverRating cover(grid->GetCover(index));
+    if (area.ResolveDamageCode(id, criteria) == -1) return -1.0f;
     Vec3 pos;
-};
-
-struct HelperC {
-    char pad[0x10];
-    void init(Vec3* a, Vec3* b);
-};
-struct HelperD {
-    int mode;
-    int outA;
-    int outB;
-    void compute(HelperC* c, int* out);
-    void finalize(HelperC* c);
-};
-
-float __cdecl FUN_005f9e40(Grid* grid, int cellIdx, int arg2, TargetObj* target, int arg4, int arg5) {
-    if (grid->idxA[cellIdx] == -1 || grid->idxB[cellIdx] == -1) {
-        return g_default_f0df24;
-    }
-    GlobalSub* sub = g_root_1279d80->wrap->sub;
-    ObjA a(sub->arr18 + grid->idxA[cellIdx] * 0x384);
-    ObjB b(sub->arr24 + grid->idxB[cellIdx] * 0xd0);
-    if (a.find(arg5, arg4) == -1) {
-        return g_default_f0df24;
-    }
-    int layerSize = grid->dimX * grid->dimZ;
-    int z = cellIdx / layerSize;
-    int rem = cellIdx % layerSize;
-    int y = rem / grid->dimX;
-    int x = cellIdx % grid->dimX;
-    Vec3 pos;
-    grid->getPos(x, y, z, &pos);
-
-    HelperC hc;
-    hc.init(&pos, &target->pos);
-    HelperD hd;
-    hd.mode = 0;
-    hd.outA = 0;
-    hd.compute(&hc, &hd.outB);
-    hd.mode = 1;
-    hd.finalize(&hc);
-    b.apply(hd.outA, hd.outB, 0, 0);
-    b.apply(hd.outB, hd.outB, 0, 0);
-
-    float dx = pos.x - target->pos.x;
-    float dy = pos.y - target->pos.y;
-    float dz = pos.z - target->pos.z;
-    float d1 = (float)sqrt(dx * dx + dy * dy + dz * dz);
-
-    TargetObj* t2 = (TargetObj*)arg2;
-    float dx2 = t2->pos.x - pos.x;
-    float dy2 = t2->pos.y - pos.y;
-    float dz2 = t2->pos.z - pos.z;
-    float d2 = (float)sqrt(dx2 * dx2 + dy2 * dy2 + dz2 * dz2);
-
-    return (float)(d1 * 2.0 + arg2 * g_d_f2d4b8 + g_d_f0b510 + hd.outA * g_d_f1bd40 - d2);
+    int plane = grid->depth * grid->width;
+    grid->ComputeCellBounds(index % grid->width, index / plane, (index % plane) / grid->width, &pos);
+    Angles angles(pos, to.pos);
+    Octant main, alt;
+    main.ToOctant(angles, &alt);
+    Phase phase;
+    phase.FromAngles(angles);
+    int a = cover.Rate(main.index, phase.index, 0, 0);
+    int b = cover.Rate(alt.index, phase.index, 0, 0);
+    float d1 = (pos - to.pos).Length(); float d2 = (start.pos - pos).Length();
+    return d1 * 2.0 + (a * 50.0 + 1000.0 + b * 20.0) - d2;
 }
