@@ -1,0 +1,1 @@
+009868a0	100.0	2400	15	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 3.4%: MATCH; real std::string with /MD (from sister vf08), body rewritten from asm, inline Size()/Data() getters, noalias on SendFile fixed the scratch-register rotation
