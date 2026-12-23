@@ -1,4 +1,4 @@
-// STATUS: 74.6% Pattern pool growth, second loop ESI vs EBX and indexed ref stores shift code by one byte
+// STATUS: MATCH (port of 005954d0: J_(&arr.data[j].ref)[0] in loop 2, J_(&arr.data[i])->SetRef() in Set, E& d = arr.data[i] in loop 1)
 namespace std {
 class exception {
 public:
@@ -16,6 +16,7 @@ public:
 };
 }
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x01279c10
 extern void* g_heap;                                  // 0x011e86d8
@@ -68,7 +69,7 @@ struct Pool {
   int pad[9];
   Array<E> arr;
   int count;
-  void Set(int i, const E& e) { arr.data[i] = e; arr.data[i].SetRef(); }
+  void Set(int i, const E& e) { arr.data[i] = e; J_(&arr.data[i])->SetRef(); }
   int Add(const E& e);
 };
 
@@ -76,13 +77,14 @@ struct Pool {
 int Pool::Add(const E& e) {
   int n = count;
   for (int i = 0; i < n; i++) {
-    if (arr.data[i] == e) {
+    E& d = arr.data[i];
+    if (d == e) {
       arr.data[i].AddRef();
       return i;
     }
   }
   for (int j = 0; j < n; j++) {
-    if (arr.data[j].ref <= 0) {
+    if (J_(&arr.data[j].ref)[0] <= 0) {
       Set(j, e);
       return j;
     }

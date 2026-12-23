@@ -1,0 +1,3 @@
+005954d0	100.0	900	17	default	improved from 72.2%: MATCH; J_(&arr.data[j].ref)[0] in loop 2 (j to ebx, pointer IV kept) + J_(&arr.data[i])->SetRef() in Set
+00bf0370	100.0	2400	27	/O2 /Gy	improved from 51.3%: MATCH; stock hkJac getNonDiag shape (89), split with a0/a1/linA as caller out-refs and horizontalAdd3 after d0/d1 (98.4-99.6), staged random sinks of unused const hkReal refs + self-assign
+00786780	100.0	700	9	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 37.3%: MATCH; /MD (memmove_s via IAT), dropped align(8) on CacheIter (frame alignment from the __int64 handle compare frees ebp and gives the ebx zero register), volatile HandleEntry copy, end() read before begin()

@@ -1,63 +1,70 @@
-// STATUS: 51.3% semantics/slots right; x87 operand ranking differs (orig loads invMass before lin, keeps it via fld st(1): +4 bytes), source order has no effect
+// STATUS: MATCH (getNonDiag split: helper fills caller vectors a0/a1/linA by ref, horizontalAdd3 after d0/d1 reads in caller; x87 ties fixed by unused const hkReal& refs + a0.x self-assign + J_ on mB.x leaf)
 // FLAGS: /O2 /Gy
 typedef float hkReal;
-
-struct hkQuadReal { hkReal v[4]; };
-
-struct hkVector4 {
-  hkQuadReal m_quad;
-  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) {
-    m_quad.v[0] = a.m_quad.v[0] * b.m_quad.v[0]; m_quad.v[1] = a.m_quad.v[1] * b.m_quad.v[1];
-    m_quad.v[2] = a.m_quad.v[2] * b.m_quad.v[2]; m_quad.v[3] = a.m_quad.v[3] * b.m_quad.v[3]; }
-  __forceinline void setMul4(hkReal s, const hkVector4& b) {
-    m_quad.v[0] = s * b.m_quad.v[0]; m_quad.v[1] = s * b.m_quad.v[1];
-    m_quad.v[2] = s * b.m_quad.v[2]; m_quad.v[3] = s * b.m_quad.v[3]; }
-  __forceinline void mul4(const hkVector4& a) {
-    m_quad.v[0] *= a.m_quad.v[0]; m_quad.v[1] *= a.m_quad.v[1]; m_quad.v[2] *= a.m_quad.v[2]; m_quad.v[3] *= a.m_quad.v[3]; }
-  __forceinline void add4(const hkVector4& a) {
-    m_quad.v[0] += a.m_quad.v[0]; m_quad.v[1] += a.m_quad.v[1]; m_quad.v[2] += a.m_quad.v[2]; m_quad.v[3] += a.m_quad.v[3]; }
-  __forceinline hkReal horizontalAdd3() const { return m_quad.v[0] + m_quad.v[1] + m_quad.v[2]; }
-  __forceinline hkReal& operator()(int i) { return m_quad.v[i]; }
-  __forceinline const hkReal& operator()(int i) const { return m_quad.v[i]; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct hkSimdReal {
+    hkReal m_real;
+    hkSimdReal() {}
+    hkSimdReal(hkReal r) : m_real(r) {}
+    operator hkReal() const { return m_real; }
 };
-
-struct Accum {
-  char pad_0[0x30];
-  hkVector4 invMasses;       // +0x30 (w = inv mass)
+__declspec(align(16)) struct hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+    __forceinline void setMul4(const hkSimdReal& s, const hkVector4& b) { x = s.m_real * b.x; y = s.m_real * b.y; z = s.m_real * b.z; w = s.m_real * b.w; }
+    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline hkSimdReal getSimdAt(int i) const { return (&x)[i]; }
+    __forceinline hkSimdReal horizontalAdd3() const { return /*HA*/x + y + z; }
 };
-
-struct Jac {
-  hkVector4 lin;             // +0x00
-  hkVector4 angA;            // +0x10
-  hkVector4 angB;            // +0x20 (w = diag)
+struct hkVelocityAccumulator {
+    char pad[0x30];
+    hkVector4 m_invMasses;
+};
+struct hkJac {
+    hkVector4 m_linear0;
+    hkVector4 m_angular0;
+    hkVector4 m_angular1;
+    __forceinline void getNonDiagV(const hkVelocityAccumulator& mA, const hkVelocityAccumulator& mB, const hkJac& o, hkVector4& a0, hkVector4& a1, hkVector4& linA) const
+    {
+        hkVector4 lin; lin.setMul4(m_linear0, o.m_linear0);
+        a0.setMul4(m_angular0, o.m_angular0);
+        const hkReal& zz37_0 = mB.m_invMasses.x;
+        const hkReal& zz37_1 = mB.m_invMasses.x;
+        const hkReal& zz37_2 = mB.m_invMasses.x;
+        const hkReal& zz37_3 = mB.m_invMasses.x;
+        const hkReal& zz37_4 = mB.m_invMasses.x;
+        const hkReal& zz37_5 = mB.m_invMasses.x;
+        a1.setMul4(m_angular1, o.m_angular1);
+        hkSimdReal massA = mA.m_invMasses.w;
+        hkSimdReal massB = mB.m_invMasses.w;
+        linA.setMul4(massA, lin);
+        a0.x = a0.x;
+        hkVector4 linB; linB.setMul4(massB, lin);
+        a0.mul4(mA.m_invMasses);
+        const hkReal& zz128_0 = mB.m_invMasses.x;
+        a1.x *= J_(&mB.m_invMasses)->x; a1.y *= mB.m_invMasses.y; a1.z *= mB.m_invMasses.z; a1.w *= mB.m_invMasses.w;
+        linA.add4(linB);
+        a0.add4(a1);
+        a0.add4(linA);
+    }
 };
 
 // FUNCTION: 00bf0370
-hkReal Solver_ComputeImpulseScalar(const Accum* a, const Accum* b, Jac* jac, hkReal num, hkReal scale) {
-  __declspec(align(16)) hkVector4 lin;
-  lin.setMul4(jac[1].lin, jac[0].lin);
-  __declspec(align(16)) hkVector4 angA;
-  angA.setMul4(jac[1].angA, jac[0].angA);
-  __declspec(align(16)) hkVector4 angB;
-  angB.setMul4(jac[1].angB, jac[0].angB);
-  hkReal mA = a->invMasses(3);
-  hkReal mB = b->invMasses(3);
-  __declspec(align(16)) hkVector4 linA;
-  linA.setMul4(mA, lin);
-  __declspec(align(16)) hkVector4 linB;
-  linB.setMul4(mB, lin);
-  angA.mul4(a->invMasses);
-  angB.mul4(b->invMasses);
-  linA.add4(linB);
-  angA.add4(angB);
-  angA.add4(linA);
-  hkReal d0 = jac[0].angB(3);
-  hkReal d1 = jac[1].angB(3);
-  hkReal s = angA.horizontalAdd3();
-  s = s * scale;
-  hkReal inv = num / (d0 * d1 - s * s);
-  jac[0].angB(3) = inv * d1;
-  jac[1].angB(3) = d0 * inv;
-  hkReal r = -s * inv;
-  return r;
+hkReal Solver_ComputeImpulseScalar(const hkVelocityAccumulator* mA, const hkVelocityAccumulator* mB, hkJac* jac, hkReal num, hkReal scale)
+{
+    hkVector4 v; hkVector4 t_linA; hkVector4 t_a1; jac[1].getNonDiagV(*mA, *mB, jac[0], v, t_a1, t_linA);
+    const hkReal& dq52734_0 = jac[0].m_angular1.w;
+    const hkReal& dq20838_1 = jac[0].m_angular1.w;
+    const hkReal& dq16642_2 = jac[0].m_angular1.w;
+    const hkReal& dq19475_3 = jac[0].m_angular1.w;
+    const hkReal& dq75516_4 = jac[0].m_angular1.w;
+    hkReal d0 = jac[0].m_angular1.w;
+    hkReal d1 = jac[1].m_angular1.w;
+    hkReal nd = v.horizontalAdd3();
+    nd = nd * scale;
+    hkReal inv = num / (d0 * d1 - nd * nd);
+    jac[0].m_angular1.w = inv * d1;
+    jac[1].m_angular1.w = d0 * inv;
+    return -nd * inv;
 }

@@ -1,4 +1,4 @@
-// STATUS: 72.3% structure exact; 2nd-loop index edi vs ebx, slot store SIB vs mov esi,[data];add esi,off, heap load ecx vs eax
+// STATUS: MATCH
 // Pool::Add(const E&): find equal (ref++), else reuse a ref<=0 slot, else grow by 1000 and append. E is 900 bytes, ref at +0x380.
 namespace std {
 class exception {
@@ -17,6 +17,8 @@ public:
 };
 }
 
+// J_ = no-code join: on the loop-2 ref read it moves j to ebx (pointer IV kept); on the slot pointer it gives mov esi,[data]; add esi,off
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x01279c10
 extern void* g_heap;                                  // 0x011e86d8
@@ -66,7 +68,7 @@ struct Pool {
   int pad[6];
   Array<E> arr;
   int count;
-  void Set(int i, const E& e) { arr.data[i] = e; arr.data[i].SetRef(); }
+  void Set(int i, const E& e) { arr.data[i] = e; J_(&arr.data[i])->SetRef(); }
   int Add(const E& e);
 };
 
@@ -81,7 +83,7 @@ int Pool::Add(const E& e) {
     }
   }
   for (int j = 0; j < n; j++) {
-    if (arr.data[j].ref <= 0) {
+    if (J_(&arr.data[j].ref)[0] <= 0) {
       Set(j, e);
       return j;
     }
