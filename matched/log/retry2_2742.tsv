@@ -1,0 +1,1 @@
+00a9c840	79.4	3000	60	/O2 /Gy /EHsc	improved from 7.2%: plain stock Havok source without knobs; with int index variables only 3 instructions differ (SP1 lea vs mov), so it should match with COMPILER: RTM (untested, RTM is not installed here). The installed file uses a short index variable to keep the code length
