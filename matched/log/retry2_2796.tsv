@@ -1,0 +1,1 @@
+00b02bd0	100.0	2700	6500	/O2 /Gy	improved from 6.0%: 7-corner loop with the 00b01fa0 and 00b026b0 bodies inlined; sign returned by the helper, nested ifs give the block order

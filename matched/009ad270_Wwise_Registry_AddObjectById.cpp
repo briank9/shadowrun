@@ -1,5 +1,7 @@
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Looks up an audio object by its id, adds it to this container and records it in the id table.
 // FUNCTION: 009ad270
 
 struct Reg;
@@ -38,18 +40,18 @@ struct KeyArray {
     Node** Exists(unsigned long key);
     Pair* AddLast();
 
-    __forceinline Node** Set(unsigned long key, Node* val) {
+    __forceinline Node** Set(unsigned long key, Node* const & val) { 
         Node** p = Exists(key);
-        if (!p) {
-            Pair* pPair = AddLast();
-            if (pPair) {
-                pPair->key = key;
-                p = &pPair->val;
-            } else {
-                return 0;
+        if (p) {
+            *p = val;
+        } else {
+            Pair* q = AddLast();
+            if (q) {
+                q->key = key;
+                q->val = val;
+                p = &q->val;
             }
         }
-        *p = val;
         return p;
     }
 };

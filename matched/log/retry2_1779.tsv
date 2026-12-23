@@ -1,0 +1,2 @@
+00b02080	100.0	1500	110	/O2 /Gy	improved from 16.4%: stock transform bodies plus one unused reference
+00490670	92.0	2400	410	/O2 /Gy	improved from 77.4%: comparand is the J_ copied current value; left: last loop copies its counter through eax instead of using esi

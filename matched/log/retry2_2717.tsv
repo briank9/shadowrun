@@ -1,0 +1,1 @@
+00b026b0	100.0	1500	1800	/O2 /Gy	improved from 56.9%: tryToAddPoint with the 00b02430 body inlined, virtual call through a small inline, one setMul4 copy per call site

@@ -1,228 +1,195 @@
-// STATUS: 6.0% stack frame size and x87 scheduling diffs
-// TARGET: 00b02bd0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
-
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// DOES: [Physics] Tries the corners of the second box near a contact and adds those that touch the first box as contact points.
+// NOTE: Havok box-box collision detection (class of 00b01fa0, 00b026b0); method and member names are ours.
+// NOTE: J_, the unused references and the nested ifs emit no code; they only set register and x87 order.
+typedef float hkReal;
+typedef unsigned int hkUint32;
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+extern "C" double fabs(double);
+#pragma intrinsic(fabs)
+__forceinline float fabsfA(float x) { return ((float)fabs((double)x)); }
+__forceinline hkReal hkFabs(hkReal r) { return fabsfA(r); }
+struct hkTransform; struct hkRotation;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline hkReal lengthSquared3() const { const double a = x, b = y, c = z; return (hkReal)(a * a + b * b + c * c); }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void setMul4X(hkReal rs, const hkVector4& v) { const hkReal* ps = &rs; const hkReal s = *ps; x = s * J_(&v)->x; y = v.y * s; z = v.z * s; w = v.w * s; }
+    __forceinline void setMul4Y(hkReal rs, const hkVector4& v) { const hkReal* ps = &rs; const hkReal s = *ps; x = s * J_(&v)->x; y = v.y * s; z = v.z * s; w = v.w * s; }
+    __forceinline hkReal dot3Z(const hkVector4& a) const { return J_(this)->x * a.x + y * a.y + z * a.z; }
+    __forceinline void setMul4P(const hkVector4& a, const hkVector4& b) { const hkVector4* p = &b; x = a.x * p->x; y = a.y * p->y; z = a.z * p->z; w = a.w * p->w; }
+    __forceinline void setZero4() { x = y = z = w = 0.0f; }
+    __forceinline void setTransformedPos(const hkTransform& t, const hkVector4& v);
+    __forceinline void setRotatedDir(const hkRotation& t, const hkVector4& v);
 };
-
-struct hkMat4 {
-    hkVec4 c0, c1, c2, c3;
+struct hkRotation {
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+    __forceinline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
 };
-
-struct hkContactOut {
-    hkVec4 pos;    // 0x00
-    hkVec4 normal; // 0x10 (w = dist)
-    int key;       // 0x20
-    int pad[3];    // 0x24..0x2f
+struct hkTransform {
+    hkRotation m_rotation; hkVector4 m_translation;
+    __forceinline const hkRotation& getRotation() const { return m_rotation; }
+    __forceinline const hkVector4& getColumn(int i) const { return m_rotation.getColumn(i); }
+    __forceinline const hkReal& operator()(int r, int c) const { return (&m_rotation.m_col0)[c](r); }
 };
-
-struct hkVtbl {
-    void* pad0;
-    void* pad1;
-    short (__stdcall *addContact)(void* p0, void* p1, void* p2, void* p3, int zero, hkContactOut* out);
+__forceinline void hkVector4::setTransformedPos(const hkTransform& t, const hkVector4& v) {
+    hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+    hkVector4& d = *this;
+    d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+    d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
+    d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+    d(3) = 0;
+}
+__forceinline void hkVector4::setRotatedDir(const hkRotation& t, const hkVector4& v) {
+    const hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = J_(v(2));
+    hkVector4& d = *this;
+    x = v0*J_(&t)->m_col0.x + J_(v1)*t(0,1) + t(0,2)*v2;
+    d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2;
+    z = J_(&t)->m_col0.z*v0 + t(2,1)*v1 + t(2,2)*v2;
+    d(3) = 0;
+}
+struct Contact {
+    hkVector4 pointA, pointB, normal;
+    hkReal sign, distance;
+    int featureA, featureB;
 };
-
-struct hkFeatureKey {
-    union {
-        unsigned int raw;
-        struct {
-            unsigned char b0;
-            unsigned char b1;
-            unsigned short id;
-        };
-    };
+struct hkpFeatureContactPoint { hkUint8 m_featureIdA, m_featureIdB; hkUint16 m_contactPointId; };
+struct hkContactPoint { hkVector4 m_position, m_separatingNormal; __forceinline void setDistance(hkReal d) { m_separatingNormal(3) = d; } };
+struct hkpProcessCdPoint { hkContactPoint m_contact; hkUint32 m_contactPointId; };
+struct hkpProcessCollisionOutput { hkpProcessCdPoint* m_firstFreeContactPoint; char pad04[12]; hkpProcessCdPoint m_contactPoints[256]; };
+extern const hkVector4 g_cornerSigns[8]; // 0xfea630
+extern const hkUint16 g_vertexMasks[7];  // 0xfea6b0
+struct hkpBoxBoxManifold {
+    hkpFeatureContactPoint m_contactPoints[8];
+    hkUint8 m_faceVertexFeatureCount;   // 0x20
+    hkUint8 m_numPoints;                // 0x21
+    int addPoint(const void* bodyA, const void* bodyB, hkpFeatureContactPoint& fcp);   // 0xa94d10
+    void removePoint(int index);        // 0xa94d60
+    __forceinline int getNumPoints() const { return m_numPoints; }
 };
-
-struct hkSlotTable {
-    unsigned char entries[0x20]; // 4 bytes per slot: b0, b1, short id
-    unsigned char count0;        // 0x20
-    unsigned char count1;        // 0x21
-
-    int __thiscall PushSlotIfFree(void* a, void* b, const hkFeatureKey* key) {
-        return ((int (__thiscall *)(hkSlotTable*, void*, void*, const hkFeatureKey*))0x00a94d10)(this, a, b, key);
+struct hkpContactMgr {
+    virtual void f0(); virtual void f1();
+    virtual hkUint16 addContactPoint(const void* a, const void* b, const void* input, hkpProcessCollisionOutput& output, const void* toi, hkpProcessCdPoint& point);
+};
+__forceinline hkUint16 addCP(hkpContactMgr* m, const void* a, const void* b, const void* i, hkpProcessCollisionOutput& o, hkpProcessCdPoint& p) { return m->addContactPoint(a, b, i, o, 0, p); }
+struct hkpBoxBoxCollisionDetection {
+    const void* m_bodyA; const void* m_bodyB; const void* m_input; hkpContactMgr* m_contactMgr;
+    hkpProcessCollisionOutput* m_result;   // 0x10
+    const hkTransform* m_wTa;   // 0x14
+    const hkTransform* m_wTb;   // 0x18
+    char pad1c[4];
+    hkTransform m_aTb;          // 0x20
+    hkVector4 m_radiusA;        // 0x60
+    hkVector4 m_radiusB;        // 0x70
+    char pad80[0x10];
+    hkVector4 m_extA;           // 0x90
+    char pada0[0x10];
+    hkReal m_tolerance;         // 0xb0
+    __forceinline void getContact(hkpProcessCdPoint& out, const hkpFeatureContactPoint& fcp, const Contact& contact) const
+    {
+    if (contact.featureA <= 2)
+    {
+        const int f = fcp.m_featureIdA;
+        out.m_contactPointId = fcp.m_contactPointId;
+        out.m_contact.m_position.setTransformedPos(*m_wTb, contact.pointB);
+        out.m_contact.m_separatingNormal.setMul4X(-contact.sign, m_wTa->getColumn(f));
+        out.m_contact.setDistance(contact.distance);
     }
-    void __thiscall RemoveSlotSwapLast(int idx) {
-        ((void (__thiscall *)(hkSlotTable*, int))0x00a94d60)(this, idx);
+    else if (contact.featureA <= 6)
+    {
+        const int f = fcp.m_featureIdA - 4;
+        out.m_contactPointId = fcp.m_contactPointId;
+        out.m_contact.m_position.setTransformedPos(*m_wTa, contact.pointA);
+        out.m_contact.m_separatingNormal.setMul4Y(-contact.sign, m_wTb->getColumn(f));
+        out.m_contact.setDistance(contact.distance);
     }
+    else
+    {
+        out.m_contactPointId = fcp.m_contactPointId;
+        out.m_contact.m_position.setTransformedPos(*m_wTa, contact.pointA);
+        out.m_contact.m_separatingNormal.setRotatedDir(m_wTa->getRotation(), contact.normal);
+        out.m_contact.setDistance(contact.distance);
+    }
+    }
+    __forceinline hkReal getVertexOfB(Contact& contact, const hkpFeatureContactPoint& fcp) const
+    {
+        contact.featureA = fcp.m_featureIdA;
+        hkReal sign = 1.0f;
+        *(hkUint32*)&sign |= (fcp.m_featureIdB & ~7) << 28;
+        contact.sign = sign; const hkReal& s = sign;
+        contact.pointB.setMul4P(*(const hkVector4*)((const char*)g_cornerSigns + ((fcp.m_featureIdB >> 1) & 0x70)), m_radiusB);
+        contact.pointA.setTransformedPos(m_aTb, contact.pointB);
+        return sign;
+    }
+    void addVertices(hkpBoxBoxManifold& manifold, hkpFeatureContactPoint fcp, hkUint16 mask, hkReal tolerance);
+    __forceinline int tryToAddPoint(hkpBoxBoxManifold& manifold, const Contact& contact, hkpFeatureContactPoint& fcp);
 };
-
-struct hkClipGrid {
-    void* p0;             // 0x00
-    void* p1;             // 0x04
-    void* p2;             // 0x08
-    hkVtbl** sink;        // 0x0c
-    hkContactOut** outPP; // 0x10
-    hkMat4* matA;         // 0x14
-    hkMat4* matB;         // 0x18
-    int pad1c;            // 0x1c
-    hkMat4 xform;         // 0x20..0x5f
-    hkVec4 ext60;         // 0x60..0x6f
-    hkVec4 scale70;       // 0x70..0x7f
-    hkVec4 pad80;         // 0x80..0x8f
-    hkVec4 bounds90;      // 0x90..0x9f
-    hkVec4 pada0;         // 0xa0..0xaf
-    float weldDist;       // 0xb0
-
-    void __thiscall Clip_TraverseGridCells(hkSlotTable* table, unsigned int code, unsigned short mask, float maxDist);
-};
-
+extern const hkReal g_unusedReal;
+__forceinline int hkpBoxBoxCollisionDetection::tryToAddPoint(hkpBoxBoxManifold& manifold, const Contact& contact, hkpFeatureContactPoint& fcp)
+{
+    if (fcp.m_featureIdA <= 6)
+    {
+        hkVector4 pos;
+        if (fcp.m_featureIdA <= 2)
+            pos.setTransformedPos(*m_wTb, contact.pointB);
+        else
+            pos.setTransformedPos(*m_wTa, contact.pointA);
+        for (int i = 0; i < manifold.getNumPoints(); i++)
+        {
+            if (manifold.m_contactPoints[i].m_featureIdA <= 6)
+            {
+                hkVector4 d; d.setSub4(pos, m_result->m_contactPoints[i].m_contact.m_position);
+                const hkReal len = d.lengthSquared3(); const double tol = m_tolerance; const hkReal lim = (hkReal)(tol * tol + 1.1920928955078125e-7); if (len <= lim) return 1;
+            }
+        }
+    }
+    if (manifold.getNumPoints() >= 8) return 1;
+    const int index = manifold.addPoint(m_bodyA, m_bodyB, fcp);
+    if (index < 0) return 0;
+    hkpProcessCdPoint& point = *m_result->m_firstFreeContactPoint;
+    getContact(point, fcp, contact);
+    if (manifold.getNumPoints() > 1)
+    {
+        const hkpProcessCdPoint* prev = m_result->m_firstFreeContactPoint - 1;
+        if (point.m_contact.m_separatingNormal.dot3Z(prev->m_contact.m_separatingNormal) <= 0.0f)
+        {
+            manifold.removePoint(index);
+            return 1;
+        }
+    }
+    manifold.m_contactPoints[index].m_contactPointId = addCP(m_contactMgr, m_bodyA, m_bodyB, m_input, *m_result, point);
+    if (manifold.m_contactPoints[index].m_contactPointId == 0xffff)
+    {
+        manifold.removePoint(index);
+        return 0;
+    }
+    m_result->m_firstFreeContactPoint++;
+    fcp.m_contactPointId = manifold.m_contactPoints[index].m_contactPointId;
+    point.m_contactPointId = manifold.m_contactPoints[index].m_contactPointId;
+    if (fcp.m_featureIdA <= 6) manifold.m_faceVertexFeatureCount++;
+    return 0;
+}
 // FUNCTION: 00b02bd0
-void __thiscall hkClipGrid::Clip_TraverseGridCells(hkSlotTable* table, unsigned int code, unsigned short mask, float maxDist) {
-    const unsigned short* tbl = (const unsigned short*)0x00fea6b0;
-    const unsigned short* end = (const unsigned short*)0x00fea6be;
-    for (; tbl < end; ++tbl) {
-        unsigned short entry = *tbl;
-        if ((entry & mask) != 0) {
-            continue;
-        }
-        hkFeatureKey key;
-        key.raw = code;
-        unsigned char b1 = (unsigned char)((code >> 8) & 0x0f) | (unsigned char)(entry ^ (code >> 8));
-        key.b1 = b1;
-
-        int n = (int)table->count1 - 1;
-        bool dup = false;
-        while (n >= 0) {
-            if (table->entries[n * 4] == key.b0 && table->entries[n * 4 + 1] == key.b1) {
-                dup = true;
-                break;
-            }
-            --n;
-        }
-        if (dup) {
-            continue;
-        }
-
-        float s = 1.0f;
-        unsigned int si = (*(unsigned int*)&s) | (((unsigned int)b1 & 0xfffffff8U) << 28);
-        s = *(float*)&si;
-
-        const float* row = (const float*)((const unsigned char*)0x00fea630 + ((b1 >> 1) & 0x70));
-        __declspec(align(16)) hkVec4 localPt;
-        localPt.x = scale70.x * row[0];
-        localPt.y = scale70.y * row[1];
-        localPt.z = scale70.z * row[2];
-        localPt.w = scale70.w * row[3];
-
-        __declspec(align(16)) hkVec4 pt;
-        pt.x = localPt.x * xform.c0.x + localPt.y * xform.c1.x + localPt.z * xform.c2.x + xform.c3.x;
-        pt.y = xform.c2.y * localPt.z + xform.c0.y * localPt.x + xform.c1.y * localPt.y + xform.c3.y;
-        pt.z = xform.c2.z * localPt.z + xform.c0.z * localPt.x + xform.c1.z * localPt.y + xform.c3.z;
-        pt.w = 0.0f;
-
-        __declspec(align(16)) hkVec4 absPt;
-        absPt.x = pt.x < 0.0f ? -pt.x : pt.x;
-        absPt.y = pt.y < 0.0f ? -pt.y : pt.y;
-        absPt.z = pt.z < 0.0f ? -pt.z : pt.z;
-        absPt.w = pt.w < 0.0f ? -pt.w : pt.w;
-        if (!(absPt.x < bounds90.x && absPt.y < bounds90.y && absPt.z < bounds90.z)) {
-            continue;
-        }
-
-        unsigned int axis = key.b0;
-        float dist = (&pt.x)[axis] * s - (&ext60.x)[axis];
-        if (!(dist > maxDist - 1.1920928955078125e-07)) {
-            continue;
-        }
-
-        if (key.b0 <= 6) {
-            hkMat4* m = (key.b0 < 3) ? matB : matA;
-            hkVec4 src = (key.b0 < 3) ? localPt : pt;
-            __declspec(align(16)) hkVec4 worldPt;
-            worldPt.x = m->c2.x * src.z + src.x * m->c0.x + m->c1.x * src.y + m->c3.x;
-            worldPt.y = m->c2.y * src.z + m->c0.y * src.x + m->c1.y * src.y + m->c3.y;
-            worldPt.z = src.z * m->c2.z + src.y * m->c1.z + m->c0.z * src.x + m->c3.z;
-            bool welded = false;
-            for (int i = 0; i < (int)table->count1; ++i) {
-                if (table->entries[i * 4] < 7) {
-                    hkContactOut* prev = (hkContactOut*)((unsigned char*)(*outPP) + 0x10 + i * 0x30);
-                    __declspec(align(16)) hkVec4 delta;
-                    delta.x = worldPt.x - prev->pos.x;
-                    delta.y = worldPt.y - prev->pos.y;
-                    delta.z = worldPt.z - prev->pos.z;
-                    if (delta.z * delta.z + delta.y * delta.y + delta.x * delta.x <= weldDist * weldDist + 1.1920928955078125e-07) {
-                        welded = true;
-                        break;
-                    }
-                }
-            }
-            if (welded) {
-                continue;
-            }
-        }
-
-        if (table->count1 >= 8) {
-            continue;
-        }
-        int slot = table->PushSlotIfFree(p0, p1, &key);
-        if (slot < 0) {
-            continue;
-        }
-
-        hkContactOut* out = *outPP;
-        if ((int)axis < 3) {
-            out->key = (int)key.id;
-            hkMat4* m = matB;
-            out->pos.x = localPt.x * m->c0.x + localPt.y * m->c1.x + localPt.z * m->c2.x + m->c3.x;
-            out->pos.y = m->c2.y * localPt.z + m->c0.y * localPt.x + m->c1.y * localPt.y + m->c3.y;
-            out->pos.z = localPt.x * m->c0.z + m->c1.z * localPt.y + m->c2.z * localPt.z + m->c3.z;
-            out->pos.w = 0.0f;
-            const hkVec4* normSrc = (const hkVec4*)((unsigned char*)matA + (key.b0) * 0x10);
-            float ns = -s;
-            out->normal.x = ns * normSrc->x;
-            out->normal.y = normSrc->y * ns;
-            out->normal.z = normSrc->z * ns;
-            out->normal.w = ns * normSrc->w;
-        } else if ((int)axis < 7) {
-            out->key = (int)key.id;
-            hkMat4* m = matA;
-            out->pos.x = pt.y * m->c1.x + pt.x * m->c0.x + pt.z * m->c2.x + m->c3.x;
-            out->pos.y = m->c2.y * pt.z + m->c0.y * pt.x + m->c1.y * pt.y + m->c3.y;
-            out->pos.z = pt.z * m->c2.z + m->c1.z * pt.y + m->c0.z * pt.x + m->c3.z;
-            out->pos.w = 0.0f;
-            const hkVec4* normSrc = (const hkVec4*)((unsigned char*)matB + (key.b0 - 4) * 0x10);
-            float ns = -s;
-            out->normal.x = ns * normSrc->x;
-            out->normal.y = normSrc->y * ns;
-            out->normal.z = normSrc->z * ns;
-            out->normal.w = ns * normSrc->w;
-        } else {
-            out->key = (int)key.id;
-            hkMat4* m = matA;
-            out->pos.x = pt.x * m->c0.x + pt.y * m->c1.x + pt.z * m->c2.x + m->c3.x;
-            out->pos.y = m->c2.y * pt.z + m->c0.y * pt.x + m->c1.y * pt.y + m->c3.y;
-            out->pos.z = pt.x * m->c0.z + m->c1.z * pt.y + m->c2.z * pt.z + m->c3.z;
-            out->pos.w = 0.0f;
-            out->normal.x = 0.0f;
-            out->normal.y = 0.0f;
-            out->normal.z = 0.0f;
-            out->normal.w = 0.0f;
-        }
-        out->normal.w = dist;
-
-        bool keep = true;
-        if (table->count1 >= 2) {
-            hkContactOut* prev = (*outPP) - 1;
-            float dot = prev->normal.z * out->normal.z + prev->normal.x * out->normal.x + prev->normal.y * out->normal.y;
-            if (!(dot > 0.0f)) {
-                keep = false;
-            }
-        }
-        if (!keep) {
-            table->RemoveSlotSwapLast(slot);
-        } else {
-            short id = (*sink)->addContact(p0, p1, p2, outPP, 0, out);
-            *(short*)(table->entries + slot * 4 + 2) = id;
-            if (id == -1) {
-                table->RemoveSlotSwapLast(slot);
-            } else {
-                (*outPP)++;
-                out->key = (int)(unsigned short)id;
-                if (key.b0 < 7) {
-                    table->count0++;
-                }
-            }
-        }
+void hkpBoxBoxCollisionDetection::addVertices(hkpBoxBoxManifold& manifold, hkpFeatureContactPoint fcpIn, hkUint16 mask, hkReal tolerance)
+{
+    const hkReal& zu1 = g_unusedReal; const hkReal& zu2 = g_unusedReal; const hkReal& zu3 = g_unusedReal; const hkReal& zu4 = g_unusedReal; const hkReal& zu5 = g_unusedReal; const hkReal& zu6 = g_unusedReal; const hkReal& zu7 = g_unusedReal; const hkReal& zu8 = g_unusedReal; const hkReal& zu9 = g_unusedReal; const hkReal& zu10 = g_unusedReal; const hkReal& zu11 = g_unusedReal; const hkReal& zu12 = g_unusedReal; const hkReal& zu13 = g_unusedReal; const hkReal& zu14 = g_unusedReal; const hkReal& zu15 = g_unusedReal; const hkReal& zu16 = g_unusedReal; const hkReal& zu17 = g_unusedReal; const hkReal& zu18 = g_unusedReal; 
+    for (int i = 0; i < 7; i++)
+    {
+        const hkUint32 bits = g_vertexMasks[i]; if ((hkUint16)(bits & mask)) goto next;
+        hkpFeatureContactPoint fcp = fcpIn;
+        fcp.m_featureIdB = (hkUint8)((hkUint8)(bits ^ fcpIn.m_featureIdB) | (hkUint8)(((*(const hkUint32*)&fcpIn) / 256) & 0xf));
+        { for (int j = manifold.getNumPoints() - 1; j >= 0; j--) if (manifold.m_contactPoints[j].m_featureIdA == fcp.m_featureIdA && manifold.m_contactPoints[j].m_featureIdB == fcp.m_featureIdB) goto next; }
+        Contact contact;
+        const hkReal sgn = getVertexOfB(contact, fcp);
+        hkVector4 a = contact.pointA; for (int k = 0; k < 3; k++) a(k) = hkFabs(a(k));
+        if (a.x < m_extA.x && a.y < m_extA.y && a.z < m_extA.z) { const int f = contact.featureA; contact.distance = contact.pointA(f) * sgn - m_radiusA(f); if (contact.distance >= tolerance - 1.1920928955078125e-7) tryToAddPoint(manifold, contact, fcp); }
+    next:;
     }
 }
