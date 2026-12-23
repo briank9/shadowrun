@@ -1,0 +1,1 @@
+0073d2e0	100	1500	300	default	improved from 39.2%: MATCH; the user object, both names and the count are temporaries (this gives the frame of the original), the user id lives in a base class whose constructor clears the name, Game has real virtual functions, the cache index comes through a getter, and Value has its own copy constructor. Seconds and compiles estimated

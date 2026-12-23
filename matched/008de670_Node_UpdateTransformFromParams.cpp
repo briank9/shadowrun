@@ -1,4 +1,6 @@
-// STATUS: 59.2% Both unlocks use mov ecx and add. The first shifts the second transform by one byte.
+// STATUS: 92.9% - one byte short: the unwind state 1 of the second lock guard is stored as a constant, the original stores it through esi
+// DOES: [Physics] Places an object from its spawn settings: attaches it to the parent or the world, sets its transform and gives it the starting pushes and lifetime.
+// NOTE: __assume(m != 0) in the lock guard is a no-code knob.
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -66,9 +68,13 @@ struct World {
     Lock lock;
 };
 extern World* g_world;
+inline Lock* GetWorldLock(World* w) { return &w->lock; }
+inline Lock* GetWorldLock0(World* w) { return w ? &w->lock : 0; }
+struct WorldB { char pad[0x130]; };
+struct WorldD : WorldB, Lock { };
 struct Guard {
     Guard() { g_world->lock.Enter(); }
-    ~Guard() { g_world->lock.Leave(); }
+    ~Guard() { World* m = g_world; __assume(m != 0); GetWorldLock(m)->Leave(); }
 };
 struct Status { bool pending; int state, id; };
 struct Params {

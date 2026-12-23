@@ -1,5 +1,7 @@
-// STATUS: 49.2% joystick branch moved before mouse branch; action loop still spills the index
+// STATUS: 99.8% - one register: the input of the next entry is loaded into eax, the original uses ecx
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Data] Loads a control scheme: resizes the binding list and creates a mouse, joystick axis or joystick action binding for each entry of the profile.
+// NOTE: the input of the next entry is read through a volatile pointer to keep the load separate from the compare.
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);
@@ -70,6 +72,8 @@ struct Input {
 extern Input* g_input;
 void Cursor_ShowHideOrdered();
 
+inline bool IsMouse(int n) { return n == 0x49 || n == 0x4a; }
+inline bool IsStick(int n) { return n >= 7 && n <= 18; }
 namespace sr {
 struct JoystickActionBinding : Binding {
     char pad[0x48];
@@ -125,26 +129,24 @@ void ControllerProfile::vf0F(Table* table, int dev)
             bindings.data[i] = 0;
             continue;
         }
-        const Entry& e = entries.data[i];
-        int action = e.action;
-        int input = e.input;
+        int action = entries.data[i].action;
+        int input = entries.data[i].input;
         float x, y;
         table->GetPairByIndex(action, &x, &y);
-        if (input >= 7 && input <= 18) {
+        if (IsMouse(input)) {
+            bindings.data[i] = new DirectX::MouseAxisBinding("", dev, action);
+        } else if (IsStick(input)) {
             Binding* binding = 0;
             if (i + 1 < n) {
                 int second = entries.data[i + 1].action;
-                int otherInput = entries.data[i + 1].input;
-                if (otherInput == input) {
+                volatile int* pi = &entries.data[i + 1].input;
+                if (*pi == input) {
                     binding = new DirectX::JoystickAxisBinding("", dev, action, x, y, 1.0f, second);
                     skip = true;
                 }
             }
-            if (!binding)
-                binding = new DirectX::JoystickAxisBinding("", dev, action, x, y, 1.0f, -1);
+            if (!binding) binding = new DirectX::JoystickAxisBinding("", dev, action, x, y, 1.0f, -1);
             bindings.data[i] = binding;
-        } else if (input == 0x49 || input == 0x4a) {
-            bindings.data[i] = new DirectX::MouseAxisBinding("", dev, action);
         } else {
             int k;
             float a, b, value;

@@ -1,0 +1,1 @@
+0087de90	62.1	1800	680	default	improved from 42.2%: the step factor is one conditional expression with a single float conversion, the ray point comes from vector operators, and the direction is read through a pointer; 1352 of 1358 bytes, the first 132 instructions match. Left: xmm allocation and spills in the retry loop. Seconds and compiles estimated

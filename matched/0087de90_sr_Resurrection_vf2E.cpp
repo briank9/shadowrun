@@ -1,4 +1,6 @@
-// STATUS: 42.2% structure, frame, loop shape (while(!done), split epilogue) right; xmm allocation differs (ours keeps p in regs/d in memory, original the reverse), 12 bytes short
+// STATUS: 62.1% - xmm allocation and spills inside the retry loop
+// DOES: [Objects] Finds the spot for the revive effect: walks back from the target toward the unit in one metre steps and casts a ray down until it hits ground, otherwise uses the target point or cancels.
+// NOTE: length 1352 of 1358 bytes. The first 132 instructions match; the original keeps the start point in registers, loads the direction at the loop top and copies the step distance to its own slot. The pointer pd only forces the direction into memory.
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
@@ -6,6 +8,10 @@ struct Vec3 {
     float x, y, z;
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    __forceinline Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
+    __forceinline Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
+    __forceinline float LengthSq() const { return x * x + y * y + z * z; }
+    __forceinline float Length() const { return (float)sqrt(LengthSq()); }
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
 
@@ -116,26 +122,21 @@ void Resurrection::vf2E(const Vec3* pos, const Vec3* dir, bool force, int id)
             }
             Vec3 tmp;
             unit->GetPosOut(&tmp);
-            Vec3 p;
-            p = tmp;
+            Vec3 p(tmp.x, tmp.y, tmp.z);
             Vec3 d;
+            const float* pd = &d.x;
             d.x = pos->x - p.x;
             d.y = pos->y - p.y;
             d.z = pos->z - p.z;
-            float sq = d.x * d.x + d.y * d.y + d.z * d.z;
-            float len = (float)sqrt(sq);
+            float len = d.Length();
             float t = 1.0f;
             bool done = false;
             while (!done) {
-                float f;
-                if (t > len)
-                    f = (float)(0.5 / len);
-                else
-                    f = (len - t) / len;
-                Vec3 from(d.x * f + p.x, d.y * f + p.y, d.z * f + p.z);
-                Vec3 normal(0.0f, 1.0f, 0.0f);
-                Vec3 to(from.x + 0.0f, from.y - 5.0f, from.z + 0.0f);
                 Vec3 hit;
+                Vec3 to;
+                Vec3 from = d * (float)(t > len ? 0.5 / len : (len - t) / len) + p;
+                Vec3 normal(0.0f, 1.0f, 0.0f);
+                to = Vec3(from.x + 0.0f, from.y - 5.0f, from.z + 0.0f);
                 bool flag;
                 if (Raycast(&from, &to, 2, 0, &hit, &normal, &flag) && !flag) {
                     fbc = true;

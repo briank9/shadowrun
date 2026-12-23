@@ -1,0 +1,1 @@
+008de670	92.9	900	250	/O2 /Gy /EHsc /arch:SSE2	improved from 59.2%: the lock guard destructor with __assume and GetWorldLock gives mov eax and lea ecx for both unlocks; 2 differing instructions are left, the second unwind state is stored as an immediate while the original keeps 1 in esi (1016 of 1017 bytes). Seconds and compiles estimated
