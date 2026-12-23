@@ -3672,3 +3672,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - cl 13.10, `mov eax,[p+8]; test eax,eax; mov ecx,[p+4]` before a loop -> `unsigned int n = p->uValidFrames;` first, then `uMaxFrames = p->uMaxFrames;`, then `for (; n != 0; --n)`; no volatile (009dfd10; try it in 009df4e0 too).
 - cl 13.10, `cmovbe` in ours where the original has `cmp; ja; mov` -> `max2(a, b)` or a ternary. DC filter -> separate `Init(rate)` and `SetFreq(10.0f)` members, coefficient written before the two zeros (009f6f10).
 - 009dfd10 reproduces an original bug: in the feedback tail the side-left channel reuses the back-right delay sample.
+
+## LESSONS: BASIS, FRUSTUM AND TARGET FINDER (Dec 23; 006d8170 18.7 -> 100%, 004fe1f0 25.9 -> 81.9%, 008f4c90 4.7 -> 89.2%)
+- Constant loaded once, xmm registers rotated through the whole function -> declare the named constant once at the top, not per branch. Copy the row first, then normalize through a reference to the original row (006d8170).
+- `cvtss2sd xmm,[esp+N]` on a struct that is passed by address, ours `movss; cvtps2pd` -> visible `__declspec(noinline)` body of the small callee (`noalias` alone was not enough; 008f4c90).
+- `cvtsd2ss` then `cvtss2sd` before `sqrtsd` -> squared length in a named float or its own inline function. Load, store the copy, subtract, one component at a time -> inline `x = a.x - (c.x = b.x)` (008f4c90).
+- Resolved handle read again from its volatile slot, two lookups sharing that slot -> one local entry object with volatile fields (008f4c90).
+- `lea; push` hoisted above a branch with a call in both arms -> `flag ? (f() ? x : false) : (f() ? x : true)`. `this` in esi instead of the parameter -> mix `s[i]` and `s.x` reads per call site (004fe1f0).
+- OPEN, matched/scratch/hard_game6/notes.md: 004fe1f0 planes 2 to 5; 008f4c90 continue from best_z4_1.cpp (right loop registers).

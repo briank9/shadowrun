@@ -1,21 +1,37 @@
-// STATUS: 18.7% structure (branches, idiv, sqrt/div chains, store order) right; g_zero is loaded early via movss+cvtps2pd in the original (ours folds cvtss2sd [mem]) and xmm register allocation/commutative operand roles differ throughout
-// Basis_BuildFromNormal (0x6d8170): rebuilds a 3-row basis so that row[a] is the normalised normal n. Row c is the
-// normalised cross product of n with row b (or with the old row a when that one is longer), its sign chosen so that
-// the basis keeps its handedness; row b is then the cross product of the other two. c == -1 means c = 3 - a - b and
-// the old row b is kept as direction.
+// STATUS: MATCH
+// DOES: [Effects] Turns one axis of a 3x3 rotation to a given direction and rebuilds the other two so that all three stay perpendicular and keep their handedness.
+// NAME: Basis::BuildFromNormal
+// r[a] becomes the normalized direction n. r[c] is the normalized cross product of n with the old r[b], or with the
+// old r[a] when that one is longer; r[b] is then the cross product of the other two. With c == -1 the old direction
+// of r[b] is kept instead and r[a] ends up only close to n.
 #include <math.h>
+#pragma intrinsic(sqrt)
+extern const float g_zero;          // 0xf1b18c
+extern const float g_one;           // 0xf1b190
+extern const float g_negOne;        // 0xf1b1b8
 
-extern const float g_zero;      // 0xf1b18c
-extern const float g_eps;       // 0xf201d8
-extern const float g_one;       // 0xf1b190
-extern const float g_negOne;    // 0xf1b1b8
-
-inline float Abs(float f) { int i = *(int*)&f & 0x7fffffff; return *(float*)&i; }
-inline bool IsZero(float v, float z) { return Abs(v - z) <= 1e-6f; }
+__forceinline float Abs(float f) { int i = *(int*)&f & 0x7fffffff; return *(float*)&i; }
 
 struct Vec3 {
     float x, y, z;
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+    __forceinline float X() const { return x; }
+    __forceinline float Y() const { return y; }
+    __forceinline float Z() const { return z; }
+    __forceinline const float& operator[](int i) const { return (&x)[i]; }
+    __forceinline float LengthSquared() const { return x * x + y * y + z * z; }
+    __forceinline float Length() const { return sqrtf(LengthSquared()); }
+    __forceinline Vec3& operator*=(float s) { x = x * s; y = y * s; z = z * s; return *this; }
+    __forceinline void SetScaled(const Vec3& v, float s) { x = v.x * s; y = v.y * s; z = v.z * s; }
+    __forceinline void SetCross(const Vec3& a, const Vec3& b) { x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x; }
+    // The same through the accessors.
+    __forceinline void SetCrossOf(const Vec3& a, const Vec3& b) { x = a.Y() * b.Z() - a.Z() * b.Y(); y = a.Z() * b.X() - a.X() * b.Z(); z = a.X() * b.Y() - a.Y() * b.X(); }
+    __forceinline void SetScaledBy(const Vec3& v, float s) { x = s * v.x; y = s * v.y; z = s * v.z; }
+    __forceinline void SetCrossAt(const Vec3& a, const Vec3& b) { x = a.y * b[2] - a.z * b[1]; y = a.z * b[0] - a.x * b[2]; z = a.x * b[1] - a.y * b[0]; }
+    __forceinline void Negate() { x = -x; y = -y; z = -z; }
 };
 
 struct Basis {
@@ -26,87 +42,48 @@ struct Basis {
 // FUNCTION: 006d8170
 void Basis::BuildFromNormal(const Vec3& n, int a, int b, int c)
 {
-    float zero = g_zero;
-    float nl = n.x * n.x + n.y * n.y + n.z * n.z;
-    if (IsZero(nl, zero)) return;
-    Vec3& rb = r[b];
-    Vec3 t;
-    t.x = rb.y * n.z - rb.z * n.y;
-    t.y = rb.z * n.x - n.z * rb.x;
-    t.z = n.y * rb.x - rb.y * n.x;
-    float tl = t.x * t.x + t.y * t.y + t.z * t.z;
+    const float zero = g_zero;
+    const float one = g_one;
+    float nl = n.LengthSquared();
+    if (Abs(nl - zero) <= 1.0e-6f) return;
+
     Vec3 na, nb, nc;
+    nb = r[b];
+    Vec3 t;
+    t.SetCrossOf(nb, n);
+    float tl = t.LengthSquared();
     if (c == -1) {
-        if (IsZero(tl, g_zero)) return;
+        if (Abs(tl - zero) <= 1.0e-6f) return;
         c = 3 - a - b;
-        float inv = g_one / sqrtf(tl);
-        nc.x = inv * t.x;
-        nc.y = t.y * inv;
-        nc.z = t.z * inv;
-        float bl = rb.x * rb.x + rb.y * rb.y + rb.z * rb.z;
-        float inv2 = 1.0 / sqrtf(bl);
-        nb.x = inv2 * rb.x;
-        nb.y = rb.y * inv2;
-        nb.z = rb.z * inv2;
+        nc.SetScaled(t, one / sqrtf(tl));
+        const Vec3& old = r[b];
+        nb.SetScaled(old, 1.0f / old.Length());
         if ((b + 1) % 3 == a) {
-            na.x = nc.y * nb.z - nc.z * nb.y;
-            na.y = nc.z * nb.x - nb.z * nc.x;
-            na.z = nb.y * nc.x - nc.y * nb.x;
+            na.SetCrossAt(nc, nb);
         } else {
-            nc.x = -nc.x;
-            nc.z = -nc.z;
-            nc.y = -nc.y;
-            na.x = nc.z * nb.y - nc.y * nb.z;
-            na.y = nb.z * nc.x - nc.z * nb.x;
-            na.z = nc.y * nb.x - nb.y * nc.x;
+            nc.Negate();
+            na.SetCrossAt(nb, nc);
         }
     } else {
-        Vec3& ra = r[a];
         Vec3 u;
-        u.x = n.z * ra.y - n.y * ra.z;
-        u.y = ra.z * n.x - n.z * ra.x;
-        u.z = n.y * ra.x - ra.y * n.x;
-        float ul = u.x * u.x + u.y * u.y + u.z * u.z;
-        float inv = g_one / sqrtf(nl);
-        na.x = n.x * inv;
-        na.y = inv * n.y;
-        na.z = n.z * inv;
-        int m = (b + 1) % 3;
+        na = r[a]; u.SetCross(na, n);
+        float ul = u.LengthSquared();
+        { const float k = one / sqrtf(nl); na.SetScaledBy(n, k); }
         if (tl > ul) {
-            if (m == a) {
-                float k = g_one / sqrtf(tl);
-                nc.x = k * t.x;
-                nc.y = t.y * k;
-                nc.z = t.z * k;
-                nb.x = na.y * nc.z - na.z * nc.y;
-                nb.y = na.z * nc.x - nc.z * na.x;
-                nb.z = na.x * nc.y - na.y * nc.x;
+            if ((b + 1) % 3 == a) {
+                nc.SetScaled(t, one / sqrtf(tl));
+                nb.SetCross(na, nc);
             } else {
-                float k = g_negOne / sqrtf(tl);
-                nc.x = k * t.x;
-                nc.y = t.y * k;
-                nc.z = t.z * k;
-                nb.x = na.z * nc.y - na.y * nc.z;
-                nb.y = nc.z * na.x - na.z * nc.x;
-                nb.z = nc.x * na.y - na.x * nc.y;
+                nc.SetScaled(t, g_negOne / sqrtf(tl));
+                nb.SetCross(nc, na);
             }
         } else {
-            if (m == a) {
-                float k = g_negOne / sqrtf(ul);
-                nc.x = k * u.x;
-                nc.y = u.y * k;
-                nc.z = u.z * k;
-                nb.x = na.y * nc.z - na.z * nc.y;
-                nb.y = na.z * nc.x - nc.z * na.x;
-                nb.z = na.x * nc.y - na.y * nc.x;
+            if ((b + 1) % 3 == a) {
+                nc.SetScaled(u, g_negOne / sqrtf(ul));
+                nb.SetCross(na, nc);
             } else {
-                float k = g_one / sqrtf(ul);
-                nc.x = u.x * k;
-                nc.y = k * u.y;
-                nc.z = u.z * k;
-                nb.x = na.z * nc.y - na.y * nc.z;
-                nb.y = nc.z * na.x - na.z * nc.x;
-                nb.z = nc.x * na.y - na.x * nc.y;
+                { const float k = one / sqrtf(ul); nc.SetScaled(u, k); }
+                nb.SetCross(nc, na);
             }
         }
     }
