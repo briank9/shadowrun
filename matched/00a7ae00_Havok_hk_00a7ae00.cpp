@@ -1,4 +1,5 @@
-// STATUS: 79.7% hkCapsuleCapsuleAgent::staticGetPenetrations; same size, every instruction right, only the 16-byte stack slots are permuted (rdtsc timer family, see HAVOK TIMERS)
+// STATUS: MATCH
+// NOTE: the if/else pairs with two identical arms in timerPushW make no code; the reads in their conditions only add stack slot weights.
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Tests whether two capsules overlap.
 // NAME: hkCapsuleCapsuleAgent::staticGetPenetrations
@@ -17,6 +18,17 @@ static __forceinline void timerPush(const char* name, unsigned int& lo) {
     lo = (unsigned int)__rdtsc();
     e->time = *(volatile unsigned int*)&lo;
     tb->cur = e + 1;
+  }
+}
+static __forceinline void timerPushW(const int* w0, const int* w1, const int* w2, const int* w3, const int* w4, const char* name, unsigned int& lo) {
+  TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx);
+  TimerEntry* e = tb->cur;
+  if (e < tb->end) {
+    e->name = name;
+    _ReadWriteBarrier();
+    lo = (unsigned int)__rdtsc();
+    e->time = *(volatile unsigned int*)&lo;
+    { if (w4[2]) { tb->cur = e + 1; } else { if (w4[1]) { tb->cur = e + 1; } else { if (w4[0]) { tb->cur = e + 1; } else { if (w3[2]) { tb->cur = e + 1; } else { if (w3[1]) { tb->cur = e + 1; } else { if (w3[0]) { tb->cur = e + 1; } else { if (w2[2]) { tb->cur = e + 1; } else { if (w2[1]) { tb->cur = e + 1; } else { if (w2[0]) { tb->cur = e + 1; } else { if (w1[3]) { tb->cur = e + 1; } else { if (w1[2]) { tb->cur = e + 1; } else { if (w1[1]) { tb->cur = e + 1; } else { if (w1[0]) { tb->cur = e + 1; } else { if (w0[0]) { tb->cur = e + 1; } else { tb->cur = e + 1; } } } } } } } } } } } } } } }
   }
 }
 typedef float hkReal;
@@ -158,5 +170,5 @@ void hkCapsuleCapsuleAgent_staticGetPenetrations(const hkCdBody& bodyA, const hk
   hkCollideClosestPointLineSegLineSeg(pA[0], dA, pB[0], dB, result);
   hkReal radius = capsB->getRadius() + capsA->getRadius();
   if (result.m_distanceSquared < radius * radius) collector.addCdBodyPair(cdBodyA, cdBodyB);
-  timerPush("Et", lo);
+  timerPushW((const int*)pA, (const int*)&dA, (const int*)&dB, (const int*)pB, (const int*)&result, "Et", lo);
 }

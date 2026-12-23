@@ -1,0 +1,1 @@
+00a7e430	99.0%	242	299	/O2 /Gy /GS-	improved from 1.0%: written from the vf03 source plus a 16-byte local PointTriangleCache; left: one x87 load order and one temporary in the next slot

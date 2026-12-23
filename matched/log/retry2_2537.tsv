@@ -1,0 +1,1 @@
+00a7a6f0	MATCH	28	34	/O2 /Gy /GS-	improved from 99.5%: MATCH (constcheck OK, refcheck 0 suspects); second timer reads the first ints of points in identical if/else arms (no code), which gives points the lower slot

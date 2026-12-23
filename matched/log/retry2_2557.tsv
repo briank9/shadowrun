@@ -1,0 +1,1 @@
+00a803a0	64.9%	45	55	/O2 /Gy	improved from 51.7%: RTM sign (three mov r,imm where ours gives lea r,[x+n]); stock source with separate distSq and dist; else only one x87 load order left

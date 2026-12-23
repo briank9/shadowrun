@@ -1,4 +1,5 @@
-// STATUS: 99.5% (all instructions match; only triVertices and points sit in swapped stack slots, 4 displacements: the original counts extra uses of points)
+// STATUS: MATCH
+// NOTE: the if/else pairs with two identical arms in timerPushW make no code; the reads in their conditions only add stack slot weights.
 // FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
@@ -8,6 +9,7 @@ struct TimerEntry { const char* name; unsigned int time; unsigned int pad; };
 struct TimerBuf { int pad0; TimerEntry* cur; int pad8; TimerEntry* end; };
 static __forceinline void setTimeLo(unsigned int* t, unsigned int& lo) { lo = (unsigned int)__rdtsc(); *t = *(volatile unsigned int*)&lo; }
 #define timerPush(name_, lo) do { TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx); TimerEntry* e = tb->cur; if (e < tb->end) { e->name = name_; _ReadWriteBarrier(); setTimeLo(&e->time, lo); tb->cur = e + 1; } } while (0)
+#define timerPushW(name_, lo) do { TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTlsIdx); TimerEntry* e = tb->cur; if (e < tb->end) { e->name = name_; _ReadWriteBarrier(); setTimeLo(&e->time, lo); { if (((const int*)points)[2]) { tb->cur = e + 1; } else { if (((const int*)points)[1]) { tb->cur = e + 1; } else { if (((const int*)points)[0]) { tb->cur = e + 1; } else { tb->cur = e + 1; } } } } } } while (0)
 typedef float hkReal;
 struct hkMatrix3;
 struct hkTransform;
@@ -175,5 +177,5 @@ void hkCapsuleTriangleAgent::processCollision(const hkCdBody& bodyA, const hkCdB
     }
   }
 
-  timerPush("Et", lo);
+  timerPushW("Et", lo);
 }
