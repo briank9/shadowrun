@@ -1,10 +1,14 @@
+// STATUS: 51.3% - only 32 differing instructions, but 6 bytes too long, which shifts the score: the second arm of the original adds the origin with cvtss2sd from memory; edx and ecx are swapped around the Search and Check calls.
 // FUNCTION: 00774bb0
+// DOES: [AI] Tries a sidestep: starts with a random side, probes both sides for a reachable free spot at the set distance and starts the matching action on the body.
+// NAME: sr::srAI::Ai_TrySpawnProbe
 #include <math.h>
 #pragma intrinsic(fabs)
 int Rand_NextWord(); // 0x487f60
 struct Angles {
     float pitch, yaw, radius;
     Angles(float p, float y, float r) : pitch(p), yaw(y), radius(r) {}
+    Angles() {}
 };
 struct Vec3 {
     float x, y, z;
@@ -63,22 +67,30 @@ bool srAI::Ai_TrySpawnProbe()
         Body* source = body;
         bool right = (Rand_NextWord() % 2 == 0);
         int i = 0;
-        while (i < 2) {
+        for (; i != 2; ) {
             right = !right;
-            float amount = turn;
-            float yaw = body->yaw;
-            ++static_cast<volatile int&>(i);
+            Body* owner = body;
+            double amount = turn;
+            float yaw = owner->yaw;
+            ++i;
             Bounds hit;
             if (right) {
                 Angles angle(0.0f, yaw + amount, radius);
-                Vec3 direction(Angles(angle.pitch, angle.yaw, angle.radius));
-                Vec3 origin = source->Feet();
+                Vec3 direction(Angles(0.0f, angle.yaw, radius));
+                Vec3 origin = source->pos;
+                origin.y -= source->height;
                 Vec3 end = direction + origin;
 
                 hit.Reset();
-                g_world->Get()->Search(&end, source->kind, &hit, 1, 0);
+                Motion** mm = g_world->motions;
+                int kind = source->kind;
+                Motion* m = *mm;
+                m->Search(&end, kind, &hit, 1, 0);
                 if (hit.index == -1 || fabsf(hit.pos.y - origin.y) > 1.0f) continue;
-                if (!(*g_world->motions)->Check(&origin, &end, source->kind, 0)) continue;
+                Motion** mc = g_world->motions;
+                int kind2 = source->kind;
+                Motion* c = *mc;
+                if (!c->Check(&origin, &end, kind2, 0)) continue;
                 if (!g_world->Get()->Sweep(&origin, source->kind, angle.yaw, radius)) continue;
                 if (special)
                     source->Play(20, 0, 2, 1.0f, 1.0f);
@@ -86,15 +98,22 @@ bool srAI::Ai_TrySpawnProbe()
                     source->Play(15, 0, 2, 1.0f, 1.0f);
                 return true;
             } else {
-                Vec3 origin = source->Feet();
                 Angles angle(0.0f, yaw - amount, radius);
-                Vec3 direction(Angles(angle.pitch, angle.yaw, angle.radius));
+                Vec3 origin = source->pos;
+                origin.y -= source->height;
+                Vec3 direction(Angles(0.0f, angle.yaw, radius));
                 Vec3 end = direction + origin;
 
                 hit.Reset();
-                g_world->Get()->Search(&end, source->kind, &hit, 1, 0);
+                Motion** mm = g_world->motions;
+                int kind = source->kind;
+                Motion* m = *mm;
+                m->Search(&end, kind, &hit, 1, 0);
                 if (hit.index == -1 || fabsf(hit.pos.y - origin.y) > 1.0f) continue;
-                if (!(*g_world->motions)->Check(&origin, &end, source->kind, 0)) continue;
+                Motion** mc = g_world->motions;
+                int kind2 = source->kind;
+                Motion* c = *mc;
+                if (!c->Check(&origin, &end, kind2, 0)) continue;
                 if (!g_world->Get()->Sweep(&origin, source->kind, angle.yaw, radius)) continue;
                 if (special)
                     source->Play(19, 0, 2, 1.0f, 1.0f);

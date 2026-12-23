@@ -1,5 +1,8 @@
+// STATUS: 92.6% - full length; only the operand order and load order of the colour blend in switch cases 1 and 3 differ.
 // FUNCTION: 00907a10
-#include <intrin.h>
+// DOES: [HUD] Draws the text lines of a HUD container: copies the queued lines under the lock, pulses or fades each colour by age and stacks the lines downwards.
+// NAME: sr::HUDTextContainer::Draw
+// NOTE: the w sum in case 1 is written the other way round so that the compiler does not merge it with case 3, as in the original.
 struct CritSec { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CritSec* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CritSec* cs);
@@ -94,9 +97,9 @@ void HUDTextContainer::vf0F()
                 t = frac - 1.0;
                 s = 1.0 - t;
                 color.x = s * a.x + t * b.x;
-                color.y = s * a.y + b.y * t;
-                color.z = a.z * s + b.z * t;
-                color.w = s * a.w + b.w * t;
+                color.y = s * a.y + t * b.y;
+                color.z = s * a.z + t * b.z;
+                { double w = t * b.w; w += s * a.w; color.w = (float)w; }
                 break;
             case 2:
                 color.x = b.x; color.y = b.y; color.z = b.z; color.w = b.w;
@@ -105,10 +108,9 @@ void HUDTextContainer::vf0F()
                 t = (3.0 - frac) + 1.0;
                 s = 1.0 - t;
                 color.x = s * a.x + t * b.x;
-                color.y = s * a.y + b.y * t;
-                color.z = s * a.z + b.z * t;
+                color.y = s * a.y + t * b.y;
+                color.z = s * a.z + t * b.z;
                 color.w = s * a.w + t * b.w;
-                _ReadWriteBarrier();
                 break;
             }
         } else {

@@ -1,0 +1,1 @@
+006262e0	100.0	1500	290	/O2 /Gy /EHsc /arch:SSE2	improved from 6.7%: MATCH. New version from the disassembly with inline Havok array and stream writer destructors; Body* local inside the inline collidable getter; two dead debug prints in the empty bone scan give the two unused unwind states. Seconds and compiles estimated

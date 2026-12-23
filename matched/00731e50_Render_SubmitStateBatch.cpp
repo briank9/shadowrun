@@ -1,4 +1,5 @@
-// STATUS: 79.0%
+// STATUS: MATCH
+// DOES: [Rendering] Draws a video frame: binds its three textures and shaders, fits the picture to the window while keeping its aspect ratio and draws one centred quad.
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 
@@ -54,6 +55,7 @@ struct VideoPass {
     void SubmitStateBatch();
 };
 
+inline float Min(float a, float b) { return a < b ? a : b; }
 // FUNCTION: 00731e50
 void VideoPass::SubmitStateBatch()
 {
@@ -82,11 +84,11 @@ void VideoPass::SubmitStateBatch()
     bool wide = g_widescreen;
     float scaleX = (float)width / videoW;
     float scaleY = (float)height / videoH;
+    scaleX = Min(scaleX, scaleY);
     float scale = scaleX;
-    if (!(scaleX < scaleY)) scale = scaleY;
-    float h = scale * videoH;
     float w = scale * videoW;
-    h = wide ? (float)((float)((float)height / width) * (16.0f / 9.0f)) * h : h;
+    float h = scale * videoH;
+    if (wide) h = (float)((float)((float)height / width) * (16.0f / 9.0f)) * h;
     float x = (width - w) * 0.5f;
     float y = (height - h) * 0.5f;
     float halfWidth = width * 0.5f;

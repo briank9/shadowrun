@@ -1,0 +1,1 @@
+00907a10	92.6	1500	770	/O2 /Gy /EHsc /arch:SSE2	improved from 65.5%: barrier removed; the w sum of case 1 written as an accumulator with t * b first stops the merge of cases 1 and 3 and gives the full 1304 bytes; product operand order in both blends does not react to source order, casts, joins or accumulators. Seconds and compiles estimated
