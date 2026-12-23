@@ -1,177 +1,130 @@
-// STATUS: 23.0% - unneeded memory barrier removed
-// FUNCTION: 00ada320
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// STATUS: 98.3% only the two stack slots of island and the first timer stamp are swapped
+// NOTE: no-code knob: _ReadWriteBarrier() before the free of m_buffer (makes the pointer reload).
+// FLAGS: /O2 /Gy /GS- /EHs-c-
 #include <intrin.h>
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
-extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(long volatile* Addend, long Value);
-
-struct MonitorBuf {
-    char pad0[4];
-    unsigned int* cur;
-    char pad8[4];
-    unsigned int* end;
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(long volatile* addend, long value);
+extern unsigned long g_hkThreadMemoryTls;  // 0x195b754
+extern unsigned long g_tlsMonitorStream;   // 0x195b8f8
+struct TimerCommand {
+    const char* name; unsigned time; int pad;
+    __forceinline void setTime() { _ReadWriteBarrier(); volatile unsigned lo[1]; lo[0] = (unsigned)__rdtsc(); time = lo[0]; }
 };
-extern unsigned long g_tlsMonitor; // 0x195b8f8
-extern unsigned long g_tlsMem;     // 0x195b754
-
-struct MemThread {
-    char pad0[0x34];
-    int limit;
-    char pad38[0x20];
-    void* free4;
-    int cnt4;
-    char pad60[0x50];
-    void* freeF;
-    int cntF;
-    void __thiscall Flush(int pool, int arg);
+struct MonitorStream { int pad0; char* cur; int pad8; char* end; static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); } };
+extern const char g_timerBegin[];   // 0xfe9f10
+extern const char g_timerEnd[];     // 0xf2f250
+__forceinline void TimerMark(const char* n) {
+    MonitorStream& s = MonitorStream::getInstance(); TimerCommand* h = (TimerCommand*)s.cur;
+    if (h < (TimerCommand*)s.end) { h->name = n; h->setTime(); s.cur = (char*)(h + 1); }
+}
+struct hkThreadMemory {
+    struct FreeElem { FreeElem* m_next; };
+    struct FreeList {
+        FreeElem* m_head;
+        int m_numElem;
+        __forceinline void put(void* p) {
+            m_numElem += 1;
+            FreeElem* fl = static_cast<FreeElem*>(p);
+            fl->m_next = m_head;
+            m_head = fl;
+        }
+        __forceinline void* get() {
+            if (void* p = m_head) {
+                m_numElem -= 1;
+                m_head = m_head->m_next;
+                return p;
+            }
+            return 0;
+        }
+    };
+    char pad00[0x34];
+    int m_maxNumElemsOnFreeList;   // 0x34
+    FreeList m_free_list[17];      // 0x38
+    void* onRowEmpty(int row);             // 0xa49b60
+    void onRowFull(int row, int all);      // 0xa49bd0
+    static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+    __forceinline void* allocateRow(int row) {
+        if (void* p = m_free_list[row].get()) return p;
+        return onRowEmpty(row);
+    }
+    __forceinline void deallocateRow(void* p, int row) {
+        if (m_free_list[row].m_numElem >= m_maxNumElemsOnFreeList) onRowFull(row, 0);
+        m_free_list[row].put(p);
+    }
 };
 
-struct HkAlloc {
-    virtual void v0();
-    virtual void v4();
-    virtual void v8();
-    virtual void vc();
-    virtual void v10();
-    virtual void v14();
-    virtual void Free(void* p, int size, int tag);
+
+struct hkMemory { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void deallocateChunk(void* p, int size, int cls); };
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+extern hkMemory* g_hkMemory;   // 0x195b8e4
+struct FreeNode { FreeNode* m_next; };
+struct SharedInfo {
+    int pad_0[2];
+    int m_mode;             // +0x08
+    long m_refCount;        // +0x0c
+    void* m_buffer;         // +0x10
+    int pad_14;             // +0x14
+    int m_bufferSize;       // +0x18
+    char pad_1c[0x40];
+    FreeNode* m_list5c;     // +0x5c
+    char pad_60[0xc];
+    FreeNode* m_list6c;     // +0x6c
+    void* destroy(int flags);   // 00ada2b0
+    __forceinline void freeAll() {
+        while (m_list5c) { FreeNode* n = m_list5c; m_list5c = n->m_next; hkThreadMemory::getInstance().deallocateRow(n, 0xf); }
+        while (m_list6c) { FreeNode* n = m_list6c; m_list6c = n->m_next; hkThreadMemory::getInstance().deallocateRow(n, 4); }
+        if (m_buffer) { const int n = m_bufferSize; _ReadWriteBarrier(); g_hkMemory->deallocateChunk(m_buffer, n, 0x2a); m_buffer = 0; }
+    }
 };
-extern HkAlloc* g_hkAlloc; // 0x195b8e4
-
-struct Node { Node* next; };
-
 struct Island {
-    char pad0[8];
-    int flag8;
-    long ref;
-    void* buf10;
-    int pad14;
-    int size18;
-    char pad1c[0x40];
-    Node* list5c;
-    char pad60[0xc];
-    Node* list6c;
-    void __thiscall Destroy(int flags);
+    char pad_0[0x27];
+    unsigned char m_flags27;
+    unsigned char m_flags28;
+    char pad_29[0x23];
+    void* m_data;           // +0x4c
+    int m_size;             // +0x50
+    char pad_54[8];
+    int m_5c, m_60, m_64;
 };
-
-struct Body {
-    char pad0[0x27];
-    unsigned char b27;
-    unsigned char b28;
-    char pad29[0x23];
-    int f4c;
-    int f50;
-    char pad54[8];
-    int f5c;
-    int f60;
-    int f64;
+struct StepInfo { int m[4]; };
+struct World { char pad_0[0xcd]; char m_cd; char pad_ce[0x190 - 0xce]; StepInfo m_step; };
+struct Broadphase { void update(void* data, int size, World* world, void* lock); };  // 00b1b430
+struct Context { World* m_world; Broadphase* m_broadphase; void* m_8; };
+struct Job {
+    unsigned short m_type;
+    Island* m_island;       // +4
+    SharedInfo* m_shared;   // +8
+    int pad_c;
+    int m_10, m_14, m_18, m_1c, m_20, m_24;
+    void* m_28;
+    int pad_2c;
+    StepInfo m_30;
 };
-
-struct Task {
-    unsigned short kind;
-    char pad2[2];
-    Body* body;
-    Island* island;
-    char padc[4];
-    int f10, f14, f18, f1c, f20, f24;
-    void* f28;
-    char pad2c[4];
-    int f30, f34, f38, f3c;
+struct Queue {
+    int finishAdd(int a, int b, void* c, Job* job, int e);              // 00bda0e0
+    int finishNext(void* a, Job* job, Job* out, Context* ctx, int e);   // 00bd9cb0
 };
-
-struct Ctx {
-    char* world;
-    void* mgr;
-    void* param8;
-};
-
-extern "C" void __cdecl hk_acda50(char* world, Body* body);
-struct Mgr { void hk_b1b430(int f4c, int f50, char* world, void* opt); };
-extern "C" void* __cdecl hk_add190(int count);
-struct Dispatcher {
-    void hk_bda0e0(int a, int b, void* p, Task* task, int e);
-    void hk_bd9cb0(void* p, Task* t1, Task* t2, Ctx* ctx, int e);
-};
-
-static const char kStr1[] = "0xfe9f10";
-static const char kStr2[] = "0xf2f250";
-
-void __cdecl Havok_FUN_00ada320(Ctx* ctx, Task* task) {
-    Body* body = task->body;
-    MonitorBuf* mb = (MonitorBuf*)TlsGetValue(g_tlsMonitor);
-    if (mb->cur < mb->end) {
-        mb->cur[0] = (unsigned int)kStr1;
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        mb->cur[1] = t;
-        mb->cur += 3;
+void splitIsland(World* world, Island* island);   // 00acda50
+void* allocBlocks(int n);                          // 00add190
+__forceinline void init(Job& j, const StepInfo& s, int e, int n, int p) {
+    j.m_type = 13; j.m_10 = 0; j.m_14 = 0; j.m_1c = p; j.m_18 = n; j.m_30 = s; j.m_28 = 0; j.m_20 = e;
+    if (n > 16) { const int blocks = (n - 1) / 16 + 1; j.m_28 = allocBlocks(blocks); j.m_24 = blocks; }
+}
+// FUNCTION: 00ada320
+int broadPhaseJob(Context& ctx, Queue& queue, Job& job)
+{
+    Island* island = job.m_island;
+    TimerMark(g_timerBegin);
+    if (job.m_shared->m_mode && ctx.m_world->m_cd && (island->m_flags28 & 0xc) && !(island->m_flags27 & 0xc)) splitIsland(ctx.m_world, island);
+    ctx.m_broadphase->update(island->m_data, island->m_size, ctx.m_world, job.m_shared ? &job.m_shared->pad_14 : 0);
+    SharedInfo* shared = job.m_shared;
+    if (InterlockedExchangeAdd(&shared->m_refCount, -1) == 1) { shared->freeAll(); shared->destroy(1); }
+    if (island->m_64 > 0) {
+        init(job, ctx.m_world->m_step, island->m_5c, island->m_64, island->m_60);
+        TimerMark(g_timerEnd);
+        return queue.finishAdd(0, 1, ctx.m_8, &job, 0);
     }
-    if (task->island->flag8 != 0 && ctx->world[0xcd] != 0 &&
-        (body->b28 & 0xc) != 0 && (body->b27 & 0xc) == 0) {
-        hk_acda50(ctx->world, body);
-    }
-    void* opt = task->island ? ((char*)task->island + 0x14) : 0;
-    ((Mgr*)ctx->mgr)->hk_b1b430(body->f4c, body->f50, ctx->world, opt);
-    Island* isl = task->island;
-    if (InterlockedExchangeAdd(&isl->ref, -1) == 1) {
-        while (isl->list5c) {
-            Node* n = isl->list5c;
-            isl->list5c = n->next;
-            MemThread* mt = (MemThread*)TlsGetValue(g_tlsMem);
-            if (mt->cntF >= mt->limit) mt->Flush(0xf, 0);
-            n->next = (Node*)mt->freeF;
-            mt->cntF++;
-            mt->freeF = n;
-        }
-        while (isl->list6c) {
-            Node* n = isl->list6c;
-            isl->list6c = n->next;
-            MemThread* mt = (MemThread*)TlsGetValue(g_tlsMem);
-            if (mt->cnt4 >= mt->limit) mt->Flush(4, 0);
-            n->next = (Node*)mt->free4;
-            mt->cnt4++;
-            mt->free4 = n;
-        }
-        if (isl->buf10) {
-            g_hkAlloc->Free(isl->buf10, isl->size18, 0x2a);
-            isl->buf10 = 0;
-        }
-        isl->Destroy(1);
-    }
-    int c = body->f64;
-    if (c > 0) {
-        int* q = (int*)(ctx->world + 0x190);
-        task->kind = 0xd;
-        task->f10 = 0;
-        task->f14 = 0;
-        task->f1c = body->f60;
-        task->f18 = c;
-        task->f30 = q[0];
-        task->f34 = q[1];
-        task->f38 = q[2];
-        task->f3c = q[3];
-        task->f28 = 0;
-        task->f20 = body->f5c;
-        if (c > 16) {
-            int nblocks = ((c - 1) / 16) + 1;
-            task->f28 = hk_add190(nblocks);
-            task->f24 = nblocks;
-        }
-        mb = (MonitorBuf*)TlsGetValue(g_tlsMonitor);
-        if (mb->cur < mb->end) {
-            mb->cur[0] = (unsigned int)kStr2;
-            volatile unsigned int t = (unsigned int)__rdtsc();
-            mb->cur[1] = t;
-            mb->cur += 3;
-        }
-        ((Dispatcher*)task)->hk_bda0e0(0, 1, ctx->param8, task, 0);
-        return;
-    }
-    mb = (MonitorBuf*)TlsGetValue(g_tlsMonitor);
-    if (mb->cur < mb->end) {
-        mb->cur[0] = (unsigned int)kStr2;
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        mb->cur[1] = t;
-        mb->cur += 3;
-    }
-    ((Dispatcher*)task)->hk_bd9cb0(ctx->param8, task, task, ctx, 0);
+    TimerMark(g_timerEnd);
+    return queue.finishNext(ctx.m_8, &job, &job, &ctx, 0);
 }

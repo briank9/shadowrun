@@ -1,0 +1,1 @@
+00b60e79	23.1	60	2	/O2 /Gy	unchanged: not a function of its own; it is the rest of the function at 00b60e60 (jne at +14 jumps to +25, and this part has no prologue and ends in add esp,0x40; ret); our complete BuildConvexHull is 648/648 bytes, 0 differ (score function of compare.py run on 648 bytes from 00b60e60), so only the function table entry (25 + 623 bytes) stands in the way

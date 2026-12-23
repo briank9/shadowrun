@@ -1,0 +1,1 @@
+00ada320	98.3	706	267	/O2 /Gy /GS- /EHs-c-	improved from 23.0%: length exact, all instructions equal; left: 7 stack offsets (island spill slot and first timer stamp slot swapped); one _ReadWriteBarrier knob
