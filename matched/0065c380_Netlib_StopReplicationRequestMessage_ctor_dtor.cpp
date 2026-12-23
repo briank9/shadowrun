@@ -1,4 +1,6 @@
-// STATUS: 96.7% only the inlined message ctor loads: original loads conn into ecx first then the id global into eax (ours id->eax first; conn-first variants put conn in eax), same as sister 00659d70
+// STATUS: MATCH
+// DOES: [Network] Asks a peer to stop replicating game objects, unless a check on the connection says no, and logs the request.
+// NOTE: the volatile read of the connection in the inlined message constructor only fixes the load order (connection before the message id); it is not known from the original.
 struct CS { void Enter(); void Leave(); };
 CS* __cdecl GetCS(void);
 struct LogCfg { char pad_0[0x20c]; int level; };
@@ -20,7 +22,7 @@ struct MsgData {
     int id;
     Conn* conn;
     int flags;
-    MsgData(Conn* const& c) : id(g_stopReplReqId), conn(c), flags(0) {}
+    MsgData(Conn* const& c) : id(g_stopReplReqId), conn(*(Conn* const volatile*)&c), flags(0) {}
 };
 struct StopReplicationRequestMessage : MsgData {
     bool migrating;

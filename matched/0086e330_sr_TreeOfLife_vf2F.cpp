@@ -1,5 +1,7 @@
-// STATUS: 71.7% only diff: original loads the vptr (into eax) after cvtsi2ss and the slot late; ours hoists vptr+slot (edx) to the block top, shifting arg regs
+// STATUS: MATCH
+// DOES: [Network] Sends the Tree of Life magic message to the players, with its position and a random facing.
 int Rand_NextWord();                         // 0x487f60
+extern const float g_zero;                   // 0xf1b18c
 extern const float g_randScale;              // 0x126e4b8
 inline float RandF() { return (float)(Rand_NextWord() & 0xffffff) * g_randScale; }
 
@@ -9,7 +11,7 @@ struct Vec3 {
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
 };
-inline const Vec3& ZeroVec() { static Vec3 v(1.0f, 1.0f, 1.0f); return v; }
+inline const Vec3& ZeroVec() { static Vec3 v(g_zero, g_zero, g_zero); return v; }
 
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
@@ -27,7 +29,7 @@ __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
 
 struct GameState {
   char pad[0x10d]; bool flag;
-  void Send(Obj* o, int r);                  // 0x722800
+  void SendMagic(Obj* o, int r, const Vec3* pos, const Vec3* rot, int a, int b);                // 0x722800
 };
 extern GameState* g_gameState;
 
@@ -38,7 +40,7 @@ struct Resurrection {
   virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
   virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
   virtual void v10or(); virtual void v11(); virtual void v12(); virtual void v13();
-  virtual int Make(const Vec3* pos, const Vec3* rot, int a, int b);   // +0x50
+  virtual int GetMagicId();   // +0x50
   char pad_4[0x38 - 4];
   unsigned h38;                              // +0x38
   void vf2F(const Vec3* pos, int b);         // 0x87c510
@@ -55,9 +57,9 @@ void TreeOfLife::vf2F(const Vec3* pos, int b)
   GameState* g = g_gameState;
   if (g->flag) {
     Vec3 rot = ZeroVec();
-    rot.y = RandF() * 6.283185307179586 - 3.141592653589793;
+    rot.y = RandF() * 6.2831854820251465 - 3.1415927410125732;
     Vec3 p = *pos;
-    g->Send(o, Make(&p, &rot, 0, -1));
+    g->SendMagic(o, GetMagicId(), &p, &rot, 0, -1);
   }
 }
 }

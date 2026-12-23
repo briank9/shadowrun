@@ -1,0 +1,3 @@
+0065c380	100.0	65	2	default	improved from 96.7%: MATCH. Volatile read of the connection in the inlined message ctor, as in sister 00659d70; constcheck and refcheck OK
+0086e330	100.0	250	8	default	improved from 71.7%: MATCH. Wrong argument split: 00722800 takes 6 arguments (ret 0x18) and the vcall at +0x50 none; also zero vector (was 1.0) and float-valued 2pi/pi doubles; constcheck and refcheck OK
+009bfa60	100.0	345	4	/O2 /Gy	improved from 0.9%: MATCH (COMPILER 1310). Done flag set in two arms and tested once; value union in the dead tick argument slot; constcheck and refcheck OK

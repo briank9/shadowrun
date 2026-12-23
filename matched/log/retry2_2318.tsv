@@ -1,0 +1,1 @@
+00af8be0	100.0	75	3	/O2 /Gy /GS-	improved from 3.8%: MATCH. hkCollideTriangleUtil::closestLineSegLineSeg; s/t/flags block ported from 00af9fa0, dAdB computed after r.setSub4; no knobs; constcheck and refcheck OK
