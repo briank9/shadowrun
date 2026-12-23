@@ -1,7 +1,13 @@
-// STATUS: 95.4% improved from 87.7%: out-param Project into a per-arm Vec4 h, h.Hom() by value into one shared Vec3 r, reference stores for matrix rows 0-2 and the w column. Left: 1.0f term order in Build row 3, w-row add order of the 4th point, first inv*x.
+// STATUS: 97.7% same size; only Mat44::Build (row 3 loads 1.0f first in the original, register of one m[3][0] sum) and a few rows of the first point differ. No pins, no filler.
+// DOES: [Particles] Writes one ring of a 4-sided tube trail (24 vertices): transforms the four corner points by the scaled particle matrix, fills color and UV, and joins the ring to the previous one.
+// NAME: SquareTubeRenderer::WriteRing
 struct Vec3 {
     float x, y, z;
     Vec3() {}
+    __forceinline float X() const { return x; }
+    __forceinline float Y() const { return y; }
+    __forceinline float Z() const { return z; }
+    __forceinline const float& operator[](int i) const { return (&x)[i]; }
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) {
@@ -35,46 +41,54 @@ struct Channel {
 };
 extern const float g_zero, g_one;
 extern const Vec3** g_tubePoints;             // 0x1942150
+__forceinline Vec3 operator*(const Vec3& v, float s) { return Vec3(v.x*s, v.y*s, v.z*s); }
 struct __declspec(align(16)) Vec4 : Vec3 {
     float w;
     Vec4() {}
-    Vec4(const Vec3& xyz) : Vec3(xyz), w(g_one) {}
-    __forceinline Vec3 Hom() const { float inv = g_one / w; Vec3 o; o.x = x*inv; o.y = y*inv; o.z = z*inv; return o; }
+    Vec4(const Vec3& xyz) : Vec3(xyz), w(1.0f) {}
+    Vec4(float a, float b, float c, float d) : Vec3(a, b, c), w(d) {}
+    __forceinline Vec3 XYZ() const { return Vec3(x, y, z); }
+    __forceinline float W() const { return w; }
+    __forceinline void Project(Vec3& o) const {
+        o = *this * (g_one / w);
+    }
 };
-struct Mat43 { float m[4][3]; };
+__forceinline float Dot(const Vec4& a, const Vec4& p) { return a.x*p[0] + a.y*p[1] + a.z*p[2] + a.w*p.W(); }
+struct Mat43 {
+    float m[4][3];
+    __forceinline float operator()(int i, int j) const { return m[i][j]; }
+};
 struct __declspec(align(16)) Mat44 {
     float m[4][4];
+    __forceinline float& at(int i, int j) { return m[i][j]; }
+    __forceinline const float& at(int i, int j) const { return m[i][j]; }
 
-    // Multiply a uniform scale by the supplied affine matrix.
     __forceinline void Build(float scale, const Mat43& r) {
         float zero = g_zero;
         float one = g_one;
-        { float& q = m[0][0]; q = r.m[0][0] * scale + r.m[1][0] * zero + r.m[2][0] * zero + r.m[3][0] * zero; }
-        { float& q = m[1][0]; q = r.m[0][0] * zero + r.m[1][0] * scale + r.m[2][0] * zero + r.m[3][0] * zero; }
-        { float& q = m[2][0]; q = r.m[0][0] * zero + r.m[1][0] * zero + r.m[2][0] * scale + r.m[3][0] * zero; }
-        m[3][0] = r.m[0][0] * zero + r.m[1][0] * zero + r.m[2][0] * zero + r.m[3][0] * one;
-        { float& q = m[0][1]; q = r.m[0][1] * scale + r.m[1][1] * zero + r.m[2][1] * zero + r.m[3][1] * zero; }
-        { float& q = m[1][1]; q = r.m[0][1] * zero + r.m[1][1] * scale + r.m[2][1] * zero + r.m[3][1] * zero; }
-        { float& q = m[2][1]; q = r.m[0][1] * zero + r.m[1][1] * zero + r.m[2][1] * scale + r.m[3][1] * zero; }
-        m[3][1] = r.m[0][1] * zero + r.m[1][1] * zero + r.m[2][1] * zero + r.m[3][1] * one;
-        { float& q = m[0][2]; q = r.m[0][2] * scale + r.m[1][2] * zero + r.m[2][2] * zero + r.m[3][2] * zero; }
-        { float& q = m[1][2]; q = r.m[0][2] * zero + r.m[1][2] * scale + r.m[2][2] * zero + r.m[3][2] * zero; }
-        { float& q = m[2][2]; q = r.m[0][2] * zero + r.m[1][2] * zero + r.m[2][2] * scale + r.m[3][2] * zero; }
-        m[3][2] = r.m[0][2] * zero + r.m[1][2] * zero + r.m[2][2] * zero + r.m[3][2] * one;
-        { float& q = m[0][3]; q = zero; } { float& q = m[1][3]; q = zero; } { float& q = m[2][3]; q = zero; } m[3][3] = one;
+        at(0, 0) = scale * r(0, 0) + zero * r(1, 0) + zero * r(2, 0) + zero * r(3, 0);
+        at(1, 0) = zero * r(0, 0) + scale * r(1, 0) + zero * r(2, 0) + zero * r(3, 0);
+        at(2, 0) = zero * r(0, 0) + zero * r(1, 0) + scale * r(2, 0) + zero * r(3, 0);
+        m[3][0] = zero * r(0, 0) + zero * r(1, 0) + zero * r(2, 0) + one * r(3, 0);
+        at(0, 1) = scale * r(0, 1) + zero * r(1, 1) + zero * r(2, 1) + zero * r(3, 1);
+        at(1, 1) = zero * r(0, 1) + scale * r(1, 1) + zero * r(2, 1) + zero * r(3, 1);
+        at(2, 1) = zero * r(0, 1) + zero * r(1, 1) + scale * r(2, 1) + zero * r(3, 1);
+        m[3][1] = zero * r(0, 1) + zero * r(1, 1) + zero * r(2, 1) + one * r(3, 1);
+        at(0, 2) = scale * r(0, 2) + zero * r(1, 2) + zero * r(2, 2) + zero * r(3, 2);
+        at(1, 2) = zero * r(0, 2) + scale * r(1, 2) + zero * r(2, 2) + zero * r(3, 2);
+        at(2, 2) = zero * r(0, 2) + zero * r(1, 2) + scale * r(2, 2) + zero * r(3, 2);
+        m[3][2] = zero * r(0, 2) + zero * r(1, 2) + zero * r(2, 2) + one * r(3, 2);
+        at(0, 3) = zero;
+        at(1, 3) = zero;
+        at(2, 3) = zero;
+        m[3][3] = one;
     }
 
-    // Widen the rounded translation row once, as each component is used by the first point.
-    template<bool first>
-    __forceinline void Project(Vec4& q, const Vec3& p, double& tx, double& ty, double& tz, double& tw) const {
-        if (first) tx = m[3][0];
-        q.x = m[0][0]*p.x + m[1][0]*p.y + m[2][0]*p.z + tx;
-        if (first) ty = m[3][1];
-        q.y = m[0][1]*p.x + m[1][1]*p.y + m[2][1]*p.z + ty;
-        if (first) tz = m[3][2];
-        q.z = m[1][2]*p.y + m[0][2]*p.x + m[2][2]*p.z + tz;
-        if (first) tw = m[3][3];
-        q.w = m[0][3]*p.x + m[1][3]*p.y + m[2][3]*p.z + tw;
+    __forceinline void MulTo(Vec4& q, const Vec4& p) const {
+        q.x = at(0, 0) * p[0] + at(1, 0) * p[1] + at(2, 0) * p[2] + at(3, 0) * p.W();
+        q.y = at(0, 1) * p[0] + at(1, 1) * p[1] + at(2, 1) * p[2] + at(3, 1) * p.W();
+        q.z = at(0, 2) * p[0] + at(1, 2) * p[1] + at(2, 2) * p[2] + at(3, 2) * p.W();
+        q.w = at(0, 3) * p[0] + at(1, 3) * p[1] + at(2, 3) * p[2] + at(3, 3) * p.W();
     }
 };
 
@@ -96,28 +110,36 @@ struct SquareTubeRenderer {
 void SquareTubeRenderer::vf14(const float* uv,float radius,unsigned short ring,
                          unsigned last,Vertex*& cursor,const Mat43& mat) {
     Vertex* p = cursor;
-    Vertex* q = p - 24;  // The preceding ring has four sides, six vertices per side.
+    Vertex* q = p - 24;
+    Vec4 c0, c1, c2, c3;
     Mat44 t;
     t.Build(radius, mat);
     ColorSource* colors = source;
     const Vec3* points = *g_tubePoints;
-    Vec4 c0 = points[0];
-    Vec4 c1 = points[1];
-    Vec4 c2 = points[2];
-    Vec4 c3 = points[3];
-    double tx, ty, tz, tw;
+    const Vec3& point0 = points[0];
+    c0 = point0;
+    const Vec3& point1 = points[1];
+    c1 = point1;
+    const Vec3& point2 = points[2];
+    c2 = point2;
+    const Vec3& point3 = points[3];
+    c3 = point3;
     Vec3 r;
-
     if (ring > 0u) {
         Vec4 h;
-        t.Project<true>(h, c0, tx, ty, tz, tw); r = h.Hom(); p[0].position = r;
-        t.Project<false>(h, c1, tx, ty, tz, tw); r = h.Hom(); p[4].position = r;
-        t.Project<false>(h, c2, tx, ty, tz, tw); r = h.Hom(); p[10].position = r;
-        t.Project<false>(h, c3, tx, ty, tz, tw); r = h.Hom(); p[16].position = r;
-        p[0].color = colors->Sample(uv);
-        p[4].color = p[0].color;
-        p[10].color = p[0].color;
-        p[16].color = p[0].color;
+        t.MulTo(h, c0);
+        h.Project(p[0].position);
+        t.MulTo(h, c1);
+        h.Project(p[4].position);
+        t.MulTo(h, c2);
+        h.Project(p[10].position);
+        t.MulTo(h, c3);
+        h.Project(p[16].position);
+        unsigned color = colors->Sample(uv);
+        p[0].color = color;
+        p[4].color = color;
+        p[10].color = color;
+        p[16].color = color;
         float u = uOrigin->Eval(uv);
         float v = vOrigin->Eval(uv);
         float du = uStep->Eval(uv);
@@ -143,10 +165,14 @@ void SquareTubeRenderer::vf14(const float* uv,float radius,unsigned short ring,
         }
     } else {
         Vec4 h;
-        t.Project<true>(h, c0, tx, ty, tz, tw); r = h.Hom(); q[1].position = r;
-        t.Project<false>(h, c1, tx, ty, tz, tw); r = h.Hom(); q[2].position = r;
-        t.Project<false>(h, c2, tx, ty, tz, tw); r = h.Hom(); q[8].position = r;
-        t.Project<false>(h, c3, tx, ty, tz, tw); r = h.Hom(); q[14].position = r;
+        t.MulTo(h, c0);
+        h.Project(q[1].position);
+        t.MulTo(h, c1);
+        h.Project(q[2].position);
+        t.MulTo(h, c2);
+        h.Project(q[8].position);
+        t.MulTo(h, c3);
+        h.Project(q[14].position);
         q[1].color = colors->Sample(uv);
         if (clearAlpha) q[1].alpha = 0;
         else if (clearRGB) q[1].color &= 0xff000000;

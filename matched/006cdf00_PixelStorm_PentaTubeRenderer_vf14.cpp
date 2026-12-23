@@ -1,10 +1,13 @@
-// STATUS: 86.3% improved from 77.8%: pins m[1][0]/m[1][1]/m[2][1]/m[1][2] in Build + w-row order x,y,z as m*p + colors before points (sister 006cfed0) + J_(outer); SSE2 matrix/projection scheduling and stack slots still differ.
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-extern const float g_zero, g_one; // 00f1b18c, 00f1b190
-
+// STATUS: 98.5% same size; only Mat44::Build differs (term order of matrix row 3 and a few spill rows). No pins, no filler.
+// DOES: [Particles] Writes one ring of a 5-sided tube trail (30 vertices): transforms the five corner points by the scaled particle matrix, fills color and UV, and joins the ring to the previous one.
+// NAME: PentaTubeRenderer::WriteRing
 struct Vec3 {
     float x, y, z;
     Vec3() {}
+    __forceinline float X() const { return x; }
+    __forceinline float Y() const { return y; }
+    __forceinline float Z() const { return z; }
+    __forceinline const float& operator[](int i) const { return (&x)[i]; }
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3& operator=(const Vec3& v) {
@@ -36,52 +39,57 @@ struct Channel {
     virtual void v8(); virtual void v9(); virtual void v10();
     virtual float Eval(const float*);
 };
+extern const float g_zero, g_one;
+extern const Vec3** g_tubePoints;             // 0x1942148
+__forceinline Vec3 operator*(const Vec3& v, float s) { return Vec3(v.x*s, v.y*s, v.z*s); }
 struct __declspec(align(16)) Vec4 : Vec3 {
     float w;
     Vec4() {}
-    Vec4(const Vec3& xyz) : Vec3(xyz), w(g_one) {}
+    Vec4(const Vec3& xyz) : Vec3(xyz), w(1.0f) {}
+    Vec4(float a, float b, float c, float d) : Vec3(a, b, c), w(d) {}
+    __forceinline Vec3 XYZ() const { return Vec3(x, y, z); }
+    __forceinline float W() const { return w; }
+    __forceinline float InvW() const { return g_one / w; }
+    __forceinline Vec3 Project() const { return *this * InvW(); }
 };
-struct Mat43 { float m[4][3]; };
+__forceinline float Dot(const Vec4& a, const Vec4& p) { return a.x*p[0] + a.y*p[1] + a.z*p[2] + a.w*p.W(); }
+struct Mat43 { Vec3 row[4]; };
 struct __declspec(align(16)) Mat44 {
     float m[4][4];
+    __forceinline float& at(int i, int j) { return m[i][j]; }
+    __forceinline const float& at(int i, int j) const { return m[i][j]; }
 
-    // Multiply a uniform scale by the supplied affine matrix.
     __forceinline void Build(float scale, const Mat43& r) {
         float zero = g_zero;
         float one = g_one;
-        m[0][0] = r.m[0][0] * scale + r.m[1][0] * zero + r.m[2][0] * zero + r.m[3][0] * zero;
-        { float& q = m[1][0]; q = r.m[0][0] * zero + r.m[1][0] * scale + r.m[2][0] * zero + r.m[3][0] * zero; }
-        m[2][0] = r.m[0][0] * zero + r.m[1][0] * zero + r.m[2][0] * scale + r.m[3][0] * zero;
-        m[3][0] = r.m[0][0] * zero + r.m[1][0] * zero + r.m[2][0] * zero + r.m[3][0] * one;
-        m[0][1] = r.m[0][1] * scale + r.m[1][1] * zero + r.m[2][1] * zero + r.m[3][1] * zero;
-        { float& q = m[1][1]; q = r.m[0][1] * zero + r.m[1][1] * scale + r.m[2][1] * zero + r.m[3][1] * zero; }
-        { float& q = m[2][1]; q = r.m[0][1] * zero + r.m[1][1] * zero + r.m[2][1] * scale + r.m[3][1] * zero; }
-        m[3][1] = r.m[0][1] * zero + r.m[1][1] * zero + r.m[2][1] * zero + r.m[3][1] * one;
-        m[0][2] = r.m[0][2] * scale + r.m[1][2] * zero + r.m[2][2] * zero + r.m[3][2] * zero;
-        { float& q = m[1][2]; q = r.m[0][2] * zero + r.m[1][2] * scale + r.m[2][2] * zero + r.m[3][2] * zero; }
-        m[2][2] = r.m[0][2] * zero + r.m[1][2] * zero + r.m[2][2] * scale + r.m[3][2] * zero;
-        m[3][2] = r.m[0][2] * zero + r.m[1][2] * zero + r.m[2][2] * zero + r.m[3][2] * one;
-        m[0][3] = zero; m[1][3] = zero; m[2][3] = zero; m[3][3] = one;
+        at(0, 0) = scale * r.row[0][0] + zero * r.row[1][0] + zero * r.row[2][0] + zero * r.row[3][0];
+        at(1, 0) = zero * r.row[0][0] + scale * r.row[1][0] + zero * r.row[2][0] + zero * r.row[3][0];
+        at(2, 0) = zero * r.row[0][0] + zero * r.row[1][0] + scale * r.row[2][0] + zero * r.row[3][0];
+        m[3][0] = zero * r.row[0][0] + zero * r.row[1][0] + zero * r.row[2][0] + one * r.row[3][0];
+        at(0, 1) = scale * r.row[0][1] + zero * r.row[1][1] + zero * r.row[2][1] + zero * r.row[3][1];
+        at(1, 1) = zero * r.row[0][1] + scale * r.row[1][1] + zero * r.row[2][1] + zero * r.row[3][1];
+        at(2, 1) = zero * r.row[0][1] + zero * r.row[1][1] + scale * r.row[2][1] + zero * r.row[3][1];
+        m[3][1] = zero * r.row[0][1] + zero * r.row[1][1] + zero * r.row[2][1] + one * r.row[3][1];
+        at(0, 2) = scale * r.row[0][2] + zero * r.row[1][2] + zero * r.row[2][2] + zero * r.row[3][2];
+        at(1, 2) = zero * r.row[0][2] + scale * r.row[1][2] + zero * r.row[2][2] + zero * r.row[3][2];
+        at(2, 2) = zero * r.row[0][2] + zero * r.row[1][2] + scale * r.row[2][2] + zero * r.row[3][2];
+        m[3][2] = zero * r.row[0][2] + zero * r.row[1][2] + zero * r.row[2][2] + one * r.row[3][2];
+        at(0, 3) = zero;
+        at(1, 3) = zero;
+        at(2, 3) = zero;
+        m[3][3] = one;
     }
 
-    // Cache the translation as doubles while projecting the first point.
-    template<bool first>
-    __forceinline Vec3 Project(const Vec3& p, double& tx, double& ty, double& tz, double& tw) const {
+    __forceinline Vec4 Mul(const Vec4& p) const {
         Vec4 q;
-        if (first) tx = m[3][0];
-        q.x = m[0][0]*p.x + m[1][0]*p.y + m[2][0]*p.z + tx;
-        if (first) ty = m[3][1];
-        q.y = m[0][1]*p.x + m[1][1]*p.y + m[2][1]*p.z + ty;
-        if (first) tz = m[3][2];
-        q.z = m[0][2]*p.x + m[1][2]*p.y + m[2][2]*p.z + tz;
-        if (first) tw = m[3][3];
-        q.w = m[0][3]*p.x + m[1][3]*p.y + m[2][3]*p.z + tw;
-        float inv = g_one / q.w;
-        return Vec3(q.x * inv, q.y * inv, q.z * inv);
+        q.x = at(0, 0) * p[0] + at(1, 0) * p[1] + at(2, 0) * p[2] + at(3, 0) * p[3];
+        q.y = at(0, 1) * p[0] + at(1, 1) * p[1] + at(2, 1) * p[2] + at(3, 1) * p[3];
+        q.z = at(0, 2) * p[0] + at(1, 2) * p[1] + at(2, 2) * p[2] + at(3, 2) * p[3];
+        q.w = at(0, 3) * p[0] + at(1, 3) * p[1] + at(2, 3) * p[2] + at(3, 3) * p[3];
+        return q;
     }
 };
 
-extern const Vec3** g_tubePoints;             // 0x1942148
 namespace PixelStorm {
 struct PentaTubeRenderer {
     char pad0[0x68];
@@ -98,29 +106,37 @@ struct PentaTubeRenderer {
 
 // FUNCTION: 006cdf00
 void PentaTubeRenderer::vf14(const float* uv,float radius,unsigned short ring,
-                             unsigned last,Vertex*& cursor,const Mat43& mat) {
+                         unsigned last,Vertex*& cursor,const Mat43& mat) {
     Vertex* p = cursor;
     Vertex* q = p - 30;
+    Vec4 c[5];
+    Vec4 h;
     Mat44 t;
     t.Build(radius, mat);
     ColorSource* colors = source;
     const Vec3* points = *g_tubePoints;
-    Vec4 c0 = points[0];
-    Vec4 outer[3];
-    J_(outer)[0] = points[1];
-    outer[1] = points[2];
-    outer[2] = points[3];
-    Vec4 c4 = points[4];
-    double tx, ty, tz, tw;
-
-    // The V steps use single-precision fifths before multiplication.
+    c[0] = points[0];
+    c[1] = points[1];
+    c[2] = points[2];
+    c[3] = points[3];
+    c[4] = points[4];
+    Vec3 r;
     if (ring > 0u) {
-        c0 = t.Project<true>(c0, tx, ty, tz, tw);
-        p[0].position = c0;
-        p[4].position = t.Project<false>(outer[0], tx, ty, tz, tw);
-        p[10].position = t.Project<false>(outer[1], tx, ty, tz, tw);
-        p[16].position = t.Project<false>(outer[2], tx, ty, tz, tw);
-        p[22].position = t.Project<false>(c4, tx, ty, tz, tw);
+        h = t.Mul(c[0]);
+        r = h.Project();
+        p[0].position = r;
+        h = t.Mul(c[1]);
+        r = h.Project();
+        p[4].position = r;
+        h = t.Mul(c[2]);
+        r = h.Project();
+        p[10].position = r;
+        h = t.Mul(c[3]);
+        r = h.Project();
+        p[16].position = r;
+        h = t.Mul(c[4]);
+        r = h.Project();
+        p[22].position = r;
         p[0].color = colors->Sample(uv);
         p[4].color = p[0].color;
         p[10].color = p[0].color;
@@ -154,12 +170,21 @@ void PentaTubeRenderer::vf14(const float* uv,float radius,unsigned short ring,
             q[25] = q[21] = q[20] = p[22];
         }
     } else {
-        c0 = t.Project<true>(c0, tx, ty, tz, tw);
-        q[1].position = c0;
-        q[2].position = t.Project<false>(outer[0], tx, ty, tz, tw);
-        q[8].position = t.Project<false>(outer[1], tx, ty, tz, tw);
-        q[14].position = t.Project<false>(outer[2], tx, ty, tz, tw);
-        q[20].position = t.Project<false>(c4, tx, ty, tz, tw);
+        h = t.Mul(c[0]);
+        r = h.Project();
+        q[1].position = r;
+        h = t.Mul(c[1]);
+        r = h.Project();
+        q[2].position = r;
+        h = t.Mul(c[2]);
+        r = h.Project();
+        q[8].position = r;
+        h = t.Mul(c[3]);
+        r = h.Project();
+        q[14].position = r;
+        h = t.Mul(c[4]);
+        r = h.Project();
+        q[20].position = r;
         q[1].color = colors->Sample(uv);
         if (clearAlpha) q[1].alpha = 0;
         else if (clearRGB) q[1].color &= 0xff000000;

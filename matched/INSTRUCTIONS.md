@@ -3830,3 +3830,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Sphere against capsule: `getClosestPoints` and its static twin share one source; the twin is a `static` member (plain `ret` instead of `ret 0x10`) (00a7f7b0, 00a7fc40, from 00a80780).
 - 18 files whose notes only mentioned RTM were rescored with the real line: 00aa1bc0 and 00ae1060 -> 100%, 00abb700 28.4 -> 97.2%, 00b3b800 26.3 -> 93.7%, 00b5c2e0 55.5 -> 77.0%; 00a677c0, 00a9e7f0, 00ae16a0 score lower as they stand. `fld st(0)` copies of a scalar before each loop are another RTM sign (00aa1bc0).
 - All 528 unfinished files in 0x00a40000-0x00c30000 that had no compiler line (and nobody's claim) were rescored with RTM: 00a47af0, 00a53900, 00b19700, 00b68ca0 -> 100%, 00b6f190 71.2 -> 98.1%, 00b434c0 18.2 -> 96.6%; the rest gain little or nothing without source work. When you finish a rewrite there, score it with both compilers.
+
+## LESSONS: PARTICLE TUBE RINGS (Dec 23; 006cfed0 95.4 -> 97.7%, 006d2cc0 87.5 -> 99.5%, 006cdf00 86.3 -> 98.5%, 006cb9b0 80.3 -> 98.9%, exact sizes, no knobs)
+- Code of the first point not hoisted above the branch, about 66 bytes too long -> write the point code in both arms identically.
+- Wrong stack slots of the homogeneous point -> `Vec4 h` declared inside each arm with an out-parameter `t.MulTo(h, c)` (006cdf00: before the matrix, by value).
+- Order of the 1/w products -> `void Project(Vec3& o) const { o = *this * (one / w); }`. Load order in the matrix product -> `at(i,j) * p[k] + ... * p.W()`.
+- Twins need not share one form: separate `c0..c4` in 006cfed0 and 006d2cc0, an array `c[n]` in 006cdf00 and 006cb9b0. Search natural forms with zero dummy locals and score each region separately; that gained more than any pin.
+- OPEN, matched/scratch/hard_tubes/notes.md: load order of 1.0f against the matrix value in row 3 of `Mat44::Build`.
