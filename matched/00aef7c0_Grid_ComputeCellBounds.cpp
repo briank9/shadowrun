@@ -1,5 +1,6 @@
-// STATUS: 5.6% structure identical; only Havok hkToIntFast inline asm differs (fistp dword vs /QIfist fistp qword shifts the scalar slots by 4)
-// FLAGS: /O2 /Gy /QIfist
+// STATUS: 86.1% code complete; only Havok's inline-asm hkToIntFast differs (fistp dword, ours /QIfist fistp qword), the slots of hx/hy/int temp and the fld order next to it
+// NOTE: hx and hy sit in one-field structs with a pad (volatile stores) only to get the stack slots
+// FLAGS: /O2 /Gy /GS- /QIfist
 #include <math.h>
 
 namespace hkMath {
@@ -36,8 +37,11 @@ struct GridRange {
 // FUNCTION: 00aef7c0
 void GridRange::Compute(const float* he, const hkTransform* m, float tol, CellQuery* q)
 {
-    float hx = he[0];
-    float hy = he[1];
+    struct { int i; float x; } s; struct { int i; float y; } u;
+    *(volatile float*)&s.x = he[0];
+#define hx s.x
+    *(volatile float*)&u.y = he[1];
+#define hy u.y
     float hz = he[2];
     hkVector4 a, b, c;
     a.x = m->col0.x * hx; a.y = m->col0.y * hx; a.z = m->col0.z * hx;

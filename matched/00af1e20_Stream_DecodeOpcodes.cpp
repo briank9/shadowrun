@@ -1,187 +1,151 @@
-// STATUS: PARTIAL 9.0% (3 compiled variants: v1=7.3%, v2=8.5%, v3=9.0%)
+// STATUS: MATCH
+// NOTE: no-code join J_(x) = x ? x : x on the extent in opcode 0x20-0x22 fixes the lea operand order
+// FLAGS: /O2 /Gy /GS-
+typedef unsigned char hkUint8;
+typedef unsigned int hkUint32;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct hkErrStream { int fields[3]; hkErrStream(char* buffer, int capacity); ~hkErrStream(); hkErrStream& operator<<(const char* text); };
+struct hkError { virtual void v0(); virtual void v1(); virtual int message(int level, unsigned id, const char* text, const char* file, int line); };
+extern hkError* g_hkError;
+extern const char g_moppUnknownOpcode[];
+extern const char g_moppFile[];
+extern char g_moppEnabled;                // 01986182
+char Havok_CheckComponentsEnabled(int);   // 00c1cb60
+struct KeyArray { int* m_data; int m_size; int m_capacityAndFlags; };
+extern "C" void Buffer_GrowDoubleCopy(void* arr, int elemSize);
+struct QueryInt {
+    int m_pos[3];
+    int m_extent;
+    int m_offset[3];
+    hkUint32 m_primitiveOffset;
+    int m_shift;
+    hkUint32 m_properties[1];
+};
+struct MoppVm {
+    KeyArray* m_keys;
+    int pad_04[3];
+    int m_pos[3];      // +0x10
+    int m_extent;      // +0x1c
+    void queryRecurse(const QueryInt* query, const hkUint8* code);
+};
 // FUNCTION: 00af1e20
-// FLAGS: /O2 /Ob2 /GS- /EHs-c-
-
-extern unsigned char DAT_01986182;
-extern "C" unsigned char __cdecl Havok_CheckComponentsEnabled(int flag);
-extern "C" void __cdecl Buffer_GrowDoubleCopy(void* arr, int elemSize);
-
-struct AF1E_ErrStream {
-    char pad[0x40];
-    AF1E_ErrStream(char* buf, int size);
-    ~AF1E_ErrStream();
-    AF1E_ErrStream& operator<<(const char* s);
-};
-
-struct AF1E_Err {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08(int level, unsigned int id, const char* msg, const char* file, int line);
-};
-extern AF1E_Err* DAT_0195b8f4;
-
-struct AF1E_Arr {
-    int* data;
-    int size;
-    unsigned int capAndFlags;
-};
-
-struct AF1E_State {
-    int pos[3];
-    int scale;
-    int off[3];
-    int primBase;
-    int shift;
-    int extra;
-};
-
-struct AF1E_Decoder {
-    AF1E_Arr* m_out;
-    int pad04[3];
-    int m_orig[4];
-
-    void __thiscall Stream_DecodeOpcodes(AF1E_State* st, unsigned char* pc);
-};
-
-void __thiscall AF1E_Decoder::Stream_DecodeOpcodes(AF1E_State* st, unsigned char* pc) {
-    if (!DAT_01986182) {
-        DAT_01986182 = Havok_CheckComponentsEnabled(4);
-        if (!DAT_01986182) return;
-    }
-
-    AF1E_State local;
-    while (true) {
-        unsigned char op = *pc;
+void MoppVm::queryRecurse(const QueryInt* query, const hkUint8* code)
+{
+    if (!g_moppEnabled) { g_moppEnabled = Havok_CheckComponentsEnabled(4); if (!g_moppEnabled) return; }
+    QueryInt local;
+    const QueryInt* q = query; const hkUint8* pc = code;
+    for (;;) {
+        unsigned int op = *pc;
+        unsigned int key;
+        unsigned int prop;
+        int val, ext, hi, lo;
         switch (op) {
-        case 0:
-            return;
-        case 1:
-        case 2:
-        case 3:
-        case 4: {
-            int sh = st->shift - op;
-            local.shift = sh;
-            local.off[0] = ((int)pc[1] + st->off[0]) << op;
-            local.pos[0] = (m_orig[0] >> sh) - local.off[0];
-            local.off[1] = ((int)pc[2] + st->off[1]) << op;
-            local.pos[1] = (m_orig[1] >> sh) - local.off[1];
-            local.off[2] = ((int)pc[3] + st->off[2]) << op;
-            local.pos[2] = (m_orig[2] >> sh) - local.off[2];
-            local.scale = (m_orig[3] >> sh) + 1;
-            local.primBase = st->primBase;
-            local.extra = st->extra;
-            st = &local;
-            pc += 4;
-            break;
-        }
-        case 5: pc += pc[1] + 2; break;
-        case 6: pc += ((int)pc[1] << 8) + pc[2] + 3; break;
-        case 7: pc += (((int)pc[1] << 8) + pc[2]) * 256 + pc[3] + 4; break;
-        case 9:
-            if (st != &local) { local = *st; st = &local; }
-            local.primBase += pc[1]; pc += 2; break;
-        case 10:
-            if (st != &local) { local = *st; st = &local; }
-            local.primBase += ((int)pc[1] << 8) + pc[2]; pc += 3; break;
-        case 11:
-            if (st != &local) { local = *st; st = &local; }
-            local.primBase = ((((((int)pc[1] << 8) + pc[2]) << 8) + pc[3]) << 8) + pc[4]; pc += 5; break;
+        case 0x13: hi = pc[1] * 2; lo = pc[2] * 2; val = q->m_pos[2] + q->m_pos[1]; ext = q->m_extent + (q->m_extent >> 1) + 1; goto split;
+        case 0x14: hi = pc[1] * 2; lo = pc[2] * 2; val = q->m_pos[1] - q->m_pos[2] + 255; ext = q->m_extent + (q->m_extent >> 1) + 1; goto split;
+        case 0x15: hi = pc[1] * 2; lo = pc[2] * 2; val = q->m_pos[2] + q->m_pos[0]; ext = q->m_extent + (q->m_extent >> 1) + 1; goto split;
+        case 0x16: hi = pc[1] * 2; lo = pc[2] * 2; val = q->m_pos[0] - q->m_pos[2] + 255; ext = q->m_extent + (q->m_extent >> 1) + 1; goto split;
+        case 0x17: hi = pc[1] * 2; lo = pc[2] * 2; val = q->m_pos[1] + q->m_pos[0]; ext = q->m_extent + (q->m_extent >> 1) + 1; goto split;
+        case 0x18: hi = pc[1] * 2; lo = pc[2] * 2; val = q->m_pos[0] - q->m_pos[1] + 255; ext = q->m_extent + (q->m_extent >> 1) + 1; goto split;
+        case 0x19: hi = pc[1] * 3; lo = pc[2] * 3; val = q->m_pos[2] + q->m_pos[1] + q->m_pos[0]; ext = q->m_extent * 4; goto split;
+        case 0x1a: hi = pc[1] * 3; lo = pc[2] * 3; val = q->m_pos[1] - q->m_pos[2] + q->m_pos[0] + 255; ext = q->m_extent * 4; goto split;
+        case 0x1b: hi = pc[1] * 3; lo = pc[2] * 3; val = q->m_pos[2] - q->m_pos[1] + q->m_pos[0] + 255; ext = q->m_extent * 4; goto split;
+        case 0x1c: hi = pc[1] * 3; lo = pc[2] * 3; val = q->m_pos[0] - q->m_pos[2] - q->m_pos[1] + 510; ext = q->m_extent * 4; goto split;
         case 0x10: case 0x11: case 0x12:
-        case 0x13: case 0x14: case 0x15: case 0x16: case 0x17: case 0x18:
-        case 0x19: case 0x1a: case 0x1b: case 0x1c: {
-            int val, sc, hi, lo;
-            if (op <= 0x12) { val = st->pos[op - 0x10]; sc = st->scale; hi = pc[1]; lo = pc[2]; }
-            else if (op <= 0x18) {
-                hi = (int)pc[1] * 2; lo = (int)pc[2] * 2; sc = st->scale + 1 + (st->scale >> 1);
-                if (op == 0x13) val = st->pos[2] + st->pos[1];
-                else if (op == 0x14) val = st->pos[1] - st->pos[2] + 255;
-                else if (op == 0x15) val = st->pos[2] + st->pos[0];
-                else if (op == 0x16) val = st->pos[0] - st->pos[2] + 255;
-                else if (op == 0x17) val = st->pos[1] + st->pos[0];
-                else val = st->pos[0] - st->pos[1] + 255;
-            } else {
-                hi = (int)pc[1] * 3; lo = (int)pc[2] * 3; sc = st->scale * 4;
-                if (op == 0x19) val = st->pos[2] + st->pos[1] + st->pos[0];
-                else if (op == 0x1a) val = st->pos[1] - st->pos[2] + 255 + st->pos[0];
-                else if (op == 0x1b) val = st->pos[2] - st->pos[1] + 255 + st->pos[0];
-                else val = (st->pos[0] - st->pos[2] - st->pos[1]) + 510;
-            }
+            hi = pc[1]; lo = pc[2]; val = q->m_pos[op - 0x10]; ext = q->m_extent;
+        split: {
             pc += 4;
-            if (val + sc >= lo) {
-                int skip = pc[-1];
+            if (val + ext >= lo) {
+                const int skip = pc[-1];
                 pc += skip;
-                if (val <= sc + hi) Stream_DecodeOpcodes(st, pc - skip);
+                if (val <= ext + hi) queryRecurse(q, pc - skip);
             }
-            break;
+            continue;
         }
         case 0x20: case 0x21: case 0x22: {
-            int val = st->pos[op - 0x20], lo = pc[1], skip = pc[2];
+            
+const int v = pc[1]; const int e = J_(q->m_extent); const int p = q->m_pos[op - 0x20];
             pc += 3;
-            if (val + st->scale >= lo) {
+            if (J_(e) + p >= v) {
+                const int skip = pc[-1];
                 pc += skip;
-                if (val <= st->scale + 1 + lo) Stream_DecodeOpcodes(st, pc - skip);
+                if (p <= e + v + 1) queryRecurse(q, pc - skip);
             }
-            break;
+            continue;
         }
         case 0x23: case 0x24: case 0x25: {
-            int val = st->pos[op - 0x23], hi = pc[1], lo = pc[2];
-            int s0 = ((int)pc[3] << 8) + pc[4];
-            int s1 = ((int)pc[5] << 8) + pc[6];
+            const int h = pc[1]; const int l = pc[2]; const int p = q->m_pos[op - 0x23]; const int e = q->m_extent; const int skipL = (pc[3] << 8) + pc[4];
             pc += 7;
-            if (val + st->scale < lo) pc += s0;
-            else {
-                pc += s1;
-                if (val <= st->scale + hi) Stream_DecodeOpcodes(st, pc + (s0 - s1));
+            if (p + e < l) { pc += skipL; continue; }
+            {
+                const int skipR = (pc[-2] << 8) + pc[-1];
+                pc += skipR;
+                if (p <= e + h) queryRecurse(q, pc + (skipL - skipR));
             }
-            break;
+            continue;
         }
-        case 0x26: case 0x27: case 0x28:
-            if (st->pos[op - 0x26] + st->scale < pc[1] || st->pos[op - 0x26] > st->scale + pc[2]) return;
-            pc += 3; break;
+        case 0x26: case 0x27: case 0x28: {
+            const int p = q->m_pos[op - 0x26]; const int e = q->m_extent;
+            if (p + e < pc[1] || p > pc[2] + e) return;
+            pc += 3;
+            continue;
+        }
         case 0x29: case 0x2a: case 0x2b: {
-            int val = m_orig[op - 0x29];
-            int lo = (((int)pc[1] << 8) + pc[2]) * 256 + pc[3];
-            int hi = (((int)pc[4] << 8) + pc[5]) * 256 + pc[6];
-            if (val + m_orig[3] < lo || val > hi + m_orig[3]) return;
-            pc += 7; break;
+            const int p = m_pos[op - 0x29]; const int e = m_extent;
+            if (p + e < (((pc[1] << 8) + pc[2]) << 8) + pc[3]) return;
+            if (p > (((pc[4] << 8) + pc[5]) << 8) + pc[6] + e) return;
+            pc += 7;
+            continue;
         }
-        case 0x30: case 0x31: case 0x32: case 0x33: case 0x34: case 0x35: case 0x36: case 0x37:
-        case 0x38: case 0x39: case 0x3a: case 0x3b: case 0x3c: case 0x3d: case 0x3e: case 0x3f:
-        case 0x40: case 0x41: case 0x42: case 0x43: case 0x44: case 0x45: case 0x46: case 0x47:
-        case 0x48: case 0x49: case 0x4a: case 0x4b: case 0x4c: case 0x4d: case 0x4e: case 0x4f: {
-            unsigned int key = op - 0x30;
-            AF1E_Arr* out = m_out;
-            if (out->size == (int)(out->capAndFlags & 0x3fffffff)) Buffer_GrowDoubleCopy(out, 4);
-            out->data[out->size++] = st->primBase + key;
-            return;
+        case 5: pc += pc[1] + 2; continue;
+        case 6: pc += (pc[1] << 8) + pc[2] + 3; continue;
+        case 7: pc += (((pc[1] << 8) + pc[2]) << 8) + pc[3] + 4; continue;
+        case 1: case 2: case 3: case 4: {
+            const int shift = q->m_shift - op;
+            local.m_shift = shift;
+            local.m_offset[0] = (pc[1] + q->m_offset[0]) << op; local.m_pos[0] = (m_pos[0] >> shift) - local.m_offset[0];
+            local.m_offset[1] = (pc[2] + q->m_offset[1]) << op; local.m_pos[1] = (m_pos[1] >> shift) - local.m_offset[1];
+            local.m_offset[2] = (pc[3] + q->m_offset[2]) << op; local.m_pos[2] = (m_pos[2] >> shift) - local.m_offset[2];
+            local.m_extent = (m_extent >> shift) + 1;
+            local.m_primitiveOffset = q->m_primitiveOffset;
+            local.m_properties[0] = q->m_properties[0];
+            q = &local;
+            pc += 4;
+            continue;
         }
-        case 0x50: case 0x51: case 0x52: case 0x53: {
-            unsigned int key;
-            if (op == 0x50) key = pc[1];
-            else if (op == 0x51) key = ((unsigned int)pc[1] << 8) + pc[2];
-            else if (op == 0x52) key = (((unsigned int)pc[1] << 8) + pc[2]) * 256 + pc[3];
-            else key = ((((((unsigned int)pc[1] << 8) + pc[2]) << 8) + pc[3]) << 8) + pc[4];
-            AF1E_Arr* out = m_out;
-            if (out->size == (int)(out->capAndFlags & 0x3fffffff)) Buffer_GrowDoubleCopy(out, 4);
-            out->data[out->size++] = st->primBase + key;
-            return;
-        }
+        case 9: { unsigned int v = pc[1]; if (q != &local) { local = *q; q = &local; } local.m_primitiveOffset += v; pc += 2; continue; }
+        case 10: { unsigned int v = (pc[1] << 8) + pc[2]; if (q != &local) { local = *q; q = &local; } local.m_primitiveOffset += v; pc += 3; continue; }
+        case 11: { unsigned int v = (((((pc[1] << 8) + pc[2]) << 8) + pc[3]) << 8) + pc[4]; if (q != &local) { local = *q; q = &local; } local.m_primitiveOffset = v; pc += 5; continue; }
         case 0x60: case 0x61: case 0x62: case 0x63:
-            if (st != &local) { local = *st; st = &local; }
-            local.pos[op - 0x60] = pc[1]; pc += 2; break;
+            prop = pc[1]; pc += 2; local.m_properties[op - 0x60] = prop; goto setProperty;
         case 0x64: case 0x65: case 0x66: case 0x67:
-            if (st != &local) { local = *st; st = &local; }
-            local.pos[op - 0x64] = ((int)pc[1] << 8) + pc[2]; pc += 3; break;
+            prop = (pc[1] << 8) + pc[2]; local.m_properties[op - 0x64] = prop; pc += 3; goto setProperty;
         case 0x68: case 0x69: case 0x6a: case 0x6b:
-            if (st != &local) { local = *st; st = &local; }
-            local.pos[op - 0x68] = ((((((int)pc[1] << 8) + pc[2]) << 8) + pc[3]) << 8) + pc[4]; pc += 5; break;
+            prop = (((((pc[1] << 8) + pc[2]) << 8) + pc[3]) << 8) + pc[4]; local.m_properties[op - 0x68] = prop; pc += 5;
+        setProperty:
+            { hkUint32 p0 = local.m_properties[0]; if (q != &local) { local = *q; q = &local; } local.m_properties[0] = p0; }
+            continue;
         default: {
             char buf[512];
-            AF1E_ErrStream es(buf, 512);
-            es << "hkMoppSingleRayVirtualMachine: unrecognized instruction";
-            DAT_0195b8f4->vf08(3, 0x1298fedd, buf, "hkpMoppVirtualMachine.cpp", 0x124);
-            break;
+            hkErrStream os(buf, 0x200);
+            os << g_moppUnknownOpcode;
+            g_hkError->message(3, 0x1298fedd, buf, g_moppFile, 0x124);
+            continue;
         }
+        case 0x50: key = pc[1]; goto addTerminal;
+        case 0x51: key = (pc[1] << 8) + pc[2]; goto addTerminal;
+        case 0x52: key = (((pc[1] << 8) + pc[2]) << 8) + pc[3]; goto addTerminal;
+        case 0x53: key = (((((pc[1] << 8) + pc[2]) << 8) + pc[3]) << 8) + pc[4]; goto addTerminal;
+        case 0x30: case 0x31: case 0x32: case 0x33: case 0x34: case 0x35: case 0x36: case 0x37: case 0x38: case 0x39: case 0x3a: case 0x3b: case 0x3c: case 0x3d: case 0x3e: case 0x3f: case 0x40: case 0x41: case 0x42: case 0x43: case 0x44: case 0x45: case 0x46: case 0x47: case 0x48: case 0x49: case 0x4a: case 0x4b: case 0x4c: case 0x4d: case 0x4e: case 0x4f:
+            key = op - 0x30;
+        addTerminal: {
+            hkUint32 k = q->m_primitiveOffset + key;
+            KeyArray* arr = m_keys;
+            if (arr->m_size == (arr->m_capacityAndFlags & 0x3fffffff)) Buffer_GrowDoubleCopy(arr, 4);
+            arr->m_data[arr->m_size] = k;
+            arr->m_size++;
+            return;
+        }
+        case 0: return;
         }
     }
 }
