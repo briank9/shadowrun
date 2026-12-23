@@ -1,15 +1,14 @@
-// STATUS: 6.4% reconstructed SSE2 AABB helper from disasm
-// FLAGS: /O2 /Gy /arch:SSE2
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+struct Vec4 {
+    float x, y, z, w;
+    __forceinline Vec4() {}
+    __forceinline Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}
+};
+__forceinline float fmaxx(float a, float b) { return a > b ? a : b; }
+__forceinline float fminn(float a, float b) { return a < b ? a : b; }
+__forceinline Vec4 Max(const Vec4& a, const Vec4& b) { Vec4 r; r.x = fmaxx(a.x, b.x); r.y = fmaxx(a.y, b.y); r.z = fmaxx(a.z, b.z); r.w = fmaxx(a.w, b.w); return r; }
 // FUNCTION: 0097d1a0
-struct Vec3 { float x, y, z; };
-struct AABB { Vec3 lo, hi; };
-
-bool __cdecl AABB_Intersect(const AABB& a, const AABB& b) {
-    float minX = (a.lo.x > b.lo.x) ? a.lo.x : b.lo.x;
-    float minY = (a.lo.y > b.lo.y) ? a.lo.y : b.lo.y;
-    float minZ = (a.lo.z > b.lo.z) ? a.lo.z : b.lo.z;
-    float maxX = (a.hi.x < b.hi.x) ? a.hi.x : b.hi.x;
-    float maxY = (a.hi.y < b.hi.y) ? a.hi.y : b.hi.y;
-    float maxZ = (a.hi.z < b.hi.z) ? a.hi.z : b.hi.z;
-    return minX <= maxX && minY <= maxY && minZ <= maxZ;
+Vec4 __cdecl Clamp(Vec4 v, Vec4 lo, Vec4 hi) {
+    Vec4 t = Max(lo, v); Vec4 r = t; lo.x = fminn(hi.x, t.x); lo.y = fminn(hi.y, t.y); lo.z = fminn(hi.z, t.z); lo.w = fminn(hi.w, t.w); r = lo; return r;
 }

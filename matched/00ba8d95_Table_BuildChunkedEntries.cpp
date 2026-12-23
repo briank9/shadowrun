@@ -1,4 +1,5 @@
-// STATUS: 76.8% hr/node stack slots swapped (-8/-4 vs -4/-8) and the success block is laid out before the cleanup loop body instead of last
+// STATUS: MATCH
+// NOTE: the two locals sit in one struct only to fix their stack order
 // FLAGS: /O1 /Oy- /Gy
 void* __stdcall Mem_AllocWithFloatConst(unsigned size);   // 0x427700
 void __stdcall SafeFree_Object(void* p);                  // 0x427720
@@ -48,54 +49,46 @@ struct Table {
 // FUNCTION: 00ba8d95
 int Table::BuildChunkedEntries()
 {
-    int hr;
-    {
-    Node* node = 0;
-    Node* n;
+    struct { Node* node; int hr; } loc;
+    loc.node = 0;
+
     Chunk* c = new Chunk;
-    if (c == 0) {
-        hr = 0x8007000e;
-    } else {
-        hr = Call(id46, total48, c);
-        if (hr >= 0) {
-            for (int i = 0; i < total48 / size38; i++) {
-                g_pool.AcquireNode(&node);
-                n = node;
-                if (n == 0) goto fail;
-                n->s20 = 0;
-                n->s22 = size38 * i;
-                n->s24 = id46;
-                n->s26 = size38;
-                InsertAfter(n, c);
-            }
+    if (c == 0) { loc.hr = 0x8007000e; goto end; }
+    loc.hr = Call(id46, total48, c);
+    if (loc.hr < 0) goto fail; {
+        for (int i = 0; i < total48 / size38; i++) {
+            Node* n; g_pool.AcquireNode(&loc.node);
+            n = loc.node; if (n == 0) { loc.hr = 0x8007000e; goto fail; }
+            n->s20 = 0;
+            n->s22 = size38 * i;
+            n->s24 = id46;
+            n->s26 = size38;
+            InsertAfter(n, c);
+        }
+        Release_IfNotNull(chunks); Chunk** p = (Chunk**)Mem_Realloc(chunks, count44 * 4 + 4);
+        if (p == 0) {
             Release_IfNotNull(chunks);
-            {
-                Chunk** p = (Chunk**)Mem_Realloc(chunks, count44 * 4 + 4);
-                if (p == 0) {
-                    Release_IfNotNull(chunks);
-                } else {
-                    chunks = p;
-                    p[count44] = c;
-                    count44++;
-                    Release_IfNotNull(chunks);
-                    for (n = c->first; n != 0; n = n->next)
-                        InsertSortedByKey(n);
-                    return 0;
-                }
-            }
+            loc.hr = 0x8007000e;
+            goto fail;
+        }
+            chunks = p;
+            p[count44] = c;
+            count44++;
+            Release_IfNotNull(chunks);
+            for (Node* m = c->first; m != 0; m = m->next)
+                InsertSortedByKey(m);
+            return 0;
+    }
 fail:
-            hr = 0x8007000e;
+    if (c->obj != 0) {
+        c->obj->Release();
+        for (Node* m = c->first; m != 0; m = loc.node) {
+            loc.node = m->next;
+            Unlink(m);
+            g_pool.PushOrRelease(m);
         }
-        if (c->obj != 0) {
-            c->obj->Release();
-            for (n = c->first; n != 0; n = node) {
-                node = n->next;
-                Unlink(n);
-                g_pool.PushOrRelease(n);
-            }
-        }
-        SafeFree_Object(c);
     }
-    }
-    return hr;
+    SafeFree_Object(c);
+end:
+    return loc.hr;
 }

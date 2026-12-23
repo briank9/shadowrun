@@ -1,27 +1,21 @@
-// STATUS: 56.7% normalize block regalloc: original CSEs dir.x but reloads dir.y/z after the n.x store and uses cvtpd2ps after sqrtsd. matched/scratch/big_1589_n2.cpp (n = dir * (1.0f/dir.Length())) is off by only one extra x reload (scores 53.4 due to shift)
+// STATUS: 90.2% two conversions of dir.x scheduled later than in the original
+// NOTE: _ReadWriteBarrier emits no code, it only makes the compiler reload dir.y and dir.z after each store
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>
-
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Vec3 {
   float x, y, z;
-  Vec3() {}
-  Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+  __forceinline Vec3() {}
   bool NearEqual(const Vec3& o, const Vec3& tol) const;
   float Dot(const Vec3& o) const;
-  __forceinline void Normalize() {
-    float inv = 1.0f / sqrtf(x * x + y * y + z * z);
-    x *= inv;
-    y *= inv;
-    z *= inv;
-  }
+
 };
+
 const Vec3& Vec3_Zero();
 const Vec3& Vec3_Eps();
-struct Angle {
-  float v;
-  Angle& Wrap();
-};
+struct Angle { float v; Angle& Wrap(); };
 struct State { int GetValue0xC(); };
-
 namespace sr {
 struct BipedGlue {
   char pad_0[0x4c];
@@ -32,7 +26,6 @@ struct BipedGlue {
   Vec3 dir;                                   // +0x100
   float vf37(int a, Vec3 v);
 };
-
 // FUNCTION: 008cb5a0
 float BipedGlue::vf37(int a, Vec3 v)
 {
@@ -41,8 +34,11 @@ float BipedGlue::vf37(int a, Vec3 v)
   int s = st->GetValue0xC();
   if (s != 3 && s != 5 && bad) {
     if (!v.NearEqual(Vec3_Zero(), Vec3_Eps()) && !dir.NearEqual(Vec3_Zero(), Vec3_Eps())) {
-      Vec3 n = dir;
-      n.Normalize();
+      Vec3 n; const Vec3* d = &dir;
+      float x = d->x, y = d->y, z = d->z;
+      float l2 = x * x + y * y + z * z;
+       float ln = sqrtf(l2);  float s1 = 1.0f / ln;
+      n.x = x * s1; _ReadWriteBarrier(); n.y = d->y * s1; _ReadWriteBarrier(); n.z = d->z * s1;
       v.x = (float)acos((double)n.Dot(v)); r.v = (float)(v.x - 1.5707963267948966);
       r.Wrap();
     }

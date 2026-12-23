@@ -1,4 +1,4 @@
-// STATUS: 21.0% structure/calls match; count tested as 16-bit (uint count makes cl cache 0 in ebx instead), hr/e esi/edi swapped, E_INVALIDARG block placed at the end (original puts it mid-function, short jumps)
+// STATUS: 49.5% body right; the original spills this at entry and puts the E_INVALIDARG block in the middle, ours keeps this in edx
 // FLAGS: /O1 /Gy
 // Parse_SiuxHeaderRecords: check the big-endian "XUIS" v1 header, then read `count` records (an id or a name plus a
 // value string) and add one entry object per record; on failure free the partial record and clear the table.
@@ -29,50 +29,40 @@ struct SiuxTable {
 
 // FUNCTION: 00b99f33
 long SiuxTable::ParseHeaderRecords(const unsigned char* data) {
-  unsigned short count;
-  unsigned int i;
-  long hr = 0;
-  wchar_t* name = 0;
-  wchar_t* value = 0;
-  Entry* e = 0;
-  if (_byteswap_ulong(*(const unsigned long*)data) == 0x58554953 && data[4] == 1) {
-    count = _byteswap_ushort(*(const unsigned short*)(data + 0xa));
-    m_flags = data[5];
-    if (count != 0) {
-      data += 0xc;
-      for (i = 0; i < (unsigned int)count; i++) {
-        hr = Read_BEString(&data, &value);
-        if (hr < 0) goto done;
-        if (m_flags & 2) {
-          e = new IdEntry(i, value);
-        } else if (m_flags & 1) {
-          unsigned int id = _byteswap_ulong(*(const unsigned long*)data);
-          data += 4;
-          e = new IdEntry(id, value);
-        } else {
-          hr = Read_BEString(&data, &name);
-          if (hr < 0) goto done;
-          e = new NamedEntry(name, value);
-        }
-        if (e == 0) {
-          hr = 0x8007000e;
-          break;
-        }
-        if ((hr = Add(e)) < 0) goto done;
-        name = 0;
-        value = 0;
-        e = 0;
-      }
+  unsigned int count; unsigned int i; long hr = 0;
+  Entry* e = 0; wchar_t* name = 0; wchar_t* value = 0;
+
+  if (_byteswap_ulong(*(const unsigned long*)data) != 0x58554953 || data[4] != 1) { hr = 0x80070057; goto fail; }
+  { const unsigned short* w = (const unsigned short*)(data + 0xa); unsigned short c = _byteswap_ushort(*w); unsigned int f = data[5]; m_flags = f; count = c; }
+  if (count == 0) goto end;
+  data += 0xc;
+  for (i = 0; i < count; i++) { 
+    hr = Read_BEString(&data, &value);
+    if (hr < 0) goto fail;
+    if (m_flags & 2) {
+      e = new IdEntry(i, value);
+    } else if (m_flags & 1) {
+      unsigned int id = _byteswap_ulong(*(const unsigned long*)data);
+      data += 4;
+      e = new IdEntry(id, value);
+    } else {
+      hr = Read_BEString(&data, &name);
+      if (hr < 0) goto fail;
+      e = new NamedEntry(name, value);
     }
-  } else {
-    hr = 0x80070057;
+    if (e == 0) {
+      hr = 0x8007000e;
+      break;
+    }
+    hr = Add(e); if (hr < 0) goto fail;
+    name = 0; value = 0; e = 0;
   }
-done:
-  if (hr < 0) {
+  if (hr >= 0) return hr;
+fail:
     Mem_Free(e);
     Mem_Free(name);
     Mem_Free(value);
     Clear();
-  }
+end:
   return hr;
 }

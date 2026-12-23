@@ -1,0 +1,3 @@
+0097d1a0	100.0	35	1	/O2 /Gy /EHsc /arch:SSE2	improved from 6.4%: MATCH. Vec4 clamp of three by-value vectors: Max(lo, v), result copied, Min into the lo parameter; constcheck and refcheck OK (250 variants)
+00707560	100.0	5	1	/O2 /Gy /EHsc	unchanged: already MATCH
+00a570e0	98.5	152	3	/O2 /Gy /GS- /EHs-c-	improved from 3.6%: stock Havok transform inlines with J_ (no-code knob, noted); left: one operand order, y = p * v.y is fld v.y / fmul p in ours (850 variants)

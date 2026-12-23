@@ -1,4 +1,8 @@
-// STATUS: 81.1% only the movss load of the Get() result is scheduled after the handle resolve (original: right after the first handle load)
+// STATUS: MATCH
+// NOTE: _ReadWriteBarrier emits no code, it only keeps the load of the value next to the load of the handle
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 union FU { float f; unsigned u; };
 void __stdcall Ordinal_5020(unsigned int, unsigned int, unsigned int*);
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);
@@ -32,14 +36,10 @@ struct SecureFloat {
   unsigned int blobA;      // +0x0c
   unsigned int blobB;      // +0x10
   unsigned int masked;     // +0x14
-  __forceinline float Get() {
+  __forceinline float GetH(const unsigned& src, unsigned& h) {
     FU c;
-    if (secure) {
-      Ordinal_5020(blobA, blobB, &c.u);
-    } else {
-      c.u = (~key & masked) | (~masked & key);
-    }
-    return c.f;
+    if (secure) Ordinal_5020(blobA, blobB, (unsigned*)&c.u); else c.u = (~key & masked) | (~masked & key);
+    h = src; float rr2 = c.f; _ReadWriteBarrier(); return rr2;
   }
   __forceinline void Set(float f) {
     if (secure) {
@@ -64,8 +64,8 @@ struct Biped {
 // FUNCTION: 007d46b0
 bool Biped::vfB0(float amount, bool clamp, bool copy) {
     bool r = true;
-    float cur = val.Get();
-    Target* t = Resolve(&g_HandleTable[h1c & 0xffff], h1c);
+    unsigned h0; float cur = val.GetH(h1c, h0);
+    Target* t = Resolve(&g_HandleTable[h0 & 0xffff], h1c);
     if (cur <= 0.0f) {
         if (copy)
             f970 = t->f664;

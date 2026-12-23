@@ -1,0 +1,3 @@
+00662e10	100.0	153	7	/O2 /Gy /EHsc /arch:SSE2	improved from 85.0%: MATCH. Tn(count) in the first test (no-code knob, noted), positions copied straight from machines[i + 1]; constcheck and refcheck OK (704 variants)
+007d46b0	100.0	125	6	/O2 /Gy /EHsc /arch:SSE2	improved from 81.1%: MATCH. barrier after the loads of handle and value (no-code knob, noted); constcheck and refcheck OK (564 variants)
+008eafd0	100.0	104	4	/O2 /Gy /EHsc /arch:SSE2	improved from 3.6%: MATCH. nested by-value select helper against a global zero constant; constcheck and refcheck OK (521 variants)

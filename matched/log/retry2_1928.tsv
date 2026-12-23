@@ -1,0 +1,3 @@
+00a693e0	98.5	227	8	/O2 /Gy /GS- /EHs-c-	improved from 3.6%: stock Havok transform inlines with J_ (no-code knob, noted); left: one operand order, y = p * v.y is fld v.y / fmul p in ours; twin of 00a570e0 (905 variants)
+00b7f4bf	100.0	209	10	/O1 /Gy	improved from 34.8%: MATCH. lock object with destructor, one hr variable, size taken from the table count again; constcheck and refcheck OK (968 variants)
+00b99f33	49.5	213	9	/O1 /Gy	improved from 21.0%: body right; left: original spills this at entry and puts the E_INVALIDARG block in the middle (888 variants)

@@ -1,0 +1,3 @@
+004174a0	100.0	211	7	/O2 /Gy /EHsc	improved from 19.6%: MATCH. constructor built from the member classes of 00457720; barrier before the f24 store (no-code knob, noted); constcheck and refcheck OK (504 variants)
+008cb5a0	90.2	245	5	/O2 /Gy /EHsc /arch:SSE2	improved from 56.7%: barriers (no-code knob, noted) give the reloads of dir.y and dir.z; left: two conversions of dir.x scheduled later (991 variants)
+00ab4d20	100.0	5	1	/O2 /Gy	unchanged: already MATCH

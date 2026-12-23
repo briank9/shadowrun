@@ -1,4 +1,4 @@
-// STATUS: 95.5% (332/332B, COMPILER: 1310; single return pEntry merged empty/not-found paths, ecx/edx swap in PushBack)
+// STATUS: MATCH
 // FUNCTION: 009a01f0
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
@@ -13,7 +13,7 @@ extern void* __cdecl Wrap_AkMalloc_009c7590(unsigned long uSize, long poolId);
 
 struct GlobalCtx {
     unsigned char pad0[0x78];
-    unsigned long m_u78;
+    unsigned long m_u78; __forceinline unsigned long Get() const { return m_u78; }
 };
 
 extern GlobalCtx* g_pCtx; // 0x195ae30
@@ -49,13 +49,7 @@ struct EntryVec {
 
     void Vec_RemoveDword(PoolEntry* p);
     void PushBack(PoolEntry* p) {
-        if ((unsigned long)(m_pEnd - m_pBegin) < m_uCap) {
-            PoolEntry** pSlot = m_pEnd;
-            m_pEnd = pSlot + 1;
-            if (pSlot) {
-                *pSlot = p;
-            }
-        }
+        if ((unsigned long)(m_pEnd - m_pBegin) < m_uCap) { PoolEntry** pSlot = m_pEnd; m_pEnd = pSlot + 1; if (pSlot) *pSlot = p; }
     }
 };
 
@@ -72,15 +66,13 @@ struct EntryPool {
 
 PoolEntry* EntryPool::Pool_AcquireEntry(PoolReq* pReq, char bFlag, int nKind) {
     EntryVec* pVec = (nKind == 1) ? &m_vec14 : &m_vec8;
-    PoolEntry* pEntry = 0;
+    PoolEntry* pEntry = 0; 
 
     if ((unsigned long)(pVec->m_pEnd - pVec->m_pBegin) < m_uMax) {
         PoolEntry* pRaw = (PoolEntry*)Wrap_AkMalloc_009c7590(0x3c, m_poolId);
-        if (pRaw) {
-            pEntry = pRaw->Obj_InitBaseVtblZero();
-        }
+        pEntry = pRaw ? pRaw->Obj_InitBaseVtblZero() : 0;
     } else {
-        float fMax = 0.0f;
+        float fMax = 0.0f; 
         for (PoolEntry** pp = pVec->m_pBegin; pp != pVec->m_pEnd; ++pp) {
             if ((*pp)->m_fWeight > fMax) {
                 fMax = (*pp)->m_fWeight;
@@ -100,7 +92,7 @@ PoolEntry* EntryPool::Pool_AcquireEntry(PoolReq* pReq, char bFlag, int nKind) {
             Serialize_SwapTypedField(pReq->m_uType & 0xffff, &pReq->m_8, &pReq->m_c);
         }
 
-        if (pEntry->Param_ReadTypedRangeValue(pReq, g_pCtx->m_u78) != 2) {
+        if (pEntry->Param_ReadTypedRangeValue(pReq, g_pCtx->Get()) != 2) {
             pVec->PushBack(pEntry);
             if (bFlag) {
                 pEntry->m_u34 = 1;
@@ -108,8 +100,7 @@ PoolEntry* EntryPool::Pool_AcquireEntry(PoolReq* pReq, char bFlag, int nKind) {
         } else {
             pEntry->Obj_FreeBufferAndReset();
             delete pEntry;
-            AK::MemoryMgr::Free(m_poolId, pEntry);
-            pEntry = 0;
+            AK::MemoryMgr::Free(m_poolId, pEntry); pEntry = 0;
         }
     }
     return pEntry;
