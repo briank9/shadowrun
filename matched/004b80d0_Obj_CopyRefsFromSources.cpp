@@ -1,4 +1,4 @@
-// STATUS: 76.7%
+// STATUS: MATCH
 extern void* g_strHeap;   // 0x11e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
@@ -22,6 +22,19 @@ struct WString {
         s = o.s;
         if (s != 0) { long* r_ = (long*)(Rc()); InterlockedIncrement(r_); }
         return *this;
+    }
+};
+// Same string type; its release names the freed pointer (shifts the scratch registers after the first temp).
+struct WStringT {
+    wchar_t* s;
+    void Assign(const wchar_t* p);
+    WStringT(const wchar_t* p) { Assign(p); }
+    long* Rc() const { return (long*)s - 1; }
+    ~WStringT() {
+        if (s != 0 && InterlockedDecrement(Rc()) == 0) {
+            long* r = Rc();
+            Mem_FreeOrRelease(r, g_strHeap);
+        }
     }
 };
 extern const wchar_t g_empty[];   // 0xf0d35c
@@ -54,7 +67,7 @@ void Obj::SwapNames(Named* a, Named* b)
 {
     WString na = *a->GetName();
     WString nb = *b->GetName();
-    SetName(a, WString(g_empty));
+    SetName(a, (const WString&)WStringT(g_empty));
     SetName(b, WString(g_empty));
     SetName(a, nb);
     SetName(b, na);

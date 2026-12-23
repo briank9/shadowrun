@@ -1,0 +1,2 @@
+00a91ee0	100.0	81	4	/O2 /Gy	improved from 11.4%: port of MATCH sisters 00a91be0/00a91730 (getPenetrations shape, early out on collector flag at +4); setAdd4(translation, tb) argument order fixed the last fld/fadd pair
+00781f80	100.0	2380	32	default	improved from 93.1%: shared c=-1 store after the if/else (instead of one per arm) + one dead aliased store slots[s1].value = slots[slot].c (s1 = copy of slot) before the real store: gives slot one extra use without code, order this/code/slot/l. About 20 sink batches and 2 knobs runs
