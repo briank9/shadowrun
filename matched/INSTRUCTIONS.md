@@ -3725,3 +3725,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - /O1 menu code with `xor eax,eax; inc eax` after `sub eax,K; jne` where SP1 gives only `inc eax` -> `// COMPILER: RTM`, and take out the SP1 workaround (00b9f645: the `default:` block with a barrier; 00b9011f: `int rev = (data->flags >> 1) & 1;` before `bHandled = 1` in the Tab case).
 - When you script the test, look for a line that STARTS with `// COMPILER: RTM`: notes often mention the words, and then you test SP1 by mistake.
 - No RTM compiler? Do not claim functions whose notes show the RTM sign; say so in the pull request, and the maintainer runs them.
+
+## LESSONS: MOTOR CHAIN AND CONTACT SETUP (Dec 23; 00bec940 5.8 -> 98.9%, 00c1bb70 9.8 -> 91.8%, 00bf5d30 27.4 -> 42.8%)
+- Per-row pointer reused in the inner loop -> `rowI = &rows[3 * i]` in the outer loop, then `rowI[j]`. Swapped fmul operands in repeated blocks -> make the block an inline function (00bec940).
+- The same math with different operand order in two places -> two separate helpers. Loop over two bodies with a base pointer into the output -> `out.side[n]` by index, body pointer switched at the loop end (00c1bb70).
+- `[edx+ebx+off]` with a reloaded index -> the inline helper takes `(s, i, j)` and indexes inside; `[edi+off]` -> a reference or pointer was passed in (00bf5d30).
+- Late `lea ebx,[edx+ebx+10h]` before a vector's use -> declare the reference one step early, before a store through another pointer.
+- Frame too big in 16-byte steps, a scalar at +0xC inside a vector-sized gap -> a named local sits between aligned vectors; read `s.m_velocities[i + 1]` directly instead of through a local pointer (00bf5d30).
+- OPEN, matched/scratch/hard_havok11/notes.md: 00bec940 slots of i and j, two store orders (a23b.cpp has them right but swaps 4 z products); 00c1bb70 78 rows of x87 order; 00bf5d30 continue from b14_0.cpp (114 masked rows, frame 0x1d4 against 0x1c4).
