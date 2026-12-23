@@ -1,0 +1,1 @@
+008feca0	65.6	7200	35	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 37.5%: /EHsc not /EHa, corners and vectors filled per field, base copy of the tint, Hud() getter for GetColor, noalias on Length and Measure, local struct with a spare member for the stack layout (knob). 12 masked instructions left. Seconds and compiles estimated

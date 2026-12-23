@@ -1,4 +1,7 @@
-// STATUS: 49.9% Hit flag spilled to the stack, steep pointer retained in EDI. Subsequent stack offsets and scheduling differ.
+// STATUS: MATCH
+// NOTE: the if/else with a _ReadWriteBarrier in both arms emits no code; it is one extra use of found, which gives it bl.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -53,7 +56,8 @@ bool Phys_ProcessTraceResult(const Vec3* origin, int type, int hull, float radiu
     *extra = 0;
     *supported = 0;
     bool found = false;
-    Entry* entries = g_world->holder->entries;
+    Holder* h = g_world->holder;
+    Entry* entries = h->entries;
     float configHeight = entries[IsBigType(type)].height;
     RayWorld* world = g_rayWorld;
     Vec3 start(*origin);
@@ -66,6 +70,7 @@ bool Phys_ProcessTraceResult(const Vec3* origin, int type, int hull, float radiu
     Vec3 normal;
     int count = 0;
     for (int i = 8; i >= 0; --i) {
+        if (found) _ReadWriteBarrier(); else _ReadWriteBarrier();
         int dx, dz;
         GridOffset(i, &dx, &dz);
         Vec3 a(*origin);
@@ -140,7 +145,7 @@ bool Phys_ProcessTraceResult(const Vec3* origin, int type, int hull, float radiu
         for (float h = 0.0f; h < *distance; h += 0.1f) {
             Vec3 p(base);
             p.y += h;
-            if (Physics_ClosestContactTest(&p, type, contact, *slope, found == true)) {
+            if (Physics_ClosestContactTest(&p, type, contact, *slope, found)) {
                 if (h > 0.0f) {
                     Vec4 from, to;
                     Struct_CopyWithZeroTail(&from, &p);

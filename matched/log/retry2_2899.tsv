@@ -1,0 +1,1 @@
+005fe840	100.0	600	6	default	improved from 49.9%: MATCH. found passed directly (not found == true), one no-code use of found in the loop gives it bl, Holder* and entries as named locals. Seconds estimated

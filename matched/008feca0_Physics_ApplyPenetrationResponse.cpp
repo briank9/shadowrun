@@ -1,6 +1,10 @@
-// STATUS: 37.5%
-// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
+// STATUS: 65.6%
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // HUD marker projection, screen-edge arrow, labels and flashing icon tint.
+// NOTE: matching knobs, not known source: __declspec(noalias) on Vec2::Length, Vec3::Length and Measure, and the
+// local struct "work" with a spare 8-byte member, which only reproduces the stack layout.
+// NOTE: still different: slots of delta and the angle temporaries (8 bytes apart, swapped), the delta.x load order,
+// operand order of the g/b/a flash sums, and the anchor reading position with movss + cvtps2pd.
 #include <math.h>
 #pragma intrinsic(fabs)
 
@@ -9,7 +13,12 @@ struct Vec2 {
     Vec2() {}
     Vec2(float a, float b) : x(a), y(b) {}
     Vec2& operator+=(const Vec2& v) { x += v.x; y += v.y; return *this; }
-    Vec2 operator+(const Vec2& v) const { return Vec2(x + v.x, y + v.y); }
+    Vec2 operator+(const Vec2& v) const { Vec2 r; r.x = x + v.x; r.y = y + v.y; return r; }
+    Vec2& operator-=(const Vec2& v) { x -= v.x; y -= v.y; return *this; }
+    float Angle() const { if (x != 0) return atan2f(y, x); return y < 0 ? 0.0f : 3.1415927f; }
+    void Set(float a, float b) { x = a; y = b; }
+    void Add(const Vec2& a, const Vec2& b) { x = a.x + b.x; y = a.y + b.y; }
+    void Sub(const Vec2& a, const Vec2& b) { x = a.x - b.x; y = a.y - b.y; }
     Vec2 operator-(const Vec2& v) const { return Vec2(x - v.x, y - v.y); }
     void ToEdge() {
         float ax = fabsf(x), ay = fabsf(y);
@@ -22,7 +31,8 @@ struct Vec2 {
         y = c*y + s*x;
         x = a;
     }
-    float Length() const; // 008fd430
+    Vec2 Rotated(float c, float s) const { return Vec2(c*x - s*y, c*y + s*x); }
+    __declspec(noalias) float Length() const; // 008fd430
 };
 struct Vec3 {
     float x, y, z;
@@ -30,8 +40,8 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
     void operator+=(const Vec3& v) { x += v.x; y += v.y; z += v.z; }
-    Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
-    float Length() const; // 004a9050
+    Vec3 operator-(const Vec3& v) const { Vec3 r; r.x = x - v.x; r.y = y - v.y; r.z = z - v.z; return r; }
+    __declspec(noalias) float Length() const; // 004a9050
 };
 struct Color {
     float r, g, b, a;
@@ -97,7 +107,7 @@ struct HUD {
     char pad465[0x484 - 0x465];
     Vec2 center;
     const Color& GetColor(int);
-    void Measure(int, const Text&, Vec2&, float);
+    __declspec(noalias) void Measure(int, const Text&, Vec2&, float);
     void Draw(int, const Vec2&, const Text&, const Color&, int, float);
 };
 struct Sprite {
@@ -112,6 +122,8 @@ struct Layers {
     int field0;
     Sprite** items;
     int Count() const;
+    Sprite* At(int i) const { return items[i]; }
+    Sprite*& operator[](int i) { return items[i]; }
 };
 struct Icon {
     Vec2 textOffset, offset;
@@ -131,6 +143,7 @@ struct Marker {
 struct MarkerRenderer {
     char pad[0x18];
     HUD* hud;
+    HUD* Hud() const { return hud; }
     char pad1c[0xc4 - 0x1c];
     Icon** icons;
     char padc8[0xd4 - 0xc8];
@@ -140,6 +153,8 @@ struct MarkerRenderer {
     void Render(Marker* marker, int);
 };
 
+inline float AngleOf(const Vec2& v) { return v.x != 0 ? atan2f(v.y, v.x) : (v.y < 0 ? 0.0f : 3.1415927f); }
+inline void DrawOne(Sprite* s, const Vec2& p, const Color& t, HUD* h) { s->Build(p, g_scale, t, 0, 0, h, -1.0f); }
 // FUNCTION: 008feca0
 void MarkerRenderer::Render(Marker* marker, int) {
     if (!marker) return;
@@ -172,27 +187,30 @@ void MarkerRenderer::Render(Marker* marker, int) {
         pos.z = obj->world.position.z;
     }
     pos += marker->offset;
-    Vec3 lo, hi, projected;
-    Vec2 ndc;
+    Vec3 lo, hi;
+    struct { Color tint; float spare[2]; Vec2 ndc; Vec2 a; Vec2 position; } work;
+
     bool behind = false;
     if (camera->ProjectPoint(pos, lo, hi)) {
-        ndc.x = hi.x; ndc.y = hi.y;
+        work.ndc.x = hi.x; work.ndc.y = hi.y;
         // The original tests both opposing bounds on each axis.
-        if (ndc.x < -1.0f && ndc.x > 1.0f && ndc.y < -1.0f && ndc.y > 1.0f)
-            ndc.ToEdge();
+        if (work.ndc.x < -1.0f && work.ndc.x > 1.0f && work.ndc.y < -1.0f && work.ndc.y > 1.0f)
+            work.ndc.ToEdge();
     } else {
+        Vec3 projected;
         camera->Project(pos, projected);
-        ndc.x = -projected.x; ndc.y = -projected.y;
-        ndc.ToEdge();
+        work.ndc.x = -projected.x; work.ndc.y = -projected.y;
+        work.ndc.ToEdge();
         behind = true;
     }
 
     Vec2 edge;
-    edge = viewport->ConvertNdcToScreen(ndc);
-    Vec2 delta;
-    delta.x = edge.x - hud->center.x;
-    delta.y = edge.y - hud->center.y;
+    edge = viewport->ConvertNdcToScreen(work.ndc);
     bool clipped = false;
+    const Vec2& c = hud->center;
+    Vec2 delta;
+    delta.x = edge.x - c.x;
+    delta.y = edge.y - c.y;
     float length = delta.Length();
     float angle = delta.x != 0 ? atan2f(delta.y, delta.x) : (delta.y < 0 ? 0.0f : 3.1415927f);
     edge = Zero();
@@ -201,19 +219,21 @@ void MarkerRenderer::Render(Marker* marker, int) {
         delta.y = sinf(angle) * length;
         delta.x = cosf(angle) * length;
         edge.y = sinf(angle) * (length + 32.0);
-        edge.x = cosf(angle) * (length + 32.0);
         clipped = true;
+        edge.x = cosf(angle) * (length + 32.0);
     }
     delta += hud->center;
     edge += hud->center;
-    Vec2 position = delta + icon->offset;
+
+    work.position.Add(icon->offset, delta);
     edge += icon->offset;
     int count = icon->layers.Count();
-    Color tint;
+
     if (marker->tint == DefaultColor())
-        tint = hud->GetColor(icon->layers.items[0]->colorId);
+        work.tint = Hud()->GetColor(icon->layers.items[0]->colorId);
     else
-        tint = marker->tint;
+        { work.tint.r = marker->tint.r; work.tint.g = marker->tint.g; work.tint.b = marker->tint.b; work.tint.a = marker->tint.a; }
+    Color base(work.tint);
     if (marker->duration > 0.0) {
         double elapsed = g_timer->now - marker->start;
         if (elapsed < marker->duration) {
@@ -222,31 +242,35 @@ void MarkerRenderer::Render(Marker* marker, int) {
             float k = (float)(fraction - cycle);
             if (cycle & 1) k = 1.0 - k;
             float w = 1.0 - k;
-            tint.r = marker->flash.r * k + w * tint.r;
-            tint.g = marker->flash.g * k + tint.g * w;
-            tint.b = marker->flash.b * k + tint.b * w;
-            tint.a = marker->flash.a * k + tint.a * w;
+            work.tint.r = marker->flash.r * k + w * work.tint.r;
+            work.tint.g = marker->flash.g * k + work.tint.g * w;
+            work.tint.b = marker->flash.b * k + work.tint.b * w;
+            work.tint.a = marker->flash.a * k + work.tint.a * w;
         }
     }
     for (int i = 0; i < count; ++i)
-        icon->layers.items[i]->Build(position, g_scale, tint, 0, 0, hud, -1.0f);
+        icon->layers.items[i]->Build(work.position, g_scale, work.tint, 0, 0, hud, -1.0f);
 
-    Vec2 anchor = icon->textOffset + position;
+    Vec2 anchor;
+    anchor.x = icon->textOffset.x + work.position.x;
+    anchor.y = icon->textOffset.y + work.position.y;
     if (clipped) {
         Sprite* sprite = arrow;
         float half = sprite->width * 0.5;
-        Vec2 a(-half, -half), b(-half, half), c(half, half), d(half, -half);
+
+        Vec2 b, c, d;
+        work.a.x = -half; work.a.y = -half; b.x = -half; b.y = half; c.x = half; c.y = half; d.x = half; d.y = -half;
         float rotation = angle + 3.1415927f;
         float sn = sinf(rotation), cs = cosf(rotation);
-        a.Rotate(cs, sn);
-        b.Rotate(cs, sn);
-        c.Rotate(cs, sn);
-        d.Rotate(cs, sn);
-        a += edge;
-        b += edge;
-        c += edge;
-        d += edge;
-        sprite->BuildQuad(a, b, c, d, tint, hud, -1.0f);
+        Vec2 ra = work.a.Rotated(cs, sn);
+        Vec2 rb = b.Rotated(cs, sn);
+        Vec2 rc = c.Rotated(cs, sn);
+        Vec2& rd = work.a; rd.x = cs*d.x - sn*d.y; rd.y = cs*d.y + sn*d.x;
+        ra += edge;
+        rb += edge;
+        rc += edge;
+        rd += edge;
+        sprite->BuildQuad(ra, rb, rc, rd, work.tint, hud, -1.0f);
         return;
     }
 
@@ -254,18 +278,22 @@ void MarkerRenderer::Render(Marker* marker, int) {
         Vec2 size;
         hud->Measure(2, marker->label, size, 1.0f);
         if (marker->labelTint == DefaultColor())
-            hud->Draw(2, anchor, marker->label, tint, 0, 1.0f);
+            hud->Draw(2, anchor, marker->label, base, 0, 1.0f);
         else
             hud->Draw(2, anchor, marker->label, marker->labelTint, 0, 1.0f);
         anchor.y += size.y - 4.0;
     }
     if (marker->showRange) {
         Text distance;
-        Format(&distance, L"%.1fm", (pos - view.position).Length());
+        Vec3 away;
+        away.x = pos.x - view.position.x;
+        away.y = pos.y - view.position.y;
+        away.z = pos.z - view.position.z;
+        Format(&distance, L"%.1fm", away.Length());
         distance.LocalizeDecimalSeparator();
         hud->Measure(2, distance, edge, 1.0f);
         if (marker->rangeTint == DefaultColor())
-            hud->Draw(2, anchor, distance, tint, 0, 1.0f);
+            hud->Draw(2, anchor, distance, work.tint, 0, 1.0f);
         else
             hud->Draw(2, anchor, distance, marker->rangeTint, 0, 1.0f);
     }
