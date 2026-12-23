@@ -3815,3 +3815,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `movdqa` constant copy into a local vector -> `*(hkQuadReal*)&v = constant`. `mulsd` operands swapped everywhere -> accessor form and total symbol count modulo 32 (00624010, 00626b60).
 - setl/sub/and on a counter -> `count = MaxI(count, 0)`. Dot products out of order -> term order y, z, x with the vector component on the left (008f7160).
 - OPEN, matched/scratch/hard_ragdoll/notes.md: 00624010 all 1,066 instructions right, frame 0x208 instead of 0x1f8 (poseA 0x10 too high); 00626b60 quaternion product and normalize; 008f7160 frame 0x3c8 instead of 0x3f8, `below` block out of line.
+
+## LESSONS: BIG REVERB (Dec 23; cl 13.10; 009e52f0 42.2 -> 94.4%, 009f8040 32.6 -> 61.9%, 009e64e0 34.4 -> 58.1%, 009e7930 30.2 -> 57.2%, 009e99e0 11.4 -> 36.7%, 009fa290 14.9 -> 32.5%)
+- SSE operand roles in unrolled loops vary with period 8 -> number of locals of the OUTER function (locals of inlined members do not count). Scan with dummies for diagnosis only, then use natural locals: ramp targets, `ppData`, `bLast` (009e52f0, 009e7930).
+- Order of the `add reg,4` pointer increments -> order in which the pointers are first defined (009e52f0). Right-channel base register -> local `r = i + 8` at the top of the loop (009e64e0).
+- `cmp; jb; mov reg,400h` -> `x < 0x400 ? x : 0x400`; `cmovae` after a copy -> `if (a >= b) a = b;`. DC filter -> reuse one local, `f = coeff*memY; f += diff;` (009e7930).
+- `jae FAST; test n,n; mov edi,esi; mov [run],edi; jbe` -> `if (uAvail < n) { uRun = uAvail; for (...) } else { uRun = n; do ... while (--uRun); }` (009e7930).
+- 009f8040 and 009fa290 read their tap gains from 0x0110c8a8, not 0x0110c858. constcheck.py checks nothing below a byte match: compare tables with the listing by hand.
+- OPEN, matched/scratch/hard_reverb/notes.md (tank.py and big.py generate all four big functions): block placement of the delay line's fast loops, pointer registers of the diffuser.

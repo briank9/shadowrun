@@ -1,228 +1,241 @@
-// STATUS: 42.2% partial (cl 13.10 /arch:SSE; inlined reverb: 8 combs + 4 allpasses; insn-aligned ~55-69%: SSE operand roles, allpass store order, spill slots differ)
+// STATUS: 94.4% partial (cl 13.10 /arch:SSE; only the unrolled loops of combs 1-7 differ: third copy loads the comb value before the gain, one "sub ebp,edx" takes pOut from the stack)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
-template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <xmmintrin.h>
 
-// Freeverb-style reverb: 8 parallel feedback combs (first one stores, the rest
-// accumulate) followed by 4 serial allpasses (coefficient 0.7).
-struct CAkReverb {
-    unsigned m_0;
-    unsigned m_uSize;          // +0x04
-    unsigned m_8;
-    unsigned m_c;
-    float* m_pCombStart[8];    // +0x10
-    float* m_pCombEnd[8];      // +0x30
-    float* m_pCombCur[8];      // +0x50
-    float m_f70[8];            // +0x70
-    float m_fCombIn[8];        // +0x90
-    float m_fCombFb[8];        // +0xb0
-    unsigned m_d0[6];          // +0xd0
-    float* m_pApStart[4];      // +0xe8
-    float* m_pApEnd[4];        // +0xf8
-    float* m_pApCur[4];        // +0x108
+struct MonoCombTank {
+    unsigned long m_uSampleRate;         // +0x00
+    unsigned long m_uBlock;              // +0x04
+    float* m_pCombMem;                   // +0x08
+    unsigned long m_uCombBytes;          // +0x0c
+    float* m_pCombStart[8];              // +0x10
+    float* m_pCombEnd[8];                // +0x30
+    float* m_pCombCur[8];                // +0x50
+    unsigned long m_uCombLen[8];         // +0x70
+    float m_fCombIn[8];                  // +0x90
+    float m_fCombFeedback[8];            // +0xb0
+    unsigned long m_uAllPassLen[4];      // +0xd0
+    float* m_pAllPassMem;                // +0xe0
+    unsigned long m_uAllPassBytes;       // +0xe4
+    float* m_pAllPassStart[4];           // +0xe8
+    float* m_pAllPassEnd[4];             // +0xf8
+    float* m_pAllPassCur[4];             // +0x108
 
-    void Process(float* in, float* out, unsigned n, bool bNoPrefetch);
+    void Process(float* pIn, float* pOut, unsigned long uNumFrames, bool bSkipPrefetch);
 };
 
-
-static __forceinline void CombStore(float*& in, float*& out, float*& cur, unsigned n, float g0, float g1) {
-    for (unsigned i = 0; i < n; ++i) {
-        float v = *in * g0;
-        v += g1 * *cur;
-        *cur = v;
-        *out = v;
-        ++in; ++out; ++cur;
+static __forceinline void CombAdd(float*& pI, float*& pO, float*& pC, unsigned long uFrames, float fIn, float fFb) {
+    for (unsigned long i = 0; i < uFrames; ++i) {
+        float f = *pI * fIn + *pC * fFb;
+        *pC = f;
+        float fO = f;
+        *pO += fO;
+        ++pO; ++pI; ++pC;
     }
 }
 
-static __forceinline void CombStoreB(float*& in, float*& out, float*& cur, unsigned n, float g0, float g1) {
-    for (unsigned i = 0; i < n; ++i) {
-        float v = *in * g0 + g1 * *cur;
-        *cur = v;
-        *out = v;
-        ++out; ++in; ++cur;
+static __forceinline void RunAllPass(float*& pB, float*& pC, unsigned long uFrames, float fG) {
+    for (unsigned long i = 0; i < uFrames; ++i) {
+        float fX = *pB;
+        float& rIn = pC[0];
+        float fY = (fX - pC[1]) * fG + rIn;
+        rIn = fX;
+        pC[1] = fY;
+        *pB = fY;
+        ++pB;
+        pC += 2;
     }
 }
 
-static __forceinline void CombAdd(float*& in, float*& out, float*& cur, unsigned n, float g0, float g1) {
-    for (unsigned i = 0; i < n; ++i) {
-        float v = *cur * g1;
-        v += *in * g0;
-        *cur = v;
-        *out = *out + v;
-        ++in; ++out; ++cur;
-    }
-}
-
-static __forceinline void AllPassRun(float*& buf, float*& cur, unsigned n, float k) {
-    for (unsigned i = 0; i < n; ++i) {
-        float x = *buf;
-        float y = (x - cur[1]) * k + cur[0];
-        { float& q = cur[0]; q = x; }
-        cur[1] = y;
-        *buf = y;
-        ++buf;
-        cur += 2;
-    }
-}
-
+// DOES: [Audio] One block of the mono reverb tank: eight parallel feedback combs (the first writes the
+//       output, the other seven add to it), then four allpasses in series (gain 0.7) over the
+//       output. Prefetches the next block of the delay lines unless told to skip it.
+// NAME: MonoCombTank::Process
 // FUNCTION: 009e52f0
-void CAkReverb::Process(float* in, float* out, unsigned n, bool bNoPrefetch) {
-    if (!bNoPrefetch) {
-        unsigned bytes = m_uSize * 4;
-        for (int i = 0; i < 8; ++i)
-            {
-                const char* s = (const char*)m_pCombStart[i];
-                const char* p = (const char*)m_pCombCur[i] + bytes;
-                if (p >= (const char*)m_pCombEnd[i]) p = (const char*)m_pCombStart[i];
-                unsigned lim = bytes; if (lim >= 0x400) lim = 0x400;
-                unsigned a = (unsigned)((const char*)m_pCombEnd[i] - p);
-                if (a >= lim) a = lim;
-                for (unsigned o = 0; o < a; o += 0x20) _mm_prefetch(p + o, _MM_HINT_NTA);
-                if (a < lim) {
-                    unsigned b = (unsigned)((const char*)m_pCombEnd[i] - s);
-                    unsigned r = lim - a;
-                    if (b >= r) b = r;
-                    for (unsigned o = 0; o < b; o += 0x20) _mm_prefetch(p + o, _MM_HINT_NTA);
-                }
+void MonoCombTank::Process(float* pIn, float* pOut, unsigned long uNumFrames, bool bSkipPrefetch) {
+    unsigned long i;
+    if (!bSkipPrefetch) {
+        for (i = 0; i < 8; ++i) {
+            const char* p = (const char*)m_pCombCur[i] + m_uBlock * sizeof(float);
+            if (p >= (const char*)m_pCombEnd[i]) p = (const char*)m_pCombStart[i];
+            const char* pS = (const char*)m_pCombStart[i];
+            unsigned long uMax = m_uBlock * sizeof(float) < 0x400 ? m_uBlock * sizeof(float) : 0x400;
+            unsigned long uEnd = (const char*)m_pCombEnd[i] - p;
+            unsigned long uFirst = uEnd < uMax ? uEnd : uMax;
+            unsigned long j;
+            for (j = 0; j < uFirst; j += 32) _mm_prefetch(p + j, _MM_HINT_NTA);
+            if (uFirst < uMax) {
+                unsigned long uSecond = (const char*)m_pCombEnd[i] - pS;
+                unsigned long uRun = uSecond < uMax - uFirst ? uSecond : uMax - uFirst;
+                for (j = 0; j < uRun; j += 32) _mm_prefetch(p + j, _MM_HINT_NTA);
             }
+        }
     }
     {
-        float* pOut = out;
-        float* end = m_pCombEnd[0];
-        float* cur = J_(m_pCombCur[0]);
-        float* pIn = in;
-        float g0 = m_fCombIn[0];
-        float g1 = m_fCombFb[0];
-        unsigned avail = (unsigned)(end - cur);
-        if (avail >= n) {
-            CombStore(pIn, pOut, cur, n, g0, g1);
-        } else {
-            CombStore(pIn, pOut, cur, avail, g0, g1);
-            if (cur >= end) cur = m_pCombStart[0];
-            unsigned todo = n - avail;
-            unsigned a2 = (unsigned)(end - cur);
-            if (a2 >= todo) a2 = todo;
-            CombStoreB(pIn, pOut, cur, a2, g0, g1);
-        }
-        m_pCombCur[0] = cur;
-    }
-    for (int c = 1; c < 8; ++c) {
-        float* cur = m_pCombCur[c];
-        float g0 = m_fCombIn[c];
-        float* end = m_pCombEnd[c];
-        float g1 = m_fCombFb[c];
-        float* pOut = out;
-        float* pIn = in;
-        unsigned avail = (unsigned)(end - cur);
-        if (avail >= n) {
-            avail = n;
-            CombAdd(pIn, pOut, cur, avail, g0, g1);
-        } else {
-            CombAdd(pIn, pOut, cur, avail, g0, g1);
-            if (cur >= end) cur = m_pCombStart[c];
-            unsigned todo = n - avail;
-            unsigned a2 = (unsigned)(end - cur);
-            if (a2 >= todo) a2 = todo;
-            CombAdd(pIn, pOut, cur, a2, g0, g1);
-        }
-        m_pCombCur[c] = cur;
-    }
-    if (!bNoPrefetch) {
-        unsigned bytes = m_uSize * 8;
-        for (int i = 0; i < 4; ++i)
-            {
-                const char* s = (const char*)m_pApStart[i];
-                const char* p = (const char*)m_pApCur[i] + bytes;
-                if (p >= (const char*)m_pApEnd[i]) p = (const char*)m_pApStart[i];
-                unsigned lim = bytes; if (lim >= 0x400) lim = 0x400;
-                unsigned a = (unsigned)((const char*)m_pApEnd[i] - p);
-                if (a >= lim) a = lim;
-                for (unsigned o = 0; o < a; o += 0x20) _mm_prefetch(p + o, _MM_HINT_NTA);
-                if (a < lim) {
-                    unsigned b = (unsigned)((const char*)m_pApEnd[i] - s);
-                    unsigned r = lim - a;
-                    if (b >= r) b = r;
-                    for (unsigned o = 0; o < b; o += 0x20) _mm_prefetch(p + o, _MM_HINT_NTA);
-                }
+        float fIn = m_fCombIn[0];
+        float* pC = m_pCombCur[0];
+        float* pEnd = m_pCombEnd[0];
+        float fFb = m_fCombFeedback[0];
+        float* pI = pIn;
+        float* pO = pOut;
+        unsigned long uAvail = pEnd - pC;
+        unsigned long uRun = uAvail;
+        if (uNumFrames <= uAvail) uRun = uNumFrames;
+        if (uRun == uNumFrames) {
+            for (unsigned long k = 0; k < uRun; ++k) {
+                float f = *pI;
+                f *= fIn;
+                f += *pC * fFb;
+                *pC = f;
+                *pO = f;
+                ++pO; ++pI; ++pC;
             }
+            m_pCombCur[0] = pC;
+        } else {
+            for (unsigned long k = 0; k < uRun; ++k) {
+                float f = *pI;
+                f *= fIn;
+                f += *pC * fFb;
+                *pC = f;
+                *pO = f;
+                ++pO; ++pI; ++pC;
+            }
+            if (pC >= pEnd) pC = m_pCombStart[0];
+            unsigned long uRest = pEnd - pC;
+            if (uRest >= uNumFrames - uRun) uRest = uNumFrames - uRun;
+            for (unsigned long k = 0; k < uRest; ++k) {
+                float f = *pI;
+                f *= fIn;
+                f += *pC * fFb;
+                *pC = f;
+                *pO = f;
+                ++pO; ++pI; ++pC;
+            }
+            m_pCombCur[0] = pC;
+        }
+    }
+    for (i = 1; i < 8; ++i) {
+        float* pO = pOut;
+        float* pI = pIn;
+        float fIn = m_fCombIn[i];
+        float* pC = m_pCombCur[i];
+        float* pEnd = m_pCombEnd[i];
+        float fFb = m_fCombFeedback[i];
+        unsigned long uAvail = pEnd - pC;
+        unsigned long uRun = uAvail;
+        if (uNumFrames <= uAvail) uRun = uNumFrames;
+        if (uRun == uNumFrames) {
+            CombAdd(pI, pO, pC, uRun, fIn, fFb);
+            m_pCombCur[i] = pC;
+        } else {
+            CombAdd(pI, pO, pC, uRun, fIn, fFb);
+            if (pC >= pEnd) pC = m_pCombStart[i];
+            unsigned long uRest = pEnd - pC;
+            if (uRest >= uNumFrames - uRun) uRest = uNumFrames - uRun;
+            CombAdd(pI, pO, pC, uRest, fIn, fFb);
+            m_pCombCur[i] = pC;
+        }
+    }
+    if (!bSkipPrefetch) {
+        for (i = 0; i < 4; ++i) {
+            const char* p = (const char*)m_pAllPassCur[i] + m_uBlock * 2 * sizeof(float);
+            if (p >= (const char*)m_pAllPassEnd[i]) p = (const char*)m_pAllPassStart[i];
+            const char* pS = (const char*)m_pAllPassStart[i];
+            unsigned long uMax = m_uBlock * 2 * sizeof(float);
+            if (uMax >= 0x400) uMax = 0x400;
+            unsigned long uEnd = (const char*)m_pAllPassEnd[i] - p;
+            unsigned long uFirst = uEnd < uMax ? uEnd : uMax;
+            unsigned long j;
+            for (j = 0; j < uFirst; j += 32) _mm_prefetch(p + j, _MM_HINT_NTA);
+            if (uFirst < uMax) {
+                unsigned long uSecond = (const char*)m_pAllPassEnd[i] - pS;
+                unsigned long uRun = uSecond < uMax - uFirst ? uSecond : uMax - uFirst;
+                for (j = 0; j < uRun; j += 32) _mm_prefetch(p + j, _MM_HINT_NTA);
+            }
+        }
     }
     {
-        float* cur = J_(m_pApCur[0]);
-        float* end = m_pApEnd[0];
-        float* buf = out;
-        unsigned chunk = (unsigned)(end - cur) >> 1;
-        if (chunk >= n) {
-            AllPassRun(buf, cur, n, 0.7f);
+        float* pB = pOut;
+        float* pC = m_pAllPassCur[0];
+        float* pEnd = m_pAllPassEnd[0];
+        unsigned long uAvail = (unsigned long)(pEnd - pC) >> 1;
+        unsigned long uRun = uAvail;
+        if (uNumFrames <= uAvail) uRun = uNumFrames;
+        if (uRun == uNumFrames) {
+            RunAllPass(pB, pC, uRun, 0.7f);
+            m_pAllPassCur[0] = pC;
         } else {
-            for (unsigned total = 0; total < n; ) {
-                AllPassRun(buf, cur, chunk, 0.7f);
-                if (cur >= end) cur = m_pApStart[0];
-                total += chunk;
-                chunk = (unsigned)(end - cur) >> 1;
-                unsigned left = n - total;
-                if (chunk >= left) chunk = left;
+            for (unsigned long uDone = 0; uDone < uNumFrames; ) {
+                RunAllPass(pB, pC, uRun, 0.7f);
+                if (pC >= pEnd) pC = m_pAllPassStart[0];
+                uDone += uRun;
+                uAvail = (unsigned long)(pEnd - pC) >> 1;
+                uRun = uAvail < uNumFrames - uDone ? uAvail : uNumFrames - uDone;
             }
+            m_pAllPassCur[0] = pC;
         }
-        m_pApCur[0] = cur;
     }
     {
-        float* cur = m_pApCur[1];
-        float* end = m_pApEnd[1];
-        float* buf = out;
-        unsigned chunk = (unsigned)(end - cur) >> 1;
-        if (chunk >= n) {
-            AllPassRun(buf, cur, n, 0.7f);
+        float* pB = pOut;
+        float* pC = m_pAllPassCur[1];
+        float* pEnd = m_pAllPassEnd[1];
+        unsigned long uAvail = (unsigned long)(pEnd - pC) >> 1;
+        unsigned long uRun = uAvail;
+        if (uNumFrames <= uAvail) uRun = uNumFrames;
+        if (uRun == uNumFrames) {
+            RunAllPass(pB, pC, uRun, 0.7f);
+            m_pAllPassCur[1] = pC;
         } else {
-            for (unsigned total = 0; total < n; ) {
-                AllPassRun(buf, cur, chunk, 0.7f);
-                if (cur >= end) cur = m_pApStart[1];
-                total += chunk;
-                chunk = (unsigned)(end - cur) >> 1;
-                unsigned left = J_(n - total);
-                if (chunk >= left) chunk = J_(left);
+            for (unsigned long uDone = 0; uDone < uNumFrames; ) {
+                RunAllPass(pB, pC, uRun, 0.7f);
+                if (pC >= pEnd) pC = m_pAllPassStart[1];
+                uDone += uRun;
+                uAvail = (unsigned long)(pEnd - pC) >> 1;
+                uRun = uAvail < uNumFrames - uDone ? uAvail : uNumFrames - uDone;
             }
+            m_pAllPassCur[1] = pC;
         }
-        m_pApCur[1] = cur;
     }
     {
-        float* cur = m_pApCur[2];
-        float* end = m_pApEnd[2];
-        float* buf = out;
-        unsigned chunk = (unsigned)(end - cur) >> 1;
-        if (chunk >= n) {
-            AllPassRun(buf, cur, n, 0.7f);
+        float* pB = pOut;
+        float* pC = m_pAllPassCur[2];
+        float* pEnd = m_pAllPassEnd[2];
+        unsigned long uAvail = (unsigned long)(pEnd - pC) >> 1;
+        unsigned long uRun = uAvail;
+        if (uNumFrames <= uAvail) uRun = uNumFrames;
+        if (uRun == uNumFrames) {
+            RunAllPass(pB, pC, uRun, 0.7f);
+            m_pAllPassCur[2] = pC;
         } else {
-            for (unsigned total = 0; total < n; ) {
-                AllPassRun(buf, cur, chunk, 0.7f);
-                if (cur >= end) cur = m_pApStart[2];
-                total += chunk;
-                chunk = (unsigned)(end - cur) >> 1;
-                unsigned left = J_(n - total);
-                if (chunk >= left) chunk = left;
+            for (unsigned long uDone = 0; uDone < uNumFrames; ) {
+                RunAllPass(pB, pC, uRun, 0.7f);
+                if (pC >= pEnd) pC = m_pAllPassStart[2];
+                uDone += uRun;
+                uAvail = (unsigned long)(pEnd - pC) >> 1;
+                uRun = uAvail < uNumFrames - uDone ? uAvail : uNumFrames - uDone;
             }
+            m_pAllPassCur[2] = pC;
         }
-        PIN_(m_pApCur[2]) = cur;
     }
     {
-        float* cur = m_pApCur[3];
-        float* end = m_pApEnd[3];
-        float* buf = out;
-        unsigned chunk = (unsigned)(end - cur) >> 1;
-        if (chunk >= n) {
-            AllPassRun(buf, cur, n, 0.7f);
+        float* pB = pOut;
+        float* pC = m_pAllPassCur[3];
+        float* pEnd = m_pAllPassEnd[3];
+        unsigned long uAvail = (unsigned long)(pEnd - pC) >> 1;
+        unsigned long uRun = uAvail;
+        if (uNumFrames <= uAvail) uRun = uNumFrames;
+        if (uRun == uNumFrames) {
+            RunAllPass(pB, pC, uRun, 0.7f);
+            m_pAllPassCur[3] = pC;
         } else {
-            for (unsigned total = 0; total < n; ) {
-                AllPassRun(buf, cur, chunk, 0.7f);
-                if (cur >= end) cur = m_pApStart[3];
-                total += chunk;
-                chunk = (unsigned)(end - cur) >> 1;
-                unsigned left = n - total;
-                if (chunk >= left) chunk = left;
+            for (unsigned long uDone = 0; uDone < uNumFrames; ) {
+                RunAllPass(pB, pC, uRun, 0.7f);
+                if (pC >= pEnd) pC = m_pAllPassStart[3];
+                uDone += uRun;
+                uAvail = (unsigned long)(pEnd - pC) >> 1;
+                uRun = uAvail < uNumFrames - uDone ? uAvail : uNumFrames - uDone;
             }
+            m_pAllPassCur[3] = pC;
         }
-        m_pApCur[3] = cur;
     }
 }
