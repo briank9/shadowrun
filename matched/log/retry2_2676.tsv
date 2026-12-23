@@ -1,0 +1,1 @@
+008f23a0	98.4	2425	60	default	improved from 15.4%: all 300 instructions right, only slot order left (orig start,d,e,c; ours e,start,d,c). start copy used only by d, e from *a directly; tail w = *outPoint - *p, late copy of *outPoint; slot structs, unions, var reuse, joins, loops, helper splits do not move e
