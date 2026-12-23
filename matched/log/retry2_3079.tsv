@@ -1,0 +1,1 @@
+006c4c40	100.0	5500	90	default	improved from 10.3%: MATCH, constcheck and refcheck OK; align(16) Mat and Quat, direct world product, in-place preMultiply, volatile entry read back non-volatile, matrix rows through operator[]; Pad and mixed leaf forms set the last operand orders (compiles = batches, about 58000 generated variants)
