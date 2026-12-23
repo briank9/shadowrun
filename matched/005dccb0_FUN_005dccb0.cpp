@@ -1,109 +1,110 @@
-// STATUS: 15.1% (NOFILE -> 15.1%) Real full translation of resize + triple loop + 7 helper calls + SSE2 double promotion (6 compiled versions).
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-void* operator new[](unsigned int, void*);
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
-extern void* g_heap_11e86d8;
-extern void* g_tag_1279c10;
-
+// STATUS: MATCH
+// DOES: [AI] Builds the cover ratings of an AI map grid: rates one reachable cell of every area and stores the index of the shared rating record.
+// FLAGS: /O2 /Gy /arch:SSE2 /EHsc /MD
+#pragma warning(disable:4291)
 struct Vec3 {
     float x, y, z;
-    Vec3() : x(0.0f), y(0.0f), z(0.0f) {}
-    void InitTmp_5e6e40();
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
 };
-struct NodeArr {
-    Vec3 a;
-    Vec3 arr[16];
-    void AddPoint(const Vec3& p); // 0x5e87a0
+struct CellRef {
+    int type, unit, area, tile, dir;
+    Vec3 pos;
+    CellRef(); // 0x5e6e40
 };
-struct CellElem {
-    char pad[0x384];
-    int CheckCell_5e7760(int mask, int* arg);
-};
-struct RefElem {
-    char pad[0x74];
-    void GetBasePos_522930(Vec3* out1, Vec3* out2);
-};
-struct SubWorld {
-    char pad0[0x18];
-    CellElem* arr18;
-    char pad1c[0xf8 - 0x1c];
-    RefElem* arrF8;
-    short Resolve_5956c0(NodeArr* arr);
-};
-struct WorldWrap { SubWorld* p; };
-struct GameGlobal {
-    char pad0[0x3c0];
-    WorldWrap* world;
-};
-extern GameGlobal* g_game_1279d80;
-extern int g_arg_1279e9c;
-
-struct GridBuilder {
-    int id;                 // +0x00
-    int pad4;
-    float scaleY;           // +0x08
-    float scaleXZ;          // +0x0c
-    int pad10;
-    int dimX;               // +0x14
-    int dimY;               // +0x18
-    int dimZ;               // +0x1c
-    short* indices;         // +0x20
-    int pad24;
-    short* outData;         // +0x28
-    int outCount;           // +0x2c
-
-    int Query_5db8f0(const Vec3* p, Vec3* tmp, int zero);
-    bool Build();
-};
-
-// FUNCTION: 0x005dccb0
-bool GridBuilder::Build() {
-    int total = dimY * dimX * dimZ;
-    if (total != outCount) {
-        if (total > 0) {
-            short* buf = new (g_tag_1279c10) short[total];
-            if (outData) {
-                int copyCount = (total < outCount) ? total : outCount;
-                for (int i = copyCount - 1; i >= 0; --i)
-                    buf[i] = outData[i];
-                Mem_FreeOrRelease(outData, g_heap_11e86d8);
+struct Criteria;
+struct AllocDesc { int x; };
+extern AllocDesc g_allocDesc; // 0x1279c10
+extern void* g_heap; // 0x11e86d8
+void* operator new[](unsigned, AllocDesc&); // 0x4010e1
+void __stdcall Mem_FreeOrRelease(void*, void*); // 0x466680
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
+template<class T> struct Array {
+    T* data;
+    int capacity;
+    T& operator[](int i) { return data[i]; }
+    __forceinline void Resize(int n) {
+        if (n == capacity) return;
+        if (n > 0) {
+            T* nd = new (g_allocDesc) T[n];
+            if (data) {
+                int c = n < capacity ? n : capacity;
+                while (c) { --c; nd[c] = data[c]; }
+                delete[] data;
             }
-            outData = buf;
+            data = nd;
         } else {
-            Mem_FreeOrRelease(outData, g_heap_11e86d8);
-            outData = 0;
+            delete[] data;
+            data = 0;
         }
-        outCount = total;
+        capacity = n;
     }
+};
+struct Tile { char pad[0x38]; };
+struct Area {
+    Tile tiles[16];
+    int tail;
+    int ResolveDamageCode(unsigned id, const void* ctx) const; // 0x5e7760
+};
+struct PackedWord { unsigned v; PackedWord(); }; // 0x5943b0
+struct Glyph { PackedWord words[3]; };
+struct Word { unsigned v; Word() : v(0) {} };
+struct CoverRating {
+    Word result[3];
+    Glyph around[16];
+    int ref;
+    CoverRating() : ref(0) {}
+    void Compute(const CellRef* key); // 0x5e87a0
+};
+struct Unit { char pad[0x74]; void GetBounds(Vec3* max, Vec3* min); }; // 0x522930
+struct Map {
+    char pad0[0x18];
+    Area* areas;
+    Area* GetArea(int i) { return &areas[i]; }
+    char pad1c[0xf8 - 0x1c];
+    Unit* units;
+    void Set(short& s, const CoverRating& a) { s = Add(a); }
+    short Add(const CoverRating& a); // 0x5956c0
+};
+struct MapHolder { Map* map; Map* Get() const { return map; } };
+struct World { char pad[0x3c0]; MapHolder* maps; };
+extern World* g_world; // 0x1279d80
+extern char g_context; // 0x1279e9c
+struct Grid {
+    int unit, type;
+    float cellH, cellW, heightScale;
+    int width, layers, depth;
+    short* areaMap;
+    int pad24;
+    Array<short> coverMap;
+    void QueryPointTile(const Vec3* p, CellRef* r, bool apply);
+    bool BuildCover();
+};
 
-    int outIdx = 0;
-    int srcIdx = -1;
-    for (int y = 0; y < dimY; ++y) {
-        for (int z = 0; z < dimZ; ++z) {
-            for (int x = 0; x < dimX; ++x) {
-                int idx = indices[++srcIdx];
-                if (idx != -1) {
-                    SubWorld* sw = g_game_1279d80->world->p;
-                    int r = sw->arr18[idx].CheckCell_5e7760(0xff3, &g_arg_1279e9c);
-                    if (r != -1) {
-                        NodeArr nodes;
-                        Vec3 basePos, dummy;
-                        g_game_1279d80->world->p->arrF8[id].GetBasePos_522930(&basePos, &dummy);
-                        Vec3 p;
-                        p.x = (float)((double)x * (double)scaleXZ * 0.5 + (double)basePos.x);
-                        p.y = (float)((double)y * (double)scaleY + (double)basePos.y);
-                        p.z = (float)((double)z * (double)scaleXZ * 0.5 + (double)basePos.z);
-                        Vec3 tmp;
-                        tmp.InitTmp_5e6e40();
-                        Query_5db8f0(&p, &tmp, 0);
-                        nodes.AddPoint(tmp);
-                        outData[outIdx] = g_game_1279d80->world->p->Resolve_5956c0(&nodes);
-                        ++outIdx;
-                        continue;
-                    }
+// FUNCTION: 005dccb0
+bool Grid::BuildCover()
+{
+    int n = -1;
+    coverMap.Resize(layers * width * depth);
+    int out = 0;
+    for (int y = 0; y < layers; ++y) {
+        for (int z = 0; z < depth; ++z) {
+            for (int x = 0; x < width; ++x) {
+                int id = areaMap[++n];
+                if (id != -1 && (*g_world->maps->map->GetArea(id)).ResolveDamageCode(0xff3, &g_context) != -1) {
+                    CoverRating cover;
+                    Vec3 max, min;
+                    g_world->maps->map->units[unit].GetBounds(&max, &min);
+                    Vec3 t((float)x * cellW * 16.0 + min.x, (float)y * cellH + min.y, (float)z * cellW * 16.0 + min.z); Vec3 p(t);
+                    CellRef c;
+                    QueryPointTile(&p, &c, false);
+                    cover.Compute(&c);
+                    g_world->maps->Get()->Set(coverMap[out], cover);
+                } else {
+                    coverMap[out] = -1;
                 }
-                outData[outIdx] = -1;
-                ++outIdx;
+                ++out;
             }
         }
     }

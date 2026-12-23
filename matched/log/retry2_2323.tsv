@@ -1,0 +1,1 @@
+006080b0	95.7%	740	452	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 40.9%: exact length; IntVec/E8Vec with visible Tidy(), inline map accessors; open: load order of from/to before Init and of holder/range2/type before Sweep

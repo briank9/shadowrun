@@ -1,0 +1,1 @@
+005f9e40	MATCH	725	22	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 16.8%: operator- returns Vec3(x - v.x, ...)
