@@ -1,4 +1,6 @@
-// STATUS: 94.6%
+// STATUS: MATCH
+// NOTE: J_(&b)->x is a no-code pointer join (x ? x : x); it only sets the operand order of the first product.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
@@ -31,13 +33,15 @@ struct PoseLerper {
 void PoseLerper::LerpAndApply(int i, void* out)
 {
     PosePair* const& pp = poses;
-    float t = blends[i].t;
+    const Vec4& a = pp[i].a;
+    const Vec4& b = pp[i].b;
+    const BlendEntry* bb = blends;
+    float t = bb[i].t;
     float s = 1.0 - t;
-    const float* a = &pp[i].a.x;
-    const float* b = &pp[i].b.x;
     Vec4 v;
-    float* o = &v.x;
-    for (int k = 0; k < 4; k++)
-        o[k] = a[k] * s + b[k] * t;
+    v.x = a.x * s + J_(&b)->x * t;
+    v.y = a.y * s + b.y * t;
+    v.z = a.z * s + b.z * t;
+    v.w = a.w * s + b.w * t;
     Vec_Copy(out, &v);
 }
