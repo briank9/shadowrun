@@ -1,70 +1,48 @@
-// TARGET: 0x009e4f30
-// FUNCTION: 0x009e4f30
-// COMPILER: SP1
-// FLAGS: /O2 /Gy /arch:SSE2
-// NAME: Wwise::Ring_SwapCopyRange
+// STATUS: MATCH
+// COMPILER: 1310
+// FLAGS: /O2 /Gy /arch:SSE
 
 struct RingBuf {
     int pad00;
-    float* start; // 0x04
-    float* cur;   // 0x08
-    float* end;   // 0x0c
+    float* m_pStart; // 0x04
+    float* m_pCur;   // 0x08
+    float* m_pEnd;   // 0x0c
 
-    void SwapCopyRange(const float* src, float* dst, unsigned int count);
+    void SwapCopyRange(float* in_pSrc, float* out_pDst, unsigned int in_uFrames);
 };
 
-void RingBuf::SwapCopyRange(const float* src, float* dst, unsigned int count) {
-    float* endPtr = end;
-    float* curPtr = cur;
-    unsigned int avail = (unsigned int)(endPtr - curPtr);
-    if (count <= avail) {
-        while (count != 0) {
-            float t = *curPtr;
-            *curPtr = *src;
-            *dst = t;
-            curPtr++;
-            src++;
-            dst++;
-            count--;
-        }
-        cur = curPtr;
-        return;
+// FUNCTION: 0x009e4f30
+void RingBuf::SwapCopyRange(float* in_pSrc, float* out_pDst, unsigned int in_uFrames) {
+    float* pEnd = m_pEnd;
+    float* p = m_pCur;
+    unsigned int uRem = (unsigned int)(pEnd - p);
+    unsigned int uBlock;
+    unsigned int uDone;
+
+    if (uRem < in_uFrames) {
+        uBlock = uRem;
+        uDone = 0;
+    } else {
+        unsigned int n = in_uFrames;
+        do {
+            float f = *p;
+            *p++ = *in_pSrc++;
+            *out_pDst++ = f;
+        } while (--n);
+        uDone = in_uFrames;
     }
-    unsigned int done = 0;
-    while (done < count) {
-        unsigned int chunk = avail;
-        if (count - done <= avail) {
-            chunk = count - done;
+
+    while (uDone < in_uFrames) {
+        for (unsigned int i = 0; i < uBlock; i++) {
+            float f = *p;
+            *p++ = *in_pSrc++;
+            *out_pDst++ = f;
         }
-        unsigned int i = 0;
-        if ((int)chunk > 3) {
-            unsigned int n4 = ((chunk - 4) >> 2) + 1;
-            i = n4 * 4;
-            do {
-                float t0 = curPtr[0]; curPtr[0] = src[0]; dst[0] = t0;
-                float t1 = curPtr[1]; curPtr[1] = src[1]; dst[1] = t1;
-                float t2 = curPtr[2]; curPtr[2] = src[2]; dst[2] = t2;
-                float t3 = curPtr[3]; curPtr[3] = src[3]; dst[3] = t3;
-                curPtr += 4;
-                src += 4;
-                dst += 4;
-                n4--;
-            } while (n4 != 0);
-        }
-        while (i < chunk) {
-            float t = *curPtr;
-            *curPtr = *src;
-            *dst = t;
-            curPtr++;
-            src++;
-            dst++;
-            i++;
-        }
-        if (curPtr == endPtr) {
-            curPtr = start;
-        }
-        done += avail;
-        avail = (unsigned int)(endPtr - curPtr);
+        if (p == pEnd)
+            p = m_pStart;
+        uDone += uRem;
+        uRem = (unsigned int)(pEnd - p);
+        uBlock = (uRem < in_uFrames - uDone) ? uRem : in_uFrames - uDone;
     }
-    cur = curPtr;
+    m_pCur = p;
 }

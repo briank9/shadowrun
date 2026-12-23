@@ -1,4 +1,4 @@
-// STATUS: 97.1% only register choice differs: this in edi (ours) vs ebp (original), possibly LTCG register allocation
+// STATUS: MATCH
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };
@@ -80,7 +80,11 @@ bool LoadingState::Unload(AppState* next)
             ResetFlagsAndWait();
         } else {
             bool b = true;
-            if (g_193e588 != 0 && (next == &g_state_da0 || next == &g_state_d20))
+            // flag read into a local and tested in both arms (cl threads it away): puts `this` in ebp
+            int flag = g_193e588;
+            if (flag && next == &g_state_da0)
+                b = false;
+            else if (flag && next == &g_state_d20)
                 b = false;
             WorkerLoop(b);
         }
