@@ -1,4 +1,4 @@
-// STATUS: 82.1% only the prologue differs: original loads f18 into esi early (pushes later) and stores it after the offset copy
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
@@ -40,7 +40,7 @@ struct Grid {
   int f20;           // +0x20
   int f24;
   int f28;
-  __forceinline void Set(const struct Broad* b);
+  __forceinline void Set(const hkVector4& off, int a, int c);
 };
 
 struct GridRange {
@@ -61,14 +61,15 @@ struct Broad {
   int Bounds_ComputeTransformed(const hkAabb& in, int* buffer, int capacity);
 };
 
-__forceinline void Grid::Set(const Broad* b)
+__forceinline void Grid::Set(const hkVector4& off, int a, int c)
 {
-  origin[0] = b->m_offset.x;
-  origin[1] = b->m_offset.y;
-  origin[2] = b->m_offset.z;
-  scale = b->m_offset.w;
-  f24 = b->f1c;
-  f28 = b->f1c;
+  origin[0] = off.x;
+  origin[1] = off.y;
+  origin[2] = off.z;
+  { float& q = scale; q = off.w; }
+  f24 = c;
+  f20 = a;
+  f28 = c;
 }
 
 static inline float hkMax2(float a, float b) { return a > b ? a : b; }
@@ -79,9 +80,8 @@ int Broad::Bounds_ComputeTransformed(const hkAabb& in, int* buffer, int capacity
 {
   __declspec(align(16)) int buf[16];
   Grid& g = *(Grid*)(((unsigned)buf + 15) & ~15);
-  g.Set(this);
+  g.Set(m_offset, f18, f1c);
   hkVector4 o = m_offset;
-  g.f20 = f18;
   float t = 16777216.0 / m_offset.w;
   hkAabb aabb;
   aabb.m_min.x = o.x;

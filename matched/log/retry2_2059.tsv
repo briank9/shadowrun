@@ -1,0 +1,3 @@
+00abfdd0	100.0	0	0	default	unchanged: already MATCH
+006ff620	100.0	700	4	default	improved from 86.2%: plain enabled read + _ReadWriteBarrier (volatile turned packing off; lock now in dead param slot), natural x,y,z midpoint with h local
+00a60da0	100.0	416	8	/O2 /Gy	improved from 82.1%: Grid::Set(const hkVector4& off, int a, int c) with f18/f1c as by-value args (f20 = a last in body) + knobs ref-form pin on the scale store

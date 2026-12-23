@@ -1,4 +1,6 @@
-// STATUS: 86.2%
+// STATUS: MATCH
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
@@ -31,7 +33,7 @@ struct Target {
 
 struct Handle {
     unsigned h;
-    Target* Get();
+    /*NA3*/Target* Get();
 };
 
 struct Area {
@@ -67,14 +69,14 @@ struct Mgr {
     SyncInner sync;          // +0x250
     char pad_26c[0x320 - 0x26c];
     int enabled;             // +0x320
-    void GetBounds(Unit* u, Bounds* out);
-    Area* FindNearest(Vec3* p);
+    /*NA1*/void GetBounds(Unit* u, Bounds* out);
+    /*NA2*/Area* FindNearest(Vec3* p);
     void QueryAndDispatch(int key, Unit* u, Table* tbl);
 };
 
 // FUNCTION: 006ff620
 void Mgr::QueryAndDispatch(int key, Unit* u, Table* tbl) {
-    if (*(volatile int*)&enabled == 0) return;
+    int en = enabled; _ReadWriteBarrier(); if (en == 0) return;
     unsigned id = u->id;
     if (!Flags_TopTwoBitsClear(id)) return;
     Area* a;
@@ -86,14 +88,12 @@ void Mgr::QueryAndDispatch(int key, Unit* u, Table* tbl) {
             GetBounds(u, &b);
             float h = g_half;
             Vec3 mid;
-            mid.z = (b.z1 + b.z0) * h;
             mid.x = (b.x0 + b.x1) * h;
             mid.y = (b.y0 + b.y1) * h;
+            mid.z = (b.z0 + b.z1) * h;
             a = FindNearest(&mid);
             e->area = a;
-        } else {
-            a = e->area;
-        }
+        } else a = e->area;
     }
     if (a == 0) return;
     Target* t = a->handle.Get();

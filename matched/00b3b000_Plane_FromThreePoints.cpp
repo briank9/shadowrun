@@ -1,4 +1,4 @@
-// STATUS: 74.7% all up to the mul4 matches; original scales x,y,z as `fld s; fld st0; fmul [m]`, ours loads m first
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 #include <math.h>
 
@@ -39,6 +39,9 @@ int Plane::setFromPoints(const hkVector4& a, const hkVector4& b, const hkVector4
   hkVector4 bc; bc.setSub3(b, c);
   hkVector4 n; n.setCross(ab, bc);
   if (n.lengthSquared3() == 0.0f) return 1;
+  n.x = n.x;
+  n.y = n.y;
+  n.z = n.z;
   float inv = sqrtInverse(n.lengthSquared3());
   n.mul4(inv);
   dist = n.dot3(a);
