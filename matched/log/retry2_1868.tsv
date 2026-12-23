@@ -1,0 +1,2 @@
+00469990	100.0	1500	16	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 34.1%: null path is the string's copy constructor (dead InterlockedIncrement moves out into edi); temporary copy in its own block; barrier after ctx = 0
+00469ab0	100.0	60	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 28.8%: char version of 00469990

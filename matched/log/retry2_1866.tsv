@@ -1,0 +1,2 @@
+00610fc0	100.0	400	3	/O2 /Gy /EHsc /arch:SSE2	improved from 19.3%: real virtual SetBody at slot 0x57 with a named result, empty Finder object, one-bit test through an inline bool helper
+008865e0	86.7	1500	9	default	unchanged: 1500+ variants (24 store orders of s2/v6/b/t, barriers, Tn, use-count knobs on prm/s/b, volatile and reference stores) no gain; only the s2 store and the prm load are scheduled about 12 instructions earlier in the original

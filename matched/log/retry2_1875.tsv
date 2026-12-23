@@ -1,0 +1,2 @@
+00774070	100.0	600	2	default	improved from 45.3%: relation test inlined, named unsigned id and a join on the Get argument
+00aa4690	100.0	1500	8	/O2 /Gy /GS- /EHs-c-	improved from 22.7%: real factory classes with class operator new, inlined hkpNullContactMgr ctor; Tn on both parameters and a barrier for the tail

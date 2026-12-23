@@ -1,0 +1,2 @@
+00b56410	100.0	400	1	/O2 /Gy	improved from 0%: ordered pair key, stock indexOf and removeAt, listener casts from a plain self pointer in a static helper
+00b4c8d0	100.0	600	3	default	improved from 98.5%: first lookup tests klass itself before a do/while over the parents; empty barrier if/else on this fixes the ebx/ebp swap

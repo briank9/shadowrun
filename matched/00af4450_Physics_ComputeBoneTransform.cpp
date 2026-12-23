@@ -1,4 +1,4 @@
-// STATUS: 94.6% vol cast on in.m_bodyB fixes bodyB-before-bodyA load order (00f/012); remaining 6 insns are cache byte-load regs/order (01b-034)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
 // hkpGskBaseAgent-style separating-normal calculation (hkpGsk on the stack)
 typedef float hkReal;
@@ -64,14 +64,9 @@ struct hkpGsk {
     hkVector4 m_verticesA[12];   // +0x20
     hkVector4 m_verticesB[10];   // +0xe0
 
-    __forceinline void init(const hkpConvexShape* a, const hkpConvexShape* b, const hkpGskCache& cache)
+    __forceinline void init(const hkpConvexShape* a, const hkpConvexShape* b, const hkpGskCache&  cache)
     {
-        m_dimB = cache.m_dimB;
-        m_dimA = cache.m_dimA;
-        m_maxDimA = cache.m_maxDimA;
-        m_gskFlags = cache.m_gskFlags;
-        m_10 = 0;
-        m_14 = 0;
+        m_10 = 0; m_dimA = cache.m_dimA; m_dimB = cache.m_dimB; m_maxDimA = cache.m_maxDimA; m_gskFlags = cache.m_gskFlags; m_14 = 0;
         a->convertVertexIdsToVertices(cache.m_vertices, m_dimA, m_verticesA);
         b->convertVertexIdsToVertices(cache.m_vertices + m_dimA, m_dimB, m_verticesB);
     }
@@ -87,8 +82,9 @@ struct hkpGsk {
 // FUNCTION: 00af4450
 void hkGskCalcSeparatingNormal(const GskInput& in, hkpGskCache& cache, hkVector4& out)
 {
-    const hkpConvexShape* shapeA = in.m_bodyA->m_shape;
-    const hkpConvexShape* shapeB = (*(const hkpCdBody* const volatile*)&in.m_bodyB)->m_shape;
+    const hkpCdBody& bA = *in.m_bodyA; const hkpCdBody& bB = *in.m_bodyB;
+    const hkpConvexShape*  shapeA = bA.m_shape;
+    const hkpConvexShape*  shapeB = bB.m_shape;
     hkpGsk gsk;
     gsk.init(shapeA, shapeB, cache);
     hkVector4 n;

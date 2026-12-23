@@ -1,4 +1,8 @@
-// STATUS: 45.3% - unneeded volatile removed
+// STATUS: MATCH
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// NOTE: no-code knobs: J_ (x ? x : x) on the message id moves the scratch registers by one; the empty if/else on e raises its use count.
 struct Checker { bool Check(); };                 // 0x5bfb10
 struct HandleRef { int h; HandleRef() : h(0) {} struct Ent* Get(unsigned id); };  // 0x48e550
 struct Type { bool IsA(unsigned t); };               // 0x488ca0
@@ -81,7 +85,7 @@ struct srAI {
   Checker* checker;        // +0x1d8
   Target* MakeTarget(Item* it, int flags);  // 0x5c0a20
   Target* Attach(Ent* e, int a, float f);   // 0x5c50f0
-  __declspec(noinline) bool Related(Item* it) { void* s = Self(); return it->Rel(s)->Lookup() == 1; }
+  __forceinline bool Related(Item* it) { void* s = Self(); return it->Rel(s)->Lookup() == 1; }
   void vf2E(Msg* m);
 };
 }
@@ -89,17 +93,18 @@ struct srAI {
 // FUNCTION: 00774070
 void sr::srAI::vf2E(Msg* m)
 {
+  
   if (!checker->Check()) return;
   if (busy) return;
   unsigned short id = m->id;
   if (id == 0) return;
   HandleRef ref;
-  Ent* e = ref.Get(id);
+  Ent* e = ref.Get(J_((unsigned)id));
   if (!e) return;
+  if ((int)e > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
   Item* it = e->items.Get();
   if (!it) return;
-  unsigned g = g_itemType;
-  if (!it->type->IsA(g)) return;
+  if (!it->type->IsA(g_itemType)) return;
   if (!Related(it)) return;
   Target* t = MakeTarget(it, 0);
   if (!t) {

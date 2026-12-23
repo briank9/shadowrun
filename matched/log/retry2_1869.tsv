@@ -1,0 +1,1 @@
+00981d40	100.0	700	3	/O2 /Gy /EHsc /arch:SSE2	improved from 75.1%: grouped store order in the inlined member ctor plus volatile on five members, found with a random sink

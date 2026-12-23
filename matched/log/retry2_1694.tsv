@@ -1,0 +1,3 @@
+0093dcf0	100.0	240	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 16.5%: real std::vector erase, it = Tn(it + 1), bit mask in a local
+008c5570	100.0	300	4	default	improved from 67.4%: id test as id >= 0x4d && (id <= 0x56 || id == 0x5b), bool local before the return
+00989c10	0.0	10	0	default	skipped: __alldiv is a CRT routine written in assembly, no C source possible, no file written

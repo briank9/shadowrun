@@ -1,51 +1,42 @@
-// STATUS: 28.8%
-// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
-inline void* operator new(unsigned int, void* p) { return p; }
-typedef unsigned int size_t;
-extern "C" size_t __cdecl strnlen(const char* str, size_t maxCount);
-extern "C" char* __cdecl strtok_s(char* str, const char* delim, char** context);
-extern "C" long __stdcall InterlockedDecrement(long volatile* lpAddend);
-extern void* g_heap;
-void __cdecl Mem_FreeOrRelease(void* p, void* heap);
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// NOTE: no-code knob: _ReadWriteBarrier() keeps the ctx store above the read of s.
+// DOES: [Data] Splits a string at the given delimiters (blank, tab, comma by default) and returns the n-th piece.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
+extern "C" __declspec(dllimport) unsigned int __cdecl strnlen(const char* s, unsigned int maxlen);
+extern "C" __declspec(dllimport) char* __cdecl strtok_s(char* s, const char* delim, char** context);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern void* DAT_011e86d8;
 
-struct MyStr {
-    char* m_str;
-    MyStr() : m_str(0) {}
-    MyStr(const char* s, size_t n);
-    ~MyStr() {
-        if (m_str) {
-            long* ref = (long*)(m_str - 4);
-            if (InterlockedDecrement(ref) == 0) {
-                Mem_FreeOrRelease(ref, g_heap);
-            }
-        }
-    }
-    MyStr* GetNthToken(MyStr* out, int idx, const char* delim) const;
+struct String {
+    char* s;
+    long* Rc() const { return (long*)(s - 4); }
+    String() : s(0) {}
+    String(const char* p) { Init(p, strnlen(p, 0x7fffffff) + 1); }
+    String(const String& o) { s = o.s; if (s) InterlockedIncrement(Rc()); }
+    ~String() { if (s != 0) { long* r = Rc(); if (InterlockedDecrement(r) == 0) Mem_FreeOrRelease(r, DAT_011e86d8); } }
+    void Init(const char* p, unsigned int n);   // 0x4672b0
+    String* Token(String* out, int n, const char* delim) const;
 };
 
 // FUNCTION: 00469ab0
-MyStr* MyStr::GetNthToken(MyStr* out, int idx, const char* delim) const {
+String* String::Token(String* out, int n, const char* delim) const
+{
     char* ctx = 0;
-    const char* src = m_str;
-    if (!src) {
-        out->m_str = 0;
-        return out;
+    _ReadWriteBarrier();
+    if (s == 0) { out->String::String(*this); return out; }
+    {
+    const char* d = " \t,"; if (delim) d = delim;
+    String copy(s);
+    char* t = strtok_s(copy.s, d, &ctx);
+    for (int i = 0; i < n; i++) {
+        t = strtok_s(0, d, &ctx);
+        if (t == 0) break;
     }
-    const char* d = delim ? delim : " \t,";
-    size_t len = strnlen(src, 0x7fffffff);
-    MyStr copy(src, len + 1);
-    char* tok = strtok_s(copy.m_str, d, &ctx);
-    for (int i = 0; i < idx; ++i) {
-        tok = strtok_s(0, d, &ctx);
-        if (!tok) {
-            break;
-        }
-    }
-    if (!tok) {
-        out->m_str = 0;
-    } else {
-        size_t tlen = strnlen(tok, 0x7fffffff);
-        new (out) MyStr(tok, tlen + 1);
-    }
+    if (t == 0) out->String::String(); else out->String::String(t);
     return out;
+    }
 }

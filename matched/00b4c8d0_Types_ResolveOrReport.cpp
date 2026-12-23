@@ -1,4 +1,7 @@
-// STATUS: 98.5% J_(&klass) join; left: mov esi,ebp / push edi / mov ecx order
+// STATUS: MATCH
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+// NOTE: no-code knob: the empty if/else with _ReadWriteBarrier at the top only raises the use count of `this`.
 // Havok: check a class (or one of its parents) is registered, else report
 struct hkClass {
     const char* getName() const;
@@ -27,15 +30,20 @@ template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void Checker::check(const void* obj, const hkClass& klass, const char* msg)
 {
     if (m_done.getWithDefault(obj, -1) != -1) return;
-    const hkClass* c = J_(&klass);
-    while (!isKnown(c->getName())) {
+    if ((int)this > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+    const hkClass* c = &klass;
+    if (!isKnown(klass.getName())) {
+        
+        do {
         c = c->getParent();
         if (!c) {
+            
             if (hkString_strCmp(klass.getName(), g_classA.getName()) == 0) report(g_typesMsg);
             if (hkString_strCmp(klass.getName(), g_classB.getName()) == 0) report(g_typesMsg);
             if (hkString_strCmp(klass.getName(), g_classC.getName()) == 0) report(g_typesMsg);
             else report(msg);
             return;
         }
+        } while (!isKnown(c->getName()));
     }
 }
