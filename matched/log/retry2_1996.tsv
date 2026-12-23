@@ -1,0 +1,3 @@
+00adee90	100.0	636	8	/O2 /Gy /EHsc	improved from 95.9%: master-array end written in the loop condition (int n = size; d = data; p < d + n - 1) keeps the zero in edi
+00b875c1	100.0	636	30	/O1 /Oy- /Gy /GS-	improved from 20.1%: goto-error layout + block-scoped ref/str locals; r = Tn(ref) with vtable read via ref and this passed as r (C-style COM call) fixed ebx/edi
+00622520	100.0	636	9	default	improved from 43.7%: types from sister 00621cd0, 8-byte property value ctor by explicit cast, Tn(i)+1 keeps the empty body-scan loop
