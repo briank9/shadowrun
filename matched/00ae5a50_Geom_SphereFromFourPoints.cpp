@@ -1,60 +1,57 @@
-// STATUS: 37.4% structure/frame right; x87 operand ranking in setCross and one missing float round trip per lengthSquared3 differ
-// FLAGS: /O2 /Gy
+// STATUS: 98.5% (37.4% -> 98.5%)
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Computes the sphere through four points (the circumsphere of a tetrahedron), with its radius grown by a margin.
+// NOTE: setCross1 and lengthSquared3b are copies of setCross and lengthSquared3 with named locals; they only change x87 operand order.
+// FUNCTION: 00ae5a50
+// Havok-style sphere through four points (circumsphere of a tetrahedron), radius grown by r.
 #include <math.h>
-struct hkSimdReal {
-  float r;
-  hkSimdReal(float v) : r(v) {}
-  hkSimdReal(const hkSimdReal& o) : r(o.r) {}
-  operator float() const { return r; }
-};
 struct __declspec(align(16)) hkVector4 {
-  float x, y, z, w;
-  float& operator()(int i) { return (&x)[i]; }
-  const float& operator()(int i) const { return (&x)[i]; }
-  void operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
-  void setZero4() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
-  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {
-    x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w;
+  float v[4];
+  float& operator()(int i) { return v[i]; }
+  const float& operator()(int i) const { return v[i]; }
+  void set(float a, float b, float c, float d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
+  void setZero4() { v[0] = v[1] = v[2] = v[3] = 0.0f; }
+  void setSub4(const hkVector4& a, const hkVector4& b) {
+    v[0] = a.v[0] - b.v[0]; v[1] = a.v[1] - b.v[1]; v[2] = a.v[2] - b.v[2]; v[3] = a.v[3] - b.v[3];
   }
-  void setAdd4(const hkVector4& a, const hkVector4& b) {
-    x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w;
+  void setAdd4(const hkVector4& a, const hkVector4& b) { v[0] = a.v[0] + b.v[0]; v[1] = a.v[1] + b.v[1]; v[2] = a.v[2] + b.v[2]; v[3] = a.v[3] + b.v[3]; }
+  void add4(const hkVector4& a) { v[0] += a.v[0]; v[1] += a.v[1]; v[2] += a.v[2]; v[3] += a.v[3]; }
+  void mul4(float r) { const float s = r; v[0] *= s; v[1] *= s; v[2] *= s; v[3] *= s; }
+  void addMul4(float r, const hkVector4& a) { const float s = r; v[0] += s * a.v[0]; v[1] += s * a.v[1]; v[2] += s * a.v[2]; v[3] += s * a.v[3]; }
+  void setCross(const hkVector4& a, const hkVector4& b) {
+    const float nx = a.v[1] * b.v[2] - a.v[2] * b.v[1];
+    const float ny = a.v[2] * b.v[0] - a.v[0] * b.v[2];
+    const float nz = a.v[0] * b.v[1] - a.v[1] * b.v[0];
+    set(nx, ny, nz, 0.0f);
   }
-  void mul4(float r) { x = r * x; y = r * y; z = r * z; w = r * w; }
-  void addMul4(float r, const hkVector4& a) {
-    x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w;
-  }
-  __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-    const float nx = a.y * b.z - a.z * b.y;
-    const float ny = a.z * b.x - a.x * b.z;
-    const float nz = a.x * b.y - a.y * b.x;
-    x = nx; y = ny; z = nz; w = 0.0f;
-  }
-  float dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
-  hkSimdReal lengthSquared3() const { return x * x + y * y + z * z; }
-  float length3() const { return sqrtf(x * x + y * y + z * z); }
+  void setCross1(const hkVector4& a, const hkVector4& b) { const float ay = a.v[1]; const float nx = ay*b.v[2] - a.v[2]*b.v[1]; const float ny = a.v[2]*b.v[0] - a.v[0]*b.v[2]; const float nz = a.v[0]*b.v[1] - ay*b.v[0]; set(nx, ny, nz, 0.0f); }
+  float lengthSquared3b() const { const float x=v[0], y=v[1], z=v[2]; return x*x + y*y + z*z; }
+  float dot3(const hkVector4& a) const { return v[0] * a.v[0] + v[1] * a.v[1] + v[2] * a.v[2]; }
+  float lengthSquared3() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
+  float length3() const { return sqrtf(lengthSquared3()); }
 };
 
-// FUNCTION: 00ae5a50
-static __declspec(noinline) hkVector4& computeSphere(hkVector4& out, const hkVector4& p0, const hkVector4& a,
-                                                     const hkVector4& b, const hkVector4& c, float r)
+static __declspec(noinline) hkVector4& computeSphere(hkVector4& out, const hkVector4& p0, const hkVector4& a, const hkVector4& b, const hkVector4& c, float r)
 {
   hkVector4 d1; d1.setSub4(a, p0);
   hkVector4 d2; d2.setSub4(b, p0);
   hkVector4 d3; d3.setSub4(c, p0);
   hkVector4 sum; sum.setZero4();
   hkVector4 t;
-  t.setCross(d1, d2);
-  sum.addMul4(d3.lengthSquared3(), t);
+  t.setCross1(d1, d2);
+  double l3 = d3.lengthSquared3();
+  sum.addMul4(l3, t);
   t.setCross(d3, d1);
-  sum.addMul4(d2.lengthSquared3(), t);
+  double l2 = d2.lengthSquared3b();
+  sum.addMul4(l2, t);
   t.setCross(d2, d3);
-  sum.addMul4(d1.lengthSquared3(), t);
-  float det = d1.x * (d2.y * d3.z - d2.z * d3.y) - d1.y * (d2.x * d3.z - d2.z * d3.x)
-            + d1.z * (d2.x * d3.y - d2.y * d3.x);
-  hkSimdReal s = 0.5 / det;
-  sum.mul4(s);
+  double l1 = d1.lengthSquared3();
+  sum.addMul4(l1, t);
+  float det = d1(0) * (d2(1) * d3(2) - d2(2) * d3(1)) - d1(1) * (d2(0) * d3(2) - d2(2) * d3(0)) + d1(2) * (d2(0) * d3(1) - d2(1) * d3(0));
+  double inv = 0.5 / det;
+  sum.mul4(inv);
   hkVector4 cen; cen.setAdd4(sum, p0);
-  out = cen;
+  out.set(cen(0), cen(1), cen(2), cen(3));
   out(3) = sum.length3() + r;
   return out;
 }

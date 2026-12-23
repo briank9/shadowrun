@@ -1,0 +1,1 @@
+00af3030	100.0	300	164	/O2 /Gy /GS- /EHs-c-	improved from 1.1%: MATCH. hkpBoxBoxAgent3::process; the radii are copied in the initializer list and the tolerance is a named local in the caller. constcheck and refcheck clean. Seconds are an estimate; compiles is the counted number of variants.

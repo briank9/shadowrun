@@ -1,5 +1,7 @@
-// STATUS: 82.4%
-// FLAGS: /O2 /Gy
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Physics] Computes the sphere through three points (the circumsphere of a triangle), with its radius grown by a margin.
+// FUNCTION: 00ae5790
 // Havok-style sphere through three points (circumsphere of a triangle), radius grown by r.
 #include <math.h>
 struct __declspec(align(16)) hkVector4 {
@@ -12,10 +14,8 @@ struct __declspec(align(16)) hkVector4 {
     v[0] = a.v[0] - b.v[0]; v[1] = a.v[1] - b.v[1]; v[2] = a.v[2] - b.v[2]; v[3] = a.v[3] - b.v[3];
   }
   void add4(const hkVector4& a) { v[0] += a.v[0]; v[1] += a.v[1]; v[2] += a.v[2]; v[3] += a.v[3]; }
-  void mul4(float r) { v[8] *= r; v[1] *= r; v[2] *= r; v[3] *= r; }
-  void addMul4(float r, const hkVector4& a) {
-    v[0] += r * a.v[0]; v[1] += r * a.v[1]; v[2] += r * a.v[2]; v[3] += r * a.v[3];
-  }
+  void mul4(float r) { const float s = r; v[0] *= s; v[1] *= s; v[2] *= s; v[3] *= s; }
+  void addMul4(float r, const hkVector4& a) { const float s = r; v[0] += s * a.v[0]; v[1] += s * a.v[1]; v[2] += s * a.v[2]; v[3] += s * a.v[3]; }
   void setCross(const hkVector4& a, const hkVector4& b) {
     const float nx = a.v[1] * b.v[2] - a.v[2] * b.v[1];
     const float ny = b.v[0] * a.v[2] - a.v[0] * b.v[2];
@@ -24,10 +24,9 @@ struct __declspec(align(16)) hkVector4 {
   }
   float dot3(const hkVector4& a) const { return v[0] * a.v[0] + v[1] * a.v[1] + v[2] * a.v[2]; }
   float lengthSquared3() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
-  float length3() const { return sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); }
+  float length3() const { return sqrtf(lengthSquared3()); }
 };
 
-// FUNCTION: 00ae5790
 static __declspec(noinline) hkVector4& computeSphere3(hkVector4& out, const hkVector4& p0, const hkVector4& p2,
                                                       const hkVector4& p1, float r) {
   hkVector4 a; a.setSub4(p2, p0);

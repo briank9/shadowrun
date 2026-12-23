@@ -1,0 +1,1 @@
+00ab97c0	94.6	420	349	/O2 /Gy /GS- /EHs-c-	improved from 28.5%: hkLinearParametricCurve::getTangent, 1237 bytes for 1233. setInterpolate4 with (*this)(i) and a(i) accessors stops store forwarding into the output vector. Left: operand order of three products in the last block. Seconds are an estimate; compiles is the counted number of variants.
