@@ -1,0 +1,1 @@
+00677fc0	100	74	75	default	improved from 87.0%: MATCH; value join around the whole clamp, x = J_(t >= 0 ? t : 0)

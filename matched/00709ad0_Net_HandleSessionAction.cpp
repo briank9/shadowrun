@@ -1,9 +1,10 @@
-// STATUS: 54.3% - unneeded volatile removed; code shape matches; stack spill slots permuted (this/s/g/r) and the 56-byte zeroing uses two memsets (two pxor). _mm_storel_epi64 x7 gives the exact zeroing but breaks register use (matched/scratch/big_2313_c144.cpp)
+// STATUS: 56.2% length and all instructions equal except the 56-byte zeroing (two memsets give two pxor); left: stack slots of v, the LowerBound result and the surface pointer
 #include <string.h>
 #pragma intrinsic(memset)
 #define V5(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4();
 #define V10(q) V5(q##x) V5(q##y)
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -53,7 +54,7 @@ void FpState_End(Effect* e);                     // 0x537130
 struct Rec { int f0; int f4; int f8; int fc; unsigned char f10; };
 struct Device {
     V10(a) V10(b) V10(c) V5(d) virtual void d5(); virtual void d6(); virtual void d7();   // 38
-    virtual void Set26(int a, int b, unsigned char c);   // 0x98
+    virtual void Set26(int a, int b, int c);   // 0x98
     V10(e) V10(f) V10(g) V5(h) virtual void h5();        // 36 -> 75
     virtual void Set4b(int v);                            // 0x12c
     V10(i)                                                // 76..85
@@ -98,6 +99,7 @@ struct Seg;
 struct Iter { Node* n; Iter() {} Iter(const Iter& o) : n(o.n) {} };
 struct Map {
   int a; Node* head;
+  __forceinline Seg* First() { Seg* k = 0; Node* n = LowerBound(k).n; if (n == head) k = 0; else k = n->val.Get(); return k; }
   Iter LowerBound(Seg* const& k);                  // 0x55f350
 };
 struct Tbl;
@@ -125,20 +127,7 @@ struct Layer {
 
 __forceinline void BindPixelOffset(Effect* fx, float a, float b, float c, float d)
 {
-    Surface* surf;
-    g_device->GetRenderTarget(&surf);
-    D3DSURFACE_DESC desc;
-    surf->GetDesc(&desc);
-    surf->Release();
-    Vec4 v[2];
-    v[0].x = -1.0 / (float)desc.Width;
-    v[0].y = -1.0 / (float)desc.Height;
-    v[1].x = a; v[1].y = c; v[1].z = b; v[1].w = d;
-    const char* hPx = fx->GetParameterByName(0, "PixelOffset");
-    const char* hTc = fx->GetParameterByName(0, "TexCoordinates");
-    fx->SetVector(hPx, &v[0]);
-    fx->SetVector(hTc, &v[1]);
-    FpState_End(fx);
+    Vec4 v[2]; { D3DSURFACE_DESC desc; Surface* surf; g_device->GetRenderTarget(&surf); surf->GetDesc(&desc); surf->Release(); v[0].x = -1.0 / (float)desc.Width; v[0].y = -1.0 / (float)desc.Height; } v[1].x = a; v[1].y = c; v[1].z = b; v[1].w = d; const char* hPx = fx->GetParameterByName(0, "PixelOffset"); const char* hTc = fx->GetParameterByName(0, "TexCoordinates"); fx->SetVector(hPx, &v[0]); fx->SetVector(hTc, &v[1]); FpState_End(fx);
 }
 
 struct Session {
@@ -161,10 +150,7 @@ void Session::HandleSessionAction(Layer* layer, void* objp, int val)
   Tbl* const& t = *(Tbl* const*)&e.obj;
   if (!t) return;
   Map* m = &t->m50;
-  g = 0;
-  Node* n = m->LowerBound(g).n;
-  if (n == m->head) g = 0;
-  else g = n->val.Get();
+  g = m->First();
   g_glob->m40.Touch();
   g_notifier->Notify(layer, obj->f264, 2);
   item = layer->Alloc(0);

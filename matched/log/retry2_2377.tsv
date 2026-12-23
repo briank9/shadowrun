@@ -1,0 +1,1 @@
+00709ad0	56.2	434	578	default	improved from 54.3%: Set26 takes an int, the map lookup is an inline member, the render target size read has its own scope: differing instructions 43 to 11, all but the pxor pair are stack offsets

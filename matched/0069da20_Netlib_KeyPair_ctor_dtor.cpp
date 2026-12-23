@@ -1,4 +1,4 @@
-// STATUS: 84.3% /GS shadow-copy slots of a1/a3 swapped (orig a1,one,a3), test vs cmp eax,ebx after FindByName, and the 9-arg vcall arg scheduling around the Tag(1) temp
+// STATUS: 84.6% /GS shadow-copy slots of a1/a3 swapped (orig a1,one,a3), and the 9-arg vcall starts its scratch registers at eax instead of ecx, which also moves the scheduling around the Tag(1) temp
 // Adept::Network: start up as party client: look up the named class, copy its address/key, then start the
 // network with a fresh random DyconetConnectionIdentifier.
 void LogLock();     // 0x471d60
@@ -143,7 +143,7 @@ int Network::StartAsPartyClient(void* a1, int* a2, void* a3, const char* name)
         return 0x3ee;
     {
         KeyBuf kb;
-        if (m_classes.FindByName(name, &kb) != 0) {
+        int fr = m_classes.FindByName(name, &kb); if (fr) {
             pa.addr = kb.Addr();
             key = kb.K();
         } else {

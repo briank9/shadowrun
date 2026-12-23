@@ -1,0 +1,1 @@
+00691400	94.6	520	566	default	improved from 37.6%: length exact, dead UserId temp now kept (struct of two buffers, second one escapes); left: order of f1608=0 and the temp vptr store, one spill slot

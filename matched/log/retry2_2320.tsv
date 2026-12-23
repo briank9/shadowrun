@@ -1,0 +1,1 @@
+0069da20	84.6	175	196	default	improved from 84.3%: the FindByName result needs its own int local (cmp eax,ebx); left: /GS copies of a1 and a3 swapped, scratch register order in the 9-argument vcall; argument types, joins, inline wrappers, Tag and id forms made no difference

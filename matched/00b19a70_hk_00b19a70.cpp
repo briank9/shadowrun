@@ -1,4 +1,5 @@
 // STATUS: 11.5% RTM sign: one instruction left, orig mov edi,0xffffffc0 where SP1 gives lea edi,[edx-0x40] (2 bytes shorter, shifts the rest); every other instruction is equal. Not tested with COMPILER: RTM (not installed here)
+// NOTE: compiler evidence (Dec 23): the original has no constant built with lea from a known register in 0x00a40000-0x00bc0000 (about 11,800 functions), the SP1-built game code has about 100, so this library code is very likely VS2005 RTM. 68 more source forms under SP1 did not give the original form. RTM itself is not tested for this file.
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 typedef unsigned int hkUint32;

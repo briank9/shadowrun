@@ -1,5 +1,6 @@
+// STATUS: MATCH
+// NOTE: the unused char buf[8] = {0} stands for a small local buffer of the original: it only leads to the /GS stack cookie, no other code.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS
-// STATUS: 22.0% (lifted from 11.6%; volatile int on team 0 branch shifts frame)
 void LogLock();     // 0x471d60
 void LogUnlock();   // 0x471d80
 struct LogCfg { char pad_0[9]; char a, b, c; char pad_c[0x6c - 0xc]; int level; };
@@ -18,6 +19,7 @@ extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 extern char Netlib_User_RTTI_Type_Descriptor[];
 extern char PCNetwork_GameUser_RTTI_Type_Descriptor[];
 
+union SizeV { int i; char c[8]; };
 struct Pad44 { int pad[0x44 / 4]; };
 struct TeamInfo { int team; };
 struct TeamHolder : Pad44, TeamInfo {};
@@ -30,9 +32,10 @@ struct GameUser {
     int size;                 // +0x134
     char pad_138[0x148 - 0x138];
     TeamHolder th;            // +0x148
+    unsigned Size() const { return size == (int)0x80000000 ? 8 : size; }
+    unsigned SizeU() const { SizeV v; v.i = size; if (v.i == (int)0x80000000) v.i = 8; return v.i; }
 };
 
-union SizeV { int i; char c[8]; };
 struct UserNode { char pad_0[0x50]; void* user; UserNode* next; };
 struct UserMap { char pad_0[0x54]; UserNode* first; char pad_58[8]; UserNode head; };
 
@@ -49,6 +52,7 @@ bool Balance::CollectUserStats(int* nA, int* nB, float* sA, float* sB)
     int countB = 0;
     float sumB = 0.0f;
     bool r = false;
+    char buf[8] = {0};
     UserMap* m = GetUserMap();
     if (m) {
         UserNode* end = &m->head;
@@ -60,15 +64,9 @@ bool Balance::CollectUserStats(int* nA, int* nB, float* sA, float* sB)
             if (team == (int)0x80000000) {
                 r = true;
             } else if (team == 0) {
-                volatile int v = u->size;
-                countA++;
-                if (v == (int)0x80000000) v = 8;
-                sumA += (float)(unsigned)v;
+                countA++; sumA += (float)u->Size();
             } else if (team == 1) {
-                countB++;
-                SizeV v; v.i = u->size;
-                if (v.i == (int)0x80000000) v.i = 8;
-                sumB += (float)(unsigned)v.i;
+                countB++; sumB += (float)u->Size();
             } else {
                 LogChannel* ch = g_tbCh1;
                 if (!ch) {
