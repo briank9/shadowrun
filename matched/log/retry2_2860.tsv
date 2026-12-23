@@ -1,0 +1,1 @@
+00606a70	100.0	900	6	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 42.4%: MATCH; real std::vector, grid accessor through a Grid* const& local, Entry::GetCell and AreaOf inline helpers; constcheck and refcheck clean

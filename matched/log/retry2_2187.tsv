@@ -1,0 +1,1 @@
+00a7b1d0	100.0	200	2	/O2 /Gy	improved from 71.6%: MATCH. stock Havok transformPoints + static noinline helper with dummy caller; tolerance in a local before the 3 setDistance stores; constcheck/refcheck OK; seconds approximate

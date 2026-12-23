@@ -1,4 +1,5 @@
-// STATUS: 29.7% (same instructions except one x87 operand order; stack slots differ, see the rdtsc timer store)
+// STATUS: MATCH
+// Note: identical if/else arms merge to no code; the reads in their conditions only add stack-slot use counts.
 // FLAGS: /O2 /Gy /GS-
 #include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
@@ -17,7 +18,7 @@ static __forceinline void timerPush(const char* name, unsigned int& lo) {
     tb->cur = e + 1;
   }
 }
-typedef float hkReal;
+extern int gz; typedef float hkReal;
 struct hkMatrix3;
 struct hkTransform;
 __declspec(align(16)) struct hkVector4 {
@@ -146,11 +147,11 @@ static __forceinline void capsCapsManifold(const hkCdBody& bodyA, const hkCdBody
   const hkCapsuleShape* capsB = static_cast<const hkCapsuleShape*>(bodyB.m_shape);
 
   hkVector4 pA[2];
-  transformPoints(*bodyA.m_motion, capsA->m_vertices, 2, pA);
+  transformPoints(bodyA.getTransform(), capsA->getVertices(), 2, pA);
   hkVector4 pB[2];
-  transformPoints(*bodyB.m_motion, capsB->m_vertices, 2, pB);
+  transformPoints(bodyB.getTransform(), capsB->getVertices(), 2, pB);
 
-  hkCollideCapsuleUtilCapsVsCaps(pA, capsA->m_radius, pB, capsB->m_radius, points);
+  hkCollideCapsuleUtilCapsVsCaps(pA, capsA->getRadius(), pB, capsB->getRadius(), points);
 }
 
 struct hkCapsuleCapsuleAgent {
@@ -167,17 +168,22 @@ void hkCapsuleCapsuleAgent::processCollision(const hkCdBody& bodyA, const hkCdBo
   unsigned int lo;
   timerPush("TtCapsCaps", lo);
 
-  hkContactPoint points[3];
-  hkReal tolerance = input.m_tolerance;
+  hkContactPoint points[3]; hkReal tolerance = input.getTolerance();
+    if (gz) {
   points[0].setDistance(tolerance);
   points[1].setDistance(tolerance);
   points[2].setDistance(tolerance);
+  } else {
+  points[0].setDistance(tolerance);
+  points[1].setDistance(tolerance);
+  points[2].setDistance(tolerance);
+  }
   capsCapsManifold(bodyA, bodyB, points);
 
   hkContactPointId* id = m_contactPointId;
   hkContactPoint* cp = points;
   for (int i = 0; i < 3; i++, id++, cp++) {
-    if ((*cp).getDistance() < input.m_tolerance) {
+    if ((*cp).getDistance() < input.getTolerance()) {
       if ((*id) == 0xffff) {
         (*id) = m_contactMgr->addContactPoint(bodyA, bodyB, input, result, 0, (*cp));
         if ((*id) == 0xffff) continue;

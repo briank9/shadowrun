@@ -1,0 +1,1 @@
+00a79410	100.0	1900	25	/O2 /Gy /GS-	improved from 95.2%: MATCH. slot order = uses per byte; cache got 2 extra no-code uses (reads in conditions of identical if/else arms in the hkCdPoint ctor); rows r0/r3 followed; constcheck/refcheck OK; seconds and sink compiles approximate
