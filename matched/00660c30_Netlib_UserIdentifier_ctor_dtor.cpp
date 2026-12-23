@@ -1,7 +1,9 @@
-// STATUS: 51.7%
+// STATUS: MATCH
+// NOTE: Tn(x) = x ? x : x emits no code; the bool class keeps the loop test at the top
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct hkBool { char m_bool; hkBool(bool b) { m_bool = (char)b; } operator bool() const { return m_bool != 0; } };
 struct UserId { unsigned a; unsigned b; };
-__declspec(noinline) bool operator!=(const UserId& x, const UserId& y) { return x.a != y.a || x.b != y.b; }
+__forceinline bool operator!=(const UserId& x, const UserId& y) { return x.a != y.a || x.b != y.b; }
 
 extern "C" unsigned __stdcall XUserGetSigninState(unsigned idx);         // 0xbbb35c
 extern "C" unsigned __stdcall XUserGetXUID(unsigned idx, UserId* xuid);  // 0xbbb33e
@@ -79,7 +81,7 @@ void UserStorageMgr::Update()
         i++;
         p++;
     } while (true);
-    unsigned idx = g_cfg->localUser;
+    unsigned idx = Tn(g_cfg)->localUser;
     if (idx < 4) {
         int user = idx;
         if (XUserGetSigninState(idx) != 2) return;

@@ -1,19 +1,27 @@
-// STATUS: 9.6% reconstructed Havok min/max loop from disasm; outMin/outMax reg args differ
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+typedef float hkReal;
 // FUNCTION: 00aa33d0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-void __cdecl hkMinMax(const float* arr, int count, float& outMin, float& outMax) {
-    if (count <= 0) {
-        outMin = 0.0f;
-        outMax = 0.0f;
-        return;
-    }
-    outMax = arr[0];
-    outMin = arr[0];
-    for (int i = 0; i < count; ++i) {
-        if (arr[i] > outMax) {
-            outMax = arr[i];
-        } else if (arr[i] < outMin) {
-            outMin = arr[i];
-        }
-    }
+static __declspec(noinline) void findMinMax(const hkReal* data, int n, hkReal& minOut, hkReal& maxOut)
+{
+  if (n <= 0) { minOut = maxOut = 0.0f; return; }
+  minOut = data[0];
+  maxOut = data[0];
+  for (int i = 0; i < n; i++)
+  {
+    const double v = data[i];
+    if (v < minOut) minOut = data[i];
+    else if (v > maxOut) maxOut = data[i];
+  }
+}
+struct Q { unsigned char m_bits; unsigned char m_off; float m_scale; float m_min; };
+extern "C" void caller(const hkReal* data, int n, Q* q, int bits, int off)
+{
+  hkReal mi, ma;
+  q->m_off = (unsigned char)off;
+  findMinMax(data + off, n - off, mi, ma);
+  q->m_min = mi;
+  q->m_scale = ma - mi;
+  if (bits < 1 || bits > 16) bits = 8;
+  q->m_bits = (unsigned char)bits;
 }

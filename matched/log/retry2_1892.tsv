@@ -1,0 +1,3 @@
+00660c30	100.0	78	2	default	improved from 51.7%: MATCH; id compare inlined, Tn on the global pointer load
+007696b0	100.0	608	8	default	improved from 74.5%: MATCH; removed the align(8) on the iterator local, that alone restored the zero register; found returns 0 directly
+00991970	100.0	993	24	/O2 /Gy	improved from 16.6%: MATCH; list classes of matched 00991db0, then argument-returning helpers on type and id for the scratch registers

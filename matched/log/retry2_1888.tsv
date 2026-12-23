@@ -1,0 +1,2 @@
+007a8360	100.0	96	2	default	improved from 98.6%: MATCH; no entry pointer: head = links[cur]; links[cur] = -1; cur = head; also the compare constant is FLT_MAX exactly
+00a89910	100.0	0	0	default	unchanged: already MATCH

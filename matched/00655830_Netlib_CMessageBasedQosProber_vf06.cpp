@@ -1,15 +1,14 @@
-// STATUS: PARTIAL (94.7% byte-match)
+// STATUS: MATCH
 // FUNCTION: 00655830
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-#include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
 namespace Netlib {
 struct NameBuf {
     char name[0x40];
     NameBuf() { name[0] = 0; }
+    
 };
 struct Addr {
-    int f44, f48, f4c, f50;
+    int f44; int f48; int f4c; int f50;
     Addr() { f44 = 4; f48 = 0; f4c = 0x80000000; f50 = 0x80000000; }
 };
 struct TrunkPortAddress : NameBuf {
@@ -73,9 +72,7 @@ bool CMessageBasedQosProber::vf06()
     lastTime = w_timeGetTime();
     Session* s = session;
     if (s != 0) {
-        Peer* p = &s->peer;
-        TrunkPortAddress trunk;
-        _ReadWriteBarrier();
+        TrunkPortAddress trunk; Peer* p = &session->peer;
         if (p->IsUsable()) {
             if (LookupPeer(p, GetKey().key, trunk)) {
                 PortAddress pa(trunk);

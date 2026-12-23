@@ -1,4 +1,5 @@
-// STATUS: 87.6% else-branch mulsd dest register (inv temp vs x) and cvtsd2ss/cvtpd2ps scheduling differ
+// STATUS: MATCH
+// DOES: [Math] Gives a unit-length copy of a rotation quaternion, or no rotation when its length is almost zero.
 #include <math.h>
 
 extern const float g_zero;
@@ -9,13 +10,16 @@ inline float AbsF(float f) { int i = *(int*)&f & 0x7fffffff; return *(float*)&i;
 
 struct __declspec(align(16)) Quat {
     float x, y, z, w;
+    __forceinline Quat() {}
+    __forceinline Quat(const Quat& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
+    __forceinline void operator=(const Quat& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
 };
+__forceinline Quat Copy(const Quat& q) { Quat r = q; return r; }
 
 // FUNCTION: 004bee30
 void Quat_Normalize(Quat* out, const Quat* in)
 {
-    Quat q;
-    q.x = in->x; q.y = in->y; q.z = in->z; q.w = in->w;
+    Quat q; q = Copy(*in);
     float len = sqrtf(q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w);
     float zero = g_zero;
     if (AbsF(len - zero) <= g_eps) {
@@ -30,8 +34,5 @@ void Quat_Normalize(Quat* out, const Quat* in)
         q.z *= inv;
         q.w *= inv;
     }
-    out->x = q.x;
-    out->y = q.y;
-    out->z = q.z;
-    out->w = q.w;
+    *out = q;
 }

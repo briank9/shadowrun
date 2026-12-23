@@ -1,4 +1,4 @@
-// STATUS: 95.3% (294/299B; exact body match; only push edi placement vs return res epilogue sharing)
+// STATUS: MATCH
 // TARGET: 0x0098f1d0
 // FUNCTION: 0x0098f1d0
 // COMPILER: 1310
@@ -52,44 +52,25 @@ struct Monitor {
     SubB subB;          // 0x64
 
     int InitMonitor();
+    int Start();
 };
 
+
+__forceinline int Monitor::Start() {
+    if (g_queuePoolId != -1) AK::MemoryMgr::SetPoolName(g_queuePoolId, (const unsigned short*)L"Monitor Queue");
+    if (g_monitorPoolId != -1) AK::MemoryMgr::SetPoolName(g_monitorPoolId, (const unsigned short*)L"Monitor");
+    hEventQueue = CreateEventW(0, 0, 0, 0);
+    hEventStop = CreateEventW(0, 1, 0, 0);
+    hThread = CreateThread(0, 0, Thread_MonitorLoop, this, 0, 0);
+    return (hThread == 0) ? 2 : 1;
+}
 int Monitor::InitMonitor() {
-    int res = 1;
-    if (hThread == 0) {
-        DWORD qSize = g_queuePoolSize;
-        if (qSize == 0) {
-            qSize = 0x10000;
-        }
+    int res = 1; if (hThread == 0) { DWORD qSize = g_queuePoolSize; if (qSize == 0) qSize = 0x10000;
         g_queuePoolId = AK::MemoryMgr::CreatePool(0, qSize, 0x10000, 1, 0);
-        if (g_queuePoolId != -1) {
-            subB.Init(g_queuePoolId, qSize);
-        } else {
-            res = 2;
-        }
-        DWORD mSize = g_monitorPoolSize;
-        if (mSize == 0) {
-            mSize = 0x40000;
-        }
+        if (g_queuePoolId != -1) subB.Init(g_queuePoolId, qSize); else res = 2;
+        DWORD mSize = g_monitorPoolSize; if (mSize == 0) mSize = 0x40000;
         g_monitorPoolId = AK::MemoryMgr::CreatePool(0, mSize, 0x40, 1, 0);
         if (g_monitorPoolId != -1) {
-            subA.Init(4, -1, g_monitorPoolId);
-            g_subGlobal.ZeroInit(g_monitorPoolId);
-            if (res == 1) {
-                if (g_queuePoolId != -1) {
-                    AK::MemoryMgr::SetPoolName(g_queuePoolId, (const unsigned short*)L"Monitor Queue");
-                }
-                if (g_monitorPoolId != -1) {
-                    AK::MemoryMgr::SetPoolName(g_monitorPoolId, (const unsigned short*)L"Monitor");
-                }
-                hEventQueue = CreateEventW(0, 0, 0, 0);
-                hEventStop = CreateEventW(0, 1, 0, 0);
-                hThread = CreateThread(0, 0, Thread_MonitorLoop, this, 0, 0);
-                return (hThread == 0) ? 2 : 1;
-            }
-        } else {
-            return 2;
-        }
-    }
-    return res;
+        subA.Init(4, -1, g_monitorPoolId); g_subGlobal.ZeroInit(g_monitorPoolId); } else res = 2;
+        if (res == 1) { res = Start(); } } return res;
 }

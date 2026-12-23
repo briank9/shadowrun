@@ -1,4 +1,4 @@
-// STATUS: 98.6% `mov [eax],ecx` / `mov esi,ebp` swapped after the lea in the head-unlink branch
+// STATUS: MATCH
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;
@@ -92,7 +92,7 @@ int Obj::RemoveConflicting(FloatBuf* keys, RadixSort* radix)
     int found = 0;
     for (int i = 0; i < n; i++) {
         int idx = ranks[i];
-        if ((double)keys->data[idx] >= 3.402823466e+38)
+        if ((double)keys->data[idx] >= 3.4028234663852886e+38)
             break;
         int pair = idx / 2;
         if (idx & 1) {
@@ -103,9 +103,7 @@ int Obj::RemoveConflicting(FloatBuf* keys, RadixSort* radix)
                     if (cur == pair) {
                         int* l = links;
                         if (prev == -1) {
-                            int* e = &l[cur];
-                            cur = head = *e;
-                            *e = -1;
+                            head = links[cur]; links[cur] = -1; cur = head;
                         } else {
                             l[prev] = l[cur];
                             links[cur] = -1;

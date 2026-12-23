@@ -1,66 +1,81 @@
-// STATUS: 39.2% (new file from disassembly) /GS- + 5-arg writeObject + inline hkTempCache
+// STATUS: MATCH
 // FUNCTION: 00b50a50
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS-
-struct hkClass {
-    const char* getName() const;
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// NOTE: the barrier in both arms of `if (this)` and Tn(x) = x ? x : x make no code; they only steer the register choice.
+typedef int hkResult;
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
+struct hkClass { const char* getName() const; };          // 0xa4c2c0
+struct hkString { static int __cdecl strCmp(const char* a, const char* b); };  // 0xa4de70
+struct hkReferencedObject {
+    virtual ~hkReferencedObject() {}
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
 };
-struct hkResult {
-    unsigned char m_enum;
+struct hkStreamWriter : hkReferencedObject {
+    virtual void v1();
+    virtual hkBool isOk() const;                          // +0x08
+    virtual void v3(); virtual void v4(); virtual void v5();
+    virtual int seek(int offset, int whence);             // +0x18
+    virtual int tell() const;                            // +0x1c
 };
-struct hkStreamWriter {
-    virtual void vf00(); virtual void vf01();
-    virtual hkResult* isOk(hkResult* out) const; // +0x08
-    virtual void vf0c(); virtual void vf10(); virtual void vf14(); virtual void vf18();
-    virtual int vf1c(int a); // +0x1c
+template <typename T> struct hkArray {
+    T* m_data; int m_size; int m_capacityAndFlags;
+    hkArray() : m_data(0), m_size(0), m_capacityAndFlags((int)0x80000000) {}
 };
-struct hkArrayRaw {
-    void* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-    hkArrayRaw() : m_data(0), m_size(0), m_capacityAndFlags((int)0x80000000) {}
+struct hkRelocationInfo {
+    struct Local { int a, b; }; struct Global { int a, b; }; struct Finish { int a, b; }; struct Import { int a, b; };
+    hkArray<Local> m_local;
+    hkArray<Global> m_global;
+    hkArray<Finish> m_finish;
+    hkArray<Import> m_imports;
+    void* m_pool;
+    hkRelocationInfo() : m_pool(0) {}
+    ~hkRelocationInfo();                                  // 0xb50730
 };
-struct hkPlatformObjectWriter {
-    virtual void vf00(); virtual void vf01();
-    virtual int vf02(hkStreamWriter* w, const void* obj, const hkClass* klass, int flags);
-    void* m_4;
-    struct Writer {
-        virtual void vf00(); virtual void vf01();
-        virtual int writeObject(const void* obj, hkStreamWriter* w, const hkClass* klass, int flags, const void* opt);
-        char pad[8];
-        int m_c;
-    }* m_writer;
-    struct Tracker {
-        const hkClass* mapClass(const hkClass* k, const void* opt);
-        const void* mapObj(const void* o, const void* opt);
-    }* m_tracker;
+struct Layout { unsigned char b[4]; };
+struct hkObjectCopier : hkReferencedObject {
+    virtual void v1();
+    virtual hkResult copyObject(const void* dataIn, const hkClass& klassIn, hkStreamWriter* out, const hkClass& klassOut, hkRelocationInfo& reloc);  // +0x08
+    Layout m_layoutIn;                                    // +0x08
+    Layout m_layoutOut;                                   // +0x0c
 };
-struct hkLocalTracker {
-    char pad[0x10];
-    hkLocalTracker();
-    void init(int a);
+struct hkClassCache {
+    const hkClass* get(const hkClass& klass, const Layout& layout);  // 0xb50f10
 };
-struct hkTempCache {
-    hkArrayRaw a0;
-    hkArrayRaw a1;
-    hkArrayRaw a2;
-    hkArrayRaw a3;
-    int extra;
-    hkTempCache() : extra(0) {}
-    void copyFrom(hkLocalTracker* other);
+struct hkOffsetStream : hkStreamWriter {
+    int m_a, m_b;
+    hkOffsetStream();                                     // 0xbdb560
+    virtual void v1(); virtual hkBool isOk() const; virtual void v3(); virtual void v4(); virtual void v5();
+    virtual int seek(int offset, int whence);             // 0xbdb4e0
+    virtual int tell() const;
 };
-extern "C" int __cdecl hkString__strCmp(const char* a, const char* b);
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
+struct hkPlatformObjectWriter : hkReferencedObject {
+    hkObjectCopier* m_copier;                             // +0x08
+    hkClassCache* m_cache;                                // +0x0c
+    virtual void v1();
+    virtual hkResult writeObject(hkStreamWriter* stream, const void* data, const hkClass& klass, hkRelocationInfo& reloc);
+};
 
-int hkPlatformObjectWriter::vf02(hkStreamWriter* w, const void* obj, const hkClass* klass, int flags) {
-    const hkClass* outKlass = m_tracker ? m_tracker->mapClass(klass, &m_writer->m_c) : klass;
-    hkLocalTracker tr;
-    if (m_tracker && hkString__strCmp(outKlass->getName(), (const char*)0x00f2f350) == 0) {
-        const void* mapped = m_tracker->mapObj(obj, &m_writer->m_c);
-        tr.init(w->vf1c(0));
-        hkTempCache tmp;
-        m_writer->writeObject(mapped, w, outKlass, flags, &tmp);
-        tmp.copyFrom(&tr);
+hkResult hkPlatformObjectWriter::writeObject(hkStreamWriter* stream, const void* data, const hkClass& klass, hkRelocationInfo& reloc)
+{
+    const hkClass* klassOut;
+    if (m_cache) {
+        const hkClass* k = &klass; const Layout* l = &m_copier->m_layoutOut; klassOut = m_cache->get(*k, *l);
+    } else {
+        if (this) { _ReadWriteBarrier(); } else { _ReadWriteBarrier(); }
+        klassOut = &klass;
     }
-    m_writer->writeObject(obj, w, outKlass, flags, 0);
-    hkResult ok;
-    return w->isOk(&ok)->m_enum == 0;
+    hkOffsetStream offsetStream;
+    if (m_cache && hkString::strCmp(klassOut->getName(), "hkClass") == 0) {
+        const hkClass* classOut = m_cache->get(*(const hkClass*)data, *Tn(&m_copier->m_layoutOut));
+        offsetStream.seek(stream->tell(), 0);
+        hkRelocationInfo dummy;
+        m_copier->copyObject(classOut, klass, stream, *klassOut, dummy);
+        stream = &offsetStream;
+    }
+    m_copier->copyObject(data, klass, stream, *klassOut, reloc);
+    return stream->isOk() ? 0 : 1;
 }

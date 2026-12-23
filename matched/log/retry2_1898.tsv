@@ -1,0 +1,2 @@
+0072b450	100.0	480	3	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 71.9%: MATCH; no-code barrier in both arms of if (p) before the list unlink stops sharing &p->prev
+00655830	100.0	150	1	/O2 /Gy /EHsc /arch:SSE2	improved from 94.7%: MATCH; peer pointer re-read as &session->peer after the address object, barrier removed

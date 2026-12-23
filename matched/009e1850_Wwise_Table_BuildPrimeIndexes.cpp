@@ -1,4 +1,4 @@
-// STATUS: 42.5%
+// STATUS: MATCH
 // TARGET: 0x009e1850
 // FUNCTION: 009e1850
 // COMPILER: 1310
@@ -11,28 +11,20 @@ extern "C" {
 }
 #pragma intrinsic(memset)
 
-extern float g_primeFactors[6]; // 0x0110c818
+extern float g_primeFactors[5]; // 0x0110c81c
 
 struct Allocator {
     virtual void* Alloc(unsigned int size) = 0;
 };
 
 struct PrimeTable {
-    unsigned int* base0;    // 0x00
-    unsigned int* ptr1;     // 0x04
-    unsigned int* ptr2;     // 0x08
-    unsigned int* ptr3;     // 0x0c
-    unsigned int* ptr4;     // 0x10
-    unsigned int total;     // 0x14
-    unsigned int* buf;      // 0x18
-    unsigned int* bufEnd;   // 0x1c
-    int diff0;              // 0x20
-    int diff1;              // 0x24
-    int diff2;              // 0x28
-    int diff3;              // 0x2c
-    int diff4;              // 0x30
-    int curDiff;            // 0x34
-    int ready;              // 0x38
+    unsigned int* m_pLane[5];   // 0x00
+    unsigned int m_uTotal;      // 0x14
+    unsigned int* m_pBuf;       // 0x18
+    unsigned int* m_pEnd;       // 0x1c
+    int m_iDiff[5];             // 0x20
+    int m_iCur;                 // 0x34
+    int m_iReady;               // 0x38
 
     int BuildPrimeIndexes(Allocator* alloc, unsigned int count);
 };
@@ -41,24 +33,15 @@ int PrimeTable::BuildPrimeIndexes(Allocator* alloc, unsigned int count) {
     unsigned int p[6];
     p[0] = 0;
     float fCount = (float)count;
-    for (unsigned int i = 1; i < 6; ++i) {
-        p[i] = Util_NextPrimeAtLeast((int)(fCount * g_primeFactors[i]));
-    }
-    total = p[5];
-    buf = (unsigned int*)alloc->Alloc(total << 2);
-    if (buf == 0) {
-        return 2;
-    }
-    bufEnd = buf + total;
-    memset(buf, 0, total << 2);
-    base0 = buf;
-    for (int i = 0; i != 4; ++i) {
-        (&ptr1)[i] = bufEnd - p[i + 1];
-    }
-    for (int i = 0; i != 5; ++i) {
-        (&diff0)[i] = p[i + 1] - p[i];
-    }
-    ready = 1;
-    curDiff = diff0;
+    for (unsigned int i = 1; i < 6; ++i) p[i] = Util_NextPrimeAtLeast((int)(fCount * g_primeFactors[i - 1]));
+    m_uTotal = p[5];
+    m_pBuf = (unsigned int*)alloc->Alloc(m_uTotal * 4);
+    if (m_pBuf == 0) return 2;
+    m_pEnd = m_pBuf + m_uTotal;
+    memset(m_pBuf, 0, m_uTotal * 4);
+    m_pLane[0] = m_pBuf;
+    { for (unsigned int i = 1; i < 5; ++i) m_pLane[i] = m_pEnd - p[i]; }
+    { for (unsigned int i = 1; i < 6; ++i) m_iDiff[i - 1] = p[i] - p[i - 1]; }
+    m_iReady = 1; m_iCur = m_iDiff[0];
     return 1;
 }
