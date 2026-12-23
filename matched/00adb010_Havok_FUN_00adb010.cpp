@@ -1,149 +1,144 @@
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-// STATUS: 11.7% - timer read placed after a barrier as in the matched monitor-stream siblings; unneeded memory barrier removed; PARTIAL (9.9%)
-// FLAGS: /O2 /Gy /EHs-c- /MT
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc
+// DOES: [Physics] Runs the solver setup callbacks and contact modifiers of the constraints that asked for them, then finishes the job.
 #include <intrin.h>
-typedef unsigned long DWORD;
-typedef void* LPVOID;
-extern "C" __declspec(dllimport) LPVOID __stdcall TlsGetValue(DWORD dwTlsIndex);
-extern DWORD g_tlsMem_0195b754;
-extern DWORD g_tlsMon_0195b8f8;
-extern "C" char g_tagBegin_00fe9a14[];
-extern "C" char g_tagCol_00fe9f8c[];
-extern "C" char g_tagEnd_00fc9640[];
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsMonitorStream;            // 0x195b8f8
+extern unsigned long g_hkThreadMemoryTls;           // 0x195b754
 
-struct hkMemMgr_ad {
-    void FreeBlock(void* p, int nbytes, int cls); // 0xa49ce0
+struct hkThreadMemory {
+    void deallocateChunk(void* p, int nbytes, int cls);   // 0xa49ce0
+    static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
 };
-
-struct hkMonStream {
+struct TimerCommand {
+    const char* name;
+    unsigned time;
+    __forceinline void setTime() { _ReadWriteBarrier(); volatile unsigned lo = (unsigned)__rdtsc(); time = lo; }
+};
+struct TimerCommand2 : TimerCommand {
+    int pad;
+    const char* name2;
+};
+struct TimerCommand1 : TimerCommand {
+    int pad;
+};
+struct MonitorStream {
     int pad0;
-    char* cur;  // +0x04
+    char* cur;
     int pad8;
-    char* end;  // +0x0c
+    char* end;
+    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
+__forceinline void TimerBeginList(const char* n, const char* n2) {
+    MonitorStream& s = MonitorStream::getInstance();
+    TimerCommand2* h = (TimerCommand2*)s.cur;
+    if (h < (TimerCommand2*)s.end) {
+        h->name = n;
+        h->name2 = n2;
+        h->setTime();
+        s.cur = (char*)(h + 1);
+    }
+}
+__forceinline void TimerEnd(const char* n) {
+    MonitorStream& s = MonitorStream::getInstance();
+    TimerCommand1* h = (TimerCommand1*)s.cur;
+    if (h < (TimerCommand1*)s.end) {
+        h->name = n;
+        h->setTime();
+        s.cur = (char*)(h + 1);
+    }
+}
 
-struct hkShape_ad {
-    unsigned short type; // +0x00
-    char pad02[0x12];
-    hkShape_ad* child;   // +0x14
+struct hkpConstraintAtom {
+    unsigned short m_type;
+    char pad_2[0x12];
+    hkpConstraintAtom* m_child;              // +0x14, modifier atoms (type >= 0x17) only
 };
-
-struct hkBody_ad {
-    char pad0[0x18];
-    int motion; // +0x18
+struct hkpConstraintQueryIn {
+    char pad_0[0x30];
+    char* m_bodyA;                           // +0x30
+    char* m_bodyB;                           // +0x34
+    void* m_transformA;                      // +0x38
+    void* m_transformB;                      // +0x3c
+    int pad_40[2];
+    void* m_constraintInstance;              // +0x48
+    void* m_constraintRuntime;               // +0x4c
 };
-
-struct hkAgent_ad {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void Cleanup(void* info); // +0x24
+struct hkpConstraintData {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8();
+    virtual void buildJacobianCallback(const hkpConstraintQueryIn& in);   // +0x24
 };
-
-struct hkPair_ad {
-    hkAgent_ad* agent;  // +0x0c
-    hkBody_ad* bodyA;   // +0x14
-    hkBody_ad* bodyB;   // +0x18
-    int userData;       // +0x1c
+struct hkpEntity {
+    char pad_0[0x18];
+    void* m_motion;                          // +0x18
+    char pad_1c[0x64 - 0x1c];
+    int m_solverData;                        // +0x64
 };
-
-struct hkEntry_ad {
-    hkPair_ad* pair;    // +0x00
-    struct Entity* a;   // +0x04
-    struct Entity* b;   // +0x08
-    hkShape_ad* shape;  // +0x0c
-    char pad10[2];
-    unsigned char flags;// +0x12
-    char pad13[9];
-    int val1c;          // +0x1c
+struct hkpConstraintInstance {
+    char pad_0[0xc];
+    hkpConstraintData* m_data;               // +0x0c
+    int pad_10;
+    hkpEntity* m_entities[2];                // +0x14
 };
-
-struct Entity {
-    char pad0[0x64];
-    int off64; // +0x64
+struct hkConstraintInternal {
+    hkpConstraintInstance* m_constraint;     // +0x00
+    hkpEntity* m_entities[2];                // +0x04
+    hkpConstraintAtom* m_atoms;              // +0x0c
+    unsigned short m_atomsSize;              // +0x10
+    unsigned char m_callbackRequest;         // +0x12
+    char pad_13[9];
+    void* m_runtime;                         // +0x1c
 };
-
-struct Island_ad {
-    char pad0[0x20];
-    int baseOff;       // +0x20
-    char pad24[0x40];
-    hkEntry_ad** data; // +0x64
-    int size;          // +0x68
+template<class T> struct hkArray { T* m_data; int m_size; };
+struct hkpBuildJacobianTaskCollection {
+    char pad_0[0x20];
+    char* m_accumulators;                    // +0x20
+    char pad_24[0x64 - 0x24];
+    hkArray<hkConstraintInternal*> m_callbackConstraints;   // +0x64
 };
-
-struct Ctx_ad {
-    char pad0[0x08];
-    Island_ad* island; // +0x08
+struct ThreadStructure { char pad_0[0x50]; hkpConstraintQueryIn m_constraintQueryIn; };
+struct FireJacobianSetupCallbackJob { char pad_0[8]; hkpBuildJacobianTaskCollection* m_tasks; };
+struct JobQueue {
+    int finishJobAndGetNextJob(int a, FireJacobianSetupCallbackJob* job, FireJacobianSetupCallbackJob* next, int b, int c);   // 0xbd9cb0
 };
-
-struct Info_ad {
-    char pad0[0x80];
-    int a30; // +0x80 (base+0x50 + 0x30)
-    int a34; // +0x84
-    int a38; // +0x88
-    int a3c; // +0x8c
-    int a40;
-    int a44;
-    void* a48; // +0x98
-    int a4c;   // +0x9c
-};
-
-extern "C" void __cdecl ProcessShape_ade4b0(hkAgent_ad* a, Info_ad* info, hkShape_ad* s); // 0xade4b0
-extern "C" void __cdecl FinishJob_bd9cb0(int a, int b, int c, int d, int e); // 0xbd9cb0
+void hkFireAtomCallbacks(hkpConstraintData* data, const hkpConstraintQueryIn& in, hkpConstraintAtom* atom);   // 0xade4b0
 
 // FUNCTION: 00adb010
-void __cdecl Havok_FUN_00adb010(Info_ad* base, Ctx_ad* ctx, int j1, int j2, int j3) {
-    Island_ad* isl = ctx->island;
-    if (isl->size > 0) {
-        hkMonStream* ms = (hkMonStream*)TlsGetValue(g_tlsMon_0195b8f8);
-        if (ms->cur < ms->end) {
-            *(void**)ms->cur = g_tagBegin_00fe9a14;
-            *(void**)(ms->cur + 12) = g_tagCol_00fe9f8c;
-            _ReadWriteBarrier();
-            unsigned int t = (unsigned int)__rdtsc();
-            *(unsigned int*)(ms->cur + 4) = t;
-            ms->cur += 16;
-        }
-        for (int i = 0; i < isl->size; ++i) {
-            hkEntry_ad* e = isl->data[i];
-            base->a48 = e->pair;
-            base->a4c = e->val1c;
-            base->a30 = e->a->off64 + isl->baseOff;
-            base->a34 = e->b->off64 + isl->baseOff;
-            base->a38 = e->pair->bodyA->motion;
-            base->a3c = e->pair->bodyB->motion;
-            if (e->flags & 1) {
-                hkShape_ad* s = e->shape;
-                while (s->type >= 0x17) {
-                    s = s->child;
-                }
-                ProcessShape_ade4b0(e->pair->agent, base, s);
+void Havok_FUN_00adb010(ThreadStructure* tl, JobQueue* queue, FireJacobianSetupCallbackJob* job, int arg)
+{
+    hkpBuildJacobianTaskCollection* tasks = job->m_tasks;
+    hkpConstraintQueryIn& in = tl->m_constraintQueryIn;
+    if (tasks->m_callbackConstraints.m_size > 0) {
+        TimerBeginList("LtIntegrate", "StFireJSCB");
+        for (int i = 0; i < tasks->m_callbackConstraints.m_size; i++) {
+            hkConstraintInternal* c = tasks->m_callbackConstraints.m_data[i];
+            in.m_constraintInstance = c->m_constraint;
+            in.m_constraintRuntime = c->m_runtime;
+            in.m_bodyA = tasks->m_accumulators + c->m_entities[0]->m_solverData;
+            in.m_bodyB = tasks->m_accumulators + c->m_entities[1]->m_solverData;
+            in.m_transformA = c->m_constraint->m_entities[0]->m_motion;
+            in.m_transformB = c->m_constraint->m_entities[1]->m_motion;
+            if (c->m_callbackRequest & 1) {
+                hkpConstraintAtom* atom = c->m_atoms;
+hkpConstraintData* data = c->m_constraint->m_data;
+while (atom->m_type >= 0x17) atom = atom->m_child;
+hkFireAtomCallbacks(data, in, atom);
             }
-            if (e->flags & 4) {
-                e->pair->agent->Cleanup(base);
-            }
+            if (c->m_callbackRequest & 4)
+                c->m_constraint->m_data->buildJacobianCallback(in);
         }
-        int n = isl->size;
-        hkEntry_ad** p = isl->data;
-        hkMemMgr_ad* mgr = (hkMemMgr_ad*)TlsGetValue(g_tlsMem_0195b754);
-        mgr->FreeBlock(p, n * 4, 3);
-        isl->data = 0;
-        isl->size = 0;
-        hkMonStream* ms2 = (hkMonStream*)TlsGetValue(g_tlsMon_0195b8f8);
-        if (ms2->cur < ms2->end) {
-            *(void**)ms2->cur = g_tagEnd_00fc9640;
-            _ReadWriteBarrier();
-            unsigned int t = (unsigned int)__rdtsc();
-            *(unsigned int*)(ms2->cur + 4) = t;
-            ms2->cur += 12;
+        {
+            hkArray<hkConstraintInternal*>& a = tasks->m_callbackConstraints;
+            int n = a.m_size;
+            hkConstraintInternal** p = a.m_data;
+            hkThreadMemory& mem = hkThreadMemory::getInstance();
+            mem.deallocateChunk(p, n * 4, 3);
+            a.m_data = 0;
+            a.m_size = 0;
         }
+        TimerEnd("lt");
     }
-    FinishJob_bd9cb0(0, j2, j2, 0, j3);
+    queue->finishJobAndGetNextJob(0, job, job, 0, arg);
 }
