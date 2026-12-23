@@ -1,0 +1,1 @@
+00aa7fc0	100	1200	25	/O2 /Gy /GS- /EHs-c-	improved from 18.5%: MATCH; hkpWorld::addPhantomBatch rewritten from the stock shape (hkLocalArray, operation queue record declared at function scope)
