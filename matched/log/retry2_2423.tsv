@@ -1,0 +1,1 @@
+008f4950	MATCH	824	462	/O2 /Gy /EHsc /arch:SSE2	improved from 48.4%: goto to one shared apply tail, first loop as if + do/while; knob: switch (x != 0) instead of if keeps null tests

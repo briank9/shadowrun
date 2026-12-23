@@ -1,0 +1,1 @@
+00959200	MATCH	768	183	/O2 /Gy /EHsc /arch:SSE2	improved from 20.2%: angle returned by value, body after the jump table rewritten; knob: _WriteBarrier() in an empty if (!t) branch (no instruction)

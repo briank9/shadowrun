@@ -1,0 +1,1 @@
+007bbb90	MATCH	614	86	/O2 /Gy	improved from 9.3%: element of two Vec3 with user-written operator=, explicit constructor call instead of placement new; no knobs

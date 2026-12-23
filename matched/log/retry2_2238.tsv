@@ -1,0 +1,1 @@
+008c3490	30.7%	681	392	/O2 /Gy /EHsc /arch:SSE2	unchanged: 674 bytes, 5 differing lines; original keeps the handle in ecx on the first SetState path (mov eax,ecx); passing the handle out of Resolve scores 27.0%

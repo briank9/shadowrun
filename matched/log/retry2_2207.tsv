@@ -1,0 +1,1 @@
+00803510	MATCH	656	23	/O2 /Gy /EHsc /arch:SSE2	improved from 37.3%: tested flag pointer read into a named local first, so the vtable load is not hoisted; no knobs
