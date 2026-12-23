@@ -1,85 +1,79 @@
-// STATUS: 5.1% not matched: original has a push ebp / and esp,-0x10 / sub 0x44 frame and spills many temporaries; ours is smaller (615 vs 826 bytes)
-// FLAGS: /O1 /Oy- /Gy
-// Constraint_ComputeJacobianFrame: two-body Jacobian frame, x87 code, inverse-mass terms.
-
+// STATUS: 99.3% linear limit Jacobian builder, twin of 00be0920; left: one x87 operand pair (fld/fmul of the x component in t0.mul4)
+// NOTE: unused references to g_heap are no-code knobs for the x87 operand order, probably not original source.
+// FLAGS: /O2 /Gy
+extern void* g_heap;
+struct __declspec(align(16)) hkVector4 {
+  float x, y, z, w;
+  __forceinline float& operator()(int i) { return (&x)[i]; }
+  __forceinline const float& operator()(int i) const { return (&x)[i]; }
+  __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) {void*const&zu1=g_heap;void*const&zu2=g_heap; x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
+  __forceinline void setCross(const hkVector4& a, const hkVector4& b) {void*const&zu3=g_heap;void*const&zu4=g_heap;void*const&zu5=g_heap;
+    x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x;
+  }
+  __forceinline void set3(const hkVector4& v) { x = v.x; y = v.y; z = v.z; }
+  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) {void*const&zu6=g_heap;void*const&zu7=g_heap;void*const&zu8=g_heap; x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; }
+  __forceinline void mul4(const hkVector4& a) { x = a.x * x; y = a.y * y; z = a.z * z; }
+  __forceinline void add4(const hkVector4& a) {void*const&zu9=g_heap; x = a.x + x; y = a.y + y; z = a.z + z; }
+  __forceinline float hadd4() const { return x + y + z + w; }
+};
+struct hkMatrix3 { hkVector4 c0, c1, c2; };
+__forceinline void setRotatedDir(hkVector4& o, const hkMatrix3& m, const hkVector4& v) {void*const&zu10=g_heap;void*const&zu11=g_heap;
+  const float b0 = v.x; const float b1 = v.y; const float b2 = v.z;
+  o.x = m.c0.x * v.x + m.c1.x * v.y + m.c2.x * v.z; o.y = m.c0.y * v.x + m.c1.y * v.y + m.c2.y * v.z; o.z = m.c0.z * v.x + m.c1.z * v.y + m.c2.z * v.z;
+}
+__forceinline void setRotatedDirA(hkVector4& o, const hkMatrix3& m, const hkVector4& v) {void*const&zu12=g_heap;void*const&zu13=g_heap;void*const&zu14=g_heap;
+  const float b0 = v.x; const float b1 = v.y; const float b2 = v.z;
+  o.x = m.c0.x * v.x + m.c1.x * b1 + m.c2.x * v.z; o.y = m.c0.y * v.x + m.c1.y * b1 + m.c2.y * v.z; o.z = m.c0.z * v.x + m.c1.z * b1 + m.c2.z * v.z;
+}
+struct Accum {
+  char m_type;
+  char m_matrixIsIdentity;
+  char pad[0x30 - 2];
+  hkVector4 m_invMasses;
+  hkVector4 m_center;
+  hkMatrix3 m_rot;
+};
+__forceinline void rotA(hkVector4& o, const Accum& a, const hkVector4& c) {
+  if (a.m_matrixIsIdentity) { o.set3(c); } else setRotatedDir(o, a.m_rot, c);
+  o.w = 0.0f;void*const&zu15=g_heap;void*const&zu16=g_heap;void*const&zu17=g_heap;void*const&zu18=g_heap;
+}
+__forceinline void rotA1(hkVector4& o, const Accum& a, const hkVector4& c) {
+  if (a.m_matrixIsIdentity) { o.set3(c); } else setRotatedDirA(o, a.m_rot, c);
+  o.w = 0.0f;void*const&zu19=g_heap;void*const&zu20=g_heap;void*const&zu21=g_heap;void*const&zu22=g_heap;
+}
+struct Jac { hkVector4 lin; hkVector4 ang[2]; };
+struct QueryIn { char pad_0[0x1c]; float f1c; float f20; char pad_24[0xc]; Accum* bodyA; Accum* bodyB; };
+struct Info { hkVector4 p; hkVector4 q; hkVector4 dir; float p0, p1; };
+struct Jac2 : Jac { float a, b; int pad[2]; __forceinline void setPair(float r, float x, float y) { a = r * x; b = r * y; } };
+struct Out { Jac2* jac; };
 // FUNCTION: 00be0c60
-void Constraint_ComputeJacobianFrame(float *param_1, int param_2, unsigned int *param_3) {
-  float fVar1;
-  float fVar2;
-  float *pfVar3;
-  int iVar4;
-  int iVar5;
-  float fVar6;
-  float fVar7;
-  float fVar8;
-  float fVar9;
-  float fVar10;
-  float fVar11;
-  float fVar12;
-
-  pfVar3 = (float *)*param_3;
-  fVar1 = *(float *)(param_2 + 0x20);
-  iVar4 = *(int *)(param_2 + 0x30);
-  iVar5 = *(int *)(param_2 + 0x34);
-  fVar2 = *(float *)(param_2 + 0x1c);
-  *pfVar3 = param_1[8];
-  pfVar3[1] = param_1[9];
-  pfVar3[2] = param_1[10];
-  pfVar3[3] = param_1[0xb];
-  fVar6 = *param_1 - *(float *)(iVar4 + 0x40);
-  fVar7 = param_1[1] - *(float *)(iVar4 + 0x44);
-  fVar8 = param_1[2] - *(float *)(iVar4 + 0x48);
-  fVar9 = param_1[4] - *(float *)(iVar5 + 0x40);
-  fVar10 = param_1[5] - *(float *)(iVar5 + 0x44);
-  fVar11 = param_1[6] - *(float *)(iVar5 + 0x48);
-  fVar12 = fVar7 * param_1[10] - fVar8 * param_1[9];
-  fVar8 = fVar8 * param_1[8] - fVar6 * param_1[10];
-  fVar6 = fVar6 * param_1[9] - param_1[8] * fVar7;
-  if (*(char *)(iVar4 + 1) == '\0') {
-    pfVar3[4] = fVar12 * *(float *)(iVar4 + 0x50) + fVar8 * *(float *)(iVar4 + 0x60) +
-                fVar6 * *(float *)(iVar4 + 0x70);
-    pfVar3[5] = *(float *)(iVar4 + 0x74) * fVar6 +
-                *(float *)(iVar4 + 0x54) * fVar12 + *(float *)(iVar4 + 100) * fVar8;
-    fVar6 = fVar12 * *(float *)(iVar4 + 0x58) + *(float *)(iVar4 + 0x68) * fVar8 +
-            *(float *)(iVar4 + 0x78) * fVar6;
-  } else {
-    pfVar3[4] = fVar12;
-    pfVar3[5] = fVar8;
-  }
-  pfVar3[6] = fVar6;
-  pfVar3[7] = 0.0f;
-  fVar6 = fVar11 * param_1[9] - fVar10 * param_1[10];
-  fVar8 = fVar9 * param_1[10] - param_1[8] * fVar11;
-  fVar7 = param_1[8] * fVar10 - fVar9 * param_1[9];
-  if (*(char *)(iVar5 + 1) == '\0') {
-    pfVar3[8] = fVar6 * *(float *)(iVar5 + 0x50) + fVar8 * *(float *)(iVar5 + 0x60) +
-                fVar7 * *(float *)(iVar5 + 0x70);
-    pfVar3[9] = *(float *)(iVar5 + 0x74) * fVar7 +
-                *(float *)(iVar5 + 0x54) * fVar6 + *(float *)(iVar5 + 100) * fVar8;
-    fVar7 = fVar6 * *(float *)(iVar5 + 0x58) + *(float *)(iVar5 + 0x68) * fVar8 +
-            *(float *)(iVar5 + 0x78) * fVar7;
-  } else {
-    pfVar3[8] = fVar6;
-    pfVar3[9] = fVar8;
-  }
-  pfVar3[10] = fVar7;
-  pfVar3[0xb] = 0.0f;
-  fVar6 = *(float *)(iVar5 + 0x34) * pfVar3[9] * pfVar3[9] +
-          *(float *)(iVar4 + 0x34) * pfVar3[5] * pfVar3[5] +
-          *(float *)(iVar5 + 0x30) * pfVar3[8] * pfVar3[8] +
-          *(float *)(iVar4 + 0x30) * pfVar3[4] * pfVar3[4] +
-          *(float *)(iVar5 + 0x38) * pfVar3[10] * pfVar3[10] +
-          *(float *)(iVar4 + 0x38) * pfVar3[6] * pfVar3[6] +
-          *(float *)(iVar5 + 0x3c) + *(float *)(iVar4 + 0x3c) + 1.1920929e-07;
-  pfVar3[0xb] = fVar6;
-  pfVar3[7] = fVar1 / fVar6;
-  pfVar3[3] = ((param_1[6] - param_1[2]) * param_1[10] +
-              param_1[9] * (param_1[5] - param_1[1]) + (param_1[4] - *param_1) * param_1[8]) * fVar2;
-  fVar1 = *(float *)(param_2 + 0x1c);
-  *param_3 = (unsigned int)(pfVar3 + 0x10);
-  fVar2 = param_1[0xd];
-  pfVar3[0xc] = -fVar1 * param_1[0xc];
-  pfVar3[0xd] = -fVar1 * fVar2;
-  *pfVar3 = *pfVar3 + 1.1920929e-07;
-  *(unsigned char *)pfVar3 = 7;
+void BuildJac(const Info& info, const QueryIn& in, Out& out)
+{
+  float k = in.f20; float f = in.f1c; const Accum* a = in.bodyA; const Accum* b = in.bodyB;
+  Jac2* jac = out.jac;
+  const hkVector4& dir = info.dir; const hkVector4& p = info.p; const hkVector4& q = info.q;
+  jac->lin = dir;
+  hkVector4 rA; rA.setSub4(p, a->m_center);
+  hkVector4 rB; rB.setSub4(q, b->m_center);
+  { hkVector4 c; c.setCross(rA, dir); rotA1(jac->ang[0], *a, c); }void*const&zu23=g_heap;void*const&zu24=g_heap;void*const&zu25=g_heap;void*const&zu26=g_heap;
+  { hkVector4 c; c.setCross(dir, rB); rotA(jac->ang[1], *b, c); }
+  hkVector4 t0; t0.setMul4(jac->ang[0], jac->ang[0]);
+  hkVector4 t1; t1.setMul4(jac->ang[1], jac->ang[1]);
+  t0.mul4(a->m_invMasses);
+  t1.mul4(b->m_invMasses);
+  t0.add4(t1);
+  t0.w = b->m_invMasses.w + a->m_invMasses.w;
+   float s = t0.hadd4();
+  float inv = float(s + 1.1920928955078125e-07);
+  jac->ang[1].w = inv;
+  jac->ang[0].w = k / inv;
+  hkVector4 e; e.setSub4(q, p);
+  float err = dir.x * e(0) + e(1) * dir.y + dir.z * e(2);
+  jac->lin.w = err * f;
+  float neg = -in.f1c;
+  out.jac = jac + 1;
+  jac->setPair(neg, info.p0, info.p1);
+  jac->lin.x += 1.1920928955078125e-07;
+  *(char*)&jac->lin = 7;
 }

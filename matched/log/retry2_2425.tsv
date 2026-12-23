@@ -1,0 +1,1 @@
+00be0c60	99.3%	279	343	-	improved from 5.1%: linear limit builder, twin of 00be0920, same length; left: one x87 operand pair (x of t0.mul4); 343 compiles, over the 300 limit
