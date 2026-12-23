@@ -1,0 +1,1 @@
+00933210	99.2	4826	58	default	improved from 22.7%: same length (3110/3110), 14 of about 820 instructions differ textually, 9 of them for real: early load of the gear cost in the limits arm (rows 446-457) and an ecx/edx swap in the loop 3 handle check (rows 664-671). Compile count is approximate (sink batch = 1)
