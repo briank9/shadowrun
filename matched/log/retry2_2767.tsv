@@ -1,0 +1,1 @@
+00b3b800	26.3	429	811	/O2 /Gy	improved from 10.8%: 13 masked differences left, stack slots and calls identical; RTM: mov r,imm against lea for the perpendicular-vector indices (3 instructions, 6 bytes); x87 load order of four additions open; 16 of the compiles failed on a script error

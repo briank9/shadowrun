@@ -1,71 +1,119 @@
-// STATUS: PARTIAL (10.8%)
-// FLAGS: /O2 /Ob2
+// STATUS: 26.3% structure, stack slots and calls identical (13 masked differences); left: three RTM mov r,imm where our compiler gives lea, and the x87 load order of four additions
+// FLAGS: /O2 /Gy
 #include <math.h>
-
-struct Vec4 {
-    float x, y, z, w;
+typedef float hkReal;
+namespace hkMath { __forceinline hkReal fabs(const hkReal r) { return hkReal(::fabs(r)); } __forceinline hkReal sqrtInverse(const hkReal r) { return 1.0f / hkReal(::sqrt(r)); } }
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void setZero4() { x = y = z = w = 0; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a.y * b.z - a.z * b.y; const hkReal ny = a.z * b.x - a.x * b.z; const hkReal nz = a.x * b.y - a.y * b.x; x = nx; y = ny; z = nz; w = 0; }
+    __forceinline hkReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+    __forceinline void normalize3() { mul4(lengthInverse3()); }
+    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+    __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+    __forceinline void setRotatedInverseDir(const struct hkMatrix3& r, const hkVector4& v);
+    __forceinline void setTransformedPos(const struct hkTransform& t, const hkVector4& v);
 };
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline const hkVector4& getColumn(int x) const { return (&m_col0)[x]; }
+    __forceinline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+};
+struct hkRotation : public hkMatrix3 {};
+struct hkTransform {
+    hkRotation m_rotation;
+    hkVector4 m_translation;
+    __forceinline const hkRotation& getRotation() const { return m_rotation; }
+    __forceinline const hkVector4& getColumn(int x) const { return (&m_rotation.m_col0)[x]; }
+    __forceinline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+};
+__forceinline void hkVector4::setRotatedInverseDir(const hkMatrix3& r, const hkVector4& v) {
+    hkReal v0 = v(0);
+    hkReal v1 = v(1);
+    hkReal v2 = v(2);
+    hkVector4& t = *this;
+    t(0) = r(0,0)*v0 + r(1,0)*v1 + r(2,0)*v2;
+    t(1) = r(0,1)*v0 + r(1,1)*v1 + r(2,1)*v2;
+    t(2) = r(0,2)*v0 + r(1,2)*v1 + r(2,2)*v2;
+    t(3) = 0;
+}
+__forceinline void hkVector4::setTransformedPos(const hkTransform& t, const hkVector4& v) {
+    hkReal v0 = v(0);
+    hkReal v1 = v(1);
+    hkReal v2 = v(2);
+    hkVector4& d = *this;
+    d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+    d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
+    d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
+    d(3) = 0;
+}
+struct Shape { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
+    virtual void getSupportingVertex(const hkVector4& dir, hkVector4& out) const; };
+struct Result { hkVector4 a; hkVector4 b; hkVector4 plane; };
 
-extern Vec4 g_dirs[3]; // 0x1164200
-extern float g_initW;  // 0xfc9b98
-extern float g_thresh; // 0xf1d658
-extern double g_scale1; // 0xf1de40
-extern double g_scale2; // 0xf1cd60
-extern double g_scale3; // 0xf0b010
-
-extern void QuerySupport(void* a, void* b, const Vec4& dir, float* out); // 0xb3b620
-
-// FUNCTION: 00b3b800
-void Havok_FUN_00b3b800(void* a, void* b, Vec4* outDir, float* out0, float* out1, float* out2) {
-    Vec4 axis = { outDir->x, outDir->y, outDir->z, g_initW };
-    float vals[6];
-    for (int i = 0; i < 3; ++i) {
-        Vec4 d = g_dirs[i];
-        QuerySupport(a, b, d, &vals[i * 2]);
-        Vec4 nd = { -d.x, -d.y, -d.z, -d.w };
-        QuerySupport(a, b, nd, &vals[i * 2 + 1]);
+static __declspec(noinline) void updateBest(const Shape* A, const hkVector4& dir, const hkTransform& T, const Shape* B, Result& out)
+{
+    hkVector4 neg; neg.setNeg4(dir);
+    hkVector4 pa, pb;
+    A->getSupportingVertex(neg, pa);
+    hkVector4 d; d.setRotatedInverseDir(T.getRotation(), dir);
+    B->getSupportingVertex(d, pb);
+    hkVector4 w; w.setTransformedPos(T, pb);
+    hkVector4 diff; diff.setSub4(pa, w);
+    hkReal dist = dir.dot3(diff);
+    if (dist > out.plane.w) {
+        out.plane = dir;
+        out.a = pa;
+        out.b = pb;
+        out.plane.w = dist;
     }
-
-    float step = 1.0f;
-    float res[8];
+}
+__forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVector4& biVectorOut) {
+    int min = 0; int ok1 = 1; int ok2 = 2;
+    hkReal a0 = hkMath::fabs(vectorIn(0)); hkReal a1 = hkMath::fabs(vectorIn(1)); hkReal a2 = hkMath::fabs(vectorIn(2));
+    if (a1 < a0) { ok1 = 0; min = 1; a0 = a1; }
+    if (a2 < a0) { ok2 = min; min = 2; }
+    biVectorOut.setZero4();
+    biVectorOut(ok1) = vectorIn(ok2);
+    biVectorOut(ok2) = -vectorIn(ok1);
+}
+extern hkVector4 g_dirs[3];   // 01164200
+struct ContactPoint { hkVector4 plane; hkVector4 position; hkReal distance; };
+// FUNCTION: 00b3b800
+void collide(const Shape* A, const Shape* B, const hkTransform& T, hkVector4& pointA, hkVector4& pointB, ContactPoint& cp)
+{
+    Result out; out.plane.w = -3.40282e+38f;
+    const hkVector4* p = g_dirs; for (int i = 0; i < 3; i++) {
+        hkVector4 n = *p++;
+        updateBest(A, n, T, B, out);
+        n.setNeg4(n);
+        updateBest(A, n, T, B, out);
+    }
+    hkReal angle = 1.0f;
     do {
-        step = (float)((double)step * g_scale1);
-        float ax = (float)fabs(axis.x);
-        float ay = (float)fabs(axis.y);
-        float az = (float)fabs(axis.z);
-        int i0 = 0, i1 = 1, i2 = 2;
-        if (ax > ay) { i1 = 0; i0 = 1; ax = ay; }
-        if (ax > az) { i2 = i0; }
-        Vec4 u = { 0.0f, 0.0f, 0.0f, 0.0f };
-        (&u.x)[i1] = (&axis.x)[i2];
-        (&u.x)[i2] = -(&axis.x)[i1];
-        float invLen = 1.0f / (float)sqrt(u.x * u.x + u.y * u.y + u.z * u.z);
-        u.x *= invLen; u.y *= invLen; u.z *= invLen; u.w *= invLen;
-        Vec4 v = {
-            axis.y * u.z - axis.z * u.y,
-            axis.z * u.x - axis.x * u.z,
-            axis.x * u.y - axis.y * u.x,
-            0.0f
-        };
-        u.x *= step; u.y *= step; u.z *= step; u.w *= step;
-        v.x *= step; v.y *= step; v.z *= step; v.w = (float)((double)step * g_scale2);
-        Vec4 c0 = { axis.x + u.x, axis.y + u.y, axis.z + u.z, axis.w + u.w };
-        Vec4 c1 = { axis.x - u.x, axis.y - u.y, axis.z - u.z, axis.w - u.w };
-        Vec4 c2 = { axis.x + v.x, axis.y + v.y, axis.z + v.z, axis.w + v.w };
-        Vec4 c3 = { axis.x - v.x, axis.y - v.y, axis.z - v.z, axis.w - v.w };
-        float invN = 1.0f / (float)sqrt(c0.x * c0.x + c0.y * c0.y + c0.z * c0.z);
-        c0.x *= invN; c0.y *= invN; c0.z *= invN; c0.w *= invN;
-        c1.x *= invN; c1.y *= invN; c1.z *= invN; c1.w *= invN;
-        c2.x *= invN; c2.y *= invN; c2.z *= invN; c2.w *= invN;
-        c3.x *= invN; c3.y *= invN; c3.z *= invN; c3.w *= invN;
-        QuerySupport(a, b, c0, &res[0]);
-        QuerySupport(a, b, c1, &res[2]);
-        QuerySupport(a, b, c2, &res[4]);
-        QuerySupport(a, b, c3, &res[6]);
-    } while ((float)((double)step * g_scale3) > g_thresh);
-
-    out0[0] = res[0]; out0[1] = res[1]; out0[2] = res[1]; out0[3] = res[0];
-    out1[0] = res[2]; out1[1] = res[3]; out1[2] = res[4]; out1[3] = res[5];
-    out2[0] = res[6]; out2[1] = res[7]; out2[2] = axis.x; out2[3] = axis.y;
-    out2[4] = axis.z; out2[5] = axis.w; out2[6] = vals[0]; out2[7] = vals[1]; out2[8] = vals[2];
+        angle *= 0.99f;
+        hkVector4 u, v;
+        calculatePerpendicularVector(out.plane, u);
+        u.normalize3();
+        v.setCross(out.plane, u);
+        u.mul4(angle); v.mul4(angle);
+        hkVector4 d0, d1, d2, d3;
+        d0.setAdd4(out.plane, u); d1.setSub4(out.plane, u); d2.setAdd4(out.plane, v); d3.setSub4(out.plane, v);
+        const hkReal inv = d0.lengthInverse3();
+        d0.mul4(inv); d1.mul4(inv); d2.mul4(inv); d3.mul4(inv);
+        updateBest(A, d0, T, B, out);
+        updateBest(A, d1, T, B, out);
+        updateBest(A, d2, T, B, out);
+        updateBest(A, d3, T, B, out);
+        angle *= 0.5f;
+    } while (angle > 0.001f);
+    pointA = out.a; pointB = out.b; cp.distance = out.plane.w; cp.plane = out.plane; cp.position = out.a;
 }
