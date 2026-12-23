@@ -1,7 +1,8 @@
-// STATUS: 98.9% hkBreakableConstraintData solver callback; left: one swapped pair of products (saved angular velocity x of body B)
-// COMPILER: RTM
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Solver callback of a breakable joint.
+// NOTE: compiler is SP1, not RTM. The interpolate helper has one copy per call site; the no-code knobs are
+// NOTE: the spelling of single lines (named product, references, pointer) that only set the x87 load order.
 #include <math.h>
 typedef float hkReal;
 typedef unsigned char hkUint8;
@@ -10,9 +11,33 @@ struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) {
-        const hkReal s = 1.0f - t;
-        for (int i = 0; i < 4; i++) (*this)(i) = s * a(i) + t * b(i);
+    __forceinline void lerp0(const hkVector4& a, const hkVector4& b, double T) {
+        const hkReal s = (hkReal)(1.0f - T); const hkReal* p = &s; const double S = *p;
+        (*this)(0) = S * a(0) + T * (*this)(0);
+        (*this)(1) = S * a(1) + T * (*this)(1);
+        { const double p1 = S * a.z; z = (hkReal)(p1 + T * z); }
+        (*this)(3) = S * a(3) + T * (*this)(3);
+    }
+    __forceinline void lerp1(const hkVector4& a, const hkVector4& b, double T) {
+        const hkReal s = (hkReal)(1.0f - T); const hkReal* p = &s; const double S = *p;
+        (*this)(0) = S * a(0) + T * (*this)(0);
+        { const double p1 = S * a.y; y = (hkReal)(p1 + T * b.y); }
+        (*this)(2) = S * a(2) + T * (*this)(2);
+        (*this)(3) = S * a(3) + T * (*this)(3);
+    }
+    __forceinline void lerp2(const hkVector4& a, const hkVector4& b, double T) {
+        const hkReal s = (hkReal)(1.0f - T); const hkReal* p = &s; const double S = *p;
+        { const double p1 = S * a.x; x = (hkReal)(p1 + T * (*this)(0)); }
+        { const double p1 = S * a.y; y = (hkReal)(p1 + T * y); }
+        { const double p1 = S * a(2); (*this)(2) = (hkReal)(p1 + T * b(2)); }
+        (*this)(3) = S * a(3) + T * (*this)(3);
+    }
+    __forceinline void lerp3(const hkVector4& a, const hkVector4& b, double T) {
+        const hkReal s = (hkReal)(1.0f - T); const hkReal* p = &s; const double S = *p;
+        (*this)(0) = S * a(0) + T * (*this)(0);
+        (*this)(1) = S * a(1) + T * (*this)(1);
+        (*this)(2) = S * a(2) + T * (*this)(2);
+        (*this)(3) = S * a(3) + T * (*this)(3);
     }
 };
 struct hkSolverResults { hkReal m_impulseApplied, m_internalSolverData; };
@@ -78,22 +103,24 @@ void hkBreakableConstraintData::buildJacobianCallback(hkConstraintQueryIn& in)
             const hkReal impulse = results[i].m_impulseApplied;
             sum += impulse * impulse;
         }
-        if (sum > m_solverResultLimit * m_solverResultLimit)
+        const double dsum = sum; const double* pd = &dsum; const double lim = m_solverResultLimit;
+        if (dsum > lim * lim)
         {
             runtime->m_isBroken = 1;
             in.m_constraintInstance->m_internal->m_callbackRequest &= ~4;
             if (m_listener)
             {
-                hkConstraintBrokenEvent event;
-                event.m_constraintInstance = in.m_constraintInstance;
-                event.m_actualImpulse = sqrtf(sum);
-                event.m_removed = m_removeWhenBroken;
-                event.m_constraintData = this;
+hkConstraintBrokenEvent event;
+event.m_constraintInstance = in.m_constraintInstance;
+const double im = (hkReal)sqrt(dsum); const double* ip = &im;
+event.m_actualImpulse = *ip;
+event.m_removed = m_removeWhenBroken;
+event.m_constraintData = this;
                 m_listener->constraintBrokenCallback(event);
             }
             if (m_revertBackVelocityOnBreak)
             {
-                const hkReal t = hkReal(1.0f / sqrtf(sum)) * m_solverResultLimit;
+                const hkReal tf = hkReal(1.0f / (hkReal)sqrt(dsum)) * m_solverResultLimit;
                 const hkReal* saved = runtime->m_savedVelocities;
                 hkVector4 linVelA, linVelB, angVelA, angVelB;
                 linVelA.x = saved[0];
@@ -112,12 +139,12 @@ void hkBreakableConstraintData::buildJacobianCallback(hkConstraintQueryIn& in)
                 angVelB.y = saved[10];
                 angVelB.z = saved[11];
                 angVelB.w = 0.0f;
-                hkVelocityAccumulator* bodyA = in.m_bodyA;
+                const hkReal* tp = &tf; const double t = *tp; hkVelocityAccumulator* bodyA = in.m_bodyA;
                 hkVelocityAccumulator* bodyB = in.m_bodyB;
-                bodyA->m_linearVel.setInterpolate4(linVelA, bodyA->m_linearVel, t);
-                bodyB->m_linearVel.setInterpolate4(linVelB, bodyB->m_linearVel, t);
-                bodyA->m_angularVel.setInterpolate4(angVelA, bodyA->m_angularVel, t);
-                bodyB->m_angularVel.setInterpolate4(angVelB, bodyB->m_angularVel, t);
+                bodyA->m_linearVel.lerp0(linVelA, bodyA->m_linearVel, t);
+                bodyB->m_linearVel.lerp1(linVelB, bodyB->m_linearVel, t);
+                bodyA->m_angularVel.lerp2(angVelA, bodyA->m_angularVel, t);
+                bodyB->m_angularVel.lerp3(angVelB, bodyB->m_angularVel, t);
             }
         }
     }
