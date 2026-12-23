@@ -1,0 +1,1 @@
+00648240	99.8	1500	8	default	unchanged: knobs 428 variants + ~40 sink (_ReadWriteBarrier at every identity/joinLog statement, struct copy identity=*pair with joinLog before/after/joined, pin lo/hi); struct copy gives edx but loads g_joinLog before [eax] (99.3)
