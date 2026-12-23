@@ -1,0 +1,1 @@
+00760cf0	100.0	3769	30	default	improved from 43.9%: volatile cached log pointers, by-value getters, one shared loop index, dest = ConnectionIndex(i) assignment, J_(connected); compiles = about 30 check/sink/diff runs, sinks held about 2400 variants

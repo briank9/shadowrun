@@ -1,4 +1,8 @@
-// STATUS: 43.9% Local client index reloaded per entry, different stack slots and register allocation in forwarding loop.
+// STATUS: MATCH
+// Getters (Len, Targets, End, Client, Conn, Mask), volatile cached log pointers and a default-constructed, then assigned
+// index set the scratch registers, stack slots and store order; J_ on connected gives the memory-operand test.
+// DOES: [Network] Receives a bundle of voice packets, plays those meant for this machine and forwards the rest to the other clients.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct LogConfig {
     char pad[9], console, file, debug;
     char padC[0x60];
@@ -17,7 +21,7 @@ void LogLock();
 void LogUnlock();
 void Log_PrintFormatted(LogChannel*, const char*, ...);
 #define VOICE_LOG(severity, ...) do { \
-    static LogChannel* cached; \
+    static LogChannel* volatile cached; /* double-checked locking */ \
     LogChannel* log = cached; \
     if (!log) { \
         LogLock(); \
@@ -50,11 +54,13 @@ struct ConnectionIndex : IndexData {
     virtual void Format();
     ConnectionIndex(unsigned i) : IndexData(i) {}
     ConnectionIndex(const ConnectionIndex& o) : IndexData(o.value) {}
+    ConnectionIndex() : IndexData(0x80000000) {}
+    ConnectionIndex& operator=(const ConnectionIndex& o) { value = o.value; name[0] = 0; return *this; }
 };
-struct IndexPair { ConnectionIndex src, dest; IndexPair(unsigned i) : src(i), dest(src) {} };
 struct Entry {
     unsigned targets, crc, length;
     UserIndex sender;
+    unsigned Len() const { return length; } unsigned Targets() const { return targets; }
     Entry() : targets(0), crc(0), length(0) {}
 };
 struct Stream {
@@ -65,7 +71,7 @@ struct Stream {
     void ReadMask(unsigned*);
     void ReadSender(UserIndex*);
     void ReadLength(unsigned*);
-    void Seek(unsigned);
+    void Seek(unsigned); unsigned End() const { return end; }
     void ReadBytes(void*, unsigned);
 };
 
@@ -78,7 +84,7 @@ extern VoiceManager* g_voice;
 struct Peer;
 struct Connections {
     char pad[0x1c0];
-    unsigned mask;
+    unsigned mask; unsigned Mask() const { return mask; }
 };
 struct Network {
     char pad[0x68];
@@ -86,7 +92,7 @@ struct Network {
     char pad6c[0xdfc - 0x6c];
     unsigned localIndex;
     Connections* connections;
-    bool HasPeer(const ConnectionIndex&);
+    bool HasPeer(const ConnectionIndex&); Connections* Conn() const { return connections; }
     Peer* GetPeer(const ConnectionIndex&);
 };
 struct Address {
@@ -110,9 +116,10 @@ struct Peer {
 
 namespace sr {
 using namespace Netlib;
+
 struct SrVoiceDataPipe {
     char pad[0x20];
-    Peer* client;
+    Peer* client; Peer* Client() const { return client; }
     char pad24[0x30 - 0x24];
     double lastWarning[32];
     void vf08(int, int, Stream*);
@@ -128,36 +135,39 @@ void SrVoiceDataPipe::vf08(int, int, Stream* stream) {
     if (empty) return;
     stream->ReadCount(&count);
     unsigned total = 0;
-    for (unsigned i = 0; i < count; i++) {
-        stream->ReadMask(&entries[i].targets);
-        stream->ReadSender(&entries[i].sender);
-        stream->ReadLength(&entries[i].length);
-        total += entries[i].length;
+    unsigned j;
+    for (j = 0; j < count; j++) {
+        stream->ReadMask(&entries[j].targets);
+        stream->ReadSender(&entries[j].sender);
+        stream->ReadLength(&entries[j].length);
+        total += entries[j].Len();
     }
-    stream->Seek(stream->end - (total << 3));
+    unsigned bits = total << 3;
+    stream->Seek(stream->End() - bits);
     stream->position = (stream->position + 7) & ~7;
     stream->ReadBytes(data, total);
-    Network* net = client->network;
+    Network* net = Client()->network;
     if (net->state != 7) return;
-    const unsigned& local = net->localIndex;
+    unsigned local = net->localIndex;
     total = 0;
-    for (unsigned j = 0; j < count; ++j) {
+    for (j = 0; j < count; ++j) {
         unsigned crc = 0;
-        Crc32_Update(data + total, entries[j].length, &crc);
+        Crc32_Update(data + total, entries[j].Len(), &crc);
         unsigned localMask = 1u << local;
-        if (entries[j].targets & localMask) {
-            if (g_voice) g_voice->Submit(entries[j].sender, data + total, entries[j].length);
+        if (entries[j].Targets() & localMask) {
+            if (g_voice) g_voice->Submit(entries[j].sender, data + total, entries[j].Len());
             entries[j].targets &= ~localMask;
         }
-        unsigned connected = net->connections->mask;
+        unsigned connected = net->Conn()->Mask();
         for (unsigned i = 0; i < 32; ++i) {
             unsigned bit = 1u << i;
-            if (entries[j].targets & bit) {
-                IndexPair pair(i);
-                ConnectionIndex& dest = pair.dest;
-                if (connected & bit) {
+            if (entries[j].Targets() & bit) {
+                ConnectionIndex dest;
+                dest = ConnectionIndex(i);
+                if (J_(connected) & bit) {
                     if (net->HasPeer(dest)) {
-                        net->GetPeer(dest)->voice->Forward(bit, entries[j].sender, data + total, entries[j].length);
+                        Peer* peer = net->GetPeer(dest);
+                        peer->voice->Forward(bit, entries[j].sender, data + total, entries[j].Len());
                     } else {
                         VOICE_LOG(2, "Voice> Repeater should have connectivity to Client #%u, but the dyconet says it's not available, dropping voice data", i);
                     }
@@ -176,7 +186,7 @@ void SrVoiceDataPipe::vf08(int, int, Stream* stream) {
                 }
             }
         }
-        total += entries[j].length;
+        total += entries[j].Len();
     }
 }
 }

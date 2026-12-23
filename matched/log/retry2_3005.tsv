@@ -1,0 +1,1 @@
+004429a0	99.8	4922	38	default	improved from 26.6%: default flags, in-file helpers nothrow, row->cols[c++] column counter, sums via named local; left: last two adds swapped in 3 three-term sums (several hundred scripted variants, compiles column counts batches, no 100%)
