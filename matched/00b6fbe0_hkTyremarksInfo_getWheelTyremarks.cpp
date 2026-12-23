@@ -1,37 +1,38 @@
-// STATUS: 83.3% (406/404B; 4x x87 unrolled copy matches 1-to-1, only induction anchor ecx+0x08 vs ecx+0x18 differs, /O2 /Gy)
-// FUNCTION: 0x00b6fbe0
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-struct hkTyremarkPoint {
-    float a, b, c, d, e, f, g, h;
+typedef float hkReal;
+struct hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkVector4& operator=(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; return *this; }
 };
-
+struct hkTyremarkPoint { hkVector4 m_pointLeft; hkVector4 m_pointRight; };
+template <class T> struct hkArray {
+    T* m_data; int m_size; int m_capacityAndFlags;
+    __forceinline const T& operator[](int i) const { return m_data[i]; }
+};
 struct hkTyremarksWheel {
-    char pad_00[0x08];
+    void* vptr; int m_ref;
     int m_currentPosition;
     int m_numPoints;
-    hkTyremarkPoint* m_points;
-};
-
-struct hkTyremarksInfo {
-    char pad_00[0x10];
-    hkTyremarksWheel** m_wheels;
-
-    int getWheelTyremarks(int unused, int wheelIndex, hkTyremarkPoint* outPoints) const;
-};
-
-int hkTyremarksInfo::getWheelTyremarks(int unused, int wheelIndex, hkTyremarkPoint* outPoints) const {
-    const hkTyremarksWheel* wheel = m_wheels[wheelIndex];
-    int num = wheel->m_numPoints;
-    for (int i = 0; i < num; ++i) {
-        const hkTyremarkPoint* src = &wheel->m_points[(wheel->m_currentPosition + i) % wheel->m_numPoints];
-        outPoints[i].a = src->a;
-        outPoints[i].b = src->b;
-        outPoints[i].c = src->c;
-        outPoints[i].d = src->d;
-        outPoints[i].e = src->e;
-        outPoints[i].f = src->f;
-        outPoints[i].g = src->g;
-        outPoints[i].h = src->h;
+    hkArray<hkTyremarkPoint> m_tyremarkPoints;
+    __forceinline const hkTyremarkPoint& getTyremarkPoint(int point) const {
+        return m_tyremarkPoints[(m_currentPosition + point) % m_numPoints];
     }
-    return num;
+};
+struct hkVehicleInstance;
+struct hkTyremarksInfo {
+    void* vptr; int m_ref;
+    hkReal m_minTyremarkEnergy, m_maxTyremarkEnergy;
+    hkArray<hkTyremarksWheel*> m_tyremarksWheel;
+    void getWheelTyremarksStrips(const hkVehicleInstance* vehicle, int wheel, hkVector4* strips_out) const;
+};
+// FUNCTION: 00b6fbe0
+void hkTyremarksInfo::getWheelTyremarksStrips(const hkVehicleInstance* vehicle, int wheel, hkVector4* strips_out) const {
+    const hkTyremarksWheel& w = *m_tyremarksWheel[wheel];
+    const int num = w.m_numPoints;
+    for (int i = 0; i < num; i++) {
+        const hkTyremarkPoint& p = w.getTyremarkPoint(i);
+        strips_out[2 * i] = p.m_pointLeft;
+        strips_out[2 * i + 1] = p.m_pointRight;
+    }
 }
