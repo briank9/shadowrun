@@ -1,0 +1,3 @@
+00acb0f0	11.1	-	1	/O2 /Gy /GS- /EHs-c- /QIfist	unchanged: 11.1%; a rewrite with the classes of 00acb520 has the right code but only 9.9%, because hkToIntFast is inline asm in the original (fistp dword; /QIfist gives fistp qword) and every stack offset moves by 4
+00b19700	23.9	-	7	/O2 /Gy /GS- /EHs-c-	improved from 17.0%: simple single loop, unrolled by the compiler; 2 rows left (fld st(0) / fstp st(0), a second copy of scale for the unrolled loop), 339 of 343 bytes
+00b37e20	66.5	-	5	/O2 /Gy	improved from 56.0%: |p|^2 is computed again in length3; left: order of the three squares there, 5 instructions

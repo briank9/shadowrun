@@ -1,0 +1,3 @@
+00aa3560	100.0	-	1	/O2 /Gy /GS- /EHs-c-	improved from 3.8%: MATCH; float packer: epsilon test on the range, 16 bits written per step, tail of one or two bytes
+008b8c10	100.0	-	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 33.9%: MATCH; /O2 instead of /O1, align(8) removed from the iterator local, volatile table pointer in the resolver
+006ef5a0	100.0	-	2	default	improved from 97.9%: MATCH; the 0 and the 2 are separate temporaries (block local and a literal bound to const int&), only 4/count shares one variable

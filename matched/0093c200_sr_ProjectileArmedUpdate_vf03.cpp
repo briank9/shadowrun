@@ -1,4 +1,4 @@
-// STATUS: 58.1% (353/353B) removed local v, assigned n.v directly in if/else (30.0%->58.1%); original keeps n.v in esi
+// STATUS: MATCH
 #include <string.h>
 #pragma intrinsic(memset)
 struct IdBits { unsigned lo : 2; unsigned idx : 16; unsigned hi : 14; };
@@ -12,6 +12,9 @@ struct Proj {
   char pad_3eb[0x425 - 0x3eb];
   char sub;                                          // +0x425
 };
+// NOTE: Tn (x ? x : x) is a no-code knob: it keeps the shifted value in its own register before the mask.
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
+#define IDX(p) Tn(p->bits3d8 >> 2) & 0xffff
 struct BitStream {
   virtual void s0(); virtual void s1(); virtual void s2();
   virtual void Reset(int a);                         // 0xc
@@ -31,6 +34,7 @@ struct Abc { char a, b, c; };
 struct Blk {
   Abc abc;
   unsigned v;
+  
   bool Differs(const Blk& n) const { return n.abc.a != abc.a || n.abc.b != abc.b || n.abc.c != abc.c || n.v != v; }
   void Set(Blk n) { abc.a = n.abc.a; abc.b = n.abc.b; abc.c = n.abc.c; v = n.v; }
 };
@@ -55,18 +59,14 @@ struct ProjectileArmedUpdate {
 
 // FUNCTION: 0093c200
 void ProjectileArmedUpdate::vf03(Arg*) {
-  Blk n;
-  n.abc.c = 0;
+  Blk n; n.abc.c = 0; unsigned v = 0;
   Proj* p = ResolveAt400();
-  char on = p->on;
   n.abc.a = p->kind;
-  n.abc.b = on;
-  if (on) {
-    n.abc.c = p->sub;
-    n.v = (p->bits3d8 >> 2) & 0xffff;
-  } else {
-    n.v = 0;
+  n.abc.b = p->on;
+  if (n.abc.b) {
+    n.abc.c = p->sub; int t = IDX(p); v = t;
   }
+  n.v = v;
   if (blk.Differs(n) || !dirty) {
     blk.Set(n);
     bits.Clear();

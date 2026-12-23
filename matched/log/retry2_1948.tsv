@@ -1,0 +1,2 @@
+00a699f0	100.0	-	1	/O2 /Gy /GS- /EHs-c-	improved from 5.4%: MATCH; child call, then the same inline transform loop as 00a69f30 in place
+0067dd10	96.3	-	8	default	improved from 87.4%: register choice cured with BAR(peer) and Tn on the counter id (no-code knobs); left: add eax,0x98 is scheduled two instructions too early

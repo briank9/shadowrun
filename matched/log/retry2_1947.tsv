@@ -1,0 +1,3 @@
+008c95e0	100.0	0	0	-	unchanged: already MATCH
+00a4be70	100.0	-	2	/O2 /Gy /GS- /EHs-c-	improved from 25.3%: MATCH; stock hkDefaultError::showMessage with hkBool argument, hkOstream chain and correct strings
+008e9aa0	100.0	-	5	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 31.4%: MATCH; /EHsc instead of /EHa, one shared result local, first lock takes the cached manager, __assume(m != 0) in the guard destructor (no-code knob)

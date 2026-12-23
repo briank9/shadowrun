@@ -1,4 +1,4 @@
-// STATUS: 97.9% - unneeded volatile removed; only the stack slots of the two address-taken ints (4/count and 0/2) are swapped
+// STATUS: MATCH
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
@@ -96,14 +96,12 @@ void Race::Start()
         Src* s = g_src;
         a = 4;
         *(int*)&m->f1cc.v = 1;
-        int b;
         if (s->count >= a) {
-            b = 0;
-            s->Touch(&b);
+            int first = 0;
+            s->Touch(&first);
         }
         a = s->count;
-        b = 2;
-        m->Init(a, m->f1cc, b, 0, key);
+        m->Init(a, m->f1cc, 2, 0, key);
         f340 = f348;
         f320 = 6;
     }
