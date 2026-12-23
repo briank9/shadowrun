@@ -1,102 +1,90 @@
-// FUNCTION: 0x00a677c0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// STATUS: 83.3% (2.2% -> 83.3%)
+// FUNCTION: 00a677c0
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// NOTE: hkConvexVerticesShape::getSupportingVertex, 808/808 bytes. Left: register order, and `mov esi,3` where ours has lea (sign of VS2005 RTM, not tested). J_ is a no-code value join. matched/scratch/retry2_2407_c.cpp has only 3 instruction differences but shifts by 2 bytes and scores 17.8.
+typedef float hkReal;
+typedef double hkSimdReal;
 
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
-};
-
-struct hkFourVectors {
-    hkVec4 x;
-    hkVec4 y;
-    hkVec4 z;
-};
-
-struct hkConvexVerticesShape {
-    char pad00[0x40];
-    hkFourVectors* m_rotatedVertices; // 0x40
-    int m_numVerticesGroups;          // 0x44
-
-    virtual void vf00();
-    void __stdcall getSupportingVertex(const hkVec4& dir, hkVec4& out);
-};
-
-void __stdcall hkConvexVerticesShape::getSupportingVertex(const hkVec4& dir, hkVec4& out) {
-    float max0 = -3.402823466e+38f;
-    float max1 = max0;
-    float max2 = max0;
-    float max3 = max0;
-    int total = m_numVerticesGroups * 4;
-    const hkFourVectors* p = m_rotatedVertices;
-    unsigned int bestIdx = 0;
-
-    if (total > 0) {
-        float dx = dir.x;
-        float dy = dir.y;
-        float dz = dir.z;
-        for (int i = 3; i - 3 < total; i += 4, ++p) {
-            float d0 = p->x.x * dx + p->y.x * dy + p->z.x * dz;
-            float d1 = p->x.y * dx + p->y.y * dy + p->z.y * dz;
-            float d2 = p->x.z * dx + p->y.z * dy + p->z.z * dz;
-            float d3 = p->x.w * dx + p->y.w * dy + p->z.w * dz;
-            unsigned int m0 = (d0 > max0) ? 8u : 0u;
-            unsigned int m1 = (d1 > max1) ? 4u : 0u;
-            unsigned int m2 = (d2 > max2) ? 2u : 0u;
-            unsigned int m3 = (d3 > max3) ? 1u : 0u;
-            unsigned int mask = m0 | m1 | m2 | m3;
-            if (mask != 0) {
-                float bestVal;
-                switch (mask) {
-                case 8: bestIdx = i - 3; bestVal = d0; break;
-                case 4: bestIdx = i - 2; bestVal = d1; break;
-                case 2: bestIdx = i - 1; bestVal = d2; break;
-                case 1: bestIdx = i;     bestVal = d3; break;
-                case 7:
-                    if (d1 > d2) {
-                        if (d1 > d3) { bestIdx = i - 2; bestVal = d1; }
-                        else { bestIdx = i; bestVal = d3; }
-                    } else {
-                        if (d2 > d3) { bestIdx = i - 1; bestVal = d2; }
-                        else { bestIdx = i; bestVal = d3; }
-                    }
-                    break;
-                case 11:
-                    if (d0 > d2) {
-                        if (d0 > d3) { bestIdx = i - 3; bestVal = d0; }
-                        else { bestIdx = i; bestVal = d3; }
-                    } else {
-                        if (d2 > d3) { bestIdx = i - 1; bestVal = d2; }
-                        else { bestIdx = i; bestVal = d3; }
-                    }
-                    break;
-                default:
-                    if (d0 > d1) {
-                        if (d0 > d2) {
-                            if (d0 > d3) { bestIdx = i - 3; bestVal = d0; }
-                            else { bestIdx = i; bestVal = d3; }
-                        } else {
-                            if (d2 > d3) { bestIdx = i - 1; bestVal = d2; }
-                            else { bestIdx = i; bestVal = d3; }
-                        }
-                    } else {
-                        if (d1 > d2) {
-                            if (d1 > d3) { bestIdx = i - 2; bestVal = d1; }
-                            else { bestIdx = i; bestVal = d3; }
-                        } else {
-                            if (d2 > d3) { bestIdx = i - 1; bestVal = d2; }
-                            else { bestIdx = i; bestVal = d3; }
-                        }
-                    }
-                    break;
-                }
-                max0 = max1 = max2 = max3 = bestVal;
-            }
-        }
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+    __forceinline void setMul4(const hkSimdReal& rs, const hkVector4& a) { hkReal r = hkReal(rs); x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline int compareLessThan4(const hkVector4& a) const {
+        return ((x < a.x) ? 8 : 0) | ((y < a.y) ? 4 : 0) | ((z < a.z) ? 2 : 0) | ((w < a.w) ? 1 : 0);
     }
+};
 
-    const hkFourVectors& grp = m_rotatedVertices[bestIdx >> 2];
-    unsigned int lane = bestIdx & 3u;
-    out.x = ((const float*)&grp.x)[lane];
-    out.y = ((const float*)&grp.y)[lane];
-    out.z = ((const float*)&grp.z)[lane];
-    *(unsigned int*)&out.w = bestIdx | 0x3f000000u;
+struct hkCdVertex : public hkVector4 {
+    __forceinline void setVertexId(unsigned id) { *(unsigned*)&w = id | 0x3f000000; }
+};
+
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct hkConvexVerticesShape {
+    struct FourVectors { hkVector4 m_x; hkVector4 m_y; hkVector4 m_z; };
+    char pad0[0x40];
+    FourVectors* m_rotatedVertices;
+    int m_rotatedVerticesSize;
+
+    void getSupportingVertex(const hkVector4& direction, hkCdVertex& supportingVertex) const;
+};
+
+void hkConvexVerticesShape::getSupportingVertex(const hkVector4& direction, hkCdVertex& supportingVertex) const
+{
+    hkVector4 maxDot4;
+    maxDot4.setAll(-3.40282e+38f);
+    int n = J_(m_rotatedVerticesSize) * 4;
+    const FourVectors* fv = m_rotatedVertices;
+    unsigned best = 0;
+    int i = 0; if (n > 0) do {
+        hkVector4 px, py, pz, dot;
+        px.setMul4(direction(0), fv->m_x);
+        py.setMul4(direction(1), fv->m_y);
+        dot.setAdd4(py, px);
+        pz.setMul4(direction(2), fv->m_z);
+        dot.setAdd4(pz, dot);
+        int mask = maxDot4.compareLessThan4(dot);
+        if (mask) {
+            hkReal maxDot;
+            switch (mask) {
+            case 0:
+            case 8: best = i; maxDot = dot(0); break;
+            case 4: best = i + 1; maxDot = dot(1); break;
+            case 2: best = i + 2; maxDot = dot(2); break;
+            case 1: best = i + 3; maxDot = dot(3); break;
+            default:
+                if (dot(0) > dot(1)) {
+            case 11:
+                    if (dot(0) > dot(2)) {
+                        if (dot(0) > dot(3)) { best = i; maxDot = dot(0); }
+                        else { best = i + 3; maxDot = dot(3); }
+                    } else {
+                        if (dot(2) > dot(3)) { best = i + 2; maxDot = dot(2); }
+                        else { best = i + 3; maxDot = dot(3); }
+                    }
+                } else {
+            case 7:
+                    if (dot(1) > dot(2)) {
+                        if (dot(1) > dot(3)) { best = i + 1; maxDot = dot(1); }
+                        else { best = i + 3; maxDot = dot(3); }
+                    } else {
+                        if (dot(2) > dot(3)) { best = i + 2; maxDot = dot(2); }
+                        else { best = i + 3; maxDot = dot(3); }
+                    }
+                }
+                break;
+            }
+            maxDot4.setAll(maxDot);
+        }
+        i += 4; fv++;
+    } while (i < n);
+    const FourVectors& f = m_rotatedVertices[best >> 2];
+    int lane = best & 3;
+    supportingVertex(0) = f.m_x(lane);
+    supportingVertex(1) = f.m_y(lane);
+    supportingVertex(2) = f.m_z(lane);
+    supportingVertex.setVertexId(best);
 }

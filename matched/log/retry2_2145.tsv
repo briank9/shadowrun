@@ -1,0 +1,1 @@
+00a680b0	99.7	670	2700	/O2 /Gy /GS- /EHs-c-	improved from 21.6%: natural castRay, same size. One fld/fmul operand order left (x term of first dot3); random leaf/join sinks and the full 72 grid did not flip it. No-code per-site barriers in the timer. Maybe RTM (not tested). Seconds and compiles (variants) are estimates.

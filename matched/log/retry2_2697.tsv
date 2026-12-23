@@ -1,0 +1,1 @@
+00a5d140	85.2	270	420	/O2 /Gy /GS- /EHs-c-	improved from 2.6%: getSupportingVertex, 1252 vs 1253 bytes. Left: address order (index + this) of the vertex unpack after the loop. A two-member struct pins two stack slots. Seconds and compiles (variants) are estimates.

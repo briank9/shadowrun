@@ -1,0 +1,1 @@
+00a5c9e0	72.5	1020	4000	/O2 /Gy /GS- /EHs-c-	improved from 53.1%: getCollisionSpheres with stock HK_TRANSPOSE4 and indexed output, 632 vs 648 bytes. Left: one transpose swap cl folds, x87 register order of scales/radius, fld/fmul order on two rows. Seconds and compiles (variants) are estimates.
