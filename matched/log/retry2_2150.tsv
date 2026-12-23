@@ -1,0 +1,1 @@
+00a5d630	99.7	470	2700	/O2 /Gy /GS- /EHs-c-	improved from 20.9%: twin of 00a680b0 with a function-scope hkBool result, same size, same single operand order left (72 grid did not flip it). Maybe RTM (not tested). Seconds and compiles (variants) are estimates.

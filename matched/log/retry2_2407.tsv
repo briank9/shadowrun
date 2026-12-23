@@ -1,0 +1,1 @@
+00a677c0	83.3	500	300	/O2 /Gy /GS- /EHs-c-	improved from 2.2%: getSupportingVertex switch solved, same size. Left: register order. matched/scratch/retry2_2407_c.cpp has 3 instruction differences (mov esi,3 vs lea = RTM sign, one fld/fmul order) but scores 17.8 by a 2-byte shift. Seconds and compiles (variants) are estimates.

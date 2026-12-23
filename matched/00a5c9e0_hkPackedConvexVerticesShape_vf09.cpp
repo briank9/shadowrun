@@ -1,98 +1,76 @@
-// STATUS: 53.1% (4.8% -> 53.1%) Havok flags, hoisted dst, complete 3-way transpose (vy.z <-> vz.y), and do { } while (--i != 0) loop.
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// STATUS: 72.5% (53.1% -> 72.5%)
+// FUNCTION: 00a5c9e0
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// NOTE: hkPackedConvexVerticesShape::getCollisionSpheres. Left: one transpose swap that cl folds, x87 register order of the scales/radius, fld/fmul order on two rows. 632 vs 648 bytes.
+typedef float hkReal;
+typedef unsigned char hkUint8;
 
-__declspec(align(16)) struct hkVector4 {
-    float x, y, z, w;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void mul4(hkReal r) { x *= r; y *= r; z *= r; w *= r; }
+    __forceinline void add4(hkReal r) { x += r; y += r; z += r; w += r; }
 };
 
-struct FourVectors {
-    hkVector4 x, y, z;
+#define HK_TRANSPOSE4_SWAP(a,b) t = a; a = b; b = t
+#define HK_TRANSPOSE4(v0,v1,v2,v3) { hkReal t; \
+	HK_TRANSPOSE4_SWAP( v0(1), v1(0) ); \
+	HK_TRANSPOSE4_SWAP( v0(2), v2(0) ); \
+	HK_TRANSPOSE4_SWAP( v0(3), v3(0) ); \
+	HK_TRANSPOSE4_SWAP( v1(2), v2(1) ); \
+	HK_TRANSPOSE4_SWAP( v1(3), v3(1) ); \
+	HK_TRANSPOSE4_SWAP( v2(3), v3(2) ); }
+
+struct hkSphere {
+    hkVector4 m_pos;
 };
 
 struct hkPackedConvexVerticesShape {
-    char pad_00[0x10];
-    float m_radius;
+    struct FourVectors { hkUint8 m_x[4]; hkUint8 m_y[4]; hkUint8 m_z[4]; };
+    char pad_0[0x10];
+    hkReal m_radius;
     char pad_14[0x0c];
-    hkVector4 m_offset; // +0x20
-    char pad_30_dummy[0];
-    // Actually m_offset.w is at +0x2c!
-    void __thiscall getOriginalVertices(hkVector4* outVertices) const;
+    hkVector4 m_aabbMin;
+    hkVector4 m_aabbExtents;
+    FourVectors m_vertices[1];
+    __forceinline int getNumCollisionSpheres() const { return *(const int*)&m_aabbMin.w & 0xc0ffffff; }
+    const hkSphere* getCollisionSpheres(hkSphere* sphereBuffer) const;
 };
 
-struct hkPackedConvexVerticesShapeReal {
-    char pad_00[0x10];
-    float m_radius;          // +0x10
-    char pad_14[0x0c];
-    float m_offsetX;         // +0x20
-    float m_offsetY;         // +0x24
-    float m_offsetZ;         // +0x28
-    unsigned int m_size;     // +0x2c
-    float m_scaleX;          // +0x30
-    float m_scaleY;          // +0x34
-    float m_scaleZ;          // +0x38
-    float m_scaleW;          // +0x3c
-    unsigned char m_data[1]; // +0x40
+__forceinline void unpack(hkVector4& v, const hkUint8* p, hkReal scale, hkReal offset) {
+    v(0) = hkReal(p[0]); v(1) = hkReal(p[1]); v(2) = hkReal(p[2]); v(3) = hkReal(p[3]);
+}
+__forceinline void madd(hkVector4& v, hkReal scale, hkReal offset) {
+    v(0) = v(0) * scale + offset; v(1) = v(1) * scale + offset; v(2) = v(2) * scale + offset; v(3) = v(3) * scale + offset;
+}
 
-    void __thiscall vf09(hkVector4* outVertices) const;
-};
-
-// FUNCTION: 00a5c9e0
-void __thiscall hkPackedConvexVerticesShapeReal::vf09(hkVector4* outVertices) const {
-    float radius = m_radius;
-    hkVector4* dst = outVertices;
-    float scaleX = m_scaleX * (1.0 / 255.0);
-    int numQuads = (int)(((m_size & 0xc0ffffff) + 3) >> 2);
-    float scaleY = m_scaleY * (1.0 / 255.0);
-    float scaleZ = m_scaleZ * (1.0 / 255.0);
-    float offX = m_offsetX;
-    float offY = m_offsetY;
-    float offZ = m_offsetZ;
-
-    if (numQuads > 0) {
-        const unsigned char* src = m_data;
-        int i = numQuads; do {
-            hkVector4 vx, vy, vz;
-            vx.x = (float)src[0];
-            vx.y = (float)src[1];
-            vx.z = (float)src[2];
-            vx.w = (float)src[3];
-            vy.x = (float)src[4];
-            vy.y = (float)src[5];
-            vy.z = (float)src[6];
-            vy.w = (float)src[7];
-            vz.x = (float)src[8];
-            vz.y = (float)src[9];
-            vz.z = (float)src[10];
-            vz.w = (float)src[11];
-
-            vx.x = vx.x * scaleX + offX;
-            vx.y = vx.y * scaleX + offX;
-            vx.z = vx.z * scaleX + offX;
-            vx.w = vx.w * scaleX + offX;
-
-            vy.x = vy.x * scaleY + offY;
-            vy.y = vy.y * scaleY + offY;
-            vy.z = vy.z * scaleY + offY;
-            vy.w = vy.w * scaleY + offY;
-
-            vz.x = vz.x * scaleZ + offZ;
-            vz.y = vz.y * scaleZ + offZ;
-            vz.z = vz.z * scaleZ + offZ;
-            vz.w = vz.w * scaleZ + offZ;
-
-            // HK_TRANSPOSE4(vx, vy, vz, vw)
-            float t;
-            t = vx.y; vx.y = vy.x; vy.x = t;
-            t = vx.z; vx.z = vz.x; vz.x = t;
-            t = vy.z; vy.z = vz.y; vz.y = t;
-
-            dst[0].x = vx.x; dst[0].y = vx.y; dst[0].z = vx.z; dst[0].w = radius;
-            dst[1].x = vy.x; dst[1].y = vy.y; dst[1].z = vy.z; dst[1].w = radius;
-            dst[2].x = vz.x; dst[2].y = vz.y; dst[2].z = vz.z; dst[2].w = radius;
-            dst[3].x = vx.w; dst[3].y = vy.w; dst[3].z = vz.w; dst[3].w = radius;
-
-            src += 12;
-            dst += 4;
-        } while (--i != 0);
+const hkSphere* hkPackedConvexVerticesShape::getCollisionSpheres(hkSphere* sphereBuffer) const
+{
+    hkReal radius = m_radius;
+    hkVector4* s = &sphereBuffer->m_pos;
+    int num = (*(const unsigned*)&m_aabbMin.w & 0xc0ffffff) + 3 >> 2;
+    hkVector4 scale;
+    scale.x = m_aabbExtents.x * (1.0 / 255.0);
+    scale.y = m_aabbExtents.y * (1.0 / 255.0);
+    scale.z = m_aabbExtents.z * (1.0 / 255.0);
+    hkReal ox = m_aabbMin.x, oy = m_aabbMin.y, oz = m_aabbMin.z;
+    for (int i = 0; i < num; i++) {
+        hkVector4 v0, v1, v2, v3;
+        unpack(v0, m_vertices[i].m_x, scale.x, ox);
+        unpack(v1, m_vertices[i].m_y, scale.y, oy);
+        unpack(v2, m_vertices[i].m_z, scale.z, oz);
+        madd(v0, scale.x, ox);
+        madd(v1, scale.y, oy);
+        madd(v2, scale.z, oz);
+        v3.set(radius, radius, radius, radius);
+        HK_TRANSPOSE4(v0, v1, v2, v3);
+        s[4*i+0] = v0;
+        s[4*i+1] = v1;
+        s[4*i+2] = v2;
+        s[4*i+3] = v3;
     }
+    return sphereBuffer;
 }

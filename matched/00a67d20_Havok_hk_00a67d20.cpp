@@ -1,154 +1,89 @@
-// FUNCTION: 00a67d20 ?hk_00a67d20@hk_00a67d20_Obj@Havok@@QAEXPAXHH@Z
-// STATUS: PARTIAL
+// STATUS: 26.9% (2.4% -> 26.9%)
+// FUNCTION: 00a67d20
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// NOTE: hkConvexVerticesShape::copyVertexData. Only 5 instructions differ, but 860 vs 849 bytes shifts the rest: `mov edx,1` where ours has lea (sign of VS2005 RTM, not tested), two alignment jumps, one reload order.
+typedef float hkReal;
+typedef double hkSimdReal;
 
-struct hkVec4 {
-    float x, y, z, w;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void mul4(hkSimdReal r) { x = (hkReal)(x * r); y = (hkReal)(y * r); z = (hkReal)(z * r); w = (hkReal)(w * r); }
 };
 
-struct hkPackedVec3Block {
-    float x[4];
-    float y[4];
-    float z[4];
+struct hkAabb { hkVector4 m_min; hkVector4 m_max; };
+
+struct hkAabbUtil {
+    static void __cdecl calcAabb(const hkReal* vertexArray, int numVertices, int striding, hkAabb& aabbOut);
 };
 
-struct hkArrayPacked {
-    hkPackedVec3Block* m_data;
+struct hkArrayUtil {
+    static void __cdecl _reserve(void* array, int numElem, int sizeElem);
+};
+
+template <typename T> struct hkArray {
+    T* m_data;
     int m_size;
     int m_capacityAndFlags;
-};
-
-extern "C" void __cdecl Buffer_ReallocWithCopy(void* arr, int newCap, int elemSize);
-extern "C" void __cdecl ComputeBoundingBox(const void* verts, int numVerts, int stride, float* outMinMax);
-
-namespace Havok {
-
-struct hk_00a67d20_Obj {
-    char pad_00[0x20];
-    hkVec4 m_halfExtents; // 0x20
-    hkVec4 m_center;      // 0x30
-    hkArrayPacked m_arr;  // 0x40
-    int m_numVerts;       // 0x4c
-
-    void hk_00a67d20(void* verts, int stride, int numVerts);
-};
-
-void hk_00a67d20_Obj::hk_00a67d20(void* verts, int stride, int numVerts) {
-    int padded = (numVerts + 3) & ~3;
-    m_numVerts = numVerts;
-    int numBlocks = padded >> 2;
-    int cap = m_arr.m_capacityAndFlags & 0x3fffffff;
-    if (cap < numBlocks) {
-        int newCap = cap * 2;
-        if (newCap < numBlocks) {
-            newCap = numBlocks;
+    __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+    __forceinline void reserve(int n) {
+        int c = getCapacity();
+        if (c < n) {
+            int c2 = 2 * c;
+            int nn = (n < c2) ? c2 : n;
+            hkArrayUtil::_reserve(this, nn, sizeof(T));
         }
-        Buffer_ReallocWithCopy(&m_arr, newCap, 0x30);
     }
-    m_arr.m_size = numBlocks;
+    __forceinline void setSize(int n) { reserve(n); m_size = n; }
+    __forceinline T& operator[](int i) { return m_data[i]; }
+};
 
-    const char* p = (const char*)verts;
-    int i = 0;
-    while (i < numVerts - 3) {
-        const float* v0 = (const float*)p;
-        int b0 = i >> 2;
-        int l0 = i & 3;
-        m_arr.m_data[b0].x[l0] = v0[0];
-        m_arr.m_data[b0].y[l0] = v0[1];
-        m_arr.m_data[b0].z[l0] = v0[2];
-        p += stride;
+struct hkConvexVerticesShape {
+    struct FourVectors { hkVector4 m_x; hkVector4 m_y; hkVector4 m_z; };
+    char pad0[0x20];
+    hkVector4 m_aabbHalfExtents;
+    hkVector4 m_aabbCenter;
+    hkArray<FourVectors> m_rotatedVertices;
+    int m_numVertices;
 
-        const float* v1 = (const float*)p;
-        int i1 = i + 1;
-        int b1 = i1 >> 2;
-        int l1 = i1 & 3;
-        m_arr.m_data[b1].x[l1] = v1[0];
-        m_arr.m_data[b1].y[l1] = v1[1];
-        m_arr.m_data[b1].z[l1] = v1[2];
-        p += stride;
+    void copyVertexData(const hkReal* vertexIn, int byteStriding, int numVertices);
+};
 
-        const float* v2 = (const float*)p;
-        int i2 = i + 2;
-        int b2 = i2 >> 2;
-        int l2 = i2 & 3;
-        m_arr.m_data[b2].x[l2] = v2[0];
-        m_arr.m_data[b2].y[l2] = v2[1];
-        m_arr.m_data[b2].z[l2] = v2[2];
-        p += stride;
+template <class T> __forceinline const T* hkAddByteOffsetConst(const T* p, int off) { return (const T*)((const char*)p + off); }
 
-        const float* v3 = (const float*)p;
-        int i3 = i + 3;
-        int b3 = i3 >> 2;
-        int l3 = i3 & 3;
-        m_arr.m_data[b3].x[l3] = v3[0];
-        m_arr.m_data[b3].y[l3] = v3[1];
-        m_arr.m_data[b3].z[l3] = v3[2];
-        p += stride;
-
-        i += 4;
+void hkConvexVerticesShape::copyVertexData(const hkReal* vertexIn, int byteStriding, int numVertices)
+{
+    int paddedSize = (numVertices + 3) & ~3;
+    m_numVertices = numVertices;
+    m_rotatedVertices.setSize(paddedSize / 4);
+    const hkReal* v = vertexIn;
+    int i;
+    for (i = 0; i < numVertices; i++) {
+        m_rotatedVertices[i / 4].m_x(i % 4) = v[0];
+        m_rotatedVertices[i / 4].m_y(i % 4) = v[1];
+        m_rotatedVertices[i / 4].m_z(i % 4) = v[2];
+        v = hkAddByteOffsetConst(v, byteStriding);
     }
-    while (i < numVerts) {
-        const float* v = (const float*)p;
-        int b = i >> 2;
-        int l = i & 3;
-        m_arr.m_data[b].x[l] = v[0];
-        m_arr.m_data[b].y[l] = v[1];
-        m_arr.m_data[b].z[l] = v[2];
-        p += stride;
-        i++;
+    v = hkAddByteOffsetConst(v, -byteStriding);
+    for (; i < paddedSize; i++) {
+        m_rotatedVertices[i >> 2].m_x(i & 3) = v[0];
+        m_rotatedVertices[i >> 2].m_y(i & 3) = v[1];
+        m_rotatedVertices[i >> 2].m_z(i & 3) = v[2];
     }
-
-    const float* last = (const float*)(p - stride);
-    while (i < padded - 3) {
-        int b0 = i >> 2; int l0 = i & 3;
-        m_arr.m_data[b0].x[l0] = last[0];
-        m_arr.m_data[b0].y[l0] = last[1];
-        m_arr.m_data[b0].z[l0] = last[2];
-
-        int i1 = i + 1; int b1 = i1 >> 2; int l1 = i1 & 3;
-        m_arr.m_data[b1].x[l1] = last[0];
-        m_arr.m_data[b1].y[l1] = last[1];
-        m_arr.m_data[b1].z[l1] = last[2];
-
-        int i2 = i + 2; int b2 = i2 >> 2; int l2 = i2 & 3;
-        m_arr.m_data[b2].x[l2] = last[0];
-        m_arr.m_data[b2].y[l2] = last[1];
-        m_arr.m_data[b2].z[l2] = last[2];
-
-        int i3 = i + 3; int b3 = i3 >> 2; int l3 = i3 & 3;
-        m_arr.m_data[b3].x[l3] = last[0];
-        m_arr.m_data[b3].y[l3] = last[1];
-        m_arr.m_data[b3].z[l3] = last[2];
-
-        i += 4;
-    }
-    while (i < padded) {
-        int b = i >> 2;
-        int l = i & 3;
-        m_arr.m_data[b].x[l] = last[0];
-        m_arr.m_data[b].y[l] = last[1];
-        m_arr.m_data[b].z[l] = last[2];
-        i++;
-    }
-
-    float minMax[8];
-    ComputeBoundingBox(verts, numVerts, stride, minMax);
-    m_center.x = minMax[0] + minMax[4];
-    m_center.y = minMax[1] + minMax[5];
-    m_center.z = minMax[2] + minMax[6];
-    m_center.w = minMax[3] + minMax[7];
-    m_center.x *= 0.5f;
-    m_center.y *= 0.5f;
-    m_center.z *= 0.5f;
-    m_center.w *= 0.5f;
-
-    m_halfExtents.x = minMax[4] - minMax[0];
-    m_halfExtents.y = minMax[5] - minMax[1];
-    m_halfExtents.z = minMax[6] - minMax[2];
-    m_halfExtents.w = minMax[7] - minMax[3];
-    m_halfExtents.x *= 0.5f;
-    m_halfExtents.y *= 0.5f;
-    m_halfExtents.z *= 0.5f;
-    m_halfExtents.w *= 0.5f;
+    hkAabb aabb;
+    hkAabbUtil::calcAabb(vertexIn, numVertices, byteStriding, aabb);
+    double mx, nx, my, ny, mz, nz, mw, nw;
+    mx = aabb.m_max.x; nx = aabb.m_min.x; m_aabbCenter.x = (hkReal)(nx + mx);
+    my = aabb.m_max.y; ny = aabb.m_min.y; m_aabbCenter.y = (hkReal)(ny + my);
+    mz = aabb.m_max.z; nz = aabb.m_min.z; m_aabbCenter.z = (hkReal)(nz + mz);
+    mw = aabb.m_max.w; nw = aabb.m_min.w; m_aabbCenter.w = (hkReal)(nw + mw);
+    m_aabbCenter.mul4(0.5);
+    m_aabbHalfExtents.x = (hkReal)(mx - nx);
+    m_aabbHalfExtents.y = (hkReal)(my - ny);
+    m_aabbHalfExtents.z = (hkReal)(mz - nz);
+    m_aabbHalfExtents.w = (hkReal)(mw - nw);
+    m_aabbHalfExtents.mul4(0.5);
 }
-
-} // namespace Havok
