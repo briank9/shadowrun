@@ -1,0 +1,1 @@
+00547600	100.0	120	2	/O2 /Gy /arch:SSE2	improved from 89.5%: MATCH. Returns out (fixes eax/ecx/edx), rows as Vec4/Vec3 structs with operator[], plain a[i][k]*b[k][j] column by column. constcheck OK, refcheck OK

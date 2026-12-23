@@ -1,22 +1,36 @@
-// FUNCTION: 00547600
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Math] Multiplies a 4x3 matrix by a 4x4 matrix, giving a 4x4 matrix.
+struct Vec4 {
+    float x, y, z, w;
+    float& operator[](int i) { return (&x)[i]; }
+    const float& operator[](int i) const { return (&x)[i]; }
+};
+struct Vec3 {
+    float x, y, z;
+    float& operator[](int i) { return (&x)[i]; }
+    const float& operator[](int i) const { return (&x)[i]; }
+};
+struct Matrix44 { Vec4 m[4]; };
+struct Matrix43 { Vec3 m[4]; };
 
-void __cdecl FUN_00547600(float* r, const float* a, const float* b)
-{
-    r[0]  = a[0] * b[0]  + b[4] * a[1]  + b[8] * a[2];
-    r[4]  = a[3] * b[0]  + a[4] * b[4]  + a[5] * b[8];
-    r[8]  = a[6] * b[0]  + a[7] * b[4]  + a[8] * b[8];
-    r[12] = a[9] * b[0]  + a[10] * b[4] + a[11] * b[8] + b[12];
-    r[1]  = b[1] * a[0]  + b[5] * a[1]  + b[9] * a[2];
-    r[5]  = b[1] * a[3]  + b[5] * a[4]  + b[9] * a[5];
-    r[9]  = b[1] * a[6]  + b[5] * a[7]  + b[9] * a[8];
-    r[13] = b[1] * a[9]  + b[5] * a[10] + b[9] * a[11] + b[13];
-    r[2]  = b[2] * a[0]  + b[6] * a[1]  + b[10] * a[2];
-    r[6]  = b[2] * a[3]  + b[6] * a[4]  + b[10] * a[5];
-    r[10] = b[2] * a[6]  + b[6] * a[7]  + b[10] * a[8];
-    r[14] = b[2] * a[9]  + (b[10] * a[11] + b[6] * a[10]) + b[14];
-    r[3]  = b[3] * a[0]  + b[7] * a[1]  + b[11] * a[2];
-    r[7]  = b[3] * a[3]  + b[7] * a[4]  + b[11] * a[5];
-    r[11] = b[3] * a[6]  + b[7] * a[7]  + b[11] * a[8];
-    r[15] = b[3] * a[9]  + b[7] * a[10] + b[11] * a[11] + b[15];
+// FUNCTION: 00547600
+Matrix44& __cdecl FUN_00547600(Matrix44& out, const Matrix43& a, const Matrix44& b) {
+    out.m[0][0] = a.m[0][0] * b.m[0][0] + a.m[0][1] * b.m[1][0] + a.m[0][2] * b.m[2][0];
+    out.m[1][0] = a.m[1][0] * b.m[0][0] + a.m[1][1] * b.m[1][0] + a.m[1][2] * b.m[2][0];
+    out.m[2][0] = a.m[2][0] * b.m[0][0] + a.m[2][1] * b.m[1][0] + a.m[2][2] * b.m[2][0];
+    out.m[3][0] = a.m[3][0] * b.m[0][0] + a.m[3][1] * b.m[1][0] + a.m[3][2] * b.m[2][0] + b.m[3][0];
+    out.m[0][1] = a.m[0][0] * b.m[0][1] + a.m[0][1] * b.m[1][1] + a.m[0][2] * b.m[2][1];
+    out.m[1][1] = a.m[1][0] * b.m[0][1] + a.m[1][1] * b.m[1][1] + a.m[1][2] * b.m[2][1];
+    out.m[2][1] = a.m[2][0] * b.m[0][1] + a.m[2][1] * b.m[1][1] + a.m[2][2] * b.m[2][1];
+    out.m[3][1] = a.m[3][0] * b.m[0][1] + a.m[3][1] * b.m[1][1] + a.m[3][2] * b.m[2][1] + b.m[3][1];
+    out.m[0][2] = a.m[0][0] * b.m[0][2] + a.m[0][1] * b.m[1][2] + a.m[0][2] * b.m[2][2];
+    out.m[1][2] = a.m[1][0] * b.m[0][2] + a.m[1][1] * b.m[1][2] + a.m[1][2] * b.m[2][2];
+    out.m[2][2] = a.m[2][0] * b.m[0][2] + a.m[2][1] * b.m[1][2] + a.m[2][2] * b.m[2][2];
+    out.m[3][2] = a.m[3][0] * b.m[0][2] + a.m[3][1] * b.m[1][2] + a.m[3][2] * b.m[2][2] + b.m[3][2];
+    out.m[0][3] = a.m[0][0] * b.m[0][3] + a.m[0][1] * b.m[1][3] + a.m[0][2] * b.m[2][3];
+    out.m[1][3] = a.m[1][0] * b.m[0][3] + a.m[1][1] * b.m[1][3] + a.m[1][2] * b.m[2][3];
+    out.m[2][3] = a.m[2][0] * b.m[0][3] + a.m[2][1] * b.m[1][3] + a.m[2][2] * b.m[2][3];
+    out.m[3][3] = a.m[3][0] * b.m[0][3] + a.m[3][1] * b.m[1][3] + a.m[3][2] * b.m[2][3] + b.m[3][3];
+    return out;
 }

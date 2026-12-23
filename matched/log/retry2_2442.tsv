@@ -1,0 +1,1 @@
+00807bd0	100.0	420	6	default	improved from 51.2%: MATCH. RawVec3 with operator*= and Normalize() (as in 008191d0), d *= dist - K written out in each branch, t += d; d stays a plain-copy struct (movq). constcheck OK, refcheck OK
