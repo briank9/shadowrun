@@ -1,28 +1,12 @@
-// FUNCTION: 009ad090
-// FLAGS: /O2 /Gy
+// STATUS: MATCH
 // COMPILER: 1310
+// FLAGS: /O2 /Gy
 
-struct RefObj {
-    void RefObj_Release();
+struct RefItem {
+    void Release(); // 0x9a9b10
 };
 
-extern RefObj* __cdecl Factory_Create0x14();
-
-struct RefPtr {
-    RefObj* m_pObj;
-    RefPtr() : m_pObj(0) {}
-    ~RefPtr() {
-        if (m_pObj) {
-            m_pObj->RefObj_Release();
-        }
-    }
-    void Attach(RefObj* p) {
-        if (m_pObj) {
-            m_pObj->RefObj_Release();
-        }
-        m_pObj = p;
-    }
-};
+extern RefItem* __cdecl Factory_Create0x14(); // 0x9a99e0
 
 struct PathStruct {
     unsigned long m_uCount;
@@ -44,23 +28,50 @@ struct PlayArg2 {
     unsigned long m_u10;
 };
 
-struct ExtraParams {
-    unsigned long m_0;
-    unsigned long m_4;
-    unsigned char m_8;
-    unsigned char m_9;
-    unsigned char padA[2];
-    unsigned long* m_pIdx;
-    unsigned long m_10;
-    RefObj* m_pRef;
+// Same pair as RequestObj +0x40/+0x44 (009a9010).
+struct ListRef {
+    unsigned long m_value;
+    unsigned long m_poolId;
 };
 
-struct FailInfo {
-    unsigned long d[9];
+// Same 0x24-byte context as in 009a9010; the default ctor only clears the first field.
+struct ReqCtx {
+    void* p00;
+    void* p04;
+    unsigned long* pp08;
+    unsigned char flag0;
+    unsigned char flag1;
+    unsigned char pad[2];
+    RefItem* ref;
+    unsigned long f14;
+    unsigned long extra[3];
+    ReqCtx() : p00(0) {}
 };
 
-extern void __cdecl Event_AllocQueueAndSignal(unsigned long a, unsigned long b, Vec4 v, int code, FailInfo info, unsigned long id, unsigned long zero);
-extern void __cdecl Cmd_QueueAndSignal(int code);
+struct RefPtr {
+    RefItem* m_p;
+    RefPtr() : m_p(0) {}
+    ~RefPtr() { if (m_p) m_p->Release(); }
+    void Attach(RefItem* p) {
+        if (m_p) m_p->Release();
+        m_p = p;
+    }
+};
+
+struct ContCtx {
+    void* p00;
+    void* p04;
+    unsigned long* pp08;
+    unsigned char flag0;
+    unsigned char flag1;
+    unsigned char pad[2];
+    RefPtr ref;
+    unsigned long f14;
+    unsigned long extra[3];
+};
+
+void Event_AllocQueueAndSignal(unsigned long a0, unsigned long a1, Vec4 v, unsigned long code, ReqCtx ctx, unsigned long id, unsigned long zero); // 0x98e850
+void Cmd_QueueAndSignal(unsigned long err); // 0x98e790
 
 struct ChildObj {
     virtual void V0();
@@ -68,7 +79,7 @@ struct ChildObj {
     virtual void Release();
     virtual void Vc();
     virtual void V10();
-    virtual int Play(PlayArg1* p1, PlayArg2* p2, void* p3, PathStruct* pPath, unsigned long u5, unsigned long u6);
+    virtual int Play(PlayArg1* p1, void* p2, PlayArg2* p3, PathStruct* pPath, unsigned long u5, unsigned long u6);
 };
 
 struct RanSeqCntr {
@@ -85,7 +96,7 @@ struct RanSeqCntr {
     virtual void Vc();
     virtual void V10();
     virtual void V14();
-    virtual int PlayContinuous(PlayArg1* p1, PlayArg2* p2, ExtraParams* pExtra, void* p3, PathStruct* pPath, unsigned long u5, unsigned long u6, int b1, int b0);
+    virtual int PlayContinuous(PlayArg1* p1, void* p2, ContCtx* pExtra, PlayArg2* p3, PathStruct* pPath, unsigned long u5, unsigned long u6, int b1, int b0);
     virtual void V1c();
     virtual void V20();
     virtual void V24();
@@ -164,44 +175,41 @@ struct RanSeqCntr {
     virtual void V148();
     virtual ChildObj* GetNextToPlay(PlayArg1* p1, unsigned long* pOutIdx);
 
-    int Stream_ReadTypedObject(PlayArg1* p1, PlayArg2* p2, void* p3, PathStruct* pPath, unsigned long u5, unsigned long u6);
+    int Stream_ReadTypedObject(PlayArg1* p1, void* p2, PlayArg2* p3, PathStruct* pPath, unsigned long u5, unsigned long u6);
 };
 
-int RanSeqCntr::Stream_ReadTypedObject(PlayArg1* p1, PlayArg2* p2, void* p3, PathStruct* pPath, unsigned long u5, unsigned long u6) {
+// FUNCTION: 009ad090
+int RanSeqCntr::Stream_ReadTypedObject(PlayArg1* p1, void* p2, PlayArg2* p3, PathStruct* pPath, unsigned long u5, unsigned long u6) {
+    ListRef list;
     m_bFlagEE = 1;
-    unsigned long uIdx = 0;
+    list.m_value = 0;
 
     if (m_bFlagsE8 & 8) {
-        RefPtr spRef;
-        unsigned long uDummy = 0xffffffff;
-        spRef.Attach(Factory_Create0x14());
-        if (!spRef.m_pObj) {
-            return 2;
+        ContCtx ctx;
+        list.m_poolId = 0xffffffff;
+        ctx.ref.Attach(Factory_Create0x14());
+        if (ctx.ref.m_p) {
+            ctx.p04 = 0;
+            ctx.p00 = 0;
+            ctx.pp08 = &list.m_value;
+            ctx.flag0 = 0;
+            ctx.flag1 = 0;
+            ctx.f14 = 0;
+            return PlayContinuous(p1, p2, &ctx, p3, pPath, u5, u6, 1, 0);
         }
-        ExtraParams extra;
-        extra.m_0 = 0;
-        extra.m_4 = 0;
-        extra.m_8 = 0;
-        extra.m_9 = 0;
-        extra.m_pIdx = &uIdx;
-        extra.m_10 = 0;
-        extra.m_pRef = spRef.m_pObj;
-        return PlayContinuous(p1, p2, &extra, p3, pPath, u5, u6, 1, 0);
+    } else {
+        ChildObj* pChild = GetNextToPlay(p1, &list.m_value);
+        if (pChild) {
+            unsigned char idx = (unsigned char)list.m_value;
+            pPath->m_flags[pPath->m_uCount] = 0;
+            pPath->m_indices[pPath->m_uCount] = idx;
+            pPath->m_uCount++;
+            int eRes = pChild->Play(p1, p2, p3, pPath, u5, u6);
+            pChild->Release();
+            return eRes;
+        }
+        Event_AllocQueueAndSignal(p3->m_u10, p1->m_uD0, p3->m_v, 0x13, ReqCtx(), m_uId, 0);
+        Cmd_QueueAndSignal(0x3eb);
     }
-
-    ChildObj* pChild = GetNextToPlay(p1, &uIdx);
-    if (pChild) {
-        pPath->m_flags[pPath->m_uCount] = 0;
-        pPath->m_indices[pPath->m_uCount] = (unsigned char)uIdx;
-        pPath->m_uCount++;
-        int eRes = pChild->Play(p1, p2, p3, pPath, u5, u6);
-        pChild->Release();
-        return eRes;
-    }
-
-    FailInfo info;
-    info.d[0] = 0;
-    Event_AllocQueueAndSignal(p2->m_u10, p1->m_uD0, p2->m_v, 0x13, info, m_uId, 0);
-    Cmd_QueueAndSignal(0x3eb);
     return 2;
 }

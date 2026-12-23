@@ -1,95 +1,84 @@
-// STATUS: PARTIAL (14.6%)
-// FUNCTION: 0x00ac6820
-// FLAGS: /O2 /Gy
-
-struct hkStepInfo {
-    float m_startTime;
-    float m_endTime;
-    float m_deltaTime;
-    float m_invDeltaTime;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+struct hkEntity;
+struct __declspec(align(16)) hkStepInfo {
+    float m_startTime, m_endTime, m_deltaTime, m_invDeltaTime;
+    __forceinline hkStepInfo() {}
+    __forceinline hkStepInfo(float start, float end) {
+        m_startTime = start;
+        m_endTime = end;
+        m_deltaTime = end - start;
+        m_invDeltaTime = (m_deltaTime == 0.0f) ? 0.0f : 1.0f / m_deltaTime;
+    }
 };
-
-struct hkWorldTime {
-    char pad00[0x10];
-    float m_currentTime; // +0x10
-    float m_currentPsiTime; // +0x14
+struct hkProcessCollisionInput { char pad0[0x20]; hkStepInfo m_stepInfo; };
+struct EntityBatchOp {
+    unsigned char m_type;
+    hkEntity** m_entities;
+    unsigned short m_numEntities;
 };
-
-struct hkStepStorage {
-    char pad00[0x20];
-    hkStepInfo m_stepInfo; // +0x20
-};
-
+struct hkSimulation;
 struct hkWorld {
-    char pad00[0x08];
-    hkWorldTime* m_worldTime;    // +0x08
-    char pad0c[0x5c];
-    hkStepStorage* m_stepStorage;// +0x68
+    char pad0[8];
+    hkSimulation* m_simulation;
+    char padc[0x5c];
+    hkProcessCollisionInput* m_collisionInput;
     char pad6c[0x10];
-    int m_pendingOps;            // +0x7c
-    int m_criticalOperationsLockCount; // +0x80
-    char pad84[0x04];
-    unsigned char m_blockPost;   // +0x88
-};
+    int m_pendingOperationsCount;
+    int m_criticalOperationsLockCount;
+    char pad84[4];
+    bool m_blockExecutingPendingOperations;
 
-struct hkCmd {
-    unsigned char m_op;
-    char pad01[3];
-    void* m_ptr;
-    unsigned short m_count;
+    void queueOperation(const EntityBatchOp& op);
+    void internal_executePendingOperations();
+    __forceinline void lockCriticalOperations() { m_criticalOperationsLockCount++; }
+    __forceinline void unlockAndAttemptToExecutePendingOperations() {
+        if (--m_criticalOperationsLockCount == 0 && m_pendingOperationsCount && !m_blockExecutingPendingOperations)
+            internal_executePendingOperations();
+    }
 };
-
-extern "C" void __cdecl hk_appendCmd(hkWorld* world, hkCmd* cmd);
-extern "C" void __cdecl hk_00b40240(float t, char* obj);
-extern "C" void __cdecl hk_00ad59c0(hkStepInfo* info, void** entities, int count, int flags);
-extern "C" void __cdecl hk_broadPhaseSetup(void** entities, int count, hkWorld* world);
-extern "C" void __cdecl hk_00ad1c80(void* entity, hkStepStorage* storage);
-extern "C" void __cdecl hk_00ac5330(void** entities, int count, hkStepStorage* storage, void* cb, int arg);
-extern "C" void __cdecl hk_flushOps(hkWorld* world);
-extern "C" void hk_00ac5280();
+void hkSweptTransform_backStep(float t, void* motionState);
+void hkCollideCalcAabbs(const hkStepInfo& step, hkEntity** ents, int count, int motionOffset);
+void collideEntitiesBroadPhase(hkEntity** ents, int count, hkWorld* world);
+void collideEntityNarrowPhase(hkEntity* ent, hkProcessCollisionInput* in);
+void processAgentCallback();
 
 struct hkSimulation {
-    void vf0B(void** entities, int numEntities, hkWorld* world);
+    virtual void v0();
+    char pad4[0xc];
+    float m_currentTime;
+    float m_currentPsiTime;
+
+    void processAgents(hkEntity** ents, int count, hkProcessCollisionInput* in, void (*cb)(), int flag);
+    void reintegrateAndRecollide(hkEntity** ents, int count, hkWorld* world);
 };
 
-void hkSimulation::vf0B(void** entities, int numEntities, hkWorld* world) {
-    if (world->m_criticalOperationsLockCount != 0) {
-        hkCmd cmd;
-        cmd.m_op = 0x16;
-        cmd.m_ptr = entities;
-        cmd.m_count = (unsigned short)numEntities;
-        hk_appendCmd(world, &cmd);
+// FUNCTION: 00ac6820
+void hkSimulation::reintegrateAndRecollide(hkEntity** ents, int count, hkWorld* world) {
+    if (world->m_criticalOperationsLockCount) {
+        EntityBatchOp op;
+        op.m_type = 0x16;
+        op.m_entities = ents;
+        op.m_numEntities = (unsigned short)count;
+        world->queueOperation(op);
         return;
     }
+    world->lockCriticalOperations();
 
-    world->m_criticalOperationsLockCount = 1;
-    hkStepInfo info;
-    info.m_endTime = world->m_worldTime->m_currentPsiTime;
-    info.m_startTime = world->m_worldTime->m_currentTime;
-    info.m_deltaTime = info.m_endTime - info.m_startTime;
-    info.m_invDeltaTime = (info.m_deltaTime == 0.0f) ? 0.0f : (1.0f / info.m_deltaTime);
+    float end = world->m_simulation->m_currentPsiTime;
+    float start = world->m_simulation->m_currentTime;
+    hkStepInfo step(start, end);
+    world->m_collisionInput->m_stepInfo = step;
 
-    hkStepStorage* st = world->m_stepStorage;
-    st->m_stepInfo.m_startTime = info.m_startTime;
-    st->m_stepInfo.m_endTime = info.m_endTime;
-    st->m_stepInfo.m_deltaTime = info.m_deltaTime;
-    st->m_stepInfo.m_invDeltaTime = info.m_invDeltaTime;
-
-    for (int i = 0; i < numEntities; ++i) {
-        hk_00b40240(world->m_worldTime->m_currentTime, (char*)entities[i] + 0xb0);
+    for (int i = 0; i < count; i++) {
+        hkSweptTransform_backStep(world->m_simulation->m_currentTime, (char*)ents[i] + 0xb0);
     }
-
-    hk_00ad59c0(&info, entities, numEntities, 0xa0);
-    hk_broadPhaseSetup(entities, numEntities, world);
-
-    for (int i = 0; i < numEntities; ++i) {
-        hk_00ad1c80(entities[i], world->m_stepStorage);
+    hkCollideCalcAabbs(step, ents, count, 0xa0);
+    collideEntitiesBroadPhase(ents, count, world);
+    for (int i = 0; i < count; i++) {
+        collideEntityNarrowPhase(ents[i], world->m_collisionInput);
     }
+    processAgents(ents, count, world->m_collisionInput, processAgentCallback, 0);
 
-    hk_00ac5330(entities, numEntities, world->m_stepStorage, (void*)&hk_00ac5280, 0);
-
-    --world->m_criticalOperationsLockCount;
-    if (world->m_criticalOperationsLockCount == 0 && world->m_pendingOps != 0 && world->m_blockPost == 0) {
-        hk_flushOps(world);
-    }
+    world->unlockAndAttemptToExecutePendingOperations();
 }
