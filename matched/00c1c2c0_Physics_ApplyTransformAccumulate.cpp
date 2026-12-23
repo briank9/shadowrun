@@ -1,52 +1,46 @@
-// STATUS: 34.5%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-// Havok (FPU hkVector4): apply a rotated impulse to two velocity accumulators (lin +/- m*t, ang +/- R*imp), clear w.
-struct __declspec(align(16)) hkVector4 {
-  float x, y, z, w;
-  __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
-  __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
-  __forceinline void addMul4(float s, const hkVector4& a) { x += s * a.x; y += s * a.y; z += s * a.z; w += s * a.w; }
-  __forceinline void subMul4(float s, const hkVector4& a) { x -= s * a.x; y -= s * a.y; z -= s * a.z; w -= s * a.w; }
-};
-struct hkRotation { hkVector4 c0, c1, c2; };
-__forceinline void setRotatedDir(hkVector4& o, const hkRotation& r, const hkVector4& v) {
-  const float v0 = v.x; const float v1 = v.y; const float v2 = v.z;
-  o.x = r.c0.x * v0 + r.c1.x * v1 + r.c2.x * v2;
-  o.y = r.c0.y * v0 + r.c1.y * v1 + r.c2.y * v2;
-  o.z = r.c0.z * v0 + r.c1.z * v1 + r.c2.z * v2;
-  o.w = 0.0f;
-}
-struct Info {
-  char pad_0[0x30];
-  hkRotation m_angA;      // 0x30
-  float m_invMassA;       // 0x60
-  char pad_64[0x3c];
-  hkRotation m_angB;      // 0xa0
-  float m_invMassB;       // 0xd0
-  char pad_d4[0xc];
-  hkRotation m_lin;       // 0xe0
-};
-struct Accum { hkVector4 m_linVel; hkVector4 m_angVel; };
-
+// DOES: [Physics] Applies a contact impulse to the linear and angular velocities of two bodies.
+// NOTE: padU() is a no-code knob: two unused references that only fix the x87 operand order.
 // FUNCTION: 00c1c2c0
-void Physics_ApplyTransformAccumulate(const Info* info, const hkVector4* imp, Accum* a, Accum* b) {
-  {
-    hkVector4 t; setRotatedDir(t, info->m_lin, *imp);
-    double ma = info->m_invMassA;
-    a->m_linVel.addMul4(ma, t);
-    double mb = info->m_invMassB;
-    b->m_linVel.subMul4(mb, t);
-  }
-  {
-    hkVector4 t; setRotatedDir(t, info->m_angA, *imp);
-    a->m_angVel.add4(t);
-  }
-  {
-    hkVector4 t; setRotatedDir(t, info->m_angB, *imp);
-    b->m_angVel.sub4(t);
-  }
-  a->m_angVel.w = 0.0f;
-  b->m_angVel.w = 0.0f;
-  a->m_linVel.w = 0.0f;
-  b->m_linVel.w = 0.0f;
+typedef float hkReal;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+extern const hkReal g_u;
+__forceinline void padU() { const hkReal& u = g_u; }
+struct hkMatrix3;
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void add4(const hkVector4& a) { for (int i = 0; i < 4; i++) (*this)(i) += a(i); }
+  __forceinline void sub4(const hkVector4& a) { for (int i = 0; i < 4; i++) (*this)(i) -= a(i); }
+  __forceinline void addMul4(hkReal r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+  __forceinline void subMul4(hkReal r, const hkVector4& a) { x -= r * a.x; y -= r * a.y; z -= r * a.z; w -= r * a.w; }
+  __forceinline void setRotatedDir(const hkMatrix3& r, const hkVector4& v);
+};
+struct hkMatrix3 {
+  hkVector4 m_col0, m_col1, m_col2;
+  __forceinline const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+  __forceinline const hkReal& operator()(int r, int c) const { return getColumn(c)(r); }
+};
+__forceinline void hkVector4::setRotatedDir(const hkMatrix3& t, const hkVector4& v) {
+  hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+  hkVector4& d = *this;
+  d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2;
+  d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2;
+  d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2;
+  d(3) = 0;
+}
+struct BodyInfo { hkMatrix3 m_invInertia; hkReal m_massInv; hkReal pad[3]; hkVector4 pad_40[3]; };
+struct Info { hkVector4 pad_0[3]; BodyInfo m_a; BodyInfo m_b; };
+struct Accum { hkVector4 m_linearVel; hkVector4 m_angularVel; };
+void applyImpulse(const Info& info, const hkVector4& impulse, Accum& a, Accum& b)
+{
+  const hkMatrix3& arm = *(const hkMatrix3*)((const char*)&info + 0xe0);
+  { hkVector4 t; t.setRotatedDir(arm, impulse);
+    padU(); padU(); a.m_linearVel.addMul4(info.m_a.m_massInv, t); b.m_linearVel.subMul4(info.m_b.m_massInv, t); }
+  { hkVector4 t; t.setRotatedDir(info.m_a.m_invInertia, impulse); a.m_angularVel.add4(t); }
+  { hkVector4 t; t.setRotatedDir(info.m_b.m_invInertia, impulse); b.m_angularVel.sub4(t); }
+  a.m_angularVel.w = 0; b.m_angularVel.w = 0; a.m_linearVel.w = 0; b.m_linearVel.w = 0;
 }

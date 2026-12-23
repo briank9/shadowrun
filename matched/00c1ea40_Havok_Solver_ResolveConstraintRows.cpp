@@ -1,16 +1,22 @@
-// STATUS: 19.6% (simplex solver shape right, loop/codegen differs)
+// STATUS: 98.6% (19.6% -> 98.6%)
 // FLAGS: /O2 /Gy
-// hkSimplexSolverSolve (Havok character proxy simplex solver)
+// NAME: hkSimplexSolverSolve
+// DOES: [Physics] Moves the character proxy through the time step, sliding it along the surfaces that it touches.
+// NOTE: __declspec(noalias) on examineActiveConstraints is a codegen knob: it probably stands for the body being visible in the original source file.
+// FUNCTION: 00c1ea40
 typedef float hkReal;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define HK_REAL_EPSILON 1.192092896e-07f
 struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} };
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
     __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     __forceinline hkReal dot3(const hkVector4& a) const { return a.x * x + a.y * y + a.z * z; }
-    __forceinline hkReal dot4xyz1(const hkVector4& a) const { return a.x * x + a.y * y + a.z * z + w; }
-    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + b.x * r; y = a.y + b.y * r; z = a.z + b.z * r; w = a.w + b.w * r; }
+    __forceinline hkReal dot4xyz1(const hkVector4& a) const { return (a.x * x) + a.y * y + a.z * z + w; }
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { const hkReal s = r; x = a.x + b.x * s; y = a.y + b.y * s; z = a.z + b.z * s; w = a.w + b.w * s; }
     __forceinline void addMul4(hkReal r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
 };
 
@@ -55,9 +61,8 @@ struct hkSimplexSolverInfo {
     hkSimplexSolverOutput* m_output;
 };
 
-void examineActiveConstraints(hkSimplexSolverInfo& info);   // 0xc1e5e0
+__declspec(noalias) void examineActiveConstraints(hkSimplexSolverInfo& info);   // 0xc1e5e0
 
-// FUNCTION: 00c1ea40
 void Solver_ResolveConstraintRows(const hkSimplexSolverInput& input, hkSimplexSolverOutput& output)
 {
     hkSimplexSolverInfo info;
@@ -114,8 +119,8 @@ void Solver_ResolveConstraintRows(const hkSimplexSolverInput& input, hkSimplexSo
             remainingTime -= minDeltaTime;
             output.m_position.addMul4(minDeltaTime, output.m_velocity);
             for (int i = 0; i < info.m_numSupportPlanes; i++) {
-                info.m_supportPlanes[i].m_interaction->m_surfaceTime += minDeltaTime;
-                info.m_supportPlanes[i].m_interaction->m_touched = true;
+info.m_supportPlanes[i].m_interaction->m_surfaceTime += minDeltaTime;
+ info.m_supportPlanes[i].m_interaction->m_touched = true;
             }
             output.m_deltaTime = info.m_currentTime;
             if (info.m_currentTime > info.m_input->m_minDeltaTime) return;
@@ -128,9 +133,8 @@ void Solver_ResolveConstraintRows(const hkSimplexSolverInput& input, hkSimplexSo
 
         hkSimplexSolverInfo::SupportPlane& supportPlane = info.m_supportPlanes[info.m_numSupportPlanes++];
         supportPlane.m_constraint = &input.m_constraints[hitIndex];
-        hkSurfaceConstraintInteraction& interaction = output.m_planeInteractions[hitIndex];
-        supportPlane.m_interaction = &interaction;
-        interaction.m_penaltyDistance = (interaction.m_penaltyDistance + HK_REAL_EPSILON) * 2.0f;
+        supportPlane.m_interaction = &output.m_planeInteractions[hitIndex];
+        output.m_planeInteractions[hitIndex].m_penaltyDistance = (output.m_planeInteractions[hitIndex].m_penaltyDistance + HK_REAL_EPSILON) * 2.0f;
         supportPlane.m_index = hitIndex;
 
         examineActiveConstraints(info);

@@ -1,7 +1,10 @@
-// STATUS: 55.9% x87 stack scheduling/canonical operand order (setCross, perp dot) and frame slots shifted by 4; logic + reg ABI right
+// STATUS: 99.3% (55.9% -> 99.3%)
 // FLAGS: /O2 /Gy
-// Havok simplex solver: project a velocity onto a single surface constraint (solve 1d).
+// DOES: [Physics] Slides the velocity of the character proxy along one touching surface, with static, uphill, downhill and dynamic friction.
+// NOTE: J_ is a no-code value join that only fixes the operand order of one product.
+// FUNCTION: 00c1d790
 #include <math.h>
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 
 struct __declspec(align(16)) Vec {
     float x, y, z, w;
@@ -12,7 +15,7 @@ struct __declspec(align(16)) Vec {
         x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w;
     }
     __forceinline void setCross(const Vec& a, const Vec& b) {
-        x = a.y * b.z - a.z * b.y;
+        x = J_(&a.y)[0] * b.z - a.z * b.y;
         y = a.z * b.x - a.x * b.z;
         z = a.x * b.y - a.y * b.x;
         w = 0.0f;
@@ -21,7 +24,7 @@ struct __declspec(align(16)) Vec {
     __forceinline float lengthSquared3() const { return x * x + y * y + z * z; }
     __forceinline void mul4(float s) { x *= s; y *= s; z *= s; w *= s; }
     __forceinline void setMul4(float s, const Vec& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
-    __forceinline void subMul4(float s, const Vec& a) { x -= s * a.x; y -= s * a.y; z -= s * a.z; w -= a.w * s; }
+    __forceinline void subMul4(float s, const Vec& a) { x -= s * a.x; y -= s * a.y; z -= s * a.z; w = w - (s * a.w); }
     __forceinline void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
     __forceinline void set(const Vec& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
 };
@@ -44,7 +47,6 @@ struct Simplex {
 };
 
 
-// FUNCTION: 00c1d790
 static __declspec(noinline) void Single(Simplex* s, Plane* c, const Vec* in, Vec* out) {
     const float staticFriction = c->staticFriction;
     const float dynamicFriction = c->dynamicFriction;
@@ -63,14 +65,14 @@ static __declspec(noinline) void Single(Simplex* s, Plane* c, const Vec* in, Vec
         if (perpLen2 > 1.192092896e-07f) {
             float len = sqrtf(perpLen2); float inv = 1.0f / len; perp.mul4(inv);
             horizontal = rel.dot3(perp);
-            if (staticFriction * staticFriction * planeVel2 >= horizontal * horizontal) {
+            const float sf2 = staticFriction * staticFriction; const float h2 = horizontal * horizontal; if (sf2 * planeVel2 >= h2) {
                 rel.subMul4(horizontal, perp);
                 horizontal = 0.0f;
             }
         }
-        float f = extra + staticFriction;
-        float f2 = f * f; float limit = f2 * planeVel2;
-        if (origVel2 - horizontal * horizontal - planeVel2 <= limit) {
+        float f2 = (extra + staticFriction) * (extra + staticFriction);
+ const float vv = origVel2 - horizontal * horizontal - planeVel2;
+ if (f2 * planeVel2 >= vv) {
             if (horizontal == 0.0f) {
                 out->set(c->velocity);
                 return;
@@ -78,7 +80,7 @@ static __declspec(noinline) void Single(Simplex* s, Plane* c, const Vec* in, Vec
             rel.setMul4(horizontal, perp);
         }
     } else {
-        if (origVel2 <= ((float)(staticFriction * staticFriction) + 1.0) * planeVel2) {
+        const float sf2 = staticFriction * staticFriction; if ((sf2 + 1.0f) * planeVel2 >= origVel2) {
             out->set(c->velocity);
             return;
         }

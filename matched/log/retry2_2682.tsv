@@ -1,0 +1,1 @@
+00c1d790	99.3	600	391	/O2 /Gy	improved from 55.9%: same size (1220). The squares and the remaining speed are named floats (they are rounded in memory), the friction sum is written twice, and the comparisons are written with the product on the left. Left: operand order of two products. Seconds are an estimate; compiles is the counted number of variants.
