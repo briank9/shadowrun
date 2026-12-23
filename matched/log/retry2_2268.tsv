@@ -1,0 +1,1 @@
+00b061f0	99.7	1500	1500	/O2 /Gy	improved from 84.5%: dot < 0 instead of 0 > dot, scale factor held as double in mul4; left: one x87 operand pair in mul4 (compiles = variants in batched runs)

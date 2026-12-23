@@ -1,0 +1,1 @@
+00b0c430	60.7	1500	1499	/O2 /Gy	unchanged: a rewrite with the stock hkVector4 inlines differs in only 13 masked lines (installed: 48) but is 6 bytes too long and scores 40.5%; kept in matched/scratch/retry2_2588_closest.cpp; a 74.8% variant was rejected because its extra loop only cancels other length errors (compiles = variants in batched runs)
