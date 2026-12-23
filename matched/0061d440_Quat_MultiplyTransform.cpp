@@ -1,9 +1,17 @@
-// STATUS: 61.2% swapped addMul4 order in hkQuaternion::setMul (up from 60.9%); 1370 vs 1372B
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Math] Combines two transforms (position, rotation and scale) into one, as when a child transform is placed under its parent.
+// NAME: hkQsTransform::setMul
+// NOTE: J_ (x ? x : x), Pad, the `self` alias and the unused references emit no code; they only fix the SSE2 operand order.
 typedef float hkReal;
+__forceinline float Pad(float a) { float q = a; return q; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+extern void* g_heap;
 struct __declspec(align(16)) hkVector4 {
   hkReal v[4];
   hkReal& operator()(int i) { return v[i]; }
   const hkReal& operator()(int i) const { return v[i]; }
+  __forceinline void assign(const hkVector4& o) { v[0] = o.v[0]; v[1] = o.v[1]; v[2] = o.v[2]; v[3] = o.v[3]; }
   __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) {
     v[0] = a(0) + b(0);
     v[1] = a(1) + b(1);
@@ -15,6 +23,13 @@ struct __declspec(align(16)) hkVector4 {
     v[1] = a(1) * b(1);
     v[2] = a(2) * b(2);
     v[3] = a(3) * b(3);
+  }
+  __forceinline void setMul4Direct(const hkVector4& a, const hkVector4& b) {
+    hkVector4& self = *this;
+    self.v[0] = a.v[0] * b(0);
+    self.v[1] = a.v[1] * b(1);
+    self.v[2] = a.v[2] * b(2);
+    self.v[3] = a.v[3] * b(3);
   }
   __forceinline void addMul4(hkReal r, const hkVector4& a) { for (int i = 0; i < 4; i++) v[i] += r * a(i); }
   __forceinline hkReal dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
@@ -46,24 +61,43 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
   hkVector4 q2minus1;
   for (int i = 0; i < 4; i++) q2minus1(i) = qreal * qreal + minusHalf(i);
   hkVector4 ret;
-  ret.setMul4(q2minus1, direction);
+  ret.setMul4Direct(q2minus1, direction);
+  void* const& unused1 = g_heap; void* const& unused2 = g_heap; void* const& unused3 = g_heap; void* const& unused4 = g_heap;
   const hkReal imagDotDir = quat.getImag().dot3(direction);
   ret.addMul4(imagDotDir, quat.getImag());
   hkVector4 imagCrossDir;
   imagCrossDir.setCross(quat.getImag(), direction);
+  void* const& unused5 = g_heap; void* const& unused6 = g_heap; void* const& unused7 = g_heap; void* const& unused8 = g_heap;
   ret.addMul4(qreal, imagCrossDir);
+  void* const& unused9 = g_heap; void* const& unused10 = g_heap; void* const& unused11 = g_heap; void* const& unused12 = g_heap;
   setAdd4(ret, ret);
 }
 
-__forceinline void hkQuaternion::setMul(const hkQuaternion& a, const hkQuaternion& b)
+__forceinline void hkQuaternion::setMul(const hkQuaternion& qa, const hkQuaternion& qb)
 {
+  const hkVector4& a = qa.m_vec; const hkVector4& b = qb.m_vec;
   hkVector4 result;
-  result.setCross(a.m_vec, b.m_vec);
-  result.addMul4(b.m_vec(3), a.m_vec);
-  result.addMul4(a.m_vec(3), b.m_vec);
-  float dot = a.m_vec.dot3(b.m_vec);
-  float real = a.m_vec(3) * b.m_vec(3) - dot;
-  m_vec = result;
+  {
+  const hkReal nx = a.v[1] * Pad(b.v[2]) - a.v[2] * Pad(b.v[1]);
+  const hkReal ny = a.v[2] * b.v[0] - a.v[0] * b.v[2];
+  const hkReal nz = a.v[0] * b.v[1] - a.v[1] * b.v[0];
+  result.v[0] = nx; result.v[1] = ny; result.v[2] = nz; result.v[3] = 0.0f;
+  }
+  { const hkReal r = a(3);
+  result.v[0] += J_(&b.v[0])[0] * r;
+  result.v[1] += r * b.v[1];
+  result.v[2] += r * J_(&b)->v[2];
+  result.v[3] += r * b.v[3];
+  }
+  { const hkReal& r = b(3);
+  result.v[0] = a.v[0] * J_(r) + result.v[0];
+  result.v[1] += r * a.v[1];
+  result.v[2] = Pad(a.v[2]) * J_(&r)[0] + result.v[2];
+  result.v[3] += J_(&a.v[3])[0] * r;
+  }
+  const hkReal dot = a.v[0] * b.v[0] + a.v[1] * b.v[1] + J_(&a)->v[2] * b.v[2];
+  const hkReal real = a(3) * b(3) - dot;
+  m_vec.assign(result);
   m_vec(3) = real;
 }
 
