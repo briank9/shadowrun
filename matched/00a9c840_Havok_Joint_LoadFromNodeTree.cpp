@@ -1,8 +1,6 @@
-// STATUS: 79.4% stock Havok source; with int index variables every instruction is identical except 3 SP1 lea (ours 1341 bytes)
+// COMPILER: RTM
+// STATUS: MATCH (stock Havok source by Bryman360; int index variables, ok1 = 0 before min = 1, under VS2005 RTM)
 // FLAGS: /O2 /Gy /EHsc
-// NOTE: this is VS2005 RTM code (mov ecx,1 / mov esi,2 / mov edx,1 where SP1 emits lea). To test with RTM: change the index
-// variables in calculatePerpendicularVector back to int (min, ok1, ok2; ok1 = 0 before min = 1) and add "// COMPILER: RTM".
-// The short only keeps the code length, so that the code after it lines up.
 #include <math.h>
 typedef float hkReal;
 namespace hkMath {
@@ -50,14 +48,14 @@ struct hkTransform { hkRotation rot; hkVector4 trans; };
 __forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVector4& biVectorOut)
 {
   int min = 0;
-  short ok1 = 1;   // stock Havok: int (see NOTE)
+  int ok1 = 1;
   int ok2 = 2;
   hkReal a0 = hkMath::fabs(vectorIn(0));
   hkReal a1 = hkMath::fabs(vectorIn(1));
   hkReal a2 = hkMath::fabs(vectorIn(2));
   if (a1 < a0) {
-    min = 1;
     ok1 = 0;
+    min = 1;
     a0 = a1;
   }
   if (a2 < a0) {

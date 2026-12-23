@@ -1,8 +1,7 @@
-// STATUS: 85.6% only the axis-index code of calculatePerpendicularVector differs; all x87 code matches
-// NOTE: the original looks like VS2005 RTM code. The stock Havok form (int min = 0, ok1 = 1, ok2 = 2;
-// if (a1 < a0) { ok1 = 0; min = 1; a0 = a1; } if (a2 < a0) { ok2 = min; min = 2; }) differs in only 3 instructions, but SP1 turns
-// mov ecx,1 / mov esi,2 / mov edx,1 into shorter lea forms, which shifts the bytes (24.3%). The unsigned char ok2 is only there to keep
-// the length close under SP1. With RTM installed, use the stock form and // COMPILER: RTM (untested here).
+// COMPILER: RTM
+// STATUS: MATCH (stock Havok form by Bryman360, PR 2447, compiled with VS2005 RTM)
+// NAME: hkPrismaticConstraintData::setInWorldSpace
+// DOES: [Physics] Sets up a sliding joint between two bodies from a pivot and an axis given in world space.
 // NOTE: the self-assigns (r.m_col0.y, basis.m_col0.x) and the second helper copies (...B) are no-code knobs for x87 operand order.
 // FLAGS: /O2 /Gy
 #include <math.h>
@@ -74,14 +73,12 @@ struct hkTransform { hkRotation m_rotation; hkVector4 m_translation; };
 
 __forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVector4& biVectorOut)
 {
-    int ok1 = 1;
-    int min = 0;
-    unsigned char ok2 = 2;   // stock Havok: int (see NOTE)
+    int min = 0; int ok1 = 1; int ok2 = 2;
     hkReal a0 = hkMath::fabs(vectorIn(0));
     hkReal a1 = hkMath::fabs(vectorIn(1));
     hkReal a2 = hkMath::fabs(vectorIn(2));
     if (a1 < a0) { ok1 = 0; min = 1; a0 = a1; }
-    ok2 = (a2 < a0) ? (unsigned char)min : 2;
+    if (a2 < a0) { ok2 = min; min = 2; }
     biVectorOut.setZero4();
     biVectorOut(ok1) = vectorIn(ok2);
     biVectorOut(ok2) = -vectorIn(ok1);

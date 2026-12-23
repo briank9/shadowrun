@@ -1,8 +1,8 @@
-// STATUS: 34.2% stock hkVector4Util::buildOrthonormal(dir, dir2, out); RTM lea/mov difference plus 5 x87 operand orders (ours 717 bytes)
+// COMPILER: RTM
+// STATUS: 97.0% stock hkVector4Util::buildOrthonormal(dir, dir2, out) under VS2005 RTM; left: x87 operand orders
 // FLAGS: /O2 /Gy /EHsc
 // NAME: hkVector4Util::buildOrthonormal
 // DOES: [Physics] Builds a rotation from two directions; if they are parallel it picks any perpendicular direction.
-// NOTE: VS2005 RTM code (mov ecx,1 / mov edx,2 / mov ebx,1 where SP1 emits lea): the 6 missing bytes shift everything after them.
 #include <math.h>
 typedef float hkReal;
 namespace hkMath {

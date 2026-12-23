@@ -1,4 +1,5 @@
-// STATUS: 30.5% (75 of 85 instructions) looks like the RTM compiler: lea ecx,[ebp+1] and lea ebp,[ecx+1f] where the original has mov r,imm; also edx/ebx swapped in the counter updates
+// COMPILER: RTM
+// STATUS: 95.6% under VS2005 RTM; left: a few register choices
 // FLAGS: /O2 /Gy /EHs-c- /GS-
 // NOTE: USE(x) (a barrier in both arms) and Tn(x) (x ? x : x) emit no code; only register choice or order depends on them.
 // DOES: [Physics] Removes one contact point from a simple contact constraint and lowers the solver size counters of its owners.

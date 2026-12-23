@@ -1,5 +1,7 @@
-// STATUS: 98.5% only the register width of `min` in calculatePerpendicularVector differs (dl/movzx eax vs edx, 6 instructions). With the stock `int min` SP1 emits lea ecx,[edx+1]/lea edx,[ecx+1] where the original has mov ecx,1/mov edx,1 (VS2005 RTM signature, as in 00aba4d0 and 00abaf40): try `int min` + `// COMPILER: RTM` (not installed here, untested)
+// COMPILER: RTM
+// STATUS: MATCH (source by Bryman360; with the stock `int min` under VS2005 RTM)
 // NAME: hkPointToPathConstraintData::vf07 (buildJacobian)
+// DOES: [Physics] Builds the solver rows for a joint that keeps a point on a path.
 // FLAGS: /O2 /Gy
 // hkPointToPathConstraintData::buildJacobian (Havok 4.5)
 #include <math.h>
@@ -53,7 +55,7 @@ struct hkTransform {
 
 __forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVector4& biVectorOut)
 {
-    unsigned char min = 0;   // stock Havok: int (see STATUS)
+    int min = 0;
     int ok1 = 1;
     int ok2 = 2;
 

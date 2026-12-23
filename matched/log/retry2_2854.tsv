@@ -1,1 +1,1 @@
-00ab6df0	98.5	497	32	/O2 /Gy	improved from 12.2%: ported stock Havok buildJacobian; left: min in dl instead of edx (6 insns). With int min only 3 insns differ (lea reg+1 vs mov imm) = VS2005 RTM signature; RTM cl not installed here, candidates matched/scratch/retry2_2854_rtm1.cpp and _rtm2.cpp untested
+00ab6df0	100.0			/O2 /Gy	MATCH under VS2005 RTM; source by Bryman360

@@ -3590,3 +3590,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - 0061e1f0: its RTM and /fp:fast header lines were both wrong. Identity constants reloaded before every store -> copy both globals to `const float` locals first. Matrix copy with a load between two row stores -> `*(Vec3*)out.m[k] = product.Row(k)` with a user-written `operator=`.
 - Handle check whose high-word zero is also used as zero later -> `if ((*(unsigned __int64*)&e >> 32) == hh)` on the volatile entry, not two `unsigned __int64` locals. `else` block of a new handle placed far down -> `h = n ? n->handle : 0;`, then a separate `if (n) InterlockedIncrement(...)` (006ae9b0).
 - OPEN: 006ae9b0, matched/scratch/hard_game12/notes.md: one more long-lived value in the viewer loop, the new handle in one stack slot.
+
+## LESSONS: SIX FUNCTIONS THAT ONLY NEEDED THE RTM COMPILER (Dec 23; 00a9c840 79.4, 00ab4630 85.6, 00ab6df0 98.5 -> 100%; 00a9def0 97.2, 00a99500 97.0, 00ade160 95.6%)
+- Source by Bryman360, whose note on the RTM sign was right (`mov r,imm` for 1 and 2 in calculatePerpendicularVector / buildOrthonormal, where SP1 gives `lea`). Use plain `int` index variables, `ok1 = 0;` BEFORE `min = 1;` (00a9c840, 64.7 -> 100% from that order alone).
+- Take out SP1 workarounds (short or char index variables, barriers) before you judge an RTM result.
+- Adding RTM alone did not help 00af9fa0, 00af3680, 00a67d20, 00a677c0, 00a803a0, 00a80780, 00a7f3e0, 00a9e7f0: their other workarounds were tuned under SP1 and need the plain stock form first.

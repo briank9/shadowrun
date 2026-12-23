@@ -1,9 +1,8 @@
-// STATUS: 92.3% all calls, offsets and stack slots identical; left: the RTM index constants and x87 operand order in the inlined buildOrthonormal
+// COMPILER: RTM
+// STATUS: 97.2% all calls, offsets and stack slots identical; int index variables under VS2005 RTM; left: x87 operand order in the inlined buildOrthonormal
 // FLAGS: /O2 /Gy /EHsc
-// NOTE: the source is stock Havok (hkVector4Util::buildOrthonormal, see 00a9c840 for the plain form without knobs). The original is
-// VS2005 RTM code: it loads the index constants with mov where SP1 emits lea. The short/char index variables only keep the code
-// length; the self-assigns (x = x), the dirT argument and the mixed member/index forms are no-code knobs for the x87 operand order.
-// To test with RTM: use the plain inlines of 00a9c840 with int index variables and add "// COMPILER: RTM".
+// NOTE: stock Havok (hkVector4Util::buildOrthonormal; 00a9c840 is a MATCH with the plain inlines, port those next). The self-assigns (x = x),
+// the dirT argument and the mixed member/index forms are no-code knobs for the x87 operand order under SP1; they may not be needed any more.
 #include <math.h>
 typedef float hkReal;
 namespace hkMath {
@@ -52,13 +51,13 @@ struct hkTransform { hkRotation rot; hkVector4 trans; };
 
 __forceinline void calculatePerpendicularVector_9(const hkVector4& vectorIn, const hkVector4& vT, hkVector4& biVectorOut)
 {
-  int min = 0; short ok1 = 1; int ok2 = 2;
+  int min = 0; int ok1 = 1; int ok2 = 2;
   const hkVector4& u = vectorIn;
   hkReal a0 = hkMath::fabs(u(0));
   hkReal a1 = hkMath::fabs(u(1));
   hkReal a2 = hkMath::fabs(u(2));
   if (a1 < a0) {
-    min = 1; ok1 = 0;
+    ok1 = 0; min = 1;
     a0 = a1;
   }
   if (a2 < a0) {
