@@ -1,0 +1,2 @@
+00b9cbc9	70.5	1500	17	/O1 /Oy- /Gy	unchanged: loop3 index/ref forms (plain, shifted, int-pair, offset local, Tn, ref) all canonicalise; Src& s ref fixes j/IV slot order but spills s instead of caching j<<3 in edi; knobs rounds 1 no gain
+004c9bd0	52.4	1300	18	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: block-loop b/key ebx-ebp swap not moved by cnt/decl/loop/key forms, noalias/restrict subsets or extra uses; knobs joins reach 54.2 (insn worse, not installed)

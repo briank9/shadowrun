@@ -1,0 +1,3 @@
+00a3bc2d	90.0	300	2	/O1 /Gy /MD	unchanged: dxerr DXTraceW built by VS2003-style /GS (cookie without xor ebp) + /hotpatch; cl 13.10 gives no hotpatch and 16.3%; body already identical
+00ae33d0	100.0	900	5	/O2 /Gy	improved from 35.9%: rewrote from asm with twin 00aafe60 shape (raw offset stores, inline setIdentity); sink of statement-block moves fixed byte-store order (ff,100 before 104/108) -> MATCH, constcheck OK
+00560770	59.3	2400	21	default	unchanged: this/t+i callee-saved (ebx/edi) use-count tie, an extra real use of this fixes it (insn 75.8->83.2) but no fold-away form found; tried loop/branch shapes, decl order, inline helpers, CSE uses, noalias/static globals, sret Mul, flags, knobs (178)
