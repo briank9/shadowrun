@@ -1,6 +1,7 @@
-// STATUS: 15.6% 237B vs 202B; security cookie + inlined memset
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c-
+// DOES: [Network] Connects Havok's debugger socket to a host name or IP address and port, creating the socket first if needed.
 // FUNCTION: 00a51560
-#include <cstring>
 
 struct SockAddrIn {
     short sin_family;
@@ -17,6 +18,10 @@ struct HostEnt {
     char** h_addr_list;
 };
 
+struct hkString {
+    static void memSet(void*, int, int);
+    static void memCpy(void*, const void*, int);
+};
 extern "C" {
     unsigned short __stdcall htons_fn(unsigned short hostshort);
     unsigned int __stdcall inet_addr_fn(const char* cp);
@@ -41,17 +46,17 @@ struct hkBsdSocket {
 
 int hkBsdSocket::vf06(const char* host, unsigned short port) {
     SockAddrIn addr;
-    std::memset(&addr, 0, sizeof(addr));
+    hkString::memSet(&addr, 0, sizeof(addr));
     addr.sin_family = 2;
     addr.sin_port = htons_fn(port);
-    if ((unsigned int)(host[0] - '0') < 10) {
+    int c = host[0]; if (c >= 48 && c <= 57) {
         addr.sin_addr = inet_addr_fn(host);
     } else {
         HostEnt* h = gethostbyname_fn(host);
         if (!h) {
             return 1;
         }
-        std::memcpy(&addr.sin_addr, h->h_addr_list[0], h->h_length);
+        hkString::memCpy(&addr.sin_addr, h->h_addr_list[0], h->h_length);
     }
     if (m_sock == -1) {
         vf03();
@@ -60,9 +65,8 @@ int hkBsdSocket::vf06(const char* host, unsigned short port) {
             return 1;
         }
     }
-    if (connect_fn(m_sock, &addr, 16) == -1 && WSAGetLastError_fn() != 0x2733) {
-        vf03();
-        return 1;
-    }
-    return 0;
+    bool ok = connect_fn(m_sock, &addr, 16) != -1 || WSAGetLastError_fn() == 0x2733;
+    if (ok) return 0;
+    vf03();
+    return 1;
 }

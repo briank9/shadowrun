@@ -1,4 +1,4 @@
-// STATUS: 87.1%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
 struct BitField_5d8ce0 {
     int bits;
@@ -33,11 +33,11 @@ struct Obj_5da1f0 {
     short* ids;
     void Run(Param_5da1f0* p);
 };
+inline MgrSub* Sub() { return *g_mgr_1279d80->sub; }
 // FUNCTION: 005da1f0
 void Obj_5da1f0::Run(Param_5da1f0* p) {
     BigBuf buf((*g_mgr_1279d80->sub)->base + ids[p->idx8] * 0x384);
     buf.At(p->rowC).ClearBit(p->bit10);
     (*g_mgr_1279d80->sub)->Fn_5946b0(ids[p->idx8]);
-    short* slot = &ids[p->idx8];
-    *slot = (*g_mgr_1279d80->sub)->Fn_5954d0(&buf);
+    MgrSub* m = *g_mgr_1279d80->sub; short* slot = &ids[p->idx8]; *slot = m->Fn_5954d0(&buf);
 }

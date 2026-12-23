@@ -1,55 +1,44 @@
-// STATUS: PARTIAL 8.7%
-// FLAGS: /O2 /Gy
-// FUNCTION: 00c0b900
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS- /EHs-c-
 // NAME: Havok_FUN_00c0b900
-
-struct BodyElem {
-    unsigned char m_type;   // +0x00
-    unsigned char pad01[0x0f];
-    float m_vel[4];         // +0x10
-    unsigned char pad20[0x20];
-    float m_a[4];           // +0x40
-    float m_b[4];           // +0x50
-    unsigned char pad60[0x20];
-}; // size 0x80
-
-void Havok_FUN_00c0b900(int unused, const float* gravity, BodyElem* pCur, BodyElem* pEnd) {
-    (void)unused;
-    if (!pEnd) {
-        pEnd = (BodyElem*)-1;
-    }
-    while (pCur < pEnd) {
-        switch (pCur->m_type) {
-        case 0:
+// DOES: [Physics] Prepares body velocity accumulators for a solver step: clears the summed velocities and adds a velocity change to every moving body.
+extern "C" void __debugbreak();
+#pragma intrinsic(__debugbreak)
+struct __declspec(align(16)) hkVector4 {
+    float x, y, z, w;
+    __forceinline void setZero4() { x = y = z = w = 0.0f; }
+    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+};
+struct hkVelocityAccumulator {
+    enum { RIGID_BODY = 0, KEYFRAMED = 1, END = 2 };
+    unsigned char m_type;
+    hkVector4 m_linearVel;                      // +0x10
+    hkVector4 pad20[2];
+    hkVector4 m_sumLinearVel, m_sumAngularVel;  // +0x40, +0x50
+    hkVector4 pad60[2];
+};
+// FUNCTION: 00c0b900
+void Havok_FUN_00c0b900(int, const hkVector4& deltaVel, hkVelocityAccumulator* cur, hkVelocityAccumulator* end) {
+    if (!end) end = (hkVelocityAccumulator*)-1;
+    while (cur < end) {
+        switch (cur->m_type) {
+        case hkVelocityAccumulator::RIGID_BODY:
             do {
-                pCur->m_a[3] = 0.0f;
-                pCur->m_a[2] = 0.0f;
-                pCur->m_a[1] = 0.0f;
-                pCur->m_a[0] = 0.0f;
-                pCur->m_b[3] = 0.0f;
-                pCur->m_b[2] = 0.0f;
-                pCur->m_b[1] = 0.0f;
-                pCur->m_b[0] = 0.0f;
-                pCur->m_vel[0] += gravity[0];
-                pCur->m_vel[1] += gravity[1];
-                pCur->m_vel[2] += gravity[2];
-                pCur->m_vel[3] += gravity[3];
-                ++pCur;
-            } while (pCur < pEnd && pCur->m_type == 0);
+                cur->m_sumLinearVel.setZero4();
+                cur->m_sumAngularVel.setZero4();
+                cur->m_linearVel.add4(deltaVel);
+                cur++;
+            } while (cur->m_type == hkVelocityAccumulator::RIGID_BODY && cur < end);
             break;
-        case 1:
-            pCur->m_a[3] = 0.0f;
-            pCur->m_a[2] = 0.0f;
-            pCur->m_a[1] = 0.0f;
-            pCur->m_a[0] = 0.0f;
-            pCur->m_b[3] = 0.0f;
-            pCur->m_b[2] = 0.0f;
-            pCur->m_b[1] = 0.0f;
-            pCur->m_b[0] = 0.0f;
-            ++pCur;
+        case hkVelocityAccumulator::KEYFRAMED:
+            cur->m_sumLinearVel.setZero4();
+            cur->m_sumAngularVel.setZero4();
+            cur++;
             break;
-        case 2:
+        case hkVelocityAccumulator::END:
             return;
+        default:
+            __debugbreak();
         }
     }
 }

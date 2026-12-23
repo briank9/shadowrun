@@ -1,12 +1,15 @@
-// STATUS: 5.9% double-time compare + Angle_LerpShortest call differs
+// STATUS: MATCH
+// DOES: [Math] Returns an angle at a given time: during the blend it turns the short way between two angles, afterwards it extrapolates with the turn rate, at most half a second.
 // FUNCTION: 00bc9770
-extern "C" float __cdecl Math_ModFloat(float x);
-
+float Math_ModFloat(float x);
 struct Angle {
     float v;
-    Angle lerpShortest(const Angle* a, const Angle* b, float t);
+    Angle() {}
+    Angle(float f) : v(Math_ModFloat(f)) {}
+    Angle(const Angle& o) : v(o.v) {}
+    Angle& lerpShortest(const Angle& a, const Angle& b, float t);
 };
-
+static __forceinline float Clamp(float v, float lo, float hi) { return v < lo ? lo : (v > hi ? hi : v); }
 struct Obj {
     char pad0[0x30];
     float m_30;
@@ -21,25 +24,16 @@ struct Obj {
     double m_70;
     char pad78[0x10];
     float m_88;
-
-    void eval(float* out, double t);
+    Angle eval(double t);
 };
 
-void Obj::eval(float* out, double t) {
-    double dur = (double)m_88;
-    if (t >= dur + m_70) {
-        float dt = (float)(t - (((double)m_38 + m_40) + dur));
-        if (dt < -0.5f) {
-            dt = -0.5f;
-        } else if (dt > 0.5f) {
-            dt = 0.5f;
-        }
-        float v = (float)((double)m_34 * (double)dt + (double)m_30);
-        *out = Math_ModFloat(v);
-        return;
+Angle Obj::eval(double t) {
+    if (t >= m_70 + m_88) {
+        float dt = Clamp((float)(t - (m_40 + m_38 + m_88)), -0.5f, 0.5f);
+        double a = m_30 + m_34 * dt; return Angle(a);
     }
-    float s = (float)((double)(float)(t - m_70) / dur);
+    float d = (float)(t - m_70);
     Angle res;
-    res = res.lerpShortest(&m_64, &m_68, s);
-    *out = res.v;
+    res.lerpShortest(m_64, m_68, d / m_88);
+    return res;
 }
