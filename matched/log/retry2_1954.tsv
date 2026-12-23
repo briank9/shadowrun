@@ -1,0 +1,3 @@
+00a91900	100.0	70	4	/O2 /Gy	improved from 7.4%: port of sister 00a91730 (getClosestPoints, 4 args); last fadd order fixed by setAdd4(translation, tb)
+00728c10	100.0	30	2	default	improved from 3.0%: Vec<T>::PushBack template of 004ba7d0 with a 48-byte element of 11 floats
+00617e20	100.0	482	18	default	improved from 98.0%: plain first vcall, fold-away extra key use (key >= -1 && key == -1) + Tn on the m_type array index

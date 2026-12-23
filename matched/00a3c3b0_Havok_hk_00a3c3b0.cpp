@@ -1,74 +1,94 @@
-// TARGET: 0x00a3c3b0
-// FUNCTION: 0x00a3c3b0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-// NAME: Havok::hk_00a3c3b0
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /fp:fast
+// Havok wavelet animation: read, dequantize and inverse-transform one block of dynamic data.
+// BlockInfo comes by value on the stack; the static helper takes "out" in eax.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-static unsigned long g_tlsMem;
+extern unsigned long g_hkThreadMemoryTls;   // DAT_0195b754
+typedef unsigned char hkUint8;
+typedef float hkReal;
 
-struct TempAlloc {
-    virtual void m00();
-    virtual void m04();
-    virtual void m08();
-    virtual void m0c();
-    virtual void m10();
-    virtual void* allocBig(unsigned int size); // 0x14
-    virtual void freeBig(void* ptr);           // 0x18
-    int pad04[4];
-    int pad14[3];
-    unsigned int cur;   // 0x20 (+8 ints)
-    unsigned int pad24; // 0x24
-    unsigned int last;  // 0x28 (+10 ints)
-    unsigned int end;   // 0x2c (+11 ints)
+struct hkThreadMemory {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void* onStackOverflow(int nbytes);           // +0x14
+    virtual void onStackUnderflow(void* ptr);            // +0x18
+    char pad_4[0x1c];
+    char* m_current;                                     // +0x20
+    int pad_24;
+    char* m_start;                                       // +0x28
+    char* m_end;                                         // +0x2c
+    static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+    __forceinline void deallocateStack(void* p) {
+        m_current = (char*)p;
+        if (p == m_start) onStackUnderflow(p);
+    }
+    __forceinline void* allocateStack(int nbytes) {
+        int size = (nbytes + 16) & ~15;
+        char* current = m_current;
+        char* next = current + size;
+        if (next <= m_end) { m_current = next; return current; }
+        return onStackOverflow(size);
+    }
 };
 
-extern "C" {
-    int hk_00aa33a0(int count, unsigned char* bits);
-    int hk_00aa3080(int dst, unsigned int* bits, void* tmp, int sz);
-    void hk_00aa2c30(void* tmp, unsigned char* bits, float* out, int count);
-    void hk_00aa2060(float* out, int count);
+struct QuantizationFormat {
+    hkUint8 m_maxBitWidth;
+    hkUint8 m_preserved;
+    hkReal m_scale;
+    hkReal m_offset;
+};
+struct RunLengthFormat {
+    unsigned m_bitWidth;
+    unsigned m_zeroValue;
+    unsigned m_preserved;
+};
+struct BlockInfo {               // passed by value (0x1c bytes)
+    unsigned m_numTracks;
+    int m_numSamples;
+    hkUint8 m_preserved;
+    hkUint8 m_maxBitWidth;
+    const hkReal* m_offsets;
+    const hkReal* m_scales;
+    const hkUint8* m_bitWidths;
+    const hkUint8* m_data;
+};
+
+int getSizeInBytes(int numSamples, const QuantizationFormat& format);                                                  // 00aa33a0
+int readRunLength(const hkUint8* src, const RunLengthFormat& format, hkUint8* dst, int numBytes);                    // 00aa3080
+void dequantize(const hkUint8* src, const QuantizationFormat& format, hkReal* dst, int numSamples);                  // 00aa2c30
+void inverseWavelet(hkReal* data, int numSamples);                                                                   // 00aa2060
+
+// FUNCTION: 00a3c3b0 ?readBlock@@YAXUBlockInfo@@PAM@Z
+static __declspec(noinline) void readBlock(BlockInfo info, hkReal* out)
+{
+    QuantizationFormat format;
+    format.m_maxBitWidth = info.m_maxBitWidth;
+    format.m_preserved = info.m_preserved;
+    RunLengthFormat rle;
+    rle.m_preserved = info.m_preserved;
+
+    int size = getSizeInBytes(info.m_numSamples, format);
+    hkUint8* tmp = (hkUint8*)hkThreadMemory::getInstance().allocateStack(size);
+
+    const hkUint8* data = info.m_data;
+    for (unsigned i = 0; i < info.m_numTracks; ++i) {
+        format.m_offset = info.m_offsets[i];
+        format.m_scale = info.m_scales[i];
+        format.m_maxBitWidth = info.m_bitWidths ? info.m_bitWidths[i] : info.m_maxBitWidth;
+        int numBytes = getSizeInBytes(info.m_numSamples, format);
+        rle.m_bitWidth = format.m_maxBitWidth;
+        int range = 1 << rle.m_bitWidth;
+        rle.m_zeroValue = (int)(-format.m_offset * (double)range / format.m_scale);
+        if (rle.m_zeroValue == (unsigned)range) rle.m_zeroValue -= 1;
+        data += readRunLength(data, rle, tmp, numBytes);
+        dequantize(tmp, format, out, info.m_numSamples);
+        inverseWavelet(out, info.m_numSamples);
+        out += info.m_numSamples;
+    }
+
+    hkThreadMemory::getInstance().deallocateStack(tmp);
 }
 
-void hk_00a3c3b0(unsigned int numCols, int dim, unsigned int packedBits, const float* offsets, const float* scales, const unsigned char* perColBits, int dst, float* out) {
-    unsigned char b0 = (unsigned char)(packedBits & 0xff);
-    unsigned char b1 = (unsigned char)(packedBits >> 8);
-    unsigned char bits[2];
-    bits[0] = b1;
-    bits[1] = b0;
-
-    int tmpSz = hk_00aa33a0(dim, bits);
-    TempAlloc* ta = (TempAlloc*)TlsGetValue(g_tlsMem);
-    unsigned int cur = ta->cur;
-    unsigned int aligned = (unsigned int)(tmpSz + 0x10) & 0xfffffff0;
-    unsigned int next = cur + aligned;
-    void* tmp;
-    if (next > ta->end) {
-        tmp = ta->allocBig(aligned);
-    } else {
-        ta->cur = next;
-        tmp = (void*)cur;
-    }
-
-    int writePos = dst;
-    for (unsigned int i = 0; i < numCols; ++i) {
-        float off = offsets[i];
-        float sc = scales[i];
-        bits[0] = perColBits ? perColBits[i] : b1;
-        int sz = hk_00aa33a0(dim, bits);
-        unsigned int bVal = bits[0];
-        int range = 1 << (bits[0] & 0x1f);
-        int q = (int)((-off * (float)range) / sc + 0.5f);
-        if (q == range) q -= 1;
-        (void)q;
-        writePos += hk_00aa3080(writePos, &bVal, tmp, sz);
-        hk_00aa2c30(tmp, bits, out, dim);
-        hk_00aa2060(out, dim);
-        out += dim;
-    }
-
-    ta = (TempAlloc*)TlsGetValue(g_tlsMem);
-    ta->cur = (unsigned int)tmp;
-    if ((unsigned int)tmp == ta->last) {
-        ta->freeBig(tmp);
-    }
+void keepReadBlock(const BlockInfo* a, hkReal* out) {
+    readBlock(a[0], out);
+    readBlock(a[1], out + 1);
 }
