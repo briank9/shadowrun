@@ -1,326 +1,315 @@
+// STATUS: MATCH
+// NAME: Wwise::LiteReverb_Init (own name)
+// DOES: [Audio] Sets up a second kind of reverb effect: picks the process function for mono, stereo, 5.1 or 7.1 sound, allocates work buffers, late reverb unit, low-pass filters, diffusers and delay lines, and starts the parameter ramps.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
-// 009f6f10 Wwise::Filter_SetupProcessorByMode (2372B)
-// v1: faithful reconstruction of mode switch, buffer allocs, filter/delay/ramp init
-
 #include <math.h>
 #include <string.h>
 
-typedef unsigned int AkUInt32;
-typedef unsigned char AkUInt8;
-typedef int AKRESULT;
+inline void* __cdecl operator new(unsigned int, void* p) { return p; }
 
-struct IAkPluginMemAlloc {
-    virtual void* Malloc(size_t size) = 0;
+extern float g_fAntiDenormal;   // 0xf65dec
+
+inline unsigned long max2(unsigned long a, unsigned long b) { return a > b ? a : b; }
+struct ILiteReverbAlloc {
+    virtual void* Malloc(unsigned long uSize) = 0;
 };
 
-struct AkFxParams {
+struct ILiteReverbInitParams {
     virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
     virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
     virtual void Lock();
     virtual void Unlock();
-    float f1c;
-    float f20;
-    float f24;
-    float f28;
-    float f2c;
-    float f30;
-    float f34;
-    float f38;
-    float f3c;
+    unsigned char pad04[0x18];
+    float m_fMix1c;       // +0x1c
+    float m_fGainDb20;          // +0x20
+    float m_fGainDb24;         // +0x24
+    float m_fDelay28;        // +0x28
+    float m_fDelay2c;         // +0x2c
+    float m_fDecayTime;         // +0x30
+    float m_fCutoff;            // +0x34
+    float m_fStereoWidth;       // +0x38
+    float m_fOutputDb3c;       // +0x3c
+
+    __forceinline float GetMix1c() { Lock(); float f = m_fMix1c; Unlock(); return f; }
+    __forceinline float GetGain20() { Lock(); float f = m_fGainDb20; Unlock(); return powf(10.0f, f * 0.05f); }
+    float GetGain24();        // 0x9f68c0
+    __forceinline float GetDelay28() { Lock(); float f = m_fDelay28; Unlock(); return f; }
+    __forceinline float GetDelay2c() { Lock(); float f = m_fDelay2c; Unlock(); return f; }
+    __forceinline float GetDecayTime() { Lock(); float f = m_fDecayTime; Unlock(); return f; }
+    __forceinline float GetCutoff() { Lock(); float f = m_fCutoff; Unlock(); return f; }
+    __forceinline float GetStereoWidth() { Lock(); float f = m_fStereoWidth; Unlock(); return f; }
+    __forceinline float GetOutputGain() { Lock(); float f = m_fOutputDb3c; Unlock(); return powf(10.0f, f * 0.05f); }
 };
 
-struct AkAudioFormat {
-    AkUInt32 uSampleRate;
-    AkUInt8 uChannelMask;
+struct LiteReverbFormat {
+    unsigned long uSampleRate;
+    unsigned char uChannels : 4;
+    unsigned char uRest : 4;
 };
 
-struct OnePole {
-    AkUInt32 sampleRate;
-    float f04;
-    float f08;
-    float f0c;
-    OnePole() : f04(0.0f), f08(0.0f), f0c(0.0f) {}
+struct LiteReverbCombsMono {
+    LiteReverbCombsMono();                                                   // 0x9e28c0
+    long Init(ILiteReverbAlloc* pAlloc, unsigned long uSampleRate, unsigned long uBlock);  // 0x9e2970
+    void SetDecay(float fTime);                                          // 0x9e2c10
+    unsigned char m_data[0x118];
+};
+struct LiteReverbCombsStereo {
+    LiteReverbCombsStereo();                                                 // 0x9e2d30
+    long Init(ILiteReverbAlloc* pAlloc, unsigned long uSampleRate, unsigned long uBlock);  // 0x9e2e00
+    void SetDecay(float fTime);                                          // 0x9e30e0
+    unsigned char m_data[0x218];
 };
 
-struct PrimeFilter {
-    AkUInt32 a0, a4, a8, ac, a10, a14, a18, a1c;
-    char pad20[0x1c];
-    PrimeFilter() : a18(0), a1c(0), a0(0), a4(0), a8(0), ac(0), a10(0), a14(0) {}
-    AKRESULT Init(IAkPluginMemAlloc* pAlloc, AkUInt32 sr);
+static __forceinline void RemoveDenormal(float& f) {
+    float fAnti = g_fAntiDenormal;
+    float fVal = f;
+    fVal += fAnti;
+    fVal -= fAnti;
+    f = fVal;
+}
+
+struct LiteReverbLowPass {
+    unsigned long m_uSampleRate;
+    float m_fMem;
+    float m_fB0;
+    float m_fA1;
+    __forceinline LiteReverbLowPass() { m_fB0 = 0.0f; m_fA1 = 0.0f; m_fMem = 0.0f; }
+    __forceinline void SetSampleRate(unsigned long u) { m_uSampleRate = u; }
+    __forceinline void SetCutoff(float fCutoff) {
+        float fSR = (float)m_uSampleRate;
+        if (fCutoff < fSR * 0.5f) {
+            float fTmp = 1.0f - (fCutoff * 2.0f) / fSR;
+            m_fA1 = fTmp * fTmp;
+            m_fB0 = 1.0f - m_fA1;
+            RemoveDenormal(m_fB0);
+            RemoveDenormal(m_fA1);
+        } else {
+            m_fB0 = 1.0f;
+            m_fA1 = 0.0f;
+        }
+    }
 };
 
-struct DelayLine {
-    AkUInt32 len;
-    float* pBuf;
-    float* pCur;
-    float* pEnd;
-    DelayLine() : pBuf(0), pCur(0), pEnd(0) {}
-    AKRESULT Init(IAkPluginMemAlloc* pAlloc, AkUInt32 n) {
-        if (n < 2) n = 1;
-        len = n;
-        pBuf = (float*)pAlloc->Malloc(n * sizeof(float));
-        if (!pBuf) return 2;
-        pEnd = pBuf + len;
-        pCur = pBuf;
-        memset(pBuf, 0, len * sizeof(float));
+struct LiteReverbDCFilter {
+    unsigned long m_uSampleRate;
+    float m_fPrevIn;
+    float m_fPrevOut;
+    float m_fCoef;
+    __forceinline void Init(unsigned long uSampleRate) { m_uSampleRate = uSampleRate; }
+    __forceinline void SetFreq(float fFreq) {
+        m_fCoef = 1.0f - (fFreq * 6.2831853f) / (float)m_uSampleRate;
+        m_fPrevIn = 0.0f;
+        m_fPrevOut = 0.0f;
+    }
+};
+
+struct LiteReverbDiffuser {
+    unsigned int* m_pLane[5];
+    unsigned int m_uTotal;
+    unsigned int* m_pBuf;
+    unsigned int* m_pEnd;
+    int m_iDiff[5];
+    int m_iCur;
+    int m_iReady;
+    __forceinline LiteReverbDiffuser() : m_pBuf(0), m_pEnd(0) { memset(m_pLane, 0, sizeof(m_pLane)); }
+    long Init(ILiteReverbAlloc* pAlloc, unsigned long uSampleRate);          // 0x9e1850
+};
+
+struct LiteReverbDelayLine {
+    unsigned long m_uLength;
+    float* m_pStart;
+    float* m_pCur;
+    float* m_pEnd;
+    __forceinline LiteReverbDelayLine() : m_pStart(0), m_pCur(0), m_pEnd(0) {}
+    __forceinline long Init(ILiteReverbAlloc* pAlloc, unsigned long uLength) {
+        m_uLength = uLength > 1 ? uLength : 1;
+        m_pStart = (float*)pAlloc->Malloc(m_uLength * sizeof(float));
+        if (!m_pStart) return 2;
+        m_pCur = m_pStart;
+        m_pEnd = m_pStart + m_uLength;
+        memset(m_pStart, 0, m_uLength * sizeof(float));
         return 1;
     }
 };
 
-struct Ramp {
-    float step;
-    float negStep;
-    float cur;
-    float target;
-    AkUInt32 remaining;
-    AkUInt32 total;
-    void Init(float s, float initVal, float rampTime) {
-        step = s;
-        cur = initVal;
-        target = initVal;
-        remaining = 0;
-        total = (AkUInt32)fabs(rampTime / s);
-        negStep = (rampTime > 0.0f) ? s : -s;
+struct LiteReverbRamp {
+    float m_fRate;
+    float m_fInc;
+    float m_fTarget;
+    float m_fCurrent;
+    unsigned int m_uStep;
+    unsigned int m_uNumSteps;
+    __forceinline void SetTarget(float fTarget) {
+        m_fTarget = fTarget;
+        m_uStep = 0;
+        float fDiff = fTarget - m_fCurrent;
+        m_uNumSteps = (unsigned int)(fabsf(fDiff) / m_fRate);
+        m_fInc = (fDiff > 0.0f) ? m_fRate : -m_fRate;
+    }
+    __forceinline void Init(float fRate, float fValue) {
+        m_fRate = fRate;
+        m_fCurrent = fValue;
+        SetTarget(fValue);
     }
 };
 
-struct StateA {
-    char pad[0x118];
-    StateA();
-    AKRESULT Init(IAkPluginMemAlloc* pAlloc, AkUInt32 sr, AkUInt32 blockSize);
-    void BuildTable(float val);
-};
+struct LiteReverbInitFX {
+    void* m_vtbl;
+    ILiteReverbInitParams* m_pParams;      // +0x04
+    LiteReverbCombsMono* m_pCombsMono;     // +0x08
+    LiteReverbCombsStereo* m_pCombsStereo; // +0x0c
+    LiteReverbLowPass* m_pFilters;         // +0x10
+    LiteReverbDCFilter m_DCFilter;         // +0x14
+    LiteReverbDelayLine* m_pDelay2;        // +0x24
+    LiteReverbDelayLine* m_pDelay1;        // +0x28
+    LiteReverbDiffuser* m_pDiffusers;      // +0x2c
+    void* m_apScratch[16];             // +0x30
+    float m_fPrevDecay;                // +0x70
+    float m_fPrevCutoff;               // +0x74
+    void (LiteReverbInitFX::*m_fpProcess)(void* pBuf, void* pArg);   // +0x78
+    LiteReverbRamp m_OutputRamp;           // +0x7c
+    LiteReverbRamp m_MixRamp1c;               // +0x94
+    LiteReverbRamp m_GainRamp24;              // +0xac
+    LiteReverbRamp m_GainRamp20;               // +0xc4
+    LiteReverbRamp m_WidthRamp;            // +0xdc
+    LiteReverbRamp m_CutoffRamp;           // +0xf4
+    unsigned long m_uSampleRate;       // +0x10c
+    unsigned long m_uNumChannels;      // +0x110
+    unsigned long m_uNumFilters;       // +0x114
+    unsigned long m_u118;             // +0x118
+    float m_f11c;                  // +0x11c
+    bool m_b120;                       // +0x120
 
-struct StateB {
-    char pad[0x218];
-    StateB();
-    AKRESULT Init(IAkPluginMemAlloc* pAlloc, AkUInt32 sr, AkUInt32 blockSize);
-    void BuildTable(float val);
-};
+    void ProcessMono(void* pBuf, void* pArg);     // 0x9f8040
+    void ProcessStereo(void* pBuf, void* pArg);   // 0x9fa290
+    void Process51(void* pBuf, void* pArg);       // 0x9fd1f0
+    void Process71(void* pBuf, void* pArg);       // 0xa014d0
 
-float DbToLin_009f68c0(AkFxParams* pParams);
-
-inline void* operator new(size_t, void* p) { return p; }
-
-struct ReverbFX {
-    typedef void (*ProcFn)(ReverbFX*, void*);
-    void* vtbl;
-    AkFxParams* pParams;        // 0x04
-    StateA* pStateA;            // 0x08
-    StateB* pStateB;            // 0x0c
-    OnePole* pLPF;              // 0x10
-    AkUInt32 uSR;               // 0x14
-    float f18;                  // 0x18
-    float f1c;                  // 0x1c
-    float f20;                  // 0x20
-    DelayLine* pDelay2;         // 0x24
-    DelayLine* pDelay1;         // 0x28
-    PrimeFilter* pPrimes;       // 0x2c
-    void* pScratch[16];         // 0x30
-    float f70;                  // 0x70
-    float f74;                  // 0x74
-    ProcFn pProc;               // 0x78
-    Ramp r0;                    // 0x7c
-    Ramp r1;                    // 0x94
-    Ramp r2;                    // 0xac
-    Ramp r3;                    // 0xc4
-    Ramp r4;                    // 0xdc
-    Ramp r5;                    // 0xf4
-    AkUInt32 uSampleRate;       // 0x10c
-    AkUInt32 uNumChan;          // 0x110
-    AkUInt32 uNumFilters;       // 0x114
-    AkUInt32 f118;              // 0x118
-    float f11c;                 // 0x11c
-    AkUInt8 f120;               // 0x120
-
-    static void Proc1(ReverbFX*, void*);
-    static void Proc2(ReverbFX*, void*);
-    static void Proc6(ReverbFX*, void*);
-    static void Proc8(ReverbFX*, void*);
-
-    AKRESULT Init(IAkPluginMemAlloc* pAlloc, void* pCtx, AkFxParams* pP, AkAudioFormat* pFmt);
+    long Init(ILiteReverbAlloc* pAlloc, void* pContext, ILiteReverbInitParams* pParams, LiteReverbFormat* pFormat);
 };
 
 // FUNCTION: 009f6f10
-AKRESULT ReverbFX::Init(IAkPluginMemAlloc* pAlloc, void* pCtx, AkFxParams* pP, AkAudioFormat* pFmt)
+long LiteReverbInitFX::Init(ILiteReverbAlloc* pAlloc, void* pContext, ILiteReverbInitParams* pParams, LiteReverbFormat* pFormat)
 {
-    (void)pCtx;
-    AkUInt32 mask = pFmt->uChannelMask & 0xf;
-    uNumChan = mask;
-    uSampleRate = pFmt->uSampleRate;
+    m_uNumChannels = pFormat->uChannels;
+    m_uSampleRate = pFormat->uSampleRate;
 
-    AkUInt32 nIn;
-    if (mask == 1) {
-        nIn = 1;
-    } else {
-        if (mask != 2 && mask != 6 && mask != 8)
-            return 2;
-        nIn = 2;
-    }
+    unsigned long uInputs;
+    if (m_uNumChannels == 1) uInputs = 1;
+    else if (m_uNumChannels == 2 || m_uNumChannels == 6 || m_uNumChannels == 8) uInputs = 2;
+    else return 2;
 
-    switch (mask) {
+    switch (m_uNumChannels) {
     case 1:
-        pProc = Proc1;
+        m_fpProcess = &LiteReverbInitFX::ProcessMono;
         break;
     case 2:
-        pProc = Proc2;
+        m_fpProcess = &LiteReverbInitFX::ProcessStereo;
         break;
     case 6:
-        pProc = Proc6;
-        uNumChan = 5;
+        m_fpProcess = &LiteReverbInitFX::Process51;
+        m_uNumChannels = 5;
         break;
     case 8:
-        pProc = Proc8;
-        uNumChan = 7;
+        m_fpProcess = &LiteReverbInitFX::Process71;
+        m_uNumChannels = 7;
         break;
     default:
         return 2;
     }
 
-    AkUInt32 need = uNumChan + nIn + 1;
-    AkUInt32 dbl = uNumChan * 2;
-    if (dbl <= need) dbl = need;
-
-    for (AkUInt32 i = 0; i < dbl; ++i) {
-        void* p = pAlloc->Malloc(0x80);
-        pScratch[i] = p;
-        if (!p) return 2;
+    unsigned long uNeed = m_uNumChannels + uInputs + 1;
+    unsigned long uDouble = m_uNumChannels * 2;
+    unsigned long uBuffers = max2(uDouble, uNeed);
+    {
+        for (unsigned long i = 0; i < uBuffers; ++i) {
+            m_apScratch[i] = pAlloc->Malloc(0x80);
+            if (!m_apScratch[i]) return 2;
+        }
     }
 
-    pParams = pP;
-    pParams->Lock();
-    float v30 = pParams->f30;
-    pParams->Unlock();
-    f70 = v30;
-
-    if (nIn == 1) {
-        void* raw = pAlloc->Malloc(sizeof(StateA));
-        pStateA = raw ? new (raw) StateA() : 0;
-        if (!pStateA) return 2;
-        AKRESULT r = pStateA->Init(pAlloc, uSampleRate, 0x20);
-        if (r != 1) return r;
-        pStateA->BuildTable(f70);
+    m_pParams = pParams;
+    m_fPrevDecay = m_pParams->GetDecayTime();
+    if (uInputs == 1) {
+        m_pCombsMono = new (pAlloc->Malloc(sizeof(LiteReverbCombsMono))) LiteReverbCombsMono();
+        if (!m_pCombsMono) return 2;
+        long eResult = m_pCombsMono->Init(pAlloc, m_uSampleRate, 0x20);
+        if (eResult != 1) return eResult;
+        m_pCombsMono->SetDecay(m_fPrevDecay);
     } else {
-        void* raw = pAlloc->Malloc(sizeof(StateB));
-        pStateB = raw ? new (raw) StateB() : 0;
-        if (!pStateB) return 2;
-        AKRESULT r = pStateB->Init(pAlloc, uSampleRate, 0x20);
-        if (r != 1) return r;
-        pStateB->BuildTable(f70);
+        m_pCombsStereo = new (pAlloc->Malloc(sizeof(LiteReverbCombsStereo))) LiteReverbCombsStereo();
+        if (!m_pCombsStereo) return 2;
+        long eResult = m_pCombsStereo->Init(pAlloc, m_uSampleRate, 0x20);
+        if (eResult != 1) return eResult;
+        m_pCombsStereo->SetDecay(m_fPrevDecay);
     }
 
-    uNumFilters = nIn * 2;
-    pLPF = (OnePole*)pAlloc->Malloc(nIn * 0x20);
-    if (!pLPF) return 2;
-
-    pParams->Lock();
-    float v34 = pParams->f34;
-    pParams->Unlock();
-    f74 = v34;
-
-    for (AkUInt32 i = 0; i < uNumFilters; ++i) {
-        OnePole* op = &pLPF[i];
-        if (op) { op->f08 = 0.0f; op->f0c = 0.0f; op->f04 = 0.0f; }
-        op->sampleRate = uSampleRate;
-        float sr = (float)op->sampleRate;
-        if (sr * 0.5f <= f74) {
-            op->f08 = 1.0f;
-            op->f0c = 0.0f;
-        } else {
-            float c = 1.0f - (f74 * 2.0f) / sr;
-            op->f0c = c * c;
-            op->f08 = 1.0f - op->f0c;
-            op->f08 = (op->f08 + 1e-18f) - 1e-18f;
-            op->f0c = (op->f0c + 1e-18f) - 1e-18f;
+    m_uNumFilters = uInputs * 2;
+    m_pFilters = (LiteReverbLowPass*)pAlloc->Malloc(m_uNumFilters * sizeof(LiteReverbLowPass));
+    if (!m_pFilters) return 2;
+    m_fPrevCutoff = m_pParams->GetCutoff();
+    {
+        for (unsigned long i = 0; i < m_uNumFilters; ++i) {
+            new (&m_pFilters[i]) LiteReverbLowPass;
+            m_pFilters[i].SetSampleRate(m_uSampleRate);
+            m_pFilters[i].SetCutoff(m_fPrevCutoff);
         }
     }
 
-    uSR = uSampleRate;
-    float sr = (float)uSR;
-    f18 = 0.0f;
-    f1c = 0.0f;
-    f20 = 1.0f - 62.831856f / sr;
+    m_DCFilter.Init(m_uSampleRate);
+    m_DCFilter.SetFreq(10.0f);
 
-    pPrimes = (PrimeFilter*)pAlloc->Malloc(uNumChan * sizeof(PrimeFilter));
-    if (!pPrimes) return 2;
-    for (AkUInt32 i = 0; i < uNumChan; ++i) {
-        PrimeFilter* pf = &pPrimes[i];
-        if (pf) {
-            pf->a18 = 0; pf->a1c = 0;
-            pf->a0 = 0; pf->a4 = 0; pf->a8 = 0; pf->ac = 0; pf->a10 = 0;
+    m_pDiffusers = (LiteReverbDiffuser*)pAlloc->Malloc(m_uNumChannels * sizeof(LiteReverbDiffuser));
+    if (!m_pDiffusers) return 2;
+    {
+        for (unsigned long i = 0; i < m_uNumChannels; ++i) new (&m_pDiffusers[i]) LiteReverbDiffuser;
+    }
+    {
+        for (unsigned long i = 0; i < m_uNumChannels; ++i) {
+            long eResult = m_pDiffusers[i].Init(pAlloc, m_uSampleRate);
+            if (eResult != 1) return eResult;
         }
     }
-    for (AkUInt32 i = 0; i < uNumChan; ++i) {
-        AKRESULT r = pPrimes[i].Init(pAlloc, uSampleRate);
-        if (r != 1) return r;
+
+    m_pDelay1 = (LiteReverbDelayLine*)pAlloc->Malloc(m_uNumChannels * sizeof(LiteReverbDelayLine));
+    if (!m_pDelay1) return 2;
+    unsigned long uDelay1 = (unsigned long)(m_pParams->GetDelay28() * (float)m_uSampleRate);
+    {
+        for (unsigned long i = 0; i < m_uNumChannels; ++i) new (&m_pDelay1[i]) LiteReverbDelayLine;
+    }
+    {
+        for (unsigned long i = 0; i < m_uNumChannels; ++i) {
+            long eResult = m_pDelay1[i].Init(pAlloc, uDelay1);
+            if (eResult != 1) return eResult;
+        }
     }
 
-    pDelay1 = (DelayLine*)pAlloc->Malloc(uNumChan * sizeof(DelayLine));
-    if (!pDelay1) return 2;
-    pParams->Lock();
-    float d1 = pParams->f28;
-    pParams->Unlock();
-    AkUInt32 n1 = (AkUInt32)((float)uSampleRate * d1);
-    for (AkUInt32 i = 0; i < uNumChan; ++i) {
-        DelayLine* dl = &pDelay1[i];
-        if (dl) { dl->pBuf = 0; dl->pCur = 0; dl->pEnd = 0; }
+    m_pDelay2 = (LiteReverbDelayLine*)pAlloc->Malloc(m_uNumChannels * sizeof(LiteReverbDelayLine));
+    if (!m_pDelay2) return 2;
+    unsigned long uDelay2 = (unsigned long)(m_pParams->GetDelay2c() * (float)m_uSampleRate);
+    {
+        for (unsigned long i = 0; i < m_uNumChannels; ++i) new (&m_pDelay2[i]) LiteReverbDelayLine;
     }
-    for (AkUInt32 i = 0; i < uNumChan; ++i) {
-        AKRESULT r = pDelay1[i].Init(pAlloc, n1);
-        if (r != 1) return r;
+    {
+        for (unsigned long i = 0; i < m_uNumChannels; ++i) {
+            long eResult = m_pDelay2[i].Init(pAlloc, uDelay2);
+            if (eResult != 1) return eResult;
+        }
     }
 
-    pDelay2 = (DelayLine*)pAlloc->Malloc(uNumChan * sizeof(DelayLine));
-    if (!pDelay2) return 2;
-    pParams->Lock();
-    float d2 = pParams->f2c;
-    pParams->Unlock();
-    AkUInt32 n2 = (AkUInt32)((float)uSampleRate * d2);
-    for (AkUInt32 i = 0; i < uNumChan; ++i) {
-        DelayLine* dl = &pDelay2[i];
-        if (dl) { dl->pBuf = 0; dl->pCur = 0; dl->pEnd = 0; }
-    }
-    for (AkUInt32 i = 0; i < uNumChan; ++i) {
-        AKRESULT r = pDelay2[i].Init(pAlloc, n2);
-        if (r != 1) return r;
-    }
+    m_u118 = 0;
+    m_f11c = -1.0f;
+    m_b120 = false;
 
-    f118 = 0;
-    f11c = -1.0f;
-    f120 = 0;
-
-    pParams->Lock();
-    float p3c = pParams->f3c;
-    pParams->Unlock();
-    r0.Init(0.003f, (float)pow(10.0, (double)(p3c * 0.05f)), 0.0f);
-
-    pParams->Lock();
-    float p1c = pParams->f1c;
-    pParams->Unlock();
-    r1.Init(0.3f, p1c, 0.0f);
-
-    r2.Init(0.003f, DbToLin_009f68c0(pParams), 0.0f);
-
-    pParams->Lock();
-    float p20 = pParams->f20;
-    pParams->Unlock();
-    r3.Init(0.003f, (float)pow(10.0, (double)(p20 * 0.05f)), 0.0f);
-
-    pParams->Lock();
-    float p34 = pParams->f34;
-    pParams->Unlock();
-    r5.Init(625.0f, p34, 0.0f);
-
-    if (nIn == 2) {
-        pParams->Lock();
-        float p38 = pParams->f38;
-        pParams->Unlock();
-        r4.Init(0.003f, p38, 0.0f);
-    }
-
+    m_OutputRamp.Init(0.003f, m_pParams->GetOutputGain());
+    m_MixRamp1c.Init(0.3f, m_pParams->GetMix1c());
+    m_GainRamp24.Init(0.003f, m_pParams->GetGain24());
+    m_GainRamp20.Init(0.003f, m_pParams->GetGain20());
+    m_CutoffRamp.Init(625.0f, m_pParams->GetCutoff());
+    if (uInputs == 2) m_WidthRamp.Init(0.003f, m_pParams->GetStereoWidth());
     return 1;
 }

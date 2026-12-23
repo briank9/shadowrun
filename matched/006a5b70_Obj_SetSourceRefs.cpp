@@ -1,23 +1,27 @@
-// COMPILER: RTM
-struct SrcRefObj {
-    char pad_0[0x28];
-    unsigned flags;
-    char pad_2c[0x40];
-    int c6c;
-    char pad_70[0x50];
-    int c0;
-    void SetSourceRefs(int p);
+// STATUS: MATCH
+// NAME: PixelStorm::Event::SetSourceRefs (own name)
+// DOES: [Effects] Makes one object both the source and the parent of an effect event.
+struct EventTarget {
+    virtual void v0();
+    unsigned id;                    // +4
 };
+struct TargetHandle {
+    unsigned h;
+    void Set(EventTarget* o) { if (o) h = o->id; else h = 0; }
+};
+struct PixelStormEvent {
+    char pad_0[0x28];
+    unsigned flags;                 // +0x28
+    char pad_2c[0x40];
+    TargetHandle parent;            // +0x6c
+    char pad_70[0x50];
+    TargetHandle source, node1, node2, provider1, provider2;   // +0xc0
+    void SetSourceRefs(EventTarget* a);
+};
+
 // FUNCTION: 006a5b70
-void SrcRefObj::SetSourceRefs(int p) {
-    if (p != 0) {
-        flags |= 0x100;
-        volatile int vp = p;
-        if (vp != 0) c0 = *(int*)(vp + 4);
-        else c0 = 0;
-    } else {
-        c0 = 0;
-    }
-    if (p == 0) { c6c = 0; return; }
-    c6c = *(int*)(p + 4);
+void PixelStormEvent::SetSourceRefs(EventTarget* a) {
+    if (a) flags |= 0x100;
+    source.Set(a);
+    parent.Set(a);
 }

@@ -1,4 +1,6 @@
-// STATUS: 53.5% SSE2 scheduling differs, compiler duplicates the end of the two light cases (1706 vs 1660 bytes).
+// STATUS: MATCH
+// NAME: EntityLighting::ComputeMainLights (own name)
+// DOES: [Lights] Combines all lights that influence an object into one main light: a weighted direction and distance per object, corrected by its ambient term; falls back to straight down and keeps the distance between 0.0001 and 1000.
 #include <math.h>
 #pragma intrinsic(sqrt)
 
@@ -13,33 +15,34 @@ struct Vec3 {
   Vec3& operator=(const Vec3& a) { x = a.x; y = a.y; z = a.z; return *this; }
   Vec3& operator+=(const Vec3& a) { x += a.x; y += a.y; z += a.z; return *this; }
   Vec3 operator-(const Vec3& a) const { return Vec3((float)((double)x - a.x), (float)((double)y - a.y), (float)((double)z - a.z)); }
-  Vec3 operator*(float s) const { return Vec3(x*s, y*s, z*s); }
+  Vec3 operator*(float s) const { Vec3 r; Scale(r, s); return r; }
+  void Scale(Vec3& o, float s) const { o.x = x*s; o.y = y*s; o.z = z*s; }
+  Vec3& operator*=(float s) { Scale(*this, s); return *this; }
   float LengthSq() const { return x*x + y*y + z*z; }
-  float Length() const { return (float)sqrt((double)LengthSq()); }
-  Vec3 Normalized() const {
-    Vec3 t;
-    float inv = 1.0f / Length();
-    t.x = x*inv; t.y = y*inv; t.z = z*inv;
-    return t;
-  }
+  float Length() const { return (float)sqrt(LengthSq()); }
   static const Vec3& Zero() { static Vec3 v(g_zero, g_zero, g_zero); return v; }
   static const Vec3& Down() { static Vec3 v(-0.0f, -1.0f, -0.0f); return v; }
 };
 
-struct Light {
+inline void NormalizeTo(Vec3& o, const Vec3& v) {
+  float inv = 1.0f / v.Length();
+  o.x = v.x*inv; o.y = v.y*inv; o.z = v.z*inv;
+}
+
+struct InfluenceLight {
   char pad[0xa8];
   Vec3 direction, position;
   char padC0[0x150 - 0xc0];
   int type;
 };
-struct Influence {
-  Light* light;
+struct LightInfluence {
+  InfluenceLight* light;
   float weight, amount;
 };
-struct Sample {
+struct LightSample {
   int index, field04;
   int count, capacity;
-  Influence* influences;
+  LightInfluence* influences;
   char pad14[0x2c - 0x14];
   float ambient;
   Vec3 axis;
@@ -50,45 +53,52 @@ struct Sample {
   float distance;
   char pad70[0x80 - 0x70];
 };
-struct Element {
+struct LitEntity {
   char pad[0xcc];
   int sampleIndex;
   char padD0[0xf0 - 0xd0];
 };
 extern const double g_half;       // 0xf0b010, 0.5
 extern const float g_ambient;     // 0xf1af88, 0.5f
-struct Skin {
+struct EntityLighting {
   char pad[0x48];
   int count, capacity;
-  Sample* samples;
+  LightSample* samples;
   char pad54[0x10c - 0x54];
-  Element* elements;
-  void ComputeWeightedSum();
+  LitEntity* entities;
+  void ComputeMainLights();
 };
 
 // FUNCTION: 00973780
-void Skin::ComputeWeightedSum()
+void EntityLighting::ComputeMainLights()
 {
   int n = count;
   for (int i = 0; i < n; ++i) {
-    Sample& s = samples[i];
-    elements[s.index].sampleIndex = i;
+    LightSample& s = samples[i];
+    entities[s.index].sampleIndex = i;
     float distance = 0.0f;
     Vec3 sum(Vec3::Zero());
     for (int j = 0; j < s.count; ++j) {
-      Influence& f = s.influences[j];
-      Light* light = f.light;
+      LightInfluence& f = s.influences[j];
+      InfluenceLight* light = f.light;
       switch (light->type) {
-      case 1:
+      case 1: {
         distance += s.radius * 25.0f * (f.amount * f.weight);
-        sum += light->direction.Normalized() * (f.amount * f.weight);
+        Vec3 c;
+        NormalizeTo(c, light->direction);
+        c *= f.amount * f.weight;
+        sum += c;
         break;
+      }
       case 2:
       case 3:
       case 4: {
         Vec3 delta = s.center - light->position;
         distance += delta.Length() * (f.amount * f.weight);
-        sum += delta.Normalized() * (f.amount * f.weight);
+        Vec3 c;
+        NormalizeTo(c, delta);
+        c *= f.amount * f.weight;
+        sum += c;
         break;
       }
       default:
@@ -107,7 +117,7 @@ void Skin::ComputeWeightedSum()
     if (sum.LengthSq() < g_epsilon)
       sum = Vec3::Down();
     else
-      sum = sum.Normalized();
+      sum *= 1.0f / sum.Length();
     s.direction = sum;
     s.distance = distance;
     if (distance < g_minDistance) distance = g_minDistance;

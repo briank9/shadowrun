@@ -1,30 +1,27 @@
-// STATUS: 28.6% (original keeps the second a==0 test after the flag or; compiler drops it in our form)
-struct PtrSrc {
-    char pad_0[4];
-    int f4;
+// STATUS: MATCH
+// NAME: PixelStorm::Event::SetNodeRefs (own name)
+// DOES: [Effects] Attaches an effect event to its first node and remembers the object that provides that node.
+struct EventTarget {
+    virtual void v0();
+    unsigned id;                    // +4
 };
-
-struct FlagObj {
+struct TargetHandle {
+    unsigned h;
+    void Set(EventTarget* o) { if (o) h = o->id; else h = 0; }
+};
+struct PixelStormEvent {
     char pad_0[0x28];
-    unsigned flags;
-    char pad_2c[0x98];
-    int fc4;
-    char pad_c8[4];
-    int fcc;
-    void SetFlagAndPtrFields(PtrSrc* a, PtrSrc* b);
+    unsigned flags;                 // +0x28
+    char pad_2c[0x40];
+    TargetHandle parent;            // +0x6c
+    char pad_70[0x50];
+    TargetHandle source, node1, node2, provider1, provider2;   // +0xc0
+    void SetNodeRefs(EventTarget* a, EventTarget* b);
 };
 
 // FUNCTION: 006a5bb0
-void FlagObj::SetFlagAndPtrFields(PtrSrc* a, PtrSrc* b)
-{
-    int r = 0;
-    if (a == 0 || (flags = flags | 0x100, a == 0)) {
-        fc4 = r;
-    } else {
-        fc4 = a->f4;
-    }
-    if (b != 0) {
-        r = b->f4;
-    }
-    fcc = r;
+void PixelStormEvent::SetNodeRefs(EventTarget* a, EventTarget* b) {
+    if (a) flags |= 0x100;
+    node1.Set(a);
+    provider1.Set(b);
 }

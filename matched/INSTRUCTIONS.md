@@ -3663,3 +3663,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Last dot-operand flip -> try FEWER symbols too: `float f` as the parameter instead of copying a scalar parameter into a local (00b064b0). `plane(3) = ...` through an accessor fixed a register choice.
 - `mov eax,[h]; push eax; mov ebx,eax` -> `int h0 = 0; GetChild(.., &h0); int h = h0;`, each in its own block scope. `mov edx,[t]; mov eax,edx; mov [slot],edx` -> handle class with a user-written `operator=`. Frame 4 bytes too big -> by-value wrapper class as parameter (004317d0).
 - `movss` copies instead of `movq` -> Vec3 with a user-written copy constructor and assignment. `shr cx,n; not cl; test cl,1` -> bool bitfield getter negated by the caller. Compute the offset vector before copying the position (006009d0).
+
+## LESSONS: LIGHTS, 7.1 DELAY AND SECOND REVERB (Dec 23; 00973780 53.5, 009dfd10 24.9, 009f6f10 11.7, 005678b0 84.0 and five small ones -> all 100%)
+- Two switch cases end in the same vector code, merged in the original but duplicated in ours -> shared `Scale(Vec3& out, float s)` helper under `operator*=`, and in each case `Vec3 c; NormalizeTo(c, v); c *= w; sum += c;`, not `sum += v.Normalized() * w`. Scattered scheduling differences were only a result of the missing merge (00973780).
+- `mulsd` operands swapped only in y of a normalize -> `sum *= 1.0f / sum.Length();`.
+- Small function that ends with a float in xmm0 and no `fld` -> file-static `noinline` function with a caller in the same file (006f4e00).
+- ecx and edx swapped between a global's field and a COM vtable slot -> named local for the global pointer (00676130). Flags and second test kept -> `if (a) flags |= 0x100; node.Set(a); provider.Set(b);` (006a5bb0, 006a5bf0).
+- cl 13.10, `mov eax,[p+8]; test eax,eax; mov ecx,[p+4]` before a loop -> `unsigned int n = p->uValidFrames;` first, then `uMaxFrames = p->uMaxFrames;`, then `for (; n != 0; --n)`; no volatile (009dfd10; try it in 009df4e0 too).
+- cl 13.10, `cmovbe` in ours where the original has `cmp; ja; mov` -> `max2(a, b)` or a ternary. DC filter -> separate `Init(rate)` and `SetFreq(10.0f)` members, coefficient written before the two zeros (009f6f10).
+- 009dfd10 reproduces an original bug: in the feedback tail the side-left channel reuses the back-right delay sample.

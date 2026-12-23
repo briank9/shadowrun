@@ -1,44 +1,50 @@
-// STATUS: 89.7% (global cfg value and the vtable slot are swapped between ecx/edx; original loads value into ecx, slot into edx)
-struct Base {
-    virtual void s0();
-    virtual void s1();
-    virtual void s2();
-    virtual void s3();
-    virtual void s4();
-    virtual void s5();
+// STATUS: MATCH
+// NAME: PC::KeyboardMouseInputController::ReleaseExclusive (own name)
+// DOES: [Input] Ends exclusive use of the mouse: releases keyboard and mouse, switches the mouse to shared (foreground) DirectInput access and acquires both again.
+struct IDirectInputDevice8 {
+    virtual long __stdcall QueryInterface() = 0;
+    virtual unsigned long __stdcall AddRef() = 0;
+    virtual unsigned long __stdcall Release() = 0;
+    virtual long __stdcall GetCapabilities() = 0;
+    virtual long __stdcall EnumObjects() = 0;
+    virtual long __stdcall GetProperty() = 0;
+    virtual long __stdcall SetProperty() = 0;
+    virtual long __stdcall Acquire() = 0;
+    virtual long __stdcall Unacquire() = 0;
+    virtual long __stdcall GetDeviceState() = 0;
+    virtual long __stdcall GetDeviceData() = 0;
+    virtual long __stdcall SetDataFormat() = 0;
+    virtual long __stdcall SetEventNotification() = 0;
+    virtual long __stdcall SetCooperativeLevel(void* window, unsigned long flags) = 0;   // +0x34
 };
+enum { DISCL_NONEXCLUSIVE = 2, DISCL_FOREGROUND = 4 };
 
-struct Iface {
-    void** vt;
-};
-
-struct GlobalCfg {
+struct AppWindow {
     char pad_0[0x50];
-    int value;
+    void* window;
 };
-extern GlobalCfg* g_cfg;
+extern AppWindow* g_appWindow;      // 0x1279680
 
-typedef int (__stdcall *IfaceFn)(void*, int, int);
-
-struct KMIC {
-    Base base;
+class KeyboardMouseInputController {
+public:
+    virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
+    virtual bool Acquire();         // vf04, 0x676170
+    virtual void Unacquire();       // vf05, 0x675160
+    virtual void vf06(); virtual void vf07(); virtual void vf08(); virtual void vf09();
+    virtual void vf0A(); virtual void vf0B();
+    virtual void ReleaseExclusive();   // vf0C
     char pad_4[0x14];
-    Iface* field_18;
-    unsigned char field_1c;
-    void vf0C();
+    IDirectInputDevice8* m_mouse;   // +0x18
+    bool m_exclusive;               // +0x1c
 };
 
 // FUNCTION: 00676130
-void KMIC::vf0C()
+void KeyboardMouseInputController::ReleaseExclusive()
 {
-    if (field_1c == 0) {
-        return;
-    }
-    base.s5();
-    IfaceFn fn = (IfaceFn)field_18->vt[13];
-    int r = fn(field_18, g_cfg->value, 6);
-    if (r == 0) {
-        field_1c = 0;
-    }
-    base.s4();
+    if (!m_exclusive) return;
+    Unacquire();
+    AppWindow* app = g_appWindow;
+    if (m_mouse->SetCooperativeLevel(app->window, DISCL_NONEXCLUSIVE | DISCL_FOREGROUND) == 0)
+        m_exclusive = false;
+    Acquire();
 }
