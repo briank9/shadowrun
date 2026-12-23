@@ -1,0 +1,2 @@
+008eb3d0	100.0	284	8	default	improved from 74.2%: flat body (no Reset helper) + ref-form zero stores of i78 and i84; pins xor eax before vptr and mov cl,1 before the byte stores (~1800 sink variants)
+009b6080	100.0	60	3	/O2 /Gy	improved from 96.2%: wrong arg split, the vcall takes only pObj, the other pushes belong to the next callee; fix from sister 009b6140

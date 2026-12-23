@@ -1,75 +1,66 @@
+// STATUS: MATCH
 // FUNCTION: 0x009d7740
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /G6 /arch:SSE
-// STATUS: PARTIAL
+// FLAGS: /O2 /Gy /arch:SSE
 
 #include <mmintrin.h>
 #include <xmmintrin.h>
 
-struct AkAudioBuffer {
-    void* pData;
-    unsigned short uMaxFrames;
-    unsigned short uValidFrames;
+struct AkPipelineBuffer {
+    void* pData;                 // 0x00
+    unsigned short uMaxFrames;   // 0x04
+    unsigned short uValidFrames; // 0x06
 };
 
-void __stdcall Audio_DecodeU8ToFloat(AkAudioBuffer* inBuf, AkAudioBuffer* outBuf) {
-    unsigned int n = inBuf->uValidFrames;
-    const float off = 128.0f;
-    const float scale = 1.0f / 128.0f;
-    unsigned int vecCount = (n >> 4) << 4;
-    const unsigned char* src = (const unsigned char*)inBuf->pData;
-    float* dst = (float*)outBuf->pData;
-    unsigned int rem = n - vecCount;
+// Converts the four 16-bit values in m to floats in [-1, 1).
+#define CONVERT4(i, m) \
+    v = _mm_cvtpi32_ps(vZero, _mm_unpackhi_pi16(m, mZero)); \
+    v = _mm_cvtpi32_ps(_mm_movelh_ps(v, v), _mm_unpacklo_pi16(m, mZero)); \
+    pOut[i] = _mm_mul_ps(_mm_sub_ps(v, vOffset), vScale);
 
-    if (vecCount >= 16) {
-        const unsigned char* end = src + vecCount;
-        __m128 vOff = _mm_set1_ps(off);
-        __m128 vScale = _mm_set1_ps(scale);
-        __m64 mmZero = _mm_setzero_si64();
-        __m128 xmmZero = _mm_setzero_ps();
-        while (src < end) {
-            __m64 b0 = *(const __m64*)src;
-            __m64 lo = _mm_unpacklo_pi8(b0, mmZero);
-            __m64 hi = _mm_unpackhi_pi8(b0, mmZero);
+#define CONVERT8(i) \
+    b = pIn[i]; \
+    w = _mm_unpacklo_pi8(b, mZero); \
+    CONVERT4(2 * (i), w) \
+    w = _mm_unpackhi_pi8(b, mZero); \
+    CONVERT4(2 * (i) + 1, w)
 
-            __m128 f0 = _mm_cvtpi32_ps(xmmZero, _mm_unpackhi_pi16(lo, mmZero));
-            f0 = _mm_movelh_ps(f0, f0);
-            f0 = _mm_cvtpi32_ps(f0, _mm_unpacklo_pi16(lo, mmZero));
-            f0 = _mm_mul_ps(_mm_sub_ps(f0, vOff), vScale);
-            _mm_store_ps(dst, f0);
+// Decodes unsigned 8-bit samples to floats.
+unsigned int __stdcall Audio_DecodeU8ToFloat(AkPipelineBuffer* in, AkPipelineBuffer* out) {
+    unsigned int n = in->uValidFrames;
+    const float fOffset = 128.0f;
+    const float fScale = 1.0f / 128.0f;
+    unsigned char* src = (unsigned char*)in->pData;
+    unsigned int blk = (n / 16) * 16;
+    unsigned int rem = n - blk;
+    float* dst = (float*)out->pData;
 
-            __m128 f1 = _mm_cvtpi32_ps(xmmZero, _mm_unpackhi_pi16(hi, mmZero));
-            f1 = _mm_movelh_ps(f1, f1);
-            f1 = _mm_cvtpi32_ps(f1, _mm_unpacklo_pi16(hi, mmZero));
-            f1 = _mm_mul_ps(_mm_sub_ps(f1, vOff), vScale);
-            _mm_store_ps(dst + 4, f1);
-
-            __m64 b1 = *(const __m64*)(src + 8);
-            __m64 lo2 = _mm_unpacklo_pi8(b1, mmZero);
-            __m64 hi2 = _mm_unpackhi_pi8(b1, mmZero);
-
-            __m128 f2 = _mm_cvtpi32_ps(xmmZero, _mm_unpackhi_pi16(lo2, mmZero));
-            f2 = _mm_movelh_ps(f2, f2);
-            f2 = _mm_cvtpi32_ps(f2, _mm_unpacklo_pi16(lo2, mmZero));
-            f2 = _mm_mul_ps(_mm_sub_ps(f2, vOff), vScale);
-            _mm_store_ps(dst + 8, f2);
-
-            __m128 f3 = _mm_cvtpi32_ps(xmmZero, _mm_unpackhi_pi16(hi2, mmZero));
-            f3 = _mm_movelh_ps(f3, f3);
-            f3 = _mm_cvtpi32_ps(f3, _mm_unpacklo_pi16(hi2, mmZero));
-            f3 = _mm_mul_ps(_mm_sub_ps(f3, vOff), vScale);
-            _mm_store_ps(dst + 12, f3);
-
-            src += 16;
-            dst += 16;
+    if (blk >= 16) {
+        __m64* pEnd = (__m64*)(src + blk);
+        __m64* pIn = (__m64*)src;
+        __m128* pOut = (__m128*)dst;
+        __m128 vOffset = _mm_set_ps1(fOffset);
+        __m128 vScale = _mm_set_ps1(fScale);
+        __m64 mZero = _mm_setzero_si64();
+        __m128 vZero = _mm_setzero_ps();
+        __m128 v;
+        __m64 b, w;
+        while (pIn < pEnd) {
+            CONVERT8(0)
+            CONVERT8(1)
+            pIn += 2;
+            pOut += 4;
         }
         _mm_empty();
+        dst = (float*)pOut;
+        src = (unsigned char*)pIn;
     }
 
-    if (rem > 0) {
-        do {
-            *dst++ = ((float)(*src++) - off) * scale;
-        } while (--rem);
+    while (rem > 0) {
+        *dst++ = ((float)*src - fOffset) * fScale;
+        ++src;
+        --rem;
     }
-    outBuf->uValidFrames = (unsigned short)n;
+    out->uValidFrames = (unsigned short)n;
+    return n;
 }

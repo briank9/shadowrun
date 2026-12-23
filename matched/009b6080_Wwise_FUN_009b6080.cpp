@@ -1,4 +1,4 @@
-// STATUS: 96.2% exact 182/182B (fld [esp+0x20] vs [esp+0x1c] + 4-insn arg load sched)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct ParamObj {
@@ -7,7 +7,7 @@ struct ParamObj {
 };
 struct ShortHolder {
     short val;
-    void Fill(int param3);
+    void Fill(float param3);
 };
 struct BusNode {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -28,25 +28,25 @@ struct BusNode {
     virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
     virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67();
     virtual void v68(); virtual void v69(); virtual void v70();
-    virtual int vf11c(ParamObj* p, int a, int b, float f, int c); // +0x11c
+    virtual int vf11c(ParamObj* p); // +0x11c
     char pad_4[0x8];
     int id; // +0xc
     char pad_10[0x40];
     short val50; // +0x50
-    void AfterNotify(int res);
+    void AfterNotify(int res, float a, int b, int f, int c);
     // FUNCTION: 009b6080
-    void FUN_009b6080(ParamObj* p, int b, int a, float f, int c);
+    void FUN_009b6080(ParamObj* p, int b, float a, int f, int c);
 };
-void NotifyA(int tag, int busId, int objId, int a, int b, int c);
+void NotifyA(int tag, int busId, int objId, float a, int b, int c);
 void NotifyB(int tag, int busId, int objId);
 
-void BusNode::FUN_009b6080(ParamObj* p, int b, int a, float f, int c) {
+void BusNode::FUN_009b6080(ParamObj* p, int b, float a, int f, int c) {
     NotifyA(0x67, id, p ? p->id : -1, a, b, c);
     ShortHolder h;
     h.val = 0;
     h.Fill(a);
-    if ((b == 2 && f != 0.0f) || (b == 1 && h.val != val50)) {
+    if ((b == 2 && a != 0.0f) || (b == 1 && h.val != val50)) {
         NotifyB(0x67, id, p ? p->id : -1);
     }
-    AfterNotify(vf11c(p, a, b, f, c));
+    AfterNotify(vf11c(p), a, b, f, c);
 }

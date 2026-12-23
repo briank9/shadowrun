@@ -1,0 +1,2 @@
+005ab770	100.0	80	4	default	improved from 57.3%: MATCH; operand b is a one-float struct with a zeroing ctor (300-variant random sink, then minimised); seconds = half of a shared 161 s timer
+009d7890	100.0	81	4	/O2 /Gy /arch:SSE	improved from 24.4%: MATCH; COMPILER 1310, shape of sister 009d7b40, _mm_cvtpi16_ps expanded by hand, in->pData read first and out->pData last; seconds = half of a shared 161 s timer
