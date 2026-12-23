@@ -1,0 +1,3 @@
+00ab2270	100.0	500	4	/O2 /Gy /GS- /EHs-c-	improved from 10.1%: stock Havok source (Sample struct, hkVector4 ops), file-static noinline quaternion distance gives the eax/ecx arguments; squares in named locals
+00ab2390	100.0	60	1	/O2 /Gy /GS- /EHs-c-	improved from 10.1%: stock Havok source (Sample struct, hkVector4 ops), file-static noinline quaternion distance gives the eax/ecx arguments; squares in named locals
+00af4450	100.0	400	3	/O2 /Gy /EHsc	improved from 94.6%: both bodies bound as references first (bodyA, bodyB), no volatile; init stores zero first then the four bytes in struct order; motion reloaded through the input

@@ -1,46 +1,55 @@
-// STATUS: 16.5% dropped /O2 /Gy /EHsc /arch:SSE2 /MD to default flags (+2.4% over 14.1%); register choice still differs (Client* c in ebp vs strength-reduced it+1)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// NOTE: no-code knob: Tn (x ? x : x) on the iterator step only steers register choice.
 // sr::WeaponUpdate::vf05: base vf05, then clear this client's bit in every pending update; updates nobody needs any
 // more are destroyed and erased (stops after 9 still-pending ones).
 #define _SECURE_SCL 0
 #include <vector>
-extern int g_heap;                                   // 0x11e86d8
-void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();  // 0x466680
+
+template<class T> inline T Tn(T x) { return x ? x : x; }
+
+extern void* DAT_011e86d8;                                      // heap
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();  // 0x466680
+
 struct Pending {
-  unsigned mask;
-  void Reset();                                      // 0x93b390
-  ~Pending() { Reset(); }
-  static void operator delete(void* p) { Mem_FreeOrRelease(p, g_heap); }
+    unsigned mask;        // one bit per client that still needs this update
+    void Reset();         // 0x93b390
+    ~Pending() { Reset(); }
+    static void operator delete(void* p) { Mem_FreeOrRelease(p, DAT_011e86d8); }
 };
+
 struct Client { char pad_0[0x50]; int bit; };
 
 namespace sr {
 struct NetUpdate {
-  void vf05(int a, int b, Client* c);                // 0x85cd80
+    void vf05(int a, int b, Client* c);                // 0x85cd80
 };
 struct WeaponUpdate : NetUpdate {
-  char pad_0[0x278];
-  std::vector<Pending*> pending;                     // +0x278
-  void vf05(int a, int b, Client* c);
+    char pad_0[0x278];
+    std::vector<Pending*> pending;   // +0x278
+    void vf05(int a, int b, Client* c);
 };
 
 // FUNCTION: 0093dcf0
 void WeaponUpdate::vf05(int a, int b, Client* c)
 {
-  NetUpdate::vf05(a, b, c);
-  int n = 0;
-  std::vector<Pending*>::iterator it = pending.begin();
-  while (it != pending.end()) {
-    Pending* p = *it;
-    if (p->mask & (1 << c->bit)) {
-      if ((p->mask &= ~(1 << c->bit)) == 0) {
-        delete p;
-        it = pending.erase(it);
-        continue;
-      }
-      if (n == 8) return;
-      n++;
+    NetUpdate::vf05(a, b, c);
+    int n = 0;
+    Pending** it = &*pending.begin();
+    while (it != &*pending.end()) {
+        Pending* p = *it;
+        unsigned bit = 1 << c->bit;
+        if (p->mask & bit) {
+            p->mask &= ~bit;
+            if (p->mask == 0) {
+                delete p;
+                pending.erase(std::vector<Pending*>::iterator(it));
+                continue;
+            }
+            if (n == 8) return;
+            n++;
+        }
+        it = Tn(it + 1);
     }
-    ++it;
-  }
 }
 }

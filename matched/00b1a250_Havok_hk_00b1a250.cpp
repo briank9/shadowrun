@@ -1,76 +1,75 @@
-// STATUS: 14.5% swap-remove loop copy order differs
-// FLAGS: /O2 /Gy
-struct Entity {
-    char pad00[0x10];
-    char body[0x80];
-    int f90;
-    char pad94[0x14];
-    char fa8;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+// NOTE: no-code knob: _ReadWriteBarrier() after the entity test makes cl read the entity pointer again.
+// DOES: [Physics] Removes every queued time-of-impact collision event that involves a given entity.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
+struct hkVector4 {
+  float x, y, z, w;
+  hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+};
+struct hkContactPoint {
+  hkVector4 m_position;
+  hkVector4 m_separatingNormal;
+  hkContactPoint& operator=(const hkContactPoint& o) { m_position = o.m_position; m_separatingNormal = o.m_separatingNormal; return *this; }
+};
+struct hkpContactPointProperties { int a; int b; };
+struct hkpSimulationIsland;
+struct hkpCollidable { int a; };
+struct hkBool { char m_bool; hkBool(bool b) : m_bool((char)b) {} operator bool() const { return m_bool != 0; } };
+struct hkpEntity {
+  char pad_0[0x10];
+  hkpCollidable m_collidable;       // +0x10
+  char pad_14[0x7c];
+  hkpSimulationIsland* m_simulationIsland;   // +0x90
+  char pad_94[0x14];
+  char m_motionType;                // +0xa8
+  bool isFixed() const { return m_motionType == 7; }
+  hkpSimulationIsland* getIsland() const { return m_simulationIsland; }
+};
+struct hkpContactMgr {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+  virtual void v4(); virtual void v5(); virtual void v6();
+  virtual void removeToi(hkpCollidable& a, hkpCollidable& b, hkpSimulationIsland& owner, hkpContactPointProperties& prop);  // +0x1c
+};
+struct __declspec(align(16)) hkpToiEvent {
+  float m_time;
+  hkpEntity* m_entities[2];
+  float m_seperatingVelocity;
+  hkpContactPointProperties m_properties;
+  hkpContactMgr* m_contactMgr;
+  int pad_1c;
+  bool involves(const hkpEntity* e) const { return m_entities[0] == e || m_entities[1] == e; }
+  hkContactPoint m_contactPoint;
+  hkpToiEvent& operator=(const hkpToiEvent& o) {
+    m_time = o.m_time; m_entities[0] = o.m_entities[0]; m_entities[1] = o.m_entities[1]; m_seperatingVelocity = o.m_seperatingVelocity;
+    m_properties = o.m_properties; m_contactMgr = o.m_contactMgr; m_contactPoint = o.m_contactPoint; return *this; }
+};
+template<class T> struct hkArray {
+  T* m_data; int m_size; int m_capacityAndFlags;
+  int getSize() const { return m_size; }
+  T& operator[](int i) { return m_data[i]; }
+  void removeAt(int index) { m_size--; m_data[index] = m_data[m_size]; }
+};
+struct hkpContinuousSimulation {
+  char pad_0[0x30];
+  hkArray<hkpToiEvent> m_toiEvents;  // +0x30
+  void removeToiEventsOf(hkpEntity* entity);
 };
 
-struct Solver {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void removePair(void* a, void* b, int c, void* d);
-};
-
-struct Entry {
-    float f00;
-    Entity* eA;
-    Entity* eB;
-    float f0c;
-    int f10;
-    int f14;
-    Solver* f18;
-    int f1c;
-    float f20;
-    float f24;
-    float f28;
-    float f2c;
-    float f30;
-    float f34;
-    float f38;
-    float f3c;
-};
-
-struct hkOwner {
-    char pad00[0x30];
-    Entry* m_data;
-    int m_size;
-    void hk_00b1a250(Entity* target);
-};
-
+inline hkpSimulationIsland& getOwner(const hkpToiEvent& e) { hkpEntity* f = e.m_entities[0]; if (f->isFixed()) f = e.m_entities[1]; return *f->getIsland(); }
 // FUNCTION: 00b1a250
-void hkOwner::hk_00b1a250(Entity* target) {
-    for (int i = 0; i < m_size; ++i) {
-        Entry* e = &m_data[i];
-        if (e->eA == target || e->eB == target) {
-            Entity* a = e->eA;
-            int val = (a->fa8 == 7) ? e->eB->f90 : a->f90;
-            e->f18->removePair(&a->body, &e->eB->body, val, &e->f10);
-            --m_size;
-            Entry* last = &m_data[m_size];
-            m_data[i].f00 = last->f00;
-            m_data[i].eA = last->eA;
-            m_data[i].eB = last->eB;
-            m_data[i].f0c = last->f0c;
-            m_data[i].f10 = last->f10;
-            m_data[i].f14 = last->f14;
-            m_data[i].f18 = last->f18;
-            m_data[i].f20 = last->f20;
-            m_data[i].f24 = last->f24;
-            m_data[i].f28 = last->f28;
-            m_data[i].f2c = last->f2c;
-            m_data[i].f30 = last->f30;
-            m_data[i].f34 = last->f34;
-            m_data[i].f38 = last->f38;
-            m_data[i].f3c = last->f3c;
-            --i;
-        }
+void hkpContinuousSimulation::removeToiEventsOf(hkpEntity* entity)
+{
+  for (int i = 0; i < m_toiEvents.getSize(); i++) {
+    hkpToiEvent& event = m_toiEvents[i];
+    if (event.m_entities[0] == entity || event.m_entities[1] == entity) {
+      _ReadWriteBarrier();
+      hkpSimulationIsland& island = *(!event.m_entities[0]->isFixed() ? event.m_entities[0]->getIsland() : event.m_entities[1]->getIsland());
+      event.m_contactMgr->removeToi(event.m_entities[0]->m_collidable, event.m_entities[1]->m_collidable, island, event.m_properties);
+      m_toiEvents.removeAt(i);
+      i--;
     }
+  }
 }

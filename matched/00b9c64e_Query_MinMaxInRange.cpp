@@ -1,7 +1,11 @@
-// STATUS: 59.5% partial: ToChar(int&) matches add eax, [esi+0x68] but adds mov [ebp+0x8], eax (+3B shift)
+// STATUS: MATCH
 // FLAGS: /O1 /Oy- /Gy
+// NOTE: no-code knob Tn (x ? x : x) on the line start read back from FindLine.
 // Text edit control: pixel x/y of a character position (x87, (int) casts go through _ftol2)
 
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct TextBuf {
     int d;
     long GetText(const wchar_t** out);                 // 0xb9b9b6
@@ -28,7 +32,7 @@ struct TextEdit {
     int visibleLines;       // 8c
 
     int FindLine(int pos, int* lineStart);
-    __forceinline int ToChar(int& i) const { if (!(flags & 2)) i += baseChar; return i; }             // 0xb9b416
+__forceinline int ToChar(int i) const { if (!(flags & 2)) return i + baseChar; return i; }
     int GetCharPos(int pos, int* outX, int* outY);
 };
 
@@ -41,22 +45,18 @@ int TextEdit::GetCharPos(int pos, int* outX, int* outY)
         return 0;
     if (!(flags & 2) && pos < baseChar)
         return 0;
-    int line;
-    int start;
     float rc[4];
     const wchar_t* text;
+    int line, start;
     {
-        int ls;
-        line = FindLine(pos, &ls);
-        if (line < firstLine || line >= firstLine + visibleLines)
-            return 0;
-        rc[0] = 0.0f;
-        rc[1] = 0.0f;
-        rc[2] = 32767.0f;
-        rc[3] = 32767.0f;
-        if (buf.GetText(&text) < 0)
-            return 0;
-        start = ToChar(ls);
+    int ls;
+    line = FindLine(pos, &ls);
+    if (line < firstLine || line >= firstLine + visibleLines)
+        return 0;
+    rc[0] = 0; rc[1] = 0; rc[2] = 32767; rc[3] = 32767;
+    if (buf.GetText(&text) < 0)
+        return 0;
+start = Tn(ls); if (!(flags & 2)) start += baseChar;
     }
     int n = pos - start;
     if (n > 0) {

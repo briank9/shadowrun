@@ -1,4 +1,6 @@
-// STATUS: 75.1% only the scheduling of the 5 eh-vector-ctor arg pushes among the field stores differs (volatile on 27c-288 and 2a8 gets closest)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// NOTE: no-code knobs: the volatile fields in Data only order the zero stores between the pushes of the array-constructor call.
 namespace Netlib {
 struct DyconetConnectionIdentifier {
   DyconetConnectionIdentifier(int kind, void* a, int b, int c, int d);   // 0x8623e0
@@ -17,31 +19,15 @@ struct Entry {
   int d[8];
 };
 struct Data {
-  volatile int f27c, f280, f284, f288;
-  float f28c, f290, f294;
-  int f298;
-  float f29c;
-  int f2a0;
-  float f2a4;
+   int f27c;  int f280;  int f284;  int f288;
+  volatile float f28c;  float f290; volatile float f294;
+   int f298;
+   float f29c;
+   int f2a0;
+  volatile float f2a4;
   volatile int f2a8;
-  bool f2ac, f2ad, f2ae;
-  Data() {
-    f2ac = true;
-    f2ad = false;
-    f2ae = false;
-    f27c = 0;
-    f280 = 0;
-    f284 = 0;
-    f288 = 0;
-    f298 = 0;
-    f2a0 = 0;
-    f28c = 0.0f;
-    f290 = 0.0f;
-    f294 = 0.0f;
-    f29c = 0.0f;
-    f2a4 = 0.0f;
-    f2a8 = 0;
-  }
+  volatile bool f2ac;  bool f2ad;  bool f2ae;
+  Data() { f2ac = true; f2ad = false; f2ae = false; f27c = 0; f280 = 0; f284 = 0; f288 = 0; f298 = 0; f2a0 = 0; f28c = 0.0f; f290 = 0.0f; f294 = 0.0f; f29c = 0.0f; f2a4 = 0.0f; f2a8 = 0; }
 };
 struct BipedPositionUpdate : Netlib::DyconetConnectionIdentifier {
   int f278;
