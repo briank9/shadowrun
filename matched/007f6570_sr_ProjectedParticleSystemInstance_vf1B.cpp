@@ -1,11 +1,22 @@
-// STATUS: 94.9% only the vtable-slot load (mov edx,[edx+0x64]) is scheduled one store too early; __restrict store ptr is a guess
+// STATUS: MATCH
+// DOES: [Effects] Aims the object a projected particle effect drives: writes its rotation from fixed euler angles, its scale and an id, calls its update, then updates the effect itself.
+// NOTE: the split of the rotation copy into 4 + 5 floats (RotA, RotB) is only a schedule knob; the original is probably a plain 3x3 matrix copy.
 struct Vec3 {
   float x, y, z;
   Vec3() {}
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
 };
+struct RotA {
+  float f0, f1, f2, f3;
+  RotA& operator=(const RotA& o) { f0 = o.f0; f1 = o.f1; f2 = o.f2; f3 = o.f3; return *this; }
+};
+struct RotB {
+  float f4, f5, f6, f7, f8;
+  RotB& operator=(const RotB& o) { f4 = o.f4; f5 = o.f5; f6 = o.f6; f7 = o.f7; f8 = o.f8; return *this; }
+};
+struct Mat33 { RotA a; RotB b; };
 struct __declspec(align(16)) Xform {
-  float m[9];
+  Mat33 m;
   Vec3 t;
   void SetFromEuler(const Vec3* euler);   // 0x4f11a0
 };
@@ -19,7 +30,7 @@ struct Target {
   char pad_4[0xf0];
   int f4;
   char pad_f8[0x1a0 - 0xf8];
-  float m[9];
+  Mat33 m;
   Vec3 scale;
 };
 struct HandleEntry { Target* obj; unsigned tag; };
@@ -60,8 +71,7 @@ void ProjectedParticleSystemInstance::vf1B(int a)
   float s = g_scale;
   Xform x;
   x.SetFromEuler(&euler);
-  o->m[0] = x.m[0];
-  for (int i = 1; i < 9; i++) o->m[i] = x.m[i];
+  o->m = x.m;
   o->f4 = fe0;
   o->scale.x = s;
   o->scale.y = s;

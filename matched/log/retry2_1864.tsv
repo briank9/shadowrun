@@ -1,0 +1,2 @@
+00886850	100.0	300	4	/O2 /Gy /EHsc	improved from 93.3%: MATCH; record split into float + Vec3 + Vec3 + 4 ints, Vec3 with its own operator= sets the copy loop's pointer offset
+00b449a0	100.0	150	1	/O2 /Gy /GS- /EHs-c-	improved from 27.1%: MATCH; rewritten with stock hkQuaternion/hkRotation member calls (set, setMul, inverse mul, decomposeRestAxis) and a switch on getType

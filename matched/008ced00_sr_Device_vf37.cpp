@@ -1,4 +1,5 @@
-// STATUS: 27.7% baseline verified (/O1 /Gy scored 8.1%)
+// STATUS: MATCH
+// DOES: [Objects] Changes the state of a device: requests 5 and 8 become the transition states 6 and 7 when the device comes from the opposite state, and a repeated request is ignored.
 // FUNCTION: 008ced00
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
@@ -20,25 +21,18 @@ void Device::vf37(int s, int arg)
   switch (s) {
   case 5:
     if (state == 8 || state == 7) { vf37(6, arg); return; }
-    if (state != 6 || arg != 0) break;
+    if (state != 6) break;
+    if (arg != 0) break;
     return;
   case 8:
     if (state == 5 || state == 6) { vf37(7, arg); return; }
-    if (state != 7 || arg != 0) break;
+    if (state != 7) break;
+    if (arg != 0) break;
     return;
-  case 6:
-    SetBlend(0.0f);
-    break;
-  case 7:
-    SetBlend(1.0f);
-    break;
-  case 2:
-    VTV::vf37(s, arg);
-    vf37(5, arg);
-    return;
-  default:
-    VTV::vf37(s, arg);
-    return;
+  case 6: SetBlend(0.0f); break;
+  case 7: SetBlend(1.0f); break;
+  case 2: VTV::vf37(s, arg); vf37(5, arg); return;
+  default: VTV::vf37(s, arg); return;
   }
   VTV::vf37(s, arg);
 }

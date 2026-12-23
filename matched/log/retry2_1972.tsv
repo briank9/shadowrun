@@ -1,0 +1,3 @@
+0060ee00	100.0	240	2	default	improved from 10.1%: MATCH; stock hkWorldCinfo/hkWorld classes from 00b55900, base call as in 008f9630
+00a69c80	98.6	1500	40	/O2 /Gy /GS-	improved from 9.0%: stock transformPoints loop with the hkTransform copy ctor of 00a53710 (const column temps r0..r3); left: operand order of one fmul (t11*v1); ~3500 sink variants
+008efe30	100.0	420	5	default	improved from 96.7%: MATCH; all three cases call the activation helper, helper written if (r != 0) {...return true;} return false; no knobs

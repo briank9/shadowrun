@@ -1,4 +1,6 @@
-// STATUS: 96.7% Both activation paths are present. Only the first path's virtual-call registers and push order differ.
+// STATUS: MATCH
+// DOES: [Objects] Finds and activates the target of a trigger-like object when its culling flags allow it: always, or only if its sphere or its box passes a frustum test.
+// NOTE: every case calls the same helper; cl merges the sphere copy with the unconditional one.
 // Called by srPortal::vf1D. Its portal pointer in ecx is unused, and the callee pops five stack arguments.
 struct __declspec(align(16)) Sphere {
     float x, y, z, r;
@@ -51,10 +53,12 @@ template<class S> __forceinline bool Check(Cull* c, const S& s, const float& off
 static __forceinline bool DoActivate(Trigger* t, void* a, void* b)
 {
     Target* r = t->Find(a, b, 1);
-    if (r == 0) return false;
-    r->InitOnce(a);
-    t->Activate(a, r, 0);
-    return true;
+    if (r != 0) {
+        r->InitOnce(a);
+        t->Activate(a, r, 0);
+        return true;
+    }
+    return false;
 }
 
 // FUNCTION: 008efe30
@@ -63,17 +67,16 @@ bool __stdcall Trigger_CheckAndActivate(Trigger* t, void* a, void* b, Cull* c, c
     switch (t->flags & 0x18) {
     case 0: {
         Sphere s(*(const Sphere*)&t->vol);
-        if (!Check(c, s, offset)) return false;
+        if (Check(c, s, offset)) return DoActivate(t, a, b);
+        return false;
     }
-    // A visible sphere shares the unconditional activation path.
     case 0x10:
-        // Keep the original data pointer load separate from the box path.
-        return DoActivate(t, a, *(void* volatile*)&b);
+        return DoActivate(t, a, b);
     case 8: {
         OBB o;
         t->vol.GetOBB(&o);
         if (Check(c, o, offset)) return DoActivate(t, a, b);
-        break;
+        return false;
     }
     }
     return false;

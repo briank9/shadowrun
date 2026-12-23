@@ -1,4 +1,7 @@
-// STATUS: 88.0% - unneeded volatile removed; only the else branch's slot load differs (ours mov ecx,[eax+0xdc]; original mov eax,..; mov ecx,eax)
+// STATUS: MATCH
+// DOES: [Network] Works out which player slots a network client may hear in voice chat, as a bit mask.
+// NOTE: J_ is a no-code join (x ? x : x); it only sets the register of the slot load in the else branch.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void __cdecl Net_LockEnter();             // 0x631550
 void __cdecl Network_CheckLockHoldTime(); // 0x631560
 
@@ -26,7 +29,6 @@ struct GameClient : Netlib::DyconetClient {
     User user;            // +0x48
     char pad_98[0x44];
     int slot;             // +0xdc
-    unsigned Mask() const { return Bit(slot); }
     char pad_e0[0xd0];
     char flag1b0;         // +0x1b0
     char pad_1b1[0x977];
@@ -82,7 +84,7 @@ void Client::SetClientAudioMask()
             }
         } else {
             if (id == *AsId(&g_193f658->user)) {
-                audioMask = g_193f65c->Mask();
+                audioMask = Bit(J_(g_193f65c)->slot);
             }
         }
     }
