@@ -4038,7 +4038,6 @@ retry2_1993	009a5a20	Wwise::Audio_PlayEvent	388	Wwise: COMPILER 1310; main has 1
 retry2_1993	00a405e0	Havok::Xform_SlerpBlend	388	main has 98.5%; 16 versions tried 18-19 Dec
 retry2_1994	00a91d50	Havok::hk_00a91d50	389	main has 15.4%; 4 versions tried 18-19 Dec
 retry2_1994	004b80d0	Obj_CopyRefsFromSources	390	main has 41.0%; 2 versions tried 18-19 Dec
-retry2_1994	00b9f645	Xui_HandleMessage	391	main has 26.9%; 5 versions tried 18-19 Dec; has a switch: info.py now shows every case
 retry2_1995	00a8a070	hkShapeCollectionAgent::ctor_dtor	392	main has 12.0%; 4 versions tried 18-19 Dec
 retry2_1995	00af7690	Havok::hk_00af7690	392	main has 57.9%; 6 versions tried 18-19 Dec; has a switch: info.py now shows every case
 retry2_1995	00b91fa4	Graph_LinkNodes	392	main has 97.4%; 3 versions tried 18-19 Dec
@@ -4126,7 +4125,6 @@ retry2_2023	00ab3270	Havok::hk_00ab3270	429	main has 14.2%; 4 versions tried 18-
 retry2_2023	005a3200	Vec3_AverageOfList	430	main has 16.4%; 6 versions tried 18-19 Dec
 retry2_2024	007a7260	sr::srLightManager::vf01	431	main has 88.3%; 4 versions tried 18-19 Dec
 retry2_2024	009d7460	Wwise::Audio_InitStreamSource	431	Wwise: COMPILER 1310; main has 50.6%; 11 versions tried 18-19 Dec
-retry2_2025	00ab9d30	hkLinearParametricCurve::vf08	431	main has 7.7%; 4 versions tried 18-19 Dec
 retry2_2025	005f55a0	gaia::AIEntity::vf02	434	main has 42.6%; 2 versions tried 18-19 Dec
 retry2_2025	00900070	sr::HUDNavPoint::vf0F	434	main has 84.3%; 5 versions tried 18-19 Dec
 retry2_2026	009bdaf0	Wwise::Obj_CopySnapshotLocked	434	Wwise: COMPILER 1310; main has 8.1%; 11 versions tried 18-19 Dec; has a switch: info.py now shows every case

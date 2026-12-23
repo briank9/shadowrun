@@ -517,3 +517,7 @@ hard_515	00b45780	Havok::hk_00b45780	3428	Havok PARTIAL 99.2% 00b45780_Havok_hk_
 hard_516	004c0b20	FUN_004c0b20	3799	PARTIAL 99.3% 004c0b20_FUN_004c0b20.cpp; 26 bytes unmatched; tries 6; 99.3% _ReadWriteBarrier() before the loops puts the weight stores in place; left: prefetcht0 r scheduled 3 insns early, cmp nRot after the dr/df spill
 hard_517	00b5ba00	Havok::hk_00b5ba00	2259	Havok PARTIAL 98.9% 00b5ba00_Havok_hk_00b5ba00.cpp; 24 bytes unmatched; tries 2; 98.9% (left: lea ecx/edx load order of manifold size / userPlanes, add4 normal y and mul4 normal y x87 operand order, fstp st(0) vs cmp/store order ar
 hard_518	006a7550	Math_TransformVecBlock	4708	PARTIAL 99.7% 006a7550_Math_TransformVecBlock.cpp; 14 bytes unmatched; tries 7; 99.7% relative-branch otherPrevious __declspec(align(16)) (no p1 align hack) fixes all stack slots; 1st Compose order fixed by 8 dead Pad() copies (co
+hard_519	00ab9d30	hkLinearParametricCurve::vf08	431	needs VS2005 RTM (see the notes in the file); main has 7.7%; 4 versions tried 18-19 Dec
+hard_520	00b9f645	Xui_HandleMessage	391	needs VS2005 RTM (see the notes in the file); main has 26.9%; 5 versions tried 18-19 Dec; has a switch: info.py now shows every case
+hard_521	00a803a0	Havok::FUN_00a803a0	980	needs VS2005 RTM (see the notes in the file); main has 40.7%; 4 versions tried 18-19 Dec
+hard_522	00b9011f	Obj_HandleMessageWithTls	1712	needs VS2005 RTM (see the notes in the file); main has 91.2%; 3 versions tried 18-19 Dec; has a switch: info.py now shows every case
