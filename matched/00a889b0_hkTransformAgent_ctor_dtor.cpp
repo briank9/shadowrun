@@ -1,8 +1,6 @@
-// STATUS: 93.0% one instruction out of place: cmp [input+0x10],0 is scheduled after the 5 newB parent/motion/key instructions (original: before them)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
 typedef unsigned int hkpShapeKey;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;   // 0x195b754
@@ -40,7 +38,7 @@ struct hkpCdBody {
     hkpShapeKey m_shapeKey;
     const void* m_motion;
     const hkpCdBody* m_parent;
-    __forceinline hkpCdBody(const hkpCdBody* parent, const hkMotionState* ms) { m_parent = J_(parent); *(const void* volatile*)&m_motion = ms; }
+    __forceinline hkpCdBody(const hkpCdBody* parent, const hkMotionState* ms) { m_parent = J_(parent); m_motion = J_(ms); }
     __forceinline void setShape(const hkpShape* shape, hkpShapeKey key) { m_shapeKey = key; m_shape = shape; }
     __forceinline const hkpShape* getShape() const { return m_shape; }
     __forceinline hkpShapeKey getShapeKey() const { return m_shapeKey; }
@@ -106,7 +104,7 @@ __forceinline hkpTransformAgent::hkpTransformAgent(const hkpCdBody& bodyA, const
     ms = *bodyB.getMotionState();
     ((hkTransformMul&)ms.getTransform()).setMul(bodyB.getMotionState()->m_transform, tB->getTransform());
     hkpCdBody newB(&bodyB, &ms);
-    newB.setShape(childShape, *(const volatile hkpShapeKey*)&bodyB.m_shapeKey);
+    newB.setShape(childShape, newB.m_parent->getShapeKey());
     m_childAgent = input.m_dispatcher->getNewCollisionAgent(newB, bodyA, input, mgr);
 }
 
