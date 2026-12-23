@@ -1,4 +1,4 @@
-// STATUS: 36.8%
+// STATUS: MATCH
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) char* __cdecl strchr(const char*, int);
@@ -24,18 +24,17 @@ struct String {
         if (s) InterlockedIncrement(Rc());
         return *this;
     }
-    __forceinline void Terminate(int pos) {
-        char* buffer = s;
-        if (*Rc() > 1) { Assign(s); buffer = s; }
-        buffer[pos] = 0;
-    }
+    const char* c() const { return s; }
+    __forceinline char* Uniq() { if (*Rc() > 1) Assign(s); return s; }
+    __forceinline char& operator[](int i) { return Uniq()[i]; }
     __forceinline ~String() {
-        if (s && !InterlockedDecrement(Rc())) Mem_FreeOrRelease(Rc(), g_heap);
+        if (s && !InterlockedDecrement(Rc())) HeapFree(Rc());
     }
 };
 struct WString {
     wchar_t* s;
     long* Rc() const { return (long*)((char*)s - 4); }
+    const wchar_t* c() const { return s; }
     __forceinline ~WString() {
         if (s && !InterlockedDecrement(Rc())) HeapFree(Rc());
     }
@@ -52,10 +51,10 @@ struct BufferedFile {
 int CheckBomMarker(BufferedFile*);
 
 struct Def;
-struct Value { char Read(Def*); };
+struct Value { bool Read(Def*); };
 struct Section {
     Value* Find(const WString&);
-    __forceinline char Get(const WString& key, Def* result) {
+    __forceinline bool Get(const WString& key, Def* result) {
         Value* v = Find(key);
         return v ? v->Read(result) : false;
     }
@@ -83,15 +82,11 @@ struct Def {
     int mode, lines;
     Directory list;
     String path, folder;
-    __forceinline Def(const char* name = 0) : mode(0), lines(0) {
+    __forceinline Def() : mode(0), lines(0) {
         dirty = false;
-        if (name) {
-            String file(name);
-            String dir(name);
-            dir.StripToDirectory();
-            path = file;
-            folder = dir;
-        }
+        // dead blocks: the original ctor was link-time inlined as potentially throwing (EH states only, no code)
+        if (false) { String t; throw 0; }
+        if (false) { String t; throw 0; }
     }
     Def(const Def&);
     ~Def();
@@ -113,28 +108,28 @@ void Def::Load(const String& name, int options, void* context)
     char* brace = strchr(path.s, '{');
     if (brace) {
         suffix.Assign(brace);
-        path.Terminate(brace - path.s);
+        path[brace - path.s] = 0;
     }
     folder = path;
     folder.StripToDirectory();
     BufferedFile file;
-    if (FileExists(path.s))
+    if (FileExists(path.c()))
         file.Open(String_AssignFromUtf8(path), 0x80000000, 1, 3, 0x8000000, context, 0);
     mode = CheckBomMarker(&file);
     Process(&file, 0, 0, 0, mode);
     dirty = false;
     if (lines == 1 && !list.count) {
-        if (Debug_Report(L"%s is missing or empty!", String_AssignFromUtf8(name).s))
+        if (Debug_Report(L"%s is missing or empty!", String_AssignFromUtf8(name).c()))
             __debugbreak();
     }
     if (suffix.s) {
         Def current(*this);
         while (strnlen(suffix.s, 0x7fffffff) > 0) {
-            String section;
             String key;
-            char* end = strchr(suffix.s, '}') + 1;
-            String rest(end);
-            *end = 0;
+            String section;
+            char* end = strchr(suffix.s, '}');
+            String rest(end + 1);
+            end[1] = 0;
             section.Assign(suffix.s + 2);
             char* split = strchr(section.s, ']');
             key.Assign(split + 1);
@@ -143,8 +138,8 @@ void Def::Load(const String& name, int options, void* context)
 
             Def next;
             Section* entry = current.list.Get(String_AssignFromUtf8(section));
-            if (!entry) break;
-            if (!entry->Get(String_AssignFromUtf8(key), &next)) break;
+            if (!entry) return;
+            if (!entry->Get(String_AssignFromUtf8(key), &next)) return;
             current = next;
             suffix = rest;
         }
