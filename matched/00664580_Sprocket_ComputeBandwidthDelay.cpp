@@ -1,4 +1,4 @@
-// STATUS: 87.2%
+// STATUS: 91.5% hi of the pop-time diff as its own volatile local gives the 0x1c frame; VOL_(result) = 0 (on the already volatile result) places the store before fistp; left: slot order (orig from bottom cw+dlo, dhi, result, ts, now; ours cw, result, ts, dlo+dhi): dlo/dhi need more uses than result, 8-byte d never moves
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -53,6 +53,7 @@ template<class T> inline const T& Max(const T& a, const T& b) { return a > b ? a
         GetCS()->Leave(); \
     }
 
+template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
 // FUNCTION: 00664580
 unsigned SimQueue::ComputeBandwidthDelay()
 {
@@ -76,7 +77,7 @@ unsigned SimQueue::ComputeBandwidthDelay()
         w_timeGetTime(&now);
         unsigned n = (unsigned)(pkt->bits + 7) >> 3;
         unsigned have = (unsigned)bytesF;
-        result = 0;
+        VOL_(result) = 0;
         if (n > have) {
             unsigned tt = (unsigned)((float)(n - have) / rate * 1000.0);
             volatile unsigned t = tt;
@@ -89,10 +90,9 @@ unsigned SimQueue::ComputeBandwidthDelay()
         if (ts.time > now.time) {
             unsigned dt = ts.time - now.time;
             {
-                TimeStamp d;
-                d.hi = 0;
-                d.time = dt;
-                result = Max(*(unsigned*)&result, d.time);
+                volatile unsigned dhi = 0;
+                unsigned dlo = dt;
+                result = Max(*(unsigned*)&result, dlo);
             }
             LAZYLOG(g_simLogB, l)
             int lv = l->cfg->level;

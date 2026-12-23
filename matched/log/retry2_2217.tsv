@@ -1,0 +1,1 @@
+0081f470	100.0	2600	50	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 87.4%: MATCH; natural member-order body + inline recs.resize(7, Rec(1.0f)) + the 2.0f group cc..e0 as a member struct whose ctor zero-inits all 6 fields (dead stores, gives zero xmm0) + ref-form pins on field_ac and field_b4; constcheck OK
