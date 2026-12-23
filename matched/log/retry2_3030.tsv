@@ -1,0 +1,1 @@
+00adb4e0	99.4	10800	37	/O2 /Gy /GS-	improved from 4.5%: 15 instructions differ in the entity loop (slots of e and entityIndex swapped, cEnd in eax not ecx, sub edi one place late); seconds is an estimate, compiles counts batches
