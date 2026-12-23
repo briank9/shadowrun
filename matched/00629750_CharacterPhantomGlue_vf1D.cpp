@@ -1,69 +1,62 @@
-// FUNCTION: 0x00629750
-// STATUS: 13.9% (draft partial; Havok CharacterPhantomGlue vf1D)
+// STATUS: MATCH
+// NOTE: AddMul takes the same scale twice (s, r); makes no code, sets the operand order of the y term.
 // FLAGS: /O2 /Gy /arch:SSE2
-
 #include <math.h>
-
-struct __declspec(align(16)) Vec4 { float x, y, z, w; };
-struct Vec3 { float x, y, z; };
-
-struct Proxy {
-    bool isActive();
-    void vf1D(const float* a, Vec3 b, unsigned char c, float d);
+struct Vec3 { float x, y, z; __forceinline Vec3() {} __forceinline Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };
+static float kEps = 0.0001f;
+__forceinline bool IsZero(float v) { return fabsf(v) <= kEps; }
+struct __declspec(align(16)) Vec4 {
+    float x, y, z, w;
+    __forceinline Vec4() {}
+    __forceinline Vec4(const Vec4& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
+    __forceinline void Mul(double s) { x = (float)(x * s); y = (float)(y * s); z = (float)(z * s); w = (float)(w * s); }
+    __forceinline void MulF(float s) { x = x * s; y = y * s; z = z * s; w = w * s; }
+    __forceinline void AddMul(float s, float r, const Vec4& v) { x = s * v.x + x; y = r * v.y + y; z = s * v.z + z; w = s * v.w + w; }
+    __forceinline float LenSq() const { return x * x + y * y + z * z; }
 };
-
-struct CharCtrl {
-    Vec4* getLinearVelocity();
-    void setLinearVelocity(const Vec4* v);
+void __cdecl Vec3ToVec4(Vec4* out, const Vec3* in);        // 0x609fd0
+void __cdecl Vec4ToVec3(Vec3* out, const Vec4* in);        // 0x609fb0
+struct GrappleCtrl {                                       // +0x8c
+    bool IsActive();                                       // 0x61b230
+    void SetVelocity(const Vec3& v, bool clamp, float maxSpeed);              // 0x61fc80
+    void MoveTo(const Vec3& v, Vec3 extra, bool clamp, float maxSpeed);       // 0x61fd90
+    void AddVelocity(const Vec3& v, float maxSpeed);                          // 0x61fa40
 };
-
-extern void __cdecl Struct_CopyWithZeroTail(Vec4* dst, const float* src);
-extern void __cdecl Vec3_Copy(Vec3* dst, const Vec4* src);
-
+struct CharacterProxy {                                    // +0x48
+    const Vec4& getLinearVelocity() const;                 // 0xb58ff0
+    void setLinearVelocity(const Vec4& v);                 // 0xb59000
+};
 struct CharacterPhantomGlue {
     char pad0[0x48];
-    CharCtrl* m_ctrl;     // 0x48
-    char pad1[0x20];
-    Vec3 m_vel;           // 0x6c
-    char pad2[0x10];
-    float m_scale;        // 0x88
-    Proxy* m_proxy;       // 0x8c
-
-    void vf1D(const float* dir, Vec3 extra, unsigned char clampFlag, float maxSpeed);
+    CharacterProxy* m_proxy;
+    char pad4c[0x20];
+    Vec3 m_velocity;                                       // +0x6c
+    char pad78[0x10];
+    float m_invMass;                                       // +0x88
+    GrappleCtrl* m_grapple;                                // +0x8c
+    void vf1B(const Vec3& v, bool clamp, float maxSpeed);
+    void vf1D(const Vec3& v, Vec3 extra, bool clamp, float maxSpeed);
+    void vf19(const Vec3& v, float maxSpeed);
 };
-
-void CharacterPhantomGlue::vf1D(const float* dir, Vec3 extra, unsigned char clampFlag, float maxSpeed) {
-    if (m_proxy && m_proxy->isActive()) {
-        m_proxy->vf1D(dir, extra, clampFlag, maxSpeed);
-        return;
-    }
-    Vec4 v;
-    Struct_CopyWithZeroTail(&v, dir);
-    v.x = (float)((double)v.x * 0.9);
-    v.y = (float)((double)v.y * 0.9);
-    v.z = (float)((double)v.z * 0.9);
-    v.w = (float)((double)v.w * 0.9);
-
-    Vec4* cur = m_ctrl->getLinearVelocity();
-    Vec4 out;
-    out.x = (float)((double)m_scale * (double)v.x + (double)cur->x);
-    out.y = (float)((double)m_scale * (double)v.y + (double)cur->y);
-    out.z = (float)((double)m_scale * (double)v.z + (double)cur->z);
-    out.w = (float)((double)m_scale * (double)v.w + (double)cur->w);
-
-    if (clampFlag) {
-        float lenSq = (float)((double)out.y * (double)out.y + (double)out.x * (double)out.x + (double)out.z * (double)out.z);
-        if ((float)fabs((double)lenSq) > 0.0001f) {
-            float len = (float)sqrt((double)lenSq);
-            if (len > maxSpeed) {
-                float s = (float)((double)maxSpeed / (double)len);
-                out.x = (float)((double)out.x * (double)s);
-                out.y = (float)((double)out.y * (double)s);
-                out.z = (float)((double)out.z * (double)s);
-                out.w = (float)((double)out.w * (double)s);
+// FUNCTION: 00629750
+void CharacterPhantomGlue::vf1D(const Vec3& v, Vec3 extra, bool clamp, float maxSpeed) {
+    bool active = m_grapple && m_grapple->IsActive();
+    if (!active) {
+        Vec4 add;
+        Vec3ToVec4(&add, &v);
+        add.Mul(0.9f);
+        Vec4 vel(m_proxy->getLinearVelocity());
+        vel.AddMul(m_invMass, m_invMass, add);
+        if (clamp) {
+            float lenSq = vel.LenSq();
+            if (!IsZero(lenSq)) {
+                float len = sqrtf(lenSq);
+                if (len > maxSpeed) vel.MulF(maxSpeed / len);
             }
         }
+        m_proxy->setLinearVelocity(vel);
+        Vec4ToVec3(&m_velocity, &vel);
+    } else {
+    m_grapple->MoveTo(v, extra, clamp, maxSpeed);
     }
-    m_ctrl->setLinearVelocity(&out);
-    Vec3_Copy(&m_vel, &out);
 }

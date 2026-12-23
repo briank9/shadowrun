@@ -1,5 +1,5 @@
+// STATUS: MATCH
 // FUNCTION: 0x0062c4f0
-// STATUS: 73.3% (CharacterPhantomGlue::vf27 626/626B, SSE2 double-promoted)
 // FLAGS: /O2 /Gy /arch:SSE2
 
 struct __declspec(align(16)) Vec4 {
@@ -76,7 +76,7 @@ struct CharacterPhantomGlue {
 };
 
 void CharacterPhantomGlue::vf27(BodyInfo* body, RayOut* out, RayIn* in, void* extra) {
-    TargetObj* target = body->m_target;
+    TargetObj* __restrict target = body->m_target;
     if (!target) return;
 
     __declspec(align(16)) Transform t;

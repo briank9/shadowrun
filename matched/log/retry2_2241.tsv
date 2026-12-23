@@ -1,0 +1,1 @@
+00629a00	MATCH	149	112	-	from 13.5%: Vec3 copy then AddMul, static epsilon and zero vectors, abs through an int, double ratio cast to float
