@@ -4,6 +4,26 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2543: retry2 2212,2532,2587,2666,2685,2735,2745: 7 of 7 matched
+
+- The original has `lea ebx,[esi-N]` for the element pointer and `add esi,size` before the last call: the index is advanced before that call, `n++; s.setup(...)`. This took 00b38ed0 from about 20% to 74%.
+- `mov eax,[eax+4]; push eax` (same register) where ours takes a new one: the value goes through an inline wrapper's parameter, such as `sameStr(a, b)` around strCmp, or `getWithDefault` of hkPointerMap/hkStringMap around the out-of-line base.
+- A static helper that gets an argument on the stack where ours uses a register: take the parameter's address in the helper (`T** p = &param;`). That moved 00b55c20 from 49% to 99.4%.
+- `mov byte [x],bl` instead of an immediate 0: declare the loop counter (`int i = 0;`) before that store.
+- Base/index order: try a `T*& items = arr.m_data;` just before the loop, or a helper that takes the array by pointer and binds a reference inside.
+- The offset a loop pointer is anchored at can depend on a named copy: writing `s.out->normal` directly, without `cp = s.out`, moved it from +0x140 to +0x138 (00b38ed0, 74.6% to 100%).
+- Two objects that share a stack slot in ours but not in the original: remove the extra `{ }` block, so the later one lives at function scope (hkOArchive in 00b4a1d0).
+
+## PR 2542: retry2 2370,2440,2807,2825,2858: 2 matches, 3 improved
+
+- MOPP VM diagonal cases: write the bounds before the sums (`hi = pc[1]*2; lo = pc[2]*2; val = ...; ext = ...`). One permutation out of 24 gave the exact registers in both VMs.
+- For the last swapped register pair or lea operand order, put `J_(x)` (`x ? x : x`) on one leaf: the first byte of a 24-bit read, or one addend of a sum.
+- Read the byte table of a switch for empty cases. Opcode 13 (`pc += 5`) only showed up as a missing jump table entry.
+- `/QIfist` always gives `fistp qword`, for every cast type and optimization level tried. All hkToIntFast functions therefore stay partial without inline asm. They can still reach about 86%: put the vectors in one struct, or the scalars in padded one-field structs, so all other slots line up.
+- Take local struct layouts from matched neighbours. The `Contact` struct of 00b01f00 (pointA, pointB, normal, sign, distance, featureA) took 00b03200 from about 14% to 66% at once.
+- A float copied through a temp slot (`fld [a]; fstp [t]; fld [t]`) came from an inline by-value argument that repeats a negation: write `-c.sign` again at the call, not a saved variable.
+- `goto next` instead of `continue` can fix the order of the fstp cleanup blocks.
+
 ## PR 2541: retry2 2549,2593,2603,2653,2693,2718,2731: 4 matches, 3 improved
 
 - An index read through an inline getter or named copy (`arr[sel.Index()]`) is evaluated before the inlined constructor stores of a later argument. `arr[sel.value]` directly is evaluated after them (00768cd0).
