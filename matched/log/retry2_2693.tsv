@@ -1,0 +1,1 @@
+00768cd0	100.0	600	327	/O2 /Gy /EHsc /arch:SSE2	improved from 72.0%: MATCH. The array index goes through an inline getter (selected.Index()), and the cases are written in the order 0, 2, 4, which puts the shared call tail in case 2. Seconds and compiles estimated

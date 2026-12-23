@@ -1,4 +1,5 @@
-// STATUS: 72.0% final switch transform store scheduling and call tail sharing
+// STATUS: MATCH
+// DOES: [Objects] Ends a capture-the-flag round: pays the elimination or capture award with its time bonus, sets the winning team and plays the matching result effect.
 extern const float g_zeroF;
 extern const float g_oneF;
 struct Vec3 {
@@ -27,6 +28,8 @@ struct Pair {
 struct TeamId {
   int value;
   explicit TeamId(int value);
+  int Index() const { return value; }
+
   bool IsTypeOne(const TeamId&) const; // 0x4e9f30
   bool IsTypeTwo(const TeamId&) const; // 0x4e9f90
 };
@@ -130,18 +133,14 @@ int srGameTypeCTF::vf6C() {
     }
     Report(next, selected.value);
     switch (next) {
-    case 4: {
-      Play(result4[selected.value], Transform(Vec3(0.0f,0.0f,0.0f)));
+    case 0:
+      Play(result0[selected.Index()], Transform(Vec3(0.0f,0.0f,0.0f)));
       break;
-    }
-    case 2: {
-      Play(result2[selected.value], Transform(Vec3(0.0f,0.0f,0.0f)));
+    case 2:
+      Play(result2[selected.Index()], Transform(Vec3(0.0f,0.0f,0.0f)));
       break;
-    }
-    case 0: {
-      Play(result0[selected.value], Transform(Vec3(0.0f,0.0f,0.0f)));
-      break;
-    }
+    case 4:
+      Play(result4[selected.Index()], Transform(Vec3(0.0f,0.0f,0.0f)));
     }
   }
   return next;

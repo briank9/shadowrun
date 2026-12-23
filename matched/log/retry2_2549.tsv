@@ -1,0 +1,1 @@
+00731e50	100.0	600	363	/O2 /Gy /EHsc /arch:SSE2	improved from 79.0%: MATCH. scaleX = Min(scaleX, scaleY) stored back into scaleX, w before h, and a real if (wide) h = ... instead of the conditional expression. Seconds and compiles estimated

@@ -1,153 +1,191 @@
-// FUNCTION: 006262e0
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Saves a ragdoll to the stream: resets it to the simulated state, writes its Havok physics data as a packfile, then the per-bone collision data and all state fields.
+// NAME: Havok::RagDoll::Serialize
+// NOTE: the empty bone scan holds two dead debug prints. They emit no code, but the original unwind table has two unused states there; their real wording is unknown.
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+extern unsigned long g_hkThreadMemoryTls;                  // 0x195b754
 
-struct Stream_6262e0 {
-    virtual void vf00();
-    virtual void vf01();
-    virtual void vf02();
-    virtual void vf03();
-    virtual void vf04();
-    virtual void vf05();
-    virtual void vf06();
-    virtual void write(const void* data, int size);
+struct hkThreadMemory {
+    char pad0[0x34];
+    int m_maxFree;                                         // +0x34
+    char pad38[0x48 - 0x38];
+    void* m_freeHead;                                      // +0x48
+    int m_freeCount;                                       // +0x4c
+    void deallocateChunk(void* p, int bytes, int tag);     // 0xa49ce0
+    void onRowFull(int row, void* p);                      // 0xa49bd0
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+    __forceinline void free(void* p) {
+        if (m_freeCount >= m_maxFree) onRowFull(2, 0);
+        ++m_freeCount;
+        *(void**)p = m_freeHead;
+        m_freeHead = p;
+    }
 };
 
-struct SaveCtx_6262e0 {
-    char pad0[0xc];
-    int m_mode;
-};
-
-struct MemBuf_6262e0 {
-    void* m_data;
+struct hkArrayChar {
+    char* m_data;
     int m_size;
-    int m_cap;
-    MemBuf_6262e0() : m_data(0), m_size(0), m_cap(0x80000000) {}
+    int m_capacityAndFlags;
+    hkArrayChar() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+    ~hkArrayChar() {
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            int bytes = m_capacityAndFlags & 0x3fffffff;
+            hkThreadMemory::getInstance().deallocateChunk(m_data, bytes, 0x15);
+        }
+    }
+    void operator delete(void* p) { hkThreadMemory::getInstance().free(p); }
 };
 
-struct Writer_6262e0 {
-    char pad[0x80];
-    Writer_6262e0();
-    ~Writer_6262e0();
-    void setObject(void* obj, void* cls, int flags);
-    void save(void* stream, void* opts);
+struct hkReferencedObject {
+    unsigned short m_memSize, m_refCount;
+    hkReferencedObject() : m_refCount(1) {}
+    virtual ~hkReferencedObject() {}
+};
+struct hkStreamWriter : hkReferencedObject {};
+struct hkArrayStreamWriter : hkStreamWriter {
+    hkArrayChar* m_arr;
+    int m_offset;
+    int m_owner;
+    hkArrayStreamWriter(hkArrayChar* arr, int owner);      // 0x61cce0
+    virtual ~hkArrayStreamWriter() { if (m_owner == 0) delete m_arr; }
 };
 
-struct RagDoll_6262e0 {
-    char pad00[0x14];
-    void* m_ragdollData;
+struct hkStructureLayout { unsigned value; hkStructureLayout(); };   // 0xb465e0
+struct hkPackfileOptions {
+    int m_userTag;
+    hkStructureLayout m_layout;
+    bool m_writeMetaInfo;
+    int m_contentsVersion;
+    hkPackfileOptions() : m_userTag(0), m_writeMetaInfo(true), m_contentsVersion(0) {}
+};
+struct hkClass { int data; };
+extern hkClass g_ragdollClass;                             // 0x19868dc
+struct __declspec(align(8)) hkBinaryPackfileWriter {
+    int data[0xa8 / 4];
+    hkBinaryPackfileWriter();                              // 0xb49f70
+    ~hkBinaryPackfileWriter();                             // 0xb49f90
+    void setContents(void* object, const hkClass& klass, void* callback);     // 0xb4c670
+    int save(hkStreamWriter* stream, const hkPackfileOptions& options);  // 0xb4b2e0
+};
+
+struct Stream {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5(); virtual void v6();
+    virtual void Write(const void* data, int size);
+};
+struct Header { char pad0[0xc]; int mode; };
+struct IntArray { int* data; int size; };
+Stream& operator<<(Stream& s, const IntArray& a);          // 0x4b8ad0
+struct World;
+extern World* g_world;                                     // 0x12790c4
+
+struct __declspec(align(16)) Vector4 { float x, y, z, w; };
+void Vector4_Set(Vector4* out, const float* v);            // 0x609fd0
+struct Collidable;
+struct Body { char pad0[8]; int motion; char padc[4]; Collidable* collidable; };
+void WriteCollidable(Stream* s, Collidable* c);            // 0x62e150
+struct SkeletonData { char pad0[0x10]; int boneCount; };
+struct Skeleton { char pad0[8]; Body** bodies; char padc[0x20 - 0xc]; SkeletonData* data; Collidable* Coll(int i) const { Body* b = bodies[i]; return b->collidable; } int Count() const { return data->boneCount; } };
+struct Owner { char pad0[0x6c]; float position[3]; };
+
+__forceinline void WriteBlock(Stream* s, const hkArrayChar& a) { s->Write(a.m_data, a.m_size); }
+struct Text { char* s; Text(Body* b); ~Text(); };
+void Print(const Text& t);
+namespace Havok {
+struct BaseObject { void vf02(Stream* s, Header* h); };    // 0x46df80
+struct RagDoll : BaseObject {
+    char pad0[0x14];
+    void* physicsData;                                     // +0x14
     int pad18;
-    void* m_skel;
-    char pad20[0x20];
-    float m_q[4];
+    Skeleton* skeleton;                                    // +0x1c
+    char pad20[0x40 - 0x20];
+    Vector4 velocity;                                      // +0x40
     char pad50[0x10];
-    unsigned char m_flag60;
-    unsigned char pad61;
-    unsigned char m_flag62;
-    char pad63[0x9];
-    float m_f6c;
-    float m_f70;
-    float m_f74;
-    float m_f78;
+    bool flag60, flag61, flag62;
+    char pad63[9];
+    float f6c, f70, f74, f78;
     int pad7c;
-    float m_f80;
-    float m_f84;
-    float m_f88;
-    float m_f8c;
+    float f80, f84, f88, f8c;
     char pad90[0x10];
-    int m_a0, m_a4, m_a8, m_ac, m_b0, m_b4, m_b8, m_bc, m_c0, m_c4, m_c8, m_cc;
-    char padd0[0x8];
-    void* m_d8;
-    int m_dc, m_e0, m_e4;
-    char pade8[0x14];
-    int m_fc, m_100, m_104;
-    int pad108;
-    int m_10c;
-    int m_110;
-    int pad114;
-    int m_118;
-
-    void Base_vf02(Stream_6262e0* stream, SaveCtx_6262e0* ctx);
-    void Helper_6217e0(int val);
-    void Helper_621cd0(int val, int a, int b, int c);
-    void vf02(Stream_6262e0* stream, SaveCtx_6262e0* ctx);
+    int fa0, fa4, fa8, fac, fb0, fb4, fb8, fbc, fc0, fc4, fc8, fcc;
+    char padd0[8];
+    Owner* owner;                                          // +0xd8
+    IntArray arrayDC, arrayE4;
+    char padec[0xfc - 0xec];
+    IntArray arrayFC, array104;
+    int f10c, f110, pad114;
+    int state;                                             // +0x118
+    void RefreshChildrenState(World* w);                   // 0x6217e0
+    void ApplyStateTransition(World* w, int newState, bool change, int force); // 0x621cd0
+    void vf02(Stream* s, Header* h);
 };
 
-void __cdecl WriteVec_4b8ad0(Stream_6262e0* s, void* p);
-void __cdecl WriteItem_62e150(Stream_6262e0* s, void* p);
-void __cdecl Convert_609fd0(void* dst, void* src);
-
-extern int g_val_12790c4;
-extern void* g_cls_19868dc;
-
-void RagDoll_6262e0::vf02(Stream_6262e0* stream, SaveCtx_6262e0* ctx) {
-    Base_vf02(stream, ctx);
-    if (ctx->m_mode > 0) {
-        return;
-    }
-    int savedMode = m_118;
-    int gval = g_val_12790c4;
-    if (m_skel) {
-        m_flag62 = 0;
-        m_f70 = 0.0f;
-        m_f6c = 0.0f;
-        m_f80 = 0.0f;
-        m_f88 = 0.0f;
-        m_f84 = 1.0f;
-        m_f8c = 1.0f;
-        m_flag60 = 1;
-        m_f74 = 0.0f;
-        m_f78 = 0.0f;
-        char tmp[16];
-        Convert_609fd0(tmp, (char*)m_d8 + 0x6c);
-        int* sk = (int*)m_skel;
-        int* sub = (int*)sk[0x20 / 4];
-        int n = sub[0x10 / 4];
-        for (int i = 0; i < n; ++i) {}
-        int* arr = (int*)sk[0x8 / 4];
-        int* first = (int*)arr[0];
-        if (!first || first[2] == 0) {
-            m_q[3] = 0.0f;
-            m_q[2] = 0.0f;
-            m_q[1] = 0.0f;
-            m_q[0] = 0.0f;
+// FUNCTION: 006262e0
+void RagDoll::vf02(Stream* s, Header* h)
+{
+    BaseObject::vf02(s, h);
+    if (h->mode <= 0) {
+        int oldState = state;
+        union { World* world; int size; };                 // one stack slot for both
+        world = g_world;
+        if (skeleton) {
+            flag62 = false;
+            f6c = f70 = 0.0f;
+            f80 = 0.0f;
+            f88 = 0.0f;
+            f84 = 1.0f;
+            f8c = 1.0f;
+            flag60 = true;
+            f74 = 0.0f;
+            f78 = 0.0f;
+            Vector4 position;
+            Vector4_Set(&position, owner->position);
+            for (int i = 0; i < skeleton->Count(); ++i) {
+                if (false) {                               // see NOTE at the top
+                    Print(Text(skeleton->bodies[i]));
+                    Print(Text(skeleton->bodies[i]));
+                }
+            }
+            Body* root = skeleton->bodies[0];
+            if (!root || !root->motion)
+                velocity.x = velocity.y = velocity.z = velocity.w = 0.0f;
         }
-    }
-    m_118 = 3;
-    Helper_6217e0(gval);
+        state = 3;
+        RefreshChildrenState(world);
 
-    Writer_6262e0 writer;
-    writer.setObject(m_ragdollData, g_cls_19868dc, 0);
-    MemBuf_6262e0 buf;
-    writer.save(&buf, 0);
-    int sz = buf.m_size;
-    stream->write(&sz, 4);
-    stream->write(buf.m_data, buf.m_size);
-    WriteVec_4b8ad0(stream, &m_dc);
-    WriteVec_4b8ad0(stream, &m_e4);
-    stream->write(&m_110, 4);
-    stream->write(&m_10c, 4);
-    if (m_skel) {
-        int* sk = (int*)m_skel;
-        int* sub = (int*)sk[0x20 / 4];
-        for (int i = 0; i < sub[0x10 / 4]; ++i) {
-            int* arr = (int*)sk[0x8 / 4];
-            int* elem = (int*)arr[i];
-            WriteItem_62e150(stream, (void*)elem[4]);
-        }
+        hkBinaryPackfileWriter writer;
+        writer.setContents(physicsData, g_ragdollClass, 0);
+        hkPackfileOptions options;
+        hkArrayChar buffer;
+        hkArrayStreamWriter out(&buffer, 1);
+        writer.save(&out, options);
+        size = out.m_arr->m_size;
+        s->Write(&size, 4);
+        int count = out.m_arr->m_size;
+        const char* text = out.m_arr->m_data;
+        s->Write(text, count);
+        *s << arrayDC;
+        *s << arrayE4;
+        s->Write(&f110, 4);
+        s->Write(&f10c, 4);
+        for (int i = 0; i < skeleton->data->boneCount; ++i)
+            WriteCollidable(s, skeleton->Coll(i));
+        *s << arrayFC;
+        *s << array104;
+        s->Write(&fa8, 4);
+        s->Write(&fb4, 4);
+        s->Write(&fac, 4);
+        s->Write(&fb0, 4);
+        s->Write(&fa0, 4);
+        s->Write(&fa4, 4);
+        s->Write(&fb8, 4);
+        s->Write(&fbc, 4);
+        s->Write(&fc0, 4);
+        s->Write(&fc4, 4);
+        s->Write(&fc8, 4);
+        s->Write(&fcc, 4);
+        ApplyStateTransition(g_world, oldState, false, 1);
     }
-    WriteVec_4b8ad0(stream, &m_fc);
-    WriteVec_4b8ad0(stream, &m_104);
-    stream->write(&m_a8, 4);
-    stream->write(&m_b4, 4);
-    stream->write(&m_ac, 4);
-    stream->write(&m_b0, 4);
-    stream->write(&m_a0, 4);
-    stream->write(&m_a4, 4);
-    stream->write(&m_b8, 4);
-    stream->write(&m_bc, 4);
-    stream->write(&m_c0, 4);
-    stream->write(&m_c4, 4);
-    stream->write(&m_c8, 4);
-    stream->write(&m_cc, 4);
-    Helper_621cd0(g_val_12790c4, savedMode, 0, 1);
+}
 }

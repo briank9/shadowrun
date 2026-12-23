@@ -1,4 +1,5 @@
-// STATUS: 65.8% - unneeded volatile removed
+// STATUS: 97.3% - full length; one zero register (esi for ebx) in the second handle check and three register names after it
+// DOES: [Network] Collects a character's visible state (movement direction, posture flags, weapon numbers) and, when it changed since the last send, packs it into the update stream.
 #include <math.h>
 #include <string.h>
 #pragma intrinsic(memset, fabs)
@@ -30,7 +31,6 @@ __forceinline Obj* ResolvePre(HandleEntry* p, unsigned h) {
   if (a == b) return e.obj;
   return 0;
 }
-
 struct Target {
   char pad_0[0x50];
   unsigned char f50;
@@ -114,7 +114,7 @@ struct Context;
 namespace sr {
 struct BipedVisualUpdate {
   char pad0[0x70];
-  int q[16];
+  int q[8];
   char pad90[0x198 - 0x90];
   Bitstream bs;
   char pad1b0[0x1d4 - 0x1b0];
@@ -180,14 +180,16 @@ void BipedVisualUpdate::vf03(Context* ctx)
   cur.bit9 = b9;
   cur.any = cur.bit7 | cur.bit8 | cur.bit9;
   unsigned* ph = &hn[b->hidx];
-  b = (Biped*)ResolvePre(&g_HandleTable[*ph & 0xffff], *ph);
+  b = (Biped*)ResolvePre(&g_HandleTable[*ph & 0xffff], *(volatile unsigned*)ph);
   if (b) {
     Target* t = (Target*)b;
     cur.active = t->IsActiveOrReady();
     if (cur.active) {
       cur.t0 = t->GetNested();
-      cur.t1 = t->GetActiveIndex();
-      cur.t2 = t->f50;
+      unsigned char idx = t->GetActiveIndex();
+      unsigned char lv = t->f50;
+      cur.t1 = idx;
+      cur.t2 = lv;
     }
   } else {
     cur.active = false;

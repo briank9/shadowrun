@@ -1,8 +1,8 @@
-// STATUS: 64.3%
+// STATUS: MATCH
+// DOES: [Effects] Emits new trail particles into the ring buffer: places each one, computes its opacity and size, lets the shape class adjust it and extends the smoothed trail curve.
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, unsigned dstSize, const void* src, unsigned count);
 
 struct Vec3 { float x, y, z; Vec3() {} Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };
-inline const Vec3* Addr(const Vec3& v) { return &v; }
 struct Vec4 {
   float x, y, z, w;
   Vec4() {}
@@ -27,13 +27,11 @@ struct Particle {
 struct Sample {
   Vec4 a;            // 0x00
   float b[7];        // 0x10
+  int pad_2c;
   Sample() {}
+  static __forceinline void Quad(float* d, const float* f) { d[0] = f[0]; d[1] = f[1]; d[2] = f[2]; d[3] = f[3]; }
   void Blend(const Sample* prev, const Vec4* q);   // 0x6ac770
-  Sample& operator=(const Sample& o) {
-    b[0] = o.b[0]; b[1] = o.b[1]; b[2] = o.b[2]; b[3] = o.b[3]; b[4] = o.b[4]; b[5] = o.b[1]; b[6] = o.b[6];
-    a.x = o.a.x; a.y = o.a.y; a.z = o.a.z; a.w = o.a.w;
-    return *this;
-  }
+  Sample& operator=(const Sample& o) { Quad(b, o.b); b[4] = o.b[4]; b[5] = o.b[5]; b[6] = o.b[6]; Quad(&a.x, &o.a.x); return *this; }
 };
 
 struct __declspec(align(16)) Ctx {
@@ -56,7 +54,7 @@ struct State {
   unsigned short normalOffs;  // 0x146
   char pad_148[0x160 - 0x148];
   Sample sample;              // 0x160
-  char pad_18c[0x214 - 0x18c];
+  char pad_190[0x214 - 0x190];
   unsigned short emitted;     // 0x214
   unsigned short head;        // 0x216
   unsigned short tail;        // 0x218
@@ -156,17 +154,19 @@ void Trail::vf11(const Ctx* src, State* s, Args* a) {
     p->alpha = t * a->scale * p->life;
     float v = p->alpha;
     if (v < 0.0f) v = 0.0f;
-    else if (v > 0.999999) v = 0.999999f;
+    else if (v > (double)0.999999f) v = 0.999999f;
     p->alpha = v;
-    counter++;
     ctx.alpha = v;
+    counter++;
     ctx.age = (float)counter;
     p->size = em->sizeCurve->Eval(&ctx);
+    Vec3* ps = &p->pos;
+    Vec3* nr = &p->normal;
     if (sh->tree->IsAncestorOf(g_root)) {
-      Vec3 tmp(a->dirLocal);
-      sh->Shape(&ctx, s, p, &p->pos, &p->normal, 1, a->scale, &tmp);
+      Vec3 loc(a->dirLocal);
+      sh->Shape(&ctx, s, p, ps, nr, 1, a->scale, &loc);
     } else {
-      sh->Shape(&ctx, s, p, &p->pos, &p->normal, 1, a->scale, a->dir);
+      sh->Shape(&ctx, s, p, ps, nr, 1, a->scale, a->dir);
     }
     if (sh->buildBasis) {
       Vec3 nrm(p->normal);
