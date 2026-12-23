@@ -1,79 +1,79 @@
-// STATUS: 3.8% x87 structure matches the stage logic; prologue (push ebp / and esp,-0x10 / 0x24 frame) and local slot order still differ
-// FLAGS: /O2 /Gy /EHsc
-// Math_ClosestPointsSegments: closest points between two segments (x87 float math), returns a case code.
-// FUNCTION: 00af8be0
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
+// NAME: hkCollideTriangleUtil::closestLineSegLineSeg
+// DOES: [Physics] Finds the closest points of two line segments and reports which segment ends they fall on.
+// Stock Havok, declared in hkpCollideTriangleUtil.h (HK 5.1). Same block as in 00af9fa0.
 #include <math.h>
-
-unsigned int Math_ClosestPointsSegments(float* p1, float* d1, float* p2, float* d2, float* out) {
-  float wx = p2[0] - p1[0];
-  float wy = p2[1] - p1[1];
-  float wz = p2[2] - p1[2];
-  float b = d1[0] * d2[0] + d1[1] * d2[1] + d1[2] * d2[2];
-  float c = wx * d1[0] + wy * d1[1] + wz * d1[2];
-  float f = wx * d2[0] + wy * d2[1] + wz * d2[2];
-  float a = d1[0] * d1[0] + d1[1] * d1[1] + d1[2] * d1[2];
-  float e = d2[0] * d2[0] + d2[1] * d2[1] + d2[2] * d2[2];
-  float D = fabsf(e * a - b * b);
-  float s = e * c - f * b;
-  unsigned int code;
-
-  if (s * D < D * D) {
-    if (!(s <= 0.0f)) {
-      if (D <= (b * b + e * a) * 9.536743e-07f) {
-        code = 1;
+typedef float hkReal;
+#define HK_REAL_EPSILON 1.192092896e-07f
+struct hkMath {
+    static __forceinline hkReal fabs(hkReal r) { return ::fabsf(r); }
+};
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
+    __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal r) { x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+    __forceinline hkReal lengthSquared3() const { return this->dot3(*this); }
+};
+struct ClosestLineSegLineSegResult {
+    hkVector4 m_closestPointA;
+    hkVector4 m_closestAminusClosestB;
+    hkReal m_distanceSquared;
+};
+// FUNCTION: 00af8be0
+int closestLineSegLineSeg(const hkVector4& A, const hkVector4& dA, const hkVector4& B, const hkVector4& dB, ClosestLineSegLineSegResult& result)
+{
+    int flags;
+    hkReal dAdB;
+    hkReal dAr, dBr;
+    {
+        hkVector4 r;
+        r.setSub4(B, A);
+        dAdB = dA.dot3(dB);
+        dAr = dA.dot3(r);
+        dBr = dB.dot3(r);
+    }
+    hkReal lenA2 = dA.lengthSquared3();
+    hkReal lenB2 = dB.lengthSquared3();
+    hkReal det = hkMath::fabs(lenA2 * lenB2 - dAdB * dAdB);
+    hkReal s = dAr * lenB2 - dBr * dAdB;
+    if (s * det >= det * det) {
+        flags = 1;
         s = 1.0f;
-      } else {
-        s = s / D;
-        code = 0;
-      }
+    } else if (s <= 0.0f) {
+        flags = 2;
+        s = 0.0f;
     } else {
-      code = 2;
-      s = 0.0f;
+        hkReal eps = (lenA2 * lenB2 + dAdB * dAdB) * (HK_REAL_EPSILON * 8.0f);
+        if (det > eps) {
+            s = s / det;
+            flags = 0;
+        } else {
+            flags = 1;
+            s = 1.0f;
+        }
     }
-  } else {
-    code = 1;
-    s = 1.0f;
-  }
-
-  float t = s * b - f;
-  if (t < e) {
-    if (!(t <= 0.0f)) {
-      t = t / e;
-      goto LAB;
-    }
-    code = 8;
-    s = 0.0f;
-  } else {
-    code = 4;
-    s = 1.0f;
-  }
-  t = s;
-  {
-    float c2 = c + s * b;
-    if (!(c2 <= 0.0f)) {
-      if (!(c2 >= a)) {
-        s = c2 / a;
-      } else {
-        code |= 1;
-        s = 1.0f;
-      }
+    hkReal t = s * dAdB - dBr;
+    if (t >= lenB2) {
+        flags = 4;
+        t = 1.0f;
+    } else if (t <= 0.0f) {
+        flags = 8;
+        t = 0.0f;
     } else {
-      code |= 2;
-      s = 0.0f;
+        t = t / lenB2;
+        goto done;
     }
-  }
-LAB:
-  out[0] = p1[0] + d1[0] * s;
-  out[1] = p1[1] + d1[1] * s;
-  out[2] = p1[2] + d1[2] * s;
-  out[3] = p1[3] + d1[3] * s;
-  {
-    float q0 = p2[0] + d2[0] * t, q1 = p2[1] + d2[1] * t, q2 = p2[2] + d2[2] * t, q3 = p2[3] + d2[3] * t;
-    out[4] = out[0] - q0;
-    out[5] = out[1] - q1;
-    out[6] = out[2] - q2;
-    out[7] = out[3] - q3;
-  }
-  out[8] = out[6] * out[6] + out[4] * out[4] + out[5] * out[5];
-  return code;
+    s = t * dAdB + dAr;
+    if (s <= 0.0f) { flags |= 2; s = 0.0f; }
+    else if (s >= lenA2) { flags |= 1; s = 1.0f; }
+    else { s = s / lenA2; }
+done:
+    result.m_closestPointA.setAddMul4(A, dA, s);
+    hkVector4 pB; pB.setAddMul4(B, dB, t);
+    result.m_closestAminusClosestB.setSub4(result.m_closestPointA, pB);
+    result.m_distanceSquared = result.m_closestAminusClosestB.lengthSquared3();
+    return flags;
 }

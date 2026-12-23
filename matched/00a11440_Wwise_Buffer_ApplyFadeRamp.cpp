@@ -1,44 +1,47 @@
-// STATUS: 13.0% (from twin 009f5b70)
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
-// FUNCTION: 00a11440
-
-struct AudioBuf009f5b70 {
+// DOES: [Effects] Changes the volume of a sound effect's channels a little per sample until the new level is reached, so it does not click.
+struct AudioBuffer {
     float** ppChannels;
     unsigned long pad04;
     unsigned long uValidFrames;
 };
 
-struct Ramp00a11440 {
-    unsigned char pad00[0x20];
-    unsigned long m_uNumChannels;
-    unsigned char pad0C[0x38];
-    unsigned long m_aChanIdx[8];
-    float m_fGainInc;
-    float m_fCurGain;
-    long m_iRampCount;
-    long m_iRampTarget;
+struct Filter {
+    void* vtbl;
+    void* m_pParams;             // 0x04
+    void* m_fpProcess;           // 0x08
+    float m_fRampStep;           // 0x0c
+    float m_fCurStep;            // 0x10
+    float m_fCurGain;            // 0x14
+    int m_iRampPos;              // 0x18
+    int m_iRampLength;           // 0x1c
+    unsigned long m_uNumChannels; // 0x20
+    unsigned long pad24;
+    int* m_pChannelIdx;          // 0x28
 
-    void Buffer_ApplyFadeRamp(AudioBuf009f5b70* in_pBuf);
+    void Buffer_ApplyFadeRamp(AudioBuffer* in_pBuf);
 };
 
-void Ramp00a11440::Buffer_ApplyFadeRamp(AudioBuf009f5b70* in_pBuf)
+// FUNCTION: 00a11440
+void Filter::Buffer_ApplyFadeRamp(AudioBuffer* in_pBuf)
 {
-    float fGainInc = m_fGainInc;
-    long iTarget = m_iRampTarget;
-    float fCurGain;
-    for (unsigned long uChan = 0; uChan < m_uNumChannels; ++uChan) {
-        float* pBuf = in_pBuf->ppChannels[m_aChanIdx[uChan]];
+    float fStep = m_fCurStep;
+    int iLength = m_iRampLength;
+    unsigned long uNumChannels = m_uNumChannels;
+    float fGain;   // stays unset with no channels, as in the original
+    for (unsigned long uChan = 0; uChan < uNumChannels; ++uChan) {
+        float* pBuf = in_pBuf->ppChannels[m_pChannelIdx[uChan]];
         float* pEnd = pBuf + in_pBuf->uValidFrames;
-        long iRamp = m_iRampCount;
-        fCurGain = m_fCurGain;
+        int iPos = m_iRampPos;
+        fGain = m_fCurGain;
         while (pBuf < pEnd) {
-            long iStep = (iRamp - iTarget) ? 1 : 0;
-            fCurGain += (float)iStep * fGainInc;
-            *pBuf *= fCurGain;
-            ++pBuf;
-            iRamp += iStep;
+            int iStep = (iPos - iLength) ? 1 : 0;
+            fGain += (float)iStep * fStep;
+            *pBuf++ *= fGain;
+            iPos += iStep;
         }
     }
-    m_fCurGain = fCurGain;
+    m_fCurGain = fGain;
 }
