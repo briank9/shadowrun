@@ -1,4 +1,4 @@
-// STATUS: 93.2% foot placement IK, second half. SP1, not RTM. Left (63 of 661 rows, offsets masked): first product of the first rotation's dot product, xmm4/xmm5 choice in the quaternion product and the blend after it.
+// STATUS: 93.5% foot placement IK, second half. SP1, not RTM. Left (57 of 661 rows): xmm4/xmm5 swapped in the quaternion product and the blend after it (one load of the bone rotation is scheduled before a store).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NAME: Havok::FootPlacement_SolveLegAndAlignFoot
 // DOES: [Animation] Second half of placing a foot on the ground: fades the effect in or out, bends the leg joints so the ankle reaches its target, then turns the foot to follow the slope of the ground.
@@ -22,7 +22,6 @@ struct __declspec(align(16)) hkVector4 {
         v[0] = nx; v[1] = ny; v[2] = nz; v[3] = 0.0f;
     }
     __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) { const hkReal s = 1.0f - t; v[0] = s * a(0) + t * b(0); v[1] = s * a(1) + t * b(1); v[2] = s * a(2) + t * b(2); v[3] = s * a(3) + t * b(3); }
-    __forceinline void setRotatedDir(const struct hkQuaternion& q, const hkVector4& d);
 };
 struct hkQuaternion {
     hkVector4 m_vec;
@@ -39,12 +38,22 @@ struct hkQuaternion {
         }
     }
     __forceinline void setMul(const hkQuaternion& a, const hkQuaternion& b) {
-         hkVector4 t; t.setCross(a.getImag(), b.getImag()); { const hkReal r = a.getReal(); for (int i = 0; i < 4; i++) t(i) += b.getImag()(i) * r; } t.addMul4(b.getReal(), a.getImag()); t(3) = a.getReal() * b.getReal() - a.getImag().dot3(b.getImag()); m_vec = t;
+        const hkVector4& ai = a.getImag();
+        hkVector4 t;
+        t(0) = a.m_vec.v[1] * b.getImag()(2) - a.getImag()(2) * b.getImag()(1);
+        t(1) = a.m_vec.v[2] * b.getImag()(0) - a.getImag()(0) * b.getImag()(2);
+        t(2) = a.m_vec.v[0] * b.getImag()(1) - a.getImag()(1) * b.getImag()(0);
+        t(3) = 0.0f;
+        { const hkReal r = a.m_vec(3); for (int i = 0; i < 4; i++) t(i) += b.getImag()(i) * r; }
+        t.addMul4(b.getReal(), a.getImag());
+        const hkReal real = a.getImag()(3) * b.getImag()(3) - hkReal(a.getImag()(0) * b.getImag()(0) + a.getImag()(1) * b.getImag()(1) + ai.v[2] * b.getImag()(2));
+        m_vec = t;
+        m_vec(3) = real;
     }
     __forceinline void normalize() { const hkReal l2 = m_vec.dot4(m_vec); hkReal inv; if (l2 != 0.0f) inv = 1.0f / hkReal(sqrt(l2)); else inv = 0.0f; m_vec.mul4(inv); }
 };
 extern const hkVector4 hkQuadRealMinusHalf;
-__forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVector4& direction)
+__forceinline void setRotatedDirNamed(hkVector4& out, const hkQuaternion& quat, const hkVector4& direction)
 {
     hkVector4 minusHalf = hkQuadRealMinusHalf;
     const hkReal qreal = quat.m_vec(3);
@@ -52,12 +61,28 @@ __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVe
     for (int i = 0; i < 4; i++) q2minus1(i) = qreal * qreal + minusHalf(i);
     hkVector4 ret;
     ret.setMul4(q2minus1, direction);
-    const hkReal imagDotDir = quat.getImag().dot3(direction);
+    const double first = (double)quat.m_vec.v[0] * direction(0);
+    const hkReal imagDotDir = (hkReal)(first + quat.m_vec.v[1] * direction.v[1] + quat.getImag()(2) * direction(2));
     ret.addMul4(imagDotDir, quat.getImag());
     hkVector4 imagCrossDir;
     imagCrossDir.setCross(quat.getImag(), direction);
     ret.addMul4(qreal, imagCrossDir);
-    setAdd4(ret, ret);
+    out.setAdd4(ret, ret);
+}
+__forceinline void setRotatedDir(hkVector4& out, const hkQuaternion& quat, const hkVector4& direction)
+{
+    hkVector4 minusHalf = hkQuadRealMinusHalf;
+    const hkReal qreal = quat.m_vec(3);
+    hkVector4 q2minus1;
+    for (int i = 0; i < 4; i++) q2minus1(i) = qreal * qreal + minusHalf(i);
+    hkVector4 ret;
+    ret.setMul4(q2minus1, direction);
+    const hkReal imagDotDir = quat.getImag()(0) * direction(0) + quat.m_vec.v[1] * direction(1) + quat.m_vec.v[2] * direction(2);
+    ret.addMul4(imagDotDir, quat.getImag());
+    hkVector4 imagCrossDir;
+    imagCrossDir.setCross(quat.getImag(), direction);
+    ret.addMul4(qreal, imagCrossDir);
+    out.setAdd4(ret, ret);
 }
 struct hkQsTransform { hkVector4 translation; hkQuaternion rotation; hkVector4 scale; };
 struct hkBool {
@@ -122,10 +147,10 @@ void FootSolver::Fx_UpdateFadeState(const Input& input, float* weight, hkaPose* 
         // nested blocks: from, to and the rotations share stack slots with the helper temporaries
         {
             hkVector4 from;
-            from.setRotatedDir(inverse.rotation, up);
+            setRotatedDirNamed(from, inverse.rotation, up);
             {
                 hkVector4 to;
-                to.setRotatedDir(inverse.rotation, normal);
+                setRotatedDir(to, inverse.rotation, normal);
                 {
                     hkQuaternion adjustment;
                     adjustment.setShortestRotation(from, to);

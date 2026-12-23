@@ -3565,3 +3565,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `pxor`/`movq` clearing small char arrays -> /arch:SSE2 with `memset`. Temporary colour stored through the wrong slot -> constructor `Clr(int)` with `c = Clr(v)`. `add eax,0xb0; mov eax,[eax]` -> getter returning `const char* const&`. Null-checked pointer adjustment missing or merged -> upcast in two steps through named pointers (0072d680).
 - A dead local copy that must stay -> `static_cast<Derived*>(this)` inside the base-class setter (0072d680, 007c95c0).
 - OPEN, matched/scratch/hard_game10/notes.md: 008befb0 xmm registers of the offset loop and slots 2c/30; 0072d680 four slots (`svc` probably lives until the end of the function; `User* volatile user` and `Svc*& svr` are stand-ins).
+
+## LESSONS: LEG SOLVER AND FOOT PLACEMENT, SECOND TRY (Dec 23; 00bd8470 10.7 -> 23.7%, 00bd4f80 93.5%, 00bd4340 71.8%)
+- 00bd8470 is hkaTwoJointsIkSolver::solve. Everything but its timer (inline asm in the stock source) is right: a diagnostic version reaches 99.6% with only the four timer slots wrong. PARKED with the HAVOK TIMERS functions until inline asm is decided.
+- Frame too big and no vectors share slots in a function with rdtsc -> a `volatile` stamp turns slot sharing off for the whole function; test with a non-volatile stamp first. May also explain the other HAVOK TIMERS functions.
+- `fld max; fld value; fcom st(1); test ah,41h; jne` -> `max2(min, min2(max, expr))` with the stock `x < y ? x : y`. `fst`/`fld` through one slot, then `fstp` to another in an inlined acos -> `r = r > 0 ? 0 : pi; return r;`.
+- Registers wrong around two calls taking a quaternion -> real callee body in the file (0061bff0, 76 -> 47 wrong rows). First of two inlined rotations has y before x -> its own helper copy, first product named as double (00bd4f80).
+- Both paths into a shared block load the same pointer -> the block was written twice, for example an inlined helper called from both branches (00bd4340). `movaps xmm3,xmm4` after one load, then `cvtss2sd` from the copy and `cvtps2pd` from the original -> a selection or block boundary separates the two uses.
+- OPEN, matched/scratch/hard_foot/notes.md: 00bd4f80 xmm4/xmm5 in the quaternion product; 00bd4340 continue from K_B.cpp (the scalar passed to `addMul4(offset, up)`), not from the installed file.

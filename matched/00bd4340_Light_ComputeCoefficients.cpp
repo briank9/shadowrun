@@ -1,4 +1,4 @@
-// STATUS: 71.1% foot placement IK. SP1, not RTM. Left: offset copy in the miss branch, where that branch is entered, slot order.
+// STATUS: 71.8% foot placement IK, first half. SP1, not RTM. Left (28 of 722 rows): entry of the miss branch, register copy of the offset there, frame 0xd4 instead of 0xe4 (slot order).
 // Foot placement IK. Query the ankle and toe, blend contact height and clamp the goal.
 // DOES: [Animation] Places a character foot on the ground: casts a ray at ankle and toe, blends the contact height and stores the target position and slope.
 typedef float hkReal;
@@ -118,6 +118,7 @@ void FootSolver::Light_ComputeCoefficients(const Input& input, Output& out, hkaP
         toeWS.setTransformedPos(input.world,toeMS);
         if (!cast(input.raycast,sourceWS,toeWS,contact,surface)) active = false;
     }
+    hkReal& error = out.error;
     if (!active) {
         out.hit = false;
         surface = previousNormal;
@@ -128,11 +129,11 @@ void FootSolver::Light_ComputeCoefficients(const Input& input, Output& out, hkaP
         actual += shift;
         actual -= originalHeight;
         smooth = actual;
-        out.error = 0.0f;
+        error = 0.0f;
     } else {
         out.hit = true;
         actual = upWS.dot(contact);
-        out.error = actual - (input.world.translation.dot(upWS) + ground);
+        error = actual - (input.world.translation.dot(upWS) + ground);
         surface(3) = 0.0f;
         contact.addMul(-actual,upWS);
 
@@ -154,13 +155,13 @@ void FootSolver::Light_ComputeCoefficients(const Input& input, Output& out, hkaP
         if (h > upper) {
             hkReal d = upper - h;
             target.addMul(d,upMS);
-            out.error = d;
+            error = d;
         } else if (h < minHeight) {
             hkReal d = minHeight - h;
             target.addMul4(d,upMS);
-            out.error = d;
+            error = d;
         } else {
-            out.error = 0.0f;
+            error = 0.0f;
         }
         hkVector4 delta;
         delta.setSub4(target,source);
