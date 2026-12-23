@@ -1,0 +1,1 @@
+00ae16a0	24.4%	15	4	-	improved from 4.1%: RTM (mov r,imm against lea in calculatePerpendicularVector); stock time-of-impact solveSingleContact on two motions, 29 instructions differ
