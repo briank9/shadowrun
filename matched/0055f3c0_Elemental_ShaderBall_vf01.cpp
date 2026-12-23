@@ -1,4 +1,5 @@
-// STATUS: 93.8% read loop fixed by binding the element twice (ReadKey2(s, a40.data[i], a40.data[i]) = CSE lea ebp,[ebx+eax]); Vec4 Resize uses while (c) { --c; ... }; left: Elem Resize copy loop add order (ours lea ebx,[ecx+ebp]; add ebx,[data], orig data+ebp then +ecx)
+// STATUS: 99.3% read loop fixed by binding the element twice (ReadKey2(s, a40.data[i], a40.data[i])); both Resize loops are while (c) { --c; ... }; left: Elem Resize copy loop adds the base offset before the index (4 instructions)
+// NOTE: The volatile reference to data in Array::Resize is a no-code knob that only steers the address form.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 struct Table;
@@ -80,7 +81,7 @@ template<class T> struct Array {
             T* nd = new (g_allocDesc) T[n];
             if (data) {
                 int c = n < capacity ? n : capacity;
-                while (--c >= 0) nd[c] = data[c];
+                while (c) { --c; T* volatile& dr = (T* volatile&)data; nd[c] = dr[c]; }
                 delete[] data;
             }
             data = nd;

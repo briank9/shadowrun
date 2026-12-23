@@ -1,0 +1,1 @@
+006c38b0	99.2	203	3594	default	improved from 97.5%: J_() on the stride fixes the particle loop, volatile read of size; left: ecx/edx/eax choice in the 0x38 lookup (7 instructions); compiles are scripted variants; seconds approximate (search time only)

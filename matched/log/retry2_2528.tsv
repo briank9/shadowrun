@@ -1,0 +1,1 @@
+006c6b60	96.0	400	5120	default	improved from 93.7%: J_() on the stride swaps this/ctx to the right registers; left: xmm order in the eye transform, one store order at the loop start (28 instructions); compiles are scripted variants; seconds approximate (search time only)
