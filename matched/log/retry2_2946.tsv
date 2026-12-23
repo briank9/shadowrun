@@ -1,0 +1,1 @@
+00871160	100.0	4200	2500	/O2 /Gy /EHsc /arch:SSE2	improved from 28.5%: MATCH. Default /GS (not /GS-); xf->GetMat() by reference with Vec3(mat.pos) copied; Factor and Add bodies visible; real std::list; Clear via SetCount(0); equal arms around x *= s in Normalize as no-code extra use of x (NOTE in file). constcheck and refcheck OK
