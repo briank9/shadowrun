@@ -1,0 +1,1 @@
+0060c850	100.0	77	5	/O2 /Gy /EHs-c- /GS- /arch:SSE2	improved from 16.8%: MATCH; port of stock hkWorldRayCaster::vf01 (00a6cbe0) + inlined group filter from 0060c7c0; noalias on operator= and approxTransformAt

@@ -1,11 +1,12 @@
-// STATUS: PARTIAL 67.8%
+// STATUS: PARTIAL 78.2%
 // NAME: sr::Phenomena::Update
 // DOES: [Combat] Ticks an area effect ten times a second: finds the objects inside its volume, applies the effect to each one, starts the target, link and source effects, and forgets objects that have left.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
-// NOTE: About 100 of 809 instructions differ, half of them only in a register or stack slot. Left: scratch register choice around the first
-// GetBoneId call, where the pair loop reloads its array pointer, and the first load of the contact walker.
-// NOTE: `int key = object->GetId();` with `Contact(object, scale)` gives the
-// original registers for this/zero/phantom and fewer wrong instructions, but a lower byte score (alignment).
+// NOTE: 56 of 809 instructions differ, 26 of them in more than a register or stack slot. Left: which registers hold this, zero and
+// `self` across the two contact loops, and in the pair loop the place where the array pointer and the zero are loaded again.
+// NOTE: `J_(phantom)` is a no-code knob. With plain `phantom` only 35 instructions differ (this and zero in the original
+// registers), but the code is 14 bytes short and the byte score drops to 23.6%: continue from that version.
+// NOTE: `unsigned key = object->id;` plus `found.map->Set(...)` in the first loop gives that loop exactly, but swaps esi and edi everywhere.
 // NOTE: ResolveTo writes its out variable separately from the result it returns. That is a stand-in: the
 // original also keeps the target in a register and re-reads the stored copy at the loop bottom.
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
@@ -79,7 +80,7 @@ struct BodyRef { unsigned id; Body* Get(); };           // 0x4ce200
 
 struct Object {
     V16(a) V16(b) V4(c0) virtual void c10(); virtual void c11();
-    virtual int GetBoneId(Object*, Object*, int, int, int, int, int, int);    // +0x98
+    virtual int MakeTarget();                           // +0x98
     virtual void c13();
     V4(c2) V4(c3) V16(d) V16(e) V16(f) V4(g0) V4(g1)
     virtual void g20(); virtual void g21();
@@ -101,7 +102,7 @@ struct Event {
     virtual void e0(); virtual void e1();
     virtual void Post();                                // +0x08
     virtual void e3(); virtual void e4(); virtual void e5();
-    virtual void SetId(int id);                         // +0x18
+    virtual void SetTarget(int id, Object*, Object*, int, int, int, int, int, int);  // +0x18
     virtual void Attach(int, Object*, Object*, void*, void*, void*, void*, void*, int, int);  // +0x1c
     virtual void e8();
     virtual void SetOffset(const Vec3&);                // +0x24
@@ -145,6 +146,7 @@ struct hkRootCdBodyPair { const hkCollidable* a; unsigned keyA; const hkCollidab
 template<class T, int N> struct hkInplaceArray {
     T* data; int size; int cap;
     T storage[N];
+    T& operator[](int i) { return data[i]; }
     hkInplaceArray() : data(storage), size(0), cap(0x80000000 | N) {}
 };
 struct hkCdBodyPairCollector {
@@ -156,6 +158,7 @@ struct hkAllCdBodyPairCollector : hkCdBodyPairCollector {
     hkInplaceArray<hkRootCdBodyPair, 16> hits;
     hkAllCdBodyPairCollector() { reset(); }
     void reset() { hits.size = 0; earlyOut = false; }
+    hkArray<hkRootCdBodyPair>& getHits() { return *(hkArray<hkRootCdBodyPair>*)&hits; }
     virtual ~hkAllCdBodyPairCollector();                // 0x506440
 };
 struct Phantom {
@@ -196,7 +199,18 @@ struct ContactMap {
         iterator(ContactNode* n) : node(n) {}
         bool operator==(const iterator& o) const { return node == o.node; }
         bool operator!=(const iterator& o) const { return node != o.node; }
-        void Next();                                    // 0x882e90
+        __declspec(noinline) void Next() {              // 0x882e90
+            if (node->isNil) {
+            } else if (!node->right->isNil) {
+                ContactNode* n = node->right;
+                while (!n->left->isNil) n = n->left;
+                node = n;
+            } else {
+                ContactNode* up;
+                while (!(up = node->parent)->isNil && node == up->right) node = up;
+                node = up;
+            }
+        }
     };
     int compare;
     ContactNode* head;
@@ -266,6 +280,8 @@ struct Phenomena {
     void Update(float dt, Object* source);
 };
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+
 // FUNCTION: 00884ba0
 void Phenomena::Update(float dt, Object* source)
 {
@@ -292,13 +308,12 @@ void Phenomena::Update(float dt, Object* source)
                 const hkCollidable*& other = p->overlaps[i];
                 Object* object = Collidable_GetObject(other);
                 if (object) {
-                    unsigned key = object->id;
-                    ContactMap& map = contacts;
-                    ContactLookup found(map, Key(key));
+                    int key = object->GetId();
+                    ContactLookup found(contacts, Key(key));
                     if (found.Found())
                         found.Value().inside = true;
                     else
-                        found.map->Set(Key(key), Contact(object, scale));
+                        contacts.Set(Key(key), Contact(object, scale));
                 }
             }
         } else {
@@ -306,22 +321,26 @@ void Phenomena::Update(float dt, Object* source)
             const hkCollidable* self;
             {
                 WriteLock lock;
-                self = phantom->GetCollidable();
+                self = J_(phantom)->GetCollidable();
                 p->GetPenetrations(collector);
             }
             ReadLock lock;
             for (int i = 0; i < collector.hits.size; ++i) {
-                const hkCollidable* a = collector.hits.data[i].a;
-                const hkCollidable* b = collector.hits.data[i].b;
-                const hkCollidable* other = a == self ? b : a;
-                if (other != self) {
+                const hkCollidable* a = collector.hits[i].a;
+                const hkCollidable* other;
+                if (a != self)
+                    other = a;
+                else if ((other = collector.hits[i].b) == self)
+                    continue;
+                {
                     Object* object = Collidable_GetObject(other);
                     if (object) {
-                        ContactLookup found(contacts, object->GetId());
+                        ContactMap& map = contacts;
+                        ContactLookup found(map, object->GetId());
                         if (found.Found())
                             found.Value().inside = true;
                         else
-                            found.map->Set(object->GetId(), Contact(object, Scale()));
+                            map.Set(object->GetId(), Contact(object, scale));
                     }
                 }
             }
@@ -342,7 +361,7 @@ void Phenomena::Update(float dt, Object* source)
                         const Transform& where = target->body.Get()->GetTransform();
                         if (source) offset = where.pos - pos;
                         Event* e = new Event(d->targetEffect, target->GetKey(), 3, 0, &where, 0, 0, Entity_CloneFromTemplate);
-                        e->SetId(target->GetBoneId(target, source, 0, 0, 0, 0, 1, 0));
+                        e->SetTarget(target->MakeTarget(), target, source, 0, 0, 0, 0, 1, 0);
                         if (d->scaleTarget) e->SetScale(d->useScale ? contact.scale : intensity);
                         e->color = target->color;
                         e->SetOffset(offset);
@@ -420,7 +439,7 @@ void Phenomena::Update(float dt, Object* source)
         if (!(d->sourceEffect == g_nullId)) {
             const Transform& where = source->body.Get()->GetTransform();
             Event* e = new Event(d->sourceEffect, key, 3, 0, &where, 0, 0, Entity_CloneFromTemplate);
-            e->SetId(source->GetBoneId(source, source, 0, 0, 0, 0, 1, 0));
+            e->SetTarget(source->MakeTarget(), source, source, 0, 0, 0, 0, 1, 0);
             if (d->scaleSource) e->SetScale(d->useScale ? scale : intensity);
             e->color = source->color;
             e->Post();
