@@ -1,4 +1,4 @@
-// STATUS: 97.7% frame 0xc vs 0x8 only (Tag esp-save gets its own slot instead of the dead `it` slot; blocks, RemoveKey helpers, by-value iterator returns, Tag local all tried). Conduit eax fixed by `Conduit* c = conduit; if (c->active == 0)`
+// STATUS: MATCH
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -50,7 +50,7 @@ struct PeerList {
     char end[0x188 - 0xc4];                      // +0xc4 sentinel
     int count;                                   // +0x188
     Peer* End() { return (Peer*)end; }
-    Peer** FindMatchingPeer(Peer** out, const PeerKey& key);   // 0x65a360
+    __declspec(noalias) Peer** FindMatchingPeer(Peer** out, const PeerKey& key);   // 0x65a360; noalias lets the Tag esp-save share the dead `it` slot
     __forceinline Peer* FindPeer(const PeerKey& k) { Peer* it; FindMatchingPeer(&it, k); return it; }
     void Remove(Peer* p)
     {

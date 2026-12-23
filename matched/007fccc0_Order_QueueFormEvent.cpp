@@ -1,4 +1,6 @@
-// STATUS: 69.5% hoisted SetTarget vtable slot pointer &(*(Fn**)ev)[6] gives mov ebx,[edi];add ebx,0x18 (387/387B exact); remaining: extra hoisted mov ebp,[esi] before team->extra
+// STATUS: MATCH
+// Builds an OrderFormsrEvent for the team and sends it. SetTarget takes 9 args (ret 0x24), Make takes none;
+// the two arms share their tail through cl's cross-jumping.
 struct Pair {
   int a, b;
   bool operator==(const Pair& o) const { return a == o.a && b == o.b; }
@@ -13,11 +15,12 @@ struct Ref { Info* Get(); int d; };                // 0x4ce200
 
 inline const Xform& MatOf(Ref& r) { return r.Get()->mat; }
 
+union FlagArg { bool b; int i; };                  // bool built in a 4-byte slot, passed as a dword
 struct OrderFormsrEvent {
   virtual void v0(); virtual void v1();
   virtual void Post();
   virtual void v3(); virtual void v4(); virtual void v5();
-  virtual void SetTarget(int t);
+  virtual void SetTarget(int r, void* a, void* b, void* c, void* d, void* e, void* f, int flag, void* h);   // ret 0x24
   OrderFormsrEvent(const Pair& team, const int& kind, int n, int a, const Xform& m, const bool& b, int c, void (__cdecl* cb)());  // 0x7f9f50
   static void* operator new(unsigned size);        // 0x71e280
   static void operator delete(void* p);
@@ -36,9 +39,8 @@ struct Arg {
 };
 struct HA { void* Get(); int d; };                 // 0x6a4fd0
 struct HB { void* Get(); int d; };                 // 0x6a5050
-struct BFlag { bool v; BFlag(bool b) : v(b) {} };
 struct Sel {
-  void* F(void* a);                                // 0x4dbf00
+  void* Get();                                     // 0x4dbf00
   int d;
 };
 
@@ -53,7 +55,7 @@ struct Self {
   virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
   virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
   virtual void v24(); virtual void v25();
-  virtual int Make(void* a, void* b, void* c, void* d, BFlag f, void* p);   // +0x98
+  virtual int Make();   // +0x98
   char pad_4[0x24];
   unsigned bits0 : 8;                              // +0x28
   unsigned bit8 : 1;
@@ -70,11 +72,6 @@ struct Self {
   Sel s16c;                                        // +0x16c
   Sel s170;                                        // +0x170
   int kind;                                        // +0x174
-  __forceinline int MakeW(void* a, void* b, void* c, void* d, BFlag f, void* p) { return Make(a, b, c, d, f, p); }
-  __forceinline int Pick(Team* team) {
-    return team->extra ? Make(s16c.F(s170.F(c4.Get())), c8.Get(), cc.Get(), d0.Get(), BFlag(bit8), x90)
-                       : Make(s16c.F(s170.F(0)), 0, 0, 0, BFlag(bit8), 0);
-  }
   void Order_QueueFormEvent(Team* team, Arg* arg);
 };
 
@@ -84,9 +81,13 @@ void Self::Order_QueueFormEvent(Team* team, Arg* arg)
   if (team->p != g_NoTeam && !arg->IsSet() && !arg->Find()) {
     ref.Get();
     OrderFormsrEvent* ev = new OrderFormsrEvent(team->p, kind, 3, 0, MatOf(ref), arg->b, 0, Order_Callback);
-    typedef void (__thiscall* Fn)(OrderFormsrEvent*, int);
-    Fn* slot = &(*(Fn**)ev)[6];
-    (*slot)(ev, Pick(team));
+    if (team->extra) {
+      FlagArg u; u.b = bit8;
+      ev->SetTarget(Make(), s16c.Get(), s170.Get(), c4.Get(), c8.Get(), cc.Get(), d0.Get(), u.i, x90);
+    } else {
+      FlagArg u; u.b = bit8;
+      ev->SetTarget(Make(), s16c.Get(), s170.Get(), 0, 0, 0, 0, u.i, 0);
+    }
     ev->Post();
   }
 }

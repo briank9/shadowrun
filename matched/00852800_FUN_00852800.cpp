@@ -1,6 +1,6 @@
-// STATUS: 18.3% (from twin 00852b90)
-// FUN_00852800: advance the step index through the sequence's item list once the current step's
-// timer/condition is satisfied; at the end reset and set state 3, otherwise restart the timer and play the step.
+// STATUS: MATCH
+// Seq::AdvanceTimedStep: sister of 00852b90/00852990. Advances the step index once the current step's condition
+// is satisfied; at the end resets and sends the player on, otherwise restarts the timer and plays the next step.
 struct Item {
   char pad_0[0x1c];
   float duration;     // +0x1c
@@ -23,39 +23,52 @@ struct Sequence { char pad_0[0x28]; Vec<Item*> items; };
 struct Player {
   int Count(int k);           // 0x845eb0
   void SetState(int s);       // 0x847770
+  void Follow(void* t);       // 0x847a20
+  void MoveTo(void* t);       // 0x847950
   void Start(Item* it);       // 0x847f80
 };
 struct PlayerList { Player* GetNth(int n); };   // 0x480a20
 struct Owner { char pad_0[0x8c]; PlayerList list; };
-struct OwnerHandle { Owner* Resolve(); };       // 0x771d70
+struct OwnerHandle { int h; Owner* Resolve(); };      // 0x771d70
 struct Clock { char pad_0[0x30]; double now; };
-extern Clock* g_clock;
+extern Clock* g_clock;                          // 0x126deec
+#define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
+#define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
+struct World {
+  V16(a) V16(b) V16(c) V16(d) V16(e) V16(f) V16(g) V16(h) V16(i)
+  V4(j) V4(k) V4(l) virtual void m0();
+  virtual bool IsRunning();   // +0x274
+};
+extern World* g_world;                          // 0x127905c
 
 struct Seq {
   char pad_0[0x40];
   OwnerHandle owner;          // +0x40
-  char pad_44[0x90 - 0x44];
-  double startTime;           // +0x90
-  char pad_98[0xc0 - 0x98];
-  Sequence* seq;              // +0xc0
-  char pad_c4[0xd0 - 0xc4];
-  bool loop;                  // +0xd0
-  bool done;                  // +0xd1
+  char pad_44[0x58 - 0x44];
+  char target[4];             // +0x58
+  char pad_5c[0x88 - 0x5c];
+  double startTime;           // +0x88
+  char pad_90[0xbc - 0x90];
+  Sequence* seq;              // +0xbc
+  char pad_c0[0xd0 - 0xc0];
+  bool done;                  // +0xd0
+  bool loop;                  // +0xd1
   char pad_d2[0xd6 - 0xd2];
   bool checkBlocking;         // +0xd6
-  char pad_d7[0xd8 - 0xd7];
-  int index;                  // +0xdc
+  int index;                  // +0xd8
   bool Check(void* pos, Player* p, float dur, double elapsed, int flag);   // 0x852680
+  void* GetDestination();     // 0x851d70
   void AdvanceTimedStep();
 };
 
 // FUNCTION: 00852800
 void Seq::AdvanceTimedStep()
 {
-  if (index == -1) { done = true; return; }
+  if (index == -1) return;
   PlayerList* l = &owner.Resolve()->list;
-  Player* p = l->GetNth(1);
-  if (p->Count(1) == 0) { done = true; return; }
+  Player* p = l->GetNth(0);
+  World* w = g_world;
+  if (p->Count(1) == 0) return;
   double now = g_clock->now;
   Item* it = seq->items[index];
   if (!Check(seq->items[index]->pos, p, it->GetDuration(), now - startTime, 0))
@@ -68,7 +81,11 @@ void Seq::AdvanceTimedStep()
   if (index >= seq->items.size()) {
     index = -1;
     seq = 0;
-    p->SetState(3);
+    p->SetState(1);
+    if (w->IsRunning())
+      p->Follow(target);
+    else
+      p->MoveTo(GetDestination());
     return;
   }
   startTime = g_clock->now;

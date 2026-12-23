@@ -1,0 +1,3 @@
+00489e20	100.0	183	21	default	improved from 37.0%: Count() accessor loop start with !(i < 0), volatile rec, Find(lo,hi,0) split args, Key user copy ctor, Tn(key.lo) + Tn(q->x1c)
+007fccc0	100.0	96	9	default	improved from 69.5%: wrong arg split - Make() takes 0 args, SetTarget 9 (ret 0x24); bool flag in a union read back as int
+00852800	100.0	153	4	default	improved from 18.3%: copy of sisters 00852b90/00852990 with real offsets and the end-of-list branch
