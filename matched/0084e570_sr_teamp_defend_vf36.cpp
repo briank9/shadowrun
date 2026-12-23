@@ -1,4 +1,4 @@
-// STATUS: 86.4% e/mode slot at esp+0x18 vs 0x14 (4-byte hole order) and mode=4 store hoisted before jne instead of separate block
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
@@ -70,11 +70,12 @@ extern HandleEntry g_HandleTable[];
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) {
   volatile HandleEntry* q = p;
   Obj* o = q->obj; unsigned t = q->tag;
-  volatile HandleEntry e;
-  e.obj = o; unsigned hh = h; e.tag = t;
-  unsigned __int64 a = e.tag;
+  union EU { struct { Obj* obj; unsigned tag; } s; unsigned __int64 all; };
+  volatile EU e;
+  e.s.obj = o; unsigned hh = h; e.s.tag = t;
+  unsigned __int64 a = e.s.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return e.s.obj;
   return 0;
 }
 
@@ -100,12 +101,11 @@ void teamp_defend::vf36()
     (*i)->Apply(t);
   }
   switch (o->state) {
-  case 7: case 8:
-    if (!Resolve(&g_HandleTable[o->target & 0xffff], o->target)) { mode = 2; break; }
-    mode = 4;
-    break;
   case 6: case 9:
     mode = 2;
+    break;
+  case 7: case 8:
+    if (Resolve(&g_HandleTable[o->target & 0xffff], o->target) == 0) mode = 2; else mode = 4;
     break;
   }
   CacheIter it(c);

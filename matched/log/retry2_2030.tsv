@@ -1,0 +1,2 @@
+00701480	100.0	900	19	default	improved from 84.4%: shift loop through a named pointer PtrVec* v = &lights (top test sub ecx,1 + lea-first body)
+007073a0	100.0	200	5	default	improved from 94.8%: knobs vol, param Sink* volatile c fixed the this/a ebx-edi swap
