@@ -1,0 +1,1 @@
+00a9def0	92.3	9000	250	/O2 /Gy /EHsc	improved from 16.7%: rewritten from the matched 00a9d1a0 template; every call, offset and stack slot is identical. Left: 3 index constants (mov in the original = VS2005 RTM, lea in SP1; RTM is not installed here) and x87 operand order in the fallback buildOrthonormal. Source has knobs, see NOTE

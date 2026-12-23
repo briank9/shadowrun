@@ -1,0 +1,1 @@
+00b51c90	100.0	900	6	/O2 /Gy /GS-	improved from 15.9%: MATCH. hkObjectCopier::saveExtras (not copyObject) rewritten with the 5.1 headers types; the five file statics (0xb51170, 0xb511d0, 0xb512a0, 0xb51300, 0xb513a0) pasted as static noinline; last two diffs were the PARAMETER ORDER of two statics (name first; data last), found by sinking all orders

@@ -1,0 +1,1 @@
+00a9e7f0	69.4	9000	350	/O2 /Gy /EHsc	improved from 4.9%: rewritten from the 00a9d1a0 template; every call and stack slot is identical. Left: RTM index constants and x87 operand order in the three inlined buildOrthonormal, which shift the bytes (3309/3305 B). Source has knobs, see NOTE
