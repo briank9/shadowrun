@@ -1,0 +1,1 @@
+009316c0	99.9	2652	44	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 16.0%: rebuilt from the 0092cf20/0092a1b0 helpers; 5 instructions left (ebx/edi swap of constant -1 and the InterlockedDecrement import in the column headers). Over budget: 44 runs, several of 100-600 variants
