@@ -1,4 +1,5 @@
-// STATUS: 82.9% loop count n must live on the stack (orig spills it to the players arg slot and hoists wcscpy_s into ebx); volatile n gets the slots but adds a reload; players/local prologue load order swapped
+// STATUS: MATCH
+// Copies name, position and index of every active player whose name equals the local player's name.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t* d, unsigned n, const wchar_t* s);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -55,21 +56,20 @@ struct NameList {
 // FUNCTION: 00744790
 void __stdcall Players_CollectEligibleNames(PlayerVec* players, int local, NameList* out)
 {
-  const int& k = out->localIdx[local];
   out->count = 0;
-  WS me(players->at(k)->info->name.Decode());
-  volatile int n = players->size();
+  WS me(players->at(out->localIdx[local])->info->name.Decode());
+  int n = players->size();
   for (int i = 0; i < n; ++i) {
     PlayerInfo* inf = players->first[i]->info;
     if (inf->gone == 0 && inf->active != 0) {
       WS nm(inf->name.Decode());
-      if (!(nm != me.s)) {
-        wcscpy_s(out->names[out->count], 0x104, players->first[i]->name);
-        Player* p = players->first[i];
-        out->pos[out->count] = p->pos;
-        out->index[out->count] = i;
-        out->count++;
-      }
+      if (nm != me.s)
+        continue;
+      wcscpy_s(out->names[out->count], 0x104, players->first[i]->name);
+      Player* p = players->first[i];
+      out->pos[out->count] = p->pos;
+      out->index[out->count] = i;
+      out->count++;
     }
   }
 }

@@ -1,0 +1,3 @@
+00b374d0	85.3	181	11	/O2 /Gy /EHs-c- /QIfist	improved from 11.8%: /QIfist + {int; float} rounding struct + m_grid re-reads; left: hkToIntFast inline-asm fistp dword (ours qword), sub 1 vs add -1, load order around fistp
+008dc3e0	100.0	63	3	default	improved from 87.0%: MATCH, _ReadWriteBarrier() before the idx==0 return false keeps its separate epilogue
+00a4eb10	94.5	1144	40	/O2 /Gy	improved from 55.6%: releases written on known pointers instead of hkString dtors; left: esi/edi swap (len vs cap/new chars) in the inlined substr

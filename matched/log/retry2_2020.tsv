@@ -1,0 +1,3 @@
+0062cf00	100	69	2	/O2 /Gy /EHs-c- /arch:SSE2	improved from 19.7%: MATCH; stock hkCharacterProxyCinfo ctor + hkCharacterProxy::getCinfo(info); the old member offsets for the 9 stream writes were wrong (Ghidra stack shift)
+005fd010	100	227	6	default	improved from 73.9%: MATCH; no locals for the slot word or id, every use goes through an inline Id(slot) accessor
+00744790	100	1085	22	default	improved from 82.9%: MATCH; "if (nm != me.s) continue;" instead of a nested if; volatile n removed

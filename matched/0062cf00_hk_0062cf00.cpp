@@ -1,79 +1,82 @@
-// STATUS: 19.7% partial (SSE2 init store order & stack offsets differ)
-// FUNCTION: 0062cf00
+// STATUS: MATCH
+// Saves the tunable part of a hkCharacterProxy (its Cinfo) to a stream.
 // FLAGS: /O2 /Gy /EHs-c- /arch:SSE2
-extern unsigned char* DAT_01279fc4;
+typedef float hkReal;
 
-struct C62C_Stream {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0C();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1C(const void* data, int size);
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d = 0.0f) { x = a; y = b; z = c; w = d; }
 };
 
-struct __declspec(align(16)) C62C_Obj {
-    float f00, f04, f08, f0c;
-    float f10, f14, f18, f1c;
-    float f20, f24, f28, f2c;
-    float f30, f34, f38, f3c;
-    float f40, f44, f48, f4c;
-    float f50;
-    int   i54;
-    float f58;
-    float f5c;
-    float f60;
-    float f64;
-    float f68;
-    int   i6c;
-    unsigned char b70;
+struct hkCharacterProxyCinfo {
+  hkVector4 m_position;                    // +00
+  hkVector4 m_velocity;                    // +10
+  hkReal m_dynamicFriction;                // +20
+  hkReal m_staticFriction;                 // +24
+  hkReal m_keepContactTolerance;           // +28
+  hkVector4 m_up;                          // +30
+  hkReal m_extraUpStaticFriction;          // +40
+  hkReal m_extraDownStaticFriction;        // +44
+  void* m_shapePhantom;                    // +48
+  hkReal m_keepDistance;                   // +4c
+  hkReal m_contactAngleSensitivity;        // +50
+  unsigned m_userPlanes;                   // +54
+  hkReal m_maxCharacterSpeedForSolver;     // +58
+  hkReal m_characterStrength;              // +5c
+  hkReal m_characterMass;                  // +60
+  hkReal m_maxSlope;                       // +64
+  hkReal m_penetrationRecoverySpeed;       // +68
+  int m_maxCastIterations;                 // +6c
+  bool m_refreshManifoldInCheckSupport;    // +70
+
+  __forceinline hkCharacterProxyCinfo() {
+    m_position.set(0.0f, 0.0f, 0.0f);
+    m_velocity.set(0.0f, 0.0f, 0.0f);
+    m_dynamicFriction = 1.0f;
+    m_staticFriction = 0.0f;
+    m_keepContactTolerance = 0.1f;
+    m_up.set(0.0f, 1.0f, 0.0f);
+    m_extraUpStaticFriction = 0.0f;
+    m_extraDownStaticFriction = 0.0f;
+    m_shapePhantom = 0;
+    m_keepDistance = 0.05f;
+    m_contactAngleSensitivity = 10.0f;
+    m_userPlanes = 4;
+    m_maxCharacterSpeedForSolver = 10;
+    m_characterStrength = 3.40282e+38f;
+    m_characterMass = 0;
+    m_maxSlope = 3.14159265358979f * .5f;
+    m_penetrationRecoverySpeed = 1.0f;
+    m_maxCastIterations = 10;
+    m_refreshManifoldInCheckSupport = false;
+  }
 };
 
-struct C62C_Target {
-    void __thiscall hk_00b59040(C62C_Obj* obj);
+struct hkCharacterProxy {
+  void getCinfo(hkCharacterProxyCinfo& info) const;   // 0xb59040
 };
 
-void __cdecl hk_0062cf00(C62C_Stream* s, C62C_Target* p2) {
-    s->vf1C(DAT_01279fc4 + 8, 4);
-    C62C_Obj obj;
-    obj.f00 = 0.0f;
-    obj.f04 = 0.0f;
-    obj.f08 = 0.0f;
-    obj.f0c = 0.0f;
-    obj.f10 = 0.0f;
-    obj.f14 = 0.0f;
-    obj.f18 = 0.0f;
-    obj.f1c = 0.0f;
-    obj.f20 = 1.0f;
-    obj.f24 = 0.0f;
-    obj.f28 = 0.1f;
-    obj.f30 = 0.0f;
-    obj.f34 = 1.0f;
-    obj.f38 = 0.0f;
-    obj.f3c = 0.0f;
-    obj.f40 = 0.0f;
-    obj.f44 = 0.0f;
-    obj.f48 = 0.0f;
-    obj.f4c = 0.05f;
-    obj.f50 = 10.0f;
-    obj.i54 = 4;
-    obj.f58 = 10.0f;
-    obj.f5c = 3.402823e+38f;
-    obj.f60 = 0.0f;
-    obj.f64 = 1.57079637f;
-    obj.f68 = 1.0f;
-    obj.i6c = 10;
-    obj.b70 = 0;
-    p2->hk_00b59040(&obj);
-    s->vf1C(&obj.f20, 4);
-    s->vf1C(&obj.f1c, 4);
-    s->vf1C(&obj.f3c, 4);
-    s->vf1C(&obj.f38, 4);
-    s->vf1C(&obj.f08, 4);
-    s->vf1C(&obj.f34, 4);
-    s->vf1C(&obj.f30, 4);
-    s->vf1C(&obj.f2c, 4);
-    s->vf1C(&obj.f28, 4);
+struct Stream {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+  virtual void v4(); virtual void v5(); virtual void v6();
+  virtual void Raw(void* p, int n);                   // +1c
+};
+
+struct World { char pad_0[8]; float f8; };
+extern World* g_world;   // 0x1279fc4
+
+// FUNCTION: 0062cf00
+void hk_0062cf00(Stream* s, const hkCharacterProxy* proxy) {
+  s->Raw(&g_world->f8, 4);
+  hkCharacterProxyCinfo info;
+  proxy->getCinfo(info);
+  s->Raw(&info.m_dynamicFriction, 4);
+  s->Raw(&info.m_staticFriction, 4);
+  s->Raw(&info.m_keepDistance, 4);
+  s->Raw(&info.m_contactAngleSensitivity, 4);
+  s->Raw(&info.m_keepContactTolerance, 4);
+  s->Raw(&info.m_characterStrength, 4);
+  s->Raw(&info.m_characterMass, 4);
+  s->Raw(&info.m_maxSlope, 4);
+  s->Raw(&info.m_penetrationRecoverySpeed, 4);
 }
