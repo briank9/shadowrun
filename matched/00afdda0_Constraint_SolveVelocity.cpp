@@ -1,7 +1,9 @@
-// STATUS: 99.7% casts on ab*ab and Pad(edgeA) removed + knobs J_(result.featureB.packed); left: axis zero stores z,y,x order (orig) vs x,y,z, one fld order
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Tests whether an edge of one box touches an edge of the other and works out the contact point, normal and distance.
+// NOTE: Havok box-box collision detection (calcContact in 00afe920); names are ours.
+// NOTE: no-code knob: J_() around featureB keeps the original register choice.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
-__forceinline float Pad(float a) { float q = a; return q; }
 // Edge contact between two boxes. Positions and directions are in box A space.
 #include <math.h>
 #include <float.h>
@@ -36,11 +38,12 @@ struct __declspec(align(16)) hkVector4 {
         set(nx, ny, nz, 0.0f);
     }
     __forceinline float normalizeWithLength3() {
-        float len = sqrtf(dot3(*this));
+        float dx = x, dy = y, dz = z; float len = sqrtf(dx * dx + dy * dy + dz * dz);
         float inv = 1.0f / len;
         setMul4(inv, *this);
         return len;
     }
+    __forceinline void setZero4() { x = y = z = w = 0; }
     __forceinline void setNeg4(const hkVector4& a) {
         x = -a.x; y = -a.y; z = -a.z; w = -a.w;
     }
@@ -108,7 +111,7 @@ hkBool BoxCollider::EdgeContact(Contact& result) const
 
     a(i) += u * edgeA;
     hkVector4 axis, normal;
-    axis.set(0, 0, 0, 0);
+    axis.setZero4();
     axis(i) = edgeA * 0.5f;
     normal.setCross(axis, edgeB);
     if (normal.normalizeWithLength3() < minLength)

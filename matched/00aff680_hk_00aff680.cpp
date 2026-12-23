@@ -1,96 +1,132 @@
-// STATUS: PARTIAL (11.7%)
-// FUNCTION: 0x00aff680
+// STATUS: 58.4% (784 of 777 bytes) logic, calls and block layout fit; left: slot of fcp (ours +0x3c, original +0xc shared with a float temp), x87 order in the third setTransformedPos and in the x line of addMul4
 // FLAGS: /O2 /Gy
-
-struct hkVector4 {
-    float x, y, z, w;
+// DOES: [Physics] Finds the closest point between two boxes as a world position, normal and distance; returns false if there is none.
+// NOTE: Havok box-box collision detection (class of 00afcd60, 00afe920, 00aff990); names are ours. 00afcd60 returns HK_SUCCESS when no separating axis is found.
+// NOTE: no-code knobs: the unused references zu*, the pointer reads in setMul4/addMul4 and the three copies of setTransformedPos only steer the x87 order.
+#include <math.h>
+typedef float hkReal;
+typedef unsigned int hkUint32;
+typedef unsigned char hkUint8;
+enum hkResult { HK_SUCCESS = 0, HK_FAILURE = 1 };
+struct hkBool {
+    char m_bool;
+    __forceinline hkBool() {}
+    __forceinline hkBool(bool b) : m_bool(b) {}
+    __forceinline operator bool() const { return m_bool != 0; }
 };
-
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+void ExtUse(void*);
+// No code: keeps the rounding store of a float local before the code that follows.
+#define STORE_FIRST(f) if (0) ExtUse(&f); _ReadWriteBarrier()
+struct hkTransform;
+extern const hkReal g_unusedReal;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void setMul4(hkReal rs, const hkVector4& v) { hkReal r = rs; const hkReal* p = &r; const hkReal s = *p;
+        x = s * v.x; y = s * v.y; z = s * v.z; w = s * v.w; }
+    __forceinline void addMul4(hkReal rs, const hkVector4& v) { hkReal r = rs; const hkReal* p = &r; const hkReal s = *p;
+        x += s * v.x; y += s * v.y; z += s * v.z; w += s * v.w; }
+    __forceinline void setTransformedPosA(const hkTransform& t, const hkVector4& v);
+    __forceinline void setTransformedPosB(const hkTransform& t, const hkVector4& v);
+    __forceinline void setTransformedPosC(const hkTransform& t, const hkVector4& v);
+    __forceinline void setRotatedDir(const hkTransform& t, const hkVector4& v);
+};
 struct hkTransform {
-    float m[16];
+    hkVector4 m_col[3], m_translation;
+    __forceinline const hkVector4& getColumn(int i) const { return m_col[i]; }
+    __forceinline const hkReal& operator()(int r, int c) const { return m_col[c](r); }
 };
-
-struct ObbResult {
-    hkVector4 p0;     // +0x00
-    hkVector4 p1;     // +0x10
-    hkVector4 n0;     // +0x20
-    float negDist;    // +0x30
-    float dist;       // +0x34
-    int feature;      // +0x38
-    char pad3c[0x10];
+__forceinline void hkVector4::setTransformedPosA(const hkTransform& t, const hkVector4& v) {
+    const hkReal d0 = v(0); const hkReal d1 = v(1); const hkReal d2 = v(2);
+    hkVector4& d = *this;
+    d(0) = t(0,0)*d0 + t(0,1)*d1 + t(0,2)*d2 + t(0,3);
+    d(1) = t(1,1)*d1 + t(1,0)*d0 + t(1,2)*d2 + t(1,3);
+    d(2) = t(2,0)*d0 + t(2,1)*d1 + t(2,2)*d2 + t(2,3);
+    d(3) = 0;
+}
+__forceinline void hkVector4::setTransformedPosB(const hkTransform& t, const hkVector4& v) {
+    hkReal d0 = v(0); hkReal d1 = v(1); hkReal d2 = v(2);
+    hkVector4& d = *this;
+    d(0) = t(0,0)*d0 + t(0,1)*d1 + t(0,2)*d2 + t(0,3);
+    d(1) = t(1,0)*d0 + t(1,1)*d1 + t(1,2)*d2 + t(1,3);
+    d(2) = t(2,0)*d0 + t(2,1)*d1 + t(2,2)*d2 + t(2,3);
+    d(3) = 0;
+}
+__forceinline void hkVector4::setTransformedPosC(const hkTransform& t, const hkVector4& v) {
+    const hkReal d0 = v(0); const hkReal d1 = v(1); const hkReal d2 = v(2);
+    hkVector4& d = *this;
+    d(0) = t(0,2)*d2 + t(0,1)*d1 + t(0,0)*d0 + t(0,3);
+    d(1) = t(1,1)*d1 + t(1,0)*d0 + t(1,2)*d2 + t(1,3);
+    d(2) = t(2,0)*d0 + t(2,1)*d1 + t(2,2)*d2 + t(2,3);
+    d(3) = 0;
+}
+__forceinline void hkVector4::setRotatedDir(const hkTransform& t, const hkVector4& v) {
+    const hkReal d0 = v(0); const hkReal d1 = v(1); const hkReal d2 = v(2);
+    hkVector4& d = *this;
+    d(0) = t(0,0)*d0 + t(0,1)*d1 + t(0,2)*d2;
+    d(1) = t(1,0)*d0 + t(1,1)*d1 + t(1,2)*d2;
+    d(2) = t(2,0)*d0 + t(2,1)*d1 + t(2,2)*d2;
+    d(3) = 0;
+}
+struct Contact {
+    hkVector4 pointA, pointB, normal;
+    hkReal sign, distance;
+    int featureA, featureB;
 };
-
-extern "C" void __cdecl hk_resetShortFields(void* obj);
-extern "C" void __cdecl hk_00a82560(void* obj);
-extern "C" int __cdecl hk_testObbSep(void* a, void* b);
-extern "C" int __cdecl hk_00afe920(void* buf, unsigned int* feat, hkVector4* out);
-
-struct hkBoxBoxManifold {
+struct hkpFeatureContactPoint {
+    hkUint8 m_featureIdA;
+    hkUint8 m_featureIdB;
+    unsigned short m_contactPointId;
+    __forceinline hkpFeatureContactPoint() : m_contactPointId(0) {}
+};
+struct hkpBoxBoxManifold {
+    hkUint32 m_contactPoints[8];
+    hkUint8 m_faceVertexFeatureCount, m_numPoints;
+    hkBool m_isComplete, m_manifoldNormalInitialized;
+    hkUint32 m_manifoldNormalB;
+    hkVector4 m_manifoldNormalA;
+    hkpBoxBoxManifold();                                            // 0xa94ce0
+};
+struct hkContactPoint {
+    hkVector4 m_position;
+    hkVector4 m_separatingNormal;   // w = distance
+};
+struct hkpBoxBoxCollisionDetection {
     char pad00[0x14];
-    hkTransform* m_tA; // +0x14
-    hkTransform* m_tB; // +0x18
+    const hkTransform* m_wTa;       // 0x14
+    const hkTransform* m_wTb;       // 0x18
     char pad1c[0x64];
-    char m_data[0x40]; // +0x80
+    hkVector4 m_tolerance4;         // 0x80
 
-    unsigned char* getClosestPoint(unsigned char* ok, float* out);
+    enum ContactType { CONTACT_NONE = 0, CONTACT_OLD = 1, CONTACT_NEW = 2 };
+    void initWorkVariables();                                       // 0xa82560
+    hkResult checkIntersection(const hkVector4& tolerance);         // 0xafcd60
+    ContactType findClosestPoint(const hkpBoxBoxManifold& manifold, hkpFeatureContactPoint& fcp, Contact& contact); // 0xafe920
+    hkBool getClosestPoint(hkContactPoint& cp);
 };
 
-unsigned char* hkBoxBoxManifold::getClosestPoint(unsigned char* ok, float* out) {
-    *ok = 0;
-    hk_resetShortFields(this);
-    unsigned int feat = 0;
-    hk_00a82560(this);
-    if (hk_testObbSep(m_data, out) == 0) {
-        ObbResult res;
-        if (hk_00afe920(&res, &feat, &res.p0) == 2) {
-            *ok = 1;
-            hkVector4 pos, norm;
-            if (res.feature < 3) {
-                float* m = m_tB->m;
-                pos.x = res.p1.x * m[0] + res.p1.y * m[4] + res.p1.z * m[8] + m[12];
-                pos.y = m[9] * res.p1.z + m[1] * res.p1.x + m[5] * res.p1.y + m[13];
-                pos.z = res.p1.x * m[2] + m[6] * res.p1.y + m[10] * res.p1.z + m[14];
-                float* mf = &m_tA->m[(feat & 0xff) * 4];
-                float d = -res.negDist;
-                norm.x = d * mf[0];
-                norm.y = mf[1] * d;
-                norm.z = d * mf[2];
-            } else if (res.feature < 7) {
-                float* m = m_tA->m;
-                pos.x = res.p0.y * m[4] + res.p0.x * m[0] + res.p0.z * m[8] + m[12];
-                pos.y = m[9] * res.p0.z + m[1] * res.p0.x + m[5] * res.p0.y + m[13];
-                pos.z = res.p0.z * m[10] + m[6] * res.p0.y + m[2] * res.p0.x + m[14];
-                float* mf = &m_tB->m[((feat & 0xff) - 4) * 4];
-                float d = -res.negDist;
-                norm.x = d * mf[0];
-                norm.y = mf[1] * d;
-                norm.z = d * mf[2];
+// FUNCTION: 00aff680
+hkBool hkpBoxBoxCollisionDetection::getClosestPoint(hkContactPoint& cp)
+{
+    hkBool found = false; hkpBoxBoxManifold manifold; hkpFeatureContactPoint fcp; const hkReal& zu1 = g_unusedReal; const hkReal& zu2 = g_unusedReal; const hkReal& zu3 = g_unusedReal; const hkReal& zu4 = g_unusedReal; const hkReal& zu5 = g_unusedReal; const hkReal& zu6 = g_unusedReal; const hkReal& zu7 = g_unusedReal; const hkReal& zu8 = g_unusedReal; const hkReal& zu9 = g_unusedReal;  initWorkVariables();
+    if (checkIntersection(m_tolerance4) == HK_SUCCESS) { Contact contact; if (findClosestPoint(manifold, fcp, contact) == CONTACT_NEW) { found = true; hkVector4 normal, position;
+            if (contact.featureA <= 2) {
+                position.setTransformedPosA(*m_wTb, contact.pointB);
+                normal.setMul4(-contact.sign, m_wTa->getColumn(fcp.m_featureIdA));
+            } else if (contact.featureA <= 6) {
+                position.setTransformedPosB(*m_wTa, contact.pointA);
+                normal.setMul4(-contact.sign, m_wTb->getColumn(fcp.m_featureIdA - 4));
             } else {
-                float* m = m_tA->m;
-                pos.x = res.p0.x * m[0] + res.p0.y * m[4] + res.p0.z * m[8] + m[12];
-                pos.y = m[9] * res.p0.z + m[1] * res.p0.x + m[5] * res.p0.y + m[13];
-                pos.z = res.p0.x * m[2] + m[6] * res.p0.y + m[10] * res.p0.z + m[14];
-                norm.x = res.n0.x * m[0] + res.n0.y * m[4] + res.n0.z * m[8];
-                norm.y = m[9] * res.n0.z + m[1] * res.n0.x + m[5] * res.n0.y;
-                norm.z = res.n0.x * m[2] + m[6] * res.n0.y + m[10] * res.n0.z;
+                position.setTransformedPosC(*m_wTa, contact.pointA);
+                normal.setRotatedDir(*m_wTa, contact.normal);
             }
-            pos.w = 0.0f;
-            if ((unsigned char)feat > 2) {
-                float f = -res.dist;
-                pos.x += f * norm.x;
-                pos.y += norm.y * f;
-                pos.z += norm.z * f;
-                pos.w += f * res.dist;
-            }
-            out[0] = pos.x;
-            out[1] = pos.y;
-            out[2] = pos.z;
-            out[3] = pos.w;
-            out[4] = norm.x;
-            out[5] = norm.y;
-            out[6] = norm.z;
-            out[7] = res.dist;
-        }
-    }
-    return ok;
+            normal(3) = contact.distance;
+            if (fcp.m_featureIdA > 2)
+                position.addMul4(-contact.distance, normal);
+            cp.m_separatingNormal = normal; cp.m_position = position; cp.m_separatingNormal(3) = normal(3);
+    return found; } found = false; } return found;
 }

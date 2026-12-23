@@ -1,0 +1,1 @@
+00afe240	39.2	2400	55	/O2 /Gy	improved from 15.4%: logic, calls and frame size fit; left: x87 order of six eager loads and operand use in the output transforms (about 25000 variants in batched runs, far over the budget)

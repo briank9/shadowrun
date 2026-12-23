@@ -1,14 +1,38 @@
-// STATUS: PARTIAL
-// Havok_FUN_00a96c80 (00a96c80)
-struct Vec {
-  int x, y;
-  Vec(int a, int* g, int b);
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// DOES: [Data] Applies a data update to the "gains" member of a Havok object.
+class hkClass {};
+struct hkVariant {
+    void* m_object;
+    const hkClass* m_class;
 };
-extern int g_00fd2fec;
-extern "C" void __cdecl f_a96c10(Vec* a, Vec* b);
-// FUNCTION: 00a96c80 _Havok_FUN_00a96c80
-extern "C" void __cdecl Havok_FUN_00a96c80(int a, int b, int c) {
-  Vec v1(b, &g_00fd2fec, c);
-  Vec v2(b, &g_00fd2fec, a);
-  f_a96c10(&v1, &v2);
+class hkObjectUpdateTracker;
+
+class hkClassMemberAccessor {
+public:
+    hkClassMemberAccessor(hkVariant& v, const char* memberName);
+    hkVariant object();
+private:
+    void* m_address;
+    const void* m_member;
+};
+
+void Serialize_GainParams(hkVariant& oldObj, hkVariant& newObj, hkObjectUpdateTracker& tracker);
+
+// 0xa96c10
+static __declspec(noinline) void UpdateMember(hkClassMemberAccessor& oldA, hkClassMemberAccessor& newA, hkObjectUpdateTracker& tracker)
+{
+    hkVariant oldV;
+    oldV.m_object = oldA.object().m_object;
+    oldV.m_class = oldA.object().m_class;
+    hkVariant newV;
+    newV.m_object = newA.object().m_object;
+    newV.m_class = newA.object().m_class;
+    Serialize_GainParams(oldV, newV, tracker);
+}
+
+// FUNCTION: 00a96c80
+void Havok_FUN_00a96c80(hkVariant& oldObj, hkVariant& newObj, hkObjectUpdateTracker& tracker)
+{
+    UpdateMember(hkClassMemberAccessor(oldObj, "gains"), hkClassMemberAccessor(newObj, "gains"), tracker);
 }

@@ -1,0 +1,3 @@
+00a96c80	100.0	120	3	/O2 /Gy	improved from 38.0%: MATCH; accessor wrapper with the matched body of 00a96c10 as noinline callee
+00a96cd0	100.0	60	3	/O2 /Gy	improved from 24.2%: MATCH; same source as 00a96c80
+00afcd10	42.4	60	1	/O2 /Gy	unchanged: file needs COMPILER RTM, which is not installed here; 42.4% is its score under SP1 (lea edx,[ecx+0x3f] for mov edx,0x40), the RTM match could not be checked
