@@ -1,71 +1,71 @@
-// STATUS: PARTIAL 8.3% (NOFILE written from disassembly; triple loop edge-normalize + cross/dot check + Array_CompactZeroW16)
-// FUNCTION: 00b2dd10
-// FLAGS: /O2 /Ob1 /Gy /GS-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Removes points that lie on the straight line between two other points, before a hull is wrapped around the points that are left.
+// NOTE: the second name for the first direction (ja) only fixes the x87 load order; function name inferred.
 #include <math.h>
-
-struct hkVec4 {
-    float x, y, z, w;
+typedef float hkReal;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+namespace hkMath { __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); } __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); } }
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+  __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+  __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+    const hkReal nx = v1.y * v2.z - v1.z * v2.y;
+    const hkReal ny = v1.z * v2.x - v1.x * v2.z;
+    const hkReal nz = v1.x * v2.y - v1.y * v2.x;
+    set(nx, ny, nz, 0.0f);
+  }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  static __forceinline hkReal sq(hkReal a) { return a * a; }
+  __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+  __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+  __forceinline void mul4(hkReal rs) { hkReal s = rs; x *= s; y *= s; z *= s; w *= s; }
+  __forceinline hkReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+  __forceinline void normalize3() { mul4(lengthInverse3()); }
 };
-
-struct hkVec4Array {
-    hkVec4* data;
-    int size;
+template <class T> struct hkArray {
+  T* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  __forceinline int getSize() const { return m_size; }
+  __forceinline T& operator[](int i) { return m_data[i]; }
 };
-
-extern "C" void __cdecl Array_CompactZeroW16(hkVec4Array* arr);
-
-static inline float vecLenSq(const hkVec4& v) {
-    return v.x * v.x + v.y * v.y + v.z * v.z;
-}
-
-static inline void normalizeSafe(hkVec4& v) {
-    float lenSq = vecLenSq(v);
-    float inv = (lenSq == 0.0f) ? 0.0f : (1.0f / sqrtf(lenSq));
-    v.x *= inv;
-    v.y *= inv;
-    v.z *= inv;
-}
-
-void __cdecl FUN_00b2dd10(hkVec4Array* arr, float eps) {
-    for (int i = 0; i < arr->size; ++i) {
-        arr->data[i].w = 0.0f;
-    }
-
-    for (int i = 0; i < arr->size; ++i) {
-        for (int j = i + 1; j < arr->size; ++j) {
-            for (int k = j + 1; k < arr->size; ++k) {
-                hkVec4* d = arr->data;
-                if (d[i].w != 1.0f && d[j].w != 1.0f && d[k].w != 1.0f) {
-                    hkVec4 e0 = { d[i].x - d[j].x, d[i].y - d[j].y, d[i].z - d[j].z, 0.0f };
-                    normalizeSafe(e0);
-                    hkVec4 ne0 = { -e0.x, -e0.y, -e0.z, 0.0f };
-
-                    hkVec4 e1 = { d[i].x - d[k].x, d[i].y - d[k].y, d[i].z - d[k].z, 0.0f };
-                    normalizeSafe(e1);
-                    hkVec4 ne1 = { -e1.x, -e1.y, -e1.z, 0.0f };
-
-                    hkVec4 e2 = { d[k].x - d[j].x, d[k].y - d[j].y, d[k].z - d[j].z, 0.0f };
-                    normalizeSafe(e2);
-                    hkVec4 ne2 = { -e2.x, -e2.y, -e2.z, 0.0f };
-
-                    hkVec4 c0 = { e0.y * e1.z - e0.z * e1.y, e0.z * e1.x - e0.x * e1.z, e0.x * e1.y - e0.y * e1.x, 0.0f };
-                    if (vecLenSq(c0) < eps && (e0.x * e1.x + e0.y * e1.y + e0.z * e1.z) < 0.0f) {
-                        d[i].w = 1.0f;
-                    } else {
-                        hkVec4 c1 = { ne1.y * e2.z - ne1.z * e2.y, ne1.z * e2.x - ne1.x * e2.z, ne1.x * e2.y - ne1.y * e2.x, 0.0f };
-                        if (vecLenSq(c1) < eps && (ne1.x * e2.x + ne1.y * e2.y + ne1.z * e2.z) < 0.0f) {
-                            d[k].w = 1.0f;
-                        } else {
-                            hkVec4 c2 = { ne0.y * ne2.z - ne0.z * ne2.y, ne0.z * ne2.x - ne0.x * ne2.z, ne0.x * ne2.y - ne0.y * ne2.x, 0.0f };
-                            if (vecLenSq(c2) < eps && (ne0.x * ne2.x + ne0.y * ne2.y + ne0.z * ne2.z) < 0.0f) {
-                                d[j].w = 1.0f;
-                            }
-                        }
-                    }
-                }
-            }
+void removeMarkedPoints(hkArray<hkVector4>& points);                        // 0xb2c2b0
+// FUNCTION: 00b2dd10
+void removeCollinearPoints(hkArray<hkVector4>& points, hkReal tolerance)
+{
+  for (int i = 0; i < points.getSize(); i++)
+    points[i].w = 0.0f;
+  for (int i = 0; i < points.getSize(); i++) {
+    for (int j = i + 1; j < points.getSize(); j++) {
+      for (int k = j + 1; k < points.getSize(); k++) {
+        if (points[i].w == 1.0f || points[j].w == 1.0f || points[k].w == 1.0f)
+          continue;
+        hkVector4 ji; ji.setSub4(points[i], points[j]); ji.normalize3();
+        const hkVector4& ja = ji;
+        hkVector4 ij; ij.setNeg4(ja);
+        hkVector4 ki; ki.setSub4(points[i], points[k]); ki.normalize3();
+        hkVector4 ik; ik.setNeg4(ki);
+        hkVector4 jk; jk.setSub4(points[k], points[j]); jk.normalize3();
+        hkVector4 kj; kj.setNeg4(jk);
+        hkVector4 cross;
+        cross.setCross(ji, ki);
+        if (cross.lengthSquared3() < tolerance && ji.dot3(ki) < 0.0f) {
+          points[i].w = 1.0f;
+          continue;
         }
+        cross.setCross(jk, ik);
+        if (cross.lengthSquared3() < tolerance && ik.dot3(jk) < 0.0f) {
+          points[k].w = 1.0f;
+          continue;
+        }
+        cross.setCross(ij, kj);
+        if (cross.lengthSquared3() < tolerance && ij.dot3(kj) < 0.0f)
+          points[j].w = 1.0f;
+      }
     }
-
-    Array_CompactZeroW16(arr);
+  }
+  removeMarkedPoints(points);
 }

@@ -1,8 +1,11 @@
-// STATUS: PARTIAL (34.5% - exact 1265/1265B; Havok PD velocity controller with embedded BodyVtbl sub, scoped qErr, /GS-)
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Steers a physics body softly towards a target position, rotation and speed: works out limited speed changes from the errors, and moves the body there directly if it is too far away.
+// NAME: hkKeyFrameUtility::applySoftKeyFrame
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
 
+__forceinline float invSqrt(float r) { float s = (float)sqrt(r); return 1.0f / s; }
 struct __declspec(align(16)) hkVec4 {
     float x, y, z, w;
     void setSub4(const hkVec4& a, const hkVec4& b) {
@@ -14,14 +17,16 @@ struct __declspec(align(16)) hkVec4 {
     void setMul4(const hkVec4& a, const hkVec4& b) {
         x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w;
     }
-    void setMul4(float s, const hkVec4& a) {
-        x = a.x * s; y = a.y * s; z = a.z * s; w = a.w * s;
+    void setMul4(const float& rs, const hkVec4& a) {
+        float s = rs; x = a.x * s; y = a.y * s; z = a.z * s; w = a.w * s;
     }
     void setNeg4(const hkVec4& a) {
         x = -a.x; y = -a.y; z = -a.z; w = -a.w;
     }
-    void setZero4() { x = 0.0f; y = 0.0f; z = 0.0f; w = 0.0f; }
+    void mul4(float s) { x *= s; y *= s; z *= s; w *= s; }
+    void setZero4() { x = y = z = w = 0.0f; }
     float lengthSquared3() const { return x * x + y * y + z * z; }
+    static __forceinline bool isGreater(const float& a, const float& b) { return a > b * b; }
 };
 
 struct __declspec(align(16)) hkQuat {
@@ -69,12 +74,15 @@ struct Body {
     void Obj_RegisterInListIfIdle();                                        // 0xac27d0
 };
 
+// NOTE: the helpers isGreater and invSqrt are inferred names; they only set the x87 order.
 // FUNCTION: 00b5e410
 void __cdecl hk_00b5e410(const TargetState* target, const ControllerGains* gains, float dt, int unused, Body* body)
 {
+    hkVec4 pLin; hkVec4 pAng;
+    {
     hkVec4 posErr;
     posErr.setSub4(target->pos, body->pos);
-    if (posErr.lengthSquared3() > gains->maxPosErr * gains->maxPosErr) {
+    if (hkVec4::isGreater(posErr.lengthSquared3(), gains->maxPosErr)) {
         posErr.setZero4();
         body->Thunk_VirtualCall34ThenDispatch(target->pos, target->rot);
         body->Obj_RegisterInListIfIdle();
@@ -82,7 +90,6 @@ void __cdecl hk_00b5e410(const TargetState* target, const ControllerGains* gains
         body->Obj_RegisterInListIfIdle();
         body->sub.setLinearVelocity(target->linVel);
     }
-
     hkVec4 rotErr;
     {
         hkQuat qErr;
@@ -92,46 +99,41 @@ void __cdecl hk_00b5e410(const TargetState* target, const ControllerGains* gains
             rotErr.setNeg4(rotErr);
         }
     }
-
-    hkVec4 pLin;
     pLin.setMul4(gains->kPos, posErr);
-    hkVec4 pAng;
     pAng.setMul4(gains->kRot, rotErr);
-
-    hkVec4 dGainLin;
-    dGainLin.setMul4(dt, gains->kLinVel);
-    hkVec4 dGainAng;
-    dGainAng.setMul4(dt, gains->kAngVel);
-
-    hkVec4& linDelta = rotErr;
-    hkVec4& angDelta = posErr;
+    }
+    hkVec4 dGainLin; dGainLin.setMul4(dt, gains->kLinVel);
+    hkVec4 dGainAng; dGainAng.setMul4(dt, gains->kAngVel);
+    hkVec4 linDelta; hkVec4 angDelta;
     linDelta.setSub4(target->linVel, body->linVel);
     angDelta.setSub4(target->angVel, body->angVel);
-
     linDelta.setMul4(linDelta, dGainLin);
     angDelta.setMul4(angDelta, dGainAng);
     linDelta.setAdd4(linDelta, pLin);
     angDelta.setAdd4(angDelta, pAng);
-
-    float maxLin = gains->maxLin * dt;
-    float linLenSq = linDelta.lengthSquared3();
-    if (linLenSq > maxLin * maxLin) {
-        float scale = (1.0f / (float)sqrt(linLenSq)) * maxLin;
-        linDelta.setMul4(scale, linDelta);
+    {
+        float maxLin = gains->maxLin * dt;
+        float linLenSq = linDelta.lengthSquared3();
+        if (linLenSq > maxLin * maxLin) {
+            float scale = invSqrt(linLenSq) * maxLin;
+            linDelta.setMul4(scale, linDelta);
+        }
     }
-
-    float maxAng = gains->maxAng * dt;
-    float angLenSq = angDelta.lengthSquared3();
-    if (angLenSq > maxAng * maxAng) {
-        float scale = (1.0f / (float)sqrt(angLenSq)) * maxAng;
-        angDelta.setMul4(scale, angDelta);
+    {
+        float maxAng = gains->maxAng * dt;
+        float angLenSq = angDelta.lengthSquared3();
+        if (angLenSq > maxAng * maxAng) {
+            float scale = invSqrt(angLenSq) * maxAng;
+            angDelta.mul4(scale);
+        }
     }
-
-    pAng.setAdd4(body->angVel, angDelta);
-    pLin.setAdd4(body->linVel, linDelta);
-
-    body->Obj_RegisterInListIfIdle();
-    body->sub.setAngularVelocity(pAng);
-    body->Obj_RegisterInListIfIdle();
-    body->sub.setLinearVelocity(pLin);
+    {
+        hkVec4 newLin, newAng;
+        newAng.setAdd4(angDelta, body->angVel);
+        newLin.setAdd4(body->linVel, linDelta);
+        body->Obj_RegisterInListIfIdle();
+        body->sub.setAngularVelocity(newAng);
+        body->Obj_RegisterInListIfIdle();
+        body->sub.setLinearVelocity(newLin);
+    }
 }

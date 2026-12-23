@@ -1,0 +1,1 @@
+00b5e910	100.0	3600	1409	/O2 /Gy /EHs-c-	improved from 8.3%: MATCH; stock applyHardKeyFrame with inlined setRotatedDir; x87 load order fixed with extra references to the two parameters (no-code knobs)

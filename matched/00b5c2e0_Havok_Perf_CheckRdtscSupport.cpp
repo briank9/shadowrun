@@ -1,267 +1,254 @@
-// STATUS: PARTIAL 8.6% (NOFILE written from disassembly; Havok timer + dual stack buffers + Solver_ResolveConstraintRows + normal avg)
-// FUNCTION: 00b5c2e0
-// FLAGS: /O2 /Ob2 /GS-
+// STATUS: 55.5% every instruction group right; the solver input and output objects have swapped stack slots, about 15 instructions of x87 order open; `cmp [esp+1c],0` where SP1 reuses a zero register, so probably an RTM object
+// FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Physics] Checks what a character is standing on: runs the movement solver with a small downward speed and averages the normals and speeds of the surfaces it touches.
+// NAME: hkCharacterProxy::checkSupport
+// NOTE: self-assigned output members, extra references and dead default values are no-code knobs.
 #include <math.h>
 #include <intrin.h>
-
-extern "C" void* __stdcall TlsGetValue(unsigned long idx);
-extern unsigned long g_timerTls;
-extern unsigned long g_memTls;
-
-struct TimerBuf {
-    int pad0;
-    unsigned int* cur;
-    int pad8;
-    unsigned int* end;
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsMonitorStream;                                    // 0x195b8f8
+extern unsigned long g_hkThreadMemoryTls;                                   // 0x195b754
+struct TimerCommand { const char* name; unsigned time; int pad; };
+struct MonitorStream {
+  int pad0;
+  char* cur;
+  int pad8;
+  char* end;
+  static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-
-struct MemVtbl {
-    void* fn[5];
-    void* (__thiscall *stackAlloc)(void* self, int size);
-    void (__thiscall *stackFree)(void* self, void* ptr);
+__forceinline void timerCommand(const char* n) {
+  MonitorStream& s = MonitorStream::getInstance();
+  TimerCommand* h = (TimerCommand*)s.cur;
+  if (h < (TimerCommand*)s.end) {
+    unsigned lo;
+    h->name = n;
+    _ReadWriteBarrier(); *(volatile unsigned*)&lo = (unsigned)__rdtsc(); h->time = *(volatile unsigned*)&lo;
+    s.cur = (char*)(h + 1);
+  }
+}
+struct hkThreadMemory {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+  virtual void* onStackOverflow(int nbytes);                                // +0x14
+  virtual void onStackUnderflow(void* p);                                   // +0x18
+  char pad_4[0x1c];
+  char* m_current;                                                          // +0x20
+  char pad_24[4];
+  char* m_base;                                                             // +0x28
+  char* m_end;                                                              // +0x2c
+  void deallocateChunk(void* p, int nbytes, int cls);                       // 0xa49ce0
+  static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+  __forceinline void* allocateStack(int nbytes) {
+    nbytes = (nbytes + 0x10) & -0x10;
+    char* cur = m_current;
+    char* next = cur + nbytes;
+    if (next <= m_end) { m_current = next; return cur; }
+    return onStackOverflow(nbytes);
+  }
+  __forceinline void deallocateStack(void* p) {
+    m_current = (char*)p;
+    if (p == m_base) onStackUnderflow(p);
+  }
 };
-
-struct ThreadMem {
-    void Pool_FreeBlock(void* ptr, int bytes, int tag);
-    MemVtbl* vtbl;
-    int pad[7];
-    char* cur;
-    int pad24;
-    char* lastAlloc;
-    char* end;
-};
-
-struct hkVec4 {
-    float x, y, z, w;
-};
-
-struct PlaneRow {
-    hkVec4 normal;
-    hkVec4 pos;
-    char pad[0x20];
-};
-
-struct InplaceArr64 {
-    PlaneRow* data;
-    int size;
-    unsigned int capFlags;
-    PlaneRow* stackPtr;
-
-    InplaceArr64(int n) : data(0), size(0), capFlags(0x80000000u) {
-        ThreadMem* mem = (ThreadMem*)TlsGetValue(g_memTls);
-        int bytes = (n * 0x40 + 0x10) & ~0xf;
-        char* p = mem->cur;
-        if (p + bytes <= mem->end) mem->cur = p + bytes;
-        else p = (char*)mem->vtbl->stackAlloc(mem, bytes);
-        data = (PlaneRow*)p;
-        stackPtr = (PlaneRow*)p;
-        capFlags = (unsigned int)n | 0x80000000u;
+template <class T> __forceinline void hkDeallocateStack(T* p) { hkThreadMemory::getInstance().deallocateStack(p); }
+void hkArrayUtil_reserve(void* arr, int numElem, int elemSize);             // 0xa4dbe0
+void hkArrayUtil_reserveMore(void* arr, int elemSize);                      // 0xa4dc60
+template <class T> struct hkArray {
+  T* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  __forceinline hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+  __forceinline ~hkArray() {
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+      hkThreadMemory::getInstance().deallocateChunk(m_data, getCapacity() * sizeof(T), 0x15);
+  }
+  __forceinline int getSize() const { return m_size; }
+  __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+  __forceinline T& operator[](int i) { return m_data[i]; }
+  __forceinline const T& operator[](int i) const { return m_data[i]; }
+  __forceinline T* begin() { return m_data; }
+  __forceinline T& expandOne() {
+    if (m_size == getCapacity()) hkArrayUtil_reserveMore(this, sizeof(T));
+    return m_data[m_size++];
+  }
+  __forceinline void reserve(int n) {
+    const int capacity = getCapacity();
+    if (capacity < n) {
+      int cap2 = 2 * capacity;
+      int newSize = (n < cap2) ? cap2 : n;
+      hkArrayUtil_reserve(this, newSize, sizeof(T));
     }
-    ~InplaceArr64() {
-        ThreadMem* mem = (ThreadMem*)TlsGetValue(g_memTls);
-        mem->cur = (char*)stackPtr;
-        if ((char*)stackPtr == mem->lastAlloc) mem->vtbl->stackFree(mem, stackPtr);
-        if ((int)capFlags >= 0) {
-            ThreadMem* m2 = (ThreadMem*)TlsGetValue(g_memTls);
-                        m2->Pool_FreeBlock(data, (int)(capFlags & 0x3fffffffu) * 0x40, 0x15);
-        }
-    }
+  }
+  __forceinline void setSize(int n) { reserve(n); m_size = n; }
+  __forceinline void setSizeUnchecked(int n) { m_size = n; }
 };
-
-struct InplaceArr16 {
-    char* data;
-    int size;
-    unsigned int capFlags;
-    char* stackPtr;
-
-    InplaceArr16(int n) : data(0), size(0), capFlags(0x80000000u) {
-        ThreadMem* mem = (ThreadMem*)TlsGetValue(g_memTls);
-        int bytes = ((n + 1) * 0x10) & ~0xf;
-        char* p = mem->cur;
-        if (p + bytes <= mem->end) mem->cur = p + bytes;
-        else p = (char*)mem->vtbl->stackAlloc(mem, bytes);
-        data = p;
-        stackPtr = p;
-        capFlags = (unsigned int)n | 0x80000000u;
-    }
-    ~InplaceArr16() {
-        ThreadMem* mem = (ThreadMem*)TlsGetValue(g_memTls);
-        mem->cur = stackPtr;
-        if (stackPtr == mem->lastAlloc) mem->vtbl->stackFree(mem, stackPtr);
-        if ((int)capFlags >= 0) {
-            ThreadMem* m2 = (ThreadMem*)TlsGetValue(g_memTls);
-                        m2->Pool_FreeBlock(data, (int)(capFlags & 0x3fffffffu) * 0x10, 0x15);
-        }
-    }
+template <class T> struct hkLocalArray : public hkArray<T> {
+  T* m_localMemory;
+  __forceinline hkLocalArray(int capacity) {
+    this->m_data = (T*)hkThreadMemory::getInstance().allocateStack(capacity * sizeof(T));
+    this->m_capacityAndFlags = capacity | 0x80000000;
+    m_localMemory = this->m_data;
+  }
+  __forceinline ~hkLocalArray() { hkDeallocateStack(m_localMemory); }
 };
-
-struct SolveParams {
-    int z0, z1, z2, z3;
-    hkVec4 dir;
-    hkVec4 maxVal;
-    hkVec4 plane;
-    float f40, f44;
-    PlaneRow* rows;
-    int count;
-    char* flags;
+typedef float hkReal;
+struct hkBool {
+  char m_bool;
+  __forceinline hkBool() {}
+  __forceinline hkBool(bool b) { m_bool = (char)b; }
 };
+namespace hkMath { __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); } __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); } }
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void setZero4() { x = y = z = w = 0.0f; }
+  __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+  __forceinline void set(hkReal a, hkReal b_, hkReal c, hkReal d = 0.0f) { x = a; y = b_; z = c; w = d; }
+  __forceinline void setAll3(hkReal a) { x = a; y = a; z = a; w = 0.0f; }
 
-struct SupportResult {
-    unsigned char hit;
-    unsigned char moving;
-    char pad2[0xe];
-    hkVec4 avgNormal;
-    hkVec4 avgPos;
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+  __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
+  __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+  __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+  __forceinline void addMul4(hkReal rs, const hkVector4& a) { hkReal r = rs; x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, hkReal rs) { hkReal r = rs; x = a.x + r * b.x; y = a.y + r * b.y; z = a.z + r * b.z; w = a.w + r * b.w; }
+  __forceinline void mul4(hkReal rs) { hkReal s = rs; x *= s; y *= s; z *= s; w *= s; }
+  __forceinline hkReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+  __forceinline void normalize3() { mul4(lengthInverse3()); }
 };
-
-struct ShapeVtbl {
-    void* fn[3];
-    void (__thiscall *getPlane)(void* self, char* src, PlaneRow* dst, float f);
+struct hkSurfaceConstraintInfo {
+  hkVector4 m_plane;
+  hkVector4 m_velocity;
+  hkReal m_staticFriction;
+  hkReal m_extraUpStaticFriction;
+  hkReal m_extraDownStaticFriction;
+  hkReal m_dynamicFriction;
+  int m_priority;
+  hkSurfaceConstraintInfo& operator=(const hkSurfaceConstraintInfo& o);     // 0xb58f30
 };
-
-struct FilterVtbl {
-    void* fn[1];
-    void (__thiscall *apply)(void* self, void* ctx, SolveParams* params);
+struct hkSurfaceConstraintInteraction { bool m_touched; bool m_stopped; hkReal m_surfaceTime; hkReal m_penaltyDistance; int m_status; };
+struct hkSimplexSolverInput {
+  hkVector4 m_position;                                                     // +0x00
+  hkVector4 m_velocity;                                                     // +0x10
+  hkVector4 m_maxSurfaceVelocity;                                           // +0x20
+  hkVector4 m_upVector;                                                     // +0x30
+  hkReal m_deltaTime;                                                       // +0x40
+  hkReal m_minDeltaTime;                                                    // +0x44
+  hkSurfaceConstraintInfo* m_constraints;                                   // +0x48
+  int m_numConstraints;                                                     // +0x4c
+  __forceinline hkSimplexSolverInput() { m_upVector.set(0, 1, 0); m_maxSurfaceVelocity.setAll3(1.1920928955078125e-7f); m_position.setZero4(); }
 };
-
-struct Filter {
-    FilterVtbl* vtbl;
+struct hkSimplexSolverOutput {
+  hkVector4 m_position;
+  hkVector4 m_velocity;                                                     // +0x10
+  hkReal m_deltaTime;                                                       // +0x20
+  hkSurfaceConstraintInteraction* m_planeInteractions;                      // +0x24
 };
-
-struct SupportChecker {
-    ShapeVtbl* vtbl;
-    char pad4[0xc];
-    hkVec4 baseOffset;
-    char pad20[0x20];
-    hkVec4 extraVec;
-    char pad50[0x14];
-    int extraCount;
-    float maxValScalar;
-    char pad6c[0x8];
-    char* srcPtr;
-    int srcCount;
-    char pad7c[0x4];
-    Filter** filters;
-    int filterCount;
-    char pad88[0x1c];
-    float rayParam;
-
-    void __thiscall Perf_CheckRdtscSupport(const hkVec4* dir, SupportResult* out);
+extern "C" void hkSimplexSolverSolve(const hkSimplexSolverInput& input, hkSimplexSolverOutput& output); // 0xc1ea40
+struct hkSurfaceInfo {
+  hkBool m_supported;                                                       // +0x00
+  hkBool m_surfaceIsDynamic;                                                // +0x01
+  hkVector4 m_surfaceNormal;                                                // +0x10
+  hkVector4 m_surfaceVelocity;                                              // +0x20
 };
-
-extern "C" void __cdecl Buffer_ReallocWithCopy(void* arr, int newCap, int elemSize);
-extern "C" void __cdecl Solver_ResolveConstraintRows(SolveParams* params, hkVec4* out);
-extern "C" void __cdecl Class_AddRayHit(float param, InplaceArr64* arr, int idx);
-
-void __thiscall SupportChecker::Perf_CheckRdtscSupport(const hkVec4* dir, SupportResult* out) {
-    TimerBuf* tb = (TimerBuf*)TlsGetValue(g_timerTls);
-    if (tb->cur < tb->end) {
-        tb->cur[0] = (unsigned int)"TtcheckSupport";
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        tb->cur[1] = t;
-        tb->cur += 3;
+struct hkRootCdPoint { char pad[0x30]; };
+struct hkCharacterProxyListener {
+  virtual void v0();
+  virtual void processConstraintsCallback(const hkArray<hkRootCdPoint>& manifold, hkSimplexSolverInput& input);
+};
+struct AW { hkArray<hkSurfaceConstraintInfo>* p; };
+static __declspec(noinline) bool addMaxSlopePlane(hkReal maxSlopeCos, const hkVector4& up, int index, AW wa) // 0xb59380
+{
+  hkArray<hkSurfaceConstraintInfo>& surfaceConstraintsInOut = *wa.p;
+  const hkReal surfaceVerticalComponent = surfaceConstraintsInOut[index].m_plane.dot3(up);
+  if (surfaceVerticalComponent > 0.01f && surfaceVerticalComponent < maxSlopeCos) {
+    hkSurfaceConstraintInfo& newConstraint = surfaceConstraintsInOut.expandOne();
+    newConstraint = surfaceConstraintsInOut[index];
+    newConstraint.m_plane.addMul4(-surfaceVerticalComponent, up);
+    newConstraint.m_plane.normalize3();
+    return true;
+  }
+  return false;
+}
+struct hkCharacterProxyBase {
+  virtual void v0(); virtual void v1(); virtual void v2();
+  virtual void extractSurfaceConstraintInfo(const hkRootCdPoint& hit, hkSurfaceConstraintInfo& surfaceOut, hkReal timeTravelled) const; // +0xc
+};
+struct hkCharacterProxy : hkCharacterProxyBase {
+  char pad_4[0xc];
+  hkVector4 m_velocity;                                                     // +0x10
+  char pad_20[0x20];
+  hkVector4 m_up;                                                           // +0x40
+  char pad_50[0x14];
+  int m_userPlanes;                                                         // +0x64
+  hkReal m_maxCharacterSpeedForSolver;                                      // +0x68
+  char pad_6c[8];
+  hkArray<hkRootCdPoint> m_manifold;                                        // +0x74
+  hkArray<hkCharacterProxyListener*> m_listeners;                           // +0x80
+  char pad_8c[0x18];
+  hkReal m_maxSlopeCosine;                                                  // +0xa4
+  __forceinline void fireConstraintsProcessed(const hkArray<hkRootCdPoint>& manifold, hkSimplexSolverInput& input) const {
+    for (int i = m_listeners.getSize() - 1; i >= 0; i--)
+      m_listeners[i]->processConstraintsCallback(manifold, input);
+  }
+  void checkSupport(const hkVector4& direction, hkSurfaceInfo& ground);
+};
+void ExtUse(const void*);
+// FUNCTION: 00b5c2e0
+void hkCharacterProxy::checkSupport(const hkVector4& direction, hkSurfaceInfo& ground)
+{
+  timerCommand("TtcheckSupport");
+  {
+    hkLocalArray<hkSurfaceConstraintInfo> constraints(m_manifold.getSize() + m_userPlanes + 10);
+    constraints.setSizeUnchecked(m_manifold.getSize());
+    for (int i = 0; i < m_manifold.getSize(); i++) {
+      extractSurfaceConstraintInfo(m_manifold[i], constraints[i], 0.0f);
+      AW w = { &constraints };
+      addMaxSlopePlane(m_maxSlopeCosine, m_up, i, w);
     }
-
-    InplaceArr64 planes(srcCount + extraCount + 10);
-    planes.size = srcCount;
-    for (int i = 0; i < srcCount; ++i) {
-        vtbl->getPlane(this, srcPtr + i * 0x30, &planes.data[i], 0.0f);
-        Class_AddRayHit(rayParam, &planes, i);
+    if (constraints.getCapacity() - constraints.getSize() < m_userPlanes)
+      constraints.reserve(constraints.getSize() + m_userPlanes);
+    hkLocalArray<hkSurfaceConstraintInteraction> interactions(constraints.getSize() + m_userPlanes);
+    interactions.setSize(constraints.getSize() + m_userPlanes);
+    hkSimplexSolverInput input;
+    input.m_velocity.setAdd4(m_velocity, direction);
+    input.m_deltaTime = 1.0f / 60.0f;
+    input.m_minDeltaTime = 1.0f / 60.0f;
+    hkVector4& iu = input.m_upVector; iu = m_up;
+    hkVector4& ms = input.m_maxSurfaceVelocity;
+    ms.setAll(m_maxCharacterSpeedForSolver);
+    input.m_constraints = constraints.begin();
+    input.m_numConstraints = m_manifold.getSize();
+    hkSimplexSolverOutput output;
+    output.m_planeInteractions = interactions.begin();
+    fireConstraintsProcessed(m_manifold, input);
+    hkSimplexSolverInput& ri = input; hkSimplexSolverSolve(ri, output);
+    output.m_velocity.w = output.m_velocity.w; output.m_velocity.z = output.m_velocity.z;
+    output.m_velocity.sub4(m_velocity);
+    const hkReal d = output.m_velocity.dot3(direction);
+    ground.m_supported = d < 0.99;
+    hkVector4 slide;
+    slide.setAddMul4(output.m_velocity, direction, -d);
+    ground.m_surfaceIsDynamic = slide.lengthSquared3() > 0.01f;
+    ground.m_surfaceVelocity.setZero4();
+    ground.m_surfaceNormal.setZero4();
+    int numTouching = 0;
+    for (int i = 0; i < input.m_numConstraints; i++) {
+      if (interactions[i].m_touched && constraints[i].m_plane.dot3(direction) < -0.08f) {
+        numTouching++;
+        ground.m_surfaceNormal.add4(constraints[i].m_plane);
+        ground.m_surfaceVelocity.add4(constraints[i].m_velocity);
+      }
     }
-
-    int cap = (int)(planes.capFlags & 0x3fffffffu);
-    if (cap - planes.size < extraCount) {
-        int needed = planes.size + extraCount;
-        if (cap < needed) {
-            Buffer_ReallocWithCopy(&planes, (cap * 2 > needed) ? cap * 2 : needed, 0x40);
-        }
-    }
-
-    int total = planes.size + extraCount;
-    InplaceArr16 flags(total);
-    int fcap = (int)(flags.capFlags & 0x3fffffffu);
-    if (fcap < total) {
-        Buffer_ReallocWithCopy(&flags, (fcap * 2 > total) ? fcap * 2 : total, 0x10);
-    }
-    flags.size = total;
-
-    SolveParams sp;
-    sp.z0 = sp.z1 = sp.z2 = sp.z3 = 0;
-    sp.dir.x = dir->x + baseOffset.x;
-    sp.dir.y = dir->y + baseOffset.y;
-    sp.dir.z = dir->z + baseOffset.z;
-    sp.dir.w = dir->w + baseOffset.w;
-    sp.maxVal.x = sp.maxVal.y = sp.maxVal.z = sp.maxVal.w = maxValScalar;
-    sp.plane = extraVec;
-    sp.f40 = 1.0f / 60.0f;
-    sp.f44 = 1.0f / 60.0f;
-    sp.rows = planes.data;
-    sp.count = srcCount;
-    sp.flags = flags.data;
-
-    for (int i = filterCount - 1; i >= 0; --i) {
-        filters[i]->vtbl->apply(filters[i], &srcPtr, &sp);
-    }
-
-    hkVec4 solved[2];
-    Solver_ResolveConstraintRows(&sp, solved);
-    hkVec4 delta = {
-        solved[1].x - baseOffset.x,
-        solved[1].y - baseOffset.y,
-        solved[1].z - baseOffset.z,
-        solved[1].w - baseOffset.w
-    };
-
-    float d = delta.x * dir->x + delta.y * dir->y + delta.z * dir->z;
-    out->hit = (d < 0.99);
-    float nd = -d;
-    float tx = nd * dir->x + delta.x;
-    float ty = nd * dir->y + delta.y;
-    float tz = nd * dir->z + delta.z;
-    out->moving = (tx * tx + ty * ty + tz * tz > 0.01f);
-
-    out->avgNormal.x = out->avgNormal.y = out->avgNormal.z = out->avgNormal.w = 0.0f;
-    out->avgPos.x = out->avgPos.y = out->avgPos.z = out->avgPos.w = 0.0f;
-
-    int hitCount = 0;
-    for (int i = 0; i < sp.count; ++i) {
-        if (flags.data[i * 16] != 0) {
-            PlaneRow& r = planes.data[i];
-            if (r.normal.x * dir->x + r.normal.y * dir->y + r.normal.z * dir->z < -0.08f) {
-                ++hitCount;
-                out->avgNormal.x += r.normal.x;
-                out->avgNormal.y += r.normal.y;
-                out->avgNormal.z += r.normal.z;
-                out->avgNormal.w += r.normal.w;
-                out->avgPos.x += r.pos.x;
-                out->avgPos.y += r.pos.y;
-                out->avgPos.z += r.pos.z;
-                out->avgPos.w += r.pos.w;
-            }
-        }
-    }
-
-    if (hitCount > 0) {
-        float len2 = out->avgNormal.x * out->avgNormal.x + out->avgNormal.y * out->avgNormal.y + out->avgNormal.z * out->avgNormal.z;
-        float inv = (len2 == 0.0f) ? 0.0f : (1.0f / sqrtf(len2));
-        out->avgNormal.x *= inv;
-        out->avgNormal.y *= inv;
-        out->avgNormal.z *= inv;
-        out->avgNormal.w *= inv;
-        float invN = 1.0f / (float)hitCount;
-        out->avgPos.x *= invN;
-        out->avgPos.y *= invN;
-        out->avgPos.z *= invN;
-        out->avgPos.w *= invN;
+    if (numTouching > 0) {
+      ground.m_surfaceNormal.normalize3();
+      ground.m_surfaceVelocity.mul4(1.0f / numTouching);
     } else {
-        out->hit = 0;
+      ground.m_supported = false;
     }
-
-    tb = (TimerBuf*)TlsGetValue(g_timerTls);
-    if (tb->cur < tb->end) {
-        tb->cur[0] = (unsigned int)"";
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        tb->cur[1] = t;
-        tb->cur += 3;
-    }
+    timerCommand("Et");
+  }
 }

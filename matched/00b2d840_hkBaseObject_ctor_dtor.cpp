@@ -1,121 +1,109 @@
-// STATUS: PARTIAL 26.4% (was 11.4% placeholder; real hk_00b2d840 with /GS-, exact sub esp 0x164, jnp normalize3, exact dirs[0..12] layout)
-// COMPILER: SP1
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-
+// STATUS: 47.4% with SP1; one instruction differs (mov edx,16 against lea from the zero loop counter)
+// NOTE: probably VS2005 RTM (one instruction differs with SP1: mov edx,16 against lea); not tested, so no COMPILER line.
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Finds the outermost points of a point cloud along 26 fixed directions and returns those points and the planes through them.
+// NOTE: the function name is inferred.
 #include <math.h>
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern "C" unsigned long g_tlsIdx; // 0x195b754
-extern "C" float g_defaultRadius;  // 0x110fde8
-
-struct hkTempMem {
-    void freeBlock(void* p, int size, int tag); // 0xa49ce0
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_hkThreadMemoryTls;                                   // 0x195b754
+struct hkThreadMemory {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+  virtual void* onStackOverflow(int nbytes);                                // +0x14
+  virtual void onStackUnderflow(void* p);                                   // +0x18
+  char pad_4[0x1c];
+  char* m_current;                                                          // +0x20
+  char pad_24[4];
+  char* m_base;                                                             // +0x28
+  char* m_end;                                                              // +0x2c
+  void deallocateChunk(void* p, int nbytes, int cls);                       // 0xa49ce0
+  static __forceinline hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
 };
-
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
-    __forceinline void operator=(const hkVec4& o) {
-        x = o.x; y = o.y; z = o.z; w = o.w;
-    }
+void hkArrayUtil_reserveMore(void* arr, int elemSize);                      // 0xa4dc60
+template <class T> struct hkArray {
+  T* m_data;
+  int m_size;
+  int m_capacityAndFlags;
+  __forceinline hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+  __forceinline ~hkArray() {
+    if ((m_capacityAndFlags & 0x80000000) == 0)
+      hkThreadMemory::getInstance().deallocateChunk(m_data, getCapacity() * sizeof(T), 0x15);
+  }
+  __forceinline int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+  __forceinline void pushBack(const T& e) {
+    if (m_size == getCapacity()) hkArrayUtil_reserveMore(this, sizeof(T));
+    m_data[m_size++] = e;
+  }
 };
-
-extern "C" void __cdecl hkArrayBase_reserve(void* arr, int elemSize); // 0xa4dc60
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    unsigned int m_capacityAndFlags;
-
-    hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000u) {}
-    ~hkArray() {
-        if ((m_capacityAndFlags & 0x80000000u) == 0) {
-            int cap = m_capacityAndFlags & 0x3fffffffu;
-            hkTempMem* mem = (hkTempMem*)TlsGetValue(g_tlsIdx);
-            mem->freeBlock(m_data, cap * (int)sizeof(T), 0x15);
-        }
-    }
-    __forceinline void pushBack(const T& v) {
-        if (m_size == (int)(m_capacityAndFlags & 0x3fffffffu)) {
-            hkArrayBase_reserve(this, (int)sizeof(T));
-        }
-        m_data[m_size++] = v;
-    }
+typedef float hkReal;
+namespace hkMath { __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); } __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); } }
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d = 0.0f) { x = a; y = b; z = c; w = d; }
+  __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+  __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+  __forceinline void mul4(hkReal rs) { hkReal s = rs; x *= s; y *= s; z *= s; w *= s; }
+  __forceinline hkReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+  __forceinline void normalize3() { mul4(lengthInverse3()); }
 };
-
 struct hkStridedVertices {
-    const void* m_vertices;
-    int m_striding;
-    int m_numVertices;
+  const hkReal* m_vertices;
+  int m_numVertices;
+  int m_striding;
 };
-
-struct hkFourVectors {
-    hkVec4 x, y, z;
+struct hkFourVectors { hkVector4 m_x, m_y, m_z; };
+struct hkBaseObject { virtual ~hkBaseObject() {} };
+struct hkShape : hkBaseObject {
+  virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10();
+  virtual void getSupportingVertex(const hkVector4& direction, hkVector4& supportVertex) const; // +0x2c
+  char pad_4[0x3c];
 };
-
-struct hkConvexVerticesShape {
-    char pad00[0x40];
-    hkArray<hkFourVectors> m_rotatedVertices; // 0x40
-    hkArray<hkVec4> m_planeEquations;         // 0x4c
-
-    virtual void vf00();
-    virtual ~hkConvexVerticesShape() {}
-    virtual void vf08(); virtual void vf0c(); virtual void vf10();
-    virtual void vf14(); virtual void vf18(); virtual void vf1c();
-    virtual void vf20(); virtual void vf24(); virtual void vf28();
-    virtual void getSupportingVertex(const hkVec4& dir, hkVec4& out); // 0x2c
-
-    hkConvexVerticesShape(hkStridedVertices verts, hkArray<hkVec4>* planes, float radius); // 0xa683e0
+struct hkConvexVerticesShape : hkShape {
+  hkArray<hkFourVectors> m_rotatedVertices;                                 // +0x40
+  int m_numVertices;                                                        // +0x4c
+  hkArray<hkVector4> m_planeEquations;                                      // +0x50
+  int pad_5c;
+  hkConvexVerticesShape(hkStridedVertices stridedVertices, const hkArray<hkVector4>& planeEquations, hkReal radius); // 0xa683e0
 };
-
-static __forceinline void normalize3(hkVec4& v) {
-    float lenSq = v.x * v.x + v.y * v.y + v.z * v.z;
-    float invLen;
-    if (lenSq != 0.0f) {
-        invLen = 1.0f / (float)sqrt(lenSq);
-    } else {
-        invLen = 0.0f;
-    }
-    v.x *= invLen;
-    v.y *= invLen;
-    v.z *= invLen;
-    v.w *= invLen;
-}
-
+extern hkReal hkConvexShapeDefaultRadius;                                   // 0x110fde8
 // FUNCTION: 00b2d840
-void hk_00b2d840(const void* verts, int stride, hkArray<hkVec4>* outPlanes, hkArray<hkVec4>* outPoints) {
-    hkVec4 dirs[13] = {
-        { 1, 0, 0, 0 }, { 0, 1, 0, 0 }, { 0, 0, 1, 0 },
-        { 0, 1, 1, 0 }, { 1, 0, 1, 0 }, { 1, 1, 0, 0 },
-        { 0, 1, -1, 1 }, { 0, 1, -1, 1 }, { 0, -1, 1, 1 },
-        { 0, 0, 0, 1 }, { 0, 0, -1, 1 }, { 0, -1, -1, 1 }, { 0, -1, 0, 1 }
-    };
-    for (int i = 0; i < 13; ++i) {
-        normalize3(dirs[i]);
-    }
-    hkArray<hkVec4> tmpPlanes;
-    hkStridedVertices sv;
-    sv.m_vertices = verts;
-    sv.m_striding = stride;
-    sv.m_numVertices = 16;
-    hkConvexVerticesShape shape(sv, &tmpPlanes, g_defaultRadius);
-    for (int i = 0; i < 13; ++i) {
-        hkVec4 d = dirs[i];
-        hkVec4 p;
-        shape.getSupportingVertex(d, p);
-        outPoints->pushBack(p);
-        float dot = d.x * p.x + d.y * p.y + d.z * p.z;
-        d.w = -dot;
-        outPlanes->pushBack(d);
-
-        d.x = -dirs[i].x;
-        d.y = -dirs[i].y;
-        d.z = -dirs[i].z;
-        d.w = -dirs[i].w;
-        shape.getSupportingVertex(d, p);
-        outPoints->pushBack(p);
-        float dot2 = d.x * p.x + d.y * p.y + d.z * p.z;
-        d.w = -dot2;
-        outPlanes->pushBack(d);
-    }
+void getSupportPlanes(const hkVector4* vertices, int numVertices, hkArray<hkVector4>& planeEquationsOut, hkArray<hkVector4>& verticesOut)
+{
+  hkVector4 directions[13];
+  directions[0].set(1, 0, 0);
+  directions[1].set(0, 1, 0);
+  directions[2].set(0, 0, 1);
+  directions[3].set(0, 1, 1);
+  directions[4].set(1, 0, 1);
+  directions[5].set(1, 1, 0);
+  directions[6].set(0, 1, -1);
+  directions[7].set(1, 0, -1);
+  directions[8].set(1, -1, 0);
+  directions[9].set(1, 1, 1);
+  directions[10].set(1, 1, -1);
+  directions[11].set(1, -1, -1);
+  directions[12].set(1, -1, 1);
+  for (int i = 0; i < 13; i++)
+    directions[i].normalize3();
+  hkArray<hkVector4> dummyPlanes;
+  hkStridedVertices stridedVerts;
+  stridedVerts.m_numVertices = numVertices;
+  stridedVerts.m_striding = sizeof(hkVector4);
+  stridedVerts.m_vertices = &vertices[0].x;
+  hkConvexVerticesShape shapeObj(stridedVerts, dummyPlanes, hkConvexShapeDefaultRadius);
+  const hkShape& shape = shapeObj;
+  for (int i = 0; i < 13; i++) {
+    hkVector4 direction = directions[i];
+    hkVector4 support;
+    shape.getSupportingVertex(direction, support);
+    verticesOut.pushBack(support);
+    direction.w = -direction.dot3(support);
+    planeEquationsOut.pushBack(direction);
+    direction.setNeg4(directions[i]);
+    shape.getSupportingVertex(direction, support);
+    verticesOut.pushBack(support);
+    direction.w = -direction.dot3(support);
+    planeEquationsOut.pushBack(direction);
+  }
 }
