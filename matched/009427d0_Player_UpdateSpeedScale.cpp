@@ -1,4 +1,4 @@
-// STATUS: 67.0% regs/structure right; joined float v goes through stack+fld/fstp (orig: cvtpd2ps per branch, shared call). Calling SetHoldTimer in each branch fixes that but spills e2 and caches 1 in bl
+// STATUS: 68.8% improved from 67.0%: float result via inline Calc() return; still a memory phi (fld/fstp) at the join. Per-branch SetHoldTimer calls (orig shape, cross-jumped) lose e2's ebx to constant 1 (use-count tie: one extra real use of e2 or one fewer store of 1 flips it; no fold-away form found)
 struct Ai { void UpdateActionState(bool b); };          // 0x8c3490
 struct H { Ai* Get(); int d; };                          // 0x7aba60
 struct Data { char pad_0[0x3a4]; float f3a4; float f3a8; };
@@ -30,6 +30,17 @@ struct Player {
     bool GetFlag2C(int x);                               // 0x7d8d20
     bool CheckReady();                                   // 0x9403a0
     Tab* Lookup(int x);                                  // 0x7d5e70
+    __forceinline float Calc(Obj* o, Data* d, float scale, bool& force) {
+        if (o->GetOrdinal() != 0 && !force) {
+            speed = (float)((double)scale * d->f3a4);
+            force = false;
+            return (float)((double)scale * d->f3a4);
+        } else {
+            speed = (float)((double)d->f3a8 * scale);
+            force = true;
+            return (float)((double)d->f3a8 * scale);
+        }
+    }
     void UpdateSpeedScale(bool force);
 };
 
@@ -52,17 +63,7 @@ void Player::UpdateSpeedScale(bool force)
         Data* d = o->s1c.Get();
         f830 = 1;
         f831 = 1;
-        float v;
-        if (o->GetOrdinal() != 0 && !force) {
-            speed = (float)((double)scale * d->f3a4);
-            v = (float)((double)scale * d->f3a4);
-            force = false;
-        } else {
-            speed = (float)((double)d->f3a8 * scale);
-            v = (float)((double)d->f3a8 * scale);
-            force = true;
-        }
-        o->SetHoldTimer(v);
+        o->SetHoldTimer(Calc(o, d, scale, force));
         if (e2) e2->UpdateActionState(force);
         if (e1) e1->UpdateActionState(force);
     }

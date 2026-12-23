@@ -1,65 +1,75 @@
+// STATUS: 51.0% stock Havok getBinormal; left: SP1 lea index constants (RTM signature, RTM cl not installed here), ny cross operand order, mul4 y fld st0 form
 // TARGET: 0x00ab9d30
-// FUNCTION: 0x00ab9d30
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-// NAME: hkLinearParametricCurve::vf08
-
+// FLAGS: /O2 /Gy
+// NAME: hkLinearParametricCurve::vf08 (getBinormal: tangent x m_up, or a perpendicular vector when the tangent is
+// close to the global up; then normalize3)
 #include <math.h>
+#pragma intrinsic(fabs)
+inline float sqrtInverse_(float r) { return 1.0f / (float)sqrt(r); }
+namespace hkMath { inline float fabs(float r) { return ::fabsf(r); } }
 
-struct Vec4 {
-    float x, y, z, w;
+struct __declspec(align(16)) hkVector4 {
+  float v[4];
+  float& operator()(int i) { return v[i]; }
+  const float& operator()(int i) const { return v[i]; }
+  void set(float a, float b, float c, float d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
+  void setZero4() { v[0] = v[1] = v[2] = v[3] = 0.0f; }
+  void setCross(const hkVector4& v1, const hkVector4& v2) {
+    const float nx = v1(1) * v2(2) - v1(2) * v2(1);
+    const float ny = v1(2) * v2(0) - v2(2) * v1(0);
+    const float nz = v1(0) * v2(1) - v1(1) * v2(0);
+    set(nx, ny, nz, 0);
+  }
+  float dot3(const hkVector4& a) const { return v[0] * a(0) + v[1] * a(1) + v[2] * a(2); }
+  float lengthSquared3() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
+  void mul4(float r) { for (int i = 0; i < 4; i++) v[i] *= r; }
+  __forceinline float lengthInverse3() const { float l2 = lengthSquared3(); return l2 ? sqrtInverse_(l2) : 0; }
+  __forceinline void normalize3() { mul4(lengthInverse3()); }
 };
 
-static Vec4 g_up; // 0x01164210
+static __forceinline void calculatePerpendicularVector(const hkVector4& vectorIn, hkVector4& biVectorOut) {
+  int min = 0;
+  int ok1 = 1;
+  int ok2 = 2;
+  float a0 = hkMath::fabs(vectorIn(0));
+  float a1 = hkMath::fabs(vectorIn(1));
+  float a2 = hkMath::fabs(vectorIn(2));
+  if (a1 < a0) {
+    ok1 = 0;
+    min = 1;
+    a0 = a1;
+  }
+  if (a2 < a0) {
+    ok2 = min;
+    min = 2;
+  }
+  biVectorOut.setZero4();
+  biVectorOut(ok1) = vectorIn(ok2);
+  biVectorOut(ok2) = -vectorIn(ok1);
+}
+
+extern hkVector4 g_up; // 0x01164210 (0,1,0,0)
 
 struct hkLinearParametricCurve {
-    virtual void m00() = 0;
-    virtual void m04() = 0;
-    virtual void m08() = 0;
-    virtual void m0c() = 0;
-    virtual void getTangent(float t, Vec4* out) = 0; // 0x10
-    float pad04[3];
-    Vec4 m_up; // 0x10
+  virtual void m00();
+  virtual void m04();
+  virtual void m08();
+  virtual void m0c();
+  virtual void getTangent(float t, hkVector4& tangentOut); // 0x10
+  hkVector4 m_up; // 0x10
 
-    void vf08(float t, Vec4* out);
+  void getBinormal(float t, hkVector4& up);
 };
 
-void hkLinearParametricCurve::vf08(float t, Vec4* out) {
-    Vec4 tan;
-    getTangent(t, &tan);
-
-    float dot = tan.y * g_up.y + tan.x * g_up.x + tan.z * g_up.z;
-    if (dot >= 0.98) {
-        float ax = (float)fabs(tan.x);
-        float ay = (float)fabs(tan.y);
-        float az = (float)fabs(tan.z);
-        int minIdx = (ax <= ay) ? 1 : 0;
-        float minVal = (ax <= ay) ? ax : ay;
-        int otherIdx = 2;
-        if (az < minVal) {
-            otherIdx = (ay < ax) ? 1 : 0;
-        }
-        float c[3] = { ax, ay, az };
-        float o[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
-        o[minIdx] = c[otherIdx];
-        o[otherIdx] = -c[minIdx];
-        out->x = o[0];
-        out->y = o[1];
-        out->z = o[2];
-        out->w = o[3];
-    } else {
-        out->x = tan.y * m_up.z - m_up.y * tan.z;
-        out->y = m_up.x * tan.z - tan.x * m_up.z;
-        out->z = m_up.y * tan.x - m_up.x * tan.y;
-        out->w = 0.0f;
-    }
-
-    float lenSq = out->z * out->z + out->x * out->x + out->y * out->y;
-    float inv = 0.0f;
-    if (lenSq != 0.0f) {
-        inv = (float)(1.0 / sqrt(lenSq));
-    }
-    out->x *= inv;
-    out->y *= inv;
-    out->z *= inv;
-    out->w *= inv;
+// FUNCTION: 00ab9d30
+void hkLinearParametricCurve::getBinormal(float t, hkVector4& up) {
+  hkVector4 tangent;
+  getTangent(t, tangent);
+  float d = tangent.dot3(g_up);
+  if (d < 0.98f) {
+    up.setCross(tangent, m_up);
+  } else {
+    calculatePerpendicularVector(tangent, up);
+  }
+  up.normalize3();
 }

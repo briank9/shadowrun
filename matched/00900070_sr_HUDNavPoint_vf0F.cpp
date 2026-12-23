@@ -1,4 +1,4 @@
-// STATUS: 84.3% block layout: the merged remove block lands after the b92 test instead of right after the expiry test
+// STATUS: MATCH
 // sr::HUDNavPoint::vf0F: base update, resolve the owner's target, then walk the nav-point vector: expired or
 // dead points are removed (erase), live ones get a fade alpha and are applied.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -78,10 +78,13 @@ void HUDNavPoint::vf0F() {
     if (e->d68 > 0.0 && end < now) {
       Remove(e);
       it = pts.erase(it);
-    } else if (e->b92 && !e->h8.Resolve()) {
+      continue;
+    }
+    if (e->b92 && !e->h8.Resolve()) {
       Remove(e);
       it = pts.erase(it);
-    } else {
+      continue;
+    }
       if (!e->b93 && !e->b94) {
         float a = 1.0f;
         if (e->d70 > 0.0 && e->d68 > 0.0) {
@@ -90,7 +93,6 @@ void HUDNavPoint::vf0F() {
         }
         Apply(e, a);
       }
-      ++it;
-    }
+    ++it;
   }
 }

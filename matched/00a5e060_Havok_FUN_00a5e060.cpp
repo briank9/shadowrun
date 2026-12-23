@@ -1,3 +1,5 @@
+// STATUS: MATCH
+// hkpPackedConvexVerticesShape ctor: hkStridedVertices by value, copyVertexData(v, striding, n), m_planeEquations = arr
 // FUNCTION: 00a5e060
 // FLAGS: /O2 /Gy /EHsc
 
@@ -69,16 +71,18 @@ struct hkConvexShape : public hkShape {
     __forceinline hkConvexShape(int t, float r) : hkShape(t), radius(r) {}
 };
 
+struct hkStridedVertices { const float* m_vertices; int m_numVertices; int m_striding; };
+
 struct Shape : public hkConvexShape {
     hkArrayVec4 verts;
 
-    void InitBase(void* a, void* c, void* b);
-    Shape(void* a, void* b, void* c, const hkArrayVec4& arr, float r);
+    void copyVertexData(const float* v, int striding, int n);
+    Shape(hkStridedVertices vertsIn, const hkArrayVec4& arr, float r);
 };
 
-Shape::Shape(void* a, void* b, void* c, const hkArrayVec4& arr, float r)
+Shape::Shape(hkStridedVertices vertsIn, const hkArrayVec4& arr, float r)
     : hkConvexShape(9, r), verts()
 {
-    InitBase(a, c, b);
+    copyVertexData(vertsIn.m_vertices, vertsIn.m_striding, vertsIn.m_numVertices);
     verts = arr;
 }
