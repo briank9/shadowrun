@@ -1,4 +1,5 @@
-// FUNCTION: 009a5bb0
+// STATUS: MATCH
+// DOES: [Data] Sound engine: sets up the tables and pools of this manager under its lock and tears them down again if one step fails.
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
 
@@ -43,7 +44,11 @@ struct ListHdr {
     unsigned long m_14;
     unsigned long m_18;
     long m_poolId;
+    int Init(unsigned long mn, unsigned long mx, long pool) {
+        m_poolId = pool; m_c = mn; m_14 = 0; m_10 = mx; m_18 = 0; m_8 = 0; m_0 = 0; m_4 = 0; return 1;
+    }
 };
+struct Lock { CRITICAL_SECTION& c; Lock(CRITICAL_SECTION& x) : c(x) { EnterCriticalSection(&c); } ~Lock() { LeaveCriticalSection(&c); } };
 
 struct AudioMgr {
     unsigned long m_0;
@@ -59,39 +64,15 @@ struct AudioMgr {
     int Audio_LockedQuery();
 };
 
+// FUNCTION: 009a5bb0
 int AudioMgr::Audio_LockedQuery() {
-    EnterCriticalSection(&m_cs);
+    Lock l(m_cs);
     int eRes = m_subB.Obj_ResetAll32(g_poolId1);
-    if (eRes == 1) {
-        eRes = m_subA.Obj_InitFieldsAndCounts(g_poolId1);
-        if (eRes == 1) {
-            eRes = m_pool1.Pool_InitBlocks(0x40, 0xffffffff, g_poolId1);
-            if (eRes == 1) {
-                eRes = m_pool2.Audio_InitLinkedPool(0x10, 0xffffffff, g_poolId1);
-                if (eRes == 1) {
-                    m_list1.m_poolId = g_poolId2;
-                    m_list1.m_c = 0;
-                    m_list1.m_14 = 0;
-                    m_list1.m_10 = 0xffffffff;
-                    m_list1.m_18 = 0;
-                    m_list1.m_8 = 0;
-                    m_list1.m_0 = 0;
-                    m_list1.m_4 = 0;
-                    m_list2.m_poolId = g_poolId1;
-                    m_list2.m_c = 0;
-                    m_list2.m_14 = 0;
-                    m_list2.m_10 = 0xffffffff;
-                    m_list2.m_18 = 0;
-                    m_list2.m_8 = 0;
-                    m_list2.m_0 = 0;
-                    m_list2.m_4 = 0;
-                    LeaveCriticalSection(&m_cs);
-                    return 1;
-                }
-            }
-        }
-    }
-    Audio_DestroyStreamPools();
-    LeaveCriticalSection(&m_cs);
-    return eRes;
+    if (eRes == 1) eRes = m_subA.Obj_InitFieldsAndCounts(g_poolId1);
+    if (eRes == 1) eRes = m_pool1.Pool_InitBlocks(0x40, 0xffffffff, g_poolId1);
+    if (eRes == 1) eRes = m_pool2.Audio_InitLinkedPool(0x10, 0xffffffff, g_poolId1);
+    if (eRes == 1) eRes = m_list1.Init(0, 0xffffffff, g_poolId2);
+    if (eRes == 1) eRes = m_list2.Init(0, 0xffffffff, g_poolId1);
+    if (eRes != 1) Audio_DestroyStreamPools();
+        return eRes;
 }

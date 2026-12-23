@@ -1,4 +1,5 @@
-// STATUS: 26.5% logic identical; original hoists the InterlockedDecrement IAT ptr into ebp (push ebp, loop head padded with mov edi,edi), and loads g_folderMgr before lea &s - looks like a hot-loop (PGO?) decision, no source form found
+// STATUS: MATCH
+// DOES: [Data] Walks the entries of a mission and registers each one that has a folder under the path "mission\" plus that folder.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_strHeap;                          // 0x11e86d8
@@ -8,7 +9,9 @@ struct WS {
     WS() : s(0) {}
     long* Rc() const { return (long*)s - 1; }
     ~WS() { if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease((long*)s - 1, g_strHeap); }
-    void Append(const wchar_t* t);               // 0x4010fa
+    void Append(const wchar_t* t);
+    const wchar_t* Str() const { return s; }
+
     void Assign(const wchar_t* t);               // 0x467860
     bool IsBlank() const;                        // 0x466dc0
 };
@@ -42,15 +45,15 @@ struct Mission {
 // FUNCTION: 0058e6b0
 void Mission::ScanFolderEntries()
 {
-    __declspec(align(8)) CacheIter it((Cache*)m_cache);
+    CacheIter it((Cache*)m_cache);          // no align(8) here: it stopped the InterlockedDecrement hoist
     it.Reset();
     for (Entry* e = it.Next(); e != 0; e = it.Next()) {
         it.Release();
         if (!e->Folder()->IsBlank()) {
             WS s;
             s.Assign(L"mission\\");
-            s.Append(e->Folder()->s);
-            FolderMgr* m = g_folderMgr; m->Add(e, &s);
+            s.Append(e->Folder()->Str());
+            g_folderMgr->Add(e, &s);
         }
     }
 }

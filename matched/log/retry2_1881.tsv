@@ -1,0 +1,3 @@
+009a3be0	100.0	150	8	/O2 /Gy (1310)	improved from 26.9%: MATCH; hash iterator classes of 009a4a10, BeginEx defined noinline in the file (seconds and compiles estimated)
+00522ce0	100.0	30	1	/O2 /Gy /EHsc	improved from 85.7%: MATCH; Vec<Transform> classes of near-copy 00728d80 (transform = two Vector4 plus one Vector3) (seconds and compiles estimated)
+009bf100	100.0	120	8	/O2 /Gy (1310)	improved from 83.2%: MATCH; count and two byte arrays in one struct with inline Add(), m_18c stored first (seconds and compiles estimated)

@@ -1,8 +1,9 @@
-// STATUS: 45.6%
+// STATUS: MATCH
 // FUNCTION: 0x00422290
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
-void __cdecl Fn_420970(int a, int b, int c);
+struct Pair { int a, b; };
+void __cdecl Fn_420970(Pair p, bool c);
 unsigned int __stdcall WaitForSingleObject_422290(void* h, unsigned int ms);
 int __stdcall CloseHandle_422290(void* h);
 
@@ -40,7 +41,7 @@ void Obj_422b::Remove(Arg_422b* arg) {
         void* h = n->val;
         if (h == arg->handle) {
             if (g_mgr_00422290->cur == arg) {
-                Fn_420970(4, 4, 1);
+                { Pair p; p.a = p.b = 4; Fn_420970(p, true); }
             }
             WaitForSingleObject_422290(h, 0xffffffff);
             CloseHandle_422290(h);
@@ -58,7 +59,7 @@ void Obj_422b::Remove(Arg_422b* arg) {
         void* h = n->val;
         if (h == arg->handle) {
             if (g_mgr_00422290->cur == arg) {
-                Fn_420970(4, 4, 1);
+                { Pair p; p.a = p.b = 4; Fn_420970(p, true); }
             }
             WaitForSingleObject_422290(h, 0xffffffff);
             CloseHandle_422290(h);

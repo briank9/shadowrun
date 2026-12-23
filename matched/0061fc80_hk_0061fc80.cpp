@@ -1,7 +1,13 @@
-// STATUS: PARTIAL
+// STATUS: 98.5% only operand roles of the first scaled component differ
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /arch:SSE2
-struct hkVec4 {
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
+__forceinline float Id(float f){return f;}
+__forceinline float Pad(float a){float q=a;return q;}
+__forceinline float Bits(float f){int i=*(int*)&f; return *(float*)&i;}
+extern float g_one;struct hkVec4 {
     float x, y, z, w;
+    __forceinline hkVec4& operator*=(float s) { x *= s; y *= s; z *= s; w *= s; return *this; }
+    __forceinline void mulr(const float& s) { x *= s; y *= s; z *= s; w *= s; }
 };
 
 struct Vec3 {
@@ -51,6 +57,8 @@ struct hk_0061fc80 {
     char padb8[0x18];
     float m_scale;           // +0xd0
 
+    __forceinline float Scale() const { return m_scale; }
+    __forceinline float ScaleL() const { float r = m_scale; return r; }
     void ApplyAll(const Vec3* v, int p1, int p2);
 };
 
@@ -66,11 +74,7 @@ void hk_0061fc80::ApplyAll(const Vec3* v, int p1, int p2) {
             Entity_61fc80* ent = m_arr->ptrs[idx[i]];
             __declspec(align(16)) hkVec4 va;
             CopyVec3ToVec4(&va, v);
-            float s = m_scale;
-            va.x = s * va.x;
-            va.y = va.y * s;
-            va.z = s * va.z;
-            va.w = va.w * s;
+            va *= ScaleL();
             ent->ActivateIfIdle();
             ent->m_body.Apply(&va);
             ent->ActivateIfIdle();

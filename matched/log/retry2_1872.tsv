@@ -1,0 +1,3 @@
+007d02e0	100.0	150	8	default	improved from 85.6%: MATCH; plain inline getters for the flag and the time instead of a volatile field (seconds and compiles estimated)
+00a6b6e0	100.0	150	8	/O2 /Gy	improved from 58.4%: MATCH; stock hkArray operator= with releaseMemory() and copy(), hkMemory instance getter returning a reference (seconds and compiles estimated)
+0058e6b0	100.0	420	14	default	improved from 26.5%: MATCH; removing __declspec(align(8)) from the iterator local let cl hoist the InterlockedDecrement import into ebp (seconds and compiles estimated)
