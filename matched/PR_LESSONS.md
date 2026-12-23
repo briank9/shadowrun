@@ -4,6 +4,49 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2538: retry2 1885,1900,1901,1903-1906: 9 matches, 4 improved
+
+- Check relatives that have reached MATCH since the last attempt. The header and helpers of 00b41c70 matched 00b41e60.
+- The original loads fastcall arguments in the order ecx, then edx, and ours is reversed: the callee is probably a static helper in the same file. Repeat its body there as `static __declspec(noinline)` (00ab2c70).
+- A byte compare that is scheduled far above float zero stores needs `noalias` on the callee that later gets that local's address (00b5d530).
+- Two uses of a "zero, then pass its address" local in separate stack slots can be an inline member with its own local. Also check the real blob size: 32 bytes, not 28 (00b8a5b2).
+- The order of switch bodies in memory follows source order, so write `case 0` and `case 1` last if they sit at the end (00af6700).
+- Two 16-byte vectors in swapped slots: declaration order does nothing. One struct, or one vector in a nested scope, fixes it (00a95ec0).
+- `float v = 0.0f; if (found) v = node->val;` is the right shape when the zero is stored to the stack before the calls and loaded again in the not-found arm (00970af0).
+- Twins copy wrong names too: 006eb200 matched with three wrong global names and one wrong string. constcheck and a check of the referenced names find that, check.py does not.
+
+## PR 2537: retry2 2263,2289,2309,2437,2457,2472,2535,2558,2602 and seven follow-ups: 6 matches
+
+- **Unused references steer the x87 load order, and their position matters.** First scan 0 to 40 `const hkReal& zuK = g_unusedReal;` at the function start. If no count fits, use an empty helper, `__forceinline void padU() { const float& u = g_unusedReal; }`, and call it 0 to 7 times before single statements: it only affects the code after it. 00a5c320 needed 2 calls before the locals and 4 between the two dot products.
+- **Parentheses round one product of a three-term sum change the x87 order without adding code.** `x*a.x + (y*a.y) + z*a.z` and `(x*a.x) + y*a.y + z*a.z` give different load orders. Try all groupings per call site, each with its own dot3 copy (00a943e0). It has no effect in two-term sums.
+- setCross with wrong stack slots: compute into a local vector, then copy x, y and z. The result then shares the slots of an older vector (00a65e90).
+- hkCdBody constructor: `m_motion = ms; m_parent = parent; m_shapeKey = m_parent->m_shapeKey; m_shape = parent->m_shape;`. Reading the key through the member just stored forces the load after that store.
+- setSub4 as `hkVector4& d = *this; d(0) = a(0) - b(0); ...` instead of `x = a.x - b.x` took 00b2c3e0 from 33% to 63% and to the exact size. setCross can need a mixed store: `x = nx; (*this)(1) = ny; (*this)(2) = nz; w = 0;` (00b2b8c0: 48% to 98%).
+- The original does `fstp tmp; fld tmp; fst [field]` and keeps using the value: `const hkReal dx = a.x - b.x; *(volatile hkReal*)&d.x = dx;`, then test dx. This took 00b2b3f0 from 50% to 98%, a pattern an earlier note had blamed on RTM.
+- Start from plain stock code. In 00abb110 the plain version beat every variant with tuned copies of the inlines.
+
+## PR 2536: retry2 2210,2324,2338,2386,2455,2456,2460,2727: 6 matches, 2 improved
+
+- Callbacks inherited from a second base class: declare real multiple inheritance and pass `this`. The null-preserving pointer conversion and the shifted offsets then come out right; both twins matched on the first compile (00b59f60, 00b5a2c0).
+- A class with a vtable and `align(16)` members puts its vtable pointer in a 16-byte slot. Put the vtable pointer and reference count in an unaligned base class to keep the real offsets.
+- Use the stock ternary (`a.x < b.x ? a.x : b.x`) in setMin4/setMax4. A `min2()` helper adds temporaries.
+- `if (7 || 6)` written directly and the same test in an inline `isFixedOrKeyframed()` give different block order. Try the inline getter first.
+- Indexed access (`v(0)`) and member access (`v.x`) give different x87 operand order in dot3 and setRotatedDir. Mixing them, x by name and y/z by index, fixed the last swap in 00b59900.
+- An extra `fstp [m]; fld [m]` on one slot can come from a float passing through a `double` local.
+- If two copied vectors seem to share one stack slot, write source and result as separate vectors, not as an in-place rotation.
+- Declaring the output reference before the input reference (`cdInfoOut[i]`, then `m_wheelsInfo[i]`) decided whether the vehicle pointer was read again at the loop start.
+
+## PR 2535: retry2 2280,2322,2627,2674,2732,2744,2883: 4 matches, 2 improved
+
+- Frame too big in a function with timers: a `volatile` read of the stamp can stop large locals from sharing stack slots. Use `unsigned lo; if (0) ExtUse(&lo);`, then barrier, `lo = rdtsc`, barrier, `e->time = lo` (00a838b0: 52.9 to 87.3 from this alone).
+- The order of 16-byte slots follows direct reads, not declaration order or address use. To raise one array, read its first ints in the second timer: `e = lo ? e+1 : e+1; if (v[0] && v[1]) tb->cur = e; else tb->cur = e;`.
+- Real unions or casts for sharing slots stop the compiler from splitting transforms into scalars, which made these functions worse.
+- Virtual calls with many arguments: an inline forwarding wrapper (`addContactPoint` calling `addContactPointImpl`) gives the original argument load order and spills.
+- Path length: `sqrtf` from `math.h` gives the extra float store and reload that `hkReal(::sqrt(r))` lacks. An inline `half(hkReal)` does the same for `(max - min) * 0.5`.
+- x87 operand order in rotated directions changes with how the transform is reached (`*body.m_motion`, `getMotionState()->getTransform()`, or column references).
+- Load order of two bodies and a tolerance: declare body B before body A, then load the tolerance, then the shapes.
+- Run constcheck even at 100%: it caught a guessed timer name (`TtPredGsk`; the binary has `TtPredGskf3`).
+
 ## PR 2534: retry2 2458,2604,2670,2800,2819,2823: 2 matches, 4 improved
 
 - If a getter result is stored to a slot and loaded again later, the source uses a named variable in one place and calls the getter again in another (00ade4b0: 25% to 69%).
