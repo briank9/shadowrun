@@ -1,28 +1,30 @@
-// FUNCTION: 0x0076e920
-
-struct __declspec(align(16)) Vec4 {
-    float x, y, z, w;
-};
-
-extern "C" void __cdecl Vec3_Copy(void* dst, const Vec4* src); // 0x609fb0
-
-struct SightCaster {
-    int pad[4];
-    Vec4 m_10;
-    Vec4 m_20;
-    int pad30[0x40 / 4];
-    float m_70;
-
-    void Lerp(void* out) {
-        float t = m_70;
-        float inv = 1.0 - t;
-        Vec4 tmp;
-        tmp.x = m_10.x * m_20.x + inv * t;
-        tmp.y = m_10.y * inv + m_20.y * t;
-        tmp.z = m_10.z * inv + m_20.z * t;
-        tmp.w = m_10.w * inv + m_20.w * t;
-        Vec3_Copy(out, &tmp);
+// STATUS: MATCH
+// NOTE: J_ only changes the identity of one operand, it emits no code
+// FUNCTION: 0076e920
+// FLAGS: /O2 /Gy /EHs-c- /GS- /arch:SSE2
+typedef float hkReal;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+__declspec(align(16)) struct hkVector4 {
+    hkReal x, y, z, w;
+    hkReal& operator()(int i) { return (&x)[i]; }
+    const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) {
+        hkReal s = 1.0f - t;
+        x = b.x * t + J_(&a)->x * s;
+        y = a.y * s + b.y * t; z = a.z * s + b.z * t; w = a.w * s + b.w * t;
     }
 };
-
-void anchor(SightCaster* r, void* out) { r->Lerp(out); }
+void Vec3_Copy(void* dst, const hkVector4& src);
+struct SightCaster {
+    int pad[4];
+    hkVector4 m_from;
+    hkVector4 m_to;
+    int pad30[0x40 / 4];
+    hkReal m_hitFraction;
+    void Lerp(void* out);
+};
+void SightCaster::Lerp(void* out) {
+    hkVector4 p;
+    p.setInterpolate4(m_from, m_to, m_hitFraction);
+    Vec3_Copy(out, p);
+}

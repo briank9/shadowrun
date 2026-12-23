@@ -1,0 +1,2 @@
+00b1f170	100.0	250	2	/O2 /Gy /GS- /EHs-c-	improved from 38.3%: MATCH; stock hkVector4 setNeg4/add4/setAdd4, align 16 after the vptr
+0048fe10	100.0	600	8	default	improved from 75.0%: MATCH; plain inline bit loop, USE(dst) after m_bit += k

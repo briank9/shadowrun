@@ -1,0 +1,3 @@
+009da6b0	100.0	600	5	1310 /O2 /Gy	improved from 75.4%: MATCH; one r != 1 cleanup with an if (p) inside, cl threads the null path through it
+00acd8f0	100.0	700	6	/O2 /Gy	improved from 26.8%: MATCH; Tn on the call arguments, active count decremented through an int reference
+00bb4ef2	100.0	700	6	/O1 /Oy- /Gy /Gz	improved from 82.3%: MATCH; USE(end) in both arms of the capacity test keeps eax busy so size goes to edi

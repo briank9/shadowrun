@@ -1,80 +1,102 @@
-// STATUS: 22.5%
-// FUNCTION: 00ade160
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
+// STATUS: 30.5% (75 of 85 instructions) looks like the RTM compiler: lea ecx,[ebp+1] and lea ebp,[ecx+1f] where the original has mov r,imm; also edx/ebx swapped in the counter updates
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+// NOTE: USE(x) (a barrier in both arms) and Tn(x) (x ? x : x) emit no code; only register choice or order depends on them.
+// DOES: [Physics] Removes one contact point from a simple contact constraint and lowers the solver size counters of its owners.
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+template<class T> inline T Tn(T x) { return x ? x : x; }
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
-struct Block {
-    hkUint16 m_0, m_2, m_4, m_6;
-    char pad8[0x08];
-    hkUint16 m_10;
+struct hkConstraintInfo {
+    int m_maxSizeOfSchema;
+    int m_sizeOfSchemas;
+    int m_numSolverResults;
+    int m_numSolverElemTemps;
+    __forceinline void clear() { m_maxSizeOfSchema = 0; m_sizeOfSchemas = 0; m_numSolverResults = 0; m_numSolverElemTemps = 0; }
 };
-struct StatInner {
+struct hkContactPointProperties { char pad[0xf]; hkUint8 m_flags; int pad10; };
+struct hkSimpleContactConstraintAtom {
+    hkUint16 m_type;
+    hkUint16 m_sizeOfAllAtoms;
+    hkUint16 m_numContactPoints;
+    hkUint16 m_numReservedContactPoints;
+    char pad8[8];
+    hkUint16 m_infoFlags;                    // +0x10
+    __forceinline hkContactPointProperties* getProps() { return (hkContactPointProperties*)((char*)this + 0x30 + m_numReservedContactPoints * 0x20); }
+};
+struct hkSimulationIsland {
     char pad[0x14];
-    hkUint16 m_14, m_16, m_18;
+    hkUint16 m_sizeOfSchemas, m_numSolverResults, m_numSolverElemTemps;
 };
-struct StatOuter {
+struct hkConstraintInstance {
     char pad[0x28];
-    StatInner* m_28;
+    hkSimulationIsland* m_owner;
 };
-struct Accum {
-    char pad[0x0c];
-    int m_c, m_10, m_14;
+struct hkConstraintOwner {
+    char pad[8];
+    hkConstraintInfo m_info;
+    __forceinline void sub(const hkConstraintInfo& d) {
+        m_info.m_sizeOfSchemas -= d.m_sizeOfSchemas;
+        m_info.m_numSolverResults -= d.m_numSolverResults;
+        m_info.m_numSolverElemTemps -= d.m_numSolverElemTemps;
+    }
 };
-struct SubList {
+struct IdMgr {
     hkUint8* m_data;
+    int m_size;
     void remove(int idx);
 };
-struct hk_00ade160_Obj {
+struct hkSimpleContactConstraintData {
     char pad00[0x0c];
-    SubList m_list;
-    char pad10[0x14];
-    StatOuter* m_24;
-    Block* m_28;
-    hkUint32 m_2c;
-    void fn(Accum* acc, hkUint16 idx);
+    IdMgr m_idMgr;
+    char pad14[0x10];
+    hkConstraintInstance* m_constraint;      // +0x24
+    hkSimpleContactConstraintAtom* m_atom;   // +0x28
+    int m_atomSize;                          // +0x2c
+    void removeContactPoint(hkConstraintOwner& owner, hkUint16 id);
 };
-extern "C" void __cdecl fn_aded10(Block* b, int i);
-extern "C" Block* __cdecl fn_adedc0(Block* b, int n);
-extern "C" void __cdecl fn_adee20(StatOuter* s, Block* oldB, Block* newB, int a);
-void hk_00ade160_Obj::fn(Accum* acc, hkUint16 idx) {
-    hkUint32 slot = m_list.m_data[idx];
-    m_list.m_data[idx] = 0xff;
-    Block* b = m_28;
-    Block* oldB = m_28;
-    int bytes = 0;
-    int d1 = 0;
-    int d2 = 0;
-    if (b->m_4 == 2) {
-        bytes = 0x20;
-        d1 = 1;
-        d2 = 1;
+void removeAt(hkSimpleContactConstraintAtom* atom, int index);
+hkSimpleContactConstraintAtom* shrink(hkSimpleContactConstraintAtom* atom, int spare);
+void replaceAtom(hkConstraintInstance* c, hkSimpleContactConstraintAtom* oldAtom, hkSimpleContactConstraintAtom* newAtom, int size);
+// FUNCTION: 00ade160
+void hkSimpleContactConstraintData::removeContactPoint(hkConstraintOwner& owner, hkUint16 id)
+{
+    hkSimpleContactConstraintAtom* atom = m_atom;
+    int index = m_idMgr.m_data[id];
+    m_idMgr.m_data[id] = 0xff;
+    hkSimpleContactConstraintAtom* oldAtom = m_atom; int n = atom->m_numContactPoints;
+    hkConstraintInfo delta;
+    delta.m_numSolverResults = 0; delta.m_numSolverElemTemps = 0; int size = 0;
+    if (n == 2) {
+        size = 0x20;
+        delta.m_numSolverResults = 1;
+        delta.m_numSolverElemTemps = 1;
     }
-    d1++;
-    if (b->m_4 & 1) {
-        bytes += 0x30;
-    } else {
-        bytes += 0x40;
+    delta.m_numSolverResults++;
+    if (n & 1) size += 0x30;
+    else size += 0x40;
+    delta.m_numSolverElemTemps++;
+    removeAt(atom, index);
+    atom->getProps()[index].m_flags &= ~2;
+    hkSimpleContactConstraintAtom* newAtom = shrink(m_atom, 1);
+    m_atom = newAtom;
+    m_idMgr.remove(index);
+    USE(size) USE(size)
+    hkConstraintInstance* con = Tn(m_constraint);
+    if (con->m_owner) {
+        owner.m_info.m_sizeOfSchemas -= size;
+        owner.m_info.m_numSolverResults -= delta.m_numSolverResults;
+        owner.m_info.m_numSolverElemTemps -= delta.m_numSolverElemTemps;
+        hkSimulationIsland* island = con->m_owner;
+        island->m_numSolverResults -= (hkUint16)delta.m_numSolverResults;
+        island->m_numSolverElemTemps -= (hkUint16)delta.m_numSolverElemTemps;
+        island->m_sizeOfSchemas -= (hkUint16)size;
     }
-    d2++;
-    fn_aded10(b, slot);
-    hkUint8* p = (hkUint8*)((hkUint8*)b + b->m_6 * 0x20 + slot * 0x14 + 0x3f);
-    *p &= ~2;
-    Block* newB = fn_adedc0(m_28, 1);
-    m_28 = newB;
-    m_list.remove(slot);
-    if (m_24->m_28) {
-        acc->m_c -= bytes;
-        acc->m_10 -= d1;
-        acc->m_14 -= d2;
-        StatInner* si = m_24->m_28;
-        si->m_16 -= (hkUint16)d1;
-        si->m_18 -= (hkUint16)d2;
-        si->m_14 -= (hkUint16)bytes;
+    if (oldAtom != m_atom) {
+        replaceAtom(m_constraint, oldAtom, m_atom, m_atom->m_sizeOfAllAtoms);
+        m_atomSize = m_atom->m_sizeOfAllAtoms;
     }
-    if (oldB != m_28) {
-        fn_adee20(m_24, oldB, m_28, m_28->m_2);
-        m_2c = m_28->m_2;
-    }
-    newB->m_10 |= 5;
+    newAtom->m_infoFlags |= 5;
 }
