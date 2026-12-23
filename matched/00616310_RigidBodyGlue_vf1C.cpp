@@ -1,71 +1,56 @@
-// FUNCTION: 0x00616310
-
-extern "C" void* g_126deec; // 0x126deec
-extern "C" void __cdecl Struct_CopyWithZeroTail(void* dst, void* src); // 0x609fd0
-
-struct Vec4 {
+// STATUS: MATCH
+// DOES: [Physics] Scales a vector by the frame time times 30 and passes it to the rigid body, activating the body before and after.
+// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /arch:SSE2
+struct hkVec4 { 
     float x, y, z, w;
+    __forceinline hkVec4& operator*=(float s) { x *= s; y *= s; z *= s; w *= s; return *this; }
+};
+struct Vec3 { float x, y, z; };
+struct Clock {
+    char pad[0x40];
+    double dt;   // +0x40
+};
+extern Clock* g_clock;
+extern "C" void __cdecl CopyVec3ToVec4(hkVec4* out, const Vec3* in);   // 0x609fd0
+
+struct Slot16 { int p; int pad[3]; };
+
+struct hkBodyTarget {
+    virtual void v0();  virtual void v1();  virtual void v2();  virtual void v3();
+    virtual void v4();  virtual void v5();  virtual void v6();  virtual void v7();
+    virtual void v8();  virtual void v9();  virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void Apply(const hkVec4* a);   // +0x4c
 };
 
-struct Motion {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual void vf0c();
-    virtual void vf10();
-    virtual void vf14();
-    virtual void vf18();
-    virtual void vf1c();
-    virtual void vf20();
-    virtual void vf24();
-    virtual void vf28();
-    virtual void vf2c();
-    virtual void vf30();
-    virtual void vf34();
-    virtual void vf38();
-    virtual void vf3c();
-    virtual void vf40();
-    virtual void vf44(const Vec4* v); // 0x44
-    virtual void vf48();
-    virtual void vf4c(const Vec4* v); // 0x4c
-};
-
-struct Body {
-    int pad0[0x4c / 4];
-    int* m_4c;
-    int m_50;
-    int pad54[(0xa0 - 0x54) / 4];
-    Motion m_a0;
-
-    void __thiscall RegisterIfIdle(); // 0xac27d0
+struct Entity {
+    char pad0[0x4c];
+    Slot16* m_slots;      // +0x4c
+    int m_numSlots;       // +0x50
+    char pad54[0x4c];
+    hkBodyTarget m_body;  // +0xa0
+    void ActivateIfIdle();   // 0xac27d0
 };
 
 struct RigidBodyGlue {
-    int pad[0x18 / 4];
-    Body* m_18;
-
-    void vf1C(void* p, int a2, int a3) {
-        Body* b = m_18;
-        if (b->m_50 <= 0) return;
-        int* ptr = b->m_4c;
-        int i = 0;
-        while (*ptr != 0) {
-            i++;
-            ptr += 4;
-            if (i >= b->m_50) return;
-        }
-        __declspec(align(16)) Vec4 v;
-        Struct_CopyWithZeroTail(&v, p);
-        float dt = (float)*(double*)((char*)g_126deec + 0x40);
-        float s = (float)(dt * 30.0);
-        v.x = v.x * s;
-        v.y = s * v.y;
-        v.z = v.z * s;
-        v.w = v.w * s;
-        b->RegisterIfIdle();
-        b->m_a0.vf4c(&v);
-        b->RegisterIfIdle();
-    }
+    char pad0[0x18];
+    Entity* m_ent;        // +0x18
+    void vf1C(const Vec3* a, int p1, int p2);
 };
 
-void anchor(RigidBodyGlue* r, void* p, int a2, int a3) { r->vf1C(p, a2, a3); }
+// FUNCTION: 00616310
+void RigidBodyGlue::vf1C(const Vec3* a, int p1, int p2) {
+    Entity* ent = m_ent;
+    for (int i = 0; i < ent->m_numSlots; ++i) {
+        if (ent->m_slots[i].p == 0) {
+            __declspec(align(16)) hkVec4 v;
+            CopyVec3ToVec4(&v, a);
+            v *= (float)g_clock->dt * 30.0f;
+            ent->ActivateIfIdle();
+            ent->m_body.Apply(&v);
+            ent->ActivateIfIdle();
+            return;
+        }
+    }
+}

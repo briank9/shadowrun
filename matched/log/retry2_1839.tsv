@@ -1,0 +1,3 @@
+00616310	100.0	400	4	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /arch:SSE2	improved from 13.4%: shape of sister 00616200 (for loop with the body inside), then hkVec4::operator*=(float) called with the unnamed product; twin 00616100 also matches: matched/scratch/r1974_00616100.cpp
+00a63760	100.0	300	3	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT	improved from 97.2%: getContainer()->getCollisionFilterInfo(bodyA->getShapeKey()) chained, by-value helper in the other branch
+00404ca0	95.7	900	4	default	unchanged: push 0x100 stays after the m2 flag/vptr stores; ~900 sink variants (Msg/Hd/Buf ctor forms, nested member groups, real memset, noalias)

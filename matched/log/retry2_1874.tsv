@@ -1,0 +1,3 @@
+00659e80	99.3	2400	3	default	unchanged: ecx/edx choice for q.a; ~10000 sink variants (sender forms, flat vs base id, joins, Pair ctor/operator=), nearest other form 97.8%
+007b90a0	100.0	400	4	default	improved from 97.8%: item is a Box of two Vec3 with memberwise operator=, bogus 12-byte pad removed
+0099c340	100.0	900	8	/O2 /Gy	improved from 30.2%: COMPILER 1310; bool range helper, by-value iterator struct, static queue global (NOTE line)

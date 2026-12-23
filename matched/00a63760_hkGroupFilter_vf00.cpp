@@ -1,5 +1,4 @@
-// STATUS: 97.2% - one parameter fewer, 1-bit bitfields; last branch loads the shape key in other registers
-// FUNCTION: 0x00a63760
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
 
 struct hkBool {
@@ -33,6 +32,7 @@ struct Shape : public ShapeBase {
 struct CdBody {
     Shape* m_shape;        // 0x00
     unsigned int m_key;    // 0x04
+    __forceinline unsigned int getShapeKey() const { return m_key; }
     void* m_motion;        // 0x08
     CdBody* m_parent;      // 0x0c
     int pad10[3];
@@ -50,7 +50,7 @@ struct hkGroupFilter {
     hkBool isCollisionEnabledImpl(int infoA, int infoB); // 0xa63420
     hkBool isShapeCollisionEnabled(ShapeDisp* disp, CdBody* bodyA, void* bodyB, ShapeCont* shapeB, unsigned int keyB);
 };
-static __forceinline int KeyFilterInfo(ShapeCont* c, const unsigned int& k) { return c->getCollisionFilterInfo(k); }
+static __forceinline int KeyFilterInfo(ShapeCont* c, unsigned int k) { return c->getCollisionFilterInfo(k); }
 static __forceinline int GetRootFilterInfo(CdBody* b) { while (b->m_parent != 0) b = b->m_parent; return b->m_filterInfo; }
 // FUNCTION: 00a63760
 hkBool hkGroupFilter::isShapeCollisionEnabled(ShapeDisp* disp, CdBody* bodyA, void* bodyB, ShapeCont* shapeB, unsigned int keyB) {
@@ -62,8 +62,8 @@ hkBool hkGroupFilter::isShapeCollisionEnabled(ShapeDisp* disp, CdBody* bodyA, vo
         CdBody* cur = bodyA->m_parent;
         do {
             ShapeTypeFlags fl = disp->m_info->m_flags[cur->m_shape->m_type];
-            if (fl.Is2()) { infoA = cur->m_shape->m_cont.getCollisionFilterInfo(bodyA->m_key); goto done; }
-            if (fl.Is19()) { infoA = KeyFilterInfo(cur->m_shape->getContainer(), bodyA->m_key); goto done; }
+            if (fl.Is2()) { infoA = KeyFilterInfo(&cur->m_shape->m_cont, bodyA->m_key); goto done; }
+            if (fl.Is19()) { infoA = cur->m_shape->getContainer()->getCollisionFilterInfo(bodyA->getShapeKey()); goto done; }
             if (fl.Is16()) { infoA = GetRootFilterInfo(bodyA); goto done; }
             if (fl.Is17()) return hkBool(true);
             cur = cur->m_parent;
