@@ -1,0 +1,3 @@
+00615450	100.0	120	5	/O2 /arch:SSE2 /GS-	improved from 98.5%: MATCH; scale written back into the maxSpeed param (maxSpeed = maxSpeed / len; lin.c *= maxSpeed) sets the mulsd roles
+006155f0	100.0	30	1	/O2 /arch:SSE2 /GS-	improved from 98.5%: MATCH; same fix ported from twin 00615450
+0064e0d0	100.0	538	14	default	improved from 70.0%: MATCH; PortAddress ctor takes const Host*, named locals a/b/c, Tn on the c load, volatile read of a

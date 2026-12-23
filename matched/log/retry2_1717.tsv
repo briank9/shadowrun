@@ -1,0 +1,2 @@
+009b6140	100.0	184	6	/O2 /Gy	improved from 96.7%: wrong arg split, vcall +0x11c takes only pObj, the other 4 pushes belong to SetValueWithModeRamp (009b9510); cl 13.10
+00a40a80	100.0	92	4	/O2 /Gy /fp:fast	improved from 11.5%: static noinline helper, 0x20-byte BlockInfo by value + out in eax (twin of 00a3c3b0); named local for info.m_data before the loop fixes add order
