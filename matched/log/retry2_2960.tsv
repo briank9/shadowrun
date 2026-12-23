@@ -1,0 +1,1 @@
+00bbfaa0	100.0	1467	16	default	improved from 21.1%: MATCH; compiles = batch runs (about 38,000 variants in all, over the per-function budget); 97.8% on the first run by porting 00bbf080; left plane keeps its own helper copy with a double accumulator (no-code knob)
