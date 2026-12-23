@@ -4,6 +4,17 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2531: retry2 1821,1884,1888,1891-1893,1896,1898,1899: 16 matches
+
+- SSE has `mulsd inv, x` where the original has `mulsd x, inv`, with the float conversions grouped at the end: pass the source vector through an inline helper that returns a copy by value, `Quat q = Copy(*in);` (004bee30).
+- A struct copy loop addresses its fields from a pointer biased to mid-struct: the leading floats are nested vector members with their own `operator=`, not loose floats (0060d4b0).
+- cl 13.10, late `push edi` plus a separate epilogue for the guard: put the tail of the body in an inline member, let every inner failure assign `res`, and use one `return res` (0098f1d0).
+- The list unlink shares `&p->prev` through a `lea`: `if (p) { _ReadWriteBarrier(); } else { _ReadWriteBarrier(); }` just before the unlink stops it, `volatile` does not (0072b450).
+- Scratch registers rotate in order, so one wrong pick shifts every later one. Fix the first difference even if the score drops (97% to 78% on 00b50a50), then realign the rest.
+- Fully unrolled member stores in Wwise code: real array members with plain index loops, not `(&member)[i]`, and never a cached end pointer (009e1850).
+- `__declspec(align(8))` on a local can remove the shared zero register, so try without it (007696b0). A pointer read again from the member after a local object's constructor can replace a barrier (00655830).
+- Before trying knobs, check callee argument counts and `this` offsets against matched relatives. A `push 0` left on the stack across a call belongs to the next call, e.g. `s.seek(w->tell(), 0)` (00b50a50, 004e0f40).
+
 ## PR 2530: retry2 1640,1779,2162,2717,2796: 6 matches; 00aff990 rebuilt
 
 - Havok x87 functions: write the stock transform bodies with plain `hkReal v0 = v(0)`, then scan 0 to 40 unused `const hkReal& zuK = g_unusedReal;` at the function start. This solved 00b02080 (1) and 00b02430 (19).
