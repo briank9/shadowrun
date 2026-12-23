@@ -1,0 +1,1 @@
+00af7e00	100.0	4200	33	/O2 /Gy /GS-	improved from 1.7%: MATCH. It is hkAgent1nMachine_Process, rewritten from the stock Havok 5.1 headers; separate STREAM_END case fixed the block order; last x87/SIB operand orders by unused refs; about 33 sink runs (some 100-400 variants each); constcheck and refcheck OK
