@@ -1,0 +1,1 @@
+00a52e30	10.7	1960	430	/O2 /Gy /GS- /EHs-c-	improved from 6.5%: stock castRay, control flow and order of calculations fit (55 masked differences, 1987 of 1960 bytes); left: frame 0xd4 instead of 0x94, some x87 operand orders, tail merging of the end timers; variant limit of 300 exceeded by 130

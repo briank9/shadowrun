@@ -1,7 +1,10 @@
-// STATUS: 56.4% x87 operand ranking (which dot3 operand is the memory operand) differs in the projection half; structure matches
+// STATUS: 59.6% structure matches; left: x87 operand order of the first projection dot3 (original loads r.x, r.y, r.z first and multiplies by v from memory) and the reads that follow from it
 // FLAGS: /O2 /Gy
+// NOTE: J_() self-joins emit no code
+// DOES: [Physics] Rotates an axis by a table angle around a second axis, then removes the part of a vector outside the plane of both and normalizes it.
 #include <math.h>
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct __declspec(align(16)) hkVector4 {
   float x, y, z, w;
   void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
@@ -26,7 +29,8 @@ struct __declspec(align(16)) hkVector4 {
     else inv = 0.0f;
     mul4(inv);
   }
-  float dot3(const hkVector4& o) const { return x * o.x + y * o.y + z * o.z; }
+  float dot3R(const hkVector4& o) const { return x * J_(&o.x)[0] + y * o.y + z * o.z; }
+  float dot3B(const hkVector4& o) const { return x * o.x + y * o.y + z * o.z; }
   float lengthSquared4() const { return x * x + y * y + z * z + w * w; }
   __forceinline void normalize4() {
     float lsq = lengthSquared4();
@@ -57,9 +61,9 @@ __forceinline void Quat_Rot(const hkVector4& a, const hkVector4& b, int i, int j
 
 __forceinline void Proj(const hkVector4& r, const hkVector4& b, hkVector4& v) {
   hkVector4 p2;
-  p2.setMul4(r.dot3(v), r);
+  p2.setMul4(r.dot3R(v), r);
   hkVector4 p1;
-  p1.setMul4(b.dot3(v), b);
+  p1.setMul4(b.dot3B(v), b);
   v.setAdd4(p1, p2);
   v.normalize4();
 }
