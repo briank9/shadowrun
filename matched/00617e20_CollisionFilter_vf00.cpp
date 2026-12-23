@@ -1,4 +1,5 @@
-// STATUS: 98.0% only the first 4 insns: bKey lands in eax and the container vptr in edx (original: bKey edx, vptr eax); Tn(bKey)+Tn(&bContainer) fixed the key/parent ebp/edx swap
+// STATUS: MATCH
+// hkGroupFilter-style isCollisionEnabled(shape container). The redundant >= test folds away; its extra use of the key gives it ebp, and the Tn on m_type gives the dispatcher edi.
 class hkBool {
 public:
     hkBool() {}
@@ -95,14 +96,14 @@ template<class T> inline T Tn(T x){ return x ? x : x; }
 // FUNCTION: 00617e20
 hkBool CollisionFilter::isCollisionEnabled(const hkCollisionInput& input, const hkCdBody& a, const hkCdBody& b, const hkShapeContainer& bContainer, hkShapeKey bKey) const
 {
-    unsigned int infoB = Tn(&bContainer)->getCollisionFilterInfo(Tn(bKey));
+    unsigned int infoB = bContainer.getCollisionFilterInfo(bKey);
     unsigned int infoA;
-    if (a.getShapeKey() == (hkShapeKey)-1) {
+    if (a.getShapeKey() >= (hkShapeKey)-1 && a.getShapeKey() == (hkShapeKey)-1) {
         infoA = a.getRootCollidable()->m_collisionFilterInfo;
     } else {
         const hkCdBody* p = a.getParent();
         do {
-            unsigned int flags = input.m_dispatcher->m_shapeFlags[p->m_shape->m_type];
+            unsigned int flags = input.m_dispatcher->m_shapeFlags[Tn(p->m_shape->m_type)];
             if ((unsigned char)(flags >> 2) & 1) {
                 const hkShapeContainer& c = static_cast<const hkShapeCollection*>(p->m_shape)->m_container;
                 infoA = c.getCollisionFilterInfo(a.getShapeKey());

@@ -1,147 +1,174 @@
-// STATUS: PARTIAL (19.6%)
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
-
-extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// hkpBvAgent::processCollision: check the bounding volume first, then forward to a lazily created child agent.
+#include <intrin.h>
 #pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+template<class T> __forceinline T J_(T x){ return x ? x : x; }
 
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern "C" unsigned long g_tls_0195b8f8;
-extern "C" const char g_str_LthkBvAgent[];
-extern "C" const char g_str_StcheckBvShape[];
-extern "C" const char g_str_Stchild[];
-extern "C" const char g_str_end[];
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsMonitorStream;
 
-struct Timer_a93000 {
-    char pad0[4];
-    int* cur;
-    int* pad8;
-    int* end;
+void ExtUse(unsigned*); // never called: marks the timer stamp address-taken
+
+struct TimerCommand {
+    const char* name;
+    unsigned time;
+    int pad;
 };
-
-__forceinline void TimerStart_a93000(const char* a, const char* b) {
-    Timer_a93000* t = (Timer_a93000*)TlsGetValue(g_tls_0195b8f8);
-    int* p = t->cur;
-    if (p < t->end) {
-        p[0] = (int)a;
-        p[3] = (int)b;
-        _ReadWriteBarrier();
-        volatile unsigned int ts = (unsigned int)__rdtsc();
-        p[1] = ts;
-        t->cur = p + 4;
-    }
-}
-
-__forceinline void TimerPush_a93000(const char* name) {
-    Timer_a93000* t = (Timer_a93000*)TlsGetValue(g_tls_0195b8f8);
-    int* p = t->cur;
-    if (p < t->end) {
-        p[0] = (int)name;
-        _ReadWriteBarrier();
-        volatile unsigned int ts = (unsigned int)__rdtsc();
-        p[1] = ts;
-        t->cur = p + 3;
-    }
-}
-
-struct Shape_a93000 {
-    char pad0[0x0c];
-    int m_type;
-    void* m_10;
-    int pad14;
-    Shape_a93000* m_child; // +0x18
+struct ListCommand : TimerCommand {
+    const char* child;
 };
-
-struct Body_a93000 {
-    Shape_a93000* shape;
-    int m_04;
-    int m_08;
-};
-
-struct SubBody_a93000 {
-    void* shape;
-    int m_04;
-    int m_08;
-    Body_a93000* parent;
-};
-
-struct ChildPair_a93000 {
-    Shape_a93000* shape;
-    int m_04;
-};
-
-typedef struct Agent_a93000* (__cdecl *CreateAgentFn_a93000)(ChildPair_a93000*, Body_a93000*, struct Input_a93000*, int);
-
-struct Dispatch_a93000 {
-    char pad0[0x194];
-    unsigned char map0[0x400];
-    unsigned char map1[0x400];
-    struct {
-        CreateAgentFn_a93000 fn;
-        int pad[4];
-    } entries[64];
-};
-
-struct Input_a93000 {
-    Dispatch_a93000* dispatch;
-    char pad4[0x0c];
-    unsigned char flag;
-};
-
-struct Out_a93000 {
+struct MonitorStream {
     int pad0;
-    int m_04;
+    char* cur;
+    int pad8;
+    char* end;
+    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+};
+#define TIMER_MARK(label) do {                                            \
+    unsigned ticks; if (0) ExtUse(&ticks);                                \
+    MonitorStream& stream = MonitorStream::getInstance();                 \
+    TimerCommand* cmd = (TimerCommand*)stream.cur;                        \
+    if (cmd < (TimerCommand*)stream.end) {                                \
+        cmd->name = (label);                                              \
+        _ReadWriteBarrier();                                              \
+        ticks = (unsigned)__rdtsc();                                      \
+        _ReadWriteBarrier();                                              \
+        cmd->time = ticks;                                                \
+        stream.cur = (char*)(cmd + 1);                                    \
+    }                                                                     \
+} while (0)
+#define TIMER_LIST(label, first) do {                                     \
+    unsigned ticks; if (0) ExtUse(&ticks);                                \
+    MonitorStream& stream = MonitorStream::getInstance();                 \
+    ListCommand* cmd = (ListCommand*)stream.cur;                          \
+    if (cmd < (ListCommand*)stream.end) {                                 \
+        cmd->name = (label);                                              \
+        cmd->child = (first);                                             \
+        _ReadWriteBarrier();                                              \
+        ticks = (unsigned)__rdtsc();                                      \
+        _ReadWriteBarrier();                                              \
+        cmd->time = ticks;                                                \
+        stream.cur = (char*)(cmd + 1);                                    \
+    }                                                                     \
+} while (0)
+
+typedef unsigned int hkpShapeKey;
+struct hkBool {
+    char m_bool;
+    hkBool() {}
+    hkBool(bool b) { m_bool = (char)b; }
+    hkBool& operator=(bool e) { m_bool = (char)e; return *this; }
+    operator bool() const { return m_bool != 0; }
 };
 
-struct Agent_a93000 {
+struct hkpShape { void* vt; int pad_4; int pad_8; int m_type; };
+struct hkpBvShape : hkpShape {
+    const hkpShape* m_boundingVolumeShape;  // 0x10
+    int pad_14;
+    const hkpShape* m_childShape;           // 0x18
+    const hkpShape* getBoundingVolumeShape() const { return m_boundingVolumeShape; }
+    const hkpShape* getChildShape() const { return m_childShape; }
+};
+struct hkpCdBody {
+    const hkpShape* m_shape;
+    hkpShapeKey m_shapeKey;
+    const void* m_motion;
+    const hkpCdBody* m_parent;
+    __forceinline hkpCdBody(const hkpCdBody* parent) { m_parent = parent; m_motion = parent->m_motion; }
+    const hkpShape* getShape() const { return m_shape; }
+    hkpShapeKey getShapeKey() const { return m_shapeKey; }
+    __forceinline void setShape(const hkpShape* shape, hkpShapeKey key) { m_shapeKey = key; m_shape = shape; }
+};
+
+struct hkpCollisionInput;
+struct hkpProcessCollisionOutput;
+struct hkpConstraintOwner;
+struct hkpContactMgr;
+struct hkpCdPointCollector;
+
+struct hkpProcessCollisionOutput {
+    int pad_0;
+    hkpConstraintOwner* m_constraintOwner;
+};
+
+struct __declspec(novtable) hkpCdBodyPairCollector {
+    virtual void addCdBodyPair(const hkpCdBody& a, const hkpCdBody& b) = 0;
+    virtual void reset() { m_earlyOut = false; }
+    hkBool m_earlyOut;
+    __forceinline hkpCdBodyPairCollector() {}
+};
+struct hkpFlagCdBodyPairCollector : hkpCdBodyPairCollector {
+    __forceinline hkpFlagCdBodyPairCollector() { m_earlyOut = false; }
+    hkBool hasHit() const { return m_earlyOut; }
+    virtual void addCdBodyPair(const hkpCdBody& a, const hkpCdBody& b);
+};
+
+struct hkpCollisionAgent {
     virtual void v0();
     virtual void v1();
-    virtual void vf08(void* a, Body_a93000* b, Input_a93000* c, void* col); // +0x08
-    virtual void v3();
+    virtual void getPenetrations(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpCdBodyPairCollector& collector);
+    virtual void getClosestPoints(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpCdPointCollector& collector);
     virtual void v4();
-    virtual void vf14(void* a, Body_a93000* b, Input_a93000* c, Out_a93000* out); // +0x14
-    virtual void vf18(int arg); // +0x18
-
-    int pad4;
-    int m_08;
-    Agent_a93000* m_bvAgent; // +0x0c
-    Agent_a93000* m_child;   // +0x10
-
-    void vf05(Body_a93000* a, Body_a93000* b, Input_a93000* in, Out_a93000* out);
+    virtual void processCollision(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpProcessCollisionOutput& result);
+    virtual void cleanup(hkpConstraintOwner& owner);
+    int m_memSizeAndFlags;
+    hkpContactMgr* m_contactMgr;
 };
 
-struct FlagCol_a93000 {
-    void* vtbl;
-    unsigned char flag;
-    FlagCol_a93000() : flag(0) {}
+typedef hkpCollisionAgent* (*CreateFunc)(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpContactMgr* mgr);
+struct AgentFuncs { CreateFunc m_createFunc; int pad[4]; };
+struct hkpCollisionDispatcher {
+    char pad_0[0x194];
+    unsigned char m_agent2Types[32][32];       // 0x194
+    unsigned char m_agent2TypesPred[32][32];   // 0x594
+    AgentFuncs m_agent2Func[64];               // 0x994
+    hkpCollisionAgent* getNewCollisionAgent(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpContactMgr* mgr) const;
+};
+struct hkpCollisionInput {
+    hkpCollisionDispatcher* m_dispatcher;
+    int pad_4;
+    int pad_8;
+    int pad_c;
+    char m_createPredictiveAgents;
+};
+__forceinline hkpCollisionAgent* hkpCollisionDispatcher::getNewCollisionAgent(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpContactMgr* mgr) const {
+    int ta = a.m_shape->m_type; int tb = b.m_shape->m_type;
+    const unsigned char (*t)[32] = J_(input.m_createPredictiveAgents) ? m_agent2TypesPred : m_agent2Types;
+    int idx = t[ta][tb];
+    return J_(m_agent2Func[idx].m_createFunc)(a, b, input, mgr);
+}
+
+struct hkpBvAgent : hkpCollisionAgent {
+    hkpCollisionAgent* m_boundingVolumeAgent;  // 0xc
+    hkpCollisionAgent* m_childAgent;           // 0x10
+    virtual void processCollision(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpProcessCollisionOutput& result);
 };
 
-// FUNCTION: 00a93000 ?vf05@Agent_a93000@@QAEXPAUBody_a93000@@0PAUInput_a93000@@PAUOut_a93000@@@Z
-void Agent_a93000::vf05(Body_a93000* a, Body_a93000* b, Input_a93000* in, Out_a93000* out) {
-    TimerStart_a93000(g_str_LthkBvAgent, g_str_StcheckBvShape);
-    Shape_a93000* sa = a->shape;
-    SubBody_a93000 sub;
-    sub.shape = sa->m_10;
-    sub.m_04 = a->m_04;
-    sub.m_08 = a->m_08;
-    sub.parent = a;
-    FlagCol_a93000 col;
-    m_bvAgent->vf08(&sub, b, in, &col);
-    if (col.flag != 0) {
-        TimerPush_a93000(g_str_Stchild);
-        ChildPair_a93000 cp;
-        cp.shape = sa->m_child;
-        cp.m_04 = sub.parent->m_04;
-        if (!m_child) {
-            Dispatch_a93000* d = in->dispatch;
-            unsigned char* map = in->flag ? d->map1 : d->map0;
-            unsigned int idx = map[cp.shape->m_type * 0x20 + b->shape->m_type];
-            m_child = d->entries[idx].fn(&cp, b, in, m_08);
+// FUNCTION: 00a93000
+void hkpBvAgent::processCollision(const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, hkpProcessCollisionOutput& result)
+{
+    TIMER_LIST("LthkBvAgent", "StcheckBvShape");
+
+    const hkpBvShape* bvShape = static_cast<const hkpBvShape*>(bodyA.getShape());
+    hkpCdBody newBodyA(&bodyA);
+    newBodyA.setShape(bvShape->getBoundingVolumeShape(), newBodyA.m_parent->getShapeKey());
+    hkpFlagCdBodyPairCollector collector;
+    m_boundingVolumeAgent->getPenetrations(newBodyA, bodyB, input, collector);
+
+    if (collector.hasHit()) {
+        TIMER_MARK("Stchild");
+        newBodyA.setShape(bvShape->getChildShape(), newBodyA.m_parent->getShapeKey());
+        if (!m_childAgent) {
+            m_childAgent = input.m_dispatcher->getNewCollisionAgent(newBodyA, bodyB, input, m_contactMgr);
         }
-        m_child->vf14(&cp, b, in, out);
-    } else if (m_child) {
-        m_child->vf18(out->m_04);
-        m_child = 0;
+        m_childAgent->processCollision(newBodyA, bodyB, input, result);
+    } else {
+        if (m_childAgent) {
+            m_childAgent->cleanup(*result.m_constraintOwner);
+            m_childAgent = 0;
+        }
     }
-    TimerPush_a93000(g_str_end);
+
+    TIMER_MARK("lt");
 }

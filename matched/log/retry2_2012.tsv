@@ -1,0 +1,3 @@
+009d59e0	100.0	85	5	/O2 /Gy	improved from 77.2%: cl 13.10; unsigned __int64 local for the call result gives __allmul instead of mul
+00a93000	100.0	200	10	/O2 /Gy	improved from 19.6%: stock hkpBvAgent::processCollision, non-volatile timer stamp, setShape stores key first, m_earlyOut cleared in derived ctor
+00a3c3b0	100.0	190	9	/O2 /Gy /fp:fast	improved from 7.2%: 0x1c-byte info struct by value + out in eax (static noinline), /fp:fast inline fistp, (double)range
