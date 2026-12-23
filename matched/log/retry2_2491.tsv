@@ -1,0 +1,1 @@
+007d7db0	69.0	115	1498	default	improved from 62.5%: comparison with a double 1.0 constant and a conditional argument, center.x read into a local first, hit point stored component by component; left: center.x load before the length calculation, y and length store order in the ray constructor, hit.z register; compiles are scripted variants

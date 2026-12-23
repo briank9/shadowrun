@@ -1,0 +1,1 @@
+004f8da0	29.0	119	1465	default	improved from 27.6%: visit arm first in two far-hit tests, loop with its test at the end; left: the original shares one child descent and one back-child block between the arms; matched/scratch/retry2_2788_h.cpp has the shared descent and fewer differing rows but scores 25.8%; compiles are scripted variants
