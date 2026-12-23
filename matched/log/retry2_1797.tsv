@@ -1,0 +1,2 @@
+00a88360	100.0	130	9	/O2 /Gy /GS-	improved from 11.5%: MATCH, ported from 00a889b0 (non-symmetric createTransform); newA.m_parent->getShapeKey()
+00b603c0	100.0	100	29	/O2 /Gy	improved from 84.7%: MATCH, clipInertia; one variable m through both max2 calls and m /= ratio in place

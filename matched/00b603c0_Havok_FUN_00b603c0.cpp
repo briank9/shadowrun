@@ -1,29 +1,28 @@
-// STATUS: PARTIAL 84.7%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-// FUNCTION: 00b603c0
+// hkInertiaTensorComputer::clipInertia: raise every axis inertia to at least max(all axes) / maxInertiaRatio
 // NAME: Havok_FUN_00b603c0
 
-struct Mat3 {
+struct hkRigidBodyCinfo {
     unsigned char pad00[0x50];
-    float m0; // +0x50
+    float m_inertia00; // +0x50
     unsigned char pad54[0x10];
-    float m1; // +0x64
+    float m_inertia11; // +0x64
     unsigned char pad68[0x10];
-    float m2; // +0x78
+    float m_inertia22; // +0x78
 };
 
-static inline float Max2A(float a, float b) {
+static __forceinline float max2(float a, float b) {
     return a > b ? a : b;
 }
 
-static inline float Max2B(float a, float b) {
-    return a < b ? b : a;
-}
-
-void Havok_FUN_00b603c0(float denom, Mat3* m) {
-    float mx = Max2A(Max2A(m->m0, m->m1), m->m2);
-    float thresh = mx / denom;
-    m->m0 = Max2A(m->m0, thresh);
-    m->m1 = Max2B(thresh, m->m1);
-    m->m2 = Max2B(thresh, m->m2);
+// FUNCTION: 00b603c0
+void Havok_FUN_00b603c0(float maxInertiaRatio, hkRigidBodyCinfo* info) {
+    float m = info->m_inertia00;
+    m = max2(m, info->m_inertia11);
+    m = max2(m, info->m_inertia22);
+    m /= maxInertiaRatio;
+    info->m_inertia00 = max2(info->m_inertia00, m);
+    info->m_inertia11 = max2(info->m_inertia11, m);
+    info->m_inertia22 = max2(info->m_inertia22, m);
 }

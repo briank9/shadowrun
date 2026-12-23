@@ -1,4 +1,4 @@
-// STATUS: 66.7% push ebp at prologue instead of shrink-wrapped
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -40,9 +40,9 @@ struct BankMgr
         if (count != 0)
         {
             unsigned long* ids = (unsigned long*)AK::MemoryMgr::Malloc(g_poolId, count * sizeof(unsigned long));
+            int n = 0;
             if (ids != 0)
             {
-                int n = 0;
                 for (Entry* it = m_begin; it != m_end; ++it)
                 {
                     ids[n++] = it->id;
@@ -62,7 +62,7 @@ struct BankMgr
             }
             else
             {
-                return 2;
+                res = 2;
             }
         }
         return res;

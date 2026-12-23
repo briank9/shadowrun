@@ -1,115 +1,39 @@
-// STATUS: 53.2% Axis loop pointer setup, acceleration branches and SSE scheduling differ (1537 vs 1527 bytes).
+// STATUS: MATCH
 #include <math.h>
 #pragma intrinsic(exp, fabs)
 
-extern float g_zero, g_epsilon; // 0 and 0.01
+extern const float g_zero;    // 0xf1b18c
+extern const float g_epsilon; // 0xf1b200
 
-inline float Abs(float x) { return (float)fabs((double)x); }
+static __forceinline float Abs(float x) { return (float)fabs(x); }
+
+static __forceinline float Sub(float a, float b) { return a - b; }
 
 struct Vec3 {
     float x, y, z;
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-    Vec3& operator=(const Vec3& v) {
-        x = v.x;
-        y = v.y;
-        z = v.z;
-        return *this;
-    }
-    Vec3 operator-(const Vec3& v) const {
-        return Vec3(x - v.x, y - v.y, z - v.z);
-    }
-    void operator*=(float scale) {
-        x *= scale;
-        y *= scale;
-        z *= scale;
-    }
+    Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
+    Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
+    Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
+    void operator*=(float scale) { x *= scale; y *= scale; z *= scale; }
     float& operator[](int i) { return (&x)[i]; }
     const float& operator[](int i) const { return (&x)[i]; }
 };
 
-struct Motion {
+namespace Anim {
+struct FollowPoint {
     char pad[0xc];
-    Vec3 maxSpeed, damping, snapSpeed, friction;
-    Vec3 maxAccel, minAccel, maxOffset;
-    bool first;
+    Vec3 speedLimit, damping, snapThreshold, friction, accelMax, accelMin, offsetLimit;
+    bool initialize;
     Vec3 position, velocity, acceleration, previous;
-    void UpdateTrackingVec(Vec3& out, float dt, const Vec3& target, float tolerance);
+    Vec3 Follow(float dt, const Vec3& target, float tolerance);
 };
 
-__forceinline void Step(float dt,
-    const Vec3& target,
-    const Vec3& rate,
-    Vec3& position,
-    Vec3& velocity,
-    Vec3& acceleration,
-    const Vec3& maxSpeed,
-    const Vec3& damping,
-    const Vec3& snapSpeed,
-    const Vec3& friction,
-    const Vec3& maxAccel,
-    const Vec3& minAccel,
-    const Vec3& maxOffset)
-{
-    for (int i = 0; i < 3; ++i) {
-        float dist = Abs(position[i] - target[i]);
-        float force;
-        if (dist < g_epsilon)
-            force = g_zero;
-        else if (dist < minAccel[i])
-            force = minAccel[i];
-        else if (dist > maxAccel[i] || minAccel[i] >= maxAccel[i])
-            force = maxAccel[i];
-        else {
-            float range = maxAccel[i] - minAccel[i];
-            float offset = dist - minAccel[i];
-            float t = offset / range;
-            force = t * range + minAccel[i];
-        }
-        acceleration[i] = force;
-        if (position[i] - target[i] > g_zero)
-            acceleration[i] = -acceleration[i];
-
-        if (!(Abs(damping[i] - g_zero) <= g_epsilon)) {
-            float terminal = acceleration[i] / damping[i];
-            float decay = expf(-dt * damping[i]);
-            float offset = velocity[i] - terminal;
-            float change = offset * decay;
-            velocity[i] = terminal + change;
-        } else {
-            velocity[i] += dt * acceleration[i];
-        }
-        if (velocity[i] > maxSpeed[i]) velocity[i] = maxSpeed[i];
-        if (velocity[i] < -maxSpeed[i]) velocity[i] = -maxSpeed[i];
-        if (velocity[i] < g_zero) {
-            velocity[i] += friction[i] * dt;
-            if (velocity[i] > g_zero) velocity[i] = g_zero;
-        }
-        if (velocity[i] > g_zero) {
-            velocity[i] -= friction[i] * dt;
-            if (velocity[i] < g_zero) velocity[i] = g_zero;
-        }
-
-        float old = position[i];
-        position[i] += dt * velocity[i];
-        if (position[i] > maxOffset[i]) position[i] = maxOffset[i];
-        if (position[i] < -maxOffset[i]) position[i] = -maxOffset[i];
-
-        bool sameDirection = velocity[i] * rate[i] > g_zero;
-        if ((Abs(rate[i]) <= g_epsilon || sameDirection) &&
-            Abs(rate[i] - velocity[i]) < snapSpeed[i] &&
-            ((old <= target[i] && target[i] <= position[i]) ||
-             (old >= target[i] && target[i] >= position[i]))) {
-            position[i] = target[i];
-            velocity[i] = rate[i];
-        }
-    }
-}
-
 // FUNCTION: 004a0bd0
-void Motion::UpdateTrackingVec(Vec3& out, float dt, const Vec3& target, float tolerance)
+Vec3 FollowPoint::Follow(float dt, const Vec3& target, float tolerance)
 {
-    if (first) {
-        first = false;
+    if (initialize) {
+        initialize = false;
         position = target;
         previous = target;
     }
@@ -117,8 +41,64 @@ void Motion::UpdateTrackingVec(Vec3& out, float dt, const Vec3& target, float to
     if (!(Abs(dt) <= tolerance))
         rate *= 1.0f / dt;
     previous = target;
+    Vec3& p_position = position;
+    const Vec3& p_target = target;
+    const Vec3& p_accelMin = accelMin;
+    const Vec3& p_accelMax = accelMax;
+    Vec3& p_acceleration = acceleration;
+    const Vec3& p_damping = damping;
+    Vec3& p_velocity = velocity;
+    const Vec3& p_speedLimit = speedLimit;
+    const Vec3& p_friction = friction;
+    const Vec3& p_offsetLimit = offsetLimit;
+    const Vec3& p_snapThreshold = snapThreshold;
+    for (int i = 0; i < 3; ++i) {
+        float distance = Abs(p_position[i] - p_target[i]);
+        if (distance < g_epsilon) p_acceleration[i] = g_zero;
+        else if (distance < p_accelMin[i]) p_acceleration[i] = p_accelMin[i];
+        else if (distance > p_accelMax[i]) p_acceleration[i] = p_accelMax[i];
+        else if (p_accelMax[i] <= p_accelMin[i]) p_acceleration[i] = p_accelMax[i];
+        else {
+            float t = Sub(distance, p_accelMin[i]) / Sub(p_accelMax[i], p_accelMin[i]);
+            p_acceleration[i] = t * Sub(p_accelMax[i], p_accelMin[i]) + p_accelMin[i];
+        }
 
-    Step(dt, target, rate, position, velocity, acceleration,
-         maxSpeed, damping, snapSpeed, friction, maxAccel, minAccel, maxOffset);
-    out = position;
+        if (p_position[i] - p_target[i] > g_zero)
+            p_acceleration[i] = -p_acceleration[i];
+
+        if (!(Abs(p_damping[i] - g_zero) <= g_epsilon)) {
+            float terminal = p_acceleration[i] / p_damping[i];
+            float decay = expf(-dt * p_damping[i]);
+            float offset = p_velocity[i] - terminal;
+            float scaled = offset * decay;
+            p_velocity[i] = terminal + scaled;
+        } else {
+            p_velocity[i] += dt * p_acceleration[i];
+        }
+        if (p_velocity[i] > p_speedLimit[i]) p_velocity[i] = p_speedLimit[i];
+        if (p_velocity[i] < -p_speedLimit[i]) p_velocity[i] = -p_speedLimit[i];
+        if (p_velocity[i] < g_zero) {
+            p_velocity[i] += p_friction[i] * dt;
+            if (p_velocity[i] > g_zero) p_velocity[i] = g_zero;
+        }
+        if (p_velocity[i] > g_zero) {
+            p_velocity[i] -= p_friction[i] * dt;
+            if (p_velocity[i] < g_zero) p_velocity[i] = g_zero;
+        }
+        float old = p_position[i];
+        p_position[i] += dt * p_velocity[i];
+        if (p_position[i] > p_offsetLimit[i]) p_position[i] = p_offsetLimit[i];
+        if (p_position[i] < -p_offsetLimit[i]) p_position[i] = -p_offsetLimit[i];
+        bool sameDirection = false;
+        if (p_velocity[i] * rate[i] > g_zero) sameDirection = true;
+        if ((Abs(rate[i]) <= g_epsilon || sameDirection) &&
+            Abs(rate[i] - p_velocity[i]) < p_snapThreshold[i] &&
+            ((old <= p_target[i] && p_position[i] >= p_target[i]) ||
+             (old >= p_target[i] && p_position[i] <= p_target[i]))) {
+            p_position[i] = p_target[i];
+            p_velocity[i] = rate[i];
+        }
+    }
+    return position;
+}
 }

@@ -1,0 +1,1 @@
+004a0bd0	100.0	538	17	default	improved from 53.2%: MATCH. returns Vec3 by value (hidden ptr), Vec3& locals for the members (rate used directly), clamp+remap written with repeated member reads

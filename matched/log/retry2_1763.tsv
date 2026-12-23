@@ -1,0 +1,3 @@
+00996f70	100.0	120	11	/O2 /Gy	improved from 66.7%: MATCH, cl 1310; int n = 0 before the ids null test and res = 2 instead of return 2 in the else
+00a890e0	100.0	130	9	/O2 /Gy /GS-	improved from 39.8%: MATCH, ported from 00a889b0 (stock hkpTransformAgent types); newB.m_parent->getShapeKey() right after the ctor instead of a volatile key read
+00a89400	100.0	130	9	/O2 /Gy /GS-	improved from 39.8%: MATCH, twin of 00a890e0
