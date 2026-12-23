@@ -1,0 +1,1 @@
+00c1c2c0	100.0	300	298	/O2 /Gy	improved from 34.5%: MATCH. add4 and sub4 as index loops, and two unused references before the first addMul4. constcheck and refcheck clean. Seconds are an estimate; compiles is the counted number of variants.

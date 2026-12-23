@@ -1,0 +1,1 @@
+00c1c750	90.3	420	331	/O2 /Gy	improved from 66.9%: same size (988). hkSimpleConstraintUtil_Collide of the Havok 5.1 headers. The extra impulse is max2(0, e0) spilled to a named float. Left: x87 stack order after the friction clamp (v.z is loaded before the zero) and the reload of the extra impulse. Seconds are an estimate; compiles is the counted number of variants.

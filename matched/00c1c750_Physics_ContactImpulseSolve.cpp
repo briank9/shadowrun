@@ -1,6 +1,16 @@
-// STATUS: 66.9% x87 stack order diverges at the friction clamp and extra impulse, 980 of 988 bytes in length.
+// STATUS: 90.3% (66.9% -> 90.3%)
 // FLAGS: /O2 /Gy
+// NAME: hkSimpleConstraintUtil_Collide
+// DOES: [Physics] Collides two bodies with friction and restitution, applies the impulse to both and returns its normal part.
+// NOTE: J_ is a no-code value join that only fixes the operand order of one sum.
+// FUNCTION: 00c1c750
 #include <math.h>
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+extern const float g_u;
+__forceinline void padU() { const float& u = g_u; }
+__forceinline float max2(float a, float b) { return a > b ? a : b; }
+__forceinline float max2r(const float& a, const float& b) { return a > b ? a : b; }
+__forceinline float max2l(float a, float b) { return a < b ? b : a; }
 struct __declspec(align(16)) hkVector4 {
     float x, y, z, w;
 };
@@ -44,7 +54,6 @@ __forceinline void SubMul3(hkVector4& v, const hkVector4& col, float f)
     v.z -= col.z * f;
 }
 
-// FUNCTION: 00c1c750
 float Physics_ContactImpulseSolve(const Info* info, const Contact* contact, Body* a, Body* b)
 {
     hkVector4 v;
@@ -58,7 +67,7 @@ float Physics_ContactImpulseSolve(const Info* info, const Contact* contact, Body
     v.y = -v.y;
     v.z = -v.z;
     v.x *= 1.0f + contact->restitution;
-    v.x = contact->target + v.x;
+    v.x = (contact->target) + J_(v.x);
 
     hkVector4 impulse;
     SetMul3(impulse, info->inverse, v);
@@ -70,15 +79,15 @@ float Physics_ContactImpulseSolve(const Info* info, const Contact* contact, Body
     float coneSq = sq.x * (contact->friction * contact->friction);
     if (sideSq > coneSq) {
         float initialSq = v.y * v.y + v.z * v.z;
-        impulse.w = 0.0f;
+        impulse.x = 0.0f; impulse.y = 0.0f; impulse.z = 0.0f; impulse.w = 0.0f;
         const hkMatrix3& m = info->mass;
         float normal = m.c0.w * v.x;
-        impulse.x = normal + 0.0f;
+        impulse.x += normal;
         SubMul3(v, m.c0, normal);
 
         float y = (m.c1.y * v.y - m.c2.y * v.z) * m.c1.w;
         float z = (m.c2.z * v.z - m.c2.y * v.z) * m.c1.w;
-        float tangentSq = y*y + z*z;
+        float tangentSq = (y*y) + z*z;
         float limit = impulse.x * contact->friction;
         limit *= limit;
         if (tangentSq > limit) {
@@ -90,8 +99,8 @@ float Physics_ContactImpulseSolve(const Info* info, const Contact* contact, Body
         impulse.z = z;
         SubMul3(v, m.c1, y);
         SubMul3(v, m.c2, z);
-        float extra = m.c0.w * v.x < 0.0f ? 0.0f : m.c0.w * v.x;
-        impulse.x += extra;
+        float e0 = m.c0.w * v.x; float extra = max2r(0.0f, e0);
+        { const float s = extra; impulse.x += s; }
         v.y -= m.c0.y * extra;
         v.z -= m.c0.z * extra;
         float finalSq = v.y * v.y + v.z * v.z;
