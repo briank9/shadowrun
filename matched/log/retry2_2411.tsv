@@ -1,0 +1,1 @@
+004bb200	100.0	900	42	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 67.4%: /arch:SSE2 added; list, node and total as named locals in that order in the first loop; pose pointers read in the order 0 to 3. Seconds are an estimate; compiles is the counted number of variants.

@@ -1,6 +1,11 @@
-// STATUS: 82.0% baseline verified (unchanged)
+// STATUS: 82.6% (82.0% -> 82.6%)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Effects] Resets a segment set: releases its reference, clears the counters, makes room for 15000 vertices and 2500 records and sets each of them to its start value.
+// NOTE: _ReadWriteBarrier in the record copy only keeps the element address computed before the first load; it makes no code.
+// FUNCTION: 00886960
 #include <new>
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
@@ -66,6 +71,7 @@ struct Record {
   int f20;
   int f24;
   int f28;
+  __forceinline Record& operator=(const Record& o) { _ReadWriteBarrier(); f0 = o.f0; a = o.a; b = o.b; f1c = o.f1c; f20 = o.f20; f24 = o.f24; f28 = o.f28; return *this; }
   Record() : f1c(0), f20(0) {}
   static void* operator new[](unsigned int size, AllocDesc& d) {
     void* p = Mem_AllocWithTlsHeap(size, d.heap);
@@ -123,7 +129,6 @@ __declspec(noinline) void SegmentSet::ResetRecord(int i) {
   r->f28 = -1;
 }
 
-// FUNCTION: 00886960 ?Reset@SegmentSet@@QAEXXZ
 void SegmentSet::Reset() {
   f0e0 = g_pair.a;
   f0e4 = g_pair.b;

@@ -1,0 +1,1 @@
+00886960	82.6	900	139	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 82.0%: barrier at the start of the record copy; left is the order of the source address sum in the record copy loop (lea eax,[ecx+edi]; add eax,[data] in the original). Seconds are an estimate; compiles is the counted number of variants.

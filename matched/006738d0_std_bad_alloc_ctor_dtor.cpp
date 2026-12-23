@@ -1,8 +1,12 @@
-// STATUS: 76.9%
-// FLAGS: /O2 /Gy /EHsc /MD
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Makes sure the game window lies fully on a monitor: lists the monitors once, restores the window as asked and moves it onto the monitor it overlaps most.
+// NOTE: J_ (x ? x : x) on the loop start makes no code; it only keeps the loop pointer a separate variable.
+// FUNCTION: 006738d0
 // Window_FitToMonitor (0x6738d0, mislabelled std::bad_alloc::ctor_dtor): lazily enumerates the monitors, restores /
 // shows the window as asked, then moves it fully onto the monitor it overlaps most.
 #define _SECURE_SCL 0
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define NOMINMAX
 #include <windows.h>
 #include <vector>
@@ -51,16 +55,15 @@ __forceinline RECT Isect(const RECT& a, const RECT& b) {
   o.left = a.left < b.left ? b.left : a.left;
   o.top = a.top < b.top ? b.top : a.top;
   o.bottom = a.bottom > b.bottom ? b.bottom : a.bottom;
-  o.right = b.right < a.right ? b.right : a.right;
-  if (o.left > o.right) o.left = o.right;
-  if (o.top > o.bottom) o.top = o.bottom;
+  o.right = a.right > b.right ? b.right : a.right;
+  o.left = o.left > o.right ? o.right : o.left;
+  o.top = o.top > o.bottom ? o.bottom : o.top;
   return o;
 }
 typedef std::vector<Mon, GameAlloc<Mon> > MonVec;
 extern MonVec* g_monitors;
 BOOL CALLBACK Vec20_PushPairCopy(HMONITOR, HDC, LPRECT, LPARAM);
 
-// FUNCTION: 006738d0
 void Window_FitToMonitor(HWND h, bool minimize, bool noMove, bool noShow, bool reset) {
   if (!g_monitors) {
     g_monitors = new MonVec;
@@ -90,27 +93,25 @@ void Window_FitToMonitor(HWND h, bool minimize, bool noMove, bool noShow, bool r
       GetWindowRect(h, &rw);
     }
   }
-  MonVec* v = g_monitors;
-  Mon* end = &*v->end();
-  Mon* exact = end;
   int bestArea = 0;
-  Mon* best = end;
-  Mon* begin = &*v->begin();
-  Mon* it = begin;
-  if (it != end) do {
+  MonVec::iterator end = g_monitors->end();
+  MonVec::iterator exact = end;
+  MonVec::iterator best = end;
+  MonVec::iterator begin = g_monitors->begin();
+  for (Mon* it = J_(&*begin); it != &*end; ++it) {
     RECT i = Isect(rw, it->r);
-    if (i.left == rw.left && i.top == rw.top && i.bottom == rw.bottom && i.right == rw.right) exact = it;
+    if (i.left == rw.left && i.top == rw.top && i.bottom == rw.bottom && i.right == rw.right) exact = MonVec::iterator(it);
     int area = (i.bottom - i.top) * (i.right - i.left);
     if (area > bestArea) {
       bestArea = area;
-      best = it;
+      best = MonVec::iterator(it);
     }
-  } while (++it != end);
-  if (best == end) {
+  }
+  if (best == g_monitors->end()) {
     SetWindowPos(h, 0, begin->r.left, begin->r.top, 0, 0, 5);
     return;
   }
-  if (noMove || exact != end) return;
+  if (noMove || exact != g_monitors->end()) return;
   int mleft = best->r.left; int mtop = best->r.top; int mbottom = best->r.bottom; int mright = best->r.right;
   if (mleft > rw.left) {
     rw.right += rw.left - mleft;

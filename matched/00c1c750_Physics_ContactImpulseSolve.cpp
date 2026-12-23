@@ -1,13 +1,12 @@
-// STATUS: 90.3% (66.9% -> 90.3%)
+// STATUS: 91.0% (66.9% -> 91.0%); left: stack order after the friction clamp, tangentSq operand order and one temp slot
 // FLAGS: /O2 /Gy
 // NAME: hkSimpleConstraintUtil_Collide
 // DOES: [Physics] Collides two bodies with friction and restitution, applies the impulse to both and returns its normal part.
 // NOTE: J_ is a no-code value join that only fixes the operand order of one sum.
 // FUNCTION: 00c1c750
+// NOTE: SubMul3A is a copy of SubMul3 with J_ on the first factor, for the x87 operand order
 #include <math.h>
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
-extern const float g_u;
-__forceinline void padU() { const float& u = g_u; }
 __forceinline float max2(float a, float b) { return a > b ? a : b; }
 __forceinline float max2r(const float& a, const float& b) { return a > b ? a : b; }
 __forceinline float max2l(float a, float b) { return a < b ? b : a; }
@@ -50,6 +49,14 @@ void Physics_ApplyTransformAccumulate(const Info*, const hkVector4*, Body*, Body
 __forceinline void SubMul3(hkVector4& v, const hkVector4& col, float f)
 {
     v.x -= col.x * f;
+    v.y -= col.y * f;
+    v.z -= col.z * f;
+}
+
+// same as SubMul3, with J_ on the first factor
+__forceinline void SubMul3A(hkVector4& v, const hkVector4& col, float f)
+{
+    v.x -= J_(&col.x)[0] * f;
     v.y -= col.y * f;
     v.z -= col.z * f;
 }
@@ -97,10 +104,10 @@ float Physics_ContactImpulseSolve(const Info* info, const Contact* contact, Body
         }
         impulse.y = y;
         impulse.z = z;
-        SubMul3(v, m.c1, y);
+        SubMul3A(v, m.c1, y);
         SubMul3(v, m.c2, z);
-        float e0 = m.c0.w * v.x; float extra = max2r(0.0f, e0);
-        { const float s = extra; impulse.x += s; }
+        float extra = max2(0.0f, m.c0.w * v.x);
+        impulse.x += extra;
         v.y -= m.c0.y * extra;
         v.z -= m.c0.z * extra;
         float finalSq = v.y * v.y + v.z * v.z;

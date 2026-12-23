@@ -1,4 +1,8 @@
-// STATUS: 72.3% - unneeded volatile removed; only the final refs[j]=cur resolve differs (original loads refs early, lea late, compares cur.handle from memory)
+// STATUS: 99.9% (72.3% -> 99.9%)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Physics] Sorts the pieces of a debris group by address with an insertion sort and moves their transforms along.
+// NOTE: The last handle test is written as low half and high half, so that the handle is compared from memory.
+// FUNCTION: 008d6c80
 // sr::srAggregateDebrisPrimitive::vf19: insertion sort of the piece list by resolved node pointer; the handle
 // array (+0xe0, count +0xe4) and the parallel 0xc0-byte transform array (+0xf0) are moved together.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -58,6 +62,7 @@ __forceinline TestNode* ResolvePost(HandleEntry* p, const unsigned& h) {
   return 0;
 }
 
+__forceinline TestNode* ResolveQ(HandleEntry* p, const unsigned& h) { volatile HandleEntry* q = p; TestNode* o = q->obj; unsigned t = q->tag; volatile HandleEntry e; e.obj = o; e.tag = t; typedef unsigned __int64 U; U a = e.tag; if ((unsigned)a == h && a >> 32 == 0) return e.obj; return 0; }
 struct NodeRef {
   unsigned handle;
   NodeRef() : handle(0) {}
@@ -68,6 +73,7 @@ struct NodeRef {
   TestNode* Get() const { return ResolveMid(&g_HandleTable[handle & 0xffff], handle); }
   NodeRef& operator=(TestNode* n);   // 0x47c770
   NodeRef& operator=(const NodeRef& o) { return *this = ResolveMid(&g_HandleTable[o.handle & 0xffff], o.handle); }
+  __forceinline NodeRef& Set(const NodeRef& o) { return *this = ResolveQ(&g_HandleTable[o.handle & 0xffff], o.handle); }
 };
 
 struct Buf {
@@ -105,7 +111,6 @@ struct srAggregateDebrisPrimitive {
   void vf19();
 };
 
-// FUNCTION: 008d6c80
 void srAggregateDebrisPrimitive::vf19() {
   NodeRef cur;
   Holder unused;
@@ -121,7 +126,7 @@ void srAggregateDebrisPrimitive::vf19() {
       refs[j] = refs[j - 1];
       xfs[j] = xfs[j - 1];
     }
-    refs[j] = ResolvePost(&g_HandleTable[cur.handle & 0xffff], cur.handle);
+    refs[j].Set(cur);
     xfs[j] = tmp;
   }
 }

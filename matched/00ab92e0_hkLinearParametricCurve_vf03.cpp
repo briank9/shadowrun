@@ -1,8 +1,9 @@
-// STATUS: 88.8% (10.4% -> 88.8%)
+// STATUS: 94.3% length exact; left: one address form, the start of the first normalization and one factor of the second
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NAME: hkLinearParametricCurve::getNearestPoint (Havok 5.1 name for this virtual)
 // DOES: [Physics] Searches from parameter t along a piecewise linear curve for the point nearest to a given position and returns its parameter.
 // FUNCTION: 00ab92e0
+// NOTE: normalize3A and normalize3B are two spellings of one normalization, for the x87 order
 #include <math.h>
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
@@ -17,7 +18,8 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
   __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
   __forceinline hkReal lengthInverse3() const { hkReal l = lengthSquared3(); hkReal i; if (l != 0.0f) i = 1.0f / sqrtf(l); else i = 0.0f; return i; }
-  __forceinline void normalize3() { hkReal i = lengthInverse3(); mul4(i); }
+  __forceinline void normalize3A() { hkReal l = lengthSquared3(); hkReal i = (l != 0.0f) ? 1.0f / sqrtf(l) : 0.0f; const double r = i; x *= r; y *= r; z *= r; w *= r; }
+  __forceinline void normalize3B() { hkReal l = lengthSquared3(); const hkReal i = lengthInverse3(); const hkReal r = i; x *= r; y *= r; z *= r; w *= r; }
 };
 template<class T> struct hkArray {
   T* m_data; int m_size; int m_capacityAndFlags;
@@ -64,8 +66,8 @@ hkReal hkLinearParametricCurve::getNearestPoint(hkReal t, const hkVector4& nearP
         p0++; p1++;
         continue;
       }
-      line.normalize3();
-      next.normalize3();
+      line.normalize3A();
+      next.normalize3B();
       hkReal d0 = line.dot3(toEnd);
       if (-next.dot3(toEnd) > d0)
       {

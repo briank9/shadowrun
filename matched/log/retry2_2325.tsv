@@ -1,0 +1,1 @@
+006738d0	100.0	2000	183	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 76.9%: /arch:SSE2 added (cmov), vector iterators with end() read again after the loop, loop start through x ? x : x so that the loop pointer stays unbiased, begin declared after best and exact. Seconds are an estimate; compiles is the counted number of variants.

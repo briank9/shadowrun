@@ -1,5 +1,7 @@
-// STATUS: 45.1% 603 vs 612 bytes. Static resource log, locked set walk and member teardown recovered, register allocation and iterator stack spill differ.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Destroys a resource catalog: writes its name to the resource log, deletes all resources in the set and frees the tables, the storage and the name.
+// FUNCTION: 00486f50
 #define _SECURE_SCL 0
 #include <set>
 #include <new>
@@ -104,7 +106,7 @@ struct Storage {
 };
 __forceinline void Emit(LogSlot* q, const String* n, LogObj* o, bool first, int minLevel, int level) {
     LogStream* s = 0;
-    if ((first || o->fa || o->fb) && level >= minLevel) {
+    if ((first || o->fa || o->fb) && q->level >= o->f6c) {
         s = q->Begin(0x69);
         if (s) q->WriteStr(s, n);
     }
@@ -120,7 +122,6 @@ struct Catalog {
     ~Catalog();
 };
 
-// FUNCTION: 00486f50
 Catalog::~Catalog() {
     if (!g_resLog) {
         CritSect_EnterAddRef();
@@ -137,8 +138,7 @@ Catalog::~Catalog() {
             Emit(g_resLog, &name, o, first, minLevel, level);
     }
     ScopedLock lock(&guard.cs);
-    Entries& all = entries;
-    Entries::iterator end = all.end();
-    for (Entries::iterator it = all.begin(); it != end; ++it)
+    Entries::iterator end = entries.end();
+    for (Entries::iterator it = entries.begin(); it != end; ++it)
         delete it->resource;
 }
