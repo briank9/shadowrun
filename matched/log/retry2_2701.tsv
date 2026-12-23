@@ -1,0 +1,1 @@
+00b5e410	100.0	2400	462	/O2 /Gy /EHs-c-	improved from 34.5%: MATCH; stock applySoftKeyFrame, vectors scoped so slots are reused, squared-limit test as inline helper with const float& parameters

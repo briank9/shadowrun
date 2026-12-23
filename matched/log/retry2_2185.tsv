@@ -1,0 +1,1 @@
+00b434c0	18.2	2400	745	/O2 /Gy	improved from 9.2%: hkaRagdollInstance::getPoseModelSpace; 7 instruction groups differ (order of the quaternion reloads at the loop start), 12 bytes short

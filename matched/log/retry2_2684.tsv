@@ -1,0 +1,1 @@
+00b2d840	47.4	900	102	/O2 /Gy /EHs-c- /GS-	improved from 26.4%: RTM; with SP1 exactly one instruction differs (mov edx,16 against lea from the zero loop counter), probably a match with the RTM compiler, not tested here
