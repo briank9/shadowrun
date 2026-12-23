@@ -1,5 +1,7 @@
-// STATUS: 10.1% structure right; original does not CSE the repeated other->isFixed() test (LTCG-inlined helper?), so it keeps 7 in bl and spills island; regs shift everywhere
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// NAME: hkpWorldOperationUtil::addActionsToEntitysIsland
+// DOES: [Physics] Moves physics actions to the simulation island of one entity and merges in the islands of the other entities they touch.
 // Havok: add a list of actions to an entity's island, merging islands of the action's other entities.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
@@ -75,15 +77,15 @@ struct hkpWorld {
 
 void mergeIslands(hkpWorld* world, hkpEntity* a, hkpEntity* b);   // 0xacf090
 
-static inline void mergeIslandsIfNeeded(hkpEntity* a, hkpEntity* b) {
+static inline void mergeIslandsIfNeeded(hkpEntity*& a, hkpEntity*& b) {
   if (!a->isFixed() && !b->isFixed() && a->getSimulationIsland() != b->getSimulationIsland())
     mergeIslands(a->m_world, a, b);
 }
 
 // FUNCTION: 00acf0f0
 void addActionsToEntityIsland(hkpWorld* world, hkpEntity* entity, hkArray<hkpAction*>& actions) {
-  hkInplaceArray<hkpEntity*, 16> entities;
   hkpSimulationIsland* island = entity->getSimulationIsland();
+  hkInplaceArray<hkpEntity*, 16> entities;
   for (int i = 0; i < actions.getSize(); i++) {
     hkpAction* action = actions[i];
     if (island != world->m_fixedIsland) {
@@ -92,11 +94,10 @@ void addActionsToEntityIsland(hkpWorld* world, hkpEntity* entity, hkArray<hkpAct
       entities.clear();
       action->getEntities(entities);
       for (int j = 0; j < entities.getSize(); j++) {
-        hkpEntity* other = entities[j];
-        if (!other->isFixed() && other != entity) mergeIslandsIfNeeded(other, entity);
+        if (!entities[j]->isFixed() && entities[j] != entity) mergeIslandsIfNeeded(entities[j], entity);
       }
     } else {
-      island->addAction(action);
+      world->m_fixedIsland->addAction(action);
       action->removeReference();
     }
   }

@@ -1,0 +1,3 @@
+00a7de30	100.0	229	11	/O2 /Gy	improved from 54.7%: MATCH; hkSphereTriangleAgent static getPenetrations; stock _setTransformedInversePos, stamp in a union with v1 (dy), distance at result+0x10
+00acf0f0	100.0	229	13	/O2 /Gy /arch:SSE2	improved from 10.1%: MATCH; entities[j] read at each use and passed by reference to the merge helper, else arm uses world->m_fixedIsland, island read before the inplace array
+00adb010	100.0	229	5	/O2 /Gy /EHsc	improved from 11.7%: MATCH; thiscall member on param 2, constraint data read into a local before the atom walk
