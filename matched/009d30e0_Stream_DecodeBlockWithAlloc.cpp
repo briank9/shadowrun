@@ -1,3 +1,4 @@
+// STATUS: 21.9% (insn: 7 instructions wrong, was 38; 333 of 331 bytes) only the copy of the three config dwords differs
 // FUNCTION: 009d30e0
 // FLAGS: /O2 /Gy
 // COMPILER: 1310
@@ -30,7 +31,7 @@ struct IDecoder {
     virtual void Reset();
     virtual void V8();
     virtual void Vc();
-    virtual int Decode(void* pDesc, int bArg, unsigned long uEof);
+    virtual int Decode(void* pDesc, int bArg, unsigned char uEof);
 };
 
 struct StreamDesc {
@@ -39,10 +40,16 @@ struct StreamDesc {
     unsigned long m_uValidFrames;
 };
 
-struct StreamOwner {
-    unsigned char pad0[0xb4];
+struct Cfg {
     StreamDesc m_desc;
     unsigned char m_bBypass;
+    Cfg() {}
+    Cfg(const Cfg& o) { m_desc = o.m_desc; }   // m_bBypass is not copied
+};
+
+struct StreamOwner {
+    unsigned char pad0[0xb4];
+    Cfg m_cfg;
 };
 
 struct StreamNode {
@@ -75,8 +82,9 @@ int StreamNode::Stream_DecodeBlockWithAlloc(StreamBuf* pBuf) {
         }
     }
 
-    StreamDesc desc = m_pOwner->m_desc;
-    if (m_pOwner->m_bBypass) {
+    const Cfg& cfg = m_pOwner->m_cfg;
+    Cfg desc = cfg;
+    if (cfg.m_bBypass) {
         if (!m_bBypassed) {
             m_pDec->Reset();
         }
@@ -90,7 +98,7 @@ int StreamNode::Stream_DecodeBlockWithAlloc(StreamBuf* pBuf) {
             m_uChannels = m_uCfgChannels;
             m_uMaxFrames = pBuf->m_uMaxFrames;
             m_uValidFrames = 0;
-            void* pMem = AK::MemoryMgr::Malloc(g_streamPoolId, (unsigned long)m_uCfgChannels * (unsigned long)pBuf->m_uMaxFrames * 4);
+            void* pMem = AK::MemoryMgr::Malloc(g_streamPoolId, (unsigned long)m_uChannels * m_uMaxFrames * 4);
             m_pAlloc = pMem;
             if (!pMem) {
                 return 0x34;
@@ -101,20 +109,16 @@ int StreamNode::Stream_DecodeBlockWithAlloc(StreamBuf* pBuf) {
         }
 
         void* ppChans[2];
+        desc.m_desc.m_uValidFrames = pBuf->m_uValidFrames;
+        desc.m_desc.m_uMaxFrames = pBuf->m_uMaxFrames;
         ppChans[0] = pBuf->m_pData;
-        desc.m_uValidFrames = pBuf->m_uValidFrames;
-        desc.m_uMaxFrames = pBuf->m_uMaxFrames;
-        if (pBuf->m_uChannels == 1) {
-            ppChans[1] = 0;
-        } else {
-            ppChans[1] = (unsigned char*)ppChans[0] + desc.m_uMaxFrames * 4;
-        }
-        desc.m_pPtrs = ppChans;
+        ppChans[1] = pBuf->m_uChannels == 1 ? 0 : (float*)pBuf->m_pData + pBuf->m_uMaxFrames;
+        desc.m_desc.m_pPtrs = ppChans;
 
         Timer_GetTicks(m_uTimer);
-        eRes = m_pDec->Decode(&desc, 0, m_bEof);
+        eRes = m_pDec->Decode(&desc.m_desc, 0, m_bEof);
         Perf_AccumulateTimer(m_uTimer);
-        pBuf->m_uValidFrames = (unsigned short)desc.m_uValidFrames;
+        pBuf->m_uValidFrames = (unsigned short)desc.m_desc.m_uValidFrames;
     }
 
     return eRes;

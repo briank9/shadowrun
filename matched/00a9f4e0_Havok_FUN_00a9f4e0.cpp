@@ -1,36 +1,41 @@
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc
+// DOES: [Data] Converts an old Havok constraint record to the new layout: a point-to-plane constraint gets its two bodies swapped.
+// Havok asset versioning (hkVersion update function); same accessor classes as 00a9da40.
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };
+struct hkClass;
+struct hkVariant { void* m_object; const hkClass* m_class; };
+struct hkClassMemberAccessor {
+    void* m_address; const void* m_member;
+    hkClassMemberAccessor(void* object, const hkClass* klass, const char* name);  // 0xbd90c0
+    void* getAddress();                                                           // 0xbd9110
+    void*& asPointer(int i);                                                      // 0xbd9120
+};
+struct hkClassAccessor {
+    hkVariant m_variant;
+    hkClassAccessor(const hkVariant& v);                                          // 0xbd9280
+    hkClassMemberAccessor member(const char* name) { return hkClassMemberAccessor(m_variant.m_object, m_variant.m_class, name); }
+};
+struct hkObjectUpdateTracker {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
+    virtual void objectPointedBy(void* newObject, void* fromWhere);
+};
+struct hkPointerMap { void* getWithDefault(void* key, void* def); };              // 0xa4cd40
+extern hkPointerMap* g_vtableClassMap;                                            // 0x1984edc
+hkBool Class_IsDerivedFrom(void* klass, const char* name);                        // 0xa9fce0
+
 // FUNCTION: 00a9f4e0
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-struct HkStr {
-    int p;
-    HkStr(const char* s);
-    const char* c_str() const;
-    int getFlag(int f) const;
-};
-struct HkMap {
-    void* find(const char* k, int f);
-};
-extern HkMap* g_hkMap;
-extern const char g_k1[];
-extern const char g_k2[];
-extern const char g_k3[];
-void __cdecl HkCheck(bool* out, void* p, const char* k);
-struct HkStream {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void write(const char* a, const char* b);
-};
-void __cdecl Havok_FUN_00a9f4e0(HkStream* s, const char* a, const char* b) {
-    HkStr sa(a);
-    HkStr sb(b);
-    HkStr sc(g_k1);
-    void* f = g_hkMap->find(sc.getFlag(0) ? sc.c_str() : 0, 0);
-    if (!f) return;
-    bool ok = false;
-    HkCheck(&ok, f, g_k2);
+void Havok_FUN_00a9f4e0(hkVariant& oldObj, hkVariant& newObj, hkObjectUpdateTracker& tracker)
+{
+    hkClassAccessor newAcc(newObj);
+    hkClassAccessor oldAcc(oldObj);
+    void* key = oldAcc.member("data").asPointer(0);
+    void* klass = g_vtableClassMap->getWithDefault(key, 0);
+    if (!klass) return;
+    hkBool ok = Class_IsDerivedFrom(klass, "hkPointToPlaneConstraintData");
     if (!ok) return;
-    HkStr s1(g_k3);
-    HkStr s2(g_k3);
-    s->write((const char*)s1.getFlag(1), s2.c_str());
-    HkStr s3(g_k3);
-    HkStr s4(g_k3);
-    s->write((const char*)s4.getFlag(0), s3.c_str() + 4);
+    hkObjectUpdateTracker* t = &tracker;
+    t->objectPointedBy(oldAcc.member("entities").asPointer(1), newAcc.member("entities").getAddress());
+    void** entities = (void**)newAcc.member("entities").getAddress();
+    t->objectPointedBy(oldAcc.member("entities").asPointer(0), entities + 1);
 }

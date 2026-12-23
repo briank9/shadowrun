@@ -1,48 +1,62 @@
-// STATUS: 10.0% x87 matrix transform scheduling differs
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-struct Vec4 {
-    float x, y, z, w;
+// DOES: [Physics] Sets up a Havok body's motion state from a start position and rotation, with both swept end points at rest there.
+// hkMotionState initialisation (stock Havok 4.5 math inlines); layout as in 00b40600.
+typedef float hkReal;
+struct hkMatrix3;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline hkVector4(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline hkVector4& operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void setZero4() { x = y = z = w = 0.0f; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void _setRotatedDir(const hkMatrix3& r, const hkVector4& v);
 };
-
-struct Mat3x3 {
-    Vec4 c0, c1, c2;
-    void setQuat(const Vec4* q);
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline const hkReal& operator()(int r, int c) const { return (&m_col0)[c](r); }
 };
-
-struct TransformObj {
-    Mat3x3 m_rot;
-    Vec4 f30;
-    Vec4 f40;
-    Vec4 f50;
-    Vec4 f60;
-    Vec4 f70;
-    Vec4 f80;
-    Vec4 f90;
+struct hkQuaternion { hkVector4 m_vec; };
+struct hkRotation : hkMatrix3 { void set(const hkQuaternion& q); };   // 0xb42520
+__forceinline void hkVector4::_setRotatedDir(const hkMatrix3& r, const hkVector4& v)
+{
+    hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
+    (*this)(0) = r(0,0)*v0 + r(0,1)*v1 + r(0,2)*v2; (*this)(1) = r(1,0)*v0 + r(1,1)*v1 + r(1,2)*v2; (*this)(2) = r(2,0)*v0 + r(2,1)*v1 + r(2,2)*v2; (*this)(3) = 0;
+}
+struct hkTransform {
+    hkRotation m_rotation;
+    hkVector4 m_translation;
+};
+struct hkSweptTransform {
+    hkVector4 m_centerOfMass0;     // +0x40
+    hkVector4 m_centerOfMass1;     // +0x50
+    hkQuaternion m_rotation0;      // +0x60
+    hkQuaternion m_rotation1;      // +0x70
+    hkVector4 m_centerOfMassLocal; // +0x80
+};
+struct hkMotionState {
+    hkTransform m_transform;
+    hkSweptTransform m_sweptTransform;
+    hkVector4 m_deltaAngle;        // +0x90
 };
 
 // FUNCTION: 00b409c0
-extern "C" void hk_00b409c0(const Vec4* pos, const Vec4* quat, TransformObj* out) {
-    out->f90.w = 0.0f;
-    out->f90.z = 0.0f;
-    out->f90.y = 0.0f;
-    out->f90.x = 0.0f;
-    out->f60 = *quat;
-    out->f70 = *quat;
-    out->m_rot.setQuat(quat);
-    out->f30 = *pos;
-    float x = out->f80.x;
-    float y = out->f80.y;
-    float z = out->f80.z;
-    float savedW = out->f40.w;
-    Vec4 t;
-    t.x = y * out->m_rot.c1.x + x * out->m_rot.c0.x + z * out->m_rot.c2.x;
-    t.y = y * out->m_rot.c1.y + x * out->m_rot.c0.y + z * out->m_rot.c2.y;
-    t.z = y * out->m_rot.c1.z + x * out->m_rot.c0.z + z * out->m_rot.c2.z;
-    out->f40.x = pos->x + t.x;
-    out->f40.y = t.y + pos->y;
-    out->f40.z = pos->z + t.z;
-    out->f40.w = pos->w + 0.0f;
-    out->f50 = out->f40;
-    out->f40.w = savedW;
-    out->f50.w = 0.0f;
+void hkMotionState_init(const hkVector4& position, const hkQuaternion& rotation, hkMotionState& state)
+{
+    state.m_deltaAngle.setZero4();
+    hkSweptTransform& st = state.m_sweptTransform;
+    st.m_rotation0 = rotation;
+    st.m_rotation1 = rotation;
+    state.m_transform.m_rotation.set(rotation);
+    state.m_transform.m_translation = position;
+    hkVector4 shift;
+    shift._setRotatedDir(state.m_transform.m_rotation, st.m_centerOfMassLocal);
+    hkReal time = st.m_centerOfMass0.w;
+    st.m_centerOfMass0.setAdd4(position, shift);
+    st.m_centerOfMass1 = st.m_centerOfMass0;
+    st.m_centerOfMass0.w = time;
+    st.m_centerOfMass1.w = 0.0f;
 }

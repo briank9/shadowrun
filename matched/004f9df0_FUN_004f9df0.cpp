@@ -1,69 +1,56 @@
-// STATUS: 14.2%
-// FUNCTION: 004f9df0
-// FLAGS: /O2 /Gy /arch:SSE2
-
-struct Node {
-    unsigned short planeIdx;
-    short front;
-    short back;
-    short pad;
-};
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// BSP trace, sister of 004f9c30; the plane test is the call to 004f95b0.
+// NOTE: negating bestDist through a reference keeps that store above the hitNode store.
+struct Vec3 { float x, y, z; };
 struct Plane {
-    float a, b, c, d;
-    float Eval(const void* ctx);
+    Vec3 n; float d;
+    float Eval(const void* tracer) const;   // 0x4f95b0
+};
+struct BspNode { unsigned short planeIdx; short front; short back; short pad; };
+struct Tracer {
+    char pad_0[0x30];
+    Vec3 normal;              // +0x30
+    float bestDist;           // +0x3c
+    float eps;                // +0x40
+    Plane** planes;           // +0x44
+    BspNode** nodes;          // +0x48
+    const BspNode* hitNode;   // +0x4c
+    short Trace(const BspNode* node);
 };
 
-template<class T> struct Arr {
-    T* data;
-};
-
-struct Tree {
-    unsigned char pad[0x30];
-    float bestA;
-    float bestB;
-    float bestC;
-    float bestD;
-    float eps;
-    Arr<Plane>* planes;
-    Arr<Node>* nodes;
-    Node* hitNode;
-    short Traverse(Node* node);
-};
-
-extern const float g_zero;
-
-short Tree::Traverse(Node* node) {
-    while (true) {
-        Plane* p = &planes->data[node->planeIdx];
+// FUNCTION: 004f9df0
+short Tracer::Trace(const BspNode* node) {
+    for (;;) {
+        const Plane* p = &(*planes)[node->planeIdx];
         float d = p->Eval(this);
-        if (d < g_zero - eps) {
-            if (d > bestD) {
-                bestA = p->a;
-                bestB = p->b;
-                bestC = p->c;
-                bestD = d;
+        if ((double)d < (double)-eps) {
+            if ((double)d > (double)bestDist) {
+                normal.x = p->n.x; normal.y = p->n.y; normal.z = p->n.z;
+                bestDist = d;
             }
-            if (node->front <= 0) {
-                bestD = g_zero - bestD;
+            short next = node->front;
+            if (next <= 0) {
+                float& best = bestDist;
+                best = -best;
                 hitNode = node;
                 return -node->front;
             }
-            node = &nodes->data[node->front];
-        } else if (d > eps) {
-            float nd = g_zero - d;
-            if (nd > bestD) {
-                bestA = g_zero - p->a;
-                bestB = g_zero - p->b;
-                bestC = g_zero - p->c;
-                bestD = nd;
+            node = &(*nodes)[next];
+        } else if ((double)d > (double)eps) {
+            float nd = -d;
+            if ((double)nd > (double)bestDist) {
+                normal.x = -p->n.x; normal.y = -p->n.y; normal.z = -p->n.z;
+                bestDist = nd;
             }
-            if (node->back <= 0) {
-                bestD = g_zero - bestD;
+            short next = node->back;
+            if (next <= 0) {
+                float& best = bestDist;
+                best = -best;
                 hitNode = node;
                 return -node->back;
             }
-            node = &nodes->data[node->back];
+            node = &(*nodes)[next];
         } else {
             return (short)0x8000;
         }

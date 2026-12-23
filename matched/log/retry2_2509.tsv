@@ -1,0 +1,1 @@
+00b27980	100.0	600	6	/O2 /Gy /GS- /EHs-c-	improved from 5.1%: MATCH. hkp3AxisSweep updateAxis, Z axis; body ported from 00b27ec0, one no-code pointer join at the overlap test of the max-down loop; constcheck and refcheck OK
