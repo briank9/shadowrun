@@ -3612,3 +3612,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Tail merges going the wrong way in a big message switch -> `break` everywhere, then test `return 0` at single sites (00b93564: the first exit in address order).
 - Compare placed before the store of the same value -> inline member that reads the fields itself, no `const int&` parameters. A value kept in edx across an in-file callee -> move the following shared load into each arm.
 - `cmp eax,ebx; je; mov [slot],eax` -> `if (cur == *p) break; int old = cur;`. `sub ecx,[m]; mov eax,[last]; lea ecx,[eax+ecx+1]` -> `last += c - m + 1;` and pass `last` on. `mov esi,ecx; sub esi,[m]` -> repeat `c - m` in the call as well as in the named local.
+
+## LESSONS: TEXT QUADS, EFFECT EVENTS AND RAW STREAM TEST (Dec 23; 00567f20 10.6, 006aad60 5.6, 0049f210 82.1 -> all 100%)
+- `this`, edx or xmm constants stay in registers across a call to a small function -> define its real body OUT OF CLASS as an ordinary member in the same file; a noinline body inside the class gives no register information (00567f20, 005678b0). The same getter inlined in some places and called in others -> the same plain definition, no `noinline` or `__forceinline`.
+- `movaps xmm1,xmm0; cvtss2sd xmm1,xmm1` beside `cvtps2pd xmm0,xmm0` -> call the getter twice in the expression. One value stored to two slots in a row -> compute it twice under two names (00567f20).
+- Only two callee-saved registers swapped -> assign a variable in every arm instead of a default before the `if`; a named `int` copy of the index inside the arm (00567f20).
+- eax/ecx/edx rotated from one point on -> last pushed argument in a named local in the loops before it (0049f210).
+- `jmp; xor eax,eax; test eax,eax` not threaded after a handle lookup -> `return a == b ? e.obj : 0;`. `mov edx,[edi]` for a virtual call stays after float stores into the object -> copy the floats as one Vec3 member (006aad60).
+- cmov or a duplicated virtual call at the end -> one `if (owner) owner->AddEvent(dst);` after the search. Zero masked differences and only slots permuted -> align(8) on the handle copy, then reuse one local for two unrelated values (006aad60).

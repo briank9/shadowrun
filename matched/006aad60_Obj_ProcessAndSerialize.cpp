@@ -1,168 +1,301 @@
-// STATUS: 5.6% partial: prologue/SEH/align(16) frame and the call chain are in, but the frame is too small (0x48 vs 0xd8 bytes) because the Ghidra locals are not live; the big local copies are missing
-// Obj_ProcessAndSerialize: cdecl(src, dst) -> bool. Copies transform/float fields src->dst, fills a packet from
-// state, calls virtuals on dst, resolves handles and frees temporary refcounted buffers.
+// STATUS: MATCH
+// NAME: PixelStorm_InitEventFromTemplate (own name; the caller 007fc340 does the same for a derived event)
+// DOES: [Effects] Sets up a new effect event from its template: position, scale, parameters, class overrides (sound and other outputs), then hands it to its owner object (or to the object of the scene at that position) and attaches it to its parent, a node or a second node.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
+extern void* g_heap;                     // 0x11e86d8
+inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
-extern void* g_heap;                                   // DAT_011e86d8
-struct HEnt { void* obj; int check; };
-extern HEnt g_HandleTable[];                           // stride 8, check at +4 (0x011e8cf0)
-extern char* g_Scene;                                  // DAT_012790c4
+struct Vec3 {
+  float x, y, z;
+  Vec3() {}
+  Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+  Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+struct Matrix {
+  float m[4][3];
+  Matrix() {}
+  Matrix(const Matrix& o) {
+    m[0][0] = o.m[0][0]; m[0][1] = o.m[0][1]; m[0][2] = o.m[0][2];
+    m[1][0] = o.m[1][0]; m[1][1] = o.m[1][1]; m[1][2] = o.m[1][2];
+    m[2][0] = o.m[2][0]; m[2][1] = o.m[2][1]; m[2][2] = o.m[2][2];
+    m[3][0] = o.m[3][0]; m[3][1] = o.m[3][1]; m[3][2] = o.m[3][2];
+  }
+  const Vec3& Position() const { return *(const Vec3*)m[3]; }
+};
 
-__declspec(dllimport) long __stdcall InterlockedDecrement(long*);
-__declspec(dllimport) long __stdcall InterlockedIncrement(long*);
-void __stdcall Mem_FreeOrRelease(void* p, void* heap);
-struct Sub6a5130 { void* get(); };
-struct Sub6a87c0 { void run(void* m); };
-struct CtxObj { int* find(void* out, int id, int flag); };
-void Math_TransformVecBlock();
-void Obj_SetSourceRefs(void* p);
-void Class_SetResourceRefs(int a, int b);
-void Packet_FillFromState(int id, unsigned char flag, unsigned char flag2, int* out);
-
-static inline void* HandleGet(int h) {
-  HEnt* e = &g_HandleTable[h & 0xffff];
-  return (e->check == h) ? e->obj : 0;
-}
-
-#define IAT(p, off) (*(int*)((char*)(p) + (off)))
-#define FAT(p, off) (*(float*)((char*)(p) + (off)))
-#define BAT(p, off) (*(unsigned char*)((char*)(p) + (off)))
-#define VT(o) (*(void***)(o))
-
-// refcounted buffer (header word at -4): the destructor drops the reference
-struct __declspec(align(16)) Mtx16 { float v[4]; };
-struct RcBuf {
-  char* p;
-  RcBuf() : p(0) {}
-  ~RcBuf() {
-    if (p != 0 && InterlockedDecrement((long*)(p - 4)) == 0) Mem_FreeOrRelease(p - 4, g_heap);
+struct String {
+  char* s;
+  long* Rc() const { return (long*)(s - 4); }
+  String() : s(0) {}
+  ~String() {
+    if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap);
+  }
+  String& operator=(const String& o) {
+    if (s != 0 && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap);
+    s = o.s;
+    if (s != 0) InterlockedIncrement(Rc());
+    return *this;
   }
 };
 
+struct Id64 {
+  unsigned __int64 v;
+  Id64() : v(0) {}
+  Id64(const Id64& o) : v(o.v) {}
+  bool IsSet() const { return v != 0; }
+};
+
+struct KeyList {
+  unsigned* data;
+  int count;
+  KeyList() : data(0), count(0) {}
+  ~KeyList() { if (data) delete[] data; }
+};
+
+// One output of an event class: which of the four settings it overrides, and their values.
+struct OutEntry {
+  bool flag0, flag1, flag2, flag3;
+  int pad_4;
+  Id64 idA;                              // +8
+  String name;                           // +0x10
+  int pad_14;
+  Id64 idC;                              // +0x18
+  Id64 idD;                              // +0x20
+  KeyList keys;                          // +0x28
+  OutEntry() { flag0 = true; flag1 = true; flag2 = false; flag3 = false; }
+};
+
+struct EventClass {
+  char pad_0[0xb8];
+  bool fb8;
+  Id64 FindMatchingOutput(unsigned h, bool useB);                      // 0x6bf7f0
+  void FillFromState(unsigned h, bool useB, bool any, OutEntry* out);  // 0x6bf8c0
+};
+struct EventClassRef { unsigned h; EventClass* Get(); };               // 0x6a5130
+
+#define SLOT4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
+#define SLOT16(n) SLOT4(n##A) SLOT4(n##B) SLOT4(n##C) SLOT4(n##D)
+struct Event;
+struct Template;
+
+struct Object {
+  SLOT16(v0) SLOT16(v1)
+  virtual void v32(); virtual void v33(); virtual void v34();
+  virtual void AddEvent(Event* e);                 // +0x8c
+  virtual void v36(); virtual void v37();
+  virtual Object* GetOwner();                      // +0x98
+  virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+  virtual Object* FindAt(const Vec3& pos);         // +0xb0
+  unsigned id;                                     // +4
+};
+
+struct HandleEntry { Object* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];
+
+__forceinline Object* Resolve(volatile HandleEntry* p, const unsigned& h) {
+  __declspec(align(8)) volatile HandleEntry e;
+  Object* o = p->obj;
+  unsigned t = p->tag;
+  e.obj = o;
+  unsigned hh = h;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned __int64 b = hh;
+  return a == b ? e.obj : 0;
+}
+__forceinline Object* ResolveLate(volatile HandleEntry* p, unsigned h) {
+  __declspec(align(8)) volatile HandleEntry e;
+  Object* o = p->obj;
+  unsigned t = p->tag;
+  e.obj = o;
+  e.tag = t;
+  unsigned __int64 a = e.tag;
+  unsigned hh = h;
+  unsigned __int64 b = hh;
+  return a == b ? e.obj : 0;
+}
+struct Handle {
+  unsigned h;
+  Object* Get() const { return Resolve(&g_HandleTable[h & 0xffff], h); }
+  void Set(Object* o) { if (o) h = o->id; else h = 0; }
+};
+
+struct Registry { char pad_0[0x9c]; Handle scene; };
+extern Registry* g_registry;             // 0x12790c4
+
+struct BoolList { bool* data; int count; };
+
+struct EventBase {
+  SLOT16(v0) SLOT16(v1)
+  virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+  virtual void SetTransform(const Matrix& m);      // +0x90
+  virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
+  virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
+  virtual void SetState(int set, int mask);        // +0xb8
+  virtual void v47();
+  SLOT4(v48) SLOT4(v52) SLOT4(v56)
+  virtual void SetParameters(const void* p);       // +0xf0
+  virtual void v61(); virtual void v62(); virtual void v63();
+  SLOT16(v64)
+  virtual void v80(); virtual void v81(); virtual void v82();
+  virtual void ApplyTemplate(Template* t);         // +0x14c
+  virtual void v84();
+  virtual void SetSound(const Id64& id);           // +0x154
+  unsigned id;                                     // +4
+};
+struct Event : EventBase {
+  char pad_8[0x1c - 8];
+  EventClassRef type;                    // +0x1c
+  char pad_20[8];
+  unsigned flags;                        // +0x28
+  char pad_2c[0x6c - 0x2c];
+  Handle parent;                         // +0x6c
+  char pad_70[0xc0 - 0x70];
+  Handle source, node1, node2, provider1, provider2;   // +0xc0
+  char pad_d4[0xdc - 0xd4];
+  Vec3 fdc; float fe8;              // +0xdc
+  Vec3 fec;                   // +0xec
+  bool ff8;                              // +0xf8
+  char pad_f9[0x118 - 0xf9];
+  Id64 output2, output1, output3;        // +0x118
+  char pad_130[8];
+  BoolList list;                         // +0x138
+  String name;                           // +0x140
+  char pad_144[0x160 - 0x144];
+  int f160;                              // +0x160
+  char pad_164[0x16c - 0x164];
+  Handle attached, instigator;           // +0x16c
+  unsigned classKey;                     // +0x174
+
+  void SetSourceRefs(Object* p);                   // 0x6a5b70
+  void SetNodeRefs(Object* a, Object* b);          // 0x6a5bb0
+  void SetResourceRefs(Object* a, Object* b);      // 0x6a5bf0
+  void TransformVecBlock();                        // 0x6a7550
+  void Transform_MultiplyAffine3x4(const Matrix& m);  // 0x6a87c0
+};
+
+__declspec(noinline) void Event::SetSourceRefs(Object* p) {
+  if (p) flags |= 0x100;
+  source.Set(p);
+  parent.Set(p);
+}
+void Event::SetNodeRefs(Object* a, Object* b) {
+  if (a) flags |= 0x100;
+  node1.Set(a);
+  provider1.Set(b);
+}
+__declspec(noinline) void Event::SetResourceRefs(Object* a, Object* b) {
+  if (a) flags |= 0x100;
+  node2.Set(a);
+  provider2.Set(b);
+}
+
+struct Result { bool done; int f4; unsigned id; };
+
+struct Template {
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+  virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+  virtual void Apply(Event* e, bool b);  // +0x30
+  char pad_4[0x20 - 4];
+  Matrix transform;                      // +0x20
+  Result* result;                        // +0x50
+  char pad_54[0x60 - 0x54];
+  Handle owner, parent, instigator, node, provider, node2, provider2;   // +0x60
+  int f7c;                               // +0x7c
+  char pad_80[2];
+  bool useB, attach;                     // +0x82
+  int parameters;                        // +0x84
+  unsigned classKey;                     // +0x88
+  Vec3 f8c; float f98; Vec3 f9c;   // +0x8c
+  bool fa8, hasScale;                    // +0xa8
+  char pad_aa[0xb0 - 0xaa];
+  Matrix scale;                          // +0xb0
+};
+
 // FUNCTION: 006aad60
-bool Obj_ProcessAndSerialize(char* param_1, char* param_2) {
-  char* t = *(char**)(param_1 + 0x50);
-  if (t != 0) {
-    if (param_2 == 0) {
-      *(int*)(t + 8) = 0;
-    } else {
-      *(int*)(t + 8) = IAT(param_2, 4);
+bool Event_InitFromTemplate(Template* src, Event* dst, int context) {
+  Result* result = src->result;
+  if (result) {
+    if (dst) result->id = dst->id;
+    else result->id = 0;
+    result->done = false;
+    result->f4 = 0;
+  }
+  if (!dst) return false;
+
+  __declspec(align(16)) Matrix world(src->transform);
+  Vec3 pos(world.Position());
+  __declspec(align(16)) Matrix scale(src->scale);
+  dst->SetParameters(&src->parameters);
+  dst->fdc = src->f8c;
+  EventClass* type = dst->type.Get();
+  dst->output1 = type->FindMatchingOutput(src->classKey, false);
+  dst->output2 = type->FindMatchingOutput(src->classKey, true);
+  src->Apply(dst, type->fb8);
+  bool any = false;
+  for (int i = 0; i < dst->list.count; i++) {
+    if (dst->list.data[i]) {
+      any = true;
+      break;
     }
-    *(unsigned char*)t = 0;
-    *(int*)(t + 4) = 0;
   }
-  if (param_2 == 0) return false;
-
-  int local_34[2];
-  char auStack_2c[12];
-  RcBuf rcLocal;
-  Mtx16 mtxLocal;
-  mtxLocal.v[0] = 0.0f;
-  int iStack_b8 = 0, iStack_b4 = 0, iStack_a8 = 0;
-
-  ((void (__thiscall*)(void*, void*))VT(param_2)[0xf0 / 4])(param_2, param_1 + 0x84);
-  FAT(param_2, 0xdc) = FAT(param_1, 0x8c);
-  FAT(param_2, 0xe0) = FAT(param_1, 0x90);
-  FAT(param_2, 0xe4) = FAT(param_1, 0x94);
-  CtxObj* ctx = (CtxObj*)((Sub6a5130*)(param_2 + 0x1c))->get();
-  int* piVar3 = ctx->find(local_34, IAT(param_1, 0x88), 0);
-  IAT(param_2, 0x120) = piVar3[0];
-  IAT(param_2, 0x124) = piVar3[1];
-  piVar3 = ctx->find(auStack_2c, IAT(param_1, 0x88), 1);
-  IAT(param_2, 0x118) = piVar3[0];
-  IAT(param_2, 0x11c) = piVar3[1];
-  ((void (__thiscall*)(void*, void*, int))VT(param_1)[0x30 / 4])(param_1, param_2, BAT(ctx, 0xb8));
-
-  int i = 0;
-  unsigned char flagByte = 0;
-  if (IAT(param_2, 0x13c) > 0) {
-    do {
-      if (*(char*)(IAT(param_2, 0x138) + i) != 0) { flagByte = 1; break; }
-      i++;
-    } while (i < IAT(param_2, 0x13c));
+  OutEntry entry;
+  type->FillFromState(src->classKey, src->useB, any, &entry);
+  dst->name = entry.name;
+  dst->output3 = entry.idD;
+  dst->classKey = src->classKey;
+  dst->SetTransform(world);
+  dst->ff8 = src->fa8;
+  dst->fec = src->f9c;
+  dst->ApplyTemplate(src);
+  if (src->hasScale) dst->Transform_MultiplyAffine3x4(scale);
+  Object* instigator = src->instigator.Get();
+  dst->instigator.Set(instigator);
+  Object* parent = src->parent.Get();
+  dst->attached.Set(parent);
+  dst->fe8 = src->f98;
+  dst->f160 = src->f7c;
+  Object* owner = src->owner.Get();
+  if (!owner && src->attach && parent) owner = parent->GetOwner();
+  Registry* registry = g_registry;
+  Object* object = 0;                    // the scene here, the second node below
+  if (registry) object = ResolveLate(&g_HandleTable[registry->scene.h & 0xffff], registry->scene.h);
+  if (!owner && registry) {
+    owner = object->FindAt(pos);
+    if (!owner) owner = object;
   }
-
-  unsigned char aiStack_dc[4] = {1, 1, 0, 0};
-  Packet_FillFromState(IAT(param_1, 0x88), BAT(param_1, 0x82), flagByte, (int*)aiStack_dc);
-  (void)iStack_a8;
-
-  int* p50 = (int*)IAT(param_2, 0x140);
-  if (p50 != 0 && InterlockedDecrement((long*)((char*)p50 - 4)) == 0) {
-    Mem_FreeOrRelease((char*)p50 - 4, g_heap);
-  }
-  IAT(param_2, 0x140) = 0;
-  IAT(param_2, 0x174) = IAT(param_1, 0x88);
-  ((void (__thiscall*)(void*, void*))VT(param_2)[0x90 / 4])(param_2, &mtxLocal);
-  BAT(param_2, 0xf8) = BAT(param_1, 0xa8);
-  FAT(param_2, 0xec) = FAT(param_1, 0x9c);
-  FAT(param_2, 0xf0) = FAT(param_1, 0xa0);
-  FAT(param_2, 0xf4) = FAT(param_1, 0xa4);
-  ((void (__thiscall*)(void*, void*))VT(param_2)[0x14c / 4])(param_2, param_1);
-  if (BAT(param_1, 0xa9) != 0) {
-    ((Sub6a87c0*)param_2)->run(&mtxLocal);
-  }
-
-  int iVar2 = (int)HandleGet(IAT(param_1, 0x68));
-  int iVar6 = 0;
-  if (iVar2 != 0) iVar6 = IAT(iVar2, 4);
-  IAT(param_2, 0x170) = iVar6;
-  char* apiStack_f0_0 = (char*)HandleGet(IAT(param_1, 0x64));
-  IAT(param_2, 0x16c) = apiStack_f0_0 == 0 ? 0 : IAT(apiStack_f0_0, 4);
-  FAT(param_2, 0xe8) = FAT(param_1, 0x98);
-  IAT(param_2, 0x160) = IAT(param_1, 0x7c);
-
-  int* piVar3b = (int*)HandleGet(IAT(param_1, 0x60));
-  if (piVar3b == 0 && BAT(param_1, 0x83) != 0 && apiStack_f0_0 != 0) {
-    piVar3b = (int*)((void* (__thiscall*)(void*))VT(apiStack_f0_0)[0x98 / 4])(apiStack_f0_0);
-  }
-  int* piVar9 = 0;
-  if (g_Scene != 0) piVar9 = (int*)HandleGet(IAT(g_Scene, 0x9c));
-  if (piVar3b == 0) {
-    if (g_Scene != 0) {
-      piVar3b = (int*)((void* (__thiscall*)(void*, void*))VT(piVar9)[0xb0 / 4])(piVar9, 0);
-      if (piVar3b == 0) piVar3b = piVar9;
-      ((void (__thiscall*)(void*, void*))VT(piVar3b)[0x8c / 4])(piVar3b, param_2);
-    }
-  } else {
-    ((void (__thiscall*)(void*, void*))VT(piVar3b)[0x8c / 4])(piVar3b, param_2);
-  }
-
-  if (BAT(param_1, 0x83) == 0) {
-    ((void (__thiscall*)(void*, void*))VT(param_2)[0x90 / 4])(param_2, param_1 + 8);
-    IAT(param_2, 0x28) = IAT(param_2, 0x28) & 0xfffffeff;
-  } else if (apiStack_f0_0 == 0) {
-    ((void (__thiscall*)(void*, void*))VT(param_2)[0x90 / 4])(param_2, param_1 + 8);
-  } else {
-    int a = (int)HandleGet(IAT(param_1, 0x6c));
-    int b = (int)HandleGet(IAT(param_1, 0x74));
-    int c = (int)HandleGet(IAT(param_1, 0x70));
-    int d = (int)HandleGet(IAT(param_1, 0x78));
-    if (a == 0) {
-      if (b == 0) {
-        Obj_SetSourceRefs(apiStack_f0_0);
-        Math_TransformVecBlock();
+  if (owner) owner->AddEvent(dst);
+  if (src->attach) {
+    if (parent) {
+      Object* node = src->node.Get();
+      object = src->node2.Get();
+      Object* provider = src->provider.Get();
+      Object* provider2 = src->provider2.Get();
+      if (node) {
+        if (parent) dst->flags |= 0x100;
+        dst->source.Set(parent);
+        dst->parent.Set(parent);
+        dst->SetNodeRefs(node, provider);
+        dst->TransformVecBlock();
+      } else if (object) {
+        dst->SetSourceRefs(parent);
+        dst->SetResourceRefs(object, provider2);
+        dst->TransformVecBlock();
       } else {
-        Obj_SetSourceRefs(apiStack_f0_0);
-        Class_SetResourceRefs(b, d);
-        Math_TransformVecBlock();
+        dst->SetSourceRefs(parent);
+        dst->TransformVecBlock();
       }
     } else {
-      IAT(param_2, 0x28) = IAT(param_2, 0x28) | 0x100;
-      IAT(param_2, 0xc0) = IAT(apiStack_f0_0, 4);
-      IAT(param_2, 0x6c) = IAT(apiStack_f0_0, 4);
-      IAT(param_2, 0x28) = IAT(param_2, 0x28) | 0x100;
-      IAT(param_2, 0xc4) = IAT(a, 4);
-      if (c == 0) {
-        IAT(param_2, 0xcc) = 0;
-        Math_TransformVecBlock();
-      } else {
-        IAT(param_2, 0xcc) = IAT(c, 4);
-        Math_TransformVecBlock();
-      }
+      dst->SetTransform(src->transform);
     }
+  } else {
+    dst->SetTransform(src->transform);
+    dst->flags &= ~0x100;
   }
-  ((void (__thiscall*)(void*, int, int))VT(param_2)[0xb8 / 4])(param_2, 0, (int)0xffffffdf);
-  if (aiStack_dc[0] == 0 && (iStack_b8 != 0 || iStack_b4 != 0)) {
-    ((void (__thiscall*)(void*, void*))VT(param_2)[0x154 / 4])(param_2, &iStack_b8);
-  }
+  dst->SetState(0, ~0x20);
+  if (!parent && entry.idC.IsSet()) dst->SetSound(entry.idC);
   return false;
 }

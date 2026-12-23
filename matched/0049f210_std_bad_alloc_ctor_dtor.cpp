@@ -1,4 +1,6 @@
-// STATUS: 82.1%
+// STATUS: MATCH
+// NAME: TestBitStream (own name; sibling of the packed stream test 0049ea90)
+// DOES: [Data] Self test of the raw bit stream: writes random values of 1 to 63 bits, reads them back and builds the bit pattern of every source and result value as text, but never compares or prints them and always reports success.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 
@@ -83,11 +85,15 @@ bool TestBitStream(int count) {
     if (total - 8 * bytes) ++bytes;
     unsigned char* buffer = new unsigned char[bytes];
     IO::Stream stream(buffer, bytes, 0);
-    for (int i = 0; i < count; ++i)
-        stream.PutBits(src + i, 4, lengths[i]);
+    for (int i = 0; i < count; ++i) {
+        int bits = lengths[i];
+        stream.PutBits(src + i, 4, bits);
+    }
     stream.Reset();
-    for (int i = 0; i < count; ++i)
-        stream.GetBits(dst + i, 4, lengths[i]);
+    for (int i = 0; i < count; ++i) {
+        int bits = lengths[i];
+        stream.GetBits(dst + i, 4, bits);
+    }
     for (int i = 0; i < count; ++i) {
         const unsigned char* in = (const unsigned char*)(src+i);
         const unsigned char* out = (const unsigned char*)(dst+i);
@@ -96,9 +102,9 @@ bool TestBitStream(int count) {
         text = L"\t---- Dst Bit Value : ";
         FormatBits(text, out);
     }
-    delete[] dst;
     delete[] buffer;
     delete[] src;
+    delete[] dst;
     delete[] lengths;
     return true;
 }
