@@ -1,6 +1,9 @@
-// STATUS: 57.4% - handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); unneeded volatile removed; initialized n = 0; improved from 51.8%; extra 4-byte stack slot remains (0x6674 vs 0x6670)
+// STATUS: 97.1% same length and frame; left: ebx (InterlockedDecrement pointer) loaded before instead of inside the found branch, ebp reload one row late
 // FLAGS: /O2 /Gy /EHsc
 // Lookup or create a PixelStorm specification and publish its handle before releasing the cache guard.
+extern "C" void _ReadWriteBarrier(); 
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -31,7 +34,7 @@ template<class T> struct Array {
       if (n > 0) {
         T* nd = new (g_allocDesc) T[n];
         if (data) {
-          int cap = capacity; int c = keep; if (c >= cap) c = cap;
+          int c = capacity; if (keep < c) c = keep;
           while (c) { --c; nd[c] = data[c]; }
           delete[] data;
         }
@@ -122,29 +125,17 @@ struct Node {
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
-  Obj* o = q->obj;
-  unsigned t = q->tag;
-  unsigned hh = h;
-  volatile HandleEntry e;
-  e.obj = o;
-  e.tag = t;
-  unsigned __int64 b = hh;
-  unsigned __int64 a = e.tag;
-  if (a == b) return e.obj;
-  return 0;
-}
-
+__forceinline Obj* Resolve1(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p; Obj* o = q->obj; unsigned t = q->tag; unsigned hh = h; volatile HandleEntry e; e.obj = o; e.tag = t; unsigned __int64 a = e.tag; if (a == hh) return e.obj; return 0; }
+__forceinline Obj* Resolve2(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p; Obj* o = q->obj; unsigned t = q->tag; unsigned hh = h; volatile HandleEntry e; e.obj = o; e.tag = t; unsigned __int64 a = e.tag; if (a == hh) return e.obj; return 0; }
 struct Handle {
   unsigned h;
   Handle(Obj* o) {
-    h = o ? o->h : 0;
-    if (o) InterlockedIncrement(&o->rc);
+    h = o ? o->h : 0; if (o) InterlockedIncrement(&o->rc);
   }
-  __forceinline Obj* Get() const { return Resolve(&g_HandleTable[h & 0xffff], h); }
+  __forceinline Obj* Get() const { return Resolve1(&g_HandleTable[h & 0xffff], h); }
+  __forceinline Obj* Get2() const { return Resolve2(&g_HandleTable[h & 0xffff], h); }
   __forceinline ~Handle() {
-    Obj* o = Get();
-    if (o && InterlockedDecrement(&o->rc) == 0) o->Release();
+    Obj* o = Get2(); if (o && InterlockedDecrement(&o->rc) == 0) o->Release();
   }
 };
 struct Slot {
@@ -174,9 +165,7 @@ struct Lookup {
   Node* it;
   Lookup(Cache* cache, const unsigned __int64& key); // 0049bc20
   ~Lookup() {
-    char* b = (char*)c + 0xc;
-    InterlockedDecrement((long*)(b + 0x18));
-    LeaveCriticalSection(b);
+    char* b = (char*)c + 0xc; InterlockedDecrement((long*)(b + 0x18)); LeaveCriticalSection(b);
   }
 };
 extern Cache* g_cache;                             // 0x127795c
@@ -186,15 +175,13 @@ PixelStorm::Specification* __cdecl Spec_FindOrLoad(const unsigned __int64& key) 
   Lookup lookup(g_cache, key);
   Node* end = lookup.c->head;
   PixelStorm::Specification* s;
-  if (lookup.it != end)
-    s = (PixelStorm::Specification*)lookup.it->val.Resolve();
-  else {
+  if (lookup.it != end) s = (PixelStorm::Specification*)lookup.it->val.Resolve(); else {
     Resource res(key, 1, 1);
     PixelStorm::Specification* spec = new (4) PixelStorm::Specification();
     s = spec;
     Id8* target = &((SpecHdr*)spec)->id;
     *target = res.id;
-    int n = 0;
+    int n;
     Resource* st = &res;
     st->Read(&n, 4);
     spec->elems.Resize(n);
@@ -207,11 +194,7 @@ PixelStorm::Specification* __cdecl Spec_FindOrLoad(const unsigned __int64& key) 
       }
     }
     Handle ref((Obj*)s);
-    Cache* cache = g_cache;
-    cache->lock.Lock();
-    Slot& slot = (*cache)[key];
-    slot.AssignNode(ref.Get());
-    cache->lock.Unlock();
+    g_cache->Publish(key, ref);
   }
   return s;
 }

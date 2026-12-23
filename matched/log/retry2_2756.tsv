@@ -1,0 +1,1 @@
+006c9290	47.9	122	1492	default	improved from 31.8%: third axis built by in-place SetCross and Scale members instead of returned copies, length taken once before the branch (frame 0x24 to 0x18, wrong rows 275 to 67 with stack offsets masked); left: load order in the first scaling and cross product, one spilled double, register of the length; compiles are scripted variants
