@@ -1,0 +1,1 @@
+00b1cd70	39.3	1500	1250	/O2 /Gy /GS- /EHs-c-	improved from 4.3%: full source written (stock simulateToi shape), 2074 of 2060 B, right order and offsets of the big stack objects; left: esi/edi swapped for the event pointer in the first half, small spill slots
