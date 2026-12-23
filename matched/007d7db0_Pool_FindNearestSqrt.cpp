@@ -1,6 +1,9 @@
-// STATUS: 62.5% SSE register allocation, temporary stack slots and hit stores differ
+// STATUS: 68.9% same length; left: center.x read before the length calculation, y/length store order in the ray constructor, hit.z register
+// NOTE: volatile Vec3 pos and the unused zdum references are no-code knobs; g_done is the double 1.0 constant the original compares with (a literal is narrowed to float).
 #include <math.h>
 extern const float g_one, g_four;
+extern const float zdum; extern const double g_done;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Vec3 {
     float x, y, z;
     Vec3() {}
@@ -9,21 +12,21 @@ struct Vec3 {
     Vec3 operator+(const Vec3& v) const { return Vec3(x + v.x, y + v.y, z + v.z); }
     Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
     Vec3 operator*(float v) const { return Vec3(x * v, y * v, z * v); }
+    __forceinline float Dot(const Vec3& v) const { return x*v.x + y*v.y + z*v.z; }
+    __forceinline void Set(const Vec3& v) { x = v.x; y = v.y; z = v.z; }
+    __forceinline void Scale(float k) { x *= k; y *= k; z *= k; }
+    
     float Length() const { return sqrtf(x*x + y*y + z*z); }
 };
-struct Sphere { Vec3 center; float radius; };
+struct Sphere { Vec3 center; float radius; Sphere() {} Sphere(const Vec3& c, float r) : center(c), radius(r) {} };
 struct Ray {
     Vec3 dir;
     float length;
     Vec3 origin;
     Ray(const Vec3& a, const Vec3& b) : origin(a) {
-        Vec3 delta = b - a;
-        length = delta.Length();
-        float inv = g_one / length;
-        dir.x = delta.x * inv;
-        dir.y = delta.y * inv;
-        dir.z = delta.z * inv;
+        Vec3 delta = b - a; length = delta.Length(); float inv = g_one / length; dir.x = delta.x * inv; dir.y = delta.y * inv; dir.z = delta.z * inv;
     }
+    __forceinline Vec3 At(float t) const { return origin + dir * t; }
     float IntersectSphere(const Sphere&, float&) const;
 };
 struct Entity { char pad[0xb4]; Vec3 center; };
@@ -63,6 +66,8 @@ struct Pool {
     bool Find(Actor*, Vec3*, const Vec3&, Vec3&);
 };
 
+__forceinline float Max1(float x) { if (x < g_done) return g_one; return x; }
+__forceinline float Max2(const float& x, const float& y) { return x < g_done ? y : x; }
 // FUNCTION: 007d7db0
 bool Pool::Find(Actor* actor, Vec3* base, const Vec3& from, Vec3& to)
 {
@@ -72,29 +77,16 @@ bool Pool::Find(Actor* actor, Vec3* base, const Vec3& from, Vec3& to)
         Entity* entity = item->Get();
         if (!entity || !item->enabled)
             continue;
-        Vec3 a = from, b = to;
-        a.y += actor->height * 0.5f;
-        b.y += actor->height * 0.5f;
+        Vec3 a = from, b = to; a.y = actor->height * 0.5f + a.y; b.y = actor->height * 0.5f + b.y;
         Ray ray(a, b);
-        __declspec(align(16)) Sphere sphere;
-        sphere.center.x = entity->center.x;
-        sphere.center.y = entity->center.y;
-        sphere.center.z = entity->center.z;
-        sphere.radius = g_four;
+        float cx = entity->center.x; __declspec(align(16)) Sphere sphere; sphere.center.y = entity->center.y; sphere.center.z = entity->center.z; sphere.center.x = cx; sphere.radius = g_four;
         float chord;
         float t = ray.IntersectSphere(sphere, chord);
         if (t == 0.0f)
             return false;
         if (chord > 0.0f) {
-            Vec3 hit = ray.origin + ray.dir * t;
-            hit.y -= actor->height * 0.5f;
-            volatile Vec3 pos;
-            to.x = pos.x = hit.x;
-            to.y = pos.y = hit.y;
-            to.z = pos.z = hit.z;
-            float dist = t;
-            if (dist < 1.0) dist = 1.0f;
-            if (Sweep(actor, base, &to, 1, dist, 1))
+            const float& zd1 = zdum; const float& zd2 = zdum; Vec3 hit = ray.At(t); hit.y -= actor->height * 0.5f; volatile Vec3 pos; pos.x = hit.x; pos.y = hit.y; to.x = hit.x; to.y = hit.y; pos.z = hit.z; to.z = hit.z;
+             if (Sweep(actor, base, &to, 1, t < g_done ? g_one : t, 1))
                 return true;
         }
     }
