@@ -1,0 +1,1 @@
+00a50630	100.0	130	3	/O2 /Gy	improved from 13.3%: MATCH. hkClassMember::getTypeName; refcounted hkString with the operator= of matched 00a51710; static helper 0xa501f0 pasted as noinline; int type = m_type before the hkString local
