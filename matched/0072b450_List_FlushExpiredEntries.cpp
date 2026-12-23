@@ -1,5 +1,6 @@
-// STATUS: 71.9% only the inlined list-erase unlink differs: our build CSEs &node->prev (lea ecx,[eax+4]) where the original reloads [eax+4]
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// NOTE: the barrier in both arms of `if (p)` in EraseAt makes no code; it only keeps the compiler from sharing &p->prev.
 #define _SECURE_SCL 0
 #include <list>
 #include <new>
@@ -46,14 +47,19 @@ struct ScopedLock {
 
 struct Handle { unsigned h; };
 typedef std::list<Handle, GameAlloc<Handle> > L;
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
 struct RawNode { RawNode* next; RawNode* prev; };
 struct LX : L {
-  void EraseAt(L::iterator& w) {
-    RawNode* n = ((RawNode*)w._Mynode())->next;
+  __forceinline void EraseAt(L::iterator& w) {
+    RawNode* p = (RawNode*)w._Mynode();
+    RawNode* n = p->next;
     if (w._Mynode() != _Myhead) {
       RawNode* p = (RawNode*)w._Mynode();
+      if (p) { _ReadWriteBarrier(); } else { _ReadWriteBarrier(); }
       p->prev->next = n;
-      p->next->prev = p->prev;
+      RawNode* pv = p->prev;
+      p->next->prev = pv;
       Mem_FreeOrRelease(p, DAT_011e86d8);
       --_Mysize;
     }

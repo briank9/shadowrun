@@ -1,0 +1,3 @@
+00a57740	100.0	250	2	/O2 /Gy /GS- /EHs-c-	improved from 14.5%: MATCH; stock hkArray operator= typed in from hkArray.inl, real base classes; triangle flip in the init list
+004e0f40	89.6	900	19	default	improved from 63.6%: Static_GetInitBlock takes no arguments and 004dcde0 takes six (as in matched 004ddfd0); a no-code use of obj moves the ebx save to the prologue, but its load then sits too early
+00689ef0	94.9	120	1	default	unchanged: 700 more variants (field structs, reference stores, volatile, noalias, join on this) never move the two scheduled instructions; probably the RTM compiler

@@ -1,4 +1,4 @@
-// STATUS: 74.5% - handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); unneeded volatile removed; structure/stack layout exact; original keeps constant 0 in ebx for the whole function (found=0, pos=0, cmp edi/esi/[found],ebx), ours uses immediates/test and xor ebx only in the 2nd handle compare
+// STATUS: MATCH
 struct Cache;
 struct Obj;
 struct Entry { char pad_0[0x11c]; unsigned h; };
@@ -15,31 +15,29 @@ struct Unit;
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline void* ResolvePre(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
-  void* o = q->obj;
-  unsigned t = q->tag;
+__forceinline void* ResolvePre(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  void* o = q->obj; unsigned t = q->tag;
+  unsigned hh = h;
   volatile HandleEntry e;
   e.obj = o;
-  unsigned hh = h;
   e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  void* r = 0;
-  if (a == b) r = e.obj;
-  return r;
+  if (a == b) return e.obj;
+  return 0;
 }
-__forceinline void* ResolveMid(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
-  void* o = q->obj;
-  unsigned t = q->tag;
+__forceinline void* ResolveMid(HandleEntry* p, unsigned h) {
+  volatile HandleEntry* q = p;
+  void* o = q->obj; unsigned t = q->tag;
   volatile HandleEntry e;
   e.obj = o;
   unsigned hh = h;
   e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  void* r = 0;
-  if (a == b) r = e.obj;
-  return r;
+  if (a == b) return e.obj;
+  return 0;
 }
 
 struct Unit {
@@ -60,6 +58,7 @@ struct Unit {
 };
 
 struct Mgr { char pad_0[0x1c]; char cache[1]; };
+
 struct Key { int v; Key(const Key& o) : v(o.v) {} Key() {} };
 
 struct Scanner {
@@ -84,18 +83,15 @@ struct Scanner {
 // FUNCTION: 007696b0
 Entry* Scanner::FindUniqueActive()
 {
-  Key k = GetKey();
-  Entry* found = 0;
-  __declspec(align(8)) CacheIter it((Cache*)Lookup(k)->cache);
+  Key k = GetKey(); Entry* found = 0;
+  CacheIter it((Cache*)Lookup(k)->cache);
   it.Reset();
   for (Entry* e = it.Next(); e != 0; e = it.Next()) {
     it.Release();
     Unit* u = (Unit*)ResolveMid(&g_HandleTable[e->h & 0xffff], e->h);
     if (u) {
-      if (!u->IsValueBelowThreshold(ResolveMid(&g_HandleTable[u->h & 0xffff], u->h)) && !u->IsSettled()) {
-        if (found) { found = 0; break; }
-        found = e;
-      }
+      if (!u->IsValueBelowThreshold((void*)ResolveMid(&g_HandleTable[u->h & 0xffff], u->h)) && !u->IsSettled())
+        { if (found) return 0; found = e; }
     }
   }
   return found;

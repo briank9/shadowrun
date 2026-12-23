@@ -1,4 +1,8 @@
-// STATUS: 63.6% only ebx save placement differs (ours shrink-wraps push/pop ebx around the obj block; original saves it in the prologue)
+// STATUS: 89.6% same size and code, only the load of obj into ebx sits above the first call instead of at its first use
+// NOTE: Z(obj) emits no code; it widens the live range of obj so that ebx is saved in the prologue
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define Z(x) if (x) _ReadWriteBarrier(); else _ReadWriteBarrier();
 struct AkCustomParamType;
 namespace AK { namespace SoundEngine {
     int SetSwitch(const wchar_t* group, const wchar_t* state, unsigned long obj);
@@ -21,7 +25,7 @@ struct PosSource {
     virtual void GetPos(void* p, float* x, float* y, int* z);
 };
 struct GameObj { char pad[0x24]; int pos; };
-int __stdcall Singleton_GetList(float x, float y, int z);
+const float* Static_GetInitBlock();   // 0x4a8ec0, static default 3-float block
 
 struct Sound {
     char pad0[0xd];
@@ -30,7 +34,19 @@ struct Sound {
     PosSource* posSrc;
     unsigned long RegisterGameObjId();
     void ResetGameObjectParams(unsigned long id);
-    void UpdateSoundPosition(unsigned long id, GameObj* obj, int list);
+    void UpdateSoundPosition(unsigned long id, GameObj* obj, const float* block, float x, float y, int z);  // 0x4dcde0
+    __forceinline void UpdateObject(unsigned long id, GameObj* obj) {
+        float x, y;
+        int z;
+        if (posSrc) {
+            posSrc->GetPos(&obj->pos, &x, &y, &z);
+        } else {
+            x = 0.0f;
+            y = 0.0f;
+            z = 0;
+        }
+        UpdateSoundPosition(id, obj, Static_GetInitBlock(), x, y, z);
+    }
     void PushBackLocked(unsigned long id);
     SoundInst* PostEventWithMaterial(const wchar_t* ev, const wchar_t* name, unsigned long objId,
                                      const wchar_t* material, GameObj* obj);
@@ -49,29 +65,20 @@ SoundInst* Sound::PostEventWithMaterial(const wchar_t* ev, const wchar_t* name, 
             if (id == 0xffffffff)
                 goto fail;
             if (obj) {
-                float x, y;
-                int z;
-                if (posSrc) {
-                    posSrc->GetPos(&obj->pos, &x, &y, &z);
-                } else {
-                    x = 0.0f;
-                    y = 0.0f;
-                    z = 0;
-                }
-                UpdateSoundPosition(id, obj, Singleton_GetList(x, y, z));
+                UpdateObject(id, obj);
             } else {
                 ResetGameObjectParams(id);
             }
         }
-        if (material)
+         if (material)
             AK::SoundEngine::SetSwitch(L"material", material, id);
         if (AK::SoundEngine::PostEvent(ev, id, 1, Audio_PostPlayEvent, inst, 0) != 0) {
-            inst->SetStopEventName(name, id);
+            inst->SetStopEventName(name, id); Z(obj)
         } else {
-            if (objId == 0 && id != 0xffffffff)
+             if (objId == 0 && id != 0xffffffff)
                 PushBackLocked(id);
 fail:
-            inst->Release();
+            inst->Release(); 
             return 0;
         }
     }

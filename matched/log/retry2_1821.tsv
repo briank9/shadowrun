@@ -1,0 +1,3 @@
+00671ea0	11.9	60	0	default	unchanged: fnstcw/fldcw to a global with wait prefixes is inline assembly, like sister 00671dc0
+00b360b0	99.1	30	0	default	unchanged: needs the RTM compiler, which is not installed
+00b41d70	100.0	110	1	/O2 /Gy	improved from 57.3%: MATCH; stock inlined rotatePoints call, header from matched 00c1ba80

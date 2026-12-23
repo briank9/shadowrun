@@ -1,6 +1,10 @@
-// STATUS: 56.1% b.Get() result kept in edx; original spills it to [esp+0x18] (shifts regalloc of the xor-expr)
+// STATUS: MATCH
+// NOTE: Tn(x) = x ? x : x emits no code; the second mask is read back as volatile so that it stays on the stack, as in the original.
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 int __stdcall Ordinal_5020(int a, int b, unsigned* out);   // 0xbbb572
 
+__forceinline unsigned AvR(const unsigned& k, const unsigned& v) { return ~k & v | ~v & k; }
+__forceinline unsigned AvR2(const unsigned& k, const unsigned& v) { return ~v & k | ~k & v; }
 struct Masked {
   unsigned v;
   bool enc;
@@ -16,6 +20,14 @@ struct Masked {
       r = ~v & key | ~key & v;
     }
     return r;
+  }
+  __forceinline unsigned GetVia(unsigned& t) {
+    if (enc) { Ordinal_5020(p1, p2, &t); return t; }
+    return ~v & key | ~key & v;
+  }
+  __forceinline void GetTo2(unsigned& out) {
+    if (enc) { unsigned r; Ordinal_5020(p1, p2, &r); out = r; }
+    else out = Tn(~v & key | ~key & v);
   }
   __forceinline void GetTo(unsigned& out) { out = Get(); }
 };
@@ -45,18 +57,18 @@ struct Mask {
   unsigned ConsumeAvailable(unsigned n);
 };
 
+__forceinline unsigned AvP(Owner* o, const unsigned& v) { return ~o->key & v | ~v & o->key; }
 // FUNCTION: 00863720
 unsigned Mask::ConsumeAvailable(unsigned n)
 {
-  Owner* o = Resolve(&g_HandleTable[h & 0xffff], h);
-  unsigned v = o->v;
-  unsigned cur = a.Get();
-  unsigned c;
-  b.GetTo(c);
-  if (cur >= (~o->key & v | ~v & o->key))
+  Owner* o; unsigned v; unsigned cur; unsigned c;
+  o = Resolve(&g_HandleTable[h & 0xffff], h);
+  v = o->v;
+  cur = a.Get();
+  b.GetTo2(c);
+  if (cur >= AvR(o->key, v))
     return 0;
-  if (n > (~o->key & v | ~v & o->key) - cur)
-    n = (~o->key & v | ~v & o->key) - cur;
-  SetMasked(c, cur + n);
+  if (n > (~o->key & v | ~v & o->key) - cur) n = AvR(o->key, v) - cur;
+  SetMasked(*(volatile unsigned*)&c, cur + n);
   return n;
 }
