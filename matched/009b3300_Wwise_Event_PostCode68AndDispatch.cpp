@@ -1,4 +1,4 @@
-// STATUS: 97.3% exact 147B; eax/edx vs ecx/eax reg swap at final vcall
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 void __cdecl Event_QueueAndSignal(int code, int id, int a3, float val, int mode, int p5);
@@ -87,8 +87,8 @@ struct WwiseObj {
     virtual void v68();
     virtual void v69();
     virtual void v70();
-    virtual void* GetV11c(int a0, float a1, int a2, int a3, int a4);
-    void SetModeRamp(void* p);
+    virtual void* GetV11c(int a0);
+    void SetModeRamp(void* p, float val, int mode, int curve, int duration);
     void Event_PostCode68AndDispatch(int p1, int mode, float val, int p4, int p5);
 };
 
@@ -100,6 +100,6 @@ void WwiseObj::Event_PostCode68AndDispatch(int p1, int mode, float val, int p4, 
     if ((mode == 2 && val != 0.0f) || (mode == 1 && fs.v != m_52)) {
         Msg_PostEvent4(0x68, m_id, -1);
     }
-    void* r = GetV11c(0, val, mode, p4, p5);
-    SetModeRamp(r);
+    // The virtual only takes the first argument; the other pushes belong to SetModeRamp.
+    SetModeRamp(GetV11c(0), val, mode, p4, p5);
 }

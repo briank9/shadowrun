@@ -1,4 +1,4 @@
-// STATUS: 94.2% improved: CallV1(res) for both v1 sites; still frame 0xc (sub 0x30 vs 0x24), lea edx vs ecx for Ref out, vcall eax/edx
+// STATUS: MATCH
 namespace std {
 class exception {
 public:
@@ -43,6 +43,7 @@ struct Resource {
 };
 }
 
+__forceinline int KeyValue(int key) { return key; }
 struct Elem {
   Slot s;
   IO::Resource* r;
@@ -54,7 +55,7 @@ struct Elem {
 
 struct ElemVec {
   void Reserve(int n);            // 0x449a40
-  void PushBack(const Elem& e);   // 0x44a280
+  __declspec(noalias) void PushBack(const Elem& e);   // 0x44a280
 };
 
 struct IntVec {
@@ -82,7 +83,7 @@ void Loader::LoadAll()
   elems.Reserve(keys.Size());
   int* e = keys.last;
   for (int* p = keys.first; p != e; ++p) {
-    IO::Resource* res = new IO::Resource(*p, 0, 1);
+    IO::Resource* res = new IO::Resource(KeyValue(*p), 0, 1);
     Ref r = Obj_AllocInitFourFields(0x7e, Loader_Callback, this, 0, 0);
     Slot* s = CallV1(res);
     elems.PushBack(Elem(*s, res));
