@@ -521,3 +521,7 @@ hard_519	00ab9d30	hkLinearParametricCurve::vf08	431	needs VS2005 RTM (see the no
 hard_520	00b9f645	Xui_HandleMessage	391	needs VS2005 RTM (see the notes in the file); main has 26.9%; 5 versions tried 18-19 Dec; has a switch: info.py now shows every case
 hard_521	00a803a0	Havok::FUN_00a803a0	980	needs VS2005 RTM (see the notes in the file); main has 40.7%; 4 versions tried 18-19 Dec
 hard_522	00b9011f	Obj_HandleMessageWithTls	1712	needs VS2005 RTM (see the notes in the file); main has 91.2%; 3 versions tried 18-19 Dec; has a switch: info.py now shows every case
+hard_523	00a672a0	Havok::Vec3_ComputePerpendicular	159	RTM alone solves it
+hard_524	00b15670	Havok::hk_00b15670	727	RTM alone solves it
+hard_525	00b19a70	Havok::hk_00b19a70	607	RTM gives 99.0%: mov edi,-0x40 comes one instruction too late
+hard_526	00a7f3e0	Havok::FUN_00a7f3e0	967	same body as 00a803a0 (MATCH); start from its source, RTM
