@@ -1,5 +1,5 @@
-// STATUS: 24.7% (insn 68%) 494/515 bytes: this/gameObj/prev registers rotated (ebx/edi/ebp in orig), Erase pTable self-copy and per-iteration gameObj reload missing
-// FUNCTION: 009a5480
+// STATUS: MATCH
+// Stock AkHashList IteratorEx/Erase; BeginEx is defined in this file as noinline, so cl knows the iterator does not escape.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -118,7 +118,17 @@ struct AkHashList {
     Item* m_table[31];           // +0x04 .. +0x7c
     unsigned long m_uiSize;      // +0x80
 
-    IteratorEx BeginEx();
+    __declspec(noinline) IteratorEx BeginEx() {
+        IteratorEx it;
+        it.pTable = m_table;
+        it.uiTable = 0;
+        it.pItem = m_table[0];
+        it.pPrevItem = 0;
+        while (it.pItem == 0 && ++it.uiTable < 31) {
+            it.pItem = m_table[it.uiTable];
+        }
+        return it;
+    }
 
     Iterator End() {
         Iterator ret;
@@ -127,23 +137,26 @@ struct AkHashList {
     }
 
     void RemoveItem(unsigned long uiTable, Item* pItem, Item* pPrevItem) {
+        Item* n = pItem->pNextItem;
         if (pPrevItem)
-            pPrevItem->pNextItem = pItem->pNextItem;
+            pPrevItem->pNextItem = n;
         else
-            m_table[uiTable] = pItem->pNextItem;
+            m_table[uiTable] = n;
         AK::MemoryMgr::Free(m_MemPoolId, pItem);
         --m_uiSize;
     }
 
-    IteratorEx& Erase(IteratorEx& io_rIter) {
-        Item* pNext = io_rIter.pItem->pNextItem;
-        RemoveItem(io_rIter.uiTable, io_rIter.pItem, io_rIter.pPrevItem);
-        io_rIter.pItem = pNext;
-        return io_rIter;
+    IteratorEx Erase(const IteratorEx& in) {
+        IteratorEx r;
+        r.pTable = in.pTable;
+        r.uiTable = in.uiTable;
+        r.pItem = in.pItem->pNextItem;
+        r.pPrevItem = in.pPrevItem;
+        RemoveItem(in.uiTable, in.pItem, in.pPrevItem);
+        return r;
     }
 };
 
-template<class T> inline T J_(T x) { return x ? x : x; }
 struct SoundMgr {
     unsigned long pad0;          // +0x00
     AkHashList<2> m_hash2;       // +0x04 (size 0x84 -> +0x88)
@@ -155,13 +168,14 @@ struct SoundMgr {
     void RemoveEntriesByGameObject(unsigned long in_uGameObjId);
 };
 
+// FUNCTION: 009a5480
 void SoundMgr::RemoveEntriesByGameObject(unsigned long in_uGameObjId) {
     CAkAutoLock lock(m_cs);
     if (in_uGameObjId == 0) {
         return;
     }
 
-    for (ListType::IteratorEx it = J_(this)->m_list.BeginEx(); it.pItem != 0; ) {
+    for (ListType::IteratorEx it = m_list.BeginEx(); it.pItem != 0; ) {
         ListItemData& d = *it;
         if (d.uGameObjId == in_uGameObjId) {
             d.FreeArrayBlocks();
@@ -172,8 +186,7 @@ void SoundMgr::RemoveEntriesByGameObject(unsigned long in_uGameObjId) {
     }
 
     {
-        AkHashList<1>::IteratorEx it;
-        { AkHashList<1>::IteratorEx t = J_(this)->m_hash1.BeginEx(); it.pTable = t.pTable; it.uiTable = t.uiTable; it.pItem = t.pItem; it.pPrevItem = t.pPrevItem; }
+        AkHashList<1>::IteratorEx it = m_hash1.BeginEx();
         while (it != m_hash1.End()) {
             if (it.pItem->uGameObjId == in_uGameObjId) {
                 it = m_hash1.Erase(it);
@@ -184,8 +197,7 @@ void SoundMgr::RemoveEntriesByGameObject(unsigned long in_uGameObjId) {
     }
 
     {
-        AkHashList<2>::IteratorEx it;
-        { AkHashList<2>::IteratorEx t = m_hash2.BeginEx(); it.pTable = t.pTable; it.uiTable = t.uiTable; it.pItem = t.pItem; it.pPrevItem = t.pPrevItem; }
+        AkHashList<2>::IteratorEx it = m_hash2.BeginEx();
         while (it != m_hash2.End()) {
             if (it.pItem->uGameObjId == in_uGameObjId) {
                 it = m_hash2.Erase(it);
