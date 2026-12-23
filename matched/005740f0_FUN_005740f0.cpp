@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 005740f0
 
 typedef unsigned int size_t;
@@ -25,15 +26,16 @@ struct Handle {
     void Set(void* p);
 
     __forceinline void* Get() const {
-        HandleEntry e = g_handleTable[val & 0xffff];
-        if ((unsigned __int64)e.id == (unsigned __int64)val) {
-            return e.ptr;
-        }
+        volatile HandleEntry* q = &g_handleTable[val & 0xffff];
+        void* o = q->ptr; unsigned int t = q->id;
+        volatile HandleEntry e; e.ptr = o; unsigned int hh = val; e.id = t;
+        unsigned __int64 a = e.id; unsigned __int64 b = hh;
+        if (a == b) return e.ptr;
         return 0;
     }
 
     __forceinline Handle& operator=(const Handle& o) {
-        Set(o.Get());
+        void* n = o.Get(); Set(n);
         return *this;
     }
 };

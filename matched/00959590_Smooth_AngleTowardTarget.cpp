@@ -1,6 +1,6 @@
-// STATUS: 53.3% control flow and float math match; register choice around the divide and the fld/fstp copy of f424 to f42c differ
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-
+// STATUS: MATCH
+// The second quotient is written twice (cl merges it): the extra use of dt gives dt xmm0 across the whole function.
+// The volatile store to f424 keeps the fld/fstp reload for f42c.
 struct SmoothObj {
   char pad_0[0x3ac];
   float f3ac;
@@ -14,37 +14,36 @@ struct SmoothObj {
   float f42c;
   float f430;
   char pad_434[0xb74];
-  char f_fa8;
-  void Smooth_AngleTowardTarget(float param_1);
+  bool f_fa8;
+  void Smooth_AngleTowardTarget(float dt);
 };
 
-// FUNCTION: 00959590
-void SmoothObj::Smooth_AngleTowardTarget(float param_1)
+static __forceinline float Wrap(float a, float b)
 {
-  float fVar1;
-  fVar1 = f3bc - f3b0;
-  if (fVar1 > 3.1415927) {
-    fVar1 = fVar1 - 6.2831855;
-  } else if (fVar1 < -3.1415927) {
-    fVar1 = fVar1 + 6.2831855;
-  }
-  fVar1 = fVar1 / param_1;
-  if (f_fa8 == 0) {
-    fVar1 = (1.0 - param_1 * 10.0) * f430 + fVar1 * param_1 * 10.0;
-  }
-  f424 = fVar1;
-  f430 = fVar1;
+  float delta = a - b;
+  if (delta > 3.1415927f)
+    delta -= 6.2831855f;
+  else if (delta < -3.1415927f)
+    delta += 6.2831855f;
+  return delta;
+}
+
+// FUNCTION: 00959590
+void SmoothObj::Smooth_AngleTowardTarget(float dt)
+{
+  float yaw = Wrap(f3bc, f3b0);
+  bool instant = f_fa8;
+  yaw = yaw / dt;
+  if (!instant)
+    yaw = (1.0 - dt * 10.0) * f430 + yaw * dt * 10.0;
+  *(volatile float*)&f424 = yaw;
+  f430 = yaw;
   f42c = f424;
-  fVar1 = f3b8 - f3ac;
-  if (fVar1 > 3.1415927) {
-    fVar1 = fVar1 - 6.2831855;
-  } else if (fVar1 < -3.1415927) {
-    fVar1 = fVar1 + 6.2831855;
-  }
-  if (f_fa8 == 0) {
-    f428 = (1.0 - param_1 * 10.0) * f428 + (fVar1 / param_1) * param_1 * 10.0;
-    return;
-  }
-  f428 = fVar1 / param_1;
-  return;
+
+  float x = Wrap(f3b8, f3ac);
+  float pitch = x / dt;
+  float raw = x / dt;
+  if (!instant)
+    pitch = (1.0 - dt * 10.0) * f428 + raw * dt * 10.0;
+  f428 = pitch;
 }

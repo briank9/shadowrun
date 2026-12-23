@@ -1,0 +1,3 @@
+009a2070	100.0	200	4	/O2 /Gy	improved from 27.3%: COMPILER 1310; easing-call argument written m_pArrayGraphPoints[i].Interp instead of pPt->Interp
+00a5bfc0	100.0	300	5	/O2 /Gy	improved from 3.7%: plain loop (cl unrolls 4x), stock dot4xyz1 returning float, named local for planesOut, one unused const float& ref for x87 order
+00b8774a	90.2	1568	38	/O1 /Oy- /Gy	improved from 33.0%: one local slot struct + frag in own block + success tail written in both arms; left: obj reread from its slot, original holds it in edi (about 7500 variants, naming obj drops out from esi)

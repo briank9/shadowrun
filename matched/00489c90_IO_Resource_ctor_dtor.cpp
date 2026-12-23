@@ -1,6 +1,10 @@
-// STATUS: 37.2% structure/EH/states right; zero constant lands in edi not ebx (original keeps 0 in ebx for an unfolded loop-entry `add eax,-1; cmp eax,ebx; jl`), shifting everything by 2 bytes
+// STATUS: MATCH
+// IO::Resource ctor from a hashed key: look it up in every resource manager, last one first. Sister of 00489e20.
+// The three Tn joins are no-code register-rotation knobs.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
+
+template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 
 namespace IO {
 struct Stream {
@@ -25,7 +29,7 @@ struct Record {
     int x30;
 };
 
-struct Key { unsigned lo, hi; };
+struct Key { unsigned lo, hi; Key() {} Key(const Key& o) : lo(o.lo), hi(o.hi) {} };
 struct Manager {
     Record* Find(unsigned lo, unsigned hi, int z);   // 0x485d10
     char pad_0[0x144];
@@ -45,6 +49,7 @@ struct ResourceManager {
     int count;          // +0x28
     int reserved;       // +0x2c
     Manager** data;     // +0x30
+    int Count() const { return count; }
 };
 
 struct Resource : Stream {
@@ -65,22 +70,21 @@ IO::Resource::Resource(const Key& k, int mode, int arg) : Stream(0, 0, 0), key(k
     key = k;
     bool found = false;
     Lock lock(g_resourceManager->cs);
-    int i = g_resourceManager->count;
-    for (;;) { --i; if (i < 0) break;
+    for (int i = g_resourceManager->Count() - 1; !(i < 0); --i) {
         Manager* m = g_resourceManager->data[i];
         if (!m) continue;
         {
             Lock l2(m->cs);
-            Record* r = m->Find(key.lo, key.hi, 0);
+            Record* r = m->Find(Tn(key.lo), key.hi, 0);
             rec = r;
             found = r != 0;
         }
         if (found) {
-            int v = rec->x18;
+            int v = Tn((Record*)rec)->x18;
             f10 = v;
             f0c = v;
             Record* q = rec;
-            f18 = q->x1c;
+            f18 = Tn(q->x1c);
             f30 = q->x30 & 0xffff;
             name = (const char*)rec + 0x36;
             mgr = m;

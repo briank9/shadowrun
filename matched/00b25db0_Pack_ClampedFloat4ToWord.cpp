@@ -1,5 +1,5 @@
-// STATUS: 3.1% code identical except register choice: this moved to eax and out ptr hoisted into ecx (orig keeps this in ecx, loads out late into eax); likely LTCG inlining of convertToUint16WithClip
-// FLAGS: /O2 /Gy
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /GS-
 typedef unsigned int hkUint32;
 typedef unsigned short hkUint16;
 struct hkQuadReal { float v[4]; };

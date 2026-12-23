@@ -1,0 +1,3 @@
+00b25db0	100.0	419	10	/O2 /Gy /GS-	improved from 3.1%: MATCH; same source, only /GS- added (the /GS param handling moved this/out registers without emitting a cookie)
+00b43a50	100.0	89	2	/O2 /Ob2 /Oi /Ot /Oy	improved from 50.1%: MATCH; hkArray copy with named n, dst, src locals (n read once) + signed short m_referenceCount
+005740f0	100.0	89	3	default	improved from 40.2%: MATCH; volatile HandleEntry decode, hh read between the two stack stores, result named before Set()

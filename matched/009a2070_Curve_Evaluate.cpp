@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FUNCTION: 009a2070
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -51,7 +52,7 @@ unsigned long CAkConversionTable::Convert(float in_value) {
                             (in_value - pPt->From) / (pPt[1].From - pPt->From),
                             (float)pPt->To,
                             (float)pPt[1].To,
-                            pPt->Interp
+                            m_pArrayGraphPoints[i].Interp
                         );
                     }
                     goto scale;
