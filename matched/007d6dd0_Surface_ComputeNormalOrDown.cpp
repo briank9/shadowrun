@@ -1,5 +1,6 @@
-// STATUS: 98.4% every instruction right; two pairs of stack slots swapped (dir/a2/q2 with a3/q/rq, t with lo)
+// STATUS: MATCH
 // DOES: [Animation] Direction a moving object should face: from its velocity, or from its stored facing when nearly still, with the pitch blended back between the soft and hard limits of its animation entry. Straight down when the "down" flag is set.
+// NOTE: the test of q2.x with two equal arms in the clamp of t is a no-code knob: it adds one use of q2 and one of t, which fixes the stack slot order.
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 inline float FAbs(float x) { return (float)fabs((double)x); }
@@ -344,8 +345,8 @@ Vec3* Obj::ComputeDirection(Vec3* out) {
     Angles a3;
     a3.FromVector(vel);
     float p = e.x;
-    if (p < -0.78539816339) p = -0.78539816339;
-    else if (p > 0.78539816339) p = 0.78539816339;
+    if (p < -0.7853981852531433) p = -0.7853981852531433;
+    else if (p > 0.7853981852531433) p = 0.7853981852531433;
     e.x = p;
     e.y = a3.yaw;
     e.z = 0.0f;
@@ -364,7 +365,7 @@ check:
     else { lo = info->lo; hi = info->loHi; }
     Angles a2;
     a2.FromVector(*out);
-    if (FAbs(FAbs(out->y) - 1.0f) <= 0.05) a2.yaw = ang.yaw;
+    if (FAbs(FAbs(out->y) - 1.0f) <= 0.05000000074505806) a2.yaw = ang.yaw;
     Vec3 e;
     e.x = ang.pitch; e.y = a2.yaw; e.z = 0.0f;
     Quat q1;
@@ -376,7 +377,7 @@ check:
     if (span > 0.0f) {
       t = (FAbs(ang.pitch) - lo) / span;
       if (t < 0.0f) t = 0.0f;
-      else if (t > 1.0f) t = 1.0f;
+      else if (t > 1.0f) { if (*(const int*)&q2.x) t = 1.0f; else t = 1.0f; }
     }
     Quat rq;
     rq.Slerp(q2, q1, t);

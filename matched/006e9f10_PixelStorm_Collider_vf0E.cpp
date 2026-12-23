@@ -1,4 +1,6 @@
-// STATUS: 95.8% size and frame right; left: operand order of g_one + bounce, and the order of the Vec3 stack slots
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Effects] Moves a particle and tests the path against the world; on a hit it bounces the particle off the surface and can spawn an impact effect there.
 #include <math.h>
 #pragma intrinsic(fabs, sqrt, atan)
 extern "C" __declspec(dllimport) void* __stdcall DecodePointer(void*);
@@ -18,11 +20,6 @@ struct Vec3 {
     Vec3 operator-(const Vec3& v) const { return Vec3(x-v.x,y-v.y,z-v.z); }
     float Dot(const Vec3& v) const { return x*v.x + y*v.y + z*v.z; }
     float LengthSquared() const { return x*x + y*y + z*z; }
-    void Normalize() {
-        float len = sqrtf(LengthSquared());
-        float inv = 1.0f / len;
-        x = inv*x; y = inv*y; z = inv*z;
-    }
     __forceinline void SetCross(const Vec3& a, const Vec3& b) { x = a.y*b.z - a.z*b.y; y = a.z*b.x - a.x*b.z; z = a.x*b.y - a.y*b.x; }
     __forceinline void SetScaled(const Vec3& v, float s) { x = v.x*s; y = v.y*s; z = v.z*s; }
     void AddMul(const Vec3& d, float s) { x = d.x*s + x; y = d.y*s + y; z = d.z*s + z; }
@@ -30,6 +27,18 @@ struct Vec3 {
         return Vec3(d.x * s + x, d.y * s + y, d.z * s + z);
     }
 };
+
+struct Vec4 : Vec3 {
+    float w;
+    Vec4() {}
+    Vec4(const Vec3& v) : Vec3(v) {}
+};
+inline Vec3 Normalized(const Vec3& v) {
+    float inv = 1.0f / sqrtf(v.LengthSquared());
+    Vec3 r;
+    r.x = inv*v.x; r.y = inv*v.y; r.z = inv*v.z;
+    return r;
+}
 
 struct RayMath {
     static Vec3 Mul(const Vec3& a, const float& s) { return Vec3(a.x * s, a.y * s, a.z * s); }
@@ -50,10 +59,14 @@ struct __declspec(align(16)) Ray {
     Vec3 End() const { return RayMath::Add(origin, RayMath::Mul(dir, length)); }
 };
 struct VecMath {
-    static void Reflect(Vec3& v, const Vec3& n, const float& b) { float k = -(Dot(n, v) * (g_one + b)); AddMul(v, n, k); }
+    static void Reflect(Vec3& v, const Vec3& n, const float& b) {
+        double scale = g_one;
+        scale += b;
+        float k = -(Dot(n, v) * scale);
+        AddMul(v, n, k);
+    }
     static float Dot(const Vec3& a, const Vec3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
     static void AddMul(Vec3& v, const Vec3& d, float s) { v.x = d.x * s + v.x; v.y = d.y * s + v.y; v.z = d.z * s + v.z; }
-    static Vec3 Copy(const Vec3& p) { return Vec3(p.x, p.y, p.z); }
 };
 typedef bool (__cdecl *RayTest)(Ray*, Vec3*);
 extern void* g_rayTest;                             // 01941a08
@@ -153,6 +166,7 @@ void Collider::vf0E(float* time, int a2, Particle* p, Vec3* pos, Vec3* vel, int 
                     float dt, const Vec3* direction)
 {
     Vec3 start(*pos);
+    float amount;
     Ballistic::vf0E(time, a2, p, pos, vel, a6, dt, direction);
     // Extend the swept segment by the scaled particle radius.
     Vec3 cur(*pos);
@@ -162,11 +176,11 @@ void Collider::vf0E(float* time, int a2, Particle* p, Vec3* pos, Vec3* vel, int 
         *pos = start;
         return;
     }
-    diff.Normalize();
-    Vec3 dir(diff);
+    Vec3 dir = Normalized(diff);
     float radius = p->radius;
     const float& sizeScale = scale;
-    Vec3 end = cur.AddScaled(dir, fabsf(sizeScale * radius));
+    amount = fabsf(sizeScale * radius);
+    Vec3 end = cur.AddScaled(dir, amount);
     if (scatter) {
         float angle = atanf(spread);
         // VC8 evaluates the constructor arguments in z, y, x order.
@@ -174,9 +188,9 @@ void Collider::vf0E(float* time, int a2, Particle* p, Vec3* pos, Vec3* vel, int 
         Vec3 d((r.x-0.5f)*angle + direction->x,
                (r.y-0.5f)*angle + direction->y,
                (r.z-0.5f)*angle + direction->z);
-        d.Normalize();
+        dir = Normalized(d);
         float reach = range;
-        end = start.AddScaled(d, reach);
+        end = start.AddScaled(dir, reach);
         p->age = 0.999999f;
     }
 
@@ -187,11 +201,11 @@ void Collider::vf0E(float* time, int a2, Particle* p, Vec3* pos, Vec3* vel, int 
         return;
 
     // A successful test updates the ray length to the contact distance.
-    Vec3 surface(VecMath::Copy(normal));
+    Vec3 surface(normal);
     Vec3 point = ray.End();
-    Vec3 n(VecMath::Copy(surface));
-    float bounce = restitution->Eval(time);
-    VecMath::Reflect(velocity, n, bounce);
+    Vec4 n(surface);
+    amount = restitution->Eval(time);   // bounce factor, same local as above
+    VecMath::Reflect(velocity, n, amount);
     cur = point;
     cur.AddMul(surface, radius * sizeScale + 0.001f);
     if (effect) {

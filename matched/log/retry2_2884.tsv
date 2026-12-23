@@ -1,0 +1,1 @@
+007d6dd0	100.0	600	16	/O2 /Gy /EHsc /arch:SSE2	improved from 98.4%: MATCH; no-code knob: test of q2.x with equal arms in the clamp of t (one use of q2 and t) fixes slot order; three double constants corrected to float-widened values

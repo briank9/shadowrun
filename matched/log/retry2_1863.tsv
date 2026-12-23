@@ -1,0 +1,2 @@
+00a63880	100.0	120	2	/O2 /Gy	improved from 85.1%: MATCH; natural inline setMul4(*v, m_scaling) with vertex as first operand, no knobs
+00588850	100.0	400	4	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 98.9%: MATCH; real 12-byte range by value plus Range::Take(const Range&), returned temp dies early and shares the slot; no knobs

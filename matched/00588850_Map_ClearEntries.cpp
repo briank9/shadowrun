@@ -1,4 +1,4 @@
-// STATUS: 98.9% only the stack slot of the spilled end iterator differs (original spills above the 8-byte range buffer)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
@@ -53,23 +53,35 @@ struct Val {
 typedef std::map<WStr, Val*, WLess, GameAlloc<std::pair<const WStr, Val*> > > M;
 
 struct Reg;
-struct Range { Reg* owner; M::iterator cur; M::iterator end; };
+struct Range {
+  Reg* owner;
+  M::iterator cur;
+  M::iterator end;
+  bool Take(const Range& s);
+};
 
 struct Reg : M {
-  Range* InitRange(Range* r);
+  Range InitRange();
   void ClearEntries();
-
-
 };
+
+// Taking the range out of the returned temporary lets the two share one stack slot.
+__forceinline bool Range::Take(const Range& s) {
+  if (s.owner) {
+    owner = s.owner;
+    cur = s.cur;
+    end = owner->end();
+    return true;
+  }
+  return false;
+}
 
 // FUNCTION: 00588850
 void Reg::ClearEntries() {
-  int tmp[2];
-  Range* r = InitRange((Range*)tmp);
-  if (r->owner) {
-    M::iterator e = r->owner->end();
-    for (M::iterator it = r->cur; it != e; ++it)
-      delete it->second;
+  Range r;
+  if (r.Take(InitRange())) {
+    for (; r.cur != r.end; ++r.cur)
+      delete r.cur->second;
   }
   clear();
 }
