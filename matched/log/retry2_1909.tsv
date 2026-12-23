@@ -1,0 +1,3 @@
+009923f0	100.0	260	4	/O2 /Gy (1310)	improved from 72.2%: MATCH; end time lives in its own inline function so its slot is shared with the int-to-float temp; f = ++count returned by value
+0062dcf0	100.0	60	1	/O2 /Gy /arch:SSE2	improved from 16.9%: MATCH; handle resolver and vector types of matched sister 00615ee0, list push_back of 0051cc40 through a named list reference
+00634ec0	100.0	700	5	/O2 /Gy /arch:SSE2	improved from no score: MATCH; packet, record and timer objects with inline setters; one no-code barrier fixes the packet address before its first store

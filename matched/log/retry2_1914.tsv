@@ -1,0 +1,3 @@
+0058e410	100.0	60	1	default	improved from 27.4%: MATCH; removed the align(8) on the cache iterator local, that alone restored the function-wide zero register
+00ad22b0	100.0	-	5	/O2 /Gy /GS- /EHs-c-	improved from 9.2%: MATCH; step info through a TimeStep reference, one add through a float reference, no-code pointer joins and barriers for the x87 operand order
+00998210	100.0	78	2	/O2 /Gy (1310)	improved from 27.8%: MATCH; shape of matched sister 009985f0 (one res, one common tail), id passed to the create call, sub id read into its own local

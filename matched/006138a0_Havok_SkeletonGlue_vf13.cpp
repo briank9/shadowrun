@@ -1,6 +1,7 @@
-// STATUS: 98.4%
+// STATUS: MATCH
 // FUNCTION: 0x006138a0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// NOTE: J4 (zero through a barrier in both arms) makes no code; it keeps the 64-bit property zero inside the loop.
 
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
@@ -28,10 +29,15 @@ struct Arg1 {
     char pad0[0x154];
     World* world;
 };
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
+__forceinline int J4(int x) { int r; if (x) { _ReadWriteBarrier(); r = 0; } else { _ReadWriteBarrier(); r = 0; } return r; }
+__forceinline unsigned __int64 Mk(unsigned lo, unsigned hi) { return ((unsigned __int64)hi << 32) | lo; }
+union PropertyValue { struct { unsigned lo, hi; }; __forceinline PropertyValue(void* p, int h) { lo = (unsigned)p; hi = h; } unsigned __int64 m_data; __forceinline PropertyValue(void* p) { m_data = (unsigned)p; } };
 struct Entity {
     char pad0[0x2c];
     unsigned int filter;
-    void SetOwner(int a, void* owner, int b);
+    void addProperty(unsigned key, PropertyValue value);
     void SetPos(const Vec4* p);
     void SetRot(const Vec4* q);
 };
@@ -57,16 +63,16 @@ struct Quat {
 
 void SkeletonGlue::vf13(Arg1* a, Target* b) {
     InitGlue_619b90(a, b);
-    if (m_count <= 0)
-        return;
+    if (m_count <= 0) return; {
 
     unsigned int filter = (m_entities[0]->filter & 0x1fu) | ((unsigned int)b->id << 16);
     Pose* pose = b->sub.GetPose();
 
     for (int i = 0; i < m_count; ++i) {
         Entity* ent = m_entities[i];
+        int z = J4((int)filter);
         ent->filter = filter;
-        ent->SetOwner(0, this, 0);
+        ent->addProperty(z, PropertyValue(this, z));
 
         const Mat48* m = &pose->mats[m_boneIndices[i]];
         Vec3 pos;
@@ -87,5 +93,6 @@ void SkeletonGlue::vf13(Arg1* a, Target* b) {
         if (m_addToWorld) {
             a->world->AddEntity(ent, 1);
         }
+    }
     }
 }

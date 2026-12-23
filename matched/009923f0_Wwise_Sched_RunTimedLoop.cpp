@@ -1,8 +1,8 @@
-// STATUS: 72.2%
+// STATUS: MATCH
 // TARGET: 0x009923f0
 // FUNCTION: 0x009923f0
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /QIfist
+// FLAGS: /O2 /Gy
 // NAME: Wwise::Sched_RunTimedLoop
 
 struct CRITICAL_SECTION {
@@ -28,10 +28,14 @@ extern "C" {
     __declspec(dllimport) int __stdcall QueryPerformanceCounter(LARGE_INTEGER* lpPerformanceCount);
 }
 
+static const double kFrameScale = 1024.0 / 48000.0 * 1000.0;
 struct AudioMgr {
     unsigned char pad00[0x78];
     unsigned int frameCount;
     void ExpireTimers();
+    void Tick() { ++frameCount; }
+    unsigned int Tick2() { return ++frameCount; }
+    int GetMs() const { return (int)(frameCount * kFrameScale); }
 };
 
 struct SlotMgrA { void Apply(unsigned int frame); };
@@ -54,8 +58,8 @@ int Audio_UpdateAndFinish(int h);
 void Audio_FlushPendingPool();
 void Profiler_RecordTimedEvent();
 
-static const double kFrameScale = 1.0 / 60.0 * 1000.0;
 
+__forceinline void StopA() { LARGE_INTEGER endTime; QueryPerformanceCounter(&endTime); g_totalTime.QuadPart += endTime.QuadPart - g_startTime.QuadPart; }
 struct SchedObj {
     void ProcessCommandQueue();
     void RunTimedLoop();
@@ -65,8 +69,7 @@ void SchedObj::RunTimedLoop() {
     EnterCriticalSection(&g_cs);
     QueryPerformanceCounter(&g_startTime);
     ProcessCommandQueue();
-    int h = Audio_GetOrCreateSingleton();
-    while (h != 0) {
+    int h = Audio_GetOrCreateSingleton(); while (h != 0) {
         g_audioMgr->ExpireTimers();
         if (g_callback != 0) {
             g_callback();
@@ -83,15 +86,10 @@ void SchedObj::RunTimedLoop() {
         w_EnterCriticalSection();
         Audio_FlushPendingPool();
         w_LeaveCriticalSection();
-        AudioMgr* mgr = g_audioMgr;
-        volatile unsigned int* pfc = &mgr->frameCount;
-        unsigned int fc = *pfc + 1;
-        *pfc = fc;
-        g_frameMs = (int)((double)(*pfc) * kFrameScale);
+        g_frameMs = (int)(g_audioMgr->Tick2() * kFrameScale);
+
     }
-    LARGE_INTEGER endTime;
-    QueryPerformanceCounter(&endTime);
-    g_totalTime.QuadPart += endTime.QuadPart - g_startTime.QuadPart;
+    StopA();
     LeaveCriticalSection(&g_cs);
     Profiler_RecordTimedEvent();
 }

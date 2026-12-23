@@ -1,0 +1,3 @@
+005c7950	100.0	289	5	default	improved from 88.0%: MATCH; the owner handle is a class whose inline operator=(T* p) does if (p) h = p->handle; else h = 0; that keeps the second null test
+00990b20	100.0	78	7	/O2 /Gy (1310)	improved from 35.8%: MATCH; RemoveItem as its own inline, Erase inline taking cur and prev by const reference and returning the next node
+00a5f480	59.9	-	2	/O2 /Gy /GS- /EHs-c-	improved from 16.4%: stock castRayWithCollector with both static helpers in the file; left: helper argument in edx instead of ecx and one lea/fld order; probably VS2005 RTM like 00a5eb70 (that compiler is not installed here)
