@@ -1,62 +1,85 @@
-// TARGET: 0x005fa840
-// FUNCTION: 0x005fa840
-// FLAGS: /O2 /Gy /arch:SSE2
-// NAME: FUN_005fa840
+// STATUS: MATCH
+#include <math.h>
 
-struct Vec4 { float x, y, z, w; };
-struct SubObj {
-    unsigned char pad00[0x18];
-    unsigned char* items; // 0x18
+struct Vec3 {
+  float x, y, z;
+  Vec3() {}
+  Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+  Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
+  float Length() const { return sqrtf(x * x + y * y + z * z); }
 };
-struct MgrPtr {
-    SubObj* sub;
+
+struct Polar {
+  float yaw, pitch, dist;
+  Polar* ComputeDistance(const Vec3& from, const Vec3& to);   // 0x5ea290
 };
-struct World {
-    unsigned char pad00[0x3c0];
-    MgrPtr* mgr; // 0x3c0
+
+struct Octant {
+  int v;
+  Octant(int x) : v(x) {}
+  int ToOctant(const Polar* a, Octant* out);   // 0x5efdb0
 };
-extern World* g_world;
+
+struct Dir {
+  int v;
+  Dir(int x) : v(x) {}
+  int Wrap_AngleQuantizeDirection(float* p);   // 0x608d20
+};
+
+struct Block {   // 900 bytes
+  Block(const Block& o);   // 0x5d1e00
+  int Rule_ResolveDamageCode(int a, const void* b);   // 0x5e7760
+  char d[900];
+};
+
+struct Cell {    // 0xd0 bytes
+  Cell(const Cell& o);     // 0x5f9bf0
+  int Wrap_Forward00608d60(int a1, int a2, int a3, int a4);   // 0x5e8660
+  int d[0xd0 / 4];
+};
+
+struct NodeTable {
+  char pad[0x18];
+  Block* blocks;   // +0x18
+  char pad1c[8];
+  Cell* cells;     // +0x24
+};
+struct World { NodeTable* tbl; };
+struct Game { char pad[0x3c0]; World* world; };
+extern Game* g_game;
 
 struct Grid {
-    unsigned char pad00[0x14];
-    int dimX;           // 0x14
-    int pad18;
-    int dimY;           // 0x1c
-    unsigned short* ids;// 0x20
-
-    void getPos(int x, int y, int z, Vec4* out);
+  char pad_0[0x14];
+  int w;          // +0x14
+  int pad_18;
+  int h;          // +0x1c
+  short* blockIdx;  // +0x20
+  int pad_24;
+  short* cellIdx;   // +0x28
+  void ComputeCellBounds(int ix, int iy, int iz, Vec3* out);   // 0x5dafd0
 };
 
-struct IterCtx {
-    unsigned char pad[0x380];
-    IterCtx(const void* info);
-    int find(int a, int b);
+struct Unit {
+  char pad_0[4];
+  int id;     // +0x04
+  char pad_8[0xc];
+  Vec3 pos;   // +0x14
 };
 
-struct OutItem {
-    int pad00;
-    int id; // 0x04
-    int pad08[3];
-    float x, y, z; // 0x14, 0x18, 0x1c
-};
-
-void FUN_005fa840(Grid* g, int idx, int a, int b, OutItem* item) {
-    unsigned short id = g->ids[idx];
-    if (id == 0xffff || item->id == -1) {
-        return;
+// FUNCTION: 005fa840
+float FUN_005fa840(Grid& g, int idx, Unit* from, Unit* to, const void* a, int b)
+{
+  short bi = g.blockIdx[idx];
+  if (bi != -1 && to->id != -1) {
+    Block blk(g_game->world->tbl->blocks[bi]);
+    if (blk.Rule_ResolveDamageCode(b, a) != -1) {
+      int w = g.w;
+      int wh = g.h * w;
+      Vec3 c;
+      g.ComputeCellBounds(idx % w, idx / wh, (idx % wh) / w, &c);
+      float d = (float)((c - to->pos).Length() + fabsf(c.y - to->pos.y) * 2.0);
+      return (float)(5000.0 - 2.0 * d - (from->pos - c).Length());
     }
-    const void* info = g_world->mgr->sub->items + (int)(short)id * 0x384;
-    IterCtx ctx(info);
-    if (ctx.find(a, b) == -1) {
-        return;
-    }
-    int layer = b / (g->dimX * g->dimY);
-    int rem = b % (g->dimX * g->dimY);
-    int y = rem / g->dimX;
-    int x = a % g->dimX;
-    Vec4 pos;
-    g->getPos(x, layer, y, &pos);
-    item->x = (float)((double)pos.x + (double)item->x);
-    item->y = (float)((double)pos.y + (double)item->y);
-    item->z = (float)((double)pos.z + (double)item->z);
+  }
+  return -1.0f;
 }

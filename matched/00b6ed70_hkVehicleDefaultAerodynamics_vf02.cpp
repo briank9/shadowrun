@@ -1,90 +1,123 @@
-// FUNCTION: 0x00b6ed70
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHsc /MT
-
-struct __declspec(align(16)) hkVec4 {
-    float x, y, z, w;
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// hkpVehicleDefaultAerodynamics::calcAerodynamics (Havok 4.5), stock FPU hkVector4 forms.
+typedef float hkReal;
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct hkMatrix3;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    hkReal& operator()(int i) { return (&x)[i]; }
+    const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void setZero4() { x = y = z = w = 0; }
+    __forceinline void setMul4(hkReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+    __forceinline void addMul4(hkReal r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+    __forceinline hkReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+    __forceinline void _setMul3(const hkMatrix3& r, const hkVector4& v);
+    __forceinline void setRotatedDir(const hkMatrix3& r, const hkVector4& v) { _setMul3(r, v); }
+    __forceinline void _setMul3F(const hkMatrix3& r, const hkVector4& v);
+    __forceinline void _setMul3U(const hkMatrix3& r, const hkVector4& v);
+};
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
+    const hkReal& operator()(int r, int c) const { return (&m_col0)[c](r); }
+    const hkVector4& getColumn(int i) const { return (&m_col0)[i]; }
+};
+typedef hkMatrix3 hkRotation;
+__forceinline void hkVector4::_setMul3(const hkMatrix3& r, const hkVector4& v)
+{
+    hkReal v0 = v(0);
+    hkReal v1 = v(1);
+    hkReal v2 = v(2);
+    hkVector4& t = *this; /*S3*/
+    for (int i = 0; i < 3; i++) t(i) = r(i,0)*v0 + r(i,1)*v1 + r(i,2)*v2;
+    t(3) = 0;
+}
+__forceinline void hkVector4::_setMul3F(const hkMatrix3& r, const hkVector4& v)
+{
+    hkReal v0 = v(0);
+    hkReal v1 = v(1);
+    hkReal v2 = v(2);
+    hkVector4& t = *this; /*SF*/
+    for (int i = 0; i < 3; i++) t(i) = /*AF*/r(i,0)/*BF*/*v0 + /*CF*/r(i,1)/*DF*/*v1 + /*EF*/J_(&r)->operator()(i,2)/*FF*/*v2;
+    t(3) = 0;
+}
+__forceinline void hkVector4::_setMul3U(const hkMatrix3& r, const hkVector4& v)
+{
+    hkReal v0 = v(0);
+    hkReal v1 = v(1);
+    hkReal v2 = v(2);
+    hkVector4& t = *this; /*SU*/ const hkReal& qz0 = v0; const hkReal& qz1 = v1;
+    for (int i = 0; i < 3; i++) t(i) = /*AU*/r.getColumn(0)(i)/*BU*/*v0 + /*CU*/r(i,1)/*DU*/*v1 + /*EU*/J_(&r(i,2))[0]/*FU*/*v2;
+    t(3) = 0;
+}
+struct hkTransform {
+    hkRotation m_rotation;
+    hkVector4 m_translation;
+    const hkRotation& getRotation() const { return m_rotation; }
+};
+struct hkpMotion {
+    char pad_0[0x10];
+    hkTransform m_transform;   // 0x10
+    char pad_50[0xdc - 0x50];
+    hkReal m_invMass;          // 0xdc
+    hkVector4 m_linearVelocity; // 0xe0
+    hkReal getMass() const;     // 0xaa3900
+};
+struct hkpRigidBody {
+    char pad_0[0xa0];
+    hkpMotion m_motion;        // 0xa0
+    const hkpMotion* getRigidMotion() const { return &m_motion; }
+    const hkTransform& getTransform() const { return m_motion.m_transform; }
+    const hkVector4& getLinearVelocity() const { return m_motion.m_linearVelocity; }
+    hkReal getMass() const { return getRigidMotion()->getMass(); }
+};
+struct hkpVehicleData {
+    char pad_0[0x30];
+    hkRotation m_chassisOrientation; // 0x30
+};
+struct hkpVehicleInstance {
+    char pad_0[0x18];
+    hkpRigidBody* m_chassis;  // 0x18
+    hkpVehicleData* m_data;   // 0x1c
+    hkpRigidBody* getChassis() const { return m_chassis; }
+};
+struct AerodynamicsDragOutput {
+    hkVector4 m_aerodynamicsForce;
+    hkVector4 m_aerodynamicsTorque;
+};
+struct hkReferencedObject {
+    virtual ~hkReferencedObject();
+    unsigned short m_memSizeAndFlags;
+    short m_referenceCount;
+};
+struct hkpVehicleDefaultAerodynamics : hkReferencedObject {
+    virtual void v1();
+    virtual void calcAerodynamics(const hkReal deltaTime, const hkpVehicleInstance* vehicle, AerodynamicsDragOutput& dragInfoOut);
+    virtual hkReal calcAerodynamicDrag(hkReal forwardVelocity) const;
+    virtual hkReal calcAerodynamicLift(hkReal forwardVelocity) const;
+    hkReal m_airDensity;
+    hkReal m_frontalArea;
+    hkReal m_dragCoefficient;
+    hkReal m_liftCoefficient;
+    hkVector4 m_extraGravityws; // 0x20
 };
 
-struct hkMat3 {
-    hkVec4 c0, c1, c2;
-};
+// FUNCTION: 00b6ed70
+void hkpVehicleDefaultAerodynamics::calcAerodynamics(const hkReal deltaTime, const hkpVehicleInstance* vehicle, AerodynamicsDragOutput& dragInfoOut)
+{
+    const hkpRigidBody* chassis = vehicle->getChassis();
+    const hkTransform& chassisTransform = chassis->getTransform();
 
-struct Motion {
-    float __thiscall getInvMass(); // 0xaa3900
-};
+    hkVector4 forwardWS; forwardWS._setMul3F(chassisTransform.getRotation(), vehicle->m_data->m_chassisOrientation.getColumn(1));
+    hkVector4 upWS; upWS._setMul3U(chassisTransform.getRotation(), vehicle->m_data->m_chassisOrientation.getColumn(0));
 
-struct Chassis {
-    int pad0[0xa0 / 4];
-    Motion m_a0;
-    int padA4[(0xb0 - 0xa4) / 4];
-    hkMat3 m_rot; // 0xb0..0xdf
-    int padE0[(0x180 - 0xe0) / 4];
-    hkVec4 m_linearVel; // 0x180
-};
+    const hkReal forwardVelocity = forwardWS.dot3(chassis->getLinearVelocity());
+    const hkReal dragMagnitude = calcAerodynamicDrag(forwardVelocity);
+    const hkReal liftMagnitude = calcAerodynamicLift(forwardVelocity);
 
-struct VehicleData {
-    int pad0[0x30 / 4];
-    hkVec4 m_up;      // 0x30
-    hkVec4 m_forward; // 0x40
-};
-
-struct StepInfo {
-    int pad0[0x18 / 4];
-    Chassis* m_chassis;    // 0x18
-    VehicleData* m_data;   // 0x1c
-};
-
-struct AerodynamicsOut {
-    hkVec4 m_force;  // 0x00
-    hkVec4 m_torque; // 0x10
-};
-
-struct hkVehicleDefaultAerodynamics {
-    virtual void vf00();
-    virtual void vf04();
-    virtual void vf08();
-    virtual float calcDrag(float speed); // 0x0c
-    virtual float calcLift(float speed); // 0x10
-
-    int pad04[7];
-    hkVec4 m_extraGravity; // 0x20
-
-    void vf02(void* a1, StepInfo* info, AerodynamicsOut* out) {
-        Chassis* c = info->m_chassis;
-        VehicleData* d = info->m_data;
-
-        hkVec4 fwd;
-        fwd.x = d->m_forward.x * c->m_rot.c0.x + d->m_forward.y * c->m_rot.c1.x + d->m_forward.z * c->m_rot.c2.x;
-        fwd.y = d->m_forward.x * c->m_rot.c0.y + d->m_forward.y * c->m_rot.c1.y + d->m_forward.z * c->m_rot.c2.y;
-        fwd.z = d->m_forward.x * c->m_rot.c0.z + d->m_forward.y * c->m_rot.c1.z + d->m_forward.z * c->m_rot.c2.z;
-
-        hkVec4 up;
-        up.x = d->m_up.x * c->m_rot.c0.x + d->m_up.y * c->m_rot.c1.x + d->m_up.z * c->m_rot.c2.x;
-        up.y = d->m_up.x * c->m_rot.c0.y + d->m_up.y * c->m_rot.c1.y + d->m_up.z * c->m_rot.c2.y;
-        up.z = d->m_up.x * c->m_rot.c0.z + d->m_up.y * c->m_rot.c1.z + d->m_up.z * c->m_rot.c2.z;
-
-        float speed = c->m_linearVel.y * fwd.y + c->m_linearVel.x * fwd.x + c->m_linearVel.z * fwd.z;
-        float drag = calcDrag(speed);
-        float lift = calcLift(speed);
-
-        out->m_force.x = fwd.x * drag + up.x * lift;
-        out->m_force.y = fwd.y * drag + up.y * lift;
-        out->m_force.z = fwd.z * drag + up.z * lift;
-        out->m_force.w = 0.0f * drag + 0.0f * lift;
-
-        float invMass = c->m_a0.getInvMass();
-        out->m_force.x += m_extraGravity.x * invMass;
-        out->m_force.y += m_extraGravity.y * invMass;
-        out->m_force.z += m_extraGravity.z * invMass;
-        out->m_force.w += m_extraGravity.w * invMass;
-
-        out->m_torque.w = 0.0f;
-        out->m_torque.z = 0.0f;
-        out->m_torque.y = 0.0f;
-        out->m_torque.x = 0.0f;
-    }
-};
-
-void anchor(hkVehicleDefaultAerodynamics* a, void* a1, StepInfo* info, AerodynamicsOut* out) {
-    a->vf02(a1, info, out);
+    dragInfoOut.m_aerodynamicsForce.setMul4(dragMagnitude, forwardWS);
+    dragInfoOut.m_aerodynamicsForce.addMul4(liftMagnitude, upWS);
+    hkReal mass = chassis->getMass();
+    dragInfoOut.m_aerodynamicsForce.addMul4(mass, m_extraGravityws);
+    dragInfoOut.m_aerodynamicsTorque.setZero4();
 }

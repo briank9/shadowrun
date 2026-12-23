@@ -1,8 +1,12 @@
-// STATUS: 68.7% Hoisted int min = config->level; before flag checks in Enabled() (up from 45.0%); remaining diffs are 8B Id copy elision and setge vs jl.
+// STATUS: MATCH
+// The id pointer is taken as an unsigned and read volatile at its use: /GS makes no shadow copy of a non-pointer param, so it is loaded late from its own arg slot.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void* operator new(unsigned int size, int align);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;
+void ExtUseW(const wchar_t**); struct Id; void ExtUseV(void*); struct IdP { const Id* p; };
 int CheckBreak(const wchar_t* message);
+struct Id; void ExtUse(Id*);
 
 struct StrBuf {
     char* data;
@@ -28,10 +32,13 @@ struct LogChannel {
     LogConfig* config;
     int level, flags;
     LogChannel(int on, const char* name);
-    int Enabled() {
-        int min = config->level;
-        if (!(config->a || config->b || config->c)) return false;
-        return level >= min;
+    __forceinline bool Enabled() const {
+        LogConfig* o = config;
+        if (o->a || o->b || o->c) {
+            int lv = o->level;
+            if (level >= lv) return true;
+        }
+        return false;
     }
 };
 extern LogChannel* g_botAdded;
@@ -85,21 +92,46 @@ struct botPlayer {
     char pad550[0x568 - 0x550];
 
     void PlayerAdded(int*);
-    void SetId(const Id& value) {
+    void SetIdR(const Id& value) {
         id = value;
+        Notify(&g_nullId);
+    }
+    void SetIdV(Id v) {
+        id = v;
+        if (0) ExtUse(&v);
+        Notify(&g_nullId);
+    }
+    void SetIdT(const Id& v) {
+        Id t = v;
+        id = t;
+        if (0) ExtUse(&t);
+        Notify(&g_nullId);
+    }
+    void SetIdU(const Id& v) {
+        Id t = v;
+        if (0) ExtUse(&t);
+        id.low = t.low;
+        id.high = t.high;
+        Notify(&g_nullId);
+    }
+    void SetId2(const Id& value) {
+        id = value;
+        Id saved = id;
+        if (0) ExtUse(&saved);
         Notify(&g_nullId);
     }
 };
 
 // FUNCTION: 008fbd40
-botPlayer* CreateBot(const PlayerIdentifier* player, const wchar_t* name, const Id* id, int index) {
+botPlayer* CreateBot(const PlayerIdentifier* player, const wchar_t* name, unsigned id, int index) {
+    const wchar_t* nm = name;
+    if (0) ExtUseW(&nm);
     botPlayer* bot = new (4) botPlayer(g_playerClass);
     const Id* pid = player;
     bot->player = *pid;
-    bot->flag = false;
+    { bool& q = bot->flag; q = false; }
     bot->SetName(name);
-    Id copy = *id;
-    bot->SetId(copy);
+    bot->SetIdT(*(const Id*)*(volatile unsigned*)&id);
 
     LogChannel* channel = g_botAdded;
     if (!channel) {
@@ -113,10 +145,10 @@ botPlayer* CreateBot(const PlayerIdentifier* player, const wchar_t* name, const 
         LogUnlock();
     }
     if (channel->Enabled())
-        LogPrint(channel, "%S,%d", name, index);
+        LogPrint(channel, "%S,%d", nm, index);
     {
         NetworkGuard lock;
-        bot->PlayerAdded(&g_network->players);
+        bot->PlayerAdded(J_(&g_network->players));
     }
     bot->index = index;
     bot->Init(0);
