@@ -1,5 +1,5 @@
-// STATUS: 37.3% - handle copy written with volatile only on the accesses that need it (resolver form of matched siblings); handle copy written with volatile only on the accesses that need it (resolver form of matched siblings)
-// FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// STATUS: MATCH (/MD for the memmove_s IAT call; no align(8) on CacheIter: the and esp,-8 comes from the __int64 compare and frees ebp; plain HandleEntry copy with volatile e; end() read before begin())
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>
@@ -84,13 +84,13 @@ extern HandleEntry g_HandleTable[];
 __forceinline Obj* Resolve(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
   Obj* o = q->obj;
   unsigned t = q->tag;
-  HandleEntry e;
   unsigned hh = h;
+  volatile HandleEntry e;
   e.obj = o;
   e.tag = t;
-  unsigned __int64 a = ((volatile HandleEntry&)e).tag;
+  unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return ((volatile HandleEntry&)e).obj;
+  if (a == b) return e.obj;
   return 0;
 }
 
@@ -107,11 +107,12 @@ struct Owner {
 
 // FUNCTION: 00786780
 void Owner::Rebuild() {
-  for (ItemVec::iterator it = items.begin(), e = items.end(); it != e; ++it)
+  ItemVec::iterator e = items.end();
+  for (ItemVec::iterator it = items.begin(); it != e; ++it)
     Mem_FreeOrRelease(*it, DAT_011e86d8);
   items.clear();
   Obj* self = Resolve(&g_HandleTable[handle & 0xffff], handle);
-  __declspec(align(8)) CacheIter ci(&g_world->cache);
+  CacheIter ci(&g_world->cache);
   ci.Reset();
   for (Entry* en = ci.Next(); en != 0; en = ci.Next()) {
     ci.Release();
