@@ -1,72 +1,31 @@
-// FUNCTION: 00b68890 ?vf06@hkVehicleRaycastWheelCollide@@SGXPAU1@PAM@Z
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-
-struct hkVec4 {
-    float x, y, z, w;
+// DOES: [Physics] Works out the box around all wheel rays of a vehicle: smallest and largest corner of the suspension hard points and the ray end points of every wheel.
+// NAME: hkpVehicleRaycastWheelCollide::calcWheelsAABB
+typedef float hkReal;
+struct __declspec(align(16)) hkVector4 {
+  hkReal x, y, z, w;
+  __forceinline void setMin4(const hkVector4& a, const hkVector4& b) { x = a.x < b.x ? a.x : b.x; y = a.y < b.y ? a.y : b.y; z = a.z < b.z ? a.z : b.z; w = a.w < b.w ? a.w : b.w; }
+  __forceinline void setMax4(const hkVector4& a, const hkVector4& b) { x = a.x > b.x ? a.x : b.x; y = a.y > b.y ? a.y : b.y; z = a.z > b.z ? a.z : b.z; w = a.w > b.w ? a.w : b.w; }
 };
-
-struct hkWheelData {
-    char pad00[0x30];
-    hkVec4 m_30;
-    hkVec4 m_40;
-    char pad50[0x70];
+struct hkAabb { hkVector4 m_min; hkVector4 m_max; };
+template <typename T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags; __forceinline T& operator[](int i) { return m_data[i]; } __forceinline const T& operator[](int i) const { return m_data[i]; } };
+struct hkpVehicleData { char pad0[0x20]; signed char m_numWheels; };
+struct hkpVehicleInstance {
+  struct WheelInfo { hkVector4 m_contactPoint[3]; hkVector4 m_hardPointWs; hkVector4 m_rayEndPointWs; char pad50[0x70]; };   // size 0xc0
+  char pad0[0x1c]; hkpVehicleData* m_data; char pad20[0x28]; hkArray<WheelInfo> m_wheelsInfo;   // +0x48
 };
-
-struct hkVehicleData {
-    char pad00[0x20];
-    signed char m_numWheels;
-};
-
-struct hkVehicleRaycastWheelCollide {
-    char pad00[0x1c];
-    hkVehicleData* m_data;
-    char pad20[0x28];
-    hkWheelData* m_wheels;
-
-    static void __stdcall vf06(hkVehicleRaycastWheelCollide* self, float* out);
-};
-
-__forceinline float hkMinF(float a, float b) {
-    return (b <= a) ? b : a;
-}
-
-__forceinline float hkMaxF(float a, float b) {
-    return (a <= b) ? b : a;
-}
-
-void __stdcall hkVehicleRaycastWheelCollide::vf06(hkVehicleRaycastWheelCollide* self, float* out) {
-    const hkWheelData* w = self->m_wheels;
-    out[0] = hkMinF(w[0].m_30.x, w[0].m_40.x);
-    out[1] = hkMinF(w[0].m_30.y, w[0].m_40.y);
-    out[2] = hkMinF(w[0].m_30.z, w[0].m_40.z);
-    out[3] = hkMinF(w[0].m_30.w, w[0].m_40.w);
-
-    out[4] = hkMaxF(w[0].m_30.x, w[0].m_40.x);
-    out[5] = hkMaxF(w[0].m_30.y, w[0].m_40.y);
-    out[6] = hkMaxF(w[0].m_30.z, w[0].m_40.z);
-    out[7] = hkMaxF(w[0].m_30.w, w[0].m_40.w);
-
-    int n = self->m_data->m_numWheels;
-    for (int i = 1; i < n; ++i) {
-        out[0] = hkMinF(out[0], w[i].m_40.x);
-        out[1] = hkMinF(out[1], w[i].m_40.y);
-        out[2] = hkMinF(out[2], w[i].m_40.z);
-        out[3] = hkMinF(out[3], w[i].m_40.w);
-
-        out[0] = hkMinF(out[0], w[i].m_30.x);
-        out[1] = hkMinF(out[1], w[i].m_30.y);
-        out[2] = hkMinF(out[2], w[i].m_30.z);
-        out[3] = hkMinF(out[3], w[i].m_30.w);
-
-        out[4] = hkMaxF(out[4], w[i].m_40.x);
-        out[5] = hkMaxF(out[5], w[i].m_40.y);
-        out[6] = hkMaxF(out[6], w[i].m_40.z);
-        out[7] = hkMaxF(out[7], w[i].m_40.w);
-
-        out[4] = hkMaxF(out[4], w[i].m_30.x);
-        out[5] = hkMaxF(out[5], w[i].m_30.y);
-        out[6] = hkMaxF(out[6], w[i].m_30.z);
-        out[7] = hkMaxF(out[7], w[i].m_30.w);
-    }
+struct hkpVehicleRaycastWheelCollide { virtual void calcWheelsAABB(const hkpVehicleInstance* vehicle, hkAabb& aabbOut); };
+// FUNCTION: 00b68890
+void hkpVehicleRaycastWheelCollide::calcWheelsAABB(const hkpVehicleInstance* vehicle, hkAabb& aabbOut)
+{
+  aabbOut.m_min.setMin4(vehicle->m_wheelsInfo[0].m_hardPointWs, vehicle->m_wheelsInfo[0].m_rayEndPointWs);
+  aabbOut.m_max.setMax4(vehicle->m_wheelsInfo[0].m_hardPointWs, vehicle->m_wheelsInfo[0].m_rayEndPointWs);
+  for (int w_it = 1; w_it < vehicle->m_data->m_numWheels; w_it++) {
+    const hkpVehicleInstance::WheelInfo& wheel_info = vehicle->m_wheelsInfo[w_it];
+    aabbOut.m_min.setMin4(aabbOut.m_min, wheel_info.m_rayEndPointWs);
+    aabbOut.m_min.setMin4(aabbOut.m_min, wheel_info.m_hardPointWs);
+    aabbOut.m_max.setMax4(aabbOut.m_max, wheel_info.m_rayEndPointWs);
+    aabbOut.m_max.setMax4(aabbOut.m_max, wheel_info.m_hardPointWs);
+  }
 }
