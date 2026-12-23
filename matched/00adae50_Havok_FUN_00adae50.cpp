@@ -1,132 +1,153 @@
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-// TARGET: 0x00adae50
-// STATUS: 9.3% - timer read placed after a barrier as in the matched monitor-stream siblings
-// FUNCTION: 0x00adae50
-// FLAGS: /O2 /Gy
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc
 // NAME: Havok_FUN_00adae50
-
 #include <intrin.h>
-#pragma intrinsic(__rdtsc)
+#pragma intrinsic(__rdtsc, _ReadWriteBarrier)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tlsMonitorStream;
 
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-static unsigned long g_tlsIdx;
-
-struct TimerBuf {
-    int pad00;
-    unsigned char* cur; // 0x04
-    int pad08;
-    unsigned char* end; // 0x0c
+struct TimerCommand {
+    const char* name;
+    unsigned time;
+    __forceinline void setTime() { _ReadWriteBarrier(); volatile unsigned lo = (unsigned)__rdtsc(); time = lo; }
 };
-
-struct Elem {
-    unsigned short type; // 0x00
+struct TimerCommand2 : TimerCommand {
+    int pad;
+    const char* name2;
 };
-
-struct Item {
-    Elem* elem;           // 0x00
-    unsigned int f04;     // 0x04
-    unsigned int f08;     // 0x08
-    unsigned int f0c;     // 0x0c
-    unsigned int f10;     // 0x10
-    unsigned short f14;   // 0x14
-    unsigned short f16;   // 0x16
-    unsigned short idxA;  // 0x18
-    unsigned short idxB;  // 0x1a
+struct TimerCommand1 : TimerCommand {
+    int pad;
 };
-
-struct Inner {
-    void* f00;        // 0x00
-    int pad04;
-    unsigned char* base; // 0x08
-    int* outPtr;      // 0x0c
-    int outLimit;     // 0x10
-    int count;        // 0x14
-    Item items[1];    // 0x18
+struct MonitorStream {
+    int pad0;
+    char* cur;
+    int pad8;
+    char* end;
+    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
 };
-
-struct Arg1 {
-    int pad00[4];
-    Inner* inner;     // 0x10
-    int pad14;
-    unsigned char flag; // 0x18
-};
-
-struct OutCtx {
-    unsigned char pad00[0x50];
-    unsigned char pad50[0x30];
-    void* pA;         // +0x30 (0x80)
-    void* pB;         // +0x34 (0x84)
-    unsigned int f38; // +0x38 (0x88)
-    unsigned int f3c; // +0x3c (0x8c)
-    int pad40[2];
-    unsigned int f48; // +0x48 (0x98)
-    unsigned int f4c; // +0x4c (0x9c)
-    unsigned int iA;  // +0x50 (0xa0)
-    unsigned int iB;  // +0x54 (0xa4)
-    unsigned int f58; // +0x58 (0xa8)
-};
-
-extern "C" {
-    void hkSolveSpecial(Elem* e, void* ctx, unsigned int flag, int** ppOut); // 0xbf06c0
-    void hkSolveGeneral(Elem* e, unsigned int flag, void* ctx, int** ppOut); // 0xbe6010
-    void hkFinishStep(int a, Arg1* b, Arg1* c, int d, void* e);              // 0xbd9cb0
+__forceinline void TimerBeginList(const char* n, const char* n2, volatile unsigned& lo) {
+    MonitorStream& s = MonitorStream::getInstance();
+    TimerCommand2* h = (TimerCommand2*)s.cur;
+    if (h < (TimerCommand2*)s.end) {
+        h->name = n;
+        h->name2 = n2;
+        _ReadWriteBarrier(); lo = (unsigned)__rdtsc(); h->time = lo;
+        s.cur = (char*)(h + 1);
+    }
+}
+__forceinline void TimerEnd(const char* n) {
+    MonitorStream& s = MonitorStream::getInstance();
+    TimerCommand1* h = (TimerCommand1*)s.cur;
+    if (h < (TimerCommand1*)s.end) {
+        h->name = n;
+        h->setTime();
+        s.cur = (char*)(h + 1);
+    }
 }
 
-void Havok_FUN_00adae50(void* baseCtx, void* unused, Arg1* arg, void* lastArg) {
-    TimerBuf* tb = (TimerBuf*)TlsGetValue(g_tlsIdx);
-    if (tb->cur < tb->end) {
-        *(const char**)tb->cur = "TtStep";
-        *(const char**)(tb->cur + 12) = "StSolve";
-        _ReadWriteBarrier();
-        unsigned ts = (unsigned)__rdtsc();
-        *(unsigned*)(tb->cur + 4) = ts;
-        tb->cur += 16;
-    }
+struct hkBool { char m_bool; };
+__forceinline hkBool MakeBool(bool b) { hkBool t; t.m_bool = b; return t; }
 
-    Inner* in = arg->inner;
-    int limit = in->outLimit;
-    unsigned char* base = in->base;
-    int* outPtr = in->outPtr;
-    unsigned char* ctx = (unsigned char*)baseCtx + 0x50;
-    bool active = (arg->flag != 0 && in->f00 != 0);
+struct hkpConstraintAtom { unsigned short m_type; };       // 0x16 = simple contact
+struct hkpJacobianSchema { float m_header; int m_offset; };
+struct hkpConstraintQueryOut { hkpJacobianSchema* m_jacobianSchemas; };
+struct hkpVelocityAccumulator { char data[0x80]; };
+struct hkpConstraintQueryIn {
+    char pad_0[0x30];
+    hkpVelocityAccumulator* m_bodyA;         // +0x30
+    hkpVelocityAccumulator* m_bodyB;         // +0x34
+    void* m_transformA;                      // +0x38
+    void* m_transformB;                      // +0x3c
+    int pad_40[2];
+    void* m_constraintInstance;              // +0x48
+    void* m_constraintRuntime;               // +0x4c
+    unsigned m_accumulatorAIndex;            // +0x50
+    unsigned m_accumulatorBIndex;            // +0x54
+    void* m_constraintRuntimeInMainMemory;   // +0x58
+};
+struct ThreadStructure { char pad_0[0x50]; hkpConstraintQueryIn m_constraintQueryIn; };
 
-    for (int i = 0; i < in->count; ++i) {
-        Item* it = &in->items[i];
-        *(unsigned*)(ctx + 0x38) = it->f0c;
-        *(unsigned*)(ctx + 0x3c) = it->f10;
-        *(unsigned char**)(ctx + 0x30) = base + ((unsigned)it->idxA << 7);
-        *(unsigned char**)(ctx + 0x34) = base + ((unsigned)it->idxB << 7);
-        *(unsigned*)(ctx + 0x50) = it->idxA;
-        *(unsigned*)(ctx + 0x54) = it->idxB;
-        *(unsigned*)(ctx + 0x48) = it->f04;
-        *(unsigned*)(ctx + 0x4c) = it->f08;
-        *(unsigned*)(ctx + 0x58) = it->f08;
-        if (it->elem->type == 0x16) {
-            hkSolveSpecial(it->elem, ctx, 1, &outPtr);
+struct AtomInfo {                            // 0x1c bytes
+    hkpConstraintAtom* m_atoms;
+    void* m_constraintInstance;
+    void* m_runtime;
+    void* m_transformA;
+    void* m_transformB;
+    unsigned short m_atomsSize;
+    unsigned short m_pad16;
+    unsigned short m_accumulatorIndexA;
+    unsigned short m_accumulatorIndexB;
+};
+struct TaskHeader {
+    void* m_next;
+    int m_pad4;
+    hkpVelocityAccumulator* m_accumulators;
+    hkpJacobianSchema* m_schemas;
+    hkpJacobianSchema* m_schemasEnd;
+    int m_numAtomInfos;
+};
+struct Task : TaskHeader { AtomInfo m_atomInfos[1]; };
+struct BuildJacobiansJob {
+    char pad_0[0x10];
+    Task* m_task;                            // +0x10
+    int pad_14;
+    bool m_schemasFollow;                    // +0x18
+};
+struct JobQueue {
+    int finishJobAndGetNextJob(int a, BuildJacobiansJob* job, BuildJacobiansJob* next, int b, int c);
+};
+void hkSimpleContactConstraintDataBuildJacobian(hkpConstraintAtom* atom, const hkpConstraintQueryIn& in, hkBool writeHeaderSchema, hkpConstraintQueryOut& out);   // 0xbf06c0
+void hkSolverBuildJacobianFromAtoms(hkpConstraintAtom* atoms, int sizeOfAllAtoms, const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out);   // 0xbe6010
+
+// FUNCTION: 00adae50
+void hkCpuBuildJacobiansJob(ThreadStructure* tl, JobQueue* queue, BuildJacobiansJob* job, int arg)
+{
+    union { unsigned lo; hkpConstraintQueryOut out; } u;
+    TimerBeginList("LtIntegrate", "StBuildJac", u.lo);
+    {
+        Task* task = job->m_task;
+        hkpConstraintQueryOut& out = u.out;
+        hkpConstraintQueryIn& in = tl->m_constraintQueryIn;
+        struct { void* next; int pad4; hkpVelocityAccumulator* accumulators; hkpJacobianSchema* schemas; hkpJacobianSchema* schemasEnd; int numInfos; AtomInfo* infos; } h;
+        h.numInfos = task->m_numAtomInfos;
+        h.infos = task->m_atomInfos;
+        h.accumulators = task->m_accumulators;
+        h.schemas = task->m_schemas;
+        h.schemasEnd = task->m_schemasEnd;
+        bool addGoto = job->m_schemasFollow && task->m_next != 0;
+        out.m_jacobianSchemas = h.schemas;
+        for (unsigned i = 0; (int)i < h.numInfos; i++) {
+            const AtomInfo* cur = h.infos;
+            h.infos++;
+            const AtomInfo& info = *cur;
+            in.m_transformA = info.m_transformA;
+            in.m_transformB = info.m_transformB;
+            in.m_bodyA = h.accumulators + info.m_accumulatorIndexA;
+            in.m_bodyB = h.accumulators + info.m_accumulatorIndexB;
+            in.m_accumulatorAIndex = info.m_accumulatorIndexA;
+            in.m_accumulatorBIndex = info.m_accumulatorIndexB;
+            in.m_constraintInstance = info.m_constraintInstance;
+            in.m_constraintRuntime = info.m_runtime;
+            in.m_constraintRuntimeInMainMemory = info.m_runtime;
+            int size = cur->m_atomsSize;
+            hkpConstraintAtom* atoms = cur->m_atoms;
+            if (atoms->m_type == 0x16)
+                hkSimpleContactConstraintDataBuildJacobian(atoms, in, MakeBool(true), out);
+            else
+                hkSolverBuildJacobianFromAtoms(atoms, size, in, out);
+        }
+        if (!addGoto) {
+            *(int*)out.m_jacobianSchemas = 0;
         } else {
-            hkSolveGeneral(it->elem, it->f14, ctx, &outPtr);
+            hkpJacobianSchema* s = out.m_jacobianSchemas;
+            int off = (int)h.schemasEnd - (int)s;
+            if (off > 0) {
+                s->m_offset = off;
+                s->m_header = s->m_header + 1.1920928955078125e-7f;
+                *(char*)s = 2;
+            }
         }
     }
-
-    if (!active) {
-        *outPtr = 0;
-    } else {
-        int diff = limit - (int)outPtr;
-        if (diff > 0) {
-            *(float*)outPtr = (float)(*(float*)outPtr + 0.0);
-            outPtr[1] = diff;
-            *(unsigned char*)outPtr = 2;
-        }
-    }
-
-    tb = (TimerBuf*)TlsGetValue(g_tlsIdx);
-    if (tb->cur < tb->end) {
-        *(const char**)tb->cur = "Et";
-        _ReadWriteBarrier();
-        unsigned ts = (unsigned)__rdtsc();
-        *(unsigned*)(tb->cur + 4) = ts;
-        tb->cur += 12;
-    }
-    hkFinishStep(0, arg, arg, 0, lastArg);
+    TimerEnd("lt");
+    queue->finishJobAndGetNextJob(0, job, job, 0, arg);
 }
