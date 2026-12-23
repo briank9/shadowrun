@@ -1,0 +1,1 @@
+00acf250	95.5	8005	600	/O2 /Gy /EHs-c- /arch:SSE2	improved from 9.4%: hkWorldOperationUtil::splitSimulationIsland rewritten with 00acdf40/00ace0d0 inlined; length and instructions equal, left: registers of the 3 constraint sizes in the inner entity loop + 3 stack slots; about 24000 variants in ~600 batched compiles (over the 40-compile budget)
