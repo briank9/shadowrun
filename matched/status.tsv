@@ -22856,7 +22856,7 @@ matched/0064ae20_Netlib_DyconetConnectionIdentifier_ctor_dtor.cpp	3f66ece17372	0
 matched/0064b320_Net_HandleMigrationRequest.cpp	15497b214ecc	0064b320	Net_HandleMigrationRequest	100.0	314
 matched/0064b460_Dyconet_AuthorizeTransaction.cpp	bdfcc8d466e2	0064b460	Dyconet_AuthorizeTransaction	100.0	273
 matched/0064b580_Count_ActiveSessionEntries.cpp	33c5709891b0	0064b580	Count_ActiveSessionEntries	100.0	114
-matched/0064b600_Session_UpdateRecoveryState.cpp	153d870a25ee	0064b600	Session_UpdateRecoveryState	91.8	5021
+matched/0064b600_Session_UpdateRecoveryState.cpp	f5239370db13	0064b600	Session_UpdateRecoveryState	98.7	5021
 matched/0064c9a0_Net_SetTargetBandwidth.cpp	2fea17bc6aa9	0064c9a0	Net_SetTargetBandwidth	100.0	504
 matched/0064cba0_Net_StartBandwidthTest.cpp	81dcb61fc0cc	0064cba0	Net_StartBandwidthTest	29.2	461
 matched/0064cd70_NetList_FindByKey.cpp	c27a872f17f6	0064cd70	NetList_FindByKey	100.0	68
@@ -22912,7 +22912,7 @@ matched/00651230_FUN_00651230.cpp	13ad11719d43	00651230	FUN_00651230	100.0	29
 matched/00651250_List_FreeAllAndMaybeRelease.cpp	2138d117a355	00651250	List_FreeAllAndMaybeRelease	100.0	47
 matched/00651280_Netlib_DyconetRequestBootMessage_vf02.cpp	f84ec413a0a5	00651280	Netlib::DyconetRequestBootMessage::vf02	100.0	32
 matched/006512a0_Netlib_DyconetJoinResponseMessage_vf02.cpp	2cf0a6e52f6d	006512a0	Netlib::DyconetJoinResponseMessage::vf02	100.0	32
-matched/006512c0_Netlib_DyconetConnection_vf06.cpp	3b9d2882f8a5	006512c0	Netlib::DyconetConnection::vf06	47.6	6181
+matched/006512c0_Netlib_DyconetConnection_vf06.cpp	c8d25727a75f	006512c0	Netlib::DyconetConnection::vf06	48.2	6181
 matched/00652af0_Obj_ReleaseIfNonNull.cpp	7507c024dae9	00652af0	Obj_ReleaseIfNonNull	100.0	40
 matched/00652b20_FUN_00652b20.cpp	e8b759be5803	00652b20	FUN_00652b20	100.0	33
 matched/00652b50_FUN_00652b50.cpp	85d9e83821e1	00652b50	FUN_00652b50	100.0	37
@@ -23920,7 +23920,7 @@ matched/0066d790_Conduit_SetConnectionState.cpp	c06b2d8b4f1d	0066d790	Conduit_Se
 matched/0066dbf0_Conduit_Start.cpp	558fbbcb2d13	0066dbf0	Conduit_Start	100.0	246
 matched/0066dcf0_Net_StopConduit.cpp	6de4fc27926b	0066dcf0	Net_StopConduit	100.0	432
 matched/0066dea0_Throttle_CheckInterval.cpp	f959b180a33d	0066dea0	Throttle_CheckInterval	100.0	119
-matched/0066df20_Net_UpdateTimedStep.cpp	cfd37d82f474	0066df20	Net_UpdateTimedStep	30.2	5532
+matched/0066df20_Net_UpdateTimedStep.cpp	185f5b8869e3	0066df20	Net_UpdateTimedStep	91.9	5532
 matched/0066f4c0_Net_ReadTimingStateMsg.cpp	90ff1482ba33	0066f4c0	Net_ReadTimingStateMsg	100.0	4119
 matched/006704e0_FUN_006704e0.cpp	a7f0579d7473	006704e0	FUN_006704e0	100.0	27
 matched/00670500_StrBuf64_SetCopy.cpp	0a8669474b38	00670500	StrBuf64_SetCopy	100.0	42
@@ -57124,7 +57124,7 @@ matched/00b11a30_FUN_00b11a30.cpp	3fb1ddd05db0	00b11a30	Havok::FUN_00b11a30	86.5
 matched/00b11cd0_FUN_00b11cd0.cpp	5b3275fa876f	00b11cd0	Havok::FUN_00b11cd0	100.0	470
 matched/00b11eb0_Havok_FUN_00b11eb0.cpp	796a9993ca4e	00b11eb0	Havok_FUN_00b11eb0	100.0	219
 matched/00b11f90_TOI_BisectionSolve.cpp	8c98e07fb0dd	00b11f90	Havok::TOI_BisectionSolve	100.0	470
-matched/00b12170_FUN_00b12170.cpp	06f32c43bf07	00b12170	Havok::FUN_00b12170	16.8	1205
+matched/00b12170_FUN_00b12170.cpp	ae3d8faf6d94	00b12170	Havok::FUN_00b12170	100.0	1205
 matched/00b12630_Havok_FUN_00b12630.cpp	a06510308e90	00b12630	Havok::FUN_00b12630	50.2	4298
 matched/00b13700_Havok_FUN_00b13700.cpp	c4dc42ec34b4	00b13700	Havok::FUN_00b13700	10.0	7170
 matched/00b15310_Havok_FUN_00b15310.cpp	20fe5aaff769	00b15310	Havok_FUN_00b15310	100.0	3
@@ -57135,12 +57135,12 @@ matched/00b15400_Havok_FUN_00b15400.cpp	8d24c161dda1	00b15400	Havok_FUN_00b15400
 matched/00b15430_Havok_FUN_00b15430.cpp	a611fac88c98	00b15430	Havok_FUN_00b15430	100.0	3
 matched/00b15440_Havok_FUN_00b15440.cpp	aa43447bf996	00b15440	Havok_FUN_00b15440	100.0	9
 matched/00b15450_Havok_hk_00b15450.cpp	02b0b4120e80	00b15450	Havok::hk_00b15450	100.0	534
-matched/00b15670_hk_00b15670.cpp	5f9def868ed7	00b15670	Havok::hk_00b15670	12.7	727
+matched/00b15670_hk_00b15670.cpp	58de5e092c0c	00b15670	Havok::hk_00b15670	30.0	727
 matched/00b15950_Obj_CopyThirteenDwords.cpp	a5e1fa2bf28d	00b15950	Obj_CopyThirteenDwords	100.0	85
 matched/00b159b0_Obj_VirtualReset.cpp	39b4b7732566	00b159b0	Obj_VirtualReset	100.0	202
 matched/00b15a80_Havok_FUN_00b15a80.cpp	3c5b72810838	00b15a80	Havok::FUN_00b15a80	96.6	4776
 matched/00b16d30_hk_00b16d30.cpp	e8baba6a6613	00b16d30	Havok::hk_00b16d30	100.0	418
-matched/00b16ee0_FUN_00b16ee0.cpp	b1dd633110cf	00b16ee0	Havok::FUN_00b16ee0	8.9	1637
+matched/00b16ee0_FUN_00b16ee0.cpp	5d8af5153be9	00b16ee0	Havok::FUN_00b16ee0	28.1	1637
 matched/00b17550_Havok_FUN_00b17550.cpp	2d5b27dc1fa8	00b17550	Havok_FUN_00b17550	100.0	1
 matched/00b17560_Havok_FUN_00b17560.cpp	c7c808dd2632	00b17560	Havok_FUN_00b17560	100.0	17
 matched/00b17580_Havok_FUN_00b17580.cpp	3b2fb37dc224	00b17580	Havok_FUN_00b17580	100.0	32
@@ -57157,11 +57157,11 @@ matched/00b17940_Havok_hk_00b17940.cpp	70dfb9ff8d33	00b17940	Havok::hk_00b17940	
 matched/00b17a00_hk_00b17a00.cpp	7ab05b1e6223	00b17a00	Havok::hk_00b17a00	12.0	357
 matched/00b17b70_Pool_PopRecord128.cpp	5dea2ebc19cc	00b17b70	Pool_PopRecord128	100.0	360
 matched/00b17ce0_Obj_AllocAndLinkRecord.cpp	94b2b9e6d0fa	00b17ce0	Obj_AllocAndLinkRecord	100.0	237
-matched/00b17dd0_FUN_00b17dd0.cpp	7245b87770e5	00b17dd0	Havok::FUN_00b17dd0	4.2	1352
+matched/00b17dd0_FUN_00b17dd0.cpp	c92840fe3790	00b17dd0	Havok::FUN_00b17dd0	100.0	1352
 matched/00b18320_FUN_00b18320.cpp	bc191bd4cbad	00b18320	FUN_00b18320	100.0	254
 matched/00b18420_Buf_DrainIntoBlocks.cpp	4898faa87df0	00b18420	Buf_DrainIntoBlocks	100.0	231
 matched/00b18510_Havok_FUN_00b18510.cpp	d938a1c2fc19	00b18510	Havok_FUN_00b18510	100.0	59
-matched/00b18550_FUN_00b18550.cpp	9ebe58ed55c3	00b18550	Havok::FUN_00b18550	5.9	1363
+matched/00b18550_FUN_00b18550.cpp	ebde1ff3c8bf	00b18550	Havok::FUN_00b18550	99.6	1363
 matched/00b18ab0_Havok_hk_00b18ab0.cpp	a876da4b735c	00b18ab0	Havok::hk_00b18ab0	99.4	1721
 matched/00b19170_Havok_FUN_00b19170.cpp	1f164bef0ebc	00b19170	Havok_FUN_00b19170	100.0	32
 matched/00b19190_Havok_FUN_00b19190.cpp	18cf6e5204df	00b19190	Havok_FUN_00b19190	100.0	10
@@ -57187,7 +57187,7 @@ matched/00b19700_Havok_hk_00b19700.cpp	8b9f2d09ed3f	00b19700	Havok::hk_00b19700	
 matched/00b19860_Havok_hk_00b19860.cpp	ef94e16e2cae	00b19860	Havok::hk_00b19860	7.9	179
 matched/00b19920_Havok_hk_00b19920.cpp	31c5893044ec	00b19920	Havok::hk_00b19920	41.1	179
 matched/00b199e0_Havok__hk_00b199e0.cpp	7b5cb4bd6b5d	00b199e0	Havok::hk_00b199e0	100.0	140
-matched/00b19a70_hk_00b19a70.cpp	b061d23924f7	00b19a70	Havok::hk_00b19a70	5.1	607
+matched/00b19a70_hk_00b19a70.cpp	8e3dcffbd698	00b19a70	Havok::hk_00b19a70	11.5	607
 matched/00b19cd0_Havok_hk_00b19cd0.cpp	a4e606876430	00b19cd0	Havok::hk_00b19cd0	100.0	545
 matched/00b19f00_hkMultiThreadedSimulation_vf09.cpp	d0e5f1fe7633	00b19f00	hkMultiThreadedSimulation::vf09	33.7	172
 matched/00b19fb0_ToiQueue_PushEvent.cpp	0c2049360c17	00b19fb0	ToiQueue_PushEvent	100.0	283

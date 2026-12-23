@@ -4,6 +4,16 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2548: retry2 2123,2310,2671,2747,2753,2805: 2 matches, 4 improved
+
+- `for (; --count >= 0; p++)` on the existing count variable keeps the constant 1 in a register across the loop (`mov edx,1; sub edi,edx; add [m],edx`). That is not an RTM sign (00b12170). The RTM sign is `mov r,imm` where SP1 gives `lea r,[r2+n]`.
+- After `*q = tmp`, a store written `(*q)(3) = v` keeps both w stores; `q->w = v` removes the first.
+- In an x87 product, the operand whose symbol was created later is loaded first. Naming one component earlier (`hkReal planeX = s.plane.x;`) flips only that product.
+- Splitting a reused float variable into two swaps two equal-weight stack slots. Declaring an address-taken variable in the outer block stops it sharing a slot.
+- `hkVector4` with a user `operator=` (float copies) but no copy constructor gives `hkTransform` copies as integer moves, with the right slot sharing.
+- Argument evaluation order: named locals for the pointer arguments, declared just before a virtual or function-pointer call, fix the load order (00b16ee0: 275 to 119 differing instructions).
+- Two functions with the same body: one is a file-static noinline function (automatic register convention), the other force-inlines the same helper with constant 0 and a dummy counter. Matching the first nearly solves the second (00b17dd0, 00b18550).
+
 ## PR 2547: retry2 2560,2573,2699,2756: 4 improved
 
 - In-place members (`third.SetCross(a, b)`, `third.Scale(k)`) instead of returned `Vec3` copies shrank the frame from 0x24 to 0x18 and cut the wrong instructions from 275 to 57 (006c9290).
