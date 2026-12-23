@@ -1,0 +1,1 @@
+0096ba50	94.9	5000	24	default	unchanged: first product exact with a.m[i][k]*b.m[k][j] column by column, but the second product then stays wrong (best 33 exact diffs, 2962 of 2968 B, score 85.3, not installed). Named double copies of b.m[1].x and b.m[2].x bring it closest. Seconds and compiles estimated

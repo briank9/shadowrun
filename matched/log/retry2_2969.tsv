@@ -1,0 +1,1 @@
+00666560	100.0	240	5	default	improved from 99.9%: MATCH. Inline Name() with virtual Format(); one no-code use of -1 (both-arm _ReadWriteBarrier) keeps it in ebx. Seconds and compiles estimated

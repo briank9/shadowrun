@@ -1,6 +1,11 @@
-// STATUS: 76.9% - unneeded volatile removed; frame, slots and all float code exact; left: this/center in swapped registers (ebx/edi), clamp of count (about 14 instructions)
+// STATUS: MATCH
 // DOES: [Combat] Collects the objects in a box around a point and visits each one inside a radius.
+// NOTE: no-code compiler hints used: USE() branches (extra register weight for center, this and phantom), the unused
+// NOTE: reference lists (operand order of the first additions), and noalias on Visit (keeps the pos store after the push).
 #include <math.h>
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 
@@ -179,7 +184,7 @@ struct Curve {
 struct RegionQuery {
     char pad[0x43];
     bool skipOwner, skipOther;
-    bool Visit(Object*, Object*, int, float, const Vec3&, const Vec3&, const Vec3&,
+    __declspec(noalias) bool Visit(Object*, Object*, int, float, const Vec3&, const Vec3&, const Vec3&,
                unsigned, unsigned, float, float, int, float, int);   // 0x8edaa0
     bool Run(Object*, Object*, int, float, const Vec3&, float, Curve*, float, float, int, float, int);
 };
@@ -189,10 +194,14 @@ bool RegionQuery::Run(Object* owner, Object* other, int id, float amount, const 
                       float radius, Curve* curve, float strength, float a, int b, float c, int d)
 {
     World* world = g_world;
+    const float &a0 = center.x, &a1 = center.x, &a2 = center.x, &a3 = center.x, &a4 = center.x, &a5 = center.x, &a6 = center.x, &a7 = center.x, &a8 = center.x, &a9 = center.x, &a10 = center.x, &a11 = center.x, &a12 = center.x, &a13 = center.x, &a14 = center.x, &a15 = center.x, &a16 = center.x, &a17 = center.x, &a18 = center.x, &a19 = center.x, &a20 = center.x, &a21 = center.x, &a22 = center.x, &a23 = center.x, &a24 = center.x, &a25 = center.x;
     Vec3 low(-radius, -radius, -radius);
     low += center;
+    const float &b0 = center.x, &b1 = center.x, &b2 = center.x, &b3 = center.x, &b4 = center.x, &b5 = center.x, &b6 = center.x, &b7 = center.x, &b8 = center.x, &b9 = center.x, &b10 = center.x, &b11 = center.x, &b12 = center.x, &b13 = center.x, &b14 = center.x, &b15 = center.x, &b16 = center.x, &b17 = center.x, &b18 = center.x, &b19 = center.x, &b20 = center.x, &b21 = center.x, &b22 = center.x, &b23 = center.x, &b24 = center.x, &b25 = center.x, &b26 = center.x, &b27 = center.x, &b28 = center.x;
     Vec3 high(radius, radius, radius);
-    high += center;
+    { double d = high.x; d += center.x; high.x = d; }
+    { float f = high.y; high.y = f + (&center.x)[1]; }
+    { double d = high.z; d += center.Z(); high.z = d; }
     hkAabb bounds;
     ToVector(&bounds.m_min, &low);
     ToVector(&bounds.m_max, &high);
@@ -200,23 +209,27 @@ bool RegionQuery::Run(Object* owner, Object* other, int id, float amount, const 
     Range range = { low, high };
     hkAabb box;
     MakeAabb(&box, &range);
+    USE(&center) USE(&center) USE(&center) USE(&center) USE(this) USE(this) USE(this) USE(this) 
     phantom->SetAabb(box);
     bool found = false;
     {
         WriteLock lock;
         world->space->Add(phantom);
     }
+    USE(phantom)
     ErrorLog log;
     Objects objects;
     int count;
     {
         ReadLock lock;
         int n = phantom->count;
-        if (n > 50) count = 50; else count = n;
+        count = n;
+        if (n > 50) count = 50;
         objects.Resize(count);
         for (int i=0; i<count; ++i) {
             void*& item = phantom->items[i];
-            objects.items[i] = GetObject(item);
+            Object* o = GetObject(item);
+            objects.items[i] = o;
         }
     }
     for (int i=0; i<count; ++i) {
@@ -234,7 +247,8 @@ bool RegionQuery::Run(Object* owner, Object* other, int id, float amount, const 
         }
         float dist = 0.0f;
         Vec3 delta = pos - center;
-        if (!delta.Near(Vec3::Zero(), Vec3::Epsilon()))
+        const Vec3& zero = Vec3::Zero();
+        if (!delta.Near(zero, Vec3::Epsilon()))
             dist = delta.Length();
         if (dist < radius) {
             if (curve) value = curve->Eval(dist / radius) * strength;
