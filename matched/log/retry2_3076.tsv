@@ -1,0 +1,1 @@
+005ee850	100.0	809	10	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 99.9%: MATCH; whole body moved into a __forceinline member BuildLinksInline(AIMap* map) called by BuildLinks, map reference workaround removed; fixes this/map reload order; constcheck OK
