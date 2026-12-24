@@ -1577,3 +1577,6 @@ hard_1575	00b26970	Havok::Broadphase_CollectBitmaskPairs	573	83.2%, improved fro
 hard_1576	00610040	hkAllCdPointCollector_Dtor	2	1.6%, 4 tries; check.py caps it: the function table says 2 bytes (only push -1), the real function is 125 bytes and this source is byte-exact over all 125 (ported from MATCH sibling 0060d900). Fix the size in the table and this becomes MATCH.
 hard_1577	00bf5d30	Havok::Physics_StepSolverPass	3706	43.1%, 5 tries; 312 instructions differ, insn 67.6%, nearly all in the final loop: stack slots, registers, x87 operand order; frame 0x1e4 instead of 0x1c4)
 hard_1578	0054bab0	Anim_TickTimedState	1940	96.1%, 7 tries; frame, slots, control flow and length right; 10 of 429 instructions wrong: which operand of a product is loaded first in four spots (one element of the matrix product, two of the row scaling)
+hard_1579	00b117e0	Havok::FUN_00b117e0	589	96.1%, improved from 66.6, 5 tries; MATCH
+hard_1580	00ad50d0	Havok_FUN_00ad50d0	822	93.3%, 5 tries; MATCH
+hard_1581	00657ba0	Netlib_ProcessPendingSlots	468	34.0%, 5 tries; 468 vs 468 B; insn 93.6%, 10 rows) g_netSvc read into a local before the cur >= count test (svc load then sits before the entry math, as in the original); left: cur read into ebp at the compare where the original loads eax and copies it to ebp 

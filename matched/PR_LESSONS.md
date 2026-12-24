@@ -4,6 +4,28 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2696: Log and lessons for retry2_3090 (0095bc00 foot IK)
+
+- **The header note is stale:** main's file already compiles to `sub esp,0x7d4`, so the frame is not 16 bytes short.
+- **What is actually wrong:** one instruction (4 bytes) is missing in the second bone-flag loop of the inlined `makeChildrenLocalSpace`. Everything after that loop runs at -4 bytes against the original, so it scores almost nothing. Fixing that loop alone should line up about 0x390 bytes right after it, and more after that.
+  - The original keeps the loop counter in eax and leaves dead copies of the flag address (`mov ecx,edx`, `add ecx,eax`, `lea ecx,[eax+edx]`).
+  - 9 loop forms were tried. Only `if (f&4) f|=2; if (f&4) f&=~4;` moves the counter to eax and gives the closing `lea`, but it adds a second test.
+- **Operand order:** in SSE2 scalar code, commuted `*` and `+` compile to identical bytes, because VS2005 canonicalizes them. Compares are different: `a < b ? a : b` with arguments `(vert, pelvis)` fixes the `comisd` order at both pelvis Min sites. That draft is `matched/scratch/retry2_3090_a.cpp`, and it scores the same until the drift is fixed.
+- **Keep the macro:** moving the six bone write-back blocks into a `__forceinline` function shrinks the code by about 400 bytes (8.4%), so the macro form is the closer one.
+- **Tools:** `retry2_3090_delta.py` shows where the byte offset between ours and the original changes, and `retry2_3090_view.py` gives an aligned diff for a range.
+
+## PR 2695: 00657ba0 Netlib_ProcessPendingSlots 34.0% to 94.2%
+
+- **The jump is mostly length realignment:** reading `NetSvc* svc = g_netSvc;` before the `cur >= count` test makes the function 468 bytes, the original's size. Instruction agreement stays at about 94%.
+  - Reading `svc` after the compare instead gives the original's svc-then-entry order (insn 94.5%), but it scores lower by bytes. That version is in scratch as `hard_1568_t2.cpp`.
+- **Check knob leads with insndiff:** the `J_(pending != 0)` result of 82.5% that knobs found was alignment only. It adds `test/setne/test`, which the original does not have. main's pending test was already right.
+- **Still open:** the original reads `cur` into eax for the compare and copies it to ebp only after the `g_netSvc` load. None of these moved it:
+  - int or unsigned for cur, count and idx
+  - plain and const-ref getters
+  - loop forms
+  - a forceinline `Slot(idx)` helper
+  - RTM
+
 ## PR 2694: 004c1a00 to 98.1%, 00bf5d30 logged (requeued hard)
 
 - **004c1a00, the original's `prefetcht0 [ecx+eax]` against ours `prefetcht0 [ecx]` after every static-identity store:** split the guarded static from its stack copy. Put `const Quat& idRef = Quat::Identity();` at the top, so the guard stays first, and `Quat identity = idRef;` after the `_ReadWriteBarrier`. The prefetch is then no longer held back.
