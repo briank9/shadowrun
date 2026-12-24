@@ -1,4 +1,5 @@
-// STATUS: 40.5% structure/calls/frame identical; callee-saved regs permuted (obj/a esi<->edi, b ebp vs ebx), ebp pushed early
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 
@@ -75,7 +76,7 @@ void Pairs::Process(Group* other, int ia, int ib, bool force)
     a->GetPos(&v, &p, &bb);
     if (v == Vec3::Max()) {
       while (a->Count(1) > 0)
-        other->Add(a->Pop(0));
+        { { Agent* x = a->Pop(0); other->Add(x); } }
     } else {
       int n = other->Count(1);
       int m = a->Count(1);
@@ -91,7 +92,7 @@ void Pairs::Process(Group* other, int ia, int ib, bool force)
     b->GetPos(&v, &p, &bb);
     if (v == Vec3::Max()) {
       while (b->Count(1) > 0)
-        other->Add(b->Pop(0));
+        { { Agent* x = b->Pop(0); other->Add(x); } }
     } else {
       int n = other->Count(1);
       int m = b->Count(1);

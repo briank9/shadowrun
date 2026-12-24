@@ -1,4 +1,6 @@
-// STATUS: 31.5% flipped f == map._Myhead branch (up from 28.6%); map ptr in edi vs this in ebx still differs
+// STATUS: 74.3% structure and stack frame right; the owner pointer and the map pointer (with the later flag) still sit in edi and ebx the wrong way round, and key and iterator slots differ
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// NOTE: __declspec(noalias) on two map methods lets the compiler share the stack slots of the first block, as in the original.
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 void __cdecl Vec4_FromVec3(Vec4* dst, const Vec3* src);   // 0x609fd0
@@ -9,7 +11,7 @@ struct Entry {
     int target;
     unsigned stamp;
     int handle;
-    Entry() : time(0), f14(0), target(-1), stamp(0), handle(-1) {}
+    Entry() { f14 = 0; time = 0; target = -1; stamp = 0; handle = -1; }
 };
 struct Node { Node* l; Node* p; Node* r; unsigned key; Entry v; };
 struct iterator {
@@ -21,13 +23,13 @@ struct iterator {
     bool operator!=(const iterator& o) const { return _Ptr != o._Ptr; }
 };
 struct Map;
-struct Lookup { Map* m_map; iterator m_it; iterator m_end; Lookup(const Lookup& o) : m_map(o.m_map), m_it(o.m_it), m_end(o.m_end) {} Node* Get() const { Node* r = 0; if (m_map) r = m_it._Ptr; return r; } };
+struct Lookup { Map* m_map; iterator m_it; iterator m_end; Lookup(const Lookup& o) : m_map(o.m_map), m_it(o.m_it), m_end(o.m_end) {} void Store(Node*& n) const { if (m_map) n = m_it._Ptr; } Node* Get() const { Node* r = 0; if (m_map) r = m_it._Ptr; return r; } };
 struct Map {
     int comp;
     Node* _Myhead;
     iterator find(const unsigned& k);   // 0x7a8510
-    Entry& operator[](const unsigned& k);      // 0x7a8b80
-    Lookup MakeLookup(const unsigned& k);   // 0x7a8910
+    __declspec(noalias) Entry& operator[](const unsigned& k);      // 0x7a8b80
+    __declspec(noalias) Lookup MakeLookup(const unsigned& k);   // 0x7a8910
     iterator end() { return iterator(_Myhead); }
 };
 
@@ -73,12 +75,14 @@ float Path::UpdateOpenNodeCost(int a, int b, Other* c)
     Node* n = 0;
     {
         unsigned key = (a << 16) + b;
-        Node* f = map.find(key)._Ptr;
-        if (f == map._Myhead) {
-            map[key] = Entry();
-            n = map.MakeLookup(key).Get();
+        Map* mp = &map;
+        const iterator& it = mp->find(key);
+        const iterator& h = mp->end();
+        if (it._Ptr != h._Ptr) {
+            n = it._Ptr;
         } else {
-            n = f;
+            map[key] = Entry();
+            map.MakeLookup(key).Store(n);
         }
     }
     Entry* e = &n->v;
@@ -100,11 +104,11 @@ float Path::UpdateOpenNodeCost(int a, int b, Other* c)
                 }
                 e->time = now + 0.25;
                 e->stamp = stamp;
-                int old = e->target;
+                const int& old = e->target;
                 if (val != old) {
                     if (old == -1) {
-                        e->target = val;
                         e->f14 = now;
+                        e->target = val;
                         e->handle = -1;
                         goto done;
                     }

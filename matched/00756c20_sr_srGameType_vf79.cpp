@@ -1,11 +1,13 @@
-// STATUS: 34.0% full body reconstructed (868B vs 884B, up from 3.4% stub); remaining diff is 4B frame (0xac vs 0xb0) and b2 spill in first SetSlot branch
+// STATUS: 99.9% one instruction left: lea eax,[ebx+edx] in ours, lea eax,[edx+ebx] in the original (total = extra + n1)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// NOTE: no-code knob: J_() (x ? x : x) on field_440, for register choice. The union of h and extra is only there to give both the same stack slot.
 // FUNCTION: 0x00756c20
 #include <string.h>
 #include <wchar.h>
 
 extern void LockAudio();
 extern void UnlockAudio();
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct ScopedAudioLock {
   ScopedAudioLock() { LockAudio(); }
   ~ScopedAudioLock() { UnlockAudio(); }
@@ -39,7 +41,7 @@ struct Config {
 
 struct Handle {
   int v;
-  Handle(int x);
+  Handle* Set(int x);   // 0x4e8df0
 };
 
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
@@ -73,11 +75,12 @@ struct PlayerIdentifierBase {
   bool flag;
   char pad_1[0x44 - 1];
   Token token;
+  PlayerIdentifierBase() { flag = false; }
 };
 
 struct PlayerIdentifier : PlayerIdentifierBase {
   virtual void vf0();
-  PlayerIdentifier() { flag = false; }
+  PlayerIdentifier() {}
 };
 
 struct Player {
@@ -129,6 +132,7 @@ struct srGameType {
 };
 
 void srGameType::vf79() {
+  union { Handle h; unsigned extra; };
   bool b1;
   {
     ScopedAudioLock lock;
@@ -140,25 +144,29 @@ void srGameType::vf79() {
     int kind = g_1957a1c->inner.GetKind(avg);
 
     if (g_1279348->field_84 != 5) {
-      Handle h(0);
-      g_1277b7c->SetSlot(g_1279348->field_84, &h);
+      h.Set(0);
+      { g_1277b7c->SetSlot(g_1279348->field_84, &h); }
+    } else if (b2) {
+      h.Set(0);
+      { g_1277b7c->SetSlot(kind, &h); }
     } else {
-      Handle h(0);
-      g_1277b7c->SetSlot(b2 ? kind : sub->field_ac, &h);
+      h.Set(0);
+      { int v = sub->field_ac; g_1277b7c->SetSlot(v, &h); }
     }
 
     if (g_1279348->field_88 != 5) {
-      Handle h(1);
-      g_1277b7c->SetSlot(g_1279348->field_88, &h);
+      h.Set(1);
+      { g_1277b7c->SetSlot(g_1279348->field_88, &h); }
+    } else if (b2) {
+      h.Set(1);
+      { g_1277b7c->SetSlot(kind, &h); }
     } else {
-      Handle h(1);
-      g_1277b7c->SetSlot(b2 ? kind : sub->field_b0, &h);
+      h.Set(1);
+      { int v = sub->field_b0; g_1277b7c->SetSlot(v, &h); }
     }
 
-    {
-      Handle h(0xfe);
-      g_1277b7c->SetSlot(5, &h);
-    }
+    h.Set(0xfe);
+    g_1277b7c->SetSlot(5, &h);
   }
 
   if (b1 && !field_208) {
@@ -170,7 +178,6 @@ void srGameType::vf79() {
     }
     unsigned teamCount = GetTeamCount();
     for (unsigned i = 0; i < teamCount; ++i) {
-      unsigned extra;
       unsigned n1 = GetBotCounts(i, &extra);
       TeamInfo* ti = GetTeamInfo(i);
       unsigned total = extra + n1;
@@ -187,7 +194,7 @@ void srGameType::vf79() {
           if (p->field_444) {
             Ordinal_5021(p->field_44c, p->field_450, 0);
           } else {
-            p->field_454 = p->field_440;
+            p->field_454 = J_(p->field_440);
           }
           p->field_480 = 0;
           p->UpdateCounter(1);

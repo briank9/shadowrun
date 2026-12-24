@@ -1,0 +1,1 @@
+005e98a0	100.0	1500	389	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 24.9%: MATCH; two separate grid reads whose addresses are only formed inside the call, separate node reads in the sweep branch, __restrict node pointers for the raised line; knobs: one J_() on g_world and volatile on two grid slots

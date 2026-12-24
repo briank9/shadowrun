@@ -1,0 +1,1 @@
+0072cde0	100.0	600	127	default	improved from 36.9%: MATCH; J_() (x ? x : x) knob on the g_193f65c pointer moves the temporary registers by one; the vtable call is now a real virtual call; three wrong constants fixed (1.0999f, 1.04f, 1.5)

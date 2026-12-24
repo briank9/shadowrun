@@ -1,5 +1,6 @@
-// STATUS: 85.4%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// NOTE: no-code knobs: J_() (x ? x : x) on the first strncmp argument, for register choice; __declspec(noalias) on four string methods.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) unsigned int __cdecl strnlen(const char* s, unsigned int maxlen);
@@ -10,6 +11,7 @@ extern "C" __declspec(dllimport) __declspec(noalias) int __cdecl _mbslwr_s(unsig
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct WS;
 struct Str {
     char* s;
@@ -22,7 +24,7 @@ struct Str {
     WS Lower() const;                               // 0x46a800
     __declspec(noalias) void StripToDirectory();                        // 0x469260
     __forceinline void Set(const Str& o) { if (s != 0) { if (InterlockedDecrement(Rc()) == 0) Free(s - 4); } s = o.s; if (s) InterlockedIncrement(Rc()); }
-    void Attach(const Str& o) { s = o.s; if (s) InterlockedIncrement((long*)(s - 4)); }
+    void Attach(const Str& o) { s = o.s; if (s != 0) { long* rc = Rc(); InterlockedIncrement(rc); } }
     void MakeLower() {
         if (*(int*)(s - 4) > 1) *this = s;
         unsigned char* p = (unsigned char*)s;
@@ -64,18 +66,19 @@ WS PathObj::ResolveRelative(const Str& base)
     }
     unsigned int n = strnlen(b.s, 0x7fffffff);
     WS r = Lower();
-    if (n > 0 && strncmp(r.s, b.s, n) == 0) {
+    if (n > 0 && strncmp(J_(r.s), b.s, n) == 0) {
         LS t(".\\");
         const char* tl = r.s + n; r = Cat(t, tl);
     } else {
         LS t("$\\");
         r.Set(Cat(t, r));
     }
-    char* q = strstr(r.s, "{");
+    char* rs = r.s;
+    char* q = strstr(rs, "{");
     if (q) {
+        LS tail(q);
         *q = 0;
         r.MakeLower();
-        LS tail(q);
         r += tail.s;
     } else {
         r.MakeLower();

@@ -1,0 +1,1 @@
+008c3140	100.0	900	145	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 22.3%: MATCH; each code range is its own if with the shared tail in an inline helper and a return, the range 0x3b-0x3f is a switch, /EHsc instead of /EHa; the helper name Start is mine
