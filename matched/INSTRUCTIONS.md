@@ -4316,3 +4316,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - The marked rdtsc block has to stand in the function body. Inside a helper or a macro it shifts the operand order (00a3d7a0, about 70% instead of 98%).
 - Big switch: score each case separately but search the cases together, because earlier cases influence later ones.
 - Correction for 00af0870: how the 4-byte id is grouped changes nothing.
+
+## LESSONS: MID-SIZE HAVOK FUNCTIONS (Dec 24; 00a9b6a0, 00af72f0, 00b11a30, 00a56380, 00b6fef0 -> 100%, no filler; 00a449c0 76.9 -> 98.1%)
+- A low byte score with a high share of right instructions (00a9b6a0: 54% bytes, 97.6% instructions; 00af72f0: 55%) is a good target: one shift or one register choice hides the rest.
+- The original loads a `this` pointer before the stores into a local that is then passed to the call: build that local inside an inline member called on the pointer (00b6fef0).
+- `const hkSimdReal&` as the parameter of `setMul4` fixed the last two rows of 00b6fef0 (by value was right in other functions; test both).
+- An hkBool struct instead of `bool` for flags fixed the position of the last flag store in 00a449c0.
+- OPEN: 00a449c0 (6 rows) and probably 00a443b0: the first parent index has to be loaded as a value; as a value it leaves one dead store and a frame 0x10 too small. 00b2ae90: two vertex indices in swapped registers. 00a5c9e0 and 00a543e0 were not worked on.

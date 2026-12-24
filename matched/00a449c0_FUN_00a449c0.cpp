@@ -1,70 +1,85 @@
-// STATUS: 76.9%
+// STATUS: 98.1% hkaPose::accessBoneModelSpace-like (Havok 4.5), same length, 6 rows left: first parent index must be loaded as a value (movzx/movsx) without a stack copy, ours re-reads it through a reference
 // FLAGS: /O2 /Gy
+// COMPILER: RTM
 // DOES: [Animation] Returns a bone's model-space transform for writing; marks the bone changed and, when asked to propagate, first refreshes the local transforms of its descendants.
 typedef float hkReal;
+typedef float hkSimdReal;
+struct hkQuadReal { hkReal x, y, z, w; };
 struct __declspec(align(16)) hkVector4 {
-  hkReal v[4];
-  hkReal& operator()(int i) { return v[i]; }
-  const hkReal& operator()(int i) const { return v[i]; }
-  __forceinline hkVector4& operator=(const hkVector4& o) { v[0] = o.v[0]; v[1] = o.v[1]; v[2] = o.v[2]; v[3] = o.v[3]; return *this; }
-  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) + b(0); v[1] = a(1) + b(1); v[2] = a(2) + b(2); v[3] = a(3) + b(3); }
-  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { v[0] = a(0) * b(0); v[1] = a(1) * b(1); v[2] = a(2) * b(2); v[3] = a(3) * b(3); }
+  hkReal x, y, z, w;
+  __forceinline hkVector4() {}
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  inline hkQuadReal& getQuad() { return reinterpret_cast<hkQuadReal&>(x); }
+  inline hkReal& operator()(int i) { return (&x)[i]; }
+  inline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void copy(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+  __forceinline void addMul4(hkSimdReal rs, const hkVector4& a) { hkReal r = hkReal(rs); x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+  __forceinline void addMul4(const hkVector4& a, const hkVector4& b) { x += a.x * b.x; y += a.y * b.y; z += a.z * b.z; w += a.w * b.w; }
+  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& m0, const hkVector4& m1) { x = a.x + m0.x * m1.x; y = a.y + m0.y * m1.y; z = a.z + m0.z * m1.z; w = a.w + m0.w * m1.w; }
+  __forceinline void setBroadcast(const hkVector4& v, int i) { hkReal r = (&v.x)[i]; x = r; y = r; z = r; w = r; }
+  __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+    const hkReal nx = v1(1)*v2(2) - v1(2)*v2(1);
+    const hkReal ny = v1(2)*v2(0) - v1(0)*v2(2);
+    const hkReal nz = v1(0)*v2(1) - v1(1)*v2(0);
+    this->set(nx, ny, nz, 0.0f);
+  }
   __forceinline void setRotatedDir(const struct hkQuaternion& q, const hkVector4& d);
 };
+
 struct hkQuaternion {
   hkVector4 m_vec;
-  const hkVector4& getImag() const { return m_vec; }
   void setMul(const hkQuaternion& a, const hkQuaternion& b);
+  inline const hkVector4& getImag() const { return m_vec; }
 };
+
 struct hkQsTransform {
-  hkVector4 m_translation; hkQuaternion m_rotation; hkVector4 m_scale;
+  __forceinline hkQsTransform& operator=(const hkQsTransform& o) { m_translation = o.m_translation; m_rotation.m_vec = o.m_rotation.m_vec; m_scale = o.m_scale; return *this; }
+  hkVector4 m_translation;
+  hkQuaternion m_rotation;
+  hkVector4 m_scale;
+  __forceinline void setMul(const hkQsTransform& a, const hkQsTransform& b);
+  __forceinline void copyAll(const hkQsTransform& t) { m_translation.copy(t.m_translation); m_rotation.m_vec.copy(t.m_rotation.m_vec); m_scale.copy(t.m_scale); }
   void setInverse(const hkQsTransform& t);
-  __forceinline hkQsTransform& operator=(const hkQsTransform& o) {
-    m_translation = o.m_translation; m_rotation.m_vec = o.m_rotation.m_vec; m_scale = o.m_scale; return *this;
-  }
-  __forceinline void setMul(const hkQsTransform& a, const hkQsTransform& b) {
-    hkVector4 rotated; rotated.setRotatedDir(a.m_rotation, b.m_translation);
-    m_translation.setAdd4(rotated, a.m_translation);
-    m_rotation.setMul(a.m_rotation, b.m_rotation);
-    m_scale.setMul4(b.m_scale, a.m_scale);
-  }
+  __forceinline void setMulInverseMul(const hkQsTransform& a, const hkQsTransform& b) { hkQsTransform inv; inv.setInverse(a); setMul(inv, b); }
 };
-extern const hkVector4 hkQuadRealMinusHalf;
+extern const hkQuadReal hkQuadRealMinusHalf;
 
 __forceinline void hkVector4::setRotatedDir(const hkQuaternion& quat, const hkVector4& direction)
 {
-  hkVector4 minusHalf = hkQuadRealMinusHalf;
-  const hkReal qreal = quat.m_vec(3);
+  hkVector4 minusHalf; minusHalf.getQuad() = hkQuadRealMinusHalf;
+  hkVector4 qreal;
+  qreal.setBroadcast(quat.m_vec, 3);
   hkVector4 q2minus1;
-  for (int i = 0; i < 4; i++) q2minus1(i) = qreal * qreal + minusHalf(i);
+  q2minus1.setAddMul4(minusHalf, qreal, qreal);
+
   hkVector4 ret;
-  const double x = direction(0);
-  ret(0) = x * q2minus1(0);
-  const double y = direction(1);
-  ret(1) = y * q2minus1(1);
-  const double z = direction(2);
-  ret(2) = z * q2minus1(2);
-  ret(3) = direction(3) * q2minus1(3);
-  const double qy = quat.m_vec(1), qx = quat.m_vec(0), qz = quat.m_vec(2);
-  const hkReal imagDotDir = x * y + qx * qy + z * qz;
-  ret(0) += imagDotDir * qx;
-  ret(1) += imagDotDir * qy;
-  ret(2) += imagDotDir * qz;
-  ret(3) += imagDotDir * qreal;
+  ret.setMul4(direction, q2minus1);
+
+  hkReal imagDotDir = quat.getImag().dot3(direction);
+
+  ret.addMul4(imagDotDir, quat.getImag());
+
   hkVector4 imagCrossDir;
-  const double cy = direction(1), cz = direction(2);
-  imagCrossDir(0) = cz*qy - cy*qz;
-  const double cx = direction(0);
-  imagCrossDir(1) = cx*qz - cz*qx;
-  imagCrossDir(2) = cy*qx - cx*qy;
-  imagCrossDir(3) = 0.0f;
-  ret(0) += imagCrossDir(0) * qreal;
-  ret(1) += imagCrossDir(1) * qreal;
-  ret(2) += imagCrossDir(2) * qreal;
-  ret(3) += imagCrossDir(3) * qreal;
-  setAdd4(ret, ret);
+  imagCrossDir.setCross(quat.getImag(), direction);
+  ret.addMul4(imagCrossDir, qreal);
+
+  this->setAdd4(ret, ret);
 }
 
+__forceinline void hkQsTransform::setMul(const hkQsTransform& aTb, const hkQsTransform& bTc)
+{
+  hkVector4 extraTrans;
+  extraTrans.setRotatedDir(aTb.m_rotation, bTc.m_translation);
+  m_translation.setAdd4(aTb.m_translation, extraTrans);
+  m_rotation.setMul(aTb.m_rotation, bTc.m_rotation);
+  m_scale.setMul4(bTc.m_scale, aTb.m_scale);
+}
+
+__forceinline void copyPose(hkQsTransform& d, const hkQsTransform& t) { d.copyAll(t); }
 struct hkaSkeleton {
   const char* m_name;
   short* m_parentIndices;
@@ -73,24 +88,24 @@ struct hkaSkeleton {
   int m_numBones;
 };
 
-template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags; };
+template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags; __forceinline T& operator[](int i) { return m_data[i]; } __forceinline T* begin(int i) { return m_data + i; } __forceinline const T& operator[](int i) const { return m_data[i]; } };
 
+struct hkBool { char m_bool; __forceinline hkBool() {} __forceinline hkBool(bool b) { m_bool = (char)b; } __forceinline hkBool& operator=(bool b) { m_bool = (char)b; return *this; } };
 struct hkaPose {
   const hkaSkeleton* m_skeleton;
   hkArray<hkQsTransform> m_localPose;
   hkArray<hkQsTransform> m_modelPose;
   hkArray<unsigned char> m_boneFlags;
-  bool m_modelInSync;
-  bool m_localInSync;
+  hkBool m_modelInSync;
+  hkBool m_localInSync;
 
+  __forceinline short getParent(int b) const { return m_skeleton->m_parentIndices[b]; }
+  __forceinline int parentOf(int b) const { return m_skeleton->m_parentIndices[b]; }
   const hkQsTransform& updateModel(int b); // 0xa43420
-  __forceinline const hkQsTransform& getModel(int idx) {
-    if (!(isFlagOn(idx, 2))) return m_modelPose.m_data[idx];
-    return updateModel(idx);
-  }
+  __forceinline const hkQsTransform& getModel(const int idx) { if (!(isFlagOn(idx, 2))) return m_modelPose.m_data[idx]; return updateModel(idx); }
   hkQsTransform& accessBoneModelSpace(int bone, int propagate);
-  __forceinline bool isFlagOn(int i, int f) const { return (m_boneFlags.m_data[i] & f) != 0; }
-  __forceinline void setFlags(int i, int f) const { m_boneFlags.m_data[i] |= f; }
+  __forceinline int isFlagOn(int i, int f) const { return m_boneFlags[i] & f; }
+  __forceinline void setFlags(int i, int f) { m_boneFlags[i] |= f; }
   __forceinline void clearFlags(int i, int f) const { m_boneFlags.m_data[i] &= (unsigned char)~f; }
   __forceinline void markLocalDirty(int bone) {
     if (isFlagOn(bone, 2)) updateModel(bone);
@@ -115,19 +130,15 @@ hkQsTransform& hkaPose::accessBoneModelSpace(int bone, int propagate)
       if (isFlagOn(parent, 4)) {
         if (isFlagOn(b, 1)) {
           const short& parentId = m_skeleton->m_parentIndices[b];
-          const hkQsTransform* model = m_modelPose.m_data;
-          const hkQsTransform& current = model[b];
-          if (parentId != -1) {
+          const hkQsTransform* model = m_modelPose.m_data; const hkQsTransform& current = model[b];
+          if (-1 != parentId) {
             const hkQsTransform& p = getModel(parentId);
             hkQsTransform& out = m_localPose.m_data[b];
-            hkQsTransform inv;
-            inv.setInverse(p);
-            const int& k = b;
-            out.setMul(inv, current);
+            hkQsTransform inv; inv.setInverse(p); out.setMul(inv, current);
           } else {
             m_localPose.m_data[b] = current;
           }
-          clearFlags(b, 1);
+          m_boneFlags[b] &= ~1;
         }
         setFlags(b, 4);
         m_modelInSync = false;

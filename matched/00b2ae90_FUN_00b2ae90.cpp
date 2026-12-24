@@ -1,7 +1,6 @@
 // STATUS: 50.0% no volatile aids any more; left: first vertex index should live in ebx (we give it ecx), hullA.m_numEdges in esi, one reload of the first length
 // FLAGS: /O2 /Gy /EHs-c-
 // DOES: [Physics] Merges two tiny hulls (one or two points each) into a single edge when all their points lie on one line; reports whether that worked.
-// DOES: [Physics] Merges two tiny hulls (one || two points each) into a single edge when all their points lie on one line; reports whether that worked.
 // NOTE: no knobs; function name inferred.
 #include <math.h>
 typedef float hkReal;
