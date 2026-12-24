@@ -4,6 +4,34 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2641: Match 3 functions, improve 4 (9 hard batches)
+
+- A loop limit such as `size - 1` is sometimes written out at every compare, not kept in a local; the order in which the limits are read decides the rest (00a56380, 35 -> 78).
+- A shared failure block in the middle of the function -> a `goto` into the `if (mask)` body; with one three-column matrix struct it took 00c1dc60 from 407 to 71 wrong rows.
+- The same `0 * scale` value stored in the `w` of two vectors -> both were scaled with the full `mul4`, with `w` set to 0 before (00c1dc60, 23 -> 90).
+- `(a - b) * Sq(c) >= b` with an inline square helper gives a different x87 order from `b <= (a - b) * c * c` (00c1dc60).
+- A result stored in a local that nobody reads again can be a by-value parameter: `Assign(Vec3& a, Vec3 b, Actor* c) { b.y -= ...; a = b; }` (007d7db0).
+- Clamping against a real zero vector with `setMin4`/`setMax4`, and `mul4` written as `m = m * a`, beats hand-written doubles (00b232f0).
+- Lazily created log globals must be `volatile` pointers to keep the second null check (00654690). A shift returned by a 16-bit getter fixes the movzx order (00b20170).
+
+## PR 2640: Match 005ff970 and 006c9290, improve 004f8da0 (6 hard batches)
+
+- A loop with several "go to child or return" arms -> try each arm separately as `if (c > 0) { step; continue; } return visit();` and as `if (c <= 0) return visit(); step;`; the right mix decides which blocks the compiler merges (004f8da0: 29 -> 97%).
+- Count wrong rows as well as the score: a good rewrite often scores lower at first because of a length change (004f8da0 sat at 15 to 26% until the last step).
+- Look for a matched function with the same first instructions and copy its helper: a lookup taking `const int&` arguments fixed the start of 005ff970.
+- A small bit-set class with Set/Get removes unwanted `& 31` masks (005ff970).
+- Swapped ebx/ebp in array indexing -> a `const int&` index getter, used only at the wrong place (005ff970).
+- A named local for a constant (`one = g_one`), used in only some places, decides between `cvtss2sd [mem]` and `movss; cvtps2pd` (006c9290).
+
+## PR 2639: Improve 004fe1f0 and 0088a1f0 (10 hard batches)
+
+- Reading both halves of a 64-bit id into registers needs a by-value 64-bit local; a `const&` compares the high half from memory (0074f540).
+- A value returned by an inlined switch helper removes the spill that a `double factor` assigned in each case causes (0074f540).
+- Matrix products: value-first order (`b0 * s.x`) in one column only can change the registers of that column; try it for each column separately (0088a1f0).
+- Repeated plane tests: choose the dot form for each call; one changed call moves the registers of all later ones (004fe1f0).
+- An old barrier can hide the right form: without it, and with the plain float dot in the first clip arm, 00507d60 gets the right loop registers (67 wrong rows instead of 88), although the score drops because the code is 2 bytes too long.
+- 008cc4e0 and 00907a10: about 370 and 190 combinations of factor, term and store order gave nothing; the cause is probably earlier in the function.
+
 ## PR 2638: Match 3 near-misses (8 hard batches)
 
 - `[esi+ecx]` against `[ecx+esi]`, where the fix disturbs another copy -> the whole body in a `__forceinline` member that takes the pointer and binds a reference (`Render& rr = *pr;`), then scan 0 to 7 unused references; if one count matches, replace them with real named locals (004d21c0).
