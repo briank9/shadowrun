@@ -4111,3 +4111,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `cvtss2sd xmm,[esp+N]` instead of `movss; cvtps2pd` for a struct passed by address -> `noalias` on the called function. Value reloaded and stored back to the same slot -> a small object in its own closed block and a by-value abs helper. Frame too large with dead `w` stores -> remove a `const V& v = *this` alias inside the helper (0062a1a0).
 - Odd double constants: 1.745329238474369 is `100.0 * 0.017453292f`, 0.08726646192371845 is `5.0 * 0.017453292f` (0062a1a0).
 - OPEN: 006851c0, 006c1570, 00569740, 0096ba50, 0070f0c0, see matched/scratch/hard_round3/notes.md.
+
+## LESSONS: LAST ROWS, OLD KNOBS OUT FIRST (Dec 24; 00649b90, 0068dea0 -> 100%, no filler; 005156a0, 008e4880, 00466740 -> 100%, one marked filler each)
+- Take the old `x ? x : x` out first, even if the score drops, then try one knob at every place, also inside the inline helpers and expanded log macros (knob.py, tp.py in matched/scratch/hard_last). Then look for the natural form of a hit: a getter (`sent.Lo() - received.Lo()`) or a named bool (`bool changed = a.Differs(b); if (changed)`) often gives the same code.
+- Two more wrappers for the search: a `const T&` identity and a by-value copy.
+- Never run two scripts in the same variant folder: they read each other's .obj files and give false hits.
+- OPEN: 0068bc90 (s5_68b.cpp has the right frame, only scratch registers from row 322 on), 0069dd10, 0069da20, 00691400, 00636250, 005e3f10, see matched/scratch/hard_last/notes.md.
