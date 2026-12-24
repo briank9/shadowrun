@@ -1,4 +1,4 @@
-// STATUS: 99.8% left: first product of Normalize has the inverse in xmm1 in place of xmm2 (2 rows, three places)
+// STATUS: MATCH
 // DOES: [Weapons] Per-frame update of a flying projectile: counts down its removal, drops it when owner or target is gone, moves it or places it in the player view, starts the delay and contact timers, sends the explosion or hit orders when a timer or the range runs out, and scales its effects by the distance flown.
 #include <math.h>
 
@@ -19,15 +19,8 @@ struct Vec3 {
         r.x = x + v.x * d; r.y = y + v.y * d; r.z = z + v.z * d;
         return r;
     }
-    Vec3 Scaled(float f) const { return Vec3(x*f, y*f, z*f); } void Mul(float f) { x *= f; y *= f; z *= f; } Vec3& operator*=(const float& f) { x *= f; y *= f; z *= f; return *this; }
     Vec3& operator-=(const Vec3& b) { x -= b.x; y -= b.y; z -= b.z; return *this; }
-    float At(int i) const { return (&x)[i]; } const float& operator[](int i) const { return (&x)[i]; }
-    static float Sq(float v) { return v*v; } static float SqR(const float& v) { return v*v; }
-    float Dot(const Vec3& b) const { return x*b.x + y*b.y + z*b.z; } float DotV(Vec3 b) const { return x*b.x + y*b.y + z*b.z; }
-    static Vec3 Scaled2(const Vec3& v, float f) { Vec3 r; r.x = v.x*f; r.y = v.y*f; r.z = v.z*f; return r; }
-    void Set(float a, float b, float c) { x = a; y = b; z = c; }
-    float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
-    float LengthSq() const { double dx = x, dy = y, dz = z; return dx*dx + dy*dy + dz*dz; }
+    float Dot(const Vec3& b) const { return x*b.x + y*b.y + z*b.z; }
     float DotSelf() const { return x*x + y*y + z*z; }
     float LengthSquared() const;                          // 0x4a9020
     float Length() const;                                 // 0x4a9050
@@ -35,7 +28,11 @@ struct Vec3 {
     static const Vec3& Zero();                            // 0x4a8ec0
     static const Vec3& Epsilon();                         // 0x4a8f00
     bool Close(const Vec3& o, const Vec3& tol) const;     // 0x4a8f40
-    void Normalize() { float s = 1.0f / sqrtf(x*x + y*y + z*z); x = x*s; y = y*s; z = z*s; }
+    void Normalize() {
+        float s = 1.0f / sqrtf(x*x + y*y + z*z);
+        double scale = s, first = x;   // naming both factors of the first product sets which one is multiplied into
+        x = first*scale; y = y*s; z = z*s;
+    }
     __forceinline Vec3 Normalized() const {
         Vec3 out = Default();
         if (!Close(Zero(), Epsilon())) {
