@@ -1,0 +1,1 @@
+00980ca0	97.3	-	396	/O2 /Gy /EHsc /arch:SSE2	unchanged: one zero register (esi for ebx) in the second handle check and three register names after it; passing the handle as const unsigned& and reading the table entry through a volatile pointer gives the original load order

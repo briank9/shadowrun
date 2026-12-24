@@ -1,13 +1,10 @@
-// STATUS: 98.5% only operand roles of the first scaled component differ
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /arch:SSE2
-template<class T> __forceinline T Tn(T x) { return x ? x : x; }
-__forceinline float Id(float f){return f;}
-__forceinline float Pad(float a){float q=a;return q;}
-__forceinline float Bits(float f){int i=*(int*)&f; return *(float*)&i;}
-extern float g_one;struct hkVec4 {
+// FILLER: b ? b : b makes no code; it only fixes the operand order of the first scaled component
+__forceinline float ScaleFirst(double a, double b) { b = b ? b : b; a *= b; return (float)a; } // FILLER: operand order of the first product
+struct hkVec4 {
     float x, y, z, w;
-    __forceinline hkVec4& operator*=(float s) { x *= s; y *= s; z *= s; w *= s; return *this; }
-    __forceinline void mulr(const float& s) { x *= s; y *= s; z *= s; w *= s; }
+    __forceinline hkVec4& operator*=(float s) { x = ScaleFirst(s, x); y *= s; z *= s; w *= s; return *this; }
 };
 
 struct Vec3 {
