@@ -1,25 +1,6 @@
-// STATUS: 22.4% (g_netValueEnabled loaded into eax, original uses ecx; copy order differs)
-extern int g_netValueEnabled;
-extern "C" int* __stdcall Timer_GetTickStamp(void* p);
-
-struct NetPair {
-    int lo;
-    int hi;
-};
-
+// STATUS: MATCH
+struct NetPair { int lo; int hi; NetPair() {} NetPair(int a, int b) : lo(a), hi(b) {} };
+struct NetTimer { NetPair Timer_GetTickStamp(); };
+extern NetTimer* g_netTimer;
 // FUNCTION: 00632630
-NetPair* NetValue_GetPairOrDefault(NetPair* out)
-{
-    NetPair local;
-    int en = g_netValueEnabled;
-    out->lo = 0;
-    out->hi = 0x80000000;
-    if (en != 0) {
-        int* s = Timer_GetTickStamp(&local);
-        int lo = s[0];
-        int hi = s[1];
-        out->lo = lo;
-        out->hi = hi;
-    }
-    return out;
-}
+NetPair NetValue_GetPairOrDefault() { NetPair r(0, 0x80000000); if (g_netTimer) r = g_netTimer->Timer_GetTickStamp(); return r; }

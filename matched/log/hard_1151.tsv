@@ -1,0 +1,1 @@
+00629cb0	100.0	400	53	/O2 /Gy /EHsc /MD	improved from 77.4%: clean loop with m_mask &= ~(1 << i)

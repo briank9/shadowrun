@@ -1,9 +1,11 @@
-// STATUS: 84.4% (31.1% -> 84.4%)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
-// FUNCTION: 008dbe90
-struct Pad48 { int v[18]; }; struct Ptr { int p; int i4; };
-struct V { virtual void f(); unsigned char b_c; char q[0x43]; };
+struct Hd { int lo; int hi; Hd() : hi(0x80000000) {} void Set(int l, int h) { lo = l; hi = h; } };
+struct IdData { char b4; char pad5[0x43]; Hd h; void Clear() { b4 = 0; } };
+struct IdA : IdData { virtual void vf00(); };
+struct RawId { int v[18]; };
 struct Tim { double v; Tim(double d) : v(d) {} };
-struct I { int b, c; I() : b(0x80000000), c(0) {} };
-struct Obj { float f0; int pad4; V m; int i50; I id; unsigned char b5c, b5d; Tim d60; Obj(double d, Pad48 un, int a, int b, float c, Ptr* p, unsigned char e, unsigned char f); };
-Obj::Obj(double d, Pad48 un, int a, int b, float c, Ptr* p, unsigned char e, unsigned char f) : d60(d) { i50 = a; id.b = b; m.b_c = 0; f0 = c; id.c = p ? p->i4 : 0; b5c = e; b5d = f; }
+struct Ptr { int p; int i4; };
+struct Obj { float f0; int pad4; IdA m; int i58; unsigned char b5c, b5d; Tim d60; Obj(double d, RawId un, int a, int b, float c, Ptr* p, unsigned char e, unsigned char f); };
+// FUNCTION: 008dbe90
+Obj::Obj(double d, RawId un, int a, int b, float c, Ptr* p, unsigned char e, unsigned char f) : i58(0), d60(d) { m.h.lo = a; m.h.hi = b; m.b4 = 0; f0 = c; int q = p ? p->i4 : 0; b5c = e; i58 = q; b5d = f;  }
