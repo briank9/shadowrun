@@ -1,4 +1,5 @@
-// STATUS: 96.6% hkQuaternion::setMul (sister 0061c1d0); left: dot3 mulsd/addsd destination roles (orig q0 leaf is dest, ours q1) - leaf forms, accumulators, dummy refs, operand orders all no change
+// STATUS: MATCH
+// DOES: [Math] Multiplies two quaternions: this = q0 * q1 (hkQuaternion::setMul).
 struct __declspec(align(16)) hkVector4 {
   float v[4];
   float& operator()(int i) { return v[i]; }
@@ -31,11 +32,13 @@ struct hkQuaternion {
 
 // FUNCTION: 0061bff0
 void hkQuaternion::setMul(const hkQuaternion& q0, const hkQuaternion& q1) {
+    const hkVector4& b = q1.m_vec;   // the order of these two references sets the mulsd operand order in dot3
+    const hkVector4& a = q0.m_vec;
     hkVector4 result;
-    result.setCross(q0.m_vec, q1.m_vec);
-    result.addMul4(q0.m_vec(3), q1.m_vec);
-    result.addMul4b(q1.m_vec(3), q0.m_vec);
-    float w = q0.m_vec(3) * q1.m_vec(3) - q0.m_vec.dot3(q1.m_vec);
+    result.setCross(a, b);
+    result.addMul4(a(3), b);
+    result.addMul4b(b(3), a);
+    float w = a(3) * b(3) - a.dot3(b);
     m_vec = result;
     m_vec(3) = w;
 }

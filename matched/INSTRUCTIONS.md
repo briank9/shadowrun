@@ -4008,3 +4008,6 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `subsd`/`addsd` on the wrong register after a two-way select -> the full expression in both arms (005beee0).
 - `Normalize() { float len = Length(); *this *= (float)(1.0 / len); }` with `operator*=(const float&)` (0087d080). Rows read through `Vec3::operator[]`, one helper per product (008d58b0).
 - OPEN: 00969100 (g969c.py) and 007b59c0 (g7b5.py) are the least explored, see matched/scratch/hard_sse/notes.md.
+
+## LESSON: THE OPERAND NAMED LATER IS THE DESTINATION (Dec 24; 0077eef0, 0061bff0, 006dcbc0 94.1-96.6 -> 100%)
+- The `mulsd` destination is the operand whose symbol is first named LATER in the function: reorder the reference declarations (0061bff0: `const hkVector4& b = q1.m_vec;` before `a = q0.m_vec`); accessor forms did nothing there.

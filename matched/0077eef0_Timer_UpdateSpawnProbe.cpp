@@ -1,5 +1,5 @@
-// STATUS: 96.0% x*inv mulsd dest (ours inv reg, orig x reg) + x/y/z load/cvtps2pd order in Normalized; dead Pad block (knobs) fixes nothing structural
-__forceinline float Pad(float a) { float q = a; return q; }
+// STATUS: MATCH
+// DOES: [Gameplay] Keeps a spawn spot's "clear" flag up to date: polls the running Havok ray query, sets or clears the entity's flag from the result, and every half second starts a new ray from the entity's position 2 units along its direction.
 #include <math.h>
 
 struct Vec3 {
@@ -7,17 +7,11 @@ struct Vec3 {
     Vec3() {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-    friend Vec3 operator*(Vec3 val, float k) {
-        val.x *= k;
-        val.y *= k;
-        val.z *= k;
-        return val;
-    }
+
+    float LengthSq() const { return x * x + y * y + z * z; }
+    friend Vec3 Scale(Vec3 val, float k) { val.x *= k; val.y *= k; val.z *= k; return val; }
     Vec3 operator+(const Vec3& r) const { return Vec3(x + r.x, y + r.y, z + r.z); }
-    Vec3 Normalized() const {
-        float inv = 1.0f / sqrtf(x * x + (y * y + z * z));
-        return *this * inv;
-    }
+    Vec3 Normalized() const { float inv = 1.0f / sqrtf(LengthSq()); return Scale(*this, inv); }
 };
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 void Struct_CopyWithZeroTail(Vec4* dst, const Vec3* src);  // 0x609fd0
@@ -44,6 +38,7 @@ struct Entity {
     char pad4e1[0xbd0 - 0x4e1];
     Vec3 direction;
     void GetPositionWithOffset(Vec3* pos);
+    Vec3 GetDirection() const { return direction; }
 };
 struct Timer {
     char pad0[0x2b0];
@@ -80,9 +75,8 @@ void Timer::UpdateSpawnProbe(Entity* entity)
     if (query == -1 && entity->state == 3 && g_clock->now - lastProbe > 0.5) {
         Vec3 pos;
         entity->GetPositionWithOffset(&pos);
-        Vec3 direction = entity->direction;
-        Vec3 end = pos + direction.Normalized() * 2.0f; { float q = Pad(Pad(start * entity->direction.x)); }
-
+        Vec3 direction = entity->GetDirection();
+        Vec3 end = pos + Scale(direction.Normalized(), 2.0f);
         Entry* entry = entity->handle.GetEntry();
         Vec4 from, to;
         Struct_CopyWithZeroTail(&from, &pos);
