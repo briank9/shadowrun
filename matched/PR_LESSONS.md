@@ -4,6 +4,28 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2596: retry2 2494,2533,2534,2539,2547,2646,2654,2683,2762 (Havok): 6 matches, 3 improved
+
+- Static helpers with register arguments: put full copies of the matched `static __declspec(noinline)` bodies in the same file, each in its own namespace. The callee body decides the registers (00ae7cf0).
+- `if (done) return;` instead of `if (!done) { ... }` changes register priority, so the output reference got ebx for the whole function. `goto`, `do/while(0)` and an early return in an inlined helper did not do this.
+- `hkDeallocateStack(p)` as an inline function loads the pointer before `TlsGetValue`; a direct `getInstance().deallocateStack(m_localMemory)` loads it after.
+- `x ? x : x` on an index term swaps base and index: `(int)data + J_(i * 12)` gives `[eax+esi]` (00a5cc70).
+- Bind call arguments to locals first (`ra = arr[ia]; rb = arr[ib]; f(ra, rb)`) so that indexes and loads come in source order (00ab7cf0).
+- Using `body->m_motion` again instead of a local pointer changes how the copy loops get their pointers (00acdb20).
+- Two spilled fields keep their offsets in the struct's stack home. If only one is spilled, the home shrinks to 4 bytes and the frame gets smaller.
+- Library code with volatile rdtsc needs `_ReadWriteBarrier()` before `__rdtsc()`. `const float& t = a - b` puts the temporaries into stack holes.
+
+## PR 2595: retry2 2118-2418 and 3096-3105 (12 batches): 15 matches, 3 improved
+
+- If eax still holds the first pointer argument at the end of a "void" function, the function returns it. This solved four twins at once (0053dc10, 005f9380, 006c8030, 006e08d0, all 92.9% before).
+- Several identical epilogues do not mean early returns. In 008b6ef0 one nested `if (!v->empty()) { ...; if (best > 0) { ... } } return r;` gave the original's epilogue copies and prologue; explicit early returns merged.
+- An index getter returning `const int&`, copied into a local, plus `local[idx]` at every use instead of one reference, gives `mov ebp,[m]; mov eax,ebp; imul` (004d40a0).
+- Whether an inline helper is really expanded changes all the registers. Check the diff for an extra `call` before believing a good score.
+- In an arm that returns a constant, write `return 4;` there instead of assigning the shared result variable. This avoided a spill in 0075cf20.
+- Tail merging can be steered: different exit labels for different paths, and `_ReadWriteBarrier()` after a call to keep that call apart.
+- SetCount family: compare capacity through a `__restrict` pointer and wrap the body in `if (n != capacity)`; for the shrink form an inline Resize with an early return (004cfd20, 00557610).
+- `__restrict` on the source turns a word-copy loop into `rep movsd`. It also changes the mangled name (`PIBM`), so a pinned symbol on the FUNCTION line must follow or check.py shows 0%.
+
 ## PR 2594: retry2 2342-2612 (16 Wwise batches): 9 matches, 7 improved
 
 - Simple float loops are unrolled by 4 by the compiler itself. The signs are `lea edi,[n-4]; shr edi,2; inc edi` followed by a remainder loop. Write a plain `for`; hand-unrolled drafts could not match.
