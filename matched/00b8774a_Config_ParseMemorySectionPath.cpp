@@ -57,3 +57,4 @@ cleanup:
   SafeFree_Object(l.joined);
   return hr;
 }
+// DOES: [UI] Opens the resource behind a name: splits its address into scheme and path, adds the base folder when the scheme is not memory or section, and returns the resource object.

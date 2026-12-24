@@ -1,4 +1,4 @@
-// STATUS: 88.5%
+// STATUS: 91.4% built by a cl 13.10 with /hotpatch: only mov edi,edi, the cookie xor and one store position differ
 // FLAGS: /O1 /Gy /MD
 typedef unsigned long DWORD;
 typedef long HRESULT;
@@ -11,7 +11,7 @@ extern "C" __declspec(dllimport) int __stdcall MessageBoxA(HWND, const char*, co
 extern "C" __declspec(dllimport) void __stdcall DebugBreak();
 
 HRESULT __cdecl StringCchPrintfA(char* dst, unsigned cch, const char* fmt, ...);
-HRESULT __stdcall StringCchLengthA(const char* psz, unsigned cchMax, unsigned* pcch);
+__declspec(noalias) HRESULT __stdcall StringCchLengthA(const char* psz, unsigned cchMax, unsigned* pcch);
 HRESULT __stdcall StringCchCopyA(char* dst, unsigned cch, const char* src);
 const char* __stdcall DXGetErrorStringA(HRESULT hr);
 
@@ -62,3 +62,5 @@ HRESULT __stdcall DXTraceA(const char* strFile, DWORD dwLine, HRESULT hr, const 
     }
     return hr;
 }
+// NAME: DXTraceA
+// DOES: [Core] Writes a DirectX error with file, line and error text to the debug output and, if asked, shows a dialog that offers to start the debugger.

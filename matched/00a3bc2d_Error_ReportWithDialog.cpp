@@ -63,3 +63,5 @@ HRESULT __stdcall DXTraceW(const char* strFile, DWORD dwLine, HRESULT hr, const 
     }
     return hr;
 }
+// NAME: DXTraceW
+// DOES: [Core] Writes a DirectX error with file, line and error text to the debug output and, if asked, shows a dialog that offers to start the debugger (wide-character version).

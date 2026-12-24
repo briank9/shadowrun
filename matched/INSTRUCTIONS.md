@@ -4091,3 +4091,8 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 ## LESSON: PARTIALS WITHOUT PADS (Dec 24; 00c1b8c0, 00b37780, 00c08960, 00b40600, 00b69940, 00c1c750 -> 100%, no filler; 00be3ff0 98.8, 00a94830 98.4, 00b28f10 96.8, 00c1bb70 96.3%)
 - A random search over natural variants only (locals that are really used, no pads) reaches the same score within about 1,000 variants (t40.py, t42.py in matched/scratch/hard_x87e).
 - OPEN: 00b3d020 and 00ae23c0 (setMulInverseMul products), 00a6a1d0, 00ace3d0, 00a62400, 00b0d030, see notes.md there.
+
+## LESSONS: USE-COUNT KNOB, SEARCHED EVERYWHERE (Dec 24; 00af7690 87.8, 00acd2f0 88.1, 00a4eb10 94.5 -> 100%, marked filler)
+- Last resort for a pure register swap: try the use-count knob over every local and every line by script, not only on the variable with the wrong register; the spot that worked was after a later call (kn.py, kc.py, kc2.py in matched/scratch/hard_lib3). Mark it `// FILLER:`.
+- Two `lea ecx,[esi+N]` entries into one call block -> write the call out in both cases, not with a goto (00af7690).
+- A string temporary kept in a register across `+=` -> the real `operator+=` body in the file, noinline (00a4eb10).
