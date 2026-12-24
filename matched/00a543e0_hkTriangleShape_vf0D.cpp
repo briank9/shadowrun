@@ -1,97 +1,46 @@
-// STATUS: PARTIAL (66.4%), whole weldContactPoint in stock Havok form, exact length
+// STATUS: 69.6% whole weldContactPoint in stock Havok form without knobs, exact frame; left: slot of the first scaled vector (original shares it with the edge index), x87 order of the normalizations
 // DOES: [Physics] Corrects the contact normal on a triangle's shared edges so objects slide smoothly over a mesh instead of catching on inner edges.
 // FLAGS: /O2 /Gy /GS- /EHs-c-
-// NOTE: no-code knobs: one copy of the vector helpers per call site (member, operator() or index form of the same access), J_() self-joins, unused const references
 #include <math.h>
-
 typedef float hkReal;
 typedef unsigned short hkpVertexId;
 typedef unsigned char hkUint8;
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-
 namespace hkMath {
-    __forceinline hkReal sqrt(hkReal r) { return ::sqrtf(r); }
-    __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
-    hkReal min2(hkReal a, hkReal b);
+  __forceinline hkReal sqrt(const hkReal r) { return sqrtf(r); }
+  __forceinline hkReal sqrtInverse(const hkReal r) { return 1.0f / hkMath::sqrt(r); }
+  hkReal min2(hkReal a, hkReal b);
 }
-
-struct hkRotation;
-struct hkTransform;
-
-void ExtUse(const void*);
-struct hkBool {
-    char m_bool;
-    __forceinline hkBool() {}
-    __forceinline hkBool(bool b) { m_bool = (char)b; }
-    __forceinline operator bool() const { return m_bool != 0; }
-};
-
+typedef hkReal hkSimdReal;
+typedef hkSimdReal hkSimdRealParameter;
+struct hkQuadReal { hkReal x, y, z, w; };
+struct hkQuaternion; struct hkMatrix3; struct hkTransform;
 struct __declspec(align(16)) hkVector4 {
-    hkReal x, y, z, w;
+  hkReal x, y, z, w;
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void setAdd4(const hkVector4& v0, const hkVector4& v1) { x = v0.x + v1.x; y = v0.y + v1.y; z = v0.z + v1.z; w = v0.w + v1.w; }
+  __forceinline void setSub4(const hkVector4& v0, const hkVector4& v1) { x = v0.x - v1.x; y = v0.y - v1.y; z = v0.z - v1.z; w = v0.w - v1.w; }
+  __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+  __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+  __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
+  __forceinline void setMul4(hkSimdRealParameter rs, const hkVector4& a) { const hkReal& r = rs; x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+  __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) { const hkReal nx = v1.y * v2.z - v1.z * v2.y; const hkReal ny = v1.z * v2.x - v1.x * v2.z; const hkReal nz = v1.x * v2.y - v1.y * v2.x; x = nx; y = ny; z = nz; w = 0.0f; }
+  __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkSimdRealParameter rt) {
+    hkReal t = hkReal(rt); hkReal s = 1.0f - t; hkVector4& d = *this;
+    d(0) = s * v0(0) + t * v1(0); d(1) = s * v0(1) + t * v1(1); d(2) = s * v0(2) + t * v1(2); d(3) = s * v0(3) + t * v1(3);
 
-    __forceinline hkVector4() {}
-    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
-    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
-    __forceinline void setMul4(hkReal s, const hkVector4& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
-    __forceinline void setCross(const hkVector4& a, const hkVector4& b) {
-        const hkReal nx = a.y * b.z - a.z * b.y;
-        const hkReal ny = a.z * b.x - a.x * b.z;
-        const hkReal nz = a.x * b.y - a.y * b.x;
-        x = nx; y = ny; z = nz; w = 0.0f;
-    }
-    __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
-    __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
-    __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
-    __forceinline hkReal dot3_0(const hkVector4& a) const { return (*this)(0) * a(0) + (*this)(1) * a.y + (*this)(2) * a(2); }
-    __forceinline hkReal dot3_1(const hkVector4& a) const { return (*this)(0) * a(0) + (*this)(1) * a.y + (*this)(2) * a(2); }
-    __forceinline void setCross_0(const hkVector4& a, const hkVector4& b) { const hkReal n0 = a(1) * b(2) - a(2) * b(1); const hkReal n1 = a(2) * b(0) - a(0) * b(2); const hkReal n2 = a(0) * b(1) - a(1) * b(0); (*this)(0) = n0; (*this)(1) = n1; (*this)(2) = n2; (*this)(3) = 0.0f; }
-    __forceinline void setMul4_0(hkReal s, const hkVector4& a) { (*this)(0) = s * a(0); (*this)(1) = s * a(1); (*this)(2) = s * a(2); (*this)(3) = s * a(3); }
-    __forceinline void setMul4_1(hkReal s, const hkVector4& a) { (*this)(0) = s * a(0); (*this)(1) = s * a(1); (*this)(2) = s * a(2); (*this)(3) = s * a(3); }
-    __forceinline void setAdd4_0(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) + b(0); (*this)(1) = a(1) + b(1); (*this)(2) = a(2) + b(2); (*this)(3) = a(3) + b.w; }
-    __forceinline hkReal lengthSquared3_N0() const { return (&x)[0] * (&x)[0] + (&x)[1] * (&x)[1] + (&x)[2] * (&x)[2]; }
-    __forceinline void mul4_N0(hkReal s) { (*this)(0) *= s; y *= s; z *= s; w *= s; }
-    __forceinline void setCross_1(const hkVector4& a, const hkVector4& b) { const hkReal n0 = a(1) * b(2) - a(2) * b(1); const hkReal n1 = a.z * b(0) - a(0) * (&b.x)[2]; const hkReal n2 = a(0) * b(1) - a(1) * b(0); (*this)(0) = n0; J_(this)->y = n1; (*this)(2) = n2; (&x)[3] = 0.0f; }
-    __forceinline void setMul4_2(hkReal s, const hkVector4& a) { (*this)(0) = s * a(0); (*this)(1) = s * a(1); (*this)(2) = s * a(2); (*this)(3) = s * a(3); }
-    __forceinline void setMul4_3(hkReal s, const hkVector4& a) { (*this)(0) = s * a(0); (*this)(1) = s * a(1); (*this)(2) = s * a(2); (*this)(3) = s * a(3); }
-    __forceinline void setAdd4_1(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = J_(&a)->w + b.w; }
-    __forceinline hkReal lengthSquared3_N1() const { return x * x + y * y + z * z; }
-    __forceinline void mul4_N1(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
-    __forceinline hkReal dot3_2(const hkVector4& a) const { return a(0) * (*this)(0) + (*this)(1) * a(1) + (*this)(2) * a(2); }
-    __forceinline void setMul4_4(hkReal s, const hkVector4& a) { (*this)(0) = s * a(0); (*this)(1) = s * a(1); (*this)(2) = s * a(2); (*this)(3) = s * a(3); }
-    __forceinline hkReal dot3_3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
-    __forceinline void setMul4_5(hkReal s, const hkVector4& a) { (*this)(0) = s * a(0); (*this)(1) = s * a(1); (*this)(2) = s * a(2); (*this)(3) = s * a(3); }
-    __forceinline void setAdd4_2(const hkVector4& a, const hkVector4& b) { (&x)[0] = (&a.x)[0] + b.x; (&x)[1] = (&a.x)[1] + (&b.x)[1]; (&x)[2] = (&a.x)[2] + (&b.x)[2]; (&x)[3] = (&a.x)[3] + (&b.x)[3]; }
-    __forceinline hkReal lengthSquared4_N2() const { return x * x + y * y + z * z + w * w; }
-    __forceinline void mul4_N2(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
-    __forceinline void setSub4_0(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b(0); (*this)(1) = a(1) - b(1); (*this)(2) = a(2) - b(2); (*this)(3) = a(3) - b(3); }
-    __forceinline hkReal lengthSquared3_N3() const { return (&x)[0] * (*this)(0) + (*this)(1) * (*this)(1) + z * (*this)(2); }
-    __forceinline void mul4_N3(hkReal s) { (*this)(0) *= s; (*this)(1) *= s; (*this)(2) *= s; (*this)(3) *= s; }
-    __forceinline void mul4_4(hkReal s) { (*this)(0) *= s; (*this)(1) *= s; (*this)(2) *= s; (*this)(3) *= s; }
-    __forceinline void setSub4_1(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b(0); (*this)(1) = a(1) - b(1); (*this)(2) = a(2) - b(2); (*this)(3) = a(3) - b(3); }
-    __forceinline hkReal dot3_4(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
-    __forceinline void setSub4_2(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = (&a.x)[3] - b.w; }
-    __forceinline hkReal dot3_5(const hkVector4& a) const { return (*this)(0) * a(0) + (*this)(1) * a(1) + (*this)(2) * a(2); }
-    __forceinline hkReal lengthInverse3_0() const { hkReal l2 = lengthSquared3_N0(); return l2 ? hkMath::sqrtInverse(l2) : 0; }
-    __forceinline void normalize3_0() { mul4_N0(lengthInverse3_0()); }
-    __forceinline hkReal lengthInverse3_1() const { hkReal l2 = lengthSquared3_N1(); return l2 ? hkMath::sqrtInverse(l2) : 0; }
-    __forceinline void normalize3_1() { mul4_N1(lengthInverse3_1()); }
-    __forceinline hkReal lengthInverse4_2() const { hkReal l2 = lengthSquared4_N2(); return l2 ? hkMath::sqrtInverse(l2) : 0; }
-    __forceinline void normalize4_2() { mul4_N2(lengthInverse4_2()); }
-    __forceinline hkReal lengthInverse3_3() const { hkReal l2 = lengthSquared3_N3(); return l2 ? hkMath::sqrtInverse(l2) : 0; }
-    __forceinline void normalize3_3() { mul4_N3(lengthInverse3_3()); }
-    __forceinline hkReal lengthSquared4() const { return x * x + y * y + z * z + w * w; }
-    __forceinline hkReal lengthInverse3() const { hkReal l2 = lengthSquared3(); return l2 ? hkMath::sqrtInverse(l2) : 0; }
-    __forceinline hkReal lengthInverse4() const { hkReal l2 = lengthSquared4(); return l2 ? hkMath::sqrtInverse(l2) : 0; }
-    __forceinline void normalize3() { mul4(lengthInverse3()); }
-    __forceinline void normalize4() { mul4(lengthInverse4()); }
+  }
+  __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+  __forceinline hkSimdReal lengthInverse3() const { hkReal l2 = (x*x) + (y*y) + (z*z); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+  __forceinline hkSimdReal lengthInverse4() const { hkReal l2 = (x*x) + (y*y) + (z*z) + (w*w); return l2 ? hkMath::sqrtInverse(l2) : 0; }
+  __forceinline void normalize3() { hkReal inv = lengthInverse3(); mul4(inv); }
+  __forceinline void normalize4() { this->mul4(this->lengthInverse4()); }
     void setRotatedDir(const hkTransform& t, const hkVector4& b);
     void setRotatedInverseDir(const hkTransform& t, const hkVector4& b);
     void setTransformedPos(const hkTransform& t, const hkVector4& b);
     void setTransformedInversePos(const hkTransform& t, const hkVector4& b);
 };
-
 struct VP { const hkVector4* p; };
 static __declspec(noinline) void calcNormal(const hkVector4& b, const hkVector4& c, hkVector4& out, VP pa)
 {
@@ -118,8 +67,8 @@ struct hkWeldingUtility {
 
     static __forceinline SectorType getSector(const hkVector4& triangleNormal, const hkVector4& collisionNormal, int edgeBitcode)
     {
-        
-        hkReal cosAngle = collisionNormal.dot3_0(triangleNormal);
+
+        hkReal cosAngle = collisionNormal.dot3(triangleNormal);
         if (cosAngle >= m_sinCosTable[edgeBitcode].m_cosAccept0) return ACCEPT_0;
         else if (cosAngle >= m_sinCosTable[edgeBitcode].m_cosSnap0) return SNAP_0;
         else if (cosAngle >= m_sinCosTable[edgeBitcode].m_cosSnap1) return REJECT;
@@ -128,45 +77,44 @@ struct hkWeldingUtility {
     }
     static __forceinline bool shouldSnapOneSided(WeldingType weldingType, const hkVector4& triangleNormal, const hkVector4& collisionNormal, int edgeBitcode)
     {
-        
-        hkReal cosAngle = triangleNormal.dot3_1(collisionNormal);
+
+        hkReal cosAngle = collisionNormal.dot3(triangleNormal);
         hkReal* sinCosTableEntry = &m_sinCosTable[edgeBitcode].m_cosAccept0;
-        const hkReal& e = sinCosTableEntry[J_(weldingType)];
-        if (weldingType == WELDING_TYPE_ANTICLOCKWISE) { if (cosAngle < e) return true; } else { if (cosAngle > e) return true; }
+
+        if (weldingType == WELDING_TYPE_ANTICLOCKWISE) { if (cosAngle < sinCosTableEntry[weldingType]) return true; } else { if (cosAngle > sinCosTableEntry[weldingType]) return true; }
         return false;
     }
     static __forceinline void calcSnapVector(const hkVector4& triangleNormal, const hkVector4& edge, int edgeBitcode, SectorType sector, hkVector4& snapVectorOut)
     {
-        hkVector4 orthNormalEdge; orthNormalEdge.setCross_0(edge, triangleNormal);
+        hkVector4 orthNormalEdge; orthNormalEdge.setCross(edge, triangleNormal);
         hkReal* sinCosTableEntry = &m_sinCosTable[edgeBitcode].m_cosAccept0;
-        hkVector4 hVec0; hVec0.setMul4_0(sinCosTableEntry[sector + 0], triangleNormal);
-        hkVector4 hVec1; hVec1.setMul4_1(sinCosTableEntry[sector + 1], orthNormalEdge);
-        snapVectorOut.setAdd4_0(hVec0, hVec1);
-        snapVectorOut.normalize3_0();
+        hkVector4 hVec0; hVec0.setMul4(sinCosTableEntry[sector + 0], triangleNormal);
+        hkVector4 hVec1; hVec1.setMul4(sinCosTableEntry[sector + 1], orthNormalEdge);
+        snapVectorOut.setAdd4(hVec0, hVec1);
+        snapVectorOut.normalize3();
     }
     static __forceinline void calcSnapVectorOneSided(const hkVector4& triangleNormal, const hkVector4& edge, int edgeBitcode, WeldingType sector, hkVector4& snapVectorOut)
     {
-        hkVector4 orthNormalEdge; orthNormalEdge.setCross_1(edge, triangleNormal);
+        hkVector4 orthNormalEdge; orthNormalEdge.setCross(edge, triangleNormal);
         hkReal* sinCosTableEntry = &m_sinCosTable[edgeBitcode].m_cosAccept0;
-        hkVector4 hVec0; hVec0.setMul4_2(sinCosTableEntry[sector + 0], triangleNormal);
-        hkVector4 hVec1; hVec1.setMul4_3(sinCosTableEntry[sector + 1], orthNormalEdge);
-        const hkReal& ddi_0 = snapVectorOut.x; snapVectorOut.setAdd4_1(hVec0, hVec1);
-        snapVectorOut.normalize3_1();
+        hkVector4 hVec0; hVec0.setMul4(sinCosTableEntry[sector + 0], triangleNormal);
+        hkVector4 hVec1; hVec1.setMul4(sinCosTableEntry[sector + 1], orthNormalEdge);
+        snapVectorOut.setAdd4(hVec0, hVec1);
+        snapVectorOut.normalize3();
     }
     static __forceinline void snapCollisionNormal(const hkVector4& triangleNormal, const hkVector4& edge, int edgeBitcode, SectorType sector, hkVector4& collisionNormalInOut)
     {
          hkVector4 snapVector; calcSnapVector(triangleNormal, edge, edgeBitcode, sector, snapVector);
-        
-        hkReal dot0 = snapVector.dot3_2(collisionNormalInOut);
+
+        hkReal dot0 = collisionNormalInOut.dot3(snapVector);
         {
-            hkVector4 hVec0; hVec0.setMul4_4(dot0, snapVector);
-            hkReal dot1 = edge.dot3_3(collisionNormalInOut);
-            hkReal dd1 = dot1;
-            hkVector4 hVec1; hVec1.setMul4_5(dd1, edge);
-           
-            collisionNormalInOut.setAdd4_2(hVec0, hVec1);
-            const hkReal& dde_0 = collisionNormalInOut.x; const hkReal& dde_1 = collisionNormalInOut.x;
-            collisionNormalInOut.normalize4_2();
+            hkVector4 hVec0; hVec0.setMul4(dot0, snapVector);
+            hkReal dot1 = edge.dot3(collisionNormalInOut);
+            hkVector4 hVec1; hVec1.setMul4(dot1, edge);
+
+            collisionNormalInOut.setAdd4(hVec0, hVec1);
+
+            collisionNormalInOut.normalize4();
         }
     }
 };
@@ -193,7 +141,6 @@ struct hkTriangleShape {
     hkVector4 m_vertexC;
     hkVector4 m_extrusion;
 
-    __forceinline const hkVector4* getVertices() const { return &m_vertexA; }
     __forceinline const hkVector4& getVertex(int i) const { return (&m_vertexA)[i]; }
     __forceinline hkWeldingUtility::WeldingType getWeldingType() const { return (hkWeldingUtility::WeldingType)m_weldingType; }
     __forceinline bool isExtruded() const { return m_isExtruded != 0; }
@@ -235,9 +182,9 @@ int hkTriangleShape::weldContactPoint(hkpVertexId* featurePoints, hkUint8& numFe
     hkVector4 triangleNormal;
     { VP v = { &m_vertexA }; calcNormal(m_vertexB, m_vertexC, triangleNormal, v); }
 
-    hkVector4 edgeVec; edgeVec.setSub4_0(getVertex(next), getVertex(edge));
-    
-    edgeVec.normalize3_3();
+    hkVector4 edgeVec; edgeVec.setSub4(getVertex(next), getVertex(edge));
+
+    edgeVec.normalize3();
 
     int edgeBitcode = (m_weldingInfo >> (edge * 5)) & 0x1f;
 
@@ -251,21 +198,21 @@ int hkTriangleShape::weldContactPoint(hkpVertexId* featurePoints, hkUint8& numFe
 
     if (isExtruded())
     {
-        
-        triangleNormal.mul4_4(g_weldingTypeSign[m_weldingType]);
+
+        triangleNormal.mul4(g_weldingTypeSign[m_weldingType]);
         hkVector4 contactLs; contactLs.setTransformedInversePos(*thisObjTransform, contactPointWs);
-        hkVector4 d; d.setSub4_1(m_vertexA, contactLs);
-        collisionNormalInOut(3) = hkMath::min2(-d.dot3_4(triangleNormal), distance);
+        hkVector4 d; d.setSub4(m_vertexA, contactLs);
+        collisionNormalInOut(3) = hkMath::min2(-d.dot3(triangleNormal), distance);
     }
     else
     {
 
     collisionNormalInOut(3) = distance;
-    
+
     hkVector4 centre; collidingShape->getCentre(centre);
     centre.setTransformedPos(*collidingTransform, centre);
-    hkVector4 d; d.setSub4_2(contactPointWs, centre);
-    if (d.dot3_5(collisionNormalInOut) > 0.0f)
+    hkVector4 d; d.setSub4(contactPointWs, centre);
+    if (d.dot3(collisionNormalInOut) > 0.0f)
         return REJECT_CONTACT_POINT;
     }
     return ACCEPT_MODIFIED;

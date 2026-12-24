@@ -1,0 +1,1 @@
+00b2ae90	50.0	0	380	SP1 and RTM the same, /O2 /Gy /EHs-c-	unchanged: first length as double and third as float give the exact length and nearly all stack slots (91 wrong rows instead of 184) but score 49.8; left: hullB should be in ecx and the edge count in esi, first index in ebx, swap of the first two indices; template matched/scratch/t17/b2c.tpl state l1=1 l0=1
