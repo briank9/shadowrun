@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns how far away the target is for the weapon of the bot, from 0 (near) to 1 (far).
+// NAME: sr::Bot_Fire::GetDistanceFactor
 #include <math.h>
 struct Dist { char pad_0[8]; float len; float sq; char pad_10[0x1e-0x10]; char valid;
   float Get() { if (valid) return len; float l = (float)sqrt((double)sq); len = l; valid = 1; return l; } };

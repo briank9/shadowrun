@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts shooting: an AI character resets its timers and takes the current target.
+// NAME: sr::State_Fire::Enter
 int Rand_NextWord();                         // 0x487f60
 extern float g_randScale;                    // 0x126e4b8
 inline float RandUnit() { return (float)(int)(Rand_NextWord() & 0xffffff) * g_randScale; }

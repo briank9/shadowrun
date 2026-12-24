@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "find a hidden enemy" with its standard values.
+// NAME: sr::Bot_MoveToUncover::Bot_MoveToUncover
 namespace std {
 class exception {
 public:

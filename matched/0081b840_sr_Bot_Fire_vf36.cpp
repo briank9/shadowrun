@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts shooting: resets the timers, takes the current target and puts the bot into its fighting mood.
+// NAME: sr::Bot_Fire::Enter
 struct Sub { void Update(); };                 // 0x5f4c90
 struct Machine {
   virtual void v0(); virtual void v1(); virtual void v2();

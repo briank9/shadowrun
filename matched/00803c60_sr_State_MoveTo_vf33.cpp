@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: tells the character of the AI that is walking to a place about its current effect or object.
+// NAME: sr::State_MoveTo::NotifyCharacter
 struct Tree { bool IsAncestorOf(void* other); };
 struct HSub { void* ResolveE(); };
 struct Obj2 {

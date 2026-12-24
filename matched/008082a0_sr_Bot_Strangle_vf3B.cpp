@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to cast Strangle: at a target in range, or to guard its artifact; not when it already has enough crystals.
+// NAME: sr::Bot_Strangle::GetDesire
 struct Vec3 {
   float x, y, z;
   bool operator==(const Vec3& v) const;

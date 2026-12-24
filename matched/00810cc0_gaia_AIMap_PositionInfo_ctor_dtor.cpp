@@ -1,4 +1,6 @@
 ﻿// STATUS: MATCH
+// DOES: [AI] Searches now and then for a random spot near the bot to look at when it sees no enemy.
+// NAME: sr::Bot_Aim::SearchLookPoint
 #define V10(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4(); \
   virtual void a##5(); virtual void a##6(); virtual void a##7(); virtual void a##8(); virtual void a##9();
 struct Vec3 { float x, y, z; };

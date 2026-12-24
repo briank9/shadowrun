@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts shopping: the first purchase comes after one to three seconds.
+// NAME: sr::Bot_Purchase::Enter
 // sr::Bot_Purchase::vf36: clears the timer, then the next purchase time = owner time + random [1,3), base vf36.
 int Rand_NextWord();                         // 0x487f60
 extern const float g_randScale;              // 0x126e4b8

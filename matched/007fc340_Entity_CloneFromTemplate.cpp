@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Sets up a new effect from its order: colour, strength, times, and the body parts or objects it is attached to.
+// NAME: sr::OrderFormsrEvent::ApplyToEvent
 struct String {
     const char* data;
     bool IsBlankWs() const;

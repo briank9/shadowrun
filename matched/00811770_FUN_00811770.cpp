@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C02)
+// DOES: [AI] Creates a new bot behaviour "be ready to fight".
+// NAME: sr::Bot_Combat::Create
 // Factory: allocate 0x40 bytes with the caller's tag and construct the object in place: base ctor out of line
 // (argument from a global), then the inline derived ctor (2 member store(s) around the vptr store).
 extern int g_ctorArg;

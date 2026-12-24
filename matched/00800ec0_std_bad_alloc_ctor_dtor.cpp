@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Registers the class sr::State_Hologram so that objects of it can be created by name.
+// NAME: sr::State_Hologram::RegisterClass
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "cast Strangle" with its standard values.
+// NAME: sr::Bot_Strangle::Bot_Strangle
 struct Vec3 {
     float x, y, z;
     Vec3() {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "watch where the opponent disappeared".
+// NAME: sr::State_Cover::Load
 // sr::State_Cover::vf01: serialization. Maps the type id through a binary table lookup, runs gaia::State::vf01,
 // then for old headers (version <= 0) reads the cover fields, gated on the stream version in *id.
 struct Stream {

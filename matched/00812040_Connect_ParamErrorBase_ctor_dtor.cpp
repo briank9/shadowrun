@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // TryApply (sister of 008122c0 Bot_Purchase::TryPairs, called as Buy(slot, extra, player)): obfuscated params (value ^ mask form) read through const-ref helpers.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Lets a bot buy ammunition for one of its weapons when it has less than the wanted number of magazines.
+// NAME: sr::Bot_Purchase::TryBuyAmmo
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sends a bot away from its enemy to another area of the map; when there is none, to the nearest cover.
+// NAME: sr::Bot_TakeCover::Retreat
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct Vec3 {
     float x, y, z;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "use Smartlink".
+// NAME: sr::Bot_SmartLink::Load
 extern int g_table;
 struct Finder { int lookup(int key, int table); };
 struct Stream {

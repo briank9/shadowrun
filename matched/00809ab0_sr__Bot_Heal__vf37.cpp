@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends the way to a healing place and notes the time.
+// NAME: sr::Bot_Heal::Leave
 struct Obj {
   char pad_0[0x30];
   double t;

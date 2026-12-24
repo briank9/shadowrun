@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether a bot may shoot although it wants to save its fire: when it already shoots, is in a fight, or the target is weak.
+// NAME: sr::Bot_Fire::MayFireAnyway
 // Actor_CanTakeAction: resolves the owner handle, asks it for its target (vslot 0x254), then
 // returns true unless the actor is idle and the target is a healthy (>= 100) non-flagged unit.
 #define V1(n) virtual void v##n();

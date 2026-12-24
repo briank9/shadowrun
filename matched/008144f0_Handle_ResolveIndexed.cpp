@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns one of the weapons that lie near the character.
+// NAME: NearbyWeapons_Get
 struct Obj;
 struct El { unsigned h; int pad[4]; };
 struct HandleEntry { Obj* obj; unsigned tag; };

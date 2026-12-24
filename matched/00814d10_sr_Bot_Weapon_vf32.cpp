@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot that wants a weapon: walks there, frees its hands and picks it up.
+// NAME: sr::Bot_Weapon::Update
 #include <math.h>
 
 struct Obj;

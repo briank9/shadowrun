@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] A bot turns into smoke as soon as the spell can be used.
+// NAME: sr::Bot_Ghost::Update
 struct Obj {
   char pad_0[0x30];
   double t;

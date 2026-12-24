@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to cast Tree of Life: at the start of a round, at a place its team holds, or when it is hurt; not where a tree stands already.
+// NAME: sr::Bot_Tree::GetDesire
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 struct Counter { unsigned Count(); };                    // 0x4808c0

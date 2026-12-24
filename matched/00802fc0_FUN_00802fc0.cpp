@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a new bot behaviour "patrol".
+// NAME: sr::State_Patrol::Create
 extern int g_1959570;
 inline void* operator new(unsigned int, void* p) throw() { return p; }
 void* __cdecl Mem_AllocTagged(unsigned size, int tag);

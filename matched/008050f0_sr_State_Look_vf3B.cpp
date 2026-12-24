@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much an AI character wants to look around: only while it does not want to aim.
+// NAME: sr::State_Look::GetDesire
 struct Entry {
     struct Methods {
         void *pad[0xec / 4];

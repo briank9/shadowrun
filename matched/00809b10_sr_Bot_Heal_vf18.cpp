@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Notes the time when a bot found no way to a healing place, so that it waits before it tries again.
+// NAME: sr::Bot_Heal::OnNoPath
 struct State {
     char pad[0xa68];
     int active;

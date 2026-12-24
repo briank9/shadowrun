@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to guard a place: the place given by its group, unless enemies are around.
+// NAME: sr::Bot_Guard::GetDesire
 struct Vec3 {
     float x, y, z;
     void set(const Vec3& v) { x = v.x; y = v.y; z = v.z; }

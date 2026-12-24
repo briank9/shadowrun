@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sends a guarding bot to its target or to a random spot around the place it guards.
+// NAME: sr::Bot_Guard::StartMove
 extern const float g_zero;
 struct Vec3 {
     float x, y, z;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the bot behaviour "shoot" and frees its memory if asked to.
+// NAME: sr::Bot_Fire::DeletingDtor
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 

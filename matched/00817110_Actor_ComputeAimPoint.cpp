@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Picks the dead team mate that a bot wants to resurrect and walks there.
+// NAME: sr::Bot_Resurrection::StartMove
 // sr Bot: computes the aim point (+0x40) from the resolved actor (handle +0x20) and, if it moved more than 3 units,
 // starts an action at it.
 extern const float k_FloatMax;

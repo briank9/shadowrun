@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the behaviour "shoot in sweeps and bursts", with a set of shooting settings for each situation.
+// NAME: sr::State_Fire::Load
 // sr::State_Fire::vf01: load; base state first, then old-version fields and the 0x38-byte element array.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

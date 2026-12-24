@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends following orders: ends the current order and stops the two behaviours it runs.
+// NAME: sr::State_Obey::Leave
 struct Setter { void SetFlag0x19b(); };
 struct Bot {
   char pad_0[0x1d8];

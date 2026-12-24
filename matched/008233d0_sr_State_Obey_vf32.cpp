@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a character that follows orders: carries out the current one and goes on to the next when it is done.
+// NAME: sr::State_Obey::Update
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern void* g_heap;                                   // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

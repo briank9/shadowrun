@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a record that holds on to a resource, or a list of such records, and frees the memory if asked to.
+// NAME: ResourceHolder_DeletingDtor
 extern "C" void __stdcall FUN_007fd020_Free(void* p, void* heap);
 extern "C" void __stdcall FUN_007fd020_VecDel(void* p, unsigned int size, unsigned int count, void* dtor);
 extern "C" void FUN_007fd020_ElemDtor();

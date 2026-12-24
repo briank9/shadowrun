@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends taking cover: notes the time and lets the bot reload or stand up when no enemy sees it.
+// NAME: sr::Bot_TakeCover::Leave
 struct Weapon { char pad_0[0x440]; bool ready; };
 struct Info { char pad_0[0x1e5]; bool flag; };
 

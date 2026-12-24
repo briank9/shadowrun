@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads a running effect with the objects, the camera path and the further effects that belong to it.
+// NAME: sr::srEvent::Load
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                          // 0x011e86e0
 extern void* g_heap;                                   // 0x011e86d8

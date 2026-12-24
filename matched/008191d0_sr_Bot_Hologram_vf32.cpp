@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] A bot turns to its target, picks a spot in front of it and sends out a hologram.
+// NAME: sr::Bot_Hologram::Update
 #include <math.h>
 
 struct Vec3 {

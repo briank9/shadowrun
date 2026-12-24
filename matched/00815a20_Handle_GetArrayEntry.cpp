@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns one of the thrown items, such as grenades, that lie near the character.
+// NAME: NearbyProjectiles_Get
 struct Obj;
 struct El { int a; unsigned h; int pad[3]; };
 struct HandleEntry { Obj* obj; unsigned tag; };

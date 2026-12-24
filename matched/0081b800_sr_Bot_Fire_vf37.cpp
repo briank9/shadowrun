@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends shooting: lets go of the trigger and lets the bot walk normally again.
+// NAME: sr::Bot_Fire::Leave
 // FUNCTION: 0081b800
 struct State {
     void vf37();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the settings of the bot behaviour "use Smartlink".
+// NAME: sr::Bot_SmartLink::Save
 struct Hdr {
     char pad_0[0xc];
     int f0c;

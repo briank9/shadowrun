@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "summon a minion" with its standard values.
+// NAME: sr::Bot_Minion::Bot_Minion
 struct Vec3 {
     float x, y, z;
     Vec3() {}

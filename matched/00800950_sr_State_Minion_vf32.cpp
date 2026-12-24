@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of an attacking minion: picks new ways, chooses its pose and moves faster when the goal is far.
+// NAME: sr::State_Minion::Update
 struct Vec3 {
     float x, y, z;
     Vec3() {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts an effect at a fixed place in the world.
+// NAME: Effect_StartAtPlace
 namespace std {
 class exception {
 public:

@@ -1,4 +1,6 @@
 // STATUS: MATCHED 100.0% (787 bytes) - combining `al->level > 2 || f6c + 1.0 > o->time` places the shared fldz return block after the b47 test
+// DOES: [AI] Rates how much an AI character wants to fly into a rage, by the target it sees, how near that is, how hurt it is itself, and chance.
+// NAME: sr::State_Berserk::GetDesire
 struct RandObj {
   bool Wrap_RandCheckThreshold(double* p, float f);    // 0x5a4070
 };

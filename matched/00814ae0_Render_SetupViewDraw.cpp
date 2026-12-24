@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sends a bot to the weapon it wants and notes whether it likes that one more than its own.
+// NAME: sr::Bot_Weapon::StartMove
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 

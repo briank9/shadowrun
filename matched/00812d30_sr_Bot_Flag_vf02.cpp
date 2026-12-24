@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the settings of the bot behaviour "go for the artifact".
+// NAME: sr::Bot_Flag::Save
 namespace sr {
 struct Stream {
     virtual void v0();

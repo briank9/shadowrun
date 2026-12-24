@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to shop: in the buy time, or once in the first five seconds after it.
+// NAME: sr::Bot_Purchase::GetDesire
 struct Manager {
     virtual void v0();
     virtual void v1();

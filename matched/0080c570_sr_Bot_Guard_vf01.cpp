@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "guard a place".
+// NAME: sr::Bot_Guard::Load
 // gaia::Action_Encounter::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) stream the fields at +0x40 (4) and +0x44 (8) through slot 6.
 extern int g_table;                                    // DAT_01279cec

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether a change of the view is small enough to be ignored.
+// NAME: sr::State_Look::IsSmallTurn
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 

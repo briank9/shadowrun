@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether an AI character may shoot although it wants to save its fire.
+// NAME: sr::State_Fire::MayFireAnyway
 // Unit_CanActNow: twin of Actor_CanTakeAction (0081b8f0) with the final flag test inverted.
 // same checks; the last one requires flag 0x44e of the owner sub-object to be clear.
 #define V1(n) virtual void v##n();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sends a bot that wants to cast Tree of Life to the nearest suitable area of the map, or towards its target.
+// NAME: sr::Bot_Tree::StartMove
 // Choose a nearby path for the actor or fall back to the current target.
 struct Vec3 {
     float x, y, z;

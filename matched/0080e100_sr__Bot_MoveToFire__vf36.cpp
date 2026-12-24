@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts moving to a place to shoot from.
+// NAME: sr::Bot_MoveToFire::Enter
 struct X { bool Check(); };
 struct Obj { X* Get(); };
 struct Base { void vf36(); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the behaviour "shoot in sweeps and bursts".
+// NAME: sr::State_Fire::~State_Fire
 extern void* g_11e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* h) throw();
 struct Base { virtual ~Base() throw(); };

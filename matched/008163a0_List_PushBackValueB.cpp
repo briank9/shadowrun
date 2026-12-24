@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Adds an item to the list of items that the bot cannot reach.
+// NAME: UnreachableItems_Add
 // Adept::Cinema::vf10: push_back the object's id (0 for null) onto the VS2005 std::list at +0x18.
 struct Node { Node* _Next; Node* _Prev; int _Myval; };
 struct List {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts to watch the place where the opponent disappeared: sets the pose, remembers the target and resets the timers.
+// NAME: sr::State_Cover::Enter
 // sr::State_Cover::vf36: base enter, resolve the owner handle, tell its controller (slot 6) to start state 6,
 // sync the transform, and reset the cover timers.
 struct P {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to strike with its melee weapon: only when a target is within reach.
+// NAME: sr::Bot_Melee::GetDesire
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct Obj;

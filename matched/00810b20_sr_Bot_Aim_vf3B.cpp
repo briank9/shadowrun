@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to aim: always the same, only the orders of the group count.
+// NAME: sr::Bot_Aim::GetDesire
 // sr::Bot_Aim::vf3B: resolve the owner handle (+0x20) and call its 0x774780 with this, the float at +0x2c and a
 // function-local static vector initialised to FLT_MAX.
 struct Vec3 { float x, y, z; Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };

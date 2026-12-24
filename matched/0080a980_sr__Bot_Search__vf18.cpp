@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] No way to the searched place: clears a note of the group so that another place is picked.
+// NAME: sr::Bot_Search::OnNoPath
 struct Y { char pad_0[0x354]; int f; };
 struct Obj {
   virtual void v0();

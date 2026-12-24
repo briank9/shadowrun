@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts aiming: notes the time and resets the aim of the bot.
+// NAME: sr::Bot_Aim::Enter
 struct P { void Ext(); };
 struct Obj {
   char pad_0[0x30];

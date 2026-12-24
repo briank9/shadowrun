@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads the record of an object that an effect throws out: its resource, directions and speeds.
+// NAME: sr::srEventObject::Load
 extern void* g_table;                                  // 0x1959554
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

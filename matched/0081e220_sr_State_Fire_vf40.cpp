@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes for the debug display whether an AI character waits to burst, is bursting or is between two sweeps.
+// NAME: sr::State_Fire::GetDebugText
 struct SharedString { void Append(const wchar_t* text); };
 namespace gaia {
 struct State_Migrate {

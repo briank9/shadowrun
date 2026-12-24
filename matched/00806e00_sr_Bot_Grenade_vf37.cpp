@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends the throw of a grenade and clears the point the bot looks at.
+// NAME: sr::Bot_Grenade::Leave
 // sr::Bot_Grenade::vf37: clears a timer, resolves the owner handle (field_20), resets the owner's target
 // (Vec4 at +0x218) to the static FLT_MAX vector with w = 0, then tail-calls the base vf37 (0x5b7df0).
 extern const float g_float_00f1b990;   // 3.4028234663852886e+38f (7f7fffff)

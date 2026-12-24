@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends moving to a place to shoot from.
+// NAME: sr::Bot_MoveToFire::Leave
 // FUNCTION: 0080d760
 struct HandleEntry {
     unsigned int obj;

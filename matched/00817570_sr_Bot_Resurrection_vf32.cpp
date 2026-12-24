@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot that resurrects: walks to the body and casts the spell when it is near enough.
+// NAME: sr::Bot_Resurrection::Update
 #include <math.h>
 extern const float k_FloatMax;     // FLT_MAX literal at 0xf1b990
 

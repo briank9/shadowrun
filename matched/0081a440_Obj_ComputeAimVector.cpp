@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Works out where a bot aims to hit its target: at the body, or at the feet with explosive weapons, ahead of a moving target and with some error.
+// NAME: sr::Bot_Fire::ComputeAimPoint
 #include <math.h>
 
 struct Angles;

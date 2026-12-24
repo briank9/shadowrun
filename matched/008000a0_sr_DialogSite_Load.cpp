@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Loads the record of a dialog site.
 // Anim::AnimTransHolderState::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) stream the 4-byte field at +0x50 through slot 6.
 extern int g_table;                                    // DAT_012779b8

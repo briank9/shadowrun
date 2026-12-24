@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "panic".
+// NAME: sr::State_Panic::Load
 // sr::State_Panic::vf01: serialization. Maps the type id through a binary table lookup, runs gaia::State::vf01,
 // then for old headers (version <= 0) reads the panic fields, gated on the stream version in *id.
 struct Stream {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends going for the artifact and lets the bot walk normally again.
+// NAME: sr::Bot_Flag::Leave
 struct Obj { char pad_0[0x1cc]; bool flag; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the close combat of a bot: stops shooting and takes the current target.
+// NAME: sr::Bot_Melee::Enter
 struct P { void Ext(); };
 struct Obj {
   virtual void v0();

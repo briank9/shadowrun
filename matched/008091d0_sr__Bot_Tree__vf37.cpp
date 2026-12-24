@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends casting Tree of Life and lets the bot walk normally again.
+// NAME: sr::Bot_Tree::Leave
 struct Obj {
   char pad_0[0x1cc];
   bool f;

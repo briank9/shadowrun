@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts to go to a place and looks there.
+// NAME: sr::State_MoveTo::Enter
 // sr::State_MoveTo::vf36: base vf36, sets the speed to 1.5, and if the target (+0x40) is not the "invalid" FLT_MAX
 // vector copies it into the looked-up table entry (+0x218) with weight 2.0; then syncs the position.
 extern const float k_FloatMax;

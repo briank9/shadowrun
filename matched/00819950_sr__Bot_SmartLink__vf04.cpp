@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Resets the Smartlink behaviour of a bot when it is shut down.
+// NAME: sr::Bot_SmartLink::Shutdown
 struct P { void Ext(); };
 struct Obj {
   char pad_0[0x1d8];

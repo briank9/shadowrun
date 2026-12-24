@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] An AI character that starts to throw an anti-magic grenade stops shooting.
+// NAME: sr::State_AMGrenade::Enter
 struct P { void Ext(); };
 struct Obj {
   char pad_0[0x1d8];

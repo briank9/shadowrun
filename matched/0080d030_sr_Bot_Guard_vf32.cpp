@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a guarding bot: sets the speed and goes back when it or its goal is too far from the guarded place.
+// NAME: sr::Bot_Guard::Update
 struct Vec3 {
     float x, y, z;
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}

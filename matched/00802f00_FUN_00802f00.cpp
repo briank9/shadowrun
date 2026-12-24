@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "patrol" with its standard values.
+// NAME: sr::State_Patrol::State_Patrol
 namespace gaia {
 struct State {
     State(int a);   // 0x5b7f20

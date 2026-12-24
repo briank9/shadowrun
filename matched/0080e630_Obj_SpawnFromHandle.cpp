@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the search for a place from which the bot can see its hidden enemy; when that one has the artifact near a base, it goes for the base.
+// NAME: sr::Bot_MoveToUncover::StartSearch
 #define SLOT4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define SLOT16(n) SLOT4(n##A) SLOT4(n##B) SLOT4(n##C) SLOT4(n##D)
 struct Vec3 {

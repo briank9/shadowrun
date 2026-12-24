@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of looking around: looks at a given point, along its way, to where a known enemy may appear, or in random directions.
+// NAME: sr::State_Look::Update
 #define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 #define V64(n) V16(n##0) V16(n##1) V16(n##2) V16(n##3)

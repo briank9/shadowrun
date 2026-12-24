@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much an AI character wants to strike with its melee weapon: only when a visible target is within reach.
+// NAME: sr::State_Melee::GetDesire
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

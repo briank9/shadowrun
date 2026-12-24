@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the shooting settings that fit the situation of the character, one of seven sets.
+// NAME: sr::State_Fire::GetSettings
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

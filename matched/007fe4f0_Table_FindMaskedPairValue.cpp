@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Returns the price of a weapon from the data of the buy screen; the prices are stored scrambled.
+// NAME: sr::BuyMenu::GetWeaponPrice
 struct Entry {
     unsigned __int64 key;
     unsigned value;

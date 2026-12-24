@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Turns the bot to a direction and remembers what it was really turned to.
+// NAME: sr::Bot_Aim::SetLookDirection
 struct V3 { float x, y, z; };
 struct Obj {
   virtual void v0();

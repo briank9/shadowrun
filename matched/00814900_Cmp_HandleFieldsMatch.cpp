@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether a weapon is of the same kind as the second weapon of the bot.
+// NAME: sr::Bot_Weapon::IsSecondWeaponKind
 struct X { char pad_0[0x2b0]; int a, b; };
 struct Q { char pad_0[0x20]; int a, b; };
 struct Obj {

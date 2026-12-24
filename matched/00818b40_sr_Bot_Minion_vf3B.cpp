@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to summon a minion: next to a slow target, or at a safe spot nearby to guard it.
+// NAME: sr::Bot_Minion::GetDesire
 struct Vec3 {
   float x, y, z;
   bool operator==(const Vec3& v) const;

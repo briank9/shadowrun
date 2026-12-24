@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Gets memory for a new list of 28-byte records.
+// NAME: Vector28_Buy_0081c1c0
 // FUNCTION: 0081c1c0
 __declspec(noreturn) void __cdecl Std_LengthError_81a110();
 struct E28 { int a[7]; };

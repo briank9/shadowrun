@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the surprise: the character stands still and shows the pose that fits what happened.
+// NAME: sr::State_Surprise::Enter
 // sr::State_Surprise::vf36: store the actor's time, play the surprise anim for its stance, reset, face zero, then base vf36
 #define V10(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4(); \
   virtual void a##5(); virtual void a##6(); virtual void a##7(); virtual void a##8(); virtual void a##9();

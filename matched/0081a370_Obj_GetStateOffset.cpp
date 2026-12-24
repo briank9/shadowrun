@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the shooting settings that fit the situation of the bot, one of six sets.
+// NAME: sr::Bot_Fire::GetSettings
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 

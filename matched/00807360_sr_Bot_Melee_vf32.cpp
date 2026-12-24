@@ -1,4 +1,6 @@
 ﻿// STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot in close combat: turns to the target and strikes when it is within reach and in front.
+// NAME: sr::Bot_Melee::Update
 #include <math.h>
 #pragma intrinsic(fabs)
 struct Pod3 { float x, y, z; };

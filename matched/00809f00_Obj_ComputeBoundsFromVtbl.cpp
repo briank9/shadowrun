@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sends a bot to the best place where it can be healed, by distance and by whose area it is in; without one it goes to its target.
+// NAME: sr::Bot_Heal::StartMove
 // Pick the lowest-scoring movement position, falling back to the current target.
 #include <math.h>
 

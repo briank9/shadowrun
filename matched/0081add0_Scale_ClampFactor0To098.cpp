@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Works out how good the accuracy must be before a bot starts firing, by distance, ammunition and difficulty.
+// NAME: sr::Bot_Fire::GetStartAccuracy
 #define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
 

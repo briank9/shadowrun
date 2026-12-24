@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends looking around and puts the character back into its normal pose.
+// NAME: sr::State_Look::Leave
 struct Anim {
   char pad_0[0x1dc];
   int mode;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the escape from a danger zone.
+// NAME: sr::State_Evade::Enter
 struct P { void Ext(); };
 struct V { virtual void s0(); virtual void s1(); virtual void s2(); virtual void Set(int); };
 struct Obj {

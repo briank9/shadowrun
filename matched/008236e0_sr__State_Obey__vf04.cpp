@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Forgets the list of orders of a character and lets go of the two behaviours that carry them out.
+// NAME: sr::State_Obey::Shutdown
 struct V {
   virtual void v0();
   virtual void v1();

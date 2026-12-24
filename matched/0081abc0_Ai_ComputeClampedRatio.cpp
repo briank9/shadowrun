@@ -1,4 +1,6 @@
 // STATUS: MATCH (pre-order handle Resolve; float temps d,q,r each rounded; double 1.0 and 0.8999999761581421 compare)
+// DOES: [AI] Returns how empty the magazine of the bot is, from 0 (full enough) to 0.9.
+// NAME: sr::Bot_Fire::GetEmptyFactor
 struct Cfg { char pad_0[0x580]; float lo; float hi; };
 struct Stats { char pad_0[0x254]; Cfg* cfg; char pad_258[0x260 - 0x258]; int cur; int pad_264; int max; };
 struct Obj { char pad_0[0x1d8]; Stats* st; };

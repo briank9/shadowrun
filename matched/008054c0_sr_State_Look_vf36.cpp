@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts looking around: notes the time, stops shooting and picks the first direction.
+// NAME: sr::State_Look::Enter
 struct Anim { virtual void v0(); virtual void v1(); virtual void v2(); virtual void V3(int); int pad_4; int state; };
 struct Sub { void Obj_UpdateTimeoutFlag(); };
 struct Obj { char pad_0[0x30]; double t; char pad_38[0x184 - 0x38]; Anim* anim; char pad_188[0x1d8 - 0x188]; Sub* sub; };

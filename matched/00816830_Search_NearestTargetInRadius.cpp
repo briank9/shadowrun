@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the nearest dead team mate that a bot can resurrect, within a distance; prefers those of special worth.
+// NAME: sr::Bot_Resurrection::FindNearestBody
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts an effect on an object and notes which other object caused it.
+// NAME: Effect_StartOnObjectFrom
 // Factory: sister of 007fc760; also stores src ? src->id : 0 at +0x6c.
 namespace std {
 class exception {

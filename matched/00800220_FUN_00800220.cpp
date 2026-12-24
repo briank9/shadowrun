@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template vforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Tells the bot behaviour "summoned minion attacks" that no way to the goal was found.
+// NAME: sr::State_Minion::Msg_NoPath
 struct S {
     virtual void v00();
     virtual void v01();

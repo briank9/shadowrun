@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs28; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a range of 28-byte records into fresh memory.
+// NAME: Array28_CopyToNew_0081a320
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

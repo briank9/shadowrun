@@ -1,4 +1,6 @@
 // STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
+// DOES: [AI] Probably: interrupts the current order of a character and the two behaviours it runs.
+// NAME: sr::State_Obey::Interrupt
 struct HandleEntry { struct HObj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 

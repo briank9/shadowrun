@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to shoot: a known target in range, a loaded weapon, a clear line and no team mates near the hit of an explosive weapon.
+// NAME: sr::Bot_Fire::GetDesire
 // sr::Bot_Fire::vf3B: fire-behaviour score: resolve the owner, check target/weapon state, range and line of fire,
 // then return the owner's ScaleIfActive score (0 otherwise).
 struct Vec3 { float x, y, z; };

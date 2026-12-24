@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sends a bot to the artifact, or to the base where it must go when somebody carries it.
+// NAME: sr::Bot_Flag::StartMove
 // Flag AI movement. AIMap_PositionInfo is a temporary used when approaching a loose flag.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 inline void* operator new(unsigned int, void* p) throw() { return p; }

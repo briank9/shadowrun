@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to throw an anti-magic grenade: it must have one, the target must be near, and chance decides.
+// NAME: sr::Bot_AMGrenade::GetDesire
 struct RandObj {
     bool Rand_CheckCachedThreshold(float* p, float v);   // 0xbc24f0
     bool Wrap_RandCheckThreshold(double* p, float f);    // 0x5a4070

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: checks whether the chosen body can be resurrected from here and otherwise puts it on the list of bodies to leave out.
+// NAME: sr::Bot_Resurrection::CheckChosenBody
 struct Obj;
 struct Sub10 { struct Rng* Get(); };           // 0x4dbf00
 struct Rng { struct Searcher* Find(int k); };   // 0x7d5fb0

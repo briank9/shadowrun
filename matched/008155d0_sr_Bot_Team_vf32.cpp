@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot that holds a place for its team: goes back when it is too far away and looks where the team wants it to look.
+// NAME: sr::Bot_Team::Update
 #include <math.h>
 
 struct Vec3 {

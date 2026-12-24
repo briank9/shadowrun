@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: volatile here only steers the order of loads and stores; not proven to be in the original.
 // FLAGS: /O2 /Gy
+// DOES: [Effects] Ends an effect and starts the further effects that are meant for its end.
+// NAME: sr::srEvent::Condemn
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

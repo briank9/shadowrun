@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] The bot has reached its cover; when the enemy still sees it, it looks for another one at once.
+// NAME: sr::Bot_TakeCover::OnReachedDestination
 struct X { char pad_0[0x440]; bool f; };
 struct Obj {
   virtual void v0();

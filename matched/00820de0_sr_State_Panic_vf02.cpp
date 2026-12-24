@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the settings of the bot behaviour "panic".
+// NAME: sr::State_Panic::Save
 // sr::State_Panic::vf02: base vf02, then if param_3[3] <= 0 serializes a run of fields via slot 7.
 struct VObj {
   virtual void s0();

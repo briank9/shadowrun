@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs28; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Changes the size of a list of 28-byte records and fills new entries with a given one.
+// NAME: Vector28_Resize_0081c720
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

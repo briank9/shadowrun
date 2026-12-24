@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "throw a grenade".
+// NAME: sr::Bot_Grenade::Load
 // sr::State_Minion::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01 with
 // (stream, index, info), then (old data version, key class >= 3) stream the 0x10-byte field at +0x40 through slot 6.
 extern int g_table;                                    // DAT_01959560

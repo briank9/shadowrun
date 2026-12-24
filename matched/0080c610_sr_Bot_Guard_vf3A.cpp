@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns how strongly guarding overrides other behaviours: more when the bot or its group carries or holds something.
+// NAME: sr::Bot_Guard::GetPriority
 struct Unit;
 struct Info { char pad_0[0x1e3]; bool flag; };
 struct Unit {

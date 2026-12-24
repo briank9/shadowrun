@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "melee attack" with its standard values.
+// NAME: sr::State_Melee::State_Melee
 unsigned int Rand_NextWord();
 extern float g_randScale;
 

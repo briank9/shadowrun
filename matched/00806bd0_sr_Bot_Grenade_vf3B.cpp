@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to throw a grenade: target 10 to 30 metres away, no team mates near it, and it stands still or has others around it.
+// NAME: sr::Bot_Grenade::GetDesire
 struct RandObj {
     bool Wrap_RandCheckThreshold(double* p, float f);    // 0x5a4070
 };

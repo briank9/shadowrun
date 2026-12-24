@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of where a bot looks: at a given point, along its way, at its target or at where a hidden enemy may appear.
+// NAME: sr::Bot_Aim::Update
 struct Pod3 { float x, y, z; };
 struct Vec3 {
     float x, y, z;

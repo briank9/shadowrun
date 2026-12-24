@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Gets memory for a new list of 56-byte records.
+// NAME: Vector56_Buy_0081ed70
 // FUNCTION: 0081ed70
 __declspec(noreturn) void __cdecl Std_LengthError_81ce50();
 struct E56 { int a[14]; };

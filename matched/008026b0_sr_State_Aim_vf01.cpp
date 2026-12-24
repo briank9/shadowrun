@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "aim".
+// NAME: sr::State_Aim::Load
 // Anim::AnimTransHolderState::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) stream the 8-byte field at +0xa0 through slot 6.
 extern int g_table;                                    // DAT_012779b8

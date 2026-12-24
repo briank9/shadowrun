@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Picks the next move of a summoned minion: straight at the target when it is far away, else a quick change of place near it.
+// NAME: sr::State_Minion::StartMove
 // State_Minion::vf32 calls this movement refresh routine. PositionInfo is its temporary.
 struct Vec3 {
     float x, y, z;

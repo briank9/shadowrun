@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs56; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts copies of one 56-byte record into a list.
+// NAME: Vector56_InsertCopies_0081efa0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

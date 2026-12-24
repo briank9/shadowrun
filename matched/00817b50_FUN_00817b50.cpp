@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "cast Gust" with its standard values.
+// NAME: sr::Bot_Gust::Bot_Gust
 struct Range {
     float a, b, time;
     bool active;

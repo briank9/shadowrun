@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to go where it can see an enemy that is out of sight.
+// NAME: sr::Bot_MoveToUncover::GetDesire
 // sr::Bot_MoveToUncover::vf3B: resolve owner handle, check target state, return owner->ScaleIfActive(...) or 0.
 struct Vec3 { float x, y, z; };
 const Vec3* Vec3_GetFloatMaxStatic();          // 0x5a3f30

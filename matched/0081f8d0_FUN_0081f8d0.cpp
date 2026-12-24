@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a new bot behaviour "throw an anti-magic grenade".
+// NAME: sr::State_AMGrenade::Create
 void* operator new(unsigned int size, int pool);
 void operator delete(void* p, int pool);
 

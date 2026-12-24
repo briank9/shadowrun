@@ -1,4 +1,6 @@
 // STATUS: MATCH (volatile_ref_pin_store_order, Gemini helper)
+// DOES: [AI] Creates a new bot behaviour "fetch ammunition".
+// NAME: sr::Bot_Ammo::Create
 extern "C" char vt_f5073c[];
 extern int g_19595c8;
 extern const float g_f2cb50;

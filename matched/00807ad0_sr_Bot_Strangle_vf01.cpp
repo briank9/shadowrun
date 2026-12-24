@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "cast Strangle".
+// NAME: sr::Bot_Strangle::Load
 // sr::Bot_Strangle::vf01: serialize - base State::vf01 with a converted version, then 5 fields.
 
 struct Table;

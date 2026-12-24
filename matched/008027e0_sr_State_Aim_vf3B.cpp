@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much an AI character wants to aim: only in a fight and when its target is an enemy.
+// NAME: sr::State_Aim::GetDesire
 struct T { char pad_0[0x144]; struct Tab { bool CheckEntryFlag(int); } tab; };
 struct Sub { char pad_0[8]; int kind; };
 struct Obj {

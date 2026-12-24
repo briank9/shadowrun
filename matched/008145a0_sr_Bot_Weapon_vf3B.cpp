@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants a weapon that lies nearby: compares it with its own two weapons, their ammunition and its preferences.
+// NAME: sr::Bot_Weapon::GetDesire
 #include <math.h>
 struct Pair {
     int a, b;

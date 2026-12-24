@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "go for the artifact" with its standard values.
+// NAME: sr::Bot_Flag::Bot_Flag
 namespace gaia {
 struct State {
     State(int);

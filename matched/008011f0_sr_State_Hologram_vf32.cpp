@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a hologram that walks around: slow pace, and a new place when the time is over.
+// NAME: sr::State_Hologram::Update
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct Actor {

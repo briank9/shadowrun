@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Per-frame update of an effect: creates its area effect, such as damage around it, again and again and starts the further effects that are due.
+// NAME: sr::srEvent::Update
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] No way to the ammunition: notes the time and puts the item on the list of those the bot cannot reach.
+// NAME: sr::Bot_Ammo::OnNoPath
 struct Node;
 struct List {
   void PushBackNode(Node* n);

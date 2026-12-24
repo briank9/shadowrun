@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of the watch: goes to the place where the opponent was last seen and lets the view wander.
+// NAME: sr::State_Cover::Update
 #include <float.h>
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

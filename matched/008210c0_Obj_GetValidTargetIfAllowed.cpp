@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: returns the master of the target when the target is a summoned or AI-controlled one.
+// NAME: sr::State_Panic::GetTargetMaster
 #define V1(n) virtual void n();
 #define V10(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3) V1(n##4) V1(n##5) V1(n##6) V1(n##7) V1(n##8) V1(n##9)
 #define V50(n) V10(n##0) V10(n##1) V10(n##2) V10(n##3) V10(n##4)

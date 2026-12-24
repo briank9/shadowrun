@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot that fetches ammunition: goes to the nearest suitable weapon or item.
+// NAME: sr::Bot_Ammo::Update
 struct Node {
   int pad_0;
   unsigned h;                         // +0x4

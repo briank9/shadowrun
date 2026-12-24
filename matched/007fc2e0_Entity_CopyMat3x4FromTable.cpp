@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Stores the place of the object an effect belongs to in the effect.
+// NAME: sr::srEvent::TakeParentPlace
 struct M34 { float m[12]; };
 struct MDst { void Copy(const M34* s); };
 struct Obj {

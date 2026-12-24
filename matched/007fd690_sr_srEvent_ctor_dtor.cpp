@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates a running effect with its starting values.
+// NAME: sr::srEvent::srEvent
 extern const float g_zeroF;                      // 0xf1b18c
 extern const float g_oneF;                       // 0xf1b190
 

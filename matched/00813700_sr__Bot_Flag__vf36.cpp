@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts to go for the artifact and drops the old way.
+// NAME: sr::Bot_Flag::Enter
 struct X { void Ext(); };
 struct Obj {
   X* Get();

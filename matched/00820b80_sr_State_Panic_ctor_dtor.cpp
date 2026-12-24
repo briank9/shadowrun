@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "panic" with its standard values.
+// NAME: sr::State_Panic::State_Panic
 namespace gaia {
 struct State {
     State(int a);   // 0x5b7f20

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a new bot behaviour "melee attack of a bot".
+// NAME: sr::Bot_Melee::Create
 void* Alloc(unsigned sz, int tag);
 extern int g_arg4;
 extern float g_k4f;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the bot behaviour "shoot".
+// NAME: sr::Bot_Fire::~Bot_Fire
 extern void* g_11e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* h) throw();
 struct Base { virtual ~Base() throw(); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a new bot behaviour "summoned minion attacks".
+// NAME: sr::State_Minion::Create
 extern char g_00f4e78c[];
 extern "C" char FOO_vftable[];
 extern "C" void* __cdecl DM_Mem_Alloc(unsigned int size, int tag);

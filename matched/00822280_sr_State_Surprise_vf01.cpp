@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "be surprised".
+// NAME: sr::State_Surprise::Load
 extern int g_table;
 struct Finder { int lookup(int key, int table); };
 struct Stream {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a new bot behaviour "hold the place given by the team".
+// NAME: sr::Bot_Team::Create
 // Factory: allocate 0x58 bytes with the caller's tag and construct the object in place: base ctor out of line
 // (argument from a global), then the inline derived ctor (four member stores around the vptr store).
 extern int g_ctorArg;

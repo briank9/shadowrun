@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Saves a record of a resource id and three numbers.
+// NAME: Archive_WriteIdAndThreeDwords_007fe660
 // FUN_007fe660 (007fe660): twin of 0076c3f0 with vslot 6 (0x18)
 struct Data {
   int f0;

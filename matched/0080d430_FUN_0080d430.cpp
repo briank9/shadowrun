@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a new bot behaviour "find a place to shoot from".
+// NAME: sr::Bot_MoveToFire::Create
 extern "C" void* __cdecl FUN_0080d430_Alloc(unsigned int size, int tag);
 extern void* vt_0080d430;
 extern int g_0080d430_tag;

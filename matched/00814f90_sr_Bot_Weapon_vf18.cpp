@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] No way to the wanted weapon: notes the time and puts the weapon on the list of those the bot cannot reach.
+// NAME: sr::Bot_Weapon::OnNoPath
 // sr::Bot_Weapon::vf18: resolves the owner handle (+0x20); if the owner's info block (type 6 -> +0x78,
 // else +0x74) has +0xa68 set, copies owner+0x30 (double) to +0x40 as float and, if the target handle at
 // +0x48 resolves, pushes it onto the owner's list (+0x1d8) and clears the target handle.

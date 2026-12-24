@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the rage of an AI character with its rage pose.
+// NAME: sr::State_Berserk::Enter
 // sr::State_Berserk::vf36: base enter, resolve the owner, start the berserk state on its controller or play the
 // fallback animation, then remember the start time.
 struct P {

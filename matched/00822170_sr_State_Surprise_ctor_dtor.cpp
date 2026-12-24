@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "be surprised" with its standard values.
+// NAME: sr::State_Surprise::State_Surprise
 struct State {
     State(void*);
     virtual void update();

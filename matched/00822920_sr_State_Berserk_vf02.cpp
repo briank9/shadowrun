@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the settings of the bot behaviour "fly into a rage".
+// NAME: sr::State_Berserk::Save
 // sr::State_Berserk::vf02: base serialize, then (old data version) stream the berserk fields.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

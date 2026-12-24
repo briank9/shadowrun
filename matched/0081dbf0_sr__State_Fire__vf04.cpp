@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Stops the shooting of an AI character when its behaviour is shut down.
+// NAME: sr::State_Fire::Shutdown
 struct P { void Ext(); };
 struct Obj {
   char pad_0[0x1d8];

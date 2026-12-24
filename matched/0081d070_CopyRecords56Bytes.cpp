@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs56; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a range of 56-byte records into fresh memory.
+// NAME: Array56_CopyToNew_0081d070
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "get healed" with its standard values.
+// NAME: sr::Bot_Heal::Bot_Heal
 extern float g_k5a;
 extern float g_k5b;
 extern float g_k5c;

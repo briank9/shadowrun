@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much an AI character wants to watch the place where its opponent disappeared, by what it knows about its target and how hurt that one is.
+// NAME: sr::State_Cover::GetDesire
 extern const float g_testArg;                  // 0xf0b094
 
 struct Tester {

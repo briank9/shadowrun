@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs28; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts copies of one 28-byte record into a list.
+// NAME: Vector28_InsertCopies_0081c3e0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

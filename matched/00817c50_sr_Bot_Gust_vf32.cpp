@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [AI] A bot aims Gust at a point or at its target and casts it once it faces the right way.
+// NAME: sr::Bot_Gust::Update
 // sr::Bot_Gust::vf32: calls the base update, resolves the owner handle (field_20), and when the owner may trigger
 // in this mode steers it towards its stored position (unless that is the FLT_MAX "invalid" vector) or towards an
 // actor it returns; then nudges the gust on a time check.

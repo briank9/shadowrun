@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "go shopping" with its standard values.
+// NAME: sr::Bot_Purchase::Bot_Purchase
 extern "C" char C811_vftable[];
 extern const float g_c811_k;
 struct Base811 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot that looks for a hidden enemy: walks to the place found, or takes cover when there is none.
+// NAME: sr::Bot_MoveToUncover::Update
 // sr::Bot_MoveToUncover::vf32
 #define V1(n) virtual void v##n();
 #define V10(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3) V1(n##4) V1(n##5) V1(n##6) V1(n##7) V1(n##8) V1(n##9)

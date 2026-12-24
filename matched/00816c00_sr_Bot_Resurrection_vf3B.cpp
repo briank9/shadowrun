@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to resurrect a team mate: by distance, difficulty, its own health and danger nearby.
+// NAME: sr::Bot_Resurrection::GetDesire
 // noalias on NearestTargetInRadius (gets &special, returns via sret) fixed the ebx/ebp swap and the special=false store.
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether resurrecting takes over only the feet of the bot or also its view: both once it stands still.
+// NAME: sr::Bot_Resurrection::GetControlMode
 struct Info { int v; };
 struct Obj {
   Info* Get();

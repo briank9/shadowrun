@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to take the place its team gave it: only while the team holds places and no target is close.
+// NAME: sr::Bot_Team::GetDesire
 // sr::Bot_Team::vf3B: resolve owner, resolve its pool handle (state 4), clear entry, return owner->ScaleIfActive(...).
 struct Vec3 { float x, y, z; };
 Vec3* Static_GetInitBlock();                 // 0x4a0620

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends shooting: an AI character lets go of the trigger.
+// NAME: sr::State_Fire::Leave
 namespace gaia {
 struct Timer {
   char pad[0x44a];

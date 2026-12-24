@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the panic: picks the pose by what caused it and makes the character run or cower.
+// NAME: sr::State_Panic::Enter
 #define V1(n) virtual void n();
 #define V5(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3) V1(n##4)
 #define V10(n) V5(n##a) V5(n##b)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the throw of an anti-magic grenade: stops shooting and resets the timer.
+// NAME: sr::Bot_AMGrenade::Enter
 struct P { void Ext(); };
 struct Obj {
   char pad_0[0x1d8];

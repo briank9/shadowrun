@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] A bot aims an anti-magic grenade at a point or at where its target will be in two seconds, and throws it after a moment.
+// NAME: sr::Bot_AMGrenade::Update
 extern const float k_FloatMax;     // FLT_MAX literal at 0xf1b990
 
 struct Vec3 {

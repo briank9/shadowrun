@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a melee attack: chooses the pose, turns to the target and strikes when it is close and in front; waits between strikes by the difficulty.
+// NAME: sr::State_Melee::Update
 #include <math.h>
 #pragma intrinsic(fabs)
 #define V10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); \

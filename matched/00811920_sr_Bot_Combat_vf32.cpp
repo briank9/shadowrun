@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Keeps a bot alert and in its fighting mood.
+// NAME: sr::Bot_Combat::Update
 struct Target {
   virtual void s0();
   virtual void s1();

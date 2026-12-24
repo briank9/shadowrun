@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // NOTE: volatile here only steers the order of loads and stores; not proven to be in the original.
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [AI] Creates a new bot behaviour "close in on the target".
+// NAME: sr::Bot_Close::Create
 extern int g_0080ba00_arg;
 struct State {
     char pad_4[0x20];

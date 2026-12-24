@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts an effect on an object.
+// NAME: Effect_StartOnObject
 // Factory: if team != g_NoTeam, create an OrderFormsrEvent (inline TLS-heap new), init it from obj and post it.
 namespace std {
 class exception {

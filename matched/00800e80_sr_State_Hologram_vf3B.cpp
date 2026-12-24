@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: rates how much a hologram wants to walk around: not while an opponent has only just begun to notice something.
+// NAME: sr::State_Hologram::GetDesire
 // FUNCTION: 00800e80
 namespace sr {
 struct Base {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot that casts Strangle: aims at the chosen spot and casts after a moment.
+// NAME: sr::Bot_Strangle::Update
 #include <math.h>
 #pragma intrinsic(fabs)
 struct Pod3 { float x, y, z; };

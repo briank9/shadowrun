@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a summoned minion wants to go for its target; notes where the target is.
+// NAME: sr::State_Minion::GetDesire
 struct Vec3 { float x, y, z; Vec3(){} Vec3(const Vec3& o):x(o.x),y(o.y),z(o.z){} };
 struct Key { int GetValueByWordKey2(); };
 struct Ctl { char pad_0[0x10]; struct Sub { int ResolveSelfC(); } sub; __forceinline int Res() { return sub.ResolveSelfC(); } };

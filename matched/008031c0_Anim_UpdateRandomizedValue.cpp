@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Picks the next point of the patrol, in order or at random, and how long to wait there.
+// NAME: sr::State_Patrol::PickNextPoint
 int Rand_NextWord();
 extern float g_randScale;
 struct Range { float lo, hi; };

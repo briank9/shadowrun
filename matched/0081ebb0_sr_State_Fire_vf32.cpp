@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a shooting AI character: sweeps its aim across the target and fires in bursts with pauses between them.
+// NAME: sr::State_Fire::Update
 struct Vec3 { float x, y, z; };
 
 struct Cfg { char pad_0[0x30]; float range; };   // +0x30

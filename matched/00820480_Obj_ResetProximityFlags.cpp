@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the danger zone, such as that of a grenade, in which an AI character stands and sends it out of there; ends the escape when there is none.
+// NAME: sr::State_Evade::StartMove
 struct Vec3 {
     float x, y, z;
     Vec3() {}

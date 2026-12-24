@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the settings of the bot behaviour "look around".
+// NAME: sr::State_Look::Save
 namespace sr {
 struct Stream {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

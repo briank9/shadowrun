@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "patrol".
+// NAME: sr::State_Patrol::Load
 extern int g_table;
 struct Finder { int lookup(int key, int table); };
 struct Stream {

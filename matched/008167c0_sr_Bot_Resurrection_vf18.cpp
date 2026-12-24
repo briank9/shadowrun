@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Notes the time when a bot found no way to a dead team mate, so that it waits before it tries again.
+// NAME: sr::Bot_Resurrection::OnNoPath
 namespace sr {
 struct Data {
   char pad[0xa68];

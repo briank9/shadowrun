@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "fly into a rage" with its standard values.
+// NAME: sr::State_Berserk::State_Berserk
 namespace gaia {
 struct State {
     State(int a);   // 0x5b7f20

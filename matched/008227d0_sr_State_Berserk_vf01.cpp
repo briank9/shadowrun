@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "fly into a rage".
+// NAME: sr::State_Berserk::Load
 // sr::State_Berserk::vf01: serialization. Maps the type id through a binary table lookup, runs gaia::State::vf01,
 // then for old headers (version <= 0) reads the berserk fields, gated on the stream version in *id.
 struct Stream {

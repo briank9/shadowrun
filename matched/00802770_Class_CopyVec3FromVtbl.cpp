@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Turns the character to a direction and remembers what it was really turned to.
+// NAME: sr::State_Aim::SetLookDirection
 struct V3 { float x, y, z; };
 struct Obj {
   virtual void v0();

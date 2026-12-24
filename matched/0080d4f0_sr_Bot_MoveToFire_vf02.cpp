@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the settings of the bot behaviour "find a place to shoot from".
+// NAME: sr::Bot_MoveToFire::Save
 struct Hdr {
     char pad_0[0xc];
     int f0c;

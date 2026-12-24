@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update while an AI character goes to a place: starts to walk again when it stands and sets the speed.
+// NAME: sr::State_MoveTo::Update
 struct Entity {
     struct Methods {
         void *pad[0x154 / 4];

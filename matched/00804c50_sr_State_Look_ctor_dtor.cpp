@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "look around" with its standard values.
+// NAME: sr::State_Look::State_Look
 #include <float.h>
 extern const float g_zero; // 0xf1b18c
 

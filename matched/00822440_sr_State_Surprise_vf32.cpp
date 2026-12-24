@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a surprised character; does nothing beyond the common part.
+// NAME: sr::State_Surprise::Update
 struct HandleEntry {
     unsigned lo;
     unsigned hi;

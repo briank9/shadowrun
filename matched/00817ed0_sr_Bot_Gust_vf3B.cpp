@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to cast Gust: when an enemy sees it and could be pushed off a ledge, and chance decides.
+// NAME: sr::Bot_Gust::GetDesire
 #include <math.h>
 #pragma intrinsic(fabs)
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends guarding a place.
+// NAME: sr::Bot_Guard::Leave
 struct Obj { char pad_0[0x159]; bool flag; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

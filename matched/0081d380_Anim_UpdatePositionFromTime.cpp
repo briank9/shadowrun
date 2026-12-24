@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts a sweep of fire: picks where around the target the aim starts and ends, and how long it takes.
+// NAME: sr::State_Fire::StartSweep
 int Rand_NextWord();                         // 0x487f60
 extern float g_randScale;                    // 0x126e4b8
 inline float RandUnit() { return (float)(int)(Rand_NextWord() & 0xffffff) * g_randScale; }

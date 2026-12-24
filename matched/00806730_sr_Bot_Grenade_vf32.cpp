@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] A bot aims a grenade at a point or just ahead of its moving target, and throws it after a moment.
+// NAME: sr::Bot_Grenade::Update
 #include <math.h>
 struct Angles;
 extern const float k_FloatMax;     // FLT_MAX literal at 0xf1b990

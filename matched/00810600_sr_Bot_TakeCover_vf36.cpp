@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts taking cover: retreats to another area or goes to the nearest cover, by who is around.
+// NAME: sr::Bot_TakeCover::Enter
 struct Info { char pad_0[0x1e3]; bool flag; char pad_1e4[0x29e - 0x1e4]; bool alert; };
 
 struct Unit {

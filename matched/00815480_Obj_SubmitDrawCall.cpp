@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sends a bot to the place its team gave it.
+// NAME: sr::Bot_Team::StartMove
 // Obj_SubmitDrawCall: resolves the actor (handle +0x20) and its path object, builds a PatrolTmp through the actor
 // and starts a move: act->Get1D0()->Start(&inf->f24, path->FindOrAllocate(act,&f50), 6, act->MakeR(&out), &tmp, f44, 0,0,0).
 struct PatrolTmp {

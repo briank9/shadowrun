@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the behaviour "shoot in sweeps and bursts" and frees its memory if asked to.
+// NAME: sr::State_Fire::DeletingDtor
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the settings of the bot behaviour "watch where the opponent disappeared".
+// NAME: sr::State_Cover::Save
 struct Stream {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

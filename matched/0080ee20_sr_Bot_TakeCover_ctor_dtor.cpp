@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "take cover" with its standard values.
+// NAME: sr::Bot_TakeCover::Bot_TakeCover
 struct Range {
     float a, b, c;
     bool d;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets an AI character follow orders only while there is a list of orders for it.
+// NAME: sr::State_Obey::GetDesire
 struct Obj { char pad_0[0x4a4]; unsigned target; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the settings of the bot behaviour "guard a place".
+// NAME: sr::Bot_Guard::Save
 // gaia::Action_Misc::vf02: base serialize, then (old data version) stream the 4-byte field at +0x40 and run the
 // cdecl field serializer on +0x5c.
 struct Stream {

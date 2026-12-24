@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts a patrol: picks a point of the path and walks there.
+// NAME: sr::State_Patrol::Enter
 // sr::State_Patrol::vf36: base vf36, resolves the patrol actor (handle +0x20) and its path object (actor vf103
 // handle), stores the path point count, builds a PatrolTmp through the actor and starts a move to the current point.
 struct PatrolTmp {

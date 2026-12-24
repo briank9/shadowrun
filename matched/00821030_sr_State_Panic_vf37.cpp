@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends the panic and brings the mood of the character back to normal.
+// NAME: sr::State_Panic::Leave
 struct Ctrl {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5();

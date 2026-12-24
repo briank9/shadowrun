@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Notes the time when no way to the goal was found, so that the bot behaviour "take cover" waits before it tries again.
+// NAME: sr::Bot_TakeCover::OnNoPath
 struct Obj { char pad_0[0x30]; double time; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

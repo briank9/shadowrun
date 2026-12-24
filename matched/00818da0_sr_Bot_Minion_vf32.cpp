@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot that summons a minion: aims at the chosen spot and casts after a moment.
+// NAME: sr::Bot_Minion::Update
 struct Vec3 {
   float x, y, z;
   void Set(float a, float b, float c) { x = a; y = b; z = c; }

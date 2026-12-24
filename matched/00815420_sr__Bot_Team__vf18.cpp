@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] No way to the place given by the team: doubles the distance that counts as close enough, up to 12 metres.
+// NAME: sr::Bot_Team::OnNoPath
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

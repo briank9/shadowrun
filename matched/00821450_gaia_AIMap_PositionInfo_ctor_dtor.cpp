@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Makes a panicking character run away from its target.
+// NAME: sr::State_Panic::StartMove
 struct Vec3 { float x, y, z; };
 struct Color { int v; void Set(int c); };
 namespace gaia {

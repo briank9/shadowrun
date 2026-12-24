@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Takes over the place that was given to the AI and starts to walk there.
+// NAME: sr::State_MoveTo::StartMove
 // State vf: resolve the actor (handle +0x20); if it can trigger in this state's mode copy its position (+0x7c)
 // into +0x40, then build a PatrolTmp through the actor and start the mover (0x5f0140, 9 args, R from actor vf132 by value).
 #define V10(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4(); \

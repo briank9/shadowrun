@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads the camera path that belongs to an effect.
+// NAME: sr::srEvent::LoadCameraPath
 // Connect::ParamErrorBase::ctor_dtor (0x7fcf00): loads an object from the source's resource id with an error-log
 // local (ErrorLog, see 0053a000) and stores it plus a flag byte.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

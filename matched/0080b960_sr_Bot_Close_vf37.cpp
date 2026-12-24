@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends closing in on the target.
+// NAME: sr::Bot_Close::Leave
 // FUNCTION: 0080b960
 struct HandleEntry {
     unsigned int obj;

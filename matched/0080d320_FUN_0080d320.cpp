@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template vforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Tells the bot behaviour "find a place to shoot from" that the bot has reached its goal.
+// NAME: sr::Bot_MoveToFire::Msg_ReachedDestination
 struct S {
     virtual void v00();
     virtual void v01();

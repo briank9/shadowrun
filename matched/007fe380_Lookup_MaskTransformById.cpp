@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Returns the price of a spell or tech item from the data of the buy screen; the prices are stored scrambled.
+// NAME: sr::BuyMenu::GetAbilityPrice
 struct Entry { int id; unsigned value; int extra; };
 struct EntryArray {
     Entry* data;

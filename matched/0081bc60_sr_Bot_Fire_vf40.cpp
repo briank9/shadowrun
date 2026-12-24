@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes for the debug display whether a bot waits to fire or is firing, with the two accuracy limits.
+// NAME: sr::Bot_Fire::GetDebugText
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

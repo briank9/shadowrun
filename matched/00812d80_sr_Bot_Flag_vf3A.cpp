@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns how strongly going for the artifact overrides other behaviours: only in game types with an artifact.
+// NAME: sr::Bot_Flag::GetPriority
 struct Type { bool IsAncestorOf(Type*); };
 extern Type* g_typeA;
 extern Type* g_typeB;

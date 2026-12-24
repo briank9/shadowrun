@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot that closes in: runs straight at the target when the way is free, else along a path, and jumps ahead with Teleport when it can.
+// NAME: sr::Bot_Close::Update
 #include <math.h>
 
 struct Vec3 {

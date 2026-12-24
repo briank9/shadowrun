@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Notes the time and turns a panicking character around once.
+// NAME: sr::State_Panic::TurnAround
 // Obj_InitFromTableYaw: on first use copies two rounded doubles from the table entry, then sets the entry's
 // orientation to (euler.a, euler.b + pi, 1).
 struct Vec3 { float x, y, z; };

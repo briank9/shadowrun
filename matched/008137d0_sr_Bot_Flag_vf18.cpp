@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Notes the time when a bot found no way to an artifact that nobody carries, so that it waits before it tries again.
+// NAME: sr::Bot_Flag::OnNoPath
 // sr::Bot_Flag::vf18: copy the owner's timer (+0x30 double) into +0x5c when the flag is active and nothing blocks it
 #define V10(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4(); \
   virtual void a##5(); virtual void a##6(); virtual void a##7(); virtual void a##8(); virtual void a##9();

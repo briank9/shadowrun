@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template vforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Tells the bot behaviour "fetch ammunition" that no way to the goal was found.
+// NAME: sr::Bot_Ammo::Msg_NoPath
 struct S {
     virtual void v00();
     virtual void v01();

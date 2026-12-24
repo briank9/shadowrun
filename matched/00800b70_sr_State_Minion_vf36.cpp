@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the attack of a summoned minion and picks its first move.
+// NAME: sr::State_Minion::Enter
 struct Vec3 { float x, y, z; };
 struct Ctl {
   char pad_0[0x1dc];

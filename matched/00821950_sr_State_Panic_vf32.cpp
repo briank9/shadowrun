@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a panicking character that runs away, hides or cowers.
+// NAME: sr::State_Panic::Update
 struct Vec3 {
     float x, y, z;
     Vec3() {}

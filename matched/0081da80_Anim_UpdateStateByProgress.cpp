@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends a sweep of fire: picks the pause until the next one, by difficulty, and reloads when the magazine is low.
+// NAME: sr::State_Fire::EndSweep
 struct P {
   virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3(); virtual void p4(); virtual void p5(); virtual void p6();
   virtual void Fire();   // 0x1c

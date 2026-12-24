@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the throw of a grenade: stops shooting and resets the timer.
+// NAME: sr::Bot_Grenade::Enter
 struct P { void Ext(); };
 struct Obj {
   char pad_0[0x1d8];

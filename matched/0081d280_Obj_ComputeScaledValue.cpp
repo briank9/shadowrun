@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [AI] Ends a burst of fire: lets go of the trigger and picks the wait until the next burst, by difficulty.
+// NAME: sr::State_Fire::EndBurst
 int Rand_NextWord();                         // 0x487f60
 extern const float g_randScale;              // 0x126e4b8
 inline float RandUnit() {

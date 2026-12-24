@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "melee attack".
+// NAME: sr::State_Melee::Load
 // sr::State_Melee::vf01: serialization. Base gaia::State::vf01 with the id mapped through the binary table,
 // then for old records (h->version <= 0) reads a dummy int (version < 1.0) and two fields (version >= 3.0).
 struct Stream {

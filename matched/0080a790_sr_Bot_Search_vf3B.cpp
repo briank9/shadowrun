@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to search for enemies: when it knows of no enemy and its group still expects some.
+// NAME: sr::Bot_Search::GetDesire
 struct Vec3 { float x, y, z; Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct Table { bool CheckEntryFlag(int id); };   // 0x4e9f30
 struct Target {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether an AI character points at its target closely enough to shoot.
+// NAME: sr::State_Fire::IsAimOnTarget
 #include <math.h>
 struct Vec3 { float x, y, z; };
 struct Frame { char pad_0[0x78]; Vec3 pos; };

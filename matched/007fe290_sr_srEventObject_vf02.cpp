@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Saves the record of an object that an effect throws out: its resource, directions and speeds.
+// NAME: sr::srEventObject::Save
 // sr::srEventObject::vf02: serialise: base part (0x46df80), then (if the version's +0xc <= 0) the fields through the
 // stream's virtual Write (slot 7).
 struct Stream {

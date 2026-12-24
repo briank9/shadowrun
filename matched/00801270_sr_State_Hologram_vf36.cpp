@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the behaviour of a hologram: it either plays its pose or remembers its place and starts to walk around.
+// NAME: sr::State_Hologram::Enter
 // sr::State_Hologram::vf36: base vf36, resolves the actor (handle +0x20), copies its time stamp; mode 1 drives
 // the actor's anim controller (+0x184), mode 0 caches the actor's info position; then updates the motion tick.
 struct Vec3 {

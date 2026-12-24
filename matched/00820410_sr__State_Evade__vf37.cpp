@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends the escape from a danger zone.
+// NAME: sr::State_Evade::Leave
 struct Obj {
   char pad_0[0x30];
   double t;

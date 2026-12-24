@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much an AI character wants to shoot at its target.
+// NAME: sr::State_Fire::GetDesire
 struct Owner;
 struct HandleEntry { Owner* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

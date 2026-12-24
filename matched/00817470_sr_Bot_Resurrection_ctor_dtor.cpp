@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "resurrect a team mate" with its standard values.
+// NAME: sr::Bot_Resurrection::Bot_Resurrection
 struct Vec3 {
     float x, y, z;
     Vec3() {}

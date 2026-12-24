@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a bot wants to turn into smoke: when it is hurt and someone else shoots at it, or an enemy sees it in the open.
+// NAME: sr::Bot_Ghost::GetDesire
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 #define V64(n) V16(n##0) V16(n##1) V16(n##2) V16(n##3)

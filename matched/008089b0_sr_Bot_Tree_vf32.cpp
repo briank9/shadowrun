@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot that casts Tree of Life: looks for a free spot near it, aims there and casts.
+// NAME: sr::Bot_Tree::Update
 // sr::Bot_Tree::vf32
 struct AngleSet { float pitch, yaw, radius; };
 struct Octant {

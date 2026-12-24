@@ -2,6 +2,8 @@
 // sr::State_Patrol::vf02: calls the base state's vf02, then if the int at param_3+0xc is <= 0 it runs
 // Obj_CallVirt1CArg8(obj, this+0x40) and virtual slot 7 (offset 0x1c) on obj with (this+0x48, 1).
 // FLAGS: /O2 /Gy
+// DOES: [AI] Saves the settings of the bot behaviour "patrol".
+// NAME: sr::State_Patrol::Save
 struct VObj {
   virtual void s0();
   virtual void s1();

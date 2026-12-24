@@ -1,6 +1,8 @@
 // STATUS: MATCH (100.0% byte-identical)
 // FUNCTION: 0080b400
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Creates the bot behaviour "close in on the target" with its standard values.
+// NAME: sr::Bot_Close::Bot_Close
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 extern "C" char BotB_vt[];

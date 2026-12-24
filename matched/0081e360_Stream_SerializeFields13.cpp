@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the 14 numbers of a set of shooting settings.
+// NAME: sr::State_Fire::Settings::Save
 struct Archive {
     virtual void v0();
     virtual void v1();

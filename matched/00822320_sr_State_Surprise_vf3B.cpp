@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much an AI character is surprised by what has just happened: not in a fight and at most every five seconds.
+// NAME: sr::State_Surprise::GetDesire
 struct OtherState;
 struct Alert { char pad_0[0x1d8]; int level; };
 struct Ctrl { char pad_0[8]; int mode; char pad_c[0xc]; int f18; };

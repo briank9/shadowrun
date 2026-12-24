@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts a burst of fire and picks how long it lasts.
+// NAME: sr::State_Fire::StartBurst
 int Rand_NextWord();                         // 0x487f60
 extern float g_randScale;              // 0x126e4b8
 

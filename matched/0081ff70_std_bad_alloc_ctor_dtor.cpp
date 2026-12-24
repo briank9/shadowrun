@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "get out of danger" with its standard values.
+// NAME: sr::State_Evade::State_Evade
 namespace std {
 class exception {
 public:

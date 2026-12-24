@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Saves the settings of the bot behaviour "shoot", with a set of shooting settings for each situation.
+// NAME: sr::Bot_Fire::Save
 #define _SECURE_SCL 0
 #include <vector>
 struct Stream {

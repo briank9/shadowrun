@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Picks the place that a bot searches next, from a random path of its group, and starts the search for a way.
+// NAME: sr::Bot_Search::StartSearch
 struct Vec3 {
     float x, y, z;
 };

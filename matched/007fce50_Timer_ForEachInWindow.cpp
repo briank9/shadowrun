@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts the further effects of an effect whose moment has come in this frame.
+// NAME: sr::srEvent::StartDueSubEffects
 // Timer_ForEachInWindow: queue a form event for every slot whose time falls in [now, now+dt], then advance now.
 struct Slot { int a, b; float time; int d, e, f; };     // 0x18
 struct Form { int a, b, c; };                           // 0xc

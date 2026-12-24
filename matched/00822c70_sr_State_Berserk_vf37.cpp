@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends the rage of an AI character.
+// NAME: sr::State_Berserk::Leave
 namespace gaia { struct State_nullLower { void vf37(); }; }
 struct Timer { void Timer_AdvanceMaxClamped(double d); };
 struct Ent { char pad_0[0x1d8]; Timer* tm; };

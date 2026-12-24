@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "go to a place" with its standard values.
+// NAME: sr::State_MoveTo::State_MoveTo
 struct Vec3 {
     float x, y, z;
     Vec3() {}

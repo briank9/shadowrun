@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Saves the settings of the bot behaviour "melee attack".
+// NAME: sr::State_Melee::Save
 struct Hdr {
     char pad_0[0xc];
     int f0c;

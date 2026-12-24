@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much an AI character wants to patrol: not without a path, shortly after a hit or with an opponent in mind.
+// NAME: sr::State_Patrol::GetDesire
 // sr::State_Patrol::vf3B: patrol priority - 0 if the path is empty, the actor is busy, or the target is close; else +0x2c
 #define V10(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4(); \
   virtual void a##5(); virtual void a##6(); virtual void a##7(); virtual void a##8(); virtual void a##9();

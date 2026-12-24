@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "aim of a bot" with its standard values.
+// NAME: sr::Bot_Aim::Bot_Aim
 extern const float g_float_00f1b18c;   // 0.0f (00000000)
 namespace std {
 class exception {

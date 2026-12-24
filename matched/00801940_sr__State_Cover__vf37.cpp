@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends the watch on the place where the opponent disappeared and forgets that one.
+// NAME: sr::State_Cover::Leave
 struct P {
   virtual void v0();
   virtual void v1();

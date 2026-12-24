@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update: a bot switches Smartlink on while it fights an enemy and off otherwise, and follows which enemy it is locked on to.
+// NAME: sr::Bot_SmartLink::Update
 #define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
 

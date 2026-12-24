@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Remembers the current target for the watch: its number, its last place and how long to stay.
+// NAME: sr::State_Cover::TakeTarget
 struct Vec3 {
     float x, y, z;
     Vec3() {}

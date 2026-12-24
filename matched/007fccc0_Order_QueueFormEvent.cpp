@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts one of the further effects that belong to an effect, unless it is already running.
+// NAME: sr::srEvent::StartSubEffect
 // Builds an OrderFormsrEvent for the team and sends it. SetTarget takes 9 args (ret 0x24), Make takes none;
 // the two arms share their tail through cl's cross-jumping.
 struct Pair {

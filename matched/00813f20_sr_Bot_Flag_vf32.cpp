@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot that goes for the artifact: picks it up when it is near and may use Smoke when an enemy is close.
+// NAME: sr::Bot_Flag::Update
 #include <math.h>
 
 struct Obj;

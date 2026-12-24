@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the settings of the bot behaviour "find a place to shoot from".
+// NAME: sr::Bot_MoveToFire::Load
 extern int g_table;
 struct Finder { int lookup(int key, int table); };
 struct Stream {

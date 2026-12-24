@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Sets the 14 numbers of a set of shooting settings to 1.
+// NAME: sr::State_Fire::Settings::SetToOnes
 extern const float kC;
 struct F14 {
   float v[14];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a shooting bot: aims at the target, fires in bursts by the accuracy of the weapon and holds fire when it has no clear shot.
+// NAME: sr::Bot_Fire::Update
 #include <math.h>
 #pragma intrinsic(fabs)
 #define V1(n) virtual void v##n();

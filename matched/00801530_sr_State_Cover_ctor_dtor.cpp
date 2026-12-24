@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the bot behaviour "watch where the opponent disappeared" with its standard values.
+// NAME: sr::State_Cover::State_Cover
 struct Member48 {
     Member48();   // 0xbd31a0
     ~Member48();

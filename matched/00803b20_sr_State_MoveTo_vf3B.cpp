@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much an AI character wants to go to a place: only when a place was given.
+// NAME: sr::State_MoveTo::GetDesire
 // sr::State_MoveTo::vf3B: returns 0 while the target (+0x40..+0x48) is the "invalid" FLT_MAX vector, else field_2c.
 extern const float k_FloatMax;
 struct Vec3 {

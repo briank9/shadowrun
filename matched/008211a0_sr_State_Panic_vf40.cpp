@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes for the debug display whether a panicking character hides or cowers, and for how many seconds.
+// NAME: sr::State_Panic::GetDebugText
 int __cdecl w_vswprintf_s(wchar_t* buf, const wchar_t* fmt, ...);   // 0x7704e0
 
 struct SharedStr {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a bot that wants to be healed: walks on until it is being healed.
+// NAME: sr::Bot_Heal::Update
 namespace sr {
 struct Status { char pad[0x17f]; bool flag; };
 struct Actor {

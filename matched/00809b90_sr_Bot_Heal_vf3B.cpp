@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a hurt bot wants to go to a healing place such as a Tree of Life: not while the artifact is being fought over near a base.
+// NAME: sr::Bot_Heal::GetDesire
 struct Vec3 {
     float x, y, z;
     float Length() const;

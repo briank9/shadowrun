@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Picks a spot on the ground just in front of the target where the bot casts Strangle.
+// NAME: sr::Bot_Strangle::PickGroundSpot
 #include <math.h>
 struct RawVec3 {
   float x, y, z;

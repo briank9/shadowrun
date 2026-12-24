@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Clears the place to go to once the character has come close enough.
+// NAME: sr::State_MoveTo::OnReachedDestination
 struct Vec3 {
     float x, y, z;
     Vec3() {}
