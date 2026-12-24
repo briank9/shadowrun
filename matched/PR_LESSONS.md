@@ -4,6 +4,15 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2702: Match 2 Havok functions, improve 3 (12 hard batches)
+
+- 00b70e70: `typedef hkReal hkSimdReal`, passed by value and copied into a local `hkReal`, with the stock FPU helpers and RTM: 49.5 -> MATCH. The same set did not help 00ad7790, 00b44e90 or 00afb2e0.
+- 00a424a0: `hkSimdReal` as a small struct instead of a typedef made the filler unnecessary; values held across a loop do best as `double`, used directly.
+- 00c1f260: try RTM first when the original has `fld st(1); fmul st,st(2)` where SP1 gives `fmul st(0),st`. If a vector's slots are shared with later scalars, write it as separate scalars.
+- 00b44e90: the written operand order of an x87 product has no effect; only `.x` against `(i)`, types and the number of symbols matter.
+- 00b12630: reading a pointer member again into new locals later in the function restored the length.
+- 00aa3080: copying with two advancing pointers (`*d++ = *s++`) instead of indexing fixes the register set-up before the loop.
+
 ## PR 2701: Match 4 Havok functions (7 hard batches)
 
 - 00a721a0: a struct field that comes from a call: read it into a local first and store it last, the other fields in member order.

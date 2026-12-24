@@ -1621,3 +1621,13 @@ hard_1619	00514380	Anim_BlendTransformKey	1281	79.9%, 7 tries; Frame and length 
 hard_1620	00b58db0	Havok::hk_00b58db0	371	97.6%, 4 tries; only the first two products of the first unrolled copy are in the other order (orig x,y there; y,x in copies 2-4)
 hard_1621	00b3f340	Havok::hk_00b3f340	136	43.4%, 4 tries; same instructions, wrong order around the mantissa mask
 hard_1622	00ac1bc0	hkWorldObject::ctor_dtor	152	16.4%, 4 tries; 2 parameters, inline base constructors; zero register and store order differ
+hard_1623	00a424a0	hkDefaultAnimatedReferenceFrame::vf03	2397	81.6%, improved from 66.0, 4 tries; all calls and the loop shape identical; left: stack slots of ret and dot in the loops < 0 arm, x87 order of the cross product in the other arm
+hard_1624	00b12630	Havok::FUN_00b12630	4298	56.5%, improved from 50.9, 5 tries; exact length; stock vector helpers, both motion states read again before the shape block; left: stack slot assignment, x87 operand order in the velocity and rotation math, register choice at the end
+hard_1625	00aa3080	Havok::hk_00aa3080	800	31.1%, improved from 23.8, 3 tries; exact length; left: ebx/ebp choice in the three loops, bit buffer kept in memory in the 16 bit loop. matched/scratch/aa3080_11rows.cpp differs in fewer rows but is 4 bytes too long
+hard_1626	00ad7790	Havok::Joints_UpdateTransformsByType	1516	97.0%, 3 tries; exact size, stock Havok form; left: about 9 rows of x87 operand order (scale in the damping, second centre of mass lerp) and one store/fxch order in case 7
+hard_1627	00b26bb0	Havok::FUN_00b26bb0	1823	92.1%, 5 tries; same size; left: the node pointer of the last loop is based at 0x24 in the original (0x1c here), one load order before that loop
+hard_1628	00b44e90	Havok::hk_00b44e90	2287	79.7%, 5 tries; 2293/2287 bytes), 39 instruction rows differ; left: one product in the last rotation helper copy, setMul operand order.
+hard_1629	00a9e7f0	Havok::Load_AtomsBasisPivot	3305	69.4%, 5 tries; all calls, offsets and stack slots identical; left: the RTM index constants and x87 operand order in the three inlined buildOrthonormal
+hard_1630	00616410	Havok::RigidBodyGlue::vf22	1533	43.7%, 5 tries; complete callback, register allocation and spills differ around property and material lookups (1528/1533 bytes)
+hard_1631	00a62150	Havok::MeshShape::vf06	376	24.1%, 5 tries; hkMeshShape::getAabb; register allocation differs (orig: part/t reloaded into eax/esi, zero re-made per inner loop, out kept in edx)
+hard_1632	00afb2e0	Havok::FUN_00afb2e0	4900	26.4%, 6 tries; hkCollideCapsuleUtilCapsVsTri (Havok 4.5): structure, frame size and vector slots match; x87 operand/register choices, 0x20/0x2c scalar slot swap (loop e/bit, swap temps) differ
