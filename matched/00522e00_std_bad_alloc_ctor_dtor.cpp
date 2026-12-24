@@ -4,7 +4,8 @@
 // versions start with three unused bytes. Same record as 00523da0 and 00524580.
 // The keep count goes through Reserve by reference; this decides operand order in the growth loops.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// DOES: [Data] Reads the same record of a position and transform lists from a binary stream, including older file versions.
+// DOES: [AI] Loads a room of an AI map: one point and five lists of boxes; also reads older file versions.
+// NAME: AIRoom_Load
 #include <new>
 struct AllocDesc { void* heap; };
 extern AllocDesc g_allocDesc; // 011e86e0

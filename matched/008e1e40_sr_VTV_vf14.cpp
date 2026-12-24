@@ -1,6 +1,6 @@
 // STATUS: MATCH
-// DOES: [Objects] An object was added to the world: starts the effect with which it appears.
-// NAME: sr::Object::OnAdded
+// DOES: [Objects] Deletes an object from the world and plays an effect at its place, if one is set.
+// NAME: sr::Object::Delete
 namespace std {
 class exception {
 public:
