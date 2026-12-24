@@ -1,11 +1,8 @@
-// STATUS: 95.7% 7.1 room reverb Execute; size exact, 120 instructions differ: esi/edi swapped from the all-pass prefetch through the 4 all-pass copies, a few low-pass and mix rows
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy /arch:SSE
 // NAME: Wwise::RoomVerb_Execute71
 // DOES: [Audio] 7.1 surround render step of a sound-engine room reverb effect (freeverb style), called per audio buffer by the effect's dispatcher.
-// DOES: Mixes all channels except the bass (LFE) channel down to mono, removes DC, runs 8 parallel comb filters and 4 all-pass filters, low-passes the result, then blends it with the dry signal.
-// DOES: Gain, wet/dry mix and low-pass cutoff move to their new values in small steps (one per 32 samples). After the sound ends it keeps rendering silence for the decay time so the echo can fade out.
-// DOES: Returns 0x2d (more data) or 0x11 (tail finished).
 #include <xmmintrin.h>
 #include <string.h>
 #include <math.h>
@@ -77,8 +74,7 @@ struct SevenVerbLowPass {
     float m_fA1;
     __forceinline void SetCutoff(float fCutoff) {
         if (fCutoff < (float)m_uSampleRate * 0.5f) {
-            float fRatio = (fCutoff * 2.0f) / (float)m_uSampleRate;
-            float fTmp = 1.0f - fRatio;
+            float fTmp = 1.0f - (fCutoff * 2.0f) / (float)m_uSampleRate;
             float fSq = fTmp * fTmp;
             m_fB0 = 1.0f - fSq;
             m_fA1 = fSq;
@@ -95,11 +91,10 @@ struct SevenVerbLowPass {
         float fA1 = m_fA1;
         float* pEnd = pBuf + uFrames;
         while (pBuf < pEnd) {
-            float a = fA1 * fMem;
-            float f = a + fB0 * *pBuf;
-            *pBuf = f;
-            fMem = *pBuf;
-            ++pBuf;
+            float f = fMem * fA1;
+            f += fB0 * *pBuf;
+            *pBuf++ = f;
+            fMem = f;
         }
         m_fMem = fMem;
     }
@@ -241,9 +236,11 @@ struct SevenVerbTank {
         if (uRun == uFrames) {
             for (unsigned long i = 0; i < uRun; ++i) {
                 float fX = *pBuf;
-                float fD1 = pC[1];
                 float fD0 = pC[0];
-                float fY = (fX - fD1) * 0.7f + fD0;
+                float fD1 = pC[1];
+                float fS = fX - fD1;
+                float fT = fS * 0.7f;
+                float fY = fT + fD0;
                 pC[0] = fX;
                 pC[1] = fY;
                 *pBuf++ = fY;
@@ -254,9 +251,11 @@ struct SevenVerbTank {
             for (unsigned long uDone = 0; uDone < uFrames; ) {
                 for (unsigned long i = 0; i < uRun; ++i) {
                     float fX = *pBuf;
-                    float fD1 = pC[1];
                     float fD0 = pC[0];
-                    float fY = (fX - fD1) * 0.7f + fD0;
+                    float fD1 = pC[1];
+                    float fS = fX - fD1;
+                    float fT = fS * 0.7f;
+                    float fY = fT + fD0;
                     pC[0] = fX;
                     pC[1] = fY;
                     *pBuf++ = fY;
@@ -264,7 +263,9 @@ struct SevenVerbTank {
                 }
                 if (pC >= pEnd) pC = m_pAllPassStart[c];
                 uDone += uRun;
-                uRun = ((unsigned long)(pEnd - pC) >> 1 < uFrames - uDone ? (unsigned long)(pEnd - pC) >> 1 : uFrames - uDone);
+                unsigned long uAvail = (unsigned long)(pEnd - pC) >> 1;
+                unsigned long uLeft = uFrames - uDone;
+                uRun = (uAvail < uLeft ? uAvail : uLeft);
             }
             m_pAllPassCur[c] = pC;
         }
@@ -393,7 +394,7 @@ long SevenVerbFX::Execute71(SevenVerbBuffer* pBuf, bool bEOF) {
             m_LowPass.SetCutoff(fCutoff);
             m_fPrevCutoff = fCutoff;
         }
-        m_LowPass.Process(m_apScratch[1], n);
+        m_LowPass.Process(pOut, n);
 
         float fGain = m_GainRamp.Tick();
         float fDry = (100.0f - m_WetDryRamp.Tick()) * 0.01f;
