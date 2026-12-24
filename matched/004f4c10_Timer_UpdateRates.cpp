@@ -1,38 +1,17 @@
-// STATUS: 61.6% (112/107B); Timer* volatile self = this spilled via [esp+4] matches exact prologue/push order (ebp=this, edi=it, ebx, esi); remaining diff is redundant loop-end cmp (+5B) and ebx/ebp/edx swap inside loop body
-extern unsigned long (__stdcall * GetTickCount)();
-struct Rate {
-    unsigned pad, total, previous, rate, last, interval;
-};
-struct Node { Node* next; Node* prev; Rate* item; };
-struct Timer {
-    unsigned pad;
-    Node* head;
-    unsigned fields[4];
-    unsigned time;
-    void UpdateRates();
-};
-
+// STATUS: MATCH
+// NOTE: the if/else with two _ReadWriteBarrier() emits no code; it uses 'now' once more after the division so that it stays in ebx
+// DOES: [Core] Once a second, works out the rate per second of every counter in a list.
 // FUNCTION: 004f4c10
+// FLAGS: /O2 /Gy
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+extern unsigned long (__stdcall* GetTickCount)();
+struct Rate { unsigned pad, total, previous, rate, last, interval;
+  __forceinline void Update() { unsigned now = GetTickCount(); unsigned old = last; unsigned el = now - old; if (el > interval) { last = now; if (old) { unsigned t = total; rate = (t - previous) * 1000 / el; previous = t; } if ((int)(now) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); } } };
+struct Node { Node* next; Node* prev; Rate* item; };
+struct Timer { unsigned pad; Node* head; unsigned fields[4]; unsigned time; void UpdateRates(); };
 void Timer::UpdateRates() {
-    Timer* volatile self = this;
     if (GetTickCount() - time >= 1000) {
-        for (Node* it = head->next; it != head; ) {
-            Node* cur = it;
-            it = it->next;
-            Rate* r = cur->item;
-            unsigned now = GetTickCount();
-            unsigned old = r->last;
-            unsigned elapsed = now - old;
-            if (elapsed > r->interval) {
-                r->last = now;
-                if (old) {
-                    unsigned total = r->total;
-                    unsigned rate = 1000 * (total - r->previous) / elapsed;
-                    r->previous = total;
-                    r->rate = rate;
-                }
-            }
-            if (it == self->head) break;
-        }
+        Node* it = head->next; while (it != head) { Rate* r = it->item; it = it->next; r->Update(); }
     }
 }

@@ -1,0 +1,2 @@
+004f4c10	100.0	-	-	/O2 /Gy	improved from 61.6%: MATCH. tick value used once more after the division by a no-code if/else (NOTE line), so it stays in ebx; constcheck and refcheck OK (about 250 variants)
+006fd2c0	100.0	-	-	/O2 /Gy /EHsc /arch:SSE2	improved from 11.2%: MATCH. element struct {int, float} with its own operator=, swapped as a whole; constcheck and refcheck OK (about 41 variants)

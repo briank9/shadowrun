@@ -1,0 +1,2 @@
+00b3ab80	89.6	-	-	/O2 /Gy	unchanged: 89.6%. Left: one store (mov [ebx],0) must come after push edi and the load of plane. Orders, barriers, knobs, RTM and /fp flags do not change it (about 202 variants)
+00489080	51.4	-	-	/O2 /Gy	improved from 29.4%: loop, registers of slot and state right; left: value and state read after the exchange use other registers. Knobs in the NOTE line (about 339 variants)

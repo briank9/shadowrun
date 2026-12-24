@@ -1,0 +1,2 @@
+0048bd00	100.0	-	-	/O2 /Gy	improved from 8.3%: MATCH. string class with conversion operator, destructor frees through an inline helper; constcheck and refcheck OK (about 13 variants)
+00519860	100.0	-	-	/O2 /Gy	improved from 25%: MATCH. bit mask computed in both branches and used before the store by a no-code if/else (NOTE line); the compiler then shares one shift; constcheck and refcheck OK (about 358 variants)

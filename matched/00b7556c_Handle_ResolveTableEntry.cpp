@@ -1,29 +1,28 @@
-// STATUS: 51.4% MSVC folds the page load into add, pops esi earlier and places the shared error return later
-// FLAGS: /O1 /Gy
-struct Data { int pad; int* value; };
-struct Entry {
-    unsigned short generation, flags;
-    Data* data;
-    int reserved;
-};
-extern unsigned g_count;
-extern Entry* g_pages[];
-
+// STATUS: MATCH
+// DOES: [Core] Looks up an object by its handle, checks that the handle is still valid, and returns one value of the object.
 // FUNCTION: 00b7556c
-int __stdcall Handle_ResolveTableEntry(unsigned handle, int* out)
-{
-    if (!out)
-        return 0x80070057;
+// FLAGS: /O1 /Gy
+struct Obj { char pad[4]; int* value; };
+struct HEntry { unsigned short tag; unsigned char flags; char pad; Obj* obj; int x; };
+extern unsigned g_handleCount;                 // 0x19874e4
+extern HEntry* g_handlePages[];        // 0x19872c8
+static __forceinline Obj* Lookup(unsigned k) {
+  Obj* n = 0;
+  if (k != 0) {
+    unsigned idx = k & 0xffff;
+    if (idx < g_handleCount) {
+      if ((g_handlePages[idx >> 9][idx & 0x1ff].flags & 1) &&
+          g_handlePages[idx >> 9][idx & 0x1ff].tag == (unsigned short)(k >> 16))
+        n = g_handlePages[idx >> 9][idx & 0x1ff].obj;
+    }
+  }
+  return n;
+}
+int __stdcall Handle_ResolveTableEntry(unsigned h, int* out) {
+    if (!out) return 0x80070057;
     *out = 0;
-    if (!handle)
-        return 0x8030000a;
-    unsigned i = (unsigned short)handle;
-    if (i >= g_count)
-        return 0x8030000a;
-    Entry& e = g_pages[i >> 9][i & 511];
-    if (!(e.flags & 1) || e.generation != (handle >> 16) || !e.data)
-        return 0x8030000a;
-    if (e.data->value)
-        *out = *e.data->value;
+    Obj* o = Lookup(h);
+    if (!o) return 0x8030000a;
+    int* r = o->value; if (r) *out = *r;
     return 0;
 }

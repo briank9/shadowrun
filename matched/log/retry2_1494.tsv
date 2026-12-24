@@ -1,0 +1,2 @@
+009953f0	100.0	-	-	/O2 /Gy	improved from 36.5%: MATCH. inline Find that returns a pointer to a member; constcheck and refcheck OK (about 8 variants)
+009a3b70	100.0	-	-	/O2 /Gy	improved from 51.0%: MATCH. both keys passed as one struct by value; constcheck and refcheck OK (about 20 variants)

@@ -1,0 +1,3 @@
+00493aa0	100.0	-	-	/O2 /Gy	improved from 22.9% (PARTIAL): MATCH. string class element, null-aware inline compare that returns true/false on separate paths, same source as 0057c410; constcheck and refcheck OK (about 29 variants)
+0057bc50	100.0	-	-	/O2 /Gy	improved from 92.7%: MATCH. same source as 00493aa0; constcheck and refcheck OK (about 29 variants)
+0062e280	100.0	-	-	/O2 /Gy	improved from 41.3%: MATCH. child list as a member with a virtual count, loop over 16-byte entries; constcheck and refcheck OK (about 3 variants)

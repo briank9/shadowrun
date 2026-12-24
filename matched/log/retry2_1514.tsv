@@ -1,0 +1,2 @@
+00b69440	100.0	-	-	/O2 /Gy	unchanged: already MATCH
+00477350	100.0	-	-	/O2 /Gy	improved from 92.7%: MATCH. same source as 00493aa0; the registers come from the inline compare, no knob needed; constcheck and refcheck OK (about 276 variants)

@@ -1,29 +1,16 @@
-// STATUS: PARTIAL 00a47fd0 84.8%
-// FLAGS: /O2 /Gy
-// BATCH: fresh_0332
+// STATUS: MATCH
 // FUNCTION: 00a47fd0
-struct Skel_00a47fd0 {
-    int pad;
-    short* parentIndices;
-};
-struct QsTransform_00a47fd0 {
-    float translation[4];
-    float rotation[4];
-    float scale[4];
-};
-struct Vec4_00a47fd0 {
-    float x, y, z, w;
-};
-void hk_00a47fd0(const Skel_00a47fd0* skel, const QsTransform_00a47fd0* pose, int boneIndex, Vec4_00a47fd0* out) {
-    out->x = 1.0f;
-    out->y = 1.0f;
-    out->z = 1.0f;
-    out->w = 0.0f;
-    for (int i = boneIndex; i != -1; i = skel->parentIndices[i]) {
-        const float* s = pose[i].scale;
-        out->x = out->x * s[0];
-        out->y = out->y * s[1];
-        out->z = out->z * s[2];
-        out->w = out->w * s[3];
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+struct V4 { float x, y, z, w;
+  __forceinline void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
+  __forceinline void mul4(const V4& v) { x *= v.x; y *= v.y; z *= v.z; w *= v.w;  }
+  __forceinline void setMul4(const V4& a, const V4& v) { x = v.x * a.x; y = v.y * a.y; z = v.z * a.z; w = v.w * a.w; } };
+struct Qs { V4 t, r, s; __forceinline const V4& scale() const { return s; } };
+struct Skel { int pad; short* parents; };
+void F(const Skel* skel, const Qs* pose, int bone, V4* out) {
+    out->set(1.0f, 1.0f, 1.0f, 0.0f);
+    for (int i = bone; i != -1; i = skel->parents[i]) {
+        out->setMul4(pose[i].s, *out);
+
     }
 }

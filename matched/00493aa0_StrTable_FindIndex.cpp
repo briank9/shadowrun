@@ -1,31 +1,33 @@
-// FUNCTION: 0x00493aa0
-// STATUS: PARTIAL
+// STATUS: MATCH
+// DOES: [Core] Searches an array of wide strings for a string and returns its index, or -1 when it is missing.
+// FUNCTION: 00493aa0
 // FLAGS: /O2 /Gy
-#include <wchar.h>
-
-struct StrTable {
-    int m_count;
-    int m_pad4;
-    int m_pad8;
-    int m_padc;
-    const wchar_t** m_keys;
-
-    int findIndex(const wchar_t* const* key);
+#include <string.h>
+#pragma intrinsic(wcscmp)
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+struct WString { wchar_t* s; };
+__forceinline bool Differ(const wchar_t* a, const wchar_t* b) {
+    if (a == 0) { if (b == 0) return false; return true; }
+    if (b == 0) return true;
+    return wcscmp(a, b) != 0;
+}
+struct WStringArray {
+    int count; int pad[3];
+    const WString* data;
+    int IndexOf(const WString& key) const;
 };
+int WStringArray::IndexOf(const WString& key) const {
+    int n = count;
+    int i = 0;
+    if (n > 0) {
+        const wchar_t* k = key.s;
+        const WString* p = data;
+        do {
 
-int StrTable::findIndex(const wchar_t* const* key) {
-    for (int i = 0; i < m_count; ++i) {
-        const wchar_t* a = m_keys[i];
-        const wchar_t* b = *key;
-        int cmp;
-        if (!a || !b) {
-            cmp = (a == b) ? 0 : -1;
-        } else {
-            cmp = wcscmp(a, b);
-        }
-        if (cmp == 0) {
-            return i;
-        }
+            if (!Differ(p->s, k)) return i;
+            i++; p++;
+        } while (i < n);
     }
     return -1;
 }

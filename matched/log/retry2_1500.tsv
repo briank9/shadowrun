@@ -1,0 +1,3 @@
+0098ba90	100.0	-	-	/O2 /Gy	improved from 82.9%: MATCH. id stored in a local first, order of the member stores; constcheck and refcheck OK (about 98 variants)
+009926b0	100.0	-	-	/O2 /Gy	improved from 56.2%: MATCH. all ring buffer members volatile; constcheck and refcheck OK (about 27 variants)
+00a47fd0	100.0	-	-	/O2 /Gy /EHs-c- /GS-	improved from 84.8%: MATCH. four-float multiply with the stored vector as the second factor; constcheck and refcheck OK (about 31 variants)
