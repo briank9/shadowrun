@@ -1,0 +1,1 @@
+0062af40	100	17	213	/O2 /Gy /arch:SSE2	improved from no score: stock movement input as in the sister 0062b3e0; five unused references (no code) set the SSE2 operand order of the dot products

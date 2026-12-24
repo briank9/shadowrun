@@ -1,0 +1,1 @@
+00621900	100	11	118	/O2 /Gy /EHsc /arch:SSE2	improved from no score: SP1 with /arch:SSE2 (not RTM); the radius goes through its own block-local float and bodies through a local pointer

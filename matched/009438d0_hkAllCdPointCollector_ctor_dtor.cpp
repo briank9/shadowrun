@@ -1,90 +1,113 @@
-// FUNCTION: 009438d0
+// STATUS: PARTIAL
+// DOES: [Physics] Returns the position of one of two attachment points of an actor, or the actor's own position if a shape cast from its physics proxy to that point hits something.
 // NAME: hkAllCdPointCollector::ctor_dtor
-// SIZE: 704
-// COMPILER: RTM
-// FLAGS: /O2 /Gy /EHsc
-
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// NOTE: only a register swap is left: the original keeps this in ebx and the zero/phantom in edi, ours the other way round.
 struct Vec3 {
     float x, y, z;
+    __forceinline Vec3() {}
+    __forceinline Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+    __forceinline Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
 };
-
-struct Vec4 {
+struct Mat3 { Vec3 c0, c1, c2; };
+struct Transform {
+    Mat3 rotation;
+    Vec3 position;
+    __forceinline Transform() {}
+    __forceinline Transform(const Transform& o) : rotation(o.rotation), position(o.position) {}
+    Transform& operator=(const Transform&);                // 0x401352
+};
+struct Lock { void EnterWrite(); void LeaveWrite(); };     // 0xbbb660, 0xbbb6a0
+struct World { char pad0[0x130]; Lock lock; };
+extern World* g_world;                                     // 0x12790c4
+static inline Lock* GetWorldLock(World* world) { return world ? &world->lock : 0; }
+struct WriteGuard {
+    __forceinline WriteGuard() { g_world->lock.EnterWrite(); }
+    __forceinline ~WriteGuard() { World* world = g_world; __assume(world != 0); GetWorldLock(world)->LeaveWrite(); }
+};
+struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
+    __forceinline Vec4() {}
+    __forceinline Vec4& operator=(const Vec4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
+};
+void ToVec4(Vec4& out, const Vec3& in);                    // 0x609fd0
+struct CastInput {
+    Vec4 to;
+    float extra, tolerance;
+    __forceinline CastInput() : extra(1.1920928955078125e-07f), tolerance(1.1920928955078125e-07f) {}
+};
+struct __declspec(align(16)) Hit { float data[12]; };
+struct hkCdPointCollector { virtual ~hkCdPointCollector() {} float earlyOut; };
+struct hkAllCdPointCollector : hkCdPointCollector {
+    virtual ~hkAllCdPointCollector();                      // 0x610040
+    struct Array {
+        Hit* hits;
+        int count, capacity;
+        Hit storage[8];
+        __forceinline Array() : hits(storage), capacity(0x80000008) { count = 0; }
+    } array;
+    __forceinline hkAllCdPointCollector() { earlyOut = 3.40282e38f; }
+    struct Bool {
+        unsigned char value;
+        Bool(bool v) : value(v) {}
+        operator bool() const { return value != 0; }
+    };
+    Bool HasHit() const { return array.count > 0; }
+};
+struct Phantom {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
+    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void va(); virtual void vb();
+    virtual void linearCast(const Vec4& a, const CastInput& b, hkAllCdPointCollector& c, int d);
+    int pad;
+    void* world;                                           // +8
+};
+struct Proxy { Phantom* GetPhantom(); const Vec4& GetPosition(); }; // 0xb59020, 0xb58fb0
+struct Controller { char pad[0x48]; Proxy* proxy; };
+struct Site { Transform GetWorldTransform(); };            // 0x528510
+struct SiteRef { unsigned id; Site* Get(); };              // 0x6a4fd0
+struct HandleEntry { Controller* obj; unsigned tag; };
+extern HandleEntry g_HandleTable[];                        // 0x11e8cf0
+__forceinline Controller* Resolve(HandleEntry* p, unsigned h) {
+    volatile HandleEntry* q = p;
+    Controller* o = q->obj; unsigned t = q->tag; volatile HandleEntry e; e.obj = o; unsigned key = h; e.tag = t;
+    unsigned __int64 a = e.tag; unsigned __int64 b = key; if (a == b) return e.obj; return 0;
+}
+struct Biped {
+    char pad0[0xa0];
+    unsigned m_controller;                                 // 0xa0
+    char pada4[0x4ec - 0xa4];
+    SiteRef m_siteA;                                       // 0x4ec
+    SiteRef m_siteB;                                       // 0x4f0
+    bool IsBusy();                                         // 0x7a96f0
+    void GetTransform(Transform& out);                     // 0x7af4c0
+    Vec3 GetFreePosition();
 };
 
-struct hkAllCdPointCollector {
-    void* vftable;
-    float m_earlyOutDistance;   // 0x04
-    char pad0[8];
-    void* m_hitsData;           // 0x10
-    int m_hitsSize;             // 0x14
-    int m_hitsCap;              // 0x18
-    char m_storage[0x180];      // 0x1c
-    ~hkAllCdPointCollector();
-};
-
-struct WorldObj {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void vf5();
-    virtual void vf6();
-    virtual void vf7();
-    virtual void vf8();
-    virtual void vf9();
-    virtual void vf10();
-    virtual void vf11();
-    virtual void castRay(void* args);
-    int m_active;
-};
-
-struct MyClass {
-    char isBusy();
-    void resolveSlot(void* buf);
-    char* mulByLookup(void* buf);
-    WorldObj* getWorld();
-    void syncEnter();
-    void syncLeave();
-    void* makeQuery(void* a, void* b, int c);
-    void copyPos(void* buf);
-    void copyMat(void* buf);
-    void getResult(Vec3* out);
-};
-
-extern void copyWithZeroTail(Vec4* dst, const Vec3* src);
-
-void MyClass::getResult(Vec3* out) {
-    char buf1[0x30];
-    char buf2[0x30];
-    void* p = isBusy() ? buf2 : buf1;
-    resolveSlot(p);
-    char* m = mulByLookup(p);
-    Vec3 pos;
-    pos.x = *(float*)(m + 0x24);
-    pos.y = *(float*)(m + 0x28);
-    pos.z = *(float*)(m + 0x2c);
-    WorldObj* w = getWorld();
-    if (w->m_active != 0) {
-        Vec4 start, end;
-        copyWithZeroTail(&start, &pos);
-        end = start;
-        float ext[2] = { 1.1920929e-7f, 1.1920929e-7f };
-        (void)ext;
+// FUNCTION: 009438d0
+// SIZE: 704
+Vec3 Biped::GetFreePosition()
+{
+    Transform xf(IsBusy() ? m_siteB.Get()->GetWorldTransform() : m_siteA.Get()->GetWorldTransform());
+    Proxy* proxy = Resolve(&g_HandleTable[m_controller & 0xffff], m_controller)->proxy;
+    Phantom* ph = proxy->GetPhantom();
+    if (ph->world) {
+        Vec4 to;
+        ToVec4(to, xf.position);
+        CastInput input;
+        input.to = to;
         hkAllCdPointCollector collector;
-        collector.m_earlyOutDistance = 3.4028234e38f;
-        collector.m_hitsData = collector.m_storage;
-        collector.m_hitsSize = 0;
-        collector.m_hitsCap = 0x80000008;
-        syncEnter();
-        getWorld()->castRay(makeQuery(&end, &collector, 0));
-        syncLeave();
-        if (collector.m_hitsSize > 0) {
-            char tmp[0x30];
-            copyPos(tmp);
-            copyMat(tmp);
+        {
+            WriteGuard guard;
+            Phantom* phantom = proxy->GetPhantom();
+            const CastInput* cast = &input;
+            hkAllCdPointCollector* hits = &collector;
+            phantom->linearCast(proxy->GetPosition(), *cast, *hits, 0);
+        }
+        if (collector.HasHit()) {
+            Transform t;
+            GetTransform(t);
+            xf = t;
         }
     }
-    *out = pos;
+    return xf.position;
 }
