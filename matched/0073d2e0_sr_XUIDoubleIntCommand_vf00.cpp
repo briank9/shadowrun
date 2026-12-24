@@ -1,7 +1,8 @@
 // STATUS: MATCH
 // Two-level command dispatcher. Network guards are scoped separately for
 // nested cache access. The branch targets include 13 subcommands.
-// DOES: [HUD] Runs a queued menu command that carries two numbers: sends a server request for the given slot, leaves or updates the party, starts or stops the game, or restarts the cooldown.
+// DOES: [Menus] Carries out a menu command with two numbers: sets number, skill or race of the bots of a team, leaves or updates the party, or starts or stops the game.
+// NAME: sr::XUIDoubleIntCommand::Execute
 // NOTE: the cast of the SendValue pointer passes the non-zero value as a plain int, as the original call does (both calls go to 0x68b1b0).
 extern void Lock();
 extern void Unlock();
