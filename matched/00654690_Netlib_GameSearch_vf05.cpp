@@ -1,4 +1,4 @@
-// STATUS: 72.9% only one instruction differs (cmp word [count], bx instead of cmp word [count], 0 before the property loop), which shifts the bytes behind it by one
+// STATUS: MATCH
 // DOES: [Networking] Runs the Xbox Live session search: asks for the needed buffer size, allocates it, starts the search, and logs the procedure and each search property; cancels when the search cannot start.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
@@ -13,7 +13,7 @@ struct LogObj {
 };
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 
-extern LogObj *g_search, *g_proc, *g_prop, *g_param;
+extern LogObj *volatile g_search, *volatile g_proc; extern LogObj *volatile g_prop, *volatile g_param;
 
 #define LAZY_LOG(var, g, lvl, name)            \
     var = g;                                   \

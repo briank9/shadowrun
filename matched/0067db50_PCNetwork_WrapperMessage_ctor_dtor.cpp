@@ -1,18 +1,19 @@
-// STATUS: 74.8% scratch regs one step off at the type byte (movzx ecx vs eax, push 1 order) and the msg ctor arg setup; volatile g read at the ctor call helps a little
+// STATUS: MATCH
 // DOES: [Networking] Logs a packet when logging is on, counts its size and type in the network statistics, and sends it on the owner's peer channel when forced or when the channel is idle for more than half a second.
 // NAME: Sender::SendPacket
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;   // 0x11e86d8
 
-struct Stats { void Add(int id, int n); };   // 0x4f5940
+struct MsgType { unsigned char v; };
+struct Stats { void Add(int id, int n); };
 Stats* GetStats();                          // 0x4f3da0
 
 struct Hd { int v; };
 struct Pad44 { int pad[0x44 / 4]; };
 struct Src : Pad44, Hd { };
 
-template<class T> inline T Tn(T x){ return x ? x : x; }
-struct MsgType { unsigned char v; };
 __forceinline MsgType TypeOf(const unsigned char* d) { MsgType t; t.v = *d; return t; }
 
 namespace PCNetwork {
@@ -61,16 +62,12 @@ struct Owner {
 };
 
 struct NetObj;
-struct MsgHolder {
-    PCNetwork::WrapperMessage m;
-    MsgHolder(MsgType t, NetObj* g, const void* data, unsigned n, int x) : m(t, &g->src, data, n) { m.extra = x; }
-};
-
 struct Sender {
     void Log(Packet* p, NetObj* g, bool force);   // 0x4cdcb0
     void SendPacket(Owner* o, Packet* p, bool force, int a4, int a5, int a6);
 };
 
+// NOTE: one filler, a _ReadWriteBarrier() that emits no code, after the type byte is read.
 // FUNCTION: 0067db50
 void Sender::SendPacket(Owner* o, Packet* p, bool force, int a4, int a5, int a6)
 {
@@ -83,14 +80,18 @@ void Sender::SendPacket(Owner* o, Packet* p, bool force, int a4, int a5, int a6)
     st->Add(0x101, sz);
     st->Add(o->statId, sz);
     unsigned char* d = p->Data();
-    st->Add(TypeOf(d).v + 0x12c, 1);
+    unsigned char typeByte = *d;
+    _ReadWriteBarrier();   // FILLER: keeps the byte load apart from its zero extension
+    int type = typeByte;
+    st->Add(type + 0x12c, 1);
     Channel* c = &o->GetPeer()->channel;
     bool busy = c->IsBusy();
     p->Accumulate(&o->GetPeer()->deltas, 0, 0, 0);
     if (!busy) {
         if (force || c->timer.Elapsed() > 0.5) {
-            MsgHolder h(TypeOf(d), (NetObj*)*(NetObj* volatile*)&g, d, sz, a6);
-            c->Send(&h.m);
+            PCNetwork::WrapperMessage m(TypeOf(d), &g->src, d, sz);
+            m.extra = a6;
+            c->Send(&m);
         }
     }
 }
