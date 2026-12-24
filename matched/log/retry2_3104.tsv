@@ -1,0 +1,2 @@
+00557a90	100	180	26	/O2 /Gy /EHsc /arch:SSE2	improved from 0%: MATCH; new file, copy of the matched twin 00551a70 with elements of four 16-bit fields copied by their own operator= in the order c, a, d, b. Seconds estimated, compiles counted
+0058fc10	100	180	6	default	improved from 0%: MATCH; new file from the handle and list code of the matched 004ed840 (volatile copy of the handle entry, 64-bit compare, std::list push_back); the id is a const reference into the vector. Seconds estimated, compiles counted

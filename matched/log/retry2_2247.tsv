@@ -1,0 +1,1 @@
+008b6ef0	100	700	282	default	improved from 74.5%: MATCH; the early returns are written as one nested block, if (!v->empty()) { loop; if (best > 0) { ... if (l.index != -1) r = l.pos; } } return r;, which gives the original epilogue copies and the original prologue. Seconds estimated, compiles counted

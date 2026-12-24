@@ -1,9 +1,11 @@
-// STATUS: 64.8% MSVC merges early returns at final epilogue, spills next before award and swaps locals, 611 vs 605 bytes
+// STATUS: 92.2% structure matches up to the finish arm: the original reads the vtable into ebx once for vf32 and Award, ours reads it twice; edx/eax swaps
+// NOTE: Id() is a pass-through helper (no code of its own) that keeps the temporary of vf32 out of the call; the direct call has the original's vtable read but scores lower (30.9%), because next then moves to ebp.
 struct TeamId {
   int value;
   TeamId() : value(0) {}
   bool operator==(const TeamId& id) const { return value == id.value; }
 };
+inline const TeamId& Id(const TeamId& x) { return x; }
 struct Team {
   char pad0[0x2c];
   TeamId id;
@@ -107,21 +109,18 @@ int srGameType::vf6C() {
     return next;
   if (!vf6A())
     return next;
-
   bool finish = false;
   if (vf4C() <= 0.0) {
     if (mode == 4 || !vf9F()) finish = true;
     else CallVirtual1C8();
   } else if (mode == 4 && !vf9F())
     finish = true;
-
   if (finish) {
-    next = 4;
-    Award(vf32(), amount188, 0, 19, 19);
+     Award(Id(vf32()), amount188, 0, 19, 19);
     vf68();
-  } else if (GetVirtualDelta() < 10.0 && mode != 4) {
-    return next;
-  } else if (!vf1A(0)) {
+    return 4;
+  }
+  if ((!(GetVirtualDelta() < 10.0) || mode == 4) && !vf1A(0)) {
     Team* team = FindUniqueMatchingEntry();
     if (team && !vf8F() && (count <= 0 || previous == team->id)) {
       TeamId teamId = team->id;

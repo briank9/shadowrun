@@ -1,4 +1,5 @@
-// STATUS: 7.9% control flow and calls right (780 vs 809 bytes); register allocation/spills differ (s ebx vs esi, 64-bit offset spilled), prologue load order
+// STATUS: 34.8% registers, spills and block order match; ours calls Impl::Advance where the original has it inline (forced inline moves s to ebx, 8.0%); small ecx/edx swaps
+// NOTE: Impl::Advance is our own helper; the original has its code inline at the end.
 #include <string.h>
 #pragma intrinsic(memset)
 
@@ -47,6 +48,7 @@ struct Impl {
   int pad_c;
   unsigned __int64 cur;     // 0x10
   void* buf;                // 0x18
+  void Advance(const DWORD& n, unsigned __int64 off) { cur = n - info->base + off; }
 };
 
 struct File {
@@ -91,8 +93,9 @@ int WSoundIO::vf03(File* f, void* buf, Req* r) {
     Stream* st = s->ids.GetValue();
     if (st != 0) {
       if (!r->useCurrent) s->pos = r->ov->Offset;
-      if (st->ReadBlock(buf, s->pos, r->size, &r->read)) {
-        s->pos += r->read;
+      DWORD* rd = &r->read;
+      if (st->ReadBlock(buf, s->pos, r->size, rd)) {
+        s->pos += *rd;
         return r->Result();
       }
     }
@@ -124,7 +127,8 @@ int WSoundIO::vf03(File* f, void* buf, Req* r) {
   off += s->info->base;
   ov.Offset = (DWORD)off;
   ov.OffsetHigh = (DWORD)(off >> 32);
-  BOOL ok = ReadFile(s->hFile, buf, n, &r->read, &ov);
+  DWORD* pr = &r->read;
+  BOOL ok = ReadFile(s->hFile, buf, n, pr, &ov);
   if (r->ov->hEvent != 0) {
     if (!ok) {
       DWORD e = GetLastError();
@@ -132,13 +136,13 @@ int WSoundIO::vf03(File* f, void* buf, Req* r) {
       return e != 0x3e5 ? 2 : 0x2e;
     }
   } else {
-    if (!ok && GetLastError() == 0x3e5) ok = GetOverlappedResult(s->hFile, &ov, &r->read, 1);
+    if (!ok && GetLastError() == 0x3e5) ok = GetOverlappedResult(s->hFile, &ov, pr, 1);
     CloseHandle(ev);
     if (!ok) return 2;
   }
-  if (r->read > remain) r->read = (DWORD)remain;
-  if (!Verify(s, buf, r->read, off)) return 2;
-  s->cur = r->read - s->info->base + off;
+  if (*pr > remain) *pr = (DWORD)remain;
+  if (!Verify(s, buf, *pr, off)) return 2;
+  s->Advance(r->read, off);
   return r->Result();
 }
 }

@@ -1,4 +1,4 @@
-// STATUS: 74.5% prologue: original mov esi,ecx + spill then add esi,0xf0 (ours lea later), size test shape (test ecx,-4 vs sar), duplicated epilogues. A Size()==0 variant matches the body exactly but scores 10% from a 1-instr shift
+// STATUS: MATCH
 struct Vec3 {
   float x, y, z;
   Vec3() {}
@@ -33,6 +33,7 @@ struct Loc {
   int index;                                       // +4
   int pad_8[3];
   Vec3 pos;                                        // +0x14
+  bool Valid() const { return index != -1; }
   Loc();                                           // 0x5e6e40
 };
 struct Claimer {
@@ -47,11 +48,13 @@ struct HVec {
   unsigned* last;
   unsigned GetCount();                             // 0x58be40
   unsigned Size() const { return first == 0 ? 0 : last - first; }
+  bool empty() const { return Size() == 0; }
 };
 
 struct Query {
   char pad_0[0xf0];
   HVec ents;                                       // +0xf0
+  HVec& GetEnts() { return ents; }
   bool FewNearby(const Vec3* p);                   // 0x8b6d80
   Vec3 FindNearestEntryInRange(const Vec3& pos);
 };
@@ -61,8 +64,7 @@ Vec3 Query::FindNearestEntryInRange(const Vec3& pos)
 {
   Vec3 r(MaxVec());
   HVec* v = &ents;
-  if (v->first == 0) return r;
-  if (v->last - v->first == 0) return r;
+  if (!v->empty()) {
   float best = 0.0f;
   for (unsigned i = 0; i < v->GetCount(); i++) {
     unsigned* ph = &v->first[i];
@@ -84,7 +86,8 @@ Vec3 Query::FindNearestEntryInRange(const Vec3& pos)
   if (best > 0.0f) {
     Loc l;
     (*g_world->cl)->Claim(&r, 0, &l, 1, 1);
-    if (l.index != -1) { r = l.pos; return r; }
+    if (l.index != -1) r = l.pos;
+  }
   }
   return r;
 }

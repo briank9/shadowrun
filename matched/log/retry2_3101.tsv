@@ -1,0 +1,2 @@
+009025e0	100	60	2	default	improved from 99.6%: MATCH; the last vector is copied from the fourth parameter (b), which the old draft had called unused, not from s. Seconds estimated, compiles counted
+00bd8ca0	95.5	900	405	/O2 /Gy /GS-	unchanged: only an eax/ecx/edx rotation in the # block stays (17 instructions); joins, statement forms, inline write helpers and counter forms give nothing, RTM compiler the same. Seconds estimated, compiles counted

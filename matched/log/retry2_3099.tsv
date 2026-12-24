@@ -1,0 +1,2 @@
+00557610	100	120	91	default	improved from 96.3%: MATCH; the resize is an inline member of the array struct with an early return for n == capacity and one capacity = n after both arms; the volatile knob is gone. Seconds estimated, compiles counted
+00ac8a00	100	1500	471	/O2 /Gy	improved from 40.8%: MATCH; the out-of-memory test is an inline member of the memory state (used = f28 + f14; f8 <= used || f8 - used == 0), the event output has an inline reset, and one x?x:x join on the copied quality byte puts it in al. Seconds estimated, compiles counted

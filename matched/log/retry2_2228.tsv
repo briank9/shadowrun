@@ -1,0 +1,1 @@
+00987d80	87.4	1000	588	default	improved from 74.6%: exit labels plus _ReadWriteBarrier in the append path; the original has a second xor al,al and the epilogue after the success path. Seconds estimated, compiles counted

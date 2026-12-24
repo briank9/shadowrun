@@ -1,4 +1,5 @@
-// STATUS: 96.3% only tail store order differs (orig: cap, data, pop esi, count)
+// STATUS: MATCH
+// DOES: [Data] Sets the number of elements of an array to a value and shrinks the storage when it is larger than that.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -14,6 +15,22 @@ struct Elem {
 struct ElemArr {
     Elem* data;
     int capacity;
+    __forceinline void Resize(int n, int keep) {
+        if (n == capacity) return;
+        if (n > 0) {
+            Elem* nd = new (g_allocDesc) Elem[n];
+            if (data) {
+                int c = keep < capacity ? keep : capacity;
+                while (c) { --c; nd[c] = data[c]; }
+                delete[] data;
+            }
+            data = nd;
+        } else {
+            delete[] data;
+            data = 0;
+        }
+        capacity = n;
+    }
 };
 struct ElemVec {
     int limit;
@@ -25,25 +42,7 @@ struct ElemVec {
 // FUNCTION: 00557610
 void ElemVec::SetReserved(int n)
 {
-    int keep = n;
     if (limit > n) limit = n;
-    if (n < arr.capacity) {
-        if (n > 0) {
-            Elem* nd; Elem* p = new (g_allocDesc) Elem[n]; if (p) *(Elem* volatile*)&nd = p; else *(Elem* volatile*)&nd = 0;
-            if (arr.data) {
-                int c = keep < arr.capacity ? keep : arr.capacity;
-                while (c) { --c; nd[c] = arr.data[c]; }
-                delete[] arr.data;
-            }
-            arr.data = nd;
-        } else {
-            delete[] arr.data;
-            arr.data = 0;
-        }
-        arr.capacity = n;
-    }
+    if (n < arr.capacity) arr.Resize(n, n);
     count = n;
 }
-
-
-

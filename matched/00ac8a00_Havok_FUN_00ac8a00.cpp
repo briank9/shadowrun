@@ -1,6 +1,10 @@
-// STATUS: 40.8% (insn ~76%) structure right; spill of c1 placed early, al/cl and ecx/eax naming differ; float const must be a literal
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // Havok hkpContinuousSimulation: collide one entry, queue a TOI event.
+// DOES: [Physics] Collides one pair of bodies in the continuous simulation and queues a time-of-impact event when they hit.
+// NOTE: the x ? x : x join on the copied quality byte is a no-code knob for its register
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+
 struct Collidable;
 struct Entry; struct Input; struct Output;
 struct ContactMgr {
@@ -14,7 +18,7 @@ struct Entry {
     char pad_11[3];
     Collidable* coll[2];        // +0x14
 };
-struct Rec { char pad[0x10]; char b; char pad2[0x2b]; };   // 0x3c bytes
+struct Rec { char pad[0x10]; char b; char GetB2() const { return b; } char pad2[0x2b]; };   // 0x3c bytes
 struct Disp { char pad_0[0x1b00]; Rec recs[1]; };
 struct Input {
     Disp* disp;
@@ -31,7 +35,7 @@ struct Output {
     int n;                      // +0x3060
     char pad_3064[1];
 };
-struct SimState { int p0; int f4; int f8; char pad_c[8]; int f14; char pad_18[0x10]; int f28; };
+struct SimState { int p0; int f4; int f8; char pad_c[8]; int f14; char pad_18[0x10]; int f28; int Used() const { return f28 + f14; } int Free() const { return f8 - Used(); } bool Out() const { int u = f28 + f14; return f8 <= u || f8 - u == 0; } };
 extern SimState* g_sim;                 // 0x195b8e4
 extern const float g_realMax;           // 0xf2a7a4
 void __cdecl ProcessEntry(Entry* e, Input* in, Output* out, ContactMgr* mgr);   // 0xb18550
@@ -44,22 +48,24 @@ struct Sim {
     void addToiEvent(Output* r, Entry* e);   // 0xb19fb0
 };
 
+__forceinline Collidable* Get(Entry* e, int k) { return e->coll[k]; }
+__forceinline void SetRec(Input* i, Rec* r) { i->rec = r; i->b10 = r->b; }
+__forceinline void Reset(Output* o) { o->firstFree = (char*)o + 0x10; o->n = 0; }
+__forceinline void CopyB(char* d, const char* s) { *d = *s; }
+__forceinline char GetB(Rec* r) { return r->b; }
 // FUNCTION: 00ac8a00
 void ProcessAndQueue(Entry* entry, Input* input, Output* output, Sim* sim)
 {
     Collidable* c0 = entry->coll[0];
     Collidable* c1 = entry->coll[1];
-    Rec* r = &input->disp->recs[0] + entry->idx;
-    input->rec = r;
-    input->b10 = r->b;
-    output->time = 3.402823466e+38f;
+    input->rec = &input->disp->recs[entry->idx];
+    input->b10 = J_(input->rec->b);
+    output->time = 3.40282e+38f;
     output->firstFree = (char*)output + 0x10;
     output->n = 0;
     ProcessEntry(entry, input, output, entry->mgr);
-    SimState* s = g_sim;
-    int used = s->f28 + s->f14;
-    if (s->f8 <= used || s->f8 - used == 0) { s->f4 = 1; s = g_sim; }
-    if (s->f4 != 1) {
+    if (g_sim->Out()) g_sim->f4 = 1;
+    if (g_sim->f4 != 1) {
         if (output->firstFree != (char*)output + 0x10)
             entry->mgr->process(c0, c1, input, output);
         if (output->time != 3.402820018375656e+38) {
