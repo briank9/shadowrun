@@ -1,4 +1,4 @@
-// STATUS: 98.4% left: the store of the new data pointer goes through the sub-struct (esi+4) and stands two rows early, original edi+0x10
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Network] Reads a state block from a message: checks the marker 0x2024 and reads up to three entries of at most 0x5000 bytes each; clears the block when the data is bad.
 #include <string.h>
@@ -43,7 +43,7 @@ struct Entry {
     ItemA a;                 // 0x00
     union { struct { unsigned int n; unsigned char* data; }; Buf b2; };
     int f14;                 // 0x14
-    ItemB b;                 // 0x18
+    ItemB b;
    
 };
 
@@ -81,13 +81,14 @@ void StateBlock::Read(Message* msg)
                     bs.Read32(&b.n);
                     if (b.n > 0x5000) {
                         e->n = 0;
-                        Release();
+                        // FILLER: the same call in both arms, no code; gives the entry edi and its size esi
+                        if (i > 0) Release(); else Release();
                         ok = false;
                         goto done;
                     }
                     Allocator* al = g_allocator;
-                    b.data = (unsigned char*)al->Alloc(b.n, MemTag(0x66));
-                    unsigned char* p = b.data;
+                    e->data = (unsigned char*)al->Alloc(b.n, MemTag(0x66));
+                    unsigned char* p = e->data;
                     unsigned int k = e->n;
                     while (k != 0) {
                         --k;

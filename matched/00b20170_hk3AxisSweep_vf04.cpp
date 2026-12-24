@@ -1,14 +1,8 @@
-// STATUS: 99.6% same length; left: order of two stack loads after the inner loop
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NAME: hkp3AxisSweep::removeObject
 // DOES: [Physics] Removes an object from the collision broad phase and lists every pair that ends with it.
-// NAME: hkp3AxisSweep::removeObject
-// DOES: [Physics] Removes an object from the collision broad phase and lists every pair that ends with it.
-// The pair search is the bit field query of 00b26730; the last node then moves into the freed slot and every index to it is patched.
-// NOTE: one filler, the _ReadWriteBarrier pair in indexOf (marked, from the earlier version; no code). Open: 2 lines, the order of the two
-// stack loads (loop end, bit field pointer) after the inner loop, the same open place as in the sibling 00b20630.
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
+// The pair search is the bit field query of 00b26730, written out here with its own locals; the last node then moves into the freed slot and every index to it is patched.
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32; typedef unsigned char hkUint8;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
@@ -51,18 +45,7 @@ template <class T> struct hkArray {
     __forceinline const T& operator[](int i) const { return m_data[i]; }
     __forceinline T& expandOne() { if (m_size == getCapacity()) hkArrayUtil::_reserveMore(this, sizeof(T)); return m_data[m_size++]; }
     __forceinline void pushBack(const T& t) { if (m_size == getCapacity()) hkArrayUtil::_reserveMore(this, sizeof(T)); m_data[m_size++] = t; }
-    __forceinline int indexOf(const T& t) const {
-        int i = 0;
-        if (m_size > 0) {
-            const T* p = m_data;
-            // FILLER: extra use of i, for its register
-            for (; i < m_size; i++, p++) { if (*p == t) { if (i > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); return i; } }
-        }
-        return -1;
-    }
-    __forceinline int indexOf2(const T& t) const {
-        for (int i = 0; i < m_size; i++) if (m_data[i] == t) return i; return -1;
-    }
+    __forceinline int indexOf(const T& t) const { for (int i = 0; i < m_size; i++) if (m_data[i] == t) return i; return -1; }
     __forceinline void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
     __forceinline void reserve(int n) {
         int c = getCapacity(); if (c < n) { int c2 = 2 * c; hkArrayUtil::_reserve(this, n < c2 ? c2 : n, sizeof(T)); }
@@ -100,45 +83,39 @@ struct hkp3AxisSweep {
     void updateNodesAfterInsert(hkpBpNode* nodes, int numNodes, const hkpBpNode& node) const;   // 0xb1ecf0
     void updateNodesAfterDelete(hkpBpNode* nodes, int numNodes, const hkpBpNode& node) const;   // 0xb1eea0
     void setBitsBasedOnXInterval(int numNodes, int x, const hkpBpNode& query, hkUint32 skip, hkUint32* bitField) const;   // 0xb1f490
-    __forceinline void endOverlapBitField(hkpBroadPhaseHandle* object, hkUint16 nodeIndex, const hkUint32* bitField, const hkpBpNode& node, hkArray<hkpBroadPhaseHandlePair>& pairs);
     void removeObject(hkpBroadPhaseHandle* object, hkArray<hkpBroadPhaseHandlePair>& delPairs);
 };
-__forceinline void hkp3AxisSweep::endOverlapBitField(hkpBroadPhaseHandle* object, hkUint16 nodeIndex, const hkUint32* bitField, const hkpBpNode& node, hkArray<hkpBroadPhaseHandlePair>& pairs)
-{
-    const hkpBpNode* nodes = m_nodes.begin();
-    const hkUint32* end = bitField + (m_nodes.getSize() >> 5) + 1;
-    for (; bitField < end; nodes += 32, bitField++)
-    {
-        const hkpBpNode* cur = nodes; hkUint32 mask = *bitField;
-        while (mask)
-        {
-            if ((mask & 0xff) == 0) { cur += 8; mask >>= 8; continue; }
-            if ((mask & 1) && !cur->yzDisjoint(node))
-            {
-                if (!cur->isMarker())
-                {
-                    hkpBroadPhaseHandlePair p; p.m_a = object; p.m_b = cur->m_handle; pairs.pushBack(p);
-                }
-                else
-                {
-                    hkpBpMarker& marker = getMarker(cur->markerOffset());
-                    marker.m_overlappingObjects.removeAt(marker.m_overlappingObjects.indexOf(nodeIndex));
-                }
-            }
-            cur++; mask >>= 1;
-        }
-    }
-}
 // FUNCTION: 00b20170
 void hkp3AxisSweep::removeObject(hkpBroadPhaseHandle* object, hkArray<hkpBroadPhaseHandlePair>& delPairs)
 {
     hkUint32 nodeIndex = object->m_id;
     hkUint32 numNodes = m_nodes.getSize(); hkpBpNode& node = m_nodes[nodeIndex];
     {
-        hkUint32* bitField = hkAllocateStack<hkUint32>((numNodes >> 5) + 8);
+        hkUint32* bitField = hkAllocateStack<hkUint32>((numNodes >> 5) + 8); const hkpBpNode& node2 = node;
         setBitsBasedOnXInterval(numNodes, m_axis[0].m_endPoints[node.min_x].m_value, node, nodeIndex, bitField);
-        endOverlapBitField(object, (hkUint16)nodeIndex, bitField, node, delPairs);
-        hkDeallocateStack(bitField);
+        const hkUint32* p = bitField; const hkpBpNode* nodes = m_nodes.begin(); const hkUint32* end = bitField + (m_nodes.getSize() >> 5) + 1;
+        for (; p < end; nodes += 32, p++)
+        {
+            const hkpBpNode* cur = nodes; hkUint32 mask = *p;
+            while (mask)
+            {
+                if ((mask & 0xff) == 0) { cur += 8; mask >>= 8; continue; }
+                if ((mask & 1) && !cur->yzDisjoint(node2))
+                {
+                    if (!cur->isMarker())
+                    {
+                        hkpBroadPhaseHandlePair q; q.m_a = object; q.m_b = cur->m_handle; delPairs.pushBack(q);
+                    }
+                    else
+                    {
+                        hkpBpMarker& marker = getMarker(cur->markerOffset());
+                        marker.m_overlappingObjects.removeAt(marker.m_overlappingObjects.indexOf((hkUint16)nodeIndex));
+                    }
+                }
+                cur++; mask >>= 1;
+            }
+        }
+        hkThreadMemory::getInstance().deallocateStack(bitField);
     }
     hkpBpNode* nodes = m_nodes.begin();
     m_axis[0].removeAt(node.min_x, node.max_x);
@@ -175,7 +152,7 @@ void hkp3AxisSweep::removeObject(hkpBroadPhaseHandle* object, hkArray<hkpBroadPh
             for (int i = minIdx; i <= maxIdx; i++)
             {
                 hkpBpMarker& marker = m_markers[i];
-                int index = marker.m_overlappingObjects.indexOf2((hkUint16)(numNodes - 1));
+                int index = marker.m_overlappingObjects.indexOf((hkUint16)(numNodes - 1));
                 marker.m_overlappingObjects[index] = (hkUint16)nodeIndex;
             }
         }
