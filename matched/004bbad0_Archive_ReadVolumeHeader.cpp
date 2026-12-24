@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads one animation clip: its length, its number of frames and the data of its tracks.
+// NAME: AnimClip_Load
 // Archive_ReadVolumeHeader: reads a volume header from a stream, derives the cell spacing, then reserves
 // a 16-byte aligned block of the stream for the volume data.
 struct Stream {

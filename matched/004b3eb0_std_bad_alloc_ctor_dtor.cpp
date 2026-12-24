@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Creates an animation that is mixed with a still pose to weaken it.
+// NAME: Anim::DampenedAnimHolder::Create
 // Factory: return new D(g_classData) where D : AnimHolder (0x90 bytes), body zeroes a float and an int.
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

@@ -1,5 +1,7 @@
 // STATUS: MATCH - pair AND tail Extra copies via __forceinline CopyExtra(Extra&, const Extra&, idx) flips the tail SIB order (either alone does not)
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Animation] Fits the pose of an animation to the bones of another skeleton.
+// NAME: AnimPlayer::RedirectPose
 #include <xmmintrin.h>
 
 typedef unsigned short Index;

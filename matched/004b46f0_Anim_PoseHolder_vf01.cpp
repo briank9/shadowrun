@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads the holder of one still pose from a file.
+// NAME: Anim::PoseHolder::Load
 extern int g_table;
 struct Finder { int lookup(const unsigned* key, int table); };
 struct Stream {

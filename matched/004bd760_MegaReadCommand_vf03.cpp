@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Finishes a joined read and hands each single read command its part.
+// NAME: IO::MegaReadCommand::Finish
 // MegaReadCommand::vf03: drain the queued sub-reads, handing each its share of the byte count.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_listHeap;

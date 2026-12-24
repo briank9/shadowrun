@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Probably: Returns which facial pose belongs to the present state and how strong it is.
+// NAME: Anim::AnimStateEngine::GetFacialPose
 namespace Anim {
 struct State {
   char pad[12];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Takes an unused node for the pose mix or creates a new one.
+// NAME: PoseNodePool_Get
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

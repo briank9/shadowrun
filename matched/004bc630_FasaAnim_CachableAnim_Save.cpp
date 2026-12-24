@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves an animation, which can hold up to two clips, to a file.
+// NAME: FasaAnim::CachableAnim::Save
 namespace FasaAnim {
 struct Stream {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

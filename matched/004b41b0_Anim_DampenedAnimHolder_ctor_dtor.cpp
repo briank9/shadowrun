@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Removes an animation that is mixed with a still pose to weaken it.
+// NAME: Anim::DampenedAnimHolder::~DampenedAnimHolder
 extern char DampenedAnimHolder_vftable;
 extern void* g_free_tag_11e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);

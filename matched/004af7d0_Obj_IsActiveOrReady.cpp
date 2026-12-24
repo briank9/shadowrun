@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns whether an action animation or a transition with a trigger is running.
+// NAME: Anim::AnimStateEngine::IsBusyWithAction
 extern int g_012779dc;
 
 struct TreeNode {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Removes the data of a transition: frames, states and marks.
+// NAME: Anim::AnimTransitionData::~AnimTransitionData
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_heap;

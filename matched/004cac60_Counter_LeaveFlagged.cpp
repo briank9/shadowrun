@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Runs all world objects for one frame while a local user is active.
+// NAME: Adept::Application::RunObjects
 __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern volatile long counter;

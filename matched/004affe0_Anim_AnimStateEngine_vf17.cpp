@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Connects the aim values to the aim poses and blenders of a state.
+// NAME: Anim::AnimStateEngine::BindAimInputs
 namespace Anim {
 struct TypeInfo { bool IsA(TypeInfo*); };
 extern TypeInfo* g_aimPoseHolder;

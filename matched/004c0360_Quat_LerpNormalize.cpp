@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Mixes four pairs of rotations at once.
+// NAME: Quat_NlerpFour
 #include <math.h>
 
 extern const float g_zero;

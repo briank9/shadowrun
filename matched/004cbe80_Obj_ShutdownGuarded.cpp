@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Runs one step of the background work of the application, and saves or loads the game when that was asked for.
+// NAME: Adept::Application::RunBackgroundStep
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 struct Flags {
     volatile long value;

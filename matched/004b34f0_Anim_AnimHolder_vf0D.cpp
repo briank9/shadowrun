@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves an animation on by the time that has passed and tells whether it has ended.
+// NAME: Anim::AnimHolder::Advance
 // Anim::AnimHolder::vf0D: advances the animation time by dt*speed; returns true when finished.
 struct AnimObj {
   char pad_0[0x18];

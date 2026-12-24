@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Removes a command that joins several reads.
+// NAME: IO::MegaReadCommand::~MegaReadCommand
 // MegaReadCommand::ctor_dtor: stores the MegaReadCommand vtable, runs the member at +0x20 (out-of-line cleanup), frees
 // its pointer field (+0x24) on the game heap, clears it, stores the base ReadCommand vtable, then decrements a global
 // counter with InterlockedDecrement.

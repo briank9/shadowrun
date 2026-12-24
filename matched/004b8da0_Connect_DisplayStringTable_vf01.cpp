@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Text] Loads a table of displayed texts from a file.
+// NAME: Connect::DisplayStringTable::Load
 // Connect::DisplayStringTable::vf01: serialization. Base load with the id mapped through the binary table, then
 // for old records reads an Array<int>, the string-buffer length, allocates count wchar_t's and reads them.
 #include <new>

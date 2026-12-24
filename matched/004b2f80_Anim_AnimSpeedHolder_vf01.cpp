@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads an animation whose speed follows the movement from a file.
+// NAME: Anim::AnimSpeedHolder::Load
 // Anim::AnimSpeedHolder::vf01: serialization. Maps the type id through the binary table, runs the base
 // AnimHolder::vf01, then for old records (h->version <= 0) reads four floats and copies two of them.
 struct Stream {

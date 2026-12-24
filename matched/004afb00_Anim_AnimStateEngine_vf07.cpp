@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Stops the running transition and frees all states and transitions.
+// NAME: Anim::AnimStateEngine::Release
 // Anim::AnimStateEngine::vf07: releases the +0x64 object, the four pointer arrays (only when +0x4c is null),
 // then the +0x4c object, and tail-calls TestNode::vf07.
 struct Obj { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void Release(); };

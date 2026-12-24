@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a wide text and adds one character at the end.
+// NAME: WideText_WithSuffixChar
 // WString(const wchar_t*, wchar_t suffix) constructor (wide twin of 004c9760): state 0 = WBuf member at +0.
 extern "C" __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t* s, unsigned int n);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* d, unsigned int dn, const void* s, unsigned int n);

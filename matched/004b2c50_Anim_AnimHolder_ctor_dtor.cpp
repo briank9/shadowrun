@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Removes the holder of one animation.
+// NAME: Anim::AnimHolder::~AnimHolder
 // AnimHolder destructor: refcounted string member at +0x10 (inline release), member with dtor at +0x7c,
 // base BlenderNodeBase.
 extern void* DAT_011e86d8;

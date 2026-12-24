@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Carries out a read command: reads its part of the file and reports the end.
+// NAME: ReadThread_ExecuteRead
 extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(void* h, long lo, long* hi, unsigned long method);
 extern "C" __declspec(dllimport) int __stdcall ReadFile(void* h, void* buf, unsigned long n, unsigned long* read, void* ov);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();

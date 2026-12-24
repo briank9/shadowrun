@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Probably: Returns whether the animation that plays at the moment has not come to its end yet.
+// NAME: Anim::AnimStateEngine::IsStillPlaying
 struct Controller {
     virtual void v0();
     virtual void v1();

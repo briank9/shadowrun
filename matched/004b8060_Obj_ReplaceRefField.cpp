@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Changes the name of an object and moves it to its new place in the table of names.
+// NAME: NamedObjects_Rename
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern void* g_heap;

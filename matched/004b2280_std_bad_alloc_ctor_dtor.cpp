@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Creates the data of a transition: frames, states and marks.
+// NAME: Anim::AnimTransitionData::Create
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

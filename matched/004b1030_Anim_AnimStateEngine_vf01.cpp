@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads the states and transitions of an animation engine from a file.
+// NAME: Anim::AnimStateEngine::Load
 namespace std {
 class exception {
 public:

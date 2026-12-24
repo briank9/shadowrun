@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Frees all pages of a memory pool and takes it off the list of pools.
+// NAME: BlockPool::~BlockPool
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Connects an animation with a skeleton and finds the table that fits them together.
+// NAME: AnimPlayer::Bind
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

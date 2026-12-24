@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Saves the game into memory as soon as the world is ready for it, and gives up after 60 seconds.
+// NAME: Adept::Application::SaveGameStep
 // Connect::ParamErrorBase::ctor_dtor (0x4cbb30): when the service is ready, marks the slot, refreshes the
 // object at +0x78 with an error-log local and publishes it to four services; otherwise clears the busy flag
 // after a 60 s timeout.

@@ -1,5 +1,7 @@
 // STATUS: MATCH (real size 1337, TSV 1330) - SetCount2 hand-written in the ctor (calls forceinline ResizeKeep) flips the E16 copy-loop SIB order
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Creates an empty pose mix.
+// NAME: PoseTree::PoseTree
 #include <new>
 
 struct AllocDesc { void* h; };

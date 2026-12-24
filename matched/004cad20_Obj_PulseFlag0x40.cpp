@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Runs the step of the world objects that also tells the game type, while a local user is active.
+// NAME: Adept::Application::RunObjectsWithGameType
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 
 struct Settings {

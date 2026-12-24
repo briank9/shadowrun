@@ -2,6 +2,8 @@
 // Job_RunAndWaitIdle: runs TransitionStateAndRemove on the member at +0x24; if it succeeded and arg3 == 0x7f,
 // polls the state word at arg1+0x1c with WaitForSingleObject(handle at +0x20, 10) until its bits are 0x60000
 // FLAGS: /O2 /Gy
+// DOES: [Files] Raises the priority of a read command and waits for it when it is urgent.
+// NAME: IO::ReadThread::RaisePriority
 __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* h, unsigned long ms);
 
 struct JobPool {

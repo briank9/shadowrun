@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [App] Creates a copy of a message with data.
+// NAME: Adept::ReceiverDataMessageOf_Clone
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, int heap);

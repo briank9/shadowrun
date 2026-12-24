@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Returns how strongly the fourth state flag counts at the moment.
+// NAME: Anim::AnimStateEngine::GetFlagStrength
 struct ChildNode {
   virtual void slot_0();
   virtual void slot_1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads the animation and prepares it for a skeleton.
+// NAME: Anim::AnimHolder::Prepare
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 

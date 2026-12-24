@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Skips an object in a file without loading it.
+// NAME: Archive_SkipObject
 // cdecl(stream): r = s->vf6(&a, 4); r->vf6(&b, 4) (the 2nd value reuses the dead arg slot);
 // s->f10 += b; if (s->f10 > s->f14) s->f14 = s->f10 (unsigned compare).
 struct Strm {

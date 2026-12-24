@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Puts an animation back to its start and picks a random speed within its range.
+// NAME: Anim::AnimHolder::Reset
 int Rand_NextWord();                         // 0x487f60
 extern const float g_randScale;              // 0x126e4b8
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads the common part of all animation holders and blenders from a file.
+// NAME: Anim::BlenderNodeBase::Load
 struct Stream {
     virtual void vf0();
     virtual void vf1();

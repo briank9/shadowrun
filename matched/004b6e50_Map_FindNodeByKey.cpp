@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mw8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds an entry of a sorted tree by its text key.
+// NAME: TextTree_Find_004b6e50
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates the player of an animation with up to two clips and connects it with a skeleton.
 // NAME: Rig::Rig
 // NOTE: the body of 004bf5e0 (matched in its own file) is in here as a noinline member, because the compiler must see that it does not change the empty array.
 struct Obj;

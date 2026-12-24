@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 00459c90)
+// DOES: [Core] Sets the number of entries in an array of 16-byte records.
+// NAME: Array16_SetCount_004bab60
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Finds the transition between two states that fits a trigger.
+// NAME: Anim::AnimStateEngine::FindTransition
 struct TreeNode { bool IsAncestorOf(void* other); };
 extern void* g_root;
 

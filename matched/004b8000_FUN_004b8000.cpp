@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Adds an object to the table under a given name and to the list of objects.
+// NAME: NamedObjects_AddWithName
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 struct Hdr { bool Probe(); };

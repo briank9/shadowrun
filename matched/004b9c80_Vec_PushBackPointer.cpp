@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a pointer to the end of an array.
+// NAME: PointerArray_PushBack_004b9c80
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

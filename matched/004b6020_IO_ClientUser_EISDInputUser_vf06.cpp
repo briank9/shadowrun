@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Shows an error of Source Depot and waits until return is pressed.
+// NAME: IO::ClientUser::EISDInputUser::ErrorPause
 #include <stdio.h>
 
 namespace IO { namespace ClientUser {

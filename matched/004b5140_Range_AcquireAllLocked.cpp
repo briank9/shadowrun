@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 0049a220
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Returns whether a request is in a queue of file requests.
+// NAME: RequestDeque_Contains_004b5140
 #define _SECURE_SCL 0
 #include <deque>
 #include <new>

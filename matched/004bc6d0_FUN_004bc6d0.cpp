@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Animation] Sets up an empty animation clip.
+// NAME: AnimClip::AnimClip
 struct S {
     int f_0;
     int f_4;

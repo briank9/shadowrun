@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Changes the priority of a waiting read command and moves it to its new place in the queue.
+// NAME: ReadQueue::ChangePriority
 // Pool_TransitionStateAndRemove: under the critical section at +0xc, moves the entry's state word (+0x1c) from
 // owner `from` (top byte) in state 2 to owner `to`; then removes the entry's node from the std::list at +4 and
 // re-inserts it at its sorted place (lower_bound with a predicate + list::insert inlined).

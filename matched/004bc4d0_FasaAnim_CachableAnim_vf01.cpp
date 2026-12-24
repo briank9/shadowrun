@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Loads an animation, which can hold up to two clips, from a file.
+// NAME: FasaAnim::CachableAnim::Load
 // FasaAnim::CachableAnim::vf01 (Load): base load with the index from the global table, then (current
 // version only) a new Resource over the stream, the element count and each 200-byte element.
 #include <new>

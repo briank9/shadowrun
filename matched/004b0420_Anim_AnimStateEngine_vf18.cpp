@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Connects a speed value to the clip of the transition between two given states.
+// NAME: Anim::AnimStateEngine::BindTransitionSpeed
 struct Node {
     char pad_0[0x28];
     int id;

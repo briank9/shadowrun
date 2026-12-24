@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Finds the place in a sorted linked list where an entry belongs.
+// NAME: List_LowerBound_004bd440
 struct Node {
     Node* next;
     Node* prev;

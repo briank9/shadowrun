@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Takes a loaded animation and picks the frame that is shown as a still pose.
+// NAME: Anim::PoseHolder::PrepareWithAnimation
 namespace Anim {
 struct Pose {
     char pad[0x28];

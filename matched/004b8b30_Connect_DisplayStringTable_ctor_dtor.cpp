@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Text] Creates an empty table of displayed texts.
+// NAME: Connect::DisplayStringTable::DisplayStringTable
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_heap_11e86d8;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns how far an animation has come, from 0 to 1, or -1 when there is none.
+// NAME: Anim::AnimHolder::GetPosition
 extern const float g_negOne;
 
 struct AnimObj {

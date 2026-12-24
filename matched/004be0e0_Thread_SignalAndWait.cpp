@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Hands a read command to the reading thread and waits for it when it is urgent.
+// NAME: IO::ReadThread::Submit
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void*, unsigned long);
 

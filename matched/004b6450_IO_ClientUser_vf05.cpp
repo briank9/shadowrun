@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Collects an information line that Source Depot sends.
+// NAME: IO::ClientUser::AddInfo
 struct Value {
     int data;
     void Assign(const Value&);

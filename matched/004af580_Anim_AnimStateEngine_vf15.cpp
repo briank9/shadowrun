@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Counts how often transitions with a trigger were started, so that a repeated trigger is noticed.
+// NAME: Anim::AnimStateEngine::CountTransition
 namespace Anim {
 struct AnimStateEngine {
     char pad_0[0x50];

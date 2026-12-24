@@ -1,4 +1,6 @@
 // STATUS: MATCH (real size 1468, TSV 1453)
+// DOES: [Animation] Copies all bones and values of a pose into another one.
+// NAME: Pose_Copy
 #include <xmmintrin.h>
 
 struct __declspec(align(16)) Vec4 {

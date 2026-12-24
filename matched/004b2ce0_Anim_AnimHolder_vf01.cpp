@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads the holder of one animation from a file.
+// NAME: Anim::AnimHolder::Load
 // Anim::AnimHolder::vf01: serialization. Maps the type id through the binary table, runs the base
 // BlenderNodeBase::vf01, then for old records (h->version <= 0) reads the fields; some depend on the id's version bits.
 struct Stream {

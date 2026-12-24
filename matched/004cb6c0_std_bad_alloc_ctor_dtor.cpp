@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [App] Removes the application and everything it holds.
+// NAME: Adept::Application::~Application
 // Adept::Application destructor. The bad_alloc throw belongs to the array resize.
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);

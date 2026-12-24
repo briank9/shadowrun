@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Probably: Adds the facial pose of the running transition or of the present state.
+// NAME: Anim::AnimStateEngine::AddFacialPose
 struct State {
     virtual void v0();
     virtual void v1();

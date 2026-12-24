@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Connects up to three changing values, such as speed or direction, to the blender of a state.
+// NAME: Anim::AnimStateEngine::BindBlendInputs
 struct TreeNode { bool IsAncestorOf(TreeNode* o); };
 extern TreeNode* g_typeE8;
 extern TreeNode* g_typeEC;

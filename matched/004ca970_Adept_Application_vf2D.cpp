@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Asks for a change to another application state, such as menu, loading or match.
+// NAME: Adept::Application::RequestState
 struct LogObj {
   char pad_0[9];
   char f9;

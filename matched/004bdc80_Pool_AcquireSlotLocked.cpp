@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Puts a read command into the queue, sorted by priority and place in the file.
+// NAME: ReadQueue::Add
 // Pool_AcquireSlotLocked: under the critical section at +0xc, moves the entry's state word (+0x1c) into state 2
 // (bumping the low 16-bit counter) with InterlockedCompareExchange, then inserts the entry into the sorted
 // std::list at +4 (lower_bound with a predicate + list::insert inlined).

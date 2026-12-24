@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Files] Cancels a read command when it has not been carried out yet.
+// NAME: IO::ReadThread::Cancel
 // Lock_TryAcquireState: state word at +0x1c of the entry, bits 16..18 select the transition. States 0, 1 and 3..7
 // use InterlockedCompareExchange (IAT); state 2 hands the entry to List_RemoveHandle on this+0x24.
 struct Entry {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Finds an object of the level by its name.
+// NAME: NamedObjects_FindByName
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 struct String { bool Blank() const; };

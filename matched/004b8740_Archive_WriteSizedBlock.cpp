@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Data] Saves an object to a file and writes the length of its data in front of it.
+// NAME: Archive_WriteSizedBlock
 
 struct Stream {
     virtual void vf00();

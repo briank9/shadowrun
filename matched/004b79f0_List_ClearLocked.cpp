@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Removes all entries from the locked table of object names.
+// NAME: NamedObjects_Clear_004b79f0
 // List::ClearLocked (Tree-style list): EnterCriticalSection(&cs), free the tree under head->parent (thiscall member),
 // reset head to the empty sentinel (parent=head, count=0, left=head, right=head), LeaveCriticalSection(&cs).
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);

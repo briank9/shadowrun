@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves an animation on as fast as the character moves.
+// NAME: Anim::AnimSpeedHolder::Advance
 // Anim::AnimSpeedHolder::vf0D
 namespace Anim {
 struct AnimHolder {

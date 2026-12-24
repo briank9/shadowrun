@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Moves the game world, with its physics, on to the present time.
+// NAME: Adept::Application::RunWorld
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 struct Clock { char pad[0x40]; double time; };
 extern Clock* g_clock;

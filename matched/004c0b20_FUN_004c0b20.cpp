@@ -1,4 +1,6 @@
 // STATUS: MATCH - __restrict on r and dr lets both prefetches move above the weight stores (weight declared first, no barrier)
+// DOES: [Animation] Mixes a pose into another one with a given weight.
+// NAME: Pose_Blend
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <xmmintrin.h>
 

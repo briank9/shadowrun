@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns how far the present state has come, measured against its end point.
+// NAME: Anim::AnimStateEngine::GetStateProgress
 struct Iface_004af740 {
   virtual void s0();
   virtual void s1();

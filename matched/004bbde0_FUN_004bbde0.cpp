@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves one animation clip with its length, frames and tracks.
+// NAME: AnimClip_Save
 // Write the volume header and its aligned, variable-length data block.
 struct Stream {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();

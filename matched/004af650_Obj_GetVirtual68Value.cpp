@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Probably: Returns how strong the facial pose of the present state is.
+// NAME: Anim::AnimStateEngine::GetFacialPoseStrength
 struct VObj {
     virtual void s0();
     virtual void s1();

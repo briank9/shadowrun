@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Mixes two rotations along the shorter way.
+// NAME: Quat_Nlerp
 #include <math.h>
 
 extern const float g_zero;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the number of the present animation state, or of the one that is being entered.
+// NAME: Anim::AnimStateEngine::GetTargetState
 struct Inner {
   virtual void s0();
   virtual void s1();

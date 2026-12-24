@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Makes a wide text from at most a given number of characters.
+// NAME: WideText_FromCharsLimited
 extern "C" __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t* s, unsigned int n);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* d, unsigned int dn, const void* s, unsigned int n);
 

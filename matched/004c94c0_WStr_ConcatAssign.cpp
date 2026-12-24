@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Joins two wide texts into a new one.
+// NAME: WideText_Concat
 // WStr(const wchar_t* a, const wchar_t* b) concatenating ctor (wide twin of 004c95c0): state 0 = WBuf at +0.
 extern "C" __declspec(dllimport) unsigned int __cdecl wcsnlen(const wchar_t* s, unsigned int n);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* d, unsigned int dn, const void* s, unsigned int n);

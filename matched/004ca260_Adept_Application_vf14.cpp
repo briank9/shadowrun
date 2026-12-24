@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Ends a pause and lets the sounds and the clock run again.
+// NAME: Adept::Application::Resume
 struct AudioSys {
     void ResumeAll();
 };

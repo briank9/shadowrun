@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Collects a result of Source Depot, made of names and values.
+// NAME: IO::ClientUser::AddResult
 #include <new>
 struct WS {
     char* s;

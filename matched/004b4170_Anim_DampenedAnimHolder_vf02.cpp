@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves an animation that is mixed with a still pose to weaken it to a file.
+// NAME: Anim::DampenedAnimHolder::Save
 // Anim::AnimTransHolderState::vf02: base serialize, then (old data version) stream the 4-byte field at +0x3c.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

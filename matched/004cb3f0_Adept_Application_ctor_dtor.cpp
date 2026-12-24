@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Creates the application with places for four local players.
+// NAME: Adept::Application::Application
 // Adept::Application::Application(arg) (0x4cb3f0): base ctor, member init (Vec at +0x2c, DynamicStream(0x40000) at
 // +0x78, TableRef at +0xc8), then under the global lock takes a pooled object id, fills 4+1 more ids, publishes
 // itself in a global and resets its state fields. EH states from the unwind map: base, +0x2c, +0x78, +0xc8, lock.

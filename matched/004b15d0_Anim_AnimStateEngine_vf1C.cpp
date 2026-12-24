@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Asks for another animation state with a trigger, unless a more important animation is playing.
+// NAME: Anim::AnimStateEngine::RequestStateWithTrigger
 struct State;
 struct State {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Removes the table that fits the animations of one skeleton to another one.
+// NAME: FasaAnim::RedirectionTable::DeletingDestructor
 // FasaAnim::RedirectionTable::vf00: scalar deleting destructor, same shape as FasaAnim::ChannelData::vf00: reads the
 // buffer at +0x60, stores the vtable, frees the buffer, out-of-line member cleanup (thiscall), frees this if bit 0.
 extern void* g_heap;                                   // DAT_011e86d8

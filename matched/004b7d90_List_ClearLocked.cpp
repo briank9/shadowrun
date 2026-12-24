@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Removes all entries from the locked table of object names.
+// NAME: NamedObjects_Clear_004b7d90
 // FUNCTION: 004b7d90
 struct CRITICAL_SECTION_4b7d90 {
   char pad[24];

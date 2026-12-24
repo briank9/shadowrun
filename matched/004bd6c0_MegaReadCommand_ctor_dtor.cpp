@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Creates a command that joins several neighbouring reads into a single one.
+// NAME: IO::MegaReadCommand::MegaReadCommand
 namespace IO {
 struct ReadCommand {
     int f4;

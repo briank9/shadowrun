@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Lets go of the object that receives the answers of the version control program Source Depot.
+// NAME: IO::ClientUser::Release
 struct ClientUser {
   virtual void s0();
   virtual void s1();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Copies an event record of a pose.
+// NAME: PoseEvent_Copy
 struct Record {
     float values[8];
     unsigned fields[6];

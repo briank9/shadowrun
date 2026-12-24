@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Removes a pose mix and all its nodes.
+// NAME: PoseTree::~PoseTree
 void __stdcall Mem_FreeOrRelease(void* ptr, void* owner) throw();
 extern void* DAT_011e86d8;
 

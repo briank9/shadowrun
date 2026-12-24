@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets up an entry of a sorted tree.
+// NAME: TreeNode_Init_004b6fe0
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 struct WS {
     char* s;

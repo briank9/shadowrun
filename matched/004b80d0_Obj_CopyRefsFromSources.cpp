@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Lets two objects swap their names.
+// NAME: NamedObjects_SwapNames
 extern void* g_strHeap;   // 0x11e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

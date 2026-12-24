@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [App] Starts the application: connects the four local players, creates the background tasks and runs the game.
+// NAME: Adept::Application::Startup
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);

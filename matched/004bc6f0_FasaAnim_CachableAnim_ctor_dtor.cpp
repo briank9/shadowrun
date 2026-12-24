@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Removes an animation and its clips.
+// NAME: FasaAnim::CachableAnim::~CachableAnim
 // FasaAnim::CachableAnim destructor. EH unwind map (FuncInfo 0x10588b4): state 0 = base dtor 0x49bbb0,
 // state 1 = member array at +0x40 (2 x 200 bytes, element dtor 0x4bc450).
 struct AnimBase {

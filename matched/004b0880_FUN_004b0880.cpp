@@ -1,4 +1,6 @@
 // STATUS: MATCH (vcall slot 0x30 on an object taken from a table, float arg then 0)
+// DOES: [Animation] Moves the animation of the chosen state to a given position.
+// NAME: Anim::SingleAnimation::SetPosition
 typedef void (__thiscall *VF)(void*, float, int);
 struct Item {
     virtual void vf0();

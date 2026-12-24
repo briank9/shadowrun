@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x004b5090
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Files] Lets go of all entries of a queue of file requests.
+// NAME: RequestDeque_ReleaseAll_004b5090
 
 struct Item {
     void* p;

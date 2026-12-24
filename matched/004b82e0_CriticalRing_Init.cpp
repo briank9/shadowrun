@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Creates the table in which objects of the level can be found by name.
+// NAME: NamedObjects_Construct
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(_RTL_CRITICAL_SECTION* cs);
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(_RTL_CRITICAL_SECTION* cs);

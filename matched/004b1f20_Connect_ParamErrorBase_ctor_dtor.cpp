@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a resource ahead of time and returns whether that worked without errors.
+// NAME: Resource_Preload
 // Connect::ParamErrorBase::ctor_dtor (0x4b1f20): if the resource id is not the null id, loads it with an
 // error-log local (0x6618-byte ErrorLog, see 0053a000) and returns true when no errors were logged.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

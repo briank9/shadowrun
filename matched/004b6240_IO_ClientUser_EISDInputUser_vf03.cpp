@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Turns an answer of Source Depot into the text form of Windows.
+// NAME: IO::ClientUser::EISDInputUser::GetText
 extern "C" __declspec(dllimport) unsigned __cdecl strnlen(const char*, unsigned);
 extern "C" __declspec(dllimport) wchar_t* __stdcall SysAllocStringLen(const wchar_t*, unsigned);
 extern "C" __declspec(dllimport) int __stdcall MultiByteToWideChar(unsigned, unsigned, const char*, int, wchar_t*, int);

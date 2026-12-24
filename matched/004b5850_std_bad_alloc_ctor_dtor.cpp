@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sets up the memory in which the game hides important numbers from cheat tools, with ten blocks.
+// NAME: HiddenNumberPool::HiddenNumberPool
 #include <new>
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

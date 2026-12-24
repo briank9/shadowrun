@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Pauses the game: stops the sounds and the clock. Pauses are counted.
+// NAME: Adept::Application::Pause
 extern int g_DAT_0153b258;
 struct Audio {
     void PauseAll();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Puts a new entry into a sorted tree and balances the tree.
+// NAME: Tree_InsertNode_004b7570
 // std::_Tree<T>::_Insert(addleft, wherenode, val) (VS2005 STL): throws length_error("map/set<T> too long").
 struct StdString {
   int pad_0[7];

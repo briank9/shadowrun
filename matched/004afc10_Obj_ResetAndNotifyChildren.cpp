@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Stops the animations and lets go of all clips that belong to a given model, for example a weapon.
+// NAME: Anim::AnimStateEngine::ReleaseClipsOf
 struct Notif {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();

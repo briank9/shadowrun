@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets up the engine that switches between animation states with its start values.
+// NAME: Anim::AnimStateEngine::AnimStateEngine
 struct Base {
     virtual ~Base();
     Base(int);

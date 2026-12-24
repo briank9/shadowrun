@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves the table that fits the animations of one skeleton to another one.
+// NAME: FasaAnim::RedirectionTable::Save
 struct Serializer {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();

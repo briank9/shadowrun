@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Starts a new channel of a pose mix, for example for another part of the body.
+// NAME: PoseTree::BeginChannel
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

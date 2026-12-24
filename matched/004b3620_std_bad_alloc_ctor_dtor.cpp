@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Creates an animation whose speed follows the movement.
+// NAME: Anim::AnimSpeedHolder::Create
 // Factory for Anim::AnimSpeedHolder: new (class op new -> Mem_AllocWithTlsHeap, bad_alloc on null),
 // base AnimHolder(classData) ctor out of line, then derived vptr + zeroed members +0x94..+0xa1.
 #include <new>

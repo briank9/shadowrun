@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Prepares the holder with an animation that is already loaded.
+// NAME: Anim::AnimHolder::PrepareWithAnimation
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

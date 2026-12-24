@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Returns the interface that Source Depot asks for, when it is known.
+// NAME: IO::ClientUser::QueryInterface
 struct GUID { unsigned long d1; unsigned short d2, d3; unsigned char d4[8]; };
 int __cdecl Guid_Equal(const GUID& a, const GUID& b);
 extern const GUID IID_IUnknown_;

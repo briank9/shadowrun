@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a narrow text and adds one character at the end.
+// NAME: Text_WithSuffixChar
 // String(const char*, char suffix) constructor (same family as 004c98c0): state 0 = RefBuf member at +0.
 extern "C" __declspec(dllimport) unsigned int __cdecl strnlen(const char* s, unsigned int maxlen);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, unsigned int dstSize, const void* src, unsigned int count);

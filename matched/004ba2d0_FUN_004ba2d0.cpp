@@ -1,4 +1,6 @@
 // STATUS: MATCH (second capacity read goes through a __restrict local (cl does not reuse the first load); loops bounded by node->numChildren)
+// DOES: [Animation] Collects the animations of a pose mix together with their total weights.
+// NAME: PoseTree::CollectWeights_004ba2d0
 // FUNCTION: 004ba2d0
 
 typedef unsigned int size_t;

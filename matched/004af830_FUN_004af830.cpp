@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the number of the state that the running transition comes from, or -1 when there is none.
+// NAME: Anim::AnimStateEngine::GetSourceState
 // FUNCTION: 0x004af830
 struct Inner {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

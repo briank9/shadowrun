@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the extra flag of the still pose that the present state shows.
+// NAME: Anim::AnimStateEngine::GetStillPoseFlag
 struct Type { bool IsAncestorOf(Type* other); };
 extern Type* g_type;
 struct Child {

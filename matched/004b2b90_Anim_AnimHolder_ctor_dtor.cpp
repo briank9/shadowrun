@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets up the holder of one animation with its start values.
+// NAME: Anim::AnimHolder::AnimHolder
 // AnimHolder constructor: base BlenderNodeBase(arg), refcounted string at +0x10 (EH state 1), state block at +0x2c
 // (out-of-line ctor 0x4bf990, no dtor), table ref at +0x7c.
 extern void* DAT_011e86d8;

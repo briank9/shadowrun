@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Text] Removes a table of displayed texts and frees its memory.
+// NAME: Connect::DisplayStringTable::~DisplayStringTable
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap_11e86d8;
 

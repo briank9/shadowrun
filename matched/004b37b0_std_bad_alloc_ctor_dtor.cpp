@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Creates an animation that is stretched to a given time.
+// NAME: Anim::AnimTimeHolder::Create
 // Factory for Anim::AnimTimeHolder: new (class op new -> Mem_AllocWithTlsHeap, bad_alloc on null),
 // base AnimHolder(classData) ctor out of line, then derived vptr + members +0x80..+0x8c.
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH (entry cleared through an inline Clear() member: that hoists the zero into esi)
+// DOES: [Animation] Lets go of the clips of an animation that belong to a given model.
+// NAME: AnimPlayer::ReleaseClipsOf
 #include <intrin.h>
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the value of a movement curve, such as steady, slowing down or bouncing, at a given time.
+// NAME: AnimCurve::Evaluate
 #include <math.h>
 #pragma intrinsic(fabs)
 

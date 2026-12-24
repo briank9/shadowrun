@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Collects a message of Source Depot together with its level.
+// NAME: IO::ClientUser::AddMessage
 namespace IO {
 struct Text {
     char* ptr;

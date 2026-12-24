@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates the player of an animation and connects it with a skeleton.
+// NAME: AnimPlayer::AnimPlayer_004bf9c0
 // the two constant-2 stores are written as reference-form stores ({ int& q = f; q = 2; }) so cl keeps source order
 struct Rig {
     int f0;

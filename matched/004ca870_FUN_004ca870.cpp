@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Probably: Asks to save the game in a given slot, unless something was saved there already.
+// NAME: Adept::Application::RequestSave
 // FUNCTION: 004ca870
 extern char ReceiverDataMessageTmp_vftable[];
 

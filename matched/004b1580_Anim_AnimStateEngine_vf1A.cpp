@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Asks for another animation state, which starts at the next update.
+// NAME: Anim::AnimStateEngine::RequestState
 namespace Anim {
 struct State {
     virtual void vf00();

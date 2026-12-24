@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Changes to another animation state at once, without a transition.
+// NAME: Anim::AnimStateEngine::SetState
 // Anim::AnimStateEngine::vf19
 struct IState {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

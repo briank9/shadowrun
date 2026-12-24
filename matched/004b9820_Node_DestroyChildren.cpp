@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Removes a node of the pose mix and all nodes below it.
+// NAME: PoseNode::~PoseNode
 void __stdcall Mem_FreeOrRelease(void* ptr, void* owner) throw();
 extern void* DAT_011e86d8;
 

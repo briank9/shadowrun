@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets up an animation whose speed follows the movement with its start values.
+// NAME: Anim::AnimSpeedHolder::AnimSpeedHolder
 extern char g_4b2f00_vt;
 struct Base0 { void Init(int a); };
 struct Ctor2 {

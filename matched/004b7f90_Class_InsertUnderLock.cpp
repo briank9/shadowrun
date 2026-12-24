@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Adds an object to the table of object names when it has a name.
+// NAME: NamedObjects_Add
 struct CriticalSection { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection *);

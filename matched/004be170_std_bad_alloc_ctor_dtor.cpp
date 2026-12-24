@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Creates a request for a resource that is loaded in the background.
+// NAME: IO::CachableRequest::Create
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);

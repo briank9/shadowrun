@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves an animation on at the speed at which it fills the given time.
+// NAME: Anim::AnimTimeHolder::Advance
 namespace Anim {
 struct AnimHolder {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

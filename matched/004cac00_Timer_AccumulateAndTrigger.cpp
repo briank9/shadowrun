@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Runs the step of the input, handles notices from LIVE and, after the first 1.5 seconds, keeps the local users up to date.
+// NAME: App_UpdateServices
 struct Clock {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

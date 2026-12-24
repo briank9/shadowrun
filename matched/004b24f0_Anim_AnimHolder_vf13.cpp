@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the time that an animation needs at its present speed.
+// NAME: Anim::AnimHolder::GetPlayTime
 struct AnimHolder {
     virtual void vf0();
     virtual void vf1();

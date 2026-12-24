@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Opens a new node with a weight in the pose mix; everything added next goes below it.
+// NAME: PoseTree::OpenNode
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

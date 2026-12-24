@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Plays a single animation from a start to an end time with a blend at the beginning.
+// NAME: Anim::SingleAnimation::Play
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

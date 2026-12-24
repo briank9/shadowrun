@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Takes the next request out of a queue of file requests.
+// NAME: RequestDeque_Pop_004b5380
 // Queue_DrainRingBuffer_004b5380 (004b5380)
 struct Handle {
   void* m_ptr;

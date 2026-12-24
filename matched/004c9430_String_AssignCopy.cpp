@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a narrow text into a shared text.
+// NAME: Text_FromChars
 // String(const char*) constructor. EH unwind map (FuncInfo 0x1058adc): state 0 = member at +0 (refcounted
 // buffer, dtor thunk 0x40152d -> 0x4021d0).
 extern "C" __declspec(dllimport) unsigned int __cdecl strnlen(const char* s, unsigned int maxlen);

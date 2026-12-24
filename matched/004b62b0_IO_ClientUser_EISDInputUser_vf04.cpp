@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Shows a question of Source Depot and reads the typed answer.
+// NAME: IO::ClientUser::EISDInputUser::Prompt
 struct FILE_ { char d[0x20]; };
 extern "C" __declspec(dllimport) int __cdecl printf(const char*, ...);
 extern "C" __declspec(dllimport) FILE_* __cdecl __iob_func(void);

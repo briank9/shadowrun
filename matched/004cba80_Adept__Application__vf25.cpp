@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Lets go of an object that the application holds.
+// NAME: Adept::Application::ReleaseHeldObject
 struct Obj { char pad_0[0xc]; long rc; void Destroy(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct HandleEntry { Obj* obj; unsigned tag; };

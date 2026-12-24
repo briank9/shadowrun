@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates an empty table for fitting the animations of one skeleton to another one.
+// NAME: FasaAnim::RedirectionTable::RedirectionTable
 namespace FasaAnim {
 struct Key {
     int a, b;

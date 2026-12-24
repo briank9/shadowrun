@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Runs one step of the present application state and marks the end of the picture for the graphics card.
+// NAME: Adept::Application::RunState
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tls;
 struct Color {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Marks a read command as finished reading.
+// NAME: IO::ReadCommand::Finish
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 
 namespace IO {

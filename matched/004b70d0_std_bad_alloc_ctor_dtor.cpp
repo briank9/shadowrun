@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates an entry of a sorted tree.
+// NAME: Tree_NewNode_004b70d0
 // VS2005 std::_Tree::_Buynode(l, p, r, val, color) with the game allocator; value_type = pair<refcounted WString, int>.
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

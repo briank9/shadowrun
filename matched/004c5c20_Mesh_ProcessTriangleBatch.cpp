@@ -1,4 +1,6 @@
 // STATUS: MATCH - __restrict destination pointers in the two vector-scale loops; the fixed rotation loop counts from -1
+// DOES: [Animation] Unpacks one frame of an animation into a pose.
+// NAME: AnimPlayer::BuildFramePose
 #include <xmmintrin.h>
 
 struct Short4 { short x,y,z,w; };

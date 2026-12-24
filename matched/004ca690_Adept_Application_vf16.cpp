@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [App] Creates the five background tasks: cleaning up, voice chat, network packets, textures and sound.
+// NAME: Adept::Application::CreateTasks
 // Adept::Application::vf16: creates the five background tasks and hands each to the BackgroundTasks list.
 #include <new>
 

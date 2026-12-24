@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves an animation whose speed follows the movement to a given position.
+// NAME: Anim::AnimSpeedHolder::SetPosition
 namespace Anim {
 struct AnimSpeedHolder;
 struct VTable {

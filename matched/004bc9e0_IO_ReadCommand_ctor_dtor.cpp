@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Creates a command that reads a part of a file, with its priority.
+// NAME: IO::ReadCommand::ReadCommand
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern volatile long g_ReadCommand_count;
 namespace IO {

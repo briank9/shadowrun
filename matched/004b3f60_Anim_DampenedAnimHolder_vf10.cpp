@@ -2,6 +2,8 @@
 // Anim::DampenedAnimHolder::vf10: a sequence of calls on the first stack argument (thiscall with 2 stack args),
 // float math done in double (1.0 - *ptr_84) and converted back to float.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Animation] Adds an animation mixed with a still pose, so that the movement looks weaker.
+// NAME: Anim::DampenedAnimHolder::AddPose
 struct Seq {
   void Append(float v);
   void Enqueue(float v, void* p);

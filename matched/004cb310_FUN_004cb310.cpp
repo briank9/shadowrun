@@ -1,6 +1,8 @@
 // STATUS: MATCH (ResizeKeep body wrapped in if (n != capacity))
 // STATUS_OLD: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Sets the number of entries in an array of 4-byte values.
+// NAME: DwordArray_SetCount_004cb310
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

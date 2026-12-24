@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns whether the present state shows a single still pose and no change is wanted.
+// NAME: Anim::AnimStateEngine::IsShowingStillPose
 struct TreeNode { bool IsAncestorOf(TreeNode* other); };
 extern TreeNode* g_root;
 struct Info { char pad_0[0x24]; TreeNode* node; int idx; };

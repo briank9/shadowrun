@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Collects a text that Source Depot sends.
+// NAME: IO::ClientUser::AddText
 struct String {
     char* data;
     void Assign(const char*);

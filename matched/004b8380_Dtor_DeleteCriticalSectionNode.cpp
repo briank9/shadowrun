@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Removes the table in which objects of the level can be found by name.
+// NAME: NamedObjects_Destruct
 // Destructor: clears a global, unlinks the member at +0x28, then the base dtor (0x4b82a0, inlined here):
 // DeleteCriticalSection(+0xc) and the tree's _Tidy (erase(begin,end), free head, head=size=0).
 struct _RTL_CRITICAL_SECTION;

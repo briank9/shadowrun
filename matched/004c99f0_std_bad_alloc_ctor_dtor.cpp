@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Creates a pool that hands out memory blocks of one size.
+// NAME: BlockPool::BlockPool
 // Fixed-size element pool ctor: rounds the element size to 4, sizes the first/next blocks to 4K pages, allocates
 // the first block (game operator new, throws bad_alloc) and links itself into the global pool list.
 #include <new>

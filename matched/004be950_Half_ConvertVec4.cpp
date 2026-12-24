@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Turns four small 16-bit numbers into normal ones.
+// NAME: Half4_ToVec4
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 
 __forceinline float HalfToFloat(unsigned short hs) {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets or restores a flag of the player of an animation.
+// NAME: Anim::AnimHolder::SetFlag
 struct AnimObj {
   char pad_0[0x38];
   char b38;

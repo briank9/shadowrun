@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves the play speed smoothly towards the present movement speed, within limits.
+// NAME: Anim::AnimSpeedHolder::UpdateSpeed
 // Anim::AnimSpeedHolder::vf19(dt, ?): clamps the target (*+0x98) into [+0x84,+0x88] (either order) and moves the
 // current value +0x9c towards it by speed(+0x94)*dt, without overshooting. Always returns 0.
 namespace Anim {

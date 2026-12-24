@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves the animation on by the time that has passed and starts the change to a wanted state.
+// NAME: Anim::AnimStateEngine::Update
 #include <math.h>
 
 struct AnimState;

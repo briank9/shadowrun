@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves the holder of one animation to a file.
+// NAME: Anim::AnimHolder::Save
 // Anim::AnimHolder::vf02: base serialize, then (old data version) stream +0x08 (8), +0x14/+0x15/+0x16 (1 each)
 // and run the cdecl field serializer on +0x18.
 struct Stream {

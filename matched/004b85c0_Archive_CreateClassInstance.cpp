@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Reads a class number from a file, creates an object of that class and loads it.
+// NAME: Archive_CreateClassInstance
 struct Ctx { char pad_0[0xc]; int errors; };       // +0xc
 void __cdecl Debug_SetByteFormatted(Ctx* ctx, const wchar_t* fmt, ...);   // 0x48f100
 

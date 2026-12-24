@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Runs the reading thread: waits for read commands and carries them out one after the other.
+// NAME: IO::ReadThread::Run
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void*, unsigned long);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 namespace IO {

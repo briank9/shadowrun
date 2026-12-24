@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Empties a pose mix so that it can be filled again for the next picture.
+// NAME: PoseTree::Clear
 #include <new>
 extern void* g_allocHeap;                             // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Takes all nodes below a node out of the pose mix so that they can be used again.
+// NAME: PoseNode::TakeAllChildren
 #include <new>
 extern void* g_allocHeap;                             // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Starts an animation again from the beginning and moves it on.
+// NAME: Anim::AnimHolder::Restart
 struct State {
     char pad[0x18];
     float values[2];

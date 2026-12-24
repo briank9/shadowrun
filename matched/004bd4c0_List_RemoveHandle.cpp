@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Takes a waiting read command out of the queue and marks it as cancelled.
+// NAME: ReadQueue::Remove
 // List_RemoveHandle: under the critical section at +0xc, moves the entry's state word (+0x1c) from 2 to 7 with
 // InterlockedCompareExchange; on success unlinks the list node (std::list at +4) whose value is the entry.
 struct Entry {

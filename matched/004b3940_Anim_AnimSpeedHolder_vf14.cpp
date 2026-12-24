@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Puts an animation whose speed follows the movement back to its start.
+// NAME: Anim::AnimSpeedHolder::Reset
 namespace Anim {
 struct AnimHolder {
     void vf14();

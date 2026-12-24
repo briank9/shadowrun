@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Moves the world objects on by the time that has passed.
+// NAME: Adept::Application::RunObjectManagerStep
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 
 struct Service {

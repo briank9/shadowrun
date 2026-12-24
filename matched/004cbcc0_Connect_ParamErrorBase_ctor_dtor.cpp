@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Loads a saved game from memory in three steps: prepare, load the world, finish.
+// NAME: Adept::Application::LoadGameStep
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 

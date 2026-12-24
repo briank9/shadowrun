@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Finds an animation state by its number.
+// NAME: Anim::AnimStateEngine::FindState
 struct Entry {
     int pad0[10];
     int key;

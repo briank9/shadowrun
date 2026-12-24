@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Collects the animations of a pose mix together with their total weights.
+// NAME: PoseTree::CollectWeights_004ba160
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

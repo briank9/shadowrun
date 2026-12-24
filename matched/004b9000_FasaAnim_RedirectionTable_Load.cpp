@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads the table that fits the animations of one skeleton to another one.
+// NAME: FasaAnim::RedirectionTable::Load
 // FasaAnim::RedirectionTable::Load: base-class load with the index looked up in the global table, then 11 fields
 // through the stream's virtual Read (slot 6); if the record count is <= 0 it allocates a buffer and copies.
 extern int g_redir_table;                              // DAT_01277b30

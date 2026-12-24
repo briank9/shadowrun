@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads the data of a transition from a file.
+// NAME: Anim::AnimTransitionData::Load
 // Anim::AnimTransitionData::vf01: serialization. Maps the type id through the binary table, runs the base
 // vf01, then for old records (h->version <= 0) reads five dwords, two strings and two bytes.
 struct Stream {

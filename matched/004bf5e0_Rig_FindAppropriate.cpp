@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Connects an animation with up to two clips with a skeleton and finds the tables that fit them together.
+// NAME: AnimPlayer::BindTwoClips
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

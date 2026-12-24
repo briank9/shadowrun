@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Joins two narrow texts into a new one.
+// NAME: Text_Concat
 // String(const char* a, const char* b) concatenating constructor (same family as 004c9760): state 0 = RefBuf at +0.
 extern "C" __declspec(dllimport) unsigned int __cdecl strnlen(const char* s, unsigned int maxlen);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, unsigned int dstSize, const void* src, unsigned int count);

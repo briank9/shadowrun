@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Takes the next request out of a queue of file requests.
+// NAME: RequestDeque_Pop_004b52b0
 
 struct Ref {
     unsigned p;

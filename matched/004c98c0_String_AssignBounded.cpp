@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Makes a narrow text from at most a given number of characters.
+// NAME: Text_FromCharsLimited
 // String(const char*, unsigned maxLen) constructor. EH unwind map (FuncInfo 0x1058be4): state 0 = member at +0
 // (refcounted buffer, dtor thunk 0x40152d).
 extern "C" __declspec(dllimport) unsigned int __cdecl strnlen(const char* s, unsigned int maxlen);
