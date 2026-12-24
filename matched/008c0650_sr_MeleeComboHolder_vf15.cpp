@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Passes a call on to all parts of a chain of close combat strikes (slot 15).
+// NAME: sr::MeleeComboHolder::ForwardSlot15
 struct ComboObj {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();

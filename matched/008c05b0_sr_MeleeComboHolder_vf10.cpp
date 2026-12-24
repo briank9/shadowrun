@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Adds the poses of all parts of a chain of close combat strikes, each with its weight.
+// NAME: sr::MeleeComboHolder::AddPoses
 // sr::MeleeComboHolder::vf10
 #include <math.h>
 struct Node {

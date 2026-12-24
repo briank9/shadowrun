@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Per-frame update of a chain of close combat strikes: changes the weights of the parts while one blends into the next.
+// NAME: sr::MeleeComboHolder::Update
 #include <math.h>
 #pragma intrinsic(fabs)
 struct Owner { char pad_0[0x615]; bool b615; char pad_616; bool b617; int i618; int i61c; };

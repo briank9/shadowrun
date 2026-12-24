@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Gives the physics body to a character and takes over one setting of his type.
+// NAME: sr::BipedGlue::SetCharacter
 // sr::BipedGlue::vf20: take the owner handle from the argument, resolve it and its +0x1c handle, and copy
 // that object's +0x92 byte into the attached glue object.
 struct Inner { char pad_0[0x92]; char f92; };

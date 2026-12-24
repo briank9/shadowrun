@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), Resize(n, keep)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Changes the length of an array of 8-byte pairs and keeps the content.
+// NAME: PairArray_Resize_008c8210
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

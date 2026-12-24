@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Picks six new random values for one part of a movement, within their limits.
+// NAME: sr::MotionVariantData::Randomize
 int Rand_NextWord();            // 0x487f60
 extern const float g_randScale; // 0x126e4b8
 

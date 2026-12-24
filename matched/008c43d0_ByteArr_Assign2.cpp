@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a range of bytes into an array of bytes.
+// NAME: ByteArray_CopyRange_008c43d0
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

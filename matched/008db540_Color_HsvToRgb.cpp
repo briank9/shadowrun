@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Turns a colour from hue, saturation and brightness into red, green and blue.
+// NAME: Color_HsvToRgb
 // HSV -> RGBA. The zeroed rgb temp is a small struct laid out b,g,r (that fixes the slot / store order);
 // the align(16) on the fraction (held in a register) gives the `and esp,-16` frame.
 #include <math.h>

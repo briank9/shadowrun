@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Adds the poses of all parts of a reload that is played in steps, each with its weight.
+// NAME: sr::ReloadComboHolder::AddPoses
 // sr::ReloadComboHolder::vf10
 #include <math.h>
 struct Node {

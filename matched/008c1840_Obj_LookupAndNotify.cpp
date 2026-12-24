@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Finds one animation state of the weapon, gets it ready and connects it with the aim values.
+// NAME: sr::WeaponAnimStateEngine::PrepareState
 // NOTE: Tn(x) (x ? x : x) and USE(x) (a barrier in both arms) emit no code; they only change register choices.
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)

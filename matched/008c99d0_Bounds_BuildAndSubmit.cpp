@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Moves a box of 4 by 8 by 4 m around a character to his place.
+// NAME: sr::BipedGlue::MoveSurroundingsArea
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct Box {
     Vec3 mn, mx;

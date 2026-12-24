@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns a number from the settings of the projectile type (+0x36c).
+// NAME: sr::Projectile::GetTypeValue36C
 struct Obj {
   char pad_0[0x36c];
   int f;

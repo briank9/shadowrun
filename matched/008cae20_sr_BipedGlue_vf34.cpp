@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 008cad80
+// DOES: [Physics] Tells the character that an item is out of his reach again.
+// NAME: sr::BipedGlue::OnItemOutOfReach
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

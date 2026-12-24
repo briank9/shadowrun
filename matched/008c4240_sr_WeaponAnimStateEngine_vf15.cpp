@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Gets a transition between weapon animations ready; a reload also starts its effect.
+// NAME: sr::WeaponAnimStateEngine::InitTransition
 struct C;
 struct B {
   C* Lookup();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates a new object with the animation of a weapon and the arms that hold it.
+// NAME: sr::WeaponAnimStateEngine::Create
 // sr::WeaponAnimStateEngine factory: aligned new (0x46dc70) + ctor (0x8c4540), then a pool member at +0x4c
 // created with a class operator new (Mem_AllocWithTlsHeap + throw bad_alloc) / operator delete (0x401217).
 namespace std {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Weapons] Gives an order for a projectile the character it is to hit and the point on him.
+// NAME: sr::OrderFormProjectile::SetTargetPoint
 struct Pose {
     unsigned field0;
     unsigned id;

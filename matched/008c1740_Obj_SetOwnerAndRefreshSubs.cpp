@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Connects the animation of a weapon and the arms that hold it with the aim values of a character.
+// NAME: sr::WeaponAnimStateEngine::BindAimValues
 struct Src {
   int f0;
   int id;              // 0x4

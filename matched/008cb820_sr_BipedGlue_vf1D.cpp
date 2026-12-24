@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Pushes a character at a given point; his type decides how strongly he reacts.
+// NAME: sr::BipedGlue::ApplyImpulseAtPoint
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

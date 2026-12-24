@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Puts a reload that is played in steps back to its beginning.
+// NAME: sr::ReloadComboHolder::Reset
 // sr::ReloadComboHolder::vf14: reset: +0x20/+0x24 = -1, +0x29 = 0; resolve the owner handle (+0x2c) and clear its
 // flag (+0x830 or +0x831 by +0x28); then zero each entry's float +0x18 and call its +0x14 object's vslot 0x50.
 struct Owner { char pad[0x830]; bool f_830; bool f_831; };

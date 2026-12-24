@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Notes for the character whether he may ask for the next strike of the chain now.
+// NAME: sr::MeleeComboHolder::SetMayAskNextStrike
 struct Unl6894_U2_T {
     char pad_0[0x615];
     unsigned char b615;

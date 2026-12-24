@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Creates a new object with the player for a reload that is played in steps.
+// NAME: sr::ReloadComboHolder::Create
 // return new Derived(g): class operator new (Mem_AllocWithTlsHeap + throw bad_alloc), out-of-line base ctor 0x4b47e0,
 // inline derived ctor (vtable 0xf5ba4c) with its member inits.
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates the animation of a weapon and the arms that hold it.
+// NAME: sr::WeaponAnimStateEngine::WeaponAnimStateEngine
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

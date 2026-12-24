@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Puts a group of equal fixed parts of the map into the drawing queue when at least one of them is visible.
+// NAME: sr::srAggregateStaticPrimitive::QueueForDrawing
 // ebx/ebp whole-fn swap was a use-count tie on q: a redundant reload `if (idx) q = r->q_e0;` (CSEd away) adds one loop use; then src/idx slot order fixed by one struct { src; idx; }
 struct Entry;
 struct Rec;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (106-slot vtable struct; vcall through d105 = slot 0x1a4)
+// DOES: [Animation] Empty follow-up for the animation states of an object.
+// NAME: sr::VTV::NotifyAnimationStates
 struct Other { int Tail(); };
 namespace sr {
 struct Biped {

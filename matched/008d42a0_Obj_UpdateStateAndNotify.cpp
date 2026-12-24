@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Probably: Lets an armed projectile go off at its present place and starts the effects.
+// NAME: sr::Projectile::GoOffAt
 struct Vec3 {
   float x, y, z;
   Vec3() {}

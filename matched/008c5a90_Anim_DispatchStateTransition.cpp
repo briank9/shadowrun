@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Changes the state of the body animation of a character; the same state twice in a row takes its second version.
+// NAME: sr::srBipedAnimStateEngine::ChangeState
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 

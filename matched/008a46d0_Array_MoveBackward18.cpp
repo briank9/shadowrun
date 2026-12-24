@@ -1,6 +1,7 @@
 // STATUS: MATCH (return Rec18* dst pins dst in eax)
 // FLAGS: /O2 /Gy
 // FUNCTION: 008a46d0
+// DOES: [Core] Copies a range of 24-byte records starting from the end, to make room in an array.
 // NAME: Array_MoveBackward18
 
 struct Rec18 {

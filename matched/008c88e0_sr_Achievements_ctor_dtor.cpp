@@ -1,4 +1,6 @@
 // STATUS: MATCH zeroing member ctor written as a plain loop over short v[50] (cl turns it into xor eax/mov ecx,25/mov edi/rep stosd); __stosd intrinsic gave the wrong ecx/edi order
+// DOES: [Player] Creates the list of achievements and sets the goals of all of them.
+// NAME: sr::Achievements::Achievements
 extern "C" void __stosd(unsigned long*, unsigned long, unsigned int);
 #pragma intrinsic(__stosd)
 struct __declspec(novtable) Base {

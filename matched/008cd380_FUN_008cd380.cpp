@@ -1,4 +1,6 @@
 // STATUS: MATCH (100.0%, 92/92B)
+// DOES: [Animation] Creates a new object with random variations of a movement.
+// NAME: sr::MotionVariant::Create
 // FUNCTION: 0x008cd380
 extern int g_01959e9c;
 void* __cdecl Mem_AllocTagged(unsigned size, int tag);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Changes the state of an object; state 4 is a pause, after which the earlier state comes back.
+// NAME: sr::VTV::SetState
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) M { float m[12]; };
 Vec3* Static_GetInitBlock();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads the body animation of a character.
+// NAME: sr::srBipedAnimStateEngine::Load
 // Anim::AnimTransHolderState::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) stream the 4-byte field at +0x70 through slot 6.
 extern int g_table;                                    // DAT_012779b8

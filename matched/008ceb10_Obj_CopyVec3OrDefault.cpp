@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Notes the start of a movement of a device and its first speed: full at once when it has no speed-up time, else zero.
+// NAME: sr::Device::BeginMotion
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

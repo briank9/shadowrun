@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] After the physics step, checks whether a projectile has passed through something on its way and stops it there.
+// NAME: sr::Projectile::UpdatePhysics
 // sr::Projectile::vf2D
 struct Vec3 {
   float x, y, z;

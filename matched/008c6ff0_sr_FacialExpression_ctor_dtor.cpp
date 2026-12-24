@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates the facial expression of a character: eight weights and two directions.
+// NAME: Adept::FacialExpression::FacialExpression
 struct Vec3 {
   float x, y, z;
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}

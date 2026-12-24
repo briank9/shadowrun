@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads the animation of a weapon and the arms that hold it.
+// NAME: sr::WeaponAnimStateEngine::Load
 struct Table;
 extern Table* DAT_01959e64;
 

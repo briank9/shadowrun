@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Plays an overlay such as a shot, with the effect of the shell that is thrown out or the flash.
+// NAME: sr::WeaponAnimStateEngine::PlayOverlay
 struct Pair {
   int a, b;
   bool operator!=(const Pair& o) const;            // 0x4afad0

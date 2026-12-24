@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Probably: Chooses in which views the projectile can be seen, all or none.
+// NAME: sr::Projectile::SetViewMode
 struct Tag {
   bool Matches(unsigned id);
 };

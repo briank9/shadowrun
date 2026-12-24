@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Reacts when an animation of the weapon has finished.
+// NAME: sr::WeaponAnimStateEngine::OnAnimationFinished
 struct Animation {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();

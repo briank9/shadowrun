@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Checks which parts of a shape are inside the view and which of them get more detail.
+// NAME: sr::srAggregateShape::TestVisibility
 #include <string.h>
 
 struct __declspec(align(16)) Sphere {

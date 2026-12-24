@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves the body animation of a character.
+// NAME: sr::srBipedAnimStateEngine::Save
 // Anim::AnimTransHolderState::vf02: base serialize, then (old data version) stream the 4-byte field at +0x3c.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

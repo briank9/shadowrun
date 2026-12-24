@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Goes on to the next part of a chain of close combat strikes and blends it in.
+// NAME: sr::MeleeComboHolder::StartNextPart
 #include <math.h>
 
 struct Owner {

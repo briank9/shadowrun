@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Gives the animation of a weapon and the arms that hold it to a character, for one of the two views.
+// NAME: sr::WeaponAnimStateEngine::SetCharacter
 struct Target {
     char pad_0[4];
     int f4;

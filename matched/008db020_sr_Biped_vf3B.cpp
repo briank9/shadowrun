@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 008dafc0
+// DOES: [Objects] Changes the team of an object and gives it the colour of the team.
+// NAME: sr::VTV::SetTeam
 struct Vec4 {
     float x, y, z, w;
     void Set(const Vec4& value) {

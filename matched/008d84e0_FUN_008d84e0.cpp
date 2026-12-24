@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C12)
+// DOES: [Rendering] Creates an empty shape that holds groups of equal parts.
+// NAME: sr::srAggregateShape::srAggregateShape
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 4 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

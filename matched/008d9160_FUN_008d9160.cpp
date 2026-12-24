@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Makes room for more placed parts in a group and keeps the content.
+// NAME: AggregateParts_Grow
 // FUNCTION: 0x008d9160
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Passes a call on to all parts of a reload that is played in steps (slot 1E).
+// NAME: sr::ReloadComboHolder::ForwardSlot1E
 // FUNCTION: 008bf880
 namespace sr {
 struct ChildNode {

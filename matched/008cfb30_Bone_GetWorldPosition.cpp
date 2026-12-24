@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the point in the world where the projectile sticks to a character or an object.
+// NAME: sr::Projectile::GetAttachPoint
 // NOTE: Pad() on px/pz in Xform is a no-code knob (it only orders the loads and xmm names).
 extern const float g_zero; // 0xf1b18c
 struct Vec3 {

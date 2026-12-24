@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves the facial expression of a character with its list of poses.
+// NAME: Adept::BipedFacialExpression::Save
 struct Archive {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6();

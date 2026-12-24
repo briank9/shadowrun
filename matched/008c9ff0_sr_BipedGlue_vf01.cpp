@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Loads the physics body of a character with the area in which he can reach items.
+// NAME: sr::BipedGlue::Load
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long g_hkThreadMemoryTls;
 struct hkThreadMemory {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Creates the data of a hit: place, team, strength, kind and source.
+// NAME: HitData_Construct
 struct Vector3 { float x, y, z; };
 struct Tag {
     int value;

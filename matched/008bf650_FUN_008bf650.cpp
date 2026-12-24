@@ -1,4 +1,6 @@
 // STATUS: MATCH (trailing stores b28,f20,b29,f24 interleaved; ref-form only on the first three body stores)
+// DOES: [Animation] Creates the player for a reload that is played in steps.
+// NAME: sr::ReloadComboHolder::ReloadComboHolder
 struct Base8bf650 {
     virtual ~Base8bf650();
     Base8bf650(int p);

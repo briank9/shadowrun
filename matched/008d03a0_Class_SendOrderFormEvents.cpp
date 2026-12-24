@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Ends a projectile once: starts its effects at the place, stops the one in flight and hides or removes it.
+// NAME: sr::Projectile::Explode
 struct Pair {
   int a, b;
   bool operator==(const Pair& o) const { return a == o.a && b == o.b; }

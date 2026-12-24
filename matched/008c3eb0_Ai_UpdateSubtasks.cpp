@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Per-frame update of the animation of a weapon and the arms that hold it.
+// NAME: sr::WeaponAnimStateEngine::Update
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 template<class T> __forceinline T* Resolve(HandleEntry* p, unsigned h)

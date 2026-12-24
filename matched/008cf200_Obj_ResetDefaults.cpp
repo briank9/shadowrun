@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Puts all values of a projectile back to the standard.
+// NAME: sr::Projectile::ResetState
 struct Vec6 {
     float v[6];
     Vec6& operator=(const Vec6& src);

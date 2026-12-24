@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Gets the animation states of the weapon ready that depend on aiming.
+// NAME: sr::WeaponAnimStateEngine::PrepareStates
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 struct Tree { bool IsAncestorOf(void* other); };
 struct Sub {

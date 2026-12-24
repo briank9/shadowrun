@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads the parts of a chain of close combat strikes.
+// NAME: sr::MeleeComboHolder::Load
 struct Table;
 extern Table* g_IdTable;   // 0x01959e5c
 extern int g_ClassDesc;    // 0x01959e58

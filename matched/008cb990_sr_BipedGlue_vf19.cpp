@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Adds speed to a character up to a limit; his type decides how strongly he reacts.
+// NAME: sr::BipedGlue::AddVelocity
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

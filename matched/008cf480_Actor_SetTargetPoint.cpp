@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Gives a projectile the character it is to hit and the point on him.
+// NAME: sr::Projectile::SetTargetPoint
 struct Target {
     int pad;
     unsigned id;

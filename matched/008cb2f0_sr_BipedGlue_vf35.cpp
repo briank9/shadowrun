@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out at which angle a character walks along a wall.
+// NAME: sr::BipedGlue::UpdateWallAngle
 #include <math.h>
 #pragma intrinsic(sqrt)
 

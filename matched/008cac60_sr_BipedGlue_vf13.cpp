@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Puts the physics body of a character with its pick-up area into the world.
+// NAME: sr::BipedGlue::AddToWorld
 struct HObj { char pad[0x90]; char sub[4]; };
 struct HandleEntry { HObj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Pushes the physics body of a projectile.
+// NAME: sr::Projectile::ApplyPush
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

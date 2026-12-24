@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Tells the sound engine how fast an object moves, so that its sounds change with the speed.
+// NAME: sr::VTV::UpdateMovementSound
 #include <math.h>
 struct Vec3 {
     float x, y, z;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Passes a call on to the present part of a chain of close combat strikes (slot 12).
+// NAME: sr::MeleeComboHolder::ForwardSlot12
 namespace sr {
 struct MeleeComboSub {
   virtual void v0();

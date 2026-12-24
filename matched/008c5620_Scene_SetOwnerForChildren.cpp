@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the kind of close combat for all strike animations of the body.
+// NAME: sr::srBipedAnimStateEngine::SetStrikeMode
 struct TreeNode { bool IsAncestorOf(TreeNode* other); };
 extern TreeNode* g_treeA;
 extern TreeNode* g_treeB;

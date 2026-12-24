@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Connects the body animation with the movement and aim values of a character.
+// NAME: sr::srBipedAnimStateEngine::BindValues
 struct TreeNode { bool IsAncestorOf(TreeNode* other); };
 extern TreeNode* g_treeA;
 extern TreeNode* g_treeB;

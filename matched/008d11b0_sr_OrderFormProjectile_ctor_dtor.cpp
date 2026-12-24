@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Creates an empty order for a projectile.
+// NAME: sr::OrderFormProjectile::OrderFormProjectile
 struct OrderFormBase {
   virtual void vf00();
   char pad_4[0x5c];

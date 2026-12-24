@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves the present part of a chain of close combat strikes on by a time; begins with the first part.
+// NAME: sr::MeleeComboHolder::Advance
 struct Target {
     char pad[0x615];
     bool flag615, flag616, flag617;

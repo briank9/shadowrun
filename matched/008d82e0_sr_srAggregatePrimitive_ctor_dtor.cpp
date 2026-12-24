@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys a group of equal parts that are drawn together.
+// NAME: sr::srAggregatePrimitive::~srAggregatePrimitive
 // sr::srAggregatePrimitive destructor: destroys the 4-byte element array at +0xe0 (cookie at p-4, game heap),
 // then runs the base destructor.
 extern void* g_heap;                                   // DAT_011e86d8

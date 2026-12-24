@@ -1,4 +1,6 @@
 // STATUS: MATCH - old hacks removed, natural source form
+// DOES: [Physics] Sets the collision group of all physics bodies of an object.
+// NAME: PhysicsBodies_SetCollisionGroup
 struct Item { char pad_0[0x2c]; unsigned flags; char pad_30[0x40]; Item* obj; };
 struct Cache { };
 struct CacheIter {

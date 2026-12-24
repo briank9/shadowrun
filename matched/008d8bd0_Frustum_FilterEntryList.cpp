@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Checks which parts of a shape can be seen through either of two view volumes.
+// NAME: sr::srAggregateShape::TestVisibilityTwoViews
 struct __declspec(align(16)) Sphere {
   float x, y, z, r;
   Sphere(const Sphere& v) : x(v.x), y(v.y), z(v.z), r(v.r) {}

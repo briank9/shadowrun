@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 008c6240
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Animation] Creates a transition between two body animations that knows its character (slot 10).
+// NAME: sr::srBipedAnimStateEngine::CreateTransitionB
 #include <intrin.h>
 struct Obj {
     void* vptr;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves the body animation of a character on by a time and notes the end of a movement on the ground.
+// NAME: sr::srBipedAnimStateEngine::Advance
 struct Target {
     char pad_0[0x39c];
     char flag_39c;

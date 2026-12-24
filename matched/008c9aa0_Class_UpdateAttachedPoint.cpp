@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Moves the third area that follows a character to his place.
+// NAME: sr::BipedGlue::MoveThirdArea
 struct Vec3 {
   float x, y, z;
 };

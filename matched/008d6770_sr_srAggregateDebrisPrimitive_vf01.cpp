@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00871e50
+// DOES: [Rendering] Loads a group of equal pieces of debris and asks for its material.
+// NAME: sr::srAggregateDebrisPrimitive::Load
 extern int g_table;
 struct Finder { int Find(int, int); };
 struct Info { int reserved[3]; int version; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Moves the physics body of a character and the areas around him to a new place.
+// NAME: sr::BipedGlue::SetTransform
 // sr::BipedGlue::vf2A(a, b, dt): base update, three member updates with a, then if the owner object (handle at
 // +0x14) says so (vf 0x138), a final member call.
 struct Obj {

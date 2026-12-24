@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Tells whether the weapon plays a reload in steps, such as shell by shell.
+// NAME: sr::WeaponAnimStateEngine::IsReloadingInSteps
 struct TreeNodeObj {
     char IsAncestorOf(int n);
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH (plain stores, f28=-1 before f38; ref-form on f1c and f34 pins xor before vptr)
+// DOES: [Animation] Creates the player for a chain of close combat strikes.
+// NAME: sr::MeleeComboHolder::MeleeComboHolder
 extern int g_vt_f5bb44;
 
 struct Base8c {

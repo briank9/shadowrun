@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Turns a colour from red, green and blue into hue, saturation and brightness.
+// NAME: Color_RgbToHsv_008da250
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 

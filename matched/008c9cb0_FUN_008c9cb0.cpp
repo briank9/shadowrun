@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Fills a message with the data of a hit and three more values.
+// NAME: HitMessage_Fill
 struct Params {
     float f0, f4, f8;
     unsigned dc;

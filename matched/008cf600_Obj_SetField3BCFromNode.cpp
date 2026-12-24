@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Notes who the projectile belongs to.
+// NAME: sr::Projectile::SetOwner
 // Obj_SetField3BCFromNode: thiscall, takes a node pointer; stores node->+4 (or 0 for null) into +0x3bc and sets the dirty byte at +0x384.
 struct Obj {
   char pad_0[0x384];

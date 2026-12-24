@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Updates the overlay that plays while the weapon fires.
+// NAME: sr::WeaponAnimStateEngine::UpdateShotOverlay
 __forceinline void C4(float& v, const float& lo, const float& hi) { if (v < lo) v = lo; else if (v > hi) v = hi; }
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

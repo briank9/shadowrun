@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves the body animation of a character on to the next state and notes whether it is one of a group of special states.
+// NAME: sr::srBipedAnimStateEngine::UpdateState
 struct Owner {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();

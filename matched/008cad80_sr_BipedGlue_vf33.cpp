@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Asks the character whether he takes an item that he has reached.
+// NAME: sr::BipedGlue::CanReachItem
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

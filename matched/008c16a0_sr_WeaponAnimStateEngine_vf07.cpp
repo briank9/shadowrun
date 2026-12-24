@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Puts the animation of a weapon and the arms that hold it back to the start, together with the running overlays.
+// NAME: sr::WeaponAnimStateEngine::Reset
 struct Item { int pad_0[2]; int f8; };
 struct Anim {
   virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();

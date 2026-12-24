@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Replaces the content of an array of bytes with that of another one.
+// NAME: ByteArray_Assign_008c4980
 // FUNCTION: 008c4980
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

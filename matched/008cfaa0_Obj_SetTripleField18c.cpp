@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Sets three values (+0x18c) of a linked object when the type of this one allows it.
+// NAME: Projectile_SetLinkedTriple18C
 struct Obj {
     char pad_0[0x402];
     char active;

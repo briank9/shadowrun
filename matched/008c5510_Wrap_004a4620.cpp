@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the time in the running close combat strike of the body.
+// NAME: sr::srBipedAnimStateEngine::GetStrikeTime
 struct Name {
   bool Matches(int id);
 };

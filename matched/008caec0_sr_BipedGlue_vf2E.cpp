@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Notes the last safe place of a character when he stands on ground that is not too steep.
+// NAME: sr::BipedGlue::OnGroundContact
 struct Vec3 {
   float x, y, z;
   Vec3() {}

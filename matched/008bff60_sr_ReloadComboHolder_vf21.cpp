@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Per-frame update of a reload that is played in steps: changes the weights of the parts while one blends into the next.
+// NAME: sr::ReloadComboHolder::Update
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 inline float Fabs(float x) { return (float)fabs((double)x); }

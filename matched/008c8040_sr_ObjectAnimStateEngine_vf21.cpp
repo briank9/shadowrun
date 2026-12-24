@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves the animation of an object on to the next state and tells the object about it.
+// NAME: sr::ObjectAnimStateEngine::UpdateState
 struct AnimStateEngineBase {
     char vf21();
 };

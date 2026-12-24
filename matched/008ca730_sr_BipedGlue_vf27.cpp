@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Casts a ray against the body parts of a character and shows an effect or sends a message where a hit is stopped.
+// NAME: sr::BipedGlue::CastRay
 #include <math.h>
 struct Vec3 {
   float x, y, z;

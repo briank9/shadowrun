@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Changes the length of an array of counted references and keeps the content.
+// NAME: NodeRefArray_Resize_008d9040
 // FUNCTION: 0x008d9040
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

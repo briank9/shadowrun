@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Changes the group number of an object through the object manager, so that the other players hear of it.
+// NAME: sr::VTV::RequestGroupId
 struct Notifier {
     virtual void s0();
     virtual void s1();

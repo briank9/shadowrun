@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Destroys the physics body of a character and the areas around him.
+// NAME: sr::BipedGlue::~BipedGlue
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_listHeap;
 

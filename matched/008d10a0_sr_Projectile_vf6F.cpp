@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Takes damage unless somebody holds the projectile; on the server it goes off when it has no health left.
+// NAME: sr::Projectile::TakeHit
 struct Settings { char pad[0x10d]; bool enabled; };
 extern Settings* g_settings;
 struct Ref { char* get(); };

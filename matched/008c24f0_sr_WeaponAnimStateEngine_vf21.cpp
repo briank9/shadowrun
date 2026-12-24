@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves the animation of a weapon and the arms that hold it on to the next state and keeps the number of the running strike.
+// NAME: sr::WeaponAnimStateEngine::UpdateState
 extern int DAT_01959e5c;
 
 struct TypeInfo { bool IsA(int t); };   // 0x488ca0

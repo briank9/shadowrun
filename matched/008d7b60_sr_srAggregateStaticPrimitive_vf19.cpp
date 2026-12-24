@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sorts the parts of a group so that equal ones are next to each other and can be drawn together.
+// NAME: sr::srAggregateStaticPrimitive::SortParts
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
 struct TestNode {

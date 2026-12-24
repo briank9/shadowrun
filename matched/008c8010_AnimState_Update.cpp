@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Plays an animation state of an object.
+// NAME: sr::ObjectAnimStateEngine::PlayState
 struct HandleEntry {
     unsigned lo;
     unsigned hi;

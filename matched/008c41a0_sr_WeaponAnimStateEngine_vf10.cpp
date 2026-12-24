@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates a transition between two weapon animations that knows its character (slot 10).
+// NAME: sr::WeaponAnimStateEngine::CreateTransitionB
 // sr::WeaponAnimStateEngine::vf11
 struct Obj { int f0; int f4; };
 struct HandleEntry { Obj* obj; unsigned tag; };

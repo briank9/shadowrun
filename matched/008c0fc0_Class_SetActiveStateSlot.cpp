@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Starts a given strike of the chain and tells the weapon about it.
+// NAME: sr::MeleeComboHolder::StartStrike
 struct Target {
   void ApplyAction(int idx);   // 0x895eb0
 };

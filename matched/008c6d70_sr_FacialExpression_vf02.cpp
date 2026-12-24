@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves the facial expression of a character: eight weights and two directions.
+// NAME: Adept::FacialExpression::Save
 namespace sr {
 struct Archive {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

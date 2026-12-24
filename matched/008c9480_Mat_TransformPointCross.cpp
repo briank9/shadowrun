@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Returns the speed of a point on a moving and turning body.
+// NAME: Body_GetPointVelocity
 struct Vec4 {
     float x, y, z, w;
 };

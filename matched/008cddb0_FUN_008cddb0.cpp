@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C02)
+// DOES: [Objects] Creates a new device, such as a lift or door that moves.
+// NAME: sr::Device::Create
 // Factory: allocate 0x3f0 bytes with the caller's tag and construct the object in place: base ctor out of line
 // (argument from a global), then the inline derived ctor (1 member store(s) around the vptr store).
 extern int g_ctorArg;

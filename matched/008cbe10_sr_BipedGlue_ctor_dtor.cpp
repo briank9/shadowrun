@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Creates the physics body of a character.
+// NAME: sr::BipedGlue::BipedGlue
 struct Base { int pad_4[7]; char f20; char pad_21[0xb0 - 0x21]; Base(int x); virtual ~Base(); };
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {} Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 extern const float g_zeroF;  // 0xf1b18c (0.0f)

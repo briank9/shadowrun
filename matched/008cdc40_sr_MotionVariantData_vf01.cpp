@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads the limits for random variations of a movement of one part.
+// NAME: sr::MotionVariantData::Load
 // sr::MotionVariantData::vf01: serialization. Maps the type id through the binary table, runs the base vf01,
 // then for old records (h->version <= 0) reads five 8-byte ranges (a sixth one for ids >= 0x400000) and
 // re-randomises the lerped fields.

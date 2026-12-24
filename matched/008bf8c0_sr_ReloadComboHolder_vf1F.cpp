@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Passes a call on to all parts of a reload that is played in steps (slot 1F).
+// NAME: sr::ReloadComboHolder::ForwardSlot1F
 struct SubObj {
     virtual void v0();
     virtual void v1();

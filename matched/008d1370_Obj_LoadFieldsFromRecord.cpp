@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Fills an order for a projectile with the weapon that fires and its carrier.
+// NAME: sr::OrderFormProjectile::SetWeapon
 struct Node { int pad_0; int id; };
 struct HandleEntry { Node* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

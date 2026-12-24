@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Ends the reload of the character when the transition from the reload animation ends (slot 1D).
+// NAME: sr::WeaponAnimTransitionState::OnEnd
 struct Obj { char pad_0[0xf8]; char busy; char IsBusyOrPending(); void ResetPlayFlags(); };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

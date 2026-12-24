@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Tells a character that an item is no longer within his reach.
+// NAME: PickupListener::OnLeave
 // PickupListener::vf01: event handler. Asks a lookup service (g_game->+0x154->+0x6c, sub-object at +8) whether
 // the event's (source+0x10, target) pair passes; if so resolves the target's type object, finds the source's
 // component 7 and notifies it (vslot 0x34) when the type derives from one of two class descriptors.

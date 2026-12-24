@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves the limits for random variations of a movement of one part.
+// NAME: sr::MotionVariantData::Save
 namespace sr {
 struct Archive;
 struct Version { int major, minor, build, patch; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] After an object is added, brings its colour up to date.
+// NAME: sr::VTV::InitColor
 namespace sr {
 struct VTV {
     virtual void v00();

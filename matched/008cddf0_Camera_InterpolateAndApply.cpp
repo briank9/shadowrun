@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Moves a device between its two places: speeds up, runs, slows down and stops exactly at the end.
+// NAME: sr::Device::UpdateMotion
 struct Vec3 {
   float x, y, z;
   Vec3() {}

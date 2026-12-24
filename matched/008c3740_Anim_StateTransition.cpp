@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Goes back to the weapon animation that fits the present movement of the character.
+// NAME: sr::WeaponAnimStateEngine::ReturnToMovement
 extern int g_ancestorType;
 
 struct TypeInfo { bool IsAncestorOf(int t); };   // 0x488ca0

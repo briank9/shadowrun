@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates the body animation of a character.
+// NAME: sr::srBipedAnimStateEngine::srBipedAnimStateEngine
 struct Base {
     Base(int a);
     virtual void b0();

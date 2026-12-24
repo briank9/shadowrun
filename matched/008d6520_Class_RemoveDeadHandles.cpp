@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gives all parts of a group of equal pieces of debris the shared material once it is loaded.
+// NAME: sr::srAggregateDebrisPrimitive::OnMaterialLoaded
 struct Obj { void Assign(Obj* p); };   // 0x565710
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

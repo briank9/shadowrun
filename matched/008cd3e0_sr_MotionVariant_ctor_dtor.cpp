@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Destroys random variations of a movement.
+// NAME: sr::MotionVariant::~MotionVariant
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 

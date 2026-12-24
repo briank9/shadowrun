@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Creates an order for a projectile with its kind and place.
+// NAME: sr::OrderFormProjectile::OrderFormProjectile_008d1240
 extern const float g_zero;    // 0xf1b18c
 
 namespace Adept {

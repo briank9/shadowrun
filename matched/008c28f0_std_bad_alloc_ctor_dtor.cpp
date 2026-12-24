@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Creates a new transition between two weapon animations.
+// NAME: sr::WeaponAnimTransitionState::Create
 // sr::WeaponAnimTransitionState factory: new (0xb4 bytes) on the anim heap, Anim::AnimTransition ctor (0x4a73d0)
 // with the class data, then the derived vptr and two zeroed fields.
 #include <new>

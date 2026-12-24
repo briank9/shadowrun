@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates a new object with the limits for random variations of a movement of one part.
+// NAME: sr::MotionVariantData::Create
 // Factory: Mem_AllocTagged(0x54, tag); ctor from global (Base(int) out of line), vptr, then 12 zeroed floats at +0xc..+0x38.
 extern int g_0x1959ea0;                                   // [0x01959ea0]
 void* __cdecl Mem_AllocTagged(unsigned size, int tag);    // 0x0046dc70

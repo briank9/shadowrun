@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Returns the title of an achievement.
+// NAME: sr::Achievements::GetTitle
 struct WS {
     char* s;
     WS& operator=(const wchar_t* p);

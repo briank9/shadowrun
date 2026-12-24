@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads one part of a reload or of a chain of strikes: animation, blend time, start and end.
+// NAME: sr::ComboSlot::Load
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5();

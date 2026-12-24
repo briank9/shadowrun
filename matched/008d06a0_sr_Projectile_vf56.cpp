@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Pushes the physics body of a projectile at a given point.
+// NAME: sr::Projectile::ApplyPushAtPoint
 struct Entry { void* object; unsigned tag; };
 extern Entry g_HandleTable[];
 struct Vec3 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Goes on to the next part of a reload that is played in steps and blends it in.
+// NAME: sr::ReloadComboHolder::StartNextPart
 #include <math.h>
 #pragma intrinsic(fabs)
 struct Owner { char pad[0x830]; bool f_830; bool f_831; bool busy(); void resetPending(); };

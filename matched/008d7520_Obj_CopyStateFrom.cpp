@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies a placed part of a group: place, colours and texture.
+// NAME: AggregatePart_Assign
 struct Base {
     char pad[0x30];
     Base& operator=(const Base&);

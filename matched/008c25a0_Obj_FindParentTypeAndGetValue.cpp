@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Returns the time in the running close combat strike.
+// NAME: sr::WeaponAnimStateEngine::GetStrikeTime
 struct Property { bool Test(int); };
 extern int g_flag;
 struct Value {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Tells the reload and strike animations in all states which character they belong to.
+// NAME: sr::WeaponAnimStateEngine::SetCharacterInStates
 extern int g_typeA;   // 0x1959e5c
 extern int g_typeB;   // 0x1959e54
 extern int g_typeC;   // 0x12779cc

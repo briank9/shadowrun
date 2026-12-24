@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Handles the contact of a projectile with something: sound and effect, warning for the bots near a grenade, and what it hit.
+// NAME: sr::Projectile::OnContact
 #include <math.h>
 struct Vec3 {
   float x, y, z;

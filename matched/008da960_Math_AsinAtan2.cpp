@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Turns a rotation (quaternion) into three angles, also when looking straight up or down.
+// NAME: EulerAngles_FromQuaternion
 // Vec3 euler angles from a quaternion (x,y,z,w), gimbal-lock cases at +-90 degrees.
 #include <math.h>
 

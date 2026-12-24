@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Sets up a new projectile from its order: owner, target, place it sticks to, strength and flags.
+// NAME: sr::OrderFormProjectile::ApplyToProjectile
 typedef unsigned char Byte;
 struct Snapshot;
 struct __declspec(align(16)) Matrix { float m[12]; };

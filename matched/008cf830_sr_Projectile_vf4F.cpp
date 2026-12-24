@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Moves a projectile to a new place with a speed and a turning speed, which it remembers as seen by itself.
+// NAME: sr::Projectile::MoveTo
 struct Vec3 {
     float x, y, z;
     Vec3& operator=(const Vec3& v) {

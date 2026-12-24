@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads an animation for the animation states of an object and tells whether that worked.
+// NAME: sr::VTV::LoadAnimation
 struct ParamErrorBase { bool ctor_dtor(int a, int b); };
 struct BipedVT {
   virtual void s0();

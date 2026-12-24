@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Gives the animation of a weapon and the arms that hold it to a character, for the other view.
+// NAME: sr::WeaponAnimStateEngine::SetCharacterB
 struct Owner {
     int reserved;
     int id;

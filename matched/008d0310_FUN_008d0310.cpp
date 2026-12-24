@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the character or the object that the projectile sticks to.
+// NAME: sr::Projectile::GetAttachedObject
 struct Unl6894_In1 {
     int Go();
 };

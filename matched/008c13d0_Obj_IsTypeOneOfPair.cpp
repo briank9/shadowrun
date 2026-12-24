@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Tells whether an animation state is one of the two reload states.
+// NAME: sr::WeaponAnimStateEngine::IsReloadState
 struct TypedNode {
     char pad_0[0x34];
     int type;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Creates the data of a hit without a place: strength, kind and source.
+// NAME: HitData_ConstructWithoutPlace
 struct Vec3 {
   float x, y, z;
   Vec3() {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Adds the poses of the overlays, such as shots, to the pose of the weapon.
+// NAME: sr::WeaponAnimStateEngine::AddOverlayPoses
 struct Ctx {
     void Push(float w);
     void Pop();

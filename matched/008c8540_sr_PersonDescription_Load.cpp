@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Loads the description of a character.
+// NAME: sr::PersonDescription::Load
 // sr::PersonDescription::Load: base load with the index looked up in the global table (Id temp built by 0x48dec0
 // in the dead arg slot), then the fields through the stream's virtual Read (slot 6) if the version is <= 0.
 struct Table;

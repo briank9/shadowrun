@@ -1,4 +1,6 @@
 // STATUS: MATCH Vec<E8>+idx SetCount; early-exit tail kept separate by count=n;return in the grow block + _ReadWriteBarrier() after the else-path store (as 00477af0/004778d0)
+// DOES: [Characters] Sets the number of entries in the list of a character description.
+// NAME: PersonDescriptionEntries_SetCount
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct AllocDesc { int x; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Asks a character that touches an item whether he can take it, and refuses the contact otherwise.
+// NAME: PickupListener::OnEnter
 // PickupListener::vf00: decides whether a pickup event is refused (e->refused = 1).
 struct Component {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns a yes or no value from the settings of the projectile type (+0x3fc); the server checks it when objects are added or removed.
+// NAME: sr::Projectile::GetTypeFlag3FC
 struct Obj {
   char pad_0[0x3fc];
   bool f;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Creates a projectile.
+// NAME: sr::Projectile::Projectile
 // sr::Projectile ctor: base ObjectApplyCallback(arg), vptr, zeroed fields, a Holder member at 0x3c0
 // (owned flag / iface / handle, out-of-line dtor 0x7b1770), then Obj_ResetDefaults().
 struct Iface { virtual void v0(); virtual void Release(); };

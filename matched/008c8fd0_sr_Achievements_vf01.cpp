@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Loads the settings of the achievements.
+// NAME: sr::Achievements::Load
 // sr::Achievements::vf01: base load, then 50 achievement words (bytes in old versions) and two dwords
 extern int DAT_01959e88;
 struct Stream {

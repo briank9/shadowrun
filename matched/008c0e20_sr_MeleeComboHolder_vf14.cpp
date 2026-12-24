@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Puts a chain of close combat strikes back to its beginning.
+// NAME: sr::MeleeComboHolder::Reset
 // sr::MeleeComboHolder::vf14: resets the indices, clears the owner's combo flag chosen by the mode
 // (+0x38: 1/3 -> +0x616, 2 -> +0x614), then zeroes each child's weight and calls its anim's vf50.
 struct Owner { char pad_0[0x614]; bool b614; char pad_615; bool b616; };

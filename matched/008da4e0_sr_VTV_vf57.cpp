@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] After the base step for a new model, runs a step that was put off until then.
+// NAME: sr::VTV::OnModelChanged
 // sr::VTV::vf57: calls the non-virtual base Havok::Collidable::vf57(x), then if the flag byte at +0x347 is set calls virtual slot 77 with 1 and clears it.
 struct Collidable {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

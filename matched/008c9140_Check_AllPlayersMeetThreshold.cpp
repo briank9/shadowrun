@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Probably: Tells whether every team has enough human players for achievements to count.
+// NAME: sr::Achievements::HasEnoughPlayers
 // NOTE: no-code knobs: volatile self copy (stops loop padding), J_ joins, barrier branches on j (adds uses), and the swapped base/index in the flag read.
 struct HB { bool v; HB() {} HB(bool b) : v(b) {} operator bool() const { return v; } };
 struct Entry {

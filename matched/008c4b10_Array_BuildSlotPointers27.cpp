@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Mixes 27 parts of a pose into one.
+// NAME: Pose_Blend27Parts
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

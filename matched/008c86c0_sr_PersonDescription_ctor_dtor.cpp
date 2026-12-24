@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Destroys the description of a character.
+// NAME: sr::PersonDescription::~PersonDescription
 // sr::PersonDescription virtual dtor body: base (0x46dee0), member +0x18 (two heap buffers, inline dtor),
 // member +0x48 (pointer array, out-of-line dtor 0x4756d0) drained in the body first. EH map 0x1085314.
 extern void* g_heap;                                   // DAT_011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Saves the settings of the achievements.
+// NAME: sr::Achievements::Save
 namespace sr {
 struct Archive {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

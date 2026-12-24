@@ -1,5 +1,7 @@
 // STATUS: MATCH 100.0%
 // FLAGS: /O2 /Gy
+// DOES: [Animation] Changes the animation state of the weapon; a strike during a strike only asks for the next one of the chain.
+// NAME: sr::WeaponAnimStateEngine::ChangeState
 struct Ent { char pad_0[0x614]; char a614; char a615; char a616; char a617; };
 struct HandleEntry { Ent* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

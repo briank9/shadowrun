@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] After the physics step, notes how fast the character moves in the world and as seen by himself.
+// NAME: sr::BipedGlue::ReadVelocity
 #include <math.h>
 
 struct Vec3 {

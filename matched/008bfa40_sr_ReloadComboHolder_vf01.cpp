@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads the parts of a reload that is played in steps.
+// NAME: sr::ReloadComboHolder::Load
 struct Table;
 extern Table* g_IdTable;   // 0x01959e54
 extern int g_ClassDesc;    // 0x01959e58

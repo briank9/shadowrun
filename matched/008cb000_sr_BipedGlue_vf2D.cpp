@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Works out whether a character walks against a wall and at which angle.
+// NAME: sr::BipedGlue::UpdateWallContact
 // v lives at +4 of a 16-aligned 16-byte local (orig frame layout); Normalize as an inline Vec3 member.
 struct Vec3 {
   float x, y, z;

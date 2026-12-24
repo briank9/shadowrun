@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Changes the team of an object through the object manager, so that the other players hear of it, and gives it the colour of the team.
+// NAME: sr::VTV::RequestTeam
 struct Vec4 {
     float x, y, z, w;
     void Set(const Vec4& value) {

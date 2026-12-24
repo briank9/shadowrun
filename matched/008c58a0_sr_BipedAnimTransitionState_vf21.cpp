@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Updates a transition between two body animations and tells the weapon when state 0x33 ends.
+// NAME: sr::BipedAnimTransitionState::Update
 struct Form {
     void DispatchFormEvent(int ev);
 };

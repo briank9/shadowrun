@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Destroys the facial expression of a character with its list of poses.
+// NAME: Adept::BipedFacialExpression::~BipedFacialExpression
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 struct Vector {

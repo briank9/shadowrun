@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 008c12f0
+// DOES: [Animation] Reacts when a body animation of a character has finished.
+// NAME: sr::srBipedAnimStateEngine::OnAnimationFinished
 struct Animation {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();

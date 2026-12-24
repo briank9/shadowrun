@@ -1,5 +1,7 @@
 // STATUS: MATCH (_ReadWriteBarrier after Resolve joins null path before SetTarget store)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Animation] Creates a transition between two body animations that knows its character (slot 11).
+// NAME: sr::srBipedAnimStateEngine::CreateTransition
 #include <intrin.h>
 struct Obj {
     void* vptr;

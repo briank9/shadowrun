@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Sets the kind of close combat for all strike animations of the weapon.
+// NAME: sr::WeaponAnimStateEngine::SetStrikeMode
 extern int DAT_01959e5c;
 extern int DAT_012779cc;
 

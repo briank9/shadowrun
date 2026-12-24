@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Tells whether the body animation of a character is in an action such as a strike that is not about to end.
+// NAME: sr::srBipedAnimStateEngine::IsInAction
 // State_IsInActionRange: action id in 0x4d..0x56 or 0x5b; for an active action also check the animation timing.
 struct Anim {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

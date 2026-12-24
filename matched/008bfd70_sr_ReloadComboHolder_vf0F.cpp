@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Moves the present part of a reload that is played in steps on by a time; begins with the first part.
+// NAME: sr::ReloadComboHolder::Advance
 struct Controller {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();

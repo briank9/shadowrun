@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Pushes a character; his type decides how strongly he reacts.
+// NAME: sr::BipedGlue::ApplyImpulse
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

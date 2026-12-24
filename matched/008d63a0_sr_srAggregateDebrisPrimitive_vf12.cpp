@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Puts a group of equal pieces of debris into the drawing queue when at least one of them is visible.
+// NAME: sr::srAggregateDebrisPrimitive::QueueForDrawing
 struct Table {
     int LookupAndInsert(int key, int type, int** out);
 };

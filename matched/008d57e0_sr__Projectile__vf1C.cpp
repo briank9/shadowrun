@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] After the base step, gives the projectile the collision group of its owner, or its own.
+// NAME: sr::Projectile::UpdateCollisionGroup
 struct Obj { int pad_0; unsigned short id; unsigned short Id() const { return id; } };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

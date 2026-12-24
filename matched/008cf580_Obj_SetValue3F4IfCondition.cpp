@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Starts the delay after which a projectile goes off; only the server does this for shared ones.
+// NAME: sr::Projectile::StartFuse
 // shr 13 / and eax,3 / cmp eax,1 kept unfolded: the 2-bit state goes through an int LOCAL with two uses inside an
 // inline predicate (the second compare folds away after cl decided not to fold the shift into the mask).
 struct Gl { char pad_0[0x10d]; char flag_10d; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Moves an object to a new place and remembers this place.
+// NAME: sr::VTV::MoveTo
 // sr::VTV::vf4F: call the base (Collidable) version, then keep a copy of the 3x4 transform at +0x190.
 struct Mat3x4 {
   float m[12];

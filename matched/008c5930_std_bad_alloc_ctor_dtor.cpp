@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates a new object with the body animation of a character.
+// NAME: sr::srBipedAnimStateEngine::Create
 // Factory: aligned new (0x46dc70) + inlined ctor (base 0x4b0bb0), then a pool member at +0x4c
 // created with a class operator new (Mem_AllocWithTlsHeap + throw bad_alloc) / operator delete (0x401217).
 namespace std {

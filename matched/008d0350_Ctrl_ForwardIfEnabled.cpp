@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Probably: Sets off once what the projectile carries, such as the damage of an explosion, at a place.
+// NAME: sr::Projectile::SetOffPayload
 struct Target {
     virtual void vf00();
     virtual void vf01();

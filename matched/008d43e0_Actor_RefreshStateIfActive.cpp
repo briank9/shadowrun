@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Brings a held projectile to the place of its holder again and refreshes what it may touch.
+// NAME: sr::Projectile::RefreshHeld
 struct State {
   char* Get();
 };

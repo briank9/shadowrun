@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Returns the entry of a list of the object that belongs to a number, or nothing.
+// NAME: sr::VTV::GetEntryById
 namespace sr {
 struct VTV {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();

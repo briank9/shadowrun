@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys one counted reference, or a list of them, and frees the memory if asked to.
+// NAME: NodeRef_Delete_008d8220
 extern "C" void __stdcall FUN_008d8220_Free(void* p, void* heap);
 extern "C" void __stdcall FUN_008d8220_VecDel(void* p, unsigned int size, unsigned int count, void* dtor);
 extern "C" void FUN_008d8220_ElemDtor();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the visible parts of a group of equal pieces of debris, many with one call.
+// NAME: sr::srAggregateDebrisPrimitive::Draw
 struct Obj { char pad[0x40]; unsigned h40; int f44; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

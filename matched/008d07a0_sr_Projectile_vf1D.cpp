@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Probably: Sets in which views the projectile can be seen, depending on whether a character holds it.
+// NAME: sr::Projectile::InitViewMode
 struct Tree {
     bool IsAncestorOf(void* other);
 };

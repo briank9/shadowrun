@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Gives the body animation to a character.
+// NAME: sr::srBipedAnimStateEngine::SetCharacter
 struct TreeNode { bool IsAncestorOf(TreeNode* other); };
 extern TreeNode* g_treeA;
 extern TreeNode* g_treeB;

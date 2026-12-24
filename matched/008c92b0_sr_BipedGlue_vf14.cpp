@@ -3,6 +3,8 @@
 // refcount-incremented, removed from the listener manager stored in the owner passed as param_2
 // (owner+0x154), then decremented. Finally it calls the base class vf14 with the same two arguments.
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Takes the physics body of a character with its pick-up area out of the world.
+// NAME: sr::BipedGlue::RemoveFromWorld
 
 struct Listenable {
   void IncrementIfFlagged();

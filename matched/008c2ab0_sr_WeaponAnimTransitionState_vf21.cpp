@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Ends the reload of the character while the transition from the reload animation runs (slot 21).
+// NAME: sr::WeaponAnimTransitionState::Update
 struct Tree { bool Tree_IsAncestorOf(void* other); };
 struct Holder { int pad_0; Tree* tree; };
 extern void* g_rootTree;

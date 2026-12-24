@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves one part of a reload or of a chain of strikes: animation, blend time, start and end.
+// NAME: sr::ComboSlot::Save
 namespace sr {
 struct Archive {
     virtual void vf00() = 0;

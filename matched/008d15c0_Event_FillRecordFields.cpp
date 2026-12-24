@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Fills the shared message that warns the bots of a dangerous place, with radius and team (message kind 20).
+// NAME: DangerMessage_Fill
 struct Vec3 { float x, y, z;
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
 struct Handle {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Moves the area in which a character can reach items to his place.
+// NAME: sr::BipedGlue::MovePickupArea
 struct Vec3 { float x, y, z; };
 struct Box {
     Vec3 mn, mx;

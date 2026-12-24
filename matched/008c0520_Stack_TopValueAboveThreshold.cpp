@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Tells whether the present strike is past the point where the next one may follow.
+// NAME: sr::MeleeComboHolder::IsPastStrikeEnd
 struct Probe {
     virtual void v0();
     virtual void v1();

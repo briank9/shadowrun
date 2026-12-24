@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Magic] Fills an order for a projectile with the magic that sends it and its owner.
+// NAME: sr::OrderFormProjectile::SetMagic
 // Class_SetFromRecord: copies the record's handle (+4) into +0x68 and +0x70, resolves the record's handle +0x38 and
 // stores the resolved object's handle (+4) in +0x6c and its low word in +0xa8; flags +0x74 = 1, +0x76 / +0x7e = args.
 struct Target { int pad; unsigned h; };

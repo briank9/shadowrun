@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets aside the shader values that a group of equal pieces of debris needs.
+// NAME: sr::srAggregateDebrisPrimitive::RegisterShaderValues
 struct Vec4 {
     float x, y, z, w;
     Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates a new part of a reload or of a chain of strikes.
+// NAME: sr::ComboSlot::Create
 namespace std {
 class exception {
 public:

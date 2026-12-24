@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 008d6520
+// DOES: [Rendering] Gives all parts of a group of equal fixed parts of the map the shared material once it is loaded.
+// NAME: sr::srAggregateStaticPrimitive::OnMaterialLoaded
 struct Obj { void Assign(Obj* p); };   // 0x565710
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
