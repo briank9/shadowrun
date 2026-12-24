@@ -867,3 +867,19 @@ hard_865	00a3be0b	Error_ReportUnexpectedHResult	476	88-97%, library, registers o
 hard_866	00acd2f0	Havok::Island_AddBodyOrCreate	370	88-97%, library, registers or order
 hard_867	00af7690	Havok::hk_00af7690	392	88-97%, library, registers or order
 hard_868	00acf250	Havok::FUN_00acf250	3390	88-97%, library, registers or order
+hard_869	0065c770	Netlib::DyconetClient::vf04	1230	98.5%+, last rows
+hard_870	005e3f10	AI_StepAlongPath	1762	98.5%+, last rows
+hard_871	006db8a0	PixelStorm::Beam::vf13	2439	98.5%+, last rows
+hard_872	00691400	Netlib::UserIdentifier::ctor_dtor	745	98.5%+, last rows
+hard_873	00559370	Obj_InitFromParamList	1683	98.5%+, last rows
+hard_874	008e4880	sr::VTV::vf5F	2866	98.5%+, last rows
+hard_875	00649b90	Net_UpdateClockSkew	1162	98.5%+, last rows
+hard_876	0069dd10	Netlib::NetworkAddress::ctor_dtor	524	98.5%+, last rows
+hard_877	0069da20	Netlib::KeyPair::ctor_dtor	737	98.5%+, last rows
+hard_878	0068bc90	Netlib::UserIdentifier::ctor_dtor	1385	98.5%+, last rows
+hard_879	00466740	MemoryTestThread::vf01	992	98.5%+, last rows
+hard_880	0068dea0	Party_UpdateLeaveGame	1064	98.5%+, last rows
+hard_881	00565c60	Adept::ChoppedElement::vf17	1549	98.5%+, last rows
+hard_882	006e5730	PixelStorm::HighCapacityEmitterCube::vf0E	1716	98.5%+, last rows
+hard_883	00636250	GameSession_OnPlayerJoinLeave	543	98.5%+, last rows
+hard_884	005156a0	Xform_UpdateWorldMatrix	1148	98.5%+, last rows
