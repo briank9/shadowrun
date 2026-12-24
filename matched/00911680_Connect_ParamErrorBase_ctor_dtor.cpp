@@ -1,7 +1,9 @@
-// STATUS: 72.0% real size 1003 (TSV 994). Second HUD loop reloads handle after InterlockedIncrement instead of retaining it in esi.
+// STATUS: MATCH
+// DOES: [HUD] Fills the fourteen button labels of the player's HUD once: finds the player's current configuration, loads the item or spell assigned to each slot and shows its name, or a warning text when no grenade is set.
+// NAME: sr::HUDBinding::LoadLabels (the file name comes from an inlined log class)
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
+extern "C" __declspec(dllimport)  long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 
 struct StrBuf {
@@ -19,7 +21,7 @@ struct ErrorLog {
   MsgArray msgs;
   int count;
   char buf[0x6608];
-  ErrorLog();                                             // 0x485b10
+  __declspec(noalias) ErrorLog();                                             // 0x485b10
   virtual ~ErrorLog() {}
 };
 
@@ -27,19 +29,22 @@ struct ResId {
     unsigned __int64 value;
     ResId() {}
     ResId(const ResId& id) : value(id.value) {}
+    bool operator!=(const ResId& o) const { return value != o.value; }
+    bool IsSet() const;
 };
 extern const ResId g_nullId;
+inline bool ResId::IsSet() const { return value != g_nullId.value; }
 
 struct Config {
     ResId Lookup(int key);       // 0x7ecb60
-    ResId LookupAlt(int key);    // 0x7ecbb0
+     ResId LookupAlt(int key);    // 0x7ecbb0
 };
-struct ConfigRef { Config* Get(); };
+struct ConfigRef {  Config* Get(); };
 struct Player {
     char pad[0x1c];
     ConfigRef config;
 };
-struct PlayerRef { Player* Get(); };
+struct PlayerRef {  Player* Get(); };
 struct Controller {
     char pad[0x11c];
     PlayerRef player;
@@ -66,6 +71,17 @@ __forceinline void* Resolve(Entry* p, const unsigned& handle) {
     return 0;
 }
 
+__forceinline void* ResolveId(Entry* p, const unsigned& handle) {
+    volatile Entry* q = p;
+    volatile Entry e;
+    void* obj = q->obj;
+    unsigned tag = q->tag;
+    e.obj = obj; unsigned key = *(const volatile unsigned*)&handle; e.tag = tag;
+    unsigned __int64 check = e.tag;
+    unsigned __int64 value = key;
+    if (check == value) return e.obj;
+    return 0;
+}
 struct Name { const wchar_t* Decode(); }; // 0x4ea990
 struct TextResource { char pad[0x50]; Name name; const wchar_t* GetName() { return name.Decode(); } };
 struct IconResource { char pad[0x368]; Name name; const wchar_t* GetName() { return name.Decode(); } };
@@ -75,17 +91,22 @@ struct Resource {
     int type;
     long refs;
 };
-Resource* Load(const ResId&, ErrorLog*); // 0x50cc00
+ Resource* Load(const ResId&, ErrorLog*); // 0x50cc00
 struct Ref {
     unsigned id;
-    Ref(Resource* r) : id(r ? r->id : 0) {
-        if (r) InterlockedIncrement(&r->refs);
-    }
+    Ref(Resource* r) : id(r ? r->id : 0) { if (r) InterlockedIncrement(&r->refs); }
+    unsigned Id() const { return id; }
     ~Ref(); // 0x40155f
     IconResource* Icon();
     TextResource* Text();
+};
+struct Ref2 {
+    unsigned id;
+    Ref2(Resource* r) : id(r ? r->id : 0) { if (r) InterlockedIncrement(&r->refs); }
+    unsigned Id() const { return id; }
+    __declspec(noalias) ~Ref2(); // 0x40155f
     __forceinline TextResource* ResolveText() const {
-        return (TextResource*)Resolve(&g_HandleTable[id & 0xffff], id);
+        return (TextResource*)ResolveId(&g_HandleTable[id & 0xffff], id);
     }
 };
 struct WS {
@@ -100,8 +121,10 @@ struct WS {
 struct Label {
     char pad[0x1c];
     int key, altKey, slot;
+    int Key() const { return key; }
+    int AltKey() const { return altKey; }
     char tail[8];
-    void Set(const wchar_t*); // 0x467860
+     void Set(const wchar_t*); // 0x467860
 };
 extern Label g_labels[14];
 
@@ -113,6 +136,8 @@ struct HUDBinding {
     bool ready;
     char padC1[0x290 - 0xc1];
     ResId primary, secondary;
+    const ResId& Primary() const { return primary; }
+    const ResId& Secondary() const { return secondary; }
     void LoadLabels();
 };
 
@@ -122,17 +147,14 @@ void HUDBinding::LoadLabels() {
     ErrorLog log;
     const unsigned* h = &source->handle;
     Controller* controller = (Controller*)Resolve(&g_HandleTable[*h & 0xffff], *h);
-    if (!controller) return;
+    if (!controller) return; {
     Player* player = controller->player.Get();
-    if (!player) return;
+    if (!player) return; {
     Config* config = player->config.Get();
-    if (!config) return;
-
+    if (!config) return; {
     for (Label* label = g_labels; (int)label < (int)(g_labels + 7); ++label) {
         if (label->key == -1) {
-            ResId id;
-            if (label->slot == 0) id = primary;
-            else id = secondary;
+            ResId id; if (label->slot == 0) id = primary; else id = secondary;
             if (id.value != g_nullId.value) {
                 Ref ref(Load(id, &log));
                 label->Set(ref.Icon()->GetName());
@@ -149,12 +171,13 @@ void HUDBinding::LoadLabels() {
         }
     }
     for (Label* label = g_labels + 7; (int)label < (int)(g_labels + 14); ++label) {
-        ResId id = config->LookupAlt(label->altKey);
+        ResId id(config->LookupAlt(label->AltKey()));
         if (id.value != g_nullId.value) {
             WS text; // Scoped string lifetime spans the load.
-            Ref ref(Load(id, &log));
+            Ref2 ref(Load(id, &log));
             label->Set(ref.ResolveText()->GetName());
         }
     }
+} } }
 }
 }

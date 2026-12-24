@@ -1,6 +1,7 @@
-// STATUS: 85.4% second frame handle index reloads [esi+0x60] (orig reuses ecx = first hh) and Create arg regs eax/edx swapped
+// STATUS: MATCH
+// DOES: [Magic] Repeats n times for one character: creates the ability's object at the character's bone position and angles, picks the next projectile slot and queues an event that gives the character that projectile.
+// NAME: sr::Action::QueueProjectileChanges (the file name comes from an inlined exception class)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
@@ -35,6 +36,19 @@ __forceinline void* ResolveMid(HandleEntry* p, unsigned h) {
   return 0;
 }
 
+// The tag is read back non-volatile (high half of the u64 copy): the next Resolve then reuses this load of the handle.
+__forceinline void* ResolveReuse(const unsigned& h) {
+  volatile HandleEntry* q = &g_HandleTable[h & 0xffff];
+  void* o = q->obj; unsigned t = q->tag;
+  HandleEntry e;
+  ((volatile HandleEntry&)e).obj = o;
+  *(volatile unsigned*)&e.tag = t; const unsigned& hh = h;
+  unsigned __int64 a = *(unsigned __int64*)&e >> 32;
+  unsigned __int64 b = hh;
+  if (a == b) return e.obj;
+  return 0;
+}
+
 struct Vec3 {
   float x, y, z;
   Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
@@ -42,15 +56,15 @@ struct Vec3 {
 struct Mat34 { float rotation[9]; Vec3 pos; };
 struct Euler {
   float a, b, c;
-  void FromMatrix(const Mat34& m);
+   void FromMatrix(const Mat34& m);
 };
 struct Frame { char pad0[0x90]; Mat34 matrix; };
 struct ResourceId { int a, b; };
-struct Data { char pad0[0xb8]; ResourceId id; };
+struct Data { char pad0[0xb8]; ResourceId id; const ResourceId& Id() const { return id; } };
 struct Source { char pad0[0x36c]; int key; };
 struct Entity;
 struct Factory {
-  Entity* Create(const ResourceId&, const Vec3&, const Euler&, int);
+   Entity* Create(const ResourceId&, const Vec3&, const Euler&, int);
 };
 extern Factory* g_factory;
 
@@ -87,14 +101,13 @@ void Action::QueueChanges(int n, Biped* b) {
   World* world = g_world;
   Source* s = (Source*)ResolvePre(&g_HandleTable[source & 0xffff], source);
   for (int i = 0; i < n; ++i) {
-    if (b->CanChange(J_(s->key))) {
-      Vec3 p;
-      p = ((Frame*)ResolveMid(&g_HandleTable[b->frame & 0xffff], b->frame))->matrix.pos;
+    if (b->CanChange(s->key)) {
+      Vec3 p; p = ((Frame*)ResolveReuse(b->frame))->matrix.pos;
       Euler angles;
       angles.FromMatrix(((Frame*)ResolveMid(&g_HandleTable[b->frame & 0xffff], b->frame))->matrix);
-      Factory* f = g_factory;
+      Factory* f = g_factory; 
       Entity* entity = f->Create(d->id, p, angles, 1);
-      char entry = b->NextEntry(J_(s->key), 1);
+      char entry = b->NextEntry(s->key, 1);
       world->QueueApply(new BipedProjectileChange(b, entity, s->key, entry, 1));
     }
   }
