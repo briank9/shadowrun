@@ -1,0 +1,1 @@
+00c1f4c0	99.4	0	399	/O2 /Gy	improved from 77.7%: all instructions match; left two float slots (pow result copied into the helper parameter). Seconds not recorded (PC crash)

@@ -1,4 +1,4 @@
-// STATUS: 86.2% tridiagonalize (Householder) + implicit QL, same size; align(16) on e[] gives the and esp,-16 frame but leaves an 8-byte gap above e, so temps sit 8 low (orig: e,d adjacent at the top, double temp right below e, 8 unused bytes at frame bottom)
+// STATUS: MATCH
 // DOES: [Math] Finds the eigenvectors of a symmetric 3x3 matrix in place (tridiagonal QL); false when it does not converge in maxIter steps.
 // COMPILER: RTM
 // FLAGS: /O2 /Gy
@@ -9,6 +9,7 @@ static __forceinline hkReal hkFabs(hkReal r) { return (hkReal)fabsf(r); }
 struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} };
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
     __forceinline hkReal length3() const { return hkSqrt(lengthSquared3()); }
 };
@@ -17,9 +18,8 @@ struct hkMatrix3 {
     __forceinline hkReal& operator()(int r, int c) { return ((hkReal*)&(&m_col0)[c])[r]; }
     __forceinline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
     __forceinline void setZero() {
-        m_col0.x = 0; m_col0.y = 0; m_col0.z = 0; m_col0.w = 0;
-        m_col1.x = 0; m_col1.y = 0; m_col1.z = 0; m_col1.w = 0;
-        m_col2.x = 0; m_col2.y = 0; m_col2.z = 0; m_col2.w = 0;
+        hkVector4 zero; zero.x = zero.y = zero.z = zero.w = 0;
+        m_col0 = zero; m_col1 = zero; m_col2 = zero;
     }
     __forceinline void setIdentity() { setZero(); (*this)(0, 0) = 1.0f; (*this)(1, 1) = 1.0f; (*this)(2, 2) = 1.0f; }
 };
@@ -39,7 +39,7 @@ hkBool diagonalizeSymmetric(hkMatrix3& m, int maxIter)
                 m(i, j) /= scale;
     }
 
-    __declspec(align(16)) hkReal e[3];
+    hkReal e[3];
     hkReal d[3];
     if (m(0, 2) != 0.0f) {
         d[0] = m(0, 0);
@@ -101,14 +101,15 @@ hkBool diagonalizeSymmetric(hkMatrix3& m, int maxIter)
                     e[i + 1] = g / c;
                 }
                 g = d[i + 1] - p;
-                hkReal q = (d[i] - g) * s + 2.0f * b * c;
-                p = s * q;
+                r = (d[i] - g) * s + 2.0f * b * c;
+                p = s * r;
                 d[i + 1] = g + p;
-                g = c * q - b;
+                g = c * r - b;
                 for (int k = 0; k < 3; k++) {
-                    hkReal z = m(k, i + 1);
-                    m(k, i + 1) = s * m(k, i) + c * z;
-                    m(k, i) = c * m(k, i) - z * s;
+                    r = m(k, i + 1);
+                    const double y = m(k, i);
+                    m(k, i + 1) = (hkReal)(s * y + c * r);
+                    m(k, i) = (hkReal)(c * y - s * r);
                 }
             }
             d[l] -= p;

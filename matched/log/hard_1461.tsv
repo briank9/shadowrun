@@ -1,0 +1,1 @@
+008935f0	38.3	2400	391	-	not installed (score 34.4 below 38.3) but 144 -> 69 instruction differences: matched/scratch/hu_89_ctor.cpp, hu_89_plain.cpp (nearly exact low slots). Named Owner* for both ids, member IsSet on start copy and global; left: config/this priority in the loop, 12 unused frame bytes at esp+154h

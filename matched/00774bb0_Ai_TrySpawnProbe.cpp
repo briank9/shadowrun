@@ -1,4 +1,4 @@
-// STATUS: 88.7% - exact size; only edx/ecx/eax roles around the Search, Check and Sweep calls differ (the original always builds the manager in eax and kind in ecx)
+// STATUS: MATCH
 // FUNCTION: 00774bb0
 // DOES: [AI] Tries a sidestep: starts with a random side, probes both sides for a reachable free spot at the set distance and starts the matching action on the body.
 // NAME: sr::srAI::Ai_TrySpawnProbe
@@ -32,7 +32,7 @@ struct Motion {
 struct World {
     char pad[0x3c0];
     Motion** motions;
-    Motion* Get() const { return *motions; }
+    Motion* Get() const { Motion** p = motions; return *p; }
 };
 extern World* g_world; // 0x1279d80
 
@@ -82,15 +82,9 @@ bool srAI::Ai_TrySpawnProbe()
                 Vec3 end = direction + origin;
 
                 hit.Reset();
-                Motion** m2 = g_world->motions;
-                Motion* m = *m2;
-                int km = source->kind;
-                m->Search(&end, km, &hit, 1, 0);
+                { g_world->Get()->Search(&end, source->kind, &hit, 1, 0); }
                 if (hit.index == -1 || fabsf(hit.pos.y - origin.y) > 1.0f) continue;
-                Motion** c2 = g_world->motions;
-                Motion* c = *c2;
-                int kc = source->kind;
-                if (!c->Check(&origin, &end, kc, 0)) continue;
+                { if (!g_world->Get()->Check(&origin, &end, source->kind, 0)) continue; }
                 if (!g_world->Get()->Sweep(&origin, source->kind, angle.yaw, radius)) continue;
                 if (special)
                     source->Play(20, 0, 2, 1.0f, 1.0f);
@@ -105,18 +99,10 @@ bool srAI::Ai_TrySpawnProbe()
                 Vec3 end = direction + origin;
 
                 hit.Reset();
-                Motion** m2 = g_world->motions;
-                Motion* m = *m2;
-                int km = source->kind;
-                m->Search(&end, km, &hit, 1, 0);
+                { g_world->Get()->Search(&end, source->kind, &hit, 1, 0); }
                 if (hit.index == -1 || fabsf(hit.pos.y - origin.y) > 1.0f) continue;
-                Motion** c2 = g_world->motions;
-                int kc = source->kind;
-                Motion* c = *c2;
-                if (!c->Check(&origin, &end, kc, 0)) continue;
-                int kw = source->kind;
-                Motion* w = g_world->Get();
-                if (!w->Sweep(&origin, kw, angle.yaw, radius)) continue;
+                if (!g_world->Get()->Check(&origin, &end, source->kind, 0)) continue;
+                if (!g_world->Get()->Sweep(&origin, source->kind, angle.yaw, radius)) continue;
                 if (special)
                     source->Play(19, 0, 2, 1.0f, 1.0f);
                 else

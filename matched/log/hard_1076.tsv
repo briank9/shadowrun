@@ -1,0 +1,1 @@
+009cf860	59.7	0	204	1310 /O2 /Gy	improved from 44.2%: products of channels 1, 3 and 5 written to memory; left through a pointer and one register too late. Seconds not recorded (PC crash)

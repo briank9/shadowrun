@@ -1,8 +1,13 @@
+// STATUS: 31.4% (the rest: float to int rounding, see NOTE, and the registers that depend on it)
+// NOTE: the original rounds the phase step on the x87 stack with inline assembly (fld, fsub, fistp dword); /d2QIfist rounds with fistp qword, also in the ramp length, where the original calls the float to int function.
+// DOES: [Audio] Tone generator, frequency sweep: reads a wave table with a phase step that moves from the start to the stop frequency, applies the envelope and the ramped gain, and writes the samples.
 // FUNCTION: 00a0f640
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /arch:SSE
+// FLAGS: /O2 /Gy /arch:SSE /d2QIfist
 
 #include <math.h>
+
+static __forceinline int Floor(float x) { int i; i = (int)(x - 0.5f); return i; }
 
 struct IToneGenParams {
     virtual void v0();
@@ -17,6 +22,10 @@ struct IToneGenParams {
     float fGainDb;          // +0x1c
     float fStartFreqRand;   // +0x20
     float fStopFreqRand;    // +0x24
+
+    float GetGainDb() { Lock(); float f = fGainDb; Unlock(); return f; }
+    float GetStartFreqRand() { Lock(); float f = fStartFreqRand; Unlock(); return f; }
+    float GetStopFreqRand() { Lock(); float f = fStopFreqRand; Unlock(); return f; }
 };
 
 struct CAkToneGen {
@@ -57,23 +66,15 @@ struct CAkToneGen {
 };
 
 void CAkToneGen::ProcessSweep(float* out_pfBuf, unsigned long in_uNumFrames) {
-    m_pParams->Lock();
-    float fStartRand = m_pParams->fStartFreqRand;
-    m_pParams->Unlock();
-
-    m_pParams->Lock();
-    float fStopRand = m_pParams->fStopFreqRand;
-    m_pParams->Unlock();
-
-    m_pParams->Lock();
-    float fGainDb = m_pParams->fGainDb;
-    m_pParams->Unlock();
+    float fStartRand = m_pParams->GetStartFreqRand();
+    float fStopRand = m_pParams->GetStopFreqRand();
+    float fGainDb = m_pParams->GetGainDb();
 
     float fTarget = (float)pow(10.0, (double)(fGainDb * 0.05f));
     m_fTargetGain = fTarget;
     float fDiff = fTarget - m_fCurGain;
     m_uRampCur = 0;
-    m_uRampLen = (unsigned long)(fabs((double)fDiff) / (double)m_fRampStep);
+    m_uRampLen = (unsigned long)((float)fabs(fDiff) / m_fRampStep);
     if (fDiff > 0.0f) {
         m_fRampInc = m_fRampStep;
     } else {
@@ -96,70 +97,67 @@ void CAkToneGen::ProcessSweep(float* out_pfBuf, unsigned long in_uNumFrames) {
     }
 
     bool bDown;
-    if (fStartFreq >= fStopFreq) {
+    if (!(fStartFreq < fStopFreq)) {
         bDown = true;
-        m_fSweepFactor = (fStopFreq - fStartFreq) / (float)sqrt((double)m_uSweepSamples);
+        m_fSweepFactor = (fStopFreq - fStartFreq) / (float)sqrt((double)(float)m_uSweepSamples);
     } else {
         bDown = false;
         float fLen = (float)m_uSweepSamples;
         m_fSweepFactor = (fStopFreq - fStartFreq) / (fLen * fLen);
     }
 
-    if (in_uNumFrames != 0) {
-        float* pOut = out_pfBuf;
-        unsigned long uCount = in_uNumFrames;
-        do {
-            float fFreq;
-            if (bDown) {
-                fFreq = (float)sqrt((double)m_uCurSample) * m_fSweepFactor + fStartFreq;
-            } else {
-                float fCur = (float)m_uCurSample;
-                fFreq = (fCur * fCur) * m_fSweepFactor + fStartFreq;
-            }
-            float fInc = (fFreq * 512.0f) / (float)m_uSampleRate;
-            m_fPhaseInc = fInc;
-            int iStep = (int)(fInc - 0.5f);
+    unsigned long uCount = in_uNumFrames;
+    float* pOut = out_pfBuf;
+    while (uCount--) {
+        float fFreq;
+        if (bDown) {
+            fFreq = (float)sqrt((float)m_uCurSample) * m_fSweepFactor + fStartFreq;
+        } else {
+            float fCur = (float)m_uCurSample;
+            fFreq = (fCur * fCur) * m_fSweepFactor + fStartFreq;
+        }
+        float fInc = (fFreq * 512.0f) / (float)m_uSampleRate;
+        m_fPhaseInc = fInc;
+        unsigned long iStep = Floor(m_fPhaseInc);
 
-            unsigned long uIdx = m_uTableIdx;
-            float* pTbl = m_pWaveTable;
-            unsigned long uIdx0 = uIdx & 0x1ff;
-            float fS0 = pTbl[uIdx0];
-            float fS1 = pTbl[(uIdx0 + 1) & 0x1ff];
-            float fSample = (fS1 - fS0) * m_fPhaseFrac + fS0;
+        unsigned long uIdx = m_uTableIdx;
+        float* pTbl = m_pWaveTable;
+        unsigned long uIdx0 = uIdx & 0x1ff;
+        float fS0 = pTbl[uIdx0];
+        float fS1 = pTbl[(uIdx0 + 1) & 0x1ff];
+        float fSample = fS0 + (fS1 - fS0) * m_fPhaseFrac;
 
-            m_uTableIdx = uIdx + iStep;
-            float fFrac = (m_fPhaseInc - (float)(unsigned long)iStep) + m_fPhaseFrac;
-            m_fPhaseFrac = fFrac;
-            if (fFrac > 1.0f) {
-                m_uTableIdx++;
-                m_fPhaseFrac = fFrac - 1.0f;
-            }
-            m_uTableIdx &= 0x1ff;
+        m_uTableIdx = uIdx + iStep;
+        float fFrac = (m_fPhaseInc - (float)(unsigned long)iStep) + m_fPhaseFrac;
+        m_fPhaseFrac = fFrac;
+        if (fFrac > 1.0f) {
+            m_uTableIdx++;
+            m_fPhaseFrac = fFrac - 1.0f;
+        }
+        m_uTableIdx &= 0x1ff;
 
-            if (m_uEnvCur >= m_uEnvDur[m_uEnvStage]) {
-                m_uEnvStage++;
-                m_uEnvCur = 0;
-            }
-            float fEnv = m_fEnvGain + m_fEnvInc[m_uEnvStage];
-            m_fEnvGain = fEnv;
-            m_uEnvCur++;
+        if (m_uEnvCur >= m_uEnvDur[m_uEnvStage]) {
+            m_uEnvStage++;
+            m_uEnvCur = 0;
+        }
+        m_fEnvGain += m_fEnvInc[m_uEnvStage];
+        m_uEnvCur++;
+        float fVal = fSample;
+        fVal *= m_fEnvGain;
+        if (m_uRampCur >= m_uRampLen) {
+            m_fCurGain = m_fTargetGain;
+        } else {
+            m_fCurGain += m_fRampInc;
+            m_uRampCur++;
+        }
+        *pOut++ = m_fCurGain * fVal;
 
-            float fVal = fEnv * fSample;
-            if (m_uRampCur >= m_uRampLen) {
-                m_fCurGain = m_fTargetGain;
-            } else {
-                m_fCurGain += m_fRampInc;
-                m_uRampCur++;
-            }
-            *pOut++ = m_fCurGain * fVal;
-
-            m_uCurSample++;
-            if (m_uCurSample >= m_uSweepSamples) {
-                m_uCurSample = 0;
-                m_uEnvStage = 0;
-                m_uEnvCur = 0;
-            }
-        } while (--uCount != 0);
+        m_uCurSample++;
+        if (m_uCurSample >= m_uSweepSamples) {
+            m_uCurSample = 0;
+            m_uEnvStage = 0;
+            m_uEnvCur = 0;
+        }
     }
 
     m_uTotalSamples += in_uNumFrames;

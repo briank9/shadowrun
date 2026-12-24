@@ -1,0 +1,1 @@
+009f5660	47.4	0	300	1310 /O2 /Gy /arch:SSE	improved from 46.8%: left xmm numbering of the six coefficients at the join. Seconds not recorded (PC crash)
