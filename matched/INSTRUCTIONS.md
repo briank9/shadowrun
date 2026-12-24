@@ -4380,6 +4380,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - 008d6c80 (99.9 -> 100%, 1 filler): the same cause again. The matched body of NodeRef::operator= (0047c770), visible as `__declspec(noinline)`, replaced four special forms of the handle lookup.
 - 00969100 (99.6 -> 100%, 1 filler): neutral drift. Change one accessor of the matrix product at a time and accept every variant with the same number of wrong rows or fewer, not only better ones. This gets past the plateaus where a search that wants an improvement at each step stops. noalias on its five callees changed nothing.
 - 005da6c0 (98.8 -> 100%, body of 005d9170) and 005fa400 (99.1 -> 100%, body of 005f99e0), no filler: two more from visible callee bodies.
+- 004d1ef0 (98.7 -> 100%, no filler): with the real element types in place, all copies and destructors of the elements are visible and the reload order is right.
+- 006a60f0 (98.7 -> 100%): its bytes are the same as in the matched 006a5c30. Before any search, look for a matched function with the same code (tools/match/twins.py).
+- 00980ca0 (97.3 -> 99.7%): body of 007a9780 visible as noinline.
+- A `(double)` cast on a float product, or a named reference for one result, that only sets the operand order is filler: label it.
 
 ## LESSONS: LARGE GAME FUNCTIONS, SECOND GROUP (Dec 24; 008feca0 -> 100% with 1 filler, 00884ba0 -> 100% with 4, 005e5ca0 97.6 -> 98.2%, 007c1570 71.2 -> 75.7%, 00405aa0 72.4 -> 74.3%, 00979dd0 47.4 -> 52.1%)
 - A whole range of slots off by 8 or 16: look for a wrong object size (00405aa0: PCNetworkManager is 8 bytes smaller) or a missing inline helper (00979dd0: the animation sampling).

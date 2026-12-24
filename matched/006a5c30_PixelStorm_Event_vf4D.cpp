@@ -5,7 +5,8 @@ struct Mat43 { float m[4][3];
  const float& At(int i,int j) const { return m[i][j]; }
 };
 struct __declspec(align(16)) AMat43 : Mat43 {};
-// The term order and the few casts / named results only steer cl's operand order; the math is one plain product.
+// One plain product; the term order was chosen for cl's operand order.
+// FILLER: the (double) casts and the named results `e` change no value; they set the operand order of single sums
 __forceinline void Mul(AMat43& o, const Mat43& a, const Mat43& b) {
   o.m[0][0] = (double)(a.At(0,1) * b[1][0]) + a.At(0,0) * b[0][0] + a.At(0,2) * b[2][0];
   o.m[1][0] = a.At(1,1) * b[1][0] + a.At(1,0) * b[0][0] + a.At(1,2) * b[2][0];
