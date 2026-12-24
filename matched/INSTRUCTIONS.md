@@ -4360,6 +4360,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Slots go by references divided by size: count how often a variable is used, divide by its bytes, and sort. The lowest value gets the lowest address. All variables that share a slot count together. Ties are not decided by this.
 - So two swapped slots often mean a wrong object size. In 008122c0 the second candidate (16 bytes) and the iterator (12 bytes) had been written as one 28-byte union; as two objects with their natural sizes the slots were right.
 - 008f23a0 (99.1 -> 100%, no filler): three work vectors sit in one 36-byte local struct and are filled through out-parameters. With `operator-` the returned temporaries get the slots and the struct has no effect.
+- 008720a0 (99.2 -> 100%, no filler): sine and cosine in one struct, the handle lookup's entry as a local of the inline lookup (one per call, so it can share a slot) and the lookup body written once instead of as a nested inline. That replaced the hand-made slot structs. A float in its own one-member class with a constructor fixed the last xmm operand roles.
 - Before trying declaration orders, check: is a struct too big or too small, are two objects merged into one, is one read counted twice?
 
 ## LESSONS: LARGE HAVOK FUNCTIONS, OPERAND ORDER ACROSS THE WHOLE FUNCTION (Dec 24; 00b2eb10 63.7 -> 95.3%, 00b21c40 61.2 -> 75.1%, 00b09ac0 78.2 -> 80.7%, no filler)
