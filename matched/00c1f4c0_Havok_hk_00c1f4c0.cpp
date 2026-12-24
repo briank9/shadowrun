@@ -1,73 +1,122 @@
-// STATUS: 32.9% (insn 57.7%) body from Ghidra incl. pow loops; frame is 0x30 short (original keeps 3 more vec locals) and f2/f3 term order/spill temps differ
-// FLAGS: /O2 /Gy /EHsc
+// STATUS: 68.4% (insn 66.3%) rewrite with hkVector4 helpers (setSub4/addMul4/setCross/setRotatedDir/dot3), SP1; left: float mass[2] sits at 0x28 instead of 0x38 (an hkVector4-sized slot there gives 75.1%), 2nd loop keeps t as double and counts the inner loop in memory, separate pointer for table[15]
+// DOES: [Physics] Precomputes per-wheel suspension constants and a 16-entry falloff table for a two-wheel axle from its hardpoints, inertia and suspension lengths.
+// FLAGS: /O2 /Gy
 #include <math.h>
-#pragma intrinsic(fabs)
+
+__declspec(align(16)) struct hkVector4 {
+    float x, y, z, w;
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void addMul4(float s, const hkVector4& v) { x += s * v.x; y += s * v.y; z += s * v.z; w += s * v.w; }
+    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
+        const float nx = v1.y*v2.z - v1.z*v2.y;
+        const float ny = v1.z*v2.x - v1.x*v2.z;
+        const float nz = v1.x*v2.y - v1.y*v2.x;
+        x = nx; y = ny; z = nz; w = 0.0f;
+    }
+    __forceinline float dot3(const hkVector4& v) const { return x * v.x + y * v.y + z * v.z; }
+    __forceinline void setRotatedDir(const struct hkMatrix3& m, const hkVector4& v);
+};
+struct hkMatrix3 {
+    hkVector4 m_col0, m_col1, m_col2;
+};
+__forceinline void hkVector4::setRotatedDir(const hkMatrix3& m, const hkVector4& v)
+{
+    float v0 = v.x;
+    float v1 = v.y;
+    float v2 = v.z;
+    hkVector4& d = *this;
+    d.x = m.m_col0.x*v0 + m.m_col1.x*v1 + m.m_col2.x*v2;
+    d.y = m.m_col0.y*v0 + m.m_col1.y*v1 + m.m_col2.y*v2;
+    d.z = m.m_col0.z*v0 + m.m_col1.z*v1 + m.m_col2.z*v2;
+    w = 0;
+}
+
+namespace hkMath {
+    __forceinline float fabs(float r) { return (float)::fabs((double)r); }
+    __forceinline float pow(float r, float s) { return (float)::pow((double)r, (double)s); }
+}
+
+struct VehicleSetup {
+    hkVector4 m_hardPoint[2];    // 0x00
+    hkVector4 m_center;          // 0x20
+    hkVector4 m_axis;            // 0x30
+    hkVector4 m_forward;         // 0x40
+    hkVector4 m_suspDir;         // 0x50
+    hkMatrix3 m_inertia;         // 0x60
+    float m_f90;                 // 0x90
+    float m_f94[2];              // 0x94
+    float m_length[2];           // 0x9c
+    float m_ratio;               // 0xa4
+};
+
+struct WheelOut {
+    float m_value;               // +0x00
+    float m_table[16];           // +0x04
+    float m_kk;                  // +0x44
+    float m_step;                // +0x48
+    float m_f4c;                 // +0x4c
+    float m_f50;                 // +0x50
+    float m_t;                   // +0x54
+    float m_len;                 // +0x58
+    float m_invLen;              // +0x5c
+    float m_f60;                 // +0x60
+};
+
+struct Out {
+    float m_f0;
+    WheelOut m_wheel[2];         // +0x04
+    float m_tail;                // +0xcc
+};
 
 // FUNCTION: 00c1f4c0
-void __cdecl hk_00c1f4c0(float* p, float* q)
+void __cdecl hk_00c1f4c0(const VehicleSetup* p, Out* q)
 {
-    q[1] = p[0x24];
-    q[0x17] = p[0x27];
-    float* pw = p + 0x27;
-    q[0x30] = p[0x28];
-    float* pv = p + 2;
-    q[0x18] = 1.0f / *pw;
-    q[0x31] = 1.0f / p[0x28];
-    q[0x14] = p[0x25] * q[0x18];
-    q[0x2d] = p[0x26] * q[0x31];
-    q[0x15] = 1.0f / q[0x14];
-    q[0x2e] = 1.0f / q[0x2d];
-    float f2 = p[0x10] * *p + p[0x11] * p[1] + p[0x12] * *pv;
-    float f3 = p[0x12] * p[6] + p[0x10] * p[4] + p[0x11] * p[5];
-    float f1 = (float)fabs(f2 - f3);
-    q[0] = f1;
-    f1 = 1.0f / f1;
-    q[0x19] = 1.0f - p[0x29];
-    q[0x1a] = (float)fabs(f1 * -f3) * p[0x29];
-    int i = 0;
-    q[0x32] = 1.0f - p[0x29];
-    q[0x33] = (float)fabs(f1 * f2) * p[0x29];
-    __declspec(align(16)) float afSt[4];
-    do {
-        float w = -*pw;
-        float a = (pv[-2] - p[8]) + w * p[0x14];
-        float b = p[0x15] * w + (pv[-1] - p[9]);
-        float c = w * p[0x16] + (*pv - p[10]);
-        float cx = b * p[0xe] - c * p[0xd];
-        float cy = p[0xc] * c - a * p[0xe];
-        float cz = p[0xd] * a - b * p[0xc];
-        float l0 = cx * p[0x18] + cy * p[0x1c] + cz * p[0x20];
-        float l1 = p[0x21] * cz + cx * p[0x19] + p[0x1d] * cy;
-        i++;
-        pv += 4;
-        pw += 1;
-        float l2 = p[0x22] * cz + cx * p[0x1a] + p[0x1e] * cy;
-        afSt[i] = l1 * cy + l0 * cx + l2 * cz + q[1];
-    } while (i < 2);
-    int k = 0;
-    float* pf = q + 0x16;
-    float* pg = q + 0x11;
-    do {
-        float t = afSt[k + 1] * pf[-2];
-        *pf = t;
-        float step = (float)(t * 0.0625);
-        pf[-3] = step;
-        float kk = (float)pow(1.0f / step, 0.06666667f);
-        pf[-4] = kk;
-        float* o = pf - 0x14;
+    q->m_wheel[0].m_value = p->m_f90;
+    for (int w = 0; w < 2; w++) {
+        q->m_wheel[w].m_len = p->m_length[w];
+    }
+    q->m_wheel[0].m_invLen = 1.0f / p->m_length[0];
+    q->m_wheel[1].m_invLen = 1.0f / p->m_length[1];
+    q->m_wheel[0].m_f4c = p->m_f94[0] * q->m_wheel[0].m_invLen;
+    q->m_wheel[1].m_f4c = p->m_f94[1] * q->m_wheel[1].m_invLen;
+    q->m_wheel[0].m_f50 = 1.0f / q->m_wheel[0].m_f4c;
+    q->m_wheel[1].m_f50 = 1.0f / q->m_wheel[1].m_f4c;
+
+    float d0 = p->m_forward.dot3(p->m_hardPoint[0]);
+    float d1 = p->m_hardPoint[1].dot3(p->m_forward);
+    float dist = hkMath::fabs(d0 - d1);
+    q->m_f0 = dist;
+    float inv = 1.0f / dist;
+    q->m_wheel[0].m_f60 = 1.0f - p->m_ratio;
+    q->m_wheel[1].m_value = hkMath::fabs(inv * -d1) * p->m_ratio;
+    q->m_wheel[1].m_f60 = 1.0f - p->m_ratio;
+    q->m_tail = hkMath::fabs(inv * d0) * p->m_ratio;
+
+    float mass[2];
+    for (int i = 0; i < 2; i++) {
+        hkVector4 arm;
+        arm.setSub4(p->m_hardPoint[i], p->m_center);
+        arm.addMul4(-p->m_length[i], p->m_suspDir);
+        hkVector4 c;
+        c.setCross(arm, p->m_axis);
+        hkVector4 r;
+        r.setRotatedDir(p->m_inertia, c);
+        mass[i] = r.dot3(c) + q->m_wheel[0].m_value;
+    }
+
+    for (int k = 0; k < 2; k++) {
+        WheelOut& wo = q->m_wheel[k];
+        float t = mass[k] * wo.m_f4c;
+        wo.m_t = t;
+        float step = t * 0.0625f;
+        wo.m_step = step;
+        float kk = hkMath::pow(1.0f / step, 1.0f / 15.0f);
+        wo.m_kk = kk;
         float acc = step;
-        int n = 15;
-        do {
-            float inv = 1.0f / t;
-            float r = (float)pow(1.0f - acc, inv);
-            n--;
-            *o = 1.0f - r;
-            o++;
+        for (int n = 0; n < 15; n++) {
+            wo.m_table[n] = 1.0f - hkMath::pow(1.0f - acc, 1.0f / t);
             acc = kk * acc;
-        } while (n != 0);
-        *pg = 1.0f;
-        k++;
-        pg += 0x19;
-        pf += 0x19;
-    } while (k < 2);
+        }
+        wo.m_table[15] = 1.0f;
+    }
 }

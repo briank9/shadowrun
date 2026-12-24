@@ -1,0 +1,1 @@
+00a9b6a0	54.3	yes	/O2 /Gy /EHsc	unchanged: 3 ideas no gain (90 helper/ctor/RTM variants, 199 setCross accessor-form variants, knobs pin/join/vol gave 57.0% only by dropping insn to 88%); plain default-copy hkVector4 drops to 21.9% (integer copies), so the float copy ctor stays; insn 97.6% (only 2nd setCross y schedule)

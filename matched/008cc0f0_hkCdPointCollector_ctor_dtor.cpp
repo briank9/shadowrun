@@ -1,103 +1,156 @@
-// STATUS: 5.9% rough draft only (EH frame/collector inline arrays/real struct layouts not reconstructed; original 848 bytes vs our 427)
+// STATUS: 79.8% (insn 96.0%, 8 differ) rewrite from asm; left: g_world reload uses mov ecx/add instead of mov eax/lea at both unlock sites (+2 bytes), linear-cast input 0.01f stores scheduled early
+// DOES: [Physics] Switches the character's phantom to another collision shape; if the new shape starts penetrating, restores the old shape and position.
+// NOTE: the -0.01f penetration limit is a guess (.rdata 0xf5c988 not checked)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 
-struct Lock {
-    void Enter();   // 0xbbb660
-    void Leave();   // 0xbbb6a0
+struct hkCriticalSection {
+    void enter();   // 0xbbb660
+    void leave();   // 0xbbb6a0
 };
 struct World {
     char pad[0x130];
-    Lock lock;      // 0x130
-    char pad2[0x20 - sizeof(Lock)];
-    void* fx154;
+    hkCriticalSection lock;      // 0x130
+    char pad2[0x24 - sizeof(hkCriticalSection)];
+    struct hkpWorld* world;      // 0x154
 };
 extern World* g_world;
 
-struct Guard {
-    Lock* l;
-    Guard(Lock* lk) : l(lk) { l->Enter(); }
-    ~Guard() { l->Leave(); }
+struct WorldLock {
+    __forceinline WorldLock() { g_world->lock.enter(); }
+    __forceinline ~WorldLock() { g_world->lock.leave(); }
 };
 
-struct hkCollectorBase {
-    virtual ~hkCollectorBase() {}
-    float early;
+__declspec(align(16)) struct hkVector4 {
+    float x, y, z, w;
+    __forceinline hkVector4() {}
+    __forceinline hkVector4(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; }
+    __forceinline hkVector4& operator=(const hkVector4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
-struct hkClosestCdPointCollector : hkCollectorBase {
-    char f[0x28];
-    hkClosestCdPointCollector() { early = 3.4028233e+38f; *(int*)&f[0x24] = 0; }
+
+struct hkContactPoint { hkVector4 m_position; hkVector4 m_separatingNormal; __forceinline float getDistance() const { return m_separatingNormal.w; } };
+struct hkBool { char m_bool; __forceinline hkBool(bool b) { m_bool = (char)b; } __forceinline operator bool() const { return m_bool != 0; } __forceinline hkBool& operator|=(bool b) { m_bool = (char)(m_bool | b); return *this; } __forceinline hkBool operator|(bool b) const { return hkBool((m_bool | b) != 0); } };
+struct hkRootCdPoint { hkContactPoint m_contact; const void* m_rootCollidableA; const void* m_rootCollidableB; };
+
+struct hkCdPointCollector {
+    float m_earlyOutDistance;
+    __forceinline hkCdPointCollector() {}
+    __forceinline void reset() { m_earlyOutDistance = 3.40282e+38f; }
+    virtual ~hkCdPointCollector() {}
+    virtual void addCdPoint(const struct hkCdPoint& e) = 0;
 };
-struct hkAllCdPointCollector : hkCollectorBase {
-    char pad[8];
-    char* m_data;
+struct hkClosestCdPointCollector : public hkCdPointCollector {
+    hkRootCdPoint m_hitPoint;
+    __forceinline hkClosestCdPointCollector() { reset(); }
+    __forceinline void reset() { m_hitPoint.m_rootCollidableA = 0; m_hitPoint.m_contact.m_separatingNormal.w = 3.40282e+38f; hkCdPointCollector::reset(); }
+    virtual void addCdPoint(const struct hkCdPoint& e);
+};
+struct hkAllCdPointCollector : public hkCdPointCollector {
+    int m_pad[2];
+    hkRootCdPoint* m_data;
     int m_size;
-    int m_cap;
-    char storage[0x188];
-    hkAllCdPointCollector() { early = 3.4028233e+38f; m_data = storage; m_size = 0; m_cap = 0x80000008; }
-    ~hkAllCdPointCollector();
+    int m_capacityAndFlags;
+    hkRootCdPoint m_storage[8];
+    __forceinline hkAllCdPointCollector() { m_data = m_storage; m_capacityAndFlags = 0x80000008; reset(); }
+    __forceinline void reset() { m_size = 0; hkCdPointCollector::reset(); }
+    __forceinline int getNumHits() const { return m_size; }
+    __forceinline const hkRootCdPoint* getHits() const { return m_data; }
+    virtual ~hkAllCdPointCollector();        // 0x610040
+    virtual void addCdPoint(const struct hkCdPoint& e);
 };
 
-struct Vec4 { float x, y, z, w; };
-struct Vec4Pair { float a[4]; };
+struct hkLinearCastInput {
+    hkVector4 m_to;
+    float m_maxExtraPenetration;
+    float m_startPointTolerance;
+};
 
-struct Body {
+struct hkShape;
+struct hkShapePhantom {
     virtual void v0();
     virtual void v1();
-    virtual void SetPosition(void* h);   // slot 2 (+8)
-    char pad[0x2c];
-    virtual void v3();
+    virtual void setShape(const hkShape* s);     // +0x08
+    virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+    virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+    virtual void setPositionAndLinearCast(const hkVector4& pos, const hkLinearCastInput& in,
+                                          hkCdPointCollector& cast, hkCdPointCollector* start); // +0x30
+    int m_memSizeAndFlags;
+    void* m_world;
+    void* m_userData;
+    const hkShape* m_shape;          // 0x10
+    void markForWrite();             // 0xac1810
+    void unmarkForWrite();           // 0xac1820
 };
-struct Mgr {
-    void Add(Body* b);      // 0xaa4990
-    void Remove(Body* b);   // 0xaa5950
+struct hkpWorld {
+    void removePhantom(hkShapePhantom* p);  // 0xaa4990
+    void addPhantom(hkShapePhantom* p);     // 0xaa5950
 };
-struct Cast {
+struct Mover {
+    const hkVector4& getPosition();         // 0xb58fb0
+    void setPosition(const hkVector4& p);   // 0xb58fc0
+};
+struct ShapeSlot {
     int pad[4];
-    int h10;
+    const hkShape* shape;   // 0x10
 };
 
 struct Chr {
     char pad0[0x18];
-    Body* body;                // 0x18
+    hkShapePhantom* phantom;   // 0x18
     char pad1c[3];
     char enabled;              // 0x1f
     char pad20[0x28];
-    float fall;                // 0x48
+    Mover* mover;              // 0x48
     char pad4c[0x84];
-    Cast* slots[3];            // 0xd0
-    int pad_dc;
+    ShapeSlot* slots[3];       // 0xd0
     int cur;                   // 0xdc
     bool Switch(int idx);
 };
-
-extern Vec4* Get_ComputedOffset30(Body* b);
-extern void Vec_Apply(void* target, Vec4* v);   // 0xb58fc0
 
 // FUNCTION: 008cc0f0
 bool Chr::Switch(int idx)
 {
     if (cur == idx) return true;
     if (!enabled || slots[idx] == 0) return false;
-    Guard g(&g_world->lock);
-    Body* b = body;
-    void* mgr = g_world->fx154;
-    float falling = fall;
-    int old = *(int*)((char*)b + 0x10);
-    Vec4* p = Get_ComputedOffset30(b);
-    Vec4 c;
-    c.x = p->x; c.y = p->y; c.z = p->z; c.w = p->w;
-    Vec4 pos;
-    pos.x = (float)((double)c.x + 0.0);
-    pos.y = (float)((double)c.y + 0.0);
-    pos.z = (float)((double)c.z + 0.0);
-    pos.w = (float)((double)c.w + 0.0);
-    ((Mgr*)mgr)->Remove(b);
-    b->SetPosition((void*)slots[idx]->h10);
-    ((Mgr*)mgr)->Add(b);
-    hkClosestCdPointCollector closest;
-    hkAllCdPointCollector all;
-    float ray[8] = { falling, pos.y, pos.z, pos.w, 0.01f, 0.01f, 0, 0 };
-    Vec_Apply(0, &c);
+    WorldLock lock;
+    hkpWorld* world = g_world->world;
+    hkShapePhantom* ph = phantom;
+    Mover* mv = mover;
+    const hkShape* oldShape = ph->m_shape;
+    hkVector4 oldPos = mv->getPosition();
+    hkVector4 pos;
+    pos.x = (float)(oldPos.x + 0.0);
+    pos.y = (float)(oldPos.y + 0.0);
+    pos.z = (float)(oldPos.z + 0.0);
+    pos.w = (float)(oldPos.w + 0.0);
+    ph->markForWrite();
+    world->removePhantom(ph);
+    const hkShape* ns = slots[idx]->shape;
+    ph->setShape(ns);
+    world->addPhantom(ph);
+    ph->unmarkForWrite();
+    char blocked = 0;
+    hkClosestCdPointCollector castCollector;
+    hkAllCdPointCollector startCollector;
+    hkLinearCastInput input;
+    input.m_to = pos;
+    input.m_maxExtraPenetration = 0.01f;
+    input.m_startPointTolerance = 0.01f;
+    ph->setPositionAndLinearCast(pos, input, castCollector, &startCollector);
+    for (int i = 0; i < startCollector.m_size; i++) {
+        float d = startCollector.m_data[i].m_contact.m_separatingNormal.w;
+        int hit = d < -0.01f ? 1 : 0;
+        blocked = (blocked != 0) | hit;
+    }
+    if (blocked) {
+        ph->markForWrite();
+        world->removePhantom(ph);
+        ph->setShape(oldShape);
+        world->addPhantom(ph);
+        ph->unmarkForWrite();
+        mv->setPosition(oldPos);
+        return false;
+    }
+    mv->setPosition(pos);
     cur = idx;
     return true;
 }
