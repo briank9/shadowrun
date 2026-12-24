@@ -1,4 +1,4 @@
-// STATUS: 99.1% frame and all slots equal; left: one addsd two places early (schedule order in the first length)
+// STATUS: MATCH
 // DOES: [AI] Rates an AI map area as a position on the way from a start cell to a target: cover of the target cell and the distances to target and start.
 // FLAGS: /O2 /Gy /arch:SSE2 /EHsc /MD
 #pragma warning(disable:4291)
@@ -11,19 +11,26 @@ struct Vec3 {
     Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
     Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
     float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
-    void Sub(const Vec3& a, const Vec3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
-    void RSub(const Vec3& a) { x = a.x - x; y = a.y - y; z = a.z - z; }
     float LengthSq() const { return X()*X() + Y()*Y() + Z()*Z(); }
     float Length() const { return sqrtf(LengthSq()); }
 };
-inline float Dist(const Vec3& a, const Vec3& b) { return (a - b).Length(); }
 struct CellRef {
     int type, unit, area, tile, dir;
     Vec3 pos;
     CellRef(); // 0x5e6e40
 };
 struct Criteria;
-float Score_ComputeTileCost(int a, int b, float dist, float pen, int mode); // 0x5f99e0
+// 005f99e0; the original compiler could see this body: it decides the order of the additions in the first length
+__declspec(noinline) float Score_ComputeTileCost(int a, int b, float dist, float pen, int mode)
+{
+    double r;
+    if (mode == 1) {
+        r = 1000.0;
+    } else {
+        r = (float)(3 - a) * 50.0 + 500.0 + (float)(3 - b) * 20.0 - pen - dist * 0.5;
+    }
+    return (float)r;
+}
 struct Tile { unsigned short mask, pad[3]; unsigned short slots[16]; unsigned char heights[16]; };
 struct Area {
     Tile tiles[16];
@@ -58,18 +65,8 @@ struct Grid {
     int pad24;
     short* coverMap;
     void ComputeCellBounds(int x, int y, int z, Vec3* out); // 0x5dafd0
-    short AreaIdx(int i) const { return areaMap[i]; } short Cover(int i) const { return coverMap[i]; }
-    short AreaIdxR(const int& i) const { return areaMap[i]; }
-    Area& GetAreaR(const int& i) { return g_world->maps->map->areas[areaMap[i]]; }
-    typedef int PT;
-    void Split(PT i, int& x, int& y, int& z) { int plane = depth * width; x = i % width; y = i / plane; z = (i % plane) / width; }
-    void Split2(PT i, int& x, int& y, int& z) { int plane = depth * width; y = i / plane; i % plane; z = (i % plane) / width; x = i % width; }
-    int X(PT i) { return i % width; } int Y(PT i) { return i / (depth * width); } int Z(PT i) { return i % (depth * width) / width; }
-    __forceinline void Pos(PT i, Vec3* p) { int plane = depth * width; ComputeCellBounds(i % width, i / plane, (i % plane) / width, p); }
-    __forceinline void Pos2(PT i, Vec3* p) { ComputeCellBounds(X(i), Y(i), Z(i), p); }
-    __forceinline void Pos3(PT i, Vec3* p) { int x, y, z; Split(i, x, y, z); ComputeCellBounds(x, y, z, p); }
-    __forceinline void Pos4(PT i, Vec3* p) { int x, y, z; Split2(i, x, y, z); ComputeCellBounds(x, y, z, p); }
-    Area& GetArea(int i) { return g_world->maps->map->areas[areaMap[i]]; }
+    int X(int i) { return i % width; } int Y(int i) { return i / (depth * width); } int Z(int i) { return i % (depth * width) / width; }
+    __forceinline void Pos2(int i, Vec3* p) { ComputeCellBounds(X(i), Y(i), Z(i), p); }
     CoverRating& GetCover(int i) { return g_world->maps->map->covers[coverMap[i]]; }
 };
 
@@ -94,7 +91,6 @@ float Score_AreaReach(Grid* grid, int index, const CellRef& start, const CellRef
         main.ToOctant(angles, &alt);
         Phase phase;
         phase.FromAngles(angles);
-        
         a = cover.Rate(main.index, phase.index, &side, 0);
         b = cover.Rate(alt.index, phase.index, 0, 0);
         p = pos;

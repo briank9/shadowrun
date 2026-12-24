@@ -1,4 +1,4 @@
-// STATUS: 98.8% final offset add: original loads row before oy (edx/ecx swap)
+// STATUS: MATCH
 // DOES: [AI] Finds the map cell next to a given one in one of the eight directions, on the same layer or one above or below, and fills in the new position (cell, tile and turn). Returns false when that would leave the map.
 struct CellRef {
     int d0, d4;
@@ -22,6 +22,17 @@ struct Grid {
     void ApplyCommand(int cell, int tile, int res, CellRef* out);
     bool TryNeighborCell(CellRef* src, CellRef* out, int p, int mode);
 };
+
+// 005d9170; the original compiler could see this body: it decides the order in which row and oy are loaded for the call
+__declspec(noinline) int Grid::GetCellIndex(int x, int layer, int y)
+{
+    const int* __restrict w = &width;
+    if (x >= width || x < 0)
+        return -1;
+    if (layer >= layers || layer < 0 || y >= height || y < 0)
+        return -1;
+    return (height * layer + y) * *w + x;
+}
 
 // FUNCTION: 005da6c0
 bool Grid::TryNeighborCell(CellRef* src, CellRef* out, int p, int mode)
