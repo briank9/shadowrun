@@ -1,0 +1,1 @@
+00a443b0	96.3	1203	401	RTM /O2 /Gy	improved from 53.4%: RTM plus the setRotatedDir/setMul class of 00a436f0; left the reload of the first parent index and the scratch registers of the last block. Seconds estimated, compiles counted

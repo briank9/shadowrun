@@ -1,4 +1,4 @@
-// STATUS: 79.1% 27-name check block is laid out inline (original puts it after the ret); downstream ecx/edx rotation
+// STATUS: 98.9% only the ecx/edx scratch rotation differs from the g_screen load after the name checks to the end (4 places)
 // DOES: [UI] Runs the front-end state update each frame: player names, sign-in and session flags, menu mode, queued sign-in alerts, and the intro video after 110 seconds without input.
 // NAME: Frontend_UpdateState
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -216,9 +216,12 @@ void Audio_RenderAndUpdateState()
         Name name;
         if (g_players && g_players->active < 4)
           name.Assign(g_profiles[g_players->Index()]->name);
-        if (alert == 24) {
-          if ((name.p && !wcscmp(name.p, message.p)) || g_screen->current == g_warning) { alert = 0; _ReadWriteBarrier(); }
-        } else if (alert == 27 && (name.p && !wcscmp(name.p, message.p))) alert = 0;
+        // The check for alert 27 is laid out after the ret only when both name tests
+        // come before the test of the current screen.
+        if ((alert == 24 && (name.p && !wcscmp(name.p, message.p))) ||
+            (alert == 27 && (name.p && !wcscmp(name.p, message.p))) ||
+            (alert == 24 && g_screen->current == g_warning))
+          alert = 0;
       }
       if (alert) PostAlert(0, alert, 0, &message);
     }

@@ -1,0 +1,1 @@
+00b26bb0	92.1	2094	698	RTM /O2 /Gy /GS- /EHs-c-	improved from 58.3% (57.9% before the first round): RTM with the plain setMin4 class code; left the node pointer base 0x24 against 0x1c in the last loop. Seconds estimated, compiles counted
