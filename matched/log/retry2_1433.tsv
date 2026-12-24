@@ -1,0 +1,1 @@
+00671ab0	59.1	60	0	/O2 /Gy	unchanged: wait, fnstcw and fldcw can only come from inline assembly, which is not allowed. Seconds are an estimate; compiles is the counted number of variants.

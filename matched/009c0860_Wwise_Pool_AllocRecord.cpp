@@ -1,39 +1,13 @@
-// COMPILER: 1310
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 // FUNCTION: 009c0860
-// STATUS: 53.8%
-struct Record {
-    int f0;
-    int f4;
-    int f8;
-    int fc;
-    int f10;
-    int f14;
-    Record() : f4(0), f8(0), fc(0), f10(0), f14(0) {}
-};
+// COMPILER: 1310
+inline void* operator new(unsigned int, void* p) { return p; }
+struct Record { int f0, f4, f8, fc, f10, f14; Record() : f4(0), f8(0), fc(0), f10(0), f14(0) {} };
 struct Pool {
-    unsigned int m_ulReserved;
-    Record* m_pFirst;
-    Record* m_pLast;
-    bool Grow(int delta);
+    unsigned int m_ulReserved; Record* m_pFirst; Record* m_pLast;
+    bool Grow(unsigned long delta);
+    unsigned int Length() const { return (unsigned int)(m_pLast - m_pFirst); }
     Record* AllocRecord();
 };
-Record* Pool::AllocRecord() {
-    unsigned int count = (m_pLast - m_pFirst);
-    if (count >= m_ulReserved) {
-        if (!Grow(2) || count >= m_ulReserved) {
-            return 0;
-        }
-    }
-    Record* p = m_pLast;
-    if (p) {
-        p->f4 = 0;
-        p->f8 = 0;
-        p->fc = 0;
-        p->f10 = 0;
-        p->f14 = 0;
-    }
-    Record* ret = m_pLast;
-    m_pLast = ret + 1;
-    return ret;
-}
+Record* Pool::AllocRecord() { unsigned int n = Length(); if (n >= m_ulReserved) { if (!Grow(2)) return 0; } if (n < m_ulReserved) { new (m_pLast) Record; return m_pLast++; } return 0; }

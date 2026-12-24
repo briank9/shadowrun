@@ -1,0 +1,1 @@
+009895ac	100.0	216	18	/O1 /Gy	improved from 20.4%: CRT check_managed_app with __ImageBase, /O1; one _ReadWriteBarrier() (no code) keeps the header address in a register. Seconds are an estimate; compiles is the counted number of variants.

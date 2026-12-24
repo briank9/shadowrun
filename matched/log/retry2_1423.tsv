@@ -1,0 +1,1 @@
+00819170	68.5	420	35	/O2 /Gy /EHsc /arch:SSE2	unchanged: left is the vtable store, which the original has after the first two float loads; literals, static const and /fp:fast score lower. Seconds are an estimate; compiles is the counted number of variants.

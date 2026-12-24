@@ -1,9 +1,6 @@
-// STATUS: 31.2% select of three floats; original copies through x87 fld/fstp with param-slot temp
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Math] Limits a number to the range between a minimum and a maximum value.
 // FUNCTION: 0097dd70
-void Select3(float* out, float a, float b, float c) {
-    const float& t = (a < b) ? b : a;
-    if (a < b) *out = b;
-    else if (c < a) *out = c;
-    else *out = a;
-}
+struct F { float v; F(float a) : v(a) {} F(const F& o) : v(o.v) {}  operator float() const { return v; } };
+F Clamp(F x, float lo, float hi) { return x.v < lo ? F(lo) : x.v > hi ? F(hi) : x; }

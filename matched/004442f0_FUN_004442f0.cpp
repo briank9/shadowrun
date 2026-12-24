@@ -1,7 +1,8 @@
-// STATUS: 48.4% (from twin 00444200)
-void Callee5(int a, int b, int c, int z1, int z2);
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc
+// NOTE: J_ (x ? x : x) makes no code; it keeps the second last - 1 as its own lea.
 // FUNCTION: 004442f0
-void FUN_004442f0(int a, int b, int c) {
-  int n = (b - a) / 336;
-  if (n > 1) Callee5(a, b, c, 0, 0);
-}
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct T { char d[0x150]; T(const T& o); ~T(); };
+void __cdecl Pop(T* first, T* last, T* dest, T val, int pred, int* z);
+void FUN_004442f0(T* first, T* last, int pred) { if (last - first > 1) Pop(first, last - 1, last - 1, T(*(J_(last) - 1)), pred, 0); }

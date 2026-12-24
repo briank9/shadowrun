@@ -1,0 +1,2 @@
+00731680	100.0	10	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH
+0074bf00	100.0	60	3	/O2 /Gy /EHsc /arch:SSE2	improved from 31.2%: source of std::_Pow_int. Seconds are an estimate; compiles is the counted number of variants.

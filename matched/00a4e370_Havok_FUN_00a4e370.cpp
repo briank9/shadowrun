@@ -1,17 +1,12 @@
-// STATUS: 21.7% (from twin 00a4e320)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /MD
+// FUNCTION: 00a4e370
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long slot);
 extern unsigned long g_heapSlot;
-extern "C" unsigned __cdecl strlen(const char*);
-extern "C" char* __cdecl strcpy(char*, const char*);
+#include <string.h>
+#pragma intrinsic(strlen)
 struct Heap {
     void* Allocate(unsigned size, int type);
 };
 
-// FUNCTION: 00a4e370
-char* Str_DuplicateToTls(const char* str) {
-    unsigned length = strlen(str);
-    Heap* heap = static_cast<Heap*>(TlsGetValue(g_heapSlot));
-    char* ret = static_cast<char*>(heap->Allocate(length + 1, 20));
-    strcpy(ret, str);
-    return ret;
-}
+char* Str_DuplicateN(const char* str, int maxLen) { int n = strlen(str); if (n > maxLen) n = maxLen; Heap* h = (Heap*)TlsGetValue(g_heapSlot); char* ret = (char*)h->Allocate(n + 1, 20); if (n != 0) strncpy(ret, str, n); ret[n] = 0; return ret; }

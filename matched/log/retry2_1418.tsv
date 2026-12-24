@@ -1,0 +1,3 @@
+005f0700	95.6	960	80	/O2 /Gy /EHsc /arch:SSE2	improved from 62.6%: left are only the registers of the last value (edx instead of eax and ecx); steered with constructs without code. Seconds are an estimate; compiles is the counted number of variants.
+0060db70	100.0	60	1	/O2 /Gy /EHsc	improved from 70.2%: inline empty virtual destructors in both bases. Seconds are an estimate; compiles is the counted number of variants.
+00632720	100.0	312	26	/O2 /Gy	improved from 58.2%: an empty comparison (no code) on the counter keeps the loop from being turned round. Seconds are an estimate; compiles is the counted number of variants.

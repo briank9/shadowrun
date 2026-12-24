@@ -1,4 +1,6 @@
-// STATUS: 46.8% (from twin 00aa54d0)
+// STATUS: 53.3% (46.8% -> 53.3%)
+// FLAGS: /O2 /Gy
+// FUNCTION: 00aa5370
 template <class T> struct hkArray {
     T* m_data;
     int m_size;
@@ -10,31 +12,15 @@ template <class T> struct hkArray {
 };
 
 struct RefCollector {
-    void add(void* p);           // 0xab7870
+    void add(void* p);           // 0xab77a0
 };
 
 struct Child {
     char pad_0[0x4c];
-    hkArray<void*> m_refs;       // +0x3c
+    hkArray<void*> m_refs;       
+    __forceinline void Push(RefCollector* c) { for (int i = 0; i < m_refs.getSize(); i++) c->add(m_refs[i]); }
 };
 
-struct Owner {
-    char pad_0[0x28];
-    hkArray<Child*> m_a;         // +0x28
-    hkArray<Child*> m_b;         // +0x34
-};
-
-// FUNCTION: 00aa5370
-void Cleanup_PushChildRefs(Owner* o, RefCollector* c)
-{
-    for (Child** it = o->m_a.m_data; it != o->m_a.m_data + o->m_a.m_size; ++it) {
-        hkArray<void*>& refs = (*it)->m_refs;
-        for (int i = 0; i < refs.getSize(); i++)
-            c->add(refs[i]);
-    }
-    for (Child** it = o->m_b.m_data; it != o->m_b.m_data + o->m_b.m_size; ++it) {
-        hkArray<void*>& refs = (*it)->m_refs;
-        for (int i = 0; i < refs.getSize(); i++)
-            c->add(refs[i]);
-    }
-}
+struct hkBool { char v; hkBool(bool b) : v(b) {} };
+struct Owner { char pad_0[0x28]; hkArray<Child*> m_a; };
+hkBool Push(Owner* o, RefCollector* c) { for (Child** it = o->m_a.begin(); it != o->m_a.end(); ++it) (*it)->Push(c); return o->m_a.getSize() > 0; }

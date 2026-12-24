@@ -1,0 +1,1 @@
+008dbe90	84.4	936	78	/O2 /Gy /arch:SSE2	improved from 31.1%: id struct with its own constructor; left are the place of the 0x80000000 store and a swap of cl and dl. Seconds are an estimate; compiles is the counted number of variants.

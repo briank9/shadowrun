@@ -1,19 +1,7 @@
-// STATUS: 70.2% (from twin 008640d0)
-namespace sr {
-struct Tech {
-    virtual ~Tech();
-};
-}
-struct TableRef { ~TableRef(); };
-namespace sr {
-struct AntiMagicTech : sr::Tech {
-    char pad[0x4c];
-    TableRef member;
-    virtual ~AntiMagicTech();
-};
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc
 // FUNCTION: 0060db70
-AntiMagicTech::~AntiMagicTech()
-{
-}
-}
+struct Tech { virtual ~Tech() {} };
+struct RefBase { virtual ~RefBase(); }; struct TableRef : RefBase { virtual ~TableRef() {} };
+struct AntiMagicTech : Tech { char pad[0x4c]; TableRef member; virtual ~AntiMagicTech(); };
+AntiMagicTech::~AntiMagicTech() { }

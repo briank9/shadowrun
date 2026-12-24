@@ -1,0 +1,1 @@
+00aa5370	53.3	924	77	/O2 /Gy	improved from 46.8%: a form with the same loop differs only in rotated registers but scores 20.7; RTM gives the same. Seconds are an estimate; compiles is the counted number of variants.
