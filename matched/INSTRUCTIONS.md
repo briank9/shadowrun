@@ -3925,3 +3925,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - One swapped fld/fadd at one of several inlined copies -> an own add helper for that call: `x += a.x`, `x = x + a.x`, `x = a.x + x` (00c08fa0).
 - Tools in matched/scratch/hard_near_a/: stock.py (the class), mut.py through m.sh (random source changes, about 9 variants per second), mini.py (takes back what is not needed). They can break helpers that the target's bytes do not check: read the result before installing.
 - 0.999 against 0.999f again hidden by a 100% byte score (00afe240).
+
+## LESSONS: REF COUNTS AND NOALIAS (Dec 23; 00477df0 99.5, 00476e90 99.4, 0042da00 99.3, 00783a50 99.2, 0088d7f0 99.3 -> all 100%)
+- `mov r,[esp+N]; test r,r; add r,-4; push r` without a reload after InterlockedDecrement -> the string never escapes: noalias on the callee that takes its address (00477df0).
+- The esp save of a by-value argument shares a dead local's slot -> noalias on the callee that receives that local's address; drop forced structs (00783a50, 0065b7b0; 0066c030 may need the same).
+- esi and edi swapped between the import pointer and the result in string cleanup -> a ref-count getter on some of the strings only; search the mix per object (0042da00: the first of five).
+- `mulsd` with the wrong destination in Normalize -> write the fallback arm as `Set(...)`, not as three stores (0088d7f0).
+- Scratch registers are handed out in turn eax, ecx, edx: all of them rotated by one -> one hidden pick is missing or extra earlier in the function (00659e80, 006c38b0).
+- OPEN, matched/scratch/hard_regs2/notes.md: 00441d20, 00433760, 00659e80, 00611860, 008b0b20, 008720a0, 006c38b0, 0065b1b0.

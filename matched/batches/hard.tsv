@@ -640,3 +640,8 @@ hard_638	006c38b0	PixelStorm::ProjectionComponent::vf13	1045	99%+, last register
 hard_639	0065b1b0	Net_UpdateBandwidthTest	1108	99%+, last registers or instruction order
 hard_640	006cb0d0	FUN_006cb0d0	1241	99%+, last registers or instruction order
 hard_641	0088d7f0	Ai_UpdateTargetState	1595	99%+, last registers or instruction order
+hard_642	00c1cf20	Havok::hk_00c1cf20	1775	near match: start again with one plain vector class (Dec 23 lesson)
+hard_643	00b15a80	Havok::FUN_00b15a80	4776	near match: start again with one plain vector class (Dec 23 lesson)
+hard_644	00b10260	Havok::Dist_ComputeMinMaxSquared	3311	near match: start again with one plain vector class (Dec 23 lesson)
+hard_645	00b18ab0	Havok::hk_00b18ab0	1721	near match: start again with one plain vector class (Dec 23 lesson)
+hard_646	00a5d940	Havok::Mesh_ComputeBoundsAndCopyVerts	1809	near match: start again with one plain vector class (Dec 23 lesson)

@@ -1,19 +1,29 @@
-// STATUS: 99.3% only the tail differs: result kept in esi and InterlockedDecrement IAT in edi (original edi/esi)
+// STATUS: MATCH
+// NOTE: the first string (destroyed last) reads its ref count through a getter, the other four directly; with one form
+// NOTE: for all five, either ebx/ebp or esi/edi come out swapped.
+// DOES: [UI] Sets up the basic training loading screen: opens its scene, picks the five text element names for the current language, finds and shows them, and starts the progress bar at 0 of 100.
 #include <string.h>
 #pragma intrinsic(memset)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
-void __stdcall Mem_FreeOrRelease(int p, void* heap) throw();
+void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 
-struct RefStr {
-    int p;
-    RefStr() : p(0) {}
-    ~RefStr() {
-        if (p != 0 && InterlockedDecrement((long volatile*)(p - 4)) == 0)
-            Mem_FreeOrRelease(p - 4, DAT_011e86d8);
-    }
-    RefStr& operator=(const wchar_t* s);   // 0x467860
-    operator const wchar_t*() const { return (const wchar_t*)p; }
+struct StrBase {
+    wchar_t* p;
+    long* Refs() const { return (long*)p - 1; }
+    static void Free(void* q) { Mem_FreeOrRelease(q, DAT_011e86d8); }
+    StrBase& operator=(const wchar_t* s);   // 0x467860
+    operator const wchar_t*() const { return p; }
+};
+struct TitleStr : StrBase {
+    TitleStr() { p = 0; }
+    ~TitleStr() { if (p != 0 && InterlockedDecrement(Refs()) == 0) Free(Refs()); }
+    using StrBase::operator=;
+};
+struct RefStr : StrBase {
+    RefStr() { p = 0; }
+    ~RefStr() { if (p != 0 && InterlockedDecrement((long*)p - 1) == 0) Free((long*)p - 1); }
+    using StrBase::operator=;
 };
 
 struct TaggedRec {
@@ -112,7 +122,8 @@ int CSRBasicTrainingLoading::vf02(int a, int b)
     f7c[7] = -1;
     f7c[8] = -1;
     f7c[9] = -1;
-    RefStr sA, sB, sC, sD, sE;
+    TitleStr sA;
+    RefStr sB, sC, sD, sE;
     Profile* pr = g_1277b7c->GetProfile();
     switch (pr->Get(g_10eea08)->lang) {
     case 0:

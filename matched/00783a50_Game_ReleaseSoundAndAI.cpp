@@ -1,4 +1,7 @@
-// STATUS: 99.2% expected+it in one align(8) Locals struct fixed slot order; left: Team(side) temp and Find esp-save sit at +0x2c instead of sharing the expected slot, Pair high loaded into eax not edx
+// STATUS: MATCH
+// NAME: Game_SendUserRaceSetting (own name)
+// NOTE: noalias on Pair::operator!= lets the esp save of the by-value Pair share the slot of `expected`; presumably the original compiler saw its body.
+// DOES: [Game] Finds the player of this user; if he is on the chosen team and his race entry differs from the one listed for the user's chosen race and team, sends the server a user identifier with the race id looked up from the player's current entry.
 void Net_LockEnter();
 void Network_CheckLockHoldTime();
 struct LockGuard {
@@ -15,14 +18,12 @@ struct Pair {
   unsigned low, high;
   Pair() {}
   Pair& operator=(const Pair& p) {
-    unsigned l = p.low;
-    unsigned h = p.high;
-    low = l;
-    high = h;
+    low = p.low;
+    high = p.high;
     return *this;
   }
   Pair(const Pair& p) : low(p.low), high(p.high) {}
-  bool operator!=(const Pair&) const;
+  __declspec(noalias) bool operator!=(const Pair&) const;
 };
 
 struct IdBase { char pad[0x48]; };
@@ -128,7 +129,6 @@ struct CacheIter {
   Cache* cache;
   void* current;
   CacheIter(Cache*);
-  CacheIter() {}
   Player* FindNext();
   void Advance();
 };
@@ -137,8 +137,6 @@ struct PlayerList {
   Cache cache;
 };
 
-inline void* operator new(unsigned int, void* p) { return p; }
-struct __declspec(align(8)) Locals { Pair expected; CacheIter it; };
 struct Message;
 struct NetManager {
   bool IsActive();
@@ -170,11 +168,9 @@ void Game_ReleaseSoundAndAI(GameUser* user) {
     return;
 
   team = Team(side);
-  Locals l;
-  l.expected = races->Get(race)->ForTeam(team);
-  new (&l.it) CacheIter(&players->cache);
-  Pair& expected = l.expected;
-  CacheIter& it = l.it;
+  Pair expected;
+  expected = races->Get(race)->ForTeam(team);
+  CacheIter it(&players->cache);
   while (Player* player = it.FindNext()) {
     it.Advance();
     UserId* uid = &user->user;

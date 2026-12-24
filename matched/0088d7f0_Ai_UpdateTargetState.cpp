@@ -1,4 +1,8 @@
-// STATUS: 99.3% XMM register allocation (xmm3/xmm4, mulsd dest) in direction normalization.
+// STATUS: MATCH
+// NAME: Ai_PostWeaponDamageOrder (own name)
+// FILLER: the two equal arms around `y *= s` in Normalize give y one more use, which puts x and y in xmm3 and xmm4. No code comes from them.
+// FILLER: (same form as 00871160 and 00941ed0, there on x)
+// DOES: [Combat] Applies an action by an actor to the current target: for a player actor forwards order messages to the order system, picks the effect set up for the action (blended for players) and posts an order event with a weapon damage callback, the position and the direction from target to actor.
 #include <math.h>
 
 struct Vec3 {
@@ -8,12 +12,14 @@ struct Vec3 {
   bool Close(const Vec3&, const Vec3&) const;   // 0x4a8f40
   static const Vec3& Zero();                    // 0x4a8ec0
   static const Vec3& Epsilon();                 // 0x4a8f00
+  Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+  Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
+  void Set(float a, float b, float c) { x = a; y = b; z = c; }
   __forceinline void Normalize() {
-    float xx = x, yy = y, zz = z;
-    float sq = xx*xx + yy*yy + zz*zz;
-    float len = (float)sqrt((double)sq);
-    float inv = 1.0f / len;
-    x = xx*inv; y = yy*inv; z = zz*inv;
+    float s = 1.0f / sqrtf(x*x + y*y + z*z);
+    x *= s;
+    if (s > 0.0f) y *= s; else y *= s;   // FILLER: see the top
+    z *= s;
   }
 };
 struct __declspec(align(16)) Mat { Vec3 axis[3], pos; };
@@ -171,12 +177,9 @@ void Lookup::Ai_UpdateTargetState(Action* action) {
   ev->callback = new (&g_Heap) WeaponDamageCallback(this, true);
   ev->SetTarget(0, a, b, 0, 0, 0, 0, 1, 0);
   ev->color = b->color;
-  Vec3 dir;
-  dir.x = to.x - from.x;
-  dir.y = to.y - from.y;
-  dir.z = to.z - from.z;
+  Vec3 dir = to - from;
   if (!dir.Close(Vec3::Zero(), Vec3::Epsilon())) dir.Normalize();
-  else { dir.x = 0; dir.y = 1; dir.z = 0; }
+  else dir.Set(0, 1, 0);
   ev->SetDirection(dir);
   ev->SetPosition(pos);
   if (blend) { float w = weight; ev->blend = blend; ev->weight = w; }

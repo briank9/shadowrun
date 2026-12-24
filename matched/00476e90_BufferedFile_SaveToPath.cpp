@@ -1,4 +1,5 @@
-// STATUS: 99.4% J1_(p2) identity join on the ctor arg fixed the arg-register rotation; left: lea ecx vs eax for the String temp
+// STATUS: MATCH
+// DOES: [Data] Writes the collected entries to a file under the stored name, with a UTF-16 byte order mark in mode 2, and clears the dirty flag.
 #include <stddef.h>
 extern "C" __declspec(dllimport) size_t __cdecl strnlen(const char* s, size_t maxlen);
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long e);
@@ -17,6 +18,8 @@ struct WString {
 
 struct NString {
     char* s;
+    const char* Str() const { return s; }
+    unsigned Length() const { return strnlen(Str(), 0x7fffffff); }
 };
 
 WString String_AssignFromUtf8(const NString& src);
@@ -38,6 +41,7 @@ struct BufferedFile : Stream {
 struct Dumper {
     bool dirty;
     int defMode;
+    int DefMode() const { return defMode; }
     int pad_8[7];
     NString name;
     void WriteEntriesLoop(BufferedFile* f, bool unicode, int c);
@@ -53,25 +57,24 @@ struct Dumper {
     }
 };
 
-template<class T> __forceinline T J1_(T x) { return x ? x : x; }
 // FUNCTION: 00476e90
 bool Dumper::SaveToPath(int mode, void* p2)
 {
-    bool r = true;
+    bool ok = true;
     if (dirty) {
-        if (strnlen(name.s, 0x7fffffff) > 0) {
+        if (name.Length() > 0) {
             SetLastError(0);
-            BufferedFile f(String_AssignFromUtf8(name), 0x40000000, 0, 2, 0x80, J1_(p2), 0);
+            BufferedFile f(String_AssignFromUtf8(name), 0x40000000, 0, 2, 0x80, p2, 0);
             if (f.isOpen) {
-                if (mode == 0)
-                    mode = defMode;
+                mode = mode == 0 ? DefMode() : mode;
                 WriteAll(f, mode == 2);
                 dirty = false;
             } else {
-                r = false;
+                ok = false;
                 SetLastError(5);
             }
         }
     }
-    return r;
+    bool result = ok;
+    return result;
 }
