@@ -1,48 +1,41 @@
-// STATUS: 50.3% scheduling only: original loads the global pair after this->id (ours hoists it into the prologue) and stores the name byte before push 0
-// Netlib::PortAddress::ctor_dtor (really a net-manager method): builds a local PortAddress + trailer, fills it
-// from the global table (0x153ef88) using the message's address at +0xf8, copies the trailer into the message.
-extern void* vt_PortAddress;   // 0xf0f4ec
-extern int g_10f55e8;
-extern int g_10f55ec;
-
-struct PortAddress {
-  void* vt; char b; char buf[0x3f];
-  PortAddress() { b = 0; vt = &vt_PortAddress; }
+// STATUS: 90.6% only the name byte store of Assign is scheduled after push esi; mov ecx,edi (original: before push 0)
+// DOES: [Network] Fills in the address a message is sent to and puts it into the send queue.
+// NAME: Netlib::Sprocket::Send
+// Class shapes from the matched sibling 006650c0 (Sprocket::OnReceive).
+struct NameBuf { char name[64]; NameBuf() { name[0] = 0; } };
+struct Ip { unsigned lo, hi; Ip(unsigned a) : lo(a), hi(0) {} Ip() : lo(0), hi(0x80000000) {} };
+struct Port { unsigned v; Port(unsigned a) : v(a) {} Port() : v(0x80000000) {} };
+struct EpVal { unsigned port; Ip ip; EpVal(unsigned p, const Ip& a) : port(p), ip(a) {} EpVal() {} };
+struct PortAddress : NameBuf {
+    virtual void Format();
+    EpVal value;
+    PortAddress(Port pp, Ip a) { value.port = pp.v; value.ip = a; }
+    void Assign(const PortAddress& a) { name[0] = 0; value.port = a.value.port; value.ip.lo = a.value.ip.lo; value.ip.hi = a.value.ip.hi; }
+    PortAddress() {}
 };
-struct FullAddr {
-  PortAddress pa;   // 0x0
-  int a;            // 0x44
-  int lo, hi;       // 0x48
-};
+struct Table { void CopyEntry64(PortAddress* address, char* name); };
+extern Table g_table;          // 0x153ef88
+extern Ip g_ip;                // 0x10f55e8
 
 struct Msg {
-  char pad_0[0x58];
-  PortAddress pa;   // 0x58
-  int a, lo, hi;    // 0x9c
-  char pad_a8[0xf8 - 0xa8];
-  char src[1];      // 0xf8
+    char pad_0[0x58];
+    PortAddress to;     // 0x58
+    char pad_a8[0xf8 - 0xa8];
+    char remote[64];    // 0xf8
 };
 
-struct Table { void CopyEntry64(FullAddr* dst, void* src); };
-extern Table g_table;          // 0x153ef88
-
 struct NetMgr {
-  char pad_0[0xa7fc];
-  int id;           // 0xa7fc
-  void Enqueue(Msg* m, int f);     // 0x663da0
-  void Send(Msg* m);
+    char pad_0[0xa7fc];
+    unsigned port;      // 0xa7fc
+    void Enqueue(Msg* m, int f);     // 0x663da0
+    void Send(Msg* m);
 };
 
 // FUNCTION: 00664e20
 void NetMgr::Send(Msg* m) {
-  FullAddr local;
-  local.lo = g_10f55e8;
-  local.hi = g_10f55ec;
-  local.a = id;
-  g_table.CopyEntry64(&local, m->src);
-  m->pa.b = 0;
-  m->lo = local.lo;
-  m->hi = local.hi;
-  m->a = local.a;
-  Enqueue(m, 0);
+    Port p(port);
+    PortAddress a(p, g_ip);
+    g_table.CopyEntry64(&a, m->remote);
+    m->to.Assign(a);
+    Enqueue(m, 0);
 }
