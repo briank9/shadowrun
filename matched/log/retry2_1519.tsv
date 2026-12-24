@@ -1,0 +1,2 @@
+00af7600	100	3	25	/O2 /Gy	improved from 0.9%: inline bool wrapper with reference parameters around the virtual call
+00bc2840	100	1	8	/O2 /Gy /EHsc /arch:SSE2	improved from 71.6%: both limits written as if (old < v)

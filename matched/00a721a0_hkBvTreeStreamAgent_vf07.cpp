@@ -1,48 +1,22 @@
-// FUNCTION: 0x00a721a0
-// FLAGS: /O2 /Gy /EHsc
-struct Shape {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void* GetChild();
-};
-struct Body {
-    Shape* m_shape;
-};
-struct Ctx {
-    void* a;
-    Body* b;
-    void* child;
-    void* c;
-    void* self8;
-    void* d;
-};
-extern void __cdecl Helper(void* dst, Ctx* ctx);
-
-struct hkBvTreeStreamAgent {
-    char pad[0x8];
-    void* m_8;
-    int padc;
-    float m_10, m_14, m_18, m_1c;
-    float m_20, m_24, m_28, m_2c;
-    char m_30[4];
-
-    void vf07(void* a, Body* b, void* c, void* d);
-};
-
-void hkBvTreeStreamAgent::vf07(void* a, Body* b, void* c, void* d) {
-    m_1c = 0.0f;
-    m_18 = 0.0f;
-    m_14 = 0.0f;
-    m_10 = 0.0f;
-    m_2c = 0.0f;
-    m_28 = 0.0f;
-    m_24 = 0.0f;
-    m_20 = 0.0f;
+// STATUS: 87.3% zeroes both vectors in one statement each, fills the context in another order; registers left (about 280 variants)
+// FLAGS: /O2 /Gy
+struct hkVector4 { float x, y, z, w; __forceinline void setZero4() { x = y = z = w = 0.0f; } };
+struct Shape { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual const void* getContainer(); };
+struct Body { Shape* m_shape; };
+struct Ctx { const void* m_bodyA; Body* m_bodyB; const void* m_container; const void* m_input; void* m_mgr; void* m_out; int pad; };
+void __cdecl Helper(void* dst, Ctx& ctx);                    // 0xaf7670
+struct hkBvTreeStreamAgent { char pad[8]; void* m_mgr; int padc; hkVector4 m_min, m_max; char m_agentTrack[4]; void vf07(void* a, Body* b, void* c, void* d); };
+// FUNCTION: 00a721a0
+void hkBvTreeStreamAgent::vf07(void* a, Body* b, void* c, void* d)
+{
+    m_min.setZero4();
+    m_max.setZero4();
     Ctx ctx;
-    ctx.child = b->m_shape->GetChild();
-    ctx.a = a;
-    ctx.b = b;
-    ctx.c = c;
-    ctx.self8 = m_8;
-    ctx.d = d;
-    Helper(m_30, &ctx);
+    ctx.m_container = b->m_shape->getContainer();
+    ctx.m_bodyB = b;
+    ctx.m_mgr = m_mgr;
+    ctx.m_bodyA = a;
+    ctx.m_input = c;
+    ctx.m_out = d;
+    Helper(m_agentTrack, ctx);
 }

@@ -1,48 +1,35 @@
-// STATUS: 50.9% exact 112B size, base vftable/scheduling diff
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-namespace AK { namespace MemoryMgr { void __cdecl Free(int poolId, void* p); } }
-extern int g_pool8;
-extern int g_pool4;
-extern void* g_cookie;
-struct Inner {
-    virtual void v0(); virtual void v1(); virtual void v2();
-    virtual void Release(void* cookie);
+namespace AK { namespace MemoryMgr { int __cdecl Free(long poolId, void* p); } }
+extern long g_poolDefault;                                   // 0x1106dd8
+extern long g_poolArray;                                     // 0x1106dd4
+extern void* g_cookie;                                       // 0x110c808
+struct Inner { virtual void v0(); virtual void v1(); virtual void v2(); virtual void Release(void* cookie); };
+struct Array {
+    int m_uReserved; int* m_pItems; int* m_pEnd;
+    __forceinline void Term() { if (m_pItems) { m_pEnd = m_pItems; AK::MemoryMgr::Free(g_poolArray, m_pItems); m_pItems = 0; m_pEnd = 0; m_uReserved = 0; } }
 };
-struct Base {
-    virtual void v0();
-};
+struct Base { virtual void v0(); ~Base() {} };
 struct AkObj : Base {
-    Inner* m_inner;
-    int pad8[5];
-    unsigned int m_flags;
-    int pad20[2];
-    int m_f28;
-    void* m_buf;
-    void* m_bufEnd;
+    virtual void v0();
+    Inner* m_inner; int pad8[5]; union { unsigned int m_flags; struct { unsigned int m_type : 5; unsigned int m_rest : 27; }; }; int pad20[2]; Array m_arr;
     ~AkObj();
 };
-
 // FUNCTION: 009aa2e0
-AkObj::~AkObj() {
+AkObj::~AkObj()
+{
     if (m_inner) {
         switch (m_flags & 0x1f) {
-        case 1:
-        case 3:
-            AK::MemoryMgr::Free(g_pool8, m_inner);
+            case 1: AK::MemoryMgr::Free(g_poolDefault, m_inner);
             break;
-        case 2:
-            m_inner->Release(&g_cookie);
+            case 2: m_inner->Release(&g_cookie);
+            break;
+            case 3: AK::MemoryMgr::Free(g_poolDefault, m_inner);
             break;
         }
     }
-    m_flags &= ~0x1fu;
+    m_type = 0;
     m_inner = 0;
-    if (m_buf) {
-        m_bufEnd = m_buf;
-        AK::MemoryMgr::Free(g_pool4, m_buf);
-        m_buf = 0;
-        m_bufEnd = 0;
-        m_f28 = 0;
-    }
+    m_arr.Term();
 }

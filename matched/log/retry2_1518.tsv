@@ -1,0 +1,3 @@
+00a63420	100	1	6	/O2 /Gy	improved from 73.4%: Havok group filter test, positive form
+00a96f10	100	0	2	/O2 /Gy	improved from 35.5%: both accessors on the new object, names radius and triangleRadius
+00ad5840	100	1	13	/O2 /Gy	improved from 12.8%: static noinline function; |b|^2 * s^2 + |a|^2

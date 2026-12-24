@@ -1,0 +1,2 @@
+006c1240	100	2	20	/O2 /Gy	improved from 28.7%: copies of node and cache, guard object that unlocks at both exits
+006eec40	78.9	16	204	/O2 /Gy	unchanged: the text pointer is still read before the output pointer; volatile, J_, other types and orders tried

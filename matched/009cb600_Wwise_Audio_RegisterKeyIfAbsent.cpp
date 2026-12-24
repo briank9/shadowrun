@@ -1,35 +1,19 @@
-// STATUS: 51.4%
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-struct Triple {
-    int key;
-    int a;
-    int b;
-};
-struct Map {
-    int pad;
-    Triple* begin;
-    Triple* end;
-    int Insert(int key, int a, int b);
-};
-extern Map g_map;
-
+struct Val8 { int v1, v2; };
+struct Pair12 { int key; Val8 val; };
+struct Map12 { int m_uReserved; Pair12* m_pItems; Pair12* m_pEnd;
+    Pair12* Find(int key) { Pair12* it = m_pItems; Pair12* e = m_pEnd; while (it != e) { if (it->key == key) break; ++it; } return it; } Val8* Exists(int key) { Pair12* it = Find(key); if (it != m_pEnd) return &it->val; return 0; }
+    Val8* Set(int key, Val8 val); };                         // 0x9cb420
+extern Map12 g_map;                                          // 0x195b030
 // FUNCTION: 009cb600
-int __cdecl Audio_RegisterKeyIfAbsent(unsigned int p1, int p2, int p3, int p4, int p5) {
-    int key = (p3 * 0x1000 + p2) * 0x10 + (p1 & 0xf);
-    Triple* p = g_map.begin;
-    Triple* e = g_map.end;
-    if (p != e) {
-        do {
-            if (p->key == key) break;
-            ++p;
-        } while (p != e);
-        if (p != e) {
-            return 2;
-        }
-    }
-    bool b_ = p4 == 0 || p5 == 0; if (b_) {
-        return 0x1f;
-    }
-    return g_map.Insert(key, p4, p5) ? 1 : 2;
+int __cdecl Audio_RegisterKeyIfAbsent(unsigned int type, int id, int company, int p4, int p5)
+{
+    int key = ((company * 0x1000 + id) * 0x10 + (type & 0xf));
+    Map12& m = g_map;
+    if (m.Exists(key)) return 2;
+    if (!p4 || !p5) return 0x1f;
+    Val8 v = { p4, p5 };
+    return m.Set(key, v) ? 1 : 2;
 }

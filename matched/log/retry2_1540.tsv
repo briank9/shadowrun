@@ -1,0 +1,2 @@
+00aa36c0	100	5	80	/O2 /Gy	improved from 2.5%: compiled with the 2005 release version (RTM); loop from the end, both values read before the store
+00abf990	100	0	0	/O2 /Gy	unchanged: already MATCH

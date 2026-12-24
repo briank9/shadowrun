@@ -1,43 +1,38 @@
-// FUNCTION: 0x00a4f250
-struct Stream {
-    virtual void v0(); virtual void v1(); virtual void v2();
-    virtual void v3(); virtual void v4(); virtual void v5();
-    virtual int Seek(int offset, int whence);
-};
-
+// STATUS: MATCH
+// DOES: [Data] Moves the write position from the start, the current position or the end and keeps it inside the buffer; when there is a child stream it empties the buffer and lets the child do it.
+// COMPILER: RTM
+// FLAGS: /O2 /Gy
+struct hkStreamWriter { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual int seek(int offset, int whence); };
 struct hkBufferedStreamWriter {
-    void* m_vtbl;
-    int pad4;
-    Stream* m_stream;
-    int padc;
-    int m_pos;
-    int m_end;
-
-    void Flush();
-    int vf06(int offset, int whence);
+    void* m_vtbl; int pad4; hkStreamWriter* m_child; char* m_buf; int m_bufSize; int m_bufCapacity;
+    int flushBuffer();                                      // 0xa4f0b0
+    int seek(int offset, int whence);
 };
-
-int hkBufferedStreamWriter::vf06(int offset, int whence) {
-    if (m_stream != 0) {
-        Flush();
-        return m_stream->Seek(offset, whence);
+// FUNCTION: 00a4f250
+int hkBufferedStreamWriter::seek(int offset, int whence)
+{
+    if (m_child) {
+        flushBuffer();
+        return m_child->seek(offset, whence);
     }
-    int pos;
+    int absPos = -1;
     switch (whence) {
-    case 0: pos = offset; break;
-    case 1: pos = m_pos + offset; break;
-    case 2: pos = m_pos - offset; break;
-    default: pos = -1; break;
+        case 0: absPos = offset;
+        break;
+        case 1: absPos = m_bufSize + offset;
+        break;
+        case 2: absPos = m_bufSize - offset;
+        break;
     }
-    if (pos < 0) {
-        m_pos = 0;
-        return 1;
+    int res = 0;
+    if (absPos < 0) {
+        absPos = 0;
+        res = 1;
     }
-    int clamped = 0;
-    if (pos > m_end) {
-        pos = m_end;
-        clamped = 1;
+    else if (absPos > m_bufCapacity) {
+        absPos = m_bufCapacity;
+        res = 1;
     }
-    m_pos = pos;
-    return clamped;
+    m_bufSize = absPos;
+    return res;
 }

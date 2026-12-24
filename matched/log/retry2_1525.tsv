@@ -1,0 +1,2 @@
+00b49a80	100	8	84	/O2 /Gy	improved from 79.3%: J_ on the loop condition and on the name
+00b59890	100	4	35	/O2 /Gy	improved from 16.2%: dead use of the address keeps bestIdx in memory
