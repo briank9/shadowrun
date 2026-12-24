@@ -4373,3 +4373,6 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - 00b09ac0: the `transformPoints` text of the matched 00a82800 makes the transform loop exact, and a local copy of `m_dimA` the loop start; both flip later rows, so they need a search over the whole function.
 - 00b353f0: case 0x29 becomes exact with a byte offset (`int n = 8 * (command - 0x29)`); the same text does not work for case 0x26.
 - Next steps for all seven (also 00b038d0, 00b69fb0, 00aff990, which got little time): matched/scratch/hard_havok4/notes.md.
+
+## LESSONS: GAME FUNCTIONS ONE OR TWO INSTRUCTIONS OFF (Dec 24)
+- 005e2930 (99.6 -> 100%, no filler): the reload order of two xmm registers in the caller was decided by a callee. With the body of Angles::FromVector (00598270) visible in the file as `__declspec(noinline)`, the compiler knows which registers it uses and keeps other values in them. If only a reload order or a scratch register is wrong near a call, put the matched body of that callee into the file before trying other forms.
