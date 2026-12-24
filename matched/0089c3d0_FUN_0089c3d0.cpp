@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Creates a new mission script condition about magic, tech and items.
+// NAME: sr::Condition_Equipment::Create
 extern "C" char VT_0089c3d0[];
 extern int G_0089c3d0;
 extern "C" void* __cdecl DM_Mem_Alloc(unsigned int size, int tag);

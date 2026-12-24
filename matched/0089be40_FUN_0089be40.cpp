@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Creates a new mission script condition about weapons.
+// NAME: sr::Condition_Weapon::Create
 extern "C" char VT_0089be40[];
 extern int G_0089be40;
 extern "C" void* __cdecl DM_Mem_Alloc(unsigned int size, int tag);

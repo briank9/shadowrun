@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Changes a weapon to the carry mode that was asked for earlier and shows the fitting model.
+// NAME: sr::Weapon::ApplyPendingCarryMode
 // Obj_DispatchStateMode
 struct Node;
 struct Tree { bool IsAncestorOf(void* p); };      // 0x488ca0

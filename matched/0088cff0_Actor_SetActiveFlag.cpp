@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Marks a weapon as ready to use or not; when it is put away its fire and spin effects end.
+// NAME: sr::Weapon::SetActive
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

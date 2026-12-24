@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Handles an animation event of the weapon that others see: starts or stops an effect at the weapon, or triggers a sound.
+// NAME: sr::Weapon::OnAnimEventThirdPerson
 extern const float g_two;
 struct Vec3 { float x, y, z; };
 struct Quat { float x, y, z, w; };

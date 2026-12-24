@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Starts to reload a weapon when that is possible, with its reload effect.
+// NAME: sr::Weapon::StartReload
 namespace std {
 class exception {
 public:

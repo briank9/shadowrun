@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes all entries of a search tree and frees its head entry.
+// NAME: Tree_Destroy_0089b7a0
 // Tree scalar deleting dtor: erase(begin(), end()), free head, reset, free this if flags & 1, return this.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

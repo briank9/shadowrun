@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Weapons] Loads a weapon: finds its effect places on the models, and orders or loads its ammunition.
+// NAME: sr::Weapon::Load
 #include <new>
 
 struct AllocDesc { int x; };

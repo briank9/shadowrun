@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Ends the lasting fire effect of a weapon at once or lets it run out.
+// NAME: sr::Weapon::EndFireEffect
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

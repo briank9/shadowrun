@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the current aim spread of a weapon in both directions.
+// NAME: sr::Weapon::GetSpread
 void __stdcall Ordinal_5020(int a, int b, float* out);   // 0xbbb572
 
 struct Gauge {

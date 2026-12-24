@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Signs a mission script condition on or off at the object it waits for.
+// NAME: sr::Condition_Sound::SetListening
 // gaia::Condition_Exist::vf36
 struct Iface {
   virtual void s0(void*); virtual void s1(void*); virtual void s2(void*); virtual void s3(void*); virtual void s4(void*);

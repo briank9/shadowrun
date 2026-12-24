@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns a stored value of the weapon for a number, or 0 when the number is unknown.
+// NAME: sr::Weapon::GetValueByNumber
 struct Weapon {
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();

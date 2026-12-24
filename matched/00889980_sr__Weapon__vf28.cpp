@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Passes a call on to the character that carries the weapon, or handles it itself when nobody does.
+// NAME: sr::Weapon::ForwardToCarrier
 struct Obj {
   virtual void v0();
   virtual void v1();

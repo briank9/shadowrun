@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Starts or stops the spin-up of a weapon.
+// NAME: sr::Weapon::SetSpinning
 struct Settings {
     char pad[0x500];
     float duration;

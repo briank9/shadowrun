@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 0045ff20)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Tells whether a list of texts is empty.
+// NAME: StringVector_IsEmpty_00888ea0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

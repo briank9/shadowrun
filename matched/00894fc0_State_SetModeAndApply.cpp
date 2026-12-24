@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Sets how a weapon is carried (in the hands, on the body or hidden) and shows the fitting model.
+// NAME: sr::Weapon::SetCarryMode
 // State_SetModeAndApply
 struct Node;
 struct Tree { bool IsAncestorOf(void* p); };      // 0x488ca0

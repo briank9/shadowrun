@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Mission script condition about one magic, tech or item: for example whether a player has it, has it in a certain quick slot, or failed to use it.
+// NAME: sr::Condition_Equipment::Evaluate
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

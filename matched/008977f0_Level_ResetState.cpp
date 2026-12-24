@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Gives a weapon a new carrier or none: sets timers, spread, colour and state back.
+// NAME: sr::Weapon::SetCarrier
 extern "C" void __stdcall Ordinal_5021(int a, int b, unsigned v);
 
 template <class T> inline unsigned Bits(T v) { return *(unsigned*)&v; }

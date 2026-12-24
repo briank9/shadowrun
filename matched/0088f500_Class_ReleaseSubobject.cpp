@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Stops the effect in an effect holder, whether it is only ordered or already running.
+// NAME: EffectRef_Release
 // Obj_ReleaseSubobjectFlags: release whichever object is held: the owned interface at +4 (flag at +0 set: slot 1,
 // then cleared) or the object behind the handle at +8 (slot 7, handle cleared).
 struct Iface { virtual void v0(); virtual void Release(); };

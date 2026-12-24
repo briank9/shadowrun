@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the mission script and gives it the name "missionai".
+// NAME: sr::srMissionAI::Load
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(int p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

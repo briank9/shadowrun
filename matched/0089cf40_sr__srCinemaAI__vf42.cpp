@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: tells whether the script of a cut scene may start now; asks a linked object first.
+// NAME: sr::srCinemaAI::CanStart
 struct Obj {
   virtual void v0();
   virtual void v1();

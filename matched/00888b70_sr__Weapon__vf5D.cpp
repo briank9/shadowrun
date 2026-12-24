@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Sets the colour of the weapon model.
+// NAME: sr::Weapon::SetColor
 struct Cls;
 extern Cls* g_1279334;
 struct Cls;

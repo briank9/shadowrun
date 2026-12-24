@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Updates the mission script; a further call to the current game mode does nothing.
+// NAME: sr::srMissionAI::Update
 struct Sub {
     void Tail();
 };

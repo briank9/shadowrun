@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Creates a new mission script condition about the buy menu.
+// NAME: sr::Condition_BuyMenu::Create
 // FUNCTION: 00899f90
 extern "C" char Q_vftable[];
 extern int g_Q2_arg;

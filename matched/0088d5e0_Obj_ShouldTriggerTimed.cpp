@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Probably: tells whether a weapon cannot shoot now, always for some kinds and for others after a set time, so that the trigger strikes instead.
+// NAME: sr::Weapon::CannotShoot
 #define V1(n) virtual void v##n();
 #define V10(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3) V1(n##4) V1(n##5) V1(n##6) V1(n##7) V1(n##8) V1(n##9)
 struct Timed {

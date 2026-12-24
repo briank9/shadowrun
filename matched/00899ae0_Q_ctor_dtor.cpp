@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Creates a new mission script condition about the selection wheel.
+// NAME: sr::Condition_BindingMenu::Create
 // FUNCTION: 00899ae0
 extern "C" char Q_vftable[];
 extern int g_Q_arg;

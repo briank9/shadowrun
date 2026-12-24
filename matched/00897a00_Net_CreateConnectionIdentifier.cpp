@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reports a shot or hit of a weapon to the listeners that send it over the network.
+// NAME: sr::Weapon::SendShotRecord
 struct Rec38 {
   char id[8];
   int a, b, c;

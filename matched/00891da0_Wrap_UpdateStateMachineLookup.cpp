@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Finishes one reload step with the settings of the weapon.
+// NAME: sr::Weapon::FinishReload
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Works out the place of one shotgun pellet on one or two rings around the aim.
+// NAME: sr::Weapon::GetPelletOffset
 #include <math.h>
 struct __declspec(align(8)) HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];          // 0x11e8cf0

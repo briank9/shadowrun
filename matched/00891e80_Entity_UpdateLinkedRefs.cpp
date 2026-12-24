@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Probably: fixes the two linked objects of another object to the places with the same names on the weapon.
+// NAME: sr::Weapon::AttachLinkedObjects
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long* p);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

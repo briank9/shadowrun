@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns how many rounds one reload step puts into the clip of a weapon.
+// NAME: sr::Weapon::GetRoundsPerReload
 struct Obj {
   int Ext();
 };

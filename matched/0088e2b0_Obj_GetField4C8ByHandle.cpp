@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the setting of a weapon that decides how fast its carrier can move.
+// NAME: sr::Weapon::GetMoveSpeedSetting
 struct Obj {
   char pad_0[0x4c8];
   int f;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns how many rounds fit into the clip of a weapon.
+// NAME: sr::Weapon::GetClipSize
 struct Obj {
   int Ext();
 };

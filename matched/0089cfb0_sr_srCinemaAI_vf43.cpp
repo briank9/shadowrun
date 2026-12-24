@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0089cf40
+// DOES: [AI] Asks a linked object and then the base class for a yes or no about the script of a cut scene.
+// NAME: sr::srCinemaAI::Check_43
 struct Obj {
   virtual void v0();
   virtual void v1();

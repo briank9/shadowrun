@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Makes the aim less steady when the carrier jumps.
+// NAME: sr::Weapon::AddJumpSpread
 struct Obj {
   char pad_0[0x410];
   float f;

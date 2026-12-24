@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Tells whether a strike with the weapon can start now, and uses up this readiness.
+// NAME: sr::Weapon::TryStartStrike
 struct Obj {
   char pad_0[0x4cd];
   bool b;

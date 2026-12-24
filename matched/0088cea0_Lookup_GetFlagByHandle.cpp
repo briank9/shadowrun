@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Tells whether the lasting fire effect of a weapon is there.
+// NAME: sr::Weapon::HasFireEffect
 struct Obj {
   int dummy;
 };

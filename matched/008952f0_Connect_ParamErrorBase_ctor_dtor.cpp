@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Reads two values of the projectile of a weapon once, for aiming.
+// NAME: sr::Weapon::LoadProjectileValues
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 

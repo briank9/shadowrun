@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Mission script condition: tells whether a player has used a certain control.
+// NAME: sr::Condition_Control::Evaluate
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

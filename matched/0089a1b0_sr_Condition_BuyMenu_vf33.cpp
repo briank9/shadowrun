@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Mission script condition: tells whether the buy menu of a player is open on the wanted page, or closed.
+// NAME: sr::Condition_BuyMenu::Evaluate
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

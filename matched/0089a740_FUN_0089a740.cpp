@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C02)
+// DOES: [Game logic] Creates a new mission script condition about the game mode.
+// NAME: sr::Condition_GameType::Create
 // Factory: allocate 0x70 bytes with the caller's tag and construct the object in place: base ctor out of line
 // (argument from a global), then the inline derived ctor (1 member store(s) around the vptr store).
 extern int g_ctorArg;

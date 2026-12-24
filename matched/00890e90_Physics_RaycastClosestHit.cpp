@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Casts a ray through the world and returns the object, material and body part it hits.
+// NAME: Physics_CastRayHitPart
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) F4 { float a, b, c, d; };
 void Struct_CopyWithZeroTail(F4* dst, const Vec3* src);    // 0x609fd0

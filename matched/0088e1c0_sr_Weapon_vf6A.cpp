@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns a part of the weapon model by its number, from the second model when that one is shown.
+// NAME: sr::Weapon::GetPart
 namespace sr {
 struct Weapon {
     virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();

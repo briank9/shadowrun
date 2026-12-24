@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns a node of the weapon model by its number, from the second model when that one is shown.
+// NAME: sr::Weapon::GetNode
 struct VT {
   virtual void v0();
   virtual void v1();

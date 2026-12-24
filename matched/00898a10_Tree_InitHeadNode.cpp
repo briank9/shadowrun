@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an empty search tree with two counters at zero.
+// NAME: TreeWithCounters_Construct_00898a10
 struct Node {
   Node* f0;
   Node* f4;

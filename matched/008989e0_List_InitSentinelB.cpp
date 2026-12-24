@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Creates an empty search tree.
+// NAME: Tree_Construct_008989e0
 struct ListNodeB {
     ListNodeB* link0;
     ListNodeB* link4;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Gives a weapon back to its carrier after a saved game was loaded.
+// NAME: sr::Weapon::ReconnectAfterLoadGame
 namespace sr {
 struct Weapon;
 struct Handle { bool IsBlank() const; };

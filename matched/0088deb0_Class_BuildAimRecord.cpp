@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Fills the record of a hit made by striking with a weapon: target, and direction from the eyes of the carrier.
+// NAME: sr::Weapon::BuildStrikeRecord
 struct Vec3 {
     float x, y, z;
     Vec3() {}

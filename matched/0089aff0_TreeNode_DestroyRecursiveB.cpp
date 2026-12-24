@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mWx8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Frees a branch of a search tree sorted by text with all entries.
+// NAME: StringTree_FreeBranch_0089aff0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

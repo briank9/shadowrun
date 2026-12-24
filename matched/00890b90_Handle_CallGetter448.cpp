@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the most rounds a weapon can have in reserve.
+// NAME: sr::Weapon::GetMaxReserve
 struct Obj {
   int Ext();
 };

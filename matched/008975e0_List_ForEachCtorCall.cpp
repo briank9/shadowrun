@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Hands a reported shot to all listeners that send weapon updates.
+// NAME: sr::Weapon::ForwardShotRecord
 struct Range {
     int a;
     int first;

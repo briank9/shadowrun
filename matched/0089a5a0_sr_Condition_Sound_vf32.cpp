@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Mission script condition: tells whether a sound started by a script has ended.
+// NAME: sr::Condition_Sound::Check
 unsigned char __cdecl Check_SelectionEmptyByLookup(void* p);
 struct CondOnScreen {
     char pad_0[0x21];

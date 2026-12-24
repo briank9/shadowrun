@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Probably: tells whether a weapon is of a kind that shoots, so that its ammunition matters.
+// NAME: sr::Weapon::IsShootingKind
 struct Obj {
   char pad_0[0x346];
   bool f;

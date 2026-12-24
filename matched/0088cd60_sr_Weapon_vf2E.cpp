@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Updates a weapon and then its carrier when he holds it in his hands.
+// NAME: sr::Weapon::LateUpdate
 struct Weapon;
 struct Holder { Weapon* GetOwner(); };          // 0x71eb40
 struct Sub1c { int Get(); };                     // 0x6fd750

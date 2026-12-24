@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out a shot or strike of a weapon that another machine reported, and takes its rounds from clip and reserve.
+// NAME: sr::Weapon::FireFromNetwork
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

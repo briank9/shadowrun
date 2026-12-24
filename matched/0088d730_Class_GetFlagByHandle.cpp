@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Tells whether one can strike with a weapon.
+// NAME: sr::Weapon::CanStrike
 struct Obj {
   char pad_0[0x4cd];
   bool f;

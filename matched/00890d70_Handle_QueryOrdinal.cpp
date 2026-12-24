@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the rounds in reserve for a weapon.
+// NAME: sr::Weapon::GetRoundsInReserve
 struct Obj {
   int Ext();
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Stops the three spin and charge effects of a weapon and sets its spin timers to zero.
+// NAME: WeaponSpin_Reset
 
 struct Held { virtual void v0(); virtual void Release(); };
 struct Target { void Go(); };

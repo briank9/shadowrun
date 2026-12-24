@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: starts the mission script and enters it as the current one of the mission.
+// NAME: sr::srMissionAI::Start
 namespace sr {
 class srCinemaAI {
 public:

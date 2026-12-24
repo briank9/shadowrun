@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Saves the settings of the mission script condition about magic, tech and items.
+// NAME: sr::Condition_Equipment::Save
 // Anim::PoseHolder::vf02: base serialize, then (old data version) stream the fields at +0x68 (4) and +0x6c (4).
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

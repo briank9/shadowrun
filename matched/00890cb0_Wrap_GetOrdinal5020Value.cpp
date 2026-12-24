@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the rounds in the clip of a weapon.
+// NAME: sr::Weapon::GetRoundsInClip
 struct Obj {
   int Ext();
 };

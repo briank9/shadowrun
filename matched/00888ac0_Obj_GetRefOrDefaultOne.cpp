@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the colour of the weapon model, white when it has no model.
+// NAME: sr::Weapon::GetColor
 // Obj_GetRefOrDefaultOne: the resolved object's colour (+0x1e0) if its node is under the global root, else the
 // shared static (1,1,1,1) default.
 extern const float g_one;

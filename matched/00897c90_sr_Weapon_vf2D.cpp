@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Updates a weapon that is carried: fires the pending shots, carries out reloading and sets the carry mode.
+// NAME: sr::Weapon::Update
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the crosshair or panel that belongs to a weapon, for the display.
+// NAME: sr::Weapon::GetHudElement
 struct Obj {
   int dummy;
 };

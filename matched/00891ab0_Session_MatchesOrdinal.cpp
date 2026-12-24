@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Tells whether the clip of a weapon is full.
+// NAME: sr::Weapon::IsClipFull
 struct Obj {
   int A();
   int B();

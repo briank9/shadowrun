@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns all rounds left for a weapon, clip and reserve together.
+// NAME: sr::Weapon::GetTotalRounds
 struct Obj {
   int Ext();
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Passes a call on to the two further models of a weapon and then does the base class step.
+// NAME: sr::Weapon::ForwardToModels
 // sr::Weapon::vf24: forward the call to the two attached objects (if alive), then to the base
 struct Obj { void F(int a); };   // 0x401636
 struct HandleEntry { Obj* obj; unsigned tag; };

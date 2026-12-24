@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Creates a weapon with its standard values.
+// NAME: sr::Weapon::Weapon
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_heap;              // 0x11e86d8
 struct Clock { double Seconds(); };  // 0x671f90

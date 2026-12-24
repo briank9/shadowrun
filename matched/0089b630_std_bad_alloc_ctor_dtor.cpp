@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Init_sr_Condition_Effect_ClassData: ClassData + Registry (real std::map). Port of twin 0082c230: the volatile store of the last pointer turns stack packing off (keeps the dead flag reset).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game logic] Registers the class sr::Condition_Effect and creates the list of effects that scripts started by name.
+// NAME: sr::Condition_Effect::RegisterClass
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

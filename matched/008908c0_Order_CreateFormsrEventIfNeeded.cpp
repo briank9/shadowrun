@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Adds ammunition to a weapon, plays the pick-up effect and tells the player how much he got.
+// NAME: sr::Weapon::AddAmmo
 struct Pair {
   int a, b;
   bool operator==(const Pair& o) const { return a == o.a && b == o.b; }

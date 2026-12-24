@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Copies the stored positions of the body parts to the three models of a weapon.
+// NAME: sr::Weapon::CopyPosesToModels
 // Obj_CopyBlocksToTargets: for three handles, resolves the target object, notifies the manager, copies the
 // 0x30-byte float blocks 1..count-1 into the target's block array when allowed, sets a dirty flag and
 // calls the target's update virtual.

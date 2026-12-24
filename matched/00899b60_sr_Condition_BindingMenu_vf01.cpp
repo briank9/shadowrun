@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Loads the settings of the mission script condition about the selection wheel.
+// NAME: sr::Condition_BindingMenu::Load
 // gaia::Action_Encounter::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) stream the fields at +0x68 (4) and +0x6c (4) through slot 6.
 extern int g_table;                                    // DAT_01279cec

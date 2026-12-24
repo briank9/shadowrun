@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Hands a newly made weapon to the character it was ordered for.
+// NAME: sr::OrderFormWeapon::Callback
 struct Pending { bool waiting; int status, id; };
 struct Order { char pad[0x50]; Pending *pending; char pad2[16]; unsigned char slot; };
 struct Item { int type, id; };

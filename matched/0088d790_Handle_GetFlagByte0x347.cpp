@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns a yes or no value from the settings of a weapon.
+// NAME: sr::Weapon::GetSetting347
 struct Obj {
   char pad_0[0x347];
   bool f;

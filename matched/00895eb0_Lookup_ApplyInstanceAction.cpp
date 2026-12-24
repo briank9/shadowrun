@@ -1,4 +1,6 @@
 // STATUS: MATCH - g_NoTeam.a read into named local na (re-read after b->GetPair) fixes esi and the WString/new-temp slots
+// DOES: [Combat] Starts one strike with a weapon: forgets who was hit before, reports it and plays the swing effect.
+// NAME: sr::Weapon::StartStrike
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

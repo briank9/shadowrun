@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Destroys a weapon, takes it from its carrier and removes its ammunition.
+// NAME: sr::Weapon::~Weapon
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern void* g_heap;                              // 0x11e86d8

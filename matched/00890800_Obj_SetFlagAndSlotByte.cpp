@@ -1,4 +1,6 @@
 // STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
+// DOES: [Weapons] Sets whether a weapon and its ammunition never run out of reserve.
+// NAME: sr::Weapon::SetUnlimitedReserve
 struct Obj {
   char pad_0[0x28];
   bool f;

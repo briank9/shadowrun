@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Tells whether the clip is too empty for a shot while there is still ammunition, so that a reload is needed.
+// NAME: sr::Weapon::NeedsReload
 struct Obj {
   char pad_0[0x3a0];
   int f3a0;

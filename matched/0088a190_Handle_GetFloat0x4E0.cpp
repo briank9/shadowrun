@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the camera angle of view that belongs to a weapon.
+// NAME: sr::Weapon::GetFieldOfView
 struct Obj {
   char pad_0[0x4e0];
   float f;

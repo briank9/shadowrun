@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the number of the weapon kind.
+// NAME: sr::Weapon::GetKind
 struct Obj {
   char pad_0[0x438];
   int f;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Creates an empty record of a shot or hit with no target.
+// NAME: ShotRecord::ShotRecord
 struct Vec3 {
     float x, y, z;
     Vec3() {}

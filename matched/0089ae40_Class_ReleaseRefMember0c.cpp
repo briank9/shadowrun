@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mWx8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Destroys an entry of a search tree sorted by text and frees the text.
+// NAME: StringTreeNode_Destroy_0089ae40
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

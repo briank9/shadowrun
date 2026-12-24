@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Finishes one reload step: moves rounds into the clip and ends when it is full or the reserve is empty.
+// NAME: sr::Weapon::FinishReloadStep
 struct Obj {
   void Transfer();
   int A();

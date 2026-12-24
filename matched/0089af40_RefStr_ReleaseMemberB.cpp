@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys an entry of a search tree sorted by text and frees its memory if asked.
+// NAME: StringTreeNode_Delete_0089af40
 // Class_ReleaseRefAndFree: scalar deleting destructor: release the ref-counted buffer at +0xc, free this with the
 // game heap when bit 0 of the flags is set; returns this.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

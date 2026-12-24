@@ -2,6 +2,8 @@
 // sr::Weapon::vf03: if the handle at +0x80 is 0xff, calls the local-object SetHandle(0xfe) and a virtual slot 0xec
 // with &local; then calls Biped::vf03(param) non-virtually.
 // FLAGS: /O2 /Gy
+// DOES: [Weapons] Probably: gives a weapon that belongs to nobody a neutral owner number before the base class step.
+// NAME: sr::Weapon::Slot_03
 struct Weapon;
 struct Handle {
   void SetHandle(int h);                  // thiscall, ecx = &local, callee cleans (0x4e8df0)

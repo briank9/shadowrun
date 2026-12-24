@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the display name of a weapon.
+// NAME: sr::Weapon::GetDisplayName
 struct Sub { void Ext(); };
 struct Obj {
   char pad_0[0x340];

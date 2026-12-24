@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Places the models of a weapon for this frame: in the hands, on the body or hidden.
+// NAME: sr::Weapon::UpdatePlacement
 struct __declspec(align(16)) Mat { float m[12]; };
 struct Lookup { void* Mul(); };
 struct Slot { Lookup* Resolve(Mat* out); };

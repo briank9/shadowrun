@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Probably: mission script condition that looks up a named effect and tells whether it is gone.
+// NAME: sr::Condition_Effect::Check
 struct Handle {
   unsigned value;
   void* ResolveSelfPtr();

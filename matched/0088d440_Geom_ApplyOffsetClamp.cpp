@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns how large the crosshair of a weapon must be for its current spread and shot pattern.
+// NAME: sr::Weapon::GetCrosshairSize
 struct Owner {
     char pad_0[0x38c];
     int mode;                   // +0x38c

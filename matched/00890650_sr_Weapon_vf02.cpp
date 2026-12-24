@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Saves a weapon with the name of its carrier, its slot and its ammunition.
+// NAME: sr::Weapon::Save
 // sr::Weapon::vf02: serialize (write): base Object::vf02, then (version <= 0 and net flag) owner name, slot index,
 // and the linked object's packed type + range.
 // The Unpack value lands in the dead `s` arg slot: it is a by-value param (Slot, empty user copy ctor) of a forceinline wrapper.

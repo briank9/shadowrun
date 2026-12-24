@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Game logic] Removes the class sr::Condition_Effect and the list of named effects at shutdown.
+// NAME: sr::Condition_Effect::UnregisterClass
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

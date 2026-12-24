@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game logic] Mission script condition: tells whether the selection wheel of a player is open and on the wanted entry, or closed.
+// NAME: sr::Condition_BindingMenu::Evaluate
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Adds one clip of rounds to the reserve of a weapon.
+// NAME: sr::Weapon::AddAmmoClip
 struct Obj {
   bool Ext();
 };

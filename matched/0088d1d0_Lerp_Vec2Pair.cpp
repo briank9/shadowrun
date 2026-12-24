@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Works out the aim spread between the best and the worst value of a weapon.
+// NAME: sr::Weapon::LerpSpread
 struct Obj {
   char pad_0[0x3dc];
   float a[4];   // +0x3dc

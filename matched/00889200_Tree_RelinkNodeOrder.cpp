@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mi8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Turns a branch of a search tree to the right to keep the tree balanced.
+// NAME: Tree_RotateRight_00889200
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Tells whether a weapon can take more ammunition.
+// NAME: sr::Weapon::CanTakeAmmo
 struct Obj {
   bool Ext();
 };

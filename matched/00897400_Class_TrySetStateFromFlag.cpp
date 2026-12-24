@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Fires an aimed shot and sets the matching fire state of the weapon.
+// NAME: sr::Weapon::FireShot
 struct Obj { char pad[0x388]; int flag; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

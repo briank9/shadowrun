@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Combat] Returns the first character that a strike with the weapon would hit now, for the crosshair.
+// NAME: sr::Weapon::FindStrikeTarget
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

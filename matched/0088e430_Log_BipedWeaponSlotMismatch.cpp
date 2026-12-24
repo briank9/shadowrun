@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes into the log which character does what with which weapon in which slot.
+// NAME: Log_BipedWeaponSlot
 struct LogObj {
   char pad_0[9];
   char f9;

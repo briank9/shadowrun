@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Takes all rounds out of a weapon.
+// NAME: sr::Weapon::EmptyAmmo
 struct Obj {
   int Ext(int a, int b);
 };
