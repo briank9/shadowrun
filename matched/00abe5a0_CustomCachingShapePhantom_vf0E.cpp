@@ -1,34 +1,26 @@
-// STATUS: 87.2% Same size and loop, virtual target loaded after arguments through eax instead of earlier through edx
-// FLAGS: /O2 /Gy
-struct Context { int words[5]; };
-struct World { char pad[0x68]; Context *context; };
-struct Result { int unused; bool done; };
-struct Listener {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void Notify(void *, void *, Context *, Result *);
-};
-struct Entry {
-    Listener *listener;
-    void *object;
-    Entry(const Entry &e) : listener(e.listener), object(e.object) {}
-};
-struct Phantom {
-    char pad[8];
-    World *world;
-    int unused;
-    char shape[0x130 - 0x10];
-    Entry *entries;
-    int count;
-    void vf0E(Result *);
-};
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+// DOES: [Physics] Tells every listener of the phantom, last one first, about an event and stops when the result says it is done.
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define BB(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+struct Context { int w[5]; }; struct Input { char pad[0x68]; Context* ctx; };
+struct Result { int u; bool done; };
+struct L;
+struct L { virtual void v0(); virtual void v1(); virtual void Notify(void* b, void* a, Context* c, Result* r); };
+struct Entry { L* l; void* o; Entry(const Entry& e) : l(e.l), o(e.o) {} };
+struct Ph { char pad[8]; Input* w; int u; char shape[0x120]; Entry* d; int n; void vf0E(Result* r); };
+// DOES: [Physics] Tells every listener of the phantom, last one first, about an event and stops when the result says it is done.
+// NOTE: the volatile read and BB() emit no code; they only fix the load order and the registers.
 // FUNCTION: 00abe5a0
-void Phantom::vf0E(Result *arg) {
-    Context ctx = *world->context;
-    for (int i = count - 1; i >= 0; --i) {
-        Entry e(entries[i]);
-        e.listener->Notify(shape, e.object, &ctx, arg);
+void Ph::vf0E(Result* arg) {
+    Context ctx = *w->ctx;
+    for (int i = n - 1; i >= 0; --i) {
+        Entry& r = d[i]; L* l = r.l; void* o = *(void* volatile*)&r.o; typedef void (__thiscall *F)(L*, void*, void*, Context*, Result*);
+        F f = (*(F**)l)[2]; 
+        // FILLER: BB() on i and arg fixes the register choice
+        BB(i) BB(arg)
+        f(l, shape, o, &ctx, arg);
         if (arg->done) break;
     }
 }

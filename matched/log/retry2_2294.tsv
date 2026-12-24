@@ -1,0 +1,1 @@
+009804e0	100.0	400	182	/O2 /Gy /EHsc /arch:SSE2	improved from 31.0%: MATCH; MaxLevel and Ratio are called twice; all new values live in one DmgState local, level is counted in place; store order has, level, ratio, c, below; SP1, not RTM

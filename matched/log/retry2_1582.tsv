@@ -1,0 +1,3 @@
+00add280	100.0	120	42	/O2 /Gy /EHs-c- /GS-	improved from 15.7%: MATCH; hkThreadMemory row put inlined for every item, then the node freed as a chunk; J_() filler on the item index
+00b96094	100.0	600	243	/O1 /Gy	improved from 87.3%: MATCH; esi/edi swap solved by a register priority filler, BB(e) twice inside the copy loop
+00bc25c0	100.0	60	25	/O2 /Gy /arch:SSE2	improved from 33.3%: MATCH; two out pointers set by a chained assignment, then early return and else-if clamp; no filler

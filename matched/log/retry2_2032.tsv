@@ -1,0 +1,3 @@
+00a5eb70	100.0	0	0	-	unchanged: already MATCH
+00541010	100.0	600	269	/O2 /Gy /EHsc /arch:SSE2	improved from 7.8%: MATCH; eight corners as c[i] = Vec3(...) with a user-written operator=; noinline stand-in body of ProjectPoint as in 00541220; SP1, not RTM
+00be1e80	100.0	0	0	-	unchanged: already MATCH

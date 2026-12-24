@@ -1,54 +1,15 @@
-// STATUS: 20.0% new partial from NOFILE (COMPILER: 1310, /O2 /Gy /GS-)
+// STATUS: MATCH
 // COMPILER: 1310
-// FLAGS: /O2 /Gy /GS-
+// FLAGS: /O2 /Gy
+struct E { int a, b; };
+struct St { int p0, p4; E* begin; int pc; E* cur; unsigned short idx, cnt, m18, p1a; unsigned random : 1, seq : 1, rest : 30; char p20; bool m21; bool Rnd(); int Adv();
+  __forceinline bool Step() { bool w = false; ++idx; if (idx < cnt) { if (seq) ++cur; } else { if (seq) cur = begin; idx = 0; w = true; } return w; } };
 // FUNCTION: 009bf7b0
-struct Entry_9bf7b0 {
-    int a, b;
-};
-struct Stream_9bf7b0 {
-    int pad0;
-    int pad4;
-    Entry_9bf7b0* m_begin;
-    int padc;
-    Entry_9bf7b0* m_cur;
-    unsigned short m_idx;
-    unsigned short m_count;
-    unsigned short m_18;
-    unsigned short pad1a;
-    unsigned int m_flags;
-    char pad20;
-    char m_21;
-
-    char Rand_PickIndexFromTable(); // 0x9bf460
-    int Stream_AdvanceCursorWrap();
-};
-
-int Stream_9bf7b0::Stream_AdvanceCursorWrap() {
-    int res = 0x11;
-    if (m_cur) {
-        char wrapped;
-        unsigned int flags = m_flags;
-        if ((flags & 1) == 0) {
-            wrapped = 0;
-            m_idx++;
-            if (m_idx < m_count) {
-                if ((flags & 2) != 0) {
-                    m_cur++;
-                }
-            } else {
-                if ((flags & 2) != 0) {
-                    m_cur = m_begin;
-                }
-                m_idx = 0;
-                wrapped = 1;
-            }
-        } else {
-            wrapped = Rand_PickIndexFromTable();
-        }
-        if ((m_flags & 2) != 0 && (wrapped == 0 || m_21 != 0)) {
-            m_18 = 0;
-            res = 1;
-        }
+int St::Adv() {
+    int r = 0x11;
+    if (cur) {
+        bool w; if (random) w = Rnd(); else w = Step();
+        if (seq && (!w || m21)) { m18 = 0; *(int*)&r = 1; }
     }
-    return res;
+    return r;
 }

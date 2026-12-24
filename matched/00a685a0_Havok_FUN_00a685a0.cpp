@@ -1,50 +1,15 @@
-// STATUS: 87.8% vptr store lands one slot late (orig: right after fc store, before the arg load); tail store order differs slightly
-// FLAGS: /O2 /Gy
-// Havok: object ctor storing array pointers/counts and the half-extents / center of an aabb.
-struct Aabb { float min[4]; float max[4]; };
-struct Vec4 { float x, y, z, w; };
-struct Data {
-    unsigned short memSize;     // +4
-    short refCount;             // +6
-    int f8;
-    int fc;
-    float f10;
-    Data(float f) { refCount = 1; f10 = f; f8 = 0; fc = 8; }
-};
-struct Obj : Data {
-    virtual ~Obj();
-    char pad_14[0xc];
-    Vec4 extents;               // +0x20
-    Vec4 center;                // +0x30
-    int a;                      // +0x40
-    int numWords;               // +0x44
-    int numWordsFlags;          // +0x48
-    int numBytes;               // +0x4c
-    int p50;                    // +0x50
-    int n54;                    // +0x54
-    int n54Flags;               // +0x58
-    Obj(int arr, int nbytes, int p, int n, const Aabb* box, float f);
-};
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c- /GS-
+typedef float hkReal; typedef unsigned short U16;
+struct V4 { hkReal x, y, z, w; hkReal& operator()(int i) { return (&x)[i]; } const hkReal& operator()(int i) const { return (&x)[i]; } __forceinline void setSub4(const V4& a, const V4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; } __forceinline void setAdd4(const V4& a, const V4& b) { const float* p = &a.x; const float* q = &b.x; x = p[0] + q[0]; y = p[1] + q[1]; z = p[2] + q[2]; w = p[3] + q[3]; } __forceinline void mul4(hkReal s) { x *= s; y *= s; z *= s; w *= s; } };
+struct Aabb { V4 mn, mx; };
+template<class T> struct hkArray { T* d; int n; int c; __forceinline hkArray(T* p, int s, int k) : d(p), n(s), c(k | 0x80000000) {}  };
+struct Ref { virtual ~Ref() {} U16 mem; short cnt; Ref() : cnt(1) {} };
+struct Shape : Ref { int user; int type; Shape(int t) : user(0), type(t) {} };
+struct Sphere : Shape { hkReal radius; Sphere(int t, hkReal r) : Shape(t), radius(r) {} };
+struct Convex : Sphere { Convex(int t, hkReal r) : Sphere(t, r) {} };
+struct Verts : Convex { V4 pad; };
+struct CV : Convex { int pad14[3]; V4 ext, cen; hkArray<V4> rot; int numV; hkArray<V4> pl; CV(V4* r, int n, V4* p, int np, const Aabb& b, hkReal rad); ~CV(); };
+// DOES: [Physics] Builds a convex vertices shape on caller-owned vertex and plane arrays and stores the half extents and the center of its box.
 // FUNCTION: 00a685a0
-Obj::Obj(int arr, int nbytes, int p, int n, const Aabb* box, float f) : Data(f)
-{
-    { int& q = a; q = arr; }
-    int w = ((nbytes + 3) & ~3) / 4;
-    numWords = w;
-    numWordsFlags = w | 0x80000000;
-    numBytes = nbytes;
-    n54 = n;
-    p50 = p;
-    n54Flags = n | 0x80000000;
-    extents.x = box->max[0] - box->min[0];
-    extents.y = box->max[1] - box->min[1];
-    extents.z = box->max[2] - box->min[2];
-    extents.w = box->max[3] - box->min[3];
-    extents.x *= 0.5; extents.y *= 0.5; extents.z *= 0.5; extents.w *= 0.5;
-    center.x = box->min[0] + box->max[0];
-    center.y = box->min[1] + box->max[1];
-    center.z = box->min[2] + box->max[2];
-    center.w = box->min[3] + box->max[3];
-    center.x *= 0.5; center.y *= 0.5; center.z *= 0.5; center.w *= 0.5;
-}
+CV::CV(V4* r, int n, V4* p, int np, const Aabb& b, hkReal rad) : Convex(8, rad), rot(r, ((n + 3) & ~3) / 4, ((n + 3) & ~3) / 4), numV(n), pl(p, np, np) { ext.setSub4(b.mx, b.mn); ext.mul4(0.5f); cen.setAdd4(b.mn, b.mx); cen.mul4(0.5f); }

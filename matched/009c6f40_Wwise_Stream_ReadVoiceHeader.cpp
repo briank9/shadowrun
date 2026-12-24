@@ -1,9 +1,7 @@
-// STATUS: 94.9% 117/117B under COMPILER 1310; only push edi vs mov [ebx+0x30],ebp swapped
-// FUNCTION: 009c6f40
+// STATUS: MATCH
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
+// FUNCTION: 009c6f40
 struct Stream9c {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -11,9 +9,7 @@ struct Stream9c {
     virtual int vf28(void** ppData, unsigned int* pSize);
     virtual int vf2c(void** ppData, unsigned int* pSize);
     char pad04[0x2c];
-    int m_30;
-    int m_34;
-    int m_38;
+    struct W { int a, b, c; void Set(int x, int y, int z) { b = y; c = z; a = x; } } w;
     unsigned int m_3c;
     int ReadVoiceHeader(void** ppData, unsigned int* pSize);
 };
@@ -31,12 +27,8 @@ int Stream9c::ReadVoiceHeader(void** ppData, unsigned int* pSize) {
     *ppData = (unsigned char*)*ppData + 1;
     *pSize -= 1;
     m_3c = d;
-    _ReadWriteBarrier();
-    m_34 = b;
-    m_38 = c;
-    m_30 = a;
-    _ReadWriteBarrier();
-    if (vf2c(ppData, pSize) == 1) {
+    w.Set(a, b, c); int r = vf2c(ppData, pSize);
+   if (r == 1) {
         vf28(ppData, pSize);
     }
     return 1;

@@ -1,0 +1,3 @@
+009c1dd0	100.0	400	100	/O2 /Gy (COMPILER 1310)	improved from 82.4%: MATCH; the three words are a small member struct set by one inline Set(a, b, c); no filler
+00b6d9f0	100.0	60	24	/O2 /Gy	improved from 98.4%: MATCH; the gear callee returns a one-byte struct by value
+00b9e169	100.0	30	10	/O1 /Oy- /GS-	improved from 91.2%: MATCH; Init(int) as a noinline member with memset, body of the callee 00b9ab04 included

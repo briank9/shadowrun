@@ -1,53 +1,56 @@
-// STATUS: 7.8%
-// COMPILER: RTM
-// NOTE: ltcg.py tried (no gain); maybe PGO/size-tuned LTCG codegen
-struct Vec3 { float x, y, z; };
-struct Box { Vec3 mn, mx; };
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+struct Vec3 {
+    float x, y, z;
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    void Set(float a, float b, float c) { x = a; y = b; z = c; }
+    Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
+};
+struct Box {
+    Vec3 mn, mx;
+};
+#define FM 3.402823466e+38F
 
 struct Camera {
     char pad[0xa0];
     float m[8];
-    bool ProjectPoint(const Vec3* in, Vec3* out);
-    int ComputeFromPoints(const Box* b, Vec3* mn, Vec3* mx);
+    bool ProjectPoint(const Vec3& p, Vec3& screen) const;
+    int Bounds(const Box& b, Vec3& mn, Vec3& mx) const;
 };
 
-__declspec(noinline) bool Camera::ProjectPoint(const Vec3* in, Vec3* out)
+__declspec(noinline) bool Camera::ProjectPoint(const Vec3& p, Vec3& screen) const
 {
-    float w = m[0] * in->x + m[1];
+    float w = m[0] * p.x + m[1];
     if (w < m[2]) return false;
-    out->x = w; out->y = m[3]; out->z = m[4];
+    screen.x = w; screen.y = m[3]; screen.z = m[4];
     return true;
 }
 
+// NOTE: ProjectPoint is a noinline stand-in body (as in 00541220): it leaves edx alone, so mn stays in edx across the call.
 // FUNCTION: 00541010
-int Camera::ComputeFromPoints(const Box* b, Vec3* mn, Vec3* mx)
-{
-    Vec3 v;
+int Camera::Bounds(const Box& b, Vec3& mn, Vec3& mx) const {
     Vec3 c[8];
-    c[0].x = b->mn.x; c[0].y = b->mn.y; c[0].z = b->mn.z;
-    c[1].x = b->mn.x; c[1].y = b->mn.y; c[1].z = b->mx.z;
-    c[2].x = b->mn.x; c[2].y = b->mx.y; c[2].z = b->mn.z;
-    c[3].x = b->mn.x; c[3].y = b->mx.y; c[3].z = b->mx.z;
-    c[4].x = b->mx.x; c[4].y = b->mn.y; c[4].z = b->mn.z;
-    c[5].x = b->mx.x; c[5].y = b->mn.y; c[5].z = b->mx.z;
-    c[6].x = b->mx.x; c[6].y = b->mx.y; c[6].z = b->mn.z;
-    c[7].x = b->mx.x; c[7].y = b->mx.y; c[7].z = b->mx.z;
-    mn->x = 3.402823466e+38F;
-    mn->y = 3.402823466e+38F;
-    mn->z = 3.402823466e+38F;
-    mx->x = -3.402823466e+38F;
-    mx->y = -3.402823466e+38F;
-    mx->z = -3.402823466e+38F;
+    c[0] = Vec3(b.mn.x, b.mn.y, b.mn.z);
+    c[1] = Vec3(b.mn.x, b.mn.y, b.mx.z);
+    c[2] = Vec3(b.mn.x, b.mx.y, b.mn.z);
+    c[3] = Vec3(b.mn.x, b.mx.y, b.mx.z);
+    c[4] = Vec3(b.mx.x, b.mn.y, b.mn.z);
+    c[5] = Vec3(b.mx.x, b.mn.y, b.mx.z);
+    c[6] = Vec3(b.mx.x, b.mx.y, b.mn.z);
+    c[7] = Vec3(b.mx.x, b.mx.y, b.mx.z);
+    mn.Set(FM, FM, FM); mx.Set(-FM, -FM, -FM);
     int n = 0;
-    for (int i = 0; i < 8; i++) {
-        if (ProjectPoint(&c[i], &v)) {
-            if (v.x < mn->x) mn->x = v.x;
-            if (v.y < mn->y) mn->y = v.y;
-            if (v.z < mn->z) mn->z = v.z;
-            if (v.x > mx->x) mx->x = v.x;
-            if (v.y > mx->y) mx->y = v.y;
-            if (v.z > mx->z) mx->z = v.z;
-            n++;
+    for (int i = 0; i < 8; ++i) {
+        Vec3 v;
+        if (ProjectPoint(c[i], v)) {
+            if (v.x < mn.x) mn.x = v.x;
+            if (v.y < mn.y) mn.y = v.y;
+            if (v.z < mn.z) mn.z = v.z;
+            if (v.x > mx.x) mx.x = v.x;
+            if (v.y > mx.y) mx.y = v.y;
+            if (v.z > mx.z) mx.z = v.z;
+            ++n;
         }
     }
     return n;
