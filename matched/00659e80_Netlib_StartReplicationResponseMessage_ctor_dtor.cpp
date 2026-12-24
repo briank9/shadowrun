@@ -1,4 +1,6 @@
 // STATUS: 99.3% only q.a copy register (ecx vs edx) after the inlined msg ctor; conn/id order fixed by volatile id read + Tn(conn) + Tn(q.b)
+// DOES: [Network] Answers a start-replication request: sends a start replication response message over the connection and logs whom it answers.
+// NAME: NetSession::RespondStartReplication
 template<class T> inline T Tn(T x){ return x ? x : x; }
 struct CS { void Enter(); void Leave(); };
 CS* __cdecl GetCS(void);

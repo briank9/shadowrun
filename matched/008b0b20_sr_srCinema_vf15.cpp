@@ -1,4 +1,5 @@
 // STATUS: 99.2% second AssignNodeRef still push eax before lea ecx; inline operator= there fixes the order but loses the ErrorLog vtable hoist into ebp (constant 2 hoisted instead)
+// DOES: [Game] Runs the base cinema handler, marks the cinema inactive, copies the state of an existing cinema object if there is one, and loads an object from each of two stored resource ids that is set (the second replaces the first). When the game calls it is unknown.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 

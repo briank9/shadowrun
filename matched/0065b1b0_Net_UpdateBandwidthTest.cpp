@@ -1,4 +1,5 @@
 // STATUS: 99.2% only case 3: the restoring fldcw is scheduled before the format-string push (orig: after it)
+// DOES: [Network] Takes one network test result for a client (bandwidth test progress, connectivity mask with latency and NAT type, outbound bandwidth, or hosting reliability), logs it and stores it in the client record.
 struct StatusConfig {
     char reserved[0x20c];
     int threshold;

@@ -1,4 +1,5 @@
 // STATUS: 99.2% out/uNext slot swap, out/count esi/ebp swap, du+u xmm0/xmm1 roles differ
+// DOES: [Rendering] Draws the smartlink shape: builds a ring of quads between a near and a far radius around a circle, with segment count, height, start angle and texture values from the parameter table.
 template<class T> __forceinline T& PIN_(T& x) { T& q = x; return q; }
 #include <math.h>
 

@@ -1,4 +1,5 @@
 // STATUS: 99.6% !ready block: handled ptr loaded into eax (original ecx); store order fixed by _ReadWriteBarrier
+// DOES: [UI] Supplies the icon for a cell of the player stats list: column 1 shows the race icon (with a lineage variant), column 2 a speaker icon when the player talks or has the speaker flag; no icon before the game data is ready.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct Player { char pad[0xa8]; int race; int lineage; bool talking; bool speaker; char pad2[0x9e]; };

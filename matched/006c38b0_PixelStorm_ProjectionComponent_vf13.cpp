@@ -1,4 +1,5 @@
 // STATUS: 99.2% - size right, everything exact except the register choice in the 0x38 lookup and the size read after it (7 instructions)
+// DOES: [Particles] Draws the projection component of a PixelStorm effect: works out the eye position and up vector from the frame, then calls the component renderer for each particle; for its own particle buffer it skips those whose second value is not above zero.
 // NOTE: J_() on the stride and the volatile read of size are no-code knobs that only steer cl's register choice.
 extern const float zdum;
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

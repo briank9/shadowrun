@@ -1,4 +1,5 @@
 // STATUS: 99.3% base and index order in five addresses data[index]
+// DOES: [Physics] Collision effect: takes the contact with the largest absolute distance value among those selected by the mask, posts an effect event at its position and normal with its strength, and stores the hit count, material and strength.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 #include <math.h>
 extern const float kZero;                                  // 0xf1b18c, 0.0f

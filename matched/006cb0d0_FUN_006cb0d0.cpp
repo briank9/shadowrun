@@ -1,4 +1,6 @@
 // STATUS: 99.2% mulsd operand roles / load order differ in rows out1/4/8
+// DOES: [Math] Multiplies a 4x4 matrix by a 4x3 matrix whose fourth column counts as 0, 0, 0, 1, and writes the 4x4 result.
+// NAME: Math_MultiplyMatrix4x4By4x3
 // out = a(4x4) * b(4x3 affine) computed in double, columns stored first; Pad() leaves pick SSE2 mulsd roles (hill-climbed, retry2_2692_hc.py).
 // FLAGS: /O2 /Gy /arch:SSE2
 __forceinline float Pad(float a) { float q = a; return q; }
