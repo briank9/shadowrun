@@ -1,5 +1,6 @@
 // STATUS: 83.2% registers right; left: original stores a[3] early and copies it to a[5] after the second fldcw (mov eax,ebx), ours stores a[5] early
 // FLAGS: /O2 /Gy
+// SIZE: 304
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 #define RB _ReadWriteBarrier();

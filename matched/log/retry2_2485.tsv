@@ -1,1 +1,1 @@
-00756c20	99.9	2400	600	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 34.0%: three separate branches, each with its own handle set-up, plus named sub values fix the spill and the frame size; h and extra share one slot through a union; J_() knob on field_440; one instruction left: the operand order of extra + n1 (lea eax,[ebx+edx] against [edx+ebx]), stopped at the 600 limit
+00756c20	100.0	2400	600	/O2 /Gy /EHsc /arch:SSE2 /MD	match: n1 set to 0 at the top, before the shared handle/extra slot, gives the operand order of extra + n1

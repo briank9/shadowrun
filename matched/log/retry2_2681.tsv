@@ -1,1 +1,1 @@
-0074d5d0	99.2	625	530	default	improved from 28.7%: length exact; elapsed time high word shares the key slot, three temporaries share one buffer, id compare by a copy; left: the first id copy is loaded in ecx (original edx) and stored one instruction early
+0074d5d0	100.0	625	530	default	match: __restrict on the cache entry pointer loads both ids before the first is stored

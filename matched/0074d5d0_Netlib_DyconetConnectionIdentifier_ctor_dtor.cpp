@@ -1,7 +1,7 @@
-// STATUS: 99.2% length exact; left: the first id copy is loaded in ecx (original edx) and stored one instruction early
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Network] At most every 500 ms: sends the session slot when it changed and pushes new or changed user identifiers for party members and the four local clients, remembering the time of the last send.
-// NOTE: J_ value joins and the shared byte buffer for the three temporaries are no-code knobs; the empty high word of the elapsed time is a real store
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// NOTE: no-code knob: __restrict on the cache entry pointer (lets both ids be loaded before the first is stored); the shared byte buffer for the three temporaries is for the stack layout; the empty high word of the elapsed time is a real store (volatile hi)
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {
@@ -164,8 +164,8 @@ void Dyco::Tick()
           if (c) {
             void* cid = c->id;
             if (!g_party.HasUser(cid)) {
-              Entry* e = g_cache.Get(i);
-              int a1 = e->f10; int b = J_(e->fc4); int a = a1;
+              Entry* __restrict e = g_cache.Get(i);
+              int a = e->f10; int b = e->fc4;
               RaceIdentifier r1;
               if (!g_party.IsEmpty()) {
                 Table* t = GetTable();
