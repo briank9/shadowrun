@@ -1,4 +1,5 @@
-// STATUS: PARTIAL (98.9%), exact length and frame - left: ecx/edx swap at the start of the fast update, two x87 pairs
+// STATUS: MATCH
+// DOES: [Physics] Collides a shape with a mesh or other shape stored in a bounding tree: queries the tree with the moving box of the shape, creates and removes the child agents to fit the hits, then runs every child agent.
 // FLAGS: /O2 /Gy /GS-
 // Havok 4.5 hkBvTreeAgent::processCollision: query the bv tree with the swept (cached) aabb of A, update the child
 // agents like 00a8b540, then process every child agent.
@@ -8,32 +9,27 @@ extern unsigned long g_hkThreadMemoryTls;  // 0x195b754
 typedef float hkReal;
 typedef unsigned int hkpShapeKey;
 
-struct TimerCommand { const char* name; unsigned time; int pad; };
-struct TimerListCommand : TimerCommand { const char* nameOfFirstSplit; };
-struct MonitorStream {
-    int pad0; char* cur; int pad8; char* end;
-    static __forceinline MonitorStream& getInstance() { return *(MonitorStream*)TlsGetValue(g_tlsMonitorStream); }
+// Times are written as records into a per-thread log buffer.
+struct TimeMark {
+    const char* label; unsigned start; unsigned unused;
+    static __forceinline unsigned ReadTicks() {
+        unsigned ticks;
+        // INLINE ASM: Havok timer
+        __asm {
+            rdtsc
+            mov dword ptr [ticks], eax
+        }
+        return ticks;
+    }
 };
-// INLINE ASM: Havok timer (rdtsc time stamp in the two macros below)
-#define TIMER_MARK(label) do {                                            \
-    MonitorStream& stream = MonitorStream::getInstance();                 \
-    TimerCommand* cmd = (TimerCommand*)stream.cur;                        \
-    if (cmd < (TimerCommand*)stream.end) {                                \
-        cmd->name = (label);                                              \
-        unsigned tsc; __asm { __asm rdtsc __asm mov tsc, eax } cmd->time = tsc;                                                             \
-        stream.cur = (char*)(cmd + 1);                                    \
-    }                                                                     \
-} while (0)
-#define TIMER_BEGIN_LIST(label, first) do {                               \
-    MonitorStream& stream = MonitorStream::getInstance();                 \
-    TimerListCommand* cmd = (TimerListCommand*)stream.cur;                \
-    if (cmd < (TimerListCommand*)stream.end) {                            \
-        cmd->name = (label);                                              \
-        cmd->nameOfFirstSplit = (first);                                  \
-        unsigned tsc; __asm { __asm rdtsc __asm mov tsc, eax } cmd->time = tsc;                                                             \
-        stream.cur = (char*)(cmd + 1);                                    \
-    }                                                                     \
-} while (0)
+struct TimeMarkList : TimeMark { const char* firstPart; };
+struct TimeLog {
+    char* begin; char* pos; char* cap; char* limit;
+    static __forceinline TimeLog& Current() { return *(TimeLog*)TlsGetValue(g_tlsMonitorStream); }
+    __forceinline bool HasRoom() { return pos < limit; }
+};
+#define TIME_LIST(LABEL, FIRST) { TimeLog& log = TimeLog::Current(); if (log.HasRoom()) { TimeMarkList* m = (TimeMarkList*)log.pos; m->label = LABEL; m->firstPart = FIRST; m->start = TimeMark::ReadTicks(); log.pos = (char*)(m + 1); } }
+#define TIME_MARK(LABEL) { TimeLog& log = TimeLog::Current(); if (log.HasRoom()) { TimeMark* m = (TimeMark*)log.pos; m->label = LABEL; m->start = TimeMark::ReadTicks(); log.pos = (char*)(m + 1); } }
 
 void hkArrayUtil_reserve(void* arr, int n, int elemSize);   // 0xa4dbe0
 struct hkThreadMemory {
@@ -160,22 +156,25 @@ struct hkVector4Comparison {
     __forceinline void setAnd(hkVector4Comparison a, hkVector4Comparison b) { m_mask = a.m_mask & b.m_mask; }
     __forceinline int allAreSet(Mask m) const { return (m_mask & m) == m; }
 };
+struct hkSimdReal { hkReal m_real; __forceinline hkSimdReal() {} __forceinline hkSimdReal(hkReal r) : m_real(r) {} __forceinline operator hkReal&() { return m_real; } __forceinline operator hkReal() const { return m_real; } __forceinline const hkReal& getReal() const { return m_real; } };
 struct hkRotation;
 struct hkTransform;
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void operator=(const hkVector4& v) { x = v(0); y = v(1); z = v(2); w = v(3); }
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
-    __forceinline void setAll(hkReal a) { x = a; y = a; z = a; w = a; }
+    __forceinline void setAll(const hkReal& a) { x = a; y = a; z = a; w = a; }
+    __forceinline void setSub4Tmp(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b.x; (*this)(1) = a(1) - b.y; (*this)(2) = a(2) - b.z; (*this)(3) = a(3) - b.w; }
+    __forceinline void setSub4At(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; (*this)(1) = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
     __forceinline void setZero4() { x = y = z = w = 0; }
-    __forceinline void add4(const hkVector4& v) { x += v.x; y += v.y; z += v.z; w += v.w; }
+    __forceinline void add4(const hkVector4& v) { x += v(0); y += v(1); z += v(2); w += v(3); }
     __forceinline void sub4(const hkVector4& v) { x -= v.x; y -= v.y; z -= v.z; w -= v.w; }
     __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
     __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-    __forceinline void setMul4(hkReal r, const hkVector4& a) { x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
-    __forceinline void addMul4(hkReal r, const hkVector4& a) { x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+    __forceinline void setMul4(hkSimdReal rs, const hkVector4& a) { const hkReal& r = rs; x = r * a(0); y = r * a(1); z = r * a(2); w = r * a(3); }
+    __forceinline void addMul4(hkSimdReal rs, const hkVector4& a) { const hkReal& r = rs; x = x + r * a.x; y = y + r * a.y; z = z + r * a.z; w = w + r * a.w; }
     __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
     __forceinline void setMin4(const hkVector4& a, const hkVector4& b) {
         x = a.x < b.x ? a.x : b.x; y = a.y < b.y ? a.y : b.y; z = a.z < b.z ? a.z : b.z; w = a.w < b.w ? a.w : b.w;
@@ -258,8 +257,8 @@ namespace hkSweptTransformUtil {
     {
         const hkSweptTransform& st0 = ms0.getSweptTransform();
         const hkSweptTransform& st1 = ms1.getSweptTransform();
-        hkVector4 diff0; diff0.setSub4(st0.m_centerOfMass0, st0.m_centerOfMass1);
-        hkVector4 diff1; diff1.setSub4(st1.m_centerOfMass1, st1.m_centerOfMass0);
+        hkVector4 diff0; diff0.setSub4Tmp(st0.m_centerOfMass0, st0.m_centerOfMass1);
+        hkVector4 diff1; diff1.setSub4At(st1.m_centerOfMass1, st1.m_centerOfMass0);
         timOut.setMul4(deltaTime * st0.getInvDeltaTime(), diff0);
         timOut.addMul4(deltaTime * st1.getInvDeltaTime(), diff1);
     }
@@ -349,8 +348,8 @@ struct ChildBody {
 
 static __forceinline void fastUpdate(hkArray<hkpBvAgentEntryInfo>& partners, const hkArray<hkpShapeKey>& hitList, const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, hkpContactMgr* mgr, hkCollisionConstraintOwner& constraintOwner, ChildBody& modB) {
   {
-    hkpBvAgentEntryInfo* itr = partners.begin();
     hkpBvAgentEntryInfo* end = partners.end();
+    hkpBvAgentEntryInfo* itr = partners.begin();
     const hkpShapeKey* keyIt = hitList.begin();
     const hkpShapeKey* keyEnd = hitList.end();
     for (; itr != end; itr++) {
@@ -369,7 +368,7 @@ next:;
     }
   }
   const hkpShapeContainer* container = modB.m_container;
-  if (hitList.getSize() != partners.getSize()) {
+  if (hitList.m_size != partners.m_size) {
     hkpBvAgentEntryInfo* itr = partners.begin();
     hkpBvAgentEntryInfo* end = partners.end();
     const hkpShapeKey* keyIt = hitList.begin();
@@ -420,7 +419,7 @@ static __forceinline void sortedUpdate(hkArray<hkpBvAgentEntryInfo>& partners, c
   const hkpShapeContainer* container = modB.m_container;
   hkpBvAgentEntryInfo* out = result.begin();
   while (itr != end && keyIt != keyEnd) {
-    if (*keyIt == itr->m_key) {
+    if (itr->m_key == *keyIt) {
       *out = *itr;
       ++out;
       ++itr;
@@ -526,15 +525,14 @@ struct hkBvTreeAgent : public hkpCollisionAgent {
     }
     {
       ChildBody modB;
-      const hkpShape* bvTree = bodyB.m_shape;
-      const hkpShapeContainer* shapeContainer = bvTree->getContainer();
+      const hkpShapeContainer* shapeContainer = bodyB.m_shape->getContainer();
       modB.m_body.m_parent = &bodyB;
       modB.m_body.m_motion = bodyB.m_motion;
       modB.m_container = shapeContainer;
       if (m_useFastUpdate) {
         fastUpdate(m_collisionPartners, hitList, bodyA, bodyB, input, m_contactMgr, constraintOwner, modB);
       } else {
-        hkSort(hitList.begin(), hitList.getSize());
+        { hkpShapeKey* hits = hitList.begin(); hkSort(hits, hitList.getSize()); }
         sortedUpdate(m_collisionPartners, hitList, bodyA, bodyB, input, m_contactMgr, constraintOwner, modB);
       }
     }
@@ -550,7 +548,7 @@ void hkBvTreeAgent::processCollision(const hkpCdBody& bodyA, const hkpCdBody& bo
   hkpShapeBuffer buffer;
   hkpCdBody modifiedBodyB;
   {
-    TIMER_BEGIN_LIST("LtBvTree", "StQueryTree");
+    TIME_LIST("LtBvTree", "StQueryTree");
   }
   updatePartners(bodyA, bodyB, input, result);
   {
@@ -559,7 +557,7 @@ void hkBvTreeAgent::processCollision(const hkpCdBody& bodyA, const hkpCdBody& bo
     modifiedBodyB.m_parent = &bodyB;
     modifiedBodyB.m_motion = bodyB.m_motion;
     {
-      TIMER_MARK("StNarrowPhase");
+      TIME_MARK("StNarrowPhase");
     }
     const hkpShapeContainer* container = bodyB.m_shape->getContainer();
     for (; itr != end; itr++) {
@@ -570,6 +568,6 @@ void hkBvTreeAgent::processCollision(const hkpCdBody& bodyA, const hkpCdBody& bo
     }
   }
   {
-    TIMER_MARK("lt");
+    TIME_MARK("lt");
   }
 }
