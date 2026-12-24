@@ -1,0 +1,2 @@
+0077bcb0	MATCH	174	15	/O2 /Gy /EHsc /arch:SSE2	improved from 69.5%: three separate slot copies instead of one struct copy; no knobs
+009922a0	MATCH	174	132	cl 13.10 /O2 /Gy	improved from 56.3%: same source form as 009921e0; knob: KEEP_USE(this) x4 and KEEP_USE(item) x10 inside the loop (no code)

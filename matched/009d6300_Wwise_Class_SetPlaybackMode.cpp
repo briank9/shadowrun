@@ -1,5 +1,6 @@
-// STATUS: 95.3% exact 172/172B, eax/edx swap in mode==0 Flush/Seek
+// STATUS: MATCH
 // COMPILER: 1310
+// DOES: [Audio] Stops the stream and either keeps the unread part or seeks back to the start position.
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009d6300
 
@@ -52,27 +53,16 @@ void Player::Class_SetPlaybackMode(int mode) {
     if (mode == 1) {
         if (!m_flag && m_a38 != 0) {
             m_stream->Flush();
-            unsigned int pos = m_pos;
-            unsigned int a38 = m_a38;
-            if (pos < a38) {
-                pos = m_len;
-            }
-            m_a30 = 0;
-            m_a34 = 0;
-            m_a38 = 0;
-            m_pos = pos - a38;
+            if (m_pos < m_a38) m_pos = m_len - m_a38; else m_pos -= m_a38; m_a30 = 0; m_a34 = 0; m_a38 = 0;
         }
     } else if (mode == 0) {
         if (m_a38 != 0) {
             m_stream->Flush();
-            m_a30 = 0;
-            m_a34 = 0;
-            m_a38 = 0;
+            m_a30 = 0; m_a34 = 0; m_a38 = 0;
         }
         int out[2];
         m_stream->Seek(m_size, 0, 0, out);
-        m_rem = m_size - out[0];
-        m_pos = out[0];
+        m_rem = m_size - out[0]; m_pos = out[0];
         m_val = m_meta->val;
         m_flag = 0;
     }

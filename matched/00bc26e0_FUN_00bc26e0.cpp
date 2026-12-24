@@ -1,4 +1,5 @@
-// STATUS: 97.7% copied from near-twin 00bc2790, which matches
+// STATUS: MATCH
+// DOES: [Math] Tells whether two 3-float vectors are equal within an epsilon.
 // FLAGS: /O2 /Gy /arch:SSE2
 // FUNCTION: 00bc26e0
 #include <math.h>
@@ -14,6 +15,6 @@ static __forceinline bool diff_gt(float a, float b, float eps) {
 }
 bool V3::Near(const V3& o) const {
   if (diff_gt(x, o.x, g_eps_bc26e0) || diff_gt(z, o.z, g_eps_bc26e0) || diff_gt(y, o.y, g_eps_bc26e0))
-    return true;
-  return false;
+    return false;
+  return true;
 }

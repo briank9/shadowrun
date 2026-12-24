@@ -1,16 +1,18 @@
-// STATUS: 22.5%
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast /MD
+// STATUS: MATCH
+// NOTE: Tn(x) = x ? x : x is a no-code knob: it keeps the parameter and the doubled index in their own registers.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /fp:fast
+#include <iso646.h>
 extern "C" double g_off;
 extern "C" double g_div;
 extern "C" double g_mul;
-extern "C" float g_one_f;
+template<class X> __forceinline X Tn(X x) { return x ? x : x; }
 struct Pair {
     float a;
     float b;
 };
 struct Obj {
     char pad0[0xc];
-    Pair* out;
+    float* out;
     char pad10[0x2c];
     int* map;
     char pad40[0xc];
@@ -20,17 +22,8 @@ struct Obj {
 // FUNCTION: 00675240
 void __thiscall Obj::set(int idx, int delta, bool mapped) {
     int k = mapped ? map[idx] : idx;
-    int sum = delta + vals[k];
-    double d = ((double)(float)sum + g_off) / g_div;
-    if (k != 4 && k != 5) {
-        d = d * g_mul - 1.0;
-    }
-    float f = (float)d;
-    if (f >= 0.0f) {
-        out[k].a = f;
-        out[k].b = 0.0f;
-    } else {
-        out[k].b = g_one_f - f;
-        out[k].a = 0.0f;
-    }
+    int sum = Tn(delta); sum += vals[k];
+    float f;
+    if (k != 4 and k != 5) f = (((float)sum + g_off) / g_div) * g_mul - 1.0; else f = ((float)sum + g_off) / g_div;
+    if (f >= 0.0f) { float* o = out + Tn(k * 2); o[0] = f; o[1] = 0.0f; } else { float* o = out + Tn(k * 2); o[1] = -f; o[0] = 0.0f; }
 }

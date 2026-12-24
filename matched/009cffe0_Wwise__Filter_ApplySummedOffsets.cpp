@@ -1,33 +1,23 @@
-// STATUS: PARTIAL 23.0%
+// STATUS: MATCH
 // COMPILER: 1310
+// NAME: Wwise::Filter_ApplySummedOffsets
+// DOES: [Audio] Computes the filter coefficients and mixes the input twice with summed gains.
 // FLAGS: /O2 /Gy
 // FUNCTION: 009cffe0
-// NAME: Wwise::Filter_ApplySummedOffsets
 
-struct Coeffs {
-    float c[14];
-};
-
-struct Param {
-    int m_ptr;
-    int pad[7];
-    int m_sub; // +0x20
-};
-
+struct Gains { float v[12]; };
+struct Coeffs { float c[14]; Coeffs(const Gains* in, float scale); }; // 0x009cf410
+struct Param { float* m_pOut; int pad[7]; Gains m_gains; };
 struct Filter {
-    int* m_pState; // +0x00
-
-    void ComputeCoeffs(Coeffs* out, int* sub, float k); // 0x009cf410
-    void Accumulate(int* pOut, int* pState, float a, float b); // 0x009cf5a0
+    float** m_pState; // +0x00
+    void Accumulate(float** ppIn, float** ppOut, float gain, float step); // 0x009cf5a0
     void ApplySummedOffsets(Param* param);
 };
 
 void Filter::ApplySummedOffsets(Param* param) {
-    int state = *m_pState;
-    int cur = param->m_ptr;
-    Coeffs c;
-    ComputeCoeffs(&c, &param->m_sub, 0.001953125f);
-    Accumulate(&cur, &state, c.c[0] + c.c[4] + c.c[6] + c.c[12], c.c[1] + c.c[5] + c.c[7] + c.c[13]);
-    cur = param->m_ptr;
-    Accumulate(&cur, &state, c.c[2] + c.c[8] + c.c[10] + c.c[4], c.c[3] + c.c[9] + c.c[11] + c.c[5]);
+    float* in = *m_pState; float* out = param->m_pOut;
+    Coeffs c(&param->m_gains, 0.001953125f);
+    Accumulate(&out, &in, c.c[12] + c.c[6] + c.c[4] + c.c[0], c.c[13] + c.c[7] + c.c[5] + c.c[1]);
+    out = param->m_pOut;
+    Accumulate(&out, &in, c.c[4] + c.c[10] + c.c[8] + c.c[2], c.c[5] + c.c[11] + c.c[9] + c.c[3]);
 }

@@ -1,5 +1,6 @@
-// STATUS: 37.7% (from twin 0099ad80)
+// STATUS: MATCH
 // COMPILER: 1310
+// DOES: [Audio] Allocates the pool nodes and links them into the free list.
 // FLAGS: /O2 /Gy
 // FUNCTION: 009aff20
 
@@ -9,9 +10,12 @@ namespace MemoryMgr {
 }
 }
 
+inline void* operator new(unsigned int, void* p) { return p; }
+struct L3 { int b, c, d; L3() : b(0), c(0), d(0) {} };
+struct Item2 { int a; L3 l; };
 struct FreeNode {
     FreeNode* pNext;
-    unsigned char pad[16];
+    Item2 item;
 };
 
 struct FreeListPool {
@@ -36,11 +40,9 @@ int FreeListPool::AK_InitBlockPoolB(unsigned int in_uMinItems, unsigned int in_u
     if (in_uMinItems > 0) {
         m_pMem = (FreeNode*)AK::MemoryMgr::Malloc(in_poolId, in_uMinItems * sizeof(FreeNode));
         if (m_pMem != 0) {
-            m_pFree = m_pMem;
-            FreeNode* p = m_pMem;
+            m_pFree = m_pMem; FreeNode* p = m_pMem;
             for (unsigned int i = 0; i < m_uMinItems; ++i) {
-                p->pNext = p + 1;
-                p = p->pNext;
+                new (&p->item) Item2; p->pNext = p + 1; p++;
             }
             (p - 1)->pNext = 0;
         } else {

@@ -1,10 +1,11 @@
-// STATUS: 38.8%
-// FUNCTION: 0x00ee4f40
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /arch:SSE
+// FUNCTION: 0x00ee4f40
 
 struct Vec3 {
     float x, y, z;
     Vec3() {}
+    __forceinline Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} __forceinline void operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; }
     Vec3(float v) : x(v), y(v), z(v) {}
 };
 
@@ -15,10 +16,9 @@ static inline const Vec3& getDefault() {
     return s;
 }
 
-Vec3 g_1988f50;
-Vec3 g_1988f5c;
-
+inline void* operator new(unsigned int, void* p) { return p; }
+struct Two { Vec3 a, b; Two(const Vec3& x, const Vec3& y) : a(x), b(y) {} Two(const Vec3& x, const Vec3& y, int) { a = x; b = y; } __forceinline void Set(const Vec3& x, const Vec3& y) { a = x; b = y; } };
+extern Vec3 g_1988f50; extern Two g_two;
 extern "C" void __cdecl StaticInit_00ee4f40() {
-    g_1988f50 = getDefault();
-    g_1988f5c = getDefault();
+    new (&g_two) Two(getDefault(), getDefault());
 }

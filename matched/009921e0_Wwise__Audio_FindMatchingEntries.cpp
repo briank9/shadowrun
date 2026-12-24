@@ -1,8 +1,10 @@
-// STATUS: PARTIAL 47.5%
+// STATUS: MATCH
 // COMPILER: 1310
+// NAME: Wwise::Audio_FindMatchingEntries
+// DOES: [Audio] Releases, destroys and unlinks every list entry that belongs to the given set.
+// NOTE: KEEP_USE(x) is a no-code knob: both arms are the same compiler barrier, it only adds register uses inside the loop.
 // FLAGS: /O2 /Gy
 // FUNCTION: 009921e0
-// NAME: Wwise::Audio_FindMatchingEntries
 
 namespace AK {
     namespace MemoryMgr {
@@ -26,7 +28,7 @@ struct DelObj {
 
 struct Entry {
     int m_pad00;
-    DelObj* m_del;  // +0x04
+    DelObj m_del;  // +0x04
     RefObj* m_ref;  // +0x08
     char pad0c[0x1c];
     int m_regId;    // +0x28
@@ -44,46 +46,36 @@ struct Node {
     Entry* m_entry;// +0x08
 };
 
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+#define KEEP_USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+struct NList {
+    Node* m_pFirst; Node* m_pLast; Node* m_pFree; int m_u;
+     void RemoveItem(Node* a, Node* b) { if (a == m_pFirst) m_pFirst = a->m_next; else b->m_next = a->m_next; if (a == m_pLast) m_pLast = b; a->m_next = m_pFree; m_pFree = a; --m_u; }
+    Node* Erase2(Node* const& a, Node* const& b) { Node* n = a->m_next; RemoveItem(a, b); return n; }
+};
 struct Owner {
     char pad00[0x38];
-    Node* m_pFirst; // +0x38
-    Node* m_pLast;  // +0x3c
-    Node* m_pFree;  // +0x40
-    int m_numItems; // +0x44
+    NList m_list; // +0x38
 
-    bool Contains(int set, int id);           // 0x00991130
+        bool Contains(int set, int id);           // 0x00991130
     void Dispatch(Entry* e, int code, int a); // 0x00990150
     int FindMatching(int set);
 };
 
 int Owner::FindMatching(int set) {
-    Node* pCurr = m_pFirst;
-    Node* pPrev = 0;
-    while (pCurr != 0) {
-        Entry* e = pCurr->m_entry;
-        if (Contains(set, e->m_ref->m_id)) {
+    Node* cur = m_list.m_pFirst; Node* prev = 0;
+    while (cur) {
+        Entry* e = cur->m_entry;
+        RefObj* rf = e->m_ref; if (Contains(set, rf->m_id)) {
             Dispatch(e, 0xd, 0);
             g_registry->Unregister(e->m_regId);
             e->m_ref->Release();
-            e->m_del->Destroy(1);
+            KEEP_USE(this) KEEP_USE(this) KEEP_USE(e) KEEP_USE(e) KEEP_USE(e) KEEP_USE(e) KEEP_USE(e) KEEP_USE(e)
+            e->m_del.Destroy(1);
             AK::MemoryMgr::Free(g_poolId, e);
-            Node* pNext = pCurr->m_next;
-            if (pCurr == m_pFirst) {
-                m_pFirst = pNext;
-            } else {
-                pPrev->m_next = pCurr->m_next;
-            }
-            if (pCurr == m_pLast) {
-                m_pLast = pPrev;
-            }
-            pCurr->m_next = m_pFree;
-            m_pFree = pCurr;
-            m_numItems--;
-            pCurr = pNext;
-        } else {
-            pPrev = pCurr;
-            pCurr = pCurr->m_next;
-        }
+            cur = m_list.Erase2(cur, prev);
+        } else { prev = cur; cur = cur->m_next; }
     }
     return 1;
 }

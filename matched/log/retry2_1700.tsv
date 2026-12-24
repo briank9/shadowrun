@@ -1,0 +1,3 @@
+00b19f00	MATCH	172	49	/O2 /Gy /EHsc /GS-	improved from 33.7%: count decremented through int& n = count, id read through an int getter; no knobs
+0046b3e0	96.0%	173	58	/O2 /Gy /EHsc /GS-	unchanged: original loads the mask first (mov edi, edx; and edi, [eax]), ours loads the table entry first; operand order, references, Tn, volatile, loop forms tried
+00477670	MATCH	173	6	/O2 /Gy /EHsc	improved from 38.9%: removal loop is an inline method of the array member; no knobs

@@ -1,6 +1,6 @@
-// STATUS: 69.5% only scheduling differs: last copy store (+0x390) is sunk below the first two resets; tried block copy+reset loop (64.9), Reset(), ctor temps, __int64 fields, /fp:fast, /Ox
-struct Slot { int a, b, c, d; };
-struct Slots { Slot s[3]; };
+// STATUS: MATCH
+struct Slot { int a, b, c, d; Slot() {} Slot(int) : a(-1), b(-1), c(-1), d(0) {} void Reset() { a = -1; b = -1; c = -1; d = 0; } };
+struct Slots { Slot s[3]; Slots() {} Slots(int) { Reset(); } void Reset() { for (int i = 0; i < 3; ++i) s[i].Reset(); } };
 
 namespace sr {
 struct srPlayer {
@@ -12,9 +12,7 @@ struct srPlayer {
 
 // FUNCTION: 0077bcb0
 void srPlayer::vf11() {
-  for (int i = 0; i < 3; ++i) {
-    prev.s[i] = cur.s[i];
-    cur.s[i].a = -1; cur.s[i].b = -1; cur.s[i].c = -1; cur.s[i].d = 0;
-  }
+  prev.s[0] = cur.s[0]; prev.s[1] = cur.s[1]; prev.s[2] = cur.s[2];
+  cur.s[0].a = -1; cur.s[0].b = -1; cur.s[0].c = -1; cur.s[0].d = 0; cur.s[1].a = -1; cur.s[1].b = -1; cur.s[1].c = -1; cur.s[1].d = 0; cur.s[2].a = -1; cur.s[2].b = -1; cur.s[2].c = -1; cur.s[2].d = 0;
 }
 }
