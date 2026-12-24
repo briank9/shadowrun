@@ -1,7 +1,5 @@
-// STATUS: 71.2% (4605 of 4617 bytes) FlyGhost free flight + orbit; frustum fields start at 0x44 (were 4 too low); older knobs joins/pad/pin kept; left: stack slots of dt/object/temps, frustum load order, SSE2 scheduling of the two matrix products
+// STATUS: 75.7% (4617 of 4617 bytes) FlyGhost free flight + orbit, plain source. Left: stack slots of dt/object/temps, frustum load order, SSE2 register roles in the two matrix products
 // DOES: [Camera] Moves the free-flying debug camera each frame: reads the flight inputs and speed keys, flies freely or orbits a chosen object with zoom, and writes the camera transform to the view.
-__forceinline float Pad(float a) { float q = a; return q; }
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 
 extern const float g_epsilon;                     // 0xf1b174
@@ -12,7 +10,7 @@ struct Vec3 {
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
-    Vec3& operator=(const Vec3& v) { x = v.x; { float& q = y; q = v.y; } z = v.z; return *this; }
+    Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
     Vec3& operator+=(const Vec3& v) { x += v.x; y += v.y; z += v.z; return *this; }
     Vec3 operator*(float s) const { return Vec3(x*s, y*s, z*s); }
     float LengthSquared() const { return x*x + y*y + z*z; }
@@ -31,18 +29,15 @@ struct Mat3x4 {
     void SetFromEulerAngles(const Vec3&);          // 0x4f11a0
     Mat3x4& operator=(const Mat3x4&);             // 0x4ceb80
     __forceinline void Multiply(const Mat3x4& a, const Mat3x4& b) {
-        float m00 = a.m[0][0];
-        double m02 = a.m[0][2];
-        double m01 = a.m[0][1];
-        m[0][0] = b.m[1][0] * m01 + b.m[0][0] * m00 + b.m[2][0] * m02;
+        m[0][0] = b.m[1][0] * a.m[0][1] + b.m[0][0] * a.m[0][0] + b.m[2][0] * a.m[0][2];
         m[1][0] = b.m[1][0] * a.m[1][1] + b.m[0][0] * a.m[1][0] + b.m[2][0] * a.m[1][2];
         m[2][0] = b.m[1][0] * a.m[2][1] + b.m[0][0] * a.m[2][0] + b.m[2][0] * a.m[2][2];
         m[3][0] = b.m[1][0] * a.m[3][1] + b.m[0][0] * a.m[3][0] + b.m[2][0] * a.m[3][2] + b.m[3][0];
-        m[0][1] = b.m[1][1] * m01 + b.m[0][1] * m00 + b.m[2][1] * m02;
+        m[0][1] = b.m[1][1] * a.m[0][1] + b.m[0][1] * a.m[0][0] + b.m[2][1] * a.m[0][2];
         m[1][1] = b.m[1][1] * a.m[1][1] + b.m[0][1] * a.m[1][0] + b.m[2][1] * a.m[1][2];
-        { float& q = m[2][1]; q = b.m[1][1] * a.m[2][1] + b.m[0][1] * a.m[2][0] + b.m[2][1] * a.m[2][2]; }
+        m[2][1] = b.m[1][1] * a.m[2][1] + b.m[0][1] * a.m[2][0] + b.m[2][1] * a.m[2][2];
         m[3][1] = b.m[1][1] * a.m[3][1] + b.m[0][1] * a.m[3][0] + b.m[2][1] * a.m[3][2] + b.m[3][1];
-        m[0][2] = b.m[1][2] * m01 + b.m[0][2] * m00 + b.m[2][2] * m02;
+        m[0][2] = b.m[1][2] * a.m[0][1] + b.m[0][2] * a.m[0][0] + b.m[2][2] * a.m[0][2];
         m[1][2] = b.m[1][2] * a.m[1][1] + b.m[0][2] * a.m[1][0] + b.m[2][2] * a.m[1][2];
         m[2][2] = b.m[1][2] * a.m[2][1] + b.m[0][2] * a.m[2][0] + b.m[2][2] * a.m[2][2];
         m[3][2] = b.m[1][2] * a.m[3][1] + b.m[0][2] * a.m[3][0] + b.m[2][2] * a.m[3][2] + b.m[3][2];
@@ -68,6 +63,14 @@ struct View {
 void SetViewTransform(View*, const Mat3x4*);       // 0xbd3130
 void UpdateView(View*);                          // 0xbd3150
 
+// Distance at which the object fills the narrower frustum side.
+__forceinline float FitDistance(float l, float r, float t, float b, float n, float size) {
+    double width = (double)r - l;
+    double height = (double)t - b;
+    double objectSize = size;
+    if (width > height) return n * objectSize / height;
+    return n * objectSize / width;
+}
 namespace DirectX {
 struct Axis {
     virtual ~Axis();
@@ -113,7 +116,7 @@ struct FlyGhost {
 
 // FUNCTION: 007c1570
 void FlyGhost::vf00(View* view, double elapsed) {
-    float dt = (float)elapsed; { float q = Pad(Pad(Pad(Pad(elapsed * speed)))); }
+    float dt = (float)elapsed;
     if (!enabled)
         return;
     Object* object = target.Resolve();
@@ -151,7 +154,7 @@ void FlyGhost::vf00(View* view, double elapsed) {
             pos += direction;
 
             float axis = sideways.Read();
-            float side = J_(axis < 0 ? -powf(fabsf(axis), 3.0f) : powf(fabsf(axis), 3.0f));
+            float side = (axis < 0 ? -powf(fabsf(axis), 3.0f) : powf(fabsf(axis), 3.0f));
             step = 0.0f - side * sidewaysSpeed * dt;
             direction = Vec3(-transform.m[0][0], 0, -transform.m[0][2]);
             length = direction.Length();
@@ -166,7 +169,7 @@ void FlyGhost::vf00(View* view, double elapsed) {
             float up = ascend.Read();
             step = 0.0f;
             if (up > g_epsilon)
-                step += powf(fabsf(J_(up)), 3.0f) * verticalSpeed * dt;
+                step += powf(fabsf(up), 3.0f) * verticalSpeed * dt;
             float down = descend.Read();
             if (down > g_epsilon)
                 step -= powf(fabsf(down), 3.0f) * verticalSpeed * dt;
@@ -185,18 +188,7 @@ void FlyGhost::vf00(View* view, double elapsed) {
         } else {
             // Fit the target to the narrower frustum dimension before zooming.
             const Frustum* f = view->frustum;
-            float left = f->left;
-            float right = f->right;
-            float top = f->top;
-            float bottom = f->bottom;
-            float nearPlane = f->nearPlane;
-            double width = J_((double)right - left);
-            double height = (double)top - bottom;
-            double objectSize = size;
-            if (width > height)
-                distance = nearPlane * objectSize / height;
-            else
-                distance = nearPlane * objectSize / width;
+            distance = FitDistance(f->left, f->right, f->top, f->bottom, f->nearPlane, size);
             float amount = forward.Read();
             float rate = zoom * 0.5f;
             if (amount < -0.1f)
@@ -218,7 +210,7 @@ void FlyGhost::vf00(View* view, double elapsed) {
             else if (value > limit) value = limit;
             angles.x = value;
             angles.WrapToTau();
-            float lift = J_((float)(size * 2.0 / 5.0) * zoom);
+            float lift = (float)(size * 2.0 / 5.0) * zoom;
             float input = ascend.Read() - descend.Read();
             offset += lift * input * dt * speed;
         }
@@ -229,30 +221,30 @@ void FlyGhost::vf00(View* view, double elapsed) {
     }
     if (orbit && object) {
         // Compose the camera translation and rotation, then apply the target pose.
-        struct __declspec(align(16)) Matrices { Mat3x4 local, basis; } temp;
-        Mat3x4& local = temp.local;
-        Mat3x4& basis = temp.basis;
+        __declspec(align(16)) Mat3x4 local;
+        __declspec(align(16)) Mat3x4 basis;
         float origin = g_zero;
         basis.SetFromEulerAngles(angles);
         float px = pos.x;
-        float zero = g_zero;
+        float py = pos.y;
+        float pz = pos.z;
         float one = g_one;
-        local.m[0][0] = one * basis.m[0][0] + zero * basis.m[1][0] + zero * basis.m[2][0];
-        local.m[1][0] = zero * basis.m[0][0] + one * basis.m[1][0] + zero * basis.m[2][0];
-        local.m[2][0] = zero * basis.m[0][0] + zero * basis.m[1][0] + one * basis.m[2][0];
-        local.m[3][0] = px * basis.m[0][0] + pos.y * basis.m[1][0] + pos.z * basis.m[2][0] + origin;
-        local.m[0][1] = one * basis.m[0][1] + zero * basis.m[1][1] + zero * basis.m[2][1];
-        local.m[1][1] = zero * basis.m[0][1] + one * basis.m[1][1] + zero * basis.m[2][1];
-        local.m[2][1] = zero * basis.m[0][1] + zero * basis.m[1][1] + one * basis.m[2][1];
-        local.m[3][1] = px * basis.m[0][1] + pos.y * basis.m[1][1] + pos.z * basis.m[2][1] + origin;
-        local.m[0][2] = one * basis.m[0][2] + zero * basis.m[1][2] + zero * basis.m[2][2];
-        local.m[1][2] = zero * basis.m[0][2] + one * basis.m[1][2] + zero * basis.m[2][2];
-        local.m[2][2] = J_(zero * basis.m[0][2] + zero * basis.m[1][2] + one * basis.m[2][2]);
-        local.m[3][2] = px * basis.m[0][2] + pos.y * basis.m[1][2] + pos.z * basis.m[2][2] + origin;
+        float zero = g_zero;
+        local.m[0][0] = zero * basis.m[1][0] + one * basis.m[0][0] + zero * basis.m[2][0];
+        local.m[1][0] = one * basis.m[1][0] + zero * basis.m[0][0] + zero * basis.m[2][0];
+        local.m[2][0] = zero * basis.m[1][0] + zero * basis.m[0][0] + one * basis.m[2][0];
+        local.m[3][0] = py * basis.m[1][0] + px * basis.m[0][0] + pz * basis.m[2][0] + origin;
+        local.m[0][1] = zero * basis.m[1][1] + one * basis.m[0][1] + zero * basis.m[2][1];
+        local.m[1][1] = one * basis.m[1][1] + zero * basis.m[0][1] + zero * basis.m[2][1];
+        local.m[2][1] = zero * basis.m[1][1] + zero * basis.m[0][1] + one * basis.m[2][1];
+        local.m[3][1] = py * basis.m[1][1] + px * basis.m[0][1] + pz * basis.m[2][1] + origin;
+        local.m[0][2] = zero * basis.m[1][2] + one * basis.m[0][2] + zero * basis.m[2][2];
+        local.m[1][2] = one * basis.m[1][2] + zero * basis.m[0][2] + zero * basis.m[2][2];
+        local.m[2][2] = zero * basis.m[1][2] + zero * basis.m[0][2] + one * basis.m[2][2];
+        local.m[3][2] = py * basis.m[1][2] + px * basis.m[0][2] + pz * basis.m[2][2] + origin;
         basis = object->pose;
         basis.m[3][1] = offset + basis.m[3][1];
-        Mat3x4& result = transform;
-        result.Multiply(local, basis);
+        transform.Multiply(local, basis);
     } else {
         transform.m[3][0] = pos.x;
         transform.m[3][1] = pos.y;

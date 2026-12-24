@@ -1,4 +1,4 @@
-// STATUS: 47.4% Camera update, TSV 4217, 4240 including jump table (47.4 true), checker 4245, emitted 4252. Orbit spills and transform register order differ
+// STATUS: 52.1% Camera update. Animation sampling is an inline helper (fixes its slots). Left: register use in the orbit rotation, load order in Transform::Apply, stack slots
 // DOES: [Camera] Updates a scripted camera each frame: advances its value tracks, works out position and look-at target from objects, offsets or an animation, blends the angles and writes the camera transform.
 // NAME: Camera_Update
 // The return at 0097ae48 is followed by alignment and a 5-entry jump table at 0097ae4c.
@@ -16,7 +16,7 @@ struct Vec3 {
     Vec3(const Vec3& v) : x(v.x),y(v.y),z(v.z) {}
     Vec3& operator=(const Vec3& v) { x=v.x; y=v.y; z=v.z; return *this; }
     static const Vec3& Zero() { static Vec3 v(g_zero,g_zero,g_zero); return v; }
-    Vec3 operator+(const Vec3& v) const { return Vec3(x+v.x,y+v.y,z+v.z); }
+    Vec3 operator+(Vec3 v) const { return Vec3(x+v.x,y+v.y,z+v.z); }
     Vec3 operator-(const Vec3& v) const { return Vec3(x-v.x,y-v.y,z-v.z); }
     bool operator==(const Vec3& v) const { return x==v.x && y==v.y && z==v.z; }
     bool Near(const Vec3&,const Vec3&) const;                   // 004a8f40
@@ -33,7 +33,6 @@ struct Euler {
     float x,y,z;
     Euler() {}
     Euler(float x,float y,float z) : x(x),y(y),z(z) {}
-    Euler(const Euler& v) : x(v.x),y(v.y),z(v.z) {}
     static const Euler& Zero() { static Euler e(g_zero,g_zero,g_zero); return e; }
     void FromMatrix(const Mat3&);                              // 005cd520
     void FromQuat(const Quat&);                                // 008da960
@@ -58,7 +57,7 @@ struct Mat3 {
         b = Vec3(zero,one,zero);
         c = Vec3(zero,zero,one);
     }
-    __forceinline Vec3 Rotate(const Vec3& v) const {
+    __forceinline Vec3 Rotate(Vec3 v) const {
         return Vec3(b.x*v.y+a.x*v.x+c.x*v.z,
                     b.y*v.y+a.y*v.x+c.y*v.z,
                     b.z*v.y+a.z*v.x+c.z*v.z);
@@ -101,6 +100,13 @@ struct ObjectRef {
 };
 struct Animation {
     void GetTransform(Vec3&,Quat&);                            // 008b2e70
+    __forceinline void Sample(Vec3& position,Euler& angles) {
+        Vec3 p;
+        Quat q;
+        GetTransform(p,q);
+        angles.FromQuat(q);
+        position = p;
+    }
     void Advance(float,bool);                                  // 008b3370
 };
 struct AnimRef {
@@ -185,16 +191,15 @@ void Camera::AdvanceFloatFields()
         if (!obj) eye = lastPosition;
         else if (offset.Done() && orbit) {
             // Rotate the saved offset around the previous target.
-            Vec3 difference = lastPosition - lastTarget;
-            Euler step(velocity.y*dt,velocity.x*dt,velocity.z*dt);
-            Transform& rotation = output.SetRotation(step);
-            eye = rotation.Rotate(difference) + lastTarget;
+            const Vec3 last = lastTarget; Vec3 difference = lastPosition - last;
+            const Vec3 delta(difference.x,difference.y,difference.z);
+            eye = output.SetRotation(Euler(velocity.y*dt,velocity.x*dt,velocity.z*dt)).Rotate(delta) + lastTarget;
             lastPosition = eye;
         } else {
             const Vec3& v = offset.Offset();
             const Transform& m = obj->World();
             if (positionLocal) eye = m.Point(v);
-            else eye = m.pos + v;
+            else m.Translate(eye,v);
             if (offset.Done() && !orbit) {
                 orbit = true;
                 lastPosition = eye;
@@ -223,6 +228,7 @@ void Camera::AdvanceFloatFields()
         break;
     }
     case 4:
+        lookAt = true;
     case 5:
         aim = target.Get();
         lookAt = true;
@@ -236,11 +242,7 @@ void Camera::AdvanceFloatFields()
         prior.Wrap();
         bool blendPos = false, blendAngles = false;
         if (smooth) {
-            Vec3 start;
-            Quat q;
-            anim->GetTransform(start,q);
-            angles.FromQuat(q);
-            eye = start;
+            anim->Sample(eye,angles);
             blendPos = true;
             blendAngles = true;
             if (eye.Near(previous,Vec3(0.01f,0.01f,0.01f))) blendPos = false;
@@ -249,12 +251,14 @@ void Camera::AdvanceFloatFields()
                 blendAngles = false;
         }
         anim->Advance(dt,wrap);
+        {
         Vec3 current;
         Quat q;
         anim->GetTransform(current,q);
         angles.FromQuat(q);
         eye = current;
-        if (blendPos) eye.Lerp(current,previous,0.95f);
+        }
+        if (blendPos) eye.Lerp(eye,previous,0.95f);
         if (blendAngles) {
             Euler now = angles;
             angles.LerpWrapped(now,prior,0.95f);
