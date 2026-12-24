@@ -4,6 +4,17 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2683: hard: 00c1f4c0 to 77.7%, 00ac0370 and 00ae3db0 raised
+
+- **Frame alignment:** `and esp,-8` where the original has -16 is fixed by `__declspec(align(16))` on one plain float array. This leaves a gap above that array (00ae3db0).
+- **x87 forms don't follow term order:** in the forms `fld v; fld st0; fmul [t]` and `fld t; fld v; fld st0; fmulp`, the term order in the source has no effect. The original even has them swapped between two inlined copies of the same helper (00ac0370).
+- **Copy order at the loop top:** swapping two copy statements (`in.m_bodyA = in.m_bodyB;` before `in.m_transformA = ...`) fixes swapped eax/ecx loads (00ac0370).
+- **`js` instead of `jl`:** `test eax,eax; js` comes from `!(m_capacityAndFlags & 0x80000000)`, not from `>= 0` (00ac0370).
+- **J_ on locals feeding a call:** J_ on the v0/v1 locals of _setTransformedInversePos fixed the schedule of the setCross call after it. Row 0 is still +4 B (00a73d70).
+- **Array size moves its slot:** a float array that sits too low moved after declaring it `float mass[4]` instead of `[2]` (00c1f4c0).
+- **Local count changes register choice:** an unused `double td = t;` plus a hoisted `float e = 1.0f / t;` changed register allocation in the pow loop, for +6.6 points (00c1f4c0).
+- **Dtor reload (008cc0f0):** the two extra bytes are the dtor-site `g_world` reloads, where the original uses `mov eax,[g]; lea ecx,[eax+0x130]`. A World* local, a ref, inline unlock(), getLock() or a base-class lock had no effect.
+
 ## PR 2682: hard: 0095bc00 foot IK to 26.7%
 
 - **Quaternion w lane:** a missing `addsd [0.0]` on the w lane comes from writing `r(3)=...; m_vec=r;`. Use the stock form instead: `m_vec = vec; m_vec(3) = real;`. Together with x,y,z,w member helpers this took the score from 21.3% to 25.4%.
