@@ -4,6 +4,48 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2670: Match 00b6e850, improve 4 (5 hard batches and follow-ups)
+
+- A product stored to a slot and then multiplied (`fstp [t]; fmul [t]`) -> a named float, with the minus sign on the first product: `force = -(a*b*c); torque = force * r` (00b6e850).
+- Array indices and a pointer in the wrong callee-saved registers in a loop -> copy the next element to a local (`Edge en = edges[e.m_next]`) or bind it to a reference, and use `e.m_next` directly as the index (190 rows in 00b2eb10).
+- Both arms of an if/else end in the same store through a temporary -> one conditional expression, `p(3) = c ? -x : -y`.
+- `test eax,eax; js` against our `cmp eax,reg; jl` in an array destructor -> test the flag bit, `(cap & 0x80000000) == 0`, not `cap >= 0`.
+- A float loaded once and then used through register copies -> a `double` local set from a float expression (00c1f260).
+- A pointer load that comes too late, just before the call -> a named local before the argument struct is filled (00b6fef0).
+- An `hkBool` result tested with a getter or with `operator bool` changes the x87 order far away in the same function (00af0870).
+- `(a<<24)+(b<<16)+(c<<8)+d` is folded into nested shifts by 8 in every add form tried; no natural form found that keeps the shift by 16 (00af0870).
+
+## PR 2669: Match 16 functions (18 hard batches)
+
+- A 0.0f held in one xmm register from the top, everything else rotated -> move the if/else chain that computes a vector into a `__forceinline` helper that returns it by value from each branch; then `v / dt` with the inverse inside `operator/` (008db110).
+- eax/ecx/edx rotated in a switch -> no fall-through that only reassigns a pointer: write both arms in full and let the compiler merge them (004af900).
+- A pointer argument loaded one register late around a call -> pass the string as a small class with `c_str()`, not as `const wchar_t**` (006eec40).
+- A shared `return false` block in the middle, later tests jump back to it -> `bool ok = false; if (...) ok = true; if (!ok) return false;` (004af890).
+- A flag test on a global in ecx instead of eax just before a call -> the global is an object pointer and the callee its member (00632630).
+- A by-value struct parameter reloaded from the stack inside a loop -> read it through a `const T&` bound to the parameter (00866780).
+- A dead second load of an 8-byte slot -> one volatile `__int64` read cast down to the pointer (00489080).
+- ebx/edi or esi/edi swapped in a small loop -> first remove a redundant `if (n < size)` guard and barriers left from earlier attempts (0048c0b0, 00629cb0).
+
+## PR 2668: 00a8beb0 from 7 to 98.9% (hard_042)
+
+- Replace the `__rdtsc` timer by the marked asm timer first, then search the other choices again: a reference that had helped before was wrong with the right timer, and removing it cut 182 wrong rows to 104.
+- A function pointer in the wrong register in inlined create calls -> give `hkBool` an explicit copy constructor (fixed all three calls and the registers after them).
+- Registers rotated in a loop that fills a body and calls the agent -> a by-value setter, `setShape(shape, key)`, with the shape in a named local first.
+- Scratch registers rotate from call to call: fix the first wrong one, later rows often follow.
+- `data + size`: the load order seems to depend on which value the function uses first, not on how the sum is written.
+- Count problem or structure problem? Scan 1 to 34 unused references as a probe: rows that never change need a different structure.
+- Take shared inline helpers exactly as they are in the matched sister.
+
+## PR 2667: Match 00acd080, improve 3 (7 hard batches)
+
+- A pointer argument loaded before the loop and reloaded at the loop top -> references to its elements before the loop, `const unsigned char& s1 = p[1];` (00acd080, 8.9 -> 58.9).
+- A mask that appears twice (`and ecx,7f; and ecx,7f`) -> an inline function with two returns, each with its own mask, and the mask again at the caller; one shared return folds them (00acd080).
+- `fstp; fld; fistp` around Havok's int conversion -> `volatile float& t = r; return (int)t;` with `/QIfist` (00acb0f0); it made 00acb520 worse.
+- x87 operand order can depend on the code before it: in 00ad7790 plain `x *= s`, `damping * dt` and no local for the motion state gave 65.8 -> 97.0.
+- A cross product that reloads one input after each store writes straight into the output, with no temporaries (00b70e70).
+- `mov ecx,1; mov edx,2` for axis indices is the sign of the RTM compiler: plain `int` indices, `ok1 = 0` before `min = 1`, `setAdd4` through `operator()`.
+- A copy of an index struct, `{ int a, b; const int& c; } = { t.a, t.b, t.c }`, replaced the filler in 00b60530; plain `int` locals rotated the registers.
+
 ## PR 2666: hard: 00c0c220 solver twin drafted, 0.3% to 15.7%
 
 - **It is a twin of 00c02460:** its jump table and every case offset equal 00c02460's minus 0x40. It has no keycode init check and no microStep fldz/fld1.
