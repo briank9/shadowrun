@@ -4,6 +4,28 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2707: Match 4 game functions (20 hard batches)
+
+- 007c5cc0: `int n = 1; list->Resize(list->Count() + n);` gives an extra copy of the vtable pointer (`mov edx,edi`); a literal `+ 1` does not.
+- 00657ba0: reading a member a second time through a pointer local (`unsigned* pc = &cur; idx = *pc;`) hides the repeat from the early optimizer; a later pass turns the reload into a register copy. The member must not be at offset 0.
+- 00953280: a holder pointer kept alive past an inlined test moves the other values to ecx, edx and ebx, including the short `push ebx`/`pop ebx` around the test.
+- 00664580 (open): without volatile on the result and the times the frame is right (0x1c), but the bandwidth time takes ebp instead of a slot.
+- 0042d010 (open): writing the inactive-mode block first makes all registers right, but the block then stays inline.
+- 006080b0 (open): reading the grid holder before the range and the type leaves 2 rows; holder and type then swap ebx/ebp.
+- 00951e80 (open): `if (v == none) return -1; return v;` gives the original branch form for the minimum.
+- 0064a9e0 (open): most of its old no-code helpers are not needed; without them 4 rows are left.
+
+## PR 2706: Match 11 Wwise functions, improve 1 (15 hard batches)
+
+- 009e3590 and its twins: a jump plus `mov` where the original has `cmovae` came from a wrong `/G7`. Check the FLAGS line first.
+- 009d1250: a global pointer load a few x87 instructions too late: write the float helper in steps (`r = b - a; r *= t; return r + a;`).
+- 00991aa0, 00991c00: when only the scratch registers of call arguments are wrong, read members through inline getters; each one shifts the eax/ecx/edx rotation. 00991aa0 also steps its list through a node copy (`p = cur; cur = p->next; prev = p`).
+- 009c9400: one alignment nop too many before a loop came from a null test that is removed later; the natural source is a cast to a second base class.
+- 009d21a0: whole-function register rotation: an early return with its own copy of the ending. 009994c0: two separate tests of the same pointer instead of if/else.
+- 0099b100: a wrong saved register for a zero came from the type: integer zeros share one register, float zeros do not take part.
+- 009d3650: a vtable load that must come before `fstp` needs the real `powf` from `<math.h>`, written straight into the expression.
+- 00997e10: the masked diff of check.py hides jump targets; a "missing nop" was a load the original keeps inside the loop.
+
 ## PR 2705: Match 1 function, improve 7 (14 hard batches)
 
 - 006c8420, 007ad770: which name is read matters, a Vec3 copy or its source. In 006c8420 the copy feeds the ray and the subtraction reads the source; that alone gave 40.6 -> 80.8.

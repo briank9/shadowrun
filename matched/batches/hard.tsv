@@ -1657,3 +1657,23 @@ hard_1655	005535c0	Mat4_TransformAndClip	1261	52.4%, 5 tries; Same column-wise d
 hard_1656	004dd040	Adept::WSoundIO::vf03	815	34.8%, 5 tries; registers, spills and block order match; ours calls Impl::Advance where the original has it inline (forced inline moves s to ebx, 8.0%); small ecx/edx swaps
 hard_1657	00aa98b0	Havok::World_UpdateFilterTree	888	83.4%, 6 tries; block layout: the original has one common tail and jumps back to it from the agents branch
 hard_1658	008632d0	Bits_ComputeRangeSet	186	70.5%, 6 tries; same instructions; left: the masked value and the loaded limit sit in ecx/eax instead of eax/ecx
+hard_1659	00997e10	Wwise::Bank_Unload	468	97.0%, improved from 74.3, 5 tries; 468/468B, only left: in the two error branches the result sits in edi and the bank id in esi, original the other way round)
+hard_1660	00664580	Sprocket_ComputeBandwidthDelay	784	94.3%, improved from 91.5, 6 tries; all instructions and the length right; left: stack slots (frame 0x28 against 0x1c, the volatile time parts do not share slots) and one fldcw two rows late
+hard_1661	00996100	Wwise::AK_InitMemoryPool	312	97.4%, 5 tries; only pop edi and mov esi,7 are swapped in the last error exit
+hard_1662	009ce350	Wwise::Voice_StartOrKill	364	97.3%, 5 tries; prologue: flag store and bArg load scheduled one push early; the redundant bb statements only steer register allocation)
+hard_1663	004ffb60	Geom_FindPlaneCrossingHit	801	91.1%, 5 tries; NOTE: the crossing point is computed with the original's formula (an earlier version had a wrong y and scored 91.8%). Left: scratch registers of the lerp; the original reads its 1.0 from the shared constant at 0xf1b190 (g_one), which costs 3 by
+hard_1664	004ebc10	Vec_Resize12Bytes	1029	89.5%, 5 tries; NOTE: this version steps through items of 28 bytes, the original uses 20; matched/scratch/hard_mid2/j_1ac6bd/f004ebc10_62.cpp has the right shape (one extra instruction and the stack slot order are left) but scores 79.1%
+hard_1665	005913a0	FUN_005913a0	203	88.2%, 5 tries; only scratch registers in the two delete[] blocks (ecx/edx/eax rotated by one)
+hard_1666	00a107d0	Wwise_FUN_00a107d0	400	97.5%, 6 tries; only xmm numbering left in the loop: the sample sits in xmm1 and the 2^-31 constant in xmm2 (original xmm0, xmm1)
+hard_1667	006080b0	AI_ProcessPathRequest	740	95.7%, 6 tries; exact length; load order of the two hashes before Init and of the holder/range before the sweep differ
+hard_1668	0064a9e0	Netlib::DyconetConnectionIndex::ctor_dtor	1077	95.1%, 6 tries; left: msg/addr in ebx/ebp swapped through the function, J_ identity helpers still used for argument order
+hard_1669	00581820	Param_RegisterDescriptor	732	94.4%, 6 tries; score with tools/match/ltcg.py) this/new-object esi/edi swapped; state -1 store scheduled before the WS reload
+hard_1670	0042d010	CPrivateLobby::vf12	714	88.1%, 6 tries; Inactive mode block precedes cleanup. Register choices differ for dynamic_cast and PostCommand.
+hard_1671	00951e80	Net_LogSessionDetails	660	88.0%, 6 tries; length exact; left: form of the min and avg sentinel tests (original: or r,-1 in the not-equal order while max overwrites the shared -1 register) and the argument registers that follow from it
+hard_1672	007d7db0	Pool_FindNearestSqrt	896	86.6%, 6 tries; same length, slots right; left: register pair xmm6/xmm7 and store order in the ray length calculation, order of the last hit stores
+hard_1673	00490fe0	Generic::TextLogger::vf01	507	86.5%, 6 tries; inner pop loop rotated (Enter+size test duplicated at the bottom); unrotated forms (Next()/hkBool, scratch big_1994_tl_v6/v7) keep 0 in ebx or cache LeaveCriticalSection in ebp
+hard_1674	00554760	Mat4_MultiplyTransformPair	1031	85.2%, 6 tries; 1031 bytes, frame matches; SSE2 xmm register roles/scheduling differ (accessor form per product element searched, all natural)
+hard_1675	00671c50	std::bad_alloc::ctor_dtor	368	16.8%, 6 tries
+hard_1676	004e0f40	Sound_PostEventWithMaterial	297	89.6%, 7 tries; same size and code, only the load of obj into ebx sits above the first call instead of at its first use
+hard_1677	00987d80	Process_FindByNameSignature	673	87.4%, 7 tries; all code matches; the original has its own xor al,al in the append path and the epilogue after the success path, ours shares the xor and has the epilogue after the fail path
+hard_1678	00891640	Obj_UpdateAttackState	896	83.1%, 7 tries; full length; only the two-instruction block amount = 1 sits before the empty-budget branch instead of after it
