@@ -4,6 +4,30 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2634: Mark filler in 195 matched files (comments only), 14 hard logs
+
+- `mov eax,[s]; lea esi,[eax-4]` against `mov esi,[s]; add esi,-4` in a string release: one local, a barrier inside the `if`, then `--p` loads esi directly but gives `sub esi,4`; the real destructor is probably written differently (00746200).
+- 007b2e90: one unused local drops the score from 99.5 to 17%, so the frame depends on the number of locals; look for a real missing or extra one.
+- 00664100: adding into one variable and then copying it cuts the wrong rows from 4 to 2, but exchanges ebx and edi.
+- Up to 32 unused locals change nothing in 0045e690, 005017f0, 0065b1b0, 0067dd10, 00698540, 006c38b0, 007048e0 and 00499d20.
+
+## PR 2633: Match 5 near-misses (follow-up)
+
+- Scratch registers rotated while an argument pair is copied -> write the copy constructor as `{ *this = p; }` and pass the plain member (009233f0).
+- First `mulsd` destination wrong in a component product -> a member for x, `operator()(int)` for y, z and w, written in the function body; the same code in a member helper did not match (006293f0).
+- First scaled component wrong, `cvtsd2ss` in the original -> an inline helper with two `double` parameters that returns `(float)a` (0061fc80).
+- A flag with the wrong polarity can hide the natural form: write the natural flag first, then look for the scheduling fix (0076d8e0).
+- Second handle check -> pass the handle as `const unsigned&` and read the table entry through a volatile pointer (00980ca0).
+- A version with fewer wrong rows can score far lower when its length is off by a few bytes: compare rows as well as percent (006851c0, 00b8239a).
+
+## PR 2632: Match 005750d0, improve 2 (13 hard batches)
+
+- A parameter is reloaded only on the path through a loop and the skip path jumps past the reload -> re-read it inside that branch, not after the join (005750d0).
+- cl 13.10: advancing a second loop pointer before the last member store puts its load ahead of all the stores; try each increment at every position among the stores (009f5dd0).
+- A pop loop in an inline `Next()` that returns 0 stops the loop rotation, but then a zero is kept in ebx (00490fe0).
+- Scalar copies of a column get their own stack slots, an `hkVector4` copy shares slots with a later vector (00b3d020).
+- SSE2 products: changing one or two accessors in the best form beat uniform columns, which fell to 65-80% (00554760).
+
 ## PR 2631: Match 00a64e80, improve 3 near-misses
 
 - `cmp [m],reg` where the original has `cmp [m],0` after a counted loop, in the Havok range -> RTM, and take the old barrier out (00b5ba00).
