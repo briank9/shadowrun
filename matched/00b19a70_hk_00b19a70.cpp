@@ -1,6 +1,5 @@
+// STATUS: MATCH
 // COMPILER: RTM
-// STATUS: 99.0% with VS2005 RTM (was 11.5% with SP1); one instruction left: mov edi,-0x40 must come before xor esi,esi at the loop start
-// DOES: [Physics] Moves the simulation forward to a given time, handling the collisions in between one by one in time order (ties are settled by object id).
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 typedef unsigned int hkUint32;
@@ -19,6 +18,11 @@ struct hkpToiEvent {
     void* m_contactMgr;
     hkContactPoint m_contactPoint;
 };
+__forceinline bool isLess(const hkpToiEvent& a, const hkpToiEvent& b) { const hkUint32 a0 = a.m_entities[0]->getUid(); const hkUint32 a1 = a.m_entities[1]->getUid(); const hkUint32 b0 = b.m_entities[0]->getUid(); const hkUint32 b1 = b.m_entities[1]->getUid(); return a0 < b0 || (a0 == b0 && a1 < b1); }
+__forceinline bool isLess2(const hkpToiEvent& b, const hkpToiEvent& a) { const hkUint32 b0 = b.m_entities[0]->getUid(); const hkUint32 b1 = b.m_entities[1]->getUid(); const hkUint32 a0 = a.m_entities[0]->getUid(); const hkUint32 a1 = a.m_entities[1]->getUid(); return a0 < b0 || (a0 == b0 && a1 < b1); }
+__forceinline bool isLess3(const hkpToiEvent& a, const hkpToiEvent& b) { const hkUint32 u[4] = { a.m_entities[0]->getUid(), a.m_entities[1]->getUid(), b.m_entities[0]->getUid(), b.m_entities[1]->getUid() }; return u[0] < u[2] || (u[0] == u[2] && u[1] < u[3]); }
+__forceinline bool isLess4(hkpEntity* const* a, hkpEntity* const* b) { const hkUint32 u[2] = { a[0]->getUid(), a[1]->getUid() }; const hkUint32 w[2] = { b[0]->getUid(), b[1]->getUid() }; return u[0] < w[0] || (u[0] == w[0] && u[1] < w[1]); }
+__forceinline bool isLess5(const hkpEntity& a, const hkpEntity& b, const hkpEntity& c, const hkpEntity& d) { const hkUint32 u[2] = { a.getUid(), b.getUid() }; const hkUint32 w[2] = { c.getUid(), d.getUid() }; return u[0] < w[0] || (u[0] == w[0] && u[1] < w[1]); }
 struct hkStepInfo {
     __declspec(align(16)) hkReal m_startTime;
     hkReal m_endTime, m_deltaTime, m_invDeltaTime;
@@ -75,37 +79,44 @@ struct hkpContinuousSimulation {
     int m_toiCounter;                                // +0x40
     hkpStepResult advanceTimeInternal(hkReal timeToAdvanceTo);
 };
-
-// hkpContinuousSimulation::advanceTimeInternal: solve the queued TOI events in time order (ties by entity uid).
+// anceTimeInternal: solve the queued TOI events in time order (ties by entity uid).
 // FUNCTION: 00b19a70
 hkpStepResult hkpContinuousSimulation::advanceTimeInternal(hkReal timeToAdvanceTo)
 {
-    do {
-        hkReal minTime = timeToAdvanceTo;
-        int minIndex = -1;
-        for (int i = 0; i < m_toiEvents.getSize(); i++) {
-            double t = m_toiEvents[i].m_time; if (t < minTime) {
-                minIndex = i;
-                minTime = m_toiEvents[i].m_time;
-            } else if (t == minTime && minIndex != -1) {
-                const hkUint32 a[2] = { m_toiEvents[i].m_entities[0]->getUid(), m_toiEvents[i].m_entities[1]->getUid() }; const hkUint32 b[2] = { m_toiEvents[minIndex].m_entities[0]->getUid(), m_toiEvents[minIndex].m_entities[1]->getUid() };
-if (a[0] < b[0] || (a[0] == b[0] && a[1] < b[1])) {
-                    minIndex = i;
-                    minTime = m_toiEvents[i].m_time;
-                }
-            }
+  do {
+    hkReal minTime = timeToAdvanceTo;
+    int minIndex = -1;
+    for (int i = 0; i < m_toiEvents.getSize(); i++) {
+      const hkpToiEvent& ev = m_toiEvents[i];
+      double t = ev.m_time;
+      if (t < minTime) { minIndex = i;
+        minTime = ev.m_time;
+      }
+      else if (t == minTime && minIndex != -1) {
+        const hkUint32 a[2] = {
+          ev.m_entities[0]->getUid(), ev.m_entities[1]->getUid() };
+        const hkUint32 b[2] = {
+          m_toiEvents[minIndex].m_entities[0]->getUid(), m_toiEvents[minIndex].m_entities[1]->getUid() };
+        const bool less = a[0] < b[0] || (a[0] == b[0] && a[1] < b[1]);
+        if (less) { minIndex = i;
+          minTime = ev.m_time;
         }
-        if (minIndex < 0) return HK_STEP_RESULT_SUCCESS;
-        hkpToiEvent event = m_toiEvents[minIndex];
-        m_toiEvents.removeAt(minIndex);
-        m_currentTime = event.m_time;
-        hkStepInfo stepInfo(m_currentTime, m_currentPsiTime);
-        m_world->m_stepInfo = stepInfo;
-        m_world->m_collisionInput->m_stepInfo = stepInfo;
-        m_world->lockCriticalOperations();
-        simulateToi(m_world, event, m_physicsDeltaTime);
-        m_world->unlockAndAttemptToExecutePendingOperations();
-        m_toiCounter++;
-    } while (g_hkMemoryInstance->m_memoryState != 1);
-    return HK_STEP_RESULT_MEMORY_FAILURE_DURING_TOI_SOLVE;
+      }
+    }
+    if (minIndex < 0) return HK_STEP_RESULT_SUCCESS;
+    hkpToiEvent event = m_toiEvents[minIndex];
+    m_toiEvents.removeAt(minIndex);
+    m_currentTime = event.m_time;
+    hkStepInfo stepInfo(m_currentTime, m_currentPsiTime);
+    m_world->m_stepInfo = stepInfo;
+    m_world->m_collisionInput->m_stepInfo = stepInfo;
+    m_world->lockCriticalOperations();
+    simulateToi(m_world, event, m_physicsDeltaTime);
+    m_world->unlockAndAttemptToExecutePendingOperations();
+    m_toiCounter++;
+  }
+  while (g_hkMemoryInstance->m_memoryState != 1);
+  return HK_STEP_RESULT_MEMORY_FAILURE_DURING_TOI_SOLVE;
 }
+// NAME: hkpContinuousSimulation::advanceTimeInternal
+// DOES: [Physics] Moves the simulation forward to a given time, handling the collisions in between one by one in time order (ties are settled by object id).

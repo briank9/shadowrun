@@ -1,4 +1,4 @@
-// STATUS: 98.7% length exact; only the reload order of the island and context registers after the two free-list loops differs
+// STATUS: MATCH
 // DOES: [Physics] Worker job for the broad collision pass: splits a group of objects when they no longer touch, updates their positions in the broad phase, then queues the next job for the group.
 // NOTE: the Havok timer (hkMonitorStream) is inline asm in the original too; no other asm.
 // FLAGS: /O2 /Gy /GS- /EHs-c-
@@ -71,6 +71,14 @@ struct hkThreadMemory {
 struct hkMemory { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void deallocateChunk(void* p, int size, int cls); };
 extern hkMemory* g_hkMemory;   // 0x195b8e4
 struct FreeNode { FreeNode* m_next; };
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+__forceinline FreeNode* popNode(FreeNode*& head) {
+    FreeNode* n = head;
+    if ((int)n > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();   // FILLER: use count, fixes the reload order after the two free-list loops
+    head = n->m_next;
+    return n;
+}
 struct SharedInfo {
     int pad_0[2];
     int m_mode;             // +0x08
@@ -84,8 +92,8 @@ struct SharedInfo {
     FreeNode* m_list6c;     // +0x6c
     void* destroy(int flags);   // 00ada2b0
     __forceinline void freeAll() {
-        while (m_list5c) { FreeNode* n = m_list5c; m_list5c = n->m_next; hkThreadMemory::getInstance().deallocateRow(n, 0xf); }
-        while (m_list6c) { FreeNode* n = m_list6c; m_list6c = n->m_next; hkThreadMemory::getInstance().deallocateRow(n, 4); }
+        while (m_list5c) { FreeNode* n = popNode(m_list5c); hkThreadMemory::getInstance().deallocateRow(n, 0xf); }
+        while (m_list6c) { FreeNode* n = popNode(m_list6c); hkThreadMemory::getInstance().deallocateRow(n, 4); }
         if (m_buffer) { hkMemory& mem = *g_hkMemory; mem.deallocateChunk(m_buffer, m_bufferSize, 0x2a); m_buffer = 0; }
     }
 };
