@@ -1,0 +1,3 @@
+00bcff50	100.0	10	0	/O2 /Gy	unchanged: already MATCH
+00bdae30	100.0	10	0	/O2 /Gy /EHsc /c /nologo	unchanged: already MATCH
+004b2600	100.0	108	9	/O2 /Gy	improved from 96.4%: same source as 008014f0. Seconds are an estimate; compiles is the counted number of variants.

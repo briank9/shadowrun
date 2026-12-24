@@ -1,1 +1,1 @@
-00671ab0	59.1	60	0	/O2 /Gy	unchanged: wait, fnstcw and fldcw can only come from inline assembly, which is not allowed. Seconds are an estimate; compiles is the counted number of variants.
+00671ab0	59.1	60	2	/O2 /Gy	unchanged: assembly: a wait prefix and fnstcw/fldcw on the global 0x193da38 with 0x300 (precision); a cast gives 0xc00, stack slots and fistp instead. Seconds are an estimate; compiles is the counted number of variants.

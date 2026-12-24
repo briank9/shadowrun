@@ -1,0 +1,2 @@
+00658ec0	100.0	108	9	/O2 /Gy	improved from 57.6%: inline contains() with break, then the real lookup. Seconds are an estimate; compiles is the counted number of variants.
+007528a0	100.0	72	6	/O2 /Gy /EHsc /MD	improved from 84.9%: real std::vector with _SECURE_SCL 0 and two separate range tests. Seconds are an estimate; compiles is the counted number of variants.

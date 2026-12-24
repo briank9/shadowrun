@@ -1,0 +1,2 @@
+004eebe0	100.0	204	17	/O2 /Gy /EHsc /arch:SSE2	improved from 96.3%: the volatile flag read into a local; an empty comparison (no code) on it selects eax. Seconds are an estimate; compiles is the counted number of variants.
+006744c0	100.0	216	18	/O2 /Gy	improved from 77.8%: the index in a local; two _ReadWriteBarrier() (no code) keep the order of the loads. Seconds are an estimate; compiles is the counted number of variants.

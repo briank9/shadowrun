@@ -1,0 +1,2 @@
+005c33e0	100.0	72	6	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 76.8%: pop_heap by hand, last element read through last, J_ (x ? x : x, no code) keeps last - 1 as its own lea. Seconds are an estimate; compiles is the counted number of variants.
+00671b90	25.0	60	2	/O2 /Gy /EHsc /arch:SSE2	unchanged: assembly: a wait prefix and fnstcw/fldcw on the global 0x193da38 with 0x300 (precision); a cast gives 0xc00, stack slots and fistp instead. Seconds are an estimate; compiles is the counted number of variants.

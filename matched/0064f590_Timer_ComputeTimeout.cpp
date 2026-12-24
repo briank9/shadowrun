@@ -1,6 +1,9 @@
-// STATUS: 70.9%
-// FUNCTION: 0064f590
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// NOTE: _ReadWriteBarrier() makes no code; it keeps the second call in front of the multiplication.
+// FUNCTION: 0064f590
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 extern int fn_0064b580();
 extern int fn_006632f0();
 struct Sub {
@@ -17,6 +20,5 @@ unsigned int Timer::ComputeTimeout() {
     if (n > 0)
         --n;
     unsigned int a = fn_0064b580();
-    unsigned int rem = (n - a) * fn_006632f0() * 240;
-    return a * 50000 + rem;
+unsigned m = fn_006632f0();  _ReadWriteBarrier(); n -= a; a *= 50000; m *= n; m *= 240; return m + a;
 }

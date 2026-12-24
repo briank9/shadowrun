@@ -1,9 +1,7 @@
-// STATUS: pending
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
 // FUNCTION: 004b2600
-// FLAGS: /O2 /Gy /EHsc /MD
-extern int __cdecl randNext();
-extern float g_scale;
-float __cdecl Math_LerpWithFactor(float a, float b) {
-    float t = (float)(randNext() & 0xffffff) * g_scale;
-    return a + (b - a) * t;
-}
+extern int R(); extern const float s;
+inline float F() { return (float)(R() & 0xffffff) * s; }
+inline float L(float a, float b, float t) { return a + (b - a) * t; }
+float Lerp(float a, float b) { float t = (float)(R() & 0xffffff) * s; const float& x = a; a = x + (b - x) * t; return a; }

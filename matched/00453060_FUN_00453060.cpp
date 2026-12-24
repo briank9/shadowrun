@@ -1,18 +1,6 @@
-// STATUS: 27.8%
-// FLAGS: /O1 /Gy /MD
-int Cmp8(const char* a, const char* b, int n);
-struct S {
-    unsigned char flag;
-    char pad_1;
-    char name[8];
-    bool Same(const char* p) const;
-};
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
 // FUNCTION: 00453060
-bool S::Same(const char* p) const {
-    if (*p != 0) {
-        if (flag == 0) return true;
-        return false;
-    }
-    if (Cmp8(p + 2, name, 8) == 0) return true;
-    return false;
-}
+int __cdecl Cmp(const void* a, const void* b, unsigned n);
+struct X { unsigned char b0; char b1; char name[16]; __forceinline unsigned char Eq(const unsigned char* a) const { if (*a != 0) return b0; return Cmp(a + 2, name, 8) == 0; } int Ne(const unsigned char* a) const; bool Ne2(const unsigned char* a) const; };
+int X::Ne(const unsigned char* a) const { return !Eq(a); }

@@ -1,0 +1,3 @@
+00b896dc	100.0	10	0	/O1 /Oy- /GS- /Gy	unchanged: already MATCH
+00bc4540	100.0	60	3	/O2 /Gy	improved from 85.2%: real destructor with real vtables instead of vtable numbers as constants. Seconds are an estimate; compiles is the counted number of variants.
+00bcf610	100.0	96	8	/O2 /Gy	improved from 55.2%: three parameters: the second call uses another one than the first. Seconds are an estimate; compiles is the counted number of variants.

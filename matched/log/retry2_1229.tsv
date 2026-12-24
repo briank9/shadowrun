@@ -1,0 +1,2 @@
+00744940	89.3	2460	205	/O2 /Gy	improved from 37.5%: two calls; an empty comparison (no code) before the second one stops cl from hoisting the argument loads; left is lea eax,[ecx+n] against add ecx,n. Seconds are an estimate; compiles is the counted number of variants.
+007449a0	89.3	84	7	/O2 /Gy	improved from 37.5%: two calls; an empty comparison (no code) before the second one stops cl from hoisting the argument loads; left is lea eax,[ecx+n] against add ecx,n; same source as 00744940. Seconds are an estimate; compiles is the counted number of variants.

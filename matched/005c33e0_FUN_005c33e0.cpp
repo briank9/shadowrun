@@ -1,15 +1,8 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// STATUS: 76.8% - same pop_heap shape as 005b40f0 (sister, same statement order gap); callee is 005c27e0 (_Adjust_heap)
-struct O;
-typedef bool (*Pred)(O*, O*);
-void Adjust_heap_O(O** first, int hole, int bottom, O* val, Pred pred);
+// NOTE: J_ (x ? x : x) makes no code; it keeps last apart from last - 1.
 // FUNCTION: 005c33e0
-void FUN_005c33e0(O** first, O** last, Pred pred) {
-  if (1 < last - first) {
-    O** d = last - 1;
-    O* top = *first;
-    O* val = *d;
-    *d = top;
-    Adjust_heap_O(first, 0, d - first, val, pred);
-  }
-}
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+struct O; typedef bool (*Pred)(O*, O*);
+void Adjust(O** first, int hole, int bottom, O* val, Pred pred);
+void Fn(O** a, O** b, Pred f) { if (1 < b - a) { O** d = J_(b) - 1; O* v = b[-1]; *d = *a; Adjust(a, 0, d - a, v, f); } }
