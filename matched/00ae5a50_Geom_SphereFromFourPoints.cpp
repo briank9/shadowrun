@@ -1,38 +1,33 @@
-// STATUS: 98.8% (37.4% -> 98.8%); left: z of the first two cross products, one x87 operand pair each
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // DOES: [Physics] Computes the sphere through four points (the circumsphere of a tetrahedron), with its radius grown by a margin.
-// NOTE: setCross1 and lengthSquared3b are copies of setCross and lengthSquared3 with named locals; they only change x87 operand order.
-// FUNCTION: 00ae5a50
-// Havok-style sphere through four points (circumsphere of a tetrahedron), radius grown by r.
-// NOTE: lengthSquared3c is a third copy of lengthSquared3 (parentheses round the x square), only for the x87 load order.
 #include <math.h>
+typedef float hkReal;
+struct hkSimdReal {
+  hkReal m_real;
+  __forceinline hkSimdReal() {}
+  __forceinline hkSimdReal(hkReal r) : m_real(r) {}
+  __forceinline operator hkReal() const { return m_real; }
+};
+namespace hkMath { __forceinline hkReal sqrt(hkReal r) { return hkReal(::sqrt(r)); } __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); } }
 struct __declspec(align(16)) hkVector4 {
-  float v[4];
-  float& operator()(int i) { return v[i]; }
-  const float& operator()(int i) const { return v[i]; }
-  void set(float a, float b, float c, float d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
-  void setZero4() { v[0] = v[1] = v[2] = v[3] = 0.0f; }
-  void setSub4(const hkVector4& a, const hkVector4& b) {
-    v[0] = a.v[0] - b.v[0]; v[1] = a.v[1] - b.v[1]; v[2] = a.v[2] - b.v[2]; v[3] = a.v[3] - b.v[3];
-  }
-  void setAdd4(const hkVector4& a, const hkVector4& b) { v[0] = a.v[0] + b.v[0]; v[1] = a.v[1] + b.v[1]; v[2] = a.v[2] + b.v[2]; v[3] = a.v[3] + b.v[3]; }
-  void add4(const hkVector4& a) { v[0] += a.v[0]; v[1] += a.v[1]; v[2] += a.v[2]; v[3] += a.v[3]; }
-  void mul4(float r) { const float s = r; v[0] *= s; v[1] *= s; v[2] *= s; v[3] *= s; }
-  void addMul4(float r, const hkVector4& a) { const float s = r; v[0] += s * a.v[0]; v[1] += s * a.v[1]; v[2] += s * a.v[2]; v[3] += s * a.v[3]; }
-  void setCross(const hkVector4& a, const hkVector4& b) {
-    const float nx = a.v[1] * b.v[2] - a.v[2] * b.v[1];
-    const float ny = a.v[2] * b.v[0] - a.v[0] * b.v[2];
-    const float nz = a.v[0] * b.v[1] - a.v[1] * b.v[0];
-    set(nx, ny, nz, 0.0f);
-  }
-  void setCross1(const hkVector4& a, const hkVector4& b) { const float ay = a.v[1]; const float nx = ay*b.v[2] - a.v[2]*b.v[1]; const float ny = a.v[2]*b.v[0] - a.v[0]*b.v[2]; const float nz = a.v[0]*b.v[1] - ay*b.v[0]; set(nx, ny, nz, 0.0f); }
-  float lengthSquared3b() const { const float x=v[0], y=v[1], z=v[2]; return x*x + y*y + z*z; }
-  float dot3(const hkVector4& a) const { return v[0] * a.v[0] + v[1] * a.v[1] + v[2] * a.v[2]; }
-  float lengthSquared3() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
-  float lengthSquared3c() const { return (v[0] * v[0]) + v[1] * v[1] + v[2] * v[2]; }
-  float length3() const { return sqrtf(lengthSquared3()); }
+  hkReal x, y, z, w;
+  __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+  __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+  __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+  __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b(0); y = a.y - b.y; z = a.z - b.z; (*this)(3) = a.w - b.w; }
+  __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+  __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = a(0) * b(1) - a(1) * b(0); set(nx, ny, nz, 0.0f); }
+  __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+  __forceinline hkSimdReal lengthSquared3() const { return dot3(*this); }
+  __forceinline void mul4(hkSimdReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
+  __forceinline void setZero4() { (*this)(0) = (*this)(1) = (*this)(2) = (*this)(3) = 0.0f; }
+  __forceinline void addMul4(const hkReal& rs, const hkVector4& a) { const hkReal r = hkReal(rs); x += r * a.x; y += r * a.y; z += r * a.z; w += r * a.w; }
+  __forceinline hkSimdReal length3() const { return hkMath::sqrt(lengthSquared3()); }
 };
 
+// FUNCTION: 00ae5a50
 static __declspec(noinline) hkVector4& computeSphere(hkVector4& out, const hkVector4& p0, const hkVector4& a, const hkVector4& b, const hkVector4& c, float r)
 {
   hkVector4 d1; d1.setSub4(a, p0);
@@ -40,14 +35,14 @@ static __declspec(noinline) hkVector4& computeSphere(hkVector4& out, const hkVec
   hkVector4 d3; d3.setSub4(c, p0);
   hkVector4 sum; sum.setZero4();
   hkVector4 t;
-  t.setCross1(d1, d2);
+  t.setCross(d1, d2);
   double l3 = d3.lengthSquared3();
   sum.addMul4(l3, t);
   t.setCross(d3, d1);
-  double l2 = d2.lengthSquared3b();
+  double l2 = d2.lengthSquared3();
   sum.addMul4(l2, t);
   t.setCross(d2, d3);
-  double l1 = d1.lengthSquared3c();
+  double l1 = d1.lengthSquared3();
   sum.addMul4(l1, t);
   float det = d1(0) * (d2(1) * d3(2) - d2(2) * d3(1)) - d1(1) * (d2(0) * d3(2) - d2(2) * d3(0)) + d1(2) * (d2(0) * d3(1) - d2(1) * d3(0));
   double inv = 0.5 / det;
@@ -57,7 +52,6 @@ static __declspec(noinline) hkVector4& computeSphere(hkVector4& out, const hkVec
   out(3) = sum.length3() + r;
   return out;
 }
-
 hkVector4* Caller(hkVector4* o, hkVector4* p, hkVector4* a, hkVector4* b, hkVector4* c, float r) {
   return &computeSphere(*o, *p, *a, *b, *c, r);
 }

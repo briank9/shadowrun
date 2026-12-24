@@ -1,4 +1,5 @@
 // STATUS: 97.6% only the first two products of the first unrolled copy are in the other order (orig x,y there; y,x in copies 2-4)
+// DOES: [Physics] For each element of an array, scales the dot product of its vector with the given one by a stored weight, negates it and stores both (purpose unknown).
 // FLAGS: /O2 /Gy
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {

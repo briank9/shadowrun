@@ -3967,3 +3967,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Dead `mov [slot],0` after a time subtraction -> Time as a union of a 64-bit value and lo/hi, `d.value = (unsigned)(value - t.value)`; declare that variable before the test and reuse it (0065c770, from 0064f5d0).
 - An argument pair copied through esp before the array base -> copy constructor `{ *this = o; }` (00923210).
 - constcheck.py found L"x" for L"" and 1.0f for pi in 008fb780 at 100%. A stale STATUS line hides reference errors, since refcheck.py reads only files marked MATCH (00696ee0).
+
+## LESSONS: LAST x87 PAIRS IN HAVOK, SECOND ROUND (Dec 23; 00ab6200, 00be1a40, 00b3a670, 00b63050, 00a69c80, 00a99500, 00ae5a50, 00be2290 -> all 100%; 00ab4100 99.7, 00bf2ff0 99.1%)
+- Only fld/fmul order is wrong and tuning the old helpers is stuck -> start again from one plain vector class, then random mutations (00ae5a50: 5,000 variants of the old helpers did nothing, the plain class took 36 seconds).
+- One block is wrong -> re-draw only that block's helpers, starting from the best state (00a99500: 80 samples).
+- Swapped operands in one statement -> a named reference for that argument, direct access for the others (00be1a40, 00b3a670).
+- Stores scheduled differently around a call -> make the callee's real body visible as noinline (00b63050).
+- `do {} while (--i >= 0)` where a `for` gets unrolled (00be1a40).
+- A pair that survives several thousand variants does not react to its own expression: change something else. After a mutation run remove unused helpers and read the rest, since the bytes do not check them all.
+- OPEN, matched/scratch/hard_x87b/notes.md: 00b3fb80, 00b3fef0 and 00b3f820 share one leftover (y and z products of the two interpolations); solving one should solve all three.

@@ -1,4 +1,4 @@
-// STATUS: 98.6% one x87 operand order: t(1,1)*v1 loads t first (original loads v1 first), everything else exact
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /GS-
 // NAME: hkpConvexTransformShape::getCollisionSpheres
 // DOES: [Physics] Gives the collision spheres of a transformed convex shape: the child's spheres moved by the shape's transform.
@@ -46,45 +46,48 @@ struct hkTransform {
 __forceinline void hkVector4::_setTransformedPos(const hkTransform& t, const hkVector4& v) {
   hkReal v0 = v(0); hkReal v1 = v(1); hkReal v2 = v(2);
   hkVector4& d = *this;
-  d(0) = t(0,0)*v0 + t(0,1)*v1 + t(0,2)*v2 + t(0,3);
+  d(0) = t(0,0)*v0 + t(0,1)*v1 + v2*t(0,2) + t(0,3);
   d(1) = t(1,0)*v0 + t(1,1)*v1 + t(1,2)*v2 + t(1,3);
   d(2) = t(2,0)*v0 + t(2,1)*v1 + t(2,2)*v2 + t(2,3);
   d(3) = 0;
 }
+
 struct hkSphere {
-    hkVector4 m_pos;
-    __forceinline const hkVector4& getPosition() const { return m_pos; }
-    __forceinline const hkVector4& getPositionAndRadius() const { return m_pos; }
-    __forceinline void setPositionAndRadius(const hkVector4& p) { m_pos = p; }
+  hkVector4 m_pos;
+  __forceinline const hkVector4& getPosition() const { return m_pos; }
+  __forceinline const hkVector4& getPositionAndRadius() const { return m_pos; }
+  __forceinline void setPositionAndRadius(const hkVector4& p) { m_pos = p; }
 };
 struct hkpConvexShape {
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
-    virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
-    virtual int getNumCollisionSpheres() const;                                // +0x20
-    virtual const hkSphere* getCollisionSpheres(hkSphere* sphereBuffer) const; // +0x24
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+  virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+  virtual int getNumCollisionSpheres() const; // +0x20
+  virtual const hkSphere* getCollisionSpheres(hkSphere* sphereBuffer) const; // +0x24
 };
 struct hkpConvexTransformShape : hkpConvexShape {
-    int m_pad4[5];
-    const hkpConvexShape* m_childShape;   // +0x18
-    int m_pad1c;
-    hkTransform m_transform;              // +0x20
-    const hkpConvexShape* getChildShape() const { return m_childShape; }
-    virtual const hkSphere* getCollisionSpheres(hkSphere* sphereBuffer) const;
+  int m_pad4[5];
+  const hkpConvexShape* m_childShape; // +0x18
+  int m_pad1c;
+  hkTransform m_transform; // +0x20
+  const hkpConvexShape* getChildShape() const { return m_childShape; }
+  virtual const hkSphere* getCollisionSpheres(hkSphere* sphereBuffer) const;
 };
 
 // FUNCTION: 00a69c80
 const hkSphere* hkpConvexTransformShape::getCollisionSpheres(hkSphere* sphereBuffer) const
 {
-    const hkSphere* spheres = getChildShape()->getCollisionSpheres(sphereBuffer);
-    int n = getChildShape()->getNumCollisionSpheres();
-    hkTransform t = m_transform;
-    int i = n - 1;
-    do {
-        hkVector4 pos;
-        pos._setTransformedPos(t, spheres[i].getPosition());
-        pos(3) = spheres[i].getPositionAndRadius()(3);
-        sphereBuffer[i].setPositionAndRadius(pos);
-        i--;
-    } while (i >= 0);
-    return sphereBuffer;
+  const hkSphere* spheres = getChildShape()->getCollisionSpheres(sphereBuffer);
+  int n = getChildShape()->getNumCollisionSpheres();
+  hkTransform t = m_transform;
+  int i = n - 1;
+  do {
+    const hkVector4& v = spheres[i].getPosition();
+    const hkReal rad = v(3);
+    hkVector4 pos;
+    pos._setTransformedPos(t, v);
+    pos(3) = rad;
+    hkSphere& dst = sphereBuffer[i];
+    dst.setPositionAndRadius(pos);
+  } while (--i >= 0);
+  return sphereBuffer;
 }

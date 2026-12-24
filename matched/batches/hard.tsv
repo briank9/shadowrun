@@ -698,3 +698,17 @@ hard_696	0078ce90	Motion_GetScaledVelocity	360	93%+, slots, registers or instruc
 hard_697	0068bc90	Netlib::UserIdentifier::ctor_dtor	1385	93%+, slots, registers or instruction order
 hard_698	00649b90	Net_UpdateClockSkew	1162	93%+, slots, registers or instruction order
 hard_699	004509b0	CSettings_Control_Xbox::vf03	307	93%+, slots, registers or instruction order
+hard_700	00b98845	Loader_ParseBixuChunk	807	98%+, a few instructions left
+hard_701	00b8d332	Layout_ComputeFitRect	1330	98%+, a few instructions left
+hard_702	00aeb6e0	Havok::FUN_00aeb6e0	5304	98%+, a few instructions left
+hard_703	00bed6f0	Havok::Mesh_BuildTangentFrame	2680	98%+, a few instructions left
+hard_704	00b91fa4	Graph_LinkNodes	392	98%+, a few instructions left
+hard_705	00b75dca	Variant_DeserializeTyped	504	98%+, a few instructions left
+hard_706	00a10960	Wwise_FUN_00a10960	539	98%+, a few instructions left
+hard_707	00a8e0f0	Havok::Set_MergeSortedRecords	648	98%+, a few instructions left
+hard_708	00ba6dac	Codec_InitVersioned	803	98%+, a few instructions left
+hard_709	00b64d80	Havok_FUN_00b64d80	562	98%+, a few instructions left
+hard_710	00b95504	Obj_DispatchMessageType	895	98%+, a few instructions left
+hard_711	00b96112	Table_SyncThreeLists	396	98%+, a few instructions left
+hard_712	00b63d90	Havok::Calc_SubtreeBoundsRecursive	770	98%+, a few instructions left
+hard_713	00b2b3f0	Havok::Vec3_BuildOrthoBasis	726	98%+, a few instructions left
