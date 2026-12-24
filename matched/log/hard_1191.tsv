@@ -1,1 +1,1 @@
-004b17a0	37.9	-	16	/O2 /Gy /EHsc /arch:SSE2	was 18.3; selection as an inline helper; left: 0 kept in edx, own epilogue at 0x912; 163 variants
+004b17a0	37.9	-	19	/O2 /Gy /EHsc /arch:SSE2	unchanged since the last batch; left: 0 kept in edx, own epilogue at 0x912; 303 variants

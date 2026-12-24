@@ -1,6 +1,5 @@
-// STATUS: 76.4% structure, frame and branches match; xmm registers differ (original loads to.x before from.x)
+// STATUS: 84.6% structure, frame and branches match; left: scheduling and xmm registers of the x product sum
 // DOES: [Math] Computes the direction between two points in world and local space and presets the yaw and pitch angles for degenerate cases.
-// FLAGS: /O2 /Gy /arch:SSE2
 extern const float g_zero; // 0xf1b18c
 extern const float g_eps; // 0xf1b174
 extern const float g_halfPi; // 0xf1b158
@@ -13,7 +12,7 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
 };
-inline Vec3 operator-(const Vec3& a, const Vec3& b) { Vec3 r; r.y = a.y - b.y; r.x = a.x - b.x; r.z = a.z - b.z; return r; }
+inline Vec3 operator-(const Vec3& a, const Vec3& b) { Vec3 r; r.x = a.x - b.x; r.y = a.y - b.y; r.z = a.z - b.z; return r; }
 
 struct Mat3 {
     float m[9];
@@ -50,7 +49,8 @@ inline void Set(Vec3& r, float x, float y, float z) { r.x = x; r.y = y; r.z = z;
 void Basis::Build()
 {
     __declspec(align(16)) Mat3 m = mat;
-    Vec3 d = to - from;
+    Vec3 a = from;
+    Vec3 d = to - a;
     Set(dir, d.x, d.y, d.z);
     float rx = m.m[1] * d.y + m.m[0] * d.x + m.m[2] * d.z;
     const double py = m.m[4] * d.y;
@@ -63,7 +63,9 @@ void Basis::Build()
     float xz = d.z * d.z + d.x * d.x;
     float rr = rx * rx + rz * rz;
     lenSq = d.y * d.y + xz;
-    if (AbsF(lenSq - zero) <= g_eps) {
+    float diff = AbsF(lenSq - zero);
+    float eps = g_eps;
+    if (diff <= eps) {
         roll = zero;
         pitch = zero;
         yaw = zero;
@@ -76,7 +78,7 @@ void Basis::Build()
         vLocal = true;
         vLocal2 = true;
     } else {
-        if (!(AbsF(xz - zero) <= g_eps))
+        if (!(AbsF(xz - zero) <= eps))
             goto L;
         pitch = zero;
         if (d.y > zero)
@@ -91,10 +93,7 @@ void Basis::Build()
 L:
     if (AbsF(rr - zero) <= g_eps && !vLocal) {
         lpitch = zero;
-        if (ry > zero)
-            lyaw = -g_halfPi;
-        else
-            lyaw = g_halfPi;
+        lyaw = ry > zero ? -g_halfPi : g_halfPi;
         vLocal = true;
         vLocal2 = true;
     }

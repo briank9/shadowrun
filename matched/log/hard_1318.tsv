@@ -1,0 +1,1 @@
+00461880	18.9	-	4	/O2 /Gy /EHsc /arch:SSE2 /MD	score as listed (30 bytes); 100 over the real 159 bytes, the table cuts the function in two; std::vector loop; 33 variants
