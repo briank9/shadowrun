@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates empty settings of a force that pulls particles to a target, by class number.
+// NAME: PixelStorm::Seeker::Create
 extern int g_texCtx;                                   // 0x019427a0
 void* __cdecl Mem_AllocTagged(unsigned size, int tag);
 struct Base {

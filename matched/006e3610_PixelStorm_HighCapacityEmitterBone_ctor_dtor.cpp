@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates the settings of an emitter along the bones of a character, for very many particles.
+// NAME: PixelStorm::HighCapacityEmitterBone::HighCapacityEmitterBone
 namespace PixelStorm {
 
 struct EmitterBoneBase {

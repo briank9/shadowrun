@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates the settings for drawing particles that are 3D shapes.
+// NAME: PixelStorm::ShapeRenderer::ShapeRenderer
 namespace PixelStorm {
 struct Renderer {
   Renderer(void* context);

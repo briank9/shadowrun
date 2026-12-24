@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Calls off all file requests of the graphics part of an effect.
+// NAME: PixelStorm::EffectElement::CancelRequests
 struct Obj {
   virtual void v0();
   virtual void v1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Saves the settings for drawing particles that each carry an effect of their own.
+// NAME: PixelStorm::ClusterRenderer::Save
 // FUNCTION: 006ca8b0
 struct Param {
     char pad_0[0xc];

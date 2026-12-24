@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Particles] Destroys the settings of a force that lets particles move like a swarm.
+// NAME: PixelStorm::Flocking::~Flocking
 
 extern void* DAT_011e86d8;
 extern unsigned int DAT_01106d90;

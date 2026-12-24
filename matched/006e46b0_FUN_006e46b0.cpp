@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Particles] Creates empty settings of an emitter in the shape of a sphere, for very many particles, by class number.
+// NAME: PixelStorm::HighCapacityEmitterSphere::Create
 // FUNCTION: 006e46b0
 extern "C" char vt_f41464[];
 extern int g_19421c0;

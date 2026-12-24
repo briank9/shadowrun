@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of a force that pulls particles to a target.
+// NAME: PixelStorm::Seeker::Load
 namespace PixelStorm {
 struct Archive {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

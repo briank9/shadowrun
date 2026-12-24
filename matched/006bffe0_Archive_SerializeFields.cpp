@@ -1,4 +1,6 @@
 // STATUS: MATCH (real size 143; table rows 006c0046/006c0061 merged in)
+// DOES: [Effects] Reads a version of an effect for certain materials from a stream.
+// NAME: PixelStorm_EffectVariant_Read
 struct Archive {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5();

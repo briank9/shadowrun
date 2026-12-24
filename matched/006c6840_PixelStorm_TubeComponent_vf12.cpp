@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Draws a group of particles joined to a tube or ribbon, such as a trail.
+// NAME: PixelStorm::TubeComponent::Draw
 // PixelStorm::TubeComponent::vf12: forwards vf12 to every child handle, then (BakedComponent-style) builds a slot,
 // copies the live ring-buffer entries into the context's data, appends the closing entry and the tail values.
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, unsigned int size, const void* src, unsigned int count);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Draws all layers of an effect.
+// NAME: PixelStorm::EffectElement::Draw
 struct Ctx {
   char pad_0[0x21c];
   int layer;                             // +0x21c

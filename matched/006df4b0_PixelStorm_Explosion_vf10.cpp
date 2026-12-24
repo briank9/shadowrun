@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Particles] Works out how many particles an explosion emitter makes in this frame.
+// NAME: PixelStorm::Explosion::GetFrameAmount
 struct Curve {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings for drawing particles that are projected onto surfaces.
+// NAME: PixelStorm::ProjectionRenderer::Load
 namespace PixelStorm {
 struct Context {
     int pad[3];

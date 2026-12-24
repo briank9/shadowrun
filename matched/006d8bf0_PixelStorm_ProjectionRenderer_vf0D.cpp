@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Particles] Returns the movement or emitter settings of particles when asked for "physics" or "emitter".
+// NAME: PixelStorm::Renderer::GetReferenceByName
 #include <wchar.h>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);

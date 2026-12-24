@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys the settings of an emitter that throws debris from a list of points and frees their memory when asked to.
+// NAME: PixelStorm::DebrisEmitter::DeletingDestructor
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 

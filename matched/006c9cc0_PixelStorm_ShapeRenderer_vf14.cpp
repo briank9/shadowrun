@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Draws a particle that is a 3D shape, with its size, colour and picture frame.
+// NAME: PixelStorm::ShapeRenderer::DrawParticle
 #include <math.h>
 #pragma intrinsic(fmod)
 

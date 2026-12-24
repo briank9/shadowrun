@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Passes marks on to the graphics part of an effect and brings its place up to date.
+// NAME: PixelStorm::EffectElement::SetFlagsOnAll
 struct Tree { bool Tree_IsAncestorOf(int); };
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

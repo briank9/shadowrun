@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Works out how strongly and how fast a shock shakes the camera at this moment.
+// NAME: PixelStorm::Feedback::GetScreenShake
 #include <math.h>
 #pragma intrinsic(fabs)
 

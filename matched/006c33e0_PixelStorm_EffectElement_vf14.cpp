@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads the description of an effect and creates a running layer for each entry.
+// NAME: PixelStorm::EffectElement::CreateLayers
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 struct AllocDesc { int x; };

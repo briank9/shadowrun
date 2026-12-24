@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of an emitter in the shape of a box.
+// NAME: PixelStorm::EmitterCube::Load
 extern int DAT_0194219c;
 extern int DAT_01941a54;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates empty settings for the shaking of the camera, by class number.
+// NAME: PixelStorm::ScreenShakeTemplate::Create
 extern "C" void* __cdecl FUN_006be380_Alloc(unsigned int size, int tag);
 extern void* vt_006be380;
 extern int g_006be380_tag;

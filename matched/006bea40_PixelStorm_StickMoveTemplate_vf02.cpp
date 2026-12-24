@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Saves settings for the moving of the sticks.
+// NAME: PixelStorm::StickMoveTemplate::Save
 struct Stream;
 struct SerCtx {
     int pad_0[3];

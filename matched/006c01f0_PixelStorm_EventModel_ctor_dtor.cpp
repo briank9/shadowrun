@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Destroys the settings of an effect.
+// NAME: PixelStorm::Event::Model::~Model
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }

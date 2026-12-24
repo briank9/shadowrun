@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Saves settings for the marks on the screen that show from where a hit came.
+// NAME: PixelStorm::DirectionalHitTemplate::Save
 struct Stream {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06();

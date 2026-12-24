@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 006de240)
+// DOES: [Particles] Creates the settings of an emitter in the shape of a box.
+// NAME: PixelStorm::EmitterCube::EmitterCube
 
 struct FountainBase {
     virtual void Dummy();

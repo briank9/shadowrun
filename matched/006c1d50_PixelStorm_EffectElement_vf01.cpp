@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads the graphics part of an effect: the number of its description.
+// NAME: PixelStorm::EffectElement::Load
 // Anim::AnimTransHolderState::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) stream the 8-byte field at +0xc8 through slot 6.
 extern int g_table;                                    // DAT_012779b8

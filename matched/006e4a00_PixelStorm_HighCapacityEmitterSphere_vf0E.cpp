@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates a particle at a random place in a hollow sphere.
+// NAME: PixelStorm::HighCapacityEmitterSphere::StartParticle
 // PixelStorm::HighCapacityEmitterSphere::vf0E (0x6e4a00): spawns a particle at a random point of a sphere shell
 // around the emitter centre (local or frame space), with a random velocity (speed along the direction or a box
 // range plus the owner's velocity), then random life/size ranges like the Ribbon emitter.

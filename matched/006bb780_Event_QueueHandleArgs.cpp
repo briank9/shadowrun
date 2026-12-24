@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Pushes the camera to the side, from where it springs back.
+// NAME: PixelStorm::Feedback::PushCamera
 struct V3 { float x, y, z; void Set(float a, float b, float c) { x = a; y = b; z = c; } };
 struct Ev { char pad_0[0x60]; bool active; char pad_61[0xf]; V3 v; };
 struct Q { Ev* Alloc(); };

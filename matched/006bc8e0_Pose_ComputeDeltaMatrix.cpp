@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Works out how far the camera is still away from its place after a push.
+// NAME: PixelStorm::Feedback::GetCameraSpring
 extern const float g_zero;   // 0xf1b18c
 inline float Abs(float x) { int i = *(int*)&x & 0x7fffffff; return *(float*)&i; }
 

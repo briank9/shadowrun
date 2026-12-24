@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Per-frame update of a particle that is a 3D shape; picks a shape when it has none yet.
+// NAME: PixelStorm::ShapeRenderer::UpdateParticle
 // ShapeRenderer::vf10: base call, then if the per-shape float slot is -1 pick an index (random or round-robin).
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* d, long x, long c);
 

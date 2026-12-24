@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads settings for the vibration of the controller.
+// NAME: PixelStorm::RumbleTemplate::Load
 namespace PixelStorm {
 struct Key {
     unsigned id;

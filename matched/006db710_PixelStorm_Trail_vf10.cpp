@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Works out how many particles a trail gets in this frame, by the way it has moved.
+// NAME: PixelStorm::Trail::GetFrameAmount
 #include <math.h>
 
 struct Vec3 { float x, y, z; Vec3() {} Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };

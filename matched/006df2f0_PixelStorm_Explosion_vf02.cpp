@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Saves the settings of an emitter that throws particles in all directions.
+// NAME: PixelStorm::Explosion::Save
 struct Stream;
 struct SerCtx {
     int pad_0[3];

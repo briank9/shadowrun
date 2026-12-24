@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of an emitter that draws ribbons between two bones, for very many particles.
+// NAME: PixelStorm::HighCapacityEmitterRibbonBone::Load
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

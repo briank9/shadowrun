@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys the settings of an effect that starts within another effect.
+// NAME: PixelStorm::SubEffect::~SubEffect
 struct Base {
     int pad[2];
     virtual ~Base();

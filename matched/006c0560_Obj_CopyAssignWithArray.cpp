@@ -1,4 +1,6 @@
 // STATUS: MATCH (implicit operator= of a struct with 4 chars, __int64s, WS, Array<int>; emitted via member pointer)
+// DOES: [Effects] Copies a version of an effect for certain materials.
+// NAME: PixelStorm_EffectVariant_CopyFrom
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

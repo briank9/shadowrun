@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Saves the settings of an emitter in the shape of a sphere, for very many particles.
+// NAME: PixelStorm::HighCapacityEmitterSphere::Save
 struct Stream {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6();

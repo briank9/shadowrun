@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates the settings of an emitter that leaves a trail of particles.
+// NAME: PixelStorm::Trail::Trail
 namespace PixelStorm {
 struct TrailBase {
     virtual void f0() throw();

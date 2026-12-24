@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Saves the settings for drawing particles that are flat pictures.
+// NAME: PixelStorm::BillboardRenderer::Save
 namespace PixelStorm {
 struct Context {
   char pad[12];

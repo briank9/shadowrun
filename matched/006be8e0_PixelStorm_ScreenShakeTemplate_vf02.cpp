@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Saves settings for the shaking of the camera.
+// NAME: PixelStorm::ScreenShakeTemplate::Save
 struct Stream;
 struct SerCtx {
     int pad_0[3];

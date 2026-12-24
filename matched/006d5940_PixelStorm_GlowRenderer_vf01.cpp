@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings for drawing the glow around small lights.
+// NAME: PixelStorm::GlowRenderer::Load
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2();
     virtual void v3(); virtual void v4(); virtual void v5();

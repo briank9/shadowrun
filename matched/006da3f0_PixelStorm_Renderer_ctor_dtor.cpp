@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Particles] Destroys the settings for drawing particles.
+// NAME: PixelStorm::Renderer::~Renderer
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

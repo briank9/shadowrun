@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings for drawing particles that are single points.
+// NAME: PixelStorm::PointRenderer::Load
 extern int g_table;
 struct Finder { int Find(int key, int table); };
 struct Stream;

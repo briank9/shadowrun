@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of an emitter in the shape of a box, for very many particles.
+// NAME: PixelStorm::HighCapacityEmitterCube::Load
 // PixelStorm::HighCapacityEmitterCube::vf01: serialization. Maps the type id, runs the base vf01, then for old
 // records reads twelve 4-byte fields with one chained Read.
 struct Stream {

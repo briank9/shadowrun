@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Starts one piece of debris at a point of the list, in a random direction.
+// NAME: PixelStorm::DebrisEmitter::StartParticle
 #include <math.h>
 extern float g_randScale;
 int Rand_NextWord(); // 0x487f60

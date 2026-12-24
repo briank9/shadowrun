@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Works out how far a shock moves the sticks of the player at this moment.
+// NAME: PixelStorm::Feedback::GetStickMove
 #include <math.h>
 #pragma intrinsic(fabs)
 

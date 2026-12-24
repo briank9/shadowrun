@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Asks all layers of an effect a question and answers yes only when all of them do.
+// NAME: PixelStorm::EffectElement::AreAllLayersTrue
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();

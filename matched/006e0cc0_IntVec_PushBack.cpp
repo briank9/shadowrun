@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a 4-byte value to the end of a list.
+// NAME: DwordVec_PushBack_006e0cc0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Works out how many particles a beam gets at its start, by its length.
+// NAME: PixelStorm::Beam::GetStartAmount
 #include <math.h>
 
 struct Vec3 { float x, y, z; Vec3() {} Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FILLER: J_ returns its value unchanged and makes no code of its own.
 // FLAGS: /O2 /Gy
+// DOES: [Effects] Looks up a description of an effect that is loaded already.
+// NAME: PixelStorm::Specification::FindLoaded
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long* p);

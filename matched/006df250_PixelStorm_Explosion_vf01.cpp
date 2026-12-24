@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of an emitter that throws particles in all directions.
+// NAME: PixelStorm::Explosion::Load
 extern int DAT_019421a8;
 extern int DAT_01941a54;
 struct Stream;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates settings for the marks on the screen that show from where a hit came.
+// NAME: PixelStorm::DirectionalHitTemplate::DirectionalHitTemplate
 namespace PixelStorm {
 
 struct V4 {

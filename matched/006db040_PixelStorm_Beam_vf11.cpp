@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Makes the particles of a beam between its two ends.
+// NAME: PixelStorm::Beam::Emit
 namespace PixelStorm {
 struct Vec3 {
     float x, y, z;

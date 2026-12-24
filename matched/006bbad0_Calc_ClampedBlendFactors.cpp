@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Works out how strongly the two motors of the controller vibrate at this moment of a shock.
+// NAME: PixelStorm::Feedback::GetRumble
 #include <math.h>
 #pragma intrinsic(fabs)
 

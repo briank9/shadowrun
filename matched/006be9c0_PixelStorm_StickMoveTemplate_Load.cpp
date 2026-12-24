@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads settings for the moving of the sticks.
+// NAME: PixelStorm::StickMoveTemplate::Load
 namespace PixelStorm {
 struct Stream;
 struct Header { char pad[12]; int version; };

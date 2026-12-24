@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys the settings for drawing particles that are 3D shapes.
+// NAME: PixelStorm::ShapeRenderer::~ShapeRenderer
 // PixelStorm::ShapeRenderer dtor: release five owned objects (vslot 4), member at +0x98 (dtor 0x40155f), base dtor.
 struct Releasable {
   virtual void v0();

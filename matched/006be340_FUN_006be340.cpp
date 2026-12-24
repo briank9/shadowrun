@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E24)
+// DOES: [Effects] Creates settings for the shaking of the camera.
+// NAME: PixelStorm::ScreenShakeTemplate::ScreenShakeTemplate
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 12 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

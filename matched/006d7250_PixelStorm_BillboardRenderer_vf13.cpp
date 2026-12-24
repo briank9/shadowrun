@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Writes the corners of a flat particle, with colour and picture place, for drawing.
+// NAME: PixelStorm::BillboardRenderer::WriteParticle
 struct Particle {
     char pad0[0x142];
     unsigned short count;

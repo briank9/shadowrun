@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Static init: ClassData registration (template 0046c080) + new V3Array(4) (ctor throw() drops the EH state) with 4 axis vectors.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Effects] Registers the class PixelStorm::SquareTubeRenderer so that objects of it can be created by name; also stores the corners of its ring.
+// NAME: PixelStorm::SquareTubeRenderer::RegisterClass
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

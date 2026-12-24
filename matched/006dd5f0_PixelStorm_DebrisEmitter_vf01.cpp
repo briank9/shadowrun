@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of an emitter that throws debris from a list of points.
+// NAME: PixelStorm::DebrisEmitter::Load
 namespace std {
 class exception {
 public:

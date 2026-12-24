@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings for drawing particles that give light.
+// NAME: PixelStorm::LightRenderer::Load
 extern int DAT_0194212c;
 extern int DAT_01941a54;
 

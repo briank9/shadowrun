@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Saves settings for the vibration of the controller.
+// NAME: PixelStorm::RumbleTemplate::Save
 // ported from sister vf02 serializers (00832740, 0058b550): size-word writer is a base-class thiscall member
 struct SzBase { void WriteSizeWord(void*, void*); };
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads settings for the marks on the screen that show from where a hit came.
+// NAME: PixelStorm::DirectionalHitTemplate::Load
 namespace PixelStorm {
 
 struct Stream {

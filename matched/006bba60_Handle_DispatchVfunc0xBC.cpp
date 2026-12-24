@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Probably: starts a shock from its beginning and hands it to the player who feels it.
+// NAME: PixelStorm::Feedback::StartFor
 struct Obj;
 struct P {
   virtual void v0();

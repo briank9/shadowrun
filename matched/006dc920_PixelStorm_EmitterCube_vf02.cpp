@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Saves the settings of an emitter in the shape of a box.
+// NAME: PixelStorm::EmitterCube::Save
 namespace PixelStorm {
 struct Context {
   char pad[12];

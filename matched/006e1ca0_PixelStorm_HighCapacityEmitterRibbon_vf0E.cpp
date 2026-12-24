@@ -1,4 +1,6 @@
 // STATUS: MATCH (age store through *(volatile int*) pins time store before the EH state-0 store)
+// DOES: [Particles] Creates a ribbon particle at the place of the emitter.
+// NAME: PixelStorm::HighCapacityEmitterRibbon::StartParticle
 // PixelStorm::HighCapacityEmitterRibbon::vf0E (0x6e1ca0): spawns a particle: random life/size ranges from the
 // emitter params, position = the emitter frame's origin, zero velocity, then inits the trail sub-object.
 int Rand_LaggedFibonacci();                 // 0x6e6090

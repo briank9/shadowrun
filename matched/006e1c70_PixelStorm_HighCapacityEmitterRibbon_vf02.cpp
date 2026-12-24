@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Saves the settings of an emitter of ribbons, for very many particles.
+// NAME: PixelStorm::HighCapacityEmitterRibbon::Save
 // Anim::AnimTransHolderState::vf02: base serialize, then (old data version) stream the 0x18-byte field at +0x3c.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

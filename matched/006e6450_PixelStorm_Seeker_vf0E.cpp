@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Pulls a particle to its target and ends it there.
+// NAME: PixelStorm::Seeker::MoveParticle
 // Steer a particle towards the target after a delay; end it once it is inside the radius.
 #include <math.h>
 

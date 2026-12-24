@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C12)
+// DOES: [Particles] Creates the settings of an emitter that throws debris from a list of points.
+// NAME: PixelStorm::DebrisEmitter::DebrisEmitter
 // Derived ctor: base ctor out of line with the same argument, then the vptr and 4 member store(s)
 // (ctor-body stores; the ref form keeps the original's store order).
 struct Base {

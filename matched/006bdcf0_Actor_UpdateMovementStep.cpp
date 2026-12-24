@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Per-frame update of a shock: vibration, shaking camera, camera push and moved sticks of the player.
+// NAME: PixelStorm::Feedback::Update
 #include <string.h>
 
 struct Vec3 {

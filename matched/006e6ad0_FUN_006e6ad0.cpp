@@ -1,4 +1,6 @@
 // STATUS: MATCH (extern vtable symbol instead of literal vptr)
+// DOES: [Particles] Creates the settings of a force on particles that is read from a picture.
+// NAME: PixelStorm::Image::Image
 extern char g_vt_f4168c;
 struct Base6e6ad0 { void Fn6eaf90(int a); };
 struct Obj6e6ad0 : Base6e6ad0 {

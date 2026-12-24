@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Picks the graphics of an effect; some materials, such as that of a surface that was hit, have their own version.
+// NAME: PixelStorm::Event::Model::FindVariantElement
 struct Id64 {
   unsigned __int64 v;
   bool operator!=(const Id64& o) const { return v != o.v; }

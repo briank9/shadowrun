@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Gets memory for a number of 12-byte list entries.
+// NAME: ListNode12_Allocate_006d8dc0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

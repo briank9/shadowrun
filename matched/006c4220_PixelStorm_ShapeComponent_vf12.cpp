@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Draws a group of particles that are 3D shapes.
+// NAME: PixelStorm::ShapeComponent::Draw
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* d, unsigned int dn, const void* s, unsigned int n);
 struct Ctx;
 struct Vec3 { float x, y, z; };

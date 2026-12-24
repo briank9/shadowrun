@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Math] Prepares the random number generator: fills its table, starting from the clock when asked to.
 #include <stdlib.h>
 #include <time.h>
 

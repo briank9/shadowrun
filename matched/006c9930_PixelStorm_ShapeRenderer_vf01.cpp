@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings for drawing particles that are 3D shapes.
+// NAME: PixelStorm::ShapeRenderer::Load
 extern int DAT_01942138;
 extern int DAT_01941a54;
 

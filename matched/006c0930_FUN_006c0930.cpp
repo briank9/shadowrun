@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Changes the size of a list of versions of an effect.
+// NAME: PixelStorm_EffectVariantArray_Resize
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Returns the rotation of a particle at a point of its life.
+// NAME: PixelStorm::Renderer::GetRotation
 extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
   float x, y, z;

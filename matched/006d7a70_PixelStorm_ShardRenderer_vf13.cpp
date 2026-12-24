@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Writes the three corners of a triangle particle for drawing.
+// NAME: PixelStorm::ShardRenderer::WriteParticle
 struct Particle {
     char pad_0[0x146];
     unsigned short sizeIdx;

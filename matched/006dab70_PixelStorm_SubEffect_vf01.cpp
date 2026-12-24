@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of an effect that starts within another effect.
+// NAME: PixelStorm::SubEffect::Load
 // PixelStorm::SubEffect::vf01: serialization. Maps the type id, runs the base vf01, then for old records
 // reads four fields (chained Read), creates the object at +0x50 and the node ref at +0xc.
 struct Stream {

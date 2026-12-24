@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Saves the settings of an effect.
+// NAME: PixelStorm::Event::Model::Save
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6();

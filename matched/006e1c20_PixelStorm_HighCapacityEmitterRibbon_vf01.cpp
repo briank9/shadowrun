@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of an emitter of ribbons, for very many particles.
+// NAME: PixelStorm::HighCapacityEmitterRibbon::Load
 // Anim::AnimTransHolderState::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) stream the 0x18-byte field at +0x40 through slot 6.
 extern int g_table;                                    // DAT_012779b8

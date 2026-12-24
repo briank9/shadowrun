@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys the settings of an emitter along the bones of a character, for very many particles.
+// NAME: PixelStorm::HighCapacityEmitterBone::~HighCapacityEmitterBone
 extern int g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }

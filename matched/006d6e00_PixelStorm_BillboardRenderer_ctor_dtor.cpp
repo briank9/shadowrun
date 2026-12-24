@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys the settings for drawing particles that are flat pictures.
+// NAME: PixelStorm::BillboardRenderer::~BillboardRenderer
 // PixelStorm::BillboardRenderer destructor: release the six resources at +0x90..+0xa4 (vslot 4), then base dtor.
 namespace PixelStorm {
 struct Res {

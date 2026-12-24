@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Sets the width and height of a new flat particle from its side ratio.
+// NAME: PixelStorm::BillboardRenderer::InitParticle
 #include <math.h>
 struct Curve {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

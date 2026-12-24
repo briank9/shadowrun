@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Turns one ring of a trail toward the viewer when needed and has it written.
+// NAME: PixelStorm::TubeRenderer::AddRing
 struct Vec3 {
     float x, y, z;
 };

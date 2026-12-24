@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates a particle at a point of a list, by chance or one after the other.
+// NAME: PixelStorm::HighCapacityEmitterPointList::StartParticle
 // vel.x SSE2 roles were hash-like: fixed by unused `const float&` dummy declarations (toolkit 28 count sweep: 1 before pos.y, 1 before inherited = ZeroVec, 7 before Transform, 7 before Velocity, 2 before Rand01 r). Pinned `i` store (knobs) fixed the handle-load rows; second handle uses Resolve2 with a volatile handle re-read.
 int Rand_LaggedFibonacci();                 // 0x6e6090
 extern const float g_randScale;             // 0x1942798

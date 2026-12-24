@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Checks now and then with a ray whether the viewer can see a glow, and fades it in or out.
+// NAME: PixelStorm::GlowRenderer::UpdateVisibility
 #include <math.h>
 extern "C" __declspec(dllimport) void* __stdcall DecodePointer(void* p);
 

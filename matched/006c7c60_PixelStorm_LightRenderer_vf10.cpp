@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Per-frame update of the light of a particle: colour, brightness, reach and place.
+// NAME: PixelStorm::LightRenderer::UpdateParticle
 struct Ctrl {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();

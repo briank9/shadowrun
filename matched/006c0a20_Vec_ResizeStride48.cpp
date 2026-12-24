@@ -1,4 +1,6 @@
 // STATUS: MATCH (the resize-path delete[] is written as an explicit call of the out-of-line vector deleting dtor ??_E 0x6bfe90; cl always inlined delete[] there)
+// DOES: [Effects] Reads the list of versions of an effect from a stream.
+// NAME: PixelStorm_EffectVariantArray_Read
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

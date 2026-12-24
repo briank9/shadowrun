@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads settings for the shaking of the camera.
+// NAME: PixelStorm::ScreenShakeTemplate::Load
 extern int DAT_019420b4;
 extern int DAT_01941a54;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Destroys a list of versions of an effect for certain materials.
+// NAME: PixelStorm_EffectVariant_VectorDelete
 // Obj_VectorScalarDelete: vector deleting destructor (??_E) of a 0x30-byte class with a refcounted string at +0x10
 // and an owned buffer at +0x28; element dtor 0x6a93a0.
 extern void* g_heap;                                  // 0x011e86d8

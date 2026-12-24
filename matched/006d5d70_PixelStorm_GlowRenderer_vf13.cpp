@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Writes the corners of a glow, as bright as it is visible, for drawing.
+// NAME: PixelStorm::GlowRenderer::WriteParticle
 struct Particle {
     char pad0[0x142];
     unsigned short count;

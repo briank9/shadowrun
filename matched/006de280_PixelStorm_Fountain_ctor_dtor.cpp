@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 006dc6e0
+// DOES: [Particles] Destroys the settings of an emitter that throws out particles like a fountain.
+// NAME: PixelStorm::Fountain::~Fountain
 namespace PixelStorm {
 
 struct IRes {

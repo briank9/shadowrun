@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates the settings for drawing particles that are flat pictures.
+// NAME: PixelStorm::BillboardRenderer::BillboardRenderer
 extern char PixelStorm_BillboardRenderer_vftable;
 struct Renderer {
     char pad_0[0x90];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads the settings of a shock that the player feels.
+// NAME: PixelStorm::Feedback::Load
 // PixelStorm::Feedback::vf01: serialization. Maps the id, runs the base vf01, then for old records reads the
 // resource ids and parameters (some depend on the id's version bits) and re-resolves every non-null resource id.
 struct Stream {

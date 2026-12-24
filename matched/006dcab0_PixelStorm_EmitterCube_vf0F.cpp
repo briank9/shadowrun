@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Works out how many particles a box emitter makes at its start.
+// NAME: PixelStorm::EmitterCube::GetStartAmount
 namespace PixelStorm {
 struct Curve {
     virtual void vf00();

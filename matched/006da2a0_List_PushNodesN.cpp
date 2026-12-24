@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Puts the same value into a linked list several times.
+// NAME: List_InsertCount_006da2a0
 // std::list<T>::_Insert_n (VS2005 STL shape, 4-byte value), try/catch(...) erase + rethrow
 struct Node { Node* next; Node* prev; int val; };
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates the settings of an effect with standard values.
+// NAME: PixelStorm::Event::Model::Model
 // PixelStorm::EventModel ctor: zeroing member ctors, static Vec3/Quat identities, sub-struct Init() keeps store order.
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the size of a list of 3D points without keeping what was in it.
+// NAME: Vec3Array_Allocate_006c7fc0
 // FUNCTION: 006c7fc0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Saves the settings of an emitter that draws ribbons between two bones, for very many particles.
+// NAME: PixelStorm::HighCapacityEmitterRibbonBone::Save
 struct Info { char pad_0[0xc]; int version; };
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

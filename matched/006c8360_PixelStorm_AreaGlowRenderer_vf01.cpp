@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings for drawing the glow around large lights.
+// NAME: PixelStorm::AreaGlowRenderer::Load
 namespace PixelStorm {
 struct Archive {
     virtual void vf00() = 0;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C02)
+// DOES: [Particles] Creates empty settings for drawing particles that are flat pictures (cards), by class number.
+// NAME: PixelStorm::CardRenderer::Create
 // Factory: allocate 0xb0 bytes with the caller's tag and construct the object in place: base ctor out of line
 // (argument from a global), then the inline derived ctor (1 member store(s) around the vptr store).
 extern int g_ctorArg;

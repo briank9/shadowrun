@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C02)
+// DOES: [Particles] Creates empty settings of a shift of particles away from their path, by class number.
+// NAME: PixelStorm::Offset::Create
 // Factory: allocate 0x68 bytes with the caller's tag and construct the object in place: base ctor out of line
 // (argument from a global), then the inline derived ctor (2 member store(s) around the vptr store).
 extern int g_ctorArg;

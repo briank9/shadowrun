@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of a force that lets particles tremble.
+// NAME: PixelStorm::Wiggler::Load
 extern int g_table;
 struct Finder { int Find(int key, int table); };
 struct Stream;

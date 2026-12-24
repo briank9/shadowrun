@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates a particle at a random place along the bones of a character.
+// NAME: PixelStorm::HighCapacityEmitterBone::StartParticle
 // Spawn a particle on a randomly chosen bone segment. Cache the valid bones
 // and their lengths on the component, then sample in the chosen bone frame.
 struct AllocDesc { int x; };

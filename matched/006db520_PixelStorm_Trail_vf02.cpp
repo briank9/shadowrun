@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Saves the settings of an emitter that leaves a trail of particles.
+// NAME: PixelStorm::Trail::Save
 namespace PixelStorm {
 struct Context { int reserved[3], depth; };
 struct Base {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Destroys settings for the shaking of the camera.
+// NAME: PixelStorm::ScreenShakeTemplate::~ScreenShakeTemplate
 namespace PixelStorm {
 struct Res {
     virtual void s0();

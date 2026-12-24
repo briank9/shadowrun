@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Saves settings for the push of the camera.
+// NAME: PixelStorm::CameraSpringTemplate::Save
 namespace PixelStorm {
 struct Context {
     int reserved[3];

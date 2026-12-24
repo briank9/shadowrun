@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Destroys the graphics part of an effect with all its layers.
+// NAME: PixelStorm::EffectElement::~EffectElement
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 

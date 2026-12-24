@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Writes one ring of a trail that is a tube with three sides, with colour and picture place.
+// NAME: PixelStorm::TriTubeRenderer::WriteRing
 struct Vec3 {
     float x, y, z;
     Vec3() {}

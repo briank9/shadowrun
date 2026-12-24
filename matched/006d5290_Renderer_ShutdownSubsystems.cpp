@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys the settings for drawing a trail as a tube or ribbon.
+// NAME: PixelStorm::TubeRenderer::~TubeRenderer
 namespace PixelStorm {
 struct Renderer {
     char pad_0[0x90];

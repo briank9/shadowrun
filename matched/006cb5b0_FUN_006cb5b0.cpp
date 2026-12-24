@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Makes a 4x4 matrix with four values on its diagonal.
+// NAME: Matrix4x4_SetDiagonal_006cb5b0
 extern float g_mat4_zero;
 
 struct Mat4 {

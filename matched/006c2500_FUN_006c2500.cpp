@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Per-frame update of all layers of an effect and of the space that they take up.
+// NAME: PixelStorm::EffectElement::Update
 // PixelStorm::EffectElement builds its children from a shared snapshot, then merges their bounds.
 extern const float g_zero, g_one;   // 0xf1b18c, 0xf1b190
 struct Vec3 {

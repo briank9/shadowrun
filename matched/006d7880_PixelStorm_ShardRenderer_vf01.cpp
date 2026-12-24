@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings for drawing particles that are small triangles.
+// NAME: PixelStorm::ShardRenderer::Load
 extern int DAT_01942180;
 extern int DAT_01941a54;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Sets the glow of a new particle to not visible yet.
+// NAME: PixelStorm::AreaGlowRenderer::InitParticle
 struct GlowParams {
     char pad_0[0x10];
     float f10;

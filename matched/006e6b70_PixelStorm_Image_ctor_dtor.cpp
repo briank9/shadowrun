@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys the settings of a force on particles that is read from a picture.
+// NAME: PixelStorm::Image::~Image
 extern int g_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();
 

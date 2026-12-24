@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Writes the corners of a card particle, with colour and picture frame, for drawing.
+// NAME: PixelStorm::CardRenderer::WriteParticle
 #include <math.h>
 #pragma intrinsic(fmod)
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of an emitter in the shape of a sphere, for very many particles.
+// NAME: PixelStorm::HighCapacityEmitterSphere::Load
 extern int DAT_019421c0;
 
 struct Stream {

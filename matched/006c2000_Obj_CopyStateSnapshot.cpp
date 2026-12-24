@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Starts all layers of an effect with the camera places of the players.
+// NAME: PixelStorm::EffectElement::Start
 extern const float g_zero, g_one;   // 0xf1b18c, 0xf1b190
 struct Vec3 {
     float x, y, z;

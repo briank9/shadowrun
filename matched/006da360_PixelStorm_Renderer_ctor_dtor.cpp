@@ -2,6 +2,8 @@
 // PixelStorm::Renderer ctor: out-of-line base ctor (EH state 0 = base dtor 0x6eb640), real VS2005 std::list
 // member at +0x40 (game allocator; out-of-line _Buynode 0x6da120), zeroed fields. Cookie comes from the real STL.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Particles] Creates the settings for drawing particles.
+// NAME: PixelStorm::Renderer::Renderer
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

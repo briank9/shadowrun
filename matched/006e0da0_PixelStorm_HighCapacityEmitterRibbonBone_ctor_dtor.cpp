@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates the settings of an emitter that draws ribbons between two bones, for very many particles.
+// NAME: PixelStorm::HighCapacityEmitterRibbonBone::HighCapacityEmitterRibbonBone
 extern float g_one;
 namespace PixelStorm {
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {}

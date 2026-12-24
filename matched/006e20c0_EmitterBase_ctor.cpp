@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates the settings of an emitter that uses a list of points, for very many particles.
+// NAME: PixelStorm::HighCapacityEmitterPointList::HighCapacityEmitterPointList
 struct Base6 {
     Base6(int a);
     virtual ~Base6();

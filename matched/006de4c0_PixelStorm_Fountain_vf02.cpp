@@ -1,5 +1,7 @@
 // FUNCTION: 0x006de4c0
 // STATUS: MATCH (100.0%)
+// DOES: [Particles] Saves the settings of an emitter that throws out particles like a fountain.
+// NAME: PixelStorm::Fountain::Save
 struct Ctx {
     char pad[0xc];
     int m_ver;

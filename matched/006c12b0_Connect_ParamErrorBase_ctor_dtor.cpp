@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Effects] Loads the description of an effect, a list of layers, from the game data.
+// NAME: PixelStorm::Specification::LoadResource
 // Connect::ParamErrorBase::ctor_dtor (0x6c12b0): loads a PixelStorm::Specification from a resource: reads the
 // element count, resizes the handle array (+0x40) and creates each element from the stream (ErrorLog local).
 struct AllocDesc { int x; };

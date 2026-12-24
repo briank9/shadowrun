@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Moves and turns a ray with a matrix.
+// NAME: Ray_Transform_006c8120
 // FUNCTION: 006c8120
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct Mat4x3 {

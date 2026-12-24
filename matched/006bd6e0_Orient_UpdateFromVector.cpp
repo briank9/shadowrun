@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Sets the direction from which a shock comes and pushes the camera in that direction.
+// NAME: PixelStorm::Feedback::SetDirection
 #include <math.h>
 #pragma intrinsic(sqrt)
 

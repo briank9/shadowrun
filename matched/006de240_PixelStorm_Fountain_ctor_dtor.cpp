@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates the settings of an emitter that throws out particles like a fountain.
+// NAME: PixelStorm::Fountain::Fountain
 
 struct FountainBase {
     virtual void Dummy();

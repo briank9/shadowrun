@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates empty settings of an emitter that uses a list of points, for very many particles, by class number.
+// NAME: PixelStorm::HighCapacityEmitterPointList::Create
 extern int g_19421b8;
 extern float g_k_0f0b038;
 void* __cdecl Mem_AllocTagged(unsigned size, int tag);

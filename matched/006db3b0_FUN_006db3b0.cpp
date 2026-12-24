@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Particles] Creates empty settings of an emitter that leaves a trail of particles, by class number.
+// NAME: PixelStorm::Trail::Create
 extern "C" char UnlistedVt_f40de4[];
 extern int g_unlisted_1942194;
 extern "C" void* __cdecl DM_Mem_Alloc(unsigned int size, int tag);

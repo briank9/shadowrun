@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Works out place and rotation of a particle that is a 3D shape and has it drawn.
+// NAME: PixelStorm::ShapeRenderer::PlaceParticle
 extern const float g_zero;              // 0xf1b18c
 
 struct Vec3 {

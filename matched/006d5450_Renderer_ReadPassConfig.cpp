@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings for drawing a trail as a tube or ribbon.
+// NAME: PixelStorm::TubeRenderer::Load
 extern int DAT_01942170;
 extern int DAT_01941a54;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 006cfc40
+// DOES: [Particles] Loads the settings for drawing a trail as two crossed ribbons.
+// NAME: PixelStorm::RibbonCrossRenderer::Load
 // PixelStorm::RibbonCrossRenderer::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) reset three byte fields to their defaults.
 extern int g_table;                                    // DAT_01942164

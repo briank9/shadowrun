@@ -1,4 +1,6 @@
 // STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
+// DOES: [Particles] Picks the shape of a new particle from a list, by chance or one after the other.
+// NAME: PixelStorm::ShapeRenderer::InitParticle
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* dst, long exch, long comp);
 
 struct TreeNode { bool IsAncestorOf(void* other); };   // 0x488ca0

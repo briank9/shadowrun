@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Shows the player on the screen from which side a hit came.
+// NAME: PixelStorm::Feedback::AddDirectionalHit
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 extern const float g_eps;

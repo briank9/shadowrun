@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates the settings of a shock that the player feels, such as shaking and vibration.
+// NAME: PixelStorm::Feedback::Feedback
 #include <string.h>
 struct Pair { int a; int b; };
 extern Pair g_zeroPair;   // 0x1277b08

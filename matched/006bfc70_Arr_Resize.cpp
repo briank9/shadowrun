@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the size of a list of 4-byte values without keeping what was in it.
+// NAME: DwordArray_Allocate_006bfc70
 // FUNCTION: 006bfc70
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

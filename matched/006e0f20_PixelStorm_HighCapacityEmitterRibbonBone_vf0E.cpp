@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates a ribbon that starts at one bone of a character and ends at another.
+// NAME: PixelStorm::HighCapacityEmitterRibbonBone::StartParticle
 // Spawn a ribbon particle at the start bone of the emitter, then init its trail at the end bone.
 // The bone handles are cached on the component the first time.
 struct AllocDesc { int x; };

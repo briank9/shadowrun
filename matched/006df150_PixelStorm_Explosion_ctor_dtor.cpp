@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys the settings of an emitter that throws particles in all directions.
+// NAME: PixelStorm::Explosion::~Explosion
 namespace PixelStorm {
 struct Component {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates a list for a number of 3D points.
+// NAME: Vec3Array_Construct_006c8ef0
 extern void __stdcall Free(void*, unsigned);
 struct Pool;
 extern Pool pool;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of a force that lets particles move like a swarm.
+// NAME: PixelStorm::Flocking::Load
 extern int DAT_01941a54;
 extern int DAT_019427a8;
 

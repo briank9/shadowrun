@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads settings for the push of the camera.
+// NAME: PixelStorm::CameraSpringTemplate::Load
 namespace PixelStorm {
 
 struct Stream;

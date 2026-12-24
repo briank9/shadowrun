@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Removes all particles of a group together with the effects that they carry.
+// NAME: PixelStorm::ClusterComponent::KillAll
 // PixelStorm::ClusterComponent::vf1C: releases every live cell handle of the particle ring, resets the ring,
 // notifies the owner and the children, clears flag bit 0.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

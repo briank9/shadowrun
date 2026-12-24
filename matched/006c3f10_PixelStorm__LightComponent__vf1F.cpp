@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Takes the light of a particle away when the particle is gone.
+// NAME: PixelStorm::LightComponent::ReleaseParticle
 struct Obj { char pad_0[0x10]; int f10; };
 struct M {
   virtual void v0();

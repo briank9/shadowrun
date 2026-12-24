@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Collects graphics, name, sound and shock of an effect; some materials have their own versions.
+// NAME: PixelStorm::Event::Model::CollectVariant
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

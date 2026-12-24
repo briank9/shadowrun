@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of an emitter that uses a list of points, for very many particles.
+// NAME: PixelStorm::HighCapacityEmitterPointList::Load
 namespace std {
 class exception {
 public:

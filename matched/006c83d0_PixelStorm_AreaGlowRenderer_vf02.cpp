@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Saves the settings for drawing the glow around large lights.
+// NAME: PixelStorm::AreaGlowRenderer::Save
 struct Info { char pad_0[0xc]; int version; };
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

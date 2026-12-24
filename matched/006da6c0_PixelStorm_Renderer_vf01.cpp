@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings for drawing particles.
+// NAME: PixelStorm::Renderer::Load
 struct Stream {
     virtual void vf00();
     virtual void vf01();

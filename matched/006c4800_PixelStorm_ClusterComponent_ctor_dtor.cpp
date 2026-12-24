@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys a group of particles that each carry an effect of their own.
+// NAME: PixelStorm::ClusterComponent::~ClusterComponent
 // PixelStorm::ClusterComponent::~ClusterComponent: release every handle in the ring buffer, reset it, then
 // the base PixelStorm::Component dtor (0x6adce0).
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);

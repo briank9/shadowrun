@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Creates and starts the effect that a new particle carries.
+// NAME: PixelStorm::ClusterRenderer::InitParticle
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;
 

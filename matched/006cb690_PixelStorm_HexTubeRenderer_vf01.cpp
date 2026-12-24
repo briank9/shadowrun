@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings for drawing a trail as a tube with six sides.
+// NAME: PixelStorm::HexTubeRenderer::Load
 // PixelStorm::HexTubeRenderer::vf01: look key up in the global table (empty helper in a dead arg slot), base vf01
 // with (stream, index, info), then (old data version) reset three byte fields to their defaults.
 extern int g_table;                                    // DAT_01942144

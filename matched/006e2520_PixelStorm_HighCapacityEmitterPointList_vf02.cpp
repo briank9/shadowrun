@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Saves the settings of an emitter that uses a list of points, for very many particles.
+// NAME: PixelStorm::HighCapacityEmitterPointList::Save
 // Base serialize, then (old data version) 18 dwords, count+f4c, and count 12-byte points.
 // The middle point field goes through its own accessor B(i) (Get(i)->b gave add/add instead of lea).
 struct Stream {

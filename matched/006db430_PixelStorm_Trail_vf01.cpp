@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings of an emitter that leaves a trail of particles.
+// NAME: PixelStorm::Trail::Load
 extern int DAT_01942194;
 extern int DAT_01941a54;
 struct Stream;

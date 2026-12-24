@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Loads the settings of an effect from the game data.
+// NAME: PixelStorm::Event::Model::Load
 struct Table;
 extern Table* DAT_01942104;
 extern void* DAT_01941a2c;

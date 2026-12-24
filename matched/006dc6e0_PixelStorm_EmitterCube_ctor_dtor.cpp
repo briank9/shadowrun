@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Destroys the settings of an emitter in the shape of a box.
+// NAME: PixelStorm::EmitterCube::~EmitterCube
 namespace PixelStorm {
 
 struct IRes {

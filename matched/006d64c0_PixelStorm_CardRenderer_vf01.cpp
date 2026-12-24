@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 006c7080
+// DOES: [Particles] Loads the settings for drawing particles that are flat pictures (cards).
+// NAME: PixelStorm::CardRenderer::Load
 namespace PixelStorm {
 struct Context {
     int pad[3];

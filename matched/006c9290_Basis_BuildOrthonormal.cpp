@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Turns two axes of a rotation toward a direction and an up direction and works out the third.
 // FILLER: the second reference to the direction (d) emits no code; it decides which components are loaded again in the first scaling.
 #include <math.h>
 extern const float g_zero;          // 0xf1b18c

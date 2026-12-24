@@ -1,4 +1,6 @@
 // STATUS: MATCH (J_ identity joins on children[i].Get() and the vf12 arg c: family 3 round-robin rule)
+// DOES: [Particles] Draws a group of particles that each carry an effect of their own.
+// NAME: PixelStorm::ClusterComponent::Draw
 // PixelStorm::ClusterComponent::vf12: forwards vf12 to every child handle, then walks the particle grid
 // (ushort rows from start to end, wrapping at rowCount) and fires vf12 on each live cell's handle object.
 struct Ctx;

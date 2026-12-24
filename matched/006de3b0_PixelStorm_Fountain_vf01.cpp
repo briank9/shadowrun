@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Particles] Loads the settings of an emitter that throws out particles like a fountain.
+// NAME: PixelStorm::Fountain::Load
 extern int g_tlsTag;
 extern int g_type;
 

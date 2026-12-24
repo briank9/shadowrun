@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Writes the corners of a projected particle, with colour and picture frame, for drawing.
+// NAME: PixelStorm::ProjectionRenderer::WriteParticle
 #include <math.h>
 #pragma intrinsic(fmod)
 struct Particle {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Gives a new particle its starting rotation, turned like the effect itself.
+// NAME: PixelStorm::Emitter::InitParticleRotation
 struct Matrix {
     float m[3][3];
     __forceinline float operator()(int i, int j) const { return m[i][j]; }

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Writes a point particle for drawing.
+// NAME: PixelStorm::PointRenderer::WriteParticle
 struct SrcVtx {
     char pad_0[0x24];
     float x;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Particles] Loads the settings for drawing particles that each carry an effect of their own.
+// NAME: PixelStorm::ClusterRenderer::Load
 namespace PixelStorm {
 struct Key {
     unsigned id;
