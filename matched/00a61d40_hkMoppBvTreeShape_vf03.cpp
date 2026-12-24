@@ -1,90 +1,56 @@
-// STATUS: 14.7% - timer read placed after a barrier as in the matched monitor-stream siblings; unneeded memory barrier removed; from twin 00a61c70)
-// FUNCTION: 00a61d40
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /GS- /MT
-
 #include <intrin.h>
 #pragma intrinsic(__rdtsc)
 #pragma intrinsic(_ReadWriteBarrier)
-
-extern "C" {
-    __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-}
-
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkMonitorTlsIndex;
 extern const char g_str_fcd5f0[];
 extern const char g_str_f2f250[];
-
-struct HkMonitorStream {
-    int pad0;
-    char* m_end;
-    int pad8;
-    char* m_capacity;
+struct HkMonitorStream { int pad0; char* m_end; int pad8; char* m_capacity; };
+struct HkStreamEntry12 { const char* name; unsigned int time; int pad8; };
+struct hkShapeCollection { char pad0[0x10]; };
+struct hkMoppCode { char pad0[0x10]; };
+struct hkCdBody {
+    const void* m_shape;
+    int m_shapeKey;
+    const void* m_motion;
+    const hkCdBody* m_parent;
+    __forceinline hkCdBody(const hkCdBody* parent) { m_parent = parent; m_motion = parent->m_motion; }
+    __forceinline void setShape(const void* shape, int key) { m_shape = shape; m_shapeKey = key; }
 };
-
-struct HkStreamEntry12 {
-    const char* name;
-    unsigned int time;
-    int pad8;
-};
-
-struct hkShapeRayCastOutput {
-    int depth;
-    char pad4[0x1c];
-    int keys[8];
-    int hitDepth;
-};
-
-struct hkShapeContainer {
-    char pad0[0x10];
-};
-
-struct hkMoppScratch {
-    __declspec(align(16)) char buf[0x40];
+struct __declspec(align(16)) hkMoppRayVirtualMachine {
+    char buf[0x40];
     int f40;
     int f44;
     char pad48[0x20];
-    void __thiscall Call_af19f0(char* out, hkShapeContainer* sc, int f18, int p2, hkShapeRayCastOutput* p3);
+    __forceinline hkMoppRayVirtualMachine() { f40 = 0; f44 = 0; }
+    void query(const void* container, const void* code, const void* input, const hkCdBody& body, void* collector);
 };
-
 struct hkMoppBvTreeShape {
     char pad0[0x14];
-    hkShapeContainer* m_child;
-    int m_f18;
-
-    char* vf03(char* out, int p2, hkShapeRayCastOutput* p3);
+    hkShapeCollection* m_child;
+    const void* m_code;
+    void castRayWithCollector(const void* input, const hkCdBody& cdBody, void* collector) const;
 };
-
-static __forceinline unsigned int readTsc() {
-    unsigned int t = (unsigned int)__rdtsc();
-    return t;
+static __forceinline void monitorPush(const char* name) {
+    HkMonitorStream* ms = (HkMonitorStream*)TlsGetValue(g_hkMonitorTlsIndex);
+    HkStreamEntry12* e = (HkStreamEntry12*)ms->m_end;
+    if ((char*)e < ms->m_capacity) {
+        e->name = name;
+        _ReadWriteBarrier();
+        volatile unsigned int t = (unsigned int)__rdtsc();
+        e->time = t;
+        ms->m_end = (char*)(e + 1);
+    }
 }
 
 // FUNCTION: 00a61d40
-char* hkMoppBvTreeShape::vf03(char* out, int p2, hkShapeRayCastOutput* p3) {
-    HkMonitorStream* ms = (HkMonitorStream*)TlsGetValue(g_hkMonitorTlsIndex);
-    if (ms->m_end < ms->m_capacity) {
-        HkStreamEntry12* e = (HkStreamEntry12*)ms->m_end;
-        e->name = g_str_fcd5f0;
-        _ReadWriteBarrier();
-        e->time = readTsc();
-        ms->m_end = (char*)(e + 1);
-    }
-    p3->hitDepth++;
-    hkMoppScratch sc;
-    sc.f40 = 0;
-    sc.f44 = 0;
-    hkShapeContainer* child = m_child ? (hkShapeContainer*)((char*)m_child + 0x10) : 0;
-    sc.Call_af19f0(out, child, m_f18, p2, p3);
-    p3->hitDepth--;
-    if (*out != 0) {
-        p3->keys[p3->hitDepth] = 0;
-    }
-    HkMonitorStream* ms2 = (HkMonitorStream*)TlsGetValue(g_hkMonitorTlsIndex);
-    if (ms2->m_end < ms2->m_capacity) {
-        HkStreamEntry12* e = (HkStreamEntry12*)ms2->m_end;
-        e->name = g_str_f2f250;
-        e->time = readTsc();
-        ms2->m_end = (char*)(e + 1);
-    }
-    return out;
+void hkMoppBvTreeShape::castRayWithCollector(const void* input, const hkCdBody& cdBody, void* collector) const {
+    monitorPush(g_str_fcd5f0);
+    hkCdBody body(&cdBody);
+    hkMoppRayVirtualMachine machine;
+    body.setShape(m_child, 0);
+    machine.query(m_child ? (const char*)m_child + 0x10 : 0, m_code, input, body, collector);
+    monitorPush(g_str_f2f250);
 }

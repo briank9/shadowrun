@@ -1,0 +1,2 @@
+00a869f0	94.9	500	110	/O2 /Gy /EHs-c- /GS-	improved from 15.8%: 94.9%. only the vtable and m_extra registers (ebp and ebx) are swapped; SP1 and RTM give the same code
+00a942e0	100.0	64	1	/O2 /Gy	improved from 95.5%: MATCH. vtable and first fields in a base class, align(16) member after it; constcheck and refcheck OK

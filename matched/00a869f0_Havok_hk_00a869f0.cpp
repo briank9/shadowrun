@@ -1,7 +1,6 @@
-// STATUS: 15.8% swapped float compare operands (up from 13.3%)
+// STATUS: 94.9% push order of ebx/ebp around the onChange call (vtable in ebx, wants ebp)
 // FLAGS: /O2 /Gy /EHs-c- /GS-
 // FUNCTION: 00a869f0
-
 extern "C" void* __cdecl hk_memcpy(void* dst, const void* src, unsigned int n); // 0x989840
 
 struct Node {
@@ -9,6 +8,7 @@ struct Node {
     Node* m_parent;
 };
 
+static __forceinline Node* getRoot(Node* n) { while (n->m_parent) n = n->m_parent; return n; }
 struct Listener {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6();
@@ -40,15 +40,10 @@ struct Dst {
     void* m_copyDst;
 };
 
+static __forceinline void call(Listener& l, Node& a, Node& b, Dst& d) { l.onChange(&a, &b, d.m_ptr, d.m_extra); }
 void Src::apply(Node* a, Node* b, Dst* dst, Listener* listener) {
     if (dst->m_state.m_val != m_state.m_val) {
-        Node* p;
-        while ((p = b->m_parent) != 0) {
-            b = p;
-        }
-        while ((p = a->m_parent) != 0) {
-            a = p;
-        }
+        b = getRoot(b); a = getRoot(a);
         listener->onChange(a, b, dst->m_ptr, dst->m_extra);
         dst->m_state.copyFrom(m_state);
     }

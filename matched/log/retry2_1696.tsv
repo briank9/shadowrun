@@ -1,0 +1,3 @@
+00a937a0	100.0	148	22	/O2 /Gy /EHs-c-	improved from 91.8%: MATCH. setShape reads the key through local.m_parent; constcheck and refcheck OK
+00ac7530	100.0	124	16	/O2 /Gy /EHs-c- /GS-	improved from 47.6%: MATCH. stock inline getOwner and pushBack; constcheck and refcheck OK
+00b49710	100.0	348	72	/O2 /Gy /EHs-c-	improved from 32.9%: MATCH. one next variable for both paths, one shared addFree at the end; constcheck and refcheck OK

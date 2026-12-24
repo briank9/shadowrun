@@ -1,7 +1,8 @@
-// STATUS: 98.6%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct hkBool {
     char m_bool;
+    __forceinline hkBool(bool b) : m_bool(b) {}
 };
 
 struct Sub28 {
@@ -31,7 +32,7 @@ struct State_ad3ec0 {
 };
 
 // FUNCTION: 00ad3ec0
-void Havok_hk_00ad3ec0(hkBool* out, const State_ad3ec0* st, Item_ad3ec0** items, int count) {
+hkBool Havok_hk_00ad3ec0(const State_ad3ec0* st, Item_ad3ec0** items, int count) {
     unsigned int total[2];
     total[0] = st->cur0;
     total[1] = st->cur1;
@@ -46,8 +47,7 @@ void Havok_hk_00ad3ec0(hkBool* out, const State_ad3ec0* st, Item_ad3ec0** items,
         ++items;
     }
     if (t2 > st->cap2 || total[0] + 4 > st->cap0 || total[1] + 4 > st->cap1) {
-        out->m_bool = 0;
-    } else {
-        out->m_bool = 1;
+        return false;
     }
+    return true;
 }

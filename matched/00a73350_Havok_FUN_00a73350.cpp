@@ -1,5 +1,5 @@
-// STATUS: 90.3% only reg rotation (ecx/edx/eax) of arg loads in D38 and a4==0 paths differs; needs forceinline derived ctors (else D38 vptr store is dropped), a4 plain in test + volatile read as ctor arg
-// STATUS: 0%
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 
@@ -27,8 +27,4 @@ struct D38 : B38 { __forceinline D38(int a, int b, int c, int d) throw() : B38(a
 struct D40 : B40 { __forceinline D40(int a, int b, int c, int d) throw() : B40(a, b, c, d) {} virtual ~D40() throw(); virtual void g40(); };
 
 // FUNCTION: 00a73350
-hkReferencedObject* F_00a73350(int a1, int a2, Obj* a3, int a4) { if (a4 != 0) { switch (a3->disp->Query(a2, a1, a3)) { case 1: return new D38(a2, a1, (int)a3, *(volatile int*)&a4); case 0: case 2: return new D40(a2, a1, (int)a3, *(volatile int*)&a4); default: return 0; } } return new D40(a2, a1, (int)a3, 0); }
-
-
-
-
+hkReferencedObject* F_00a73350(int a1, int a2, Obj* a3, int a4) { if (a4 != 0) { switch (a3->disp->Query(a2, a1, a3)) { case 1: return new D38(a2, a1, (int)a3, a4); case 0: case 2: return new D40(a2, a1, (int)a3, a4); default: return 0; } } return new D40(a2, a1, (int)a3, 0); }

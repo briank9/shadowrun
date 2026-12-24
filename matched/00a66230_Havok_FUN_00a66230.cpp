@@ -1,12 +1,12 @@
-// STATUS: 49.7%
-// FUNCTION: 0x00a66230
+// STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy /GS- /EHs-c-
-
+// FUNCTION: 0x00a66230
 extern char g_00f1e37c[];
 extern char g_00fcd864[];
 extern char g_0110fc20[];
 struct Vec4 {
     float x, y, z, w;
+    __forceinline Vec4& operator=(const Vec4& v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
 };
 
 extern "C" float __cdecl helper_00a65610();
@@ -25,6 +25,8 @@ struct HavokA66230 {
     Vec4 m_a;             // 0x20
     Vec4 m_b;             // 0x30
 
+    __forceinline void setA(const float& w) { m_a.w = w; }
+    __forceinline void setB(const float& w) { m_b.w = w; }
     HavokA66230(const Vec4& a, const Vec4& b, float r1, float r2);
 };
 
@@ -40,8 +42,7 @@ HavokA66230::HavokA66230(const Vec4& a, const Vec4& b, float r1, float r2) {
     m_a = a;
     m_b = b;
     m_r2 = r1;
-    m_a.w = r1 + m_r1;
-    m_b.w = r1 + m_r1;
+    { const float& q = m_r1; m_a.w = q + r1; m_b.w = q + r1; }
     helper_00a65660();
     m_f18 = *(float*)g_00f1e37c;
 }

@@ -1,3 +1,4 @@
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
 struct __declspec(align(16)) hkVector4 { float x, y, z, w; };
 struct CastOut {
@@ -11,11 +12,8 @@ struct Collector {
     virtual void vf01(const CastOut& out);
     float m_earlyOutHitFraction;
 };
-struct hkSymmetricAgentFlipCastCollector {
-    virtual void vf00();
+struct hkSymmetricAgentFlipCastCollector : Collector {
     virtual void vf01(const CastOut& out);
-    float m_earlyOutHitFraction;
-    char pad8[8];
     hkVector4 m_offset;
     Collector* m_child;
 };

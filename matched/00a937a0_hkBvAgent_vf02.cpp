@@ -1,6 +1,6 @@
-// STATUS: 91.8%
-// FUNCTION: 00a937a0
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// FUNCTION: 00a937a0
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 
@@ -39,8 +39,8 @@ struct A937_Shape {
 };
 
 struct A937_CdBody {
-    int m_shapeKey;
     A937_Shape* m_shape;
+    int m_shapeKey;
     int m_motion;
 };
 
@@ -49,6 +49,8 @@ struct A937_CdBodyLocal {
     int m_shapeKey;
     int m_motion;
     A937_CdBody* m_parent;
+    __forceinline A937_CdBodyLocal(A937_CdBody* parent) { m_parent = parent; m_motion = parent->m_motion; }
+    __forceinline void setShape(void* shape, int key) { m_shapeKey = key; m_shape = shape; }
 };
 
 struct A937_Agent {
@@ -67,11 +69,9 @@ struct hkBvAgent {
 void __thiscall hkBvAgent::vf02(A937_CdBody* body, int p1, int p2, int p3) {
     monPush("TthkBvAgent");
 
-    A937_CdBodyLocal local;
-    local.m_parent = body;
-    local.m_motion = body->m_motion;
-    local.m_shapeKey = body->m_shapeKey;
-    local.m_shape = body->m_shape->m_child;
+    A937_Shape* bvShape = body->m_shape;
+    A937_CdBodyLocal local(body);
+    local.setShape(bvShape->m_child, local.m_parent->m_shapeKey);
     m_childAgent->vf02(&local, p1, p2, p3);
 
     monPush(&DAT_00f2f250);

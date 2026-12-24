@@ -1,6 +1,6 @@
-// STATUS: 32.9% size/regalloc differs
-// FUNCTION: 00b49710
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// FUNCTION: 00b49710
 struct B497_Elem {
     int val;
     int next;
@@ -12,6 +12,8 @@ struct B497_Hash {
     int m_offset;
 
     int __thiscall probe(int key);
+    __forceinline int get(int i) const { return m_slots[m_offset + i + 1]; }
+    __forceinline void set(int i, int v) { m_slots[m_offset + i + 1] = v; }
 };
 
 struct B497_Map {
@@ -20,6 +22,7 @@ struct B497_Map {
     int pad08;
     B497_Hash m_hash;
     int m_freeHead;
+    __forceinline void addFree(int i) { m_elems[i].next = m_freeHead; m_freeHead = i; }
 
     int __thiscall removeAt(int key, int idx);
 };
@@ -28,23 +31,17 @@ int __thiscall B497_Map::removeAt(int key, int idx) {
     int next = m_elems[idx].next;
     if (next != -1) {
         m_elems[idx] = m_elems[next];
-        m_elems[next].next = m_freeHead;
-        m_freeHead = next;
-        return idx;
+    } else {
+        int slot = m_hash.probe(key);
+        next = m_hash.get(slot);
+        if (next != idx) {
+            m_elems[idx] = m_elems[next];
+            m_hash.set(slot, idx);
+        } else {
+            m_hash.set(slot, -1);
+            idx = -1;
+        }
     }
-
-    int slot = m_hash.probe(key);
-    int head = m_hash.m_slots[m_hash.m_offset + slot + 1];
-    if (head == idx) {
-        m_hash.m_slots[m_hash.m_offset + slot + 1] = -1;
-        m_elems[head].next = m_freeHead;
-        m_freeHead = head;
-        return -1;
-    }
-
-    m_elems[idx] = m_elems[head];
-    m_hash.m_slots[m_hash.m_offset + slot + 1] = idx;
-    m_elems[head].next = m_freeHead;
-    m_freeHead = head;
+    addFree(next);
     return idx;
 }

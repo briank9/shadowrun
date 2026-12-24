@@ -1,0 +1,2 @@
+00adf1f0	100.0	320	65	/O2 /Gy	improved from 48.1%: MATCH. else block at the end through an inline bool insertNode helper; one compiled-away use of the owner pointer (no-code knob, noted); constcheck and refcheck OK
+00b343a0	100.0	108	12	/O2 /Gy /arch:SSE2	improved from 30.5%: MATCH. edge flood fill with hkInplaceArray style stack; constcheck and refcheck OK

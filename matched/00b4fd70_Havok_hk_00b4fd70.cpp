@@ -1,6 +1,6 @@
-// FUNCTION: 0x00b4fd70
-// STATUS: PARTIAL
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
+// FUNCTION: 0x00b4fd70
 struct Pair {
     const char* name;
     void* ptr;
@@ -26,8 +26,7 @@ void hkPackfileSection::collect(unsigned char* base, hkArrayPair* out) {
     int i = 0;
     if (m_endOffset - m_startOffset > 0) {
         do {
-            int val = *(int*)(p + i);
-            i += 4;
+            int* x = (int*)&p[i]; i += 4; int val = x[0];
             if (val == -1) return;
             const char* str = (const char*)(p + i);
             unsigned int len = 0;
