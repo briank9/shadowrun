@@ -1,4 +1,4 @@
-// STATUS: 98.6% balance/market spill slots swapped (0x28/0x2c, needs 2 more balance uses); first-resolve handle reload in eax after the tag store (orig ecx before it)
+// STATUS: 99.5% left: the stack slots of balance and market are swapped (0x28/0x2c)
 // DOES: [AI] Lets a bot go shopping: picks the best and second best scored item it can use and afford from its plan and tries to buy the best one, then the other.
 // NAME: sr::Bot_Purchase::TryPairs
 // sr::Bot_Purchase: pick the best/second-best purchasable pair entry and try to buy it.
@@ -96,19 +96,8 @@ struct Owner {
 };
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
-__forceinline void* ResolveMid(HandleEntry* p, const unsigned& h) {
-    volatile HandleEntry* q = p;
-    void* o = q->obj;
-    unsigned t = q->tag;
-    volatile HandleEntry e;
-    e.obj = o;
-    e.tag = t;
-    unsigned hh = h;
-    unsigned __int64 b = hh;
-    unsigned __int64 a = e.tag;
-    if (b == a) return e.obj;
-    return 0;
-}
+__forceinline void* ResolveFirst(HandleEntry* p, const unsigned& h) {
+    HandleEntry* q = p; HandleEntry e; void* o = q->obj; unsigned t = *(volatile unsigned*)&q->tag; *(void* volatile*)&e.obj = o; unsigned hh = h; e.tag = t; unsigned __int64 a = *(volatile unsigned*)&e.tag; unsigned __int64 b = hh; if (a == b) return *(void* volatile*)&e.obj; return 0; }
 __forceinline void* ResolvePre(HandleEntry* p, const unsigned& h) {
     volatile HandleEntry* q = p;
     void* o = q->obj;
@@ -136,7 +125,7 @@ struct Bot_Purchase {
 bool Bot_Purchase::TryPairs(Plan* plan)
 {
     union { Second second; struct { int pad[4]; EntryIter sret; } r; } u;
-    Owner* owner = (Owner*)ResolveMid(&g_HandleTable[handle & 0xffff], handle);
+    Owner* owner = (Owner*)ResolveFirst(&g_HandleTable[handle & 0xffff], handle);
     Inventory* inv = owner->inventory;
     Market* market = g_market;
     Identifier id;
