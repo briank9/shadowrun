@@ -1,5 +1,4 @@
-// STATUS: 63.5% Loop Has(2) branch: slot order (world/sphere/initial, Step pos and velocity), mulsd operand roles in the relative/frame products, cross product reloads
-// FILLER: 28 unused locals dm0..dm27 at the top of the function (older version, not removed yet: without them more rows differ)
+// STATUS: 64.2% no filler; left: stack places of world, sphere and initial, operand order in the relative and frame products, cross product reloads
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Effects] Per-frame update of a PixelStorm particle component: moves and ages live particles, grows the bounds, updates child components, ages the effect.
 #include <math.h>
@@ -95,15 +94,11 @@ __forceinline float Add_(float a,float b){ return a+b; }
 struct Vec {
     float x,y,z;
     __forceinline Vec() {}
-    __forceinline void Set(float a,float b,float c) {
-        float& vx=x; vx=a;
-        float& vy=y; vy=b;
-        float& vz=z; vz=c;
-    }
+    const float& operator[](int i) const { return (&x)[i]; }
+    float& operator[](int i) { return (&x)[i]; }
+    __forceinline void Set(float a,float b,float c) { x = a; y = b; z = c; }
     __forceinline void Set(const Vec& v) {
-        float& vx=x; vx=v.x;
-        float& vy=y; vy=v.y;
-        float& vz=z; vz=v.z;
+        x = v.x; y = v.y; z = v.z;
     }
     __forceinline Vec(float a,float b,float c) : x(a),y(b),z(c) {}
     __forceinline Vec(const Vec& v) : x(v.x),y(v.y),z(v.z) {}
@@ -115,24 +110,14 @@ struct Mat {
     void Copy(const Mat&);                     // 0x4ceb80
     void Store(const Mat&);                    // 0x514b80
     void MakeBasis(const Vec&,int,int,int);    // 0x5294e0
-    __forceinline float operator()(int i,int j) const { return ((const float(*)[3])this)[i][j]; }
+    const float& operator()(int i,int j) const { return ((const float(*)[3])this)[i][j]; }
+    float at(int i,int j) const { return ((const float(*)[3])this)[i][j]; }
+    float* operator[](int i) { return (float*)this + i*3; }
+    const Vec& operator[](int i) const { return (&a)[i]; }
+    Vec& row(int i) { return (&a)[i]; }
     __forceinline Mat() {}
     __forceinline Mat(const Mat& v) : a(v.a),b(v.b),c(v.c),t(v.t) {}
     __forceinline Mat& operator=(const Mat& m) { a=m.a; b=m.b; c=m.c; t=m.t; return *this; }
-    __forceinline void multiply(const Mat& l, const Mat& r) {
-        a.x = l.a.x*r.a.x + l.b.x*r.a.y + l.c.x*r.a.z;
-        b.x = l.a.x*r.b.x + l.b.x*r.b.y + l.c.x*r.b.z;
-        c.x = l.a.x*r.c.x + l.b.x*r.c.y + l.c.x*r.c.z;
-        t.x = l.a.x*r.t.x + l.b.x*r.t.y + l.c.x*r.t.z + l.t.x;
-        { float& q = a.y; q = (l.b.y*r.a.y + l.a.y*r.a.x) + l.c.y*r.a.z; }
-        b.y = (l.b.y*r.b.y + l.a.y*r.b.x) + l.c.y*r.b.z;
-        c.y = (l.b.y*r.c.y + l.a.y*r.c.x) + l.c.y*r.c.z;
-        { float& q = t.y; q = (l.b.y*r.t.y + l.a.y*r.t.x) + l.c.y*r.t.z + l.t.y; }
-        a.z = (l.a.z*r.a.x + l.b.z*r.a.y) + l.c.z*r.a.z;
-        b.z = (l.a.z*r.b.x + l.b.z*r.b.y) + l.c.z*r.b.z;
-        c.z = (l.a.z*r.c.x + l.b.z*r.c.y) + l.c.z*r.c.z;
-        t.z = (l.a.z*r.t.x + l.b.z*r.t.y) + l.c.z*r.t.z + l.t.z;
-    }
 };
 struct Quat {
     float x,y,z,w;
@@ -224,29 +209,47 @@ struct Definition {
 };
 struct DefinitionRef { unsigned h; Definition* Get(); };  // 0x6acb40
 
-__forceinline void Mul0(Mat& result, const Mat& left, const Mat& right) {
-    ((float(*)[3])&result)[0][0] = left(0,0) * ((const float(*)[3])&right)[0][0] + left(0,1) * ((const float(*)[3])&right)[1][0] + left(0,2) * ((const float(*)[3])&right)[2][0];
-    ((float(*)[3])&result)[1][0] = left(1,0) * ((const float(*)[3])&right)[0][0] + left(1,1) * ((const float(*)[3])&right)[1][0] + left(1,2) * ((const float(*)[3])&right)[2][0];
-    ((float(*)[3])&result)[2][0] = left(2,0) * ((const float(*)[3])&right)[0][0] + left(2,1) * ((const float(*)[3])&right)[1][0] + left(2,2) * ((const float(*)[3])&right)[2][0];
-    ((float(*)[3])&result)[3][0] = left(3,0) * ((const float(*)[3])&right)[0][0] + left(3,1) * ((const float(*)[3])&right)[1][0] + left(3,2) * ((const float(*)[3])&right)[2][0] + ((const float(*)[3])&right)[3][0];
-    ((float(*)[3])&result)[0][1] = left(0,0) * ((const float(*)[3])&right)[0][1] + left(0,1) * ((const float(*)[3])&right)[1][1] + left(0,2) * ((const float(*)[3])&right)[2][1];
-    ((float(*)[3])&result)[1][1] = left(1,0) * ((const float(*)[3])&right)[0][1] + left(1,1) * ((const float(*)[3])&right)[1][1] + left(1,2) * ((const float(*)[3])&right)[2][1];
-    ((float(*)[3])&result)[2][1] = left(2,0) * ((const float(*)[3])&right)[0][1] + left(2,1) * ((const float(*)[3])&right)[1][1] + left(2,2) * ((const float(*)[3])&right)[2][1];
-    ((float(*)[3])&result)[3][1] = left(3,0) * ((const float(*)[3])&right)[0][1] + left(3,1) * ((const float(*)[3])&right)[1][1] + left(3,2) * ((const float(*)[3])&right)[2][1] + ((const float(*)[3])&right)[3][1];
-    ((float(*)[3])&result)[0][2] = left(0,0) * ((const float(*)[3])&right)[0][2] + left(0,1) * ((const float(*)[3])&right)[1][2] + left(0,2) * ((const float(*)[3])&right)[2][2];
-    ((float(*)[3])&result)[1][2] = left(1,0) * ((const float(*)[3])&right)[0][2] + left(1,1) * ((const float(*)[3])&right)[1][2] + left(1,2) * ((const float(*)[3])&right)[2][2];
-    ((float(*)[3])&result)[2][2] = left(2,0) * ((const float(*)[3])&right)[0][2] + left(2,1) * ((const float(*)[3])&right)[1][2] + left(2,2) * ((const float(*)[3])&right)[2][2];
-    ((float(*)[3])&result)[3][2] = left(3,0) * ((const float(*)[3])&right)[0][2] + left(3,1) * ((const float(*)[3])&right)[1][2] + left(3,2) * ((const float(*)[3])&right)[2][2] + ((const float(*)[3])&right)[3][2];
+__forceinline void MulW(Mat& o, const Mat& a, const Mat& b) {
+  o.a.x = b[0][0] * a.a.x + b[1][0] * a.a.y + b[2][0] * a.a.z;
+  o.b.x = b[0][0] * a.b.x + b[1][0] * a.b.y + b[2][0] * a.b.z;
+  o.c.x = b[0][0] * a.c.x + b[1][0] * a.c.y + b[2][0] * a.c.z;
+  o.t.x = b(0,0) * a.t[0] + b(1,0) * a.t[1] + b(2,0) * a.t[2] + b[3][0];
+  o.a.y = b[0][1] * a.a.x + b[1][1] * a.a.y + b[2][1] * a.a.z;
+  o.b.y = b[0][1] * a.b.x + b[1][1] * a.b.y + b[2][1] * a.b.z;
+  o.c.y = b[0][1] * a.c.x + b[1][1] * a.c.y + b[2][1] * a.c.z;
+  o.t.y = b(0,1) * a.t[0] + b(1,1) * a.t[1] + b(2,1) * a.t[2] + b[3][1];
+  o.a.z = b[0][2] * a.a.x + b[1][2] * a.a.y + b[2][2] * a.a.z;
+  o.b.z = b[0][2] * a.b.x + b[1][2] * a.b.y + b[2][2] * a.b.z;
+  o.c.z = b[0][2] * a.c.x + b[1][2] * a.c.y + b[2][2] * a.c.z;
+  o.t.z = b(0,2) * a.t[0] + b(1,2) * a.t[1] + b(2,2) * a.t[2] + b[3][2];
 }
-__forceinline void MulR(Mat& result, const Mat& left, const Mat& right) {
-    ((float(*)[3])&result)[0][0] = left(0,0) * ((const float(*)[3])&right)[0][0] + left(0,1) * ((const float(*)[3])&right)[1][0] + left(0,2) * ((const float(*)[3])&right)[2][0]; ((float(*)[3])&result)[1][0] = left(1,0) * ((const float(*)[3])&right)[0][0] + left(1,1) * ((const float(*)[3])&right)[1][0] + left(1,2) * ((const float(*)[3])&right)[2][0]; ((float(*)[3])&result)[2][0] = left(2,0) * ((const float(*)[3])&right)[0][0] + left(2,1) * ((const float(*)[3])&right)[1][0] + left(2,2) * ((const float(*)[3])&right)[2][0]; ((float(*)[3])&result)[3][0] = left(3,0) * ((const float(*)[3])&right)[0][0] + left(3,1) * ((const float(*)[3])&right)[1][0] + left(3,2) * ((const float(*)[3])&right)[2][0] + ((const float(*)[3])&right)[3][0]; 
-    ((float(*)[3])&result)[0][1] = left(0,0) * ((const float(*)[3])&right)[0][1] + left(0,1) * ((const float(*)[3])&right)[1][1] + left(0,2) * ((const float(*)[3])&right)[2][1]; ((float(*)[3])&result)[1][1] = left(1,0) * ((const float(*)[3])&right)[0][1] + left(1,1) * ((const float(*)[3])&right)[1][1] + left(1,2) * ((const float(*)[3])&right)[2][1]; ((float(*)[3])&result)[2][1] = left(2,0) * ((const float(*)[3])&right)[0][1] + left(2,1) * ((const float(*)[3])&right)[1][1] + left(2,2) * ((const float(*)[3])&right)[2][1]; ((float(*)[3])&result)[3][1] = left(3,0) * ((const float(*)[3])&right)[0][1] + left(3,1) * ((const float(*)[3])&right)[1][1] + left(3,2) * ((const float(*)[3])&right)[2][1] + ((const float(*)[3])&right)[3][1]; 
-    ((float(*)[3])&result)[0][2] = left(0,0) * ((const float(*)[3])&right)[0][2] + left(0,2) * ((const float(*)[3])&right)[2][2] + left(0,1) * ((const float(*)[3])&right)[1][2]; ((float(*)[3])&result)[1][2] = left(1,0) * ((const float(*)[3])&right)[0][2] + left(1,2) * ((const float(*)[3])&right)[2][2] + left(1,1) * ((const float(*)[3])&right)[1][2]; ((float(*)[3])&result)[2][2] = left(2,0) * ((const float(*)[3])&right)[0][2] + left(2,2) * ((const float(*)[3])&right)[2][2] + left(2,1) * ((const float(*)[3])&right)[1][2]; ((float(*)[3])&result)[3][2] = left(3,0) * ((const float(*)[3])&right)[0][2] + left(3,2) * ((const float(*)[3])&right)[2][2] + left(3,1) * ((const float(*)[3])&right)[1][2] + ((const float(*)[3])&right)[3][2]; 
+__forceinline void MulR(Mat& o, const Mat& a, const Mat& b) {
+  o.a.x = b(0,0) * a[0][0] + b(1,0) * a[0][1] + b(2,0) * a[0][2];
+  o.b.x = b(0,0) * a[1][0] + b(1,0) * a[1][1] + b(2,0) * a[1][2];
+  o.c.x = b(0,0) * a[2][0] + b(1,0) * a[2][1] + b(2,0) * a[2][2];
+  o.t.x = b(0,0) * a(3,0) + b(1,0) * a(3,1) + b(2,0) * a(3,2) + b.t.x;
+  o.a.y = b(0,1) * a[0][0] + b(1,1) * a[0][1] + b(2,1) * a[0][2];
+  o.b.y = b(0,1) * a[1][0] + b(1,1) * a[1][1] + b(2,1) * a[1][2];
+  o.c.y = b(0,1) * a[2][0] + b(1,1) * a[2][1] + b(2,1) * a[2][2];
+  o.t.y = b(0,1) * a(3,0) + b(1,1) * a(3,1) + b(2,1) * a(3,2) + b.t.y;
+  o.a.z = b(0,2) * a[0][0] + b(1,2) * a[0][1] + b(2,2) * a[0][2];
+  o.b.z = b(0,2) * a[1][0] + b(1,2) * a[1][1] + b(2,2) * a[1][2];
+  o.c.z = b(0,2) * a[2][0] + b(1,2) * a[2][1] + b(2,2) * a[2][2];
+  o.t.z = b(0,2) * a(3,0) + b(1,2) * a(3,1) + b(2,2) * a(3,2) + b.t.z;
 }
-__forceinline void MulF(Mat& result, const Mat& left, const Mat& right) {
-    { float& q = ((float(*)[3])&result)[0][0]; q = left(0,0) * ((const float(*)[3])&right)[0][0] + left(0,1) * ((const float(*)[3])&right)[1][0] + left(0,2) * ((const float(*)[3])&right)[2][0]; } { float& q = ((float(*)[3])&result)[1][0]; q = left(1,0) * ((const float(*)[3])&right)[0][0] + left(1,1) * ((const float(*)[3])&right)[1][0] + left(1,2) * ((const float(*)[3])&right)[2][0]; } { float& q = ((float(*)[3])&result)[2][0]; q = left(2,0) * ((const float(*)[3])&right)[0][0] + left(2,1) * ((const float(*)[3])&right)[1][0] + left(2,2) * ((const float(*)[3])&right)[2][0]; } { float& q = ((float(*)[3])&result)[3][0]; q = left(3,0) * ((const float(*)[3])&right)[0][0] + left(3,1) * ((const float(*)[3])&right)[1][0] + left(3,2) * ((const float(*)[3])&right)[2][0] + ((const float(*)[3])&right)[3][0]; } 
-    { float& q = ((float(*)[3])&result)[0][1]; q = left(0,0) * ((const float(*)[3])&right)[0][1] + left(0,1) * ((const float(*)[3])&right)[1][1] + left(0,2) * ((const float(*)[3])&right)[2][1]; } { float& q = ((float(*)[3])&result)[1][1]; q = left(1,0) * ((const float(*)[3])&right)[0][1] + left(1,1) * ((const float(*)[3])&right)[1][1] + left(1,2) * ((const float(*)[3])&right)[2][1]; } { float& q = ((float(*)[3])&result)[2][1]; q = left(2,0) * ((const float(*)[3])&right)[0][1] + left(2,1) * ((const float(*)[3])&right)[1][1] + left(2,2) * ((const float(*)[3])&right)[2][1]; } { float& q = ((float(*)[3])&result)[3][1]; q = left(3,0) * ((const float(*)[3])&right)[0][1] + left(3,1) * ((const float(*)[3])&right)[1][1] + left(3,2) * ((const float(*)[3])&right)[2][1] + ((const float(*)[3])&right)[3][1]; } 
-    { float& q = ((float(*)[3])&result)[0][2]; q = left(0,0) * ((const float(*)[3])&right)[0][2] + left(0,1) * ((const float(*)[3])&right)[1][2] + left(0,2) * ((const float(*)[3])&right)[2][2]; } { float& q = ((float(*)[3])&result)[1][2]; q = left(1,0) * ((const float(*)[3])&right)[0][2] + left(1,1) * ((const float(*)[3])&right)[1][2] + left(1,2) * ((const float(*)[3])&right)[2][2]; } { float& q = ((float(*)[3])&result)[2][2]; q = left(2,0) * ((const float(*)[3])&right)[0][2] + left(2,1) * ((const float(*)[3])&right)[1][2] + left(2,2) * ((const float(*)[3])&right)[2][2]; } { float& q = ((float(*)[3])&result)[3][2]; q = left(3,0) * ((const float(*)[3])&right)[0][2] + left(3,1) * ((const float(*)[3])&right)[1][2] + left(3,2) * ((const float(*)[3])&right)[2][2] + ((const float(*)[3])&right)[3][2]; } 
+__forceinline void MulF(Mat& o, const Mat& a, const Mat& b) {
+  o[0][0] = a(0,0) * b.a[0] + a(0,1) * b.b[0] + a(0,2) * b.c[0];
+  o[1][0] = a(1,0) * b.a[0] + a(1,1) * b.b[0] + a(1,2) * b.c[0];
+  o[2][0] = a(2,0) * b.a[0] + a(2,1) * b.b[0] + a(2,2) * b.c[0];
+  o[3][0] = a(3,0) * b.a[0] + a(3,1) * b.b[0] + a(3,2) * b.c[0] + b.t[0];
+  o[0][1] = a(0,0) * b.a[1] + a(0,1) * b.b[1] + a(0,2) * b.c[1];
+  o[1][1] = a(1,0) * b.a[1] + a(1,1) * b.b[1] + a(1,2) * b.c[1];
+  o[2][1] = a(2,0) * b.a[1] + a(2,1) * b.b[1] + a(2,2) * b.c[1];
+  o[3][1] = a(3,0) * b.a[1] + a(3,1) * b.b[1] + a(3,2) * b.c[1] + b.t[1];
+  o[0][2] = a(0,0) * b.a[2] + a(0,1) * b.b[2] + a(0,2) * b.c[2];
+  o[1][2] = a(1,0) * b.a[2] + a(1,1) * b.b[2] + a(1,2) * b.c[2];
+  o[2][2] = a(2,0) * b.a[2] + a(2,1) * b.b[2] + a(2,2) * b.c[2];
+  o[3][2] = a(3,0) * b.a[2] + a(3,1) * b.b[2] + a(3,2) * b.c[2] + b.t[2];
 }
 __forceinline void Inverse(Mat& inv,const Mat& m) {
     inv.a.Set(m.a.x,m.b.x,m.c.x);
@@ -257,10 +260,14 @@ __forceinline void Inverse(Mat& inv,const Mat& m) {
     inv.t.z=-m.t.x*m.c.x - m.t.y*m.c.y - m.t.z*m.c.z;
 }
 __forceinline void RotateA(Vec& v,const Mat& m,const Vec& p) {
-    v.Set(m.a.x*p.x + m.b.x*p.y + m.c.x*p.z, m.a.y*p.x + m.b.y*p.y + m.c.y*p.z, m.a.z*p.x + m.b.z*p.y + m.c.z*p.z);
+    v.x = m(0,0)*p[0] + m(1,0)*p[1] + m(2,0)*p[2];
+    v.y = m(0,1)*p[0] + m(1,1)*p[1] + m(2,1)*p[2];
+    v.z = m(0,2)*p[0] + m(1,2)*p[1] + m(2,2)*p[2];
 }
 __forceinline void RotateB(Vec& v,const Mat& m,const Vec& p) {
-    { float& q = v.x; q = m.a.x*p.x + m.b.x*p.y + m.c.x*p.z; } { float& q = v.y; q = m.a.y*p.x + m.b.y*p.y + m.c.y*p.z; } { float& q = v.z; q = m.a.z*p.x + m.b.z*p.y + m.c.z*p.z; }
+    v.x = p[0]*m(0,0) + p[1]*m(1,0) + p[2]*m(2,0);
+    v.y = p[0]*m(0,1) + p[1]*m(1,1) + p[2]*m(2,1);
+    v.z = p[0]*m(0,2) + p[1]*m(1,2) + p[2]*m(2,2);
 }
 __forceinline void Normalize(Vec& v) {
     float inv = 1.0 / sqrtf(v.x*v.x + v.y*v.y + v.z*v.z);
@@ -314,40 +321,11 @@ struct Component {
 // FUNCTION: 006af7e0
 bool Component::vf1A(Params* params) {
     if (!(flags & 1)) return false;
-// FILLER: dm0..dm27, unused locals, they only shift SSE2 register/operand choices (symbol count); kept from an older version.
-float dm0; dm0 = dm0;
-float dm1; dm1 = dm1;
-float dm2; dm2 = dm2;
-float dm3; dm3 = dm3;
-float dm4; dm4 = dm4;
-float dm5; dm5 = dm5;
-float dm6; dm6 = dm6;
-float dm7; dm7 = dm7;
-float dm8; dm8 = dm8;
-float dm9; dm9 = dm9;
-float dm10; dm10 = dm10;
-float dm11; dm11 = dm11;
-float dm12; dm12 = dm12;
-float dm13; dm13 = dm13;
-float dm14; dm14 = dm14;
-float dm15; dm15 = dm15;
-float dm16; dm16 = dm16;
-float dm17; dm17 = dm17;
-float dm18; dm18 = dm18;
-float dm19; dm19 = dm19;
-float dm20; dm20 = dm20;
-float dm21; dm21 = dm21;
-float dm22; dm22 = dm22;
-float dm23; dm23 = dm23;
-float dm24; dm24 = dm24;
-float dm25; dm25 = dm25;
-float dm26; dm26 = dm26;
-float dm27; dm27 = dm27;
     Definition* def = definition.Get();
     memcpy_s(channels,0x40,params->channels,0x40);
     __declspec(align(16)) Bounds initial;
     __declspec(align(16)) Mat world;
-    world.multiply(*params->matrix,local);
+    MulW(world,local,*params->matrix);
     initial.pos = world.t;
     initial.rotation = Quat::Identity();
     initial.dimensions = Vec::Zero();

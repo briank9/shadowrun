@@ -1,4 +1,4 @@
-// STATUS: 57.5% frame 0x238 equal; left: register and operand order in the SSE2 rotation products (setMul, setRotatedDir)
+// STATUS: 58.7% frame 0x238 equal; left: register and operand order in the SSE2 rotation products (setMul, setRotatedDir)
 // DOES: [Animation] Per-frame ragdoll driver of a character: maps the animated bone matrices to the ragdoll pose in world space and drives the ragdoll bodies toward it (keyframed, powered or by a rigid body controller).
 // NAME: RagdollCtrl::Drive (made up)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
@@ -226,18 +226,18 @@ struct Mat3x4 {
         return *this;
     }
     __forceinline void setMul(const Mat3x4& a, const Mat3x4& b) {
-        (*this)(0, 0) = a(0, 0) * b.r[0].x + b.r[1].x * a(0, 1) + a(0, 2) * b.r[2].x;
-        (*this)(1, 0) = a(1, 0) * b.r[0].x + b.r[1].x * a(1, 1) + a(1, 2) * b.r[2].x;
-        (*this)(2, 0) = a(2, 0) * b.r[0].x + b.r[1].x * a(2, 1) + a(2, 2) * b.r[2].x;
-        (*this)(3, 0) = a(3, 0) * b.r[0].x + b.r[1].x * a(3, 1) + a(3, 2) * b.r[2].x + b(3, 0);
-        (*this)(0, 1) = a(0, 0) * b.r[0].y + b.r[1].y * a(0, 1) + a(0, 2) * b.r[2].y;
-        (*this)(1, 1) = a(1, 0) * b.r[0].y + b.r[1].y * a(1, 1) + a(1, 2) * b.r[2].y;
-        (*this)(2, 1) = a(2, 0) * b.r[0].y + b.r[1].y * a(2, 1) + a(2, 2) * b.r[2].y;
-        (*this)(3, 1) = a(3, 0) * b.r[0].y + b.r[1].y * a(3, 1) + a(3, 2) * b.r[2].y + b(3, 1);
-        (*this)(0, 2) = a(0, 0) * b.r[0].z + b.r[1].z * a(0, 1) + a(0, 2) * b.r[2].z;
-        (*this)(1, 2) = a(1, 0) * b.r[0].z + b.r[1].z * a(1, 1) + a(1, 2) * b.r[2].z;
-        (*this)(2, 2) = a(2, 0) * b.r[0].z + b.r[1].z * a(2, 1) + a(2, 2) * b.r[2].z;
-        (*this)(3, 2) = a(3, 0) * b.r[0].z + b.r[1].z * a(3, 1) + a(3, 2) * b.r[2].z + b(3, 2);
+        (*this)(0, 0) = a.at(0, 0) * (&b.r[0].x)[0] + a.at(0, 1) * (&b.r[1].x)[0] + a.at(0, 2) * (&b.r[2].x)[0];
+        (*this)(1, 0) = a.at(1, 0) * (&b.r[0].x)[0] + a.at(1, 1) * (&b.r[1].x)[0] + a.at(1, 2) * (&b.r[2].x)[0];
+        (*this)(2, 0) = a.at(2, 0) * (&b.r[0].x)[0] + a.at(2, 1) * (&b.r[1].x)[0] + a.at(2, 2) * (&b.r[2].x)[0];
+        (*this)(3, 0) = a.at(3, 0) * (&b.r[0].x)[0] + a.at(3, 1) * (&b.r[1].x)[0] + a.at(3, 2) * (&b.r[2].x)[0] + (&b.r[3].x)[0];
+        (*this)(0, 1) = a.at(0, 0) * (&b.r[0].x)[1] + a.at(0, 1) * (&b.r[1].x)[1] + a.at(0, 2) * (&b.r[2].x)[1];
+        (*this)(1, 1) = a.at(1, 0) * (&b.r[0].x)[1] + a.at(1, 1) * (&b.r[1].x)[1] + a.at(1, 2) * (&b.r[2].x)[1];
+        (*this)(2, 1) = a.at(2, 0) * (&b.r[0].x)[1] + a.at(2, 1) * (&b.r[1].x)[1] + a.at(2, 2) * (&b.r[2].x)[1];
+        (*this)(3, 1) = a.at(3, 0) * (&b.r[0].x)[1] + a.at(3, 1) * (&b.r[1].x)[1] + a.at(3, 2) * (&b.r[2].x)[1] + (&b.r[3].x)[1];
+        (*this)(0, 2) = a.at(0, 0) * (&b.r[0].x)[2] + a.at(0, 1) * (&b.r[1].x)[2] + a.at(0, 2) * (&b.r[2].x)[2];
+        (*this)(1, 2) = a.at(1, 0) * (&b.r[0].x)[2] + a.at(1, 1) * (&b.r[1].x)[2] + a.at(1, 2) * (&b.r[2].x)[2];
+        (*this)(2, 2) = a.at(2, 0) * (&b.r[0].x)[2] + a.at(2, 1) * (&b.r[1].x)[2] + a.at(2, 2) * (&b.r[2].x)[2];
+        (*this)(3, 2) = a.at(3, 0) * (&b.r[0].x)[2] + a.at(3, 1) * (&b.r[1].x)[2] + a.at(3, 2) * (&b.r[2].x)[2] + (&b.r[3].x)[2];
     }
     __forceinline void orthonormalize() {
         float l0 = sqrtf(at(0, 0) * at(0, 0) + at(0, 1) * at(0, 1) + at(0, 2) * at(0, 2)); float s0 = 1.0f / l0;

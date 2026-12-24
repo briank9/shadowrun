@@ -4300,3 +4300,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Array copy: `capacity != o.capacity` in that order removes an extra test (0074b650).
 - Close drafts with fillers, not installed (paths in matched/scratch/hard_mid7/notes.md): 0042d010 99.2% with one filler; 0074b650 and 00891640 have every instruction right when registers and slots are ignored.
 - Tried without success: 00951e80 (about 1,300 forms; `max` and `min` together, never `avg`), 004ffb60 (`g_one` is always loaded into a register first), 00554760 (accessor style of 006cb0d0 is worse, 62%). 0087de90 needs a new reading of the loop, not register work. 00507d60 and 0082d860 are still untried.
+
+## LESSONS: LARGE PARTICLE RENDERERS (Dec 24; 006cfed0 -> 100%, no filler; 006d8f70 75.5 -> 100% with one marked filler; 006cdf00 98.5 -> 99.5%)
+- The zero stores of a matrix translation are missing: the rotation is probably its own 3x3 class and the translation a single float (006d8f70, 75.5 to 91.2% in one step).
+- Only row 3 of a matrix product has its operands swapped: make the translation its own Vec3 member (`a.p.x * b.r[0][0]`), separate from the rotation rows.
+- Search the accessor forms of all products in a file together; one at a time gets stuck.
+- When block lengths differ, score by code region; the score of the whole function misleads the search.
+- Tried without success: 006cdf00 (about 5,000 variants; 7 rows left, all in row 3 of the scale product), 004fb030 (about 3,500 accessor variants), 006af7e0 (about 200 variants of scopes and declaration order; the slots of world, sphere and initial do not move). 004c1a00 without its Pad and barrier has only 37 wrong rows (draft in matched/scratch/hard_render3).
