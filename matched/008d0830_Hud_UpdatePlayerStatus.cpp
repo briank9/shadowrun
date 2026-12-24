@@ -1,5 +1,6 @@
 // STATUS: MATCH
-// DOES: [HUD] Refreshes the status display when it is marked as changed: under the world lock it either shows the value of the linked object (code 0x1f) or clears it and sends the stored value with code 0x18 or 0xe, then clears the changed flag.
+// DOES: [Weapons] Sets what the body of a projectile may collide with: while a character holds it, it gets his collision group, otherwise its own; done only when marked as changed.
+// NAME: sr::Projectile::RefreshCollisionRules
 struct Sync { void Enter(); void Leave(); };    // 0xbbb660 / 0xbbb6a0
 struct Mgr { char pad_0[0x130]; Sync sync; };
 extern Mgr* g_mgr;                              // 0x12790c4
