@@ -1,11 +1,11 @@
 // FUNCTION: 008f4c90
-// STATUS: PARTIAL 89.2%
+// STATUS: PARTIAL 89.7%
 // NAME: TargetFinder::Collect
 // DOES: [Combat] Collects the actors the owner may target: right relation, inside the view cone, close enough to the aim ray for
 // their distance, and in line of sight. Each one goes into the list with its hit point, distances and offset from the ray.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NOTE: Vec3::Length has a visible, not inlined body on purpose: a hidden callee makes cl treat the candidate as escaped.
-// NOTE: 53 of 452 instructions differ: mostly ebx and edi swapped in the loop, the push of &ray, and the order of some stack slots.
+// NOTE: left: ebx and edi swapped in the loop, the push of &ray before the branch, the order of a few stack slots, one load order.
 #include <math.h>
 #pragma intrinsic(fabs, sqrt)
 struct Vec3 {
@@ -17,7 +17,6 @@ struct Vec3 {
     __declspec(noinline) float Length() const { return (float)sqrt((double)(x * x + y * y + z * z)); }                          // 0x4a9050
     __forceinline float LengthInl() const { return (float)sqrt((double)LengthSq()); }
     __forceinline float LengthSq() const { return x * x + y * y + z * z; }
-    __forceinline void SetSubCopy(const Vec3& a, const Vec3& b, Vec3& c) { x = a.x - (c.x = b.x); y = a.y - (c.y = b.y); z = a.z - (c.z = b.z); }
     __forceinline float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
     __forceinline void SetAdd(const Vec3& a, const Vec3& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; }
     __forceinline void SetMulAdd(const Vec3& a, float s, const Vec3& b) { x = a.x * s + b.x; y = a.y * s + b.y; z = a.z * s + b.z; }
@@ -171,11 +170,11 @@ void TargetFinder::Collect(const Vec3& origin, const Vec3& dir, float range, int
         Vec3 to = mid - origin; to.Scale(1.0f / to.LengthInl());
         c.cosAngle = dir.Dot(to);
         if (!(c.cosAngle > 0.6f)) continue;
-        Geom_ClosestPointOnRay(origin, dir, pos, a, b, radius, &c.point, &c.axisPoint);
-        Vec3 start; c.offset.SetSubCopy(c.point, origin, start);
+        Geom_ClosestPointOnRay(origin, dir, pos, b, a, radius, &c.point, &c.axisPoint);
+        c.offset.SetSub(c.point, origin);
         c.distance = c.offset.Length();
         c.dir.SetScaled(c.offset, 1.0f / c.distance);
-        c.rayPoint.SetMulAdd(dir, c.distance, start);
+        c.rayPoint.SetMulAdd(dir, c.distance, origin);
         { const Vec3& r = c.rayPoint; c.perp.SetSub(c.point, r); }
         c.angle = c.perp.Length();
         if (!IsZero(c.angle)) c.perp.Scale(1.0f / c.angle);

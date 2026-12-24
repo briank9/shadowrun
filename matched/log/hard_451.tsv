@@ -1,1 +1,1 @@
-00b06c60	99.5	1500	992	/O2 /Gy	improved from 83.8%: joint random search over term order, load order and declaration order of the three dot products; left: operand order of the products in the first dot product
+00b06c60	99.5	2100	1973	/O2 /Gy	unchanged: named dot products, named scale and first factor, split products and other cross forms change nothing; left: operand order of the three products in the first dot product
