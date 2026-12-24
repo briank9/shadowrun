@@ -1,0 +1,1 @@
+00b6e230	100.0	-	1	/O2 /Gy	improved from 3.9%: MATCH; 16-byte aligned hkVector4 with inline dot3, *out = *out * ratio * ratio (30 variants)

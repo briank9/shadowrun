@@ -1,5 +1,6 @@
-// STATUS: 47.7%
-// FUNCTION: 0x009c9830
+// STATUS: MATCH
+// DOES: [Audio] Shuts down an object that owns a list: stops its helper, ends, destroys and frees every list entry, and then destroys and frees the object itself.
+// FUNCTION: 009c9830
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 
@@ -32,6 +33,9 @@ struct AkListBare {
     ListNode* m_pLast;
     unsigned int m_ulNumListItems;
 
+    bool IsEmpty() const { return m_ulNumListItems == 0; }
+    ListNode* First() { return m_pFirst; }
+    void RemoveFirst() { ListNode* p = m_pFirst; if (p) { if (p->pNext == 0) { m_pFirst = 0; m_pLast = 0; } else m_pFirst = p->pNext; --m_ulNumListItems; } }
     void Term() {
         m_pFirst = 0;
         m_pLast = 0;
@@ -46,31 +50,23 @@ struct ListOwner {
     OwnerSub14 sub14;
 };
 
-template <class T>
-inline void AkDelete(long in_PoolId, T* in_pObject) {
-    if (in_pObject) {
-        delete in_pObject;
-    }
-    AK::MemoryMgr::Free(in_PoolId, in_pObject);
-}
+#define AkDelete(pool, p) { if (p) delete p; AK::MemoryMgr::Free(pool, p); }
 
 void __cdecl List_DestroyAllNodes(ListOwner* pOwner) {
+    
     pOwner->sub14.Teardown();
-    while (pOwner->m_list.m_ulNumListItems != 0) {
-        ListNode* pNode = pOwner->m_list.m_pFirst;
+    AkListBare& l = pOwner->m_list;
+    while (l.m_ulNumListItems != 0) {
+        ListNode* pNode = l.m_pFirst;
         if (pNode != 0) {
-            if (pNode->pNext == 0) {
-                pOwner->m_list.m_pFirst = 0;
-                pOwner->m_list.m_pLast = 0;
-            } else {
-                pOwner->m_list.m_pFirst = pNode->pNext;
-            }
-            --pOwner->m_list.m_ulNumListItems;
+            if (pNode->pNext == 0) { l.m_pFirst = 0; l.m_pLast = 0; } else l.m_pFirst = pNode->pNext;
+            --l.m_ulNumListItems;
         }
         pNode->sub14.TeardownA();
         pNode->sub14.TeardownB();
-        AkDelete(g_pool, pNode);
+        AkDelete(g_pool, pNode)
     }
-    pOwner->m_list.Term();
-    AkDelete(g_pool, pOwner);
+    l.Term();
+    AkDelete(g_pool, pOwner)
 }
+

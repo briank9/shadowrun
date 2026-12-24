@@ -1,3 +1,5 @@
+// STATUS: MATCH
+// DOES: [Audio] Removes every list entry that has the given key (or all entries when the key is 0), releases the data of each one, and then removes the key from the hash list.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009afbd0
@@ -58,22 +60,18 @@ struct AkList {
         return it;
     }
 
-    IteratorEx Erase(IteratorEx& in_rIter) {
-        IteratorEx ret;
-        ret.pPrevItem = in_rIter.pPrevItem;
-        ret.pItem = in_rIter.pItem->pNext;
-
-        if (in_rIter.pItem == m_pFirst) {
-            m_pFirst = ret.pItem;
-        } else {
-            in_rIter.pPrevItem->pNext = ret.pItem;
-        }
-        if (in_rIter.pItem == m_pLast) {
-            m_pLast = in_rIter.pPrevItem;
-        }
-        in_rIter.pItem->pNext = m_pFree;
-        m_pFree = in_rIter.pItem;
+    void RemoveItem(ListItem* pItem, ListItem* pPrev) {
+        if (pItem == m_pFirst) m_pFirst = pItem->pNext; else pPrev->pNext = pItem->pNext;
+        if (pItem == m_pLast) m_pLast = pPrev;
+        pItem->pNext = m_pFree;
+        m_pFree = pItem;
         --m_ulNumListItems;
+    }
+    IteratorEx Erase(const IteratorEx& in_rIter) {
+        IteratorEx ret;
+        ret.pItem = in_rIter.pItem->pNext;
+        ret.pPrevItem = in_rIter.pPrevItem;
+        RemoveItem(in_rIter.pItem, in_rIter.pPrevItem);
         return ret;
     }
 };
@@ -105,3 +103,5 @@ void Owner::List_RemoveMatchingNodes(unsigned long key) {
         g_pHashMgr->RemoveFromHashList(m_c, key);
     }
 }
+
+#undef rItem

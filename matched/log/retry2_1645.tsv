@@ -1,0 +1,3 @@
+009909e0	92.7	-	9	/O2 /Gy	improved from 22.5%: iterator struct list removal, PRI knob (NOTE); left: two stores (free list, count) come later in the original (351 variants)
+00990a80	92.7	-	3	/O2 /Gy	improved from 22.5%: same draft as 009909e0 (17 variants)
+009b4b40	100.0	-	5	/O2 /Gy	improved from 98.7%: MATCH; first Check argument loaded into a local before the call (293 variants)

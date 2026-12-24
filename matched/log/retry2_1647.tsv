@@ -1,0 +1,1 @@
+009e32f0	100.0	-	1	/O2 /Gy	improved from 71.7%: MATCH; /O2 /Gy without /arch, each load goes to a second variable before the add (16 variants)

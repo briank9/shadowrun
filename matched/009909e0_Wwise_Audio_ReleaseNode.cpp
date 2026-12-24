@@ -1,7 +1,13 @@
-// STATUS: 22.5%
-// FLAGS: /O1 /Gy /EHsc /arch:SSE2 /MD
+// STATUS: 92.7% all registers right; left: two stores of the free list and the count are later in the original
+// DOES: [Audio] Empties the audio manager's list at 0x58: reports each entry, releases what it refers to, frees it and moves the list node to the free list.
+// NOTE: PRI (an if with an empty barrier in both branches) is a no-code knob that sets the register priority; not from the original.
 // FUNCTION: 009909e0
+// COMPILER: 1310
+// FLAGS: /O2 /Gy
 
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define PRI(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
 namespace AK {
 namespace MemoryMgr {
 int __cdecl Free(long poolId, void* pMem);
@@ -70,22 +76,18 @@ struct AkList {
         return it;
     }
 
-    IteratorEx Erase(IteratorEx& in_rIter) {
-        IteratorEx ret;
-        ret.pPrevItem = in_rIter.pPrevItem;
-        ret.pItem = in_rIter.pItem->pNext;
-
-        if (in_rIter.pItem == m_pFirst) {
-            m_pFirst = ret.pItem;
-        } else {
-            in_rIter.pPrevItem->pNext = in_rIter.pItem->pNext;
-        }
-        if (in_rIter.pItem == m_pLast) {
-            m_pLast = in_rIter.pPrevItem;
-        }
-        in_rIter.pItem->pNext = m_pFree;
-        m_pFree = in_rIter.pItem;
+    void RemoveItem(ListItem* pItem, ListItem* pPrev) {
+        if (pItem == m_pFirst) m_pFirst = pItem->pNext; else pPrev->pNext = pItem->pNext;
+        if (pItem == m_pLast) m_pLast = pPrev;
+        pItem->pNext = m_pFree;
+        m_pFree = pItem;
         --m_ulNumListItems;
+    }
+    IteratorEx Erase(const IteratorEx& in_rIter) {
+        IteratorEx ret;
+        ret.pItem = in_rIter.pItem->pNext;
+        ret.pPrevItem = in_rIter.pPrevItem;
+        RemoveItem(in_rIter.pItem, in_rIter.pPrevItem);
         return ret;
     }
 };
@@ -103,12 +105,16 @@ void AudioMgr::Audio_ReleaseNode() {
         AkList::IteratorEx it = m_list.BeginEx();
         while (it != m_list.End()) {
             AudioObj* pObj = *it;
+            
             Dispatch(pObj, 0xd, 1);
             g_pReg->Unregister(pObj->m_28);
             pObj->m_8->Release();
             pObj->m_sub4.V0(1);
+            PRI(pObj)
             AK::MemoryMgr::Free(g_poolId, pObj);
+            
             it = m_list.Erase(it);
+            PRI(this)
         }
     }
 }

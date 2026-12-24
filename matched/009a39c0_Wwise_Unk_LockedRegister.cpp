@@ -1,4 +1,5 @@
-// STATUS: 87.8% exact 156/156B, ebp load scheduling diff before je
+// STATUS: MATCH
+// NOTE: the volatile reads of p3 and p1 are a no-code knob that fixes the order of their loads; not from the original.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 0x009a39c0
@@ -41,8 +42,10 @@ struct Mgr {
 int Mgr::Unk_LockedRegister(int p1, int p2, ObjArg* p3) {
     int res;
     EnterCriticalSection((CRITICAL_SECTION*)((char*)this + 0x18c));
-    Cmd_QueueAndSignal2(p1, p2, p3 ? p3->id : -1);
-    int* slot = m_hash.GetOrInsert(p1, p3);
+    ObjArg* pObj = *(ObjArg* volatile*)&p3;
+    int key = *(volatile int*)&p1;
+    Cmd_QueueAndSignal2(key, p2, pObj ? pObj->id : -1);
+    int* slot = m_hash.GetOrInsert(key, pObj);
     if (slot) {
         *slot = p2;
         res = 1;
@@ -50,8 +53,8 @@ int Mgr::Unk_LockedRegister(int p1, int p2, ObjArg* p3) {
         res = 2;
     }
     for (Node* n = m_head; n; n = n->next) {
-        if (n->key == p1) {
-            n->listener->OnNotify(p2, p3);
+        if (n->key == key) {
+            n->listener->OnNotify(p2, pObj);
         }
     }
     LeaveCriticalSection((CRITICAL_SECTION*)((char*)this + 0x18c));
