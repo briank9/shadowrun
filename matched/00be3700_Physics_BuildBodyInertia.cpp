@@ -33,7 +33,7 @@ __forceinline void Quat_ComputeTwistAngle(const hkVector4& a, const hkVector4& b
   hkVector4 t;
   t.setAdd4(a, b);
   hkReal len = hkMath::sqrt(t.lengthSquared3());
-  if (len > 1e-16) {
+  if (len > (double)1e-16f) {
     halfLen = len * 0.5;
     t.mul4(1.0f / len);
   } else {

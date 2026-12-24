@@ -31,16 +31,16 @@ static __declspec(noinline) int Collide_TestSphereCapsule(const Cap* a, const Ca
     float sum = r1 + r2;
     if (dist > sum)
         return 0;
-    if (c > 0.9999 && a->type == 0xffff)
+    if (c > (double)0.9999f && a->type == 0xffff)
         return 0;
-    if (a->type == 0xffff && c < 0.8 && dist + x < 0.1) {
+    if (a->type == 0xffff && c < (double)0.8f && dist + x < (double)0.1f) {
         float lim = -sum * 2.0f;
         if (rb + ra < lim)
             return 2;
     }
     float z = 0.0f;
     if (a->type != 0xffff)
-        z = *p * 0.05;
+        z = *p * (double)0.05f;
     if (!(b->dir.w <= a->dir.w - z))
         return 1;
     return 0;

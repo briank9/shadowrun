@@ -48,7 +48,7 @@ struct AngularJacobian {
         t1.mul4(b->invMasses);
         t0.add4(t1);
         float s = J_(t0.horizontalAdd3());
-        return float(s + 1.1920929e-07);
+        return float(s + (double)1.1920929e-07f);
     }
 };
 

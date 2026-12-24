@@ -69,7 +69,7 @@ void Physics_ComputeConstraintJacobian(const Accum* a, const Accum* b, const hkV
   t0.add4(t1);
   t0.w = a->m_invMasses.w + b->m_invMasses.w;
   float s = t0.horizontalAdd4();
-  float inv = float(s + 1.1920929e-07);
+  float inv = float(s + (double)1.1920929e-07f);
   jac->m_angular[1].w = inv;
   jac->m_angular[0].w = factor / inv;
 }

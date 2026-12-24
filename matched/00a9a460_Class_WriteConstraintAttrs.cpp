@@ -18,11 +18,11 @@ static __declspec(noinline) void Class_WriteConstraintAttrs(Key* k, char first, 
     short id;
     Field f;
     if (g_typeAng == -1) {
-        f.Lookup(k->a, k->b, "");
+        f.Lookup(k->a, k->b, "type");
         f.Name("TYPE_ANG", &id)->Get()->Find();
         g_typeAng = id;
     }
-    f.Lookup(k->a, k->b, "");
+    f.Lookup(k->a, k->b, "type");
     *f.Short(0) = g_typeAng;
     f.Lookup(k->a, k->b, "firstConstrainedAxis");
     *f.Char(0) = first;

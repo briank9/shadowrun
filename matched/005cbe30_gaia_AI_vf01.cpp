@@ -341,9 +341,9 @@ void AI::vf01(Stream* s, unsigned int* key, Ctx2* c) {
   State* up = CreateNullUpper(4);
   AddState(up);
   if (f118.IsBlank())
-    f118 = L"default118";
+    f118 = L"gaia::State_nullLower";
   if (f11c.IsBlank())
-    f11c = L"default11c";
+    f11c = L"gaia::State_nullUpper";
   L.cnt = 0;
   s->Read(&L.cnt, 2);
   for (u.i = 0; u.i < (unsigned short)L.cnt; u.i++) {

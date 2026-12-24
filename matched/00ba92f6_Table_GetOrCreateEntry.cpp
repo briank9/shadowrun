@@ -133,7 +133,7 @@ Entry* FontT::GetOrCreate(unsigned short id, float* y, FontT** font)
         g->f4 = w;
         e->u2 = (short)floorf(m.m4);
         g->box = r;
-        e->u32 = (short)(floorf(w) + 0.5);
+        e->u32 = (short)(floorf(w) + (double)1.0f);
         e->u34 = s38 - 4;
         Entry** pp = &buckets[id & 0x1f];
         while (*pp) pp = &(*pp)->next;

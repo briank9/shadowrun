@@ -43,6 +43,6 @@ struct hkSphereShape {
 void* __thiscall hkSphereShape::vf07(void* out, void* a2, void* a3) {
     ((TimerTls*)TlsGetValue(g_tls_195b8f8))->add("TtrcSphere");
     fn_a51ed0(out, m_radius, a2, a3);
-    ((TimerTls*)TlsGetValue(g_tls_195b8f8))->add("");
+    ((TimerTls*)TlsGetValue(g_tls_195b8f8))->add("Et");
     return out;
 }

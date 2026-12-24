@@ -45,7 +45,7 @@ int hkMultiThreadedSimulation::vf05() {
         MonitorStream* s = (MonitorStream*)TlsGetValue(g_tlsMonitor);
         MonitorEntry* cur = s->m_cur;
         if (cur < s->m_end) {
-            cur->name = "Begin";
+            cur->name = "TtPostSimCb";
             _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             cur->ticks = t;
@@ -55,7 +55,7 @@ int hkMultiThreadedSimulation::vf05() {
         MonitorStream* s2 = (MonitorStream*)TlsGetValue(g_tlsMonitor);
         MonitorEntry* cur2 = s2->m_cur;
         if (cur2 < s2->m_end) {
-            cur2->name = "End";
+            cur2->name = "Et";
             _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             cur2->ticks = t;

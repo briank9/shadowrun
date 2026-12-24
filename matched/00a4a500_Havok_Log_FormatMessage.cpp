@@ -18,7 +18,7 @@ struct LogStream {
 // FUNCTION: 00a4a500
 LogStream* LogStream::format(void* args) {
     char buf[0x2728];
-    _vsnprintf(buf, 0x2728, "%s", args);
+    _vsnprintf(buf, 0x2728, "%i", args);
     Writer* w = m_writer;
     w->write(buf, Str_CountChars(buf));
     return this;

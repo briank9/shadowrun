@@ -26,8 +26,8 @@ void Bounds_CenterAndExtentsFromPoints(const hkVector4* pts, int n, hkVector4& c
   ext.setAll(0.0f);
   hkVector4 mx;
   hkVector4 mn;
-  mn.set(3.402823466e+38F);
-  mx.set(-3.402823466e+38F);
+  mn.set(3.40282e+38f);
+  mx.set(-3.40282e+38f);
   for (int i = 0; i < n; i++) {
     mn.setMin4(pts[i]);
     mx.setMax4(pts[i]);

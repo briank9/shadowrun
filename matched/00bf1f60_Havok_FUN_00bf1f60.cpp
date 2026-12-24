@@ -10,6 +10,6 @@ struct H {
 void H::F(int u, float f, unsigned char c) {
     unsigned char t = c + 0x11;
     b = f;
-    a = a + 1.0f;
+    a = a + (double)1.1920929e-07f;
     *(unsigned char*)this = t;
 }

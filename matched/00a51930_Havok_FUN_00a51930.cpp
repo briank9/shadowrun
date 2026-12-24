@@ -88,12 +88,12 @@ hkSocket* hkBsdSocket::pollForNewClient() {
       int fromlen = sizeof(from);
       SOCKET s = accept(m_socket, (sockaddr*)&from, &fromlen);
       hkString str;
-      str.printf("%s:%d", inet_ntoa(from.sin_addr), ntohs(from.sin_port));
+      str.printf("Socket got connection from [%s:%d]\n", inet_ntoa(from.sin_addr), ntohs(from.sin_port));
       {
         char reportBuf[512];
         hkOstream ostr(reportBuf, sizeof(reportBuf));
         ostr << str;
-        g_hkError->message(0, -1, reportBuf, "hkBsdSocket.cpp", 0x18a);
+        g_hkError->message(0, -1, reportBuf, ".\\stream\\impl\\hkBsdSocket.cpp", 0x18a);
       }
       if (s == (SOCKET)-1) return 0;
       int flag = 1;

@@ -49,8 +49,8 @@ void __cdecl Havok_FUN_00adaa50(BaseObj* first, BaseObj* self, Arg1* arg1, void*
         MonitorStream* s = (MonitorStream*)TlsGetValue(g_tlsMonitor);
         MonitorEntry16* cur = (MonitorEntry16*)s->m_cur;
         if ((char*)cur < s->m_end) {
-            cur->name = "Begin";
-            cur->extra = "Extra";
+            cur->name = "LtIntegrate";
+            cur->extra = "StExport MT";
             _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             cur->ticks = t;
@@ -63,7 +63,7 @@ void __cdecl Havok_FUN_00adaa50(BaseObj* first, BaseObj* self, Arg1* arg1, void*
         MonitorStream* s2 = (MonitorStream*)TlsGetValue(g_tlsMonitor);
         MonitorEntry12* cur2 = (MonitorEntry12*)s2->m_cur;
         if ((char*)cur2 < s2->m_end) {
-            cur2->name = "End";
+            cur2->name = "lt";
             _ReadWriteBarrier();
             volatile unsigned int t = (unsigned int)__rdtsc();
             cur2->ticks = t;

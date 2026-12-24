@@ -32,8 +32,8 @@ if (radius <= surfaceThickness) return HK_FAILURE;
 if (surfaceThickness <= 0.0f) return HK_FAILURE;
   {
     hkReal innerRadius = radius - surfaceThickness;
-    hkReal volOuter = (4.0 / 3.0 * 3.14159265358979) * radius * radius * radius;
-    hkReal volInner = (4.0 / 3.0 * 3.14159265358979) * innerRadius * innerRadius * innerRadius;
+    hkReal volOuter = (double)4.1887903f * radius * radius * radius;
+    hkReal volInner = (double)4.1887903f * innerRadius * innerRadius * innerRadius;
     hkMassProperties outer;
     hkMassProperties inner;
     Physics_ComputeSphereInertia(radius, volOuter, outer);

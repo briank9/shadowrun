@@ -12,7 +12,7 @@ int Math_AngleToBucket32(const hkVector4* v)
     float ang = AngleHelper(v, &i, tmp);
     float b;
     for (i = 0; i < 32; ) {
-        b = (float)(i * 0.2026834 - 3.14159265358979);
+        b = (float)(i * (double)0.2026834f - (double)3.1415927f);
         if (b >= ang) {
             if (ang < 0.0f && ang < b)
                 i--;

@@ -25,10 +25,10 @@ void hk3AxisSweep::vf0B(Vec4& outOffset, Vec4& outScale) {
     outScale.z = m_scale.z;
     *(volatile float*)&outScale.w = m_scale.w;
     *(volatile float*)&outScale.w = 1.0f;
-    outScale.x = (float)((float)(1.0f / outScale.x) * 65534.0);
-    outScale.y = (float)((float)(1.0f / outScale.y) * 65534.0);
-    outScale.z = (float)((float)(1.0f / outScale.z) * 65534.0);
-    outScale.w = (float)((float)(1.0f / outScale.w) * 65534.0);
+    outScale.x = (float)((float)(1.0f / outScale.x) * (double)65532.0f);
+    outScale.y = (float)((float)(1.0f / outScale.y) * (double)65532.0f);
+    outScale.z = (float)((float)(1.0f / outScale.z) * (double)65532.0f);
+    outScale.w = (float)((float)(1.0f / outScale.w) * (double)65532.0f);
     outScale.x += outOffset.x;
     outScale.y += outOffset.y;
     outScale.z += outOffset.z;

@@ -88,11 +88,11 @@ int FUN_00b29770(const hkArray<hkVector4>& verts, int& outI, int& outJ, const hk
     Pair best;
     best.a = -1;
     best.b = -1;
-    float bestDot = -3.402823466e+38F;
+    float bestDot = -3.40282e+38f;
     for (int i = 0; i < verts.getSize(); i++) {
       for (int j = i + 1; j < verts.getSize(); j++) {
         float d = verts[i].dot3(verts[j]);
-        if (d > bestDot && d < 0.9) {
+        if (d > bestDot && d < (double)0.9f) {
           Pair p;
           p.a = i;
           p.b = j;

@@ -27,7 +27,7 @@ struct hkMonitorStream {
 
 #define HK_TIMER_BEGIN_LIST(NAME, SUB) { hkMonitorStream& mStream = hkMonitorStream::getInstance(); \
     if (mStream.memoryAvailable()) { hkMonitorStream::TimerBeginListCommand* h = (hkMonitorStream::TimerBeginListCommand*)mStream.getEnd(); \
-    h->m_commandAndMonitor = "Lt" NAME; h->m_nameOfFirstSplit = "Et" SUB; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
+    h->m_commandAndMonitor = "Lt" NAME; h->m_nameOfFirstSplit = "St" SUB; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
 #define HK_TIMER_END_LIST() { hkMonitorStream& mStream = hkMonitorStream::getInstance(); \
     if (mStream.memoryAvailable()) { hkMonitorStream::TimerCommand* h = (hkMonitorStream::TimerCommand*)mStream.getEnd(); \
     h->m_commandAndMonitor = "lt"; h->setTime(); mStream.setEnd((char*)(h + 1)); } }
@@ -83,7 +83,7 @@ namespace hkMath { template <class T> __forceinline T max2(T a, T b) { return a 
 // FUNCTION: 00ad98f0
 void Havok_FUN_00ad98f0(Job* job, Target* target, Island* island)
 {
-    HK_TIMER_BEGIN_LIST("Integrate", "Collect");
+    HK_TIMER_BEGIN_LIST("NarrowPhase", "PostCollide");
     Stats* stats = island->m_stats;
     job->m_world->lock(stats);
     int n = island->m_list->m_numItems;
@@ -95,7 +95,7 @@ void Havok_FUN_00ad98f0(Job* job, Target* target, Island* island)
         stats->m_sumC += it->m_c;
         if (it->m_dataSize) {
             int numCommands = it->m_dataSize >> 4;
-            HK_MONITOR_ADD_VALUE("size", float(numCommands));
+            HK_MONITOR_ADD_VALUE("numCmds", float(numCommands));
             processData(job->m_world, it->m_start.val(), it->m_dataSize);
         }
     }

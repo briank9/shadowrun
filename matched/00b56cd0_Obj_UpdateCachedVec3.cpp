@@ -35,7 +35,7 @@ void Obj::setPos(const hkVector4& p) {
     hkVector4 d;
     d.setSub4(p, m_pos);
     d.setAbs4(d);
-    int mask = cmpLE(d, 0.01f);
+    int mask = cmpLE(d, 0.001f);
     if ((mask & 0xe) != 0xe) {
         Owner* o = m_owner;
         if (o && o->m_8)

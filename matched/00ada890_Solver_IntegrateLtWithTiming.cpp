@@ -93,6 +93,6 @@ void Solver_IntegrateLtWithTiming(Island* island, JobQueue* queue, SolveJob* job
         memClear16(buffer, unsigned(bytes) >> 4);
     }
     Physics_BuildJacobianRow(island->world->solver, job->firstStep, job->p18, ac, a8, buffer);
-    TimerEnd("Et");
+    TimerEnd("lt");
     queue->finishJobAndGetNextJob(0, job, job, 0, arg);
 }

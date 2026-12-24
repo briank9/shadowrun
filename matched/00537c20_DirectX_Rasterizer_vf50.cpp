@@ -65,9 +65,9 @@ long __stdcall Rasterizer_vf50(const char* path, unsigned flags_in, const char* 
   macros[0].value = 0;
   macros[1].name = 0;
   macros[1].value = 0;
-  if (mode == 0) { macros[0].name = "DO_DETAILED_SHADER"; macros[0].value = ""; }
-  else if (mode == 1) { macros[0].name = "DO_SIMPLE_SHADER"; macros[0].value = ""; }
-  else if (mode == 2) { macros[0].name = "DO_FAST_SHADER"; macros[0].value = ""; }
+  if (mode == 0) { macros[0].name = "DO_DETAILED_SHADER"; macros[0].value = "1"; }
+  else if (mode == 1) { macros[0].name = "DO_SIMPLE_SHADER"; macros[0].value = "1"; }
+  else if (mode == 2) { macros[0].name = "DO_FAST_SHADER"; macros[0].value = "1"; }
   unsigned f = flags_in | 0x100;
   unsigned flags = f;
   if (0) ExtUse(&flags);

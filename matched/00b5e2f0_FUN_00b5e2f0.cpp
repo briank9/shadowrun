@@ -43,7 +43,7 @@ void Interp::set(const hkVector4& p0, const hkQuaternion& q0, const hkVector4& p
     hkQuaternion dq;
     dq.setMulInverse(q1, q0);
     dq.normalize();
-    if (hkMath::fabs(dq.getReal()) > 0.9999999) {
+    if (hkMath::fabs(dq.getReal()) > (double)0.9999999f) {
         m_drot.setZero4();
         return;
     }

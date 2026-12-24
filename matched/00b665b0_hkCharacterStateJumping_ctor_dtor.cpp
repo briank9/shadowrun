@@ -14,5 +14,5 @@ struct hkCharacterStateJumping : hkReferencedObject_5b0 {
 // FUNCTION: 00b665b0 ??0hkCharacterStateJumping@@QAE@XZ
 hkCharacterStateJumping::hkCharacterStateJumping()
 {
-    f08 = 3.5f;
+    f08 = 1.5f;
 }

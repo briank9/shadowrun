@@ -134,6 +134,6 @@ void Physics_IntegrateSolveExport(Island* island, JobQueue* queue, SolveJob* job
     queue->addJob(ExportJob(job, info), 0, 0);
     TimerEnd("StExport");
     Solver_Export(island->world->solver, info->p34, info->p30, info->p20);
-    TimerEnd("Et");
+    TimerEnd("lt");
     queue->finishJobAndGetNextJob(0, job, job, 0, arg);
 }

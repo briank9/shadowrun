@@ -23,5 +23,5 @@ float AngularJacobian::getInvEffMass(const Body* a, const Body* b) const {
   t1.mul4(b->m_invInertia);
   t0.add4(t1);
   float s = t0.horizontalAdd3();
-  return float(s + 1.1920929e-07);
+  return float(s + (double)1.1920929e-07f);
 }

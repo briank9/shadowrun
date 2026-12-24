@@ -25,5 +25,5 @@ float hkJac::getInvMass(const hkMotion* mA, const hkMotion* mB) const
   a.add4(b);
   a.w = mA->m_inertiaAndMassInv.w + mB->m_inertiaAndMassInv.w;
   float r = a.horizontalAdd4();
-  return r + 1.192092896e-07;
+  return r + (double)1.1920929e-07f;
 }

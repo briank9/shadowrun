@@ -29,8 +29,8 @@ hkReal TOI_BisectionSolve(const void* motion, const DistInfo* info, const hkVect
         hkReal dd = d1 - d0;
         if (dd > -thr) break;
         t = (info->target - d0) / dd;
-        if (!(t > 0.1)) t = 0.1f;
-        if (!(t < 0.9)) t = 0.9f;
+        if (!(t > (double)0.1f)) t = 0.1f;
+        if (!(t < (double)0.9f)) t = 0.9f;
         t = (1.0f - t) * t0 + t1 * t;
         Sample s;
         FUN_00b11a30(motion, t, &s);

@@ -60,14 +60,14 @@ void Havok_SetupMotionParams(hkVariant& oldObj, hkVariant& newObj, hkObjectUpdat
     hkClassMemberAccessor oldMs = oldMotion.member("motionState");
     hkClassMemberAccessor newMs = newMotion.member("motionState");
     Physics_CopyAttributesByType(newMs.object(), oldMs.object());
-    newMs.member("maxLinearVelocity").asReal() = oldMotion.member("maxLinearVelocity").asReal();
-    newMs.member("maxAngularVelocity").asReal() = oldMotion.member("maxAngularVelocity").asReal();
+    newMs.member("linearDamping").asReal() = oldMotion.member("linearDamping").asReal();
+    newMs.member("angularDamping").asReal() = oldMotion.member("angularDamping").asReal();
     }
-    if (hkString_strCmp("hkKeyframedRigidMotion", oldClass->getName()) != 0
-        && hkString_strCmp("hkFixedRigidMotion", oldClass->getName()) != 0
-        && hkString_strCmp("hkMaxSizeMotion", oldClass->getName()) != 0) {
+    if (hkString_strCmp("hkBoxMotion", oldClass->getName()) != 0
+        && hkString_strCmp("hkStabilizedBoxMotion", oldClass->getName()) != 0
+        && hkString_strCmp("hkThinBoxMotion", oldClass->getName()) != 0) {
         hkVector4 v;
-        v.x = oldMotion.member("inertia").asReal();
+        v.x = oldMotion.member("particleMinInertiaDiagInv").asReal();
         v.y = v.x; v.z = v.x;
         v.w = oldMotion.member("massInv").asReal();
         newMotion.member("inertiaAndMassInv").asVector4() = v;

@@ -29,11 +29,11 @@ static __declspec(noinline) void Physics_SetFrictionParams(hkVariant& v, char ax
     t.asInt16(0) = g_frictionType;
   }
   {
-    hkClassMemberAccessor l(v.obj, v.klass, "axisIndex");
+    hkClassMemberAccessor l(v.obj, v.klass, "isEnabled");
     l.asInt8(0) = axis;
   }
   {
-    hkClassMemberAccessor l(v.obj, v.klass, "isEnabled");
+    hkClassMemberAccessor l(v.obj, v.klass, "frictionAxis");
     l.asInt8(0) = flag;
   }
   {

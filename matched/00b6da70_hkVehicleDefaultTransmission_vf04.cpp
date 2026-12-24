@@ -36,7 +36,7 @@ float hkVehicleDefaultTransmission::vf04(Vehicle* v, void* p2) {
     float sum = 0.0f;
     int n = v->m_data->m_numWheels;
     for (int i = 0; i < n; ++i) {
-        float rpm = (float)((double)v->m_wheels[i].m_a0 * 60.0 * (1.0 / (2.0 * 3.14159265358979323846)));
+        float rpm = (float)((double)v->m_wheels[i].m_a0 * 60.0 * (double)0.15915494f);
         sum += rpm * m_ratios[i];
     }
     return vf07(v, p2) * sum;

@@ -69,7 +69,7 @@ static __declspec(noinline) void BuildJac(const LinInfo& info, const QueryIn& in
   t0.x = t1.x + t0.x; t0.y = t1.y + t0.y; t0.z = t1.z + t0.z;
   t0.w = b->invMasses.w + a->invMasses.w;
   float s = t0.hadd4();
-  s = s + 1.1920929e-07;
+  s = s + (double)1.1920929e-07f;
   jac.ang1.w = s;
   jac.ang0.w = k / s;
   jac.lin.w = rhs * in.tau;

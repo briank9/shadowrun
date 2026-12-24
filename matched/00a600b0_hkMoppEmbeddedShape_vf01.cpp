@@ -15,6 +15,6 @@ struct hkMoppEmbeddedShape {
 };
 void hkMoppEmbeddedShape::vf01(Collector* c) {
     c->begin("MoppEmbeddedShape", 1, this);
-    c->field("mopp", 1, m_a, m_b, 0);
+    c->field("Mopp", 1, m_a, m_b, 0);
     c->end();
 }

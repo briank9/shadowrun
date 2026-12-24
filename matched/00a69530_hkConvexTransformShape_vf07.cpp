@@ -150,7 +150,7 @@ hkBool hkpConvexTransformShape::castRay(const hkpShapeRayCastInput& input, hkpSh
     struct Frame {
         union { unsigned lo1; unsigned lo2; hkReal a1; hkReal b2; } s14;
     } f;
-    hkMonitorStream::getInstance().timerBegin("TtConvexTrans", f.s14.lo1);
+    hkMonitorStream::getInstance().timerBegin("TtrcConvTransl", f.s14.lo1);
     hkpShapeRayCastInput subInput = input;
     { hkReal a0, a1, a2; setTIP(subInput.m_from, getTransform(), input.m_from, a0, f.s14.a1, a2); }
     { hkReal b0, b1, b2; setTIP(subInput.m_to, getTransform(), input.m_to, b0, b1, f.s14.b2); }

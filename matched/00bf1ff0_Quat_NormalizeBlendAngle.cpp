@@ -49,7 +49,7 @@ void Quat_NormalizeBlendAngle(const hkVector4& twistAxisAinWorld, const hkVector
   twist_axis_ws.y = twist_axis_ws.y;
   twist_axis_ws.z = twist_axis_ws.z;
   const hkReal twist_axis_ws_length3 = twist_axis_ws.length3();
-  if (twist_axis_ws_length3 > 1e-16)
+  if (twist_axis_ws_length3 > (double)1e-16f)
   {
     twist_axis_ws.mul4(1.0f / twist_axis_ws_length3);
   }

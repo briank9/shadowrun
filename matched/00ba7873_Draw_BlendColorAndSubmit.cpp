@@ -33,7 +33,7 @@ struct IDevice {
 
 struct Float4 { float r, g, b, a; };
 
-inline float ToF(BYTE v) { return v * (1.0 / 255.0); }
+inline float ToF(BYTE v) { return v * (double)(1.0f / 255.0f); }
 
 static void* g_shadowVerts;                    // 0x1988bd0 (static: lets cl schedule the dev load before inc drawCalls)
 

@@ -11,8 +11,8 @@ struct hkField {
 // FUNCTION: 00a96e50
 void hkVer_00a96e50(void* unused, void* obj) {
     (void)unused;
-    hkField f1(obj, "collisionFilterInfoA");
-    hkField f2(obj, "collisionFilterInfoB");
+    hkField f1(obj, "enterNotifyEvent");
+    hkField f2(obj, "exitNotifyEvent");
     *f1.asInt(0) = -1;
     *f2.asInt(0) = -1;
 }

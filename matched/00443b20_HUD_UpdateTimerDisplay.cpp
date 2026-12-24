@@ -158,7 +158,7 @@ void HUD::UpdateTimer() {
         for (int i = 0; i < 2; i++) {
             if (i != myTeam) {
                 ShowTeam(i);
-                str.Append(L" - ");
+                str.Append(L"-");
                 IntToWString(&text, Score(i));
                 str.Append(Tn(text.s));
             }

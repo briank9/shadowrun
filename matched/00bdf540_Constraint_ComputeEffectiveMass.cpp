@@ -46,7 +46,7 @@ struct AngularJacobian {
         t1.mul4(b->invInertia);
         t0.add4(t1);
         float s = t0.horizontalAdd3();
-        return float(s + 1.1920929e-07);
+        return float(s + (double)1.1920929e-07f);
     }
 };
 
@@ -71,6 +71,6 @@ void Constraint_ComputeEffectiveMass(const Constraint* c, const Input* in, Angul
     double rhs = -c->axisA.dot3(c->axisB) * in->bias;
     *out = j + 1;
     j->angular[1].w = float(rhs);
-    j->angular[0].x += 1.1920929e-07;
+    j->angular[0].x += (double)1.1920929e-07f;
     *(unsigned char*)j = 0x0b;
 }

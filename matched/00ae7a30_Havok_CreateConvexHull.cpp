@@ -119,5 +119,5 @@ void Havok_CreateConvexHull(const hkStridedVertices& sv, hkGeometry* geom, hkPla
   hkGeomConvexHullTolerances tol;
   tol.m_accurate = (quality == 2);
   BuildPlanes(tol, hull, geom, planes);
-  TimerEnd("El");
+  TimerEnd("lt");
 }

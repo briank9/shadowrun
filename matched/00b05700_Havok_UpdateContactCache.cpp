@@ -81,7 +81,7 @@ void Agent::UpdateContactCache(Cache* c) {
   if (num > 0) {
     do {
       hkReal d = arr->pts[base + i].normal.dot3(n);
-      if (d < 0.95) {
+      if (d < (double)0.95f) {
         CdPoint& dst = arr->pts[base + i];
         CdPoint& src = arr->end[-1];
         dst.pos = src.pos; dst.normal = src.normal; dst.id = src.id;

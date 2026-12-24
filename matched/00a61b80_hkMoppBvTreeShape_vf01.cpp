@@ -26,7 +26,7 @@ struct hkMoppBvTreeShape {
 // FUNCTION: 00a61b80
 void hkMoppBvTreeShape::vf01(hkReporter* r) {
     r->vf01("MoppShape", 1, this);
-    r->vf03("moppCode", 1, m_code);
-    r->vf02("child", 1, m_child, m_child->m_size, 0);
+    r->vf03("Mesh", 1, m_code);
+    r->vf02("Mopp", 1, m_child, m_child->m_size, 0);
     r->vf06();
 }

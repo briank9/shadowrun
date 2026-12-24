@@ -70,11 +70,11 @@ void hkQuaternion::setShortest(const hkVector4& from)
     rotated.setRotatedDir(*this, from);
     hkReal dot = from.dot3(rotated);
 
-    if (dot - 1.0 > -0.001) {
+    if (dot - 1.0 > (double)-0.001f) {
         setIdentity();
         return;
     }
-    if (dot + 1.0 < 0.001) {
+    if (dot + 1.0 < (double)0.001f) {
         int min = 0;
         int ok1 = 1;
         int ok2 = 2;

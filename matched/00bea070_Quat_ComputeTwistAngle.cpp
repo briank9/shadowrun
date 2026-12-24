@@ -47,7 +47,7 @@ void Quat_ComputeTwistAngle(const hkVector4& twistAxisAinWorld, const hkVector4&
   hkVector4 twist_axis_ws;
   twist_axis_ws.setAdd4(twistAxisAinWorld, twistAxisBinWorld);
   const hkReal twist_axis_ws_length3 = twist_axis_ws.length3();
-  if (twist_axis_ws_length3 > 1e-16)
+  if (twist_axis_ws_length3 > (double)1e-16f)
   {
     tauMaxOut = twist_axis_ws_length3 * 0.5;
     twist_axis_ws.mul4(1.0f / twist_axis_ws_length3);

@@ -71,7 +71,7 @@ void hkDefaultWorldMaintenanceMgr::vf03(World* w, const float* dt) {
     tb = (TimerBuf*)TlsGetValue(g_tlsIndex);
     p = tb->m_cur;
     if (p < tb->m_end) {
-        p[0] = (unsigned int)"";
+        p[0] = (unsigned int)"lt";
         _ReadWriteBarrier();
         volatile unsigned int t = (unsigned int)__rdtsc();
         p[1] = t;

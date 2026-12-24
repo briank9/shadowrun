@@ -23,7 +23,7 @@ float Jac::getDiag(const Accum& a, const Accum& b, float lev) const {
   t1.mul(b.invMasses);
   t0.add(t1);
   float l2 = lev * lev;
-  float m = l2 * b.invMasses.w + a.invMasses.w + 1.1920929e-07;
+  float m = l2 * b.invMasses.w + a.invMasses.w + (double)1.1920929e-07f;
   float d = t0.hadd();
   return m + d;
 }

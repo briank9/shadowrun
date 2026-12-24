@@ -36,8 +36,8 @@ static __declspec(noinline) int Constraint_ComputeWrappedAngle(Query* q, const V
     Vec4 cr; cr.setCross(b2, bx);
     out->angle = Math_Atan2Approx(a1.dot3(b2), a1.dot3(cr));
     float target = -1.0 * q->rt->f4;
-    while (target - out->angle > 3.14159265358979323846) out->angle += 6.28318530717958647692;
-    while (out->angle - target > 3.14159265358979323846) out->angle -= 6.28318530717958647692;
+    while (target - out->angle > (double)3.1415927f) out->angle += (double)6.2831855f;
+    while (out->angle - target > (double)3.1415927f) out->angle -= (double)6.2831855f;
     return 0;
     }
     return 1;

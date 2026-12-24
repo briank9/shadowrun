@@ -33,12 +33,12 @@ struct HkStr_00a50550 {
 };
 
 int __cdecl Parse_00a50550(const char* s) {
-    if (StrNCmp_00a50550(s, "prefix08", 8) == 0) {
+    if (StrNCmp_00a50550(s, "hkArray<", 8) == 0) {
         const char* p = s + 8;
         HkStr_00a50550 tmp(p, StrLen_00a50550(p) - 1);
         return ParseA_00a50550(tmp.m_str);
     }
-    if (StrNCmp_00a50550(s, "prefix00000014", 14) == 0) {
+    if (StrNCmp_00a50550(s, "hkSimpleArray<", 14) == 0) {
         const char* p = s + 14;
         HkStr_00a50550 tmp(p, StrLen_00a50550(p) - 1);
         return ParseA_00a50550(tmp.m_str);

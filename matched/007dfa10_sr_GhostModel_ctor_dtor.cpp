@@ -57,14 +57,14 @@ GhostModel::GhostModel(int a) : MagicModel(a)
     f8 = J_(1.0f);
     f104 = 9.6f;
     { float& q = f108; q = 1.0f; }
-    { float& q = f10c; q = 7.8 / f104; }
-    { float& q = f110; q = 8.4000006 / f104; }
+    { float& q = f10c; q = (double)7.8f / f104; }
+    { float& q = f110; q = (double)8.400001f / f104; }
     fc = 21.0f;
     f100 = 0.3f;
     f11c = 8.4000006f;
     { float& q = f120; q = 1.0f; }
-    { float& q = f124; q = 6.6000004 / f11c; }
-    f128 = 7.2000003 / f11c;
+    { float& q = f124; q = (double)6.6000004f / f11c; }
+    f128 = (double)7.2000003f / f11c;
     f114 = 3.5f;
     { float& q = f118; q = 0.5f; }
     p138 = g_pair;

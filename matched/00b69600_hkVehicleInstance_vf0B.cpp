@@ -15,5 +15,5 @@ struct Veh {
 float __thiscall Veh::vf0B() {
     const Vec4& v = body->linVel;
     float s = (float)sqrt(v.y * v.y + v.x * v.x + v.z * v.z);
-    return (float)((s / 1609.3) * 3600.0);
+    return (float)((s / (double)1609.3f) * 3600.0);
 }

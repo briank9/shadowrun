@@ -24,7 +24,7 @@ void __thiscall hkQuaternion::setSlerp(const hkQuaternion& qfrom, const hkQuater
     }
 
     hkVector4 res;
-    if (cosTheta < 0.999) {
+    if (cosTheta < 0.9989999999525025) {
         float theta = Math_SafeAcos(cosTheta);
         float sinTheta = sqrtf(1.0f - cosTheta * cosTheta);
         float invSinTheta = 1.0f / sinTheta;

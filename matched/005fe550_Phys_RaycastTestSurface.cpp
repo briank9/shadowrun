@@ -50,7 +50,7 @@ bool Phys_RaycastTestSurface(const Vec3* from, const Vec3* to)
     unsigned t = info.Type(); if (t == g_surfaceType) {
       Vec3 n;
       rc.GetNormal(&n);
-      if (n.y <= 0.96 && n.y >= -0.4) {
+      if (n.y <= (double)0.96f && n.y >= (double)-0.4f) {
         Vec3 d = *to - *from;
         d.y = 0.0f;
         d.Normalize();

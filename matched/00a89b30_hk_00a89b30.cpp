@@ -99,5 +99,5 @@ extern "C" void hk_00a89b30(hkCdBody* bodyA, hkCdBody* bodyB, hkProcessCollision
             input->m_dispatcher->m_entries[idx].m_fn(childBody, *bodyB, input, param4, param5);
         }
     }
-    hkTimerEvent("");
+    hkTimerEvent("Et");
 }

@@ -76,5 +76,5 @@ hkBool AnimDecoder::Decode(PackState* s) {
   r.y = c1.y * v.y + ref.y * v.x + c2.y * v.z;
   r.z = c1.z * v.y + ref.z * v.x + c2.z * v.z;
   float d = s->vec.y * r.y + s->vec.x * r.x + s->vec.z * r.z;
-  return d < 0.95;
+  return d < (double)0.95f;
 }

@@ -35,21 +35,21 @@ struct Map {                   // arg4
 typedef int (*CmpFn)(const char*, const char*);
 
 #define HK_ERR(id, line, msg) { char buf[0x200]; hkErrStream ostr(buf, 0x200); ostr << msg; \
-    g_hkError->message(3, id, buf, "file", line); }
+    g_hkError->message(3, id, buf, ".\\rig\\hkSkeletonUtils.cpp", line); }
 
 // FUNCTION: 00a48070
 int Havok_FUN_00a48070(ListA* a, ListB* b, CmpFn cmp, Map* out) {
     if (!out->m_data || out->m_size != b->m_count) {
-        HK_ERR(0x654e3435, 0x14c, "err1");
+        HK_ERR(0x654e3435, 0x14c, "Binding is not initiialized");
         return 1;
     }
     if (b->m_count2 != b->m_count) {
-        HK_ERR(0x654e3437, 0x153, "err2");
+        HK_ERR(0x654e3437, 0x153, "No track names present in animation");
         return 1;
     }
     for (int i = 0; i < a->m_count; i++) {
         if (!a->m_items[i]->m_name) {
-            HK_ERR(0x654e3437, 0x15d, "err3" << i);
+            HK_ERR(0x654e3437, 0x15d, "No bone name for bone " << i);
             return 1;
         }
     }
@@ -64,7 +64,7 @@ int Havok_FUN_00a48070(ListA* a, ListB* b, CmpFn cmp, Map* out) {
             }
         }
         if (!found) {
-            HK_ERR(0x654e3438, 0x173, "err4" << name);
+            HK_ERR(0x654e3438, 0x173, "No match for track " << name);
             return 1;
         }
     }

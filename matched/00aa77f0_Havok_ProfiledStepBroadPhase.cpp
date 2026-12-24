@@ -211,7 +211,7 @@ void hkpWorld::stepBroadPhase(hkpEntity** entities, int num)
         return;
     }
     ++lockCount;
-    TimerListBegin("LtBroadPhase", "StCollide");
+    TimerListBegin("LtRemEntities", "StInit+CallBck");
     m_simulation->collide(entities, num, this, true);
     hkpEntity** end;
     {
@@ -226,11 +226,11 @@ void hkpWorld::stepBroadPhase(hkpEntity** entities, int num)
         TimerBegin("StBroadPhase");
         hkLocalArray<__int64> pairs(pairCapacity);
         m_broadPhase->update(handles.arr(), pairs);
-        TimerBegin("StAddPairs");
+        TimerBegin("StDelAgents");
         m_dispatcher->addPairs(pairs.m_data, pairs.m_size);
     }
     u.handles.destroy();
-    TimerBegin("StEntities");
+    TimerBegin("StRemoveCb");
     for (hkpEntity** it = entities; it != end; ++it) {
         func_acc5f0(this, *it);
         func_acc1c0(*it);

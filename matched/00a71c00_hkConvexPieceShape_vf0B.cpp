@@ -43,7 +43,7 @@ struct hkConvexPieceShape {
 
 // FUNCTION: 00a71c00
 void hkConvexPieceShape::getSupportingVertex(const hkVector4& direction, hkVector4& supportingVertexOut) const {
-    float maxDot = -3.402823466e+38f;
+    float maxDot = -3.40282e+38f;
     int bestId = 0;
     int i = 0;
     if (m_numTriangles > 0) {

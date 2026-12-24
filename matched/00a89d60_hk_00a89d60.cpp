@@ -105,5 +105,5 @@ extern "C" void hk_00a89d60(hkCdBody* bodyA, hkCdBody* bodyB, hkProcessCollision
             if (out->m_earlyOut) break;
         }
     }
-    hkTimerEvent("");
+    hkTimerEvent("Et");
 }

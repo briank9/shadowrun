@@ -120,7 +120,7 @@ hkBool hkListShape::vf07(const RayInput* input, RayResult* result) {
     if (hitKey != -1) {
         result->m_shapeKeys[result->m_shapeKeyIndex] = hitKey;
     }
-    monitorBegin("E");
+    monitorBegin("Et");
     hkBool ret;
     ret.m_bool = (hitKey != -1);
     return ret;

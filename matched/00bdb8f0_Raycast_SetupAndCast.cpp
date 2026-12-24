@@ -75,7 +75,7 @@ struct Collector {
 // FUNCTION: 00bdb8f0
 void Collector::Setup(Shape* shape, const RayInput* in, Obj* obj, int user5, int user6)
 {
-    TimerBegin("TtRayCstSim");
+    TimerBegin("TtRayCstCchSim");
     input = in;
     user = user6;
     body = obj;

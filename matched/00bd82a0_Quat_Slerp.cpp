@@ -34,9 +34,9 @@ void hkQuaternion::setShortestRotationDamped(hkReal gain, const hkVector4& from,
 {
   const hkReal dotProd = from.dot3(to);
   const hkReal dampedDot = 1.0f - gain + gain * dotProd;
-  if (dampedDot > 0.99999) {
+  if (dampedDot > (double)0.99999f) {
     m_vec.x = 0.0f; m_vec.y = 0.0f; m_vec.z = 0.0f; m_vec.w = 1.0f;
-  } else if (dampedDot < -0.99999) {
+  } else if (dampedDot < (double)-0.99999f) {
     setFlippedRotation(from);
   } else {
     const hkReal cosT2 = hkMath::sqrt((dampedDot + 1.0f) * 0.5);

@@ -680,14 +680,14 @@ float sr::srThreat::vf03() {
   if (f4d9 != 0 && u->CanUseSlot(5)) v = v + 50.0;
   {
     Angles ang;
-    if ((float)fabs((double)aim_3b0.GetAngles(&ang)[1]) < 0.7853981633974483) v = v + 50.0;
+    if ((float)fabs((double)aim_3b0.GetAngles(&ang)[1]) < (double)0.7853982f) v = v + 50.0;
   }
   if (u->owner_180->GetThreat() == this) v = v + 70.0;
   if (u->GetTarget() == this) {
     v = v + 80.0;
     if (Getter_Flag0x442()) v = v + 80.0;
   }
-  if (bot->Health() < 0.1) v = v + 100.0;
+  if (bot->Health() < (double)0.1f) v = v + 100.0;
   else if (bot->Health() < 0.3f) v = v + 50.0;
   if (u->ctx_1d8->f1e8 != 0 && vf04()) v = v + 200.0;
   if (u->ctx_1d8->f31f != 0) v = v + 100.0;

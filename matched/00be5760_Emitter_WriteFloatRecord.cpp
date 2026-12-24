@@ -1,6 +1,7 @@
 // STATUS: MATCH (volatile int f50 forces 32-bit mov edx,[edx+0x50] and /fp:fast eliminates float round-trip spill, 51/51B)
 // FLAGS: /O2 /Gy /EHsc /fp:fast
 
+extern const double g_double_00fc9b90;   // 1.1920928955078125e-07 (3e80000000000000)
 struct Src {
     char pad_0[0x50];
     volatile int f50;
@@ -16,7 +17,7 @@ static __declspec(noinline) void Emit(Src* s, Emitter* e, float f, unsigned char
     float* pf = (float*)e->pos;
     float cur = *pf;
     int v54 = s->f54;
-    float nv = cur + 1.1920929e-07;
+    float nv = cur + g_double_00fc9b90;
     *(short*)(pf + 1) = (short)s->f50;
     *pf = nv;
     *(int*)(pf + 2) = *(int*)&f;

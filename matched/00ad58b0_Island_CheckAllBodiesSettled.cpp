@@ -29,7 +29,7 @@ bool Island_CheckAllBodiesSettled(void* info, char** bodies, int n, int offset)
         float ang = b->ax * b->ax + b->ay * b->ay + b->az * b->az;
         float lin = b->lx * b->lx + b->ly * b->ly + b->lz * b->lz;
         float v = f * f * ang + lin;
-        float e = v * 0.25 - 0.01;
+        float e = v * 0.25 - 0.010000000298023226;
         if ((b->a & 0x7f) > (b->c & 0x7f)) {
             if (e > b->t0)
                 return false;

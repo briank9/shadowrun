@@ -196,7 +196,7 @@ void hkpContinuousSimulation::collideEntitiesNarrowPhaseContinuous(hkpEntity** e
 
       if (processOutput.hasContactPoints())
         entry->m_contactMgr->processContact(*entry->m_collidable[0], *entry->m_collidable[1], input, processOutput);
-      if (processOutput.m_toi.m_time != 3.40282e+38)
+      if (processOutput.m_toi.m_time != 3.402820018375656e+38)
         addToiEvent(processOutput, *entry);
     }
   }

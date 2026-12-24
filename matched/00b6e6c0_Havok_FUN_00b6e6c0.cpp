@@ -26,7 +26,7 @@ struct HkF : BaseF2 {
 };
 // FUNCTION: 00b6e6c0
 HkF::HkF() {
-  fc = 0.5f;
+  fc = 4000.0f;
   f10 = K3;
   f14 = K4;
   f18 = 1.0f;

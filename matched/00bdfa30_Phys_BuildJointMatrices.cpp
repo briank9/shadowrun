@@ -62,7 +62,7 @@ __forceinline hkReal Jac::getInvMass(const Body& b, const Body& a) const
     t0.add4(t1);
     t0.w = b.m_invMasses.w + a.m_invMasses.w;
     hkReal s = t0.x + t0.y + t0.z + t0.w;
-    return hkReal(s + 1.1920929e-07);
+    return hkReal(s + (double)1.1920929e-07f);
 }
 
 struct QueryOut { Jac* m_jac; };
@@ -124,6 +124,6 @@ void Phys_BuildJointMatrices(const LinearInfo* info, const QueryIn* in, QueryOut
     out->m_jac = jac + 1;
     jac->m_linear.w = (hkReal)rhsv;
     jac->m_tau = in->m_tauFactor * info->m_tau;
-    *(hkReal*)jac = hkReal(*(hkReal*)jac + 1.1920929e-07);
+    *(hkReal*)jac = hkReal(*(hkReal*)jac + (double)1.1920929e-07f);
     *(unsigned char*)jac = 8;
 }

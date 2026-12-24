@@ -1,5 +1,6 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+extern const double g_double_00feaaa8;   // 1.0000000116860974e-07 (3e7ad7f2a0000000)
 struct __declspec(align(16)) Vec {
   float x, y, z, w;
   void Sub(const Vec& a, const Vec& b) {
@@ -46,7 +47,7 @@ void Geom_HullExtremeWalk(Hull* a, Hull* b, Pair* pair, Vec* normal) {
       Vec* v = &vertices[edge->vertex];
       Vec delta;
       delta.Sub(*v, *p);
-      if (normal->Dot(delta) > 1e-7) {
+      if (normal->Dot(delta) > g_double_00feaaa8) {
         pair->first = edge;
         p = v;
         BuildBasis(p, q, normal);
@@ -60,7 +61,7 @@ void Geom_HullExtremeWalk(Hull* a, Hull* b, Pair* pair, Vec* normal) {
       delta.Sub(*v, *q);
       double x = normal->x * delta.x;
       float dot = x + normal->y * delta.y + normal->z * delta.z;
-      if (dot > 1e-7) {
+      if (dot > g_double_00feaaa8) {
         pair->second = edge;
         q = v;
         BuildBasis(p, q, normal);

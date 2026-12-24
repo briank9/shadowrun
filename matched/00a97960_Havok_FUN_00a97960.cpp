@@ -19,7 +19,7 @@ void Anim_BindInterleavedAnimation(void* param_1, void* param_2) {
   Ref b(param_2);
   int value;
   View src(b, &g_Klass);
-  src.Find("HK_INTERLEAVED_ANIMATION", &value)->Next()->Run();
+  src.Find("HK_UNKNOWN_ANIMATION", &value)->Next()->Run();
   int v = value;
   View dst(a, &g_Klass);
   *dst.Field(0) = v;

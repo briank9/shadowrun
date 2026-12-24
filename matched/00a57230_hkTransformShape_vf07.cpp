@@ -141,7 +141,7 @@ struct hkpTransformShape {
 
 hkBool hkpTransformShape::castRay(const hkpShapeRayCastInput& input, hkpShapeRayCastOutput& results) const {
     union { unsigned lo; hkReal a; hkReal b; } u;
-    hkMonitorStream::getInstance().timerBegin("TtTransform", u.lo);
+    hkMonitorStream::getInstance().timerBegin("TtrcTransform", u.lo);
     hkpShapeRayCastInput childInput = input;
     childInput.m_from._setTransformedInversePosA(*J_(&m_transform), input.m_from, u.a);
     childInput.m_to._setTransformedInversePosB(m_transform, input.m_to, u.b);

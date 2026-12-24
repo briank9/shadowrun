@@ -40,13 +40,13 @@ void __thiscall hk3AxisSweep::calcContentStatistics(hkStatisticsCollector* colle
         collector->addChunk("Nodes", 4, m_nodes.m_data, m_nodes.m_size * sizeof(hkNode), m_nodes.getCapacity() * sizeof(hkNode));
     }
     if (CHK(m_a1.m_capacityAndFlags)) {
-        collector->addChunk("A", 4, m_a1.m_data, m_a1.m_size * sizeof(int), m_a1.getCapacity() * sizeof(int));
+        collector->addChunk("Axis", 4, m_a1.m_data, m_a1.m_size * sizeof(int), m_a1.getCapacity() * sizeof(int));
     }
     if (CHK(m_a2.m_capacityAndFlags)) {
-        collector->addChunk("A", 4, m_a2.m_data, m_a2.m_size * sizeof(int), m_a2.getCapacity() * sizeof(int));
+        collector->addChunk("Axis", 4, m_a2.m_data, m_a2.m_size * sizeof(int), m_a2.getCapacity() * sizeof(int));
     }
     if (CHK(m_a3.m_capacityAndFlags)) {
-        collector->addChunk("A", 4, m_a3.m_data, m_a3.m_size * sizeof(int), m_a3.getCapacity() * sizeof(int));
+        collector->addChunk("Axis", 4, m_a3.m_data, m_a3.m_size * sizeof(int), m_a3.getCapacity() * sizeof(int));
     }
     if (m_numMarkers != 0) {
         collector->addChunk("Markers", 4, m_markers, m_numMarkers * sizeof(hkMarker), 0);
