@@ -1,0 +1,1 @@
+00664e20	100.0	yes		from 90.6%: name and port stores of inline Assign written through reference locals ({ char& q = name[0]; q = 0; } {unsigned& q = value.port; ...})
