@@ -4,6 +4,15 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2638: Match 3 near-misses (8 hard batches)
+
+- `[esi+ecx]` against `[ecx+esi]`, where the fix disturbs another copy -> the whole body in a `__forceinline` member that takes the pointer and binds a reference (`Render& rr = *pr;`), then scan 0 to 7 unused references; if one count matches, replace them with real named locals (004d21c0).
+- x and y swap load roles in a vector difference -> write the difference per member in the loop and give LengthSquared named locals with y first (005af4c0).
+- `Append(p->handle.Get())` with rotated registers -> a plain named local for the result does the same as `x ? x : x` (005af4c0).
+- The natural compare moves constants and spills all over the function -> one register priority is off; a single use-count knob fixed all 67 rows (007cfbb0).
+- A volatile store that only stops slot sharing -> try a volatile member in the log slot class (004d7ce0).
+- Spill reload order after a loop did not react to loop form, statement order, symbol count or knobs (00b20630); in 004d7ce0 only inlining the whole body changed it.
+
 ## PR 2637: Match 4 functions (13 hard batches and a follow-up)
 
 - `lea reg,[ecx+N]; push` and the arguments loaded separately in each branch -> the callee is a thiscall member function that gets the member's address (007449a0, 00744940).
