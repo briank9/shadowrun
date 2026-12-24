@@ -1,93 +1,79 @@
-// STATUS: 99.2% only the idx spill and the hoisted (float)z temp swap stack slots (0x18/0x1c)
-#include <intrin.h>
-template<class T> inline T J_(T x){ return x ? x : x; }
+// STATUS: MATCH
+// Same classes and loop as 005dca00; the named reference to the areaMap field decides the order of its address terms.
+// DOES: [AI] Goes through all areas of an AI map grid and registers again each area that contains the point of its own cell.
+// FLAGS: /O2 /Gy /arch:SSE2 /EHsc /MD
+#pragma warning(disable:4291)
 struct Vec3 {
     float x, y, z;
     Vec3() {}
-    __forceinline void Set(float a, float b, float c) { x = a; y = b; z = c; }
-    __forceinline void SetD(double a, double b, double c) { float fa = (float)a, fb = (float)b, fc = (float)c; _ReadWriteBarrier(); x = fa; y = fb; z = fc; }
-    __forceinline void SetR(const float& a, const float& b, const float& c) { x = a; y = b; z = c; }
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
 };
-
-static __forceinline void SetPos(Vec3& p, double a, double b, double c) { p.x = (float)a; p.y = (float)b; p.z = (float)c; }
-struct Box {
-    char pad[0x20];
-    void Init();
-    bool Intersects(const Box* other) const;
+struct CellRef {
+    int type, unit, area, tile, dir;
+    Vec3 pos;
+    CellRef(); // 0x5e6e40
 };
-
-struct Item {
-    char pad[0x384];
-    Item(const Item* src);
-    bool Intersects(const Box* box) const;
+struct Criteria;
+struct Tile {
+    unsigned short mask, pad[3];
+    unsigned short slots[16];
+    unsigned char heights[16];
+    bool Check(int dir, int mask, const void* ctx) const; // 0x5fd010
 };
-
-struct GridInfo {
-    char pad[0x74];
-    void GetOrigin(Vec3* outA, Vec3* outOrigin) const;
+struct CoverRating;
+struct Area {
+    Tile tiles[16];
+    int tail;
+    bool Intersects(const CellRef& c) const; // 0x5e8290
+    Area(const Area&); // 0x5d1e00
+    void Modify(const CellRef& c, const CellRef& from, int* result, int flag); // 0x5e8330
 };
-
-struct SceneData {
-    char pad00[0x18];
-    Item* items;
+struct Unit { char pad[0x74]; void GetBounds(Vec3* max, Vec3* min); }; // 0x522930
+struct Map {
+    char pad0[0x18];
+    Area* areas;
     char pad1c[0xf8 - 0x1c];
-    GridInfo* grids;
-    void RemoveItem(int idx);
-    short AddItem(const Item* item);
+    Unit* units;
+    void Set(short& s, const Area& a) { s = Add(a); }
+    void Release(int index); // 0x5946b0
+    short Add(const Area& a); // 0x5954d0
 };
-
-struct WorldSub {
-    SceneData* data;
-};
-
-struct World {
-    char pad00[0x3c0];
-    WorldSub* sub;
-};
-
-extern World* g_world;
-
-struct GridVolume {
-    int gridIndex;
-    int pad04;
-    float stepY;
-    float stepXZ;
-    int pad10;
-    int countX;
-    int countY;
-    int countZ;
-    short* indices;
-
-    void ComputeCellBox(const Vec3* pos, Box* outBox, int flag);
-
-    // FUNCTION: 005dc7f0
+struct MapHolder { Map* map; Map* Get() const { return map; } };
+struct World { char pad[0x3c0]; MapHolder* maps; };
+extern World* g_world; // 0x1279d80
+extern char g_context; // 0x1279e9c
+struct Grid {
+    int unit, type;
+    float cellH, cellW, heightScale;
+    int width, layers, depth;
+    short* areaMap;
+    void QueryPointTile(const Vec3* p, CellRef* r, bool apply);
+    bool TryClaimCell(const CellRef* src, CellRef* r, bool skip, bool notify); // 0x5dbb80
+    Area& GetArea(int i) const { return g_world->maps->map->areas[areaMap[i]]; }
     void RebuildCells();
+    bool ModifyAll(const Vec3* pos, int flag);
 };
 
-void GridVolume::RebuildCells() {
-    short*& arr = indices;
-    int idx = -1;
-    for (int y = 0; y < countY; ++y) {
-        for (int z = 0; z < countZ; ++z) {
-            for (int x = 0; x < countX; ++x) {
-                struct { Vec3 pos; Vec3 origin; Box box; Vec3 cellInfo; } L;
-                ++idx;
-                g_world->sub->data->grids[gridIndex].GetOrigin(&L.cellInfo, &L.origin);
-                float px = (float)x * stepXZ * 0.5 + L.origin.x;
-                float py = (float)y * stepY + L.origin.y;
-                float pz = (float)z * stepXZ * 0.5 + L.origin.z;
-                _ReadWriteBarrier();
-                L.pos.x = px;
-                L.pos.y = py;
-                L.pos.z = pz;
-                L.box.Init();
-                ComputeCellBox(&L.pos, &L.box, 0);
-                if (arr[idx] != -1) {
-                    Item item(&g_world->sub->data->items[arr[idx]]);
-                    if (item.Intersects(&L.box)) {
-                        g_world->sub->data->RemoveItem(arr[idx]);
-                        { short& r = arr[idx]; SceneData* d = g_world->sub->data; r = d->AddItem(&item); }
+// FUNCTION: 005dc7f0
+void Grid::RebuildCells()
+{
+    short*& arr = areaMap;
+    int n = -1;
+    for (int y = 0; y < layers; ++y) {
+        for (int z = 0; z < depth; ++z) {
+            for (int x = 0; x < width; ++x) {
+                ++n;
+                Vec3 max, min;
+                g_world->maps->map->units[unit].GetBounds(&max, &min);
+                Vec3 t((float)x * cellW * 16.0 + min.x, (float)y * cellH + min.y, (float)z * cellW * 16.0 + min.z); Vec3 p(t);
+                CellRef c;
+                QueryPointTile(&p, &c, false);
+                if (arr[n] != -1) {
+                    Area a(g_world->maps->map->areas[arr[n]]);
+                    if (a.Intersects(c)) {
+                        g_world->maps->Get()->Release(arr[n]);
+                        g_world->maps->Get()->Set(arr[n], a);
                     }
                 }
             }

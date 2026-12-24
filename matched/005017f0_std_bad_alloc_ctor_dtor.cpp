@@ -1,53 +1,50 @@
-// STATUS: 99.5% Frustum plane construction, 1082 bytes with a 16-byte larger frame and camera position stack offsets
+// STATUS: 99.7% frame and all slots right (container without the volatile read, position in its own block); left: in the second copy loop `add eax,ecx; fld [eax+edi]` where the original adds edi first
+// DOES: [Geometry] Builds the clip planes of a view: the six negated camera planes plus up to five planes for every box of the scene that hides something.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
-struct AllocDesc { void* h; };
+struct AllocDesc { void* heap; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
-void* operator new[](unsigned bytes, const AllocDesc& d); // 0x4010e1
-__forceinline void* operator new[](unsigned int bytes, AllocDesc& d) {
-    void* p = Mem_AllocWithTlsHeap(bytes, d.h);
+inline void* operator new[](unsigned bytes, AllocDesc& desc) {
+    void* p = Mem_AllocWithTlsHeap(bytes, desc.heap);
     if (!p) throw std::bad_alloc();
     return p;
 }
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
+__forceinline int Min(int a, int b) { return a < b ? a : b; }
 template<class T> struct Array {
     T* data;
     int capacity;
-    template<class D> __forceinline void ResizeKeep(int n, int keep, D& desc) {
+    __forceinline T& operator[](int i) { return data[i]; }
+    __forceinline void Resize(int n, int used) {
         if (n == capacity) return;
         if (n > 0) {
-            T* nd = new (desc) T[n];
+            T* next = new (g_allocDesc) T[n];
             if (data) {
-                int c = keep < capacity ? keep : capacity;
-                while (c) { --c; nd[c] = (*(T* volatile*)&data)[c]; }
+                int keep = Min(used, capacity);
+                while (keep) { --keep; next[keep] = data[keep]; }
                 delete[] data;
             }
-            data = nd;
-        } else {
-            delete[] data;
-            data = 0;
-        }
+            data = next;
+        } else { delete[] data; data = 0; }
         capacity = n;
     }
 };
 template<class T> struct Vec {
     int count;
     int reserved;
-    Array<T> arr;
-    template<class D> __forceinline void Reserve(int n, const int& keep, D& desc) {
+    Array<T> array;
+    __forceinline T& operator[](int i) { return array[i]; }
+    __forceinline void Reserve(int n, const int& used) {
         if (n > reserved) reserved = n;
-        if (n > arr.capacity) arr.ResizeKeep(reserved, keep, desc);
+        if (n > array.capacity) array.Resize(reserved, used);
     }
-    template<class D> __forceinline void SetCount(int n, D& desc) {
-        Reserve(n, count, desc);
-        count = n;
-    }
+    __forceinline void SetCount(int n) { Reserve(n, count); count = n; }
 };
-
-struct V3 { float x, y, z; };
+struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} V3& operator=(const V3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
+struct V3c { float x, y, z; V3c() {} V3c(const V3c& o) { x = o.x; y = o.y; z = o.z; } };
 struct __declspec(align(16)) Plane {
     float x, y, z, w;
     Plane& operator=(const Plane& v) {
@@ -81,31 +78,31 @@ struct Frustum {
 
 // FUNCTION: 005017f0
 void Frustum::Build(Camera* camera, Scene* scene, int unused, void* context) {
-    unsigned count = scene->count;
-    planes.SetCount(6 + 5 * count, (const AllocDesc&)g_allocDesc);
-    Plane* out = planes.arr.data;
-    out[0].Negate(camera->planes[0]);
-    out[1].Negate(camera->planes[1]);
-    out[2].Negate(camera->planes[2]);
-    out[3].Negate(camera->planes[3]);
-    out[4].Negate(camera->planes[4]);
-    out[5].Negate(camera->planes[5]);
+    const unsigned& boxCount = scene->count;
+    unsigned count = boxCount;
+    planes.SetCount(6 + 5 * count);
+    Plane* out = planes.array.data;
+    { Plane& d = out[0]; const Plane& v = camera->planes[0]; d.x = -v.x; d.y = -v.y; d.z = -v.z; d.w = -v.w; };
+    { Plane& d = out[1]; const Plane& v = camera->planes[1]; d.x = -v.x; d.y = -v.y; d.z = -v.z; d.w = -v.w; };
+    { Plane& d = out[2]; const Plane& v = camera->planes[2]; d.x = -v.x; d.y = -v.y; d.z = -v.z; d.w = -v.w; };
+    { Plane& d = out[3]; const Plane& v = camera->planes[3]; d.x = -v.x; d.y = -v.y; d.z = -v.z; d.w = -v.w; };
+    { Plane& d = out[4]; const Plane& v = camera->planes[4]; d.x = -v.x; d.y = -v.y; d.z = -v.z; d.w = -v.w; };
+    { Plane& d = out[5]; const Plane& v = camera->planes[5]; d.x = -v.x; d.y = -v.y; d.z = -v.z; d.w = -v.w; };
+    Vec<Plane>& list = planes;
+    int used;
+    {
 
-    Eye eye;
-    V3& pos = eye.xyz;
-    Plane cameraPosition;
-    cameraPosition.x = camera->position.x;
-    cameraPosition.y = camera->position.y;
-    cameraPosition.z = camera->position.z;
-    pos.x = cameraPosition.x;
-    pos.y = cameraPosition.y;
-    pos.z = cameraPosition.z;
-    int used = 6;
+    const V3& eye = camera->position;
+    Plane cp; cp.x = eye.x; cp.y = eye.y; cp.z = eye.z;
+    V3 pos;
+    pos = (const V3&)cp;
+    used = 6;
     for (unsigned i = 0; i < count; ++i) {
-        Plane* dst = planes.arr.data + used;
+        Plane* dst = planes.array.data + used;
         Box* box = scene->boxes + i;
         if (box->ClassifyBoxPlanes(dst, &planes, this, pos, context))
             used += 5;
     }
-    planes.SetCount(used, g_allocDesc);
+    }
+    list.SetCount(used);
 }

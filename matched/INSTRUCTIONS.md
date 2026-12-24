@@ -3907,3 +3907,13 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Address-taken locals in the wrong slots in a function with C++ exceptions -> `throw()` on library callees as well as noalias (0043f410).
 - `add eax,ecx; fld [eax+ebx]` in container copy loops -> a by-value `Min()` for the keep count, an own loop index, `Reserve(const int&)` (00523600, from 00522e00).
 - OPEN, matched/scratch/hard_near_g/notes.md: 006c87f0, 0095a9f0, 00875820 (state-3 delta stays one struct), 008e7790 (zero in ebp).
+
+## LESSONS: LAST SLOTS IN GAME CODE (Dec 23; 005dc7f0, 005d5b00 99.2, 0075a5b0 99.5, 0053fc80 99.4, 00941ed0 99.6 -> all 100%, 005017f0 99.7%)
+- `[edi+edx]` where ours has `[edx+edi]` on an array member -> a named reference to the member, `short*& arr = areaMap;`, used at every access (005dc7f0).
+- Four unused bytes below a big local -> a real `std::vector` member; its element access leaves a dead temporary (005d5b00).
+- Loop temporaries share slots with later locals -> declare the iterator and the handle at function level with setter methods, put the rest in blocks (0075a5b0).
+- First two terms of an SSE2 sum exchanged -> `double by; by = first product; c.y = by + second + ...` (0053fc80, 005401a0).
+- A throw temporary does not share a slot with an earlier local -> no `volatile` in the inlined copy loop, and the local in its own `{ }` (005017f0).
+- y loaded before x in an inlined Normalize -> two equal arms around `x *= s` (filler, last resort; 00941ed0, 00871160).
+- 0.05 against 0.05f again hidden by a 100% byte score (00941ed0): always run constcheck.py.
+- OPEN, matched/scratch/hard_slots/notes.md: 0045e690, 0066c030, 006ac4f0, 005af4c0, 005e2930, 007b2e90, 00698540, 006f3be0.

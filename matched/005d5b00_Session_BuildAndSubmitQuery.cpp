@@ -1,4 +1,9 @@
-// STATUS: 99.2% Query in struct after a 4-byte spare (fixes slot); arm1 uses n * 32 hack (orig lea edx,[eax+eax]): with n * 2 arms 1/2 swap registers (77.2%); joins, operand forms, branch shapes all no effect
+// STATUS: MATCH
+// The entry list is a real std::vector: its element access leaves the unused 4-byte slot below the query.
+// DOES: [Network] Builds the search query of a session from its key, filter and entry list (or the fallback entry) and submits it; rebuilds the session once more when the query is refused.
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+#define _SECURE_SCL 0
+#include <vector>
 struct Entry { int fields[9]; };
 struct QueryList { int storage[6]; ~QueryList(); };
 
@@ -11,7 +16,6 @@ struct Query {
   void Begin(void*, Entry*, void*, int*, int*, void*, int, int, int, float);
 };
 
-void ExtUse(int*); void ExtUseC(char*);
 struct Processor {
   int Submit(Query*, int, int);
 };
@@ -29,14 +33,9 @@ struct Session {
   char filter[0x18];
   char alternate[0x24];
   Processor processor;
-  char pad169[0x3fc - 0x169];
-  struct Entries {
-    Entry* first;
-    Entry* last;
-    unsigned size() const { return first ? last - first : 0; }
-    Entry& operator[](unsigned i) const { return first[i]; }
-  } entries;
-  char pad404[0x5e4 - 0x404];
+  char pad169[0x3f8 - 0x169];
+  std::vector<Entry> entries;
+  char pad404[0x5e4 - 0x408];
   Entry* fallback;
   char pad5e8[0xa68 - 0x5e8];
   int state;
@@ -49,12 +48,12 @@ struct Session {
 
 // FUNCTION: 005d5b00
 int Session::BuildAndSubmitQuery() {
-  struct { int spare; Query q; } s; Query& query = s.q;
+  Query query;
   if (entries.size() == 0) {
     int n = count;
     int queryMode = mode;
     if (useAlternate)
-      query.Begin(alternate, fallback, context, &flags, &key, filter, 0, queryMode, n * 32, 9999.0f);
+      query.Begin(alternate, fallback, context, &flags, &key, filter, 0, queryMode, n * 2, 9999.0f);
     else
       query.Begin(primary, fallback, context, &flags, &key, filter, 0, queryMode, n * 2, 9999.0f);
   } else {

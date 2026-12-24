@@ -1,4 +1,6 @@
-// STATUS: 99.6% slots fixed: struct L {hit,origin} (origin by placement new), struct MS {mode,scale}; else branch through inline DotTo helper. Normalize via Len() with m[0] leaf + dead vy: all xmm roles now right (4 insns differ, was 6). Still: Normalize loads y ([esp+28]->xmm4) before x ([esp+24]->xmm3); orig loads x first. Tried: ~40 Normalize forms, operator- forms, volatile/barrier, knobs x3, flags; dummy const float& count sweeps (point 28) at 16+ positions x leaf forms (~17k variants), barriers/named locals, Normalize call forms: wall at this load order.
+// STATUS: MATCH
+// FILLER: the two equal arms around `x *= s` in Normalize give x one more use, so it is loaded before y. No code comes from them.
+// DOES: [Combat] Picks the aim blend of the held item (mode, weight, value) for a target; keeps the neutral blend when the item is busy or the target lies outside the allowed angle.
 #include <math.h>
 struct PTag {};
 inline void* operator new(size_t, PTag, void* p) { return p; }
@@ -11,12 +13,10 @@ struct Vec3 {
   Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
   Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
   __forceinline float Dot(const Vec3& v) const { return y * v.y + x * v.x + z * v.z; }
-  float Len() { float* m = &x; Vec3& r = *this; return sqrtf(m[0] * m[0] + y * y + z * z); }
-  void Normalize() {
-    float* m = &x; Vec3& r = *this;
-    float inv = 1.0f / Len();
-    float vy = y;
-    m[0] = inv * m[0]; y *= inv; z *= inv;
+  __forceinline void Normalize() {
+    float s = 1.0f / sqrtf(x*x + y*y + z*z);
+    if (s > 0.0f) x *= s; else x *= s;   // FILLER: load order of x and y (same form as 00871160)
+    y *= s; z *= s;
   }
   static const Vec3& Zero();                          // 0x4a8ec0
   static const Vec3& Epsilon();                       // 0x4a8f00
@@ -112,7 +112,7 @@ void Actor::ComputeBlendParams(Target* target, bool alternate, int* kind, float*
   Slot* slot = &slots[active];
   if (!slot) return;
   Item* item = slot->Get();
-  if (!item || item->Busy() || elapsed > 0.05) return;
+  if (!item || item->Busy() || elapsed > 0.05f) return;
   Config* cfg = item->def.Get();
   bool enabled = Enabled(19);
   bool flag = HasFlag(19);
