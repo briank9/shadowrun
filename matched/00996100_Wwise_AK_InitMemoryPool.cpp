@@ -81,3 +81,4 @@ fail:       Cmd_QueueAndSignal(0x1fe);
     }
     return res;
 }
+// DOES: [Audio] Prepares the memory for a sound bank: reads the bank header, creates a memory pool or checks the given one, reserves the space, and reads the bank data into it. Reports an error when memory runs out or data is missing.

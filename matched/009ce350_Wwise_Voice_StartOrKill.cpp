@@ -56,3 +56,4 @@ if (res == 1) { res = CreatePlaybackNodes(slot); item = slot.item; }
 if (res != 1 && res != 0x2e && res != 0x3f) { fail: ReleaseFourSlots(slot, true); return res; }
 slot.item = item; slots[(head + count) % 2] = slot; count++; return res;
 }
+// DOES: [Audio] Creates the playback object of a sound and adds it to the two-slot queue of its voice. When the volume is too low, the sound is either stopped with a log message or started as inactive.

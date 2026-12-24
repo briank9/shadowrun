@@ -1,4 +1,4 @@
-// STATUS: 56.8% same blocks; ebx/edi of the position and the play list swapped, one play list use reads the member instead of the local, push order at ResetFlagsPlayed
+// STATUS: 57.1% ebx and edi are swapped through the whole function (iPosition and pPlayList); one GetWeight call should use the local pPlayList
 // DOES: [Audio] Picks the next item of a random sound container: draws by weight or evenly, skips items that are blocked or already played, and keeps the list of items to avoid up to date.
 // FUNCTION: 009acd10
 // COMPILER: 1310
@@ -62,7 +62,7 @@ struct CAkPlayList {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual unsigned short Length();                     // +0x0c
+    virtual unsigned int Length();                     // +0x0c
     virtual void v4();
     virtual void v5();
     virtual void v6();
@@ -203,6 +203,3 @@ unsigned short CAkRanSeqCntr::GetNextToPlayRandom(CAkRandomInfo* in_pRandomInfo,
     return iPosition;
 }
 
-#undef iPosition
-
-#undef in_pRandomInfo

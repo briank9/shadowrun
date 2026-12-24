@@ -53,3 +53,4 @@ void __cdecl Lut_InterpolateGainTable(const Vec3* pos, unsigned long in_uSlice, 
         out->fFrontLeft = fr; out->fFrontRight = fl; out->fRearLeft = frr; out->fRearRight = frl;
     }
 }
+// DOES: [Audio] Works out the volume of each speaker for a sound at a given position: picks the grid cell in the panning tables, blends the four corner values, and swaps left and right when the sound is on the left side.

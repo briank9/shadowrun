@@ -35,3 +35,4 @@ int Pool_InitStandardPools(int p1) {
     }
     return res;
 }
+// DOES: [Audio] Sets up the three tables of the sound engine, starts the sound engine with the given settings, and resets the entry of object 0 to all zeros. Stops at the first part that fails and returns its error code.

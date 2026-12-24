@@ -4137,3 +4137,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `fstp; fld; fabs; fstp; fld; fstp` on one slot -> the real `<cmath>` `fabsf` (00687630). `fcompi` -> `/arch:SSE` is missing from FLAGS (004ed9f0).
 - `cmp eax,ecx` on two loaded iterators -> both by value to an inline compare (004b7c10, 007a8c50). `mov eax,[eax]` after a call that returns a class -> declare the iterator first, then assign (007a8c50).
 - OPEN: 0045bee0, 0066a800, 00560770, 009427d0, 0074b650, 00745e50, 0077f3f0; 006c8420 and 0082d860 had only an automatic run. See matched/scratch/hard_mid5/notes.md.
+
+## LESSONS: WWISE, THIRD GROUP (cl 13.10, Dec 24; 0099bdb0, 009dc5b0, 009dc8f0, 00991ed0, 009b0cf0, 009c9cf0, 009bb160, 009b7e20, 009d6eb0 -> 100%, no filler; 00998fc0 marked filler)
+- Two neighbouring bool bit fields written together -> read the bytes as `char`, store with `!= 0` (009bb160). A member as call argument -> copy it into a local first (`unsigned long ulID = m_ulID;`), which fixes the registers of later calls (009bb160).
+- A loop's `res = 3; break;` block in the wrong place -> move the "found" work after the loop, only store its values inside (009b7e20).
+- Fresh `xor eax,eax` for zero arguments instead of a cached zero -> an `__int64` local for the 64-bit argument. Register rotation after a select -> two full branches that each make the call (009d6eb0).
+- `sub [m],r; sbb [m+4],0` -> `-=` in an inline helper that takes the amount by const reference (009dc5b0).
+- ebx/edi swapped in a list loop -> `p = it.cur; it.cur = p->next; it.prev = p` (00991ed0). `mov eax,edi; mov [global],eax` in an erase -> a separate inline unlink function (0099bdb0).
+- Count and array swapped -> `arr[k++]` instead of a moving pointer (009b0cf0). Late `push esi/edi` -> `break` on failures instead of `return` (00998fc0). Store before the argument pushes -> store through a small struct's `operator=` (009c9cf0).
+- OPEN: 009ce650, 0099b100, 009d1250, 00996100, 009ce350, 009ab6a0, 00991aa0, 009acd10 (near/k_ad0.cpp 91.4%), see matched/scratch/hard_wwise3/near/notes.md.
