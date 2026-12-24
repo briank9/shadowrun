@@ -1,93 +1,101 @@
-// FUNCTION: 00b43cb0
+// STATUS: MATCH
 // NAME: hkRagdollInstance::vf02
-// SIZE: 720
-// COMPILER: RTM
+// DOES: makes a copy of the ragdoll: clones every rigid body, clones every constraint between the new bodies, builds a new ragdoll from them and gives up its own references.
+// Havok hkpRagdollInstance::clone
 // FLAGS: /O2 /Gy
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_hkThreadMemoryTls_0195b754;
-
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_hkThreadMemoryTls;                // 0x195b754
+void hkArrayUtil_reserve(void* array, int numElem, int elemSize);   // 0xa4dbe0
 struct hkThreadMemory {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual void* allocate(int nbytes);
-    char pad0[0x1c];
-    char* m_top;
-    char pad1[8];
-    char* m_end;
-};
-
-struct hkArrayInt {
-    int* m_data;
-    int m_size;
-    int m_cap;
-};
-
-extern void hkArray_grow(hkArrayInt* arr, int cap, int elemSize);
-extern int hk_00abdb90(int a, int b);
-
-struct RigidBody {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
-    virtual void vf3();
-    virtual void vf4();
-    virtual int getTransform();
-};
-
-struct Skeleton {
-    int pad0;
-    short* m_parentIndices;
-};
-
-struct hkRagdollInstance {
-    char pad0[0x08];
-    RigidBody** m_rigidBodies;
-    int m_numRigidBodies;
-    char pad1[0x08];
-    int m_numConstraints;
-    char pad2[0x04];
-    Skeleton* m_skeleton;
-    int vf02();
-};
-
-int hkRagdollInstance::vf02() {
-    int nB = m_numRigidBodies;
-    int nC = m_numConstraints;
-    hkArrayInt arrA = { 0, 0, (int)0x80000000 };
-    hkThreadMemory* mem = (hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls_0195b754);
-    int bytesA = (nB * 4 + 0x10) & ~0x0f;
-    char* pA = mem->m_top;
-    if (pA + bytesA > mem->m_end) {
-        pA = (char*)mem->allocate(bytesA);
-    } else {
-        mem->m_top = pA + bytesA;
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual void* onStackOverflow(int nbytes);
+    virtual void onStackUnderflow(void* p);
+    char pad_4[0x1c];
+    char* m_stackCurrent;                                // +0x20
+    char pad_24[4];
+    char* m_stackBase;                                   // +0x28
+    char* m_stackEnd;                                    // +0x2c
+    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
+    void* allocateChunk(int nbytes, int cls);            // 0xa49c70
+    void deallocateChunk(void* p, int nbytes, int cls);  // 0xa49ce0
+    void* allocateStack(int nbytesin) {
+        int nbytes = (nbytesin + 16) & ~15;
+        char* current = m_stackCurrent;
+        char* next = current + nbytes;
+        if (next <= m_stackEnd) { m_stackCurrent = next; return current; }
+        return onStackOverflow(nbytes);
     }
-    arrA.m_data = (int*)pA;
-    arrA.m_size = nB;
-    arrA.m_cap = nB | 0x80000000;
+    void deallocateStack(void* p) { m_stackCurrent = (char*)p; if (p == m_stackBase) onStackUnderflow(p); }
+};
+template <typename T> __forceinline T* hkAllocateStack(int n) { return (T*)hkThreadMemory::getInstance().allocateStack(n * sizeof(T)); }
+template <typename T> __forceinline void hkDeallocateStack(T* p) { hkThreadMemory::getInstance().deallocateStack(p); }
+template <typename T> __forceinline void hkDeallocateChunk(T* const& p, int n, int cls) { hkThreadMemory::getInstance().deallocateChunk(p, n * sizeof(T), cls); }
 
-    hkArrayInt arrB = { 0, 0, (int)0x80000000 };
-    mem = (hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls_0195b754);
-    int bytesB = (nC * 4 + 0x10) & ~0x0f;
-    char* pB = mem->m_top;
-    if (pB + bytesB > mem->m_end) {
-        pB = (char*)mem->allocate(bytesB);
-    } else {
-        mem->m_top = pB + bytesB;
+template <typename T> struct hkArray {
+    T* m_data; int m_size; int m_capacityAndFlags;
+    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    __forceinline hkArray() : m_data(0), m_size(0), m_capacityAndFlags(DONT_DEALLOCATE_FLAG) {}
+    __forceinline ~hkArray() { if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0) hkDeallocateChunk<T>(m_data, getCapacity(), 0x15); }
+    __forceinline int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+    __forceinline int getSize() const { return m_size; }
+    __forceinline T& operator[](int i) { return m_data[i]; }
+    __forceinline const T& operator[](int i) const { return m_data[i]; }
+    __forceinline void reserve(int n) {
+        const int capacity = getCapacity();
+        if (capacity < n) { int cap2 = 2 * capacity; hkArrayUtil_reserve(this, (n < cap2) ? cap2 : n, sizeof(T)); }
     }
-    arrB.m_data = (int*)pB;
-    arrB.m_size = nC;
-    arrB.m_cap = nC | 0x80000000;
+    __forceinline void setSize(int n) { reserve(n); m_size = n; }
+};
+template <typename T> struct hkLocalArray : hkArray<T> {
+    T* m_localMemory;
+    __forceinline hkLocalArray(int capacity) {
+        m_data = hkAllocateStack<T>(capacity); m_capacityAndFlags = capacity | DONT_DEALLOCATE_FLAG; m_localMemory = m_data;
+    }
+    __forceinline ~hkLocalArray() { hkDeallocateStack<T>(m_localMemory); }
+};
+struct hkReferencedObject {
+    unsigned short m_memSizeAndFlags; short m_referenceCount;
+    __forceinline hkReferencedObject() {}
+    virtual ~hkReferencedObject();
+    __forceinline void removeReference() { if (m_memSizeAndFlags != 0) { --m_referenceCount; if (m_referenceCount == 0) delete this; } }
+};
+struct hkpRigidBody : hkReferencedObject {
+    virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
+    virtual hkpRigidBody* clone() const;
+    void removeReference();                              // 0xac1820
+};
+struct hkpConstraintInstance : hkReferencedObject {
+    hkpConstraintInstance* clone(hkpRigidBody* entityA, hkpRigidBody* entityB) const;    // 0xabdb90
+};
+struct hkaSkeleton { const char* m_name; short* m_parentIndices; };
+struct hkpRagdollInstance : hkReferencedObject {
+    hkArray<hkpRigidBody*> m_rigidBodies;                // +0x08
+    hkArray<hkpConstraintInstance*> m_constraints;       // +0x14
+    const hkaSkeleton* m_skeleton;                       // +0x20
+    hkpRagdollInstance(const hkArray<hkpRigidBody*>& rigidBodies, const hkArray<hkpConstraintInstance*>& constraints, const hkaSkeleton* skeleton);  // 0xb43a50
+    __forceinline void* operator new(unsigned int nbytes) {
+        hkReferencedObject* b = (hkReferencedObject*)hkThreadMemory::getInstance().allocateChunk(nbytes, 0xd); b->m_memSizeAndFlags = (unsigned short)nbytes; return b;
+    }
+    __forceinline void operator delete(void* p) {}
+    virtual hkpRagdollInstance* clone() const;
+};
 
-    for (int i = 0; i < nB; i++) {
-        arrA.m_data[i] = m_rigidBodies[i]->getTransform();
-    }
-    for (int i = 0; i < nC; i++) {
-        arrB.m_data[i] = hk_00abdb90(arrA.m_data[i + 1], arrA.m_data[m_skeleton->m_parentIndices[i + 1]]);
-    }
-    return arrB.m_size;
+// FUNCTION: 00b43cb0
+hkpRagdollInstance* hkpRagdollInstance::clone() const
+{
+    const int numBodies = m_rigidBodies.getSize();
+    const int numConstraints = m_constraints.getSize();
+    hkLocalArray<hkpRigidBody*> rigidBodies(numBodies);
+    rigidBodies.setSize(numBodies);
+    hkLocalArray<hkpConstraintInstance*> constraints(numConstraints);
+    constraints.setSize(numConstraints);
+    { for (int i = 0; i < numBodies; i++) rigidBodies[i] = m_rigidBodies[i]->clone(); }
+    { for (int i = 0; i < numConstraints; i++) {
+        hkpRigidBody* a = rigidBodies[i + 1]; hkpRigidBody* b = rigidBodies[m_skeleton->m_parentIndices[i + 1]];
+        constraints[i] = m_constraints[i]->clone(a, b);
+    } }
+    hkpRagdollInstance* ragdoll = new hkpRagdollInstance(rigidBodies, constraints, m_skeleton);
+    { for (int i = 0; i < numBodies; i++) rigidBodies[i]->removeReference(); }
+    { for (int i = 0; i < numConstraints; i++) constraints[i]->removeReference(); }
+    return ragdoll;
 }
