@@ -4,6 +4,42 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2583: wwise: 3 room reverbs to 88-96.5%, ToneSource::SineFixed to 88.7%
+
+- **Low-pass registers depend on local count:** the xmm roles in the low-pass depend on how many locals the whole function has, inlined helpers included, and the pattern repeats every 8.
+  - Unused locals don't count. Named temps such as `float fMix = Tick();` or `__m128 v0 = load(p0);` do, and any two of them give the same effect.
+  - Count and body shape work together: `float b = fB0 * *pLp; *pLp = fA1 * fMem + b;` plus two named temps gave +3.0 (00a07020) and +1.9 (00a0a500, low-pass now exact).
+- **Separate prefetch slots:** when the original keeps separate stack slots for the comb and all-pass prefetch byte counts (0x24 and 0x50), drop the shared `uBytes`. Write `m_uBlock * 2 * sizeof(float)` straight into the all-pass prefetch, with no new local. This gave 00a0a500 96.5% and 00a0c180 its exact size.
+- **00a08a00 trade-off:** the separate all-pass byte count fixes the slots but breaks the low-pass at every local count tried, and the reverse is also true. The best low-pass-only version is in matched/scratch/hard_037_v48.cpp (94.0% bytes, insn 98.3%).
+- **Unsolved SIB order:** in CombFirst (00a0a500), the SIB order `[ebx+ecx+4]` doesn't follow increment/store order or the index form.
+- **ToneSource family:** rebuilding on the shared class (matched/scratch/hard_270_common.inc) lifts a weak draft to about 88% in one compile. SineFixed is the WaveSweep body without the oversampling loop, the filters and the sweep.
+
+## PR 2582: 1 match, 7 improved (hard queue: network, sr, near-misses)
+
+- **00957840, every field 4 bytes too far** (`[edi+0x18]` instead of `[edi+0x14]`): the class has a `double` member, so MSVC pads after the vfptr to 8 bytes. `#pragma pack(push,4)` fixed it.
+  - 0074d5d0 had the same cause with an `unsigned __int64` member, there fixed by shrinking the first pad by 4.
+- **00957840, a global's vptr loaded and spilled before an argument call:** write `Mgr* m = g_mgr; v = m->Get(0x19, u->GetId());`. Calling `g_mgr->Get(...)` directly reloads the global after the call.
+- **00957840, `fimul [x]; fadd [v]; fstp [v]` and a tail-merged `fmul [v]`:** use the x87 float return directly in the expression (`v = m->Get(..) * t->intField + v`). Storing it in a `float` local first gives SSE code.
+- **00957840, frame off by 4:** a 12-byte out-struct declared in its own `{ }` block shares its slot with the `fstp qword` temp. That was the last fix to MATCH.
+- **0066a800, three identical `Stop()` tails merged into one (11 bytes short):** take the log macro's lock as `CS* cs = GetCS(); cs->Enter();`. That gave the exact size and 41.9% to 60.3%.
+- **00687630:** `__declspec(noalias)` on the extern callee CollectUserStats (0x684770, as in sibling 00687e20) together with `LogChannel* volatile` globals took it from 37.0% to 86.2% in one compile. Either change alone was worse.
+  - A vptr stored before a null test: default-construct the IdLocal before computing `&u->team`, then assign through the base `operator=`.
+- **0074d5d0, `mov ecx,[lo]; mov eax,[hi]; cmp ecx,0` instead of `cmp [mem],imm`:** do the null test through a by-value copy, `{ Time t(*this); return t.ms == 0x8000...; }`.
+  - Also removed a noinline `J_` hack, which was emitting a real call.
+- **008642e0, `lea edx,[tmp]; push edx` where ours reused the ctor return:** pass a named block-local string, `{ Str t(L"amgrenade"); Format(&name, t, ...); }`, not a `Str(L"...")` temporary.
+  - `World* world = g_1279074;` read once matched a global held across the function.
+- **0064b600:** removing an old `(volatile bool&)` read raised it from 98.7% to 98.9%.
+  - All 9 spellings of `(a < b ? b - a : 0) / n` compile to the same bytes.
+- **00542480:** the old unused `const float&` refs were worth only 2.3 points. Plain one-line `Rotate`/`TransformPlane` plus one pinned store `{ float& q = y; q = J_(v.y); }` in `Vec3::operator=` beats them.
+  - A `for (k < 6)` loop is unrolled to the exact size but scores only 71% to 74%: the original converts with `cvtsd2ss` in some planes and `cvtpd2ps` in others.
+- **Leads for the next attempt:**
+  - 00671430: `matched/scratch/hard_431_c.cpp` matches 86% of instructions, but it is 2 bytes short, so its byte score is lower.
+  - 0066a800: a volatile `remaining` reaches 81.5% but needs filler (`hard_444_k2.cpp`).
+  - 0074d5d0: one `J_` on `g_partyInfo + 0x48` reaches 70.4%, which suggests the two Address-building sites must not merge.
+- **RTM:** `// COMPILER: RTM` scored the same as SP1 on every function tried here.
+
+All changed files were re-checked with `check.py`. No inline asm.
+
 ## PR 2581: hard: 5 Wwise DSP functions rewritten with the 2003 compiler (up to 88%)
 
 - **Stand-in for the inline-asm round:** a `(int)` cast calls `_ftol`, which frees every xmm register and wrecks the loop. Use an inline helper on `const float&` with no call instead. The best form differs per function, so try all three:
