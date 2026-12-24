@@ -87,3 +87,4 @@ void PixelStorm::AreaGlowRenderer::vf14(Particle* part, float* data, UpdateCtx* 
             ((unsigned*)data)[slot + 4] |= bit;
     }
 }
+// DOES: [Render] Updates the visibility bits of an area glow: each time the timer passes 1, casts one ray from the view position to the next glow sample and sets or clears the bit of that sample.

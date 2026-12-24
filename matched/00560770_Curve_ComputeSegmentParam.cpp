@@ -70,3 +70,4 @@ void Curve::ComputeSegmentParam(Target* t, Xform* x) {
   }
   arr[g_110128c].data[n - 1].Get()->f = 1.0f;
 }
+// DOES: [Curve] Finds the first key of the active set that is farther than the scaled distance to the target, and sets the value of the object it points to, blended from 1 to 0 between the last key and this one; past the end the last object gets 0.

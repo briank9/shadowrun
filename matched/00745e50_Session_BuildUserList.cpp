@@ -85,3 +85,4 @@ void __stdcall Session_BuildUserList(PlayerVec* players, UserList* out)
     next:;
     }
 }
+// DOES: [Session] Fills a user list with the name, rank text and description of every active player, leaving out players that are gone and names that are already in the list.

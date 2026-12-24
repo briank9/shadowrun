@@ -224,3 +224,4 @@ void Action_Animation::vf33()
     done = true;
 }
 }
+// DOES: [Animation] Runs the animation action once: without a name it plays every entry of the animation resource on the actor each entry selects, with an optional position and angle offset; otherwise it plays the animation on the chosen actor.

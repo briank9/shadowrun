@@ -68,3 +68,4 @@ void Player::UpdateSpeedScale(bool force)
         if (e1) e1->UpdateActionState(force);
     }
 }
+// DOES: [Player] Works out a scale from the player's state, sets the hold timer of the selected object with it, and updates the action state of the two linked objects.

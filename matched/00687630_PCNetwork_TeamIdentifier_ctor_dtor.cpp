@@ -1,8 +1,8 @@
-// STATUS: 89.6% exact size; IdLocal t2 vptr/value stores scheduled later than the original, final log loads best->ident before the double pushes
+// STATUS: 94.1% exact size; left: order of the spill slots, the last jump of the choice test, and the order of best and bestSkill in the final log
 // DOES: [Network] Team balance: while the teams differ by more than one player, moves the best-fitting player (by skill, keeping parties together) from the bigger team to the smaller one and logs each move.
-extern "C" double __cdecl fabs(double);
+#include <math.h>
+#include <cmath>
 #pragma intrinsic(fabs)
-inline float fabsf(float x) { volatile float r = (float)fabs((double)x); return r; }
 extern "C" void* __cdecl __RTDynamicCast(void*, long, void*, void*, int);
 extern char Netlib_User_RTTI_Type_Descriptor[];
 extern char PCNetwork_GameUser_RTTI_Type_Descriptor[];
@@ -52,7 +52,7 @@ struct IdLocal : IdBase {
     IdLocal() {}
     IdLocal(const int& x) : IdBase(x) {}
 };
-void* UserIdentifier_Create(void* a, IdLocal* b);   // 0x686850
+void* UserIdentifier_Create(const void* a, IdLocal* b);   // 0x686850
 
 struct TeamVal { int v; };
 inline void* operator new(unsigned int, void* p) { return p; }
@@ -63,7 +63,7 @@ struct IdHead {
     char b;
     char pad_5[0x44 - 5];
 };
-struct TeamIdent : IdHead, TeamVal {};
+struct TeamIdent : IdHead, TeamVal { bool operator==(const IdBase& o) const { return v == o.v; } };
 
 struct GameUser {
     char pad_0[0x58];
@@ -74,6 +74,7 @@ struct GameUser {
     TeamIdent team;        // +0x148
 };
 
+inline UserIdent* IdOf(GameUser* u) { return &u->ident; }
 struct ListNode {
     char pad_0[0x50];
     void* user;
@@ -153,7 +154,7 @@ void PCNetwork::TeamIdentifier::ctor_dtor()
                         }
                     }
                 }
-                Authorize(UserIdentifier_Create(&best->ident, &IdLocal(flagA ? 1 : 0)));
+                Authorize(UserIdentifier_Create(IdOf(best), &IdLocal(flagA ? 1 : 0)));
                 if (flagA) {
                     sA -= bestSkill;
                     sB += bestSkill;
@@ -170,3 +171,4 @@ void PCNetwork::TeamIdentifier::ctor_dtor()
         }
     }
 }
+// NAME: TeamBalancer::BalanceTeams

@@ -1,5 +1,6 @@
-// STATUS: 99.7% only the spill slot of dist differs ([esp+0x10] = a's dead arg slot vs original [esp+0x14] = b's); knobs joins J_(x - o.x), J_(sqrt), J_(&a)->c, J_(d.Length()) fixed the blend roles
+// STATUS: MATCH
 // DOES: [Math] Sets this bounding sphere to the smallest sphere around two others; when one already contains the other, or one is empty, it takes the bigger one.
+// FILLER: J_ and the unused difference d only number the temporaries of the last blend (operand roles)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 #pragma intrinsic(sqrt)
@@ -13,7 +14,15 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
     Vec3 operator-(const Vec3& o) const { return Vec3(J_(x - o.x), y - o.y, z - o.z); }
-    float Length() const { return J_((float)sqrt(x * x + y * y + z * z)); }
+    float LengthSq() const { return x * x + y * y + z * z; }
+    float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
+    void Lerp(const Vec3& p, const Vec3& w, float s, float t)
+    {
+        x = p.x * s + w.x * t;
+        y = p.y * s + w.y * t;
+        z = p.z * s + w.z * t;
+    }
+    float Length() const { return (float)sqrt(x * x + y * y + z * z); }
 };
 struct Quat {
     float x, y, z, w;
@@ -35,18 +44,22 @@ struct Sphere {
         return *this;
     }
     Sphere& Assign(const Sphere& o);   // 0x5f4bd0
+    void Dist(const Sphere& o, float& f) const { f = (o.c - c).Length(); }
+    bool Empty() const { return r == 0.0f; }
     void Merge(const Sphere& a, const Sphere& b);
 };
 
 // FUNCTION: 006ac4f0
-void Sphere::Merge(const Sphere& a, const Sphere& b)
+void Sphere::Merge(const Sphere& a_, const Sphere& b)
 {
+    const Sphere& a = a_;
     Vec3 d = b.c - J_(&a)->c;
-    float dist = J_(d.Length());
-    if (a.r + dist <= b.r || a.r == 0.0f) {
+    float dist;
+    a.Dist(b, dist);
+    if (a.r + dist <= b.r || a.Empty()) {
         if (this != &b)
             *this = b;
-    } else if (b.r + dist <= a.r || b.r == 0.0f) {
+    } else if (b.r + dist <= a.r || b.Empty()) {
         if (this != &a)
             Assign(a);
     } else {
@@ -55,9 +68,7 @@ void Sphere::Merge(const Sphere& a, const Sphere& b)
         float half = g_half;
         float t = ((b.r + dist) - a.r) * half / dist;
         float s = g_one - t;
-        c.x = a.c.x * s + b.c.x * t;
-        c.y = a.c.y * s + b.c.y * t;
-        c.z = a.c.z * s + b.c.z * t;
+        c.Lerp(a.c, b.c, s, t);
         r = (a.r + dist + b.r) * half;
     }
 }

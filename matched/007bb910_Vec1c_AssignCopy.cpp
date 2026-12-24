@@ -1,4 +1,5 @@
-// STATUS: 73.6% (640/640B) changed local src to const T* volatile src = o.data; aligns size and tail; copy loop still differs (indexed [ecx+ebx] vs [ecx-0x14])
+// STATUS: 97.7% (640/640B) order of two adds in the array copy loop, and keys.data is loaded one float pair too early
+// DOES: [Camera] Copies an array of position and rotation keys into the object, resets its play time and index, and when asked places the object at the first key.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -6,9 +7,12 @@ void* operator new[](unsigned int bytes, AllocDesc& d); // 0x004010e1
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }
 
+template<class T> __forceinline void CopyT(T& d, const T& s) { d = s; }
+template<class T> __forceinline void CopyT(T* d, const T* s) { *d = *s; }
 template<class T> struct Array {
     T* data;
     int capacity;
+    T& At(int i) { return data[i]; } T& operator[](int i) { return data[i]; } const T& operator[](int i) const { return data[i]; }
     __forceinline void Resize(int n) {
         if (n == capacity) return;
         if (n > 0) {
@@ -29,13 +33,13 @@ template<class T> struct Array {
         if (this != &o) {
             int n = o.capacity;
             if (n > 0) {
-                const T* volatile src = o.data;
+                const T* src = o.data;
                 if (n != capacity) {
                     if (data) delete[] data;
                     capacity = n;
                     data = new (g_allocDesc) T[n];
                 }
-                for (int i = 0; i < capacity; i++) data[i] = src[i];
+                const T* q = src; for (int i = 0; i < capacity; i++) data[i] = q[i];
             } else if (data) {
                 delete[] data;
                 capacity = 0;
@@ -46,21 +50,12 @@ template<class T> struct Array {
     }
 };
 
-struct Vec3 { float x, y, z; __forceinline Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } };
-
-struct Elem {
-    Vec3 pos;
-    Vec3 rot;
-    struct Flags { unsigned f0 : 1; unsigned f1 : 1; unsigned f2 : 1; unsigned f3 : 1;
-      __forceinline Flags& operator=(const Flags& o) { f0 = o.f0; f1 = o.f1; f2 = o.f2; f3 = o.f3; return *this; } } fl;
-    Elem();
-    __forceinline Elem& operator=(const Elem& o) {
-        pos = o.pos;
-        rot = o.rot;
-        fl = o.fl;
-        return *this;
-    }
-};
+struct Vec2 { float x, y; __forceinline Vec2& operator=(const Vec2& o) { for (int i = 0; i < 2; i++) (&x)[i] = (&o.x)[i]; return *this; } };
+struct Vec3 : Vec2 { float z; };
+#define Ang Vec3
+struct Vec2z : Vec2 { float z; __forceinline Vec2z& operator=(const Vec2z& o) { for (int i = 0; i < 3; i++) (&x)[i] = (&o.x)[i]; return *this; } };
+struct Flags { unsigned f0 : 1; unsigned f1 : 1; unsigned f2 : 1; unsigned f3 : 1; __forceinline Flags& operator=(const Flags& o) { f0 = o.f0; f1 = o.f1; f2 = o.f2; f3 = o.f3; return *this; } };
+struct Elem { Vec3 pos; Ang rot; unsigned f0 : 1; unsigned f1 : 1; unsigned f2 : 1; unsigned f3 : 1; Elem(); __forceinline Elem& operator=(const Elem& o) { pos = o.pos; rot = o.rot; f0 = o.f0; f1 = o.f1; f2 = o.f2; f3 = o.f3;  return *this; } };
 
 struct Mat3 {
     float m[9];
@@ -70,6 +65,8 @@ struct Mat3 {
 struct __declspec(align(16)) Xform {
     Mat3 rot;
     Vec3 pos;
+    void SetRot(const Vec3* e) { rot.SetFromEulerAngles(e); }
+    void SetPos(const Vec3& p) { pos.x = p.x; pos.y = p.y; pos.z = p.z; }
     Xform() {}
     Xform(const Xform& o) {
         for (int i = 0; i < 9; i++) rot.m[i] = o.rot.m[i];
@@ -126,9 +123,8 @@ void Obj::AssignCopy(const Array<Elem>& src, float t, bool b)
     apply = b;
     if (b) {
         Xform x = *GetTransform(handle.ResolveObject());
-        const Elem* e = keys.data;
-        x.pos.x = e->pos.x; x.pos.y = e->pos.y; x.pos.z = e->pos.z;
-        x.rot.SetFromEulerAngles(&e->rot);
+        const Elem* e = keys.data; x.pos.x = e->pos.x; x.pos.y = e->pos.y; x.pos.z = e->pos.z;
+        x.rot.SetFromEulerAngles((const Vec3*)&e->rot);
         SetTransform(&x, 0);
     }
 }

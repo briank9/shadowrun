@@ -232,3 +232,4 @@ void srPlayer::vf47()
   }
 }
 }
+// DOES: [Player] Asks the player for its current target, works out how the player relates to the watched one, stores a status number for the actor, and sends one of five messages (0x54 to 0x58) for the actor and the target (exact purpose unknown).

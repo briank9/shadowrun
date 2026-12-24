@@ -4128,3 +4128,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Out-float shares a slot with another local -> pass the caller's own variable by reference, temporaries in inner blocks (00b92daa).
 - Last resort, marked `// FILLER:`: the same statement in both arms, `if (c) S; else S;`, leaves no code but raises the priority of every variable in S (00bc9db0). Two member addresses swapped (ebx/edi) -> `if (&member) _ReadWriteBarrier(); else _ReadWriteBarrier();` near an existing `lea` of that member (00b92daa).
 - OPEN: 00b20630, 00acf250 (keep_00acf250_9953.cpp), 00adc150, 00bd4f80, 00ad9c60, see matched/scratch/hard_lib4/notes.md.
+
+## LESSONS: GAME FUNCTIONS 58-91% (Dec 24; 00483970, 004b7c10, 004ed9f0, 008d9cb0, 007286d0 -> 100%, no filler; 007a8c50 -> 100%, one marked filler; 007bb910 97.7, 00687630 94.1%)
+- Run knobs.py again (80 s) once the structure is right: it names the expression to rewrite, and a plain rewrite there then often gives 100% without the knob (008d9cb0, 007286d0).
+- Registers rotated in a loop far from the cause -> one long member path used as a call argument; put it in a named local (007286d0).
+- Array copies with wrong registers -> iterator constructor takes `Cache* const& p`, iterator from an inline `MakeIter(ids)`. `cmp ebx,edx; jge; mov edx,ebx` in a resize -> `int keep = capacity; if (n < keep) keep = n;` (008d9cb0).
+- `mov eax,[edi]; add eax,edx; add eax,ecx; fstp [eax]` in a struct copy -> `Vec3 : Vec2` with a two-step loop in `Vec2::operator=` (007bb910).
+- `fstp; fld; fabs; fstp; fld; fstp` on one slot -> the real `<cmath>` `fabsf` (00687630). `fcompi` -> `/arch:SSE` is missing from FLAGS (004ed9f0).
+- `cmp eax,ecx` on two loaded iterators -> both by value to an inline compare (004b7c10, 007a8c50). `mov eax,[eax]` after a call that returns a class -> declare the iterator first, then assign (007a8c50).
+- OPEN: 0045bee0, 0066a800, 00560770, 009427d0, 0074b650, 00745e50, 0077f3f0; 006c8420 and 0082d860 had only an automatic run. See matched/scratch/hard_mid5/notes.md.
