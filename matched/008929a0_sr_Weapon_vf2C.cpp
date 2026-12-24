@@ -1,4 +1,5 @@
-// STATUS: 96.4% improved from 95.6% (barrier + in-place clamp of t); open: owner copy before the null test (p/owner coalesce), duration clamp and charge ?: (coalesced into xmm3 zero) - their sizes cancel
+// STATUS: 98.0% left: owner copy before the null test (@40), duration clamp (@133-140) and charge ?: (@161, zero shares xmm3). 'duration = duration < 0 ? 0 : duration' gives the exact clamp, but then the sizes no longer cancel and the score drops
+// DOES: [Weapons] Updates a weapon each tick: spin and charge timers and their start, ready and end effects, the weaponCharge sound parameter, the charge shown on the models, the rotation, and the stored status value from the movement and angle curves (value name unknown).
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
@@ -27,10 +28,8 @@ __forceinline void* Resolve(const unsigned& h) {
     return 0;
 }
 
-
 void __stdcall Ordinal_5020(unsigned int, unsigned int, unsigned int*);
 void __stdcall Ordinal_5021(unsigned int, unsigned int, unsigned int);
-
 
 union FU { float f; unsigned u; };
 __forceinline unsigned Enc(unsigned v, unsigned k) { return (~k & v) | (~v & k); }
@@ -60,7 +59,6 @@ struct SecureFloat {
     masked = Enc(Bits(v), key);
   }
 };
-
 
 struct Clock { char pad[0x40]; double dt; };
 extern Clock* g_clock;
@@ -148,7 +146,6 @@ struct OrderFormsrEvent {
   static void operator delete(void* p);
 };
 
-
 struct Object {
     VF16(a) VF4(b)
     virtual void v14(); virtual void Expire();
@@ -224,6 +221,9 @@ static inline void ClampIn(float& v, float low, float high) {
     }
 }
 
+static inline float MaxH(float a, float b) { return a > b ? a : b; }
+struct ActorRef { Actor* ptr; ActorRef(void* p) : ptr((Actor*)p) {} operator Actor*() const { return ptr; } Actor* operator->() const { return ptr; } };
+static const float g_full = 1.0f;
 // FUNCTION: 008929a0
 void Weapon::vf2C(Tick* tick)
 {
@@ -250,8 +250,7 @@ void Weapon::vf2C(Tick* tick)
     else rate += cfg->idleRate * dt;
     rate = Clamp(rate, cfg->lower, cfg->upper);
     if (duration != 0.0f) {
-        duration -= dt;
-        if (duration < 0.0f) duration = 0.0f;
+        duration = MaxH(0.0f, duration - dt);
         if (duration == 0.0f) {
             if (resetTimer) {
                 durationState.ResetStateFlags(1);

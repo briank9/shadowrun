@@ -1,4 +1,5 @@
 // STATUS: 96.6% center.x evaluates its y product first (original x first; set by view-store order/pins, random+hill search plateau); one commutative mulsd role in Transform(high) row x
+// DOES: [Rendering] Projects a bounding sphere through the camera, projection and viewport matrices and returns the low and high corner of the screen-space box around it.
 struct Vec3 { float x, y, z; };
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
 struct __declspec(align(16)) Mat3 { Vec3 r[3], t; };

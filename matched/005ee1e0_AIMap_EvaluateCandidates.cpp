@@ -1,4 +1,5 @@
 // STATUS: 96.5% midpoint end*0.5 x-lane uses xmm3/cvtpd2ps (orig xmm6/cvtsd2ss); erase lea ebx,[esi+edx] SIB order
+// DOES: [AI] Builds an AI path from a list of points: up to about seven points, it keeps splitting the longest segment at its middle while that point lies in the same map group and can be passed, then stores the total length and one hashed node per point.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>

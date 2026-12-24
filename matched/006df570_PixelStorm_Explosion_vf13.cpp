@@ -1,4 +1,5 @@
 // STATUS: 96.5% Same 2344 bytes. Frame 16 bytes too big (sub 0x94 vs 0x84); xmm roles in two Compose products and the source-transform load order differ. Source transform via sibling 006dd8d0 form Transform(out, Vec3 v) + delta -= ; knobs Pad/pin.
+// DOES: [Effects] Starts one particle of an explosion emitter: random point on a sphere with the radius from its curve, random direction with speed from the speed curve, both turned into world space, then moved ahead by the elapsed part of the frame and by the emitter's own movement.
 __forceinline float Pad(float a) { float q = a; return q; }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 int Rand_NextWord();

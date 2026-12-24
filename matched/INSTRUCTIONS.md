@@ -4040,3 +4040,9 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Havok timer: one shared "Et" stamp -> in the destructor of a scope object (00a52e30); a copy at each return -> written before each `return` (00a66730). check.py gave 100% with the wrong timer string; only constcheck.py caught it.
 - Transform into an output record -> write through `hkContactPoint& pc = point.m_contact;`, read the input through references and then copy it, `const hkVector4& tr = t.getTranslation();` (00aff680).
 - 00b3f500 matches with this class without its filler (still to be replaced).
+
+## LESSONS: PARTICLE SIBLINGS AND CLAMPS (Dec 24; 006de760, 00941ac0 -> 100%, 006db8a0 94.8 -> 99.7, 0062baa0 96.8 -> 99.7, 008929a0 96.4 -> 98.0%)
+- A sibling of a matched function -> start from the matched sibling's tail and search only the remaining rows (006de760, 006db8a0 from 006dcbc0).
+- Matrix loads scheduled before the last `pos.z` store -> `Vec3& pos = out->pos;` used for all position writes (006db8a0). World transform inlined with three floats -> `right.Transform(origin, source.x, source.y, source.z)`.
+- `movaps xmm0, xmm3` with a late store in a clamp to zero -> `v -= dt; v = v < 0 ? 0 : v;`; also try `v = MaxH(0.0f, v - dt)` (008929a0). Separate helper copies per normalize and cross (0062baa0).
+- OPEN: 006db8a0 (best_g5b8.cpp has 3 real rows wrong), 0062baa0, 008929a0, 006df570, 0053f4b0, 005ee1e0, 006c6b60, see matched/scratch/hard_sse2/notes.md.

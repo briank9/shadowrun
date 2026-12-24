@@ -1,4 +1,5 @@
 // STATUS: 96.0% - size and all general registers right; left: xmm order in the eye transform and one store order at the loop start (28 instructions)
+// DOES: [Effects] Draws a PixelStorm tube component: moves the camera into the tube's local space, gets the vertex buffer for the pass and has the tube renderer build the vertices of every particle.
 // NOTE: J_() on the stride is a no-code knob that only steers cl's register choice (it swaps this and ctx between edi and esi).
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned int, const void*, unsigned int);
 

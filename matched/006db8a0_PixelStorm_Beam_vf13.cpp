@@ -1,29 +1,36 @@
-// STATUS: 94.8% Same 2439 bytes, exact frame. 006dd8d0 sibling tail: out->pos rows written directly, delta = right.pos; delta -= offset; delta -= origin; += delta*t; Vec3& velocity = out->velocity with rows; AddScaled(velocity, ctx->dt * t) with X() getters; Transform row z plain order; dead Pad x8 (knobs). Vec3(const Angles&) ctor + union Angles kept. Left: product row scheduling near 0xc38, source-transform xmm roles.
-__forceinline float Pad(float a) { float q = a; return q; }
+// STATUS: 99.7% left: load and term order in the x row of the world transform only (@408-423)
+// DOES: [Effects] Starts one particle of a beam emitter: random point on an ellipsoid scaled by the width, height and depth curves, flat direction between the minimum and maximum angle, mirrored at random, with speed from the speed curve, both turned into world space, then moved ahead by the elapsed part of the frame and by the emitter's own movement.
 #include <math.h>
 extern float g_randScale;
 int Rand_NextWord(); // 0x487f60
 inline float Rand01() { return (float)(Rand_NextWord() & 0xffffff) * g_randScale; }
 
-struct Angles { union { float pitch; float span; float s; }; union { float yaw; float c; }; float radius; Angles(float p, float y, float r) : pitch(p), yaw(y), radius(r) {} };
+struct SinCos { float s, c; };
+struct Angles { float pitch, yaw, radius; Angles(float p, float y, float r) : pitch(p), yaw(y), radius(r) {} };
 struct Vec3 {
     float x, y, z;
     Vec3() {}
+    Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
+    const float& operator[](int i) const { return (&x)[i]; }
+    float operator()(int i) const { return (&x)[i]; }
     float X() const { return x; }
     float Y() const { return y; }
     float Z() const { return z; }
-    Vec3(const Angles& a); // 0x5d9200
-    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-    Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
-    Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
-    Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
     Vec3& operator-=(const Vec3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
-    void AddScaled(const Vec3& v, float s) {
-        x += v.X() * s;
-        y += v.Y() * s;
-        z += v.Z() * s;
-    }
+    void AddScaled(const Vec3& v, float s) { x += v.X() * s; y += v.Y() * s; z += v.Z() * s; }
+    void SetAngles(const Angles& a);
+    Vec3(const Angles& a);
 };
+__declspec(noinline) void Vec3::SetAngles(const Angles& a)
+{
+  float p = a.pitch;
+  y = -a.radius * sinf(p);
+  float r = cosf(p) * a.radius;
+  float yw = a.yaw;
+  x = sinf(yw) * r;
+  z = cosf(yw) * r;
+}
+
 __declspec(noinline) Vec3::Vec3(const Angles& a)
 {
   float p = a.pitch;
@@ -36,15 +43,17 @@ __declspec(noinline) Vec3::Vec3(const Angles& a)
 
 struct Matrix {
     Vec3 right, up, forward, pos;
+    const Vec3& Row(int i) const { return (&right)[i]; }
     __forceinline void Transform(Vec3& out, Vec3 v) const {
-        out.x = pos.x + right.x * v.x + up.x * v.y + forward.x * v.z;
-        out.y = up.y * v.y + forward.y * v.z + right.y * v.x + pos.y;
-        out.z = right.z * v.x + up.z * v.y + forward.z * v.z + pos.z;
+        const Vec3& f = forward;
+        out.x = right.x * v(0) + f.x * v(2) + up.x * v(1) + pos(0);
+        out.y = right.Y() * v(0) + up.Y() * v(1) + f.Y() * v(2) + pos(1);
+        out.z = up[2] * v(1) + right[2] * v(0) + f[2] * v(2) + pos.z;
     }
     __forceinline void Rotate(Vec3& out, Vec3 v) const {
-        out.x = right.x * v.x + up.x * v.y + forward.x * v.z;
-        out.y = right.y * v.x + up.y * v.y + forward.y * v.z;
-        out.z = right.z * v.x + forward.z * v.z + up.z * v.y;
+        out.x = v(0) * right[0] + v(1) * up[0] + v(2) * forward[0];
+        out.y = right.y * v.X() + up.y * v.Y() + forward.y * v.Z();
+        out.z = v.x * right.z + v.y * up.z + v.z * forward.z;
     }
 };
 struct Channel {
@@ -89,86 +98,89 @@ struct Beam : Emitter {
 // FUNCTION: 006db8a0
 void Beam::vf13(void* p, float* data, Instance* inst, Particle* out, Context* ctx, float t)
 {
-    Emitter::vf13(p, data, inst, out, ctx, t); { float q = Pad(Pad(Pad(Pad(Pad(Pad(Pad(Pad(inst->transform.right.x * out->pos.x)))))))); }
+    Emitter::vf13(p, data, inst, out, ctx, t);
     float r1 = Rand01();
-    Angles a(r1 * 3.14159274f - 1.57079637f, Rand01() * 6.28318548f, data[2]);
-    Vec3 point(a);
+    Vec3 point(Angles(r1 * 3.14159274f - 1.57079637f, Rand01() * 6.28318548f, data[2]));
     point.x *= width->Eval(data);
     point.y *= height->Eval(data);
     point.z *= depth->Eval(data);
     float low = minimum->Eval(data);
-    a.span = maximum->Eval(data) - low;
-    if (a.span < 0.0f) a.span = 0.0f;
-    float angle = Rand01() * a.span - 1.57079637f + low;
-    a.c = cosf(angle);
-    a.s = sinf(angle);
-    if (Rand01() >= 0.5f) a.c = -a.c;
+    float span = maximum->Eval(data) - low;
+    if (span < 0.0f) span = 0.0f;
+    float angle = Rand01() * span - 1.57079637f + low;
+    SinCos turn;
+    turn.c = cosf(angle);
+    turn.s = sinf(angle);
+    if (Rand01() >= 0.5f) turn.c = -turn.c;
     float scale = speed->Eval(data);
     Vec3 dir;
-    dir.x = a.c * scale;
+    dir.x = turn.c * scale;
     dir.y = 0.0f;
-    dir.z = a.s * scale;
+    dir.z = turn.s * scale;
 
     const Matrix& right = inst->parent->transform;
     const Matrix& left = inst->transform;
     __declspec(align(16)) Matrix product;
-    product.right.x = left.right.X() * right.right.x +
-                      left.right.Y() * right.up.x +
-                      left.right.Z() * right.forward.x;
-    product.up.x = left.up.X() * right.right.x +
-                      left.up.Y() * right.up.x +
-                      left.up.Z() * right.forward.x;
-    product.forward.x = left.forward.X() * right.right.x +
-                      left.forward.Y() * right.up.x +
-                      left.forward.Z() * right.forward.x;
-    product.pos.x = left.pos.X() * right.right.x +
-                      left.pos.Y() * right.up.x +
-                      left.pos.Z() * right.forward.x +
-                      right.pos.x;
-    product.right.y = left.right.X() * right.right.y +
-                      left.right.Y() * right.up.y +
-                      left.right.Z() * right.forward.y;
-    product.up.y = left.up.X() * right.right.y +
-                      left.up.Y() * right.up.y +
-                      left.up.Z() * right.forward.y;
-    product.forward.y = left.forward.X() * right.right.y +
-                      left.forward.Y() * right.up.y +
-                      left.forward.Z() * right.forward.y;
-    product.pos.y = left.pos.X() * right.right.y +
-                      left.pos.Y() * right.up.y +
-                      left.pos.Z() * right.forward.y +
-                      right.pos.y;
-    product.right.z = left.right.X() * right.right.z +
-                      left.right.Y() * right.up.z +
-                      left.right.Z() * right.forward.z;
-    product.up.z = left.up.X() * right.right.z +
-                      left.up.Y() * right.up.z +
-                      left.up.Z() * right.forward.z;
-    product.forward.z = left.forward.X() * right.right.z +
-                      left.forward.Y() * right.up.z +
-                      left.forward.Z() * right.forward.z;
-    product.pos.z = left.pos.X() * right.right.z +
-                      left.pos.Y() * right.up.z +
-                      left.pos.Z() * right.forward.z +
-                      right.pos.z;
+    product.right.x = left.Row(0)[0] * right.Row(0)[0] +
+                      left.Row(0)[1] * right.up[0] +
+                      left.Row(0)[2] * right.forward[0];
+    product.up.x = left.Row(1)[0] * right.Row(0)[0] +
+                      left.Row(1)[1] * right.up[0] +
+                      left.Row(1)[2] * right.forward[0];
+    product.forward.x = left.Row(2)[0] * right.Row(0)[0] +
+                      left.Row(2)[1] * right.up[0] +
+                      left.Row(2)[2] * right.forward[0];
+    product.pos.x = left.Row(3)[0] * right.Row(0)[0] +
+                      left.Row(3)[1] * right.up[0] +
+                      left.Row(3)[2] * right.forward[0] +
+                      right.pos.X();
+    product.right.y = left.Row(0)[0] * right.right.Y() +
+                      left.Row(0)[1] * right.up.y +
+                      left.Row(0)[2] * right.forward(1);
+    product.up.y = left.Row(1)[0] * right.right.Y() +
+                      left.Row(1)[1] * right.up.y +
+                      left.Row(1)[2] * right.forward(1);
+    product.forward.y = left.Row(2)[0] * right.right.Y() +
+                      left.Row(2)[1] * right.up.y +
+                      left.Row(2)[2] * right.forward(1);
+    product.pos.y = left.Row(3)[0] * right.right.Y() +
+                      left.Row(3)[1] * right.up.y +
+                      left.Row(3)[2] * right.forward(1) +
+                      right.Row(3)[1];
+    product.right.z = left.Row(0)[0] * right.right(2) +
+                      left.Row(0)[1] * right.Row(1)[2] +
+                      left.Row(0)[2] * right.forward.z;
+    product.up.z = left.Row(1)[0] * right.right(2) +
+                      left.Row(1)[1] * right.Row(1)[2] +
+                      left.Row(1)[2] * right.forward.z;
+    product.forward.z = left.Row(2)[0] * right.right(2) +
+                      left.Row(2)[1] * right.Row(1)[2] +
+                      left.Row(2)[2] * right.forward.z;
+    product.pos.z = left.Row(3)[0] * right.right(2) +
+                      left.Row(3)[1] * right.Row(1)[2] +
+                      left.Row(3)[2] * right.forward.z +
+                      right.pos[2];
 
     if (inst->SkipTime()) t = 0.0f;
-    out->pos.x = product.right.x * point.x + product.up.x * point.y + product.forward.x * point.z + product.pos.x;
-    out->pos.y = product.right.y * point.x + product.up.y * point.y + product.forward.y * point.z + product.pos.y;
-    out->pos.z = product.right.z * point.x + product.up.z * point.y + product.forward.z * point.z + product.pos.z;
+    Vec3& pos = out->pos;
+    float px = product.right.x * point.x + product.up.x * point.y + product.forward.x * point.z + product.pos.x;
+    pos.x = px;
+    float py = product.right.y * point.x + product.up.y * point.y + product.forward.y * point.z + product.pos.y;
+    pos.y = py;
+    float pz = product.right.z * point.x + product.up.z * point.y + product.forward.z * point.z + product.pos.z;
+    pos.z = pz;
     Vec3 origin;
-    Vec3 source = ctx->origin->pos;
+    const Vec3& source = ctx->origin->pos;
     right.Transform(origin, source);
     Vec3 delta = right.pos;
-    delta -= ctx->offset;
+    const Vec3& offset = ctx->offset;
+    delta -= offset;
     delta -= origin;
-    out->pos.x += delta.x * t;
-    out->pos.y += delta.y * t;
-    out->pos.z += delta.z * t;
+    pos.x += delta.x * t;
+    pos.y += delta.y * t;
+    pos.z += delta.z * t;
     Vec3& velocity = out->velocity;
-    velocity.x = product.right.x * dir.x + product.up.x * dir.y + product.forward.x * dir.z;
-    velocity.y = product.right.y * dir.x + product.up.y * dir.y + product.forward.y * dir.z;
-    velocity.z = product.right.z * dir.x + product.up.z * dir.y + product.forward.z * dir.z;
-    out->pos.AddScaled(velocity, ctx->dt * t);
+    product.Rotate(velocity, dir);
+    pos.AddScaled(velocity, ctx->dt * t);
 }
 }
