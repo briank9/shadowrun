@@ -1,17 +1,15 @@
-// STATUS: 29.1%
+// STATUS: PARTIAL (97.1%), exact length; left: stack slots of the temporaries and two register pairs
 // FLAGS: /O2 /Gy /arch:SSE2 /GS-
-// Notes: rewritten as hkpMoppModifyVirtualMachine::queryRec in the sister style (00b361b0/00b368b0/00b36550): hkBool sret,
-// real assert strings + line 0x11b, split cases load sLo/sHi before qLo/qHi, shared offL=0/offR=commands[3]/commands+=4 tail
-// (0x20 enters it with commands -= 1), 0x26/0x29 goto the split return-false. Left: this kept in edi (orig spills it;
-// removing the two this-uses in case 0x29 flips it), split roles qHi/sHi/offR = ecx/edx/edi vs orig edx/edi/ecx, frame 0x264 vs 0x274.
-template<class T> inline T J_(T x) { return x ? x : x; }
+// Notes: hkpMoppModifyVirtualMachine::queryRec, sister of 00b361b0/00b368b0/00b36550. Every split case reads the two limits, then the low
+// side (qHi) before the high side (qLo). Old filler: one join on the PROPERTY8 value, as in the sisters.
 struct hkOstream {
     void* vptr;
     void* writer;
     hkOstream& operator<<(const char* text);
 };
-struct hkErrStream : hkOstream {
-    int pad8;
+struct hkErrStream {
+    int fields[3];
+    hkErrStream& operator<<(const char* text);
     hkErrStream(void* data, int size);
     ~hkErrStream();
 };
@@ -27,6 +25,7 @@ struct hkBool {
     hkBool() {}
     hkBool(bool b) { m_bool = (char)b; }
     operator bool() const { return m_bool != 0; }
+    hkBool& operator=(const hkBool& o) { m_bool = o.m_bool; return *this; }
 };
 
 struct __declspec(align(16)) QueryInt {
@@ -103,21 +102,17 @@ hkBool hkpMoppModifyVirtualMachine::queryRec(const QueryInt* query, const unsign
             continue;
         case 1: case 2: case 3: case 4:
         {
-            int x = (commands[1] + query->m_offset[0]) << command;
-            tmp.m_offset[0] = x;
-            int y = (commands[2] + query->m_offset[1]) << command;
-            tmp.m_offset[1] = y;
-            int z = (commands[3] + query->m_offset[2]) << command;
-            tmp.m_offset[2] = z;
-            int shift = query->m_shift + command;
-            tmp.m_shift = shift;
-            int s = 16 - shift;
-            tmp.m_lo[0] = (m_aabbLo[0] >> s) - x;
-            tmp.m_lo[1] = (m_aabbLo[1] >> s) - y;
-            tmp.m_lo[2] = (m_aabbLo[2] >> s) - z;
-            tmp.m_hi[0] = (m_aabbHi[0] >> s) - x + 1;
-            tmp.m_hi[1] = (m_aabbHi[1] >> s) - y + 1;
-            tmp.m_hi[2] = (m_aabbHi[2] >> s) - z + 1;
+            tmp.m_offset[0] = (commands[1] + query->m_offset[0]) << command;
+            tmp.m_offset[1] = (commands[2] + query->m_offset[1]) << command;
+            tmp.m_offset[2] = (commands[3] + query->m_offset[2]) << command;
+            tmp.m_shift = query->m_shift + command;
+            const int s = 16 - tmp.m_shift;
+            tmp.m_lo[0] = (m_aabbLo[0] >> s) - tmp.m_offset[0];
+            tmp.m_lo[1] = (m_aabbLo[1] >> s) - tmp.m_offset[1];
+            tmp.m_lo[2] = (m_aabbLo[2] >> s) - tmp.m_offset[2];
+            tmp.m_hi[0] = (m_aabbHi[0] >> s) - tmp.m_offset[0] + 1;
+            tmp.m_hi[1] = (m_aabbHi[1] >> s) - tmp.m_offset[1] + 1;
+            tmp.m_hi[2] = (m_aabbHi[2] >> s) - tmp.m_offset[2] + 1;
             tmp.m_properties[0] = query->m_properties[0];
             tmp.m_primitiveOffset = query->m_primitiveOffset;
             query = &tmp;
@@ -153,7 +148,7 @@ hkBool hkpMoppModifyVirtualMachine::queryRec(const QueryInt* query, const unsign
             continue;
         case 0x60: case 0x61: case 0x62: case 0x63:
             commands += 2;
-            tmp.m_properties[command - 0x60] = J_((unsigned)commands[-1]);
+            tmp.m_properties[command - 0x60] = (unsigned)commands[-1];
             goto setProperty;
         case 0x64: case 0x65: case 0x66: case 0x67:
             tmp.m_properties[command - 0x64] = (commands[1] << 8) + commands[2];
@@ -180,85 +175,85 @@ hkBool hkpMoppModifyVirtualMachine::queryRec(const QueryInt* query, const unsign
         case 0x13:
             sLo = commands[1] * 2;
             sHi = commands[2] * 2;
-            qLo = query->m_hi[2] + query->m_hi[1];
             qHi = query->m_lo[2] + query->m_lo[1];
+            qLo = query->m_hi[2] + query->m_hi[1];
             goto split4;
         case 0x14:
             sLo = commands[1] * 2 - 0xff;
             sHi = commands[2] * 2 - 0xff;
-            qLo = query->m_hi[1] - query->m_lo[2];
             qHi = query->m_lo[1] - query->m_hi[2];
+            qLo = query->m_hi[1] - query->m_lo[2];
             goto split4;
         case 0x15:
             sLo = commands[1] * 2;
             sHi = commands[2] * 2;
-            qLo = query->m_hi[2] + query->m_hi[0];
             qHi = query->m_lo[2] + query->m_lo[0];
+            qLo = query->m_hi[2] + query->m_hi[0];
             goto split4;
         case 0x16:
             sLo = commands[1] * 2 - 0xff;
             sHi = commands[2] * 2 - 0xff;
-            qLo = query->m_hi[0] - query->m_lo[2];
             qHi = query->m_lo[0] - query->m_hi[2];
+            qLo = query->m_hi[0] - query->m_lo[2];
             goto split4;
         case 0x17:
             sLo = commands[1] * 2;
             sHi = commands[2] * 2;
-            qLo = query->m_hi[1] + query->m_hi[0];
             qHi = query->m_lo[1] + query->m_lo[0];
+            qLo = query->m_hi[1] + query->m_hi[0];
             goto split4;
         case 0x18:
             sLo = commands[1] * 2 - 0xff;
             sHi = commands[2] * 2 - 0xff;
-            qLo = query->m_hi[0] - query->m_lo[1];
             qHi = query->m_lo[0] - query->m_hi[1];
+            qLo = query->m_hi[0] - query->m_lo[1];
             goto split4;
         case 0x19:
             sLo = commands[1] * 3;
             sHi = commands[2] * 3;
-            qLo = query->m_hi[2] + query->m_hi[1] + query->m_hi[0];
             qHi = query->m_lo[2] + query->m_lo[1] + query->m_lo[0];
+            qLo = query->m_hi[2] + query->m_hi[1] + query->m_hi[0];
             goto split4;
         case 0x1a:
             sLo = (commands[1] - 0x55) * 3;
             sHi = (commands[2] - 0x55) * 3;
-            qLo = query->m_hi[1] - query->m_lo[2] + query->m_hi[0];
             qHi = query->m_lo[1] - query->m_hi[2] + query->m_lo[0];
+            qLo = query->m_hi[1] - query->m_lo[2] + query->m_hi[0];
             goto split4;
         case 0x1b:
             sLo = (commands[1] - 0x55) * 3;
             sHi = (commands[2] - 0x55) * 3;
-            qLo = query->m_hi[2] - query->m_lo[1] + query->m_hi[0];
             qHi = query->m_lo[2] - query->m_hi[1] + query->m_lo[0];
+            qLo = query->m_hi[2] - query->m_lo[1] + query->m_hi[0];
             goto split4;
         case 0x1c:
             sLo = (commands[1] - 0xaa) * 3;
             sHi = (commands[2] - 0xaa) * 3;
-            qLo = query->m_hi[0] - query->m_lo[2] - query->m_lo[1];
             qHi = query->m_lo[0] - query->m_hi[2] - query->m_hi[1];
+            qLo = query->m_hi[0] - query->m_lo[2] - query->m_lo[1];
             goto split4;
         case 0x10: case 0x11: case 0x12:
             sLo = commands[1];
             sHi = commands[2];
-            qLo = query->m_hi[command - 0x10];
             qHi = query->m_lo[command - 0x10];
+            qLo = query->m_hi[command - 0x10];
             goto split4;
         case 0x20: case 0x21: case 0x22:
             sHi = commands[1];
             sLo = sHi + 1;
-            qLo = query->m_hi[command - 0x20];
             qHi = query->m_lo[command - 0x20];
+            qLo = query->m_hi[command - 0x20];
             commands -= 1;
         split4:
-            off[0] = 0;
-            off[1] = commands[3];
             commands += 4;
+            off[0] = 0;
+            off[1] = commands[-1];
             break;
         case 0x23: case 0x24: case 0x25:
             sLo = commands[1];
             sHi = commands[2];
-            qLo = query->m_hi[command - 0x23];
             qHi = query->m_lo[command - 0x23];
+            qLo = query->m_hi[command - 0x23];
             off[0] = (commands[3] << 8) + commands[4];
             off[1] = (commands[5] << 8) + commands[6];
             commands += 7;
@@ -310,9 +305,8 @@ hkBool hkpMoppModifyVirtualMachine::queryRec(const QueryInt* query, const unsign
     }
 addHit:
     {
-        unsigned k = (query->m_primitiveOffset + key) | (chunkId << 8);
-        hkBool r = m_modifier->shouldTerminalBeRemoved(k, query->m_properties);
-        m_result = r;
-        return r;
+        const unsigned k = (query->m_primitiveOffset + key) | (chunkId << 8);
+        m_result = m_modifier->shouldTerminalBeRemoved(k, query->m_properties);
+        return m_result;
     }
 }

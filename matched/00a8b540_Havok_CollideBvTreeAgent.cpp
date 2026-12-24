@@ -1,4 +1,5 @@
-// STATUS: 63.4% structure matches (aabb cache, memory check, fast+sorted update paths); register/stack-slot allocation differs in the sorted-merge path (out ptr not in edi) and spill slots
+// STATUS: MATCH
+// NOTE: both update paths are inlined helpers like 00a8e0f0 and 00a8e630; no filler
 // FLAGS: /O2 /Gy
 // Havok 4.5 hkBvTreeAgent::prepareCollisionPartnersProcess: query the bv tree with the (cached) aabb of A, then
 // update the child agents, either in place (m_useFastUpdate) or by merging with the sorted hit list.
@@ -48,6 +49,8 @@ template <typename T> struct hkArray {
   __forceinline ~hkArray() { releaseMemory(); }
   T* begin() { return m_data; }
   T* end() { return m_data + m_size; }
+  const T* begin() const { return m_data; }
+  const T* end() const { return m_data + m_size; }
   int getSize() const { return m_size; }
   __forceinline void reserve(int n) {
     int cap = getCapacity();
@@ -185,6 +188,7 @@ struct hkpCollisionDispatcher {
   unsigned char m_agent2Types[32][32];       // 0x194
   unsigned char m_agent2TypesPred[32][32];   // 0x594
   AgentFuncs m_agent2Func[64];                // 0x994
+  __forceinline int getAgentType(int ta, int tb, hkBool p) const { const unsigned char (*t)[32] = p ? m_agent2TypesPred : m_agent2Types; return t[ta][tb]; }
   hkpCollisionAgent* getNewCollisionAgent(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpContactMgr* mgr) const;
 };
 struct hkpCollisionFilter {
@@ -196,14 +200,13 @@ struct hkpCollisionInput {
   hkReal m_tolerance;
   const hkpCollisionFilter* m_filter;
   int pad_c;
-  char m_createPredictiveAgents;
+  hkBool m_createPredictiveAgents;
 };
 struct hkpProcessCollisionInput : hkpCollisionInput {};
 __forceinline hkpCollisionAgent* hkpCollisionDispatcher::getNewCollisionAgent(const hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& input, hkpContactMgr* mgr) const {
   int ta = a.m_shape->m_type; int tb = b.m_shape->m_type;
-  const unsigned char (*t)[32] = input.m_createPredictiveAgents ? m_agent2TypesPred : m_agent2Types;
-  int idx = t[ta][tb];
-  return m_agent2Func[idx].m_createFunc(a, b, input, mgr);
+  CreateFunc f = m_agent2Func[getAgentType(ta, tb, input.m_createPredictiveAgents)].m_createFunc;
+  return f(a, b, input, mgr);
 }
 struct hkpNullAgent { static hkpCollisionAgent* getNullAgent(); };   // 0xa96520
 
@@ -252,6 +255,102 @@ static __forceinline void createPartner(hkpBvAgentEntryInfo* out, const hkpShape
   out->m_key = *keyIt;
 }
 
+static __forceinline void fastUpdate(hkArray<hkpBvAgentEntryInfo>& partners, const hkArray<hkpShapeKey>& hitList, const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, hkpContactMgr* mgr, hkCollisionConstraintOwner& constraintOwner, ChildBody& modB) {
+  {
+    hkpBvAgentEntryInfo* itr = partners.begin();
+    hkpBvAgentEntryInfo* end = partners.end();
+    const hkpShapeKey* keyIt = hitList.begin();
+    const hkpShapeKey* keyEnd = hitList.end();
+    for (; itr != end; itr++) {
+      if (keyIt != keyEnd && itr->m_key == *keyIt) {
+        keyIt++;
+        continue;
+      }
+      for (keyIt = hitList.begin(); keyIt != keyEnd; keyIt++) {
+        if (itr->m_key == *keyIt) { keyIt++; goto next; }
+      }
+      itr->m_collisionAgent->cleanup(constraintOwner);
+      partners.removeAtAndCopy(int(itr - partners.begin()));
+      itr--;
+      end--;
+next:;
+    }
+  }
+  const hkpShapeContainer* container = modB.m_container;
+  if (hitList.getSize() != partners.getSize()) {
+    hkpBvAgentEntryInfo* itr = partners.begin();
+    hkpBvAgentEntryInfo* end = partners.end();
+    const hkpShapeKey* keyIt = hitList.begin();
+    const hkpShapeKey* keyEnd = hitList.end();
+    for (; keyIt != keyEnd; keyIt++, itr++) {
+      if (itr != end && itr->m_key == *keyIt) continue;
+      int index = int(keyIt - hitList.begin());
+      itr = partners.expandAt(index, 1);
+      hkpShapeKey key = *keyIt;
+      hkpCdBody& cb = modB.m_body;
+      cb.m_shape = modB.m_container->getChildShape(key, modB.m_buffer);
+      cb.m_shapeKey = key;
+      hkpCollisionAgent* agent;
+      if (input.m_filter->isCollisionEnabled(input, bodyA, bodyB, *container, *keyIt)) {
+        agent = input.m_dispatcher->getNewCollisionAgent(bodyA, cb, input, mgr);
+      } else {
+        agent = hkpNullAgent::getNullAgent();
+      }
+      itr->m_collisionAgent = agent;
+      itr->m_key = *keyIt;
+      end = partners.end();
+    }
+  }
+}
+static __forceinline void appendPartner(hkpBvAgentEntryInfo*& out, const hkpShapeKey*& keyIt,
+                                         const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input,
+                                         hkpContactMgr* mgr, ChildBody& modB, const hkpShapeContainer* container) {
+  hkpShapeKey key = *keyIt;
+  hkpCdBody& cb = modB.m_body;
+  cb.m_shape = modB.m_container->getChildShape(key, modB.m_buffer);
+  cb.m_shapeKey = key;
+  if (input.m_filter->isCollisionEnabled(input, bodyA, bodyB, *container, *keyIt)) {
+    out->m_collisionAgent = input.m_dispatcher->getNewCollisionAgent(bodyA, cb, input, mgr);
+  } else {
+    out->m_collisionAgent = hkpNullAgent::getNullAgent();
+  }
+  out->m_key = *keyIt;
+  ++out;
+  ++keyIt;
+}
+static __forceinline void sortedUpdate(hkArray<hkpBvAgentEntryInfo>& partners, const hkArray<hkpShapeKey>& hitList, const hkpCdBody& bodyA, const hkpCdBody& bodyB, const hkpCollisionInput& input, hkpContactMgr* mgr, hkCollisionConstraintOwner& constraintOwner, ChildBody& modB) {
+  hkpBvAgentEntryInfo* itr = partners.begin();
+  hkpBvAgentEntryInfo* end = partners.end();
+  const hkpShapeKey* keyIt = hitList.begin();
+  const hkpShapeKey* keyEnd = hitList.end();
+  hkLocalArray<hkpBvAgentEntryInfo> result(hitList.getSize());
+  result.setSize(hitList.getSize());
+  const hkpShapeContainer* container = modB.m_container;
+  hkpBvAgentEntryInfo* out = result.begin();
+  while (itr != end && keyIt != keyEnd) {
+    if (*keyIt == itr->m_key) {
+      *out = *itr;
+      ++out;
+      ++itr;
+      ++keyIt;
+      continue;
+    }
+    if (*keyIt < itr->m_key) {
+      appendPartner(out, keyIt, bodyA, bodyB, input, mgr, modB, container);
+      continue;
+    }
+    if (itr->m_collisionAgent) itr->m_collisionAgent->cleanup(constraintOwner);
+    ++itr;
+  }
+  while (itr != end) {
+    if (itr->m_collisionAgent) itr->m_collisionAgent->cleanup(constraintOwner);
+    ++itr;
+  }
+  while (keyIt != keyEnd) {
+    appendPartner(out, keyIt, bodyA, bodyB, input, mgr, modB, container);
+  }
+  partners = result;
+}
 struct hkBvTreeAgent {
   void* m_vtable;
   int pad_4;
@@ -275,8 +374,9 @@ void hkBvTreeAgent::prepareCollisionPartnersProcess(const hkpCdBody& bodyA, cons
     hkReal halfTol = hkReal(input.m_tolerance * 0.5);
     bodyA.m_shape->getAabb(bTa, halfTol + input.m_tolerance, aabb);
     if (m_useAabbCaching) {
-      if (m_cachedAabb.contains(aabb)) return;
-      m_cachedAabb = aabb;
+      hkAabb& cached = m_cachedAabb;
+      if (cached.contains(aabb)) return;
+      cached = aabb;
     }
   }
 
@@ -299,76 +399,9 @@ void hkBvTreeAgent::prepareCollisionPartnersProcess(const hkpCdBody& bodyA, cons
   modB.m_container = shapeContainer;
 
   if (m_useFastUpdate) {
-    hkpContactMgr* mgr = m_contactMgr;
-    hkArray<hkpBvAgentEntryInfo>& partners = m_collisionPartners;
-    {
-      hkpBvAgentEntryInfo* end = partners.end();
-      hkpBvAgentEntryInfo* itr = partners.begin();
-      hkpShapeKey* hit = hitList.begin();
-      hkpShapeKey* hitEnd = hitList.end();
-      for (; itr != end; itr++) {
-        if (hit != hitEnd && itr->m_key == *hit) { hit++; continue; }
-        for (hit = hitList.begin(); hit != hitEnd; hit++) {
-          if (itr->m_key == *hit) goto found;
-        }
-        itr->m_collisionAgent->cleanup(constraintOwner);
-        partners.removeAtAndCopy(int(itr - partners.begin()));
-        itr--;
-        end--;
-        continue;
-found:
-        hit++;
-      }
-    }
-    const hkpShapeContainer* container = modB.m_container;
-    if (hitList.getSize() != partners.getSize()) {
-      hkpBvAgentEntryInfo* itr = partners.begin();
-      hkpBvAgentEntryInfo* end = partners.end();
-      hkpShapeKey* hitEnd = hitList.end();
-      for (hkpShapeKey* hit = hitList.begin(); hit != hitEnd; hit++, itr++) {
-        if (itr != end && itr->m_key == *hit) continue;
-        int index = int(hit - hitList.begin());
-        itr = partners.expandAt(index, 1);
-        createPartner(itr, hit, bodyA, bodyB, input, mgr, modB, container);
-        end = partners.end();
-      }
-    }
+    fastUpdate(m_collisionPartners, hitList, bodyA, bodyB, input, m_contactMgr, constraintOwner, modB);
   } else {
     hkSort(hitList.begin(), hitList.getSize());
-    hkpContactMgr* mgr = m_contactMgr;
-    hkArray<hkpBvAgentEntryInfo>& partners = m_collisionPartners;
-    hkpBvAgentEntryInfo* itr = partners.begin();
-    hkpBvAgentEntryInfo* end = partners.end();
-    const hkpShapeKey* keyIt = hitList.begin();
-    const hkpShapeKey* keyEnd = hitList.end();
-    hkLocalArray<hkpBvAgentEntryInfo> result(hitList.getSize());
-    result.setSize(hitList.getSize());
-    const hkpShapeContainer* container = modB.m_container;
-    hkpBvAgentEntryInfo* out = result.begin();
-    while (itr != end && keyIt != keyEnd) {
-      if (*keyIt == itr->m_key) {
-        *out = *itr;
-        ++out;
-        ++itr;
-        ++keyIt;
-      } else if (*keyIt < itr->m_key) {
-        createPartner(out, keyIt, bodyA, bodyB, input, mgr, modB, container);
-        ++out;
-        ++keyIt;
-      } else {
-        if (itr->m_collisionAgent) itr->m_collisionAgent->cleanup(constraintOwner);
-        ++itr;
-      }
-    }
-    while (itr != end) {
-      if (itr->m_collisionAgent) itr->m_collisionAgent->cleanup(constraintOwner);
-      ++itr;
-    }
-    while (keyIt != keyEnd) {
-      createPartner(out, keyIt, bodyA, bodyB, input, mgr, modB, container);
-      ++out;
-      ++keyIt;
-    }
-    m_collisionPartners = result;
+    sortedUpdate(m_collisionPartners, hitList, bodyA, bodyB, input, m_contactMgr, constraintOwner, modB);
   }
 }
