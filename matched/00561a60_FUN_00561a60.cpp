@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Copies an array of 8-byte records.
+// NAME: Array8_CopyFrom_00561a60
 // FUN_00561a60 (00561a60)
 extern "C" void* __cdecl f_4010e1(unsigned int bytes, void* tag);
 extern "C" void __stdcall f_466680(void* p, void* pool);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the common part of an object: its marks and its place.
+// NAME: Elemental::Element::Load
 struct Table;
 extern Table* DAT_012799bc;
 extern const float g_zero;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Probably: brings the camera up to date and then lets it do its drawing.
+// NAME: Elemental::Camera::Vf28_UpdateAndDraw
 // FUNCTION: 0053d120
 struct Obj {
   virtual void s0();

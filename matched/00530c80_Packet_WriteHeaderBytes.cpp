@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds one part, such as the place or the colour of a corner point, to the description of a vertex format.
+// NAME: VertexFormat_AddElement
 struct Header {
     unsigned short start, offset;
     unsigned char type, reserved, first, second;

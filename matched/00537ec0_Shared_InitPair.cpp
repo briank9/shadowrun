@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xm2_0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates a tree entry with copies of two texts, a name and its value.
+// NAME: TextTreeNode_InitPair
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds a single number to a group of shader parameters.
+// NAME: ParameterScope::AddFloat
 struct Entry {
   unsigned short index;
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Compares two textures by their file names, for sorting a list of textures.
+// NAME: Texture_CompareByName
 #include <string.h>
 #pragma intrinsic(strcmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

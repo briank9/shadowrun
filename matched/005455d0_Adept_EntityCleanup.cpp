@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys the common part of an object that has a place in the world.
+// NAME: Elemental::Element::~Element
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

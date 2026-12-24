@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Changes the size of an array of 8-byte records and keeps a given number of old entries.
+// NAME: Array8_ResizeKeepSome_005517a0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

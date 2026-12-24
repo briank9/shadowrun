@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Rendering] Takes the picture of the screen as the first render target.
+// NAME: Elemental::RenderTargetManager::AcquireBackBuffer
 // Elemental::RenderTargetManager::vf00: calls slot 15 (+0x3c) of the global render device with (0, 0, array_08 + 4).
 // The slot is loaded through a cast function pointer after the join `d = d ? d : d;` (cl then keeps the
 // add before the vtable load, as in the original).

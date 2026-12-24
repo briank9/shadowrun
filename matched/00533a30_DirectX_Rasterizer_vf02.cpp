@@ -1,5 +1,7 @@
 // STATUS: MATCH (one of two reads goes through a __restrict local, so cl does not reuse the first load; wording may differ)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Releases the vertex buffers that are filled anew in every frame.
+// NAME: DirectX::Rasterizer::ReleaseResources
 // DirectX::Rasterizer::vf02: virtual flush (slot 9), then releases the four refcounted resources held in every
 // entry of the owned map (the last reference goes onto the lock-free free list), then clears the map.
 #define _SECURE_SCL 0

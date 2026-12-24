@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Checks whether a ball touches at least one ball of a list.
+// NAME: SphereList_Intersects
 extern const float g_fB;
 
 struct Vec3 {

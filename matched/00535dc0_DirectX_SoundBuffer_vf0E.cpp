@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Probably: marks one free voice of a sound buffer as active, or only the first one, depending on the marks of the buffer.
+// NAME: DirectX::SoundBuffer::ActivateVoice
 struct Entry {
   char pad[0x1c];
   bool active;

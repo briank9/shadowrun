@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a fixed vertex buffer.
+// NAME: DirectX::StaticVB::StaticVB_00538b60
 // StaticVB 5-arg ctor overload: same body as 00538ad0, creates through device slot 0x78 (a, size, b, c, &handle).
 // 0x536650) has an empty ctor; handle +4 and refcount +8 are set in the StaticVB body; the VB creates itself through device vtable slot 0x7c (size, usage, pool, &handle).
 struct Device {

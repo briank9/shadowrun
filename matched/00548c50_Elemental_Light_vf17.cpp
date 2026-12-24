@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Updates the place of a light and, for a projector, the way its picture is thrown.
+// NAME: Elemental::Light::UpdatePlace
 #include <math.h>
 
 struct Vec3 { float x, y, z; };

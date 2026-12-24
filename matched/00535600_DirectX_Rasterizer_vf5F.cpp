@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Checks whether the graphics card can use textures of a given format.
+// NAME: DirectX::Rasterizer::IsTextureFormatSupported
 struct CreationParameters { int adapter, type; void* window; unsigned flags; };
 struct SurfaceDesc { int format; int data[7]; };
 

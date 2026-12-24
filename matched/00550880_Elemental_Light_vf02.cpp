@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves a light: colour, distances, cone, flickering and pictures.
+// NAME: Elemental::Light::Save
 // Elemental::Light::vf02: base serialize, then (current data version) stream every light field.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

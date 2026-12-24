@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Loads a texture from a picture file that is already in memory.
+// NAME: DirectX::Rasterizer::LoadTextureFromMemory
 struct Image {
     virtual void f0();
     virtual void f1();

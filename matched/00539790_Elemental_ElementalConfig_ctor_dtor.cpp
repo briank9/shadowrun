@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Destroys the global.config settings.
+// NAME: Elemental::ElementalConfig::~ElementalConfig
 // Elemental::ElementalConfig destructor: four handle-reference members (+0x60..+0x6c), then the base destructor.
 struct TableRef {
   unsigned h;

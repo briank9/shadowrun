@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Counts a user of the Elemental part of the engine off and closes it after the last one.
+// NAME: ElementalLibrary_ReleaseUser
 // Subsystems_ShutdownAll: drops the init refcount; on the last release calls every subsystem shutdown routine,
 // deletes the global buffer pair object, restores a saved global, and returns the remaining count.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

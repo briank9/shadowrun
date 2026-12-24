@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Releases one render target or all of them.
+// NAME: Elemental::RenderTargetManager::ReleaseTargets
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct Obj {
   int pad[3];

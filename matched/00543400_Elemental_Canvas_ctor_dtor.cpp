@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a canvas from the common object store.
+// NAME: Elemental::Canvas::Create
 void* operator new(unsigned int size, int pool);
 void operator delete(void* p, int pool);
 namespace Elemental {

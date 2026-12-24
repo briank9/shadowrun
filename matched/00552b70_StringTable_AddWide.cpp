@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds a text to a group of shader parameters.
+// NAME: ParameterScope::AddText
 // StringTable_AddWide: thiscall(owner, key, str), ret 0xc. Reserves (len+1) wchar slots in the owner's string pool
 // (0x558880), records the first slot index, bumps the count and copies the string into owner->pool_264 + idx*16.
 #include <stddef.h>

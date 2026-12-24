@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Works out how brightly a light shines on an object, to pick the most important lights.
+// NAME: Elemental::Light::GetBrightnessOnObject_0054cc70
 #include <math.h>
 struct Vec3 {
     float x, y, z;

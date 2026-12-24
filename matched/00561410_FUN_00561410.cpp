@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Locks a sorted tree, looks up a key and keeps the tree locked while the result is in use.
+// NAME: LockedTree_FindGuard_00561410
 struct Lock {
     int data[6];
     void __thiscall enter();

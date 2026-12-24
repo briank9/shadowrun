@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the material for drawing shadows with a mask texture, loading it the first time.
+// NAME: Elemental::ElementalConfig::GetShadowCookieMaterial
 struct Pair { int a, b; Pair(const Pair& p) : a(p.a), b(p.b) {} };
 struct Obj { int pad; unsigned id; };
 Obj* Find(Pair p);

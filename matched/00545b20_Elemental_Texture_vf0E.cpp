@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gives the texture to a parameter of a shader, in the best version that is loaded.
+// NAME: Elemental::BaseTexture::BindToShader
 void FPStateSaver_ctor(int a, int b, int c);
 
 struct Info {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Sets up an empty sorted tree.
+// NAME: Tree_InitEmpty_005644e0
 struct ListNodeB {
     ListNodeB* link0;
     ListNodeB* link4;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a fixed index buffer.
+// NAME: DirectX::StaticIB::StaticIB_00536730
 // StaticIB 4-arg overload (a, count, usage, pool), ret 0x10: device slot 0x84, counter bumped unconditionally. Same family as StaticVB (00538ad0): base
 // DeferredDeleteable (handle +4, ref +8), index count +0xc, usage +0x10, word +0x14. Slot 0x88 is the 3-arg ctor (00536690).
 struct Device {

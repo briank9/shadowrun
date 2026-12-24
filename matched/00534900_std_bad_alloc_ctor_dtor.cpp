@@ -1,5 +1,7 @@
 // STATUS: MATCH (volatile param a: any volatile access in the function turns off stack packing, so each bad_alloc temp gets its own slot)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Creates the drawing layer and starts Direct3D 9 when asked to.
+// NAME: DirectX::Rasterizer::Rasterizer
 // DirectX::Rasterizer ctor: two `new` tree holders (head node via _Buynode) + D3D create/AddRef.
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

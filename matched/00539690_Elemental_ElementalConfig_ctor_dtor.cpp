@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Creates empty global.config settings.
+// NAME: Elemental::ElementalConfig::ElementalConfig
 struct Handle {
     unsigned int lo, hi;
     Handle() : lo(0), hi(0) {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Background job that loads a texture, or takes it from the cache when it is already there.
+// NAME: Texture_LoadJob
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);

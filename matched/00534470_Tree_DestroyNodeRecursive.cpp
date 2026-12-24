@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees all entries with text keys of a part of a sorted tree.
+// NAME: TextTree_EraseSubtree_00534470
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();
 extern int g_heap;

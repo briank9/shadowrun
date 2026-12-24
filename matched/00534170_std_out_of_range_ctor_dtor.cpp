@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xm2_0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes one entry with a text key from a sorted tree and balances the tree again.
+// NAME: TextTree_EraseAt_00534170
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

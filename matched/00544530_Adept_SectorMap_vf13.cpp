@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Calls off all file requests of an object and marks it as not loaded.
+// NAME: Elemental::Element::CancelRequests
 struct RefPtr {
     int* p;
     RefPtr();                                  // 0x00489070

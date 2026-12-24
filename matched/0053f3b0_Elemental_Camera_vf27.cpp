@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Collects everything the camera sees as drawing steps for the next frame.
+// NAME: Elemental::Camera::CollectDrawCommands
 // Elemental::Camera::vf27
 struct Obj;
 struct Item;

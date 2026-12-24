@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds a 4-byte value of the parameter kind 12 to a group of shader parameters.
+// NAME: ParameterScope::AddType12
 struct Entry { int value; char pad[12]; };
 struct Slot { unsigned short index; };
 struct Manager {

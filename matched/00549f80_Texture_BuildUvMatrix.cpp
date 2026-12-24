@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Works out how a picture is moved, turned and scaled on a surface.
+// NAME: TextureMatrix_Build
 #include <math.h>
 
 struct Vec2 { float x, y; };

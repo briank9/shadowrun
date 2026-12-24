@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Fills a 4x4 matrix with sixteen numbers.
+// NAME: Matrix4x4_Set_0053d270
 struct M16 {
   float m[16];
   M16& Set(float a0, float a1, float a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12, float a13, float a14, float a15);

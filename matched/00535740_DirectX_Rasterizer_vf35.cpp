@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates an empty texture on the graphics card.
+// NAME: DirectX::Rasterizer::CreateTexture
 namespace DirectX {
 struct Texture;
 struct Device {

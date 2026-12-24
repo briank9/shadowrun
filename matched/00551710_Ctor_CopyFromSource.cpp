@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets up a group of shader parameters that takes missing values from a parent group.
+// NAME: ParameterScope::Init
 // Ctor_CopyFromSource: __thiscall member with two int args (ret 8). Clears the header fields, stores the source,
 // copies five dwords from it when it is non-null, otherwise falls back to defaults (param_1 + 500 when given),
 // then clears field_0x24, field_0x28, and flag_0xc in a unified tail.

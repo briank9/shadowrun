@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes all entries of a sorted tree and frees the lock that belongs to it.
+// NAME: LockedTree_Destroy_00561f40
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 

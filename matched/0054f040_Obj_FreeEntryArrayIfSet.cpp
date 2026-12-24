@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Frees the list of mask textures of a light.
+// NAME: Elemental::Light::FreeMaskList
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 

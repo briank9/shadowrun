@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets the value of a constant that all shaders are compiled with.
+// NAME: Shader_SetConstantText
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern void* g_allocator;

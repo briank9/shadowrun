@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Rendering] Adds a 4x3 matrix to a group of shader parameters.
+// NAME: ParameterScope::AddMatrix4x3
 struct Entry { unsigned short index; };
 struct Pool {
     char pad[0x264];

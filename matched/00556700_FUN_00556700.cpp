@@ -1,4 +1,6 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), one parameter less than the twin
+// DOES: [Core] Changes the size of an array of groups of four 2-byte numbers and keeps the old entries.
+// NAME: Short4Array_ResizeKeep_00556700
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc2;  // desc 0x01279918
 extern void* g_heap;

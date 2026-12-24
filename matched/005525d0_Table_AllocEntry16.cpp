@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds a value of four numbers to a group of shader parameters.
+// NAME: ParameterScope::AddVector4_005525d0
 struct Vec4 {
     float x, y, z, w;
     Vec4& operator=(const Vec4& rhs) {

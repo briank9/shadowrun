@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Shuts the drawing layer down and lets go of the graphics card.
+// NAME: DirectX::Rasterizer::Shutdown
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

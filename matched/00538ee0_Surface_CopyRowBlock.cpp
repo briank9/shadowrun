@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Saves a part of a fixed vertex buffer.
+// NAME: DirectX::StaticVB::Save
 struct Buffer {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();

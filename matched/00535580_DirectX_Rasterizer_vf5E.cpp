@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Checks whether the graphics card can draw into a picture of a given format.
+// NAME: DirectX::Rasterizer::IsTargetFormatSupported
 struct CreationParameters { int adapter, type; void* window; unsigned flags; };
 struct SurfaceDesc { int format; int data[7]; };
 

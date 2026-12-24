@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets up an empty sorted tree.
+// NAME: Tree_InitEmpty_0055da40
 // Map_InitHeadNode: constructor of an object holding a VS2005 std::_Tree (head node buy + _Init) followed by
 // three zeroed fields; returns this.
 struct Node {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Sets marks of a light and tells the light manager.
+// NAME: Elemental::Light::SetFlags
 struct Obj;
 
 struct Notifier {

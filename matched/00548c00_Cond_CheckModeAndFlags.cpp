@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns whether a projector light casts shadows and has both of its pictures loaded.
+// NAME: Elemental::Light::IsShadowProjectorReady
 struct First {
   int Query();
   unsigned data;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Works out where a point of the world appears on the screen; fails when it is behind the camera.
+// NAME: Elemental::Camera::ProjectPoint
 struct Vec3 { float x, y, z;
     Vec3() {}
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}

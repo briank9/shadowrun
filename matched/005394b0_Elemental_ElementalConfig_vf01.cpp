@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the file global.config: which font, brightness settings and shaders the engine uses as standard.
+// NAME: Elemental::ElementalConfig::Load
 struct Table;
 extern Table* DAT_01279894;
 

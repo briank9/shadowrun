@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the standard texture that is used when a drawn thing names none, loading it the first time.
+// NAME: Elemental::ElementalConfig::GetDefaultTexture
 extern "C" void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();
 extern int g_heap;
 inline void __cdecl operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }

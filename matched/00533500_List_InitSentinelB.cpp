@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // STATUS: MATCH
+// DOES: [Core] Sets up an empty sorted tree.
+// NAME: Tree_InitEmpty_00533500
 struct Node {
   Node* f0;
   Node* f4;

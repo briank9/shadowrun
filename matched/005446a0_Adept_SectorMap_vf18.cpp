@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Notes that the place of an object is up to date and tells the light manager when it moved; second version.
+// NAME: Elemental::Element::UpdatePlaceFromParent
 struct Dispatcher {
   virtual void s0();
   virtual void s1();

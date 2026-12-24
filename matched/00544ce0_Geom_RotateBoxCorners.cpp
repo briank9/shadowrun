@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Checks whether a turned box lies outside, partly or fully inside the field of view.
+// NAME: Frustum_TestBox
 extern const float g_two;                                 // 0xf1b194
 struct Vec3 { float x, y, z; };
 struct Quat { float x, y, z, w; };

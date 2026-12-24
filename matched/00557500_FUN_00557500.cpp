@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the number of entries of an array of 56-byte records, making room when needed.
+// NAME: Array56_SetCount_00557500
 // FUNCTION: 0x00557500
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

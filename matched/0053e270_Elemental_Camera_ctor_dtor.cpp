@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Destroys a camera.
+// NAME: Elemental::Camera::~Camera
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates the empty record of one render target.
+// NAME: RenderTarget_Init
 struct First {
     int data;
     First();

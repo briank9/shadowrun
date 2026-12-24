@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Puts the texture into a texture place of the graphics card, in the best version that is loaded.
+// NAME: Elemental::BaseTexture::Bind
 // FUNCTION: 00545ae0
 struct Dev {
     virtual void s0();

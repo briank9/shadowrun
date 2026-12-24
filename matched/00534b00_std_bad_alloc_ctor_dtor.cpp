@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Returns a buffer with room for changing corner points of a format; takes turns between four buffers per format.
+// NAME: DirectX::Rasterizer::GetDynamicVertexBuffer
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

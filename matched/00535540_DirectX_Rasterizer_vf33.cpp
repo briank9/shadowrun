@@ -1,4 +1,6 @@
 // STATUS: MATCH (real COM-style interface with __stdcall virtual slot 0x41 (vptr/slot regs))
+// DOES: [Rendering] Puts a texture into a texture place of the graphics card; does nothing when it is already there.
+// NAME: DirectX::Rasterizer::SetTexture
 // DirectX::Rasterizer::vf33: thiscall(idx, val). If g_arr[idx] == val return 0; else store it and call the object's vtable slot 0x104 as (obj, idx, val) (stdcall).
 typedef int (__stdcall* SetFn)(void* obj, int idx, int val);
 

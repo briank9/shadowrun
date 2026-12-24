@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Rendering] Clears a render target if it still has to be cleared.
+// NAME: Elemental::RenderTargetManager::ClearIfNeeded
 struct Rect { int l, t, r, b; };
 struct Elem {
   char pad0[0x2c];

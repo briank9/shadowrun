@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Copies the record of one render target.
+// NAME: RenderTarget_CopyRecord
 // Compiler-generated operator= of a 0x98-byte record: two NodeRef[2] arrays (handle resolve + Assign), plain
 // ints/bytes, member-wise floats (fld/fstp), int structs (movq), a game Array<16-byte> with inline new[]/bad_alloc.
 #include <new>

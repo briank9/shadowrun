@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys a fixed index buffer.
+// NAME: DirectX::StaticIB::~StaticIB
 struct Queue {
     virtual void v0();
     virtual void v1();

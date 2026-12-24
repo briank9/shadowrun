@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Lights] Copies a light, into a new light or into a given one.
+// NAME: Elemental::Light::Clone
 // Copy a light into an existing destination or a newly allocated light.
 // Reconnect unresolved resources and copy the optional light shaft separately.
 #include <new>

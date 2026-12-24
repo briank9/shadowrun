@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Creates the sound mixer with two channels.
+// NAME: DirectX::Mixer::Mixer
 struct Node;
 struct NodeList {
   int al;

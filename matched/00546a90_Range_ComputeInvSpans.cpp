@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Prepares the values for how a light gets weaker with distance and to its side.
+// NAME: Elemental::Light::UpdateFalloffFactors
 extern const float g_rangeEps;
 
 struct Range {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a texture for depth values that can be drawn into.
+// NAME: Elemental::RenderTargetManager::CreateDepthTexture
 // Elemental::RenderTargetManager::vf0A: create a DX texture render target (w, h, fmt), wrap it in a Texture.
 int __cdecl AssertFail(const char* msg);                // 0x4811e0
 extern const char s_badSize[];                          // 0xf28048

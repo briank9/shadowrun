@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies the values of a surroundings picture for reflections.
+// NAME: Elemental::EnvMap::CopyFrom
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

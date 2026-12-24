@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds the entry of a text key in a sorted tree, or creates an empty one.
+// NAME: TextTree_FindOrCreate_00538580
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

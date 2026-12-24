@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::map<int,T> find(key) from the real <xtree>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds an entry of a sorted tree by its key.
+// NAME: Tree_Find_00559c50
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

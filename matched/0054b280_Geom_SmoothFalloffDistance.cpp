@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns how strong a spot light is at a point, from the angle to its direction.
+// NAME: Elemental::Light::GetConeFalloff
 #include <math.h>
 __forceinline float Pad(float a) { float q = a; return q; }
 struct Vec3 {

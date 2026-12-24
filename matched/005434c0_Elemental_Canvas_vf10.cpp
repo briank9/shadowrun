@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws the collected drawing steps of a canvas again when there are any.
+// NAME: Elemental::Canvas::Redraw
 namespace Elemental {
 struct Surface {
     virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();

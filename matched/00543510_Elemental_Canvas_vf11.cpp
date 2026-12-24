@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Lets the camera of a canvas collect its drawing steps and draws them into the render target.
+// NAME: Elemental::Canvas::Render
 namespace Elemental {
 struct Surface {
     virtual void vf00(); virtual void Begin(); virtual void vf02(); virtual void vf03();

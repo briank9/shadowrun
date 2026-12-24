@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Turns a position with a rotation into a matrix.
+// NAME: Transform_ToMatrix
 extern const float g_two;
 struct Vec3 {
     float x, y, z;

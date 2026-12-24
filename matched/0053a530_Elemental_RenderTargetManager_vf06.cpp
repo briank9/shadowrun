@@ -1,4 +1,6 @@
 // STATUS: MATCH - second read goes through a __restrict local, so cl does not reuse the first load
+// DOES: [Rendering] Fills a render target with one colour.
+// NAME: Elemental::RenderTargetManager::FillColor
 #define V10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); \
   virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 

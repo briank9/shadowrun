@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Opens a part of a fixed vertex buffer for writing.
+// NAME: DirectX::StaticVB::Lock
 struct IndexBuffer {
     virtual void vf0();
     virtual void vf1();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates an empty texture with width, height and depth.
+// NAME: Elemental::RenderTargetManager::CreateTexture
 int Stub_ReturnZero(const wchar_t* msg);               // 0x4811e0
 void* Texture_Alloc(unsigned size);                    // 0x568e60
 

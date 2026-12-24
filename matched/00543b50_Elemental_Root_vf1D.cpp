@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws all objects in a group object.
+// NAME: Elemental::Root::Draw
 // Elemental::Root::vf1D
 struct Obj;
 struct Ctx;

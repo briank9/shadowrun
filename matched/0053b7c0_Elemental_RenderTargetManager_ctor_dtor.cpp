@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys the store of render targets.
+// NAME: Elemental::RenderTargetManager::~RenderTargetManager
 extern void* g_heap;
 extern void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 namespace Elemental {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns how strong a light is at a point, from its distance and the angle to its direction.
+// NAME: Elemental::Light::GetFalloff
 #include <math.h>
 
 struct Vec3 {

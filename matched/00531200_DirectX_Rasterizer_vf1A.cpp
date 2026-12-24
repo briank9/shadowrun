@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Tells the graphics card that all drawing of a scene is done.
+// NAME: DirectX::Rasterizer::EndScene
 struct Buffer;
 extern Buffer* g_buffer;
 extern int g_width, g_height;

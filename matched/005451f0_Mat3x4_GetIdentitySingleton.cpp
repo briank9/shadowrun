@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE
+// DOES: [Math] Returns the matrix for no movement and no rotation.
+// NAME: Matrix4x3_Identity
 extern unsigned int g_identInitFlags;
 extern float g_identMatrix[12];
 

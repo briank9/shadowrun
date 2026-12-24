@@ -1,5 +1,7 @@
 // STATUS: MATCH (const Elem8* src hoisted, int a/float b with operator=, count=0 in else)
 // FLAGS: /O2 /Gy
+// DOES: [Core] Copies an array of 8-byte records.
+// NAME: Array8_CopyFrom_00561700
 // FUNCTION: 00561700
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

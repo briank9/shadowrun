@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Creates a fixed vertex buffer without memory on the graphics card.
+// NAME: DirectX::StaticVB::CreateEmpty
 #include <new>
 extern void *g_bufferHeap;
 void *__stdcall Mem_AllocWithTlsHeap(unsigned size, void *heap);

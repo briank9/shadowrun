@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Adds a value of three numbers to a group of shader parameters.
+// NAME: ParameterScope::AddVector3_00552640
 struct Vec3 {
   float x, y, z;
 };

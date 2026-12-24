@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the material for drawing only the depth of things, loading it the first time.
+// NAME: Elemental::ElementalConfig::GetDepthMaterial
 struct Pair { int a, b; Pair(const Pair& p) : a(p.a), b(p.b) {} };
 struct Obj { int pad; unsigned id; };
 Obj* Find(Pair p);

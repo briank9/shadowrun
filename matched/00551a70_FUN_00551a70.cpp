@@ -1,6 +1,8 @@
 // STATUS: MATCH (second capacity read goes through a __restrict local (cl does not reuse the first load), capacity stored once after both arms)
 // FUNCTION: 00551a70
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Sets the number of entries of an array of 8-byte records, making room when needed.
+// NAME: Array8_SetCount_00551a70
 
 extern void* g_heap_011e86d8;
 extern char g_tag_1279918[];

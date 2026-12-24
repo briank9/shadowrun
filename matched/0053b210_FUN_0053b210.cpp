@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Fills an array of 16-byte records from a block of memory.
+// NAME: Array16_AssignBlock_0053b210
 struct AllocDesc0053b210 { int x; };
 extern AllocDesc0053b210 g_desc_0053b210;
 extern void* g_heap_0053b210;

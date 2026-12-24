@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a surroundings picture for reflections.
+// NAME: Elemental::EnvMap::EnvMap
 namespace Elemental {
 struct EnvMapBase {
     char pad[0x14c];

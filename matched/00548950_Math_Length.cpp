@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Creates a turned box from a matrix and half sizes.
+// NAME: OrientedBox_FromMatrix
 #include <math.h>
 
 struct Vec3 { float x, y, z; };

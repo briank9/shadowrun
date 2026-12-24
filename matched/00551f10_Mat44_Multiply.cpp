@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Multiplies a 4x3 matrix with a 4x4 matrix.
+// NAME: Matrix4x3_MultiplyBy4x4
 struct Mat43 { float m[4][3]; };
 struct Mat44 {
     float m[4][4];

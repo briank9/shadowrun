@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Registers the class Elemental::ElementalConfig so that it can be created by name and sets up its standard values.
+// NAME: Elemental::ElementalConfig::RegisterClass
 #include <new>
 #include <string.h>
 #pragma intrinsic(memset)

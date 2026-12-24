@@ -1,5 +1,7 @@
 // STATUS: MATCH (198/198 bytes)
 // FLAGS: /O2 /Gy
+// DOES: [Core] Changes the size of an array of 8-byte records and keeps the old entries.
+// NAME: Array8_ResizeKeep_005610c0
 #include <stddef.h>
 struct AllocTag { char dummy; };
 extern AllocTag g_allocTag_11e86e0;

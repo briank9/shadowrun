@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Finds the first entry of a sorted tree whose text key is not smaller than a given one.
+// NAME: TextTree_LowerBound_005374b0
 extern "C" int __cdecl strcmp(const char*, const char*);
 struct Node {
     Node *left, *parent, *right;

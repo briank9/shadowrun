@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::map<int,T> operator[] from the real <xtree>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds the entry of a key in a sorted tree, or creates an empty one.
+// NAME: Tree_FindOrCreate_005643d0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

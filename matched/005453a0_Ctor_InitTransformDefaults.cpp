@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates the common part of an object that has a place in the world.
+// NAME: Elemental::Element::Element
 struct Vec3 {
     float x, y, z;
     Vec3() {}

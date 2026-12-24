@@ -1,6 +1,8 @@
 // FUNCTION: 0x00544900
 // STATUS: MATCH (live __declspec(align(16)) local under /O2 /Gy triggers and esp,-16 frame)
 // FLAGS: /O2 /Gy
+// DOES: [Core] Updates the place of an object unless something else controls it.
+// NAME: Element_UpdateIfIdle
 struct ObjUpd {
     virtual void s0();
     virtual void s1();

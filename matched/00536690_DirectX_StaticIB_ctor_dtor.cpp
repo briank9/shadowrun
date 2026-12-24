@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a fixed index buffer.
+// NAME: DirectX::StaticIB::StaticIB_00536690
 // DirectX::StaticIB::StaticIB(count, usage, pool): thiscall, ret 0xc. Same family as StaticVB (00538ad0): base
 // DeferredDeleteable (handle +4, ref +8), index count +0xc, usage +0x10, word +0x14; creates through device slot 0x88.
 struct Device {

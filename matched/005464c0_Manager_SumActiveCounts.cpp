@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Adds up the memory that all loaded textures use.
+// NAME: Texture_GetTotalMemory
 #define _SECURE_SCL 0
 #include <set>
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);

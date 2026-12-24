@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Runs after a file was loaded; tells the object when all of its files are there.
+// NAME: Element_OnFileLoaded
 struct Helper { bool Test(); };
 struct Sys {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();

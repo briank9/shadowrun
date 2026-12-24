@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Changes a further file of a light and loads it at once.
+// NAME: Elemental::Light::SetExtraResource
 struct TestNode { char pad_0[0xc]; long rc; void vf07(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct HandleEntry { TestNode* obj; unsigned tag; };

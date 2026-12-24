@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds a block of data to a group of shader parameters.
+// NAME: ParameterScope::AddBlock
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
 struct Vec4 { float x, y, z, w; };
 struct Entry { unsigned short index; };

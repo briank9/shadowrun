@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Updates the place of the camera and of everything fixed to it.
+// NAME: Elemental::Camera::UpdatePlaces
 // Elemental::Camera::vf17(flags): refresh the local matrix from the pending one, then world = local * parent world
 // (or world = local without a parent), then forward vf17 to every child.
 struct Mat3x4 {

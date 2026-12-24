@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Saves a texture as a picture file.
+// NAME: DirectX::Rasterizer::SaveTexture
 struct Buffer {
     virtual long __stdcall Query();
     virtual long __stdcall AddRef();

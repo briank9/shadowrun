@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Adds a value of two numbers to a group of shader parameters.
+// NAME: ParameterScope::AddVector2_005529e0
 struct Pair { int a; int b; };
 struct Entry { Pair p; char pad[8]; };
 struct Slot { unsigned short index; };

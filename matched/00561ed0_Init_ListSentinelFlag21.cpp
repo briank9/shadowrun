@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets up an empty sorted tree with a lock against use by two threads at once.
+// NAME: LockedTree_Init_00561ed0
 struct Node {
     Node* left;
     Node* parent;

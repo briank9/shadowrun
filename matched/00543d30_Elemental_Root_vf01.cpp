@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a group object with all objects in it.
+// NAME: Elemental::Root::Load
 struct Table;
 extern Table* DAT_012799b8;
 extern void* DAT_012799bc;

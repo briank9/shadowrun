@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds a whole number to a group of shader parameters.
+// NAME: ParameterScope::AddInt
 struct Entry { int value; char pad[12]; };
 struct Slot { unsigned short index; };
 struct Manager {

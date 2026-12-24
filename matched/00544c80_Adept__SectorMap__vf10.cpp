@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Takes an object out of the group that holds it.
+// NAME: Elemental::Element::RemoveFromParent
 struct Obj {
   virtual void v0();
   virtual void v1();

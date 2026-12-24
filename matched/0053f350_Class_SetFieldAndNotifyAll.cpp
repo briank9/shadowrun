@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Sets the zoom of the camera for all of its views.
+// NAME: Elemental::Camera::SetZoom
 struct Record {
     char pad[0x40];
     float field40;

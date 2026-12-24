@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Checks whether at least one field of view of a list can see a thing.
+// NAME: ViewList_IsVisible
 struct Entry {
     char data[0x30];
 };

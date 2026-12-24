@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Chooses the vertex buffer for the next drawing; does nothing without a buffer.
+// NAME: DirectX::Rasterizer::SetVertexStream
 typedef unsigned (__thiscall *RenderFn)(void* self, void* o, unsigned a, unsigned b, unsigned c, unsigned d);
 
 extern int g_tab_796f0[];

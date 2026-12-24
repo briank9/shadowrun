@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xm2_0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates an entry with a text key for a sorted tree.
+// NAME: TextTree_NewNode_00538070
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

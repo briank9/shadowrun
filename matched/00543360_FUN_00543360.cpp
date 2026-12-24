@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E24)
+// DOES: [Rendering] Creates a canvas, which draws the view of a camera into a render target.
+// NAME: Elemental::Canvas::Canvas
 // Derived ctor: base ctor out of line; the stores before the vptr store belong to a novtable middle class (its ctor
 // BODY, in asm order: an init list would follow declaration order), the rest are the derived ctor body (ref form).
 struct Base {

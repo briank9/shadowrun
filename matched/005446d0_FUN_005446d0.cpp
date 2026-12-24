@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x005446d0
 // FLAGS: /O2 /Ob2 /Gy /arch:SSE2
+// DOES: [Rendering] Checks whether a ball lies outside, partly or fully inside the field of view.
+// NAME: Frustum_TestSphere
 
 #include <math.h>
 

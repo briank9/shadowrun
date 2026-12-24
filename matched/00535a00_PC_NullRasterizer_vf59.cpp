@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Chooses the picture and the depth picture that are drawn into from now on.
+// NAME: DirectX::Rasterizer::SetRenderTarget
 // FILLER: no-code knob: PRI only puts a barrier behind a test; it makes no code of its own and only settles the registers.
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)

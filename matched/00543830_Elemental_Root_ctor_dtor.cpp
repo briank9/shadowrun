@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a group object and lets go of the objects in it.
+// NAME: Elemental::Root::~Root
 // Elemental::Root destructor: notify every live handle in the slot array (vtable slot 7), free the array
 // (member dtor), then the out-of-line base destructor (0x5455d0).
 struct Item {

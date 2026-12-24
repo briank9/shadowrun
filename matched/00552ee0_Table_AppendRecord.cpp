@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Adds a list of numbers to a group of shader parameters.
+// NAME: ParameterScope::AddFloatArray
 #include <string.h>
 
 struct Record { unsigned values[4]; };

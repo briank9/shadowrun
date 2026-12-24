@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Adds an object to the things that the camera draws.
+// NAME: Elemental::Camera::AddDrawnObject
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Collects all textures that are loaded at present.
+// NAME: Texture_CollectLoaded
 // Under the registry lock, walk its std::set-style tree, resolve each handle and append every live object whose
 // tree node is under g_root and whose +0x44 field is set to the caller's Array<Obj*>; returns the count.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);

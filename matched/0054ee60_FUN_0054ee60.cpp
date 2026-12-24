@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Copies the list of mask textures of a light.
+// NAME: LightMaskList_CopyFrom
 // FUNCTION: 0054ee60
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

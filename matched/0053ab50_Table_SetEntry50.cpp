@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Sets the size and the viewing values for one part of a divided screen.
+// NAME: Elemental::RenderTargetManager::SetView
 struct Entry50 {
   char pad_0[0x18];
   int f18;

@@ -1,5 +1,7 @@
 // STATUS: MATCH (real VS2005 map::operator[]; copy ctor body visible+noinline so the temp dtor is elided)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds the entry of a key in a sorted tree, or creates an empty one.
+// NAME: Tree_FindOrCreate_0055dab0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Gives the textures of a render target to the shaders that read them.
+// NAME: Elemental::RenderTargetManager::BindTextures
 struct Rec;
 struct HandleEntry { Rec* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

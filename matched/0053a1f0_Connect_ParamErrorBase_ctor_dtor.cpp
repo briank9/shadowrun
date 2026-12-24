@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the table with the names of additional shader parameters, loading it the first time.
+// NAME: Elemental::ElementalConfig::GetParameterTable
 // Connect::ParamErrorBase::ctor_dtor (0x53a1f0): resolves the cached handle at +0x78; if stale and the resource
 // id at +0x58 is set, loads it with an error-log local (0x6618-byte ErrorLog, see 0053a000) and re-caches the handle.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

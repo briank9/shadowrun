@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a texture that can be drawn into.
+// NAME: Elemental::RenderTargetManager::CreateColorTexture
 // Elemental::RenderTargetManager::vf09: create a DX texture render target (w, h, fmt, usage), wrap it in a Texture.
 int __cdecl AssertFail(const char* msg);                // 0x4811e0
 extern const char s_badSize[];                          // 0xf28048

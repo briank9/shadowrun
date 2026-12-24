@@ -1,4 +1,6 @@
 // STATUS: MATCH (bool skip cold-tail + plain float Matrix::Multiply with operator[])
+// DOES: [Lights] Works out the final matrix for the picture that a light throws.
+// NAME: Elemental::Light::GetPictureMatrix
 // FUNCTION: 0054d740
 struct HandleTable {
   int __thiscall Lookup();

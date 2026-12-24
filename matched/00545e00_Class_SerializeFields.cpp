@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves the common part of a texture: size, format and number of sizes.
+// NAME: Elemental::BaseTexture::Save
 // Save counterpart of 00545d40 (Obj::Load)
 struct Stream {
   virtual void s0();

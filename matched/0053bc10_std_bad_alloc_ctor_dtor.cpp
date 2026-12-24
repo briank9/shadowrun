@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Creates the store of render targets with the views for a divided screen.
+// NAME: Elemental::RenderTargetManager::RenderTargetManager
 // RenderTargetManager constructor. The bad_alloc paths are inlined array allocations.
 #include <new>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680

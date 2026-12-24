@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // FUNCTION: 0x00556360
 // FLAGS: /O2 /EHs-c-
+// DOES: [Core] Changes the size of an array of 56-byte records and keeps a given number of old entries.
+// NAME: Array56_ResizeKeepSome_00556360
 
 extern int g_tag_00556360;
 extern void* g_heap_00556360;

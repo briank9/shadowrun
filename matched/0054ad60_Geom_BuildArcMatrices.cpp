@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Works out the box around everything that a light reaches.
+// NAME: Elemental::Light::GetReachBox
 #include <math.h>
 
 extern const float g_epsilon; // 0xf1e408 (0.0001f)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills an array of bytes from a block of memory.
+// NAME: ByteArray_AssignBlock_00558330
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

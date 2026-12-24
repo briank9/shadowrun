@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Loads a texture from a picture file.
+// NAME: DirectX::Rasterizer::LoadTextureFromFile
 struct Device;
 struct ImageInfo;
 struct Texture;

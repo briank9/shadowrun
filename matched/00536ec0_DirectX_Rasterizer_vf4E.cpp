@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a shader effect from compiled data.
+// NAME: DirectX::Rasterizer::CreateEffect
 struct IUnk { virtual long __stdcall QueryInterface(const void*, void**); virtual unsigned long __stdcall AddRef();
   virtual unsigned long __stdcall Release(); };
 struct ID3DXBuffer : IUnk {};

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets how many entries a list of 136-byte records may hold and gives back memory that is no longer needed.
+// NAME: List136_SetLimit_00559b30
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct AllocDesc { int x; };

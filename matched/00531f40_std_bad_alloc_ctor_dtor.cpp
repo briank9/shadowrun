@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Lets go of a shared graphics object; when nobody uses it any more it is put on a list to be deleted later.
+// NAME: DirectX::DeferredDeleteable::Release
 #include <new>
 
 struct Owner;

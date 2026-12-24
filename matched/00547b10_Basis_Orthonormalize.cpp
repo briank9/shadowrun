@@ -1,4 +1,6 @@
 // STATUS: MATCH (family_1: temp-count padding - copy chains of inv in Normalize (1,1,4) shift the commutative xmm roles; plus x-cross leaf forms)
+// DOES: [Math] Makes the three directions of a matrix stand at right angles to each other and have length 1.
+// NAME: Matrix_Orthonormalize
 #include <math.h>
 
 struct Vec3 {

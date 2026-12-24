@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for an array of 36-byte tree entries.
+// NAME: TreeEntry36_Allocate_00556090
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

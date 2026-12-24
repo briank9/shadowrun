@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Lets go of the picture of the screen.
+// NAME: Elemental::RenderTargetManager::ReleaseBackBuffer
 typedef void (__thiscall *VFn1)(void*, int);
 extern void* g_renderdevice_0127967c;
 

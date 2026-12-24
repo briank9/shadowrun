@@ -1,4 +1,6 @@
 // STATUS: MATCH (COM-style __stdcall virtual on the member, result returned)
+// DOES: [Rendering] Chooses the index buffer for the next drawing and remembers the number of its first corner point.
+// NAME: DirectX::Rasterizer::SetIndices
 namespace DirectX {
 struct Inner {
     virtual void __stdcall s0();

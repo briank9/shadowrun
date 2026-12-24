@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [UI] Returns the standard font, loading it the first time; makes it larger on screens that are smaller than it was drawn for.
+// NAME: Elemental::ElementalConfig::GetDefaultFont
 // Connect::ParamErrorBase::ctor_dtor (0x539a70): resolves the object handle at +0x60; when it is not loaded yet
 // and the resource id at +0x28 is set, loads it (IO resource + ErrorLog locals), stores the handle and computes
 // the scale factors at +0x14/+0x18 from the screen size. Returns the object.

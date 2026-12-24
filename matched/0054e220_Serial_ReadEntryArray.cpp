@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Writes an array of 24-byte records to a file.
+// NAME: Array24_Save_0054e220
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void Reserve(int n);

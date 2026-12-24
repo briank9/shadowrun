@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [App] Starts the Elemental part of the engine (graphics) for its first user: registers its classes and creates its stores.
+// NAME: ElementalLibrary_AddUser
 #include <new>
 extern "C" __declspec(dllimport) void* __stdcall EncodePointer(void*);
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

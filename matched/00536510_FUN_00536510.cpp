@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates an index buffer that is filled anew while drawing.
+// NAME: DirectX::DynamicIB::DynamicIB
 struct Mgr {
   virtual void d0();
   virtual void d1();

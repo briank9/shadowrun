@@ -1,4 +1,6 @@
 // STATUS: MATCH (flags local made address-taken by a dead ExtUse call so it spills to its own slot; f computed first then copied; J_ joins on a4/f/flags set the register colours)
+// DOES: [Rendering] Compiles a shader effect from its source file, with settings for the detailed, simple or fast version.
+// NAME: DirectX::Rasterizer::CompileEffectFromFile
 // DirectX::Rasterizer::vf50: builds the shader-macro array from the mode, calls D3DXCreateEffectCompilerFromFileA,
 // retries without the extra flag when the first fails, then calls the compiler's vf 0xEC method.
 

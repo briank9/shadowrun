@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the file global.config anew and drops the old settings.
+// NAME: ElementalConfig_Reload
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* DAT_011e86d8;
 

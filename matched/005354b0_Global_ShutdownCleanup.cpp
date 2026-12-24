@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Shutdown: frees the store for drawing settings and the list of constants for shaders.
+// NAME: DirectX_FreeRenderState
 struct Node { Node* left; };
 struct Iter { Node* n; Iter(Node* p) : n(p) {} };
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);

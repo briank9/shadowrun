@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the common part of a texture: size, format and number of sizes.
+// NAME: Elemental::BaseTexture::Load
 extern int g_table;                                    // DAT_01279a70
 
 struct Stream {

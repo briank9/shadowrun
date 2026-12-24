@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00552560
+// DOES: [Rendering] Adds a colour with four parts to a group of shader parameters.
+// NAME: ParameterScope::AddColor_00552900
 struct Vec4 {
     float x, y, z, w;
     Vec4& operator=(const Vec4& rhs) {

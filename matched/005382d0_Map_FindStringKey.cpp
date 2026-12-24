@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds an entry to a sorted tree unless its text key is already there.
+// NAME: TextTree_InsertUnique_005382d0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

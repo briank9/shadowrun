@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Takes an object out of a group object.
+// NAME: Elemental::Root::RemoveChild
 struct Item {
   int pad_0;
   unsigned handle;   // +0x04

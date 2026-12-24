@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Changes the size of an array of 24-byte records with an object reference and keeps the old entries.
+// NAME: Array24_ResizeKeep_0055f1f0
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // Game custom Array<E>::Resize for a 0x18-byte element with an out-of-line ctor/dtor and a node-ref member.
 struct AllocDesc { int x; };

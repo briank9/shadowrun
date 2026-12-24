@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a light: colour, distances, cone, flickering and pictures.
+// NAME: Elemental::Light::Load
 // Elemental::Light::vf01: serialization (Load).
 #define MFR_THROW throw()
 struct AllocDesc { int x; };

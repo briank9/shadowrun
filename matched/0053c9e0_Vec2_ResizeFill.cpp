@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Gives two lists of numbers the same length and fills them with a start value and with 0.
+// NAME: NumberListPair_Init
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

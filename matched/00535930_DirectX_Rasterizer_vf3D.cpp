@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Takes a texture out of all texture places of the graphics card.
+// NAME: DirectX::Rasterizer::UnbindTexture
 
 extern int DAT_012797e0[16];
 

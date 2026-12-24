@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Sets the view of the camera: nearest and farthest distance, viewing angle and shape of the picture.
+// NAME: Elemental::Camera::SetProjection
 #include <math.h>
 
 extern const float g_minClip, g_minFov;

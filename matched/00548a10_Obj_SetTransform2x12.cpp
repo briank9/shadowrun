@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Puts a light into a new place at once.
+// NAME: Elemental::Light::SetPlace
 // Obj_SetTransform2x12: clear flag bit 0, set bit 1, copy the 3x4 transform into both the current and the
 // previous transform (explicit memberwise float copy -> fld/fstp).
 struct Mat34 {

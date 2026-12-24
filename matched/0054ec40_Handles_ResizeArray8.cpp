@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Makes the list of mask textures of a light long enough for a given place.
+// NAME: Elemental::Light::GrowMaskList
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 
 struct AllocDesc { int x; };

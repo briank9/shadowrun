@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies the drawn picture of a render target into its texture.
+// NAME: Elemental::RenderTargetManager::ResolveTarget
 struct Rect { int l, t, r, b; };
 struct Tex { int a; int h; };
 struct Obj { char pad[0x40]; Tex* a; Tex* b; };

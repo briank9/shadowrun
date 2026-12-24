@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Takes a texture out of all texture places and lets go of it.
+// NAME: DirectX::Rasterizer::ReleaseTexture
 // FUNCTION: 005358e0
 struct Tex_5358e0 {
   virtual void vf0();

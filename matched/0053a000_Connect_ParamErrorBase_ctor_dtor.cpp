@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a material by its id and then its shader; does nothing when the id is empty.
+// NAME: Material_LoadWithShader
 // Connect::ParamErrorBase::ctor_dtor (0x53a000): if the resource id is set, loads it with an error-log local
 // (0x6618-byte ErrorLog, see 00526ae0) and runs the table check on the result when no errors were logged.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

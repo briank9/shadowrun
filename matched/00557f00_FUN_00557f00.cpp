@@ -1,5 +1,7 @@
 // STATUS: MATCH (second capacity read goes through a __restrict local (cl does not reuse the first load), capacity stored once after both arms)
 // FLAGS: /O2 /Gy
+// DOES: [Core] Sets the number of entries of an array of bytes, making room when needed.
+// NAME: ByteArray_SetCount_00557f00
 // FUNCTION: 00557f00
 extern "C" {
     void* __cdecl Mem_Alloc(int size, void* heap);

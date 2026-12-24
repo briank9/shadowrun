@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Runs when a requested file of an object is there and goes on to the next step of loading.
+// NAME: Elemental::Element::OnRequestDone
 // Adept::SectorMap::vf12: state switch on flags & 0x300 (0: drop the ref from the set, vf50, then vf54 or move to
 // state 0x200; 0x100/0x200: queue the ref's object; 0x300: clear the ref).
 struct Item;

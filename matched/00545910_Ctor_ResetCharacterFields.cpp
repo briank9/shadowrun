@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates an empty texture object.
+// NAME: Elemental::BaseTexture::BaseTexture
 struct CharBase {
   void InitDefaults(int a);
 };

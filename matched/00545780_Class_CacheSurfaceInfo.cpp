@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Takes over width, height, format and number of sizes from a texture on the graphics card.
+// NAME: Elemental::BaseTexture::SetSurface
 struct Surface {
     virtual void v0();
     virtual int depth();

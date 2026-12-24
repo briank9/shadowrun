@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Adds a value of two numbers to a group of shader parameters.
+// NAME: ParameterScope::AddVector2_00552720
 struct Point { float x, y; };
 struct Entry { float x, y, z, w; };
 struct Pool {

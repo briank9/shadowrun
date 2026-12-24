@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the texture of a render target.
+// NAME: Elemental::RenderTargetManager::GetTexture
 struct Obj;
 struct El { int a[3]; unsigned h; int b[36]; };
 struct HandleEntry { Obj* obj; unsigned tag; };

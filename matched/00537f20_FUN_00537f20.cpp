@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies the list of shader constants into the form that the shader compiler expects.
+// NAME: Shader_BuildMacroList
 // FUNCTION: 0x00537f20
 #include <string.h>
 struct AllocDesc { int x; };

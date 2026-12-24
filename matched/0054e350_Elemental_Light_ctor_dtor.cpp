@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Creates a light with its standard values.
+// NAME: Elemental::Light::Light
 extern const float kZero, kOne;  // 0xf1b18c, 0xf1b190
 
 struct Vec2 {

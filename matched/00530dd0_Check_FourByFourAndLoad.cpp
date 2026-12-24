@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Reads the text of a text parameter of a shader; fails when the parameter is not a text.
+// NAME: Shader_GetTextParameter
 // Check_FourByFourAndLoad (0x530dd0): COM-style object; reads a 4x4 descriptor for an index, then fetches the
 // index's name (char*), converts it to a wide string and assigns it to the output.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

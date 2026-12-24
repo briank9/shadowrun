@@ -1,4 +1,6 @@
 // STATUS: MATCH (real size 275, TSV 269); early-exit tail kept separate by _ReadWriteBarrier() after the else-path count store (00477af0 shape)
+// DOES: [Core] Sets the number of entries of an array of 136-byte records, making room when needed.
+// NAME: Array136_SetCount_00559a10
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct AllocDesc { int x; };

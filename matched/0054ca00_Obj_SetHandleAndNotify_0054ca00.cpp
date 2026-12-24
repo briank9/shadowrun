@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Changes the second picture that a light throws and starts to load it in the background.
+// NAME: Elemental::Light::SetSecondPicture
 struct TestNode { char pad_0[0xc]; long rc; void vf07(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct HandleEntry { TestNode* obj; unsigned tag; };

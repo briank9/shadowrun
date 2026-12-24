@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Destroys a light.
+// NAME: Elemental::Light::~Light
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 extern void* g_heap;                              // 0x11e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a fixed index buffer and opens it for writing.
+// NAME: DirectX::StaticIB::CreateLocked
 // Factory: p = new StaticIB(a3, a4, a5); *outIndex = p->AllocShortIndex(a2, a3); return p;
 namespace std {
 class exception {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the standard settings for brightness and colours of the picture, loading them the first time.
+// NAME: Elemental::ElementalConfig::GetDefaultTonemap
 // Resolve cached handle at +0x64 (HRef member, Assign 0x47c770); if stale and id at +0x30 set, load with ErrorLog (sister of 00539d90).
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Switches the drawing to another render target; finishes the one before and clears the new one when needed.
+// NAME: Elemental::RenderTargetManager::SetTarget
 extern unsigned g_invalidTarget;     // DAT_01101274
 
 struct Target {

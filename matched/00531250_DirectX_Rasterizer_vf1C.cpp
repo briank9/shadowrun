@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Clears the picture, the depth values or the stencil values, for the whole target or for a part of it.
+// NAME: DirectX::Rasterizer::Clear
 struct Device { void** vt; };
 typedef long (__stdcall* SetRS_t)(Device*, int, unsigned long);
 typedef long (__stdcall* Clear_t)(Device*, unsigned long, const void*, unsigned long, unsigned long, float, unsigned long);

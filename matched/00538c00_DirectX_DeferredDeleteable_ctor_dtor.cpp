@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys a fixed vertex buffer.
+// NAME: DirectX::StaticVB::~StaticVB
 namespace DirectX {
 struct Device {
     #define SLOT4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Copies the state of a light.
+// NAME: LightState_Copy
 struct Mat3x4 {
   int m[12];
   Mat3x4* CopyFromBlock(const Mat3x4* o);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Camera] Works out the area of the screen that a box of the world covers and how many of its corners are in view.
+// NAME: Elemental::Camera::ProjectBoxBounds
 struct Vec3 {
     float x, y, z;
     Vec3() {}

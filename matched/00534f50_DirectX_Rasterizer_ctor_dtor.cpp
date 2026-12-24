@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys the drawing layer.
+// NAME: DirectX::Rasterizer::~Rasterizer
 namespace DirectX {
 struct IResource {
     virtual void __stdcall QueryInterface();

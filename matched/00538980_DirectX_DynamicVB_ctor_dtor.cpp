@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a vertex buffer that is filled anew while drawing.
+// NAME: DirectX::DynamicVB::DynamicVB
 extern char g_vftable_DynamicVB[];
 
 namespace DirectX {

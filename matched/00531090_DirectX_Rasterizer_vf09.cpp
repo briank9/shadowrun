@@ -1,4 +1,6 @@
 // STATUS: MATCH (real size 345; table rows 0053109a merged in)
+// DOES: [Rendering] Takes all textures, buffers and shaders off the graphics card.
+// NAME: DirectX::Rasterizer::ReleaseBindings
 
 extern int DAT_01279748;
 extern int DAT_0127974c;

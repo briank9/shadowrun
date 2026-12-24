@@ -1,4 +1,6 @@
 // STATUS: MATCH dead Pad(c.b) block before c *= r flips the blue mulsd roles in the 2nd inlined Compute
+// DOES: [Lights] Returns the colour with which a light reaches another place, weaker with distance.
+// NAME: Elemental::Light::GetColorAt
 #include <math.h>
 
 __forceinline float Pad(float a) { float q = a; return q; }

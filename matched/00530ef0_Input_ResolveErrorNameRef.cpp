@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Turns an error number of Direct3D into a text with its name and description.
+// NAME: DirectX_ErrorToText
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

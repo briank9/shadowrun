@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Finds a shader parameter by its number in a group or in its parent groups.
+// NAME: ParameterScope::Find
 // Lookup_IndexByShortId: scope node lookup of a short id - binary search in the sorted table, else a backwards
 // linear scan of this node's entries, else recurse into the parent scope.
 struct Entry { int value; short id; short pad; };

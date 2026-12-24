@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 0053a640
+// DOES: [Rendering] Creates a texture with the six sides of a cube that can be drawn into.
+// NAME: Elemental::RenderTargetManager::CreateCubeTexture
 // Elemental::RenderTargetManager::vf0B: create a DX texture render target (w, h, fmt, usage), wrap it in a Texture.
 int __cdecl AssertFail(const char* msg);                // 0x4811e0
 extern const char s_badSize[];                          // 0xf28048

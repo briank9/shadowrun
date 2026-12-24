@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Runs when the full version of a texture was loaded and puts it in the place of the old one.
+// NAME: Texture_OnFullVersionLoaded
 struct Deletable {
     virtual void Delete(int flags);
 };

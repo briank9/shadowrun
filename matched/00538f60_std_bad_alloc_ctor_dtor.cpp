@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Creates a fixed vertex buffer and opens it for writing.
+// NAME: DirectX::StaticVB::CreateLocked
 #include <new>
 
 extern void* g_heap;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the picture that will be shown on the screen, to draw into it.
+// NAME: DirectX::Rasterizer::GetBackBuffer
 // FUNCTION: 005356e0
 struct Dev {
     virtual void v0();

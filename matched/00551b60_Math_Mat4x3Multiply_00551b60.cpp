@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Multiplies two 4x3 matrices.
+// NAME: Matrix4x3_Multiply_00551b60
 struct Matrix {
     float m[4][3];
     __forceinline float operator()(int i, int j) const { return m[i][j]; }

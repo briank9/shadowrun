@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Tells all loaded textures to drop their full version.
+// NAME: Texture_DropAllFullVersions
 #define _SECURE_SCL 0
 #include <set>
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);

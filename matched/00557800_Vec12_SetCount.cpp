@@ -1,4 +1,6 @@
 // STATUS: MATCH (ref_pin_capacity, Gemini helper)
+// DOES: [Core] Sets how many entries a list of 12-byte records may hold and gives back memory that is no longer needed.
+// NAME: List12_SetLimit_00557800
 // FUNCTION: 00557800
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

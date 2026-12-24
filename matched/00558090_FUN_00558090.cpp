@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E05)
+// DOES: [Core] Finds the first entry of a sorted tree whose key is not smaller than a given one and returns its place in the tree.
+// NAME: Tree_LowerBoundPlace_00558090
 // std::_Tree lower_bound: iterator(_Lbound(k)); the iterator has a user copy ctor -> returned through the hidden pointer.
 typedef int Key;
 struct Node {

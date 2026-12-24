@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Loads a fixed index buffer from a file.
+// NAME: DirectX::StaticIB::Load
 // Load: read count, p = new StaticIB(count, a3, a4); if the IB exists fill it from the stream, else skip the bytes
 namespace std {
 class exception {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Changes the model of the visible light shaft of a light and creates the shaft.
+// NAME: Elemental::Light::SetShaftModel
 // Elemental_LightShaft_Reinit: release handle, set resource key, recreate element + primitive (sister of 0054cab0).
 struct TestNode { char pad_0[0xc]; long rc; void vf07(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

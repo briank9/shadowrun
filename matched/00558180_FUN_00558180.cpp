@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Changes the size of an array of 136-byte records and keeps the old entries.
+// NAME: Array136_ResizeKeep_00558180
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc4;
 extern void* g_heap;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Changes the size of an array of 56-byte records and keeps the old entries.
+// NAME: Array56_ResizeKeep_00556290
 // FUN_00556290 (00556290)
 extern "C" void* __cdecl f_4010e1(unsigned int bytes, void* tag);
 extern "C" void __stdcall f_466680(void* p, void* pool);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Destroys a texture object.
+// NAME: Elemental::BaseTexture::~BaseTexture
 // Destructor of a non-polymorphic class: pushes the two pointers at +0x44 and +0x40 onto the lock-free free list
 // (8-byte SList entries from the heap at 0x01279910), then the base destructor 0x49bbb0.
 #include <new>

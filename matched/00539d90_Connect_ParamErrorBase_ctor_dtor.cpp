@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the brightness and colour settings for dead players and spectators, loading them the first time.
+// NAME: Elemental::ElementalConfig::GetDeathTonemap
 // Resolve cached handle at +0x68 (HRef member, Assign 0x47c770); if stale and id at +0x38 set, load with ErrorLog (see 0053a1f0).
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;

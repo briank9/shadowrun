@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Makes room for a number of indices in a buffer that is filled anew while drawing; starts from the front when it is full.
+// NAME: DirectX::DynamicIB::Lock
 struct IndexBuffer {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();

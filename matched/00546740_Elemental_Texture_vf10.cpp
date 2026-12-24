@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Asks for the full version of a texture to be loaded in the background.
+// NAME: Elemental::BaseTexture::RequestFullVersion
 struct Target {
   void Dispatch(int x);   // 0x4899c0
 };

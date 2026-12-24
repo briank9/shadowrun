@@ -1,4 +1,6 @@
 // STATUS: MATCH improved from 95.6% by knobs: J_((long*)(s - 4)) L26
+// DOES: [Rendering] Sets the constants for shaders: number and size of the shadow pictures and the range of bright colours.
+// NAME: Shader_SetGlobalConstants
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

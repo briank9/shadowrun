@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Looks up a key in a sorted tree and keeps the result together with the end of the tree.
+// NAME: TreeLookup_Init_0055ce40
 // Pair_ConstructFromLookup: Map member returning a (map, find(key), end) lookup holder by value (inline ctor).
 struct Node;
 struct iterator {

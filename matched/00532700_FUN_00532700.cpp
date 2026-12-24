@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Finds the first entry of a sorted tree whose key is not smaller than a given one and returns its place in the tree.
+// NAME: Tree_LowerBoundPlace_00532700
 struct TNode {
     TNode* left;          // 0x00
     TNode* parent;        // 0x04

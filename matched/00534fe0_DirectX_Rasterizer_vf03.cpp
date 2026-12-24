@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys the drawing layer and frees it when asked to.
+// NAME: DirectX::Rasterizer::DeletingDestructor
 struct Interface {
     virtual void __stdcall v0();
     virtual void __stdcall v1();

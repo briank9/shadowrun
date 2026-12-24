@@ -1,5 +1,7 @@
 // STATUS: MATCH (one volatile store turns off stack packing so the 3 bad_alloc temps get own slots; real size 806 with tail call)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Start-up: creates the store for drawing settings and the list of constants that all shaders are compiled with.
+// NAME: DirectX_InitRenderState
 #include <new>
 #include <string.h>
 #pragma intrinsic(memset)

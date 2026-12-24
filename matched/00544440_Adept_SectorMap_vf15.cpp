@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Stops the loading of an object for good and drops all file requests that still wait.
+// NAME: Elemental::Element::StopLoading
 struct Ref {
   int h;
   Ref();                          // 0x00489070

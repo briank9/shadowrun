@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds the matrices of all bones of a model to a group of shader parameters.
+// NAME: ParameterScope::AddBoneMatrices
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
 struct Slot { unsigned short offset, capacity; };
 struct Pool {

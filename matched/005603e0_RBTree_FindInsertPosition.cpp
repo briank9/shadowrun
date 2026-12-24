@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mq16; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds the first entry of a sorted tree whose 64-bit id is not smaller than a given one.
+// NAME: Tree64_LowerBound_005603e0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

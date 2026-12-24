@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Creates a sound buffer.
+// NAME: DirectX::SoundBuffer::SoundBuffer
 namespace DirectX {
 struct Base {
     Base(unsigned);

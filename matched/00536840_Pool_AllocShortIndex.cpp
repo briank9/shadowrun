@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Opens a part of a fixed index buffer for writing.
+// NAME: DirectX::StaticIB::Lock
 struct IndexBuffer {
     virtual void vf00(); virtual void vf01(); virtual void vf02(); virtual void vf03();
     virtual void vf04(); virtual void vf05(); virtual void vf06(); virtual void vf07();

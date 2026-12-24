@@ -1,4 +1,6 @@
 // STATUS: MATCH (100.0%)
+// DOES: [Core] Sets how many entries a list of 16-byte records may hold and gives back memory that is no longer needed.
+// NAME: List16_SetLimit_005579b0
 // FUNCTION: 0x005579b0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc; // 0x01279918

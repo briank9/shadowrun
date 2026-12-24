@@ -1,4 +1,6 @@
 // STATUS: MATCH (built with tools/match/ltcg.py: the original is LTCG; ProjectPoint is defined here (noinline, never touches edx) so mn stays in edx across the call)
+// DOES: [Camera] Works out the area of the screen for a single point of the world.
+// NAME: Elemental::Camera::ProjectPointBounds
 struct Vec3 { float x, y, z; };
 
 struct Camera {

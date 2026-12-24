@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the value of a drawing setting of the graphics card.
+// NAME: DirectX::Rasterizer::GetRenderState
 // FUNCTION: 00531310
 struct Dev {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

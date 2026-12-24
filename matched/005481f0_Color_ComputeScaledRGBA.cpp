@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Lights] Returns the colour that a light has at the moment, with its strength and flickering.
+// NAME: Elemental::Light::GetCurrentColor_005481f0
 struct __declspec(align(16)) Color4 {
     float r, g, b, a;
     Color4() {}

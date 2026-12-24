@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Loads a file that a shader source includes and remembers its folder for further includes.
+// NAME: DirectX::EffectIncludeManager::Open
 #include <new>
 #include <string.h>
 #pragma function(memset)

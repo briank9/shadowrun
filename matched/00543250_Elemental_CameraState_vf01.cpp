@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Loads a saved camera view.
+// NAME: Elemental::CameraState::Load
 extern int g_table;
 struct Finder { int lookup(int key, int table); };
 struct Stream {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys a surroundings picture for reflections.
+// NAME: Elemental::EnvMap::~EnvMap
 // Elemental::EnvMap::~EnvMap (virtual dtor body): releases the refcounted string at +0x160 (inline),
 // then the handle reference at +0x154 (TableRef dtor 0x40155f), then the base dtor 0x565ae0.
 // EH unwind map (FuncInfo 0x105dfd0): one state = the base class.

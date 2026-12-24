@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates a fixed vertex buffer.
+// NAME: DirectX::StaticVB::StaticVB_00538ad0
 // DirectX::StaticVB::StaticVB(stride, count, usage, pool): thiscall, ret 0x10. Base DeferredDeleteable (EH state 0 = its dtor
 // 0x536650) has an empty ctor; handle +4 and refcount +8 are set in the StaticVB body; the VB creates itself through device vtable slot 0x7c (size, usage, pool, &handle).
 struct Device {
