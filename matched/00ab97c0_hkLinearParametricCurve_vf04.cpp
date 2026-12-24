@@ -1,28 +1,26 @@
-// STATUS: 97.6% length exact; left: x87 operand order in three normalizations
+// STATUS: MATCH
+// COMPILER: RTM
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NAME: hkLinearParametricCurve::getTangent (Havok 5.1 name for this virtual)
 // DOES: [Physics] Returns the unit tangent at parameter t on a piecewise linear curve, blending with the neighbouring segment near its ends.
 // FUNCTION: 00ab97c0
-// NOTE: normalize3A and normalize3B are copies of normalize3; padU (unused reference) and the factor held as double are knobs for the x87 order
+// NOTE: VS2005 RTM and stock vector forms; setInterpolate4 and mul4 copy the factor into a local first
 #include <math.h>
 typedef float hkReal;
-extern const float g_unusedReal;
-__forceinline void padU() { const float& u = g_unusedReal; }
+namespace hkMath {
+  __forceinline hkReal sqrt(hkReal r) { return (hkReal)::sqrt(r); }
+  __forceinline hkReal sqrtInverse(hkReal r) { return 1.0f / hkMath::sqrt(r); }
+}
 struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
-  __forceinline hkVector4() {}
-  __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
   __forceinline hkReal& operator()(int i) { return (&x)[i]; }
   __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
   __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-  __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) { const hkReal u = t; const hkReal v = u; const hkReal s = 1.0f - v; (*this)(0) = s * a(0) + v * b(0); (*this)(1) = s * a(1) + v * b(1); (*this)(2) = s * a(2) + v * b(2); (*this)(3) = s * a(3) + v * b(3); }
-  __forceinline void mul4(hkReal s) { const hkReal r = s; x *= r; y *= r; z *= r; w *= r; }
-  __forceinline hkReal dot3(const hkVector4& a) const { return x * a.x + y * a.y + z * a.z; }
+  __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) { hkReal r = t; hkReal s = 1.0f - r; (*this)(0) = s * a(0) + r * b(0); (*this)(1) = s * a(1) + r * b(1); (*this)(2) = s * a(2) + r * b(2); (*this)(3) = s * a(3) + r * b(3); }
   __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
-  __forceinline hkReal lengthInverse3() const { hkReal l = lengthSquared3(); hkReal i; if (l != 0.0f) i = 1.0f / sqrtf(l); else i = 0.0f; return i; }
-  __forceinline void normalize3() { hkReal l = lengthSquared3(); hkReal i; if (l != 0.0f) i = 1.0f / sqrtf(l); else i = 0.0f; x *= i; y *= i; z *= i; w *= i; }
-  __forceinline void normalize3A() { padU(); hkReal l = lengthSquared3(); hkReal i; if (l != 0.0f) i = 1.0f / sqrtf(l); else i = 0.0f; x *= i; y *= i; z *= i; w *= i; }
-  __forceinline void normalize3B() { hkReal l = lengthSquared3(); hkReal i; if (l != 0.0f) i = 1.0f / sqrtf(l); else i = 0.0f; const double r = i; x *= r; y *= r; z *= r; w *= r; }
+  __forceinline void mul4(hkReal s) { hkReal r = s; x *= r; y *= r; z *= r; w *= r; }
+  __forceinline hkReal lengthInverse3() const { hkReal l = lengthSquared3(); return l ? hkMath::sqrtInverse(l) : 0; }
+  __forceinline void normalize3() { mul4(lengthInverse3()); }
 };
 template<class T> struct hkArray {
   T* m_data; int m_size; int m_capacityAndFlags;
@@ -45,8 +43,7 @@ struct hkLinearParametricCurve {
 };
 void hkLinearParametricCurve::getTangent(hkReal t, hkVector4& tangent) const
 {
-  const hkReal smoothing = m_smoothingFactor;
-  const hkReal invSmoothing = 1.0f / smoothing;
+  const hkReal smoothing = m_smoothingFactor; const hkReal invSmoothing = 1.0f / smoothing;
   int p0 = hkToInt(t);
   int p1 = p0 + 1;
   if (p1 >= m_points.getSize()) { p1 = m_points.getSize() - 1; p0 = p1 - 1; }
@@ -61,7 +58,7 @@ void hkLinearParametricCurve::getTangent(hkReal t, hkVector4& tangent) const
     prev.normalize3();
     hkReal w = (smoothing - fromStart) * 0.5 * invSmoothing;
     tangent.setInterpolate4(tangent, prev, w);
-    tangent.normalize3A();
+    tangent.normalize3();
   }
   fromStart = p1 - t;
   if (fromStart < smoothing && p1 < m_points.getSize() - 1)
@@ -70,6 +67,6 @@ void hkLinearParametricCurve::getTangent(hkReal t, hkVector4& tangent) const
     next.normalize3();
     hkReal w = (smoothing - fromStart) * 0.5 * invSmoothing;
     tangent.setInterpolate4(tangent, next, w);
-    tangent.normalize3B();
+    tangent.normalize3();
   }
 }

@@ -3853,3 +3853,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `mov ecx,[ebp+c]; mov ecx,[ecx]` with the previous call's result stored only after the pushes -> an inline helper that makes the call, reads the member into an output reference and returns the result (00ab5250, RTM).
 - `[a+b]` against `[b+a]`, or x87 order flipped far from any edit -> a joint random search over the possible spots (evo.py, then min.py to drop what is not needed), since single changes mislead (00a84690).
 - refcheck.py baseline is 910: 00ab5250 adds three more rows of the known hkQuaternion::setMul clash.
+
+## LESSONS: BOX COLLISION AND CURVE TANGENT (Dec 23, all RTM; 00ab97c0 97.6, 00b03200 97.6, 00b04fb0 97.3 -> 100%, 00b20630 98.9 -> 99.6%)
+- x87 order wrong in `setInterpolate4` or `mul4` -> copy the factor into a local first, `hkReal r = s;` (00ab97c0; 00a99500 may need the same).
+- `mov edx,[lo]` between the data and size loads before a call -> define the small callee as `__declspec(noinline)` in the same file (00b20630, callee 00b1f110; also worth trying in 00b26bb0 and 00b24d00).
+- `shr eax; fld [sign]; and eax,70h; fstp` -> change the sign through a named `hkUint32& bits = *(hkUint32*)&sign;` (00b03200, 00b04fb0). `fchs; fstp [sign]` kept for later -> write `-contact.sign` at each use.
+- `fld [m]; fmul st,st(n)` against `fld st(n); fmul [m]` in several spots -> number of named symbols, here with period 8: find it with unused references, then replace them by real named locals (00b03200).
+- Tail merges wrong in one big body -> split it into inline helpers modelled on the functions that also exist out of line (00b04fb0). An RTM function with a matched SP1 mirror -> copy the mirror's structure and drop its `J_` hacks (00b03200 from 00b02bd0).
+- OPEN, matched/scratch/hard_near_d/notes.md: 00b20630 reload order at 0xb20c93; 00a9def0 loads dir.z, y, x, then fldz after the sqrt.

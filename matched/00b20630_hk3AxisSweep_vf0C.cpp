@@ -1,8 +1,9 @@
-// STATUS: 98.9% hk3AxisSweep query of one AABB; left: operand order of the first x addition, load of lo.y at 0xb20a47, reload of the bit field at 0xb20c9b
+// STATUS: 99.6% hk3AxisSweep query of one AABB; left: the bit field pointer is reloaded before the two loop pointers at 0xb20c93 (original: after them)
 // COMPILER: RTM
 // FLAGS: /O2 /Gy /GS-
 // DOES: [Physics] Broad phase query: finds every object whose box overlaps a given box.
 // NAME: hk3AxisSweep
+// NOTE: the body of lowerBound (00b1f110) has to be visible in this file; that fixes the load order before its calls.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long g_tls_0195b754; // 0x195b754
 
@@ -35,12 +36,6 @@ struct hkThreadMemory {
     }
 };
 
-struct hkLocalBits {
-    unsigned* m_bits;
-    __forceinline hkLocalBits(int n) { m_bits = (unsigned*)hkThreadMemory::getInstance().allocate(n); }
-    __forceinline ~hkLocalBits() { hkThreadMemory::getInstance().release(m_bits); }
-    __forceinline unsigned* begin() { return m_bits; }
-};
 struct hkArrayUtil { static void reserveMore(void* array, int elemSize); }; // 0xa4dc60
 template<class T> struct hkArray {
     T* data;
@@ -69,8 +64,7 @@ __forceinline void convertVector(const hkVector4& in, const hkVector4& offset, c
                                 const hkVector4& min, const hkVector4& max, hkUint16* out)
 {
     hkVector4 u;
-    const hkVector4& bias = offset;
-    u.setAdd4(in, bias);
+    const hkVector4& bias = offset; u.setAdd4(in, bias);
     u.mul4(scale);
     u.setMin4(u, max);
     u.setMax4(u, min);
@@ -87,7 +81,16 @@ struct EndPoint { hkUint16 value, nodeIndex; };
 union PackedYZ { struct { hkUint16 y, z; }; unsigned both; };
 struct Bounds { PackedYZ min, max; };
 struct Axis : hkArray<EndPoint> {
-    EndPoint* lowerBound(EndPoint* begin, EndPoint* end, unsigned value); // 0xb1f110
+    __declspec(noinline) EndPoint* lowerBound(EndPoint* begin, EndPoint* end, hkUint16 value) const
+    {
+        while (end - begin > 16) {
+            EndPoint* mid = begin + ((end - begin) >> 1);
+            if (mid->value < value) begin = mid;
+            else end = mid;
+        }
+        while (begin->value < value) ++begin;
+        return begin;
+    } // 0xb1f110
     __forceinline void range(unsigned lo, unsigned hi, hkUint16& min, hkUint16& max) {
         EndPoint* base = data; int n = size;
         min = hkUint16(lowerBound(base + 1, base + n - 2, lo) - base);
@@ -175,27 +178,6 @@ struct hk3AxisSweep {
             if (!(p->value & 1)) toggle(bits, p->nodeIndex);
     }
 
-    __forceinline void collect(const unsigned* bits, const Bounds& box, hkArray<Pair>& out) const {
-        const unsigned* it = bits;
-        const Node* row = nodes.data;
-        const unsigned* end = bits + (nodes.size >> 5) + 1;
-        for (; it < end; row += 32, it++)
-        {
-            unsigned mask = *it;
-            const Node* p = row;
-            while (mask)
-            {
-                if (mask & 15) {
-                    if (mask & 1) { if (!p[0].isDisjointYZ(box) && !p[0].isMarker()) p[0].addTo(out); }
-                    if (mask & 2) { if (!p[1].isDisjointYZ(box) && !p[1].isMarker()) p[1].addTo(out); }
-                    if (mask & 4) { if (!p[2].isDisjointYZ(box) && !p[2].isMarker()) p[2].addTo(out); }
-                    if (mask & 8) { if (!p[3].isDisjointYZ(box) && !p[3].isMarker()) p[3].addTo(out); }
-                }
-                p += 4;
-                mask >>= 4;
-            }
-        }
-    }
     void vf0C(const hkAabb& aabb, hkArray<Pair>& out);
 };
 
@@ -213,8 +195,24 @@ void hk3AxisSweep::vf0C(const hkAabb& aabb, hkArray<Pair>& out)
     sweep(bits, lo, hi);
 
     Bounds box;
-    y.range(lo.y, hi.y, box.min.y, box.max.y);
-    z.range(lo.z, hi.z, box.min.z, box.max.z);
-    collect(bits, box, out);
+    y.range(lo.y, hi.y, box.min.y, box.max.y); z.range(lo.z, hi.z, box.min.z, box.max.z);
+    // Test the objects of the active set, four bits at a time.
+    const unsigned* it = bits;
+    const Node* row = nodes.data;
+    const unsigned* end = it + (nodes.size >> 5) + 1;
+    for (; it < end; row += 32, it++)
+    {
+        unsigned mask = *it;
+        const Node* p = row;
+        for (; mask; p += 4, mask >>= 4)
+        {
+            if (mask & 15) {
+                if (mask & 1) { if (!p[0].isDisjointYZ(box) && !p[0].isMarker()) p[0].addTo(out); }
+                if (mask & 2) { if (!p[1].isDisjointYZ(box) && !p[1].isMarker()) p[1].addTo(out); }
+                if (mask & 4) { if (!p[2].isDisjointYZ(box) && !p[2].isMarker()) p[2].addTo(out); }
+                if (mask & 8) { if (!p[3].isDisjointYZ(box) && !p[3].isMarker()) p[3].addTo(out); }
+            }
+        }
+    }
     hkThreadMemory::getInstance().release(bits);
 }
