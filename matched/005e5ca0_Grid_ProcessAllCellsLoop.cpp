@@ -1,5 +1,4 @@
-// STATUS: 33.8% (4252 of 4262 bytes) same frame and calls; small-local stack slots differ throughout (orig packs them into 0x4b-0x84), cell index reloads differ
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// STATUS: 72.7% (4286 of 4262 bytes) first three loops and calls right; left: slot order of the loop variables and two PathQuery locals, one StepVector destructor tail not merged, table pointer read once instead of twice
 // The batch table ends inside the last call. The routine returns at 005e6d45
 // after the node loop and stack cookie check (4262 bytes total).
 extern void* g_heap;
@@ -74,6 +73,10 @@ struct NodePath {
 
 struct Zone {
     unsigned short id:12, reserved:2, bit14:1, bit15:1;
+    bool Bit14() const { return bit14; }
+    bool Bit15() const { return bit15; }
+    bool Free14() const { return !Bit14(); }
+    bool Free15() const { return !Bit15(); }
 };
 struct ZoneList {
     Zone zones[16];
@@ -104,9 +107,10 @@ struct Tables {
     void Release(int);                                      // 005946b0
     short Add(Region*);                                     // 005954d0
 };
-struct World { char pad[0x3c0]; Tables** tables; };
+struct TablesHolder { Tables* tables; Tables* Get() const { return tables; } };
+struct World { char pad[0x3c0]; TablesHolder* holder; };
 extern World* g_world;                                      // 01279d80
-inline Tables* GetTables() { return *g_world->tables; }
+inline Tables* GetTables() { return g_world->holder->Get(); }
 void GetUnitPosition(Unit* unit,CellRef* pos,int type);     // 005dc540
 void DecodePackedFields(int hash,CellRef* ref);             // 005e8da0
 struct Grid;
@@ -115,13 +119,16 @@ struct Node {
     char pad[0x15c-8];
     bool disconnected;
     void Update(Grid* grid);                                // 005ee850
+    void SetDisconnected() { disconnected = true; }
 };
 
+struct ShortArray { short* data; short& operator[](int i) const { return data[i]; } };
+inline Region& RegionOf(Tables* t, const short& id) { return t->regions[id]; }
 struct Grid {
     int unit,type;
     float cellH,cellW,heightScale;
     int width,layers,depth;
-    short* areaMap;
+    ShortArray areaMap;
     int areaCount;
     int pad28[2];
     Node* nodes;
@@ -135,11 +142,10 @@ struct Grid {
     __forceinline int CellIndex(int x,int y,int z) const {
         if (x >= width || x < 0 || y >= layers || y < 0 || z >= depth || z < 0)
             return -1;
-        return (depth*y+z)*static_cast<const volatile Grid*>(this)->width+x;
+        return depth*y*width+z*width+x;
     }
-    __forceinline Region& Area(int i) { return GetTables()->regions[areaMap[i]]; }
     __forceinline Zone& GetZone(const CellRef& r) {
-        return Area(r.index).tiles[r.tile].list.zones[r.dir];
+        return GetTables()->regions[areaMap[r.index]].tiles[r.tile].list.zones[r.dir];
     }
     __forceinline void Replace(int i, Region& r) {
         GetTables()->Release(areaMap[i]);
@@ -151,7 +157,7 @@ struct Grid {
     template<int mode> __forceinline void UpdateZone(int id, Region& copy) {
         for (int i=0; i<areaCount; ++i) {
             bool changed = false;
-            copy.Init(Area(i));
+            copy.Init(GetTables()->regions[areaMap[i]]);
             for (int t=0; t<16; ++t) {
                 ZoneList& list = copy.tiles[t].list;
                 Zone* zone = list.zones;
@@ -174,17 +180,13 @@ struct Grid {
 // FUNCTION: 005e5ca0
 bool Grid::ProcessAllCellsLoop()
 {
-    struct Positions { CellRef pos,origin,ref; };
-    Positions cells;
-    CellRef& ref = cells.ref;
-
     // Find up to four distinct zones per region and register their nodes.
     for (int y=0; y<layers; ++y)
     for (int z=0; z<depth; ++z)
     for (int x=0; x<width; ++x) {
         int index = CellIndex(x,y,z);
         int dir;
-        int tile = Area(static_cast<volatile int&>(index)).Dispatch(0xff3,&dir);
+        int tile = RegionOf(GetTables(),areaMap[index]).Dispatch(0xff3,&dir);
         int first = TestBlockedAt(index,tile,dir,false);
         int second = 0xfff;
         int third = 0xfff;
@@ -192,11 +194,10 @@ bool Grid::ProcessAllCellsLoop()
         for (int t=0; t<16; ++t) {
             if (SearchNeighbourRayHit(index,t,&dir)) TestBlockedAt(index,t,dir,true);
             for (int d=0; d<16; ++d) {
-                int zone = Area(index).tiles[t].list.zones[d].id;
+                int zone = GetTables()->regions[areaMap[index]].tiles[t].list.zones[d].id;
                 if (zone == first || zone == second || zone == third || zone == fourth)
                     continue;
-                if ((*static_cast<Tables* volatile*>(g_world->tables))->regions[
-                        static_cast<volatile short*>(areaMap)[index]].tiles[t].Check(J_(d),0xff3,&g_context)) {
+                if (RegionOf(GetTables(),areaMap[index]).tiles[t].Check(d,0xff3,&g_context)) {
                     int id = TestBlockedAt(index,t,d,false);
                     if (id != 0xfff) {
                         if (second == 0xfff) second = id;
@@ -218,10 +219,11 @@ bool Grid::ProcessAllCellsLoop()
     for (int x=0; x<width; ++x) {
         int index = CellIndex(x,y,z);
         int dir;
-        int tile = Area(index).Dispatch(0,&dir);
+        int tile = RegionOf(GetTables(),areaMap[index]).Dispatch(0,&dir);
         if (tile != -1) {
+            CellRef ref;
             ref.Init();
-            ApplyCommand(index,tile,J_(dir),&ref);
+            ApplyCommand(index,tile,dir,&ref);
             bool found;
             Resolve(&ref,0,0,&found,0);
             if (!found) TestBlockedAt(index,tile,dir,true);
@@ -234,6 +236,7 @@ bool Grid::ProcessAllCellsLoop()
         int index = CellIndex(x,y,z);
         for (int t=0; t<16; ++t) {
             for (int d=0; d<16; ++d) {
+                CellRef ref;
                 ref.Init();
                 ApplyCommand(index,t,d,&ref);
                 if (HasEnoughNeighbors(&ref)) TestBlockedAt(index,t,d,true);
@@ -242,13 +245,13 @@ bool Grid::ProcessAllCellsLoop()
     }
 
     // Check paths between each node and its unit in both directions.
-    __declspec(align(64)) int count = nodeCount;
+    int count = nodeCount;
     for (int i=0; i<count; ++i) nodes[i].Update(this);
-    CellRef& origin = cells.origin;
+    CellRef origin;
     origin.Init();
     GetUnitPosition(&GetTables()->units[unit],&origin,type);
     for (int i=0; i<count; ++i) {
-        CellRef& pos = cells.pos;
+        CellRef pos;
         pos.Init();
         DecodePackedFields(nodes[i].hash,&pos);
         if (pos.unit == -1) continue;
@@ -260,15 +263,16 @@ bool Grid::ProcessAllCellsLoop()
             msg.Format(L"Node for map size %d at %f, %f, %f is not connected to grid.\n",
                        type,pos.pos.x,pos.pos.y,pos.pos.z);
             GetTables()->error.Assign(msg.text);
-            nodes[i].disconnected = true;
+            nodes[i].SetDisconnected();
         }
         path.Reset();
         PathQuery from;
         from.Init(origin,pos);
         if (path.FindRoute(from) == 1 && path.FindRoute(to) == 1) {
-            short table = areaMap[pos.index];
-            if (GetTables()->regions[table].tiles[pos.tile].list.zones[pos.dir].id != 0) {
-                int id = GetTables()->regions[table].tiles[pos.tile].list.zones[pos.dir].id;
+            TablesHolder* holder = g_world->holder;
+            short row = areaMap[pos.index];
+            if (holder->Get()->regions[row].tiles[pos.tile].list.zones[pos.dir].id != 0) {
+                int id = holder->Get()->regions[row].tiles[pos.tile].list.zones[pos.dir].id;
                 Region copy;
                 if (id < 0xfef) UpdateZone<0>(id,copy);
             }
@@ -277,22 +281,22 @@ bool Grid::ProcessAllCellsLoop()
             msg.Format(L"Node for map size %d at %f, %f, %f is not connected from grid.\n",
                        type,pos.pos.x,pos.pos.y,pos.pos.z);
             GetTables()->error.Assign(msg.text);
-            { bool& q = nodes[i].disconnected; q = true; }
+            nodes[i].SetDisconnected();
         } else if (type != 4) {
-            int id = J_(GetZone(pos).id);
+            int id = GetZone(pos).id;
             Flags flags;
             flags.a = flags.b = 1;
             flags.c = flags.d = 0;
             Region copy;
             PathQuery test15;
             test15.Init(origin,pos,flags);
-            if (!static_cast<bool>(GetZone(pos).bit15) && path.FindRoute(test15) != 1)
+            if (GetZone(pos).Free15() && path.FindRoute(test15) != 1)
                 UpdateZone<15>(id,copy);
             flags.b = 0;
             flags.c = 1;
             PathQuery test14;
             test14.Init(origin,pos,flags);
-            if (!static_cast<bool>(GetZone(pos).bit14) && path.FindRoute(test14) != 1)
+            if (GetZone(pos).Free14() && path.FindRoute(test14) != 1)
                 UpdateZone<14>(id,copy);
         }
     }

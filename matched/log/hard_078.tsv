@@ -1,0 +1,1 @@
+00969950	68.8	-	4	/O2 /Gy /EHsc /arch:SSE2	partial, small gain only (masked rows 64 to 60), natural code; left: anim/a swapped edi/ebp, lazy reload of p in case 9, stack slots

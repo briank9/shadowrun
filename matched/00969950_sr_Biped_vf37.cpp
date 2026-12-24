@@ -1,4 +1,4 @@
-// STATUS: 68.8% all control flow matches; left: anim/a callee-saved regs swapped (edi<->ebp), lazy reload of p in case 9, x/y load order in the inlined normalizes, stack slots; see matched/scratch/hard_00969950/notes.md
+// STATUS: 68.8% (60 instead of 64 rows differ) all control flow matches; left: anim/a callee-saved regs swapped (edi<->ebp), lazy reload of p in case 9 (original homes p in the arg slot), stack slots
 // NAME: sr::Biped::vf37
 // SIZE: 4432
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
@@ -21,12 +21,10 @@ __forceinline Vec3 NormalizedOf(const Vec3& v) {
     float inv = (float)(1.0 / len);
     return Vec3((float)((double)v.x * inv), (float)((double)v.y * inv), (float)((double)inv * v.z));
 }
-__forceinline void SetNorm(Vec3& out, Vec3 v) {
-    float inv = 1.0f / sqrtf(v.x * v.x + v.y * v.y + v.z * v.z);
-    out.x = v.x * inv;
-    out.y = v.y * inv;
-    out.z = v.z * inv;
-}
+__forceinline float Len(Vec3 v) { return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+__forceinline float LenR(const Vec3& v) { return sqrtf(v.x * v.x + v.y * v.y + v.z * v.z); }
+__forceinline float Len3(float x, float y, float z) { return sqrtf(x * x + y * y + z * z); }
+__forceinline void SetNorm(Vec3& out, Vec3 v) { float inv = 1.0f / Len(v); out.x = v.x * inv; out.y = v.y * inv; out.z = v.z * inv; }
 __forceinline Vec3 operator-(const Vec3& v) { return Vec3(-v.x, -v.y, -v.z); }
 
 struct Obj734 { char pad_0[0x734]; float f734; };
@@ -416,12 +414,10 @@ bool hold = true; if (diff < 0.0f && (a == 0x20 || a == 7 || a == 0xe || a == 0x
             if (!p->IsSet() && !m_60c) {
                 m_610 = 0.1f;
                 if (m_cfc) {
-                    p->f8c->f88 = 0.0f;
-                    p->f8c->f8c = 0.0f;
+                    p->Zero();
                     m_608 = 0.6f;
                 } else {
-                    p->f8c->f88 = 0.0f;
-                    p->f8c->f8c = 0.0f;
+                    p->Zero();
                     m_608 = 0.0f;
                 }
                 if (m_cfc) {
@@ -463,12 +459,7 @@ PlayMove(anim, run, h, dot, dir, o);
             break;
         }
         case 8: {
-            int k = anim->GetB();
-            if ((k >= 0x11 && k <= 0x16) || (k >= 0x2c && k <= 0x2d) || (unsigned)(k - 0x30) <= 1)
-                break;
-            k = anim->GetA();
-            if ((k >= 0x11 && k <= 0x16) || (k >= 0x2c && k <= 0x2d) || (unsigned)(k - 0x30) <= 1)
-                break;
+            if (IsDown(anim->GetB()) || IsDown(anim->GetA())) break;
             Vec3 d = m_2c0;
             float dot;
             if (d.LengthSq() < g_eps) {
