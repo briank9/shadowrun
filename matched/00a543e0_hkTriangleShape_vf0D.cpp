@@ -1,7 +1,7 @@
-// STATUS: 47.3% whole weldContactPoint in stock Havok form, 23 instruction rows and the order of the stack slots differ
+// STATUS: PARTIAL (66.4%), whole weldContactPoint in stock Havok form, exact length
+// DOES: [Physics] Corrects the contact normal on a triangle's shared edges so objects slide smoothly over a mesh instead of catching on inner edges.
 // FLAGS: /O2 /Gy /GS- /EHs-c-
 // NOTE: no-code knobs: one copy of the vector helpers per call site (member, operator() or index form of the same access), J_() self-joins, unused const references
-// DOES: [Physics] Corrects the contact normal on a triangle's shared edges so objects slide smoothly over a mesh instead of catching on inner edges.
 #include <math.h>
 
 typedef float hkReal;
@@ -53,7 +53,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline hkReal lengthSquared3_N0() const { return (&x)[0] * (&x)[0] + (&x)[1] * (&x)[1] + (&x)[2] * (&x)[2]; }
     __forceinline void mul4_N0(hkReal s) { (*this)(0) *= s; y *= s; z *= s; w *= s; }
     __forceinline void setCross_1(const hkVector4& a, const hkVector4& b) { const hkReal n0 = a(1) * b(2) - a(2) * b(1); const hkReal n1 = a.z * b(0) - a(0) * (&b.x)[2]; const hkReal n2 = a(0) * b(1) - a(1) * b(0); (*this)(0) = n0; J_(this)->y = n1; (*this)(2) = n2; (&x)[3] = 0.0f; }
-    __forceinline void setMul4_2(hkReal s, const hkVector4& a) { (*this)(0) = s * a(0); (*this)(1) = s * a.y; (*this)(2) = s * a(2); (*this)(3) = s * a(3); }
+    __forceinline void setMul4_2(hkReal s, const hkVector4& a) { (*this)(0) = s * a(0); (*this)(1) = s * a(1); (*this)(2) = s * a(2); (*this)(3) = s * a(3); }
     __forceinline void setMul4_3(hkReal s, const hkVector4& a) { (*this)(0) = s * a(0); (*this)(1) = s * a(1); (*this)(2) = s * a(2); (*this)(3) = s * a(3); }
     __forceinline void setAdd4_1(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = J_(&a)->w + b.w; }
     __forceinline hkReal lengthSquared3_N1() const { return x * x + y * y + z * z; }
@@ -65,7 +65,7 @@ struct __declspec(align(16)) hkVector4 {
     __forceinline void setAdd4_2(const hkVector4& a, const hkVector4& b) { (&x)[0] = (&a.x)[0] + b.x; (&x)[1] = (&a.x)[1] + (&b.x)[1]; (&x)[2] = (&a.x)[2] + (&b.x)[2]; (&x)[3] = (&a.x)[3] + (&b.x)[3]; }
     __forceinline hkReal lengthSquared4_N2() const { return x * x + y * y + z * z + w * w; }
     __forceinline void mul4_N2(hkReal s) { x *= s; y *= s; z *= s; w *= s; }
-    __forceinline void setSub4_0(const hkVector4& a, const hkVector4& b) { (&x)[0] = a.x - (&b.x)[0]; (&x)[1] = (&a.x)[1] - (&b.x)[1]; (&x)[2] = (&a.x)[2] - (&b.x)[2]; (&x)[3] = (&a.x)[3] - (&b.x)[3]; }
+    __forceinline void setSub4_0(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b(0); (*this)(1) = a(1) - b(1); (*this)(2) = a(2) - b(2); (*this)(3) = a(3) - b(3); }
     __forceinline hkReal lengthSquared3_N3() const { return (&x)[0] * (*this)(0) + (*this)(1) * (*this)(1) + z * (*this)(2); }
     __forceinline void mul4_N3(hkReal s) { (*this)(0) *= s; (*this)(1) *= s; (*this)(2) *= s; (*this)(3) *= s; }
     __forceinline void mul4_4(hkReal s) { (*this)(0) *= s; (*this)(1) *= s; (*this)(2) *= s; (*this)(3) *= s; }
@@ -256,8 +256,9 @@ int hkTriangleShape::weldContactPoint(hkpVertexId* featurePoints, hkUint8& numFe
         hkVector4 contactLs; contactLs.setTransformedInversePos(*thisObjTransform, contactPointWs);
         hkVector4 d; d.setSub4_1(m_vertexA, contactLs);
         collisionNormalInOut(3) = hkMath::min2(-d.dot3_4(triangleNormal), distance);
-        return ACCEPT_MODIFIED;
     }
+    else
+    {
 
     collisionNormalInOut(3) = distance;
     
@@ -266,6 +267,7 @@ int hkTriangleShape::weldContactPoint(hkpVertexId* featurePoints, hkUint8& numFe
     hkVector4 d; d.setSub4_2(contactPointWs, centre);
     if (d.dot3_5(collisionNormalInOut) > 0.0f)
         return REJECT_CONTACT_POINT;
+    }
     return ACCEPT_MODIFIED;
     }
     return ACCEPT_UNMODIFIED;

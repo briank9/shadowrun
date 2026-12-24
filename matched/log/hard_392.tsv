@@ -1,0 +1,1 @@
+00a8b540	100	2853	512	/O2 /Gy	improved from 63.4%: both update paths as inlined helpers in the form of 00a8e0f0 and 00a8e630, agent type through a helper that takes the flag as hkBool by value, create function in a named local, sorted merge with continue instead of an else-if chain, cached aabb through a named reference (symbol count, fixes the last lea); no filler
