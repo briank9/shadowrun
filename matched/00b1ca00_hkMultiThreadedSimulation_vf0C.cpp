@@ -103,7 +103,11 @@ __forceinline void TimerStamp(const char* n) {
   if (h < (TimerCommand*)s.end) {
     h->name = n;
     unsigned lo;
-    __asm { __asm rdtsc __asm mov lo, eax }
+    // INLINE ASM: Havok timer
+    __asm {
+        rdtsc
+        mov dword ptr [lo], eax
+    }
     h->time = lo;
     s.cur = (char*)(h + 1);
   }
