@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fills the tables with how often each kind of world update is sent and how urgent it is.
+// NAME: NetUpdate_InitRateTables
 struct Triple {
     float x, y, z;
     void Set(float a, float b, float c) {

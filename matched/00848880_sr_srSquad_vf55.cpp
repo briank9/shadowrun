@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the team of a squad, taken from its first member.
+// NAME: sr::srSquad::GetTeam
 // sr::srSquad::vf55: if the pool at +0x8c releases nothing, return the static empty marker; else tail-call slot 85 of the first valid list entry.
 struct Obj {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

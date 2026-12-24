@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Adds a place for several bots to the list of places a group has to defend.
+// NAME: sr::teamp_defend::AddSharedPlace
 #define _SECURE_SCL 0
 #include <vector>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned size, void* heap);   // 0x4665d0

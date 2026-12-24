@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Counts the living bots in the first group of an attacking team.
+// NAME: sr::teame_ctfAttack::CountFirstGroup
 struct X { int Count(int a); };
 struct S8c { X* Get(int a); };
 struct Obj {

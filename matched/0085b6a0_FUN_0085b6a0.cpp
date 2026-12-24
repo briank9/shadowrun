@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00be1500)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Returns the place in an entry of a sorted tree where its colour for balancing is kept.
+// NAME: TreeNode_GetColor_0085b6a0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

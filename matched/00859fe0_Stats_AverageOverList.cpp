@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the average of how many bots are in the areas of a plan step.
+// NAME: sr::interestingAreaOfOp::GetAverageOccupancy
 struct Entry {
   int Classify(char* p);            // 0x59de80
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts gathering a group of bots: gives all its squads the same goal and lets them fight on their own.
+// NAME: sr::teamp_regroup::Enter
 // sr::teamp_regroup::vf36: base update, then walk the owner's cached member list and regroup each member.
 struct Obj;
 struct Member { void SetMode(int m); };     // 0x84ad40

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Changes what the bots of a squad want that goes for the artifact: more of that, but no searching, resurrecting or trees.
+// NAME: sr::teams_flag::ApplyWeight
 struct Type {
     bool isAncestorOf(Type*);
 };

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Tells whether enough bots of a group have reached an area; the longer it takes, the fewer are needed.
+// NAME: AI_HasGroupReachedArea
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

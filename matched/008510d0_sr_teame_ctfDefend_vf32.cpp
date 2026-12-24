@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of the defence plan of a bot team.
+// NAME: sr::teame_ctfDefend::Update
 struct List { void* GetNthValidEntry(int n); };
 struct Team {
   int CountEntriesByFlags(int a, int b);

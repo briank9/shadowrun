@@ -1,4 +1,6 @@
 // STATUS: MATCH (100.0%) early false return on Ready() || d268 >= p->d10
+// DOES: [Network] Reads an update when it is newer than the last one, else skips its data.
+// NAME: NetUpdate_ReadIfNewer
 // FUNCTION: 0085b4f0
 struct Pt0085b4f0 { char pad_0[0x10]; double d10; };
 struct Eng0085b4f0 {

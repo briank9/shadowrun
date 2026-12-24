@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of the attack plan of a bot team: new plans, next steps and help.
+// NAME: sr::teame_ctfAttack::Update
 struct Entry;
 struct List { Entry* GetNthValidEntry(int n); };   // 0x480a20
 struct Team {

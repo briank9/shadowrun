@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the updates of one object and gives up its share in each.
+// NAME: NetUpdateSet_Destroy
 #include <stddef.h>
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dst, size_t dstSize, const void* src, size_t count);
 extern void* g_heap;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a check value and a fixed mark behind an update, as a check for errors.
+// NAME: sr::NetUpdate::WriteDebugTrailer
 struct Bitstream {
   void WriteBits(const unsigned char& value, unsigned count);
   void MaskLowAndStore(const unsigned& value, unsigned count);

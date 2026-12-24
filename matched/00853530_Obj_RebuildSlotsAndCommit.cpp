@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Gathers the bots of an attacking team at the start and gives the groups their first task.
+// NAME: sr::teame_ctfAttack::Regroup
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

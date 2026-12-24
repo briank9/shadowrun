@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Keeps the order of the artifact carrier up to date with the area of the map where he is.
+// NAME: sr::teame_ctfAttack::UpdateCarrierOrder
 // NOTE: `if ((int)t > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();` emits no code; the extra use of t gives it ebx.
 #define V1(n) virtual void n();
 #define V4(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3)

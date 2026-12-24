@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Counts the members of a squad, if wanted only the living ones.
+// NAME: sr::srSquad::CountMembers
 struct Object {
     struct Methods {
         void *pad[0xec / 4];

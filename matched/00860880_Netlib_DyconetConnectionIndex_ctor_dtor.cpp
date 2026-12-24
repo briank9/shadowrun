@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a world update from a packet and applies it.
+// NAME: sr::NewWorldUpdate::Decode
 struct LogObj {
   char pad_0[9];
   char f9;

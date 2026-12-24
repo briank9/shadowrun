@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Orders a new character for a squad at one of its starting places.
+// NAME: sr::srSquad::SpawnMember
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                                  // 0x011e86d8

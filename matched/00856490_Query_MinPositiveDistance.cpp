@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the shortest distance from a point to the areas of a plan.
+// NAME: BotPlan_GetDistance
 struct Vec3 { float x, y, z; };
 extern const float g_FltMax;                     // 0xf1b990 (3.4028235e+38)
 

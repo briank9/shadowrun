@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a range of 48-byte records into fresh memory.
+// NAME: Array48_CopyToNew_00849840
 #include <new>
 
 struct Vector {

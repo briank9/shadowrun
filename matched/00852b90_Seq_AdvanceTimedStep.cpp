@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Goes on to the next step of the plan for the second group of an attacking team.
+// NAME: sr::teame_ctfAttack::AdvanceSecondGroup
 // Seq_AdvanceTimedStep: advance the step index through the sequence's item list once the current step's
 // timer/condition is satisfied; at the end reset and set state 3, otherwise restart the timer and play the step.
 struct Item {

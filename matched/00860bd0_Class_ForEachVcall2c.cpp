@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Resets for one client what is known about all updates of a world version.
+// NAME: sr::NewWorldUpdate::ResetClient
 struct Child {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

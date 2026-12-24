@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a group of bots that gathers again: squads that joined later get the same task and goal.
+// NAME: sr::teamp_regroup::Update
 // sr::teamp_regroup::vf32: base vf32, then every team member not in state 2 is set to 2 and handed to the team.
 struct Member {
     char pad_0[0x388];

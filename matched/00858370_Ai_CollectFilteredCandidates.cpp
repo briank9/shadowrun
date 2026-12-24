@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Picks an area for a bot by chance; near areas with few bots are more likely.
+// NAME: sr::teamMapData::PickArea
 #define _SECURE_SCL 0
 #include <vector>
 

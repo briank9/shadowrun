@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Passes a client on to a function of all updates of a world version; for most updates it does nothing.
+// NAME: sr::NewWorldUpdate::NotifyClientSlot0C
 struct Child {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

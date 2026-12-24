@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates an empty set of plans of the bot teams for a map.
+// NAME: sr::teamMapData::teamMapData
 struct Vec {
   int alloc;
   void* first;

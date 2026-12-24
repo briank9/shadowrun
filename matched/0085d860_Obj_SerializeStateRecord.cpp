@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the head of one entry of a world update; with debugging on also check values.
+// NAME: NetUpdateSet_WriteHeader
 struct Stream {
     int x; int mode;
     void Read(char* v);            // 0x65cca0

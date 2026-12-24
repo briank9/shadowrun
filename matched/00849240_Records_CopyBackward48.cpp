@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Moves a range of 48-byte records towards the end, last one first.
+// NAME: Array48_CopyBackward_00849240
 struct Record {
   float x, y, z;
   bool first, second;

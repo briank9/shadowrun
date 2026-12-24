@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] Probably: creates an empty connection number together with the standard debug and quality level.
+// NAME: ConnectionSettings_Construct
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
 struct SubBase {

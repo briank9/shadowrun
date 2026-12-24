@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Copies the members of a squad into a list.
+// NAME: sr::srSquad::CollectMembers
 #define _SECURE_SCL 0
 #include <vector>
 

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Starts the defence of an area: gives the squads their task and places and spreads the bots.
+// NAME: sr::teamp_defend::Enter
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

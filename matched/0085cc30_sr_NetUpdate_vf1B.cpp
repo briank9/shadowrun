@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes an update into a packet and counts for the statistics how much it took.
+// NAME: sr::NetUpdate::WriteCounted
 struct Stream {
   char pad_0[0x14];
   int position;

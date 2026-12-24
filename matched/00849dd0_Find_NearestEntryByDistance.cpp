@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the living member of a squad nearest to a point.
+// NAME: sr::srSquad::FindNearestMember
 // Walks the cache at this+0x8c and returns the entry (not flagged by vslot 0xec) whose position
 // (vslot 0x1cc result +0x24) is nearest to *p by squared distance.
 struct Vec3 { float x, y, z; };

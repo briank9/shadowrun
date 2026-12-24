@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes the world update with a given version to the log, or an error when there is none.
+// NAME: sr::WorldUpdateVersionManager::DumpContents
 // World_DumpContentsForVersion (0x861630): finds the world with the given version in a list; if found, posts
 // "worldupdatechange" and logs its banner, otherwise logs an outofsyncerror message (lazy LogSlot, see 0085cfd0).
 struct LogObj {

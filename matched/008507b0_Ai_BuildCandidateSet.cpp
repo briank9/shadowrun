@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Spreads the bots of a defending team anew when the artifact is no longer at its place.
+// NAME: sr::teame_ctfDefend::SplitToRecover
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

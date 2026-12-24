@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Probably: marks an update to be sent again to the clients whose last version with it was lost.
+// NAME: sr::NetUpdate::OnVersionLost
 namespace sr {
 class NetUpdate {
 public:

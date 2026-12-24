@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Probably: notes which player an update belongs to: the one who controls the object, else this machine.
+// NAME: sr::NetUpdate::UpdateOwner
 // Player_UpdateRespawnPose
 struct Tree { bool Tree_IsAncestorOf(int); };
 struct Obj { char pad[8]; Tree* tree; };

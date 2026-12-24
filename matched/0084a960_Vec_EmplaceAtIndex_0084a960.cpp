@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Inserts one 4-byte value into a list.
+// NAME: DwordArray_InsertOne_0084a960
 // Vector_IndexToIterator: VS2005 vector<T*>::insert(iterator where, const T& val):
 // off = size()==0 ? 0 : where-begin(); _Insert_n(where, 1, val); return begin()+off.
 typedef int Ty;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads the plans that bot teams have for a map.
+// NAME: sr::teamMapData::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

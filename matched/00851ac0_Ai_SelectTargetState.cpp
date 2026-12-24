@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Picks a plan for the second group of an attacking team; without one the remaining bots fight on their own.
+// NAME: sr::teame_ctfAttack::PickSecondPlan
 #define V1(n) virtual void n();
 #define V4(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3)
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)

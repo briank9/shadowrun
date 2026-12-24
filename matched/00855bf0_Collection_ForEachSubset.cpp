@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Looks up the named areas of the map for all plans of the bot teams.
+// NAME: sr::teamMapData::ResolveAreas
 #define _SECURE_SCL 0
 #include <vector>
 

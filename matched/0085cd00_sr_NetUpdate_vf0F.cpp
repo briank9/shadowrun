@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether an update is due for a client: not sent yet, enough time since the last one, and not his own.
+// NAME: sr::NetUpdate::IsDue
 struct Id { int a, b; };
 struct Player { char pad[0x48]; Id id; };
 struct Owner { char pad[0x48]; Player player; };

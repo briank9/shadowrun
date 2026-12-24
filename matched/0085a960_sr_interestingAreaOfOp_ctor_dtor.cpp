@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates an empty step of a bot plan.
+// NAME: sr::interestingAreaOfOp::interestingAreaOfOp
 struct Base {
   Base(int a);            // 0x46e410
   virtual ~Base();        // 0x46dee0

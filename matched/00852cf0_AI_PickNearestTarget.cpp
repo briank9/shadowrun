@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Picks the bot nearest to the artifact, up to 20 metres away, to fetch it.
+// NAME: sr::teame_ctfAttack::PickArtifactFetcher
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Adds one place to the list of places a group has to defend.
+// NAME: sr::teamp_defend::AddDefendPlace
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

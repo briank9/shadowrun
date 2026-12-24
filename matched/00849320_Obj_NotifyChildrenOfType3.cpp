@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Passes a notice on to the behaviour and the rules of a squad.
+// NAME: sr::srSquad::ForwardNotice
 extern void* DAT_01959718;
 
 struct Tree {

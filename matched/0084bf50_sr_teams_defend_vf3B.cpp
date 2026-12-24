@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Turns on the behaviour of a squad that defends a place when that is its task in a running round.
+// NAME: sr::teams_defend::GetDesire
 struct Obj { char pad_0[0x388]; int state; int Query(int a); };
 struct Game {
   virtual void v0();

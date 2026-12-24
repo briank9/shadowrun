@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Finishes a new squad member: finds a bot player without a character for it and puts it into the squad.
+// NAME: sr::srSquad::OnMemberCreated
 #include <new>
 
 #define V1(n) virtual void n();

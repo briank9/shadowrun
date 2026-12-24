@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Turns on the behaviour of a group of bots that defends an area when that is its task in a running round.
+// NAME: sr::teamp_defend::GetDesire
 struct Obj {
   char pad_0[0x208];
   int state;

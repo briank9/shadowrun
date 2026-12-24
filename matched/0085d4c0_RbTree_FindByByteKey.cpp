@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds the first shared world update whose key is not before a given one.
+// NAME: NetUpdateMap_LowerBound
 struct Key {
     unsigned char type;
     unsigned id;

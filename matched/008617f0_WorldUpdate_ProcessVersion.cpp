@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads a world version from a packet, finds the matching world update and lets it read the rest.
+// NAME: sr::WorldUpdateVersionManager::Decode
 struct LogObj {
   char pad_0[9];
   char f9;

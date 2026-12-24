@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vn8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds a number of copies of one 8-byte record at the end of a list.
+// NAME: Array8_AppendCopies_008567e0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

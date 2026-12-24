@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a world update for a version, a connection, a debug level and a quality level.
+// NAME: sr::NewWorldUpdate::NewWorldUpdate
 struct Z4 { int a, b, c, d; Z4() : a(0), b(0), c(0), d(0) {} };
 struct H1 { unsigned b; H1() : b(0x80000000) {} };
 struct SB { bool f; char pad[0x54 - 0x15]; H1 h; SB() { f = false; } };

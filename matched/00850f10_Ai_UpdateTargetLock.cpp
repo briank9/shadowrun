@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets a defending team react when an enemy is where it should not be, or when its reserve group has arrived.
+// NAME: sr::teame_ctfDefend::React
 struct Unit;
 struct HandleEntry { Unit* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

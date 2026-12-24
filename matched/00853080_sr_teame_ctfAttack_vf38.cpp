@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Looks up where the artifact and the goal are and who carries it, for the attack plan of a bot team.
+// NAME: sr::teame_ctfAttack::UpdateKnowledge
 extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec3 {
     float x, y, z;

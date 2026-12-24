@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads the updates of one object from a packet and writes to the log when the check values are wrong.
+// NAME: NetUpdateSet_Read
 struct LogObj {
     char pad0[9];
     char f9, fa, fb;

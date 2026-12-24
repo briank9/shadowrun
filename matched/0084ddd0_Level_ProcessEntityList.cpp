@@ -1,4 +1,6 @@
 // STATUS: MATCH - Make() writes to r.h, not to the start of the record; resolver form of matched siblings
+// DOES: [AI] Gives the squads of a defending group their guard places, taken from the goal areas.
+// NAME: sr::teamp_defend::AssignGuardPlaces
 // Level_ProcessEntityList: resolves the owner handle at this+0x40, walks the owner's cached entity list; for each
 // entity finds its sub-list, and for every item there builds a record from the item's position (+0.25 height)
 // and pushes it to the entity.

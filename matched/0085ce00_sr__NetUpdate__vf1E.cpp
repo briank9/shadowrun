@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether the object of an update no longer exists.
+// NAME: sr::NetUpdate::IsObjectGone
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

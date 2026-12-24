@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Resets for one client what is known about the updates of all world versions.
+// NAME: sr::WorldUpdateVersionManager::ResetClient
 struct Payload {
     void Visit(int a);
 };

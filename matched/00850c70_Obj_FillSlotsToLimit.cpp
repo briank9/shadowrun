@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Fills the first group of a defending team up to half of the bots.
+// NAME: sr::teame_ctfDefend::FillFirstGroup
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 struct Group {

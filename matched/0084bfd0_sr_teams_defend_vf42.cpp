@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [AI] Changes what the bots of a defending squad want: no going for the artifact, close in only on enemies in the goal area.
+// NAME: sr::teams_defend::ApplyWeight
 struct TreeNode { bool IsAncestorOf(TreeNode* other); };
 extern TreeNode* g_19595bc;
 extern TreeNode* g_195959c;

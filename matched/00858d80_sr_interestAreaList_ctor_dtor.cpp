@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys a plan of a bot team, a list of areas.
+// NAME: sr::interestAreaList::~interestAreaList
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* DAT_011e86d8;

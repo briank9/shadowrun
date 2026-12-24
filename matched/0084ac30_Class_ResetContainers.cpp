@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Forgets all guard places and firing places of a squad.
+// NAME: sr::srSquad::ClearPlaces
 #define _SECURE_SCL 0
 #include <new>
 

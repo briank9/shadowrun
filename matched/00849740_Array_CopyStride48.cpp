@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills a range of 48-byte records with one value.
+// NAME: Array48_Fill_00849740
 struct Entry {
     float x, y, z;
     unsigned char a, b;

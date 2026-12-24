@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the living member of a squad farthest from a point.
+// NAME: sr::srSquad::FindFarthestMember
 struct Vec3 { float x, y, z; };
 struct Phys { char pad_0[0x24]; Vec3 pos; };
 

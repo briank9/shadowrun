@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates an empty plan of a bot team, a list of areas.
+// NAME: sr::interestAreaList::interestAreaList
 struct Base {
   Base(int a);            // 0x46e410
   virtual ~Base();        // 0x46dee0

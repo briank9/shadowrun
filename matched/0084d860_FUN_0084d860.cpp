@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C02)
+// DOES: [AI] Creates the behaviour of a group of bots that defends an area.
+// NAME: sr::teamp_defend::Create
 // Factory: allocate 0x44 bytes with the caller's tag and construct the object in place: base ctor out of line
 // (argument from a global), then the inline derived ctor (1 member store(s) around the vptr store).
 extern int g_ctorArg;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends the help of the reserve group after a time or when the artifact has changed hands.
+// NAME: sr::teame_ctfAttack::UpdateHelp
 // sr::teame_ctfAttack helper: if the team check passes and the timer/flag state calls for it, reset the 2nd entry.
 struct Entry { void Reset(); };   // 0x846f70
 struct List { Entry* GetNthValidEntry(int n); };   // 0x480a20

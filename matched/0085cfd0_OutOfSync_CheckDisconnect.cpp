@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes to the log that this machine is out of step with the server and asks for the disconnect.
+// NAME: OutOfSync_RequestDisconnect
 // OutOfSync disconnect: logging-macro site with a lazily created static log channel, then sets a flag.
 struct LogObj {
   char pad_0[9];

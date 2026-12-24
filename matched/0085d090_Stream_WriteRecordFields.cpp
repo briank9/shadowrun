@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Adds the type, group and state of one object to the checksum of a world update.
+// NAME: NetUpdate_AddToChecksum
 unsigned Crc32_Update(const void* p, unsigned n, unsigned* crc);
 
 struct Stream {

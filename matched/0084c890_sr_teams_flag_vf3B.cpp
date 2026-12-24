@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Turns on the behaviour of a squad that goes for the artifact when that is its task in a running round.
+// NAME: sr::teams_flag::GetDesire
 struct Unit {
     char pad[0x388];
     int team;

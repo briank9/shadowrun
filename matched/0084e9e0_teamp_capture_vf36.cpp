@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 0084d0d0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Starts the behaviour of a group of bots that takes an area: puts all its bots into the first squad and lets them fight on their own.
+// NAME: sr::teamp_capture::Enter
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

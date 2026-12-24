@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the goal areas of a squad, taken from its platoon.
+// NAME: sr::srSquad::GetGoalAreas
 struct Obj { int Ext(void* p); };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether a point lies in one of the areas of a plan step.
+// NAME: sr::interestingAreaOfOp::ContainsPoint
 struct Entry {
     bool matches(void*, float);
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the plan nearest to a place, and the step of it that is nearest.
+// NAME: sr::teamMapData::FindNearestPlan
 struct Vec3 {
     float x, y, z;
     Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates a plan of a bot team by the distance to its areas and by how many bots are there already.
+// NAME: sr::teamMapData::GetPlanWeight
 struct Vec3 { float x, y, z; };
 struct Node { Vec3 GetPos(); };                            // 0x59e740
 struct Cache;

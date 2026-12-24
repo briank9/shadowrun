@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Gives a squad a new task and lets its members decide again what to do.
+// NAME: sr::srSquad::SetTask
 struct Entry { void flush(); };
 struct __declspec(align(8)) Iterator {
     void* list;

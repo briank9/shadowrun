@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a squad: sends its members to look at the guard places in turn.
+// NAME: sr::srSquad::Update
 int Rand_NextWord();                         // 0x487f60
 extern const float g_randScale;              // 0x126e4b8
 inline float RandUnit() {

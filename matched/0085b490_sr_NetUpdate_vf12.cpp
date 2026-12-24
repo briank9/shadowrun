@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Probably: takes a snapshot of the present state of the object, which is then sent.
+// NAME: sr::NetUpdate::TakeSnapshot
 namespace sr {
 struct Buffer {
     virtual void v0(); virtual void v1(); virtual void v2();

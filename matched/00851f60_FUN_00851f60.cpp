@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Puts the bots that protect the artifact carrier into the first group and picks a plan for the way.
+// NAME: sr::teame_ctfAttack::PlanWithCarrier
 #define V1(n) virtual void n();
 #define V4(n) V1(n##0) V1(n##1) V1(n##2) V1(n##3)
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)

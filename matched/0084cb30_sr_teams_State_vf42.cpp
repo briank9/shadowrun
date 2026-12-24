@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Halves how much a squad member wants something that leads away from the goal areas; resurrection is not affected.
+// NAME: sr::teams_State::ApplyWeight
 struct Vec3 {
     float x, y, z;
     Vec3() {}

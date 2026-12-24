@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether enough bots of a group, and the carrier with them, have reached an area; the longer it takes, the fewer are needed.
+// NAME: AI_HasGroupReachedAreaWithCarrier
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_heap;                                  // 0x11e86d8
 

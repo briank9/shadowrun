@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Probably: tells all updates of a world version that this version was lost on the way.
+// NAME: sr::NewWorldUpdate::OnVersionLost
 struct Child {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

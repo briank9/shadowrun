@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Raises the number of entries of a linked list and reports an error when it would grow too long.
+// NAME: List_AddToSize_0085e160
 // std::list/_Tree<T>::_Incsize-style size check: throws length_error("list<T> too long") on overflow, else size += count.
 struct StdString {
   int pad_0[7];

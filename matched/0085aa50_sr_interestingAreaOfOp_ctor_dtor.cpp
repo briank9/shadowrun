@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys a step of a bot plan.
+// NAME: sr::interestingAreaOfOp::~interestingAreaOfOp
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

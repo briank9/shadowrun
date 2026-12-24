@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the list of world versions for a connection.
+// NAME: sr::WorldUpdateVersionManager::WorldUpdateVersionManager
 struct Node { Node* next; Node* prev; int v; };
 struct Alloc0 {};
 struct List {

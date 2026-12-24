@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Answers a call for help: sends the reserve group of an attacking team to an area.
+// NAME: sr::teame_ctfAttack::StartHelp
 struct Entry {
   void Flush();          // 0x846f70
   void Begin(int a);     // 0x847950

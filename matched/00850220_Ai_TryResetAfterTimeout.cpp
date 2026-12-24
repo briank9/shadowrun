@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends the help of the reserve group after 30 seconds or when things have changed.
+// NAME: sr::teame_ctfDefend::UpdateHelp
 struct Entry {
   void Flush();          // 0x846f70
 };

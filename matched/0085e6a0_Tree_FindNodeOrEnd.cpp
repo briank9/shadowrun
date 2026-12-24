@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Finds the shared world update with a given key.
+// NAME: NetUpdateMap_Find
 struct Key {
   unsigned char type;
   unsigned id;

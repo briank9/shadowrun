@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Splits a defending bot team when there is no plan for the map: up to half of it goes to one group, the rest stays together.
+// NAME: sr::teame_ctfDefend::SplitWithoutPlan
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 struct Team;

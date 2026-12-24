@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Inserts 48-byte records into a list.
+// NAME: Array48_InsertCopies_0084b720
 // std::vector<Rec48>::_Insert_n (VS2005 STL shape) with try/catch-rethrow around the reallocating copy.
 struct Rec48 {
   struct V3 { float x, y, z; } a; char c, d; struct W { int v; W(const W& o) : v(o.v) {} } e; double f, g; int h;

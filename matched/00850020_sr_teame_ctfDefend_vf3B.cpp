@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Turns on the defence plan of a bot team when it has to guard the artifact in a running round.
+// NAME: sr::teame_ctfDefend::GetDesire
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 struct Obj {

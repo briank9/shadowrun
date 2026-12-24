@@ -2,6 +2,8 @@
 // Picks a random entry among those with the fewest handles and adds the target to it; keeps the old choice for 2.5 s.
 // Owner holds a vector<Entry*> at +0x3ac; each Entry has a std::list of handles at +0xc (sister: 00846d60).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Gives a bot the place of the squad with the fewest bots, picked by chance among equals.
+// NAME: sr::srSquad::PickLeastUsedPlace
 #define _SECURE_SCL 0
 #include <list>
 struct Target { int pad_0; unsigned handle; };

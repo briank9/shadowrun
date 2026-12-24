@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Loads one step of a bot plan: named areas of the map with their settings.
+// NAME: sr::interestingAreaOfOp::Load
 struct Table;
 extern Table* g_1959750;
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Probably: works out how urgent an update is for a client: the longer it has waited, the more; other values for his own objects.
+// NAME: sr::NetUpdate::UpdatePriority
 struct Rate { unsigned limit, base, altLimit, altBase; };
 extern Rate rates[];
 struct Id { unsigned low, high; };

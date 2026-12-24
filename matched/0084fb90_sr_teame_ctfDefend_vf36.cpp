@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the defence plan of a bot team.
+// NAME: sr::teame_ctfDefend::Enter
 struct Vec3 {
     float x, y, z;
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}

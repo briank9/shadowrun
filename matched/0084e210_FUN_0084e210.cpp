@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a 4-byte value to the end of a list.
+// NAME: DwordArray_PushBack_0084e210
 // Vec_PushBackDword: VS2005 vector<int>::push_back: room -> scalar _Ufill of one element; else insert(end(), val).
 typedef int Ty;
 struct iterator {

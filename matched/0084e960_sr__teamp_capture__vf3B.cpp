@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Turns on the behaviour of a group of bots that takes an area when that is its task in a running round.
+// NAME: sr::teamp_capture::GetDesire
 struct Obj { char pad_0[0x208]; int state; int Query(int a); };
 struct Game {
   virtual void v0();

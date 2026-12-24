@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs48; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds a number of copies of one 48-byte record at the end of a list.
+// NAME: Array48_AppendCopies_0084a920
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

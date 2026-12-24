@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Counts the clients and the characters in the match and prepares all updates for sending.
+// NAME: sr::NewWorldUpdate::Update
 namespace Netlib {
 struct DyconetClient { virtual ~DyconetClient(); };
 }

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Starts the behaviour of a group of bots that searches an area: puts all its bots into the first squad and lets them fight on their own.
+// NAME: sr::teamp_search::Enter
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

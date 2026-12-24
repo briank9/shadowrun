@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real std::map<K16,int>::insert, _SECURE_SCL 0, GameAlloc)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Adds a world update to the shared ones unless there is one with this key already.
+// NAME: NetUpdateMap_Insert
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

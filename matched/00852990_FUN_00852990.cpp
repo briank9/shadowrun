@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Goes on to the next step of the plan for the group with the artifact carrier, or drops the plan when few bots are left.
+// NAME: sr::teame_ctfAttack::AdvanceCarrierGroup
 // Owner::Update: steps a timed sequence. Callees are thiscall members. The time difference must be written inline in the
 // call argument from a named 'now' (a named dt local gives x87 fsub); _ReadWriteBarrier stops cross-jumping the two reset tails.
 #include <intrin.h>

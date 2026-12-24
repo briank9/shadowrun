@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys a world update of an object and takes it off the list of shared updates.
+// NAME: sr::NetUpdate::~NetUpdate
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_11e86d8;
 

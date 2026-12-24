@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Picks the common target of a squad: the enemy its members care about most.
+// NAME: sr::srSquad::UpdateTarget
 #include <string.h>
 #pragma intrinsic(memset)
 

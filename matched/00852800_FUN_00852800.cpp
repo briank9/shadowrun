@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Goes on to the next step of the attack plan when the first group has reached its area.
+// NAME: sr::teame_ctfAttack::AdvanceFirstGroup
 // Seq::AdvanceTimedStep: sister of 00852b90/00852990. Advances the step index once the current step's condition
 // is satisfied; at the end resets and sends the player on, otherwise restarts the timer and plays the next step.
 struct Item {

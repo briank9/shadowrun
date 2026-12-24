@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a group of bots that defends an area; does nothing beyond the common part.
+// NAME: sr::teamp_defend::Update
 namespace gaia {
 struct State_nullLower {
   bool vf32();

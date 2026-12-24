@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Hands the defence places of an area of the map to all squads of a group.
+// NAME: sr::teamp_defend::AssignAreaPlaces
 struct Owner;
 struct Lists;
 struct HandleEntry { void* obj; unsigned tag; };

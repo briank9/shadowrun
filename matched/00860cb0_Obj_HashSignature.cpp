@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Works out the checksum of a world update, so that both sides can compare what they have.
+// NAME: sr::NewWorldUpdate::GetChecksum
 // NOTE: __declspec(noalias) on String_Format is a no-code knob: str.s may then stay in a register across the calls.
 extern "C"  __declspec(dllimport) unsigned int __cdecl strnlen(const char* s, unsigned int maxlen);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

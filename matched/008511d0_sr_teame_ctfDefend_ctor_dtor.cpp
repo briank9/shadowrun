@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the defence plan behaviour of a bot team.
+// NAME: sr::teame_ctfDefend::teame_ctfDefend
 // sr::teame_ctfDefend ctor: base teame_State(arg), two lists (0x44, 0x54), two flag bytes.
 // EH map (FuncInfo 0x107f56c): state 0 -> ~teame_State (0x853b30), state 1 -> list at +0x44 (0x5a3920).
 struct List {

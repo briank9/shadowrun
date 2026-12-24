@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the current world version into a packet and keeps the average time between packets up to date.
+// NAME: sr::WorldUpdateVersionManager::Encode
 // Class_UpdateFrameRateAverage: masks the owner's field into the stream, counts frames and every 31st frame
 // recomputes the average frame interval from the performance counter, then forwards to the owner.
 __int64 w_QueryPerformanceCounter();

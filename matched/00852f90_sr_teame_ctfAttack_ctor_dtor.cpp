@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the attack plan behaviour of a bot team.
+// NAME: sr::teame_ctfAttack::teame_ctfAttack
 // sr::teame_ctfAttack ctor: base teame_State(arg), four lists (0x48..0x78), then scalar fields.
 #include <string.h>
 #pragma intrinsic(memset)

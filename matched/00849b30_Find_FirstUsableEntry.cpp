@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the first member of a squad that has nothing special to do.
+// NAME: sr::srSquad::FindFreeMember
 struct Entry {
     virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3();
     virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7();

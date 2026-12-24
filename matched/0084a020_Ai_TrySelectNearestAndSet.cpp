@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets a member of a squad give an order for the area when the squad has reached its goal area.
+// NAME: sr::srSquad::CallOutOrderAtGoal
 // Ai_TrySelectNearestAndSet: if any matching scene objects, walk the list for the first entry, average the
 // active points, test the radius and apply the state change to the nearest entry.
 struct Vec3 { float x, y, z; };

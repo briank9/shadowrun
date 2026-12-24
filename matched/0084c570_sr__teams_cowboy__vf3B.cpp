@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Turns on the behaviour of a squad whose bots fight on their own when that is its task in a running round.
+// NAME: sr::teams_cowboy::GetDesire
 struct Obj { char pad_0[0x388]; int state; int Query(int a); };
 struct Game {
   virtual void v0();

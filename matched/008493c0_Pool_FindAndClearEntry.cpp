@@ -1,4 +1,6 @@
 // STATUS: MATCH Resolve returns ((HandleEntry&)e).obj, the 00967180 fix (handle sweep)
+// DOES: [AI] Finds the place that belongs to a bot or one whose owner is gone and notes the bot as its owner.
+// NAME: sr::srSquad::TakeGuardPlace
 struct Obj {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
   virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();

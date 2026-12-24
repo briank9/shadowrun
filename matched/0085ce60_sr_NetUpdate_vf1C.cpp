@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the kind of an update and the number of its object into the packet, as a check for errors.
+// NAME: sr::NetUpdate::WriteDebugHeader
 struct Bitstream {
   void WriteBits(const unsigned char& value, unsigned count);
   void WriteBits(const unsigned short& value, unsigned count);

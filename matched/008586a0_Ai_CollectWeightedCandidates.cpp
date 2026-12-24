@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Picks a plan for a bot team by chance; each plan has its own weight.
+// NAME: sr::teamMapData::PickPlan
 #define _SECURE_SCL 0
 #include <vector>
 

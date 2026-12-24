@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [AI] Changes how much a member wants something, by the orders of its squad and the places to defend.
+// NAME: sr::srSquad::ApplyWeight
 extern void* DAT_01959718;
 extern void* DAT_019595a8;
 extern void* DAT_01959598;

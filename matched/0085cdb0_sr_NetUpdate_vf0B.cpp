@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Resets for one client what is known about an update, so that it is sent again.
+// NAME: sr::NetUpdate::ResetClient
 struct Clock {
   char pad_0[0x134];
   unsigned milliseconds;

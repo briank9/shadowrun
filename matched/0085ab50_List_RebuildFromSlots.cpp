@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Looks up the areas of the map that a plan step names.
+// NAME: sr::interestingAreaOfOp::ResolveAreas
 #define _SECURE_SCL 0
 #include <list>
 

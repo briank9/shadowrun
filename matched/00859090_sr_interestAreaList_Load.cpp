@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Loads a plan of a bot team, a list of areas.
+// NAME: sr::interestAreaList::Load
 #define _SECURE_SCL 0
 #include <vector>
 

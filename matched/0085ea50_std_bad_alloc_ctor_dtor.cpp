@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mi20; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Allocates an entry of a sorted tree and fills it in.
+// NAME: TreeNode_Create_0085ea50
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

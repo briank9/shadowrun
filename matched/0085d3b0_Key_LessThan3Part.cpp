@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Compares two keys of shared world updates: kind, object and further numbers.
+// NAME: NetUpdateKey_Less_0085d3b0
 struct Key {
     unsigned char first;
     unsigned second;

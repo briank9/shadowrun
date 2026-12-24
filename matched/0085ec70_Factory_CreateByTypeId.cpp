@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the update of a given kind for an object and creates it when there is none yet.
+// NAME: NetUpdate_GetOrCreate
 // NOTE: KEEP_USE only adds uses for the register choice, it emits no code
 struct Key {
     unsigned char type;
