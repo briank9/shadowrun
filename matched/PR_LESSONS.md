@@ -4,6 +4,24 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2626: Match 3 near-misses (follow-up)
+
+- Next pointer shared too early in a list erase -> `x ? x : x` around the item pointer passed to the inlined Erase (0099bdb0, Wwise).
+- `movzx eax,[eax+esi]` with base and index swapped -> the same knob keeps the matrix base and the row pointer apart (00abea80).
+- ecx loaded after edi for `rep movsd` -> the count goes through `x ? x : x`, so it is loaded before the first call (00aa1f60).
+- Two float conversions swapped before a sign test -> a second copy of the distance for the sign test (00bbba80).
+
+## PR 2625: Match 75 functions, 2 improved (46 retry2 batches, 1146 to 1199)
+
+- `lea reg,[ecx+N]` where we get `add ecx,N`, or ecx avoided for no reason -> ecx still holds `this`: the callee is a member function, even if it never reads ecx (0079d590, 00745090, 007ca730, 007450c0).
+- Heap, sort and list helpers -> the real STL first: `std::_Pop_heap_0` over vector iterators (005c3090, 005b3df0, 00974c60), `std::list::splice` (008e6e80).
+- /O1 callees with register arguments -> the real callee body in the file as static noinline; no link time code generation needed (00b88efa, 00bb7732, 00b7e4ff).
+- Constructors: members in the init list, some set again in an inline `reset()`; the repeated stores vanish but decide the order. A novtable base puts the vtable store last (0060b8f0, 006100c0).
+- Constant pushed from a register -> a small class by value, `MemTag(4)` or `struct { int }` (00712b60, 004290f0). `mov cl,1; mov [eax],cl` -> a one-byte class returned by value (00aa1d60).
+- A wrapper that calls and returns instead of jumping -> one __int64 argument blocks the tail call (009ab240).
+- movq copies -> structs under /arch:SSE2: 12 bytes is movq + mov, 10 bytes is movq + word (005c1260, 007869f0).
+- Null check `je; lea; jmp; xor` -> an implicit upcast to a second base (00640490).
+
 ## PR 2624: Match 37 functions, 1 improved (25 retry2 batches, 1298 to 1329)
 
 - `mov eax,ecx` or `mov eax,[arg]` first and never overwritten -> the function returns `*this` or that argument (00456030, 00a718a0).
