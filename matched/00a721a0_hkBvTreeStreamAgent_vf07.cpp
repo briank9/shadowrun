@@ -1,4 +1,4 @@
-// STATUS: 87.3% zeroes both vectors in one statement each, fills the context in another order; registers left (about 280 variants)
+// STATUS: MATCH (the container is read into a local first and stored last, like in the sibling agents 00a873d0 and 00a87a70)
 // DOES: [Physics] Clears the stored bounding box, collects both bodies, the shape container and the dispatcher input, and passes them with the list of child agents to a helper (purpose of the helper unknown).
 // FLAGS: /O2 /Gy
 struct hkVector4 { float x, y, z, w; __forceinline void setZero4() { x = y = z = w = 0.0f; } };
@@ -12,12 +12,8 @@ void hkBvTreeStreamAgent::vf07(void* a, Body* b, void* c, void* d)
 {
     m_min.setZero4();
     m_max.setZero4();
+    const void* container = b->m_shape->getContainer();
     Ctx ctx;
-    ctx.m_container = b->m_shape->getContainer();
-    ctx.m_bodyB = b;
-    ctx.m_mgr = m_mgr;
-    ctx.m_bodyA = a;
-    ctx.m_input = c;
-    ctx.m_out = d;
+    ctx.m_bodyA = a; ctx.m_bodyB = b; ctx.m_input = c; ctx.m_mgr = m_mgr; ctx.m_out = d; ctx.m_container = container;
     Helper(m_agentTrack, ctx);
 }

@@ -1,0 +1,1 @@
+00ac1bc0	16.4	900	166	/O2 /Oy /Gy /EHs-c-	unchanged: stock 5.1 classes give the same instructions but the type byte is loaded before the zero stores, so zero moves from ebx to edi; hkBool, enum, reference and constructor forms, RTM and barriers do not change it
