@@ -1,6 +1,6 @@
 // STATUS: MATCH
-// DOES: [Lights] Adds an entry to the last list of the light manager (+0x320), which is emptied when the level ends.
-// NAME: sr::srLightManager::AddTemporaryLight
+// DOES: [Lights] Adds a surroundings picture for reflections to the list of the light manager, which is emptied when the level ends.
+// NAME: sr::srLightManager::AddEnvMap
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

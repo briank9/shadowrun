@@ -1,6 +1,6 @@
 // STATUS: 71.8% compiler-made operator= of the 0x280-byte record; 6 of 517 rows differ (fld/fstp against movq at +0x88, one loop alignment, one operand order)
-// DOES: [Network] Copies one session record: address, names, strings, key/value lists and tables; the cached address text is cleared.
-// NAME: ConsoleSessionRecord::operator=
+// DOES: [Network] Copies the data of one dedicated server; the stored text of its address is cleared.
+// NAME: sr::DedicatedServerInfo::operator=
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 struct AllocDesc { void* heap; };
