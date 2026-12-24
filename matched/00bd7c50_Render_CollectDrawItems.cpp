@@ -1,6 +1,6 @@
-// STATUS: 59.9% right length, no volatile any more; left: frame 0x50 instead of 0x5c (key and the short ids get the dead parameter slots, the original gives those to the loop offset) and a/key swapped (edi/ebp)
+// STATUS: 60.6% right length; left: frame 0x50 instead of 0x5c (key and the short ids share the dead slot of parameter a, the original gives that slot to the loop offset)
+// NOTE: with "if (!b) b = &lb;" as well every instruction but the frame size and one index order is right (5 of 184 rows), but it is 9 bytes short and scores 28.9%.
 // DOES: [Rendering] Goes through a list of keyed elements, looks up the object behind each key and sorts new ones into an id list or a key/value list, marking repeats in two lookup maps.
-// NOTE: the volatile read of val is a no-code knob (it changes the stack slots).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <map>
@@ -38,11 +38,6 @@ template<class T, class U> bool operator!=(const GameAlloc<T>&, const GameAlloc<
 
 typedef std::map<unsigned int, int, std::less<unsigned int>, GameAlloc<std::pair<const unsigned int, int> > > MapA;
 typedef std::map<unsigned short, int, std::less<unsigned short>, GameAlloc<std::pair<const unsigned short, int> > > MapB;
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-extern const float zdum;
-template<class I> __forceinline bool Ne(I x, I y) { return x != y; }
-template<class I, class C> __forceinline bool NeP(I x, C& c) { return x != c.end(); }
-template<class I, class C> __forceinline bool NeR(const I& x, C& c) { return x != c.end(); }
 struct KV { unsigned key; unsigned val; KV(unsigned k, unsigned v) : key(k), val(v) {} };
 struct IdVec { void push_back(const unsigned& v); };   // 0xbd7be0
 struct KVVec { void push_back(const KV& v); };         // 0xbd7b20
@@ -72,18 +67,18 @@ void Collector::Collect(IdVec* ids, KVVec* pairs, SetA* a, SetB* b)
   int i;
   SetA la;
   SetB lb;
-  SetA* pa = a ? a : &la;
+  if (!a) a = &la;
   SetB* pb = b ? b : &lb;
   for (i = 0; i < count; i++) {
     key = elems[i].key;
     val = elems[i].val;
     Thing* t = Check_MatchTypeAndDispatch(key);
-    bool found = pa->find(key)._Mynode() != pa->end()._Mynode();
+    bool found = a->find(key)._Mynode() != a->end()._Mynode();
     if (found || (t && pb->find(t->Id())._Mynode() != pb->end()._Mynode())) {
-      (*pa)[key] = 1;
+      (*a)[key] = 1;
       if (t) (*pb)[t->Id()] = 1;
     } else {
-      (*pa)[key] = 0;
+      (*a)[key] = 0;
       if (t) {
         id = t->id; ids->push_back(id);
         u = (unsigned short)t->id; (*pb)[u] = 0;

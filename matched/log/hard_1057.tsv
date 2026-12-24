@@ -1,0 +1,1 @@
+00865100	59.8	0	390	default	improved from 48.9%: difference taken before the copy of the line point, free Vec3 operators by value, lookup helper with an out reference; left: edi should hold the second prop, load order in the vector block

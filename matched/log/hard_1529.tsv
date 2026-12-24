@@ -1,0 +1,1 @@
+008632d0	70.5	0	493	default	unchanged: with the handle lookup of the matched neighbours (00863720) the first 21 rows and the spill of this come out naturally, and volatile reads of the two stored limits put the range pointer in edi, but the best form has 35 wrong rows and 47.8% (scratch mid2/s863f.py); left: both limits loaded before the first decode

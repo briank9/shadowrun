@@ -1,0 +1,1 @@
+005535c0	52.4	0	326	default	unchanged: the accessor product of 006cb0d0 with per-column copies of b and a(0,0), a(0,1) in locals, no J_, gives the same number of wrong rows (140 against 139) as the installed version but scores 9.1% (54 bytes longer, scratch mid2/005535c0_v.cpp); left: column 0 reads a before b, columns 1 to 3 read b before a

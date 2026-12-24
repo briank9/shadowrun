@@ -1,0 +1,1 @@
+00bd7c50	60.6	0	228	default	improved from 59.9%: if (!a) a = &la; instead of a second pointer; the same for b gives 5 wrong rows of 184 but 28.9% (scratch mid2/00bd7c50_best.cpp); left: frame 0x50 instead of 0x5c

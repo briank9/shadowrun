@@ -1,7 +1,7 @@
-// STATUS: 48.9% - spill slots, register of the second lookup, vector block
+// STATUS: 59.8% exact size and frame; left: registers of the second lookup (edi should hold the second prop, not the first), load order of the products in the vector block
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Effects] Updates the mirror decoy: creates or releases its two props, hides them when the effect is off, otherwise places one at the owner and one mirrored across the line stored in the hologram.
-// NOTE: the first 120 instructions differ only in stack slots. With the position copied after the difference (Vec3 A = pos - origin_74 first) the length is 1142 of 1140 bytes with 91 instead of 109 differing instructions, but it scores 47.1%. The original frame is 16 bytes larger: the copy of the line point has its own slot there.
+// NOTE: the difference from the line point is taken before the point is copied, and the Vec3 operators are free functions that take their operands by value; both give the frame and length of the original.
 
 struct Obj;
 struct __declspec(align(8)) HandleEntry { Obj* obj; unsigned check; };
@@ -15,12 +15,13 @@ struct Vec3 {
   Vec3() {}
   Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
   Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
-  Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
-  Vec3 operator+(const Vec3& o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
-  Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
   float Dot(const Vec3& o);
 };
 
+__forceinline Vec3 operator-(Vec3 a, Vec3 b) { return Vec3(a.x - b.x, a.y - b.y, a.z - b.z); }
+__forceinline Vec3 operator+(Vec3 a, Vec3 b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
+__forceinline Vec3 operator*(Vec3 a, float s) { return Vec3(a.x * s, a.y * s, a.z * s); }
+__forceinline Vec3 operator*(float s, Vec3 a) { return Vec3(a.x * s, a.y * s, a.z * s); }
 struct Obj {
   char pad_0[0x4];
   unsigned field_4;
@@ -65,6 +66,7 @@ struct Hologram {
 extern HandleEntry g_HandleTable[];   // 0x011e8cf0, 8-byte entries (obj, check)
 extern unsigned DAT_01279330;         // ancestor root for Tree_IsAncestorOf
 
+__forceinline void Check(Obj*& r, Obj* h) { Obj* o = h->ref_60.Resolve(); r = 0; if (o != 0 && o->tree_8->IsAncestorOf(DAT_01279330)) r = o; }
 #define RES(dst, x) { volatile HandleEntry* q = &g_HandleTable[(x) & 0xffff]; Obj* o = q->obj; unsigned t = q->check; e.obj = o; unsigned hh = (x); e.check = t; unsigned __int64 a = e.check; unsigned __int64 b = hh; if (a == b) dst = e.obj; else dst = 0; }
 
 // FUNCTION: 00865100
@@ -92,12 +94,8 @@ void Hologram::vf17() {
   if (local_90 == 0) return;
 
   if (local_94 != 0 && local_8c != 0) {
-    Obj* o1 = local_90->ref_60.Resolve();
-    local_90 = 0;
-    if (o1 != 0 && o1->tree_8->IsAncestorOf(DAT_01279330)) local_90 = o1;
-    Obj* o2 = local_94->ref_60.Resolve();
-    local_94 = 0;
-    if (o2 != 0 && o2->tree_8->IsAncestorOf(DAT_01279330)) local_94 = o2;
+    Check(local_90, local_90);
+    Check(local_94, local_94);
 #define first local_90
 #define second local_94
     if (first != 0 && second != 0) {
@@ -115,8 +113,8 @@ void Hologram::vf17() {
         second->SetSlotFlagOrValue(0, 0xffffffff);
         Obj* node = h_4c.Lookup();
         if (node != 0) {
+          Vec3 A(pos - origin_74);
           Vec3 P(origin_74);
-          Vec3 A(pos - P);
           Vec3 B(dir_68);
           float d = A.Dot(B);
           Vec3 proj = P + B * d;

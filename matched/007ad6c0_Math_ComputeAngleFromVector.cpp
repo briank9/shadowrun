@@ -1,4 +1,4 @@
-// STATUS: 16.6% logic identical; original keeps p in ecx (push ecx frame, sum in a fresh [esp] slot, cvtpd2ps), ours p in eax and packs the sum into the arg slot
+// STATUS: 69.1% left: p sits in eax instead of ecx and the result has its own stack slot instead of the argument slot; the original holds eax free for the square root bit trick (probably inline assembly there)
 struct Params {
   char pad[0x504];
   float f504;
@@ -18,12 +18,15 @@ struct Obj {
   float Compute(Params* p);
 };
 
-inline float FastSqrt(float f) { int i = *(int*)&f; i >>= 1; i += 0x1fc00000; float r = *(float*)&i; return r; }
+struct FloatBits { float value; int bits; };
+inline float FastSqrt(float f) { FloatBits u; u.value = f; u.bits = (*(int*)&u.value >> 1) + 0x1fc00000; return *(float*)&u.bits; }
 
 // FUNCTION: 007ad6c0
 float Obj::Compute(Params* p) {
-  if (!p) p = h.Get();
-  float x = a / p->f510;
-  float y = b / (b > 0.0f ? p->f50c : p->f514);
-  return FastSqrt(x * x + y * y) / p->f504;
+  Params* q = p;
+  if (!q) q = h.Get();
+  float x = a / q->f510;
+  float y; float t = b;
+  if (t > 0.0f) y = t / q->f50c; else y = t / q->f514;
+  return FastSqrt(x * x + y * y) / q->f504;
 }

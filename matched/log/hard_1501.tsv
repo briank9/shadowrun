@@ -1,0 +1,1 @@
+005f9470	87.1	0	319	default	improved from 84.6%: one row helper that returns a double, the x sum kept as a double until it is stored; left: first x sum goes to xmm3 instead of xmm4 and shifts later registers. With a float x sum the operand order is right but the conversion comes too early (60 wrong rows, scratch mid2/005f9470_best.cpp)

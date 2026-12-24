@@ -1,0 +1,1 @@
+007ad6c0	69.1	0	97	default	improved from 16.6%: b read once and divided in both arms, value and bits of the square root trick in one struct; left: p in eax instead of ecx, result slot; 97 forms, the fixed eax and the separate slots point to inline assembly in the original (not verified)
