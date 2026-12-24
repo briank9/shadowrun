@@ -1,22 +1,43 @@
-// STATUS: 53.3% threshold temp copied with movss (orig fld/fstp from the param-home slot); Sweep arg load order; last Len2 dx/dy xmm roles
-struct Vec3 { float x, y, z; };
-struct AimData { char pad_0[0x24]; Vec3 pos; };
-struct FieldData { char IsStateActive(); Vec3* LookupDynamicPos(Vec3* out); char pad_0[0x64]; float sweepValue; };
-struct Body { char pad_0[0x14c]; float offsetAt0x14c; char pad_150[0x178 - 0x150]; int handle; };
-struct SweepPair {
-  float value;
-  float threshold;
-  SweepPair(const float& v, const float& t) { threshold = t; value = v; }
-  SweepPair(const SweepPair& o) { threshold = o.threshold; value = o.value; }
+// STATUS: 81.7% only the second Len2 is off: the original adds x*x first, ours y*y (three instructions)
+// DOES: [Weapons] Tests whether the target is within reach: sweeps a sphere from the target position to its last known position and compares the squared distance with the far and near limits.
+inline double Sq(double x) { return x * x; }
+struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+ Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; } void Set(const Vec3& o) { x = o.x; y = o.y; z = o.z; }
+ Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); } Vec3& operator-=(const Vec3& o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
+ float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
+ float LenSq() const { return x * x + y * y + z * z; }
+ float LenSqD() const { return (float)(Sq(x) + Sq(y) + Sq(z)); }
+ float LenSqE() const { float r = x * x; r += y * y; r += z * z; return r; }
+ float LenSqF() const { return Dot(*this); }
+ float LenSqG() const { double r = Sq(x); r += Sq(y); r += Sq(z); return (float)r; }
+ float LenSqH() const { float a = y; return x * x + a * a + z * z; }
 };
-struct MotionSvc { char Sweep(Vec3* pos, int handle, SweepPair pair); };
+
+struct AimData { char pad_0[0x24]; Vec3 pos; const Vec3& Pos() const { return pos; } void Get(Vec3& p) const { p = pos; } };
+struct SweepRadius {
+  float value;
+  SweepRadius(float v) { value = v; } SweepRadius(const SweepRadius& o) { value = o.value; }
+};
+struct FieldData { char IsStateActive(); Vec3* LookupDynamicPos(Vec3* out); char pad_0[0x64]; union { float sweepValue; }; SweepRadius& R() { return *(SweepRadius*)&sweepValue; } SweepRadius Rad() const { return SweepRadius(sweepValue); } float Sweep() const { return sweepValue; } Vec3* LookupDynamicPos(Vec3& out); };
+struct Body { char pad_0[0x14c]; float offsetAt0x14c; float Off() const { return offsetAt0x14c; } char pad_150[0x178 - 0x150]; int handle; int Handle() const { return handle; } };
+struct MotionSvc { char Sweep(Vec3* pos, int handle, SweepRadius radius, float range); };
 struct MotionHolder { MotionSvc* svc; };
 struct Game { char pad_0[0x3c0]; MotionHolder* motion; };
 extern Game* g_game;
+inline MotionSvc* Svc() { return g_game->motion->svc; }
 extern const float g_two;
 extern const float g_four;
-inline double Sq(double x) { return x * x; }
+
 inline float Len2(float x, float y, float z) { return (float)(Sq(x) + Sq(y) + Sq(z)); }
+inline float L2r(const float& x, const float& y, const float& z) { return x * x + y * y + z * z; }
+inline float L2d(double x, double y, double z) { return (float)(x * x + y * y + z * z); }
+inline float L2e(float x, float y, float z) { return x * x + y * y + z * z; }
+inline float L2f(float x, float y, float z) { float r = x * x; r += y * y; r += z * z; return r; }
+inline float L2g(float x, float y, float z) { double b = Sq(y); double a = Sq(x); return (float)(a + b + Sq(z)); }
+inline float Sub(float a, float b) { return a - b; }
+inline float SubR(const float& a, const float& b) { return a - b; }
+inline void Lower(Vec3& v, float d) { v.y -= d; }
+inline void Lower2(Vec3& v, const Body* b) { v.y -= b->offsetAt0x14c; }
 #define VF(n) virtual void v##n();
 struct Target {
   VF(0) VF(1) VF(2) VF(3) VF(4) VF(5) VF(6) VF(7)
@@ -40,6 +61,12 @@ struct Target {
   int pad_1d4;
   Body* body;
   FieldData* GetField0x1D0();
+  Body* GetBody() const { return body; } int Handle() const { return body->handle; } void LookDyn(Vec3& v) { GetField0x1D0()->LookupDynamicPos(&v); } void LookDyn(Vec3* v) { GetField0x1D0()->LookupDynamicPos(v); }
+  void GetPos(Vec3& p) { p = GetAimData()->pos; } Vec3 GetAimPos() { return GetAimData()->pos; }
+  Vec3 GetAimPos2() { Vec3 p = GetAimData()->pos; p.y -= body->offsetAt0x14c; return p; } void GetAimPos3(Vec3& p) { p = GetAimData()->pos; p.y -= body->offsetAt0x14c; }
+  bool SweepTo(const Vec3& p, float t) { const SweepRadius& rad = GetField0x1D0()->R(); return g_game->motion->svc->Sweep((Vec3*)&p, body->handle, rad, t) != 0; }
+  bool SweepTo2(Vec3* p, float t) { const SweepRadius& rad = GetField0x1D0()->R(); return g_game->motion->svc->Sweep(p, body->handle, rad, t) != 0; }
+  float Off() const { return body->offsetAt0x14c; }
   char InRangeCheck(char closeRange);
 };
 // FUNCTION: 00771390
@@ -50,13 +77,12 @@ char Target::InRangeCheck(char closeRange) {
     position.x = aim->pos.x;
     position.y = aim->pos.y;
     position.z = aim->pos.z;
-    position.y = (float)((double)position.y - (double)body->offsetAt0x14c);
+    const Body* b = body; position.y -= b->offsetAt0x14c;
     Vec3 dynamicPos;
     GetField0x1D0()->LookupDynamicPos(&dynamicPos);
     float t = closeRange ? 2.0f : 4.0f;
-    const FieldData* fd = GetField0x1D0();
-    MotionSvc* svc = g_game->motion->svc;
-    if (svc->Sweep(&position, body->handle, SweepPair(fd->sweepValue, t))) {
+    const SweepRadius& rad = GetField0x1D0()->R();
+    if (Svc()->Sweep(&position, GetBody()->handle, rad, t)) {
       const float dx = (float)((double)position.x - (double)dynamicPos.x);
       const float dy = (float)((double)position.y - (double)dynamicPos.y);
       const float dz = (float)((double)position.z - (double)dynamicPos.z);

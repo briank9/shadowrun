@@ -1,10 +1,10 @@
-// STATUS: 56.2% length and all instructions equal except the 56-byte zeroing (two memsets give two pxor); left: stack slots of v, the LowerBound result and the surface pointer
+// STATUS: 99.0% only stack slots differ: v, the LowerBound result and the surface pointer (best_b709.cpp in matched/scratch/hard_low1: declaring surf next to v[2] fixes those, then only this / g / the source pointer trade places)
+// DOES: [Rendering] Draws the texture of a handled object: builds a mesh item with its transform and shader source, sets the pixel offset and texture coordinates and submits the batch.
 #include <string.h>
 #pragma intrinsic(memset)
 #define V5(a) virtual void a##0(); virtual void a##1(); virtual void a##2(); virtual void a##3(); virtual void a##4();
 #define V10(q) V5(q##x) V5(q##y)
 
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
@@ -88,6 +88,7 @@ struct Item {
   int f44;             // +0x44
   int f48;             // +0x48
   struct Z { int a, b; } z4c[7];  // +0x4c
+  void Clear() { for (int i = 0; i < 7; i++) { z4c[i].a = 0; z4c[i].b = 0; } }
   void Init(Layer* l);                         // 0x554150
   int Add(Layer* l, int z, const Mat4* m);     // 0x5524f0
 };
@@ -171,8 +172,7 @@ void Session::HandleSessionAction(Layer* layer, void* objp, int val)
   r = g_device->Get60();
   item->f44 = val;
   item->f48 = obj->g4b4.Get();
-  memset(&item->z4c[0], 0, 32);
-  memset(&item->z4c[4], 0, 24);
+  for (int i = 0; i < 14; i++) ((int*)item->z4c)[i] = 0;
   int id;
   Table_GetIdAndFlag(item, 0, &id);
   BindPixelOffset(item->p40->fx, 0.0f, 0.0f, 1.0f, 1.0f);

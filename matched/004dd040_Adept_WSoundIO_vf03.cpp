@@ -1,4 +1,5 @@
 // STATUS: 34.8% registers, spills and block order match; ours calls Impl::Advance where the original has it inline (forced inline moves s to ebx, 8.0%); small ecx/edx swaps
+// DOES: [Audio] Sound read callback: reads a block from the package stream or from the file (waiting when no event was given), checks the data against its hash table, moves the read position on and returns the sound engine result code.
 // NOTE: Impl::Advance is our own helper; the original has its code inline at the end.
 #include <string.h>
 #pragma intrinsic(memset)

@@ -1,4 +1,5 @@
 // STATUS: 37.6% structure/branches right; original keeps cx in ebp (grid in edi) and reads grid->sx twice from memory, ours caches sx in esi (register choice shifts every row)
+// DOES: [Graphics] Returns the index of the next valid cell in the block around the center cell, stepping through x, then y, then z, or -1 when all were visited.
 struct Grid {
     char pad[0x14];
     int sx;

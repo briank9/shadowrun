@@ -1,12 +1,13 @@
-// STATUS: 35.9% matrix part matches; the projection part (register choice of copied vectors, spills) differs
+// STATUS: 70.1% length 144 of 143 rows; the original loads both vectors as floats and keeps v.y and v.z on the stack, ours copies cur through movq
+// DOES: [Gameplay] When the given up vector is not the default (0,1,0), removes its share from the stored vector and writes that vector, turned by the matrix of the inner object, to the output field.
 // FLAGS: /O2 /Gy /arch:SSE2
 struct Vec3 {
     float x, y, z;
     Vec3() {}
     Vec3(float _x, float _y, float _z) : x(_x), y(_y), z(_z) {}
-    Vec3(const Vec3& o) { x = o.x; y = o.y; z = o.z; }
     bool operator!=(const Vec3& o) const { return (double)x != o.x || (double)y != o.y || (double)z != o.z; }
     bool operator==(const Vec3& o) const { return (double)x == o.x && (double)y == o.y && (double)z == o.z; }
+    __forceinline void Set(float a, float b, float c) { x = a; y = b; z = c; }
     float Dot(const Vec3& o) const { return x * o.x + y * o.y + z * o.z; }
     Vec3 operator*(float s) const { return Vec3(x * s, y * s, z * s); }
     Vec3 operator-(const Vec3& o) const { return Vec3(x - o.x, y - o.y, z - o.z); }
@@ -41,9 +42,7 @@ struct Obj {
 void Obj::SetUp(const Vec3& v) {
     static const Vec3 kDefault(0.0f, 1.0f, 0.0f);
     if (v != kDefault) {
-        const Vec3 n(v);
-        const Vec3 c(cur);
-        cur.Reject(n);
+        float nx=v.x, ny=v.y, nz=v.z; const Vec3 c(cur); float d = c.x * nx + c.y * ny + c.z * nz; cur.x = c.x - (float)(nx * d); cur.y = c.y - (float)(ny * d); cur.z = c.z - (float)(nz * d);
         const Mat3x3& m = inner.Resolve()->mat;
         Mul(out, m, cur);
     }

@@ -1,4 +1,5 @@
-﻿// STATUS: 31.6% register allocation differs: original keeps &op in ebx, idx in ebp and 0 in edi (xor edi,edi), ours uses immediates; the sete/setne+two tests pair is produced by a local struct {bool a,b;} (see matched/scratch/big_1925_d2_structform.cpp, 21% due to shifts)
+// STATUS: 31.6% register allocation differs: original keeps &op in ebx, idx in ebp and 0 in edi (xor edi,edi), ours uses immediates; the sete/setne+two tests pair is produced by a local struct {bool a,b;} (see matched/scratch/big_1925_d2_structform.cpp, 21% due to shifts)
+// DOES: [Network] Handles the next pending slot of the session: waits for a running request, skips entries of other services, otherwise asks for the needed buffer size, allocates it and starts the request; ends the session step on success or failure.
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
     virtual void s0(); virtual void s1(); virtual void s2();

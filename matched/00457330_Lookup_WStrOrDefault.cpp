@@ -1,4 +1,5 @@
 // STATUS: 26.5% logic/calls/EH states match; original builds name in the dead arg-2 slot and keeps the return ptr in ebp (likely LTCG frame packing)
+// DOES: [Core] Takes the name of the object behind the handle and returns the part before the separator, or the given default string when there is no separator.
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(int p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

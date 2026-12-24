@@ -1,4 +1,5 @@
 // STATUS: 47.0%
+// DOES: [AI] Per-frame update of an AI entity: passes the pending stop and action requests to its game object, and when movement was requested stores a zero velocity (length limited to 1) and clears the active flag once its time has passed.
 #include <math.h>
 #pragma intrinsic(sqrt)
 struct Vec3 {

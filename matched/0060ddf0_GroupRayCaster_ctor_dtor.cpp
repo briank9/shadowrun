@@ -1,5 +1,5 @@
 // STATUS: 47.8% Resize in sister 0057e2d0 form, align(16) Elem80 with vdtor + vec ctor/dtor, count-cookie delete, correct vdtor vtable slot; left: copy loop IV/register choice, out-of-line delete[] on one path. A variant with the WRONG vtable slot scores 62.0% by alignment luck (not installed).
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// DOES: [Physics] Constructor of the group ray caster: runs the base constructor, sizes the array of casters to the count the base set up and makes every element point back to this object.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

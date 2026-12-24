@@ -4187,3 +4187,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Wwise iterator kept in memory -> the stock iterator with postfix `q++` (009b0510). History loop -> keep the size member with an inline `RemoveLast()`, the bool array as a separate member of the outer class (009be600).
 - hkBool -> by value to a real member getter, returned by value (00b17940).
 - OPEN: 00bd7c50 (59.9, frame 0x50 instead of 0x5c), 009a0ea0, 009d30e0, 00ba2ef7, 00b99f33, 009cf860; barely tried: 009d0190, 009d7f00, 009f5660, 00999680. 0098b1b0 is inline asm in the original. See matched/scratch/hard_low2/notes.md.
+
+## LESSONS: GAME FUNCTIONS UNDER 60% (Dec 24; 0057dee0, 0057de50, 008c3490, 00561990, 008ef0b0, 0087aad0, 0087b8a0, 00866d50 -> 100%, no filler)
+- List item read through eax for the index and again from its slot for the tag compare, then `remove(&slot)` -> a one-pointer class by value in a real std::list; Resolve takes the handle as `const unsigned&`, the tag is `*(u64*)&e >> 32` (0087aad0, 0087b8a0, 00866d50).
+- Handle reused from a register after an inlined Resolve -> non-volatile entry with volatile writes only (008c3490).
+- Parameter reload at the loop top that is jumped over on entry -> `do { while..; while..; if (i<j) swap } while (j>i)` (0057dee0, 0057de50).
+- Argument loads avoid ecx, then `mov ecx,eax` after the pushes -> the callee is a thiscall member of that object (008ef0b0).
+- Map walk under a lock -> guard and iterator in one struct, real <map>, noinline `_Inc` (00561990). A 56-byte clear with one pxor -> a plain int loop, not memset (00709ad0).
+- `sub esp,8; fstp [esp+4]; mov ecx,esp; fstp [ecx]` -> a one-float class by value followed by a float argument (00771390).
+- OPEN: 00709ad0 (99.0, three stack slots), 00771390, 007ad770, 005d9920, 0077e310, 00787c40, 005d9f20, 00671430, 00457330; not tried: 0060ddf0, 00865100, 005f55a0, 00657ba0, 004dd040. See matched/scratch/hard_low1/notes.md.
