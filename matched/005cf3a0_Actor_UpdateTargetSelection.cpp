@@ -1,4 +1,6 @@
-// STATUS: 37.5% - whole body written, all calls, constants and offsets right; register choice differs: the original keeps the source object in edi, the constant -1 in ebx and spills the owner (frame 0x24, ours 0x20)
+// STATUS: 43.8% - improved from 37.5% by knobs (joins on e.obj/info->high/delay, pins b442/b490, volatile conf store); register roles in the source block still differ (orig: source in edi, -1 in ebx, owner spilled)
+template<class T> __forceinline volatile T& VOL_(T& x) { return (volatile T&)x; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // NAME: gaia::Threat::Prepare
 // DOES: [AI] Updates what the owner knows about a threat before vf06 evaluates it: rebuilds five slope checks from the owner's and the threat's positions, polls or starts the three ray casts, and updates the visibility flags (0x440 to 0x445; exact meanings not confirmed), the reaction delay and the last-seen time.
 struct Vec3 {
@@ -178,7 +180,7 @@ __forceinline Obj* Resolve(HandleEntry* p, const unsigned& h) {
   e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return e.obj;
+  if (a == b) return J_(e.obj);
   return 0;
 }
 __forceinline Obj* Lookup(const unsigned& h) { return Resolve(&g_HandleTable[h & 0xffff], h); }
@@ -273,7 +275,7 @@ void gaia::Threat::Prepare() {
         slotB = o->CastRay(&cur.t, &eye.t, o->info->high, &b442);
         count++;
       } else {
-        b442 = b445;
+        { bool& q = b442; q = b445; }
         count++;
       }
     }
@@ -290,13 +292,13 @@ void gaia::Threat::Prepare() {
     }
   } else if (b442) {
     if (!b490 && ((Table*)&targetId)->check(&o->GetId())) o->f158 = true;
-    b490 = true;
+    { bool& q = b490; q = true; }
     b441 = false;
     if (tableId.isTypeTwo(&targetId)) {
       b443 = true;
     } else if (shot == -1) {
       unsigned id = s ? s->info->id : 0;
-      shot = o->CastShot(&cur.t, (unsigned short*)&id, &eye.t, o->info->high, &b443);
+      shot = o->CastShot(&cur.t, (unsigned short*)&id, &eye.t, J_(o->info->high), &b443);
     }
   } else {
     b443 = false;
@@ -305,8 +307,8 @@ void gaia::Threat::Prepare() {
   if (!b442 && vf05()) b442 = true;
   float d = delay;
   if (d > 0.0f) {
-    delay = (float)(d - o->GetElapsed() * 100.0);
-    conf = 1.0f;
+    delay = J_((float)(d - o->GetElapsed() * 100.0));
+    VOL_(conf) = 1.0f;
     if (b442) delay = 0.0f;
   }
   if (s170.distSq <= o->SightSq() && s170.distSq > 0.3f) {

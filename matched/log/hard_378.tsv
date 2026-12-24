@@ -1,0 +1,1 @@
+00903c80	28.9	2700	8	/O2 /Gy /EHsc /arch:SSE2	superseded (main got a better version meanwhile): improved from 25.6%: clean rewrite (visible WS Assign, StartBlink, static Red(), extern const kEps, throw() free) then knobs joins on the blend/clock/Fmt-arg expressions; the unknown bool still sits in bl (orig keeps it in memory) and pos-copy/g_clock registers rotate
