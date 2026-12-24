@@ -1,35 +1,35 @@
 # Matching progress
 
-_Updated 2026-12-24 06:56 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
+_Updated 2026-12-24 07:01 by `tools/match/progress.py`. Every number here is re-verified: each function was recompiled with its original compiler (VS2005, or VS .NET 2003 for Wwise) and compared byte for byte with the original Shadowrun.exe._
 
 | | done | total | |
 |---|---:|---:|---|
-| **Functions** | 70,725 | 71,468 | `████████████████████` 98.96% |
-| **Code bytes** | 6,963,117 | 8,337,827 | `█████████████████░░░` 83.51% |
-| Close (90-99.9%) | 253 | | |
+| **Functions** | 70,730 | 71,468 | `████████████████████` 98.97% |
+| **Code bytes** | 6,965,332 | 8,337,827 | `█████████████████░░░` 83.54% |
+| Close (90-99.9%) | 251 | | |
 
 ## Over time
 
-![history](history.svg?v=70725)
+![history](history.svg?v=70730)
 
-Recent pace: **79 functions/hour** (at this pace the remaining 743 would take ~0 days).
+Recent pace: **79 functions/hour** (at this pace the remaining 738 would take ~0 days).
 
 ## By function size
 
-![by function size](sizes.svg?v=70725)
+![by function size](sizes.svg?v=70730)
 
 | size (bytes) | done | total | |
 |---|---:|---:|---|
 | 0-15 | 21,372 | 21,393 | `███████████████` 99.9% |
 | 16-63 | 28,111 | 28,155 | `███████████████` 99.8% |
 | 64-127 | 9,914 | 9,990 | `███████████████` 99.2% |
-| 128-511 | 8,879 | 9,061 | `███████████████` 98.0% |
-| 512-2047 | 2,206 | 2,480 | `█████████████░░` 89.0% |
+| 128-511 | 8,883 | 9,061 | `███████████████` 98.0% |
+| 512-2047 | 2,207 | 2,480 | `█████████████░░` 89.0% |
 | 2048+ | 243 | 389 | `█████████░░░░░░` 62.5% |
 
 ## Top contributors
 
-![top contributors](top_contributors.svg?v=70725)
+![top contributors](top_contributors.svg?v=70730)
 
 
 ## By game area (largest 25, by name prefix)
@@ -39,7 +39,7 @@ Recent pace: **79 functions/hour** (at this pace the remaining 743 would take ~0
 | `unnamed (FUN_...)` | 26,665 | 26,741 | `███████████████` 99.7% |
 | `Havok` | 7,162 | 7,342 | `███████████████` 97.5% |
 | `StaticInit` | 7,289 | 7,289 | `███████████████` 100.0% |
-| `Wwise` | 4,171 | 4,262 | `███████████████` 97.9% |
+| `Wwise` | 4,175 | 4,262 | `███████████████` 98.0% |
 | `Obj` | 1,499 | 1,510 | `███████████████` 99.3% |
 | `std::bad_alloc` | 1,367 | 1,380 | `███████████████` 99.1% |
 | `Wrap` | 968 | 971 | `███████████████` 99.7% |
@@ -68,7 +68,7 @@ _As of 2026-12-24 12:02 UTC (updated with every claim, renew and batch commit; a
 
 | who | working on now | batches finished |
 |---|---|---:|
-| Bryman360 | 127: hard_057, hard_058, hard_066, hard_078, hard_086, hard_099, hard_100, hard_105, hard_107, hard_108, hard_109, hard_112 ... | 1,823 |
+| Bryman360 | 120: hard_078, hard_086, hard_099, hard_105, hard_107, hard_108, hard_109, hard_112, hard_128, hard_133, hard_134, hard_148 ... | 1,823 |
 | Steve | 5: hard_218, hard_224, hard_241, hard_264, hard_268 | 201 |
 | briank9 | 72: hard_909, hard_914, hard_915, hard_916, hard_917, hard_918, hard_919, hard_920, hard_921, hard_924, hard_925, hard_926 ... | 0 |
 | BumJamas2 | 10: hard_195, hard_262, hard_358, hard_362, hard_363, hard_376, hard_378, hard_402, hard_430, hard_438 | 31 |
@@ -88,7 +88,7 @@ _As of 2026-12-24 12:02 UTC (updated with every claim, renew and batch commit; a
 | [00accfd0](../matched/00accfd0_Havok_FUN_00accfd0.cpp) | `Havok_FUN_00accfd0` | 167 |
 | [00a501f0](../matched/00a501f0_Type_AssignName.cpp) | `Havok_FUN_00a501f0` | 158 |
 | [005e8330](../matched/005e8330_FUN_005e8330.cpp) | `FUN_005e8330` | 185 |
-| [00aa1e60](../matched/00aa1e60_Havok_FUN_00aa1e60.cpp) | `Havok_FUN_00aa1e60` | 252 |
-| [0058fc10](../matched/0058fc10_FUN_0058fc10.cpp) | `FUN_0058fc10` | 248 |
-| [009b75c0](../matched/009b75c0_Wwise_FUN_009b75c0.cpp) | `Wwise_FUN_009b75c0` | 253 |
 | [00557a90](../matched/00557a90_FUN_00557a90.cpp) | `FUN_00557a90` | 249 |
+| [00aa1e60](../matched/00aa1e60_Havok_FUN_00aa1e60.cpp) | `Havok_FUN_00aa1e60` | 252 |
+| [009b75c0](../matched/009b75c0_Wwise_FUN_009b75c0.cpp) | `Wwise_FUN_009b75c0` | 253 |
+| [0058fc10](../matched/0058fc10_FUN_0058fc10.cpp) | `FUN_0058fc10` | 248 |

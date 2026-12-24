@@ -4,6 +4,15 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2631: Match 00a64e80, improve 3 near-misses
+
+- `cmp [m],reg` where the original has `cmp [m],0` after a counted loop, in the Havok range -> RTM, and take the old barrier out (00b5ba00).
+- Only the first of two equal loops has the wrong `[a+b]` order -> changing the second does nothing; read `this` through another pointer in the first (00a64e80).
+- Matrix product written column by column -> read the second matrix through `o->transform` for the later columns and through the reference for the first (006a60f0).
+- Sum of three products: `s = x; s += y; s += z` in a double and a single expression give different operand roles; try both for each row (007b59c0).
+- Dummy locals in the function body count only by total number (period 32); inside an inline helper they shift only the code after a certain point (00569740).
+- Self-assignments in the matched twin 00c0af80 flip the order of a zero-vector add, but do nothing in 00bf5330.
+
 ## PR 2630: Match 5 near-misses (follow-up)
 
 - esi and edi swapped in a string search -> a not-equal helper whose null tests are separate nested ifs, plus a counted `do` loop with count, key and data pointer in locals (00620370).
