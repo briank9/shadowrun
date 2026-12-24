@@ -1,4 +1,6 @@
 // STATUS: 99.2% WS temporary stack slots differ (decode temp vs name temp, message vs path+ temp)
+// DOES: [Network] Signs the dedicated server in to LIVE: opens the server console, prints the sign-in message and waits for the result. On success it saves the login name to DedicatedServer.ini when sign-in options were given, otherwise it prints the error in the game language.
+// NAME: Server::SignInToLive (own name)
 extern "C" void __cdecl _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 extern "C" void* __cdecl memset(void*, int, unsigned);

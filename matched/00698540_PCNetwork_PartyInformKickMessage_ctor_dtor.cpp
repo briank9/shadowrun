@@ -1,4 +1,6 @@
 // STATUS: 99.4% only the /GS shadow slots for this and the gamertag are exchanged
+// DOES: [Network] Kicks a player from the party by gamertag: tells the connected members about the kick, and asks the player to leave when this machine is the authority, otherwise sends the request to the authority.
+// NAME: PCNetwork::Party::Kick (own name)
 #include <string.h>
 #pragma intrinsic(wcscmp)
 

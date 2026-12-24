@@ -1,4 +1,5 @@
 // STATUS: 99.7% only the growth-path UpdateLatencyBackoff(3,4) esp-save slots differ (ours reuse the dead `bits` arg slot, original uses the 0x18 temp slot; a later memory read of bits fixes it but breaks regs)
+// DOES: [Network] Sets the wanted bandwidth of a connection (at least 16 default packets) and its growth step. A connection that is just starting begins at 80 percent of it, a lower limit takes effect at once, and a higher one changes the latency backoff.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

@@ -1,4 +1,6 @@
 // STATUS: 99.6% improved from 98.6%: ray args fixed (int fl = o->filter named local + J_ on the Append arg); left: d x/y load roles in the first loop (Sub/LengthSquared orders, vol, Pad, memberwise operator= sinks no gain)
+// DOES: [AI] Checks which of the listed objects are within range of a point and have it in their view, optionally with a clear line of sight. Objects that kept it in view long enough go to the output list; returns true when any, or all, of them did, depending on a setting.
+// NAME: gaia::Condition_OnScreen::UpdateObjectsInView (own name)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define _SECURE_SCL 0
 #include <vector>

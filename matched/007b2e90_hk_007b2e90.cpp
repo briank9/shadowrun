@@ -1,4 +1,6 @@
 // STATUS: 99.5% same length and instructions; left: the two negated dot products have each other's stack slot (0x10/0x14) and are reloaded in the other order
+// DOES: [Physics] Goes through the surface contacts of a character and remembers the first one that blocks it: a surface facing against its direction (and, with a setting, its wanted direction), or a steep one of an impassable object. Clears the mark when there is none.
+// NAME: Character::UpdateBlockingContact (own name)
 // NOTE: the unused const float references (zd1..4) and the volatile read of the handle are no-code knobs that fix operand and load order.
 // FUNCTION: 0x007b2e90
 // FLAGS: /O2 /Gy /arch:SSE2

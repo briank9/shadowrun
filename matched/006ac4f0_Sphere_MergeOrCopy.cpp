@@ -1,4 +1,5 @@
 // STATUS: 99.7% only the spill slot of dist differs ([esp+0x10] = a's dead arg slot vs original [esp+0x14] = b's); knobs joins J_(x - o.x), J_(sqrt), J_(&a)->c, J_(d.Length()) fixed the blend roles
+// DOES: [Math] Sets this bounding sphere to the smallest sphere around two others; when one already contains the other, or one is empty, it takes the bigger one.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>
 #pragma intrinsic(sqrt)

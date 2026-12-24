@@ -1,4 +1,5 @@
 // STATUS: 99.6% time out-param in own {} block fixes its slot; only xmm4/xmm5 reload order after g_invalidPosition assign remains
+// DOES: [AI] Tells whether a bot can get from one place on the AI map to another: for a far target it steps across the map toward it until it is close and checks the path, then runs the final reach test. Returns false when the target is already very near.
 #include <math.h>
 #pragma intrinsic(fabs)
 

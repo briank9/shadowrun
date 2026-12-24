@@ -1,4 +1,5 @@
 // STATUS: 99.8%  (FreeBlock inline helper fixed the dtor free-arg order; left: erase() sret temp at ebp-0x20 vs ebp-0x14 (shares with pair temp, original shares with empty))
+// DOES: [Data] Looks up a text entry by key, splits it at spaces and fills a list of pairs: every odd word is a key, the word after it its value.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <vector>
