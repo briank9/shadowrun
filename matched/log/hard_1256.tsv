@@ -1,0 +1,1 @@
+007c6250	89.6	594	396	/O2 /Gy /EHsc /arch:SSE2	open: uniform accessors in all three products give 88.8 (matched/scratch/retry2_1199_007c6250_round3.cpp), below the installed per-element form; left: xmm roles in the products

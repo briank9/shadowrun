@@ -1,45 +1,44 @@
-// STATUS: 8.9%
+// STATUS: MATCH
+// DOES: [Havok] For each entity of a simulation island that is being split: marks its new island as active when the entity was not inactive for more than five deactivation frames, and adds its constraint count (at least 1) to the size of that new island.
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
-// FUNCTION: 00acd080
-struct ArrI_acd {
+struct IntArray {
     int* data;
     int size;
 };
-struct Entry_acd {
+struct hkEntity {
     char pad0[0x70];
-    unsigned short count70;
+    unsigned short m_numConstraints; // 0x70, size of the small array of constraints
     char pad72[0x38];
-    unsigned short q_aa;
-    unsigned short q_ac;
+    unsigned short m_deactivationNumInactiveFrames[2]; // 0xaa
 };
-struct ArrE_acd {
-    Entry_acd** data;
+struct EntityArray {
+    hkEntity** data;
     int size;
 };
-struct WrapI_acd {
-    ArrI_acd* arr;
+struct IslandOfEntity {
+    IntArray* indices;
 };
-void __cdecl Havok_FUN_00acd080(WrapI_acd* a0, ArrE_acd* a1, ArrI_acd* a2, ArrI_acd* a3, unsigned char* a4) {
-    for (int i = 0; i < a1->size; ++i) {
-        Entry_acd* e = a1->data[i];
-        int idx = a0->arr->data[i];
-        int q1 = e->q_ac;
-        if (a4[1] == (q1 >> 14)) {
-            q1 >>= 7;
+// Two 7-bit counters are packed below a 2-bit tag; the tag tells which of them is the current one.
+inline int getNumInactiveFrames(int packed, int select) {
+    if (select == (packed >> 14)) return (packed >> 7) & 0x7f;
+    return packed & 0x7f;
+}
+inline int hkMax(int a, int b) { return a > b ? a : b; }
+// FUNCTION: 00acd080
+void __cdecl Havok_FUN_00acd080(IslandOfEntity* islandOf, EntityArray* entities, IntArray* isActive, IntArray* sizes, unsigned char* select) {
+    const unsigned char& select1 = select[1];
+    const unsigned char& select0 = select[0];
+    for (int i = 0; i < entities->size; ++i) {
+        hkEntity* e = entities->data[i];
+        int island = islandOf->indices->data[i];
+        int frames1 = getNumInactiveFrames(e->m_deactivationNumInactiveFrames[1], select1);
+        int frames0 = getNumInactiveFrames(e->m_deactivationNumInactiveFrames[0], select0);
+        int frames = hkMax(frames0 & 0x7f, frames1 & 0x7f);
+        if (frames <= 5) {
+            isActive->data[island] = 1;
         }
-        int q2 = e->q_aa;
-        q1 &= 0x7f;
-        if (a4[0] == (q2 >> 14)) {
-            q2 >>= 7;
-        }
-        int b = q2 & 0x7f;
-        int a = q1 & 0x7f;
-        int m = (b > a) ? b : a;
-        if (m <= 5) {
-            a2->data[idx] = 1;
-        }
-        int c = e->count70;
-        if (c < 1) c = 1;
-        a3->data[idx] += c;
+        int count = e->m_numConstraints;
+        if (count < 1) count = 1;
+        sizes->data[island] += count;
     }
 }

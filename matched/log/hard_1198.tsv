@@ -1,0 +1,1 @@
+00acb0f0	75.8	114	76	/O2 /Gy /GS- /EHs-c- /QIfist	stock event class of the sibling 00acb520, /QIfist and a volatile reference; exact size; left: inline-asm hkToIntFast (fistp dword) and the slots it moves, out of reach without inline asm

@@ -1,4 +1,5 @@
-// STATUS: 65.8% (insn-level 94.7%: ~10 x87 commutative fmul/fld operand-order rows in the two damping blocks and case-2 COM lerp, 1 store-vs-fxch order in case 7; jump table drags byte score)
+// STATUS: 97.0% exact size, stock Havok form; left: about 9 rows of x87 operand order (scale in the damping, second centre of mass lerp) and one store/fxch order in case 7
+// DOES: [Havok] Applies the damping to the velocities of each body and fills the solver's velocity accumulators (masses, velocities, centre of mass, rotation), with special cases for sphere, keyframed and fixed bodies.
 // FLAGS: /O2 /Gy /GS-
 // Stock Havok 4.5: hkRigidMotionUtilApplyForcesAndBuildAccumulators (hkpRigidMotionUtil.cpp).
 typedef float hkReal;
@@ -10,7 +11,7 @@ struct __declspec(align(16)) hkVector4 {
   hkReal x, y, z, w;
   __forceinline void setZero4() { x = y = z = w = 0.0f; }
   __forceinline void setZeroF() { w = z = y = x = 0.0f; }
-  __forceinline void mul4(const hkReal& s) { hkVector4& v = *this; x = s * v.x; y = s * v.y; z = s * v.z; w = s * v.w; }
+  __forceinline void mul4(const hkReal& s) { x *= s; y *= s; z *= s; w *= s; }
   __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
   __forceinline void setInterpolate4(const hkVector4& a, const hkVector4& b, hkReal t) {
     hkReal s = 1.0f - t;
@@ -107,20 +108,18 @@ struct hkpVelocityAccumulator {
 template <class T> __forceinline T hkMax2(T a, T b) { return a > b ? a : b; }
 
 __forceinline void calcCenterOfMassAt(const hkMotionState& ms, hkReal t, hkVector4& out) {
-  hkReal iv = ms.getInterpolationValue(t);
-  out.setInterpolate4(ms.m_centerOfMass0, ms.m_centerOfMass1, iv);
+  hkReal iv = ms.getInterpolationValue(t); out.setInterpolate4(ms.m_centerOfMass0, ms.m_centerOfMass1, iv);
 }
 
 template <int K> __forceinline void applyDamping(const hkStepInfo& info, hkpMotion* motion) {
-  hkReal dt = info.m_deltaTime;
-  hkReal m;
+  hkReal dt = info.m_deltaTime; hkReal m;
   {
-    hkReal d = 1.0f - dt * motion->m_motionState.m_linearDamping;
+    hkReal d = 1.0f - motion->m_motionState.m_linearDamping * dt;
     m = hkMax2(0.0f, d);
     motion->m_linearVelocity.mul4(m);
   }
   {
-    hkReal d = 1.0f - dt * motion->m_motionState.m_angularDamping;
+    hkReal d = 1.0f - motion->m_motionState.m_angularDamping * dt;
     m = hkMax2(0.0f, d);
     motion->m_angularVelocity.mul4(m);
   }
@@ -138,12 +137,12 @@ extern "C" hkpVelocityAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulat
     case 5:
     case 8: {
       applyDamping<0>(info, motion);
-      const hkMotionState& ms = motion->m_motionState;
-      accumulatorsOut->m_scratch1.setTranspose(ms.m_rotation);
+      
+      accumulatorsOut->m_scratch1.setTranspose(motion->m_motionState.m_rotation);
       accumulatorsOut->m_type = 0;
       accumulatorsOut->m_invMasses = motion->m_inertiaAndMassInv;
       accumulatorsOut->m_linearVel = motion->m_linearVelocity;
-      calcCenterOfMassAt(ms, info.m_startTime, accumulatorsOut->m_scratch0);
+      calcCenterOfMassAt(motion->m_motionState, info.m_startTime, accumulatorsOut->m_scratch0);
       setRotatedDir(accumulatorsOut->m_angularVel, accumulatorsOut->m_scratch1, motion->m_angularVelocity);
       accumulatorsOut->m_matrixIsIdentity = 0;
       accumulatorsOut->m_deactivationClass = motion->m_motionState.m_deactivationClass;
@@ -153,10 +152,10 @@ extern "C" hkpVelocityAccumulator* hkRigidMotionUtilApplyForcesAndBuildAccumulat
     case 2:
     case 3: {
       applyDamping<1>(info, motion);
-      const hkMotionState& ms = motion->m_motionState;
+      
       accumulatorsOut->m_type = 0;
       accumulatorsOut->m_invMasses = motion->m_inertiaAndMassInv;
-      calcCenterOfMassAt(ms, info.m_startTime, accumulatorsOut->m_scratch0);
+      calcCenterOfMassAt(motion->m_motionState, info.m_startTime, accumulatorsOut->m_scratch0);
       accumulatorsOut->m_angularVel = motion->m_angularVelocity;
       accumulatorsOut->m_linearVel = motion->m_linearVelocity;
       accumulatorsOut->m_scratch1.setIdentity();
