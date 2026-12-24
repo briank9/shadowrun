@@ -1,20 +1,20 @@
-// STATUS: pending
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
 // FUNCTION: 00b881be
-// FLAGS: /O1 /Gy /EHsc /Oy- /MD
-extern int __stdcall acquireSlot(int a, float b, int c, int d, int* out);
-extern void __stdcall releaseSlot(int p);
-struct Obj {
-    int m_ptr;
-    int replace(int a, float b, int c);
-};
-int Obj::replace(int a, float b, int c) {
-    int hr = acquireSlot(a, b, c, 0, &c);
-    if (hr >= 0) {
-        if (m_ptr) {
-            releaseSlot(m_ptr);
-        }
-        m_ptr = c;
-        hr = 0;
-    }
-    return hr;
+int __stdcall Audio_AcquireVoiceSlot(int a, float b, int c, int d, int* e);
+void __stdcall Refcount_DecrementAndRelease(int p);
+static __declspec(noinline) int __stdcall Obj_ReplaceOwnedSlot(int* slot, int a, float b, int c) {
+  int r = Audio_AcquireVoiceSlot(a, b, c, 0, &c);
+  if (r >= 0) {
+    if (*slot != 0)
+      Refcount_DecrementAndRelease(*slot);
+    *slot = c;
+    r = 0;
+  }
+  return r;
+}
+int* NextVoiceSlot();
+int __stdcall Obj_ReplaceOwnedSlot_caller(int a, float b, int c) {
+  int* slot = NextVoiceSlot();
+  return Obj_ReplaceOwnedSlot(slot, a, b, c);
 }

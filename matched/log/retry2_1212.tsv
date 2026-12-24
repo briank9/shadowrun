@@ -1,0 +1,2 @@
+00b7676b	100.0	72	6	/O1 /Gy	improved from 35.8%: Slot_ReplaceWithRelease as a static function in the file, which takes the slot pointer in esi. Seconds are an estimate; compiles is the counted number of variants.
+00453060	100.0	192	16	/O2 /Gy	improved from 27.8%: same source as 00453110 with 8 bytes. Seconds are an estimate; compiles is the counted number of variants.

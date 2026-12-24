@@ -1,22 +1,18 @@
-// FLAGS: /O1 /Oy- /Gy
-// STATUS: 35.8% Obj_WStr: original keeps this+0x10 in esi, call order differs | improved from 28.3% by flags /O1 /Oy- /Gy (units.py: compilation-unit flags)
-int __stdcall Slot_ReplaceWithRelease(int p, float f, int c);
-void __stdcall WStr_AssignAlloc(void* dst, int p);
-
-struct Obj_WStr {
-    char pad0[8];
-    float f8;
-    int f0c;
-    int f10;
-    int f14;
-    void Obj_AssignWStrIfInRange(int param_1);
-};
-
+// STATUS: MATCH
+// FLAGS: /O1 /Gy
 // FUNCTION: 00b7676b
-void Obj_WStr::Obj_AssignWStrIfInRange(int param_1)
-{
-    int* pf = &f10;
-    if (*pf == 0 || Slot_ReplaceWithRelease(param_1, f8, f14) >= 0) {
-        WStr_AssignAlloc(&f0c, param_1);
-    }
+int __stdcall Audio_AcquireVoiceSlot(int a, float b, int c, int d, int* e);
+void __stdcall Refcount_DecrementAndRelease(int p);
+static __declspec(noinline) int __stdcall Slot_ReplaceWithRelease(int* slot, int a, float b, int c) {
+  int r = Audio_AcquireVoiceSlot(a, b, c, 0, &c);
+  if (r >= 0) {
+    if (*slot != 0)
+      Refcount_DecrementAndRelease(*slot);
+    *slot = c;
+    r = 0;
+  }
+  return r;
 }
+void __stdcall Asg(void* d, int p);
+struct O { char p0[8]; float f8; int fc; int f10; int f14; void Set(int a); };
+void O::Set(int a) { if (f10 != 0 && Slot_ReplaceWithRelease(&f10, a, f8, f14) < 0) return; Asg(&fc, a); }

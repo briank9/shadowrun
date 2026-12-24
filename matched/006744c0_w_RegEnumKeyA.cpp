@@ -1,22 +1,10 @@
-// STATUS: 77.8% idx in edx: original keeps index in edx (loaded after the test), ours uses eax; cch/name reg order differs
-extern "C" __declspec(dllimport) long __stdcall RegEnumKeyA(void* hKey, unsigned idx, char* name, unsigned cch);
-struct EnumState {
-  void** key;
-  unsigned index;
-  unsigned count;
-  char* name;
-  unsigned cch;
-  long result;
-  int w_RegEnumKeyA();
-};
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+// NOTE: _ReadWriteBarrier() makes no code; it keeps the order of the member loads.
 // FUNCTION: 006744c0
-int EnumState::w_RegEnumKeyA() {
-  int r = result;
-  if (r == 0) {
-    if (count == index) return 0x103;
-    r = RegEnumKeyA(*key, index, name, cch);
-    index = index + 1;
-    result = r;
-  }
-  return r;
-}
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+extern "C" __declspec(dllimport) long __stdcall RegEnumKeyA(void* hKey, unsigned idx, char* name, unsigned cch);
+struct Key { void* h; operator void*() const { return h; } };
+struct E { Key* key; unsigned index, count; char* name; unsigned cch; long result; long Next(); };
+long E::Next() { if (long e = result) return e; unsigned i = index; if (count == i) return 0x103; unsigned c = cch;  _ReadWriteBarrier(); void* h = key->h;  _ReadWriteBarrier(); long q = RegEnumKeyA(h, i, name, c); index++; return result = q; }

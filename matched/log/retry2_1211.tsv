@@ -1,0 +1,1 @@
+00b4bd90	67.9	3312	276	/O2 /Gy	improved from 10.7%: struct argument stops the tail jump of the first call; the second one is still a jump; forms without it score 47.2; RTM gives the same. Seconds are an estimate; compiles is the counted number of variants.

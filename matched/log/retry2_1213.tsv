@@ -1,0 +1,1 @@
+00453110	100.0	192	16	/O2 /Gy	improved from 25.9%: inline bool compare helper, the outer function returns int and negates it. Seconds are an estimate; compiles is the counted number of variants.

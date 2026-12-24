@@ -1,24 +1,7 @@
-// STATUS: 84.9% control flow matches; return tail differs (original copies b to eax before the load)
-struct PtrVec {
-    char pad_0[0x25c];
-    int begin;
-    int end;
-    int GetElemPtrChecked(int idx);
-};
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /MD
 // FUNCTION: 007528a0
-int PtrVec::GetElemPtrChecked(int idx) {
-    if (idx < 0) {
-        return 0;
-    }
-    int b = begin;
-    int n;
-    if (b == 0) {
-        n = 0;
-    } else {
-        n = (end - b) >> 2;
-    }
-    if (idx >= n) {
-        return 0;
-    }
-    return *(int*)(b + idx * 4);
-}
+#define _SECURE_SCL 0
+#include <vector>
+struct V { char pad[0x258]; std::vector<int> v; int Get(int i); };
+int V::Get(int i) { if (i < 0) return 0; if (i >= (int)v.size()) return 0; return v[i]; }

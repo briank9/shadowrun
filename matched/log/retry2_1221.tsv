@@ -1,0 +1,3 @@
+0064f590	100.0	240	20	/O2 /Gy	improved from 70.9%: second call result in a local, subtraction and multiplications as separate statements, one _ReadWriteBarrier() (no code). Seconds are an estimate; compiles is the counted number of variants.
+008014f0	100.0	108	9	/O2 /Gy	improved from 96.4%: a read through a const reference and the result assigned to the parameter a. Seconds are an estimate; compiles is the counted number of variants.
+008a0590	100.0	84	7	/O2 /Gy /EHsc /arch:SSE2	improved from 52.7%: not pop_heap but copy_backward: two uninitialised empty tag structs and one value-initialised tag. Seconds are an estimate; compiles is the counted number of variants.

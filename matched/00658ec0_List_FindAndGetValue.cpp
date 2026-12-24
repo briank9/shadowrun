@@ -1,31 +1,7 @@
-// STATUS: 57.6% key loaded before the sentinel test; original pushes edi/loads *key after the first je and keeps ebx=key from the entry
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
 // FUNCTION: 00658ec0
-struct MapBase {
-  int pad_0[2];
-  int* head_8;
-  int* FindOrInsertKey(int* key);
-};
-struct Lst {
-  int pad_0;
-  MapBase m_4;
-  int FindAndGetValue(int* key);
-};
-int Lst::FindAndGetValue(int* key) {
-  int* k = key;
-  int kv = *k;
-  MapBase* b = &m_4;
-  int* sentinel = (int*)((char*)b + 0x10);
-  int* p = b->head_8;
-  int r = 0;
-  if (p != sentinel) {
-    do {
-      if (*p == kv) break;
-      p = (int*)p[2];
-    } while (p != sentinel);
-    if (p != sentinel) {
-      int* q = b->FindOrInsertKey(k);
-      r = *q;
-    }
-  }
-  return r;
-}
+struct Node { int key; int v; Node* next; };
+struct Map { int p0[2]; Node* head; int p1; Node end; int* FindOrInsertKey(int* key); __forceinline bool Has(int* key) { Node* p = head; for (; p != &end; p = p->next) if (p->key == *key) break; return p != &end; } __forceinline int G(int* key) { int res = 0; if (Has(key)) res = *FindOrInsertKey(key); return res; } };
+struct Lst { int pad; Map m_4; int Get(int* key); };
+int Lst::Get(int* key) { return m_4.G(key); }

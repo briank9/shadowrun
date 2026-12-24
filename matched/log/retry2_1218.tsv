@@ -1,0 +1,1 @@
+00b881be	100.0	60	1	/O1 /Gy	improved from 24.1%: same source as 00b73d85, static function with the slot pointer in esi. Seconds are an estimate; compiles is the counted number of variants.

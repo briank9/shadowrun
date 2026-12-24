@@ -1,0 +1,1 @@
+00b1dbd0	100.0	2100	175	/O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT	improved from 94.2%: empty comparisons (no code) on two locals, a barrier and J_ select the registers. Seconds are an estimate; compiles is the counted number of variants.

@@ -1,0 +1,1 @@
+00a4f010	100.0	132	11	/O2 /Gy	improved from 61.1%: real virtual destructor; the TLS index and the pointer read into locals in that order. Seconds are an estimate; compiles is the counted number of variants.

@@ -1,0 +1,2 @@
+00667e20	100.0	10	0	/O2 /Gy /MD	unchanged: already MATCH
+00671bd0	5.3	60	5	/O2 /Gy /EHsc /arch:SSE2	unchanged: assembly: a wait prefix and fnstcw/fldcw on the global 0x193da38 with 0x300 (precision); a cast gives 0xc00, stack slots and fistp instead. Seconds are an estimate; compiles is the counted number of variants.

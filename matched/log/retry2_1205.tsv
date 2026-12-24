@@ -1,0 +1,3 @@
+00b69220	100.0	10	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH
+00bb2ee7	100.0	336	28	/O1 /Gy	improved from 75.0%: static init helper with the array pointer as last parameter. Seconds are an estimate; compiles is the counted number of variants.
+00bd80c0	4.2	60	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: CRT __allmul is hand-written assembly. Seconds are an estimate; compiles is the counted number of variants.

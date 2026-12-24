@@ -1,0 +1,3 @@
+00b98cb5	100.0	72	6	/O1 /Oy- /GS- /Gy	improved from 76.4%: real message helper copied from 00b98c0c as a static function; the parameter slot is the data block. Seconds are an estimate; compiles is the counted number of variants.
+004125a0	100.0	10	0	/O2 /Gy /EHsc /arch:SSE2	unchanged: already MATCH
+004b7030	100.0	636	53	/O2 /Gy	improved from 50.0%: takes a lock (EnterCriticalSection, the old file had the wrong import); address of the lock first, one _ReadWriteBarrier() (no code) and a volatile cast fix the store order. Seconds are an estimate; compiles is the counted number of variants.

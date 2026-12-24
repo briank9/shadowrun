@@ -1,28 +1,9 @@
-// STATUS: pending
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
 // FUNCTION: 00a4f010
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-extern unsigned long g_hkThreadMemoryTls;
-struct hkThreadMemory {
-    void freePoison(void* p);
-    static hkThreadMemory& getInstance() { return *(hkThreadMemory*)TlsGetValue(g_hkThreadMemoryTls); }
-};
-extern void* g_vft_base;
-extern void* g_vft_sub;
-struct hkMemoryStreamReader {
-    void* vptr;
-    int m_04;
-    void* m_08;
-    int m_0c;
-    int m_10;
-    int m_14;
-    int m_18;
-    void dtor();
-};
-void hkMemoryStreamReader::dtor() {
-    vptr = &g_vft_sub;
-    if (m_18 == 0 || m_18 == 1) {
-        void* p = m_08;
-        hkThreadMemory::getInstance().freePoison(p);
-    }
-    vptr = &g_vft_base;
-}
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long g_tls;
+struct TM { void free(void* p); static TM& get() { return *(TM*)TlsGetValue(g_tls); } };
+struct Base { virtual ~Base() {} int m4; };
+struct Rd : Base { char* m8; int mc, m10, m14, m18; virtual ~Rd(); };
+Rd::~Rd() { if (m18 == 0 || m18 == 1) { TM* t; { unsigned long q = g_tls; void* p = m8; t = (TM*)TlsGetValue(q); t->free(p); } } }

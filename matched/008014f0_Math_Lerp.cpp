@@ -1,10 +1,7 @@
-// STATUS: 96.4% only fstp/fld [esp+0xc] vs [esp+0x8]
-// FLAGS: /O2 /Gy /EHsc
-extern int Rand_NextWord();
-extern const float g_scale;
-
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
 // FUNCTION: 008014f0
-float Math_Lerp(float a, float b) {
-    float t = (float)(Rand_NextWord() & 0xffffff) * g_scale;
-    return (b - a) * t + a;
-}
+extern int R(); extern const float s;
+inline float F() { return (float)(R() & 0xffffff) * s; }
+inline float L(float a, float b, float t) { return a + (b - a) * t; }
+float Lerp(float a, float b) { float t = (float)(R() & 0xffffff) * s; const float& x = a; a = x + (b - x) * t; return a; }
