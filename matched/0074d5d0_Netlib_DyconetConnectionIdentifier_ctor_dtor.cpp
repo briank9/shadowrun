@@ -1,5 +1,5 @@
-// STATUS: 28.7%
-template<class T> __declspec(noinline) T J_(T x) { return x ? x : x; }
+// STATUS: 55.4% 17 bytes short: the last = now tails are merged (the original keeps one per path), zero not kept in edi, frame 0x3c bytes too big (r2/Address/Make temporaries not sharing one slot)
+// DOES: [Network] At most every 500 ms: sends the session slot when it changed and pushes new or changed user identifiers for party members and the four local clients, remembering the time of the last send.
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {
@@ -8,8 +8,16 @@ struct NetLock {
 };
 struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} operator bool() const { return m_bool != 0; } };
 
-struct Time { unsigned lo; int hi; };
-void GetTime(Time* t);                       // 0x6325a0
+struct Time {
+  union { unsigned __int64 ms; struct { unsigned lo, hi; }; };
+  Time();
+  Time(const Time& o) : lo(o.lo), hi(o.hi) {}
+  Time(unsigned v) : lo(v), hi(0) {}
+  Time operator-(Time ref) const { return Time(lo - ref.lo); }
+  unsigned Milliseconds() const { return lo; }
+  bool IsNull() const { Time t(*this); return t.ms == 0x8000000000000000ui64; }
+};
+Time GetTime();                              // 0x6325a0
 
 namespace Netlib { struct User { virtual void f0(); }; }
 namespace PCNetwork {
@@ -118,7 +126,7 @@ struct Dyco {
   virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
   virtual void v35();
   virtual Table* GetTable();   // 0x90
-  char pad_4[0x16c];
+  char pad_4[0x168];
   Time last;                   // +0x170
   char pad_178[0x1e8 - 0x178];
   bool f1e8;                   // +0x1e8
@@ -130,14 +138,13 @@ struct Dyco {
 void Dyco::Tick()
 {
   NetLock lock;
-  if (J_(g_netMode) == 7 && g_session != 0) {
-    Time now;
-    GetTime(&now);
-    if ((last.lo == 0 && last.hi == (int)0x80000000) || now.lo - last.lo >= 500) {
+  if (g_netMode == 7 && g_session != 0) {
+    Time now = GetTime();
+    if (last.IsNull() || (now - last).Milliseconds() >= 500) {
       Session* s = g_session;
       int id;
       MapSlot(&id);
-      if (id != s->fb2c) {
+      if (s->fb2c != id) {
         s->Send(id);
         last = now;
       }
@@ -192,16 +199,18 @@ void Dyco::Tick()
                 last = now;
               }
               Entry* e;
-              if (g_party.IsEmpty()) {
+              if (!g_party.IsEmpty()) {
+                if (gu->f1d4 == (int)0x80000000 && g_clients[i] != 0 && (e = g_cache.Get(i)) != 0 && g_raceFactory != 0) {
+                  g_party.SendHive(Net_CreateUserIdentifier(cid, g_raceFactory->Make(e->fc8)));
+                  last = now;
+                }
+              } else {
                 Address ad;
                 if (g_partyState == 7) ad.CopyFrom(g_partyInfo + 0x48);
                 if (gu->f1f8.Equals(&ad)) {
                   g_party.SendHive(Net_CreateUserIdentifierType9(cid, &ad));
                   last = now;
                 }
-              } else if (gu->f1d4 == (int)0x80000000 && g_clients[i] != 0 && (e = g_cache.Get(i)) != 0 && g_raceFactory != 0) {
-                g_party.SendHive(Net_CreateUserIdentifier(cid, g_raceFactory->Make(e->fc8)));
-                last = now;
               }
             }
           }

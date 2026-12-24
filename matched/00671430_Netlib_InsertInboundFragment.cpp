@@ -1,5 +1,4 @@
 // STATUS: 41.9% (improved from 37.9%: use f->seq directly)
-// NOTE: the original reads f->seq once into a local (ebp, spilled at [esp+0x18]); that form gives the right frame, block order and register for the local, but scores 37.9% because this lands in ebp instead of ebx and the new fragment stays in eax instead of ebp.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 

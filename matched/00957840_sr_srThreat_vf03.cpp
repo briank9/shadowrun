@@ -1,50 +1,29 @@
-// STATUS: 15.0% entry handle lookup now matches (volatile Resolve helper); frame 0x1c vs 0x18, the second flags branch shape and the float tail still differ
-// sr::srThreat::vf03: threat score. Starts from gaia::Threat::vf03, adds bonuses from the handle-table
-// unit (piVar9 here) and the manager, then scales by a table value from the manager.
-#define VCALL0(R, p, off) (((R(__thiscall*)(void*))((*(void***)(p))[(off) / 4]))(p))
-#define VCALL1(R, p, off, A, a) (((R(__thiscall*)(void*, A))((*(void***)(p))[(off) / 4]))(p, a))
-#define VCALL2(R, p, off, A, a, B, b) (((R(__thiscall*)(void*, A, B))((*(void***)(p))[(off) / 4]))(p, a, b))
-
+// STATUS: MATCH
+// DOES: [AI] Scores how threatening this target is for an AI unit: the base threat plus bonuses (readiness, facing, being targeted, low health, same team) from the unit's settings table, scaled by a final table factor.
 #include <math.h>
 #pragma intrinsic(fabs)
 
-struct HEntry {
-  void* ptr;
-  unsigned int chk;
-};
+struct HEntry { void* obj; unsigned tag; };
 extern HEntry g_HandleTable[];
-__forceinline void* ResolveH(HEntry* p, unsigned h) {
-  volatile HEntry* q = p;
-  void* o = (void*)q->ptr; unsigned t = q->chk;
-  volatile HEntry e;
-  *(void**)&e.ptr = o;
-  unsigned hh = h;
-  e.chk = t;
-  unsigned __int64 a = (unsigned)e.chk;
-  unsigned __int64 b = hh;
-  if (a == b) return (void*)e.ptr;
+__forceinline void* ResolveMid(HEntry* entry, unsigned handle) {
+  volatile HEntry* source = entry;
+  void* object = source->obj;
+  unsigned tag = source->tag;
+  volatile HEntry copy;
+  copy.obj = object;
+  unsigned expected = handle;
+  copy.tag = tag;
+  unsigned __int64 a = copy.tag;
+  unsigned __int64 b = expected;
+  if (a == b) return copy.obj;
   return 0;
 }
-extern void* DAT_01277b7c;
-extern void* DAT_0127905c;
 
-struct Ext {
-  unsigned int ResolveSelfC();
-  char CheckActiveAndUpdate(unsigned int h);
-  int EnsureRegistered();
-  char GetNestedFlag404();
-  char CanUseActionSlot(int slot);
-  float* GetYawPitchAt78(double* out);
-  char Flag0x442();
-  char FlagAt0x443();
-  void* GetHandleValue();
-  int* LookupValueById();
-  void* ResolvePtr();
-  void* ResolveAtOffset0C();
-};
-
+struct SelfRef { unsigned h; unsigned Resolve(); };
 struct Ctx {
-  char pad_0[0x16b];
+  char pad_0[0x10];
+  SelfRef self_10;
+  char pad_14[0x16b - 0x14];
   char f16b;
   char pad_16c[0x1e8 - 0x16c];
   char f1e8;
@@ -53,168 +32,686 @@ struct Ctx {
   char pad_320[0x404 - 0x320];
   char f404;
 };
+struct Director { bool CheckActive(unsigned h); };
+extern Director* g_director;
+struct Mgr {
+  virtual void v000();
+  virtual void v001();
+  virtual void v002();
+  virtual void v003();
+  virtual void v004();
+  virtual void v005();
+  virtual void v006();
+  virtual void v007();
+  virtual void v008();
+  virtual void v009();
+  virtual void v00a();
+  virtual void v00b();
+  virtual void v00c();
+  virtual void v00d();
+  virtual void v00e();
+  virtual void v00f();
+  virtual void v010();
+  virtual void v011();
+  virtual void v012();
+  virtual void v013();
+  virtual void v014();
+  virtual void v015();
+  virtual void v016();
+  virtual void v017();
+  virtual void v018();
+  virtual void v019();
+  virtual void v01a();
+  virtual void v01b();
+  virtual void v01c();
+  virtual void v01d();
+  virtual void v01e();
+  virtual void v01f();
+  virtual void v020();
+  virtual void v021();
+  virtual void v022();
+  virtual float Get(int key, int id);
 
-struct Unit {
-  char pad_0[0x180];
-  void* field_180;
-  char pad_184[0x1d8 - 0x184];
-  Ctx* field_1d8;
-  char pad_1dc[0x488 - 0x1dc];
-  float field_488;
+};
+struct Owner {
+  virtual void v000();
+  virtual void v001();
+  virtual void v002();
+  virtual void v003();
+  virtual void v004();
+  virtual void* GetThreat();
+
+};
+struct Part {
+  virtual void v000();
+  virtual void v001();
+  virtual void v002();
+  virtual void v003();
+  virtual void v004();
+  virtual void v005();
+  virtual void v006();
+  virtual void v007();
+  virtual void v008();
+  virtual void v009();
+  virtual void v00a();
+  virtual void v00b();
+  virtual void v00c();
+  virtual void v00d();
+  virtual void v00e();
+  virtual void v00f();
+  virtual void v010();
+  virtual void v011();
+  virtual void v012();
+  virtual void v013();
+  virtual void v014();
+  virtual void v015();
+  virtual void v016();
+  virtual void v017();
+  virtual void v018();
+  virtual void v019();
+  virtual void v01a();
+  virtual void v01b();
+  virtual void v01c();
+  virtual void v01d();
+  virtual void v01e();
+  virtual void v01f();
+  virtual void v020();
+  virtual void v021();
+  virtual void v022();
+  virtual void v023();
+  virtual void v024();
+  virtual void v025();
+  virtual void v026();
+  virtual void v027();
+  virtual void v028();
+  virtual void v029();
+  virtual void v02a();
+  virtual void v02b();
+  virtual void v02c();
+  virtual void v02d();
+  virtual void v02e();
+  virtual void v02f();
+  virtual void v030();
+  virtual void v031();
+  virtual void v032();
+  virtual void v033();
+  virtual void v034();
+  virtual void v035();
+  virtual void v036();
+  virtual void v037();
+  virtual void v038();
+  virtual void v039();
+  virtual void v03a();
+  virtual void v03b();
+  virtual void v03c();
+  virtual void v03d();
+  virtual void v03e();
+  virtual void v03f();
+  virtual void v040();
+  virtual void v041();
+  virtual void v042();
+  virtual void v043();
+  virtual void v044();
+  virtual void v045();
+  virtual void v046();
+  virtual void v047();
+  virtual void v048();
+  virtual void v049();
+  virtual void v04a();
+  virtual void v04b();
+  virtual void v04c();
+  virtual void v04d();
+  virtual void v04e();
+  virtual void v04f();
+  virtual void v050();
+  virtual void v051();
+  virtual void v052();
+  virtual void v053();
+  virtual void v054();
+  virtual void v055();
+  virtual void v056();
+  virtual void v057();
+  virtual void v058();
+  virtual void v059();
+  virtual void v05a();
+  virtual void v05b();
+  virtual void v05c();
+  virtual void v05d();
+  virtual void v05e();
+  virtual void v05f();
+  virtual void v060();
+  virtual void v061();
+  virtual void v062();
+  virtual void v063();
+  virtual void v064();
+  virtual void v065();
+  virtual void v066();
+  virtual void v067();
+  virtual void v068();
+  virtual void v069();
+  virtual void v06a();
+  virtual void v06b();
+  virtual void v06c();
+  virtual void v06d();
+  virtual void v06e();
+  virtual void v06f();
+  virtual void v070();
+  virtual void v071();
+  virtual void v072();
+  virtual void v073();
+  virtual void v074();
+  virtual void v075();
+  virtual void v076();
+  virtual void v077();
+  virtual void v078();
+  virtual void v079();
+  virtual void v07a();
+  virtual void v07b();
+  virtual void v07c();
+  virtual void v07d();
+  virtual void v07e();
+  virtual void v07f();
+  virtual void v080();
+  virtual void v081();
+  virtual void v082();
+  virtual void v083();
+  virtual void v084();
+  virtual void v085();
+  virtual void v086();
+  virtual void v087();
+  virtual void v088();
+  virtual void v089();
+  virtual void v08a();
+  virtual void v08b();
+  virtual void v08c();
+  virtual void v08d();
+  virtual void v08e();
+  virtual void v08f();
+  virtual void v090();
+  virtual void v091();
+  virtual void v092();
+  virtual void v093();
+  virtual void v094();
+  virtual void v095();
+  virtual void v096();
+  virtual void v097();
+  virtual void v098();
+  virtual void v099();
+  virtual void v09a();
+  virtual void v09b();
+  virtual void v09c();
+  virtual void v09d();
+  virtual void v09e();
+  virtual void v09f();
+  virtual void v0a0();
+  virtual void v0a1();
+  virtual void v0a2();
+  virtual void v0a3();
+  virtual void v0a4();
+  virtual void v0a5();
+  virtual void v0a6();
+  virtual void v0a7();
+  virtual void v0a8();
+  virtual void v0a9();
+  virtual void v0aa();
+  virtual void v0ab();
+  virtual void v0ac();
+  virtual void v0ad();
+  virtual void v0ae();
+  virtual void v0af();
+  virtual void v0b0();
+  virtual void v0b1();
+  virtual void v0b2();
+  virtual void v0b3();
+  virtual void v0b4();
+  virtual void v0b5();
+  virtual void v0b6();
+  virtual void v0b7();
+  virtual void v0b8();
+  virtual int Count();
+
 };
 
+struct PartRef { unsigned h; Part* Resolve(); };
+struct Tbl { char pad[0x11c]; PartRef part_11c; char pad_120[0x460 - 0x120]; int value_460; };
+struct TblRef { unsigned h; Tbl* Lookup(); };
+struct Team { char pad[0x368]; short id_368; };
+struct TeamRef { Team* Resolve(); };
+extern Mgr* g_mgr;
+struct Bot {
+  virtual void v000();
+  virtual void v001();
+  virtual void v002();
+  virtual void v003();
+  virtual void v004();
+  virtual void v005();
+  virtual void v006();
+  virtual void v007();
+  virtual void v008();
+  virtual void v009();
+  virtual void v00a();
+  virtual void v00b();
+  virtual void v00c();
+  virtual void v00d();
+  virtual void v00e();
+  virtual void v00f();
+  virtual void v010();
+  virtual void v011();
+  virtual void v012();
+  virtual void v013();
+  virtual void v014();
+  virtual void v015();
+  virtual void v016();
+  virtual void v017();
+  virtual void v018();
+  virtual void v019();
+  virtual void v01a();
+  virtual void v01b();
+  virtual void v01c();
+  virtual void v01d();
+  virtual void v01e();
+  virtual void v01f();
+  virtual void v020();
+  virtual void v021();
+  virtual void v022();
+  virtual void v023();
+  virtual void v024();
+  virtual void v025();
+  virtual void v026();
+  virtual void v027();
+  virtual void v028();
+  virtual void v029();
+  virtual void v02a();
+  virtual void v02b();
+  virtual void v02c();
+  virtual void v02d();
+  virtual void v02e();
+  virtual void v02f();
+  virtual void v030();
+  virtual void v031();
+  virtual void v032();
+  virtual void v033();
+  virtual void v034();
+  virtual void v035();
+  virtual void v036();
+  virtual char IsReady();
+  virtual void v038();
+  virtual void v039();
+  virtual void v03a();
+  virtual void v03b();
+  virtual void v03c();
+  virtual void v03d();
+  virtual void v03e();
+  virtual void v03f();
+  virtual void v040();
+  virtual void v041();
+  virtual void v042();
+  virtual void v043();
+  virtual void v044();
+  virtual void v045();
+  virtual void v046();
+  virtual void v047();
+  virtual void v048();
+  virtual void v049();
+  virtual void v04a();
+  virtual void v04b();
+  virtual void v04c();
+  virtual void v04d();
+  virtual void v04e();
+  virtual void v04f();
+  virtual void v050();
+  virtual void v051();
+  virtual void v052();
+  virtual void v053();
+  virtual void v054();
+  virtual void v055();
+  virtual void v056();
+  virtual void v057();
+  virtual void v058();
+  virtual void v059();
+  virtual void v05a();
+  virtual void v05b();
+  virtual void v05c();
+  virtual float Health();
+  virtual void v05e();
+  virtual void v05f();
+  virtual void v060();
+  virtual void v061();
+  virtual void v062();
+  virtual void v063();
+  virtual void v064();
+  virtual void v065();
+  virtual void v066();
+  virtual void v067();
+  virtual void v068();
+  virtual void v069();
+  virtual void v06a();
+  virtual void v06b();
+  virtual void v06c();
+  virtual void v06d();
+  virtual void v06e();
+  virtual void v06f();
+  virtual void v070();
+  virtual void v071();
+  virtual void v072();
+  virtual void v073();
+  virtual void v074();
+  virtual void v075();
+  virtual void v076();
+  virtual void v077();
+  virtual void v078();
+  virtual void v079();
+  virtual void v07a();
+  virtual void v07b();
+  virtual void v07c();
+  virtual void v07d();
+  virtual void v07e();
+  virtual void v07f();
+  virtual void v080();
+  virtual void v081();
+  virtual void v082();
+  virtual void v083();
+  virtual void v084();
+  virtual void v085();
+  virtual void v086();
+  virtual void v087();
+  virtual void v088();
+  virtual void v089();
+  virtual void v08a();
+  virtual void v08b();
+  virtual void ClearReady();
+  char pad_4[0x2e0 - 4];
+  TblRef tbl_2e0;
+  char IsFlag404();
+};
+struct Unit {
+  virtual void v000();
+  virtual void v001();
+  virtual void v002();
+  virtual void v003();
+  virtual void v004();
+  virtual void v005();
+  virtual void v006();
+  virtual void v007();
+  virtual void v008();
+  virtual void v009();
+  virtual void v00a();
+  virtual void v00b();
+  virtual void v00c();
+  virtual void v00d();
+  virtual void v00e();
+  virtual void v00f();
+  virtual void v010();
+  virtual void v011();
+  virtual void v012();
+  virtual void v013();
+  virtual void v014();
+  virtual void v015();
+  virtual void v016();
+  virtual void v017();
+  virtual void v018();
+  virtual void v019();
+  virtual void v01a();
+  virtual void v01b();
+  virtual void v01c();
+  virtual void v01d();
+  virtual void v01e();
+  virtual void v01f();
+  virtual void v020();
+  virtual void v021();
+  virtual void v022();
+  virtual void v023();
+  virtual void v024();
+  virtual void v025();
+  virtual void v026();
+  virtual void v027();
+  virtual void v028();
+  virtual void v029();
+  virtual void v02a();
+  virtual void v02b();
+  virtual void v02c();
+  virtual void v02d();
+  virtual void v02e();
+  virtual void v02f();
+  virtual void v030();
+  virtual void v031();
+  virtual void v032();
+  virtual void v033();
+  virtual void v034();
+  virtual void v035();
+  virtual void v036();
+  virtual void v037();
+  virtual void v038();
+  virtual void v039();
+  virtual void v03a();
+  virtual void v03b();
+  virtual void v03c();
+  virtual void v03d();
+  virtual void v03e();
+  virtual void v03f();
+  virtual void v040();
+  virtual void v041();
+  virtual void v042();
+  virtual void v043();
+  virtual void v044();
+  virtual void v045();
+  virtual void v046();
+  virtual void v047();
+  virtual void v048();
+  virtual void v049();
+  virtual void v04a();
+  virtual void v04b();
+  virtual void v04c();
+  virtual void v04d();
+  virtual void v04e();
+  virtual void v04f();
+  virtual void v050();
+  virtual void v051();
+  virtual void v052();
+  virtual void v053();
+  virtual void v054();
+  virtual int GetId();
+  virtual void v056();
+  virtual void v057();
+  virtual void v058();
+  virtual void v059();
+  virtual void v05a();
+  virtual void v05b();
+  virtual void v05c();
+  virtual void v05d();
+  virtual void v05e();
+  virtual void v05f();
+  virtual void v060();
+  virtual void v061();
+  virtual void v062();
+  virtual void v063();
+  virtual void v064();
+  virtual void v065();
+  virtual void v066();
+  virtual void v067();
+  virtual void v068();
+  virtual void v069();
+  virtual void v06a();
+  virtual void v06b();
+  virtual void v06c();
+  virtual void v06d();
+  virtual void v06e();
+  virtual void v06f();
+  virtual void v070();
+  virtual void v071();
+  virtual void v072();
+  virtual void v073();
+  virtual void v074();
+  virtual void v075();
+  virtual void v076();
+  virtual void v077();
+  virtual void v078();
+  virtual void v079();
+  virtual void v07a();
+  virtual void v07b();
+  virtual void v07c();
+  virtual void v07d();
+  virtual void v07e();
+  virtual void v07f();
+  virtual void v080();
+  virtual void v081();
+  virtual void v082();
+  virtual void v083();
+  virtual void v084();
+  virtual void v085();
+  virtual void v086();
+  virtual void v087();
+  virtual void v088();
+  virtual void v089();
+  virtual void v08a();
+  virtual void v08b();
+  virtual void v08c();
+  virtual void v08d();
+  virtual void v08e();
+  virtual void v08f();
+  virtual void v090();
+  virtual void v091();
+  virtual void v092();
+  virtual void v093();
+  virtual void v094();
+  virtual void v095();
+  virtual void* GetTarget();
+  virtual void v097();
+  virtual void v098();
+  virtual void v099();
+  virtual void v09a();
+  virtual void v09b();
+  virtual void v09c();
+  virtual void v09d();
+  virtual void v09e();
+  virtual void v09f();
+  virtual void v0a0();
+  virtual TeamRef* GetTeam();
+  char pad_4[0x180 - 4];
+  Owner* owner_180;
+  char pad_184[0x1d8 - 0x184];
+  Ctx* ctx_1d8;
+  char pad_1dc[0x488 - 0x1dc];
+  float bonus_488;
+  int EnsureRegistered();
+  char CanUseSlot(int slot);
+};
+
+struct BotRef { unsigned h; Bot* Get(); };
+struct Angles { float yaw, pitch, roll; };
+struct Aim { unsigned h; float* GetAngles(Angles* out); };
+
+#pragma pack(push, 4)
 namespace gaia {
 struct Threat {
-  virtual void vf0();
-  virtual void vf1();
-  virtual void vf2();
+  virtual void vf00();
+  virtual void vf01();
+  virtual void vf02();
   virtual float vf03();
-  virtual void vf4();
+  virtual char vf04();
+  char pad_4[0x10];
+  unsigned hUnit_14;
+  char pad_18[4];
+  BotRef bot_1c;
+  char pad_20[0x148 - 0x20];
+  char active_148;
+  char pad_149[0x16c - 0x149];
+  short team_16c;
+  char pad_16e[0x3b0 - 0x16e];
+  Aim aim_3b0;
+  char pad_3b4[0x442 - 0x3b4];
+  unsigned char f442;
+  unsigned char f443;
+  char pad_444[2];
+  char f446;
+  char pad_447[0x46c - 0x447];
+  int state_46c;
+  char pad_470[0x480 - 0x470];
+  double dist_480;
+  char pad_488[0x4d0 - 0x488];
+  char f4d0;
+  char pad_4d1[4];
+  char f4d5;
+  char pad_4d6[3];
+  char f4d9;
+  char pad_4da;
+  char f4db;
+  char pad_4dc[0x4e8 - 0x4dc];
+  float bonus_4e8;
+  unsigned char Getter_Flag0x442();
+  unsigned char Getter_FlagAt0x443();
 };
 }
+#pragma pack(pop)
 
 namespace sr {
 struct srThreat : gaia::Threat {
-  char pad_4[0x14 - 0x4];
-  unsigned int hA_14;
-  char pad_18[0x148 - 0x18];
-  char flag_148;
-  char pad_149[0x16c - 0x149];
-  short field_16c;
-  char pad_16e[0x441 - 0x16e];
-  char flags_441[8];
-  char pad_449[0x46c - 0x449];
-  int field_46c;
-  char pad_470[0x480 - 0x470];
-  double field_480;
-  char pad_488[0x4d0 - 0x488];
-  char flags_4d0[0x18];
-  float field_4e8;
   virtual float vf03();
 };
 }
 
 // FUNCTION: 00957840
 float sr::srThreat::vf03() {
-  Unit* u = (Unit*)ResolveH(&g_HandleTable[hA_14 & 0xffff], hA_14);
-  if (u->field_1d8->f16b != 0 && ((Ext*)u)->EnsureRegistered() == 0 && flags_441[5] != 0) {
-    return 0.0f;
-  }
-  if (flags_441[5] != 0) {
-    unsigned int h = ((Ext*)((char*)u->field_1d8 + 0x10))->ResolveSelfC();
-    if (((Ext*)DAT_0127905c)->CheckActiveAndUpdate(h)) {
-      return 0.0f;
-    }
+  Unit* u = (Unit*)ResolveMid(&g_HandleTable[hUnit_14 & 0xffff], hUnit_14);
+  if (u->ctx_1d8->f16b != 0 && u->EnsureRegistered() == 0 && f446 != 0) return 0.0f;
+  if (f446 != 0) {
+    Director* d = g_director;
+    Ctx* c = u->ctx_1d8;
+    if (d->CheckActive(c->self_10.Resolve())) return 0.0f;
   }
   float v = gaia::Threat::vf03();
-  if (flags_4d0[0] == 0) {
-    if (field_46c == 6) {
-      v = field_4e8 + v;
+  if (f4d0 != 0) {
+    v = u->bonus_488 + v;
+    if (dist_480 > 4.0) return 0.0f;
+    if (dist_480 < 0.5) v = v + 150.0;
+    v = v - (float)(dist_480 * dist_480);
+  } else if (state_46c == 6) {
+    v = bonus_4e8 + v;
+  }
+  if (active_148 == 0) return v;
+  Bot* bot = bot_1c.Get();
+  if (bot == 0) return v;
+  if (bot->IsReady()) {
+    v = v + 10.0;
+    bot->ClearReady();
+  }
+  if (bot->IsFlag404() && u->ctx_1d8->f404 != 0) v = v + 10000.0;
+  if (f4db != 0) v = v + 400.0;
+  if (f4d9 != 0 && u->CanUseSlot(5)) v = v + 50.0;
+  {
+    Angles ang;
+    if ((float)fabs((double)aim_3b0.GetAngles(&ang)[1]) < 0.7853981633974483) v = v + 50.0;
+  }
+  if (u->owner_180->GetThreat() == this) v = v + 70.0;
+  if (u->GetTarget() == this) {
+    v = v + 80.0;
+    if (Getter_Flag0x442()) v = v + 80.0;
+  }
+  if (bot->Health() < 0.1) v = v + 100.0;
+  else if (bot->Health() < 0.3f) v = v + 50.0;
+  if (u->ctx_1d8->f1e8 != 0 && vf04()) v = v + 200.0;
+  if (u->ctx_1d8->f31f != 0) v = v + 100.0;
+  if (f4d5 != 0) {
+    Tbl* t = bot->tbl_2e0.Lookup();
+    Mgr* m = g_mgr;
+    v = m->Get(0x19, u->GetId()) * t->value_460 + v;
+    Part* p = t->part_11c.Resolve();
+    if (p != 0) {
+      Mgr* m2 = g_mgr;
+      double b = m2->Get(0x1a, u->GetId());
+      v = p->Count() * b + v;
     }
+  }
+  Team* team = u->GetTeam()->Resolve();
+  if (team != 0 && team->id_368 == team_16c) { Mgr* m3 = g_mgr; v = m3->Get(0x18, u->GetId()) + v; }
+  Mgr* m4 = g_mgr;
+  if (f446 != 0) {
+    if (f4d5 != 0) v = m4->Get(0x11, u->GetId()) * v;
+    else v = m4->Get(0x12, u->GetId()) * v;
   } else {
-    v = (float)((double)u->field_488 + (double)v);
-    double d = field_480;
-    if (4.0 < d) {
-      return 0.0f;
-    }
-    if (d < 0.5) {
-      v = (float)((double)v + 150.0);
-    }
-    d = field_480;
-    v = v - (float)(d * d);
+    if (f4d5 != 0) v = m4->Get(0x14, u->GetId()) * v;
+    else v = m4->Get(0x13, u->GetId()) * v;
   }
-  if (flag_148 == 0) {
-    return v;
-  }
-  void* piVar6 = ((Ext*)((char*)this + 0x1c))->GetHandleValue();
-  if (piVar6 == 0) {
-    return v;
-  }
-  if (VCALL0(char, piVar6, 0xdc) != 0) {
-    v = (float)((double)v + 10.0);
-    VCALL0(void, piVar6, 0x230);
-  }
-  if (((Ext*)piVar6)->GetNestedFlag404() != 0 && u->field_1d8->f404 != 0) {
-    v = (float)((double)v + 10000.0);
-  }
-  if (flags_4d0[0xb] != 0) {
-    v = (float)((double)v + 400.0);
-  }
-  if (flags_4d0[9] != 0 && ((Ext*)u)->CanUseActionSlot(5) != 0) {
-    v = (float)((double)v + 50.0);
-  }
-  double dStack_c;
-  float* yp = ((Ext*)((char*)this + 0x3b0))->GetYawPitchAt78(&dStack_c);
-  float ay = (float)fabs((double)yp[1]);
-  if ((double)ay < 0.7853982) {
-    v = (float)((double)v + 50.0);
-  }
-  if (VCALL0(void*, u->field_180, 0x14) == this) {
-    v = (float)((double)v + 70.0);
-  }
-  if (VCALL0(void*, u, 0x258) == this) {
-    v = (float)((double)v + 80.0);
-    if (((Ext*)this)->Flag0x442() != 0) {
-      v = (float)((double)v + 80.0);
-    }
-  }
-  float r = VCALL0(float, piVar6, 0x174);
-  if (r < 0.10000000149011612) {
-    v = (float)((double)v + 100.0);
-  } else {
-    r = VCALL0(float, piVar6, 0x174);
-    if (r < 0.3f) {
-      v = (float)((double)v + 50.0);
-    }
-  }
-  if (u->field_1d8->f1e8 != 0 && VCALL0(char, this, 0x10) != 0) {
-    v = (float)((double)v + 200.0);
-  }
-  if (u->field_1d8->f31f != 0) {
-    v = (float)((double)v + 100.0);
-  }
-  if (flags_4d0[5] != 0) {
-    int* tbl = ((Ext*)((char*)piVar6 + 0x2e0))->LookupValueById();
-    void* mgr = DAT_01277b7c;
-    int id = VCALL0(int, u, 0x154);
-    float a = VCALL2(float, mgr, 0x8c, int, 0x19, int, id);
-    v = a * (float)tbl[0x460 / 4] + v;
-    void* p2 = ((Ext*)((char*)tbl + 0x11c))->ResolvePtr();
-    if (p2 != 0) {
-      int id2 = VCALL0(int, u, 0x154);
-      double b = VCALL2(float, mgr, 0x8c, int, 0x1a, int, id2);
-      int e = VCALL0(int, p2, 0x2e4);
-      v = (float)((double)e * b + (double)v);
-    }
-  }
-  void* r2 = ((Ext*)VCALL0(void*, u, 0x284))->ResolveAtOffset0C();
-  if (r2 != 0 && *(short*)((char*)r2 + 0x368) == field_16c) {
-    int id = VCALL0(int, u, 0x154);
-    float c = VCALL2(float, DAT_01277b7c, 0x8c, int, 0x18, int, id);
-    v = c + v;
-  }
-  void* mgr2 = DAT_01277b7c;
-  float fv;
-  if (flags_441[5] == 0) {
-    if (flags_4d0[5] == 0) {
-      int id = VCALL0(int, u, 0x154);
-      fv = VCALL2(float, mgr2, 0x8c, int, 0x13, int, id);
-    } else {
-      int id = VCALL0(int, u, 0x154);
-      fv = VCALL2(float, mgr2, 0x8c, int, 0x14, int, id);
-    }
-  } else {
-    if (flags_4d0[5] == 0) {
-      int id = VCALL0(int, u, 0x154);
-      fv = VCALL2(float, mgr2, 0x8c, int, 0x12, int, id);
-    } else {
-      int id = VCALL0(int, u, 0x154);
-      fv = VCALL2(float, mgr2, 0x8c, int, 0x11, int, id);
-    }
-  }
-  v = fv * v;
-  if (((Ext*)this)->FlagAt0x443() == 0) {
-    v = (float)((double)v * 0.5);
-  }
+  if (!Getter_FlagAt0x443()) v = v * 0.5;
   return v;
 }

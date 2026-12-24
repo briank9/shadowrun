@@ -1,0 +1,1 @@
+0064b600	98.9	1500	12	default	improved from 98.7%: dropped the (volatile bool&) read of adaptive (plain bool copy); left: fast/total (later step/rate) slots swapped with the 8-byte conversion temp, `mov eax,esi` in the reserve ternary; knobs x2 (322 variants each), RTM, 9 ternary forms, 48 counter declaration orders, Since/Min/step use-count forms: no gain

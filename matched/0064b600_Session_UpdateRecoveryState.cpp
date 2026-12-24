@@ -1,4 +1,4 @@
-// STATUS: 98.7% stack slots of the spilled locals (one 8-byte temporary sits in another slot) and one `mov eax,esi` differ; VOL_, J_ and the volatile iterator read are stand-ins
+// STATUS: 98.9% only stack slots differ: fast/total (later step/rate) sit 8 bytes below the shared 8-byte conversion temp, orig above it; plus one `mov eax,esi` in the reserve ternary; VOL_, J_ and the volatile iterator read are stand-ins
 // DOES: [Network] Adaptive bandwidth of the host: from the state of all client conduits it decides whether to grow quickly,
 // grow slowly, hold or back off, marks slow conduits as bad, and spreads the resulting rate over the clients.
 // NAME: DyconetConnection::UpdateRecoveryState (guess)
@@ -139,7 +139,7 @@ struct DyconetConnection : DyconetInterface {
 // FUNCTION: 0064b600
 void DyconetConnection::Session_UpdateRecoveryState()
 {
-    bool adaptiveEnabled = (volatile bool&)adaptive;
+    bool adaptiveEnabled = adaptive;
     if (!adaptiveEnabled) {
         // The first live log uses guard bit 2. A compiled-out log reserves bit 1.
         static const bool trace = false;

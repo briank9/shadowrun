@@ -1,0 +1,1 @@
+008642e0	42.1	3600	22	/O2 /Gy /EHsc /arch:SSE2	improved from 23.1%: clean rewrite with typed structs, one __forceinline Fire() for both spawn blocks, World* kept in a local, Str temp as a named block local (lea instead of ctor return), volatile bool ok (puts Data* in edi like the original); insn 91%; left: ecx vs eax/edx temp choice at Spawn/IsAncestorOf/Format; RTM identical

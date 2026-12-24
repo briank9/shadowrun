@@ -1,4 +1,5 @@
-// STATUS: 93.5% Unused const float& refs (no code) and per-row double forms set SSE2 roles; left: nx first product in planes 0-2, d-row in planes 2-5, copy-loop add ebx order.
+// STATUS: 93.8% natural Rotate/TransformPlane (no unused refs); Vec3::operator= stores y through a pinned ref of J_(v.y) (stand-in, marked); left: SSE2 load/convert scheduling of the plane transforms (cvtsd2ss vs cvtpd2ps per plane), copy-loop add ebx order.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8
@@ -51,7 +52,8 @@ struct Dimensions { Vec2 values[3]; };
 struct Vec3 {
     float x, y, z;
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-    Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
+    // FILLER: pinned y store through J_ sets the SSE2 register roles of the plane transforms (91.2 -> 93.8%)
+    Vec3& operator=(const Vec3& v) { x = v.x; { float& q = y; q = J_(v.y); } z = v.z; return *this; }
 };
 struct Plane { Vec3 n; float w; };
 struct Mat3x4 {
@@ -68,18 +70,11 @@ struct Mat3x4 {
     }
     __forceinline const float& At(int i) const { return m[i]; }
     __forceinline Vec3 Rotate(const Vec3& v) const {
-        const float& t9_0 = At(3); const float& t9_1 = At(3); const float& t9_2 = At(3);
-        const float& e0_0 = v.x; const float& e0_1 = v.x; const float& e0_2 = v.x;
-        float y = v.y, x = v.x, z = v.z;
-        float nx = y*At(3) + x*At(0) + z*At(6);
-        float ny = (float)((double)y*At(4) + x*(double)At(1) + At(7)*(double)z);
-        double anz = At(2)*x; anz += y*At(5); anz += (double)z*(double)At(8); float nz = (float)anz;
-        return Vec3(nx, ny, nz);
+        return Vec3(v.x*m[0] + v.y*m[3] + v.z*m[6], v.x*m[1] + v.y*m[4] + v.z*m[7], v.x*m[2] + v.y*m[5] + v.z*m[8]);
     }
     __forceinline void TransformPlane(Plane& out, const Plane& p) const {
         Vec3 n = Rotate(p.n);
         out.n = n;
-        const float& e6_0 = n.x; const float& e6_1 = n.x; const float& e6_2 = n.x; const float& e6_3 = n.x;
         out.w = p.w - m[9]*n.x - n.y*m[10] - m[11]*n.z;
     }
 };
@@ -131,12 +126,10 @@ void Camera::vf25(CameraState* state) {
     state->flags = 0;
     const Mat3x4& w = world;
     state->world = w;
-    const float& d6_0 = w.m[0]; const float& d6_1 = w.m[0]; const float& d6_2 = w.m[0];
     state->view.Invert(state->world);
     state->dimensions = dimensions;
     state->matrix = matrix;
     state->projections = projections;
-    const float& d7_0 = w.m[3]; const float& d7_1 = w.m[3]; const float& d7_2 = w.m[3]; const float& d7_3 = w.m[3]; const float& d7_4 = w.m[3];
     state->frame = g_frame;
     w.TransformPlane(state->planes[0], planes.data[g_planeOrder[0]]);
     w.TransformPlane(state->planes[1], planes.data[g_planeOrder[1]]);

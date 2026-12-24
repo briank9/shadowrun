@@ -1,4 +1,5 @@
-// STATUS: 41.9% Real size 1046 through ret 4, checker compares 1044. Stop calls tail-merged, constant one and registers differ
+// STATUS: 60.3% exact size; ebx should hold the constant 1 (remaining is kept in ebx instead; a volatile store to remaining + J_ fillers in matched/scratch/hard_444_k2.cpp reach 81.5%, so remaining must stay in memory)
+// DOES: [Network] Serializes a message into a bitstream, splits it into 32-byte fragments on the pipe's outbound queue and logs whether it was sent.
 struct CS { void Enter(); void Leave(); };       // 0x6332a0 / 0x6332b0
 CS* __cdecl GetCS(void);                         // 0x633280
 
@@ -13,17 +14,17 @@ struct LogObj {
 };
 void __cdecl Log_FormatMessage(LogObj* p, const char* fmt, ...);
 
-#define LAZY_LOG(var, g, a, n)                  \
-    LogObj* var = g;                            \
-    if (var == 0) {                             \
-        GetCS()->Enter();                       \
-        var = g;                                \
-        if (var == 0) {                         \
-            static LogObj s(a, n);              \
-            var = &s;                           \
-            g = var;                            \
-        }                                       \
-        GetCS()->Leave();                       \
+#define LAZY_LOG(var, g, a, n) \
+    LogObj* var = g; \
+    if (var == 0) { \
+        CS* cs = GetCS(); cs->Enter(); \
+        var = g; \
+        if (var == 0) { \
+            static LogObj s(a, n); \
+            var = &s; \
+            g = var; \
+        } \
+        GetCS()->Leave(); \
     }
 
 extern LogObj* g_fullLog;       // 0x17b7798

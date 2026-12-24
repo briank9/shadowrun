@@ -1,4 +1,5 @@
-// STATUS: 37.0% (struct sA/sB slot order, fabsf round-trip, u->team.v == t2->v, !ok || bestOk branch)
+// STATUS: 89.6% exact size; IdLocal t2 vptr/value stores scheduled later than the original, final log loads best->ident before the double pushes
+// DOES: [Network] Team balance: while the teams differ by more than one player, moves the best-fitting player (by skill, keeping parties together) from the bigger team to the smaller one and logs each move.
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 inline float fabsf(float x) { volatile float r = (float)fabs((double)x); return r; }
@@ -18,8 +19,8 @@ struct LogChannel {
     bool IsOn() { return (cfg->a || cfg->b || cfg->c) && level >= cfg->level; }
 };
 void Log_FormatMessage(LogChannel* ch, const char* fmt, ...);   // 0x472900
-extern LogChannel* g_tbMove;      // 0x193e448
-extern LogChannel* g_tbMoved;     // 0x193e434
+extern LogChannel* volatile g_tbMove;      // 0x193e448
+extern LogChannel* volatile g_tbMoved;     // 0x193e434
 
 #define GET_CH(ch, g, sname) \
     LogChannel* ch = g; \
@@ -42,10 +43,13 @@ struct IdBase {
     char b;
     char pad_1[0x3f];
     int v;
+    IdBase() {}
     IdBase(const int& x) { v = x; b = 0; }
+    IdBase& operator=(int x) { v = x; b = 0; return *this; }
 };
 struct IdLocal : IdBase {
     virtual void f0();
+    IdLocal() {}
     IdLocal(const int& x) : IdBase(x) {}
 };
 void* UserIdentifier_Create(void* a, IdLocal* b);   // 0x686850
@@ -53,7 +57,7 @@ void* UserIdentifier_Create(void* a, IdLocal* b);   // 0x686850
 struct TeamVal { int v; };
 inline void* operator new(unsigned int, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-struct Two { int buf[sizeof(IdLocal) / 4]; IdLocal t1; Two(const int& a) : t1(a) {} };
+struct Two { int buf[sizeof(IdLocal) / 4]; IdLocal t1; Two(const int& a) : t1(a) {} Two() {} };
 struct IdHead {
     virtual void f0();
     char b;
@@ -89,7 +93,7 @@ struct TeamIdentifier {
     char pad_14[0x68 - 0x14];
     int state;                  // +0x68
     ListOwner* GetNested();     // 0x63d950
-    bool CollectUserStats(unsigned* nA, unsigned* nB, float* sA, float* sB);   // 0x684770
+    __declspec(noalias) bool CollectUserStats(unsigned* nA, unsigned* nB, float* sA, float* sB);   // 0x684770
     bool GetTeam(GameUser* u, IdLocal* t);   // 0x684a30
     void Authorize(void* id);   // 0x64edf0
     void ctor_dtor();
@@ -103,10 +107,9 @@ void PCNetwork::TeamIdentifier::ctor_dtor()
     if (state == 7 && o != 0 && busy == 0) {
         unsigned nA = 0;
         unsigned nB = 0;
-        struct { float a, b; } s = { 0.0f, 0.0f };
-        CollectUserStats(&nA, &nB, &s.a, &s.b);
-        float& sA = s.a;
-        float& sB = s.b;
+        float sA = 0.0f;
+        float sB = 0.0f;
+        CollectUserStats(&nA, &nB, &sA, &sB);
         unsigned diff;
         bool flagA;
         if (nA > nB) {
@@ -128,12 +131,13 @@ void PCNetwork::TeamIdentifier::ctor_dtor()
                 unsigned bestSkill = 0;
                 bool bestOk = false;
                 for (ListNode* n = o->first; n != &o->end; ) {
-                    __declspec(align(64)) GameUser* u = (GameUser*)__RTDynamicCast(n->user, 0, Netlib_User_RTTI_Type_Descriptor,
+                    GameUser* u = (GameUser*)__RTDynamicCast(n->user, 0, Netlib_User_RTTI_Type_Descriptor,
                                                             PCNetwork_GameUser_RTTI_Type_Descriptor, 0);
                     n = n->next;
+                    Two w;
                     TeamIdent* ti = &u->team;
                     const TeamVal* t = ti;
-                    Two w(t->v);
+                    static_cast<IdBase&>(w.t1) = t->v;
                     if ((w.t1.v == 0 && flagA) || (w.t1.v == 1 && !flagA)) {
                         unsigned skill = u->skill;
                         if (skill == 0x80000000)
@@ -141,7 +145,7 @@ void PCNetwork::TeamIdentifier::ctor_dtor()
                         float score = fabsf(d / (float)(diff >> 1) - (float)(skill * 2));
                         IdLocal* t2 = new (w.buf) IdLocal(0x80000000);
                         bool ok = GetTeam(u, t2) && u->team.v == t2->v;
-                        if (best == 0 || (bestScore > score ? (!ok || bestOk) : (bestOk && !ok))) {
+                        if (!best || (score < bestScore ? (!ok || bestOk) : (bestOk && !ok))) {
                             best = u;
                             bestScore = score;
                             bestSkill = skill;

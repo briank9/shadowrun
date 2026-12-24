@@ -1,0 +1,1 @@
+00957840	100.0	1500	5	/O2 /Gy /EHsc /arch:SSE2	improved from 15.0%: clean rewrite: Glider's unaligned ResolveMid (no ebp frame), #pragma pack(4) so the double member does not push fields +4 after the vfptr, manager pointer read into a local before each vcall (vptr loaded before the GetId() arg), x87 tail v = Get(..) * v per branch, angles out-struct (12 bytes) in its own block
