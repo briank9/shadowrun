@@ -1,0 +1,1 @@
+00405aa0	72.4	1200	5	default	unchanged: StateRef ctor as `if (!p) value = 0; else {...}` (the 006ae9b0 fix) no gain; `const View&`/pointer for s->views[1] +16 bytes; scope blocks for fov, transform, identity, graphics change nothing (no slot sharing: volatile scratch); non-volatile scratch 26.9%; knobs 428 variants nothing. Frame still 0x10 too big

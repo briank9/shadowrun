@@ -1,0 +1,1 @@
+006ae9b0	42.9	1500	5	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 28.0%: temp handle ctor `if (!n) h = 0; else { h = n->handle; Inc; }` puts the new handle in one slot (frame 0x66e8 -> 0x66e4); knobs found 45.2% only with x?x:x joins (not applied); left: child in ebx not ebp, visibility-loop registers

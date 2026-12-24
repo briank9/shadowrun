@@ -1,4 +1,4 @@
-// STATUS: PARTIAL (28.0%) 91 of 456 instructions differ, 20 of them real: in the visibility loop the original keeps the zero out of a register and reads views->positions again, and the new handle has one stack slot, not two (4 bytes of frame)
+// STATUS: PARTIAL (42.9%) frame now 4 bytes right with the temp handle in one slot (`if (!n) h = 0; else {...}`); 2 bytes long: child in ebx not ebp (slot 0x14 vs 0x4c), visibility loop zero and views->positions reload, ErrorLog vptr store vs xor edi
 // DOES: [Effects] Starts the child effects whose time in the effect's event list has come, when a viewer is within the event's distance range; each child gets the event's transform and a random blend.
 // NAME: PixelStorm::Component::SpawnChildren
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -84,9 +84,7 @@ __forceinline TestNode* ResolveD(HandleEntry* p, unsigned h) {
 struct TempRef {
   unsigned h;
   __forceinline TempRef(TestNode* n) {
-    unsigned id = n ? n->handle : 0;
-    if (n) InterlockedIncrement(&n->rc);
-    h = id;
+    if (!n) h = 0; else { h = n->handle; InterlockedIncrement(&n->rc); }
   }
   __forceinline ~TempRef() {
     TestNode* n = ResolveD(&g_HandleTable[h & 0xffff], h);

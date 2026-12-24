@@ -1,0 +1,1 @@
+008d1820	21.1	1500	9	default	unchanged: GetOwnerId/SetId/SetIgnore/copy-ctor forms (54 combos) and named owner locals give nothing; LEAD: `static LogSlot* volatile slot` in the log macro gives the exact frame 0x478 (9068 vs 9067 bytes) but 20.2%; volatile on only the 5th or 6th log site: insn 74.4%, 519 vs 599 masked rows (matched/scratch/hard_017_vars4.json)
