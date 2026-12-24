@@ -1,4 +1,5 @@
 // STATUS: 93.4% real VS2005 std::list<ClimbableContact*,GameAlloc> fixed the BuyNode temp store; inlined PointVelocity cross mulsd roles (ang vs d dest) and post-Normalize dot y-cvt order remain (inert to term/store order, leaf forms, casts, pins, dummy refs, decl position, Equals forms).
+// DOES: [Physics] Goes through the contact points of a character's body: remembers the material it stands on, records climbable surfaces with their normal and speed, and works out how squarely the character is moving against the steepest wall.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #define _SECURE_SCL 0
 #include <list>

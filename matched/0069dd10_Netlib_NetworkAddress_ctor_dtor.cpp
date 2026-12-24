@@ -1,4 +1,6 @@
-// STATUS: 93.1% volatile pack-pin on Tag + Tag(1) by-value; left: mov ecx,1/push ecx vs push 1/imm Tag stores
+// STATUS: 99.2% every instruction right; left: two stack slots swapped (the constant tag at +18h and the saved third parameter at +1Ch)
+// DOES: [Network] Starts the game as a party client: fills in the endpoint from the given address and the default port, logs it, makes a random connection identifier and starts the network layer with them; always returns 0x3ec.
+// NAME: Netlib::Network::StartPartyClient
 void LogLock();
 void LogUnlock();
 
@@ -22,7 +24,7 @@ struct LogChannel {
 extern LogChannel* g_networkLog;
 void Log_PrintFormatted(LogChannel*, const char*, ...);
 
-struct Session { int key; const char* name; };
+struct Session { int key; const char* name; const char* N() const { return name; } };
 Session* Singleton_GetLazy();
 
 struct Tag {
@@ -82,15 +84,21 @@ struct NetworkTrunkPortAddress : AddressBase {
 };
 
 struct Manager;
-struct ManagerVTable {
-  void* slots[28];
-  int (__thiscall *Start)(Manager*, void*, void*, const Tag&, void*, Tag,
-                         const NetworkTrunkPortAddress&, void*, int,
-                         const DyconetConnectionIdentifier&);
+struct Manager {
+  virtual void s00();  virtual void s01();  virtual void s02();  virtual void s03();
+  virtual void s04();  virtual void s05();  virtual void s06();  virtual void s07();
+  virtual void s08();  virtual void s09();  virtual void s10();  virtual void s11();
+  virtual void s12();  virtual void s13();  virtual void s14();  virtual void s15();
+  virtual void s16();  virtual void s17();  virtual void s18();  virtual void s19();
+  virtual void s20();  virtual void s21();  virtual void s22();  virtual void s23();
+  virtual void s24();  virtual void s25();  virtual void s26();  virtual void s27();
+  virtual int Start(void*, void*, const int&, void*, Tag,
+                    const NetworkTrunkPortAddress&, void*, int,
+                    const DyconetConnectionIdentifier&);   // +0x70
 };
-struct Manager { ManagerVTable* vtable; };
 extern Manager g_manager;
 
+inline Manager& Mgr() { return g_manager; }
 struct Network {
   int StartPartyClient(void*, void*, void*, const NetworkAddress&, void*, int, int, int);
 };
@@ -115,13 +123,12 @@ int Network::StartPartyClient(void* a, void* b, void* c, const NetworkAddress& a
     LogUnlock();
   }
   if (log->Enabled())
-    Log_PrintFormatted(log, "%s starting up as party client", Singleton_GetLazy()->name);
+    Log_PrintFormatted(log, "%s starting up as party client", Singleton_GetLazy()->N());
 
   DyconetConnectionIdentifier connection;
   connection.Generate();
-  Tag trunk(1);
-  *(volatile int*)&trunk.value = trunk.value;
-  g_manager.vtable->Start(&g_manager, a, b, trunk, c, Tag(1), endpoint, d, 1, connection);
+  int t = 1;
+  Mgr().Start(a, b, t, c, Tag(1), endpoint, d, 1, connection);
   return 0x3ec;
 }
 }

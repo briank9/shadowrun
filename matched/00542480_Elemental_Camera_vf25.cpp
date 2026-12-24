@@ -1,4 +1,5 @@
 // STATUS: 93.8% natural Rotate/TransformPlane (no unused refs); Vec3::operator= stores y through a pinned ref of J_(v.y) (stand-in, marked); left: SSE2 load/convert scheduling of the plane transforms (cvtsd2ss vs cvtpd2ps per plane), copy-loop add ebx order.
+// DOES: [Rendering] Copies a camera into the per-frame camera state: keeps the previous matrices, stores the new world matrix and its inverse, copies the projections and transforms the six clipping planes into world space.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

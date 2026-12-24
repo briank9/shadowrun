@@ -4025,3 +4025,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `mov edx,[h]; cmp edx,[g]; jne; mov edx,[h+4]; cmp edx,[g+4]` -> a plain 64-bit `!=` on an `unsigned __int64` global. `lea eax,[edx+edi]; mov edx,[eax]` instead of a folded address -> `T* h = &items[k];` while the test reads `items[k]` again (00781d90).
 - Load order differs at one of two inlined transforms -> swap the helper's argument order at that site, `(mat, vec)` against `(vec, mat)` (008cfe30).
 - OPEN: 007bb1e0 (cleaner source 7b_2.cpp), 004c1a00 (4c_2.cpp has fewer wrong rows), 0064b600, 006b2ba0, 006c30e0, 00812de0, 00815ad0, 0054d0f0, see matched/scratch/hard_near_k/notes.md.
+
+## LESSONS: GAME FUNCTIONS AT 92-95% (Dec 24; 00877820, 00616a10, 007759d0, 00878970, 005294e0 -> 100%, no filler; 005e3f10 99.8, 0069dd10 99.2, 0059b960 96.8%)
+- Float operand roles wrong all over a vector function -> `Negate()` as a method, an unnamed scale argument (`SetScaled(a, 1/sqrt)`), and `Vec3 v; v = a.Cross(b);` instead of initialising (005294e0).
+- Float registers shifted by one in a loop -> `Square(const float&)` instead of by value (005e3f10).
+- Scratch registers after a call argument rotated by one -> read that argument through an inline getter (0069dd10).
+- An effect launch written inline -> `(new Event(...))->Launch(t, a, b)` with target, colour and Post calls inside the helper (00877820, 00878970).
+- Heap load and pointer swapped in a string release -> different release forms (string classes) per loop (0059b960).
+- OPEN: matched/scratch/hard_mid/notes.md.

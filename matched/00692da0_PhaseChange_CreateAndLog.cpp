@@ -1,4 +1,5 @@
 // STATUS: 92.3% knobs (pin type/a, volatile c/vis params, J_ on Copy arg, fa and f6c reads); c-str/b-str in ebp/edi swapped, scratch rotation in printf args, alloc vcall and tail
+// DOES: [Network] Creates the party PhaseChangeMessage from a phase, a sender address, a session name, a visibility and a flag, and writes the same values to the party log when that log is enabled.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct LogObj {
   char pad_0[9];

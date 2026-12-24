@@ -1,4 +1,5 @@
-// STATUS: 92.2% - unneeded volatile removed; was 90.0): named const char* before Assign on first loop + RefreshB entry loop fixes Assign eax + Replace lea/this order; handle loop still edx vs eax for t->name and lea eax vs edx for &s (named/An/PutNamed either no-ops or swaps this to ebx → 70%)
+// STATUS: 96.8% three scratch registers left in two string loops: lea ecx instead of lea eax for the key in the second loop, its heap load, and t->name in ecx instead of eax. One more unused register pick is missing between the name and the key
+// DOES: [Objects] Rebuilds the full names of an object's children after its own name changed: for every named entry in its two caches and its handle list it registers "name + separator + child name", then refreshes the children.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
@@ -14,6 +15,15 @@ struct WS {
   bool IsBlankWide() const;      // 0x466dc0
   const char* Str() const { return s; }
   WS& Assign(const char* p);    // 0x4010fa
+};
+// same string, but its release is written out instead of going through Free()
+struct KeyStr {
+  char* s;
+  long* Rc() const { return (long*)(s - 4); }
+  KeyStr() {}
+  void Init(const WS& o) { s = o.s; if (s) InterlockedIncrement(Rc()); }
+  ~KeyStr() { if (s && InterlockedDecrement(Rc()) == 0) Mem_FreeOrRelease(s - 4, g_heap); }
+  KeyStr& Assign(const char* p);
 };
 extern char g_sep[];             // 0xf29dd8
 
@@ -80,11 +90,11 @@ __forceinline void Owner::RefreshB()
     it.Reset();
     for (Entry* e = it.Next(); e != 0; e = it.Next()) {
       it.Release();
-      WS s;
+      KeyStr s;
       s.Init(name);
       s.Assign(g_sep);
-      const char* pn = e->name; s.Assign(pn);
-      Put(g_registry, e, &s);
+      s.Assign(e->name);
+      Put(g_registry, e, (WS*)&s);
     }
   }
   for (unsigned* p = hBegin; p != hEnd; ++p) {

@@ -1,4 +1,5 @@
 // STATUS: 92.3% 1319 of 1325 bytes; player lookup fixed by paired joins J_(src->count) + J_((unsigned)&players[i]), lock dtor J_(g_manager); left: constant 1 not held in ebx across the guard block and static init (or [guard],ebx)
+// DOES: [Characters] Sets up a character after its form or owner changed: refreshes its state and offsets, tells the owning player, starts the effect attached to the character's parameters and updates its model and animation. (what triggers it is unknown)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #define V4(s) virtual void s##a(); virtual void s##b(); virtual void s##c(); virtual void s##d();
 #define V16(s) V4(s##a) V4(s##b) V4(s##c) V4(s##d)

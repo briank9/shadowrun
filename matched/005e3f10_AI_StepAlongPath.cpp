@@ -1,4 +1,5 @@
-// STATUS: 93.1% loop 1 keeps delta.x in xmm4 (original xmm0, all other loop-1 xmm regs shift by one); loop-2 failure-path reload order x/z swapped. Local noinline Angles::FromVector (0x598270, as in 005e2d30) gives the cvtss2sd [mem] y loads
+// STATUS: 99.8% one load moved by one row: after current = g_invalidPosition in the second loop the original reloads delta.x before delta.z, ours z first
+// DOES: [AI] Tests whether a bot can move from one map position to another: tries a direct sphere sweep, then steps through neighbouring tiles from each end towards the other until a sweep succeeds, and returns the two end points of the free stretch.
 #include <math.h>
 #pragma intrinsic(fabs)
 
@@ -9,15 +10,21 @@ struct Vec3 {
     Vec3 operator-(const Vec3& v) const { return Vec3(x - v.x, y - v.y, z - v.z); }
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
     float LengthSq() const { return x*x + y*y + z*z; }
+    float Dot(const Vec3& o) const { return x*o.x + y*o.y + z*o.z; }
+    float X() const { return x; } float Z() const { return z; }
+    void Set(float a, float b, float c) { x = a; y = b; z = c; }
+    void Sub(const Vec3& a, const Vec3& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
 };
 struct Position {
     int type, index, area, tile, dir;
     Vec3 pos;
     Position() {}
+    bool Valid() const { return index != -1; }
     Position& operator=(const Position&); // 0x5e6eb0
 };
 extern Position g_invalidPosition;
 
+inline void Invalidate_(Position& p) { p = g_invalidPosition; }
 struct Angles {
     float pitch, yaw, distance;
     Angles& FromVector(const Vec3&);                 // 0x598270
@@ -60,7 +67,9 @@ struct Octant {
     Octant() : value(0) {}
     int Set(const Angles&, Octant* alternate); // 0x5efdb0
 };
-inline float Square(float x) { return x*x; }
+inline float Square(const float& x) { return x*x; }
+inline float Abs(float x) { return fabsf(x); }
+
 struct Range { float min, max; };
 struct Row { char pad[0x20]; short* areaMap; char pad24[0x40 - 0x24]; };
 struct RowGroup { Row* rows; int count; };
@@ -100,18 +109,10 @@ bool AIMap::AI_StepAlongPath(const Position& a, const Position& b, const Range& 
         if (!(r.min * r.min > dist) && dist > Square(r.max)) {
 
             Vec3 delta(b.pos.x - a.pos.x, b.pos.y - a.pos.y, b.pos.z - a.pos.z);
-            Position current;
-            current = a;
-            while (delta.LengthSq() > Square(r.max) &&
-                   (fabsf(delta.x) > r.min * 0.5f || fabsf(delta.z) > r.min * 0.5f) && current.index != -1) {
-                Octant dir;
-                Angles angles;
-                angles.FromVector(delta);
-                dir.Set(angles, 0);
-                if (Probe(current, current, dir.value))
-                    delta = b.pos - current.pos;
-                else
-                    current = g_invalidPosition;
+            Position current; current = a;
+            while (delta.LengthSq() > Square(r.max) && (fabsf(delta.x) > r.min * 0.5f || fabsf(delta.z) > r.min * 0.5f) && current.index != -1) {
+                Octant dir; Angles angles; angles.FromVector(delta); dir.Set(angles, 0);
+                if (Probe(current, current, dir.value)) delta = b.pos - current.pos; else current = g_invalidPosition;
             }
             if (current.index != -1 && SphereSweepTest(current, b, r, height) && Check(a, current, 0)) {
                 from = current.pos;
@@ -119,16 +120,9 @@ bool AIMap::AI_StepAlongPath(const Position& a, const Position& b, const Range& 
             }
 
             delta = Vec3(a.pos.x - b.pos.x, a.pos.y - b.pos.y, a.pos.z - b.pos.z);
-            while (delta.LengthSq() > Square(r.max) &&
-                   (fabsf(delta.x) > r.min * 0.5f || fabsf(delta.z) > r.min * 0.5f) && current.index != -1) {
-                Octant dir;
-                Angles angles;
-                angles.FromVector(delta);
-                dir.Set(angles, 0);
-                if (Probe(current, current, dir.value))
-                    delta = a.pos - current.pos;
-                else
-                    current = g_invalidPosition;
+            while (delta.LengthSq() > Square(r.max) && (fabsf(delta.x) > r.min * 0.5f || fabsf(delta.z) > r.min * 0.5f) && current.index != -1) {
+                Octant dir; Angles angles; angles.FromVector(delta); dir.Set(angles, 0);
+                if (Probe(current, current, dir.value)) delta = a.pos - current.pos; else current = g_invalidPosition;
             }
             if (current.index != -1 && SphereSweepTest(a, current, r, height) && Check(current, b, 0)) {
                 from = a.pos;
