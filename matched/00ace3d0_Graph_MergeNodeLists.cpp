@@ -1,4 +1,6 @@
 // STATUS: 95.9% island2 storageIndex load is placed after the active/inactive array select (original: before, in edx); all else matches
+// NAME: hkWorldOperationUtil_internalMergeTwoIslands
+// DOES: [Physics] Merges two simulation islands: moves bodies, actions and constraints of the smaller one into the larger one, wakes it when one of them is awake and deletes the empty one.
 // Havok hkpWorldOperationUtil::internalMergeTwoIslands(hkpWorld*, hkpSimulationIsland*, hkpSimulationIsland*).
 void hkArrayUtil_reserve(void* arr, int n, int elemSize);   // 0xa4dbe0
 void hkArrayUtil_reserveMore(void* arr, int elemSize);      // 0xa4dc60

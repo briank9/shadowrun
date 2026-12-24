@@ -4087,3 +4087,7 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `m_dimA` stored before the vptr load in an inlined `gsk.init` -> `__restrict` on shapeA (00a95c30, as 00a962e0).
 - `lea` of a member array after the loop guard -> set the pointer after `if (n <= 0) return;` and use do-while.
 - A twin with several inlined copies of one helper -> give each call site its own helper set first (00aea4c0).
+
+## LESSON: PARTIALS WITHOUT PADS (Dec 24; 00c1b8c0, 00b37780, 00c08960, 00b40600, 00b69940, 00c1c750 -> 100%, no filler; 00be3ff0 98.8, 00a94830 98.4, 00b28f10 96.8, 00c1bb70 96.3%)
+- A random search over natural variants only (locals that are really used, no pads) reaches the same score within about 1,000 variants (t40.py, t42.py in matched/scratch/hard_x87e).
+- OPEN: 00b3d020 and 00ae23c0 (setMulInverseMul products), 00a6a1d0, 00ace3d0, 00a62400, 00b0d030, see notes.md there.

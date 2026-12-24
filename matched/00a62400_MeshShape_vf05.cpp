@@ -1,5 +1,6 @@
 // STATUS: 89.4% only esi/edi swapped throughout (orig: key/part in esi, this in edi); code otherwise identical
 // FLAGS: /O2 /Gy
+// DOES: [Physics] Builds the triangle shape for a key in the buffer: finds the mesh part, reads the three vertices with their scale and sets radius and welding.
 // hkpMeshShape::getChildShape: build an hkpTriangleShape in the caller's buffer from the indexed, scaled vertices.
 typedef unsigned short hkUint16;
 typedef unsigned hkUint32;

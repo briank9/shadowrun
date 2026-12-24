@@ -1,5 +1,7 @@
 // STATUS: 92.2% hkTransform::setMulInverseMul; frame 0x10 short (orig keeps loop column temps apart from h, ours overlaps) so all stack offsets shift
 // FLAGS: /O2 /Gy
+// NAME: hkTransform_setMulInverseMul
+// DOES: [Physics] Sets a transform to the inverse of one transform times another one, so it maps from the space of the second into that of the first.
 typedef float hkReal;
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;

@@ -1,6 +1,7 @@
 // STATUS: 88.9% only n (orig esi) / entry pointer (orig edx) register swap left; unsigned int n + J_(t->n) join (knobs) fixed t in ecx
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Physics] Looks a pair of keys up in a small cache table, moves a full hit to the front and returns true; on a miss with a single key it clears the outdated entry.
 struct Entry {
   unsigned char a;
   unsigned char b;
