@@ -1,1 +1,1 @@
-007b59c0	97.9	2294	135	default	improved from 12.7%: rewritten as the character step function (3640/3640 bytes, 711 of 754 instructions equal incl. jump table rows); left: y/z operand roles in 4 SSE2 dot products, one cvtps2pd, xmm5/xmm6 of 0.1f/-0.1f; over the 80 compile budget (operand search)
+007b59c0	99.1	2294	135	default	improved from 98.9% (owner's version): z row of the second ToLocal product summed step by step (DotSumR); left: z term of the first product, one product and two load orders in the second

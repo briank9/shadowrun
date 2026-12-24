@@ -1,0 +1,1 @@
+006080b0	95.7%	740	452	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged this round: getters, noalias and other call forms did not help; left: load order of from/to before Init and of holder/range2/type before Sweep

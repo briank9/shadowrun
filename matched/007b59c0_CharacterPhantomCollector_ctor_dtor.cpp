@@ -1,4 +1,5 @@
-// STATUS: 98.9% same calls, frame and length; left: z terms of the two ToLocal products, operand order at one later float product
+// STATUS: 99.1% same calls, frame and length; left: z term of the first ToLocal product, operand order of one product in the second
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Physics] Moves a character for one frame using its collision phantom.
 // CharacterActor::Step: moves the physics character proxy to the animated position, derives world/local velocity and
 // speed, builds the clamped movement input, then finds out whether the character stands on the ground.
@@ -41,7 +42,7 @@ struct Mat3 {
     __forceinline const float& At(int i, int j) const { return (&right)[i][j]; }
     __forceinline float Get(int i, int j) const { return (&right)[i][j]; }
     __forceinline void ToLocalA(Vec3& r, const Vec3& v) const { r.x = DotCopy(right, v); r.y = DotCopy(up, v); r.z = DotSum2(forward, v); }
-    __forceinline void ToLocalB(Vec3& r, Vec3 v) const { r.x = DotCopy(right, v); r.y = DotCopy(up, v); r.z = DotSum2(forward, v); }
+    __forceinline void ToLocalB(Vec3& r, Vec3 v) const { r.x = DotCopy(right, v); r.y = DotCopy(up, v); r.z = DotSumR(forward, v); }
     __forceinline void CopyA(Vec3& r, Vec3 v) const { ToLocalA(r, v); }
     __forceinline Vec3 LocalA(Vec3 v) const { Vec3 r; ToLocalA(r, v); return r; }
     Mat3& SetFromEulerAngles(const Vec3&);              // 0x4f11a0

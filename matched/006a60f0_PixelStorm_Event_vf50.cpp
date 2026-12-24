@@ -1,5 +1,8 @@
-// STATUS: 97.0% (push edi placed five instructions early; load order of one product of row 0, column 1)
+// STATUS: 98.7% (push edi placed five instructions early in the handle lookup)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NOTE: _ReadWriteBarrier() in Resolve is a no-code knob: it keeps the reload of the handle after the load of the table entry.
+// NOTE: no-code knob: the second and third columns read the other matrix through o->transform, the first through the reference b.
+// NOTE: left: push edi five instructions early in the handle lookup.
 struct Matrix {
     float m[4][3];
     __forceinline const float* operator[](int row) const { return m[row]; }
@@ -54,14 +57,15 @@ void Event::vf50(Target* target, Source* source)
     product.m[1][0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
     product.m[2][0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
     product.m[3][0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + b.m[3][0];
-    product.m[0][1] = a[0][0] * b[0][1] + a[0][1] * b[1][1] + a[0][2] * b[2][1];
-    product.m[1][1] = a[1][0] * b[0][1] + a[1][1] * b[1][1] + a[1][2] * b[2][1];
-    product.m[2][1] = a[2][0] * b[0][1] + a[2][1] * b[1][1] + a[2][2] * b[2][1];
-    product.m[3][1] = a[3][0] * b[0][1] + a[3][1] * b[1][1] + a[3][2] * b[2][1] + b.m[3][1];
-    product.m[0][2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
-    product.m[1][2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
-    product.m[2][2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
-    product.m[3][2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + b.m[3][2];
+
+    product.m[0][1] = a[0][0] * o->transform[0][1] + a[0][1] * o->transform[1][1] + a[0][2] * o->transform[2][1];
+    product.m[1][1] = a[1][0] * o->transform[0][1] + a[1][1] * o->transform[1][1] + a[1][2] * o->transform[2][1];
+    product.m[2][1] = a[2][0] * o->transform[0][1] + a[2][1] * o->transform[1][1] + a[2][2] * o->transform[2][1];
+    product.m[3][1] = a[3][0] * o->transform[0][1] + a[3][1] * o->transform[1][1] + a[3][2] * o->transform[2][1] + o->transform.m[3][1];
+    product.m[0][2] = a[0][0] * o->transform[0][2] + a[0][1] * o->transform[1][2] + a[0][2] * o->transform[2][2];
+    product.m[1][2] = a[1][0] * o->transform[0][2] + a[1][1] * o->transform[1][2] + a[1][2] * o->transform[2][2];
+    product.m[2][2] = a[2][0] * o->transform[0][2] + a[2][1] * o->transform[1][2] + a[2][2] * o->transform[2][2];
+    product.m[3][2] = a[3][0] * o->transform[0][2] + a[3][1] * o->transform[1][2] + a[3][2] * o->transform[2][2] + o->transform.m[3][2];
     target->SetTransform(product);
 }
 }
