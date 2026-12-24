@@ -1570,3 +1570,5 @@ hard_1568	00657ba0	Netlib_ProcessPendingSlots	468	34.0%, improved from 31.6, 4 t
 hard_1569	005e2930	AI_CanReachPosition	1022	99.6%, 6 tries; time out-param in own {} block fixes its slot; only xmm4/xmm5 reload order after g_invalidPosition assign remains
 hard_1570	005da6c0	Grid_TryNeighborCell	329	98.8%, 6 tries; final offset add: original loads row before oy (edx/ecx swap)
 hard_1571	008befb0	Render_BuildViewTransform	1274	98.0%, 6 tries; only the xmm registers of the 3 x 2 offset loop and two stack slots differ (original hoists the middle x offset, ours the first)
+hard_1572	0090f600	Collision_TestSweep	5348	90.8%, improved from 90.0, 6 tries; same size (5348); all four icon arms as named `const Color& t = Tint(c)`, active arm passes `active` (bool->float) which keeps it out of the shared tail like the original, but ours converts with cvtsi2ss where the original h
+hard_1573	00664e20	Netlib::PortAddress::ctor_dtor	149	90.6%, improved from 50.3, 4 tries; only the name byte store of Assign is scheduled after push esi; mov ecx,edi (original: before push 0)

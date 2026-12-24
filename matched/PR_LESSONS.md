@@ -11,6 +11,13 @@ and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md c
   - Once the layout was right, the base fields were stored in the right order: a bool at +0x10, `Hd{0,0x80000000}` at +0x18, and an intrusive list at +0x20.
   - The empty list is a struct whose head points to its own sentinel node, and the sentinel points back to the list (`this` in the init list, warning C4355).
 
+## PR 2689: hard: 00664e20 to 90.6%, 0090f600 to 90.8%
+
+- **00664e20, the early global-pair load:** a global pair loaded too early in the prologue is not caused by the variable order. Passing the pair through a by-value constructor fixes it: `PortAddress(Port pp, Ip a)` called as `Port p(port); PortAddress a(p, g_ip);`. This took it from 50.3% to 90.6%. Every store-order permutation stayed at 50.3%.
+- **00664e20, class shapes:** for low-scoring Netlib functions, copy the class shapes from a matched sibling that calls the same functions (here 006650c0). They beat structs rebuilt from the asm.
+- **0090f600, merged arms:** this is "three arms merged into one tail, the first kept apart". Write every arm in the same named form, `const Color& t = Tint(c); s->DrawTinted(..., t, hud, 1);`. Only the first arm needs a different expression to stay apart. A `bool` passed as the float argument keeps it apart, but gives movzx/cvtsi2ss where the original has fld1.
+- **0090f600, forms that don't stop the merge:** all of these merged all four arms. `HUD* h = hud`, `HUD*& h`, `this->`, `float f = 1`, a separate pointer, an int index, a ternary float, forceinline or inline helpers per arm, a switch, and a flat else-if.
+
 ## PR 2688: hard: 00c0c220 to 16.1%, 008befb0 and 00b26970 logged
 
 - **00c0c220, the horizontalAdd3 sites:** the jump in instruction match from 14% to 62% comes from only two horizontalAdd3 sites, both `tau * q - v.horizontalAdd3()` (cases 9 and 12). With J_ off at those two sites the code comes out 48 B short, so the length has to be made up elsewhere. matched/scratch/hard_004_base.cpp has one `HA1`..`HA7` macro per site for per-site tests.
