@@ -1,0 +1,2 @@
+00bd4280	100	60	9	/O2 /Gy /arch:SSE /EHs-c- /GS-	improved from 16.2%: MATCH; constructor of a hkReferencedObject class (reference count 1), exceptions off, zeros through SSE, vector copied by fld and fstp. Seconds estimated, compiles counted
+00417be0	100	200	168	/O2 /Gy	improved from 94.0%: MATCH; stores through local references plus a dead first store in the base constructor put the vtable store first. Seconds estimated, compiles counted

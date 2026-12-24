@@ -1,0 +1,2 @@
+00ad5750	100	300	170	/O2 /Oy /Gy	improved from 92.2%: MATCH; hkSweptTransform getInterpolationValue plus setInterpolate4 as inline functions, joins on t and on b.x and b.w. Seconds estimated, compiles counted
+00b497c0	100	150	54	/O2 /Oy /Gy	improved from 62.3%: MATCH; the body of the insert function 00b49690 is visible, so the pointer stays in its register after the call. Seconds estimated, compiles counted

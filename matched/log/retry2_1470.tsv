@@ -1,0 +1,1 @@
+0060ba20	97.0	500	394	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 55.6%: base class with a constructor that sets all fields; only the register that holds -1 differs (eax, original ecx). Seconds estimated, compiles counted

@@ -1,0 +1,1 @@
+009c4df0	80.2	500	360	cl 13.10 /O2 /Gy	improved from 68.7%: the minimum is widened first and the sum is cut to 16 bits; the 16-bit add of the original is still a 32-bit add with a mask. Seconds estimated, compiles counted

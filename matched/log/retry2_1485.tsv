@@ -1,0 +1,1 @@
+00883e50	100	20	1	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 98.0%: MATCH; std::map<unsigned short, 16-byte value>::find. Seconds estimated, compiles counted

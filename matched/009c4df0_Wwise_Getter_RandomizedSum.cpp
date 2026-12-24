@@ -1,3 +1,4 @@
+// STATUS: 80.2% cl 13.10; left: the 16-bit add of the minimum (original add ax,cx and xor ecx,ecx; mov cx, ours movzx and and 0xffff)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 // FUNCTION: 009c4df0
@@ -19,7 +20,5 @@ int Obj::Getter_RandomizedSum() {
         double f = (double)rand() * (1.0 / 32767.0);
         jitter = (int)(f * (double)diff + 0.5);
     }
-    unsigned short a = (unsigned short)(m_min + jitter);
-    unsigned short b = m_base;
-    return (int)a + (int)b;
+    int a = (unsigned short)m_min; int b = m_base; return ((a + jitter) & 0xffff) + b;
 }

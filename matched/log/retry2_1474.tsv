@@ -1,0 +1,2 @@
+00ade950	100	60	13	/O2 /Gy	improved from 13.0%: MATCH; base with user data = 0, inplace array member with its own constructor, and the two shorts of the atom set in one inline helper. Seconds estimated, compiles counted
+00b75b31	84.5	400	181	/O1 /Gy	improved from 60.6%: page table indexed again for each field; the original jumps back to the first je at the loop end, ours adds a jne. Seconds estimated, compiles counted

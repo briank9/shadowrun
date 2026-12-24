@@ -1,0 +1,2 @@
+00a98e10	100	40	2	/O2 /Gy /EHs-c- /MT	improved from 28.7%: MATCH; not a twin of 00a99260: int value, two different class pointers and a third parameter whose fifth virtual function gets the value. Seconds estimated, compiles counted
+00a62bc0	100	5	0	default	unchanged: already MATCH

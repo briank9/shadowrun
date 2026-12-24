@@ -1,0 +1,3 @@
+00b75505	100	60	22	/O1 /Gy	improved from 51.5%: MATCH; table indexed again for each field (form of 00b7ad4b), and the resource pointer read once into a local after its own null return. Seconds estimated, compiles counted
+00b9ff72	100	60	2	/O1 /Gy	improved from 46.6%: MATCH; not a twin of 00b7b1c6: COM-like object made with a class operator new, source object creates the inner one, Release on failure, three fields copied. Seconds estimated, compiles counted
+0049c230	100	80	6	/O2 /Gy	improved from 23.4%: MATCH; lock leaves by decrementing the count first, noalias on the iterator constructor and on get(). Seconds estimated, compiles counted

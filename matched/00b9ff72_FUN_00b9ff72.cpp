@@ -1,26 +1,28 @@
-// STATUS: 46.6% (from twin 00b7b1c6)
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
 extern void* __stdcall Allocate(unsigned);
-extern void __stdcall Free(void*);
+struct Src { virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
+  virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24();
+  virtual int __stdcall Create(void** out); };
+struct Desc { int f0; Src* src; int f8; int fc; };
 struct Object2 {
-    char reserved[0xd8];
-    Object2* Construct();
-    int Init();
-    void Destroy();
+    virtual void __stdcall v0();
+    virtual void __stdcall Release();
+    Object2();
 };
-
+struct Obj3 : Object2 { void* inner; int f8; int fc; int f10; char pad[0xc]; Obj3(); void* operator new(unsigned n) { return Allocate(n); } };
 // FUNCTION: 00b9ff72
-int __stdcall CreateChecked2(void* first, Object2** out) {
-    void* m = Allocate(0x20);
-    Object2* esi = m ? ((Object2*)m)->Construct() : 0;
-    if (esi == 0) return 0x8007000e;
-    *(void**)esi = first;
-    int r = esi->Init();
+int __stdcall CreateChecked2(Desc* first, Obj3** out) {
+    Obj3* p = new Obj3;
+    if (p == 0) return 0x8007000e;
+    int r = first->src->Create(&p->inner);
     if (r < 0) {
-        esi->Destroy();
-        Free(esi);
+        p->Release();
         return r;
     }
-    *out = esi;
+    p->fc = first->fc;
+    p->f10 = first->fc;
+    p->f8 = first->f8;
+    *out = p;
     return 0;
 }

@@ -1,0 +1,2 @@
+009b3ba0	100	40	4	/O2 /Gy (cl 13.10)	improved from 47.0%: MATCH; no exclusion test in the loop, flags are the bytes at +0x10 and +0x11, Execute is slot 7. Seconds estimated, compiles counted
+00620370	92.2	300	225	/O2 /Gy /EHsc	improved from 90.3%: string compare as an inline not-equal function; only esi and edi are swapped. Seconds estimated, compiles counted

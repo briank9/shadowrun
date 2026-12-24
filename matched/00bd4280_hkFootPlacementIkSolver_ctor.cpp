@@ -1,28 +1,10 @@
-// STATUS: 16.2% (from twin 00b3e3d0)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHs-c- /GS- /arch:SSE
+struct Vec { float x, y, z, w; Vec() {} Vec(const Vec& o) { x = o.x; y = o.y; z = o.z; w = o.w; } Vec& operator=(const Vec& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } };
+struct Data { char pad[0x30]; Vec t; Data() {} Data(const Data&); };
+struct D80 { char d[0x80]; D80(const Data& m); };
+struct hkBaseObject { virtual ~hkBaseObject(); };
+struct hkReferencedObject : hkBaseObject { unsigned short m_mem; short m_ref; hkReferencedObject() : m_ref(1) {} };
+struct Solver : hkReferencedObject { char pad8[8]; D80 m_10; float m_90, m_94; char pad98[8]; Vec m_a0; float m_b0; Solver(const Data& m); };
 // FUNCTION: 00bd4280
-// FLAGS: /O2 /Gy /EHsc /MD
-struct Mat {
-    char pad00[0x30];
-    float t[4];
-};
-struct Quat {
-    float v[4];
-    void setFromMat(const Mat& m);
-};
-struct Obj {
-    float m_00[4];
-    Quat m_10;
-    float m_20[4];
-    void f(const Mat& m);
-};
-void Obj::f(const Mat& m) {
-    m_10.setFromMat(m);
-    m_00[0] = m.t[0];
-    m_00[1] = m.t[1];
-    m_00[2] = m.t[2];
-    m_00[3] = m.t[3];
-    m_20[0] = 1.0f;
-    m_20[1] = 1.0f;
-    m_20[2] = 1.0f;
-    m_20[3] = 1.0f;
-}
+Solver::Solver(const Data& m) : m_10(m) { m_90 = 0; m_94 = 0; m_a0 = m.t; m_b0 = 0; }
