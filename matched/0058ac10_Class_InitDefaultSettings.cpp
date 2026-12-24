@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sets the measures of an AI map for one kind of character to their standard values.
+// NAME: AIMapSettings_SetDefaults
 extern float g_f10f41b0;
 struct Settings {
     float z[10];

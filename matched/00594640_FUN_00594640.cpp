@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00594690)
+// DOES: [AI] Clears all marks of one cell of the AI map.
+// NAME: gaia::AIMap::Data::ClearCell_00594640
 // FUNCTION: 00594640
 struct Pos {
     int x;

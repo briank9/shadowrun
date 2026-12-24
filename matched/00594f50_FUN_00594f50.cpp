@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Changes the size of an array of 900-byte AI map areas and keeps the old entries.
+// NAME: AIMapAreaArray_ResizeKeep_00594f50
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc4;
 extern void* g_heap;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: D19)
+// DOES: [Physics] Gives the memory of a small Havok object back to the store of its thread.
+// NAME: hkThreadMemory_FreeSmall_00595070
 // inlined hkThreadMemory::deallocateChunk for a fixed size (free-list row 1): flush the row when full, then
 // push the block (count++ is written before the link stores).
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

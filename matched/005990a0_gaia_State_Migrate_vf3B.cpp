@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates how much a character wants to go to its assigned area; nothing when it is there already or fights.
+// NAME: gaia::State_Migrate::GetDesire
 #define V4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
 #define V16(n) V4(n##0) V4(n##1) V4(n##2) V4(n##3)
 #define V64(n) V16(n##0) V16(n##1) V16(n##2) V16(n##3)

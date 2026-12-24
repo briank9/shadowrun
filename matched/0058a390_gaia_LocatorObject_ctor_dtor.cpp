@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates a named place on a map.
+// NAME: gaia::LocatorObject::LocatorObject
 namespace gaia {
 extern const float g_zero, g_one;
 struct Base {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Notes in which sound area of the map a listener is.
+// NAME: gaia::CSoundArea::SetListener
 namespace gaia {
 struct Entry {
     int pad;

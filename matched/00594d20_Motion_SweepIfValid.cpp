@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Checks whether the ground is free from a place on, in a given direction and for a given distance.
+// NAME: gaia::AIMap::Data::IsWayFree
 struct Bounds {
     int group, index;
     float values[6];

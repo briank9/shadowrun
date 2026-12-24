@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Destroys a list of areas that was loaded from a file and lets go of them.
+// NAME: gaia::AreaOpFile::~AreaOpFile
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

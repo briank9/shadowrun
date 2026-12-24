@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Stores an area of the AI map; equal areas are stored only once and their users counted.
+// NAME: AIMapAreaPool_Add
 // Pool::Add(const E&): find equal (ref++), else reuse a ref<=0 slot, else grow by 1000 and append. E is 900 bytes, ref at +0x380.
 namespace std {
 class exception {

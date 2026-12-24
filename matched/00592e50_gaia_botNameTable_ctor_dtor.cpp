@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Bots] Destroys the table of bot names.
+// NAME: gaia::botNameTable::~botNameTable
 // gaia::botNameTable destructor: member vector<refstring> (+0x30), a counted int vector (+0x1c), a new[]'d
 // array of pooled 4-byte objects (+0x14), a raw buffer (+0xc, dtor 0x4e62d0), then the base dtor 0x46dee0.
 #define _SECURE_SCL 0

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves the settings of a world: the ids of the files with constants and of the AI of the world.
+// NAME: gaia::gaiaWorld::Model::Save
 // gaia::gaiaWorldModel::vf02: base serialize, then (old data version) stream three 8-byte fields at +0x78/+0x80/+0x88.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

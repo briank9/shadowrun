@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Finds the group of bots with the fewest members.
+// NAME: gaia::gaiaGameType::FindSmallestEncounter
 // Node_FindLowestCost: among the valid entries of the list at +0xf0, returns the one with the lowest
 // virtual cost (vtable slot 0x16c), or 0 if the list is empty.
 struct Entry {

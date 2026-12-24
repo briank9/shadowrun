@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the state in which a character moves to its assigned area.
+// NAME: gaia::State_Migrate::Create
 void* operator new(unsigned int size, int pool);
 void operator delete(void* p, int pool);
 

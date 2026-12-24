@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Returns the number of an area among all areas of its kind.
+// NAME: gaia::gaiaMission::GetAreaIndex
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves a cut scene and the id of its script.
+// NAME: gaia::gaiaCinema::Save
 // Anim::AnimTransHolderState::vf02: base serialize, then (old data version) stream the 8-byte field at +0x3c.
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

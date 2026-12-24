@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Objects] Creates an empty game world.
+// NAME: gaia::gaiaWorld::gaiaWorld
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vn36; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for an array of 36-byte records.
+// NAME: Record36_Allocate_00598aa0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

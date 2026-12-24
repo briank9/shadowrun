@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Creates a cut scene with a script and a trigger "cinema_cleanup" for tidying up.
+// NAME: gaia::gaiaCinema::gaiaCinema
 // gaia::gaiaCinema constructor: Adept::Cinema base, zeroed pair at +0x30 then set from the global default pair,
 // +0x3c member object whose name is set to L"cinema_cleanup" through a temporary refcounted string.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

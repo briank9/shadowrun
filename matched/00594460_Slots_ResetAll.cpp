@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates an empty area of an AI map with its 16 blocks of cells.
+// NAME: AIMapArea_Init
 struct A { void Fill(); };
 struct B { void Clear(); };
 struct H { unsigned short s0, s1, s2; volatile unsigned short s3; __forceinline void Z() { s0 = 0; s1 = 0; s2 = 0; s3 = 0; } };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Ends the walk of a character to its assigned area.
+// NAME: gaia::State_Migrate::Stop
 struct Obj { char pad_0[0x159]; bool flag; };
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

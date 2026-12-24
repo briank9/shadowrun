@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Ends a cut scene and starts its trigger for tidying up, if it has one.
+// NAME: gaia::gaiaCinema::End
 struct X {
   virtual void v0();
   virtual void v1();

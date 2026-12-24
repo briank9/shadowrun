@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vbs; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Changes the length of a list of single bits.
+// NAME: BitVector_Resize_00592f40
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

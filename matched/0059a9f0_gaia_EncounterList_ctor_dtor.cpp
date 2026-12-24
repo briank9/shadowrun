@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Destroys a list of encounters and lets go of them.
+// NAME: gaia::EncounterList::~EncounterList
 // gaia::EncounterList dtor: notify every live handle's object (vf07), clear + free the handle vector, base dtor.
 #define _SECURE_SCL 0
 #include <vector>

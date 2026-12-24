@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates an empty named place on a map.
+// NAME: gaia::LocatorObject::Create
 void* __cdecl Mem_AllocTagged(unsigned size, int tag);
 extern const float g_zeroF;                      // 0xf1b18c
 extern const float g_oneF;                       // 0xf1b190

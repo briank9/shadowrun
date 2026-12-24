@@ -1,4 +1,6 @@
 // STATUS: MATCH (port of 005954d0: J_(&arr.data[j].ref)[0] in loop 2, J_(&arr.data[i])->SetRef() in Set, E& d = arr.data[i] in loop 1)
+// DOES: [AI] Stores a cover rating of the AI map; equal ratings are stored only once and their users counted.
+// NAME: AICoverRatingPool_Add
 namespace std {
 class exception {
 public:

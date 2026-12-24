@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Per-frame update of a character that moves to its assigned area: sets its speed and sends it off again when it stands.
+// NAME: gaia::State_Migrate::Update
 struct AIInfo { char pad_0[0x170]; char flag170; };
 struct Unit {
   virtual void v00();

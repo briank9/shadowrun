@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a file with areas of a map.
+// NAME: gaia::AreaOpFile::Load
 // gaia::AreaOpFile::vf01 (Load): base load with the index from the global table, then for version <= 0 the
 // 16-bit object count and each object created from the archive (error-log local), its handle pushed to +0xc.
 void __stdcall _eh_vector_destructor_iterator_(void* p, unsigned int size, int count, void (*dtor)(void*));

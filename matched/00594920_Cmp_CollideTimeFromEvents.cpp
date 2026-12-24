@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Checks whether a jump from one place to another works out, and returns the points of its path.
+// NAME: gaia::AIMap::Data::GetJumpPath
 // Cmp_CollideTimeFromEvents: thiscall(ev1, ev2, ctx, a, b, c), ret 0x18, returns bool. Builds two 0x20-byte grid positions
 // from the events (0x5dc540), returns false if either cell is -1, else forwards to the cell at grid table[pos.col].base + row*0x40.
 struct GridPos {

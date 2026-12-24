@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Adds a platoon to an encounter and enters it under its full name.
+// NAME: gaia::Encounter::AddPlatoon
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Last part of an AI step: lets the running cut scenes and scripts of a mission finish it.
+// NAME: gaia::gaiaMission::FinishStep
 // gaia::gaiaMission::vf19: walk the two caches at +0x10 and +0x90 and call slot 0x74 / 0xcc on every entry.
 struct Cache;
 struct Entry {

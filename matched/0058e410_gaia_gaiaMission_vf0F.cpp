@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Finds out for every frame which objects are in which area of the map, then updates the cut scenes.
+// NAME: gaia::gaiaMission::Update
 // gaia::gaiaMission::vf0F: resolve every handle in the vector at +0xd0 and refresh it, then walk the global
 // cache (g_world+0x17c), resolve each entry's owner handle and register the entry with the matching record.
 struct Target {

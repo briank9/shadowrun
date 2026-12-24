@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Checks whether a jump from one place to another works out, and returns how far and how steep it is.
+// NAME: gaia::AIMap::Data::CanJump
 // Cmp_ContactTimeFromEvents: resolves two event handles into locations (0x5dc540), and if both are valid calls
 // the contact-time compare (0x5de8f0) on the element of the first location's block.
 struct Loc {

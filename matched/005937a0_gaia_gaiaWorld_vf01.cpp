@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the game world, the constants of the AI and the AI of the world, and creates the groups for players.
+// NAME: gaia::gaiaWorld::Load
 struct Table;
 struct ClassInfo;
 extern Table* g_worldTable;                        // 0x1279c4c

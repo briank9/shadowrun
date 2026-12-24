@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vn8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts a number of equal 8-byte records into an array and gets more memory when needed.
+// NAME: Record8Vector_InsertN_0058f830
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

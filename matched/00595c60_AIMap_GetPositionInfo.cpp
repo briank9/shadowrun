@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tests whether the straight way between two points is free, also through the air, and avoids given areas.
+// NAME: gaia::AIMap::Data::IsStraightWayFree
 struct PosInfo {
     int section;
     int index;

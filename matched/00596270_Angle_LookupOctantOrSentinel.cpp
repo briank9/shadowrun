@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: checks whether there is a ledge within three cells of a place in a given direction.
+// NAME: gaia::AIMap::Data::IsLedgeNear
 // Angle_LookupOctantOrSentinel
 struct PosInfo {
     int section;

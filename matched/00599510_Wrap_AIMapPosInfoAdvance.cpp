@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs36; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Fills new memory with copies of an area for the path search and returns the end.
+// NAME: AIPathArea_FillReturnEnd_00599510
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

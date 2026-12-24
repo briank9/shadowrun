@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Finds the group of bots that belongs to a given team.
+// NAME: gaia::gaiaGameType::FindEncounterOfTeam
 struct Cache {};
 struct Entry;
 struct Iterator {

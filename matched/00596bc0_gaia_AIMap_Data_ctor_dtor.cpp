@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Destroys the AI map data of a level.
+// NAME: gaia::AIMap::Data::~Data
 // gaia::AIMap_Data::~AIMap_Data (layout from the ctor 00596af0).
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

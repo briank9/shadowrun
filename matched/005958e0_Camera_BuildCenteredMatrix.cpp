@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the capsule that stands for a character of a given size in tests of the AI map.
+// NAME: AIMap_CreateTestCapsule
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_hkThreadMemoryTls;              // DAT_0195b754
 

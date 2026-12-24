@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets all grids of an AI map take over the cell size from the settings.
+// NAME: gaia::AIMap::Data::UpdateCellSizes
 struct Entry {
     char pad[64];
     void drain();

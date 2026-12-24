@@ -1,4 +1,6 @@
 // STATUS: MATCH - standard handle resolver, name string read through a getter
+// DOES: [Loading] Loads the script of a mission and enters the areas of the map under their names.
+// NAME: gaia::gaiaMission::LoadScript
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680

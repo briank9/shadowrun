@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Looks for the points on the way between two places from which a jump works out.
+// NAME: gaia::AIMap::Data::FindJumpPoints
 struct Probe {
     int group;          // +0x00
     int index;          // +0x04

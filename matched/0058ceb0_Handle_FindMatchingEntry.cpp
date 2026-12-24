@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Finds the area of a given kind that contains a point or lies close enough to it.
+// NAME: gaia::gaiaMission::FindAreaAt
 template<class T> struct Vector {
   int al; T* first; T* last; T* end;
   __forceinline unsigned size() const { return first == 0 ? 0 : (unsigned)(last - first); }

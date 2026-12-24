@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a range of areas for the path search to new memory.
+// NAME: AIPathArea_CopyRange_00598f40
 namespace gaia {
 struct AIMap_PositionInfo {
     virtual ~AIMap_PositionInfo();

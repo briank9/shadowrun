@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a copy of an area for the path search at a given place in memory.
+// NAME: AIPathArea_CopyConstruct_00598ed0
 #include <new>
 
 namespace gaia {

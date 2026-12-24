@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the cell next to a given one in one of the eight directions.
+// NAME: gaia::AIMap::Data::GetNeighbourCell
 struct GridReq {
     int col;
     int row;

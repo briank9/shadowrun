@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Picks a random free name for a bot.
+// NAME: gaia::gaiaGameType::PickBotName
 struct Slot;
 extern Slot g_defaultSlot;
 int Rand_NextWord();

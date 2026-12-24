@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the empty state for the upper body of a character, in which it does nothing.
+// NAME: gaia::State_nullUpper::Create
 void* operator new(unsigned int size, int pool);
 void operator delete(void* p, int pool);
 

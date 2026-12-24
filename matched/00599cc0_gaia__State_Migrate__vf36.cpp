@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Starts the walk of a character to its assigned area.
+// NAME: gaia::State_Migrate::Start
 struct Obj {
   virtual void v0();
   virtual void v1();

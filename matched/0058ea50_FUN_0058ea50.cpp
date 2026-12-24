@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00506320)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a range of 16-byte records to new memory.
+// NAME: Record16_CopyRange_0058ea50
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

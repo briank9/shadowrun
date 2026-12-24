@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Lets the AI of the world forget all objects of a waiting list and empties the list.
+// NAME: gaia::gaiaWorld::ForgetWaitingObjects
 struct Entry;
 struct Cache { void Clear(); };
 struct __declspec(align(8)) Iter {

@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [AI] Creates an empty grid of an AI map.
+// NAME: AIMapGrid_Init
 struct S {
     int f_0;
     char pad_4[0x10];

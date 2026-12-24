@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Start of an AI step: lets every character with an AI work off its messages.
+// NAME: gaia::gaiaWorld::BeginAIStep
 namespace gaia {
 struct Cache {};
 struct Element {

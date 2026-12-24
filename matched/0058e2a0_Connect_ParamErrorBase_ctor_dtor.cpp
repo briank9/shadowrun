@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the groups of characters (encounters) of a mission.
+// NAME: gaia::gaiaMission::LoadEncounters
 // Connect::ParamErrorBase::ctor_dtor (0x58e2a0): for every resource id in the owner's id list that is not the
 // null id, loads the object with an error-log local (ErrorLog, see 00526ae0), syncs it and calls its vf 0x1c.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

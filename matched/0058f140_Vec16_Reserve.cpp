@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vn16; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Makes room in an array for a given number of 16-byte records.
+// NAME: Record16_Reserve_0058f140
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sends a character to its assigned area when it is not there yet.
+// NAME: gaia::State_Migrate::StartMove
 struct Vec3 {
   float x, y, z;
   Vec3() {}

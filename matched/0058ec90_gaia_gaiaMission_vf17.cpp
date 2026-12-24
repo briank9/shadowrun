@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] First part of an AI step: loads triggers, cut scenes and encounters once and prepares the cut scenes and scripts.
+// NAME: gaia::gaiaMission::PrepareStep
 struct Cache;
 struct Element {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

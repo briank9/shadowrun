@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /GS-
+// DOES: [AI] Finds the map cell at a place and moves on to the layer next to it when one cannot stand there.
+// NAME: gaia::AIMap::Data::FindCellAt
 struct Cell {
   char b[0x40];
   bool TryClaim(void* s1, void* s2, int p4, int p5);

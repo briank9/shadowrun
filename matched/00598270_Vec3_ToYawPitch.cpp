@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Turns a direction into an angle up or down, an angle to the side and a length.
+// NAME: Angles_FromVector
 #include <math.h>
 
 extern const float g_zero, g_epsilon, g_halfPi;

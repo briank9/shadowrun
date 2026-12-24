@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Checks whether a character can drop down from one place to a lower one.
+// NAME: gaia::AIMap::Data::CanDropDown
 // Cmp_GridNeighborFromEvents: thiscall(ev1, ev2, ctx, const float* r, p5), ret 0x14, returns bool. Builds two 0x20-byte grid positions
 // from the events (0x5dc540), returns false if either cell is -1, else forwards to the cell at grid table[pos.col].base + row*0x40.
 struct GridPos {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Sets a mark in all squads of an encounter and starts their counter anew, for a mission script.
+// NAME: gaia::Encounter::MarkSquads
 struct Entry { void drain(); };
 struct Cache {};
 struct Iterator {

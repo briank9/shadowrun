@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL vector<AIMap_PositionInfo>::_Insert_n; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts copies of an area into a list of areas for the path search.
+// NAME: AIPathArea_InsertN_005995e0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

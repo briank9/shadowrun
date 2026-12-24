@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates an empty mission.
+// NAME: gaia::gaiaMission::gaiaMission
 // gaia::gaiaMission constructor. Members read from the EH unwind map (FuncInfo 0x01060568, 7 states):
 // base Adept::Mission, vector +0x70, two lists +0x90/+0xa0, vectors +0xb0/+0xc0, 8 x 16-byte buffers +0xd0.
 int* Record12_CopyForward(int* src, int* end, int* dst) throw();   // 0x0058dde0

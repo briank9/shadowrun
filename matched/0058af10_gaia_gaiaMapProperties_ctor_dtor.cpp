@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the AI settings of a map with their standard values.
+// NAME: gaia::gaiaMapProperties::gaiaMapProperties
 struct Base {
     char pad_4[8];
     Base(int a);            // 0x46e410

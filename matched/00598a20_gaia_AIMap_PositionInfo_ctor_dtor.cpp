@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates a round area that the path search has to treat in a special way, with its place, radius and weight.
+// NAME: gaia::AIMap::PositionInfo::PositionInfo
 namespace gaia {
 struct Vec3 {
     float x, y, z;

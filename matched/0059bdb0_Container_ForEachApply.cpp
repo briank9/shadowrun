@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Passes an order of a mission script on to all characters of an encounter.
+// NAME: gaia::Encounter::PassScriptOrder
 struct Item { void Apply(void*); };
 struct List;
 struct __declspec(align(8)) Iterator {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads the table of bot names, decodes the names and marks all of them as free.
+// NAME: gaia::botNameTable::Load
 #define _SECURE_SCL 0
 #include <vector>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

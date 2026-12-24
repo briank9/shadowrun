@@ -2,6 +2,8 @@
 // FILLER: the if/else with two _ReadWriteBarrier() emits no code; it raises the register priority of this (esi instead of edi)
 // FUNCTION: 0058bb00
 // FLAGS: /O2 /Gy
+// DOES: [Camera] Returns whether a cut scene is over; while it is tidying up, it waits for that to end.
+// NAME: gaia::gaiaCinema::IsFinished
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct Y {

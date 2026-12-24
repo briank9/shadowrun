@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Objects] Destroys the game world with its lists of objects and named places.
+// NAME: gaia::gaiaWorld::~gaiaWorld
 struct List { char pad[0x10]; ~List(); };                  // 0x480fc0
 
 struct ListA { List l; ~ListA() {} };                      // out of line 0x4eaaa0

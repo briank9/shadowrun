@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template vforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Passes the message that there is no path on to the state of moving to an assigned area.
+// NAME: gaia::State_Migrate::Dispatch_NoPath
 struct S {
     virtual void v00();
     virtual void v01();

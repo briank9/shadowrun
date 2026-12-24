@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads the encounters of a game type and adds them to its list.
+// NAME: gaia::gaiaGameType::LoadEncounters
 // Connect::ParamErrorBase::ctor_dtor (0x5929d0): if the resource id at +0x140 is not the null id, loads it with an
 // error-log local, appends the id of every handle in the loaded object's handle array to the owner's list (+0xf0),
 // then syncs and releases the object.

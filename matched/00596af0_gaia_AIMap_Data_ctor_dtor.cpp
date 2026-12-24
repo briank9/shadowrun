@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates empty AI map data.
+// NAME: gaia::AIMap::Data::Data
 struct Base {
     char pad_4[8];
     Base(int a);            // 0x46e410

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Destroys a mission with its areas, encounters and trigger lists.
+// NAME: gaia::gaiaMission::~gaiaMission
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

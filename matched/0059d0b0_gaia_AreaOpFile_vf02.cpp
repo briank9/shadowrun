@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves a file with areas of a map.
+// NAME: gaia::AreaOpFile::Save
 // gaia::AreaOpFile::vf02: Serialize (write). Size word, then for version <= 0 the handle count (16 bits) and each
 // handle's object (resolved through the global handle table) serialized.
 struct SerialCtx {

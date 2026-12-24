@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Picks a random open place around a given one, in one of eight directions and at most a given distance away.
+// NAME: gaia::AIMap::Data::PickRandomPlaceAround
 struct Candidate {
     int group, index;
     int pad[6];

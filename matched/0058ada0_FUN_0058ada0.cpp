@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether two sets of measures of an AI map are equal.
+// NAME: AIMapSettings_IsEqual
 // FUNCTION: 0x0058ada0
 struct Sub {
     char pad[4];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Copies name and position of a named place.
+// NAME: gaia::LocatorObject::CopyFrom
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void* g_heap;

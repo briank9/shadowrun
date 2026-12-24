@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Destroys an encounter and lets go of its areas.
+// NAME: gaia::Encounter::~Encounter
 #define _SECURE_SCL 0
 #include <vector>
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);

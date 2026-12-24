@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] End of an AI step: lets every character with an AI and the game type finish it.
+// NAME: gaia::gaiaWorld::EndAIStep
 struct Obj;
 struct Obj {
   virtual void v00();

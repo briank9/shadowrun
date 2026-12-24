@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the path node nearest to a goal on the grid where a character stands, or the goal itself.
+// NAME: gaia::AIMap::Data::GetNearestNode
 struct Vec3 { float x, y, z;
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {} };
 

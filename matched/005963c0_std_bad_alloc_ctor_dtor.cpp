@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Writes the AI map data of a level as lines of text.
+// NAME: gaia::AIMap::Data::WriteText
 #include <new>
 struct AllocDesc { void* heap; };
 void* __stdcall Mem_AllocWithTlsHeap(unsigned bytes, void* heap); // 004665d0

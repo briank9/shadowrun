@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds an object by its name, first as an encounter and then as a part of this one.
+// NAME: gaia::Encounter::FindByName
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_heap;                                              // 0x11e86d8

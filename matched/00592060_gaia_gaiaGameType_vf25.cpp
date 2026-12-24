@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Starts the match and enters all encounters with their platoons and squads in the world.
+// NAME: gaia::gaiaGameType::StartMatch
 struct Cache;
 struct Entry { char pad_0[0x8c]; char cache[4]; };
 

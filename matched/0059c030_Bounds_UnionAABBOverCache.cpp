@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the box that contains all platoons of an encounter.
+// NAME: gaia::Encounter::GetBounds
 struct AABB {
   float minX, minY, minZ, maxX, maxY, maxZ;
   AABB() {}

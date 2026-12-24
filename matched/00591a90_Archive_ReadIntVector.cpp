@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Reads an array of 4-byte entries from a file.
+// NAME: Array4_Load_00591a90
 // Game Array<T> serializer (ar >> a); the element copy loop vanishes because Elem::operator= is an empty inline.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

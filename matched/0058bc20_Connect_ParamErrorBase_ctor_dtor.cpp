@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the script of a cut scene.
+// NAME: gaia::gaiaCinema::LoadScript
 // Connect::ParamErrorBase::ctor_dtor (0x58bc20): if the object's 64-bit id is set, loads it with an ErrorLog
 // local (see 005d75d0) and stores the loaded object's +4 / links it back.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Rates the distance of a character to its assigned area: the farther away, the stronger the wish to go there.
+// NAME: gaia::State_Migrate::RateDistance
 #include <math.h>
 
 struct Vec3 {

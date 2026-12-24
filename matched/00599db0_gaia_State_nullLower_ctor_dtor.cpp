@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the empty state for the movement of a character, in which it does nothing.
+// NAME: gaia::State_nullLower::Create
 void* operator new(unsigned int size, int pool);
 void operator delete(void* p, int pool);
 

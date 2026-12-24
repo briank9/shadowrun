@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Copies the measures of an AI map for one kind of character.
+// NAME: AIMapSettings_CopyFrom
 struct Cp {
     float f[23];
     Cp& Set(const Cp& s);

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL vector<bool>/vector<T*>, _SECURE_SCL 0)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Bots] Returns the first free bot name from a given place in the table on and marks it as used.
+// NAME: gaia::botNameTable::TakeFreeName
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

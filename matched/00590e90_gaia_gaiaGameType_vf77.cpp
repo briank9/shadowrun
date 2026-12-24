@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Last part of an AI step of the game type: finishes the step of the mission and counts down a waiting time.
+// NAME: gaia::gaiaGameType::FinishAIStep
 typedef void (__thiscall *VFn)(void* self);
 extern void* DAT_01279348;
 

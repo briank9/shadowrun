@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Reads the versioned text form of the data loaded from a binary stream at 0x5970e0.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Reads the AI map data of a level from lines of text.
+// NAME: gaia::AIMap::Data::ReadText
 #include <new>
 #pragma warning(disable: 4291) // This allocator has no placement delete.
 extern void* g_allocHeap;                             // 0x01279c10

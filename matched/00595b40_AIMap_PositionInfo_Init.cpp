@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tests whether a character can walk in a straight line from one place to another.
+// NAME: gaia::AIMap::Data::CanWalkStraight
 struct PosInfo {
     int section;
     int index;

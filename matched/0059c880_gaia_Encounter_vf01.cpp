@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads an encounter with its platoons and areas and enters it under its name.
+// NAME: gaia::Encounter::Load
 // gaia::Encounter::vf01 (Load): base AI load, then for version <= 0 a sub-record, a u16 count of class-created
 // objects attached to this, and a u16 count of objects whose handles are pushed into the vector at +0x180.
 #define _SECURE_SCL 0

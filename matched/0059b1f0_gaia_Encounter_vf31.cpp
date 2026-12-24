@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Prepares an AI step of an encounter and all its platoons.
+// NAME: gaia::Encounter::PrepareStep
 struct ChildObj { void Noop(); };
 namespace AI {
 struct Base {

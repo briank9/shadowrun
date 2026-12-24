@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Returns an area of a map by its kind and number.
+// NAME: gaia::gaiaMission::GetArea
 struct Obj;
 struct Handle {
     unsigned h;

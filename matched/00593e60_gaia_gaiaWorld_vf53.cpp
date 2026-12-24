@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates an object that the map data places in the world; named places are kept in a list of their own.
+// NAME: gaia::gaiaWorld::CreatePlaced
 struct Type {
     bool isAncestorOf(Type*);
 };

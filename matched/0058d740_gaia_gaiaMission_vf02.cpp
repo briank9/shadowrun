@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves a mission with the ids of its scripts, encounters and triggers and with its areas.
+// NAME: gaia::gaiaMission::Save
 struct Stream {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
   virtual void v4(); virtual void v5(); virtual void v6();

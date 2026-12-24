@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vbs; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Cuts a list of single bits to a given length and clears the unused bits.
+// NAME: BitVector_Trim_00591d80
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

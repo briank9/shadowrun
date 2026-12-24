@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds a cell to stand on at a place, or the best one close to it.
+// NAME: gaia::AIMap::Data::FindStandingPlaceNear
 struct Rank {
     unsigned group;
     int index;

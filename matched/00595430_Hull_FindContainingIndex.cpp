@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds the grid of the AI map that contains a point, for one kind of character.
+// NAME: AIMap_FindGridAt
 static inline int IsStateTypeOneOfThree(int t)
 {
     if (t == 1 || t == 4 || t == 3) {

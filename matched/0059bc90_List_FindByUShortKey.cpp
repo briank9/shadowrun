@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds a platoon of an encounter by its name.
+// NAME: gaia::Encounter::FindPlatoon
 #include <string.h>
 #pragma intrinsic(wcscmp)
 

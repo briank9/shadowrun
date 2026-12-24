@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Probably: checks whether the map cell at a place carries only allowed marks.
+// NAME: gaia::AIMap::Data::CheckCellAt
 struct Key {
     int table, index;
     int data[6];

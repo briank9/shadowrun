@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Returns whether somebody in the match already has a given name, so that a bot does not take it.
+// NAME: BotNames_IsNameInUse
 // SoundBank_FindByName: under the net lock, walk the bank list and _wcsicmp each entry's name.
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560

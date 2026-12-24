@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns the area code of a map cell.
+// NAME: gaia::AIMap::Data::GetCellCode
 struct Index {
   int type, group, page, row, column;
 };

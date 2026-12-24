@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vbs; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts one bit into a list of single bits.
+// NAME: BitVector_Insert_00592ff0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

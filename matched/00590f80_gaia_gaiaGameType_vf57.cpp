@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Start of the buy time: also tells the AI of the world to reset itself when this machine runs the rules.
+// NAME: gaia::gaiaGameType::EnterBuyTime
 namespace Adept {
 struct GameTypeRoundsB {
     char pad_0[0x5b];

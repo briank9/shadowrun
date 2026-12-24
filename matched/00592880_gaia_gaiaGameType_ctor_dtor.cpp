@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Creates a game type without encounters, bot names and texts.
+// NAME: gaia::gaiaGameType::gaiaGameType
 // gaia::gaiaGameType ctor: base Adept::GameTypeRounds(a) (0x51d500), list at +0xf0 (Buynode 0x46c750),
 // 8-byte handles zeroed then set from a global (0x1277b08).
 struct GameTypeRoundsBase {

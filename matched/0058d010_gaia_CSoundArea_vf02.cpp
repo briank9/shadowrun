@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Works out how much a sound is weakened on its way from its sound area to the nearest listener.
+// NAME: gaia::CSoundArea::GetDamping
 struct Vec3 { float x, y, z; };
 struct Link { unsigned h; float a; float b; };
 struct Target {

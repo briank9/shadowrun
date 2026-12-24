@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs36; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts an area into a list of areas for the path search and returns its place.
+// NAME: AIPathArea_Insert_005998f0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

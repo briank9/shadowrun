@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Checks whether a jump between two places on the same grid of the AI map works out, with a limit for the fall.
+// NAME: gaia::AIMap::Data::CanJumpOnGrid
 // Cmp_HitBoxSweepFromEvents: thiscall(ev1, ev2, ctx, a, b, float t, c), ret 0x1c, returns bool. Sister of 00594920:
 // two 0x20-byte grid positions from the events (0x5dc540), false if either cell is -1, else forwards to the cell (0x5ded50).
 struct GridPos {

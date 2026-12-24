@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads a point of a route.
+// NAME: gaia::MovePoint::Load
 // gaia::MovePoint::vf01: serialization. Maps the type id through the binary table, runs the base vf01
 // (0x46d8a0), then for old records (h->version <= 0) reads fields; one more when the id's high bits are set.
 struct Stream {

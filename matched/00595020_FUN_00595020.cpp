@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: C10)
+// DOES: [Physics] Gets memory for a Havok object and notes its size in the object.
+// NAME: hkReferencedObject_New_00595020
 // Class-level operator new of a hkReferencedObject subclass (HK_DECLARE_CLASS_ALLOCATOR, memory class 0x25):
 // allocate from the thread's hkThreadMemory and remember the size in m_memSizeAndFlags.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);

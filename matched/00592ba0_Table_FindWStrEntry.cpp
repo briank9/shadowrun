@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Takes a given bot name out of the table, or the next free one when it is in use.
+// NAME: gaia::gaiaGameType::TakeBotName
 extern char g_default_entry;                           // DAT_00f2a590
 
 struct WStrIndex {

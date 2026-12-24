@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Bots] Creates an empty table of bot names.
+// NAME: gaia::botNameTable::botNameTable
 #define _SECURE_SCL 0
 #include <vector>
 namespace gaia {

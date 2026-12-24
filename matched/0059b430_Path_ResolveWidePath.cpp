@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Finds a platoon, squad or character of an encounter by its path of names.
+// NAME: gaia::Encounter::FindByPath
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

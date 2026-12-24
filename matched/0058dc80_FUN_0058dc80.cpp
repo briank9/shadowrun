@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets the memory of an empty growing array of 16-byte records.
+// NAME: Record16Vector_Buy_0058dc80
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

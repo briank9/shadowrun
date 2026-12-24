@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads a mission with the ids of its scripts, encounters and triggers and with its areas, also those in separate files.
+// NAME: gaia::gaiaMission::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

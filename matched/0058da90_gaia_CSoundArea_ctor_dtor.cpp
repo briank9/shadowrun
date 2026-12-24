@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Creates the store for the sound areas of two listeners.
+// NAME: gaia::CSoundArea::CSoundArea
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

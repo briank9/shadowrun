@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a list of areas for the path search.
+// NAME: AIPathArea_DestroyList_00599460
 extern void __stdcall Mem_FreeOrRelease(void*, void*);
 extern void* g_heap;
 struct Element {

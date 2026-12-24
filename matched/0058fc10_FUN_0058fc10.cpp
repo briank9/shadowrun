@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Collects all areas of a given kind, or of all kinds, that contain a point or lie close enough to it.
+// NAME: gaia::gaiaMission::CollectAreasAt
 struct Hit;
 struct Obj {
     int vt;

@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00525630
+// DOES: [Loading] Loads the AI settings of a map.
+// NAME: gaia::gaiaMapProperties::Load
 struct Table;
 extern Table* DAT_01279c2c;
 struct Id { unsigned v; Id(const Id& src, Table* t); };   // 0x0048dec0

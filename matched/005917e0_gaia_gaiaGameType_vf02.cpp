@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Saves a game type with the ids of its bot names, texts and encounters.
+// NAME: gaia::gaiaGameType::Save
 // gaia::gaiaGameType::vf02: base serialize, then (old data version) raw field serialization.
 struct Stream {
   virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts a number of equal 16-byte records into an array and gets more memory when needed.
+// NAME: Record16Vector_InsertN_0058f5d0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

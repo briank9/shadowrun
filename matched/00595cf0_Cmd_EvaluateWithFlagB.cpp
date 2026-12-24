@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Checks whether a point is not below the ground of its map cell and one can stand on the cell.
+// NAME: gaia::AIMap::Data::IsPlaceUsable
 struct Key {
     int group, index;
     int a, b, c, d, e, f;

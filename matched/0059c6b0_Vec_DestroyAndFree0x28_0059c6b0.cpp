@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, evs40; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Destroys all entries of an array of 40-byte records and frees its memory.
+// NAME: Record40Vector_Destroy_0059c6b0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

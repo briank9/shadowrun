@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the settings of a world: the ids of the files with constants and of the AI of the world.
+// NAME: gaia::gaiaWorld::Model::Load
 struct Stream {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05();

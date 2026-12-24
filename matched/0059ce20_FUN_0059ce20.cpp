@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Map] Creates an empty point of a route.
+// NAME: gaia::MovePoint::Create
 extern "C" char DM_vftable_f2ae90[];
 extern int g_srDecalManager_arg;
 extern const float g_decal_f24;

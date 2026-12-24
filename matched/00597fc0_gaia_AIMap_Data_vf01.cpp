@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the AI map data of a level and notes for which kinds of characters there is a map.
+// NAME: gaia::AIMap::Data::Load
 struct Stream {
   virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
   virtual void v04(); virtual void v05();

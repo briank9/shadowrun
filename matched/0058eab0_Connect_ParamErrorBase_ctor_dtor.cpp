@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Loads the trigger lists of a mission.
+// NAME: gaia::gaiaMission::LoadTriggers
 // Connect::ParamErrorBase::ctor_dtor (0x58eab0): drains the cache at +0x90, then for every non-null id in the id
 // list at +0xb4 loads the object with an error-log local, syncs it, calls vf 0x1c and lets every cache entry
 // see this (vf 0xdc). Ends with Mission_ScanFolderEntries.

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds one bit to the end of a list of single bits.
+// NAME: BitVector_PushBack_005930c0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

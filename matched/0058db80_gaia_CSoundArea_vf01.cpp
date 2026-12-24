@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Returns the sound settings of the area a listener is in, or standard ones.
+// NAME: gaia::CSoundArea::GetSettings
 struct Prop {
   int v;
   Prop() : v(0) {}

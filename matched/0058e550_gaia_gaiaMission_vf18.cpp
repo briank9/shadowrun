@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Main part of an AI step: updates the running cut scenes and scripts of a mission.
+// NAME: gaia::gaiaMission::RunStep
 // gaia::gaiaMission::vf18: walk the two caches at +0x10 and +0x90 and call slot 0x70 / 0xc8 on every entry.
 struct Cache;
 struct Entry {

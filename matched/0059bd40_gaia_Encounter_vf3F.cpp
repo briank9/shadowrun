@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Gives an encounter and all its platoons a team.
+// NAME: gaia::Encounter::SetTeam
 namespace gaia {
 struct Object {
     #define SLOT4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tests whether a bot can move from one place to another in one stretch, or in one after some steps, and returns both ends of it.
+// NAME: gaia::AIMap::Data::FindFreeStretch
 // Cmp_AiPathStepFromEvents: thiscall(ev1, ev2, ctx, p4, p5, p6, p7), ret 0x1c, returns bool. Sister of 00594920:
 // two grid positions from the events, false if either cell is -1, else the cell's path step (p4..p7).
 struct GridPos {

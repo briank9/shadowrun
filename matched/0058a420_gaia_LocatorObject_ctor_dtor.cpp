@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Destroys a named place on a map.
+// NAME: gaia::LocatorObject::~LocatorObject
 // FUNCTION: 0058a420 ??1LocatorObject@gaia@@UAE@XZ
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* alloc) throw();

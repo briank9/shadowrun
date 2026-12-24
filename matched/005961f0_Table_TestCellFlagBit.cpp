@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Returns whether a map cell carries a certain mark.
+// NAME: gaia::AIMap::Data::IsCellMarked
 struct Key { int type, row, column, slot, bit; };
 struct Row {
     char pad[32];

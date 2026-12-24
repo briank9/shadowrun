@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Obj_SetWStringConfig: names.push_back(RcStr(s)); flags.push_back(false) (std::vector<bool> at +0x1c).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Bots] Adds a name to the table of bot names and marks it as free.
+// NAME: gaia::botNameTable::Add
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

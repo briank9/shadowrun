@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tests whether a bot can get from one place to another.
+// NAME: gaia::AIMap::Data::CanReach
 // Cmp_ResolvePair_AICanReach
 struct PosInfo {
     int section;
