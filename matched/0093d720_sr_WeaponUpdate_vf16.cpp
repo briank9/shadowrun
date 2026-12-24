@@ -1,4 +1,6 @@
 // STATUS: MATCH - the owner key is copied into a full 0x50 byte identifier local (char buffer, hence the cookie)
+// DOES: [Network] Works out how urgent the shots of a weapon are for a client; those that hit its own player come first.
+// NAME: sr::WeaponUpdate::UpdatePriority
 // NOTE: Tn(r.begin) (x ? x : x) is a no-code knob.
 template<class T> __forceinline T Tn(T x) { return x ? x : x; }
 struct Id { unsigned lo; unsigned hi; };

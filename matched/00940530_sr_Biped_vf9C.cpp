@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Switches to the weapon that was in hand before.
+// NAME: sr::Biped::SelectPreviousWeapon
 struct Handle {
   int h;
   void* Lookup();

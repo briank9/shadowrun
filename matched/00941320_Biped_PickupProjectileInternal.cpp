@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Gives a character a grenade or the like; shows its name to the player.
+// NAME: sr::Biped::PickupThrowable
 void CritSect_EnterAddRef();                          // 0x471d60
 void CritSection_ReleaseRef();                        // 0x471d80
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Receives changes of the world from the server and carries them out one after the other.
+// NAME: Net_HandleWorldStateChanges
 struct LogObj {
   char pad_0[9];
   char f9;

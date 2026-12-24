@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 005b7010
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts a number of equal shared texts into an array and gets more memory when needed.
+// NAME: TextArray_InsertN_00926590
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

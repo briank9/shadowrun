@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] A character starts to throw something from a given group, when it is free to do so and has one.
+// NAME: sr::Biped::StartThrowItem
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

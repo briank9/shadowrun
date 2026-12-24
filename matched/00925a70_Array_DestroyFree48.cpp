@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, evs48; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Destroys all list entries of an array of the buy screen and frees its memory.
+// NAME: BuyListEntry_ArrayDestroy
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

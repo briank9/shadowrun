@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns the name text of the things to throw in a given group, or nothing when the character has none.
+// NAME: sr::Biped::GetThrowableName
 // Table_FindFirstValidEntry
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };

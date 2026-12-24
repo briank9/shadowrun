@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Throws a grenade or the like: sets its place, turn and speed and takes it from the character.
+// NAME: sr::Biped::ThrowThrowable
 struct Vec3 {
     float x, y, z;
     Vec3() {}

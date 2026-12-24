@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Probably: Finds the picture with a given number in the second of two picture tables of the weapon panel; the buy screen uses it too.
+// NAME: sr::HUDWeapon::FindPictureB
 // Map_FindValueByByte: find the byte key in the map member at +0x160 (12-byte iterator {cont, node, ...}); 0 when not
 // found, else the node's value at +0x10.
 struct Node { Node* _Left; Node* _Parent; Node* _Right; int key; int value; };

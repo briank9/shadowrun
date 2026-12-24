@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Finds the entry with a given key in a sorted table.
+// NAME: Map_Find_00917c10
 // Tree_LowerBoundInt: VS2005 std::map<int,...>::find (lower_bound, then end() unless the key matches).
 struct Node {
   Node* _Left;                                         // +0x00

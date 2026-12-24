@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 008a4f40)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a range of 16-byte records starting from the end, to make room in an array.
+// NAME: Record16_CopyBackward_0091f980
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

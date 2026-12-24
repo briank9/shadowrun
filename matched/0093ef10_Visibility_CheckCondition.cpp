@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Tells whether a character is striking with its weapon, if asked only for the first half second.
+// NAME: sr::Biped::IsStriking
 struct A { bool Find(bool* flag, float* dist); };
 struct B { bool Find(bool* flag, float* dist); };
 

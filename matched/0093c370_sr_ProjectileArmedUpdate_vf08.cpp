@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Reads or writes the armed state of a projectile and where it went off.
+// NAME: sr::ProjectileArmedUpdate::Serialize
 struct Stream {
     int field, mode;
     void write(bool*);

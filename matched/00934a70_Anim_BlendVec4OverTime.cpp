@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Blends the colour of the essence bar to its flash colour and back while it flashes.
+// NAME: sr::HUDEssence::ApplyFlash
 extern const float g_speedEps;    // 0xf1e3fc
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)

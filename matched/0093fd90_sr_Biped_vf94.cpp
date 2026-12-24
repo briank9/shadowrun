@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] The trigger is pulled: fires the weapon in hand, reloads it when it is empty or warns that ammunition is gone.
+// NAME: sr::Biped::PullTrigger
 struct Actor;
 struct Hnd { unsigned h; Actor* Get(); };
 struct Hnd2 { unsigned h; int Get(); };

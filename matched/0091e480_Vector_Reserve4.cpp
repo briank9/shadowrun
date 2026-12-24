@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::vector<E> reserve from the real <vector>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Makes room in an array for a given number of 4-byte values.
+// NAME: Vector_Reserve_0091e480
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

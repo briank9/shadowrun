@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Looks up a key in a sorted table and keeps the place that was found.
+// NAME: MapLookup_Construct_009188b0
 // Havok::hk_00884090_dup: constructor of a (map, found, end) lookup holder: iterators default to 0, then
 // found = map->find(key), end = map->end(); returns this.
 struct Node;

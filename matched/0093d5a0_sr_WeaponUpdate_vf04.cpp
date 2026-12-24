@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes the waiting shots of a weapon for one client into a message, a limited number at a time.
+// NAME: sr::WeaponUpdate::Write
 struct LogObj {
   char pad_0[9];
   char f9;

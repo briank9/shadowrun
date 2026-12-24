@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the projectile that a network update belongs to.
+// NAME: sr::ProjectileArmedUpdate::GetProjectile
 struct Obj {
   int dummy;
 };

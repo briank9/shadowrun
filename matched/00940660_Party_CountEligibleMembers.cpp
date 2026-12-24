@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Tells whether a character has more weapons than its type normally carries.
+// NAME: sr::Biped::HasTooManyWeapons
 // Party_CountEligibleMembers: resolves the leader handle (+0x1c) and four member handles (+0x838) through the
 // global handle table, counts members without flag bit 3 at +0x28, returns leader->+0x59c < count.
 struct Obj {

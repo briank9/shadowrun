@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Puts a copy of a shot into the list of shots to send.
+// NAME: sr::WeaponUpdate::AddShot
 // If the owner id is set: p = new Netlib::DyconetConnectionIdentifier(arg) (0xe8 bytes, class operator new throws
 // bad_alloc), p->id = owner id, p->time = global clock time, then push p into the list at +0x278.
 namespace std {

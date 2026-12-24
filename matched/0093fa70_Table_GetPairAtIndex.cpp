@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Returns the effect of the swing of a strike from the settings of the character type, by the number of the strike.
+// NAME: Weapon_GetSwingEffect
 struct Pair8 { int a; int b; };
 struct Tbl { char pad_0[0x854]; Pair8* data; int count; };
 struct HandleEntry { Tbl* obj; unsigned tag; };

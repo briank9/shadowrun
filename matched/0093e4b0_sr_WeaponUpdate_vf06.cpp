@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Reads shots from a message and queues them; the server keeps them to pass them on to the other players.
+// NAME: sr::WeaponUpdate::Read
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

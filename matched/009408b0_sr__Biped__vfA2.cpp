@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Calls one step (slot A1) for the weapon in a given place.
+// NAME: sr::Biped::HandleWeaponInSlotA1
 struct Obj;
 struct VB {
   virtual void v0();

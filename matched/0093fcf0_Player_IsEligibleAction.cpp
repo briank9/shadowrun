@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Tells whether the weapon in hand can fire now, judged by the animation of the character.
+// NAME: sr::Biped::CanFireInAnimation
 // Player_IsEligibleAction: resolve the owner handle; eligible when the object is not airborne/special, not one of
 // the type pair, and either its +0xf8 flag is set or the current slot target's +0x6b flag is set.
 struct Obj {

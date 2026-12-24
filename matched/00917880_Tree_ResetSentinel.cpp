@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes all entries from a sorted table.
+// NAME: Map_Clear_00917880
 
 struct ListNode {
     ListNode* link0;

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xm0_6; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates an empty sorted table.
+// NAME: Map_Construct_00919800
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

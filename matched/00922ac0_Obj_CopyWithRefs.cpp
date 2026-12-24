@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Creates a copy of a list entry of the buy screen.
+// NAME: BuyListEntry_CopyConstruct
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 struct SharedString {
     long* data;

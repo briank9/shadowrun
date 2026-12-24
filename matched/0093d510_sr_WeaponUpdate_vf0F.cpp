@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether shots of a weapon wait for a client and enough time has passed to send them.
+// NAME: sr::WeaponUpdate::IsDue
 // sr::WeaponUpdate::vf0F: true if enough time has passed since the slot's last use (minus a per-type delay) and
 // any entry of the list fetched from the member at +0x278 has the slot's bit set.
 struct Range { int a; unsigned** begin; unsigned** end; };

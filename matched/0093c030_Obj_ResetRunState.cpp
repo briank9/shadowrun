@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes in a message about a shot which player the character that was hit belongs to.
+// NAME: NetWeaponCommand_ResolveTargetPlayer
 struct Type { bool Is(int); };
 extern int category;
 struct Info { char pad[0xb0]; int data; };

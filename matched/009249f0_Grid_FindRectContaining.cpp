@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Buy screen: selects the entry of the open page that was clicked and tells whether there was one.
+// NAME: sr::HUDBuy::SelectClickedEntry
 struct Rect { float x0, y0, x1, y1; };
 struct RectList;
 struct RectRange {

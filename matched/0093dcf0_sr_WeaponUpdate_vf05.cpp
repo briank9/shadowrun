@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Notes that shots were sent to a client and deletes those that nobody needs any more.
+// NAME: sr::WeaponUpdate::OnSent
 // NOTE: no-code knob: Tn (x ? x : x) on the iterator step only steers register choice.
 // sr::WeaponUpdate::vf05: base vf05, then clear this client's bit in every pending update; updates nobody needs any
 // more are destroyed and erased (stops after 9 still-pending ones).

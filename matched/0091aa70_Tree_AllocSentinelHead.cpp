@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Creates an empty sorted table.
+// NAME: Map_Construct_0091aa70
 struct Node {
   Node* f0;
   Node* f4;

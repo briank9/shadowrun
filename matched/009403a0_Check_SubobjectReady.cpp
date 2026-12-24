@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Tells whether a character has the artifact or another big object in its hands.
+// NAME: sr::Biped::IsCarryingArtifact
 // FUNCTION: 009403a0
 struct Obj428 {
   char pad_0[0x428];

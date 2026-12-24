@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Destroys the network update of a weapon with its waiting shots.
+// NAME: sr::WeaponUpdate::~WeaponUpdate
 #define _SECURE_SCL 0
 #include <new>
 

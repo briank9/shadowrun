@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Deletes all waiting shots of a weapon update.
+// NAME: sr::WeaponUpdate::ClearShots
 #define _SECURE_SCL 0
 #include <new>
 

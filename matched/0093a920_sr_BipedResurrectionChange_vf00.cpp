@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the message that a character is brought back to life.
+// NAME: sr::BipedResurrectionChange::DeletingDestructor
 extern void* g_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 

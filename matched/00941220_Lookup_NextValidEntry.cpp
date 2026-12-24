@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Finds a free place for one more thing to throw in a given group, or returns 7.
+// NAME: sr::Biped::FindFreeThrowableSlot
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

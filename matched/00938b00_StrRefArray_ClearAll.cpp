@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Loads an array of texts.
+// NAME: TextArray_Load_00938b00
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

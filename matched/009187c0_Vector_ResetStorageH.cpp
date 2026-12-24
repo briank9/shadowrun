@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xl2; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Frees the array that a table entry holds.
+// NAME: EntryArray_Free_009187c0
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

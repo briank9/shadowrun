@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00913870)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a range of 4-byte values, also when source and target overlap.
+// NAME: Dwords_CopyRange_0093b6d0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

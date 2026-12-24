@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Asks the weapon in hand for one of its states, used for the animation while it fires.
+// NAME: sr::Biped::CheckWeaponFireState
 struct Obj2 {
   int Wrap_GetOrdinal5020Value();
 };

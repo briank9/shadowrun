@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Appends a 4-byte value to an array.
+// NAME: Vector_PushBack_0091e6d0
 // Vec_PushBackDword: VS2005 vector<int>::push_back: room -> scalar _Ufill of one element; else insert(end(), val).
 typedef int Ty;
 struct iterator {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Creates a copy of an item entry of the buy screen.
+// NAME: BuyItem_CopyConstruct
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 
 struct RcStr {

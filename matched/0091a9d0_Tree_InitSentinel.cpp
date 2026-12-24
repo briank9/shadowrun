@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Core] Creates an empty sorted table.
+// NAME: Map_Construct_0091a9d0
 struct ListNodeB {
     ListNodeB* link0;
     ListNodeB* link4;

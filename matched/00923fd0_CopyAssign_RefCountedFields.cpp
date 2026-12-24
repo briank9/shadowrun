@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Makes a list entry of the buy screen equal to another one.
+// NAME: BuyListEntry_Assign
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, Rvs0; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Fills fresh memory with copies of one shared text.
+// NAME: TextArray_FillNew_00924780
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

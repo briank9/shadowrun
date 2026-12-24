@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Drops all waiting shots for one client and deletes those that nobody needs any more.
+// NAME: sr::WeaponUpdate::ResetClient
 // NOTE: no-code knob Tn (x ? x : x): on `it + 1` it stops cl from keeping `it + 1` as a second loop variable for the
 // erase, on `c->bit` it moves the scratch registers by one.
 // sr::WeaponUpdate::vf0B: base vf0B, then clear this client's bit in every pending update; updates nobody needs any

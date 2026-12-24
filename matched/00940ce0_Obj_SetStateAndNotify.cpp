@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Sets the zoom level of a character and tells the weapon in hand.
+// NAME: sr::Biped::SetZoomLevel
 struct Target { void SwitchStateEvents(int state); };
 struct Handle {
     unsigned value;

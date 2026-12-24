@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Per-frame update of what a character carries: weapon changes, which weapons are visible, aim, and the throw when its time has come.
+// NAME: sr::Biped::UpdateCarriedItems
 #include <math.h>
 
 #define V1(n) virtual void n();

@@ -1,4 +1,6 @@
 // STATUS: MATCH (family_3: id routed through a join `v ? v : v` so its temp leaves the eax/ecx/edx round robin)
+// DOES: [Audio] Starts the lasting warning sound of the health bar, unless it plays already.
+// NAME: sr::HUDHealth::StartWarningSound
 struct Obj;
 struct X { int pad; unsigned id; };
 struct Mgr { X* Find(int k, int z); };

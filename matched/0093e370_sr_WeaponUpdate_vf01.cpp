@@ -1,4 +1,6 @@
 // STATUS: MATCH (loop test `if (*p != item) { ++p; continue; }` puts the found path last, sharing the early-exit epilogue; real size 104, TSV 101)
+// DOES: [Network] Takes the update out of the list of its weapon, only once.
+// NAME: sr::WeaponUpdate::Detach
 namespace sr {
 struct WeaponUpdate;
 struct List {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Returns one of the effects of a strike with the weapon from the settings of the character type, by the number of the strike.
+// NAME: Weapon_GetStrikeEffect84C
 struct Pair8 { int a; int b; };
 struct Tbl { char pad_0[0x84c]; Pair8* data; int count; };
 struct HandleEntry { Tbl* obj; unsigned tag; };

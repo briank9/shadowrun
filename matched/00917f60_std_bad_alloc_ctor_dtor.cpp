@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates the end marker of a sorted tree.
+// NAME: TreeNode_CreateHead_00917f60
 // VS2005 std::_Tree::_Buynode() (head node) with the game allocator (Mem_AllocWithTlsHeap + throw bad_alloc).
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

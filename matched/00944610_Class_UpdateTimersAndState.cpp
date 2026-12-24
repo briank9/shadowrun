@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Per-frame update of a character for its weapons: reloads when needed and shows the hint for things to pick up or for missing ammunition.
+// NAME: sr::Biped::UpdateWeaponActions
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct WS {
     wchar_t* s;

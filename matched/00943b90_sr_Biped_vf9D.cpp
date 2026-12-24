@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Starts to change to a given weapon; the artifact is dropped for this.
+// NAME: sr::Biped::SelectWeapon
 // sr::Biped::vf9D
 struct Item {
   char pad_0[0x2b8];

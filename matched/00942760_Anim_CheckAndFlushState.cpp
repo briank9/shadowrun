@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Lets a character play its throw when the network says so and it does not throw already.
+// NAME: sr::Biped::SyncThrow
 struct State {
     int First();
     int Second();

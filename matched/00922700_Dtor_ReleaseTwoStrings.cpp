@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Destroys a list entry of the buy screen and lets go of its texts.
+// NAME: BuyListEntry_Destroy
 // Non-virtual dtor: refcounted strings at +8/+0xc, TableRef at +0x1c (inline release).
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

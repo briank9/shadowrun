@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Probably: Starts the flashing of the essence bar in one of its ways and plays the sound for it.
+// NAME: sr::HUDEssence::StartFlash
 struct Clock { char reserved[0x30]; double now; };
 struct Service { void Set(int, int); };
 extern Clock* g_clock;

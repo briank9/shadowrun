@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00461d90)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a range of 4-byte values one by one.
+// NAME: Dwords_CopyForward_00924640
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] A character loses all weapons: the server lets it drop them, or removes them in special cases.
+// NAME: sr::Biped::DropAllWeapons
 // sr::Biped::vfA3 (DropAllWeapons): for each of the 4 weapon slot handles (+0x838) queue a BipedWeaponChange,
 // or (when flags 0x9c9/0x9ca are set) call the weapon's vf 0x54 and clear the slot.
 struct Weapon {

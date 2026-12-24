@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Finishes the change of weapons: the old one goes away, the new one comes into the hand.
+// NAME: sr::Biped::FinishWeaponChange
 // State-slot transition: clears +0x849, refreshes, resolves the current and the pending slot handles, makes the
 // pending slot current (pending = 7), then applies the transition with a local ErrorLog.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

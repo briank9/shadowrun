@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns in which of the four places a character has a weapon of a given kind, or 7.
+// NAME: sr::Biped::FindWeaponByType
 struct Key { int a, b; };
 struct Obj {
     char pad[0x20];

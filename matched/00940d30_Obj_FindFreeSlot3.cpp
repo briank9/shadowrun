@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the colour of the first weapon a character has, or white.
+// NAME: sr::Biped::GetWeaponColor
 // Obj_FindFreeSlot3: first resolvable handle of 4 slots -> its colour, else the shared (1,1,1,1) default.
 extern const float g_one;
 struct Vec4 { float x, y, z, w; Vec4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} };

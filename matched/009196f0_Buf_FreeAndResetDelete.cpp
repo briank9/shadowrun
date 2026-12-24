@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees the array that an object holds, and the object itself when asked.
+// NAME: ArrayHolder_Delete_009196f0
 // Class_ReleaseBufferAndFree: scalar deleting destructor: the buffer member at +8 frees itself (game heap) and
 // clears its three pointers, then free this with the game heap when bit 0 of the flags is set.
 extern void* g_heap;                                   // DAT_011e86d8

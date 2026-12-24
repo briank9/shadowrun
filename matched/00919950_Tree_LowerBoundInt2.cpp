@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds an entry to a sorted table unless its key is there already.
+// NAME: Map_Insert_00919950
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

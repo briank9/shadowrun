@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Finds out which characters and bodies a strike with the weapon in hand would hit.
+// NAME: sr::Biped::CollectStrikeHits
 struct Shape;
 struct Source {
     char pad0[0x10];

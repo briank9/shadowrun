@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] A character drops a grenade or the like: it falls from the place of the eyes and leaves the character.
+// NAME: sr::Biped::DropThrowable
 extern const float g_zero;                         // 0xf1b18c
 struct Vec3 {
     float x, y, z;

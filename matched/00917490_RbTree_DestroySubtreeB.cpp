@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mi8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Frees a sorted tree from a given entry downward.
+// NAME: Tree_DeleteSubtree_00917490
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

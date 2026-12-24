@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Writes up to ten waiting changes of the world into a message, and carries them out on the server when asked.
+// NAME: WorldChangeList_WriteBatch
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

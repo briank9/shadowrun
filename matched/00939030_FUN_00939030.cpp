@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the empty message that a player has joined and gives it the next number.
+// NAME: sr::PlayerAddedChange::PlayerAddedChange
 // FILLER: no-code knobs: J_ and _ReadWriteBarrier() fix the store order; the outer flag is cleared by the constructor of the first member through a reference.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs56; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Fills an array with copies of one item entry of the buy screen.
+// NAME: BuyItem_FillNew
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] The server orders the standard weapon for a character and hands it over when it is made.
+// NAME: sr::Biped::OrderStartWeapon
 // Weapon_RefreshOrderForm: when the global flag (+0x10d) is set and the owner's team pair (+0x628) is not the
 // "no team" pair, creates an OrderFormWeapon for this weapon, links it and posts it.
 struct Pair {

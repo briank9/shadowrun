@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Destroys the list of file names that the menus use.
+// NAME: sr::XUIResource::~XUIResource
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 struct Ty { int x; };

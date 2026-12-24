@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] A character drops the weapon in a given place.
+// NAME: sr::Biped::DropWeaponInSlot
 struct Obj;
 struct VB {
   virtual void v0();

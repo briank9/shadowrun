@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns how strongly the weapon in hand magnifies at a zoom level; the third level needs the smartlink.
+// NAME: sr::Biped::GetZoomFactor
 struct Handle { unsigned h; void* Lookup(); };
 struct ObjBase { bool IsStateSevenOrEight(); };
 struct Table { char* LookupIdValue(); };

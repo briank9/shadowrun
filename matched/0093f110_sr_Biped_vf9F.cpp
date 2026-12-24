@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] A character drops a weapon; the server tells the other players.
+// NAME: sr::Biped::DropWeapon
 struct Biped;
 struct Actor {
     struct Methods {

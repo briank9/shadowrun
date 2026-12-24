@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Packs a shot into few bits: target, part and place of the hit relative to the target or in the world.
+// NAME: sr::WeaponUpdate::WriteShot
 struct LogObj {
   char pad_0[9];
   char f9;

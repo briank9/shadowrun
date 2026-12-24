@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] One step of the reload is done: puts the rounds into the weapon in hand.
+// NAME: sr::Biped::FinishReloadStep
 struct Inner {
     int Lookup5();
 };

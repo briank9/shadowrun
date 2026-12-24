@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, evn48; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [HUD] Inserts a number of equal list entries into an array of the buy screen.
+// NAME: BuyListEntry_InsertN
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vn4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts a number of equal 4-byte values into an array and gets more memory when needed.
+// NAME: Vector_InsertN_00925b60
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Switches to the next weapon the character has.
+// NAME: sr::Biped::SelectNextWeapon
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns a colour whose transparency fades in, stays and fades out over time.
+// NAME: HUDFade_GetFadedColor
 #include <math.h>
 #pragma intrinsic(fabs)
 

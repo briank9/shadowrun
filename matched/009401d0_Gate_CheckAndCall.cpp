@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Tells whether a character reloads the weapon in hand.
+// NAME: sr::Biped::IsReloading
 struct Target { bool Invoke(void*); };
 struct Source { Target* Get(); };
 struct Reference {

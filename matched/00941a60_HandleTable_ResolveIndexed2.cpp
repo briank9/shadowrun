@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns the thing to throw in a given group and place of a character.
+// NAME: sr::Biped::GetThrowable
 struct Obj;
 struct Row { unsigned* h; int n; };
 struct HandleEntry { Obj* obj; unsigned tag; };

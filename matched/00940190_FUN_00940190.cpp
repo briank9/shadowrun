@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Weapons] Puts the weapon in hand back into its resting state, unless it reloads or is in state 5.
+// NAME: sr::Biped::ResetWeaponState
 struct Tgt940190 {
     virtual void f0();
     virtual void f1();

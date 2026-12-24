@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Creates a header entry of the buy screen with its texts.
+// NAME: BuyItem_ConstructHeader
 // Constructor (returns this): refcounted string members at +0 and +0x30, a zeroed pair at +0x10,
 // a zeroed field at +0x20, then the body assigns everything from the arguments.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Buy screen: gives money to the chosen team mate when the player presses the button for it.
+// NAME: sr::HUDBuy::GiveMoney
 // NOTE: no-code knobs: the second read of index in Selected() decides esi/edi; J_ on g_game the eax/ecx choice.
 struct Key { bool Same(Key* o); };
 struct X { int pad[4]; Key key; };

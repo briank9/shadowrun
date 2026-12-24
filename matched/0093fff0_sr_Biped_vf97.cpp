@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Starts to reload the weapon in hand, or notes the wish until the character is ready for it.
+// NAME: sr::Biped::Reload
 struct Item {
   bool IsBusy();                                   // 0x891ab0
   bool CanUse();                                   // 0x891a90

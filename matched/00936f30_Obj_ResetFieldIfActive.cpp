@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Stops the lasting warning sound of the health bar.
+// NAME: sr::HUDHealth::StopWarningSound
 // FUNCTION: 00936f30
 extern int g_ResetFieldActiveFlag;
 

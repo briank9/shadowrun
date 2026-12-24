@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [HUD] Buy screen: buys the chosen weapon, or ammunition for it when the player has it already, and plays a sound for success or failure.
+// NAME: sr::HUDBuy::BuySelected
 #define _SECURE_SCL 0
 #include <vector>
 #define V1(p) virtual void p();

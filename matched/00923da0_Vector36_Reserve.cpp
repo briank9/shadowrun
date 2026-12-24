@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Gives an empty array room for a number of item entries of the buy screen.
+// NAME: BuyItem_ArrayBuy
 void* __stdcall Mem_AllocBytes_91f7d0(unsigned n, void* hint);
 __declspec(noreturn) void __cdecl Std_LengthError_91ed20();
 

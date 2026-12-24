@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Returns a colour that changes to another one, stays and changes back over time.
+// NAME: HUDFade_GetBlendedColor
 #include <math.h>
 #pragma intrinsic(fabs)
 

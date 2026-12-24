@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Gives a character a weapon: finds a place, removes what was there and takes it into the hand when needed.
+// NAME: sr::Biped::AttachWeapon
 struct LogObj {
   char pad_0[9];
   char f9;

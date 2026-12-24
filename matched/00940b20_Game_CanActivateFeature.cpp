@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Tech] Tells whether the smartlink of a character works with the weapon in hand now.
+// NAME: sr::Biped::IsSmartlinkUsable
 struct Feature {
     char reserved[0x2c];
     bool enabled;

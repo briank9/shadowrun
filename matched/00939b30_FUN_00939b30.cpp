@@ -3,6 +3,8 @@
 // the increment is passed as a ctor ARGUMENT to the member at +0x10 (sub(id + 1)), whose novtable base body
 // assigns the plain handle fields, stores the counter, then its flag. (Fable run 3, regs1)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Network] Creates the empty message that the equipment of a player changes and gives it the next number.
+// NAME: sr::PlayerInventoryChange::PlayerInventoryChange
 extern int g_195a208;
 struct __declspec(novtable) ChangeBase {
   virtual void OV();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Packs the armed state of a projectile and sends it anew when it has changed.
+// NAME: sr::ProjectileArmedUpdate::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct IdBits { unsigned lo : 2; unsigned idx : 16; unsigned hi : 14; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Looks up a key in a sorted table and returns the place that was found.
+// NAME: Map_Lookup_00919740
 // Pair_ConstructFromLookup: Map member returning a (map, find(key), end) lookup holder by value (inline ctor).
 struct Node;
 struct iterator {

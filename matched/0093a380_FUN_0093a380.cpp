@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // novtable Base/SubBase ctor bodies + counter increment passed as member-ctor arg m_sub(m_8 + 1) (sibling of 00939a20)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Allocates the message that a player watches another character, to read it from the network.
+// NAME: sr::PlayerObserveBipedChange::Create
 #include <new>
 extern void* g_heap;
 extern int g_nextId;

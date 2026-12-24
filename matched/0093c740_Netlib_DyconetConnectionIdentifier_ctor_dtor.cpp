@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a message about a shot as a copy of another one.
+// NAME: NetWeaponCommand_CopyConstruct
 struct LogObj {
   char pad_0[9];
   char f9;

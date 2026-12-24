@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the object that a network update belongs to.
+// NAME: NetUpdate_GetObject_0093ba80
 struct Obj {
   int dummy;
 };

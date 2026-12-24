@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Counts the things to throw, such as grenades, that a character has in a given group.
+// NAME: sr::Biped::CountThrowables
 // FILLER: the two arms of the (int)g > 0 tests hold only _ReadWriteBarrier(); they add no code and give g its register.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

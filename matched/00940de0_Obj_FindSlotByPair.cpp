@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Tells whether a character has a weapon of a given kind that can take more ammunition.
+// NAME: sr::Biped::NeedsAmmoFor
 // Obj_FindSlotByPair: loop over 4 handle slots (bounds-checked accessor), resolve each through the handle table,
 // match (a,b) at +0x20/+0x24 and a bool check on the object.
 struct Pair {

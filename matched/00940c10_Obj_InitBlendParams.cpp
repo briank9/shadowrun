@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Camera] Starts a soft change of the zoom from its present value to a new one.
+// NAME: sr::Biped::StartZoomChange
 struct Tree { bool IsAncestorOf(void* other); };            // 0x488ca0
 extern void* g_treeRoot;                                     // 0x1957a30
 struct Info { char pad[0x120]; float value; };

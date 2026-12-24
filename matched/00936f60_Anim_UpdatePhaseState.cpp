@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Lets the health bar pulse in one of three colours, with a warning sound for two of them.
+// NAME: sr::HUDHealth::UpdatePulse
 extern const float g_speedEps;    // 0xf1e3fc
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Finds the nearest and most important thing in reach that a character can pick up.
+// NAME: sr::Biped::FindBestPickup
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 struct Vec3 {

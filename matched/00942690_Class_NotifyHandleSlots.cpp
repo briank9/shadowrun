@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Removes all weapons, grenades and the like of a character from the world.
+// NAME: sr::Biped::RemoveCarriedItems
 struct Obj;
 typedef void (__thiscall *VFn)(Obj*);
 struct Obj {

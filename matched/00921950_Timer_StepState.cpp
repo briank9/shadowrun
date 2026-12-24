@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Buy screen: keeps the selection inside the list of the open page; beyond one end it goes on at the other.
+// NAME: sr::HUDBuy::WrapSelection
 struct Elem30 { int d[12]; };
 template<class T> struct Vec {
   T* first; T* last; T* end;

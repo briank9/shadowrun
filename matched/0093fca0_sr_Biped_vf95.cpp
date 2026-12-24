@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Pulls the trigger with a given value for the weapon in hand.
+// NAME: sr::Biped::PullTriggerWithValue
 namespace sr {
 struct Actor {
     char pad[0x39c];

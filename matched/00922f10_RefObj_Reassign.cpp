@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Creates an item entry of the buy screen with its texts.
+// NAME: BuyItem_Construct
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern void* g_strHeap;

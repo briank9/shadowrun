@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Tells whether a character has a weapon of a given kind.
+// NAME: sr::Biped::HasWeaponOfType
 // sr::Biped::vfA7: true when one of the four slot handles at +0x838 resolves to an object whose id pair (+0x20/+0x24)
 // equals *key.
 struct Obj { char pad_0[0x20]; int a; int b; };

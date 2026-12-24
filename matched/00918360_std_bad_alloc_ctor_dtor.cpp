@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates one entry for a sorted tree.
+// NAME: TreeNode_Create_00918360
 // VS2005 std::_Tree::_Buynode(l, p, r, val, color) with the game allocator, 8-byte value_type.
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

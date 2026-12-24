@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the network update that sends the shots of a weapon.
+// NAME: sr::WeaponUpdate::WeaponUpdate
 #define _SECURE_SCL 0
 #include <new>
 

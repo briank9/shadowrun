@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Allocates memory for a number of tree entries of 24 bytes; throws an error when memory runs out.
+// NAME: TreeNodes_Allocate_009175d0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Starts the throw of a character: animation of the arms and body, and a spoken line.
+// NAME: sr::Biped::StartThrow
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

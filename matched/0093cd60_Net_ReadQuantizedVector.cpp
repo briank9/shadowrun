@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Unpacks a received shot: target, part and place of the hit.
+// NAME: sr::WeaponUpdate::ReadShot
 struct Vector3 { float x, y, z; };
 struct Stream {
     int pad, mode;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] Keeps the strike of a character controlled elsewhere up to date: starts it when the network says so and it does not run yet.
+// NAME: sr::Biped::SyncStrike
 struct Handle {
     int Resolve();
     int h;

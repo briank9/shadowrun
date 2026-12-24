@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Throws away all changes of the world that wait in a list.
+// NAME: WorldChangeList_DeleteAll
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

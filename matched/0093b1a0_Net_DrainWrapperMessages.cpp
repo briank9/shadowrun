@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Sends the whole present state of the world to a player who joins.
+// NAME: Net_SendFullWorldState
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Makes an item entry of the buy screen equal to another one.
+// NAME: BuyItem_Assign
 // Compiler-generated Rec::operator= (two refcounted WS members, an out-of-line NodeRef::operator=, +0xc not copied).
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

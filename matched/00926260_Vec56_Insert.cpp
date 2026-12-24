@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Inserts a number of equal item entries into an array of the buy screen.
+// NAME: BuyItem_InsertN
 // std::vector<T56>::_Insert_n (VS2005 STL shape), element with out-of-line copy ctor/dtor.
 struct T56 {
   int d[14];

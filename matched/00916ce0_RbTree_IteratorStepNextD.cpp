@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, mi8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Steps to the entry before in a sorted tree.
+// NAME: Tree_StepBack_00916ce0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

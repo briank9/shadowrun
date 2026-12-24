@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Sets the start values of a character for its weapons: none in hand, normal zoom.
+// NAME: sr::Biped::ResetWeaponValues
 struct C {
   char pad_0[0x364];
   int f364;

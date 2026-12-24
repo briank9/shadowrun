@@ -1,4 +1,6 @@
 // STATUS: MATCH (pass 4-byte Packed bitfield struct by value to Apply)
+// DOES: [Network] Applies a received update to a projectile: arms it or lets it go off.
+// NAME: sr::ProjectileArmedUpdate::Apply
 namespace sr {
 struct PackedFlags {
     unsigned a : 1;

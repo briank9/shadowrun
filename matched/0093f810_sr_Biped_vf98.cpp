@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Combat] The strike button: starts a strike with the weapon in hand when it is ready.
+// NAME: sr::Biped::Strike
 // sr::Biped::vf98
 struct Item {
   bool IsReady();                                  // 0x88d730

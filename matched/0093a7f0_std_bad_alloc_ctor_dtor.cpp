@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Memory] Allocates memory for a number of list entries of 12 bytes; throws an error when memory runs out.
+// NAME: ListNodes_Allocate_0093a7f0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

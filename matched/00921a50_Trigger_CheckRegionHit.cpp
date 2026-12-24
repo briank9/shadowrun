@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Buy screen: finds out which of its buttons is under the mouse pointer.
+// NAME: sr::HUDBuy::FindButtonAt
 // The rect test and the offset add exist in several equivalent __forceinline forms below. They compute the same thing and
 // differ only in operand order; which site uses which form was found by search, so the original's own split is not known.
 struct Vec2 {

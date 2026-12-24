@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] The trigger is let go for the weapon in hand.
+// NAME: sr::Biped::ReleaseTrigger
 // FUNCTION: 0093ff40
 struct Target {
   void Obj_SetFlag0x42a();

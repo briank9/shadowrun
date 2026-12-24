@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Ends or breaks off the reload of the weapon in hand.
+// NAME: sr::Biped::EndReload
 struct IntSlot { int Lookup(); };
 struct Notified { void NotifyIfTypeMatch(); };
 

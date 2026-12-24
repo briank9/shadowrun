@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Ends the zoom of a character and sets the view of its player back to normal.
+// NAME: sr::Biped::EndZoom
 struct Cls;
 struct Type { bool IsA(Cls* c); };
 extern Cls* g_1957a30;

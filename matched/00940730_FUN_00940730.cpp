@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Finds a free place for a new weapon; without one it returns the place of the weapon in hand.
+// NAME: sr::Biped::FindFreeWeaponSlot
 struct Obj {
     char pad_0[0x59c];
     int limit;

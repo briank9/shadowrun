@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Lets a character drop the artifact, which it cannot hold on to while it does something else.
+// NAME: sr::Biped::DropArtifact
 struct Target { char pad_0[0x428]; char active; };
 struct Handle { int h; Target* Get(); };
 struct Owner;

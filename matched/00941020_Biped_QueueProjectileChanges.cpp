@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] A dying character drops some of its grenades and the like, up to the limit of the game type; the rest is removed.
+// NAME: sr::Biped::DropThrowables
 // Biped_QueueProjectileChanges (0x941020): for each projectile slot group (array at +0x86c, count +0x870) resolve
 // every handle; queue a BipedProjectileChange (up to a limit) or, when blocked, count it and call the projectile's vf 0x54.
 struct Vec3 {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Finds the place of a given weapon and takes it out of the hands of the character.
+// NAME: sr::Biped::DetachWeapon
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

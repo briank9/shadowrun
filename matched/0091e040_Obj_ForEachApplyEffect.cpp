@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Draws the entries of the pause display.
+// NAME: sr::HUDPause::DrawEntries
 extern const float g_minusOne;
 struct Vec2;
 inline Vec2 operator+(const Vec2& a, const Vec2& b);

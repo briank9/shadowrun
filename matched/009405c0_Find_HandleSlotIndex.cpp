@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Weapons] Returns in which of the four places a character has a given weapon, or -1.
+// NAME: sr::Biped::GetWeaponSlot
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

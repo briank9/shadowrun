@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::map<int,T> operator[] from the real <xtree>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Returns the value of a key in a sorted table and adds the key when it is missing.
+// NAME: Map_FindOrAdd_0091a8c0
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

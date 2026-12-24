@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns how many bits the waiting shots of a weapon need for one client.
+// NAME: sr::WeaponUpdate::GetSizeInBits
 namespace sr {
 struct Recipient { char reserved[0x50]; int index; };
 struct Entry { unsigned mask, bits; };

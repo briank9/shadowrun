@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the network update that tells whether a projectile is armed.
+// NAME: sr::ProjectileArmedUpdate::ProjectileArmedUpdate
 namespace Netlib {
 struct DyconetConnectionIdentifier {
   DyconetConnectionIdentifier(int kind, int a, int b, int c, int d);
