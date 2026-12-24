@@ -1,21 +1,25 @@
-// STATUS: 11.3% (was 8.7%) x+x doublings written as 2.0f*x (x87 doubling sweep); earlier: 8.7% (insn 45.7%) structure right (scale, Householder, QL tqli with 4x unrolled eps search); x87 spills, frame size (0x54 vs 0x64) and branch layout differ
+// STATUS: 85.2% rewrite: tridiagonalize (Householder) + implicit QL (Eberly style), same size; left: frame is and esp,-8/0x5c against -16/0x64, so every stack slot is 8 low
+// DOES: [Math] Finds the eigenvectors of a symmetric 3x3 matrix in place (tridiagonal QL); false when it does not converge in maxIter steps.
+// COMPILER: RTM
 // FLAGS: /O2 /Gy
-// Symmetric 3x3 eigen-decomposition (Householder + QL implicit), Havok hkMatrix3 helper
 #include <math.h>
-
-__forceinline float hkSqrt(float r) { return (float)sqrt(r); }
+typedef float hkReal;
+static __forceinline hkReal hkSqrt(hkReal r) { return (hkReal)sqrt(r); }
+static __forceinline hkReal hkFabs(hkReal r) { return (hkReal)fabsf(r); }
 struct hkBool { char m_bool; hkBool(bool b) : m_bool(b) {} };
 struct __declspec(align(16)) hkVector4 {
-    float v[4];
-    __forceinline float& operator()(int i) { return v[i]; }
-    __forceinline float lengthSquared3() const { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
-    __forceinline float length3() const { return (float)sqrt(lengthSquared3()); }
+    hkReal x, y, z, w;
+    __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
+    __forceinline hkReal length3() const { return hkSqrt(lengthSquared3()); }
 };
 struct hkMatrix3 {
-    hkVector4 c[3];
-    __forceinline float& operator()(int r, int col) { return c[col].v[r]; }
+    hkVector4 m_col0, m_col1, m_col2;
+    __forceinline hkReal& operator()(int r, int c) { return ((hkReal*)&(&m_col0)[c])[r]; }
+    __forceinline hkVector4& getColumn(int i) { return (&m_col0)[i]; }
     __forceinline void setZero() {
-        for (int i = 0; i < 3; i++) { c[i].v[0] = 0.0f; c[i].v[1] = 0.0f; c[i].v[2] = 0.0f; c[i].v[3] = 0.0f; }
+        m_col0.x = 0; m_col0.y = 0; m_col0.z = 0; m_col0.w = 0;
+        m_col1.x = 0; m_col1.y = 0; m_col1.z = 0; m_col1.w = 0;
+        m_col2.x = 0; m_col2.y = 0; m_col2.z = 0; m_col2.w = 0;
     }
     __forceinline void setIdentity() { setZero(); (*this)(0, 0) = 1.0f; (*this)(1, 1) = 1.0f; (*this)(2, 2) = 1.0f; }
 };
@@ -23,35 +27,29 @@ struct hkMatrix3 {
 // FUNCTION: 00ae3db0
 hkBool diagonalizeSymmetric(hkMatrix3& m, int maxIter)
 {
-    float scale = 0.0f;
+    hkReal scale = 0.0f;
     int i;
     for (i = 0; i < 3; i++) {
-        float l = m.c[i].length3();
+        hkReal l = m.getColumn(i).length3();
         if (l > scale) scale = l;
     }
     if (scale != 0.0f) {
-        float* p = &m(0, 0);
-        for (i = 3; i != 0; i--) {
-            p[0] = p[0] / scale;
-            p[4] = p[4] / scale;
-            p[8] = p[8] / scale;
-            p++;
-        }
+        for (i = 0; i < 3; i++)
+            for (int j = 0; j < 3; j++)
+                m(i, j) /= scale;
     }
 
-    struct ED { float e[3]; float d[3]; };
-    __declspec(align(16)) ED ed;
-    float* e = ed.e; float* d = ed.d;
-    d[0] = m(0, 0);
+    hkReal e[3];
+    hkReal d[3];
     if (m(0, 2) != 0.0f) {
+        d[0] = m(0, 0);
         e[2] = 0.0f;
-        float len = (float)sqrt(m(0, 1) * m(0, 1) + m(0, 2) * m(0, 2));
-        float u = m(0, 1) / len;
-        float v = m(0, 2) / len;
-        float q = (m(1, 2) + m(1, 2)) * u + (m(2, 2) - m(1, 1)) * v;
-        float vq = v * q;
-        d[1] = m(1, 1) + vq;
-        d[2] = m(2, 2) - vq;
+        hkReal len = hkSqrt(m(0, 1) * m(0, 1) + m(0, 2) * m(0, 2));
+        hkReal u = m(0, 1) / len;
+        hkReal v = m(0, 2) / len;
+        hkReal q = (m(2, 2) - m(1, 1)) * v + 2.0f * u * m(1, 2);
+        d[1] = m(1, 1) + v * q;
+        d[2] = m(2, 2) - v * q;
         e[0] = len;
         e[1] = m(1, 2) - u * q;
         m(0, 0) = 1.0f;
@@ -64,6 +62,7 @@ hkBool diagonalizeSymmetric(hkMatrix3& m, int maxIter)
         m(2, 0) = 0.0f;
         m(2, 2) = -u;
     } else {
+        d[0] = m(0, 0);
         d[1] = m(1, 1);
         d[2] = m(2, 2);
         e[0] = m(0, 1);
@@ -73,50 +72,48 @@ hkBool diagonalizeSymmetric(hkMatrix3& m, int maxIter)
     }
 
     for (int l = 0; l < 3; l++) {
-        int iter = 0;
-        while (iter < maxIter) {
+        int iter;
+        for (iter = 0; iter < maxIter; iter++) {
             int mm;
-            for (mm = l; mm < 2; mm++) {
-                if (fabsf(e[mm]) < 1e-6f) break;
+            for (mm = l; mm <= 1; mm++) {
+                if (hkFabs(e[mm]) < 1e-6f) break;
             }
             if (mm == l) break;
-            float g = (d[l + 1] - d[l]) / ((2.0f * e[l]));
-            float r = hkSqrt(g * g + 1.0);
-            if (g >= 0.0f) g = r + g;
-            else g = g - r;
-            g = d[mm] - d[l] + e[l] / g;
-            float s = 1.0f, c = 1.0f, p = 0.0f;
+            hkReal g = (d[l + 1] - d[l]) / (2.0f * e[l]);
+            hkReal r = hkSqrt(g * g + 1.0);
+            if (g < 0.0f) g = d[mm] - d[l] + e[l] / (g - r);
+            else g = d[mm] - d[l] + e[l] / (g + r);
+            hkReal s = 1.0f, c = 1.0f, p = 0.0f;
             for (i = mm - 1; i >= l; i--) {
-                float f = s * e[i];
-                float b = c * e[i];
-                if (fabsf(f) > fabsf(g)) {
-                    float t = -g / f;
-                    float rr = (float)(-1.0 / hkSqrt(t * t + 1.0));
-                    c = t * rr;
-                    s = -rr;
+                hkReal f = s * e[i];
+                hkReal b = c * e[i];
+                if (hkFabs(f) > hkFabs(g)) {
+                    hkReal t = -g / f;
+                    s = (hkReal)(-1.0 / hkSqrt(t * t + 1.0));
+                    c = t * s;
+                    s = -s;
                     e[i + 1] = f / s;
                 } else {
-                    float t = -f / g;
-                    float rr = (float)(-1.0 / hkSqrt(t * t + 1.0));
-                    s = t * rr;
-                    c = -rr;
+                    hkReal t = -f / g;
+                    c = (hkReal)(-1.0 / hkSqrt(t * t + 1.0));
+                    s = t * c;
+                    c = -c;
                     e[i + 1] = g / c;
                 }
                 g = d[i + 1] - p;
-                float q = (d[i] - g) * s + ((2.0f * b)) * c;
+                hkReal q = (d[i] - g) * s + 2.0f * b * c;
                 p = s * q;
-                d[i + 1] = p + g;
+                d[i + 1] = g + p;
                 g = c * q - b;
                 for (int k = 0; k < 3; k++) {
-                    float z = m(k, i + 1);
-                    m(k, i + 1) = c * z + s * m(k, i);
+                    hkReal z = m(k, i + 1);
+                    m(k, i + 1) = s * m(k, i) + c * z;
                     m(k, i) = c * m(k, i) - z * s;
                 }
             }
             d[l] -= p;
             e[l] = g;
             e[mm] = 0.0f;
-            iter++;
         }
         if (iter == maxIter) return false;
     }

@@ -1,0 +1,1 @@
+00b16ee0	28.1	30	/O2 /Gy	unchanged (natural edits 27.5 bytes / insn 81->82.3); knobs: pin { hkVector4& q = m_translation; q = r3; } in hkTransform copy ctor -> 40.4 (41.5 with J_), filler so not applied; natural forms of that store gave nothing; best in matched/scratch/knobs_00b16ee0_best.cpp

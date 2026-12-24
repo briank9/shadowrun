@@ -1,0 +1,1 @@
+00ae7cf0	8.4	1	RTM /O2 /Gy	unchanged: 6 callees (00ae7bd0 00ae6be0 00ae4580 00ae6150 00ae4370 00ae5470) use LTCG register ABIs (eax/ecx/esi/edi args); needs their bodies as static noinline in this file, not done
