@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Loads the look (skin) used by the screens during a match.
+// NAME: CXUISceneManager::LoadInGameSkin
 struct ResourceManager {
     int LoadXuiScenePath(const wchar_t*, const wchar_t*, wchar_t**);
 };

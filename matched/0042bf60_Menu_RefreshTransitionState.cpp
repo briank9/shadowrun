@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Refreshes the texts and team lists of the lobby.
+// NAME: CSRBaseLobby::Refresh
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

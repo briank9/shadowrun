@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 004240a0
+// DOES: [Menus] Called by the menu system to create picture story 3.
+// NAME: Vignette3::CreateInstance
 // Vignette3 XUI class factory: *ppvObj = 0; new Vignette3 (0xb8 bytes, UI heap); the base scene ctor is out of
 // line (may throw -> EH frame), Vignette3's own ctor is inline (vptr + m_b24 = true).
 typedef long HRESULT;

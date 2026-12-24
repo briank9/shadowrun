@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Puts the alert that a dialog holds back into the queue of waiting alerts.
+// NAME: AlertQueue_PushFromDialog
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(int p, void* heap) throw();
 extern void* DAT_011e86d8;

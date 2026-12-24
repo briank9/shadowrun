@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Registers a font for the menus from a font file, with a second file for signs that are missing in it.
+// NAME: CXUISceneManager::RegisterFont
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

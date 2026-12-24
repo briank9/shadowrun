@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the list of private matches in the local network; when it is already open, only its forward or backward animation is played.
+// NAME: PrivateMatchSysLinkScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

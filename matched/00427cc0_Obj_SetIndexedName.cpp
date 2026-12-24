@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the help text that belongs to the chosen list entry.
+// NAME: CXUIBaseScene::ShowItemHelpText
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

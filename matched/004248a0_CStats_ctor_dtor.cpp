@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the statistics screen with its starting values.
+// NAME: CStats::CStats
 struct CSRInGameScene {
     CSRInGameScene();
     virtual ~CSRInGameScene();

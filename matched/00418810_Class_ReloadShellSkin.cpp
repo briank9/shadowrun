@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Loads the look (skin) used by the menus before a match.
+// NAME: CXUISceneManager::LoadShellSkin
 struct ResourceManager {
     int LoadXuiScenePath(const wchar_t*, const wchar_t*, wchar_t**);
 };

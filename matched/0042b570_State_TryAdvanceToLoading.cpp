@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Starts loading the chosen map on the host of the lobby.
+// NAME: CSRBaseLobby::StartLoadingMap
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560

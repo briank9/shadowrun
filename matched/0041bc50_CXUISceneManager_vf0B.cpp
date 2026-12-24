@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Takes all screen classes of the game off the menu system again.
+// NAME: CXUISceneManager::UnregisterClasses
 extern "C" int __stdcall Font_InitFallbackFaces(int);
 extern "C" int __stdcall Xui_ReleaseElementRef(const wchar_t*);
 struct IObj { virtual void s0(); virtual void __stdcall Release(); };

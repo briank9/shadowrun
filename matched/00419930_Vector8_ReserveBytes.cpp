@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs8; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for an array of 8-byte records.
+// NAME: Record8_Allocate_00419930
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

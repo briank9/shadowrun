@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the scoreboard with its starting values.
+// NAME: XUI::CSRScoreBoard::CSRScoreBoard
 namespace XUI {
 struct CSRInGameScene {
     CSRInGameScene();

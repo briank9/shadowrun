@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the screen that fits the state of the network session: search for a match, connection screen, list of matches, party or lobby.
+// NAME: CXUISceneManager::FollowSessionState
 struct Fade { int v; Fade(int x) : v(x) {} };
 
 struct UserId { void f452c70(); };

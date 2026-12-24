@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Refreshes a team list of the lobby with the current players.
+// NAME: CTeamListBase::Refresh
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

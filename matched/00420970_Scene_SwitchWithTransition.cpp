@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the empty screen; when it is already open, only its forward or backward animation is played.
+// NAME: NullScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

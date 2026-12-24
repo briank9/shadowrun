@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Destroys the manager of all menu screens with its lists and waiting alerts.
+// NAME: CXUISceneManager::~CXUISceneManager
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

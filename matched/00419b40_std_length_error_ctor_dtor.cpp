@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Throws the error "list<T> too long" when a list would grow beyond its limit.
+// NAME: List_ThrowTooLong_00419b40
 // std::list<T>::_Incsize(count): throws length_error("list<T> too long") when the size would overflow,
 // else _Mysize += count.
 struct StdString {

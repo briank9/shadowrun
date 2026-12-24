@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 0041b540
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Called by the menu system to create the second list of the scoreboard.
+// NAME: XUI::CSRScoreBoardList2::CreateInstance
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* DAT_011e86d8;

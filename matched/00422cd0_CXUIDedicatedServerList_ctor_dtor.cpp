@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the list of dedicated servers with its starting values.
+// NAME: CXUIDedicatedServerList::CXUIDedicatedServerList
 struct Base {
     virtual void dispatch();
     int field04;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Goes on with the chosen entry of the main menu after the player answered a message box.
+// NAME: CSRMainMenu::OnMessageBoxReturn
 struct Tag { int v; Tag(int x) : v(x) {} };
 int Shell_NavigateScreen(int scene, Tag tag, bool flag);
 int Shell_ShowScene(int scene, Tag tag, bool flag);

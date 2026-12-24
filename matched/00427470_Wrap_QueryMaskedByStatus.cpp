@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Presses a menu button as if the player had done it.
+// NAME: XuiObject_Press_00427470
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

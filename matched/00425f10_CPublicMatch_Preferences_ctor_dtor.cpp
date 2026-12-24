@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Destroys the screen for the public match preferences with its tables of match types and maps.
+// NAME: CPublicMatch_Preferences::~CPublicMatch_Preferences
 // CPublicMatch_Preferences destructor: body + member dtors (set, vectors of refcounted strings, POD vector).
 #define _SECURE_SCL 0
 #include <set>

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to create the screen for the public match preferences.
+// NAME: CPublicMatch_Preferences::CreateInstance
 // XUI class factory: *ppvObj = 0; new CPublicMatchPreferences (0x298 bytes, game UI heap, ctor may throw -> EH frame);
 // E_OUTOFMEMORY on failure; else store the object handle and hand the instance out.
 typedef long HRESULT;

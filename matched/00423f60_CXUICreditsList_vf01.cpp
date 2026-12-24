@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Passes each menu message for the list of names on the credits screen on to the function that handles it.
+// NAME: CXUICreditsList::HandleMessage
 struct Notify { int type; void* source; void* dest; void* data; };
 struct Message {
     unsigned size, id;

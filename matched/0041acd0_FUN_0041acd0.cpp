@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to create the training menu ("Start Here").
+// NAME: CStartHere::CreateInstance
 // FUNCTION: 0041acd0
 typedef long HRESULT;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

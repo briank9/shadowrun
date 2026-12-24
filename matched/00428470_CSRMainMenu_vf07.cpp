@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Keeps the help text and the focus of a screen up to date while it is drawn.
+// NAME: CXUIBaseScene::OnRender
 extern "C" int __stdcall Input_ReadSlotValue(int slot);
 extern "C" int __stdcall Xui_FindClassByNameWalk(void* scene, int a, int b);
 extern "C" int __stdcall Xui_GetPropertyDword(int obj, unsigned* out);

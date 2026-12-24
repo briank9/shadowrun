@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Registers the class Stats with the menu system so that menu files can use it.
+// NAME: XuiClass_Stats_Register
 // Xui_HasListItemClass: XUI_IMPLEMENT_CLASS Register(): zeroed XUIClass (class name, base class name, the three
 // method thunks, no property definitions), XuiRegisterClass; failure HRESULT or S_OK.
 #include <string.h>

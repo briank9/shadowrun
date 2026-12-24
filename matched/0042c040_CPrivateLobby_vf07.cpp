@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Refreshes the lobby while it is drawn and plays the sound and animation of the countdown.
+// NAME: CSRBaseLobby::OnRender
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

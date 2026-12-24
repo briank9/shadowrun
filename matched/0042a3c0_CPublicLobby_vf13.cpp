@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Decides which buttons of the public lobby are shown for host, guest and during the countdown.
+// NAME: CPublicLobby::UpdateButtons
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

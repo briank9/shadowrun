@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Reacts when an object of the private lobby gets the focus.
+// NAME: CPrivateLobby::OnSetFocus
 // CPrivateLobby::vf04: when the first arg equals the lobby id at +0x35168, forwards to the base vf04 with a
 // global flag cleared for the duration (scope guard local: ctor clears, dtor sets it back), else just forwards.
 extern unsigned char g_flag_10ef760;                   // DAT_010ef760

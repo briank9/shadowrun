@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Tells the menu system that a list can take the focus only while it is enabled.
+// NAME: CSRBaseList::OnCanTakeFocus
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

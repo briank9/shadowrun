@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Menus] Returns whether the profile of the active player has the public match preferences switched on.
+// NAME: Profile_UsesMatchPreferences
 struct Mgr {
   char pad_0[0x2d0];
   int idx;

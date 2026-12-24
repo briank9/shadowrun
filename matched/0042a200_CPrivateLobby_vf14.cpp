@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Chooses the help text of the private lobby that fits the ready state of the players.
+// NAME: CPrivateLobby::UpdateHelpText
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the number of entries of a list with several columns when it is drawn.
+// NAME: CXUIMultiColDisplayList::OnRender
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

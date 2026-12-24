@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Menus] Loads the menu fonts that fit the language of the game.
+// NAME: CXUISceneManager::LoadFonts
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_heap;

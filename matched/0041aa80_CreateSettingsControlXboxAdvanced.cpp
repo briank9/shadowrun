@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to create the advanced controller settings screen.
+// NAME: CSettings_Control_Xbox_Advanced::CreateInstance
 // XUI class factory: *ppvObj = 0; new CSettings_Control_XboxAdvanced (0x194 bytes, game UI heap, ctor may throw -> EH frame);
 // E_OUTOFMEMORY on failure; else store the object handle and hand the instance out.
 typedef long HRESULT;

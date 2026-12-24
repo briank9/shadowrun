@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Closes all loaded menu screens and goes to the empty screen.
+// NAME: CXUISceneManager::UnloadShellScenes
 struct Tag { int v; Tag(int x) : v(x) {} };
 int Scene_SwitchWithTransition(Tag a, Tag b, bool flag);
 struct Snd { void f735830(); };

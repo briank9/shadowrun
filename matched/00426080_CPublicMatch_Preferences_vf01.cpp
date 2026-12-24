@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Passes each menu message for the public match preferences screen on to the function that handles it.
+// NAME: CPublicMatch_Preferences::HandleMessage
 // CSRLogo::vf01: XUI message map (XUI_BEGIN_MSG_MAP ... XUI_END_MSG_MAP) dispatching to virtual handlers.
 typedef long HRESULT;
 typedef int BOOL;

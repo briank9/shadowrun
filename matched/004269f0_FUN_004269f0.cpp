@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the credits screen with its starting values.
+// NAME: CCredits::CCredits
 struct CXuiBase {
     void* xuiScene; void* pcGuideButton; void* xboxBackButton; void* xboxSelectButton;
     void* xboxPartyButton; void* xboxXButton; void* txtHelp; void* txtHelp1;

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real std::deque<E,GameAlloc>::_Tidy, E polymorphic 12 bytes -> 1 per block)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Removes all waiting alerts and frees the queue.
+// NAME: AlertQueue_Clear
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

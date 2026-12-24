@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b41d60)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Lets go of a pair of shared texts.
+// NAME: SharedStringPair_Release_0041c930
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

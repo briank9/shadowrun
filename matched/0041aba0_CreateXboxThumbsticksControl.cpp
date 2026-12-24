@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to create the settings screen for the controller sticks.
+// NAME: CSettings_Control_Xbox_Thumbsticks::CreateInstance
 // XUI class factory: *ppvObj = 0; new CXboxThumbsticksControl (0x174 bytes, game UI heap, ctor may throw -> EH frame);
 // E_OUTOFMEMORY on failure; else store the object handle and hand the instance out.
 typedef long HRESULT;

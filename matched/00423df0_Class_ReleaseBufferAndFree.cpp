@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a tree entry with the array inside it and, when asked, frees its memory.
+// NAME: TreeEntryArray_DeletingDestructor_00423df0
 // Class_ReleaseBufferAndFree: scalar deleting destructor: the buffer member at +0x14 frees itself (game heap) and
 // clears its three pointers, then free this with the game heap when bit 0 of the flags is set.
 extern void* g_heap;                                   // DAT_011e86d8

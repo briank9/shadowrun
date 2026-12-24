@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes all entries from a sorted tree.
+// NAME: Tree_Clear_00425cc0
 
 struct ListNode {
     ListNode* link0;

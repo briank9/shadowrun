@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Registers all screen classes of the game with the menu system.
+// NAME: CXUISceneManager::RegisterClasses
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_resHeap;                                  // 0x011e18b8

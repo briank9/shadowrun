@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the public lobby.
+// NAME: CPublicLobby::OnPress
 extern bool g_active;
 void Notify(int handle, int value);
 struct Lobby {

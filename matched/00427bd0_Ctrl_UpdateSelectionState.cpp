@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Gives the focus back to the object of the screen that had it last.
+// NAME: CXUIBaseScene::RestoreFocus
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

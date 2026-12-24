@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Closes a loaded screen that is no longer used and takes it off the list.
+// NAME: CXUISceneManager::CloseUnusedScene
 // Walks a std::list of XUI handles, releases the first one that none of the four scene pointers references.
 long __stdcall Xui_ApplyFlagsInit(long h, long flags);   // 0xb8173a
 long __stdcall Handle_ValidateAndFinalize(long h);       // 0xb7bd38

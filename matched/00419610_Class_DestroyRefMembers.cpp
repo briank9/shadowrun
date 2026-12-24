@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Destroys the record of a dedicated server and lets go of its texts.
+// NAME: ServerRecord_Destroy
 // Compiler-generated destructor of a class holding refcounted strings (WS) at +8/+0xc/+0x128/+0x12c and a
 // trailing sub-struct { Array<WS> (+0x130); WS (+0x138) } (nested members add no EH states).
 extern void* g_heap;                                  // 0x011e86d8

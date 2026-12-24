@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys an object that holds an array of pairs of shared texts and, when asked, frees its memory.
+// NAME: TextPairsHolder_DeletingDestructor_004247b0
 extern void* heap;
 extern void __stdcall Free(void*, void*);
 struct Tag { Tag() {} };

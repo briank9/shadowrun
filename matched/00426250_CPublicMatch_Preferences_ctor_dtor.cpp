@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // EH frame without state stores: non-polymorphic data base (no dtor) + std::map member (out-of-line _Buynode) + dead call in the body.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Creates the screen for the public match preferences with its starting values.
+// NAME: CPublicMatch_Preferences::CPublicMatch_Preferences
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

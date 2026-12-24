@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Closes a given screen: goes to the empty screen first when it is the current one, waits for its work and takes it off the list.
+// NAME: CXUISceneManager::UnloadScene
 // FUNCTION: 0x00422290
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

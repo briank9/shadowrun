@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the private lobby.
+// NAME: CPrivateLobby::OnInit
 struct SceneMgr {
     void SetActiveView(void* view, int a, int b);
 };

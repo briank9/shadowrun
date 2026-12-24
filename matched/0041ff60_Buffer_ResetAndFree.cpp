@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vbs; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Frees the memory of an array of on/off values.
+// NAME: BitArray_Destroy_0041ff60
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

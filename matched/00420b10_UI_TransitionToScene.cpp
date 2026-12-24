@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the loading screen of the training; when it is already open, only its forward or backward animation is played.
+// NAME: TrainingLoadingScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

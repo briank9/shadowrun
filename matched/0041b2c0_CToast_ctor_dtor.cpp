@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to remove the small notice (toast) and lets go of its text.
+// NAME: CToast::DestroyInstance
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*) throw();
 extern void* g_allocator;
 void __stdcall Free(void*, void*) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Reacts when an object of a screen gets the focus: shows its help text and plays the sound.
+// NAME: CXUIBaseScene::OnSetFocus
 extern char g_audioHighlightEnabled;   // 0x010ef760
 void Wrap_IfAudioEnabled(const wchar_t* name);
 

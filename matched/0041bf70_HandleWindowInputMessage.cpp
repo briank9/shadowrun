@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Takes a keyboard or mouse message of the game window and passes it on to the menus.
+// NAME: CXUISceneManager::HandleWindowMessage
 typedef struct HWND__* HWND;
 struct RECT { long left, top, right, bottom; };
 extern "C" __declspec(dllimport) int __stdcall GetClientRect(HWND, RECT*);

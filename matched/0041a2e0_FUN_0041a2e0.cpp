@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to create the empty screen.
+// NAME: CSRNullScreen::CreateInstance
 
 typedef long HRESULT;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

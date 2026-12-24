@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to create the screen shown while a log is sent.
+// NAME: CSRUploadingLog::CreateInstance
 // FUN_0041a3e0 (0041a3e0)
 typedef long HRESULT;
 extern "C" void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

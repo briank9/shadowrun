@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the screen before a match with bots with its starting values.
+// NAME: CPreBotMatch::CPreBotMatch
 struct Data {
   struct Z2 { int a, b; Z2() { a = 0; b = 0; } } z1, z2, z3, z4;
   bool b24, b25;

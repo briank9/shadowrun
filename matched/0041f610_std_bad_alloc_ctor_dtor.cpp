@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 0041f5a0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Called by the menu system to create a menu button that leads to another screen.
+// NAME: CSRNavButton::CreateInstance
 #include <new>
 
 extern void* __stdcall Allocate(unsigned, void*);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Called by the menu system to create a menu button.
+// NAME: CSRButton::CreateInstance
 #include <new>
 
 extern void* __stdcall Allocate(unsigned, void*);

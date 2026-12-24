@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the public match preferences; when it is already open, only its forward or backward animation is played.
+// NAME: PreferencesScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

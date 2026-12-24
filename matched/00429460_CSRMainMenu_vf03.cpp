@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the main menu and warns once when the training is not finished.
+// NAME: CSRMainMenu::OnPress
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Timer { double GetPerfCounterSeconds(); };
 extern Timer* g_timer;

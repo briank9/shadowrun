@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows the "press start" text that fits controller or keyboard while the logo screen is drawn.
+// NAME: CSRLogo::OnRender
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

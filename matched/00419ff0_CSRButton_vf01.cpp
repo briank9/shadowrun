@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 00415660
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Menus] Handles the messages of a menu button: the look of the button is read and set here, everything else goes on to the common code.
+// NAME: CSRButton::HandleMessage
 struct CSRBaseButton {
   virtual void vf0(void);
   virtual void vf1(void);

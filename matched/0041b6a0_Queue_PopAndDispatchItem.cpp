@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Takes the next waiting alert out of the queue and shows it.
+// NAME: CXUISceneManager::ShowNextAlert
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern int g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();

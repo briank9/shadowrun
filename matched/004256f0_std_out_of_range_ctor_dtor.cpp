@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xm0_1; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes one entry from a sorted tree and keeps the tree balanced.
+// NAME: Tree_EraseNode_004256f0
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

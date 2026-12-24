@@ -1,5 +1,7 @@
 // STATUS: MATCH (dtor of a class {set<20-byte>, 2 ints, deque<void*>, int, Buf}; body = Reset())
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Destroys the parts of the dedicated server list: its tree, queue and buffer.
+// NAME: ServerListData_Destroy
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

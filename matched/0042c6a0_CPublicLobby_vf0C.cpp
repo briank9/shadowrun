@@ -3,6 +3,8 @@
 // sets a flag in the global object at DAT_011b63d8; otherwise sets DAT_0109ac39. Clears the flag, then forwards to
 // CPrivateLobby::vf0C when *param_3 is 0, else returns 0.
 // FLAGS: /O2 /Gy
+// DOES: [Menus] Leaves the public lobby after the player confirmed it in a message box.
+// NAME: CPublicLobby::OnMessageBoxReturn
 void __cdecl Wrap_ErrCode4();
 void __cdecl Wrap_ErrCode5();
 void __cdecl Wrap_ErrCode1(int code);

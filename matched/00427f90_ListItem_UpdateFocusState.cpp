@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Plays the animation of a spinner for mouse over it, focus or neither.
+// NAME: CXUIBaseSpinner::PlayStateAnimation
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

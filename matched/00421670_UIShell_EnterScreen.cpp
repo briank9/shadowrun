@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the screen shown while a public match is searched; when it is already open, only its forward or backward animation is played.
+// NAME: PublicMatchConnectingScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

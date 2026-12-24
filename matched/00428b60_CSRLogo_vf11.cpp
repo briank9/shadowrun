@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Starts the logo and copyright animation of the first screen and a timer of 5 seconds.
+// NAME: CSRLogo::StartAnimation
 extern bool first, second, third, alternate;
 extern void __stdcall play(void*, int, int, int, int, int);
 extern void __stdcall startTimer(void*, int, int);

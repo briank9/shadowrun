@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to create the settings screen for the controller buttons.
+// NAME: CSettings_Control_Xbox_Buttons::CreateInstance
 // XUI class factory: *ppvObj = 0; new CSettings_XboxButtons (0x174 bytes, game UI heap, ctor may throw -> EH frame);
 // E_OUTOFMEMORY on failure; else store the object handle and hand the instance out.
 typedef long HRESULT;

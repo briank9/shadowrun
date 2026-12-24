@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Tells the parts of a spinner whether the mouse is over it.
+// NAME: CXUIBaseSpinner::ForwardHover
 typedef void* HXUIOBJ;
 typedef void* HXUICLASS;
 long __stdcall XuiElementGetChildById(HXUIOBJ h, const wchar_t* id, HXUIOBJ* out); // 0xb813d2

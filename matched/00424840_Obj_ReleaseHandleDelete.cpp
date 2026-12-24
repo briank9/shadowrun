@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 004247b0
+// DOES: [Core] Destroys an object that holds an array of pairs of shared texts and, when asked, frees its memory.
+// NAME: TextPairsHolder_DeletingDestructor_00424840
 extern void* heap;
 extern void __stdcall Free(void*, void*);
 struct Tag { Tag() {} };

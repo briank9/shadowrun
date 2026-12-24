@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Destroys a record that holds an array of pairs of shared texts.
+// NAME: TextPairsRecord_Destroy_00423fe0
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

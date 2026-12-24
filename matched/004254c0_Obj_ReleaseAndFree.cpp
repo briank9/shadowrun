@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to remove the list of names on the credits screen.
+// NAME: CXUICreditsList::DestroyInstance
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 struct Pair;

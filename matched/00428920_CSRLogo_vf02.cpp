@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the logo screen.
+// NAME: CSRLogo::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

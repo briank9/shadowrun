@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 008df5d0)
+// DOES: [Network] Destroys the record of a dedicated server, or an array of them, and frees the memory when asked.
+// NAME: ServerRecord_DeletingDestructor
 extern "C" void __stdcall FUN_0041c2a0_Free(void* p, void* heap);
 extern "C" void __stdcall FUN_0041c2a0_VecDel(void* p, unsigned int size, unsigned int count, void* dtor);
 extern "C" void FUN_0041c2a0_ElemDtor();

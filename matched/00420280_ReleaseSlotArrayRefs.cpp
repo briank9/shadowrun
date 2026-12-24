@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a range of 336-byte records and lets go of their texts.
+// NAME: Record336_DestroyRange_00420280
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();

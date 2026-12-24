@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Passes a key press of the keyboard on to the menus.
+// NAME: XuiInput_SendKeyboard
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

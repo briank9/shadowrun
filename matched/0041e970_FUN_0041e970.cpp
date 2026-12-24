@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to create the small notice (toast).
+// NAME: CToast::CreateInstance
 // FUNCTION: 0x0041e970
 typedef long HRESULT;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

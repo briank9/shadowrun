@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Loads a screen from its menu file and adds it to the list of loaded screens.
+// NAME: CXUISceneManager::LoadScene
 struct InitData {
     int a;
     int b;

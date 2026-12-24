@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the list of private matches over LIVE; when it is already open, only its forward or backward animation is played.
+// NAME: PrivateMatchLiveScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

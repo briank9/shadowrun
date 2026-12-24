@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Starts the menu system: creates its manager and sets picture size, language and look.
+// NAME: CXUISceneManager::CreateAndStart
 #include <new>
 #include <string.h>
 #pragma intrinsic(memset)

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Destroys the credits screen and, when asked, frees its memory.
+// NAME: CCredits::DeletingDestructor
 extern void *g_allocator, *g_screenAllocator;
 void __stdcall Free(void*, void*) throw();
 struct CCredits;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Goes on in the private lobby after the player answered a message box.
+// NAME: CPrivateLobby::OnMessageBoxReturn
 struct Message { int type; };
 extern bool g_active;
 struct CPrivateLobby {

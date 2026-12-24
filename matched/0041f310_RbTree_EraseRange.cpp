@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes a range of entries from a sorted tree.
+// NAME: Tree_EraseRange_0041f310
 // RbTree_EraseRange: VS2005 std::_Tree::erase(iterator first, iterator last): whole range -> clear();
 // otherwise erase(first++) until last. Returns the iterator through the hidden pointer.
 struct Node {

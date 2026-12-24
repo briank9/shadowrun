@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Destroys the statistics screen.
+// NAME: CStats::~CStats
 struct CSRInGameScene {
     virtual ~CSRInGameScene();
     char pad_4[0x54];

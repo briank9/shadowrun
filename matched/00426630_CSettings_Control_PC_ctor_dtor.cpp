@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Destroys the settings screen for mouse and keyboard.
+// NAME: CSettings_Control_PC::~CSettings_Control_PC
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

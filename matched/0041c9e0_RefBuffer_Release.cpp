@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to remove a menu button that leads to another screen and lets go of its text.
+// NAME: CSRNavButton::DestroyInstance
 // Ref_ReleaseBuffer: destroy helper: delete a holder whose ref-counted string at +8 is released; returns 0.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

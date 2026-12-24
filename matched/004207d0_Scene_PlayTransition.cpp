@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the lobby of a private match; when it is already open, only its forward or backward animation is played.
+// NAME: PrivateLobby_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

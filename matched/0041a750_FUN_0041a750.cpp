@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to create the screen that asks for the kind of connection of a private match.
+// NAME: CPrivateMatch_ConnectionType::CreateInstance
 
 typedef long HRESULT;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

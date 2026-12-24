@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Gives a row of a team list in the lobby its pictures for race and voice.
+// NAME: CTeamListBase::OnGetItemPicture
 struct Roster {
     char pad[0x34e0c];
     int race[2][16];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up a menu field with arrows for choosing a value (spinner).
+// NAME: CXUIBaseSpinner::OnInit
 int __stdcall Class_LookupFieldIfNonNull(const wchar_t* name);
 int __stdcall FUN_00b75b31(int a, int b);
 

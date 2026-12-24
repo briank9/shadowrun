@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xm0_1; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Destroys a tree entry and frees the array inside it.
+// NAME: TreeEntryArray_Destroy_00422c00
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

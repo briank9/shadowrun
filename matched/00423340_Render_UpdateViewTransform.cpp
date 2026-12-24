@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Draws the menus over the finished picture.
+// NAME: CXUISceneManager::Render
 #include <string.h>
 #pragma intrinsic(memset)
 union _LARGE_INTEGER;

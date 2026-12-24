@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Changes to another screen and remembers the way back to the previous one.
+// NAME: CXUISceneManager::SetCurrentScreen
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

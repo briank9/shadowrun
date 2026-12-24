@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Adds an alert to the queue of waiting alerts.
+// NAME: AlertQueue_PushBack
 #include <new>
 struct Command {
     unsigned data[5];

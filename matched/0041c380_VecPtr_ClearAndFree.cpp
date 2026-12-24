@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, dq4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes all entries from a ring-shaped queue and frees its memory.
+// NAME: RingQueue_Destroy_0041c380
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

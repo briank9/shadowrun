@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to create the credits screen.
+// NAME: CCredits::CreateInstance
 // EH frame without a state store: the inline ctor holds a dead call (int z=0; if (z) Foo();) the optimizer drops after the frame is decided.
 // CCredits XUI class factory: *ppvObj = 0; new CCredits (0x70 bytes, UI heap), ctor fully inline.
 typedef long HRESULT;

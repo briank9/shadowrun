@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Starts a match right away when the program was started with that option.
+// NAME: Autostart_StartMatch
 struct State {
     char reserved[0xe9];
     bool enabled;

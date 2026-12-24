@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Menus] Called by the menu system to create the screen for the end of the beta test.
+// NAME: CBetaEnd::CreateInstance
 typedef long HRESULT;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);
 extern void* g_uiHeap;

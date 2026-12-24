@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Passes each menu message for the list of dedicated servers on to the function that handles it.
+// NAME: CXUIDedicatedServerList::HandleMessage
 typedef long HRESULT;
 typedef int BOOL;
 struct XUIMessage {

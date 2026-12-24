@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the screen for voting a player out with its starting values.
+// NAME: VoteKickScene::VoteKickScene
 struct MsgBase {
     char flag;              // +4
     int pad[0x10];

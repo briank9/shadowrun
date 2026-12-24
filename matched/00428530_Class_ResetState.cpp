@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Tells the list when the mouse moves over one of its entries.
+// NAME: CSRListItem::OnMouseOver
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

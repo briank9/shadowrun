@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Closes one loaded screen and takes it off the list.
+// NAME: CXUISceneManager::CloseListedScene
 extern void *g_heap;
 void __stdcall Mem_FreeOrRelease(void *p, void *heap);
 void __stdcall Xui_ApplyFlagsInit(int handle, int flags);

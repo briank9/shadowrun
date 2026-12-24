@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys a range of 24-byte records that hold arrays of pairs of shared texts.
+// NAME: TextPairsRecord_DestroyRange_00425cf0
 #define _SECURE_SCL 0
 #include <vector>
 

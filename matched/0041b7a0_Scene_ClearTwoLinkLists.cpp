@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Forgets all loaded screens in both lists.
+// NAME: CXUISceneManager::ClearSceneLists
 long __stdcall Xui_ApplyFlagsInit(long h, long flags);   // 0xb8173a
 long __stdcall Handle_ValidateAndFinalize(long h);       // 0xb7bd38
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

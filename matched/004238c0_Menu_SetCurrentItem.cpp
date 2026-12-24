@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the box that lies over the current screen, such as a message box.
+// NAME: CXUISceneManager::SetCurrentPopup
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

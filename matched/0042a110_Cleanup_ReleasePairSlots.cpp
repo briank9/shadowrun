@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Clears the selection in both team lists of the lobby.
+// NAME: CSRBaseLobby::ClearTeamSelection
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Passes mouse movement and mouse buttons on to the menus, with the position scaled to the size of the picture.
+// NAME: XuiInput_SendMouse
 // FILLER: the volatile read in the f64 ? f64 : f68 choice is a no-code knob (it keeps the second memory read).
 struct Timer { double GetPerfCounterSeconds(); };   // 0x671f90
 extern Timer* g_126dee8;

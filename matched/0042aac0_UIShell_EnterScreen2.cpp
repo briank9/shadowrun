@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the screen for voting a player out; when it is already open, only its forward or backward animation is played.
+// NAME: VoteKickScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

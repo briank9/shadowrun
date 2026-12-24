@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons of the private lobby: match setup, bots, start of the match and stop of the countdown.
+// NAME: CPrivateLobby::OnPress
 void Lock_Enter();
 void Lock_Leave();
 struct Guard { Guard() { Lock_Enter(); } ~Guard() { Lock_Leave(); } };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the main menu each frame, including the picture of the guide key for the language.
+// NAME: CSRMainMenu::Update
 typedef long HRESULT;
 HRESULT __stdcall XuiElementGetFirstChild(void* h, void** out);
 HRESULT __stdcall XuiElementGetChildById(void* h, const wchar_t* id, void** out);

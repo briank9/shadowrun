@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons that private and public lobby share.
+// NAME: CSRBaseLobby::OnPress
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

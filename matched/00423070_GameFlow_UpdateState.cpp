@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Moves the menus on to the next state of the game: main menu, loading, match or statistics.
+// NAME: CXUISceneManager::EnterNextState
 
 struct VObj {
   virtual void v0();

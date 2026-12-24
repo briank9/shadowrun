@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Called by the menu system to create the list of names on the credits screen.
+// NAME: CXUICreditsList::CreateInstance
 // XUI factory: *ppvObj = 0; new CXUICreditsList (0x18 bytes, inline ctor with a std::vector member -> EH frame kept, state store folded away).
 #define _SECURE_SCL 0
 #include <new>

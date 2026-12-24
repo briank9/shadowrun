@@ -1,4 +1,6 @@
 // STATUS: MATCH (slots.clear() between b24/b25 forces vptr before mov dl,1; CBots sister)
+// DOES: [Menus] Creates the screen for choosing how good the training bots are with its starting values.
+// NAME: CBotTraining::CBotTraining
 struct Z8 { int a[8]; Z8() { a[0]=0; a[1]=0; a[2]=0; a[3]=0; a[4]=0; a[5]=0; a[6]=0; a[7]=0; } };
 struct Pair { int a, b; Pair() : a(4), b(4) {} };
 namespace UI {

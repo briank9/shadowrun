@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink l_vws; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Destroys a record that holds an array of pairs of shared texts.
+// NAME: TextPairsRecord_Destroy_00425a20
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

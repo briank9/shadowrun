@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Handles the buttons that all screens share, such as back, party, guide and select.
+// NAME: CXUIBaseScene::OnPress
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

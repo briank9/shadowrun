@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00924170)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Lets go of a shared text.
+// NAME: SharedString_Release_0041c8c0
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

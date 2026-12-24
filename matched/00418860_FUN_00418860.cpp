@@ -1,4 +1,6 @@
 // STATUS: MATCH (skin state constant is 1, not 2)
+// DOES: [Menus] Loads the look (skin) used by the loading screens.
+// NAME: CXUISceneManager::LoadLoadingSkin
 struct ResourceManager {
     int LoadXuiScenePath(const wchar_t*, const wchar_t*, wchar_t**);
 };

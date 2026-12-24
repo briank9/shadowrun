@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the screen that asks for the kind of connection of a private match; when it is already open, only its forward or backward animation is played.
+// NAME: ConnectionTypeScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

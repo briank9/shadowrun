@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Creates the manager of all menu screens with its starting values.
+// NAME: CXUISceneManager::CXUISceneManager
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

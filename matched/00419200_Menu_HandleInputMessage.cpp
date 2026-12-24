@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Passes the buttons and sticks of the controller on to the menus.
+// NAME: XuiInput_SendController
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

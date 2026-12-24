@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to create the message box.
+// NAME: XUIMessageBox::CreateInstance
 // FUNCTION: 0x0041f8b0
 typedef long HRESULT;
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

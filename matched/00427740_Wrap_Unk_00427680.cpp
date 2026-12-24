@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Memory] Changes the size of a memory block of the menu library and keeps what is in it.
+// NAME: XuiMem_Realloc_00427740
 extern void __stdcall release(void*, unsigned);
 extern void* __stdcall allocate(unsigned, unsigned);
 extern unsigned __stdcall blockSize(void*, unsigned);

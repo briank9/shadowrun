@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to create the settings screen for mouse and keyboard.
+// NAME: CSettings_Control_PC::CreateInstance
 // XUI class factory: *ppvObj = 0; new CSettings_Control_PC (0x20c bytes, game UI heap, ctor may throw -> EH frame);
 // E_OUTOFMEMORY on failure; else store the object handle and hand the instance out.
 typedef long HRESULT;

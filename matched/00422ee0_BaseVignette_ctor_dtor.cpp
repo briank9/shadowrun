@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates the common part of the picture stories with its starting values.
+// NAME: BaseVignette::BaseVignette
 // EH frame w/o state stores: dead call (int z=0; if(z) Foo();) in the body after members with dtors. Base = CXuiBase (non-polymorphic) + CXUIBaseScene as in 004171a0.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_uiHeap;

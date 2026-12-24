@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the main menu.
+// NAME: CSRMainMenu::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

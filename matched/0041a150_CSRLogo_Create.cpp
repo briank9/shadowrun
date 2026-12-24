@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to create the logo screen.
+// NAME: CSRLogo::CreateInstance
 // CSRLogo_Create: XUI class factory: *ppvObj = 0; new CSRLogo (0x78 bytes, game heap, nothrow ctor);
 // E_OUTOFMEMORY on failure; else store the object handle and hand the instance out.
 typedef long HRESULT;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to create the screen that leads to the dedicated servers.
+// NAME: CDedicatedServerGateway::CreateInstance
 // XUI class factory: *ppvObj = 0; new CNetlibKeyPair (0x200 bytes, game UI heap, ctor may throw -> EH frame);
 // E_OUTOFMEMORY on failure; else store the object handle and hand the instance out.
 typedef long HRESULT;

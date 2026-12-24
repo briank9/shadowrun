@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Closes all loaded screens of the second list (loading screens).
+// NAME: CXUISceneManager::UnloadLoadingScenes
 struct Tag { int v; Tag(int x) : v(x) {} };
 int Scene_SwitchWithTransition(Tag a, Tag b, bool flag);
 extern int g_a, g_b;

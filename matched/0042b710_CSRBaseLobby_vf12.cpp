@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Updates the lobby each frame: title, vote screen and the match settings that the host sends to the others.
+// NAME: CSRBaseLobby::Update
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

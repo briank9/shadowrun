@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Destroys the credits screen.
+// NAME: CCredits::~CCredits
 // Owner dtor: vptr, global clear, vector::_Tidy of the member at +0x58 (Destroy range + free buffer, zero pointers).
 extern void* g_heap;                                   // DAT_011e86d8
 extern int g_84b8;                                     // DAT_011e84b8

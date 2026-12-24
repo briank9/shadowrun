@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Adds an alert to the queue, unless the same alert is already shown or waiting.
+// NAME: AlertQueue_PushUnique
 // Queue an XUIAlertCommand into a std::deque unless one with the same id is current or already queued.
 #define _SECURE_SCL 0
 #include <deque>

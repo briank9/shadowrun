@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Makes a screen the active one, which gets the input of the player.
+// NAME: CXUISceneManager::SetActiveScene
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

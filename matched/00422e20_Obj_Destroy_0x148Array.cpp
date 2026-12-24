@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Destroys the list of dedicated servers with all its server records.
+// NAME: CXUIDedicatedServerList::~CXUIDedicatedServerList
 // Non-virtual destructor with an empty body: member dtors in reverse order: +0x48 (out of line 0x422c30,
 // no state), WS +0x34 (state 2), buffer vec +0x18 (state 1), vec of 0x148-byte elements +0x8 (state 0).
 extern void* g_heap;                                  // 0x011e86d8

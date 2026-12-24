@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up a screen: finds the standard buttons and the help texts.
+// NAME: CXUIBaseScene::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets up the public lobby and the text of its team button.
+// NAME: CPublicLobby::OnInit
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

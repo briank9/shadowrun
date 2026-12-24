@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Closes a screen with its return animation, or at once when it has none.
+// NAME: CXUIBaseScene::PlayReturn
 
 void __stdcall Xui_SetStateForElement(void* e);
 void __stdcall Xui_PropagateToChildrenChecked(void* e, int a, int b, int c, int d, int f);

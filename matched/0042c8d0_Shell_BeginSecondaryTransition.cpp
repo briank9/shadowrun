@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the screen for setting up a private match; when it is already open, only its forward or backward animation is played.
+// NAME: PrivateMatchSetupScreen_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

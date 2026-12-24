@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Reacts when an object of the public lobby gets the focus.
+// NAME: CPublicLobby::OnSetFocus
 extern int g_state_109ac48;
 
 struct CLobbyBase {

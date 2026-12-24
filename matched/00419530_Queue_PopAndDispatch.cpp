@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Removes the first waiting alert from the queue.
+// NAME: AlertQueue_PopFront
 struct Item;
 typedef void (__thiscall *DispatchFn)(void* self, int v);
 

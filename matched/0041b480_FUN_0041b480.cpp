@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Called by the menu system to create the screen before a match with bots.
+// NAME: CPreBotMatch::CreateInstance
 // XUI class factory: *ppvObj = 0; new Big (0x260 bytes, UI heap) with the inline CreditsBase init (sister 00426d00);
 // returns E_OUTOFMEMORY on a null allocation, otherwise stores m_hObj and the object and returns 0.
 typedef long HRESULT;
