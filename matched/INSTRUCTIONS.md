@@ -4103,3 +4103,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Second handle resolve that reuses the loaded handle -> read the tag back non-volatile in the first resolve (008647d0). 64-bit id compare in the last loop -> `operator!=` with a volatile read of the handle (00911680).
 - List erase -> iterator by value, `return It(next)` (0063a8c0). Float conversion order -> a user copy constructor on Vec3 (005750d0).
 - OPEN: 005ff970 (8 wrong rows in out/best_y5ff.cpp), 00507d60 (r507.cpp), 00964f70, 00715b30, 00514380, see matched/scratch/hard_mid4/notes.md.
+
+## LESSONS: LARGER GAME FUNCTIONS, THIRD ROUND (Dec 24; 0062a1a0 -> 100%, no filler; 00969100 99.6, 007b59c0 98.9, 0096c5f0 94.9%)
+- x and y swapped through a whole matrix product -> store the offset in natural order (`m[3][0] = offset.x`, then y, then z), no y-first locals (00969100).
+- Matrix products: search with the same accessor for a whole column before tuning single cells (00969100, 0096c5f0).
+- 0.1f and -0.1f loaded in the wrong order -> `static const float kMin = 0.1f;` and `-kMin` (007b59c0).
+- `cvtss2sd xmm,[esp+N]` instead of `movss; cvtps2pd` for a struct passed by address -> `noalias` on the called function. Value reloaded and stored back to the same slot -> a small object in its own closed block and a by-value abs helper. Frame too large with dead `w` stores -> remove a `const V& v = *this` alias inside the helper (0062a1a0).
+- Odd double constants: 1.745329238474369 is `100.0 * 0.017453292f`, 0.08726646192371845 is `5.0 * 0.017453292f` (0062a1a0).
+- OPEN: 006851c0, 006c1570, 00569740, 0096ba50, 0070f0c0, see matched/scratch/hard_round3/notes.md.

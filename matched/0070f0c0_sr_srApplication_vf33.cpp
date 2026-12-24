@@ -1,4 +1,6 @@
 // STATUS: 85.3% g_check countdown uses or ebp,-1/add instead of sub/xor ebp zero register; tail zero register ecx vs ebp; addsd operand roles for old + step.
+// DOES: [App] Renders one frame: updates and draws every player view (split screen) and the shared overlays and intro video, presents it, then measures the frame time and slowly raises or quickly lowers the detail scale to keep the game fast.
+// NAME: sr::Application::RenderFrame
 // Full body through the return at 0x70fc14 includes 2901 bytes.
 // With plain `extern int g_check; if (--g_check <= 0)` the zero register matches, but Finish(0) then joins the ebp zero web (xor ebp at Finish, 71%); with Finish(1) that form is 99.8% (diagnostic only).
 struct CriticalSection { int data[6]; };

@@ -1,14 +1,20 @@
-// STATUS: 98.2% - control flow, frame and the second affine product (Mul2) match; Mul1 commutative operand order (a?1 vs a?0 term first, x/y xmm3/xmm4) still differs. Any edit inside Mul1 or any extra local anywhere flips the whole SSE2 schedule (count-sensitive).
+// STATUS: 99.6% same length; first product (local) matches exactly with plain code, left: x/y term order in one row of the second product (base), x and z column
 // DOES: [Objects] Updates where an attached or carried biped is: stops its controller when needed, copies the world transform of the object it is attached to, or combines its stored rotation and offset with that base transform, and applies the result. Returns true when it moved.
-struct Vec3 { float x, y, z; };
-struct Float3 {
-  float value[3];
-  __forceinline const float& operator[](int i) const { return value[i]; }
+struct Vec3 {
+  float x, y, z;
+  float X() const { return x; } float Y() const { return y; } float Z() const { return z; }
+  const float& operator[](int i) const { return (&x)[i]; }
+  float& operator[](int i) { return (&x)[i]; }
 };
 struct Mat {
-  Float3 rows[4];
-  __forceinline float* operator[](int i) { return rows[i].value; }
-  __forceinline const float* operator[](int i) const { return rows[i].value; }
+  Vec3 m[4];
+  __forceinline void SetPos(float x, float y, float z) { m[3].x = x; m[3].y = y; m[3].z = z; }
+  __forceinline void SetPosV(const Vec3& p) { m[3] = p; }
+  __forceinline float Get(int i, int j) const { return m[i][j]; }
+  __forceinline const float& At(int i, int j) const { return m[i][j]; }
+  __forceinline const Vec3& Row(int i) const { return m[i]; }
+  __forceinline const Vec3& operator[](int i) const { return m[i]; }
+  __forceinline Vec3& operator[](int i) { return m[i]; }
 };
 struct __declspec(align(16)) Matrix : Mat {
   Matrix() {}
@@ -16,42 +22,33 @@ struct __declspec(align(16)) Matrix : Mat {
   void SetRotation(const void* quat);   // 0x505d70
 };
 
-__forceinline float Pad(float a) { float q = a; return q; }
-// Compose the affine transforms column by column. The accessors affect SSE2 scheduling.
-// Two copies so each product can be tuned: Pad(b[0][1]) in Mul2 (0,1) fixes its column-1 load order.
-__forceinline void Mul1(Mat& product, const Mat& a, const Mat& b) {
-    product.rows[0].value[0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
-    product.rows[1].value[0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
-    product.rows[2].value[0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
-    product.rows[3].value[0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + b[3][0];
-
-    product.rows[0].value[1] = a[0][1] * b[1][1] + a[0][0] * b[0][1] + a[0][2] * b[2][1];
-    product[1][1] = a[1][1] * b[1][1] + a[1][0] * b[0][1] + a[1][2] * b[2][1];
-    product.rows[2].value[1] = a[2][1] * b[1][1] + a[2][0] * b[0][1] + a[2][2] * b[2][1];
-    product.rows[3].value[1] = a[3][1] * b[1][1] + a[3][0] * b[0][1] + a[3][2] * b[2][1] + b[3][1];
-
-    product.rows[0].value[2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
-    product.rows[1].value[2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
-    product.rows[2].value[2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
-    product.rows[3].value[2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + b.rows[3][2];
-
+__forceinline void Mul1(Mat& o, const Mat& a, const Mat& b) {
+    o.m[0].x = a.Row(0).x * b.m[0].x + a.m[0].y * b.m[1].x + a.m[0].z * b.m[2].x;
+    o.m[1].x = a.Row(1).x * b.m[0].x + a.m[1].y * b.m[1].x + a.m[1].z * b.m[2].x;
+    o.m[2].x = a.Row(2).x * b.m[0].x + a.m[2].y * b.m[1].x + a.m[2].z * b.m[2].x;
+    o.m[3].x = a.Row(3).x * b.m[0].x + a.m[3].y * b.m[1].x + a.m[3].z * b.m[2].x + b[3][0];
+    o.m[0].y = a[0].x * b.m[0].y + a.m[0].y * b.m[1].y + a.m[0].z * b.m[2].y;
+    o.m[1].y = a[1].x * b.m[0].y + a.m[1].y * b.m[1].y + a.m[1].z * b.m[2].y;
+    o.m[2].y = a[2].x * b.m[0].y + a.m[2].y * b.m[1].y + a.m[2].z * b.m[2].y;
+    o.m[3].y = a[3].x * b.m[0].y + a.m[3].y * b.m[1].y + a.m[3].z * b.m[2].y + b[3][1];
+    o.m[0].z = a.Row(0).x * b.m[0].z + a.m[0].y * b.m[1].z + a.m[0].z * b.m[2].z;
+    o.m[1].z = a.Row(1).x * b.m[0].z + a.m[1].y * b.m[1].z + a.m[1].z * b.m[2].z;
+    o.m[2].z = a.Row(2).x * b.m[0].z + a.m[2].y * b.m[1].z + a.m[2].z * b.m[2].z;
+    o.m[3].z = a.Row(3).x * b.m[0].z + a.m[3].y * b.m[1].z + a.m[3].z * b.m[2].z + b[3][2];
 }
-__forceinline void Mul2(Mat& product, const Mat& a, const Mat& b) {
-    product.rows[0].value[0] = a[0][0] * b[0][0] + a[0][1] * b[1][0] + a[0][2] * b[2][0];
-    product.rows[1].value[0] = a[1][0] * b[0][0] + a[1][1] * b[1][0] + a[1][2] * b[2][0];
-    product.rows[2].value[0] = a[2][0] * b[0][0] + a[2][1] * b[1][0] + a[2][2] * b[2][0];
-    product.rows[3].value[0] = a[3][0] * b[0][0] + a[3][1] * b[1][0] + a[3][2] * b[2][0] + b[3][0];
-
-    product.rows[0].value[1] = a[0][1] * b[1][1] + a[0][0] * Pad(b[0][1]) + a[0][2] * b[2][1];
-    product[1][1] = a[1][1] * b[1][1] + a[1][0] * b[0][1] + a[1][2] * b[2][1];
-    product.rows[2].value[1] = a[2][1] * b[1][1] + a[2][0] * b[0][1] + a[2][2] * b[2][1];
-    product.rows[3].value[1] = a[3][1] * b[1][1] + a[3][0] * b[0][1] + a[3][2] * b[2][1] + b[3][1];
-
-    product.rows[0].value[2] = a[0][0] * b[0][2] + a[0][1] * b[1][2] + a[0][2] * b[2][2];
-    product.rows[1].value[2] = a[1][0] * b[0][2] + a[1][1] * b[1][2] + a[1][2] * b[2][2];
-    product.rows[2].value[2] = a[2][0] * b[0][2] + a[2][1] * b[1][2] + a[2][2] * b[2][2];
-    product.rows[3].value[2] = a[3][0] * b[0][2] + a[3][1] * b[1][2] + a[3][2] * b[2][2] + b.rows[3][2];
-
+__forceinline void Mul2(Mat& o, const Mat& a, const Mat& b) {
+    o.m[0].x = a[0].x * b[0].x + a.m[0].y * b[1].x + a.Get(0, 2) * b[2].x;
+    o.m[1].x = a[1].x * b[0].x + a.m[1].y * b[1].x + a.Get(1, 2) * b[2].x;
+    o.m[2].x = a[2].x * b[0].x + a.m[2].y * b[1].x + a.Get(2, 2) * b[2].x;
+    o.m[3].x = a[3].x * b[0].x + a.m[3].y * b[1].x + a.Get(3, 2) * b[2].x + b.m[3][0];
+    o.m[0].y = a[0].X() * b.m[0].Y() + a[0].Y() * b[1].y + a[0].Z() * b[2][1];
+    o.m[1].y = a[1].X() * b.m[0].Y() + a[1].Y() * b[1].y + a[1].Z() * b[2][1];
+    o.m[2].y = a[2].X() * b.m[0].Y() + a[2].Y() * b[1].y + a[2].Z() * b[2][1];
+    o.m[3].y = a[3].X() * b.m[0].Y() + a[3].Y() * b[1].y + a[3].Z() * b[2][1] + b.m[3][1];
+    { float& e = o.m[0].z; e = a.m[0].X() * b.Get(0, 2) + a.m[0].Y() * b[1][2] + a.Get(0, 2) * b.Row(2)[2]; }
+    { float& e = o.m[1].z; e = a.m[1].X() * b.Get(0, 2) + a.m[1].Y() * b[1][2] + a.Get(1, 2) * b.Row(2)[2]; }
+    { float& e = o.m[2].z; e = a.m[2].X() * b.Get(0, 2) + a.m[2].Y() * b[1][2] + a.Get(2, 2) * b.Row(2)[2]; }
+    { float& e = o.m[3].z; e = a.m[3].X() * b.Get(0, 2) + a.m[3].Y() * b[1][2] + a.Get(3, 2) * b.Row(2)[2] + b.m[3][2]; }
 }
 
 struct MatM : Mat {
@@ -178,13 +175,11 @@ bool Biped::vf59(const Arg* arg)
     Matrix m;
     m.SetRotation(quat);
     Matrix t;
-    const float y = offset.y;
-    const float x = offset.x;
-    m[3][1] = y;
-    m[3][0] = x;
+    m[3][0] = offset.x;
+    m[3][1] = offset.y;
     m[3][2] = offset.z;
-    Mul1(t, m, local);
-    Mul2(m, t, base);
+    { const Mat& l = local; Mul1(t, m, l); }
+    { const Mat& l = base; Mul2(m, t, l); }
     ((Adept::Entity*)this)->vf25(&m, 0);
     moved = true;
   }
