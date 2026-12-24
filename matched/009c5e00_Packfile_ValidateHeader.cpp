@@ -1,3 +1,4 @@
+// OLD VERSION, kept for reference, do not work on it: matched/009c5e00_Wwise_Packfile_ValidateHeader.cpp matches 100%.
 // FUNCTION: 009c5e00
 // FLAGS: /O2 /Gy
 // COMPILER: 1310

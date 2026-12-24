@@ -1,3 +1,4 @@
+// OLD VERSION, kept for reference, do not work on it: matched/00995690_Wwise_Session_UpdateMemberStatus.cpp matches 100%.
 // STATUS: 98.9% Wwise cl 1310 (633/633 bytes); 7-insn eax/ecx/edx reg swap at 1b8..1cc
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
@@ -250,3 +251,4 @@ void SessionMgr::Session_UpdateMemberStatus(unsigned long ulKey, unsigned long u
 
     LeaveCriticalSection(pCS);
 }
+// DOES: [Audio] For a playing sound that continues later (for example the next track of a playlist): builds a new continue action from the given parameters, copies the timing of the waiting one with the same key, and queues the new action in its place.

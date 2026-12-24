@@ -1,3 +1,4 @@
+// OLD VERSION, kept for reference, do not work on it: matched/00708090_Array_Assign_0x6c.cpp matches 100%.
 // STATUS: 9.1% partial
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 struct AllocDesc { int x; };

@@ -1,3 +1,4 @@
+// OLD VERSION, kept for reference, do not work on it: matched/009be130_Wwise__Queue_ReinsertLocked.cpp matches 100%.
 // STATUS: 19.4% (206/217B; bitfield altKey pattern differs from original not/and/or sequence)
 // COMPILER: 1310
 // FLAGS: /O2 /Gy

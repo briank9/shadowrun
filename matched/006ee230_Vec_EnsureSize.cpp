@@ -1,3 +1,4 @@
+// OLD VERSION, kept for reference, do not work on it: matched/006ee230_Vec_SetSize.cpp matches 100%.
 // STATUS: 16.8% partial
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

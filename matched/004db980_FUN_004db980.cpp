@@ -1,3 +1,4 @@
+// OLD VERSION, kept for reference, do not work on it: matched/004db980_Vec3_ScaleInv.cpp matches 100%.
 // FUNCTION: 004db980
 // NAME: FUN_004db980
 // SIZE: 103

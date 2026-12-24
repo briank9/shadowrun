@@ -1,3 +1,4 @@
+// OLD VERSION, kept for reference, do not work on it: matched/00456a60_FUN_00456a60.cpp matches 100%.
 // STATUS: 47.1% - bool member: Test() gate then Target::Do(...) == -1; the original returns through a shared sete tail with eax as the flag; ours uses setne/cmp directly (64 bytes)
 // FUNCTION: 00456a60
 struct Sub34 { bool Test(); };

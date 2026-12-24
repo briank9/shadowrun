@@ -1,3 +1,4 @@
+// OLD VERSION, kept for reference, do not work on it: matched/00ad3340_hk_00ad3340.cpp matches 100%.
 // STATUS: 16.6%
 // FLAGS: /O2 /Gy
 // FUNCTION: 00ad3340 ?hk_00ad3340@Foo_00ad3340@Havok@@QAEXHHPAMH0H@Z

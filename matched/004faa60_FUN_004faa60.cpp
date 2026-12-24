@@ -1,3 +1,4 @@
+// OLD VERSION, kept for reference, do not work on it: matched/004faa60_Vec3_Cross.cpp matches 100%.
 // STATUS: 89.2% cross-product component; register assignment of params differs
 struct V3d { float x, y, z; };
 

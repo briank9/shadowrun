@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Audio] Tells whether any value stored under an id in the hash table, or in its chain of child nodes, also occurs in a given list.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 struct EntryNode {
