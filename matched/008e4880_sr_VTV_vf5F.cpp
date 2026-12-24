@@ -100,12 +100,12 @@ struct Matrix {
         copy.m[0][0] = (*this)(0, 0);
         copy.m[0][1] = (*this)(0, 1);
         copy.m[0][2] = (*this)(0, 2);
-        PIN_(copy.m[1][0]) = (*this)(1, 0);
+        PIN_(copy.m[1][0]) = (*this)(1, 0);   // FILLER: reference copy that emits no code; keeps the store order
         copy.m[1][1] = (*this)(1, 1);
         copy.m[1][2] = (*this)(1, 2);
         copy.SetRow(2, m[2]);
         copy.SetRow(3, m[3]);
-        float* d = J_(&m[0][0]);
+        float* d = J_(&m[0][0]);   // FILLER: x ? x : x emits no code; keeps the address in its register
         const float* s = &copy.m[0][0];
         d[0] = s[0];
         d[1] = s[3];
