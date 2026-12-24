@@ -95,9 +95,14 @@ def cache_path(p):
     return os.path.join(CACHE, f'{os.path.basename(p)}.{fhash(p)}.tsv')
 
 
+def is_cached(p):
+    c = cache_path(p)      # a failed compile is tried again: the cause may have been the setup, not the file
+    return os.path.exists(c) and 'COMPILE FAILED' not in open(c, errors='replace').read(200)
+
+
 def run_compile(files, per, jobs):
     os.makedirs(CACHE, exist_ok=True)
-    todo = [p for p in files if not os.path.exists(cache_path(p))]
+    todo = [p for p in files if not is_cached(p)]
     print(f'{len(files)} files, {len(files) - len(todo)} cached, {len(todo)} to compile', file=sys.stderr)
     if not todo: return
     pe, table = PE(EXE), load_funcs()

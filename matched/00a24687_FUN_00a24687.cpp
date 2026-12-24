@@ -1,5 +1,9 @@
-// STATUS: 96.7% all code and table contents equal; differs only by 38 alignment bytes our cl puts before jump tables (original built by an older cl); real size 72450
+// STATUS: MATCH
+// DOES: [Core] Gives the name of a DirectX or Windows error code as wide text, for example E_OUTOFMEMORY.
+// NAME: DXGetErrorString9W
+// COMPILER: 4035
 // FLAGS: /O1 /Oy- /Gy /hotpatch
+typedef unsigned short wchar_t;
 // DXGetErrorString9W (name is a guess) from the DirectX SDK error library (dxerr): HRESULT -> constant name.
 // Generated from the original switch tables by matched/scratch/big_2742b_gen.py (which see for the decoder).
 // FUNCTION: 00a24687

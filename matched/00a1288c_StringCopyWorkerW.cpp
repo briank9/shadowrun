@@ -1,6 +1,8 @@
-// STATUS: 94.1% only movzx-vs-mov cx and cmp [cch],1 vs 0 differ (strsafe StringCopyWorkerW)
-// FLAGS: /O1 /Oy- /hotpatch /Gy
-typedef wchar_t wchar;
+// STATUS: MATCH
+// DOES: [Core] Copies a wide text into a buffer of limited size and reports when it did not fit.
+// COMPILER: 4035
+// FLAGS: /O1 /Oy- /Gy /hotpatch
+typedef unsigned short wchar;
 // FUNCTION: 00a1288c
 long __stdcall StringCopyWorkerW(wchar* pszDest, size_t cchDest, const wchar* pszSrc) {
   long hr = 0;
@@ -11,7 +13,7 @@ long __stdcall StringCopyWorkerW(wchar* pszDest, size_t cchDest, const wchar* ps
       *pszDest++ = *pszSrc++;
       --cchDest;
     }
-    if (cchDest < 1) {
+    if (cchDest == 0) {
       pszDest--;
       hr = 0x8007007a;
     }

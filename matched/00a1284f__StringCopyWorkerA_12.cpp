@@ -1,5 +1,7 @@
-// STATUS: 67.2% original compares the count against a literal 0 after the loop (ours reuses the zero in eax)
-// FLAGS: /O1 /Oy- /hotpatch /Gy
+// STATUS: MATCH
+// DOES: [Core] Copies a text into a buffer of limited size and reports when it did not fit.
+// COMPILER: 4035
+// FLAGS: /O1 /Oy- /Gy /hotpatch
 
 // FUNCTION: 00a1284f
 long __stdcall _StringCopyWorkerA_12(char* pszDest, unsigned int cchDest, const char* pszSrc) {

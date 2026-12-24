@@ -27,7 +27,7 @@ import argparse, difflib, json, os, re, shutil, subprocess, sys, uuid
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from check import parse, next_start, DEFAULT_FLAGS, EXE, compiler_of, RTM_VCVARS, VC71_VCVARS   # noqa: E402
+from check import parse, next_start, DEFAULT_FLAGS, EXE, compiler_of, RTM_VCVARS, VC71_VCVARS, DDK_VCVARS   # noqa: E402
 from compare import load_funcs, find_orig, trim, score        # noqa: E402
 from pecoff import PE, COFF                                  # noqa: E402
 from info import disasm_exe, disasm_obj                       # noqa: E402
@@ -46,14 +46,14 @@ def apply_edits(base, edits):
 def compile_many(srcs, flags, timeout):
     """compile several .cpp files with one cl call per compiler; -> {src path: obj path or None}. Uses cl2005.py's
     settings (VM, exchange folder; and its SYSTEM/UNC mode when a local cl2005.py defines XCHG_UNC). Each source's
-    `// COMPILER: RTM` / `// COMPILER: 1310` header picks the vcvars, like check.py (before 2026-12-22 every file
+    `// COMPILER: RTM` / `1310` / `4035` header picks the vcvars, like check.py (before 2026-12-22 every file
     here was compiled with VS2005 SP1, so 1310/RTM variants were scored with the wrong compiler)."""
     groups = {}
     for s in srcs:
         groups.setdefault(compiler_of(s), []).append(s)
     out = {}
     for comp, g in groups.items():
-        vcv = VC71_VCVARS if comp == '1310' else RTM_VCVARS if comp == 'RTM' else cl2005.VCVARS
+        vcv = {'1310': VC71_VCVARS, 'RTM': RTM_VCVARS, '4035': DDK_VCVARS}.get(comp, cl2005.VCVARS)
         out.update(_compile_many(g, flags, timeout, vcv))
     return out
 

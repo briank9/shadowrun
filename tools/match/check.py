@@ -12,6 +12,8 @@ Optional, only for code that was built with VS2005 RTM instead of SP1 (needs RTM
     // COMPILER: RTM
 Or, for code built with VS .NET 2003 (cl 13.10; needs the Visual C++ Toolkit 2003, see SR_VCVARS_1310):
     // COMPILER: 1310
+Or, for the few DirectX functions that start with `mov edi,edi` (cl 13.10.4035 with /hotpatch, see SR_VCVARS_4035):
+    // COMPILER: 4035
 Prints a score per function; on a mismatch, prints our asm and the original asm side by side.
 Exit status 0 when every claimed function is a 100% byte match.
 """
@@ -52,9 +54,13 @@ RTM_VCVARS = os.environ.get('SR_VCVARS_RTM', r'C:\vc8rtm\vcvars_rtm.bat')
 # (prebuilt third-party libs, e.g. Wwise). VM: Visual C++ Toolkit 2003 extracted at build 13.10.3077, the exact build in the exe.
 VC71_VCVARS = os.environ.get('SR_VCVARS_1310', r'C:\Program Files (x86)\Microsoft Visual C++ Toolkit 2003 (3077)\vcvars32.bat')
 
+# `// COMPILER: 4035` = cl 13.10.4035 from the Windows Server 2003 SP1 DDK (3790.1830): the same compiler generation, but
+# it honours /hotpatch. Only for the DirectX error text functions at 0xa1284f-0xa38e72.
+DDK_VCVARS = os.environ.get('SR_VCVARS_4035', r'C:\Program Files (x86)\Microsoft Visual C++ 13.10.4035 (2003 SP1 DDK)\vcvars32.bat')
+
 def compiler_of(src):
     for l in open(src, errors='replace'):
-        m = re.match(r'\s*//\s*COMPILER:\s*(RTM|1310)\b', l)
+        m = re.match(r'\s*//\s*COMPILER:\s*(RTM|1310|4035)\b', l)
         if m: return m.group(1)
     return None
 
@@ -65,13 +71,15 @@ def wants_rtm(src):
 
 def compile_rtm(src, out, flags):
     """cl2005.py in its own process, so that SR_VCVARS is different without affecting other threads"""
-    vcv = VC71_VCVARS if compiler_of(src) == '1310' else RTM_VCVARS
+    vcv = {'1310': VC71_VCVARS, '4035': DDK_VCVARS}.get(compiler_of(src), RTM_VCVARS)
     r = subprocess.run([sys.executable, '-I', os.path.join(HERE, 'cl2005.py'), src, '-o', out, '--', *flags],
                        capture_output=True, text=True, errors='replace', env={**os.environ, 'SR_VCVARS': vcv})
     if r.returncode == 0 and os.path.exists(out): return 0, out
     print((r.stdout + r.stderr).strip())
     if compiler_of(src) == '1310':
         print(f'(this source needs VS .NET 2003 / Visual C++ Toolkit 2003, cl 13.10.3077: {VC71_VCVARS}; set SR_VCVARS_1310 if yours is somewhere else)')
+    elif compiler_of(src) == '4035':
+        print(f'(this source needs cl 13.10.4035 from the Windows Server 2003 SP1 DDK: {DDK_VCVARS}; set SR_VCVARS_4035 if yours is somewhere else)')
     else:
         print(f'(this source needs VS2005 RTM: {RTM_VCVARS}; set SR_VCVARS_RTM if yours is somewhere else)')
     return 1, None

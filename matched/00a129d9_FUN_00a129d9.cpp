@@ -1,4 +1,7 @@
-// STATUS: 28.2% check.py compares only Ghidra's 20572 bytes (real size 72878; 96.8% over that). All code and table contents equal; differs only by 34 alignment bytes our cl puts before jump tables (original built by an older cl)
+// STATUS: MATCH
+// DOES: [Core] Gives the name of a DirectX or Windows error code as text, for example E_OUTOFMEMORY.
+// NAME: DXGetErrorString9A
+// COMPILER: 4035
 // FLAGS: /O1 /Oy- /Gy /hotpatch
 // DXGetErrorString9A (name is a guess) from the DirectX SDK error library (dxerr): HRESULT -> constant name.
 // Generated from the original switch tables by matched/scratch/big_2742b_gen.py (which see for the decoder).

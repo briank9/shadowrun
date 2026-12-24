@@ -1,5 +1,9 @@
-// STATUS: 98.2% all code bytes and table contents equal; only jump-table alignment padding differs (our cl 14 pads, original has none). cl 13.10.3077 gives no padding but has no /hotpatch (mov edi,edi missing, 27.1%): needs VS2003 SP1 cl
+// STATUS: MATCH
+// DOES: [Core] Gives the explanation of a DirectX error code as wide text.
+// NAME: DXGetErrorDescription9W
+// COMPILER: 4035
 // FLAGS: /O1 /Oy- /Gy /hotpatch
+typedef unsigned short wchar_t;
 // DXGetErrorDescription9W (name is a guess) from the DirectX SDK error library (dxerr): HRESULT -> description.
 // Generated from the original switch tables by matched/scratch/retry2_158_extract.py + retry2_158_gen.py.
 // FUNCTION: 00a38e72

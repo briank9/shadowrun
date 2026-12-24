@@ -4236,3 +4236,14 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Handle lists: a real `std::list` of a one-pointer class, as in 0087b8a0 (0087ba80).
 - Vector members read straight from memory after a call -> the small callee's body must be visible in the file as `__declspec(noinline)` (00865100).
 - OPEN: 007c5cc0, 00865100, 005f55a0, 00999680, 004dd040, 009d0190, 009f5660, 00657ba0; hardly tried: 004c9bd0, 009d7f00. See matched/scratch/hard_fresh1/notes.md.
+
+## LESSONS: DIRECTX ERROR TEXTS (Dec 24; 00a129d9, 00a24687, 00a36189, 00a38e72, 00a1284f, 00a1288c -> 100%, 168 KB)
+- Functions at 0xa1284f-0xa38e72 start with `mov edi,edi`: built with cl 13.10.4035 and /hotpatch (Windows Server 2003 SP1 DDK, see CONTRIBUTING.md). Tag: `// COMPILER: 4035`, `// FLAGS: /O1 /Oy- /Gy /hotpatch`.
+- cl 13.10.3077 accepts /hotpatch but ignores it; cl 14 adds alignment bytes before jump tables. "Only the padding differs" can therefore mean a wrong compiler version, not a dead end: compare with the build numbers in the exe's Rich header.
+- Text and wide text versions of a function share one source: convert the one that matches (00a38e72 -> 00a36189), then run constcheck.py; the strings can differ in single letters.
+
+## LESSONS: WRONG STACK SLOTS (Dec 24; 00746200, 008b3970 -> 100%, no filler)
+- String release without a reload (`mov esi,[s]; test; je; add esi,-4; push esi`): the function that takes the strings by reference (here `operator+`, 0x46a2d0) needs a visible `__declspec(noinline)` body; `noalias` is no substitute (form from 004e7b90).
+- Array resize code: copy the classes from a matched function on the same list type (008b3970 used 008b3790). `operator new[]` must be an outside function, and the check is `n > arr.Capacity()` through an accessor (97.0 -> 100).
+- Tested without effect: a volatile read of the log pointer in a `__forceinline` accessor (0072d680); 0 to 33 extra declarations (11 of 12 functions).
+- OPEN: 007b2e90 (best lead: loop body in an inline `Check(..., const float&, const float&)`), 006f3be0, 008f23a0, 00709ad0, 005da810, 0072d680, 008befb0, 00815ad0, 0054d0f0, 006df570. See matched/scratch/hard_slots3/notes.md.

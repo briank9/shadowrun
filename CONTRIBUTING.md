@@ -71,6 +71,11 @@ something, sign in, or run an installer. Go one step at a time and confirm each 
   at its vcvars32.bat (default `C:\Program Files (x86)\Microsoft Visual C++ Toolkit 2003 (3077)\vcvars32.bat`). The
   Toolkit installer refuses to install over an older Toolkit: ask the maintainer how to extract it. Without it, skip
   `Wwise` functions.
+- **Optional, for the DirectX error texts** (0xa1284f-0xa38e72, functions that start with `mov edi,edi`): files with
+  `// COMPILER: 4035` need cl **13.10.4035**. It is in the Windows Server 2003 SP1 DDK, build 3790.1830, free from Microsoft:
+  `https://download.microsoft.com/download/9/0/f/90f019ac-8243-48d3-91cf-81fc4093ecfd/1830_usa_ddk.iso`. Install the DDK, or
+  only copy the files out of `common/X86dBINS.cab` (its `.inf` lists the real names). Point `SR_VCVARS_4035` at a .bat file
+  that puts the folder with that `cl.exe` first in PATH. Without it, skip these few functions.
 - **Havok reference**: headers of Havok 5.1 are in `ref/havok-5.1/` (read its README for the 4.5 name mapping).
 - **Check the compiler version**: run `cl` in a VS2005 command prompt and read the version number.
   `14.00.50727.762` is SP1: all set. `14.00.50727.42` is RTM: install Visual Studio 2005 Service Pack 1. Before
