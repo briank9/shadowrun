@@ -4385,3 +4385,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Last resort, only for a full match: scan one equal-arms use at every line for every variable, keep the best, scan again on top of it (`scan.py` in matched/scratch/hard_big6; this finished 00884ba0). Label each one as FILLER.
 - A visible callee body is worth one try per callee, not more: of about 30 tried here one helped, and five made it worse (then the original did not see that body).
 - Next steps and drafts: matched/scratch/hard_big6/notes.md. 008f55a0 has only 22 wrong rows at 62.4%.
+
+## LESSONS: LARGE HAVOK FUNCTIONS, USED LOCALS INSTEAD OF PADS (Dec 24; 00af0870, 4472 bytes, 79.2 -> 100% with 10 fillers)
+- Rows `fld st0; fmul [m]` against `fld [m]; fmul st1` that nothing at that spot flips: the number of USED float locals earlier in the function decides, even in other switch cases. Write `pos0 = v(1) + v(2)` as `{ float u = v(1); float w = v(2); pos0 = u + w; }` and search all such statements together. In 00af0870 and 00b15a80 this replaced most pads.
+- Two rows of an inlined `mul4` that are never right together: vary the access per component in the shared helper. 00af0870 uses `(*this)(0) = s * x; y = s * y; z = s * z; w = s * w;` (18 of the 256 mixes match).
+- Every initialised reference or local shifts the inlined helpers after it, with period 8 (some rows 32). Unused uninitialised locals do not count.
+- `cmp [eax],0` before a filter call is `if (filter && !inlineMember(...)) return;`. The member (`isCollisionEnabledFor`) also gave the right frame.
+- Never run two searches with the same TMPD: the results get mixed.
+- Next: 00b15a80 has a draft with 6 wrong rows; the 0x53 id block and the pop order exclude each other in about 4,000 forms. Drafts and scripts: matched/scratch/hard_havok6/dec24/notes.md.

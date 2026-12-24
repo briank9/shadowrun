@@ -1,9 +1,17 @@
-// STATUS: 79.2% plain Havok vector helpers; structure, frame, switch, calls and most x87 code match; left: operand loads in the scale mul4 and two interpolations, the grouping of the 4-byte id sum, hkBool filter test via [eax] (4476 vs 4472 B)
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT /GS-
 // DOES: [Physics] Runs the bytecode of a mesh bounding tree (MOPP) for a long ray: cuts the ray at each split plane, follows the parts that can be hit, and casts the ray against every shape it reaches.
 // hkpMoppLongRayVirtualMachine::queryRayOnTree (MOPP ray virtual machine, x87 Havok)
 
+// FILLER: helpers without code, see the marked lines below.
+__forceinline void P3() { const char& u0 = *(const char*)0; const char& u1 = *(const char*)0; const char& u2 = *(const char*)0; }
+__forceinline void P4() { const char& u0 = *(const char*)0; const char& u1 = *(const char*)0; const char& u2 = *(const char*)0; const char& u3 = *(const char*)0; }
+__forceinline void P5() { const char& u0 = *(const char*)0; const char& u1 = *(const char*)0; const char& u2 = *(const char*)0; const char& u3 = *(const char*)0; const char& u4 = *(const char*)0; }
+__forceinline void P6() { const char& u0 = *(const char*)0; const char& u1 = *(const char*)0; const char& u2 = *(const char*)0; const char& u3 = *(const char*)0; const char& u4 = *(const char*)0; const char& u5 = *(const char*)0; }
+__forceinline void P7() { const char& u0 = *(const char*)0; const char& u1 = *(const char*)0; const char& u2 = *(const char*)0; const char& u3 = *(const char*)0; const char& u4 = *(const char*)0; const char& u5 = *(const char*)0; const char& u6 = *(const char*)0; }
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 typedef float hkReal;
+typedef float hkSimdReal;
 typedef unsigned int hkUint32;
 
 struct __declspec(align(16)) hkVector4 {
@@ -13,12 +21,11 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
   __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
   __forceinline void sub4(const hkVector4& a) { x -= a.x; y -= a.y; z -= a.z; w -= a.w; }
-  __forceinline void mul4(hkReal rs) { hkReal s = rs; x *= s; y *= s; z *= s; w *= s; }
+  __forceinline void mul4(hkSimdReal rs) { hkReal s = hkReal(rs); x = s * (*this)(0); y = s * (*this)(1); z = s * z; w = s * (*this)(3); }
   __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
   __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
-  __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkReal rt) { hkReal t = rt; hkReal s = 1.0f - t;
-    hkVector4& d = *this; d(0) = s * v0(0) + t * v1(0); d(1) = s * v0(1) + t * v1(1); d(2) = s * v0(2) + t * v1(2); d(3) = s * v0(3) + t * v1(3);
-  }
+  __forceinline void setInterpolate4(const hkVector4& v0, const hkVector4& v1, hkSimdReal rt) { hkReal t = hkReal(rt); hkReal s = 1.0f - t;
+    hkVector4& d = *this; d(0) = s * v0(0) + t * v1(0); d(1) = s * v0(1) + t * v1(1); d(2) = s * v0(2) + t * v1(2); d(3) = s * v0(3) + t * v1(3); }
 };
 
 struct hkBool {
@@ -135,6 +142,7 @@ struct hkpMoppLongRayVirtualMachine {
   const hkpShapeContainer* m_collection;
 
   void queryRayOnTree(const QueryInt* query, const unsigned char* PC, QueryFloat* const fQuery, int chunkId);
+  __forceinline bool isCollisionEnabledFor(const hkpShape& s, unsigned int k) const { return m_input.m_rayShapeCollectionFilter->isCollisionEnabled(m_input, s, m_collection, k); }
 };
 
 // FUNCTION: 00af0870
@@ -163,61 +171,61 @@ void hkpMoppLongRayVirtualMachine::queryRayOnTree(const QueryInt* query, const u
       lo = (hkReal)(int)(PC[2] * 2);
       pos0 = fQuery->m_rayEnds[0](1) + fQuery->m_rayEnds[0](2);
       pos1 = fQuery->m_rayEnds[1](1) + fQuery->m_rayEnds[1](2);
-      break;
+      goto cutRight;
     case 0x14:
       hi = (hkReal)(int)(PC[1] * 2 - 255);
       lo = (hkReal)(int)(PC[2] * 2 - 255);
-      pos0 = fQuery->m_rayEnds[0](1) - fQuery->m_rayEnds[0](2);
-      pos1 = fQuery->m_rayEnds[1](1) - fQuery->m_rayEnds[1](2);
-      break;
+      { hkReal u = fQuery->m_rayEnds[0](1); hkReal v = fQuery->m_rayEnds[0](2); pos0 = u - v; }
+      { hkReal u = fQuery->m_rayEnds[1](1); hkReal v = fQuery->m_rayEnds[1](2); pos1 = u - v; }
+      goto cutRight;
     case 0x15:
       hi = (hkReal)(int)(PC[1] * 2);
       lo = (hkReal)(int)(PC[2] * 2);
-      pos0 = fQuery->m_rayEnds[0](0) + fQuery->m_rayEnds[0](2);
-      pos1 = fQuery->m_rayEnds[1](0) + fQuery->m_rayEnds[1](2);
-      break;
+      { hkReal u = fQuery->m_rayEnds[0](0); hkReal v = fQuery->m_rayEnds[0](2); pos0 = u + v; }
+      { hkReal u = fQuery->m_rayEnds[1](0); pos1 = u + fQuery->m_rayEnds[1](2); }
+      goto cutRight;
     case 0x16:
       hi = (hkReal)(int)(PC[1] * 2 - 255);
       lo = (hkReal)(int)(PC[2] * 2 - 255);
       pos0 = fQuery->m_rayEnds[0](0) - fQuery->m_rayEnds[0](2);
       pos1 = fQuery->m_rayEnds[1](0) - fQuery->m_rayEnds[1](2);
-      break;
+      goto cutRight;
     case 0x17:
       hi = (hkReal)(int)(PC[1] * 2);
       lo = (hkReal)(int)(PC[2] * 2);
       pos0 = fQuery->m_rayEnds[0](0) + fQuery->m_rayEnds[0](1);
-      pos1 = fQuery->m_rayEnds[1](0) + fQuery->m_rayEnds[1](1);
-      break;
+      { hkReal u = fQuery->m_rayEnds[1](0); hkReal v = fQuery->m_rayEnds[1](1); pos1 = u + v; }
+      goto cutRight;
     case 0x18:
-      hi = (hkReal)(int)(PC[1] * 2 - 255);
+      { int iv = (PC[1] * 2 - 255); hi = (hkReal)iv; }
       lo = (hkReal)(int)(PC[2] * 2 - 255);
-      pos0 = fQuery->m_rayEnds[0](0) - fQuery->m_rayEnds[0](1);
-      pos1 = fQuery->m_rayEnds[1](0) - fQuery->m_rayEnds[1](1);
-      break;
+      { hkReal u = fQuery->m_rayEnds[0](0); hkReal v = fQuery->m_rayEnds[0](1); pos0 = u - v; }
+      { hkReal u = fQuery->m_rayEnds[1](0); hkReal v = fQuery->m_rayEnds[1](1); pos1 = u - v; }
+      goto cutRight;
     case 0x19:
-      hi = (hkReal)(int)(PC[1] * 3);
+      { hkReal fv = (hkReal)(int)((PC[1] * 3)); hi = fv; }
       lo = (hkReal)(int)(PC[2] * 3);
-      pos0 = fQuery->m_rayEnds[0](0) + fQuery->m_rayEnds[0](1) + fQuery->m_rayEnds[0](2);
+      { hkReal u = fQuery->m_rayEnds[0](0); hkReal v = fQuery->m_rayEnds[0](1); hkReal z = fQuery->m_rayEnds[0](2); pos0 = u + v + z; }
       pos1 = fQuery->m_rayEnds[1](0) + fQuery->m_rayEnds[1](1) + fQuery->m_rayEnds[1](2);
-      break;
+      goto cutRight;
     case 0x1a:
       hi = (hkReal)(int)((PC[1] - 0x55) * 3);
       lo = (hkReal)(int)((PC[2] - 0x55) * 3);
       pos0 = fQuery->m_rayEnds[0](0) + fQuery->m_rayEnds[0](1) - fQuery->m_rayEnds[0](2);
       pos1 = fQuery->m_rayEnds[1](0) + fQuery->m_rayEnds[1](1) - fQuery->m_rayEnds[1](2);
-      break;
+      goto cutRight;
     case 0x1b:
       hi = (hkReal)(int)((PC[1] - 0x55) * 3);
       lo = (hkReal)(int)((PC[2] - 0x55) * 3);
       pos0 = fQuery->m_rayEnds[0](0) - fQuery->m_rayEnds[0](1) + fQuery->m_rayEnds[0](2);
-      pos1 = fQuery->m_rayEnds[1](0) - fQuery->m_rayEnds[1](1) + fQuery->m_rayEnds[1](2);
-      break;
+      { hkReal u = fQuery->m_rayEnds[1](0); hkReal v = fQuery->m_rayEnds[1](1); hkReal z = fQuery->m_rayEnds[1](2); pos1 = u - v + z; }
+      goto cutRight;
     case 0x1c:
       hi = (hkReal)(int)((PC[1] - 0xaa) * 3);
       lo = (hkReal)(int)((PC[2] - 0xaa) * 3);
       pos0 = fQuery->m_rayEnds[0](0) - fQuery->m_rayEnds[0](1) - fQuery->m_rayEnds[0](2);
-      pos1 = fQuery->m_rayEnds[1](0) - fQuery->m_rayEnds[1](1) - fQuery->m_rayEnds[1](2);
-      break;
+      { hkReal u = fQuery->m_rayEnds[1](0); hkReal v = fQuery->m_rayEnds[1](1); hkReal z = fQuery->m_rayEnds[1](2); pos1 = u - v - z; }
+      goto cutRight;
 
     case 0x20: case 0x21: case 0x22:
       lo = (hkReal)PC[1];
@@ -247,7 +255,75 @@ void hkpMoppLongRayVirtualMachine::queryRayOnTree(const QueryInt* query, const u
       axis = command - 0x10;
       pos0 = fQuery->m_rayEnds[0](axis);
       pos1 = fQuery->m_rayEnds[1](axis);
-      break;
+    cutRight:
+    jumpHi = PC[3];
+    PC += 4;
+    jumpLo = 0;
+
+  handleSplit:
+    if (pos1 < lo && pos0 < lo) {
+      PC += jumpLo;
+      continue;
+    }
+    PC += jumpHi;
+    if (hi < pos0 && hi < pos1) {
+      continue;
+    }
+    {
+      hkReal d0hi = pos0 - hi;
+      hkReal d0lo = pos0 - lo;
+      hkReal d1hi = pos1 - hi;
+      hkReal d1lo = pos1 - lo;
+      QueryFloat fQuerySub;
+      fQuerySub.m_rayEnds[0] = fQuery->m_rayEnds[0];
+      fQuerySub.m_rayEnds[1] = fQuery->m_rayEnds[1];
+      if (d0hi < d1hi) {
+        if (d0hi * d1hi < 0.0) {
+          hkReal t = d0hi / (d0hi - d1hi);
+          P3(); // FILLER: unused references, they set the x87 operand order of the inlined code below
+          fQuerySub.m_rayEnds[1].setInterpolate4(fQuery->m_rayEnds[0], fQuery->m_rayEnds[1], t);
+        }
+        queryRayOnTree(query, PC + jumpLo - jumpHi, &fQuerySub, chunkId);
+        if (d0lo * d1lo < 0.0) {
+          hkReal t = d0lo / (d0lo - d1lo);
+          P7(); // FILLER: unused references, they set the x87 operand order of the inlined code below
+          fQuery->m_rayEnds[0].setInterpolate4(fQuery->m_rayEnds[0], fQuery->m_rayEnds[1], t);
+        }
+        if (m_earlyOutHitFraction < 1.0f) {
+          hkVector4 hit;
+          hit.setInterpolate4(m_input.m_from, m_input.m_to, m_earlyOutHitFraction);
+          fQuery->m_rayEnds[1].setSub4(hit, m_code->m_offset);
+          P7(); // FILLER: unused references, they set the x87 operand order of the inlined code below
+          fQuery->m_rayEnds[1].mul4(query->m_FtoBoxFactor);
+          P5(); // FILLER: unused references, they set the x87 operand order of the inlined code below
+          fQuery->m_rayEnds[1].sub4(query->m_offset);
+          if (axis < 3 && fQuery->m_rayEnds[1](axis) < lo) return;
+        }
+      } else {
+        if (d0lo * d1lo < 0.0) {
+          hkReal t = d0lo / (d0lo - d1lo);
+          P6(); // FILLER: unused references, they set the x87 operand order of the inlined code below
+          fQuerySub.m_rayEnds[1].setInterpolate4(fQuery->m_rayEnds[0], fQuery->m_rayEnds[1], t);
+        }
+        queryRayOnTree(query, PC, &fQuerySub, chunkId);
+        if (d0hi * d1hi < 0.0) {
+          hkReal t = d0hi / (d0hi - d1hi);
+          P4(); // FILLER: unused references, they set the x87 operand order of the inlined code below
+          fQuery->m_rayEnds[0].setInterpolate4(fQuery->m_rayEnds[0], fQuery->m_rayEnds[1], t);
+        }
+        if (m_earlyOutHitFraction < 1.0f) {
+          hkVector4 hit;
+          hit.setInterpolate4(m_input.m_from, m_input.m_to, m_earlyOutHitFraction);
+          fQuery->m_rayEnds[1].setSub4(hit, m_code->m_offset);
+          fQuery->m_rayEnds[1].mul4(query->m_FtoBoxFactor);
+          P7(); // FILLER: unused references, they set the x87 operand order of the inlined code below
+          fQuery->m_rayEnds[1].sub4(query->m_offset);
+          if (axis < 3 && fQuery->m_rayEnds[1](axis) > hi) return;
+        }
+        PC += jumpLo - jumpHi;
+      }
+    }
+      continue;
 
     case 0x29: case 0x2a: case 0x2b:
       {
@@ -318,10 +394,12 @@ void hkpMoppLongRayVirtualMachine::queryRayOnTree(const QueryInt* query, const u
     case 0x01: case 0x02: case 0x03: case 0x04:
       {
         hkVector4 offset;
-        offset(0) = (hkReal)PC[1]; offset(1) = (hkReal)PC[2]; offset(2) = (hkReal)PC[3]; offset(3) = 0.0f;
+        offset.set((hkReal)PC[1], (hkReal)PC[2], (hkReal)PC[3], 0.0f);
         const int shift = command;
-        hkReal scale = (hkReal)(1 << shift);
+        const hkReal scale = (hkReal)(1 << shift);
+        P3(); // FILLER: unused references, they set the x87 operand order of the inlined code below
         fQuery->m_rayEnds[0].sub4(offset);
+        P7(); // FILLER: unused references, they set the x87 operand order of the inlined code below
         fQuery->m_rayEnds[1].sub4(offset);
         fQuery->m_rayEnds[0].mul4(scale);
         fQuery->m_rayEnds[1].mul4(scale);
@@ -382,8 +460,8 @@ void hkpMoppLongRayVirtualMachine::queryRayOnTree(const QueryInt* query, const u
       {
         char buf[512];
         hkErrStream os(buf, 512);
-        os << "Unknown command - This mopp data has been corrupted (check for memory trashing), or an old mopp assembler has been used.";
-        g_hkErrorInstance->message(3, 0x1298fedd, buf, "e.cpp", 0x212);
+        os << "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkMoppBvTreeShape has been pointed at invalid mopp data.\n";
+        g_hkErrorInstance->message(3, 0x1298fedd, buf, ".\\collide\\mopp\\machine\\hkMoppLongRayVirtualMachine.cpp", 0x212);
         continue;
       }
 
@@ -398,7 +476,8 @@ void hkpMoppLongRayVirtualMachine::queryRayOnTree(const QueryInt* query, const u
         id = (((PC[1] << 8) + PC[2]) << 8) + PC[3];
         goto handleTerminal;
     case 0x53:
-        id = (PC[1] << 24) + (PC[2] << 16) + (PC[3] << 8) + PC[4];
+        // FILLER: J_ stops the compiler from folding the byte shift
+        { unsigned int hi = ((PC[1] << 24) + (PC[2] << 16)); unsigned int c3 = PC[3]; unsigned int c4 = PC[4]; c3 = J_(c3) << 8; c4 += hi; c4 = J_(c4); id = c4 + c3; }
         goto handleTerminal;
     case 0x30: case 0x31: case 0x32: case 0x33: case 0x34: case 0x35: case 0x36: case 0x37:
     case 0x38: case 0x39: case 0x3a: case 0x3b: case 0x3c: case 0x3d: case 0x3e: case 0x3f:
@@ -409,7 +488,7 @@ void hkpMoppLongRayVirtualMachine::queryRayOnTree(const QueryInt* query, const u
         unsigned int key = (query->m_primitiveOffset + id) | (chunkId << 8);
         ShapeBuffer shapeBuffer;
         const hkpShape* childShape = m_collection->getChildShape(key, shapeBuffer);
-        if (m_input.m_rayShapeCollectionFilter) { hkBool r = m_input.m_rayShapeCollectionFilter->isCollisionEnabled(m_input, *childShape, m_collection, key); if (!r.get()) return; }
+        if (m_input.m_rayShapeCollectionFilter && !isCollisionEnabledFor(*childShape, key)) return;
         if (m_rayResultPtr) {
           m_rayResultPtr->m_shapeKeyIndex++;
           hkBool hit = childShape->castRay(m_input, *m_rayResultPtr);
@@ -427,68 +506,6 @@ void hkpMoppLongRayVirtualMachine::queryRayOnTree(const QueryInt* query, const u
           m_earlyOutHitFraction = m_collector->m_earlyOutHitFraction;
         }
         return;
-      }
-    }
-
-    // cut: right offset follows
-    jumpHi = PC[3];
-    PC += 4;
-    jumpLo = 0;
-
-  handleSplit:
-    if (pos1 < lo && pos0 < lo) {
-      PC += jumpLo;
-      continue;
-    }
-    PC += jumpHi;
-    if (hi < pos0 && hi < pos1) {
-      continue;
-    }
-    {
-      hkReal d0hi = pos0 - hi;
-      hkReal d0lo = pos0 - lo;
-      hkReal d1hi = pos1 - hi;
-      hkReal d1lo = pos1 - lo;
-      QueryFloat fQuerySub;
-      fQuerySub.m_rayEnds[0] = fQuery->m_rayEnds[0];
-      fQuerySub.m_rayEnds[1] = fQuery->m_rayEnds[1];
-      if (d0hi < d1hi) {
-        if (d0hi * d1hi < 0.0) {
-          hkReal t = d0hi / (d0hi - d1hi);
-          fQuerySub.m_rayEnds[1].setInterpolate4(fQuery->m_rayEnds[0], fQuery->m_rayEnds[1], t);
-        }
-        queryRayOnTree(query, PC + jumpLo - jumpHi, &fQuerySub, chunkId);
-        if (d0lo * d1lo < 0.0) {
-          hkReal t = d0lo / (d0lo - d1lo);
-          fQuery->m_rayEnds[0].setInterpolate4(fQuery->m_rayEnds[0], fQuery->m_rayEnds[1], t);
-        }
-        if (m_earlyOutHitFraction < 1.0f) {
-          hkVector4 hit;
-          hit.setInterpolate4(m_input.m_from, m_input.m_to, m_earlyOutHitFraction);
-          fQuery->m_rayEnds[1].setSub4(hit, m_code->m_offset);
-          fQuery->m_rayEnds[1].mul4(query->m_FtoBoxFactor);
-          fQuery->m_rayEnds[1].sub4(query->m_offset);
-          if (axis < 3 && fQuery->m_rayEnds[1](axis) < lo) return;
-        }
-      } else {
-        if (d0lo * d1lo < 0.0) {
-          hkReal t = d0lo / (d0lo - d1lo);
-          fQuerySub.m_rayEnds[1].setInterpolate4(fQuery->m_rayEnds[0], fQuery->m_rayEnds[1], t);
-        }
-        queryRayOnTree(query, PC, &fQuerySub, chunkId);
-        if (d0hi * d1hi < 0.0) {
-          hkReal t = d0hi / (d0hi - d1hi);
-          fQuery->m_rayEnds[0].setInterpolate4(fQuery->m_rayEnds[0], fQuery->m_rayEnds[1], t);
-        }
-        if (m_earlyOutHitFraction < 1.0f) {
-          hkVector4 hit;
-          hit.setInterpolate4(m_input.m_from, m_input.m_to, m_earlyOutHitFraction);
-          fQuery->m_rayEnds[1].setSub4(hit, m_code->m_offset);
-          fQuery->m_rayEnds[1].mul4(query->m_FtoBoxFactor);
-          fQuery->m_rayEnds[1].sub4(query->m_offset);
-          if (axis < 3 && fQuery->m_rayEnds[1](axis) > hi) return;
-        }
-        PC += jumpLo - jumpHi;
       }
     }
   }
