@@ -1,5 +1,6 @@
-// STATUS: 67.3%
-// FLAGS: /O2 /Gy /EHsc /MD
+// STATUS: MATCH
+// DOES: [Memory] Cleans up objects waiting to be deleted: walks the handle list, asks each object whether it can go, and stops after 0.5 ms once at most 64 objects are waiting.
+// FLAGS: /O2 /Gy /EHsc /MD /arch:SSE
 #define _SECURE_SCL 0
 #include <list>
 #include <new>
@@ -48,24 +49,14 @@ struct HandleList {
   bool PruneStale();
 };
 
-struct LNode { LNode* next; LNode* prev; Handle v; };
-struct LRaw { int alloc; LNode* head; unsigned size; };
 struct IdIter {
   L* list;
-  LNode* cur;
-  IdIter(L* l) : list(l), cur(0) {}
-  IdIter& First();     // 0x4ecc10
-  Obj* AdvanceValid(); // 0x4ecb40
+  L::iterator cur;
+  IdIter(L* l) : list(l) {}
+  __declspec(noalias) IdIter& First();     // 0x4ecc10
+  __declspec(noalias) Obj* AdvanceValid(); // 0x4ecb40
   void Release() {
-    LNode* p = cur;
-    LNode* n = p->next;
-    if (p != ((LRaw*)list)->head) {
-      p->prev->next = n;
-      n->prev = p->prev;
-      Mem_FreeOrRelease(p, DAT_011e86d8);
-      --((LRaw*)list)->size;
-    }
-    cur = n;
+    L::iterator i = cur; cur = list->erase(i);
   }
 };
 
@@ -107,7 +98,7 @@ bool ObjectManager::vf05()
   if (!handles.PruneStale()) {
     IdIter it(&handles.list);
     it.First();
-    for (Obj* o = it.AdvanceValid(); o != 0; o = it.AdvanceValid()) {
+    while (Obj* o = it.AdvanceValid()) {
       it.Release();
       if (!o->v06())
         o->v07();

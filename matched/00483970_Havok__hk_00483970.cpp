@@ -1,4 +1,5 @@
-// STATUS: 68.4% 5 rows left: the item count is spilled from eax and compared in memory in the original, ours keeps it in ecx
+// STATUS: MATCH
+// DOES: [Data] Searches a list of items for the one whose cleaned-up name equals the given name and returns it, or 0 when there is none.
 // FLAGS: /O2 /Gy /EHsc /GS /MD
 // FUNCTION: 00483970
 
@@ -40,14 +41,11 @@ struct Owner {
 
 __forceinline bool operator!=(const Str& l, const char* b) {
     const char* a = l.m_s;
-    if (!a) return b != 0;
+    if (!a) { if (!b) return false; return true; }
     if (!b) return true;
     return strcmp(a, b) != 0;
 }
-extern const int g_unusedInt;
 Item* Owner::FindByName(const char* const* pName) {
-
-
     int n = m_count; Str cur; int i = 0;
     if (n > 0) do {
 if (m_items[i]) {
