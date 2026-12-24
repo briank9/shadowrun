@@ -1,0 +1,3 @@
+00ab0480	MATCH	89	57	/O2 /Gy /EHs-c-	improved from 14.6%: atom constructors and an inline padding clear with an empty range; knob: do loop that runs once
+00ac6e80	MATCH	89	15	/O2 /Gy /EHs-c-	improved from 19.8%: both owners in named locals, phantom pointer in a local; no knobs
+00ac6ee0	MATCH	89	4	/O2 /Gy /EHs-c-	improved from 19.8%: both owners in named locals, phantom pointer in a local; no knobs

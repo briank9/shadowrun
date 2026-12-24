@@ -1,35 +1,16 @@
-// FUNCTION: 0x00ab0480
-// STATUS: PARTIAL
+// STATUS: MATCH
+// DOES: [Physics] Constructs the atom list of a constraint.
+// NOTE: the do loop in Fill0 runs once and gives no code: it keeps the empty padding clear from being folded.
 // FLAGS: /O2 /Gy /EHs-c-
 #include <string.h>
-typedef unsigned short WORD;
-
-namespace Havok {
-struct hk_00ab0480_s {
-    WORD m_f0;
-    char m_pad2[0x8e];
-    WORD m_f90;
-    char m_pad92[0xa];
-    WORD m_f9c;
-    char m_pad9e[0xa];
-    WORD m_fa8;
-    WORD m_faa;
-    WORD m_fac;
-    WORD m_fae;
-    WORD m_fb0;
-    char m_padb2[0x6e];
-    WORD m_f120;
-
-    hk_00ab0480_s();
-};
-
-hk_00ab0480_s::hk_00ab0480_s() {
-    m_f0 = 2;
-    m_f90 = 9;
-    m_f9c = 8;
-    m_fa8 = 7;
-    m_fac = 7;
-    m_fb0 = 4;
-    m_f120 = 0xc;
-}
+typedef unsigned short W;
+struct At9 { W t; char p[10]; At9() : t(9) {} };
+struct At8 { W t; char p[10]; At8() : t(8) {} };
+struct At7 { W t; W e; At7() : t(7) {} };
+struct At4 { W t; At4() : t(4) {} void Fill0() { char* b = (char*)this; int i = 0; do { ++i; } while (i < 0); char* e = b + i - 1; if (b < e) memset(b, 0, e - b); } };
+struct Atoms { W f0; char pad[0x8e]; At9 a9; At8 a8; At7 a7, b7; At4 a4; char p2[0x6e]; W f120; Atoms(); };
+// FUNCTION: 00ab0480
+Atoms::Atoms() : f0(2)
+{
+    f120 = 0xc; a4.Fill0();
 }

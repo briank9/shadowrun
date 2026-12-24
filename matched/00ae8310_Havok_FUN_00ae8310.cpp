@@ -1,24 +1,9 @@
-// STATUS: 29.1% (from twin 00b442e0)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-struct Obj {
-    float fields[12];
-    Obj* Obj_InitDefaultFloat();
-};
-
+struct Cfg { bool on; float f4, f8, fc, f10, f14, f18, f1c, f20, f24, f28, f2c, f30; Cfg(); };
 // FUNCTION: 00ae8310
-Obj* Obj::Obj_InitDefaultFloat()
-{
-    fields[0] = 0.17f;
-    fields[2] = 0.0f;
-    fields[2] = 1.0f;
-    fields[3] = 0.6f;
-    fields[4] = 0.05f;
-    fields[5] = 1.4f;
-    fields[6] = 1.8f;
-    fields[7] = 0.1f;
-    fields[8] = 0.3f;
-    fields[9] = 0.3f;
-    fields[10] = 0.03f;
-    fields[11] = 0.1f;
-    return this;
+Cfg::Cfg() {
+    on = true;
+    f4 = 2e-5f; f8 = 4e-6f; fc = 1e-6f; f10 = 1e-5f; f14 = 0.05f; f18 = 1e-6f; f1c = 1e-6f;
+    f20 = 1e-8f; f24 = 1e-6f; f28 = 1e-4f; f2c = 1e-5f; f30 = 2e-5f;
 }

@@ -1,27 +1,11 @@
-// STATUS: 81.4% (vtable stores then zero run: cl keeps xor ecx before the vptr stores; z-substruct and volatile pins did not move it)
-extern "C" char VT_A_0048cfc0[];
-extern "C" char VT_B_0048cfc0[];
-extern "C" char VT_C_0048cfc0[];
-struct Zs_0048cfc0 {
-  int f0c, f10, f14, f18, f1c, f20, f24, f28, f2c, f30, f34, f38, f3c, f40, f44, f48, f4c;
-  __forceinline void Zero() {
-    f0c = 0; f10 = 0; f14 = 0; f1c = 0; f18 = 0; f20 = 0; f24 = 0; f2c = 0; f28 = 0; f30 = 0; f34 = 0; f3c = 0; f38 = 0; f40 = 0; f44 = 0; f4c = 0; f48 = 0;
-  }
-};
-struct M_0048cfc0 {
-  void* v0; void* v1; void* v2;
-  Zs_0048cfc0 z;
-  int f50;
-  unsigned char b54;
-  M_0048cfc0* Init();
-};
+// STATUS: MATCH
+// FLAGS: /O2 /Gy
+struct __declspec(novtable) A { virtual void a(); };
+struct __declspec(novtable) B { virtual void b(); };
+struct __declspec(novtable) C { virtual void c(); };
+struct Q0 { int a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q; Q0() { a = 0; b = 0; c = 0; e = 0; d = 0; f = 0; g = 0; i = 0; h = 0; j = 0; k = 0; m = 0; l = 0; n = 0; o = 0; q = 0; p = 0; } };
+struct M : A, B, C { Q0 z; struct E { int a; bool b; E() : a(1), b(false) {} } e; void a(); void b(); void c(); M(); };
 // FUNCTION: 0048cfc0
-M_0048cfc0* M_0048cfc0::Init() {
-  *(void**)this = VT_A_0048cfc0;
-  *(void**)((char*)this + 4) = VT_B_0048cfc0;
-  *(void**)((char*)this + 8) = VT_C_0048cfc0;
-  z.Zero();
-  f50 = 1;
-  b54 = 0;
-  return this;
+M::M()
+{
 }

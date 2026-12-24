@@ -1,31 +1,12 @@
-// STATUS: 9.2% remove-loop and tail-call layout differs
-// FLAGS: /O2 /Gy
-struct Pair {
-    void* a;
-    void* b;
-};
-struct hkArrayPair {
-    Pair* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-};
-extern void __cdecl Helper_ac2250(void* p);
-
-struct hkPairwiseCollisionFilter {
-    int pad0;
-    hkArrayPair m_disabledPairs;
-    void removeEntity(void* entity);
-};
-
+// STATUS: MATCH
+// DOES: [Physics] Removes every stored pair with the given entity and stops listening to that entity.
+// FLAGS: /O2 /Gy /EHs-c-
+struct Pair { void* a; void* b; };
+template<class T> struct Arr { T* d; int n; int c; void removeAt(int i) { --n; d[i] = d[n]; } T& operator[](int i) { return d[i]; } };
+struct Listener; struct Entity { void removeListener(Listener* p); };
+struct Listener { void* vt; Arr<Pair> pairs; void removeEntity(Entity* e); };
 // FUNCTION: 00b56590
-void hkPairwiseCollisionFilter::removeEntity(void* entity) {
-    for (int i = 0; i < m_disabledPairs.m_size; ) {
-        if (m_disabledPairs.m_data[i].a == entity || m_disabledPairs.m_data[i].b == entity) {
-            m_disabledPairs.m_size--;
-            m_disabledPairs.m_data[i] = m_disabledPairs.m_data[m_disabledPairs.m_size];
-        } else {
-            ++i;
-        }
-    }
-    Helper_ac2250(((char*)this - 0x30) ? this : 0);
+void Listener::removeEntity(Entity* e) {
+    int i = 0; while (i < pairs.n) { if (!(pairs[i].a == e || pairs[i].b == e)) i++; else pairs.removeAt(i); }
+    e->removeListener(((char*)this - 0x30) ? this : 0);
 }

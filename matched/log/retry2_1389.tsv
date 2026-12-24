@@ -1,0 +1,2 @@
+0052e010	MATCH	85	9	/O2 /Gy /EHsc /arch:SSE2	improved from 74.1%: four zeroed members in a nested struct with its own constructor; no knobs
+0072df80	MATCH	85	11	/O2 /Gy	improved from 28.2%: object by value with a non-virtual first base and a virtual second base; no knobs

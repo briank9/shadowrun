@@ -1,44 +1,22 @@
-// FUNCTION: 0x00ac6e80
-// STATUS: PARTIAL
+// STATUS: MATCH
+// DOES: [Physics] Tells each phantom of a new broad phase pair about the other object.
 // FLAGS: /O2 /Gy /EHs-c-
-struct hkPhantom {
+struct Collidable;
+struct Phantom {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3();
     virtual void v4();
     virtual void v5();
-    virtual void v6(void* other);
+    virtual void on(Collidable* o);
 };
-
-struct hkCollidable {
-    char m_pad[4];
-    char m_type;
-    char m_ownerOffset;
-    void* getOwner() const { return (char*)this + m_ownerOffset; }
-};
-
-struct hkPair {
-    const hkCollidable* m_a;
-    const hkCollidable* m_b;
-};
-
-struct hkMultiThreadedSimulation {
-    struct MtPhantomBroadPhaseListener {
-        void vf02(const hkPair& pair);
-    };
-};
-
-static inline hkPhantom* getPhantom(const hkCollidable* c) {
-    char* owner = (char*)c->getOwner();
-    return (hkPhantom*)(owner + owner[0x10]);
-}
-
-void hkMultiThreadedSimulation::MtPhantomBroadPhaseListener::vf02(const hkPair& pair) {
-    if (pair.m_a->m_type == 2) {
-        getPhantom(pair.m_a)->v6(pair.m_b->getOwner());
-    }
-    if (pair.m_b->m_type == 2) {
-        getPhantom(pair.m_b)->v6(pair.m_a->getOwner());
-    }
+struct Handle { int id; char type; signed char ownerOffset; Collidable* getOwner() const { return (Collidable*)((char*)this + ownerOffset); } };
+struct Collidable { char pad[0x10]; signed char ownerOffset; void* getOwner() const { return (char*)this + ownerOffset; } };
+struct Pair { Handle* a; Handle* b; };
+static __forceinline Phantom* GetPhantom(const Collidable* c) { return (Phantom*)c->getOwner(); }
+struct MtPhantomBroadPhaseListener { virtual void vf02(Pair& p); };
+// FUNCTION: 00ac6e80
+void MtPhantomBroadPhaseListener::vf02(Pair& p) {
+    if (p.a->type == 2) { Collidable* a = p.a->getOwner(); Collidable* b = p.b->getOwner(); Phantom* h = GetPhantom(a); h->on(b); } if (p.b->type == 2) { Collidable* b = p.b->getOwner(); Collidable* a = p.a->getOwner(); Phantom* h = GetPhantom(b); h->on(a); }
 }

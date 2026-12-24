@@ -1,44 +1,22 @@
-// STATUS: 48.3% Compiler folds handle page load into add and restores esi before flag test
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
-struct Slot {
-    char pad[0x18];
-    void* records;
-    int count;
-};
-struct Object {
-    char pad[0x18];
-    Slot* slot;
-};
-struct Entry {
-    unsigned short tag;
-    unsigned short flags;
-    Object* object;
-    unsigned next;
-};
+struct Slot { char pad[0x18]; void* records; int count; };
+struct Obj { char pad[0x18]; Slot* slot; };
+struct Entry { unsigned short tag; unsigned char flags; unsigned char pad; Obj* obj; int extra; };
 extern unsigned g_handleCount;
-extern Entry* g_handlePages[];
-
-static __forceinline Object* lookup(unsigned h) {
-    Object* object = 0;
-    if (h) {
+extern Entry* g_pages[];
+static __forceinline Obj* Lookup(unsigned h) {
+    Obj* o = 0;
+    if (h != 0) {
         unsigned i = h & 0xffff;
         if (i < g_handleCount) {
-            Entry* page = g_handlePages[i >> 9];
-            Entry* entry = page + (i & 0x1ff);
-            if ((entry->flags & 1) && entry->tag == (unsigned short)(h >> 16))
-                object = entry->object;
+            if ((g_pages[i >> 9][i & 0x1ff].flags & 1) && g_pages[i >> 9][i & 0x1ff].tag == (unsigned short)(h >> 16)) o = g_pages[i >> 9][i & 0x1ff].obj;
         }
     }
-    return object;
+    return o;
 }
-
 // FUNCTION: 00b7563a
 void* __stdcall Handle_ResolveSlot(unsigned h, int* count) {
-    *count = 0;
-    Object* obj = lookup(h);
-    if (!obj)
-        return 0;
-    Slot* slot = obj->slot;
-    *count = slot->count;
-    return slot->records;
+    *count = 0; Obj* o = Lookup(h);
+    if (o == 0) return 0; Slot* s = o->slot; *count = s->count; return s->records;
 }

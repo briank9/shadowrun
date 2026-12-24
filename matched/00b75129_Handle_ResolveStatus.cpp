@@ -1,29 +1,21 @@
-// STATUS: 50%
+// STATUS: MATCH
 // FLAGS: /O1 /Gy
-struct Object { int pad[6]; int status; };
-struct Entry {
-    unsigned short generation, flags;
-    Object* object;
-    int pad;
-};
-extern Entry* pages[];
-extern unsigned limit;
-
-// FUNCTION: 00b75129
-int __stdcall Handle_ResolveStatus(unsigned handle, int* result) {
-    *result = 0;
-    if (handle) {
-        unsigned index = handle & 0xFFFF;
-        if (index < limit) {
-            Entry* entry = pages[index >> 9] + (index & 511);
-            if ((entry->flags & 1) && entry->generation == (handle >> 16)) {
-                Object* obj = entry->object;
-                if (obj) {
-                    *result = obj->status;
-                    return 0;
-                }
-            }
+struct Obj { char pad[0x18]; int status; };
+struct Entry { unsigned short tag; unsigned char flags; unsigned char pad; Obj* obj; int extra; };
+extern unsigned g_handleCount;
+extern Entry* g_pages[];
+static __forceinline Obj* Lookup(unsigned h) {
+    Obj* o = 0;
+    if (h != 0) {
+        unsigned i = h & 0xffff;
+        if (i < g_handleCount) {
+            if ((g_pages[i >> 9][i & 0x1ff].flags & 1) && g_pages[i >> 9][i & 0x1ff].tag == (unsigned short)(h >> 16)) o = g_pages[i >> 9][i & 0x1ff].obj;
         }
     }
-    return 0x8030000A;
+    return o;
+}
+// FUNCTION: 00b75129
+int __stdcall Handle_ResolveStatus(unsigned h, int* out) {
+    *out = 0; Obj* o = Lookup(h);
+    if (o == 0) return 0x8030000a; *out = o->status; return 0;
 }

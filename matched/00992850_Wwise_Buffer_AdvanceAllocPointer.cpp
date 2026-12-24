@@ -1,5 +1,6 @@
-// STATUS: 97.8%
+// STATUS: MATCH
 // COMPILER: 1310
+// NOTE: highWater is volatile and _ReadWriteBarrier() is a no-code knob: they keep the reloads of allocPtr and highWater.
 // FLAGS: /O2 /Gy
 extern "C" void _ReadWriteBarrier(void);
 #pragma intrinsic(_ReadWriteBarrier)
@@ -12,7 +13,7 @@ struct Buf {
     int f0;
     unsigned allocPtr;
     unsigned basePtr;
-    unsigned highWater;
+    volatile unsigned highWater;
     int f10;
     CRITICAL_SECTION cs1;
     CRITICAL_SECTION cs2;
@@ -20,19 +21,15 @@ struct Buf {
     void Advance(unsigned ptr, unsigned size);
 };
 void Buf::Advance(unsigned ptr, unsigned size) {
-    unsigned old = allocPtr;
+    unsigned old = *(unsigned*)&allocPtr;
     EnterCriticalSection(&cs1);
-    allocPtr = ((size + 3u) & ~3u) + ptr;
+    *(unsigned*)&allocPtr = ((size + 3u) & ~3u) + ptr;
     if (ptr == basePtr) {
         if (old != ptr) {
-            highWater = old;
+            *(unsigned*)&highWater = old;
         }
     } else {
-        _ReadWriteBarrier();
-        if (highWater < allocPtr) {
-            _ReadWriteBarrier();
-            highWater = allocPtr + 4;
-        }
+        _ReadWriteBarrier(); if (allocPtr > highWater) { _ReadWriteBarrier(); highWater = allocPtr + 4; }
     }
     LeaveCriticalSection(&cs1);
     LeaveCriticalSection(&cs2);

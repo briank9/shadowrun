@@ -1,10 +1,10 @@
-// v7: NonPolyRef holds d8 + all float literals + /O2 /Gy /EHs-c-
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
-struct NonPolyRef {
+struct Vt { virtual ~Vt(); };
+struct NonPolyRef : Vt {
     unsigned short m_memSizeAndFlags;
     unsigned short m_referenceCount;
-    unsigned int d8;
-    NonPolyRef() : m_referenceCount(1), d8(0) {}
+    unsigned int d8; NonPolyRef() : m_referenceCount(1), d8(0) {}
 };
 struct Sub2 {
     unsigned short w;
@@ -26,6 +26,6 @@ struct Obj : NonPolyRef {
     Obj();
 };
 // FUNCTION: 00ac0230
-Obj::Obj() : f24(0.1f), f28(1.0f), f2c(0.2f), f30(0.3f) {
+Obj::Obj() : f24(0.6f), f28(1.0f), f2c(1.1920929e-08f), f30(0.1f) {
     sub.Init(this);
 }
