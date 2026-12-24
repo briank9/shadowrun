@@ -1,147 +1,80 @@
-// STATUS: PARTIAL (8.8%)
-// FUNCTION: 0x006010c0
-// FLAGS: /O2 /Gy /EHsc /arch:SSE2
-
-struct DrawVertex {
-    float x;
-    float y;
-    float z;
-    unsigned int color;
+// STATUS: MATCH
+// DOES: [AI] Debug drawing of the blocked tiles of an AI map area: one square for the whole area when no tile is free, otherwise a square per blocked tile.
+// FLAGS: /O2 /Gy /arch:SSE2 /EHsc /MD
+#pragma warning(disable:4291)
+struct Vec3 {
+    float x, y, z;
+    Vec3() {}
+    Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vec3(const Vec3& v) : x(v.x), y(v.y), z(v.z) {}
+    Vec3& operator*=(float f) { x *= f; y *= f; z *= f; return *this; }
+    Vec3& operator+=(const Vec3& v) { x += v.x; y += v.y; z += v.z; return *this; }
+    Vec3 operator+(const Vec3& v) const { return Vec3(x + v.x, y + v.y, z + v.z); }
+    Vec3 operator*(float f) const { return Vec3(x * f, y * f, z * f); }
 };
-
-struct DebugDrawer {
-    void __thiscall draw(const DrawVertex* v) {
-        typedef void (__thiscall *Fn)(DebugDrawer*, const DrawVertex*);
-        ((Fn)0x005d5d00)(this, v);
-    }
+struct CellRef {
+    int type, unit, area, tile, dir;
+    Vec3 pos;
+    CellRef(); // 0x5e6e40
 };
-
-struct WorldNode {
-    int type;
-    int slotIdx;
-    int pad08;
-    int pad0c;
-    int pad10;
-    float x;
-    float y;
-    float z;
+struct Criteria;
+struct Grid {
+    int unit, type;
+    float cellH, cellW, heightScale;
+    char pad14[0x2c];
+    void ApplyCommand(int index, int tile, int dir, CellRef* r); // 0x5da4a0
 };
-
-struct SlotInfo {
-    unsigned int pad00[3];
-    float size;
-    float scale;
-    unsigned int pad14[11];
+inline int Layer(int type) { return (type == 1 || type == 4 || type == 3) ? 1 : 0; }
+struct GridList { Grid* data; int count; };
+struct Map {
+    char pad0[0x30];
+    GridList grids[2];
+    Grid* Lookup(const int& unit, const int& type) { return &grids[Layer(type)].data[unit]; }
 };
-
-struct CellMgr {
-    unsigned short mask;
-    unsigned char pad02[0x26];
-    unsigned char levels[16];
+struct MapHolder { Map* map; Map* Get() const { return map; } };
+struct World { char pad[0x3c0]; MapHolder* maps; };
+extern World* g_world; // 0x1279d80
+unsigned GetDebugColor(int id); // 0x5fd3e0
+void Table_LookupPair8(unsigned idx, int* x, int* z); // 0x5d89e0
+struct Vertex { Vec3 pos; unsigned color; };
+struct VertexList { void push_back(const Vertex& v); }; // 0x5d5d00
+struct Tile {
+    unsigned short mask, pad[3];
+    unsigned short slots[16];
+    unsigned char heights[16];
+    float Height(int i, float s) const { return (heights[i] & 0x7f) * s; }
+    void DrawBlocked(const CellRef& cell, VertexList* out);
 };
+#define EMIT(X0,Z0,X1,Z1) out->push_back(v); float z1 = Z1; v.pos.z = z1; out->push_back(v); out->push_back(v); float x1 = X1; v.pos.x = x1; v.pos.z = z1; out->push_back(v); out->push_back(v); v.pos.x = x1; v.pos.z = z0; out->push_back(v); out->push_back(v); v.pos.x = x0; out->push_back(v);
 
-struct GridOut {
-    int a;
-    int b;
-};
-
-static inline void __cdecl GetCellCoords(int idx, GridOut* outA, int* outB) {
-    typedef void (__cdecl *Fn)(int, GridOut*, int*);
-    ((Fn)0x005d89e0)(idx, outA, outB);
-}
-
-static inline void* GetWorldGroupBase(int group) {
-    void* w = *(void**)0x01279d80;
-    void* p = *(void**)((char*)w + 0x3c0);
-    void* d = *(void**)p;
-    return *(void**)((char*)d + group * 8 + 0x30);
-}
-
-static const double kHalfScale = 0.5;
-static const double kRadScale = 0.5;
-static const double kYOffset = 0.1;
-
-extern "C" void __fastcall FUN_006010c0_inner(CellMgr* self, int /*edx*/, const WorldNode* node, DebugDrawer* drawer) {
-    int group = (node->type == 1 || node->type == 4 || node->type == 3) ? 1 : 0;
-    char* base = (char*)GetWorldGroupBase(group);
-    SlotInfo* slot = (SlotInfo*)(base + (node->slotIdx << 6));
-
-    if (self->mask == 0) {
-        double d = (double)slot->size * kHalfScale;
-        float r = (float)(d * kRadScale);
-        float x0 = (float)((double)node->x - (double)r);
-        float y0 = (float)((double)node->y + kYOffset);
-        float z0 = (float)((double)node->z - (double)r);
-        DrawVertex v;
-        v.x = x0;
-        v.y = y0;
-        v.z = z0;
+// FUNCTION: 006010c0
+void Tile::DrawBlocked(const CellRef& cell, VertexList* out)
+{
+    int unit = cell.unit; int type = cell.type; Map* map = g_world->maps->map; Grid* grid = map->Lookup(unit, type);
+    if (mask == 0) {
+        float width = grid->cellW;
+        float r = width * 3.0 * 0.125; Vec3 center(cell.pos); Vec3 half = Vec3(1, 0, 1) * r;
+        Vertex v;
+        center.y += 0.1f; float x0 = center.x - half.x; v.pos.x = x0; v.pos.y = center.y; float z0 = center.z - half.z; v.pos.z = z0;
         v.color = 0xffcc1a1a;
-        drawer->draw(&v);
-
-        float z1 = (float)((double)node->z + d + (double)r);
-        v.z = z1;
-        drawer->draw(&v);
-        drawer->draw(&v);
-
-        float x1 = (float)((double)node->x + d + (double)r);
-        v.x = x1;
-        v.z = z1;
-        drawer->draw(&v);
-        drawer->draw(&v);
-
-        v.x = x1;
-        v.z = z0;
-        drawer->draw(&v);
-        drawer->draw(&v);
-
-        v.x = x0;
-        drawer->draw(&v);
-        return;
-    }
-
-    for (int i = 0; i < 16; ++i) {
-        if (self->mask & (1 << i)) {
-            continue;
+        EMIT(x0, z0, center.x + width * 3.0 + half.x, center.z + width * 3.0 + half.z)
+    } else {
+        for (int i = 0; i < 16; ++i) {
+            if (!(mask & (1 << i))) {
+                float width = grid->cellW;
+                int x, z;
+                Table_LookupPair8(i, &x, &z);
+                Vec3 o(x * width, 0, z * width);
+                Vec3 center = cell.pos;
+                center.x += o.x;
+                center.z += o.z;
+                Vec3 half = Vec3(1, 0, 1) * (width * 3.0 * 0.125);
+                center.y = Height(i, grid->heightScale) - Height(0, grid->heightScale) + 0.1f + center.y;
+                Vertex v;
+                float x0 = center.x - half.x; v.pos.x = x0; v.pos.y = center.y; float z0 = center.z - half.z; v.pos.z = z0;
+                v.color = 0xffcc334d;
+                EMIT(x0, z0, half.x + center.x, half.z + center.z)
+            }
         }
-        GridOut outA;
-        int outB;
-        float sz = slot->size;
-        GetCellCoords(i, &outA, &outB);
-
-        float cx = (float)((double)node->x + (double)(float)((double)(float)outA.b * (double)sz));
-        float cz = (float)((double)node->z + (double)(float)((double)(float)outB * (double)sz));
-        float cy = (float)((double)(float)((double)(self->levels[i] & 0x7f) * (double)slot->scale)
-                           - (double)(float)((double)(self->levels[0] & 0x7f) * (double)slot->scale)
-                           + kYOffset + (double)node->y);
-        float r = (float)((double)sz * kHalfScale * kRadScale);
-
-        float x0 = (float)((double)cx - (double)r);
-        float z0 = (float)((double)cz - (double)r);
-        DrawVertex v;
-        v.x = x0;
-        v.y = cy;
-        v.z = z0;
-        v.color = 0xffcc334d;
-        drawer->draw(&v);
-
-        float z1 = (float)((double)r + (double)cz);
-        v.z = z1;
-        drawer->draw(&v);
-        drawer->draw(&v);
-
-        float x1 = (float)((double)r + (double)cx);
-        v.x = x1;
-        v.z = z1;
-        drawer->draw(&v);
-        drawer->draw(&v);
-
-        v.x = x1;
-        v.z = z0;
-        drawer->draw(&v);
-        drawer->draw(&v);
-
-        v.x = x0;
-        drawer->draw(&v);
     }
 }

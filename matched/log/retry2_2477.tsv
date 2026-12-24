@@ -1,0 +1,1 @@
+007ad350	100	57	687	/O2 /Gy /EHsc /arch:SSE2	improved from 4.0%: guard, collector and proxy types from 007b59c0/00596030; map flag test is the inlined 00594550; Transform is 0x34 bytes (12 floats + one uncopied word)

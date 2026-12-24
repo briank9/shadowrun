@@ -1,0 +1,1 @@
+00507960	100	35	359	/O2 /Gy /EHsc /arch:SSE2	improved from 9.0%: the static function 00507630 must be visible in the file (register arguments); collidable constructor stores motion, parent, key; the matrix is the first member of a 0xc0 byte motion state

@@ -1,0 +1,1 @@
+0090bbb0	100	13	168	/O2 /Gy /arch:SSE2 /EHsc /MD	improved from 6.2%: DrawQueue pointer in a local, corner in a Vec2, second rectangle of a corner ends at the first one's inner x; the inner x needs two variables (one for the right corners, one for the left)

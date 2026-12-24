@@ -1,0 +1,1 @@
+007cb160	100	28	390	default	improved from 26.3%: SP1, not RTM; the element type of the array needs an empty default constructor (Vec4() {}), without it new[] is laid out differently
