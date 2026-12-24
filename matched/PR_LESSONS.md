@@ -4,6 +4,17 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2624: Match 37 functions, 1 improved (25 retry2 batches, 1298 to 1329)
+
+- `mov eax,ecx` or `mov eax,[arg]` first and never overwritten -> the function returns `*this` or that argument (00456030, 00a718a0).
+- Tail `jmp eax` although locals have their address taken -> define the callee noinline in the same file (007d8150).
+- Two surviving stores to one byte -> an hkEnum-like class with an inline constructor and operator= (00ab5ff0).
+- hkBool members with an inline constructor move the vtable store later; an extra base vtable store goes away with novtable (00b532a0, 0065bc20).
+- STL algorithms -> try vector iterators as well as raw pointers; vector::clear inlines erase only when the element destructor is inline (008a1c30, 0044f480).
+- `mov ecx,4; mov [m],ecx` -> a class-type member set in the init list and again in the body (0073df90).
+- Copy loops: walking pointers and indexing give different lea offsets; an inline float operator= with a walking output pointer (00ab2680, 00a718a0).
+- `sar r,24` after a dword load -> a volatile word; eax/edx swapped around a member pointer -> an inline getter or a local (004bcc20, 009b8b70).
+
 ## PR 2623: retry2 1202-1232 (20 batches): 24 matches, 3 improved
 
 - pop_heap for pointers: `O** d = J_(b) - 1; O* v = b[-1]; *d = *a; Adjust(a, 0, d - a, v, f);` with `J_(x)` = `x ? x : x` gives `lea eax,[edx-4]; mov edx,[edx-4]` (00975020, 005b40f0, 005c33e0).
