@@ -1,4 +1,5 @@
 // STATUS: 95.6% (62.6% -> 95.6%)
+// DOES: [AI] Returns a 4-bit sequence number: the default value, or the one stored for this slot when the state object is available; reads it under the lock.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NOTE: Not matched, registers only. J_ (x ? x : x) and _ReadWriteBarrier() make no code; they steer order and registers.
 // FUNCTION: 005f0700

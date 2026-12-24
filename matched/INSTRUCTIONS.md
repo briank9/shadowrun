@@ -4207,3 +4207,10 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - Tuned x87 files: drop the hand-tuned pads and `J_` helpers. Write the body with one plain vector class, give repeated helpers separate copies (`setCross`, `setCrossB`, `setCrossC`) and search all accessor forms together (00a5c650, 00b0c430, 00c1e230).
 - 00a677c0 (83.3 -> 99.8, one x87 load/multiply pair left) and 00a9cd90 (80.0 -> 87.1) need `// COMPILER: RTM`.
 - OPEN: 00b2a620 (87.6, exact length; the first test result sits in a stack slot, the second in ecx), 00b26970, 00ae4580, 00a449c0, 00a5c9e0, 00b0e9e0; not tried: 00af72f0. 00b34dc0 needs the hkToIntFast inline assembly. See matched/scratch/hard_lib6/notes.md.
+
+## LESSONS: TINY FUNCTIONS (Dec 24; 17 of 30 -> 100%: 00782f40, 0085bd50, 00867510, 00988c43, 00415480, 00679400, 007c2f30, 00aca4f0, 009e2c10, 009e30e0, 009da5e0, 0098be50 without filler; 0060ba20, 0093a0a0, 009cf6b0, 0093a840, 009396c0 with one marked filler)
+- `divss xmm0,[esp+N]` with no extra load -> pass the value through an inline function (009e2c10, 009e30e0).
+- Wwise create functions have the shape `bool ok; ... if (ok) *out = obj;`.
+- ecx is free but never used -> the function is a member that passes `this` straight through.
+- An uninitialised argument slot that gets pushed -> an empty tag struct passed by value.
+- OPEN: 009dbc40 (92.6, one store), 00af6830 (keep_00af6830.cpp, 98.3), 00a869f0 (few forms tried), 0046dc70, 005efb10, 0046b3e0, 005f0700, 0042c710, 0048e420, 0042ef10, 00a721a0, 00b75b31, 009c3230. See matched/scratch/hard_tiny1/notes.md.

@@ -1,4 +1,5 @@
 // STATUS: 75.7% byte zero + vptr order ok; x param still loaded after the xor (orig: x->ecx first, zero in edx)
+// DOES: [Network] Constructor: stores three values and starts with an empty text.
 // FLAGS: /O2 /Gy
 struct PortAddressData {
     char s[0x40];

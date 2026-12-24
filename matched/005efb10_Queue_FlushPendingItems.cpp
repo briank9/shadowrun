@@ -1,4 +1,6 @@
 // STATUS: 96.4% (10.2% -> 96.4%)
+// NAME: Queue_AppendPendingTo
+// DOES: [AI] Appends every pending item of the queue to a list of references, with the four flag bits of each new entry cleared; the queue itself is not changed.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NOTE: Steering, not recovered source: the 12-byte Ctx local (it holds this and the entry, and avoids an 8-byte aligned frame), the volatile read of the flags, the barriers and J_ (x ? x : x). Only three temporary registers of the CopyForward call still differ.
 // FUNCTION: 005efb10

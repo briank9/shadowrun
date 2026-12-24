@@ -1,4 +1,6 @@
 // STATUS: 89.7% (left: the tag is stored and reloaded one instruction late, after push edi)
+// NAME: CheckedHandle_GetOrClear
+// DOES: [Core] Resolves a tagged object handle to its object pointer; when the handle is out of date it is set to 0 and 0 is returned.
 // NOTE: volatile obj and tag and _ReadWriteBarrier() are no-code knobs: they keep the store and reload order of the entry copy.
 // FUNCTION: 0048e420
 extern "C" void _ReadWriteBarrier();

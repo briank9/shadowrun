@@ -1,4 +1,6 @@
 // STATUS: 96.0%
+// NAME: Random_InitTable
+// DOES: [Core] Sets up the random number generator under its lock: seeds it (from the clock when the seed is 1), fills a table of 370 random numbers and forces a bit pattern into every 11th entry from entry 14 on.
 // FLAGS: /O2 /Gy /EHsc /GS-
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);

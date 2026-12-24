@@ -1,7 +1,11 @@
-// STATUS: 94.2% - thiscall, 5 parameters; only the xmm register numbering differs
+// STATUS: MATCH
+// DOES: [Audio] Adds the sum of two sample buffers, times a gain that ramps up along the buffer, to an output buffer, four samples at a time.
+// FILLER: one _ReadWriteBarrier(), emits no code; without it only the xmm register numbers differ.
 // COMPILER: 1310
 // FLAGS: /O2 /Gy
 #include <xmmintrin.h>
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
 extern float g_tmpVec[4]; // 0x0195b410
 struct Vec4WeightedMixer {
     unsigned int pad00;
@@ -20,10 +24,14 @@ void Vec4WeightedMixer::AccumulateWeightedVectors(float* pIn1, float* pIn2, floa
     __m128 mInc = _mm_load_ps1(&t);
     unsigned int iters = m_numFrames >> 2;
     for (unsigned int i = 0; i < iters; ++i) {
-        _mm_store_ps(pOut, _mm_add_ps(_mm_load_ps(pOut), _mm_mul_ps(_mm_add_ps(_mm_load_ps(pIn1), _mm_load_ps(pIn2)), mGain)));
+        __m128 sum = _mm_add_ps(_mm_load_ps(pIn1), _mm_load_ps(pIn2));
+        _ReadWriteBarrier(); // FILLER: see the header
+        __m128 scaled = _mm_mul_ps(sum, mGain);
+        __m128 mixed = _mm_add_ps(_mm_load_ps(pOut), scaled);
+        _mm_store_ps(pOut, mixed);
         pIn1 += 4;
         pIn2 += 4;
         pOut += 4;
         mGain = _mm_add_ps(mGain, mInc);
- }
+    }
 }

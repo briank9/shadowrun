@@ -1,4 +1,5 @@
 // STATUS: 94.6% (72.5% -> 94.6%)
+// DOES: [UI] Public lobby: reads which row is selected in the two lists and shows one of two label texts for it, depending on a flag stored for that row; does nothing when neither list has a selection.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // NOTE: The comparison with _ReadWriteBarrier() in both branches makes no code; it only stops cl from keeping 0 in a register.
 // FUNCTION: 0042c710

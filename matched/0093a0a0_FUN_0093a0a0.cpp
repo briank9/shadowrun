@@ -1,33 +1,21 @@
-// STATUS: 89.5% novtable IdBase + m(id + 1) member-ctor arg (00939a20 recipe) fixes store order; left: zero/counter register swap (orig xor ecx null check, counter edx)
+// STATUS: MATCH
+// DOES: [Core] Creates an object with the next free id: allocates it from the global heap (throws bad_alloc when that fails), constructs it and returns it.
+// FILLER: no-code knob: PRI(n) is an if/else with _ReadWriteBarrier() in both arms, it only raises the register priority of n (same as in the matched 0093a050, this object's constructor).
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
-// novtable IdBase ctor body + counter increment passed as member-ctor arg m(id + 1) (sibling of 00939a20)
 #include <new>
-extern void* g_heap;
-extern int g_nextId;
+extern "C" void _ReadWriteBarrier(void);
+#pragma intrinsic(_ReadWriteBarrier)
+#define PRI(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+extern void* g_heap; extern int g_id;
 extern void* __stdcall Allocate(unsigned, void*);
-struct __declspec(novtable) IdBase {
-  virtual void V();
-  char flag;
-  int id;
-  IdBase() { id = g_nextId; flag = 0; }
-};
-struct Pair { int a; int b; };
-struct Mem {
-  Pair p, q;
-  Mem(int n) { p.a = 0; p.b = 0; g_nextId = n; q.a = 0; q.b = 0; }
-};
-struct Obj : IdBase {
-  virtual void V();
-  int pad;
-  Mem m;
-  int m_20;
-  int m_24;
-  Obj() : m(id + 1) {}
+struct __declspec(novtable) IdBase { virtual void V(); bool flag; int id; __forceinline IdBase(int n) { PRI(n) id = n; flag = false; } }; // FILLER: see the header
+struct Pr { int a, b; __forceinline Pr() { a = 0; b = 0; } };
+struct Mem { Pr p, q; __forceinline Mem(int n) { p.a = 0; p.b = 0; g_id = n; q.a = 0; q.b = 0; } };
+struct Obj : IdBase { virtual void V(); int pad; Mem m; int m_20, m_24; __forceinline Obj() : IdBase(g_id), m(id + 1) {} static void* operator new(size_t n) {
+        void* p = Allocate(n, g_heap);
+        if (p == 0) throw std::bad_alloc();
+        return p;
+    }
 };
 // FUNCTION: 0093a0a0
-Obj* CreateObj() {
-    void* storage = Allocate(sizeof(Obj), g_heap);
-    if (!storage)
-        throw std::bad_alloc();
-    return new (storage) Obj;
-}
+Obj* CreateObj() { return new Obj(); }

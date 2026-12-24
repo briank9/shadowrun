@@ -1,4 +1,6 @@
 // STATUS: 84.5% loop end differs: the original jumps back to the shared je, ours has an extra jne
+// NAME: Handle_FindNodeValue
+// DOES: [UI] Resolves a handle in the paged handle table and searches its list for the entry with the given key; returns the value of the entry, or 0 when the handle or key is not found.
 // FLAGS: /O1 /Gy
 struct Node {
     void* value;

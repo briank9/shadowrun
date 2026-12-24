@@ -1,4 +1,5 @@
 // STATUS: 87.3% zeroes both vectors in one statement each, fills the context in another order; registers left (about 280 variants)
+// DOES: [Physics] Clears the stored bounding box, collects both bodies, the shape container and the dispatcher input, and passes them with the list of child agents to a helper (purpose of the helper unknown).
 // FLAGS: /O2 /Gy
 struct hkVector4 { float x, y, z, w; __forceinline void setZero4() { x = y = z = w = 0.0f; } };
 struct Shape { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual const void* getContainer(); };

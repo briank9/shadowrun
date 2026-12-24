@@ -1,4 +1,5 @@
 // STATUS: 94.9% push order of ebx/ebp around the onChange call (vtable in ebx, wants ebp)
+// DOES: [Physics] Copies stored collision state to another object; when a value in the state differs, a listener is called with the root of both bodies first (purpose unknown).
 // FLAGS: /O2 /Gy /EHs-c- /GS-
 // FUNCTION: 00a869f0
 extern "C" void* __cdecl hk_memcpy(void* dst, const void* src, unsigned int n); // 0x989840
