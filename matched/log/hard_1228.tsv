@@ -1,0 +1,1 @@
+00a888c0	100.0	60	10	/O2 /Gy /EHsc /MD /GS-	MATCH: improved from 83.1%; key read through child.getParent() (sibling 00a88670), setShape stores the key first; 121 variants in this queue

@@ -1,23 +1,14 @@
-// STATUS: 60.0% one instruction differs: original stores the float of the by-value argument through esp, ours through eax (one byte shorter)
-// FLAGS: /O2 /Gy /EHsc
-struct Collector {
-    virtual void v0();
-    float m_f;
-    void* m_ctx;
-    Collector(void* ctx) : m_ctx(ctx), m_f(*(float*)((char*)ctx + 4)) {}
-};
-struct Arg {
-    bool pad;
-    float f;
-    Arg(bool p, float v) : pad(p), f(v) {}
-    Arg(const Arg& o);
-};
+// STATUS: MATCH (the flag and the extra distance are two arguments; hkBool is a class with a copy constructor, as in 00a704a0)
+// FLAGS: /O2 /Gy
+struct hkBool { char b; hkBool() {} hkBool(bool x) : b(x) {} hkBool(const hkBool& o) : b(o.b) {} };
+struct hkRayHitCollector { char pad_0[4]; float m_earlyOutHitFraction; };
+struct Collector { virtual void addRayHit(); float m_earlyOutHitFraction; hkRayHitCollector* m_orig; Collector(hkRayHitCollector& c) : m_orig(&c) { m_earlyOutHitFraction = c.m_earlyOutHitFraction; } };
 struct hkSampledHeightFieldShape {
-    void castRay(void* a, void* b, Arg c, Collector* col);
-    void vf03(void* a, void* b, void* ctx);
+    void castRayInternal(const void* input, const void* cdBody, hkBool flag, float extra, Collector* col);
+    void vf03(const void* input, const void* cdBody, hkRayHitCollector& c);
 };
 // FUNCTION: 00a704f0
-void hkSampledHeightFieldShape::vf03(void* a, void* b, void* ctx) {
-    Collector col(ctx);
-    castRay(a, b, Arg(false, 0.0f), &col);
+void hkSampledHeightFieldShape::vf03(const void* input, const void* cdBody, hkRayHitCollector& c) {
+    Collector col(c);
+    castRayInternal(input, cdBody, false, 0.0f, &col);
 }

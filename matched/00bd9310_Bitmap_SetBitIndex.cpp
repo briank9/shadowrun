@@ -1,22 +1,25 @@
-// STATUS: 93.2% (59/59B; only mov ecx,edx; sub ecx,eax vs sub edx,eax; mov ecx,edx differs)
-struct Bits {
-  unsigned* data;
-  int pad_4;
-  unsigned count;
-  void SetBitIndex(int v);
+// STATUS: MATCH (hkBitField::setUnusedBits; getSize() called twice, used bit count in a local)
+// FLAGS: /O2 /Gy
+// hkBitField::setUnusedBits: called by resize (00bd9350) for the bits of the last word beyond the size.
+struct hkBitField {
+    unsigned* m_words;
+    int m_numWords;
+    int m_numBitsAndFlags;
+    int getSize() const { return m_numBitsAndFlags & 0x7fffffff; }
+    void setUnusedBits(int fill);
 };
-
 // FUNCTION: 00bd9310
-void Bits::SetBitIndex(int v) {
-  int n = (int)(count & 0x7fffffffU);
-  int w = (n - 1) >> 5;
-  unsigned* p = data + w;
-  if (n - (w << 5) < 0x20) {
-    unsigned m = (unsigned)-1 << (n - (w << 5));
-    if (v == 0) {
-      *p &= ~m;
-      return;
+void hkBitField::setUnusedBits(int fill)
+{
+    int numBits = getSize();
+    const int lastWord = (getSize() - 1) >> 5;
+    unsigned* p = m_words + lastWord;
+    int used = numBits - lastWord * 32;
+    if (used < 32) {
+        unsigned mask = 0xffffffff << used;
+        if (fill == 0)
+            *p &= ~mask;
+        else
+            *p |= mask;
     }
-    *p |= m;
-  }
 }
