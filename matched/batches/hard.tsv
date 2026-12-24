@@ -926,3 +926,19 @@ hard_924	00611860	Havok::Collidable::vf4C	668	98.6%+, slots and one-row swaps
 hard_925	00992f70	Wwise::Stream_ReadBytes	541	98.6%+, slots and one-row swaps
 hard_926	009a4e30	Wwise::Unk_LockedCompute	891	98.6%+, slots and one-row swaps
 hard_927	009dd460	Wwise::Scheduler_PickNextTask	785	98.6%+, slots and one-row swaps
+hard_928	00c09730	Havok::Physics_SolveConstraintPair	1679	98.4%+, x87 operand order and slots
+hard_929	00bef750	Havok::Math_AccumulateMatrixRows	1274	98.4%+, x87 operand order and slots
+hard_930	00b061f0	Havok::Tri_ComputeNormalAndSign	702	98.4%+, x87 operand order and slots
+hard_931	00a41d60	Havok::hk_00a41d60	627	98.4%+, x87 operand order and slots
+hard_932	00a7c540	hkSphereBoxAgent::vf05	1180	98.4%+, x87 operand order and slots
+hard_933	00b40f60	Havok::Quat_SlerpTransform	842	98.4%+, x87 operand order and slots
+hard_934	00a7e430	Havok::hk_00a7e430	684	98.4%+, x87 operand order and slots
+hard_935	00bf2ff0	Havok::Physics_ApplyImpulseRowPair	689	98.4%+, x87 operand order and slots
+hard_936	00c09dc0	Havok::Contact_ResolvePenetration	1310	98.4%+, x87 operand order and slots
+hard_937	00bef4e0	Havok::Mat3_MultiplyBlockStore	610	98.4%+, x87 operand order and slots
+hard_938	00b2b8c0	Havok::Collision_EdgeDistance	983	98.4%+, x87 operand order and slots
+hard_939	00b45780	Havok::hk_00b45780	3428	98.4%+, x87 operand order and slots
+hard_940	00bd3b10	Physics_SweepHitTest	1899	98.4%+, x87 operand order and slots
+hard_941	00a436f0	Havok::Anim_ApplyBonePoseBlend	806	98.4%+, x87 operand order and slots
+hard_942	00a83540	Havok::hk_00a83540	878	98.4%+, x87 operand order and slots
+hard_943	00a66730	hkCylinderShape::vf07	2674	98.4%+, x87 operand order and slots
