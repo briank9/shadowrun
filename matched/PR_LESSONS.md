@@ -4,6 +4,28 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2700: Match 5 functions, improve 3 (18 hard batches)
+
+- 009d9090 (cl 13.10): a "pure register rotation" can come from a static callee that takes an argument in a register. If the callee uses a register the caller never pushes, put its body in the file as `static __declspec(noinline)`.
+- 009d30e0: dead-looking copies to the stack that are overwritten later can be two locals in separate scopes sharing one slot.
+- 00999680: a loop test that stays at the top is a loop on an end flag, `while (!bEnd) { if (res == 1) ... else bEnd = true; }`. A local in the wrong parameter slot can mean the other parameters are one struct by value.
+- 009d7f00, 009e50b0: single-use values are moved down to their use; small local arrays (`__m64 l[2], r[2]`, `float t[3]`) make them evaluate at once and give the original spills.
+- 009d7f00: a count kept in eax to the end means the function returns it; `void` -> `unsigned int` fixed all registers.
+- 00895450: a 64-bit resource id is a union of `unsigned __int64` and `lo, hi`: compare and assign the 64-bit value, let the copy constructor write `hi` first. `Id x; x = a[i];` and `Id x(a[i]);` load the halves in a different order.
+- 006f26e0: two address members (10 and 18 bytes) in a struct of their own with its own `operator=` fixed the frame and the registers of the later array loops.
+- 006ae9b0: `h = n ? n->handle : 0; if (n) InterlockedIncrement(...)` in a temporary handle moves the null branch out of line.
+
+## PR 2699: Match 4 library functions, improve 2 (22 hard batches)
+
+- 00b86f12: a list pointer in ecx, reloaded right before a call that seems to take no arguments, means that call is a member of the same object.
+- 00ba808a: `mov eax,[head]; test eax,eax; mov esi,eax` is a head read twice in the source: `n = l.head; if (l.head) { do { ... } while (n); }`.
+- 00baf4c2: wrong register for the walk pointer of a strided sum: write `s += p[j * stride]`, not a hand-made pointer.
+- 00b7e991: swapped compare operands follow the source (`next != i`); repeat `arr[j].field` at each use instead of naming a pointer, and set the result pointer in both arms.
+- 00ba2ef7: `!x ^ !y` folds to `x ^ y`; `(bool)!x ^ (bool)!y` keeps neg/sbb/inc on both sides (278 of 281 bytes, registers still differ).
+- 00b99f33: which zero register is stored into address-taken locals follows declaration order.
+- 007bb1e0: `float& t = total; t += amount;` fixes the operand order of one addsd.
+- 00ad43a0: a filler-free draft has fewer wrong rows (156 against 237) but a lower byte score, so it is not installed; the retry loop comes out right with `numBodies * 0x80 + 0x90` written in place and a by-value int max helper.
+
 ## PR 2698: Match 10 Havok functions (13 hard batches)
 
 - 00b3d020: a loop over matrix columns with a copied rotation is an inlined stock helper. The header and body of a matched sibling (00ab4ac0) gave the frame and the x87 order at once.

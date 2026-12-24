@@ -1590,3 +1590,31 @@ hard_1588	00560770	Curve_ComputeSegmentParam	480	59.3%, 5 tries; all instruction
 hard_1589	00a601a0	hkMoppEmbeddedShape::vf03	106	73.6%, 2 tries; the page address is added the other way round (data loaded into esi instead of edi), rest equal
 hard_1590	00acbd90	Havok_FUN_00acbd90	32	11.1%, 4 tries; partial (see note in log)
 hard_1591	00aef690	Havok_FUN_00aef690	291	12.0%, 5 tries
+hard_1592	006f26e0	std::bad_alloc::ctor_dtor	1743	99.9%, improved from 71.8, 6 tries; compiler-made operator= of the 0x280-byte record, no filler; left: one address in the loop of the third array, [ebx+edx] against [edx+ebx]
+hard_1593	00b86a58	Path_ResolveRelative	457	99.1%, improved from 97.8, 4 tries; noalias on Url_SplitSchemeHostFragment fixed the late compare; left: the first wcslen uses edx/cx (original ecx/dx)
+hard_1594	007bb1e0	sr::Biped::vfBF	1333	98.4%, improved from 98.3, 6 tries; no filler. Left: id/src in each other's registers (ebx/ebp, whole function) and the operand order of the amount+total addsd
+hard_1595	009dbc40	Wwise::Obj_InitTwoCritSections	121	92.6%, improved from 89.3, 4 tries; one instruction out of place: m_88 = 0 belongs between the and and the or of the flag update
+hard_1596	00b87a87	Xui_RegisterObjectByName	265	88.3%, improved from 87.9, 4 tries; plain form without the old barrier knob; left: name/old and cs registers swapped
+hard_1597	009e50b0	Wwise::Filter_ProcessDelayLine	551	86.4%, improved from 49.0, 4 tries; 37 rows) structure, frame and slots right; left: in the five tap sum the original keeps adding to the register of the first partial sum, ours starts a new one (two float and two pointer registers change places)
+hard_1598	00ba6b7f	Image_Downsample2x2Avg	492	59.6%, improved from 50.6, 4 tries; first channel is exact; the original shifts every red and green term separately without sharing x >> 2 (per-term source gets it shared)
+hard_1599	009a0ea0	Wwise::Voices_BuildActiveMask	701	49.8%, improved from 43.9, 5 tries; the map is indexed and the table is a direct member; left: the original recomputes the table address before the second loop, ours keeps it in a register, so this and the map pointer trade registers
+hard_1600	00a0e989	Wwise::FUN_00a0e989	139	2.2%, 3 tries; from twin 009e0ad0)
+hard_1601	00a5d140	hkPackedConvexVerticesShape::vf0B	1253	85.2%, 4 tries; 2.6% -> 85.2%)
+hard_1602	00ba5d26	Init_ValidateAndApplyConfig	231	79.2%, 4 tries; body, registers and block order right; the original also pushes ebx/edi only after the argument checks and keeps a second mov eax,0x80070057 at the end (9 rows)
+hard_1603	00ba2ef7	Geom_SegmentsIntersect	281	52.7%, 4 tries; registers and block order match; only the neg/sbb/inc of each !IsLeft result is missing (cl folds !x ^ !y to x ^ y)
+hard_1604	00b99f33	Parse_SiuxHeaderRecords	330	49.5%, 4 tries; body right; the original spills this at entry and puts the E_INVALIDARG block in the middle, ours keeps this in edx
+hard_1605	009acd10	Wwise::Pool_PickRandomActiveEntry	882	57.1%, 5 tries; ebx and edi are swapped through the whole function (iPosition and pPlayList); one GetWeight call should use the local pPlayList
+hard_1606	00ad43a0	Havok::FUN_00ad43a0	1721	54.8%, 5 tries; hkConstraintSolverSetup::solve for one island; no-code knobs: if (0) ExtUse(&var) and an if/else with identical arms; left: registers and slots of the buffer retry loop
+hard_1607	00b16ee0	Havok::FUN_00b16ee0	1637	28.1%, 5 tries; hkGskAgentUtil_calcContactManifold, all calls and branches present; left: register choice from the find call on (orig numContactPoints in edi, result kept in edx), stack slots, 1622 vs 1637 bytes
+hard_1608	008e7790	sr::VTV::vf6F	2369	99.3%, 6 tries; first notice block: ref-form pin on m->a in MakeNoticeIdFirst fixes the store order; its zero/vtable still use ecx/eax (original ebp, then reloads config). Opaque zero there too swaps ebx/ebp (hit/config) in the whole function
+hard_1609	005fa400	FUN_005fa400	1080	99.1%, 6 tries; frame and all slots equal; left: one addsd two places early (schedule order in the first length)
+hard_1610	006c30e0	PixelStorm::EffectElement::vf0D	499	98.4%, 6 tries; J_ join on the WString release ptr (InterlockedDecrement) fixed the rotation; left: Resolve handle-copy store/reload order (edi load scheduled earlier in orig)
+hard_1611	008b2900	sr::srCinema::ctor_dtor	509	98.0%, 6 tries; real std::set (erase 0x8b2370) + unsigned refcount compare; only stack slots differ: Erase result temp and Resolve copy swapped (orig temp 0x14, this 0x18, copy 0x1c)
+hard_1612	00ba6083	Obj_CreateCurveSampleOut	130	95.4%, 6 tries; only "push 0" vs "mov ecx,[device]" scheduled in the other order; usage spill reproduced with a volatile local
+hard_1613	00b8774a	Config_ParseMemorySectionPath	399	90.2%, 6 tries; 3 instructions differ: obj is read from its slot twice after the last call, original keeps it in edi (naming it makes cl drop out from esi)
+hard_1614	00745e50	Session_BuildUserList	908	63.1%, 6 tries; 908 bytes. Player info reload differs in the two flag tests and shifts the inner loop by one byte.
+hard_1615	006ae9b0	std::bad_alloc::ctor_dtor	1773	42.9%, 6 tries; frame now 4 bytes right with the temp handle in one slot (`if (!n) h = 0; else {...}`); 2 bytes long: child in ebx not ebp (slot 0x14 vs 0x4c), visibility loop zero and views->positions reload, ErrorLog vptr store vs xor edi
+hard_1616	00508340	FUN_00508340	5602	13.8%, 6 tries; the matrix product and plane set-up at the start have other xmm registers and are 16 bytes off; from the triangle loop to the end about 60 instructions differ
+hard_1617	00659e80	Netlib::StartReplicationResponseMessage::ctor_dtor	277	99.3%, 7 tries; only q.a copy register (ecx vs edx) after the inlined msg ctor; conn/id order fixed by volatile id read + Tn(conn) + Tn(q.b)
+hard_1618	00812de0	sr::Bot_Flag::vf3B	2326	98.1%, 7 tries; Same size, frame slots match. Left: else-branch actor vptr load (mov edx,[esi]) not hoisted above the target stores (noalias, restrict, barriers, copy forms, joins all tried).
+hard_1619	00514380	Anim_BlendTransformKey	1281	79.9%, 7 tries; Frame and length match. SSE2 register choices, operand order and epilogue scheduling differ.
