@@ -56,3 +56,4 @@ long __stdcall Init_ValidateAndApplyConfig(Config* c)
 done:
   return ret;
 }
+// DOES: [Library] Checks a setup structure, creates or takes over the engine object it names, sets up the buffer and makes that engine the current one.

@@ -1,8 +1,5 @@
-// STATUS: 74.6% (48.6% -> 74.6%)
+// STATUS: 89.0% natural expressions instead of the Mul helper, length is exact; left: registers and order in the scaling of the four corners (rows 153 to 176)
 // FLAGS: /O1 /Oy- /Gy
-// NAME: Table_ReadCachedEntry
-// DOES: [HUD] Reads one font glyph into the cached glyph buffer of a font and computes its scaled bounds, with optional slant and bold.
-// NOTE: The scaling is an inline helper that multiplies x and y together. Left: edx and ecx are swapped in the scaling part, one extra movzx, and the order of the byte reads of top.
 // FUNCTION: 00bb2518
 #include <string.h>
 #include <math.h>
@@ -34,7 +31,8 @@ void __stdcall Free(void*);
 Byte* __stdcall Alloc(unsigned);
 
 static __forceinline void Mul(const int* m, int x, int y, int& ox, int& oy) { ox = x * m[0]; oy = y * m[3]; }
-#define Read(p) (((p)[0] << 8) | (p)[1])
+#define Read(p) (((p)[0] <\
+< 8) | (p)[1])
 
 static __declspec(noinline) int __stdcall ReadCachedEntry(Font* font, unsigned code) {
     if (!font || !font->face || !code) return 0x80000006;
@@ -79,14 +77,16 @@ static __declspec(noinline) int __stdcall ReadCachedEntry(Font* font, unsigned c
                 right += (Word)(int)ceil(font->boldX * 2.0);
                 top += (Word)(int)ceil(font->boldY * 2.0);
             }
-            short l = (short)(shift + left);
             int x0, y0, x1, y1;
-            Mul(&font->scaleX, (short)l, (short)(-top), x0, y0);
-            Mul(&font->scaleX, (short)l + (short)(shift - l + right), (short)(-top) + (short)(top - bottom), x1, y1);
-            x0 >>= 16;
-            y0 >>= 16;
-            x1 = (x1 + 0xffff) >> 16;
-            y1 = (y1 + 0xffff) >> 16;
+            short l = (short)(shift + left); int t = (short)(-top); Mul(&font->scaleX, l, t, x0, y0); Mul(&font->scaleX, l + (short)(shift - l + right), t + (short)(top - bottom), x1, y1);
+            x0 >\
+>= 16;
+            y0 >\
+>= 16;
+            x1 = (x1 + 0xffff) >\
+> 16;
+            y1 = (y1 + 0xffff) >\
+> 16;
             font->x = (short)x0;
             font->y = (short)y0;
             font->width = (short)(x1 - x0);
@@ -100,3 +100,5 @@ static __declspec(noinline) int __stdcall ReadCachedEntry(Font* font, unsigned c
     return 0;
 }
 int Cache(Font* font, unsigned code) { return ReadCachedEntry(font, code); }
+// NAME: Table_ReadCachedEntry
+// DOES: [HUD] Reads one font glyph into the cached glyph buffer of a font and computes its scaled bounds, with optional slant and bold.

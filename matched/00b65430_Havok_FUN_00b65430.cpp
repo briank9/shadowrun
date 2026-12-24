@@ -183,3 +183,4 @@ hkpConstraintInstance* hkConstraintUtils::convertToPowered(const hkpConstraintIn
     newConstraint->setName(originalConstraint->getName());
     return newConstraint;
 }
+// DOES: [Physics] Makes a motor-driven copy of a limited hinge or ragdoll constraint between the same two bodies; reports an error for any other type.

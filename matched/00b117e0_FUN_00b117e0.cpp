@@ -7,3 +7,4 @@
 float __cdecl FUN_00b117e0(int p1, float* p2, float p3) {
   return 0.0f;
 }
+// DOES: [Physics] Gives the approach speed of two moving bodies at a contact point along a normal, counting each body's spin with a 1.2 safety factor.

@@ -97,3 +97,4 @@ void FUN_00b11a30(Input* in, hkReal dt, Output* out)
     e.setRotatedDir2(out->t0, in->v50);
     e.sub4(c);
 }
+// DOES: [Physics] Works out the relative transform of two moving bodies at a time step and turns the constraint axes, pivots and offsets into the local spaces used by the solver.

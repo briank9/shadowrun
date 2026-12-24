@@ -117,3 +117,4 @@ found:
     }
     if (time == track->end) Notify(track, 15);
 }
+// DOES: [UI] Applies an animation track at a given time: finds the keyframes around it, blends each property value and sets it on the target, then sends the start and end notices.

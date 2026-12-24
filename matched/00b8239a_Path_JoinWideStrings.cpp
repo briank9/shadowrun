@@ -1,6 +1,5 @@
 // STATUS: MATCH
 // FILLER: `n2 ? name : name` in the second wcscpy (address computed in the original order)
-// NOTE: the second copy is a hand-written loop; wcscpy gives a shorter address computation (55.7%).
 // DOES: [Resource] Looks up a wide-string key, first with a prefix in front of it and then without, and returns the two values stored for it.
 // FLAGS: /O1 /Oy- /Gy
 #include <string.h>

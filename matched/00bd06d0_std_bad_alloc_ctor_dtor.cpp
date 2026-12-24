@@ -1,4 +1,4 @@
-// STATUS: 70.7% new float[] volume transpose; J_ joins stop cl sharing w*h between total and the plane stride; left: d*w operand order, tmp in eax not edx, plane store before the d>0 test
+// STATUS: 99.5% left: one multiply order (w * d, ours d * w). The J_ joins are still an artificial knob that keeps w*h from being shared
 // FLAGS: /O2 /Gy /EHsc /MD
 #include <new>
 #include <string.h>
@@ -10,8 +10,7 @@ extern int g_heap;
 inline void* __cdecl operator new[](size_t size)
 {
     void* p = Mem_AllocWithTlsHeap(size, g_heap);
-    if (p == 0) throw std::bad_alloc();
-    return p;
+    if (!p) { throw std::bad_alloc(); } return p;
 }
 inline void __cdecl operator delete[](void* p)
 {
@@ -24,17 +23,11 @@ void Transpose2(float* data, int w, unsigned int h, unsigned int d)
 {
     int total = J_(w) * J_(d) * h;
     float* tmp = new float[total];
-    const float* s = data;
-    float* plane = tmp;
+    const float* s = data; float* plane = tmp;
     for (unsigned int k = 0; k < d; k++) {
-        float* row = plane;
-        for (unsigned int j = 0; j < h; j++) {
+        for (unsigned int j = 0; j < h; j++) { float* row = &tmp[k * h * w + j];
             float* p = row;
-            for (int i = w; i > 0; i--) {
-                *p = *s;
-                s++;
-                p += h;
-            }
+            for (int i = w; i > 0; i--) { *p = *s; s++; p += h; }
             row++;
         }
         plane += w * h;
@@ -42,3 +35,5 @@ void Transpose2(float* data, int w, unsigned int h, unsigned int d)
     memcpy_s(data, total * 4, tmp, total * 4);
     delete[] tmp;
 }
+// NAME: Volume_TransposeFloats
+// DOES: [Library] Transposes every slice of a float volume in place: writes each row as a column into a temporary buffer and copies the result back over the input.
