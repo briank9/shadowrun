@@ -1,5 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00b88d8e)
 // FUNCTION: 00a5e9d0
-wchar_t* Havok_FUN_00a5e9d0() {
-  return L"XuiElement";
+extern const char g_data_00fcd4cc[];
+const void* Havok_FUN_00a5e9d0() {
+  return g_data_00fcd4cc;
 }
