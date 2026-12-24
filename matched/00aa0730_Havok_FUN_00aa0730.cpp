@@ -1,5 +1,10 @@
-// STATUS: 8.6% partial
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// NOTE: The comparison with _ReadWriteBarrier() in both branches makes no code; it only raises the register priority of elems.
+// FUNCTION: 00aa0730
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct ResolvedObj {
     void* get();
 };
@@ -9,7 +14,9 @@ struct Elem16 {
     void* f04;
     int f08;
     ResolvedObj* f0c;
+    __forceinline void* cls() { if (f04) return f04; if (f0c) return f0c->get(); return 0; }
 };
+struct Var { int k; ResolvedObj* o; Var(int a, ResolvedObj* b) : k(a), o(b) {} };
 
 struct Pair8 {
     int key;
@@ -24,24 +31,17 @@ struct ElemArray {
 struct PairArray {
     Pair8* data;
     int count;
+    int index(int k) const { for (int j = 0; j < count; ++j) if (data[j].key == k) return j; return -1; }
+    __forceinline ResolvedObj* find(int k) const { for (int j = 0; j < count; ++j) if (data[j].key == k) return data[j].val; return 0; }
 };
 
-// FUNCTION: 00aa0730
 void __cdecl hk_00aa0730(ElemArray* elems, PairArray* map) {
+    if ((int)(elems) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
     for (int i = 0; i < elems->count; ++i) {
-        Elem16* e = &elems->data[i];
-        if (e->f04 == 0 && (e->f0c == 0 || e->f0c->get() == 0)) {
-            ResolvedObj* found = 0;
-            for (int j = 0; j < map->count; ++j) {
-                if (map->data[j].key == e->f08) {
-                    found = map->data[j].val;
-                    break;
-                }
-            }
-            e->f08 = e->f08;
-            e->f0c = found;
-            e->f04 = (found != 0) ? found->get() : 0;
-            e->f0c = 0;
+        Elem16* e = &elems->data[i]; 
+        if (e->cls() == 0) {
+            ResolvedObj* found = map->find(e->f08); 
+            int k = e->f08; *(volatile int*)&e->f08 = k; e->f0c = found; e->f04 = found ? found->get() : 0; e->f0c = 0;
         }
     }
 }

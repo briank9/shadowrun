@@ -1,0 +1,2 @@
+009d3830	100.0	1248	104	/O2 /Gy	improved from 11.9%: cl 13.10; format bit fields 4/6/5/2/2/2, the function returns 1, the block align is computed into a local before the field stores; an empty comparison (no code) on the channel count selects the registers. Seconds are an estimate; compiles is the counted number of variants.
+00b5ec80	100.0	792	66	/O2 /Gy	improved from 93.5%: setIdentity and setDiagonal as loops over (i,i), double constants from float expressions. Seconds are an estimate; compiles is the counted number of variants.

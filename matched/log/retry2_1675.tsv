@@ -1,0 +1,2 @@
+0096b0c0	100.0	60	3	/O2 /Gy /EHsc /arch:SSE2 /MD	improved from 18.5%: needs /MD so that the std::exception constructor is an import. Seconds are an estimate; compiles is the counted number of variants.
+009ac720	100.0	1536	128	/O2 /Gy	improved from 33.3%: cl 13.10; list and array members with their own zeroing constructors, bit fields and the short members set in the body. Seconds are an estimate; compiles is the counted number of variants.

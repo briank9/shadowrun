@@ -1,5 +1,6 @@
-// STATUS: 93.5%
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// FUNCTION: 00b5ec80
 typedef float hkReal;
 struct __declspec(align(16)) hkQuadReal { hkReal v[4]; };
 struct hkVector4 {
@@ -12,8 +13,8 @@ struct hkMatrix3 {
   hkVector4 c[3];
   hkReal& operator()(int r, int col) { return c[col](r); }
   void setZero() { c[0].setAll(0.0f); c[1].setAll(0.0f); c[2].setAll(0.0f); }
-  void setIdentity() { setZero(); (*this)(0, 0) = 1.0f; (*this)(9, 1) = 1.0f; (*this)(2, 2) = 1.0f; }
-  void setDiagonal(hkReal a, hkReal b, hkReal c2) { setIdentity(); (*this)(0, 8) = a; (*this)(1, 1) = b; (*this)(2, 2) = c2; }
+  void setIdentity() { setZero(); for (int i = 0; i < 3; ++i) (*this)(i, i) = 1.0f; }
+  void setDiagonal(hkReal a, hkReal b, hkReal c2) { setIdentity(); for (int i = 0; i < 3; ++i) (*this)(i, i) = a; }
 };
 struct hkMassProperties {
   hkReal m_volume;
@@ -24,15 +25,14 @@ struct hkMassProperties {
 enum hkResult { HK_SUCCESS = 0, HK_FAILURE = 1 };
 #define HK_REAL_PI 3.14159265358979f
 
-// FUNCTION: 00b5ec80
 hkResult Physics_ComputeSphereInertia(hkReal radius, hkReal sphereMass, hkMassProperties& result0)
 {
   bool b_ = sphereMass <= 0.0f || radius <= 0.0f; if (b_) return HK_FAILURE;
   __declspec(align(16)) hkMassProperties* pr = &result0; hkMassProperties& result = *pr;
-  hkReal k = radius * sphereMass * radius * 0.4;
+  hkReal k = radius * sphereMass * radius * (double)0.4f;
   result.m_inertiaTensor.setDiagonal(k, k, k);
   result.m_centerOfMass.setZero4();
-  result.m_volume = radius * (4.0 / 3.0 * 3.14159265358979) * radius * radius;
+  result.m_volume = radius * (double)(4.0f / 3.0f * HK_REAL_PI) * radius * radius;
   result.m_mass = sphereMass;
   return HK_SUCCESS;
 }

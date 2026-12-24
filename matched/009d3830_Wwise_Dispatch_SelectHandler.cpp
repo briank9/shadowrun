@@ -1,48 +1,49 @@
-// STATUS: 11.9% partial (NOFILE -> 11.9%; 3 versions tested: mask=11.9%, bitfield=7.7%, char-arg=6.5%)
-// FUNCTION: 0x009d3830
-// COMPILER: 1310
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// NOTE: The comparison with _ReadWriteBarrier() in both branches makes no code; it only selects the registers of the channel update.
+// FUNCTION: 009d3830
+// COMPILER: 1310
 void Audio_DecodeU8ToFloat();
 void Decode_Byte8ToFloat();
 void Decode_Snorm8Row();
 void Audio_UnpackS16ToFloat();
 void Vertex_UnpackShortsToFloats();
 void Decode_ShortsToFloats();
-struct Fmt9d3 {
-    int pad0;
-    unsigned int bits;
+struct AudioFormat {
+    unsigned long uSampleRate;
+    unsigned long uNumChannels : 4;
+    unsigned long uBitsPerSample : 6;
+    unsigned long uBlockAlign : 5;
+    unsigned long uUnk : 2;
+    unsigned long uTypeID : 2;
+    unsigned long uInterleaveID : 2;
+    unsigned long uRest : 11;
+    unsigned long Bits() const { return uBitsPerSample; }
+    void Set1(unsigned long c) { uNumChannels = c; }
+    unsigned long Ch() const { return uNumChannels; }
+    void Set(unsigned long c, unsigned long b, unsigned long t, unsigned long i) { uNumChannels = c; uBlockAlign = b; uTypeID = t; uInterleaveID = i; }
+    void Set2(unsigned long b, unsigned long t, unsigned long i) { uBlockAlign = b; uTypeID = t; uInterleaveID = i; }
 };
-struct Disp9d3 {
-    void (*fn)();
-    unsigned int ch;
-    unsigned int outCh;
-    void Select(Fmt9d3* fmt, bool interleave);
+struct FormatConverter {
+    void (*m_pfn)();
+    unsigned long m_uInChannels;
+    unsigned long m_uOutChannels;
+    int SelectHandler(AudioFormat* io_pFormat, bool in_bMono);
 };
-void Disp9d3::Select(Fmt9d3* fmt, bool interleave) {
-    unsigned int c = fmt->bits & 0xf;
-    ch = c;
-    unsigned int f = (fmt->bits >> 4) & 0x3f;
-    outCh = c;
-    if (f == 8) {
-        if (c == 1) {
-            fn = &Audio_DecodeU8ToFloat;
-        } else if (interleave) {
-            fn = &Decode_Snorm8Row;
-            outCh = 1;
-        } else {
-            fn = &Decode_Byte8ToFloat;
-        }
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
+int FormatConverter::SelectHandler(AudioFormat* f, bool mono) {
+    m_uInChannels = f->uNumChannels;
+    unsigned long b = f->uBitsPerSample; m_uOutChannels = m_uInChannels;
+    if (b == 8) {
+        if (m_uInChannels == 1) m_pfn = Audio_DecodeU8ToFloat;
+        else if (mono) { m_pfn = Decode_Snorm8Row; m_uOutChannels = 1; }
+        else m_pfn = Decode_Byte8ToFloat;
     } else {
-        if (c == 1) {
-            fn = &Audio_UnpackS16ToFloat;
-        } else if (interleave) {
-            fn = &Decode_ShortsToFloats;
-            outCh = 1;
-        } else {
-            fn = &Vertex_UnpackShortsToFloats;
-        }
+        if (m_uInChannels == 1) m_pfn = Audio_UnpackS16ToFloat;
+        else if (mono) { m_pfn = Decode_ShortsToFloats; m_uOutChannels = 1; }
+        else m_pfn = Vertex_UnpackShortsToFloats;
     }
-    unsigned int v = (fmt->bits ^ ((fmt->bits ^ outCh) & 0xf));
-    fmt->bits = v;
-    fmt->bits = (((outCh & 7) << 2 | 0x280) << 10) | (v & 0xffeb83ff);
+    unsigned long c = m_uOutChannels; if ((int)(c) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier(); f->uNumChannels = c; unsigned long ba = m_uOutChannels * 4; f->uTypeID = 1; f->uInterleaveID = 1; f->uBlockAlign = ba;
+    return 1;
 }

@@ -1,4 +1,6 @@
-// STATUS: 87.6% - unneeded volatile removed
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// FUNCTION: 006e46b0
 extern "C" char vt_f41464[];
 extern int g_19421c0;
 extern const float g_f0b038;
@@ -17,32 +19,11 @@ struct Obj88 {
     static Obj88* Make(int tag);
 };
 
-// FUNCTION: 006e46b0
 Obj88* Obj88::Make(int tag) {
     Obj88* p = (Obj88*)DM_Mem_Alloc(0x88, tag);
     if (p != 0) {
         ((Base88*)p)->Init(g_19421c0);
-        float z = 0.0f;
-        float k1 = g_f0b038;
-        float k2 = g_f414a4;
-        p->f58 = k2;
-        p->f54 = k1;
-        float k3 = g_f0b0ec;
-        *(void* *)p = vt_f41464;
-        p->f50 = z;
-        p->f5c = k3;
-        p->f68 = z;
-        p->f6c = z;
-        p->f44 = z;
-        p->f48 = z;
-        p->f4c = z;
-        p->f70 = z;
-        p->f74 = z;
-        p->f78 = z;
-        p->f7c = z;
-        p->f80 = z;
-        p->f84 = z;
-        p->b40 = 0;
+        *(void**)p = vt_f41464; p->f50 = 0.0f; p->f54 = 1.0f; p->f58 = -1.5f; p->f5c = 1.5f;p->f68 = 0.0f; p->f6c = 0.0f; p->f44 = 0.0f; p->f48 = 0.0f; p->f4c = 0.0f; p->f70 = 0.0f; p->f74 = 0.0f; p->f78 = 0.0f; p->f7c = 0.0f; p->f80 = 0.0f; p->f84 = 0.0f; p->b40 = 0;
         return p;
     }
     return 0;

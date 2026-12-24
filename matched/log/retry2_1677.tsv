@@ -1,0 +1,1 @@
+009d8c20	100.0	360	30	/O2 /Gy	improved from 18.2%: cl 13.10; all format tests in one inline bool helper, struct assignment for the copy. Seconds are an estimate; compiles is the counted number of variants.

@@ -1,4 +1,10 @@
-// STATUS: 72.5% only diff: ours caches 0 in ebx (xor ebx; cmp ecx,ebx; mov [x],bl), original uses test/imm 0
+// STATUS: 94.6% (72.5% -> 94.6%)
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// NOTE: The comparison with _ReadWriteBarrier() in both branches makes no code; it only stops cl from keeping 0 in a register.
+// FUNCTION: 0042c710
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {
@@ -36,11 +42,10 @@ struct CPublicLobby { char pad[0x1c]; int f1c; char pad20[0x34 - 0x20]; char f34
     __forceinline void SetLabel(const wchar_t* x, const wchar_t* y) { XuiSetText(f1c, x, x, y); f34 = 0; } };
 static __forceinline bool Has(Info* p, int idx) { return p->rows[p->f50][idx] != 0; }
 static __forceinline int Slot(int h, int* t) { return Wrap_ReadFirstOutViaHandle(h, t); }
-// FUNCTION: 0042c710
 void CPublicLobby::vf14() {
     int tmp;
     int a = Slot(f35148, &tmp);
-    int b = Slot(f3514c, &tmp);
+    int b = Slot(f3514c, &tmp); if ((int)(b) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
     Info* p; int idx;
     if (a == b) {
         if (a == -1) return;

@@ -1,0 +1,3 @@
+0072fa80	100.0	840	70	/O2 /Gy /EHsc /arch:SSE2	improved from 92.2%: an empty comparison (no code) on k selects the registers. Seconds are an estimate; compiles is the counted number of variants.
+008e5680	100.0	1788	149	/O2 /Gy /MD /EHsc /arch:SSE2	improved from 47.7%: real std::vector erase with /MD; J_ (x ? x : x, no code) on the iterator stops cl from keeping it + 1 in a second loop register. Seconds are an estimate; compiles is the counted number of variants.
+009b3e40	100.0	60	4	/O2 /Gy	improved from 7.2%: cl 13.10; the matched 009b2f00 inlined with the own value, mode 1 and duration 0. Seconds are an estimate; compiles is the counted number of variants.

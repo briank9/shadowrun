@@ -1,5 +1,8 @@
-// STATUS: 98.8% eax/ecx swap at b->col load
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
+// NOTE: J_ (x ? x : x) on the collector pointer makes no code; it only selects eax for the load before the call.
+// FUNCTION: 00ac5280
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern float g_c0;
 
 struct ErrObj {
@@ -62,13 +65,12 @@ inline void setInput(Input* in, Body* b) {
     in->f10 = (unsigned char)base[b->f10 * 0x3c + 0x1b10];
 }
 
-// FUNCTION: 00ac5280
 void __stdcall hk_00ac5280(Body* b, Input* in, Output* out) {
     out->f3030 = g_c0;
     out->f3060 = 0;
     out->cur = out->buf;
     setInput(in, b);
-    hk_00b18550(b, in, out, b->col);
+    hk_00b18550(b, in, out, J_(b->col));
     if (g_err->getRemaining() == 0) {
         g_err->failed = 1;
     }

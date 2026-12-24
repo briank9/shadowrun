@@ -1,5 +1,11 @@
-// STATUS: 92.2% improved from 91.0%: named Key local fixes post-call edx/ecx; keys still eax vs ecx and Key fields loaded before sub esp (want interleaved Key(int,const int&) with keys in ecx / dest in eax)
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// NOTE: The comparison with _ReadWriteBarrier() in both branches makes no code; it only raises the register priority of k.
+// FUNCTION: 0072fa80
 // Connect_CollectParamValues: finds the slot of id, then resolves each key of that slot into its value list.
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
+extern "C" void _ReadWriteBarrier();
+#pragma intrinsic(_ReadWriteBarrier)
 struct Key {
   int a, b;
   Key(int x, const int& y) : a(x), b(y) {}
@@ -28,7 +34,6 @@ struct Connect {
   ValList* CollectParamValues(int id);
 };
 
-// FUNCTION: 0072fa80
 ValList* Connect::CollectParamValues(int id) {
   ValList* r = 0;
   int i = Find(id);
@@ -36,8 +41,8 @@ ValList* Connect::CollectParamValues(int id) {
     r = &valLists[i];
     for (int j = 0; j < valLists[i].count; j++) {
       Key* k = keyLists[i].keys;
-      Key kk(k[j].a, k[j].b);
-      Obj* o = Lookup(kk);
+      if ((int)(k) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
+      Obj* o = Lookup(Key(k[j].a, k[j].b));
       int* d = &valLists[i].vals[j];
       if (o) *d = o->value;
       else *d = 0;

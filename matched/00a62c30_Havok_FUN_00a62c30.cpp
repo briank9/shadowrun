@@ -1,10 +1,11 @@
-// FUNCTION: 00a62c30
-// STATUS: 86.7% partial
+// STATUS: MATCH
 // FLAGS: /O2 /Ob2 /Oi /Ot /Oy /GF /Gy /EHs-c- /MT
+// FUNCTION: 00a62c30
 struct RefObj {
     void* vt;
     unsigned short m_memSizeAndFlags;
     short m_refCnt;
+    inline void addReference() { if (m_memSizeAndFlags != 0) m_refCnt++; }
 };
 struct Elem16 {
     RefObj* obj;
@@ -12,13 +13,14 @@ struct Elem16 {
     int pad8;
     int count;
 };
+extern "C" void __cdecl hkArrayUtil__reserve(void* arr, int newCap, int elemSize);
 struct hkArray16 {
     Elem16* m_data;
     int m_size;
     int m_capacityAndFlags;
-    void setSize(int n);
+    __forceinline void setSize(int n) { int cap = m_capacityAndFlags & 0x3fffffff; if (cap < n) { int nc = cap * 2; if (n >= nc) nc = n; hkArrayUtil__reserve(this, nc, 0x10); } m_size = n; }
+    Elem16& operator[](int i) { return m_data[i]; }
 };
-extern "C" void __cdecl hkArrayUtil__reserve(void* arr, int newCap, int elemSize);
 struct Owner {
     char pad0[0x18];
     hkArray16 m_arr;
@@ -26,21 +28,13 @@ struct Owner {
     void init(RefObj** objs, int n, void** extras);
 };
 void Owner::init(RefObj** objs, int n, void** extras) {
-    hkArray16* arr = &m_arr;
-    int cap = arr->m_capacityAndFlags & 0x3fffffff;
-    if (cap < n) {
-        int newCap = cap * 2;
-        if (n >= newCap) newCap = n;
-        hkArrayUtil__reserve(arr, newCap, 0x10);
-    }
-    arr->m_size = n;
+    m_arr.setSize(n);
     for (int i = 0; i < n; ++i) {
         if (objs[i]) {
-            arr->m_data[i].obj = objs[i];
-            arr->m_data[i].extra = extras ? extras[i] : 0;
-            if (objs[i]->m_memSizeAndFlags != 0)
-                objs[i]->m_refCnt++;
-            arr->m_data[i].count = n;
+            m_arr[i].obj = objs[i];
+            m_arr[i].extra = extras ? extras[i] : 0;
+            objs[i]->addReference();
+            m_arr[i].count = n;
         }
     }
     finish();

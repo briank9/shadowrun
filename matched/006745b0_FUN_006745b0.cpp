@@ -1,5 +1,7 @@
-// FUNCTION: 006745b0
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /MD
+// DOES: [Data] Asks an open registry key for its longest value name and value data and allocates one buffer for each.
+// FUNCTION: 006745b0
 
 extern "C" void* __cdecl Alloc674(unsigned int size);
 extern "C" __declspec(dllimport) unsigned long __stdcall RegApi674(
@@ -34,7 +36,8 @@ Obj674::Obj674(Param674* p)
     m_buf2 = 0;
     m_err = m_param->err;
     if (m_err == 0) {
-        m_err = RegApi674(m_param->hKey, 0, 0, 0, 0, 0, 0, &m_hSubKey, &m_len1, &m_len2, 0, 0);
+        void* h = m_param->hKey;
+        m_err = RegApi674(h, 0, 0, 0, 0, 0, 0, &m_hSubKey, &m_len1, &m_len2, 0, 0);
     }
     if (m_err == 0 && m_hSubKey != 0) {
         m_len1 += 1;

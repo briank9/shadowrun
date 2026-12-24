@@ -1,0 +1,3 @@
+007dfec0	75.9	1212	101	/O2 /Gy /EHsc /arch:SSE2	unchanged: left is the position of the 0.0 load and one extra or missing dead store; no form gave both. Seconds are an estimate; compiles is the counted number of variants.
+009944f0	100.0	144	12	/O2 /Gy	improved from 14.5%: cl 13.10; iterator struct {item, previous} and an inline RemoveItem as in the matched 0099bf90. Seconds are an estimate; compiles is the counted number of variants.
+00a4f100	58.4	2028	169	/O2 /Gy /GS- /EHs-c-	improved from 45.8%: write loop inlined; left is the buffer pointer, which should live in ebx and be spilled to its argument slot around the flush loop; RTM gives the same. Seconds are an estimate; compiles is the counted number of variants.
