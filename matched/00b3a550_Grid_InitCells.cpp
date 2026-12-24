@@ -1,56 +1,56 @@
-// STATUS: 93.6% 282/282 B, insn 98.9% 1 diff: mov ebx,[esp+0xc] inside vs after outer loop
+// STATUS: MATCH
 // FLAGS: /O2 /Gy
-// Builds the initial tetrahedron: 4 faces x 3 half-edges linked from a static offset table, then orients it.
+// DOES: [Physics] Builds the first tetrahedron of a hull: links 4 triangles with 3 edges each from a fixed table, turns them the right way out if needed and computes their planes.
 struct __declspec(align(16)) Vec4 {
   float x, y, z, w;
 };
-struct Face;
-struct Edge {
-  Vec4* v;       // +0
-  Edge* next;    // +4
-  Edge* twin;    // +8
-  Face* face;    // +c
+struct TetraFace;
+struct TetraEdge {
+  Vec4* v;          // +0
+  TetraEdge* next;  // +4
+  TetraEdge* twin;  // +8
+  TetraFace* face;  // +c
 };
-struct Face {
-  Vec4 plane;    // +0
-  Edge e[3];     // +10
+struct TetraFace {
+  Vec4 plane;       // +0
+  TetraEdge e[3];   // +10
   int x40;
   int x44;
   int pad[2];
+  __forceinline TetraEdge* Begin() { return e; }
   void ComputePlane();   // 0xb3a270
 };
 struct Link { int v; int f; int e; };
 extern const Link g_tetraLinks[12];   // 0xfeac40
 
-struct Hull {
+struct TetraHull {
   char pad_0[0x10];
-  int numVerts;              // +0x10
+  int numVerts;                      // +0x10
   int pad_14[3];
   Vec4 verts[(0xf70 - 0x20) / 16];   // +0x20
-  Face faces[4];             // +0xf70
+  TetraFace faces[4];                // +0xf70
   void InitTetra();
 };
 
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 00b3a550
-void Hull::InitTetra() {
+void TetraHull::InitTetra() {
   numVerts = 4;
   const Link* t = g_tetraLinks;
-  Face* f0 = faces;
-  Face* f3 = &faces[3];
-  Face* end = faces + 4;
-  for (Face* f = faces; f != end; ++f) {
+  TetraFace* f3 = &faces[3];
+  TetraFace* end = faces + 4;
+  for (TetraFace* f = faces; f != end; ++f) {
+    f->x44 = 0;
     f->e[0].next = &f->e[1];
     f->e[1].next = &f->e[2];
-    f->x44 = 0;
     f->e[2].next = &f->e[0];
-    for (Edge* e = J_(f->e); e < f->e + 3; ++e) {
+    for (TetraEdge* e = f->Begin(); e < f->e + 3; ++e) {
       e->face = f;
       e->v = (Vec4*)((char*)verts + t->v);
-      e->twin = (Edge*)((char*)faces[0].e + t->f + t->e);
+      e->twin = (TetraEdge*)((char*)faces[0].e + t->f + t->e);
       ++t;
     }
   }
+  TetraFace* f0 = faces;
   f3->ComputePlane();
   Vec4& b = verts[4];
   Vec4& a = verts[0];
@@ -68,8 +68,9 @@ void Hull::InitTetra() {
     faces[1].e[1].v = &a;
     f0->e[2].v = &a;
   }
+  TetraFace* g = faces;
   for (int i = 3; i >= 0; i--) {
-    f0->ComputePlane();
-    f0++;
+    g->ComputePlane();
+    g++;
   }
 }

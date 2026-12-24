@@ -1,12 +1,7 @@
+// STATUS: MATCH
 // COMPILER: RTM
-// STATUS: 95.6% under VS2005 RTM; left: a few register choices
 // FLAGS: /O2 /Gy /EHs-c- /GS-
-// NOTE: USE(x) (a barrier in both arms) and Tn(x) (x ? x : x) emit no code; only register choice or order depends on them.
 // DOES: [Physics] Removes one contact point from a simple contact constraint and lowers the solver size counters of its owners.
-extern "C" void _ReadWriteBarrier(void);
-#pragma intrinsic(_ReadWriteBarrier)
-#define USE(x) if ((int)(x) > 0) _ReadWriteBarrier(); else _ReadWriteBarrier();
-template<class T> inline T Tn(T x) { return x ? x : x; }
 typedef unsigned char hkUint8;
 typedef unsigned short hkUint16;
 typedef unsigned int hkUint32;
@@ -16,6 +11,7 @@ struct hkConstraintInfo {
     int m_numSolverResults;
     int m_numSolverElemTemps;
     __forceinline void clear() { m_maxSizeOfSchema = 0; m_sizeOfSchemas = 0; m_numSolverResults = 0; m_numSolverElemTemps = 0; }
+    __forceinline void sub(const hkConstraintInfo& d) { m_sizeOfSchemas -= d.m_sizeOfSchemas; m_numSolverResults -= d.m_numSolverResults; m_numSolverElemTemps -= d.m_numSolverElemTemps; }
 };
 struct hkContactPointProperties { char pad[0xf]; hkUint8 m_flags; int pad10; };
 struct hkSimpleContactConstraintAtom {
@@ -30,10 +26,12 @@ struct hkSimpleContactConstraintAtom {
 struct hkSimulationIsland {
     char pad[0x14];
     hkUint16 m_sizeOfSchemas, m_numSolverResults, m_numSolverElemTemps;
+    __forceinline void sub(const hkConstraintInfo& d) { m_numSolverResults -= (hkUint16)d.m_numSolverResults; m_numSolverElemTemps -= (hkUint16)d.m_numSolverElemTemps; m_sizeOfSchemas -= (hkUint16)d.m_sizeOfSchemas; }
 };
 struct hkConstraintInstance {
     char pad[0x28];
     hkSimulationIsland* m_owner;
+    __forceinline hkSimulationIsland* getOwner() const { return m_owner; }
 };
 struct hkConstraintOwner {
     char pad[8];
@@ -67,33 +65,17 @@ void hkSimpleContactConstraintData::removeContactPoint(hkConstraintOwner& owner,
     hkSimpleContactConstraintAtom* atom = m_atom;
     int index = m_idMgr.m_data[id];
     m_idMgr.m_data[id] = 0xff;
-    hkSimpleContactConstraintAtom* oldAtom = m_atom; int n = atom->m_numContactPoints;
-    hkConstraintInfo delta;
-    delta.m_numSolverResults = 0; delta.m_numSolverElemTemps = 0; int size = 0;
-    if (n == 2) {
-        size = 0x20;
-        delta.m_numSolverResults = 1;
-        delta.m_numSolverElemTemps = 1;
-    }
-    delta.m_numSolverResults++;
-    if (n & 1) size += 0x30;
-    else size += 0x40;
-    delta.m_numSolverElemTemps++;
+    
+    int n = atom->m_numContactPoints; hkConstraintInfo delta; delta.clear(); hkSimpleContactConstraintAtom* oldAtom = m_atom;
+    if (n == 2) { delta.m_sizeOfSchemas = 0x20; delta.m_numSolverResults = 1; delta.m_numSolverElemTemps = 1; }
+    if (n & 1) { delta.m_sizeOfSchemas += 0x30; delta.m_numSolverResults++; delta.m_numSolverElemTemps++; } else { delta.m_sizeOfSchemas += 0x40; delta.m_numSolverResults++; delta.m_numSolverElemTemps++; }
     removeAt(atom, index);
     atom->getProps()[index].m_flags &= ~2;
-    hkSimpleContactConstraintAtom* newAtom = shrink(m_atom, 1);
-    m_atom = newAtom;
+    hkSimpleContactConstraintAtom* newAtom = shrink(m_atom, 1); m_atom = newAtom;
     m_idMgr.remove(index);
-    USE(size) USE(size)
-    hkConstraintInstance* con = Tn(m_constraint);
-    if (con->m_owner) {
-        owner.m_info.m_sizeOfSchemas -= size;
-        owner.m_info.m_numSolverResults -= delta.m_numSolverResults;
-        owner.m_info.m_numSolverElemTemps -= delta.m_numSolverElemTemps;
-        hkSimulationIsland* island = con->m_owner;
-        island->m_numSolverResults -= (hkUint16)delta.m_numSolverResults;
-        island->m_numSolverElemTemps -= (hkUint16)delta.m_numSolverElemTemps;
-        island->m_sizeOfSchemas -= (hkUint16)size;
+    hkConstraintInstance* con = m_constraint; if (con->m_owner) {
+        owner.sub(delta);
+        con->m_owner->sub(delta);
     }
     if (oldAtom != m_atom) {
         replaceAtom(m_constraint, oldAtom, m_atom, m_atom->m_sizeOfAllAtoms);
