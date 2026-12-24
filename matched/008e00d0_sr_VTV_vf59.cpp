@@ -1,4 +1,4 @@
-// STATUS: 95.7% frame, slots, length, block order and the second pair of matrix products match; left: operand roles in the first pair (MulA, MulB are the same product spelled per call; one shared Mul gives 90.5%)
+// STATUS: 95.8% frame, slots, length, block order and the second pair of matrix products match; left: operand roles in the first pair (MulA, MulB are the same product spelled per call; one shared Mul gives 90.5%)
 // DOES: [Objects] Per-tick update that places the VTV object: follows its owner's attachment node or site (or its own rotation, position and offset when driven), passes the new transform and velocities on, and returns whether it moved.
 struct Vec3 { float x, y, z; };
 struct Float3 {
@@ -249,8 +249,9 @@ bool VTV::vf59(const Update* u)
     Node* n = node.Get();
     Site* s = site.Get();
     if (n || !s) return false;
+    Site* a = anchor.Get();
     Matrix inv;
-    inv.Set(anchor.Get()->local);
+    inv.Set(a->local);
     Matrix w;
     s->World(&w);
     inv.InvertOrtho();

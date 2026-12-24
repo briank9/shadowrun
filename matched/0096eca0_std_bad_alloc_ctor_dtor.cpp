@@ -1,4 +1,4 @@
-// STATUS: 97.0% left: y factor roles in the rotated move vector (its extra spill shifts the low stack slots by 4), load order of two rotation x reads
+// STATUS: 97.4% same length and frame; left: y factor roles in the rotated move vector (its extra spill shifts the low stack slots by 4), load order of two rotation x reads
 // DOES: [Animation] Applies one evaluated animation frame to an actor: bone positions and rotations go to the output pose, attached nodes get their matrices and weights, root motion sets the actor's movement or its position and angles, and the frame's events and weight channels are passed on.
 // NAME: AnimatedActor::ApplyPose (own name)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
@@ -168,6 +168,19 @@ struct __declspec(align(16)) Matrix {
     }
 };
 
+extern const float g_negOne;   // 0xf1b1b8
+extern const float g_eps;      // 0xf1b174
+extern const float g_halfPi;   // 0xf1b158
+// 008da960; the original compiler could see this body: it decides registers after the calls
+__declspec(noinline) Vec3& Vec3::Euler(const Quat& q) {
+    const float two = g_two; const float eps = g_eps;
+    float xz = q.x * q.z; float yw = q.y * q.w; float ww = q.w * q.w; float xx = q.x * q.x; float yy = q.y * q.y; float zz = q.z * q.z;
+    float s = (q.w * q.x - q.y * q.z) * two;
+    if (AbsF(s - g_one) <= eps) { y = atan2f((yw - xz) * two, xx + ww - yy - zz); x = g_halfPi; z = g_zero; }
+    else if (AbsF(s - g_negOne) <= eps) { y = atan2f((yw - xz) * two, xx + ww - yy - zz); x = -g_halfPi; z = g_zero; }
+    else { x = asinf(s); y = atan2f((yw + xz) * two, ww - xx - yy + zz); z = atan2f((q.x * q.y + q.z * q.w) * two, ww - xx + yy - zz); }
+    return *this;
+}
 struct OutputPose {
     char pad0[0x258];
     Matrix* entries;

@@ -1,4 +1,4 @@
-// STATUS: 95.4% third product, identity, copies, calls and frame exact; left: which of two sums is the running one in elements [2][0], [3][0] and a few loads of the first two matrix products (shake offset times shake matrix)
+// STATUS: 98.0% (rotation as its own 3x3 class plus a position member makes products two and three and the identity exact); left: in the first product (offset times first shake) the load order of b(0,0), b(1,0) and which sum is the running one
 // DOES: [Animation] Adds up to two sine-wave shakes (position and rotation) to an attached object's offset, places the object and its component with the result, then resets all shake values.
 #include <math.h>
 extern const float g_initValue;                       // 0xf1b18c (0.0f)
@@ -19,50 +19,37 @@ inline const Vec3& ZeroAngles() { static Vec3 v(0.0f, 0.0f, 0.0f); return v; }
 
 struct Mat3 {
     float m[3][3];
+    __forceinline const float& operator()(int i, int j) const { return m[i][j]; }
+    __forceinline float* operator[](int i) { return m[i]; }
+    __forceinline const float* operator[](int i) const { return m[i]; }
     Mat3* SetFromEulerAngles(const Vec3& a);          // 0x4f11a0
 };
-
 struct __declspec(align(16)) Mat4 {
-    Vec3 r[4];
-    __forceinline Vec3& operator[](int i) { return r[i]; }
-    __forceinline const Vec3& operator[](int i) const { return r[i]; }
-    __forceinline const Vec3& Row(int i) const { return r[i]; }
-    __forceinline const float& operator()(int i, int j) const { return r[i][j]; }
-    __forceinline float& at(int i, int j) { return r[i][j]; }
-    __forceinline const float& at(int i, int j) const { return r[i][j]; }
-    __forceinline float Get(int i, int j) const { return r[i][j]; }
+    Mat3 rot;
+    Vec3 pos;
+    __forceinline const float& operator()(int i, int j) const { return i < 3 ? rot(i,j) : pos[j]; }
+    __forceinline float* operator[](int i) { return (float*)this + i * 3; }
+    __forceinline const float* operator[](int i) const { return (const float*)this + i * 3; }
     Mat4() {}
-    __forceinline Mat4(const Mat4& o) { (*this)[0][0] = o(0,0); (*this)[0][1] = o(0,1); (*this)[0][2] = o(0,2);
-        (*this)[1][0] = o(1,0); (*this)[1][1] = o(1,1); (*this)[1][2] = o(1,2);
-        (*this)[2][0] = o(2,0); (*this)[2][1] = o(2,1); (*this)[2][2] = o(2,2);
-        (*this)[3][0] = o(3,0); (*this)[3][1] = o(3,1); (*this)[3][2] = o(3,2); }
-    __forceinline Mat4(const Vec3& pos) {
-        (*this)[0][0] = g_one; (*this)[0][1] = g_initValue; (*this)[0][2] = g_initValue;
-        (*this)[1][0] = g_initValue; (*this)[1][1] = g_one; (*this)[1][2] = g_initValue;
-        (*this)[2][0] = g_initValue; (*this)[2][1] = g_initValue; (*this)[2][2] = g_one;
-        (*this)[3][0] = pos.x; (*this)[3][1] = pos.y; (*this)[3][2] = pos.z;
-    }
-    __forceinline void SetIdentity() {
-        float zero = g_initValue; float one = g_one; r[0].Set(one, zero, zero); r[1].Set(zero, one, zero); r[2].Set(zero, zero, one); r[3].Set(zero, zero, zero);
-    }
-    Mat3& Rot() { return *(Mat3*)this; }
+    __forceinline Mat4(const Mat4& o) { rot[0][0] = o.rot(0,0); rot[0][1] = o.rot(0,1); rot[0][2] = o.rot(0,2); rot[1][0] = o.rot(1,0); rot[1][1] = o.rot(1,1); rot[1][2] = o.rot(1,2); rot[2][0] = o.rot(2,0); rot[2][1] = o.rot(2,1); rot[2][2] = o.rot(2,2); pos.x = o.pos.x; pos.y = o.pos.y; pos.z = o.pos.z; }
+    __forceinline Mat4(const Vec3& p) { float zero = g_initValue; float one = g_one; rot[0][0] = one; rot[0][1] = zero; rot[0][2] = zero; rot[1][0] = zero; rot[1][1] = one; rot[1][2] = zero; rot[2][0] = zero; rot[2][1] = zero; rot[2][2] = one; pos.x = p.x; pos.y = p.y; pos.z = p.z; }
+    __forceinline void SetIdentity() { float zero = g_initValue; float one = g_one; ((Vec3&)rot.m[0]) = Vec3(one, zero, zero); ((Vec3&)rot.m[1]) = Vec3(zero, one, zero); ((Vec3&)rot.m[2]) = Vec3(zero, zero, one); pos.x = zero; pos.y = zero; pos.z = zero; }
     Mat4& operator=(const Mat4& src);                 // 0x4010f0
 };
-
 __forceinline Mat4 Mul(const Mat4& a, const Mat4& b) {
     Mat4 o;
-    (&o.r[0].x)[0] = a.r[0].x * b(0,0) + a.r[0].y * b(1,0) + a.r[0].z * b(2,0);
-    (&o.r[1].x)[0] = a.r[1].x * b(0,0) + a.r[1].y * b(1,0) + a.r[1].z * b(2,0);
-    (&o.r[2].x)[0] = a.r[2].x * b(0,0) + a.r[2].y * b(1,0) + a.r[2].z * b(2,0);
-    (&o.r[3].x)[0] = a.r[3].x * b(0,0) + a.r[3].y * b(1,0) + a.r[3].z * b(2,0) + b(3,0);
-    (&o.r[0].x)[1] = a.r[0].x * b(0,1) + a.r[0].y * b(1,1) + a.r[0].z * b(2,1);
-    (&o.r[1].x)[1] = a.r[1].x * b(0,1) + a.r[1].y * b(1,1) + a.r[1].z * b(2,1);
-    (&o.r[2].x)[1] = a.r[2].x * b(0,1) + a.r[2].y * b(1,1) + a.r[2].z * b(2,1);
-    (&o.r[3].x)[1] = a.r[3].x * b(0,1) + a.r[3].y * b(1,1) + a.r[3].z * b(2,1) + b(3,1);
-    (&o.r[0].x)[2] = a.r[0].x * b(0,2) + a.r[0].y * b(1,2) + a.r[0].z * b(2,2);
-    (&o.r[1].x)[2] = a.r[1].x * b(0,2) + a.r[1].y * b(1,2) + a.r[1].z * b(2,2);
-    (&o.r[2].x)[2] = a.r[2].x * b(0,2) + a.r[2].y * b(1,2) + a.r[2].z * b(2,2);
-    (&o.r[3].x)[2] = a.r[3].x * b(0,2) + a.r[3].y * b(1,2) + a.r[3].z * b(2,2) + b(3,2);
+    o.rot[0][0] = a.rot(0,0) * b.rot(0,0) + a.rot(0,1) * b.rot(1,0) + a.rot(0,2) * b.rot(2,0);
+    o.rot[1][0] = a.rot(1,0) * b.rot(0,0) + a.rot(1,1) * b.rot(1,0) + a.rot(1,2) * b.rot(2,0);
+    o.rot[2][0] = a.rot(2,0) * b.rot(0,0) + a.rot(2,1) * b.rot(1,0) + a.rot(2,2) * b.rot(2,0);
+    o.pos.x = a.pos.x * b.rot(0,0) + a.pos.y * b.rot(1,0) + a.pos.z * b.rot(2,0) + b.pos.x;
+    o.rot[0][1] = a.rot(0,0) * b.rot(0,1) + a.rot(0,1) * b.rot(1,1) + a.rot(0,2) * b.rot(2,1);
+    o.rot[1][1] = a.rot(1,0) * b.rot(0,1) + a.rot(1,1) * b.rot(1,1) + a.rot(1,2) * b.rot(2,1);
+    o.rot[2][1] = a.rot(2,0) * b.rot(0,1) + a.rot(2,1) * b.rot(1,1) + a.rot(2,2) * b.rot(2,1);
+    o.pos.y = a.pos.x * b.rot(0,1) + a.pos.y * b.rot(1,1) + a.pos.z * b.rot(2,1) + b.pos.y;
+    o.rot[0][2] = a.rot(0,0) * b.rot(0,2) + a.rot(0,1) * b.rot(1,2) + a.rot(0,2) * b.rot(2,2);
+    o.rot[1][2] = a.rot(1,0) * b.rot(0,2) + a.rot(1,1) * b.rot(1,2) + a.rot(1,2) * b.rot(2,2);
+    o.rot[2][2] = a.rot(2,0) * b.rot(0,2) + a.rot(2,1) * b.rot(1,2) + a.rot(2,2) * b.rot(2,2);
+    o.pos.z = a.pos.x * b.rot(0,2) + a.pos.y * b.rot(1,2) + a.pos.z * b.rot(2,2) + b.pos.z;
     return o;
 }
 struct Ent {
@@ -139,7 +126,7 @@ void hkHelper007c6250::hk_007c6250(int unused) {
             amp1Rot.y *= sinf(time1Rot.y * freq1Rot.y * TWO_PI);
             amp1Rot.z *= sinf(time1Rot.z * freq1Rot.z * TWO_PI);
             Mat4 a(amp1Pos);
-            a.Rot().SetFromEulerAngles(amp1Rot);
+            a.rot.SetFromEulerAngles(amp1Rot);
             offset = Mul(offset, a);
         }
         if (shake2) {
@@ -150,7 +137,7 @@ void hkHelper007c6250::hk_007c6250(int unused) {
             amp2Rot.y *= sinf(time2Rot.y * freq2Rot.y * TWO_PI);
             amp2Rot.z *= sinf(time2Rot.z * freq2Rot.z * TWO_PI);
             Mat4 a(amp2Pos);
-            a.Rot().SetFromEulerAngles(amp2Rot);
+            a.rot.SetFromEulerAngles(amp2Rot);
             offset = Mul(offset, a);
         }
         {

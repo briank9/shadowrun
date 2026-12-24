@@ -4394,3 +4394,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `cmp [eax],0` before a filter call is `if (filter && !inlineMember(...)) return;`. The member (`isCollisionEnabledFor`) also gave the right frame.
 - Never run two searches with the same TMPD: the results get mixed.
 - Next: 00b15a80 has a draft with 6 wrong rows; the 0x53 id block and the pop order exclude each other in about 4,000 forms. Drafts and scripts: matched/scratch/hard_havok6/dec24/notes.md.
+
+## LESSONS: LARGE MATRIX AND ANIMATION FUNCTIONS, CALLEE BODIES (Dec 24; 00701f40 93.6 -> 98.1%, 007c6250 95.4 -> 98.0%, 0096eca0 97.0 -> 97.4%, 008e00d0 95.7 -> 95.8%, no filler)
+- Wrong xmm roles far from any call can still come from a callee body. An invented stand-in body can be worse than none: look for "simplified stand-ins" in the file and put the matched body in as `__declspec(noinline)` (00701f40 96.1 -> 98.1% with 006fc970; 0096eca0 with 008da960). Find the callee by its call address in the exe, not by its guessed name.
+- eax/ecx/edx rotated by one after three row loads: pass the row through an inline accessor that returns a Vec3 (00701f40).
+- Only the x component (offset 0) has reversed operand roles: use a plain local or an inline member instead of a reference or a union (00701f40).
+- One matrix class with its own 3x3 part and its own position, and one product returned by value (007c6250). A pointer from a handle call read into a named local (008e00d0).
+- The order of the factors in a product had no effect here; how the terms are grouped, the kind of accessor and inlining did.
+- Next steps and drafts with fewer wrong rows: matched/scratch/hard_matrix3/notes.md.
