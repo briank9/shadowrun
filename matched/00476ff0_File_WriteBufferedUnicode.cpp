@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Saves a settings file under a new name.
+// NAME: ConfigFile::SaveAs
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long e);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Creates a settings file object for a block that lies inside an entry of another settings file.
+// NAME: ConfigFile::ConfigFile_FromEntry
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                 // 0x011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Handles a "#define NAME value" line of a settings file.
+// NAME: ConfigFile::ParseDefine
 extern "C" __declspec(dllimport) int __cdecl _wcsnicmp(const wchar_t* a, const wchar_t* b, unsigned int n);
 
 struct WString {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Loading] Asks for a resource record: gives it at once when it is loaded, otherwise starts loading it.
+// NAME: ResourceRecord_Request
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);

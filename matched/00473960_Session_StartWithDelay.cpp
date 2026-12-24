@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Waits three seconds and then uploads a log file.
+// NAME: LogUpload_UploadDelayed
 // WS copied from sister 00474380 (named r_ in the inlined AddRef) and Path_Combine written as WS operator+ (0x46a2d0).
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* addend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);

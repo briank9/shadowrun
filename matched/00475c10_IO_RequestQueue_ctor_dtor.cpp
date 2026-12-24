@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Removes a queue for file requests from the global list and frees it.
+// NAME: IO::RequestQueue::~RequestQueue
 #include <windows.h>
 namespace IO {
 struct RequestList {

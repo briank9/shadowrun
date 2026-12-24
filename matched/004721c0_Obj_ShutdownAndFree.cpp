@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Finishes a binary log entry and hands it to the background writer.
+// NAME: BinaryLog_EndEntry
 extern void* g_allocator;
 void __stdcall Free(void*, void*);
 struct Spooler {

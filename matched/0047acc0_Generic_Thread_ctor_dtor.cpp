@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Waits until a thread has ended and removes it.
+// NAME: Generic::Thread::~Thread
 // Generic::Thread::~Thread: waits for and closes the thread handle; a registered thread removes itself from the
 // global thread table under the lock, and the last one frees the TLS slot and the global critical section.
 typedef unsigned long DWORD;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes a text to the binary log.
+// NAME: BinaryLog_WriteText
 #include <stddef.h>
 extern "C" __declspec(dllimport) size_t __cdecl strnlen(const char* s, size_t maxlen);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

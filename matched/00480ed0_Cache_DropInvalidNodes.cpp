@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes the references to objects that no longer exist from a list.
+// NAME: HandleList::RemoveDead
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

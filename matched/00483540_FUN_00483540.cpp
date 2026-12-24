@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL vector::resize(n) -> resize(n, E()), E has out-of-line ctor 0x482830; sister of 00483480)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Changes the number of lists of numbers in an array.
+// NAME: NumberLists_Resize_00483540
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

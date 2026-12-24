@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates a tree entry that holds a 16-byte id and its shared text.
+// NAME: GuidTextTree_NewNode
 #include <new>
 extern void *heap;
 extern void *__stdcall Allocate(unsigned, void *);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Switches on the binary log or the event log for a log channel and sets its level.
+// NAME: LogChannel_Enable
 struct LogObj {
     char pad_0[9];
     bool f9;

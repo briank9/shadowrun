@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Returns the first object of a list that still exists.
+// NAME: HandleList::GetFirst
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

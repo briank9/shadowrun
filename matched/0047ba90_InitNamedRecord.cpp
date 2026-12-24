@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Creates a resource record with a name.
+// NAME: ResourceRecord_Construct
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
 struct Record {
     volatile int state, reserved, a, b, c, d, e, f, index, g, x, y, flags;

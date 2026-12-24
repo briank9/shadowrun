@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes an object from a list of object references.
+// NAME: HandleList::Remove
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

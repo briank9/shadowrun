@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Gives a thread a name that a debugger can show.
+// NAME: Thread_SetDebugName
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void __stdcall RaiseException(DWORD code, DWORD flags, DWORD n, const DWORD* args);
 struct THREADNAME_INFO {

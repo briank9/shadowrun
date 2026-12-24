@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the speed limit for log uploads, or 0 when there is no upload manager.
+// NAME: LogUpload_GetSpeedLimit
 struct VTblTen {
     virtual int s0(void);
     virtual int s1(void);

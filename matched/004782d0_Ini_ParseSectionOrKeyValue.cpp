@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Reads one line of a settings file: a "[section]", a "name=value" or the start of a block in braces.
+// NAME: ConfigFile::ParseLine
 extern "C" {
   __declspec(dllimport) wchar_t* __cdecl wcschr(const wchar_t*, wchar_t);
   int __cdecl wcscmp(const wchar_t*, const wchar_t*);

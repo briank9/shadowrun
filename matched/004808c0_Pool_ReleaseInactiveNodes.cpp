@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Counts the objects of a list that still exist.
+// NAME: HandleList::CountAlive
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

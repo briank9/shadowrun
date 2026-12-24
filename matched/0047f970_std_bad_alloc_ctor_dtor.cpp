@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Debug] Creates the event log in memory and registers its log channels.
+// NAME: EventLog::EventLog
 #include <new>
 #include <string.h>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Deletes the global table of the relations between classes.
+// NAME: ClassTable_Destroy
 extern void* g_allocator;
 void __stdcall Free(void*, void*) throw();
 struct Tag { Tag() {} };

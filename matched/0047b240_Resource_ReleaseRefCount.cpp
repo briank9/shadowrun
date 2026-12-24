@@ -1,5 +1,7 @@
 // STATUS: MATCH _ReadWriteBarrier() right after the volatile flags store keeps it ahead of the push of g_resourceCS (a barrier at the top of the inline ScopedLock ctor works too)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Takes one user away from a resource record and frees its data after the last one.
+// NAME: ResourceRecord_Release
 #define _SECURE_SCL 0
 #include <deque>
 extern "C" void _ReadWriteBarrier();

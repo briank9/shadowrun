@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Adds a line to the end of the event log.
+// NAME: EventLog::AppendLine
 extern "C" __declspec(dllimport) unsigned __cdecl strnlen(const char*, unsigned);
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned);
 

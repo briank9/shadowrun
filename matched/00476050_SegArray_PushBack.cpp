@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, dq4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds an entry to the end of a queue.
+// NAME: Deque_PushBack_00476050
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

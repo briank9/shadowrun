@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes an entry from a list of named items and moves the rest up.
+// NAME: NamedList_RemoveAt_004768d0
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void __stdcall Mem_FreeOrRelease(void*, void*);

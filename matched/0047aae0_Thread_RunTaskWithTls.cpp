@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Entry of every thread: sets up its own data and then does its work.
+// NAME: Generic::Thread::Entry
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) int __stdcall TlsSetValue(unsigned, void*);
 extern "C" __declspec(dllimport) void __stdcall RaiseException(DWORD code, DWORD flags, DWORD n, const DWORD* args);

@@ -1,4 +1,6 @@
 // STATUS: MATCH twin of 00bc1e80
+// DOES: [Core] Removes a sorted tree and frees its memory when asked to.
+// NAME: Tree_DeletingDestructor_00479560
 // Tree scalar deleting dtor: erase(begin(), end()), free head, reset, free this if flags & 1, return this.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

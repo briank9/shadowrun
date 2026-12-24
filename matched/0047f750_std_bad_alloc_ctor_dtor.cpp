@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Debug] Starts the text log file and writes "Log Start" with date and time.
+// NAME: TextLog_Start
 #include <new>
 
 struct SystemTime {

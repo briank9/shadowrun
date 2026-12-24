@@ -1,4 +1,6 @@
 // STATUS: MATCH (single param ResizeKeep(int n): original is ret 4, keep param removed)
+// DOES: [Core] Resizes an array of 8-byte values.
+// NAME: Array8_ResizeUninit_00480530
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

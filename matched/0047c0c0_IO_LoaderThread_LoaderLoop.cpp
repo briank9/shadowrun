@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Work of the loader thread: handles file requests until it is told to end.
+// NAME: IO::LoaderThread::Run
 #include <float.h>
 typedef void* Handle;
 extern "C" {

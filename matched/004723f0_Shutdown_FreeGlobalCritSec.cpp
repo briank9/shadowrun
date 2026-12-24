@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Shuts down the log channels.
+// NAME: LogChannels_Shutdown
 struct CriticalSection;
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(CriticalSection*);
 extern void* g_heap;

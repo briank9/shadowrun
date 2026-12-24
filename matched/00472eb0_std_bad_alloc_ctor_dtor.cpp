@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Debug] Finds a log channel by its name.
+// NAME: LogChannel_Find
 #include <new>
 extern "C" __declspec(dllimport) size_t strnlen(const char* s, size_t maxlen);
 extern "C" __declspec(dllimport) int strcpy_s(char* d, size_t n, const char* s);

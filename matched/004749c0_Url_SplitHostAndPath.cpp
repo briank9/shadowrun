@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Splits a web address into server name, port and path.
+// NAME: Url_Split
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) unsigned __cdecl strnlen(const char*, unsigned);

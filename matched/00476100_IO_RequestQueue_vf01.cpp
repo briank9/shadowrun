@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Puts a file request at the end of the queue.
+// NAME: IO::RequestQueue::Add
 #define _SECURE_SCL 0
 #include <deque>
 struct Section { int words[6]; void Enter(); void Leave(); };

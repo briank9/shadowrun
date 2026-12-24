@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Files] Creates a queue for file requests and adds it to the global list of queues.
+// NAME: IO::RequestQueue::RequestQueue
 // IO::RequestQueue::RequestQueue(int arg): CS member, then registers `this` in the first free slot of a global
 // lock-protected pointer array (grows by one via the game's custom Array resize).
 #include <new>

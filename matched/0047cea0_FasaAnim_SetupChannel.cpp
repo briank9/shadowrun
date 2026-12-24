@@ -1,4 +1,6 @@
 // STATUS: MATCH (100%). Operand order here depends on the symbol count (mod 32), so the many small locals in the helpers matter.
+// DOES: [Animation] Prepares playing the animations of one skeleton on a different skeleton.
+// NAME: FasaAnim::SetupRedirection
 // Load() writes w twice on purpose: qa.w must be the first quaternion field the compiler sees; the original form is not known.
 #include <xmmintrin.h>
 

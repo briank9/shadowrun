@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Does jobs of a work queue until none are left.
+// NAME: WorkQueue::RunJobs
 struct CRITICAL_SECTION_ { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_*);

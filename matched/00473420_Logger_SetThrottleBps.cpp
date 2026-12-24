@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Limits how fast log files are uploaded and notes the limit in the log.
+// NAME: LogUpload_SetSpeedLimit
 struct LogObj {
   char pad_0[9];
   char f9;

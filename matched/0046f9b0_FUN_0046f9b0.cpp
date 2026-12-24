@@ -1,4 +1,6 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), (key, value): replaces the string of an existing map entry
+// DOES: [Data] Replaces the text of an id that is already in the table and marks the table as changed.
+// NAME: GuidTextTable::SetText
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void*, void*);

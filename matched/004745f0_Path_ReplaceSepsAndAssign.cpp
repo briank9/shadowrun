@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Builds the path of a log file with the date and time in its name.
+// NAME: LogFile_BuildPath
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b41d60)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Loads all resources of a package that are marked for loading in advance.
+// NAME: ResourcePackage_Preload
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

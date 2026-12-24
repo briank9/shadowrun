@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Deletes all sections of a settings file.
+// NAME: ConfigFile::ClearPages
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;
 struct Elem { void Dtor(); };

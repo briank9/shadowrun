@@ -1,5 +1,7 @@
 // STATUS: MATCH (real VS2005 std::list iterator, _SECURE_SCL 0, /MD; value = handle struct with inline Get())
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Goes on to the next object of a list that still exists.
+// NAME: HandleList::Iterator_Next
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

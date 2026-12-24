@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Sets the path of a settings file and remembers its folder.
+// NAME: ConfigFile::SetPath
 // SharedPtr_AssignPair: assigns a refcounted string to +0x24, copies it to +0x28, then strips +0x28 to a directory.
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

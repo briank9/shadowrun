@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Finds the text of a 16-byte id in a sorted tree, or creates an empty entry for it.
+// NAME: GuidTextTree_FindOrCreate
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

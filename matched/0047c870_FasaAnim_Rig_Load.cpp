@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Loads a rig, the skeleton data for animations, from a stream.
+// NAME: FasaAnim::Rig::Load
 struct Archive;
 struct Context { int data[3]; int errors; };
 struct Finder { int lookup(int, int); };

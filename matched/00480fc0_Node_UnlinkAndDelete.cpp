@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes a list of object references.
+// NAME: HandleList::~HandleList
 struct CriticalSection;
 extern CriticalSection g_lock;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);

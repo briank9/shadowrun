@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates an entry of a sorted tree with a text key.
+// NAME: TextTree_NewNode_00478120
 #include <new>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);

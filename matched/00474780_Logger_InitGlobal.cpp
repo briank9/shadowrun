@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Begins a new file for the binary log.
+// NAME: BinaryLog_BeginFile
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_heap;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Creates a settings file object from a stream with a given text encoding.
+// NAME: ConfigFile::ConfigFile_FromEncodedStream
 // The Resource branch's temp ctor is inline and calls an out-of-line Init (0x467360) returning this, so the
 // caller re-lea's the temp instead of using eax; this lets both AssignPair calls cross-jump.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

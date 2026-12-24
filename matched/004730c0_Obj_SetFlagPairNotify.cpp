@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Switches off the binary log or the event log for a log channel.
+// NAME: LogChannel_Disable
 struct State {
     char pad[9];
     bool a, b, c;

@@ -1,4 +1,6 @@
 // STATUS: MATCH (gen_clusters: E24)
+// DOES: [Animation] Creates empty channel data: the memory for one pose of a skeleton.
+// NAME: FasaAnim::ChannelData::ChannelData
 // Derived ctor: base ctor out of line; the stores before the vptr store belong to a novtable middle class (its ctor
 // BODY, in asm order: an init list would follow declaration order), the rest are the derived ctor body (ref form).
 struct Base {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Network] Creates the manager that uploads log files to the web server of the developers.
+// NAME: LogUpload_Init
 #include <new>
 
 extern void* __stdcall Allocate(unsigned, void*);

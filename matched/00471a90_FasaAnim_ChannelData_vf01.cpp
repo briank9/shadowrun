@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Loads channel data from a stream.
+// NAME: FasaAnim::ChannelData::Load
 // FasaAnim::ChannelData::vf01 (Load): base load with the index from the global table, then (current
 // version only) the header fields and a raw data block copied out of the stream buffer.
 #include <new>

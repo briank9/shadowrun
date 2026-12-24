@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Starts the thread that uploads log files.
+// NAME: LogUpload_StartThread
 struct VFace {
     virtual void v00();
     virtual void v01();

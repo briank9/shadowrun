@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Helps with the jobs of a work queue and waits until all are done.
+// NAME: WorkQueue::WaitUntilDone
 typedef void* HANDLE; typedef unsigned long DWORD;
 struct CS { int d[6]; };
 extern "C" {

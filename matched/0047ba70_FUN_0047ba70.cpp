@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Loading] Empties a resource record.
+// NAME: ResourceRecord_Clear
 struct S {
     int f_0;
     char pad_4[0x4];

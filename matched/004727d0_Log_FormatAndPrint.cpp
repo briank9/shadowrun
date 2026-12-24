@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Debug] Writes a line of a log channel to the event log in memory.
+// NAME: LogChannel_WriteToEventLog
 #include <stdarg.h>
 #include <string.h>
 extern "C" __declspec(dllimport) int _vsnprintf_s(char* buf, unsigned int size, unsigned int count, const char* fmt, va_list ap);

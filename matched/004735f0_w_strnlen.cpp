@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Finds a character in a text and returns its position.
+// NAME: String_FindChar
 extern "C" __declspec(dllimport) unsigned int strnlen(const char* s, unsigned int maxlen);
 
 struct CharStr {

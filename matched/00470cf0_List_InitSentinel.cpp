@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Creates an empty table of texts with a name and a "changed" mark.
+// NAME: GuidTextTable::GuidTextTable
 struct Resource {
   void* data;
   Resource() : data(0) {}

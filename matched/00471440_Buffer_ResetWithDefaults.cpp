@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Resets a pose to its neutral state: no rotation and no movement.
+// NAME: FasaAnim::ChannelData::Reset
 #include <string.h>
 extern const float g_float_00f1b18c;   // 0.0f (00000000)
 struct Vec4 {

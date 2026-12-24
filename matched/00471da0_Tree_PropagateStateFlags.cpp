@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Hands the settings of a log channel down to all channels below it.
+// NAME: LogChannel::ApplyToSubChannels
 struct Node {
     Node* child;
     Node* next;

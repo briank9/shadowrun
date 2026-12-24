@@ -1,4 +1,6 @@
 // STATUS: MATCH - HeapFree-style inline Free(p - 4) in the string releases
+// DOES: [Files] Builds the beginning of a log file name from the names of the computer and the player and replaces characters that file names cannot have.
+// NAME: LogFile_BuildPrefix
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

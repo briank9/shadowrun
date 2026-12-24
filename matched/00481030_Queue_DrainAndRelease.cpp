@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Releases all objects of a list and empties it.
+// NAME: HandleList::ReleaseAll
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes a text together with the build version "30.07.0415.02" to the binary log.
+// NAME: BinaryLog_WriteVersion
 #include <stddef.h>
 extern "C" __declspec(dllimport) size_t __cdecl strnlen(const char* s, size_t maxlen);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

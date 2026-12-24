@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes an entry of kind 0x0b with one number to the binary log.
+// NAME: BinaryLog_WriteNumber0B
 struct State {
     char pad[9];
     bool first, second, third;

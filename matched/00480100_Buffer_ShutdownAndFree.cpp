@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Stops the event log and frees its memory.
+// NAME: EventLog::~EventLog
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" void* __cdecl memset(void* d, int c, unsigned int n);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

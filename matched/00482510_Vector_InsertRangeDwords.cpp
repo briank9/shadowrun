@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::vector<E> _Insert_n from the real <vector>, std::allocator + Mem_FreeOrRelease deallocate)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Inserts a value several times into an array of 4-byte values.
+// NAME: DwordVector_InsertN_00482510
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

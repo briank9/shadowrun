@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Removes a table of texts and all its entries.
+// NAME: GuidTextTable::~GuidTextTable
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

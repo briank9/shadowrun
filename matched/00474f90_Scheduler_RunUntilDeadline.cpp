@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Handles the waiting requests of a queue until the allowed time is over.
+// NAME: IO::RequestQueue::ProcessFor
 
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);

@@ -1,5 +1,7 @@
 // STATUS: MATCH (dead if(false){WS t; throw} blocks in Def() stand in for an LTCG-inlined, potentially-throwing Def ctor: EH states 0-5 + trailing -1 store)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Copies all sections of one settings file object into another.
+// NAME: ConfigFile::Assign
 // Def::operator=: reset (dtor + placement re-ctor) when non-empty, copy the two WS, the ints, then deep-copy the child list.
 #include <new>
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);

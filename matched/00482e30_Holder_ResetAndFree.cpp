@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees an array with all its entries and, when asked to, the object itself.
+// NAME: NumberLists_DeletingDestructor_00482e30
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 struct Entry { int fields[4]; };

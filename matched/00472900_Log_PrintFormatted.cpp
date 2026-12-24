@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes a text to its log channel and to every place that listens to it.
+// NAME: LogSlot::Print
 #include <stdarg.h>
 extern "C" __declspec(dllimport) int __cdecl _vscprintf(const char*, va_list);
 extern "C" __declspec(dllimport) int __cdecl _vsnprintf_s(char*, unsigned, unsigned, const char*, va_list);

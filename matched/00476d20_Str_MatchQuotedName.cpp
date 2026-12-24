@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Returns whether a quoted reference like "name{...}" means this settings file.
+// NAME: ConfigFile::IsMeantBy
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

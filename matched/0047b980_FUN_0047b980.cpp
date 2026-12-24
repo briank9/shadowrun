@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Loading] Writes a resource record to a package.
+// NAME: ResourceRecord_Write
 // FILLER: size and flags are read through volatile (no-code knob: it fixes the load order and the dword load)
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 // FUNCTION: 0047b980

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Oy /Gy
+// DOES: [Data] Looks up a text by its 16-byte id; gives "(not found)" when it is missing.
+// NAME: GuidTextTable::GetText
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* lpAddend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* lpAddend);
 extern "C" void __stdcall Mem_Free(void* p, void* heap);

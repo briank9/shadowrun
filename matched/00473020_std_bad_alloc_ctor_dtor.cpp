@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Debug] Creates a log source: a channel, found by name, and a level.
+// NAME: LogSlot::LogSlot
 #include <new>
 extern "C" __declspec(dllimport) size_t strnlen(const char* s, size_t maxlen);
 extern "C" __declspec(dllimport) int strncpy_s(char* d, size_t n, const char* s, size_t c);

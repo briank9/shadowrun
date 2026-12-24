@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes all sections of a settings file to a stream.
+// NAME: ConfigFile::WritePages
 struct Stream;
 
 struct Node

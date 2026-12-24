@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds a job to a work queue and wakes a worker thread.
+// NAME: WorkQueue::Add
 struct CriticalSection { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

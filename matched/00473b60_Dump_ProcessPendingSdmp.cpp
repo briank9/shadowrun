@@ -1,4 +1,6 @@
 // STATUS: MATCH (InterlockedIncrement(J_(Rc())) in the String copy ctor: identity join `x ? x : x` moves the scratch round robin)
+// DOES: [Network] Uploads crash reports and log files that were left over from earlier games.
+// NAME: LogUpload_UploadLeftovers
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <string.h>
 #pragma intrinsic(strcmp)

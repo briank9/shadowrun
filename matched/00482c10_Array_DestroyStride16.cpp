@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink vs_vi1; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Fills new places of an array with copies of one list of numbers.
+// NAME: NumberLists_FillConstruct_00482c10
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

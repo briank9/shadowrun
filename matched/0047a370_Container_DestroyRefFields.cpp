@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Loads a settings file by its path; the path may also name a block inside another settings file.
+// NAME: ConfigFile::Load
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) char* __cdecl strchr(const char*, int);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves channel data to a stream.
+// NAME: FasaAnim::ChannelData::Save
 // FasaAnim::ChannelData::vf02 (Save): base save, then (current version only) the header fields and the
 // data block's sub-arrays written element by element.
 struct Stream {

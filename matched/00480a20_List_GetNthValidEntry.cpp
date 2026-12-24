@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the object at a given place of a list, counting only those that still exist.
+// NAME: HandleList::GetNth
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

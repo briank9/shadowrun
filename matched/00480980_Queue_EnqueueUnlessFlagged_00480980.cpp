@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Returns whether a list has no object left that still exists.
+// NAME: HandleList::IsEmpty
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

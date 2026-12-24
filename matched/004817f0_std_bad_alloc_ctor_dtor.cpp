@@ -1,5 +1,7 @@
 // STATUS: MATCH (std::_Allocate<16-byte T>, operator new = Mem_AllocWithTlsHeap)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for an array of 16-byte records.
+// NAME: Record16_Allocate_004817f0
 #include <new>
 
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, int heap);

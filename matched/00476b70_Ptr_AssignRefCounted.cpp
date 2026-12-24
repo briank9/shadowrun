@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Replaces the shared text of an object.
+// NAME: SharedStringMember_Set_00476b70
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern void* g_heap;

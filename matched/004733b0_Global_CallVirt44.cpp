@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Clears one of the state marks of the log upload manager.
+// NAME: LogUpload_ClearFlagB5
 // FUNCTION: 004733b0
 struct Glob_Obj {
     virtual void d0();

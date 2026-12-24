@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Starts a walk through the objects of a list that still exist.
+// NAME: HandleList::Iterator_Begin
 // Cache_ReclaimStaleNodes: iterator advance - walks the list from the head, stops at the first node whose handle
 // resolves; for stale nodes pushes the owner onto the free list under a critical section. Returns this.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Creates the global list of all text tables.
+// NAME: GuidTextTables_Init
 // g_tree = new Holder: class operator new (Mem_AllocWithTlsHeap + throw bad_alloc), inline _Tree ctor (head node).
 namespace std {
 class exception {

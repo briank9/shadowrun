@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Starts the basic systems of the engine: classes, files, encryption and animation.
+// NAME: Engine_InitBasics
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;                 // 0x011e86d8

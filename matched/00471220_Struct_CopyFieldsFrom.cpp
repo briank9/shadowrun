@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Copies a pose from other channel data.
+// NAME: FasaAnim::ChannelData::CopyPose
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, unsigned, const void*, unsigned);
 struct Record {
     char pad[0xc];

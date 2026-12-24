@@ -1,4 +1,6 @@
 // STATUS: MATCH (real size 493, TSV 487); early-exit tail kept separate by _ReadWriteBarrier() after the else-path store (as in 004778d0)
+// DOES: [Core] Changes the room of a list of named items and keeps its contents.
+// NAME: NamedList_SetCapacity_00477af0
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
 #define ARR_DTOR

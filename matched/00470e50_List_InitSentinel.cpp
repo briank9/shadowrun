@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets up an empty sorted tree and clears the two counters behind it.
+// NAME: Tree_InitEmptyWithCounters_00470e50
 struct Node {
   Node* f0;
   Node* f4;

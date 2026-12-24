@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Removes the registration of the classes that mix and play animations.
+// NAME: Anim_UnregisterClasses
 extern int g_subsysRefCount;                            // DAT_01268e3c
 void Subsys_Shutdown00();
 void Subsys_Shutdown01();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Registers the 31 classes that mix and play animations.
+// NAME: Anim_RegisterClasses
 // Registers the anim state classes on the first call (init refcount).
 extern int g_animInitCount;   // 0x1268e3c
 void Reg1();

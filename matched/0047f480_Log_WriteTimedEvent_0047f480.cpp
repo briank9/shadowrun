@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes a line with its times to the event log in memory.
+// NAME: EventLog::Write
 extern "C" __declspec(dllimport) unsigned __cdecl strnlen(const char*, unsigned);
 extern "C" void* __cdecl memcpy(void*, const void*, unsigned);
 #pragma intrinsic(memcpy)

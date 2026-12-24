@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates new empty channel data in the asked memory area.
+// NAME: FasaAnim::ChannelData::Create
 void* operator new(unsigned, void* heap);
 void operator delete(void*, void* heap);
 extern void* g_channelDataClass;

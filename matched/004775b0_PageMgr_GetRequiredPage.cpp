@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Finds a section of a settings file and reports an error when it is missing.
+// NAME: ConfigFile::GetRequiredPage
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern int g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, int tag) throw();

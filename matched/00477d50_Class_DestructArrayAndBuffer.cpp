@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees a list of named items.
+// NAME: NamedList_Destroy_00477d50
 #define ARR_DTOR
 #define MFR_THROW throw()
 struct AllocDesc { int x; };

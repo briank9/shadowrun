@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Starts a thread and sets its priority and processor.
+// NAME: Generic::Thread::Start
 typedef void* HANDLE;
 typedef unsigned long DWORD;
 typedef unsigned long (__stdcall *ThreadProc)(void*);

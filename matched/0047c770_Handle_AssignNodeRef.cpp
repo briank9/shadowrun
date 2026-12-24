@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Lets an object reference point to another object and corrects the user counts of both.
+// NAME: HandleRef_Assign
 // Ref-counted handle assignment: AddRef the new node, Release the old one via the handle table, store new handle.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);

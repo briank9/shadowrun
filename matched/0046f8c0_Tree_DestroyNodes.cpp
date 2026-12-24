@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees all entries of a part of a sorted tree.
+// NAME: Tree_EraseSubtree_0046f8c0
 // Tree_DestroyNodes: VS2005 std::_Tree::_Erase(root) for nodes whose value holds a ref-counted string at +0x30.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern void* g_heap;                                   // DAT_011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Puts a new entry into a sorted tree of texts with 16-byte ids and balances the tree.
+// NAME: GuidTextTree_InsertNode
 // std::_Tree<T>::_Insert(addleft, wherenode, val) (VS2005 STL): throws length_error("map/set<T> too long").
 struct StdString {
   int pad_0[7];

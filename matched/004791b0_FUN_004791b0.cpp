@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: twin of 00422b10)
+// DOES: [Core] Removes all entries of a sorted tree and frees the tree.
+// NAME: Tree_Destroy_004791b0
 // FUN_004791b0: VS2005 std::_Tree::_Tidy(): erase(begin(), end()), free the head node, reset.
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

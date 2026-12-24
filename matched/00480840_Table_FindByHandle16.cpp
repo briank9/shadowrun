@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns whether a list of object references contains an object.
+// NAME: HandleList::Contains
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

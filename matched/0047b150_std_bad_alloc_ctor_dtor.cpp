@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Gives a resource record its own copy of data.
+// NAME: ResourceRecord_SetData
 #include <new>
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, unsigned int dstSize, const void* src, unsigned int count);
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int n, void* heap);

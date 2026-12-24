@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Handles a line that begins with "!": includes another settings file or sets a macro.
+// NAME: ConfigFile::ParseDirective
 extern "C" {
     __declspec(dllimport) int __cdecl _wcsnicmp(const wchar_t*, const wchar_t*, unsigned);
     __declspec(dllimport) wchar_t* __cdecl wcschr(const wchar_t*, wchar_t);

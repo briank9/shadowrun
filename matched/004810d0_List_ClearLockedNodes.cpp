@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Cleans up all lists that were marked because one of their objects no longer exists.
+// NAME: HandleLists_CleanMarked
 struct CriticalSection { int data[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection*);

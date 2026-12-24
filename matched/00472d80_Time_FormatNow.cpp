@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Gives the local date and time as text.
+// NAME: Time_LocalToText
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();
 extern int g_heap;

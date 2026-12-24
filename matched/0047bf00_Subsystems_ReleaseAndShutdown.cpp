@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Shuts down the file system.
+// NAME: FileSystem_Shutdown
 // Subsystems_ReleaseAndShutdown: refcount decrement; at zero shut down the subsystems in order.
 extern int g_subsys_refcount;     // 0x1268e2c
 void Global_ReleaseBuffer();

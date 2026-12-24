@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real std::map<K{__int64,__int64},24-byte>::insert(hint), _SECURE_SCL 0, GameAlloc)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Adds an entry to a sorted tree of texts with 16-byte ids, trying a suggested place first.
+// NAME: GuidTextTree_InsertHint
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

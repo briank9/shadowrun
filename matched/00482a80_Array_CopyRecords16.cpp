@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xvvs4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates copies of a range of lists of numbers in new memory.
+// NAME: NumberLists_CopyConstructRange_00482a80
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

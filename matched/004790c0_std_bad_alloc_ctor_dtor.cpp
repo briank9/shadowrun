@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Sets the value of a macro for reading settings files.
+// NAME: ConfigDefines_Set
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

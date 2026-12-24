@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Removes channel data and frees its memory when asked to.
+// NAME: FasaAnim::ChannelData::DeletingDestructor
 // FasaAnim::ChannelData::vf00: scalar deleting destructor. Reads the field at +0x24, stores the vtable into the
 // Handle base (+0), frees the field, releases the handle slot (thiscall member), then frees this if flag bit 0.
 extern void* g_heap;                                   // DAT_011e86d8

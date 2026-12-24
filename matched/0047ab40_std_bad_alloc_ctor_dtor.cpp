@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Registers the thread that is already running as a thread object of the game.
+// NAME: Generic::Thread::RegisterCurrent
 // Thread::Thread(const char* name, DWORD tid): wraps an already running thread (the main thread): creates the global
 // critical section (new, throws bad_alloc), stores `this` in a fresh TLS slot, opens the thread handle and names it.
 typedef unsigned long DWORD;

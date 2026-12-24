@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Adds a text to the table under a newly created unique id.
+// NAME: GuidTextTable::AddText
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

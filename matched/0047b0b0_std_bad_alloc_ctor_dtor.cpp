@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Creates the file request that loads one resource record.
+// NAME: IO::RecordCommand::Create
 #include <new>
 
 extern void *g_commandHeap;

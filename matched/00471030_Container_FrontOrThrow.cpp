@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Destroy a global set<{RefString name; Obj* obj}> (real VS2005 <xtree>, game allocator): delete every obj, then the set.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Deletes all text tables and their global list when the game ends.
+// NAME: GuidTextTables_Shutdown
 #define _SECURE_SCL 0
 #include <set>
 #include <new>

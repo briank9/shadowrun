@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Work of a worker thread: does the jobs of its queue until it is told to end.
+// NAME: Generic::WorkerThread::Run
 #include <windows.h>
 
 namespace Generic {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Resizes an array of shared texts and keeps the old contents.
+// NAME: SharedStringArray_ResizeKeep_004773c0
 // FUNCTION: 0x004773c0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

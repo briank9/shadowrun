@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Creates the memory for a binary log entry when the log channel is switched on.
+// NAME: BinaryLog_CreateEntry
 struct Category {
     char reserved[9];
     bool enabled;

@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, xvvn3; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Frees a range of lists of numbers.
+// NAME: NumberLists_DestroyRange_004826f0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

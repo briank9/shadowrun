@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Starts the file system: queues, packages and file names.
+// NAME: FileSystem_Init
 extern int g_refCount;
 void Init_49e4b0();
 void StrGlobals_InitLengths(int, int);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Frees an array and, when asked to, the object itself.
+// NAME: Vector_DeletingDestructor_00481f70
 // Class_ReleaseBufferAndFree: scalar deleting destructor: the buffer member at +4 frees itself (game heap) and
 // clears its three pointers, then free this with the game heap when bit 0 of the flags is set.
 extern void* g_heap;                                   // DAT_011e86d8

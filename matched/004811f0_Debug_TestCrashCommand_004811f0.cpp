@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /Od /Gy /EHsc /arch:SSE2
+// DOES: [Debug] Test command: writes a message, divides by zero or crashes the game on purpose.
+// NAME: Debug_CrashTest
 int report(const wchar_t*);
 
 // FUNCTION: 004811f0

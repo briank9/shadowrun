@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Stops the event log and uploads its content.
+// NAME: EventLog::Stop
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* addend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);

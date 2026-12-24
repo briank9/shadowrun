@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Removes a rig, the skeleton data for animations.
+// NAME: FasaAnim::Rig::~Rig
 struct Base {
     virtual ~Base();
     char pad[0x40 - 4];

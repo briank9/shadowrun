@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Animation] Frees the class FasaAnim::Rig and the pose memory of the thread.
+// NAME: FasaAnim::Rig::UnregisterClass
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern "C" __declspec(dllimport) int __stdcall TlsFree(unsigned long idx);
 extern "C" void* g_alloc;
