@@ -1,4 +1,5 @@
-// STATUS: 93.8% only the first 4 distance loads differ: original t.y,h,t.x,t.z then pos.x (y-h scheduled first), ours t.x,t.y,h,pos.x; time copies fixed with inline Now() accessor
+// STATUS: MATCH
+// DOES: [Objects] Tries to fire at a position: checks that the shot is allowed and that the distance from the target's base lies within the minimum and maximum range, then fires, records time and position and picks a random delay until the next shot.
 extern void* g_heap;                                  // 0x011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 
@@ -88,7 +89,8 @@ bool Actor::Try(const Vec3* pos, int unused, int x)
     if (!Validate(x, pos)) return false;
     Target* t = GetTarget();
     Mover* m = mover;
-    float d = (*pos - Vec3(t->pos.x, t->pos.y - m->height, t->pos.z)).LengthSq();
+    Vec3 p; p = t->pos; p.y -= m->height;
+    float d = (*pos - p).LengthSq();
     if (d < minDistSq) return false;
     if (d > maxDistSq) return false;
     if (TryFire(pos)) {

@@ -1,4 +1,5 @@
-// STATUS: 93.7% 1311 of 1311 bytes, SSE roles fixed (ref-form delta.y/z stores); event dispatch: volatile ev reload is before the Make call (original after), Post vtable load after color store
+// STATUS: MATCH
+// DOES: [Magic] Carries out a pending teleport: sweeps the actor to the end point, faces its transform along the way it moved, posts the start and end effect events and spawns the effects along the path; cancels and marks the teleport as failed when the actor cannot get there or barely moves.
 #include <math.h>
 struct Pair {
   int a;
@@ -15,6 +16,7 @@ struct Vec3 {
   float z;
   Vec3() {}
   float Length() const { float sq = x*x + y*y + z*z; return (float)sqrt((double)sq); }
+  Vec3 operator-(const Vec3& o) const { Vec3 r; r.x = x - o.x; r.y = y - o.y; r.z = z - o.z; return r; }
   Vec3 Normalized() const {
     float scale = 1.0f / Length();
     Vec3 result;
@@ -47,14 +49,12 @@ struct Ref { Info* Get(); int d; };                // 0x4ce200
 
 struct Actor;
 struct OrderFormsrEvent;
-struct EventTable {
-  void* v0; void* v1;
-  void (__thiscall *Post)(OrderFormsrEvent*);
-  void* v3; void* v4; void* v5;
-  void (__thiscall *SetTarget)(OrderFormsrEvent*, int, Actor*, Actor*, int, int, int, int, int, int);
-};
 struct OrderFormsrEvent {
-  EventTable* vt;
+  virtual void v0(); virtual void v1();
+  virtual void Post();                             // +0x08
+  virtual void v3(); virtual void v4(); virtual void v5();
+  virtual void SetTarget(int made, Actor* a, Actor* b, int c, int d, int e, int f, int g, int h);  // +0x18
+  void Launch(Actor* t, Actor* a, Actor* b);
   char pad_4[0x80];
   int color;                                       // +0x84
   char pad_88[0x78];
@@ -74,13 +74,10 @@ struct Action {
 };
 struct ActionRef { Action* Get(); };            // 0x71eac0
 struct OwnerRef { int Get(); };                 // 0x6fd750
-typedef int (__thiscall* MakeFn)(Actor*);
-struct ActorTable {
-    void* pad[38];
-    MakeFn Make;                              // +0x98
-};
 struct Actor {
-    ActorTable* vt;
+    V16(v0) V16(v1)
+    virtual void v28(); virtual void v29(); virtual void v2a(); virtual void v2b(); virtual void v2c(); virtual void v2d();
+    virtual int Make();                         // +0x98
     char pad4[0x18];
     OwnerRef owner;
     char pad1d[0x60-0x1d];
@@ -93,16 +90,11 @@ struct Actor {
     bool Active();                              // 0x7afa30
     Kind GetKind();                             // 0x611c90
 };
-__forceinline void SendEvent(OrderFormsrEvent*& ev, Actor* o) {
-    MakeFn make = o->vt->Make;
-    EventTable& table = *ev->vt;
-    // VC8 keeps the new event pointer on the stack across the actor query.
-    OrderFormsrEvent* volatile& event = ev;
-    OrderFormsrEvent* msg = event;
-    // Slot 6 takes nine arguments. The actor query at +0x98 takes none.
-    table.SetTarget(msg, make(o), o, o, 0, 0, 0, 0, 0, 0);
-    msg->color = o->color;
-    msg->vt->Post(msg);
+__forceinline void OrderFormsrEvent::Launch(Actor* t, Actor* a, Actor* b) {
+    Actor* aa = a;
+    SetTarget(t->Make(), aa, b, 0, 0, 0, 0, 0, 0);
+    color = t->color;
+    Post();
 }
 struct Data {
     char pad0[0xb0];
@@ -150,10 +142,7 @@ void Teleport::vf18()
         if (o->Sweep(o->owner.Get(), &start, &target, d->type, 0.0f, 0)) {
             Action* action = o->action.Get();
             if (action && action->Active()) action->Notify(0x11);
-            Vec3 delta;
-            delta.x = target.x - old.pos.x;
-            { float& q = delta.y; q = target.y - old.pos.y; }
-            { float& q = delta.z; q = target.z - old.pos.z; }
+            Vec3 delta = target - old.pos;
             if (!(delta.Length() < 0.1f)) {
                 Vec3 dir = delta.Normalized();
                 __declspec(align(16)) Mat m;
@@ -161,12 +150,10 @@ void Teleport::vf18()
                 m.BuildFrame(&dir, 2, 1, 0);
                 if (o->Active()) index = (index + 1) & 7;
 
-                OrderFormsrEvent* ev;
                 Pair* first = &d->first;
                 if (!(*first == g_NoTeam) && !linked) {
                     handle = 0;
-                    ev = new OrderFormsrEvent(*first, o->GetKind(), 3, 0, m, &linked, 0, Order_Callback);
-                    SendEvent(ev, o);
+                    (new OrderFormsrEvent(*first, o->GetKind(), 3, 0, m, &linked, 0, Order_Callback))->Launch(o, o, o);
                 }
                 Update(d, o, &delta, &o->ref.Get()->mat.pos);
                 SpawnAlongPath(d, o, &delta);
@@ -176,8 +163,7 @@ void Teleport::vf18()
                     m.pos.x = current->mat.pos.x;
                     m.pos.y = current->mat.pos.y;
                     m.pos.z = current->mat.pos.z;
-                    ev = new OrderFormsrEvent(*last, Kind(0x3b), 3, 0, m, 0, 0, Order_Callback);
-                    SendEvent(ev, o);
+                    (new OrderFormsrEvent(*last, Kind(0x3b), 3, 0, m, 0, 0, Order_Callback))->Launch(o, o, o);
                 }
                 pending = false;
                 return;

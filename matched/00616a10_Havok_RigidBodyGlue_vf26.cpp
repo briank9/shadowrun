@@ -1,4 +1,5 @@
-// STATUS: 94.7% union up/e, double yaw + barrier after it; left: xmm0/xmm2 roles in the yaw lerp, lea eax/mov edx order at the final vcall
+// STATUS: MATCH
+// DOES: [Physics] Clears one contact slot of a rigid body; if that contact was strong enough or flagged, the body's velocity is redirected: its direction is blended towards straight up and its length scaled.
 // FUNCTION: 0x00616a10
 
 #include <math.h>
@@ -19,14 +20,6 @@ struct Euler {
     Euler(float a, float b, float c) : yaw(a), pitch(b), roll(c) {}
     void Set(float a, float b, float c) { yaw = a; pitch = b; roll = c; }
 };
-extern "C" void _ReadWriteBarrier();
-#pragma intrinsic(_ReadWriteBarrier)
-extern "C" void _WriteBarrier();
-#pragma intrinsic(_WriteBarrier)
-extern "C" void _ReadBarrier();
-#pragma intrinsic(_ReadBarrier)
-inline double LerpD(float a, float b, float t) { return (1.0 - t) * a + t * b; }
-inline void* operator new(unsigned int, void* p) { return p; }
 inline float Lerp(float a, float b, float t) { return (float)((1.0 - t) * a + t * b); }
 inline Vec3 Scale(const Vec3& a, float s) { Vec3 r; r.x = a.x * s; r.y = a.y * s; r.z = a.z * s; return r; }
 
@@ -111,22 +104,14 @@ struct RigidBodyGlue {
             Vec3_Copy(&v3, &v);
             Euler e1;
             ((EulerHelper*)&e1)->ToYawPitch(&v3);
-            union { Vec3 up; struct { float a,b,c; } e; } u;
-            u.up.x = 0.0f; u.up.y = 1.0f; u.up.z = 0.0f;
             Euler e2;
-            ((EulerHelper*)&e2)->ToYawPitch(&u.up);
-            double yaw = (1.0 - m_4c) * e1.yaw + m_4c * e2.yaw;
-            _ReadWriteBarrier();
+            { Vec3 up; up.x = 0.0f; up.y = 1.0f; up.z = 0.0f;
+              ((EulerHelper*)&e2)->ToYawPitch(&up); }
+            const float& yaw = Lerp(e1.yaw, e2.yaw, m_4c);
             Mat3 m;
-            _ReadWriteBarrier();
-            m.r2.x = kZero;
-            m.r2.y = kZero;
-            m.r2.z = kOne;
-            Euler& e = *(Euler*)&u.e;
-            e.pitch = e1.pitch;
-            e.roll = 0.0f;
-            e.yaw = (float)yaw;
-            m.SetFromEulerAngles(&e);
+            float zero = kZero;
+            m.r2.x = zero; m.r2.y = zero; m.r2.z = kOne;
+            m.SetFromEulerAngles(&Euler(yaw, e1.pitch, 0.0f));
             Vec3 t = Scale(m.r2, speed);
             v.x = t.x;
             v.y = t.y;

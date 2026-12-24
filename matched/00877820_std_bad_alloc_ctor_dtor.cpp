@@ -1,7 +1,6 @@
-// STATUS: 94.9% (88.6% -> 94.9%)
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
 // DOES: [Effects] Updates the stored position from the target object and posts an order event for that object with its transform.
-// NOTE: SetTarget is called through a plain table struct so that the slot is read as [table+0x18] after the Make call.
 // FUNCTION: 00877820
 namespace std {
 class exception {
@@ -65,13 +64,13 @@ struct Mat {
 
 struct Info { char pad_0[0x90]; Mat mat; __forceinline Mat GetMat() const { return mat; } };
 struct Ref { Info* Get(); int d; };                // 0x4ce200
-inline const Mat& MatOf(Ref& r) { return r.Get()->mat; }
 
 struct OrderFormsrEvent {
   virtual void v0(); virtual void v1();
   virtual void Post();
   virtual void v3(); virtual void v4(); virtual void v5();
   virtual void SetTarget(int t, struct Ent* a, struct Ent* b, int c, int d, int e, int f, int g, int h);
+  __forceinline void Launch(struct Ent* t, struct Ent* a, struct Ent* b);
   char pad_4[0x80];
   int color;                                       // +0x84
   char pad_88[0x78];
@@ -80,7 +79,6 @@ struct OrderFormsrEvent {
   static void operator delete(void* p) { Mem_FreeOrRelease(p, g_heap); }
 };
 
-struct EvTable { void* a[6]; void (__thiscall* SetTarget)(OrderFormsrEvent*, int, struct Ent*, struct Ent*, int, int, int, int, int, int); };
 struct Sub {
   virtual void w00(); virtual void w01(); virtual void w02(); virtual void w03(); virtual void w04(); virtual void w05(); virtual void w06(); virtual void w07(); virtual void w08(); virtual void w09(); virtual void w0a(); virtual void w0b(); virtual void w0c(); virtual void w0d(); virtual void w0e(); virtual void w0f(); virtual void w10(); virtual void w11(); virtual void w12(); virtual void w13(); virtual void w14(); virtual void w15(); virtual void w16(); virtual void w17(); virtual void w18(); virtual void w19(); virtual void w1a(); virtual void w1b(); virtual void w1c(); virtual void w1d(); virtual void w1e(); virtual void w1f(); virtual void w20(); virtual void w21(); virtual void w22(); virtual void w23(); virtual void w24(); virtual void w25(); virtual void w26(); virtual void w27(); virtual void w28(); virtual void w29(); virtual void w2a(); virtual void w2b(); virtual void w2c(); virtual void w2d(); virtual void w2e(); virtual void w2f(); virtual void w30(); virtual void w31(); virtual void w32(); virtual void w33(); virtual void w34(); virtual void w35(); virtual void w36(); virtual void w37();
   virtual bool Busy();                             // +0xe0
@@ -116,6 +114,13 @@ struct Ent {
   Vec3 GetPos();                                   // 0x7d6dd0
 };
 
+__forceinline void OrderFormsrEvent::Launch(Ent* t, Ent* a, Ent* b) {
+  Ent* aa = a;
+  SetTarget(t->Make(), aa, b, 0, 0, 0, 0, 1, 0);
+  color = t->color;
+  Post();
+}
+
 struct Spawner {
   char pad_0[0x1c];
   unsigned h1c;                                    // +0x1c
@@ -123,7 +128,6 @@ struct Spawner {
   EntRef h38;                                      // +0x38
   char pad_3c[0xd8 - 0x3c];
   Vec3 pos;                                        // +0xd8
-  Vec3& Pos() { return pos; }
   int Prepare(int a);                              // 0x87e730
   void Spawn();
 };
@@ -140,9 +144,6 @@ void Spawner::Spawn() {
     Prepare(0);
     __declspec(align(16)) Mat m = e->ref.Get()->GetMat();
     m.BuildFrame(&pos, 2, 1, 0);
-    OrderFormsrEvent* ev = new OrderFormsrEvent(*team, e->GetKind(), 3, 0, m, 0, 0, Order_Callback);
-    EvTable& tb = **(EvTable**)ev; tb.SetTarget(ev, e->Make(), e, e, 0, 0, 0, 0, 1, 0);
-    ev->color = e->color;
-    ev->Post();
+    (new OrderFormsrEvent(*team, e->GetKind(), 3, 0, m, 0, 0, Order_Callback))->Launch(e, e, e);
   }
 }
