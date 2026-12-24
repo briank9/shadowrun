@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Gets the memory of an empty array of 32-byte checksum records.
+// NAME: ChecksumArray_Allocate
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

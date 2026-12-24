@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Shuts down the decal manager of the map.
+// NAME: Adept::SectorMap::ShutDownDecals
 struct Obj {
   void Ext();
 };

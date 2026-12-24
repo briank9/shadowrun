@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Sends the mute settings for all other players for whom this is still to be done.
+// NAME: Adept::VoiceManager::SendPendingMuteBits
 struct MapNode {
   MapNode* left; MapNode* parent; MapNode* right; char color; char isnil; char pad[2];
   unsigned __int64 key;

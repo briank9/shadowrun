@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs32; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Moves 32-byte checksum records to a later place, starting at the end.
+// NAME: ChecksumArray_CopyBackward
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

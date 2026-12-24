@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00602b10)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Removes one entry from a linked list.
+// NAME: List_EraseAt_004dea00
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

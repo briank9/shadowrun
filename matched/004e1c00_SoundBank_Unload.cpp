@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Removes a sound bank from memory.
+// NAME: Adept::WSoundManager::UnloadBank
 void UnloadBank(unsigned, int*, int);
 struct Iterator { void* node; };
 struct BankMap {

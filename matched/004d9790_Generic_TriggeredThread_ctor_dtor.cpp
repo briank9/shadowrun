@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Destroys the thread that runs the game world.
+// NAME: Adept::SimThread::~SimThread
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
 
 extern int g_TriggeredThreadActive;

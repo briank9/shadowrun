@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Destroys the manager of voice chat and its engine.
+// NAME: Adept::VoiceManager::~VoiceManager
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;
 

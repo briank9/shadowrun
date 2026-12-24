@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Sends to the network session which local users have muted a given user, where this has changed.
+// NAME: Adept::VoiceManager::SendMuteBits
 struct Key { int a; };
 struct Player { int pad[2]; Key key; };
 extern Player* g_players[];

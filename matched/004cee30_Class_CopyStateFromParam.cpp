@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Prepares a search of the tree of space for a turned box.
+// NAME: SpaceQuery_InitBox
 struct State {
   float values[11];
 };

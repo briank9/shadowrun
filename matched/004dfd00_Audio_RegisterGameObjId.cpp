@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Gets a free sound object number.
+// NAME: Adept::WSoundManager::TakeObjectNumber
 // Audio_RegisterGameObjId: takes a game object id from the free list, or registers a new one with Wwise.
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);

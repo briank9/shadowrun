@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Adds a sound object to the sound engine.
+// NAME: Adept::WSoundManager::RegisterGameObject
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

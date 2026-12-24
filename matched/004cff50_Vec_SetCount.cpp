@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets the number of entries of an array of 2-byte numbers, making room when needed.
+// NAME: WordArray_SetCount_004cff50
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

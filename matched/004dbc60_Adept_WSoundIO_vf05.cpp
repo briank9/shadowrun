@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Finishes a read from a sound file and checks the checksums of the pieces read.
+// NAME: Adept::WSoundIO::GetReadResult
 typedef unsigned long DWORD;
 typedef int BOOL;
 typedef void* HANDLE;

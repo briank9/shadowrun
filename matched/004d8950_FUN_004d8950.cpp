@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 00b41d60)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Voice chat] Starts the update of the mute settings after the mute list has changed.
+// NAME: Adept::VoiceManager::OnMuteListChanged
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

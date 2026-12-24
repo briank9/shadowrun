@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Describes the sound file reader to the sound engine.
+// NAME: Adept::WSoundIO::GetDeviceDescription
 extern "C" __declspec(dllimport) int __cdecl wcsncpy_s(wchar_t*, unsigned, const wchar_t*, unsigned);
 extern const wchar_t g_deviceName[];
 

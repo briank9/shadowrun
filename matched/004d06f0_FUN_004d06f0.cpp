@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates an empty sector map.
+// NAME: Adept::SectorMap::CreateInstance
 extern "C" char GD_vftable[];
 extern "C" void* __cdecl GD_Mem_Alloc(unsigned int size, int tag);
 extern int g_gd_arg;

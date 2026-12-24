@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Enters the sector at a given place of the map.
+// NAME: Adept::SectorMap::EnterPlace
 struct Vec3 { float x, y, z; };
 struct Event {
     float q[4];       // +0x00

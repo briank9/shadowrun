@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // List_PushBackLocked: scoped CRITICAL_SECTION lock + real VS2005 std::list<unsigned char>::push_back.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Gives a sound object number back for later use.
+// NAME: Adept::WSoundManager::ReturnObjectNumber
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

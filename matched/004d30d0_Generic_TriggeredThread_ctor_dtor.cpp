@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys the thread that draws the picture.
+// NAME: Adept::RenderThread::~RenderThread
 extern char g_vftable_RenderThread[];
 extern char g_vftable_TriggeredThread[];
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);

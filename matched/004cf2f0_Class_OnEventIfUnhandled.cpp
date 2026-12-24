@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Finds the sector for a point: looks it up in the map, else takes the last sector used or the nearest one.
+// NAME: Adept::SectorMap::FindSectorOrNearest
 struct Obj;
 struct Handle {
     unsigned h;

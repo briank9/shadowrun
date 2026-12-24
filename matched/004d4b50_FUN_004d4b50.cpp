@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a change of the shared network data that is to be sent.
+// NAME: Netlib::DyconetHiveTransaction::DyconetHiveTransaction
 extern void* vt_0xf1ef60;
 extern void* vt_0xf0cc48;
 extern void* vt_0xf0cc40;

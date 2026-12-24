@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Writes a change of the data of one user into a network packet or reads it from one.
+// NAME: Netlib::UserTransaction::Serialize
 // Netlib::UserTransaction::vf01 = serialize: base transaction, result + id, then (result == 0) the user fields,
 // the 0x1fc list for result 0/2 and the dword at 0x200 for result 0/3.
 struct Stream {

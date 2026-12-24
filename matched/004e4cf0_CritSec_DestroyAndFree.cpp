@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Frees the table of named sound values.
+// NAME: SoundValueTable_Destroy
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

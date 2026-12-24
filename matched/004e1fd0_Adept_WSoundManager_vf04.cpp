@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Stops all sounds and resets the sound manager.
+// NAME: Adept::WSoundManager::StopAll
 struct AkCustomParamType;
 namespace AK { namespace SoundEngine {
 unsigned long __cdecl PostEvent(const wchar_t* ev, unsigned long obj, unsigned long flags,

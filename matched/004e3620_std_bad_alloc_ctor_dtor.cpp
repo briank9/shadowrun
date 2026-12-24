@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Reads the table of contents of a sound package and checks its signature.
+// NAME: SoundPackage_ReadIndex
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <new>
 #include <string.h>

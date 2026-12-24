@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Changes the size of an array of 4x4 matrices and keeps a given number of old entries.
+// NAME: MatrixArray_ResizeKeepSome_004d0010
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

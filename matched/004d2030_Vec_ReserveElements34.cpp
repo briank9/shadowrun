@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets the number of records of what can be seen through portals.
+// NAME: ViewRegionArray_SetCount
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

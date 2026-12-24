@@ -1,5 +1,7 @@
 ﻿// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Finds the sector of an object by its box, its sphere or its position.
+// NAME: Adept::SectorMap::FindSectorOfObject
 #include <new>
 inline void* operator new(unsigned int, void* p, int) { return p; }
 #pragma warning(disable: 4291)

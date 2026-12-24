@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vn32; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Inserts a number of equal 32-byte checksum records into their array.
+// NAME: ChecksumArray_InsertCopies
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

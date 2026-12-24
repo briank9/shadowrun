@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Collects the local users who take part in voice chat and have a player in the match.
+// NAME: Adept::VoiceManager::GetUsersWithPlayer
 struct Player { int pad[2]; unsigned key; };
 extern Player* g_players[];
 struct Registry { void* find(const unsigned&); };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Text] Looks up a displayed text by its text table and number in the present language.
+// NAME: Adept::DisplayStringManager::GetString
 struct ResId {
     unsigned low, high;
     ResId(const ResId& other) : low(other.low), high(other.high) {}

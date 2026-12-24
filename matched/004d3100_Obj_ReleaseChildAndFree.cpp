@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Destroys the object that a holder owns and frees the holder when asked to.
+// NAME: OwnedPointer_DeletingDestructor
 extern "C" void __stdcall Fn466680(void* hdr, int alloc);
 extern "C" int g_PtrArrayAlloc;
 

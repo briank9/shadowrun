@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates an entry with a text key for a sorted tree.
+// NAME: TextTree_NewNode_004dfb20
 // VS2005 std::_Tree::_Buynode(l, p, r, val, color) with the game allocator; value_type = pair<refcounted WString, int>.
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

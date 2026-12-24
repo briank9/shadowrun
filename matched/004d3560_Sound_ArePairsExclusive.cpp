@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Checks whether one of two players has muted the other.
+// NAME: Adept::VoiceManager::IsEitherMuted
 // Sound_ArePairsExclusive: under the net lock, when the voice state is 7 and both players are in the talker tree,
 // true if either one's mask (+0x138) has the other's group bit (+0x50).
 void NetLock_Enter();            // 0x631550

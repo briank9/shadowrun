@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Resets the settings of a sound object.
+// NAME: SoundObject_ResetSettings
 namespace AK { namespace SoundEngine {
     void SetActiveListeners(unsigned, unsigned);
     void SetGameObjectDryLevelValue(unsigned, float);

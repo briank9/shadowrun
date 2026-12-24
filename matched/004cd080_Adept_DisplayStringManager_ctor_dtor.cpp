@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Text] Destroys the manager of displayed texts with all its text tables.
+// NAME: Adept::DisplayStringManager::~DisplayStringManager
 // Adept::DisplayStringManager::~DisplayStringManager: vptr store, inline ~_Tree of the map member at +0xc
 // (out-of-line erase(begin,end) 004cca60, free head, zero head/size), then the out-of-line base dtor.
 #define _SECURE_SCL 0

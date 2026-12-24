@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Updates the sound for one frame: listeners, sound values, the sound engine and finished sounds.
+// NAME: Adept::WSoundManager::Update
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 struct Guard {

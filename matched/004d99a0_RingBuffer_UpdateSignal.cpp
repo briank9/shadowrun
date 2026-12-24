@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Throws away all decals that wait in the queue and updates the signal that tells whether decals are waiting.
+// NAME: DecalQueue_Clear
 extern "C" {
 __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);

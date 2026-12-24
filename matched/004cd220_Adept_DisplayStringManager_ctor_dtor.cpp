@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Text] Creates the manager of displayed texts.
+// NAME: Adept::DisplayStringManager::DisplayStringManager
 #include <map>
 
 namespace Adept {

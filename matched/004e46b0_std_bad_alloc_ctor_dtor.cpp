@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Creates the table of named sound values.
+// NAME: SoundValueTable_Create
 #include <new>
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

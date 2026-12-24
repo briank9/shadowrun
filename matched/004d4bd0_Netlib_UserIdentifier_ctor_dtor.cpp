@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates a change of the shared network data of one user.
+// NAME: Netlib::UserTransaction::UserTransaction
 // Netlib message constructor (vtable 0xf1ef78), no args, returns this: global id at +8 and embedded address
 // members with vtables, then a 0x40-byte memset; macro form copied from 006405e0.
 extern int DAT_0153dcac;

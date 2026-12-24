@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates the thread that makes decals, such as bullet holes.
+// NAME: Adept::DecalThread::DecalThread
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* a, int b, int c, const char* d);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 

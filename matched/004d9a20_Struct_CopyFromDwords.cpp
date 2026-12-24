@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Effects] Copies an entry of the queue of waiting decals.
+// NAME: DecalQueue_CopyEntry
 struct Record {
     float values[12];
     unsigned fields[2];

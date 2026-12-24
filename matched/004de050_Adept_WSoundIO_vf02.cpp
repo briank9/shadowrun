@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Closes a sound file.
+// NAME: Adept::WSoundIO::CloseFile
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

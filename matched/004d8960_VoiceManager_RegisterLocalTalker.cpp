@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Adds a local user to voice chat.
+// NAME: Adept::VoiceManager::RegisterLocalTalker
 struct LogObj {
   char pad_0[9];
   char f9;

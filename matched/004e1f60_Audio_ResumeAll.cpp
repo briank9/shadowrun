@@ -1,5 +1,7 @@
 // STATUS: MATCH 004e1f60
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Audio] Goes on with all paused sounds.
+// NAME: Adept::WSoundManager::ResumeAll
 // BATCH: fresh_0333
 // FUNCTION: 004e1f60
 namespace AK { namespace SoundEngine {

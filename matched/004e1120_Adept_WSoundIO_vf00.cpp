@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Opens a sound file by its number, looking into the sound packages first.
+// NAME: Adept::WSoundIO::OpenFileByNumber
 // Adept::WSoundIO::vf00(key, reserved, ?, out): looks the key up in the map at +0x34 (else +0x24), wraps the found
 // entry in a new 0x20-byte stream object, appends it to the list at +0x14 and fills the out descriptor.
 #define _SECURE_SCL 0

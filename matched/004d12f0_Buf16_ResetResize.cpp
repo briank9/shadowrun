@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Empties a record of what can be seen through a portal, to use it again.
+// NAME: ViewRegion_Clear
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

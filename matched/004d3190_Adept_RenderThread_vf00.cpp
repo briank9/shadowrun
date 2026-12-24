@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys the thread that draws the picture and frees its memory when asked to.
+// NAME: Adept::RenderThread::DeletingDestructor
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* DAT_011e86d8;

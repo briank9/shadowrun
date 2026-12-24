@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Creates the sound manager.
+// NAME: Adept::WSoundManager::WSoundManager
 // Adept::WSoundManager constructor (dtor = 004e48d0): game Array<T> members resized to 2, a locked map, a list,
 // a critical section and a locked queue; registers itself in g_soundManager.
 #include <new>

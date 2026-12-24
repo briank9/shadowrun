@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Frees the graphics objects that other threads handed over for deletion.
+// NAME: Graphics_FreePendingObjects
 // FILLER: volatile on Pool::dirty is a no-code knob that keeps the store in place; not proven to be in the original.
 struct SLIST_HDR { unsigned long long a; };
 struct Del { virtual ~Del(); };

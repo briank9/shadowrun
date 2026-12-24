@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Releases all objects of a list of object references and empties the list.
+// NAME: HandleList_ReleaseObjects_004e0440
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

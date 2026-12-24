@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Moves a viewer from one place of the map to another: enters the sector of the new place, then leaves the sector of the old one.
+// NAME: Adept::SectorMap::MoveBetweenPlaces
 // FUNCTION: 004cdd30
 namespace Adept {
 struct SectorMap {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Draws the sector map as seen from the present viewpoint.
+// NAME: Adept::SectorMap::Draw
 struct Vec3 {
   float x, y, z;
   Vec3() {}

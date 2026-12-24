@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates the thread that draws the picture.
+// NAME: Adept::RenderThread::RenderThread
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void*, int, int, const char*);
 namespace Generic {
 struct Thread {

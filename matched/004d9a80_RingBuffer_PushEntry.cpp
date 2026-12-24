@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Adds a decal to the queue of decals that wait to be made.
+// NAME: DecalQueue_Push
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

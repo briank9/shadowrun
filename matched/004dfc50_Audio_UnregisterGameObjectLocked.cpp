@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Audio_UnregisterGameObjectLocked: under the locked id map (real VS2005 std::map), finds the id; if present, unregisters it with Wwise (when active) and erases it.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Removes a sound object from the sound engine.
+// NAME: Adept::WSoundManager::UnregisterGameObject
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

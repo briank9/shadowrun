@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Loads a sound bank and returns whether it worked.
+// NAME: Adept::WSoundManager::LoadBank
 enum AkBankStatus { Unloaded, Loaded };
 enum AKRESULT { AK_Success = 1 };
 namespace AK { namespace SoundEngine {

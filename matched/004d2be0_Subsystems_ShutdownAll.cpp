@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Removes all classes of the engine again at the end of the game.
+// NAME: Adept_UnregisterAllClasses
 // Subsystems_ShutdownAll: refcount-gated shutdown of all subsystems
 struct Obj { virtual void Delete(int f) = 0; };
 extern int g_refcount;

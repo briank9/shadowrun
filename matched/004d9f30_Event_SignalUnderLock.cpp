@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Makes all decals that wait in the queue.
+// NAME: DecalQueue_ProcessAll
 struct CRITICAL_SECTION_ { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION_*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION_*);

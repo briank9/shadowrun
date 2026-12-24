@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Collects the local users who take part in voice chat but have no player in the match.
+// NAME: Adept::VoiceManager::GetUsersWithoutPlayer
 namespace Adept {
 struct UserInfo { int pad[2]; unsigned id; };
 extern UserInfo* g_users[];

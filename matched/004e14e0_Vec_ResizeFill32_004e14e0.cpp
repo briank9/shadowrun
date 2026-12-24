@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs32; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Changes the number of 32-byte checksum records of a sound package.
+// NAME: ChecksumArray_Resize
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

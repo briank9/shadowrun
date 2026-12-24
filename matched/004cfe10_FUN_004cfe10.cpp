@@ -1,5 +1,7 @@
 // STATUS: MATCH (capacity stored through a reference: int& cr = capacity; cr = n;)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Limits an array of 4-byte values to a given number of entries and gives back the memory above that.
+// NAME: DwordArray_Shrink_004cfe10
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

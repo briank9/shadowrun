@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a list that holds a matrix and a number for each entry.
+// NAME: MatrixNumberList_CopyFrom
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

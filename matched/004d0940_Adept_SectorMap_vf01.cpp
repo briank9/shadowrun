@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Loads the sector map of a level: the sectors, the portals between them and the tree for finding a place.
+// NAME: Adept::SectorMap::Load
 #include <new>
 struct Table;
 extern Table* DAT_01278c74;

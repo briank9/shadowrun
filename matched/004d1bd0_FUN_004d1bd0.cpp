@@ -1,4 +1,6 @@
 // STATUS: MATCH (automatch: template stores)
+// DOES: [Rendering] Sets up an empty record of what can be seen through a portal.
+// NAME: ViewRegion_Init
 struct S {
     int f_0;
     int f_4;

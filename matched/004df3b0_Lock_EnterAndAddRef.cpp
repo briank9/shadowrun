@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Locks a sorted tree, looks up a key and keeps the tree locked while the result is in use.
+// NAME: LockedTree_FindGuard_004df3b0
 struct CS { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CS* c);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Voice chat] Takes another player out of voice chat.
+// NAME: Adept::VoiceManager::UnregisterRemoteTalker
 #define _SECURE_SCL 0
 #include <map>
 #include <new>

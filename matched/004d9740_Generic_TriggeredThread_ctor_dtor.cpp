@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Creates the thread that runs the game world.
+// NAME: Adept::SimThread::SimThread
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void*, int, int, const char*);
 extern const char threadName[];
 struct Thread {

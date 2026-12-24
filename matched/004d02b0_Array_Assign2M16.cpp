@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Fills an array of 4x4 matrices from a block of memory.
+// NAME: MatrixArray_AssignBlock_004d02b0
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

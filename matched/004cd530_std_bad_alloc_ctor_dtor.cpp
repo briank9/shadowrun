@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Text] Registers the manager of displayed texts as a class and creates it.
+// NAME: Adept::DisplayStringManager::RegisterClass
 // Adept::DisplayStringManager ClassData registration + aligned new of the manager (0x46dc70, ctor 0x4cd220).
 #include <new>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

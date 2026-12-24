@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Starts the sound engine with its sound effects and opens the sound packages.
+// NAME: Adept::WSoundManager::Init
 #include <new>
 
 extern void* g_audioHeap;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Sets up an entry of a sorted tree with a shared text as key.
+// NAME: TextTreeNode_Init_004df130
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 struct WS {
     char* s;

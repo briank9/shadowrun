@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Sets up the queue of decals that wait to be made.
+// NAME: DecalQueue_Init
 // Worker_InitCriticalAndEvent (0x4d9d10): ctor: array of 0x40-byte entries sized n, critical section, event.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Passes the request for a decal on to the decal manager of the map.
+// NAME: Adept::SectorMap::AddDecal
 struct Obj {
   void Ext(int a0, int a1, int a2);
 };

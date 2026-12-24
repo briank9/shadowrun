@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Inverts a matrix of rotation and position.
+// NAME: Matrix_InvertRigid_004cebd0
 struct Vec3 {
   float x, y, z;
   Vec3() {}

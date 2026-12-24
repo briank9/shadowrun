@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Runs at the end of a sound: plays the next one of its list or cleans up.
+// NAME: Adept::WSoundManager::OnSoundEnd
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);

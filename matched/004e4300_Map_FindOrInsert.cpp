@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Audio] Notes a sound bank in the table of known banks.
+// NAME: Adept::WSoundIO::AddBank
 
 struct Node {
     unsigned int m_00;

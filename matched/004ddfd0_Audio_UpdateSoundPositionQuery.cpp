@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Places a sound object in the world, using a helper object to find out how muffled it is.
+// NAME: Adept::WSoundManager::PlaceSoundObjectWithQuery
 struct Sound { char pad[0x24]; float position[3]; };
 struct Query {
     virtual void vf00();

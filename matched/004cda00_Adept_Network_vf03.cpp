@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Notes in the log that the server has started.
+// NAME: Adept::Network::OnServerStarted
 struct LogObj {
   char pad_0[9];
   char f9;

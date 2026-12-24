@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies an array of 4x4 matrices.
+// NAME: MatrixArray_CopyFrom_004d1a20
 // FUNCTION: 0x004d1a20
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

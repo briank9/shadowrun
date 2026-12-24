@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Passes voice on to everybody except the speaker.
+// NAME: Adept::VoiceManager::RouteVoiceToOthers
 struct Node {
     char pad[0xb8];
     int id;

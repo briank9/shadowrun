@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies an array of 4x4 matrices.
+// NAME: MatrixArray_CopyFrom_004d1130
 // Vec_CopyAssign64: implicit operator= of { int, int, Array<Matrix4> } (game custom array, 64-byte float elements)
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

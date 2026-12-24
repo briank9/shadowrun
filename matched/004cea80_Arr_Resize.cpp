@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Changes the size of an array of 4x4 matrices; the old entries are lost.
+// NAME: MatrixArray_Resize_004cea80
 // FUNCTION: 004cea80
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

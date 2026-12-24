@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Updates where the players hear from and changes the sound of the surroundings when they enter another area.
+// NAME: Adept::WSoundManager::UpdateListeners
 #include <string.h>
 #pragma intrinsic(wcscmp)
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);

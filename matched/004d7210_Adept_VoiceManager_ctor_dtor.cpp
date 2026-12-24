@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Creates the manager of voice chat.
+// NAME: Adept::VoiceManager::VoiceManager
 extern "C" void* __cdecl memset(void* d, int c, unsigned int n);
 
 struct Node {

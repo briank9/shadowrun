@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Creates the voice chat engine of the system.
+// NAME: Adept::VoiceManager::CreateEngine
 // Voice_CreateXHVEngine: VoiceManager member; builds XHV_INIT_PARAMS on the stack, calls XHVCreateEngine
 // (stdcall, 3 args) into this+0x2010, logs failure/success through lazily created "voice" log channels,
 // then registers a notification listener.

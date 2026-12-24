@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Frees a record of what can be seen through a portal.
+// NAME: ViewRegion_Destroy
 
 void __stdcall Mem_FreeOrRelease(void* p, void* tag);
 extern void* DAT_011e86d8;

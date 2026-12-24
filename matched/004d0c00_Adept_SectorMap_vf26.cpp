@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Moves the viewpoint in the map and changes from the old sector to the new one when it crosses over.
+// NAME: Adept::SectorMap::MoveViewpoint
 struct Xform {
   float f[11];
   Xform& operator=(const Xform& o) {

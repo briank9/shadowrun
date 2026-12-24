@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Audio] Opens a sound file by its name.
+// NAME: Adept::WSoundIO::OpenFileByName
 // Adept::WSoundIO::vf01(name, reserved, ?, out): looks the name up in the WString-keyed map at +8, acquires the
 // entry's resource, wraps it in a new 0xc-byte stream object, appends it to the list at +0x14, fills the out desc.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);

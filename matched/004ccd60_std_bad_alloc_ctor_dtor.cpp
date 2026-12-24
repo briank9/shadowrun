@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Creates an entry of a sorted tree.
+// NAME: Tree_NewNode_004ccd60
 #include <new>
 
 extern void* __stdcall Mem_AllocWithTlsHeap(unsigned, void*);

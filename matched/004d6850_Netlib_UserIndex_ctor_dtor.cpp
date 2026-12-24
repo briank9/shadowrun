@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Sends recorded voice data to other players.
+// NAME: Adept::VoiceManager::SendVoiceData
 #define _SECURE_SCL 0
 #include <map>
 

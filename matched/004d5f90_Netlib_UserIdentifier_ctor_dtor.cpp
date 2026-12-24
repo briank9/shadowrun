@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Receives voice data of another player from the network and passes it on to the voice chat.
+// NAME: Adept::VoiceManager::ReceiveVoiceData
 struct LogObj {
   char pad_0[9];
   char f9;

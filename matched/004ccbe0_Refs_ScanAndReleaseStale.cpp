@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Text] Lets go of a displayed text and removes its text table from memory when nobody uses it any more.
+// NAME: Adept::DisplayStringManager::ReleaseString
 // Refs_ScanAndReleaseStale: walks a std::set of refs; for the first whose resolved range contains the decoded
 // value and whose count drops to 0, calls its object's vf 0x1c, erases it and returns.
 #define _SECURE_SCL 0

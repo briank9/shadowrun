@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Opens the common sound package and the one of the present language.
+// NAME: Adept::WSoundIO::OpenPackages
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();   // 0x466680
 extern void* g_strHeap;                          // 0x11e86d8

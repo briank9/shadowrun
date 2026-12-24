@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Puts an object into the sector of the map that it stands in, or into the map itself when no sector fits.
+// NAME: Adept::SectorMap::AddItem
 namespace Adept {
 struct Handle {
     unsigned id;

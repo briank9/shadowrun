@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Prepares a search of the tree of space for a point with a radius.
+// NAME: SpaceQuery_InitSphere
 #include <intrin.h>
 struct Blk {
     float p0, p1, p2;

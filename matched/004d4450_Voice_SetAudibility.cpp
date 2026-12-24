@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Voice chat] Sets which other players a player can hear.
+// NAME: Adept::VoiceManager::SetAudibility
 // VoiceManager::SetAudibility: three logging-macro sites, each with a lazily created function-local static log
 // channel (shared guard word, EH states 0/1/2 around the channel ctor).
 struct LogObj {

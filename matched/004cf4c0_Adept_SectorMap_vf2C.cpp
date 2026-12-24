@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Finds the sector that is nearest to a point.
+// NAME: Adept::SectorMap::FindNearestSector
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

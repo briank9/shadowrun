@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Destroys the reader of sound files and closes the sound packages.
+// NAME: Adept::WSoundIO::~WSoundIO
 #define _SECURE_SCL 0
 #include <list>
 #include <map>

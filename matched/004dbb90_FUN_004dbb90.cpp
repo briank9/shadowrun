@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Loads a sound bank and waits until it is ready.
+// NAME: SoundBank_LoadAndWait
 __declspec(dllimport) void* __stdcall AkCreateX(int a, int b, int c, int d);
 __declspec(dllimport) void __stdcall AkReleaseX(void* h);
 __declspec(dllimport) void __stdcall AkDestroyX(void* h, int f);

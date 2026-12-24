@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Places a sound object in the world and sets how far, how muffled and with how much echo each listener hears it.
+// NAME: Adept::WSoundManager::PlaceSoundObject
 #include <math.h>
 
 struct Vec3 {

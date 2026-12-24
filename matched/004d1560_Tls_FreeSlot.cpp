@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Frees the working memory and the class entry of the sector map.
+// NAME: Adept::SectorMap::UnregisterClass
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned);
     __declspec(dllimport) int __stdcall TlsFree(unsigned);

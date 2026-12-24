@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Registers all classes of the engine once at the start of the game.
+// NAME: Adept_RegisterAllClasses
 // Static registration chain: runs every per-class static-table initialiser once (counter-guarded).
 
 void Init_004ea740();

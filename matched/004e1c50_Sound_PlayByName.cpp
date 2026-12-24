@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Audio] Plays the first of a list of named sounds; the others follow when it ends.
+// NAME: Adept::WSoundManager::PlaySoundList
 int Str_FormatW(wchar_t* buf, int count, const wchar_t* fmt, ...);   // 0x4db670
 struct SoundDesc {
     const wchar_t* name;

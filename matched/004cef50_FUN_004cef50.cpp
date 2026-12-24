@@ -1,5 +1,7 @@
 // STATUS: MATCH - wrong parameter count (ret N of the original), Resize(n, keep)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Changes the size of an array of 16-byte entries and keeps a given number of old entries.
+// NAME: Array16_ResizeKeepSome_004cef50
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Main loop of the decal thread: waits for work and makes the waiting decals.
+// NAME: Adept::DecalThread::Run
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void*, unsigned long);
 namespace Adept {
 struct Worker { void process(void*); };

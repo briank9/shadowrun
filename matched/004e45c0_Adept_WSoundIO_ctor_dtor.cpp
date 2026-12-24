@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Audio] Creates the reader of sound files.
+// NAME: Adept::WSoundIO::WSoundIO
 #define _SECURE_SCL 0
 #include <list>
 #include <map>
