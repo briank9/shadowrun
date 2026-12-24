@@ -4,6 +4,83 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2617: retry2 1359-1386 (22 batches): 28 matches, 5 improved
+
+- If a function takes an "out" pointer first and returns it, it probably returns a small class by value. Written as an iterator returned by value, 0063a1a0 matched without knobs.
+- Range tests: `i >= 0 && i <= 3` folds into one unsigned compare. An inline bool function with two ifs keeps both compares, and it also puts the "outside" branch first (006793a0, 009b5000).
+- An extra copy such as `mov ecx,esi` before the end pointer is computed comes from `end() { return begin() + size; }`, with begin() as its own inline function (00a8b1d0).
+- No `add esp` after an import call means it is stdcall. The "strlen" and "memcpy" in 004521e0 are really lstrlenA and lstrcpynA.
+- If a member is loaded before the vtable store in a destructor, the body frees it through an inline member function. A member object with its own destructor gives the other order (004b8d40).
+- `mov al,[flag]; test al,al` instead of `cmp byte ptr` means the flag was first copied into a local hkBool (00b6cdb0).
+- Do not trust /O1 in an old draft. `add eax,2` instead of two `inc`, and `sete` instead of `neg/sbb`, mean /O2, even at the same length (0063a1a0, 00628b60).
+- `Fn fn = ...; _ReadWriteBarrier(); fn(a, b, in, out);` loads the function pointer before the arguments (00a8b220, 00a88df0).
+
+## PR 2616: retry2 1387-1412 (21 batches): 31 matches, 2 improved
+
+- Zero register after the vtable stores: if `xor reg,reg` comes after them, all members (the non-zero ones too) are set by the constructors of member structs, and the bases are novtable (0048cfc0). The same nested struct solved 0052e010 and 00ab8c00.
+- RTM signs: RTM stores the immediate 0 in a countdown loop where SP1 uses the zero register (00ad2570). RTM also keeps `mov ebx,0x50` where SP1 writes `lea ebx,[eax+0x50]` (00ad36b0).
+- When a statement is shared after if/else or switch arms, write it out in every arm; cl merges the copies late (00afc840, 00ad36b0).
+- `cmp eax,eax` before a memset is a clear of an empty range that was not folded. A do loop that runs once, `do { ++i; } while (i < 0)`, gives the end pointer without extra code (00ab0480).
+- `else res = 2; ... return res;` gave the right registers where `return 2` did not (009d2f00). An inline function that returns the found node did the same, even with the result unused (009a7fb0).
+- std::pop_heap: the real STL call stays out of line. Write its body by hand with the last element copied to a local first (0074f010), or with a separate pointer for the destination (008a2020).
+- Non-virtual base first, virtual base second: passing such an object by value gives a null check and copies the second base first (0072df80).
+- `fld/fstp temp/fld/fstp` for a float copy is a volatile float local with plain `/O2`. `/fp:strict` turns the copy into integer moves (00bebcd0), but it is right for int/float conversions through an inline getter (00a3c1c0).
+
+## PR 2615: retry2 1413-1435 (21 batches): 25 matches, 4 improved
+
+- A clamp that returns a one-float struct with its own copy constructor by value gives `lea eax,[slot]; fld [eax]; fstp` in /arch:SSE2 code (0097dd70).
+- If a call uses `last - 1` twice but the original has two separate `lea`s, put `x ? x : x` on `last` in one of them (004442f0).
+- If a loop with a test at the top is turned into a countdown, write `for (;; ++i, ++p) { PR(i) if (i >= 4) break; ... }`, where PR is the empty comparison with `_ReadWriteBarrier()` in both branches. It keeps the original shape (00632720).
+- If a store or a `pop` is out of place, put a plain `_ReadWriteBarrier()` between the member stores, or after the last one (009c37c0, 00adeb10). It also keeps an address as its own `lea` instead of folding it into later accesses (009895ac).
+- If the vtable store sits between the member stores, try one class without a base and set everything in the constructor body (00ba32ce). Base classes and initialiser lists put it elsewhere.
+- Passing iterators as one-pointer structs with a constructor, by value, instead of raw pointers fixes the argument registers of std::list and std::map helpers (00499910).
+- A pure ecx/edx swap in a pointer walk went away with `for (Node* p = node; ...)` instead of changing the parameter. For `size - 2`, using the member expression directly gives `mov ecx,[size]; lea esi,[ecx-2]` (00a72010, 00b1f430).
+- Copying library source literally works at once: std::_Pow_int (0074bf00) and CRT check_managed_app with `__ImageBase` at /O1 (009895ac). For Havok, `mov eax,1` where SP1 gives `lea eax,[edx+1]` was again the RTM sign (00a4ee70).
+
+## PR 2614: retry2 1516-1540 (17 batches): 28 matches, 3 improved
+
+- Two registers swapped and nothing helps: change the parameter types from int to pointer. That alone fixed ebx/esi in 00688ce0.
+- `s = a ? a : b` followed by one body can give swapped registers. Write the body out twice, with a return after the first; the compiler joins them again (004af5b0).
+- One x87 product in the wrong order: write out only that dot product and try wrappers on the x leaves as well as the y leaves. The fix for the y order needed a wrapper on x (00b0c370).
+- `if (mq < v) mq = v;` and `if (v > mq) mq = v;` give opposite comisd operand orders (00bc2840).
+- "add eax,4 / je" after a list search means Find returns the end pointer and Exists tests it against the end again. One combined loop does not give this (009cb600).
+- A struct copy followed by a call with its address: take one reference (`Pair& p = field;`) for both, and keep the neighbouring zero field an int. This gives the immediate store (00831570).
+- An hkBool result from a virtual call: put it in an inline bool wrapper that takes the numbers by const reference. This fixes the order of the argument loads (00af7600).
+- Stores into a by-value command struct (cl 13.10): keep the call result in a local and rank store orders by differing rows, then move one store at a time (0098bb00).
+
+## PR 2613: retry2 1465-1493 (19 batches): 24 matches, 4 improved
+
+- A dead first store of the same constant, repeated later, emits no code. It does change when the constant is loaded and whether it stays in a register (00a4f8c0, 00667f30, 00417be0).
+- For movq xmm0 copies, assign one struct of 16 to 48 bytes under /arch:SSE2. Structs of 8 bytes do not produce movq (0053acb0).
+- Put the body of a matched callee visible in the file: cl then knows which registers and pointers survive the call (00b497c0, 00a3fcd0). `__declspec(noalias)` on a declaration does part of this (0049c230).
+- In Wwise code use the stock iterator class (Begin/End/FindEx/Exists, BeginEx/RemoveItem). Plain pointers give another block order (009cb670 45 to 100%, 00990710 23 to 100%).
+- If a constructor compiles to an exception or cookie thunk instead of its body, use /EHs-c- /GS- and declare the base destructor without a body (00bd4280).
+- hkpCdBody wrappers: `newA.setShape(child, newA.getParent()->m_shapeKey)` fixes the store order in the whole hkTransformAgent family (00a88670, 00a88760, 00a88850, 00a88940).
+- A low "twin" score often means it is not a twin: read the pushed arguments and `ret N` first (00b9ff72, 00a98e10, 00b4dfd0).
+- For /O1 handle lookups, index the page table again for every field instead of keeping an entry pointer (00b75505, 00b75b31).
+
+## PR 2612: retry2 1541-1561 (16 batches): 21 matches, 9 improved
+
+- Havok allocate/free: write `hkThreadMemory& m = *(hkThreadMemory*)TlsGetValue(idx); m.allocateChunk(..)` with the reference as a local. Then the size is computed before the call (00a4e4b0, 00a82b00).
+- A float constant loaded early but stored late means dead constructor stores. Bot states hold a range struct whose constructor sets 1.0, 0.0, -999999.0 and false. With that struct, sweep the order of the assignments (00819540, 00806440).
+- If the caller keeps edx or xmm1 alive across a call, define the callee in the same file with noinline: cl then knows which registers it keeps (008e2680).
+- Lists, vectors and heaps: real std::list, or the std algorithm over `vector<T>::iterator` instead of raw pointers, with `_SECURE_SCL 0`, and flat members in the record (008a2470, 006da930).
+- Havok constructors: give every atom or base its own constructor. If ours has an extra vtable store, put both bases into one middle class with an out of line constructor (00ae39f0, 00a630d0).
+- Wwise lists: "grow the free list" is an inline bool method with a success flag. Search loops use an iterator that BeginEx returns by value, with the handling inside the loop (009cec70, 009a40f0, 0099c1b0).
+- String loops: `while (*s) { char c = *s++; h ^= ..; }` gives the increment before the load; `*s` with `++s` at the end does not (0053c410).
+- Havok's fistp dword rounding: adding 12582912.0f through a union keeps the 4 byte frame, while /QIfist takes 8 bytes. Good for a partial score when only the low 16 bits are used (00ac3a80).
+
+## PR 2611: Follow-ups on seven stack-layout near-misses: 2 matches, 5 improved
+
+- End of scope decides slot sharing. A variable whose address was taken keeps its slot until its block ends. Put it in an inner `{ }` and copy the values out, and a later temporary can reuse the slot (005fa400, 0094ee70).
+- A named local gets its own slot, while an unnamed temporary may share one. Swapping the two forms moves slots (0094ee70).
+- A hole in the frame is a clue. An unused dword next to an 8-byte object suggested 8-byte alignment (0077f3f0). A lone dword just below a 16-byte vector was a plain spilled scalar, not a vector field (00ae7cf0).
+- Struct size changes placement. In 009a1160 the wanted order came only when the struct was 8 bytes; with 12 bytes, the same size as the iterators, the two slots were swapped.
+- Slot order seems to follow the number of uses: the most-used variables tend to sit at the bottom of the frame. `if (0)`, `x ? x : x` and `n = n` mostly did not change the order; real extra reads or writes did.
+- One volatile access can reorder the whole frame, not just its own variable. If only the order is wrong, try adding or removing one.
+- Set the iterator in the lock's constructor. The store then comes before the exception-state write, and one Lock class fits both places (0093ae50).
+- Check argument addresses before inventing a combined struct. In 00ae7cf0 the "centre" was simply c2; a plain matrix plus c2 gained most of the 26 points.
+
 ## PR 2610: retry2 1604-1619 (14 batches): 26 matches, 3 improved
 
 - Wwise id-lookup family (009b0710, 009b07a0, 009b0830, 009b08c0, 009b0950, 009b0a70): `if (p) { p->x = val; } else { fill record; if (!Set(key, v)) return 2; } return 1;`. Fill the record in the order +4, +c, +8.
