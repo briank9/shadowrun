@@ -1,0 +1,1 @@
+0054bab0	96.1	900	7	/O2 /Gy /EHsc /arch:SSE2 /MD	unchanged: Normalize operand order (26 forms), inv copy chains 0..4 per component (124), 1..31 used dummy floats (15+ worse), Length/Normalize/Orthonormalize accessor forms (35): all identical 7 differ

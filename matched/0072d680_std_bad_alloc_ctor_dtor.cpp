@@ -1,4 +1,4 @@
-// STATUS: 98.8% only the stack slots of user / key8 / svc / joined and the operand order of one lea differ; the `volatile` user copy and the `svr` reference are stand-ins that only keep both variables in memory (original: svc stays alive to the end of the function)
+// STATUS: MATCH
 // DOES: [Network] Adds a joining player to the match: finds or creates their player object, copies their profile data into it, tells the other systems and players about the changes, writes a log line and gives them a character or places them.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 extern "C" void* __cdecl memset(void*, int, unsigned int);
@@ -99,6 +99,7 @@ struct Svc {
   unsigned Count();          // 0x752880
   Elem* Get(unsigned i);     // 0x7528a0
   bool IsKind();             // 0x752cc0
+  void SetStateTransition(struct Player* p, bool joined, bool changed, bool kind, void* h);   // 0x75ade0
 };
 extern Svc* g_127905c;
 
@@ -178,7 +179,6 @@ struct GameUser {
   bool f1f0;
 };
 struct User : UserIdentifier {
-  void SetStateTransition(Player* p, bool joined, bool changed, bool kind, void* h);   // 0x75ade0
 };
 struct Game {
   GameUser* CastUser(User* u);        // 0x680ca0
@@ -214,7 +214,7 @@ Player* __cdecl Player_Create(PlayerIdentifier* pid, UserIdentifier user, int f0
 // FUNCTION: 0072d680
 Player* __stdcall Net_JoinPlayer(User* user_)
 {
-  User* volatile user = user_;
+  User* user = user_;
   Data64 info;
   DyconetConnectionIdentifier conn;
   PlayerIdentifier pid;
@@ -228,13 +228,12 @@ Player* __stdcall Net_JoinPlayer(User* user_)
   int f0;
   SOW* sow;
   Svc* svc;
-  Svc*& svr = svc;
   {
     LockGuard g;
     GameUser* gu = g_193e520.CastUser(user_);
     GameClient* client = g_193e520.CastClient(&gu->fa8);
     sow = g_1279074;
-    svr = g_127905c;
+    svc = g_127905c;
     unsigned idx = gu->race.id;
     if (idx >= svc->Count()) idx = 0;
     int m = svc->mode;
@@ -287,7 +286,7 @@ Player* __stdcall Net_JoinPlayer(User* user_)
         CritSect_EnterAddRef();
         lp = s_p;
         if (lp == 0) {
-          static LogSlot s_slot(1, "net");
+          static LogSlot s_slot(1, "srm:playeradded");
           lp = &s_slot;
           s_p = lp;
         }
@@ -309,6 +308,6 @@ Player* __stdcall Net_JoinPlayer(User* user_)
     LockGuard g;
     g_193e520.CastUser(user)->f1f0 = false;
   }
-  user->SetStateTransition(found, joined, changed, kind, h);
+  svc->SetStateTransition(found, joined, changed, kind, h);
   return found;
 }
