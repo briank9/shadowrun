@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows a message box, either with a text number or with a finished text.
+// NAME: sr::XUIMessageBoxCommand::Execute
 struct StateId { int v; };
 void State_TransitionTo(int state, StateId id, bool flag);   // 0x73ca00
 

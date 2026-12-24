@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out the menu command to join a match for the active user, either by address or with the data of a session.
 struct UserIndex {
     unsigned v;
     UserIndex() : v(4) {}

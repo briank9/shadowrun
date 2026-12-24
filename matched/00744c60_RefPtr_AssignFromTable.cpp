@@ -1,4 +1,6 @@
 // STATUS: MATCH (128/128B); caching `long* c = count(); InterlockedIncrement(c);` fixes both esi/edi swap and lea eax,[edi-4]
+// DOES: [Menus] Returns the label text of a match type.
+// NAME: ShellData_GetLabel
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;

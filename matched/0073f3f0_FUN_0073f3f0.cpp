@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 0073f510)
+// DOES: [Menus] Puts a command into the queue: open the scene of command number 0x25.
+// NAME: CommandQueue_PostCommand25
 // Allocates a 0x10-byte sr::XUISingleIntCommand(value) (throws bad_alloc on failure) and pushes it onto the
 // global command queue under its critical section.
 namespace std {

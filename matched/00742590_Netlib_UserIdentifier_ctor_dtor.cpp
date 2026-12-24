@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Creates an empty player profile.
+// NAME: sr::PlayerProfile::PlayerProfile
 // sr::PlayerProfile constructor (Ghidra: Netlib::UserIdentifier::ctor_dtor): Node base, zeroed members whose dtors
 // appear in the EH unwind map (+0x14, +0xa4, +0xac, +0x108, +0x110), then Init(1).
 struct Node {

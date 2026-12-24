@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Part of sorting 16-byte records: sorts short ranges by inserting.
+// NAME: Sort_Insertion16
 #define _SECURE_SCL 0
 #include <algorithm>
 #include <vector>

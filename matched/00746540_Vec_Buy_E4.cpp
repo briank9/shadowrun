@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vn4; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for a list of 4-byte values.
+// NAME: DwordVector_Allocate_00746540
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the request to add a player to a party.
+// NAME: PCNetwork::PartyUserCreateRequestMessage::PartyUserCreateRequestMessage
 // PartyUserCreateRequestMessage ctor (vtable 0xf3bd9c): msg id from global, UserIdentifier + Id8, DyconetConnectionIndex, blob.
 extern void* vt_PartyUserCreateRequestMessage;  // 0xf3bd9c
 extern char NameBase_vftable;                   // 0xf0afd4

@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: twin of 0059a7c0)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Moves 4-byte values to a later place, starting with the last one.
+// NAME: DwordVector_MoveBackward_00753b60
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

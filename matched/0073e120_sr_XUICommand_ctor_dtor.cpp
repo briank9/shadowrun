@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Destroys a menu command and frees its text.
+// NAME: sr::XUICommand::DestroyWithText
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);
 extern void* g_heap;                                   // DAT_011e86d8

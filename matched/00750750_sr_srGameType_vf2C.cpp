@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Shows the statistics screen to all local players, closing open pause menus first, or hides it again (second copy with its own switch).
+// NAME: sr::srGameType::ShowStatsScreen2
 void ResetSlot(int);
 void SetEnabled(bool);
 void SetMode(int);

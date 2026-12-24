@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Collects the different game modes in their order, each with name, number and label, for a menu list.
+// NAME: ShellData_CollectModes
 // FILLER: no-code knob: J_() value joins (x ? x : x) steer the register choice.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);

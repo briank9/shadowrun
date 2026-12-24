@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Data] Loads a player profile and brings old versions up to date.
 struct Table;
 extern const Table* g_profileTable;
 struct Id {

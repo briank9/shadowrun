@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Destroys a player profile with its lists and texts.
+// NAME: sr::PlayerProfile::~PlayerProfile
 // sr::PlayerProfile virtual destructor (layout from the ctor 00742590).
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, int heap) throw();

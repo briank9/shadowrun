@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Input] Loads one of the ready-made control layouts by its number.
+// NAME: sr::ShellData::LoadControlLayout
 void __stdcall _eh_vector_destructor_iterator_(void* p, unsigned int size, int count, void (*dtor)(void*));
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 void StrBuf_Release(void* p) throw();

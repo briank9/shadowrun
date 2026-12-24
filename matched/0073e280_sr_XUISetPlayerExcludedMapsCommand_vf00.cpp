@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Carries out the menu command that sets the maps a local player does not want to play, and tells the running session about it.
+// NAME: sr::XUISetPlayerExcludedMapsCommand::Execute
 template<class T> __forceinline T J_(T x){ return x ? x : x; }
 void __cdecl Network_EnterLock();          // 0x631550
 void __cdecl Network_CheckLockHoldTime();  // 0x631560

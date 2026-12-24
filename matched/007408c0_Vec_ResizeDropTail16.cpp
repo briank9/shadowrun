@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Removes one entry from a list of 16-byte records with text.
+// NAME: Record16Array_RemoveAt_007408c0
 // Vec_ResizeDropTail16 (0x7408c0): game Array<E16>::RemoveAt(idx) - shift the tail down, shrink by one.
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

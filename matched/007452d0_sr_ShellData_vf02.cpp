@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Saves the data of the menus: texts, match types, control layouts and light colours.
+// NAME: sr::ShellData::Save
 // The original archive writes each fixed field separately. Real size 2930 bytes, TSV 2920.
 struct Stream {
     virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();

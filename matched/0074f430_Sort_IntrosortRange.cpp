@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, aef16; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Sorts 16-byte records; used for the ranking of the players by score.
+// NAME: Sort_Intro16
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

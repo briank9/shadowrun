@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets the sound settings page of all four players to the default value 8.
+// NAME: SettingsAudio_InitDefaults
 
 struct T { int a[21]; };
 

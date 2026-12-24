@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Puts a command into the queue: set the maps a player does not want to play.
+// NAME: CommandQueue_PostExcludedMaps
 namespace std {
 class exception {
 public:

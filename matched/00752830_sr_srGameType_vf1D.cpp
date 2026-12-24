@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Notes that a player may come back to life when the rules or the extra lives of the team allow it.
+// NAME: sr::srGameType::MarkForRespawn
 struct ClassData {
     bool IsAncestorOf(ClassData* other);
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Copies the names and numbers of the entries of a global list for the menus.
+// NAME: Menu_CopyNamesAndIds
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t* dst, unsigned int n, const wchar_t* src);
 
 struct ObfField {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Stops the thinking of the AI; calls are counted, so it only goes on after as many resume calls.
+// NAME: sr::srGameType::PauseAI
 // FILLER: J_(x) = x ? x : x is a no-code knob; it lets cl use the flags of the compare for the stored value.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

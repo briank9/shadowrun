@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Gives bots that have the same name as a joining player a new name.
+// NAME: GameType_RenameBotsWithName
 #include <string.h>
 #pragma intrinsic(wcscmp)
 

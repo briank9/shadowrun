@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Gives players who had to wait for the next round their start money and equipment.
+// NAME: sr::srGameType::ProcessWaitingPlayers
 // For every group and every entry with the flag at +0x23a, re-applies its two settings through virtual hooks.
 struct Item {
   char pad_0[0x23a];

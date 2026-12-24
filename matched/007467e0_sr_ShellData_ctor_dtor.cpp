@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Destroys the data of the menus with all lists.
+// NAME: sr::ShellData::~ShellData
 #define _SECURE_SCL 0
 #include <vector>
 

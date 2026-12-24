@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sorts a list of match types for the menus by order number and name.
+// NAME: sr::ShellData::SortMatchTypes
 // Selection-style sort of the Item* vector at +0x7c by Item_Less (0x743cb0).
 struct Item;
 bool Item_Less(Item* a, Item* b);      // 0x743cb0

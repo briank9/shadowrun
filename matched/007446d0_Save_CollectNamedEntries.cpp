@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Collects the match types (at most two) that belong to one order number, with name and id.
+// NAME: ShellData_CollectVariants
 // Save_CollectNamedEntries: copy name/id/index of the active entries of a team into the save block.
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t* d, unsigned int n, const wchar_t* s);
 struct Info { char pad_0[0x40]; bool b40; bool b41; bool b42; char pad_43[5]; int team; };

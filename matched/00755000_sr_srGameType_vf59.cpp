@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Start of the overtime: announces it to the players.
+// NAME: sr::srGameType::EnterOvertime
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_strHeap;

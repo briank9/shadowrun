@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Enters a new state of the round, such as buy time, running or over, and tells the network about it.
+// NAME: sr::srGameType::EnterState
 // sr::srGameType::vf74: f_200 = 0; in mode 7 f_200 = stamp/1000 (and pull the start time d0 back to it);
 // then the base GameTypeRounds::vf74, and in mode 7 send the hive transaction for the state (+0xa8).
 struct Stamp {

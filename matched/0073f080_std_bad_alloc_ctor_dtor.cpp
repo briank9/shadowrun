@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Puts a command into the queue: join a match by its address.
+// NAME: CommandQueue_PostJoinServer_Address
 namespace std {
 class exception {
 public:

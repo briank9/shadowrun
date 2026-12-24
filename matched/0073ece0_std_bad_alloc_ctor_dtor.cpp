@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Puts a command into the queue: show a message box with a given text and a number that tells what the answer is for.
+// NAME: CommandQueue_PostMessageBoxWithId
 // Allocates a 0x24-byte sr::XUIMessageBoxCommand(z, text, a, b, c, d, e) (throws bad_alloc on failure) and pushes it
 // onto the global command queue under its critical section.
 namespace std {

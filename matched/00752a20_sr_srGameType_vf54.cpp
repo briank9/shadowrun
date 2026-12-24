@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] While the match is being reset: goes on when this machine is the server.
+// NAME: sr::srGameType::StepMatchReset
 struct Team {
   char pad_0[0xc];
   int identifier;

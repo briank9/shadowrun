@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Shows an effect at a place and tells the other players about it.
+// NAME: sr::srGameType::SpawnEffect
 // sr::srGameType::vf96(team, m): when the team id pair is set, posts a new OrderFormsrEvent (0x100 bytes) at m
 // and sends a network update for the team.
 namespace std {

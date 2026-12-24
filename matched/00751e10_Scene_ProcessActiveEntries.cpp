@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [HUD] Switches on one of the HUD displays of every human player at the start of a round.
+// NAME: GameType_ShowHumanPlayersHud
 struct Tree;
 extern Tree* g_root;
 struct Tree { bool IsAncestorOf(Tree* t); };

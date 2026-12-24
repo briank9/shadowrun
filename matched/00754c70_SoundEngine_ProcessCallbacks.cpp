@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Works out how many bots a team needs from the players in both teams and the limits of the match.
+// NAME: sr::srGameType::GetBotCount
 template<class T> inline T J_(T x){ return x ? x : x; }
 void __cdecl Net_LockEnter();               // 0x631550
 void __cdecl Network_CheckLockHoldTime();   // 0x631560

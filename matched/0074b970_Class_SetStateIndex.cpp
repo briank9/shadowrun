@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Sets a count from 1 to 4 and picks the matching place in a layout table, the way a split screen needs it.
+// NAME: LayoutSelector_SetCount
 struct StateSelector {
     virtual void vf00();
     virtual void vf01();

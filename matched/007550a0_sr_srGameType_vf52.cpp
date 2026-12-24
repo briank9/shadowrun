@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] After a round: waits up to 5 seconds until all clients are ready, then goes on.
+// NAME: sr::srGameType::StepAfterRound
 struct GameClientHolder {
     char pad_0[0xb8];
     struct DyconetClientBase* client;   // +0xb8

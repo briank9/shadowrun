@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Returns the price of a weapon.
+// NAME: Shop_GetWeaponPrice
 typedef unsigned __int64 Key;
 struct Entry { Key k; unsigned v8; unsigned vc; int p10; int p14; };
 struct Obj { char p0[0x10]; unsigned mask; char p14[0x50-0x14]; Entry* entries; int count; };

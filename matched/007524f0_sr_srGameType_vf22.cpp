@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Ends the match when a team has enough wins or can no longer be caught.
+// NAME: sr::srGameType::CheckMatchWon
 struct Entry {
     char pad[0x54];
     int score;

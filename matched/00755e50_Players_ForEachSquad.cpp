@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Passes the shop data to every player of both teams after a round.
+// NAME: sr::srGameType::UpdateSquadShopData
 struct Obj;
 struct Member { void Apply(Obj* o); };
 struct MemberList { int Count(); Member* At(int i); };

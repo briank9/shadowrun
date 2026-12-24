@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Collects the active match types with the same mode name as the chosen one.
+// NAME: ShellData_CollectSameMode
 // Copies name, position and index of every active player whose name equals the local player's name.
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t* d, unsigned n, const wchar_t* s);

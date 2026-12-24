@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Copies ten names of one kind and five of another from the menu data for the screens.
+// NAME: ShellData_CopyNames
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t*, unsigned, const wchar_t*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern void* g_heap;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Puts a command into the queue: show an alert with one more value.
+// NAME: CommandQueue_PostAlertWithValue
 #include <new>
 
 typedef struct _RTL_CRITICAL_SECTION { int d[6]; } CRITICAL_SECTION;

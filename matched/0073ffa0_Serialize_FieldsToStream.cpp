@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes a player profile (settings, button assignments, recent lists) in a compact form.
+// NAME: sr::PlayerProfile::WriteCompact
 struct Stream {
     virtual void v0();
     virtual void v1();

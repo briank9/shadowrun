@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Start of the end of the match: plays the victory sound of the winner and shows the final screen for at most three minutes.
+// NAME: sr::srGameType::EnterGameEnd
 struct NodeList {
   int ReleaseInactive();      // 0x4808c0
   struct Ent* GetNthValid(int i);   // 0x480a20

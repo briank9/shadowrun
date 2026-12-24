@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Lets every player take over the newest note of the carried equipment as the valid one.
+// NAME: GameType_CommitAllEquipment
 struct Entry {
     struct Dispatch {
         void* pad[0x150 / 4];

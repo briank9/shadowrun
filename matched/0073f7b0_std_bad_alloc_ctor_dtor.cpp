@@ -3,6 +3,8 @@
 // failure; class delete 0x401217 frees it if the ctor throws) and pushes it onto the global command queue
 // under its critical section.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Puts a command into the queue: show an alert with a given text.
+// NAME: CommandQueue_PostAlertWithText
 #include <new>
 
 typedef struct _RTL_CRITICAL_SECTION { int d[6]; } CRITICAL_SECTION;

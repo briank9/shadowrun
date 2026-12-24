@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Reads the two lists of remembered entries (a number and a text each) of a player profile.
+// NAME: PlayerProfile_ReadRecentLists
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

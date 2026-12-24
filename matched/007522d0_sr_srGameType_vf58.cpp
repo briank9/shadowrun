@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Start of the running round: also asks for a check of the team sizes.
+// NAME: sr::srGameType::EnterRunning
 struct GameTypeRounds {
   void vf58();
 };

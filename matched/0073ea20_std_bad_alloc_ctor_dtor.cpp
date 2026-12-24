@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Creates the two queues for commands between the menus and the game.
+// NAME: CommandQueues_Create
 #include <new>
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 void* __stdcall Mem_AllocWithTlsHeap(unsigned int size, void* heap);

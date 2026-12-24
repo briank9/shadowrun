@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Returns the settings of a match type, from the main or the alternative list depending on a global switch.
+// NAME: sr::ShellData::GetMatchInfo
 struct Handle {
     unsigned idx; unsigned tag;
     bool IsValid() const { return *(const unsigned __int64*)this != 0x8000000000000000ULL; }

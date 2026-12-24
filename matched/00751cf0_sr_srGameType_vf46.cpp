@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Goes to the clean-up after a match on a client, even when a round is still running.
+// NAME: sr::srGameType::LeaveMatchInRound
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {

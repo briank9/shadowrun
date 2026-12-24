@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Network] Fills a list with the ids of the players in the network match, without spectators.
+// NAME: Session_ListActivePlayers
 
 struct ItemId {
     unsigned int lo;

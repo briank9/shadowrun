@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Works out the handicap bonus of a character from the points of the player and the gap between the teams.
+// NAME: sr::srGameType::GetHandicapBonus
 struct Entry { char pad[0x54]; int level; };
 
 struct Calc {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Resizes a list of 16-byte records with text; the old contents are lost.
+// NAME: Record16Array_Reset_00740d00
 // FUNCTION: 00740d00
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

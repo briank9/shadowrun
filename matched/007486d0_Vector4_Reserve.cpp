@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 std::vector<E> reserve from the real <vector>: _SECURE_SCL 0, /MD, game allocator)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Reserves memory for a list of 4-byte values.
+// NAME: DwordVector_Reserve_007486d0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

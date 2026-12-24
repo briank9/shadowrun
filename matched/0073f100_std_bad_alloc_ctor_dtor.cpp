@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Puts a command into the queue: join a match with the data of its session.
+// NAME: CommandQueue_PostJoinServer_Session
 // Allocates a 0x13c-byte object (ctor 0x73c730, 5 args) (throws bad_alloc on failure) and pushes it onto the
 // global command queue under its critical section.
 namespace std {

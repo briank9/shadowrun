@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Ends the match: resets the clock speed, the players and the network data and frees the objects of the game.
+// NAME: GameState_Unload
 struct LogObj {
   char pad_0[9];
   char f9;

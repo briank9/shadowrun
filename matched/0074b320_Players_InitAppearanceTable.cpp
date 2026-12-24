@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Copies the control settings of the four local players into the settings page; empty places get default values.
+// NAME: SettingsControls_CopyFromProfiles
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

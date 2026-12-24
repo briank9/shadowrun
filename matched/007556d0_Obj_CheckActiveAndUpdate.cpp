@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Tells whether a given character is the one this object belongs to; otherwise returns a stored on or off value.
+// NAME: AI_IsOwnCharacter
 struct Type {
     bool isAncestorOf(Type*);
 };

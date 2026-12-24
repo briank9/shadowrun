@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Sets a player profile to its default values: name, volumes, control settings and button assignments.
+// NAME: sr::PlayerProfile::SetDefaults
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

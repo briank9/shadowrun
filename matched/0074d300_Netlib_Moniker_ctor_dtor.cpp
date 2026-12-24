@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Copies a request that holds two user ids, keys and a network address.
+// NAME: PartyRequest_CopyConstruct
 // Compiler-shaped copy constructor of a Netlib record holding two UserIdentifiers, a KeyPair,
 // two short-array blobs, a sub-object with its own copy ctor (0x63ef50) and a trailing byte.
 namespace Netlib {

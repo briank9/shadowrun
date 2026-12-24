@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] While the match is over: leaves the final screen as soon as nothing has to be waited for any more.
+// NAME: sr::srGameType::StepGameEnd
 // FUNCTION: 00750690
 unsigned char __cdecl Gate_QueryIfReady();
 void __cdecl AK_CancelBankCallbackCookie_dup(unsigned char cookie);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Returns the price of a spell or tech item, or -1 when it is not for sale.
+// NAME: Shop_GetAbilityPrice
 struct Entry { int id; unsigned v; int x; };
 struct Obj { char p0[0x10]; unsigned mask; char p14[0x40-0x14]; Entry* a; int na; Entry* b; int nb; };
 struct HandleEntry { Obj* obj; unsigned tag; };

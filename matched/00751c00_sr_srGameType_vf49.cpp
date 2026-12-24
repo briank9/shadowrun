@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Clears the state of the match (no winner, first round) when a game starts or stops.
+// NAME: sr::srGameType::ResetMatch
 // sr::srGameType::vf49(bool): reset round state; when starting, authorize transport/record/dyconet objects on the net manager.
 struct Color { int v; Color* Set(int c); };        // 0x4e8df0
 struct Guid { int d[4]; Guid(); };                 // 0x48f210

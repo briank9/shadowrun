@@ -1,4 +1,6 @@
 // STATUS: MATCH (flags pointer read through a const reference; a plain local shifted registers)
+// DOES: [Spawning] Chooses a start place for a player, with the AI data of the map when there is some.
+// NAME: sr::srGameType::ChooseSpawnPoint
 struct Vec3 {
     float x, y, z;
     Vec3() {}

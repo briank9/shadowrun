@@ -1,4 +1,6 @@
 // STATUS: MATCH (handle check and v[idx] through shared inline helpers, as in sibling 00744ed0)
+// DOES: [Menus] Returns the settings of a match type from a given list, or nothing when the index is invalid.
+// NAME: ShellData_GetInfo_00744ce0
 struct Handle {
     unsigned idx; unsigned tag;
     bool IsValid() const { return *(const unsigned __int64*)this != 0x8000000000000000ULL; }

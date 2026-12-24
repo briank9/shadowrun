@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Economy] Tells whether a player may buy now: not as a spectator, only in the buy time or, for a limited time, in the running round.
+// NAME: sr::srGameType::CanBuy
 // sr::srGameType::vf3A: false if the player is busy (vf 0xf8) or the elapsed time is <= 1.0; true in state 2;
 // otherwise requires vf 0x1a8, the virtual delta <= the elapsed time, no handle query hit, and the global flag clear.
 

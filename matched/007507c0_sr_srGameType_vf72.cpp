@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Sends the new state of the round to the players, with the time left and the round number.
+// NAME: sr::srGameType::SendState
 // Lock guard (free Enter/Leave), Report(a, (float)GetValue(), b, f_c8): GetValue returns DOUBLE (fstp dword/fld round trip).
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Reads the private match settings remembered in the profile of the active user, or default values with 16 players.
+// NAME: PrivateMatch_LoadSettings
 struct Appearance {
     int model;
     unsigned char a, b, c;

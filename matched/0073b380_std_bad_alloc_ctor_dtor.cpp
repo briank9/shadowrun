@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the entry for a friend's match and fills it with the answer of the search.
+// NAME: sr::SrFriendGameSearch::CreateEntry
 // sr::SrGameSearch::vf09: p = new SrLiveAdvertisedGame(a, b); p->vf04(b); return p;
 namespace std {
 class exception {

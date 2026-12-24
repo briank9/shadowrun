@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Tells whether a player may get another life: humans when the setting is on, or a team that has extra lives.
+// NAME: sr::srGameType::MayRespawn
 struct TreeNode {
     bool IsAncestorOf(TreeNode* other);
 };

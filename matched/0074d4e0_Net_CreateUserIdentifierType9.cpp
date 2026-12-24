@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates network message number 9 with the ids of two users.
+// NAME: Net_CreateUserPairMessage
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
   virtual void f0();

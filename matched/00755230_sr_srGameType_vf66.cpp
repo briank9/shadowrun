@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] End of the match reset: puts every player into the team chosen in the lobby and notices when party members play against each other.
+// NAME: sr::srGameType::LeaveMatchReset
 #pragma strict_gs_check(on)
 void NetLock_Enter();
 void NetLock_Leave();

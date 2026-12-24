@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Runs one frame of the match: updates lobby, connection, timing and scores and handles players who leave.
+// NAME: GameState_Tick
 void NetLock_Enter();
 void NetLock_Leave();
 struct NetLock {

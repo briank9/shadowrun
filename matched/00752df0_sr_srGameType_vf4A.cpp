@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Resets the match: the world, the scores and all players.
+// NAME: sr::srGameType::ResetWorldAndPlayers
 // sr::srGameType::vf4A: base GameTypeRounds::vf4A, warn when field +0xc8 is 0, refresh, vcall 0x84, then call
 // slot 0x7c on every entry of every group's list (group count re-read every iteration).
 struct Entry {

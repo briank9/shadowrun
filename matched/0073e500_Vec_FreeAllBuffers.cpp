@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Empties a queue and frees its memory.
+// NAME: Deque_Free_0073e500
 #define _SECURE_SCL 0
 #include <map>
 #include <set>

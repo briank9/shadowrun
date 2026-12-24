@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] While the buy time runs: goes on to the round when the time is up.
+// NAME: sr::srGameType::StepBuyTime
 // sr::srGameType::vf4E: base update, then for every group/entity that is active and ready, calls slot 0x28c(0).
 struct NodeList {
   int ReleaseInactive();      // 0x4808c0

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Shows an alert as a small notice or as a dialog, depending on its number, or lets it wait until it may be shown.
+// NAME: sr::XUIAlertCommand::Execute
 struct Tag { int v; Tag(int x) : v(x) {} };
 int Shell_TransitionTo(int a, Tag b, bool flag);
 int UI_RunScreenTransition(int a, Tag b, bool flag);

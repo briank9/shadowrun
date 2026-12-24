@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the menu command to join a match with the data and keys of its session.
+// NAME: sr::XUIJoinServerCommand::XUIJoinServerCommand_Session
 // Actually an sr::XUIJoinServerCommand constructor (sister of 0073c680).
 struct T10 { short s[5]; };
 struct T18 { short s[9]; };

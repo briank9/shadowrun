@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Updates all bot players of the match.
+// NAME: sr::srGameType::UpdateBots
 // sr::srGameType::vf78: for every group, update each valid entity under the local tree that is not frozen; then f_118 = 0.
 struct NodeList {
   int ReleaseInactive();      // 0x4808c0

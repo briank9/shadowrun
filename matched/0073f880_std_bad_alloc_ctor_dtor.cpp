@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Puts a command into the queue: show the gamer card of another player or vote about the player; an invalid local user counts as the first one.
+// NAME: CommandQueue_PostBlade
 #include <new>
 
 typedef struct _RTL_CRITICAL_SECTION { int d[6]; } CRITICAL_SECTION;

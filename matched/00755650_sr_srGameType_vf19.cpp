@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the unique id of the running match, or zeros without a network match.
+// NAME: sr::srGameType::GetGameId
 void Network_Lock();
 void Network_CheckLockHoldTime();
 struct NetworkGuard {

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Destroys a queue of menu commands and deletes the commands still waiting in it.
+// NAME: CommandQueue_Destroy
 #define _SECURE_SCL 0
 #include <deque>
 #include <new>

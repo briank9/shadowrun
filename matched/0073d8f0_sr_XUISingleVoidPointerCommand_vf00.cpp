@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Carries out a menu command with a block of data: saves a settings page into the player profiles, applies video settings or selects a user.
+// NAME: sr::XUISingleVoidPointerCommand::Execute
 namespace sr {
 struct Pair { int first, second; };
 struct Profile {

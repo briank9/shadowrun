@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the alert dialog; when it is already open, only its forward or backward animation is played.
+// NAME: AlertDialog_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

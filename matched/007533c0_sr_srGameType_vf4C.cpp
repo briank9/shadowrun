@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns the time left in the current state of the round; the scores of the last round are shown 10 seconds longer.
+// NAME: sr::srGameType::GetTimeLeft
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560
 struct NetLock {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Resets the round counters of the players and gives the trailing team handicap points for lost rounds.
+// NAME: sr::srGameType::ResetRoundCounters
 struct Ent { char pad_0[0x244]; int f244; };
 struct Pool {
     int ReleaseInactiveNodes();

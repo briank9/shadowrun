@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Copies the current video settings into the settings page.
+// NAME: SettingsVideo_GetCurrent
 struct Settings {
     char pad[0x2c];
     int a, b;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Data] Writes a list of 8-byte values.
+// NAME: Archive_WriteArray8_00740620
 struct Item8 { int a, b; };
 struct Arr8 { Item8* data; int count; };
 struct Stream {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Finds the match type with a given name and mode name.
+// NAME: ShellData_FindByNames
 // Find the player matching both name fields.
 #include <string.h>
 #pragma intrinsic(wcscmp)

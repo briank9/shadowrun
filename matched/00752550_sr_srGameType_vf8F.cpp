@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Tells whether any player came back to life in this round.
+// NAME: sr::srGameType::HasRespawnedPlayer
 // FILLER: KEEP_USE(x) is a no-code knob (both arms are the same compiler barrier): it keeps the index and the object pointer in registers.
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Data] Loads the data of the menus: texts, match types, control layouts and light colours; brings old versions up to date.
+// NAME: sr::ShellData::Load
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

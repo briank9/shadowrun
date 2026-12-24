@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Starts the round clock again from the network time.
+// NAME: sr::srGameType::RestartRoundClock
 // Lock guard; f_200 = (unsigned stamp from GetStamp(), 8-byte non-POD returned via hidden ptr) / 1000.0.
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560

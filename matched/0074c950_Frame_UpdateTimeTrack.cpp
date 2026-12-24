@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [App] Runs the timing of one frame of a match: slows the clock when the network lags, looks for speed cheats, moves players and objects on and goes to the end of the match.
+// NAME: GameState_UpdateTime
 struct LogObj {
   char pad_0[9];
   char f9;

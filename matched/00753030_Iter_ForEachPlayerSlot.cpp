@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Calls a function for every player that does nothing in this version of the game.
+// NAME: GameType_CallEmptyForAllPlayers
 struct Player { void Notify(unsigned); };
 struct List {
     int Size();

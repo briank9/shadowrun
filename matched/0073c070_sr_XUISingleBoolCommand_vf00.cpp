@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Carries out a menu command with an on or off value: resets part of the video settings or sends a request about the running match.
+// NAME: sr::XUISingleBoolCommand::Execute
 struct Gl { void F786a90(int v); char pad_0[0x1c6]; char b1c6; };
 struct Gl2 { void F6f5480(int v); };
 extern Gl* g_1277b7c;

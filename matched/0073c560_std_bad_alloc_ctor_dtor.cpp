@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates a menu command that carries its own copy of a block of data, such as a page of settings.
+// NAME: sr::XUISingleVoidPointerCommand::XUISingleVoidPointerCommand
 namespace std {
 class exception {
 public:

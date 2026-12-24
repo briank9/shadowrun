@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Carries out a menu command with a number: choose team, race, map or ready state, start or stop a match search, or open a screen.
+// NAME: sr::XUISingleIntCommand::Execute
 struct Channel {
     int fields[3];
     Channel(int, const char*);

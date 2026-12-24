@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Opens the message box; when it is already open, only its forward or backward animation is played.
+// NAME: MessageBox_Open
 #include <string.h>
 #pragma intrinsic(memset)
 struct TaggedRec {

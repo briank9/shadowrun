@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Network] Returns the state of the network match as a number: none, hosting, waiting, loading or playing.
 // Net_GetConnectionStateCode: connection state code from the net game globals (0x193e520).
 struct Key { unsigned a, b; };
 struct Entry { char pad_0[0x41]; char ready; };

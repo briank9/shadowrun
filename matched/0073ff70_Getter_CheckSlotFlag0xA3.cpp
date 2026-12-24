@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Returns one on or off setting of a player profile; when LIVE does not decide it for this user, the answer is yes.
+// NAME: PlayerProfile_CheckFlagA3
 struct Gate {
     virtual void v0();
     virtual void v1();

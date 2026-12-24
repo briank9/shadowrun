@@ -1,4 +1,6 @@
 // STATUS: MATCH (real size 809, TSV 795)
+// DOES: [Menus] Fills in missing names in the lists of match types from the name tables.
+// NAME: sr::ShellData::FillMissingNames
 struct ObfField { int v; const wchar_t* Decode(); };          // 0x4ea990
 
 struct WS {

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Creates a menu command about another player, such as showing the gamer card or voting.
+// NAME: sr::XUIBladeCommand::XUIBladeCommand
 namespace Netlib {
 struct Id {
     unsigned __int64 key;

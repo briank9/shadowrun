@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Puts a command into the queue: a menu choice with an on or off value.
+// NAME: CommandQueue_PostBool
 // Allocates a 0x10-byte sr::XUISingleBoolCommand(type, flag, size) (throws bad_alloc on failure) and pushes it onto the
 // global command queue under its critical section.
 namespace std {

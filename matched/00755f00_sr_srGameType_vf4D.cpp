@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Before a round: waits until all clients have loaded, at most 30 seconds before the first round and 15 later.
+// NAME: sr::srGameType::StepPrepareRound
 namespace Netlib { struct DyconetClient { virtual ~DyconetClient(); }; }
 namespace PCNetwork {
 struct GameClient : Netlib::DyconetClient {

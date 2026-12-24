@@ -1,4 +1,6 @@
 // STATUS: MATCH (both tables read through one inline helper with a T* const& operator[], which reads the slot twice as the original does)
+// DOES: [Menus] Returns the id of the map file of a match type, from one of two lists depending on a global switch.
+// NAME: sr::ShellData::GetMapId_00744e10
 struct Range {
     unsigned first;
     unsigned last;

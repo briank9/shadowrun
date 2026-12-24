@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink Avs_iws2; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Copies a 16-byte record that holds a shared text.
+// NAME: Record16_Assign_007404f0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

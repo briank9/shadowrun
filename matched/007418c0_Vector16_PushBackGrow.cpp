@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Remembers an entry at the top of the second recent list of a profile, without doubles and with at most 30 entries.
+// NAME: sr::PlayerProfile::AddRecentB
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

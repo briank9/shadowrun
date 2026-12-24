@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Adds a number of bots with random names to a team.
+// NAME: sr::srGameType::AddBots
 extern "C" void* __cdecl memset(void*, int, unsigned);
 extern "C" __declspec(dllimport) int __cdecl wcsncpy_s(wchar_t* d, unsigned n, const wchar_t* s, unsigned c);
 extern char g_disabled;

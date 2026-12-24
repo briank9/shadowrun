@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Writes a text with the time into the network log when one of the outputs is switched on.
+// NAME: NetLog_WriteText_0074c120
 // Msg_GetStringIfEnabled: when any of the three config flags is set and the level reaches the threshold, fetch
 // resource 0x6c and hand it the argument; always release (null when skipped).
 struct Cfg {

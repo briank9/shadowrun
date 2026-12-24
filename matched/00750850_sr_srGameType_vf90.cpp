@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Ends the running round with a given winning team.
+// NAME: sr::srGameType::EndRoundWithWinner
 
 struct H { int value; H* Set(int v); };
 struct GT {

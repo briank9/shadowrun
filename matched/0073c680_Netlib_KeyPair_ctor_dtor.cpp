@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the menu command to join a match by its address.
+// NAME: sr::XUIJoinServerCommand::XUIJoinServerCommand_Address
 // Actually sr::XUIJoinServerCommand::XUIJoinServerCommand(const int&, const Addr10&).
 #pragma pack(push, 2)
 struct Addr10 { int a, b; short c; };

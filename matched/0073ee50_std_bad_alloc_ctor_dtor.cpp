@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Puts a command into the queue: a menu choice with a number; the kind of choice decides which of the two queues is used.
+// NAME: CommandQueue_PostInt
 // Allocates a 0x10-byte sr::XUISingleIntCommand(type, a, size) (throws bad_alloc on failure) and pushes it onto one of
 // two global command queues (types 0x18/0x1a/0x25-0x27 use the second) under its critical section.
 namespace std {

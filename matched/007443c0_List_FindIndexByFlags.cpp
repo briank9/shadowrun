@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Menus] Finds the active match type with a given order number and returns its index.
+// NAME: ShellData_FindByOrder
 #define _SECURE_SCL 0
 #include <vector>
 struct Flags {

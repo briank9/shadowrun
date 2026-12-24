@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Carries out all menu commands waiting in a queue and deletes them.
+// NAME: CommandQueue_RunAll
 #define _SECURE_SCL 0
 #include <deque>
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

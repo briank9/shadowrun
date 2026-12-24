@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Copies the sound settings of the four local players into the settings page; empty places get the value 8.
+// NAME: SettingsAudio_CopyFromProfiles
 struct Stats { char pad[0xd0]; int a, b, c, d, e; };
 struct Table { Stats *Get(const int &); };
 extern Table table;

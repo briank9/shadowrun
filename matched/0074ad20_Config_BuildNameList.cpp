@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Fills the list of party members with name and activity; members on this machine come first, the others by name.
+// NAME: Party_FillMemberList
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t*, unsigned int, const wchar_t*);
 extern "C" __declspec(dllimport) int __cdecl wcsncpy_s(wchar_t*, unsigned int, const wchar_t*, unsigned int);
 extern "C" __declspec(dllimport) int __cdecl _wcsicmp(const wchar_t*, const wchar_t*);

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Characters] Picks a random look for a character of a race, from the looks of one of the two teams.
+// NAME: sr::srGameTypeRaceData::PickRandomBody
 int Rand_NextWord();
 
 struct Entry { int a, b; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Collects the data that a menu screen asked for by number, such as match players, names or party members.
+// NAME: Menu_FillRequestedData
 #include <string.h>
 #pragma intrinsic(memset)
 struct CacheEntry { char p0[0x10]; int f10; char p14[0xc4 - 0x14]; int fc4; };

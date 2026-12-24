@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Returns no while the scores are shown or the map data has a certain switch on, otherwise yes.
+// NAME: sr::srGameType::IsScoreStateInactive
 struct GameTypeRet {
     char pad_0[0x1f1];
     char flag;

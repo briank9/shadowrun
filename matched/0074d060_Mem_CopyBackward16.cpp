@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs16; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Moves 16-byte records to a later place, starting with the last one.
+// NAME: Record16_MoveBackward_0074d060
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

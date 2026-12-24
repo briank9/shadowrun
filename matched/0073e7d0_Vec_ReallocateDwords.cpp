@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink dqs_i; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Makes the block table of a queue larger.
+// NAME: Deque_GrowMap_0073e7d0
 #define _SECURE_SCL 0
 #include <vector>
 #include <list>

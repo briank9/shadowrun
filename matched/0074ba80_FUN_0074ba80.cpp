@@ -1,4 +1,6 @@
 // STATUS: MATCH (virtual tail call through slot 0xcc: return this->vf51())
+// DOES: [Core] Passes the call on to virtual function 0x33 of the object.
+// NAME: Thunk_CallSlot33_0074ba80
 struct S {
     virtual void v0();
     virtual void v1();

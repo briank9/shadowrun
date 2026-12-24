@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Tells whether an object has the value that the lobby settings hold for a team.
+// NAME: Session_MatchesTeamSetting
 // Game_CheckStateMatch: under the net lock, if the game state is 7 compare the slot byte of *p with o->+0x64.
 void NetLock_Enter();            // 0x631550
 void NetLock_Leave();            // 0x631560

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Puts a command into the queue: a menu choice with two numbers.
+// NAME: CommandQueue_PostDoubleInt
 // Allocates a 0x14-byte sr::XUIDoubleIntCommand(type, a, b, size) (throws bad_alloc on failure) and pushes it onto the
 // global command queue under its critical section.
 namespace std {

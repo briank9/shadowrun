@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Makes a list of 16-byte records longer so that a given index fits.
+// NAME: Record16Array_Grow_00740a10
 // FUNCTION: 0x00740a10
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;

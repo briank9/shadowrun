@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Copies the names and bot settings of both teams for the lobby screen.
+// NAME: sr::srGameType::FillLobbyTeams
 // PlayerList_CopyNames (0x755460): under the net lock copies the two player slots from the game's sub-object
 // (state 7 only), then clears the two name buffers and fills them from the obfuscated name table of g_net->vf90().
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

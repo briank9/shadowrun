@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Destroys a message box command with its text and, when asked, frees its memory.
+// NAME: sr::XUIMessageBoxCommand::DeletingDestructor
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 extern void* g_heap;

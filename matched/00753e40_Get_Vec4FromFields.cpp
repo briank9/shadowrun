@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns a copy of four values stored in an object.
+// NAME: Dword4_Get_00753e40
 struct Vec4i {
     int a;
     int b;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Bots] Removes a number of bots from a team, those with the least valuable equipment first.
+// NAME: sr::srGameType::RemoveBots
 struct Obj;
 struct Entity;
 struct HandleEntry { Obj* obj; unsigned tag; };

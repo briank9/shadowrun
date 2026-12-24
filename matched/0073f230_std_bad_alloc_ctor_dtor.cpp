@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Puts a command into the queue: set the match size a player prefers.
+// NAME: CommandQueue_PostMatchSize
 // Allocates a 0x14-byte sr::XUISetPlayerMatchSizeCommand(a, b) and pushes it on the global command queue.
 namespace std {
 class exception {

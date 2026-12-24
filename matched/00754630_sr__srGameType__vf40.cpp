@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Returns the data object of the current map.
+// NAME: sr::srGameType::GetMapData
 struct Obj {
   int dummy;
 };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Saves the settings of the game type: money, rewards, sounds, texts and start weapons.
+// NAME: sr::srGameType::Save
 struct Param { char pad[0xc]; int version; };
 struct Stream {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

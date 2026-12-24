@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Tells whether the only human player in the match has a menu screen open, so that the AI may pause.
+// NAME: GameType_IsOnlyHumanInMenu
 struct NodeList {
   int ReleaseInactive();      // 0x4808c0
   void* GetNthValid(int i);   // 0x480a20

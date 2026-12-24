@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Reports the error that a queue would grow beyond its limit.
+// NAME: Deque_ThrowTooLong_0073b680
 // std::vector/deque<T>::_Xlen(): throw length_error("deque<T> too long").
 struct StdString {
   int pad_0[7];

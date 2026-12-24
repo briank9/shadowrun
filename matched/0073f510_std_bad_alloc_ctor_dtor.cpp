@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Puts a command into the queue: open the bug report screen; the pause menu uses it.
+// NAME: CommandQueue_PostBugReport
 // Allocates a 0x10-byte sr::XUISingleIntCommand(value) (throws bad_alloc on failure) and pushes it onto the
 // global command queue under its critical section.
 namespace std {

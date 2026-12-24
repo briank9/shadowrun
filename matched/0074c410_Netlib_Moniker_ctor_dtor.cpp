@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Creates the request to add a player to a match.
+// NAME: PCNetwork::GameUserCreateRequestMessage::GameUserCreateRequestMessage
 // PCNetwork::GameUserCreateRequestMessage ctor (10 args): message header + copies of 4 identifiers and plain fields.
 struct Name { char c[0x40]; };
 struct Ident { virtual void v0(); Name name; };

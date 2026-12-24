@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Copies the team names of the current game type for the menus.
+// NAME: GameType_CopyTeamNames
 #include <stddef.h>
 extern "C" __declspec(dllimport) int __cdecl wcscpy_s(wchar_t* dst, size_t n, const wchar_t* src);
 

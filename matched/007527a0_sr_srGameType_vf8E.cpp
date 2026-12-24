@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Game modes] Sets one timer of every player to 999 seconds.
+// NAME: sr::srGameType::ResetPlayerTimers
 // sr::srGameType::vf8E: for every team/slot (count from virtual slot 0xd0), resolves the entry, walks its list at
 // +0x1c and sets each element's float at +0x250 to 999.0.
 struct Elem { char pad_0[0x250]; float f250; };

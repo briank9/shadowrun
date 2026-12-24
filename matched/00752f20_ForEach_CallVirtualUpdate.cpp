@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Spawning] Puts every active player into the world.
+// NAME: GameType_SpawnAllPlayers
 struct Entry;
 struct ItemList {
   int Count();

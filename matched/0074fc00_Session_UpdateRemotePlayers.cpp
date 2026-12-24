@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Network] Runs the lobby: checks that all players are ready, balances the teams, starts the match and looks for a new host when needed.
+// NAME: GameState_UpdateLobby
 void __cdecl Network_EnterLock();               // 0x631550
 void __cdecl Network_CheckLockHoldTime();       // 0x631560
 struct LockGuard {

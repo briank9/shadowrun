@@ -1,4 +1,6 @@
 // STATUS: MATCH (from twin 0073f510)
+// DOES: [Menus] Puts a command into the queue: number 0x1b for a given user.
+// NAME: CommandQueue_PostCommand1B
 // Allocates a 0x10-byte sr::XUISingleIntCommand(value) (throws bad_alloc on failure) and pushes it onto the
 // global command queue under its critical section.
 namespace std {

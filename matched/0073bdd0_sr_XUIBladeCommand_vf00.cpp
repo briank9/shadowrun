@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Menus] Carries out a menu command about another player: shows the LIVE screens for that player or sends a vote about the player during a match.
+// NAME: sr::XUIBladeCommand::Execute
 struct Moniker {
     void* vptr;
     char data[64];
