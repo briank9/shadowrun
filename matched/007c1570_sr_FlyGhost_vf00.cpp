@@ -1,4 +1,5 @@
 // STATUS: 71.2% (4605 of 4617 bytes) FlyGhost free flight + orbit; frustum fields start at 0x44 (were 4 too low); older knobs joins/pad/pin kept; left: stack slots of dt/object/temps, frustum load order, SSE2 scheduling of the two matrix products
+// DOES: [Camera] Moves the free-flying debug camera each frame: reads the flight inputs and speed keys, flies freely or orbits a chosen object with zoom, and writes the camera transform to the view.
 __forceinline float Pad(float a) { float q = a; return q; }
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 #include <math.h>

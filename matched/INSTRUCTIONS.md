@@ -4323,3 +4323,12 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - `const hkSimdReal&` as the parameter of `setMul4` fixed the last two rows of 00b6fef0 (by value was right in other functions; test both).
 - An hkBool struct instead of `bool` for flags fixed the position of the last flag store in 00a449c0.
 - OPEN: 00a449c0 (6 rows) and probably 00a443b0: the first parent index has to be loaded as a value; as a value it leaves one dead store and a frame 0x10 too small. 00b2ae90: two vertex indices in swapped registers. 00a5c9e0 and 00a543e0 were not worked on.
+
+## LESSONS: LARGE GAME FUNCTIONS AT 45-78% (Dec 24; 005e5ca0 72.7 -> 97.6%, 008f55a0 48.6 -> 62.4% with 22 instructions left, 008feca0 with 4 instructions left)
+- Reference or object: reading a struct local through a reference (`Hit& hr = hit;`) keeps the source operand order in SSE code; reading the object directly gives (register, memory). Choose per statement (008f55a0: 44 to 13 masked rows).
+- Lazy log pointers: `static`, not `extern`. Then stores to members can move past the pointer load (006654a0: 31 to 9 masked rows).
+- Getter or field in log arguments (`stopped` against `IsStopped()`) changes which variable gets a register.
+- One shared `int index` declared at the top for all loops took 005e5ca0 from 84 to 97%; in 008f55a0 the opposite helped, a separate variable for each value instead of reusing one (332 to 185 wrong rows). Test both.
+- `__declspec(align(8))` on the volatile handle entry and dropping structs that force slots fixed whole slot blocks; two delays in one small struct gave the exact frame of 006654a0.
+- Most `noalias` marks are unnecessary; remove them one by one (008f55a0 needs only the one on FindTarget).
+- Rows count, not bytes: a variant of 008f55a0 with 91.4% of the bytes has 250 wrong instructions, the installed one with 62.4% has 22.

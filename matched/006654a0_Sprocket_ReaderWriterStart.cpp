@@ -1,4 +1,5 @@
 // STATUS: 45.4% structure fixed (shared Destroy tail, plain wait flag, IOIncomplete test first); packet still spilled instead of this (orig keeps packet in edi, this homed at [esp+0x18]), so regs/slots differ; J_ joins from knobs
+// DOES: [Network] Main loop of the socket thread: sends queued packets, receives incoming ones with overlapped calls, logs errors and waits for the next event or due packet.
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

@@ -1,11 +1,10 @@
-// STATUS: PARTIAL (48.6%) - logic complete, right length and frame; left: slots of the short-lived scalars (weapon pointer, second relative velocity), xmm order of blend, yaw/pitch, the scaled normal and the final aim point
-// NAME: Havok::hk_008f55a0
-// SIZE: 4964
-// NOTE: no knobs in the code. Vec3::Length and LengthSquared have visible bodies and the callees that take locals are noalias: hidden callees make cl reload the hit fields with movss.
-// NOTE: GetId() returning int gives the exact Raycast call, but then the function is 3 bytes shorter and scores lower.
+// STATUS: PARTIAL (62.4%) - logic complete, right length and frame; only 22 instructions differ: the slots of yawD, last and lastHit rotate, and the operand order of five float expressions
+// NOTE: the operand order depends on whether a field is read from the local (hit.) or through the reference (hr.), so the mix below is deliberate.
+// NOTE: FindTarget (0x8f5450) is noalias here: its body is not in this file, and a hidden body makes cl reload the hit fields.
 // FUNCTION: 008f55a0
 // NAME: Havok::hk_008f55a0
 // SIZE: 4964
+// DOES: [Combat] Aim help for controllers: finds the target near the crosshair, slows the turning near it, turns the view to follow its movement and bends the shot direction towards it.
 #include <math.h>
 #include <intrin.h>
 
@@ -29,18 +28,34 @@ struct Vec3 {
     __forceinline Vec3 operator-(const Vec3& b) const { return Vec3(x - b.x, y - b.y, z - b.z); }
     __declspec(noinline) float LengthSquared() { return (x * x + y * y) + z * z; }          // 0x4a9020
     __declspec(noinline) float Length() { return (float)sqrt((double)(x * x + y * y + z * z)); }                 // 0x4a9050
-    __declspec(noalias) Vec3* WrapToTau();              // 0x7c0900
+    Vec3* WrapToTau();              // 0x7c0900
 };
 
+__forceinline float Dot2(const Vec3& a, const Vec3& b) { return a.x * b.x + a.z * b.z; }
+__forceinline float Mad(float a, float s, float b) { return a * s + b; }
+__forceinline float MadR(const float& a, const float& s, const float& b) { return a * s + b; }
+__forceinline float MadS(const float& a, float s, const float& b) { return a * s + b; }
+__forceinline double MadD(double a, double s, double b) { return a * s + b; }
+__forceinline float Mul(float a, float b) { return a * b; }
+__forceinline float MulR(const float& a, const float& b) { return a * b; }
+__forceinline double MulD(double a, double b) { return a * b; }
+__forceinline float Dt(float a, float b, float c, float d) { return a * b + c * d; }
+__forceinline float DtR(const float& a, const float& b, const float& c, const float& d) { return a * b + c * d; }
+__forceinline float DtM(float a, const float& b, float c, const float& d) { return a * b + c * d; }
+__forceinline double DtD(double a, double b, double c, double d) { return a * b + c * d; }
+__forceinline void Scale(Vec3& v, float s) { v.x = v.x * s; v.y = v.y * s; v.z = v.z * s; }
+__forceinline void Scale2(Vec3& v, const float& s) { v.x *= s; v.y *= s; v.z *= s; }
+__forceinline Vec3 MadV(const Vec3& a, float s, const Vec3& b) { return Vec3(a.x * s + b.x, a.y * s + b.y, a.z * s + b.z); }
+__forceinline Vec3 MadW(Vec3 a, float s, Vec3 b) { return Vec3(a.x * s + b.x, a.y * s + b.y, a.z * s + b.z); }
 struct __declspec(align(16)) Mat3 {
     float m[9];
-    __declspec(noalias) Mat3* SetFromEulerAngles(const Vec3& a);    // 0x4f11a0
+    Mat3* SetFromEulerAngles(const Vec3& a);    // 0x4f11a0
 };
 
 struct __declspec(align(16)) Xform {
     float m[9];
     float s[3];
-    __declspec(noalias) Xform* Reset(Vec3* a);          // 0x505d70
+    Xform* Reset(Vec3* a);          // 0x505d70
 };
 
 const Vec3& GetFwdDefault();        // 0x53d3b0
@@ -58,6 +73,10 @@ static __forceinline void MulMV(Vec3& r, const float* m, const Vec3& v)
     r.z = (float)(m[5] * v.y + m[2] * v.x + m[8] * v.z);
 }
 
+static __forceinline void MulMV2(Vec3& r, const float* m, const Vec3& v) { r.x = m[0] * v.x + m[3] * v.y + m[6] * v.z; r.y = m[1] * v.x + m[4] * v.y + m[7] * v.z; r.z = m[2] * v.x + m[5] * v.y + m[8] * v.z; }
+static __forceinline void MulMV3(Vec3& r, const float* m, const Vec3& v) { r.x = m[3] * v.y + v.x * m[0] + m[6] * v.z; r.y = m[4] * v.y + v.x * m[1] + m[7] * v.z; r.z = m[5] * v.y + v.x * m[2] + m[8] * v.z; }
+static __forceinline void MulMV4(Vec3& r, const float* m, const Vec3& v) { r.x = m[3] * v.y + v.x * m[0] + v.z * m[6]; r.y = m[4] * v.y + v.x * m[1] + v.z * m[7]; r.z = m[5] * v.y + v.x * m[2] + v.z * m[8]; }
+static __forceinline Vec3 Rot(const float* m, const Vec3& v) { return Vec3(m[3] * v.y + m[0] * v.x + m[6] * v.z, m[4] * v.y + m[1] * v.x + m[7] * v.z, m[5] * v.y + m[2] * v.x + m[8] * v.z); }
 static __forceinline float Fabs(float x) { return (float)fabs(x); }
 static __forceinline const float& MaxLt(const float& a, const float& b) { return (a < b) ? b : a; }
 static __forceinline bool IsZero(float x, const float& eps) { return Fabs(x) <= eps; }
@@ -170,7 +189,7 @@ struct IdHandle { unsigned h; Data* LookupIdValue(); };    // 0x77d080
 struct Weapon {
     char pad[0x1c];
     IdHandle h1c;
-    __declspec(noalias) Pair* ParamErrorInit(Pair* ret);         // 0x895420 (sret)
+    Pair* ParamErrorInit(Pair* ret);         // 0x895420 (sret)
       bool Raycast(const Vec3* from, const Vec3* dir, int flags, int setup, Entity** outHit,
                  int filter, float len, int* outInfo, unsigned char* outIdx);   // 0x890e90
 };
@@ -266,7 +285,7 @@ struct Biped {
     bool aimLocked;
 
     __forceinline void SetLocked(bool v) { aimLocked = v; }
-    __declspec(noalias) void GetPositionWithOffset(Vec3* out);   // 0x7ab420
+    void GetPositionWithOffset(Vec3* out);   // 0x7ab420
     SlotHandle* Slots_GetCurrentPtr();       // 0x93f060
     unsigned char hk_007d35f0();
     float hk_007d82c0();
@@ -275,7 +294,7 @@ struct Biped {
     float hk_007d81a0();
     float hk_007d8200();
     float hk_007d8260();
-    __forceinline unsigned short GetId() const { return f4; }
+    __forceinline unsigned short GetId() const { return f4; } __forceinline int GetIdI() const { return f4; }
     void PushPositionHistory(int a, const Vec3* p);   // 0x959a60
     void SetLastTarget(Entity* e);           // 0x7ab650
 };
@@ -329,7 +348,7 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
         if (g_flags != 0 && !g_flags->Bit3())
             return;
     }
-    volatile HandleEntry he;
+    __declspec(align(8)) volatile HandleEntry he;
     m_name = L"";
     m_f4 = 0;
     m_105 = 0;
@@ -342,8 +361,7 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
     outAngles->y = angles->y;
     float one = 1.0f;
     outAngles->z = angles->z;
-    float yawD = 0.0f;
-    float pitchD = 0.0f;
+    float yawD = 0.0f, pitchD = yawD;
     char c6 = o2->CallVirtual50();
     if (o2->f1a8 == 0) {
         Biped* b = o1->h11c.Get();
@@ -369,7 +387,7 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
                 float fov = b->f80c;
                 struct { float lo, hi; } cone; cone.lo = d->f3b4;
                 float r1 = d->f3b0;
-                float h1 = (float)((tanf((float)(d->f3ac * fov))) * r1);
+                float h1 = tanf(d->f3ac * fov) * r1;
                 float f3b8 = d->f3b8;
                 float r2 = d->f3c0;
                 float h2 = (float)((tanf((float)(d->f3bc * fov))) * r2);
@@ -379,16 +397,16 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
                     b5 = true;
                 fov = (float)(f3c8 * h2 / r2);
                 cone.hi = (float)(f3b8 * h1 / r1);
-                float range; Hit hit;
+                Hit hit; float range; Hit& hr = hit; // the same object; reading through the reference keeps the source operand order
                 ReadLock lock;
-                if (fov > cone.hi) range = fov; else range = cone.hi;
+                range = fov > cone.hi ? fov : cone.hi;
                 if (FindTarget(&pos, &dir, range, &hit)) {
                     m_hitP1.x = hit.p1.x;
                     m_hitP1.y = hit.p1.y;
                     m_hitP1.z = hit.p1.z;
                     m_hitP2.x = hit.p2.x;
                     m_hitP2.y = hit.p2.y;
-                    m_hitP2.z = hit.p2.z;
+                    m_hitP2.z = hr.p2.z;
                     if (hit.t >= 0.0f) {
                         float s1 = Eval(hit.t, cone.lo, r1, (float)(r1 * 2.0));
                         Entity* tgt = hit.target;
@@ -397,9 +415,9 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
                         float nr1c = (float)(nr1 * f194);
                         Entity* lastHit = 0;
                         m_105 = 0;
-                        if (hit.sel != 0) {
+                        if (hr.sel != 0) {
                             Pair pr;
-                            if (w->Raycast(&pos, &dir, b->GetId(), 0, &lastHit, 2, w->ParamErrorInit(&pr)->Max(), 0, 0) && lastHit == tgt)
+                            if (w->Raycast(&pos, &dir, b->GetIdI(), 0, &lastHit, 2, w->ParamErrorInit(&pr)->Max(), 0, 0) && lastHit == tgt)
                                 m_105 = 1;
                         } else {
                             m_106 = 0;
@@ -420,26 +438,25 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
                         char ok = m_fc.check(&b->f80);
                         m_104 = ok;
                         if (ok != 0 && hit.flag == 0) {
-                            f194 = Eval(hit.t, f3c4, r2, (float)(r2 * 2.0));
+                            float R1 = Eval(hit.t, f3c4, r2, (float)(r2 * 2.0));
                             float nr2 = (float)(hit.t * h2 / r2);
                             float nr2b = (float)(nr2 * f3c8);
-                            f3c4 = Eval(hit.dist, 0.0f, nr2, nr2b);
-                            Vec3 rel = *b->GetVelocity();
-                            Vec3 tp = *((Biped*)tgt)->GetVelocity();
-                            Vec3 bps; bps.x = rel.x * dt; bps.y = rel.y * dt; bps.z = rel.z * dt;
-                            f3c8 = bps.LengthSquared();
-                            rel = tp * dt - bps;
-                            float blend = 1.0f;
-                            if (c6 != 0)
-                                blend = o2->f1a0;
-                            if (!IsZero(f3c8, g_eps1) || p3 == 0) {
+                            float R2 = Eval(hr.dist, 0.0f, nr2, nr2b);
+                            Vec3 vel = *b->GetVelocity();
+                            Vec3 tp; tp = *((Biped*)tgt)->GetVelocity();
+                            Vec3 bps; bps.x = vel.x * dt; bps.y = vel.y * dt; bps.z = vel.z * dt;
+                            Vec3 rel; float speed = bps.LengthSquared();
+                            Vec3 tps; tps.x = tp.x * dt; tps.y = tp.y * dt; tps.z = tp.z * dt;
+                            rel.x = tps.x - bps.x; rel.y = tps.y - bps.y; rel.z = tps.z - bps.z;
+                            float unit = 1.0f; float blend = unit;
+                            if (c6 != 0) blend = o2->f1a0;
+                            if (!IsZeroS(speed) || p3 == 0) {
                                 float k = (float)(1.0 - Fabs(b->f3b8) / 1.5707963705062866);
-                                float st0 = (float)(f3c4 * f194 * k);
-                                float str; float f;
+                                float str; float st0 = (float)(R1 * R2 * k);
                                 if (c6 == 0) {
                                     one = (float)(1.0 - o2->f18c * st0);
                                     str = (float)(o2->f190 * st0);
-                                    f = b->hk_007d82c0();
+                                    float f = b->hk_007d82c0();
                                     if (m_105 != 0 && f != 0.0f) {
                                         if (hit.role == 0 || !hit.role->IsRoleFourActive()) {
                                             one = f;
@@ -450,7 +467,7 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
                                 } else if (m_68 != 0) {
                                     one = (float)(1.0 - o2->f198 * st0);
                                     str = (float)(o2->f19c * st0);
-                                    f = b->hk_007d81a0();
+                                    float f = b->hk_007d81a0();
                                     if (m_105 != 0 && f != 0.0f) {
                                         if (hit.role == 0 || !hit.role->IsRoleFourActive()) {
                                             one = f;
@@ -461,9 +478,9 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
                                 } else {
                                     one = (float)(1.0 - st0 * 0.0);
                                     str = (float)(st0 * 0.0);
-                                    f = b->hk_007d81a0();
+                                    float f = b->hk_007d81a0();
                                     if (m_105 != 0 && f != 0.0f) {
-                                        if (hit.role == 0 || !hit.role->IsRoleFourActive()) {
+                                        if (hr.role == 0 || !hr.role->IsRoleFourActive()) {
                                             one = f;
                                             str = b->hk_007d8200();
                                             blend = 0.0f;
@@ -473,13 +490,12 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
                                 if (c7 != 0)
                                     blend = 1.0f;
                                 float lx = hit.local.x;
-                                float lz = hit.local.z;
+                                float lz = hr.local.z;
                                 float h2d = (float)(lx * lx + lz * lz);
                                 if (!IsZero(h2d, g_eps2)) {
                                     float sq = (float)sqrt(h2d);
                                     float yawT = (float)((lx * rel.z - lz * rel.x) / h2d);
-                                    float pitchT = (float)((rel.y * sq - (lx * rel.x + lz * rel.z) * (hit.local.y / sq))
-                                                           / (hit.local.y * hit.local.y + h2d));
+                                    float pitchT = (float)((rel.y * sq - (lx * rel.x + lz * rel.z) * (hit.local.y / sq)) / (hit.local.y * hit.local.y + h2d));
                                     yawD = (float)(yawT * -1.0 * str);
                                     pitchD = (float)(pitchT * -1.0 * str);
                                     outAngles->y = (float)(outAngles->y + yawD);
@@ -492,16 +508,14 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
                                     MulMV(dir, mm->m, GetFwdDefault());
                                     hit.closest.x = (float)(dir.x * hit.t + pos.x);
                                     hit.closest.y = (float)(dir.y * hit.t + pos.y);
-                                    hit.closest.z = (float)(dir.z * hit.t + pos.z);
+                                    hr.closest.z = (float)(dir.z * hr.t + pos.z);
                                     hit.dir.x = (float)(hit.p1.x - hit.closest.x);
-                                    hit.dir.y = (float)(hit.p1.y - hit.closest.y);
-                                    hit.dir.z = (float)(hit.p1.z - hit.closest.z);
+                                    hr.dir.y = (float)(hr.p1.y - hr.closest.y);
+                                    hr.dir.z = (float)(hr.p1.z - hr.closest.z);
                                     hit.dist = hit.dir.Length();
-                                    if (!IsZeroS(hit.dist)) {
-                                        float inv = (float)(1.0 / hit.dist);
-                                        hit.dir.x = (float)(inv * hit.dir.x);
-                                        hit.dir.y = (float)(hit.dir.y * inv);
-                                        hit.dir.z = (float)(hit.dir.z * inv);
+                                    if (!IsZeroS(hr.dist)) {
+                                        float inv = (float)(1.0 / hr.dist);
+                                        hr.dir.x = inv * hr.dir.x; hr.dir.y = hr.dir.y * inv; hr.dir.z = hr.dir.z * inv;
                                     }
                                 }
                             } else if (c7 != 0) {
@@ -511,7 +525,7 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
                             if (dist >= 0.0f && dist <= nr1b) {
                                 float kk = dist;
                                 if (!(dist <= nr1)) {
-                                    float t = (float)((dist - nr1) / (nr1b - nr1));
+                                    float t; t = (float)((dist - nr1) / (nr1b - nr1));
                                     kk = (float)((1.0 - t) * nr1 + t * 0.0);
                                 }
                                 float wgt = (float)(((float)(kk * s1)) * blend);
@@ -522,7 +536,7 @@ void Aimer::Update(float dt, Vec3* angles, char p3, float* outYaw, float* outPit
                                 Vec3 p; p.SetMulAdd(hit.dir, wgt, hit.closest);
                                 Vec3 d2 = p - pos;
                                 float inv = (float)(1.0 / (d2.LenInl()));
-                                dir.x = inv * d2.x; dir.y = d2.y * inv; dir.z = d2.z * inv;
+                                dir.x = d2.x * inv; dir.y = inv * d2.y; dir.z = d2.z * inv;
                             }
                         }
                     }

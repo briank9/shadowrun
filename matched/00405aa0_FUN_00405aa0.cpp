@@ -1,4 +1,6 @@
 // STATUS: 72.4% Startup, frame loop and shutdown. Stack slots differ (fov/views, big objects +8/+16), camera loop keeps i in memory not esi
+// DOES: [Engine] Runs the whole game: reads the command line and config, starts all systems and threads, creates the window, cameras and game object, runs the frame loop, then shuts everything down in reverse order.
+// NAME: Game_Run
 #include <math.h>
 typedef void* Handle;
 typedef void (*Proc)();

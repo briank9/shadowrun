@@ -1,4 +1,6 @@
 // STATUS: 47.4% Camera update, TSV 4217, 4240 including jump table (47.4 true), checker 4245, emitted 4252. Orbit spills and transform register order differ
+// DOES: [Camera] Updates a scripted camera each frame: advances its value tracks, works out position and look-at target from objects, offsets or an animation, blends the angles and writes the camera transform.
+// NAME: Camera_Update
 // The return at 0097ae48 is followed by alignment and a 5-entry jump table at 0097ae4c.
 // Together these occupy 4240 bytes, including the 4217 bytes in big.tsv.
 // Camera animation. Advance the tracks, resolve position and target, then

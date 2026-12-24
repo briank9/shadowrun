@@ -1,4 +1,5 @@
 // STATUS: 68.8% (60 instead of 64 rows differ) all control flow matches; left: anim/a callee-saved regs swapped (edi<->ebp), lazy reload of p in case 9 (original homes p in the arg slot), stack slots
+// DOES: [Animation] Switches a character to a new movement state and starts the matching animation, chosen from its aim pitch and turn angle, movement direction and speed, and the animation already playing.
 // NAME: sr::Biped::vf37
 // SIZE: 4432
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
