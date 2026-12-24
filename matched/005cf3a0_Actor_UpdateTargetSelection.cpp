@@ -1,5 +1,4 @@
-// STATUS: 43.9% (1853 vs 1852 B, insn 90.3%) - natural count/delay/b443 forms replaced most knobs fillers; left: s is not stored to its slot right after the lookup, so the s==0 and handle-mismatch else blocks are laid out differently (one extra block), plus eax/ecx/edx rotations in the CastRay/CastShot argument setup
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
+// STATUS: MATCH
 // NAME: gaia::Threat::Prepare
 // DOES: [AI] Updates what the owner knows about a threat before vf06 evaluates it: rebuilds five slope checks from the owner's and the threat's positions, polls or starts the three ray casts, and updates the visibility flags (0x440 to 0x445; exact meanings not confirmed), the reaction delay and the last-seen time.
 struct Vec3 {
@@ -163,6 +162,7 @@ struct Obj : ObjBase {
   float sight;                                              // 0x1e8
   __forceinline float RangeSq() const { return (float)((double)range * range); }
   __forceinline float SightSq() const { return (float)((double)sight * sight); }
+  Info* Inf() const { return info; }
   double Now() const { return time; }
   int Poll(int slot);                                       // 0x5bdcb0
   int CastRay(const Vec3* a, const Vec3* b, bool high, bool* res);   // 0x5beee0
@@ -179,7 +179,7 @@ __forceinline Obj* Resolve(HandleEntry* p, const unsigned& h) {
   e.tag = t;
   unsigned __int64 a = e.tag;
   unsigned __int64 b = hh;
-  if (a == b) return J_(e.obj);   // FILLER: keeps the result copy of the volatile entry (30.9-37.6% without it)
+  if (a == b) return const_cast<HandleEntry&>(e).obj;
   return 0;
 }
 __forceinline Obj* Lookup(const unsigned& h) { return Resolve(&g_HandleTable[h & 0xffff], h); }
@@ -253,7 +253,7 @@ void gaia::Threat::Prepare() {
         case 3: slotA = -1; break;
         }
       } else {
-        slotA = s->CastRay(&own.t, &seenAt.t, s->info->high, &b440);
+        slotA = s->CastRay(&own.t, &seenAt.t, s->Inf()->high, &b440);
       }
     }
   } else {
@@ -269,9 +269,9 @@ void gaia::Threat::Prepare() {
   } else if (close || conf > 0.0f) {
     if (shot == -1) {
       if (!tableId.isTypeTwo(&targetId)) {
-        slotB = o->CastRay(&cur.t, &eye.t, o->info->high, &b442);
+        slotB = o->CastRay(&cur.t, &eye.t, o->Inf()->high, &b442);
       } else if (count == 0) {
-        slotB = o->CastRay(&cur.t, &eye.t, o->info->high, &b442);
+        slotB = o->CastRay(&cur.t, &eye.t, o->Inf()->high, &b442);
         count++;
       } else {
         b442 = b445;
@@ -296,7 +296,7 @@ void gaia::Threat::Prepare() {
     if (!tableId.isTypeTwo(&targetId)) {
       if (shot == -1) {
         unsigned id = s ? s->info->id : 0;
-        shot = o->CastShot(&cur.t, (unsigned short*)&id, &eye.t, o->info->high, &b443);
+        shot = o->CastShot(&cur.t, (unsigned short*)&id, &eye.t, o->Inf()->high, &b443);
       }
     } else {
       b443 = true;

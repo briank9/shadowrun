@@ -1,4 +1,4 @@
-// STATUS: 32.5% 17 rows differ: Ordinal_5320 takes the entry id as one __int64 (that fixed most of it); left: cur read into eax for the compare and then copied to ebp, entry address by lea edi,[edx+eax], and the r == 0x3e5 test placed after the success path
+// STATUS: 34.0% (insn 95.8%, 7 rows; 466 vs 468 B) tail order and ebx/edi registers now right (r == 0 tested first; volatile bool pending read into a named bool); left: cur read into eax for the compare and copied to ebp after the g_netSvc load, entry address computed before that load
 // DOES: [Network] Handles the next pending slot of the session: waits for a running request, skips entries of other services, otherwise asks for the needed buffer size, allocates it and starts the request; ends the session step on success or failure.
 struct MemTag { int v; MemTag(int x) : v(x) {} MemTag(const MemTag& o) : v(o.v) {} };
 struct Allocator {
@@ -33,8 +33,8 @@ struct Entry {
 #pragma pack(pop)
 struct Pair2 { bool a, b; };
 struct AsyncOp {
-    volatile char pending;
-    bool IsPending() const { return pending != 0; }
+    volatile bool pending;
+    bool IsPending() const { bool p = pending; return p; }
     bool IsComplete();
     int Get();
     void Reset();
@@ -83,13 +83,10 @@ __forceinline bool Session::Step() {
             if (buf == 0)
                 return true;
             r = Ordinal_5320(entries[cur].h, handle, &size, buf, GetOv());
-            if (r != 0x3e5) {
-                if (r == 0) { op.Reset(); Done(); return true; }
-                op.Reset();
-                Fail();
-                return false;
-            }
-            return true;
+            if (r == 0) { op.Reset(); Done(); return true; }
+            if (r == 0x3e5)
+                return true;
+            op.Reset();
         }
     }
     Fail();
@@ -111,9 +108,9 @@ bool Session::ProcessPendingSlots()
     if (cur >= count)
         return Finish();
     unsigned idx = cur;
-    Entry* e = Add(entries, idx);
+    Entry& e1 = entries[idx]; Entry& e2 = entries[idx];
     int id = g_netSvc->GetId();
-    Pair2 pr = { e->id == id, (e->flags | 0x10) != 0 }; if (!pr.a || !pr.b) {
+    Pair2 pr = { e1.id == id, (e2.flags | 0x10) != 0 }; if (!pr.a || !pr.b) {
         Next(idx);
         return true;
     }
