@@ -1,0 +1,1 @@
+0070f0c0	85.3	0	31	/O2 /Gy /EHsc /arch:SSE2	unchanged: with a plain g_check and --g_check only two spots are left, but the 0 of Finish(0) then shares ebp (71.4%). Parameter types bool, char, short, pointer, enum, a default argument and 6 block forms all still share it; a float argument does not (fldz, 72.3%). The operands of old + step did not move in 10 forms

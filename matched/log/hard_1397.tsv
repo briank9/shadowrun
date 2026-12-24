@@ -1,0 +1,1 @@
+0077f3f0	90.1	0	76	/O2 /Gy /EHsc /arch:SSE2	unchanged: plain this instead of the volatile self gives this in ebx and the zero in esi (1391 bytes, 131 rows); uses of state do not change that. Fewer volatile reads of self (48 combinations) all break the length; a plain Query call gives 87.4% (zero stores after the pushes)
