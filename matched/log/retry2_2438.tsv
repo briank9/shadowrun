@@ -1,0 +1,1 @@
+00853d20	100.0	300	66	/O2 /Gy /EHsc /arch:SSE2	improved from 40.5%: MATCH; the popped agent is read into a named local before the virtual Add call, which stops the vtable load being moved out of the loop and so fixes every register

@@ -1,0 +1,1 @@
+0083fe40	100.0	1500	471	/O2 /Gy /EHsc /arch:SSE2	improved from 61.2%: MATCH; __restrict on the target pointer drops the dead p.z store, a __restrict copy of the owner pointer moves the ctl load up (both no-code knobs); collision world read into a named local before each call and ctl named for the second call

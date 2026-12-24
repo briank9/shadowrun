@@ -1,0 +1,1 @@
+0046a940	100.0	900	194	/O2 /Gy /EHsc /arch:SSE2	improved from 85.4%: MATCH; the tail string is built before the brace is overwritten with 0; reference count pointer named in Attach, r.s read into a local before strstr, one J_() (x ? x : x) knob on the strncmp argument

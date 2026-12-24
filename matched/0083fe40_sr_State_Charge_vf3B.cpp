@@ -1,4 +1,6 @@
-// STATUS: 61.2% structure/regs/calls right; original drops the dead p.z copy store (keeps p.x/p.y) and hoists o->ctl into the vector math; 6-byte shift misaligns the rest
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// NOTE: no-code knobs: __restrict on the target pointer and on a second copy of the owner pointer (oo), to drop the dead p.z store and move the ctl load up.
 #include <math.h>
 
 struct Vec3 {
@@ -111,7 +113,7 @@ struct State_Charge {
 // FUNCTION: 0083fe40
 float State_Charge::vf3B() {
   Obj* o = Resolve(&g_HandleTable[field_20 & 0xffff], field_20);
-  Target* t = o->GetTarget(1);
+  Target* __restrict t = o->GetTarget(1);
   int mode = o->ctl->mode;
   if (mode == 1 || mode == 2) return 0.0f;
   if (o->vE0() && o->ctl->f260 != 0) return 0.0f;
@@ -128,11 +130,16 @@ float State_Charge::vf3B() {
   d.Normalize();
   p += d;
   Vec3 eye;
-  if (!DoTest(&eye, &p, Eye(eye, o->ctl)->f178, *g_world->coll)) {
+  Obj* __restrict oo = o;
+  Ctl* c = Eye(eye, oo->ctl);
+  CollWorld* w = *g_world->coll;
+  if (!w->Test(&eye, &p, c->f178, 0)) {
     if (!(f4c > 0.0f)) return 0.0f;
     float now = (float)o->time;
     if (!f50.Ready(&now, 1.0f)) return 0.0f;
-    if (!DoTest2(&t->pos, &pos, o->ctl->f178, &f48, &f70, *g_world->coll)) return 0.0f;
+    CollWorld* w2 = *g_world->coll;
+    Ctl* c2 = o->ctl;
+    if (!w2->Test2(&t->pos, &pos, c2->f178, &f48, &f70)) return 0.0f;
   }
   o->b158 = 1;
   return field_2c;

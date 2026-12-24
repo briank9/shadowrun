@@ -1,5 +1,5 @@
-// STATUS: 22.3%
-// FLAGS: /O2 /Gy /EHa /arch:SSE2 /MD
+// STATUS: MATCH
+// FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 struct Pair {
   int a, b;
   bool operator!=(const Pair& o) const;            // 0x4afad0
@@ -75,6 +75,14 @@ struct WeaponAnimStateEngine : AnimStateEngine {
   bool busy;                                       // +0xf8
   char pad_f9[7];
   bool f100;
+  __forceinline void Start(int code) {
+    Sub* n = MapState(code);
+    if (n == 0)
+      return;
+    n->Reset();
+    n->Play(0.0f, 0);
+    s9c = n;
+  }
   void vf1A(int code);
 };
 
@@ -86,8 +94,11 @@ void WeaponAnimStateEngine::vf1A(int code)
     X* cur = ent->Current();
     Y* y = 0;
     Z* z = 0;
-    if (cur != 0 && (y = cur->Lookup()) != 0)
-      z = y->tab.Lookup();
+    if (cur != 0) {
+      y = cur->Lookup();
+      if (y != 0)
+        z = y->tab.Lookup();
+    }
     if ((code == 4 || code == 0x41) && s94 != 0 && f100 && y != 0) {
       f100 = 0;
       Pair* team = &z->team;
@@ -118,24 +129,25 @@ void WeaponAnimStateEngine::vf1A(int code)
     return;
   }
   if (code >= 0x20 && code <= 0x23) {
-    Sub* p = s9c;
-    if (p != 0) {
-      p->Id();
-      p->Id();
-    }
-  } else if (code >= 0x46 && code <= 0x47) {
-    if (s9c != 0)
-      s9c->Id();
-  } else if (code >= 0x48 && code <= 0x4b) {
-    Sub* p = s9c;
-    if (p != 0) {
-      p->Id();
-      p->Id();
-    }
-  } else if (code >= 0x44 && code <= 0x45) {
-    if (s9c != 0)
-      s9c->Id();
-  } else {
+    { Sub* p = s9c; if (p != 0) { p->Id(); p->Id(); } }
+    Start(code);
+    return;
+  }
+  if (code >= 0x46 && code <= 0x47) {
+    if (s9c != 0) s9c->Id();
+    Start(code);
+    return;
+  }
+  if (code >= 0x48 && code <= 0x4b) {
+    { Sub* p = s9c; if (p != 0) { p->Id(); p->Id(); } }
+    Start(code);
+    return;
+  }
+  if (code >= 0x44 && code <= 0x45) {
+    if (s9c != 0) s9c->Id();
+    Start(code);
+    return;
+  }
     if (busy) {
       Sub* s = MapState(code);
       if (s != 0) {
@@ -146,18 +158,14 @@ void WeaponAnimStateEngine::vf1A(int code)
           return;
         }
       }
-      if (code >= 0x3b && code <= 0x3f && MapState(code) != 0) {
-        AnimStateEngine::vf19(code);
-        return;
+      switch (code) {
+      case 0x3b: case 0x3c: case 0x3d: case 0x3e: case 0x3f:
+        if (MapState(code) != 0) {
+          AnimStateEngine::vf19(code);
+          return;
+        }
       }
     }
     AnimStateEngine::vf1A(code);
     return;
-  }
-  Sub* n = MapState(code);
-  if (n == 0)
-    return;
-  n->Reset();
-  n->Play(0.0f, 0);
-  s9c = n;
 }

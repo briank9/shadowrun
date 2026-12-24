@@ -1,5 +1,6 @@
-// STATUS: 24.9% Path display loop. Register allocation and placement of the cleanup exits differ.
+// STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// NOTE: Knobs without code: J_() on g_world in the contact branch, volatile on the two grid slots there, __restrict on the two node pointers of the raised line.
 #define _SECURE_SCL 0
 #include <vector>
 
@@ -11,7 +12,7 @@ struct Vec3 {
     Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
     Vec3& operator=(const Vec3& v) { x = v.x; y = v.y; z = v.z; return *this; }
 };
-struct Vertex { Vec3 pos; unsigned color; };
+struct Vertex { Vec3 pos; unsigned color; Vertex() {} Vertex(const Vec3& p, unsigned c) { pos = p; color = c; } };
 struct Vertices { void push_back(const Vertex&); };    // 0x5d5d00
 struct Node {
     int type, row, index, tile, dir;
@@ -61,6 +62,7 @@ struct World {
     Grid* GetGrid() { return *grid; }
 };
 extern World* g_world;   // 0x1279d80
+template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct Path {
     std::vector<Node> nodes;
     float length;
@@ -70,8 +72,6 @@ struct Path {
 // FUNCTION: 005e98a0
 void Path::Draw(Vertices* out, unsigned start)
 {
-    // Model the reload of the path pointer in the fallback vertex block.
-    Path* volatile owner = this;
     unsigned n = nodes.size();
     if (!n) return;
     int type = nodes[0].type;
@@ -83,13 +83,16 @@ void Path::Draw(Vertices* out, unsigned start)
             color = 0xffcd5c5c;
             Points points;
             int row = nodes[i].row;
-            // The map and r4c share a grid read, but r44 uses a fresh one.
-            Grid* volatile* grids = g_world->grid;
+            // Two grid reads: the map and r4c share the first, r44 uses a fresh one.
+            World* world = J_(g_world);
+            Grid** grids = world->grid;
             Grid* grid = *grids;
             Map* map = grid->At(row, type);
-            if (map->ComputeContact(&nodes[i], &nodes[i+1],
-                                    &(*grids)->StateFor(type)->r44,
-                                    &grid->StateFor(type)->r4c, &points)) {
+            Grid* volatile gs = grid;
+            int k1 = grid->Select(type);
+            Grid* volatile ss = *grids;
+            int k2 = grid->Select(type);
+            if (map->ComputeContact(&nodes[i], &nodes[i+1], &ss->states[k2].r44, &gs->states[k1].r4c, &points)) {
                 map->EmitStrip(&nodes[i], &nodes[i+1], &points, out);
                 continue;
             }
@@ -100,29 +103,30 @@ void Path::Draw(Vertices* out, unsigned start)
         } else if (nodes[i+1].Bit(0)) {
             color = 0xffffa500;
             Points points;
-            Map* map = g_world->GetGrid()->GetRow(nodes[i].row, type);
+            int row = nodes[i].row;
+            Grid** grids0 = g_world->grid;
+            Map* map = (*grids0)->GetRow(row, type);
             if (map->Search(&nodes[i], &nodes[i+1], 9999.0f, &points)) {
                 map->BuildSweep(&nodes[i], &nodes[i+1], &points, out);
                 continue;
             }
             Vec3 a, b;
             Grid** grids = g_world->grid;
-            Grid* grid = *grids;
-            if (map->Sweep(&nodes[i], &nodes[i+1],
-                           &(*grids)->GetState(type)->r38,
-                           &grid->GetState(type)->r40,
-                           9999.0f, &points, &a, &b)) {
+            float* limit = &(*grids)->GetState(type)->r40;
+            Grid* second = *grids;
+            Range* range = &second->GetState(type)->r38;
+            if (map->Sweep(&nodes[i], &nodes[i+1], range, limit, 9999.0f, &points, &a, &b)) {
                 map->RenderGradient(&nodes[i], &nodes[i+1], &points, out, &a, &b);
                 continue;
             }
         }
         // No strip was built. Draw a raised line between the two nodes.
-        Path* obj = owner;
-        Vertex a, b;
-        a.pos = Vec3(obj->nodes[i].pos.x, obj->nodes[i].pos.y + 0.3f, obj->nodes[i].pos.z);
-        b.pos = Vec3(obj->nodes[i+1].pos.x, obj->nodes[i+1].pos.y + 0.3f, obj->nodes[i+1].pos.z);
-        a.color = color;
-        b.color = color;
+        const Node* __restrict p0 = &nodes[i];
+        const Node* __restrict p1 = &nodes[i+1];
+        Vertex a(p0->pos, color);
+        a.pos.y += 0.3f;
+        Vertex b(p1->pos, color);
+        b.pos.y += 0.3f;
         out->push_back(a);
         out->push_back(b);
     }
