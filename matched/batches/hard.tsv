@@ -1051,3 +1051,22 @@ hard_1049	006c6b60	PixelStorm::TubeComponent::vf13	941	93-98%, middle size
 hard_1050	00765180	Class_SyncEntityStates	1816	93-98%, middle size
 hard_1051	00607850	gaia::AIMap_GridPath::vf01	2139	93-98%, middle size
 hard_1052	00648620	Netlib::DyconetConnectionIndex::ctor_dtor	1978	93-98%, middle size
+hard_1053	00709ad0	Net_HandleSessionAction	791	game, under 60% by bytes
+hard_1054	008ef0b0	Connect::ParamErrorBase::ctor_dtor	448	game, under 60% by bytes
+hard_1055	00771390	Target_InRangeCheck	465	game, under 60% by bytes
+hard_1056	0077e310	sr::srPlayer::vf40	997	game, under 60% by bytes
+hard_1057	00865100	sr::Hologram::vf17	1140	game, under 60% by bytes
+hard_1058	0060ddf0	Havok::GroupRayCaster::ctor_dtor	450	game, under 60% by bytes
+hard_1059	005f55a0	gaia::AIEntity::vf02	434	game, under 60% by bytes
+hard_1060	0087aad0	List_RemoveByHandleId	200	game, under 60% by bytes
+hard_1061	00561990	List_ForEachFilteredRemove	206	game, under 60% by bytes
+hard_1062	00671430	Netlib_InsertInboundFragment	1217	game, under 60% by bytes
+hard_1063	005d9f20	FUN_005d9f20	469	game, under 60% by bytes
+hard_1064	005d9920	Grid_FindNextCellIndex	215	game, under 60% by bytes
+hard_1065	00657ba0	Netlib_ProcessPendingSlots	468	game, under 60% by bytes
+hard_1066	008c3490	Ai_UpdateActionState	681	game, under 60% by bytes
+hard_1067	00787c40	sr::srApplication::vf2C	803	game, under 60% by bytes
+hard_1068	00457330	Lookup_WStrOrDefault	268	game, under 60% by bytes
+hard_1069	0057dee0	FUN_0057dee0	170	game, under 60% by bytes
+hard_1070	007ad770	FUN_007ad770	642	game, under 60% by bytes
+hard_1071	004dd040	Adept::WSoundIO::vf03	815	game, under 60% by bytes
