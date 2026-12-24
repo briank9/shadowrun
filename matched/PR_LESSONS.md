@@ -4,6 +4,53 @@ Compiler lessons copied from the descriptions of merged pull requests, newest fi
 They are the words of each PR's author. Search this file for the address of your function, for addresses near it,
 and for the instruction pattern you are stuck on. The rules in INSTRUCTIONS.md come first if the two disagree.
 
+## PR 2649: Improve 009427d0 and 009e64e0 (7 hard batches)
+
+- An else block at the end of the function that jumps back into the shared tail -> the original tests the same flag twice: `if (c) { ...; f = false; } else { ...; f = true; } Call(f ? a : b);` (009427d0).
+- cl 13.10: the base of a loop over parallel member arrays was the third array read in the loop body in 19 of 23 orders tried; an index alias declared at the top of the loop or inside the inner block changes both the loop base and the frame (009e64e0).
+- `movq` in a Vec3 copy means the default struct copy, separate `movss` loads mean member-by-member reads (006c8420).
+- A higher score can come with more wrong rows: 009e52f0 (96.6, 79 rows instead of 46) and 00745e50 (67.4, 53 instead of 42) were left out for that reason.
+
+## PR 2648: hard: 00ae3db0 to 85%, 00ae16a0 to 70% (RTM rewrites), 3 Havok logged
+
+- **Missing compiler tag (00ae16a0):** the STATUS line said RTM, but the file had no `// COMPILER: RTM` line. Adding it gave the `mov ecx,1` sign. Removing the empty `hkVector4() {}` / `hkMatrix3() {}` ctors then took insn from 85% to 96.6% and stopped the `fst qword` spills.
+- **Split helpers (00ae16a0):** `fld st(0); fmul [x]` on the first mul4 component comes from `mul4(hkReal s) { hkReal r = s; x *= r; ... }`. It flips only one call site, so motion A and motion B need separate helpers.
+- **Doubling:** `fld e; fadd st0,st0` with no store in between means `2.0f*x` in the source. A named temporary adds an fstp/fld rounding. Don't name a reused product: the original keeps `v*q` unrounded (00ae3db0).
+- **Store after the fcom:** a store placed after the branch's fcom (`fcom; fnstsw; fld [m]; fstp d0`) comes from the assignment written in both branches (00ae3db0).
+- **QL branch and loop:** `fldz; fcom [g]; test ah,41h; jne` going to the g+r arm is Eberly's `if (g < 0)`. `for (mm = l; mm <= 1; mm++)` gives `cmp esi,1; jg/jle` (00ae3db0).
+- **Open frame alignment (00ae3db0):** the frame is `and esp,-8` where the original uses -16. An align(16) struct `{int,int,e[3],d[3]}` fixes the frame but swaps esi/edi.
+- **Compare forms (00b16ee0):** `if (n(3) < d)` gives `test ah,41h; jne`, where `d > w` gives `test ah,5; jp`. The translation store in the hkTransform copy ctor is the register-allocation lever.
+- **Unknown source form (00ad43a0):** its old no-code knobs are worth 31 points, so the real source form is still unknown.
+
+## PR 2647: Match 0088f550, improve 2 (7 hard batches)
+
+- Plain getters everywhere (`Size() const { return capacity; }`) instead of the raw field change the register allocation; this gave 0088f550 and made its volatile casts and `x ? x : x` unnecessary.
+- `cvtss2sd xmm,[mem]` in the original where ours has `movss; cvtps2pd` can mean the callee's body was visible: put the real matched leaf body in the file, noinline.
+- Log macros: a function-local `static LogObj* volatile` slot plus the real `Time` class gave the exact frame in 006654a0. Static guards that share one bitmask show the log blocks were in one function.
+- An array element's address computed before another load chain -> an inline helper that takes the element by reference, `RegionOf(GetTables(), areaMap[index])` (005e5ca0).
+- `imul reg,[mem]` where ours reuses a register -> a distributed expression, `depth*y*width + z*width + x` (005e5ca0).
+- Large locals: separate locals, each in the scope where it is used, instead of one grouping struct; the holder pointer and the row index in locals moved 005e5ca0 from 42 to 72.
+- Matrix products: the accessor kind matters (reference `a(r,k)`, by-value `at()`, raw `m[][]`) and can differ per operand; the order of the terms had no effect (006d8f70).
+- Check struct offsets before tuning registers: the frustum fields of 007c1570 start at 0x44, not 0x40.
+
+## PR 2646: Improve 3 functions a lot (5 hard batches)
+
+- A second copy of a check belongs after the `ret` -> put both similar tests first in one condition and the odd one last: `(k==24 && eq) || (k==27 && eq) || (k==24 && other)`; about 30 if/else, switch and goto forms all stayed inline (00715b30).
+- Havok x87 min/max with the wrong stack order -> RTM with the plain class code (`setMin4`, `setMax4`). Remove the steering hacks before the RTM test: with them RTM and SP1 scored the same (00b26bb0).
+- A dead `add reg,reg` or `lea` after a byte read-modify-write points to RTM (00a443b0).
+- Under RTM, take the whole helper class from a sibling that already matches: the class of 00a436f0 fixed all x87 code of 00a443b0 at once.
+- Flag bytes in a loop -> `hkArray<unsigned char>& flags = m_boneFlags; flags[b] |= 2;` instead of the member helper (00a443b0, 58.9 -> 96.3).
+- A frame 16 bytes too large can come from a copied index: read it again through `const short&` (00a443b0).
+- A flipped `fld`/`fmul` pair that two dummy locals fix -> a named `limit` reference and a named null `key` do the same naturally (00b26bb0).
+
+## PR 2645: Improve 008d4590 to 99.8% (4 hard batches)
+
+- A vector passed to a real call gets its own slot instead of sharing a dead one -> put the callee's real body in the file as noinline: `Vec3::Length` (004a9050) fixed all slots and the length of 008d4590.
+- The same trick can fix load order: the real body of `Vec3::Close` (004a8f40), called before the normalize, put x before y at all three sites, but only together with `out = *this; out.Normalize();` (008d4590).
+- Quick test for this: put `__declspec(noalias)` on each callee declaration; if slots or length become right, look for the visible body.
+- Two matrix products in one function are coupled: changing the first moves registers in the second. Fix the first, then search the second again (0096ba50, 0096c5f0).
+- 00bd4f80: plain `setCross`, `addMul` and `addMul4` give the same score as the hand-picked accessors.
+
 ## PR 2644: Improve 4 functions (8 hard batches)
 
 - A pointer passed to an inline helper as `T* const&` can stay in its stack slot and free a register for the zero (0083ae30, 84 -> 98).
