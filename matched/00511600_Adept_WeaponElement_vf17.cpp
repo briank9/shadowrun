@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Updates the places of the parts of a weapon model.
+// NAME: Adept::WeaponElement::UpdateTransforms
 struct Element {
     virtual void v0();
     virtual void v1();

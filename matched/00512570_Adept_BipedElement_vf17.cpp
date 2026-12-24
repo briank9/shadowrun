@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Updates the places of the parts of a character model.
+// NAME: Adept::BipedElement::UpdateTransforms
 struct Lock {
     void Enter();
     void Leave();

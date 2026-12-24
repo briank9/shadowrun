@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Moves an object from the sector it was in to the one it stands in now.
+// NAME: Adept::Cell::UpdateObjectSector
 namespace Adept {
 struct SectorMap;
 struct Sector {

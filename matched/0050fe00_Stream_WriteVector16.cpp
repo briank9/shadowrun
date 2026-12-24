@@ -1,6 +1,8 @@
 // FUNCTION: 0x0050fe00
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Writes an array of 16-byte entries to a file.
+// NAME: Array16_Save_0050fe00
 struct Stream {
     virtual void v0();
     virtual void v1();

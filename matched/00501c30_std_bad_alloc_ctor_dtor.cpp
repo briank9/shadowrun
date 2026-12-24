@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Loads a sector of the map with its openings and the boxes that hide things.
+// NAME: Adept::Sector::Load
 #include <new>
 
 struct AllocDesc { void* heap; };

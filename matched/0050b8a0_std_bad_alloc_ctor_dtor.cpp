@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [AI] Registers the class Adept::AICoreObject and creates one reusable message of each kind.
+// NAME: Adept::AICoreObject::RegisterClass
 #include <new>
 #include <utility>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

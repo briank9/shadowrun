@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Loads the model of a character.
+// NAME: Adept::BipedElement::Load
 // Adept::BipedElement::vf01 (load): base load with the index from the global table, flags fix-up, virtual
 // refresh, then (when reading) cache entries for every non-zero 8-byte id. Real size 204 (TSV 200).
 extern unsigned int DAT_0127932c;

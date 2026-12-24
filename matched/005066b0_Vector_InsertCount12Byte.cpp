@@ -1,4 +1,6 @@
 // STATUS: MATCH (all 689 bytes incl. the inline catch block; check.py shows 66.6% only because it stops at the __catch$ label, verify with matched/scratch/pilot_03_bytes.py)
+// DOES: [Core] Inserts copies of a record into a list of 12-byte records.
+// NAME: Vector12_InsertCopies_005066b0
 // std::vector<Rec12>::_Insert_n (VS2005 STL shape) with try/catch-rethrow around the reallocating copy.
 struct Rec12 {
   float x, y, z;

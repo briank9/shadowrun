@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Removes a part from a rigid model.
+// NAME: Adept::Shape::RemoveChild
 struct Item {
   int pad_0;
   unsigned handle;   // +0x04

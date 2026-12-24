@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Creates the link between an AI and the game and enters it in the world.
+// NAME: Adept::AIInterface::AIInterface
 struct AIInterface;
 struct Registry {
     virtual void v0();

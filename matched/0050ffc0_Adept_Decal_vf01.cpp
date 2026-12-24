@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /GS-
+// DOES: [Effects] Loads the settings of a decal: picture, size and picture parts.
+// NAME: Adept::Decal::Load
 struct Stream {
   virtual void v0();
   virtual void v1();

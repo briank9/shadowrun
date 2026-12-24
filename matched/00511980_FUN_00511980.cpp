@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Core] Fills an array of 8-byte entries from a block of memory.
+// NAME: Array8_AssignBlock_00511980
 extern void* g_heap;
 extern int g_pool;
 

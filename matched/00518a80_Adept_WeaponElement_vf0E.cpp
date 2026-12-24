@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Adds a part to a joint.
+// NAME: Adept::JointElement::AddChild
 #include <new>
 extern void* g_heap;                                  // 0x011e86d8
 extern void* g_allocHeap;                             // 0x011e86e0

@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Debug] Opens a debug log file under the first number that is still free.
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long e);

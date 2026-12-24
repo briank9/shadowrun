@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Creates an empty joint.
+// NAME: Adept::JointElement::JointElement
 extern const float g_zero;   // 0xf1b18c
 extern const float g_one;    // 0xf1b190
 

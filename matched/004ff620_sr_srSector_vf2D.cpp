@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Checks whether the sector of an object may be visible from this sector.
+// NAME: Adept::Sector::CanSeeObjectSector
 struct Kind { bool isA(int); };
 extern int g_kind;
 struct Data {

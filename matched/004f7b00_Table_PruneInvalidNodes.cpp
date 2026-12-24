@@ -1,5 +1,7 @@
 // STATUS: MATCH twin of 004f2dd0
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Goes on to the next existing object in a walk through a list of object references.
+// NAME: HandleList_WalkNext_004f7b00
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

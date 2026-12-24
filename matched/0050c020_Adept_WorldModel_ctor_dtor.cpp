@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Creates empty settings of a world.
+// NAME: Adept::World::Model::Model
 namespace Adept {
 struct EntityModel {
     char pad_4[0x60 - 4];

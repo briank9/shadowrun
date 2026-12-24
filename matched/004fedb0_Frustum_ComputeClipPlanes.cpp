@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Builds the planes that enclose the space hidden behind a four-cornered area.
+// NAME: Occluder_BuildPlanes
 #include <math.h>
 
 extern const float g_zero;                            // 0xf1b18c

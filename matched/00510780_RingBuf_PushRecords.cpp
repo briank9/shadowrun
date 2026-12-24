@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Adds the corners of a new decal to its kind; the oldest decal is overwritten when the store is full.
+// NAME: Adept::DecalSet::AddVertices
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);

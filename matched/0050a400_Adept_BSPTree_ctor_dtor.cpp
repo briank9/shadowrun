@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates an empty tree that divides the map.
+// NAME: Adept::BSPTree::BSPTree
 extern void* g_heap;
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 

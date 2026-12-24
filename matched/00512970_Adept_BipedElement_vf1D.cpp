@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws a character model and marks it as drawn.
+// NAME: Adept::BipedElement::Draw
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* d, long x, long c);
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

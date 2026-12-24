@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Copies the record of an opening between two sectors.
+// NAME: Portal_CopyRecord
 struct Record {
   float f[11];      // +0x00..+0x28
   int pad_2c;       // +0x2c (not copied)

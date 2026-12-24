@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Effects] Collects the triangles of the level inside a box onto which a decal is laid.
+// NAME: Decal_CollectLevelTriangles
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long g_tlsIdx;                             // 0x195b754
 struct hkThreadMemory { void freeChunk(void* p, int nbytes, int cl); };   // 0xa49ce0

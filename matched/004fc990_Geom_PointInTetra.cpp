@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Checks whether a point lies inside a four-cornered area.
+// NAME: Quad_ContainsPoint
 struct Vec3 {
     float x, y, z;
     Vec3() {}

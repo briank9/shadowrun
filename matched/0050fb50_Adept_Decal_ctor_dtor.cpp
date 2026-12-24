@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Destroys decal settings.
+// NAME: Adept::Decal::~Decal
 extern void* g_heap;
 extern void __stdcall Mem_FreeOrRelease(void*, void*) throw();
 struct Base {

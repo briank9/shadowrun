@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Lays a new decal, such as a bullet hole, onto the level at a given place.
+// NAME: Adept::DecalManager::AddDecal
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680

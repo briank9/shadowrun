@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Works out the final bone matrices for drawing from the places of the joints.
+// NAME: Skeleton_BuildSkinMatrices
 #include <xmmintrin.h>
 
 struct Mat3x4 { float m[4][3]; };

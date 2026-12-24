@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vs48; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Fills new memory with copies of a 48-byte record.
+// NAME: Record48_Fill_00505b20
 #define _SECURE_SCL 0
 #include <vector>
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();

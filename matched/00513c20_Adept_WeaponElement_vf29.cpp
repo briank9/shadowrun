@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Prepares a mesh with bones for drawing.
+// NAME: Adept::RootJointElement::AddSkinnedDrawEntry
 struct Record { char data[48]; };
 struct Target { void* reserve(int, int, Record**, int); };
 struct WeaponElement {

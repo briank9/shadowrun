@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Checks whether the sector at a given place may be visible from this sector.
+// NAME: Adept::Sector::CanSeeSectorAt
 struct TreeNode { bool IsAncestorOf(int id); };
 struct Ent { char pad_0[8]; TreeNode* m8; char pad_c[0x140 - 0xc]; unsigned short idx; };
 struct Obj {

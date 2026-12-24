@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Builds the planes of a box that hides things when the box is in view.
+// NAME: Occluder_BuildIfVisible
 struct Quat { float x, y, z, w; };
 extern const float g_two;
 extern const float g_zero;

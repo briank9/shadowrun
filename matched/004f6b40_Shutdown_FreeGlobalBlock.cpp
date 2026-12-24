@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Debug] Closes the debug log channels and frees their list.
+// NAME: SpewLog_Shutdown
 extern void* g_heap;
 extern void __stdcall Mem_FreeOrRelease(void*, void*);
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a list of 16-byte entries.
+// NAME: Array16_CopyList_00517880
 
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

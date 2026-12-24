@@ -1,4 +1,6 @@
 // STATUS: MATCH (single param ResizeKeep(int n): original is ret 4, keep param removed)
+// DOES: [Core] Changes the size of an array of 8-byte entries and keeps the old entries.
+// NAME: Array8_ResizeKeep_0050a290
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

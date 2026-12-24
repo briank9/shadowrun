@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates an empty character model.
+// NAME: Adept::BipedElement::BipedElement
 namespace Adept {
 struct RootJointElement {
     virtual void Update();

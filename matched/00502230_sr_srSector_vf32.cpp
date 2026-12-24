@@ -1,5 +1,7 @@
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 // STATUS: MATCH
+// DOES: [Rendering] Starts to collect the visible sectors from the sector in which the viewpoint lies.
+// NAME: Adept::Sector::CollectVisibleSectors
 #include <new>
 struct AllocDesc { void* h; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Lists the meshes of a model with their sizes for statistics.
+// NAME: Adept::RootJointElement::CollectMeshInfo
 #include <new>
 
 struct AllocDesc { int heap; };

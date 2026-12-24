@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds a mesh to a rigid model.
+// NAME: Adept::Shape::AddMesh
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 
 struct AllocDesc { int x; };

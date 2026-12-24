@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Fills the description of a vertex format from a block of 8-byte entries.
+// NAME: VertexDeclaration_Assign
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

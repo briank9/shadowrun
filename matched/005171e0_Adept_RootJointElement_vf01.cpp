@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Loads a model with joints.
+// NAME: Adept::RootJointElement::Load
 struct Table;
 extern Table* g_rootTable;  // 0x1279330
 extern Table* g_jointTable;  // 0x1279334

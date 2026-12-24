@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [AI] Fills in the message about a danger zone: place, radius, kind and team.
+// NAME: Adept::DangerZoneMessageData::DangerZoneMessageData
 struct Vec { float x, y, z; };
 struct Color {
     unsigned packed;

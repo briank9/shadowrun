@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Rendering] Continues the collection of visible sectors through all openings that are in view.
+// NAME: Adept::Sector::CollectVisibleThroughPortals
 #include <new>
 struct AllocDesc { void* h; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

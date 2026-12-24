@@ -1,6 +1,8 @@
 // STATUS: MATCH twin of 008e28f0
 // FUNCTION: 0050f330
 // FLAGS: /O2 /Gy
+// DOES: [Core] Sets the number of entries of an array of object references, making room when needed.
+// NAME: HandleArray_SetCount_0050f330
 
 struct AllocDesc { int x; };
 extern AllocDesc g_alloc;

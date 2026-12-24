@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Adds an entry to the end of an array of 2-byte numbers.
+// NAME: WordArray_PushBack_004f9f30
 #define MFR_THROW throw()
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

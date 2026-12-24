@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Moves and turns a position with rotation and size by a matrix.
+// NAME: Pose_Transform
 struct Vec3 { float x, y, z; };
 struct Mat3 {
     Vec3 r[3];

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Destroys the settings of a world and frees them when asked to.
+// NAME: Adept::World::Model::DeletingDestructor
 // Adept::WorldModel::vf00: scalar deleting destructor: empty virtual dtor; the buffer member at +0x60 frees itself
 // (game heap), then the out-of-line base dtor; class operator delete frees with the game heap.
 extern void* g_heap;                                   // DAT_011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Lets go of the resources of a joint and of all joints below it.
+// NAME: Adept::JointElement::Unload
 // Adept::JointElement::vf13: non-virtual SectorMap::vf13 first, then virtual slot 0x4c on each non-null element (index masked to 16 bits).
 typedef void (__thiscall *VFn)(void* self);
 

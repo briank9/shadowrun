@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Removes all decals, such as bullet holes, from the map.
+// NAME: Adept::DecalManager::RemoveAll
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);

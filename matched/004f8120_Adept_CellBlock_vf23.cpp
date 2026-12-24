@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Puts an object into a map cell; objects without a place go to the list of the world.
+// NAME: Adept::Cell::AddObject
 struct World;
 struct Obj {
     virtual void vf0();

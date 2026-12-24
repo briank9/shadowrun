@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Prepares a mesh of a character for drawing, with replaced pictures.
+// NAME: Adept::BipedElement::AddDrawEntry
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

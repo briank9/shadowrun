@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Saves a model with joints.
+// NAME: Adept::RootJointElement::Save
 // Adept::RootJointElement::vf02: base serialize, then (old data version) stream two 8-byte fields, a ushort
 // count, the count 8-byte entries of the array at +0x1f8, and the 8-byte field at +0x210.
 struct Stream {

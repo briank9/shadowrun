@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL instantiation, vn12; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Makes room for a number of entries in a list of 12-byte records.
+// NAME: Vector12_Reserve_005070a0
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

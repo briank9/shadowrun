@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Finds the value of an object or element that a filter uses as its source, and reports an error when it is missing.
+// NAME: Filter_ResolveSource
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_strHeap;                          // 0x11e86d8

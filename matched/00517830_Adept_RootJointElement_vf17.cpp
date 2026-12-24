@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Updates the places of the parts of a model with joints.
+// NAME: Adept::RootJointElement::UpdateTransforms
 namespace Adept {
 struct RootJointElement;
 struct Manager {

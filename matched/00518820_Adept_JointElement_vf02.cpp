@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Saves a joint with its attachment points and the joints below it.
+// NAME: Adept::JointElement::Save
 struct WS { char* s; };
 struct Stream {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Destroys the store of all decals.
+// NAME: Adept::DecalManager::~DecalManager
 #include <windows.h>
 
 extern void* g_heap;                                   // DAT_011e86d8

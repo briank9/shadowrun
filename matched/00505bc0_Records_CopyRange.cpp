@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies a range of 48-byte records to a new place.
+// NAME: Record48_CopyRange_00505bc0
 struct Vec4 {
     float x, y, z, w;
     void operator=(const Vec4& v) {

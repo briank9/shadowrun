@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Prepares a mesh of a model for drawing, with its colour and visibility.
+// NAME: Adept::RootJointElement::AddDrawEntry
 struct Vec4 { float x, y, z, w; };
 
 struct Track;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Teams] Moves a player from his old team to a new one and tells his character.
+// NAME: Adept::Player::SetTeam
 struct Obj;
 struct HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];

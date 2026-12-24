@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the size and place of a character model for a view.
+// NAME: Adept::BipedElement::GetBounds
 // FUNCTION: 00512630
 struct BipedElement;
 struct Holder {

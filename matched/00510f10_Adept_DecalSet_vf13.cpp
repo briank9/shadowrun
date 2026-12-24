@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Draws the decals of one kind.
+// NAME: Adept::DecalSet::Draw
 typedef unsigned int size_t;
 extern "C" void* __cdecl memcpy(void* dst, const void* src, size_t n);
 struct _CRITICAL_SECTION { int d[6]; };

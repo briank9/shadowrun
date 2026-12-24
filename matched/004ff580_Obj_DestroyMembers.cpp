@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Destroys a sector of the map.
+// NAME: Adept::Sector::~Sector
 // Obj_DestroyMembers: non-virtual destructor: releases a ref-counted string at +0x144 and four heap buffers,
 // then the base destructor (tail jmp).
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);

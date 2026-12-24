@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Takes over the network identity of the user for a player and writes it to the log.
+// NAME: Adept::Player::SetUser
 struct LogObj {
   char pad_0[9];
   char f9;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds up another count over all meshes of a rigid model.
+// NAME: Adept::Shape::SumMeshCountB
 // Adept::Shape::vf22: sums vf10(arg) over every live element of the handle array at +0x158
 // (count from virtual slot 35).
 struct Element {

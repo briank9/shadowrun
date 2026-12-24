@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Counts a joint and all joints below it.
+// NAME: Adept::JointElement::CountJoints
 struct Node {
     virtual void v0();
     virtual void v1();

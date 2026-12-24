@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates an empty store for decals of one kind.
+// NAME: Adept::DecalSet::DecalSet
 struct CRITICAL_SECTION_ { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION_* cs);
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Resets the place of a model.
+// NAME: Adept::RootJointElement::ResetTransform
 struct Transform {
     float data[12];
     Transform& operator=(const Transform&);

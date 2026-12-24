@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Physics] Probably: sets up the collision object of a body with its shape and its place in the coarse collision search.
+// NAME: Collidable_Init
 struct Sub {
   int a0;
   unsigned char b4;

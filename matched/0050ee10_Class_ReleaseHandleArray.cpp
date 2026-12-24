@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Releases all objects in the list of a player.
+// NAME: Adept::Player::ReleaseObjects
 // Class_ReleaseHandleArray: calls vtable slot 7 on every object of a handle array and clears the handle.
 struct Obj {
   virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();

@@ -1,6 +1,8 @@
 // STATUS: MATCH
 // Adept::SectorMap::vf0E: scoped CRITICAL_SECTION lock + real VS2005 std::list<unsigned>::push_back of a handle.
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Adds a drawn thing to a map cell and switches it on or off like the cell.
+// NAME: Adept::Cell::AddChild
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Takes an object out of its map cell.
+// NAME: Adept::Cell::RemoveObject
 namespace Adept {
 struct Node;
 struct Link { Node* Get(); };

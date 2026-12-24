@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Copies an array of 8-byte entries.
+// NAME: Array8_CopyFrom_00511b40
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                           // 0x011e86e0
 extern void* g_heap;                                    // 0x011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Destroys the settings of a part of an object and notes this in the log.
+// NAME: Adept::Component::Model::~Model
 struct LogObj {
   char pad_0[9];
   char f9;

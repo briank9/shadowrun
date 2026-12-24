@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Works out the place of one joint of a model in the world.
+// NAME: Adept::RootJointElement::ComposeJoint
 struct Mat3x4 {
   float m[4][3];
   Mat3x4* CopyFromBlock(const Mat3x4& source); // 0x514b80

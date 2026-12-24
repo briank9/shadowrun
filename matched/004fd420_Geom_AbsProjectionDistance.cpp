@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc
+// DOES: [Math] Returns the distance from a plane to the corner of a turned box that lies furthest out.
+// NAME: Plane_MaxDistanceOfBox
 #include <math.h>
 
 struct Vec3 { float x, y, z; Vec3() {} Vec3(const Vec3& o) { x = o.x; y = o.y; z = o.z; } };

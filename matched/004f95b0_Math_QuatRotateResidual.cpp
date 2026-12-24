@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Returns the distance of a turned box from a plane, or 0 when the plane cuts the box.
+// NAME: Plane_DistanceToBox
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 __forceinline float Pad(float a) { float q = a; return q; }
 struct Vec3 { float x, y, z;

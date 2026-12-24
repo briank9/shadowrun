@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws a model with its further meshes.
+// NAME: Adept::RootJointElement::DrawWithExtraMeshes
 struct Obj {
   virtual void v0();
   virtual void v1();

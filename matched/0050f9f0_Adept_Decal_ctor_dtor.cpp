@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates empty decal settings.
+// NAME: Adept::Decal::Decal
 typedef unsigned long DWORD;
 #define D3DCOLOR_ARGB(a,r,g,b) ((DWORD)((((a)&0xff)<<24)|(((r)&0xff)<<16)|(((g)&0xff)<<8)|((b)&0xff)))
 #define D3DCOLOR_RGBA(r,g,b,a) D3DCOLOR_ARGB(a,r,g,b)

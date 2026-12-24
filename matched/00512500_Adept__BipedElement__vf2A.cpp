@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws a character model with its further meshes.
+// NAME: Adept::BipedElement::DrawWithExtraMeshes
 struct Obj {
   virtual void v0();
   virtual void v1();

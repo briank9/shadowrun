@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Checks whether another sector can be reached directly through an opening.
+// NAME: Adept::Sector::IsNeighbour
 struct HandleEntry { void* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 

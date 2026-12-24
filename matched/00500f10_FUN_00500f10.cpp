@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /arch:SSE2
+// DOES: [Rendering] Checks whether an opening between two sectors is in view and from which side.
+// NAME: Portal_TestVisibility
 struct Vec3 { float x, y, z; };
 struct Plane { float a, b, c, d; };
 struct Obj_500f10 {

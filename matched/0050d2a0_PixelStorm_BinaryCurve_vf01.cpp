@@ -1,4 +1,6 @@
 // STATUS: MATCH (fields are 2-byte shorts at +0xe/+0xc, transfer size 2)
+// DOES: [Data] Loads a filter with the numbers of its source and its place.
+// NAME: Adept::Filter::Load
 extern int g_table;
 struct Finder { int lookup(int key, int table); };
 struct Stream {

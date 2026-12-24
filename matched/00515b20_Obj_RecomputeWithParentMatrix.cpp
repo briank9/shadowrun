@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Works out the place of a model in the world from the thing it is attached to.
+// NAME: Adept::RootJointElement::UpdateFromParent
 __forceinline float Pad(float a) { float q = a; return q; }
 struct Mat3x4 {
   float m[4][3];

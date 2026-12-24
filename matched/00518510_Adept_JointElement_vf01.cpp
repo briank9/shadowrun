@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Loads a joint with its attachment points and the joints below it.
+// NAME: Adept::JointElement::Load
 // Adept::JointElement::vf01 (load): base load with the table index, then (record count <= 0) release the
 // ptr at +0x180, read fields, read two counted lists of created objects (+0x1d4 via vf0E, +0x1c8 into the
 // first free slot + CopyLinkFields), then +0x1dc = 1.0f, +0x1d0 = 0.

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the mesh of a rigid model for the present level of detail and loads it when it is missing.
+// NAME: Adept::Shape::GetCurrentMesh
 // Resolve refs[cur] (+0x158, index u16 +0x168); if stale and ids[cur] (+0x160) set, load with ErrorLog; returns &refs[cur].
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);   // 0x466680
 extern void* DAT_011e86d8;

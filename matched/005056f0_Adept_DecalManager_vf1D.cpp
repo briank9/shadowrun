@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Hands all decals to the renderer.
+// NAME: Adept::DecalManager::Draw
 // Adept::DecalManager::vf1D: looks up the decal slot, computes its pose, then (under the manager lock)
 // notifies every registered object (vtable slot 0x48).
 struct _CRITICAL_SECTION { int d[6]; };

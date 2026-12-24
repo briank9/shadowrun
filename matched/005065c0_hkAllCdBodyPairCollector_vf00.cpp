@@ -1,5 +1,6 @@
 // FUNCTION: 0x005065c0
-// NAME: hkAllCdBodyPairCollector::vf00
+// DOES: [Physics] Destroys a collector of all pairs of touching bodies and frees it when asked to.
+// NAME: hkAllCdBodyPairCollector::DeletingDestructor
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHs-c-
 typedef unsigned long DWORD;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Saves a set of filters.
+// NAME: Adept::FilterSet::Save
 // Adept::FilterSet::vf02 (serialize): base serialize, then when writing (ctx->mode <= 0) the filter count and
 // each filter resolved through the global 8-byte handle table, serialized with (ar, ctx).
 struct Ctx {

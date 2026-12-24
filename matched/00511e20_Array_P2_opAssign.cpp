@@ -1,6 +1,8 @@
 // FUNCTION: 0x00511e20
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Core] Copies an array of 8-byte entries.
+// NAME: Array8_CopyFrom_00511e20
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

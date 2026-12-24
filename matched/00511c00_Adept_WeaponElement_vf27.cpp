@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Adds a further mesh to a model.
+// NAME: Adept::RootJointElement::AddExtraMesh
 struct AllocDesc { int d; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

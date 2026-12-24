@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Loads a set of filters.
+// NAME: Adept::FilterSet::Load
 struct Table;
 extern Table* DAT_012792c8;
 extern int DAT_012792c4;

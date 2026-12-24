@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Switches all objects of a map cell on or off and starts loading its object files the first time.
+// NAME: Adept::Cell::SetState
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_CRITICAL_SECTION*);

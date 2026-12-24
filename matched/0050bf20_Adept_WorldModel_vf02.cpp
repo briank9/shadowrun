@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Saves the settings of a world.
+// NAME: Adept::World::Model::Save
 struct Stream {
     virtual void vf00() = 0;
     virtual void vf01() = 0;

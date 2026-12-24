@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template vforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Passes the message that the timer named noOneCares has run out on to an AI.
+// NAME: Adept::AICoreObject::Dispatch_NoOneCaresTimer
 struct S {
     virtual void v00();
     virtual void v01();

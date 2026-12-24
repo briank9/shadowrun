@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Narrows the field of view for the next sector to what is seen through an opening.
+// NAME: ViewVolume_AddPortalPlanes
 struct Camera;
 struct Scene;
 struct Context;

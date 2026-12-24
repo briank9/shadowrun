@@ -1,4 +1,6 @@
 // STATUS: MATCH (handle-table pre-order Resolve, like 00519b20)
+// DOES: [Rendering] Draws a rigid model, using the mesh for its present level of detail.
+// NAME: Adept::Shape::Draw
 struct Ctx;
 struct Pose;
 struct Elem {

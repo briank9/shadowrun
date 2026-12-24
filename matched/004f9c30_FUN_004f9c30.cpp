@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Finds the part of the map that holds a whole ball, or none when it lies on a border.
+// NAME: BspTree_FindLeafOfBall
 // BSP sphere trace: the const float& radius ref and Plane::Dist(const Vec3&) keep pos/radius loads inside the loop (as the original); d < x compare form; Pad on n.y/p.z fixes mulsd roles; zero is a .rdata float (extern const).
 struct Vec3 {
     float x, y, z;

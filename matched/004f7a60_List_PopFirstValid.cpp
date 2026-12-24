@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Returns the first object of a list of object references that still exists.
+// NAME: HandleList_First_004f7a60
 // List_PopFirstValid: walks a list of handles, returns the first one that still resolves to an object,
 // erasing (and freeing) the dead nodes in front of it.
 void __stdcall Mem_FreeOrRelease(void* p, void* heap);

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Map] Copies the record of a box that hides things behind it.
+// NAME: Occluder_CopyRecord
 struct S112 {
     float f00;
     float f04;

@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Animation] Removes the part at a given place in the list of a joint.
+// NAME: Adept::JointElement::RemoveChildAt
 #include <new>
 extern void* g_heap;                                  // 0x011e86d8
 extern void* g_allocHeap;                             // 0x011e86e0

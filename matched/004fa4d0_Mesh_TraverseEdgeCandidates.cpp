@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Collects all parts of the map that a turned box touches.
+// NAME: BspTree_CollectLeavesOfBox
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

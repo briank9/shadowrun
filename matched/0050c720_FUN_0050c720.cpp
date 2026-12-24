@@ -1,6 +1,8 @@
 // STATUS: MATCH key sub-object assigned from the global default key through a user-written Pair::operator= (stores stay in order)
 // v2: ObjBase : Base + Obj2 with explicit body stores + /EHs-c-
 // FLAGS: /O2 /Gy /EHs-c-
+// DOES: [Data] Creates empty settings of an object kind in the given heap.
+// NAME: Adept::Entity::Model::Create
 inline void* operator new(unsigned, void* p) { return p; }
 void* Alloc(unsigned sz, int tag);
 extern int g_glob;

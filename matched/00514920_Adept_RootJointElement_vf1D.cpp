@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws a model with joints, using the mesh for its present level of detail.
+// NAME: Adept::RootJointElement::Draw
 #define V4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 #define V16(p) V4(p##a) V4(p##b) V4(p##c) V4(p##d)
 struct Ctx { char pad[0x21c]; int bit; int pad220; int count; };

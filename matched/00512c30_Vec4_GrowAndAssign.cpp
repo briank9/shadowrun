@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Sets the number of entries in a list of replaced pictures.
+// NAME: TextureOverrides_SetCount
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 
 struct AllocDesc { int x; };

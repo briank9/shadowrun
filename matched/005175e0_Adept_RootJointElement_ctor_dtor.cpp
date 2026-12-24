@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys a model with joints.
+// NAME: Adept::RootJointElement::~RootJointElement
 extern void* g_heap;   // 0x11e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 inline void operator delete[](void* p) { Mem_FreeOrRelease(p, g_heap); }

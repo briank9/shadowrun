@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Moves 48-byte records to a later place in memory, starting with the last one.
+// NAME: Record48_MoveBackward_00505350
 struct Vec4 {
     float x, y, z, w;
     void operator=(const Vec4& v) {

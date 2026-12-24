@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Map] Passes a change of marks on to all objects of a map cell.
+// NAME: Adept::Cell::ChangeMarks
 #define _SECURE_SCL 0
 #include <list>
 #include <new>

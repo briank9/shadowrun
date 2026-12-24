@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Destroys a list of records about meshes and frees it.
+// NAME: MeshInfo_DeleteArray
 extern void* DAT_011e86d8;
 void __stdcall Mem_FreeOrRelease(void* p, void* tag) throw();
 

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Returns the size of one vertex of a vertex format.
+// NAME: VertexDeclaration_GetStride
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;   // DAT_011e86d8
 

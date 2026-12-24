@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Checks whether a point lies inside a turned box.
+// NAME: OrientedBox_ContainsPoint
 extern "C" double __cdecl fabs(double);
 #pragma intrinsic(fabs)
 

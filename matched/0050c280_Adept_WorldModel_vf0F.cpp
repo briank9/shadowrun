@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Writes the settings of an object kind into its package entry and notes the id of the entry.
+// NAME: Adept::Entity::Model::SaveToResource
 namespace IO {
 struct DynamicStream {
     DynamicStream(int mode);

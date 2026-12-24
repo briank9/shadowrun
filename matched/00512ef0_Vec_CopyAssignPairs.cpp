@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Copies a list of replaced pictures.
+// NAME: TextureOverrides_CopyFrom
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

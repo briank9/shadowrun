@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Numbers a joint and all joints below it and enters them in the lists of the model.
+// NAME: Adept::JointElement::NumberJoints
 struct Mat34 {
     float m[12];
     void CopyFrom(const Mat34* src);

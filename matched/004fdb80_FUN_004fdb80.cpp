@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Finds the point of a turned box that is nearest to a given point.
+// NAME: OrientedBox_ClosestPoint
 struct Vec3 { float x, y, z;
     Vec3& operator=(const Vec3& b) { x = b.x; y = b.y; z = b.z; return *this; }
 };

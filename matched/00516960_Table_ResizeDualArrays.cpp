@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Builds the lists of all joints of a model.
+// NAME: Adept::RootJointElement::BuildJointLists
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Creates an empty player.
+// NAME: Adept::Player::Player
 // Constructor of an object holding three Netlib identifiers (IdData {b4, lo, hi=0x80000000} + vptr) at
 // +0x10/+0x60/+0xb0, a buffer member at +0x108 (dtor 0x50eb10), a handle at +0x128 (ctor 0x4e8df0) and a double.
 namespace Netlib {

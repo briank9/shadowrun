@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Player] Destroys a player.
+// NAME: Adept::Player::~Player
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern void* g_heap;
 

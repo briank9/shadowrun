@@ -2,6 +2,8 @@
 // COMPILER: 1400
 // FLAGS: /O2 /Gy
 // STATUS: MATCH
+// DOES: [Rendering] Creates an empty rigid model in the given heap.
+// NAME: Adept::Shape::Create
 #include <intrin.h>
 #pragma intrinsic(_ReadWriteBarrier)
 

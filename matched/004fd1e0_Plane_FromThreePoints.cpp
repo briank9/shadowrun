@@ -1,4 +1,5 @@
 // STATUS: MATCH
+// DOES: [Math] Works out the plane through three points.
 #include <math.h>
 
 extern const float g_zero;                            // 0xf1b18c

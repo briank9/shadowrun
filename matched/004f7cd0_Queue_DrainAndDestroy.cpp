@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Destroys a part of the map with its objects.
+// NAME: Adept::Cell::~Cell
 // Destructor: base (0x5455d0) + Buf c0, Buf c8, List d0, LockedQueue e0 {List; CS f0}, List 110.
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);

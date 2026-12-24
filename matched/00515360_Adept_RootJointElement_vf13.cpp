@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Lets go of the meshes of a model.
+// NAME: Adept::RootJointElement::Unload
 // IsValidB: volatile stores into the entry copy, but the tag is read back NON-volatile as (u64 at e) >> 32: the store+reload stays and the handle load is reused by the next Resolve.
 // Adept::RootJointElement::vf13: JointElement::vf13, then releases every live handle reference in the element array
 // (+0x1f0, ushort count +0x1f4), the single reference +0x20c and the array at +0x230 (ushort count +0x234).

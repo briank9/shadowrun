@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Turns the picture parts of a decal from pixels into fractions of the picture.
+// NAME: Adept::Decal::NormalizeFrames
 struct Device { char pad[0x5c]; unsigned short width; unsigned short height; };
 struct DevList { Device* Find(int); };
 struct DevHandle { DevList* Lookup(); };

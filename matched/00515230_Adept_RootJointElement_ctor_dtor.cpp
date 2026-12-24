@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Creates an empty model with joints.
+// NAME: Adept::RootJointElement::RootJointElement
 struct Arr { void* data; int count; Arr() : data(0), count(0) {} };
 struct Z { int v; Z() : v(0) {} };
 struct Pair { int a; int b; };

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Loads the settings of an object kind.
+// NAME: Adept::Entity::Model::Load
 // Adept::EntityModel::vf01 (load): base load with the index from the global table, then (old data) stream
 // the fields at +0x48/+0x58/+0x50/+0x54 and a flag; when set, create the object and keep its id at +0x5c.
 extern unsigned int DAT_01279294;

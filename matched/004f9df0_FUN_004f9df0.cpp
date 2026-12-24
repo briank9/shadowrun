@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Map] Finds the part of the map that holds a whole turned box, or none when it lies on a border.
+// NAME: BspTree_FindLeafOfBox
 // BSP trace, sister of 004f9c30; the plane test is the call to 004f95b0.
 // NOTE: negating bestDist through a reference keeps that store above the hitNode store.
 struct Vec3 { float x, y, z; };

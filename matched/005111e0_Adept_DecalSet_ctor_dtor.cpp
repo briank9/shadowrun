@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Destroys the store for decals of one kind.
+// NAME: Adept::DecalSet::~DecalSet
 extern void* g_heap;                                   // DAT_011e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
 extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* cs);

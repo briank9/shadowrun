@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Removes a drawn thing from a map cell.
+// NAME: Adept::Cell::RemoveChild
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
 

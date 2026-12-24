@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Lets go of the meshes of a rigid model.
+// NAME: Adept::Shape::Unload
 struct Obj { char pad_0[0xc]; long rc; void Destroy(); };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct HandleEntry { Obj* obj; unsigned tag; };

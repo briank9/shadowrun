@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Works out the places of all joints of a model in the world from its pose.
+// NAME: Adept::RootJointElement::ComposeAllJoints
 // NOTE: J_() on the world pointer and on pw + 128 are no-code knobs that only steer cl's register choice (ebx/ebp).
 #include <xmmintrin.h>
 template<class T> __forceinline T J_(T x) { return x ? x : x; }

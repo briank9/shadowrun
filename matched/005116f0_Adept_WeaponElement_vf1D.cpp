@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Draws a weapon model with its attached parts.
+// NAME: Adept::WeaponElement::Draw
 namespace Adept {
 struct Context;
 struct RootJointElement {

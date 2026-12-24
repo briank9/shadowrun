@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Loading] Background job that loads one file of level objects into a map cell.
+// NAME: Adept::Cell::LoadObjectsJob
 // Job: load an object of the job's class with an ErrorLog local (see 00612130), push its id onto the owner's list,
 // then hand every entry of the object's cache walk to the manager (vf 0x14c), release the job.
 #define _SECURE_SCL 0

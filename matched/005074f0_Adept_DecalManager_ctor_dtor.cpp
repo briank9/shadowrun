@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Creates the empty store of all decals.
+// NAME: Adept::DecalManager::DecalManager
 #include <windows.h>
 
 struct Base {

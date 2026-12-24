@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Updates the bone matrices of a model that are used for drawing.
+// NAME: Adept::RootJointElement::UpdateSkinMatrices
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

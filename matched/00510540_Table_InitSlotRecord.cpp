@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Clears the place of one decal in the store of its kind.
+// NAME: Adept::DecalSet::ClearVertex
 struct Vec3 {
     float x, y, z;
     Vec3() {}

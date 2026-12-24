@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Loads the settings of a world.
+// NAME: Adept::World::Model::Load
 struct Table;
 extern Table* DAT_01279290;
 

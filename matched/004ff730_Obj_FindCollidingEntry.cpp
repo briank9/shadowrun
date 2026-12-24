@@ -1,4 +1,6 @@
 // STATUS: MATCH y,x,z decl order fixes xmm0/xmm1; Pad(dx) * Pad(dx) in d2 restores the mode-8 schedule
+// DOES: [Map] Finds the neighbouring sector whose opening a ball touches.
+// NAME: Adept::Sector::FindNeighbourThroughPortal
 #include <math.h>
 #pragma intrinsic(fabs)
 struct Obj;

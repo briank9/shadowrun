@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Finds the part of the map in which a ball lies, choosing one side at every border.
+// NAME: BspTree_FindNearestLeaf
 struct Vec3 {
   float x, y, z;
   Vec3() {}

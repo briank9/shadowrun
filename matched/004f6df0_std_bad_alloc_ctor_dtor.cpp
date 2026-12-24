@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Debug] Creates the debug log channels, such as errors, voice, packets and connections.
+// NAME: SpewLog_Initialize
 #define _SECURE_SCL 0
 #include <new>
 #include <list>

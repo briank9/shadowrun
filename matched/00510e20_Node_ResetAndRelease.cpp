@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Removes all decals of one kind and lets go of their picture.
+// NAME: Adept::DecalSet::Reset
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 struct _CRITICAL_SECTION { int d[6]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_CRITICAL_SECTION*);

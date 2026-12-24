@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Builds the four side planes from the viewpoint through a four-cornered opening between two sectors.
+// NAME: Portal_BuildSidePlanes
 #include <math.h>
 
 extern const float g_zero;                            // 0xf1b18c

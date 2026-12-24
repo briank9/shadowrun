@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Creates an empty map cell.
+// NAME: Adept::Cell::Cell
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* cs);
 
 struct Base {

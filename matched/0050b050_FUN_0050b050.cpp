@@ -1,5 +1,7 @@
 // STATUS: MATCH (automatch: template vforward)
 // FLAGS: /O1 /Gy /EHsc /arch:SSE2
+// DOES: [AI] Passes the message that a mover was wrecked on to an AI.
+// NAME: Adept::AICoreObject::Dispatch_MoverWrecked
 struct S {
     virtual void v00();
     virtual void v01();

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Follows a ray through the tree that divides the map and calls a function for each part it passes.
+// NAME: BspTree_CastRay
 // The positive-dot `split > hi` case is its OWN copy of the front-child code in an if/else (cl cross-jumps it
 // into the zero-dot copy, which fixes the cold return block order); Child() on the recursion args and on the
 // negative after-hit advance fixes the scratch rotation; the else-branch leaf call loads visit into a local.

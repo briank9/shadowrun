@@ -1,5 +1,7 @@
 // STATUS: MATCH (2-arg GameAlloc::allocate overload)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
+// DOES: [Core] Gets memory for an array of 48-byte records.
+// NAME: Record48_Allocate_00504e80
 #define _SECURE_SCL 0
 #include <vector>
 #include <new>

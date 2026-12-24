@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Math] Turns a quaternion into a rotation matrix.
+// NAME: Matrix4x3_FromQuaternion_004fd580
 struct Quat { float x, y, z, w; };
 extern const float g_two;
 extern const float g_zero;

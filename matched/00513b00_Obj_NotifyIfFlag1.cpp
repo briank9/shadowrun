@@ -1,5 +1,7 @@
 // STATUS: MATCH
 // FLAGS: /O2 /Gy
+// DOES: [Rendering] Tells the light manager that a model has moved.
+// NAME: Adept::RootJointElement::NotifyMoved
 struct NotifyTarget {
   virtual void slot_0();
   virtual void slot_1();

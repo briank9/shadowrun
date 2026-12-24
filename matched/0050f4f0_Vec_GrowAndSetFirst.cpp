@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Puts an object into the first place of an array of object references.
+// NAME: HandleArray_SetFirst
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

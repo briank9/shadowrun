@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Resets a field of view to six open planes.
+// NAME: ViewVolume_Reset
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Loads a part of the map with the ids of its object files.
+// NAME: Adept::Cell::Load
 // Serialization override: base call with a mapped Id temporary; for old records (ctx count <= 0) clears f10c,
 // resizes the 8-byte vector at +0xc0 and re-creates the byte array (+0xc8 data, +0xcc capacity) zero-filled.
 struct Table;

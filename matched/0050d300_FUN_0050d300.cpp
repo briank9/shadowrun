@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Data] Saves a filter with the numbers of its source and its place.
+// NAME: Adept::Filter::Save
 struct Stream50d300 {
     virtual void v0();
     virtual void v1();

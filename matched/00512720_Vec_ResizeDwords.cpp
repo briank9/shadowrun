@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Enlarges an array of decimal numbers, making room when needed.
+// NAME: FloatArray_Grow_00512720
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

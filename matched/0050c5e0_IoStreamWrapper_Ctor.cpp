@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Files] Opens a package entry by its id and returns the text kept with it.
+// NAME: ResourceKey_GetText_0050c5e0
 // Returns a ref-counted buffer (hidden return pointer, NRVO with flag): opens an IO::Stream local over the
 // member at +0x10 (flags 0,1) and assigns the stream's field +0x28 to the result.
 struct RefBuf {

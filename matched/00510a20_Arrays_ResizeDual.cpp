@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Effects] Sets how many decals of one kind can exist at once.
+// NAME: Adept::DecalSet::SetCapacity
 template<class T> __forceinline T J_(T x) { return x ? x : x; }
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0

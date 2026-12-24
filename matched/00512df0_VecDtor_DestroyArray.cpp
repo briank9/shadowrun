@@ -1,5 +1,7 @@
 // STATUS: MATCH (VS2005 real STL, nested sink sdt520; scored symbol on the FUNCTION line)
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2
+// DOES: [Rendering] Destroys a list of replaced pictures.
+// NAME: TextureOverrides_Destroy
 #define ARR_DTOR
 #define MFR_THROW throw()
 struct AllocDesc { int x; };

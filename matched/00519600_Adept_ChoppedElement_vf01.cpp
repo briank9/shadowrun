@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Loads a severed body part.
+// NAME: Adept::ChoppedElement::Load
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;
 extern void* g_heap;

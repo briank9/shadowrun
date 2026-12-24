@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Removes a part from a joint.
+// NAME: Adept::JointElement::RemoveChild
 namespace Adept {
 struct Element {
     char pad[0x10];

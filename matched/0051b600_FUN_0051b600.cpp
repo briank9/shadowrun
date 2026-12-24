@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Core] Adds an object to a list of object references.
+// NAME: HandleList_PushBack_0051b600
 struct Item {
     int pad_0;
     unsigned id;

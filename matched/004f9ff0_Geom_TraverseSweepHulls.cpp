@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Map] Collects all parts of the map that a ball touches.
+// NAME: BspTree_CollectLeavesOfBall
 struct AllocDesc { int x; };
 extern AllocDesc g_allocDesc;                         // 0x011e86e0
 extern void* g_heap;                                  // 0x011e86d8

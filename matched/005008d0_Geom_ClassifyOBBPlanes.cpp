@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Rendering] Checks whether a turned box lies in the field of view.
+// NAME: ViewVolume_TestBox
 struct Quat { float x, y, z, w; };
 extern const float g_two;
 extern const float g_zero;

@@ -1,4 +1,6 @@
 // STATUS: MATCH
+// DOES: [Animation] Destroys a joint.
+// NAME: Adept::JointElement::~JointElement
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 extern void* g_heap;   // 0x11e86d8
 void __stdcall Mem_FreeOrRelease(void* p, void* heap) throw();
