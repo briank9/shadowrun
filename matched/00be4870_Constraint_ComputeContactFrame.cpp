@@ -1,37 +1,35 @@
-// STATUS: PARTIAL 99.89%
-// Exact size, all stack slots right. Left: the first two loads for the squared length of m_dirA are swapped
-// (original y then x). More in scratch/hard_contact/notes.md.
+// STATUS: MATCH (100%)
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Builds the solver row of a pulley joint: the pull directions on the two bodies, their effective mass, and how much the rope is too long or too short.
 // NAME: hk1dPulleyBuildJacobian
 // Havok constraint solver. The pulley atom 00be4f80 contains this function inlined.
 #include <math.h>
-typedef float hkReal;
 namespace hkMath {
-    inline hkReal sqrt(hkReal r) { return sqrtf(r); }
-    inline hkReal sqrtInverse(hkReal r) { return 1.0f / sqrtf(r); }
+    inline float sqrt(float r) { return sqrtf(r); }
+    inline float sqrtInverse(float r) { return 1.0f / sqrtf(r); }
 }
 struct hkMatrix3;
+typedef float hkReal;
+typedef hkReal hkSimdReal;
 struct __declspec(align(16)) hkVector4 {
     hkReal x, y, z, w;
     __forceinline hkReal& operator()(int i) { return (&x)[i]; }
     __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
-    __forceinline void operator=(const hkVector4& v) { x = v(0); y = v(1); z = v(2); w = v(3); }
-    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
-    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) - b(0); (*this)(1) = a(1) - b(1); (*this)(2) = a(2) - b(2); (*this)(3) = a(3) - b(3); }
-    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { (*this)(0) = a(0) * b(0); (*this)(1) = a(1) * b(1); (*this)(2) = a(2) * b(2); (*this)(3) = a(3) * b(3); }
-    __forceinline void setMul4(hkReal r, const hkVector4& a) { (*this)(0) = r * a.x; (*this)(1) = r * a.y; (*this)(2) = r * a.z; (*this)(3) = r * a.w; }
-    __forceinline void mul4(const hkVector4& a) { (*this)(0) = a(0) * (*this)(0); (*this)(1) = a(1) * (*this)(1); (*this)(2) = a(2) * (*this)(2); (*this)(3) = a(3) * (*this)(3); }
-    __forceinline void mul4(const hkReal& r) { x *= r; y *= r; z *= r; w *= r; }
-    __forceinline void add4(const hkVector4& a) { (*this)(0) = (*this)(0) + a(0); (*this)(1) = (*this)(1) + a(1); (*this)(2) = (*this)(2) + a(2); (*this)(3) = (*this)(3) + a(3); }
     __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
-    __forceinline void setCross(const hkVector4& v1, const hkVector4& v2) {
-        x = v1(1) * v2(2) - v1(2) * v2(1); y = v1(2) * v2(0) - v1(0) * v2(2); z = v1(0) * v2(1) - v1(1) * v2(0); w = 0.0f;
-    }
-    __forceinline hkReal horizontalAdd3() const { return x + y + z; }
-    __forceinline hkReal lengthSquared3() const { return x * x + y * y + z * z; }
-    __forceinline hkReal length3() const { return hkMath::sqrt(lengthSquared3()); }
-    __forceinline hkReal lengthInverse3() const { hkReal l2 = (*this)(0) * (*this)(0) + (*this)(1) * (*this)(1) + (*this)(2) * (*this)(2); if (l2 != 0.0f) return hkMath::sqrtInverse(l2); return 0.0f; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w; }
+    __forceinline void add4(const hkVector4& a) { x += a.x; y += a.y; z += a.z; w += a.w; }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = a(0) * b(1) - a(1) * b(0); set(nx, ny, nz, 0.0f); }
+    __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+    __forceinline hkSimdReal lengthSquared3() const { return dot3(*this); }
+    __forceinline void mul4(hkSimdReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void setMul4(const hkReal& rs, const hkVector4& a) { hkReal r = hkReal(rs); x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+    __forceinline void setMul4(const hkVector4& a, const hkVector4& b) { x = a.x * b.x; y = a.y * b.y; z = a.z * b.z; w = a.w * b.w; }
+    __forceinline void mul4(const hkVector4& a) { x *= a.x; y *= a.y; z *= a.z; w *= a.w; }
+    __forceinline void setNeg4(const hkVector4& v) { x = -v.x; y = -v.y; z = -v.z; w = -v.w; }
+    __forceinline hkSimdReal horizontalAdd3() const { return x + y + z; }
+    __forceinline hkSimdReal length3() const { return hkMath::sqrt((x * x) + (y * y) + (z * z)); }
+    __forceinline hkSimdReal lengthInverse3() const { hkReal l2 = (x * x) + (y * y) + (z * z); if (l2 != 0.0f) return hkMath::sqrtInverse(l2); return 0.0f; }
     __forceinline void normalize3() { mul4(lengthInverse3()); }
     __forceinline void setRotatedDir(const hkMatrix3& m, const hkVector4& v);
 };
@@ -39,15 +37,7 @@ struct hkMatrix3 {
     hkVector4 m_col0, m_col1, m_col2;
     __forceinline const hkReal& operator()(int r, int c) const { return (&m_col0)[c](r); }
 };
-__forceinline void hkVector4::setRotatedDir(const hkMatrix3& a, const hkVector4& v) {
-    const hkReal vx = v.x;
-    const hkReal vy = v.y;
-    const hkReal vz = v.z;
-    x = a.m_col0.x * vx + a.m_col1.x * vy + a.m_col2.x * vz;
-    y = a.m_col0.y * vx + a.m_col1.y * vy + a.m_col2.y * vz;
-    z = a.m_col0.z * vx + a.m_col1.z * vy + a.m_col2.z * vz;
-    w = 0.0f;
-}
+__forceinline void hkVector4::setRotatedDir(const hkMatrix3& a, const hkVector4& v) { const hkReal v0 = v(0); const hkReal v1 = v(1); const hkReal v2 = v(2); hkVector4& d = *this; d(0) = a(0,0) * v0 + a(0,1) * v1 + a(0,2) * v2; d(1) = a(1,0) * v0 + a(1,1) * v1 + a(1,2) * v2; d(2) = a(2,0) * v0 + a(2,1) * v1 + a(2,2) * v2; d(3) = 0; }
 extern const hkVector4 g_vec1000;                       // 0x1164200
 
 struct hkpVelocityAccumulator {
@@ -100,7 +90,7 @@ struct PulleyRow {
 
 __forceinline void setAngular(hkVector4& out, const hkpVelocityAccumulator& body, const hkVector4& v)
 {
-    if (body.m_isIdentity) { out.x = v.x; out.y = v.y; out.z = v.z; out.w = 0.0f; }
+    if (body.m_isIdentity) { out.set(v.x, v.y, v.z, 0.0f); }
     else out.setRotatedDir(body.m_coreFromWorld, v);
 }
 
@@ -134,10 +124,11 @@ __forceinline void pulleyBegin(const PulleyInfo& info, const hkpConstraintQueryI
     const hkpVelocityAccumulator* bB = in.m_bodyB;
     hkp2LinJacobian* jac = out.m_jacobianSchemas;
     PulleyRow r;
+    hkVector4& dA = r.m_dirA;
     r.m_dirA.setSub4(info.m_fixed[0], info.m_pivots[0]);
     r.m_dirB.setSub4(info.m_pivots[1], info.m_fixed[1]);
-    if (r.m_dirA.lengthSquared3() > 1.1920929e-07f) r.m_dirA.normalize3();
-    else r.m_dirA = g_vec1000;
+    if (dA.lengthSquared3() > 1.1920929e-07f) dA.normalize3();
+    else dA = g_vec1000;
     if (r.m_dirB.lengthSquared3() > 1.1920929e-07f) r.m_dirB.normalize3();
     else r.m_dirB.setNeg4(g_vec1000);
     r.m_pivA = info.m_pivots[0];

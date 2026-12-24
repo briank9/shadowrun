@@ -3917,3 +3917,11 @@ matched/PR_LESSONS.md holds the "Compiler lessons" of every merged pull request,
 - y loaded before x in an inlined Normalize -> two equal arms around `x *= s` (filler, last resort; 00941ed0, 00871160).
 - 0.05 against 0.05f again hidden by a 100% byte score (00941ed0): always run constcheck.py.
 - OPEN, matched/scratch/hard_slots/notes.md: 0045e690, 0066c030, 006ac4f0, 005af4c0, 005e2930, 007b2e90, 00698540, 006f3be0.
+
+## LESSONS: START AGAIN WITH ONE PLAIN VECTOR CLASS (Dec 23; 00c1d790, 00c08fa0 99.3, 00afe240 99.7, 00be4870 99.9, 00be0fa0 99.2 -> all 100%, SP1)
+- Havok function stuck at 99% with hand-tuned helpers -> throw them all out and restart with one plain class: `dot3` = `(x*a.x)+(y*a.y)+(z*a.z)`, `lengthSquared3` = `dot3(*this)`, `setCross` with nx, ny, nz and then `set()`, scalars copied into a local `hkReal` first. Try `hkSimdReal` both as a typedef and as a struct. The number of wrong rows may rise first, then falls fast. Key step in five of five.
+- Six x87 loads before a branch, the unused ones popped in each arm -> local copies of both vectors before the `if` (00afe240).
+- y loaded before x in only one of two equal squared lengths -> a named reference for some statements, direct member access for the others; scan every mix (00be4870).
+- One swapped fld/fadd at one of several inlined copies -> an own add helper for that call: `x += a.x`, `x = x + a.x`, `x = a.x + x` (00c08fa0).
+- Tools in matched/scratch/hard_near_a/: stock.py (the class), mut.py through m.sh (random source changes, about 9 variants per second), mini.py (takes back what is not needed). They can break helpers that the target's bytes do not check: read the result before installing.
+- 0.999 against 0.999f again hidden by a 100% byte score (00afe240).

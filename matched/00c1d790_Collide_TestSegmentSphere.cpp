@@ -1,69 +1,63 @@
-// STATUS: 99.3% (55.9% -> 99.3%)
+// STATUS: MATCH (100%)
 // FLAGS: /O2 /Gy
 // DOES: [Physics] Slides the velocity of the character proxy along one touching surface, with static, uphill, downhill and dynamic friction.
-// NOTE: J_ is a no-code value join that only fixes the operand order of one product.
 // FUNCTION: 00c1d790
 #include <math.h>
-template<class T> __forceinline T J_(T x) { return x ? x : x; }
-
-struct __declspec(align(16)) Vec {
-    float x, y, z, w;
-    __forceinline void setSub4(const Vec& a, const Vec& b) {
-        x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a.w - b.w;
-    }
-    __forceinline void setAdd4(const Vec& a, const Vec& b) {
-        x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w;
-    }
-    __forceinline void setCross(const Vec& a, const Vec& b) {
-        x = J_(&a.y)[0] * b.z - a.z * b.y;
-        y = a.z * b.x - a.x * b.z;
-        z = a.x * b.y - a.y * b.x;
-        w = 0.0f;
-    }
-    __forceinline float dot3(const Vec& b) const { return x * b.x + y * b.y + z * b.z; }
-    __forceinline float lengthSquared3() const { return x * x + y * y + z * z; }
-    __forceinline void mul4(float s) { x *= s; y *= s; z *= s; w *= s; }
-    __forceinline void setMul4(float s, const Vec& a) { x = s * a.x; y = s * a.y; z = s * a.z; w = s * a.w; }
-    __forceinline void subMul4(float s, const Vec& a) { x -= s * a.x; y -= s * a.y; z -= s * a.z; w = w - (s * a.w); }
-    __forceinline void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; }
-    __forceinline void set(const Vec& a) { x = a.x; y = a.y; z = a.z; w = a.w; }
+typedef float hkReal;
+typedef hkReal hkSimdReal;
+struct __declspec(align(16)) hkVector4 {
+    hkReal x, y, z, w;
+    __forceinline hkReal& operator()(int i) { return (&x)[i]; }
+    __forceinline const hkReal& operator()(int i) const { return (&x)[i]; }
+    __forceinline void set(hkReal a, hkReal b, hkReal c, hkReal d) { x = a; y = b; z = c; w = d; }
+    __forceinline void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; }
+    __forceinline void setSub4(const hkVector4& a, const hkVector4& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; w = a(3) - b.w; }
+    __forceinline void setAdd4(const hkVector4& a, const hkVector4& b) { x = a.x + b.x; y = a.y + b.y; z = a.z + b.z; w = a.w + b.w; }
+    __forceinline void setCross(const hkVector4& a, const hkVector4& b) { const hkReal nx = a(1) * b(2) - a(2) * b(1); const hkReal ny = a(2) * b(0) - a(0) * b(2); const hkReal nz = a(0) * b(1) - a(1) * b(0); set(nx, ny, nz, 0.0f); }
+    __forceinline hkSimdReal dot3(const hkVector4& a) const { return (x * a.x) + (y * a.y) + (z * a.z); }
+    __forceinline hkSimdReal lengthSquared3() const { return dot3(*this); }
+    __forceinline void mul4(hkSimdReal rs) { hkReal s = hkReal(rs); x *= s; y *= s; z *= s; w *= s; }
+    __forceinline void setMul4(hkSimdReal rs, const hkVector4& a) { hkReal r = hkReal(rs); x = r * a.x; y = r * a.y; z = r * a.z; w = r * a.w; }
+    __forceinline void subMul4(hkSimdReal rs, const hkVector4& a) { hkReal r = hkReal(rs); x -= r * a.x; y -= r * a.y; z -= r * a.z; w -= r * a.w; }
 };
 struct Plane {
-    Vec plane;
-    Vec velocity;
+    hkVector4 plane;
+    hkVector4 velocity;
     float staticFriction;
     float extraUpStaticFriction;
     float extraDownStaticFriction;
     float dynamicFriction;
 };
-struct Input { Vec position; Vec velocity; Vec maxVelocity; Vec upVector; };
+struct Input { hkVector4 position; hkVector4 velocity; hkVector4 maxVelocity; hkVector4 upVector; };
 struct Entry { int index; Plane* plane; int flags; };
 struct Simplex {
     Entry entries[4];
     int count;
     int pad34;
     Input* input;
-    Vec* output;
+    hkVector4* output;
 };
 
-
-static __declspec(noinline) void Single(Simplex* s, Plane* c, const Vec* in, Vec* out) {
+static __declspec(noinline) void Single(Simplex* s, Plane* c, const hkVector4* in, hkVector4* out) {
     const float staticFriction = c->staticFriction;
     const float dynamicFriction = c->dynamicFriction;
-    Vec rel; rel.setSub4(*in, c->velocity);
+    hkVector4 rel; rel.setSub4(*in, c->velocity);
     float planeVel = rel.dot3(c->plane);
     float origVel2 = rel.lengthSquared3();
-    rel.subMul4(planeVel, c->plane);
+    const hkVector4& normal = c->plane;
+    rel.subMul4(planeVel, normal);
     float planeVel2 = planeVel * planeVel;
 
     float vertical = s->input->upVector.dot3(rel);
     float extra = (vertical > 0.0f) ? c->extraUpStaticFriction : c->extraDownStaticFriction;
     if (extra > 0.0f) {
-        Vec perp; perp.setCross(s->input->upVector, c->plane);
+        hkVector4 perp;
+        const hkVector4& up = s->input->upVector;
+        perp.setCross(up, c->plane);
         float perpLen2 = perp.lengthSquared3();
         float horizontal = 0.0f;
         if (perpLen2 > 1.192092896e-07f) {
-            float len = sqrtf(perpLen2); float inv = 1.0f / len; perp.mul4(inv);
+            perp.mul4(1.0f / sqrtf(perpLen2));
             horizontal = rel.dot3(perp);
             const float sf2 = staticFriction * staticFriction; const float h2 = horizontal * horizontal; if (sf2 * planeVel2 >= h2) {
                 rel.subMul4(horizontal, perp);
@@ -71,17 +65,17 @@ static __declspec(noinline) void Single(Simplex* s, Plane* c, const Vec* in, Vec
             }
         }
         float f2 = (extra + staticFriction) * (extra + staticFriction);
- const float vv = origVel2 - horizontal * horizontal - planeVel2;
- if (f2 * planeVel2 >= vv) {
+        const float vv = origVel2 - horizontal * horizontal - planeVel2;
+        if (f2 * planeVel2 >= vv) {
             if (horizontal == 0.0f) {
-                out->set(c->velocity);
+                *out = c->velocity;
                 return;
             }
             rel.setMul4(horizontal, perp);
         }
     } else {
         const float sf2 = staticFriction * staticFriction; if ((sf2 + 1.0f) * planeVel2 >= origVel2) {
-            out->set(c->velocity);
+            *out = c->velocity;
             return;
         }
     }
@@ -95,10 +89,11 @@ static __declspec(noinline) void Single(Simplex* s, Plane* c, const Vec* in, Vec
             rel.subMul4(pv, c->plane);
         }
     }
-    out->setAdd4(c->velocity, rel);
+    const hkVector4& surfaceVelocity = c->velocity;
+    out->setAdd4(surfaceVelocity, rel);
 }
 
-void Caller(Simplex* s, Vec* point) {
+void Caller(Simplex* s, hkVector4* point) {
     Single(s, s->entries[1].plane, &s->input->position, point);
     Single(s, s->entries[2].plane, &s->input->position, &s->output[0]);
 }
