@@ -1,4 +1,4 @@
-// STATUS: 38.0% - handle copy written with volatile only on the accesses that need it (resolver form of matched siblings)
+// STATUS: 91.4% i and the new capacity swap eax/ebx in the last PushBack
 // FLAGS: /O2 /Gy /EHsc /arch:SSE2 /MD
 #include <new>
 extern void* g_allocHeap;                             // 0x011e86e0
@@ -47,19 +47,15 @@ struct Obj;
 struct __declspec(align(8)) HandleEntry { Obj* obj; unsigned tag; };
 extern HandleEntry g_HandleTable[];
 
-__forceinline Obj* Resolve(HandleEntry* p, unsigned h) { volatile HandleEntry* q = p;
-  Obj* o = q->obj;
-  unsigned t = q->tag;
-  HandleEntry e;
-  ((volatile HandleEntry&)e).obj = o;
-  ((volatile HandleEntry&)e).tag = t;
-  unsigned hh = h;
-  unsigned __int64 a = ((volatile HandleEntry&)e).tag;
-  unsigned __int64 b = hh;
+__forceinline Obj* Resolve(HandleEntry* p, const unsigned& h) {
+  volatile HandleEntry* q = p;
+  Obj* o = q->obj; unsigned t = q->tag;
+  HandleEntry e; volatile HandleEntry& ve = e;
+  ve.obj = o; unsigned hh = h; ve.tag = t;
+  unsigned __int64 a = ve.tag; unsigned __int64 b = hh;
   if (a == b) return e.obj;
   return 0;
 }
-
 struct Vec3 { float x, y, z; Vec3() {} Vec3(float a, float b, float c) : x(a), y(b), z(c) {} };
 inline Vec3 operator+(const Vec3& a, const Vec3& b) { return Vec3(a.x + b.x, a.y + b.y, a.z + b.z); }
 struct __declspec(align(16)) Vec4 {
@@ -101,6 +97,7 @@ struct Listener {
     virtual void Refresh();                           // 0x90
     char pad_4[0x450 - 4];
     int slot;
+    __forceinline void SetSlot(int s) { slot = s; }
 };
 struct Item { int pad_0[3]; Listener* listener; };
 struct Mgr {
@@ -129,13 +126,13 @@ struct LightManager {
 // FUNCTION: 007286d0
 void LightManager::Assign() {
     Prepare();
-    int slot = 0;
-    weights.SetCount(slot);
-    Mgr* g = g_itemMgr;
+    int slot; weights.SetCount(0);
+    Mgr* const g = g_itemMgr;
     for (int i = 0; i < g->items.count; i++) {
         Item* it = g->items.arr.data[i];
         if (it) it->listener->slot = 0;
     }
+    slot = 0;
     for (int j = 0; j < numEntries; j++) {
         bool b_ = slot < g_maxSlots && j < g->items.count; if (b_) {
             Entry* e = &entries[j];
@@ -145,27 +142,25 @@ void LightManager::Assign() {
                 Vec4 acc; acc.x = id.x; acc.y = id.y; acc.z = id.z;
                 for (int k = 0; k < e->numLights; k++) {
                     LightRef* r = &e->lights[k];
-                    float w = r->b * r->a;
-                    Vec4 c = r->light->Modulate(o) * w;
+                    Light* l = r->light; float w = r->b * r->a; Vec4 c = l->Modulate(o) * w;
                     acc.x = c.x + acc.x;
                     acc.y = c.y + acc.y;
                     acc.z = c.z + acc.z;
                 }
                 Vec3 t = e->ambient + Vec3(acc.x, acc.y, acc.z);
-                float avg = (t.y + t.x + t.z) * 0.3333;
+                float avg = (t.x + t.y + t.z) * 0.3333;
                 float v = Lerp(0.0, 1.0, avg);
                 if (v < 0.4) v = 0.4f;
                 else if (v > 0.9) v = 0.9f;
                 weights.PushBack(e->scale * v);
-                targets[e->index].slot = slot;
-                slot++;
+                targets[e->index].slot = slot; slot++;
             }
         }
     }
-    for (; slot < g_maxSlots; slot++) {
-        if (slot >= g->items.count) return;
-        Listener* l = g->items.arr.data[slot]->listener;
-        l->slot = 0;
+    for (int s = slot; s < g_maxSlots; s++) { if (s >= g->items.count) return;
+        Item*& it = g->items.arr.data[s]; Listener* l = it->listener;
+        { int& q = l->slot; q = 0; }
         l->Refresh();
+         
     }
 }

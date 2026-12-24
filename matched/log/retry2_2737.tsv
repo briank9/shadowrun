@@ -1,0 +1,1 @@
+007286d0	91.4	726	546	-	improved from 38.0%: separate counter for the tail loop; volatile tag with plain object read in the resolver; same length; left: registers in the last PushBack

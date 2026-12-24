@@ -1,0 +1,1 @@
+00944f80	51.9	396	298	-	improved from 43.7%: /arch:SSE2, volatile flag removed, same length; left: the 0x450 handle copy does not take the dead argument slot
