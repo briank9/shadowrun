@@ -1,5 +1,5 @@
+// STATUS: MATCH
 // COMPILER: RTM
-// STATUS: 95.0%
 // FLAGS: /O2 /Gy
 #include <math.h>
 
@@ -8,7 +8,7 @@ struct __declspec(align(16)) hkVector4 {
   __forceinline hkVector4& operator=(const hkVector4& a) { x = a.x; y = a.y; z = a.z; w = a.w; return *this; }
   float dot3(const hkVector4& b) const { return x*b.x + y*b.y + z*b.z; }
   __forceinline void negate() { x = -x; y = -y; z = -z; w = -w; }
-  __forceinline void setAddMul4(const hkVector4& a, float s, const hkVector4& b) { x = s + a.x*b.x; y = a.y + s*b.y; z = a.z + s*b.z; w = s + a.w*b.w; }
+  __forceinline void setAddMul4(const hkVector4& a, const hkVector4& b, float r) { x = a.x + r*b.x; y = a.y + r*b.y; z = a.z + r*b.z; w = a.w + r*b.w; }
   float& operator()(int i) { return (&x)[i]; }
   const float& operator()(int i) const { return (&x)[i]; }
   __forceinline void setZero4() { x = y = z = w = 0.0f; }
@@ -100,7 +100,7 @@ int Math_SweepSpheresTime(const hkVector4* a, float radiusA, const hkVector4* b,
     }
 finish:
     contact.normal.normalize3();
-    contact.position.setAddMul4(out.point, radiusB - distance, contact.normal);
+    contact.position.setAddMul4(out.point, contact.normal, radiusB - distance);
     contact.normal(3) = distance - radius;
     return 0;
 }
